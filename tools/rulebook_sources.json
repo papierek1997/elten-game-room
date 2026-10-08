@@ -1,4 +1,10 @@
 {
+  "deathmatch.json": {
+    "class": "Deathmatch",
+    "kind": "class",
+    "source": "games/deathmatch.rb",
+    "output": "games/generated/rulebooks/deathmatch.rb"
+  },
   "audio_ball.json": {
     "class": "AudioBall",
     "kind": "class",

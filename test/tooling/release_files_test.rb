@@ -29,7 +29,9 @@ assert(selected.grep(/\.rb\z/).length >= 187, "Runtime sources omitted")
   assert(bytes.start_with?("OggS") && bytes.include?("OpusHead"), "Music is not Ogg Opus: #{variant}")
 end
 assert(!selected.include?("Audio/krowa-word-tower.mp3"), "Original music duplicated in release")
-%w[content/scrabble_words_pl_data.rb games/krowa_support/noun_data.rb locale/PL.mo
+%w[content/scrabble_words_pl_data.rb games/krowa_support/noun_data.rb locale/PL.mo lib/deathmatch/clocktower_wider_data.rb
+   lib/deathmatch/echo_compensation.rb lib/deathmatch/echo_compensation_data.rb
+   lib/deathmatch/echo_front.rb lib/deathmatch/echo_front_data.rb lib/deathmatch/echo_front_balance_data.rb
    README.md LICENSE content/QUIZ_DATA_NOTICE.md content/QUIZ_PL_GENERAL_SOURCES.txt].each do |file|
   assert(selected.include?(file), "Required content omitted: #{file}")
 end

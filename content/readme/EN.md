@@ -10,6 +10,7 @@ ELTEN reads out cards, boards, scores and events, while sounds help you follow t
 - [What you can play](#what-you-can-play)
 - [Tables and playing together](#tables-and-playing-together)
 - [Controls and help](#controls-and-help)
+- [Deathmatch map editor](#deathmatch-map-editor)
 - [The widget and quick table creation](#the-widget-and-quick-table-creation)
 - [Notifications](#notifications)
 - [Sounds and playing in the background](#sounds-and-playing-in-the-background)
@@ -132,6 +133,95 @@ You can read the rules before creating a table. They have chapters and a table o
 In the rules text, H and Shift+H move between headings, K and Shift+K between links, and Enter on a contents link takes you to the chapter.
 
 Some games also have personal settings under Ctrl+P, available in the table menu. These include Axel Pong, Audio Ball and Krowa. They control your own experience and are separate from the shared variant chosen by the host.
+
+## Deathmatch map editor
+
+Select “Deathmatch map editor” immediately before Settings in the main menu.
+Create a new map, open your own DAT file, or open one of the 41 original RTR
+maps as a copy. Originals are never overwritten. This guide is also available
+inside the editor: choose “How to create maps” when the editor starts, or
+press H on the map.
+
+### Your first map step by step
+
+1. Choose “New map”, enter a name and, for example, 20 by 20 cells, and confirm.
+   Every cell starts empty (value -1, plain floor).
+2. Press T and choose a tile. Arrows play each tile's footstep sound; Enter
+   confirms the choice.
+3. Space places the selected tile on your current cell. Walk with the arrows
+   and press Space on further cells.
+4. Larger areas: stand in one corner and press 1, move to the opposite corner,
+   press 2, then Enter. The rectangle gets the tile chosen with T. Enter does
+   not confirm anything on the map; it only fills the rectangle.
+5. Walls are tile 0 (Wall). Choose it with T and draw it the same way.
+6. Quick drawing: X chooses a tile and immediately turns on automatic drawing.
+   The empty cell under the cursor and every empty cell you walk onto get
+   that tile. Painted cells are not changed. Z turns drawing off.
+7. D places a door, G adds an ambient sound. C reads the current cell.
+8. Shift+C tells you whether the map has eight spawn positions and can be
+   played online. Ctrl+S saves the map.
+
+Tiles are numbered as in the original RTR; the game does not name them.
+Listen to a tile's footsteps in the palette before choosing it.
+
+When creating a Deathmatch
+table, saved maps appear after the originals in the Map list, marked
+“(my map)” and followed by a recommended player count. The selected map's
+content travels with the table; other players, including late entrants, do
+not need your file. At an existing table you can return to its attached map
+or select an original. To use a different custom map or an edited file,
+create a new table.
+
+### All editor shortcuts
+
+A new map needs a name, width and height in cells, and an extra item count
+from 0 to 128. Each dimension can be from 1 to 1001. Coordinates start at zero:
+a 20 by 20 map runs from 0 to 19 on both axes.
+
+- Arrows move one cell; Ctrl+arrows move ten. Up increases Y. Home and End
+  go to the beginning and end of the current row. Movement plays a floor
+  or door sound, with a separate cue at the edge. C reads coordinates,
+  the tile and objects.
+- T opens the palette: wall 0, plain floor -1 and materials 1 to 36.
+  Moving the selection previews the sound; Space repeats it, Enter confirms
+  and Escape cancels. On the map, Space places the selected tile.
+- X chooses the automatic drawing tile and turns automatic drawing on; the
+  empty cell under the cursor also gets that tile. Z toggles automatic
+  drawing. It paints only cells with the value -1, never existing materials.
+- 1 and 2 set opposite corners; Enter fills the rectangle. Period fills the
+  current row, comma fills the column. Semicolon fills only -1 cells and
+  reports the changed count. Row and column operations do not move the cursor.
+- M lets you enter coordinates. I changes the dimensions. Shrinking requires
+  confirmation of how many cells and objects would be removed; cancelling
+  leaves everything unchanged.
+- D places or removes a door. G selects an ambient sound with preview.
+  Delete or R removes objects at the current cell. Existing category 1–3
+  objects are preserved and announced, but cannot be created.
+- L changes the extra item count; N changes the map name. Slash or Ctrl+O
+  opens another map; Ctrl+N creates a new one. Renaming the map does not
+  rename an already saved file.
+- Shift+C reports dimensions, walkable cells, the largest connected area,
+  recommended player count and whether eight spawn positions can be found.
+  It also reports online availability and the compressed data size against
+  a 3072-byte limit. A separate 65536-cell limit also applies; cell count
+  alone does not determine data size. Oversized or unfinished maps can still
+  be edited and saved locally.
+- Ctrl+Z undoes the last edit. History holds up to 50 operations; large fills
+  or resizes may evict older entries sooner. Ctrl+S saves. Escape with unsaved
+  changes offers save, discard or cancel.
+- H opens this guide. Tab reaches the map actions button. F1 opens shared
+  help; F2/F3 and Shift+F2/F3 control volume as in other windows. Drawing
+  shortcuts work only while the map field has focus.
+
+### Files and limits
+
+Files are stored in `rtr_maps` under Power Games local data in the current
+ELTEN profile, not in the installation directory. The save announcement gives
+the full path. The previous version is kept as `.dat.bak`. A temporary file
+is verified before replacing the map. Files opened from outside that directory
+are saved as local copies. The file limit is 32 MiB and the object limit is
+10000. Unknown tile values and unrecognized object fragments are not silently
+repaired; loading presents a single warning summary.
 
 ## The widget and quick table creation
 

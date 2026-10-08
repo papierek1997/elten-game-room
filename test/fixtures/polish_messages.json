@@ -494,7 +494,7 @@
     "Move the selected person down": "Przesuń wybraną osobę w dół"
   },
   "room_settings": {
-    "Game Room": "Game Room",
+    "Power Games": "Power Games",
     "Lobby messages": "Komunikaty lobby",
     "Notification settings": "Ustawienia powiadomień",
     "Sounds": "Dźwięki",
@@ -512,13 +512,13 @@
     "Sounds when someone enters or leaves a room": "Dźwięki wchodzenia i wychodzenia z pokoju",
     "Chat sounds": "Dźwięki czatu",
     "Invitation and Game Room notification sounds": "Dźwięki zaproszeń i innych powiadomień Game Roomu",
-    "Show Game Room on the ELTEN main screen": "Pokazuj Game Room na ekranie głównym ELTEN-a",
+    "Show Power Games on the ELTEN main screen": "Pokazuj Power Games na ekranie głównym ELTEN-a",
     "Games shown on the main screen": "Gry pokazywane na ekranie głównym",
     "Show full or unavailable tables": "Pokazuj pełne lub niedostępne stoły",
-    "Game Room tables": "Stoły Game Roomu",
-    "No matching Game Room tables": "Brak pasujących stołów Game Roomu",
-    "Loading Game Room tables": "Wczytywanie stołów Game Roomu",
-    "Game Room tables could not be loaded. Press R to retry.": "Nie udało się wczytać stołów Game Roomu. Naciśnij R, aby spróbować ponownie.",
+    "Power Games tables": "Stoły Power Games",
+    "No matching Power Games tables": "Brak pasujących stołów Power Games",
+    "Loading Power Games tables": "Wczytywanie stołów Power Games",
+    "Power Games tables could not be loaded. Press R to retry.": "Nie udało się wczytać stołów Power Games. Naciśnij R, aby spróbować ponownie.",
     "%{game}, %{owner}": "%{game}, %{owner}",
     "%{table}, unavailable": "%{table}, niedostępny",
     "The table could not be opened. Please try again.": "Nie udało się otworzyć stołu. Spróbuj ponownie."

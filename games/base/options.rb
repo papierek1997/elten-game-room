@@ -140,6 +140,10 @@ module GameRoomGames
         {}
       end
 
+      def option_editor_game(program:, initial_options: nil, creating_table: false)
+        self
+      end
+
       def validation_error(options, player_count: nil)
         content_options_error(options) || thinking_time_options_error(options) || bot_delay_options_error(options) || options_error(options, player_count: player_count)
       end

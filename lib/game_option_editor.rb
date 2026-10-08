@@ -14,6 +14,7 @@ class GameRoomOptionEditor
   def edit(game, initial_options: nil, submit_label: nil, creating_table: false, initial_private_table: false)
     return creating_table ? nil : {} if game == nil
 
+    game = game.option_editor_game(program: @program, initial_options: initial_options, creating_table: creating_table)
     selected = initial_options == nil ? {} : game.normalize_options(initial_options)
     definitions = game.effective_option_definitions(selected).to_a
     return game.default_options if definitions.empty? && !creating_table

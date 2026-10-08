@@ -1,4 +1,5 @@
 {
+  "deathmatch": { "mode": "match", "map": "maps", "frag_limit": "match", "team_frag_limit": "match", "round_limit": "match" },
   "audio_ball": { "mode": "court", "difficulty": "pace", "sets_to_win": "match" },
   "axel_pong": { "arcade": "arcade", "team_size": "doubles", "difficulty": "difficulty", "target": "rally", "custom_target": "rally" },
   "battleship": { "fleet": "fleet", "touching": "fleet" },

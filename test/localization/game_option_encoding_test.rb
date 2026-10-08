@@ -17,6 +17,14 @@ ids = ["reversi"] + (EltenGameRoom::GAME_REGISTRY.ids - ["reversi"])
     game = EltenGameRoom::GAME_REGISTRY.build(id)
     actual = app.send(:configure_game_options, game)
     raise "Encoding fix changed defaults for #{id}" unless actual == game.default_options
+    if id == "deathmatch"
+      [{'frag_limit' => 0}, {'frag_limit' => 100}, {'mode' => 'team', 'team_frag_limit' => 5},
+        {'mode' => 'lms', 'round_limit' => 20}].each do |values|
+        changed = game.normalize_options(values)
+        actual = app.send(:configure_game_options, game, initial_options: changed, submit_label: "Save changes")
+        raise "Editing Deathmatch changed mode-specific limits" unless actual == changed
+      end
+    end
     if %w[axel_pong audio_ball].include?(id)
       changed = game.normalize_options('p2p_enabled' => true, 'p2p_participants_limit' => 8)
       actual = app.send(:configure_game_options, game, initial_options: changed, submit_label: "Save changes")

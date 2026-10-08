@@ -206,6 +206,7 @@ class GameRoomLiveSessionStore
       row.delete('__statistics_room_id')
       identity = metadata['statistics_room_id']
       row['__statistics_room_id'] = identity.dup.freeze if GameRoomPresence::Identity.valid?(identity)
+      row['game_options'] = hydrate_options(table_id, row['game_options'])
       row
     end
 
@@ -333,7 +334,7 @@ class GameRoomLiveSessionStore
         ),
         "__players" => players,
         "status" => "active",
-        "options" => data["options"].to_s,
+        "options" => hydrate_options(record.table_id, data["options"].to_s),
         "created_at" => data["created_at"].to_i,
         "updated_at" => data["created_at"].to_i,
         "__stack_sequence" => record.sequence.to_i,

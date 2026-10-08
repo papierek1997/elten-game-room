@@ -6,6 +6,7 @@ expected = {
   "Saved games" => :show_saved_games,
   "Leaderboards" => :show_leaderboards,
   "Statistics" => :show_statistics,
+  "Deathmatch map editor" => :show_deathmatch_map_editor,
   "Settings" => :show_settings,
   "Game rules" => :show_rules_library,
   "README" => :show_readme,
@@ -20,4 +21,4 @@ expected.each_with_index do |(label, method), index|
   app.send(:open_main_option, index)
   assert(opened.last == method && opened.length == index + 1, "#{label} opens a different screen")
 end
-puts "PASS main menu: nine ordered entries, matching actions, no separate invitations entry"
+puts "PASS main menu: ten ordered entries including the development map editor, matching actions, no separate invitations entry"

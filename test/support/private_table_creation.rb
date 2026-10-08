@@ -1,4 +1,5 @@
 require_relative "game_option_form"
+require 'tmpdir'
 
 class CheckBox
   def focus(*_arguments)
@@ -36,6 +37,11 @@ class CreationFormApp < EltenGameRoom
   def game_name(*); @creation_game.id; end
   def default_table_name; "Alice's table"; end
   def read_json(_, default:); default; end
+  def data_path
+    @data_path ||= Dir.mktmpdir('private-table-creation-', ENV['TMPDIR']).tap do |path|
+      at_exit { FileUtils.remove_entry(path) }
+    end
+  end
   def remember_multiple_choice_options(*arguments); @remembered << arguments; end
   def run_network_task(title, **)
     @network_calls << title

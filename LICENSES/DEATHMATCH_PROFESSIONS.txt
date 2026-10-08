@@ -1,0 +1,114 @@
+Deathmatch profession sound credits
+
+These recordings are separate third-party works, not covered by the code licence.
+Sources: Freesound preview-hq-ogg files supplied by the maintainer (lossy Vorbis).
+Conversion: tools/encode_audio.rb, one Opus encode, 144 kb/s VBR, 48 kHz,
+20 ms frames, libopus audio, complexity 10. Channels and levels preserved;
+no normalization except the heartbeat beat described below. Only the roar and the knife throw were trimmed, and the roar attenuated; both arrow sounds were amplified and the bow-ready cue attenuated.
+
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+CC BY-NC 4.0: https://creativecommons.org/licenses/by-nc/4.0/
+CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
+CC BY-NC means NON-COMMERCIAL ONLY. Two distributed recordings below carry
+that restriction. The third supplied BY-NC recording, Rifle Glock (326118),
+is NOT used or distributed; AWP is used instead.
+
+Audio/deathmatch_charge_stomp.opus
+Giantstep-1.wav — Seidhepriest
+https://freesound.org/s/191291/
+CC BY-NC 4.0 — NON-COMMERCIAL ONLY. Format conversion only.
+
+Audio/deathmatch_berserker_roar.opus
+berserker_or_hulk_roar_human_screaming_near_final_01132026 — Artninja
+https://freesound.org/s/841960/
+CC BY 4.0. Kept 0.20–3.05 seconds; 50 ms linear fade-out, amplitude ×0.8.
+Float PCM intermediate followed by one Opus encode. No normalization.
+
+Audio/deathmatch_stun.opus
+Cartoon, Stunned 02.wav — LilMati
+https://freesound.org/s/455215/
+CC0 1.0. Format conversion only.
+
+Audio/deathmatch_heartbeat_loop.opus
+fastHEARTBEAT.wav — Music15tree
+https://freesound.org/s/491449/
+CC0 1.0. Format conversion only; retained as the source of the heartbeat beat.
+
+Audio/deathmatch_heartbeat_beat.opus
+Derived from Audio/deathmatch_heartbeat_loop.opus, fastHEARTBEAT.wav — Music15tree
+https://freesound.org/s/491449/
+CC0 1.0. Full mono recording decoded to float PCM, amplified by 8.479937506885 dB
+to a PCM peak of -1 dBFS, then encoded once with tools/encode_audio.rb.
+Decoded Opus peak: -0.9215 dBFS. Played as a one-shot with health-dependent timing.
+
+Audio/deathmatch_poison_expired.opus
+Magic attack (small) — xkeril
+https://freesound.org/s/703249/
+CC0 1.0. Format conversion only.
+
+Audio/deathmatch_bow_ready.opus
+Bow_draw_slow01.wav — SonoFxAudio
+https://freesound.org/s/649336/
+CC BY 4.0. Amplitude ×0.8 (-1.94 dB) in float PCM, then one Opus encode; no other edits.
+
+Audio/deathmatch_arrow_flight_hit.opus
+ArrowHit02.mp3 — Yap_Audio_Production
+https://freesound.org/s/218463/
+CC BY 4.0. Amplitude ×1.3 (+2.28 dB) in float PCM, with the flight before 0.97 s raised to ×3.955 (+11.94 dB) and a 30 ms linear return to ×1.3 at 1.0 s; then one Opus encode; no other edits. The original asset is unchanged; confirmed player impacts start at 1.040 s.
+
+Audio/deathmatch_arrow_flight.opus
+ArrowHit02.mp3 — Yap_Audio_Production
+https://freesound.org/s/218463/
+https://creativecommons.org/licenses/by/4.0/
+CC BY 4.0. Derived from the existing deathmatch_arrow_flight_hit.opus (SHA-256 255c9fd93374054e13510ff223f1f745e1f3bd615607b60f3bc7d97169c2ed7d), not a new original-source download. Isolated samples 38400–46559 (0.800–0.970 s at 48 kHz), +9 dB gain, -1.5 dBFS lookahead limiter (1 ms attack, 5 ms release), 2 ms fade-in and 5 ms fade-out; one additional Opus encode (144 kb/s VBR, 48 kHz, 20 ms frames, audio, complexity 10, mono). Lossless OpusHead gain -128 (-0.5 dB); encoded audio packets unchanged by that adjustment. Final SHA-256 d8958015dc602430668bc9533c4f6f049fd4dfab40262e9341f71b444a8394d5. Flight is a separate 170 ms voice without the impact.
+
+Audio/deathmatch_arrow_wall.opus
+ARROW_TARGET_IMPACT_SINGLE_ARCHERY_08wav.wav — JoeDinesSound
+https://freesound.org/s/534949/
+CC0 1.0. Amplitude ×1.3 (+2.28 dB) in float PCM, then one Opus encode; no other edits. The original asset is unchanged; confirmed wall impacts start at 0.668 s, independently of the flight voice.
+
+Audio/deathmatch_dodge.opus
+jump.wav — cartchaos
+https://freesound.org/s/678839/
+CC0 1.0. Format conversion only.
+
+Audio/deathmatch_empty_click.opus
+AL3.0 Wheel Close.ogg — smill.and.welson
+https://freesound.org/s/698483/
+CC BY 4.0. Format conversion only.
+
+Audio/deathmatch_sniper_shot.opus
+FPS Sniper Shot Alt — qubodup
+https://freesound.org/s/816113/
+CC0 1.0. Format conversion only.
+
+Audio/deathmatch_sniper_reload.opus
+awp reload sound 2.mp3 — GFL7
+https://freesound.org/s/276957/
+CC0 1.0. Format conversion only.
+
+Audio/deathmatch_revolver_shot.opus
+357 Magnum Revolver Gunshot — Shark_Anthony
+https://freesound.org/s/683186/
+CC0 1.0. Format conversion only.
+
+Audio/deathmatch_revolver_reload.opus
+Revolver Reload.wav — LuannWepener
+https://freesound.org/s/326117/
+CC BY-NC 4.0 — NON-COMMERCIAL ONLY. Format conversion only.
+
+Audio/deathmatch_throwing_knife_throw.opus
+shuriken1.mp3 — Taira Komori
+https://freesound.org/s/215009/
+CC BY 4.0. Kept 0.000–0.195 s (the throw; the impact after 0.22 s removed) with a 30 ms linear fade-out;
+float PCM intermediate followed by one Opus encode. No gain change or normalization.
+
+Audio/deathmatch_throwing_knife_hit.opus
+Stab, Metal Knife in Lettuce, A.wav — InspectorJ
+https://freesound.org/s/413496/
+CC BY 4.0. Format conversion only.
+
+Audio/deathmatch_entrench.opus
+Rustling Duvet 5.wav — F.M.Audio
+https://freesound.org/s/556757/
+CC BY 4.0. Format conversion only.

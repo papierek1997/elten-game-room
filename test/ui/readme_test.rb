@@ -12,6 +12,9 @@ taboo_intro = "W grze taboo potrzebujesz komunikacji z innymi graczami. Możesz 
 assert(source.gsub(/\s+/, " ").include?(taboo_intro), "Polish Taboo introduction differs from the requested text")
 levels = source.lines.filter_map { |line| line[/\A(#+) /, 1]&.length }
 bullets = source.lines.count { |line| line.start_with?("- ") }
+core_source = source.sub(/^## Edytor map Deathmatcha\n.*?(?=^## )/m, '').sub("- [Edytor map Deathmatcha](#edytor-map-deathmatcha)\n", '')
+core_levels = core_source.lines.filter_map { |line| line[/\A(#+) /, 1]&.length }
+core_bullets = core_source.lines.count { |line| line.start_with?("- ") }
 menu = EltenGameRoom::MAIN_OPTIONS
 settings_index = menu.index(GameRoomLocalization.translate("Settings"))
 assert(settings_index, "Settings is missing from the initial menu language")
@@ -31,8 +34,11 @@ paths.each do |language, path|
   markdown = bytes.dup.force_encoding(Encoding::UTF_8)
   assert(markdown.valid_encoding?, "#{language}: invalid UTF-8")
   assert(!markdown.include?("*"), "#{language}: README contains unwanted asterisks")
-  assert(markdown.lines.filter_map { |line| line[/\A(#+) /, 1]&.length } == levels, "#{language}: section structure differs from the user's README")
-  assert(markdown.lines.count { |line| line.start_with?("- ") } == bullets, "#{language}: missing list entries")
+  editor_document = %w[pl en].include?(language)
+  expected_levels, expected_bullets = editor_document ? [levels, bullets] : [core_levels, core_bullets]
+  assert(markdown.lines.filter_map { |line| line[/\A(#+) /, 1]&.length } == expected_levels, "#{language}: section structure differs from the user's README")
+  assert(markdown.lines.count { |line| line.start_with?("- ") } == expected_bullets, "#{language}: missing list entries")
+  assert(markdown.include?('rtr_maps') && markdown.include?('.dat.bak'), "#{language}: missing editor storage documentation") if editor_document
   %w[Ctrl+R Ctrl+W Ctrl+I Ctrl+Shift+I Ctrl+J Ctrl+O Ctrl+M Ctrl+Shift+R Ctrl+Q Ctrl+X Ctrl+F1 Ctrl+F4 Ctrl+P Ctrl+N Ctrl+S Ctrl+Shift+S Ctrl+Home Ctrl+End Shift+C Shift+H Shift+M Ctrl+C Ctrl+Shift+H Ctrl+H].each do |key|
     assert(markdown.include?(key), "#{language}: missing shortcut #{key}")
   end
@@ -51,7 +57,7 @@ paths.each do |language, path|
     assert(headings.map { |h| field.text_range(h.from, h.to) } == expected_titles, "#{language}: native headings or Unicode offsets changed")
     links = elements(field, EditBox::Element::Link)
     contents = links.select { |link| link.param[1].start_with?("#") }
-    assert(contents.length == 16, "#{language}: lost a contents or chapter link")
+    assert(contents.length == (editor_document ? 17 : 16), "#{language}: lost a contents or chapter link")
     contents.each do |link|
       target = field.instance_variable_get(:@contents_targets)[link]
       assert(target, "#{language}: broken internal link #{link.param[1]}")

@@ -128,6 +128,36 @@ Full license texts: [CC0 1.0](LICENSES/CC0-1.0.txt),
 The authors do not sponsor the application. Preserve the links, attribution
 and conversion notice when distributing these assets.
 
+### Deathmatch — professions
+
+Credits, Freesound sources, licenses and processing details for sixteen
+recordings are in `LICENSES/DEATHMATCH_PROFESSIONS.txt`, distributed with the game.
+Giantstep-1 and Revolver Reload are licensed under **CC BY-NC 4.0**, for
+noncommercial use only. The application's code license does not cover them.
+
+### Deathmatch — health pickup
+
+`Audio/rtr_present_health_take.opus` uses [PotionDrinkLONG.wav](https://freesound.org/s/41529/)
+by **Jamius**, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The user supplied the HQ Ogg Vorbis preview (44.1 kHz, mono) with its license
+information, downloaded on 30 September 2026. It was converted once with
+`tools/encode_audio.rb` to Ogg Opus 144 kb/s VBR, 48 kHz, mono, 20 ms frames,
+audio mode, complexity 10; no trimming, gain change or normalization.
+SHA-256: `2a816dc54e2dd1390aa4dc94ba91ed120a2a8dbb3527650b08d609d23dfc98fd`.
+This is not an RTR recording and is not covered by the permission described in
+`LICENSES/RTR-DEATHMATCH.txt`. The author does not endorse the game.
+
+### Deathmatch — spoken weapon names
+
+The seventeen `Audio/rtr_weapon_name_*.opus` recordings were generated using
+Microsoft Edge TTS (`en-GB-ThomasNeural`, rate `+35%`), according to the supplied
+`rtr_bronie_tts.py`. Leading and trailing silence was trimmed before the Ogg Vorbis
+files were converted once to Ogg Opus with `tools/encode_audio.rb` (144 kb/s VBR,
+48 kHz, mono, 20 ms frames), without further trimming or gain changes.
+Separate redistribution terms for the speech synthesis have not been confirmed.
+These recordings are not covered by the RTR permission; their checksums are
+listed in `LICENSES/RTR-DEATHMATCH.txt`.
+
 ### Audio Ball
 
 The preparation sound, `Audio/audio_ball_prepare.opus`, comes from

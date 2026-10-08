@@ -37,6 +37,8 @@ end
 class FakeControl
   def key_held?(_key); false; end
   def key_pressed?(_key); false; end
+  def key_first_pressed?(_key); false; end
+  def key_released?(_key); false; end
 end
 class Form
   class << self; attr_accessor :driver; end

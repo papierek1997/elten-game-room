@@ -13,7 +13,7 @@ require_relative "game_room_localization"
 
 module GameRoomUI
   using GameRoomLocalization::Translations
-  HostForm = Form
+  HostForm = ::Form
   # Read-only text retains the native reading/selection/copy commands, but
   # Enter belongs to the dialog's Close button rather than a multiline editor.
   class HelpText < EditBox

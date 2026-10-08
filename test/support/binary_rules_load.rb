@@ -105,4 +105,8 @@ module Programs
     Thread.current[:game_room_test_runtime] || (@binary_localization_runtime ||= BinaryRulesLoad.localization_runtime(:pl))
   end
 end
+if ENV['ELTEN_TEST_NATIVE_UI'] == '1'
+  %w[Form ListBox EditBox Button].each { |name| Object.send(:remove_const, name) }
+  require_relative 'background_help_native'
+end
 BinaryRulesLoad.load(File.join(BinaryRulesLoad::ROOT, "__app.rb"))

@@ -13,6 +13,7 @@ require_relative "game_room_presence_identity"
 require_relative "game_room_background"
 require_relative "game_event_protocol"
 require_relative "game_session_contracts"
+require_relative "live_session_content"
 
 # The authoritative, ephemeral state of one Game Room table lives in one
 # discoverable LiveSession.  Every mutation is appended to the session stack;
@@ -26,6 +27,7 @@ class GameRoomLiveSessionStore
   NAMED_SEATS_DISCOVERY_PROTOCOL = 5
   THINKING_TIME_DISCOVERY_PROTOCOL = 6
   CURRENT_DISCOVERY_PROTOCOL = 7
+  CONTENT_DISCOVERY_PROTOCOL = 8
   DISCOVERY_BYTES = 1024
   MAX_OPTIONS_BYTES = 8192
   MAX_CAPACITY = 8
@@ -162,6 +164,7 @@ class GameRoomLiveSessionStore
       "resume_save_id" => resume_save_id.to_s,
       "created_at" => GameRoomClock.now.to_i
     }
+    metadata = content_metadata(metadata)
     discovery = metadata.dup
     discovery.merge!("status" => "waiting", "bot_count" => [[bot_count.to_i, 0].max, maximum - 1].min,
       "player_count" => 1 + [[bot_count.to_i, 0].max, maximum - 1].min, "max_players" => maximum)
@@ -738,14 +741,12 @@ class GameRoomLiveSessionStore
     log_warning("previous game cleanup", table_id, error)
   end
 
-  # Discovery and invitation acceptance must apply the same human + bot limit.
-  # The native capacity alone only counts connected humans.
   def admit_joined_session(table_id, session)
     attach_session(table_id, session)
     snapshot = room_snapshot(table_id)
     status = if snapshot == nil
       :closed
-    elsif (snapshot[:members] - snapshot[:observers]).length + snapshot[:bots].length > snapshot[:table]["max_players"].to_i
+    elsif admission_size(snapshot) > snapshot[:table]["max_players"].to_i
       :full
     else
       :joined
@@ -760,6 +761,20 @@ class GameRoomLiveSessionStore
       log_warning("rejected membership cleanup", table_id, error)
     end
     raise
+  end
+
+  def admission_size(snapshot)
+    table = snapshot.fetch(:table)
+    game = admission_game(table)
+    count_bots = !game || game.admission_counts_bots?(game.options_from_json(table['game_options'])) != false
+    (snapshot[:members] - snapshot[:observers]).length + (count_bots ? snapshot[:bots].length : 0)
+  end
+
+  def admission_game(table)
+    @program.send(:game_definition, table['game']) if @program.respond_to?(:game_definition, true)
+  rescue StandardError => error
+    log_warning('admission game resolution', table['__id'], error)
+    nil
   end
 
   def endpoint
@@ -875,6 +890,7 @@ class GameRoomLiveSessionStore
     @mutex.synchronize do
       @sessions[table_id] = session
       room_state(table_id).attachment = attachment
+      room_state(table_id).content = session_content(session)
       @inactive_rooms.delete(table_id)
       @native_session_ids[session.id.to_s] = table_id if session.respond_to?(:id)
     end
@@ -1046,7 +1062,7 @@ class GameRoomLiveSessionStore
   def supported_metadata?(metadata)
     metadata.is_a?(Hash) &&
       metadata["kind"].to_s == KIND &&
-      [PROTOCOL, FEATURE_DISCOVERY_PROTOCOL, LIFECYCLE_DISCOVERY_PROTOCOL, NAMED_SEATS_DISCOVERY_PROTOCOL, THINKING_TIME_DISCOVERY_PROTOCOL, CURRENT_DISCOVERY_PROTOCOL].include?(metadata["protocol"].to_i) &&
+      [PROTOCOL, FEATURE_DISCOVERY_PROTOCOL, LIFECYCLE_DISCOVERY_PROTOCOL, NAMED_SEATS_DISCOVERY_PROTOCOL, THINKING_TIME_DISCOVERY_PROTOCOL, CURRENT_DISCOVERY_PROTOCOL, CONTENT_DISCOVERY_PROTOCOL].include?(metadata["protocol"].to_i) &&
       positive_identifier(metadata["table_id"]) != nil
   end
 
@@ -1055,7 +1071,7 @@ class GameRoomLiveSessionStore
   # Keep the complete options (including custom profiles), never substitute
   # defaults just to fit the public description.
   def compact_discovery(metadata)
-    result = metadata.dup
+    result = content_discovery(metadata)
     result.delete('statistics_room_id')
     # Optional roster information must never evict settings or control anchors.
     result.delete('roster') if JSON.generate(result).bytesize > DISCOVERY_BYTES && !result.key?('game_options')

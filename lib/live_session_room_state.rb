@@ -5,7 +5,7 @@ class GameRoomLiveSessionStore
     attr_accessor :records, :record_keys, :message_records, :pending_move,
       :recovered_moves, :stack_cursor, :received_sequences, :private_game_messages,
       :record_generation, :validated_records, :control_lock, :attachment,
-      :io_count, :subscription_count, :public_game_previews
+      :io_count, :subscription_count, :public_game_previews, :content
     attr_reader :clock_revisions
 
     def initialize

@@ -1,0 +1,22 @@
+{
+  "started_at": 1791131398,
+  "players": ["Alice", "bot:123:1:pl37", "bot:123:2:pl44", "bot:123:3:pl42", "bot:123:4:pl10", "bot:123:5:pl27"],
+  "options": {"mode": "deathmatch", "map": "rtr_clocktower", "frag_limit": 10, "deathmatch_professions": 1},
+  "events": [
+    {"event_id": 1600, "action": "dm_profession", "value": "[0,0,\"Alice\",\"berserker\"]", "created_at": 1791131400},
+    {"event_id": 1700, "action": "dm_kill", "value": "1:0:4", "created_at": 1791131415},
+    {"event_id": 1800, "action": "dm_kill", "value": "2:0:2", "created_at": 1791131445},
+    {"event_id": 1900, "action": "dm_kill", "value": "3:0:3", "created_at": 1791131460},
+    {"event_id": 2000, "action": "dm_kill", "value": "4:0:4", "created_at": 1791131472},
+    {"event_id": 2100, "action": "dm_kill", "value": "5:0:2", "created_at": 1791131509},
+    {"event_id": 2200, "action": "dm_kill", "value": "6:0:4", "created_at": 1791131516},
+    {"event_id": 2300, "action": "dm_kill", "value": "7:0:3", "created_at": 1791131518},
+    {"event_id": 2400, "action": "dm_kill", "value": "8:0:2", "created_at": 1791131563},
+    {"event_id": 2500, "action": "dm_kill", "value": "9:2:4", "created_at": 1791131595},
+    {"event_id": 2600, "action": "dm_kill", "value": "10:0:3", "created_at": 1791131622},
+    {"event_id": 2700, "action": "dm_kill", "value": "11:0:2", "created_at": 1791131627}
+  ],
+  "final": {"scores": [10,0,1,0,0,0], "deaths": [0,0,4,3,4,0], "kill_sequence": 11},
+  "observed_damage": {"dealt": [1467,0,56,105,161,0,0,0], "taken": [189,0,850,350,400,0,0,0]},
+  "missing_host_sequences": [9,10]
+}

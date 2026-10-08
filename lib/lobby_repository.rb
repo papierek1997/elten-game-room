@@ -202,8 +202,8 @@ class LobbyRepository
     GameRoomParticipants.bots_for(table_id(row), bot_count(row), names: row["bot_names"])
   end
 
-  def add_bot(row, snapshot: nil)
-    update_bot_count(row, 1, snapshot: snapshot)
+  def add_bot(row, snapshot: nil, &options_update)
+    update_bot_count(row, 1, snapshot: snapshot, &options_update)
   end
 
   def remove_bot(row, snapshot: nil, participant: nil)
@@ -267,7 +267,7 @@ class LobbyRepository
     )
   end
 
-  def update_bot_count(row, difference, snapshot: nil, participant: nil)
+  def update_bot_count(row, difference, snapshot: nil, participant: nil, &options_update)
     id = table_id(row)
     raise ArgumentError, "Invalid table row" if id <= 0
     raise ArgumentError, "Only the table owner may manage computers" if owner_of(row).casecmp(Session.name.to_s) != 0
@@ -308,6 +308,9 @@ class LobbyRepository
       changes['bot_players'] = bots
     end
     changes["bot_names"] = bot_names if current["__discovery_protocol"].to_i >= GameRoomLiveSessionStore::CURRENT_DISCOVERY_PROTOCOL
+    if options_update
+      changes['game_options'] = options_update.call(current, bots_for(current.merge(changes)), activity_subject)
+    end
     updated = @transport.update_room(current, changes, actor: Session.name)
     row.replace(updated) if row.is_a?(Hash)
     current_snapshot.table.replace(updated)

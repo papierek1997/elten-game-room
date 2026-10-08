@@ -13,10 +13,9 @@ app.define_singleton_method(:show_rules_library) { opened << :rules }
 app.define_singleton_method(:show_readme) { opened << :readme }
 app.define_singleton_method(:show_changelog) { opened << :changelog }
 app.send(:open_main_option, statistics)
-app.send(:open_main_option, statistics + 1)
-app.send(:open_main_option, statistics + 2)
-app.send(:open_main_option, statistics + 3)
-app.send(:open_main_option, statistics + 4)
+%w[Settings].concat(["Game rules", "README", "What's new"]).each do |label|
+  app.send(:open_main_option, EltenGameRoom::MAIN_OPTIONS.index(label))
+end
 assert(opened == [:statistics, :settings, :rules, :readme, :changelog], "Adding statistics shifted another menu action")
 GameRoomStatistics::Schema::TABLES.each do |name, schema|
   assert(EltenGameRoom::SERVER_TABLES[name] == schema, "Statistics schema missing from application declaration")

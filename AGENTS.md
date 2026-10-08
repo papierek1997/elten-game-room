@@ -1,5 +1,16 @@
 # Instructions for agents working on ELTEN Game Room
 
+## Unreleased Deathmatch development branch
+
+This checkout is `development/deathmatch`, separate from the stable `main`
+checkout. Follow [DEATHMATCH_DEVELOPMENT.md](docs/DEATHMATCH_DEVELOPMENT.md).
+Deathmatch is not approved for public release. Do not merge it into `main`,
+publish it, sign a public installer, or load it into a running ELTEN without
+an explicit request. Do not alter the stable checkout while working here.
+Ordinary Power Games releases come from `main`, not from this worktree.
+The manifest still identifies the underlying 2.0.4.8/build 247 base; it is
+not evidence that this development tree is the published package.
+
 ## Current contract
 
 - The sources require the final ELTEN 3.0.4 release; the integration contract

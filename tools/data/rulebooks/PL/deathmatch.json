@@ -1,0 +1,451 @@
+{
+  "source": "games/deathmatch.rb",
+  "sections": [
+    {
+      "id": "match",
+      "title": {
+        "pl": "Rozpoczęcie i wygranie meczu"
+      },
+      "paragraphs": [
+        {
+          "pl": "Ctrl+O lub Dodaj komputer otwiera listę poziomów; po dodaniu gra jednorazowo podaje nazwę komputera i jego poziom. Lista uczestników nie pokazuje poziomu. Komputery automatycznie zastępujące odchodzących graczy mają poziom Niemożliwy. Szalony czeka 0,5 sekundy przed strzałem do nowo zauważonego celu i losuje błąd celowania do 5 stopni w każdą stronę. Trudny czeka 1,2 sekundy, a jego błąd celowania może wynosić do 12 stopni w każdą stronę. Błędy celowania są losowane ponownie co 0,6 sekundy; bot strzela tylko wtedy, gdy jego kierunek celowania jest mniej niż 3 stopnie od tak przesuniętego celu. Trudny rozpoczyna atak z prawdopodobieństwem 10%, sprawdzanym raz przy nowym zauważeniu celu, albo odpowiada ogniem temu przeciwnikowi, który zadał mu obrażenia w ciągu ostatnich 6 sekund. Normalny zachowuje się jak Trudny, ale chybia mniej więcej o 10% częściej oraz obraca się i podąża za przeciwnikiem o 10% wolniej. Łatwy ma 200 punktów zdrowia, strzela o połowę rzadziej niż Trudny, obraca się i podąża za przeciwnikiem o 30% wolniej i trafia mniej więcej o 40% rzadziej. Wszystkie poziomy podchodzą do przeciwników tak samo jak Niemożliwy; Trudny, Normalny i Łatwy nie uciekają przed pobliskim przeciwnikiem."
+        },
+        {
+          "pl": "Dodając komputer w poczekalni, wybierz poziom Łatwy, Normalny, Trudny, Szalony lub Niemożliwy osobno dla każdego nowego komputera. Domyślnie wybrany jest Normalny. Komputery na starszych stołach bez zapisanego poziomu nadal mają poziom Niemożliwy, zachowując dotychczasowe zachowanie botów. Stoły zapisane z dawnymi poziomami Łatwy, Średni i Trudny pokazują je teraz jako Trudny, Szalony i Niemożliwy. Wybrany poziom pozostaje przypisany do komputera po odtworzeniu stanu meczu i zmianie gospodarza. Anulowanie wyboru nie dodaje komputera."
+        },
+        {
+          "pl": "Deathmatch to strzelanka czasu rzeczywistego dla od dwóch do ośmiu graczy, z trzema trybami: Deathmatch, Deathmatch drużynowy i Last Man Standing. Możesz grać z ludźmi, botami albo jednocześnie z jednymi i drugimi. W Deathmatchu każdy gra przeciwko każdemu, a pokonanie przeciwnika daje jeden punkt, nazywany fragiem. Wygrywa pierwszy gracz, który osiągnie wybrany limit zabójstw; bez limitu zabójstwa nigdy nie kończą meczu."
+        },
+        {
+          "pl": "Tworząc stół, wybierz tryb i jego limit. Deathmatch pozwala wybrać 10, 20, 50 lub 100 zabójstw albo Bez limitu, każdy może dołączyć do już trwającej gry. Deathmatch drużynowy oferuje 5, 10 lub 20 zabójstw drużyny, a Last Man Standing 5, 10 lub 20 wygranych rund. W każdym trybie domyślna wartość to 10. Widać tylko limit wybranego trybu. Do rozpoczęcia potrzeba co najmniej dwóch graczy; obserwatorzy się nie wliczają. Właściciel może zakończyć mecz bez limitu poleceniem Zakończ grę; czas ani bezczynność nie wyłaniają automatycznie zwycięzcy."
+        },
+        {
+          "pl": "Deathmatch drużynowy ma dwie drużyny, tak jak w oryginalnym RTR. Przy parzystej liczbie graczy właściciel stołu przed startem zatwierdza dwie równe drużyny przyciskiem Zmień drużynę albo Wybierz drużyny losowo. Przy nieparzystej liczbie gra przydziela graczy sama, tak by drużyny różniły się o jedną osobę. Osoba dołączająca w trakcie meczu trafia do mniejszej drużyny. Twoje strzały nie ranią członków drużyny: przelatują przez nich. To różnica względem oryginalnego RTR, w którym można było zranić swojego. Każde zabójstwo liczy się dla drużyny, a wygrywa ta, która pierwsza osiągnie limit zabójstw."
+        },
+        {
+          "pl": "W Deathmatchu i Deathmatchu drużynowym śmierć nie odbiera punktów ani nie eliminuje z gry. Shift+S odczytuje zabójstwa i śmierci aktywnych graczy w Deathmatchu, członków i zabójstwa każdej drużyny w Deathmatchu drużynowym, a wygrane rundy i pozostałe życia w Last Man Standing. Nieaktywni gracze, którzy odeszli, są pomijani. Końcowe wyniki pozostają dostępne po meczu i późniejsze odejścia ich nie zmieniają. Niedokończonego meczu nie można zapisać na później."
+        }
+      ]
+    },
+    {
+      "id": "joining",
+      "title": {
+        "pl": "Dołączanie do trwającego meczu"
+      },
+      "paragraphs": [
+        {
+          "pl": "Możesz wejść do pokoju w trakcie meczu i najpierw obserwować. Aby zagrać, także po powrocie do pokoju, wybierz Dołącz do gry. Dostępnych jest najwyżej osiem miejsc do gry. Najpierw wybierane jest Twoje dawne miejsce, jeśli jest nieaktywne lub steruje nim komputer, potem inne nieaktywne miejsce, a następnie nowe, jeśli jest ich mniej niż osiem. Deathmatch bez limitu pozwala też zastąpić bota przy ośmiu miejscach; nigdy nie wypiera aktywnego człowieka. Samo wejście do pokoju nie dołącza do meczu."
+        },
+        {
+          "pl": "Naciśnij Ctrl+P przy stole, przed meczem lub w jego trakcie, aby otworzyć ustawienia Deathmatcha. Wybierz kategorię, a potem naciśnij Tab, aby przejść do jej opcji. Możesz zmienić dźwięk 3D, włączyć odczyt nazw broni własną syntezą mowy i skonfigurować klawisze areny. Zapisz od razu stosuje Twoje ustawienia osobiste, a Anuluj pozostawia je bez zmian. Podczas otwarcia ustawień mecz trwa dalej, ale Twoje sterowanie areną jest nieaktywne."
+        },
+        {
+          "pl": "Wymienione tu klawisze są domyślne. Otwórz Ctrl+P i wybierz Konfiguracja klawiszy, aby zmienić klawisze ruchu, obrotu, ataku, skoku, przeładowania, wyboru broni i umiejętności profesji. Skróty informacyjne, takie jak X, B, V i Shift+S, pozostają stałe."
+        },
+        {
+          "pl": "Każdy dołączający lub wracający człowiek zaczyna od nowa: zero zabójstw, zero śmierci i zero wygranych rund, a profesję wybiera ponownie. Przed wejściem na arenę zaczekaj na potwierdzenie. Pozostali zachowują pozycje i wyniki; mecz nie zaczyna się od nowa. W Deathmatchu drużynowym nowy gracz trafia do mniejszej aktywnej drużyny bez przestawiania pozostałych. W Last Man Standing osoba dołączająca w trakcie rundy lub dziesięciosekundowej przerwy czeka do następnej rundy i słyszy o tym komunikat. Podczas dołączania lub odejścia mecz na chwilę się zatrzymuje, aż gospodarz potwierdzi zmianę."
+        },
+        {
+          "pl": "Jeśli tuż przed odejściem grają co najmniej trzy osoby, postać odchodzącego gracza i jej bieżący wynik znikają bez zastępstwa botem. Przy dokładnie dwóch aktywnych osobach bot przejmuje postać, wynik i pozostałe życia odchodzącego gracza. Dotyczy to także osób, które dołączyły później. Człowiek przejmujący później to miejsce i tak zaczyna od zera. Odejścia są obsługiwane automatycznie; przekazywanie gospodarza i zamykanie stołu zachowują dotychczasowe polecenia."
+        }
+      ]
+    },
+    {
+      "id": "professions",
+      "title": {
+        "pl": "Profesje"
+      },
+      "paragraphs": [
+        {
+          "pl": "Po zatwierdzeniu profesji Enterem lub wybraniu Żołnierza Escapem fokus od razu wraca na pole areny. Dotyczy to także ponownego wyboru po powrocie do gry lub na początku rundy LMS; możesz poruszać się lub atakować bez zamykania okna."
+        },
+        {
+          "pl": "W nowym meczu każdy gracz-człowiek wybiera profesję przed pierwszym pojawieniem się na arenie: Żołnierz, Berserker, Partyzant lub Najemnik. W oknie gry pojawia się lista. Strzałki w górę i w dół odczytują każdą profesję wraz z jednozdaniowym opisem, a Enter zatwierdza wybór. Na początku zaznaczony jest Żołnierz; Escape również wybiera Żołnierza. Przejście do czatu lub innej kontrolki niczego nie wybiera, a lista czeka na Twój powrót. Dopóki nie zatwierdzisz wyboru, nie pojawiasz się na arenie: nie możesz się ruszać ani zostać trafiony, radar i lokalizator V Cię nie znajdują, a mecz trwa dla pozostałych. Profesja obowiązuje przez cały mecz, także po odrodzeniu i w kolejnych rundach Last Man Standing. Po odejściu i ponownym dołączeniu albo po dołączeniu do trwającego meczu wybierasz ją od nowa. Boty są zawsze Żołnierzami. W meczu rozpoczętym we wcześniejszej wersji gry nie ma wyboru i wszyscy grają jako Żołnierze."
+        },
+        {
+          "pl": "Shift+S podaje profesję każdego gracza po jego nazwie, a jeśli ktoś jeszcze wybiera, mówi „wybiera profesję”. H odczytuje Twoje zdrowie wraz z maksimum Twojej profesji, na przykład 125 z 125 punktów zdrowia u Najemnika, a podczas zatrucia dodaje „Trwa zatrucie”. Pomoc w grze wymienia klawisze umiejętności tylko wtedy, gdy Twoja profesja ma umiejętność."
+        },
+        {
+          "pl": "Pięści, nóż, SOSS-90, Doom-90 i strzelba są wspólne dla wszystkich profesji. Żołnierz używa też MK-14, MP-5, AK-47, M16 i MJ420; Berserker MK-14, M-60, MP-5, AK-47 i M16; Najemnik MK-14, M-60, MG-4, Goliata i AK-47; Partyzant łuku, rewolweru, snajperki i noży do rzucania, bez broni automatycznej. Zaczynasz z pięściami, nożem i wybraną bronią startową: łukiem u Partyzanta, a u pozostałych z MK-14. Każda broń zachowuje swój klawisz cyfry, a broń profesji zajmuje klawisz zwolniony przez broń, której ta profesja nie używa: 1 MK-14 lub łuk, 2 M-60 lub rewolwer, 3 SOSS-90, 4 MG-4 lub snajperka, 5 pięści, 6 Doom-90, 7 strzelba, 8 MP-5, Goliat lub noże do rzucania, 9 AK-47, 0 nóż, minus M16 i znak równości MJ420. Klawisz bez broni dla Twojej profesji niczego nie robi. Nawiasy kwadratowe i kółko myszy przełączają tylko posiadaną broń. W Ctrl+P przy każdym klawiszu broni podano, co wybiera on w poszczególnych profesjach."
+        },
+        {
+          "pl": "Żołnierz: 100 punktów zdrowia, prędkość 6 metrów na sekundę, a prezent ze zdrowiem dodaje 25 punktów. Wszechstronny wojownik z karabinami szturmowymi, bez specjalnej umiejętności."
+        },
+        {
+          "pl": "Berserker: 100 punktów zdrowia i prędkość 6 metrów na sekundę, ale prezent ze zdrowiem dodaje tylko 5 punktów. Przeładowanie trwa o 20% krócej poniżej 75 punktów zdrowia, o 50% krócej poniżej 50 i o 70% krócej poniżej 30; decyduje zdrowie w chwili rozpoczęcia przeładowania. Poniżej 50 punktów zdrowia otrzymujesz o 20% mniej obrażeń, w zaokrągleniu w górę do pełnej liczby, i tylko Ty słyszysz bicie swojego serca. Pięści i nóż zadają o 25% więcej obrażeń. Każde zabójstwo przywraca 40 punktów zdrowia poniżej 10 punktów, 30 poniżej 40, 20 poniżej 100, a w pozostałych przypadkach 10, i daje 3 sekundy szału z prędkością większą o 20%; pozostali gracze słyszą ryk w Twoim miejscu."
+        },
+        {
+          "pl": "Bicie serca Berserkera zachowuje wysokość dźwięku i przyspiesza wraz ze spadkiem zdrowia. Każde nagrane uderzenie jest odtwarzane w całości, bez zapętlania oryginalnego nagrania wielu uderzeń. Bicie serca milknie przy 50 lub więcej punktach zdrowia oraz po śmierci."
+        },
+        {
+          "pl": "Odstęp między początkami uderzeń serca maleje liniowo od 0,85 sekundy przy 49 punktach zdrowia do 0,33 sekundy przy 1 punkcie zdrowia i jest ustalany ponownie przed każdym uderzeniem. Dźwięk dochodzi ze środka, korzysta z ustawionej głośności gry i milknie również podczas wstrzymania klienta."
+        },
+        {
+          "pl": "Szarża Berserkera: z wybranymi pięściami lub nożem naciśnij M, aby w 0,2 sekundy przemieścić się o 5 jednostek mapy do przodu, raz na 8 sekund. Ściana, drzwi lub przeszkoda wcześniej zatrzymują szarżę, a w jej trakcie nie możesz atakować. Pozostali gracze słyszą tupnięcie. W trakcie szarży i przez 0,5 sekundy po niej otrzymujesz połowę obrażeń, w zaokrągleniu w górę. Jeśli szarża doprowadzi Cię na odległość najwyżej 1,5 jednostki mapy od przeciwnika i nic was nie dzieli, najbliższy taki przeciwnik zostaje ogłuszony i przez 0,5 sekundy nie może atakować; oboje słyszycie dźwięk ogłuszenia w jego miejscu. Jedna szarża ogłusza najwyżej jednego przeciwnika i tylko raz. Szarży możesz użyć także do ucieczki. Jeśli szarża nie jest gotowa, trzymasz inną broń albo jesteś w powietrzu, usłyszysz powód i nic się nie stanie."
+        },
+        {
+          "pl": "Partyzant: 100 punktów zdrowia, prędkość 7,1 metra na sekundę, a prezent ze zdrowiem dodaje 25 punktów i dodatkowo leczy zatrucie. Naciśnij M, aby odskoczyć w lewo, albo kropkę, aby odskoczyć w prawo: w 0,2 sekundy przemieszczasz się o 5 jednostek mapy w bok względem kierunku, w którym patrzysz. Oba kierunki mają wspólny, czterosekundowy czas odnowienia. Ściana lub przeszkoda wcześniej zatrzymują odskok, a w jego trakcie nie możesz strzelać. Na początku słyszysz odgłos wybicia, a na końcu zwykły krok przy lądowaniu. Jeśli odskok nie jest gotowy albo jesteś w powietrzu, usłyszysz powód i nic się nie stanie."
+        },
+        {
+          "pl": "Łuk to broń startowa Partyzanta: 30 punktów obrażeń i zatrucie, zasięg 40, jedna strzała co 2,5 sekundy, razem 30 strzał i brak przeładowania; prezent dodaje 10 strzał. Gdy kolejna strzała jest gotowa, słyszysz naciąganie łuku, także po przełączeniu na gotowy łuk. Strzała nie trafia natychmiast: leci z prędkością 30 jednostek mapy na sekundę, czyli około 1,2 sekundy na pełnym zasięgu, więc poruszający się cel może zejść z jej toru. Ściany, drzwi, przeszkody i granica mapy zatrzymują ją z osobnym odgłosem uderzenia. Dźwięk lotu jest taki sam bez względu na to, czy strzała trafi, czy chybi, i jest zgrany tak, by kończył się w chwili dotarcia strzały. Zatrucie działa dopiero po dotarciu strzały."
+        },
+        {
+          "pl": "Rewolwer: 37 punktów obrażeń, zasięg 25, strzał co 0,7 sekundy, 6 nabojów w bębenku, razem 36 i przeładowanie trwające 2,5 sekundy; prezent dodaje 3 bębenki. Snajperka: 49 punktów obrażeń, zasięg 70, strzał co 1,95 sekundy, 5 nabojów w magazynku, razem 20 i przeładowanie trwające 4,3 sekundy; prezent dodaje 3 magazynki. Snajperka nie strzela, gdy się poruszasz lub odskakujesz, więc do strzału musisz stanąć; obracać się możesz. Jej strzał słychać mniej więcej dwa razy dalej niż strzały innych broni palnych. Noże do rzucania: 40 punktów obrażeń, zasięg 15, rzut co 0,6 sekundy, 5 noży pod ręką, razem 15 i 1 sekunda na sięgnięcie po kolejne pięć; prezent dodaje 15 noży. Rzut wydaje świst słyszalny dla innych graczy, a trafienie nożem ma osobny odgłos dźgnięcia. Strzały z łuku i noże do rzucania nigdy nie dają rykoszetów. Cztery bronie Partyzanta mają własny odgłos pustej broni."
+        },
+        {
+          "pl": "Trafienie z łuku zatruwa cel na 10 sekund: 5 punktów obrażeń co 2 sekundy, razem 25. Kolejne trafienie odlicza 10 sekund od nowa, zamiast dodawać drugie zatrucie, więc trucizna nigdy nie działa dłużej niż 10 sekund. Trucizna działa na każdą profesję; Berserker poniżej 50 punktów zdrowia i okopany Najemnik otrzymują od niej zmniejszone obrażenia: 4 zamiast 5. Zabójstwo trucizną daje Partyzantowi, który wystrzelił strzałę, punkt za zabójstwo i komunikat o pokonaniu, a w Last Man Standing odbiera ofierze życie, dokładnie jak zwykłe zabójstwo. Ofiara słyszy „Trafia cię trucizna” po trafieniu i „Trucizna przestała działać”, gdy zatrucie zostanie wyleczone lub wygaśnie, a H dodaje „Trwa zatrucie”. Tylko zatruwający Partyzant słyszy każde tyknięcie trucizny, dobiegające z miejsca ofiary, co pomaga ją tropić. Gdy trucizna wygaśnie naturalnie po ostatnich obrażeniach, ofiara i ten Partyzant słyszą krótki dźwięk. Zatrucie kończą też śmierć, odrodzenie, prezent ze zdrowiem zebrany przez zatrutego Partyzanta oraz odejście zatruwającego Partyzanta z meczu. Nie ma asyst."
+        },
+        {
+          "pl": "Najemnik: 125 punktów zdrowia, prędkość 4,8 metra na sekundę, a prezent ze zdrowiem dodaje 25 punktów. Kolejne prezenty z posiadaną już bronią dają mu dwa razy więcej amunicji. Po sekundzie stania w miejscu, przy czym obracać się wolno, okopuje się i otrzymuje o 25% mniej obrażeń, w zaokrągleniu w górę do pełnej liczby; pozostali gracze słyszą odgłos okopywania w jego miejscu. Ruch, skok lub odrodzenie kończą okopanie."
+        },
+        {
+          "pl": "Kroki i lądowania słychać u innych graczy do odległości zależnej od profesji idącego, po czym cichną całkowicie: 30 jednostek mapy u Żołnierza i Berserkera, 40 u Najemnika i 21 u Partyzanta. Z bliska kroki są tak samo głośne. Radar nadal normalnie wykrywa Partyzanta. W meczu bez profesji kroki wszystkich mają zasięg Żołnierza."
+        },
+        {
+          "pl": "Część zmian broni dotyczy wszystkich, także w meczach bez profesji. Pięści i nóż sięgają na 5 jednostek mapy. Doom-90 zadaje 25 punktów obrażeń, ma 50 nabojów w magazynku, razem 450, i strzela co 0,5 sekundy. MG-4 ma na początku 5 magazynków, a kolejny prezent z tą bronią dodaje 5 następnych. Dawna Uncle-Susi nazywa się teraz Goliat: 15 punktów obrażeń, strzał co 0,13 sekundy, 100 nabojów w magazynku, razem 300, przeładowanie trwające 3,2 sekundy i zasięg 40. W meczach z profesjami MG-4 i Goliat należą wyłącznie do Najemnika."
+        }
+      ]
+    },
+    {
+      "id": "maps",
+      "title": {
+        "pl": "Wybór mapy i odgłosy otoczenia"
+      },
+      "paragraphs": [
+        {
+          "pl": "Przy tworzeniu stołu mapy zapisane w edytorze map Deathmatcha pojawiają się za oryginałami z dopiskiem (moja mapa). Ich treść jest dołączana do stołu, więc pozostali gracze, także dołączający później, nie potrzebują pliku twórcy. Shift+C w edytorze podaje dostępność gry przez sieć oraz rozmiar po kompresji i limit 3072 bajtów; mapa musi też mieć najwyżej 65536 pól i osiem poprawnych miejsc startowych. Aby użyć innej własnej mapy lub zmienionego pliku, utwórz nowy stół."
+        },
+        {
+          "pl": "Opcja Mapa zawiera 41 map: 39 oryginalnych map RTR, Clocktower wider oraz Arena (legacy), czyli wcześniejszą arenę Power Games. Clocktower wider to osobny wariant z poszerzonymi wąskimi przejściami; oryginalny Clocktower pozostaje bez zmian. Mapy są ułożone alfabetycznie według oryginalnych nazw. Każdy wpis podaje zalecaną liczbę graczy lub jej zakres, na przykład dla Clocktower od 2 do 6 osób. To wskazówka, a nie ograniczenie dołączania. Gdy nazwy się powtarzają, nazwa pliku źródłowego w nawiasie pozwala je odróżnić. Domyślnie wybrana jest oryginalna Arena z RTR, a nie Arena (legacy). Małe mapy testowe sizemap i squaremap nie są już dostępne na liście, ponieważ są zbyt ciasne do zwykłej walki. Wcześniej rozpoczęte mecze na tych mapach nadal można wczytać."
+        },
+        {
+          "pl": "Porównaj echolokację kroków na mapach Clocktower i Clocktower wider."
+        },
+        {
+          "pl": "Odgłos kroków zależy od zaimportowanego rodzaju podłoża i korzysta z dostępnych oryginalnych nagrań RTR. Podłoża bez pasującego nagrania używają zastępczego odgłosu kroków. Mapy odtwarzają też przestrzenne odgłosy otoczenia tam, gdzie są dostępne oryginalne nagrania. Nie wszystkie oryginalne odgłosy otoczenia zostały dołączone. Kroki innych graczy stają się głośniejsze, gdy się zbliżają, a przy dużej odległości cichną całkowicie."
+        },
+        {
+          "pl": "W słuchawkach dźwięk 3D (HRTF, z biblioteki Steam Audio ELTEN-a) rozmieszcza dźwięki świata wokół głowy. Te z tyłu są nieco cichsze i bardziej głuche. Poruszający się dźwięk płynnie przechodzi do nowego kierunku w ciągu 50 milisekund zamiast przeskakiwać, a dźwięki bliższe niż 3 jednostki mapy są stopniowo przyciągane ku środkowi głowy, więc pojedynczy krok tuż obok nie brzmi już jak duży skok. Dźwięk 3D jest domyślnie włączony. Shift+H przełącza go w Deathmatchu, Last Man Standing i u obserwatorów; gracze Deathmatcha drużynowego używają do tego Ctrl+P, ponieważ ich Shift+H odczytuje zdrowie drużyny. Wybór zostaje zapamiętany. Twoje strzały i przeładowania brzmią na środku, ale rykoszety dochodzą z miejsca uderzenia. Bez Steam Audio używana jest panorama stereo, z cichszymi i niższymi dźwiękami z tyłu."
+        },
+        {
+          "pl": "Echolokacja moich kroków dodaje do Twoich kroków i lądowań kierunkowe odbicia od pobliskich ścian oraz zamkniętych drzwi. W korytarzu każda boczna ściana daje osobne odbicie, a otwarte przejścia przepuszczają dźwięk. To nie radar; nie ma też nowego klawisza wydającego dźwięk podczas stania. W Ctrl+P wybierz Dźwięk, aby wyłączyć echolokację lub ustawić Siłę echa na 0, 3, 6, 9 albo 12 dB; domyślnie jest włączona z siłą +6 dB. Zmiany działają od razu po wybraniu Zapisz. Echolokacja działa niezależnie od przełącznika dźwięku 3D, ale również wymaga Steam Audio. Bez tego silnika lub po wyłączeniu echolokacji własne kroki zachowują wcześniejsze brzmienie na środku. Dźwięki innych graczy, Twoje strzały i przeładowania pozostają bez zmian."
+        },
+        {
+          "pl": "Odbicia od ścian dla głuchych nagrań kroków mogą być rozjaśniane, aby ułatwić słyszenie pobliskich ścian, bez zmiany oryginalnego odgłosu kroku, odbić od zamkniętych drzwi ani ustawienia Siła echa."
+        },
+        {
+          "pl": "Dźwięki zza ścian i filarów są przytłumione: ściana o grubości jednej jednostki mapy ścisza je mniej więcej o jedną czwartą i sprawia, że brzmią bardziej głucho, a grubsza ściana tłumi je mocniej, ale nigdy nie wycisza ich całkowicie. Zamknięte drzwi tłumią mniej więcej o połowę słabiej niż taka ściana, a otwarte wcale. Ściany i drzwi nigdy nie tłumią pingów radaru ani dźwięku namierzania klawiszem V."
+        },
+        {
+          "pl": "Port zawiera automatyczne drzwi i prezenty do zebrania, ale nie odtwarza wszystkich interakcji z RTR. Pozostałe obiekty map nadal są nieinteraktywnymi elementami otoczenia. Zaimportowane odgłosy otoczenia są niezależne od prezentów; brakujące oryginalne nagrania drzwi zastępują domyślne odgłosy drzwi."
+        }
+      ]
+    },
+    {
+      "id": "doors",
+      "title": {
+        "pl": "Automatyczne drzwi"
+      },
+      "paragraphs": [
+        {
+          "pl": "Oryginalne przejścia z drzwiami są początkowo zamknięte. Próba wejścia w drzwi otwiera je automatycznie i od razu pozwala przejść; nie ma osobnego klawisza interakcji ani potrzeby czekania na koniec dźwięku otwierania. W tym porcie drzwi zamykają się same po około 1,616 sekundy. To przybliżenie 101 aktualizacji oryginału po 16 ms, a nie pomiar stałego czasu w RTR."
+        },
+        {
+          "pl": "Stanie w przejściu lub przejście przez już otwarte drzwi nie rozpoczyna od nowa odliczania do ich zamknięcia. Zamknięte drzwi blokują radar celowania, a otwarte nie. Zwykłe strzały zatrzymują się jednak na polach oryginalnych drzwi nawet wtedy, gdy drzwi są otwarte. To nietypowe rozróżnienie wynika ze sprawdzonej logiki strzelania RTR."
+        }
+      ]
+    },
+    {
+      "id": "presents",
+      "title": {
+        "pl": "Prezenty, zdrowie i znajdowana broń"
+      },
+      "paragraphs": [
+        {
+          "pl": "Mapa określa liczbę miejsc na prezenty: od 0 do 128. Pierwsze losowe prezenty pojawiają się po upływie ponad 30 sekund nowego meczu. Zebrany prezent wraca po ponad 30 sekundach, w nowo wylosowanym miejscu i z nową nagrodą. Kilka prezentów może leżeć w tym samym miejscu. Mapy z zerową liczbą miejsc, w tym Arena (legacy), nie mają prezentów ani przedmiotów pozostawianych po śmierci."
+        },
+        {
+          "pl": "Podejdź do prezentu na odległość mniejszą niż dwie jednostki mapy, aby zebrać go automatycznie, także podczas skoku. Nie potrzeba klawisza podnoszenia. Prezent ze zdrowiem dodaje 25 punktów, a Berserkerowi 5, i może zwiększyć zdrowie powyżej maksimum Twojej profesji; nie przywraca po prostu pełnego zdrowia. Zwykłe prezenty nie dają pancerza, większej prędkości ani podwójnych obrażeń."
+        },
+        {
+          "pl": "Prezent z bronią odblokowuje tę broń, ale nie wybiera jej automatycznie. Ponowne zebranie tej samej broni palnej dodaje właściwą dla niej liczbę magazynków, a nie naboje do załadowanego magazynka; Najemnik dostaje ich dwa razy więcej. Prezenty z pięściami lub nożem znikają bez nagrody. W meczu z profesjami losowy prezent z bronią daje broń z listy profesji zbierającego, ustaloną przy zebraniu na podstawie wspólnego kodu prezentu, więc różne profesje mogą dostać z tego samego prezentu różną broń. Upuszczonej broni, której Twoja profesja nie używa, nie zbierzesz i nie usłyszysz o niej komunikatu. W meczu bez profesji losowe prezenty korzystają z identyfikatorów broni od 0 do 11, więc Goliat nie jest tam zwykłą losową nagrodą."
+        },
+        {
+          "pl": "Na mapach z miejscami na prezenty pokonany gracz może pozostawić wybraną broń w miejscu śmierci, zaokrąglonym do siatki mapy. Przedmiot zajmuje jedno z istniejących miejsc na prezenty i może zastąpić inny prezent; nie tworzy dodatkowego miejsca."
+        }
+      ]
+    },
+    {
+      "id": "arena",
+      "title": {
+        "pl": "Poruszanie się i odnajdywanie przeciwników"
+      },
+      "paragraphs": [
+        {
+          "pl": "Wybrana mapa określa układ terenu i rodzaje podłoża. Pełne ściany i przeszkody blokują ruch oraz strzały. Przy próbie wejścia w ścianę lub przekroczenia granicy mapy usłyszysz oryginalny odgłos kontaktu ze ścianą z RTR. Gdy idziesz ukosem na ścianę, przesuwasz się wzdłuż niej z pełną prędkością, bez zwalniania; oryginalny RTR w takiej sytuacji zatrzymuje postać. Korzystaj ze słuchawek, aby śledzić kroki i strzały wokół siebie."
+        },
+        {
+          "pl": "Przytrzymaj W lub strzałkę w górę, aby iść do przodu, S lub strzałkę w dół, aby cofać się, A, aby iść w lewo, albo D, aby iść w prawo. Kierunki ruchu zależą od tego, w którą stronę patrzysz. Jedno naciśnięcie J lub strzałki w lewo obraca dokładnie o 1 stopień w lewo, a L lub strzałki w prawo dokładnie o 1 stopień w prawo. Przytrzymanie tych klawiszy po 0,12 sekundy rozpoczyna płynny obrót, który przez kolejne 0,5 sekundy przyspiesza od 90 do 459 stopni na sekundę, a potem utrzymuje tę prędkość. Zwolnienie klawisza lub zmiana kierunku zeruje przyspieszenie. U obraca o 45 stopni w lewo, a O o 45 stopni w prawo. Przytrzymanie U lub O dalej obraca co 45 stopni z prędkością około 185 stopni na sekundę; Shift+U i Shift+O obracają co 90 stopni z tą samą prędkością. Q obraca do następnego głównego kierunku świata przeciwnie do ruchu wskazówek zegara, a E zgodnie z nim. Są to kierunki bezwzględne, a nie obroty o 90 stopni względem bieżącego kierunku: z 45 stopni Q obraca na północ, a E na wschód. Przecinek obraca Cię dokładnie o 180 stopni, na przykład z 1 na 181 stopni albo z 50 na 230 stopni."
+        },
+        {
+          "pl": "Gdy podczas przytrzymywania J, L, strzałki w lewo lub w prawo przeciwnik możliwy do trafienia znajdzie się na linii strzału, gra zatrzyma obrót na 0,195 sekundy, a potem wznowi go od małej prędkości. Nie ustawia celownika automatycznie na przeciwniku. Krótkie naciśnięcie nadal pozwala na precyzyjną korektę o jeden stopień. To hamowanie nie dotyczy myszy ani obrotów klawiszami U, O, Q i E. Wyłączenie wspomagania celowania w kategorii Ogólne pod Ctrl+P usuwa to hamowanie, przyspieszanie i sygnał namierzenia: J, L i strzałki obracają wtedy o 1 stopień na naciśnięcie, a po przytrzymaniu, po 0,12 sekundy, ze stałą prędkością 185 stopni na sekundę, a podczas celowania dalej słychać zwykły ping radaru."
+        },
+        {
+          "pl": "Żołnierz i Berserker poruszają się z prędkością sześciu metrów na sekundę, Partyzant 7,1, a Najemnik 4,8; szał Berserkera dodaje 20%. Ruch po przekątnej nie zwiększa prędkości."
+        },
+        {
+          "pl": "W systemie Windows poruszaj myszą w lewo lub w prawo, aby obracać postać, i naciskaj lub przytrzymuj lewy przycisk myszy, aby strzelać. Prawy przycisk myszy przeładowuje wybraną broń palną. Obrót kółka myszy w górę wybiera poprzednią broń, a w dół następną. Nadal możesz korzystać z klawiatury. Gra zwalnia mysz po przejściu z pola areny do pomocy, czatu lub innego okna. Przed powrotem do gry puść przytrzymywany przycisk myszy."
+        },
+        {
+          "pl": "Gdy nie żyjesz, a fokus nadal znajduje się na polu areny, mysz pozostaje przechwycona, także podczas oczekiwania na następną rundę LMS. Ruchy myszy, kliknięcia i obroty kółka są odrzucane, a nie odkładane do wykonania po odrodzeniu. Czat, pomoc, menu i inne okno nadal zwalniają mysz. Po odrodzeniu puść przytrzymywany przycisk myszy i naciśnij go ponownie, aby wykonać akcję."
+        },
+        {
+          "pl": "Naciśnij B, aby usłyszeć współrzędne zaokrąglone do pełnych jednostek mapy, a po nich słowa twoja pozycja, albo Z, aby sprawdzić kierunek patrzenia. Północ to 0 stopni, wschód to 90 stopni, południe to 180 stopni, a zachód to 270 stopni. Po każdym obrocie klawiszem U, O, Shift+U, Shift+O, Q, E lub przecinkiem gra podaje najbliższy z ośmiu kierunków świata, na przykład północny wschód; kolejny obrót przerywa poprzedni komunikat. Naciśnij V, aby usłyszeć nazwę i odległość najbliższego żywego przeciwnika w pełnych metrach oraz dźwięk w miejscu, w którym stoi. Przy dźwięku 3D słychać go z tego kierunku wokół Ciebie, w którym jest przeciwnik; przy panoramie stereo słychać go z lewej lub prawej strony i brzmi niżej, gdy przeciwnik jest za Tobą. Dźwięk cichnie z odległością. Zanim strzelisz, obróć się w stronę przeciwnika i wyceluj."
+        },
+        {
+          "pl": "Lokalizatora pod V możesz użyć raz na 15 sekund. Jeśli naciśniesz V wcześniej, usłyszysz liczbę pozostałych sekund, zaokrągloną w górę, bez informacji o przeciwniku i bez dźwięku namierzania. Odliczanie zaczyna się dopiero po skutecznym odczycie; brak żywych przeciwników go nie rozpoczyna. Śmierć i odrodzenie nie zerują tego czasu oczekiwania."
+        },
+        {
+          "pl": "Klawisze gry działają tylko wtedy, gdy fokus znajduje się na polu areny. Pisanie na czacie lub korzystanie z innej kontrolki nie powoduje ruchu, obrotu ani strzelania. Po powrocie na arenę zwolnij przytrzymywane klawisze gry i naciśnij je ponownie. Mecz trwa także wtedy, gdy korzystasz z czatu."
+        }
+      ]
+    },
+    {
+      "id": "combat",
+      "title": {
+        "pl": "Strzelanie, przeładowanie i powrót po śmierci"
+      },
+      "paragraphs": [
+        {
+          "pl": "Efekt śmierci w ciągu 0,25 sekundy obniża głośność świata do 30% i włącza filtr dolnoprzepustowy o częstotliwości 500 Hz. Po odrodzeniu normalny dźwięk wraca w ciągu 0,3 sekundy. Jeśli ściana już powoduje niższą częstotliwość odcięcia filtra, pozostaje ta niższa wartość; efekty nie dodają drugiego filtra do tego samego dźwięku."
+        },
+        {
+          "pl": "Zaczynasz z pięściami, nożem i wybraną bronią startową swojej profesji. Naciśnij lewy nawias kwadratowy [, aby wybrać poprzednią posiadaną broń, albo prawy nawias kwadratowy ], aby wybrać następną. Wybór zapętla się i pomija broń, której jeszcze nie masz. Każda broń zachowuje własną amunicję w magazynku i liczbę magazynków. Gra ogłasza znalezienie nowej broni, ale nie zastępuje nią broni w rękach. Naciśnij X, aby usłyszeć tylko amunicję w magazynku i liczbę magazynków, na przykład: Amunicja 50, 2 magazynki. Naciśnij Shift+X, aby usłyszeć tylko nazwę wybranej broni. Broń do walki wręcz nie potrzebuje amunicji. Broń ma też domyślne klawisze, niezależne od kolejności znalezienia. Rozdział Profesje podaje je dla każdej profesji. W meczu bez profesji zaczynasz z MK-14, a klawisze to: 1 MK-14, 2 M-60, 3 SOSS-90, 4 MG-4, 5 pięści, 6 Doom-90, 7 strzelba, 8 MP-5, 9 AK-47, 0 nóż, minus M16, znak równości MJ420. Używaj rzędu cyfr nad literami, bez klawiszy modyfikujących. Wybranie nieposiadanej broni niczego nie zmienia."
+        },
+        {
+          "pl": "Wybranie broni klawiszem z rzędu cyfr, nawiasem kwadratowym albo kółkiem myszy odtwarza nagranie jej nazwy. Goliat i bronie Partyzanta nie mają nagranej nazwy, więc dla nich gra odczytuje nazwę i amunicję. Kolejny wybór przerywa poprzednią nazwę. Jeśli dźwięki gry są wyciszone lub w Ctrl+P włączono Czytaj nazwy broni moją syntezą mowy, gra zamiast nagrania odczytuje nazwę broni i amunicję."
+        },
+        {
+          "pl": "Atakuj wybraną bronią klawiszem K, lewym Ctrl, prawym Ctrl lub lewym przyciskiem myszy. Przytrzymaj przycisk, aby prowadzić ogień z broni automatycznej. SOSS-90, Doom-90, strzelba i cztery bronie Partyzanta strzelają raz na naciśnięcie: zwolnij przycisk i naciśnij go ponownie, gdy broń będzie gotowa. Przy pięściach lub nożu przytrzymaj go przez krótką chwilę, aby dokończyć jeden zamach, a przed kolejnym atakiem zwolnij. Zbyt wczesne zwolnienie anuluje zamach."
+        },
+        {
+          "pl": "Amunicja jest ograniczona. MK-14 ma początkowo 50 załadowanych nabojów i licznik magazynków równy 4: magazynek w broni oraz trzy zapasowe. Odczytywana liczba magazynków obejmuje bieżący magazynek, więc 1 oznacza brak zapasu do kolejnego przeładowania. Naciśnij R, lewy Shift, prawy Shift lub prawy przycisk myszy, aby przeładować broń palną z niepełnym magazynkiem; wymaga to liczby magazynków większej niż 1 i zużywa jeden magazynek. Ta broń nie może strzelać do zakończenia przeładowania. W trakcie przeładowania możesz wybrać inną broń; przeładowanie i odliczanie do kolejnego ataku danej broni trwają także po jej odłożeniu. Ponowne zebranie tej samej broni palnej uzupełnia zapas magazynków właśnie do niej."
+        },
+        {
+          "pl": "Czasy broni korzystają z dotychczasowego przybliżenia portu: 16 ms na jedną aktualizację oryginału. Na przykład odstęp między strzałami MK-14 wynosi 160 ms, przeładowanie trwa 3216 ms, a zamach w walce wręcz wymaga około 144 ms przed trafieniem. To czasy portu, a nie pomiary adaptacyjnego zegara RTR. Oryginalna zmiana kierunku patrzenia po strzale nie jest odtworzona."
+        },
+        {
+          "pl": "Naciśnij spację, aby wykonać jeden skok. W powietrzu możesz chodzić i obracać się, ale nie możesz strzelać, a zwykłe pociski przelatują pod tobą. Ściany i filary nadal blokują ruch. Usłyszysz odgłos wybicia oraz krok przy lądowaniu. Po lądowaniu trzeba odczekać krótką chwilę przed następnym skokiem. Zwolnij spację i naciśnij ją ponownie, aby znowu skoczyć; jej przytrzymanie nie powtarza skoków."
+        },
+        {
+          "pl": "Każdy widoczny, żywy przeciwnik stojący na ziemi ma osobny przestrzenny ping radaru: przed Tobą, do 90 stopni w lewo lub w prawo i w odległości do 40 jednostek mapy; za Tobą, w odległości do 10 jednostek. Ściany, filary i zamknięte drzwi blokują wykrywanie. Wszystkich przeciwników spełniających te warunki słychać równocześnie, każdego w jego własnym położeniu. Gdy obracasz się w stronę jednego z nich, jego ping przesuwa się na środek. Pingi z przodu cichną z każdym pełnym metrem odległości, lecz pozostają słyszalne przy 40 jednostkach. Do 20 stopni od kierunku patrzenia każdy ping z przodu stopniowo przyspiesza w miarę obracania się w jego stronę: od jednego impulsu co 0,304 sekundy do jednego co 0,12 sekundy. Pingi z tyłu są przytłumione, zachowują oryginalną wysokość dźwięku i powtarzają się co 0,304 sekundy. Ping wskazuje kierunek, a nie dokładne wycelowanie ani zasięg broni: każda broń zachowuje własny zasięg strzału, a ping przeciwnika z przodu brzmi niżej, gdy ten przeciwnik znajduje się poza zasięgiem wybranej broni. W Deathmatchu drużynowym przeciwników oznacza ping wroga, a każdego sojusznika osobny ping sojusznika, z tymi samymi zasadami wykrywania z przodu i z tyłu oraz odstępami między impulsami; V namierza tylko przeciwników. Radar działa podczas przeładowania, przy pustym magazynku i podczas Twojego skoku. Przeładowanie broni innych graczy jest cichsze niż pozostałe dźwięki broni i przestaje być słyszalne od 36 jednostek mapy."
+        },
+        {
+          "pl": "Gdy przeciwnik znajduje się na linii strzału w zasięgu wybranej broni, wyraźny sygnał namierzenia zastępuje tylko ping tego przeciwnika. Pozostali przeciwnicy i sojusznicy zachowują własne pingi. Sygnał namierzenia powtarza się co 0,15 sekundy, także poza zasięgiem 40 jednostek radaru. Ściany, filary i drzwi blokujące strzały uniemożliwiają namierzenie; sojusznicy, martwi gracze i gracze w trakcie skoku są pomijani. Sygnał opisuje wycelowanie, a nie gotowość broni: może być słyszalny przy pustym magazynku lub podczas przeładowania i nie gwarantuje zadania obrażeń graczowi chronionemu po odrodzeniu. Nie obraca postaci ani nie strzela za Ciebie."
+        },
+        {
+          "pl": "Zaczynasz z pełnym zdrowiem swojej profesji: 100 punktami, a jako Najemnik ze 125. MK-14 ma zasięg 20 jednostek mapy i zadaje 7 punktów obrażeń: 15 trafień pokonuje niechronionego przeciwnika ze 100 punktami zdrowia, ale prezent ze zdrowiem może zwiększyć tę wartość. Pozostałe bronie automatyczne i SOSS-90 zadają mniej obrażeń niż w oryginalnym RTR, dzięki czemu walka trwa na tyle długo, że zdążysz obrócić się w stronę atakującego. Pozostałe bronie mają własne obrażenia, zasięg i pojemność magazynka, a ochrona Berserkera i Najemnika może zmniejszyć obrażenia. Strzały zatrzymują się na pierwszym przeciwniku stojącym na ziemi lub przeszkodzie blokującej strzał; wykrywanie trafień korzysta z uproszczonej geometrii i nie odtwarza wszystkich szczegółów RTR. H odczytuje zdrowie, podając najpierw liczbę."
+        },
+        {
+          "pl": "Po śmierci odradzasz się po ośmiu sekundach z pełnym zdrowiem swojej profesji, jeśli mecz trwa, a w Last Man Standing masz jeszcze życia w tej rundzie. Śmierć usuwa zebraną broń, kończy zatrucie i resetuje amunicję oraz magazynki. W meczu z profesjami znów masz pięści, nóż i wybraną broń startową. W meczu bez profesji znów masz MK-14, pięści i nóż, z wybranymi pięściami; naciśnij 1 dla MK-14, 5 dla pięści lub 0 dla noża albo przełączaj broń nawiasami. Nowy mecz lub runda LMS zaczyna się z wybraną bronią startową. Po pojawieniu się masz krótką ochronę. Przed grą zwolnij przytrzymywane przyciski. Zwykła śmierć zachowuje wyniki; odejście i powrót nie."
+        },
+        {
+          "pl": "Po Twojej śmierci dźwięki świata stają się przytłumione i cichsze aż do odrodzenia, z płynnym przejściem w obie strony. Odgłos Twojej śmierci pozostaje wyraźny. Mowa, czat i dźwięki menu nie zmieniają się; radar, sygnał namierzenia, lokalizator i bicie serca milczą, gdy nie żyjesz. Obserwator bez miejsca gracza słyszy świat normalnie. Jeśli mechanizm audio nie obsługuje filtra dolnoprzepustowego, dźwięki świata nadal stają się cichsze."
+        },
+        {
+          "pl": "Strzał z broni palnej, który nie trafia gracza i zatrzymuje się w zasięgu broni na ścianie, filarze, granicy mapy lub drzwiach, daje przestrzenny odgłos rykoszetu. Otwarte oryginalne drzwi nadal zatrzymują strzały. Losowane jest jedno z dziesięciu ponumerowanych oryginalnych nagrań, a odbierający klienci używają tego samego wyboru, z uwzględnieniem własnej odległości, kierunku i przeszkód. Uderzenie Twojego własnego strzału też słychać w miejscu trafienia. Pięści, nóż, strzały z łuku, noże do rzucania, trafienie gracza, pusta broń i wyczerpanie zasięgu w otwartej przestrzeni nie dają rykoszetów. To tylko dźwięk: pociski nie odbijają się i nie zadają dodatkowych obrażeń. Przy dużym obciążeniu sieci odgłosy rykoszetów mogą być pomijane, aby zachować pierwszeństwo dotychczasowych dźwięków gry."
+        },
+        {
+          "pl": "W Deathmatchu drużynowym Shift+H odczytuje żywych sojuszników według odległości, od najbliższego, potem martwych oczekujących na odrodzenie, a na końcu Twoje zdrowie. Przeciwnicy i nieaktywni gracze, którzy odeszli, są pomijani. Jeśli brakuje aktualnego, kompletnego obrazu stanu, usłyszysz komunikat oczekiwania zamiast nieaktualnego zdrowia."
+        }
+      ]
+    },
+    {
+      "id": "lms",
+      "title": {
+        "pl": "Last Man Standing"
+      },
+      "paragraphs": [
+        {
+          "pl": "Last Man Standing to gra każdy przeciwko każdemu, bez drużyn. Każdą rundę zaczynasz z trzema życiami. Śmierć zabiera jedno życie, a jeśli pozostały kolejne, odradzasz się po zwykłych ośmiu sekundach. Po trzeciej śmierci odpadasz do końca rundy: możesz słuchać i używać odczytów, lecz nie możesz chodzić, atakować ani być celem radaru, lokalizatora lub botów. H odczytuje zdrowie, a potem pozostałe życia; Shift+S podaje wygrane rundy i bieżące życia każdego aktywnego gracza."
+        },
+        {
+          "pl": "Runda kończy się, gdy najwyżej jeden uprawniony gracz ma jeszcze życia. Ten, kto przetrwał, zdobywa jedną wygraną rundę; jeśli nie przetrwał nikt, jest remis bez punktu. Gra ogłasza numer rundy, utratę życia, odpadnięcie, zwycięzcę i wynik rund albo remis. Pierwszy gracz z wybraną liczbą wygranych rund wygrywa mecz i kolejna runda już nie rusza."
+        },
+        {
+          "pl": "Po wyniku rundy następna zaczyna się automatycznie po dziesięciosekundowej przerwie potwierdzonej przez gospodarza. Ponowne połączenie lub zmiana gospodarza mogą ją wydłużyć. Każdy obecny gracz, także poprzedni zwycięzca i oczekujący nowi uczestnicy, zaczyna od nowa: pełne zdrowie swojej profesji, trzy życia, początkowa broń z wybraną bronią startową, startowe pozycje oraz zresetowane prezenty, upuszczone przedmioty i drzwi. Profesje pozostają bez zmian. Nieaktywni gracze, którzy odeszli, nie wracają. Dołączenie podczas przerwy także oznacza oczekiwanie na tę następną rundę."
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "title": {
+        "pl": "Sterowanie klawiaturą i myszą"
+      },
+      "paragraphs": [
+        {
+          "pl": "W: ruch do przodu."
+        },
+        {
+          "pl": "Strzałka w górę: ruch do przodu."
+        },
+        {
+          "pl": "S: ruch do tyłu."
+        },
+        {
+          "pl": "Strzałka w dół: ruch do tyłu."
+        },
+        {
+          "pl": "A: ruch w lewo."
+        },
+        {
+          "pl": "D: ruch w prawo."
+        },
+        {
+          "pl": "J: obróć się o 1 stopień w lewo; przytrzymaj, aby przyspieszyć obrót."
+        },
+        {
+          "pl": "Strzałka w lewo: obróć się o 1 stopień w lewo; przytrzymaj, aby przyspieszyć obrót."
+        },
+        {
+          "pl": "L: obróć się o 1 stopień w prawo; przytrzymaj, aby przyspieszyć obrót."
+        },
+        {
+          "pl": "Strzałka w prawo: obróć się o 1 stopień w prawo; przytrzymaj, aby przyspieszyć obrót."
+        },
+        {
+          "pl": "U: obróć się o 45 stopni w lewo."
+        },
+        {
+          "pl": "O: obróć się o 45 stopni w prawo."
+        },
+        {
+          "pl": "Shift+U: obróć się o 90 stopni w lewo."
+        },
+        {
+          "pl": "Shift+O: obróć się o 90 stopni w prawo."
+        },
+        {
+          "pl": "Q: obróć się do poprzedniego głównego kierunku świata (przeciwnie do ruchu wskazówek zegara)."
+        },
+        {
+          "pl": "E: obróć się do następnego głównego kierunku świata (zgodnie z ruchem wskazówek zegara)."
+        },
+        {
+          "pl": ",: obróć się o 180 stopni."
+        },
+        {
+          "pl": "K: atakuj wybraną bronią."
+        },
+        {
+          "pl": "Lewy Ctrl: atakuj wybraną bronią."
+        },
+        {
+          "pl": "Prawy Ctrl: atakuj wybraną bronią."
+        },
+        {
+          "pl": "Spacja: skocz."
+        },
+        {
+          "pl": "Ruch myszy w lewo: obracaj się w lewo."
+        },
+        {
+          "pl": "Ruch myszy w prawo: obracaj się w prawo."
+        },
+        {
+          "pl": "Lewy przycisk myszy: atakuj wybraną bronią."
+        },
+        {
+          "pl": "R: przeładuj wybraną broń palną."
+        },
+        {
+          "pl": "Lewy Shift: przeładuj wybraną broń palną."
+        },
+        {
+          "pl": "Prawy Shift: przeładuj wybraną broń palną."
+        },
+        {
+          "pl": "Prawy przycisk myszy: przeładuj wybraną broń palną."
+        },
+        {
+          "pl": "Kółko myszy w górę: wybierz poprzednią broń."
+        },
+        {
+          "pl": "Kółko myszy w dół: wybierz następną broń."
+        },
+        {
+          "pl": "[: wybierz poprzednią broń."
+        },
+        {
+          "pl": "]: wybierz następną broń."
+        },
+        {
+          "pl": "1: wybierz MK-14 (Żołnierz, Berserker, Najemnik) lub łuk (Partyzant)."
+        },
+        {
+          "pl": "2: wybierz M-60 (Berserker, Najemnik) lub rewolwer (Partyzant)."
+        },
+        {
+          "pl": "3: wybierz SOSS-90."
+        },
+        {
+          "pl": "4: wybierz MG-4 (Najemnik) lub snajperkę (Partyzant)."
+        },
+        {
+          "pl": "5: wybierz pięści."
+        },
+        {
+          "pl": "6: wybierz Doom-90."
+        },
+        {
+          "pl": "7: wybierz strzelbę."
+        },
+        {
+          "pl": "8: wybierz MP-5 (Żołnierz, Berserker), Goliata (Najemnik) lub noże do rzucania (Partyzant)."
+        },
+        {
+          "pl": "9: wybierz AK-47 (Żołnierz, Berserker, Najemnik)."
+        },
+        {
+          "pl": "0: wybierz nóż."
+        },
+        {
+          "pl": "-: wybierz M16 (Żołnierz, Berserker)."
+        },
+        {
+          "pl": "=: wybierz MJ420 (Żołnierz)."
+        },
+        {
+          "pl": "M: szarża do przodu jako Berserker albo odskok w lewo jako Partyzant."
+        },
+        {
+          "pl": ".: odskok w prawo jako Partyzant."
+        },
+        {
+          "pl": "H: odczytaj swoje zdrowie, w meczu z profesjami wraz z maksimum profesji i informacją o zatruciu, a w Last Man Standing także pozostałe życia."
+        },
+        {
+          "pl": "X: odczytaj tylko amunicję w magazynku i liczbę magazynków."
+        },
+        {
+          "pl": "Shift+X: odczytaj tylko nazwę wybranej broni."
+        },
+        {
+          "pl": "B: odczytaj współrzędne zaokrąglone do pełnych jednostek, a potem słowa twoja pozycja."
+        },
+        {
+          "pl": "Z: odczytaj kierunek, w którym patrzysz."
+        },
+        {
+          "pl": "V: raz na 15 sekund usłysz nazwę, odległość w pełnych metrach i położenie najbliższego żywego przeciwnika jako dźwięk."
+        },
+        {
+          "pl": "Shift+S: odczytaj zabójstwa i śmierci aktywnych graczy w Deathmatchu, wyniki drużyn w Deathmatchu drużynowym albo wygrane rundy i pozostałe życia w Last Man Standing, wraz z profesją każdego gracza."
+        },
+        {
+          "pl": "Shift+H: jako gracz Deathmatcha drużynowego odczytaj zdrowie drużyny; w pozostałych przypadkach wyłącz lub włącz dźwięk 3D. Gracze drużynowi zmieniają dźwięk 3D w Ctrl+P."
+        }
+      ]
+    }
+  ]
+}

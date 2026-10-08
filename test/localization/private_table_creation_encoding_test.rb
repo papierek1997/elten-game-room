@@ -1,6 +1,10 @@
 require_relative "../support/private_table_creation_encoding"
+require 'tmpdir'
+directory = Dir.mktmpdir('private-table-encoding-', ENV['TMPDIR'])
+at_exit { FileUtils.remove_entry(directory) }
 native_checkbox = EltenAPI::Controls.const_get(:CheckBox)
 app = EltenGameRoom.allocate
+app.define_singleton_method(:data_path) { directory }
 app.define_singleton_method(:read_json) { |_, default:| default }
 app.define_singleton_method(:remember_multiple_choice_options) { |*| }
 app.define_singleton_method(:alert) { |message| raise message }

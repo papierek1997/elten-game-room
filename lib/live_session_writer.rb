@@ -84,7 +84,7 @@ class GameRoomLiveSessionStore
         "version" => PROTOCOL,
         "kind" => kind.to_s,
         "actor" => actor.to_s,
-        "data" => JSON.parse(JSON.generate(data))
+        "data" => JSON.parse(JSON.generate(content_record(table_id, kind.to_s, data)))
       }
       pending = GameRoomSessionContracts::PendingWrite.new(message_id: message_id, packet: packet, sender: endpoint.user.to_s, writing: false)
       @mutex.synchronize do

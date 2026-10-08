@@ -39,6 +39,8 @@ class NativeRoomHarness
 
   def add_client(user)
     program = ProgramDouble.new(broker.endpoint(user))
+    game = @game
+    program.define_singleton_method(:game_definition) { |id| game if game && game.id == id }
     @transports[user] = GameRoomTransport.new(program)
     @repositories[user] = GameRepository.new(program, transport: @transports[user], server_tables: Object.new)
     @transports[user].start

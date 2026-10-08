@@ -40,6 +40,7 @@ module GameRoomGames
     # One local client per confirmed game session, including a rematch in the
     # same room. GameScreen closes the previous client before building this one.
     def build_client(_program, **_services); nil; end
+    def client_start_error(_session); nil; end
     def background_client?; false; end
     def audio_game?; false; end
     # Turn-based model/actions can continue behind another native scene. A
@@ -76,6 +77,9 @@ module GameRoomGames
     # Describe the host-owned settings entry point; models never run its UI.
     def personal_settings_label; nil; end
     def personal_settings_action; nil; end
+    def computer_level_choices; []; end
+    def default_computer_level; nil; end
+    def table_options_after_edit(_previous, edited); edited; end
 
     # No options means loading defaults. Saving may depend on the selected
     # profile; the model selects definitions, the application owns persistence.
@@ -90,6 +94,7 @@ module GameRoomGames
     def private_table_required?(_options); false; end
     def table_join_error(_options, viewer:, owner:); nil; end
     def join_as_observer?(_options, viewer:, owner:); false; end
+    def admission_counts_bots?(_options); true; end
     def role_selection_allowed?(_options); true; end
     def table_invitations_allowed?(_options); true; end
     def waiting_view_spec(_viewer, history_empty_label: nil)

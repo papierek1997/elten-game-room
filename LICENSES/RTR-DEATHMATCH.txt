@@ -1,0 +1,536 @@
+Deathmatch audio in this local test build
+
+Source package: The Road To Rage / RTR Ultimate, Talon / DragonApps.
+Source locations below are relative to the original Sounds directory.
+
+The tester reports the author's permission to copy or base a new game on RTR.
+This notice records the provenance of this local test build; it does not claim
+that Talon owns every recording or grant a new general redistribution license.
+Any public release must retain applicable original and third-party permissions.
+
+Output asset                 Original recording
+ deathmatch_step1             Steps/1/1.wav
+ deathmatch_step2             Steps/1/2.wav
+ deathmatch_shot              Weapons/MK-14/Fire.wav
+ deathmatch_reload            Weapons/MK-14/reload.wav
+ deathmatch_empty             Weapons/MK-14/empty.wav
+ deathmatch_hit               Player/pain1.wav
+ deathmatch_death             Player/Death1.wav
+ deathmatch_spawn             Misc/Spawn.wav
+ deathmatch_bump              Movement/Bump.wav
+ deathmatch_radar             Ping/ping.wav
+ deathmatch_locate            Ping/ping_Enemy.wav
+ deathmatch_radar_friend      Ping/ping_friend.wav
+ deathmatch_target_lock       Ping/ping.wav (RTR v13 adaptation)
+ deathmatch_jump              Movement/jump.wav
+
+During the baseline conversion, stereo originals were downmixed to mono for
+independent positional playback. No trimming or level normalization was applied
+at that stage. Assets were encoded once to Ogg Opus: 144 kb/s VBR, 48 kHz,
+20 ms frames, audio mode, complexity 10. The RTR v6 friend-ping adaptation
+is documented separately below.
+The original game executables and libraries are not included here.
+
+RTR v2 radar correction: deathmatch_radar is the original neutral target
+ping, Ping/ping.wav (source SHA-256
+b146a963c8d082b586d6edee53f0cadb24300ae9435bd479084ccb7df0c52742; 44.1 kHz,
+mono, 16-bit, 0.060 s). The client (SHA-256 73400f8e...0edf55) plays it for
+team 0 player targeting at VA 0x14001f7c4. It replaces the earlier mistaken
+Radar/Free.wav, which belongs to RTR's separate wall scanner. The team
+variants Ping/ping_friend.wav and Ping/ping_Enemy.wav are not imported. The
+mono source was encoded once by tools/encode_audio.rb with the settings
+above; ffmpeg resampled 44.1 kHz to 48 kHz. No downmix, trimming, gain,
+normalization or loop edits were applied. Published Opus SHA-256:
+d352ad853dbb47c31f684324f6e872ac8c52906545688da8eb77cdd2fdfbe233. Its
+granule position gives 0.060 s of content (2880 samples at 48 kHz). BASS
+decode-only verification returned 3528 frames (0.0735 s, mono, 48 kHz): BASS
+applies the 312-sample pre-skip but not the final 648-sample Opus end trim,
+which decodes near -60 dBFS. The decoded signal correlated 0.998 with the
+resampled source. This notice covers the recording only; targeting rules and
+pulse timing are implemented in the runtime.
+
+RTR v13 target-lock cue: deathmatch_target_lock is a separate derivative of
+Ping/ping.wav, not a replacement for any existing radar/profession sound.
+The original source hash is b146a963c8d082b586d6edee53f0cadb24300ae9435bd479084ccb7df0c52742.
+The pitch and speed were doubled (asetrate=88200), resampled to 48 kHz,
+and duplicated with a 45 ms delay: two 30 ms clicks, a 15 ms gap, 75 ms total.
+A -3 dB gain preserves headroom. The float WAV derivative was encoded once
+by tools/encode_audio.rb: mono Opus, 144 kb/s VBR, audio mode, complexity 10,
+20 ms frames. Decoded peak: -1.691 dBFS; decoded RMS: -10.368 dBFS.
+Output SHA-256: 0a3c9953b000c1f7cef5fdf9ff35430753bb50f2f64bf949a9cc24a22e76940b.
+This processing is an adaptation for the local test build, not original RTR
+target-lock behavior. Source attribution and permission limits above apply.
+
+Map data in this local test build
+--------------------------------
+The 41 nonempty original Maps/*.dat files are represented in
+lib/deathmatch/maps_data.rb with their filenames, original labels, SHA-256
+fingerprints and lossless grid/tail tokens. The empty map.dat is explicitly
+excluded. The base map geometry exposes door cells; the authoritative runtime
+now simulates door state, map-configured presents and weapon inventories.
+Other destructible/moving scenery is not simulated. Unsupported cells remain
+blocked rather than silently repaired. The previous arena remains separate.
+Original authorship and third-party permissions also apply to these maps.
+
+Map audio additions
+-------------------
+The following 73 assets are adaptations of separate recordings from the same
+local RTR Ultimate package; all paths remain relative to its Sounds directory.
+Step banks retain their numeric tile IDs: variants 1 and 2 are used for each
+supported bank. No material names were inferred. Bank 1 uses the two existing
+assets. Imported-map banks 2 through 22 and 36 have matching recordings; bank 26
+is absent in the source package, so it uses the default bank rather than an
+invented substitute. Unknown/non-numeric tiles also use that explicit fallback.
+
+Map boundaries and collisions with imported map walls use Steps/Wall.wav.
+Only the legacy arena retains Movement/Bump.wav for interior obstacles. The original client contains both distinct paths (client
+SHA-256 73400f8eba92c72d470b78b548e5c967f3e733bb5302c2975315bceaba0edf55).
+Separating boundary and obstacle events is this adaptation's presentation rule,
+not a claim of bit-exact original event timing or collision mechanics.
+
+Ambient IDs SOBJ1 through SOBJ9 and AirLoop are type-4 choices in the recovered
+MapMaker script (SELECTTYPEIV, lines 1828-1863) and its Tiles/Type4 directory.
+The script saves category, type, X, Y (EXITAPP, lines 1979-1984); corresponding
+Sounds/Entities/<ID>/loop.wav recordings exist. Eighteen further category-4
+IDs in the imported maps have matching original loop recordings and are
+included in the asset table below. The map IDs toilet, jfan, jbath and shower
+have no corresponding source loop and are deliberately silent. Only the
+explicitly listed ambient IDs are supported, not arbitrary map-tail directives.
+Loops use their map coordinates, up to eight nearest objects within 40 game
+units. That voice budget, hearing radius and mix are adaptation choices.
+Object destruction and the exact original propagation mixer are not emulated.
+Door and pickup sounds follow the separately synchronized runtime state.
+
+For these additions, 59 stereo originals were explicitly downmixed using
+ffmpeg -ac 1 -c:a pcm_s24le into derivative WAV files outside the repository.
+The remaining 14 source recordings were already mono. No trimming, looping
+edits or normalization were applied. tools/encode_audio.rb encoded all 73
+complete recordings as mono Ogg Opus, 144 kb/s VBR, 48 kHz, 20 ms frames,
+audio mode, complexity 10. The original source files were not changed.
+
+Asset | Source recording | Source channels | Source SHA-256
+deathmatch_boundary | Steps/Wall.wav | 1 | 8c52204214a11a6ba383021d214e393bb94a81c583d372fde6742c4e6e0db4ce
+deathmatch_step_2_1 | Steps/2/1.wav | 2 | 428c2b2331cc0ed3e84fb58380a4f63b12e03a73c912d87ec1930c03f220429e
+deathmatch_step_2_2 | Steps/2/2.wav | 2 | 7b026714f6579f04f538c447fa8acc508f2c5be24debfb61cf412128516b4eee
+deathmatch_step_3_1 | Steps/3/1.wav | 2 | e34a082ca41fba6822ebfdd945eb5db0b3bcce156c4d3539f530b251e43d98e5
+deathmatch_step_3_2 | Steps/3/2.wav | 2 | 34e25991f6c0e56c0e9d68f69c35f31a594074eaf605cead0e83e71f3fea4565
+deathmatch_step_4_1 | Steps/4/1.wav | 2 | 1565c48f199badcea27c89ee7ac4511b4751756be943d433440f1fa7d2947edc
+deathmatch_step_4_2 | Steps/4/2.wav | 2 | 7ae84a0ce5711b320d81714d3ab5dfc0f84f572aeac2abb4908c53c77cc0fcf0
+deathmatch_step_5_1 | Steps/5/1.wav | 2 | 9c23598ca0d4fc6e89e49c59da9db6bea92a2f0713a8deb76772fe87f2c1ee54
+deathmatch_step_5_2 | Steps/5/2.wav | 2 | 8396905bb287761dcc0bf814f75fa12095e3af3831113eca97bed832329c09fc
+deathmatch_step_6_1 | Steps/6/1.wav | 2 | 58deeaf92b47799d9c39a4b09fcdc251e799ae76b96ad681a38ae42bb60ec88e
+deathmatch_step_6_2 | Steps/6/2.wav | 2 | 241e7006d694224525e411e4f60d500879cabd0f040f061d6dae0ad59de46fb0
+deathmatch_step_7_1 | Steps/7/1.wav | 2 | 6595bdcd56b56045d430ee14785bbc46704cd639a20bfa3ae680bd3aa7153d29
+deathmatch_step_7_2 | Steps/7/2.wav | 2 | 8e1af6f4a7a364d1360f1ebc84fa7f244c04b2ae38f5844172e66e55c988eee6
+deathmatch_step_8_1 | Steps/8/1.wav | 2 | 4d6789beb9c2c111b721b3b5718890ae7333c1380f2f08c292eb1a5032a16102
+deathmatch_step_8_2 | Steps/8/2.wav | 2 | 7ae59394add7cdb7db298a45056e0ef4de86735282225bc5fe0aa6a8a220a2ed
+deathmatch_step_9_1 | Steps/9/1.wav | 2 | 06c56d91af74be88a3560243dca989008b8c59b2bf66830160fdb8e166cedc8b
+deathmatch_step_9_2 | Steps/9/2.wav | 2 | 6231b7cfe54d1230c41d66f0c4b5796265f7d6c27c56536e7e30619787a5a977
+deathmatch_step_10_1 | Steps/10/1.wav | 2 | 7ce7c2346cc54b1799a0d8ecbff69b5f556667943a6e281a908bb0c40c263103
+deathmatch_step_10_2 | Steps/10/2.wav | 2 | ed8d3b6795566ad3c39469cc7f2f5583bcbe286a71d51520577879c3ae4fb726
+deathmatch_step_11_1 | Steps/11/1.wav | 2 | b17384dbad133f50ac3ddbf997e72eb2f7223801add6d4dc7f6904dc8b61b00f
+deathmatch_step_11_2 | Steps/11/2.wav | 2 | 6c9907fea4b82498babeda4d5583ef30eac0f8a2cf35a0142efdce74488b02b8
+deathmatch_step_12_1 | Steps/12/1.wav | 2 | 1d46265f7f16964436405007ff20cfdbe40203dc03fad01edc0ed0da402953c5
+deathmatch_step_12_2 | Steps/12/2.wav | 2 | 711227667a0eaece3c19519d1c326208624098c08fc1b88ba8c631c0a5d39294
+deathmatch_step_13_1 | Steps/13/1.wav | 2 | 1ef6f0d82b3ae7538ef359c06fb7f0dd41ecc839e8aef71abb14e3a38e5ff1b8
+deathmatch_step_13_2 | Steps/13/2.wav | 2 | 0c52e9af66306cb9bcf67062f39d8d53c0c2a9622914c58f25465dddb917faf9
+deathmatch_step_14_1 | Steps/14/1.wav | 2 | 6f1df1a3002993f2a3c1ec26aa48c4a3f6277d80eaab9c8a28bf346aaf4f183e
+deathmatch_step_14_2 | Steps/14/2.wav | 2 | 9d821ae3705c40caab4d2ec819704fb6db51ea598e577c86c717ef9e9bf49d94
+deathmatch_step_15_1 | Steps/15/1.wav | 1 | f04ea9290a25989876ef92af93fb6f9ac5cbad7bcd1bd5a9cee48b6620e5f089
+deathmatch_step_15_2 | Steps/15/2.wav | 1 | d8463e517cce4fc78cbbe7b42caf7ec8df86d4399b0f3b09a9893bb271b2f33f
+deathmatch_step_16_1 | Steps/16/1.wav | 1 | 2bdf3dfed1e2372e0e8aca7cdef7f115d98493f943b8bf31b992213f0894eee5
+deathmatch_step_16_2 | Steps/16/2.wav | 1 | 97f8ff3a073521701038200caa6dd7ff0d649b8b2155792aa5809625cf19fbbf
+deathmatch_step_17_1 | Steps/17/1.wav | 2 | 6f5c10efcfc39673117e90c8059e41af7ab6b8489de12213856476264a415532
+deathmatch_step_17_2 | Steps/17/2.wav | 2 | 53529edfadc94adf7fbb1d5df94b136544d98fa5f58f48d0cdf803555a449159
+deathmatch_step_18_1 | Steps/18/1.wav | 2 | 5c0333bd78647c70a16bcbcc716b8d1e5e3e82eb684ffc353334f5d151f536bb
+deathmatch_step_18_2 | Steps/18/2.wav | 2 | 9a3ee82f17bc9c65b9e1525f451a8378018d57b4f3e1239d2697fa08abf1d486
+deathmatch_step_19_1 | Steps/19/1.wav | 2 | 6f35057695d7db62a181215e79856b786ebb8107de8f40631e6186d1d1ae7bf8
+deathmatch_step_19_2 | Steps/19/2.wav | 2 | a404153e2c9be678c3683c94d1ac0d2d597da0edb46c8a4c6081263f1a28ad4a
+deathmatch_step_20_1 | Steps/20/1.wav | 1 | 2acadb2c91266e1ed4958965ba005e7378dab765f08a6195f449e8c2a46723d6
+deathmatch_step_20_2 | Steps/20/2.wav | 1 | 7d1f7a189c6ce05d755cae48426c9db368994f821ef78ef70cc63358fad1d463
+deathmatch_step_21_1 | Steps/21/1.wav | 1 | bcbe965688e4120f1109c6665a29b8f74e8a4de628feae9e07d08b42df3736fe
+deathmatch_step_21_2 | Steps/21/2.wav | 1 | 80d4663450cdf0d720a4e967ecb9fb8884890cff685471a0433ac23e6511a9c6
+deathmatch_step_22_1 | Steps/22/1.wav | 1 | 1fac17a14ca62748a5a4eb17a4bba68ea5e371e56af9d2102892fbc38c321f13
+deathmatch_step_22_2 | Steps/22/2.wav | 1 | a589cb0b065197cfbd5a4556379df21f4099e422a74cdd14d832cff12a5959cd
+deathmatch_step_36_1 | Steps/36/1.wav | 2 | 72fe88d2ef36e5c28a46a6c0749c5d8b5f24cb6c1cc73597f1bca5cff5f173ce
+deathmatch_step_36_2 | Steps/36/2.wav | 2 | 5d37e5f9f113721959a7432827a828a16ed59ad3c16fe2f564960d2205eb4837
+deathmatch_ambient_sobj1 | Entities/SOBJ1/loop.wav | 2 | 3c2702a3d52be779e88aaadb4f6ed58e08319c948dfffc4656d5c085fc163b64
+deathmatch_ambient_sobj2 | Entities/SOBJ2/Loop.wav | 2 | 0a5fb411fbe58b1dedc63cf84489e53c60a634bff72a3c57379e14c2e64ebf10
+deathmatch_ambient_sobj3 | Entities/SOBJ3/Loop.wav | 2 | d10e2e3bfb1f92af0fb1a83d0f88f8f2026746567d954a726886306cd40fb50e
+deathmatch_ambient_sobj4 | Entities/SOBJ4/Loop.wav | 2 | 721159a54f55d734b83d846b6c4fbf3cb10592b30140020bc31f9986e039367d
+deathmatch_ambient_sobj5 | Entities/SOBJ5/Loop.wav | 2 | 49b0ff03e63527f6b2b47ea712d458dbc479fa18a2b6be6e4a1d178326af7d1c
+deathmatch_ambient_sobj6 | Entities/SOBJ6/Loop.wav | 2 | 63f7e15f41fd4cef10b11c01ff352d26087d89966689dd528393c285a36927bd
+deathmatch_ambient_sobj7 | Entities/SOBJ7/Loop.wav | 2 | a1039d0d094c76e424538889c1d8ef5a44e89805715886e64a5e048ab04c0ec3
+deathmatch_ambient_sobj8 | Entities/SOBJ8/Loop.wav | 2 | f6359241d1e1d80fd8647733a782f7b4ece32746ba5fdc6d62bb10fd5d7f5a19
+deathmatch_ambient_sobj9 | Entities/SOBJ9/Loop.wav | 2 | c81668bd51f01682eb3027fb23f5bc45d5101feb994cff4bd8e4e0fdfa69ce12
+deathmatch_ambient_airloop | Entities/AirLoop/Loop.wav | 2 | 39ef5d56d01968ad137548b217b82ace5363747a72a89e2c3ed32656eeed9818
+deathmatch_ambient_birdsoutside | Entities/birdsoutside/loop.wav | 2 | 67469208af62512026c59b4b8618f506661f1d405989985487e3d59ab74eccc2
+deathmatch_ambient_ventil | Entities/ventil/loop.wav | 1 | 254e9f147d6e9b0fc51520208950cdd4d7198a50e820053960116f77cd736395
+deathmatch_ambient_alarm2 | Entities/alarm2/loop.wav | 2 | d93994726fd3e1ac76a89045dc7a08d0ab90add1bbcfba6d30c98559127edf48
+deathmatch_ambient_scifi1 | Entities/scifi1/loop.wav | 1 | 67a83a705a1df190c8250a65626cf0eed58a1855cd8de8064fe0ab052d5e15e2
+deathmatch_ambient_siren1 | Entities/siren1/loop.wav | 2 | b89faf3c2c8f2f673d648cba92f45b93b9f581f59527cd72c79a728bb46ea7c5
+deathmatch_ambient_marching1 | Entities/marching1/loop.wav | 2 | 8bf56b93caafd3a1af1e3016e730d09b9e2e204dd2b755293a7c1c9e2b684289
+deathmatch_ambient_alarm1 | Entities/alarm1/loop.wav | 2 | e54bc008245b7ad2051e012244fd53f96dea9303ce400cb587f5edc421443188
+deathmatch_ambient_farfclub | Entities/farfclub/loop.wav | 2 | c0a261f4eee75dda25a6db400ffba6b643be84826e5ce46b7c75fcf143e1adc5
+deathmatch_ambient_nearaclub | Entities/nearaclub/loop.wav | 2 | 803fcbe4fe66620be2252d8187e16683c342c8c715947bb221fb0bc6199b9a72
+deathmatch_ambient_inclub | Entities/inclub/loop.wav | 2 | 9afcef8561dc89c94f2f782e36f9a8453b62359404d7c6ab344ff69ad0119994
+deathmatch_ambient_jb2 | Entities/JB2/loop.wav | 2 | d72d3e04717663b0f3ca2bf5d00c2cb560ec446221ff47605599b40b113adf7d
+deathmatch_ambient_fdoor1 | Entities/fdoor1/loop.wav | 2 | 96f63bae464283c9d21880496c76b884febcb6c2a26ba6f3ee7c6d9bd8b0e3b9
+deathmatch_ambient_jb1 | Entities/JB1/loop.wav | 2 | 98601a69c78ad31feb179fad873bedbdf6374074c039c3b6f68b3e9eda69ec1a
+deathmatch_ambient_jm1 | Entities/jm1/loop.wav | 2 | de0620261e8b7ffc9b7038b2fbbfbcdcb8bee97809cd8d64d292126572671f70
+deathmatch_ambient_jmbath | Entities/jmbath/loop.wav | 2 | 70f8f382c76fdb856c77c79de300f53e8c7b09b71dab8d18131d54a01ed4c91b
+deathmatch_ambient_bdoor1 | Entities/bdoor1/loop.wav | 2 | 992467fb4865b784a56ffd968c3c49bafb72acbd61446d17ca37cfd65b91c8d2
+deathmatch_ambient_crowd1 | Entities/crowd1/loop.wav | 2 | 85bb7ccad1da0001127485b889456928a878a0aa09981955c1af9112f915e58f
+deathmatch_ambient_400 | Entities/400/loop.wav | 1 | 265b8fab2591d47c32cf2bb71be9162120ff016949a680ce100956c1be15f6fd
+
+RTR v1 doors, presents and weapon audio additions
+------------------------------------------------
+This asset-only addition contains 71 new mono recordings: 18 door cues,
+5 present cues and 48 weapon cues. The same original RTR Ultimate
+provenance and permission limitations stated above apply. It does not grant
+a new redistribution license or claim audible/live-game verification.
+Paths in the table preserve the original on-disk case below Sounds/.
+
+The default door triplet is doorOpen.wav, Doorclose.wav and Door_Creak.wav.
+The mapped variants adoor, hdoor, jbdoor1, rdoor and sdoor have their own
+open/close/loop files. Original Sounds/Entities/1/Open.wav, Close.wav and
+Loop.wav are absent. The asset mapping explicitly falls back from label 1
+to the default triplet, without duplicating recordings or changing that
+source label. This is a declared port repair, not proven original fallback
+behavior. The unused Sounds/door/door.wav was not imported.
+
+Present health used Objects/Health.wav and GET_Health.wav; RTR v6 replaced
+the GET_Health.wav pickup cue with a third-party recording documented below.
+Both a new weapon
+and duplicate-weapon ammunition use WEAPON.wav and GET_WEAPON.wav; their
+spawn cue is Objects/respawn.wav, not the player-spawn recording. Ammo,
+GET_AMMO and QDamage recordings are not part of normal confirmed presents.
+The requested _loop asset names identify locator recordings: no loop edits
+were made, and the original locators are periodically retriggered.
+
+Weapon IDs 0 through 12 follow the original initializer, including
+Uncle-Susi (12), which is outside normal server random loot IDs 0 through 11.
+MK-14 fire/reload/empty reuse deathmatch_shot, deathmatch_reload and
+deathmatch_empty unchanged. No rtr_weapon_0_fire/reload/empty duplicates
+were made. All other firearm entries use only fire/reload/empty/draw.
+Fire_M, Fire_FAR, Fireold, Reloadold and unrelated weapon folders are omitted.
+
+For Fists (4) and Knife (9), fire is the original fire1.wav; fire2 and fire3
+are original alternate attacks, not invented empty/reload sounds. The
+initializer loads these triplets at client VA 0x140012561/0x1400125f2/
+0x140012683 and 0x14001365a/0x1400136eb/0x14001377c respectively. The class-0
+firing branch selects Random(2) into handles +0x65/+0x69/+0x6d at
+0x140007634..0x14000764e. Fists/Fire.wav and Fists/Fire_M.wav are not used.
+No original reload or empty files exist for Fists or Knife; no substitute
+assets were generated. Fists also has no draw recording; Knife has draw.wav.
+
+48 stereo originals were explicitly downmixed with ffmpeg -ac 1
+-c:a pcm_s24le into temporary derivative WAV files outside the repository.
+The other 23 new sources were already mono. tools/encode_audio.rb encoded
+each complete source/derivative once as Ogg Opus, 144 kb/s VBR, 48 kHz,
+20 ms frames, audio application, complexity 10. No trimming, normalization
+or looping edits were applied (door loops: see Door loop levelling). The original package and all pre-existing
+audio files retain their pre-operation SHA-256 hashes.
+
+All 74 mapped files (71 new and 3 reused) decoded completely using
+BASS/bassopus with no-sound device 0 and decode-only streams. Each is
+48 kHz mono and decodes identically after rewind. No playback or recording
+API was used and no original game executable was run. This verifies decoder
+compatibility, not the sound mix or runtime integration.
+
+Asset | Source recording | Source channels | Source SHA-256
+rtr_door_default_open | door/doorOpen.wav | 2 | ed2e871997a84b6286ad21a2469ef2e8cdf6d85d1549f359fa11cddb0f08f3af
+rtr_door_default_close | door/Doorclose.wav | 2 | 523416835cf0172be3fe9c2cdc3763f90332daf54b7121387a10a4a3e127726d
+rtr_door_default_loop | door/Door_Creak.wav | 1 | 359f0dd54b0a32d2f46660941aa0a4e8120c2182f93fda19a846198c806006d9
+rtr_door_adoor_open | Entities/adoor/open.wav | 2 | c89ea8a0d2585cda8b2e299a7fc693f6b8bee33c1bfdae203d520da96a78b528
+rtr_door_adoor_close | Entities/adoor/close.wav | 2 | ddf84061515adca20686fc0c23b393f7081cf4d9d076ceafa0801768092d7236
+rtr_door_adoor_loop | Entities/adoor/loop.wav | 1 | 44f61d649b14f5f9ef773d0a56ac7ff01f6cd3a1bc554bc59d50dc98fc52b02b
+rtr_door_hdoor_open | Entities/hdoor/open.wav | 2 | 4152aa432da07f8be3b9b0e615af6f175dd36ec3cc5fe5dacf6ce648be7bf635
+rtr_door_hdoor_close | Entities/hdoor/close.wav | 2 | bd94c0fbb94a804aecb80fcd01972fe8ec072b5f090b3cdcb8d9a92120dcea87
+rtr_door_hdoor_loop | Entities/hdoor/loop.wav | 1 | 4513e9a1ec18b70a28c52969c32fba60d2dfd2a09c0316cbab2536b919370d34
+rtr_door_jbdoor1_open | Entities/jbdoor1/open.WAV | 2 | 63d711cc9c442017c7242e100f0d97da4891e3ecdefd3cdccc767842b8dfe161
+rtr_door_jbdoor1_close | Entities/jbdoor1/close.WAV | 2 | bc50cb362b84caa842fb3c03a9047e5663fbd3d42bca2984666167f5d48dbe99
+rtr_door_jbdoor1_loop | Entities/jbdoor1/loop.WAV | 1 | 92e33c1ff9905af845630cd9b76af11cd0f22b06b5b217a0c056aa7879a0dfe2
+rtr_door_rdoor_open | Entities/rdoor/open.wav | 2 | 1588ae20c207da89750d52690ef70b9d73c49bd67900bd062652e3b2be74e5c9
+rtr_door_rdoor_close | Entities/rdoor/close.wav | 2 | 46f93012d3d1e4aef7f1b45e7f251a435c3ce54bdc063edd6757fbcbb59c9a24
+rtr_door_rdoor_loop | Entities/rdoor/loop.wav | 1 | 65d336676ebe1c9ab64704eca7b8d24cc1347300464558bda253220f6e77f264
+rtr_door_sdoor_open | Entities/sdoor/OPEN.wav | 2 | d2d18dadb69ab3e9543e5161de5d2d437a8744e8aace10c511d67f9fad977848
+rtr_door_sdoor_close | Entities/sdoor/close.wav | 2 | 4068ae94221053f2aa7a8836465c767d61843e64626febd8680b48ae118c8f6b
+rtr_door_sdoor_loop | Entities/sdoor/LOOP.wav | 2 | a40222deb8cfb20111fcb55c7f5b9c939968d6069345bc233ee3bbca4bccc4e0
+rtr_present_health_loop | Objects/Health.wav | 1 | 4add61bddfdd059a38c07883d941d323ad40e9d76445fa9fe401c827e43722b2
+rtr_present_health_take | Objects/GET_Health.wav | 1 | e2225b33d208cfd8f2aaf6137a72bf94d1115339b0ee7e09f77fad78677b409e | replaced in RTR v6, see below
+rtr_present_weapon_loop | Objects/WEAPON.wav | 1 | 3791240df44740a2ab2a327bcc65dee682ac5fe2d9249e8ad256195b9d691dcf
+rtr_present_weapon_take | Objects/GET_WEAPON.wav | 1 | 2909d1d87159862547ffbd66ae5f3344bbdc921b0c91b188a01bc87d384a4c5e
+rtr_present_spawn | Objects/respawn.wav | 2 | 15fbcbc11896739943bab6ef438dedf5d20bab2003edd767b8f1033eadafa6c5
+rtr_weapon_0_draw | Weapons/MK-14/Draw.wav | 2 | 7e43c2b918a9537a542ad18470e019f4157dc7147d54d51fabdaae98c72bb6ef
+rtr_weapon_1_fire | Weapons/M-60/Fire.wav | 2 | 9a4cd46df7c79ea4a026cdf996fc0384e340abf235c1fb7b89ed8c742efdefca
+rtr_weapon_1_reload | Weapons/M-60/Reload.wav | 2 | edc83cfafd7efac6cf18b847cea44526cb4b598a69be1b705075f1adeed5a312
+rtr_weapon_1_empty | Weapons/M-60/empty.wav | 2 | 579110a111ab9335cf1175217413148ed450bf736377c6b2062af7999914d284
+rtr_weapon_1_draw | Weapons/M-60/Draw.wav | 2 | 12094ec3c25ef491b29e50221870adbb284d186a1917017d7458538b63f2b792
+rtr_weapon_2_fire | Weapons/SOSS-90/fire.wav | 2 | 2385e508594c727c32320ea6b60ebaf165f6efbd2f6a137510c3ba86db866a88
+rtr_weapon_2_reload | Weapons/SOSS-90/Reload.wav | 2 | a9d49ee4b9ed83909590237d5ecaff2540c195f8095570b64beb52d026b647ac
+rtr_weapon_2_empty | Weapons/SOSS-90/Empty.wav | 2 | 752673a78da70c8280cde889cf0663eeed2644d39dab1dd71f9fc87fe16e95e1
+rtr_weapon_2_draw | Weapons/SOSS-90/Draw.wav | 2 | 326c3417e811eda099eb0a58d64b29b1a6669423821289e8f10aec0a4711e53c
+rtr_weapon_3_fire | Weapons/MG-4/Fire.wav | 2 | 3bcaa7884c055f160355a8d042aa77d47428fd5e67e3d94cd06b39a0a6b9f957
+rtr_weapon_3_reload | Weapons/MG-4/Reload.wav | 1 | 32072bb4cdf1fe2181890fdd2a6fff017857c69f9fd04f97a215ff01621506a5
+rtr_weapon_3_empty | Weapons/MG-4/Empty.wav | 2 | 04406cc3db2fc49e776a140793fd4822bcff53a83293e42fcfe2acb55e2e126a
+rtr_weapon_3_draw | Weapons/MG-4/draw.wav | 1 | 0db689f65039a6ed581b30b1c97840934e4aaf40aedfb14b13facb4bf06b5dd4
+rtr_weapon_4_fire | Weapons/Fists/fire1.wav | 1 | 72861b37fb358d9f48897ca4be8e49b68fee31c1dae6d4e6589af5bd9ac62758
+rtr_weapon_4_fire2 | Weapons/Fists/fire2.wav | 1 | e91d53fe7144e8f391e98c108dad62201f8b16dc6e4a81370149af1643cab8d3
+rtr_weapon_4_fire3 | Weapons/Fists/fire3.wav | 1 | 19e481941fa2107304462b8dd1e8c4ea8b951b32709aecc40b034bb7f09b3999
+rtr_weapon_5_fire | Weapons/Doom-90/fire.wav | 2 | b43408a4a13ffcb2ca88670c7ce830be269f78fc66399f82cb9f5986dc6117a9
+rtr_weapon_5_reload | Weapons/Doom-90/Reload.wav | 1 | fe333aec3c9f3f6396d45289430d126621cb1804b2c146831541bf7ce5def894
+rtr_weapon_5_empty | Weapons/Doom-90/Empty.wav | 2 | 7955994ea91abc17a7df20790f8d04dd7af3bd0b860a14e517906f7a12961e03
+rtr_weapon_5_draw | Weapons/Doom-90/Draw.wav | 2 | 38890da0725753d8f331aa3840b8224a0f418fc1a5b0110f0bc10a304dc9020f
+rtr_weapon_6_fire | Weapons/Shotgun/Fire.wav | 2 | e225ccd094f8a780df9b8a46ba41ed163b87d2c87d3b12d0b0ba40645233b1eb
+rtr_weapon_6_reload | Weapons/Shotgun/Reload.wav | 2 | 24ec5bd631c1e21bb388af9b25956b6b80790bc76f4b72b15c5e4287d1083b0f
+rtr_weapon_6_empty | Weapons/Shotgun/Empty.wav | 1 | aa81192e3654bf2d75d524ee87ffbcf3039d6c5e94e36c7032ba09a578752574
+rtr_weapon_6_draw | Weapons/Shotgun/Draw.wav | 2 | abfe5eb51be94b71808539abd6423b44bee9660caf9724f677a14263c38a7b7c
+rtr_weapon_7_fire | Weapons/MP-5/Fire.wav | 2 | 7644c1a90227bab9c7739117adacc9d350b30621ba60f6bb5b569c51af61ca73
+rtr_weapon_7_reload | Weapons/MP-5/Reload.wav | 2 | bcc23b4b892b94cc4d8ab7108e4fbb71234019b2dabc8004bacacb7ad56c51c8
+rtr_weapon_7_empty | Weapons/MP-5/Empty.wav | 2 | 6a1ddad28838f197c301ff96e787c010d15a5bfd48286f8c7c32c77fad51aa8e
+rtr_weapon_7_draw | Weapons/MP-5/Draw.wav | 2 | d6d7ecf2031ece415b89243a71818f82a2a8ddb5d8cecb38c28e06345e63fd67
+rtr_weapon_8_fire | Weapons/AK-47/Fire.wav | 2 | 05b6a2633bcdf8cf3581b811794535e14fb1d6a5f92f6d1502e4f5834f72fc61
+rtr_weapon_8_reload | Weapons/AK-47/Reload.wav | 2 | fb8560850b055651cec9e651e19e82e8f9897e51634c20f3200b6fac11e1bd68
+rtr_weapon_8_empty | Weapons/AK-47/Empty.wav | 1 | d914eb8972b112ab8d10274b3a4cd757ca80e364d3d965654b1222be741bc561
+rtr_weapon_8_draw | Weapons/AK-47/draw.wav | 2 | e37d9a38468c8f52dd0f1e852517037e8a5303d33c6774165d58cd926e2f39c7
+rtr_weapon_9_fire | Weapons/knife/fire1.wav | 1 | 071172db012e86746e776f5486cf55dc57b33dd4842bfb0f3703fc46c59dd69f
+rtr_weapon_9_draw | Weapons/knife/draw.wav | 2 | f3b679f462ed62a3d043d97c0787ada6f379478c26709245dcef74f2ab959001
+rtr_weapon_9_fire2 | Weapons/knife/fire2.wav | 1 | 893e3058e487ccdf0eaec98a4630229272390ec9df7d31284b05f84cdd75e086
+rtr_weapon_9_fire3 | Weapons/knife/fire3.wav | 1 | eceb95c82d1dee3b08c8eca61482e26487b4c5eea2d08b48ab51c0fa22c7ea9a
+rtr_weapon_10_fire | Weapons/M16/Fire.wav | 2 | 9421349bdee032f3ed9dba9f0cb6fdc992d79019087c01e7a6aebbc5db7808d1
+rtr_weapon_10_reload | Weapons/M16/Reload.wav | 2 | 67a1e976179aaafe7ba47dda8eaa6a7fb22e7225f72e9993014ff8e414468807
+rtr_weapon_10_empty | Weapons/M16/Empty.wav | 1 | d914eb8972b112ab8d10274b3a4cd757ca80e364d3d965654b1222be741bc561
+rtr_weapon_10_draw | Weapons/M16/draw.wav | 1 | 1908b3f11b72ac6fbb532b77467631803f1717572b7186b15609577f5245c1d9
+rtr_weapon_11_fire | Weapons/MJ420/Fire.wav | 2 | 98c1936bdde8c596da9a201528b54fbc5d1f59680f5e3963cedf650ebe4c8f83
+rtr_weapon_11_reload | Weapons/MJ420/reload.wav | 2 | 0b3f37f233740d6522220e94065a3ac3e86b7273f0e607947d06bc7743fdb7ee
+rtr_weapon_11_empty | Weapons/MJ420/Empty.wav | 2 | 98e4e08b4d05109f384d5cb4d86bcc8472181dcd9b0d8d438a65b3849eed32de
+rtr_weapon_11_draw | Weapons/MJ420/draw.wav | 2 | 2e6eabb1120db8d01885292053f2aab954e6e1c2f2e3e9f6060fce8f879afc87
+rtr_weapon_12_fire | Weapons/Uncle-Susi/Fire.wav | 2 | a5f29608de924a41b5e1bc57db4a7626a5fd68e757e3a188b525faf9edaff441
+rtr_weapon_12_reload | Weapons/Uncle-Susi/reload.wav | 1 | fcb139535d75aa94798e12cec49b72e279673c98c6979f5bac6dbd9603166a78
+rtr_weapon_12_empty | Weapons/Uncle-Susi/empty.wav | 2 | e721b8f99b3b3524a7d307aa6b9657e16d1270e91ffc866763d50ffbd71a076d
+rtr_weapon_12_draw | Weapons/Uncle-Susi/Draw.wav | 2 | fc46a700fc9b573a633c97a79a2ea302126dab31779f973f2f489be9ad27a21b
+
+RTR v4 team deathmatch radar
+----------------------------
+Team deathmatch uses the original client's team pings. deathmatch_radar_friend
+is Sounds/Ping/ping_friend.wav (source SHA-256
+ebc606c704ba66c4b2c6da8ffac909fd9cff9b8ef6df3fcb9135ec5e6e3c2718; 44.1 kHz,
+mono, 0.157 s). The existing deathmatch_locate asset, Ping/ping_Enemy.wav, is
+reused for opponents in team mode. The client selects friend/enemy pings by
+team at VA 0x14001f82e/0x14001f86c. The mono source was encoded once by
+tools/encode_audio.rb with the settings above; no downmix, trimming, gain,
+normalization or loop edits were applied. Published v4 Opus SHA-256:
+29458410085b33c64a0fbd7e2ec5d51880c211c7d30cda9d83f03007243896f9.
+Unlike the original, teammates cannot damage each other in this port.
+
+RTR v6 friend radar ping
+------------------------
+Only deathmatch_radar_friend was adapted from the v4 Opus asset above.
+Its pitch was raised by a factor of 1.5 (about seven semitones) using
+asetrate=72000,aresample=48000, then trimmed to 2510 samples at 48 kHz
+(0.052292 s, about one third of the original 7529 samples). The attack
+was preserved; the final 192 samples received a 4 ms linear fade-out.
+Peak matching before encoding used a gain of 1.000389777029254. This
+adaptation was encoded once to mono Opus with the settings above, followed
+by a lossless remux and Opus header gain of +23/256 dB (+0.08984375 dB),
+without another audio encode. The decoded peak is -0.194186 dBFS versus
+-0.190527 dBFS before adaptation; no loudness normalization was used.
+Published v6 Opus SHA-256:
+1a79ad98f9a3bc6fd261a2d872098c1d5115100f7ad172380076ed002429f0bf.
+deathmatch_locate (enemy) and deathmatch_radar (neutral) are unchanged.
+
+RTR v6 health pickup
+--------------------
+rtr_present_health_take no longer uses an RTR recording. It is
+"PotionDrinkLONG.wav" by Jamius, https://freesound.org/s/41529/,
+licensed under Creative Commons Attribution 4.0 International (CC BY 4.0),
+https://creativecommons.org/licenses/by/4.0/. This recording is
+not covered by the RTR permission stated at the top of this notice; it is
+used under CC BY 4.0, and the author does not endorse this game.
+Source: the Freesound preview-hq-ogg download
+41529_PotionDrinkLONG_preview-hq-ogg.ogg (lossy Ogg Vorbis preview,
+44.1 kHz, mono), downloaded 2026-09-30, SHA-256
+3140a67a28489cfb07bd91ebb04dfbe2a6e38459f9c2187387f0f47a244cf8ad.
+Changes: converted once to mono Ogg Opus by ffmpeg with the exact arguments
+of tools/encode_audio.rb (144 kb/s VBR, 48 kHz, 20 ms frames, audio mode,
+complexity 10); ffmpeg resampled 44.1 kHz to 48 kHz. No trimming, gain,
+normalization or other edits were applied. Its granule position gives
+25241 samples (0.526 s) at 48 kHz. Published v6 Opus SHA-256:
+2a816dc54e2dd1390aa4dc94ba91ed120a2a8dbb3527650b08d609d23dfc98fd.
+The health locator rtr_present_health_loop and all weapon present cues are
+unchanged. The same attribution is listed in THIRD_PARTY_NOTICES.md.
+
+Door loop levelling
+-------------------
+The six rtr_door_*_loop files were re-derived from the same RTR sources listed
+above (door/Door_Creak.wav and Entities/<label>/loop.wav). Each source was
+decoded to 48 kHz mono float PCM, leading and internal silences longer than
+80 ms were removed with ffmpeg silenceremove (threshold -50 dB), the level
+envelope was evened with ffmpeg dynaudnorm (f=50, g=7, p=0.5, m=8), the result
+was set to about -20 dBFS RMS with a peak ceiling of -1 dBFS, given 10 ms
+fades at both ends and encoded once with tools/encode_audio.rb. rtr_door_hdoor_loop
+was then attenuated by a further x0.8 (-1.94 dB) before that encode. Only loudness
+over time changed; no other sound was mixed in.
+
+RTR v6 weapon names
+-------------------
+The 17 rtr_weapon_name_* recordings do not come from RTR and are not covered
+by the RTR permission stated at the top of this notice. According to the
+supplied script rtr_bronie_tts.py, they were synthesized with Microsoft Edge
+text-to-speech (voice en-GB-ThomasNeural, rate +35%), trimmed of leading and
+trailing silence with ffmpeg silenceremove and saved as Ogg Vorbis.
+Separate license terms for this synthesized speech have not been
+confirmed. Each Vorbis file was
+converted once to mono Ogg Opus by ffmpeg with the exact arguments of
+tools/encode_audio.rb (144 kb/s VBR, 48 kHz, 20 ms frames, audio mode,
+complexity 10). No trimming, gain or normalization was applied at that stage.
+The game plays the name of a newly found weapon, centred, for the player who
+found it; with game sounds off it speaks the name instead.
+
+Asset | Source file | Published Opus SHA-256
+rtr_weapon_name_mk14 | mk 14.ogg | ef2957055f9bb9b7a21210d9f9d6112bd98453ebfa29bcee96d6e6ee5355331d
+rtr_weapon_name_m60 | m 60.ogg | 2c5cc9f09d73a685d8aed124395ad2e3e5b4956ca40c9c866b16bafcd9fcc62a
+rtr_weapon_name_soss90 | soss 90.ogg | 5442a48fee5cf6c52a5180b3fe5be33a4cfab040be8eb106208fb5f4cfc15335
+rtr_weapon_name_mg4 | mg 4.ogg | 3837aaccde7b7dcf2491de41c0909f31fb83776cedcbd3b35638e51bcccd3bb4
+rtr_weapon_name_fists | fists.ogg | 91e7f69a41559d398515c15cf2f63a26b3dff72c58a14a62c8806dff55f0e705
+rtr_weapon_name_doom90 | doom 90.ogg | eeb0a6a053b874833e28571d48e0ab13b0c569f892c5d48c0cce1f0fb14228bc
+rtr_weapon_name_shotgun | shotgun.ogg | e759bd85c4b2c4c46bd82855db12e17dfad7dfd4f04ef3b17c08f38014d91993
+rtr_weapon_name_mp5 | mp 5.ogg | 78ed281b6472b2050a6857eb03488e790a10e54180fe20218e54850ad1d29a49
+rtr_weapon_name_ak47 | ak 47.ogg | 1bbcadfaaffd5d38175c5f523ebeebf95f0ddcd05be9026c8e2c5c86fcfdb7aa
+rtr_weapon_name_knife | knife.ogg | 4ac03449452e5cf327702b7e0601723d674f7c95846d11c9102e95b13242a79f
+rtr_weapon_name_m16 | m 16.ogg | 423f76d52b026cd4cb7decc1ece6dfdc4a95c920db509e8f2eb910169f4fd8e4
+rtr_weapon_name_mj420 | mj 420.ogg | d565ee123b94e7cff54fc10b4623f7dade67e54429e933624ad7aa4b24cc6842
+rtr_weapon_name_uncle_susi | goliath.ogg | dbe8b8ed9e84783b50683afd8e76e6cd59889fb9c286a5038b432bac17c995e8
+rtr_weapon_name_bow | bow.ogg | d8bc26bbb6ed4772cc159c66bb948471c5b49e7c44902e728fa73592c5e5f41b
+rtr_weapon_name_revolver | revolver.ogg | 4d34f5d10c6f66597a07b1a42ae2c14a1f2ca1ed518baf748e50b2ada07d8475
+rtr_weapon_name_sniper | sniper rifle.ogg | 46ce0e80f90c978637c78f4f9007577ea201a4c309492facb378948052348417
+rtr_weapon_name_throwing_knives | throwing knives.ogg | d82714d1794002157cf6d5d3d3c746a492b723fb90188f562be82bf4cb79c0dd
+
+RTR v10 ricochet recordings
+---------------------------
+rtr_rico_1 through rtr_rico_10 use all ten numbered files in the original
+Sounds/Weapons/Rico directory. The RTR provenance and permission limitations
+at the top of this notice apply. Files 1.wav and 3.wav are byte-identical;
+both numbered choices are retained, as in the original client's 1..10 pool.
+
+Each complete stereo PCM recording was encoded once by tools/encode_audio.rb
+to stereo Ogg Opus, 144 kb/s VBR, 48 kHz, 20 ms frames, audio application,
+complexity 10. Only sample-rate conversion from 44.1 to 48 kHz was applied;
+there was no downmix, trimming, gain adjustment or normalization. The original
+files and pre-existing assets were not changed. Conversion, packet metadata
+and full float-PCM decoding were checked without playing any audio.
+
+The original client selects the ricochet after a kind-1 ray reaches a grid
+value below 1 (VA 0x14000f45b..0x14000f53b, client SHA-256 above). Its random
+choice is 1..10 inclusive, and playback uses the advanced ray coordinates.
+The port retains its own collision/range/hit rules, including blocking open
+doors, and suppresses ricochets on player hits and melee. It transmits the
+selected variant and impact position in the existing authoritative effect
+snapshot. Attenuation, occlusion and HRTF/stereo use the port's common world
+sound mixer, not a reconstruction of the original DirectSound gain curve.
+
+Asset | Source recording | Source channels | Source SHA-256
+rtr_rico_1 | Weapons/Rico/1.wav | 2 | 4b17c19d2bf70d7adf11057231d644f0f7e5bbdfae5e3ececb5869ef28add6bf
+rtr_rico_2 | Weapons/Rico/2.wav | 2 | 7d25b23d0c6b48126d741cb707610398a149b93a7173de2b7532ab613432ff0a
+rtr_rico_3 | Weapons/Rico/3.wav | 2 | 4b17c19d2bf70d7adf11057231d644f0f7e5bbdfae5e3ececb5869ef28add6bf
+rtr_rico_4 | Weapons/Rico/4.wav | 2 | afb1eede69c185c9b78dc8d1b72d87be02bd8b5e225d15ecd25490768a6f3dd1
+rtr_rico_5 | Weapons/Rico/5.wav | 2 | 6f3e8c967eab9c6db860d7ec046509d69d22dfb0be38ea32e8249d120eaa6565
+rtr_rico_6 | Weapons/Rico/6.wav | 2 | d539369fd8b8f94e8ea4f01eeb447ab8db86362ac890aba9fba099f7a8ae8eb4
+rtr_rico_7 | Weapons/Rico/7.wav | 2 | 6e39b8e5d99eb1ab390b34388d95495dd57b05bb7e1c3f670614e63540d5b0ca
+rtr_rico_8 | Weapons/Rico/8.wav | 2 | fdd07ef45c7cd87e798a42b98c9f7dcfaa59935141db98f006430f9eeae020e3
+rtr_rico_9 | Weapons/Rico/9.wav | 2 | ab85d2b87bf78c171c2f61a89f7be766e7035d9818e96ff634dc70757118d9f0
+rtr_rico_10 | Weapons/Rico/10.wav | 2 | 7bc89be766476b1c9d32a2d055d75508eefdd8649f93cc0e83b2c304dd9d8083
+
+RTR character voices
+--------------------
+These recordings come from the same RTR source distribution and retain the
+permission and attribution stated above. Paths below are relative to Sounds/.
+The Soldier has Player (default), AI/2, Voices/4/N and Voices/5/N; Berserker
+has AI/4 and AI/1; Partisan has AI/3 and AI/7; Mercenary has AI/5 and AI/6.
+Each voice has three pain variants and two death variants. The radio packs
+use their two shortest death recordings (4: Death3/death1; 5: Death2/Death3),
+all shorter than 1.3 seconds, not their long death monologues.
+
+The existing deathmatch_hit and deathmatch_death files are reused unchanged.
+The other 48 complete recordings were decoded to mono 48 kHz PCM outside
+the runtime (stereo radio sources: 0.5L + 0.5R), then level-matched to the
+existing full-clip RMS: pain -16.954721 dBFS, death -13.317811 dBFS.
+Fixed gain was used, plus a -1 dBFS lookahead peak limiter where required
+(5 ms attack, 50 ms release, latency compensated). No trimming, pitch or
+duration edits were applied. tools/encode_audio.rb encoded source-derived
+PCM to Ogg Opus, 144 kb/s VBR, 48 kHz mono, 20 ms frames, audio mode,
+complexity 10. No lossy intermediate was re-encoded. Final decoded RMS is
+within 0.053 dB of the reference; codec peak overshoot remains below 0 dBFS.
+All original source bytes and all pre-existing Audio assets are unchanged.
+AI/5/pain3.wav and AI/5/death1.wav are identical original recordings; their
+separate output roles have the different pain/death reference levels.
+
+Asset | Source recording | Source channels | Source SHA-256
+deathmatch_death | Player/Death1.wav | 1 | 429919b4b5d26731afe75b25920653dcc909dc5148e3851afe9907e5668210d9
+rtr_voice_player_death2 | Player/death2.wav | 1 | 7d36c8dc88d291796e082ee2bbb2957c63878b8ce8dc961ed3f551167de8c290
+deathmatch_hit | Player/pain1.wav | 1 | 1f3cbaee6edfcac9c661535165c43e200c05eabf46ef8004ff86b99a6a202081
+rtr_voice_player_pain2 | Player/pain2.wav | 1 | ab264c9adfbf503a8bdfdf66a75177988c086263d02718189be793e1c76eda2d
+rtr_voice_player_pain3 | Player/pain3.wav | 1 | 7231f56535c9be292bcc0a2756890d6839eb46d79b709aabe4c0f43108914991
+rtr_voice_ai1_death1 | AI/1/death1.wav | 1 | a520286977e8ee9b5974ecef8be8307ca4e375e7d8bf412e2df95f39b241b57d
+rtr_voice_ai1_death2 | AI/1/death2.wav | 1 | eb945ed9cff1311bdba5a3503279de4ba224da90faf9bf55fe1cc84a7ac90b05
+rtr_voice_ai1_pain1 | AI/1/pain1.wav | 1 | 73d82f74b0c1ac3a3834289626cd6a1c213c83b3a44d60751335ba208fc0fe46
+rtr_voice_ai1_pain2 | AI/1/pain2.wav | 1 | 90d1eddba3dde634dd27b7f33e51dcc9998ae0e638cb7e9c75e8a29d4c900d1a
+rtr_voice_ai1_pain3 | AI/1/pain3.wav | 1 | 162c16e19286ab5edd8b80bd16b45b9cc6acca2f78c7ebfc3122d0638f61b8c4
+rtr_voice_ai2_death1 | AI/2/death1.wav | 1 | 6eaf33d54910e8c4fd09cc3a63863ea21f7501f077280f67279704d821cc5ed3
+rtr_voice_ai2_death2 | AI/2/death2.wav | 1 | 2ca1a691d31d14521f5468b55874a1760fe32eec47206f71ce729c26813b619d
+rtr_voice_ai2_pain1 | AI/2/pain1.wav | 1 | 5f192b7cd69603e402539e7931a4138b28610a72733a76985e70edb6ad1be0e2
+rtr_voice_ai2_pain2 | AI/2/pain2.wav | 1 | 6ef7782fd15eef366ed7cb318c08f69f31d72ef8571b2eedb8982a258f55f24f
+rtr_voice_ai2_pain3 | AI/2/pain3.wav | 1 | 5de2351e180bb280a2d45ef8097a345b8357c860427486f97e42d3e0d60007b1
+rtr_voice_ai3_death1 | AI/3/death1.wav | 1 | 8473554d8965246eaab310cedf4b333a5ec95cbfe43a4285bf93eb339da60946
+rtr_voice_ai3_death2 | AI/3/death2.wav | 1 | 5eca01384b92d322761ed5de2dbf5ee6a7c2a918794ee7d335f178a5a51b9d13
+rtr_voice_ai3_pain1 | AI/3/pain1.wav | 1 | bd0d059d3afcfb11f8d0659840d81a4b03b1b1a93d60392af35d153d16b2f288
+rtr_voice_ai3_pain2 | AI/3/pain2.wav | 1 | b98e04fcc89f3a12e554503426068edd3142ca4d7bfc45c94c6a9509306a11cf
+rtr_voice_ai3_pain3 | AI/3/pain3.wav | 1 | f50100fd6e7cd1d297c2c25c8d09b60129a5cc87a5b5b2bb33ae5f83aa20a637
+rtr_voice_ai4_death1 | AI/4/death1.wav | 1 | e7067021b31c222fe90e57ee69791942c8dfb6824f6de272ba9f43d78c88c7dd
+rtr_voice_ai4_death2 | AI/4/death2.wav | 1 | e9b34db6a34a208a70b70e5a9378a1dda49445c47b293e2be7116ca3c620d49d
+rtr_voice_ai4_pain1 | AI/4/pain1.wav | 1 | 601bd54caeb1d71ed0371f2bf5edcc96181ab5e5c8e2ee57900ba6244e7ffa3d
+rtr_voice_ai4_pain2 | AI/4/pain2.wav | 1 | fc5c37b14d979d359a0d666f73eaf9bdf99802ad32c76eefef662f47890b0533
+rtr_voice_ai4_pain3 | AI/4/pain3.wav | 1 | 484c9819eafdf5da60c031942f546704417118edbffd070d401a1cafa60dcee3
+rtr_voice_ai5_death1 | AI/5/death1.wav | 1 | 1636e0401c5270ffcbd18b568b755cd04d90405fc9a52ff9a45bd9ccca275f6f
+rtr_voice_ai5_death2 | AI/5/death2.wav | 1 | dd1bdca4e60b870c88ed288663fea40426b35802b1f3edeca686f7556d20d114
+rtr_voice_ai5_pain1 | AI/5/pain1.wav | 1 | f9bb4a115b04bbcc1e58ab428e8d852dee594ea59b760dcdc64b9ab92a9475a4
+rtr_voice_ai5_pain2 | AI/5/pain2.wav | 1 | 3168cdccf22e2cbd7b26858b3484a7d288eac2d4c87810575727c83949c2d0c9
+rtr_voice_ai5_pain3 | AI/5/pain3.wav | 1 | 1636e0401c5270ffcbd18b568b755cd04d90405fc9a52ff9a45bd9ccca275f6f
+rtr_voice_ai6_death1 | AI/6/death1.wav | 1 | b7913b6c1c6d6b507b72495b50e77d2f229dcd0667fb306a0a4936ecbbc3f23a
+rtr_voice_ai6_death2 | AI/6/death2.wav | 1 | a44c662ec121e734dd332c9ba7d411b2cb8728b9aa9573c3433a808862dc277b
+rtr_voice_ai6_pain1 | AI/6/pain1.wav | 1 | e14c97aadf4a7ab98783d40c1f3a10f2e0fe2a45924216871eb72c3423257f97
+rtr_voice_ai6_pain2 | AI/6/pain2.wav | 1 | 5bb710210848ebe29fa8d76384549919758397c00b6fc0942879b6a613727e22
+rtr_voice_ai6_pain3 | AI/6/pain3.wav | 1 | 4f2de0ca7e4e39ec506792ca9f494caa3c118614efb7cc9ef8a5a0dc88c75b1e
+rtr_voice_ai7_death1 | AI/7/death1.wav | 1 | f208e01d96180f1afc9a8a668e296bde2fcb1d117c30ba1b1c42c24a87746aab
+rtr_voice_ai7_death2 | AI/7/death2.wav | 1 | f3d22a83604fa21c1710d48c026c330a3a71f71819df514e6be05a1c2ba99e27
+rtr_voice_ai7_pain1 | AI/7/pain1.wav | 1 | 7990f0dbf252c11654729051ebbea97f716f48f9b146d6822be20ba676e8ac0b
+rtr_voice_ai7_pain2 | AI/7/pain2.wav | 1 | a715758a0a3553162d54c0d9ce6e7da3c3b9627c448c48fd50c0b9c0e54b10dd
+rtr_voice_ai7_pain3 | AI/7/pain3.wav | 1 | 03df7bdf1bd9059fe104d36eb7ad8f3aef2b75581ea92154bfa0131a28d9bab0
+rtr_voice_radio4_pain1 | Voices/4/N/pain1.ogg | 2 | 85908e357adcba0d70cc3c06ac6c94990060d0ba2d54af181476826c5b328b1b
+rtr_voice_radio4_pain2 | Voices/4/N/pain2.ogg | 2 | 25e45d3d2e757400e93c49740c9ded00dd462d70700e6c5764cfdb35aad09048
+rtr_voice_radio4_pain3 | Voices/4/N/pain3.ogg | 2 | 2c588a4b0e4834d3abe120c1def775acd641f3cc9296203ed86fb6d12b075e92
+rtr_voice_radio4_death1 | Voices/4/N/Death3.ogg | 2 | 38063970e5c06f7e5481273f715572d2208522e6e43adb58dde818054ba6ff9d
+rtr_voice_radio4_death2 | Voices/4/N/death1.ogg | 2 | 34cab09f3bdf53b1b576ffe57be58ab8851fcef083ddb6f23a480098c4c478e8
+rtr_voice_radio5_pain1 | Voices/5/N/pain1.ogg | 2 | 8f0845e864dd7d7311935a0140a2088bf43858df8502aa90e32e9bda0f029f6e
+rtr_voice_radio5_pain2 | Voices/5/N/pain2.ogg | 2 | b3efb3f702da9b629185dd94f50273cb28f29fbf196e410cbf504c191c5de8e2
+rtr_voice_radio5_pain3 | Voices/5/N/pain3.ogg | 2 | 0a6f8cc7f82a28cd40eb39bf4db773e85dd320cbd38b3dbfba862001be3d4a73
+rtr_voice_radio5_death1 | Voices/5/N/Death2.ogg | 2 | 4f56b00af91874b0ef14039832fb636f8d9bf41e4032133e9cbfb887c9de2037
+rtr_voice_radio5_death2 | Voices/5/N/Death3.ogg | 2 | 0aff1422a3ebef64eddd4ce5414741cb1e1e9e5ba865a607b899140880f48ab9
+
+Rear radar variants
+-------------------
+The three rear radar cues derive from the existing RTR pings covered by
+the permission above. The originals are unchanged. Each decoded 48 kHz mono
+signal was filtered with lowpass=f=1800,lowpass=f=1800,volume=2.0, with no
+resampling, pitch shift or trimming, then encoded once by tools/encode_audio.rb
+(libopus audio, 144 kb/s VBR, complexity 10, 48 kHz, 20 ms frames).
+To keep decoded sample peaks below -1 dBFS, a lossless OpusHead gain remux
+applied -209/256 dB to the neutral cue and -420/256 dB to the friend cue;
+the enemy cue required no additional gain. Encoded audio packets are unchanged
+by that remux. Decoded durations remain 2880, 7272 and 2510 samples respectively.
+
+Asset | Source asset SHA-256 | Published Opus SHA-256
+deathmatch_radar_back | d352ad853dbb47c31f684324f6e872ac8c52906545688da8eb77cdd2fdfbe233 | 1615eff9b99ff903e7f18cdef96bfe92e3ce2f2c3eed7d297518a436af2321ed
+deathmatch_locate_back | 2d4e29dbc599736ac22f31d724dfe8db31926abfb71ebf40ab10b8597a1dde6f | 06e7d27998ea1d12c5dd536246addf61331299b13f3c1a37a44a179e948deb0a
+deathmatch_radar_friend_back | 1a79ad98f9a3bc6fd261a2d872098c1d5115100f7ad172380076ed002429f0bf | c1f56df7aa48c319629fe2093aab33b059b6ff35f4cfe327f03e25e6d2ae9ba9

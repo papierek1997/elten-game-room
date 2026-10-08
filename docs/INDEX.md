@@ -18,6 +18,8 @@ translations must be kept up to date together.
 
 ## Maintenance
 
+- [Unreleased Deathmatch work](DEATHMATCH_DEVELOPMENT.md): separate checkouts,
+  stable releases, shared fixes and test editions.
 - [Architecture](ARCHITECTURE.md): data flow, layers and their responsibilities.
 - [Host API](HOST_API.md): the final ELTEN 3.0.4 contract.
 - [Building](BUILDING.md): dependencies, tests, generators and staging.
@@ -33,6 +35,7 @@ translations must be kept up to date together.
   and the [audio tutorial](AUDIO_TUTORIAL.md).
 - [Background execution and presentation](BACKGROUND_GAME_EXECUTION.md).
 - [Realtime](REALTIME.md) and [Audio Ball](AUDIO_BALL.md).
+- [Deathmatch footstep echo](DEATHMATCH_ECHO.md): calibration and limitations.
 - [Private answers and saved games](PRIVATE_STATE.md).
 - [Teams, roles and focus](TEAMS_ROLES_AND_FOCUS.md).
 - [Interface languages](INTERFACE_LANGUAGES.md).

@@ -24,6 +24,16 @@ msgstr ""
 msgid "%: keep one selected die showing 5."
 msgstr ""
 
+#: lib/deathmatch/settings.rb:166
+msgid "%{action}: %{keys}"
+msgstr ""
+
+#: lib/game_surfaces/deathmatch_surface.rb:523
+msgid "%{ammo} ammunition, %{clips} magazine."
+msgid_plural "%{ammo} ammunition, %{clips} magazines."
+msgstr[0] ""
+msgstr[1] ""
+
 #: lib/game_surfaces/review_surface.rb:201
 msgid "%{answer}; status: %{status}"
 msgstr ""
@@ -181,6 +191,10 @@ msgstr ""
 
 #: games/uno.rb:1117
 msgid "%{colour} %{value}"
+msgstr ""
+
+#: games/deathmatch_support/computers.rb:30
+msgid "%{computer}, level: %{level}."
 msgstr ""
 
 msgid "%{copies} × %{set}"
@@ -361,6 +375,18 @@ msgstr ""
 msgid "%{hand}: %{values}."
 msgstr ""
 
+#: lib/deathmatch/profession_surface.rb:71
+msgid "%{health} health out of %{maximum}."
+msgstr ""
+
+#: lib/game_surfaces/deathmatch_surface.rb:405
+msgid "%{health} health."
+msgstr ""
+
+#: lib/game_surfaces/deathmatch_surface.rb:403
+msgid "%{health} health. Lives left: %{lives}."
+msgstr ""
+
 msgid "%{judge} is reviewing the answers."
 msgstr ""
 
@@ -375,6 +401,22 @@ msgstr ""
 msgid "%{judge}; answers in %{language}; %{time}; target: %{target} points"
 msgstr ""
 
+#: lib/deathmatch/profession_surface.rb:125 lib/deathmatch/profession_surface.rb:128 lib/game_surfaces/deathmatch_surface.rb:316 lib/game_surfaces/deathmatch_surface.rb:320
+msgid "%{key}: %{action}."
+msgstr ""
+
+#: games/deathmatch.rb:327
+msgid "%{killer} defeated %{victim}. Frags: %{score}."
+msgstr ""
+
+#: games/deathmatch_support/rounds.rb:59
+msgid "%{killer} defeated %{victim}. Lives left: %{lives}."
+msgstr ""
+
+#: games/deathmatch.rb:318
+msgid "%{killer} defeated %{victim}. Team %{team} frags: %{score}."
+msgstr ""
+
 #: games/krowa.rb:453
 msgid "%{length} letters."
 msgstr ""
@@ -385,6 +427,22 @@ msgstr ""
 
 #: lib/game_surfaces/word_board.rb:141
 msgid "%{letter}, %{points} points"
+msgstr ""
+
+#: games/deathmatch_support/custom_maps.rb:82
+msgid "%{map} (custom map)"
+msgstr ""
+
+#: games/deathmatch_support/custom_maps.rb:82
+msgid "%{map} (my map)"
+msgstr ""
+
+#: games/deathmatch.rb:341 games/deathmatch_support/custom_maps.rb:88
+msgid "%{map}, recommended for %{count} players"
+msgstr ""
+
+#: games/deathmatch.rb:342 games/deathmatch_support/custom_maps.rb:90
+msgid "%{map}, recommended for %{min} to %{max} players"
 msgstr ""
 
 msgid "%{mark}, %{player}'s mark"
@@ -521,6 +579,10 @@ msgstr ""
 
 #: lib/board_presentation.rb:10
 msgid "%{player} %{field}."
+msgstr ""
+
+#: lib/game_surfaces/deathmatch_surface.rb:453
+msgid "%{player} %{health}."
 msgstr ""
 
 msgid "%{player} %{score}%{barrel}"
@@ -668,6 +730,10 @@ msgstr ""
 
 #: games/three_five_eight.rb:501
 msgid "%{player} chose %{contract}."
+msgstr ""
+
+#: games/deathmatch_support/professions.rb:55
+msgid "%{player} chose %{profession}."
 msgstr ""
 
 #: lib/table_activity_repository.rb:225
@@ -829,6 +895,10 @@ msgstr ""
 msgid "%{player} ended the turn."
 msgstr ""
 
+#: games/deathmatch.rb:127
+msgid "%{player} entered the match with a fresh score."
+msgstr ""
+
 #: games/poker.rb:605
 msgid "%{player} exchanged %{count} card."
 msgid_plural "%{player} exchanged %{count} cards."
@@ -974,6 +1044,10 @@ msgstr ""
 msgid "%{player} joined %{owner}'s table for %{game}."
 msgstr ""
 
+#: games/deathmatch_support/seats.rb:82
+msgid "%{player} joined the match."
+msgstr ""
+
 #: lib/table_activity_repository.rb:197
 msgid "%{player} joined the room."
 msgstr ""
@@ -1012,8 +1086,16 @@ msgstr ""
 msgid "%{player} left jail."
 msgstr ""
 
+#: games/deathmatch_support/seats.rb:99
+msgid "%{player} left the match."
+msgstr ""
+
 #: lib/table_activity_repository.rb:199
 msgid "%{player} left the room."
+msgstr ""
+
+#: games/deathmatch_support/seats.rb:95
+msgid "%{player} left. A computer took their place."
 msgstr ""
 
 #: games/ninety_nine.rb:442
@@ -1387,6 +1469,10 @@ msgstr ""
 msgid "%{player} resolved a board card. Cash: %{cash}."
 msgstr ""
 
+#: lib/game_surfaces/deathmatch_surface.rb:455
+msgid "%{player} respawning."
+msgstr ""
+
 #: games/yahtzee.rb:326
 msgid "%{player} rolled %{dice}."
 msgstr ""
@@ -1674,6 +1760,10 @@ msgid_plural "%{player} wins the war because the others have no cards left, and 
 msgstr[0] ""
 msgstr[1] ""
 
+#: games/deathmatch_support/rounds.rb:35
+msgid "%{player} won round %{round}. Rounds won: %{score}."
+msgstr ""
+
 #: games/tysiac.rb:740
 msgid "%{player} won the auction at %{bid}."
 msgstr ""
@@ -1792,6 +1882,10 @@ msgstr ""
 msgid "%{player}, %{position}"
 msgstr ""
 
+#: lib/deathmatch/profession_surface.rb:67
+msgid "%{player}, %{profession}"
+msgstr ""
+
 #: games/reversi.rb:289
 msgid "%{player}, changed fields: %{fields}."
 msgstr ""
@@ -1873,6 +1967,16 @@ msgid_plural "%{player}: %{count} cards"
 msgstr[0] ""
 msgstr[1] ""
 
+#: lib/game_surfaces/deathmatch_surface.rb:568
+msgid "%{player}: %{distance} metre."
+msgid_plural "%{player}: %{distance} metres."
+msgstr[0] ""
+msgstr[1] ""
+
+#: lib/game_surfaces/deathmatch_surface.rb:469
+msgid "%{player}: %{kills} kills, %{deaths} deaths."
+msgstr ""
+
 #: lib/table_activity_repository.rb:207
 msgid "%{player}: %{message}"
 msgstr ""
@@ -1918,6 +2022,10 @@ msgstr ""
 
 #: games/battleship.rb:952
 msgid "%{player}: %{result}"
+msgstr ""
+
+#: lib/game_surfaces/deathmatch_surface.rb:463
+msgid "%{player}: %{rounds} rounds won, %{lives} lives left."
 msgstr ""
 
 #: games/biblios.rb:1273 games/cat_head_tail.rb:396 games/farkle.rb:707 games/three_five_eight.rb:982 games/tysiac.rb:1596 games/uno.rb:1342 games/yahtzee.rb:488
@@ -2159,9 +2267,19 @@ msgstr ""
 msgid "%{taker} gave a card to %{player}."
 msgstr ""
 
+#: games/deathmatch.rb:254 games/deathmatch.rb:323
+msgid "%{team} won the game."
+msgstr ""
+
 #: lib/game_surfaces/pong_surface.rb:97
 msgid "%{team}. Points: %{points}."
 msgstr ""
+
+#: lib/game_surfaces/deathmatch_surface.rb:478
+msgid "%{team}: %{players}, %{count} kill."
+msgid_plural "%{team}: %{players}, %{count} kills."
+msgstr[0] ""
+msgstr[1] ""
 
 #: games/ludo.rb:365
 msgid "%{text} Capture %{index} of %{count}."
@@ -2273,6 +2391,20 @@ msgstr ""
 msgid "%{variant}; 3 to 9 letters"
 msgstr ""
 
+#: lib/deathmatch/preferences.rb:125
+msgid "%{weapon} (%{professions})"
+msgstr ""
+
+#: lib/game_surfaces/deathmatch_surface.rb:531
+msgid "%{weapon}. %{ammo} ammunition, %{clips} clip."
+msgid_plural "%{weapon}. %{ammo} ammunition, %{clips} clips."
+msgstr[0] ""
+msgstr[1] ""
+
+#: lib/game_surfaces/deathmatch_surface.rb:530
+msgid "%{weapon}. No ammunition required."
+msgstr ""
+
 #: games/spades.rb:550 games/spades.rb:816 games/three_five_eight.rb:409 games/tysiac.rb:1000 games/tysiac.rb:114
 msgid "%{winner} won the game."
 msgstr ""
@@ -2298,8 +2430,20 @@ msgstr ""
 msgid "%{word}: %{attempts} attempts, %{length} letters"
 msgstr ""
 
+#: lib/game_surfaces/deathmatch_surface.rb:415
+msgid "%{x}, %{y}, your position."
+msgstr ""
+
 #: games/biblios.rb:1110
 msgid "(more than you can pay)"
+msgstr ""
+
+#: lib/deathmatch/settings.rb:84
+msgid "+%{strength} dB"
+msgstr ""
+
+#: lib/deathmatch/settings.rb:84
+msgid "+%{strength} dB (default)"
 msgstr ""
 
 #: games/tysiac.rb:1600
@@ -2310,12 +2454,36 @@ msgstr ""
 msgid ", on the barrel, %{deals} deals left"
 msgstr ""
 
+#: games/generated/rulebooks/deathmatch.rb:103 lib/game_surfaces/deathmatch_surface.rb:280
+msgid ",: turn around by 180 degrees."
+msgstr ""
+
 #: games/generated/rulebooks/krowa.rb:26
 msgid "- With attempt scoring, the fewest valid submissions wins. Equal results mean a shared victory."
 msgstr ""
 
 #: games/generated/rulebooks/krowa.rb:25
 msgid "- With time scoring, the shortest time from the start of the word to the submission of the correct answer wins, measured by a clock synchronized with the server;"
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:129
+msgid "-: select M16 (Soldier, Berserker)."
+msgstr ""
+
+#: lib/game_surfaces/deathmatch_surface.rb:290
+msgid "-: select M16."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:132
+msgid ".: dodge right as a Partisan."
+msgstr ""
+
+#: lib/deathmatch/settings.rb:83
+msgid "0 dB (natural level)"
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:128 lib/game_surfaces/deathmatch_surface.rb:290
+msgid "0: select Knife."
 msgstr ""
 
 msgid "1 clears only the current turn total and ends your turn. It does not take away any banked points. If the turn total was negative, it is cleared to zero too, so a 1 can sometimes help you."
@@ -2368,6 +2536,14 @@ msgstr ""
 msgid "1: read your pawns; for an observer, read the first player's pawns."
 msgstr ""
 
+#: games/generated/rulebooks/deathmatch.rb:119
+msgid "1: select MK-14 (Soldier, Berserker, Mercenary) or Bow (Partisan)."
+msgstr ""
+
+#: lib/game_surfaces/deathmatch_surface.rb:288
+msgid "1: select MK-14."
+msgstr ""
+
 #: games/generated/rulebooks/yahtzee.rb:36
 msgid "1: select one kept die showing 1 for rerolling."
 msgstr ""
@@ -2405,6 +2581,14 @@ msgstr ""
 
 #: games/generated/rulebooks/ludo.rb:25
 msgid "2: read the next player's pawns in seating order."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:120
+msgid "2: select M-60 (Berserker, Mercenary) or Revolver (Partisan)."
+msgstr ""
+
+#: lib/game_surfaces/deathmatch_surface.rb:288
+msgid "2: select M-60."
 msgstr ""
 
 #: games/generated/rulebooks/yahtzee.rb:38
@@ -2459,8 +2643,28 @@ msgstr ""
 msgid "3: read the next player's pawns, if present."
 msgstr ""
 
+#: games/generated/rulebooks/deathmatch.rb:121 lib/game_surfaces/deathmatch_surface.rb:288
+msgid "3: select SOSS-90."
+msgstr ""
+
 #: games/generated/rulebooks/yahtzee.rb:40
 msgid "3: select one kept die showing 3 for rerolling."
+msgstr ""
+
+#: lib/deathmatch/settings.rb:80
+msgid "3D sound (HRTF)"
+msgstr ""
+
+#: lib/game_surfaces/deathmatch_surface.rb:426
+msgid "3D sound is not available in this version of ELTEN."
+msgstr ""
+
+#: lib/game_surfaces/deathmatch_surface.rb:425
+msgid "3D sound off."
+msgstr ""
+
+#: lib/game_surfaces/deathmatch_surface.rb:424
+msgid "3D sound on."
 msgstr ""
 
 #: games/generated/rulebooks/axel_pong.rb:60
@@ -2481,6 +2685,14 @@ msgstr ""
 
 #: games/generated/rulebooks/ludo.rb:27
 msgid "4: read the last player's pawns at a four-player table."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:122
+msgid "4: select MG-4 (Mercenary) or Sniper rifle (Partisan)."
+msgstr ""
+
+#: lib/game_surfaces/deathmatch_surface.rb:288
+msgid "4: select MG-4."
 msgstr ""
 
 #: games/generated/rulebooks/yahtzee.rb:42
@@ -2511,6 +2723,10 @@ msgstr ""
 msgid "5: read rack position 5, without placing it."
 msgstr ""
 
+#: games/generated/rulebooks/deathmatch.rb:123 lib/game_surfaces/deathmatch_surface.rb:289
+msgid "5: select Fists."
+msgstr ""
+
 #: games/generated/rulebooks/yahtzee.rb:44
 msgid "5: select one kept die showing 5 for rerolling."
 msgstr ""
@@ -2525,6 +2741,10 @@ msgstr ""
 
 #: games/generated/rulebooks/scrabble.rb:49
 msgid "6: read rack position 6, without placing it."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:124 lib/game_surfaces/deathmatch_surface.rb:289
+msgid "6: select Doom-90."
 msgstr ""
 
 #: games/generated/rulebooks/yahtzee.rb:46
@@ -2542,6 +2762,26 @@ msgstr ""
 msgid "7: read rack position 7, without placing it."
 msgstr ""
 
+#: games/generated/rulebooks/deathmatch.rb:125 lib/game_surfaces/deathmatch_surface.rb:289
+msgid "7: select Shotgun."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:126
+msgid "8: select MP-5 (Soldier, Berserker), Goliat (Mercenary) or Throwing knives (Partisan)."
+msgstr ""
+
+#: lib/game_surfaces/deathmatch_surface.rb:289
+msgid "8: select MP-5."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:127
+msgid "9: select AK-47 (Soldier, Berserker, Mercenary)."
+msgstr ""
+
+#: lib/game_surfaces/deathmatch_surface.rb:290
+msgid "9: select AK-47."
+msgstr ""
+
 #: games/monopoly/presentation.rb:277
 msgid "; buildings: %{buildings}"
 msgstr ""
@@ -2552,6 +2792,14 @@ msgstr ""
 
 #: games/makao.rb:973
 msgid "; requested rank %{rank}"
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:130
+msgid "=: select MJ420 (Soldier)."
+msgstr ""
+
+#: lib/game_surfaces/deathmatch_surface.rb:290
+msgid "=: select MJ420."
 msgstr ""
 
 #: games/generated/rulebooks/yahtzee.rb:39
@@ -2586,6 +2834,10 @@ msgid "A 6 is required to leave the base is on by default. A six lets you place 
 msgstr ""
 
 msgid "A 6 is required to leave the base: on by default. A six places a pawn on its entry field; it does not move it six fields further. When disabled, any roll allows entry. Roll again after a 6: on by default; disabling it passes the turn after the move even on a six."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:35
+msgid "A Bow hit poisons the target for 10 seconds: 5 damage every 2 seconds, 25 damage in total. Another hit restarts the 10 seconds instead of adding a second poison, so poison never lasts longer than 10 seconds. Poison works against every profession; a Berserker below 50 health and an entrenched Mercenary also take reduced poison damage, 4 instead of 5. A poison kill gives the Partisan who shot the arrow the frag and the kill message and, in Last Man Standing, costs the victim a life, exactly like a normal kill. The victim hears You are poisoned when hit and The poison has ended when it is cured or runs out, and H adds Poisoned. Only the poisoning Partisan hears each poison tick, coming from the victim's position, which helps tracking. When poison runs out naturally after its last damage, the victim and that Partisan hear a short sound. Death, respawn, a health present collected by a poisoned Partisan or the poisoning Partisan leaving the match also end the poison. There are no assists."
 msgstr ""
 
 #: games/generated/rulebooks/biblios.rb:18
@@ -2656,6 +2908,26 @@ msgstr ""
 msgid "A daily word stays assigned to its date, even after a dictionary update. New words can take part in the next draw, for a new day after midnight in Poland. If an older day's actual word was not saved, the ranking does not guess it from today's dictionary. After solving or giving up a Random word, Start game lets you draw another at the same table."
 msgstr ""
 
+#: games/generated/rulebooks/deathmatch.rb:13
+msgid "A death does not subtract any of your frags and does not eliminate you from the match. Your death count is listed separately. In Team deathmatch, Shift+S reads each team, its members and the team's kill count. In free-for-all Deathmatch, it reads everyone's frags and deaths. The final scores remain available after the match. An unfinished Deathmatch match cannot be saved for later."
+msgstr ""
+
+#: lib/deathmatch/profession_surface.rb:134 lib/game_surfaces/deathmatch_surface.rb:291 lib/game_surfaces/deathmatch_surface.rb:328
+msgid "A directional radar ping detects opponents up to 40 degrees left or right and becomes quieter with distance."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:48
+msgid "A directional radar ping detects the nearest visible, living, grounded opponent within 40 degrees to either side of your facing direction and within the selected weapon's range. It becomes quieter with distance and is silent from 20 map units. Walls, pillars and closed doors block detection. The ping indicates a nearby direction, not exact aim: turn until it is centered before firing. In Team deathmatch opponents use the original enemy ping, and a separate friend ping marks the nearest visible teammate in the same cone; V then locates only opponents. It repeats about every 0.304 seconds, an approximation of 19 original updates at 16 ms each. The radar works while reloading or empty, but is silent while you jump. Respawn protection and open original doors can still prevent damage. Other players' reloading is quieter than their other weapon sounds and is inaudible from 36 map units."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:74
+msgid "A directional radar ping detects the nearest visible, living, grounded opponent within 40 degrees to either side of your facing direction, with a fixed range of 25 metres, independent of the selected weapon. It becomes quieter with each whole metre of distance and is silent at 25 metres. Walls, pillars and closed doors block detection. The ping indicates a nearby direction, not exact aim. Within 20 degrees of your facing direction, the enemy ping gradually speeds up from one pulse every 0.304 seconds to one every 0.12 seconds as you turn toward the opponent. A radar ping does not mean your weapon can reach the opponent; each weapon keeps its own shooting range. When the opponent is farther away than your selected weapon reaches, the radar ping sounds lower. In Team deathmatch opponents use the original enemy ping, and a separate friend ping marks the nearest visible teammate in the same cone and 25-metre range; V then locates only opponents. The friend ping keeps its interval of about 0.304 seconds. The radar works while reloading or empty, but is silent while you jump. Other players' reloading is quieter than their other weapon sounds and is inaudible from 36 map units."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:64
+msgid "A directional radar ping detects the nearest visible, living, grounded opponent within 40 degrees to either side of your facing direction, with a fixed range of 25 metres, independent of the selected weapon. It becomes quieter with each whole metre of distance and is silent at 25 metres. Walls, pillars and closed doors block detection. The ping indicates a nearby direction, not exact aim: turn until it is centered before firing. A radar ping does not mean your weapon can reach the opponent; each weapon keeps its own shooting range. In Team deathmatch opponents use the original enemy ping, and a separate friend ping marks the nearest visible teammate in the same cone and 25-metre range; V then locates only opponents. It repeats about every 0.304 seconds, an approximation of 19 original updates at 16 ms each. The radar works while reloading or empty, but is silent while you jump. Respawn protection and open original doors can still prevent damage. Other players' reloading is quieter than their other weapon sounds and is inaudible from 36 map units."
+msgstr ""
+
 #: games/generated/rulebooks/mille_bornes.rb:20
 msgid "A dirty trick cancels the attack and preserves the previous driving state. It earns 300 bonus points in addition to the safety's 100 points. Draw a replacement card if one is available, then take an extra turn with its normal draw. Play continues with the player after you; intervening players are skipped. A safety played later gives ordinary protection without this bonus."
 msgstr ""
@@ -2687,6 +2959,14 @@ msgid "A drawn playable card may be played immediately"
 msgstr ""
 
 msgid "A finished move advances automatically; there is no required End turn button. Doubles normally give another roll after resolving the field. Three consecutive doubles send you to jail instead of moving for the third roll. Going to jail or going into debt removes the extra roll."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:80
+msgid "A firearm shot that misses players and stops at a wall, pillar, map boundary or door within range produces a positional ricochet sound. Open original doors still stop shots. All ten numbered original recordings are selectable, and receiving clients use the same choice, with their own distance, direction and obstruction mix. Even your own impact is heard at its position. Fists, Knife, arrows, throwing knives, player hits, empty weapons and range exhaustion in open space do not produce ricochets. This is sound only: bullets do not bounce or deal extra damage. Ricochets are best effort and may be omitted under heavy network load so existing gameplay sounds keep priority."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:53
+msgid "A firearm shot that misses players and stops at a wall, pillar, map boundary or door within range produces a positional ricochet sound. Open original doors still stop shots. All ten numbered original recordings are selectable, and receiving clients use the same choice, with their own distance, direction and obstruction mix. Even your own impact is heard at its position. Fists, Knife, player hits, empty weapons and range exhaustion in open space do not produce ricochets. This is sound only: bullets do not bounce or deal extra damage. Ricochets are best effort and may be omitted under heavy network load so existing gameplay sounds keep priority."
 msgstr ""
 
 #: games/generated/rulebooks/makao.rb:17
@@ -2731,6 +3011,10 @@ msgstr ""
 
 #: games/generated/rulebooks/tic_tac_toe.rb:12
 msgid "A line can run across a row, down a column or along either diagonal. For example, owning the top-left, centre and bottom-right squares wins the game. The game ends as soon as a line is completed, even if other squares are still empty. If the board fills up without a winning line, the result is a draw."
+msgstr ""
+
+#: lib/deathmatch/map_editor/labels.rb:21
+msgid "A map may contain at most 10000 objects."
 msgstr ""
 
 msgid "A match is played in rounds of three questions. At the start of every round three categories are drawn at random, one player chooses one of them for all three questions, and that choice rotates between the players."
@@ -2974,6 +3258,14 @@ msgstr ""
 msgid "A unique correct answer is worth 2 points. An accepted repeated answer gives each author 1 point, as does an answer judged partially correct. An incorrect or empty answer gives zero. Everyone can see the grades and authors. Once every answer group has been assessed, the judge finishes the review and the round's points are added to the scores."
 msgstr ""
 
+#: games/generated/rulebooks/deathmatch.rb:33
+msgid "A weapon present unlocks its weapon without selecting it automatically. Collecting the same firearm again adds that weapon's own number of clips, not rounds to the loaded magazine. Presents of Fists or Knife disappear without a reward. Random presents use weapon IDs 0 through 11, so Uncle-Susi is not an ordinary random reward."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:55
+msgid "A weapon present unlocks its weapon without selecting it automatically. Collecting the same firearm again adds that weapon's own number of clips, not rounds to the loaded magazine; a Mercenary receives twice as many. Presents of Fists or Knife disappear without a reward. With professions, a random weapon present gives a weapon from the collecting player's profession, decided at pickup from the present's shared code, so different professions can receive different weapons from the same present. A dropped weapon that your profession cannot use is neither collected by you nor announced to you. In a match without professions, random presents use weapon IDs 0 through 11, so Goliat is not an ordinary random reward there."
+msgstr ""
+
 msgid "A wild card that requires a colour is placed on the discard pile first, and choosing its colour is a separate visible action. Once the wild has been played, nobody can intercept before its owner chooses the colour. Thinking time is paused during this choice; the next player's full time starts only after the colour has been selected."
 msgstr ""
 
@@ -3002,6 +3294,14 @@ msgid "A: prepare a shot while holding the ball before a serve or after a defenc
 msgstr ""
 
 msgid "A: prepare to serve or to hit after defending."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:91 lib/game_surfaces/deathmatch_surface.rb:275
+msgid "A: step left."
+msgstr ""
+
+#: lib/deathmatch/profession_surface.rb:99
+msgid "Ability is not ready yet."
 msgstr ""
 
 #: games/generated/rulebooks/axel_pong.rb:9
@@ -3067,6 +3367,10 @@ msgstr ""
 msgid "Actions"
 msgstr ""
 
+#: lib/deathmatch/settings.rb:89
+msgid "Actions and keys"
+msgstr ""
+
 #: games/cat_head_tail.rb:174 games/farkle.rb:341
 msgid "Actions. Use the arrow keys and press Enter"
 msgstr ""
@@ -3112,6 +3416,10 @@ msgstr ""
 
 #: games/generated/rulebooks/mille_bornes.rb:36
 msgid "Add instant repair cards is optional and off by default. When enabled, it adds two instant repair cards to the standard deck. Custom deck lets you change their count; the switch still decides whether they are included."
+msgstr ""
+
+#: lib/deathmatch/settings.rb:173
+msgid "Add key"
 msgstr ""
 
 #: games/krowa_support/presentation.rb:26
@@ -3265,6 +3573,14 @@ msgstr ""
 msgid "After a Pong point, key presses from the break no longer serve the next ball by themselves. Fixed an error when a new rally had not arrived yet, and clarified the first-serve announcements. Two human players wait until both sides are ready; a bot match does not use that initial countdown."
 msgstr ""
 
+#: games/generated/rulebooks/deathmatch.rb:52
+msgid "After a death, you respawn after eight seconds with 100 health, provided the match is running and, in Last Man Standing, you still have lives in this round. Death removes acquired weapons and resets ammunition and clips. You again have MK-14, Fists and Knife, with Fists selected. Press 1 for MK-14, 5 for Fists or 0 for Knife, or cycle with brackets. A new match or LMS round starts with MK-14 selected. You have brief protection after spawning. Release held controls before playing again. A normal death preserves scores; leaving and rejoining does not."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:78
+msgid "After a death, you respawn after eight seconds with your profession's full health, provided the match is running and, in Last Man Standing, you still have lives in this round. Death removes acquired weapons, ends poison and resets ammunition and clips. With professions, you again have Fists, Knife and your starting weapon, which is selected. In a match without professions, you again have MK-14, Fists and Knife, with Fists selected; press 1 for MK-14, 5 for Fists or 0 for Knife, or cycle with brackets. A new match or LMS round starts with the starting weapon selected. You have brief protection after spawning. Release held controls before playing again. A normal death preserves scores; leaving and rejoining does not."
+msgstr ""
+
 #: games/poker.rb:23
 msgid "After a number of hands"
 msgstr ""
@@ -3289,7 +3605,15 @@ msgstr ""
 msgid "After any exchanges, the chooser reveals the four-card kitty, adds it to their hand and discards four cards face down. The chooser leads the first trick. The winner of every trick leads the next one."
 msgstr ""
 
+#: games/generated/rulebooks/deathmatch.rb:51
+msgid "After being defeated, you automatically return to the arena after eight seconds with 100 health. Death removes acquired weapons and resets every weapon's ammunition and clips to its starting values. You again have MK-14, Fists and Knife, but respawn with Fists selected. Press 1 to select MK-14, 5 for Fists or 0 for Knife. Bracket cycling is also available. A new match still starts with MK-14 selected. You are briefly protected from damage after appearing. Release held movement and attack controls before playing again. Your frags and deaths are kept."
+msgstr ""
+
 msgid "After completing the shared track, each player enters a private six-field home lane. Reaching its end places the pawn at the finish, where it no longer moves."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:23
+msgid "After confirming a profession with Enter, or choosing Soldier with Escape, focus returns to the arena field immediately. This also applies when choosing again after rejoining or at the start of an LMS round; you can move or attack without closing the window."
 msgstr ""
 
 msgid "After defending, you hold the ball. Press Right arrow or A to prepare, then press one of the three shot keys to hit. The server must also prepare before serving. A defence only catches the ball: it does not automatically send it back. An attack does not select the lane for a later incoming ball. Keep focus on the Audio Ball playfield when using these controls. Each new attack needs a fresh press; a selected defensive lane or a key still held after preparation does not hit automatically."
@@ -3376,6 +3700,14 @@ msgstr ""
 msgid "After the opponent hits, listen to the ball and press the matching defence key once. You may press it as soon as you recognise the sound, then release it. That choice remains active for this incoming ball, and you catch it automatically within the final two steps of the court. You do not need to time another press at contact. If you choose the wrong direction, you can correct it before the ball passes you; the last direction you choose is the one that counts."
 msgstr ""
 
+#: games/generated/rulebooks/deathmatch.rb:58
+msgid "After the round result, the next round starts automatically after a ten-second pause confirmed by the host. Reconnection or a host change may extend this pause. Every current player, including the previous winner and waiting entrants, starts fresh: 100 health, three lives, starting weapons with MK-14 selected, initial spawn positions and reset presents, dropped items and doors. Inactive departed players are not restored. Joining during the pause still waits for this next round."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:85
+msgid "After the round result, the next round starts automatically after a ten-second pause confirmed by the host. Reconnection or a host change may extend this pause. Every current player, including the previous winner and waiting entrants, starts fresh: their profession's full health, three lives, starting weapons with the starting weapon selected, initial spawn positions and reset presents, dropped items and doors. Professions are kept. Inactive departed players are not restored. Joining during the pause still waits for this next round."
+msgstr ""
+
 msgid "After the shared track a pawn enters its own six-field home lane; opponents cannot enter that lane. The last field is the finish. A pawn at the finish no longer moves and is not offered as a playable pawn."
 msgstr ""
 
@@ -3390,6 +3722,10 @@ msgstr ""
 msgid "After you finish distributing, the other players each choose one public card, starting with the next seat. In a four-player game, you therefore keep one, reserve one for auction and let the other three players choose from the three public cards. Then the next player distributes gifts. Continue until the gift deck is exhausted."
 msgstr ""
 
+#: games/generated/rulebooks/deathmatch.rb:79
+msgid "After your death, world sounds become muffled and quieter until you respawn, with a smooth transition in both directions. Your own death sound remains clear. Speech, chat and menu sounds are unchanged; radar, target lock, locator and heartbeat are silent while you are dead. Spectators without a playing place hear the normal world mix. If the audio backend cannot apply a low-pass filter, world sounds still become quieter."
+msgstr ""
+
 msgid "After your first meld you can replace a table joker with its actual natural card from your hand. No separate Recover joker menu item is needed. In a three-card set with a joker and two suits, first add a third natural suit; only the fourth missing suit then recovers the joker. A bare joker cannot be appended to an existing meld."
 msgstr ""
 
@@ -3398,6 +3734,10 @@ msgid "After your first meld, you can recover a table joker by playing the natur
 msgstr ""
 
 msgid "Agra Station"
+msgstr ""
+
+#: lib/deathmatch/settings.rb:78
+msgid "Aim assist (pause and lock signal when aiming with the keyboard)"
 msgstr ""
 
 #: lib/game_history_navigation.rb:129
@@ -3521,11 +3861,27 @@ msgstr ""
 msgid "Alt"
 msgstr ""
 
+#: lib/deathmatch/map_editor/dialogs.rb:93
+msgid "Ambient sound"
+msgstr ""
+
+#: lib/deathmatch/map_editor/dialogs.rb:93 lib/deathmatch/map_editor/labels.rb:40
+msgid "Ambient: %{name}"
+msgstr ""
+
 msgid "American / Atlantic City is the default. Each board changes field names and can change the layout, currency, starting capital, salary, building prices and bank supply. Larger boards have additional colour groups, up to six stations and four utilities. The details below describe the data actually used by this program, not a promise of identical economics in every published Monopoly edition."
 msgstr ""
 
 #: content/monopoly_boards.rb:10
 msgid "American board / Atlantic City"
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:72
+msgid "Ammunition is finite. The MK-14 starts with 50 loaded rounds and a clip count of 4: the current magazine and three spares. The announced Clips value includes the current magazine, so 1 means no spare reload remains. Press R, Left Shift, Right Shift or the right mouse button to reload a firearm whose magazine is not full; this requires more than 1 clip and consumes one clip. That weapon cannot fire until its reload finishes. You may select another weapon during reloading; each weapon's reload and cooldown continue while it is put away. Duplicate firearm presents replenish clips for that specific weapon."
+msgstr ""
+
+#: lib/game_surfaces/deathmatch_surface.rb:522 lib/game_surfaces/deathmatch_surface.rb:528
+msgid "Ammunition: %{ammo}."
 msgstr ""
 
 #: games/generated/rulebooks/ninety_nine.rb:14
@@ -3688,6 +4044,10 @@ msgid "Any colour may be played."
 msgstr ""
 
 msgid "Apeadero Paseo de Gracia"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:47
+msgid "Applications"
 msgstr ""
 
 #: lib/game_surfaces/taboo_surface.rb:17
@@ -3941,8 +4301,16 @@ msgstr ""
 msgid "Ataturk Hava alani"
 msgstr ""
 
+#: lib/deathmatch/preferences.rb:22
+msgid "Attack"
+msgstr ""
+
 #: games/generated/rulebooks/mille_bornes.rb:28
 msgid "Attack accumulation allows several different problems at once, including attacks on an already stopped car. A red light is an exception: it can only be played on a moving car, even with attack accumulation enabled. Resolve every blocking problem before driving. An identical active problem cannot be added twice."
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:149
+msgid "Attack only"
 msgstr ""
 
 #: games/makao.rb:96
@@ -3959,6 +4327,10 @@ msgstr ""
 
 #: games/krowa_support/presentation.rb:158
 msgid "Attempts: %{count}. %{status}"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:68
+msgid "Attn"
 msgstr ""
 
 #: games/monopoly/property_management.rb:42
@@ -4031,6 +4403,22 @@ msgstr ""
 
 #: lib/audio_tutorial.rb:53 lib/game_room_screens.rb:611
 msgid "Audio tutorial"
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:49
+msgid "Automatic doors"
+msgstr ""
+
+#: lib/deathmatch/map_editor/screen.rb:50
+msgid "Automatic drawing off."
+msgstr ""
+
+#: lib/deathmatch/map_editor/screen.rb:50
+msgid "Automatic drawing on."
+msgstr ""
+
+#: lib/deathmatch/map_editor/screen.rb:119
+msgid "Automatic drawing on: %{tile}. Moving paints unused cells; Z turns it off."
 msgstr ""
 
 #: lib/axel_pong/settings.rb:15
@@ -4128,6 +4516,10 @@ msgstr ""
 msgid "B: read the current auction."
 msgstr ""
 
+#: games/generated/rulebooks/deathmatch.rb:136
+msgid "B: read your coordinates rounded to whole map units, then the words your position."
+msgstr ""
+
 #: games/generated/rulebooks/uno.rb:40
 msgid "B: respond to the buzzer."
 msgstr ""
@@ -4140,6 +4532,10 @@ msgid "Back to rule sections"
 msgstr ""
 
 msgid "Back to the table"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:39 lib/deathmatch/preferences.rb:78
+msgid "Backspace"
 msgstr ""
 
 #: games/generated/rulebooks/battleship.rb:17
@@ -4272,6 +4668,22 @@ msgid "Begin review without missing answers"
 msgstr ""
 
 msgid "Begin your turn by drawing once. Then you may meld, lay off or manipulate as often as the rules allow. You cannot do these actions before drawing, unless there is no available draw source. End by discarding one card; with no discard pile use Shift+F. Emptying your hand ends the round immediately, even without a final discard."
+msgstr ""
+
+#: games/deathmatch_support/professions.rb:18 lib/deathmatch/preferences.rb:121 lib/deathmatch/profession_surface.rb:65
+msgid "Berserker"
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:31
+msgid "Berserker charge: with Fists or Knife selected, press M to dash 5 map units forward in 0.2 seconds, once every 8 seconds. A wall, door or obstacle stops the charge early, and you cannot attack while charging. Other players hear the stomp. During the charge and for 0.5 seconds after it you take half damage, rounded up. If the charge brings you within 1.5 map units of an opponent with a clear line between you, the nearest such opponent is stunned and cannot attack for 0.5 seconds; both of you hear a cartoon stun sound at their position. One charge stuns at most one opponent once. You can also charge to escape. If the charge is not ready, you hold another weapon or you are in the air, you hear the reason and nothing happens."
+msgstr ""
+
+#: lib/deathmatch/profession_surface.rb:13
+msgid "Berserker. Stronger at low health, heals on kills and charges with melee weapons."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:28
+msgid "Berserker: 100 health and speed 6 metres per second, but a health present adds only 5. Reload time is 20% shorter below 75 health, 50% shorter below 50 health and 70% shorter below 30 health; your health when the reload starts decides. Below 50 health you take 20% less damage, rounded up to a whole number, and only you hear your heartbeat. Fists and Knife deal 25% more damage. Each kill restores 40 health below 10 health, 30 below 40, 20 below 100 and 10 otherwise, and gives 3 seconds of rage with 20% more speed; other players hear the roar at your position."
 msgstr ""
 
 #: games/krowa_support/leaderboards.rb:235
@@ -4471,12 +4883,20 @@ msgstr ""
 msgid "Both fleets match their seals."
 msgstr ""
 
+#: lib/game_surfaces/deathmatch_surface.rb:512
+msgid "Bow"
+msgstr ""
+
 #: games/battleship.rb:633
 msgid "Bow cleared."
 msgstr ""
 
 #: games/battleship.rb:632
 msgid "Bow marked. Choose the stern, or the same square for one mast."
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:37
+msgid "Break"
 msgstr ""
 
 #: lib/audio_ball/client.rb:592
@@ -4492,6 +4912,34 @@ msgid "Bring all four pawns home"
 msgstr ""
 
 msgid "Brno hlavní nádraží"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:51
+msgid "Browser back"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:52
+msgid "Browser favorites"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:51
+msgid "Browser forward"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:52
+msgid "Browser home"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:51
+msgid "Browser refresh"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:52
+msgid "Browser search"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:52
+msgid "Browser stop"
 msgstr ""
 
 msgid "Bucharest North Railway Station"
@@ -4740,6 +5188,10 @@ msgstr ""
 
 #: lib/game_surfaces/taboo_surface.rb:80
 msgid "Cancel this turn's points and repeat it?"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:40
+msgid "Caps Lock"
 msgstr ""
 
 msgid "Capture all opposing pieces or leave the opponent with no legal move."
@@ -5027,12 +5479,20 @@ msgstr ""
 msgid "Chance and Community Chest use separate shuffled decks. A card may change money, move you, charge for buildings, send you to jail or give a retained jail-exit card. A retained card is unavailable in its deck until returned or used. Supplementary cards is enabled by default; turning it off removes the additional Power Games events, not the normal decks. Payments and destinations are adapted to the board you chose."
 msgstr ""
 
+#: lib/deathmatch/map_editor/grid_field.rb:43 lib/deathmatch/map_editor/screen.rb:134 lib/deathmatch/map_editor/screen.rb:226
+msgid "Change map dimensions"
+msgstr ""
+
 #: lib/participant_menu.rb:25
 msgid "Change settings for the next game"
 msgstr ""
 
 #: __app.rb:2861 lib/game_room_screens.rb:21
 msgid "Change team"
+msgstr ""
+
+#: lib/deathmatch/map_editor/screen.rb:109
+msgid "Changed cells: %{count}. %{cell}"
 msgstr ""
 
 #: lib/game_room_changelog.rb:422
@@ -5052,6 +5512,34 @@ msgstr ""
 
 #: lib/game_room_changelog.rb:125
 msgid "Changing the question or card language in Quiz Party and Taboo keeps focus on the language. Sets update without moving the cursor; use Tab to reach them."
+msgstr ""
+
+#: lib/deathmatch/settings.rb:135
+msgid "Character voice: Berserker"
+msgstr ""
+
+#: lib/deathmatch/settings.rb:136
+msgid "Character voice: Mercenary"
+msgstr ""
+
+#: lib/deathmatch/settings.rb:136
+msgid "Character voice: Partisan"
+msgstr ""
+
+#: lib/deathmatch/settings.rb:135
+msgid "Character voice: Soldier"
+msgstr ""
+
+#: lib/deathmatch/settings.rb:77
+msgid "Character voices"
+msgstr ""
+
+#: lib/deathmatch/profession_surface.rb:118
+msgid "Charge forward"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:29
+msgid "Charge forward / dodge left"
 msgstr ""
 
 #: lib/game_history_navigation.rb:125 lib/game_layout.rb:132
@@ -5298,6 +5786,10 @@ msgstr ""
 msgid "Choose a problem to remove"
 msgstr ""
 
+#: lib/deathmatch/profession_surface.rb:16
+msgid "Choose a profession"
+msgstr ""
+
 #: games/generated/rulebooks/makao.rb:23
 msgid "Choose a profile, or make your own"
 msgstr ""
@@ -5349,10 +5841,18 @@ msgstr ""
 msgid "Choose a tile"
 msgstr ""
 
+#: lib/deathmatch/map_editor/grid_field.rb:35
+msgid "Choose a tile and turn on automatic drawing"
+msgstr ""
+
 msgid "Choose a tile with arrows. Enter opens all trains: your own, Mexican, then other players' trains, including closed trains. Choose a train with Enter. An unavailable move explains the required double, closed train or mismatching tile without leaving the list. A tile with no legal destination reports this without opening a list. Escape returns to the same tile. Space draws. C shows trains and unfinished doubles; Enter reads the selected train. E reads hand and boneyard counts, S scores, and T the turn and any required double."
 msgstr ""
 
 msgid "Choose a tile with arrows. Enter plays to the only legal train, or opens a list of legal destinations: your own, Mexican, then other players' trains. Escape cancels the choice. Space draws. C shows trains, their ends, open or closed state and unfinished doubles; Enter reads the selected train from station to end. Escape returns to the hand without moving its cursor. E reads hand and boneyard counts, S scores, and T the turn and any required double."
+msgstr ""
+
+#: lib/deathmatch/map_editor/grid_field.rb:33
+msgid "Choose a tile with sound preview"
 msgstr ""
 
 msgid "Choose a trade proposal"
@@ -5363,6 +5863,14 @@ msgid "Choose an action"
 msgstr ""
 
 msgid "Choose an answer with the arrow keys and confirm it with Enter. The answer is sent immediately, and answers stay hidden until everyone has answered or the time expires."
+msgstr ""
+
+#: lib/deathmatch/map_editor/labels.rb:26
+msgid "Choose an available ambient sound."
+msgstr ""
+
+#: lib/deathmatch/map_editor/labels.rb:26
+msgid "Choose an available tile."
 msgstr ""
 
 msgid "Choose an easy, medium or hard category pool, or select a custom pool. The program draws the selected number of categories from that pool for every round."
@@ -5454,6 +5962,10 @@ msgstr ""
 msgid "Choose teams randomly"
 msgstr ""
 
+#: lib/deathmatch/map_editor/grid_field.rb:35
+msgid "Choose the automatic drawing tile"
+msgstr ""
+
 #: lib/game_surfaces/word_board.rb:160
 msgid "Choose the blank's letter"
 msgstr ""
@@ -5542,6 +6054,14 @@ msgstr ""
 msgid "Choosing a column"
 msgstr ""
 
+#: games/generated/rulebooks/deathmatch.rb:39
+msgid "Choosing a map and listening to its surroundings"
+msgstr ""
+
+#: games/deathmatch_support/professions.rb:19 lib/deathmatch/profession_surface.rb:66
+msgid "Choosing a profession"
+msgstr ""
+
 msgid "Choosing a regional board"
 msgstr ""
 
@@ -5605,6 +6125,10 @@ msgid "Classic, No Mercy and Flip decks"
 msgstr ""
 
 msgid "Clean water company"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:39 lib/deathmatch/preferences.rb:69
+msgid "Clear"
 msgstr ""
 
 #: lib/game_room_screens.rb:495
@@ -5717,6 +6241,10 @@ msgstr ""
 msgid "Community chest"
 msgstr ""
 
+#: games/generated/rulebooks/deathmatch.rb:42
+msgid "Compare footstep echolocation on Clocktower and Clocktower wider."
+msgstr ""
+
 msgid "Compañía Distribución de aguas"
 msgstr ""
 
@@ -5753,6 +6281,10 @@ msgstr ""
 
 #: lib/game_screen.rb:2263
 msgid "Computer is thinking"
+msgstr ""
+
+#: __app.rb:1947
+msgid "Computer level"
 msgstr ""
 
 msgid "Computer move timing"
@@ -5795,6 +6327,10 @@ msgstr ""
 msgid "Contents"
 msgstr ""
 
+#: lib/deathmatch/preferences.rb:76
+msgid "Context menu"
+msgstr ""
+
 msgid "Continue without drawing"
 msgstr ""
 
@@ -5811,6 +6347,10 @@ msgstr ""
 
 #: games/generated/rulebooks/krowa.rb:44
 msgid "Controls"
+msgstr ""
+
+#: lib/deathmatch/map_editor/labels.rb:22
+msgid "Coordinates must be whole numbers inside the map."
 msgstr ""
 
 #: games/quiz_party.rb:698
@@ -5956,6 +6496,10 @@ msgstr ""
 msgid "Coverage is partial. Older client versions and uncollected days may be missing."
 msgstr ""
 
+#: lib/deathmatch/preferences.rb:68
+msgid "CrSel"
+msgstr ""
+
 #: __app.rb:225 __app.rb:901 lib/game_room_widget.rb:163
 msgid "Create a new table"
 msgstr ""
@@ -5989,6 +6533,10 @@ msgstr ""
 
 #: __app.rb:792 lib/game_shortcut_bindings.rb:59
 msgid "Ctrl"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:74
+msgid "Ctrl modifier"
 msgstr ""
 
 #: games/generated/rulebooks/spades.rb:33 games/generated/rulebooks/three_five_eight.rb:29 games/generated/rulebooks/tysiac.rb:46
@@ -6061,6 +6609,10 @@ msgstr ""
 
 #: games/generated/rulebooks/battleship.rb:36
 msgid "Ctrl+L: browse your shots and their results."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:10
+msgid "Ctrl+O or Add a computer opens the level list; after adding, the game announces the computer's name and level once. The participant list does not show the level. Automatic replacements for departing humans use Impossible. Insane waits 0.5 seconds before firing at a newly seen target and chooses an aim error of up to 5 degrees either way. Hard waits 1.2 seconds and its aim error can reach 12 degrees either way. These aim errors are drawn again every 0.6 seconds; a bot fires only when its aim is within 3 degrees of that offset. Hard starts an attack with a 10% chance, checked once per new sighting, or returns fire against that opponent if they damaged it within the last 6 seconds. Normal behaves like Hard, but misses about 10% more often and turns and chases about 10% more slowly. Easy has 200 health, fires half as often as Hard, turns and chases 30% more slowly and hits about 40% less often. All levels approach opponents in the same way as Impossible; Hard, Normal and Easy do not flee from a nearby opponent."
 msgstr ""
 
 msgid "Ctrl+P and Audio Ball settings in the table menu open your personal settings before or during a match. Right is the default: your attacks travel from right to left and incoming balls from left to right. Choose Left to reverse both flight and preparation sounds only for you. The change is saved locally and does not alter player identities, controls, scores or table rules."
@@ -6220,6 +6772,10 @@ msgstr ""
 msgid "Custom lets you select your own pool from those 27 categories, and remembers the last custom choice locally. Categories shown in each round chooses how many are drawn from the pool: one to nine, default six. It cannot exceed the size of your pool. For example, choosing all nine Easy categories with six per round still draws only six, and the selection may differ next round."
 msgstr ""
 
+#: games/deathmatch_support/custom_maps.rb:110
+msgid "Custom map"
+msgstr ""
+
 #: games/axel_pong.rb:44
 msgid "Custom number"
 msgstr ""
@@ -6325,6 +6881,10 @@ msgstr ""
 msgid "D: select the second lane, or make the second shot after preparing."
 msgstr ""
 
+#: games/generated/rulebooks/deathmatch.rb:92 lib/game_surfaces/deathmatch_surface.rb:275
+msgid "D: step right."
+msgstr ""
+
 msgid "D: unowned properties. Shift+D: the board. V: your holdings. Shift+V: others' holdings. H: build. Shift+H: sell buildings. K: mortgage. Shift+K: unmortgage. Enter confirms in a list; Escape closes it."
 msgstr ""
 
@@ -6410,6 +6970,34 @@ msgstr ""
 msgid "Deal %{round} of 18. %{details}."
 msgstr ""
 
+#: games/deathmatch.rb:15 games/deathmatch.rb:36
+msgid "Deathmatch"
+msgstr ""
+
+#: games/deathmatch.rb:262
+msgid "Deathmatch arena"
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:12
+msgid "Deathmatch is a real-time shooting game for two to eight players, with three modes: Deathmatch, Team deathmatch and Last Man Standing. You can play with people, bots or both. In Deathmatch everyone plays for themselves, and defeating an opponent earns one frag. The first player to reach the chosen frag limit wins; with no limit, frags never end the match."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:10
+msgid "Deathmatch is a real-time shooting game for two to eight players. Everyone plays for themselves. You can play with other people, with bots, or with both. Defeat an opponent to earn one frag. The first player to reach the chosen frag limit wins."
+msgstr ""
+
+#: __app.rb:466 lib/deathmatch/map_editor/library.rb:18
+msgid "Deathmatch map editor"
+msgstr ""
+
+#: games/deathmatch.rb:258
+msgid "Deathmatch requires from two to eight players."
+msgstr ""
+
+#: games/deathmatch.rb:21 lib/deathmatch/settings.rb:44 lib/deathmatch/settings.rb:77
+msgid "Deathmatch settings"
+msgstr ""
+
 #: games/generated/rulebooks/biblios.rb:13
 msgid "Decide where each gift goes before seeing the next"
 msgstr ""
@@ -6443,6 +7031,10 @@ msgstr ""
 msgid "Defending and attacking"
 msgstr ""
 
+#: lib/deathmatch/preferences.rb:46 lib/deathmatch/preferences.rb:78
+msgid "Delete"
+msgstr ""
+
 msgid "Delete removes the draft tile under the cursor; Backspace undoes the last placement; Z cancels the draft; F submits. G exchanges tiles; P passes. C reads the rack; I cycles free, alphabetic and vowel-first rack order; Y previews words and points; L lists played words; E reads tile counts; S reads scores; T reads whose turn it is. Writing advances past committed letters. Sorting requires cancelling the draft. These shortcuts do not act in chat."
 msgstr ""
 
@@ -6460,6 +7052,10 @@ msgstr ""
 
 #: games/generated/rulebooks/rummy.rb:45
 msgid "Delete: discard the current card immediately."
+msgstr ""
+
+#: lib/deathmatch/settings.rb:172
+msgid "Delete: remove the selected key."
 msgstr ""
 
 #: __app.rb:1021 __app.rb:1110
@@ -6562,6 +7158,10 @@ msgstr ""
 msgid "Discard %{card}?"
 msgstr ""
 
+#: lib/deathmatch/map_editor/screen.rb:177
+msgid "Discard changes"
+msgstr ""
+
 #: games/rummy.rb:47
 msgid "Discard mode"
 msgstr ""
@@ -6642,6 +7242,22 @@ msgstr ""
 msgid "Do you want to leave your current table and join the invited table?"
 msgstr ""
 
+#: lib/deathmatch/profession_surface.rb:118
+msgid "Dodge left"
+msgstr ""
+
+#: lib/deathmatch/profession_surface.rb:121
+msgid "Dodge right"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:30
+msgid "Dodge right (Partisan)"
+msgstr ""
+
+#: lib/deathmatch/map_editor/screen.rb:219
+msgid "Does not fit or is not playable"
+msgstr ""
+
 #: games/domino.rb:27
 msgid "Domino"
 msgstr ""
@@ -6663,6 +7279,10 @@ msgstr ""
 
 #: games/domino.rb:35
 msgid "Domino set"
+msgstr ""
+
+#: lib/deathmatch/map_editor/labels.rb:39
+msgid "Door: %{name}"
 msgstr ""
 
 #: games/domino.rb:22 games/domino.rb:37
@@ -6716,6 +7336,10 @@ msgstr ""
 msgid "Doubles requires two teams of two players."
 msgstr ""
 
+#: lib/deathmatch/preferences.rb:33
+msgid "Down arrow"
+msgstr ""
+
 msgid "Down arrow or S: make the third shot, or defend the matching incoming shot."
 msgstr ""
 
@@ -6727,6 +7351,10 @@ msgid "Down arrow: choose a defence against the third shot type, or play that sh
 msgstr ""
 
 msgid "Down arrow: make the third shot, or defend the matching incoming shot."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:90 lib/game_surfaces/deathmatch_surface.rb:274
+msgid "Down arrow: move backward."
 msgstr ""
 
 msgid "Down arrow: select the third lane for this incoming ball, or make the third shot after preparing."
@@ -6938,6 +7566,14 @@ msgstr ""
 msgid "E: read tile counts."
 msgstr ""
 
+#: games/generated/rulebooks/deathmatch.rb:67 lib/game_surfaces/deathmatch_surface.rb:247
+msgid "E: turn right by 90 degrees."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:102 lib/game_surfaces/deathmatch_surface.rb:280
+msgid "E: turn to the next cardinal direction (clockwise)."
+msgstr ""
+
 #: lib/game_room_screens.rb:86
 msgid "ELTEN Game Room"
 msgstr ""
@@ -7002,6 +7638,18 @@ msgstr ""
 msgid "Each two adds two penalty cards and each three adds three. Twos and threes may answer each other is on in the ready-made profiles: the debt accumulates, for example two plus three means five. With this option off, only another card of the same attacking rank answers. A player with no legal defence automatically draws the full debt and ends the turn."
 msgstr ""
 
+#: lib/deathmatch/profession_surface.rb:134 lib/game_surfaces/deathmatch_surface.rb:291 lib/game_surfaces/deathmatch_surface.rb:328
+msgid "Each visible opponent has a directional radar ping: in the front half up to 40 units away, or muffled behind you up to 10 units away."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:75
+msgid "Each visible, living, grounded opponent has a separate directional radar ping: in front of you, up to 90 degrees to either side and 40 map units away; behind you, up to 10 units away. Walls, pillars and closed doors block detection. All qualifying opponents can be heard at once, each at their own position. Turning toward one centers that ping. Front pings become quieter with each whole unit of distance, but remain audible at 40 units. Within 20 degrees of your facing direction, each front ping gradually speeds up from one pulse every 0.304 seconds to one every 0.12 seconds as you turn toward it. Rear pings are muffled, keep their original pitch and repeat every 0.304 seconds. The ping indicates direction, not exact aim or weapon reach: each weapon keeps its own shooting range, and a front enemy ping sounds lower when that opponent is beyond the selected weapon's range. In Team deathmatch, opponents use the enemy ping and each teammate uses a separate friend ping with the same front and rear detection rules and intervals; V locates only opponents. The radar works while reloading, empty or jumping. Other players' reloading is quieter than their other weapon sounds and is inaudible from 36 map units."
+msgstr ""
+
+#: lib/game_surfaces/deathmatch_surface.rb:503
+msgid "East."
+msgstr ""
+
 #: games/axel_pong.rb:41
 msgid "Easy"
 msgstr ""
@@ -7016,6 +7664,18 @@ msgstr ""
 
 #: games/audio_ball.rb:185
 msgid "Easy: the first full flight takes 4.0 seconds. Each later hit in the rally increases the current speed by 5%."
+msgstr ""
+
+#: lib/deathmatch/settings.rb:87
+msgid "Echo strength"
+msgstr ""
+
+#: lib/deathmatch/settings.rb:81
+msgid "Echolocation of my footsteps"
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:45
+msgid "Echolocation of my footsteps adds directional reflections from nearby walls and closed doors to your own footsteps and landings. In a corridor, each side wall produces its own reflection; open doorways let sound through. This is not radar and adds no key for making a sound while standing still. In Ctrl+P, choose Sound to turn echolocation off or set Echo strength to 0, 3, 6, 9 or 12 dB; it is on by default at +6 dB. Changes apply immediately after Save. Echolocation works independently of the 3D sound switch, but also needs Steam Audio. Without that engine, or with echolocation off, your own footsteps keep their previous centred sound. Other players' sounds, your shots and reloads are unchanged."
 msgstr ""
 
 msgid "Echolocation off."
@@ -7096,6 +7756,10 @@ msgid "Enabling player mode"
 msgstr ""
 
 msgid "Enclosing and turning discs"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:44
+msgid "End"
 msgstr ""
 
 msgid "End each turn by choosing one unused category. The list shows the points you would receive, including zero when the dice do not satisfy that category. Once used, a category cannot be changed or used again in that match. After everyone fills the sheet, the highest total wins, or the selected next match starts. Tied highest totals share the result."
@@ -7181,6 +7845,14 @@ msgstr ""
 
 #: content/monopoly_boards.rb:11
 msgid "English board / London"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:39
+msgid "Enter"
+msgstr ""
+
+#: lib/deathmatch/map_editor/labels.rb:24
+msgid "Enter a nonempty map name without line breaks."
 msgstr ""
 
 #: lib/game_surfaces/piece_board.rb:126
@@ -7386,7 +8058,15 @@ msgstr ""
 msgid "Equal rounds and tied scores"
 msgstr ""
 
+#: lib/deathmatch/preferences.rb:68
+msgid "Erase EOF"
+msgstr ""
+
 msgid "Ernakulam Junction"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:42
+msgid "Escape"
 msgstr ""
 
 #: games/krowa_support/presentation.rb:27
@@ -7457,6 +8137,14 @@ msgstr ""
 msgid "Every drawn category is offered with the number of questions it holds."
 msgstr ""
 
+#: games/generated/rulebooks/deathmatch.rb:20
+msgid "Every joining or returning human starts fresh: zero frags, zero deaths and zero rounds won, and chooses a profession again. Wait for admission to be confirmed before using the arena. Other players keep their positions and scores; the match is not restarted. A Team deathmatch entrant joins the smaller active team without rearranging everyone else. In Last Man Standing, entrants during a round or its ten-second pause wait until the next round and hear an announcement. During a join or departure the match pauses briefly until the host confirms the change."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:18
+msgid "Every joining or returning human starts fresh: zero frags, zero deaths and zero rounds won. Wait for admission to be confirmed before using the arena. Other players keep their positions and scores; the match is not restarted. A Team deathmatch entrant joins the smaller active team without rearranging everyone else. In Last Man Standing, entrants during a round or its ten-second pause wait until the next round and hear an announcement. During a join or departure the match pauses briefly until the host confirms the change."
+msgstr ""
+
 #: games/generated/rulebooks/audio_ball.rb:16
 msgid "Every new ball needs a new press after the opponent's hit, even if the shot type is the same as before. Your previous defence or your own attack does not defend the next ball. If you are still holding a key, release it and press again after the opponent hits. Choosing a defence before that hit does not count."
 msgstr ""
@@ -7506,6 +8194,10 @@ msgstr ""
 msgid "Everyone starts stopped with six cards. On your turn, draw a card, then play or discard one. You may discard even when a legal play is available. Nobody may take a discarded card. With an empty draw pile, continue with your remaining cards. The round ends immediately when somebody reaches 1000 miles or any player has no cards left."
 msgstr ""
 
+#: lib/deathmatch/preferences.rb:68
+msgid "ExSel"
+msgstr ""
+
 #: games/generated/rulebooks/scrabble.rb:21
 msgid "Exchange one to seven tiles only when at least eight are left in the bag. Select the tiles to return and confirm the exchange; this uses your turn. In this version, returned tiles go back into the bag before it is shuffled and replacements are drawn, so you may get a returned tile again. You can also pass without exchanging. Neither choice places an unfinished draft on the board."
 msgstr ""
@@ -7521,8 +8213,16 @@ msgstr ""
 msgid "Exchanging cards after the first deal"
 msgstr ""
 
+#: lib/deathmatch/preferences.rb:45
+msgid "Execute"
+msgstr ""
+
 #: lib/game_room_screens.rb:112
 msgid "Exit"
+msgstr ""
+
+#: lib/deathmatch/map_editor/dialogs.rb:100 lib/deathmatch/map_editor/grid_field.rb:46 lib/deathmatch/map_editor/screen.rb:209 lib/deathmatch/map_editor/screen.rb:226
+msgid "Extra items"
 msgstr ""
 
 #: games/mille_bornes/presentation.rb:204
@@ -7595,6 +8295,10 @@ msgstr ""
 
 #: games/generated/rulebooks/rummy.rb:50
 msgid "F: submit the prepared combinations."
+msgstr ""
+
+#: lib/game_surfaces/deathmatch_surface.rb:417
+msgid "Facing %{degrees} degrees. North is 0, east is 90."
 msgstr ""
 
 #: games/generated/rulebooks/tysiac.rb:34
@@ -7683,8 +8387,32 @@ msgstr ""
 msgid "Fill every category on the score sheet and finish with the highest total score."
 msgstr ""
 
+#: lib/deathmatch/map_editor/grid_field.rb:41
+msgid "Fill only unused cells"
+msgstr ""
+
+#: lib/deathmatch/map_editor/grid_field.rb:40
+msgid "Fill the current column"
+msgstr ""
+
+#: lib/deathmatch/map_editor/grid_field.rb:39
+msgid "Fill the current row"
+msgstr ""
+
+#: lib/deathmatch/map_editor/grid_field.rb:32
+msgid "Fill the marked rectangle"
+msgstr ""
+
 #: games/categories.rb:1132
 msgid "Film"
+msgstr ""
+
+#: lib/deathmatch/match_log_report.rb:58
+msgid "Final deaths differ from events since the last seat reset"
+msgstr ""
+
+#: lib/deathmatch/match_log_report.rb:57
+msgid "Final kills differ from events since the last seat reset"
 msgstr ""
 
 #: games/scrabble.rb:244
@@ -7739,8 +8467,16 @@ msgstr ""
 msgid "Finishing in the turn of your first meld is rummy: 200 bonus points, or 300 instead if only new melds from your hand were used, without laying off or borrowing. Finishing before anyone else first melded adds another 100. At a blocked round there is no winner bonus. The normal score limit defaults to 1000; check it only after scoring the round. The highest total wins when the limit is reached; tied leaders continue."
 msgstr ""
 
+#: games/generated/rulebooks/deathmatch.rb:67
+msgid "Firing, reloading and returning after a death"
+msgstr ""
+
 #: games/poker.rb:540
 msgid "First betting round."
+msgstr ""
+
+#: lib/deathmatch/map_editor/screen.rb:51
+msgid "First corner set."
 msgstr ""
 
 #: games/rummy.rb:52
@@ -7761,6 +8497,18 @@ msgstr ""
 
 #: games/tysiac.rb:438
 msgid "First talon"
+msgstr ""
+
+#: lib/game_surfaces/deathmatch_surface.rb:509
+msgid "Fists"
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:26
+msgid "Fists, Knife, SOSS-90, Doom-90 and Shotgun are common to all professions. Soldier also uses MK-14, MP-5, AK-47, M16 and MJ420; Berserker uses MK-14, M-60, MP-5, AK-47 and M16; Mercenary uses MK-14, M-60, MG-4, Goliat and AK-47; Partisan uses Bow, Revolver, Sniper rifle and Throwing knives, without automatic weapons. You start with Fists, Knife and your starting weapon selected: the Bow for a Partisan, the MK-14 for everyone else. Each weapon keeps its number key, and a profession weapon takes a key left free by weapons that profession cannot use: 1 MK-14 or Bow, 2 M-60 or Revolver, 3 SOSS-90, 4 MG-4 or Sniper rifle, 5 Fists, 6 Doom-90, 7 Shotgun, 8 MP-5, Goliat or Throwing knives, 9 AK-47, 0 Knife, minus M16 and equals MJ420. A key without a weapon for your profession does nothing. Brackets and the mouse wheel cycle only through weapons you own. In Ctrl+P, each weapon key lists the weapon it selects for each profession."
+msgstr ""
+
+#: lib/deathmatch/map_editor/screen.rb:219
+msgid "Fits"
 msgstr ""
 
 msgid "Five consecutive values, 1–5 or 2–6, score 100. All six different values score 200. Three pairs of different values score 150. Four of one value plus two of another, or two different triples, score 250. The four-plus-two combination is not the five-dice full house from Yahtzee."
@@ -7915,6 +8663,10 @@ msgstr ""
 msgid "Food"
 msgstr ""
 
+#: games/generated/rulebooks/deathmatch.rb:43
+msgid "Footsteps follow the imported floor material and use the available original RTR recordings; materials without a matching recording use a fallback footstep. Maps also play positional ambience where the original recordings are available. Not every original ambient sound is included. Other players' footsteps become louder as they approach and fade to silence at long distances."
+msgstr ""
+
 msgid "For a card that is not a Gold card, players bid by announcing how much Gold they are willing to pay, and the winner pays with any combination of Gold cards from her hand. A player may be forced to pay more than the bid, as there is no change. When a Gold card is auctioned, players bid the number of cards they wish to pay instead, and pay with any cards they wish."
 msgstr ""
 
@@ -8022,6 +8774,10 @@ msgstr ""
 msgid "Fourth set."
 msgstr ""
 
+#: games/deathmatch.rb:41
+msgid "Frags to win"
+msgstr ""
+
 msgid "Frankfurt airport"
 msgstr ""
 
@@ -8078,8 +8834,16 @@ msgstr ""
 msgid "Full house needs three equal dice and two of another value. It gives the larger of 25 and the sum of all dice. Thus 6, 6, 6, 4, 4 gives 26, while a lower full house still gives 25. Five equal dice are Yahtzee and give 50 in that row; they are not an ordinary full house."
 msgstr ""
 
+#: lib/deathmatch/map_editor/dialogs.rb:111
+msgid "Full path to the DAT file"
+msgstr ""
+
 #: games/biblios.rb:31
 msgid "Full: every other player takes a card"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:79
+msgid "Function key shortcuts"
 msgstr ""
 
 #: games/generated/rulebooks/scrabble.rb:39
@@ -8180,6 +8944,10 @@ msgstr ""
 msgid "Game content set"
 msgstr ""
 
+#: games/generated/rulebooks/deathmatch.rb:66
+msgid "Game controls work only while the arena field has focus. Typing in chat or using another control does not move, turn or fire your weapon. When returning to the arena, release any held game keys and press them again. The match continues while you use chat."
+msgstr ""
+
 #: lib/game_room_widget.rb:173 lib/game_room_widget.rb:186
 msgid "Game description"
 msgstr ""
@@ -8245,6 +9013,102 @@ msgstr ""
 
 #: games/tile_game.rb:118 games/tile_game.rb:274
 msgid "Game winners: %{players}."
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:56
+msgid "Gamepad A"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:56
+msgid "Gamepad B"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:59
+msgid "Gamepad D-pad down"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:60
+msgid "Gamepad D-pad left"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:60
+msgid "Gamepad D-pad right"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:59
+msgid "Gamepad D-pad up"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:56
+msgid "Gamepad X"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:56
+msgid "Gamepad Y"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:57
+msgid "Gamepad left shoulder"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:62
+msgid "Gamepad left stick button"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:63
+msgid "Gamepad left stick down"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:64
+msgid "Gamepad left stick left"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:64
+msgid "Gamepad left stick right"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:63
+msgid "Gamepad left stick up"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:58
+msgid "Gamepad left trigger"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:61
+msgid "Gamepad menu"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:57
+msgid "Gamepad right shoulder"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:62
+msgid "Gamepad right stick button"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:65
+msgid "Gamepad right stick down"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:66
+msgid "Gamepad right stick left"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:66
+msgid "Gamepad right stick right"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:65
+msgid "Gamepad right stick up"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:58
+msgid "Gamepad right trigger"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:61
+msgid "Gamepad view"
 msgstr ""
 
 #: lib/game_statistics_screen.rb:20
@@ -8400,6 +9264,18 @@ msgstr ""
 msgid "H: read your hand."
 msgstr ""
 
+#: games/generated/rulebooks/deathmatch.rb:133
+msgid "H: read your health, out of your profession's maximum and with poisoning when professions are used; in Last Man Standing, also read lives left."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:96
+msgid "H: read your health."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:103
+msgid "H: read your health; in Last Man Standing, also read lives left."
+msgstr ""
+
 msgid "H: your hand. C: shared total. S: everyone's tokens. T: whose turn it is. Replacement cards are drawn automatically."
 msgstr ""
 
@@ -8448,6 +9324,14 @@ msgstr ""
 msgid "Hazards and remedies"
 msgstr ""
 
+#: lib/deathmatch/map_editor/dialogs.rb:100 lib/deathmatch/map_editor/screen.rb:134
+msgid "Height in cells"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:46
+msgid "Help"
+msgstr ""
+
 #: games/taboo.rb:29
 msgid "Help your team guess as many words as possible by describing them aloud without using the forbidden words."
 msgstr ""
@@ -8463,12 +9347,32 @@ msgstr ""
 msgid "History and F1 help are now read-only text fields, with normal text navigation, selection and copying. Each help shortcut has its own line. Enter or Escape closes help."
 msgstr ""
 
+#: lib/deathmatch/preferences.rb:76 lib/deathmatch/preferences.rb:77
+msgid "History navigation"
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:36
+msgid "Hold W or Up arrow to move forward, S or Down arrow to move backward, A to step left, and D to step right. These directions are relative to where you are facing. J or Left arrow turns left by 3 degrees; L or Right arrow turns right by 3 degrees. Hold these keys to repeat the small turns at about 185 degrees per second. U turns left by 45 degrees; O turns right by 45 degrees. Holding U or O keeps turning in 45-degree steps at the same angular speed; Shift+U and Shift+O use 90-degree steps. Q turns left by 90 degrees; E turns right by 90 degrees."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:59
+msgid "Hold W or Up arrow to move forward, S or Down arrow to move backward, A to step left, and D to step right. These directions are relative to where you are facing. With J or Left arrow, one press turns exactly 1 degree left; with L or Right arrow, it turns exactly 1 degree right. Holding these keys starts continuous turning after 0.12 seconds, accelerating from 90 to 459 degrees per second over the next 0.5 seconds and then keeping that speed. Releasing the key or changing direction resets the acceleration. U turns left by 45 degrees; O turns right by 45 degrees. Holding U or O keeps turning in 45-degree steps at about 185 degrees per second; Shift+U and Shift+O use 90-degree steps at that same speed. Q turns to the next cardinal direction anticlockwise; E turns to the next cardinal direction clockwise. These are absolute directions, not relative 90-degree turns: from 45 degrees, Q faces north and E faces east. A comma turns you around by exactly 180 degrees, for example from 1 to 181 degrees or from 50 to 230 degrees."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:51
+msgid "Hold W or Up arrow to move forward, S or Down arrow to move backward, A to step left, and D to step right. These directions are relative to where you are facing. With J or Left arrow, one press turns exactly 3 degrees left; with L or Right arrow, it turns exactly 3 degrees right. Holding these keys starts repeating after 0.2 seconds, in 3-degree steps at about 920 degrees per second. U turns left by 45 degrees; O turns right by 45 degrees. Holding U or O keeps turning in 45-degree steps at about 185 degrees per second; Shift+U and Shift+O use 90-degree steps at that same speed. Q turns to the next cardinal direction anticlockwise; E turns to the next cardinal direction clockwise. These are absolute directions, not relative 90-degree turns: from 45 degrees, Q faces north and E faces east."
+msgstr ""
+
 #: games/generated/rulebooks/poker.rb:33
 msgid "Hold'em uses blinds: forced bets made before seeing the hand develop. The small blind defaults to 5 and the big blind to 10. Both must be positive, and the big blind cannot be smaller. Five-card draw normally uses an ante of 5 from everyone instead. Its amount must be positive and no greater than the starting stack. Use blinds in five-card draw replaces that ante with blinds. Even with ante, the base big-blind value supplies the minimum betting unit."
 msgstr ""
 
 #: games/biblios.rb:1175
 msgid "Holy Books"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:44
+msgid "Home"
 msgstr ""
 
 msgid "Houses, hotels and selling evenly"
@@ -8494,6 +9398,10 @@ msgid "How sowing works"
 msgstr ""
 
 msgid "How the cards change the total"
+msgstr ""
+
+#: lib/deathmatch/map_editor/dialogs.rb:64 lib/deathmatch/map_editor/grid_field.rb:55 lib/deathmatch/map_editor/library.rb:18 lib/deathmatch/map_editor/screen.rb:225
+msgid "How to create maps"
 msgstr ""
 
 #: games/generated/rulebooks/krowa.rb:20
@@ -8531,6 +9439,50 @@ msgstr ""
 msgid "I: read your progress in the round."
 msgstr ""
 
+#: lib/deathmatch/preferences.rb:42
+msgid "IME Hanja / Kanji"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:41
+msgid "IME Junja"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:41
+msgid "IME Kana / Hangul"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:43
+msgid "IME accept"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:43
+msgid "IME convert"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:42
+msgid "IME final"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:43
+msgid "IME mode change"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:43
+msgid "IME nonconvert"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:42
+msgid "IME off"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:41
+msgid "IME on"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:67
+msgid "IME process"
+msgstr ""
+
 msgid "Identical answers in the same category are grouped and shown with all their authors. The judge, not the program, decides whether a group is unique, duplicated or incorrect."
 msgstr ""
 
@@ -8560,6 +9512,10 @@ msgid "If a roll contains no scoring combination, you have farkled: you lose the
 msgstr ""
 
 msgid "If another player takes the contract and surrenders before playing, the barrel player's remaining chances do not decrease. A player already on the barrel cannot surrender. Changing the target score also moves the barrel threshold: it remains 120 below that target."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:21
+msgid "If at least three humans are active immediately before someone leaves, their character and current score are removed without a replacement bot. With exactly two active humans, a bot takes over the departing player's character, score and remaining lives. This applies to late entrants too. A human taking over that place later still starts fresh. Departure handling is automatic; ownership transfer and closing the table keep their existing controls."
 msgstr ""
 
 #: games/generated/rulebooks/mancala.rb:23
@@ -8700,6 +9656,14 @@ msgstr ""
 msgid "In Checkers, two players try to leave the opponent without a piece or without a legal move. Only dark squares are used. White starts at the bottom and moves first. An ordinary piece, called a man, normally moves one empty square diagonally towards the far side of the board."
 msgstr ""
 
+#: games/generated/rulebooks/deathmatch.rb:15
+msgid "In Deathmatch and Team deathmatch, dying does not remove frags or eliminate you. Shift+S reads active players' frags and deaths in Deathmatch, each team's members and frags in Team deathmatch, and rounds won and lives left in Last Man Standing. Departed inactive players are omitted. Final results remain available after the match and are not changed by later departures. An unfinished match cannot be saved for later."
+msgstr ""
+
+#: games/deathmatch_support/seats.rb:53
+msgid "In Deathmatch, players who leave are handled automatically."
+msgstr ""
+
 #: lib/game_room_changelog.rb:201
 msgid "In Doubles, the first player on each team uses a distinct footstep recording without an extra pitch shift. Their serves and returns are four semitones lower. Missing Polish Doubles messages have also been translated."
 msgstr ""
@@ -8796,6 +9760,10 @@ msgstr ""
 msgid "In Taboo, your team guesses a word from your spoken clues. The difficulty is that you may not say the word itself or any of the five forbidden words printed with it. Power Games handles cards, time and points, but does not transmit, record or judge speech. Connect through an ELTEN conference or another voice application, or play in person with headphones. Do not share the sound or screen reading the secret card."
 msgstr ""
 
+#: games/generated/rulebooks/deathmatch.rb:81
+msgid "In Team deathmatch, Shift+H reads living teammates in order of distance, nearest first, then dead teammates waiting to respawn, and your own health last. Enemies and departed inactive players are never listed. If a current complete snapshot is unavailable, you hear the waiting status instead of stale health."
+msgstr ""
+
 #: games/generated/rulebooks/tic_tac_toe.rb:10
 msgid "In Tic-tac-toe, two players try to make a line of three of their own marks. The board has three rows and three columns. The first player uses X and makes the first move; the other uses O."
 msgstr ""
@@ -8817,6 +9785,10 @@ msgid "In Yahtzee, D reads only the dice values. Clarified the rules and the bon
 msgstr ""
 
 msgid "In Yahtzee, D reads only the dice values. The bonus for reaching 63 points in Ones through Sixes has a clearer name and explanation, without referring to the upper part of a sheet. The Polish Misery category is now called Nedza, and the opening rules are clearer."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:24
+msgid "In a new match, every human player chooses a profession before their first spawn: Soldier, Berserker, Partisan or Mercenary. A list appears in the game window. Up and Down arrows read each profession with a one-sentence summary, and Enter confirms. Soldier is selected first, and Escape also chooses Soldier. Moving to chat or another control chooses nothing; the list waits until you return. Until you confirm, you are not spawned: you cannot move or be hit, the radar and the V locator do not find you, and the match continues for everyone else. Your profession stays for the whole match, including respawns and Last Man Standing rounds. Leaving and joining again, or joining a match in progress, means choosing again. Bots are always Soldiers. In a match started by an earlier version of the game, there is no choice and everyone plays as a Soldier."
 msgstr ""
 
 #: games/krowa_support/presentation.rb:19
@@ -8918,6 +9890,10 @@ msgstr ""
 msgid "Income tax"
 msgstr ""
 
+#: lib/deathmatch/match_log_report.rb:56
+msgid "Inconsistent round number or transition"
+msgstr ""
+
 #: games/categories.rb:568
 msgid "Incorrect, 0 points"
 msgstr ""
@@ -8965,6 +9941,10 @@ msgstr ""
 msgid "Insane"
 msgstr ""
 
+#: lib/deathmatch/preferences.rb:46
+msgid "Insert"
+msgstr ""
+
 #: games/generated/rulebooks/mille_bornes.rb:35 games/mille_bornes/presentation.rb:202
 msgid "Instant repair"
 msgstr ""
@@ -8989,6 +9969,10 @@ msgstr ""
 
 #: games/biblios.rb:1057
 msgid "Into the public space"
+msgstr ""
+
+#: lib/deathmatch/match_log_report.rb:53
+msgid "Invalid seat"
 msgstr ""
 
 #: games/krowa_support/presentation.rb:115
@@ -9100,6 +10084,18 @@ msgstr ""
 msgid "J: after drawing, discard the selected hand card without confirmation, even if it is playable."
 msgstr ""
 
+#: lib/game_surfaces/deathmatch_surface.rb:276
+msgid "J: turn left by 1 degree."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:93
+msgid "J: turn left by 1 degree; hold to accelerate."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:80 lib/game_surfaces/deathmatch_surface.rb:279
+msgid "J: turn left by 3 degrees."
+msgstr ""
+
 #: games/generated/rulebooks/monopoly.rb:68
 msgid "J: use a get-out-of-jail card."
 msgstr ""
@@ -9150,6 +10146,14 @@ msgstr ""
 msgid "Join a table"
 msgstr ""
 
+#: lib/game_surfaces/deathmatch_surface.rb:296
+msgid "Join game"
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:16
+msgid "Joining a match already in progress"
+msgstr ""
+
 #: __app.rb:1273
 msgid "Joining table"
 msgstr ""
@@ -9168,10 +10172,22 @@ msgstr ""
 msgid "Judging and points"
 msgstr ""
 
+#: lib/deathmatch/preferences.rb:23
+msgid "Jump"
+msgstr ""
+
+#: lib/deathmatch/map_editor/grid_field.rb:42 lib/deathmatch/map_editor/screen.rb:124
+msgid "Jump to coordinates"
+msgstr ""
+
 msgid "K, D, R, B, N and P jump between your kings, queens, rooks, bishops, knights and pawns respectively; Shift with the same letter visits the opponent's pieces. Ctrl+Shift+H rotates the view without renaming fields. T reads the turn. In chat, /e2 e4 attempts a move from E2 to E4; castling and promotion use the same rules and choices as board moves."
 msgstr ""
 
 msgid "K, D, R, B, N, P: visit your kings, queens, rooks, bishops, knights and pawns. With Shift: visit the opponent's pieces of that kind."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:104 lib/game_surfaces/deathmatch_surface.rb:281
+msgid "K: attack with the selected weapon."
 msgstr ""
 
 #: games/generated/rulebooks/checkers.rb:29
@@ -9233,6 +10249,30 @@ msgstr ""
 msgid "Kept dice from separate rolls cannot be combined into a new scoring set. If all six dice score, you have hot dice and may roll all six again while keeping the accumulated turn points. A roll with no scoring combination is a Farkle: the entire unbanked turn score is lost and the turn ends."
 msgstr ""
 
+#: lib/deathmatch/settings.rb:220
+msgid "Key %{key} is already assigned to this action."
+msgstr ""
+
+#: lib/deathmatch/settings.rb:223
+msgid "Key %{key} is already assigned to: %{action}. Overwrite?"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:155
+msgid "Key %{key} is reserved: %{function}."
+msgstr ""
+
+#: lib/deathmatch/settings.rb:46
+msgid "Key combinations"
+msgstr ""
+
+#: lib/deathmatch/settings.rb:77
+msgid "Key configuration"
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:86
+msgid "Keyboard and mouse controls"
+msgstr ""
+
 #: games/generated/rulebooks/audio_ball.rb:42
 msgid "Keyboard controls"
 msgstr ""
@@ -9246,6 +10286,26 @@ msgid "Keyboard shortcuts"
 msgstr ""
 
 msgid "Keys 1 through 6 select one kept die showing that value, not a die at that position. Repeat to select more equal dice. !, @, #, $, % and ^ (Shift with 1 through 6) keep one selected die of the corresponding value. Each change announces what you keep and reroll. Space repeats that state without changing it. S reads scores; T reads the turn."
+msgstr ""
+
+#: lib/deathmatch/match_log_report.rb:55
+msgid "Kill after LMS elimination"
+msgstr ""
+
+#: lib/deathmatch/match_log_report.rb:56
+msgid "Kill outside an active round"
+msgstr ""
+
+#: lib/deathmatch/match_log_report.rb:53
+msgid "Kill sequence gap, duplicate or reversal"
+msgstr ""
+
+#: lib/deathmatch/match_log_report.rb:54
+msgid "Killer and victim are the same"
+msgstr ""
+
+#: lib/deathmatch/match_log_report.rb:55
+msgid "Killer was dead (including delayed damage)"
 msgstr ""
 
 #: games/checkers.rb:104
@@ -9264,6 +10324,10 @@ msgstr ""
 
 #: games/generated/rulebooks/checkers.rb:20
 msgid "Kings move and capture over any distance is on by default. Such a king travels along a clear diagonal and may land on an empty square beyond the opposing piece it jumps. It cannot jump two occupied squares in a single jump. If the setting is off, a king moves one square or makes a short capture jump, still in either direction."
+msgstr ""
+
+#: lib/game_surfaces/deathmatch_surface.rb:511
+msgid "Knife"
 msgstr ""
 
 #: lib/game_room_screens.rb:342
@@ -9348,11 +10412,31 @@ msgstr ""
 msgid "L: read your library."
 msgstr ""
 
+#: lib/game_surfaces/deathmatch_surface.rb:277
+msgid "L: turn right by 1 degree."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:95
+msgid "L: turn right by 1 degree; hold to accelerate."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:82 lib/game_surfaces/deathmatch_surface.rb:280
+msgid "L: turn right by 3 degrees."
+msgstr ""
+
 msgid "L: your library. Ctrl+L: browse it by category. C: Scriptorium. Shift+C: standings based on openly taken cards, not hidden hands. G: your Gold. P: public space. B: auction. T: turn. S: final scores when the game ends."
+msgstr ""
+
+#: lib/deathmatch/match_log_report.rb:60
+msgid "LMS lives differ from events"
 msgstr ""
 
 #: lib/game_room_changelog.rb:300
 msgid "Lack of access to server tables no longer blocks the entire Settings window. Settings that do not need that access remain available."
+msgstr ""
+
+#: lib/deathmatch/profession_surface.rb:101
+msgid "Land before using this ability."
 msgstr ""
 
 msgid "Landing on an opponent outside a safe starting field sends that pawn back to its base. All four entry fields are safe. With blockades enabled, two opposing pawns on one track field prevent passage or landing while moving along the track. Your own pair does not block your other pawns; entry from the base is handled separately."
@@ -9397,6 +10481,14 @@ msgstr ""
 msgid "Last %{days} days (including today)"
 msgstr ""
 
+#: games/deathmatch.rb:38 games/generated/rulebooks/deathmatch.rb:82
+msgid "Last Man Standing"
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:83
+msgid "Last Man Standing is free-for-all, without teams. Each round starts with three lives per player. Each death costs one life, followed by the usual eight-second respawn while lives remain. After the third death you are out until the round ends: you can listen and use readouts, but cannot move, attack or be targeted by radar, locator or bots. H reads health followed by lives left; Shift+S reads each active player's rounds won and current lives."
+msgstr ""
+
 #: __app.rb:2683
 msgid "Last game history"
 msgstr ""
@@ -9414,6 +10506,22 @@ msgstr ""
 
 #: content/monopoly_boards.rb:14
 msgid "Latin America board"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:55
+msgid "Launch application 1"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:55
+msgid "Launch application 2"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:55
+msgid "Launch mail"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:55
+msgid "Launch media player"
 msgstr ""
 
 #: games/rummy_ui.rb:20
@@ -9459,7 +10567,35 @@ msgstr ""
 msgid "Left / Right: move along a row of pits."
 msgstr ""
 
+#: lib/deathmatch/preferences.rb:50
+msgid "Left Alt"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:33
+msgid "Left Ctrl"
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:105 lib/game_surfaces/deathmatch_surface.rb:281
+msgid "Left Ctrl: attack with the selected weapon."
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:33
+msgid "Left Shift"
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:112 lib/game_surfaces/deathmatch_surface.rb:284
+msgid "Left Shift: reload the selected firearm."
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:47
+msgid "Left Windows"
+msgstr ""
+
 msgid "Left and Right change the column; Up and Down inspect its fields. Enter drops a piece in the current column. T reads the turn. A chat command such as /c1 or /c4 drops a piece in column C, exactly like Enter; the row does not override gravity."
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:32
+msgid "Left arrow"
 msgstr ""
 
 msgid "Left arrow or D: make the second shot, or defend the matching incoming shot."
@@ -9483,6 +10619,26 @@ msgid "Left arrow: select the second lane for this incoming ball, or make the se
 msgstr ""
 
 msgid "Left arrow: select the second lane, or make the second shot after preparing."
+msgstr ""
+
+#: lib/game_surfaces/deathmatch_surface.rb:276
+msgid "Left arrow: turn left by 1 degree."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:94
+msgid "Left arrow: turn left by 1 degree; hold to accelerate."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:81 lib/game_surfaces/deathmatch_surface.rb:279
+msgid "Left arrow: turn left by 3 degrees."
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:37
+msgid "Left mouse button"
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:110 lib/deathmatch/profession_surface.rb:131 lib/game_surfaces/deathmatch_surface.rb:283 lib/game_surfaces/deathmatch_surface.rb:325
+msgid "Left mouse button: attack with the selected weapon."
 msgstr ""
 
 msgid "Length of the game"
@@ -9530,6 +10686,10 @@ msgid "Listening side and sound packs"
 msgstr ""
 
 msgid "Liverpool Street station"
+msgstr ""
+
+#: lib/deathmatch/profession_surface.rb:73
+msgid "Lives left: %{lives}."
 msgstr ""
 
 msgid "Ljubljana Railway Station"
@@ -9620,6 +10780,16 @@ msgstr ""
 msgid "Local settings saved. New-table notification subscriptions could not be saved."
 msgstr ""
 
+#: lib/deathmatch/preferences.rb:72
+msgid "Locate the nearest player"
+msgstr ""
+
+#: lib/game_surfaces/deathmatch_surface.rb:557
+msgid "Locator available in %{seconds} second."
+msgid_plural "Locator available in %{seconds} seconds."
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "London-Heathrow airport"
 msgstr ""
 
@@ -9647,6 +10817,10 @@ msgstr ""
 
 #: content/monopoly_boards.rb:183
 msgid "Luxury tax"
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:131
+msgid "M: charge forward as a Berserker, or dodge left as a Partisan."
 msgstr ""
 
 #: games/generated/rulebooks/battleship.rb:35
@@ -9768,6 +10942,46 @@ msgstr ""
 msgid "Manuscripts"
 msgstr ""
 
+#: games/deathmatch.rb:39
+msgid "Map"
+msgstr ""
+
+#: lib/deathmatch/map_editor/screen.rb:227 lib/deathmatch/map_editor/screen.rb:23
+msgid "Map actions and information"
+msgstr ""
+
+#: lib/deathmatch/map_editor/labels.rb:19
+msgid "Map files must not exceed 32 MiB."
+msgstr ""
+
+#: lib/deathmatch/map_editor/grid_field.rb:49 lib/deathmatch/map_editor/screen.rb:226
+msgid "Map information"
+msgstr ""
+
+#: lib/deathmatch/map_editor/screen.rb:200
+msgid "Map loaded with %{count} warnings. Unknown tiles and unrecognized object records are preserved."
+msgstr ""
+
+#: lib/deathmatch/map_editor/dialogs.rb:99 lib/deathmatch/map_editor/screen.rb:204
+msgid "Map name"
+msgstr ""
+
+#: lib/deathmatch/map_editor/screen.rb:168
+msgid "Map saved: %{path}"
+msgstr ""
+
+#: lib/deathmatch/map_editor/screen.rb:215
+msgid "Map: %{name}. Width: %{width}, height: %{height}. Walkable cells: %{walkable}. Largest connected area: %{largest}. Recommended players: %{recommended_min} to %{recommended_max}. Eight valid spawn positions: %{spawns}. Objects: %{entities}. Warnings: %{warnings}."
+msgstr ""
+
+#: lib/deathmatch/map_editor/labels.rb:29
+msgid "Maps can only be saved in the local map directory."
+msgstr ""
+
+#: games/deathmatch_support/custom_maps.rb:60
+msgid "Maps for online play must not exceed %{cells} cells."
+msgstr ""
+
 #: games/battleship.rb:620
 msgid "Mark the bow and then the stern of each ship."
 msgstr ""
@@ -9785,6 +10999,10 @@ msgstr ""
 
 #: lib/axel_pong/client.rb:518
 msgid "Match in progress."
+msgstr ""
+
+#: lib/deathmatch/settings.rb:79
+msgid "Match log (beta)"
 msgstr ""
 
 #: lib/axel_pong/client.rb:448 lib/axel_pong/client.rb:516
@@ -9833,8 +11051,19 @@ msgstr ""
 msgid "Maximum raises per betting round"
 msgstr ""
 
+#: lib/deathmatch/preferences.rb:54
+msgid "Media play / pause"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:54
+msgid "Media stop"
+msgstr ""
+
 #: games/biblios.rb:30
 msgid "Medieval bluff: one random card"
+msgstr ""
+
+msgid "Medium"
 msgstr ""
 
 #: games/categories.rb:126
@@ -9865,6 +11094,22 @@ msgid "Men may move backward without capturing"
 msgstr ""
 
 msgid "Men move diagonally to an adjacent empty dark field. Captures jump over an opposing piece to an empty field beyond it. Kings move diagonally in both directions."
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:74 lib/deathmatch/preferences.rb:75
+msgid "Menu modifier"
+msgstr ""
+
+#: games/deathmatch_support/professions.rb:19 lib/deathmatch/preferences.rb:121 lib/deathmatch/profession_surface.rb:66
+msgid "Mercenary"
+msgstr ""
+
+#: lib/deathmatch/profession_surface.rb:15
+msgid "Mercenary. More health and ammunition, slower movement and protection when stationary."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:36
+msgid "Mercenary: 125 health, speed 4.8 metres per second, and a health present adds 25. Repeat weapon presents give him twice as much ammunition. After standing in place for 1 second, with turning allowed, he entrenches and takes 25% less damage, rounded up to a whole number; other players hear the entrenching sound at his position. Moving, jumping or respawning ends the entrenchment."
 msgstr ""
 
 #: lib/game_surfaces/meld_cards.rb:362
@@ -9910,6 +11155,10 @@ msgstr ""
 
 #: games/mexican_train.rb:169
 msgid "Mexican train"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:38
+msgid "Middle mouse button"
 msgstr ""
 
 #: games/generated/rulebooks/mille_bornes.rb:22
@@ -10000,6 +11249,14 @@ msgstr ""
 msgid "Mountain"
 msgstr ""
 
+#: lib/deathmatch/preferences.rb:38
+msgid "Mouse button 4"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:38
+msgid "Mouse button 5"
+msgstr ""
+
 msgid "Mouse control is unavailable on this system."
 msgstr ""
 
@@ -10009,11 +11266,31 @@ msgstr ""
 msgid "Mouse control on."
 msgstr ""
 
+#: lib/deathmatch/profession_surface.rb:131 lib/game_surfaces/deathmatch_surface.rb:283 lib/game_surfaces/deathmatch_surface.rb:325
+msgid "Mouse left or right: turn."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:108
+msgid "Mouse left: turn left."
+msgstr ""
+
 msgid "Mouse movement works only while the Pong playfield and the ELTEN window are active. The pointer is kept near the centre of that window so the screen edge does not stop you. Chat, help, another application or a lost connection suspends mouse control. Returning to play discards movement made elsewhere. This option adds no graphics and changes no Windows mouse settings. M switches it off again."
 msgstr ""
 
 #: games/generated/rulebooks/axel_pong.rb:29
 msgid "Mouse movement works only while the Pong playfield and the ELTEN window are active. The pointer is kept near the centre of that window so the screen edge does not stop you. Chat, settings, help, another application or a lost connection suspends mouse control. Returning to play discards movement made elsewhere. This option adds no graphics and changes no Windows mouse settings. There is no mouse on/off switch."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:109
+msgid "Mouse right: turn right."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:116 lib/deathmatch/profession_surface.rb:133 lib/game_surfaces/deathmatch_surface.rb:286 lib/game_surfaces/deathmatch_surface.rb:327
+msgid "Mouse wheel down: select the next weapon."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:115 lib/deathmatch/profession_surface.rb:132 lib/game_surfaces/deathmatch_surface.rb:286 lib/game_surfaces/deathmatch_surface.rb:326
+msgid "Mouse wheel up: select the previous weapon."
 msgstr ""
 
 msgid "Move all four of your pawns from the base, around the board and into your home finish before the other players."
@@ -10025,8 +11302,48 @@ msgstr ""
 msgid "Move around the board, buy property, collect rent and remain solvent after the other players go bankrupt."
 msgstr ""
 
+#: lib/deathmatch/preferences.rb:12
+msgid "Move backward"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:73
+msgid "Move between fields"
+msgstr ""
+
+#: lib/deathmatch/map_editor/grid_field.rb:23
+msgid "Move down"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:11
+msgid "Move forward"
+msgstr ""
+
+#: lib/deathmatch/map_editor/grid_field.rb:20
+msgid "Move left"
+msgstr ""
+
+#: lib/deathmatch/map_editor/grid_field.rb:21
+msgid "Move right"
+msgstr ""
+
 #: games/mancala.rb:55
 msgid "Move stones between pits on the board, planning your moves to collect more than your opponent."
+msgstr ""
+
+#: lib/deathmatch/map_editor/grid_field.rb:27
+msgid "Move ten cells down"
+msgstr ""
+
+#: lib/deathmatch/map_editor/grid_field.rb:24
+msgid "Move ten cells left"
+msgstr ""
+
+#: lib/deathmatch/map_editor/grid_field.rb:25
+msgid "Move ten cells right"
+msgstr ""
+
+#: lib/deathmatch/map_editor/grid_field.rb:26
+msgid "Move ten cells up"
 msgstr ""
 
 #: lib/game_room_screens.rb:20
@@ -10038,6 +11355,26 @@ msgid "Move the selected person up"
 msgstr ""
 
 msgid "Move to %{square}."
+msgstr ""
+
+#: lib/deathmatch/map_editor/grid_field.rb:28
+msgid "Move to the beginning of the row"
+msgstr ""
+
+#: lib/deathmatch/map_editor/grid_field.rb:29
+msgid "Move to the end of the row"
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:32
+msgid "Move to within less than two map units of a present to collect it automatically, even during a jump. No pickup key is needed. A health present adds 25 health and can raise your health above 100; it is not a full heal. Ordinary presents do not grant armour, extra speed or double damage."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:54
+msgid "Move to within less than two map units of a present to collect it automatically, even during a jump. No pickup key is needed. A health present adds 25 health, or 5 for a Berserker, and can raise your health above your profession's maximum; it is not a full heal. Ordinary presents do not grant armour, extra speed or double damage."
+msgstr ""
+
+#: lib/deathmatch/map_editor/grid_field.rb:22
+msgid "Move up"
 msgstr ""
 
 #: games/axel_pong.rb:23
@@ -10054,8 +11391,20 @@ msgstr ""
 msgid "Movement commands are not available in this game view."
 msgstr ""
 
+#: games/generated/rulebooks/deathmatch.rb:61
+msgid "Movement speed is six metres per second for a Soldier or Berserker, 7.1 for a Partisan and 4.8 for a Mercenary; Berserker rage adds 20%. Moving diagonally does not make you faster."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:38
+msgid "Movement speed is six metres per second. Moving diagonally does not make you faster."
+msgstr ""
+
 #: games/mille_bornes/presentation.rb:246
 msgid "Moving"
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:57
+msgid "Moving and finding opponents"
 msgstr ""
 
 msgid "Moving and inspecting pieces"
@@ -10127,6 +11476,10 @@ msgstr ""
 msgid "Near the target: the barrel"
 msgstr ""
 
+#: lib/deathmatch/match_log_report.rb:60
+msgid "Negative LMS lives"
+msgstr ""
+
 #: games/poker.rb:22
 msgid "Never"
 msgstr ""
@@ -10137,6 +11490,10 @@ msgstr ""
 
 #: lib/game_room_changelog.rb:133
 msgid "New games are selected in the widget by default, while saved manual deselections are remembered. Older settings also enable Rummy, Domino, Mexican Train, Scrabble, Taboo and Biblios once."
+msgstr ""
+
+#: lib/deathmatch/map_editor/dialogs.rb:99 lib/deathmatch/map_editor/grid_field.rb:53 lib/deathmatch/map_editor/library.rb:18 lib/deathmatch/map_editor/screen.rb:225
+msgid "New map"
 msgstr ""
 
 #: __app.rb:332 __app.rb:338
@@ -10168,6 +11525,14 @@ msgstr ""
 
 #: games/krowa_support/client.rb:170
 msgid "Newest"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:54
+msgid "Next track"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:26
+msgid "Next weapon"
 msgstr ""
 
 #: games/axel_pong.rb:41
@@ -10254,6 +11619,10 @@ msgstr ""
 
 #: games/biblios.rb:1073
 msgid "No adjustment is possible"
+msgstr ""
+
+#: lib/game_surfaces/deathmatch_surface.rb:521
+msgid "No ammunition required."
 msgstr ""
 
 #: lib/game_surfaces/review_surface.rb:64
@@ -10369,6 +11738,10 @@ msgstr ""
 msgid "No houses in the bank: sell all buildings in %{group} at half price"
 msgstr ""
 
+#: lib/deathmatch/settings.rb:165
+msgid "No keys"
+msgstr ""
+
 msgid "No leaderboards are available in this version."
 msgstr ""
 
@@ -10376,11 +11749,23 @@ msgstr ""
 msgid "No limit"
 msgstr ""
 
+#: games/deathmatch.rb:44
+msgid "No limit, anyone can join a match in progress"
+msgstr ""
+
 #: games/generated/rulebooks/poker.rb:27
 msgid "No limit, the default, allows any legal raise up to your stack. Pot limit allows a raise above the call up to the pot after adding that call. Half-pot limit uses half of that amount, but never sets the ceiling below a minimum legal raise. Your remaining stack is still the final limit. Fixed limit uses a raise equal to the current big blind throughout the hand. Unlike some poker rules, our fixed-limit amount does not double in later betting rounds."
 msgstr ""
 
 msgid "No limit, the default, permits any legal raise up to your stack. Pot limit caps the raise above the call at the pot after adding your call. Half-pot limit uses half that amount, but never below the minimum legal raise. Both are capped by your available chips. Fixed limit uses a fixed raise equal to the current big blind at every stage in this implementation; it does not double on later streets."
+msgstr ""
+
+#: lib/game_surfaces/deathmatch_surface.rb:565
+msgid "No living opponents nearby."
+msgstr ""
+
+#: lib/deathmatch/map_editor/screen.rb:162
+msgid "No map edit to undo."
 msgstr ""
 
 #: lib/game_room_widget.rb:278
@@ -10592,6 +11977,18 @@ msgstr ""
 msgid "North station"
 msgstr ""
 
+#: lib/game_surfaces/deathmatch_surface.rb:503
+msgid "North-east."
+msgstr ""
+
+#: lib/game_surfaces/deathmatch_surface.rb:504
+msgid "North-west."
+msgstr ""
+
+#: lib/game_surfaces/deathmatch_surface.rb:503
+msgid "North."
+msgstr ""
+
 #: lib/game_surfaces/review_surface.rb:73
 msgid "Not assessed"
 msgstr ""
@@ -10620,6 +12017,10 @@ msgstr ""
 msgid "Now playing"
 msgstr ""
 
+#: lib/deathmatch/preferences.rb:50
+msgid "Num Lock"
+msgstr ""
+
 #: games/krowa.rb:131 games/krowa_support/client.rb:170
 msgid "Number of attempts"
 msgstr ""
@@ -10642,11 +12043,75 @@ msgstr ""
 msgid "Number of teams"
 msgstr ""
 
+#: lib/deathmatch/preferences.rb:135
+msgid "Numpad %{number}"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:48
+msgid "Numpad add"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:49
+msgid "Numpad decimal"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:49
+msgid "Numpad divide"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:48
+msgid "Numpad multiply"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:48
+msgid "Numpad separator"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:49
+msgid "Numpad subtract"
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:98 lib/game_surfaces/deathmatch_surface.rb:278
+msgid "O: turn right by 45 degrees."
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:67
+msgid "OEM 102 (ISO backslash)"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:67
+msgid "OEM 8"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:137
+msgid "OEM key %{code}"
+msgstr ""
+
+#: lib/deathmatch/match_log_report.rb:18
+msgid "OK: Match log (beta), match %{match}."
+msgstr ""
+
+#: lib/deathmatch/match_log_report.rb:24
+msgid "OK: No inconsistencies in the available data."
+msgstr ""
+
+#: lib/deathmatch/match_log_report.rb:67
+msgid "OK: Seat %{seat}, %{name}: kills %{kills}, deaths %{deaths}."
+msgstr ""
+
+#: lib/deathmatch/map_editor/labels.rb:41
+msgid "Object %{category}: %{name}"
+msgstr ""
+
 msgid "Observe current game"
 msgstr ""
 
 #: lib/participant_menu.rb:20
 msgid "Observe the next game"
+msgstr ""
+
+#: lib/deathmatch/match_log_report.rb:72
+msgid "Observed damage dealt %{dealt}, taken %{taken}."
 msgstr ""
 
 #: lib/table_roster_reader.rb:64
@@ -10675,6 +12140,14 @@ msgstr ""
 
 #: games/generated/rulebooks/axel_pong.rb:28
 msgid "On Windows, mouse control is always available in the Pong playfield; you do not need to enable it. Move the mouse mainly left or right to move your paddle in steps; a large sweep does not jump across the court. Click the left mouse button to serve or return the ball. Holding it can also return a reachable ball just before it passes your goal, but it does not automatically serve after the pause between points. Up, Space and the arrow keys still work. As in the original audio mode, a click hits before the mouse movement from the same frame is applied."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:62
+msgid "On Windows, move the mouse left or right to turn, and press or hold the left mouse button to fire. The right mouse button reloads the selected firearm. Scroll the mouse wheel up to select the previous weapon and down to select the next. Keyboard controls remain available. Mouse input is released when you leave the arena field, open help or chat, or switch to another window. Release a held mouse button before returning to play."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:56
+msgid "On maps with present slots, a defeated player can leave their selected weapon at the death position, rounded to the map grid. This reuses a present slot and may replace a present already there; it does not add an extra slot."
 msgstr ""
 
 #: lib/game_room_changelog.rb:173
@@ -10782,6 +12255,10 @@ msgstr ""
 msgid "Ones, Twos, Threes, Fours, Fives and Sixes count only dice with that value. For example, 2, 2, 4, 4, 6 gives 4 in Twos, 8 in Fours or 6 in Sixes. These six rows form the upper section."
 msgstr ""
 
+#: lib/deathmatch/map_editor/screen.rb:218
+msgid "Online play: %{status}. Compressed map data: %{size} of %{limit} bytes. Cell limit: %{cells}."
+msgstr ""
+
 #: games/generated/rulebooks/farkle.rb:13
 msgid "Only dice from the same roll can form a combination. For example, a one saved from an earlier roll cannot be added to two new ones to make a triple. You may combine several scoring groups from the current roll, but every selected die must belong to a valid group. The program does not let you attach a useless die just to get rid of it."
 msgstr ""
@@ -10796,6 +12273,22 @@ msgstr ""
 
 #: __app.rb:1030 __app.rb:1151 games/krowa_support/leaderboards.rb:287 games/krowa_support/leaderboards.rb:38 lib/game_room_screens.rb:111 lib/game_room_screens.rb:615
 msgid "Open"
+msgstr ""
+
+#: lib/deathmatch/map_editor/dialogs.rb:108 lib/deathmatch/map_editor/dialogs.rb:111
+msgid "Open another DAT file"
+msgstr ""
+
+#: lib/deathmatch/map_editor/dialogs.rb:108 lib/deathmatch/map_editor/grid_field.rb:48 lib/deathmatch/map_editor/grid_field.rb:54 lib/deathmatch/map_editor/screen.rb:225
+msgid "Open map"
+msgstr ""
+
+#: lib/deathmatch/map_editor/library.rb:18
+msgid "Open my map"
+msgstr ""
+
+#: lib/deathmatch/map_editor/library.rb:18 lib/deathmatch/map_editor/library.rb:46
+msgid "Open original RTR map as a copy"
 msgstr ""
 
 #: lib/game_room_changelog.rb:277
@@ -10879,6 +12372,10 @@ msgstr ""
 msgid "Ordinary drawing takes one card. If afterwards you still have no playable card, your turn ends automatically. Otherwise you may play. Allow drawing with a playable card is on by default. Maximum cards drawn voluntarily in one turn is 3 by default (1–20); at the limit another draw is refused rather than silently ending the turn. With optional drawing disabled, you cannot draw while already holding a legal card."
 msgstr ""
 
+#: games/generated/rulebooks/deathmatch.rb:50
+msgid "Original door passages start closed. Walking into a door opens it automatically and lets you pass immediately; there is no separate interaction key and no need to wait for the opening sound. Doors close by themselves after about 1.616 seconds in this port. This approximates 101 original updates at 16 ms each, not a measured fixed RTR time."
+msgstr ""
+
 msgid "Ostrava hlavní nádraží"
 msgstr ""
 
@@ -10892,6 +12389,10 @@ msgstr ""
 
 #: games/generated/rulebooks/scrabble.rb:13
 msgid "Other players and observers can see the letters you place before you submit your word. Moving or removing a draft tile updates their boards without moving their cursors. Only letters already placed on the board are shared, not the rest of your rack. This is a preview: points and the permanent board change only after the move is accepted. Passing, a timeout or the end of the game removes the unfinished draft."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:37
+msgid "Other players hear footsteps and landings fade to silence over a distance that depends on the walker's profession: 30 map units for a Soldier or Berserker, 40 for a Mercenary and 21 for a Partisan. Footsteps up close are equally loud. The radar still detects a Partisan as usual. In a match without professions, everyone's footsteps use the Soldier distance."
 msgstr ""
 
 #: games/mille_bornes/presentation.rb:193
@@ -11002,6 +12503,14 @@ msgstr ""
 msgid "P: read your unfinished pawn positions, including the base."
 msgstr ""
 
+#: lib/deathmatch/preferences.rb:69
+msgid "PA1"
+msgstr ""
+
+#: lib/deathmatch/match_log_report.rb:21
+msgid "PROBLEM: %{check}; seat %{seat}; kill sequence %{seq}."
+msgstr ""
+
 msgid "PT Telkom Indonesia"
 msgstr ""
 
@@ -11010,6 +12519,18 @@ msgstr ""
 
 #: lib/game_surfaces/pong_surface.rb:120
 msgid "Paddle: %{position}."
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:44
+msgid "Page Down"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:44
+msgid "Page Up"
+msgstr ""
+
+#: lib/deathmatch/map_editor/grid_field.rb:31
+msgid "Paint the current cell"
 msgstr ""
 
 msgid "Pair and two pairs score the sum of all five dice when the combination is present. Two pairs must have different values. Misery scores 36 minus the sum of all five dice."
@@ -11038,6 +12559,18 @@ msgstr ""
 msgid "Participants can be replaced during a game. Select a player or bot in the Users list and press Ctrl+Shift+R. You can give their seat to a present observer or replace a person with a new bot if the game supports bots. The hand, score and team position are preserved, and the replaced person can keep watching."
 msgstr ""
 
+#: games/deathmatch_support/professions.rb:19 lib/deathmatch/preferences.rb:121 lib/deathmatch/profession_surface.rb:65
+msgid "Partisan"
+msgstr ""
+
+#: lib/deathmatch/profession_surface.rb:14
+msgid "Partisan. Fast, quiet fighter with a poisonous bow and sideways dodges."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:32
+msgid "Partisan: 100 health, speed 7.1 metres per second, and a health present adds 25 and also cures poison. Press M to dodge left or period to dodge right: you move 5 map units sideways, relative to your facing direction, in 0.2 seconds. Both directions share one 4-second cooldown. A wall or obstacle stops the dodge early, and you cannot fire during it. You hear a jump sound at the start and your normal landing step at the end. If the dodge is not ready or you are in the air, you hear the reason and nothing happens."
+msgstr ""
+
 #: games/biblios.rb:1077 games/tysiac.rb:1423 games/tysiac.rb:1560
 msgid "Pass"
 msgstr ""
@@ -11062,6 +12595,10 @@ msgid "Passing and playing without a capture"
 msgstr ""
 
 msgid "Passing, exchange and rejected words"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:40
+msgid "Pause"
 msgstr ""
 
 #: games/ludo.rb:317
@@ -11192,6 +12729,10 @@ msgstr ""
 msgid "Place a disc so that one or more straight lines of opposing discs are enclosed between the new disc and one of your existing discs. All enclosed discs are turned over."
 msgstr ""
 
+#: lib/deathmatch/map_editor/grid_field.rb:45
+msgid "Place an ambient sound"
+msgstr ""
+
 #: games/scrabble.rb:131
 msgid "Place at least one tile to form or extend a word."
 msgstr ""
@@ -11208,6 +12749,10 @@ msgstr ""
 
 #: games/reversi.rb:145
 msgid "Place on an empty field beside an existing disc."
+msgstr ""
+
+#: lib/deathmatch/map_editor/grid_field.rb:44
+msgid "Place or remove a door"
 msgstr ""
 
 #: games/scrabble.rb:134
@@ -11236,8 +12781,16 @@ msgstr ""
 msgid "Placing a disc"
 msgstr ""
 
+#: lib/deathmatch/map_editor/labels.rb:11
+msgid "Plain floor / unused (-1)"
+msgstr ""
+
 #: games/categories.rb:1118
 msgid "Plant"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:69
+msgid "Play"
 msgstr ""
 
 msgid "Play a card matching the colour or value, or play a wild card. Space draws a card. Drawing is allowed even with a playable card by default, up to the configured limit. If no card can be played after a voluntary draw, the turn ends automatically; otherwise the player may play or keep drawing until the limit."
@@ -11409,6 +12962,10 @@ msgid "Points to win"
 msgstr ""
 
 msgid "Points, disputes and the end"
+msgstr ""
+
+#: lib/deathmatch/profession_surface.rb:72
+msgid "Poisoned."
 msgstr ""
 
 #: games/poker.rb:57
@@ -11599,6 +13156,10 @@ msgstr ""
 msgid "Preparing trade"
 msgstr ""
 
+#: games/generated/rulebooks/deathmatch.rb:52
+msgid "Presents, health and found weapons"
+msgstr ""
+
 msgid "Preset name"
 msgstr ""
 
@@ -11606,6 +13167,14 @@ msgid "Press %{key} for %{action}."
 msgstr ""
 
 msgid "Press B during your auction turn to open the list of legal bids, arranged in steps of 5, or to pass when passing is permitted. After taking the talon, use the Arrow keys and Enter to choose one card for each opponent, then press B to keep or raise the final contract."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:39
+msgid "Press B to hear your coordinates rounded to whole map units, followed by the words your position, and Z to hear your facing direction. North is 0 degrees and east is 90 degrees. After each U, O, Shift+U, Shift+O, Q or E turn, the game names the nearest of eight compass directions, such as north-east; a new turn interrupts the previous announcement. Press V to hear the nearest living opponent's name and distance in whole metres, together with a positional sound at their location. With 3D sound it comes from the opponent's direction around you; with stereo panning it comes from the left or right and sounds lower when the opponent is behind you. It becomes quieter with distance. Turn toward the opponent and aim before firing."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:64
+msgid "Press B to hear your coordinates rounded to whole map units, followed by the words your position, and Z to hear your facing direction. North is 0 degrees, east is 90 degrees, south is 180 degrees and west is 270 degrees. After each U, O, Shift+U, Shift+O, Q, E or comma turn, the game names the nearest of eight compass directions, such as north-east; a new turn interrupts the previous announcement. Press V to hear the nearest living opponent's name and distance in whole metres, together with a positional sound at their location. With 3D sound it comes from the opponent's direction around you; with stereo panning it comes from the left or right and sounds lower when the opponent is behind you. It becomes quieter with distance. Turn toward the opponent and aim before firing."
 msgstr ""
 
 msgid "Press Ctrl+F1 to read the game rules."
@@ -11618,6 +13187,10 @@ msgid "Press Ctrl+J to accept a game invitation."
 msgstr ""
 
 msgid "Press Ctrl+Left or Ctrl+Right to read the previous or next history message."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:18
+msgid "Press Ctrl+P at the table, before or during a match, to open Deathmatch settings. Choose a category, then press Tab to reach its options. You can change 3D sound, read weapon names with your own speech synthesis, and configure arena keys. Save applies your personal choices immediately; Cancel leaves them unchanged. The match continues while the settings are open, but your arena controls are inactive."
 msgstr ""
 
 #: games/generated/rulebooks/audio_ball.rb:37
@@ -11709,6 +13282,10 @@ msgstr ""
 msgid "Press Shift+S to hear the points and sets won, or T to check who is serving and the connection status. The final set's score remains available after the match. You cannot save an unfinished Audio Ball match to resume later."
 msgstr ""
 
+#: games/generated/rulebooks/deathmatch.rb:74
+msgid "Press Space to jump once. While airborne, you can move and turn, but cannot fire and ordinary shots pass beneath you. Walls and pillars still block movement. You hear a jump sound and a footstep on landing. A short recovery follows landing before you can jump again. Release Space and press it again for the next jump; holding it does not repeat jumps."
+msgstr ""
+
 msgid "Press T for the current question, Ctrl+T for the remaining time, S for scores, V for the round summary, Ctrl+F1 for these rules, and Escape to return to the table."
 msgstr ""
 
@@ -11748,11 +13325,35 @@ msgstr ""
 msgid "Press T to hear whose turn it is. Tab moves between the board, game history and users. Ctrl+F1 opens these rules. Escape returns to the table."
 msgstr ""
 
+#: lib/deathmatch/settings.rb:12
+msgid "Press a key. Enter confirms; Escape cancels."
+msgstr ""
+
 msgid "Pressing an assigned widget shortcut creates a table with those settings without reopening the setup form. It does not start the match automatically or replace a table you are already at. Empty slots only report that nothing is assigned. Presets are local to this computer; an outdated preset asks you to review it before creating a table."
+msgstr ""
+
+#: lib/deathmatch/map_editor/dialogs.rb:26
+msgid "Preview sound"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:54
+msgid "Previous track"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:25
+msgid "Previous weapon"
 msgstr ""
 
 #: lib/game_room_screens.rb:339
 msgid "Primary interface language"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:45
+msgid "Print"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:45
+msgid "Print Screen"
 msgstr ""
 
 msgid "Pristina Railway Station"
@@ -11772,6 +13373,10 @@ msgstr ""
 
 #: games/categories.rb:1120
 msgid "Profession"
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:22
+msgid "Professions"
 msgstr ""
 
 #: games/generated/rulebooks/spades.rb:9
@@ -11844,6 +13449,14 @@ msgid "Put unsold properties up for auction is off by default. Turn it on if you
 msgstr ""
 
 msgid "Put unsold properties up for auction is off by default. When enabled, declining a purchase begins an auction among active players. Bid or pass in order; a player who passes leaves that auction. The winner pays the final bid and takes the property. With the option off, an unbought property simply stays available."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:66 lib/game_surfaces/deathmatch_surface.rb:247
+msgid "Q: turn left by 90 degrees."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:101 lib/game_surfaces/deathmatch_surface.rb:280
+msgid "Q: turn to the previous cardinal direction (anticlockwise)."
 msgstr ""
 
 #: games/makao.rb:94
@@ -11929,6 +13542,10 @@ msgstr ""
 msgid "R: reject an incoming offer."
 msgstr ""
 
+#: games/generated/rulebooks/deathmatch.rb:111 lib/game_surfaces/deathmatch_surface.rb:284
+msgid "R: reload the selected firearm."
+msgstr ""
+
 #: __app.rb:232 lib/game_room_screens.rb:81
 msgid "README"
 msgstr ""
@@ -11998,6 +13615,30 @@ msgstr ""
 msgid "Reaching the target with unbanked turn points is not enough: you must bank them. A Farkle loses only the current turn's unbanked points, not points saved in earlier turns. The first-bank minimum applies while your saved score is zero; after a successful first bank the ordinary minimum applies."
 msgstr ""
 
+#: lib/deathmatch/preferences.rb:71
+msgid "Read ammunition and magazines / Shift+X: read weapon name"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:72
+msgid "Read coordinates / inventory"
+msgstr ""
+
+#: lib/deathmatch/map_editor/grid_field.rb:30
+msgid "Read coordinates, tile and objects"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:72
+msgid "Read direction"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:71
+msgid "Read health / team health / toggle 3D sound"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:67
+msgid "Read health / toggle 3D sound"
+msgstr ""
+
 #: lib/game_room_screens.rb:328
 msgid "Read table messages outside the table window"
 msgstr ""
@@ -12008,6 +13649,14 @@ msgstr ""
 
 #: __app.rb:1262 __app.rb:1265 lib/game_room_widget.rb:174 lib/game_room_widget.rb:189 lib/participant_menu.rb:23
 msgid "Read the table variant and settings"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:69
+msgid "Read weapon and ammunition"
+msgstr ""
+
+#: lib/deathmatch/settings.rb:88
+msgid "Read weapon names with my own speech synthesis"
 msgstr ""
 
 msgid "Reading railroad"
@@ -12092,6 +13741,14 @@ msgstr ""
 msgid "Release cash without losing ownership"
 msgstr ""
 
+#: lib/deathmatch/preferences.rb:24
+msgid "Reload"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:151
+msgid "Reload only"
+msgstr ""
+
 msgid "Remain in the game after every other player has been eliminated. Players lose tokens for dangerous totals and are eliminated only when they cannot pay a complete penalty."
 msgstr ""
 
@@ -12100,6 +13757,14 @@ msgstr ""
 
 #: lib/participant_menu.rb:168
 msgid "Remove computer"
+msgstr ""
+
+#: lib/deathmatch/settings.rb:179
+msgid "Remove key %{key} from %{action}?"
+msgstr ""
+
+#: lib/deathmatch/map_editor/grid_field.rb:38 lib/deathmatch/map_editor/grid_field.rb:50
+msgid "Remove objects at this cell"
 msgstr ""
 
 #: games/krowa_support/client.rb:218
@@ -12140,6 +13805,10 @@ msgstr ""
 
 #: __app.rb:1691
 msgid "Removing computer"
+msgstr ""
+
+#: lib/deathmatch/map_editor/grid_field.rb:47 lib/deathmatch/map_editor/screen.rb:204 lib/deathmatch/map_editor/screen.rb:225
+msgid "Rename map"
 msgstr ""
 
 msgid "Rent and requesting payment"
@@ -12199,6 +13868,10 @@ msgstr ""
 msgid "Requested rank: %{rank}"
 msgstr ""
 
+#: lib/deathmatch/settings.rb:47
+msgid "Reserved shortcut %{key}: %{function}."
+msgstr ""
+
 #: games/mille_bornes.rb:137 games/mille_bornes.rb:77
 msgid "Reshuffle the discard pile"
 msgstr ""
@@ -12213,6 +13886,14 @@ msgstr ""
 
 #: lib/game_layout.rb:136 lib/game_layout.rb:246
 msgid "Restart game"
+msgstr ""
+
+#: lib/deathmatch/settings.rb:110
+msgid "Restore all default Deathmatch keys?"
+msgstr ""
+
+#: lib/deathmatch/settings.rb:90
+msgid "Restore default keys"
 msgstr ""
 
 #: games/ludo.rb:53
@@ -12296,6 +13977,14 @@ msgstr ""
 msgid "Revolution! The usual order is back: ace is the strongest card again."
 msgstr ""
 
+#: lib/game_surfaces/deathmatch_surface.rb:513
+msgid "Revolver"
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:34
+msgid "Revolver: 37 damage, range 25, a shot every 0.7 seconds, 6 rounds per cylinder, 36 in total and a 2.5-second reload; a present adds 3 cylinders. Sniper rifle: 49 damage, range 70, a shot every 1.95 seconds, 5 rounds per magazine, 20 in total and a 4.3-second reload; a present adds 3 magazines. The sniper rifle does not fire while you move or dodge, so stand still to shoot; turning is allowed. Its shot can be heard about twice as far away as other guns. Throwing knives: 40 damage, range 15, a throw every 0.6 seconds, 5 knives at hand, 15 in total and 1 second to take the next five; a present adds 15 knives. The throw makes a whoosh that other players hear, and a knife hit has its own stab sound. Arrows and throwing knives never produce ricochets. The four Partisan weapons have their own empty click."
+msgstr ""
+
 #: lib/game_room_changelog.rb:414
 msgid "Rewritten the Polish rules for all games. The explanations guide you through play and introduce the relevant keys alongside each action. Optional variants are described separately."
 msgstr ""
@@ -12310,6 +13999,34 @@ msgstr ""
 
 #: lib/audio_ball/settings.rb:20
 msgid "Right (default)"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:50
+msgid "Right Alt"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:33
+msgid "Right Ctrl"
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:106 lib/game_surfaces/deathmatch_surface.rb:282
+msgid "Right Ctrl: attack with the selected weapon."
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:33
+msgid "Right Shift"
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:113 lib/game_surfaces/deathmatch_surface.rb:285
+msgid "Right Shift: reload the selected firearm."
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:47
+msgid "Right Windows"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:32
+msgid "Right arrow"
 msgstr ""
 
 msgid "Right arrow or A: prepare the ball before a shot."
@@ -12327,6 +14044,26 @@ msgid "Right arrow: prepare a shot while holding the ball before a serve or afte
 msgstr ""
 
 msgid "Right arrow: prepare to serve or to hit after defending."
+msgstr ""
+
+#: lib/game_surfaces/deathmatch_surface.rb:277
+msgid "Right arrow: turn right by 1 degree."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:96
+msgid "Right arrow: turn right by 1 degree; hold to accelerate."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:83 lib/game_surfaces/deathmatch_surface.rb:280
+msgid "Right arrow: turn right by 3 degrees."
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:37
+msgid "Right mouse button"
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:114 lib/deathmatch/profession_surface.rb:132 lib/game_surfaces/deathmatch_surface.rb:285 lib/game_surfaces/deathmatch_surface.rb:326
+msgid "Right mouse button: reload the selected firearm."
 msgstr ""
 
 #: games/mille_bornes/presentation.rb:203
@@ -12466,12 +14203,20 @@ msgstr ""
 msgid "Round"
 msgstr ""
 
+#: games/deathmatch_support/rounds.rb:39
+msgid "Round %{round} ended in a draw."
+msgstr ""
+
 #: games/categories/reduction.rb:309
 msgid "Round %{round} ended."
 msgstr ""
 
 #: games/quiz_party/reduction.rb:206
 msgid "Round %{round} ended. %{scores}"
+msgstr ""
+
+#: games/deathmatch.rb:97 games/deathmatch_support/rounds.rb:28 lib/deathmatch/rounds_client.rb:56
+msgid "Round %{round} started. Everyone has 3 lives."
 msgstr ""
 
 #: games/categories/reduction.rb:66
@@ -12560,6 +14305,14 @@ msgstr ""
 msgid "Rounds"
 msgstr ""
 
+#: games/deathmatch.rb:47
+msgid "Rounds to win"
+msgstr ""
+
+#: lib/deathmatch/match_log_report.rb:61
+msgid "Rounds won differ from round events"
+msgstr ""
+
 #: games/makao.rb:81
 msgid "Rule profile"
 msgstr ""
@@ -12642,6 +14395,10 @@ msgid "S: choose a defence against the third shot type, or play that shot after 
 msgstr ""
 
 msgid "S: make the third shot, or defend the matching incoming shot."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:89 lib/game_surfaces/deathmatch_surface.rb:274
+msgid "S: move backward."
 msgstr ""
 
 #: games/generated/rulebooks/categories.rb:32
@@ -12733,6 +14490,10 @@ msgstr ""
 msgid "Save changes"
 msgstr ""
 
+#: lib/deathmatch/map_editor/screen.rb:177
+msgid "Save changes to this map?"
+msgstr ""
+
 msgid "Save keeps the selected listening side for future matches; Cancel preserves the previous setting. The match continues while the settings window is open. A defence already armed for the current ball remains active, but a new opponent hit requires a new playfield press. Dialog keys do not arm or change a defence. Close the window to return to the playfield controls."
 msgstr ""
 
@@ -12740,6 +14501,10 @@ msgid "Save keeps the selected listening side for future matches; Cancel preserv
 msgstr ""
 
 msgid "Save keeps the selected side for future matches; Cancel preserves the previous setting. A match continues while the settings window is open. Close it to return to the playfield controls."
+msgstr ""
+
+#: lib/deathmatch/map_editor/grid_field.rb:52 lib/deathmatch/map_editor/screen.rb:225
+msgid "Save map"
 msgstr ""
 
 #: __app.rb:2459
@@ -12896,8 +14661,16 @@ msgstr ""
 msgid "Scrabble requires two to four human players."
 msgstr ""
 
+#: lib/deathmatch/preferences.rb:78
+msgid "Screen reader commands"
+msgstr ""
+
 #: games/biblios.rb:1203
 msgid "Scriptorium: %{values}."
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:50
+msgid "Scroll Lock"
 msgstr ""
 
 #: games/krowa_support/leaderboards.rb:203
@@ -12920,6 +14693,10 @@ msgstr ""
 msgid "Second betting round."
 msgstr ""
 
+#: lib/deathmatch/map_editor/screen.rb:52
+msgid "Second corner set."
+msgstr ""
+
 #: lib/audio_ball/audio.rb:156
 msgid "Second set."
 msgstr ""
@@ -12934,6 +14711,14 @@ msgstr ""
 
 #: __app.rb:1329 __app.rb:2150 __app.rb:2921 lib/game_screen.rb:632 lib/game_surfaces/word_board.rb:208
 msgid "Select"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:128 lib/deathmatch/profession_surface.rb:115
+msgid "Select %{weapon}"
+msgstr ""
+
+#: lib/deathmatch/profession_surface.rb:97
+msgid "Select Fists or Knife before charging."
 msgstr ""
 
 #: lib/game_room_screens.rb:184
@@ -12977,6 +14762,18 @@ msgstr ""
 
 #: lib/game_surfaces/piece_board.rb:188
 msgid "Selected %{piece} on %{field}. There are no available moves."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:45
+msgid "Selecting a weapon with the number row, brackets or mouse wheel plays its recorded name. A new selection interrupts the previous name. If game sounds are muted or Read weapon names with my own speech synthesis is enabled in Ctrl+P, the game speaks the X readout instead."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:59
+msgid "Selecting a weapon with the number row, brackets or mouse wheel plays its recorded name. Goliat and the Partisan weapons have no recorded name, so the game speaks the X readout for them. A new selection interrupts the previous name. If game sounds are muted or Read weapon names with my own speech synthesis is enabled in Ctrl+P, the game speaks the X readout instead."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:70
+msgid "Selecting a weapon with the number row, brackets or mouse wheel plays its recorded name. Goliat and the Partisan weapons have no recorded name, so the game speaks their name and ammunition instead. A new selection interrupts the previous name. If game sounds are muted or Read weapon names with my own speech synthesis is enabled in Ctrl+P, the game speaks the weapon name and ammunition instead."
 msgstr ""
 
 msgid "Selecting combinations, rolling and banking"
@@ -13070,6 +14867,18 @@ msgstr ""
 msgid "Serving, scoring and winning"
 msgstr ""
 
+#: lib/deathmatch/map_editor/labels.rb:27
+msgid "Set both rectangle corners with 1 and 2 first."
+msgstr ""
+
+#: lib/deathmatch/map_editor/grid_field.rb:36
+msgid "Set the first rectangle corner"
+msgstr ""
+
+#: lib/deathmatch/map_editor/grid_field.rb:37
+msgid "Set the second rectangle corner"
+msgstr ""
+
 #: games/tysiac.rb:196
 msgid "Set-aside cards go to the last trick winner"
 msgstr ""
@@ -13125,6 +14934,10 @@ msgstr ""
 
 #: __app.rb:794 lib/game_shortcut_bindings.rb:61
 msgid "Shift"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:74
+msgid "Shift modifier"
 msgstr ""
 
 #: games/generated/rulebooks/scrabble.rb:51
@@ -13257,6 +15070,10 @@ msgstr ""
 msgid "Shift+H: during exchange, sort by rank or value; press again to reverse the order."
 msgstr ""
 
+#: games/generated/rulebooks/deathmatch.rb:140
+msgid "Shift+H: read team health as a Team deathmatch player; otherwise turn 3D sound off or on. Team players change 3D sound in Ctrl+P."
+msgstr ""
+
 #: games/generated/rulebooks/monopoly.rb:58
 msgid "Shift+H: sell buildings."
 msgstr ""
@@ -13267,6 +15084,10 @@ msgstr ""
 
 #: games/generated/rulebooks/makao.rb:48 games/generated/rulebooks/ninety_nine.rb:36 games/generated/rulebooks/rummy.rb:62 games/generated/rulebooks/spades.rb:42 games/generated/rulebooks/three_five_eight.rb:37 games/generated/rulebooks/tysiac.rb:54 games/generated/rulebooks/uno.rb:52
 msgid "Shift+H: sort by rank or value; press again to reverse the order."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:102
+msgid "Shift+H: turn 3D sound off or on."
 msgstr ""
 
 #: games/generated/rulebooks/mille_bornes.rb:51
@@ -13297,6 +15118,10 @@ msgstr ""
 msgid "Shift+N: browse the opponent's knights."
 msgstr ""
 
+#: games/generated/rulebooks/deathmatch.rb:100 lib/game_surfaces/deathmatch_surface.rb:279
+msgid "Shift+O: turn right by 90 degrees."
+msgstr ""
+
 #: games/generated/rulebooks/chess.rb:43
 msgid "Shift+P: browse the opponent's pawns."
 msgstr ""
@@ -13319,6 +15144,22 @@ msgstr ""
 
 #: games/generated/rulebooks/chess.rb:37
 msgid "Shift+R: browse the opponent's rooks."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:25
+msgid "Shift+S says each player's profession after their name, or Choosing a profession while they are still choosing. H reads your health out of your profession's maximum, for example 125 out of 125 for a Mercenary, and adds Poisoned while you are poisoned. The in-game help lists ability keys only when your profession has an ability."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:101
+msgid "Shift+S: in Team deathmatch, read each team, its members and its kill count; in free-for-all, read all players' frags and deaths."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:139
+msgid "Shift+S: read active players' frags and deaths in Deathmatch, team scores in Team deathmatch, or rounds won and lives left in Last Man Standing, with each player's profession."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:108
+msgid "Shift+S: read active players' frags and deaths in Deathmatch, team scores in Team deathmatch, or rounds won and lives left in Last Man Standing."
 msgstr ""
 
 msgid "Shift+S: read points and won sets."
@@ -13348,6 +15189,10 @@ msgstr ""
 msgid "Shift+U: catch a player who did not say Makao."
 msgstr ""
 
+#: games/generated/rulebooks/deathmatch.rb:99 lib/game_surfaces/deathmatch_surface.rb:279
+msgid "Shift+U: turn left by 90 degrees."
+msgstr ""
+
 #: games/generated/rulebooks/ludo.rb:34
 msgid "Shift+V: browse everyone's pawns in track order, then home lanes, bases and finished pawns."
 msgstr ""
@@ -13361,6 +15206,10 @@ msgstr ""
 
 #: games/generated/rulebooks/yahtzee.rb:33
 msgid "Shift+V: open an opponent's score sheet."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:135
+msgid "Shift+X: read only the selected weapon's name."
 msgstr ""
 
 #: games/generated/rulebooks/mille_bornes.rb:55
@@ -13422,6 +15271,10 @@ msgstr ""
 msgid "Shortened the Quiz confirmation to Answer sent. Removed the redundant Quiz heading and Collecting the answers announcement."
 msgstr ""
 
+#: lib/game_surfaces/deathmatch_surface.rb:510
+msgid "Shotgun"
+msgstr ""
+
 #: lib/game_room_screens.rb:295
 msgid "Show Game Room on the ELTEN main screen"
 msgstr ""
@@ -13444,6 +15297,14 @@ msgstr ""
 
 #: games/poker.rb:721
 msgid "Showdown: %{summary}."
+msgstr ""
+
+#: lib/deathmatch/map_editor/screen.rb:140
+msgid "Shrinking removes %{cells} cells and %{entities} objects. Continue?"
+msgstr ""
+
+#: lib/deathmatch/map_editor/labels.rb:28
+msgid "Shrinking the map requires confirmation."
 msgstr ""
 
 #: lib/axel_pong/client.rb:258
@@ -13513,6 +15374,10 @@ msgstr ""
 msgid "Skipped"
 msgstr ""
 
+#: lib/deathmatch/preferences.rb:47
+msgid "Sleep"
+msgstr ""
+
 #: content/monopoly_boards.rb:17
 msgid "Slovak board"
 msgstr ""
@@ -13532,6 +15397,10 @@ msgstr ""
 msgid "Small straight needs four consecutive different values and gives 30; the fifth die may be anything. Large straight needs all five consecutive values and gives 40. Repeated numbers cannot fill a gap: 1, 2, 2, 4, 5 is not a straight."
 msgstr ""
 
+#: lib/game_surfaces/deathmatch_surface.rb:514
+msgid "Sniper rifle"
+msgstr ""
+
 msgid "Società acqua potabile"
 msgstr ""
 
@@ -13542,6 +15411,18 @@ msgid "Soekarno-Hatta International Airport"
 msgstr ""
 
 msgid "Sofia Central Railway Station"
+msgstr ""
+
+#: games/deathmatch_support/professions.rb:18 lib/deathmatch/preferences.rb:121 lib/deathmatch/profession_surface.rb:65
+msgid "Soldier"
+msgstr ""
+
+#: lib/deathmatch/profession_surface.rb:12
+msgid "Soldier. Balanced fighter with assault rifles."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:27
+msgid "Soldier: 100 health, speed 6 metres per second, and a health present adds 25. A balanced fighter with assault rifles and no special ability."
 msgstr ""
 
 #: lib/game_statistics_screen.rb:52
@@ -13556,8 +15437,16 @@ msgstr ""
 msgid "Solution: %{word}."
 msgstr ""
 
+#: games/generated/rulebooks/deathmatch.rb:38
+msgid "Some weapon changes apply to everyone, also in matches without professions. Fists and Knife reach 5 map units. Doom-90 deals 25 damage, holds 50 rounds per magazine, 450 in total, and fires every 0.5 seconds. MG-4 starts with 5 magazines and a repeat present adds 5 more. The former Uncle-Susi is now called Goliat: 15 damage, a shot every 0.13 seconds, 100 rounds per magazine, 300 in total, a 3.2-second reload and range 40. With professions, MG-4 and Goliat belong only to the Mercenary."
+msgstr ""
+
 #: games/categories.rb:1133
 msgid "Song"
+msgstr ""
+
+#: lib/deathmatch/settings.rb:77
+msgid "Sound"
 msgstr ""
 
 #: games/krowa_support/client.rb:187
@@ -13580,6 +15469,10 @@ msgstr ""
 msgid "Sounds from Audiodisc"
 msgstr ""
 
+#: games/generated/rulebooks/deathmatch.rb:47
+msgid "Sounds from behind walls and pillars are muffled: a wall one map unit thick makes them about a quarter quieter and duller, and thicker walls muffle them more, but a wall never silences them completely. A closed door muffles about half as much as such a wall; an open door does not muffle at all. Walls and doors never muffle radar pings or the V locator sound."
+msgstr ""
+
 #: lib/game_room_ui.rb:27
 msgid "Sounds when someone enters or leaves a room"
 msgstr ""
@@ -13590,6 +15483,18 @@ msgstr ""
 
 #: content/monopoly_boards.rb:25
 msgid "South-east Asia board"
+msgstr ""
+
+#: lib/game_surfaces/deathmatch_surface.rb:503
+msgid "South-east."
+msgstr ""
+
+#: lib/game_surfaces/deathmatch_surface.rb:503
+msgid "South-west."
+msgstr ""
+
+#: lib/game_surfaces/deathmatch_surface.rb:503
+msgid "South."
 msgstr ""
 
 #: __app.rb:795 lib/game_shortcut_bindings.rb:57
@@ -13641,6 +15546,14 @@ msgstr ""
 msgid "Space: draw. C: inspect trains. E: hand and boneyard counts. S: scores. T: turn and any required double. Z and Shift+Z: next or previous legally playable tile. These navigation keys never play a tile automatically; you still choose the train."
 msgstr ""
 
+#: games/generated/rulebooks/deathmatch.rb:107 lib/game_surfaces/deathmatch_surface.rb:282
+msgid "Space: jump."
+msgstr ""
+
+#: lib/deathmatch/settings.rb:141
+msgid "Space: play this voice."
+msgstr ""
+
 #: games/generated/rulebooks/war.rb:22
 msgid "Space: play your top card."
 msgstr ""
@@ -13690,6 +15603,10 @@ msgstr ""
 msgid "Standard"
 msgstr ""
 
+#: games/generated/rulebooks/deathmatch.rb:51
+msgid "Standing in a doorway or passing through an already open door does not restart its closing timer. Closed doors block the aiming radar; open doors do not. However, ordinary shots stop at original door cells even while the door is open. This unusual distinction follows the inspected RTR shooting logic."
+msgstr ""
+
 #: content/monopoly_boards.rb:181
 msgid "Start"
 msgstr ""
@@ -13717,6 +15634,10 @@ msgstr ""
 
 #: lib/game_statistics_screen.rb:19
 msgid "Started"
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:9
+msgid "Starting and winning a match"
 msgstr ""
 
 #: games/poker.rb:89
@@ -13790,6 +15711,14 @@ msgstr ""
 
 #: games/mancala.rb:25
 msgid "Steady (looks a few moves ahead)"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:13
+msgid "Step left"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:14
+msgid "Step right"
 msgstr ""
 
 #: games/scientific_war.rb:791
@@ -13878,6 +15807,10 @@ msgstr ""
 msgid "Surat Railway Station"
 msgstr ""
 
+#: lib/deathmatch/map_editor/labels.rb:13
+msgid "Surface %{id}"
+msgstr ""
+
 #: games/categories.rb:1123
 msgid "Surname"
 msgstr ""
@@ -13960,6 +15893,10 @@ msgstr ""
 
 #: games/generated/rulebooks/battleship.rb:37 games/generated/rulebooks/biblios.rb:45 games/generated/rulebooks/checkers.rb:35 games/generated/rulebooks/chess.rb:31 games/generated/rulebooks/domino.rb:40 games/generated/rulebooks/farkle.rb:28 games/generated/rulebooks/four_in_a_row.rb:17 games/generated/rulebooks/ludo.rb:38 games/generated/rulebooks/makao.rb:46 games/generated/rulebooks/mancala.rb:40 games/generated/rulebooks/mille_bornes.rb:53 games/generated/rulebooks/ninety_nine.rb:34 games/generated/rulebooks/poker.rb:54 games/generated/rulebooks/reversi.rb:22 games/generated/rulebooks/rummy.rb:60 games/generated/rulebooks/scrabble.rb:43 games/generated/rulebooks/spades.rb:40 games/generated/rulebooks/three_five_eight.rb:33 games/generated/rulebooks/tic_tac_toe.rb:17 games/generated/rulebooks/tysiac.rb:52 games/generated/rulebooks/uno.rb:50 games/generated/rulebooks/war.rb:26 games/generated/rulebooks/yahtzee.rb:35
 msgid "T: read whose turn it is."
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:39
+msgid "Tab"
 msgstr ""
 
 #: games/generated/rulebooks/battleship.rb:31
@@ -14130,6 +16067,10 @@ msgstr ""
 msgid "Team %{team}"
 msgstr ""
 
+#: games/deathmatch.rb:241
+msgid "Team %{team} (%{players})"
+msgstr ""
+
 #: lib/game_teams.rb:74
 msgid "Team %{team} must contain exactly %{count} players; it currently contains %{actual}."
 msgstr ""
@@ -14155,6 +16096,18 @@ msgstr ""
 
 #: games/spades.rb:272
 msgid "Team arrangement"
+msgstr ""
+
+#: games/deathmatch.rb:37
+msgid "Team deathmatch"
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:14
+msgid "Team deathmatch has two teams, as in the original RTR. With an even number of players, the table owner confirms both teams of equal size before the start, using Change team or Choose teams randomly. With an odd number, players are placed automatically so that the teams differ by one person. A late entrant joins the smaller team. Your shots cannot hurt teammates: they pass through them. This differs from the original RTR, where friendly fire was possible. Every frag counts for your team, and the first team to reach the frag limit wins."
+msgstr ""
+
+#: games/deathmatch.rb:45
+msgid "Team frags to win"
 msgstr ""
 
 #: lib/game_room_changelog.rb:360
@@ -14291,6 +16244,14 @@ msgstr ""
 msgid "The Auction pile is shuffled to make up a new draw pile, and its cards are auctioned one at a time. The active player turns the top card face up. The player after the active one must either bid at least 1 or pass, and then, in turn order, every other player either bids or passes."
 msgstr ""
 
+#: games/generated/rulebooks/deathmatch.rb:29
+msgid "The Berserker heartbeat keeps its pitch and speeds up as health falls. Each recorded beat plays in full, without looping the original multi-beat recording. It stops at 50 health or more and after death."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:33
+msgid "The Bow is the Partisan's starting weapon: 30 damage plus poison, range 40, one arrow every 2.5 seconds, 30 arrows in total and no reload; a present adds 10 arrows. You hear the bow being drawn when the next arrow is ready, including when you switch to a ready bow. An arrow is not instant: it flies at 30 map units per second, about 1.2 seconds over its full range, so a moving target can leave its path. Walls, doors, obstacles and the map boundary stop it with their own impact sound. You hear the same flight sound whether the arrow will hit or miss, timed so that it ends on the arrival. Poison is applied only when the arrow arrives."
+msgstr ""
+
 #: games/generated/rulebooks/war.rb:16
 msgid "The Deck option chooses a short deck of 24 cards, from nine to ace, or a full deck of 52 cards, from two to ace. The short deck is the default and gives a much quicker game. If the cards cannot be divided equally, some players start with one card more."
 msgstr ""
@@ -14319,6 +16280,18 @@ msgstr ""
 
 #: games/makao.rb:135
 msgid "The Makao penalty must be from 1 to 10."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:41
+msgid "The Map option offers 41 maps: 39 original RTR maps, Clocktower wider and Arena (legacy), the earlier Power Games arena. Clocktower wider is a separate variant with widened narrow passages; the original Clocktower is unchanged. Maps are listed alphabetically by their original names. Each entry shows its recommended player count or range; for example, Clocktower recommends 2 to 6 players. This is advice, not a restriction on joining. If names repeat, the source filename appears in parentheses to distinguish them. The default is the original RTR Arena, not Arena (legacy). The tiny test maps sizemap and squaremap are no longer offered because they are too cramped for normal combat. Previously started matches using these maps can still be loaded."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:20
+msgid "The Map option offers 41 nonempty original RTR maps and Arena (legacy), the earlier Game Room arena. Maps are listed alphabetically by their original names. If names repeat, the source filename appears in parentheses to distinguish them. The default is the original RTR Arena, not Arena (legacy)."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:35
+msgid "The Map option offers 41 nonempty original RTR maps and Arena (legacy), the earlier Power Games arena. Maps are listed alphabetically by their original names. If names repeat, the source filename appears in parentheses to distinguish them. The default is the original RTR Arena, not Arena (legacy)."
 msgstr ""
 
 #: games/uno.rb:149
@@ -14541,6 +16514,10 @@ msgstr ""
 msgid "The dealer changes every round. The player to the dealer's left begins both bidding and the first trick. For team games, the table master may accept the alternating seat arrangement or assign every human and computer to a valid team before starting."
 msgstr ""
 
+#: games/generated/rulebooks/deathmatch.rb:68
+msgid "The death effect lowers world volume to 30% and applies a 500 Hz low-pass filter over 0.25 seconds. Normal sound returns over 0.3 seconds after respawn. If a wall already causes a lower filter cutoff, that lower cutoff remains; the effects do not add a second filter to the same voice."
+msgstr ""
+
 #: games/mille_bornes/deck_options.rb:127
 msgid "The deck must allow players to score points: include a safety card, or mileage cards and a Green light, Right of way or Instant repair card."
 msgstr ""
@@ -14620,6 +16597,14 @@ msgid "The elimination limit defaults to 500. Check it after settling the whole 
 msgstr ""
 
 msgid "The elimination score limit defaults to 500. Players reaching it leave after the round, not in the middle of a turn. The last remaining player wins. If everyone crosses the limit together, the lowest total wins; a tie for that lowest total is a shared victory."
+msgstr ""
+
+#: lib/deathmatch/map_editor/labels.rb:25
+msgid "The extra item count must be a nonnegative whole number."
+msgstr ""
+
+#: lib/deathmatch/map_editor/labels.rb:25
+msgid "The extra item count must be a whole number from 0 to %{max}."
 msgstr ""
 
 msgid "The final bidder takes the publicly revealed talon, then gives one card to each opponent. The bidder may keep the winning contract or raise it, in steps of 5, up to 400. The bidder leads the first trick; every later trick is led by the winner of the previous one."
@@ -14899,6 +16884,10 @@ msgstr ""
 msgid "The international editions use 40 or 60 squares, different currencies and starting cash. The larger boards include additional colour groups, six stations and four utilities. The Polish board is a custom Game Room edition. Some economic details and event cards are Game Room adaptations, not verified copies of QC editions."
 msgstr ""
 
+#: games/generated/rulebooks/deathmatch.rb:30
+msgid "The interval between heartbeat starts decreases linearly from 0.85 seconds at 49 health to 0.33 seconds at 1 health, checked again before each beat. The sound is centered, follows your game volume and also stops while the client is paused."
+msgstr ""
+
 msgid "The invalid-word setting offers six policies: correct or end the turn, each with no penalty, minus 5 or minus 10 points. The default is correction without penalty. One submitted attempt incurs at most one penalty, regardless of the number of invalid words. Invalid words return all draft tiles to the rack and do not consume bonuses. Geometry errors have no penalty. Preview calculates points but never checks the dictionary."
 msgstr ""
 
@@ -14930,6 +16919,14 @@ msgid "The judge started reviewing the answers."
 msgstr ""
 
 msgid "The judge, not the program, decides whether an answer is correct and whether answers should be treated as duplicates. The judge's decision is final."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:17
+msgid "The keys listed here are defaults. Open Ctrl+P and choose Key configuration to change movement, turning, attack, jump, reload and weapon selection keys. Information shortcuts such as X, B, V and Shift+S remain fixed."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:19
+msgid "The keys listed here are defaults. Open Ctrl+P and choose Key configuration to change movement, turning, attack, jump, reload, weapon selection and profession ability keys. Information shortcuts such as X, B, V and Shift+S remain fixed."
 msgstr ""
 
 #: games/generated/rulebooks/chess.rb:9
@@ -14994,6 +16991,18 @@ msgstr ""
 
 #: games/krowa_support/presentation.rb:35
 msgid "The main menu's Leaderboards entry gives access to Krowa word results and Word Tower results, including round details. Your gallery and custom dictionary are local and separate for each account. To remove custom words, open My dictionary in Krowa settings, select them with Space and use Remove selected. Removing a word does not rewrite attempts already made in a game."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:53
+msgid "The map determines the number of present slots, from 0 to 128. The first random presents appear after more than 30 seconds of a new match. A collected present is replaced after more than 30 seconds, with a newly chosen position and reward. Several presents may share the same position. Maps with zero slots, including Arena (legacy), have no presents or death drops."
+msgstr ""
+
+#: lib/deathmatch/map_editor/dialogs.rb:82
+msgid "The map editor guide could not be found."
+msgstr ""
+
+#: lib/deathmatch/map_editor/labels.rb:32
+msgid "The map operation failed: %{reason}"
 msgstr ""
 
 msgid "The match ends after the round in which at least one player reaches the target score. The highest score wins."
@@ -15125,6 +17134,14 @@ msgstr ""
 msgid "The playing area is 25 steps wide. Each player hears their own end on the right and the opponent's end on the left. This listening perspective is the same for both players: your own end is always on the right."
 msgstr ""
 
+#: lib/deathmatch/profession_surface.rb:84
+msgid "The poison has ended."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:48
+msgid "The port includes automatic doors and collectible presents, but does not recreate every RTR interaction. Other map objects are still noninteractive scenery. Imported ambience remains separate from presents; missing original door recordings use the default door sounds."
+msgstr ""
+
 #: games/rummy.rb:171
 msgid "The prepared melds do not reach the first meld minimum."
 msgstr ""
@@ -15163,6 +17180,10 @@ msgstr ""
 
 #: games/generated/rulebooks/chess.rb:13
 msgid "The rook moves any distance along a row or column. The bishop moves any distance diagonally. The queen combines both movements. None of these pieces can jump over another piece. For example, a rook blocked by your own pawn must wait for the pawn to move or choose another direction."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:84
+msgid "The round ends when at most one eligible player still has lives. That survivor earns one round win; if nobody survives, the round is a draw with no point. The game announces the round number, life loss, elimination, winner and round score, or a draw. The first player to win the chosen number of rounds wins the match, and no further round starts."
 msgstr ""
 
 #: games/rummy.rb:503 games/tile_game.rb:256
@@ -15281,6 +17302,10 @@ msgstr ""
 
 #: games/base/options.rb:371
 msgid "The selected language is not available for this content set."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:58
+msgid "The selected map determines the layout and floor surfaces. Solid walls and obstacles block movement and shots. Walking into a wall or the map boundary plays the original RTR wall-contact sound. When you walk into a wall at an angle, you slide along it at full speed instead of slowing down; the original RTR stops you instead. Use headphones to follow footsteps and gunshots around you."
 msgstr ""
 
 #: games/board_game.rb:188
@@ -15899,6 +17924,10 @@ msgstr ""
 msgid "This contract is not available to you."
 msgstr ""
 
+#: games/deathmatch_support/custom_maps.rb:62
+msgid "This custom map is missing, damaged or has fewer than eight valid spawn positions. Choose another map or create a new table."
+msgstr ""
+
 #: games/domino.rb:75
 msgid "This domino set supports from 2 to %{count} players."
 msgstr ""
@@ -15908,6 +17937,10 @@ msgid "This field is already occupied."
 msgstr ""
 
 msgid "This field is not an available destination."
+msgstr ""
+
+#: lib/deathmatch/map_editor/labels.rb:20
+msgid "This file is not a losslessly supported RTR map."
 msgstr ""
 
 #: games/base.rb:59
@@ -15954,6 +17987,13 @@ msgstr ""
 
 #: __app.rb:1954 __app.rb:2034 __app.rb:2139
 msgid "This invitation is no longer available."
+msgstr ""
+
+msgid "This map has too many doors for online play. The limit is %{count}, including unused (-1) tiles."
+msgstr ""
+
+#: games/deathmatch_support/custom_maps.rb:57
+msgid "This map is too complex for online play. Its compressed data must not exceed %{bytes} bytes."
 msgstr ""
 
 #: games/tysiac.rb:514
@@ -16168,12 +18208,20 @@ msgstr ""
 msgid "Threes"
 msgstr ""
 
+#: lib/game_surfaces/deathmatch_surface.rb:515
+msgid "Throwing knives"
+msgstr ""
+
 #: games/tic_tac_toe.rb:25
 msgid "Tic-tac-toe"
 msgstr ""
 
 #: games/categories.rb:164
 msgid "Tied lead at the end"
+msgstr ""
+
+#: lib/deathmatch/map_editor/dialogs.rb:86
+msgid "Tile palette"
 msgstr ""
 
 msgid "Time and final scores"
@@ -16264,6 +18312,10 @@ msgstr ""
 msgid "Toggle announcements of placed and removed letters"
 msgstr ""
 
+#: lib/deathmatch/map_editor/grid_field.rb:34
+msgid "Toggle automatic drawing"
+msgstr ""
+
 msgid "Toilet Umum"
 msgstr ""
 
@@ -16293,6 +18345,10 @@ msgstr ""
 
 #: games/yahtzee.rb:254
 msgid "Total across matches: %{points}."
+msgstr ""
+
+#: lib/deathmatch/match_log_report.rb:59
+msgid "Total deaths differ from kill events after accounting for seat resets"
 msgstr ""
 
 #: games/monopoly/presentation.rb:189
@@ -16372,6 +18428,10 @@ msgstr ""
 msgid "Turn a hand of cards into combinations"
 msgstr ""
 
+#: lib/deathmatch/preferences.rb:21
+msgid "Turn around by 180 degrees"
+msgstr ""
+
 #: games/generated/rulebooks/biblios.rb:26
 msgid "Turn category leads into victory points"
 msgstr ""
@@ -16380,8 +18440,48 @@ msgstr ""
 msgid "Turn clocks, saved and resumed games, and the daily Krowa puzzle now use a shared time reference. Local interface and bot delays still run without extra network requests."
 msgstr ""
 
+#: lib/deathmatch/preferences.rb:15
+msgid "Turn left by 1 degree"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:14
+msgid "Turn left by 3 degrees"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:17
+msgid "Turn left by 45 degrees"
+msgstr ""
+
+#: lib/deathmatch/profession_surface.rb:129 lib/game_surfaces/deathmatch_surface.rb:321
+msgid "Turn left by 90 degrees"
+msgstr ""
+
 #: games/war.rb:32
 msgid "Turn over cards and take your opponents' cards whenever yours is the highest."
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:16
+msgid "Turn right by 1 degree"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:15
+msgid "Turn right by 3 degrees"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:18
+msgid "Turn right by 45 degrees"
+msgstr ""
+
+#: lib/deathmatch/profession_surface.rb:129 lib/game_surfaces/deathmatch_surface.rb:321
+msgid "Turn right by 90 degrees"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:20
+msgid "Turn to the next cardinal direction (clockwise)"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:19
+msgid "Turn to the previous cardinal direction (anticlockwise)"
 msgstr ""
 
 #: games/generated/rulebooks/reversi.rb:9
@@ -16583,6 +18683,10 @@ msgstr ""
 msgid "U: say UNO or catch a missing UNO."
 msgstr ""
 
+#: games/generated/rulebooks/deathmatch.rb:97 lib/game_surfaces/deathmatch_surface.rb:278
+msgid "U: turn left by 45 degrees."
+msgstr ""
+
 #: games/uno.rb:82
 msgid "UNO"
 msgstr ""
@@ -16611,12 +18715,24 @@ msgstr ""
 msgid "Ukrainian board"
 msgstr ""
 
+#: games/deathmatch_support/custom_maps.rb:110
+msgid "Unavailable custom map"
+msgstr ""
+
 #: games/generated/rulebooks/mille_bornes.rb:33
 msgid "Under counterflow, each otherwise legal 25-, 50-, 75-, 100- or 200-mile card subtracts its distance instead of adding it. Mileage cannot fall below zero: 100 miles minus a 200-mile card becomes 0, and playing a distance card at 0 leaves it at 0. You must still be able to drive: green-light requirements, blocking hazards, speed limits and the maximum of two 200-mile cards per round still apply, including when those cards subtract miles."
 msgstr ""
 
 #: games/generated/rulebooks/spades.rb:19
 msgid "Under normal scoring, meeting a positive contract earns ten points per promised trick and one per extra trick. Missing the contract loses ten times the whole bid. A bid of four with five tricks therefore gives 41, while the same bid with three tricks gives minus 40, before any other bonuses or bag penalties."
+msgstr ""
+
+#: lib/deathmatch/map_editor/grid_field.rb:51
+msgid "Undo the last map edit"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:67
+msgid "Unicode input"
 msgstr ""
 
 msgid "Unique, 10 points"
@@ -16628,6 +18744,14 @@ msgstr ""
 
 #: games/domino.rb:70
 msgid "Unknown domino set."
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:139
+msgid "Unknown key %{code}"
+msgstr ""
+
+#: lib/deathmatch/map_editor/labels.rb:14
+msgid "Unknown tile: %{id}"
 msgstr ""
 
 #: games/axel_pong.rb:45
@@ -16645,6 +18769,10 @@ msgstr ""
 msgid "Unowned property"
 msgstr ""
 
+#: lib/deathmatch/preferences.rb:153
+msgid "Unsupported key"
+msgstr ""
+
 #: games/generated/rulebooks/battleship.rb:25
 msgid "Until that check, your fleet stays in private local storage. Stay connected so your program can answer shots and reveal it at the end. Saving Battleship for later is currently unavailable: the shared move history alone cannot restore both secret fleets."
 msgstr ""
@@ -16658,6 +18786,10 @@ msgid "Up / Down: change rows."
 msgstr ""
 
 msgid "Up and Down: browse scoring combinations, Roll and Bank in one list. Enter: perform the selected action."
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:32
+msgid "Up arrow"
 msgstr ""
 
 #: games/generated/rulebooks/audio_ball.rb:14
@@ -16681,6 +18813,10 @@ msgid "Up arrow: choose a defence against the first shot type, or play that shot
 msgstr ""
 
 msgid "Up arrow: make the first shot, or defend the matching incoming shot."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:88 lib/game_surfaces/deathmatch_surface.rb:273
+msgid "Up arrow: move forward."
 msgstr ""
 
 msgid "Up arrow: select the first lane for this incoming ball, or make the first shot after preparing."
@@ -16721,6 +18857,18 @@ msgstr ""
 
 #: lib/game_room_changelog.rb:193
 msgid "Use Ctrl+Comma and Ctrl+Period for the previous and next entry in the selected history category; Ctrl+Shift+Comma and Ctrl+Shift+Period change the category. Ctrl+Home and Ctrl+End read its first and last entry. These shortcuts leave normal editing intact in chat. New history entries preserve your reading position and selection."
+msgstr ""
+
+#: games/deathmatch_support/seats.rb:55
+msgid "Use Join game to enter this match."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:46
+msgid "Use K, Left Ctrl, Right Ctrl or the left mouse button to attack with the selected weapon. Hold the control for automatic fire. SOSS-90, Doom-90 and Shotgun fire once per press: release and press again after the weapon is ready. With Fists or Knife, hold briefly to complete one swing, then release before the next attack. Releasing too soon cancels the swing."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:71
+msgid "Use K, Left Ctrl, Right Ctrl or the left mouse button to attack with the selected weapon. Hold the control for automatic fire. SOSS-90, Doom-90, Shotgun and the four Partisan weapons fire once per press: release and press again after the weapon is ready. With Fists or Knife, hold briefly to complete one swing, then release before the next attack. Releasing too soon cancels the swing."
 msgstr ""
 
 msgid "Use Tab to move between answer fields, history and users. During judging, use the answer list and the Unique, Duplicate and Incorrect buttons."
@@ -16828,6 +18976,14 @@ msgstr ""
 msgid "V: browse your properties."
 msgstr ""
 
+#: games/generated/rulebooks/deathmatch.rb:138
+msgid "V: hear the nearest living opponent's name, distance in whole metres and position as a sound, once every 15 seconds."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:99
+msgid "V: hear the nearest living opponent's name, distance in whole metres and position as a sound."
+msgstr ""
+
 msgid "V: legal destinations for the inspected piece. E: pieces attacking the inspected square. C: each player's colour. S: each player's remaining pieces. T: whose turn it is."
 msgstr ""
 
@@ -16910,6 +19066,10 @@ msgstr ""
 msgid "Very hard: the first full flight takes 0.6 seconds."
 msgstr ""
 
+#: lib/deathmatch/match_log_report.rb:54
+msgid "Victim was already dead"
+msgstr ""
+
 #: games/biblios.rb:1275
 msgid "Victory Points: %{values}."
 msgstr ""
@@ -16930,6 +19090,22 @@ msgstr ""
 msgid "Visitors: %{count}"
 msgstr ""
 
+#: lib/deathmatch/settings.rb:138
+msgid "Voice %{number}"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:53
+msgid "Volume down"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:53
+msgid "Volume mute"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:53
+msgid "Volume up"
+msgstr ""
+
 #: lib/game_surfaces/word_board.rb:91
 msgid "Vowels first."
 msgstr ""
@@ -16941,14 +19117,64 @@ msgstr ""
 msgid "W: make the first shot, or defend the matching incoming shot."
 msgstr ""
 
+#: games/generated/rulebooks/deathmatch.rb:87 lib/game_surfaces/deathmatch_surface.rb:273
+msgid "W: move forward."
+msgstr ""
+
 msgid "W: select the first lane for this incoming ball, or make the first shot after preparing."
 msgstr ""
 
 msgid "W: select the first lane, or make the first shot after preparing."
 msgstr ""
 
+#: lib/deathmatch/match_log_report.rb:87
+msgid "WARNING: Accepted history changed; the file contains the latest accepted prefix."
+msgstr ""
+
+#: lib/deathmatch/match_log_report.rb:94
+msgid "WARNING: Damage covers only locally observed host periods; historic kill times may be unknown."
+msgstr ""
+
+#: lib/deathmatch/match_log_report.rb:91
+msgid "WARNING: Damage totals belong to seats and may include previous occupants."
+msgstr ""
+
+#: lib/deathmatch/match_log_report.rb:84
+msgid "WARNING: Incomplete event history; final counters cannot be fully checked."
+msgstr ""
+
+#: lib/deathmatch/match_log_report.rb:108
+msgid "WARNING: Logging started during the match, after %{kills} kill; weapon and damage data are missing for it."
+msgid_plural "WARNING: Logging started during the match, after %{kills} kills; weapon and damage data are missing for them."
+msgstr[0] ""
+msgstr[1] ""
+
+#: lib/deathmatch/match_log_report.rb:112
+msgid "WARNING: Logging started during the match."
+msgstr ""
+
+#: lib/deathmatch/match_log_report.rb:93
+msgid "WARNING: Older host observation periods were truncated."
+msgstr ""
+
+#: lib/deathmatch/match_log_report.rb:127
+msgid "WARNING: Seat %{seat}: at least 100 kills without a death over at least 10 minutes; not proof of an error."
+msgstr ""
+
+#: lib/deathmatch/match_log_report.rb:130
+msgid "WARNING: Seat %{seat}: more than 30 kills per minute over at least 10 minutes; not proof of an error."
+msgstr ""
+
+#: lib/deathmatch/match_log_report.rb:115
+msgid "WARNING: Some kills lack host health, weapon and damage evidence."
+msgstr ""
+
 #: games/krowa.rb:300
 msgid "Wait for the round to start."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:18
+msgid "Wait for your admission to be confirmed, then return to the arena field to play. You start with zero frags and zero deaths. Other players keep their positions and scores; joining does not restart the match. Once eight places are occupied, no further players can join that match."
 msgstr ""
 
 #: games/monopoly.rb:28
@@ -17025,6 +19251,10 @@ msgstr ""
 msgid "Waiting for the game to start"
 msgstr ""
 
+#: lib/deathmatch/client.rb:160 lib/deathmatch/client.rb:555 lib/deathmatch/client.rb:875 lib/game_surfaces/deathmatch_surface.rb:443
+msgid "Waiting for the host."
+msgstr ""
+
 #: games/mille_bornes/presentation.rb:177 games/ninety_nine.rb:925 games/spades.rb:870
 msgid "Waiting for the next deal."
 msgstr ""
@@ -17067,6 +19297,14 @@ msgstr ""
 
 #: __app.rb:1100
 msgid "Waiting for these players: %{players}."
+msgstr ""
+
+#: lib/deathmatch/map_editor/labels.rb:12
+msgid "Wall (0)"
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:46
+msgid "Wall echoes can be brightened for dull floor recordings to make nearby walls easier to hear, without changing the original footstep, closed-door echoes or your Echo strength setting."
 msgstr ""
 
 #: lib/game_room_changelog.rb:355
@@ -17115,12 +19353,24 @@ msgstr ""
 msgid "Water works"
 msgstr ""
 
+#: lib/game_surfaces/deathmatch_surface.rb:547
+msgid "Weapon acquired: %{weapon}."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:73
+msgid "Weapon timings use the port's existing approximation of 16 ms per original update. For example, MK-14 shots are 160 ms apart and reloading takes 3216 ms; a melee swing needs about 144 ms before it hits. These are port timings, not measurements of RTR's adaptive update clock. The original post-shot change of facing direction is not reproduced."
+msgstr ""
+
 #: lib/audio_tutorial.rb:42
 msgid "Welcome to the audio tutorial. Here you will learn the sounds used in this game. Use the arrow keys to browse. Press Space or Enter to play a sound."
 msgstr ""
 
 #: content/monopoly_boards.rb:72
 msgid "West station"
+msgstr ""
+
+#: lib/game_surfaces/deathmatch_surface.rb:503
+msgid "West."
 msgstr ""
 
 msgid "What each side of the die does"
@@ -17171,6 +19421,10 @@ msgstr ""
 msgid "When a banked total reaches the score limit, finish the current circuit through the last player in seating order. Players who already played in this circuit do not get an extra turn. The highest final score wins; equal highest scores end in a draw. Saved games from before version 2.0 retain the immediate-win rule."
 msgstr ""
 
+#: games/generated/rulebooks/deathmatch.rb:60
+msgid "When a held J, L, Left arrow or Right arrow brings a hittable opponent into your line of fire, the game briefly pauses the turn for 0.195 seconds, then resumes from the slow turning speed. It does not snap your aim to the opponent. A quick tap remains a precise one-degree adjustment. This brake does not affect the mouse or U, O, Q and E turns. Turning off Aim assist in the General category of Ctrl+P removes this brake, the acceleration and the target-lock signal: J, L and the arrows then turn 1 degree per press and, when held, at a steady 185 degrees per second after 0.12 seconds, and the ordinary radar ping keeps playing while you aim."
+msgstr ""
+
 #: games/generated/rulebooks/battleship.rb:13
 msgid "When a new game starts, each player chooses Randomly or Manually. Randomly places and seals your whole fleet at once, using the selected fleet and the rule about ships touching. Choose Manually if you want to decide where each ship goes: only then does the placement board open. Your choice does not affect how your opponent arranges their fleet."
 msgstr ""
@@ -17179,8 +19433,24 @@ msgstr ""
 msgid "When a purchase becomes an auction"
 msgstr ""
 
+#: games/generated/rulebooks/deathmatch.rb:11
+msgid "When adding a computer in the waiting room, choose Easy, Normal, Hard, Insane or Impossible separately for each new computer. Impossible is selected by default and keeps the previous bot behaviour; computers in older tables without a saved level also use Impossible. Tables saved with the former Easy, Medium and Hard levels now show them as Hard, Insane and Impossible. The chosen level stays with that computer through replay and a host change. Cancelling the choice adds no computer."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:11
+msgid "When adding a computer in the waiting room, choose Easy, Normal, Hard, Insane or Impossible separately for each new computer. Normal is selected by default. Computers in older tables without a saved level still use Impossible, keeping the previous bot behaviour. Tables saved with the former Easy, Medium and Hard levels now show them as Hard, Insane and Impossible. The chosen level stays with that computer through replay and a host change. Cancelling the choice adds no computer."
+msgstr ""
+
 #: games/generated/rulebooks/categories.rb:13
 msgid "When all sheets are submitted or the answer time ends, writing closes and the answers are revealed. The judge sees identical answers grouped within each category and decides whether they fit the letter, category and meaning. This is not automatic dictionary scoring: discuss doubtful entries with the judge."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:76
+msgid "When an opponent is on your line of fire within the selected weapon's range, a distinct target-lock signal replaces only that opponent's radar ping. Other opponents and teammates keep their own pings. Lock repeats every 0.15 seconds, even beyond the radar's 40-unit range. Walls, pillars and doors that block shots prevent lock; teammates, dead players and airborne players are excluded. Lock describes aim, not weapon readiness: it can sound with an empty magazine or during reload, and does not guarantee damage against respawn protection. It neither turns your character nor fires for you."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:75
+msgid "When an opponent is on your line of fire within the selected weapon's range, a distinct target-lock signal replaces the enemy radar ping. It repeats every 0.15 seconds, even beyond the radar's 25-metre range. Walls, pillars and doors that block shots prevent lock; teammates, dead players and airborne players are excluded. Lock describes aim, not weapon readiness: it can sound with an empty magazine or during reload, and does not guarantee damage against respawn protection. It neither turns your character nor fires for you. The friend ping remains separate."
 msgstr ""
 
 #: lib/game_room_changelog.rb:209
@@ -17195,12 +19465,24 @@ msgstr ""
 msgid "When both fleets are ready, the first player at the table begins. On your turn, choose a square in Enemy waters and press Enter. A miss means there is no ship there. A hit means you struck part of a ship. Hit and sunk means every square of that particular ship has now been hit."
 msgstr ""
 
+#: games/generated/rulebooks/deathmatch.rb:40
+msgid "When creating a table, maps saved in the Deathmatch map editor appear after the originals with the label (my map). Their content travels with the table, so other players and late entrants do not need the creator's file. Shift+C in the editor reports online availability and the compressed size against a 3072-byte limit; maps also need at most 65536 cells and eight valid spawn positions. To use a different custom map or an edited file, create a new table."
+msgstr ""
+
 #: games/generated/rulebooks/quiz.rb:16
 msgid "When creating or configuring the table, first choose a question language and then a set offered in that language. The set label gives the number of questions supplied. This choice does not change anyone's interface: a Polish interface can still display questions from an English or Italian set. The language and set are shared by the whole table."
 msgstr ""
 
 #: games/generated/rulebooks/axel_pong.rb:17
 msgid "When creating the table, choose 7, 11 or 21 points to win, or select Custom number. With Custom number selected, Tab takes you to an edit field where you can enter a whole number from 2 to 999. In both Single and Doubles, reaching the target is not enough: you also need a lead of at least two points. At 10–10 in an 11-point match, 11–10 does not end the match; 12–10 does. The last choice, Unlimited, keeps counting points without declaring a winner or ending the match because of the score. Play continues until the table is closed or its owner ends the match with Ctrl+Q."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:11
+msgid "When creating the table, choose the game mode: Deathmatch or Team deathmatch. Set Frags to win to 5, 10 or 20; the default is 10. At least two players are needed before the table owner can choose Start game. Observers do not count toward that minimum."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:13
+msgid "When creating the table, choose the mode and its limit. Deathmatch offers 10, 20, 50 or 100 frags, or No limit, anyone can join a match in progress. Team deathmatch offers 5, 10 or 20 team frags; Last Man Standing offers 5, 10 or 20 rounds to win. Each mode defaults to 10. Only the selected mode's limit is shown. At least two players are needed to start; observers do not count. The owner can use End game to end an unlimited match; there is no automatic time or inactivity winner."
 msgstr ""
 
 msgid "When enabled, eight buzzer cards are added to the classic or No Mercy deck. A buzzer can be played on anything and anything can be played on it. After it is played, every active player presses B; the last player draws two cards."
@@ -17318,6 +19600,10 @@ msgstr ""
 msgid "While in debt you may declare bankruptcy. It happens automatically on your own turn when you have no buildings left to sell and no property available to mortgage. A merely possible trade does not postpone this. If another player is your creditor, they receive your remaining properties and held jail cards, with buildings liquidated at half price. For a debt to the bank, the properties return to the bank. Bankruptcy ends your participation; the last player still solvent wins."
 msgstr ""
 
+#: games/generated/rulebooks/deathmatch.rb:63
+msgid "While you are dead and the arena field still has focus, the mouse stays captured, including while waiting for the next LMS round. Mouse movement, clicks and wheel input are discarded, not queued for respawn. Chat, help, menus and another window still release the mouse. After respawn, release any held mouse button and press it again to act."
+msgstr ""
+
 #: lib/colour_board_presentation.rb:8
 msgid "White: %{white}. Black: %{black}."
 msgstr ""
@@ -17332,6 +19618,14 @@ msgstr ""
 
 #: lib/game_room_screens.rb:271
 msgid "Widget"
+msgstr ""
+
+#: lib/deathmatch/map_editor/labels.rb:23
+msgid "Width and height must be whole numbers from 1 to 1001."
+msgstr ""
+
+#: lib/deathmatch/map_editor/dialogs.rb:99 lib/deathmatch/map_editor/screen.rb:134
+msgid "Width in cells"
 msgstr ""
 
 msgid "Win chips by making the best poker hand or by making every opponent fold. The last player with chips wins."
@@ -17350,6 +19644,10 @@ msgstr ""
 
 #: games/generated/rulebooks/poker.rb:9
 msgid "Win the pot, keep your chips"
+msgstr ""
+
+#: lib/deathmatch/preferences.rb:75 lib/deathmatch/preferences.rb:76
+msgid "Windows shortcuts"
 msgstr ""
 
 msgid "Winning and field notation"
@@ -17400,6 +19698,18 @@ msgstr ""
 
 #: games/generated/rulebooks/battleship.rb:21
 msgid "With game sounds enabled, you first hear a rocket launch. After that sound finishes, the result is announced with a hit or miss sound. The next move becomes available after that sound ends. You can still browse the board and use chat while listening. Turning game sounds off removes these sound-related pauses."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:44
+msgid "With headphones, 3D sound (HRTF, using ELTEN's Steam Audio) places world sounds around your head. Sounds behind you are slightly quieter and duller. A moving sound glides to its new direction over 50 milliseconds instead of jumping, and sounds closer than 3 map units are drawn gradually towards the centre of your head, so a single step beside you no longer sounds like a big leap. It is on by default. Shift+H toggles it in Deathmatch, Last Man Standing and for observers; Team deathmatch players use Ctrl+P instead, because their Shift+H reads team health. The choice is remembered. Your own shots and reloads stay centred, but your ricochets come from the impact position. Without Steam Audio, stereo panning is used, with quieter, lower sounds behind you."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:22
+msgid "With headphones, 3D sound (HRTF, using the Steam Audio library built into ELTEN) places other players' sounds, doors, presents, ambience and radar pings around your head: in front, behind and to either side. Sounds behind you are also slightly quieter and duller. It is on by default. Shift+H turns it off or on again, and the choice is remembered. Your own footsteps, shots and reloads stay centred. If your version of ELTEN has no Steam Audio, the game uses stereo panning instead, in which sounds behind you are quieter and lower."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:22
+msgid "With headphones, 3D sound (HRTF, using the Steam Audio library built into ELTEN) places other players' sounds, doors, presents, ambience and radar pings around your head: in front, behind and to either side. Sounds behind you are also slightly quieter and duller. It is on by default. Shift+H turns it off or on again, and the choice is remembered. Your own shots and reloads stay centred. If your version of ELTEN has no Steam Audio, the game uses stereo panning instead, in which sounds behind you are quieter and lower."
 msgstr ""
 
 msgid "With interceptions enabled, pressing Enter on a nonmatching card during another player's turn announces Too late and adds 3 penalty points to your total. The card stays in your hand and the turn does not change. This applies against people and computers, including during the bot's delay. There is no accidental-key exception. Wrong cards on your own turn, disabled interceptions and buzzer response windows do not incur this penalty. Elimination at the score limit is checked at the end of the round."
@@ -17493,6 +19803,26 @@ msgstr ""
 msgid "Wrong number of letters."
 msgstr ""
 
+#: lib/deathmatch/map_editor/labels.rb:44
+msgid "X %{x}, Y %{y}. %{tile}."
+msgstr ""
+
+#: lib/deathmatch/map_editor/screen.rb:124
+msgid "X coordinate"
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:134
+msgid "X: read only loaded ammunition and magazines."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:120
+msgid "X: read your selected weapon, loaded ammunition and clips."
+msgstr ""
+
+#: lib/deathmatch/map_editor/screen.rb:124
+msgid "Y coordinate"
+msgstr ""
+
 #: games/generated/rulebooks/scrabble.rb:37
 msgid "Y: preview the words and their points."
 msgstr ""
@@ -17507,6 +19837,10 @@ msgstr ""
 
 #: lib/game_surfaces/card_actions.rb:49 lib/game_surfaces/taboo_surface.rb:80 lib/game_surfaces/word_board.rb:106
 msgid "Yes"
+msgstr ""
+
+#: lib/game_surfaces/deathmatch_surface.rb:456
+msgid "You %{health}."
 msgstr ""
 
 #: games/quiz_party.rb:722
@@ -17557,6 +19891,14 @@ msgstr ""
 msgid "You are out of the game."
 msgstr ""
 
+#: games/deathmatch_support/rounds.rb:76
+msgid "You are out until the round ends."
+msgstr ""
+
+#: lib/deathmatch/profession_surface.rb:83
+msgid "You are poisoned."
+msgstr ""
+
 #: games/base.rb:301
 msgid "You are reviewing the answers."
 msgstr ""
@@ -17579,6 +19921,14 @@ msgstr ""
 
 #: games/scientific_war.rb:815
 msgid "You are the spy. You will see the chosen cards when everyone else has chosen."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:51
+msgid "You begin with 100 health. The MK-14 has a range of 20 map units and deals 7 damage per hit: 15 hits defeat an unprotected opponent with 100 health, but a health present can increase that total. Other weapons have their own damage, range and capacity. Shots stop at the first grounded opponent or blocking obstacle; hit detection uses simplified geometry rather than every detail of RTR. H announces your health, with the number first."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:77
+msgid "You begin with your profession's full health: 100, or 125 for a Mercenary. The MK-14 has a range of 20 map units and deals 7 damage per hit: 15 hits defeat an unprotected opponent with 100 health, but a health present can increase that total. The other automatic weapons and SOSS-90 deal less damage than in the original RTR, so a fight lasts long enough to turn towards an attacker. Other weapons have their own damage, range and capacity, and Berserker and Mercenary protection can reduce damage. Shots stop at the first grounded opponent or blocking obstacle; hit detection uses simplified geometry rather than every detail of RTR. H announces your health, with the number first."
 msgstr ""
 
 msgid "You can also enter a move such as /a1 in the chat field. The slash makes it a game move rather than a message."
@@ -17636,6 +19986,10 @@ msgstr ""
 
 #: games/scientific_war.rb:826
 msgid "You can swap your hand with your pile before choosing a card."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:65
+msgid "You can use the V locator once every 15 seconds. If you press V sooner, it announces how many seconds remain, rounded up, without revealing an opponent or playing the locator sound. The wait starts only after a successful readout; finding no living opponents does not start it. Death and respawn do not reset this wait."
 msgstr ""
 
 #: games/biblios.rb:1080
@@ -17821,6 +20175,10 @@ msgstr ""
 msgid "You lose the set."
 msgstr ""
 
+#: games/deathmatch_support/rounds.rb:77
+msgid "You lost a life. Lives left: %{lives}."
+msgstr ""
+
 #: games/generated/rulebooks/poker.rb:28
 msgid "You may also enable a cap on raises per betting round. The cap defaults to 3 and can be 1–10. It is shared by the whole table, not a separate allowance for every player, and resets when the next betting round starts. Without this option there is no numerical cap on raises."
 msgstr ""
@@ -17834,6 +20192,14 @@ msgid "You may bid more than you can pay. This is a bluff, not a free purchase. 
 msgstr ""
 
 msgid "You may declare bankruptcy while in debt. It also happens automatically on your own turn if your cash is negative and there are no buildings you can sell or properties you can mortgage. Possible trade offers do not delay it. An insolvent move still ends first and the other players take their turns before this decision. Bankruptcy removes you from active play. A player creditor receives your remaining properties and held jail cards; buildings are liquidated at half price. With a bank debt the properties return to the bank. The last solvent player wins."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:15
+msgid "You may enter the room after the match has started and watch it first. To take part, move to the Join game button and activate it. The button is available while the match is running, you are not already a player, and fewer than eight players have joined."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:17
+msgid "You may enter the room during a match and watch first. Use Join game to play, including after returning to the room. There are at most eight playing places. Your own inactive or computer-controlled place is preferred, then another inactive place, then a new place below eight. Unlimited Deathmatch can also replace a bot when all eight places exist; an active human is never displaced. Merely entering the room does not join the match."
 msgstr ""
 
 #: games/poker.rb:410
@@ -17923,6 +20289,18 @@ msgstr ""
 msgid "You sit out this deal."
 msgstr ""
 
+#: games/generated/rulebooks/deathmatch.rb:69
+msgid "You start with Fists, Knife and your profession's starting weapon, which is selected. Press [ to select the previous owned weapon or ] to select the next; selection wraps around and skips weapons you have not found. Each weapon keeps its own loaded ammunition and clip count. A newly found weapon is announced but does not replace the weapon in your hands. Press X to hear only loaded ammunition and magazines, for example: 50 ammunition, 2 magazines. Press Shift+X to hear only the selected weapon's name. Melee weapons need no ammunition. Weapons also have default keys, independent of the order in which you find them. The Professions chapter lists them for each profession. In a match without professions you start with the MK-14, and the keys are 1 MK-14, 2 M-60, 3 SOSS-90, 4 MG-4, 5 Fists, 6 Doom-90, 7 Shotgun, 8 MP-5, 9 AK-47, 0 Knife, minus M16, equals MJ420. Use the number row above the letters without modifiers. Selecting an unavailable weapon does nothing."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:58
+msgid "You start with Fists, Knife and your profession's starting weapon, which is selected. Press [ to select the previous owned weapon or ] to select the next; selection wraps around and skips weapons you have not found. Each weapon keeps its own loaded ammunition and clip count. A newly found weapon is announced but does not replace the weapon in your hands. Press X to hear your selected weapon, loaded ammunition and clips, for example: MK-14. 50 ammunition, 2 clips. Melee weapons need no ammunition. Weapons also have default keys, independent of the order in which you find them. The Professions chapter lists them for each profession. In a match without professions you start with the MK-14, and the keys are 1 MK-14, 2 M-60, 3 SOSS-90, 4 MG-4, 5 Fists, 6 Doom-90, 7 Shotgun, 8 MP-5, 9 AK-47, 0 Knife, minus M16, equals MJ420. Use the number row above the letters without modifiers. Selecting an unavailable weapon does nothing."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:44
+msgid "You start with the MK-14, Fists and Knife. Press [ to select the previous owned weapon or ] to select the next; selection wraps around and skips weapons you have not found. Each weapon keeps its own loaded ammunition and clip count. A newly found weapon is announced but does not replace the weapon in your hands. Press X to hear your selected weapon, loaded ammunition and clips, for example: MK-14. 50 ammunition, 2 clips. Melee weapons need no ammunition. Weapons also have default keys, independent of the order in which you find them: 1 MK-14, 2 M-60, 3 SOSS-90, 4 MG-4, 5 Fists, 6 Doom-90, 7 Shotgun, 8 MP-5, 9 AK-47, 0 Knife, minus M16, equals MJ420. Use the number row above the letters without modifiers. Selecting an unavailable weapon does nothing."
+msgstr ""
+
 #: games/makao.rb:985
 msgid "You still have %{count} turn to wait."
 msgid_plural "You still have %{count} turns to wait."
@@ -17941,6 +20319,10 @@ msgstr ""
 
 #: games/generated/rulebooks/uno.rb:12
 msgid "You want as few points as possible. The round winner receives zero; everyone else adds the value of cards still held. Number cards count their number, coloured action cards 20 and wild cards 50. The elimination limit is normally 500, configurable from 50 to 5000. Players reaching it leave after the round, while the others continue. The last remaining player wins the whole game."
+msgstr ""
+
+#: games/deathmatch_support/rounds.rb:69
+msgid "You will enter at the start of the next round."
 msgstr ""
 
 #: __app.rb:1717
@@ -18321,6 +20703,10 @@ msgstr ""
 msgid "Z: next playable tile; automatically play a sole unambiguous move."
 msgstr ""
 
+#: games/generated/rulebooks/deathmatch.rb:137
+msgid "Z: read your facing direction."
+msgstr ""
+
 #: games/generated/rulebooks/mexican_train.rb:32
 msgid "Z: select the next legally playable tile, without playing it."
 msgstr ""
@@ -18349,7 +20735,19 @@ msgstr ""
 msgid "Zonă Pietonală"
 msgstr ""
 
+#: lib/deathmatch/preferences.rb:69
+msgid "Zoom"
+msgstr ""
+
 msgid "Zürich airport"
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:117 lib/game_surfaces/deathmatch_surface.rb:287
+msgid "[: select the previous weapon."
+msgstr ""
+
+#: games/generated/rulebooks/deathmatch.rb:118 lib/game_surfaces/deathmatch_surface.rb:287
+msgid "]: select the next weapon."
 msgstr ""
 
 #: games/generated/rulebooks/yahtzee.rb:47
@@ -19371,6 +21769,14 @@ msgstr ""
 msgid "read active shields and invisible ball"
 msgstr ""
 
+#: games/deathmatch.rb:269
+msgid "read ammunition"
+msgstr ""
+
+#: games/deathmatch.rb:277
+msgid "read ammunition and magazines"
+msgstr ""
+
 #: games/poker.rb:1137
 msgid "read card %{number}"
 msgstr ""
@@ -19379,8 +21785,16 @@ msgstr ""
 msgid "read card counts"
 msgstr ""
 
+#: games/deathmatch.rb:279
+msgid "read coordinates"
+msgstr ""
+
 #: games/mille_bornes/presentation.rb:94
 msgid "read every player's mileage, hazards and safeties"
+msgstr ""
+
+#: games/deathmatch.rb:280
+msgid "read facing direction"
 msgstr ""
 
 #: games/monopoly/presentation.rb:55
@@ -19389,6 +21803,18 @@ msgstr ""
 
 #: games/taboo_ui.rb:33
 msgid "read forbidden word %{number}"
+msgstr ""
+
+#: games/deathmatch.rb:285 lib/deathmatch/preferences.rb:147
+msgid "read frags and deaths"
+msgstr ""
+
+#: games/deathmatch.rb:276
+msgid "read health"
+msgstr ""
+
+#: games/deathmatch.rb:276
+msgid "read health and lives"
 msgstr ""
 
 #: games/scientific_war.rb:389
@@ -19423,8 +21849,16 @@ msgstr ""
 msgid "read rack position %{number}"
 msgstr ""
 
+#: games/deathmatch.rb:285
+msgid "read rounds won and lives left"
+msgstr ""
+
 #: games/axel_pong.rb:234
 msgid "read scores"
+msgstr ""
+
+#: games/deathmatch.rb:287
+msgid "read team health"
 msgstr ""
 
 #: games/biblios.rb:294
@@ -19514,6 +21948,10 @@ msgstr ""
 msgid "read the led suit"
 msgstr ""
 
+#: games/deathmatch.rb:281
+msgid "read the nearest opponent's direction and distance"
+msgstr ""
+
 #: games/axel_pong.rb:236
 msgid "read the observed player's paddle position"
 msgstr ""
@@ -19588,6 +22026,10 @@ msgstr ""
 
 #: games/poker.rb:1128
 msgid "read visible table cards"
+msgstr ""
+
+#: games/deathmatch.rb:278
+msgid "read weapon name"
 msgstr ""
 
 #: games/chess.rb:261
@@ -19959,6 +22401,10 @@ msgstr ""
 
 #: games/ludo.rb:386
 msgid "to track %{position}"
+msgstr ""
+
+#: games/deathmatch.rb:289
+msgid "toggle 3D sound"
 msgstr ""
 
 msgid "toggle mouse control"

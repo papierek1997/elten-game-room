@@ -889,6 +889,14 @@ class GameScreen
   def start_game_client(session: @session, owner: @table_owner)
     id = @repository.session_id(session)
     return true if @game_client && @client_session_id == id
+    if (error = @game.client_start_error(session))
+      @game_client&.close
+      @game_client = nil
+      alert(error) unless @rejected_client_session == [id, error]
+      @rejected_client_session = [id, error]
+      return false
+    end
+    @rejected_client_session = nil
     @game_client&.close
     @game_client = @game.build_client(@program, **@game_services)
     @client_session_id = id
@@ -1040,7 +1048,7 @@ class GameScreen
 
     RoomPresentation.game_users(
       room: @room_snapshot, game: @game, replay: replay,
-      players: @repository.players_for(@session), owner: @table_owner,
+      players: replay.players, owner: @table_owner,
       controllers: @session.fetch("__controllers", {}),
       options: @game.options_from_json(replay.finished? ? @room_snapshot.table["game_options"] : @session["options"])
     )

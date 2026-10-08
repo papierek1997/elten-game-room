@@ -223,7 +223,7 @@ module GameRoomLayout
         previous = new_game || reset_surface ? nil : @surface
         @surface = if view_spec.surface == nil
           nil
-        elsif hand_update || view_spec.surface.is_a?(GameSurfaces::WordBoardSpec) || view_spec.surface.is_a?(GameSurfaces::TabooSpec)
+        elsif hand_update || reconciled_surface?(view_spec.surface)
           GameSurfaces.reconcile(view_spec.surface, previous: previous, state: state)
         else
           GameSurfaces.build(view_spec.surface, state: state)
@@ -277,14 +277,8 @@ module GameRoomLayout
         end
       end
       new_fields = @content_fields + [@back_button]
-      if @form.fields != new_fields
-        @form.show_all
-        @form.fields.replace(new_fields)
-        @form.hide(@back_button)
-      end
+      replace_form_fields(new_fields, location, surface_changed: old_identity != @surface_identity)
       @form.cancel_button = @back_button
-      new_index = form_index_for_location(location)
-      @form.index = new_index if @form.index.to_i != new_index
       self
     end
 
@@ -372,6 +366,24 @@ module GameRoomLayout
       end
     end
 
+    def replace_form_fields(fields, location, surface_changed:)
+      current = @form.fields[@form.index.to_i]
+      new_index = form_index_for_location(location)
+      replacement = fields[new_index]
+      changed_control = current && !current.equal?(replacement) &&
+        (surface_changed || current.class != replacement.class)
+      active = defined?($activecontrols) && $activecontrols.to_a.include?(@form)
+      if @form.fields != fields
+        current.blur if changed_control && active && current.respond_to?(:blur)
+        current.trigger(:blur) if changed_control && active
+        @form.show_all
+        @form.fields.replace(fields)
+        @form.hide(@back_button)
+      end
+      @form.index = new_index if @form.index.to_i != new_index
+      @form.focus if changed_control && active && @form.respond_to?(:focus)
+    end
+
     def bounded_index(index, items)
       return 0 if items.empty?
 
@@ -390,6 +402,10 @@ module GameRoomLayout
       end
 
       matches[[[location.to_a[1].to_i, 0].max, matches.length - 1].min]
+    end
+
+    def reconciled_surface?(spec)
+      [GameSurfaces::WordBoardSpec, GameSurfaces::TabooSpec, GameSurfaces::DeathmatchSpec].any? { |kind| spec.is_a?(kind) }
     end
 
     def surface_identity_for(spec)

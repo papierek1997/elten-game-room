@@ -1,0 +1,583 @@
+{
+  "source": "games/deathmatch.rb",
+  "sections": [
+    {
+      "id": "match",
+      "title": {
+        "en": "Starting and winning a match",
+        "pl": "Rozpoczęcie i wygranie meczu"
+      },
+      "paragraphs": [
+        {
+          "en": "Ctrl+O or Add a computer opens the level list; after adding, the game announces the computer's name and level once. The participant list does not show the level. Automatic replacements for departing humans use Impossible. Insane waits 0.5 seconds before firing at a newly seen target and chooses an aim error of up to 5 degrees either way. Hard waits 1.2 seconds and its aim error can reach 12 degrees either way. These aim errors are drawn again every 0.6 seconds; a bot fires only when its aim is within 3 degrees of that offset. Hard starts an attack with a 10% chance, checked once per new sighting, or returns fire against that opponent if they damaged it within the last 6 seconds. Normal behaves like Hard, but misses about 10% more often and turns and chases about 10% more slowly. Easy has 200 health, fires half as often as Hard, turns and chases 30% more slowly and hits about 40% less often. All levels approach opponents in the same way as Impossible; Hard, Normal and Easy do not flee from a nearby opponent.",
+          "pl": "Ctrl+O lub Dodaj komputer otwiera listę poziomów; po dodaniu gra jednorazowo podaje nazwę komputera i jego poziom. Lista uczestników nie pokazuje poziomu. Komputery automatycznie zastępujące odchodzących graczy mają poziom Niemożliwy. Szalony czeka 0,5 sekundy przed strzałem do nowo zauważonego celu i losuje błąd celowania do 5 stopni w każdą stronę. Trudny czeka 1,2 sekundy, a jego błąd celowania może wynosić do 12 stopni w każdą stronę. Błędy celowania są losowane ponownie co 0,6 sekundy; bot strzela tylko wtedy, gdy jego kierunek celowania jest mniej niż 3 stopnie od tak przesuniętego celu. Trudny rozpoczyna atak z prawdopodobieństwem 10%, sprawdzanym raz przy nowym zauważeniu celu, albo odpowiada ogniem temu przeciwnikowi, który zadał mu obrażenia w ciągu ostatnich 6 sekund. Normalny zachowuje się jak Trudny, ale chybia mniej więcej o 10% częściej oraz obraca się i podąża za przeciwnikiem o 10% wolniej. Łatwy ma 200 punktów zdrowia, strzela o połowę rzadziej niż Trudny, obraca się i podąża za przeciwnikiem o 30% wolniej i trafia mniej więcej o 40% rzadziej. Wszystkie poziomy podchodzą do przeciwników tak samo jak Niemożliwy; Trudny, Normalny i Łatwy nie uciekają przed pobliskim przeciwnikiem."
+        },
+        {
+          "en": "When adding a computer in the waiting room, choose Easy, Normal, Hard, Insane or Impossible separately for each new computer. Normal is selected by default. Computers in older tables without a saved level still use Impossible, keeping the previous bot behaviour. Tables saved with the former Easy, Medium and Hard levels now show them as Hard, Insane and Impossible. The chosen level stays with that computer through replay and a host change. Cancelling the choice adds no computer.",
+          "pl": "Dodając komputer w poczekalni, wybierz poziom Łatwy, Normalny, Trudny, Szalony lub Niemożliwy osobno dla każdego nowego komputera. Domyślnie wybrany jest Normalny. Komputery na starszych stołach bez zapisanego poziomu nadal mają poziom Niemożliwy, zachowując dotychczasowe zachowanie botów. Stoły zapisane z dawnymi poziomami Łatwy, Średni i Trudny pokazują je teraz jako Trudny, Szalony i Niemożliwy. Wybrany poziom pozostaje przypisany do komputera po odtworzeniu stanu meczu i zmianie gospodarza. Anulowanie wyboru nie dodaje komputera."
+        },
+        {
+          "en": "Deathmatch is a real-time shooting game for two to eight players, with three modes: Deathmatch, Team deathmatch and Last Man Standing. You can play with people, bots or both. In Deathmatch everyone plays for themselves, and defeating an opponent earns one frag. The first player to reach the chosen frag limit wins; with no limit, frags never end the match.",
+          "pl": "Deathmatch to strzelanka czasu rzeczywistego dla od dwóch do ośmiu graczy, z trzema trybami: Deathmatch, Deathmatch drużynowy i Last Man Standing. Możesz grać z ludźmi, botami albo jednocześnie z jednymi i drugimi. W Deathmatchu każdy gra przeciwko każdemu, a pokonanie przeciwnika daje jeden punkt, nazywany fragiem. Wygrywa pierwszy gracz, który osiągnie wybrany limit zabójstw; bez limitu zabójstwa nigdy nie kończą meczu."
+        },
+        {
+          "en": "When creating the table, choose the mode and its limit. Deathmatch offers 10, 20, 50 or 100 frags, or No limit, anyone can join a match in progress. Team deathmatch offers 5, 10 or 20 team frags; Last Man Standing offers 5, 10 or 20 rounds to win. Each mode defaults to 10. Only the selected mode's limit is shown. At least two players are needed to start; observers do not count. The owner can use End game to end an unlimited match; there is no automatic time or inactivity winner.",
+          "pl": "Tworząc stół, wybierz tryb i jego limit. Deathmatch pozwala wybrać 10, 20, 50 lub 100 zabójstw albo Bez limitu, każdy może dołączyć do już trwającej gry. Deathmatch drużynowy oferuje 5, 10 lub 20 zabójstw drużyny, a Last Man Standing 5, 10 lub 20 wygranych rund. W każdym trybie domyślna wartość to 10. Widać tylko limit wybranego trybu. Do rozpoczęcia potrzeba co najmniej dwóch graczy; obserwatorzy się nie wliczają. Właściciel może zakończyć mecz bez limitu poleceniem Zakończ grę; czas ani bezczynność nie wyłaniają automatycznie zwycięzcy."
+        },
+        {
+          "en": "Team deathmatch has two teams, as in the original RTR. With an even number of players, the table owner confirms both teams of equal size before the start, using Change team or Choose teams randomly. With an odd number, players are placed automatically so that the teams differ by one person. A late entrant joins the smaller team. Your shots cannot hurt teammates: they pass through them. This differs from the original RTR, where friendly fire was possible. Every frag counts for your team, and the first team to reach the frag limit wins.",
+          "pl": "Deathmatch drużynowy ma dwie drużyny, tak jak w oryginalnym RTR. Przy parzystej liczbie graczy właściciel stołu przed startem zatwierdza dwie równe drużyny przyciskiem Zmień drużynę albo Wybierz drużyny losowo. Przy nieparzystej liczbie gra przydziela graczy sama, tak by drużyny różniły się o jedną osobę. Osoba dołączająca w trakcie meczu trafia do mniejszej drużyny. Twoje strzały nie ranią członków drużyny: przelatują przez nich. To różnica względem oryginalnego RTR, w którym można było zranić swojego. Każde zabójstwo liczy się dla drużyny, a wygrywa ta, która pierwsza osiągnie limit zabójstw."
+        },
+        {
+          "en": "In Deathmatch and Team deathmatch, dying does not remove frags or eliminate you. Shift+S reads active players' frags and deaths in Deathmatch, each team's members and frags in Team deathmatch, and rounds won and lives left in Last Man Standing. Departed inactive players are omitted. Final results remain available after the match and are not changed by later departures. An unfinished match cannot be saved for later.",
+          "pl": "W Deathmatchu i Deathmatchu drużynowym śmierć nie odbiera punktów ani nie eliminuje z gry. Shift+S odczytuje zabójstwa i śmierci aktywnych graczy w Deathmatchu, członków i zabójstwa każdej drużyny w Deathmatchu drużynowym, a wygrane rundy i pozostałe życia w Last Man Standing. Nieaktywni gracze, którzy odeszli, są pomijani. Końcowe wyniki pozostają dostępne po meczu i późniejsze odejścia ich nie zmieniają. Niedokończonego meczu nie można zapisać na później."
+        }
+      ]
+    },
+    {
+      "id": "joining",
+      "title": {
+        "en": "Joining a match already in progress",
+        "pl": "Dołączanie do trwającego meczu"
+      },
+      "paragraphs": [
+        {
+          "en": "You may enter the room during a match and watch first. Use Join game to play, including after returning to the room. There are at most eight playing places. Your own inactive or computer-controlled place is preferred, then another inactive place, then a new place below eight. Unlimited Deathmatch can also replace a bot when all eight places exist; an active human is never displaced. Merely entering the room does not join the match.",
+          "pl": "Możesz wejść do pokoju w trakcie meczu i najpierw obserwować. Aby zagrać, także po powrocie do pokoju, wybierz Dołącz do gry. Dostępnych jest najwyżej osiem miejsc do gry. Najpierw wybierane jest Twoje dawne miejsce, jeśli jest nieaktywne lub steruje nim komputer, potem inne nieaktywne miejsce, a następnie nowe, jeśli jest ich mniej niż osiem. Deathmatch bez limitu pozwala też zastąpić bota przy ośmiu miejscach; nigdy nie wypiera aktywnego człowieka. Samo wejście do pokoju nie dołącza do meczu."
+        },
+        {
+          "en": "Press Ctrl+P at the table, before or during a match, to open Deathmatch settings. Choose a category, then press Tab to reach its options. You can change 3D sound, read weapon names with your own speech synthesis, and configure arena keys. Save applies your personal choices immediately; Cancel leaves them unchanged. The match continues while the settings are open, but your arena controls are inactive.",
+          "pl": "Naciśnij Ctrl+P przy stole, przed meczem lub w jego trakcie, aby otworzyć ustawienia Deathmatcha. Wybierz kategorię, a potem naciśnij Tab, aby przejść do jej opcji. Możesz zmienić dźwięk 3D, włączyć odczyt nazw broni własną syntezą mowy i skonfigurować klawisze areny. Zapisz od razu stosuje Twoje ustawienia osobiste, a Anuluj pozostawia je bez zmian. Podczas otwarcia ustawień mecz trwa dalej, ale Twoje sterowanie areną jest nieaktywne."
+        },
+        {
+          "en": "The keys listed here are defaults. Open Ctrl+P and choose Key configuration to change movement, turning, attack, jump, reload, weapon selection and profession ability keys. Information shortcuts such as X, B, V and Shift+S remain fixed.",
+          "pl": "Wymienione tu klawisze są domyślne. Otwórz Ctrl+P i wybierz Konfiguracja klawiszy, aby zmienić klawisze ruchu, obrotu, ataku, skoku, przeładowania, wyboru broni i umiejętności profesji. Skróty informacyjne, takie jak X, B, V i Shift+S, pozostają stałe."
+        },
+        {
+          "en": "Every joining or returning human starts fresh: zero frags, zero deaths and zero rounds won, and chooses a profession again. Wait for admission to be confirmed before using the arena. Other players keep their positions and scores; the match is not restarted. A Team deathmatch entrant joins the smaller active team without rearranging everyone else. In Last Man Standing, entrants during a round or its ten-second pause wait until the next round and hear an announcement. During a join or departure the match pauses briefly until the host confirms the change.",
+          "pl": "Każdy dołączający lub wracający człowiek zaczyna od nowa: zero zabójstw, zero śmierci i zero wygranych rund, a profesję wybiera ponownie. Przed wejściem na arenę zaczekaj na potwierdzenie. Pozostali zachowują pozycje i wyniki; mecz nie zaczyna się od nowa. W Deathmatchu drużynowym nowy gracz trafia do mniejszej aktywnej drużyny bez przestawiania pozostałych. W Last Man Standing osoba dołączająca w trakcie rundy lub dziesięciosekundowej przerwy czeka do następnej rundy i słyszy o tym komunikat. Podczas dołączania lub odejścia mecz na chwilę się zatrzymuje, aż gospodarz potwierdzi zmianę."
+        },
+        {
+          "en": "If at least three humans are active immediately before someone leaves, their character and current score are removed without a replacement bot. With exactly two active humans, a bot takes over the departing player's character, score and remaining lives. This applies to late entrants too. A human taking over that place later still starts fresh. Departure handling is automatic; ownership transfer and closing the table keep their existing controls.",
+          "pl": "Jeśli tuż przed odejściem grają co najmniej trzy osoby, postać odchodzącego gracza i jej bieżący wynik znikają bez zastępstwa botem. Przy dokładnie dwóch aktywnych osobach bot przejmuje postać, wynik i pozostałe życia odchodzącego gracza. Dotyczy to także osób, które dołączyły później. Człowiek przejmujący później to miejsce i tak zaczyna od zera. Odejścia są obsługiwane automatycznie; przekazywanie gospodarza i zamykanie stołu zachowują dotychczasowe polecenia."
+        }
+      ]
+    },
+    {
+      "id": "professions",
+      "title": {
+        "en": "Professions",
+        "pl": "Profesje"
+      },
+      "paragraphs": [
+        {
+          "en": "After confirming a profession with Enter, or choosing Soldier with Escape, focus returns to the arena field immediately. This also applies when choosing again after rejoining or at the start of an LMS round; you can move or attack without closing the window.",
+          "pl": "Po zatwierdzeniu profesji Enterem lub wybraniu Żołnierza Escapem fokus od razu wraca na pole areny. Dotyczy to także ponownego wyboru po powrocie do gry lub na początku rundy LMS; możesz poruszać się lub atakować bez zamykania okna."
+        },
+        {
+          "en": "In a new match, every human player chooses a profession before their first spawn: Soldier, Berserker, Partisan or Mercenary. A list appears in the game window. Up and Down arrows read each profession with a one-sentence summary, and Enter confirms. Soldier is selected first, and Escape also chooses Soldier. Moving to chat or another control chooses nothing; the list waits until you return. Until you confirm, you are not spawned: you cannot move or be hit, the radar and the V locator do not find you, and the match continues for everyone else. Your profession stays for the whole match, including respawns and Last Man Standing rounds. Leaving and joining again, or joining a match in progress, means choosing again. Bots are always Soldiers. In a match started by an earlier version of the game, there is no choice and everyone plays as a Soldier.",
+          "pl": "W nowym meczu każdy gracz-człowiek wybiera profesję przed pierwszym pojawieniem się na arenie: Żołnierz, Berserker, Partyzant lub Najemnik. W oknie gry pojawia się lista. Strzałki w górę i w dół odczytują każdą profesję wraz z jednozdaniowym opisem, a Enter zatwierdza wybór. Na początku zaznaczony jest Żołnierz; Escape również wybiera Żołnierza. Przejście do czatu lub innej kontrolki niczego nie wybiera, a lista czeka na Twój powrót. Dopóki nie zatwierdzisz wyboru, nie pojawiasz się na arenie: nie możesz się ruszać ani zostać trafiony, radar i lokalizator V Cię nie znajdują, a mecz trwa dla pozostałych. Profesja obowiązuje przez cały mecz, także po odrodzeniu i w kolejnych rundach Last Man Standing. Po odejściu i ponownym dołączeniu albo po dołączeniu do trwającego meczu wybierasz ją od nowa. Boty są zawsze Żołnierzami. W meczu rozpoczętym we wcześniejszej wersji gry nie ma wyboru i wszyscy grają jako Żołnierze."
+        },
+        {
+          "en": "Shift+S says each player's profession after their name, or Choosing a profession while they are still choosing. H reads your health out of your profession's maximum, for example 125 out of 125 for a Mercenary, and adds Poisoned while you are poisoned. The in-game help lists ability keys only when your profession has an ability.",
+          "pl": "Shift+S podaje profesję każdego gracza po jego nazwie, a jeśli ktoś jeszcze wybiera, mówi „wybiera profesję”. H odczytuje Twoje zdrowie wraz z maksimum Twojej profesji, na przykład 125 z 125 punktów zdrowia u Najemnika, a podczas zatrucia dodaje „Trwa zatrucie”. Pomoc w grze wymienia klawisze umiejętności tylko wtedy, gdy Twoja profesja ma umiejętność."
+        },
+        {
+          "en": "Fists, Knife, SOSS-90, Doom-90 and Shotgun are common to all professions. Soldier also uses MK-14, MP-5, AK-47, M16 and MJ420; Berserker uses MK-14, M-60, MP-5, AK-47 and M16; Mercenary uses MK-14, M-60, MG-4, Goliat and AK-47; Partisan uses Bow, Revolver, Sniper rifle and Throwing knives, without automatic weapons. You start with Fists, Knife and your starting weapon selected: the Bow for a Partisan, the MK-14 for everyone else. Each weapon keeps its number key, and a profession weapon takes a key left free by weapons that profession cannot use: 1 MK-14 or Bow, 2 M-60 or Revolver, 3 SOSS-90, 4 MG-4 or Sniper rifle, 5 Fists, 6 Doom-90, 7 Shotgun, 8 MP-5, Goliat or Throwing knives, 9 AK-47, 0 Knife, minus M16 and equals MJ420. A key without a weapon for your profession does nothing. Brackets and the mouse wheel cycle only through weapons you own. In Ctrl+P, each weapon key lists the weapon it selects for each profession.",
+          "pl": "Pięści, nóż, SOSS-90, Doom-90 i strzelba są wspólne dla wszystkich profesji. Żołnierz używa też MK-14, MP-5, AK-47, M16 i MJ420; Berserker MK-14, M-60, MP-5, AK-47 i M16; Najemnik MK-14, M-60, MG-4, Goliata i AK-47; Partyzant łuku, rewolweru, snajperki i noży do rzucania, bez broni automatycznej. Zaczynasz z pięściami, nożem i wybraną bronią startową: łukiem u Partyzanta, a u pozostałych z MK-14. Każda broń zachowuje swój klawisz cyfry, a broń profesji zajmuje klawisz zwolniony przez broń, której ta profesja nie używa: 1 MK-14 lub łuk, 2 M-60 lub rewolwer, 3 SOSS-90, 4 MG-4 lub snajperka, 5 pięści, 6 Doom-90, 7 strzelba, 8 MP-5, Goliat lub noże do rzucania, 9 AK-47, 0 nóż, minus M16 i znak równości MJ420. Klawisz bez broni dla Twojej profesji niczego nie robi. Nawiasy kwadratowe i kółko myszy przełączają tylko posiadaną broń. W Ctrl+P przy każdym klawiszu broni podano, co wybiera on w poszczególnych profesjach."
+        },
+        {
+          "en": "Soldier: 100 health, speed 6 metres per second, and a health present adds 25. A balanced fighter with assault rifles and no special ability.",
+          "pl": "Żołnierz: 100 punktów zdrowia, prędkość 6 metrów na sekundę, a prezent ze zdrowiem dodaje 25 punktów. Wszechstronny wojownik z karabinami szturmowymi, bez specjalnej umiejętności."
+        },
+        {
+          "en": "Berserker: 100 health and speed 6 metres per second, but a health present adds only 5. Reload time is 20% shorter below 75 health, 50% shorter below 50 health and 70% shorter below 30 health; your health when the reload starts decides. Below 50 health you take 20% less damage, rounded up to a whole number, and only you hear your heartbeat. Fists and Knife deal 25% more damage. Each kill restores 40 health below 10 health, 30 below 40, 20 below 100 and 10 otherwise, and gives 3 seconds of rage with 20% more speed; other players hear the roar at your position.",
+          "pl": "Berserker: 100 punktów zdrowia i prędkość 6 metrów na sekundę, ale prezent ze zdrowiem dodaje tylko 5 punktów. Przeładowanie trwa o 20% krócej poniżej 75 punktów zdrowia, o 50% krócej poniżej 50 i o 70% krócej poniżej 30; decyduje zdrowie w chwili rozpoczęcia przeładowania. Poniżej 50 punktów zdrowia otrzymujesz o 20% mniej obrażeń, w zaokrągleniu w górę do pełnej liczby, i tylko Ty słyszysz bicie swojego serca. Pięści i nóż zadają o 25% więcej obrażeń. Każde zabójstwo przywraca 40 punktów zdrowia poniżej 10 punktów, 30 poniżej 40, 20 poniżej 100, a w pozostałych przypadkach 10, i daje 3 sekundy szału z prędkością większą o 20%; pozostali gracze słyszą ryk w Twoim miejscu."
+        },
+        {
+          "en": "The Berserker heartbeat keeps its pitch and speeds up as health falls. Each recorded beat plays in full, without looping the original multi-beat recording. It stops at 50 health or more and after death.",
+          "pl": "Bicie serca Berserkera zachowuje wysokość dźwięku i przyspiesza wraz ze spadkiem zdrowia. Każde nagrane uderzenie jest odtwarzane w całości, bez zapętlania oryginalnego nagrania wielu uderzeń. Bicie serca milknie przy 50 lub więcej punktach zdrowia oraz po śmierci."
+        },
+        {
+          "en": "The interval between heartbeat starts decreases linearly from 0.85 seconds at 49 health to 0.33 seconds at 1 health, checked again before each beat. The sound is centered, follows your game volume and also stops while the client is paused.",
+          "pl": "Odstęp między początkami uderzeń serca maleje liniowo od 0,85 sekundy przy 49 punktach zdrowia do 0,33 sekundy przy 1 punkcie zdrowia i jest ustalany ponownie przed każdym uderzeniem. Dźwięk dochodzi ze środka, korzysta z ustawionej głośności gry i milknie również podczas wstrzymania klienta."
+        },
+        {
+          "en": "Berserker charge: with Fists or Knife selected, press M to dash 5 map units forward in 0.2 seconds, once every 8 seconds. A wall, door or obstacle stops the charge early, and you cannot attack while charging. Other players hear the stomp. During the charge and for 0.5 seconds after it you take half damage, rounded up. If the charge brings you within 1.5 map units of an opponent with a clear line between you, the nearest such opponent is stunned and cannot attack for 0.5 seconds; both of you hear a cartoon stun sound at their position. One charge stuns at most one opponent once. You can also charge to escape. If the charge is not ready, you hold another weapon or you are in the air, you hear the reason and nothing happens.",
+          "pl": "Szarża Berserkera: z wybranymi pięściami lub nożem naciśnij M, aby w 0,2 sekundy przemieścić się o 5 jednostek mapy do przodu, raz na 8 sekund. Ściana, drzwi lub przeszkoda wcześniej zatrzymują szarżę, a w jej trakcie nie możesz atakować. Pozostali gracze słyszą tupnięcie. W trakcie szarży i przez 0,5 sekundy po niej otrzymujesz połowę obrażeń, w zaokrągleniu w górę. Jeśli szarża doprowadzi Cię na odległość najwyżej 1,5 jednostki mapy od przeciwnika i nic was nie dzieli, najbliższy taki przeciwnik zostaje ogłuszony i przez 0,5 sekundy nie może atakować; oboje słyszycie dźwięk ogłuszenia w jego miejscu. Jedna szarża ogłusza najwyżej jednego przeciwnika i tylko raz. Szarży możesz użyć także do ucieczki. Jeśli szarża nie jest gotowa, trzymasz inną broń albo jesteś w powietrzu, usłyszysz powód i nic się nie stanie."
+        },
+        {
+          "en": "Partisan: 100 health, speed 7.1 metres per second, and a health present adds 25 and also cures poison. Press M to dodge left or period to dodge right: you move 5 map units sideways, relative to your facing direction, in 0.2 seconds. Both directions share one 4-second cooldown. A wall or obstacle stops the dodge early, and you cannot fire during it. You hear a jump sound at the start and your normal landing step at the end. If the dodge is not ready or you are in the air, you hear the reason and nothing happens.",
+          "pl": "Partyzant: 100 punktów zdrowia, prędkość 7,1 metra na sekundę, a prezent ze zdrowiem dodaje 25 punktów i dodatkowo leczy zatrucie. Naciśnij M, aby odskoczyć w lewo, albo kropkę, aby odskoczyć w prawo: w 0,2 sekundy przemieszczasz się o 5 jednostek mapy w bok względem kierunku, w którym patrzysz. Oba kierunki mają wspólny, czterosekundowy czas odnowienia. Ściana lub przeszkoda wcześniej zatrzymują odskok, a w jego trakcie nie możesz strzelać. Na początku słyszysz odgłos wybicia, a na końcu zwykły krok przy lądowaniu. Jeśli odskok nie jest gotowy albo jesteś w powietrzu, usłyszysz powód i nic się nie stanie."
+        },
+        {
+          "en": "The Bow is the Partisan's starting weapon: 30 damage plus poison, range 40, one arrow every 2.5 seconds, 30 arrows in total and no reload; a present adds 10 arrows. You hear the bow being drawn when the next arrow is ready, including when you switch to a ready bow. An arrow is not instant: it flies at 30 map units per second, about 1.2 seconds over its full range, so a moving target can leave its path. Walls, doors, obstacles and the map boundary stop it with their own impact sound. You hear the same flight sound whether the arrow will hit or miss, timed so that it ends on the arrival. Poison is applied only when the arrow arrives.",
+          "pl": "Łuk to broń startowa Partyzanta: 30 punktów obrażeń i zatrucie, zasięg 40, jedna strzała co 2,5 sekundy, razem 30 strzał i brak przeładowania; prezent dodaje 10 strzał. Gdy kolejna strzała jest gotowa, słyszysz naciąganie łuku, także po przełączeniu na gotowy łuk. Strzała nie trafia natychmiast: leci z prędkością 30 jednostek mapy na sekundę, czyli około 1,2 sekundy na pełnym zasięgu, więc poruszający się cel może zejść z jej toru. Ściany, drzwi, przeszkody i granica mapy zatrzymują ją z osobnym odgłosem uderzenia. Dźwięk lotu jest taki sam bez względu na to, czy strzała trafi, czy chybi, i jest zgrany tak, by kończył się w chwili dotarcia strzały. Zatrucie działa dopiero po dotarciu strzały."
+        },
+        {
+          "en": "Revolver: 37 damage, range 25, a shot every 0.7 seconds, 6 rounds per cylinder, 36 in total and a 2.5-second reload; a present adds 3 cylinders. Sniper rifle: 49 damage, range 70, a shot every 1.95 seconds, 5 rounds per magazine, 20 in total and a 4.3-second reload; a present adds 3 magazines. The sniper rifle does not fire while you move or dodge, so stand still to shoot; turning is allowed. Its shot can be heard about twice as far away as other guns. Throwing knives: 40 damage, range 15, a throw every 0.6 seconds, 5 knives at hand, 15 in total and 1 second to take the next five; a present adds 15 knives. The throw makes a whoosh that other players hear, and a knife hit has its own stab sound. Arrows and throwing knives never produce ricochets. The four Partisan weapons have their own empty click.",
+          "pl": "Rewolwer: 37 punktów obrażeń, zasięg 25, strzał co 0,7 sekundy, 6 nabojów w bębenku, razem 36 i przeładowanie trwające 2,5 sekundy; prezent dodaje 3 bębenki. Snajperka: 49 punktów obrażeń, zasięg 70, strzał co 1,95 sekundy, 5 nabojów w magazynku, razem 20 i przeładowanie trwające 4,3 sekundy; prezent dodaje 3 magazynki. Snajperka nie strzela, gdy się poruszasz lub odskakujesz, więc do strzału musisz stanąć; obracać się możesz. Jej strzał słychać mniej więcej dwa razy dalej niż strzały innych broni palnych. Noże do rzucania: 40 punktów obrażeń, zasięg 15, rzut co 0,6 sekundy, 5 noży pod ręką, razem 15 i 1 sekunda na sięgnięcie po kolejne pięć; prezent dodaje 15 noży. Rzut wydaje świst słyszalny dla innych graczy, a trafienie nożem ma osobny odgłos dźgnięcia. Strzały z łuku i noże do rzucania nigdy nie dają rykoszetów. Cztery bronie Partyzanta mają własny odgłos pustej broni."
+        },
+        {
+          "en": "A Bow hit poisons the target for 10 seconds: 5 damage every 2 seconds, 25 damage in total. Another hit restarts the 10 seconds instead of adding a second poison, so poison never lasts longer than 10 seconds. Poison works against every profession; a Berserker below 50 health and an entrenched Mercenary also take reduced poison damage, 4 instead of 5. A poison kill gives the Partisan who shot the arrow the frag and the kill message and, in Last Man Standing, costs the victim a life, exactly like a normal kill. The victim hears You are poisoned when hit and The poison has ended when it is cured or runs out, and H adds Poisoned. Only the poisoning Partisan hears each poison tick, coming from the victim's position, which helps tracking. When poison runs out naturally after its last damage, the victim and that Partisan hear a short sound. Death, respawn, a health present collected by a poisoned Partisan or the poisoning Partisan leaving the match also end the poison. There are no assists.",
+          "pl": "Trafienie z łuku zatruwa cel na 10 sekund: 5 punktów obrażeń co 2 sekundy, razem 25. Kolejne trafienie odlicza 10 sekund od nowa, zamiast dodawać drugie zatrucie, więc trucizna nigdy nie działa dłużej niż 10 sekund. Trucizna działa na każdą profesję; Berserker poniżej 50 punktów zdrowia i okopany Najemnik otrzymują od niej zmniejszone obrażenia: 4 zamiast 5. Zabójstwo trucizną daje Partyzantowi, który wystrzelił strzałę, punkt za zabójstwo i komunikat o pokonaniu, a w Last Man Standing odbiera ofierze życie, dokładnie jak zwykłe zabójstwo. Ofiara słyszy „Trafia cię trucizna” po trafieniu i „Trucizna przestała działać”, gdy zatrucie zostanie wyleczone lub wygaśnie, a H dodaje „Trwa zatrucie”. Tylko zatruwający Partyzant słyszy każde tyknięcie trucizny, dobiegające z miejsca ofiary, co pomaga ją tropić. Gdy trucizna wygaśnie naturalnie po ostatnich obrażeniach, ofiara i ten Partyzant słyszą krótki dźwięk. Zatrucie kończą też śmierć, odrodzenie, prezent ze zdrowiem zebrany przez zatrutego Partyzanta oraz odejście zatruwającego Partyzanta z meczu. Nie ma asyst."
+        },
+        {
+          "en": "Mercenary: 125 health, speed 4.8 metres per second, and a health present adds 25. Repeat weapon presents give him twice as much ammunition. After standing in place for 1 second, with turning allowed, he entrenches and takes 25% less damage, rounded up to a whole number; other players hear the entrenching sound at his position. Moving, jumping or respawning ends the entrenchment.",
+          "pl": "Najemnik: 125 punktów zdrowia, prędkość 4,8 metra na sekundę, a prezent ze zdrowiem dodaje 25 punktów. Kolejne prezenty z posiadaną już bronią dają mu dwa razy więcej amunicji. Po sekundzie stania w miejscu, przy czym obracać się wolno, okopuje się i otrzymuje o 25% mniej obrażeń, w zaokrągleniu w górę do pełnej liczby; pozostali gracze słyszą odgłos okopywania w jego miejscu. Ruch, skok lub odrodzenie kończą okopanie."
+        },
+        {
+          "en": "Other players hear footsteps and landings fade to silence over a distance that depends on the walker's profession: 30 map units for a Soldier or Berserker, 40 for a Mercenary and 21 for a Partisan. Footsteps up close are equally loud. The radar still detects a Partisan as usual. In a match without professions, everyone's footsteps use the Soldier distance.",
+          "pl": "Kroki i lądowania słychać u innych graczy do odległości zależnej od profesji idącego, po czym cichną całkowicie: 30 jednostek mapy u Żołnierza i Berserkera, 40 u Najemnika i 21 u Partyzanta. Z bliska kroki są tak samo głośne. Radar nadal normalnie wykrywa Partyzanta. W meczu bez profesji kroki wszystkich mają zasięg Żołnierza."
+        },
+        {
+          "en": "Some weapon changes apply to everyone, also in matches without professions. Fists and Knife reach 5 map units. Doom-90 deals 25 damage, holds 50 rounds per magazine, 450 in total, and fires every 0.5 seconds. MG-4 starts with 5 magazines and a repeat present adds 5 more. The former Uncle-Susi is now called Goliat: 15 damage, a shot every 0.13 seconds, 100 rounds per magazine, 300 in total, a 3.2-second reload and range 40. With professions, MG-4 and Goliat belong only to the Mercenary.",
+          "pl": "Część zmian broni dotyczy wszystkich, także w meczach bez profesji. Pięści i nóż sięgają na 5 jednostek mapy. Doom-90 zadaje 25 punktów obrażeń, ma 50 nabojów w magazynku, razem 450, i strzela co 0,5 sekundy. MG-4 ma na początku 5 magazynków, a kolejny prezent z tą bronią dodaje 5 następnych. Dawna Uncle-Susi nazywa się teraz Goliat: 15 punktów obrażeń, strzał co 0,13 sekundy, 100 nabojów w magazynku, razem 300, przeładowanie trwające 3,2 sekundy i zasięg 40. W meczach z profesjami MG-4 i Goliat należą wyłącznie do Najemnika."
+        }
+      ]
+    },
+    {
+      "id": "maps",
+      "title": {
+        "en": "Choosing a map and listening to its surroundings",
+        "pl": "Wybór mapy i odgłosy otoczenia"
+      },
+      "paragraphs": [
+        {
+          "en": "When creating a table, maps saved in the Deathmatch map editor appear after the originals with the label (my map). Their content travels with the table, so other players and late entrants do not need the creator's file. Shift+C in the editor reports online availability and the compressed size against a 3072-byte limit; maps also need at most 65536 cells and eight valid spawn positions. To use a different custom map or an edited file, create a new table.",
+          "pl": "Przy tworzeniu stołu mapy zapisane w edytorze map Deathmatcha pojawiają się za oryginałami z dopiskiem (moja mapa). Ich treść jest dołączana do stołu, więc pozostali gracze, także dołączający później, nie potrzebują pliku twórcy. Shift+C w edytorze podaje dostępność gry przez sieć oraz rozmiar po kompresji i limit 3072 bajtów; mapa musi też mieć najwyżej 65536 pól i osiem poprawnych miejsc startowych. Aby użyć innej własnej mapy lub zmienionego pliku, utwórz nowy stół."
+        },
+        {
+          "en": "The Map option offers 41 maps: 39 original RTR maps, Clocktower wider and Arena (legacy), the earlier Power Games arena. Clocktower wider is a separate variant with widened narrow passages; the original Clocktower is unchanged. Maps are listed alphabetically by their original names. Each entry shows its recommended player count or range; for example, Clocktower recommends 2 to 6 players. This is advice, not a restriction on joining. If names repeat, the source filename appears in parentheses to distinguish them. The default is the original RTR Arena, not Arena (legacy). The tiny test maps sizemap and squaremap are no longer offered because they are too cramped for normal combat. Previously started matches using these maps can still be loaded.",
+          "pl": "Opcja Mapa zawiera 41 map: 39 oryginalnych map RTR, Clocktower wider oraz Arena (legacy), czyli wcześniejszą arenę Power Games. Clocktower wider to osobny wariant z poszerzonymi wąskimi przejściami; oryginalny Clocktower pozostaje bez zmian. Mapy są ułożone alfabetycznie według oryginalnych nazw. Każdy wpis podaje zalecaną liczbę graczy lub jej zakres, na przykład dla Clocktower od 2 do 6 osób. To wskazówka, a nie ograniczenie dołączania. Gdy nazwy się powtarzają, nazwa pliku źródłowego w nawiasie pozwala je odróżnić. Domyślnie wybrana jest oryginalna Arena z RTR, a nie Arena (legacy). Małe mapy testowe sizemap i squaremap nie są już dostępne na liście, ponieważ są zbyt ciasne do zwykłej walki. Wcześniej rozpoczęte mecze na tych mapach nadal można wczytać."
+        },
+        {
+          "en": "Compare footstep echolocation on Clocktower and Clocktower wider.",
+          "pl": "Porównaj echolokację kroków na mapach Clocktower i Clocktower wider."
+        },
+        {
+          "en": "Footsteps follow the imported floor material and use the available original RTR recordings; materials without a matching recording use a fallback footstep. Maps also play positional ambience where the original recordings are available. Not every original ambient sound is included. Other players' footsteps become louder as they approach and fade to silence at long distances.",
+          "pl": "Odgłos kroków zależy od zaimportowanego rodzaju podłoża i korzysta z dostępnych oryginalnych nagrań RTR. Podłoża bez pasującego nagrania używają zastępczego odgłosu kroków. Mapy odtwarzają też przestrzenne odgłosy otoczenia tam, gdzie są dostępne oryginalne nagrania. Nie wszystkie oryginalne odgłosy otoczenia zostały dołączone. Kroki innych graczy stają się głośniejsze, gdy się zbliżają, a przy dużej odległości cichną całkowicie."
+        },
+        {
+          "en": "With headphones, 3D sound (HRTF, using ELTEN's Steam Audio) places world sounds around your head. Sounds behind you are slightly quieter and duller. A moving sound glides to its new direction over 50 milliseconds instead of jumping, and sounds closer than 3 map units are drawn gradually towards the centre of your head, so a single step beside you no longer sounds like a big leap. It is on by default. Shift+H toggles it in Deathmatch, Last Man Standing and for observers; Team deathmatch players use Ctrl+P instead, because their Shift+H reads team health. The choice is remembered. Your own shots and reloads stay centred, but your ricochets come from the impact position. Without Steam Audio, stereo panning is used, with quieter, lower sounds behind you.",
+          "pl": "W słuchawkach dźwięk 3D (HRTF, z biblioteki Steam Audio ELTEN-a) rozmieszcza dźwięki świata wokół głowy. Te z tyłu są nieco cichsze i bardziej głuche. Poruszający się dźwięk płynnie przechodzi do nowego kierunku w ciągu 50 milisekund zamiast przeskakiwać, a dźwięki bliższe niż 3 jednostki mapy są stopniowo przyciągane ku środkowi głowy, więc pojedynczy krok tuż obok nie brzmi już jak duży skok. Dźwięk 3D jest domyślnie włączony. Shift+H przełącza go w Deathmatchu, Last Man Standing i u obserwatorów; gracze Deathmatcha drużynowego używają do tego Ctrl+P, ponieważ ich Shift+H odczytuje zdrowie drużyny. Wybór zostaje zapamiętany. Twoje strzały i przeładowania brzmią na środku, ale rykoszety dochodzą z miejsca uderzenia. Bez Steam Audio używana jest panorama stereo, z cichszymi i niższymi dźwiękami z tyłu."
+        },
+        {
+          "en": "Echolocation of my footsteps adds directional reflections from nearby walls and closed doors to your own footsteps and landings. In a corridor, each side wall produces its own reflection; open doorways let sound through. This is not radar and adds no key for making a sound while standing still. In Ctrl+P, choose Sound to turn echolocation off or set Echo strength to 0, 3, 6, 9 or 12 dB; it is on by default at +6 dB. Changes apply immediately after Save. Echolocation works independently of the 3D sound switch, but also needs Steam Audio. Without that engine, or with echolocation off, your own footsteps keep their previous centred sound. Other players' sounds, your shots and reloads are unchanged.",
+          "pl": "Echolokacja moich kroków dodaje do Twoich kroków i lądowań kierunkowe odbicia od pobliskich ścian oraz zamkniętych drzwi. W korytarzu każda boczna ściana daje osobne odbicie, a otwarte przejścia przepuszczają dźwięk. To nie radar; nie ma też nowego klawisza wydającego dźwięk podczas stania. W Ctrl+P wybierz Dźwięk, aby wyłączyć echolokację lub ustawić Siłę echa na 0, 3, 6, 9 albo 12 dB; domyślnie jest włączona z siłą +6 dB. Zmiany działają od razu po wybraniu Zapisz. Echolokacja działa niezależnie od przełącznika dźwięku 3D, ale również wymaga Steam Audio. Bez tego silnika lub po wyłączeniu echolokacji własne kroki zachowują wcześniejsze brzmienie na środku. Dźwięki innych graczy, Twoje strzały i przeładowania pozostają bez zmian."
+        },
+        {
+          "en": "Wall echoes can be brightened for dull floor recordings to make nearby walls easier to hear, without changing the original footstep, closed-door echoes or your Echo strength setting.",
+          "pl": "Odbicia od ścian dla głuchych nagrań kroków mogą być rozjaśniane, aby ułatwić słyszenie pobliskich ścian, bez zmiany oryginalnego odgłosu kroku, odbić od zamkniętych drzwi ani ustawienia Siła echa."
+        },
+        {
+          "en": "Sounds from behind walls and pillars are muffled: a wall one map unit thick makes them about a quarter quieter and duller, and thicker walls muffle them more, but a wall never silences them completely. A closed door muffles about half as much as such a wall; an open door does not muffle at all. Walls and doors never muffle radar pings or the V locator sound.",
+          "pl": "Dźwięki zza ścian i filarów są przytłumione: ściana o grubości jednej jednostki mapy ścisza je mniej więcej o jedną czwartą i sprawia, że brzmią bardziej głucho, a grubsza ściana tłumi je mocniej, ale nigdy nie wycisza ich całkowicie. Zamknięte drzwi tłumią mniej więcej o połowę słabiej niż taka ściana, a otwarte wcale. Ściany i drzwi nigdy nie tłumią pingów radaru ani dźwięku namierzania klawiszem V."
+        },
+        {
+          "en": "The port includes automatic doors and collectible presents, but does not recreate every RTR interaction. Other map objects are still noninteractive scenery. Imported ambience remains separate from presents; missing original door recordings use the default door sounds.",
+          "pl": "Port zawiera automatyczne drzwi i prezenty do zebrania, ale nie odtwarza wszystkich interakcji z RTR. Pozostałe obiekty map nadal są nieinteraktywnymi elementami otoczenia. Zaimportowane odgłosy otoczenia są niezależne od prezentów; brakujące oryginalne nagrania drzwi zastępują domyślne odgłosy drzwi."
+        }
+      ]
+    },
+    {
+      "id": "doors",
+      "title": {
+        "en": "Automatic doors",
+        "pl": "Automatyczne drzwi"
+      },
+      "paragraphs": [
+        {
+          "en": "Original door passages start closed. Walking into a door opens it automatically and lets you pass immediately; there is no separate interaction key and no need to wait for the opening sound. Doors close by themselves after about 1.616 seconds in this port. This approximates 101 original updates at 16 ms each, not a measured fixed RTR time.",
+          "pl": "Oryginalne przejścia z drzwiami są początkowo zamknięte. Próba wejścia w drzwi otwiera je automatycznie i od razu pozwala przejść; nie ma osobnego klawisza interakcji ani potrzeby czekania na koniec dźwięku otwierania. W tym porcie drzwi zamykają się same po około 1,616 sekundy. To przybliżenie 101 aktualizacji oryginału po 16 ms, a nie pomiar stałego czasu w RTR."
+        },
+        {
+          "en": "Standing in a doorway or passing through an already open door does not restart its closing timer. Closed doors block the aiming radar; open doors do not. However, ordinary shots stop at original door cells even while the door is open. This unusual distinction follows the inspected RTR shooting logic.",
+          "pl": "Stanie w przejściu lub przejście przez już otwarte drzwi nie rozpoczyna od nowa odliczania do ich zamknięcia. Zamknięte drzwi blokują radar celowania, a otwarte nie. Zwykłe strzały zatrzymują się jednak na polach oryginalnych drzwi nawet wtedy, gdy drzwi są otwarte. To nietypowe rozróżnienie wynika ze sprawdzonej logiki strzelania RTR."
+        }
+      ]
+    },
+    {
+      "id": "presents",
+      "title": {
+        "en": "Presents, health and found weapons",
+        "pl": "Prezenty, zdrowie i znajdowana broń"
+      },
+      "paragraphs": [
+        {
+          "en": "The map determines the number of present slots, from 0 to 128. The first random presents appear after more than 30 seconds of a new match. A collected present is replaced after more than 30 seconds, with a newly chosen position and reward. Several presents may share the same position. Maps with zero slots, including Arena (legacy), have no presents or death drops.",
+          "pl": "Mapa określa liczbę miejsc na prezenty: od 0 do 128. Pierwsze losowe prezenty pojawiają się po upływie ponad 30 sekund nowego meczu. Zebrany prezent wraca po ponad 30 sekundach, w nowo wylosowanym miejscu i z nową nagrodą. Kilka prezentów może leżeć w tym samym miejscu. Mapy z zerową liczbą miejsc, w tym Arena (legacy), nie mają prezentów ani przedmiotów pozostawianych po śmierci."
+        },
+        {
+          "en": "Move to within less than two map units of a present to collect it automatically, even during a jump. No pickup key is needed. A health present adds 25 health, or 5 for a Berserker, and can raise your health above your profession's maximum; it is not a full heal. Ordinary presents do not grant armour, extra speed or double damage.",
+          "pl": "Podejdź do prezentu na odległość mniejszą niż dwie jednostki mapy, aby zebrać go automatycznie, także podczas skoku. Nie potrzeba klawisza podnoszenia. Prezent ze zdrowiem dodaje 25 punktów, a Berserkerowi 5, i może zwiększyć zdrowie powyżej maksimum Twojej profesji; nie przywraca po prostu pełnego zdrowia. Zwykłe prezenty nie dają pancerza, większej prędkości ani podwójnych obrażeń."
+        },
+        {
+          "en": "A weapon present unlocks its weapon without selecting it automatically. Collecting the same firearm again adds that weapon's own number of clips, not rounds to the loaded magazine; a Mercenary receives twice as many. Presents of Fists or Knife disappear without a reward. With professions, a random weapon present gives a weapon from the collecting player's profession, decided at pickup from the present's shared code, so different professions can receive different weapons from the same present. A dropped weapon that your profession cannot use is neither collected by you nor announced to you. In a match without professions, random presents use weapon IDs 0 through 11, so Goliat is not an ordinary random reward there.",
+          "pl": "Prezent z bronią odblokowuje tę broń, ale nie wybiera jej automatycznie. Ponowne zebranie tej samej broni palnej dodaje właściwą dla niej liczbę magazynków, a nie naboje do załadowanego magazynka; Najemnik dostaje ich dwa razy więcej. Prezenty z pięściami lub nożem znikają bez nagrody. W meczu z profesjami losowy prezent z bronią daje broń z listy profesji zbierającego, ustaloną przy zebraniu na podstawie wspólnego kodu prezentu, więc różne profesje mogą dostać z tego samego prezentu różną broń. Upuszczonej broni, której Twoja profesja nie używa, nie zbierzesz i nie usłyszysz o niej komunikatu. W meczu bez profesji losowe prezenty korzystają z identyfikatorów broni od 0 do 11, więc Goliat nie jest tam zwykłą losową nagrodą."
+        },
+        {
+          "en": "On maps with present slots, a defeated player can leave their selected weapon at the death position, rounded to the map grid. This reuses a present slot and may replace a present already there; it does not add an extra slot.",
+          "pl": "Na mapach z miejscami na prezenty pokonany gracz może pozostawić wybraną broń w miejscu śmierci, zaokrąglonym do siatki mapy. Przedmiot zajmuje jedno z istniejących miejsc na prezenty i może zastąpić inny prezent; nie tworzy dodatkowego miejsca."
+        }
+      ]
+    },
+    {
+      "id": "arena",
+      "title": {
+        "en": "Moving and finding opponents",
+        "pl": "Poruszanie się i odnajdywanie przeciwników"
+      },
+      "paragraphs": [
+        {
+          "en": "The selected map determines the layout and floor surfaces. Solid walls and obstacles block movement and shots. Walking into a wall or the map boundary plays the original RTR wall-contact sound. When you walk into a wall at an angle, you slide along it at full speed instead of slowing down; the original RTR stops you instead. Use headphones to follow footsteps and gunshots around you.",
+          "pl": "Wybrana mapa określa układ terenu i rodzaje podłoża. Pełne ściany i przeszkody blokują ruch oraz strzały. Przy próbie wejścia w ścianę lub przekroczenia granicy mapy usłyszysz oryginalny odgłos kontaktu ze ścianą z RTR. Gdy idziesz ukosem na ścianę, przesuwasz się wzdłuż niej z pełną prędkością, bez zwalniania; oryginalny RTR w takiej sytuacji zatrzymuje postać. Korzystaj ze słuchawek, aby śledzić kroki i strzały wokół siebie."
+        },
+        {
+          "en": "Hold W or Up arrow to move forward, S or Down arrow to move backward, A to step left, and D to step right. These directions are relative to where you are facing. With J or Left arrow, one press turns exactly 1 degree left; with L or Right arrow, it turns exactly 1 degree right. Holding these keys starts continuous turning after 0.12 seconds, accelerating from 90 to 459 degrees per second over the next 0.5 seconds and then keeping that speed. Releasing the key or changing direction resets the acceleration. U turns left by 45 degrees; O turns right by 45 degrees. Holding U or O keeps turning in 45-degree steps at about 185 degrees per second; Shift+U and Shift+O use 90-degree steps at that same speed. Q turns to the next cardinal direction anticlockwise; E turns to the next cardinal direction clockwise. These are absolute directions, not relative 90-degree turns: from 45 degrees, Q faces north and E faces east. A comma turns you around by exactly 180 degrees, for example from 1 to 181 degrees or from 50 to 230 degrees.",
+          "pl": "Przytrzymaj W lub strzałkę w górę, aby iść do przodu, S lub strzałkę w dół, aby cofać się, A, aby iść w lewo, albo D, aby iść w prawo. Kierunki ruchu zależą od tego, w którą stronę patrzysz. Jedno naciśnięcie J lub strzałki w lewo obraca dokładnie o 1 stopień w lewo, a L lub strzałki w prawo dokładnie o 1 stopień w prawo. Przytrzymanie tych klawiszy po 0,12 sekundy rozpoczyna płynny obrót, który przez kolejne 0,5 sekundy przyspiesza od 90 do 459 stopni na sekundę, a potem utrzymuje tę prędkość. Zwolnienie klawisza lub zmiana kierunku zeruje przyspieszenie. U obraca o 45 stopni w lewo, a O o 45 stopni w prawo. Przytrzymanie U lub O dalej obraca co 45 stopni z prędkością około 185 stopni na sekundę; Shift+U i Shift+O obracają co 90 stopni z tą samą prędkością. Q obraca do następnego głównego kierunku świata przeciwnie do ruchu wskazówek zegara, a E zgodnie z nim. Są to kierunki bezwzględne, a nie obroty o 90 stopni względem bieżącego kierunku: z 45 stopni Q obraca na północ, a E na wschód. Przecinek obraca Cię dokładnie o 180 stopni, na przykład z 1 na 181 stopni albo z 50 na 230 stopni."
+        },
+        {
+          "en": "When a held J, L, Left arrow or Right arrow brings a hittable opponent into your line of fire, the game briefly pauses the turn for 0.195 seconds, then resumes from the slow turning speed. It does not snap your aim to the opponent. A quick tap remains a precise one-degree adjustment. This brake does not affect the mouse or U, O, Q and E turns. Turning off Aim assist in the General category of Ctrl+P removes this brake, the acceleration and the target-lock signal: J, L and the arrows then turn 1 degree per press and, when held, at a steady 185 degrees per second after 0.12 seconds, and the ordinary radar ping keeps playing while you aim.",
+          "pl": "Gdy podczas przytrzymywania J, L, strzałki w lewo lub w prawo przeciwnik możliwy do trafienia znajdzie się na linii strzału, gra zatrzyma obrót na 0,195 sekundy, a potem wznowi go od małej prędkości. Nie ustawia celownika automatycznie na przeciwniku. Krótkie naciśnięcie nadal pozwala na precyzyjną korektę o jeden stopień. To hamowanie nie dotyczy myszy ani obrotów klawiszami U, O, Q i E. Wyłączenie wspomagania celowania w kategorii Ogólne pod Ctrl+P usuwa to hamowanie, przyspieszanie i sygnał namierzenia: J, L i strzałki obracają wtedy o 1 stopień na naciśnięcie, a po przytrzymaniu, po 0,12 sekundy, ze stałą prędkością 185 stopni na sekundę, a podczas celowania dalej słychać zwykły ping radaru."
+        },
+        {
+          "en": "Movement speed is six metres per second for a Soldier or Berserker, 7.1 for a Partisan and 4.8 for a Mercenary; Berserker rage adds 20%. Moving diagonally does not make you faster.",
+          "pl": "Żołnierz i Berserker poruszają się z prędkością sześciu metrów na sekundę, Partyzant 7,1, a Najemnik 4,8; szał Berserkera dodaje 20%. Ruch po przekątnej nie zwiększa prędkości."
+        },
+        {
+          "en": "On Windows, move the mouse left or right to turn, and press or hold the left mouse button to fire. The right mouse button reloads the selected firearm. Scroll the mouse wheel up to select the previous weapon and down to select the next. Keyboard controls remain available. Mouse input is released when you leave the arena field, open help or chat, or switch to another window. Release a held mouse button before returning to play.",
+          "pl": "W systemie Windows poruszaj myszą w lewo lub w prawo, aby obracać postać, i naciskaj lub przytrzymuj lewy przycisk myszy, aby strzelać. Prawy przycisk myszy przeładowuje wybraną broń palną. Obrót kółka myszy w górę wybiera poprzednią broń, a w dół następną. Nadal możesz korzystać z klawiatury. Gra zwalnia mysz po przejściu z pola areny do pomocy, czatu lub innego okna. Przed powrotem do gry puść przytrzymywany przycisk myszy."
+        },
+        {
+          "en": "While you are dead and the arena field still has focus, the mouse stays captured, including while waiting for the next LMS round. Mouse movement, clicks and wheel input are discarded, not queued for respawn. Chat, help, menus and another window still release the mouse. After respawn, release any held mouse button and press it again to act.",
+          "pl": "Gdy nie żyjesz, a fokus nadal znajduje się na polu areny, mysz pozostaje przechwycona, także podczas oczekiwania na następną rundę LMS. Ruchy myszy, kliknięcia i obroty kółka są odrzucane, a nie odkładane do wykonania po odrodzeniu. Czat, pomoc, menu i inne okno nadal zwalniają mysz. Po odrodzeniu puść przytrzymywany przycisk myszy i naciśnij go ponownie, aby wykonać akcję."
+        },
+        {
+          "en": "Press B to hear your coordinates rounded to whole map units, followed by the words your position, and Z to hear your facing direction. North is 0 degrees, east is 90 degrees, south is 180 degrees and west is 270 degrees. After each U, O, Shift+U, Shift+O, Q, E or comma turn, the game names the nearest of eight compass directions, such as north-east; a new turn interrupts the previous announcement. Press V to hear the nearest living opponent's name and distance in whole metres, together with a positional sound at their location. With 3D sound it comes from the opponent's direction around you; with stereo panning it comes from the left or right and sounds lower when the opponent is behind you. It becomes quieter with distance. Turn toward the opponent and aim before firing.",
+          "pl": "Naciśnij B, aby usłyszeć współrzędne zaokrąglone do pełnych jednostek mapy, a po nich słowa twoja pozycja, albo Z, aby sprawdzić kierunek patrzenia. Północ to 0 stopni, wschód to 90 stopni, południe to 180 stopni, a zachód to 270 stopni. Po każdym obrocie klawiszem U, O, Shift+U, Shift+O, Q, E lub przecinkiem gra podaje najbliższy z ośmiu kierunków świata, na przykład północny wschód; kolejny obrót przerywa poprzedni komunikat. Naciśnij V, aby usłyszeć nazwę i odległość najbliższego żywego przeciwnika w pełnych metrach oraz dźwięk w miejscu, w którym stoi. Przy dźwięku 3D słychać go z tego kierunku wokół Ciebie, w którym jest przeciwnik; przy panoramie stereo słychać go z lewej lub prawej strony i brzmi niżej, gdy przeciwnik jest za Tobą. Dźwięk cichnie z odległością. Zanim strzelisz, obróć się w stronę przeciwnika i wyceluj."
+        },
+        {
+          "en": "You can use the V locator once every 15 seconds. If you press V sooner, it announces how many seconds remain, rounded up, without revealing an opponent or playing the locator sound. The wait starts only after a successful readout; finding no living opponents does not start it. Death and respawn do not reset this wait.",
+          "pl": "Lokalizatora pod V możesz użyć raz na 15 sekund. Jeśli naciśniesz V wcześniej, usłyszysz liczbę pozostałych sekund, zaokrągloną w górę, bez informacji o przeciwniku i bez dźwięku namierzania. Odliczanie zaczyna się dopiero po skutecznym odczycie; brak żywych przeciwników go nie rozpoczyna. Śmierć i odrodzenie nie zerują tego czasu oczekiwania."
+        },
+        {
+          "en": "Game controls work only while the arena field has focus. Typing in chat or using another control does not move, turn or fire your weapon. When returning to the arena, release any held game keys and press them again. The match continues while you use chat.",
+          "pl": "Klawisze gry działają tylko wtedy, gdy fokus znajduje się na polu areny. Pisanie na czacie lub korzystanie z innej kontrolki nie powoduje ruchu, obrotu ani strzelania. Po powrocie na arenę zwolnij przytrzymywane klawisze gry i naciśnij je ponownie. Mecz trwa także wtedy, gdy korzystasz z czatu."
+        }
+      ]
+    },
+    {
+      "id": "combat",
+      "title": {
+        "en": "Firing, reloading and returning after a death",
+        "pl": "Strzelanie, przeładowanie i powrót po śmierci"
+      },
+      "paragraphs": [
+        {
+          "en": "The death effect lowers world volume to 30% and applies a 500 Hz low-pass filter over 0.25 seconds. Normal sound returns over 0.3 seconds after respawn. If a wall already causes a lower filter cutoff, that lower cutoff remains; the effects do not add a second filter to the same voice.",
+          "pl": "Efekt śmierci w ciągu 0,25 sekundy obniża głośność świata do 30% i włącza filtr dolnoprzepustowy o częstotliwości 500 Hz. Po odrodzeniu normalny dźwięk wraca w ciągu 0,3 sekundy. Jeśli ściana już powoduje niższą częstotliwość odcięcia filtra, pozostaje ta niższa wartość; efekty nie dodają drugiego filtra do tego samego dźwięku."
+        },
+        {
+          "en": "You start with Fists, Knife and your profession's starting weapon, which is selected. Press [ to select the previous owned weapon or ] to select the next; selection wraps around and skips weapons you have not found. Each weapon keeps its own loaded ammunition and clip count. A newly found weapon is announced but does not replace the weapon in your hands. Press X to hear only loaded ammunition and magazines, for example: 50 ammunition, 2 magazines. Press Shift+X to hear only the selected weapon's name. Melee weapons need no ammunition. Weapons also have default keys, independent of the order in which you find them. The Professions chapter lists them for each profession. In a match without professions you start with the MK-14, and the keys are 1 MK-14, 2 M-60, 3 SOSS-90, 4 MG-4, 5 Fists, 6 Doom-90, 7 Shotgun, 8 MP-5, 9 AK-47, 0 Knife, minus M16, equals MJ420. Use the number row above the letters without modifiers. Selecting an unavailable weapon does nothing.",
+          "pl": "Zaczynasz z pięściami, nożem i wybraną bronią startową swojej profesji. Naciśnij lewy nawias kwadratowy [, aby wybrać poprzednią posiadaną broń, albo prawy nawias kwadratowy ], aby wybrać następną. Wybór zapętla się i pomija broń, której jeszcze nie masz. Każda broń zachowuje własną amunicję w magazynku i liczbę magazynków. Gra ogłasza znalezienie nowej broni, ale nie zastępuje nią broni w rękach. Naciśnij X, aby usłyszeć tylko amunicję w magazynku i liczbę magazynków, na przykład: Amunicja 50, 2 magazynki. Naciśnij Shift+X, aby usłyszeć tylko nazwę wybranej broni. Broń do walki wręcz nie potrzebuje amunicji. Broń ma też domyślne klawisze, niezależne od kolejności znalezienia. Rozdział Profesje podaje je dla każdej profesji. W meczu bez profesji zaczynasz z MK-14, a klawisze to: 1 MK-14, 2 M-60, 3 SOSS-90, 4 MG-4, 5 pięści, 6 Doom-90, 7 strzelba, 8 MP-5, 9 AK-47, 0 nóż, minus M16, znak równości MJ420. Używaj rzędu cyfr nad literami, bez klawiszy modyfikujących. Wybranie nieposiadanej broni niczego nie zmienia."
+        },
+        {
+          "en": "Selecting a weapon with the number row, brackets or mouse wheel plays its recorded name. Goliat and the Partisan weapons have no recorded name, so the game speaks their name and ammunition instead. A new selection interrupts the previous name. If game sounds are muted or Read weapon names with my own speech synthesis is enabled in Ctrl+P, the game speaks the weapon name and ammunition instead.",
+          "pl": "Wybranie broni klawiszem z rzędu cyfr, nawiasem kwadratowym albo kółkiem myszy odtwarza nagranie jej nazwy. Goliat i bronie Partyzanta nie mają nagranej nazwy, więc dla nich gra odczytuje nazwę i amunicję. Kolejny wybór przerywa poprzednią nazwę. Jeśli dźwięki gry są wyciszone lub w Ctrl+P włączono Czytaj nazwy broni moją syntezą mowy, gra zamiast nagrania odczytuje nazwę broni i amunicję."
+        },
+        {
+          "en": "Use K, Left Ctrl, Right Ctrl or the left mouse button to attack with the selected weapon. Hold the control for automatic fire. SOSS-90, Doom-90, Shotgun and the four Partisan weapons fire once per press: release and press again after the weapon is ready. With Fists or Knife, hold briefly to complete one swing, then release before the next attack. Releasing too soon cancels the swing.",
+          "pl": "Atakuj wybraną bronią klawiszem K, lewym Ctrl, prawym Ctrl lub lewym przyciskiem myszy. Przytrzymaj przycisk, aby prowadzić ogień z broni automatycznej. SOSS-90, Doom-90, strzelba i cztery bronie Partyzanta strzelają raz na naciśnięcie: zwolnij przycisk i naciśnij go ponownie, gdy broń będzie gotowa. Przy pięściach lub nożu przytrzymaj go przez krótką chwilę, aby dokończyć jeden zamach, a przed kolejnym atakiem zwolnij. Zbyt wczesne zwolnienie anuluje zamach."
+        },
+        {
+          "en": "Ammunition is finite. The MK-14 starts with 50 loaded rounds and a clip count of 4: the current magazine and three spares. The announced Clips value includes the current magazine, so 1 means no spare reload remains. Press R, Left Shift, Right Shift or the right mouse button to reload a firearm whose magazine is not full; this requires more than 1 clip and consumes one clip. That weapon cannot fire until its reload finishes. You may select another weapon during reloading; each weapon's reload and cooldown continue while it is put away. Duplicate firearm presents replenish clips for that specific weapon.",
+          "pl": "Amunicja jest ograniczona. MK-14 ma początkowo 50 załadowanych nabojów i licznik magazynków równy 4: magazynek w broni oraz trzy zapasowe. Odczytywana liczba magazynków obejmuje bieżący magazynek, więc 1 oznacza brak zapasu do kolejnego przeładowania. Naciśnij R, lewy Shift, prawy Shift lub prawy przycisk myszy, aby przeładować broń palną z niepełnym magazynkiem; wymaga to liczby magazynków większej niż 1 i zużywa jeden magazynek. Ta broń nie może strzelać do zakończenia przeładowania. W trakcie przeładowania możesz wybrać inną broń; przeładowanie i odliczanie do kolejnego ataku danej broni trwają także po jej odłożeniu. Ponowne zebranie tej samej broni palnej uzupełnia zapas magazynków właśnie do niej."
+        },
+        {
+          "en": "Weapon timings use the port's existing approximation of 16 ms per original update. For example, MK-14 shots are 160 ms apart and reloading takes 3216 ms; a melee swing needs about 144 ms before it hits. These are port timings, not measurements of RTR's adaptive update clock. The original post-shot change of facing direction is not reproduced.",
+          "pl": "Czasy broni korzystają z dotychczasowego przybliżenia portu: 16 ms na jedną aktualizację oryginału. Na przykład odstęp między strzałami MK-14 wynosi 160 ms, przeładowanie trwa 3216 ms, a zamach w walce wręcz wymaga około 144 ms przed trafieniem. To czasy portu, a nie pomiary adaptacyjnego zegara RTR. Oryginalna zmiana kierunku patrzenia po strzale nie jest odtworzona."
+        },
+        {
+          "en": "Press Space to jump once. While airborne, you can move and turn, but cannot fire and ordinary shots pass beneath you. Walls and pillars still block movement. You hear a jump sound and a footstep on landing. A short recovery follows landing before you can jump again. Release Space and press it again for the next jump; holding it does not repeat jumps.",
+          "pl": "Naciśnij spację, aby wykonać jeden skok. W powietrzu możesz chodzić i obracać się, ale nie możesz strzelać, a zwykłe pociski przelatują pod tobą. Ściany i filary nadal blokują ruch. Usłyszysz odgłos wybicia oraz krok przy lądowaniu. Po lądowaniu trzeba odczekać krótką chwilę przed następnym skokiem. Zwolnij spację i naciśnij ją ponownie, aby znowu skoczyć; jej przytrzymanie nie powtarza skoków."
+        },
+        {
+          "en": "Each visible, living, grounded opponent has a separate directional radar ping: in front of you, up to 90 degrees to either side and 40 map units away; behind you, up to 10 units away. Walls, pillars and closed doors block detection. All qualifying opponents can be heard at once, each at their own position. Turning toward one centers that ping. Front pings become quieter with each whole unit of distance, but remain audible at 40 units. Within 20 degrees of your facing direction, each front ping gradually speeds up from one pulse every 0.304 seconds to one every 0.12 seconds as you turn toward it. Rear pings are muffled, keep their original pitch and repeat every 0.304 seconds. The ping indicates direction, not exact aim or weapon reach: each weapon keeps its own shooting range, and a front enemy ping sounds lower when that opponent is beyond the selected weapon's range. In Team deathmatch, opponents use the enemy ping and each teammate uses a separate friend ping with the same front and rear detection rules and intervals; V locates only opponents. The radar works while reloading, empty or jumping. Other players' reloading is quieter than their other weapon sounds and is inaudible from 36 map units.",
+          "pl": "Każdy widoczny, żywy przeciwnik stojący na ziemi ma osobny przestrzenny ping radaru: przed Tobą, do 90 stopni w lewo lub w prawo i w odległości do 40 jednostek mapy; za Tobą, w odległości do 10 jednostek. Ściany, filary i zamknięte drzwi blokują wykrywanie. Wszystkich przeciwników spełniających te warunki słychać równocześnie, każdego w jego własnym położeniu. Gdy obracasz się w stronę jednego z nich, jego ping przesuwa się na środek. Pingi z przodu cichną z każdym pełnym metrem odległości, lecz pozostają słyszalne przy 40 jednostkach. Do 20 stopni od kierunku patrzenia każdy ping z przodu stopniowo przyspiesza w miarę obracania się w jego stronę: od jednego impulsu co 0,304 sekundy do jednego co 0,12 sekundy. Pingi z tyłu są przytłumione, zachowują oryginalną wysokość dźwięku i powtarzają się co 0,304 sekundy. Ping wskazuje kierunek, a nie dokładne wycelowanie ani zasięg broni: każda broń zachowuje własny zasięg strzału, a ping przeciwnika z przodu brzmi niżej, gdy ten przeciwnik znajduje się poza zasięgiem wybranej broni. W Deathmatchu drużynowym przeciwników oznacza ping wroga, a każdego sojusznika osobny ping sojusznika, z tymi samymi zasadami wykrywania z przodu i z tyłu oraz odstępami między impulsami; V namierza tylko przeciwników. Radar działa podczas przeładowania, przy pustym magazynku i podczas Twojego skoku. Przeładowanie broni innych graczy jest cichsze niż pozostałe dźwięki broni i przestaje być słyszalne od 36 jednostek mapy."
+        },
+        {
+          "en": "When an opponent is on your line of fire within the selected weapon's range, a distinct target-lock signal replaces only that opponent's radar ping. Other opponents and teammates keep their own pings. Lock repeats every 0.15 seconds, even beyond the radar's 40-unit range. Walls, pillars and doors that block shots prevent lock; teammates, dead players and airborne players are excluded. Lock describes aim, not weapon readiness: it can sound with an empty magazine or during reload, and does not guarantee damage against respawn protection. It neither turns your character nor fires for you.",
+          "pl": "Gdy przeciwnik znajduje się na linii strzału w zasięgu wybranej broni, wyraźny sygnał namierzenia zastępuje tylko ping tego przeciwnika. Pozostali przeciwnicy i sojusznicy zachowują własne pingi. Sygnał namierzenia powtarza się co 0,15 sekundy, także poza zasięgiem 40 jednostek radaru. Ściany, filary i drzwi blokujące strzały uniemożliwiają namierzenie; sojusznicy, martwi gracze i gracze w trakcie skoku są pomijani. Sygnał opisuje wycelowanie, a nie gotowość broni: może być słyszalny przy pustym magazynku lub podczas przeładowania i nie gwarantuje zadania obrażeń graczowi chronionemu po odrodzeniu. Nie obraca postaci ani nie strzela za Ciebie."
+        },
+        {
+          "en": "You begin with your profession's full health: 100, or 125 for a Mercenary. The MK-14 has a range of 20 map units and deals 7 damage per hit: 15 hits defeat an unprotected opponent with 100 health, but a health present can increase that total. The other automatic weapons and SOSS-90 deal less damage than in the original RTR, so a fight lasts long enough to turn towards an attacker. Other weapons have their own damage, range and capacity, and Berserker and Mercenary protection can reduce damage. Shots stop at the first grounded opponent or blocking obstacle; hit detection uses simplified geometry rather than every detail of RTR. H announces your health, with the number first.",
+          "pl": "Zaczynasz z pełnym zdrowiem swojej profesji: 100 punktami, a jako Najemnik ze 125. MK-14 ma zasięg 20 jednostek mapy i zadaje 7 punktów obrażeń: 15 trafień pokonuje niechronionego przeciwnika ze 100 punktami zdrowia, ale prezent ze zdrowiem może zwiększyć tę wartość. Pozostałe bronie automatyczne i SOSS-90 zadają mniej obrażeń niż w oryginalnym RTR, dzięki czemu walka trwa na tyle długo, że zdążysz obrócić się w stronę atakującego. Pozostałe bronie mają własne obrażenia, zasięg i pojemność magazynka, a ochrona Berserkera i Najemnika może zmniejszyć obrażenia. Strzały zatrzymują się na pierwszym przeciwniku stojącym na ziemi lub przeszkodzie blokującej strzał; wykrywanie trafień korzysta z uproszczonej geometrii i nie odtwarza wszystkich szczegółów RTR. H odczytuje zdrowie, podając najpierw liczbę."
+        },
+        {
+          "en": "After a death, you respawn after eight seconds with your profession's full health, provided the match is running and, in Last Man Standing, you still have lives in this round. Death removes acquired weapons, ends poison and resets ammunition and clips. With professions, you again have Fists, Knife and your starting weapon, which is selected. In a match without professions, you again have MK-14, Fists and Knife, with Fists selected; press 1 for MK-14, 5 for Fists or 0 for Knife, or cycle with brackets. A new match or LMS round starts with the starting weapon selected. You have brief protection after spawning. Release held controls before playing again. A normal death preserves scores; leaving and rejoining does not.",
+          "pl": "Po śmierci odradzasz się po ośmiu sekundach z pełnym zdrowiem swojej profesji, jeśli mecz trwa, a w Last Man Standing masz jeszcze życia w tej rundzie. Śmierć usuwa zebraną broń, kończy zatrucie i resetuje amunicję oraz magazynki. W meczu z profesjami znów masz pięści, nóż i wybraną broń startową. W meczu bez profesji znów masz MK-14, pięści i nóż, z wybranymi pięściami; naciśnij 1 dla MK-14, 5 dla pięści lub 0 dla noża albo przełączaj broń nawiasami. Nowy mecz lub runda LMS zaczyna się z wybraną bronią startową. Po pojawieniu się masz krótką ochronę. Przed grą zwolnij przytrzymywane przyciski. Zwykła śmierć zachowuje wyniki; odejście i powrót nie."
+        },
+        {
+          "en": "After your death, world sounds become muffled and quieter until you respawn, with a smooth transition in both directions. Your own death sound remains clear. Speech, chat and menu sounds are unchanged; radar, target lock, locator and heartbeat are silent while you are dead. Spectators without a playing place hear the normal world mix. If the audio backend cannot apply a low-pass filter, world sounds still become quieter.",
+          "pl": "Po Twojej śmierci dźwięki świata stają się przytłumione i cichsze aż do odrodzenia, z płynnym przejściem w obie strony. Odgłos Twojej śmierci pozostaje wyraźny. Mowa, czat i dźwięki menu nie zmieniają się; radar, sygnał namierzenia, lokalizator i bicie serca milczą, gdy nie żyjesz. Obserwator bez miejsca gracza słyszy świat normalnie. Jeśli mechanizm audio nie obsługuje filtra dolnoprzepustowego, dźwięki świata nadal stają się cichsze."
+        },
+        {
+          "en": "A firearm shot that misses players and stops at a wall, pillar, map boundary or door within range produces a positional ricochet sound. Open original doors still stop shots. All ten numbered original recordings are selectable, and receiving clients use the same choice, with their own distance, direction and obstruction mix. Even your own impact is heard at its position. Fists, Knife, arrows, throwing knives, player hits, empty weapons and range exhaustion in open space do not produce ricochets. This is sound only: bullets do not bounce or deal extra damage. Ricochets are best effort and may be omitted under heavy network load so existing gameplay sounds keep priority.",
+          "pl": "Strzał z broni palnej, który nie trafia gracza i zatrzymuje się w zasięgu broni na ścianie, filarze, granicy mapy lub drzwiach, daje przestrzenny odgłos rykoszetu. Otwarte oryginalne drzwi nadal zatrzymują strzały. Losowane jest jedno z dziesięciu ponumerowanych oryginalnych nagrań, a odbierający klienci używają tego samego wyboru, z uwzględnieniem własnej odległości, kierunku i przeszkód. Uderzenie Twojego własnego strzału też słychać w miejscu trafienia. Pięści, nóż, strzały z łuku, noże do rzucania, trafienie gracza, pusta broń i wyczerpanie zasięgu w otwartej przestrzeni nie dają rykoszetów. To tylko dźwięk: pociski nie odbijają się i nie zadają dodatkowych obrażeń. Przy dużym obciążeniu sieci odgłosy rykoszetów mogą być pomijane, aby zachować pierwszeństwo dotychczasowych dźwięków gry."
+        },
+        {
+          "en": "In Team deathmatch, Shift+H reads living teammates in order of distance, nearest first, then dead teammates waiting to respawn, and your own health last. Enemies and departed inactive players are never listed. If a current complete snapshot is unavailable, you hear the waiting status instead of stale health.",
+          "pl": "W Deathmatchu drużynowym Shift+H odczytuje żywych sojuszników według odległości, od najbliższego, potem martwych oczekujących na odrodzenie, a na końcu Twoje zdrowie. Przeciwnicy i nieaktywni gracze, którzy odeszli, są pomijani. Jeśli brakuje aktualnego, kompletnego obrazu stanu, usłyszysz komunikat oczekiwania zamiast nieaktualnego zdrowia."
+        }
+      ]
+    },
+    {
+      "id": "lms",
+      "title": {
+        "en": "Last Man Standing",
+        "pl": "Last Man Standing"
+      },
+      "paragraphs": [
+        {
+          "en": "Last Man Standing is free-for-all, without teams. Each round starts with three lives per player. Each death costs one life, followed by the usual eight-second respawn while lives remain. After the third death you are out until the round ends: you can listen and use readouts, but cannot move, attack or be targeted by radar, locator or bots. H reads health followed by lives left; Shift+S reads each active player's rounds won and current lives.",
+          "pl": "Last Man Standing to gra każdy przeciwko każdemu, bez drużyn. Każdą rundę zaczynasz z trzema życiami. Śmierć zabiera jedno życie, a jeśli pozostały kolejne, odradzasz się po zwykłych ośmiu sekundach. Po trzeciej śmierci odpadasz do końca rundy: możesz słuchać i używać odczytów, lecz nie możesz chodzić, atakować ani być celem radaru, lokalizatora lub botów. H odczytuje zdrowie, a potem pozostałe życia; Shift+S podaje wygrane rundy i bieżące życia każdego aktywnego gracza."
+        },
+        {
+          "en": "The round ends when at most one eligible player still has lives. That survivor earns one round win; if nobody survives, the round is a draw with no point. The game announces the round number, life loss, elimination, winner and round score, or a draw. The first player to win the chosen number of rounds wins the match, and no further round starts.",
+          "pl": "Runda kończy się, gdy najwyżej jeden uprawniony gracz ma jeszcze życia. Ten, kto przetrwał, zdobywa jedną wygraną rundę; jeśli nie przetrwał nikt, jest remis bez punktu. Gra ogłasza numer rundy, utratę życia, odpadnięcie, zwycięzcę i wynik rund albo remis. Pierwszy gracz z wybraną liczbą wygranych rund wygrywa mecz i kolejna runda już nie rusza."
+        },
+        {
+          "en": "After the round result, the next round starts automatically after a ten-second pause confirmed by the host. Reconnection or a host change may extend this pause. Every current player, including the previous winner and waiting entrants, starts fresh: their profession's full health, three lives, starting weapons with the starting weapon selected, initial spawn positions and reset presents, dropped items and doors. Professions are kept. Inactive departed players are not restored. Joining during the pause still waits for this next round.",
+          "pl": "Po wyniku rundy następna zaczyna się automatycznie po dziesięciosekundowej przerwie potwierdzonej przez gospodarza. Ponowne połączenie lub zmiana gospodarza mogą ją wydłużyć. Każdy obecny gracz, także poprzedni zwycięzca i oczekujący nowi uczestnicy, zaczyna od nowa: pełne zdrowie swojej profesji, trzy życia, początkowa broń z wybraną bronią startową, startowe pozycje oraz zresetowane prezenty, upuszczone przedmioty i drzwi. Profesje pozostają bez zmian. Nieaktywni gracze, którzy odeszli, nie wracają. Dołączenie podczas przerwy także oznacza oczekiwanie na tę następną rundę."
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "title": {
+        "en": "Keyboard and mouse controls",
+        "pl": "Sterowanie klawiaturą i myszą"
+      },
+      "paragraphs": [
+        {
+          "en": "W: move forward.",
+          "pl": "W: ruch do przodu."
+        },
+        {
+          "en": "Up arrow: move forward.",
+          "pl": "Strzałka w górę: ruch do przodu."
+        },
+        {
+          "en": "S: move backward.",
+          "pl": "S: ruch do tyłu."
+        },
+        {
+          "en": "Down arrow: move backward.",
+          "pl": "Strzałka w dół: ruch do tyłu."
+        },
+        {
+          "en": "A: step left.",
+          "pl": "A: ruch w lewo."
+        },
+        {
+          "en": "D: step right.",
+          "pl": "D: ruch w prawo."
+        },
+        {
+          "en": "J: turn left by 1 degree; hold to accelerate.",
+          "pl": "J: obróć się o 1 stopień w lewo; przytrzymaj, aby przyspieszyć obrót."
+        },
+        {
+          "en": "Left arrow: turn left by 1 degree; hold to accelerate.",
+          "pl": "Strzałka w lewo: obróć się o 1 stopień w lewo; przytrzymaj, aby przyspieszyć obrót."
+        },
+        {
+          "en": "L: turn right by 1 degree; hold to accelerate.",
+          "pl": "L: obróć się o 1 stopień w prawo; przytrzymaj, aby przyspieszyć obrót."
+        },
+        {
+          "en": "Right arrow: turn right by 1 degree; hold to accelerate.",
+          "pl": "Strzałka w prawo: obróć się o 1 stopień w prawo; przytrzymaj, aby przyspieszyć obrót."
+        },
+        {
+          "en": "U: turn left by 45 degrees.",
+          "pl": "U: obróć się o 45 stopni w lewo."
+        },
+        {
+          "en": "O: turn right by 45 degrees.",
+          "pl": "O: obróć się o 45 stopni w prawo."
+        },
+        {
+          "en": "Shift+U: turn left by 90 degrees.",
+          "pl": "Shift+U: obróć się o 90 stopni w lewo."
+        },
+        {
+          "en": "Shift+O: turn right by 90 degrees.",
+          "pl": "Shift+O: obróć się o 90 stopni w prawo."
+        },
+        {
+          "en": "Q: turn to the previous cardinal direction (anticlockwise).",
+          "pl": "Q: obróć się do poprzedniego głównego kierunku świata (przeciwnie do ruchu wskazówek zegara)."
+        },
+        {
+          "en": "E: turn to the next cardinal direction (clockwise).",
+          "pl": "E: obróć się do następnego głównego kierunku świata (zgodnie z ruchem wskazówek zegara)."
+        },
+        {
+          "en": ",: turn around by 180 degrees.",
+          "pl": ",: obróć się o 180 stopni."
+        },
+        {
+          "en": "K: attack with the selected weapon.",
+          "pl": "K: atakuj wybraną bronią."
+        },
+        {
+          "en": "Left Ctrl: attack with the selected weapon.",
+          "pl": "Lewy Ctrl: atakuj wybraną bronią."
+        },
+        {
+          "en": "Right Ctrl: attack with the selected weapon.",
+          "pl": "Prawy Ctrl: atakuj wybraną bronią."
+        },
+        {
+          "en": "Space: jump.",
+          "pl": "Spacja: skocz."
+        },
+        {
+          "en": "Mouse left: turn left.",
+          "pl": "Ruch myszy w lewo: obracaj się w lewo."
+        },
+        {
+          "en": "Mouse right: turn right.",
+          "pl": "Ruch myszy w prawo: obracaj się w prawo."
+        },
+        {
+          "en": "Left mouse button: attack with the selected weapon.",
+          "pl": "Lewy przycisk myszy: atakuj wybraną bronią."
+        },
+        {
+          "en": "R: reload the selected firearm.",
+          "pl": "R: przeładuj wybraną broń palną."
+        },
+        {
+          "en": "Left Shift: reload the selected firearm.",
+          "pl": "Lewy Shift: przeładuj wybraną broń palną."
+        },
+        {
+          "en": "Right Shift: reload the selected firearm.",
+          "pl": "Prawy Shift: przeładuj wybraną broń palną."
+        },
+        {
+          "en": "Right mouse button: reload the selected firearm.",
+          "pl": "Prawy przycisk myszy: przeładuj wybraną broń palną."
+        },
+        {
+          "en": "Mouse wheel up: select the previous weapon.",
+          "pl": "Kółko myszy w górę: wybierz poprzednią broń."
+        },
+        {
+          "en": "Mouse wheel down: select the next weapon.",
+          "pl": "Kółko myszy w dół: wybierz następną broń."
+        },
+        {
+          "en": "[: select the previous weapon.",
+          "pl": "[: wybierz poprzednią broń."
+        },
+        {
+          "en": "]: select the next weapon.",
+          "pl": "]: wybierz następną broń."
+        },
+        {
+          "en": "1: select MK-14 (Soldier, Berserker, Mercenary) or Bow (Partisan).",
+          "pl": "1: wybierz MK-14 (Żołnierz, Berserker, Najemnik) lub łuk (Partyzant)."
+        },
+        {
+          "en": "2: select M-60 (Berserker, Mercenary) or Revolver (Partisan).",
+          "pl": "2: wybierz M-60 (Berserker, Najemnik) lub rewolwer (Partyzant)."
+        },
+        {
+          "en": "3: select SOSS-90.",
+          "pl": "3: wybierz SOSS-90."
+        },
+        {
+          "en": "4: select MG-4 (Mercenary) or Sniper rifle (Partisan).",
+          "pl": "4: wybierz MG-4 (Najemnik) lub snajperkę (Partyzant)."
+        },
+        {
+          "en": "5: select Fists.",
+          "pl": "5: wybierz pięści."
+        },
+        {
+          "en": "6: select Doom-90.",
+          "pl": "6: wybierz Doom-90."
+        },
+        {
+          "en": "7: select Shotgun.",
+          "pl": "7: wybierz strzelbę."
+        },
+        {
+          "en": "8: select MP-5 (Soldier, Berserker), Goliat (Mercenary) or Throwing knives (Partisan).",
+          "pl": "8: wybierz MP-5 (Żołnierz, Berserker), Goliata (Najemnik) lub noże do rzucania (Partyzant)."
+        },
+        {
+          "en": "9: select AK-47 (Soldier, Berserker, Mercenary).",
+          "pl": "9: wybierz AK-47 (Żołnierz, Berserker, Najemnik)."
+        },
+        {
+          "en": "0: select Knife.",
+          "pl": "0: wybierz nóż."
+        },
+        {
+          "en": "-: select M16 (Soldier, Berserker).",
+          "pl": "-: wybierz M16 (Żołnierz, Berserker)."
+        },
+        {
+          "en": "=: select MJ420 (Soldier).",
+          "pl": "=: wybierz MJ420 (Żołnierz)."
+        },
+        {
+          "en": "M: charge forward as a Berserker, or dodge left as a Partisan.",
+          "pl": "M: szarża do przodu jako Berserker albo odskok w lewo jako Partyzant."
+        },
+        {
+          "en": ".: dodge right as a Partisan.",
+          "pl": ".: odskok w prawo jako Partyzant."
+        },
+        {
+          "en": "H: read your health, out of your profession's maximum and with poisoning when professions are used; in Last Man Standing, also read lives left.",
+          "pl": "H: odczytaj swoje zdrowie, w meczu z profesjami wraz z maksimum profesji i informacją o zatruciu, a w Last Man Standing także pozostałe życia."
+        },
+        {
+          "en": "X: read only loaded ammunition and magazines.",
+          "pl": "X: odczytaj tylko amunicję w magazynku i liczbę magazynków."
+        },
+        {
+          "en": "Shift+X: read only the selected weapon's name.",
+          "pl": "Shift+X: odczytaj tylko nazwę wybranej broni."
+        },
+        {
+          "en": "B: read your coordinates rounded to whole map units, then the words your position.",
+          "pl": "B: odczytaj współrzędne zaokrąglone do pełnych jednostek, a potem słowa twoja pozycja."
+        },
+        {
+          "en": "Z: read your facing direction.",
+          "pl": "Z: odczytaj kierunek, w którym patrzysz."
+        },
+        {
+          "en": "V: hear the nearest living opponent's name, distance in whole metres and position as a sound, once every 15 seconds.",
+          "pl": "V: raz na 15 sekund usłysz nazwę, odległość w pełnych metrach i położenie najbliższego żywego przeciwnika jako dźwięk."
+        },
+        {
+          "en": "Shift+S: read active players' frags and deaths in Deathmatch, team scores in Team deathmatch, or rounds won and lives left in Last Man Standing, with each player's profession.",
+          "pl": "Shift+S: odczytaj zabójstwa i śmierci aktywnych graczy w Deathmatchu, wyniki drużyn w Deathmatchu drużynowym albo wygrane rundy i pozostałe życia w Last Man Standing, wraz z profesją każdego gracza."
+        },
+        {
+          "en": "Shift+H: read team health as a Team deathmatch player; otherwise turn 3D sound off or on. Team players change 3D sound in Ctrl+P.",
+          "pl": "Shift+H: jako gracz Deathmatcha drużynowego odczytaj zdrowie drużyny; w pozostałych przypadkach wyłącz lub włącz dźwięk 3D. Gracze drużynowi zmieniają dźwięk 3D w Ctrl+P."
+        }
+      ]
+    }
+  ]
+}

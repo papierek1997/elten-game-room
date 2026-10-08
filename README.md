@@ -17,6 +17,7 @@ będzie już znajomych.
 - [W co można zagrać](#w-co-można-zagrać)
 - [Stoły i wspólna gra](#stoły-i-wspólna-gra)
 - [Obsługa i pomoc](#obsługa-i-pomoc)
+- [Edytor map Deathmatcha](#edytor-map-deathmatcha)
 - [Widget i szybkie tworzenie stołów](#widget-i-szybkie-tworzenie-stołów)
 - [Powiadomienia](#powiadomienia)
 - [Dźwięki i gra w tle](#dźwięki-i-gra-w-tle)
@@ -232,6 +233,99 @@ Niektóre gry mają także osobiste ustawienia pod Ctrl+P, dostępne z menu
 stołu. Dotyczy to między innymi Axel Ponga, Audio Balla i Krowy.
 Są to ustawienia Twojego sposobu korzystania z gry, odrębne od wspólnego
 wariantu wybranego przez gospodarza.
+
+## Edytor map Deathmatcha
+
+W menu głównym, tuż przed Ustawieniami, znajdziesz „Edytor map Deathmatcha”.
+Możesz utworzyć nową mapę, otworzyć własny plik DAT albo otworzyć jedną
+z 41 oryginalnych map RTR jako kopię. Oryginały pozostają nienaruszone.
+Ten poradnik otworzysz też w samym edytorze: z listy „Jak tworzyć mapy”
+na starcie edytora albo klawiszem H na mapie.
+
+### Pierwsza mapa krok po kroku
+
+1. Wybierz „Nowa mapa”, wpisz nazwę, na przykład 20 na 20 pól, i zatwierdź.
+   Wszystkie pola są na początku puste (wartość -1, zwykłe podłoże).
+2. Wciśnij T i wybierz podłoże. Strzałki odtwarzają dźwięk kroków każdego
+   podłoża, Enter zatwierdza wybór.
+3. Spacja kładzie wybrane podłoże na polu, na którym stoisz. Chodź
+   strzałkami i wciskaj Spację na kolejnych polach.
+4. Większy obszar: stań w jednym rogu i wciśnij 1, przejdź do przeciwległego
+   rogu, wciśnij 2, a potem Enter. Prostokąt dostaje podłoże wybrane klawiszem
+   T. Enter niczego nie zatwierdza na mapie, tylko wypełnia prostokąt.
+5. Ściany to podłoże 0 (Ściana). Wybierz je klawiszem T i rysuj tak samo.
+6. Szybkie rysowanie: X wybiera podłoże i od razu włącza automatyczne
+   rysowanie. Puste pole pod kursorem i każde puste pole, na które wejdziesz,
+   dostaje to podłoże. Pól już pomalowanych nie zmienia. Z wyłącza rysowanie.
+7. D stawia drzwi, G dodaje dźwięk otoczenia. C odczytuje bieżące pole.
+8. Shift+C mówi, czy mapa ma osiem miejsc startowych i czy nadaje się do gry
+   przez sieć. Ctrl+S zapisuje mapę.
+
+Podłoża mają numery jak w oryginalnym RTR: gra nie nadaje im nazw. Zanim
+wybierzesz podłoże, odsłuchaj jego kroki w palecie.
+
+Przy tworzeniu stołu Deathmatcha zapisane mapy pojawiają się na końcu listy
+Mapa z dopiskiem „(moja mapa)” i zalecaną liczbą graczy. Treść wybranej mapy
+jest dołączana do stołu: pozostali gracze, także dołączający później, nie
+potrzebują Twojego pliku. Przy istniejącym stole można wrócić do tej samej
+mapy lub wybrać oryginalną; inną własną mapę albo zmieniony plik wybierz
+przy tworzeniu nowego stołu.
+
+### Wszystkie skróty edytora
+
+Nowa mapa wymaga nazwy, szerokości i wysokości w polach oraz liczby dodatkowych
+przedmiotów (od 0 do 128). Każdy wymiar może wynosić od 1 do 1001. Współrzędne
+zaczynają się od zera, więc mapa 20 na 20 ma zakres od 0 do 19 na obu osiach.
+
+- Strzałki przesuwają kursor o jedno pole; Ctrl ze strzałką — o dziesięć.
+  Strzałka w górę zwiększa Y. Home i End przenoszą na początek i koniec
+  bieżącego wiersza. Ruch odtwarza dźwięk podłoża lub drzwi; granica mapy
+  ma osobny sygnał. C odczytuje współrzędne, podłoże i obiekty.
+- T otwiera paletę: ściana 0, zwykłe podłoże -1 i materiały od 1 do 36.
+  Zmiana zaznaczenia odtwarza próbkę; Spacja powtarza odsłuch, Enter
+  zatwierdza wybór, a Escape wraca bez zmiany. Na mapie Spacja wstawia
+  wybrane podłoże.
+- X wybiera podłoże do automatycznego rysowania i od razu je włącza; puste
+  pole pod kursorem też dostaje to podłoże. Z włącza lub wyłącza automatyczne
+  rysowanie. Zmienia ono tylko pola o wartości -1, nie zamalowuje użytych
+  materiałów.
+- 1 i 2 ustawiają przeciwległe narożniki, a Enter wypełnia prostokąt.
+  Kropka wypełnia bieżący wiersz, przecinek — kolumnę. Średnik wypełnia
+  tylko pola -1 i podaje liczbę zmienionych pól. Wiersz i kolumna nie
+  przesuwają kursora.
+- M pozwala wpisać współrzędne. I zmienia wymiary mapy. Zmniejszenie wymaga
+  potwierdzenia liczby usuwanych pól i obiektów; anulowanie nic nie zmienia.
+- D wstawia lub usuwa drzwi. G wybiera dźwięk otoczenia z odsłuchem.
+  Delete lub R usuwa obiekty z bieżącego pola. Starsze obiekty kategorii
+  1–3 są zachowywane i odczytywane, ale nie można dodawać nowych.
+- L zmienia liczbę dodatkowych przedmiotów, a N — nazwę mapy. Ukośnik lub
+  Ctrl+O otwiera inną mapę; Ctrl+N tworzy nową. Zmiana nazwy mapy nie
+  zmienia nazwy już zapisanego pliku.
+- Shift+C podaje wymiary, liczbę dostępnych pól, największy połączony
+  obszar, zalecaną liczbę graczy oraz to, czy da się wyznaczyć osiem miejsc
+  startowych. Pokazuje też, czy mapa nadaje się do gry przez sieć, oraz
+  rozmiar skompresowanych danych i limit 3072 bajtów. Obowiązuje dodatkowo
+  limit 65536 pól; sama liczba pól nie określa rozmiaru danych. Mapę zbyt
+  dużą lub niedokończoną nadal można edytować i zapisać lokalnie.
+- Ctrl+Z cofa ostatnią zmianę. Historia obejmuje do 50 operacji; duże
+  wypełnienia i zmiany rozmiaru mogą wcześniej usunąć z niej najstarsze
+  pozycje. Ctrl+S zapisuje mapę. Escape przy niezapisanych zmianach daje
+  wybór: zapisz, odrzuć zmiany lub anuluj wyjście.
+- H otwiera ten poradnik. Tab przechodzi do przycisku operacji na mapie.
+  F1 otwiera wspólną pomoc, a F2/F3 oraz Shift+F2/F3 obsługują głośność tak
+  jak w innych oknach. Klawisze rysowania działają tylko przy fokusie na
+  polu mapy.
+
+### Pliki i limity
+
+Pliki trafiają do podkatalogu `rtr_maps` w lokalnych danych Power Games
+w bieżącym profilu ELTEN-a, nie do katalogu instalacyjnego. Komunikat po
+zapisie podaje pełną ścieżkę. Poprzednia wersja pozostaje w pliku `.dat.bak`.
+Plik tymczasowy jest sprawdzany przed zastąpieniem właściwej mapy. Mapy
+otwarte spoza tego katalogu są zapisywane jako lokalne kopie. Limit pliku
+wynosi 32 MiB, a liczba obiektów nie może przekroczyć 10000. Nieznane
+wartości pól i nierozpoznane fragmenty obiektów nie są automatycznie
+naprawiane; wczytanie podaje jedno podsumowanie ostrzeżeń.
 
 ## Widget i szybkie tworzenie stołów
 

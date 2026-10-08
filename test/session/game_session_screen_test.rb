@@ -1,10 +1,30 @@
 require_relative "../support/background_help_game_screen"
 
+class ManagedScreenSearch < GameRoomBots::AlphaBetaStrategy
+  class << self; attr_accessor :planning_threads; end
+
+  def initialize
+    super(max_depth: 2, node_limit: 128)
+  end
+
+  def choose(**arguments)
+    self.class.planning_threads << Thread.current
+    super
+  end
+end
+
+class ManagedScreenGame < GameRoomGames::FourInARow
+  def bot_strategy
+    @bot_strategy ||= ManagedScreenSearch.new
+  end
+end
+
 # The real GameScreen lifecycle with the new managed executor selected. Other
 # tests above exercise the unchanged non-native/realtime paths as well.
 $game_room_test_user = 'Alice'
 [:help, :covered].each do |mode|
-  h, screen = screen_fixture(GameRoomGames::FourInARow.new, bots: 1)
+  ManagedScreenSearch.planning_threads = []
+  h, screen = screen_fixture(ManagedScreenGame.new, bots: 1)
   screen.instance_variable_set(:@game_services, {transport: h.transports['Alice']})
   entered, finished, help = false, false, nil
   deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC) + 6
@@ -44,5 +64,7 @@ $game_room_test_user = 'Alice'
   assert(screen.instance_variable_get(:@session_runner).nil?, 'screen retained its executor')
   assert(h.transports['Alice'].instance_variable_get(:@session_feeds).empty?, 'screen leaked its subscription')
   assert(h.events('Alice').size == 2, 'both screen and runner moved the bot')
+  assert(ManagedScreenSearch.planning_threads.length == 1 && ManagedScreenSearch.planning_threads.none? { |thread| thread == Thread.current },
+    'bot planning did not run once on the managed worker')
 end
 puts 'GameScreen managed execution: foreground help, covered UI, single bot write and joined shutdown passed'

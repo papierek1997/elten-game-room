@@ -14,7 +14,8 @@ GameRoomBotNames::NAMES.each do |token, name|
     raise "Binary lobby bot announcement lost name" unless global.valid_encoding? && global.include?(name) && !global.include?("komputer")
   end
 end
-raise "Lost games during binary loading" unless registry.ids.length == 33
+raise "Lost games during binary loading" unless registry.ids.length == 34
+raise "Deathmatch was not loaded from binary sources" unless registry.ids.include?("deathmatch")
 raise "Audio Ball was not loaded from binary sources" unless registry.ids.include?("audio_ball")
 raise "Quiz Party was not loaded from binary sources" unless registry.ids.include?("quiz")
 raise "Mille Bornes was not loaded from binary sources" unless registry.ids.include?("mille_bornes")

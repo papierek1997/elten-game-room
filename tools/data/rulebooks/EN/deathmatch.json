@@ -1,0 +1,451 @@
+{
+  "source": "games/deathmatch.rb",
+  "sections": [
+    {
+      "id": "match",
+      "title": {
+        "en": "Starting and winning a match"
+      },
+      "paragraphs": [
+        {
+          "en": "Ctrl+O or Add a computer opens the level list; after adding, the game announces the computer's name and level once. The participant list does not show the level. Automatic replacements for departing humans use Impossible. Insane waits 0.5 seconds before firing at a newly seen target and chooses an aim error of up to 5 degrees either way. Hard waits 1.2 seconds and its aim error can reach 12 degrees either way. These aim errors are drawn again every 0.6 seconds; a bot fires only when its aim is within 3 degrees of that offset. Hard starts an attack with a 10% chance, checked once per new sighting, or returns fire against that opponent if they damaged it within the last 6 seconds. Normal behaves like Hard, but misses about 10% more often and turns and chases about 10% more slowly. Easy has 200 health, fires half as often as Hard, turns and chases 30% more slowly and hits about 40% less often. All levels approach opponents in the same way as Impossible; Hard, Normal and Easy do not flee from a nearby opponent."
+        },
+        {
+          "en": "When adding a computer in the waiting room, choose Easy, Normal, Hard, Insane or Impossible separately for each new computer. Normal is selected by default. Computers in older tables without a saved level still use Impossible, keeping the previous bot behaviour. Tables saved with the former Easy, Medium and Hard levels now show them as Hard, Insane and Impossible. The chosen level stays with that computer through replay and a host change. Cancelling the choice adds no computer."
+        },
+        {
+          "en": "Deathmatch is a real-time shooting game for two to eight players, with three modes: Deathmatch, Team deathmatch and Last Man Standing. You can play with people, bots or both. In Deathmatch everyone plays for themselves, and defeating an opponent earns one frag. The first player to reach the chosen frag limit wins; with no limit, frags never end the match."
+        },
+        {
+          "en": "When creating the table, choose the mode and its limit. Deathmatch offers 10, 20, 50 or 100 frags, or No limit, anyone can join a match in progress. Team deathmatch offers 5, 10 or 20 team frags; Last Man Standing offers 5, 10 or 20 rounds to win. Each mode defaults to 10. Only the selected mode's limit is shown. At least two players are needed to start; observers do not count. The owner can use End game to end an unlimited match; there is no automatic time or inactivity winner."
+        },
+        {
+          "en": "Team deathmatch has two teams, as in the original RTR. With an even number of players, the table owner confirms both teams of equal size before the start, using Change team or Choose teams randomly. With an odd number, players are placed automatically so that the teams differ by one person. A late entrant joins the smaller team. Your shots cannot hurt teammates: they pass through them. This differs from the original RTR, where friendly fire was possible. Every frag counts for your team, and the first team to reach the frag limit wins."
+        },
+        {
+          "en": "In Deathmatch and Team deathmatch, dying does not remove frags or eliminate you. Shift+S reads active players' frags and deaths in Deathmatch, each team's members and frags in Team deathmatch, and rounds won and lives left in Last Man Standing. Departed inactive players are omitted. Final results remain available after the match and are not changed by later departures. An unfinished match cannot be saved for later."
+        }
+      ]
+    },
+    {
+      "id": "joining",
+      "title": {
+        "en": "Joining a match already in progress"
+      },
+      "paragraphs": [
+        {
+          "en": "You may enter the room during a match and watch first. Use Join game to play, including after returning to the room. There are at most eight playing places. Your own inactive or computer-controlled place is preferred, then another inactive place, then a new place below eight. Unlimited Deathmatch can also replace a bot when all eight places exist; an active human is never displaced. Merely entering the room does not join the match."
+        },
+        {
+          "en": "Press Ctrl+P at the table, before or during a match, to open Deathmatch settings. Choose a category, then press Tab to reach its options. You can change 3D sound, read weapon names with your own speech synthesis, and configure arena keys. Save applies your personal choices immediately; Cancel leaves them unchanged. The match continues while the settings are open, but your arena controls are inactive."
+        },
+        {
+          "en": "The keys listed here are defaults. Open Ctrl+P and choose Key configuration to change movement, turning, attack, jump, reload, weapon selection and profession ability keys. Information shortcuts such as X, B, V and Shift+S remain fixed."
+        },
+        {
+          "en": "Every joining or returning human starts fresh: zero frags, zero deaths and zero rounds won, and chooses a profession again. Wait for admission to be confirmed before using the arena. Other players keep their positions and scores; the match is not restarted. A Team deathmatch entrant joins the smaller active team without rearranging everyone else. In Last Man Standing, entrants during a round or its ten-second pause wait until the next round and hear an announcement. During a join or departure the match pauses briefly until the host confirms the change."
+        },
+        {
+          "en": "If at least three humans are active immediately before someone leaves, their character and current score are removed without a replacement bot. With exactly two active humans, a bot takes over the departing player's character, score and remaining lives. This applies to late entrants too. A human taking over that place later still starts fresh. Departure handling is automatic; ownership transfer and closing the table keep their existing controls."
+        }
+      ]
+    },
+    {
+      "id": "professions",
+      "title": {
+        "en": "Professions"
+      },
+      "paragraphs": [
+        {
+          "en": "After confirming a profession with Enter, or choosing Soldier with Escape, focus returns to the arena field immediately. This also applies when choosing again after rejoining or at the start of an LMS round; you can move or attack without closing the window."
+        },
+        {
+          "en": "In a new match, every human player chooses a profession before their first spawn: Soldier, Berserker, Partisan or Mercenary. A list appears in the game window. Up and Down arrows read each profession with a one-sentence summary, and Enter confirms. Soldier is selected first, and Escape also chooses Soldier. Moving to chat or another control chooses nothing; the list waits until you return. Until you confirm, you are not spawned: you cannot move or be hit, the radar and the V locator do not find you, and the match continues for everyone else. Your profession stays for the whole match, including respawns and Last Man Standing rounds. Leaving and joining again, or joining a match in progress, means choosing again. Bots are always Soldiers. In a match started by an earlier version of the game, there is no choice and everyone plays as a Soldier."
+        },
+        {
+          "en": "Shift+S says each player's profession after their name, or Choosing a profession while they are still choosing. H reads your health out of your profession's maximum, for example 125 out of 125 for a Mercenary, and adds Poisoned while you are poisoned. The in-game help lists ability keys only when your profession has an ability."
+        },
+        {
+          "en": "Fists, Knife, SOSS-90, Doom-90 and Shotgun are common to all professions. Soldier also uses MK-14, MP-5, AK-47, M16 and MJ420; Berserker uses MK-14, M-60, MP-5, AK-47 and M16; Mercenary uses MK-14, M-60, MG-4, Goliat and AK-47; Partisan uses Bow, Revolver, Sniper rifle and Throwing knives, without automatic weapons. You start with Fists, Knife and your starting weapon selected: the Bow for a Partisan, the MK-14 for everyone else. Each weapon keeps its number key, and a profession weapon takes a key left free by weapons that profession cannot use: 1 MK-14 or Bow, 2 M-60 or Revolver, 3 SOSS-90, 4 MG-4 or Sniper rifle, 5 Fists, 6 Doom-90, 7 Shotgun, 8 MP-5, Goliat or Throwing knives, 9 AK-47, 0 Knife, minus M16 and equals MJ420. A key without a weapon for your profession does nothing. Brackets and the mouse wheel cycle only through weapons you own. In Ctrl+P, each weapon key lists the weapon it selects for each profession."
+        },
+        {
+          "en": "Soldier: 100 health, speed 6 metres per second, and a health present adds 25. A balanced fighter with assault rifles and no special ability."
+        },
+        {
+          "en": "Berserker: 100 health and speed 6 metres per second, but a health present adds only 5. Reload time is 20% shorter below 75 health, 50% shorter below 50 health and 70% shorter below 30 health; your health when the reload starts decides. Below 50 health you take 20% less damage, rounded up to a whole number, and only you hear your heartbeat. Fists and Knife deal 25% more damage. Each kill restores 40 health below 10 health, 30 below 40, 20 below 100 and 10 otherwise, and gives 3 seconds of rage with 20% more speed; other players hear the roar at your position."
+        },
+        {
+          "en": "The Berserker heartbeat keeps its pitch and speeds up as health falls. Each recorded beat plays in full, without looping the original multi-beat recording. It stops at 50 health or more and after death."
+        },
+        {
+          "en": "The interval between heartbeat starts decreases linearly from 0.85 seconds at 49 health to 0.33 seconds at 1 health, checked again before each beat. The sound is centered, follows your game volume and also stops while the client is paused."
+        },
+        {
+          "en": "Berserker charge: with Fists or Knife selected, press M to dash 5 map units forward in 0.2 seconds, once every 8 seconds. A wall, door or obstacle stops the charge early, and you cannot attack while charging. Other players hear the stomp. During the charge and for 0.5 seconds after it you take half damage, rounded up. If the charge brings you within 1.5 map units of an opponent with a clear line between you, the nearest such opponent is stunned and cannot attack for 0.5 seconds; both of you hear a cartoon stun sound at their position. One charge stuns at most one opponent once. You can also charge to escape. If the charge is not ready, you hold another weapon or you are in the air, you hear the reason and nothing happens."
+        },
+        {
+          "en": "Partisan: 100 health, speed 7.1 metres per second, and a health present adds 25 and also cures poison. Press M to dodge left or period to dodge right: you move 5 map units sideways, relative to your facing direction, in 0.2 seconds. Both directions share one 4-second cooldown. A wall or obstacle stops the dodge early, and you cannot fire during it. You hear a jump sound at the start and your normal landing step at the end. If the dodge is not ready or you are in the air, you hear the reason and nothing happens."
+        },
+        {
+          "en": "The Bow is the Partisan's starting weapon: 30 damage plus poison, range 40, one arrow every 2.5 seconds, 30 arrows in total and no reload; a present adds 10 arrows. You hear the bow being drawn when the next arrow is ready, including when you switch to a ready bow. An arrow is not instant: it flies at 30 map units per second, about 1.2 seconds over its full range, so a moving target can leave its path. Walls, doors, obstacles and the map boundary stop it with their own impact sound. You hear the same flight sound whether the arrow will hit or miss, timed so that it ends on the arrival. Poison is applied only when the arrow arrives."
+        },
+        {
+          "en": "Revolver: 37 damage, range 25, a shot every 0.7 seconds, 6 rounds per cylinder, 36 in total and a 2.5-second reload; a present adds 3 cylinders. Sniper rifle: 49 damage, range 70, a shot every 1.95 seconds, 5 rounds per magazine, 20 in total and a 4.3-second reload; a present adds 3 magazines. The sniper rifle does not fire while you move or dodge, so stand still to shoot; turning is allowed. Its shot can be heard about twice as far away as other guns. Throwing knives: 40 damage, range 15, a throw every 0.6 seconds, 5 knives at hand, 15 in total and 1 second to take the next five; a present adds 15 knives. The throw makes a whoosh that other players hear, and a knife hit has its own stab sound. Arrows and throwing knives never produce ricochets. The four Partisan weapons have their own empty click."
+        },
+        {
+          "en": "A Bow hit poisons the target for 10 seconds: 5 damage every 2 seconds, 25 damage in total. Another hit restarts the 10 seconds instead of adding a second poison, so poison never lasts longer than 10 seconds. Poison works against every profession; a Berserker below 50 health and an entrenched Mercenary also take reduced poison damage, 4 instead of 5. A poison kill gives the Partisan who shot the arrow the frag and the kill message and, in Last Man Standing, costs the victim a life, exactly like a normal kill. The victim hears You are poisoned when hit and The poison has ended when it is cured or runs out, and H adds Poisoned. Only the poisoning Partisan hears each poison tick, coming from the victim's position, which helps tracking. When poison runs out naturally after its last damage, the victim and that Partisan hear a short sound. Death, respawn, a health present collected by a poisoned Partisan or the poisoning Partisan leaving the match also end the poison. There are no assists."
+        },
+        {
+          "en": "Mercenary: 125 health, speed 4.8 metres per second, and a health present adds 25. Repeat weapon presents give him twice as much ammunition. After standing in place for 1 second, with turning allowed, he entrenches and takes 25% less damage, rounded up to a whole number; other players hear the entrenching sound at his position. Moving, jumping or respawning ends the entrenchment."
+        },
+        {
+          "en": "Other players hear footsteps and landings fade to silence over a distance that depends on the walker's profession: 30 map units for a Soldier or Berserker, 40 for a Mercenary and 21 for a Partisan. Footsteps up close are equally loud. The radar still detects a Partisan as usual. In a match without professions, everyone's footsteps use the Soldier distance."
+        },
+        {
+          "en": "Some weapon changes apply to everyone, also in matches without professions. Fists and Knife reach 5 map units. Doom-90 deals 25 damage, holds 50 rounds per magazine, 450 in total, and fires every 0.5 seconds. MG-4 starts with 5 magazines and a repeat present adds 5 more. The former Uncle-Susi is now called Goliat: 15 damage, a shot every 0.13 seconds, 100 rounds per magazine, 300 in total, a 3.2-second reload and range 40. With professions, MG-4 and Goliat belong only to the Mercenary."
+        }
+      ]
+    },
+    {
+      "id": "maps",
+      "title": {
+        "en": "Choosing a map and listening to its surroundings"
+      },
+      "paragraphs": [
+        {
+          "en": "When creating a table, maps saved in the Deathmatch map editor appear after the originals with the label (my map). Their content travels with the table, so other players and late entrants do not need the creator's file. Shift+C in the editor reports online availability and the compressed size against a 3072-byte limit; maps also need at most 65536 cells and eight valid spawn positions. To use a different custom map or an edited file, create a new table."
+        },
+        {
+          "en": "The Map option offers 41 maps: 39 original RTR maps, Clocktower wider and Arena (legacy), the earlier Power Games arena. Clocktower wider is a separate variant with widened narrow passages; the original Clocktower is unchanged. Maps are listed alphabetically by their original names. Each entry shows its recommended player count or range; for example, Clocktower recommends 2 to 6 players. This is advice, not a restriction on joining. If names repeat, the source filename appears in parentheses to distinguish them. The default is the original RTR Arena, not Arena (legacy). The tiny test maps sizemap and squaremap are no longer offered because they are too cramped for normal combat. Previously started matches using these maps can still be loaded."
+        },
+        {
+          "en": "Compare footstep echolocation on Clocktower and Clocktower wider."
+        },
+        {
+          "en": "Footsteps follow the imported floor material and use the available original RTR recordings; materials without a matching recording use a fallback footstep. Maps also play positional ambience where the original recordings are available. Not every original ambient sound is included. Other players' footsteps become louder as they approach and fade to silence at long distances."
+        },
+        {
+          "en": "With headphones, 3D sound (HRTF, using ELTEN's Steam Audio) places world sounds around your head. Sounds behind you are slightly quieter and duller. A moving sound glides to its new direction over 50 milliseconds instead of jumping, and sounds closer than 3 map units are drawn gradually towards the centre of your head, so a single step beside you no longer sounds like a big leap. It is on by default. Shift+H toggles it in Deathmatch, Last Man Standing and for observers; Team deathmatch players use Ctrl+P instead, because their Shift+H reads team health. The choice is remembered. Your own shots and reloads stay centred, but your ricochets come from the impact position. Without Steam Audio, stereo panning is used, with quieter, lower sounds behind you."
+        },
+        {
+          "en": "Echolocation of my footsteps adds directional reflections from nearby walls and closed doors to your own footsteps and landings. In a corridor, each side wall produces its own reflection; open doorways let sound through. This is not radar and adds no key for making a sound while standing still. In Ctrl+P, choose Sound to turn echolocation off or set Echo strength to 0, 3, 6, 9 or 12 dB; it is on by default at +6 dB. Changes apply immediately after Save. Echolocation works independently of the 3D sound switch, but also needs Steam Audio. Without that engine, or with echolocation off, your own footsteps keep their previous centred sound. Other players' sounds, your shots and reloads are unchanged."
+        },
+        {
+          "en": "Wall echoes can be brightened for dull floor recordings to make nearby walls easier to hear, without changing the original footstep, closed-door echoes or your Echo strength setting."
+        },
+        {
+          "en": "Sounds from behind walls and pillars are muffled: a wall one map unit thick makes them about a quarter quieter and duller, and thicker walls muffle them more, but a wall never silences them completely. A closed door muffles about half as much as such a wall; an open door does not muffle at all. Walls and doors never muffle radar pings or the V locator sound."
+        },
+        {
+          "en": "The port includes automatic doors and collectible presents, but does not recreate every RTR interaction. Other map objects are still noninteractive scenery. Imported ambience remains separate from presents; missing original door recordings use the default door sounds."
+        }
+      ]
+    },
+    {
+      "id": "doors",
+      "title": {
+        "en": "Automatic doors"
+      },
+      "paragraphs": [
+        {
+          "en": "Original door passages start closed. Walking into a door opens it automatically and lets you pass immediately; there is no separate interaction key and no need to wait for the opening sound. Doors close by themselves after about 1.616 seconds in this port. This approximates 101 original updates at 16 ms each, not a measured fixed RTR time."
+        },
+        {
+          "en": "Standing in a doorway or passing through an already open door does not restart its closing timer. Closed doors block the aiming radar; open doors do not. However, ordinary shots stop at original door cells even while the door is open. This unusual distinction follows the inspected RTR shooting logic."
+        }
+      ]
+    },
+    {
+      "id": "presents",
+      "title": {
+        "en": "Presents, health and found weapons"
+      },
+      "paragraphs": [
+        {
+          "en": "The map determines the number of present slots, from 0 to 128. The first random presents appear after more than 30 seconds of a new match. A collected present is replaced after more than 30 seconds, with a newly chosen position and reward. Several presents may share the same position. Maps with zero slots, including Arena (legacy), have no presents or death drops."
+        },
+        {
+          "en": "Move to within less than two map units of a present to collect it automatically, even during a jump. No pickup key is needed. A health present adds 25 health, or 5 for a Berserker, and can raise your health above your profession's maximum; it is not a full heal. Ordinary presents do not grant armour, extra speed or double damage."
+        },
+        {
+          "en": "A weapon present unlocks its weapon without selecting it automatically. Collecting the same firearm again adds that weapon's own number of clips, not rounds to the loaded magazine; a Mercenary receives twice as many. Presents of Fists or Knife disappear without a reward. With professions, a random weapon present gives a weapon from the collecting player's profession, decided at pickup from the present's shared code, so different professions can receive different weapons from the same present. A dropped weapon that your profession cannot use is neither collected by you nor announced to you. In a match without professions, random presents use weapon IDs 0 through 11, so Goliat is not an ordinary random reward there."
+        },
+        {
+          "en": "On maps with present slots, a defeated player can leave their selected weapon at the death position, rounded to the map grid. This reuses a present slot and may replace a present already there; it does not add an extra slot."
+        }
+      ]
+    },
+    {
+      "id": "arena",
+      "title": {
+        "en": "Moving and finding opponents"
+      },
+      "paragraphs": [
+        {
+          "en": "The selected map determines the layout and floor surfaces. Solid walls and obstacles block movement and shots. Walking into a wall or the map boundary plays the original RTR wall-contact sound. When you walk into a wall at an angle, you slide along it at full speed instead of slowing down; the original RTR stops you instead. Use headphones to follow footsteps and gunshots around you."
+        },
+        {
+          "en": "Hold W or Up arrow to move forward, S or Down arrow to move backward, A to step left, and D to step right. These directions are relative to where you are facing. With J or Left arrow, one press turns exactly 1 degree left; with L or Right arrow, it turns exactly 1 degree right. Holding these keys starts continuous turning after 0.12 seconds, accelerating from 90 to 459 degrees per second over the next 0.5 seconds and then keeping that speed. Releasing the key or changing direction resets the acceleration. U turns left by 45 degrees; O turns right by 45 degrees. Holding U or O keeps turning in 45-degree steps at about 185 degrees per second; Shift+U and Shift+O use 90-degree steps at that same speed. Q turns to the next cardinal direction anticlockwise; E turns to the next cardinal direction clockwise. These are absolute directions, not relative 90-degree turns: from 45 degrees, Q faces north and E faces east. A comma turns you around by exactly 180 degrees, for example from 1 to 181 degrees or from 50 to 230 degrees."
+        },
+        {
+          "en": "When a held J, L, Left arrow or Right arrow brings a hittable opponent into your line of fire, the game briefly pauses the turn for 0.195 seconds, then resumes from the slow turning speed. It does not snap your aim to the opponent. A quick tap remains a precise one-degree adjustment. This brake does not affect the mouse or U, O, Q and E turns. Turning off Aim assist in the General category of Ctrl+P removes this brake, the acceleration and the target-lock signal: J, L and the arrows then turn 1 degree per press and, when held, at a steady 185 degrees per second after 0.12 seconds, and the ordinary radar ping keeps playing while you aim."
+        },
+        {
+          "en": "Movement speed is six metres per second for a Soldier or Berserker, 7.1 for a Partisan and 4.8 for a Mercenary; Berserker rage adds 20%. Moving diagonally does not make you faster."
+        },
+        {
+          "en": "On Windows, move the mouse left or right to turn, and press or hold the left mouse button to fire. The right mouse button reloads the selected firearm. Scroll the mouse wheel up to select the previous weapon and down to select the next. Keyboard controls remain available. Mouse input is released when you leave the arena field, open help or chat, or switch to another window. Release a held mouse button before returning to play."
+        },
+        {
+          "en": "While you are dead and the arena field still has focus, the mouse stays captured, including while waiting for the next LMS round. Mouse movement, clicks and wheel input are discarded, not queued for respawn. Chat, help, menus and another window still release the mouse. After respawn, release any held mouse button and press it again to act."
+        },
+        {
+          "en": "Press B to hear your coordinates rounded to whole map units, followed by the words your position, and Z to hear your facing direction. North is 0 degrees, east is 90 degrees, south is 180 degrees and west is 270 degrees. After each U, O, Shift+U, Shift+O, Q, E or comma turn, the game names the nearest of eight compass directions, such as north-east; a new turn interrupts the previous announcement. Press V to hear the nearest living opponent's name and distance in whole metres, together with a positional sound at their location. With 3D sound it comes from the opponent's direction around you; with stereo panning it comes from the left or right and sounds lower when the opponent is behind you. It becomes quieter with distance. Turn toward the opponent and aim before firing."
+        },
+        {
+          "en": "You can use the V locator once every 15 seconds. If you press V sooner, it announces how many seconds remain, rounded up, without revealing an opponent or playing the locator sound. The wait starts only after a successful readout; finding no living opponents does not start it. Death and respawn do not reset this wait."
+        },
+        {
+          "en": "Game controls work only while the arena field has focus. Typing in chat or using another control does not move, turn or fire your weapon. When returning to the arena, release any held game keys and press them again. The match continues while you use chat."
+        }
+      ]
+    },
+    {
+      "id": "combat",
+      "title": {
+        "en": "Firing, reloading and returning after a death"
+      },
+      "paragraphs": [
+        {
+          "en": "The death effect lowers world volume to 30% and applies a 500 Hz low-pass filter over 0.25 seconds. Normal sound returns over 0.3 seconds after respawn. If a wall already causes a lower filter cutoff, that lower cutoff remains; the effects do not add a second filter to the same voice."
+        },
+        {
+          "en": "You start with Fists, Knife and your profession's starting weapon, which is selected. Press [ to select the previous owned weapon or ] to select the next; selection wraps around and skips weapons you have not found. Each weapon keeps its own loaded ammunition and clip count. A newly found weapon is announced but does not replace the weapon in your hands. Press X to hear only loaded ammunition and magazines, for example: 50 ammunition, 2 magazines. Press Shift+X to hear only the selected weapon's name. Melee weapons need no ammunition. Weapons also have default keys, independent of the order in which you find them. The Professions chapter lists them for each profession. In a match without professions you start with the MK-14, and the keys are 1 MK-14, 2 M-60, 3 SOSS-90, 4 MG-4, 5 Fists, 6 Doom-90, 7 Shotgun, 8 MP-5, 9 AK-47, 0 Knife, minus M16, equals MJ420. Use the number row above the letters without modifiers. Selecting an unavailable weapon does nothing."
+        },
+        {
+          "en": "Selecting a weapon with the number row, brackets or mouse wheel plays its recorded name. Goliat and the Partisan weapons have no recorded name, so the game speaks their name and ammunition instead. A new selection interrupts the previous name. If game sounds are muted or Read weapon names with my own speech synthesis is enabled in Ctrl+P, the game speaks the weapon name and ammunition instead."
+        },
+        {
+          "en": "Use K, Left Ctrl, Right Ctrl or the left mouse button to attack with the selected weapon. Hold the control for automatic fire. SOSS-90, Doom-90, Shotgun and the four Partisan weapons fire once per press: release and press again after the weapon is ready. With Fists or Knife, hold briefly to complete one swing, then release before the next attack. Releasing too soon cancels the swing."
+        },
+        {
+          "en": "Ammunition is finite. The MK-14 starts with 50 loaded rounds and a clip count of 4: the current magazine and three spares. The announced Clips value includes the current magazine, so 1 means no spare reload remains. Press R, Left Shift, Right Shift or the right mouse button to reload a firearm whose magazine is not full; this requires more than 1 clip and consumes one clip. That weapon cannot fire until its reload finishes. You may select another weapon during reloading; each weapon's reload and cooldown continue while it is put away. Duplicate firearm presents replenish clips for that specific weapon."
+        },
+        {
+          "en": "Weapon timings use the port's existing approximation of 16 ms per original update. For example, MK-14 shots are 160 ms apart and reloading takes 3216 ms; a melee swing needs about 144 ms before it hits. These are port timings, not measurements of RTR's adaptive update clock. The original post-shot change of facing direction is not reproduced."
+        },
+        {
+          "en": "Press Space to jump once. While airborne, you can move and turn, but cannot fire and ordinary shots pass beneath you. Walls and pillars still block movement. You hear a jump sound and a footstep on landing. A short recovery follows landing before you can jump again. Release Space and press it again for the next jump; holding it does not repeat jumps."
+        },
+        {
+          "en": "Each visible, living, grounded opponent has a separate directional radar ping: in front of you, up to 90 degrees to either side and 40 map units away; behind you, up to 10 units away. Walls, pillars and closed doors block detection. All qualifying opponents can be heard at once, each at their own position. Turning toward one centers that ping. Front pings become quieter with each whole unit of distance, but remain audible at 40 units. Within 20 degrees of your facing direction, each front ping gradually speeds up from one pulse every 0.304 seconds to one every 0.12 seconds as you turn toward it. Rear pings are muffled, keep their original pitch and repeat every 0.304 seconds. The ping indicates direction, not exact aim or weapon reach: each weapon keeps its own shooting range, and a front enemy ping sounds lower when that opponent is beyond the selected weapon's range. In Team deathmatch, opponents use the enemy ping and each teammate uses a separate friend ping with the same front and rear detection rules and intervals; V locates only opponents. The radar works while reloading, empty or jumping. Other players' reloading is quieter than their other weapon sounds and is inaudible from 36 map units."
+        },
+        {
+          "en": "When an opponent is on your line of fire within the selected weapon's range, a distinct target-lock signal replaces only that opponent's radar ping. Other opponents and teammates keep their own pings. Lock repeats every 0.15 seconds, even beyond the radar's 40-unit range. Walls, pillars and doors that block shots prevent lock; teammates, dead players and airborne players are excluded. Lock describes aim, not weapon readiness: it can sound with an empty magazine or during reload, and does not guarantee damage against respawn protection. It neither turns your character nor fires for you."
+        },
+        {
+          "en": "You begin with your profession's full health: 100, or 125 for a Mercenary. The MK-14 has a range of 20 map units and deals 7 damage per hit: 15 hits defeat an unprotected opponent with 100 health, but a health present can increase that total. The other automatic weapons and SOSS-90 deal less damage than in the original RTR, so a fight lasts long enough to turn towards an attacker. Other weapons have their own damage, range and capacity, and Berserker and Mercenary protection can reduce damage. Shots stop at the first grounded opponent or blocking obstacle; hit detection uses simplified geometry rather than every detail of RTR. H announces your health, with the number first."
+        },
+        {
+          "en": "After a death, you respawn after eight seconds with your profession's full health, provided the match is running and, in Last Man Standing, you still have lives in this round. Death removes acquired weapons, ends poison and resets ammunition and clips. With professions, you again have Fists, Knife and your starting weapon, which is selected. In a match without professions, you again have MK-14, Fists and Knife, with Fists selected; press 1 for MK-14, 5 for Fists or 0 for Knife, or cycle with brackets. A new match or LMS round starts with the starting weapon selected. You have brief protection after spawning. Release held controls before playing again. A normal death preserves scores; leaving and rejoining does not."
+        },
+        {
+          "en": "After your death, world sounds become muffled and quieter until you respawn, with a smooth transition in both directions. Your own death sound remains clear. Speech, chat and menu sounds are unchanged; radar, target lock, locator and heartbeat are silent while you are dead. Spectators without a playing place hear the normal world mix. If the audio backend cannot apply a low-pass filter, world sounds still become quieter."
+        },
+        {
+          "en": "A firearm shot that misses players and stops at a wall, pillar, map boundary or door within range produces a positional ricochet sound. Open original doors still stop shots. All ten numbered original recordings are selectable, and receiving clients use the same choice, with their own distance, direction and obstruction mix. Even your own impact is heard at its position. Fists, Knife, arrows, throwing knives, player hits, empty weapons and range exhaustion in open space do not produce ricochets. This is sound only: bullets do not bounce or deal extra damage. Ricochets are best effort and may be omitted under heavy network load so existing gameplay sounds keep priority."
+        },
+        {
+          "en": "In Team deathmatch, Shift+H reads living teammates in order of distance, nearest first, then dead teammates waiting to respawn, and your own health last. Enemies and departed inactive players are never listed. If a current complete snapshot is unavailable, you hear the waiting status instead of stale health."
+        }
+      ]
+    },
+    {
+      "id": "lms",
+      "title": {
+        "en": "Last Man Standing"
+      },
+      "paragraphs": [
+        {
+          "en": "Last Man Standing is free-for-all, without teams. Each round starts with three lives per player. Each death costs one life, followed by the usual eight-second respawn while lives remain. After the third death you are out until the round ends: you can listen and use readouts, but cannot move, attack or be targeted by radar, locator or bots. H reads health followed by lives left; Shift+S reads each active player's rounds won and current lives."
+        },
+        {
+          "en": "The round ends when at most one eligible player still has lives. That survivor earns one round win; if nobody survives, the round is a draw with no point. The game announces the round number, life loss, elimination, winner and round score, or a draw. The first player to win the chosen number of rounds wins the match, and no further round starts."
+        },
+        {
+          "en": "After the round result, the next round starts automatically after a ten-second pause confirmed by the host. Reconnection or a host change may extend this pause. Every current player, including the previous winner and waiting entrants, starts fresh: their profession's full health, three lives, starting weapons with the starting weapon selected, initial spawn positions and reset presents, dropped items and doors. Professions are kept. Inactive departed players are not restored. Joining during the pause still waits for this next round."
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "title": {
+        "en": "Keyboard and mouse controls"
+      },
+      "paragraphs": [
+        {
+          "en": "W: move forward."
+        },
+        {
+          "en": "Up arrow: move forward."
+        },
+        {
+          "en": "S: move backward."
+        },
+        {
+          "en": "Down arrow: move backward."
+        },
+        {
+          "en": "A: step left."
+        },
+        {
+          "en": "D: step right."
+        },
+        {
+          "en": "J: turn left by 1 degree; hold to accelerate."
+        },
+        {
+          "en": "Left arrow: turn left by 1 degree; hold to accelerate."
+        },
+        {
+          "en": "L: turn right by 1 degree; hold to accelerate."
+        },
+        {
+          "en": "Right arrow: turn right by 1 degree; hold to accelerate."
+        },
+        {
+          "en": "U: turn left by 45 degrees."
+        },
+        {
+          "en": "O: turn right by 45 degrees."
+        },
+        {
+          "en": "Shift+U: turn left by 90 degrees."
+        },
+        {
+          "en": "Shift+O: turn right by 90 degrees."
+        },
+        {
+          "en": "Q: turn to the previous cardinal direction (anticlockwise)."
+        },
+        {
+          "en": "E: turn to the next cardinal direction (clockwise)."
+        },
+        {
+          "en": ",: turn around by 180 degrees."
+        },
+        {
+          "en": "K: attack with the selected weapon."
+        },
+        {
+          "en": "Left Ctrl: attack with the selected weapon."
+        },
+        {
+          "en": "Right Ctrl: attack with the selected weapon."
+        },
+        {
+          "en": "Space: jump."
+        },
+        {
+          "en": "Mouse left: turn left."
+        },
+        {
+          "en": "Mouse right: turn right."
+        },
+        {
+          "en": "Left mouse button: attack with the selected weapon."
+        },
+        {
+          "en": "R: reload the selected firearm."
+        },
+        {
+          "en": "Left Shift: reload the selected firearm."
+        },
+        {
+          "en": "Right Shift: reload the selected firearm."
+        },
+        {
+          "en": "Right mouse button: reload the selected firearm."
+        },
+        {
+          "en": "Mouse wheel up: select the previous weapon."
+        },
+        {
+          "en": "Mouse wheel down: select the next weapon."
+        },
+        {
+          "en": "[: select the previous weapon."
+        },
+        {
+          "en": "]: select the next weapon."
+        },
+        {
+          "en": "1: select MK-14 (Soldier, Berserker, Mercenary) or Bow (Partisan)."
+        },
+        {
+          "en": "2: select M-60 (Berserker, Mercenary) or Revolver (Partisan)."
+        },
+        {
+          "en": "3: select SOSS-90."
+        },
+        {
+          "en": "4: select MG-4 (Mercenary) or Sniper rifle (Partisan)."
+        },
+        {
+          "en": "5: select Fists."
+        },
+        {
+          "en": "6: select Doom-90."
+        },
+        {
+          "en": "7: select Shotgun."
+        },
+        {
+          "en": "8: select MP-5 (Soldier, Berserker), Goliat (Mercenary) or Throwing knives (Partisan)."
+        },
+        {
+          "en": "9: select AK-47 (Soldier, Berserker, Mercenary)."
+        },
+        {
+          "en": "0: select Knife."
+        },
+        {
+          "en": "-: select M16 (Soldier, Berserker)."
+        },
+        {
+          "en": "=: select MJ420 (Soldier)."
+        },
+        {
+          "en": "M: charge forward as a Berserker, or dodge left as a Partisan."
+        },
+        {
+          "en": ".: dodge right as a Partisan."
+        },
+        {
+          "en": "H: read your health, out of your profession's maximum and with poisoning when professions are used; in Last Man Standing, also read lives left."
+        },
+        {
+          "en": "X: read only loaded ammunition and magazines."
+        },
+        {
+          "en": "Shift+X: read only the selected weapon's name."
+        },
+        {
+          "en": "B: read your coordinates rounded to whole map units, then the words your position."
+        },
+        {
+          "en": "Z: read your facing direction."
+        },
+        {
+          "en": "V: hear the nearest living opponent's name, distance in whole metres and position as a sound, once every 15 seconds."
+        },
+        {
+          "en": "Shift+S: read active players' frags and deaths in Deathmatch, team scores in Team deathmatch, or rounds won and lives left in Last Man Standing, with each player's profession."
+        },
+        {
+          "en": "Shift+H: read team health as a Team deathmatch player; otherwise turn 3D sound off or on. Team players change 3D sound in Ctrl+P."
+        }
+      ]
+    }
+  ]
+}

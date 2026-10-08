@@ -106,7 +106,262 @@
       "mille_end_speed_limit",
       "mille_extra_tank",
       "mille_end_counterflow",
-      "mille_instant_repair"
+      "mille_instant_repair",
+      "deathmatch_step1",
+      "deathmatch_step2",
+      "deathmatch_shot",
+      "deathmatch_reload",
+      "deathmatch_empty",
+      "deathmatch_hit",
+      "deathmatch_death",
+      "rtr_voice_player_pain2",
+      "rtr_voice_player_pain3",
+      "rtr_voice_player_death2",
+      "rtr_voice_ai1_pain1",
+      "rtr_voice_ai1_pain2",
+      "rtr_voice_ai1_pain3",
+      "rtr_voice_ai1_death1",
+      "rtr_voice_ai1_death2",
+      "rtr_voice_ai2_pain1",
+      "rtr_voice_ai2_pain2",
+      "rtr_voice_ai2_pain3",
+      "rtr_voice_ai2_death1",
+      "rtr_voice_ai2_death2",
+      "rtr_voice_ai3_pain1",
+      "rtr_voice_ai3_pain2",
+      "rtr_voice_ai3_pain3",
+      "rtr_voice_ai3_death1",
+      "rtr_voice_ai3_death2",
+      "rtr_voice_ai4_pain1",
+      "rtr_voice_ai4_pain2",
+      "rtr_voice_ai4_pain3",
+      "rtr_voice_ai4_death1",
+      "rtr_voice_ai4_death2",
+      "rtr_voice_ai5_pain1",
+      "rtr_voice_ai5_pain2",
+      "rtr_voice_ai5_pain3",
+      "rtr_voice_ai5_death1",
+      "rtr_voice_ai5_death2",
+      "rtr_voice_ai6_pain1",
+      "rtr_voice_ai6_pain2",
+      "rtr_voice_ai6_pain3",
+      "rtr_voice_ai6_death1",
+      "rtr_voice_ai6_death2",
+      "rtr_voice_ai7_pain1",
+      "rtr_voice_ai7_pain2",
+      "rtr_voice_ai7_pain3",
+      "rtr_voice_ai7_death1",
+      "rtr_voice_ai7_death2",
+      "rtr_voice_radio4_pain1",
+      "rtr_voice_radio4_pain2",
+      "rtr_voice_radio4_pain3",
+      "rtr_voice_radio4_death1",
+      "rtr_voice_radio4_death2",
+      "rtr_voice_radio5_pain1",
+      "rtr_voice_radio5_pain2",
+      "rtr_voice_radio5_pain3",
+      "rtr_voice_radio5_death1",
+      "rtr_voice_radio5_death2",
+      "deathmatch_spawn",
+      "deathmatch_bump",
+      "deathmatch_radar",
+      "deathmatch_locate",
+      "deathmatch_radar_friend",
+      "deathmatch_radar_back",
+      "deathmatch_locate_back",
+      "deathmatch_radar_friend_back",
+      "deathmatch_target_lock",
+      "deathmatch_charge_stomp",
+      "deathmatch_berserker_roar",
+      "deathmatch_heartbeat_loop",
+      "deathmatch_heartbeat_beat",
+      "deathmatch_poison_expired",
+      "deathmatch_bow_ready",
+      "deathmatch_arrow_flight",
+      "deathmatch_arrow_flight_hit",
+      "deathmatch_arrow_wall",
+      "deathmatch_dodge",
+      "deathmatch_empty_click",
+      "deathmatch_sniper_shot",
+      "deathmatch_sniper_reload",
+      "deathmatch_revolver_shot",
+      "deathmatch_revolver_reload",
+      "deathmatch_throwing_knife_throw",
+      "deathmatch_throwing_knife_hit",
+      "deathmatch_entrench",
+      "deathmatch_stun",
+      "deathmatch_jump",
+      "rtr_door_default_open",
+      "rtr_door_default_close",
+      "rtr_door_default_loop",
+      "rtr_door_adoor_open",
+      "rtr_door_adoor_close",
+      "rtr_door_adoor_loop",
+      "rtr_door_hdoor_open",
+      "rtr_door_hdoor_close",
+      "rtr_door_hdoor_loop",
+      "rtr_door_jbdoor1_open",
+      "rtr_door_jbdoor1_close",
+      "rtr_door_jbdoor1_loop",
+      "rtr_door_rdoor_open",
+      "rtr_door_rdoor_close",
+      "rtr_door_rdoor_loop",
+      "rtr_door_sdoor_open",
+      "rtr_door_sdoor_close",
+      "rtr_door_sdoor_loop",
+      "rtr_present_health_loop",
+      "rtr_present_health_take",
+      "rtr_present_weapon_loop",
+      "rtr_present_weapon_take",
+      "rtr_present_spawn",
+      "rtr_weapon_name_mk14",
+      "rtr_weapon_name_m60",
+      "rtr_weapon_name_soss90",
+      "rtr_weapon_name_mg4",
+      "rtr_weapon_name_fists",
+      "rtr_weapon_name_doom90",
+      "rtr_weapon_name_shotgun",
+      "rtr_weapon_name_mp5",
+      "rtr_weapon_name_ak47",
+      "rtr_weapon_name_knife",
+      "rtr_weapon_name_m16",
+      "rtr_weapon_name_mj420",
+      "rtr_weapon_name_uncle_susi",
+      "rtr_weapon_name_bow",
+      "rtr_weapon_name_revolver",
+      "rtr_weapon_name_sniper",
+      "rtr_weapon_name_throwing_knives",
+      "rtr_weapon_1_fire",
+      "rtr_weapon_1_reload",
+      "rtr_weapon_1_empty",
+      "rtr_weapon_2_fire",
+      "rtr_weapon_2_reload",
+      "rtr_weapon_2_empty",
+      "rtr_weapon_3_fire",
+      "rtr_weapon_3_reload",
+      "rtr_weapon_3_empty",
+      "rtr_weapon_5_fire",
+      "rtr_weapon_5_reload",
+      "rtr_weapon_5_empty",
+      "rtr_weapon_6_fire",
+      "rtr_weapon_6_reload",
+      "rtr_weapon_6_empty",
+      "rtr_weapon_7_fire",
+      "rtr_weapon_7_reload",
+      "rtr_weapon_7_empty",
+      "rtr_weapon_8_fire",
+      "rtr_weapon_8_reload",
+      "rtr_weapon_8_empty",
+      "rtr_weapon_10_fire",
+      "rtr_weapon_10_reload",
+      "rtr_weapon_10_empty",
+      "rtr_weapon_11_fire",
+      "rtr_weapon_11_reload",
+      "rtr_weapon_11_empty",
+      "rtr_weapon_12_fire",
+      "rtr_weapon_12_reload",
+      "rtr_weapon_12_empty",
+      "rtr_weapon_0_draw",
+      "rtr_weapon_1_draw",
+      "rtr_weapon_2_draw",
+      "rtr_weapon_3_draw",
+      "rtr_weapon_5_draw",
+      "rtr_weapon_6_draw",
+      "rtr_weapon_7_draw",
+      "rtr_weapon_8_draw",
+      "rtr_weapon_10_draw",
+      "rtr_weapon_11_draw",
+      "rtr_weapon_12_draw",
+      "rtr_weapon_9_draw",
+      "rtr_weapon_4_fire",
+      "rtr_weapon_4_fire2",
+      "rtr_weapon_4_fire3",
+      "rtr_weapon_9_fire",
+      "rtr_weapon_9_fire2",
+      "rtr_weapon_9_fire3",
+      "rtr_rico_1",
+      "rtr_rico_2",
+      "rtr_rico_3",
+      "rtr_rico_4",
+      "rtr_rico_5",
+      "rtr_rico_6",
+      "rtr_rico_7",
+      "rtr_rico_8",
+      "rtr_rico_9",
+      "rtr_rico_10",
+      "deathmatch_boundary",
+      "deathmatch_step_2_1",
+      "deathmatch_step_2_2",
+      "deathmatch_step_3_1",
+      "deathmatch_step_3_2",
+      "deathmatch_step_4_1",
+      "deathmatch_step_4_2",
+      "deathmatch_step_5_1",
+      "deathmatch_step_5_2",
+      "deathmatch_step_6_1",
+      "deathmatch_step_6_2",
+      "deathmatch_step_7_1",
+      "deathmatch_step_7_2",
+      "deathmatch_step_8_1",
+      "deathmatch_step_8_2",
+      "deathmatch_step_9_1",
+      "deathmatch_step_9_2",
+      "deathmatch_step_10_1",
+      "deathmatch_step_10_2",
+      "deathmatch_step_11_1",
+      "deathmatch_step_11_2",
+      "deathmatch_step_12_1",
+      "deathmatch_step_12_2",
+      "deathmatch_step_13_1",
+      "deathmatch_step_13_2",
+      "deathmatch_step_14_1",
+      "deathmatch_step_14_2",
+      "deathmatch_step_15_1",
+      "deathmatch_step_15_2",
+      "deathmatch_step_16_1",
+      "deathmatch_step_16_2",
+      "deathmatch_step_17_1",
+      "deathmatch_step_17_2",
+      "deathmatch_step_18_1",
+      "deathmatch_step_18_2",
+      "deathmatch_step_19_1",
+      "deathmatch_step_19_2",
+      "deathmatch_step_20_1",
+      "deathmatch_step_20_2",
+      "deathmatch_step_21_1",
+      "deathmatch_step_21_2",
+      "deathmatch_step_22_1",
+      "deathmatch_step_22_2",
+      "deathmatch_step_36_1",
+      "deathmatch_step_36_2",
+      "deathmatch_ambient_airloop",
+      "deathmatch_ambient_birdsoutside",
+      "deathmatch_ambient_ventil",
+      "deathmatch_ambient_alarm2",
+      "deathmatch_ambient_scifi1",
+      "deathmatch_ambient_siren1",
+      "deathmatch_ambient_marching1",
+      "deathmatch_ambient_alarm1",
+      "deathmatch_ambient_farfclub",
+      "deathmatch_ambient_nearaclub",
+      "deathmatch_ambient_inclub",
+      "deathmatch_ambient_jb2",
+      "deathmatch_ambient_fdoor1",
+      "deathmatch_ambient_jb1",
+      "deathmatch_ambient_jm1",
+      "deathmatch_ambient_jmbath",
+      "deathmatch_ambient_bdoor1",
+      "deathmatch_ambient_crowd1",
+      "deathmatch_ambient_400",
+      "deathmatch_ambient_sobj1",
+      "deathmatch_ambient_sobj2",
+      "deathmatch_ambient_sobj3",
+      "deathmatch_ambient_sobj4",
+      "deathmatch_ambient_sobj5",
+      "deathmatch_ambient_sobj6",
+      "deathmatch_ambient_sobj7",
+      "deathmatch_ambient_sobj8",
+      "deathmatch_ambient_sobj9"
     ]
   }
 }
@@ -140,6 +395,8 @@ require_relative "lib/game_room_changelog"
 require_relative "lib/game_room_screens"
 require_relative "lib/game_option_editor"
 require_relative "lib/audio_ball/settings"
+require_relative "lib/deathmatch/settings"
+require_relative "lib/deathmatch/map_editor/library"
 require_relative "lib/invitation_repository"
 require_relative "lib/invitation_notifications"
 require_relative "lib/table_watch_runtime"
@@ -227,6 +484,7 @@ class EltenGameRoom < Program
     _("Saved games"),
     _("Leaderboards"),
     _("Statistics"),
+    _("Deathmatch map editor"),
     _("Settings"),
     _("Game rules"),
     _("README"),
@@ -718,18 +976,24 @@ class EltenGameRoom < Program
     when 4
       show_statistics
     when 5
-      show_settings
+      show_deathmatch_map_editor
     when 6
-      show_rules_library
+      show_settings
     when 7
-      show_readme
+      show_rules_library
     when 8
+      show_readme
+    when 9
       show_changelog
     end
   end
 
   def game_local_services
     {server_tables: @server_tables, transport: @transport}
+  end
+
+  def show_deathmatch_map_editor
+    GameRoomDeathmatch::MapEditor::Library.new(self).wait
   end
 
   def show_leaderboards
@@ -1688,9 +1952,11 @@ class EltenGameRoom < Program
     return if !available.include?(action)
     return if action == :remove_bot && !GameRoomParticipants.includes?(state.room.bots, participant)
 
+    level = choose_computer_level(state.game) if action == :add_bot
+    return nil if level == :cancelled
     result = run_network_task(action == :add_bot ? _("Adding computer") : _("Removing computer")) do
       if action == :add_bot
-        @lobby.add_bot(row, snapshot: state.room)
+        add_room_computer(row, state, level)
       else
         @lobby.remove_bot(row, snapshot: state.room, participant: participant)
       end
@@ -1699,7 +1965,39 @@ class EltenGameRoom < Program
     alert(_("This table is full.")) if status == :full
     alert(_("This table is no longer available.")) if status == :closed
     alert(_("Create a new table to add named computers.")) if status == :old_room
+    if status == :updated && level
+      alert(state.game.computer_added_announcement(result.snapshot.bots.last, level))
+    end
     result
+  end
+
+  def add_room_computer(row, state, level)
+    return @lobby.add_bot(row, snapshot: state.room) unless level
+    room = @lobby.snapshot_for(row, force: true)
+    return :closed unless room
+    return :stale unless GameRoomParticipants.same?(@lobby.owner_of(room.table), Session.name)
+    return :stale if @lobby.playing?(room.table) || !room.table['resume_save_id'].to_s.empty?
+    @lobby.add_bot(room.table, snapshot: room) do |current, bots, participant|
+      options = state.game.options_from_json(current['game_options'])
+      JSON.generate(state.game.options_with_computer(options, bots: bots, participant: participant, level: level))
+    end
+  end
+
+  def choose_computer_level(game)
+    choices = game.computer_level_choices
+    return nil if choices.empty?
+    selected = :cancelled
+    list = ListBox.new(choices.map(&:label), header: GameRoomContent.utf8(_("Computer level")),
+      index: choices.index { |choice| choice.value == game.default_computer_level } || 0, quiet: true)
+    accept, cancel = Button.new(_("Accept")), Button.new(_("Cancel"))
+    form = GameRoomUI::Form.new([list, accept, cancel], program: self, quiet: true)
+    form.accept_button, form.cancel_button = accept, cancel
+    form.hide(accept)
+    form.hide(cancel)
+    accept.on(:press) { selected = choices.fetch(list.index).value; form.resume }
+    cancel.on(:press) { form.resume }
+    form.wait
+    selected
   end
 
   def change_observer_mode(row, action, participant = nil)
@@ -2291,6 +2589,23 @@ class EltenGameRoom < Program
     end
     @game_room_settings = game_room_settings.merge('audio_ball' => updated)
     @audio_ball_preferences = updated.freeze
+  end
+
+  def deathmatch_preferences
+    GameRoomDeathmatch::Preferences.normalize(game_room_settings['deathmatch'])
+  end
+
+  def show_deathmatch_settings(tick: nil, clock: -> { Process.clock_gettime(Process::CLOCK_MONOTONIC) })
+    updated = GameRoomDeathmatch::Settings.new(deathmatch_preferences, hrtf: deathmatch_hrtf?,
+      program: self, tick: tick, clock: clock).wait
+    return unless updated
+    update_game_room_settings do |state|
+      state['deathmatch'] = updated.fetch(:preferences)
+      state['deathmatch_hrtf'] = updated.fetch(:hrtf)
+      state
+    end
+    @game_room_settings = game_room_settings.merge('deathmatch' => updated.fetch(:preferences),
+      'deathmatch_hrtf' => updated.fetch(:hrtf))
   end
 
   def build_widget_control
@@ -3090,6 +3405,7 @@ class EltenGameRoom < Program
     previous = state.room.table["game_options"].to_s
     options = configure_game_options(state.game, initial_options: state.game.options_from_json(previous), submit_label: _("Save changes"))
     return false if options == nil
+    options = state.game.table_options_after_edit(state.game.options_from_json(previous), options)
     # Editing an unrelated option must not throw away the accepted line-up.
     participants = state.room.game_participants
     assignment = state.game.prepared_team_assignment(state.game.options_from_json(previous), players: participants)
@@ -3166,6 +3482,20 @@ class EltenGameRoom < Program
 
   def game_room_sound_volume(name)
     GameRoomPreferences.sound_volume(game_room_settings, name)
+  end
+
+  def deathmatch_hrtf?
+    game_room_settings['deathmatch_hrtf'] != false
+  end
+
+  def save_deathmatch_hrtf(enabled)
+    update_game_room_settings do |state|
+      state['deathmatch_hrtf'] = enabled == true
+      state
+    end
+    @game_room_settings = game_room_settings.merge('deathmatch_hrtf' => enabled == true)
+  rescue StandardError => error
+    Log.warning("ELTEN Game Room could not save the 3D sound setting: #{error.class}: #{error.message}") if defined?(Log)
   end
 
   def adjust_game_room_volume(key, reader: nil, writer: nil)
