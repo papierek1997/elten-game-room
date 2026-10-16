@@ -128,7 +128,7 @@ module GameRoomDeathmatch
       true
     end
 
-    def update(snapshot, viewer:, paused:, radar_paused: paused)
+    def update(snapshot, viewer:, paused:, radar_paused: paused, frame_aim_target: nil)
       return unless @loaded
       return silence unless snapshot
       stop_weapon_names unless viewer == @viewer
@@ -141,7 +141,7 @@ module GameRoomDeathmatch
         return silence(preserve_death: true)
       end
       @doors.apply_state(@closed_door_state) if @doors && !@doors.apply_state(snapshot['d'])
-      update_aim(radar_paused)
+      update_aim(radar_paused, frame_aim_target)
       @ambient_active = !radar_paused
       @world_active = !radar_paused
       @arrows_active = true

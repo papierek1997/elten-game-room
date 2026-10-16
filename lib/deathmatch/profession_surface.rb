@@ -1,5 +1,6 @@
 require_relative 'professions'
 require_relative 'combat_state'
+require_relative 'progression'
 
 module GameRoomDeathmatch
   using GameRoomLocalization::Translations
@@ -8,13 +9,25 @@ module GameRoomDeathmatch
     attr_accessor :on_choice
 
     def initialize
-      super([
+      @descriptions = [
         GameRoomContent.utf8(_('Soldier. Balanced fighter with assault rifles.')),
         GameRoomContent.utf8(_('Berserker. Stronger at low health, heals on kills and charges with melee weapons.')),
         GameRoomContent.utf8(_('Partisan. Fast, quiet fighter with a poisonous bow and sideways dodges.')),
         GameRoomContent.utf8(_('Mercenary. More health and ammunition, slower movement and protection when stationary.'))
-      ], header: GameRoomContent.utf8(_('Choose a profession')), index: 0, quiet: true)
+      ]
+      super(@descriptions.dup, header: GameRoomContent.utf8(_('Choose a profession')), index: 0, quiet: true)
+      self.progression_level = 1
       on(:select) { @on_choice&.call(Professions::IDS[index]) }
+    end
+
+    def progression_level=(level)
+      return if @progression_level == level
+      @progression_level = level
+      self.options = @descriptions.each_with_index.map do |description, index|
+        required = Progression::PROFESSION_LEVELS.fetch(Professions::IDS.fetch(index))
+        required <= level.to_i ? description : description + ' ' +
+          (GameRoomContent.utf8(_('Available from level %{level}.')) % {level: required})
+      end
     end
 
     def key_processed(key)
@@ -31,6 +44,16 @@ module GameRoomDeathmatch
   end
 
   module ProfessionSurface
+    def present_progression(profile, notice)
+      @choice.progression_level = profile&.fetch(:profession_level, nil) || profile&.dig(:main, :level) || 1 if @choice
+      speak(notice, stop: false) if notice && !notice.empty?
+    end
+
+    def profession_locked(profession)
+      level = Progression::PROFESSION_LEVELS.fetch(profession)
+      speak(GameRoomContent.utf8(_('This profession is available from level %{level}.')) % {level: level})
+    end
+
     private
 
     def choosing?

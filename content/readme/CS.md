@@ -302,6 +302,42 @@ Přiřazení vlastních zkratek popisuje [kapitola o widgetu](#vlastní-zkratky-
 
 ## Pomoc s vývojem programu
 
+Zvláštní testovací balíček může v nastavení Deathmatche obsahovat kategorii
+Vývojářské nástroje. Nastavení otevřete u stolu Deathmatche klávesami Ctrl+P.
+Kategorii vidí jen hostitel testovacího stolu, před zápasem nebo po jeho skončení.
+Volí zde počáteční hlavní a sezónní úroveň a může odemknout všechna povolání
+pro účastníky příštího zápasu. Uložit změní i nastavení již vytvořeného stolu
+a zapamatuje volby pro další stoly. Zrušit změny zahodí.
+Vývojářský režim ELTENu není potřeba. Běžná vydání tyto nástroje
+neobsahují; balíček s nimi vzniká pouze na výslovnou žádost správce projektu.
+
+V Deathmatchi pod Ctrl+P v kategorii Pokročilé možnosti upravíte otáčení
+klávesnicí: úhel krátkého stisku, prodlevu před plynulým otáčením, počáteční
+a maximální rychlost i dobu zrychlování. Tyto volby platí jen pro vás.
+Asistence při zaměření soupeře zastaví otáčení nejvýše na 300 ms. Pokud šipku stále
+držíte, otáčení pak pokračuje. Když soupeř zmizí ze zaměřovače, přestávka
+skončí dříve. Skok na místě už probíhající přestávku nepřeruší ani neprodlouží
+a dopad na zem ji nespustí znovu. Asistence pohybujícího se soupeře nesleduje. Přebíjení Shiftem
+nepřeruší již zahájený pohyb ani otáčení. Skákajícího soupeře stále uslyšíte
+na radaru, ale bez zvuku přesného zaměření.
+
+Při přidávání počítače v Deathmatchi můžete vybrat
+„Tréninkový (uhýbá, neútočí)“. Tento bot hledá lidského soupeře, uhýbá
+z jeho palebné linie a občas vyskočí, ale nikdy neútočí.
+Ostatní obtížnosti nadále vybírají běžné boty. Počítač přidáte před začátkem
+zápasu pomocí Ctrl+O nebo nabídky stolu.
+
+Pokud zakladatel stolu nemá přístup k tabulkám XP Deathmatche nebo k nim tato
+verze hry ještě není připojena, vydání s vývojářskými nástroji vytvoří testovací
+stůl. Program na to upozorní při vytvoření i připojení. Bez přístupu k tabulkám
+vydání bez těchto nástrojů Deathmatch nespustí, ani při vstupu k testovacímu stolu.
+S přístupem k tabulkám se můžete připojit k testovacímu stolu i bez nástrojů.
+Testovací XP platí jen pro danou hru a nemění skutečné XP ani žebříčky.
+Bez dalších nastavení všichni začínají na hlavní i sezónní úrovni 1, bez
+odemčení dalších povolání. Klávesa G v herním poli přečte váš postup.
+Běžné stoly vyžadují přístup k tabulkám XP. Při chybě spojení je nutné pokus
+opakovat; režim zápasu se tím nemění.
+
 ### Hlášení chyb a návrhů
 
 Připomínky můžete posílat do skupiny programu v ELTENu nebo přes [hlášení na GitHubu](https://github.com/papierek1997/elten-game-room/issues). Při chybě nejvíce pomůže:

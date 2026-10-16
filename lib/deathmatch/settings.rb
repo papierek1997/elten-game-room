@@ -68,14 +68,18 @@ module GameRoomDeathmatch
 
     def _(text); GameRoomContent.utf8(super(text)); end
 
-    def initialize(values, hrtf:, program:, tick: nil, clock: -> { Process.clock_gettime(Process::CLOCK_MONOTONIC) })
+    def initialize(values, hrtf:, program:, tick: nil, clock: -> { Process.clock_gettime(Process::CLOCK_MONOTONIC) },
+      additional_sections: [])
       @values, @hrtf, @program = Preferences.normalize(values), hrtf != false, program
       @tick, @clock = tick, clock
+      @additional_sections = additional_sections
     end
 
     def wait
-      categories = ListBox.new([_('General'), _('Sound'), _('Key configuration'), _('Character voices')], header: _('Deathmatch settings'), quiet: true)
-      assist = CheckBox.new(_('Aim assist (pause and lock signal when aiming with the keyboard)'), checked: @values['aim_assist'])
+      categories = ListBox.new([_('General'), _('Sound'), _('Key configuration'), _('Character voices'), _('Advanced options')] +
+        @additional_sections.map(&:label), header: _('Deathmatch settings'), quiet: true)
+      assist = ListBox.new([_('Pause and lock signal'), _('Lock signal only'), _('Off')],
+        index: @values['aim_assist'] ? (@values['aim_brake'] ? 0 : 1) : 2, header: _('Aim assist'), quiet: true)
       match_log = CheckBox.new(_('Match log (beta)'), checked: @values['match_log'])
       hrtf = CheckBox.new(_('3D sound (HRTF)'), checked: @hrtf)
       echo = CheckBox.new(_('Echolocation of my footsteps'), checked: @values['echo'])
@@ -90,16 +94,40 @@ module GameRoomDeathmatch
       restore = Button.new(_('Restore default keys'))
       save, cancel = Button.new(_('Save')), Button.new(_('Cancel'))
       character_voices = character_voice_fields
-      groups = [[assist, match_log], [hrtf, echo, strength, voice], [actions, restore], character_voices.values]
+      turning = turning_fields
+      reset_turning = Button.new(_('Restore default turning settings'))
+      reset_turning.on(:press) do
+        turning.each do |key, field|
+          value = TurnSettings::DEFAULTS.fetch(key)
+          key == 'turn_step' ? field.index = TurnSettings::STEPS.index(value) : field.set_text(value.to_s)
+        end
+        speak(_('Default turning settings restored.'))
+      end
+      groups = [[assist, match_log], [hrtf, echo, strength, voice], [actions, restore], character_voices.values,
+        turning.values + [reset_turning]]
+      groups.concat(@additional_sections.map(&:fields))
       form = GameRoomUI::Form.new([categories] + groups.drop(1).flatten + [assist, match_log, save, cancel], program: @program, quiet: true)
       form.accept_button, form.cancel_button = save, cancel
       accepted = false
-      save.on(:press) { accepted = true; form.resume }
-      cancel.on(:press) { form.resume }
       refresh = -> do
         groups.flatten.each { |field| form.hide(field) }
         groups.fetch(categories.index).each { |field| form.show(field) }
       end
+      save.on(:press) do
+        values, invalid = read_turning(turning)
+        if invalid
+          categories.index = 4
+          refresh.call
+          form.index = turning.fetch(invalid)
+          form.focus
+          speak(_('Enter a speed from 1 to 720 degrees per second, an acceleration time from 0 to 3 seconds and a hold delay from 0 to 500 milliseconds. Maximum speed cannot be lower than initial speed. Zero disables the corresponding delay or acceleration.'), stop: false)
+        else
+          @values.merge!(values)
+          accepted = true
+          form.resume
+        end
+      end
+      cancel.on(:press) { form.resume }
       categories.on(:move) { refresh.call }
       actions.on(:select) do
         edit_keys(Preferences::ACTIONS.keys.fetch(actions.index))
@@ -119,17 +147,44 @@ module GameRoomDeathmatch
       stop_preview
       return nil unless accepted
       @values['weapon_name_voice'] = voice.checked ? 'speech' : 'samples'
-      @values['aim_assist'] = assist.checked == true
+      @values['aim_assist'] = assist.index != 2
+      @values['aim_brake'] = assist.index == 0
       @values['match_log'] = match_log.checked == true
       @values['echo'] = echo.checked == true
       @values['echo_strength'] = Preferences::ECHO_STRENGTHS.fetch(strength.index)
       @values['character_voices'] = character_voices.to_h do |profession, field|
         [profession, CharacterVoices::BY_PROFESSION.fetch(profession).fetch(field.index)]
       end
-      {preferences: Preferences.normalize(@values), hrtf: hrtf.checked == true}
+      result = {preferences: Preferences.normalize(@values), hrtf: hrtf.checked == true}
+      unless @additional_sections.empty?
+        result[:additional_settings] = @additional_sections.each_with_object({}) { |section, values| values.merge!(section.values) }
+      end
+      result
     end
 
     private
+
+    def turning_fields
+      {'turn_step' => ListBox.new(TurnSettings::STEPS.map(&:to_s), header: _('Degrees per short key press'),
+          index: TurnSettings::STEPS.index(@values['turn_step']), quiet: true),
+        'turn_start_speed' => EditBox.new(_('Initial turning speed (degrees per second)'), text: @values['turn_start_speed'].to_s),
+        'turn_max_speed' => EditBox.new(_('Maximum turning speed (degrees per second)'), text: @values['turn_max_speed'].to_s),
+        'turn_ramp' => EditBox.new(_('Time to maximum speed (seconds; 0 for immediate)'), text: @values['turn_ramp'].to_s),
+        'turn_hold_delay_ms' => EditBox.new(_('Delay before continuous turning (milliseconds)'), text: @values['turn_hold_delay_ms'].to_s)}
+    end
+
+    def read_turning(fields)
+      values = {'turn_step' => TurnSettings::STEPS.fetch(fields.fetch('turn_step').index)}
+      fields.each do |key, field|
+        next if key == 'turn_step'
+        number = Float(field.text.strip.tr(',', '.'), exception: false)
+        range = TurnSettings.range(key)
+        return [nil, key] unless number && number.finite? && range.cover?(number)
+        values[key] = number
+      end
+      return [nil, 'turn_max_speed'] if values['turn_max_speed'] < values['turn_start_speed']
+      [values, nil]
+    end
 
     def character_voice_fields
       labels = [_('Character voice: Soldier'), _('Character voice: Berserker'),

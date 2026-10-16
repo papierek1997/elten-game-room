@@ -30,7 +30,7 @@ v7['keys']['forward'] = [0x54]
 v7['keys']['backward'] = []
 before = Marshal.dump(v7)
 loaded = preferences.normalize(JSON.parse(JSON.generate(v7)))
-assert(loaded.reject { |key, _| %w[echo echo_strength character_voices aim_assist match_log].include?(key) } == v7, 'Loading v7 preferences changed existing settings')
+assert(loaded.slice(*v7.keys) == v7, 'Loading v7 preferences changed existing settings')
 assert(loaded['echo'] == true && loaded['echo_strength'] == 6, 'Loading v7 preferences did not supply echo defaults')
 assert(Marshal.dump(v7) == before, 'Normalization mutated the stored v7 hash')
 loaded['echo'], loaded['echo_strength'] = false, 12

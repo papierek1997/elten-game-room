@@ -574,6 +574,45 @@ Przypisywanie własnych skrótów opisuje [rozdział o widgecie](#własne-skrót
 
 ## Pomoc w rozwoju programu
 
+Specjalna paczka testowa może zawierać kategorię Deweloperskie w ustawieniach
+Deathmatcha, otwieranych skrótem Ctrl+P przy stole tej gry. Widzi ją tylko
+gospodarz stołu testowego, przed rozpoczęciem meczu lub po jego zakończeniu.
+Pozwala wybrać początkowy poziom główny i sezonowy oraz odblokować wszystkie
+profesje w następnej partii. Zapisz zmienia także ustawienia już utworzonego
+stołu i zapamiętuje je dla kolejnych stołów. Dotyczą one wszystkich uczestników.
+Anuluj odrzuca zmiany. Nie trzeba włączać
+trybu deweloperskiego ELTEN-a. Zwykłe wydania nie zawierają tych narzędzi;
+paczka z nimi powstaje tylko na wyraźne życzenie autora programu.
+
+W Deathmatchu pod Ctrl+P, w kategorii Opcje zaawansowane, możesz dopasować
+obracanie klawiaturą: kąt krótkiego naciśnięcia, czas przed rozpoczęciem
+płynnego obrotu, prędkość początkową i maksymalną oraz czas rozpędzania.
+Te ustawienia dotyczą tylko Ciebie. Wspomaganie zatrzymuje obrót na najwyżej 300 ms
+po namierzeniu przeciwnika. Jeśli nadal trzymasz strzałkę, obrót potem wraca.
+Zatrzymanie kończy się wcześniej, gdy przeciwnik znika z celownika.
+Skok w miejscu nie przerywa ani nie przedłuża rozpoczętej pauzy,
+a lądowanie nie uruchamia jej od nowa.
+Wspomaganie nie śledzi poruszającego się przeciwnika. Przeładowanie Shiftem
+nie przerywa rozpoczętego ruchu ani obrotu. Podskakującego przeciwnika
+nadal słychać na radarze, ale nie jako cel gotowy do trafienia.
+
+Przy dodawaniu komputera w Deathmatchu możesz wybrać
+„Treningowy (unika, nie atakuje)”. Ten bot szuka przeciwnika, schodzi
+z linii strzału i od czasu do czasu skacze, ale nie atakuje.
+Pozostałe poziomy oznaczają zwykłe boty. Komputer dodasz skrótem Ctrl+O
+lub z menu stołu przed rozpoczęciem meczu.
+
+Jeśli twórca stołu nie ma dostępu do tabel XP Deathmatcha lub ta wersja gry
+nie jest jeszcze do nich podłączona, paczka z narzędziami deweloperskimi tworzy
+stół testowy. Program informuje o tym przy tworzeniu i dołączaniu. Bez dostępu
+do tabel paczka bez tych narzędzi nie pozwala uruchomić Deathmatcha, także
+przez dołączenie do stołu testowego. Z dostępem do tabel można do niego wejść
+również bez narzędzi. Testowy XP dotyczy tylko danej partii i nie zmienia prawdziwego
+XP ani rankingów. Bez dodatkowych ustawień każdy zaczyna na poziomach 1/1,
+bez odblokowania pozostałych profesji. G odczytuje postępy w polu gry.
+Do zwykłego stołu potrzebny jest dostęp do tabel XP. Błąd połączenia wymaga
+ponowienia próby i nie przełącza meczu w tryb testowy.
+
 ### Zgłaszanie błędów i propozycji
 
 Uwagi można zgłaszać na grupie programu w ELTEN-ie lub w

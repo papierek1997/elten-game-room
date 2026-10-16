@@ -11,6 +11,25 @@ Ordinary Power Games releases come from `main`, not from this worktree.
 The manifest still identifies the underlying 2.0.4.8/build 247 base; it is
 not evidence that this development tree is the published package.
 
+The optional `developer/` tools are included in a package ONLY on the
+maintainer's explicit request, for example a package for another tester.
+Being on this branch, using ELTEN developer mode or requesting a test build
+does not by itself authorize including them. Default staging excludes them;
+use `--developer-tools` only for that explicitly requested artifact. Never
+put it on the public update channel. See DEATHMATCH_DEVELOPMENT.md.
+Their Developer category belongs to Deathmatch settings (Ctrl+P at its table),
+not the general Power Games settings. Moving the UI must preserve local test
+preferences and the same Save/Cancel and XP-isolation boundaries.
+Match mode depends on actual Deathmatch XP-table access, not ELTEN's developer
+flag or the generic player registry. Probe in a managed task, never a frame;
+network failure must not become permission denial or silently select test play.
+Keep test admission/simulation in the core and only the profile editor optional.
+Without XP-table access, only an edition with the loaded optional developer
+tools may create, join or reopen Deathmatch tables. Ordinary editions require
+access even at test tables. Recheck at entry and before starting, not per frame.
+Preserve the mode/profile through table edits, rematches and host transfers.
+Missing access alone must never unlock professions. See DEATHMATCH_PROGRESSION.md.
+
 ## Current contract
 
 - The sources require the final ELTEN 3.0.4 release; the integration contract

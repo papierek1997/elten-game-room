@@ -138,10 +138,10 @@ cases['front/rear boundaries, health, jump, both team filters and immutable rows
       end
     end
     place_target(state, 1, 180, 8)
-    [[0, 3, 0], [1, 3, 0], [1, 10, 0.2]].each do |seat, index, value|
+    [[0, 3, 0], [1, 3, 0]].each do |seat, index, value|
       saved = state['p'][seat][index]
       state['p'][seat][index] = value
-      assert(GameRoomDeathmatch::Engine.radar_targets(state['p'], 0, map: map).empty?, 'Dead or jumping player is audible')
+      assert(GameRoomDeathmatch::Engine.radar_targets(state['p'], 0, map: map).empty?, 'Dead player is audible')
       state['p'][seat][index] = saved
     end
     state['p'][0][10] = 0.2
@@ -152,6 +152,26 @@ cases['front/rear boundaries, health, jump, both team filters and immutable rows
     end
     assert(GameRoomDeathmatch::Engine.radar_targets(state['p'], 0, map: map, teams: [0, 0]).empty?, 'Enemy set includes teammate')
     assert(GameRoomDeathmatch::Engine.radar_targets(state['p'], 0, map: map, teams: [0, 1], allies: true).empty?, 'Friend set includes enemy')
+  ensure
+    audio.close
+  end
+end
+
+cases['jump keeps ordinary radar but removes exact lock until landing'] = lambda do
+  audio, program, state, clock, map = awareness_fixture(count: 2, assist: true)
+  begin
+    place_target(state, 1, 0, 8)
+    audio.update(state, viewer: 0, paused: false)
+    assert(active_radar(program).map(&:first) == ['deathmatch_target_lock'], 'Missing ground lock')
+    state['p'][1][10] = 0.6
+    clock.now = 0.1
+    audio.update(state, viewer: 0, paused: false)
+    assert(GameRoomDeathmatch::AimAssist.target(state['p'], 0, map: map).nil?, 'Jump became hittable for aim assistance')
+    assert(active_radar(program).map(&:first) == ['deathmatch_radar'], 'Jump disappeared instead of falling back to ordinary radar')
+    state['p'][1][10] = 0.0
+    clock.now = 0.8
+    audio.update(state, viewer: 0, paused: false)
+    assert(active_radar(program).map(&:first) == ['deathmatch_target_lock'], 'Landing failed to restore exact lock')
   ensure
     audio.close
   end

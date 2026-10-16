@@ -11,6 +11,7 @@ require_relative '../../support/binary_rules_load'
     raise "Invalid #{language} rule encoding" unless compiled.paragraphs.all? { |text| text.encoding == Encoding::UTF_8 && text.valid_encoding? }
   end
   expected_levels = language == 'pl' ? ['Łatwy', 'Normalny', 'Trudny', 'Szalony', 'Niemożliwy'] : %w[Easy Normal Hard Insane Impossible]
+  expected_levels << (language == 'pl' ? 'Treningowy (unika, nie atakuje)' : 'Training (dodges without attacking)')
   raise "Untranslated #{language} bot levels" unless game.computer_level_choices.map(&:label) == expected_levels
   announcement = game.computer_added_announcement('bot:1:1', 'medium')
   raise "Missing #{language} level announcement" unless announcement.include?(expected_levels[3])
@@ -20,9 +21,9 @@ require_relative '../../support/binary_rules_load'
   tips = surface.fields.first.instance_variable_get(:@customtips)
   %w[J L].each do |key|
     direction = key == 'J' ? 'left' : 'right'
-    source = "#{key}: turn #{direction} by 1 degree."
+    source = "#{key}: turn #{direction}."
     expected = language == 'pl' ? RULES_CATALOG.fetch(source) : source
-    raise "Missing #{language} one-degree field help" unless tips.include?(expected)
+    raise "Missing #{language} configurable-turn field help" unless tips.include?(expected)
   end
   raise "Stale #{language} three-degree help" if tips.any? { |text| text.match?(/3 degrees|3 stopnie/) }
   raise "Invalid #{language} field help encoding" unless tips.all? { |text| text.encoding == Encoding::UTF_8 && text.valid_encoding? }

@@ -2,15 +2,17 @@ require_relative 'support/aim_v13'
 
 input = DeathmatchAimV13::Input.new(target: true)
 input.surface.apply_preferences('aim_assist' => false)
-assert(input.frame(0, [0x4C]) == 1.0, 'Plain turning lost the exact first degree')
-input.frame(0.12, [0x4C])
-assert((input.total - 1.0).abs < 1e-9, 'Plain turning repeated before 0.12 seconds')
+assert(input.frame(0, [0x4C]) == 5.0, 'Plain turning lost the exact first degree')
+input.frame(0.08, [0x4C])
+assert((input.total - 5.0).abs < 1e-9, 'Plain turning repeated before 0.08 seconds')
 [0.2, 0.3, 0.4, 0.6, 1.0].each do |time|
   input.frame(time, [0x4C])
-  expected = 1.0 + 150.0 * 1.23 * (time - 0.12)
-  assert((input.total - expected).abs < 1e-6, "Plain turning at #{time}s turned #{input.total}, expected #{expected} without acceleration or a brake")
+  elapsed = time - 0.08
+  ramp = [elapsed, 0.25].min
+  expected = 5 + 90 * ramp + 900 * ramp**2 + 540 * [elapsed - 0.25, 0].max
+  assert((input.total - expected).abs < 1e-6, "Plain turning at #{time}s turned #{input.total}, expected #{expected} without a brake")
 end
-puts "PASS without aim assist J/L turn 1 degree, then a steady #{(150 * 1.23).round(1)} degrees per second with no lock pause"
+puts 'PASS disabling aim assist preserves the turning curve, without a lock pause'
 
 on = DeathmatchAimV13::Input.new(target: true)
 on.surface.apply_preferences('aim_assist' => true)

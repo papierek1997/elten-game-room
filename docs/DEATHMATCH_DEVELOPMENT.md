@@ -58,6 +58,69 @@ directory. Do not overwrite a stable installer or publish the test artifact to
 the normal update channel. The current version/build remains the stable base
 2.0.4.8/247; this does not make the development code a released build.
 
+## Optional developer tools
+
+Deathmatch settings (Ctrl+P at its table) has a Developer category for the host
+of a waiting test table when the optional `developer/` module is present.
+It is hidden during play, from guests/observers, and outside test tables.
+It returns after a match ends. ELTEN developer mode is not required.
+It is not part of the general Power Games settings or ELTEN's own settings.
+The stored test preferences keep the same local key when moving this category.
+Ordinary packages do not contain
+the module. Include it only when the maintainer explicitly asks for a package
+with developer tools (for example, to send to a tester), using
+`ruby tools/stage-release.rb --developer-tools` with the normal staging paths.
+A request for a test package alone is not permission to include the tools.
+Do not build an installer or publish it merely to verify this switch.
+
+The category sets initial main and seasonal levels (1–1000) and can explicitly
+unlock all professions for the next match at the current test table. It does not choose the match mode,
+force a private table or duplicate the ordinary match-log setting.
+Save first updates the current table using the normal options operation, with
+owner, lifecycle, previous-session and expected-options validation, then stores
+the local defaults for future tables. A stale editor must not overwrite a new
+match, host or options. Cancel does neither. Reset sets the
+initial test levels to one and disables the all-professions override for the
+next match. It does not erase server records or change an ongoing match.
+
+The host's chosen starting profile applies to every human at that test table.
+Creation, joining, the start announcement and G identify test play. Without
+XP-table access, a client needs the optional developer-tools edition to enter
+Deathmatch, including a test table. Clients with confirmed access can also
+join test tables without the tools. ELTEN's developer flag is not the gate.
+Table names and privacy are left as chosen.
+Simulated XP is reduced in bounded memory for one match (4096 unique rewards,
+eight accounts), without a network store or disk outbox. A new match starts
+from the configured levels. A late join/host transfer reconstructs the same
+test rewards; private-room and bot policies still apply. It is deliberately
+not a persistent test account. Real XP services reject marked test rewards.
+
+Match admission and the in-memory simulator belong to the ordinary game code,
+not the optional tools. At creation, a managed task reads the account's
+`deathmatch_xp` table using the configured progression application UUID:
+
+- Confirmed access creates an ordinary table, ignoring any saved test profile.
+- Confirmed permission denial or no configured progression application creates
+  a test table only in an edition with developer tools, explaining that no real
+  XP will be awarded. An ordinary edition refuses entry with an explanation.
+- A connection failure, rate limit, malformed response or missing configured
+  table asks the user to retry; it does not silently select test mode.
+
+The table retains its mode and starting profile across option edits, rematches
+and host transfers. An ordinary table requires confirmed XP access when joining
+and rechecks the starter's access before each match. Reopening an existing
+membership also checks admission. Only the tools edition can enter a test table
+without XP access. Neither decision depends on ELTEN's global developer flag or access
+to Power Games' unrelated registration table. This read check is not proof of
+future write success or protection against a modified client.
+
+The tools edition defaults new test tables to levels 1/1, with no
+profession override. No readable ordinary profile grants only Soldier. A missing
+table permission is never treated as an instruction to unlock professions.
+Hiding tools and separating their package is a release-safety boundary, not
+protection against a modified client. Source-mode development may load the
+optional module from this checkout without building a package.
+
 ## Imported scope
 
 The adaptation was supplied against build 244. It has been applied to main
@@ -79,16 +142,21 @@ Spanish and Russian still need authoring before a multilingual public release.
 Existing complete rulebooks for other games are unchanged. Do not hide missing
 Deathmatch editions by weakening the all-language rulebook checks.
 
-The author's future work (levels, challenges, seasons and badges, balance,
-Partisan shots, experience rules, echo and navigation refinements) is not
-implemented by this branch setup. Existing functionality is not a claim that
-those plans are finished. Asset redistribution questions in
-`THIRD_PARTY_NOTICES.md` also remain a public-release concern.
+The subsequent development now includes configurable turning and aim assistance,
+reduced Partisan poison, experience and seasonal progression, and King of the
+Hill. The progression and campaign contracts, including deliberate limits of
+this unreleased prototype, are in [DEATHMATCH_PROGRESSION.md](DEATHMATCH_PROGRESSION.md).
+Badges and challenges have configurable definitions and diagnostic examples,
+not an approved public calendar. Gamepad support, new HRTF or echo processing,
+and a listening-based renaming of footsteps remain outside the approved scope.
+Asset redistribution questions in `THIRD_PARTY_NOTICES.md` remain a
+public-release concern.
 
 ## Verification boundary
 
-This setup uses targeted local tests of Deathmatch and the touched shared
-modules. It is not a live multi-client trial, physical-keyboard test or listening
-assessment. Live trials and packaging remain separate tasks. Keep test results
-in an ignored directory or outside the repository; retain failures as well as
-successful reruns.
+Run targeted local tests of Deathmatch and the touched shared modules. Native
+multi-account trials are separate from local tests, and neither is a
+physical-keyboard or listening assessment. Use the separate diagnostic
+application for live progression writes, never production Power Games tables.
+Keep test results in an ignored directory or outside the repository; retain
+failures as well as successful reruns. Packaging remains a separate task.

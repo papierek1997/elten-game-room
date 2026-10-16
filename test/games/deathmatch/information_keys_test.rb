@@ -57,7 +57,8 @@ driver.snapshot([], [])
   shortcuts = game.custom_game_shortcuts(replay, 'Alice')
   keys = shortcuts.select { |item| item.key == 'x' }
   check.call("#{language}: distinct X and Shift+X bindings", [[[], 'ammo'], [[:shift], 'weapon']], keys.map { |item| [item.modifiers, item.action_name] })
-  form = GameRoomUI::Form.new(surface.fields, quiet: true)
+  chat = EditBox.new('Chat')
+  form = GameRoomUI::Form.new(surface.fields + [chat], quiet: true)
   GameRoomShortcutBindings.bind(form, surface.fields, shortcuts,
     consume: ->(key) { surface.fields.first.key_processed(key) }) do |shortcut|
     surface.handle_command(shortcut.action_name, shortcut.payload || {})
@@ -84,10 +85,25 @@ driver.snapshot([], [])
   expected_tips = language == 'pl' ? ['X, odczytaj amunicję i magazynki.', 'Shift+X, odczytaj nazwę broni.'] :
     ['X, read ammunition and magazines.', 'Shift+X, read weapon name.']
   check.call("#{language}: dynamic help matches both bindings", expected_tips, tips.select { |tip| tip.start_with?('X,', 'Shift+X,') })
+  calls.clear
+  driver.frame(form, [[0x47, true, driver.state([0x47])]], held: [0x47])
+  check.call("#{language}: G reads experience once", [['progression']], calls)
+  driver.frame(form, [[0x47, false]])
+  calls.clear
+  driver.frame(form, [[0x11, true, driver.state([0x11])], [0x47, true, driver.state([0x11, 0x47])]], held: [0x11, 0x47])
+  check.call("#{language}: old Ctrl+G is absent", [], calls)
+  driver.frame(form, [[0x47, false], [0x11, false]])
+  form.index = form.fields.length - 1
+  form.focus
+  driver.frame(form, [[0x47, true, driver.state([0x47])]], held: [0x47])
+  check.call("#{language}: chat G does not trigger experience", [], calls)
+  driver.frame(form, [[0x47, false]])
 end
 GameRoomTestLocalization.use_language('en')
 check.call('observers do not gain personal readouts', [], game.custom_game_shortcuts(replay, 'Observer').select { |item| item.key == 'x' })
 check.call('X cannot be reassigned to a realtime action', true,
   GameRoomDeathmatch::Preferences::ACTIONS.keys.none? { |action| GameRoomDeathmatch::Preferences.valid_key?(action, 0x58) })
+check.call('G cannot be reassigned to a realtime action', true,
+  GameRoomDeathmatch::Preferences::ACTIONS.keys.none? { |action| GameRoomDeathmatch::Preferences.valid_key?(action, 0x47) })
 abort failures.join("\n") unless failures.empty?
 puts 'PASS ammunition plural forms, standalone weapon names, native modifier dispatch and shared help'

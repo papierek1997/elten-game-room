@@ -50,7 +50,7 @@ expected.each do |action, old_codes|
   when 'left', 'right'
     assert(input[:strafe] == (action == 'right' ? 1 : -1), "Remapped #{action} did not strafe")
   when 'turn_left', 'turn_right', 'snap_left', 'snap_right', 'quarter_left', 'quarter_right', 'turn_around'
-    degrees = {'turn_left'=>-1, 'turn_right'=>1, 'snap_left'=>-45, 'snap_right'=>45, 'quarter_left'=>-90, 'quarter_right'=>90, 'turn_around'=>180}
+    degrees = {'turn_left'=>-5, 'turn_right'=>5, 'snap_left'=>-45, 'snap_right'=>45, 'quarter_left'=>-90, 'quarter_right'=>90, 'turn_around'=>180}
     assert(input[:aim] == degrees[action], "Remapped #{action} angle differs")
   when 'attack'
     assert(input[:fire], 'Remapped attack did not fire')

@@ -19,6 +19,7 @@ module GameRoomGames
     def normalize_options(values)
       source = values.is_a?(Hash) ? values.transform_keys(&:to_s) : {}
       result = super(source)
+      return result if result['mode'] == 'hill'
       return result unless GameRoomDeathmatch::CustomMaps.custom?(source['map'])
       result['map'] = source['map']
       key = GameRoomSessionContent::OPTION_KEY
@@ -31,7 +32,7 @@ module GameRoomGames
 
     def effective_option_definitions(selected = {})
       definitions = super
-      if selected.is_a?(Hash) && GameRoomDeathmatch::CustomMaps.custom?(selected['map'])
+      if selected.is_a?(Hash) && selected['mode'] != 'hill' && GameRoomDeathmatch::CustomMaps.custom?(selected['map'])
         definition = definitions.find { |item| item.key == 'map' }
         unless definition.choices.any? { |choice| choice.value == selected['map'] }
           definition.choices = definition.choices + [custom_map_choice(map_entry_from_options(selected))]
@@ -67,6 +68,8 @@ module GameRoomGames
     end
 
     def client_start_error(session)
+      error = super
+      return error if error
       options = options_from_json(session['options'])
       options_error(options) if GameRoomDeathmatch::CustomMaps.custom?(options['map'])
     end

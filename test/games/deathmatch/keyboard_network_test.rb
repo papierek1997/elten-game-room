@@ -30,7 +30,7 @@ begin
   end
   5.times { step.call }
   engine = h.clients['Alice'].engine
-  [[0x4A, [], -1], [0x4C, [], 1], [0x25, [], -1], [0x27, [], 1],
+  [[0x4A, [], -5], [0x4C, [], 5], [0x25, [], -5], [0x27, [], 5],
    [0x55, [], -45], [0x4F, [], 45], [0x55, [0x10], -90], [0x4F, [0x10], 90],
    [0x51, [], -90], [0x45, [], 90]].each do |key, mods, degrees|
     before = engine.players[1].angle

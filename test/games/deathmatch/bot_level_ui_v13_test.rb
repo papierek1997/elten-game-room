@@ -1,9 +1,11 @@
 require_relative '../../support/axel_pong_doubles_lobby'
+require_relative '../../../developer/entry'
 
 f = PongDoublesLobbyTest
 app = PongDoublesLobbyApp.new
 game = GameRoomGames::Deathmatch.new
-row = app.lobby.create_table(name: 'Bot levels', game: game.id, owner: 'Alice', game_options: JSON.generate(game.default_options)).table
+options = game.default_options.merge(GameRoomDeathmatch::TestMatch::KEY => GameRoomDeathmatch::TestMatch::DEFAULT_PROFILE)
+row = app.lobby.create_table(name: 'Bot levels', game: game.id, owner: 'Alice', game_options: JSON.generate(options)).table
 state = app.send(:load_room_state, row, title: 'test')
 layout = GameRoomLayout::Screen.new(view_spec: GameRoomLayout::ViewSpec.new,
   user_items: app.send(:room_user_rows, state), phase: :waiting, own_table: true)
@@ -18,7 +20,7 @@ select_level = lambda do |index, cancel: false, &during|
   lambda do |form|
     list = form.fields.first
     assert(form.is_a?(GameRoomUI::Form), 'Level selector bypassed the accessible shared form')
-    assert(list.header == 'Computer level' && list.options == %w[Easy Normal Hard Insane Impossible], 'Wrong level list')
+    assert(list.header == 'Computer level' && list.options == [%w[Easy Normal Hard Insane Impossible], 'Training (dodges without attacking)'].flatten, 'Wrong level list')
     assert(list.index == 1, 'Level dialog must initially focus Normal')
     list.index = index unless index.nil?
     during&.call
@@ -37,7 +39,7 @@ assert(GameRoomDeathmatch::BotLevels.for_participant(game.options_from_json(room
 assert(GameRoomDeathmatch::BotLevels.for_participant({}, bot) == 'hard', 'Legacy unassigned bots lost their Impossible fallback')
 app.send(:change_room_computer, row, :remove_bot, bot)
 added = []
-%w[easy medium hard].each_with_index do |level, index|
+%w[easy medium hard training].each_with_index do |level, index|
   index += 2
   before = core.entries.count { |entry| entry['packet']['kind'] == 'room_state' }
   f.with_forms(select_level.call(index)) { add[3].call }
@@ -52,12 +54,12 @@ end
 app.send(:change_room_computer, row, :remove_bot, added[1])
 room = app.lobby.snapshot_for(row)
 levels = room.bots.map { |bot| GameRoomDeathmatch::BotLevels.for_participant(game.options_from_json(room.table['game_options']), bot) }
-assert(levels == %w[easy hard], 'Removing a middle bot reassigned another bot level')
+assert(levels == %w[easy hard training], 'Removing a middle bot reassigned another bot level')
 f.with_forms(select_level.call(3)) { add[3].call }
 room = app.lobby.snapshot_for(row)
 options = game.options_from_json(room.table['game_options'])
-assert(options['deathmatch_bot_levels'].length == 3, 'Re-add retained orphan level assignments')
-assert(room.bots.map { |bot| GameRoomDeathmatch::BotLevels.for_participant(options, bot) } == %w[easy hard medium], 'Re-add inherited the wrong level')
+assert(options['deathmatch_bot_levels'].length == 4, 'Re-add retained orphan level assignments')
+assert(room.bots.map { |bot| GameRoomDeathmatch::BotLevels.for_participant(options, bot) } == %w[easy hard training medium], 'Re-add inherited the wrong level')
 
 f.with_forms(lambda do |form|
   map = form.fields.find { |field| field.header == 'Map' }

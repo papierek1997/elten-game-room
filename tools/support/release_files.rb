@@ -11,10 +11,11 @@ module GameRoomReleaseFiles
   AUDIO_EXTENSIONS = %w[.ogg .opus .wav .wave .mp3 .flac .aac .m4a .wma .spx .webm].freeze
   REQUIRED_FILES = (ROOT_FILES + README_TRANSLATIONS + %w[locale/PL.mo LICENSES/RUBY.txt LICENSES/RUBY-BSDL.txt
     lib/vendor/unicode_normalize/normalize.rb lib/vendor/unicode_normalize/tables.rb]).freeze
+  DEVELOPER_FILES = %w[developer/entry.rb developer/configuration.rb developer/settings.rb].freeze
 
-  def self.allowed?(relative)
+  def self.allowed?(relative, developer_tools: false)
     return false if relative.split("/").any? { |part| part.start_with?(".") }
-    ROOT_FILES.include?(relative) || README_TRANSLATIONS.include?(relative) ||
+    (developer_tools && DEVELOPER_FILES.include?(relative)) || ROOT_FILES.include?(relative) || README_TRANSLATIONS.include?(relative) ||
       relative.match?(%r{\A(?:games|lib|content)/.+\.rb\z}) ||
       (relative.start_with?("Audio/") && AUDIO_EXTENSIONS.include?(File.extname(relative).downcase)) ||
       relative.match?(%r{\Alocale/[A-Za-z]{2}\.mo\z}) ||
@@ -22,12 +23,12 @@ module GameRoomReleaseFiles
       relative.match?(%r{\Acontent/.+_(?:NOTICE|NOTICES|LICENSE|SOURCES)\.(?:md|txt)\z})
   end
 
-  def self.files(source)
+  def self.files(source, developer_tools: false)
     source = File.realpath(source)
     selected = Dir.chdir(source) do
-      Dir.glob("**/*", File::FNM_DOTMATCH).select { |path| File.file?(path) && allowed?(path) }.sort
+      Dir.glob("**/*", File::FNM_DOTMATCH).select { |path| File.file?(path) && allowed?(path, developer_tools: developer_tools) }.sort
     end
-    missing = REQUIRED_FILES - selected
+    missing = (REQUIRED_FILES + (developer_tools ? DEVELOPER_FILES : [])) - selected
     raise "Missing release files: #{missing.join(', ')}" unless missing.empty?
     folded = selected.map(&:downcase)
     raise "Case-insensitive release path collision" unless folded.uniq == folded
@@ -57,11 +58,11 @@ module GameRoomReleaseFiles
     selected.freeze
   end
 
-  def self.stage(source, destination, workspace_staging: false)
+  def self.stage(source, destination, workspace_staging: false, developer_tools: false)
     source = File.realpath(source)
     destination = File.expand_path(destination)
     raise "Release destination already exists" if File.exist?(destination)
-    paths = files(source)
+    paths = files(source, developer_tools: developer_tools)
     # Resolve the existing parent, rejecting links back into the source tree.
     File.realpath(File.dirname(destination))
     if workspace_staging
@@ -75,7 +76,7 @@ module GameRoomReleaseFiles
       FileUtils.mkdir_p(File.dirname(target))
       FileUtils.cp(File.join(source, relative), target, preserve: true)
     end
-    raise "Staged release file list differs" unless files(destination) == paths
+    raise "Staged release file list differs" unless files(destination, developer_tools: developer_tools) == paths
     paths.each do |relative|
       raise "Staged bytes differ: #{relative}" unless File.binread(File.join(source, relative)) == File.binread(File.join(destination, relative))
     end
@@ -115,8 +116,8 @@ module GameRoomReleaseFiles
     target == root || target.start_with?(root.delete_suffix('/') + '/')
   end
 
-  def self.snapshot(source)
-    rows = files(source).map do |relative|
+  def self.snapshot(source, developer_tools: false)
+    rows = files(source, developer_tools: developer_tools).map do |relative|
       bytes = File.binread(File.join(source, relative))
       {path: relative, bytes: bytes.bytesize, sha256: Digest::SHA256.hexdigest(bytes)}
     end

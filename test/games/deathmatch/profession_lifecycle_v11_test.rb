@@ -1,4 +1,5 @@
 require_relative '../../support/deathmatch_lms'
+require_relative '../../support/deathmatch_levelled_sessions'
 $game_room_test_user = 'Alice'
 
 def choose(h, name, id)
@@ -51,7 +52,7 @@ begin
   assert(GameRoomDeathmatch::CombatState.decode(e.snapshot['c'], 3)[0][5] == 2, 'Network poison source')
   synchronize_snapshot(h)
   h.advance(60)
-  assert(victim.health == 16, 'Network poison did not respect Berserker resistance')
+  assert(victim.health == 17, 'One 3-HP poison tick should round up after 20% Berserker resistance')
   e.send(:clear_poison, 0, 'poison_cure')
   synchronize_snapshot(h)
   h.advance(300)

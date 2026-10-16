@@ -899,6 +899,7 @@ class GameScreen
     @rejected_client_session = nil
     @game_client&.close
     @game_client = @game.build_client(@program, **@game_services)
+    @game_client.bind_table_context(private_table: @table['private'] == true) if @game_client.respond_to?(:bind_table_context)
     @client_session_id = id
     if @game_client.respond_to?(:bind_screen)
       @game_client.bind_screen(session_id: id, table_id: table_id,

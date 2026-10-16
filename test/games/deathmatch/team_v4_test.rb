@@ -21,7 +21,7 @@ repository = GameRepository.new(nil, transport: fixture::Transport.new)
 team_options = ->(players, seats) { {'mode' => 'team', 'frag_limit' => 5, 'team_seats' => seats, 'team_players' => players} }
 
 modes = game.effective_option_definitions.find { |definition| definition.key == 'mode' }.choices.map(&:value)
-assert(modes == %w[deathmatch team lms], "Team deathmatch is not offered as a table mode: #{modes.inspect}")
+assert(modes == %w[deathmatch team lms hill], "Unexpected table modes: #{modes.inspect}")
 assert(game.team_size({'mode' => 'deathmatch'}, player_count: 4) == 0, 'free-for-all asked for team selection')
 assert(game.team_size({'mode' => 'team'}, player_count: 4) == 2 && game.team_size({'mode' => 'team'}, player_count: 6) == 3,
   'even team rosters do not use the shared two-team selection form')

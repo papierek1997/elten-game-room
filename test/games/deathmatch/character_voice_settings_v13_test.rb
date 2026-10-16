@@ -33,8 +33,8 @@ end
     ['Character voice: Soldier', 'Character voice: Berserker', 'Character voice: Partisan', 'Character voice: Mercenary']
   word = language == 'pl' ? 'Głos' : 'Voice'
   input = voice_driver
-  input.key(0x23).key(0x09) do |form|
-    assert(form.fields.first.options.last == (language == 'pl' ? 'Głosy postaci' : 'Character voices'), 'Category translation differs')
+  input.key(0x23).key(0x26).key(0x09) do |form|
+    assert(form.fields.first.options[3] == (language == 'pl' ? 'Głosy postaci' : 'Character voices'), 'Category translation differs')
     hidden = form.instance_variable_get(:@hidden)
     assert(hidden[1..6].all? && hidden[7..10].none? && hidden[11], 'Voice category exposes unrelated settings')
   end
@@ -48,7 +48,7 @@ end
     end
     input.key(0x09)
   end
-  input.key(0x0D) { |form| assert(form.index == 13, 'Voice Tab did not reach Save') }
+  input.key(0x0D) { |form| assert(form.index == 19, 'Voice Tab did not reach Save') }
   program.send(:show_deathmatch_settings)
   input.finish
   expected = GameRoomDeathmatch::CharacterVoices::BY_PROFESSION.transform_values(&:last)
@@ -57,7 +57,7 @@ end
   stored = program.contents.dup
   [:cancel, :escape, :failure].each do |exit_kind|
     input = voice_driver
-    input.key(0x23).key(0x09).key(0x24) do |form|
+    input.key(0x23).key(0x26).key(0x09).key(0x24) do |form|
       assert(form.fields[7].index == 3, 'Reopening lost stored selection')
     end
     if exit_kind == :escape

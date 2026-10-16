@@ -2,10 +2,23 @@ require_relative 'aim_assist'
 
 module GameRoomDeathmatch
   module AimAudio
+    attr_accessor :aim_approximate
+
     private
 
-    def update_aim(radar_paused)
-      @lock_target = radar_paused || !aim_assist? ? nil : AimAssist.target(@snapshot['p'], @viewer, map: @map, doors: @doors, teams: @teams)
+    def update_aim(radar_paused, frame_aim_target)
+      @lock_target = radar_paused || !aim_assist? ? nil : AimAssist.target(@snapshot['p'], @viewer, map: @map, doors: @doors, teams: @teams, approximate: @aim_approximate)
+      unless radar_paused || !aim_assist? || @lock_target
+        # This is an exact local acquisition from the current physics step.
+        # It expires on the next update; losing aim still cuts the sound.
+        players = @snapshot['p']
+        listener = players[@viewer] if @viewer.is_a?(Integer) && @viewer >= 0
+        target = players[frame_aim_target] if frame_aim_target.is_a?(Integer) && frame_aim_target >= 0
+        if listener && target && listener[3] > 0 && target[3] > 0 && target[10].zero? &&
+            frame_aim_target != @viewer && !Engine.allies?(@teams, @viewer, frame_aim_target)
+          @lock_target = frame_aim_target
+        end
+      end
       @aim_targets = {}
       return if radar_paused
       [false, true].each do |allies|

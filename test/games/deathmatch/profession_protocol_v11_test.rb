@@ -1,4 +1,5 @@
 require_relative '../../support/deathmatch_lms'
+require_relative '../../support/deathmatch_levelled_sessions'
 $game_room_test_user = 'Alice'
 h = DeathmatchSessionTest::Harness.new(users: %w[Alice Bob Carol Dave Erin Fred Grace Heidi],
   options: {'deathmatch_professions' => 1, 'frag_limit' => 0, 'map' => 'rtr_the_actual_rode_to_rage'})

@@ -3,6 +3,8 @@ require_relative 'presents'
 require_relative 'doors'
 require_relative 'profession_combat'
 require_relative 'projectiles'
+require_relative 'damage_credit'
+require_relative 'activity_credit'
 
 module GameRoomDeathmatch
   Player = Struct.new(:x, :y, :angle, :health, :ammo, :reload_left, :respawn_left,
@@ -36,8 +38,8 @@ module GameRoomDeathmatch
     SPAWNS = [[2.0, 2.0], [30.0, 22.0], [2.0, 22.0], [30.0, 2.0],
       [16.0, 2.0], [16.0, 22.0], [2.0, 12.0], [30.0, 12.0]].map(&:freeze).freeze
 
-    attr_reader :players, :kill_sequence, :map, :presents, :inventories, :doors, :teams, :elapsed_time
-    attr_accessor :match_log
+    attr_reader :players, :kill_sequence, :map, :presents, :inventories, :doors, :teams, :elapsed_time, :frame_aim_target
+    attr_accessor :match_log, :activity_credit, :hill
 
     def initialize(player_count:, scores: nil, deaths: nil, kill_sequence: 0, map: nil, seed: 0)
       @map = map
@@ -50,6 +52,7 @@ module GameRoomDeathmatch
       @inventories = Array.new(player_count) { Inventory.new }
       @effects, @ricochets = [], []
       @damage_sources = Array.new(MAX_PLAYERS) { {} }
+      @damage_credit = DamageCredit.new
       @elapsed_time = 0.0
       @effect_sequence = 0
       @step_distances = Array.new(player_count, 0.0)
@@ -96,12 +99,16 @@ module GameRoomDeathmatch
       @players.each_with_index do |player, seat|
         token = state[:seat_resets][seat]
         if token && @seat_resets[seat] != token
+          @damage_credit.replace_seat(seat)
+          @activity_credit&.replace_seat(seat)
           player.kills, player.deaths = state[:scores][seat], state[:deaths][seat]
           respawn(seat)
           player.health = 0 if @professions && @professions[seat].nil?
           @seat_resets[seat] = token
         end
         next if @active[seat]
+        @damage_credit.replace_seat(seat)
+        @activity_credit&.replace_seat(seat)
         player.health, player.respawn_left = 0, 0.0
         player.kills = player.deaths = 0
         @queued_shots[seat] = @melee_left[seat] = nil
@@ -161,19 +168,20 @@ module GameRoomDeathmatch
       seat
     end
 
-    def step(dt, inputs: {})
+    def step(dt, inputs: {}, aim_seat: nil)
+      @frame_aim_target = nil
       remaining = bounded(dt, 0.0, MAX_DT)
       inputs = {} unless inputs.is_a?(Hash)
       while remaining > 0.000000001
         slice = [remaining, MAX_SUBSTEP].min
         @elapsed_time += slice
-        advance_frame(slice, inputs)
+        advance_frame(slice, inputs, aim_seat)
         remaining -= slice
       end
       self
     end
 
-    def advance_frame(dt, inputs)
+    def advance_frame(dt, inputs, aim_seat)
       @doors&.advance(dt)&.each { |index| door_effect('door_close', 0, index) }
       inactive = @players.map { |player| player.health <= 0 }
       @players.each_index { |seat| advance_player_state(seat, dt, inactive[seat]) }
@@ -235,6 +243,12 @@ module GameRoomDeathmatch
           effect(boundary ? 'boundary' : 'bump', seat)
         end
         track_position(seat, old_x, old_y, dt)
+        if seat == aim_seat
+          # Observe the same geometry as this player's shot, before later seats
+          # move. Keep only this step's latest acquisition, never network state.
+          target = self.class.target_in_aim(@players, seat, map: @map, range: weapon(seat).range, doors: @doors, teams: @teams)
+          @frame_aim_target = target if target
+        end
         fire_input(seat, input[:fire] == true, dt)
       end
       advance_arrows(dt)
@@ -307,9 +321,13 @@ module GameRoomDeathmatch
       true
     end
 
+    WIRE_PRECISION = 2
+
     def snapshot
       state = {'p' => @players.each_with_index.map do |player, seat|
-        player.to_a.map { |value| value.is_a?(Float) ? value.round(3) : value } +
+        # Local aiming/audio must query the same geometry as actual shots.
+        # Compact only the transmitted copy, not the host's presentation.
+        player.to_a.each_with_index.map { |value, index| value.is_a?(Float) && index > 2 ? value.round(3) : value } +
           [weapon(seat).id, @inventories[seat].clips, @inventories[seat].owned_mask]
       end, 'fx' => (@effects + @ricochets).sort_by { |row| [row[0], row[1] == 'ricochet' ? 1 : 0] }.map(&:dup), 'k' => @kill_sequence}
       state['d'] = @doors.state if @doors && !@doors.definitions.empty?
@@ -349,7 +367,7 @@ module GameRoomDeathmatch
       self.class.wall_distance(x1, y1, dx / distance, dy / distance, map: @map, doors: @doors) >= distance
     end
 
-    def self.target_in_aim(players, seat, aim_offset: 0.0, map: nil, range: nil, doors: nil, radar: false, teams: nil)
+    def self.target_in_aim(players, seat, aim_offset: 0.0, map: nil, range: nil, doors: nil, radar: false, teams: nil, hit_radius: 0.7, retain_jumping_target: nil)
       return unless seat.is_a?(Integer) && seat.between?(0, players.length - 1)
       shooter = players[seat]
       return if shooter[3] <= 0
@@ -357,12 +375,15 @@ module GameRoomDeathmatch
       angle = (shooter[2] + aim_offset) * Math::PI / 180.0
       dx, dy = Math.sin(angle), Math.cos(angle)
       candidates = players.each_with_index.filter_map do |player, target|
-        next if target == seat || player[3] <= 0 || (player.length > 10 && player[10].to_f > 0) || allies?(teams, seat, target)
+        next if target == seat || player[3] <= 0 || allies?(teams, seat, target)
+        # Only a previously acquired keyboard brake may retain a jumping seat.
+        # Shots, exact hit cues and acquiring a new target still exclude it.
+        next if player.length > 10 && player[10].to_f > 0 && target != retain_jumping_target
         x, y = player[0] - shooter[0], player[1] - shooter[1]
         along = x * dx + y * dy
         across = (x * dy - y * dx).abs
-        next unless along > 0 && across <= 0.7
-        [along - Math.sqrt(0.7**2 - across**2), target]
+        next unless along > 0 && across <= hit_radius
+        [along - Math.sqrt(hit_radius**2 - across**2), target]
       end
       hit = candidates.min_by(&:first)
       return if !hit || hit[0] > range || hit[0] >= wall_distance(shooter[0], shooter[1], dx, dy, map: map, doors: doors, radar: radar)
@@ -385,7 +406,7 @@ module GameRoomDeathmatch
       listener = players[seat]
       return [] if listener[3] <= 0
       players.each_with_index.filter_map do |player, target|
-        next if target == seat || player[3] <= 0 || (player.length > 10 && player[10].to_f > 0)
+        next if target == seat || player[3] <= 0
         next if allies?(teams, seat, target) != allies
         x, y = player[0] - listener[0], player[1] - listener[1]
         distance = Math.hypot(x, y)
@@ -444,6 +465,7 @@ module GameRoomDeathmatch
     end
 
     def respawn(seat)
+      @damage_credit.new_life(seat)
       player = @players[seat]
       @match_log&.respawn(seat)
       @damage_sources[seat].clear
@@ -537,7 +559,11 @@ module GameRoomDeathmatch
       @combat[target] = fresh_combat if @combat
       kill_bonus(seat)
       @kill_sequence += 1
-      @kills << {id: @kill_sequence, killer: seat, victim: target}
+      record = {id: @kill_sequence, killer: seat, victim: target}
+      assists = @damage_credit.assistants(target, seat, @elapsed_time, profession_data(target)[:health],
+        eligible: ->(other) { (!@active || @active[other]) && !ally?(other, target) })
+      record[:assists] = assists unless assists.empty?
+      @kills << record
     end
 
     def ricochet(seat, aim_offset)

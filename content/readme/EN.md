@@ -392,6 +392,41 @@ Assigning your own shortcuts is covered in [the widget chapter](#your-own-table-
 
 ## Helping improve the program
 
+A special test package may include a Developer category in Deathmatch settings,
+opened with Ctrl+P at a Deathmatch table. Only the host of a test table sees it,
+before a match starts or after it ends. It sets starting main and seasonal levels
+and can unlock all professions for everyone in the next match. Save updates the
+existing table and remembers the choices for future tables; Cancel discards them. ELTEN developer mode is not
+required. Ordinary releases do not include these tools. A package with them is
+built only at the maintainer's explicit request.
+
+In Deathmatch, Ctrl+P → Advanced options lets you adjust keyboard turning:
+the short-press angle, the delay before continuous turning, initial and maximum
+speed, and acceleration time. These settings apply only to you. Aim assistance
+stops keyboard turning for up to 300 ms when you acquire a target. If you keep holding
+the arrow, turning then resumes. Losing the target ends the pause sooner.
+A jump in place neither interrupts nor extends a pause already in progress,
+and landing does not start it again.
+Assistance does not follow a moving opponent. Reloading with Shift does not
+interrupt movement or turning already in progress. A jumping opponent remains
+audible on the radar, but does not produce the exact target-lock cue.
+
+When adding a computer in Deathmatch, you can choose
+“Training (dodges without attacking)”. This bot finds a human opponent,
+dodges their aim and occasionally jumps, but never attacks.
+The other difficulty levels still select ordinary bots. Add a computer with
+Ctrl+O or the table menu before starting the match.
+
+If the table's creator cannot access Deathmatch XP tables, or this game version
+has not yet been connected to them, the developer-tools edition creates a test
+table. The program explains this when creating or joining it. Without table
+access, an edition without these tools blocks Deathmatch, including joining
+a test table. With table access, you may join a test table without the tools. Test XP
+lasts for that match and never changes real XP or rankings. Without extra settings,
+everyone starts at main and seasonal level 1, with no profession override.
+G reads your progress from the game field. Ordinary tables require XP-table
+access. A connection error asks you to retry; it does not change the match mode.
+
 ### Reporting bugs and suggestions
 
 You can send feedback in the program's ELTEN group or through [GitHub issues](https://github.com/papierek1997/elten-game-room/issues). For a bug report, the most useful details are:

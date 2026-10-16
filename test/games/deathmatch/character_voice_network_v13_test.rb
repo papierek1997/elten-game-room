@@ -1,4 +1,5 @@
 require_relative '../../support/deathmatch_lms'
+require_relative '../../support/deathmatch_levelled_sessions'
 require_relative '../../support/deathmatch_audio'
 require_relative '../../../lib/deathmatch/audio'
 $game_room_test_user = 'Alice'

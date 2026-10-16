@@ -6,7 +6,11 @@ require_relative 'deathmatch_support/seats'
 require_relative 'deathmatch_support/professions'
 require_relative 'deathmatch_support/computers'
 require_relative 'deathmatch_support/custom_maps'
+require_relative 'deathmatch_support/progression'
+require_relative 'deathmatch_support/hill'
 require_relative '../lib/deathmatch/profession_spec'
+require_relative '../lib/deathmatch/reward_event'
+require_relative '../lib/deathmatch/test_match'
 
 module GameRoomGames
   using GameRoomLocalization::Translations
@@ -22,6 +26,26 @@ module GameRoomGames
     def personal_settings_label; _('Deathmatch settings'); end
     def personal_settings_action; :show_deathmatch_settings; end
     def shortcut_features; []; end
+    def table_join_error(options, viewer:, owner:)
+      key = GameRoomDeathmatch::TestMatch::KEY
+      _('Invalid developer test profile.') if options.key?(key) && !GameRoomDeathmatch::TestMatch.valid?(options[key])
+    end
+
+    def build_start_guard(program, user:, **_services)
+      GameRoomDeathmatch::TestMatch::StartGuard.new(program, account: user)
+    end
+
+    def table_options_after_edit(previous, edited)
+      result = super
+      key = GameRoomDeathmatch::TestMatch::KEY
+      result = result.reject { |name, _| name == key }
+      previous.key?(key) ? result.merge(key => previous[key].dup) : result
+    end
+
+    def client_start_error(session)
+      options = options_from_json(session['options'])
+      options_error(options)
+    end
 
     def _(source); GameRoomContent.utf8(super(source)); end
     def participant_name(player); GameRoomContent.utf8(super(player)); end
@@ -36,7 +60,8 @@ module GameRoomGames
         OptionDefinition.new(key: 'mode', label: _('Game mode'), kind: :choice, default: 'deathmatch',
           choices: [OptionChoice.new(value: 'deathmatch', label: _('Deathmatch')),
             OptionChoice.new(value: 'team', label: _('Team deathmatch')),
-            OptionChoice.new(value: 'lms', label: _('Last Man Standing'))]),
+            OptionChoice.new(value: 'lms', label: _('Last Man Standing')),
+            OptionChoice.new(value: 'hill', label: _('King of the Hill'))]),
         OptionDefinition.new(key: 'map', label: _('Map'), kind: :choice, default: 'rtr_arena',
           choices: map_choices),
         OptionDefinition.new(key: 'frag_limit', label: _('Frags to win'), kind: :choice, default: 10,
@@ -59,6 +84,8 @@ module GameRoomGames
     include DeathmatchRounds
     include DeathmatchProfessions
     include DeathmatchComputers
+    include DeathmatchProgression
+    include DeathmatchHill
     prepend DeathmatchSeats
     prepend DeathmatchCustomMaps
 
@@ -68,12 +95,31 @@ module GameRoomGames
         source = source.merge('team_frag_limit' => source['frag_limit'])
       end
       result = super(source)
-      result['map'] = source['map'] if GameRoomDeathmatch::MapCatalog::REMOVED.include?(source['map'])
+      if result['mode'] == 'hill'
+        result['map'] = GameRoomDeathmatch::Hill::MAP_ID
+      elsif result['map'] == GameRoomDeathmatch::Hill::MAP_ID
+        result['map'] = 'rtr_arena'
+      end
+      result['map'] = source['map'] if result['mode'] != 'hill' && GameRoomDeathmatch::MapCatalog::REMOVED.include?(source['map'])
       result['deathmatch_professions'] = 1 if source['deathmatch_professions'] == 1
+      test_key = GameRoomDeathmatch::TestMatch::KEY
+      result[test_key] = source[test_key] if source.key?(test_key)
       if source.key?('deathmatch_bot_levels')
         result['deathmatch_bot_levels'] = GameRoomDeathmatch::BotLevels.normalize(source['deathmatch_bot_levels'])
       end
       result
+    end
+
+    def effective_option_definitions(selected = {})
+      definitions = super
+      map = definitions.find { |item| item.key == 'map' }
+      if selected['mode'] == 'hill'
+        map.choices = map.choices.select { |choice| choice.value == GameRoomDeathmatch::Hill::MAP_ID }
+        map.default = GameRoomDeathmatch::Hill::MAP_ID
+      else
+        map.choices = map.choices.reject { |choice| choice.value == GameRoomDeathmatch::Hill::MAP_ID }
+      end
+      definitions
     end
 
     def admission_counts_bots?(options)
@@ -87,11 +133,14 @@ module GameRoomGames
       owner = players.first.to_s if owner.empty?
       state = { options: options_from_json(session['options']), owner: owner, action_actor: players.first,
         scores: Array.new(players.length, 0), deaths: Array.new(players.length, 0), kill_sequence: 0,
-        active: Array.new(players.length, true), seat_revision: 0, seat_resets: {}, table_id: session['table_id'].to_i }
+        active: Array.new(players.length, true), seat_revision: 0, seat_resets: {}, table_id: session['table_id'].to_i,
+        rewards: [], reward_match: Digest::SHA256.hexdigest("GameRoom:deathmatch:#{session['table_id']}:#{session['__id']}")[0, 24] }
       state[:teams] = match_teams(state[:options], players)
       state[:score_resets] = session.fetch('__deathmatch_resets', {}).dup
       state[:previous_humans] = session.fetch('__deathmatch_previous_humans', players).dup
       initial_professions(state, players)
+      state[:hill_scores] = Array.new(players.length, 0) if hill?(state)
+      state[:reward_round_eligible] = reward_round_eligible?(state, players)
       state.merge!(initial_round_state(players.length)) if lms?(state)
       accepted = []
       history = [starting_history(players)]
@@ -104,18 +153,31 @@ module GameRoomGames
         value = event['value']
         event_id = repository.event_id(event)
         case event['action']
+        when 'dm_hill'
+          next if pending_score_reset(state, before: event_id)
+          next unless hill_valid?(state, players, value)
+          winner = apply_hill(state, players, value, event_id, history)
+          accepted << event
         when 'dm_profession'
           next if pending_score_reset(state, before: event_id)
           accepted << event if apply_profession(state, players, value, event_id, history)
         when 'dm_join', 'dm_leave', 'dm_bot'
           next if pending_score_reset(state, before: event_id)
           next unless apply_seat_event(state, players, event, event_id, history)
+          state[:reward_round_eligible] &&= reward_round_eligible?(state, players)
           accepted << event
         when 'dm_kill'
-          next unless valid_kill?(state, value, players.length)
+          next unless valid_kill?(state, value, players.length) && reward_kill_valid?(state, value, players)
           next if pending_score_reset(state, before: event_id)
           accepted << event
+          state[:rewards].concat(GameRoomDeathmatch::RewardEvent.rows(state[:reward_match], value, players: players))
+          state[:last_reward_receipt] = GameRoomDeathmatch::RewardEvent.decode(value)[3]
           winner = apply_kill(state, players, value, event_id, history)
+        when 'dm_activity'
+          next if pending_score_reset(state, before: event_id)
+          next unless activity_valid?(state, players, value)
+          apply_activity(state, players, value)
+          accepted << event
         when 'dm_score_reset'
           next unless value && value == pending_score_reset(state, before: event_id)
           _, seat = state[:score_resets].delete(value)
@@ -131,7 +193,18 @@ module GameRoomGames
           next unless round_transition_allowed?(state, event['action'], value)
           accepted << event
           winner = apply_round_transition(state, players, event['action'], event_id, history)
+          if event['action'] == 'dm_round_end'
+            record_completed_round(state, players, state[:round])
+          else
+            state[:last_reward_receipt] = nil
+            state[:reward_round_eligible] = reward_round_eligible?(state, players)
+          end
         end
+        record_completed_round(state, players, 'match') if winner && !lms?(state)
+      end
+      if state[:options].key?(GameRoomDeathmatch::TestMatch::KEY)
+        state[:rewards].each { |row| row['developer_test'] = true }
+        history.first.text += ' ' + _('Developer test match. No real XP is awarded.')
       end
       state[:owner] = session['__table_owner'] || owner
       Replay.new(board: nil, players: players, current_player: nil, winner: winner, draw: false,
@@ -143,6 +216,18 @@ module GameRoomGames
       return [:invalid, nil] unless valid_roster?(replay.players) && owner_authority?(replay, actor, context)
       return [:invalid, nil] unless selection.is_a?(Hash) && selection['kind'] == 'command'
       case selection['action']
+      when 'dm_hill'
+        value = selection['hill']
+        if !pending_score_reset(replay.state) && value == context.local_data&.[]('deathmatch_hill') &&
+            hill_valid?(replay.state, replay.players, value)
+          return [:ok, event_plan('dm_hill', value)]
+        end
+      when 'dm_activity'
+        value = selection['activity']
+        if !pending_score_reset(replay.state) && value == context.local_data&.[]('deathmatch_activity') &&
+            activity_valid?(replay.state, replay.players, value)
+          return [:ok, event_plan('dm_activity', value)]
+        end
       when 'dm_profession'
         value = selection['profession']
         if !pending_score_reset(replay.state) && value == context.local_data&.[]('deathmatch_profession') &&
@@ -165,7 +250,8 @@ module GameRoomGames
       when 'dm_kill'
         kill = selection['kill']
         return [:invalid, nil] if pending_score_reset(replay.state)
-        if kill == context.local_data&.[]('deathmatch_kill') && valid_kill?(replay.state, kill, replay.players.length)
+        if kill == context.local_data&.[]('deathmatch_kill') && valid_kill?(replay.state, kill, replay.players.length) &&
+            reward_kill_valid?(replay.state, kill, replay.players)
           return [:ok, event_plan('dm_kill', kill)]
         end
       when 'dm_round_end', 'dm_round_start'
@@ -186,7 +272,9 @@ module GameRoomGames
         return {'kind' => 'command', 'action' => 'dm_profession', 'profession' => profession}
       end
       kill = context.local_data&.[]('deathmatch_kill')
-      return { 'kind' => 'command', 'action' => 'dm_kill', 'kill' => kill } if valid_kill?(replay.state, kill, replay.players.length)
+      if valid_kill?(replay.state, kill, replay.players.length) && reward_kill_valid?(replay.state, kill, replay.players)
+        return { 'kind' => 'command', 'action' => 'dm_kill', 'kill' => kill }
+      end
       departure = departure_action(replay, context.local_data&.[]('deathmatch_members'))
       return departure if departure
       player = context.local_data&.[]('deathmatch_join')
@@ -194,6 +282,14 @@ module GameRoomGames
       %w[dm_round_end dm_round_start].each do |action|
         value = context.local_data&.[](action.sub('dm_', 'deathmatch_'))
         return {'kind' => 'command', 'action' => action, 'round' => value} if round_transition_allowed?(replay.state, action, value)
+      end
+      activity = context.local_data&.[]('deathmatch_activity')
+      if activity_valid?(replay.state, replay.players, activity)
+        return {'kind' => 'command', 'action' => 'dm_activity', 'activity' => activity}
+      end
+      hill = context.local_data&.[]('deathmatch_hill')
+      if hill_valid?(replay.state, replay.players, hill)
+        return {'kind' => 'command', 'action' => 'dm_hill', 'hill' => hill}
       end
       nil
     end
@@ -255,14 +351,17 @@ module GameRoomGames
       _('%{team} won the game.') % { team: team_label(replay.state, replay.players, replay.winner.to_s.delete_prefix('team:').to_i) }
     end
 
-    def options_error(_options, player_count: nil)
+    def options_error(options, player_count: nil)
+      if options.key?(GameRoomDeathmatch::TestMatch::KEY)
+        return _('Invalid developer test settings. Create a new test table.') unless GameRoomDeathmatch::TestMatch.valid?(options[GameRoomDeathmatch::TestMatch::KEY])
+      end
       _('Deathmatch requires from two to eight players.') if player_count != nil && !player_count.between?(2, 8)
     end
 
     def surface_spec(replay, viewer)
       values = {game_id: id, header: _('Deathmatch arena'),
         players: replay.players.map { |player| participant_name(player) }, viewer: active_player_index(replay, viewer), active: replay.state[:active],
-        scores: replay.state[:scores], deaths: replay.state[:deaths], finished: replay.finished?, teams: replay.state[:teams],
+        scores: replay.state[:scores], deaths: replay.state[:deaths], finished: replay.finished?, teams: replay.state[:teams], hill_scores: replay.state[:hill_scores],
         lives: replay.state[:lives], round_scores: replay.state[:round_scores], round: replay.state[:round],
         can_join: !join_choice(replay, viewer).nil?}
       return GameSurfaces::DeathmatchSpec.new(**values) unless replay.state[:options]['deathmatch_professions'] == 1
@@ -271,7 +370,7 @@ module GameRoomGames
     end
 
     def custom_game_shortcuts(replay, viewer)
-      shortcuts = []
+      shortcuts = [surface_shortcut(key: 'g', label: _('read experience and levels'), command: 'progression')]
       if active_player_index(replay, viewer) != nil
         shortcuts.concat([
           surface_shortcut(key: 'h', label: lms?(replay.state) ? _('read health and lives') : _('read health'), command: 'health'),
@@ -283,7 +382,7 @@ module GameRoomGames
         ])
       end
       shortcuts << surface_shortcut(key: 's', modifiers: [:shift],
-        label: lms?(replay.state) ? _('read rounds won and lives left') : _('read frags and deaths'), command: 'scores')
+        label: hill?(replay.state) ? _('read zone points') : lms?(replay.state) ? _('read rounds won and lives left') : _('read frags and deaths'), command: 'scores')
       if active_player_index(replay, viewer) != nil && replay.state[:teams]
         shortcuts << surface_shortcut(key: 'h', modifiers: [:shift], label: _('read team health'), command: 'team_health')
       else
@@ -293,7 +392,7 @@ module GameRoomGames
     end
 
     def participant_scores(replay)
-      scores = lms?(replay.state) ? replay.state[:round_scores] : replay.state[:scores]
+      scores = hill?(replay.state) ? replay.state[:hill_scores] : lms?(replay.state) ? replay.state[:round_scores] : replay.state[:scores]
       replay.players.each_index.select { |seat| active_seat?(replay.state, seat) }.to_h { |seat| [replay.players[seat], scores[seat]] }
     end
 
@@ -328,7 +427,7 @@ module GameRoomGames
           text: _('%{killer} defeated %{victim}. Frags: %{score}.') % {
             killer: participant_name(players[killer]), victim: participant_name(players[victim]), score: state[:scores][killer] })
         limit = state[:options]['frag_limit']
-        if limit > 0 && state[:scores][killer] >= limit
+        if !hill?(state) && limit > 0 && state[:scores][killer] >= limit
           winner = players[killer]
           history << result_history(event_id: event_id, winner: winner)
         end
@@ -342,7 +441,7 @@ module GameRoomGames
       fixed = GameRoomContent.utf8(_('%{map}, recommended for %{count} players'))
       interval = GameRoomContent.utf8(_('%{map}, recommended for %{min} to %{max} players'))
       maps.map do |map|
-        name = GameRoomContent.utf8(map.name)
+        name = GameRoomContent.utf8(map.id == GameRoomDeathmatch::Hill::MAP_ID ? _('Courtyard') : map.name)
         name = "#{name} (#{GameRoomContent.utf8(map.data[:source_file])})" if groups[map.name.downcase].length > 1
         range = GameRoomDeathmatch::Maps.recommendation(map.id)
         minimum, maximum = range.values_at(:min_players, :max_players)
@@ -356,9 +455,14 @@ module GameRoomGames
     end
 
     def kill_match(value, sequence, player_count)
-      return nil unless value.is_a?(String) && value.length <= 64
-      match = /\A#{sequence + 1}:([0-7]):([0-7])\z/.match(value)
+      decoded = GameRoomDeathmatch::RewardEvent.decode(value)
+      return nil unless decoded && decoded[0] == sequence + 1
+      match = /\A#{sequence + 1}:([0-7]):([0-7])/.match(value)
       match if match && match[1] != match[2] && match[1].to_i < player_count && match[2].to_i < player_count
+    end
+
+    def reward_kill_valid?(state, value, players)
+      GameRoomDeathmatch::RewardEvent.valid_for?(GameRoomDeathmatch::RewardEvent.decode(value), players, state[:active], state[:teams])
     end
 
     def join_allowed?(players, player)

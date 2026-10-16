@@ -141,6 +141,7 @@ module GameRoomGames
 
     def clear_seat_score(state, seat)
       state[:scores][seat] = state[:deaths][seat] = 0
+      state[:hill_scores][seat] = 0 if state[:hill_scores]
       if lms?(state)
         state[:lives][seat] = state[:round_scores][seat] = 0
         state[:round_players][seat] = false

@@ -11,6 +11,8 @@ require_relative 'profession_client'
 require_relative 'character_voice_client'
 require_relative 'projectile_client'
 require_relative 'match_log_client'
+require_relative 'progression_client'
+require_relative 'hill_client'
 require_relative '../realtime/event_channel'
 require_relative '../realtime/progress'
 require_relative '../realtime/task_ui'
@@ -70,6 +72,8 @@ module GameRoomDeathmatch
     include CharacterVoiceClient
     include ProjectileClient
     include MatchLogClient
+    include ProgressionClient
+    include HillClient
     SEND_INTERVAL = 0.05
     DIALECT = 'deathmatch-2'.freeze
     INPUT_TIMEOUT = 0.3
@@ -133,7 +137,7 @@ module GameRoomDeathmatch
       join = @pending_joins.first
       join = nil unless @replay && @game.join_choice(@replay, join)
       {'deathmatch_join' => (host? ? join : nil), 'deathmatch_members' => (host? ? @members_provider.call&.dup : nil),
-        'deathmatch_kill' => (kill && "#{kill[:id]}:#{kill[:killer]}:#{kill[:victim]}")}.merge(round_context).merge(profession_context)
+        'deathmatch_kill' => progression_kill(kill)}.merge(round_context).merge(profession_context).merge(progression_context).merge(hill_context)
     end
     def after_events(replay, viewer, context:); before_wait(replay, viewer); end
 
@@ -192,6 +196,8 @@ module GameRoomDeathmatch
       end
       @snapshot = round_snapshot(@snapshot)
       synchronize_match_log(replay)
+      synchronize_progression(replay)
+      synchronize_hill(replay)
       if replay.finished?
         clear_loot(reset_sequence: true)
         @paused = true
@@ -242,7 +248,7 @@ module GameRoomDeathmatch
       now = @clock.call
       synchronize_epoch
       receive_packets(now)
-      @pending_kills.concat(@engine.drain_kills) if host? && @engine
+      queue_progression_kills(@engine.drain_kills) if host? && @engine
       check_connection(now)
       announce_initial_round(now)
       synchronize_life
@@ -275,6 +281,7 @@ module GameRoomDeathmatch
         end
       end
       guest_fire(input) unless host?
+      frame_aim_target = nil
       if @engine && !@paused
         inputs = @side.nil? ? {} : {@side => input}
         @inputs.each do |name, (at, controls)|
@@ -284,8 +291,11 @@ module GameRoomDeathmatch
           inputs[seat] = controls.merge(fire: !!(held && held[3] == controls[:press] && controls[:held]))
         end
         @bots.each { |seat, bot| inputs[seat] = bot.input(@engine, elapsed) }
-        @engine.step(elapsed, inputs: inputs)
-        @pending_kills.concat(@engine.drain_kills)
+        @engine.step(elapsed, inputs: inputs, aim_seat: @aim_feedback_enabled == false ? nil : @side)
+        frame_aim_target = @engine.frame_aim_target
+        progression_activity(elapsed, inputs)
+        advance_hill(elapsed)
+        queue_progression_kills(@engine.drain_kills)
         @paused = true if final_kill_pending?
         @snapshot = round_snapshot(@engine.snapshot)
       end
@@ -297,7 +307,7 @@ module GameRoomDeathmatch
       send_state(now, input)
       send_profession_request unless host?
       send_voice_preference
-      present
+      present(frame_aim_target: frame_aim_target)
     end
 
     def network_task_ui(**options)
@@ -355,6 +365,7 @@ module GameRoomDeathmatch
     def refresh_preferences
       return if @closed
       values = @program.send(:deathmatch_preferences) if @program.respond_to?(:deathmatch_preferences, true)
+      @aim_feedback_enabled = !values.is_a?(Hash) || values.fetch('aim_assist', true) != false
       @surface.apply_preferences(values) if @surface.respond_to?(:apply_preferences)
       @audio.refresh_preferences if @audio.respond_to?(:refresh_preferences)
       @voice_preferences = CharacterVoices.normalize(values.is_a?(Hash) ? values['character_voices'] : nil)
@@ -363,6 +374,7 @@ module GameRoomDeathmatch
 
     def reset_table_control
       clear_loot(reset_sequence: true)
+      @pending_activity = @activity_roster = nil
       @engine = @snapshot = @replay = @epoch = nil
       @round_number = @round_restart_at = nil
       @seat_revision = nil
@@ -421,12 +433,14 @@ module GameRoomDeathmatch
     end
 
     def final_kill_pending?
+      return true if hill_finished_pending?
       return true if host? && @replay && @game.departure_action(@replay, @members_provider.call)
       return true if host? && !@pending_joins.empty?
       return true if @replay && @game.pending_score_reset(@replay.state)
       return round_paused? || @engine.round_complete? if @round_number && @engine
       return false if @pending_kills.empty? || !@engine || !@replay
       options = @replay.state[:options]
+      return false if options['mode'] == 'hill'
       limit = (@teams ? options.fetch('team_frag_limit', options['frag_limit']) : options['frag_limit']).to_i
       kills = @engine.players.map { |player| player.kills.to_i }
       totals = @teams ? kills.each_index.group_by { |seat| @teams[seat] }.map { |_, seats| seats.sum { |seat| kills[seat] } } : kills
@@ -682,6 +696,7 @@ module GameRoomDeathmatch
     end
 
     def local_command(command, target = nil)
+      return progression_description if command == 'progression'
       return choose_profession(target) if command == 'profession'
       return locate(target) if command == 'locate'
       return announce_weapon(target) if command == 'weapon_name'
@@ -764,7 +779,7 @@ module GameRoomDeathmatch
     def encode_packet(body, kind:, sequence:)
       if body['action'] == 'snapshot'
         state = body['state']
-        compact = ->(row) { row.map { |v| v.is_a?(Float) ? v.round(2) : v } }
+        compact = ->(row) { row.map { |v| v.is_a?(Float) ? v.round(Engine::WIRE_PRECISION) : v } }
         rows = state['p'].map(&compact)
         rows.each { |row| row[2] %= 360 }
         wire_state = {'p' => rows, 'fx' => state['fx'].map(&compact), 'k' => state['k']}
@@ -875,19 +890,23 @@ module GameRoomDeathmatch
       end
     end
 
-    def present
+    def present(frame_aim_target: nil)
       return unless @snapshot
+      present_progression
       merge_loot(@clock.call)
       merge_arrows(@clock.call)
       merge_combat(@clock.call)
       synchronize_character_voices
       @surface.aim_map = @map if @surface.respond_to?(:aim_map=)
+      @surface.aim_approximate = !host? if @surface.respond_to?(:aim_approximate=)
+      @audio.aim_approximate = !host? if @audio.respond_to?(:aim_approximate=)
       @surface.present(@snapshot, @paused ? _('Waiting for the host.') : '') if @surface
       audio_snapshot = @surface.respond_to?(:aim_snapshot) ? @surface.aim_snapshot : @snapshot
       audio_snapshot = audio_snapshot.merge('fx' => audio_snapshot['fx'].select { |fx| fx[0] > @audio_floor }) if @audio_floor && !host?
       ready = @control_ready != false && (host? ? host_ready? : fresh_snapshot?(@clock.call))
       saving_kill = ready && @snapshot['k'] > @replay.state[:kill_sequence].to_i
-      @audio.update(audio_snapshot, viewer: @side, paused: @paused && !saving_kill, radar_paused: @paused)
+      @audio.update(audio_snapshot, viewer: @side, paused: @paused && !saving_kill, radar_paused: @paused,
+        frame_aim_target: frame_aim_target)
     end
   end
 end

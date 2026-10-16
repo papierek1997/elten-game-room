@@ -28,26 +28,26 @@ end
 
 def sound_keys(driver, save: true)
   driver.key(0x28).key(0x09) do |form|
-    assert(form.fields.first.options == ['General', 'Sound', 'Key configuration', 'Character voices'], 'Category order differs')
+    assert(form.fields.first.options == ['General', 'Sound', 'Key configuration', 'Character voices', 'Advanced options'], 'Category order differs')
     assert(form.instance_variable_get(:@hidden)[5] && !form.instance_variable_get(:@hidden)[1], 'Sound visibility differs')
   end
   driver.key(0x20) { |form| assert(form.index == 1, 'Tab did not reach HRTF') }
   driver.key(0x09).key(0x09).key(0x09).key(0x20).key(0x09)
-  driver.key(save ? 0x0D : 0x1B) { |form| assert(form.index == 13, 'Sound Tab did not reach Save') }
+  driver.key(save ? 0x0D : 0x1B) { |form| assert(form.fields[form.index].label == 'Save', 'Sound Tab did not reach Save') }
 end
 
 program = DeathmatchSettingsProgram.new
 assert(program.send(:deathmatch_hrtf?) && program.send(:deathmatch_preferences)['weapon_name_voice'] == 'samples', 'Fresh defaults changed')
 input = driver
-input.key(0x09) { |form| assert(form.instance_variable_get(:@hidden)[1..10].all? && form.fields[11].label.start_with?('Aim assist') && form.fields[11].checked, 'General does not show only the checked aim assist option') }
-input.key(0x1B) { |form| assert(form.index == 11, 'Tab in General did not reach aim assist') }
+input.key(0x09) { |form| assert(form.instance_variable_get(:@hidden)[1..16].all? && form.fields[17].header == 'Aim assist' && form.fields[17].index == 0, 'General does not show the full aim assist default') }
+input.key(0x1B) { |form| assert(form.index == 17, 'Tab in General did not reach aim assist') }
 program.send(:show_deathmatch_settings)
 input.finish
 assert(program.writes == 0, 'Escape saved settings')
 assist_program = DeathmatchSettingsProgram.new
 input = driver
-input.key(0x09).key(0x20).key(0x09).key(0x09)
-input.key(0x0D) { |form| assert(form.index == 13 && !form.fields[11].checked, 'Space did not uncheck aim assist before Save') }
+input.key(0x09).key(0x23).key(0x09).key(0x09)
+input.key(0x0D) { |form| assert(form.fields[form.index].label == 'Save' && form.fields[17].index == 2, 'End did not select Off before Save') }
 assist_program.send(:show_deathmatch_settings)
 input.finish
 assert(assist_program.send(:deathmatch_preferences)['aim_assist'] == false && assist_program.writes == 1, 'Unchecking aim assist was not saved')
@@ -70,7 +70,7 @@ input = driver
 input.key(0x28).key(0x28).key(0x09)
 input.key(0x0D) do |form|
   labels = form.fields[5].options
-  assert(labels.length == 30 && labels[4] == 'Turn left by 1 degree: J, Left arrow', 'Action labels are incomplete')
+  assert(labels.length == 30 && labels[4] == 'Turn left: J, Left arrow', 'Action labels are incomplete')
   assert(labels[8] == 'Turn to the previous cardinal direction (anticlockwise): Q', 'Q label is not absolute')
   assert(labels[9] == 'Turn to the next cardinal direction (clockwise): E', 'E label is not absolute')
   assert(labels[10] == 'Turn around by 180 degrees: ,' && labels[27] == 'Select MJ420 (Soldier): =' && labels.last.start_with?('Dodge right (Partisan):'), 'Weapon names or order changed')

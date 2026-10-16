@@ -27,7 +27,7 @@ def bot_duel(f, level, seeds)
   {shots: shots.fdiv(seeds.size), ratio: hits.fdiv(shots), turn: turns.max}
 end
 
-levels = GameRoomDeathmatch::BotLevels::VALUES
+levels = GameRoomDeathmatch::BotLevels::VALUES - ['training']
 assert(levels == %w[novice normal easy medium hard], "Five bot levels in order: #{levels}")
 stats = levels.to_h { |level| [level, bot_duel(f, level, 1..40)] }
 hard_ratio = stats['easy'][:ratio]

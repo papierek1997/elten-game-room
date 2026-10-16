@@ -15,12 +15,15 @@ require_relative 'support/aim_v13'
   assert(braking_at, "#{fps} fps skipped the first hitbox while turning")
   heading = input.total
   assert(GameRoomDeathmatch::Engine.target_in_aim(input.engine.players, 0, map: input.engine.map) == 1, 'Brake stopped outside the hittable ray')
+  input.surface.present(input.engine.snapshot, '')
   input.frame(braking_at + 0.194, [0x4C])
-  assert(input.total == heading, 'Keyboard moved before the 0.195 second brake expired')
-  input.frame(braking_at + 0.245, [0x4C])
-  assert((input.total - heading - (90 * 0.05 + 369 * 0.05**2)).abs < 0.001, 'Resume did not restart at 90 degrees/s')
-  input.frame(braking_at + 0.265, [0x4C])
-  assert(input.total > heading + 8.0, 'Still being inside the same target rearmed the brake')
+  assert(input.total == heading, 'A stationary target lost the brake before 300 ms')
+  input.frame(braking_at + 0.31, [0x4C])
+  assert(input.total > heading, 'Holding the arrow did not resume turning after 300 ms')
+  input.frame(braking_at + 2.01)
+  assert(input.frame(braking_at + 2.02, [0x4C]) == 5, 'A deliberate fresh press cannot leave the target')
+  input.frame(braking_at + 2.2, [0x4C])
+  assert(input.total > heading + 5, 'Old target rearmed during the same deliberate turn')
 end
 input = DeathmatchAimV13::Input.new(target: true)
 input.frame(0, [0x4C])
@@ -30,29 +33,33 @@ assert(input.total.between?(25.98, 26.3), 'A 0.1 second stall skipped the lock')
 heading = input.total
 assert(input.frame(0.35, [0x4C], mouse: 17.0) == 17.0, 'Keyboard brake clamped relative mouse motion')
 input.frame(0.36, [], mouse: 0.0)
-assert(input.frame(0.37, [0x4C]) == 1.0, 'Release did not clear braking')
+assert(input.frame(0.37, [0x4C]) == 5.0, 'Release did not clear braking')
 input = DeathmatchAimV13::Input.new(target: true, teams: [0, 0])
 input.frame(0, [0x4C])
 input.frame(0.3, [0x4C])
-assert((input.total - 29.156).abs < 0.001, 'An ally activated the brake')
+assert((input.total - 68.36).abs < 0.001, 'An ally activated the brake')
 input = DeathmatchAimV13::Input.new(target: true)
 input.engine.players[1].health = 0
 input.surface.present(input.engine.snapshot, '')
 input.frame(0, [0x4C])
 input.frame(0.3, [0x4C])
-assert((input.total - 29.156).abs < 0.001, 'A dead target activated the brake')
-puts 'PASS v13 native field brake: sampled crossing, 195ms pause, slow resume, identity, stall, mouse, release and invalid targets'
+assert((input.total - 68.36).abs < 0.001, 'A dead target activated the brake')
+puts 'PASS native field brake: sampled crossing, bounded pause, deliberate fresh press, stall, mouse, release and invalid targets'
 
 turn = GameRoomDeathmatch::KeyboardTurn.new
 query = ->(heading) { heading.between?(10, 15) ? 1 : heading.between?(18, 22) ? 2 : nil }
 heading = turn.update(1, 0, 0, &query)
 heading += turn.update(1, 0.3, heading, &query)
 assert(heading.between?(10, 10.25), 'First target did not brake')
-heading += turn.update(1, 0.65, heading, &query)
+assert(turn.update(1, 0.59, heading, &query).zero?, 'Stationary target lost braking before 300 ms')
+turn.update(0, 0.66, heading, &query)
+heading += turn.update(1, 0.67, heading, &query)
+heading += turn.update(1, 0.77, heading, &query)
+heading += turn.update(1, 0.80, heading, &query)
 assert(heading.between?(18, 18.25), 'A different target did not brake immediately after leaving the first')
-assert(turn.update(1, 0.79, heading, &query) == 0, 'Second target did not get its own brake deadline')
-turn.update(0, 0.8, heading, &query)
-assert(turn.update(-1, 0.81, heading, &query) == -1, 'Reversal/release inherited the old brake')
+assert(turn.update(1, 0.99, heading, &query) == 0, 'Second target did not retain its own brake')
+turn.update(0, 1.8, heading, &query)
+assert(turn.update(-1, 1.81, heading, &query) == -5, 'Reversal/release inherited the old brake')
 turn = GameRoomDeathmatch::KeyboardTurn.new
 target = 1
 query = ->(angle) { angle.between?(10, 30) ? target : nil }
@@ -68,5 +75,5 @@ assert(input.frame(0.4, [0x4C]) == 0, 'Inactive/background input kept turning du
 input.surface.activate_input
 assert(input.frame(0.5, [0x4C]) == 0, 'Held key replayed after returning to the field')
 input.frame(0.6)
-assert(input.frame(0.61, [0x4C]) == 1, 'Fresh press after background did not reset')
+assert(input.frame(0.61, [0x4C]) == 5, 'Fresh press after background did not reset')
 puts 'PASS v13 different-target rearm, direction change and background/return reset'

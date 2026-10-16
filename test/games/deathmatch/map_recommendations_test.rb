@@ -27,7 +27,7 @@ repository = GameRepository.new(nil, transport: DeathmatchRulesTest::Transport.n
 end
 check.call('recommendations cover the selectable catalog without eager geometry') do
   maps = GameRoomDeathmatch::Maps
-  assert.call(maps.selectable.length == 41, 'unexpected selection count')
+  assert.call(maps.selectable.length == 42, 'unexpected selection count')
   assert.call(maps.selectable.any? { |m| m.id == 'arena' }, 'legacy arena disappeared')
   assert.call(maps.selectable.all? { |m| !m.instance_variable_defined?(:@tiles) }, 'menu expanded map geometry')
   maps.selectable.each do |map|
@@ -36,6 +36,9 @@ check.call('recommendations cover the selectable catalog without eager geometry'
     minimum = [area <= 12_000 ? 2 : area <= 30_000 ? 3 : area <= 60_000 ? 4 : 6, maximum].min
     range = maps.recommendation(map.id)
     maximum = 6 if map.id == 'rtr_clocktower_wider'
+    # The new compact objective arena is deliberately available to all seats;
+    # imported-map recommendations retain their original area-based policy.
+    maximum = 8 if map.id == GameRoomDeathmatch::Hill::MAP_ID
     assert.call(range == {min_players: minimum, max_players: maximum}, "#{map.id}: recommendation does not match area #{area}")
   end
   assert.call(maps.recommendation('rtr_clocktower') == {min_players: 2, max_players: 6}, 'Clocktower anchor changed')
@@ -67,7 +70,7 @@ app.define_singleton_method(:alert) { |message| raise message }
     assert.call(labels['rtr_clocktower'] == expected && labels['arena'] == fixed, 'missing translated range or equal-endpoint label')
     assert.call(labels['rtr_clocktower_wider'] == expected.sub('clocktower,', 'clocktower wider,'), 'widened variant label or recommendation missing')
     assert.call(labels['rtr_destruction'].start_with?('destruction (destruction.dat),'), 'duplicate label lost source filename')
-    ids = GameRoomDeathmatch::Maps.selectable.sort_by { |m| [m.name.downcase, m.id] }.map(&:id)
+    ids = GameRoomDeathmatch::Maps.selectable.reject { |m| m.id == GameRoomDeathmatch::Hill::MAP_ID }.sort_by { |m| [m.name.downcase, m.id] }.map(&:id)
     assert.call(definition.choices.map(&:value) == ids, 'sorting depends on translated suffix')
     Form.option_encoding_driver = lambda do |form|
       field = form.fields.find { |f| f.is_a?(ListBox) && f.header == definition.label }

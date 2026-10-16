@@ -1,10 +1,18 @@
+require_relative 'training_bot'
+
 module GameRoomDeathmatch
   module SeatJoining
     private
 
     def build_bot(seat)
       level = BotLevels.for_participant(@replay.state[:options], @players[seat])
-      Bot.new(seat, level: level, seed: @match.to_i(16) * Client::MAX_PLAYERS + seat)
+      seed = @match.to_i(16) * Client::MAX_PLAYERS + seat
+      return TrainingBot.new(seat, human_seats: human_bot_targets, seed: seed) if level == 'training'
+      Bot.new(seat, level: level, seed: seed)
+    end
+
+    def human_bot_targets
+      @players.each_index.reject { |seat| bot_seat?(@players[seat]) }
     end
 
     def synchronize_seats(replay)
@@ -37,6 +45,8 @@ module GameRoomDeathmatch
       @players.each_index do |seat|
         @bots[seat] ||= @bot_factory.call(seat) if bot_seat?(@players[seat]) && @game.active_seat?(replay.state, seat)
       end
+      humans = human_bot_targets
+      @bots.each_value { |bot| bot.human_seats = humans if bot.is_a?(TrainingBot) }
       @players.each_index { |seat| @engine.health_override(seat, @bots[seat].respond_to?(:health) ? @bots[seat].health : nil) } if @engine.respond_to?(:health_override)
     end
   end

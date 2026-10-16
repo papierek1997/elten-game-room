@@ -302,6 +302,46 @@ La asignación de atajos propios se explica en [el capítulo del widget](#tus-pr
 
 ## Colaborar en el programa
 
+Un paquete especial de prueba puede incluir la categoría Desarrollo en los
+ajustes de Deathmatch, que se abren con Ctrl+P en una mesa de este juego.
+Solo la ve el anfitrión de una mesa de prueba, antes del inicio o después del
+final de la partida. Permite elegir los niveles iniciales general y de temporada
+y desbloquear todas las profesiones para los participantes de la próxima partida.
+Guardar actualiza la mesa ya creada y recuerda las opciones para futuras mesas;
+Cancelar descarta los cambios. No hace falta
+activar el modo desarrollador de ELTEN. Las versiones normales no incluyen estas
+herramientas; solo se añaden por petición expresa del responsable del proyecto.
+
+En Deathmatch, Ctrl+P → Opciones avanzadas permite ajustar los giros con el
+teclado: el ángulo de una pulsación breve, la espera antes del giro continuo,
+la velocidad inicial y máxima, y el tiempo de aceleración. Son ajustes personales.
+La asistencia detiene el giro durante un máximo de 300 ms al apuntar a un rival. Si sigues
+manteniendo la flecha, el giro se reanuda después. La pausa termina antes
+si pierdes al rival de la mira. Un salto en el mismo sitio no interrumpe ni
+alarga una pausa ya iniciada, y al aterrizar no empieza otra.
+La asistencia no sigue a un rival que se mueve.
+Recargar con Mayús no interrumpe el movimiento ni el giro que ya has iniciado.
+Un rival que salta sigue oyéndose en el radar, pero sin la señal de blanco
+en la mira.
+
+Al añadir un ordenador en Deathmatch, puedes elegir
+«Entrenamiento (esquiva sin atacar)». Este bot busca a un rival humano,
+esquiva su línea de tiro y salta de vez en cuando, pero nunca ataca.
+Las demás dificultades siguen correspondiendo a los bots normales.
+Puedes añadir un ordenador con Ctrl+O o desde el menú de la mesa antes
+de comenzar la partida.
+
+Si quien crea la mesa no tiene acceso a las tablas de XP de Deathmatch, o esta
+versión del juego aún no está conectada a ellas, la edición con herramientas de
+desarrollo crea una mesa de prueba. El programa lo indica al crearla o unirse a ella.
+Sin acceso a las tablas, la edición sin esas herramientas bloquea Deathmatch,
+incluso al intentar entrar en una mesa de prueba. Si tienes acceso, puedes entrar
+en una mesa de prueba sin las herramientas. Los XP de prueba duran esa partida y no afectan a los XP reales
+ni a las clasificaciones. Sin ajustes adicionales, todos empiezan en el nivel 1
+general y de temporada, sin desbloquear otras profesiones. G lee tu progreso
+desde el campo de juego. Las mesas normales requieren acceso a las tablas de XP.
+Un error de conexión pide que lo intentes de nuevo; no cambia el modo de partida.
+
 ### Comunicar errores y sugerencias
 
 Puedes enviar comentarios en el grupo del programa en ELTEN o mediante [incidencias en GitHub](https://github.com/papierek1997/elten-game-room/issues). Para informar de un error, resulta especialmente útil incluir:

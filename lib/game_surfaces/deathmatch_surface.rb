@@ -13,7 +13,7 @@ module GameSurfaces
 
 
   class DeathmatchField < Button
-    attr_accessor :on_input_clear, :heading_source, :target_source
+    attr_accessor :on_input_clear, :heading_source, :target_source, :retained_target_source
     def input_tips=(tips); @customtips = tips; end
 
     SNAP_REPEAT_SPEED = 150 * 1.23
@@ -38,12 +38,13 @@ module GameSurfaces
       initialized = @bindings != nil
       normalized = GameRoomDeathmatch::Preferences.normalize(values)
       @bindings = normalized.fetch('keys')
-      @keyboard_turn.assist = normalized.fetch('aim_assist')
+      @keyboard_turn.configure(normalized)
       @fire_keys = @bindings.fetch('attack').dup
       @fire_keys << 0x11 if (CONTROL_KEYS - [0x11]).all? { |code| @fire_keys.include?(code) }
       @shift_keys = @bindings.fetch('reload') & SHIFT_KEYS
       @shift_keys << 0x10 if [0xA0, 0xA1].all? { |code| @shift_keys.include?(code) }
       @keys = (@bindings.values.flatten - SHIFT_KEYS + @fire_keys).uniq
+      @motion_keys = @bindings.values_at('forward', 'backward', 'left', 'right', 'turn_left', 'turn_right').flatten.uniq
       @command_keys = %w[reload jump weapon_previous weapon_next ability_left ability_right].concat(GameRoomDeathmatch::Weapons::KEY_SELECT_COMMANDS.keys).to_h do |action|
         [action, @bindings.fetch(action) - SHIFT_KEYS]
       end.flat_map { |action, codes| codes.map { |code| [code, action] } }.to_h
@@ -65,7 +66,7 @@ module GameSurfaces
       end
       @stale.select! { |code| key_held?(code) }
       shift_reload = shift_tap?
-      if (MODIFIERS - [0x11]).any? { |code| live_key?(code) } || control_shortcut?
+      if (MODIFIERS - [0x10, 0x11]).any? { |code| live_key?(code) } || control_shortcut?
         snap = snapped_aim(now)
         @blocked |= down
         @controls = neutral_input
@@ -73,14 +74,21 @@ module GameSurfaces
         @aim = 0
         @keyboard_turn.reset
       else
-        usable = down.reject { |code| @blocked.include?(code) || modified_press?(code, allowed: [:control]) }
+        continuing = (down & @down & @motion_keys) - @blocked
+        continuing.reject! { |code| key_first_pressed?(code) || key_released?(code) }
+        shift = SHIFT_KEYS.any? { |code| live_key?(code) }
+        usable = down.reject do |code|
+          allowed = continuing.include?(code) ? [:control, :shift] : [:control]
+          @blocked.include?(code) || modified_press?(code, allowed: allowed)
+        end
+        usable &= continuing if shift
         @controls = {
           forward: axis(usable, @bindings.fetch('forward'), @bindings.fetch('backward')),
           strafe: axis(usable, @bindings.fetch('right'), @bindings.fetch('left')),
           turn: 0,
-          fire: @fire_keys.any? { |code| usable.include?(code) || fresh_press?(code, allowed: [:control]) }
+          fire: !shift && @fire_keys.any? { |code| usable.include?(code) || fresh_press?(code, allowed: [:control]) }
         }
-        turns = usable | @keys.select { |code| fresh_press?(code, allowed: [:control]) }
+        turns = shift ? usable : usable | @keys.select { |code| fresh_press?(code, allowed: [:control]) }
         direction = axis(turns, @bindings.fetch('turn_right'), @bindings.fetch('turn_left'))
         update_turn(direction, now)
         snap = snapped_aim(now)
@@ -89,6 +97,7 @@ module GameSurfaces
           @commands << name if fresh_press?(code, allowed: allowed) && @commands.length < 8
         end
         @commands << 'reload' if shift_reload && @commands.length < 8
+        @blocked |= down - continuing if shift
       end
       @aim += snap
       @snapped = true unless snap.zero?
@@ -159,7 +168,7 @@ module GameSurfaces
 
     def update_turn(direction, now)
       heading = (@heading_source&.call || 0.0) + @aim
-      @aim += @keyboard_turn.update(direction, now, heading, &@target_source)
+      @aim += @keyboard_turn.update(direction, now, heading, retain: @retained_target_source, &@target_source)
     end
 
     def snapped_aim(now)
@@ -269,12 +278,15 @@ module GameSurfaces
       @field.on_input_clear = -> { @mouse.clear }
       @field.heading_source = -> { predicted_heading }
       @field.target_source = ->(heading) { @status.to_s.empty? ? @aim_assist.target(heading) : nil }
+      @field.retained_target_source = ->(heading, target) do
+        @status.to_s.empty? ? @aim_assist.target(heading, retain_jumping_target: target) : nil
+      end
       @default_tips = [
         _('W: move forward.'), _('Up arrow: move forward.'),
         _('S: move backward.'), _('Down arrow: move backward.'),
         _('A: step left.'), _('D: step right.'),
-        _('J: turn left by 1 degree.'), _('Left arrow: turn left by 1 degree.'),
-        _('L: turn right by 1 degree.'), _('Right arrow: turn right by 1 degree.'),
+        _('J: turn left.'), _('Left arrow: turn left.'),
+        _('L: turn right.'), _('Right arrow: turn right.'),
         _('U: turn left by 45 degrees.'), _('O: turn right by 45 degrees.'),
         _('Shift+U: turn left by 90 degrees.'), _('Shift+O: turn right by 90 degrees.'),
         _('Q: turn to the previous cardinal direction (anticlockwise).'), _('E: turn to the next cardinal direction (clockwise).'), _(',: turn around by 180 degrees.'),
@@ -362,6 +374,10 @@ module GameSurfaces
       @aim_assist.map = map
     end
 
+    def aim_approximate=(value)
+      @aim_assist.approximate = value
+    end
+
     def aim_snapshot
       heading = predicted_heading
       return @snapshot unless heading
@@ -393,6 +409,8 @@ module GameSurfaces
     def handle_command(command, _payload = {})
       player = @snapshot && @spec.viewer != nil && @snapshot['p'][@spec.viewer]
       text = case command
+      when 'progression'
+        @on_deathmatch_command&.call('progression')
       when 'scores'
         scores_text
       when 'health'
@@ -458,6 +476,10 @@ module GameSurfaces
     end
 
     def scores_text
+      if @spec.hill_scores
+        return active_seats.map { |seat| _('%{player}: %{points} of 120 zone points.') %
+          {player: profession_player_name(seat), points: @spec.hill_scores[seat]} }.join(' ')
+      end
       if @spec.lives
         return active_seats.map do |seat|
           _('%{player}: %{rounds} rounds won, %{lives} lives left.') % {
@@ -495,7 +517,12 @@ module GameSurfaces
       row = @snapshot && @spec.viewer != nil && @snapshot['p'][@spec.viewer]
       return @heading = @heading_at = nil unless row && row[3] > 0
       now = @field.input_time
-      @heading = nil unless @heading_at && @heading_life == row[9] && now >= @heading_at && now - @heading_at <= HEADING_HOLD
+      # The wire angle is rounded. Once it agrees with our prediction, do not
+      # introduce a second, artificial turn when the prediction timeout ends.
+      # A different server heading still corrects us within HEADING_HOLD.
+      confirmed = @heading && (row[2] == @heading || row[2] == @heading.round(GameRoomDeathmatch::Engine::WIRE_PRECISION) % 360)
+      @heading = nil unless @heading_at && @heading_life == row[9] && now >= @heading_at &&
+        (confirmed || now - @heading_at <= HEADING_HOLD)
       @heading || row[2]
     end
 

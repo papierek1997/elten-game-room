@@ -36,6 +36,7 @@ end
 %w[en pl].each do |language|
   GameRoomTestLocalization.use_language(language)
   labels = language == 'pl' ? %w[Łatwy Normalny Trudny Szalony Niemożliwy] : %w[Easy Normal Hard Insane Impossible]
+  labels << (language == 'pl' ? 'Treningowy (unika, nie atakuje)' : 'Training (dodges without attacking)')
   GameRoomDeathmatch::BotLevels::VALUES.zip(labels).each do |level, label|
     text = report_variant(log) { |value| value['roster'][1]['bot_level'] = level }
     check.call(text.include?("#{bot_name} (#{language == 'pl' ? 'komputer' : 'computer'}, #{label})"),

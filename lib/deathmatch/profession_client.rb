@@ -14,7 +14,7 @@ module GameRoomDeathmatch
         @replay.state[:profession_entries]&.[](seat) != token || !@game.profession_value(@replay, seat, profession)
       end
       seat, request = @profession_requests.first
-      value = @game.profession_value(@replay, seat, request[1]) if request
+      value = @game.profession_value(@replay, seat, request[1]) if request && profession_unlocked?(seat, request[1])
       {'deathmatch_profession' => host? ? value : nil}
     end
 
@@ -22,6 +22,10 @@ module GameRoomDeathmatch
       return false if @closed || !@replay || @replay.finished? || @side.nil? || @control_ready == false
       value = @game.profession_value(@replay, @side, profession)
       return false unless value
+      unless profession_unlocked?(@side, profession)
+        @surface.profession_locked(profession) if @surface.respond_to?(:profession_locked)
+        return false
+      end
       token = @replay.state[:profession_entries][@side]
       @profession_request = [token, profession]
       if host?
@@ -52,6 +56,7 @@ module GameRoomDeathmatch
       return false unless keys?(body, %w[action g r entry profession]) && body['action'] == 'profession' &&
         @control_ready != false && seat && body['g'] == @generation && body['r'] == @roster &&
         body['entry'] == @replay.state[:profession_entries][seat] && @game.profession_value(@replay, seat, body['profession'])
+      return false unless profession_unlocked?(seat, body['profession'])
       name = sender.to_s.downcase
       return false unless packet['n'] > @event_sequences.fetch(name, -1)
       @event_sequences[name] = packet['n']

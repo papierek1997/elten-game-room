@@ -10,8 +10,9 @@ assert(GameRoomDeathmatch::KeyCapture.instance_method(:speak).owner == EltenAPI:
   input = DeathmatchSettingsDriver.new
   $native_tutorial_driver = input
   input.key(0x28).key(0x09) do |form|
-    expected = language == 'pl' ? ['Ogólne', 'Dźwięk', 'Konfiguracja klawiszy', 'Głosy postaci'] :
-      ['General', 'Sound', 'Key configuration', 'Character voices']
+    expected = language == 'pl' ? ['Ogólne', 'Dźwięk', 'Konfiguracja klawiszy', 'Głosy postaci', 'Opcje zaawansowane'] :
+      ['General', 'Sound', 'Key configuration', 'Character voices', 'Advanced options']
+    expected[-1] = 'Дополнительные настройки' if language == 'ru'
     assert(form.fields.first.options[1..] == expected[1..], "Binary category labels are untranslated for #{language}")
     form.fields.each do |field|
       text = field.respond_to?(:header) ? field.header : nil
@@ -36,7 +37,7 @@ assert(GameRoomDeathmatch::KeyCapture.instance_method(:speak).owner == EltenAPI:
   assert(result[:preferences]['echo'] == false && result[:preferences]['echo_strength'] == 9, 'Binary controls did not save echo preferences')
   labels = GameRoomDeathmatch::Settings.new(nil, hrtf: true, program: Object.new).send(:action_labels)
   assert(labels.all? { |label| label.valid_encoding? && label.encoding == Encoding::UTF_8 }, 'Action labels have invalid encoding')
-  assert(labels[4] == 'Obrót w lewo o 1 stopień: J, Strzałka w lewo', 'Polish action/key names were not translated') if language == 'pl'
+  assert(labels[4] == 'Obrót w lewo: J, Strzałka w lewo', 'Polish action/key names were not translated') if language == 'pl'
   expected_cardinals = language == 'pl' ? [
     'Obróć się do poprzedniego głównego kierunku świata (przeciwnie do ruchu wskazówek zegara): Q',
     'Obróć się do następnego głównego kierunku świata (zgodnie z ruchem wskazówek zegara): E'

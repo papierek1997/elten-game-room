@@ -28,7 +28,7 @@ begin
   assert(radar.call('Alice'), 'Jumping foreground target incorrectly blocked radar acquisition behind it')
   engine.players[2].y = 1.0
   h.advance(3)
-  assert(!radar.call('Alice'), 'Radar still acquired the sole jumping target')
+  assert(radar.call('Alice'), 'The sole jumping target disappeared from ordinary radar')
   h.advance(18)
   programs.each_key do |name|
     assert(plays.call(name, 'deathmatch_jump') == 1, "#{name} replayed takeoff from repeated snapshots")

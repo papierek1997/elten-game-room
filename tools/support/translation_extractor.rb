@@ -5,7 +5,7 @@ module GameRoomTranslationExtractor
   # Development-only AST reader: no source execution, GetText objects, or gameplay-data loading.
   def self.source_files(root)
     raise ArgumentError, "source root is not a directory: #{root}" unless File.directory?(root)
-    Dir.glob(["__app.rb", "{games,lib,content}/**/*.rb"], base: root).sort.reject do |path|
+    Dir.glob(["__app.rb", "{games,lib,content,developer}/**/*.rb"], base: root).sort.reject do |path|
       (!path.start_with?('games/generated/rulebooks/') && path.split("/").any? { |part| %w[vendor generated wordlists worddata].include?(part) }) ||
         path.match?(%r{\Acontent/(?:quiz_.*_data|taboo_cards_.*_data|scrabble_words_.*_data)[.]rb\z}) ||
         path == "games/krowa_support/noun_data.rb"

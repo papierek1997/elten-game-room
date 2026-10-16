@@ -30,9 +30,9 @@ tap = ->(key, modifiers = []) do
 end
 step.call
 step.call(tap.call(0x4A))
-assert(engine.players[0].angle == 359, 'Native J tap did not turn the real player exactly one degree left')
+assert(engine.players[0].angle == 355, 'Native J tap did not turn the real player exactly five degrees left')
 assert(surface.input(form)[:aim] == 0, 'A consumed keyboard turn was applied twice')
-[ [0x4C, 1], [0x25, -1], [0x27, 1], [0x55, -45], [0x4F, 45], [0x51, -90], [0x45, 90] ].each do |key, degrees|
+[ [0x4C, 5], [0x25, -5], [0x27, 5], [0x55, -45], [0x4F, 45], [0x51, -90], [0x45, 90] ].each do |key, degrees|
   step.call
   engine.players[0].angle = 0
   step.call(tap.call(key))
@@ -48,13 +48,13 @@ step.call
 engine.players[0].angle = 0
 step.call([[0x4C, true, driver.state([0x4C])]], [0x4C])
 turn_start = clock.now
-held_angle = -> { elapsed = [clock.now - turn_start - 0.12, 0].max; 1 + 90 * elapsed + 369 * elapsed**2 }
-assert(engine.players[0].angle == 1, 'Held turn has no immediate initial step')
+held_angle = -> { elapsed = [clock.now - turn_start - 0.08, 0].max; 5 + 90 * elapsed + 900 * elapsed**2 }
+assert(engine.players[0].angle == 5, 'Held turn has no immediate initial step')
 step.call([], [0x4C])
-assert(engine.players[0].angle == 1 && held_angle.call == 1, 'Held turn repeated within its 120ms tap delay')
+assert(engine.players[0].angle == 5 && held_angle.call == 5, 'Held turn repeated within its 80ms tap delay')
 clock.now += 0.2
 step.call([], [0x4C])
-assert((engine.players[0].angle - held_angle.call).abs < 1e-8 && held_angle.call > 1, 'Held turn does not follow the ramp after the delay')
+assert((engine.players[0].angle - held_angle.call).abs < 1e-8 && held_angle.call > 5, 'Held turn does not follow the ramp after the delay')
 released_angle = engine.players[0].angle
 step.call([[0x4C, false]])
 clock.now += 1
@@ -69,7 +69,7 @@ end
 step.call
 keys = [0xA3, 0x57, 0x4A]
 input = step.call(keys.map { |key| [key, true, driver.state(keys)] }, keys)
-assert(input[:fire] && input[:forward] == 1 && input[:aim] == -1,
+assert(input[:fire] && input[:forward] == 1 && input[:aim] == -5,
   'Right Ctrl cannot fire while walking and turning')
 step.call(keys.map { |key| [key, false] })
 [0x52, 0x70, 0x09].each do |key|

@@ -1,5 +1,6 @@
 require_relative 'weapons'
 require_relative 'character_voices'
+require_relative 'turn_settings'
 require_relative '../game_content'
 require_relative '../game_room_localization'
 
@@ -12,8 +13,8 @@ module GameRoomDeathmatch
       'backward' => [N_('Move backward'), [0x53, 0x28]],
       'left' => [N_('Step left'), [0x41]],
       'right' => [N_('Step right'), [0x44]],
-      'turn_left' => [N_('Turn left by 1 degree'), [0x4A, 0x25]],
-      'turn_right' => [N_('Turn right by 1 degree'), [0x4C, 0x27]],
+      'turn_left' => [N_('Turn left'), [0x4A, 0x25]],
+      'turn_right' => [N_('Turn right'), [0x4C, 0x27]],
       'snap_left' => [N_('Turn left by 45 degrees'), [0x55]],
       'snap_right' => [N_('Turn right by 45 degrees'), [0x4F]],
       'quarter_left' => [N_('Turn to the previous cardinal direction (anticlockwise)'), [0x51]],
@@ -68,6 +69,7 @@ module GameRoomDeathmatch
       0xF6 => N_('Attn'), 0xF7 => N_('CrSel'), 0xF8 => N_('ExSel'), 0xF9 => N_('Erase EOF'),
       0xFA => N_('Play'), 0xFB => N_('Zoom'), 0xFD => N_('PA1'), 0xFE => N_('Clear')).freeze
     RESERVED = {
+      0x47 => N_('Read experience and levels'),
       0x48 => N_('Read health / team health / toggle 3D sound'), 0x58 => N_('Read ammunition and magazines / Shift+X: read weapon name'),
       0x42 => N_('Read coordinates / inventory'), 0x5A => N_('Read direction'), 0x56 => N_('Locate the nearest player'),
       0x09 => N_('Move between fields'), 0x0D => N_('Confirm'), 0x1B => N_('Cancel'),
@@ -100,7 +102,9 @@ module GameRoomDeathmatch
       strength = 6 unless strength.is_a?(Integer) && ECHO_STRENGTHS.include?(strength)
       {'weapon_name_voice' => source['weapon_name_voice'] == 'speech' ? 'speech' : 'samples', 'keys' => keys,
         'echo' => source['echo'] != false, 'echo_strength' => strength, 'aim_assist' => source['aim_assist'] != false,
+        'aim_brake' => source['aim_brake'] != false,
         'character_voices' => CharacterVoices.normalize(source['character_voices']), 'match_log' => source['match_log'] == true}
+        .merge(TurnSettings.normalize(source))
     end
 
     def valid_key?(action, code)

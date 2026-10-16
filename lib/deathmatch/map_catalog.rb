@@ -1,6 +1,7 @@
 module GameRoomDeathmatch
   module MapCatalog
     RECOMMENDATIONS = {
+      'power_hill_courtyard' => {min_players: 2, max_players: 8},
       'arena' => {min_players: 2, max_players: 2},
       'rtr_apartment' => {min_players: 2, max_players: 3},
       'rtr_arena' => {min_players: 2, max_players: 8},

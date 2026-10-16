@@ -6,7 +6,7 @@ require_relative '../../../lib/deathmatch/bot'
 module DeathHitchStepLog
   def step_log; @step_log ||= []; end
 
-  def step(dt, inputs: {})
+  def step(dt, inputs: {}, aim_seat: nil)
     step_log << dt
     super
   end

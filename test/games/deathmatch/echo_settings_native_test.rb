@@ -51,7 +51,7 @@ end
   initial = {'deathmatch' => v7, 'deathmatch_hrtf' => true}
   program = EchoSettingsProgram.new(initial)
   input = echo_input
-  input.key(0x28) { |form| assert(form.instance_variable_get(:@hidden)[1..10].all? && !form.instance_variable_get(:@hidden)[11], 'General exposes game settings or hides aim assist') }
+  input.key(0x28) { |form| assert(form.instance_variable_get(:@hidden)[1..16].all? && !form.instance_variable_get(:@hidden)[17], 'General exposes game settings or hides aim assist') }
   input.key(0x09) do |form|
     hidden = form.instance_variable_get(:@hidden)
     assert(hidden[1..4].none? && hidden[5..6].all?, 'Sound does not exclusively expose its four fields')
@@ -77,11 +77,10 @@ end
   input.key(0x09).key(0x09)
   input.key(0x09) { |form| echo_focus(form, 2, echo_label, 'unticked') }
   input.key(0x09) { |form| echo_focus(form, 3, strength_label, '+12 dB') }
-  input.key(0x09).key(0x0D) { |form| assert(form.index == 13, 'Sound Tab did not reach Save') }
+  input.key(0x09).key(0x0D) { |form| assert(form.index == 19, 'Sound Tab did not reach Save') }
   program.send(:show_deathmatch_settings)
   input.finish
-  expected = v7.merge('echo' => false, 'echo_strength' => 12, 'aim_assist' => true, 'match_log' => false,
-    'character_voices' => GameRoomDeathmatch::CharacterVoices.normalize(nil))
+  expected = GameRoomDeathmatch::Preferences.normalize(v7.merge('echo' => false, 'echo_strength' => 12))
   assert(program.writes == 1, 'Save did not write settings once')
   stored = JSON.parse(program.contents)
   assert(stored['deathmatch'] == expected && stored['deathmatch_hrtf'] == true, 'Save lost v7 values or coupled echo to HRTF')
@@ -97,7 +96,7 @@ end
       assert(form.fields[2].checked && form.fields[3].index == 0, 'Cancel test did not change both echo controls')
     end
     if dismissal == :cancel
-      input.key(0x09).key(0x09).key(0x09).key(0x0D) { |form| assert(form.index == 14, 'Cancel button is not focused') }
+      input.key(0x09).key(0x09).key(0x09).key(0x0D) { |form| assert(form.index == 20, 'Cancel button is not focused') }
     else
       input.key(0x1B)
     end

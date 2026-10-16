@@ -44,7 +44,14 @@ repository = GameRepository.new(nil, transport: DeathmatchRulesTest::Transport.n
     ['Soldier. Balanced fighter with assault rifles.', 'Berserker. Stronger at low health, heals on kills and charges with melee weapons.',
       'Partisan. Fast, quiet fighter with a poisonous bow and sideways dodges.', 'Mercenary. More health and ammunition, slower movement and protection when stationary.']
   end
-  failures << "#{language} choice list: #{list.options.inspect}" unless list.is_a?(ListBox) && list.options == options_expected
+  locked_options = options_expected.each_with_index.map do |description, index|
+    level = [1, 25, 50, 75][index]
+    suffix = language == 'pl' ? "Dostępna od poziomu #{level}." : "Available from level #{level}."
+    index == 0 ? description : "#{description} #{suffix}"
+  end
+  failures << "#{language} locked choice list: #{list.options.inspect}" unless list.is_a?(ListBox) && list.options == locked_options
+  list.progression_level = 75
+  failures << "#{language} unlocked choice list: #{list.options.inspect}" unless list.options == options_expected
   header = language == 'pl' ? 'Wybierz profesję' : 'Choose a profession'
   failures << "#{language} choice header: #{list.header.inspect}" unless list.header == header
 

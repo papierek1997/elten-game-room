@@ -2,6 +2,7 @@ require_relative 'maps_data'
 require_relative 'clocktower_wider_data'
 require_relative 'map_catalog'
 require_relative 'raycast'
+require_relative 'arena_maps'
 
 module GameRoomDeathmatch
   module Maps
@@ -16,7 +17,7 @@ module GameRoomDeathmatch
     end
 
     def self.all
-      @all ||= ([LegacyMap.new] + (MapData::RECORDS + [MapData::CLOCKTOWER_WIDER]).map { |data| Map.new(data) }).sort_by { |map| [map.name.downcase, map.id] }.freeze
+      @all ||= ([LegacyMap.new] + (MapData::RECORDS + [MapData::CLOCKTOWER_WIDER, ArenaMaps.hill]).map { |data| Map.new(data) }).sort_by { |map| [map.name.downcase, map.id] }.freeze
     end
 
     deep_freeze(MapCatalog::RECOMMENDATIONS)

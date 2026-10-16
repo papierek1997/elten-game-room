@@ -119,7 +119,7 @@ module GameSurfaces
   )
 
   AudioBallSpec = Struct.new(:game_id, :header, :players, :viewer, :scores, :sets, :set_number, :finished, keyword_init: true)
-  DeathmatchSpec = Struct.new(:game_id, :header, :players, :viewer, :scores, :deaths, :finished, :can_join, :teams,
+  DeathmatchSpec = Struct.new(:game_id, :header, :players, :viewer, :scores, :deaths, :finished, :can_join, :teams, :hill_scores,
     :lives, :round_scores, :round, :active, keyword_init: true)
 
   Command = Struct.new(:id, :label, :enabled, :payload, keyword_init: true)

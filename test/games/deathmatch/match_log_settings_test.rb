@@ -20,18 +20,18 @@ end
   SpeechOutput.reset
   input = $native_tutorial_driver = DeathmatchSettingsDriver.new
   input.key(0x09).key(0x09).key(0x20) do |form|
-    field = form.fields[12]
+    field = form.fields[18]
     expected = language == 'pl' ? 'Dziennik meczu (beta)' : 'Match log (beta)'
-    assert(form.index == 12 && field.label == expected && !field.checked, 'Native log checkbox/default/label differs')
+    assert(form.index == 18 && field.label == expected && !field.checked, 'Native log checkbox/default/label differs')
     assert(field.label.encoding == Encoding::UTF_8, 'Binary-source checkbox label is not UTF-8')
     assert(SpeechOutput.queue.any? { |text| text.include?(expected) }, 'Checkbox label was not spoken on focus')
   end
-  input.key(0x09).key(0x0D) { |form| assert(form.index == 13 && form.fields[12].checked, 'Checkbox is not followed by Save') }
+  input.key(0x09).key(0x0D) { |form| assert(form.index == 19 && form.fields[18].checked, 'Checkbox is not followed by Save') }
   program.send(:show_deathmatch_settings)
   input.finish
   assert(JSON.parse(program.contents).dig('deathmatch', 'match_log') == true, 'Save did not persist the log preference')
   input = $native_tutorial_driver = DeathmatchSettingsDriver.new
-  input.key(0x09).key(0x09).key(0x20) { |form| assert(form.fields[12].checked, 'Reopen lost the saved checkbox state') }
+  input.key(0x09).key(0x09).key(0x20) { |form| assert(form.fields[18].checked, 'Reopen lost the saved checkbox state') }
   input.key(0x1B)
   program.send(:show_deathmatch_settings)
   input.finish
@@ -70,7 +70,7 @@ begin
   input = $native_tutorial_driver = DeathmatchSettingsDriver.new
   input.advance = -> { h.now += 0.04 }
   input.key(nil) do |form|
-    assert(form.fields[12].checked, 'Ctrl+P lost the enabled match log setting')
+    assert(form.fields[18].checked, 'Ctrl+P lost the enabled match log setting')
     kill.call(2)
   end
   input.key(0x0D)

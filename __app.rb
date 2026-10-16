@@ -433,6 +433,7 @@ require_relative "content/quiz_pl_wikidata"
 require_relative "content/quiz_witcher_pl"
 require_relative "games/catalog"
 require_relative "games/krowa_support/server_schema"
+require_relative "lib/deathmatch/progression_runtime"
 
 class EltenGameRoom < Program
   prepend GameRoomSingleInstance::EntryPoints
@@ -441,6 +442,7 @@ class EltenGameRoom < Program
   extend GameRoomTableWatchRuntime
   extend GameRoomContactFiltersRuntime
   extend GameRoomAnalyticsRuntime
+  extend GameRoomDeathmatch::ProgressionRuntime
   GAME_ROOM_VERSION = "2.0.4.8".freeze
   GAME_ROOM_BUILD_ID = 247
   GAME_ROOM_CAPABILITIES = ["invitations", "live_sessions", "live_session_stack"].freeze
@@ -515,8 +517,8 @@ class EltenGameRoom < Program
         run_presence_job(context.token)
       end
       extension.start { table_watch_start }
-      extension.tick(interval: 1.0) { contacts_tick; table_watch_tick; InvitationResponseOutbox.tick_default; analytics_tick }
-      extension.stop { table_watch_stop; contacts_stop; stop_analytics }
+      extension.tick(interval: 1.0) { contacts_tick; table_watch_tick; InvitationResponseOutbox.tick_default; analytics_tick; deathmatch_progression_tick }
+      extension.stop { table_watch_stop; contacts_stop; stop_analytics; stop_deathmatch_progression }
       extension.main_tab(
         "tables",
         label: _("Power Games"),
@@ -1179,7 +1181,7 @@ class EltenGameRoom < Program
 
     result = run_network_task(_("Creating table")) do
       created = @lobby.create_table(
-        name: default_table_name,
+        name: configuration.fetch(:table_name) { default_table_name },
         game: game_id,
         owner: Session.name,
         game_options: JSON.generate(game_options),
@@ -2592,20 +2594,28 @@ class EltenGameRoom < Program
   end
 
   def deathmatch_preferences
-    GameRoomDeathmatch::Preferences.normalize(game_room_settings['deathmatch'])
+    stored = game_room_settings['deathmatch'].to_h
+    # This unreleased controls revision intentionally replaces the previous
+    # test defaults once. Saving the new delay preserves later custom choices.
+    stored = stored.merge(GameRoomDeathmatch::TurnSettings::DEFAULTS) unless stored.key?('turn_hold_delay_ms')
+    GameRoomDeathmatch::Preferences.normalize(stored)
   end
 
+  def additional_deathmatch_settings_sections(_settings); []; end
+
   def show_deathmatch_settings(tick: nil, clock: -> { Process.clock_gettime(Process::CLOCK_MONOTONIC) })
+    sections = additional_deathmatch_settings_sections(game_room_settings)
     updated = GameRoomDeathmatch::Settings.new(deathmatch_preferences, hrtf: deathmatch_hrtf?,
-      program: self, tick: tick, clock: clock).wait
+      program: self, tick: tick, clock: clock,
+      additional_sections: sections).wait
     return unless updated
-    update_game_room_settings do |state|
-      state['deathmatch'] = updated.fetch(:preferences)
-      state['deathmatch_hrtf'] = updated.fetch(:hrtf)
-      state
-    end
-    @game_room_settings = game_room_settings.merge('deathmatch' => updated.fetch(:preferences),
+    return unless sections.all?(&:apply)
+    changes = updated.fetch(:additional_settings, {}).merge('deathmatch' => updated.fetch(:preferences),
       'deathmatch_hrtf' => updated.fetch(:hrtf))
+    update_game_room_settings do |state|
+      state.merge!(changes)
+    end
+    @game_room_settings = game_room_settings.merge(changes)
   end
 
   def build_widget_control
@@ -3579,3 +3589,10 @@ end
 
 EltenGameRoom.remember_settings(game_room_boot_settings) if game_room_boot_settings
 GameRoomInvitationReceipts.install(EltenGameRoom)
+
+require_relative 'lib/deathmatch/test_match_program'
+EltenGameRoom.prepend(GameRoomDeathmatch::TestMatchProgram)
+
+# Optional test-only tools are absent from ordinary staged packages. Use the
+# native loader so this also works with virtual, binary-loaded source files.
+game_room_boot_runtime.require_file('developer/entry') if game_room_boot_runtime&.respond_to?(:require_file)

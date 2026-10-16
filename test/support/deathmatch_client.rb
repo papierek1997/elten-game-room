@@ -11,7 +11,7 @@ module DeathmatchClientTest
   Player = Struct.new(:x, :y, :angle, :health, :ammo, :reload_left, :respawn_left, :shield_left, :kills, :deaths)
   # A narrow deterministic fixture for transport tests, not a replacement physics test.
   class Engine
-    attr_reader :players, :steps, :commands
+    attr_reader :players, :steps, :commands, :frame_aim_target
     def initialize(player_count:, scores: nil, deaths: nil, kill_sequence: 0, map: nil, seed: nil)
       @players, @steps, @commands, @kills, @serial = [], [], [], [], kill_sequence
       player_count.times { add_player }
@@ -20,7 +20,7 @@ module DeathmatchClientTest
     def add_player
       @players << Player.new(2 + @players.length * 2, 2, 0, 100, 12, 0, 0, 0, 0, 0)
     end
-    def step(dt, inputs: {})
+    def step(dt, inputs: {}, aim_seat: nil)
       @steps << [dt, inputs]
       inputs.each do |seat, input|
         p = @players[seat]
@@ -54,7 +54,7 @@ module DeathmatchClientTest
     def initialize; @updates, @resets, @ticks = [], 0, 0; end
     def load; end
     def reset; @resets += 1; end
-    def update(snapshot, viewer:, paused:, radar_paused: paused); @updates << [Marshal.load(Marshal.dump(snapshot)), viewer, paused]; end
+    def update(snapshot, viewer:, paused:, radar_paused: paused, frame_aim_target: nil); @updates << [Marshal.load(Marshal.dump(snapshot)), viewer, paused]; end
     def tick; @ticks += 1; end
     def silence(preserve_death: false); end
     def close; @closed = true; end

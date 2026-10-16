@@ -1,6 +1,7 @@
 require_relative 'engine'
 require_relative 'bot_levels'
 require_relative 'bot_difficulty'
+require_relative 'hill'
 
 module GameRoomDeathmatch
   class Bot
@@ -64,6 +65,7 @@ module GameRoomDeathmatch
       weapon = engine.weapon(@seat)
       stopping_distance = target ? [6.0, weapon.range - 1.0].min : 0.5
       forward = delta.abs < 45.0 && distance > stopping_distance ? 1.0 : 0.0
+      forward = 0.0 if engine.hill && Hill.inside?(player) && target && !Hill.inside?(target)
       if engine.map && !target
         forward = delta.abs < 5.0 && distance > 0.1 ? [distance / (Engine::MOVE_SPEED * [dt, Engine::MAX_DT].min), 1.0].min : 0.0
       end
@@ -130,7 +132,7 @@ module GameRoomDeathmatch
     def map_patrol_target(engine, player)
       bounds = engine.map.respond_to?(:bounds) ? engine.map.bounds : [0.0, 0.0]
       @grid_origin = [bounds[0] + 0.5, bounds[1] + 0.5]
-      points = engine.spawns
+      points = engine.hill ? [Hill::CENTER] : engine.spawns
       @waypoint %= points.length
       if Math.hypot(points[@waypoint][0] - player.x, points[@waypoint][1] - player.y) < 0.8
         @waypoint = (@waypoint + (@seat.even? ? 1 : -1)) % points.length
@@ -180,7 +182,7 @@ module GameRoomDeathmatch
         entry = search[:open].shift
         if !entry || search[:closed].length >= SEARCH_LIMIT
           @search = nil
-          @waypoint = (@waypoint + (@seat.even? ? 1 : -1)) % engine.spawns.length
+        @waypoint = (@waypoint + (@seat.even? ? 1 : -1)) % engine.spawns.length
           @retry_at = @navigation_time + 1.0
           return
         end

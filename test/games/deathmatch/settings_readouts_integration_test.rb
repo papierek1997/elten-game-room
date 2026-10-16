@@ -24,7 +24,7 @@ require_relative '../../../lib/game_surfaces/deathmatch_surface'
     viewer: 0, scores: [0, 0], deaths: [0, 0], finished: false, can_join: false)
   surface = GameSurfaces::DeathmatchSurface.new(spec)
   texts = []
-  surface.define_singleton_method(:speak) { |text| texts << text }
+  surface.define_singleton_method(:speak) { |text, **_options| texts << text }
   driver = DeathmatchClientTest::KeyboardDriver.new(h)
   $native_tutorial_driver = driver
   EltenAPI::KeyboardState.reset
@@ -41,6 +41,7 @@ require_relative '../../../lib/game_surfaces/deathmatch_surface'
   begin
     h.advance(10)
     assert(!client.paused && client.engine.snapshot['p'][0][12] == 0, 'Initial engine is not ready with MK-14')
+    texts.clear # Initial XP availability is separate from weapon readouts.
     press.call(0x43)
     assert(client.engine.snapshot['p'][0][12] == 4, 'Custom C key did not select Fists through the real client')
     expected = language == 'pl' ? 'Pięści. Nie wymaga amunicji.' : 'Fists. No ammunition required.'

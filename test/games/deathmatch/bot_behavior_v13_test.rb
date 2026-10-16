@@ -3,7 +3,9 @@ require_relative 'support/bot_levels'
 include GameRoomTest::Assertions
 f = DeathmatchBotLevelsTest
 
-expected = '8e877cc98a2744afb77d9e910b653b6fadba8c9e7ae17bde2088cfa5dca5c01f'
+# Refreshed against the signed aim-access 247 installer, before TrainingBot.
+# Its 3000 ordinary-bot inputs/snapshots match the current core exactly.
+expected = '6034d786416c546570c6f6eb7e7bf08e50e6cbbf93be39632bbabebc1e3ea0c3'
 actual = f.hard_trace(GameRoomDeathmatch::Bot)
 assert(actual == expected, 'Hard inputs or engine snapshots differ from the balanced weapon baseline')
 puts "HARD_IDENTITY sha256=#{actual}, 3000 inputs and engine snapshots including patrol/death/respawn"

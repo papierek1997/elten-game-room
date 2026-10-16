@@ -98,3 +98,31 @@ raise 'Host did not dispose the namespace' if EltenPrograms.const_defined?(manif
   Programs.delete('reload-clean', reason: :reload)
   puts "PASS clean host namespace replacement #{index + 1}: #{loaded} source records"
 end
+
+# Program.app_runtime is bound only AFTER load_main. Optional tools must use
+# the loading runtime, not the still-unbound main class. Exercise binary
+# virtual sources and native require_file, not ordinary require_relative.
+unless ARGV[0]
+  tool_files = Dir.glob(File.join(GameRoomReloadTest::ROOT, 'developer/*.rb')).to_h do |path|
+    [path.delete_prefix(GameRoomReloadTest::ROOT + '/'), File.binread(path)]
+  end
+  raise 'Developer test fixture is incomplete' unless tool_files.length == 4
+  Programs::ProgramSigning.define_singleton_method(:developer_mode?) { true }
+  fresh = GameRoomReloadTest.runtime(manifest, files.merge(tool_files), 'reload-with-tools')
+  GameRoomReloadTest.check(fresh)
+  scope = fresh.namespace
+  klass = scope.const_get(:EltenGameRoom, false)
+  raise 'Fixture prematurely bound the main class' if klass.app_runtime
+  raise 'Optional entry point was skipped at startup' unless scope.const_defined?(:GameRoomDeveloper, false)
+  tools = scope.const_get(:GameRoomDeveloper, false)
+  raise 'Developer section was not registered for Deathmatch' unless klass.instance_method(:additional_deathmatch_settings_sections).owner == tools::ProgramSettings && tools.available?
+  raise 'Obsolete global settings hook retained' if klass.method_defined?(:additional_settings_sections)
+  Programs::ProgramSigning.define_singleton_method(:developer_mode?) { false }
+  raise 'Developer section visible outside developer mode' unless klass.allocate.send(:additional_deathmatch_settings_sections, {}).empty?
+  Programs.delete('reload-with-tools', reason: :reload)
+  fresh = GameRoomReloadTest.runtime(manifest, files, 'reload-without-tools')
+  GameRoomReloadTest.check(fresh)
+  raise 'Optional tools leaked into ordinary sources' if fresh.namespace.const_defined?(:GameRoomDeveloper, false)
+  Programs.delete('reload-without-tools', reason: :reload)
+  puts 'PASS native binary startup: explicit tools load before main-class binding; ordinary sources omit them'
+end

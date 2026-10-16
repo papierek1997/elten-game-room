@@ -4,7 +4,7 @@ module GameRoomDeathmatch
   module BotLevels
     using GameRoomLocalization::Translations
     KEY = 'deathmatch_bot_levels'.freeze
-    VALUES = %w[novice normal easy medium hard].freeze
+    VALUES = %w[novice normal easy medium hard training].freeze
     PROFILES = {
       'medium' => {reaction: 0.5, error: 5.0, burst: 0.6, initiative: 1.0},
       'easy' => {reaction: 1.2, error: 12.0, burst: 0.6, initiative: 0.1},
@@ -15,7 +15,8 @@ module GameRoomDeathmatch
 
     def labels
       {'novice' => _('Easy'), 'normal' => _('Normal'), 'easy' => _('Hard'),
-        'medium' => _('Insane'), 'hard' => _('Impossible')}
+        'medium' => _('Insane'), 'hard' => _('Impossible'),
+        'training' => _('Training (dodges without attacking)')}
     end
 
     def normalize(value)

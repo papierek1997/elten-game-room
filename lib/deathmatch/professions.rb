@@ -13,7 +13,7 @@ module GameRoomDeathmatch
         charge_stun: 0.5, charge_stun_reach: 1.5},
       'partisan' => {health: 100, speed: 7.1, medkit: 25, steps: 21, start: 13, ammo: 1,
         slots: [13, 14, 2, 15, 4, 5, 6, 16, nil, 9, nil, nil], cure: true,
-        poison_damage: 5, poison_interval: 2.0, poison_duration: 10.0, arrow_speed: 30.0, arrow_radius: 0.7,
+        poison_damage: 3, poison_interval: 2.0, poison_duration: 10.0, arrow_speed: 30.0, arrow_radius: 0.7,
         dash_distance: 5.0, dash_time: 0.2, dash_cooldown: 4.0},
       'mercenary' => {health: 125, speed: 4.8, medkit: 25, steps: 40, start: 0, ammo: 2,
         slots: [0, 1, 2, 3, 4, 5, 6, 12, 8, 9, nil, nil], entrench: 1.0, resistance: 0.75}

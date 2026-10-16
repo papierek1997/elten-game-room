@@ -79,11 +79,14 @@ module GameRoomDeathmatch
         clear_poison(seat, 'poison_end')
         return
       end
-      poison[:left] = countdown(poison[:left], dt)
-      poison[:tick] = countdown(poison[:tick], dt)
-      if poison[:tick].zero?
+      elapsed = [dt, poison[:left]].min
+      poison[:left] = countdown(poison[:left], elapsed)
+      poison[:tick] -= elapsed
+      # Keep the fraction past each tick. Resetting to a full interval made
+      # the fifth tick slip beyond expiry with ordinary irregular frames.
+      while poison[:tick] <= 1e-9 && combat(seat)[:poison].equal?(poison) && @players[seat].health > 0
         effect('poison_tick', seat, poison[:source])
-        poison[:tick] = Professions.fetch('partisan')[:poison_interval]
+        poison[:tick] += Professions.fetch('partisan')[:poison_interval]
         damage(poison[:source], seat, Professions.fetch('partisan')[:poison_damage], damage_weapon: 13)
       end
       clear_poison(seat, 'poison_expired') if poison[:left].zero? && @players[seat].health > 0 && combat(seat)[:poison]
@@ -204,6 +207,8 @@ module GameRoomDeathmatch
       victim.health = [victim.health - amount, 0].max
       if source.is_a?(Integer) && source.between?(0, @players.length - 1) && source != seat
         @damage_sources[seat][source] = @elapsed_time
+        @damage_credit.record(source, seat, health_before - victim.health, @elapsed_time)
+        @activity_credit&.combat(source, seat, health_before - victim.health)
       end
       effect(hit, seat, source)
       @match_log&.damage(self, source, seat, health_before - victim.health, health_before, damage_weapon)

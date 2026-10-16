@@ -256,7 +256,7 @@ module DeathmatchEngineTest
     assert(engine.players.all? { |p| engine.walkable?(p.x, p.y) }, 'join spawned in a wall')
     equal(8, engine.players.map { |p| [p.x, p.y] }.uniq.length, 'join overlapped a player')
   end
-  test('snapshots carry compact detached state and bounded ordered audio effects') do
+  test('snapshots carry precise detached geometry and bounded ordered audio effects') do
     engine = GameRoomDeathmatch::Engine.new(player_count: 2)
     initial = engine.snapshot
     equal(%w[fx k p], initial.keys.sort, 'snapshot schema')
@@ -266,7 +266,7 @@ module DeathmatchEngineTest
     equal(2, initial['fx'].count { |effect| effect[1] == 'spawn' }, 'initial spawn audio')
     observed = initial['fx'].map { |effect| effect[1] }
     shooter = place(engine, 0, 4.123456, 4.0, 0.123456)
-    equal([4.123, 4.0, 0.123], engine.snapshot['p'][0].first(3), 'snapshot coordinate precision')
+    equal([4.123456, 4.0, 0.123456], engine.snapshot['p'][0].first(3), 'local snapshot coordinate precision')
     advance(engine, 0.5, {0 => {forward: 1}})
     observed.concat(engine.snapshot['fx'].map { |effect| effect[1] })
     place(engine, 0, 8.0, 8.0, 90.0)

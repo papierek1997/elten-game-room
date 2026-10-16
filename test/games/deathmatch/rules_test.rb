@@ -31,8 +31,9 @@ deathmatch_test('table mode, frag limit and real-time capabilities') do
   assert(game.effective_option_definitions.map(&:key) == %w[mode map frag_limit team_frag_limit round_limit], 'Deathmatch table options are not explicit')
   choices = game.effective_option_definitions.to_h { |definition| [definition.key, definition.choices.map(&:value)] }
   assert(choices.values_at('mode', 'frag_limit', 'team_frag_limit', 'round_limit') ==
-    [%w[deathmatch team lms], [10, 20, 50, 100, 0], [5, 10, 20], [5, 10, 20]], 'unsupported mode or limit was offered')
-  assert(choices['map'].sort == GameRoomDeathmatch::Maps.selectable.map(&:id).sort && choices['map'].uniq == choices['map'], 'map choices omit or duplicate a selectable arena')
+    [%w[deathmatch team lms hill], [10, 20, 50, 100, 0], [5, 10, 20], [5, 10, 20]], 'unsupported mode or limit was offered')
+  ordinary_maps = GameRoomDeathmatch::Maps.selectable.map(&:id) - [GameRoomDeathmatch::Hill::MAP_ID]
+  assert(choices['map'].sort == ordinary_maps.sort && choices['map'].uniq == choices['map'], 'map choices omit or duplicate a selectable arena')
   assert(choices['map'].include?('arena') && choices['map'].include?('rtr_arena'), 'legacy and original RTR arenas are not separately selectable')
   assert(game.default_options == {'mode' => 'deathmatch', 'map' => 'rtr_arena', 'frag_limit' => 10,
     'team_frag_limit' => 10, 'round_limit' => 10}, 'Deathmatch defaults changed')
@@ -186,10 +187,10 @@ end
 deathmatch_test('surface shortcuts report health, ammo, position, facing, opponents and scores') do
   replay = game.replay(fixture.session, [], repository)
   shortcuts = game.custom_game_shortcuts(replay, 'Alice')
-  expected = [['h', [], 'health'], ['x', [], 'ammo'], ['x', [:shift], 'weapon'], ['b', [], 'coordinates'], ['z', [], 'facing'], ['v', [], 'targets'], ['s', [:shift], 'scores'], ['h', [:shift], 'hrtf']]
+  expected = [['g', [:control], 'progression'], ['h', [], 'health'], ['x', [], 'ammo'], ['x', [:shift], 'weapon'], ['b', [], 'coordinates'], ['z', [], 'facing'], ['v', [], 'targets'], ['s', [:shift], 'scores'], ['h', [:shift], 'hrtf']]
   assert(shortcuts.map { |s| [s.key, s.modifiers, s.action_name] } == expected, 'Deathmatch shortcuts conflict with the playfield controls')
   assert(shortcuts.all? { |s| s.kind == :surface }, 'game shortcut escaped focused surface handling')
-  assert(game.custom_game_shortcuts(replay, 'Observer').map(&:action_name) == ['scores', 'hrtf'], 'observer received personal combat shortcuts')
+  assert(game.custom_game_shortcuts(replay, 'Observer').map(&:action_name) == ['progression', 'scores', 'hrtf'], 'observer received personal combat shortcuts')
 end
 
 deathmatch_test('client factory passes the model and table transport to the realtime client') do

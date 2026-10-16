@@ -36,6 +36,8 @@ translations must be kept up to date together.
 - [Background execution and presentation](BACKGROUND_GAME_EXECUTION.md).
 - [Realtime](REALTIME.md) and [Audio Ball](AUDIO_BALL.md).
 - [Deathmatch footstep echo](DEATHMATCH_ECHO.md): calibration and limitations.
+- [Deathmatch progression](DEATHMATCH_PROGRESSION.md): unreleased XP, seasons,
+  personal controls, King of the Hill and production-release boundaries.
 - [Private answers and saved games](PRIVATE_STATE.md).
 - [Teams, roles and focus](TEAMS_ROLES_AND_FOCUS.md).
 - [Interface languages](INTERFACE_LANGUAGES.md).
