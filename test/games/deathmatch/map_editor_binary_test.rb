@@ -5,15 +5,16 @@ require_relative '../../support/deathmatch_settings'
 
 editor = GameRoomDeathmatch::MapEditor
 app = EltenGameRoom.allocate
-old_actions = %i[show_create_table show_join_table show_rules_library switch_to_invited_table show_saved_games
-  show_leaderboards show_statistics show_settings show_readme show_changelog]
+old_actions = %i[show_create_table show_join_table show_saved_games show_tournaments show_question_creator
+  show_leaderboards show_statistics show_deathmatch_map_editor show_settings show_rules_library show_readme show_changelog]
 old_actions.each { |action| app.define_singleton_method(action) { @opened = action } }
-[0, 1, 2, 3, 4, 5, 6, 8, 9, 10].zip(old_actions).each do |index, action|
+old_actions.each_with_index do |action, index|
   app.send(:open_main_option, index)
   assert(app.instance_variable_get(:@opened) == action, "Old menu action #{action} was redirected")
 end
 assert(EltenGameRoom::MAIN_OPTIONS[7] == 'Edytor map Deathmatcha', 'Editor is not immediately before Settings in PL')
-puts 'PASS all ten old main-menu routes remain intact; editor is before Settings'
+puts 'PASS all build 251 main-menu routes remain intact; editor is before Settings'
+app.singleton_class.remove_method(:show_deathmatch_map_editor)
 
 %w[en pl].each do |language|
   GameRoomTestLocalization.use_language(language)

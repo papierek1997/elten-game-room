@@ -2,6 +2,7 @@ require 'json'
 require 'tmpdir'
 require_relative '../../support/host_source'
 require_relative '../../support/ui'
+require_relative '../../../tools/support/release_files'
 
 module EltenAPI; end
 require EltenTestHost.file('src/bootstrap.rb')
@@ -106,7 +107,7 @@ unless ARGV[0]
   tool_files = Dir.glob(File.join(GameRoomReloadTest::ROOT, 'developer/*.rb')).to_h do |path|
     [path.delete_prefix(GameRoomReloadTest::ROOT + '/'), File.binread(path)]
   end
-  raise 'Developer test fixture is incomplete' unless tool_files.length == 4
+  raise 'Developer test fixture is incomplete' unless tool_files.keys.sort == GameRoomReleaseFiles::DEVELOPER_FILES.sort
   Programs::ProgramSigning.define_singleton_method(:developer_mode?) { true }
   fresh = GameRoomReloadTest.runtime(manifest, files.merge(tool_files), 'reload-with-tools')
   GameRoomReloadTest.check(fresh)
@@ -115,10 +116,12 @@ unless ARGV[0]
   raise 'Fixture prematurely bound the main class' if klass.app_runtime
   raise 'Optional entry point was skipped at startup' unless scope.const_defined?(:GameRoomDeveloper, false)
   tools = scope.const_get(:GameRoomDeveloper, false)
-  raise 'Developer section was not registered for Deathmatch' unless klass.instance_method(:additional_deathmatch_settings_sections).owner == tools::ProgramSettings && tools.available?
+  raise 'Developer section was not registered for Deathmatch' unless klass.instance_method(:additional_deathmatch_settings_sections).owner == tools::ProgramSettings
   raise 'Obsolete global settings hook retained' if klass.method_defined?(:additional_settings_sections)
   Programs::ProgramSigning.define_singleton_method(:developer_mode?) { false }
-  raise 'Developer section visible outside developer mode' unless klass.allocate.send(:additional_deathmatch_settings_sections, {}).empty?
+  raise 'Developer section visible without an editable test table' unless klass.allocate.send(:additional_deathmatch_settings_sections, {}).empty?
+  profile = klass.allocate.send(:deathmatch_test_profile)
+  raise 'Explicit test tools depend on the host developer flag' unless profile == tools.table_profile({})
   Programs.delete('reload-with-tools', reason: :reload)
   fresh = GameRoomReloadTest.runtime(manifest, files, 'reload-without-tools')
   GameRoomReloadTest.check(fresh)

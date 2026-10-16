@@ -83,12 +83,7 @@ module GameRoomDeathmatch
       match_log = CheckBox.new(_('Match log (beta)'), checked: @values['match_log'])
       hrtf = CheckBox.new(_('3D sound (HRTF)'), checked: @hrtf)
       echo = CheckBox.new(_('Echolocation of my footsteps'), checked: @values['echo'])
-      strength_labels = Preferences::ECHO_STRENGTHS.map do |value|
-        next _('0 dB (natural level)') if value.zero?
-        (value == 6 ? _('+%{strength} dB (default)') : _('+%{strength} dB')) % {strength: value}
-      end
-      strength = ListBox.new(strength_labels, index: Preferences::ECHO_STRENGTHS.index(@values['echo_strength']),
-        header: _('Echo strength'), quiet: true)
+      strength = echo_strength_field
       voice = CheckBox.new(_('Read weapon names with my own speech synthesis'), checked: @values['weapon_name_voice'] == 'speech')
       actions = ListBox.new(action_labels, header: _('Actions and keys'), quiet: true)
       restore = Button.new(_('Restore default keys'))
@@ -146,6 +141,21 @@ module GameRoomDeathmatch
       wait_form(form)
       stop_preview
       return nil unless accepted
+      settings_result(voice, assist, match_log, echo, strength, character_voices, hrtf)
+    end
+
+    private
+
+    def echo_strength_field
+      labels = Preferences::ECHO_STRENGTHS.map do |value|
+        next _('0 dB (natural level)') if value.zero?
+        (value == 6 ? _('+%{strength} dB (default)') : _('+%{strength} dB')) % {strength: value}
+      end
+      ListBox.new(labels, index: Preferences::ECHO_STRENGTHS.index(@values['echo_strength']),
+        header: _('Echo strength'), quiet: true)
+    end
+
+    def settings_result(voice, assist, match_log, echo, strength, character_voices, hrtf)
       @values['weapon_name_voice'] = voice.checked ? 'speech' : 'samples'
       @values['aim_assist'] = assist.index != 2
       @values['aim_brake'] = assist.index == 0
@@ -161,8 +171,6 @@ module GameRoomDeathmatch
       end
       result
     end
-
-    private
 
     def turning_fields
       {'turn_step' => ListBox.new(TurnSettings::STEPS.map(&:to_s), header: _('Degrees per short key press'),

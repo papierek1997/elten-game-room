@@ -92,14 +92,19 @@ begin
       deaths: [0, 0], finished: false, can_join: false)
     surface = h.surfaces[name] = GameSurfaces::DeathmatchSurface.new(spec)
     spoken[name] = []
-    surface.define_singleton_method(:speak) { |text| spoken.fetch(name) << text }
+    surface.define_singleton_method(:speak) { |text, **_options| spoken.fetch(name) << text }
     h.forms[name] = GameRoomUI::Form.new(surface.fields, quiet: true)
     client.attach_view(h.forms[name], surface)
   end
   h.advance(10)
   raise 'Fixture clients did not become ready' unless h.clients.values.none?(&:paused)
-  assert(programs.values.all? { |program| weapon_name_plays(program).zero? } && spoken.values.all?(&:empty?),
-    'Initial inventory played a weapon name or spoke')
+  assert(programs.values.all? { |program| weapon_name_plays(program).zero? },
+    'Initial inventory played a weapon name')
+  spoken.each_value do |messages|
+    assert(messages.all? { |text| text == 'Experience is unavailable. You can play as Soldier.' },
+      'Initial inventory spoke something other than the progression access notice')
+    messages.clear
+  end
   assert(h.clients.fetch('Watcher').send(:local_command, 'weapon_name', 7) == false &&
     weapon_name_plays(programs.fetch('Watcher')).zero?, 'An observer client accepted a weapon-name request')
 

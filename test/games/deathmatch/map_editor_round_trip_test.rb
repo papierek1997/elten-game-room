@@ -3,7 +3,7 @@ require_relative '../../../lib/deathmatch/maps'
 require_relative '../../../tools/import-rtr-maps'
 require_relative '../../../lib/deathmatch/map_editor/document'
 
-originals = GameRoomDeathmatch::Maps.all.reject { |map| map.id == 'arena' || map.data[:generation] }
+originals = GameRoomDeathmatch::Maps.all.select { |map| map.data && map.data[:source_sha256] && !map.data[:generation] }
 raise 'Expected exactly 41 original maps' unless originals.length == 41
 originals.each do |map|
   raw = RTRMapImporter.rebuild(map.data)

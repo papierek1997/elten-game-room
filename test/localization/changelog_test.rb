@@ -349,4 +349,65 @@ assert(GameRoomChangelog.pending_entries(246, 247).map(&:build) == [247], 'build
 assert(GameRoomChangelog.pending_entries(nil, 247).map(&:build) == [247], 'first build 247 launch repeats history')
 assert(GameRoomChangelog.pending_entries(247, 247).empty?, 'build 247 reopens after being read')
 assert(GameRoomChangelog.list_items([entry_247]).first == 'Version 2.0.4.8, build 247', 'build 247 heading differs')
-puts "Changelog tests passed: first launch, updates, downgrade, Enter, storage, old notes preserved and bilingual build 247 notes"
+entry_248 = entries.find { |entry| entry.build == 248 }
+assert(entry_248.version == '2.0.4.9' && entry_248.changes.length == 10, 'build 248 has incorrect release metadata')
+assert(entry_248.changes.uniq.length == 10, 'build 248 contains duplicate notes')
+assert(catalog.fetch(entry_248.changes[1]) == "Dopracowano polskie zasady gier: poprawiono niezrozumiałe zdania, usunięto zbędne dopowiedzenia i uporządkowano opisy. Ogromne podziękowania dla Lwicy za cierpliwe czytanie, wyłapanie wielu niejasności i mnóstwo trafnych poprawek językowych.",
+  'build 248 must preserve the approved thanks to Lwica without the removed closing sentence')
+assert(catalog.fetch(entry_248.changes[3]).include?('174') && catalog.fetch(entry_248.changes[3]).include?('1449'),
+  'build 248 has incorrect Witcher question counts')
+assert(GameRoomChangelog.pending_entries(247, 248).map(&:build) == [248], 'build 248 repeats older notes')
+assert(GameRoomChangelog.pending_entries(nil, 248).map(&:build) == [248], 'first build 248 launch repeats history')
+assert(GameRoomChangelog.pending_entries(248, 248).empty?, 'build 248 reopens after being read')
+assert(GameRoomChangelog.list_items([entry_248]).first == 'Version 2.0.4.9, build 248', 'build 248 heading differs')
+entry_249 = entries.find { |entry| entry.build == 249 }
+assert(entry_249.version == '2.0.4.10' && entry_249.changes.length == 10, 'build 249 has incorrect release metadata')
+assert(entry_249.changes.uniq.length == 10, 'build 249 contains duplicate notes')
+assert(entry_249.changes.first.include?('Krowa') && entry_249.changes.first.include?('opening'),
+  'build 249 must include the Krowa opening correction')
+assert(GameRoomChangelog.pending_entries(248, 249).map(&:build) == [249], 'build 249 repeats older notes')
+assert(GameRoomChangelog.pending_entries(nil, 249).map(&:build) == [249], 'first build 249 launch repeats history')
+assert(GameRoomChangelog.pending_entries(249, 249).empty?, 'build 249 reopens after being read')
+assert(GameRoomChangelog.list_items([entry_249]).first == 'Version 2.0.4.10, build 249', 'build 249 heading differs')
+entry_250 = entries.find { |entry| entry.build == 250 }
+assert(entry_250.version == '2.0.4.11' && entry_250.changes.length == 8, 'build 250 has incorrect release metadata')
+assert(entry_250.changes.uniq.length == 8, 'build 250 contains duplicate notes')
+assert(entry_250.changes.last.include?('Ctrl+B') && entry_250.changes.last.include?('Ctrl+Shift+B'), 'build 250 lacks question reporting')
+assert(entry_250.changes.first.include?('Create your own question sets'), 'build 250 lacks the question creator')
+assert(entry_250.changes.join(' ').include?('independently'), 'build 250 lacks independent challenge starts')
+assert(GameRoomChangelog.pending_entries(249, 250).map(&:build) == [250], 'build 250 repeats older notes')
+assert(GameRoomChangelog.pending_entries(nil, 250).map(&:build) == [250], 'first build 250 launch repeats history')
+assert(GameRoomChangelog.pending_entries(250, 250).empty?, 'build 250 reopens after being read')
+assert(GameRoomChangelog.list_items([entry_250]).first == 'Version 2.0.4.11, build 250', 'build 250 heading differs')
+entry_251 = entries.find { |entry| entry.build == 251 }
+assert(entry_251.version == '2.0.5' && entry_251.changes.length == 11, 'build 251 has incorrect release metadata')
+assert(entry_251.changes.uniq.length == 11, 'build 251 contains duplicate notes')
+assert(entry_251.changes.first.include?('directly after Saved games'), 'build 251 lacks the tournament menu placement')
+%w[Ctrl+Shift+T Ctrl+B Ctrl+Shift+B Delete bratczyk96 guliwer Zuzler].each do |topic|
+  assert(entry_251.changes.join(' ').include?(topic), "build 251 lacks #{topic}")
+end
+assert(GameRoomChangelog.pending_entries(250, 251).map(&:build) == [251], 'build 251 repeats older notes')
+assert(entry_251.changes[5].include?('Thank you to guliwer'), 'Tournament credit is missing after the tournament guide')
+assert(entry_251.changes[7].include?('separate window') && !entry_251.changes[7].include?('Tab'), 'Creator notes still describe the combined picker')
+assert(GameRoomChangelog.pending_entries(nil, 251).map(&:build) == [251], 'first build 251 launch repeats history')
+assert(GameRoomChangelog.pending_entries(251, 251).empty?, 'build 251 reopens after being read')
+assert(GameRoomChangelog.list_items([entry_251]).first == 'Version 2.0.5, build 251', 'build 251 heading differs')
+%w[PL CS ES RU].each do |language|
+  bytes = File.binread(File.expand_path("../../locale/#{language}.mo", __dir__))
+  total, source_table, target_table = bytes.byteslice(8, 12).unpack('V3')
+  release_catalog = total.times.to_h do |index|
+    source_length, source_offset = bytes.byteslice(source_table + index * 8, 8).unpack('V2')
+    target_length, target_offset = bytes.byteslice(target_table + index * 8, 8).unpack('V2')
+    [bytes.byteslice(source_offset, source_length).force_encoding('UTF-8'),
+     bytes.byteslice(target_offset, target_length).force_encoding('UTF-8')]
+  end
+  assert(entry_248.changes.all? { |source| !release_catalog.fetch(source, '').empty? },
+    "build 248 has untranslated #{language} notes")
+  assert(entry_249.changes.all? { |source| !release_catalog.fetch(source, '').empty? },
+    "build 249 has untranslated #{language} notes")
+  assert(entry_250.changes.all? { |source| !release_catalog.fetch(source, '').empty? },
+    "build 250 has untranslated #{language} notes")
+  assert(entry_251.changes.all? { |source| !release_catalog.fetch(source, '').empty? },
+    "build 251 has untranslated #{language} notes")
+end
+puts "Changelog tests passed: first launch, updates, downgrade, Enter, storage, old notes preserved and multilingual build 251 notes"

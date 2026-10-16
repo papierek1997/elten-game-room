@@ -4,7 +4,7 @@ require_relative '../../../lib/deathmatch/maps'
 require_relative '../../../lib/deathmatch/audio'
 
 maps = GameRoomDeathmatch::Maps.all
-raise 'RTR catalog is incomplete' unless maps.length == 43
+raise 'Original and objective map catalog is incomplete' unless maps.length == 44
 maps.each do |map|
   h = DeathmatchClientTest::Harness.new(players: %w[Alice Bob Carol Dan Eve Frank Gina Hank], viewers: [], native: true,
     engine_factory: ->(**args) { GameRoomDeathmatch::Engine.new(**args) })

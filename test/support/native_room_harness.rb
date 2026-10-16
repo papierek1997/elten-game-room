@@ -9,7 +9,7 @@ def n_(singular, plural, count); count == 1 ? singular : plural; end
 class NativeRoomHarness
   attr_reader :broker, :users, :table, :transports, :repositories, :session, :game
 
-  def initialize(game: nil, users: %w[Alice Bob Carol Dave], options: nil, bots: 0)
+  def initialize(game: nil, users: %w[Alice Bob Carol Dave], options: nil, bots: 0, tournament_match: nil)
     @broker = NativeLiveSessionsBroker.new
     @users = users
     @game = game
@@ -20,7 +20,7 @@ class NativeRoomHarness
     @table = as(users.first) do
       @transports.fetch(users.first).create_room(
         name: "Native test room", game: game&.id || "test", owner: users.first,
-        game_options: JSON.generate(@options), capacity: 8
+        game_options: JSON.generate(@options), capacity: 8, tournament_match: tournament_match
       )
     end
     users.drop(1).each do |user|

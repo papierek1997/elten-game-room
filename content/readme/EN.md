@@ -1,5 +1,3 @@
-# Power Games
-
 Power Games is a collection of games for ELTEN users. You can meet friends at a table, join an open game, watch others play or take on bots in games that support them.
 
 ELTEN reads out cards, boards, scores and events, while sounds help you follow the action. All games share the same tables, chat, history and help, so much of the interface will already feel familiar when you try another title.
@@ -19,7 +17,10 @@ ELTEN reads out cards, boards, scores and events, while sounds help you follow t
 - [Leaderboards and statistics](#leaderboards-and-statistics)
 - [Features you might miss](#features-you-might-miss)
 - [Shortcut reference](#shortcut-reference)
+- [Tournaments](#tournaments)
 - [Helping improve the program](#helping-improve-the-program)
+  - [Reporting Quiz questions](#reporting-quiz-questions)
+  - [Your own question sets](#your-own-question-sets)
 - [Authors and licence](#authors-and-licence)
 
 ## Getting started
@@ -33,6 +34,7 @@ Stereo headphones are recommended for audio games, where the direction of sound 
 
 You do not have to create your own table. “Join a table” lets you choose a game and browse existing tables. You can also use an invitation or the widget on ELTEN's main screen.
 When choosing a game to create or join a table, you will hear a short description after its name.
+In Duck Racing's challenge settings, each item's name and checked state are followed by a short explanation of the challenge.
 Opening Power Games again in the same copy of ELTEN takes you back to its existing window instead of starting a second independent instance.
 
 On startup, the program may offer to download a newer version. Declining does not stop you from opening it, but it is worth making sure everyone has an up-to-date version before playing together. You can read about changes in “What's new”.
@@ -40,39 +42,15 @@ This is a read-only document with a heading for each version. H moves to the nex
 
 ## What you can play
 
-Power Games currently includes 33 games:
+Power Games currently includes 34 games:
 
 - Card games: 3-5-8, 99, 1000 miles, Biblios, Makao, Spades, Poker, Rummy, Thousand, UNO, War and Scientific War.
-- Board and strategy games: Ludo, Four in a Row, Tic Tac Toe, Mancala, Monopoly, Reversi, Battleships, Chess and Checkers.
+- Board and strategy games: Ludo, Four in a Row, Tic Tac Toe, Mancala, Monopoly, Reversi, Battleships, Chess, Checkers and Duck Racing.
 - Dice and dominoes: Cat, head, tail, Dominos, Farkle, Mexican Train and Yahtzee.
 - Words and knowledge: Krowa, Categories, Quiz Party, Scrabble and Taboo.
 - Audio action games: Axel Pong and Audio Ball.
 
 Many games have several variants. The choices, player counts, bot support and additional settings depend on the game. Detailed rules, scoring and controls are described in the program's “Game rules” section.
-
-1000 miles is a card race using QuentinC rules: reach exactly 1000 miles, attack opponents and remove hazards with the matching cards. Safeties protect you until the round ends. Playing a matching safety immediately after an attack, even outside your turn, is a dirty trick (coup fourré) if the next player has not drawn or played yet. It earns 300 bonus points plus the safety’s 100 points, a replacement card if available and an extra turn with its normal draw. Teammates share mileage, hazards, protection and points, but each has their own hand and turn. You can set the target score (5000 points by default), teams, “Accumulate problems” and “Use discarded cards as a new deck when the current deck runs out”.
-
-With the bot move delay set to 0, the next bot may draw immediately after the attack is presented, before you can react. Set a nonzero bot move delay for more comfortable dirty tricks. No reaction time is guaranteed: the opportunity still ends when the next player draws or plays. The default bot move delay in 1000 miles is 1 second.
-
-Add safety cards is on by default: the standard deck has 106 cards. Turning it off removes Extra tank, Puncture-proof, Right of way and Driving ace, leaving 102 cards without permanent protection or dirty tricks. Existing games without this setting still include safeties. Counterflow cards are added separately. Out of gas and Flat tire are remedied by Gas and Spare tire respectively.
-
-Counterflow is optional and off by default. Add counterflow cards normally adds 4 counterflow attacks and 6 end of counterflow cards, matching the standard speed-limit and end-of-speed-limit counts. These are approved local defaults, not verified QuentinC Playroom deck counts. Existing games retain their explicitly saved counts. Custom deck lets you change both counts separately. The attack works even on a stopped car, independently of speed limits, mechanical hazards and the problem-accumulation setting. While affected, legal 25-, 50-, 75-, 100- and 200-mile cards subtract distance, never below zero; playing one at zero leaves zero. Green-light requirements, blocking hazards, speed limits and the limit of two 200-mile cards per round still apply, including while moving backwards. Driving ace prevents counterflow, removes it and can be used as a dirty trick against it. End of counterflow removes only this effect and requires no extra green light; all other hazards and their requirements remain in force.
-
-Instant repair
-
-Add instant repair cards is optional and off by default. When enabled, it adds two instant repair cards to the standard deck. Custom deck lets you change their count; the switch still decides whether they are included.
-
-After drawing on your normal turn, play an instant repair on your own car or team and choose exactly one problem to remove: a red light, no initial green light, out of gas, a flat tire, an accident, a speed limit or counterflow. One card resolves only the selected problem, even when several problems have accumulated.
-
-Removing a red light or the lack of an initial green light allows driving only if no other problem blocks it. Repairing a fuel, tire or accident problem still requires a green light unless you have Right of way. Other problems remain unchanged. Instant repair is not a safety or an immediate response to an attack: it grants no immunity, extra turn, or 100- or 300-point bonus.
-
-Custom deck
-
-Custom deck allows a separate count for every card type: all five distances, every remedy and hazard, each safety, counterflow, end of counterflow and instant repair. Choose an integer from 0 to 100 for each type. Add safety cards, Add counterflow cards and Add instant repair cards still control inclusion: a disabled group stays out of the deck even if its saved counts are positive. The limit of two 200-mile cards per player or team per round does not change.
-
-The included cards must provide at least six cards per player for the initial deal and allow some points to be scored: include a safety, or distance cards together with a green light, Right of way or instant repair. This does not guarantee that 1000 miles can be reached. Invalid custom decks cannot start. Changing table settings does not rewrite an existing game's deck or replay. Custom deck is off by default; turning it off restores standard counts for new games.
-
-In 1000 miles, the arrow keys browse your hand, Enter plays a card and asks for a target when needed, and Space draws. After drawing, Enter on an unplayable card asks whether to discard it. No or Escape closes that confirmation without discarding or recording a move. J discards the currently selected hand card immediately, without confirmation, even if it is playable. Delete still opens the choice of a card to discard. Z and Shift+Z find playable cards. I reads your car, Shift+I all cars, S scores and T the current turn. F1 opens contextual help and Ctrl+F1 the full rules.
 
 In Taboo, you need to communicate with the other players. You can use an ELTEN conference, another messaging app or play in person.
 
@@ -93,6 +71,7 @@ At a table, Ctrl+I opens invitations to online users, while Ctrl+Shift+I lets yo
 
 In games that allow spectators, you can follow a game without taking a player's seat. This is useful both for cheering people on and for learning the rules. Axel Pong spectators can also choose their listening perspective.
 Ctrl+Shift+O lets you ask to play or spectate in the next game, where that choice is available.
+This shortcut changes your own role. To change someone else's role, the host uses the Users list's context menu; the action names the selected person.
 
 On the user list, Enter opens ELTEN's usual user menu. From there you can, for example, send a message, add someone to your contacts or call them.
 
@@ -130,6 +109,7 @@ You do not need to learn every shortcut at once:
 - Ctrl+F4 reads connection latency, distinguishing HTTP from an available Communications or P2P connection.
 
 You can read the rules before creating a table. They have chapters and a table of contents linking to each section. Game shortcuts appear in a separate list, with one item per shortcut.
+The game list in the rules library includes a short description of each game.
 In the rules text, H and Shift+H move between headings, K and Shift+K between links, and Enter on a contents link takes you to the chapter.
 
 Some games also have personal settings under Ctrl+P, available in the table menu. These include Axel Pong, Audio Ball and Krowa. They control your own experience and are separate from the shared variant chosen by the host.
@@ -279,7 +259,7 @@ Power Games has its own interface language selection in Settings → General. En
 
 The optional “Known languages” list provides fallback translations. If text is missing in the main language, the program can use one of the selected languages and ultimately English.
 
-The interface language and a game's content language are separate choices. The language of questions, cards or a dictionary is selected in the settings of games that offer that option.
+You can choose the language of questions, cards or a dictionary in games that offer this setting. A new table defaults to its creator's interface language, or English if matching content is unavailable. Your saved settings take precedence. Joining a table or resuming a saved game does not change its language.
 
 ## Saved games and history
 
@@ -351,6 +331,7 @@ This list covers the program's common controls. Use F1 for a specific game's com
 - F1 — help for the current location.
 - Ctrl+F1 — rules for the game at the table.
 - Ctrl+J — accept invitations in Power Games and the widget.
+- Ctrl+Shift+T — quick access to your tournaments from the lobby or widget.
 - F2 — lower the selected sound group's volume.
 - F3 — raise the selected sound group's volume.
 - Shift+F2 — select the previous sound group.
@@ -389,6 +370,195 @@ This list covers the program's common controls. Use F1 for a specific game's com
 
 Browsing entries and categories is covered in [the history chapter](#revisit-a-conversation-or-an-earlier-move).
 Assigning your own shortcuts is covered in [the widget chapter](#your-own-table-creation-shortcuts).
+
+## Tournaments
+
+A tournament brings several games together into one competition. Power Games arranges the matches, records results and determines who plays whom next. You can join someone else's tournament or organise your own, for individual players or fixed pairs.
+
+Deathmatch tournaments support all four modes. Team matches use two fixed pairs; the other modes allow two to eight players per table. Free-for-all requires a frag limit: unlimited matches cannot be used in a tournament. If a participant leaves a match in progress, play waits for their return instead of replacing them with a bot.
+
+### Finding tournaments and getting back to yours
+
+Choose “Tournaments” in the lobby. Select an event with the arrow keys and press Enter to open its action list. Tab moves between the list, its filter and the other controls. The filter lets you show:
+
+- current tournaments, including those still accepting entries;
+- “My tournaments”: current events you have joined or are organising;
+- completed tournaments, so you can look up their results.
+
+Current tournaments put the ones you have joined first, followed by those you can join, then all the others.
+
+An abandoned tournament disappears after 14 days without activity before it starts, or 30 days without progress once it has started. Registrations and organiser changes renew that period before the start; match results renew it afterwards. Simply viewing a tournament does not. A future registration opening or start date is respected, so the tournament will not disappear before then. Completed tournaments keep their results.
+
+Each entry includes the game, participant count and tournament status. These shortcuts are also available:
+
+- Ctrl+N — create a tournament.
+- Ctrl+R — refresh the tournament list.
+- Ctrl+Shift+T — open your current tournaments from the lobby or widget. If there is only one, its action list opens straight away.
+- Ctrl+J — open the usual invitation list, which also includes tournament match invitations.
+
+F1 explains the controls in the current window; Escape goes back. Closing a window does not withdraw you from a tournament.
+
+### Tournament actions
+
+Opening a tournament takes you straight to its actions. Choose one with the arrow keys and press Enter. The heading gives the tournament's name and status.
+
+- “Matches” — choose a fixture to play or look up the result of a completed match.
+- “Results” — tournament standings, including earlier phases.
+- “Participants” — the people registered for the tournament.
+- “Tournament rules” — the organiser's description, game settings, competition format, qualification rules and dates.
+- “Manage tournament” — the organiser's controls. Other participants do not have this option.
+
+Joining, withdrawing and choosing a partner are offered when those actions are available.
+
+### Signing up and choosing a partner
+
+Choose “Join tournament” to register. If the option is unavailable, check the status in the heading: registration may not have opened, may have closed, or the tournament may be full. If you are already registered, you do not need to join again. Before the tournament starts, you can withdraw with “Leave tournament”.
+
+In a fixed-pair tournament, both players register individually first. Then:
+
+1. Open “My partner” and choose another participant.
+2. Ask that player to choose you on the same screen.
+3. Once you have chosen each other, the pair is confirmed. The partner screen also tells you when you are still waiting for agreement.
+
+Before the start, you can change or clear your choice. The organiser can assign partners too. Team fixtures cannot be prepared while some participants are still without partners. You keep the same partner throughout the tournament and share a team result.
+
+You receive a notification when the tournament starts, even while browsing tournaments. Its sound follows your usual notification settings.
+
+### Starting a match
+
+You do not need to create a separate table or find one among the public games.
+
+1. Open your tournament — you can use Ctrl+Shift+T from the lobby or widget — and choose “Matches”.
+2. Select one of your unplayed matches and press Enter or Ctrl+G, or choose “Play” from its context menu. Confirm to open a table with the tournament settings and invite the other participants.
+3. The others accept the ordinary table invitation through an ELTEN notification or Ctrl+J and join the table directly.
+4. Once everyone is at the table, its host chooses “Start game”. From there, use the game's usual controls.
+
+Any participant in that match can open its table; the organiser need not be present. The table's user list shows who has joined.
+
+Anyone not assigned to that match automatically joins as a spectator, even before the game starts. This includes tournament participants who are scheduled to play a different match.
+
+An invitation lasts five minutes. Declining it, letting it expire or leaving the table does not count as a loss or withdraw you from the tournament. Choose “Play” again to return to the existing table and invite anyone still missing.
+
+Leave any other game before entering the match. You cannot take a seat at two tables at once. If an empty table was closed before play began, you can open the match again. A game that has already started is not automatically replaced with a new one; resume it through “Saved games”.
+
+### Matches, results and interrupted games
+
+“Matches” opens on the current tournament phase. The first item gives its name, such as “Quarterfinals”, and the number of completed matches. Your unfinished matches come next, followed by everyone else's unfinished matches, then all completed matches. Everyone sees the full list.
+
+Press Tab to select a phase. You can browse earlier phases here. If you are viewing the current phase, the list follows the next one when it begins. Refreshing keeps the selected match as long as it is still visible.
+
+Enter on a completed match tells you it has already been played. Open its result with Ctrl+W or “Match result” in the context menu. The same menu shows the available actions and their shortcuts: Ctrl+G to play, Ctrl+F to award a forfeit, and Ctrl+Shift+F to cancel a started match and award a forfeit. The last two actions are for the organiser and require choosing a winner and confirming the decision.
+
+“Results” opens directly on a standings list showing place, participant, tournament points and matches played. Tab moves to the phase selector. Completed game results are recorded automatically; you do not need to copy them from the game history.
+
+If the game supports saving, the table host can use Ctrl+S. Resume it from “Saved games”; the continuation still belongs to the same tournament match. A player leaving or losing their connection does not itself produce a draw or forfeit. An unfinished match remains to be completed or settled by the organiser.
+
+### Creating a tournament
+
+Press Ctrl+N on the tournament list. Choose the game, then its variant and ordinary table settings. Confirm these to reach the tournament form. Use Tab to move between fields, arrow keys to change list selections and Space to toggle checkboxes.
+
+- Tournament name — the name other players will see.
+- Format — “Round robin” or “Groups and knockout”, explained below.
+- Participant limit — the maximum number of registered people, initially 16 and no more than 128. This counts people, not teams, even in pair tournaments. You do not have to fill every place before starting.
+- Players per match — the number at one table, not in the whole tournament. This choice appears when the game supports more than one match size.
+- Return matches — an extra fixture with the same players and a different seat order. This setting applies to round robin and group matches; knockout rounds and the final have separate settings.
+- Game settings — return to the variant and rules that will apply to matches.
+- “Dates and playing hours” — optional registration dates, start time and permitted playing periods.
+
+Additional fields depend on the game and format. Return matches are off by default. Publish the tournament when you are ready; filling in the form alone does not make it public.
+
+Publishing also registers you as a participant. If you only want to organise, withdraw before the start. You will still be the organiser.
+
+### Round robin
+
+In two-player matches, everyone plays every opponent. Four players produce six matches, or twelve with return matches. In a fixed-pair tournament, the pairs compete in place of individual players. The player or pair at the top of the final standings wins.
+
+For larger tables, you can choose how the line-ups are arranged:
+
+- “All possible compositions” — every combination of the chosen size gets a match. Four participants playing three at a time produce four different line-ups.
+- “Rotating compositions; equal appearances” — players take part in changing line-ups, with everyone playing equally often, without requiring every possible combination.
+
+All combinations can produce a great many games in a large tournament. If the plan exceeds the match limit, reduce the participant count, turn off return matches or choose rotating compositions.
+
+### Groups and knockout
+
+This format supports one-against-one matches and matches between two fixed pairs. You earn points in a group first. After qualifying for the knockout stage, you must beat successive opponents to stay in the competition.
+
+#### Group stage
+
+The program divides participants into groups as evenly as possible, usually three or four players or pairs each. Four participants form two groups of two. You play everyone in your group, including return matches if the organiser enabled them.
+
+The number qualifying depends on the entry count and is chosen to fit a knockout bracket. The group stage does not always eliminate anyone: with eight participants, everyone advances and group places determine the knockout opponents. With nine, there are three groups of three; the group winners and the best runner-up advance.
+
+When comparing candidates for extra qualifying places across unequal groups, results against the last-placed participant in the larger group are left out of that comparison. This gives the candidates the same number of matches. If a tie still prevents qualification or knockout pairings from being decided, the program prepares additional tie-break matches.
+
+#### Knockout rounds and the final
+
+A higher group placing is paired with a lower one, preferably from another group. With two groups of four, for example, the pairings are:
+
+- first in group A against fourth in group B;
+- second in group A against third in group B;
+- third in group A against second in group B;
+- fourth in group A against first in group B.
+
+These are four different pairings, not repeats of the same matches. Winners advance along the bracket and losers are eliminated. The next round is prepared once all matches in the previous round are decided. With only two players or two pairs, the tournament goes straight to a final.
+
+The organiser chooses a match format for the knockout rounds and, separately, for the final:
+
+- “No” return match — a single game decides who advances. A draw requires another game.
+- “Yes” — two games with a different seat order. Tournament points from both games are added together. If tied, the program compares the games' own scores where available; if that still does not decide a winner, an extra match is played.
+- “Play until a specified number of wins” — keep playing until one side reaches the chosen number of victories, such as two. This does not mean two games: at 1–1, a third is needed, and draws do not count as wins.
+
+### Points and ties
+
+Tournament points are separate from the game's own score. Each match earns you:
+
+- 2 points for each opponent you finish ahead of;
+- 1 point for each opponent you tie with;
+- 0 points for each opponent who finishes ahead of you.
+
+A two-player match still awards 2–0 for a win or 1–1 for a draw. With no ties, three players receive 4–2–0 and four receive 6–4–2–0. If two players share first place in a three-player match, they receive 3 points each and the third receives 0. If all three tie, each receives 2 points.
+
+A team counts as one participant. A match between two teams therefore awards 2–0 or 1–1, regardless of team size. Team members do not receive separate allocations of points.
+
+Match placings follow the game's outcome and scores. If the game does not provide enough information to rank the remaining participants, they share the place below the winner. In round robin and groups, a return fixture earns its own points.
+
+When tournament points are equal, the program compares results between the tied participants, then the difference between scores for and against, then scores for. It accounts for games where a lower score is better. An incomplete head-to-head comparison is skipped, and missing scores are not treated as zero. If the available criteria cannot break the tie, participants share a place; where qualification needs a decision, extra matches settle it. Shared places leave the following numbers unused: two participants tied for first are followed by third place, not second.
+
+### Dates and playing hours
+
+Open “Dates and playing hours” in the tournament form. You do not have to schedule anything: registration can open immediately, with you closing it and starting the tournament later.
+
+- Registration opening — immediately after publication, at a chosen time, or only when you open it yourself.
+- Registration closing — an optional time after which no one else can sign up. Closing registration does not itself start the tournament.
+- Tournament start — an optional scheduled start. Starting also closes registration.
+- Final deadline — tells participants when they should have played their matches. It does not settle outstanding matches or award forfeits.
+- Playing hours — enable the restriction and add periods in which matches can be arranged. Each has a start and end date and time. You can edit or remove saved periods.
+
+Tab to a date field to set it. Left and Right select the year, month, day, hour or minute; Up and Down change that part's value. Times are shown in your computer's local time zone.
+
+Confirm the dates to return to the tournament form, then publish or save your changes to apply them. Scheduled dates can be combined with manual control: for example, open registration immediately and schedule only the start. The tournament finishes when its required matches are decided, not simply when the final deadline arrives.
+
+### Organiser controls
+
+Open your tournament and choose “Manage tournament”. Before the start, you can:
+
+- edit the name, competition settings and dates;
+- use “Manage participants” to remove someone or assign partners in a pair tournament;
+- open or close registration;
+- choose “Start tournament” instead of waiting for a scheduled start.
+
+During the tournament, award forfeits from “Matches”. Select a fixture, open its context menu and choose “Award forfeit”, then select the winner and confirm. A separate option cancels an already-started, unresolved tournament match and awards a forfeit. The chosen winner places ahead of everyone else, and the others share last place. The usual points formula applies; no score is invented for the game itself.
+
+You can also cancel an unfinished tournament. Use this to call off the whole competition, not a single invitation. Missing a deadline or a player's absence does not automatically award a forfeit: that remains the organiser's decision.
+
+### When a change is not confirmed
+
+Tournaments need server access. If registration, publication or another action is not confirmed, do not immediately assume it failed. Refresh the view first.
+
+On the tournament list, open the context menu and choose “Check pending changes”. Select an action with the arrow keys, press Enter for its details and use the check button to find out whether it was accepted. This checks the existing action rather than sending it again. Once the outcome is known, return to the tournament and check its current state before trying again.
+
+Thank you to guliwer for the idea and implementation of tournaments!
 
 ## Helping improve the program
 
@@ -439,6 +609,30 @@ You can send feedback in the program's ELTEN group or through [GitHub issues](ht
 
 Remove private information from logs before posting them.
 
+### Reporting Quiz questions
+
+In Quiz and Duck Racing questions, Ctrl+B marks the current question and Ctrl+Shift+B marks the previous one. Neither shortcut opens a form, so you can keep playing. After leaving the table, choose Yes when asked whether you want to send reports, describe each problem and press Send. The form also shows the correct answer according to the set. The question and its answers are included automatically. Choosing No discards the marks; reports are not saved as drafts.
+
+### Your own question sets
+
+Open “Create your own quiz question sets” in the main window to see your sets. Press Ctrl+N to create a new set or prepare questions for an existing one. For your own set, enter the title, language and an optional description, then choose “Save”. To add questions to an existing set, choose the language first, press Enter, then choose a set in that language in the next window.
+
+Press Enter on a set to open its menu:
+
+- “Add a question”: enter the question, the correct answer in the first field (A), and three wrong answers in B, C and D. Choose a category from the list. The source and editorial note are optional.
+- “Browse questions”: open the list of saved questions. Press Enter to edit the selected question or Ctrl+N to add one.
+- “Add a category”: name a category to use in your questions.
+- “Delete draft”: remove the whole set after confirmation.
+- “Send to the author”: submit the whole set to papierek.
+
+Create at least one category before adding the first question. To add another while writing a question, select “Add a new category” at the end of the category list and press Enter. Your question stays in the form, and the new category is selected automatically.
+
+“Save” keeps your work as a draft. You can return to it later, including on another computer using the same account. Unfinished questions can be saved too. The context menu lets you remove a question or set, or edit a new set's details. On the set list, Delete removes the selected draft after confirmation.
+
+A damaged draft is marked in the list without blocking your other sets. If you no longer want to keep it, press Delete to remove it.
+
+When your questions are ready, choose “Send to the author”. If anything is missing, the creator lists the question numbers and fields to complete. The author reviews your questions before they can be added to the game. After a successful send, the draft leaves your list; if sending fails, you can return to it and try again.
+
 ### For developers and translators
 
 To explore the code or add a game, start with the [contribution guidelines](https://github.com/papierek1997/elten-game-room/blob/main/CONTRIBUTING.md) and [documentation index](https://github.com/papierek1997/elten-game-room/blob/main/docs/INDEX.md). The main guides cover:
@@ -458,4 +652,3 @@ The project is led by papierek, with contributions from game authors, translator
 Axel Pong is not an original project by papierek. It was originally called Dragon-Pong, then improved by Axel and balteam, and finally ported to ELTEN with their permission.
 
 Power Games code is released under the GNU General Public License version 3. The full text is in [LICENSE](https://github.com/papierek1997/elten-game-room/blob/main/LICENSE). Sounds, questions and other material may have separate terms of use; their origins and licence information are documented in [THIRD_PARTY_NOTICES.md](https://github.com/papierek1997/elten-game-room/blob/main/THIRD_PARTY_NOTICES.md).
-

@@ -187,7 +187,7 @@ end
 deathmatch_test('surface shortcuts report health, ammo, position, facing, opponents and scores') do
   replay = game.replay(fixture.session, [], repository)
   shortcuts = game.custom_game_shortcuts(replay, 'Alice')
-  expected = [['g', [:control], 'progression'], ['h', [], 'health'], ['x', [], 'ammo'], ['x', [:shift], 'weapon'], ['b', [], 'coordinates'], ['z', [], 'facing'], ['v', [], 'targets'], ['s', [:shift], 'scores'], ['h', [:shift], 'hrtf']]
+  expected = [['g', [], 'progression'], ['h', [], 'health'], ['x', [], 'ammo'], ['x', [:shift], 'weapon'], ['b', [], 'coordinates'], ['z', [], 'facing'], ['v', [], 'targets'], ['s', [:shift], 'scores'], ['h', [:shift], 'hrtf']]
   assert(shortcuts.map { |s| [s.key, s.modifiers, s.action_name] } == expected, 'Deathmatch shortcuts conflict with the playfield controls')
   assert(shortcuts.all? { |s| s.kind == :surface }, 'game shortcut escaped focused surface handling')
   assert(game.custom_game_shortcuts(replay, 'Observer').map(&:action_name) == ['progression', 'scores', 'hrtf'], 'observer received personal combat shortcuts')

@@ -1,5 +1,3 @@
-# Power Games
-
 Power Games to zestaw gier dla
 użytkowników ELTEN-a. Możesz spotkać się przy stole ze znajomymi, dołączyć
 do otwartej rozgrywki, kibicować innym albo zmierzyć się z botami w grach,
@@ -26,7 +24,10 @@ będzie już znajomych.
 - [Rankingi i statystyki](#rankingi-i-statystyki)
 - [Funkcje, które łatwo przeoczyć](#funkcje-które-łatwo-przeoczyć)
 - [Ściągawka ze skrótów](#ściągawka-ze-skrótów)
+- [Turnieje](#turnieje)
 - [Pomoc w rozwoju programu](#pomoc-w-rozwoju-programu)
+  - [Zgłaszanie pytań w Quizie](#zgłaszanie-pytań-w-quizie)
+  - [Własne zestawy pytań](#własne-zestawy-pytań)
 - [Autorzy i licencja](#autorzy-i-licencja)
 
 ## Pierwsze kroki
@@ -47,6 +48,8 @@ i przejrzeć istniejące stoły. Możesz też skorzystać z zaproszenia lub widg
 na ekranie głównym ELTEN-a.
 Na listach wyboru gry przy tworzeniu i dołączaniu do stołu po nazwie
 usłyszysz krótki opis tego, na czym polega gra.
+Na liście wyzwań w ustawieniach Wyścigów kaczek po nazwie i stanie
+zaznaczenia usłyszysz też krótkie wyjaśnienie, na czym polega dane wyzwanie.
 Ponowne uruchomienie Power Games w tej samej kopii ELTEN-a wraca do już
 otwartego okna programu, zamiast tworzyć drugą niezależną instancję.
 
@@ -58,12 +61,13 @@ następnego nagłówka, a Shift+H — do poprzedniego. Escape zamyka dokument.
 
 ## W co można zagrać
 
-Obecnie Power Games zawiera 33 gry:
+Obecnie Power Games zawiera 34 gry:
 
 - Karcianki: 3-5-8, 99, 1000 mil, Biblios, Makao, Piki, Poker, Remik, Tysiąc,
   UNO, Wojna i Wojna naukowa.
 - Gry planszowe i strategiczne: Chińczyk, Cztery w rzędzie,
-  Kółko i krzyżyk, Mankala, Monopoly, Reversi, Statki, Szachy i Warcaby.
+  Kółko i krzyżyk, Mankala, Monopoly, Reversi, Statki, Szachy, Warcaby
+  i Wyścigi kaczek.
 - Kości i domino: Cat, head, tail, Domino, Farkle, Mexican Train i Yahtzee.
 - Słowa i wiedza: Krowa, Państwa-miasta, Quiz, Scrabble i Taboo.
 - Gry zręcznościowe audio: Axel Pong i Audio Ball.
@@ -71,69 +75,6 @@ Obecnie Power Games zawiera 33 gry:
 Wiele gier ma kilka wariantów. Ich wybór, liczba uczestników, dostępność botów
 i dodatkowe ustawienia zależą od konkretnego tytułu. Szczegółowe reguły,
 punktację i sterowanie opisuje dostępna w programie sekcja „Zasady gry”.
-
-1000 mil to karciany wyścig według zasad QuentinC: dojedź dokładnie do
-1000 mil, atakuj przeciwników i usuwaj przeszkody odpowiednimi kartami.
-Karty uniewrażliwiające chronią do końca rundy. Pasującą kartę można zagrać tuż
-po ataku, także poza własną turą, jeśli następny gracz nie dobrał ani nie zagrał
-jeszcze karty. W programie używamy nazwy Nieczysta zagrywka
-(Dirty trick / Coup Fourré). To dozwolona obrona anulująca atak, nie atak zwrotny.
-Daje to 300 punktów premii oprócz 100 za kartę uniewrażliwiającą,
-dobór karty w jej miejsce (jeśli jest dostępna)
-i dodatkową turę ze zwykłym doborem. W drużynie dystans, przeszkody, ochrona i punkty są wspólne,
-ale każdy ma własne karty i turę. Możesz ustawić docelowy wynik (domyślnie
-5000 punktów), drużyny, „Kumulowanie problemów” i „Użyj odrzuconych kart jako
-nowej talii, gdy obecna się skończy”.
-
-Gdy opóźnienie ruchów botów wynosi 0, następny bot może dobrać od razu po
-prezentacji ataku, zanim zdążysz zareagować. Aby łatwiej wykonywać nieczyste
-zagrywki, ustaw niezerowe opóźnienie ruchów botów. Gra nie gwarantuje czasu
-na reakcję: możliwość wykonania nieczystej zagrywki nadal kończy się,
-gdy następny gracz dobierze lub zagra kartę. W 1000 mil domyślne opóźnienie ruchów botów wynosi 1 sekundę.
-
-Opcja Dodaj karty uniewrażliwiające jest domyślnie włączona: standardowa
-talia ma 106 kart. Wyłączenie usuwa cztery karty — Dodatkowy zbiornik, Opony
-odporne na przebicie, Pierwszeństwo przejazdu i As drogi — pozostawiając
-102 karty, bez stałej ochrony i nieczystych zagrywek. Dotychczasowe partie
-bez tej opcji nadal zawierają karty uniewrażliwiające. Karty jazdy pod prąd dodaje się osobno.
-Ataki „Spuszczenie paliwa” i „Przedziurawienie opon” usuwa się odpowiednio
-kartami „Zatankowanie” i „Koło zapasowe”.
-
-Jazda pod prąd jest opcjonalna i domyślnie wyłączona. Opcja Dodaj kartę jazdy pod prąd standardowo dodaje 4 karty ataku i 6 kart końca jazdy pod prąd, tak jak liczby kart ograniczenia prędkości i jego końca w standardowej talii. Są to zatwierdzone lokalne wartości domyślne, nie potwierdzone liczby kart w QuentinC Playroom. Dotychczasowe partie zachowują jawnie zapisane liczby. Tryb dowolny pozwala zmienić obie liczby osobno.
-Atak działa także na stojący samochód, niezależnie od ograniczenia prędkości,
-usterek i ustawienia kumulowania problemów. Pod jego wpływem dozwolone karty
-25, 50, 75, 100 i 200 mil odejmują dystans, ale nie poniżej zera; zagranie
-przy zerze pozostawia zero. Nadal obowiązują wymogi zielonego światła,
-usunięcia przeszkód, ograniczenie prędkości i limit dwóch kart 200 mil
-w rundzie, także przy cofaniu. As drogi chroni przed jazdą pod prąd,
-usuwa ją i może posłużyć do wykonania nieczystej zagrywki. Koniec jazdy pod prąd usuwa tylko
-ten efekt i nie wymaga dodatkowego zielonego światła; pozostałe przeszkody
-i wynikające z nich wymagania nadal obowiązują.
-
-Błyskawiczna naprawa
-
-Opcja Dodaj karty błyskawicznej naprawy jest opcjonalna i domyślnie wyłączona. Po włączeniu dodaje dwie karty błyskawicznej naprawy do standardowej talii. Tryb dowolny pozwala zmienić ich liczbę; o ich obecności w talii nadal decyduje przełącznik.
-
-Po dobraniu karty w swojej zwykłej turze zagraj błyskawiczną naprawę na własny samochód lub drużynę i wybierz dokładnie jeden problem do usunięcia: czerwone światło, początkowy brak zielonego światła, spuszczenie paliwa, przedziurawienie opon, wypadek, ograniczenie prędkości lub jazdę pod prąd. Jedna karta usuwa tylko wybrany problem, nawet gdy skumulowało się ich kilka.
-
-Usunięcie czerwonego światła lub początkowego braku zielonego światła pozwala ruszyć tylko wtedy, gdy nie blokuje tego inny problem. Usunięcie problemu z paliwem, oponą lub wypadkiem nadal wymaga zielonego światła, chyba że masz Pierwszeństwo przejazdu. Pozostałe problemy nie zmieniają się. Błyskawiczna naprawa nie jest kartą uniewrażliwiającą ani natychmiastową reakcją na atak: nie daje odporności, dodatkowej tury ani premii 100 lub 300 punktów.
-
-Tryb dowolny
-
-Tryb dowolny pozwala osobno ustawić liczbę kart każdego typu: wszystkich pięciu dystansów, każdej naprawy i ataku, każdej karty uniewrażliwiającej, jazdy pod prąd, jej końca oraz błyskawicznej naprawy. Dla każdego typu wybierz liczbę całkowitą od 0 do 100. Opcje Dodaj karty uniewrażliwiające, Dodaj kartę jazdy pod prąd i Dodaj karty błyskawicznej naprawy nadal decydują o obecności tych kart: wyłączona grupa nie trafia do talii nawet przy dodatnich zapisanych liczbach. Limit dwóch kart 200 mil na gracza lub drużynę w rundzie nie zmienia się.
-
-Włączone karty muszą wystarczyć na początkowe rozdanie po sześć kart każdemu graczowi i umożliwiać zdobywanie punktów: dodaj kartę uniewrażliwiającą albo karty dystansu wraz z zielonym światłem, Pierwszeństwem przejazdu lub błyskawiczną naprawą. Nie gwarantuje to możliwości osiągnięcia 1000 mil. Nieprawidłowa talia w trybie dowolnym uniemożliwia rozpoczęcie gry. Zmiana ustawień stołu nie przepisuje talii ani odtwarzania dotychczasowej partii. Tryb dowolny jest domyślnie wyłączony; jego wyłączenie przywraca standardowe liczby kart dla nowych partii.
-
-W 1000 mil strzałki przeglądają rękę, Enter zagrywa kartę i w razie potrzeby
-pyta o cel, a Spacja dobiera. Po dobraniu Enter na karcie niemożliwej do
-zagrania pyta, czy ją odrzucić. „Nie” lub Escape zamyka to pytanie bez
-odrzucenia karty i bez zapisu ruchu. J odrzuca aktualnie wybraną kartę
-z ręki od razu, bez pytania, nawet jeśli można ją zagrać.
-Delete nadal otwiera wybór karty do odrzucenia.
-Z i Shift+Z wyszukują karty możliwe do zagrania.
-I odczytuje twój samochód, Shift+I — wszystkie
-samochody, S — wyniki, a T — czyja jest tura. F1 otwiera pomoc kontekstową,
-a Ctrl+F1 — pełne zasady.
 
 W grze taboo potrzebujesz komunikacji z innymi graczami. Możesz użyć do tego
 konferencji w eltenie, innego komunikatora lub grać na żywo.
@@ -162,7 +103,9 @@ W grach dopuszczających obserwatorów można śledzić partię bez zajmowania
 miejsca gracza. To przydatne zarówno do kibicowania, jak i poznawania zasad.
 W Axel Pongu obserwator może także wybrać perspektywę słuchania.
 Ctrl+Shift+O pozwala zgłosić się do gry lub obserwowania następnej partii,
-o ile dana gra udostępnia taki wybór. 
+o ile dana gra udostępnia taki wybór. Ten skrót zmienia Twoją rolę.
+Gospodarz może zmienić rolę innej osoby w menu kontekstowym listy użytkowników;
+odpowiednia opcja zawiera nick wybranej osoby.
 
 Na liście użytkowników Enter otwiera zwykłe menu użytkownika ELTEN-a.
 Stamtąd możesz między innymi wysłać wiadomość, dodać osobę do kontaktów
@@ -226,6 +169,7 @@ Nie trzeba uczyć się wszystkich skrótów naraz:
 Zasady można czytać przed utworzeniem stołu. Mają rozdziały i spis treści,
 po którym można przejść do wybranego fragmentu. Opis skrótów gry jest
 osobną listą — po jednej pozycji na skrót.
+Lista gier w bibliotece zasad zawiera również krótki opis każdej gry.
 W tekście zasad H i Shift+H przechodzą między nagłówkami, K i Shift+K
 między odnośnikami, a Enter na odnośniku spisu treści przenosi do rozdziału.
 
@@ -415,9 +359,11 @@ Opcjonalna lista „Znane języki” służy do uzupełniania brakujących tłum
 Jeśli tekstu nie ma w głównym języku, program może sięgnąć po jeden
 z zaznaczonych języków, a ostatecznie po angielski. aby korzystać z programu.
 
-Język interfejsu i język treści gry to dwie różne rzeczy. Język pytań,
-kart lub słownika wybiera się w ustawieniach tych gier, które udostępniają
-taką możliwość. .
+Język pytań, kart i słownika możesz wybrać w ustawieniach gier, które
+udostępniają taką możliwość. Przy tworzeniu nowego stołu program proponuje
+język interfejsu gospodarza, a jeśli nie ma odpowiedniego zestawu — angielski.
+Własne zapisane ustawienia mają pierwszeństwo. Dołączenie do stołu ani
+wznowienie zapisanej partii nie zmienia jej języka.
 
 ## Zapis partii i historia
 
@@ -533,6 +479,7 @@ do wskazanej listy lub pola gry, nie do wpisywania wiadomości.
 - F1 — pomoc dla aktywnego miejsca.
 - Ctrl+F1 — zasady gry przy stole.
 - Ctrl+J — przyjmowanie zaproszeń w Power Games i w widgecie.
+- Ctrl+Shift+T — szybki dostęp do własnych turniejów z lobby i widgetu.
 - F2 — zmniejszenie głośności wybranej grupy dźwięków.
 - F3 — zwiększenie głośności wybranej grupy dźwięków.
 - Shift+F2 — wybór poprzedniej grupy dźwięków.
@@ -571,6 +518,195 @@ do wskazanej listy lub pola gry, nie do wpisywania wiadomości.
 
 Przeglądanie wpisów i kategorii opisuje [rozdział o historii](#wróć-do-rozmowy-lub-wcześniejszego-ruchu).
 Przypisywanie własnych skrótów opisuje [rozdział o widgecie](#własne-skróty-tworzenia-stołów).
+
+## Turnieje
+
+Turniej łączy kilka partii w jedne rozgrywki: program układa spotkania, zbiera wyniki i ustala dalszych przeciwników. Możesz wziąć udział w cudzym turnieju albo zorganizować własny, indywidualny lub dla stałych par.
+
+W Deathmatchu turnieje obejmują wszystkie cztery tryby. W grze drużynowej walczą dwie stałe pary; w pozostałych trybach przy stole może grać od dwóch do ośmiu osób. W trybie „Każdy na każdego” wybierz limit fragów — mecz bez limitu nie jest dostępny w turnieju. Jeśli uczestnik opuści trwający mecz, gra zaczeka na jego powrót zamiast zastępować go botem.
+
+### Lista turniejów i szybki dostęp
+
+W lobby wybierz „Turnieje”. Strzałkami wybierz turniej, a Enterem otwórz listę jego działań. Tab przenosi między listą, filtrem i pozostałymi polami. Filtr pozwala wyświetlić:
+
+- bieżące turnieje, w tym te, do których można się jeszcze zapisać;
+- „Moje turnieje”, czyli bieżące turnieje, w których uczestniczysz lub które organizujesz;
+- zakończone turnieje, żeby wrócić do ich wyników.
+
+W bieżących turniejach najpierw zobaczysz te, w których uczestniczysz, potem te, do których możesz się zapisać, a na końcu pozostałe.
+
+Porzucony turniej znika po 14 dniach bez aktywności przed rozpoczęciem lub po 30 dniach bez postępu po rozpoczęciu. Zapisy i zmiany organizatora przedłużają ważność przed startem, a wyniki meczów — po starcie. Samo przeglądanie jej nie przedłuża. Jeśli zapisy lub start zaplanowano na przyszłość, turniej nie zniknie przed tym terminem. Wyniki ukończonych turniejów pozostają dostępne.
+
+Przy nazwie turnieju znajdziesz grę, liczbę uczestników i stan rozgrywek. Na liście dostępne są też skróty:
+
+- Ctrl+N — utwórz turniej.
+- Ctrl+R — odśwież listę turniejów.
+- Ctrl+Shift+T — otwórz swoje bieżące turnieje z lobby lub widgetu. Jeśli masz tylko jeden taki turniej, od razu otworzy się lista jego działań.
+- Ctrl+J — otwórz zwykłą listę zaproszeń, również tych do meczów turniejowych.
+
+F1 przypomina obsługę bieżącego okna, a Escape wraca do poprzedniego. Samo zamknięcie okna nie wypisuje Cię z turnieju.
+
+### Działania w turnieju
+
+Po otwarciu turnieju od razu trafiasz na listę działań. Wybierz pozycję strzałkami i naciśnij Enter. Nagłówek podaje nazwę turnieju i jego stan.
+
+- „Spotkania” — lista meczów. Tutaj wybierasz spotkanie do rozegrania lub sprawdzasz wynik zakończonego meczu.
+- „Wyniki” — klasyfikacja turnieju, również z wcześniejszych faz.
+- „Uczestnicy” — lista osób zapisanych do turnieju.
+- „Zasady turnieju” — opis organizatora, ustawienia gry, sposób rozgrywania turnieju, zasady awansu oraz terminy.
+- „Zarządzaj turniejem” — działania organizatora. Inni uczestnicy nie mają tej pozycji.
+
+Opcje dołączenia, wypisania się i wyboru partnera pojawiają się wtedy, kiedy można z nich skorzystać.
+
+### Zapisy i wybór partnera
+
+Aby się zapisać, wybierz „Dołącz do turnieju”. Jeśli ta opcja nie jest dostępna, sprawdź stan w nagłówku: zapisy mogą jeszcze się nie rozpocząć, być już zamknięte albo może brakować miejsc. Jeśli jesteś już uczestnikiem, nie musisz zapisywać się ponownie. Przed rozpoczęciem możesz zrezygnować przez „Wypisz się z turnieju”.
+
+W turnieju dla stałych par obie osoby najpierw zapisują się osobno. Następnie:
+
+1. Otwórz „Mój partner” i wybierz drugiego uczestnika.
+2. Poproś tę osobę, żeby w tym samym miejscu wybrała Ciebie.
+3. Po wzajemnym wyborze para jest potwierdzona. Na ekranie partnera sprawdzisz też, czy nadal czekasz na akceptację.
+
+Przed startem możesz zmienić wybór lub zrezygnować z partnera. Organizator także może ustawić pary. Nie da się przygotować spotkań drużynowych, dopóki część uczestników nie ma kompletnych par. Przez cały turniej grasz z tym samym partnerem, a wynik liczy się dla Was wspólnie.
+
+O rozpoczęciu turnieju otrzymasz powiadomienie, również gdy przeglądasz turnieje. Jego dźwięk podlega zwykłym ustawieniom powiadomień.
+
+### Jak rozpocząć mecz
+
+Nie trzeba tworzyć osobnego stołu ani szukać go na liście publicznych partii.
+
+1. Otwórz swój turniej — z lobby lub widgetu możesz użyć Ctrl+Shift+T — i wybierz „Spotkania”.
+2. Zaznacz swój nierozegrany mecz i naciśnij Enter lub Ctrl+G. Możesz też wybrać „Zagraj” z menu kontekstowego. Po potwierdzeniu program otworzy stół z ustawieniami turnieju i zaprosi pozostałych uczestników.
+3. Pozostali przyjmują zwykłe zaproszenie z powiadomienia ELTEN-a lub z listy pod Ctrl+J i od razu trafiają do stołu.
+4. Gdy wszyscy są przy stole, gospodarz wybiera „Rozpocznij grę”. Dalej korzystacie ze zwykłej obsługi wybranej gry.
+
+Stół może otworzyć dowolny uczestnik danego meczu. Organizator nie musi być obecny. Na liście użytkowników przy stole sprawdzisz, kto już dołączył.
+
+Osoby spoza składu tego meczu dołączają automatycznie jako obserwatorzy, także przed rozpoczęciem gry. Dotyczy to również uczestników turnieju, którzy mają rozegrać inne spotkanie.
+
+Zaproszenie jest ważne przez pięć minut. Odrzucenie go, jego wygaśnięcie ani wyjście ze stołu nie oznacza przegranej i nie wypisuje z turnieju. Wybierając ponownie „Zagraj”, wrócisz do istniejącego stołu i zaprosisz brakujące osoby.
+
+Zanim wejdziesz do meczu, opuść inną partię. Nie możesz jednocześnie zająć miejsca przy dwóch stołach. Jeśli pusty stół zamknięto przed rozpoczęciem gry, możesz otworzyć mecz ponownie. Rozpoczętej partii nie zastępujemy automatycznie nową; do jej wznowienia służą „Zapisane gry”.
+
+### Spotkania, wyniki i przerwana partia
+
+„Spotkania” otwierają się na bieżącej fazie turnieju. Pierwsza pozycja listy podaje jej nazwę, np. „Ćwierćfinały”, oraz liczbę zakończonych meczów. Pod nią są najpierw Twoje nierozegrane mecze, potem nierozegrane mecze pozostałych uczestników, a na końcu wszystkie zakończone spotkania. Każdy widzi pełną listę.
+
+Tabem przechodzisz do listy faz. Możesz tam przejrzeć wcześniejsze etapy. Gdy oglądasz bieżącą fazę, lista automatycznie przejdzie do następnej po jej rozpoczęciu. Odświeżenie zachowuje wybrany mecz, jeśli nadal jest widoczny.
+
+Enter na zakończonym meczu informuje, że został już rozegrany. Jego wynik otworzysz przez Ctrl+W lub opcję „Wynik meczu” w menu kontekstowym. To samo menu pokazuje dostępne działania i ich skróty: Ctrl+G — zagraj, Ctrl+F — przyznaj walkower, Ctrl+Shift+F — anuluj rozpoczęty mecz i przyznaj walkower. Dwie ostatnie opcje są dostępne dla organizatora i wymagają wskazania zwycięzcy oraz potwierdzenia.
+
+„Wyniki” od razu pokazują listę uczestników: miejsce, nazwę, punkty turniejowe i liczbę rozegranych meczów. Tabem przejdziesz do wyboru fazy. Wyniki zakończonych partii zapisują się automatycznie; nie trzeba przepisywać ich z historii gry.
+
+Jeżeli gra obsługuje zapis, gospodarz może użyć Ctrl+S. Partię wznawia się z „Zapisanych gier”, a jej kontynuacja nadal należy do tego samego meczu turniejowego. Samo wyjście gracza lub zerwanie połączenia nie oznacza remisu ani walkowera. Nierozstrzygnięty mecz pozostaje do dokończenia lub decyzji organizatora.
+
+### Tworzenie turnieju
+
+Na liście turniejów naciśnij Ctrl+N. Najpierw wybierz grę, potem jej wariant i zwykłe ustawienia stołu. Po ich zatwierdzeniu przejdziesz do formularza turnieju. Pola zmieniasz Tabem, wartości na listach strzałkami, a pola wyboru zaznaczasz Spacją.
+
+- Nazwa turnieju — nazwa widoczna dla pozostałych graczy.
+- Format — „Każdy z każdym” albo „Grupy i faza pucharowa”; różnice opisano poniżej.
+- Limit uczestników — maksymalna liczba zapisanych osób, domyślnie 16, nie więcej niż 128. W turnieju par liczy się osoby, nie drużyny. Nie trzeba wypełnić limitu, żeby rozpocząć.
+- Liczba graczy przy stole — ile osób bierze udział w jednym meczu, a nie w całym turnieju. Wybór pojawia się, jeśli gra pozwala na różne liczby graczy.
+- Mecze rewanżowe — dodatkowe spotkanie w tym samym składzie, ze zmienioną kolejnością miejsc. Ta opcja dotyczy rozgrywek każdy z każdym i grup; puchar oraz finał mają osobne ustawienia.
+- Ustawienia gry — powrót do wariantu i reguł, które będą obowiązywać w meczach.
+- „Daty i godziny gry” — opcjonalne terminy zapisów, rozpoczęcia i rozgrywania spotkań.
+
+Dodatkowe pola zależą od formatu i gry. Rewanże są domyślnie wyłączone. Na końcu wybierz publikację turnieju; samo wypełnianie formularza nie udostępnia go innym.
+
+Publikacja zapisuje także Ciebie jako uczestnika. Jeśli chcesz tylko organizować, wypisz się przed rozpoczęciem — nadal pozostaniesz organizatorem.
+
+### Każdy z każdym
+
+W meczach dwuosobowych każdy spotyka się z każdym przeciwnikiem. Dla czterech osób oznacza to sześć meczów, a z rewanżami dwanaście. W turnieju stałych par zamiast osób rywalizują całe pary. Zwycięża osoba lub para z najlepszym wynikiem w klasyfikacji.
+
+Przy większej liczbie graczy przy stole możesz wybrać sposób układania składów:
+
+- „Wszystkie możliwe składy” — program przygotowuje każdą kombinację uczestników o wybranej wielkości. Przy czterech osobach i trzech miejscach przy stole będą cztery różne składy.
+- „Składy rotacyjne; równa liczba występów” — uczestnicy grają w zmieniających się składach, każdy tyle samo razy, ale bez obowiązku rozegrania wszystkich możliwych kombinacji.
+
+Wszystkie kombinacje przy licznej grupie mogą oznaczać bardzo dużo partii. Jeżeli plan przekracza dostępny limit spotkań, trzeba zmniejszyć liczbę uczestników, wyłączyć rewanże lub wybrać składy rotacyjne.
+
+### Grupy i faza pucharowa
+
+Ten format jest dostępny dla meczów jeden na jednego oraz dwóch stałych par. W grupach zbierasz punkty, a po awansie do pucharu musisz pokonywać kolejnych przeciwników, żeby pozostać w turnieju.
+
+#### Faza grupowa
+
+Program dzieli uczestników na możliwie równe grupy, zwykle po trzy lub cztery osoby albo pary. Przy czterech uczestnikach będą dwie grupy po dwie osoby. W swojej grupie grasz z każdym, także rewanż, jeśli organizator go włączył.
+
+Liczba awansujących zależy od liczby uczestników i jest dopasowana do drabinki pucharowej. Nie zawsze ktoś odpada już w grupach: przy ośmiu uczestnikach wszyscy przechodzą dalej, a miejsce w grupie ustala przeciwnika w pucharze. Przy dziewięciu powstają trzy grupy po trzy osoby, a awansują zwycięzcy grup i najlepsza osoba z drugiego miejsca.
+
+Gdy trzeba porównać osoby z grup różnej wielkości, przy wyborze dodatkowych awansujących pomija się wynik z ostatnim uczestnikiem większej grupy. Dzięki temu porównanie obejmuje tę samą liczbę spotkań. Jeżeli remis nadal uniemożliwia ustalenie awansu lub par pucharowych, program przygotuje dodatkowe mecze rozstrzygające.
+
+#### Puchar i finał
+
+Wyższe miejsce w grupie daje przeciwnika z niższego miejsca, w pierwszej kolejności z innej grupy. Na przykład przy dwóch grupach po cztery osoby pary wyglądają tak:
+
+- pierwsza osoba z grupy A z czwartą z grupy B;
+- druga z grupy A z trzecią z grupy B;
+- trzecia z grupy A z drugą z grupy B;
+- czwarta z grupy A z pierwszą z grupy B.
+
+To cztery różne pary, nie powtórzenia tych samych meczów. Zwycięzcy przechodzą dalej według drabinki, przegrani odpadają. Kolejna runda powstaje po rozstrzygnięciu wszystkich spotkań poprzedniej. Przy zaledwie dwóch uczestnikach lub dwóch parach turniej zaczyna się od razu od finału.
+
+Dla rund pucharowych i osobno dla finału organizator wybiera:
+
+- „Nie” przy rewanżach — jedno spotkanie rozstrzyga awans. Jeśli kończy się remisem, potrzebne jest kolejne.
+- „Tak” — dwa spotkania ze zmienioną kolejnością miejsc. Liczy się łączna punktacja obu spotkań. Przy remisie program porównuje wyniki samej gry, o ile są dostępne; jeżeli nadal nie ma rozstrzygnięcia, dochodzi dodatkowy mecz.
+- „Do określonej liczby wygranych” — gracie, aż jedna strona osiągnie ustaloną liczbę zwycięstw, np. dwa. To nie oznacza dwóch partii: przy wyniku 1:1 trzeba rozegrać trzecią, a remisy nie zwiększają liczby wygranych.
+
+### Punkty i remisy
+
+Punkty turniejowe są oddzielone od wyniku samej gry. Za każdy mecz otrzymujesz:
+
+- 2 punkty za każdego przeciwnika, którego wyprzedzisz;
+- 1 punkt za każdego przeciwnika, z którym podzielisz miejsce;
+- 0 punktów za każdego przeciwnika, który Cię wyprzedzi.
+
+We dwójkę nadal jest to 2–0 za wygraną albo 1–1 za remis. Przy trzech osobach bez remisu podział wynosi 4–2–0, a przy czterech 6–4–2–0. Jeśli we trójkę dwie osoby wygrają wspólnie, dostają po 3 punkty, a trzecia 0. Gdy remisują wszyscy trzej, każdy otrzymuje 2 punkty.
+
+Jedna drużyna liczy się jak jeden uczestnik. Mecz dwóch drużyn daje więc 2–0 albo 1–1, bez względu na liczbę osób w składach. Punkty nie są przyznawane osobno każdemu członkowi drużyny.
+
+Kolejność w meczu wynika z rozstrzygnięcia gry i jej wyników. Jeśli gra nie pozwala ustalić dalszych miejsc, pozostali uczestnicy dzielą miejsce za zwycięzcą. W lidze i grupach rewanż jest osobnym punktowanym spotkaniem.
+
+Przy równej liczbie punktów program porównuje kolejno bezpośrednie spotkania remisujących, różnicę punktów zdobytych i straconych w grze, a potem punkty zdobyte. Bierze pod uwagę, czy w danej grze lepszy jest wynik wyższy, czy niższy. Nie korzysta z niepełnego porównania bezpośrednich spotkań ani nie zastępuje brakującego wyniku zerem. Jeśli dostępne kryteria nie rozstrzygają remisu, uczestnicy dzielą miejsce; gdy potrzebne jest rozstrzygnięcie awansu, odbywają się dodatkowe mecze. Przy wspólnym miejscu następny numer uwzględnia wszystkie poprzedzające osoby: po dwóch pierwszych miejscach jest trzecie, nie drugie.
+
+### Daty i godziny gry
+
+W formularzu turnieju otwórz „Daty i godziny gry”. Nie musisz planować żadnych terminów: możesz otworzyć zapisy od razu, a zamknąć je i rozpocząć turniej ręcznie.
+
+- Otwarcie zapisów — od razu po publikacji, o wybranym terminie albo dopiero na Twoje polecenie.
+- Zamknięcie zapisów — opcjonalna data, po której nowe osoby już się nie zapiszą. Samo zamknięcie nie uruchamia turnieju.
+- Rozpoczęcie turnieju — opcjonalna data automatycznego startu. Rozpoczęcie kończy również zapisy.
+- Termin końcowy — informacja dla uczestników, do kiedy powinni rozegrać mecze. Nie rozstrzyga zaległych spotkań i nie przyznaje walkowerów.
+- Godziny gry — po włączeniu ograniczenia dodaj przedziały, w których można umawiać mecze. Każdy ma datę i godzinę początku oraz końca; zapisane przedziały możesz edytować lub usuwać.
+
+Aby ustawić datę, Tabem przejdź do jej pola. Strzałki w lewo i w prawo wybierają rok, miesiąc, dzień, godzinę lub minutę; góra i dół zmieniają wartość wybranej części. Program pokazuje czas lokalny Twojego komputera.
+
+Po ustawieniu terminów zatwierdź je i wróć do formularza turnieju. Całość zapiszesz dopiero przez publikację lub zapis zmian. Terminy można łączyć z ręcznym sterowaniem, np. otworzyć zapisy od razu i zaplanować tylko start. Turniej kończy się po rozstrzygnięciu wymaganych spotkań, nie przez samo osiągnięcie daty końcowej.
+
+### Działania organizatora
+
+Otwórz swój turniej i wybierz „Zarządzaj turniejem”. Przed rozpoczęciem możesz:
+
+- edytować nazwę, ustawienia rozgrywek i terminy;
+- przez „Zarządzaj uczestnikami” usunąć wybraną osobę lub ustawić partnerów w turnieju par;
+- otworzyć albo zamknąć zapisy;
+- wybrać „Rozpocznij turniej”, jeśli nie chcesz korzystać z zaplanowanego startu.
+
+W trakcie rozgrywek walkower przyznaje się na liście „Spotkania”. Wybierz mecz, otwórz menu kontekstowe i wybierz „Przyznaj walkower”. Wskaż zwycięzcę i potwierdź decyzję. Dla już rozpoczętego, ale nierozstrzygniętego spotkania służy osobna opcja anulowania meczu turniejowego i przyznania walkowera. Wybrany zwycięzca wyprzedza wszystkich pozostałych, którzy dzielą ostatnie miejsce. Punkty liczą się według zwykłego wzoru; nie dopisuje się wyniku samej gry.
+
+Organizator może też anulować niezakończony turniej. Zrób to tylko wtedy, gdy chcesz odwołać całe rozgrywki, a nie pojedyncze zaproszenie. Przekroczenie terminu ani nieobecność gracza nie przyznają automatycznego walkowera — to decyzja organizatora.
+
+### Gdy zmiana nie została potwierdzona
+
+Turnieje wymagają dostępu do serwera. Jeśli zapis, publikacja lub inna czynność nie otrzyma potwierdzenia, nie zakładaj od razu, że się nie powiodła. Najpierw odśwież widok.
+
+Na liście turniejów otwórz menu kontekstowe i wybierz „Sprawdź oczekujące zmiany”. Strzałkami wybierz czynność, Enterem przejdź do jej szczegółów, a przyciskiem sprawdzenia ponownie ustal, czy została przyjęta. Nie wysyła to od nowa tego samego polecenia. Gdy wynik będzie znany, wróć do turnieju i sprawdź aktualny stan przed kolejną próbą.
+
+Dziękujemy guliwerowi za pomysł i wdrożenie turniejów!
 
 ## Pomoc w rozwoju programu
 
@@ -626,6 +762,55 @@ Przy błędzie najbardziej pomagają:
 - odpowiedni fragment logu, jeśli pojawił się wyjątek lub błąd połączenia.
 
 Przed opublikowaniem logu usuń z niego dane prywatne.
+
+### Zgłaszanie pytań w Quizie
+
+W Quizie i przy pytaniach w Wyścigach kaczek Ctrl+B oznacza bieżące pytanie, a Ctrl+Shift+B poprzednie.
+Skróty nie otwierają formularza, więc możesz grać dalej. Dopiero po opuszczeniu
+stołu program zapyta, czy chcesz wysłać zgłoszenia. Wybierz „Tak”, opisz problem
+i naciśnij „Wyślij”. Formularz pokazuje też poprawną odpowiedź według zestawu.
+Treść pytania i odpowiedzi zostaną dołączone automatycznie.
+Wybór „Nie” usuwa oznaczenia; nie ma szkiców zgłoszeń na później.
+
+### Własne zestawy pytań
+
+W głównym oknie znajdziesz „Tworzenie własnych zestawów pytań do quizu”. Otwiera się lista Twoich zestawów. Ctrl+N pozwala stworzyć własny
+zestaw albo przygotować pytania do jednego z zestawów dostępnych w grze.
+Dla własnego zestawu podaj nazwę, język i ewentualny opis, a następnie wybierz
+„Zapisz”. Jeśli dodajesz pytania do istniejącego zestawu, najpierw wybierz
+język i zatwierdź Enterem. W osobnym oknie wybierz zestaw w tym języku.
+
+Enter na zestawie otwiera menu:
+
+- „Dodaj pytanie” — wpisz pytanie, poprawną odpowiedź w pierwszym polu (A)
+  i trzy błędne w polach B, C, D. Wybierz kategorię z listy. Źródło i uwagi
+  dla redaktora są opcjonalne.
+- „Przeglądaj pytania” — otwórz listę zapisanych pytań; Enter pozwala
+  edytować wybrane pytanie, a Ctrl+N dodać nowe.
+- „Dodaj kategorię” — nadaj nazwę kategorii, którą będzie można wybierać
+  w pytaniach.
+- „Usuń szkic” — usuń cały zestaw po potwierdzeniu.
+- „Wyślij do autora” — wyślij cały zestaw do użytkownika papierek.
+
+Przed dodaniem pierwszego pytania utwórz przynajmniej jedną kategorię.
+Kolejne możesz dodawać także podczas pisania pytania: na końcu listy kategorii
+wybierz „Dodaj nową kategorię” i naciśnij Enter. Wpisana treść pozostaje
+w formularzu, a nowa kategoria jest od razu zaznaczona.
+
+Przycisk „Zapisz” zachowuje Twoją pracę jako szkic. Możesz do niego wrócić
+później, także na innym komputerze po zalogowaniu na to samo konto.
+Możesz zachować także nieukończone pytania. Menu kontekstowe pozwala usunąć
+pytanie lub zestaw oraz zmienić szczegóły własnego zestawu. Na liście zestawów
+klawisz Delete usuwa zaznaczony szkic po potwierdzeniu.
+
+Uszkodzony szkic jest oznaczony na liście i nie blokuje pozostałych zestawów.
+Jeśli nie chcesz go zachować, możesz usunąć go klawiszem Delete.
+
+Gdy pytania będą gotowe, wybierz „Wyślij do autora”. Jeśli czegoś brakuje,
+program wskaże numer pytania i pola do uzupełnienia. Pytania trafiają do autora
+do sprawdzenia, nie od razu do gry. Po udanej wysyłce szkic znika z listy;
+jeśli wysyłka się nie uda, możesz do niego wrócić i spróbować ponownie.
+
 ### Dla twórców gier, tłumaczeń i poprawek
 
 Jeśli chcesz zajrzeć do kodu lub dodać własną grę, zacznij od
@@ -659,4 +844,3 @@ version 3. Pełny tekst znajduje się w pliku [LICENSE](LICENSE).
 Dźwięki, pytania i inne materiały mogą mieć odrębne warunki wykorzystania;
 ich pochodzenie i informacje licencyjne opisuje
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-

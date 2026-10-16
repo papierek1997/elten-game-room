@@ -16,7 +16,8 @@ ids = ["reversi"] + (EltenGameRoom::GAME_REGISTRY.ids - ["reversi"])
   ids.each do |id|
     game = EltenGameRoom::GAME_REGISTRY.build(id)
     actual = app.send(:configure_game_options, game)
-    raise "Encoding fix changed defaults for #{id}" unless actual == game.default_options
+    # New tables use the interface language; replay defaults stay language-neutral.
+    raise "Encoding fix changed creation defaults for #{id}" unless actual == game.table_creation_options
     if id == "deathmatch"
       [{'frag_limit' => 0}, {'frag_limit' => 100}, {'mode' => 'team', 'team_frag_limit' => 5},
         {'mode' => 'lms', 'round_limit' => 20}].each do |values|

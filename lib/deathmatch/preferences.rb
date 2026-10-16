@@ -67,7 +67,7 @@ module GameRoomDeathmatch
       0xD9 => N_('Gamepad right stick right'), 0xDA => N_('Gamepad right stick left'),
       0xDF => N_('OEM 8'), 0xE2 => N_('OEM 102 (ISO backslash)'), 0xE5 => N_('IME process'), 0xE7 => N_('Unicode input'),
       0xF6 => N_('Attn'), 0xF7 => N_('CrSel'), 0xF8 => N_('ExSel'), 0xF9 => N_('Erase EOF'),
-      0xFA => N_('Play'), 0xFB => N_('Zoom'), 0xFD => N_('PA1'), 0xFE => N_('Clear')).freeze
+      0xFA => N_('Media Play'), 0xFB => N_('Zoom'), 0xFD => N_('PA1'), 0xFE => N_('Clear')).freeze
     RESERVED = {
       0x47 => N_('Read experience and levels'),
       0x48 => N_('Read health / team health / toggle 3D sound'), 0x58 => N_('Read ammunition and magazines / Shift+X: read weapon name'),

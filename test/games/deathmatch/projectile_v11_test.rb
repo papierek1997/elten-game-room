@@ -63,7 +63,7 @@ e = arena
 e.send(:apply_poison, 0, 1)
 60.times { e.step(1) }
 effects = e.snapshot['fx']
-assert(e.players[1].health == 75, 'Natural expiry skipped the last tick')
+assert(e.players[1].health == 85, 'Natural expiry lost one of the five three-point poison ticks')
 assert(effects.count { |fx| fx[1] == 'poison_expired' } == 1, 'Natural expiry audio missing')
 assert(effects.rindex { |fx| fx[1] == 'poison_tick' } < effects.index { |fx| fx[1] == 'poison_expired' }, 'Expiry preceded last tick')
 e = arena
@@ -72,7 +72,7 @@ e.send(:clear_poison, 1, 'poison_cure')
 60.times { e.step(1) }
 assert(e.snapshot['fx'].none? { |fx| fx[1] == 'poison_expired' }, 'Cure emitted natural expiry')
 e = arena
-e.players[1].health = 25
+e.players[1].health = 15
 e.send(:apply_poison, 0, 1)
 60.times { e.step(1) }
 assert(e.snapshot['fx'].none? { |fx| fx[1] == 'poison_expired' }, 'Lethal last tick emitted natural expiry')

@@ -1,5 +1,6 @@
 # encoding: UTF-8
 require 'json'
+require 'digest'
 require_relative "../../../content/languages"
 require_relative "../../../content/quiz_pl_wikidata"
 require_relative "../../../content/quiz_witcher_pl"
@@ -50,11 +51,48 @@ reviewed_general = {
     'correct' => 'Na skrzypcach',
     'wrong' => ['Na klarnecie', 'Na trąbce', 'Na flecie']
   },
+  # This question must work without the original programme's audio clip.
+  '1z10_9c1ef9355dd49ef6' => {
+    'source_dataset' => '1z10/MAUPQA', 'category' => 'Kultura',
+    'prompt' => 'Który zespół nagrał album „The Wall”?',
+    'correct' => 'Pink Floyd',
+    'wrong' => ['The Who', 'Genesis', 'Yes']
+  },
   '1z10_dad26f6ca36159da' => {
     'source_dataset' => '1z10/MAUPQA', 'category' => 'Geografia',
     'prompt' => 'Ile gwiazd widnieje na fladze Panamy?',
     'correct' => 'Dwie',
     'wrong' => ['Jedna', 'Więcej niż dwie', 'Żadna']
+  },
+  # Player reports reviewed on 2026-10-16: two wording fixes, one correct key.
+  '1z10_66fe39b19778f94e' => {
+    'prompt' => 'Która z tych rzeczy nie nadaje się do jedzenia?',
+    'correct' => 'Tablet', 'wrong' => ['Suflet', 'Omlet', 'Kotlet']
+  },
+  '1z10_c081732881fc3741' => {
+    'prompt' => 'Na który miesiąc przypada maksimum aktywności roju Geminidów?',
+    'correct' => 'Na grudzień', 'wrong' => ['Na sierpień', 'Na październik', 'Na listopad']
+  },
+  '1z10_313528395bdfcd68' => {
+    'prompt' => 'Jak miał na imię ksiądz Jandołowicz, jeden z przywódców konfederacji barskiej, tytułowy bohater dramatu Słowackiego?',
+    'correct' => 'Marek', 'wrong' => ['Piotr', 'Józef', 'Jan']
+  },
+  # Further player reports: past tense, a missing question, a clue and a typo.
+  'polqa_01133' => {
+    'prompt' => 'Z którego państwa pochodził papież Franciszek?',
+    'correct' => 'z Argentyny', 'wrong' => ['z Brazylii', 'z Chile', 'z Urugwaju']
+  },
+  '1z10_47bcb3b74ed92e61' => {
+    'prompt' => 'Jak nazywał się pakt zawarty przez Niemcy, Włochy i Japonię w 1940 roku?',
+    'correct' => 'Pakt trzech', 'wrong' => ['Pakt stalowy', 'Pakt antykominternowski', 'Pakt czterech']
+  },
+  '1z10_569a7a907e4db13e' => {
+    'prompt' => 'Jak nazywa się dokument uchwalony w 1964 roku, określający podstawowe zasady ochrony i konserwacji zabytków architektury?',
+    'correct' => 'Karta Wenecka', 'wrong' => ['Karta Ateńska', 'Karta Florencka', 'Karta Waszyngtońska']
+  },
+  'polqa_02012' => {
+    'prompt' => 'Jak nazywa się rzemieślnik zajmujący się naprawą i pokrywaniem dachów?',
+    'correct' => 'dekarz', 'wrong' => ['cieśla', 'zdun', 'murarz']
   },
   'milionerzy_c894a05703b826b0' => {
     'source_dataset' => 'Milionerzy/Polsat', 'category' => 'Geografia',
@@ -67,4 +105,37 @@ reviewed_general.each do |id, expected|
   question = general.fetch(id)
   expected.each { |field, value| assert(question.fetch(field) == value, "#{id}: reviewed #{field} changed") }
 end
-puts 'Reviewed quiz questions: fixture counts/versions and preserved Polish source decisions: OK'
+roman_century = /(?<![[:alpha:]])[IVXL]+(?:\.|-|\s+(?:i|do|–)\s+[IVXL]+)*\s*(?:-?wieczn|wiek|w\.|stuleci)/
+general.each do |id, question|
+  [question.fetch('prompt'), question.fetch('correct'), *question.fetch('wrong')].each do |text|
+    assert(!text.match?(roman_century), "#{id}: century written in Roman numerals")
+  end
+end
+{
+  'polqa_00368' => ['W którym wieku panował Henryk VIII?', 'w 16. wieku'],
+  'polqa_06837' => ['Na przełomie których wieków komponował Niemiec Ryszard Strauss?', '19. i 20.'],
+  'polqa_02428' => ['W którym wieku Rzymianie ostatecznie zniszczyli Kartaginę?', 'w 2. p.n.e.'],
+  'polqa_04406' => ['Jak brzmi nazwisko tancerza polskiego urodzonego w 1944 roku, solisty m.in. baletu Teatru Wielkiego w Warszawie i Baletu XX Wieku?', 'Wilk']
+}.each do |id, (prompt, answer)|
+  question = general.fetch(id)
+  assert(question.fetch('prompt') == prompt && question.fetch('correct') == answer, "#{id}: Arabic century wording changed")
+end
+books = data.fetch('quiz.witcher.books.pl')
+# PR33 adds reviewed questions without rewriting the approved 1,275-question
+# collection. This is an editorial baseline, not an engine compatibility rule.
+assert(Digest::SHA256.hexdigest(JSON.generate(books.values.first(1275))) ==
+  '1dea687b13de02096b580e1a17844d804e7ab85cff7ffbcd57842bccf14c70d4', 'Existing Witcher questions changed during the addition')
+{
+  'c40074bb72b4' => ['Czyje miecze Geralt odbiera od Voronoffa w „Rozdrożu kruków”?', 'Prestona Holta'],
+  '0c34230f8d5e' => ['Jak Geralt zabija czarodzieja Sorela Degerlunda w książce „Sezon burz”?', 'Dusi go, łamiąc mu kark'],
+  'd1410c85633f' => ['Jak Calanthe chce sprawdzić Geralta, gdy przybywa on po dziecko Pavetty w „Coś więcej”?', 'Każe mu wskazać obiecane dziecko wśród bawiących się dzieci'],
+  '5809230663c7' => ['Dlaczego Filippa nie zaprosiła do Loży Istredda ani Carduina?', 'Bo dopuszcza do niej wyłącznie kobiety'],
+  '7907afa1bc1f' => ['Który wiedźmin spędza w Kaer Morhen swoją pierwszą zimę w „Krwi elfów”?', 'Coen'],
+  '2bd126d2a1d7' => ['Komu według relacji Jaskra formalnie przypadają rządy w Redanii po śmierci Vizimira?', 'Królowej Hedwig']
+}.each do |id, (prompt, answer)|
+  question = books.fetch(id)
+  assert(question.fetch('prompt') == prompt && question.fetch('correct') == answer, "#{id}: reviewed literary fact changed")
+end
+assert(books.fetch('89469160efbf').fetch('prompt').include?('hybrydy ogrów i trolli'), 'Degerlund helpers became demons again')
+assert(!books.fetch('de4f553014d2').fetch('wrong').include?('Borch Trzy Kawki'), 'Two names of the same dragon returned as distinct answers')
+puts 'Reviewed quiz questions: fixture counts/versions, Arabic centuries and Polish literary source decisions: OK'

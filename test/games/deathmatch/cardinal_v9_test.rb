@@ -52,7 +52,7 @@ assert(h.frame(1.7, h.tap(0x51))[:aim] == -45, 'clear_input kept the predicted c
 h = DeathmatchTurnSpeedCase.new(heading: 45)
 h.frame(0, h.tap(0x4C))
 h.frame(0.04)
-assert(h.frame(0.08, h.tap(0x45))[:aim] == 44, 'Cardinal snap ignored the preceding one-degree turn')
+assert(h.frame(0.08, h.tap(0x45))[:aim] == 40, 'Cardinal snap ignored the preceding five-degree turn')
 
 [[0x4C, 0x51, 0], [0x4C, 0x45, 90], [0x4F, 0x51, 0], [0x4F, 0x45, 180]].each do |held, snap, target|
   h = DeathmatchTurnSpeedCase.new

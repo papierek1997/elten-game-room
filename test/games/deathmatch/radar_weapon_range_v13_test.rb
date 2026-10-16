@@ -38,5 +38,5 @@ puts 'PASS radar ping drops in pitch only when the opponent is beyond the select
 
 weapon = GameRoomDeathmatch::Weapons.fetch(15)
 assert((weapon.fire_interval - 1.95).abs < 1e-9, "Sniper interval is not 1.95 s: #{weapon.fire_interval}")
-assert(GameRoomDeathmatch::KeyboardTurn::BRAKE_TIME == 0.195, 'Keyboard aim brake is not 0.195 s')
-puts 'PASS sniper fires 30% slower (1.95 s) and the keyboard aim brake lasts 30% longer (0.195 s)'
+assert(GameRoomDeathmatch::KeyboardTurn::BRAKE_TIME == 0.3, 'Keyboard aim brake is not the agreed 300 ms')
+puts 'PASS sniper interval remains 1.95 s and the keyboard aim brake uses the agreed 300 ms'

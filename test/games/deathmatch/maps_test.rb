@@ -197,8 +197,8 @@ module DeathmatchMapsTest
   test('catalog includes every nonempty original with byte-faithful data and safe eight-seat geometry') do
     assert(GameRoomDeathmatch::Maps.respond_to?(:all), 'complete map catalog is missing')
     maps = GameRoomDeathmatch::Maps.all
-    equal(43, maps.length, 'original maps, widened variant or separate legacy arena missing')
-    equal(43, maps.map(&:id).uniq.length, 'duplicate names overwrote maps')
+    equal(44, maps.length, 'original maps, widened variant, courtyard or separate legacy arena missing')
+    equal(44, maps.map(&:id).uniq.length, 'duplicate names overwrote maps')
     equal(maps.sort_by { |map| [map.name.downcase, map.id] }.map(&:id), maps.map(&:id), 'map choices not alphabetic by original label')
     equal(['map.dat'], GameRoomDeathmatch::Maps.rejected.map { |entry| entry[:source_file] }, 'empty original not explicitly reported')
     equal('arena', GameRoomDeathmatch::Maps.fetch('rtr_arena').name, 'original arena label changed')
@@ -206,7 +206,7 @@ module DeathmatchMapsTest
     equal('The Village Of Coolness', GameRoomDeathmatch::Maps.fetch('rtr_buu420map3').name, 'filename replaced display label')
     equal(500, GameRoomDeathmatch::Maps.fetch('rtr_the_actual_rode_to_rage').width, 'largest map cropped')
     equal(2, maps.count { |map| map.name == 'destruction' }, 'duplicate original labels collapsed')
-    originals = maps.reject { |map| map.id == 'arena' || map.data[:generation] }
+    originals = maps.select { |map| map.data && map.data[:source_sha256] && !map.data[:generation] }
     equal(41, originals.length, 'imported original catalog changed')
     originals.each do |map|
       data = map.data

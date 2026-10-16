@@ -13,6 +13,7 @@ module GameRoomGames
   # Rules and deterministic replay only. Room membership, invites, observers,
   # reconnects and the ordered event log belong to the shared Game Room stack.
   class Krowa < Base
+    def tournament_private_protocol?; true; end
     include KrowaPresentation
     include KrowaSavedSecret
 
@@ -62,7 +63,7 @@ module GameRoomGames
 
     def build_client(program, **services)
       require_relative "krowa_support/client"
-      KrowaClient.new(program, self, **services)
+      KrowaClient.new(program, self, server_tables: services[:server_tables], transport: services[:transport])
     end
 
     def build_start_guard(program, user:, **services)

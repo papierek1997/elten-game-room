@@ -18,6 +18,12 @@ module BinaryRulesLoad
     @entries && !development_source ? @entries.fetch(relative.downcase).b : File.binread(path)
   end
 
+  def self.metadata
+    # A signed package carries its manifest in the container header, not as
+    # a source record. Only checkout-only tests read the source manifest.
+    @entries ? @metadata : JSON.parse(File.binread(File.join(ROOT, "manifest.json")))
+  end
+
   def self.package=(path)
     require "zip"
     require "zstd-ruby"
@@ -109,4 +115,5 @@ if ENV['ELTEN_TEST_NATIVE_UI'] == '1'
   %w[Form ListBox EditBox Button].each { |name| Object.send(:remove_const, name) }
   require_relative 'background_help_native'
 end
+require_relative 'audio_tutorial_native' if ENV['ELTEN_TEST_NATIVE_CONTROLS'] == '1'
 BinaryRulesLoad.load(File.join(BinaryRulesLoad::ROOT, "__app.rb"))

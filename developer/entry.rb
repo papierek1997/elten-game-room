@@ -21,10 +21,10 @@ module GameRoomDeveloper
     def deathmatch_editable_test_state(table = nil)
       return unless @lobby
       table ||= @lobby.current_table_for(Session.name)
-      return unless table && table['game'] == 'deathmatch' && table['status'] != 'playing' &&
+      return unless table && !table['tournament_match'] && table['game'] == 'deathmatch' && table['status'] != 'playing' &&
         GameRoomParticipants.same?(Session.name, @lobby.owner_of(table))
       state = load_room_state(table, title: _('Updating table'), force: true)
-      return unless editable_table_state?(state) && state.game.id == 'deathmatch' &&
+      return unless editable_table_state?(state) && !state.room.table['tournament_match'] && state.game.id == 'deathmatch' &&
         state.game.options_from_json(state.room.table['game_options']).key?(GameRoomDeathmatch::TestMatch::KEY)
       state
     end

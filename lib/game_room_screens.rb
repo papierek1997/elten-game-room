@@ -111,6 +111,7 @@ module GameRoomScreens
       open_button = Button.new(_("Open"))
       exit_button = Button.new(_("Exit"))
       form = GameRoomUI::Form.new([options, history, open_button, exit_button], program: @program, quiet: true)
+      form.game_room_tournament_shortcut_enabled = true
       form.game_room_entry_boundary = true
       form.extend(GameRoomLayout::ShortcutFormBehavior)
       navigator = GameRoomHistory::Navigator.new
@@ -151,8 +152,8 @@ module GameRoomScreens
           end
         end
       end
-      help_tips = context_entries.map do |_requested, label, _key, help_key|
-        GameRoomContextHelp.shortcut_tip(help_key, label)
+      help_tips = context_entries.filter_map do |_requested, label, _key, help_key|
+        GameRoomContextHelp.shortcut_tip(help_key, label) if help_key
       end
       GameRoomContextHelp.replace([options], help_tips)
       if @refresh != nil

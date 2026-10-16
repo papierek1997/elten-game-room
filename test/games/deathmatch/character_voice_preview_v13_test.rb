@@ -40,10 +40,15 @@ program = VoicePreviewProgram.new
 EltenAPI::KeyboardState.reset
 SpeechOutput.reset
 input = $native_tutorial_driver = DeathmatchSettingsDriver.new
-input.key(0x23).key(0x09)
+input.key do |form|
+  categories = form.fields.first
+  categories.index = categories.options.index('Character voices')
+  categories.trigger(:move)
+end
+input.key(0x09)
 input.key(0x20) do |form|
-  field = form.fields[7]
-  assert(form.index == 7 && field.header == 'Character voice: Soldier', 'Space was not pressed on the soldier voice list')
+  field = form.fields[form.index]
+  assert(field.header == 'Character voice: Soldier', 'Space was not pressed on the soldier voice list')
 end
 input.key(0x20)
 input.key(0x28)

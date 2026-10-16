@@ -128,7 +128,9 @@ begin
   h.surfaces['Bob'].controls[:fire] = true
   h.advance(20, seconds: 0.025)
   shots = events.call.select { |packet| packet.dig('d', 'command') == 'fire' }
-  assert(shots.length >= 9, 'Automatic guest cadence still used the MK-14 interval for MG-4')
+  assert(shots.length == 1, 'Held automatic fire flooded the reliable channel')
+  assert(host.engine.steps.count { |_dt, inputs| inputs.dig(1, :fire) } >= 9,
+    'One trigger edge did not sustain automatic fire on the host')
   h.surfaces['Bob'].controls[:fire] = false
   h.advance(3)
   [2, 5, 6, 4, 9].each do |id|
@@ -246,12 +248,15 @@ begin
   own_surface = GameSurfaces::DeathmatchSurface.new(own_spec)
   own_surface.define_singleton_method(:input_active?) { |_form| false }
   speech = []
-  own_surface.define_singleton_method(:speak) { |text| speech << text }
+  own_surface.define_singleton_method(:speak) { |text, **_options| speech << text }
   guest = h.clients['Bob']
   own_form = GameRoomUI::Form.new(own_surface.fields, quiet: true)
   guest.attach_view(own_form, own_surface)
   h.channels['Bob'].connected = false
   h.advance(3)
+  assert(speech.all? { |text| text == 'Experience is unavailable. You can play as Soldier.' },
+    'Startup spoke something other than the progression access notice')
+  speech.clear
   h.clients['Alice'].engine.selected = 4
   h.channels['Bob'].connected = true
   h.advance(4)

@@ -114,6 +114,9 @@ end
     channel = h.channels.fetch('Alice')
     channel.sent.clear
     host.instance_variable_set(:@sequence, GameRoomRealtime::Protocol::MAX_SEQUENCE - remaining)
+    # Exercise the optional roster and its superseding snapshot together;
+    # unchanged voice metadata otherwise waits for its own heartbeat.
+    host.instance_variable_set(:@next_voice_roster, 0.0)
     host.send(:send_state, h.now + 1, GameRoomDeathmatch::Client::NEUTRAL)
     packets = channel.sent.map { |data| JSON.parse(data) }
     if remaining == 1

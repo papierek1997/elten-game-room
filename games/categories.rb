@@ -6,6 +6,7 @@ require_relative "../lib/game_room_localization"
 module GameRoomGames
   using GameRoomLocalization::Translations
   class Categories < Base
+    def tournament_private_protocol?; true; end
     EASY_CATEGORY_IDS = %w[
       country city name animal plant thing profession food color
     ].freeze
@@ -53,6 +54,7 @@ module GameRoomGames
     REVIEW_CODE_DECISIONS = REVIEW_DECISION_CODES.invert.freeze
 
     def notification_option_keys(_options); %w[answer_language target_score]; end
+    def content_language_option_key; "answer_language"; end
     def notification_variant(options)
       [notification_choice(options, "answer_language"), notification_points(options, "target_score")].compact.join(", ")
     end
@@ -402,6 +404,19 @@ module GameRoomGames
       else
         _("waiting for the next round")
       end
+    end
+
+    def tournament_export_scores(replay, options:)
+      participant_scores(replay)
+    end
+
+    def tournament_ranking_result(replay, options:)
+      outcome = tournament_export_result(replay, options: options)
+      outcome.merge(winners: replay.state.fetch(:winners).dup, draw: false)
+    end
+
+    def tournament_competitive_roster?(player_count:, options: {})
+      normalize_options(options)['judge_mode'] != JUDGE_MASTER
     end
 
     def participant_scores(replay)

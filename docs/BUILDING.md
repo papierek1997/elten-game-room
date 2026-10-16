@@ -2,12 +2,18 @@
 
 ## Tests without ELTEN
 
-Game-logic tests are standalone Ruby scripts. Translation-tool tests
-also require the standard GetText gem:
+Game-logic tests are standalone Ruby scripts. Application and interface tests
+also need Rubyzip, which ELTEN provides at runtime for quiz exports.
+Translation-tool tests require GetText:
 
 ```console
 bundle install --gemfile tools/Gemfile.i18n
+gem install rubyzip --version 3.2.2 --no-document
 ```
+
+Audio asset checks also require working `ffmpeg` and `ffprobe` executables on
+`PATH`. CI verifies both tools and retries a failed installation at most three
+times before stopping, rather than running tests without their dependencies.
 
 Ruby 4.0 is recommended, matching the current ELTEN environment.
 Host-contract tests also require matching host sources (currently ELTEN
@@ -29,7 +35,7 @@ the scope to selected checks, for example `test/games/spades` or
 `test/transport/game_sync_test.rb test/transport/transport_test.rb`.
 Directories are searched recursively, excluding helpers and fixtures.
 The layout of games and shared layers is described in [docs/TESTING.md](TESTING.md).
-`--suite models|transport|ui|native|tooling|integration` selects one layer;
+`--suite models|transport|ui|native|tooling|integration|tournaments` selects one layer;
 `--list` shows the scope. Do not combine `--suite` with a manual file list. CI retains
 the report even on failure. During the current cleanup, the restriction in
 `AGENTS.md` to tests affected by the change remains in force.

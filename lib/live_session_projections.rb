@@ -257,7 +257,7 @@ class GameRoomLiveSessionStore
     def table_from_metadata(metadata, table_id)
       return nil if !supported_metadata?(metadata)
 
-      {
+      row = {
         "__id" => table_id,
         "id" => table_id,
         "__insertion_user" => metadata["owner"].to_s,
@@ -276,6 +276,9 @@ class GameRoomLiveSessionStore
         "updated_at" => metadata["created_at"].to_i,
         "last_activity_at" => metadata['last_activity_at'].is_a?(Integer) && metadata['last_activity_at'].positive? ? metadata['last_activity_at'] : nil
       }
+      row['tournament_match']=GameRoomTournamentMarker.copy(metadata['tournament_match']) if metadata.key?('tournament_match')
+      row['tournament_match']=GameRoomTournamentMarker.unpack(metadata['match_ref']) if metadata.key?('match_ref')
+      row
     end
 
     def table_from_discovered(item, metadata)
@@ -348,6 +351,10 @@ class GameRoomLiveSessionStore
       if data.key?('statistics')
         session['__statistics'] = GameRoomStatistics::Identity.copy(data['statistics'], started_at: record.created_at.to_i)
       end
+      # Immutable native metadata, not an action supplied by a participant.
+      # This does not add packets, polling or repeated table projections.
+      marker = active_session(record.table_id)&.metadata.to_h['tournament_match']
+      session['__tournament_match'] = GameRoomTournamentMarker.copy(marker) if marker
       session
     end
 

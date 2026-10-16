@@ -125,9 +125,8 @@ assert(h.frame(5.03, held: [0x4C])[:aim] == 0, 'Reversing direction reused the p
 assert(h.frame(5.09, held: [0x4C])[:aim].abs < 1e-8, 'Reversing direction did not restart the hold delay')
 assert((h.frame(5.22, held: [0x4C])[:aim] - expected_turn(0.2) + STEP).abs < 1e-8, 'Reversing direction did not start a new ramp')
 
-[0x10, 0x12, 0x5B, 0x5C].each do |modifier|
+[0x12, 0x5B, 0x5C].each do |modifier|
   h = DeathmatchTurnSpeedCase.new
-  h.allowed_commands = ['reload'] if modifier == 0x10
   h.frame(0, h.press(key), held: [key])
   assert(h.frame(0.02, h.press(modifier), held: [modifier, key])[:aim] == 0, 'A forbidden modifier allowed timed turning')
   assert(h.frame(1, [[modifier, false]], held: [key])[:aim] == 0, 'Releasing a modifier reused a blocked turn key')
@@ -136,9 +135,20 @@ assert((h.frame(5.22, held: [0x4C])[:aim] - expected_turn(0.2) + STEP).abs < 1e-
   assert(h.frame(2.02, h.press(key), held: [key])[:aim] == STEP, 'Fresh turning after a modifier caught up blocked time')
   h.frame(2.03, [[key, false]])
   assert(h.frame(2.04, h.tap(key, [modifier]))[:aim] == 0, 'A fully released modifier chord leaked a turn')
-  expected = modifier == 0x10 ? ['reload'] : []
-  assert(h.seen_commands == expected, "Shift tap reload is wrong for modifier #{modifier}: #{h.seen_commands.inspect}")
+  assert(h.seen_commands.empty?, "A blocked modifier emitted commands: #{h.seen_commands.inspect}")
 end
+
+# Shift is deliberately different: reloading must preserve held rotation.
+# Both physical Shift keys and the movement aliases are covered separately
+# by reload_motion_test; keep the acceleration contract here too.
+h = DeathmatchTurnSpeedCase.new
+h.allowed_commands = ['reload']
+h.frame(0, h.press(key), held: [key])
+h.frame(0.2, held: [key])
+input = h.frame(0.22, [[0x10, true, h.driver.state([0x10, key])]], held: [0x10, key])
+assert(input[:aim] > 0, 'Holding Shift stopped the active turn ramp')
+assert(h.frame(0.24, [[0x10, false]], held: [key])[:aim] > 0, 'Releasing Shift stopped the held turn')
+assert(h.seen_commands == ['reload'], 'Shift release did not request exactly one reload')
 
 h = DeathmatchTurnSpeedCase.new
 input = h.frame(0, h.press(key, [0xA3]), held: [0xA3, key])

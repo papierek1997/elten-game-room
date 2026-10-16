@@ -28,6 +28,7 @@ module GameRoomGames
     end
 
     def join_choice(replay, viewer)
+      return nil if replay.state[:tournament_match]
       return nil if replay.finished? || !valid_roster?(replay.players) || active_player_index(replay, viewer)
       return nil unless valid_human?(viewer)
       reclaimed = replay.players.each_index.find do |seat|
@@ -50,6 +51,7 @@ module GameRoomGames
     end
 
     def participant_replacement_error(replay, player:, replacement: nil)
+      return _('Tournament players cannot be replaced.') if replay&.state&.[](:tournament_match)
       return _('In Deathmatch, players who leave are handled automatically.') if replacement.nil?
       if replay && (!active_player_index(replay, player) || replay.state[:seat_revision].to_i > 0)
         return _('Use Join game to enter this match.')
@@ -58,6 +60,7 @@ module GameRoomGames
     end
 
     def departure_action(replay, members)
+      return nil if replay.state[:tournament_match]
       return nil unless members.is_a?(Array)
       humans = replay.players.each_index.select do |seat|
         active_seat?(replay.state, seat) && !GameRoomParticipants.bot?(replay.players[seat])
@@ -75,6 +78,7 @@ module GameRoomGames
     end
 
     def apply_seat_event(state, players, event, event_id, history)
+      return false if state[:tournament_match]
       action, value = event.values_at('action', 'value')
       if action == 'dm_join'
         return false unless apply_join(state, players, value, event_id)

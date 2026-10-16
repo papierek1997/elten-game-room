@@ -43,6 +43,7 @@ class GameScreen
     membership_tracker: nil,
     game_status_changed: nil,
     statistics_observer: nil,
+    completion_observer: nil,
     activity_repository: nil,
     game_name: nil,
     send_chat: nil,
@@ -55,6 +56,7 @@ class GameScreen
     edit_options: nil,
     abort_game: nil,
     leave_table: nil,
+    question_reports: nil,
     game_services: {}
   )
     @layout = layout
@@ -66,6 +68,7 @@ class GameScreen
     @edit_options = edit_options
     @abort_game = abort_game
     @leave_table = leave_table
+    @question_reports = question_reports
     @program = program
     @presentation_ui_thread = Thread.current
     @layout.form.game_room_program = program if @layout != nil
@@ -82,13 +85,25 @@ class GameScreen
     @membership_tracker = membership_tracker
     @game_status_changed = game_status_changed
     @statistics_observer = statistics_observer
+    @completion_observer = completion_observer
     @activity_repository = activity_repository
     @game_name = game_name || ->(id) { id.to_s }
     @send_chat = send_chat
+    initialize_view_state
+    attach_table_layout(@layout) if @layout != nil
+    @pending_chat_message = nil
+    @clear_chat_after_action = false
+    @history_navigator = GameRoomHistory::Navigator.new
+    @hidden_submissions = HiddenSubmissions::Vault.new(
+      HiddenSubmissions::ProgramStorage.new(@program)
+    )
+    @random_source = GameRoomRandom::LocalSecureSource.new
+  end
+
+  def initialize_view_state
     @room_snapshot = nil
     @surface_state = {}
-    @board_preferences = GameRoomBoardPreferences.new(program, game)
-    @game.board_presentation_preferences = @board_preferences.values
+    prepare_board_preferences
     @selected_surface_action = nil
     @history_index = 0
     @users_index = 0
@@ -106,19 +121,19 @@ class GameScreen
     @rules_shortcut_snapshot = nil
     @activity_entries = nil
     @last_game_payload = nil
+    @pending_runner_payload = nil
     @chat_text = ""
     @chat_index = 0
     @chat_check = 0
     @chat_control = nil
-    attach_table_layout(@layout) if @layout != nil
-    @pending_chat_message = nil
-    @clear_chat_after_action = false
-    @history_navigator = GameRoomHistory::Navigator.new
-    @hidden_submissions = HiddenSubmissions::Vault.new(
-      HiddenSubmissions::ProgramStorage.new(@program)
-    )
-    @random_source = GameRoomRandom::LocalSecureSource.new
   end
+  private :initialize_view_state
+
+  def prepare_board_preferences
+    @board_preferences = GameRoomBoardPreferences.new(@program, @game)
+    @game.board_presentation_preferences = @board_preferences.values
+  end
+  private :prepare_board_preferences
 
   def attach_table_layout(layout)
     @layout = layout
@@ -220,8 +235,9 @@ class GameScreen
       departed_players = using_cached_payload ? [] : departed_players_for_replacement(replay, next_room_snapshot)
       next if !departed_players.empty? && replace_departed_players(departed_players)
       @statistics_observer&.call(@session, replay) unless using_cached_payload
+      @completion_observer&.call(@session,replay,snapshot.events) if replay.finished? && !using_cached_payload
       @game_client.update_table_control(@session) if @game_client&.respond_to?(:update_table_control)
-      @game_client&.before_wait(replay, Session.name)
+      @game_client&.before_wait(replay, Session.name) unless @game.paced_event_presentation?
       synchronize_table_status(replay) if !using_cached_payload && !@session_runner
       log_signal_timing(
         "replay_finished",
@@ -377,6 +393,7 @@ class GameScreen
       repository: @repository, game: @game, session: @session, table: @table,
       owner: @table_owner, viewer: Session.name, room_snapshot_provider: @room_snapshot_provider,
       context: action_context, game_status_changed: @game_status_changed, statistics_observer: @statistics_observer,
+      completion_observer: @completion_observer,
       activity_repository: @activity_repository, covered: @runner_covered || -> {
         GameRoomBackgroundPolicy.covered?(@presentation_ui_thread, program: @program, form: -> { @layout&.form })
       }).start
@@ -411,12 +428,13 @@ class GameScreen
       if @game.background_client? && !data[:session]["__aborted"]
         start_game_client(session: data[:session], owner: data[:session]["__table_owner"] || @table_owner)
         @game_client.update_table_control(data[:session]) if @game_client&.respond_to?(:update_table_control)
-        @game_client&.before_wait(data[:replay], Session.name)
+        @game_client&.before_wait(data[:replay], Session.name) unless @game.paced_event_presentation?
       end
       process_new_table_activity(data[:replay], entries: data[:activity], background: true)
       if !data[:session]["__aborted"] && prepare_presentation_session(data[:session], background: true)
         @background_timer_data = data
         process_new_events(data[:replay], session: data[:session], background: true)
+        @game_client&.before_wait(data[:replay], Session.name) if @game.background_client? && @game.paced_event_presentation?
       elsif data[:session]["__aborted"] && @game.background_client?
         @game_client&.close
       end
@@ -714,10 +732,11 @@ class GameScreen
 
   def browse_shortcut_choices(shortcut)
     choices = shortcut.choices.to_a
+    index = choices.index { |choice| shortcut.default_value != nil && choice.value == shortcut.default_value } || 0
     list = ListBox.new(
       choices.map(&:label),
       header: shortcut.prompt,
-      index: 0,
+      index: index,
       quiet: true
     )
     back_button = Button.new(_("Back"))
@@ -898,7 +917,7 @@ class GameScreen
     end
     @rejected_client_session = nil
     @game_client&.close
-    @game_client = @game.build_client(@program, **@game_services)
+    @game_client = @game.build_client(@program, **@game_services, presentation_busy: -> { event_presentation_busy? })
     @game_client.bind_table_context(private_table: @table['private'] == true) if @game_client.respond_to?(:bind_table_context)
     @client_session_id = id
     if @game_client.respond_to?(:bind_screen)
@@ -950,6 +969,7 @@ class GameScreen
     @latest_wait_replay = nil
     @rules_shortcut_snapshot = nil
     @last_game_payload = nil
+    @pending_runner_payload = nil
     @clear_chat_after_action = false
     @history_navigator = GameRoomHistory::Navigator.new
     start_game_client
@@ -966,6 +986,12 @@ class GameScreen
   end
 
   def fetch_game_payload
+    prepared, @pending_runner_payload = @pending_runner_payload, nil
+    if prepared && runner_payload_allowed?(prepared.first.session)
+      current = @session_runner.ready_presentation_snapshot
+      return prepared if current && current.session == prepared.first.session
+    end
+
     network_task(_("Updating game"), ui: refresh_input_ui,
       silent: @automatic_recovery_pending || @new_session_id != nil) do
       @synchronizer.synchronize(complete: @new_session_id == nil) do
@@ -977,6 +1003,33 @@ class GameScreen
         [snapshot, room, @activity_entries || activity_entries_for(room)]
       end
     end
+  end
+
+  # A confirmed game-change notification need not queue two more Tasks reads
+  # when the session worker has already read and validated that newer log.
+  # Keep the FULL event log: accepted_events alone drops rejected/partial input
+  # and is not the revision used by the notification/snapshot boundary.
+  def prepared_runner_payload(after_revision)
+    return nil unless @session_runner&.respond_to?(:ready_presentation_snapshot)
+    packet = @session_runner.ready_presentation_snapshot
+    return nil unless packet&.snapshot && packet.room && packet.replay
+    return nil unless runner_payload_allowed?(packet.snapshot.session)
+    return nil unless packet.session == packet.snapshot.session
+    revision = @repository.events_revision(packet.snapshot.events)
+    return nil unless revision != after_revision &&
+      revision[0].to_i >= after_revision[0].to_i && revision[1].to_i >= after_revision[1].to_i
+
+    GameRoomSnapshot.copy([packet.snapshot, packet.room, packet.activity])
+  end
+
+  def runner_payload_allowed?(session)
+    # Metadata changes (including clock corrections, a new controller, a saved
+    # game or a rematch) retain their established reconciliation path. A cheap
+    # equality check is intentionally stricter than merely matching the ID.
+    @session_runner && !@session_runner.closed? && session == @session &&
+      !session["__frozen"] && !session["__aborted"] && session["__control_ready"] != false &&
+      !connection_recovery_pending? && @new_session_id == nil && @pending_event_ids.empty? &&
+      !@layout&.form&.game_room_pending_operation
   end
 
   def replace_departed_players(players)

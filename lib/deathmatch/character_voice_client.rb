@@ -2,6 +2,8 @@ require_relative 'character_voices'
 
 module GameRoomDeathmatch
   module CharacterVoiceClient
+    VOICE_ROSTER_INTERVAL = 1.0
+
     private
 
     def voice_professions
@@ -97,18 +99,27 @@ module GameRoomDeathmatch
 
     def send_voice_roster
       synchronize_character_voices
+      signature = [@epoch, @generation, @roster, @voice_rows]
+      now = @clock.call
+      return if signature == @sent_voice_signature && now < @next_voice_roster.to_f
       if @sequence >= GameRoomRealtime::Protocol::MAX_SEQUENCE
         recover('DeathmatchSequenceExhausted')
         return
       end
       @sequence += 1
       body = {'action' => 'voices', 'g' => @generation, 'r' => @roster, 'voices' => @voice_rows}
-      @channel.send(encode_packet(body, kind: 'state', sequence: @sequence))
+      if @channel.send(encode_packet(body, kind: 'state', sequence: @sequence))
+        @sent_voice_signature = signature
+        # Cosmetic state still repeats to recover lost packets and reach late
+        # observers; changed choices and connection boundaries send immediately.
+        @next_voice_roster = now + VOICE_ROSTER_INTERVAL
+      end
     end
 
     def clear_voice_roster(reset_sequence: false)
       @voice_roster = @voice_roster_boundary = nil
       @voice_request_signature = nil
+      @sent_voice_signature = @next_voice_roster = nil
       @voice_roster_sequence = nil if reset_sequence
       @audio.character_voices = nil if @audio.respond_to?(:character_voices=)
     end

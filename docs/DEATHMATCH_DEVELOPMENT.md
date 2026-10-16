@@ -56,7 +56,7 @@ No test installer has been built as part of this setup. When one is requested,
 give the artifact an unmistakable `Deathmatch-TEST` name and a separate output
 directory. Do not overwrite a stable installer or publish the test artifact to
 the normal update channel. The current version/build remains the stable base
-2.0.4.8/247; this does not make the development code a released build.
+2.0.5/251; this does not make the development code a released build.
 
 ## Optional developer tools
 
@@ -127,6 +127,48 @@ The adaptation was supplied against build 244. It has been applied to main
 `0493c1f` (build 247), preserving the newer games, quiz changes, menu layout,
 chat changes and player documentation. Unrelated Krowa and Thousand refactors
 and an old Thousand fixture rewrite were not imported.
+
+The development branch now incorporates stable build 251, including Duck Racing,
+tournaments, the quiz creator and reports, and their shared-interface fixes.
+The local Deathmatch work was preserved before merging the stable branch.
+Deathmatch remains unreleased; sharing the stable version number does not
+publish this edition or move its features into `main`.
+
+The shared foreground snapshot path and background session runner come from
+build 251; Deathmatch retains its own realtime timer, input and XP lifecycle.
+Custom map content remains in native session metadata, with bounded references
+in discovery and event records. The complete metadata budget includes the
+tournament marker when present.
+
+All four Deathmatch modes use the ordinary tournament workflow while retaining
+realtime execution. Individual modes support two to eight planned players;
+team tournaments use two fixed pairs. Team results sum the members' kills,
+while LMS ranks rounds won and King of the Hill ranks control points.
+Unlimited-frag matches cannot produce tournament results and are not offered.
+
+Tournament rosters are fixed: late arrivals observe, absent players are not
+replaced by bots, and the realtime match waits for all planned players to
+return. Departure is not a forfeit. The native session's validated tournament
+marker survives projection into the game repository; neither a discovery label
+nor an unverified marker authorizes entry or a result. Normal tables retain
+their existing late-entry and replacement behavior.
+
+Tournament setup and entry use the same XP-access boundary as ordinary
+Deathmatch. A tools-enabled test tournament retains its test profile and awards
+no real XP. Its profile cannot be changed from an individual match's developer
+settings. Other games retain their existing tournament support.
+
+Prepare tournament options through the same `new_game_options` path used at
+ordinary start, including the profession-selection flag. Do not relax the
+shared exact-options check to accommodate a different start payload. When a
+planned player is absent, the waiting message identifies missing players,
+not a missing host; this check uses the current membership snapshot, not HTTP.
+
+Snapshot validation must not change doors before the packet passes the normal
+sequence and generation checks. Rejected, duplicate and reordered snapshots
+cannot update the map. An unchanged character-voice roster is sent at most
+once per second; changed rosters, epochs and voices are sent immediately.
+The movement, combat and projectile update intervals are unchanged.
 
 The four previously reviewed fixes are retained:
 

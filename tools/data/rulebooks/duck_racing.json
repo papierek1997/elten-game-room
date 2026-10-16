@@ -1,0 +1,723 @@
+{
+  "source": "games/duck_racing.rb",
+  "sections": [
+    {
+      "id": "aim",
+      "title": {
+        "en": "The aim of the game",
+        "pl": "Cel gry"
+      },
+      "paragraphs": [
+        {
+          "en": "Duck Racing is a game for two to eight players. Race around Peaceful Pond, use cards to help your duck or hold up your rivals, and compete for feathers in challenges. The first duck to complete the agreed number of laps wins.",
+          "pl": ""
+        },
+        {
+          "en": "The track has 30 squares. Each player starts on square 1 with three cards and six feathers per planned lap. The default race lasts three laps, so you start with 18 feathers.",
+          "pl": ""
+        },
+        {
+          "en": "On your final lap, crossing the finish line is enough to win, including when a card moves you across it.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "turn",
+      "title": {
+        "en": "Your turn",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "You may play one card before rolling on your turn. Browse your hand with the arrow keys and press D to hear a card's effect and feather cost. Press Enter to play it. If you need to choose a player, use the arrows and confirm with Enter.",
+          "pl": ""
+        },
+        {
+          "en": "Press Space to roll, then move forward by the number shown. You can also select the roll at the bottom of your card list and press Enter. An ordinary die has results from one to six.",
+          "pl": ""
+        },
+        {
+          "en": "Resolve what happens on your landing square before the next player takes a turn. If a card or move starts a challenge, finish it before continuing.",
+          "pl": ""
+        },
+        {
+          "en": "- C checks your position, feathers and active effects.",
+          "pl": ""
+        },
+        {
+          "en": "- S reads everyone's race status.",
+          "pl": ""
+        },
+        {
+          "en": "- T tells you whose turn it is.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "track",
+      "title": {
+        "en": "Squares and encounters",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "Squares can give you cards or feathers, move your duck, make you miss turns or ask a question. Press V to explore the track and hear each square's description, the ducks there and any card left on it.",
+          "pl": ""
+        },
+        {
+          "en": "When you land, the square acts first, then its card, then an encounter with another duck. If the square or card moves you again, continue resolving events at the new square.",
+          "pl": ""
+        },
+        {
+          "en": "Landing with another duck starts a random duel. If several are there, you face the most recent arrival who is not frozen. You can meet even when you are on different laps.",
+          "pl": ""
+        },
+        {
+          "en": "Moving backwards can take you into an earlier lap, but only as far as the start of the race. For example, one step back from square 1 of lap 2 takes you to square 30 of lap 1.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "cards",
+      "title": {
+        "en": "Playing cards",
+        "pl": "Rozgrywanie kart"
+      },
+      "paragraphs": [
+        {
+          "en": "Cards help you race or hinder your opponents. Some cost feathers, and you need enough to pay the full cost before playing them. You can hold as many cards as you collect.",
+          "pl": ""
+        },
+        {
+          "en": "- Cards played on a duck act immediately. They can move it, give or take feathers, make it miss turns or change its die.",
+          "pl": ""
+        },
+        {
+          "en": "- Cards left on a square wait for the next duck to land there, then disappear after taking effect. Your own duck can trigger them too. Feather-stealing cards are the exception: they leave their owner alone and keep waiting. Each square holds one card.",
+          "pl": ""
+        },
+        {
+          "en": "- Other cards let you take cards from opponents or exchange whole hands.",
+          "pl": ""
+        },
+        {
+          "en": "- Challenge starts a duel with a chosen opponent. Super challenge involves all unfrozen ducks. Curiosity asks everyone a quiz question.",
+          "pl": ""
+        },
+        {
+          "en": "A die-changing card replaces the previous change and also applies in dice challenges. Only rolls made in the race use up its remaining rolls.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "feathers",
+      "title": {
+        "en": "Feathers and freezing",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "You spend feathers on cards and win or lose them in challenges. When you run out, your duck freezes. You keep your cards but miss between one and four of your turns.",
+          "pl": ""
+        },
+        {
+          "en": "The further ahead of the last duck you are, the longer you stay frozen. The distance includes whole laps:",
+          "pl": ""
+        },
+        {
+          "en": "- Up to 9 squares ahead: one turn.",
+          "pl": ""
+        },
+        {
+          "en": "- 10–19 squares ahead: two turns.",
+          "pl": ""
+        },
+        {
+          "en": "- 20–29 squares ahead: three turns.",
+          "pl": ""
+        },
+        {
+          "en": "- At least 30 squares ahead: four turns.",
+          "pl": ""
+        },
+        {
+          "en": "You receive five feathers when you thaw. If another effect also makes you miss turns, both waits count down together.",
+          "pl": ""
+        },
+        {
+          "en": "If a missed-turn effect starts before you roll, the current turn counts. If it starts after your roll, count from your next turn.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "challenge_rules",
+      "title": {
+        "en": "Challenges",
+        "pl": "Wyzwania"
+      },
+      "paragraphs": [
+        {
+          "en": "The race pauses while you play a challenge. Some challenges are for two players; others can involve a group. In turn-based challenges, the starting player is chosen at random.",
+          "pl": ""
+        },
+        {
+          "en": "For speed challenges, wait for the countdown to finish before answering. Press P to hear the task again, including while typing a number.",
+          "pl": ""
+        },
+        {
+          "en": "The winner takes feathers from each loser at the challenge's stated rate. If players tie for first place, no feathers change hands. If you owe more than you have, you give up your remaining feathers.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "rock_paper_scissors",
+      "title": {
+        "en": "Rock, paper, scissors",
+        "pl": "Kamień, papier, nożyce"
+      },
+      "paragraphs": [
+        {
+          "en": "Two players choose rock, paper or scissors with the arrow keys and confirm with Enter. You have 15 seconds.",
+          "pl": ""
+        },
+        {
+          "en": "Rock beats scissors, scissors beat paper, and paper beats rock. The winner takes three feathers. Matching choices tie. If only one player answers, that player wins.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "dice_duel",
+      "title": {
+        "en": "Dice duel",
+        "pl": "Pojedynek na kości"
+      },
+      "paragraphs": [
+        {
+          "en": "Take turns rolling once each. Press Enter on your turn; if ten seconds pass, the game rolls for you.",
+          "pl": ""
+        },
+        {
+          "en": "You use your current race die, including any card affecting it. The highest roll wins. Each opponent pays the winner the difference between their rolls in feathers.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "blackjack",
+      "title": {
+        "en": "Twenty-one",
+        "pl": "Oczko"
+      },
+      "paragraphs": [
+        {
+          "en": "Start with two cards and try to get as close to 21 as possible without going over. Each player has a separate 52-card deck.",
+          "pl": ""
+        },
+        {
+          "en": "- Cards from 2 to 10 are worth their numbers.",
+          "pl": ""
+        },
+        {
+          "en": "- Jacks, queens and kings are worth ten.",
+          "pl": ""
+        },
+        {
+          "en": "- An ace is worth eleven unless that would take you over 21, in which case it is worth one. Its value then stays fixed.",
+          "pl": ""
+        },
+        {
+          "en": "On your turn, press Space to draw or Enter to stand. Reaching or exceeding 21 also ends your turn, and the next player begins. You have 30 seconds for each decision; running out of time leaves you with your current total.",
+          "pl": ""
+        },
+        {
+          "en": "The highest total of 21 or less wins. Each loser pays the difference between their total and the winner's in feathers. Going over 21 also costs one extra feather for each point over, paid to the game.",
+          "pl": ""
+        },
+        {
+          "en": "For example, with totals of 20 and 24, the loser gives the winner four feathers and loses three more for going over 21. If everyone goes over, only the extra penalties apply.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "risky_dice",
+      "title": {
+        "en": "Risky dice",
+        "pl": "Ryzykowne kości"
+      },
+      "paragraphs": [
+        {
+          "en": "Roll two dice and keep adding the results. The highest total of 25 or less wins.",
+          "pl": ""
+        },
+        {
+          "en": "Press Enter to roll, then Enter again whenever you want another roll. To stop, select Save result with Down arrow and confirm with Enter. The next player then begins. A total of 25 or more ends your attempt automatically.",
+          "pl": ""
+        },
+        {
+          "en": "You have 30 seconds for each decision. When time runs out, your total is saved; if you have not rolled yet, the game rolls once first. A card changing your race die applies to both dice.",
+          "pl": ""
+        },
+        {
+          "en": "Each loser pays the winner the difference between their totals in feathers. Every point over 25 costs another feather, paid to the game. With 24 against 28, that means four feathers to the winner and three extra lost. If everyone goes over, only these penalties apply.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "guess_number",
+      "title": {
+        "en": "Guess the number",
+        "pl": "Zgadnij liczbę"
+      },
+      "paragraphs": [
+        {
+          "en": "Find the hidden number from 1 to 999. You are told how many digits it has. Type your guesses; after each one, you learn whether the answer is higher or lower. You have ten guesses and two minutes.",
+          "pl": ""
+        },
+        {
+          "en": "Your closest guess counts. Whoever gets closest wins; if two players are equally close to the target, the challenge is a draw.",
+          "pl": ""
+        },
+        {
+          "en": "The winner takes up to five feathers from each opponent. The amount depends on how much closer the winner was. For example, if the target is 47, guesses of 46 and 35 give an advantage of 11.",
+          "pl": ""
+        },
+        {
+          "en": "- One-digit target: an advantage of 1 costs one feather; 2–3 costs two; 4 costs three; 5–6 costs four; 7 or more costs five.",
+          "pl": ""
+        },
+        {
+          "en": "- Two-digit target: one feather for each started group of 10 in the advantage, up to five feathers.",
+          "pl": ""
+        },
+        {
+          "en": "- Three-digit target: one feather for each started group of 100 in the advantage, up to five feathers.",
+          "pl": ""
+        },
+        {
+          "en": "If you do not submit a guess, you give the winner five feathers. You can only lose feathers you have.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "copy_number",
+      "title": {
+        "en": "Copy the number",
+        "pl": "Przepisz liczbę"
+      },
+      "paragraphs": [
+        {
+          "en": "Copy the three-digit number as quickly as you can. You have three attempts and 15 seconds. The first correct answer wins four feathers from each opponent.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "arithmetic",
+      "title": {
+        "en": "Mental arithmetic",
+        "pl": "Rachunek w pamięci"
+      },
+      "paragraphs": [
+        {
+          "en": "Work out and type the answer to an addition, subtraction, multiplication or division. You have three attempts and 20 seconds. The first correct answer wins four feathers from each opponent.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "race_question",
+      "title": {
+        "en": "Question about the race",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "Type the answer to a question about the race: a player's square, lap, feathers or number of cards. You can check these details with C and S.",
+          "pl": ""
+        },
+        {
+          "en": "You have two attempts and 20 seconds. The first correct answer wins four feathers from each opponent.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "numbered_balls",
+      "title": {
+        "en": "Numbered balls",
+        "pl": "Kule z liczbami"
+      },
+      "paragraphs": [
+        {
+          "en": "Two players take turns collecting balls from a row of twelve. The values can be positive or negative. Aim to finish with a higher total than your opponent.",
+          "pl": ""
+        },
+        {
+          "en": "Browse the row with the arrow keys. Press 1, 2 or 3 to take that many balls from the front. You have one minute to decide; when it runs out, you take one ball.",
+          "pl": ""
+        },
+        {
+          "en": "Once the row is empty, the higher total wins. The winner takes feathers equal to the difference, up to ten.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "count_ducks",
+      "title": {
+        "en": "Count the ducks",
+        "pl": "Policz kaczki"
+      },
+      "paragraphs": [
+        {
+          "en": "Count the quacks, then type your answer after the countdown. There are between five and fifteen. Press F5 if you want to hear them again.",
+          "pl": ""
+        },
+        {
+          "en": "You have two attempts and 20 seconds to answer. The first correct answer wins four feathers from each opponent.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "rhythm",
+      "title": {
+        "en": "Repeat the rhythm",
+        "pl": "Powtórz rytm"
+      },
+      "paragraphs": [
+        {
+          "en": "Repeat a drum pattern with F and J. Try both sounds, then press Enter or Space to start your own attempt. You hear a pattern of six to ten beats.",
+          "pl": ""
+        },
+        {
+          "en": "After listening, press Enter and play the pattern. You have 15 seconds to begin, and can hear it once more with F5 before starting. You get one attempt; a three-second gap between key presses ends it.",
+          "pl": ""
+        },
+        {
+          "en": "Half your score comes from the order of the sounds, and half from the gaps between them. The most accurate performance wins. Each ten percentage points of advantage, rounded up, earns one feather from that opponent.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "sound_order",
+      "title": {
+        "en": "Order the sounds",
+        "pl": "Uporządkuj dźwięki"
+      },
+      "paragraphs": [
+        {
+          "en": "Arrange a scale from the lowest note to the highest. Begin after the countdown. Keys 1 to 8 play the notes at those positions.",
+          "pl": ""
+        },
+        {
+          "en": "To swap two notes, press Shift with the first position's digit, then Shift with the second. You hear both notes after the swap.",
+          "pl": ""
+        },
+        {
+          "en": "You have 45 seconds. The first complete scale wins. Each opponent pays one feather per note still out of place, up to five. If nobody finishes, there is no winner.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "simon",
+      "title": {
+        "en": "Simon",
+        "pl": "Simon"
+      },
+      "paragraphs": [
+        {
+          "en": "Remember a growing tune and repeat it with keys 1 to 5. Key 1 plays the lowest tone and 5 the highest. Try the tones before starting, then press Enter or Space when ready.",
+          "pl": ""
+        },
+        {
+          "en": "Your attempt starts with a single note, without waiting for the other players. Each correct repetition adds one note to the tune and makes it a little faster. Wait until playback ends before repeating it.",
+          "pl": ""
+        },
+        {
+          "en": "Keep going until you make a mistake or go five seconds without a key press while answering. Everyone finishes their own attempt. Your longest complete tune is your score; the winner takes one feather from each opponent for every note of advantage.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "sound_memory",
+      "title": {
+        "en": "Sound pairs",
+        "pl": "Pary dźwięków"
+      },
+      "paragraphs": [
+        {
+          "en": "Find more pairs than your opponent. Ten sounds, arranged in five pairs, are hidden under the number keys from 1 through 0. Both players press Enter when ready.",
+          "pl": ""
+        },
+        {
+          "en": "Take turns uncovering two positions by pressing their digits. Listen to your opponent's choices too and remember where the sounds are. A matching pair is removed and scores a point; a mismatch is hidden again.",
+          "pl": ""
+        },
+        {
+          "en": "You have 15 seconds per turn. The challenge ends when all pairs are found or after 90 seconds. The winner takes feathers equal to the difference in pairs found.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "hit_duck",
+      "title": {
+        "en": "Hit the duck",
+        "pl": "Traf kaczkę"
+      },
+      "paragraphs": [
+        {
+          "en": "Listen for the quack and press its position on keys 1 to 9. Key 1 is far left, 5 is the centre and 9 is far right.",
+          "pl": ""
+        },
+        {
+          "en": "Try all the positions, then press Enter or Space to start your own attempt. Five targets appear in turn, with three seconds to answer each.",
+          "pl": ""
+        },
+        {
+          "en": "After each shot, you hear a short rating before the next duck appears.",
+          "pl": ""
+        },
+        {
+          "en": "Your score depends on how close you get:",
+          "pl": ""
+        },
+        {
+          "en": "- Exact hit: 100%.",
+          "pl": ""
+        },
+        {
+          "en": "- One position away: 75%.",
+          "pl": ""
+        },
+        {
+          "en": "- Two positions away: 50%.",
+          "pl": ""
+        },
+        {
+          "en": "- Three positions away: 25%.",
+          "pl": ""
+        },
+        {
+          "en": "- Other shots: zero.",
+          "pl": ""
+        },
+        {
+          "en": "The highest average across the five shots wins. Each ten percentage points of advantage, rounded up, earns one feather from that opponent.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "title": {
+        "en": "Quiz question",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "Answer a question by pressing 1 to 4 for one of the four choices. You can also select with the arrows and confirm with Enter. You have 20 seconds.",
+          "pl": ""
+        },
+        {
+          "en": "Everyone who answers correctly receives four feathers from the game. Results are revealed once everyone has answered or time runs out.",
+          "pl": ""
+        },
+        {
+          "en": "A duel question is for its participants. A question from a square or Curiosity is for everyone, including frozen ducks.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "audio_ball",
+      "title": {
+        "en": "One point in Audio Ball",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "Play one point at Normal difficulty. The first server is chosen at random, and the winner takes five feathers from the opponent.",
+          "pl": ""
+        },
+        {
+          "en": "Before starting, try the three ball sounds:",
+          "pl": ""
+        },
+        {
+          "en": "- W or Up arrow: the first type.",
+          "pl": ""
+        },
+        {
+          "en": "- D or Left arrow: the second type.",
+          "pl": ""
+        },
+        {
+          "en": "- S or Down arrow: the third type.",
+          "pl": ""
+        },
+        {
+          "en": "Both players press Enter or Space when ready. When you have the ball, press A or Right arrow to prepare, then one of the three shot keys to send it.",
+          "pl": ""
+        },
+        {
+          "en": "After each opponent's shot, recognise the ball sound and press the matching defence key. A successful defence lets you prepare your next shot. Each return makes the ball faster.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "axel_pong",
+      "title": {
+        "en": "One point in Axel Pong",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "Play one singles point in Classic mode at Normal speed. The first server is chosen at random. The winner takes five feathers from the opponent.",
+          "pl": ""
+        },
+        {
+          "en": "Press Enter when you are ready. The point starts once both players have confirmed.",
+          "pl": ""
+        },
+        {
+          "en": "Move your paddle with Left and Right arrow. Serve with Up arrow or Space. When the ball returns, move into its path and press the same key when it comes within reach.",
+          "pl": ""
+        },
+        {
+          "en": "If automatic hitting is enabled in your settings, positioning the paddle is enough to defend. You still serve manually.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "settings",
+      "title": {
+        "en": "Choosing race settings",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "The host chooses these settings before the race:",
+          "pl": ""
+        },
+        {
+          "en": "- Laps: one to ten, with three as the default.",
+          "pl": ""
+        },
+        {
+          "en": "- Challenges: tick the ones you want to include. All are enabled by default. Keep at least one for duels and one for groups.",
+          "pl": ""
+        },
+        {
+          "en": "- Questions: choose the language and question sets. The general set is selected by default. Each selected set has an equal chance of being drawn, for all questions in the race.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "interruptions",
+      "title": {
+        "en": "Saving and interrupted challenges",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "You can save the race between turns, once the challenge and any other events from the move have finished.",
+          "pl": ""
+        },
+        {
+          "en": "If a challenge participant leaves the table or is replaced, the challenge is cancelled without anyone losing feathers.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "question_reports",
+      "title": {
+        "en": "Reporting questions",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "Ctrl+B marks the current question for reporting, and Ctrl+Shift+B marks the previous one. This works for questions from squares, cards and challenges. After leaving the table, choose Yes when asked whether you want to report them. Describe the problem and press Send. The form shows the question, its choices and the answer marked as correct in the set.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "title": {
+        "en": "Race shortcuts",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "Arrow keys: choose a card or the roll at the end of the list.",
+          "pl": ""
+        },
+        {
+          "en": "Enter: play the selected card or roll.",
+          "pl": ""
+        },
+        {
+          "en": "Space: roll the die.",
+          "pl": ""
+        },
+        {
+          "en": "D: describe the selected card.",
+          "pl": ""
+        },
+        {
+          "en": "C: your position, feathers and active effects.",
+          "pl": ""
+        },
+        {
+          "en": "S: everyone's race status.",
+          "pl": ""
+        },
+        {
+          "en": "T: current turn or challenge.",
+          "pl": ""
+        },
+        {
+          "en": "V: explore the track, starting at your current square.",
+          "pl": "V: przegląd planszy od pola, na którym stoisz."
+        },
+        {
+          "en": "P: repeat the challenge instructions.",
+          "pl": ""
+        },
+        {
+          "en": "Ctrl+B: mark the current question for reporting.",
+          "pl": ""
+        },
+        {
+          "en": "Ctrl+Shift+B: mark the previous question for reporting.",
+          "pl": ""
+        }
+      ]
+    }
+  ],
+  "option_chapters": {
+    "laps": "aim",
+    "question_language": "settings",
+    "question_sets": "settings",
+    "challenges": "settings"
+  }
+}

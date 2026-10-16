@@ -67,9 +67,9 @@ end
 puts 'PASS Deathmatch health pickup asset: prepared PotionDrinkLONG Opus, 48 kHz mono, both manifests registered'
 
 notices = read.call('THIRD_PARTY_NOTICES.md').force_encoding('UTF-8')
-credit = section(notices, '### Deathmatch — dźwięk podniesienia zdrowia')
+credit = section(notices, '### Deathmatch — health pickup')
 ['`Audio/rtr_present_health_take.opus`', 'PotionDrinkLONG.wav', 'Jamius', FREESOUND, 'CC BY 4.0', CC_BY,
-  'preview-hq-ogg', '144 kb/s VBR', '48 kHz', POTION_OPUS_SHA256].each do |fact|
+  'HQ Ogg Vorbis preview', '144 kb/s VBR', '48 kHz', POTION_OPUS_SHA256].each do |fact|
   assert(credit.include?(fact), "Third-party notice omits health pickup attribution fact: #{fact}")
 end
 

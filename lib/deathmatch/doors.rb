@@ -64,11 +64,15 @@ module GameRoomDeathmatch
       mask.to_s(16).rjust((@definitions.length + 3) / 4, '0')
     end
 
-    def apply_state(value)
+    def valid_state?(value)
       return false unless value.is_a?(String) && value.bytesize == (@definitions.length + 3) / 4
       return false unless value.b.match?(/\A[0-9a-f]*\z/)
+      (value.b.to_i(16) >> @definitions.length).zero?
+    end
+
+    def apply_state(value)
+      return false unless valid_state?(value)
       mask = value.b.to_i(16)
-      return false unless (mask >> @definitions.length).zero?
       @open = @definitions.each_index.map { |index| mask[index] == 1 }
       @elapsed = Array.new(@definitions.length)
       true

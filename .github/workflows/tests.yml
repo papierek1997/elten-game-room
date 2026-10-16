@@ -15,6 +15,13 @@ jobs:
       fail-fast: false
       matrix:
         suite: [models, transport, ui, native, tooling, integration]
+        part: [1]
+        parts: [1]
+        include:
+          - {suite: tournaments, part: 1, parts: 4}
+          - {suite: tournaments, part: 2, parts: 4}
+          - {suite: tournaments, part: 3, parts: 4}
+          - {suite: tournaments, part: 4, parts: 4}
     steps:
       - uses: actions/checkout@v7
       - name: Checkout pinned Elten test host
@@ -32,13 +39,29 @@ jobs:
       - name: Install audio validation tools
         if: matrix.suite == 'tooling'
         run: |
-          if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue) -or -not (Get-Command ffprobe -ErrorAction SilentlyContinue)) {
-            choco install ffmpeg --no-progress -y
+          function Test-AudioTools {
+            return (Get-Command ffmpeg -CommandType Application -ErrorAction SilentlyContinue) -and
+              (Get-Command ffprobe -CommandType Application -ErrorAction SilentlyContinue)
           }
+          for ($attempt = 1; -not (Test-AudioTools) -and $attempt -le 3; $attempt++) {
+            try {
+              choco install ffmpeg --no-progress -y
+            } catch {
+              Write-Warning "Audio tool installation failed: $_"
+            }
+            if (Test-AudioTools) { break }
+            if ($attempt -eq 3) { throw 'FFmpeg and FFprobe are unavailable after three installation attempts.' }
+            Start-Sleep -Seconds (10 * $attempt)
+          }
+          foreach ($tool in @('ffmpeg', 'ffprobe')) {
+            & $tool -version
+            if ($LASTEXITCODE -ne 0) { throw "$tool cannot run." }
+          }
+      - name: Install shared runtime test dependencies
+        run: gem install rubyzip --version 3.2.2 --no-document
       - name: Install native package test dependencies
         if: matrix.suite == 'native'
         run: |
-          gem install rubyzip --version 3.2.2 --no-document
           gem install zstd-ruby --version 2.0.6 --no-document
       - name: Check compiled translations and translated documents
         run: ruby tools/translations.rb check
@@ -49,12 +72,12 @@ jobs:
       - name: Run tests
         env:
           ELTEN_HOST_SOURCE: ${{ github.workspace }}/.ci/elten3
-        run: ruby test/run.rb --suite ${{ matrix.suite }} --report test-results.json
+        run: ruby test/run.rb --suite ${{ matrix.suite }} --shard ${{ matrix.part }}/${{ matrix.parts }} --report test-results.json
       - name: Preserve scenario results
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: test-results-${{ matrix.suite }}
+          name: test-results-${{ matrix.suite }}-${{ matrix.part }}
           path: test-results.json
           if-no-files-found: error
           retention-days: 14

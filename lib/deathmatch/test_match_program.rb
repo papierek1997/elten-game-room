@@ -40,6 +40,25 @@ module GameRoomDeathmatch
 
     private
 
+    def prepare_deathmatch_tournament_options(options, existing: nil)
+      if existing
+        prepared = game_definition('deathmatch').table_options_after_edit(existing, options)
+        allowed = deathmatch_table_access_allowed?('game' => 'deathmatch', 'game_options' => JSON.generate(prepared))
+        return allowed ? prepared : nil
+      end
+      access = check_deathmatch_access
+      return if access.nil?
+      if (error = TestMatch.availability_error(access))
+        alert(error)
+        return nil
+      end
+      prepared = TestMatch.creation_options(options, access: access, profile: deathmatch_test_profile)
+      if prepared.key?(TestMatch::KEY)
+        alert(_('This is a Deathmatch test tournament. No real XP will be awarded.'))
+      end
+      prepared
+    end
+
     def deathmatch_table_access_allowed?(table)
       return true unless table['game'] == 'deathmatch'
       options = game_definition('deathmatch').options_from_json(table['game_options'])

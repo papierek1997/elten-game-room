@@ -8,6 +8,7 @@ require_relative 'deathmatch_support/computers'
 require_relative 'deathmatch_support/custom_maps'
 require_relative 'deathmatch_support/progression'
 require_relative 'deathmatch_support/hill'
+require_relative 'deathmatch_support/tournaments'
 require_relative '../lib/deathmatch/profession_spec'
 require_relative '../lib/deathmatch/reward_event'
 require_relative '../lib/deathmatch/test_match'
@@ -23,6 +24,10 @@ module GameRoomGames
     def background_client?; true; end
     def audio_game?; true; end
     def supports_saved_games?; false; end
+    def tournament_execution_kind; :realtime; end
+
+    include DeathmatchTournaments
+
     def personal_settings_label; _('Deathmatch settings'); end
     def personal_settings_action; :show_deathmatch_settings; end
     def shortcut_features; []; end
@@ -126,22 +131,29 @@ module GameRoomGames
       !unlimited?(options: normalize_options(options))
     end
 
-    def replay(session, events, repository)
-      players = repository.players_for(session).dup
-      owner = session['__insertion_user'].to_s
-      owner = session['player_one'].to_s if owner.empty?
-      owner = players.first.to_s if owner.empty?
+    def initial_replay_state(session, players, owner)
       state = { options: options_from_json(session['options']), owner: owner, action_actor: players.first,
         scores: Array.new(players.length, 0), deaths: Array.new(players.length, 0), kill_sequence: 0,
         active: Array.new(players.length, true), seat_revision: 0, seat_resets: {}, table_id: session['table_id'].to_i,
         rewards: [], reward_match: Digest::SHA256.hexdigest("GameRoom:deathmatch:#{session['table_id']}:#{session['__id']}")[0, 24] }
       state[:teams] = match_teams(state[:options], players)
+      state[:tournament_match] = session.key?('__tournament_match')
       state[:score_resets] = session.fetch('__deathmatch_resets', {}).dup
       state[:previous_humans] = session.fetch('__deathmatch_previous_humans', players).dup
       initial_professions(state, players)
       state[:hill_scores] = Array.new(players.length, 0) if hill?(state)
       state[:reward_round_eligible] = reward_round_eligible?(state, players)
       state.merge!(initial_round_state(players.length)) if lms?(state)
+      state
+    end
+    private :initial_replay_state
+
+    def replay(session, events, repository)
+      players = repository.players_for(session).dup
+      owner = session['__insertion_user'].to_s
+      owner = session['player_one'].to_s if owner.empty?
+      owner = players.first.to_s if owner.empty?
+      state = initial_replay_state(session, players, owner)
       accepted = []
       history = [starting_history(players)]
       history.first.text += ' ' + (_('Round %{round} started. Everyone has 3 lives.') % {round: 1}) if lms?(state)

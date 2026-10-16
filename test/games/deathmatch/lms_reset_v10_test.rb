@@ -33,7 +33,9 @@ begin
   end
   assert(h.surfaces.values.all? { |surface| !surface.controls[:fire] && surface.controls[:forward] == 0 && surface.controls[:commands].empty? }, 'Held input survived the round')
   assert(host.instance_variable_get(:@held_attacks).empty? &&
-    host.instance_variable_get(:@inputs).values.all? { |_at, input| input == GameRoomDeathmatch::Client::NEUTRAL }, 'Queued remote input survived the round')
+    host.instance_variable_get(:@inputs).values.all? { |_at, input|
+      input.values_at(:forward, :strafe, :turn) == [0, 0, 0] && input[:held] == false
+    }, 'Queued remote motion or held trigger survived the round')
   assert(h.clients['Bob'].snapshot['l'] == expected.snapshot['l'] && h.clients['Bob'].snapshot['d'] == expected.snapshot['d'], 'Guest retained old loot/doors')
   assert(h.audios.values.all? { |audio| audio.resets > 0 }, 'Round did not reset audio effects')
   h.assert_agreement

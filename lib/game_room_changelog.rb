@@ -421,6 +421,69 @@ module GameRoomChangelog
         "A saved game is removed from your account once it has been successfully resumed. Save it again with Ctrl+S if you want to continue it later.",
         "Changed the sound played when banking points in Farkle."
       ].freeze
+    ).freeze,
+    Entry.new(
+      version: "2.0.4.9",
+      build: 248,
+      changes: [
+        "Added Duck Racing, a game for two to eight players, with bots. Race around Peaceful Pond, play cards and win feathers in 18 different challenges. These include memory, sound, card and number games, as well as a single point in Audio Ball or Axel Pong. The host can choose the number of laps, available challenges and question sets.",
+        "Polished the Polish game rules: clarified confusing sentences, removed unnecessary explanations and reorganized descriptions. Huge thanks to Lwica for her patient reading, for spotting so many unclear passages and for all her thoughtful language corrections!",
+        "Improved the wording and clarity of the English, Czech, Spanish and Russian rules as well.",
+        "Added 174 questions to The Witcher - Books set, based on suggestions from balteam. After editing and checking them against the books, the set now contains 1449 questions.",
+        "Changed century numbers in the Polish general-knowledge set from Roman to Arabic numerals so speech synthesizers read them more clearly.",
+        "When creating a table, the default language of questions, words or cards now follows the Power Games interface language. If that language is unavailable, English is selected. Your saved settings still take precedence.",
+        "Short game descriptions are now also available when choosing a game in Game rules.",
+        "Clarified the options for switching between playing and observing: the menu now makes clear whether you are changing your own role or the selected person's. If the current participants cannot start a game, the message lists the selected variant's requirements and the people signed up to play.",
+        "Fixed word explanations in Krowa. If the dictionary has no definition, the program reports this instead of displaying unrelated text from the page, such as the add link.",
+        "Reduced unnecessary waiting for the game to refresh after moves. When the updated game state has already arrived, it can be displayed immediately without an additional Please wait step."
+      ].freeze
+    ).freeze,
+    Entry.new(
+      version: "2.0.4.10",
+      build: 249,
+      changes: [
+        "Fixed an error that could prevent Krowa from opening after Duck Racing was added.",
+        "The challenge list in Duck Racing settings now reads a short explanation after each challenge's name and checked state.",
+        "Duck Racing table descriptions and notifications now include the language of the question sets.",
+        "Challenges with a countdown now give you five seconds to prepare before it plays. Count the ducks uses a three-second pause after the quacks, before the countdown.",
+        "The Axel Pong challenge now explains the controls and waits for both players to confirm they are ready with Enter.",
+        "Guess the number now draws numbers from 1 to 999. The winner takes one to five feathers according to how much closer their best guess was, using a separate scale for one-, two- and three-digit targets. Equal distances remain a draw.",
+        "Shooting a duck now plays a shot at the stereo position you chose, followed by a one-word rating. A pause separates the rating from the next duck.",
+        "In Duck Racing, V opens the track at your duck's current square instead of the start of the list.",
+        "A message and a new sound announce when a duck begins the final lap.",
+        "Lowered the challenge announcement sound and clarified the Polish messages about cards that make a duck wait for several turns."
+      ].freeze
+    ).freeze,
+    Entry.new(
+      version: "2.0.4.11",
+      build: 250,
+      changes: [
+        "Added Create your own question sets to the main menu. You can suggest questions for an existing set or create your own, with categories, four answers per question and an optional source. Send your work to the author for review; sending does not add it to the game automatically.",
+        "Question drafts can be saved and continued later, including on another computer using the same account. You can save unfinished questions; before sending, the creator tells you exactly which fields are missing. An unsuccessful send leaves the draft available.",
+        "In the question creator, Ctrl+N creates a set from the set list or adds a question from the question list. Enter opens a set or edits a question. Short selection lists accept both horizontal and vertical arrows. README now explains how to use the creator.",
+        "In Duck Racing, each player now starts Simon, Repeat the rhythm and Hit the duck independently, without waiting for everyone to confirm readiness. You can try the sounds before starting. Results are compared after everyone finishes.",
+        "Reduced waiting during Duck Racing challenges, especially longer sound challenges. Games with shared turns still follow their normal turn order.",
+        "Duck Racing now names the players still being waited for when confirming readiness or finishing a challenge.",
+        "Fixed continuing Duck Racing challenges after resuming a saved game.",
+        "In Quiz, Ctrl+B marks the current question for reporting and Ctrl+Shift+B marks the previous one without interrupting play. After leaving the table, you can describe the problem and send it to the author."
+      ].freeze
+    ).freeze,
+    Entry.new(
+      version: "2.0.5",
+      build: 251,
+      changes: [
+        "Added Tournaments to the main menu, directly after Saved games. You can organize a tournament or join one, playing individually or in fixed pairs.",
+        "Choose round-robin play or a group stage followed by a knockout stage. Tournaments support rematches and knockout matches played to a chosen number of wins. The program arranges matches, records game results and determines who advances.",
+        "Choose Play on your match to invite the other players. They can accept from an ELTEN notification or with Ctrl+J; the program opens the table with the tournament settings. Ctrl+Shift+T gives quick access to your tournaments, also from the widget.",
+        "Tournament dates are optional. The organizer can manage registration and start the tournament manually or schedule these steps. Unfinished matches are not decided automatically when a deadline passes; the organizer can award a forfeit.",
+        "The match list shows the current phase, your unfinished matches first, then the other unfinished matches and completed results.",
+        "README now includes a detailed tournament guide in all interface languages, covering controls, formats, scoring, partners and organizer options. Thank you to guliwer for the idea and implementation of tournaments!",
+        "In the quiz question creator, the first answer is now always the correct one, followed by the three incorrect answers. When editing an older draft, its correct answer moves to the first field.",
+        "When adding questions to an existing set, choose the language first, then press Enter to choose a set in a separate window. Set names no longer repeat the language code. Delete removes a selected draft after confirmation. The main-menu entry is now called Create your own quiz question sets.",
+        "Question reporting with Ctrl+B and Ctrl+Shift+B now also works in Duck Racing. After leaving the table, the report form shows the question, its answers and the answer marked as correct in the set.",
+        "Added seven questions to the Polish general-knowledge set, based on suggestions from bratczyk96.",
+        "Thank you to Zuzler for reporting problems with quiz questions!"
+      ].freeze
     ).freeze
   ].freeze
 

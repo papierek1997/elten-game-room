@@ -124,7 +124,8 @@ module GameRoomDeathmatch
       true
     end
 
-    def host?; @owner.casecmp?(@viewer); end
+    # Cleanup can run before bind_screen, including a failed startup.
+    def host?; !@owner.nil? && !@viewer.nil? && @owner.casecmp?(@viewer); end
     def refresh_due?; false; end
     def action(_selection, _replay, _viewer); false; end
     def error(_status); end
@@ -429,7 +430,19 @@ module GameRoomDeathmatch
     end
 
     def host_ready?
+      return false unless tournament_players_present?
       @channel.connected? || @players.all? { |name| bot_seat?(name) || name.to_s.casecmp?(@viewer) }
+    end
+
+    def tournament_players_present?
+      return true unless @replay&.state&.[](:tournament_match)
+      members = @members_provider.call
+      members.is_a?(Array) && @players.all? { |name| GameRoomParticipants.includes?(members, name) }
+    end
+
+    def waiting_status
+      return '' unless @paused
+      tournament_players_present? ? _('Waiting for the host.') : _('Waiting for players.')
     end
 
     def final_kill_pending?
@@ -572,6 +585,7 @@ module GameRoomDeathmatch
       name = sender.to_s.downcase
       return unless packet['n'] > @input_sequences.fetch(name, -1)
       @input_sequences[name] = packet['n']
+      @doors.apply_state(body['state']['d']) if body['state'].key?('d')
       if !fresh_snapshot?(now) || body['g'] != @generation
         @surface.present(nil, _('Waiting for the host.')) if @surface
         @audio.reset
@@ -806,7 +820,7 @@ module GameRoomDeathmatch
       return false unless state.is_a?(Hash) && (state.keys - %w[fx k p d l c a]).empty? && %w[fx k p].all? { |key| state.key?(key) } && sequence?(state['k']) &&
         state['k'] >= @replay.state[:kill_sequence].to_i && state['p'].is_a?(Array) &&
         state['p'].length == @players.length && state['p'].length.between?(2, MAX_PLAYERS)
-      return false if state.key?('d') && !@doors.apply_state(state['d'])
+      return false if state.key?('d') && !@doors.valid_state?(state['d'])
       return false if state.key?('l') && !valid_loot?(state['l'])
       return false if state.key?('a') && !valid_arrows?(state['a'])
       return false unless state['p'].all? do |row|
@@ -900,7 +914,7 @@ module GameRoomDeathmatch
       @surface.aim_map = @map if @surface.respond_to?(:aim_map=)
       @surface.aim_approximate = !host? if @surface.respond_to?(:aim_approximate=)
       @audio.aim_approximate = !host? if @audio.respond_to?(:aim_approximate=)
-      @surface.present(@snapshot, @paused ? _('Waiting for the host.') : '') if @surface
+      @surface.present(@snapshot, waiting_status) if @surface
       audio_snapshot = @surface.respond_to?(:aim_snapshot) ? @surface.aim_snapshot : @snapshot
       audio_snapshot = audio_snapshot.merge('fx' => audio_snapshot['fx'].select { |fx| fx[0] > @audio_floor }) if @audio_floor && !host?
       ready = @control_ready != false && (host? ? host_ready? : fresh_snapshot?(@clock.call))

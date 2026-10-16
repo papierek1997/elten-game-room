@@ -302,7 +302,7 @@ module GameSurfaces
         _('9: select AK-47.'), _('0: select Knife.'), _('-: select M16.'), _('=: select MJ420.'),
         _('Each visible opponent has a directional radar ping: in the front half up to 40 units away, or muffled behind you up to 10 units away.')]
       @default_tips.each { |tip| @field.add_tip(tip) }
-      @status = _('Connecting the match.')
+      @status = spec.finished ? _('Game over.') : _('Connecting the match.')
       prepare_profession_choice
       if spec.can_join
         @join = Button.new(_('Join game'))
@@ -353,11 +353,12 @@ module GameSurfaces
         clear_input
       end
       @spec = spec
+      @status = _('Game over.') if spec.finished
       self
     end
     def present(snapshot, status)
       @mouse.discard if !player_alive? && snapshot && @spec.viewer && snapshot['p'][@spec.viewer][3] > 0
-      @snapshot, @status = snapshot, status
+      @snapshot, @status = snapshot, @spec.finished ? _('Game over.') : status
       @aim_assist.update(snapshot, viewer: @spec.viewer, teams: @spec.teams)
       announce_inventory
       announce_poison

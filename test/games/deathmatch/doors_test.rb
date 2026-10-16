@@ -282,7 +282,7 @@ module DeathmatchDoorsTest
       'rtr_buu420map3' => 56, 'rtr_factory' => 32, 'rtr_watery' => 6
     }
     maps = GameRoomDeathmatch::Maps.all
-    equal(43, maps.length, 'catalog no longer covers all originals, widened variant and legacy')
+    equal(44, maps.length, 'catalog no longer covers all originals, widened variant, courtyard and legacy')
     implicit_count, explicit_count, implicit_maps, door_maps = 0, 0, 0, 0
     labels = []
     maps.each do |source|
