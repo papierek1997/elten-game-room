@@ -5,6 +5,10 @@
   "audio_ball": "Rozpoznawaj po dźwięku nadlatującą piłkę, wybieraj właściwą obronę i odpowiadaj własnym uderzeniem.",
   "axel_pong": "Przesuwaj rakietkę, broń swojej bramki i odbijaj piłkę tak, żeby przeciwnik nie zdołał jej zatrzymać.",
   "biblios": "Zbieraj karty do swojej biblioteki i licytuj te, które pozwolą ci wyprzedzić rywali w wybranych kategoriach.",
+  "bouillabaisse": "Unikaj zbierania kart przynoszących kary, a w ostatniej z sześciu rund spróbuj odrobić straty.",
+  "scopa": "Zbieraj karty o pasujących wartościach i zdobywaj premie za wyczyszczenie stołu.",
+  "bridge": "Razem z partnerem wylicytuj kontrakt, a potem weź zapowiedziane lewy; rozgrywający gra własną ręką i kartami dziadka.",
+  "deathmatch": "Namierzaj przeciwników po dźwięku i walcz na arenie samodzielnie lub w drużynie.",
   "cat_head_tail": "Rzucaj kością i zdecyduj, kiedy zapisać punkty, zanim pechowa jedynka odbierze cały wynik tury.",
   "ludo": "Doprowadź swoje cztery pionki do mety, ścigając się z przeciwnikami i zbijając ich pionki po drodze.",
   "four_in_a_row": "Wrzucaj pionki do kolumn i jako pierwszy ułóż cztery w jednej linii.",
@@ -32,5 +36,7 @@
   "war": "Odkrywaj kolejne karty i zabieraj karty rywali, gdy twoja okaże się najwyższa.",
   "scientific_war": "Wybieraj zagrywane karty i wykorzystuj ich specjalne zdolności, żeby odebrać przeciwnikom wszystkie karty.",
   "yahtzee": "Rzucaj pięcioma kośćmi i wybieraj, za co policzyć punkty, pamiętając, że każdą kategorię możesz wykorzystać tylko raz.",
-  "duck_racing": "Ścigaj się wokół stawu, zagrywaj karty i wygrywaj wyzwania, by zachować pióra i wyprzedzić inne kaczki."
+  "duck_racing": "Ścigaj się wokół stawu, zagrywaj karty i wygrywaj wyzwania, by zachować pióra i wyprzedzić inne kaczki.",
+  "mahjong": "Zagraj w pasjansa Mahjong lub w odmianę Hong Kong, Riichi albo MCR.",
+  "mania_pisania": "Ćwicz pisanie, brajl i pamięć samodzielnie albo ze znajomymi."
 }

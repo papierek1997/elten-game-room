@@ -8,7 +8,7 @@ Deathmatch is not approved for public release. Do not merge it into `main`,
 publish it, sign a public installer, or load it into a running ELTEN without
 an explicit request. Do not alter the stable checkout while working here.
 Ordinary Power Games releases come from `main`, not from this worktree.
-The manifest identifies the underlying 2.0.5/build 251 base; it is
+The manifest identifies the underlying 2.0.6/build 263 base; it is
 not evidence that this development tree is the published package.
 
 The optional `developer/` tools are included in a package ONLY on the
@@ -32,8 +32,10 @@ Missing access alone must never unlock professions. See DEATHMATCH_PROGRESSION.m
 
 ## Current contract
 
-- The sources require the final ELTEN 3.0.4 release; the integration contract
+- The sources require the final ELTEN 3.0.5 release; the integration contract
   is described in [HOST_API.md](docs/HOST_API.md).
+- Use the required host API directly. Do not add fallback paths for older
+  ELTEN APIs or earlier notification formats unless explicitly requested.
 - Maintenance rules: [ARCHITECTURE.md](docs/ARCHITECTURE.md); the index of
   current contracts and instructions: [INDEX.md](docs/INDEX.md).
   Git contains the change history; that history is not an instruction to revert current code.
@@ -82,6 +84,10 @@ Missing access alone must never unlock professions. See DEATHMATCH_PROGRESSION.m
 - The history validator is pure: it indexes only earlier accepted game
   starts. When ordered records change, it validates history again; do not
   treat a rejected or later start as authorization for a move.
+  Before ingesting a blocking native stack page, validate its session, ordered
+  positions/trim gap, cursor, through and Boolean completion. A malformed page
+  must raise the existing transient read error, not publish a partial success
+  or advance past unseen entries. Detached adapters use the same page contract.
 - Inactive-table retention must not remove an active session, an operation
   in progress or an unreconciled write. At callbacks and when publishing
   validation, check session/collection identity under the lock: a repeated
@@ -95,6 +101,13 @@ Missing access alone must never unlock professions. See DEATHMATCH_PROGRESSION.m
   `GameRoomOptionValues` to read, validate and display declared values; preserve
   explicit false/zero and language-dependent choices. Do not expand stored
   tournament settings or change match hashes to repair a settings document.
+  The editor must retain game-normalized non-control metadata, such as pool
+  versions and team seats. Recompute derived content-pack identity from the
+  selected language/set; do not merge arbitrary unnormalized input.
+- Use `game_start_options(..., fixed: true)` when checking or starting an
+  already bound tournament match. Its published options and identity must
+  not be upgraded through `new_game_options`; ordinary starts still use
+  the current new-game defaults.
 - Realtime clients reset their own fields; shared code manages channel
   lifetime, ping and announcement sequencing, not shared physics. Test player
   replacement, a spectator acting as host, stale-channel closure and ping re-registration.
@@ -111,13 +124,87 @@ Missing access alone must never unlock professions. See DEATHMATCH_PROGRESSION.m
 - Importing test helpers must not execute other tests' scenarios. Binary
   aggregates isolate scenarios, and reports must not count their children
   again as independent additional coverage. Preserve initial failures separately.
+  The owned-worker cleanup regression has two explicit test-subject imports,
+  not shared fixtures: it exercises the actual guarded parent methods.
+  Keep its exact isolation-check allowlist and definition-only import regression;
+  do not permit arbitrary guarded test imports or automatic scenario execution.
+  Owned-process cleanup scopes capture their own body's failure explicitly;
+  an unrelated caller's ambient `$!` is not proof that this body failed.
 
 ## Working practices
+
+- Local data/cache roots are prepared once in a finite startup task and shared
+  by the current Power Games Runtime. Do not resolve host storage identity from
+  an audio frame or recording chunk: it can decode the entire signed package.
+  Preserve native subpath validation and isolate the adapter from other apps;
+  a reload must prepare fresh roots rather than reuse the former Runtime.
+
+- Application sounds use ELTEN's default effect buffering; do not force
+  `:low_latency`, which caused HRTF underruns. Preserve explicitly supplied
+  buffering and sample choices. Do not change
+  ELTEN's global mixer, add artificial effects to ordinary stereo or infer
+  end-to-end latency from the queue size. Notification keys include the
+  authenticated sender, recipient and exact event scope. Native lifecycle
+  checks use existing local evidence only: missing verification or a cold
+  clock is not proof of expiry. Keep the original invitation deadlines.
+  Tournament match invitations bypass contact/blacklist filters, not sender
+  authentication, quiet mode or sound settings. Start/final information has
+  no expiry; per-publication journals preserve previous attempted sends.
+  Final notice snapshots carry the recipient's place and winning unit names.
+  Notice refresh is driven by verified tournament changes, not timer polling.
+  Hide resolved notices locally without dropping their native lifecycle entry
+  before the host has revoked the server notification.
+
+- Tournament result policies v6 and later use explicit game-owned small-point support;
+  the base policy is disabled. Keep finishing places separate from numeric
+  small-point exports, and preserve all earlier policies when verifying old
+  receipts. A team is one unit. Do not turn missing scores into zeros.
+  v7 adds game-owned placement hooks for newly bound matches only. Keep v1-v6
+  exports unchanged, including unfinished old bindings; never migrate them
+  silently or enable numeric small points merely to distinguish finishing places.
+- New organizer settlements use v3 receipts and complete place groups outside
+  active play only. A waiting table is not a start; unavailable native history
+  is not proof of an unstarted match. All-zero is a resolved fixture, not a
+  draw, and advances nobody from its knockout pairing. Preserve empty bracket
+  positions and the original automatic cumulative 300-second absence boundary.
+- Table voice uses native Conference channels, not voice calls. The shared
+  Program entry point must be public to GameScreen. Claims, publication and
+  reset use ordered authenticated room records; record native host handover
+  through the existing control ledger before a new owner's reset. Passwords
+  belong only to the member projection, never activity or discovery.
+  Native Conference creation already joins its creator. Observe its new channel
+  update before publishing a ready invitation; never issue a redundant join
+  while the local channel cache is stale. Release the previous native membership
+  before creation, and clear an unconfirmed creation claim without announcing it.
+  The creator's Disconnect leaves only that conference and clears the exact
+  table invitation head; it must not leave an unrelated native conference.
+  A connected guest also gets Disconnect, but leaves locally without clearing
+  the table invitation. Resolve this button's label from the current native
+  membership when read/focused; local joins/leaves need no table/game refresh.
+  Retain a matching local target while still connected after its creator clears
+  the invitation, so remaining guests can leave without altering a newer offer.
+  Explicit departure while connected to the table's conference offers No,
+  Yes and Leave only the table. The last choice preserves Conference and only
+  drops local table tracking after confirmed departure. Do not apply this choice
+  to an unrelated channel or consume it on cancellation or a failed leave.
+- The shared replay cache owns sealed authenticated records and copied
+  checkpoints. Recheck actors and IDs, all earlier changed records, resource
+  identities and session context; retain bounded memory and generation guards.
+  Never let a shorter historical view evict the latest checkpoint.
+- The default paced bot delay is one second; retain explicit choices and do
+  not apply sleeps or turn pacing to realtime physics. Categories use append-only
+  wire IDs and versioned pools: old masks/options/rounds keep their old meanings.
 
 - Tournaments use the official `ServerWorkspace`; local trial adapters and
   diagnostic UUIDs must not enter the player UI. Do not silently fall back to
   local storage after server refusal. Keep complete bounded keyset reads,
   operation-scoped caches and write invalidation; a short page is not EOF.
+  Authenticated invitation/decline records do
+  not enroll participants or change match identities/retention. Keep original
+  delivery-name case and exclude all previously invited recipients, including
+  declines, from new sends in that tournament. Preserve legacy notice versions.
+  Participant and invitation lists observe local view revisions without polling,
+  focus changes or repeated speech. Ordinary table invites remain single-user.
   Own append acknowledgements preserve only provably unrelated immutable ID
   partitions when the server ID is contiguous; gaps and uncertain writes
   invalidate the affected table. Nested freshness checks may be shared only
@@ -132,6 +219,12 @@ Missing access alone must never unlock professions. See DEATHMATCH_PROGRESSION.m
   Availability or opening a notice is not participant consent. Retain a copied
   canonical result intent before network reads; saved continuations and result
   hashes must use the same canonical binding. Preserve uncertain operation keys.
+  A temporary failure before local result retention must keep the original
+  captured receipt in the bounded worker backlog. Retry only that local handoff
+  on the next terminal observation or Matches entry, never recapture later
+  evidence or blindly resend a network write. Finalize a failed attempt under
+  the queue lock before publishing its error; a requeued job must stay counted.
+  Corrupt journals, journal capacity limits and programmer failures are not retried.
   Ordered append-only creator claims are not atomic transactions or anti-cheat.
   Play creates/reuses one ordinary table and sends normal five-minute table
   invitations, accepted through the existing picker, notifications and Ctrl+J.
@@ -145,8 +238,19 @@ Missing access alone must never unlock professions. See DEATHMATCH_PROGRESSION.m
   Reuse an already checked attachment only for presentation, never to authorize
   entry/start/results. Keep optional discovery metadata within the host limit.
   Registration, start dates and play hours are independently optional; an
-  organizational deadline must never award a forfeit automatically. Preserve
+  organizational deadline blocks new match creation/start, not a return to a
+  running bound game, and must never award a forfeit automatically. Deliver
+  notices using authenticated registration names, outside canonical schedule
+  and binding identities; changing a recipient's spelling must not rehash a match.
+  Preserve
   event-driven view refresh, stable focus and the active-table guard.
+  Individual absence uses one cumulative 300-second allowance, ordered native
+  boundaries and the same logical clock for live ACK and cold replay. Never
+  reset it on return or charge an interval not observed by the current host.
+  Game-owned continuation/checkpoint hooks determine elimination and results;
+  preserve original seats and reject forged ordinary elimination actions.
+  Ctrl+F revalidates its displayed consequences and organizer authority at the
+  write boundary. Team absence policy is separate, not inferred from singles.
   See [TOURNAMENT_SERVER_INTEGRATION.md](docs/TOURNAMENT_SERVER_INTEGRATION.md).
 
 - Legacy participant-lease recovery checkpoints summarize an authenticated observed prefix,
@@ -237,6 +341,17 @@ Details: `docs/UI.md`.
   the dialog. A confirmed departure returns `:left_table`, without a second
   question in the lobby; server-side closure asks no question.
   Regression: `game_leave_confirmation_test.rb`.
+- Ordinary departure, including guests/observers and the first-connection
+  recovery form, requires a confirmed native departure. A cancelled wait or
+  a locally closed SDK object is not server acknowledgement. The shared
+  adapter uses the existing endpoint leave/close RPC before closing the local
+  Session; it preserves the exact visit on error and accepts only explicit
+  absence/closure responses as reconciliation. Do not infer success from an
+  aggregate SDK retry count, rejoin to check departure, or discard a newer
+  attachment when an old request finishes. Rejected provisional joins alone
+  retain explicitly deferred SDK cleanup; that is not a successful UI exit.
+  Regressions: `confirmed_table_departure_test.rb`,
+  `live_sessions_departure_boundary_test.rb`, `table_connection_departure_test.rb`.
 - Launching over Conference may put Game Room on a parallel UI thread.
   Final ELTEN 3.0.4 delivers callbacks for the active scene in its own loop;
   do not add a second dispatch in the form. Application windows still use
@@ -257,6 +372,8 @@ Details: `docs/UI.md`.
 - `Replay#state` is optional: Tic-tac-toe and Four in a row keep the position
   in `board`/`players` fields and return `state: nil`. Shared hooks must
   not require a state Hash; game options also come from ActionContext.
+  `Replay#players` is the canonical roster even when `state` is a Hash:
+  Pong and Audio Ball do not duplicate it under `state[:players]`.
   When changing them, test real replays from game classes, not just an
   artificially constructed Hash. Bot-delay regression:
   `test/models/bot_delay_replay_test.rb`.
@@ -416,6 +533,25 @@ and `docs/PRIVATE_STATE.md`:
   implement `restored_event_value` for those specific fields. Do not replace
   players or close the table before the account archive write is confirmed.
 
+- History/replay files (`lib/recordings`) are passive records, not resumable
+  saves. Observe existing renderers; never rerun physics, publish results or
+  evaluate file contents during playback. Reuse Progress for background audio.
+  Capture queues are bounded and disk work stays on finite native workers.
+  Immutable chunk leases protect an export from new captures and cleanup.
+  The per-account directory owns the library; export copies, delete removes
+  only the selected owned file. Confirmed message delivery removes the exact
+  sender copy, never the library file. Preview never removes received messages;
+  ask about removal only after persistent import succeeds. Preserve the delivery
+  journal on an uncertain send and reconcile rather than duplicate it.
+
+- Update affected tests in the same change as the behavior they verify, not
+  after a failed GitHub run. Search existing tests, shared fixtures, snapshots
+  and binary/native checks for dependent assumptions, including defaults,
+  timing, UI controls, result policies and saved historical inputs. Run that
+  affected scope before pushing; adding a new regression alone is not enough.
+  First establish whether a failure is a product defect or an approved contract
+  change. Never replace expected values merely to make a test pass. Historical
+  corpora keep their explicit original inputs and compatibility guarantees.
 - Run targeted tests during development.
 - Before a pull request, run `ruby test/run.rb`.
 - Transport changes require `live_sessions_*`, `test/transport/transport_test.rb`,
@@ -468,6 +604,13 @@ Procedure: `docs/BUILDING.md`. Preserve licensing and attribution.
   or on the shared widget object. Core must set the scene context and
   finalize its lifecycle. Regression: `test/room/widget_scene_navigation_test.rb`
   — including another window and return.
+- Explicit ordinary table creation requests a new table. Do not silently
+  substitute an existing visit, scan other connections or restore an account-wide
+  creation lock/fence: the maintainer removed that mechanism on 23 October 2026.
+  The single-program-window guard is separate and remains enabled. Saved-game
+  continuation and tournament entry retain their own exact-identity checks;
+  neither may repurpose an unrelated table. Tournament create claims still run
+  after local payload validation, immediately before the native request.
 - `DiscoveredSession` is tied to the connection that discovered the table.
   A row passed by the widget or a notification must not lend that connection
   to the new game window: joining resolves the ID in its own LiveSessions
@@ -482,6 +625,15 @@ Procedure: `docs/BUILDING.md`. Preserve licensing and attribution.
   difference solely in the date of a repeated result for the same game.
   Retention removes only the account's own expired presence reports,
   never historical statistics.
+- Sports player statistics reuse that worker/outbox framework, not game-time network
+  writes. The final human roster owns the result; team goals are not divided.
+  Use confirmed tournament receipts (including technical goals), not a second
+  ordinary report of the same bound session. Preserve match-key deduplication,
+  canonical dates, complete short-page reads and hidden internal ordering points.
+  Expose these games through the shared player-statistics capability, not the
+  leaderboard capability. Preserve raw result records and pending uploads;
+  do not restore ranking points, weights or places.
+  See [SPORTS_LEADERBOARDS.md](docs/SPORTS_LEADERBOARDS.md).
 - Statistics wake a managed worker on events, not empty polling every
   30 seconds. `GameRoomAnalyticsStorage` resolves native `data_path` once
   per runtime, in the background; do not return to repeated host package
@@ -620,6 +772,10 @@ such as Henryk VIII, Jan Paweł II, II wojna światowa and Balet XX Wieku.
 - Realtime progress under menus and behind another scene uses a single
   clock, `GameRoomRealtime::Progress`; do not add a second physics loop in
   a worker. A hidden field has neutral input, not an intentional pause.
+  A covered start can construct the client on the forum's UI thread;
+  attaching its form must adopt that form's UI thread, even on reattachment.
+  Test fresh movement/serving after return, not only points while covered
+  (`test/realtime/covered_start_return_test.rb`).
   The ordinary executor writes agreed points. A Pong point proposal must
   match the current rally even before the validator is called.
 - The Scrabble preview client implements the full GameScreen client

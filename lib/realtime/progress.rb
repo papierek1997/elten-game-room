@@ -1,6 +1,7 @@
 require_relative 'timer'
 require_relative '../game_background_policy'
 require_relative '../game_background_presentation'
+require_relative '../recordings/capture'
 
 module GameRoomRealtime
   # The form and the active-UI bridge share ONE clock-gated timer. Detaching a
@@ -17,6 +18,11 @@ module GameRoomRealtime
     end
 
     def attach(form)
+      # A match may start on the covering scene's UI before it has a view.
+      # Its eventual form belongs to the returning game's UI, not that scene.
+      # Otherwise the bridge wins every clock tick with neutral background
+      # input even while this form is visibly processing the player's keys.
+      @ui_thread = Thread.current
       return if @form.equal?(form)
       detach
       @form = form
@@ -56,9 +62,11 @@ module GameRoomRealtime
   end
 
   module ProgressClient
+    include GameRoomRecordings::CaptureClient
     def background_progress?; true; end
 
     def start_progress
+      attach_recording
       @audio.background_provider = -> { @progress&.covered? } if @audio.respond_to?(:background_provider=)
       @progress = Progress.new(program: @program, clock: @clock, key: @base_match) do |background|
         @background_input = background

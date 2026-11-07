@@ -1,5 +1,13 @@
 # Forms, volume and help
 
+On the Users list, the host uses `Ctrl+Shift+P` to toggle the selected human's
+role for the next game. `Ctrl+Shift+O` still changes the viewer's own role.
+The selected-person menu and dynamic F1 help share `participant_role_action`;
+the callback preserves its original subject and rechecks the displayed action.
+Both repository and transport revalidate membership and ownership. Their typed
+`RoleChangeUnavailable` conflicts are presented by the Program without closing
+the table; arbitrary `ArgumentError` exceptions must still propagate.
+
 `F2` lowers and `F3` raises the volume by 10 points (0–100%).
 `Shift+F2/F3` selects the previous/next group: all, game, join/leave, chat,
 invitations/notifications. In a new program instance, the selected group starts
@@ -19,6 +27,26 @@ plays the resource at the configured volume when the host reads `sound` during
 delivery, after checking whether the notification is muted or dismissed; it
 returns nil so that the host does not play it a second time. Mapping alone
 does not play sound.
+
+Deferred notification delivery uses the same native
+`EltenAPI::UI.notifications_muted?` boundary as immediate host delivery, before
+reading the sound or calling the speech callback. Muting calls alone does not
+mute notifications; a notice processed while notifications are muted is not
+announced again when that mode is disabled. This applies after contact/clock
+deferral and after tournament-notice verification.
+
+Invitation mapping, contact/blacklist filtering and pending/action lookup share
+the native envelope sender check in `GameRoomInvitationIdentity`. A conflicting
+metadata sender is suppressed in delivery and in the host notification list;
+an absent metadata name uses the authenticated sender's original spelling.
+Legacy adapters without a native sender accessor retain their metadata fallback.
+This does not replace the room admission or account-identity checks.
+
+The Daily Krowa date browser loads historical assignment rows in bounded
+100-day batches through the native `in` filter, outside the UI thread.
+Ascending native IDs retain the first assignment even across duplicate-filled
+pages; current/future dates are excluded before querying. Missing history stays
+blank and a corrupt canonical assignment remains an error, not a redraw.
 
 ## Option editor
 
@@ -61,6 +89,12 @@ returns without rebuilding the form.
 
 ## Help during a game
 
+The live in-game shortcut reference also includes a game's declared personal
+settings command (Ctrl+P), using the same entry as its table menu. Do not
+drop that command when replacing the authored shortcut reference with current
+game-field tips, or add it to games without that capability. Other room
+management commands remain outside the game-only reference.
+
 F1, Ctrl+F1 and the [audio tutorial](AUDIO_TUTORIAL.md) use the shared form's
 help stack. Input reaches only its topmost window; parent timers keep running.
 Refresh preserves the help text, cursor and selection. The game runner,
@@ -70,6 +104,15 @@ entire stack and tutorial audio. The real-time surface respects
 `game_room_background_help?` from the very frame that opens help.
 
 ## Navigating the rules
+
+Choice questions may opt into `QuestionSpec#prompt_as_text`. The shared
+QuestionSurface then presents native read-only text followed by the answer
+list. Plain Down moves from the question to the list, and Up from its first
+answer returns to the question. Modified arrows and text editing commands
+stay native. GameRoomLayout attaches that navigation to the current form;
+the question cursor/selection and answer index survive ordinary refreshes.
+Quiz uses this capability; category selection and other choice lists keep
+their existing presentation. Regression: `question_text_native_test.rb`.
 
 `GameRoomRules::Document` preserves sections and plain text, while
 `GameRoomRules::View` adds native heading and link elements to `EditBox`.
@@ -101,6 +144,14 @@ through the actual menu path.
 
 ## History and options
 
+An answer sheet's local draft includes its `sheet_id`. Refreshes of that same
+sheet preserve unfinished input; a different sheet starts from its new field
+values even when the field IDs repeat. This also applies when recovery skips
+intermediate phases, such as returning directly to another Categories round.
+Legacy local snapshots without a sheet ID remain readable. Regression:
+`test/ui/answer_sheet_identity_native_test.rb`, using the native controls and
+the game's actual round/attempt identifiers through the shared layout.
+
 The create-table game selector, the game list under Join a table and the
 rules library append the game's localized `short_description` after its name. Other selectors and
 individual table rows keep their existing labels. The widget reads that same
@@ -119,15 +170,42 @@ Shortcuts for previous tricks or battles read historical authors without
 substituting the names of the current participants.
 
 Ctrl+Shift+S or “Zapisz historię stołu” (“Save table history”) in the menu saves
-the available event and chat history to a TXT file in the selected folder.
-It works before, during and after a game; it neither saves nor closes the game
-itself. The file uses UTF-8 and a unique name, so another export does not
-overwrite the previous one. Returning preserves focus and the unsent chat draft.
+the available event and chat history as UTF-8 TXT in the account's local
+recording library. Audio Ball and Axel Pong instead save a versioned passive
+JSON presentation timeline. This never closes or resumes the game. All disk
+I/O uses finite background tasks; the realtime observer only copies frames and
+presentation events into bounded batches. Returning preserves focus and chat.
+
+Saved games separates Histories and replays from Games to resume. The library
+rescans its owned directory instead of storing arbitrary external paths. Export
+copies; delete removes only the selected owned file. The offline player reuses
+the audio renderers under a virtual clock and the existing Progress bridge,
+without constructing physics, game sessions or result publishers. Message import
+validates passive data and checksums. Preview does not import or delete; after
+persistent import the recipient explicitly chooses whether to delete the exact
+message. Confirmed sending removes only the sender's mailbox copy.
+
+The replay player's primary field is a passive native Button, like the audio
+playfields, not a command list. Its context options and F1 are derived from the
+same current action set. Native symbol shortcuts act without Ctrl only while
+that field is active; Space/Enter toggle playback and Left/Right seek five seconds.
+These non-letter keys use the native field events, with their localized key
+names included in menu labels and F1; do not advertise P/B/F aliases or register
+global keyboard actions for replay navigation. S/T share the live game's
+read-only score/server formatter, without inventing a replay connection status.
+Pong offers two/four seat perspectives; Audio Ball offers its two team-side
+perspectives. No active engine, input-capture hook or session is constructed.
+Navigation retains the selected event boundary while its cue plays, so another
+Previous/Next moves to another boundary instead of selecting the same cue.
 
 Ctrl+R reads `table_options_announcement`, based on the same definitions as
 the settings document. The board game's S counter uses
 `remaining_piece_counts(replay)` and the actual board, in player order.
 Letter-based game shortcuts do not apply in editable chat.
+Read-only history keeps native text selection and copying, including Ctrl+C;
+it is not a game shortcut field. The same key still operates the game when
+its actual playfield is focused. Explicit history-navigation shortcuts retain
+their existing scope.
 
 A browse shortcut may set `default_value` to select the matching choice on
 opening. This does not reorder the choices: arrows, Home and End keep their
@@ -141,9 +219,33 @@ and the tests for the relevant surface and game.
 
 ## Tournament shortcuts and context menus
 
+Table forms also opt into `game_room_table_controls`. Ctrl+Shift+M and the
+table's context menu share the native `Conference.muted` state and announce
+the resulting state. Do not gate first-frame dispatch on `$activecontrols`:
+the host has already cleared that list before the form updates.
+
+While a native conference is connected, the layout shows a native Static
+"Channel space" immediately after its voice conversation button. Movement,
+rotation and position/size queries delegate to Conference, without a second
+position model or audio pipeline. Membership is local: changing it updates
+only this control's visibility, preserving the focused field and chat draft.
+Regression: `test/ui/table_conference_controls_native_test.rb`.
+
+When the user is connected to that table's conference, explicit departure
+offers No, Yes and Leave only the table, in that order, defaulting to No.
+The third choice releases only table membership and local tracking after the
+normal confirmed table departure; it never calls Conference.leave. Yes retains
+the ordinary disconnect behavior. Cancellation and failed table departure do
+not clean up either membership. Match native channel ID and name against the
+published or retained table identity; an unrelated conference does not enable
+the extra choice. A creator's authenticated table departure still withdraws its
+invitation as usual, without closing the conference for connected people.
+Regressions: `table_voice_departure_choice_test.rb`, `table_voice_departure_test.rb`.
+
 Only the main lobby opts into `game_room_tournament_shortcut_enabled`.
-Ctrl+Shift+T and its menu/help entry must not appear in game, tournament or
-settings forms. The widget keeps its own single-instance launch callback.
+Ctrl+T opens the tournament browser; Ctrl+Shift+T keeps the My tournaments
+scope even when no matching row exists. Neither shortcut's menu/help entry appears in game, tournament or
+settings forms. The widget keeps its own single-instance launch callbacks.
 The form handles the key before updating the focused control; at this point
 ELTEN has already cleared `$activecontrols` for the new frame, so that list
 cannot be used to decide whether to dispatch this shortcut.
@@ -152,3 +254,11 @@ Tournament and match lists set `game_room_invitation_context_field` and append
 the shared invitation action after their own context actions. Other fields
 keep the form's ordinary invitation action. This changes menu order only:
 Ctrl+J still uses the same invitation picker and admission checks.
+
+An open tournament action list follows its next registration/start/deadline
+boundary with one local, one-shot timer, including when the viewer has not
+registered and receives no coordinator wake. Updating actions preserves their
+selected identity and does not refocus or announce the list. Ordinary time
+boundaries do not read the server; retention expiry uses one fresh directory
+read. Closing the dashboard disposes its pending timer. Regression:
+`test/tournaments/public_preview_time_boundary_native_test.rb`.

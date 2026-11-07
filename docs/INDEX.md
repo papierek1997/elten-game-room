@@ -16,6 +16,25 @@ translations must be kept up to date together.
 
 ## Planned fixes
 
+- [Partnerships, conferences and Audio Ball doubles — 23 October 2026](FIXES_PLAN_2026_10_23.md):
+  partner invitation and notification design, automatic pairing at tournament
+  start, actionable start failures, table-conference leave/microphone behavior
+  and doubles with ordinary listening and wrong-turn goals. Implemented in
+  working sources; the plan records scoped verification and its limits.
+- [Power Games audit — 22 October 2026](AUDIT_PLAN_2026_10_22.md):
+  proposed whole-project source review for correctness, performance and cleanup;
+  targeted local checks and live trials of changed runtime paths and their
+  actual dependencies, not a repeat of every game campaign. One primary auditor
+  and one independent code/test reviewer; completion requires one full audit
+  pass without new defects or further source improvements. Started.
+- [Power Games fixes — 21 October 2026](FIXES_PLAN_2026_10_21.md):
+  selected game declarations, technical scores, an all-participants-zero
+  decision, small-point visibility and a table voice-chat button with
+  in-app invitations and no unsolicited dialogs, plus a one-second default
+  bot delay in every game and category changes in Countries and Cities
+  (Drink, Tool, Known actor, Known writer and Known athlete), plus investigation
+  of reported Mahjong slowdown over successive hands; implementation started,
+  with local and live-account verification required for every change.
 - [New Game Room fixes plan](NEXT_FIXES_PLAN.md):
   implementation scope and explicitly marked questions still to be settled.
 - [Duck Racing implementation plan](DUCK_RACING_PLAN.md):
@@ -37,6 +56,9 @@ translations must be kept up to date together.
 
 ## Feature contracts
 
+- [Mahjong integration](MAHJONG.md): variants, scoring profiles, shared UI,
+  ordinary games, server-private tournament hands and finite history budgets.
+
 - [Forms and help](UI.md), [card hands](CARD_HAND.md)
   and the [audio tutorial](AUDIO_TUTORIAL.md).
 - [Background execution and presentation](BACKGROUND_GAME_EXECUTION.md).
@@ -48,6 +70,7 @@ translations must be kept up to date together.
 - [Teams, roles and focus](TEAMS_ROLES_AND_FOCUS.md).
 - [Interface languages](INTERFACE_LANGUAGES.md).
 - [Statistics](STATISTICS.md) and their [schema fragment](STATISTICS_TABLES.json).
+- [Sports player statistics](SPORTS_LEADERBOARDS.md): match results, goal totals and background persistence.
 - [Question creator](QUIZ_CONTRIBUTIONS.md): private account drafts and
   proposals delivered through messages with a TXT/JSON attachment.
 - [Monopoly board sources and limitations](MONOPOLY_REGIONAL_BOARDS.md).

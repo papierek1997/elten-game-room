@@ -96,6 +96,7 @@ operations = choose.call('Operacje lokalnego testu', 'Local test operations')
 editor = choose.call('Opublikuj szkic w lokalnym trybie testowym', 'Publish draft in local test')
 status_label = choose.call('Stan', 'Status')
 rules_label = choose.call('Regulamin turnieju', 'Tournament rules')
+information_label = choose.call('Informacje i zasady', 'Information and rules')
 
 # Hub i pojedynczy powrót prawdziwej wspólnej pomocy F1.
 driver = TournamentNativeDriver.new
@@ -104,7 +105,7 @@ shared_workspace = Object.new
 shared_workspace.define_singleton_method(:load) { G::RegistrationProjection.build(announcements: [], registrations: [], registry: registry, complete: true).to_h }
 shared_workspace.define_singleton_method(:mode_label) { mode }
 shared_workspace.define_singleton_method(:actor) { T::ACTOR }
-%i[join withdraw set_partner].each do |name|
+%i[join withdraw set_partner partnership_action].each do |name|
   shared_workspace.define_singleton_method(name) { |*| raise "Unexpected mutation: #{name}" }
 end
 driver.step(list) do |form|
@@ -161,15 +162,17 @@ public_args = {program: program, registry: registry, load: -> { snapshot }, join
   alert: args[:alert], mode_label: mode, actor: T::ACTOR, clock: -> { 150 }}
 driver = TournamentNativeDriver.new
 driver.step(list, [13]) { |form| T.read_form(form) }
-T.action(driver, preview, rules_label)
-driver.step(rules_label, [27]) do |form|
+T.action(driver, preview, information_label)
+driver.step(information_label, [27]) do |form|
   T.read_form(form)
   text = form.fields.first.text
   %w[18:00 21:00].each { |value| T.check(text.include?(value), 'Brak okien rozgrywek') }
   [GameRoomContent.utf8(GameRoomLocalization.translate('Registration opens')),
-    GameRoomContent.utf8(GameRoomLocalization.translate('Registration closes')), rules_label].each do |label|
+    GameRoomContent.utf8(GameRoomLocalization.translate('Registration closes')),
+    GameRoomContent.utf8(GameRoomLocalization.translate("Organizer's notes"))].each do |label|
     T.check(text.include?(label), "Podgląd zgubił #{label}")
   end
+  T.check(text.include?('Graj uczciwie. Żółć.'), 'Podgląd zmienił oryginalny tekst organizatora')
 end
 driver.step(preview, [27])
 driver.step(list, [27])

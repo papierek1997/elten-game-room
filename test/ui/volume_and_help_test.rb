@@ -21,16 +21,28 @@ assert(invalid["all"] == 100 && invalid["room"] == 0 && invalid["game"] == 100, 
 app = EltenGameRoom.new
 state = { "sound_volumes" => { "all" => 50, "game" => 100, "room" => 100, "chat" => 40, "notifications" => 70 }, "unrelated" => "keep" }
 writes = 0
+volume_caller = Thread.current
+first_write = Queue.new
 app.define_singleton_method(:read_json) { |_file, default:| state }
-app.define_singleton_method(:update_json) { |_file, default:, &block| writes += 1; block.call(state); state }
+app.define_singleton_method(:update_json) do |_file, default:, &block|
+  assert(!Thread.current.equal?(volume_caller), 'volume write ran on the caller')
+  first_write.pop if writes.zero?
+  writes += 1
+  block.call(state)
+  state
+end
 played = []
 app.define_singleton_method(:play_sound_from_asset) { |name, volume:| played << [name, volume] }
 GameRoomSounds.play(app, "chatmsg")
 GameRoomSounds.play(app, "roll")
 GameRoomSounds.play(app, "notice")
 assert(played == [["chatmsg", 0.2], ["roll", 0.5], ["notice", 0.35]], "category/master multiplication")
-app.send(:adjust_game_room_volume, 2)
-assert(app.send(:game_room_sound_volume, 'roll') == 0.4 && writes.zero?, 'volume waited for disk')
+begin
+  app.send(:adjust_game_room_volume, 2)
+  assert(app.send(:game_room_sound_volume, 'roll') == 0.4 && writes.zero?, 'volume waited for disk')
+ensure
+  first_write << true
+end
 def await_volume(app)
   writer = app.class.instance_variable_get(:@volume_settings)
   deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC) + 3
@@ -43,16 +55,18 @@ await_volume(app)
 assert(state["sound_volumes"]["all"] == 40 && state["sound_volumes"]["chat"] == 40, "master erased individual volume")
 assert(state["unrelated"] == "keep" && writes == 1, "unrelated setting overwritten")
 app.send(:adjust_game_room_volume, -2)
-assert($spoken_messages.last == "Invitation and Game Room notification sounds, 70%", "previous group wrap")
+assert($spoken_messages.last == "Invitation and Power Games notification sounds, 70%", "previous group wrap")
 app.send(:adjust_game_room_volume, -3)
-assert($spoken_messages.last == "All Game Room sounds, 40%", "next group wrap")
+assert($spoken_messages.last == "All Power Games sounds, 40%", "next group wrap")
 4.times { app.send(:adjust_game_room_volume, 2) }
 before = played.length
 GameRoomSounds.play(app, "roll")
 GameRoomSounds.play(app, "connect")
 assert(played.length == before, "zero master still plays")
+await_volume(app)
 before = writes
 app.send(:adjust_game_room_volume, 2)
+await_volume(app)
 assert(writes == before, "unchanged bound wrote settings")
 app.send(:adjust_game_room_volume, 3)
 await_volume(app)
@@ -71,6 +85,7 @@ field.add_tip("Native field tip")
 GameRoomContextHelp.replace([field], ["Room action", "Duplicate"], source: :context)
 GameRoomContextHelp.replace([field], ["Game action", "Duplicate"], source: :game)
 form = GameRoomUI::Form.new([field], program: app)
+form.game_room_table_controls = true
 form.game_room_general_help_tips = ["History action"]
 native = EltenAPI::QuickActions.hotkey_actions(1)
 driver = nil
@@ -94,7 +109,8 @@ driver = lambda do |current|
     lines = list.text.split("\n")
     assert(lines.first(4) == ["Game action", "Duplicate", "Room action", "Native field tip"], "help order/deduplication")
     assert(lines[4] == "History action" && lines.uniq == lines, "general order/duplicates")
-    assert(lines[5].start_with?("Ctrl+J") && lines[5].include?("Accept invitation"), "global invitation help missing or out of order")
+    assert(lines[5].start_with?("Ctrl+Shift+M") && lines[5].include?("conference microphone"), "table conference help missing or out of order")
+    assert(lines[6].start_with?("Ctrl+J") && lines[6].include?("Accept invitation"), "global invitation help missing or out of order")
     assert(list.key_processed(:key_enter) == false, "Enter cannot close help")
     EltenAPI::QuickActions.hotkey_actions(1).each(&:call)
     EltenAPI::QuickActions.hotkey_actions(1).each(&:call)

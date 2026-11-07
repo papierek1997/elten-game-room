@@ -16,6 +16,7 @@ module GameRoomGames
     def tournament_private_protocol?; true; end
     include KrowaPresentation
     include KrowaSavedSecret
+    include HiddenSubmissions::Cleanup
 
     TOWER_ATTEMPT_LIMITS = {3 => 15, 4 => 24, 5 => 30,
       6 => 42, 7 => 49, 8 => 64}.freeze
@@ -34,6 +35,7 @@ module GameRoomGames
     end
 
     def id; "krowa"; end
+    def attempt_matches(word, solution); @bank.matches(word, solution); end
     def notification_option_keys(options)
       %w[variant] + (%w[random race].include?(options["variant"]) ? ["length"] : [])
     end
@@ -57,6 +59,13 @@ module GameRoomGames
 
     def precise_action_clock?; true; end
     def supports_leaderboards?; true; end
+
+    def tournament_placement_result(replay, options:)
+      result = super
+      leaders = replay.state.fetch(:winners)
+      leaders.empty? ? result : result.merge(winners: leaders.dup, draw: false)
+    end
+
     def personal_settings_label; _("Krowa settings"); end
     def personal_settings_action; :show_krowa_settings; end
     def private_table_required?(options); options["variant"] == "daily"; end
@@ -213,6 +222,10 @@ module GameRoomGames
           next unless actor
           event_id = repository.event_id(event).to_i
           next unless apply_event(state, event, actor, event_id, history)
+          if event['action'] == 'krowa_word'
+            HiddenSubmissions::Cleanup.start(state, session) unless state[:answer_cleanup]
+            HiddenSubmissions::Cleanup.confirm(state, "krowa:#{state[:round]}", {actor => state[:commitment]})
+          end
           accepted << event
         end
       end

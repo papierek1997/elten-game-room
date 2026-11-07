@@ -2,10 +2,14 @@ module GameRoomTestSuites
   NAMES = %w[models transport ui native tooling integration tournaments].freeze
   ROOT = File.expand_path('../..', __dir__)
   ROOT_TESTS = %w[code_quality_test.rb game_imports_test.rb model_contract_test.rb].freeze
-  # Full local tournament lifecycles replay several completed games and their
-  # immutable ancestors. Give those scenarios measured, bounded budgets instead
-  # of treating an ordinary three-minute runner limit as a product failure.
+  # Exhaustive searches and full tournament lifecycles can exceed the ordinary
+  # three-minute runner limit. Give these scenarios measured, bounded budgets
+  # without dropping their coverage or full-history assertions.
   SLOW_TIMEOUTS = {
+    # All 5,478 reachable boards and 4,520 production-strategy decisions:
+    # about 105 s locally, but repeated shared CI runs exceed 180 s.
+    # Keep the complete exhaustive check and a bounded six-minute CI budget.
+    'exhaustive_strategy_test.rb' => 360,
     'individual_quiz_finish_test.rb' => 5400,
     'generic_team_knockout_lifecycle_test.rb' => 1800,
     'team_knockout_lifecycle_test.rb' => 5400,
@@ -19,11 +23,21 @@ module GameRoomTestSuites
     'individual_multi_seat_dispatch_test.rb' => 420,
     'individual_quiz_private_test.rb' => 600,
     'knockout_replay_execution_test.rb' => 600,
+    # Three complete games (win, draw, win) and immutable series ancestry:
+    # measured 220 s on Windows; retain every match and result assertion.
+    'knockout_win_series_execution_test.rb' => 360,
     'generic_team_replay_execution_test.rb' => 600,
     'realtime_team_multi_table_test.rb' => 600,
     'automatic_phase_lifecycle_test.rb' => 600,
     'fixed_team_budget_nodes_test.rb' => 600,
-    'team_group_tiebreak_test.rb' => 600
+    'team_group_tiebreak_test.rb' => 600,
+    'biblios_private_cards_test.rb' => 300,
+    # Complete two- and three-player private Rummy, including cold return and
+    # host transfer: measured 229 s on Windows with all history checks intact.
+    'rummy_private_cards_test.rb' => 600,
+    # 372 authenticated events, full replay on all three accounts after each
+    # action: measured 198 s on Windows (one late projection about 110 ms).
+    'biblios_private_three_players_test.rb' => 360
   }.freeze
 
   def self.timeout_for(path, fallback:)

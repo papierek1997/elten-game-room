@@ -5,13 +5,19 @@ require_relative "../lib/tysiac_strategy"
 
 require_relative "../lib/game_room_localization"
 
+GameRoomServerRandom.register('tysiac', ['deal'])
+
 module GameRoomGames
   using GameRoomLocalization::Translations
   # Individual and partnership Tysiac share the same deal and action log.
-  # Card identities are reconstructed from the public deal seed, just as in
-  # the other card games in Game Room. The interface never announces cards
-  # passed by the taker to the other defenders.
+  # The private-hand adapter preserves the same rules and presentation.
+  # The interface never announces cards passed to the other defenders.
   class Tysiac < Base
+    def tournament_small_point_policy(options:)
+      tournament_target_small_points(normalize_options(options).fetch('score_limit'))
+    end
+
+    def player_spatial_audio?; true; end
     RANKS = %w[9 J Q K T A].freeze
     SUITS = %w[H S D C].freeze
     SUIT_NAMES = {
@@ -52,15 +58,21 @@ module GameRoomGames
     def event_sound_cues(event:, before_replay:, after_replay:, history:, viewer:, random_variant:)
       action = event["action"].to_s
       return "shuffle" if action == "deal"
-      return nil if action != "play"
-
-      mode, card = event["value"].to_s.split("|", 2)
-      trump = after_replay&.state.to_h[:trump].to_s
-      cues = ["play"]
-      cues << "draw2" if !trump.empty? && card.to_s.end_with?(trump)
-      if mode == "marriage" && history.any? { |entry| entry.kind == :play }
-        cues << "1000_mariage"
+      return "tysiac_surrender" if action == "surrender" && history.any? { |entry| entry.kind == :surrender }
+      state = after_replay&.state.to_h
+      cues = []
+      if %w[play contract_play].include?(action) && history.any? { |entry| entry.kind == :play }
+        mode, card = event["value"].to_s.split("|").last(2)
+        trump = state[:trump].to_s
+        cues << "play"
+        cues << "draw2" if !trump.empty? && card.to_s.end_with?(trump)
+        cues << "1000_mariage" if mode == "marriage"
       end
+      if !state[:private_error] && history.any? { |entry| entry.kind == :round_result }
+        made = unit_points(state, score_unit(state, state[:taker])) >= state[:contract].to_i
+        cues << (made ? "tysiac_contract_made" : "tysiac_contract_failed")
+      end
+      return nil if cues.empty?
       cues
     end
 
@@ -233,23 +245,13 @@ module GameRoomGames
     def replay(session, events, repository)
       players = repository.players_for(session)
       state = initial_state(players, options_from_json(session["options"]))
+      GameRoomPrivateCardLedger.initialize_state(state, session) if GameRoomPrivateCards.enabled?(session)
       accepted = []
       history = [starting_history(players)]
       events.each do |event|
         break if state[:winner] != nil
 
-        actor = repository.actor_of(event, session)
-        applied = case event["action"].to_s
-        when "deal" then apply_deal(state, event, actor, repository, history)
-        when "bid" then apply_bid(state, event, actor, repository, history)
-        when "pass_card" then apply_pass_card(state, event, actor, repository, history)
-        when "take_talon" then apply_take_talon(state, event, actor, repository, history)
-        when "discard_card" then apply_discard_card(state, event, actor, repository, history)
-        when "contract" then apply_contract(state, event, actor, repository, history)
-        when "surrender" then apply_surrender(state, event, actor, repository, history)
-        when "play" then apply_play(state, event, actor, repository, history)
-        else false
-        end
+        applied = apply_replay_event(state, event, session, repository, history)
         accepted << event if applied
       end
 
@@ -338,17 +340,7 @@ module GameRoomGames
       state = replay.state
       return [:finished, nil] if replay.finished?
       if selection["kind"].to_s == "command" && selection["action"].to_s == "deal"
-        return [:not_your_turn, nil] if !same_user?(actor, replay.players.first)
-        return [:invalid, nil] if ![:awaiting_deal, :round_complete].include?(state[:phase])
-        return [:invalid, nil] if context == nil || context.random_source == nil
-        return [:invalid, nil] if options_error(state[:options], player_count: state[:players].length)
-
-        round = state[:round].to_i + 1
-        count = state[:players].length
-        dealer = state[:dealer_index] == nil ? nil : (state[:dealer_index].to_i + 1) % count
-        seed = random_seed(context.random_source)
-        dealer = seed.to_i(16) % count if dealer == nil
-        return [:ok, event_plan("deal", [round, dealer, seed].join("|"))]
+        return deal_action_for(replay, actor, context)
       end
 
       return [:not_your_turn, nil] if !same_user?(state[:current_player], actor)
@@ -445,12 +437,12 @@ module GameRoomGames
         item.sort_keys = standard_hand_sort_keys(rank: card_rank(card), suit: card_suit(card), position: hand_for(state, viewer).index(card))
         item
       end
-      cards = GameSurfaces::CardTableSpec.new(zones: [
+      cards = GameSurfaces::CardTableSpec.new(default_sort: "colour", zones: [
         GameSurfaces::CardZoneSpec.new(
           id: "hand",
           header: hand_header(state, viewer),
           cards: hand_cards,
-          hand_order: hand_for(state, viewer).dup, hand_epoch: [viewer, state[:round]].join(":"),
+          hand_order: hand_for(state, viewer).dup, hand_epoch: [viewer, state[:round], state[:redeal_count]].compact.join(":"),
           empty_label: _("Your hand is empty")
         )
       ])
@@ -469,8 +461,30 @@ module GameRoomGames
       replay.players.to_h { |player| [player, replay.state[:scores].fetch(score_unit(replay.state, player))] }
     end
 
+    def tournament_forfeit_continuation(_replay, losing_unit:, options:)
+      # The variant fixes the auction, talon, partnerships and resting seat.
+      {'status'=>'cannot_continue'}
+    end
+
+    def tournament_scored_checkpoint(replay, options:)
+      return {'status'=>'unsupported'} if replay.state[:private_error]
+      replay.state[:tournament_checkpoint] || {'status'=>
+        replay.state[:round].to_i <= 1 && replay.state[:phase] != :round_complete ? 'none' : 'unsupported'}
+    end
+
     def shortcut_features
       super + [:hand, :table_cards, :table_cards_list, :led_suit, :scores, :statistics, :bidding]
+    end
+
+    def custom_game_shortcuts(replay, viewer)
+      state = replay.state
+      shortcuts = [announcement_shortcut(key: "r", label: _("read the current contract"),
+        message: current_contract_text(state))]
+      if surrender_available?(state, viewer)
+        shortcuts << GameShortcut.new(key: "r", modifiers: [:shift], label: _("Surrender the deal"),
+          kind: :action, action_kind: "command", action_name: "surrender", payload: {})
+      end
+      shortcuts
     end
 
     def shortcut_feature_data(feature, replay, viewer)
@@ -570,6 +584,40 @@ module GameRoomGames
 
     private
 
+    def deal_action_for(replay, actor, context)
+      state = replay.state
+      return [:not_your_turn, nil] if !same_user?(actor, replay.players.first)
+      return [:invalid, nil] if ![:awaiting_deal, :round_complete, :redeal].include?(state[:phase])
+      return [:invalid, nil] if context == nil || context.random_source == nil
+      return [:invalid, nil] if options_error(state[:options], player_count: state[:players].length)
+
+      round, dealer = next_deal_coordinates(state)
+      count = state[:players].length
+      if context.server_random
+        return [:ok, server_seed_plan('deal', template: "#{round}|#{dealer || '{dealer}'}|{seed}", seats: (0...count).to_a)]
+      end
+      seed = random_seed(context.random_source)
+      dealer = seed.to_i(16) % count if dealer == nil
+      [:ok, event_plan("deal", [round, dealer, seed].join("|"))]
+    end
+
+    def apply_replay_event(state, event, session, repository, history)
+      actor = repository.actor_of(event, session)
+      case event['action']
+      when 'deal' then apply_deal(state, event, actor, repository, history)
+      when 'redeal' then apply_redeal(state, event, actor, repository, history)
+      when 'bid' then apply_bid(state, event, actor, repository, history)
+      when 'pass_card' then apply_pass_card(state, event, actor, repository, history)
+      when 'take_talon' then apply_take_talon(state, event, actor, repository, history)
+      when 'discard_card' then apply_discard_card(state, event, actor, repository, history)
+      when 'contract' then apply_contract(state, event, actor, repository, history)
+      when 'surrender' then apply_surrender(state, event, actor, repository, history)
+      when 'play' then apply_play(state, event, actor, repository, history)
+      when 'contract_play' then apply_contract_play(state, event, actor, repository, history)
+      else false
+      end
+    end
+
     def initial_state(players, options)
       assignment = team_assignment(options, players: players)
       teams = assignment ? players.to_h { |player| [player, "team:#{assignment.team_index_for(player)}"] } : {}
@@ -618,16 +666,21 @@ module GameRoomGames
     def apply_deal(state, event, actor, repository, history)
       return false if options_error(state[:options], player_count: state[:players].length)
       return false if !same_user?(actor, state[:players].first)
-      return false if ![:awaiting_deal, :round_complete].include?(state[:phase])
+      return false if ![:awaiting_deal, :round_complete, :redeal].include?(state[:phase])
       round, dealer, seed = parse_deal(event["value"])
-      return false if round != state[:round].to_i + 1
+      expected_round, expected_dealer = next_deal_coordinates(state)
+      expected = expected_dealer == nil ? '{dealer}' : expected_dealer
+      return false unless GameRoomServerRandom.valid_text_seed_event?(event,
+        template: "#{expected_round}|#{expected}|{seed}", seats: (0...state[:players].length).to_a)
+      return false if round != expected_round
       count = state[:players].length
       return false if !dealer.between?(0, count - 1)
       if state[:dealer_index] != nil
-        return false if dealer != (state[:dealer_index].to_i + 1) % count
+        return false if dealer != expected_dealer
       end
 
       deck = shuffled_deck(seed)
+      state.delete(:redeal_count) unless state[:phase] == :redeal
       order = state[:play_order]
       state[:resting_player] = state[:options]["variant"] == "four_players" ? order[dealer] : nil
       state[:round_players] = order.reject { |player| player == state[:resting_player] }
@@ -661,7 +714,7 @@ module GameRoomGames
       state[:tricks_won] = state[:players].each_with_object({}) { |player, result| result[player] = 0 }
       event_id = repository.event_id(event)
       history << HistoryEntry.new(
-        key: "deal:#{round}",
+        key: ["deal", round, state[:redeal_count]].compact.join(":"),
         text: _("Round %{round} was dealt by %{dealer}. %{player} opens the auction.") % {
           round: round,
           dealer: participant_name(order[dealer]),
@@ -876,7 +929,7 @@ module GameRoomGames
       end
       player = player_key(state, actor)
       return false if !state[:hands][player].include?(card)
-      return false if !legal_cards(state, player).include?(card)
+      return false if !state[:private_reducing] && !legal_cards(state, player).include?(card)
       return false if mode == "marriage" && !marriage_available?(state, player, card)
       return false if mode != "normal" && mode != "marriage"
 
@@ -961,6 +1014,7 @@ module GameRoomGames
         apply_zero_penalties(state, barrel_before)
       end
       settle_barrels_and_winner(state, barrel_before, consume_deal: !surrendered)
+      remember_tournament_checkpoint(state, event_id: event_id, index: state[:round], kind: 'deal') unless state[:private_cards]
 
       round_results = scoring_units(state).map do |player|
         delta = state[:scores][player].to_i - before_scores[player].to_i
@@ -1095,7 +1149,7 @@ module GameRoomGames
       player = player_key(state, actor)
       return [] if player == nil || state[:passed][player]
       minimum = state[:current_bid] == nil ? BID_MINIMUM : state[:current_bid].to_i + BID_STEP
-      maximum = maximum_bid_for_hand(state[:hands][player])
+      maximum = state[:private_reducing] ? BID_MAXIMUM : maximum_bid_for_hand(state[:hands][player])
       values = (minimum..maximum).step(BID_STEP).to_a
       can_pass = state[:current_bid] != nil && !same_user?(player, state[:first_bidder])
       can_pass = state[:current_bid] != nil if state[:bids][player] != nil
@@ -1110,7 +1164,7 @@ module GameRoomGames
 
     def legal_contract_values(state, actor)
       return [] if !same_user?(state[:taker], actor)
-      maximum = maximum_bid_for_hand(hand_for(state, actor))
+      maximum = state[:private_reducing] ? BID_MAXIMUM : maximum_bid_for_hand(hand_for(state, actor))
       maximum = [maximum, state[:contract].to_i].max
       (state[:contract].to_i..maximum).step(BID_STEP).to_a
     end
@@ -1387,6 +1441,7 @@ module GameRoomGames
       return false if state[:phase] != :playing || !same_user?(state[:current_player], actor)
       return false if !state[:current_trick].empty? || state[:trick_number].to_i == 0
       return false if !["K", "Q"].include?(card_rank(card))
+      return true if state[:private_reducing]
 
       suit = card_suit(card)
       hand = hand_for(state, actor)
@@ -1618,6 +1673,14 @@ module GameRoomGames
       }
     end
 
+    def current_contract_text(state)
+      value = state[:contract] || state[:current_bid]
+      player = state[:taker] || state[:current_bidder]
+      return _("There is no contract yet.") if value == nil || player == nil
+
+      _("%{player}: %{bid}") % { player: participant_name(player), bid: value }
+    end
+
     def bids_text(state)
       return _("The auction has not started.") if state[:round].to_i == 0
       entries = round_players(state).map do |player|
@@ -1736,5 +1799,10 @@ module GameRoomGames
     end
   end
 end
+
+require_relative 'tysiac_redeals'
+GameRoomGames::Tysiac.prepend(GameRoomGames::TysiacRedeals)
+require_relative 'tysiac_private'
+GameRoomGames::Tysiac.prepend(GameRoomGames::TysiacPrivate)
 
 require_relative 'generated/rulebooks/tysiac'

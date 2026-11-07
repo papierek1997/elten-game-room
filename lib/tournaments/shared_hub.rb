@@ -5,15 +5,18 @@ require_relative 'public_screen'
 require_relative 'operations_screen'
 require_relative 'tournament_setup_editor'
 require_relative 'participant_manager'
+require_relative 'tournament_invite_picker'
 require_relative 'server_schedule_overview'
 require_relative '../game_option_editor'
 module GameRoomTournaments
   class SharedHub < Dialogs::Window
     using GameRoomLocalization::Translations
-    def initialize(program:,registry:,user:,alert:,confirm:,clock:-> {GameRoomClock.now.to_i},workspace_factory:nil,mine:false)
+    def initialize(program:,registry:,user:,alert:,confirm:,clock:-> {GameRoomClock.now.to_i},workspace_factory:nil,mine:false,reference:nil,initial_action:nil,initial_phase_id:nil)
       @program,@registry,@user,@alert,@confirm,@clock=program,registry,user,alert,confirm,clock
       @owner=Dialogs::Owner.new(user,alert)
       @mine=mine
+      @reference,@initial_action=reference,initial_action
+      @initial_phase_id=initial_phase_id
       @workspace_factory=workspace_factory || -> {ServerWorkspace.new(program:@program,registry:@registry,user:@owner.method(:current),alert:@alert,clock:@clock,
         backend_uuid:@program.class.server_app_uuid)}
     end
@@ -38,11 +41,28 @@ module GameRoomTournaments
         withdraw:@workspace.method(:withdraw),alert:@alert,mode_label:@workspace.mode_label,actor:@workspace.actor,
         overview:method(:show_schedule),results:->(row){show_schedule(row,mode: :results)},
         phase:method(:change_phase),manage_participants:method(:manage_participants),set_partner:@workspace.method(:set_partner),
+        partner_action:@workspace.method(:partnership_action),
         edit_tournament:method(:edit_tournament),delete_tournament:method(:delete_tournament),
-        create:-> {create_tournament if @owner.check},recover:-> {show_operations if @owner.check},mine:@mine,clock:@clock).run
+        create:-> {create_tournament if @owner.check},recover:-> {show_operations if @owner.check},mine:@mine,
+        invite:method(:invite_to_tournament),decline_invitation:method(:decline_invitation),reference:@reference,initial_action:@initial_action,clock:@clock).run
+    end
+    def invite_to_tournament(row)
+      return unless @owner.check
+      TournamentInvitePicker.new(program:@program,workspace:@workspace,owner:@owner,publication:row,alert:@alert).run
+    end
+    def decline_invitation(row)
+      return unless @owner.check
+      snapshot=@workspace.load
+      return unless snapshot && @owner.check
+      entry=snapshot.fetch('invitations',[]).find { |item| item['tournament_id']==row['__id'] && item['account']==@owner.current.downcase && item['status']=='pending' && !item['resolved'] }
+      return unless entry
+      result=@workspace.decline_tournament_invitation(row['__id'],entry['operation_key'],'decline:'+entry['operation_key'])
+      @alert.call(text(result && result['status']=='confirmed' ? _("Invitation declined.") : _("The invitation response could not be confirmed. Refresh to check its status.")))
     end
     def show_schedule(row,mode: :matches)
-      ServerScheduleOverview.new(program:@program,workspace:@workspace,owner:@owner,publication:row,mode:mode).run if @owner.check
+      phase_id=@initial_phase_id
+      @initial_phase_id=nil
+      ServerScheduleOverview.new(program:@program,workspace:@workspace,owner:@owner,publication:row,mode:mode,initial_phase_id:phase_id).run if @owner.check
     end
     def change_phase(row,action)
       return unless @owner.check
@@ -53,7 +73,8 @@ module GameRoomTournaments
       @alert.call(text(result && result['status']=='confirmed' ? _("Tournament updated.") : _("The change could not be confirmed. Refresh to check its status.")))
     end
     def manage_participants(row)
-      ParticipantManager.new(program:@program,workspace:@workspace,owner:@owner,publication:row,confirm:@confirm,alert:@alert).run if @owner.check
+      ParticipantManager.new(program:@program,workspace:@workspace,owner:@owner,publication:row,confirm:@confirm,alert:@alert,
+        invite:method(:invite_to_tournament),clock:@clock).run if @owner.check
     end
     def edit_tournament(row)
       intent='edit:'+SecureRandom.uuid

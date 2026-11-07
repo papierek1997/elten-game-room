@@ -11,6 +11,12 @@ Do not create a new layer just because one game needs an additional
 action. First try extending the surface specification or adding a small,
 reusable component to the existing framework.
 
+`DealtCardGame` reuses `CardGame` for round-based games whose decisions are
+single-card plays. Bouillabaisse and Scopa share its deal validation, hand
+surface and shortcuts, public history and score exports. Each still owns its
+deck, legal-card rule, round reducer and scoring. Its private adapter uses the
+existing pool ledger, not a parallel transport or bot scheduler.
+
 ## 2. Implement the model
 
 Create `games/<id>.rb` and implement at least:
@@ -23,6 +29,14 @@ Create `games/<id>.rb` and implement at least:
 - `surface_spec`, which describes the accessible interface;
 - `action_for`, which validates turn order, action type and all rules;
 - readable history entries and error messages.
+
+Long matches can declare `session_history_capacity(options)` to request a
+larger native history budget at table creation and saved-game restoration.
+The default is `nil` (4,096 records); explicit requests must be integers from
+4,096 to 32,768. The store closes and rejects a session if the server grants
+less than an explicitly increased budget. This does not compact active games
+or permit unlimited history. Keep this declaration in the game rather than
+adding game IDs to the lobby or transport.
 
 An event should contain the data needed to reproduce a move, but not data
 that can safely be derived from the state. Private information, such as card
@@ -77,13 +91,13 @@ Set `supports_bots?`, expose the full list of legal actions and register a
 strategy. A bot may use heuristics or search, but the selected action must
 go back through the ordinary `action_for`; the strategy must not append events itself.
 
-A turn-based game leaves `session_runner? == true`: the shared
-`GameRoomSessionRunner` plans, checks freshness and writes the decision.
-Do not add a second executor to `GameScreen` or the game control.
-A realtime game disables this runner only when its client has its own
-physics and bot loop; automatic point writes still pass through the ordinary
-action-commit boundary. Keep training tools and reports in `tools/`,
-not in libraries loaded by the installed game.
+Games retain `session_runner? == true`: the shared `GameRoomSessionRunner`
+plans durable actions, checks freshness and writes the decision. Realtime
+clients own their separate physics, input and bot loop, while the shared runner
+still records agreed points and handles presence boundaries. Do not disable
+that durable runner merely because a game has a realtime client, or add a
+second executor to `GameScreen` or the game control. Keep training tools and
+reports in `tools/`, not in libraries loaded by the installed game.
 
 Check separately:
 

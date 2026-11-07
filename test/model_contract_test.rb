@@ -18,11 +18,56 @@ assert_equal(without_replay_hashes.call(previous_tysiac), without_replay_hashes.
 # Build 251 removed question counts from the Quiz category announcement.
 # Comparing the reference source and current full replay showed only this
 # history text and its derived key changing; actions, events and RNG agree.
-quiz = JSON.parse(File.read(File.join(__dir__, 'fixtures/contracts/v2/quiz.json'), encoding: 'UTF-8'))
+previous_quiz_v2 = JSON.parse(File.read(File.join(__dir__, 'fixtures/contracts/v2/quiz.json'), encoding: 'UTF-8'))
 previous_quiz = corpus.fetch('cases').find { |item| item.fetch('game') == 'quiz' }
-assert_equal(without_replay_hashes.call(previous_quiz), without_replay_hashes.call(quiz), 'Quiz wording must not replace the reference actions or RNG')
-cases = corpus.fetch('cases').reject { |item| %w[tysiac quiz].include?(item.fetch('game')) } + [tysiac, quiz,
+assert_equal(without_replay_hashes.call(previous_quiz), without_replay_hashes.call(previous_quiz_v2), 'Quiz wording must not replace the reference actions or RNG')
+# Confirmed-answer cleanup adds only session-bound public receipt metadata.
+# The separate semantic test checks exact fields and all four historical v2
+# full replay hashes on detached copies; both earlier corpora stay unchanged.
+quiz = JSON.parse(File.read(File.join(__dir__, 'fixtures/contracts/v3/quiz.json'), encoding: 'UTF-8'))
+assert_equal(without_replay_hashes.call(previous_quiz_v2), without_replay_hashes.call(quiz), 'Quiz cleanup must not replace the reference actions or RNG')
+# The Poker presentation adds per-viewer deal lines and separates shown hands.
+# Its reviewed PR reference retains every old action, event, actor and RNG value.
+poker = JSON.parse(File.read(File.join(__dir__, 'fixtures/contracts/v2/poker.json'), encoding: 'UTF-8'))
+previous_poker = corpus.fetch('cases').find { |item| item.fetch('game') == 'poker' }
+assert_equal(without_replay_hashes.call(previous_poker), without_replay_hashes.call(poker), 'Poker wording must not replace the reference actions or RNG')
+# Categories adds pause, participant-departure and confirmed-cleanup metadata.
+# A separate semantic regression verifies their exact values and reproduces
+# both historical full replay hashes using detached copies.
+previous_categories_v2 = JSON.parse(File.read(File.join(__dir__, 'fixtures/contracts/v2/categories.json'), encoding: 'UTF-8'))
+categories = JSON.parse(File.read(File.join(__dir__, 'fixtures/contracts/v3/categories.json'), encoding: 'UTF-8'))
+previous_categories = corpus.fetch('cases').find { |item| item.fetch('game') == 'categories' }
+assert_equal(without_replay_hashes.call(previous_categories), without_replay_hashes.call(categories), 'Categories metadata must not replace the reference actions or RNG')
+assert_equal(without_replay_hashes.call(previous_categories_v2), without_replay_hashes.call(categories),
+  'The disabled per-category letter variant must not replace reference inputs, actions or RNG')
+# Confirmed Scientific War reveals now retain public cleanup receipts across
+# tricks. The semantic regression checks their exact historical commitments
+# and reproduces every original full hash on a detached copy.
+scientific_war = JSON.parse(File.read(File.join(__dir__, 'fixtures/contracts/v2/scientific_war.json'), encoding: 'UTF-8'))
+previous_scientific_war = corpus.fetch('cases').find { |item| item.fetch('game') == 'scientific_war' }
+assert_equal(without_replay_hashes.call(previous_scientific_war), without_replay_hashes.call(scientific_war), 'Scientific War cleanup must not replace the reference actions or RNG')
+# The maintainer replaced Yahtzee's Joker/100-point rules outright. This trace
+# contains no five-of-a-kind, so actions, scores, legal order and RNG must remain
+# unchanged. Only the retired options and bonus bookkeeping leave the replay.
+# Preserve the original corpus and inputs; the reviewed v2 records the new state.
+yahtzee = JSON.parse(File.read(File.join(__dir__, 'fixtures/contracts/v2/yahtzee.json'), encoding: 'UTF-8'))
+previous_yahtzee = corpus.fetch('cases').find { |item| item.fetch('game') == 'yahtzee' }
+expected_yahtzee = without_replay_hashes.call(previous_yahtzee)
+expected_yahtzee['session'] = previous_yahtzee.fetch('session').merge('options' => JSON.generate(
+  JSON.parse(previous_yahtzee.fetch('session').fetch('options')).except('yahtzee_bonus', 'joker_rule')))
+assert_equal(expected_yahtzee, without_replay_hashes.call(yahtzee), 'Yahtzee scoring cleanup must not replace the reference inputs, actions or RNG')
+cases = corpus.fetch('cases').reject { |item| %w[tysiac quiz poker categories scientific_war yahtzee].include?(item.fetch('game')) } + [tysiac, quiz, poker, categories, scientific_war, yahtzee,
   JSON.parse(File.read(File.join(__dir__, 'fixtures/contracts/v1/mille_bornes.json'), encoding: 'UTF-8'))]
+# Bridge's shared private-hand integration changes ordinary hands from seat
+# arrays to account-keyed hashes. All original actions, order and RNG remain.
+bridge = JSON.parse(File.read(File.join(__dir__, 'fixtures/contracts/v2/bridge.json'), encoding: 'UTF-8'))
+previous_bridge = JSON.parse(File.read(File.join(__dir__, 'fixtures/contracts/v1/bridge.json'), encoding: 'UTF-8'))
+assert_equal(without_replay_hashes.call(previous_bridge), without_replay_hashes.call(bridge), 'Bridge hand storage must not replace the reference actions or RNG')
+cases << bridge
+cases << JSON.parse(File.read(File.join(__dir__, "fixtures/contracts/v1/mahjong-model.json"), encoding: "UTF-8"))
+%w[bouillabaisse scopa mania_pisania].each do |id|
+  cases << JSON.parse(File.read(File.join(__dir__, "fixtures/contracts/v1/#{id}.json"), encoding:'UTF-8'))
+end
 duck = JSON.parse(File.read(File.join(__dir__, 'fixtures/contracts/v1/duck_racing.json'), encoding: 'UTF-8'))
 expected_ids = GameRoomGames::CATALOG.ids.reject { |id| %w[axel_pong audio_ball deathmatch].include?(id) }.sort
 assert_equal(expected_ids, (cases.map { |item| item.fetch('game') } + [duck.fetch('game')]).sort, 'corpus must explicitly cover every turn-based game')
@@ -34,9 +79,11 @@ cases.each do |item|
   SecureRandom.define_singleton_method(:hex) { |n = 16| Array.new(n) { random.rand(256).to_s(16).rjust(2, '0') }.join }
   env = GameRoomTest::PrivateSimulation.new_game(game: game, players: item.fetch('players'), options: item.fetch('options'), seed: item.fetch('seed'))
   item.fetch('steps').each_with_index do |step, index|
-    expected = step.reject { |key, _| key == 'action' }
+    # Simultaneous local-input games have no single active turn. The corpus
+    # still verifies that actor field, and separately names each input writer.
+    expected = step.reject { |key, _| %w[action action_actor].include?(key) }
     assert_equal(expected, GameRoomTest::ModelContract.checkpoint(env), "#{game.id}, step #{index}: contract changed")
-    assert_equal(:ok, env.step(step.fetch('action'), actor: step.fetch('actor')), "#{game.id}: action rejected")
+    assert_equal(:ok, env.step(step.fetch('action'), actor: step.fetch('action_actor', step.fetch('actor'))), "#{game.id}: action rejected")
   end
   assert_equal(item.fetch('final'), GameRoomTest::ModelContract.checkpoint(env), "#{game.id}: final checkpoint changed")
   assert_equal(item.fetch('events'), env.events, "#{game.id}: serialized history changed")

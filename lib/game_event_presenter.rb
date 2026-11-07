@@ -2,6 +2,7 @@ require_relative 'game_event_presentation'
 require_relative 'presentation_replay'
 require_relative 'game_background_policy'
 require_relative 'game_sounds'
+require_relative 'game_snapshot'
 
 # UI-owned presentation state shared by visible and covered sessions. The
 # worker hands over copied replays; this object never touches a form or input.
@@ -58,19 +59,16 @@ class GameRoomEventPresenter
     end
     @presentation_session_id = id
     @decision_presentation_started = false
+    @required_decision_key = @decision_replay = @decision_boundary = nil
+    @decision_pending = false
     true
   end
 
-  def process_new_events(replay, signal_received_at: nil, session:, background: false)
+  def process_new_events(replay, signal_received_at: nil, session:, background: false, timer_now: nil)
     return unless prepare_presentation_session(session, background: background)
+    @presentation_session = session
     newest_id = replay.accepted_events.map { |event| @repository.call.event_id(event) }.max.to_i
-    if @last_seen_event_id == nil
-      @last_seen_event_id = newest_id
-      presentation_replay.remember(session, replay)
-      @history_changed.call(replay, true) unless background
-      present_initial_decision(replay)
-      return
-    end
+    return present_reconstructed_events(replay, newest_id, session, background, timer_now) if @last_seen_event_id == nil
 
     new_events = replay.accepted_events.select do |event|
       @repository.call.event_id(event) > @last_seen_event_id
@@ -80,15 +78,22 @@ class GameRoomEventPresenter
     # Alert only for a decision still pending in the latest state, once per
     # batch; a delayed sound sequence must not announce an obsolete turn.
     decision_key = @game.call.required_decision_key(replay, @viewer.call)
-    decision_new = !@decision_presentation_started || event_replays.values.any? do |before, after|
+    decision_new = !@decision_presentation_started || decision_key != @required_decision_key || event_replays.values.any? do |before, after|
       decision_key && @game.call.required_decision_key(after, @viewer.call) == decision_key &&
         @game.call.required_decision_key(before, @viewer.call) != decision_key
     end
+    # A native seat change can alter the pending decision without a new game
+    # event. Retain a still-pending alert, but use the latest owned replay when
+    # the existing sequence finishes, not the controller captured by its start.
+    @decision_pending = decision_key && (decision_new || @decision_pending)
+    @required_decision_key = GameRoomSnapshot.copy(decision_key)
+    @decision_replay = replay
     @decision_presentation_started = true
     decision_boundary = @decision_boundary = [@presentation_session_id, newest_id]
     present_decision = lambda do
-      if decision_new && decision_boundary == @decision_boundary
-        present_required_decision(nil, replay)
+      if @decision_pending && decision_boundary == @decision_boundary
+        @decision_pending = false
+        present_required_decision(nil, @decision_replay)
       end
     end
     if !new_events.empty? && @game.call.respond_to?(:serial_event_presentation?) && @game.call.serial_event_presentation?
@@ -103,7 +108,10 @@ class GameRoomEventPresenter
       if @event_presentation != nil
         finish = -> do
           present_decision.call if event_id == newest_id
-          present_turn_transition(turn_entry, after_replay)
+          # Preserve earlier historical transitions, but the last pending turn
+          # must follow a control-only roster refresh at the same event boundary.
+          turn_replay = event_id == newest_id && decision_boundary == @decision_boundary ? @decision_replay : after_replay
+          present_turn_transition(turn_entry, turn_replay)
           present_game_result(after_replay, signal_received_at) if event_id == newest_id
         end
         stages = @game.call.event_presentation_stages(event, @repository.call, before_replay, after_replay, @viewer.call)
@@ -135,6 +143,15 @@ class GameRoomEventPresenter
     @event_presentation&.advance
   end
 
+  def present_reconstructed_events(replay, newest_id, session, background, timer_now)
+    @last_seen_event_id = newest_id
+    seed_reconstructed_timers(replay, now: timer_now) unless timer_now == nil
+    presentation_replay.remember(session, replay)
+    @history_changed.call(replay, true) unless background
+    present_initial_decision(replay)
+    nil
+  end
+
   def present_game_event(event, before_replay, after_replay, description_replay, signal_received_at,
     stage: nil, notify_client: true, include_result: true)
     client_playback = @client.call&.event(event, before_replay, after_replay, @viewer.call, @repository.call) if notify_client
@@ -143,7 +160,14 @@ class GameRoomEventPresenter
         game: @game.call, event: event, before_replay: before_replay, after_replay: after_replay,
         repository: @repository.call, viewer: @viewer.call, history: stage&.[](:history), include_result: include_result
       )
-      Array(cues).map { |cue| GameRoomSounds.play(@program.call, cue) }
+      position = GameRoomSpatialSound.event_position(@program.call, @game.call, event, before_replay, after_replay,
+        @repository.call, @viewer.call, @presentation_session) if cues
+      Array(cues).map do |cue|
+        spatial = GameRoomSpatialSound.cue_position(cue, position)
+        # Keep ordinary centred playback on its original two-argument path.
+        spatial ? GameRoomSounds.play(@program.call, cue, spatial: spatial) :
+          GameRoomSounds.play(@program.call, cue)
+      end
     rescue StandardError => error
       Log.warning("ELTEN Game Room event sound failed: #{error.class}: #{error.message}") if defined?(Log)
       []
@@ -177,6 +201,9 @@ class GameRoomEventPresenter
   def present_initial_decision(replay)
     return if @decision_presentation_started
     @decision_presentation_started = true
+    @required_decision_key = GameRoomSnapshot.copy(@game.call.required_decision_key(replay, @viewer.call))
+    @decision_replay = replay
+    @decision_pending = false
     present_required_decision(nil, replay)
   end
 
@@ -257,6 +284,13 @@ class GameRoomEventPresenter
 
   def normalize_event_descriptions(description)
     Array(description).compact.map(&:to_s).reject(&:empty?)
+  end
+
+  def seed_reconstructed_timers(replay, now:)
+    @game.call.timer_announcements(replay, @viewer.call, now: now).to_a.each do |announcement|
+      key, _message, _sound, policy = announcement.to_a
+      @spoken_timer_announcements[key.to_s] = true if policy == :skip_on_reconstruction && !key.to_s.empty?
+    end
   end
 
   def announce_due_timers(replay, now:)

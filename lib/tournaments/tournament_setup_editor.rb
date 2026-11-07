@@ -3,8 +3,8 @@ require_relative 'draft_editor'
 require_relative 'local_registration_time'
 require_relative 'publication'
 require_relative 'tournament_datetime_field'
-require_relative 'playing_days'
 require_relative 'tournament_dates_editor'
+require_relative 'scoring_text'
 
 module GameRoomTournaments
   # Game selection, game options, then tournament rules; no write before publish.
@@ -78,6 +78,8 @@ module GameRoomTournaments
       @games.options=@ids.map{|id|text(@registry.name(id))}
       @games.index=@draft ? (@ids.index(@draft['game_id']) || 0) : 0
       settings = @initial_publication ? JSON.parse(@initial_publication['settings_json']) : {}
+      @organizer_notes = EditBox.new(text(_("Organizer's notes (optional)")),
+        type: EditBox::Flags::MultiLine, text: @initial_publication ? ScoringText.notes(@initial_publication['rules']) : '', max_length: 4000, quiet: true)
       modes=[text(_("No")),text(_("Yes")),text(_("Play until a specified number of wins"))]
       @knockout_rematch = ListBox.new(modes, header: text(_("Return matches in knockout rounds")), index: settings['knockout_wins_to'] ? 2 : settings['knockout_rematch'] ? 1 : 0, quiet: true)
       @final_rematch = ListBox.new(modes.dup, header: text(_("Return match in the final")), index: settings['final_wins_to'] ? 2 : settings['final_rematch'] ? 1 : 0, quiet: true)
@@ -111,8 +113,10 @@ module GameRoomTournaments
       @seats.on(:move) { interaction { update_pairing_field } }
       enrollment=GameRoomUI::HelpText.new(text(_("Organizer")),type:EditBox::Flags::ReadOnly,
         text:text(_("Publishing also enrolls you as a participant. You can withdraw before the tournament starts.")),quiet:true) unless @initial_publication
-      [@name, @format, @rematch, @knockout_rematch, @knockout_target, @final_rematch, @final_target, @count, @seats, @pairing,
-        fields[2],dates,enrollment,@advancement, @group_count, @group_places, fields[-2], fields[-1]].compact
+      back=Button.new(text(_("Back"))) unless @initial_publication
+      back&.on(:press) { interaction { configure_settings; @form.focus } }
+      [@name, @organizer_notes, @format, @rematch, @knockout_rematch, @knockout_target, @final_rematch, @final_target, @count, @seats, @pairing,
+        (@initial_publication ? fields[2] : nil),dates,enrollment,@advancement, @group_count, @group_places, back, fields[-2], fields[-1]].compact
     end
     def configure_settings
       super
@@ -160,6 +164,7 @@ module GameRoomTournaments
       draft = attributes.merge('players_per_match' => count,
         'pairing' => %w[all_combinations balanced_cycle].fetch(@pairing.index),
         'participant_limit' => raw.to_i, 'windows' => windows,'starts_at'=>@timing['starts'],'deadline_at'=>@timing['deadline'])
+      draft['daily_hours']=@timing['daily_hours'] if @timing['daily_hours']
       if draft['format'] == 'groups_knockout'
         draft.merge!('group_advancement' => GroupAdvancement::COMPACT, 'group_count' => nil, 'places_per_group' => nil)
         draft.merge!('knockout_rematch' => @knockout_rematch.index == 1, 'final_rematch' => @final_rematch.index == 1)
@@ -170,12 +175,14 @@ module GameRoomTournaments
           draft[key]=value.to_i
         end
       end
-      rules = @initial_publication ? @initial_publication['rules'] : text(_("Win: 2 points; draw: 1 point; loss: 0 points."))
+      rules = text(@organizer_notes.text)
+      rules = ScoringText::DEFAULT if rules.strip.empty?
+      timezone = @timing.fetch('timezone', 'UTC')
       Publication.from_draft(draft: draft, registry: @registry, publication_key: 'setup-preflight', rules: rules,
-        registration_opens_at: opens, registration_closes_at: closes, timezone: 'UTC')
+        registration_opens_at: opens, registration_closes_at: closes, timezone: timezone)
       @submitted = true
       result = @publish_callback.call(draft: draft, rules: rules, registration_opens_at: opens,
-        registration_closes_at: closes, timezone: 'UTC')
+        registration_closes_at: closes, timezone: timezone)
       unless result && result['status'] == 'confirmed'
         @alert.call(text(_("Publication not confirmed. Check Operations before trying again.")))
         return nil
@@ -193,8 +200,7 @@ module GameRoomTournaments
       when :registration_after_start then _("Registration must close no later than the tournament starts.")
       when :invalid_registration_window,:invalid_registration_time then _("Registration cannot close before it opens.")
       when :deadline_before_start then _("The deadline cannot be earlier than the tournament start.")
-      when :invalid_playing_hours then _("The daily end time must be later than the start time.")
-      when :invalid_playing_days then _("Choose valid dates in chronological order, covering at most 256 days.")
+      when :invalid_playing_hours then _("Choose different start and end times, or turn off the playing-hours limit.")
       else _("Check tournament settings and dates: %{reason}")
       end
       @alert.call(text(message)%{reason:error.code})

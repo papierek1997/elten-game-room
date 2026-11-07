@@ -8,6 +8,9 @@ require_relative "checkers"
 require_relative "reversi"
 require_relative "ludo"
 require_relative "spades"
+require_relative "bridge"
+require_relative "bouillabaisse"
+require_relative "scopa"
 require_relative "farkle"
 require_relative "cat_head_tail"
 require_relative "ninety_nine"
@@ -30,12 +33,14 @@ require_relative "biblios"
 require_relative "battleship"
 require_relative "mancala"
 require_relative "krowa"
+require_relative "mania_pisania"
 require_relative "axel_pong"
 require_relative "audio_ball"
 require_relative "deathmatch"
 require_relative "war"
 require_relative "scientific_war"
 require_relative "duck_racing"
+require_relative "mahjong"
 require_relative "registry"
 
 module GameRoomGames
@@ -47,6 +52,9 @@ module GameRoomGames
     GameRoomGames::Reversi,
     GameRoomGames::Ludo,
     GameRoomGames::Spades,
+    GameRoomGames::Bridge,
+    GameRoomGames::Bouillabaisse,
+    GameRoomGames::Scopa,
     GameRoomGames::Farkle,
     GameRoomGames::CatHeadTail,
     GameRoomGames::NinetyNine,
@@ -69,11 +77,13 @@ module GameRoomGames
     GameRoomGames::Battleship,
     GameRoomGames::Mancala,
     GameRoomGames::Krowa,
+    GameRoomGames::ManiaPisania,
     GameRoomGames::AxelPong,
     GameRoomGames::AudioBall,
     GameRoomGames::Deathmatch,
     GameRoomGames::War,
     GameRoomGames::ScientificWar,
-    GameRoomGames::DuckRacing
+    GameRoomGames::DuckRacing,
+    GameRoomGames::Mahjong
   ])
 end

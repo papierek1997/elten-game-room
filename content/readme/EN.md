@@ -14,7 +14,8 @@ ELTEN reads out cards, boards, scores and events, while sounds help you follow t
 - [Sounds and playing in the background](#sounds-and-playing-in-the-background)
 - [Languages](#languages)
 - [Saved games and history](#saved-games-and-history)
-- [Leaderboards and statistics](#leaderboards-and-statistics)
+- [Leaderboards](#leaderboards)
+- [Statistics](#statistics)
 - [Features you might miss](#features-you-might-miss)
 - [Shortcut reference](#shortcut-reference)
 - [Tournaments](#tournaments)
@@ -24,6 +25,8 @@ ELTEN reads out cards, boards, scores and events, while sounds help you follow t
 - [Authors and licence](#authors-and-licence)
 
 ## Getting started
+
+Power Games requires ELTEN 3.0.5 or later.
 
 Stereo headphones are recommended for audio games, where the direction of sound matters.
 
@@ -42,17 +45,75 @@ This is a read-only document with a heading for each version. H moves to the nex
 
 ## What you can play
 
-Power Games currently includes 34 games:
+Power Games currently includes 39 games:
 
-- Card games: 3-5-8, 99, 1000 miles, Biblios, Makao, Spades, Poker, Rummy, Thousand, UNO, War and Scientific War.
+- Card games: 3-5-8, 99, 1000 miles, Biblios, Bouillabaisse, Bridge, Makao, Spades, Poker, Rummy, Scopa, Thousand, UNO, War and Scientific War.
 - Board and strategy games: Ludo, Four in a Row, Tic Tac Toe, Mancala, Monopoly, Reversi, Battleships, Chess, Checkers and Duck Racing.
 - Dice and dominoes: Cat, head, tail, Dominos, Farkle, Mexican Train and Yahtzee.
-- Words and knowledge: Krowa, Categories, Quiz Party, Scrabble and Taboo.
+- Words and knowledge: Krowa, Typoholism, Categories, Quiz Party, Scrabble and Taboo.
 - Audio action games: Axel Pong and Audio Ball.
+
+Mahjong has one entry in the game list. Choose Solitaire, Hong Kong, Riichi or MCR first; the options for that variant appear below it. Solitaire is solo. Hong Kong and MCR need four players; Riichi needs four or three in sanma. At the table, use Ctrl+O to add bots for missing seats. In a longer match, everyone confirms readiness after each hand. Open the rules and controls with Ctrl+F1.
+
+Sounds distinguish dealing, drawing and discarding a tile, declaring a set and ending a hand. Solitaire also sounds pair removal and undo. Passing and browsing tiles are silent. Spoken descriptions still identify the tile and result.
+
+While responding to a tile, D reads the tile to which Pass, Chow, Pung, Kong or Mahjong applies. It does not change or submit your choice. In Solitaire, D still reads coordinates.
+
+W reads a legal winning hand value: fan or han and fu, and the points gained. Without a legal win it does not give a final hand value. Before a Riichi win it excludes hidden ura-dora, so the final value may be higher. U reads your exposed sets, Shift+U those of the other players, and R the hand number, winds and current situation. In Riichi, I reads dora indicators and tiles, your dora count, Riichi declarations, deposits, honba and your furiten restriction. These keys only read information.
+
+In Hong Kong, Riichi and MCR, W also reads a subtotal of basic bonuses already present: dragon and scoring-wind triplets, plus the applicable bonus tiles or an accepted Riichi declaration. Concealed triplets count while you keep them together. This is not the value of an unfinished hand: whole-hand patterns may replace basic bonuses. In MCR, flowers are listed separately and do not help reach 8 fan; Riichi lists visible dora separately because dora require yaku. When creating a table, Basic scoring preview under W defaults to Yes; choose No to keep only the legal-win readout. The setting never changes scoring or permission to win.
+
+Each variant has its own scoring reference: Hong Kong lists every awarded fan and seat-wind bonus, MCR all 81 entries grouped by fan value, and Riichi the open/closed yaku values, yakuman and fu. MCR also explains exclusions and the 6-fan mixed-kong combination. Solitaire scores removed pairs rather than fan.
+
+Press S to hear the current points of every player. Press M to hear how many tiles remain in the wall for drawing. These are read-only announcements: they do not draw, discard or pass, and do not reveal other hands. In Solitaire, S reads removed pairs and M remaining layout tiles.
+
+The book teaches Solitaire, Hong Kong, Riichi and MCR in sequence; each table variant explains its aim, terms, preparation, play, scoring and match length. All available game actions follow the situation description and precede your tiles. In game fields, a new personal turn focuses Draw a tile, then drawing selects the new tile. Focus alone never submits a move.
+
+In Solitaire you choose individual tiles: arrows move between rows and columns, 1–3 switch layers, and D reads coordinates. Enter marks the first tile and confirms a matching second tile; Escape cancels the selection.
 
 Many games have several variants. The choices, player counts, bot support and additional settings depend on the game. Detailed rules, scoring and controls are described in the program's “Game rules” section.
 
 In Taboo, you need to communicate with the other players. You can use an ELTEN conference, another messaging app or play in person.
+
+Braille is available in all four variants. The game includes Liblouis for Windows and Polish, English, Czech, Spanish and Russian literary tables; NVDA is not required. The default table and stories follow the interface language. Select a local table in Elten's file browser; supported extensions are .ctb, .utb, .tbl and .uti. Memory Chain announces only the new word and disables reading the word remainder. Help contains instructions, a shortcut list and a separate touch-typing guide.
+
+Braille settings offer 32 literary, contracted, computer and regional tables for the five supported languages. The default is a literary table in the interface language; a saved choice is preserved. Random Words, Memory Chain and Survival mode use Polish, English, Czech, Spanish and Russian dictionaries, including inflected forms. Choose the word language in the table settings. A new table defaults to the host's interface language, and every participant receives words from the same dictionary. The game draws words of 3 to 12 letters. Letter case does not affect whether a word is correct; braille input does not require capital indicators.
+
+The lists of built-in texts, braille tables and dictionary languages include only languages marked as known in Power Games settings. With no known languages selected, only the interface language is offered and the word-language selector is hidden. The default table is literary. In mixed mode, reading a word also announces its input method. Free Typing reads the full sentence first, then the input method and the first word.
+
+Typoholism offers Free typing, Random words, Memory chain and Survival mode,
+alone or with others. Survival mode confirms after the last correct character,
+without Space. Each correct word speeds the music up by 2.5%.
+An early Space in the other word variants is ignored without an error.
+Multiplayer Random words and Memory chain penalise five seconds of
+inactivity; reading and spelling do not consume this time.
+
+Ctrl+L spells the word, Ctrl+O reads it, Ctrl+semicolon reads its remainder,
+and Ctrl+Shift+semicolon reads the remaining sentence in Free typing.
+Ctrl+P opens braille, sound and local typing echo settings. Echo applies only
+to the game field and follows Elten by default. Paste a text opens an edit field
+without a file browser on the same screen as the table settings. Tab moves
+from the title to the content; editing settings preserves both fields.
+Imports are limited to 1,000,000 UTF-8 bytes (1000 kB).
+Exceeding the limit displays an import error and keeps the pasted text for editing.
+They stay local unless the host selects a particular text for shared play
+Starting that game sends the selected text to participants through the server
+and table history, without another confirmation.
+
+Select the text before the table is created. Its title and character count,
+including spaces, and the time limit appear in the table description and widget before joining.
+
+The highest error-adjusted score wins: multiply WPM in Free typing, or correct
+words in the other variants, twice by the factor correct words / (correct words + errors).
+The game rules explain this with an example. Every new round returns
+focus to the typing field.
+
+Save solo and multiplayer Typoholism with Ctrl+S or the table's context
+menu. The host pauses everyone's typing, then confirms storing progress
+on their account and closing the table. A failed save keeps the table open.
+Saved games in the main menu restores the current word and remaining time.
+All original multiplayer players must join, but observers are not required.
+Solo source text goes into a private account archive, not a public library.
 
 ## Tables and playing together
 
@@ -70,10 +131,23 @@ In the table list and widget, you can find out more before joining:
 At a table, Ctrl+I opens invitations to online users, while Ctrl+Shift+I lets you choose someone from your contacts. You can accept invitations through an ELTEN notification, the context menu or Ctrl+J. The last shortcut works throughout Power Games, including the widget.
 
 In games that allow spectators, you can follow a game without taking a player's seat. This is useful both for cheering people on and for learning the rules. Axel Pong spectators can also choose their listening perspective.
+
+In Duck Racing you can follow challenges both as a table spectator and as a racer who is not taking part in that challenge. You hear public rolls, plays and selections. Individual exercises such as Simon, Rhythm and Hit the duck show only the final results. Private answers stay hidden until the result is announced. Spectators do not confirm readiness or hear the participants' countdown.
+
 Ctrl+Shift+O lets you ask to play or spectate in the next game, where that choice is available.
 This shortcut changes your own role. To change someone else's role, the host uses the Users list's context menu; the action names the selected person.
 
 On the user list, Enter opens ELTEN's usual user menu. From there you can, for example, send a message, add someone to your contacts or call them.
+
+### Voice conversation
+
+Use the table's “Create voice conversation” button to create an ELTEN conference channel. Choose a name, public or hidden visibility and an optional password. A hidden channel stays off the ordinary channel list; hiding it does not replace password protection.
+
+The others hear a short invitation and get a “Join voice conversation” button at the table. Once you join, it changes to “Disconnect voice conversation”. You can leave the conference and join again later. When the creator disconnects, the table invitation is removed too; people who have already joined can keep talking. No dialog opens on its own during play. If you are already in another conference, switching requires confirmation. Your microphone and push-to-talk settings stay unchanged.
+
+If you are connected to the table's conference, choose “Yes” when leaving to leave both the table and the conversation, or “Leave only the table” to keep talking. Ctrl+Shift+M mutes or unmutes your microphone in the current conference.
+
+You can also mute or unmute from the table's context menu; a message confirms the microphone's state. While connected to a conference, “Channel space” appears immediately after the voice conversation button. Use the arrow keys to move and Shift+Left/Right Arrow to turn, just as in the conference window.
 
 ### The host and managing bots and teams
 
@@ -86,11 +160,13 @@ On the user list, the host also has two commands for the selected person:
 
 When the host leaves, another participant can take over the table. In supported games, the program replaces a departing player with a bot so the others can continue.
 
+In an ordinary Categories game, a confirmed departure removes that player from the current game, so nobody has to wait for their answers. If the judge leaves, the unfinished round is cancelled and a new one begins. With fewer than two participants, the game ends as interrupted, without awarding a win. A returning player can spectate and join the next game. A temporary connection error alone does not remove anyone.
+
 Teams are selected in a separate window. You can randomise them, change a person's team with Enter or move people with Shift+Up and Shift+Down. Confirming teams returns you to the table; the game only begins when you select “Start game”. You do not have to set up teams again for the next game with the same participants.
 
 Nor do you have to close the table just to play again. The host can end the current game with Ctrl+Q and change the next game's settings with Ctrl+X between games. These commands are also in the table menu.
 
-Many games let you set a turn time limit and a delay for bot moves. The bot delay controls the pace; it does not select a difficulty level. The consequence of running out of time depends on the game's rules and is explained in its help, rather than applying one penalty to every title.
+Many games let you set a turn time limit and a delay for bot moves. The default bot delay is one second. The bot delay controls the pace; it does not select a difficulty level. The consequence of running out of time depends on the game's rules and is explained in its help, rather than applying one penalty to every title.
 
 “Leave” and “Close the table for everyone” are different actions. The first means that you leave; the second closes the entire table and is a host command. Simply opening help, a menu or a leave confirmation does not pause play.
 
@@ -108,11 +184,18 @@ You do not need to learn every shortcut at once:
 - The context menu provides table-related actions.
 - Ctrl+F4 reads connection latency, distinguishing HTTP from an available Communications or P2P connection.
 
+In Thousand, R reads just the current contract amount and bidder. Shift+R surrenders the deal when the rules allow it.
+Shift+D requests a redeal when your initial hand contains all four nines. A separate option, off by default, allows a redeal when the revealed talon contains at least two nines, before the first card is passed or discarded. The same player deals again, without changing scores or penalty counters.
+
+In Quiz, the question is a read-only text field. Use Ctrl+Left or Ctrl+Right to read it word by word. Down moves to the answer list; Up from the first answer returns to the question.
+
 You can read the rules before creating a table. They have chapters and a table of contents linking to each section. Game shortcuts appear in a separate list, with one item per shortcut.
 The game list in the rules library includes a short description of each game.
 In the rules text, H and Shift+H move between headings, K and Shift+K between links, and Enter on a contents link takes you to the chapter.
 
 Some games also have personal settings under Ctrl+P, available in the table menu. These include Axel Pong, Audio Ball and Krowa. They control your own experience and are separate from the shared variant chosen by the host.
+
+Krowa starts with sound effects on and music off. You can change this in its personal settings with Ctrl+P.
 
 ## Deathmatch map editor
 
@@ -230,6 +313,9 @@ In Settings → Notification settings, choose the games whose new public tables 
 
 Separately, choose whether to show invitations from everyone, only contacts or nobody. Invitations and new table notifications have different sounds. Their descriptions include brief information about the game and its main settings; Ctrl+R gives you the full table settings.
 
+Notification settings also contain the Blacklist. Add the user names of people whose invitations you do not want to see. On the list, Ctrl+N adds a person and Delete removes the selected one. Confirm your changes with Save.
+Invitation filters and the blacklist do not block invitations to tournament matches.
+
 In Settings → Lobby announcements, you separately choose which announcements are read while you are in the program's main window.
 
 ## Sounds and playing in the background
@@ -243,6 +329,8 @@ You can adjust the volume without leaving the game:
 
 Choose all sounds together or separate groups: game sounds, people joining and leaving the table, chat, and invitations and notifications. The same levels are available in Settings → Sounds.
 
+The same category starts with the 3D sound (HRTF) check box, which is on by default. With it, other players' moves are heard from their seats at the table: you hear yourself in the centre, and the others in front of you: the player on your left from the front left, then the rest clockwise to the front right. In a two-player game your opponent is straight ahead; with four players they sit front left, opposite you and front right. In games of two, four or six players, the player opposite you sounds a little louder and as if from across the room, so their sounds are easy to tell from your own. Below the check box is the list of games that use 3D sound; its first two items select or deselect all games. Games whose sounds do not come from individual players' moves are not listed: Audio Ball and Axel Pong have their own sound layout, and Krowa, Duck Racing, Countries and cities and Quiz Party do not tie their sounds to seats. Winning, losing, shuffling and taking the poker pot always sound in the centre. Headphones give the best result.
+
 Moving to messages, a conference or another ELTEN window does not pause the game. This matters particularly in action games and when a turn time limit is enabled.
 
 In Settings → General, you can separately choose:
@@ -255,7 +343,7 @@ Game sounds are not muted by default. Muting them in the background does not rep
 
 ## Languages
 
-Power Games has its own interface language selection in Settings → General. English, Polish, Czech, Spanish and Russian are available. This does not change the language of ELTEN itself. Restart ELTEN to apply the choice throughout Power Games, including the widget.
+Power Games has its own interface language selection in Settings → General. English, Polish, Czech, Spanish and Russian are available. This does not change the language of ELTEN itself. Close ELTEN completely and start it again to apply the choice throughout Power Games, including the widget. Restarting with F12 does not reload Power Games.
 
 The optional “Known languages” list provides fallback translations. If text is missing in the main language, the program can use one of the selected languages and ultimately English.
 
@@ -265,9 +353,11 @@ You can choose the language of questions, cards or a dictionary in games that of
 
 ### Stop now and finish later
 
-In games that support saving, the host can use Ctrl+S to save the game and close the table. The save belongs to the host's account and is stored on the server, so it can also be resumed on another computer.
+Outside tournaments, the host can use Ctrl+S in games that support saving to save the game and close the table. The save belongs to the host's account and is stored on the server, so it can also be resumed on another computer.
 
-Use “Saved games” in the main menu to resume. Restoring a save creates a table where you can gather the participants again and continue playing. Not every game can be saved, and not every moment is suitable: the command depends on the game and its current stage.
+Tournament games cannot be saved or resumed from a saved game.
+
+Use “Saved games” → “Games to resume” in the main menu. Restoring a save creates a table where you can gather the participants again and continue playing. Not every game can be saved, and not every moment is suitable: the command depends on the game and its current stage.
 
 Once the game resumes, its save is removed from your account. Creating the table and waiting for players does not remove it yet. To stop again, save your current progress with Ctrl+S.
 
@@ -284,15 +374,65 @@ Table history includes game events, chat and changes at the table. You can read 
 
 Categories let you separate chat from game events or read everything together. The comma and period shortcuts also work while you type a message. In an editable field, Ctrl+Home and Ctrl+End retain their usual text navigation.
 
-Ctrl+Shift+S saves the available table history to a TXT file in a folder you choose. You can use it to keep a conversation or a record of play. This is a text export, not a save you can later resume, and it does not close the table. Remember that the file may contain other participants' messages before sharing it.
+### Histories and replays
 
-## Leaderboards and statistics
+Ctrl+Shift+S adds a record to your library without closing the table: text for turn-based games, or a sound replay for Axel Pong and Audio Ball. A replay covers the play you have followed up to the moment you save it. It cannot resume a game, and matches are not kept permanently unless you use this shortcut.
 
-“Leaderboards” collects results from games that support them. Krowa offers, among other things, a daily leaderboard and Word Tower results.
+Choose Saved games → Histories and replays. Enter opens the text or player. On the player field, Space plays or pauses. S reads the score using the game's usual announcement, T names the server, and L reads your position in the recording. Use 1 and 2 to change perspective; Axel Pong doubles also offers 3 and 4. Tab takes you to perspective and speed.
 
-“Statistics” shows activity in Power Games, including games started and completed, broken down by game and by playing with people, with bots or alone. You can choose a period, such as the last seven days or all recorded time.
+Left and Right arrows seek back or forward five seconds. A and N jump to the previous or next action, G and H to a point, and U and J to a set when the recording contains them. K returns to the beginning and E goes to the end. These keys work without Ctrl on the player field. The context menu and F1 help show the actions currently available.
+
+Files stay in Power Games' own folder on this computer, separately for each account. Opening the library detects files added or removed there. The context menu lets you rename, export a copy, send or delete an entry. Deleting an entry removes its file, not any exported copies.
+
+Ctrl+M opens Import from messages. You can preview a received game or add it to the library; only after adding it are you asked whether to delete the message. The sender's sent copy is removed automatically after delivery is confirmed, while their library file remains. Ctrl+I imports a file from disk. Before sharing text history, remember that it may include the table chat.
+
+## Leaderboards
+
+Choose Leaderboards in the main menu, then a game.
+
+### Krowa
+
+- Word leaderboards favour fewer guesses. Search by a word or part of one.
+- Daily Krowa has a separate leaderboard for each day, also ordered by guesses. Today's word stays hidden; earlier solutions can be viewed once their day is over.
+- Word Tower ranks runs by completed rounds: more rounds means a higher place. Press Enter on a result to see each round's word and guesses.
+
+After guessing a word in Random Word or Daily Krowa, choose “Publish”,
+“Publish without attempt list” or “Do not publish”. The same choices are
+available when publishing a Word Tower result. Lists contain only checked
+guesses, in the order they were made.
+“Publish” is selected by default. Right Arrow moves through the other two
+choices, and Left Arrow moves back. Enter confirms your choice; Escape closes
+the window without publishing.
+
+Select a player's result in a word or daily leaderboard and press Tab to
+read its attempt list. Each item gives the word and the number of matching
+letters. In Word Tower details, select a round; in your gallery, select a
+word, then press Tab. The gallery saves your own attempts whether or not
+you publish them. Daily Krowa attempt lists become available in leaderboards
+on the following day, using the server's date in Poland. Older results and
+results published without a list show that no attempts were recorded.
+Gallery entries show the word and attempt count, without the number of letters.
+If the server does not support attempt lists yet, you can publish just the score.
+
+## Statistics
+
+Choose Statistics in the main menu, then General, Axel Pong or Audio Ball.
+
+### General
+
+This section shows activity in Power Games, including games started and completed, broken down by game and by playing with people, with bots or alone. You can choose a period, such as the last seven days or all recorded time.
 
 In Power Games' main menu, Ctrl+W opens the overview of people currently at tables, with table and participant counts. This differs from its use in the table list, where it reads the participants at one selected table.
+
+### Axel Pong and Audio Ball
+
+Choose Single or Doubles. Your statistics initially cover all recorded matches: matches played, wins, losses, match balance, goals scored, goals conceded and goal balance.
+
+Below them is the list of opponents: everyone the shown player has played against, or opposing pairs in doubles. Each entry shows matches played, won and lost in the selected period. Press Enter on an opponent to see the wins and losses against them in every period.
+
+Press Tab again to reach the period selector. Choose the last 7 days, 30 days, six months, year or all time. Choose player opens another person's statistics; My statistics returns to your own. Refresh retrieves the latest data.
+
+Audio Ball counts goals from every set. In doubles, each teammate receives the team's full result. Results are saved automatically after a match if both sides consist entirely of people at the end. Tournament matches count too, including the technical goal scores awarded for forfeits.
 
 ## Features you might miss
 
@@ -318,6 +458,12 @@ Audio Ball's rules include an audio tutorial where you can listen to the sounds 
 
 In Scrabble, other participants can see letters being placed and removed before the word is confirmed. Ctrl+P turns local announcements of those changes on or off. They are off by default; you do not need to enable them for everyone at the table.
 
+### Reviewing answers in Categories
+
+Answers are grouped by category so that similar entries are easier to compare. As judge, use Tab to move between answers, choose an assessment with the arrows and confirm it with Enter. Focusing an answer gives the reminder “Enter confirms the assessment”; once your assessment is accepted, you hear “Assessed”. When every answer has been assessed, choose “Finish review”.
+
+Answer fields give an example word for M and N to help distinguish the letters. A sound marks submitted answers; in timed games, separate cues mark 20 seconds remaining and time running out. After the scores are announced, there is a pause before the next round; its answering time starts after that pause.
+
 ### Connections in audio games
 
 When creating an Axel Pong or Audio Ball table, you can optionally enable “Full P2P”: direct connections between participants where their networks allow it. The option is off by default. Enabling it reveals the P2P participant limit, which defaults to eight. ELTEN can still use a relay server when a direct connection is unavailable. Ctrl+F4 distinguishes the connections being measured.
@@ -331,7 +477,7 @@ This list covers the program's common controls. Use F1 for a specific game's com
 - F1 — help for the current location.
 - Ctrl+F1 — rules for the game at the table.
 - Ctrl+J — accept invitations in Power Games and the widget.
-- Ctrl+Shift+T — quick access to your tournaments from the lobby or widget.
+- Ctrl+T — tournaments; Ctrl+Shift+T — your tournaments only. Both work in the lobby and widget.
 - F2 — lower the selected sound group's volume.
 - F3 — raise the selected sound group's volume.
 - Shift+F2 — select the previous sound group.
@@ -346,8 +492,8 @@ This list covers the program's common controls. Use F1 for a specific game's com
 - Ctrl+O — add a bot; for the host, where available.
 - Ctrl+Shift+O — choose to play or spectate in the next game.
 - Ctrl+P — personal settings or a personal toggle, in games that provide one.
-- Ctrl+S — save the game and close the table; for the host, in supported games.
-- Ctrl+Shift+S — export table history to TXT without closing the game.
+- Ctrl+S — save the game and close the table; for the host, in supported games outside tournaments.
+- Ctrl+Shift+S — keep text history or an audio-game replay in the library without closing the game.
 - Ctrl+Q — end the current game without closing the table; for the host.
 - Ctrl+X — change settings for the next game; for the host, outside text editing.
 
@@ -356,6 +502,7 @@ This list covers the program's common controls. Use F1 for a specific game's com
 - Enter — ELTEN's user menu for the selected person.
 - Ctrl+M — transfer hosting to the selected person; for the host.
 - Ctrl+Shift+R — replace the selected player; for the host.
+- Ctrl+Shift+P — choose whether the selected person will play or observe the next game; for the host, on the users list.
 
 ### In the table list and widget
 
@@ -382,10 +529,11 @@ Deathmatch tournaments support all four modes. Team matches use two fixed pairs;
 Choose “Tournaments” in the lobby. Select an event with the arrow keys and press Enter to open its action list. Tab moves between the list, its filter and the other controls. The filter lets you show:
 
 - current tournaments, including those still accepting entries;
-- “My tournaments”: current events you have joined or are organising;
 - completed tournaments, so you can look up their results.
 
-Current tournaments put the ones you have joined first, followed by those you can join, then all the others.
+Current tournaments put the ones you have joined or organise first, followed by those you can join, then all the others.
+
+A tournament whose deadline has passed stays in the same place in “Current”, labelled “Deadline passed”. It moves to “Completed” only when all required matches have been resolved.
 
 An abandoned tournament disappears after 14 days without activity before it starts, or 30 days without progress once it has started. Registrations and organiser changes renew that period before the start; match results renew it afterwards. Simply viewing a tournament does not. A future registration opening or start date is respected, so the tournament will not disappear before then. Completed tournaments keep their results.
 
@@ -393,7 +541,9 @@ Each entry includes the game, participant count and tournament status. These sho
 
 - Ctrl+N — create a tournament.
 - Ctrl+R — refresh the tournament list.
-- Ctrl+Shift+T — open your current tournaments from the lobby or widget. If there is only one, its action list opens straight away.
+- Ctrl+O — open tournament; Ctrl+D — join; Ctrl+M — matches; Ctrl+W — standings; Ctrl+E — manage; Ctrl+L — leave. Available actions and their shortcuts also appear in the context menu.
+- Ctrl+T — open tournaments from the lobby or widget.
+- Ctrl+Shift+T — open your tournament list. It keeps that scope even when the list is empty.
 - Ctrl+J — open the usual invitation list, which also includes tournament match invitations.
 
 F1 explains the controls in the current window; Escape goes back. Closing a window does not withdraw you from a tournament.
@@ -402,33 +552,53 @@ F1 explains the controls in the current window; Escape goes back. Closing a wind
 
 Opening a tournament takes you straight to its actions. Choose one with the arrow keys and press Enter. The heading gives the tournament's name and status.
 
-- “Matches” — choose a fixture to play or look up the result of a completed match.
-- “Results” — tournament standings, including earlier phases.
+- “Tournament matches” — choose a fixture to play or look up the result of a completed match.
+- “Standings” — tournament standings, including earlier phases.
 - “Participants” — the people registered for the tournament.
-- “Tournament rules” — the organiser's description, game settings, competition format, qualification rules and dates.
+- “Information and rules” — the organiser's description, game settings, competition format, qualification rules and dates.
 - “Manage tournament” — the organiser's controls. Other participants do not have this option.
 
 Joining, withdrawing and choosing a partner are offered when those actions are available.
+
+### Participant list
+
+Choose “Participants” to see the entrants. In team tournaments, each team appears once at the top, followed by people without partners. Enter on a team opens its members; Enter on a person opens ELTEN's usual user menu. Escape returns to the same team. Ctrl+R refreshes the list.
+
+The organiser has these additional context-menu actions:
+
+- Ctrl+I — invite people from the combined online and contacts list. Space selects people; Enter sends invitations to everyone selected. Registered and previously invited people are excluded.
+- Delete — remove the selected participant after confirmation.
+- Ctrl+L — view invited people with “Pending” or “Declined” status. This list does not resend invitations.
+
+Inviting requires open registration. Participants can be removed before the tournament starts.
 
 ### Signing up and choosing a partner
 
 Choose “Join tournament” to register. If the option is unavailable, check the status in the heading: registration may not have opened, may have closed, or the tournament may be full. If you are already registered, you do not need to join again. Before the tournament starts, you can withdraw with “Leave tournament”.
 
+An organiser can invite you to register. This opens the tournament action list; you still choose “Join tournament” to sign up. It is not an invitation to a specific match.
+
+You can also choose “Decline invitation”. New invitations remain valid while registration is open, without a separate expiry in days. An organiser cannot invite the same person again to that tournament, even after a decline. Declining does not prevent you from signing up yourself.
+
 In a fixed-pair tournament, both players register individually first. Then:
 
-1. Open “My partner” and choose another participant.
-2. Ask that player to choose you on the same screen.
-3. Once you have chosen each other, the pair is confirmed. The partner screen also tells you when you are still waiting for agreement.
+1. Open “Team partner” and choose the person you want to play with.
+2. They receive a partnership proposal and can accept or decline it. The same actions are available under “Team partner”.
+3. Once accepted, both of you receive confirmation and your team appears in Participants.
 
-Before the start, you can change or clear your choice. The organiser can assign partners too. Team fixtures cannot be prepared while some participants are still without partners. You keep the same partner throughout the tournament and share a team result.
+You can have one outgoing proposal. Choosing someone else asks you to cancel the previous one. To change an established partnership, first confirm that you want to dissolve it. Your partner is notified.
 
-You receive a notification when the tournament starts, even while browsing tournaments. Its sound follows your usual notification settings.
+At the start, the program keeps agreed pairs and randomly pairs the remaining entrants. The organiser cannot choose those partners. If an odd number remains without partners, or too few people have registered, the organiser gets a reason why the tournament cannot start. Once it starts, you keep the same partner and share a team result.
+
+The start notification opens the tournament matches. At the end of a phase, one notification names the next phase and opens the standings for the phase just completed. The final produces only the tournament completion notice. It gives your finishing place — your team's place in a team tournament — and the winner or joint winners, and opens the final standings. Players eliminated at the same knockout stage share a place. Scores are not compared between players eliminated from different groups.
+
+Start and completion notices do not expire automatically. Tournament match invitations remain visible regardless of invitation filters and the blacklist; their five-minute lifetime is unchanged. Notification sounds still follow your sound settings and ELTEN's notification mute.
 
 ### Starting a match
 
 You do not need to create a separate table or find one among the public games.
 
-1. Open your tournament — you can use Ctrl+Shift+T from the lobby or widget — and choose “Matches”.
+1. Open your tournament — you can use Ctrl+Shift+T from the lobby or widget — and choose “Tournament matches”.
 2. Select one of your unplayed matches and press Enter or Ctrl+G, or choose “Play” from its context menu. Confirm to open a table with the tournament settings and invite the other participants.
 3. The others accept the ordinary table invitation through an ELTEN notification or Ctrl+J and join the table directly.
 4. Once everyone is at the table, its host chooses “Start game”. From there, use the game's usual controls.
@@ -437,35 +607,59 @@ Any participant in that match can open its table; the organiser need not be pres
 
 Anyone not assigned to that match automatically joins as a spectator, even before the game starts. This includes tournament participants who are scheduled to play a different match.
 
-An invitation lasts five minutes. Declining it, letting it expire or leaving the table does not count as a loss or withdraw you from the tournament. Choose “Play” again to return to the existing table and invite anyone still missing.
+An invitation lasts five minutes. Declining it, letting it expire or leaving the table before the match starts does not count as a loss or withdraw you from the tournament. Choose “Play” again to return to the existing table and invite anyone still missing. Once play begins, the return rules below apply.
 
-Leave any other game before entering the match. You cannot take a seat at two tables at once. If an empty table was closed before play began, you can open the match again. A game that has already started is not automatically replaced with a new one; resume it through “Saved games”.
+Leave any other game before entering the match. You cannot take a seat at two tables at once. If an empty table was closed before play began, you can open the match again. A game that has already started is not automatically replaced with a new one. After losing your connection, return to the same table while it is still open.
 
 ### Matches, results and interrupted games
 
-“Matches” opens on the current tournament phase. The first item gives its name, such as “Quarterfinals”, and the number of completed matches. Your unfinished matches come next, followed by everyone else's unfinished matches, then all completed matches. Everyone sees the full list.
+“Tournament matches” opens on the current tournament phase. The first item gives its name, such as “Quarterfinals”, and the number of completed matches. Your unfinished matches come next, followed by everyone else's unfinished matches, then all completed matches. Everyone sees the full list.
 
 Press Tab to select a phase. You can browse earlier phases here. If you are viewing the current phase, the list follows the next one when it begins. Refreshing keeps the selected match as long as it is still visible.
 
-Enter on a completed match tells you it has already been played. Open its result with Ctrl+W or “Match result” in the context menu. The same menu shows the available actions and their shortcuts: Ctrl+G to play, Ctrl+F to award a forfeit, and Ctrl+Shift+F to cancel a started match and award a forfeit. The last two actions are for the organiser and require choosing a winner and confirming the decision.
+Enter on a completed match tells you it has already been played. Open its result with Ctrl+W or “Result details” in the context menu. The same menu shows the available actions and their shortcuts: Ctrl+G to play and Ctrl+F to award a forfeit. Ctrl+F opens the organiser's settlement form when the match is not being played.
 
-“Results” opens directly on a standings list showing place, participant, tournament points and matches played. Tab moves to the phase selector. Completed game results are recorded automatically; you do not need to copy them from the game history.
+Completed match entries also show the game score when available. If a return match with the same opponents is still scheduled, the context menu offers “Play return match” on Ctrl+G. It sends the usual invitations without starting play automatically.
 
-If the game supports saving, the table host can use Ctrl+S. Resume it from “Saved games”; the continuation still belongs to the same tournament match. A player leaving or losing their connection does not itself produce a draw or forfeit. An unfinished match remains to be completed or settled by the organiser.
+“Standings” opens directly on a standings list showing place, participant, tournament points and matches played. Tab moves to the phase selector. Completed game results are recorded automatically; you do not need to copy them from the game history.
+
+Games supporting small points show the available totals scored and conceded, and their difference. A missing score from one match neither hides the other totals nor counts as zero. Lower scores are better in UNO, Domino, Mexican Train and elimination Rummy. Audio Ball counts points across all sets. Participants still sharing a place are listed with fewer matches played first; this display order does not decide qualification.
+
+No tournament game can be saved or resumed from a file. The save command and Ctrl+S are unavailable, but Ctrl+Shift+S still keeps text history or an audio-game replay.
+
+Once an individual match has started, play pauses if a player disconnects. Each player has a total of five minutes to return during that match. Returning stops the clock but does not reset the allowance. Rejoin the same table on the same account to continue with your cards, score and remaining turn time intact.
+
+In a one-on-one match, exceeding the allowance gives the opponent the win. With more players, the disconnected player places last. If the game can continue without them, the others play on; otherwise their places come from completed rounds. With no completed round, the remaining players share first place. This automatic allowance applies to individual matches, not team matches. An unanswered invitation does not count as a defeat.
+
+### Private hands in tournaments
+
+In tournament Mahjong, each player receives only their own tiles. The undrawn wall also stays hidden. Tiles needed to verify the result are revealed at the end of the hand.
+
+In tournament Mille Bornes, Spades, Bridge, Thousand, 3-5-8, 99, Poker, War, Rummy, Makao, Biblios and UNO, the server deals cards privately to each player. Domino, Mexican Train and Scrabble tiles are dealt the same way. Other players, spectators and the table host do not receive your hand. Cards or tiles are revealed as needed when played, transferred or scored. In Bridge, dummy is exposed after the opening lead; the remaining cards are revealed when the deal ends.
+
+Cards passed to another player lose this protection, although the ordinary interface still hides other players' hands. This includes an entire transferred UNO hand, captured cards in War and cards returned to the deck. In UNO, the dealer also knows any wild cards skipped while choosing the opening card. Domino compares each player's highest tile to determine who starts. The game rules remain unchanged.
+
+These matches do not allow player replacements, bots or saving to resume at another table. If you disconnect, rejoin the same table using the same account to recover your hand. Changing the host does not expose anyone's cards. Keeping the table open does not extend the five-minute return allowance in a started individual match.
+
+In tournament Taboo, only the describer and the opposing team receive the phrase and forbidden words. A guessing host cannot see them either. Phrases are revealed for review after the turn. If the describer disconnects, they must return before the score can be approved. These matches also cannot be saved for another table or use replacement players.
+
+Ordinary games still support bots, replacements and saved games where the game allows them.
 
 ### Creating a tournament
 
 Press Ctrl+N on the tournament list. Choose the game, then its variant and ordinary table settings. Confirm these to reach the tournament form. Use Tab to move between fields, arrow keys to change list selections and Space to toggle checkboxes.
 
 - Tournament name — the name other players will see.
+- Organizer's notes — optional text shown in the tournament rules.
 - Format — “Round robin” or “Groups and knockout”, explained below.
 - Participant limit — the maximum number of registered people, initially 16 and no more than 128. This counts people, not teams, even in pair tournaments. You do not have to fill every place before starting.
 - Players per match — the number at one table, not in the whole tournament. This choice appears when the game supports more than one match size.
 - Return matches — an extra fixture with the same players and a different seat order. This setting applies to round robin and group matches; knockout rounds and the final have separate settings.
-- Game settings — return to the variant and rules that will apply to matches.
 - “Dates and playing hours” — optional registration dates, start time and permitted playing periods.
 
 Additional fields depend on the game and format. Return matches are off by default. Publish the tournament when you are ready; filling in the form alone does not make it public.
+
+Use “Back” to revisit the game settings without losing anything you have entered in the tournament form.
 
 Publishing also registers you as a participant. If you only want to organise, withdraw before the start. You will still be the organiser.
 
@@ -532,25 +726,30 @@ Open “Dates and playing hours” in the tournament form. You do not have to sc
 - Registration opening — immediately after publication, at a chosen time, or only when you open it yourself.
 - Registration closing — an optional time after which no one else can sign up. Closing registration does not itself start the tournament.
 - Tournament start — an optional scheduled start. Starting also closes registration.
-- Final deadline — tells participants when they should have played their matches. It does not settle outstanding matches or award forfeits.
-- Playing hours — enable the restriction and add periods in which matches can be arranged. Each has a start and end date and time. You can edit or remove saved periods.
+- Final deadline — no new matches can start after this date. Games already in progress may finish; reaching the deadline does not settle matches or award forfeits.
+- Playing hours — an optional daily window, for example 18:00–22:00. Choose the start and end times and a time zone. An end earlier than the start means the following day, as in 22:00–02:00. The window limits starting matches; games already underway can continue. The chosen zone uses a fixed UTC offset and does not change automatically for daylight saving time.
 
 Tab to a date field to set it. Left and Right select the year, month, day, hour or minute; Up and Down change that part's value. Times are shown in your computer's local time zone.
 
 Confirm the dates to return to the tournament form, then publish or save your changes to apply them. Scheduled dates can be combined with manual control: for example, open registration immediately and schedule only the start. The tournament finishes when its required matches are decided, not simply when the final deadline arrives.
+
+You can return to a game in progress through the table list, even outside playing hours or after the tournament deadline. Those limits apply to starting new matches.
 
 ### Organiser controls
 
 Open your tournament and choose “Manage tournament”. Before the start, you can:
 
 - edit the name, competition settings and dates;
-- use “Manage participants” to remove someone or assign partners in a pair tournament;
 - open or close registration;
 - choose “Start tournament” instead of waiting for a scheduled start.
 
-During the tournament, award forfeits from “Matches”. Select a fixture, open its context menu and choose “Award forfeit”, then select the winner and confirm. A separate option cancels an already-started, unresolved tournament match and awards a forfeit. The chosen winner places ahead of everyone else, and the others share last place. The usual points formula applies; no score is invented for the game itself.
+To settle a forfeit, select an unresolved fixture in “Tournament matches” and use Ctrl+F or “Award forfeit” in its context menu. This action cannot interrupt a game in progress. Disconnections during play use the five-minute return allowance described above.
 
-You can also cancel an unfinished tournament. Use this to call off the whole competition, not a single invitation. Missing a deadline or a player's absence does not automatically award a forfeit: that remains the organiser's decision.
+For a duel, choose the losing side. With more participants, set their places on one list and mark those losing by forfeit. A team has one row. Shared places are allowed, such as 1, 1, 3. Supported games also offer small-point fields with suggested values that you can edit.
+
+“Review result” shows places, calculated tournament points and any supported small points. Each side marked as losing by forfeit gets zero tournament points. The separate “Award zero points to everyone” option records no winner, draw or small points; neither side advances from that knockout pairing. Only “Confirm result” saves the decision. If the match changes, review a new preview.
+
+You can also cancel an unfinished tournament. This calls off the whole competition, not a single invitation. Missing a deadline does not award a forfeit.
 
 ### When a change is not confirmed
 

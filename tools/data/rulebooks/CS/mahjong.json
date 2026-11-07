@@ -1,0 +1,1684 @@
+{
+  "source": "games/mahjong_rules.rb",
+  "sections": [
+    {
+      "id": "table_aim",
+      "title": {
+        "cs": "Mahjong — cíl hry"
+      },
+      "paragraphs": [
+        {
+          "cs": "Ve výchozím solitaire odebíráš odpovídající páry a vyhraješ vyprázdněním rozložení. Hong Kong, Riichi a MCR jsou samostatné hry proti ostatním: sestavuješ vítěznou ruku a získáváš body. Každá má níže vlastní úplnou část od cíle a pojmů."
+        },
+        {
+          "cs": "Zvuky rozlišují rozdání, dobrání a odhození kamene, vyložení sestavy a konec rozdání. V pasiánsu zazní také odebrání páru a vrácení tahu. Pasování a procházení kamenů jsou tiché. Slovní popis dál uvádí druh kamene a výsledek."
+        },
+        {
+          "cs": "Při odpovědi na kámen klávesa D přečte kámen, kterého se týká Pas, Chow, Pung, Kong nebo Mahjong. Nezmění ani nepotvrdí volbu. V pasiánsu D dál čte souřadnice."
+        },
+        {
+          "cs": "W stručně přečte aktuální součet rozpoznaných prémií a důvody. U skrytých sad připomene, že je musíte zachovat skryté. V MCR dva, tři a čtyři skryté pungy dávají 2, 16 a 64 fan; tyto prémie se nahrazují, nesčítají. Nejde o úplnou hodnotu nedokončené ruky. Květiny v MCR a dora v Riichi jsou zvlášť. Pokud lze vyhlásit Mahjong, W přečte úplnou hodnotu výhry. Volba náhledu pod W je standardně Ano; Ne ponechá jen hodnotu legální výhry. Bodování se nemění."
+        },
+        {
+          "cs": "Po výhře Hodnota ruky uvádí skutečně přiznané prémie bez nahrazených vzorů. V MCR odděluje fan za ruku od květin a ročních období a uvádí jejich součet pro platbu. Dodatečné body se nepočítají do minima 8 fan."
+        }
+      ]
+    },
+    {
+      "id": "aim",
+      "title": {
+        "cs": "Solitaire — pojmy a cíl"
+      },
+      "paragraphs": [
+        {
+          "cs": "Odstraň všech 144 kamenů po shodných dvojicích. Hraješ sám a vyhraješ odebráním poslední dvojice."
+        },
+        {
+          "cs": "V solitaire je rozložení celá sestava kamenů na ploše. Pár jsou dva odpovídající kusy, vrstva výšková úroveň, řádky vedou vodorovně a sloupce svisle. Volný kámen nemá nic nad sebou a má alespoň jeden otevřený bok, levý nebo pravý. I viditelný kámen může být z obou boků blokován."
+        },
+        {
+          "cs": "V této variantě netvoříš chow, pungy ani kongy a nepočítáš fan, han či yaku. Tyto pojmy patří hrám proti ostatním. Tady vyhraješ odebráním všech párů z plochy."
+        }
+      ]
+    },
+    {
+      "id": "tiles",
+      "title": {
+        "cs": "Solitaire: Shodné a volné kameny"
+      },
+      "paragraphs": [
+        {
+          "cs": "Dvojici tvoří dva kameny stejné barvy a čísla, dva stejné větry nebo dva stejní draci. Libovolné dvě květiny se shodují, stejně jako libovolná dvě roční období. Květinu nelze spojit s ročním obdobím."
+        },
+        {
+          "cs": "Oba kameny musí být volné: nesmí je překrývat kámen shora a každý musí mít volnou levou nebo pravou stranu. I viditelný kámen může být z obou stran zablokovaný. U zakrytých kamenů se jejich hodnota neprozrazuje."
+        }
+      ]
+    },
+    {
+      "id": "play",
+      "title": {
+        "cs": "Solitaire: Výběr dvojice"
+      },
+      "paragraphs": [
+        {
+          "cs": "V poli Kameny v rozložení přecházíš šipkami vlevo a vpravo mezi sloupci, nahoru a dolů mezi řádky. Klávesy 1, 2 a 3 přepínají vrstvy Teras; ploché rozložení má jen vrstvu 1. Vrstva určuje výšku, nikoli řádek. Klávesa D přečte vrstvu, řádek a sloupec, počítané zvlášť v každé vrstvě."
+        },
+        {
+          "cs": "U odkrytého kamene uslyšíš, zda je volný zleva, zprava či z obou stran, nebo blokovaný z obou stran. Zakrytý kámen neprozradí svůj druh. Po odebrání zůstávají prázdná pole, takže souřadnice ostatních kamenů se nemění."
+        },
+        {
+          "cs": "Najdi volný kámen a označ jej Enterem. Potom najdi druhý volný kámen, který k němu patří, a Enterem oba odeber. První označení samo nic neodebírá. Pokud druhý kámen nepatří do páru, první zůstane vybraný. Výběr zrušíš dalším Enterem na prvním kameni nebo klávesou Escape. Hra nenabízí hotový seznam párů."
+        },
+        {
+          "cs": "Odebrání páru může uvolnit kameny pod ním či vedle něj. Zvaž, co tvůj tah odkryje. Nové rozložení má řešení, ale některé volby mohou vést k situaci bez dalšího páru."
+        },
+        {
+          "cs": "Příklad: najdi volný bambus 5 a Enterem jej označ. Najdi druhý volný bambus 5, třeba v jiné vrstvě, a stiskni Enter. Oba zmizí. Je-li druhá pětka zakrytá či blokovaná, nejprve ji uvolni odebráním jiných párů."
+        },
+        {
+          "cs": "Je-li stejných kamenů více, zvaž, které kusy odebrat. Krajní kámen může uvolnit souseda, horní odkryje spodní. Ne každý dostupný pár vede k řešení. Vrácení posledního páru umožní zkusit jinou cestu."
+        }
+      ]
+    },
+    {
+      "id": "ending",
+      "title": {
+        "cs": "Solitaire: Vrácení tahu a konec hry"
+      },
+      "paragraphs": [
+        {
+          "cs": "Tlačítko pro vrácení poslední dvojice obnoví dva naposledy odebrané kameny. Opakovaně můžeš vracet předchozí tahy až k počátečnímu rozložení."
+        },
+        {
+          "cs": "Průběh ukazuje počet odebraných dvojic a zbývajících kamenů. Skóre je počet odebraných dvojic, nejvýše 72. Pokud žádná dvojice není dostupná, vrať tah a zkus jinou cestu, nebo ukonči hlavolam příslušným tlačítkem. Předčasné ukončení není výhra."
+        },
+        {
+          "cs": "S přečte skóre, tedy počet odebraných párů. M počet zbývajících kamenů. Nové rozložení má 144 kamenů, po odebrání páru 142."
+        }
+      ]
+    },
+    {
+      "id": "solitaire_points",
+      "title": {
+        "cs": "Pasijáns — body za odstraněné páry"
+      },
+      "paragraphs": [
+        {
+          "cs": "Pasijáns nepoužívá fan, han ani fu. Skóre je počet odstraněných párů: každý dává 1 bod a vrácení tahu tento bod odebere. Vyhraješ odstraněním všech 144 kamenů, tedy 72 párů."
+        }
+      ]
+    },
+    {
+      "id": "layout",
+      "title": {
+        "cs": "Solitaire: Volba rozložení"
+      },
+      "paragraphs": [
+        {
+          "cs": "Výchozí terasové rozložení má několik vrstev. Ploché rozložení má jedinou vrstvu. Pravidla shody i požadavek volné levé nebo pravé strany platí v obou případech."
+        }
+      ]
+    },
+    {
+      "id": "table_hk_aim",
+      "title": {
+        "cs": "Hong Kong — Cíl a podmínky výhry"
+      },
+      "paragraphs": [
+        {
+          "cs": "Čtyři hráči soutěží o první dokončenou vítěznou ruku. Běžný tvar jsou čtyři sestavy a pár nejméně za 3 fan; fan měří bodovou hodnotu ruky. Zápas vyhraje nejvyšší součet bodů. Následující pojmy vysvětlují sestavy i jednotky před prvním tahem."
+        }
+      ]
+    },
+    {
+      "id": "table_hk_terms",
+      "title": {
+        "cs": "Hong Kong — Význam pojmů"
+      },
+      "paragraphs": [
+        {
+          "cs": "Hraješ proti ostatním. Ze svých kamenů sestavuješ vítěznou ruku; neodebíráš páry z rozložení jako v solitaire. Ruka jsou tvoje kameny, rozdání je hra od jejich rozdání po výhru nebo remízu. Zápas může mít více rozdání."
+        },
+        {
+          "cs": "- Kámen je jeden kus, například bambus 5. Druh určuje barva a číslo nebo konkrétní vítr či drak. Od každého běžného druhu jsou čtyři kusy."
+        },
+        {
+          "cs": "- Barvy jsou znaky, bambusy a kruhy, s čísly 1–9. V jedné postupce se barvy nemíchají. Jedničky a devítky jsou krajní kameny, čísla 2–8 prostřední."
+        },
+        {
+          "cs": "- Čestné kameny jsou větry Východ, Jih, Západ a Sever a draci bílý, zelený a červený. Nemají číslo a netvoří postupky."
+        },
+        {
+          "cs": "- Chow neboli chi jsou tři po sobě jdoucí čísla stejné barvy, například bambusy 3, 4 a 5. Bambus 3, kruh 4 a bambus 5 chow netvoří; ani čísla 8, 9 a 1 stejné barvy."
+        },
+        {
+          "cs": "- Pung, také pong či pon, jsou tři stejné kameny, například tři červení draci. Tři pětky různých barev pung netvoří."
+        },
+        {
+          "cs": "- Kong neboli kan jsou čtyři stejné kameny. Musíš jej vyhlásit příslušnou volbou; samotné držení čtyř kusů kong nevyhlásí. Počítá se jako jedna sestava a následuje náhradní dobrání."
+        },
+        {
+          "cs": "- Pár jsou dva stejné kameny. Sestava je chow, pung nebo kong. Běžná vítězná ruka potřebuje čtyři sestavy a jeden pár, ne jen několik párů nebo mnoho kamenů jedné barvy."
+        },
+        {
+          "cs": "- Zeď je zásoba kamenů k dobírání. Dobraný kámen přidáš do ruky; odhozením jeden odevzdáš a soupeři jej mohou převzít."
+        },
+        {
+          "cs": "- Zavřená ruka nemá sestavy získané od soupeře. Převzetí chow, pungu nebo otevřeného kongu ji otevře. Sestavy z vlastních kamenů mohou zůstat v ruce. Skrytý kong ruku neotevírá."
+        },
+        {
+          "cs": "- Výhra z dobrání používá právě dobraný kámen. Výhra na odhoz dokončí ruku soupeřovým kamenem. Vyhraj volbou Vyhlásit Mahjong; vítězný kámen nejprve neodhazuj."
+        },
+        {
+          "cs": "- Čekání je druh kamene, který by ruku dokončil. S bambusy 4–5 můžeš čekat na 3 nebo 6. Tenpai znamená, že k úplnému tvaru chybí jeden kámen. K legální výhře musíš splnit i bodovou podmínku varianty."
+        },
+        {
+          "cs": "- Fan jsou jednotky hodnoty ruky za určité vzory a okolnosti výhry. V tomto profilu potřebuješ alespoň 3 fan. Převádějí se na body zápasu; 3 fan tedy neznamenají zisk pouhých 3 bodů."
+        },
+        {
+          "cs": "- Vlastní vítr je tvoje role v rozdání: rozdávající má Východ, dále Jih, Západ a Sever. Vítr kola platí pro celý stůl. Pung vlastního větru nebo větru kola může bodovat; pouhý pár tuto prémii nedává."
+        },
+        {
+          "cs": "- Květiny a roční období jsou bonusové kameny. Hra je sama vyloží a nahradí. Nenahrazují chow, pung ani závěrečný pár a neurčují kola větrů."
+        }
+      ]
+    },
+    {
+      "id": "table_hk_start",
+      "title": {
+        "cs": "Hong Kong — Začátek rozdání"
+      },
+      "paragraphs": [
+        {
+          "cs": "Účty začínají od nuly; výhry body přidávají a prohry odebírají."
+        },
+        {
+          "cs": "Rozdávající začíná se 14 kameny a nejprve odhazuje, ostatní mají 13. V běžném tahu zvol Dobrat kámen a stiskni Enter. Procházení seznamu nic nedobírá. Rozdávající už má kámen navíc a další dobrání na začátku nehledá."
+        }
+      ]
+    },
+    {
+      "id": "table_hk_play",
+      "title": {
+        "cs": "Hong Kong — První tahy krok za krokem"
+      },
+      "paragraphs": [
+        {
+          "cs": "Před prvním odhozem si ruku projdi šipkami nahoru a dolů. Hledej sousední čísla pro chow, stejné kameny pro pungy a jeden pár na konec. Sestavy ponechané v ruce neoznačuješ zvlášť: hra je pozná při vyhlášení výhry."
+        },
+        {
+          "cs": "Když procházíš herní pole, nový vlastní tah zaměří Dobrat kámen. Po dobrání přejde fokus na nový kámen s příslušným označením. Tím se neodhazuje. Šipkami můžeš přejít jinam, nový kámen si nechat a odhodit starý."
+        },
+        {
+          "cs": "Pro odhoz vyber jeden kámen v seznamu povolených odhozů a stiskni Enter. Odevzdáš jen tento kus. Ze tří stejných kamenů ti po odhozu jednoho zůstanou dva."
+        },
+        {
+          "cs": "Po cizím odhozu uslyšíš kámen a dostaneš seznam odpovědí. Pas znamená jen, že tento kámen nechceš; nevzdáváš rozdání. Když všichni dají pas, dobírá další hráč. Než přijde tvoje dobrání, můžeš několikrát odpovídat Pas."
+        },
+        {
+          "cs": "První pole popisuje situaci. Hned za ním jsou všechny dostupné akce: odpovědi, dobrání, Mahjong, kong či Riichi, pokud je varianta používá. Pak následují tvoje kameny. Tab a Shift+Tab mění pole, šipky položku a Enter potvrzuje. Nedostupná akce se nezobrazuje."
+        },
+        {
+          "cs": "Ve Vyložených sestavách najdeš sestavy všech hráčů se jmény vlastníků. Odhozené kameny ukazují, kdo co odhodil. Pomáhají zjistit, co už bylo použito a co mohou soupeři hledat. Čtení těchto polí neprovádí tah."
+        },
+        {
+          "cs": "Dokončí-li kámen ruku splňující podmínky, zvol Mahjong místo odhozu či pasu. Hra ověří tvar i bodové požadavky. Dojde-li dřív zeď, nastane remíza; nejbližší nedokončená ruka tím automaticky nevyhraje."
+        },
+        {
+          "cs": "S přečte průběžné body všech hráčů. M počet kamenů zbývajících k dobrání ve zdi. Jde jen o oznámení: nedobírají, neodhazují, nedávají pas ani neodhalují cizí ruce."
+        },
+        {
+          "cs": "W přečte hodnotu platné výhry: fan nebo han a fu a získané body. Bez platné výhry neuvádí konečnou hodnotu ruky. Před výhrou v riichi nezahrnuje skryté ura-dora, takže konečná hodnota může být vyšší. U čte tvé vyložené sestavy, Shift+U sestavy ostatních a R číslo rozdání, větry a aktuální situaci. V riichi I čte ukazatele a kameny dora, počet tvých dora, hlášení riichi, vklady, honba a tvé omezení furiten. Tyto klávesy pouze čtou informace."
+        }
+      ]
+    },
+    {
+      "id": "table_hand",
+      "title": {
+        "cs": "Hong Kong — Co sestavit pro výhru"
+      },
+      "paragraphs": [
+        {
+          "cs": "Sestav čtyři čou, pungy nebo kongy a pár, včetně vyložených i ponechaných sestav. Čou jsou tři po sobě jdoucí čísla jedné barvy, pung tři stejné kameny, kong čtyři a pár dva. Potřebuješ také 3 fan. Při splnění obou podmínek zvol Vyhlásit Mahjong a stiskni Enter. Úplný přehled bodování je dále; dobrání vhodného kamene rozdání samo neukončí."
+        }
+      ]
+    },
+    {
+      "id": "table_hk_claims",
+      "title": {
+        "cs": "Hong Kong — Přebírání kamenů a vyhlašování kongů"
+      },
+      "paragraphs": [
+        {
+          "cs": "Po odhození jiným hráčem seznam odpovědí nabídne jen povolené možnosti. Pokud kámen nechceš, zvol Pass. Jinak vyber Chow, Pung, Kong nebo ohlášení mahjongu a stiskni Enter. Chow lze převzít jen od hráče bezprostředně před tebou. Pung či kong může využít odhození kteréhokoli soupeře."
+        },
+        {
+          "cs": "Výhra má přednost před převzetím do skupiny; pung a kong mají přednost před chow. Pokud na stejný kámen vyhrává více hráčů, vyhraje první v pořadí za odhazujícím. Hra čeká na všechny požadované odpovědi. Po převzetí chow či pungu odhazuješ bez dobírání a skupina zůstává odkrytá."
+        },
+        {
+          "cs": "Po ohlášení kongu dober náhradní kámen a teprve potom odhazuj. Držíš-li všechny čtyři kopie, můžeš je ohlásit v seznamu skrytých kongů. Čtvrtým kamenem lze také rozšířit odkrytý pung. Před dokončením takového kongu mohou soupeři ohlásit výhru na přidávaný kámen."
+        },
+        {
+          "cs": "Máš dva červené draky a někdo odhodí třetího: Pung jej převezme a vyloží všechny tři. Potom odhodíš bez dobrání. S bambusy 4–5 můžeš vzít 3 nebo 6 do chow jen od hráče bezprostředně před tebou, ne od jiného."
+        }
+      ]
+    },
+    {
+      "id": "table_hk_sets",
+      "title": {
+        "cs": "Hongkong — úplný přehled bodování"
+      },
+      "paragraphs": [
+        {
+          "cs": "Běžná výhra vyžaduje čtyři sestavy a pár a alespoň 3 fan. Sedm párů a třináct sirotků mají jiný tvar. Následuje úplný přehled prémií tohoto vydání; bez uvedeného omezení platí pro otevřenou i zavřenou ruku. Samotné běžné čou, číselný pung ani pár nemají zvláštní prémii."
+        },
+        {
+          "cs": "Slučitelné běžné prémie se sčítají. Malí a velcí tři draci nahrazují body za jednotlivé dračí pungy. U zvláštních rukou od 10 fan se použije jen nejvyšší odpovídající zvláštní prémie, bez běžných bonusů. Zavřená ruka ani čtyři skryté pungy nemají zvláštní prémii. Všech osm bonusových kamenů dává 4 fan a sedm párů 4 fan."
+        }
+      ]
+    },
+    {
+      "id": "table_hk_fan_1",
+      "title": {
+        "cs": "Hong Kong: 1 fan"
+      },
+      "paragraphs": [
+        {
+          "cs": "- 1 fan — Vlastní dobrání výherního kamene."
+        },
+        {
+          "cs": "- 1 fan — Samá čou: čtyři postupky a pár, který může být čestný."
+        },
+        {
+          "cs": "- 1 fan — Pung nebo kong červených draků."
+        },
+        {
+          "cs": "- 1 fan — Pung nebo kong zelených draků."
+        },
+        {
+          "cs": "- 1 fan — Pung nebo kong bílých draků."
+        },
+        {
+          "cs": "- 1 fan — Pung nebo kong vlastního větru."
+        },
+        {
+          "cs": "- 1 fan — Pung nebo kong větru kola; shodný vlastní vítr a vítr kola dávají celkem 2 fan."
+        },
+        {
+          "cs": "- 1 fan — Výhra náhradním kamenem po kongu; počítá se i vlastní dobrání."
+        },
+        {
+          "cs": "- 1 fan — Okradení kongu: výhra na kameni přidávaném k odkrytému pungu."
+        },
+        {
+          "cs": "- 1 fan — Poslední běžné dobrání ze zdi; počítá se i vlastní dobrání."
+        },
+        {
+          "cs": "- 1 fan — Výhra na posledním odhozu po vyčerpání běžné zdi."
+        },
+        {
+          "cs": "- 1 fan — Žádné bonusy: ani květina, ani roční období."
+        },
+        {
+          "cs": "- 1 fan — Vlastní květina: její číslo odpovídá tvému větru."
+        },
+        {
+          "cs": "- 1 fan — Vlastní roční období: jeho číslo odpovídá tvému větru."
+        }
+      ]
+    },
+    {
+      "id": "table_hk_fan_2",
+      "title": {
+        "cs": "Hong Kong: 2 fan"
+      },
+      "paragraphs": [
+        {
+          "cs": "- 2 fan — Všechny čtyři květiny: nahrazují 1 fan za vlastní květinu."
+        },
+        {
+          "cs": "- 2 fan — Všechna čtyři roční období: nahrazují 1 fan za vlastní období."
+        }
+      ]
+    },
+    {
+      "id": "table_hk_fan_3_8",
+      "title": {
+        "cs": "Hong Kong: 3–8 fan"
+      },
+      "paragraphs": [
+        {
+          "cs": "- 3 fan — Samé pungy: čtyři pungy nebo kongy a pár."
+        },
+        {
+          "cs": "- 3 fan — Poloviční barva: jedna číselná barva a čestné kameny, obojí přítomno."
+        },
+        {
+          "cs": "- 4 fan — Sedm párů: čtyři stejné kameny bez vyhlášeného kongu mohou tvořit dva páry."
+        },
+        {
+          "cs": "- 5 fan — Malí tři draci: dva pungy nebo kongy draků a pár třetího; zahrnuje bonusy za pungy draků."
+        },
+        {
+          "cs": "- 7 fan — Čistá barva: jen bambusy, kruhy nebo znaky, bez čestných kamenů."
+        },
+        {
+          "cs": "- 8 fan — Velcí tři draci: pungy nebo kongy všech tří draků; zahrnuje bonusy za pungy draků."
+        }
+      ]
+    },
+    {
+      "id": "table_hk_fan_special",
+      "title": {
+        "cs": "Hong Kong: 10–18 fan"
+      },
+      "paragraphs": [
+        {
+          "cs": "- 10 fan — Malé čtyři větry: tři pungy nebo kongy větrů a pár čtvrtého."
+        },
+        {
+          "cs": "- 10 fan — Samé čestné kameny: platná vítězná ruka pouze z větrů a draků."
+        },
+        {
+          "cs": "- 10 fan — Samé krajní kameny: pouze jedničky a devítky, bez čestných."
+        },
+        {
+          "cs": "- 13 fan — Třináct sirotků: každá jednička a devítka, čtyři větry, tři draci a jeden stejný kámen do páru; zavřená ruka."
+        },
+        {
+          "cs": "- 15 fan — Velké čtyři větry: čtyři pungy nebo kongy větrů a pár."
+        },
+        {
+          "cs": "- 15 fan — Devět bran: skrytý přesný základ 1112345678999 jedné barvy před dobráním nebo převzetím dalšího kamene té barvy."
+        },
+        {
+          "cs": "- 18 fan — Čtyři kongy a pár."
+        }
+      ]
+    },
+    {
+      "id": "table_hk_bonus",
+      "title": {
+        "cs": "Hongkong — květiny a období podle větru"
+      },
+      "paragraphs": [
+        {
+          "cs": "Vlastní květina a období se řídí tvým větrem, ne větrem kola. Číslo 1 je Východ, 2 Jih, 3 Západ, 4 Sever. Celá rodina nahrazuje prémii za vlastní kámen; obě rodiny se bodují zvlášť."
+        },
+        {
+          "cs": "- Východ: květ švestky a jaro."
+        },
+        {
+          "cs": "- Jih: květ orchideje a léto."
+        },
+        {
+          "cs": "- Západ: květ chryzantémy a podzim."
+        },
+        {
+          "cs": "- Sever: květ bambusu a zima."
+        }
+      ]
+    },
+    {
+      "id": "table_hk_payments",
+      "title": {
+        "cs": "Hong Kong — Bodování a výplaty"
+      },
+      "paragraphs": [
+        {
+          "cs": "Základy výplaty: 3 fan — 8 bodů; 4 — 16; 5 — 24; 6 — 32; 7 — 48; 8 a více — 64. Ruka může přesáhnout 8 fan, ale základ výplaty už neroste."
+        },
+        {
+          "cs": "Při výhře z odhozu platí odhazující dva základy, ostatní soupeři po jednom. Při vlastním dobrání platí každý soupeř dva základy."
+        },
+        {
+          "cs": "Nebeská ani pozemská ruka se při hře nyní nepřiznávají. Nepřidávej za ně prémii za výhru na začátku rozdání."
+        }
+      ]
+    },
+    {
+      "id": "table_winds",
+      "title": {
+        "cs": "Hong Kong — Rozdání a délka zápasu"
+      },
+      "paragraphs": [
+        {
+          "cs": "Výchozí zápas má čtyři kola větrů: Východ, Jih, Západ a Sever. V každém všichni dokončí své rozdávání, tedy nejméně šestnáct rozdání. Platby se sčítají od nuly; jedno vyhrané rozdání nemusí vyhrát zápas."
+        },
+        {
+          "cs": "Rozdávající opakuje po vlastní výhře i každé remíze. Východ proto trvá nejméně čtyři rozdání, někdy více. Čtyři kola větrů jsou Východ, Jih, Západ a Sever: nejméně 16 rozdání. Roční období jsou bonusové kameny, ne tato kola."
+        },
+        {
+          "cs": "Po rozdání zkontroluj vítěze, hodnotu a změny bodů. V delším zápase všichni potvrdí připravenost k dalšímu rozdání. Remíza v Hong Kong body za rozdání nemění. Po zvolených kolech vyhraje nejvyšší součet; shodná maxima znamenají remízu."
+        }
+      ]
+    },
+    {
+      "id": "table_hk_variants",
+      "title": {
+        "cs": "Hong Kong — Volba délky hry"
+      },
+      "paragraphs": [
+        {
+          "cs": "Délku volíš v nastavení hry před začátkem. Následující kratší nastavení mění počet rozdání, nikoli pravidla vítězné ruky."
+        },
+        {
+          "cs": "Jedno rozdání končí jednou výhrou nebo remízou po vyčerpání zdi. Východní kolo znamená, že všichni čtyři dokončí své období rozdávání. Rozdávající má vlastní Východ a společný vítr kola je během celé této části také Východ. Není to jeden tah."
+        }
+      ]
+    },
+    {
+      "id": "table_riichi_aim",
+      "title": {
+        "cs": "Riichi — Cíl a podmínky výhry"
+      },
+      "paragraphs": [
+        {
+          "cs": "V základní hře pro čtyři chceš dokončit ruku dřív než soupeři. Obvykle má čtyři sestavy a pár, potřebuje ale i yaku, uznanou podmínku výhry. Samotný úplný tvar bez yaku nemusí vyhrát. Zápas vyhraje nejvyšší konečný účet; další kapitola pojmy vysvětlí."
+        }
+      ]
+    },
+    {
+      "id": "table_riichi_terms",
+      "title": {
+        "cs": "Riichi — Význam pojmů"
+      },
+      "paragraphs": [
+        {
+          "cs": "Hraješ proti ostatním. Ze svých kamenů sestavuješ vítěznou ruku; neodebíráš páry z rozložení jako v solitaire. Ruka jsou tvoje kameny, rozdání je hra od jejich rozdání po výhru nebo remízu. Zápas může mít více rozdání."
+        },
+        {
+          "cs": "- Kámen je jeden kus, například bambus 5. Druh určuje barva a číslo nebo konkrétní vítr či drak. Od každého běžného druhu jsou čtyři kusy."
+        },
+        {
+          "cs": "- Barvy jsou znaky, bambusy a kruhy, s čísly 1–9. V jedné postupce se barvy nemíchají. Jedničky a devítky jsou krajní kameny, čísla 2–8 prostřední."
+        },
+        {
+          "cs": "- Čestné kameny jsou větry Východ, Jih, Západ a Sever a draci bílý, zelený a červený. Nemají číslo a netvoří postupky."
+        },
+        {
+          "cs": "- Chow neboli chi jsou tři po sobě jdoucí čísla stejné barvy, například bambusy 3, 4 a 5. Bambus 3, kruh 4 a bambus 5 chow netvoří; ani čísla 8, 9 a 1 stejné barvy."
+        },
+        {
+          "cs": "- Pung, také pong či pon, jsou tři stejné kameny, například tři červení draci. Tři pětky různých barev pung netvoří."
+        },
+        {
+          "cs": "- Kong neboli kan jsou čtyři stejné kameny. Musíš jej vyhlásit příslušnou volbou; samotné držení čtyř kusů kong nevyhlásí. Počítá se jako jedna sestava a následuje náhradní dobrání."
+        },
+        {
+          "cs": "- Pár jsou dva stejné kameny. Sestava je chow, pung nebo kong. Běžná vítězná ruka potřebuje čtyři sestavy a jeden pár, ne jen několik párů nebo mnoho kamenů jedné barvy."
+        },
+        {
+          "cs": "- Zeď je zásoba kamenů k dobírání. Dobraný kámen přidáš do ruky; odhozením jeden odevzdáš a soupeři jej mohou převzít."
+        },
+        {
+          "cs": "- Zavřená ruka nemá sestavy získané od soupeře. Převzetí chow, pungu nebo otevřeného kongu ji otevře. Sestavy z vlastních kamenů mohou zůstat v ruce. Skrytý kong ruku neotevírá."
+        },
+        {
+          "cs": "- Výhra z dobrání používá právě dobraný kámen. Výhra na odhoz dokončí ruku soupeřovým kamenem. Vyhraj volbou Vyhlásit Mahjong; vítězný kámen nejprve neodhazuj."
+        },
+        {
+          "cs": "- Čekání je druh kamene, který by ruku dokončil. S bambusy 4–5 můžeš čekat na 3 nebo 6. Tenpai znamená, že k úplnému tvaru chybí jeden kámen. K legální výhře musíš splnit i bodovou podmínku varianty."
+        },
+        {
+          "cs": "- Yaku je pojmenovaná podmínka opravňující úplnou ruku k výhře. Potřebuješ alespoň jedno. Například dračí pung je yaku, náhodný úplný tvar jím být nemusí."
+        },
+        {
+          "cs": "- Han měří hodnotu yaku a prémií. Fu jsou menší body za stavbu sestav, páru a čekání. Společně určují platbu. Samotné fu potřebné yaku nenahradí."
+        },
+        {
+          "cs": "- Ron je výhra na cizí odhoz, tsumo z vlastního dobrání. Menzen znamená zavřenou ruku. Menzen tsumo tedy je vlastní dobrání se zavřenou rukou a samo tvoří yaku."
+        },
+        {
+          "cs": "- Riichi je vyhlášení zavřené ruky, které chybí jediný kámen. Odložíš vklad 1000 bodů a získáš yaku, ale později už ruku nemůžeš volně měnit."
+        },
+        {
+          "cs": "- Dora je bonusový druh kamene určený ukazatelem. Každý kus přidává han až při skutečném yaku. Samotné dory výhru neumožňují."
+        },
+        {
+          "cs": "- Furiten zakazuje výhru na cizí odhoz. Vzniká kvůli vlastním odhozům nebo odmítnutí vítězného odhozu. Nebrání výhře z vlastního dobrání."
+        },
+        {
+          "cs": "- Honba je počítadlo prémií po remízách a opakování rozdávajícího. Mangan a vyšší limity jsou platební úrovně cenných rukou, nikoli další povinné sestavy."
+        },
+        {
+          "cs": "- Vlastní vítr je tvoje role vůči rozdávajícímu: Východ pro něj, dále Jih, Západ a Sever. Vítr kola platí pro celý stůl. Pung obou bodovaných větrů může bodovat, při jejich shodě jedna sestava splní obě podmínky."
+        }
+      ]
+    },
+    {
+      "id": "table_riichi_start",
+      "title": {
+        "cs": "Riichi — Začátek rozdání"
+      },
+      "paragraphs": [
+        {
+          "cs": "Každý začíná s 30 000 body. Platby a přijaté vklady Riichi tento účet mění."
+        },
+        {
+          "cs": "Rozdávající začíná se 14 kameny a nejprve odhazuje, ostatní mají 13. V běžném tahu zvol Dobrat kámen a stiskni Enter. Procházení seznamu nic nedobírá. Rozdávající už má kámen navíc a další dobrání na začátku nehledá."
+        }
+      ]
+    },
+    {
+      "id": "table_riichi_play",
+      "title": {
+        "cs": "Riichi — První tahy krok za krokem"
+      },
+      "paragraphs": [
+        {
+          "cs": "Před prvním odhozem si ruku projdi šipkami nahoru a dolů. Hledej sousední čísla pro chow, stejné kameny pro pungy a jeden pár na konec. Sestavy ponechané v ruce neoznačuješ zvlášť: hra je pozná při vyhlášení výhry."
+        },
+        {
+          "cs": "Když procházíš herní pole, nový vlastní tah zaměří Dobrat kámen. Po dobrání přejde fokus na nový kámen s příslušným označením. Tím se neodhazuje. Šipkami můžeš přejít jinam, nový kámen si nechat a odhodit starý."
+        },
+        {
+          "cs": "Pro odhoz vyber jeden kámen v seznamu povolených odhozů a stiskni Enter. Odevzdáš jen tento kus. Ze tří stejných kamenů ti po odhozu jednoho zůstanou dva."
+        },
+        {
+          "cs": "Po cizím odhozu uslyšíš kámen a dostaneš seznam odpovědí. Pas znamená jen, že tento kámen nechceš; nevzdáváš rozdání. Když všichni dají pas, dobírá další hráč. Než přijde tvoje dobrání, můžeš několikrát odpovídat Pas."
+        },
+        {
+          "cs": "První pole popisuje situaci. Hned za ním jsou všechny dostupné akce: odpovědi, dobrání, Mahjong, kong či Riichi, pokud je varianta používá. Pak následují tvoje kameny. Tab a Shift+Tab mění pole, šipky položku a Enter potvrzuje. Nedostupná akce se nezobrazuje."
+        },
+        {
+          "cs": "Ve Vyložených sestavách najdeš sestavy všech hráčů se jmény vlastníků. Odhozené kameny ukazují, kdo co odhodil. Pomáhají zjistit, co už bylo použito a co mohou soupeři hledat. Čtení těchto polí neprovádí tah."
+        },
+        {
+          "cs": "Dokončí-li kámen ruku splňující podmínky, zvol Mahjong místo odhozu či pasu. Hra ověří tvar i bodové požadavky. Dojde-li dřív zeď, nastane remíza; nejbližší nedokončená ruka tím automaticky nevyhraje."
+        },
+        {
+          "cs": "S přečte průběžné body všech hráčů. M počet kamenů zbývajících k dobrání ve zdi. Jde jen o oznámení: nedobírají, neodhazují, nedávají pas ani neodhalují cizí ruce."
+        },
+        {
+          "cs": "W přečte hodnotu platné výhry: fan nebo han a fu a získané body. Bez platné výhry neuvádí konečnou hodnotu ruky. Před výhrou v riichi nezahrnuje skryté ura-dora, takže konečná hodnota může být vyšší. U čte tvé vyložené sestavy, Shift+U sestavy ostatních a R číslo rozdání, větry a aktuální situaci. V riichi I čte ukazatele a kameny dora, počet tvých dora, hlášení riichi, vklady, honba a tvé omezení furiten. Tyto klávesy pouze čtou informace."
+        }
+      ]
+    },
+    {
+      "id": "table_riichi_build",
+      "title": {
+        "cs": "Riichi — Co sestavit pro výhru"
+      },
+      "paragraphs": [
+        {
+          "cs": "Běžný tvar jsou čtyři sestavy a pár. Alternativami jsou sedm různých párů a třináct sirotků. Výhra vyžaduje jaku; samotné dora a fu nestačí. Při platné výhře zvol Vyhlásit Mahjong a stiskni Enter. Přehledy dále uvádějí všechna přiznávaná jaku a hodnoty fu."
+        }
+      ]
+    },
+    {
+      "id": "table_riichi_claims",
+      "title": {
+        "cs": "Riichi — Přebírání kamenů a vyhlašování kongů"
+      },
+      "paragraphs": [
+        {
+          "cs": "Po odhození jiným hráčem seznam odpovědí nabídne jen povolené možnosti. Pokud kámen nechceš, zvol Pass. Jinak vyber Chow, Pung, Kong nebo ohlášení mahjongu a stiskni Enter. Chow lze převzít jen od hráče bezprostředně před tebou. Pung či kong může využít odhození kteréhokoli soupeře."
+        },
+        {
+          "cs": "Výhra má přednost před převzetím do skupiny; pung a kong mají přednost před chow. Pokud na stejný kámen vyhrává více hráčů, vyhraje první v pořadí za odhazujícím. Hra čeká na všechny požadované odpovědi. Po převzetí chow či pungu odhazuješ bez dobírání a skupina zůstává odkrytá."
+        },
+        {
+          "cs": "Po ohlášení kongu dober náhradní kámen a teprve potom odhazuj. Držíš-li všechny čtyři kopie, můžeš je ohlásit v seznamu skrytých kongů. Čtvrtým kamenem lze také rozšířit odkrytý pung. Před dokončením takového kongu mohou soupeři ohlásit výhru na přidávaný kámen."
+        },
+        {
+          "cs": "Otevření může zrušit plánované yaku. Riichi i zavřené vlastní dobrání vyžadují zavřenou ruku, dračí pung boduje i otevřený. Před převzetím si rozmysli zbývající yaku."
+        }
+      ]
+    },
+    {
+      "id": "table_riichi",
+      "title": {
+        "cs": "Riichi — vyhlášení připravenosti, dora a furiten"
+      },
+      "paragraphs": [
+        {
+          "cs": "Pokud skryté ruce chybí jediný kámen k výhře, seznam Riichi nabídne odhození pro ohlášení připravenosti. Vyber kámen a stiskni Enter. Přijaté ohlášení vloží na stůl 1 000 bodů. Potom musíš odhodit dobraný kámen, pokud nevyhráváš; kong je dovolen jen při zachování všech požadovaných výkladů ruky. Vítěz získá vklady; nevyzvednutý vklad přechází do dalšího rozdání."
+        },
+        {
+          "cs": "Furiten zakazuje výhru na odhození, jestliže některý z vítězných kamenů leží mezi tvými vlastními odhozenými kameny. Odmítnutí platné výhry na cizí kámen rovněž dočasně blokuje takové výhry; po ohlášení Riichi trvá zákaz do konce rozdání. Stále můžeš vyhrát vlastním dobráním."
+        },
+        {
+          "cs": "Příklad furiten: čekáš na bambus 3 nebo 6, ale dříve jsi odhodil 3. Výhra na cizí odhoz je blokována i na 6, nejen na odhozenou 3. Vlastní dobrání 3 či 6 stále může vyhrát."
+        }
+      ]
+    },
+    {
+      "id": "table_yaku",
+      "title": {
+        "cs": "Riichi — úplný přehled jaku a han"
+      },
+      "paragraphs": [
+        {
+          "cs": "Riichi vyžaduje platnou ruku a alespoň jedno jaku. Níže jsou všechna běžná jaku přiznávaná v tomto vydání s hodnotami zavřené a otevřené ruky. Skrytý kong ruku neotevírá. Pung dokončený výherním cizím odhozem není při hodnocení skrytý."
+        },
+        {
+          "cs": "- Riichi: zavřená připravená ruka a přijaté vyhlášení s vkladem 1000 bodů. Pouze zavřená: 1 han."
+        },
+        {
+          "cs": "- Dvojité riichi: vyhlášení v prvním nepřerušeném oběhu; nahrazuje běžné riichi. Pouze zavřená: 2 han."
+        },
+        {
+          "cs": "- Ippatsu: výhra v prvním nepřerušeném oběhu po riichi. Pouze zavřená: 1 han."
+        },
+        {
+          "cs": "- Menzen tsumo: vlastní dobrání se zavřenou rukou. Pouze zavřená: 1 han."
+        },
+        {
+          "cs": "- Tanyao: pouze čísla 2 až 8, bez čestných kamenů. Zavřená: 1 han; otevřená: 1 han."
+        },
+        {
+          "cs": "- Yakuhai: za každý pung nebo kong draků zvlášť. Zavřená: 1 han; otevřená: 1 han."
+        },
+        {
+          "cs": "- Pung nebo kong vlastního větru. Zavřená: 1 han; otevřená: 1 han."
+        },
+        {
+          "cs": "- Pung nebo kong větru kola; při shodě s vlastním větrem celkem 2 han. Zavřená: 1 han; otevřená: 1 han."
+        },
+        {
+          "cs": "- Haitei: výhra posledním běžným dobráním ze zdi. Zavřená: 1 han; otevřená: 1 han."
+        },
+        {
+          "cs": "- Houtei: výhra na posledním odhozu. Zavřená: 1 han; otevřená: 1 han."
+        },
+        {
+          "cs": "- Rinshan: výhra náhradním kamenem po kongu. Zavřená: 1 han; otevřená: 1 han."
+        },
+        {
+          "cs": "- Chankan: okradení kongu. Zavřená: 1 han; otevřená: 1 han."
+        },
+        {
+          "cs": "- Pinfu: čtyři čou, nebodovaný pár a oboustranné čekání. Pouze zavřená: 1 han."
+        },
+        {
+          "cs": "- Iipeikou: dvě totožná čou jedné barvy. Pouze zavřená: 1 han."
+        },
+        {
+          "cs": "- Ryanpeikou: dva páry totožných čou; nahrazuje iipeikou. Pouze zavřená: 3 han."
+        },
+        {
+          "cs": "- Chiitoitsu: sedm různých párů; čtyři stejné kameny netvoří dva páry. Pouze zavřená: 2 han."
+        },
+        {
+          "cs": "- Toitoi: čtyři pungy nebo kongy a pár. Zavřená: 2 han; otevřená: 2 han."
+        },
+        {
+          "cs": "- Sanankou: tři skryté pungy nebo kongy; čtvrtá sestava může být odkrytá. Zavřená: 2 han; otevřená: 2 han."
+        },
+        {
+          "cs": "- Sankantsu: tři kongy. Zavřená: 2 han; otevřená: 2 han."
+        },
+        {
+          "cs": "- Shousangen: dva pungy nebo kongy draků a pár třetího; počítají se i obě dračí yakuhai. Zavřená: 2 han; otevřená: 2 han."
+        },
+        {
+          "cs": "- Sanshoku doujun: stejné čou ve všech třech barvách. Zavřená: 2 han; otevřená: 1 han."
+        },
+        {
+          "cs": "- Sanshoku doukou: pungy stejného čísla ve třech barvách. Zavřená: 2 han; otevřená: 2 han."
+        },
+        {
+          "cs": "- Ittsu: čou 123, 456 a 789 jedné barvy. Zavřená: 2 han; otevřená: 1 han."
+        },
+        {
+          "cs": "- Chanta: každá sestava i pár obsahují krajní nebo čestný kámen; přítomna čou i čestné kameny. Zavřená: 2 han; otevřená: 1 han."
+        },
+        {
+          "cs": "- Junchan: každá sestava i pár obsahují 1 nebo 9; jsou čou, nejsou čestné kameny. Zavřená: 3 han; otevřená: 2 han."
+        },
+        {
+          "cs": "- Honroutou: pouze krajní a čestné kameny. Zavřená: 2 han; otevřená: 2 han."
+        },
+        {
+          "cs": "- Honitsu: jedna číselná barva a čestné kameny. Zavřená: 3 han; otevřená: 2 han."
+        },
+        {
+          "cs": "- Chinitsu: jedna číselná barva bez čestných kamenů. Zavřená: 6 han; otevřená: 5 han."
+        }
+      ]
+    },
+    {
+      "id": "table_riichi_dora",
+      "title": {
+        "cs": "Riichi — další han za dora"
+      },
+      "paragraphs": [
+        {
+          "cs": "Dora přidávají 1 han za každý vlastní kámen dora, ale pouze ruce se skutečným jaku. Dora nejsou jaku. Ukazatel určuje další kámen v cyklu; počítá se každá kopie v ruce i vlastních sestavách. Po přijatém riichi mohou při konečné výhře přibýt skryté ura-dora; náhled před výhrou je neodhaluje."
+        }
+      ]
+    },
+    {
+      "id": "table_riichi_yakuman",
+      "title": {
+        "cs": "Riichi — úplný přehled yakumanů"
+      },
+      "paragraphs": [
+        {
+          "cs": "Každá položka níže dává 1 yakuman místo běžných han a fu. Různé slučitelné yakumany se mohou sčítat. Toto vydání nezdvojuje yakuman za zvláštní čekání ani za velké čtyři větry."
+        },
+        {
+          "cs": "- 1 yakuman — Třináct sirotků: všechny krajní a čestné kameny a jeden navíc; zavřená ruka."
+        },
+        {
+          "cs": "- 1 yakuman — Čtyři skryté pungy nebo kongy: výhra z odhozu musí doplnit pár."
+        },
+        {
+          "cs": "- 1 yakuman — Velcí tři draci: pungy nebo kongy všech tří draků."
+        },
+        {
+          "cs": "- 1 yakuman — Velké čtyři větry: čtyři pungy nebo kongy větrů."
+        },
+        {
+          "cs": "- 1 yakuman — Malé čtyři větry: tři pungy nebo kongy větrů a pár čtvrtého."
+        },
+        {
+          "cs": "- 1 yakuman — Samé čestné kameny: pouze větry a draci."
+        },
+        {
+          "cs": "- 1 yakuman — Samé krajní kameny: pouze jedničky a devítky."
+        },
+        {
+          "cs": "- 1 yakuman — Samé zelené: pouze bambusy 2, 3, 4, 6, 8 a zelení draci."
+        },
+        {
+          "cs": "- 1 yakuman — Čtyři kongy a pár."
+        },
+        {
+          "cs": "- 1 yakuman — Devět bran: zavřená jednobarevná ruka, 1112345678999 a další kámen té barvy."
+        },
+        {
+          "cs": "Nebeská ani pozemská ruka se při hře nyní nepřiznávají. Nepřidávej za ně prémii za výhru na začátku rozdání."
+        }
+      ]
+    },
+    {
+      "id": "table_fu",
+      "title": {
+        "cs": "Riichi: fu za sestavy a čekání"
+      },
+      "paragraphs": [
+        {
+          "cs": "Han vyjadřují hodnotu yaku a prémií, fu hodnotí stavbu ruky. Chow dává 0 fu. Běžný pár také 0; pár draků, vlastního větru nebo větru kola dává 2 fu. Pokud je stejný vítr zároveň vlastní i větrem kola, tato hra stále přidá jen 2 fu."
+        },
+        {
+          "cs": "U pungů a kongů záleží na druhu kamenů a na tom, zda jsou otevřené:"
+        },
+        {
+          "cs": "- Pung čísel 2–8: otevřený 2 fu, skrytý 4 fu."
+        },
+        {
+          "cs": "- Pung jedniček, devítek nebo čestných kamenů: otevřený 4 fu, skrytý 8 fu."
+        },
+        {
+          "cs": "- Kong čísel 2–8: otevřený 8 fu, skrytý 16 fu."
+        },
+        {
+          "cs": "- Kong jedniček, devítek nebo čestných kamenů: otevřený 16 fu, skrytý 32 fu."
+        },
+        {
+          "cs": "Pung dokončený vítězným cizím odhozem se pro fu počítá jako otevřený. Ostatní pungy v ruce zůstávají skryté. Přidání čtvrtého kamene k otevřenému pungu vytvoří otevřený kong."
+        },
+        {
+          "cs": "Běžný výpočet začíná na 20 fu. Výhra na odhoz se zavřenou rukou přidává 10, vlastní dobrání 2. Čekání na pár, prostředek nebo okraj postupky přidává 2 fu. Okraj znamená 3 k 1–2 nebo 7 k 8–9; prostředek například 5 k 4–6. Oboustranné čekání, například 3 nebo 6 k 4–5, fu nepřidává."
+        },
+        {
+          "cs": "Součet zaokrouhli nahoru na celé desítky: z 32 je 40 fu. Sedm párů má vždy 25 fu. Pinfu z vlastního dobrání má 20 fu bez dalších 2 za dobrání. Jiná ruka, která by měla jen 20, dostane nejméně 30 fu."
+        },
+        {
+          "cs": "Například základ 20, zavřená výhra na odhoz 10, skrytý pung pětek 4 a pár draků 2 dávají 36, tedy 40 fu. Stále potřebuješ yaku: samotné fu výhru neumožní."
+        }
+      ]
+    },
+    {
+      "id": "table_riichi_payments",
+      "title": {
+        "cs": "Riichi: převod han a fu na body"
+      },
+      "paragraphs": [
+        {
+          "cs": "U běžné výhry je základ fu krát 2 umocněné na han plus 2, nejvýše 2000. Při 1 han a 30 fu je to 30 krát 8, tedy 240. Každá konečná platba se zaokrouhluje nahoru na stovky."
+        },
+        {
+          "cs": "Na odhoz dostane nerozdávající čtyřnásobek základu od odhazujícího, rozdávající šestinásobek. Při vlastním dobrání dostane nerozdávající dva základy od rozdávajícího a po jednom od ostatních. Vyhraje-li rozdávající, každý platí dva základy."
+        },
+        {
+          "cs": "Při 1 han 30 fu bez prémií vyhraje nerozdávající 1000 na odhoz, nebo 500 od rozdávajícího a po 300 od ostatních z dobrání, celkem 1100. Rozdávající dostane 1500 na odhoz nebo po 500 od každého, také 1500."
+        },
+        {
+          "cs": "- Mangan: 5 han nebo dosažení limitu základu; zde také 3 han 60 fu a 4 han 30 fu. Na odhoz dostane nerozdávající 8000, rozdávající 12 000."
+        },
+        {
+          "cs": "- Haneman: 6–7 han, na odhoz 12 000 nebo 18 000."
+        },
+        {
+          "cs": "- Baiman: 8–10 han, 16 000 nebo 24 000."
+        },
+        {
+          "cs": "- Sanbaiman: 11–12 han, 24 000 nebo 36 000."
+        },
+        {
+          "cs": "- Yakuman nebo alespoň 13 han: 32 000 nebo 48 000. Více slučitelných yakumanů tuto platbu násobí."
+        },
+        {
+          "cs": "Každé honba přidává 300 k platbě na odhoz nebo po 100 od každého soupeře při dobrání. Vklady Riichi dostane vítěz navíc. Honba roste po remíze nebo opakování rozdávajícího a po výhře jiného hráče se vynuluje."
+        }
+      ]
+    },
+    {
+      "id": "table_riichi_match",
+      "title": {
+        "cs": "Riichi — Rozdání a délka zápasu"
+      },
+      "paragraphs": [
+        {
+          "cs": "Výchozí hra je pro čtyři, každý má 30 000 bodů a hrají se Východ a Jih. Každý dokončí rozdávání v obou kolech: nejméně osm rozdání, s opakováním více. Platby i přijaté vklady Riichi mění průběžný účet."
+        },
+        {
+          "cs": "Rozdávající opakuje po vlastní výhře nebo remíze ze zdi, pokud má tenpai."
+        },
+        {
+          "cs": "Při remíze ze zdi se 3000 bodů převádí od nepřipravených k tenpai, pokud nejsou připraveni všichni nebo nikdo. Potom každý potvrdí další rozdání. Zápas trvá vybraná kola; záporný účet ani vedení posledního rozdávajícího jej zde nezkrátí. Nejvyšší konečný účet vítězí, shodná maxima remizují."
+        }
+      ]
+    },
+    {
+      "id": "table_riichi_variants",
+      "title": {
+        "cs": "Riichi — hra ve třech a délka zápasu"
+      },
+      "paragraphs": [
+        {
+          "cs": "Délku volíš v nastavení hry před začátkem. Následující kratší nastavení mění počet rozdání, nikoli pravidla vítězné ruky."
+        },
+        {
+          "cs": "Jedno rozdání končí výhrou nebo remízou po zdi. Východní kolo dá každému období rozdávání: nejméně čtyři rozdání ve čtyřech nebo tři v sanmě. Východ a Jih jsou dvě kola: nejméně osm nebo šest. Rozdávající opakuje po výhře či remíze v tenpai, takže může být rozdání více."
+        },
+        {
+          "cs": "Vlastní větry jdou od rozdávajícího Východ, Jih, Západ a ve čtyřech Sever. Vítr kola zůstává Východ, dokud všichni nedokončí rozdávání, pak je v delším zápase Jih. Bodované větry se tak mohou změnit. Sanma odstraňuje znaky 2–8 a zde nemá samostatné vykládání Severu."
+        },
+        {
+          "cs": "V sanmě nelze přebírat chow, ale postupky z vlastních kamenů tvořit můžeš."
+        },
+        {
+          "cs": "V sanmě chybějící čtvrtý hráč neplatí a jeho podíl se nepřenáší na ostatní. Vlastní dobrání tak může přinést méně než ve čtyřech. Při remíze se mezi připravené a nepřipravené dělí 2000 místo 3000 bodů."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_aim",
+      "title": {
+        "cs": "MCR — Cíl a podmínky výhry"
+      },
+      "paragraphs": [
+        {
+          "cs": "Čtyři hráči chtějí jako první dokončit vítěznou ruku. Běžný tvar jsou čtyři sestavy a pár nejméně za 8 fan bez květin. Fan měří slučitelné bodové vzory. Výhra rozdání přinese platbu, zápas vyhraje nejvyšší celkový účet."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_terms",
+      "title": {
+        "cs": "MCR — Význam pojmů"
+      },
+      "paragraphs": [
+        {
+          "cs": "Hraješ proti ostatním. Ze svých kamenů sestavuješ vítěznou ruku; neodebíráš páry z rozložení jako v solitaire. Ruka jsou tvoje kameny, rozdání je hra od jejich rozdání po výhru nebo remízu. Zápas může mít více rozdání."
+        },
+        {
+          "cs": "- Kámen je jeden kus, například bambus 5. Druh určuje barva a číslo nebo konkrétní vítr či drak. Od každého běžného druhu jsou čtyři kusy."
+        },
+        {
+          "cs": "- Barvy jsou znaky, bambusy a kruhy, s čísly 1–9. V jedné postupce se barvy nemíchají. Jedničky a devítky jsou krajní kameny, čísla 2–8 prostřední."
+        },
+        {
+          "cs": "- Čestné kameny jsou větry Východ, Jih, Západ a Sever a draci bílý, zelený a červený. Nemají číslo a netvoří postupky."
+        },
+        {
+          "cs": "- Chow neboli chi jsou tři po sobě jdoucí čísla stejné barvy, například bambusy 3, 4 a 5. Bambus 3, kruh 4 a bambus 5 chow netvoří; ani čísla 8, 9 a 1 stejné barvy."
+        },
+        {
+          "cs": "- Pung, také pong či pon, jsou tři stejné kameny, například tři červení draci. Tři pětky různých barev pung netvoří."
+        },
+        {
+          "cs": "- Kong neboli kan jsou čtyři stejné kameny. Musíš jej vyhlásit příslušnou volbou; samotné držení čtyř kusů kong nevyhlásí. Počítá se jako jedna sestava a následuje náhradní dobrání."
+        },
+        {
+          "cs": "- Pár jsou dva stejné kameny. Sestava je chow, pung nebo kong. Běžná vítězná ruka potřebuje čtyři sestavy a jeden pár, ne jen několik párů nebo mnoho kamenů jedné barvy."
+        },
+        {
+          "cs": "- Zeď je zásoba kamenů k dobírání. Dobraný kámen přidáš do ruky; odhozením jeden odevzdáš a soupeři jej mohou převzít."
+        },
+        {
+          "cs": "- Zavřená ruka nemá sestavy získané od soupeře. Převzetí chow, pungu nebo otevřeného kongu ji otevře. Sestavy z vlastních kamenů mohou zůstat v ruce. Skrytý kong ruku neotevírá."
+        },
+        {
+          "cs": "- Výhra z dobrání používá právě dobraný kámen. Výhra na odhoz dokončí ruku soupeřovým kamenem. Vyhraj volbou Vyhlásit Mahjong; vítězný kámen nejprve neodhazuj."
+        },
+        {
+          "cs": "- Čekání je druh kamene, který by ruku dokončil. S bambusy 4–5 můžeš čekat na 3 nebo 6. Tenpai znamená, že k úplnému tvaru chybí jeden kámen. K legální výhře musíš splnit i bodovou podmínku varianty."
+        },
+        {
+          "cs": "- MCR znamená Mahjong Competition Rules. Fan měří hodnotu bodovaných vzorů. Potřebuješ nejméně 8 fan bez květin. Z fan se počítá platba; nejsou totéž co součet bodů zápasu."
+        },
+        {
+          "cs": "- Bodový vzor popisuje vlastnost celé ruky či sestav. Některé se kombinují, jiné zahrnují menší vzor a jeho další body vylučují. Nesčítej všechny názvy, které zdánlivě sedí."
+        },
+        {
+          "cs": "- Květiny a roční období se automaticky vyloží a nahradí. Každé přidá 1 fan k platné výhře, ale nepomůže dosáhnout povinných 8. Sedm fan s květinou nestačí."
+        },
+        {
+          "cs": "- Vlastní vítr je role vůči rozdávajícímu, vítr kola společný všem. Pung vlastního větru či větru kola je bodový vzor. Roční období jsou bonusové kameny, ne čtyři kola větrů."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_start",
+      "title": {
+        "cs": "MCR — Začátek rozdání"
+      },
+      "paragraphs": [
+        {
+          "cs": "Účty začínají od nuly; výhry body přidávají a prohry odebírají."
+        },
+        {
+          "cs": "Rozdávající začíná se 14 kameny a nejprve odhazuje, ostatní mají 13. V běžném tahu zvol Dobrat kámen a stiskni Enter. Procházení seznamu nic nedobírá. Rozdávající už má kámen navíc a další dobrání na začátku nehledá."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_play",
+      "title": {
+        "cs": "MCR — První tahy krok za krokem"
+      },
+      "paragraphs": [
+        {
+          "cs": "Před prvním odhozem si ruku projdi šipkami nahoru a dolů. Hledej sousední čísla pro chow, stejné kameny pro pungy a jeden pár na konec. Sestavy ponechané v ruce neoznačuješ zvlášť: hra je pozná při vyhlášení výhry."
+        },
+        {
+          "cs": "Když procházíš herní pole, nový vlastní tah zaměří Dobrat kámen. Po dobrání přejde fokus na nový kámen s příslušným označením. Tím se neodhazuje. Šipkami můžeš přejít jinam, nový kámen si nechat a odhodit starý."
+        },
+        {
+          "cs": "Pro odhoz vyber jeden kámen v seznamu povolených odhozů a stiskni Enter. Odevzdáš jen tento kus. Ze tří stejných kamenů ti po odhozu jednoho zůstanou dva."
+        },
+        {
+          "cs": "Po cizím odhozu uslyšíš kámen a dostaneš seznam odpovědí. Pas znamená jen, že tento kámen nechceš; nevzdáváš rozdání. Když všichni dají pas, dobírá další hráč. Než přijde tvoje dobrání, můžeš několikrát odpovídat Pas."
+        },
+        {
+          "cs": "První pole popisuje situaci. Hned za ním jsou všechny dostupné akce: odpovědi, dobrání, Mahjong, kong či Riichi, pokud je varianta používá. Pak následují tvoje kameny. Tab a Shift+Tab mění pole, šipky položku a Enter potvrzuje. Nedostupná akce se nezobrazuje."
+        },
+        {
+          "cs": "Ve Vyložených sestavách najdeš sestavy všech hráčů se jmény vlastníků. Odhozené kameny ukazují, kdo co odhodil. Pomáhají zjistit, co už bylo použito a co mohou soupeři hledat. Čtení těchto polí neprovádí tah."
+        },
+        {
+          "cs": "Dokončí-li kámen ruku splňující podmínky, zvol Mahjong místo odhozu či pasu. Hra ověří tvar i bodové požadavky. Dojde-li dřív zeď, nastane remíza; nejbližší nedokončená ruka tím automaticky nevyhraje."
+        },
+        {
+          "cs": "S přečte průběžné body všech hráčů. M počet kamenů zbývajících k dobrání ve zdi. Jde jen o oznámení: nedobírají, neodhazují, nedávají pas ani neodhalují cizí ruce."
+        },
+        {
+          "cs": "W přečte hodnotu platné výhry: fan nebo han a fu a získané body. Bez platné výhry neuvádí konečnou hodnotu ruky. Před výhrou v riichi nezahrnuje skryté ura-dora, takže konečná hodnota může být vyšší. U čte tvé vyložené sestavy, Shift+U sestavy ostatních a R číslo rozdání, větry a aktuální situaci. V riichi I čte ukazatele a kameny dora, počet tvých dora, hlášení riichi, vklady, honba a tvé omezení furiten. Tyto klávesy pouze čtou informace."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_build",
+      "title": {
+        "cs": "MCR — Co sestavit pro výhru"
+      },
+      "paragraphs": [
+        {
+          "cs": "Běžná ruka má čtyři sestavy a pár; MCR dovoluje také sedm párů, třináct sirotků a pletené ruce popsané v přehledu. Potřebuješ alespoň 8 fan bez květin. Při splnění podmínek zvol Vyhlásit Mahjong a stiskni Enter. Každá položka má název, hodnotu a podmínku odkrytí."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_claims",
+      "title": {
+        "cs": "MCR — Přebírání kamenů a vyhlašování kongů"
+      },
+      "paragraphs": [
+        {
+          "cs": "Po odhození jiným hráčem seznam odpovědí nabídne jen povolené možnosti. Pokud kámen nechceš, zvol Pass. Jinak vyber Chow, Pung, Kong nebo ohlášení mahjongu a stiskni Enter. Chow lze převzít jen od hráče bezprostředně před tebou. Pung či kong může využít odhození kteréhokoli soupeře."
+        },
+        {
+          "cs": "Výhra má přednost před převzetím do skupiny; pung a kong mají přednost před chow. Pokud na stejný kámen vyhrává více hráčů, vyhraje první v pořadí za odhazujícím. Hra čeká na všechny požadované odpovědi. Po převzetí chow či pungu odhazuješ bez dobírání a skupina zůstává odkrytá."
+        },
+        {
+          "cs": "Po ohlášení kongu dober náhradní kámen a teprve potom odhazuj. Držíš-li všechny čtyři kopie, můžeš je ohlásit v seznamu skrytých kongů. Čtvrtým kamenem lze také rozšířit odkrytý pung. Před dokončením takového kongu mohou soupeři ohlásit výhru na přidávaný kámen."
+        },
+        {
+          "cs": "Máš dva bílé draky a třetí padne: Pung je vyloží a zajistí dračí vzor za 2 fan. Zbytek ruky musí stále pomoci k 8. Převzetí mění i dostupné vzory za zavřenou ruku. Dostupný Pung nezaručuje budoucí minimum."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_sets",
+      "title": {
+        "cs": "MCR — jak číst přehled 81 položek"
+      },
+      "paragraphs": [
+        {
+          "cs": "Následujících 81 položek popisuje bodované prvky MCR. Potřebuješ platný tvar ruky a alespoň 8 fan bez květin. Kong stejného druhu splňuje i požadavek na pung. Číselné barvy jsou znaky, kruhy a bambusy; čestné kameny jsou větry a draci."
+        },
+        {
+          "cs": "Zavřená ruka nemá sestavy převzaté z odhozů; vyhlášený skrytý kong ji neotevře. Pung doplněný výherním cizím odhozem je odkrytý, ostatní ponechané pungy zůstávají skryté. Pletený základ tvoří 147 jedné barvy, 258 druhé a 369 třetí; barvy lze prohodit."
+        },
+        {
+          "cs": "Nesčítej všechny odpovídající názvy bez kontroly výluk. Vyšší vzor může zahrnovat nižší a stejné sestavy nelze libovolně opakovaně použít pro složené prémie. Hra vybírá slučitelné vzory. Čísla ve výlukách odkazují na položky MCR, ne na pořadí tahů."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_fan_88",
+      "title": {
+        "cs": "MCR: 88 fan"
+      },
+      "paragraphs": [
+        {
+          "cs": "- MCR 1: 88 fan — Velké čtyři větry: čtyři pungy větrů. Otevřená i zavřená ruka."
+        },
+        {
+          "cs": "- MCR 2: 88 fan — Velcí tři draci: tři pungy draků. Otevřená i zavřená ruka."
+        },
+        {
+          "cs": "- MCR 3: 88 fan — Samé zelené: pouze bambusy 2, 3, 4, 6, 8 a zelení draci. Otevřená i zavřená ruka."
+        },
+        {
+          "cs": "- MCR 4: 88 fan — Devět bran: skrytý základ 1112345678999 jedné barvy a další kámen stejné barvy. Pouze zavřená ruka."
+        },
+        {
+          "cs": "- MCR 5: 88 fan — Čtyři kongy. Otevřená i zavřená ruka."
+        },
+        {
+          "cs": "- MCR 6: 88 fan — Sedm po sobě jdoucích párů jedné barvy. Pouze zavřená ruka."
+        },
+        {
+          "cs": "- MCR 7: 88 fan — Třináct sirotků: všechny různé krajní a čestné kameny a jeden navíc do páru. Pouze zavřená ruka."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_fan_64",
+      "title": {
+        "cs": "MCR: 64 fan"
+      },
+      "paragraphs": [
+        {
+          "cs": "- MCR 8: 64 fan — Samé krajní kameny: pouze jedničky a devítky. Otevřená i zavřená ruka."
+        },
+        {
+          "cs": "- MCR 9: 64 fan — Malé čtyři větry: tři pungy větrů a pár čtvrtého větru. Otevřená i zavřená ruka."
+        },
+        {
+          "cs": "- MCR 10: 64 fan — Malí tři draci: dva pungy draků a pár třetího draka. Otevřená i zavřená ruka."
+        },
+        {
+          "cs": "- MCR 11: 64 fan — Samé čestné kameny: pouze větry a draci. Otevřená i zavřená ruka."
+        },
+        {
+          "cs": "- MCR 12: 64 fan — Čtyři skryté pungy. Všechny čtyři pungy skryté."
+        },
+        {
+          "cs": "- MCR 13: 64 fan — Čisté krajní čou: 123, 123, 789, 789 a pár 55, vše jedné barvy. Otevřená i zavřená ruka."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_fan_48",
+      "title": {
+        "cs": "MCR: 48 fan"
+      },
+      "paragraphs": [
+        {
+          "cs": "- MCR 14: 48 fan — Čtyři totožná čou jedné barvy. Otevřená i zavřená ruka."
+        },
+        {
+          "cs": "- MCR 15: 48 fan — Čtyři po sobě jdoucí číselné pungy jedné barvy. Otevřená i zavřená ruka."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_fan_32",
+      "title": {
+        "cs": "MCR: 32 fan"
+      },
+      "paragraphs": [
+        {
+          "cs": "- MCR 16: 32 fan — Čtyři posunutá čou jedné barvy: vždy o 1 nebo vždy o 2. Otevřená i zavřená ruka."
+        },
+        {
+          "cs": "- MCR 17: 32 fan — Tři kongy. Otevřená i zavřená ruka."
+        },
+        {
+          "cs": "- MCR 18: 32 fan — Pouze krajní a čestné kameny, oba druhy přítomny. Otevřená i zavřená ruka."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_fan_24",
+      "title": {
+        "cs": "MCR: 24 fan"
+      },
+      "paragraphs": [
+        {
+          "cs": "- MCR 19: 24 fan — Sedm párů. Pouze zavřená ruka."
+        },
+        {
+          "cs": "- MCR 20: 24 fan — Větší čestné a pletené kameny: všech sedm čestných a sedm různých kamenů z pletené řady. Pouze zavřená ruka."
+        },
+        {
+          "cs": "- MCR 21: 24 fan — Samé sudé pungy: pungy nebo kongy a pár pouze z 2, 4, 6 a 8. Otevřená i zavřená ruka."
+        },
+        {
+          "cs": "- MCR 22: 24 fan — Čistá barva: jedna číselná barva bez čestných kamenů. Otevřená i zavřená ruka."
+        },
+        {
+          "cs": "- MCR 23: 24 fan — Tři totožná čou jedné barvy. Otevřená i zavřená ruka."
+        },
+        {
+          "cs": "- MCR 24: 24 fan — Tři po sobě jdoucí číselné pungy jedné barvy. Otevřená i zavřená ruka."
+        },
+        {
+          "cs": "- MCR 25: 24 fan — Pouze čísla 7 až 9. Otevřená i zavřená ruka."
+        },
+        {
+          "cs": "- MCR 26: 24 fan — Pouze čísla 4 až 6. Otevřená i zavřená ruka."
+        },
+        {
+          "cs": "- MCR 27: 24 fan — Pouze čísla 1 až 3. Otevřená i zavřená ruka."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_fan_16",
+      "title": {
+        "cs": "MCR: 16 fan"
+      },
+      "paragraphs": [
+        {
+          "cs": "- MCR 28: 16 fan — Čistá řada: 123, 456 a 789 jedné barvy. Otevřená i zavřená ruka."
+        },
+        {
+          "cs": "- MCR 29: 16 fan — Krajní čou tří barev: 123 a 789 ve dvou barvách, pár 55 ve třetí. Otevřená i zavřená ruka."
+        },
+        {
+          "cs": "- MCR 30: 16 fan — Tři posunutá čou jedné barvy, vždy o 1 nebo vždy o 2. Otevřená i zavřená ruka."
+        },
+        {
+          "cs": "- MCR 31: 16 fan — Každá sestava i pár obsahují číselnou pětku. Otevřená i zavřená ruka."
+        },
+        {
+          "cs": "- MCR 32: 16 fan — Tři pungy stejného čísla, po jednom v každé barvě. Otevřená i zavřená ruka."
+        },
+        {
+          "cs": "- MCR 33: 16 fan — Tři skryté pungy. Tyto tři pungy skryté; čtvrtá sestava může být odkrytá."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_fan_12",
+      "title": {
+        "cs": "MCR: 12 fan"
+      },
+      "paragraphs": [
+        {
+          "cs": "- MCR 34: 12 fan — Menší čestné a pletené kameny: 14 různých kamenů ze sedmi čestných a devíti pletených. Pouze zavřená ruka."
+        },
+        {
+          "cs": "- MCR 35: 12 fan — Pletená řada: 147, 258 a 369, každá skupina jiné barvy, plus sestava a pár. Devět pletených kamenů skrytých; další sestava může být odkrytá."
+        },
+        {
+          "cs": "- MCR 36: 12 fan — Pouze čísla 6 až 9. Otevřená i zavřená ruka."
+        },
+        {
+          "cs": "- MCR 37: 12 fan — Pouze čísla 1 až 4. Otevřená i zavřená ruka."
+        },
+        {
+          "cs": "- MCR 38: 12 fan — Tři pungy různých větrů. Otevřená i zavřená ruka."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_fan_8",
+      "title": {
+        "cs": "MCR: 8 fan"
+      },
+      "paragraphs": [
+        {
+          "cs": "- MCR 39: 8 fan — Smíšená řada: 123, 456 a 789, každé čou jiné barvy. Otevřená i zavřená ruka."
+        },
+        {
+          "cs": "- MCR 40: 8 fan — Oboustranné kameny: kruhy 1 až 5, 8, 9; bambusy 2, 4, 5, 6, 8, 9; bílý drak. Otevřená i zavřená ruka."
+        },
+        {
+          "cs": "- MCR 41: 8 fan — Tři totožná čou, po jednom v každé barvě. Otevřená i zavřená ruka."
+        },
+        {
+          "cs": "- MCR 42: 8 fan — Tři po sobě jdoucí číselné pungy, každý jiné barvy. Otevřená i zavřená ruka."
+        },
+        {
+          "cs": "- MCR 43: 8 fan — Kuřecí ruka: žádný jiný bodovaný prvek kromě květin; otevřená výhra z odhozu. Otevřená ruka; výhra z odhozu."
+        },
+        {
+          "cs": "- MCR 44: 8 fan — Výhra posledním běžně dobraným kamenem ze zdi. Otevřená i zavřená ruka."
+        },
+        {
+          "cs": "- MCR 45: 8 fan — Výhra na odhozu po posledním běžném dobrání ze zdi. Otevřená i zavřená ruka."
+        },
+        {
+          "cs": "- MCR 46: 8 fan — Výhra náhradním kamenem po kongu, ne po květině. Otevřená i zavřená ruka."
+        },
+        {
+          "cs": "- MCR 47: 8 fan — Okradení kongu: výhra na kameni přidávaném k odkrytému pungu. Otevřená i zavřená ruka."
+        },
+        {
+          "cs": "- MCR 48: 8 fan — Dva skryté kongy. Oba kongy skryté; ostatní sestavy mohou být odkryté."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_fan_6",
+      "title": {
+        "cs": "MCR: 6 fan"
+      },
+      "paragraphs": [
+        {
+          "cs": "- MCR 49: 6 fan — Samé pungy: čtyři pungy nebo kongy a pár. Otevřená i zavřená ruka."
+        },
+        {
+          "cs": "- MCR 50: 6 fan — Poloviční barva: jedna číselná barva i čestné kameny. Otevřená i zavřená ruka."
+        },
+        {
+          "cs": "- MCR 51: 6 fan — Tři čou posunutá vždy o 1, každé jiné barvy. Otevřená i zavřená ruka."
+        },
+        {
+          "cs": "- MCR 52: 6 fan — Všechny druhy: tři barvy, alespoň jeden vítr a jeden drak. Otevřená i zavřená ruka."
+        },
+        {
+          "cs": "- MCR 53: 6 fan — Odkrytá ruka: všechny čtyři sestavy z odhozů, pár dokončený odhozem; bez skrytého kongu. Otevřená ruka; výhra z odhozu."
+        },
+        {
+          "cs": "- MCR 54: 6 fan — Dva pungy draků. Otevřená i zavřená ruka."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_fan_4",
+      "title": {
+        "cs": "MCR: 4 fan"
+      },
+      "paragraphs": [
+        {
+          "cs": "- MCR 55: 4 fan — Vnější ruka: každá sestava i pár obsahují krajní nebo čestný kámen. Otevřená i zavřená ruka."
+        },
+        {
+          "cs": "- MCR 56: 4 fan — Zcela skrytá ruka vyhraná vlastním dobráním. Pouze zavřená ruka."
+        },
+        {
+          "cs": "- MCR 57: 4 fan — Dva odkryté kongy. Oba kongy odkryté."
+        },
+        {
+          "cs": "- MCR 58: 4 fan — Poslední exemplář: ostatní tři stejné kameny jsou již veřejně viditelné. Otevřená i zavřená ruka."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_fan_2",
+      "title": {
+        "cs": "MCR: 2 fan"
+      },
+      "paragraphs": [
+        {
+          "cs": "- MCR 59: 2 fan — Pung draků. Otevřená i zavřená ruka."
+        },
+        {
+          "cs": "- MCR 60: 2 fan — Pung větru kola. Otevřená i zavřená ruka."
+        },
+        {
+          "cs": "- MCR 61: 2 fan — Pung vlastního větru. Otevřená i zavřená ruka."
+        },
+        {
+          "cs": "- MCR 62: 2 fan — Skrytá ruka vyhraná z odhozu; skryté kongy jsou dovoleny. Pouze zavřená ruka."
+        },
+        {
+          "cs": "- MCR 63: 2 fan — Samá čou: čtyři čou a číselný pár, bez čestných kamenů. Otevřená i zavřená ruka."
+        },
+        {
+          "cs": "- MCR 64: 2 fan — Čtyři stejné kameny použité mimo vyhlášený kong. Otevřená i zavřená ruka. Za každý druh kamene zvlášť."
+        },
+        {
+          "cs": "- MCR 65: 2 fan — Dva pungy stejného čísla v různých barvách. Otevřená i zavřená ruka."
+        },
+        {
+          "cs": "- MCR 66: 2 fan — Dva skryté pungy. Tyto dva pungy skryté; ostatní sestavy mohou být odkryté."
+        },
+        {
+          "cs": "- MCR 67: 2 fan — Jeden skrytý kong. Tento kong skrytý; ostatní sestavy mohou být odkryté."
+        },
+        {
+          "cs": "- MCR 68: 2 fan — Samé střední kameny: pouze čísla 2 až 8, bez čestných. Otevřená i zavřená ruka."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_fan_1",
+      "title": {
+        "cs": "MCR: 1 fan"
+      },
+      "paragraphs": [
+        {
+          "cs": "- MCR 69: 1 fan — Dvě totožná čou jedné barvy. Otevřená i zavřená ruka."
+        },
+        {
+          "cs": "- MCR 70: 1 fan — Dvě odpovídající čou v různých barvách. Otevřená i zavřená ruka."
+        },
+        {
+          "cs": "- MCR 71: 1 fan — Krátká řada: dvě čou tvořící šest po sobě jdoucích čísel jedné barvy. Otevřená i zavřená ruka."
+        },
+        {
+          "cs": "- MCR 72: 1 fan — Dvě krajní čou: 123 a 789 jedné barvy. Otevřená i zavřená ruka."
+        },
+        {
+          "cs": "- MCR 73: 1 fan — Pung jedniček, devítek nebo větru, který není vlastním větrem ani větrem kola. Otevřená i zavřená ruka."
+        },
+        {
+          "cs": "- MCR 74: 1 fan — Jeden odkrytý kong. Tento kong odkrytý."
+        },
+        {
+          "cs": "- MCR 75: 1 fan — Chybějící barva: přítomny přesně dvě číselné barvy, třetí chybí; čestné kameny jsou dovoleny. Otevřená i zavřená ruka."
+        },
+        {
+          "cs": "- MCR 76: 1 fan — Bez čestných kamenů. Otevřená i zavřená ruka."
+        },
+        {
+          "cs": "- MCR 77: 1 fan — Krajní čekání: 12 na 3 nebo 89 na 7; jediný možný druh výherního kamene. Otevřená i zavřená ruka."
+        },
+        {
+          "cs": "- MCR 78: 1 fan — Vnitřní čekání: prostřední kámen, třeba 24 na 3; jediný možný výherní druh. Otevřená i zavřená ruka."
+        },
+        {
+          "cs": "- MCR 79: 1 fan — Čekání na pár: jediný možný výherní druh doplní pár. Otevřená i zavřená ruka."
+        },
+        {
+          "cs": "- MCR 80: 1 fan — Vlastní dobrání výherního kamene. Otevřená i zavřená ruka."
+        },
+        {
+          "cs": "- MCR 81: 1 fan — Každá květina nebo roční období: jeden bod navíc, mimo minimum osmi fan. Otevřená i zavřená ruka."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_mixed_kongs",
+      "title": {
+        "cs": "MCR — dva smíšené kongy: 6 fan"
+      },
+      "paragraphs": [
+        {
+          "cs": "Dva smíšené kongy — 6 fan: jeden odkrytý a jeden skrytý. Nahrazují prémie za jednotlivé kongy. Toto vydání rozlišuje tuto kombinaci navíc ke standardním 81 položkám."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_exclusions",
+      "title": {
+        "cs": "MCR — prémie zahrnuté ve vyšších vzorech"
+      },
+      "paragraphs": [
+        {
+          "cs": "Nesčítej všechny odpovídající názvy bez kontroly výluk. Vyšší vzor může zahrnovat nižší a stejné sestavy nelze libovolně opakovaně použít pro složené prémie. Hra vybírá slučitelné vzory. Čísla ve výlukách odkazují na položky MCR, ne na pořadí tahů."
+        },
+        {
+          "cs": "- K položce nepřičítej 1: 9, 38, 49, 60, 61, 73."
+        },
+        {
+          "cs": "- K položce nepřičítej 2: 10, 54, 59."
+        },
+        {
+          "cs": "- K položce nepřičítej 4: 22, 62, 73, 76."
+        },
+        {
+          "cs": "- K položce nepřičítej 5: 17, 48, 49, 57, 67, 74, 79."
+        },
+        {
+          "cs": "- K položce nepřičítej 6: 19, 22, 62, 76, 79."
+        },
+        {
+          "cs": "- K položce nepřičítej 7: 18, 52, 62, 79."
+        },
+        {
+          "cs": "- K položce nepřičítej 8: 18, 49, 55, 73, 76."
+        },
+        {
+          "cs": "- K položce nepřičítej 9: 38, 73."
+        },
+        {
+          "cs": "- K položce nepřičítej 10: 54, 59."
+        },
+        {
+          "cs": "- K položce nepřičítej 11: 18, 49, 55, 73."
+        },
+        {
+          "cs": "- K položce nepřičítej 12: 33, 49, 62, 66."
+        },
+        {
+          "cs": "- K položce nepřičítej 13: 19, 22, 63, 69, 72, 76."
+        },
+        {
+          "cs": "- K položce nepřičítej 14: 23, 64, 69."
+        },
+        {
+          "cs": "- K položce nepřičítej 15: 24, 49."
+        },
+        {
+          "cs": "- K položce nepřičítej 16: 30, 71."
+        },
+        {
+          "cs": "- K položce nepřičítej 17: 48, 57, 67, 74."
+        },
+        {
+          "cs": "- K položce nepřičítej 18: 49, 55, 73."
+        },
+        {
+          "cs": "- K položce nepřičítej 19: 62, 79."
+        },
+        {
+          "cs": "- K položce nepřičítej 20: 34, 52, 62."
+        },
+        {
+          "cs": "- K položce nepřičítej 21: 49, 68, 76."
+        },
+        {
+          "cs": "- K položce nepřičítej 22: 76."
+        },
+        {
+          "cs": "- K položce nepřičítej 23: 69."
+        },
+        {
+          "cs": "- K položce nepřičítej 25: 36, 76."
+        },
+        {
+          "cs": "- K položce nepřičítej 26: 68, 76."
+        },
+        {
+          "cs": "- K položce nepřičítej 27: 37, 76."
+        },
+        {
+          "cs": "- K položce nepřičítej 29: 63, 69, 70, 72, 76."
+        },
+        {
+          "cs": "- K položce nepřičítej 31: 68, 76."
+        },
+        {
+          "cs": "- K položce nepřičítej 33: 66."
+        },
+        {
+          "cs": "- K položce nepřičítej 34: 52, 62."
+        },
+        {
+          "cs": "- K položce nepřičítej 36: 76."
+        },
+        {
+          "cs": "- K položce nepřičítej 37: 76."
+        },
+        {
+          "cs": "- K položce nepřičítej 40: 75."
+        },
+        {
+          "cs": "- K položce nepřičítej 44: 80."
+        },
+        {
+          "cs": "- K položce nepřičítej 46: 80."
+        },
+        {
+          "cs": "- K položce nepřičítej 47: 58."
+        },
+        {
+          "cs": "- K položce nepřičítej 48: 57, 66, 67, 74."
+        },
+        {
+          "cs": "- K položce nepřičítej 53: 62, 79."
+        },
+        {
+          "cs": "- K položce nepřičítej 54: 59."
+        },
+        {
+          "cs": "- K položce nepřičítej 56: 62, 80."
+        },
+        {
+          "cs": "- K položce nepřičítej 57: 67, 74."
+        },
+        {
+          "cs": "- K položce nepřičítej 63: 76."
+        },
+        {
+          "cs": "- K položce nepřičítej 68: 76."
+        },
+        {
+          "cs": "Tři pungy větrů (38) vylučují bod za nebodovaný vítr (73) jen u těchto pungů. Jiné nezávislé pungy mohou bodovat."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_payments",
+      "title": {
+        "cs": "MCR — Bodování a výplaty"
+      },
+      "paragraphs": [
+        {
+          "cs": "Každý soupeř platí základních 8 bodů. Při výhře z odhozu odhazující připlatí hodnotu ruky včetně květin; při vlastním dobrání ji připlatí všichni soupeři. Každá květina a období přidají 1 fan k výplatě, ne k minimu 8 fan."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_match",
+      "title": {
+        "cs": "MCR — Rozdání a délka zápasu"
+      },
+      "paragraphs": [
+        {
+          "cs": "Výchozí zápas má čtyři kola a přesně šestnáct rozdání od nulových účtů. Východ, Jih, Západ i Sever trvají čtyři rozdání. Rozdávající se vždy mění, bez dalšího opakování po výhře či remíze."
+        },
+        {
+          "cs": "Vlastní vítr se mění s rozdávajícím, vítr kola až po čtyřech obdobích rozdávání. To mění bodované větry. Roční období zůstávají bonusy. Po rozdání zkontroluj výsledek a body; další začne po potvrzení všech."
+        },
+        {
+          "cs": "Remíza v MCR body za rozdání nedává. Po šestnácti rozdáních vyhraje nejvyšší účet, shodná maxima remizují. Několik levných výher nemusí vyrovnat jednu drahou prohru. Výhra rozdání a zápasu jsou různé cíle."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_variants",
+      "title": {
+        "cs": "MCR — Volba délky hry"
+      },
+      "paragraphs": [
+        {
+          "cs": "Délku volíš v nastavení hry před začátkem. Následující kratší nastavení mění počet rozdání, nikoli pravidla vítězné ruky."
+        },
+        {
+          "cs": "Jedno rozdání končí výhrou nebo remízou ze zdi. Čtyři kola větrů jsou šestnáct rozdání: čtyři s Východem kola, čtyři s Jihem, čtyři se Západem a čtyři se Severem. V každém kole každý jednou rozdává. Rozdávající se mění i po výhře či remíze, bez prodlužování opakováním."
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "title": {
+        "cs": "Ovládání klávesnicí"
+      },
+      "paragraphs": [
+        {
+          "cs": "Tab: další pole."
+        },
+        {
+          "cs": "Shift+Tab: předchozí pole."
+        },
+        {
+          "cs": "Nahoru/dolů: výběr kamene či akce v seznamu."
+        },
+        {
+          "cs": "Enter: potvrzení akce nebo odhozu."
+        },
+        {
+          "cs": "S: přečtení bodů všech hráčů."
+        },
+        {
+          "cs": "M: počet kamenů ve zdi; v solitaire počet kamenů v rozložení."
+        },
+        {
+          "cs": "vlevo/vpravo (solitaire): změna sloupce."
+        },
+        {
+          "cs": "nahoru/dolů (solitaire): změna řádku."
+        },
+        {
+          "cs": "1 (solitaire): spodní vrstva."
+        },
+        {
+          "cs": "2 (solitaire): druhá vrstva Teras."
+        },
+        {
+          "cs": "3 (solitaire): horní vrstva Teras."
+        },
+        {
+          "cs": "D (solitaire): vrstva, řádek a sloupec."
+        },
+        {
+          "cs": "Enter (solitaire): označení prvního kamene nebo odebrání druhého do páru."
+        },
+        {
+          "cs": "Escape (solitaire): zrušení označení."
+        },
+        {
+          "cs": "D (hra u stolu): přečtení kamene čekajícího na tvou odpověď."
+        },
+        {
+          "cs": "W (hra u stolu): hodnota platné výhry a získané body."
+        },
+        {
+          "cs": "U (hra u stolu): tvé vyložené sestavy."
+        },
+        {
+          "cs": "Shift+U (hra u stolu): vyložené sestavy ostatních hráčů."
+        },
+        {
+          "cs": "R (hra u stolu): číslo rozdání, větry a aktuální situace."
+        },
+        {
+          "cs": "I (riichi): dora, hlášení, vklady, honba a tvé furiten."
+        }
+      ]
+    }
+  ],
+  "option_chapters": {
+    "variant": "table_aim",
+    "layout": "layout",
+    "riichi_seats": "table_riichi_variants",
+    "hong_kong_winds": "table_hk_variants",
+    "riichi_winds": "table_riichi_variants",
+    "mcr_winds": "table_mcr_variants",
+    "fan_progress": "table_aim"
+  }
+}

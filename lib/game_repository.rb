@@ -6,6 +6,7 @@ require_relative "bot_turn_gate"
 require_relative "game_event_protocol"
 require_relative "game_session_contracts"
 require_relative "table_control"
+require_relative "tournament_marker"
 
 class GameRepository
   GameSnapshot = GameRoomSessionContracts::GameSnapshot
@@ -43,6 +44,7 @@ class GameRepository
   end
 
   def restore_session(table:, game:, players:, options:, restore:)
+    GameRoomTournamentMarker.ensure_savable!(table, restore)
     raise ArgumentError, "Only the founder may restore the game" unless GameRoomParticipants.same?(table["owner"], Session.name)
     @start_session_mutex ||= Mutex.new
     @start_session_mutex.synchronize do
@@ -96,7 +98,7 @@ class GameRepository
     end
   end
 
-  def snapshot_for(session, force_events: false)
+  def snapshot_for(session, force_events: false, read_only: false)
     return nil if session_id(session) <= 0 || session["table_id"].to_i <= 0
 
     players = players_for(session)
@@ -105,10 +107,14 @@ class GameRepository
     current = with_players(session, players)
     refreshed = @transport.game_session(session_id(current), table: current["table_id"])
     current = with_players(refreshed, players_for(refreshed)) if refreshed != nil
-    events = events_for(current, force: force_events)
+    events = events_for(current, force: force_events, read_only: read_only)
     # A terminal boundary can have arrived in the event read just completed.
     refreshed = @transport.game_session(session_id(current), table: current["table_id"])
     current = with_players(refreshed, players_for(refreshed)) if refreshed != nil
+    current = @transport.private_cards_snapshot(current, events) if GameRoomPrivateCards.enabled?(current)
+    if GameRoomPrivateCards.enabled?(current) && (projection = GameRoomPrivateCards.sharing_projection(current['game']))
+      current = @transport.shared_private_draws_snapshot(current, projection.call(current, events, self))
+    end
     GameSnapshot.new(session: current, events: events)
   end
 
@@ -155,7 +161,7 @@ class GameRepository
   end
 
   def event_revision(session, known_revision: nil, force: false)
-    events_revision(events_for(session, force: force))
+    events_revision(events_for(session, force: force, read_only: true))
   end
 
   def events_revision(events)
@@ -166,7 +172,15 @@ class GameRepository
   def confirmed_event_ids(session)
     # Native entries are already persisted; an uncertain write is reconciled
     # by the store before this prefix can confirm a bot's move.
-    events_for(session).map { |event| event_id(event) }.select(&:positive?)
+    events_for(session, read_only: true).map { |event| event_id(event) }.select(&:positive?)
+  end
+
+  # Only the native repository opts into reuse of a deeply sealed input prefix.
+  # Session/seat context is compared in Input. Method identities invalidate
+  # earlier actor/ID interpretations if a runtime implementation changes.
+  def replay_authentication_identity
+    %i[actor_of event_id row_id players_for persisted_players_for unique_users includes_user? insertion_user event_players].map { |name| method(name) } +
+      [GameRoomParticipants.method(:same?), GameRoomParticipants.method(:bot?), GameRoomParticipantReplay.method(:roster_at)]
   end
 
   def next_sequence(session, accepted_events)
@@ -177,7 +191,7 @@ class GameRepository
     @transport.consume_recovered_game_events(session)
   end
 
-  def append_events(session:, sequence:, events:, recipients: nil, actor: Session.name, controller: false)
+  def append_events(session:, sequence:, events:, recipients: nil, actor: Session.name, controller: false, write_guard: nil)
     raise ArgumentError, "The game no longer exists" if session_id(session) <= 0 || session["table_id"].to_i <= 0
 
     players = players_for(session)
@@ -205,7 +219,8 @@ class GameRepository
       sequence: sequence,
       events: commands,
       actor: event_actor,
-      controller: controller == true
+      controller: controller == true,
+      **(write_guard ? {write_guard: write_guard} : {})
     )
   end
 
@@ -280,8 +295,9 @@ class GameRepository
     GameRoomEventProtocol.command_value(command, key)
   end
 
-  def events_for(session, force: false)
-    @transport.game_events(session, force: force)
+  def events_for(session, force: false, read_only: false)
+    return @transport.game_events(session, force: force) unless read_only
+    @transport.game_events(session, force: force, read_only: true)
   end
 
   def persisted_players_for(session)

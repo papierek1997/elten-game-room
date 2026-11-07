@@ -10,7 +10,8 @@ modules. Server refusal never selects a local-storage fallback.
 `ServerSchema::PROPOSED_TABLES` declares three append-only tables:
 
 - `tournament_announcements`: publication identity, game, rules, settings and dates.
-- `tournament_registrations`: enrollment, withdrawal, pairing, amendments and cancellation.
+- `tournament_registrations`: enrollment, withdrawal, pairing, amendments,
+  cancellation, registration invitations and their explicit declines.
 - `tournament_plan_documents`: schedules, phases, elected table creators,
   native-table bindings, start intents, continuations and results. Older
   availability/consent/participant-lease records remain readable for recovery;
@@ -20,6 +21,17 @@ The SDK insertion author, ordered server IDs and timestamps authenticate events.
 Names inside JSON are not authentication. Publication-specific projections
 reject conflicting evidence without letting an unrelated malformed tournament
 break the directory. Protected tables still require the official launcher stamp.
+
+The organizer alone appends an `invitation`; only its recipient can append
+`invite_declined` for the same operation key. These records use existing
+nullable columns, preserve delivery-name spelling, never join or pair anyone,
+and do not renew abandoned-tournament retention. A recipient can be invited
+only once per tournament, including after decline, joining or withdrawal.
+Version 2 registration notices refer to that persistent key and remain valid
+while registration is open, without a separate seven-day lifetime. Version 1
+notices retain their original lifetime and metadata contract. A confirmed
+invitation row is not proof of notification delivery; delivery keeps its
+separate durable attempt journal and never retries uncertain sends.
 
 `ServerDocumentRows` reads by ordered ID in pages of at most 1,000 rows. A short
 page is not EOF. The initial upper ID bounds each snapshot; repeated IDs, no
@@ -48,6 +60,13 @@ Only complete digest-checked documents can be used; missing parts are not an
 empty document.
 
 ## Coordination through the existing API
+
+Editing publication metadata preserves existing concrete playing windows and
+their stored timezone. Opening and saving the optional dates dialog does not
+migrate them to unrestricted daily play. Its conditional retention control
+allows the organizer to explicitly remove them or replace them with daily
+hours; the two schedule models are mutually exclusive. New publications keep
+the existing optional-date and daily-hours flow.
 
 Active clients coordinate through authenticated append-only records. No custom
 Ruby code runs on ELTEN's server and no additional daemon is required for this
@@ -109,10 +128,25 @@ Transient notice verification failures allow three read-only retries, with
 backoff and respect for the server's retry delay. Cancellation, a stale source,
 account changes and programming errors do not trigger retries. Receiving a
 notice never repeats consent, delivery or table creation. Delivery journals
-retain both confirmed and uncertain sends until the verified notice expiry.
-Older start-delivery entries without expiry get a conservative 30-minute
-retention period on first migration; a completely full legacy journal may
-therefore require that period before accepting another entry.
+retain both confirmed and uncertain sends. Start/final information uses
+`expires_in: 0`, without a late-start delivery cutoff. Its journals are scoped
+per publication; matching entries from the previous global journal are copied
+without expiry, never discarded or resent after an uncertain delivery.
+Final v2 metadata records each recipient's place, the team flag and winners,
+so its historical text survives runtime reloads and tournament retention.
+Round-robin places come from verified standings; knockout elimination cohorts
+share a place. Teams are single units, and separate group scores are not used
+to order eliminated players across groups. A void knockout final has no winner.
+
+Verified coordinator observations refresh only actionable notice proofs.
+Pending registration invitees also receive authenticated change wakes before
+they become players. There is no periodic notification storage scan. An
+obsolete notice is hidden by the scoped list bridge; its native lifecycle
+entry remains until ELTEN revokes it on the server too (checks every 60 s).
+Permanent informational records are not withdrawn merely because the source
+tournament was renamed or removed. Tournament match invitations bypass contact
+filters and the blacklist, but retain sender checks, native quiet mode, volume
+settings and the original five-minute invitation boundary.
 
 Creation has one durable claim per table attempt, not a claim per player.
 A partial earlier creator document blocks a competing creator. A lost native
@@ -124,7 +158,7 @@ A failed discovery read cannot establish closure.
 
 Before the first native game starts, an immutable start intent is retained.
 A started game or uncertain start/result cannot be silently replaced after
-closure. It requires saved-game continuation or explicit organizer handling.
+closure. It requires explicit organizer handling.
 Start intents and creator claims do not expire like invitations. A creator
 that disappears before its table can be confirmed may leave an operation for
 manual recovery rather than risk a duplicate table.
@@ -170,6 +204,37 @@ records; a signal contains no score or authorization.
 
 Matches use ordinary LiveSessions, game executors and immutable history.
 
+Started individual matches share a cumulative 300-second absence allowance per
+player. The current host records observed native membership loss through the
+existing ordered `game_boundary` stream, pausing the game clock. A return does
+not reset the allowance; a new host does not charge an unobserved interval.
+These are authenticated client assertions, not server-attested absence. Team
+matches do not silently inherit an unagreed automatic-forfeit policy.
+
+Boundary revision, previous boundary, controller epoch, fixture and binding
+identity fence every decision. Already-started private operations retain their
+original request identity across a pause; direct acknowledgements, recovered
+acknowledgements and cold replay must use the same logical clock. New ordinary
+inputs remain blocked while paused. A client-supplied origin boundary is not a
+cryptographic attestation of when the request began.
+
+Games declare whether active play can continue after an automatic absence
+elimination and expose their last fully scored checkpoint. The shared projection
+alone emits trusted elimination events; an ordinary action with the same name
+is not sufficient. Original seats and historical authors remain fixed, while
+active participants shrink. Final results append eliminated participants in
+reverse elimination order. An unknown checkpoint is not a zero score.
+
+Manual Ctrl+F settlements use v3 receipts, complete place groups and the game's
+explicit small-point policy. They cannot interrupt active play. The organizer
+confirms an immutable consequence preview; confirmation and recovery validate
+its native-history boundary. Earlier receipt formats remain read-only.
+Incomplete authenticated administrative parts are not a result in the standings,
+but they fence creation/start, including entry recovery and a paired return leg.
+Only recovery of the exact organizer intent can finish that partial archive;
+it does not grant another client permission to start meanwhile. This preserves
+the cooperative, non-transactional limitation described above.
+
 The compact read-only history of previous phases retains each `schedule_id`
 and the knockout round's seeds and player count. Native phase lists need stable,
 unique IDs, and phase names depend on the bracket size. Do not substitute list
@@ -187,19 +252,15 @@ a copied canonical intent before its first network read. A failed read or lost
 acknowledgement must not silently discard a finished game. Conflicting results
 block progression instead of choosing an arbitrary winner.
 
-Saved continuations preserve the fixture and validated archive lineage.
-The restored waiting room keeps the tournament pointer and publishes its
-authenticated continuation before invitations. The continuation reserves the
-native game and archive IDs; it does not start the game or consume the save.
-Entry therefore applies the same planned-player/observer roles before and
-after restoration. Observers are not archived or automatically invited back.
+Tournament matches cannot be saved or resumed from private archives. The shared
+UI hides Save, and service/result boundaries reject archived or restored matches
+even when invoked without that UI. Historical binding chains remain readable
+for inspection, but cannot authorize a new playable continuation or its result.
+Ordinary non-tournament saves are unchanged; observers are not archived.
 A closed, explicitly reserved waiting room may be replaced only before a
-durable start intent exists. Starting retains that intent before publishing
-the archive; ambiguous starts require recovery, not a fresh table.
+durable start intent exists. Ambiguous starts require recovery, not a fresh table.
 Canonical binding bytes must agree locally and on server readback; JSON key
-insertion order must not change a result digest. Restoration consumes the save
-through the ordinary archive mechanism. Resolved or cancelled fixtures cannot
-reopen from old saves. Sporting cancellation rejects later results without
+insertion order must not change a result digest. Sporting cancellation rejects later results without
 closing a native table owned by another account.
 
 Network work runs outside the UI. Tournament invitations share the normal
@@ -220,9 +281,27 @@ playing-window list for unrestricted hours. Opening, closing, starting and a
 final organizational deadline are independent options. Starting also closes
 registration. Owner actions append authenticated amendments; they do not change
 historical eligibility or silently revive rejected registrations. A final
-deadline is informational and never awards forfeits or blocks a manual start.
-Sporting results advance phases and complete the tournament. Existing schema-1
+deadline blocks creation and start of new matches, but never awards forfeits or
+interrupts an existing game. Rejoining an already-started bound session remains
+possible after the deadline or outside daily playing hours; starting or replacing
+an unstarted table does not.
+An expired rejoin may first acquire native membership to inspect history, which
+is unavailable to nonmembers. It must verify the same bound game and release
+that newly acquired membership if the table has never started.
+Sporting results advance phases and complete the tournament. A passed deadline
+is displayed as “Deadline passed” without changing canonical publication or match
+data. Unresolved expired tournaments remain in Current with the usual ordering;
+only sporting completion moves them to Completed. Existing schema-1
 publications retain their recorded dated contract.
+
+Registration projections retain authenticated display names separately from
+canonical account keys. Notice delivery uses those display names without
+rewriting schedule candidates, bindings, operation keys or historical results.
+Organizer notes use the existing publication `rules` field; no schema change is
+needed. Returning to game settings preserves the tournament form. Automatic
+scoring text is rendered in the viewer's language. Exact legacy catalog forms
+are recognized without rewriting publications; custom organizer text is kept
+verbatim, and new empty notes use the English source default on the wire.
 
 The UI has one Current/My tournaments/Completed directory, a contextual
 dashboard, one Matches entry, separate results and optional date settings.
@@ -235,6 +314,14 @@ Team partners must choose each other; an owner
 can manage teams. Ctrl+Shift+T provides own-tournament access only from the main
 lobby and the widget, without acquiring another application instance. Explicit
 Refresh and Check pending changes remain available after uncertain operations.
+
+Membership UI attempts latch before calling a write. A confirmed attempt may
+retire after a successful fresh read of the same publication; this lets a
+later registration epoch be joined, withdrawn or removed in the same window.
+Confirmation alone must not unlock a stale view after a failed refresh.
+Unconfirmed, attempted and conflicting writes keep their recovery guard.
+`PublicService` owns operation identity and registration-epoch idempotence;
+the view neither retries a write automatically nor fabricates membership.
 
 ## Abandoned tournament retention
 
@@ -254,6 +341,13 @@ Immutable evidence remains available for reconciliation of past writes. A known
 expiry schedules one UI refresh, not a periodic network worker. Reads and normal
 entry checks use the same policy on every account. Failed or incomplete result
 reads must not be treated as an empty history proving abandonment.
+An authenticated partial administrative receipt keeps an otherwise unresolved
+fixture uncertain; it does not renew its progress timestamp. A complete valid
+result still takes precedence over a later unfinished upload. If completing an
+old upload makes its tournament expire, reconciliation may read the fresh
+unfiltered publication evidence only to confirm that exact, already complete
+result or sporting-phase document in the local journal. This read-only path never appends missing parts,
+revives the tournament or grants entry to another game.
 
 ## Capacity and verification
 
@@ -264,7 +358,7 @@ compositions or smaller limits can reduce the schedule.
 
 Verify publication, ordinary invitation acceptance/refusal, competing creators,
 empty-table replacement, ordinary and return seats, automatic results,
-saved continuation, cancellation, lost acknowledgements
+rejection of saved continuations, cancellation, lost acknowledgements
 and organizer-offline operation. Local simulations and live accounts on one
 computer are separate evidence; neither proves independent-network behavior.
 See [administrator handoff](TOURNAMENT_ADMIN_HANDOFF.md).

@@ -32,4 +32,17 @@ end
 h.advance(12)
 assert(announcements.values.all? { |messages| messages == ['Alice serves.'] }, 'server did not enter the recorded-score announcement queue')
 h.close
+4.times do |first|
+  h = AudioBallHarness.new(players: %w[Alice Bob Carol Dave], options: {'team_size' => 2}, server: first)
+  announcements = h.audios.to_h do |name, audio|
+    messages = []
+    audio.define_singleton_method(:announce) { |text| messages << text }
+    [name, messages]
+  end
+  h.advance(12)
+  receiver = GameRoomAudioBall::Rotation.seat([0, 1, 0, 1], first, 1)
+  expected = "#{h.players[first]} serves to #{h.players[receiver]}."
+  assert(announcements.values.all? { |messages| messages == [expected] }, 'doubles named the wrong service receiver')
+  h.close
+end
 puts 'PASS Audio Ball server speech: both random starters, two-serve blocks, pause/reconnect deduplication and score-audio queue routing'

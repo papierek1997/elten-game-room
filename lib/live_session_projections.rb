@@ -25,10 +25,14 @@ class GameRoomLiveSessionStore
           next if ended[id]
           ended[id] = true
           lifecycle.call(record, "game_aborted")
+        elsif record.packet['kind'] == 'game_boundary' && record.packet.dig('data', 'tournament_presence', 'mode') == 'continue'
+          lifecycle.call(record, 'tournament_elimination').merge('subject'=>record.packet['data']['tournament_presence']['loser'])
         elsif record.packet["kind"] == "room_state" && record.packet.dig("data", "options_changed") == true
           lifecycle.call(record, "options_changed") if option_changes.include?(record.sequence)
         elsif record.packet["kind"] == "room_activity"
           activity_record(record, ledger: ledger)
+        elsif record.packet['kind']=='room_voice' && record.packet.dig('data','operation')=='publish'
+          lifecycle.call(record,'voice_started')
         elsif record.packet["kind"] == "room_role" && record.packet.dig("data", "subject")
           lifecycle.call(record, "role_changed")
         elsif record.packet["kind"] == GameRoomTableControl::KIND
@@ -82,41 +86,82 @@ class GameRoomLiveSessionStore
       nil
     end
 
-    def game_events(session, force: false)
+    GAME_PROJECTION_BYTES = 32 * 1024 * 1024
+
+    def game_events(session, force: false, read_only: false)
       table_id = positive_identifier(session["table_id"])
       session_id = positive_identifier(session["__id"] || session["id"])
       return [] if table_id == nil || session_id == nil
 
       ensure_current(table_id, force: force)
-      records = records_for(table_id)
+      room, source, generation, corrections, native, cached = @mutex.synchronize do
+        state = @rooms[table_id]
+        [state, state&.records, state&.record_generation, state&.history_corrections, @sessions[table_id], state&.game_projection]
+      end
+      records = records_for(table_id, read_only: true)
       ledger = control_ledger(table_id)
+      identity = [session_id, session['__archive_id'].to_s]
+      same_source = cached && cached[:source].equal?(source) && cached[:native].equal?(native) && cached[:identity] == identity
+      if same_source && cached[:generation] == generation && cached[:ledger].equal?(ledger) && cached[:records].equal?(records)
+        return read_only ? cached[:events] : GameRoomSnapshot.copy(Array.new(cached[:events]))
+      end
+      previous_expansions = same_source ? cached[:expansions] : {}
       starts = records.select { |record| record.packet['kind'] == 'game_started' && record.packet.dig('data', 'session_id') == session_id }
       # Historical archive lookup used the first start; live action expansion
       # used the latest start's ID base. Reuse both without changing that format.
       game_record = starts.first
       action_game_record = starts.last
-      frozen = false
-      aborted = false
-      imported = if !session["__archive_id"].to_s.empty?
+      incremental = same_source && cached[:records] && cached[:corrections] == corrections &&
+        cached[:game_record].equal?(game_record) && cached[:action_game_record].equal?(action_game_record) &&
+        cached[:anchor] == ledger.anchor && cached[:owner] == ledger.current_owner &&
+        cached[:records].length <= records.length &&
+        cached[:records].each_with_index.all? { |record, index| record.equal?(records[index]) && record.packet.frozen? }
+      expansions = incremental ? previous_expansions.dup : {}.compare_by_identity
+      progress = {
+        clock: incremental ? cached[:clock].dup : {offset: action_game_record&.packet&.dig('data', 'clock_offset').to_i, frozen_at: nil},
+        aborted: incremental ? cached[:aborted] : false,
+        pause_intent: incremental && cached[:pause_intent] ? cached[:pause_intent].transform_values(&:dup) : nil,
+        intent_boundary: incremental ? cached[:intent_boundary] : '',
+        intent_epochs: incremental ? cached[:intent_epochs].transform_values(&:dup) : {}}
+      imported = if incremental
+        cached[:imported]
+      elsif !session["__archive_id"].to_s.empty?
         (game_record == nil ? [] : archive_events_for(game_record).to_a).reject { |item| item.key?('players') }.map do |event|
-              event.merge("__id" => event["id"], "session_id" => session_id, "table_id" => table_id,
+              GameRoomSessionClock.archived_event(event).merge("__id" => event["id"], "session_id" => session_id, "table_id" => table_id,
                 "__insertion_user" => game_record.sender, "__controller" => true, "move_id" => "archive:#{game_record.message_id}:#{event['id']}")
         end
       else
         []
       end
-      current = records.flat_map do |record|
-        if record.packet["kind"] == "game_boundary" && record.packet.dig("data", "session_id") == session_id
-          frozen = record.packet.dig("data", "frozen") == true
-          aborted ||= record.packet.dig("data", "aborted") == true
-        end
-        next [] if record.packet["kind"].to_s != "game_action"
-        next [] if record.packet.dig("data", "session_id").to_i != session_id
-        next [] if frozen || aborted
-
-        expand_game_action(record, game_record: action_game_record, ledger: ledger)
+      current = (incremental ? records.drop(cached[:records].length) : records).flat_map do |record|
+        project_game_record(record,session_id:session_id,game_record:action_game_record,ledger:ledger,
+          progress:progress,expansions:expansions,previous:previous_expansions)
       end
-      (imported + current).sort_by { |row| row["__id"].to_i }
+      combined = (incremental ? cached[:events] : imported) + current
+      # A normal append has increasing native event IDs. Imported historical
+      # shapes retain the old explicit ordering when that condition is absent.
+      combined.sort_by! { |row| row['__id'].to_i } unless incremental &&
+        (current.empty? || cached[:events].empty? || cached[:events].last['__id'].to_i < current.first['__id'].to_i)
+      events = GameRoomSnapshot::Log.from_owned(combined,
+        previous: same_source ? cached[:events] : nil)
+      if events.retained_bytes + expansions.length * 128 <= GAME_PROJECTION_BYTES
+        projection = {source: source, native: native, identity: identity, generation: generation,
+          ledger: ledger, events: events, expansions: expansions, records: records.freeze,
+          corrections: corrections, game_record: game_record, action_game_record: action_game_record,
+          anchor: GameRoomSnapshot.copy(ledger.anchor), owner: ledger.current_owner.to_s.dup.freeze,
+          imported: imported}.merge(progress)
+        @mutex.synchronize do
+          # A slow old read cannot publish into a rejoined/pruned room, a
+          # corrected log, or a newer generation with the same numeric counter.
+          if room && @rooms[table_id].equal?(room) && room.records.equal?(source) &&
+              room.record_generation == generation && @sessions[table_id].equal?(native)
+            room.game_projection = projection
+          end
+        end
+      elsif room
+        @mutex.synchronize { room.game_projection = nil if @rooms[table_id].equal?(room) && room.record_generation == generation }
+      end
+      read_only ? events : GameRoomSnapshot.copy(Array.new(events))
     end
 
     def game_aborted?(table_id, session_id)
@@ -131,6 +176,60 @@ class GameRoomLiveSessionStore
     end
 
     private
+
+    def project_game_record(record, session_id:, game_record:, ledger:, progress:, expansions:, previous:)
+      clock=progress[:clock]
+      if !clock[:frozen_at] && game_record && record.sequence>=game_record.sequence
+        progress[:intent_epochs][progress[:intent_boundary]] ||= []
+        progress[:intent_epochs][progress[:intent_boundary]] |= [ledger.epoch_at(record.sequence)]
+      end
+      if record.packet['kind']=='game_boundary' && record.packet.dig('data','session_id')==session_id
+        if record.packet['data']['frozen'] && record.packet['data']['tournament_presence']
+          # In-flight receipts retain their actual unfrozen origin across a
+          # return and another pause; a paused origin cannot authorize a move.
+          progress[:pause_intent]=progress[:intent_epochs].transform_values(&:dup) unless clock[:frozen_at]
+        else
+          progress[:pause_intent]=nil
+          progress[:intent_boundary]=record.message_id
+        end
+        advance_game_clock(clock,record)
+        progress[:aborted] ||= record.packet.dig('data','aborted')==true
+        return [tournament_elimination_event(record,game_record,ledger,clock)] if record.packet.dig('data','tournament_presence','mode')=='continue'
+      end
+      return [] unless record.packet['kind']=='game_action' && record.packet.dig('data','session_id').to_i==session_id && !progress[:aborted]
+      if clock[:frozen_at]
+        intent=progress[:pause_intent]
+        return [] unless intent && record.server_pool && %w[take reveal].include?(record.server_pool['operation']) &&
+          intent.fetch(record.packet['data']['presence_boundary'],[]).include?(record.packet['data']['control_epoch'])
+      end
+      # Corrected timestamps, earlier starts, authority or clock boundaries
+      # change the expansion key even if the record count stays unchanged.
+      key=[record.created_at,record.estimated_time,game_record,game_record&.created_at,
+        ledger.owner_at(record.sequence),clock[:offset],clock[:frozen_at]]
+      prior=previous[record]
+      reusable=record.packet.frozen? && (record.server_random.nil? || record.server_random.frozen?) &&
+        (record.server_pool.nil? || record.server_pool.frozen?)
+      rows=if reusable && prior && prior.first==key
+        prior.last
+      else
+        GameRoomSnapshot::Log.from_owned(expand_game_action(record,game_record:game_record,ledger:ledger,clock:clock))
+      end
+      expansions[record]=[key,rows] if reusable
+      rows
+    end
+
+    def tournament_elimination_event(record, game_record, ledger, clock)
+      data = record.packet.fetch('data')
+      players = game_record.packet.fetch('data').fetch('players')
+      id = game_record.packet['data']['event_id_base'].to_i + record.sequence * EVENT_ID_MULTIPLIER
+      {'__id'=>id, 'id'=>id, 'session_id'=>data['session_id'], 'table_id'=>record.table_id,
+        'actor'=>players.first, 'action'=>'tournament_elimination',
+        'value'=>JSON.generate([players.index(data['tournament_presence']['loser'])]),
+        '__tournament_elimination'=>true, '__controller'=>true,
+        '__insertion_user'=>record.sender, '__authority_user'=>ledger.owner_at(record.sequence),
+        '__stack_sequence'=>record.sequence, '__stack_offset'=>0, '__clock_offset'=>clock[:offset],
+        'move_id'=>record.message_id, 'created_at'=>record.created_at.to_i}
+    end
 
     def game_start_records(table_or_id, force: false)
       table_id = table_or_id == nil ? nil : table_identifier(table_or_id)
@@ -214,8 +313,11 @@ class GameRoomLiveSessionStore
     # overlapping option dialogs cannot overwrite each other or a newer game.
     def project_room_records(table_id, row, records: records_for(table_id))
       current_game_id, changes = 0, []
+      voice_ledger = nil
       records.each do |record|
         case record.packet["kind"].to_s
+        when 'room_activity'
+          row['voice']=GameRoomTableVoice.after_departure(row['voice'],record)
         when "room_created"
           data = record.packet["data"].to_h
           row.merge!(data)
@@ -229,6 +331,9 @@ class GameRoomLiveSessionStore
           row.merge!(data.reject { |key, _| %w[options_changed expected_options expected_session_id].include?(key) })
         when "game_started"
           current_game_id = record.packet.dig("data", "session_id").to_i
+        when "room_voice"
+          voice_ledger ||= control_ledger(table_id)
+          row['voice'] = GameRoomTableVoice.transition(row['voice'],record,owner:voice_ledger.owner_at(record.sequence))
         when GameRoomTableControl::KIND
           data = record.packet['data']
           if data['session_id'] == current_game_id && data['players']
@@ -257,6 +362,9 @@ class GameRoomLiveSessionStore
     def table_from_metadata(metadata, table_id)
       return nil if !supported_metadata?(metadata)
 
+      options = discovery_options(metadata)
+      parsed = options.empty? ? {} : JSON.parse(options)
+      raise ArgumentError, 'Invalid game option shape' unless GameRoomOptionValues.normalizable_options?(parsed)
       row = {
         "__id" => table_id,
         "id" => table_id,
@@ -270,7 +378,7 @@ class GameRoomLiveSessionStore
         "status" => %w[waiting playing].include?(metadata["status"]) ? metadata["status"] : "waiting",
         "max_players" => bounded_capacity(metadata["max_players"] || MAX_CAPACITY),
         "bot_count" => [[metadata["bot_count"].to_i, 0].max, MAX_CAPACITY].min,
-        "game_options" => discovery_options(metadata),
+        "game_options" => options,
         "player_count" => metadata.key?("player_count") ? [[metadata["player_count"].to_i, 0].max, MAX_CAPACITY].min : 1,
         "created_at" => metadata["created_at"].to_i,
         "updated_at" => metadata["created_at"].to_i,
@@ -315,6 +423,10 @@ class GameRoomLiveSessionStore
          'players' => change.packet['data']['players'].dup}
       end
       players = ledger.players(id, initial: players)
+      if data['private_cards'] == GameRoomPrivateCards::VERSION
+        players = initial
+        replacements = []
+      end
 
       session = {
         "__id" => id,
@@ -348,28 +460,50 @@ class GameRoomLiveSessionStore
         "__frozen" => clock[:frozen_at] != nil,
         "__aborted" => game_aborted?(record.table_id, id)
       }
+      session['__server_random'] = data['server_random'] if data.key?('server_random')
+      session['__private_cards'] = data['private_cards'] if data.key?('private_cards')
+      boundaries = records_for(record.table_id).select do |item|
+        item.packet['kind'] == 'game_boundary' && item.packet.dig('data', 'session_id') == id
+      end
+      session['__game_boundary'] = boundaries.last&.message_id.to_s
+      session['__game_revision'] = records_for(record.table_id).reverse.find do |item|
+        item.packet['kind'] == 'game_action' && item.packet.dig('data', 'session_id') == id
+      end&.message_id.to_s
+      presence, previous = nil, nil
+      boundaries.each do |item|
+        value = GameRoomTournamentPresence.transition(item.packet['data'], players: initial,
+          fixture: active_session(record.table_id)&.metadata.to_h['tournament_match'], previous: presence,
+          boundary_id: previous, epoch: item.packet.dig('data', 'tournament_presence', 'epoch'),
+          revision: item.packet.dig('data', 'tournament_presence', 'revision').to_s)
+        presence = value.merge('boundary_id'=>item.message_id) if value
+        previous = item.message_id
+      end
+      session['__tournament_presence'] = presence if presence
+      marker = active_session(record.table_id)&.metadata.to_h['tournament_match']
+      session['__tournament_match'] = GameRoomTournamentMarker.copy(marker) if marker
       if data.key?('statistics')
         session['__statistics'] = GameRoomStatistics::Identity.copy(data['statistics'], started_at: record.created_at.to_i)
       end
-      # Immutable native metadata, not an action supplied by a participant.
-      # This does not add packets, polling or repeated table projections.
-      marker = active_session(record.table_id)&.metadata.to_h['tournament_match']
-      session['__tournament_match'] = GameRoomTournamentMarker.copy(marker) if marker
       session
     end
 
-    def game_clock_state(table_id, session_id, offset)
-      frozen_at = nil
+    def game_clock_state(table_id, session_id, offset, before_sequence: nil)
+      clock = {offset: offset, frozen_at: nil}
       records_for(table_id).each do |item|
+        break if before_sequence && item.sequence >= before_sequence
         next unless item.packet["kind"] == "game_boundary" && item.packet.dig("data", "session_id") == session_id
-        if item.packet.dig("data", "frozen") == true
-          frozen_at ||= item.created_at.to_i
-        elsif frozen_at != nil
-          offset += [item.created_at.to_i - frozen_at, 0].max
-          frozen_at = nil
-        end
+        advance_game_clock(clock, item)
       end
-      { offset: offset, frozen_at: frozen_at }
+      clock
+    end
+
+    def advance_game_clock(clock, boundary)
+      if boundary.packet.dig('data', 'frozen') == true
+        clock[:frozen_at] ||= boundary.created_at.to_i
+      elsif clock[:frozen_at] != nil
+        clock[:offset] += [boundary.created_at.to_i - clock[:frozen_at], 0].max
+        clock[:frozen_at] = nil
+      end
     end
 
     def activity_record(record, ledger: nil)
@@ -402,7 +536,14 @@ class GameRoomLiveSessionStore
         "__authority_validated" => true,
         "message" => "", "created_at" => record.created_at, "__stack_sequence" => record.sequence.to_i }
       data = record.packet["data"]
-      if kind == "options_changed"
+      if kind == 'game_aborted'
+        if data.dig('tournament_presence', 'loser')
+          result['reason'] = 'tournament_absence'
+          result['subject'] = data['tournament_presence']['loser']
+        else
+          result['reason'] = data['reason']
+        end
+      elsif kind == "options_changed"
         before = JSON.parse(data["expected_options"])
         after = JSON.parse(data["game_options"])
         keys = %w[team_players team_seats]
@@ -421,13 +562,21 @@ class GameRoomLiveSessionStore
       record.table_id.to_i
     end
 
-    def expand_game_action(record, game_record: nil, ledger: nil)
+    def expand_game_action(record, game_record: nil, ledger: nil, clock: nil)
       data = record.packet["data"].to_h
       table_id = table_id_for_record(record)
       actor = record.packet["actor"].to_s
       game_record ||= records_for(table_id).reverse.find { |item| item.packet["kind"] == "game_started" && item.packet.dig("data", "session_id") == data["session_id"] }
       ledger ||= control_ledger(table_id)
       id_base = game_record&.packet&.dig("data", "event_id_base").to_i
+      clock ||= game_clock_state(table_id, data['session_id'],
+        game_record&.packet&.dig('data', 'clock_offset').to_i, before_sequence: record.sequence)
+      # ACK/recovered events and a full history read must carry the same clock.
+      # A consumed in-flight receipt completes at the pause's logical time.
+      if clock[:frozen_at] && game_record
+        started = game_record.packet.fetch('data').fetch('created_at')
+        game_time = clock[:frozen_at] + started - game_record.created_at.to_i - clock[:offset]
+      end
       Array(data["events"]).each_with_index.map do |command, offset|
         {
           "__id" => id_base + record.sequence.to_i * EVENT_ID_MULTIPLIER + offset,
@@ -439,13 +588,18 @@ class GameRoomLiveSessionStore
           "sequence" => data["sequence"].to_i + offset,
           "__stack_sequence" => record.sequence.to_i,
           "__stack_offset" => offset,
+          "__clock_offset" => clock[:offset],
           "move_id" => command["move_id"].to_s,
           "actor" => actor,
           "__controller" => data["controller"] == true,
           "action" => command["action"].to_s,
           "value" => command["value"].to_s,
           "created_at" => record.created_at.to_i
-        }
+        }.tap do |event|
+          event['__game_time'] = game_time if game_time
+          event['__server_random'] = GameRoomSnapshot.copy(record.server_random) if record.server_random
+          event['__server_pool'] = GameRoomSnapshot.copy(record.server_pool) if record.server_pool
+        end
       end
     end
   end

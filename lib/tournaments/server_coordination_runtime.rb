@@ -12,6 +12,9 @@ module GameRoomTournaments
 
     def configure_tournament_coordination
       stop_tournament_coordination
+      # Extensions are loaded before ELTEN logs in. A missing account/token is
+      # normal here; the existing extension tick starts us after authentication.
+      return unless Session.logged?
       account=Publication::Data.account(Session.name).downcase
       @tournament_runtime_account=account
       @tournament_runtime_epoch=SecureRandom.uuid
@@ -23,15 +26,35 @@ module GameRoomTournaments
 
       configure_tournament_starts(source:->(reference){workspace.start_notice_source_on_worker(publication_ref:reference)},
         context:context,clock:clock,registry:const_get(:GAME_REGISTRY))
+      configure_tournament_events(source:->(reference,kind,phase_id){workspace.event_notice_source_on_worker(publication_ref:reference,kind:kind,phase_id:phase_id)},
+        context:context,clock:clock,registry:const_get(:GAME_REGISTRY))
       @tournament_coordinator=ServerCoordination.new(workspace:workspace,user:-> {Session.name},clock:clock,
         worker:GameRoomBackground::Work.new(runtime:app_runtime),
         wake:->(recipient,reference){send_notification(recipient,type:ServerCoordination::TYPE,
-          metadata:{'version'=>1,'backend_identity'=>workspace.backend_identity,'publication_ref'=>reference,'recipient'=>recipient},expires_in:120)},
-        started:->(reference){
+          metadata:{'version'=>1,'backend_identity'=>workspace.backend_identity,'publication_ref'=>reference,'recipient'=>recipient.downcase},expires_in:120)},
+        partners_changed:->(reference,change){
+          begin
+            send_tournament_event(kind:'partnership',publication_ref:reference,change_key:change['key'],change_index:change['index'])
+          rescue ProposalNotice::Stale
+            nil
+          end
+        },phase_finished:->(reference,phase_id){
+          begin
+            send_tournament_event(kind:'phase_finished',publication_ref:reference,phase_id:phase_id)
+          rescue ProposalNotice::Stale
+            nil
+          end
+        },finished:->(reference){
+          begin
+            send_tournament_event(kind:'finished',publication_ref:reference)
+          rescue ProposalNotice::Stale
+            nil
+          end
+        },started:->(reference){
           begin
             send_tournament_start_notices(publication_ref:reference)
           rescue ProposalNotice::Stale
-            # No late start announcement; match coordination still continues.
+            # An unavailable start does not stop match coordination.
             nil
           end
         })
@@ -44,6 +67,9 @@ module GameRoomTournaments
     def stop_tournament_coordination
       @tournament_coordinator&.close
       @tournament_coordinator=nil
+      @tournament_runtime_account=nil
+      @tournament_runtime_epoch=nil
+      @tournament_runtime_error=nil
       @tournament_coordination_tick_at=nil
       stop_tournament_starts
     end
@@ -90,11 +116,18 @@ module GameRoomTournaments
       lock=(@tournament_coordination_tick_lock ||= Mutex.new)
       return unless lock.try_lock
       begin
+        unless Session.logged?
+          stop_tournament_coordination if @tournament_runtime_account || @tournament_coordinator || @tournament_start_inbox
+          return
+        end
         configure_tournament_coordination if @tournament_runtime_account!=Session.name.to_s.downcase
         now=Process.clock_gettime(Process::CLOCK_MONOTONIC)
         return if @tournament_coordination_tick_at && now-@tournament_coordination_tick_at<1.0
         @tournament_coordination_tick_at=now
         @tournament_coordinator&.tick
+        @tournament_coordinator&.take_observed_references&.each do |reference|
+          @tournament_event_inboxes&.each_value { |inbox| inbox.refresh(reference) }
+        end
         error=@tournament_coordinator&.last_error
         if error && !error.equal?(@tournament_runtime_error)
           @tournament_runtime_error=error

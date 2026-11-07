@@ -484,6 +484,201 @@ module GameRoomChangelog
         "Added seven questions to the Polish general-knowledge set, based on suggestions from bratczyk96.",
         "Thank you to Zuzler for reporting problems with quiz questions!"
       ].freeze
+    ).freeze,
+    Entry.new(
+      version: "2.0.5.1",
+      build: 252,
+      changes: [
+        "Simplified tournament menus and removed duplicate actions. The main views are now Tournament matches, Standings, and Information and rules. Your tournaments appear first in the current list, and context menus show the available keyboard shortcuts.",
+        "Organizers can invite players to register for a tournament. Notifications now also announce the end of a phase or the whole tournament and open the relevant standings.",
+        "Tournament organizers can set daily playing hours, including a time range that crosses midnight. These hours restrict starting matches, not finishing games already in progress.",
+        "Completed tournament matches show the game's score when available. If a scheduled rematch remains, you can invite its players directly from the completed match with Ctrl+G. Forfeit details remain available after the tournament moves to its next phase.",
+        "Dice rolls and many card deals and question draws now use server-generated randomness. The rules of the games remain unchanged.",
+        "Added private tournament hands in 1000 miles, Spades, Thousand, 3-5-8, 99, Poker, War, Rummy, Makao, Biblios, UNO and Bridge, as well as private tiles in Domino, Mexican Train and Scrabble. Other players, observers and the host do not receive your unrevealed hand. In tournament Taboo, only the describer and the opposing team receive the current phrase.",
+        "In matches with private hands, return to the same table on the same account to recover your cards after a disconnection. Changing the host does not reveal hands. Tournament matches cannot be saved; matches with private hands also disallow bots and player replacement. Cards passed to others or returned to the deck lose this protection; README explains the exceptions. Ordinary games retain their existing bot, replacement and save options.",
+        "In Duck Racing, Count the ducks now waits three seconds after the challenge announcement before playing the quacks. When several players earn the same number of feathers, their reward is announced together.",
+        "Duck Racing's Audio Ball challenge now announces who is on each side. Axel Pong tells observers whose perspective they are following and who serves. Landing on a mine plays a separate sound.",
+        "Added Bridge, a card game for four players in two partnerships, with bidding, contracts and rubber scoring. It supports bots, saved ordinary games and tournaments. The rules explain the controls and available variants.",
+        "Poker has shorter, clearer announcements and new sounds for betting and paying out the pot. Your dealt cards are read to you, and a six-second pause between hands gives you time to hear the result.",
+        "Countries and Cities now defaults to 50 points. Sounds announce submitted answers, the last 20 seconds and the end of the time limit. There is a longer pause before the next round, and the final scores remain in the history.",
+        "Countries and Cities groups answers by category during assessment. The judge hears a reminder to confirm with Enter and a short confirmation when the grade is accepted. Spoken examples help distinguish the letters M and N.",
+        "In ordinary Countries and Cities, a player confirmed to have left the table is removed from the game. Their answers from the unfinished round are excluded from assessment. If the judge leaves, that round is cancelled and play resumes with a new judge. If fewer than two participants remain, the game is interrupted.",
+        "You can now follow more Duck Racing challenges without taking part. Spectators and racers outside the challenge hear the relevant public actions or final results, without readiness prompts or countdown sounds meant for the participants.",
+        "Chat no longer rejects your message just because another player acts at the same time. Improved handling of simultaneous actions also keeps typed challenge answers and newer chat drafts from being lost during a refresh or retry.",
+        "Tournament options now hide unavailable actions. Ctrl+F lets the organizer choose who forfeits and review the proposed result before confirming. For matches with more than two competing players or teams, this option is available only in games that can determine the remaining places.",
+        "Fixed problems with returning to a table, retrying invitations and resuming saved ordinary games after a connection error. Private-answer games can also recover from a temporary storage error without losing an accepted answer or stopping the game permanently.",
+        "Statistics load in the background, so you can change the period or close the window while waiting. Missing server data is no longer shown as zero results. If the current date cannot be confirmed, you can try Refresh again.",
+        "Fixed Audio Ball's timing between sets when the match starts some time after the table is created.",
+        "Clarified three questions in the Polish general-knowledge set following player reports.",
+        "Started individual tournament matches pause when a player disconnects. Each player has a total of five minutes to return during the match. After that, they lose a one-on-one match or place last in a multiplayer match; the others continue if the game allows it. The organizer can also eliminate a player with Ctrl+F without ending a game that can continue.",
+        "You can quickly add or remove several computer players without losing commands to Please wait, including between games.",
+        "When you enter an invalid number in an action dialog, the dialog stays open, explains the problem and selects the value so you can correct it immediately.",
+        "Improved interface responsiveness while loading the Daily Krowa leaderboard.",
+        "Notification settings now include a blacklist. Add a user name to hide ordinary invitations from that person, or remove it to see them again. Invitations to tournament matches are not blocked.",
+        "You can now hear other players' moves from their places around the table. 3D sound (HRTF) can be switched off altogether or for individual games in the sound settings."
+      ].freeze
+    ).freeze,
+    Entry.new(
+      version: "2.0.5.2",
+      build: 253,
+      changes: [
+        "Fixed an error that could prevent tournament matches from starting in Axel Pong and Audio Ball."
+      ].freeze
+    ).freeze,
+    Entry.new(
+      version: "2.0.5.3",
+      build: 254,
+      changes: [
+        "Added Mahjong by Guliwer: Solitaire, Hong Kong, Riichi and MCR. The multiplayer variants support computer players and tournaments.",
+        "In Mahjong tournament matches, concealed tiles are private to their owner. Ordinary matches retain computer players, player replacement and saved games.",
+        "Fixed tournament invitations and notifications not reaching some players because of differences in the spelling of their user names.",
+        "Organizers can add their own tournament notes, shown with the rules. A Back button also lets you return to game settings while creating a tournament without losing what you entered.",
+        "After a tournament's deadline, new matches cannot be created or started. Matches already in progress can still be completed, and players can return to them even outside daily playing hours. Existing results are unchanged.",
+        "Tournaments whose deadline has passed stay in Current, in the same order, with the status Deadline passed. Only tournaments with all required matches resolved move to Completed.",
+        "Standings now show game points scored, conceded and their difference when complete scores are available. Participants still tied are listed with fewer matches played first; this does not decide qualification.",
+        "Tournament tables are now clearly marked as Tournament match in table lists, the widget and the participant heading.",
+        "Automatic tournament rules are displayed in your interface language. Notes written by the organizer remain in their original language.",
+        "Krowa now clears the answer field after rejecting a word with the wrong length or one missing from the dictionary.",
+        "Added 185 nouns to Krowa and removed duplicate dictionary entries. Thanks to paulinux for these additions and the improvements to word definitions.",
+        "Krowa explanations from SJP now choose the appropriate base noun and meaning more accurately when looking up inflected words.",
+        "Added a Polish general-knowledge question proposed by turekcom and improved the wording of another following a report from Zuzler. Thank you!"
+      ].freeze
+    ).freeze,
+    Entry.new(
+      version: "2.0.5.4",
+      build: 255,
+      changes: [
+        "You can create or join an ELTEN voice conference directly from a game table. Joining remains your choice and does not interrupt the game. After joining, use Disconnect voice conversation to leave; other participants can keep talking.",
+        "Tournament participants and invitations are now managed from the participant list. Organizers can invite several online users or contacts at once; Ctrl+L shows pending and declined invitations.",
+        "Ctrl+T opens Tournaments from the lobby or widget. Ctrl+Shift+T opens a list of your own tournaments.",
+        "Tournament organizers can now set all final places, including shared places and multiple forfeits, or award zero points to everyone. The result is shown for confirmation before it is saved. Manual settlement does not interrupt an active game.",
+        "Tournament small points are enabled only in games with an agreed scoring method. UNO, elimination Rummy, Domino and Mexican Train use penalty points, where fewer is better. Audio Ball adds points from all sets.",
+        "Forfeits use technical small-point scores based on the game's target and variant. A participant losing by forfeit receives zero tournament points, including when several participants share last place.",
+        "Available small-point totals remain visible even if an older match has no recorded small points. Incomplete totals do not decide the order of tied participants.",
+        "In knockout tournaments, awarding zero points to everyone resolves that pairing without advancing a winner. The rest of the bracket continues normally.",
+        "Computer players now default to a one-second decision delay in every turn-based game. Your explicitly chosen delay is kept; realtime games keep their existing pace.",
+        "New Countries and Cities games have Drink, Tool, Known athlete, Known actor and Known writer instead of Surname, Chemical element, Building, Invention and Famous person. Existing and saved games keep their categories.",
+        "Reduced repeated calculations in Mahjong and Duck Racing to improve responsiveness during longer games.",
+        "Fixed restoring custom Makao settings when creating another table.",
+        "Krowa sound effects are enabled by default. Your saved personal settings are preserved."
+      ].freeze
+    ).freeze,
+    Entry.new(
+      version: "2.0.5.5",
+      build: 256,
+      changes: [
+        "Audio Ball now supports doubles: two teams of two players, alternating returns and sharing points and sets. You can play with people or computer players.",
+        "Audio Ball announces who serves and who receives. In doubles, pressing a defence key while the ball is flying to your partner gives the opponents a point, marked by a distinct sound instead of the normal goal recordings.",
+        "Choosing a tournament partner now uses invitations that can be accepted, declined or cancelled. Changing a pending invitation asks for confirmation, and partnership notifications explain what changed.",
+        "Agreed tournament pairs stay together. When the tournament starts, the remaining participants are paired at random, without the organizer choosing their partners. If the tournament cannot start, the program explains why.",
+        "Team tournament participant lists show each team once, above unpaired players. Enter on a team opens its members, with the usual user menu available for each person.",
+        "Axel Pong doubles has a personal option to keep your own footsteps and returns sounding the same in either team position, with a different sound for your partner. Open Ctrl+P to choose it.",
+        "Leaving a table also disconnects its voice conference. Ctrl+Shift+M toggles your conference microphone while you are at the table.",
+        "Expanded Mahjong rules explain all variants and their scoring. During play, you can check basic scoring progress and read the scoring breakdown after a completed hand.",
+        "Fixed finishing places in several tournament games, including shared results and matches that end before the usual score target is reached.",
+        "Improved responsiveness and recovery during simultaneous actions, background play, invitations and saved-game operations. Reduced repeated work in game updates, tournament lists and leaderboards.",
+        "Added five Polish general-knowledge questions proposed by bratczyk96 and corrected several reported questions. Thank you!"
+      ].freeze
+    ).freeze,
+    Entry.new(
+      version: "2.0.5.6",
+      build: 257,
+      changes: [
+        "Added Axel Pong and Audio Ball leaderboards for singles and doubles, covering the last 7 days, 30 days, six months or year. Open a player to view wins, losses and goals; My statistics shows your all-time results. Rankings consider results, goal advantage and match length, and save completed human-only matches in the background, including tournament forfeits.",
+        "Improved responsiveness in longer Mahjong games. Successive hands should no longer cause the same growing slowdown, particularly in Hong Kong.",
+        "Fixed UNO rounds failing to end after stacked draw penalties returned to the first player who emptied their hand. Other players who have also played their last card are now remembered when that penalty is settled.",
+        "Four of a kind in Yahtzee now scores at least 15 points.",
+        "New Tic Tac Toe games randomly choose who starts. The starting player uses X.",
+        "In singles, Audio Ball announces only who serves. In doubles, it still announces both the server and the receiver.",
+        "Fixed an error when confirming a tournament start again.",
+        "Fixed Ctrl+Shift+M at the table. It now toggles your conference microphone and announces its state. You can also mute or unmute it from the table's context menu while connected.",
+        "While connected to a voice conference, Channel space appears directly after the voice conversation button. Use the arrow keys to move, and Shift+Left/Right Arrow to turn, just as in ELTEN conferences."
+      ].freeze
+    ).freeze,
+    Entry.new(
+      version: "2.0.5.7",
+      build: 258,
+      changes: [
+        "Added Inferno, a seventh difficulty level in Axel Pong, faster than Nightmare. Thank you to budyn1211!",
+        "Fixed paddle movement and serving after returning from the forum or another ELTEN window when Pong or Audio Ball started in the background.",
+        "Leaving a table now waits for confirmation. If the connection fails, you stay at the table and can retry instead of returning to the lobby without leaving.",
+        "In Yahtzee, any five-of-a-kind can now fill any unused category, even after scoring zero for Yahtzee. It scores 30 for One pair or Two pairs, 40 for the other lower categories and 50 for Yahtzee. Upper categories still count matching dice. Removed the extra 100-point bonus.",
+        "In singles, the T shortcut in Audio Ball now names only the server; doubles still names the receiver.",
+        "Updated Russian voice-chat labels and instructions. Thank you to Kostenkov-2021!"
+      ].freeze
+    ).freeze,
+    Entry.new(
+      version: "2.0.5.8",
+      build: 259,
+      changes: [
+        "Added Bouillabaisse, a card game for two to eight players with six rounds and changing scoring rules. Play with people or computer players, including in tournaments. Each round announces its rules; R repeats them.",
+        "Added Scopa for two to six players, with Escoba, Scopone, Muerto and team play. Includes computer players, tournament play, game sounds and a short scoring breakdown after each round.",
+        "Unfortunately, the Axel Pong and Audio Ball leaderboards did not meet expectations and have been disabled. Player statistics remain available under Statistics: wins, losses, goals and balances, separately for singles and doubles.",
+        "After a temporary failure to read game updates, Power Games retries automatically after 5, 10 and then 15 seconds. A failed update should no longer leave the game waiting indefinitely.",
+        "Ctrl+C in game history now copies selected text instead of triggering a game command.",
+        "The keyboard shortcuts in game rules now include Ctrl+P wherever personal game settings are available.",
+        "Corrected reported questions in the Polish general-knowledge set and removed a duplicate. Thank you to Zuzler and paulinux for the reports!",
+        "Player statistics, like general statistics, are not collected, read or sent while ELTEN runs in developer mode. Previously unsent normal-mode results remain saved."
+      ].freeze
+    ).freeze,
+    Entry.new(
+      version: "2.0.5.9",
+      build: 260,
+      changes: [
+        "Axel Pong and Audio Ball statistics now show matches played and an opponent list for each selected period. Press Tab to reach the list and Enter on an opponent to view head-to-head results. Singles and doubles remain separate. Thank you to Balteam!",
+        "Krowa results can now include the words you tried and the number of letters in the right places. Check them in your gallery or a public result; when publishing, choose whether to share the attempt list. Thank you to Paulina!",
+        "Daily Krowa attempt lists become public only on the following day. Word Tower results include attempts from each round.",
+        "In Thousand, R reads the current bid or contract and who declared it. Shift+R surrenders when the rules allow it; B still reads the full bidding information.",
+        "In Thousand, cards received from a talon or another player now join the hand in suit order, as in Spades. Your own sorting choice is preserved.",
+        "Quiz questions now appear in a read-only text field, where Ctrl+Left/Right Arrow reads word by word. Down Arrow moves to the answer list; Up Arrow from the first answer returns to the question.",
+        "Added a Polish Harry Potter question set with 985 questions about the seven books, contributed by LordKiller.",
+        "Added 42 Polish general-knowledge questions from Zuzler and corrected reported questions, including wording that depended on a missing recording and abbreviations read by speech. Thank you for the questions and reports!",
+        "Updated Krowa's word list with the submitted additions and removals.",
+        "Short Scopa table descriptions now show the selected variants and score limit; Bouillabaisse shows whether All or nothing is enabled."
+      ].freeze
+    ).freeze,
+    Entry.new(
+      version: "2.0.5.10",
+      build: 261,
+      changes: [
+        "Power Games now requires ELTEN 3.0.5 or later.",
+        "Added a history and replay library under Saved games. Ctrl+Shift+S keeps a text history in turn-based games or an audio replay in Axel Pong and Audio Ball, without closing the table. Games saved for resuming have their own section.",
+        "The replay player supports changing perspective and speed, seeking through actions, points and sets, and checking the score and server with S and T. Space pauses or resumes playback; Left and Right Arrow seek by five seconds.",
+        "Histories and replays can be renamed, exported, imported and sent to other players. Use Import from messages in the library to open a received game. After importing, you can choose to delete its message.",
+        "Added a Countries and Cities option that draws a different letter for each category.",
+        "Improved notification cleanup for expired and resolved invitations. Tournament start and finish announcements no longer expire; the final announcement includes your place and the winner or joint winners.",
+        "Tournament match invitations now appear regardless of invitation filters and the blacklist. Sound and quiet-mode settings still apply.",
+        "When leaving a table with an active voice conversation, you can now choose Leave only the table to stay in the conversation.",
+        "Fixed a chat issue where pressing Enter together with another character could leave an already sent message in the input field.",
+        "Reduced the progressive slowdown in long Monopoly games with computer players, especially after many purchases and building upgrades.",
+        "Clarified four reported questions in the Polish Harry Potter set, including missing context and misleading answer clues.",
+        "Replaced remaining references to the old Game Room name in the interface with Power Games."
+      ].freeze
+    ).freeze,
+    Entry.new(
+      version: "2.0.5.11",
+      build: 262,
+      changes: [
+        "Fixed missing paddle-hit sounds after goals in Axel Pong replays.",
+        "Fixed Audio Ball replays cutting off preparation and ball-stop sounds or briefly replaying the previous flight.",
+        "Completed translations of history and replay library labels in Polish, Czech, Spanish and Russian."
+      ].freeze
+    ).freeze,
+    Entry.new(
+      version: "2.0.6",
+      build: 263,
+      changes: [
+        "Added Typoholism: practise typing on your own or compete with friends in four modes, using a keyboard or Braille input.",
+        "Made Bridge announcements shorter, clarified bidding and improved navigation between your hand and dummy. Trump cards now use the same sound as in Spades.",
+        "Added options in Tysiac to request a redeal with four nines in the initial hand or at least two nines in the talon. Use Shift+D when a redeal is available.",
+        "Added sounds for surrendering and for making or missing the contract in Tysiac.",
+        "Bouillabaisse rounds now end once all their scoring cards have been taken. Distinct sounds identify penalty suits, ranks and the special card.",
+        "Rummy now clears the selection after an invalid card combination.",
+        "Hosts can use Ctrl+Shift+P on the users list to change a person's role for the next game. Fixed an error when that person has already left the table.",
+        "Expanded and improved the Russian interface, README and game rules.",
+        "Reviewed reported Polish quiz questions, clarified their wording and removed an ambiguous question. Thanks to Zuzler for the reports!",
+        "Clarified the language-change instructions: close ELTEN completely and start it again; restarting with F12 does not reload Power Games."
+      ].freeze
     ).freeze
   ].freeze
 

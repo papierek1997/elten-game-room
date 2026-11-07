@@ -17,7 +17,10 @@ dice, action lists and other lists retain their own navigation.
   Removing a selected card still selects its nearest surviving neighbour;
   a new hand epoch still resets the selection. Other hands retain the default.
 - Without an explicitly selected sort order, preserve the order of the remaining
-  hand and append new cards at the bottom. UNO sorting remains active.
+  hand and append new cards at the bottom. A CardTableSpec may declare a
+  default_sort to keep its default order active for received cards; Thousand
+  uses suit order. An explicit player choice, including acquisition order,
+  takes precedence. UNO sorting remains active.
 - Announcements follow the identity of the new card under the cursor. They do
   not add the label “dobrano” (“drawn”); they also cover a change to a different
   card with an identical name.
@@ -73,8 +76,10 @@ exchange-card selection and Monopoly do not use legal-play navigation.
 
 The annotations exist in UNO, Ninety-Nine, Spades, Thousand, Makao and Poker's
 exchange hand. Poker still advances to the next phase after exchange
-confirmation: no new hand list was added to betting, nor automatic card
-announcements in the betting menu. The final view is not overridden by hand
+confirmation: no hand list or cursor-driven card announcements are added to
+the betting menu. Its separate deal announcement reads only the viewer's own
+cards, after authenticated delivery in private-card games. It does not repeat
+on refresh or cold reconstruction. The final view is not overridden by hand
 announcements either.
 
 GameRoomLayout reuses only a marked hand, including when additional fields
@@ -86,6 +91,12 @@ Manual sorting is declared through `hand_sorting_available?` and the shared
 `hand_sort_shortcuts`. Cards provide semantic `sort_keys` for
 colour/number/none. Sorting the view does not change the game state, packet
 selection order or default layout. Physical IDs and the cursor remain stable.
+
+The dealt-card family shares `hand_cards_for_display` between its default
+surface and H reminder. Bouillabaisse orders both by the same suit/rank keys
+as Spades; Scopa retains received order. The hook must not mutate its input.
+`hand_order` and the `none` sort keys always retain the actual received order,
+and explicit manual sorting remains controlled by the shared surface.
 
 ## Confirming card actions
 

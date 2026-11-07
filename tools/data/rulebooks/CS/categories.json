@@ -77,7 +77,7 @@
       },
       "paragraphs": [
         {
-          "cs": "Bodový cíl je 100. Jakmile ho někdo dosáhne, dohrajete současný cyklus kol, aby každý rozhodoval stejně často. Potom vítězí nejvyšší součet bodů."
+          "cs": "Bodový cíl je 50. Jakmile ho někdo dosáhne, dohrajete současný cyklus kol, aby každý rozhodoval stejně často. Potom vítězí nejvyšší součet bodů."
         },
         {
           "cs": "Při shodě na prvním místě se hraje rozstřel. Odpovídají jen hráči s nejvyšším skóre a rozhoduje někdo z ostatních. Remizují-li všichni, dál se v rozhodování střídají všichni. Po dokončených cyklech porovnáváte skóre, dokud nezůstane jediný vítěz."
@@ -103,16 +103,19 @@
           "cs": "- Snadný je výchozí: devět kategorií, například stát, město, jméno a zvíře."
         },
         {
-          "cs": "- Střední rozšiřuje snadný okruh na osmnáct kategorií, například o známé osobnosti, sport a knihy."
+          "cs": "- Střední rozšiřuje snadný okruh na osmnáct kategorií. Přidává například nápoje, nástroje a známé sportovce."
         },
         {
-          "cs": "- Těžký obsahuje dvacet sedm kategorií, navíc třeba řeky, vynálezy a chemické prvky."
+          "cs": "- Těžký obsahuje dvacet sedm kategorií, navíc třeba řeky, známé herce a známé spisovatele."
         },
         {
           "cs": "- Vlastní výběr dovolí označit libovolné kategorie z celé nabídky a losovat jen z nich."
         },
         {
           "cs": "Samostatně nastavíš počet kategorií v kole. Místo šesti může být jedna až devět, nejvýše však tolik, kolik jich obsahuje vybraný okruh."
+        },
+        {
+          "cs": "- S volbou „Jiné písmeno pro každou kategorii“ dostane každá kategorie v kole jiné písmeno, například vozidlo na D a jídlo na F. Písmeno uslyšíš u pole odpovědi i při hodnocení. V dalším kole se písmena losují znovu."
         }
       ]
     },
@@ -132,7 +135,7 @@
           "cs": "- Místo střídání rozhodčích může stále rozhodovat hostitel. Pak nehraje o body a dosažení cíle se vyhodnotí hned po kole, bez čekání na celý cyklus."
         },
         {
-          "cs": "- Cílových 100 bodů lze nahradit jinou hodnotou. Při střídání rozhodčích je stále třeba dohrát celý cyklus."
+          "cs": "- Cílových 50 bodů lze nahradit jinou hodnotou. Při střídání rozhodčích je stále třeba dohrát celý cyklus."
         },
         {
           "cs": "- Remíza může znamenat společné vítězství místo rozstřelu."
@@ -161,7 +164,7 @@
           "cs": "Ctrl+T: přečíst zbývající čas na odpovědi."
         },
         {
-          "cs": "T mimo psaní: oznámit písmeno a rozhodčího."
+          "cs": "T mimo psaní: oznámit písmeno nebo písmena kategorií a rozhodčího."
         },
         {
           "cs": "S mimo psaní: přečíst skóre."
@@ -180,6 +183,7 @@
     "round_category_count": "pools",
     "round_time": "options",
     "target_score": "options",
-    "tie_mode": "options"
+    "tie_mode": "options",
+    "separate_letters": "pools"
   }
 }

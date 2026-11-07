@@ -79,6 +79,11 @@ module GameRoomGames
         normalize_options({})
       end
 
+      # Presentation choices may be narrower than the canonical replay schema.
+      def option_editor_definitions(selected = {})
+        effective_option_definitions(selected)
+      end
+
       # Only the creator's option form uses these defaults. Replay and saved
       # tables keep their recorded language, regardless of the viewer's UI.
       def table_creation_options(values = {})
@@ -104,6 +109,13 @@ module GameRoomGames
         normalize_options(values)
       end
 
+      # Published tournament options already belong to a fixed match identity.
+      # New-game defaults must not silently upgrade that accepted document.
+      def game_start_options(values, players:, fixed: false)
+        options = fixed ? normalize_options(values) : new_game_options(values)
+        options_for_team_roster(options, players: players)
+      end
+
       # Games declare dependencies between options, while the shared table
       # configuration form owns hiding and showing the corresponding controls.
       # A hash requires every named option to match. A callable can express a
@@ -124,6 +136,7 @@ module GameRoomGames
 
       def normalize_options(values)
         source = values.is_a?(Hash) ? values : {}
+        raise ArgumentError, 'Invalid game option shape' unless GameRoomOptionValues.normalizable_options?(source)
         result = effective_option_definitions.each_with_object({}) do |definition, normalized|
           key = definition.key.to_s
           raw = if source.key?(key)
@@ -167,6 +180,7 @@ module GameRoomGames
       end
 
       def validation_error(options, player_count: nil)
+        return _('The game settings are invalid.') unless GameRoomOptionValues.normalizable_options?(options)
         content_options_error(options) || multiple_values_options_error(options) || thinking_time_options_error(options) || bot_delay_options_error(options) || options_error(options, player_count: player_count)
       end
 
@@ -211,7 +225,7 @@ module GameRoomGames
         _("Thinking time must be zero or from %{minimum} to %{maximum} seconds.") % { minimum: range.min, maximum: range.max }
       end
 
-      def default_bot_move_delay; 0; end
+      def default_bot_move_delay; 1; end
 
       def bot_delay_options_error(options)
         return nil unless supports_bot_move_delay?
@@ -243,10 +257,11 @@ module GameRoomGames
       # Read-only snapshot of the effective settings, not the abbreviated lobby
       # summary. Disabled and inapplicable additions are intentionally omitted.
       def rules_options_text(options)
+        raise ArgumentError, 'Invalid game option shape' unless GameRoomOptionValues.normalizable_options?(options)
         lines = effective_option_definitions(options).filter_map do |definition|
           next if !rules_option_visible?(definition, options)
           value = GameRoomOptionValues.read(definition, options)
-          next if definition.omit_zero && value.to_i == 0
+          next if definition.omit_zero && GameRoomOptionValues.integer_value(value) == 0
           label = GameRoomContent.utf8(definition.summary_label || definition.label).sub(/[.\s]+\z/, "")
           case definition.kind.to_sym
           when :boolean
@@ -260,7 +275,7 @@ module GameRoomGames
           end
         end
         seats = options[GameRoomTeams::OPTION_KEY]
-        if seats.is_a?(Array) && options["team_size"].to_i > 0
+        if seats.is_a?(Array) && GameRoomOptionValues.integer_value(options["team_size"]) > 0
           lines << (_("Teams in seating order: %{teams}") % { teams: seats.map { |team| team.to_i + 1 }.join(", ") })
         end
         lines.empty? ? _("This table uses fixed rules with no configurable additions.") : lines.join("\r\n\r\n")
@@ -387,7 +402,7 @@ module GameRoomGames
         result[GameRoomContent::PACK_VERSION_KEY] = if stored_version == nil
           pack == nil ? 0 : pack.version
         else
-          stored_version.to_i
+          GameRoomOptionValues.integer_value(stored_version)
         end
         result[GameRoomContent::PACK_CHECKSUM_KEY] = if stored_checksum == nil
           pack&.checksum.to_s
@@ -420,7 +435,7 @@ module GameRoomGames
         if !pack.equal?(selected)
           return _("The selected content pack does not match the set and language.")
         end
-        if pack.version != option_source_value(values, GameRoomContent::PACK_VERSION_KEY).to_i
+        if pack.version != GameRoomOptionValues.integer_value(option_source_value(values, GameRoomContent::PACK_VERSION_KEY))
           return _("The installed game content pack has a different version.")
         end
         if pack.checksum != option_source_value(values, GameRoomContent::PACK_CHECKSUM_KEY).to_s.downcase
@@ -469,7 +484,7 @@ module GameRoomGames
               requested.include?(choice.value.to_s) ? mask | (1 << index) : mask
             end
           else
-            value.to_i & valid_mask
+            GameRoomOptionValues.integer_value(value) & valid_mask
           end
         when "multiple_values"
           # Do not interpret numbers as a mask or discard unknown identifiers.

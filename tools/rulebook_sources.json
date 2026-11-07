@@ -29,6 +29,24 @@
     "source": "games/biblios.rb",
     "output": "games/generated/rulebooks/biblios.rb"
   },
+  "bouillabaisse.json": {
+    "class": "Bouillabaisse",
+    "kind": "class",
+    "source": "games/bouillabaisse.rb",
+    "output": "games/generated/rulebooks/bouillabaisse.rb"
+  },
+  "scopa.json": {
+    "class": "Scopa",
+    "kind": "class",
+    "source": "games/scopa.rb",
+    "output": "games/generated/rulebooks/scopa.rb"
+  },
+  "bridge.json": {
+    "class": "Bridge",
+    "kind": "class",
+    "source": "games/bridge.rb",
+    "output": "games/generated/rulebooks/bridge.rb"
+  },
   "cat_head_tail.json": {
     "class": "CatHeadTail",
     "kind": "class",
@@ -88,6 +106,12 @@
     "kind": "class",
     "source": "games/ludo.rb",
     "output": "games/generated/rulebooks/ludo.rb"
+  },
+  "mahjong.json": {
+    "class": "MahjongRules",
+    "kind": "module",
+    "source": "games/mahjong_rules.rb",
+    "output": "games/generated/rulebooks/mahjong.rb"
   },
   "makao.json": {
     "class": "Makao",
@@ -208,5 +232,11 @@
     "kind": "class",
     "source": "games/yahtzee.rb",
     "output": "games/generated/rulebooks/yahtzee.rb"
+  },
+  "mania_pisania.json": {
+    "class": "ManiaPisania",
+    "kind": "class",
+    "source": "games/mania_pisania.rb",
+    "output": "games/generated/rulebooks/mania_pisania.rb"
   }
 }

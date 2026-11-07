@@ -40,13 +40,20 @@ catalog.ids.each do |id|
 
   assert_equal(false, game.paced_event_presentation?, "#{id}: inherited Duck pacing")
   assert_equal(false, game.replay_participant_transitions?, "#{id}: inherited Duck seat replay")
-  assert_equal(game, game.build_presentation_game, "#{id}: replaced a custom presentation model")
+  presentation = game.build_presentation_game
+  if !presentation.equal?(game)
+    assert(game.class.instance_methods(false).include?(:build_presentation_game), "#{id}: inherited an unrelated presentation factory")
+    assert_equal(game.class, presentation.class, "#{id}: changed its presentation model type")
+    assert(!presentation.equal?(game.build_presentation_game), "#{id}: reused an independent historical presentation cache")
+  else
+    assert_equal(game, presentation, "#{id}: replaced a custom presentation model")
+  end
 end
-assert_equal(%w[audio_ball axel_pong deathmatch duck_racing krowa scrabble], client_ids.sort)
+assert_equal(%w[audio_ball axel_pong deathmatch duck_racing krowa mania_pisania scrabble], client_ids.sort)
 
 cases = JSON.parse(File.read(File.join(__dir__, '../fixtures/contracts/v1/histories.json'), encoding: 'UTF-8')).fetch('cases')
 cases.reject! { |item| item.fetch('game') == 'tysiac' }
-%w[v2/tysiac v1/mille_bornes].each do |name|
+%w[v2/tysiac v1/mille_bornes v2/bridge v1/mahjong v1/bouillabaisse v1/scopa].each do |name|
   cases << JSON.parse(File.read(File.join(__dir__, "../fixtures/contracts/#{name}.json"), encoding: 'UTF-8'))
 end
 
@@ -89,7 +96,7 @@ cases.each do |item|
     "#{game.id}: surface coverage must use an accepted history, not a rejected fixture")
 end
 
-%w[axel_pong audio_ball deathmatch duck_racing].each do |id|
+%w[axel_pong audio_ball deathmatch duck_racing mania_pisania].each do |id|
   game = catalog.build(id)
   env = GameRoomTest::PrivateSimulation.new_game(game: game, players: %w[Alice Bob])
   %w[Alice Bob Spectator].each { |viewer| inspect_view.call(game, env.replay, viewer) }

@@ -1,6 +1,8 @@
 require_relative 'server_workspace'
 require_relative 'proposal_notice'
 require_relative 'tournament_start_notice'
+require_relative 'phase_description'
+require_relative '../game_room_background'
 
 module GameRoomTournaments
   # Finite directory/result work. Ordinary table invitations need no readiness
@@ -19,15 +21,22 @@ module GameRoomTournaments
       Data.freeze_tree(value)
     end
 
-    def initialize(workspace:,user:,clock:,worker:,wake:,started:->(_reference){})
+    def initialize(workspace:,user:,clock:,worker:,wake:,started:->(_reference){},finished:->(_reference){},phase_finished:->(_reference,_phase_id){},partners_changed:->(_reference,_change){})
       @workspace,@user,@clock,@worker,@wake,@started=workspace,user,clock,worker,wake,started
+      @finished=finished
+      @phase_finished=phase_finished
+      @partners_changed=partners_changed
+      @announced_partners={}
       @owner=Data.account(user.call).downcase
       @lock=Mutex.new
       @pending,@deadlines={}, {}
       @view_revisions,@view_values={},{}
+      @observed_references={}
       @view_sequence=0
       @active_job=@retry_job=nil
       @started_references={}
+      @finished_references={}
+      @announced_phases={}
       @failures=0
       @retry_at=0
       @closed=false
@@ -58,6 +67,15 @@ module GameRoomTournaments
       presentation_snapshot(reference)&.fetch('overview',nil)
     end
 
+    def take_observed_references
+      check!
+      @lock.synchronize do
+        values=@observed_references.keys
+        @observed_references.clear
+        values
+      end
+    end
+
     private def presentation_snapshot(reference)
       check!
       @lock.synchronize do
@@ -71,7 +89,7 @@ module GameRoomTournaments
       if (done=@worker.take)
         value,error=done
         if !error && value && @active_job && @active_job.first!=:directory
-          visible=value.slice('completed','directory','results','blocked','overview')
+          visible=value.slice('completed','directory','results','blocked','blocked_details','overview')
           reference=@active_job.first
           @lock.synchronize do
             if !visible.empty? && @view_values[reference]!=visible
@@ -82,6 +100,13 @@ module GameRoomTournaments
                 @view_revisions.delete(oldest)
               end
             end
+          end
+        end
+        missing=error.is_a?(Publication::Invalid) && error.code==:missing_publication
+        if @active_job && @active_job.first!=:directory && ((!error && value) || missing)
+          @lock.synchronize do
+            @observed_references[@active_job.first]=true
+            @observed_references.shift while @observed_references.size>LIMIT
           end
         end
         @last_error=error if error
@@ -129,15 +154,19 @@ module GameRoomTournaments
         end
       end
       return unless job
-      @active_job=job
-      @worker.start do
+      started=GameRoomBackground.admit(@worker) do
         check!
         job.first==:directory ? directory : coordinate(job.first,**job.last)
+      end
+      if started
+        @active_job=job
+      else
+        @lock.synchronize{@retry_job ||= job unless @closed}
       end
     end
 
     def close
-      @lock.synchronize{@closed=true;@pending.clear;@deadlines.clear;@view_revisions.clear;@view_values.clear;@active_job=@retry_job=nil;@bootstrap=false}
+      @lock.synchronize{@closed=true;@pending.clear;@deadlines.clear;@view_revisions.clear;@view_values.clear;@observed_references.clear;@active_job=@retry_job=nil;@bootstrap=false}
       @worker.close
     end
 
@@ -149,7 +178,7 @@ module GameRoomTournaments
 
     private def coordinate_current(reference,broadcast:,sender:,timed:)
       context=notification_context!(reference,broadcast:broadcast,sender:sender)
-      visible={'directory'=>context.slice('publication','members','pairs','pair_requests')}
+      visible={'directory'=>context.slice('publication','members','pairs','pair_requests','invitations')}
       row=context['publication']
       if !row || !TournamentTiming.started?(row,@clock.call)
         deadline=row && TournamentLifecycle.next_change(row,now:@clock.call)
@@ -158,18 +187,38 @@ module GameRoomTournaments
       end
 
       begin
+        if context['needs_pair_completion']
+          result = @workspace.complete_partnerships_on_worker(publication_ref: reference)
+          context = notification_context!(reference, broadcast: !!result, sender: nil)
+          visible['directory'] = context.slice('publication','members','pairs','pair_requests','invitations')
+        end
         source=@workspace.coordination_view_on_worker(publication_ref:reference)
-      rescue Publication::Invalid=>error
+      rescue Publication::Invalid, PublicService::Error=>error
         raise unless %i[registration_open no_players too_few_players incomplete_pairs unresolved_source_diagnostics].include?(error.code)
-        return visible.merge('blocked'=>error.code.to_s)
+        result = visible.merge('blocked'=>error.code.to_s)
+        result['blocked_details'] = error.details.transform_keys(&:to_s) if error.respond_to?(:details)
+        return result
       end
       visible['results']=source.fetch('results')
       visible['overview']=source.slice('candidate','results','phase_history')
       if source.fetch('results')['completed']
         @lock.synchronize{@deadlines.delete(reference)}
+        if reference['author']==@owner && !@finished_references.key?(reference)
+          @finished.call(reference)
+          @finished_references.shift if @finished_references.size>=LIMIT
+          @finished_references[reference]=true
+        end
         return visible.merge('completed'=>true)
       end
-      @workspace.current_match_window(source.fetch('candidate'))
+      if reference['author']==@owner
+        PhaseDescription.transitions(source).each do |transition|
+          key=[reference,transition['phase_id']]
+          next if @announced_phases.key?(key)
+          @phase_finished.call(reference,transition['phase_id'])
+          @announced_phases.shift if @announced_phases.size>=LIMIT
+          @announced_phases[key]=true
+        end
+      end
       if reference['author']==@owner && !@started_references.key?(reference)
         @started.call(reference)
         @started_references.shift if @started_references.size>=LIMIT
@@ -187,8 +236,22 @@ module GameRoomTournaments
       raise ProposalNotice::Stale,'Unrelated tournament wake' if sender && !eligible.include?(sender)
       raise ProposalNotice::Stale,'Not a tournament participant' unless eligible.include?(@owner)
       check!
+      source.fetch('partner_changes',[]).each do |change|
+        next unless change['author']==@owner
+        key=[reference,change['key'],change['index']]
+        next if @announced_partners.key?(key)
+        @partners_changed.call(reference,change)
+        @announced_partners.shift if @announced_partners.size>=512
+        @announced_partners[key]=true
+      end
       if broadcast
-        people.reject{|person|person==@owner}.each{|person|@wake.call(person,reference)}
+        names=source['usernames'] || RegistrationProjection.usernames(source.fetch('members'))
+        # Pending invitees are not players, but must learn about closed/full
+        # registration too. Reuse this event, not a recipient polling loop.
+        invited=source.fetch('invitations',[]).select { |entry| entry['status']=='pending' && !entry['resolved'] }
+        names=names.merge(invited.to_h { |entry| [entry.fetch('account'),entry.fetch('username')] })
+        recipients=(people+invited.map { |entry| entry.fetch('account') }).uniq
+        recipients.reject{|person|person==@owner}.each{|person|@wake.call(RegistrationProjection.delivery_name(names,person),reference)}
       end
       source
     end

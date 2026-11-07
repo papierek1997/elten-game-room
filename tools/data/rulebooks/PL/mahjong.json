@@ -1,0 +1,1627 @@
+{
+  "source": "games/mahjong_rules.rb",
+  "sections": [
+    {
+      "id": "table_aim",
+      "title": {
+        "pl": "Mahjong — cel gry"
+      },
+      "paragraphs": [
+        {
+          "pl": "Wybierz część dotyczącą swojej odmiany. Pasjans to usuwanie par w pojedynkę. Hong Kong, Riichi i MCR to budowanie zwycięskiej ręki przeciwko innym graczom. Każda odmiana ma poniżej osobne zasady i punktację; nie trzeba czytać wszystkich, żeby zacząć grać w jedną."
+        },
+        {
+          "pl": "Dźwięki rozróżniają rozdanie, dobranie i odrzucenie kamienia, wyłożenie układu oraz zakończenie rozdania. W pasjansie słychać zdjęcie pary i cofnięcie ruchu. Pas i samo przeglądanie kamieni są ciche. Opis słowny nadal podaje rodzaj kamienia i wynik."
+        },
+        {
+          "pl": "D podczas odpowiedzi na cudzy kamień odczytuje kamień, którego dotyczy Pas, Chow, Pung, Kong lub Mahjong. Nie zmienia wyboru ani nie zatwierdza odpowiedzi. W pasjansie D nadal odczytuje współrzędne."
+        },
+        {
+          "pl": "W odczytuje obecną sumę rozpoznanych premii i krótko podaje, za co są naliczone. Przy układach na ręce przypomina, że trzeba zachować je zakryte. W MCR rozpoznaje również dwa, trzy i cztery zakryte pungi: 2, 16 i 64 fan; te premie zastępują się, nie sumują. Nie jest to pełna wycena nieukończonej ręki: większe układy mogą zastępować premie. Kwiaty w MCR i dora w Riichi są podawane osobno. Gdy można ogłosić mahjonga, W podaje pełną wartość wygranej. Opcja Podgląd podstawowej punktacji pod W domyślnie ma wartość Tak; Nie pozostawia tylko odczyt legalnej wygranej. Ustawienie nie zmienia zasad ani punktacji."
+        },
+        {
+          "pl": "Po wygranej pole Wartość ręki wymienia premie faktycznie naliczone, bez układów zastąpionych przez inne. W MCR oddziela fany za rękę od dodatkowych punktów za kwiaty i pory roku oraz podaje sumę do rozliczenia. Dodatkowe punkty nie wchodzą do wymaganego minimum 8 fan."
+        }
+      ]
+    },
+    {
+      "id": "aim",
+      "title": {
+        "pl": "Pasjans — pojęcia i cel"
+      },
+      "paragraphs": [
+        {
+          "pl": "Grasz sam. Usuń wszystkie 144 kamienie, łącząc je w 72 pary."
+        },
+        {
+          "pl": "Układ to cała plansza. Warstwa oznacza wysokość: kamienie mogą leżeć na innych kamieniach. Wiersze biegną poziomo, a kolumny pionowo. Wolny kamień nie ma nic nad sobą i ma wolny lewy lub prawy bok."
+        }
+      ]
+    },
+    {
+      "id": "tiles",
+      "title": {
+        "pl": "Pasjans: Pasujące i wolne kamienie"
+      },
+      "paragraphs": [
+        {
+          "pl": "Parę tworzą dwa identyczne kamienie, na przykład dwie 5 bambusów albo dwa czerwone smoki. Wyjątek: dowolne dwa kwiaty pasują do siebie i dowolne dwie pory roku pasują do siebie. Kwiat nie pasuje do pory roku."
+        },
+        {
+          "pl": "Możesz zdjąć tylko dwa wolne kamienie. Kamień widoczny, ale zablokowany z obu boków, musi najpierw zostać uwolniony. Rodzaju zakrytego kamienia nie poznasz, dopóki go nie odsłonisz."
+        }
+      ]
+    },
+    {
+      "id": "play",
+      "title": {
+        "pl": "Pasjans: Wybieranie pary"
+      },
+      "paragraphs": [
+        {
+          "pl": "W polu Kamienie w układzie strzałki lewo/prawo zmieniają kolumnę, a góra/dół wiersz. Klawisze 1, 2 i 3 wybierają warstwę od najniższej do najwyższej. D odczytuje warstwę, wiersz i kolumnę. Gra mówi, czy kamień jest zakryty, zablokowany czy dostępny z lewej, prawej lub obu stron."
+        },
+        {
+          "pl": "Znajdź wolny kamień i naciśnij Enter. Potem znajdź drugi wolny kamień do pary i ponownie naciśnij Enter. Znikną obydwa. Na przykład wolna 5 bambusów pasuje do drugiej wolnej 5 bambusów, także z innej warstwy."
+        },
+        {
+          "pl": "Escape lub ponowny Enter na pierwszym kamieniu anuluje zaznaczenie. Wskazanie niepasującego kamienia nie usuwa pierwszego zaznaczenia. Puste pola pozostają na miejscu, więc współrzędne nie zmieniają się."
+        },
+        {
+          "pl": "Wybieraj pary, które odsłaniają kolejne kamienie. Początkowy układ ma rozwiązanie, ale zła kolejność może zablokować dalszą grę. Przycisk Cofnij ostatnią parę pozwala spróbować innego ruchu. Gra nie podaje listy gotowych par."
+        }
+      ]
+    },
+    {
+      "id": "ending",
+      "title": {
+        "pl": "Pasjans: Cofanie ruchów i zakończenie"
+      },
+      "paragraphs": [
+        {
+          "pl": "Wygrywasz po zdjęciu wszystkich kamieni. Wynik to liczba usuniętych par, najwyżej 72. S odczytuje wynik, a M liczbę pozostałych kamieni."
+        },
+        {
+          "pl": "Gdy nie znajdujesz pary, użyj Cofnij ostatnią parę. Możesz cofać kolejne ruchy aż do początku. Zakończ ten układ kończy grę wcześniej, bez wygranej."
+        }
+      ]
+    },
+    {
+      "id": "solitaire_points",
+      "title": {
+        "pl": "Pasjans — punkty za usuwanie par"
+      },
+      "paragraphs": [
+        {
+          "pl": "Pasjans nie używa fan, han ani fu. Wynik to liczba usuniętych par: każda para daje 1 punkt, a cofnięcie jej usunięcia odbiera ten punkt. Wygrywasz po usunięciu wszystkich 144 kamieni, czyli 72 par."
+        }
+      ]
+    },
+    {
+      "id": "layout",
+      "title": {
+        "pl": "Pasjans: Wybór układu"
+      },
+      "paragraphs": [
+        {
+          "pl": "Domyślny układ Tarasy ma kilka warstw. W układzie Płaskim wszystkie kamienie leżą na jednej warstwie. W obu układach obowiązują te same zasady dobierania par i wymóg wolnego lewego lub prawego boku."
+        }
+      ]
+    },
+    {
+      "id": "table_hk_aim",
+      "title": {
+        "pl": "Hong Kong — Cel i warunki wygranej"
+      },
+      "paragraphs": [
+        {
+          "pl": "Każdy z czterech graczy stara się jako pierwszy ukończyć zwycięską rękę. Zwykły kształt to cztery układy i para, warte co najmniej 3 fan; fan określają wartość punktową ręki. Cały mecz wygrywa osoba z najwyższym łącznym bilansem. Słownik poniżej wyjaśnia układy i jednostki punktacji przed opisem pierwszej tury."
+        }
+      ]
+    },
+    {
+      "id": "table_hk_terms",
+      "title": {
+        "pl": "Hong Kong — Słownik pojęć"
+      },
+      "paragraphs": [
+        {
+          "pl": "Ręka to twoje kamienie. Rozdanie trwa do wygranej lub remisu; mecz składa się z jednego albo kilku rozdań."
+        },
+        {
+          "pl": "- Kolory to bambusy, koła i znaki, każdy z liczbami 1–9. Każdy rodzaj występuje cztery razy. Liczby skrajne to 1 i 9, środkowe to 2–8."
+        },
+        {
+          "pl": "- Honory to cztery wiatry: Wschód, Południe, Zachód i Północ, oraz trzy smoki: biały, zielony i czerwony. Nie mają numerów i nie tworzą chow."
+        },
+        {
+          "pl": "- Chow, inaczej chi, to trzy kolejne liczby jednego koloru, np. 3–4–5 bambusów."
+        },
+        {
+          "pl": "- Pung, także pong lub pon, to trzy identyczne kamienie, np. trzy czerwone smoki."
+        },
+        {
+          "pl": "- Kong, inaczej kan, to cztery identyczne kamienie. Zgłaszasz go osobną opcją i dobierasz kamień uzupełniający. Kong liczy się jako jeden układ."
+        },
+        {
+          "pl": "- Para to dwa identyczne kamienie. Zwykła zwycięska ręka zawiera cztery układy, czyli chow, pungi lub kongi, oraz jedną parę."
+        },
+        {
+          "pl": "- Mur to zakryty zapas kamieni. Dobierasz z niego do ręki. Odrzucony przez ciebie kamień mogą przejąć inni gracze."
+        },
+        {
+          "pl": "- Ręka zamknięta nie ma układów przejętych od przeciwnika. Przejęcie do chow, punga lub konga otwiera rękę. Kong z czterech samodzielnie zebranych kamieni pozostaje ukryty mimo zgłoszenia i nie otwiera ręki."
+        },
+        {
+          "pl": "- Wygrana z dobrania wykorzystuje kamień z muru, a wygrana na odrzuceniu kamień przeciwnika. W obu przypadkach musisz sam zgłosić Mahjong."
+        },
+        {
+          "pl": "- Gotowa ręka, czyli tenpai, potrzebuje jednego kamienia do ukończenia. Np. 4–5 bambusów może czekać na 3 lub 6. Do wygranej trzeba jeszcze spełnić warunki punktowe."
+        },
+        {
+          "pl": "- Wiatr miejsca to rola gracza: rozdający jest Wschodem, następni Południem, Zachodem i Północą. Wiatr rundy jest wspólny dla stołu. Pung własnego wiatru lub wiatru rundy może punktować."
+        },
+        {
+          "pl": "- Fan określają wartość ręki. Potrzebujesz co najmniej 3 fan; gra przelicza je potem na punkty meczu."
+        },
+        {
+          "pl": "- Kwiaty i pory roku to bonusowe kamienie, automatycznie wykładane i zastępowane. Nie należą do czterech układów ani pary. Pory roku nie oznaczają rund wiatrów."
+        },
+        {
+          "pl": "- Ukryty pung to trójka z własnych kamieni, trzymana na ręce do wygranej. Pung dopełniony cudzym odrzuceniem jest odkryty. Jeden kolor bez honorów oznacza wyłącznie bambusy, wyłącznie koła albo wyłącznie znaki, bez wiatrów i smoków."
+        }
+      ]
+    },
+    {
+      "id": "table_hk_start",
+      "title": {
+        "pl": "Hong Kong — Początek rozdania"
+      },
+      "paragraphs": [
+        {
+          "pl": "Bilanse zaczynają się od zera; wypłaty za zwycięskie ręce dodają punkty, a przegrane je odejmują."
+        },
+        {
+          "pl": "Rozdający ma 14 kamieni i zaczyna od odrzucenia. Pozostali mają po 13; w swojej turze najpierw dobierają."
+        }
+      ]
+    },
+    {
+      "id": "table_hk_play",
+      "title": {
+        "pl": "Hong Kong — Pierwsze tury krok po kroku"
+      },
+      "paragraphs": [
+        {
+          "pl": "W swojej turze wybierz Dobierz kamień i naciśnij Enter. Fokus przejdzie na dobrany kamień. Przejrzyj rękę strzałkami góra/dół, wybierz kamień do odrzucenia i naciśnij Enter. Możesz odrzucić nowy albo wcześniejszy kamień."
+        },
+        {
+          "pl": "Zachowuj kamienie pasujące do siebie. Do 4–5 pasuje 3 lub 6, do 4–6 tylko 5. Para może zostać końcową parą albo zmienić się w pung. Układów z własnych kamieni nie musisz wykładać: gra rozpozna je przy wygranej."
+        },
+        {
+          "pl": "Po cudzym odrzuceniu usłyszysz kamień i listę odpowiedzi. Pas znaczy: nie biorę tego kamienia. Jeśli wszyscy spasują, dobiera następny gracz. Inne dostępne odpowiedzi pozwalają przejąć kamień do układu lub wygrać."
+        },
+        {
+          "pl": "Gdy możesz wygrać, pojawi się opcja Zgłoś Mahjong. Wybierz ją przed odrzuceniem lub zamiast Pas. Gra sprawdza kształt ręki i punktację; nie kończy rozdania automatycznie tylko dlatego, że masz komplet. Wyczerpanie muru bez wygranej kończy rozdanie remisem."
+        },
+        {
+          "pl": "Tab i Shift+Tab zmieniają pola. Najpierw jest opis sytuacji, potem dostępne działania i twoje kamienie. Na listach wybierasz strzałkami i zatwierdzasz Enterem. Wyłożone układy pokazują układy wszystkich graczy z nazwami właścicieli, a Odrzucone kamienie ich odrzucenia. S odczytuje punkty, M liczbę kamieni w murze."
+        },
+        {
+          "pl": "W odczytuje wartość legalnej wygranej: fan albo han i fu oraz przyrost punktów. Bez legalnej wygranej nie podaje końcowej wartości ręki. Przed wygraną w Riichi pomija ukryte ura-dora, więc końcowa wartość może być wyższa. U odczytuje twoje wyłożone układy, Shift+U układy pozostałych graczy, a R numer rozdania, wiatry i bieżącą sytuację. W Riichi I odczytuje wskaźniki i kamienie dora, liczbę twoich dora, zgłoszenia Riichi, depozyty, honba oraz blokadę furiten. Te klawisze tylko odczytują informacje."
+        }
+      ]
+    },
+    {
+      "id": "table_hand",
+      "title": {
+        "pl": "Hong Kong — Co trzeba ułożyć, żeby wygrać"
+      },
+      "paragraphs": [
+        {
+          "pl": "Ułóż łącznie cztery chow, pungi lub kongi i jedną parę; liczą się układy na stole i na ręce. Chow to trzy kolejne liczby jednego koloru, pung trzy jednakowe kamienie, kong cztery, para dwa. Dodatkowo potrzebujesz 3 fan. Gdy ręka spełnia oba warunki, wybierz Zgłoś Mahjong i naciśnij Enter. Pełny katalog punktacji jest dalej; samo dobranie pasującego kamienia nie kończy rozdania automatycznie."
+        }
+      ]
+    },
+    {
+      "id": "table_hk_claims",
+      "title": {
+        "pl": "Hong Kong — Przejmowanie kamieni i zgłaszanie kongów"
+      },
+      "paragraphs": [
+        {
+          "pl": "Po cudzym odrzuceniu wybierz dostępną odpowiedź strzałkami i naciśnij Enter. Chow bierzesz tylko od gracza bezpośrednio przed tobą; pung lub kong od dowolnego przeciwnika. Np. mając dwa czerwone smoki, możesz przejąć trzeciego do punga."
+        },
+        {
+          "pl": "Wygrana ma pierwszeństwo przed układami, a pung i kong przed chow. Gdy kilku graczy może wygrać na tym samym kamieniu, wygrywa pierwszy po odrzucającym. Gra czeka na wymagane odpowiedzi. Po przejęciu do chow lub punga odrzucasz bez dobierania. Wyłożonego układu nie można już rozdzielić."
+        },
+        {
+          "pl": "Kong z czterech samodzielnie zebranych kamieni zgłaszasz z listy kongów ukrytych. Aby rozszerzyć wyłożony pung, po dobraniu czwartego kamienia przejdź Tabem do wyboru punga do rozszerzenia i zatwierdź go Enterem. Taki kong jest odkryty. Przeciwnik może wygrać na dokładanym kamieniu, co nazywamy obrabowaniem konga."
+        },
+        {
+          "pl": "Po zatwierdzeniu konga wybierz Dobierz kamień uzupełniający, dopiero potem odrzuć. Kong ma cztery kamienie, ale zajmuje miejsce jednego układu: pełna ręka z jednym kongiem ma 15 kamieni, z dwoma 16."
+        }
+      ]
+    },
+    {
+      "id": "table_hk_sets",
+      "title": {
+        "pl": "Hongkong — pełny katalog punktacji"
+      },
+      "paragraphs": [
+        {
+          "pl": "Zwykła wygrana wymaga czterech układów i pary oraz co najmniej 3 fan. Siedem par i trzynaście sierot mają osobne kształty. Poniżej jest pełny katalog premii tego wydania; wpis bez ograniczenia dopuszcza rękę odkrytą i zakrytą. Pojedynczy zwykły chow, pung liczbowy albo para nie dają osobnej premii."
+        },
+        {
+          "pl": "Zgodne zwykłe premie sumują się. Małe i wielkie trzy smoki zastępują punkty za składowe smocze pungi. Ręce specjalne od 10 fan wzwyż są oceniane inaczej: gra wybiera najwyższą pasującą premię specjalną i nie dodaje do niej zwykłych premii. Samo ukrycie ręki lub czterech pungów nie daje osobnej premii. Zebranie wszystkich ośmiu bonusów daje 4 fan, a siedem par 4 fan."
+        }
+      ]
+    },
+    {
+      "id": "table_hk_fan_1",
+      "title": {
+        "pl": "Hong Kong: 1 fan"
+      },
+      "paragraphs": [
+        {
+          "pl": "- 1 fan — Samodobór — samodzielnie dobierz zwycięski kamień."
+        },
+        {
+          "pl": "- 1 fan — Same chow — cztery sekwensy i para; para może być z honorów."
+        },
+        {
+          "pl": "- 1 fan — Pung lub kong czerwonych smoków."
+        },
+        {
+          "pl": "- 1 fan — Pung lub kong zielonych smoków."
+        },
+        {
+          "pl": "- 1 fan — Pung lub kong białych smoków."
+        },
+        {
+          "pl": "- 1 fan — Pung lub kong własnego wiatru."
+        },
+        {
+          "pl": "- 1 fan — Pung lub kong wiatru rundy; ten sam wiatr własny i rundy daje razem 2 fan."
+        },
+        {
+          "pl": "- 1 fan — Wygrana kamieniem uzupełniającym po kongu; dodatkowo liczy się samodobór."
+        },
+        {
+          "pl": "- 1 fan — Obrabowanie konga — wygraj kamieniem dodawanym do odkrytego punga."
+        },
+        {
+          "pl": "- 1 fan — Ostatnie zwykłe dobranie z muru; dodatkowo liczy się samodobór."
+        },
+        {
+          "pl": "- 1 fan — Wygrana na ostatnim odrzuceniu, po opróżnieniu zwykłego muru."
+        },
+        {
+          "pl": "- 1 fan — Brak wszystkich bonusów — ani jednego kwiatu i ani jednej pory roku."
+        },
+        {
+          "pl": "- 1 fan — Własny kwiat — numer kwiatu odpowiada twojemu wiatrowi."
+        },
+        {
+          "pl": "- 1 fan — Własna pora roku — numer pory roku odpowiada twojemu wiatrowi."
+        }
+      ]
+    },
+    {
+      "id": "table_hk_fan_2",
+      "title": {
+        "pl": "Hong Kong: 2 fan"
+      },
+      "paragraphs": [
+        {
+          "pl": "- 2 fan — Komplet czterech kwiatów — zastępuje 1 fan za własny kwiat."
+        },
+        {
+          "pl": "- 2 fan — Komplet czterech pór roku — zastępuje 1 fan za własną porę roku."
+        }
+      ]
+    },
+    {
+      "id": "table_hk_fan_3_8",
+      "title": {
+        "pl": "Hong Kong: 3–8 fan"
+      },
+      "paragraphs": [
+        {
+          "pl": "- 3 fan — Same pungi — cztery pungi lub kongi i para."
+        },
+        {
+          "pl": "- 3 fan — Jeden kolor z honorami — jeden kolor liczbowy oraz wiatry lub smoki, oba rodzaje obecne."
+        },
+        {
+          "pl": "- 4 fan — Siedem par — cztery jednakowe kamienie bez zgłoszenia konga mogą tworzyć dwie pary."
+        },
+        {
+          "pl": "- 5 fan — Małe trzy smoki — dwa smocze pungi lub kongi i para trzeciego smoka; zawiera premie za smocze pungi."
+        },
+        {
+          "pl": "- 7 fan — Jeden kolor bez honorów — wyłącznie bambusy, koła albo znaki."
+        },
+        {
+          "pl": "- 8 fan — Wielkie trzy smoki — pungi lub kongi wszystkich trzech smoków; zawiera premie za smocze pungi."
+        }
+      ]
+    },
+    {
+      "id": "table_hk_fan_special",
+      "title": {
+        "pl": "Hong Kong: 10–18 fan"
+      },
+      "paragraphs": [
+        {
+          "pl": "- 10 fan — Małe cztery wiatry — trzy pungi lub kongi wiatrów i para czwartego."
+        },
+        {
+          "pl": "- 10 fan — Same honory — wyłącznie wiatry i smoki w poprawnej zwycięskiej ręce."
+        },
+        {
+          "pl": "- 10 fan — Same skrajne liczby — wyłącznie jedynki i dziewiątki, bez honorów."
+        },
+        {
+          "pl": "- 13 fan — Trzynaście sierot — po jednej 1 i 9 każdego koloru, wszystkie cztery wiatry i trzy smoki, jeden z tych kamieni powtórzony do pary; ręka zakryta."
+        },
+        {
+          "pl": "- 15 fan — Wielkie cztery wiatry — cztery pungi lub kongi wiatrów i para."
+        },
+        {
+          "pl": "- 15 fan — Dziewięć bram — na zakrytej ręce dokładna baza 1112345678999 jednego koloru przed dobraniem lub przejęciem dodatkowego kamienia tego koloru."
+        },
+        {
+          "pl": "- 18 fan — Cztery kongi i para."
+        }
+      ]
+    },
+    {
+      "id": "table_hk_bonus",
+      "title": {
+        "pl": "Hongkong — kwiaty i pory roku według wiatru"
+      },
+      "paragraphs": [
+        {
+          "pl": "Własny kwiat i własna pora roku zależą od twojego wiatru, a nie od wiatru rundy. Numer 1 oznacza Wschód, 2 Południe, 3 Zachód, 4 Północ. Komplet jednej rodziny zastępuje jej premię za własny kamień; obie rodziny liczą się osobno."
+        },
+        {
+          "pl": "- Wschód: Kwiat śliwy i Wiosna."
+        },
+        {
+          "pl": "- Południe: Kwiat orchidei i Lato."
+        },
+        {
+          "pl": "- Zachód: Kwiat chryzantemy i Jesień."
+        },
+        {
+          "pl": "- Północ: Kwiat bambusa i Zima."
+        }
+      ]
+    },
+    {
+      "id": "table_hk_payments",
+      "title": {
+        "pl": "Hong Kong — Punktacja i wypłaty"
+      },
+      "paragraphs": [
+        {
+          "pl": "Do wypłaty używa się podstawy: 3 fan — 8 punktów; 4 — 16; 5 — 24; 6 — 32; 7 — 48; 8 i więcej — 64. Wartość ręki może przekroczyć 8 fan, ale nie zwiększa to podstawy wypłaty."
+        },
+        {
+          "pl": "Przy wygranej na odrzuceniu odrzucający płaci dwie podstawy, pozostali przeciwnicy po jednej. Przy własnym dobraniu każdy przeciwnik płaci dwie podstawy."
+        },
+        {
+          "pl": "Niebiańska i ziemska ręka nie są obecnie przyznawane podczas rozgrywki. Nie doliczaj za nie premii za wygraną na początku rozdania."
+        }
+      ]
+    },
+    {
+      "id": "table_winds",
+      "title": {
+        "pl": "Hong Kong — Rozdania i długość meczu"
+      },
+      "paragraphs": [
+        {
+          "pl": "Domyślnie grasz cztery rundy wiatrów: Wschód, Południe, Zachód, Północ. W każdej wszyscy po kolei kończą swój okres rozdawania. To minimum 16 rozdań. Rozdający powtarza po własnej wygranej i każdym remisie, więc rozdań może być więcej."
+        },
+        {
+          "pl": "Po rozdaniu sprawdź wynik i wybierz Gotowy do następnego rozdania. Remis nie zmienia punktów. Mecz wygrywa najwyższy łączny bilans; równe najwyższe wyniki oznaczają remis."
+        }
+      ]
+    },
+    {
+      "id": "table_hk_variants",
+      "title": {
+        "pl": "Hong Kong — Wybór długości gry"
+      },
+      "paragraphs": [
+        {
+          "pl": "Przed grą możesz zmienić długość meczu w opcjach gry. Jedno rozdanie kończy grę po jednej wygranej lub remisie. Runda wschodnia trwa, aż każdy z czterech graczy skończy rozdawać: co najmniej cztery rozdania. Wspólny wiatr rundy pozostaje wtedy Wschodem; nie chodzi o jedną turę każdego gracza."
+        }
+      ]
+    },
+    {
+      "id": "table_riichi_aim",
+      "title": {
+        "pl": "Riichi — Cel i warunki wygranej"
+      },
+      "paragraphs": [
+        {
+          "pl": "W podstawowej grze czteroosobowej starasz się ukończyć rękę przed przeciwnikami. Zwykle ma ona cztery układy i parę, ale potrzebuje też yaku, czyli uznanego warunku wygranej. Sam kompletny kształt bez yaku może nie pozwalać wygrać. Mecz wygrywa najwyższy końcowy bilans; znaczenie tych pojęć wyjaśnia następny rozdział."
+        }
+      ]
+    },
+    {
+      "id": "table_riichi_terms",
+      "title": {
+        "pl": "Riichi — Słownik pojęć"
+      },
+      "paragraphs": [
+        {
+          "pl": "Ręka to twoje kamienie. Rozdanie trwa do wygranej lub remisu; mecz składa się z jednego albo kilku rozdań."
+        },
+        {
+          "pl": "- Kolory to bambusy, koła i znaki, każdy z liczbami 1–9. Każdy rodzaj występuje cztery razy. Liczby skrajne to 1 i 9, środkowe to 2–8."
+        },
+        {
+          "pl": "- Honory to cztery wiatry: Wschód, Południe, Zachód i Północ, oraz trzy smoki: biały, zielony i czerwony. Nie mają numerów i nie tworzą chow."
+        },
+        {
+          "pl": "- Chow, inaczej chi, to trzy kolejne liczby jednego koloru, np. 3–4–5 bambusów."
+        },
+        {
+          "pl": "- Pung, także pong lub pon, to trzy identyczne kamienie, np. trzy czerwone smoki."
+        },
+        {
+          "pl": "- Kong, inaczej kan, to cztery identyczne kamienie. Zgłaszasz go osobną opcją i dobierasz kamień uzupełniający. Kong liczy się jako jeden układ."
+        },
+        {
+          "pl": "- Para to dwa identyczne kamienie. Zwykła zwycięska ręka zawiera cztery układy, czyli chow, pungi lub kongi, oraz jedną parę."
+        },
+        {
+          "pl": "- Mur to zakryty zapas kamieni. Dobierasz z niego do ręki. Odrzucony przez ciebie kamień mogą przejąć inni gracze."
+        },
+        {
+          "pl": "- Ręka zamknięta nie ma układów przejętych od przeciwnika. Przejęcie do chow, punga lub konga otwiera rękę. Kong z czterech samodzielnie zebranych kamieni pozostaje ukryty mimo zgłoszenia i nie otwiera ręki."
+        },
+        {
+          "pl": "- Wygrana z dobrania wykorzystuje kamień z muru, a wygrana na odrzuceniu kamień przeciwnika. W obu przypadkach musisz sam zgłosić Mahjong."
+        },
+        {
+          "pl": "- Gotowa ręka, czyli tenpai, potrzebuje jednego kamienia do ukończenia. Np. 4–5 bambusów może czekać na 3 lub 6. Do wygranej trzeba jeszcze spełnić warunki punktowe."
+        },
+        {
+          "pl": "- Wiatr miejsca to rola gracza: rozdający jest Wschodem, następni Południem, Zachodem i Północą. Wiatr rundy jest wspólny dla stołu. Pung własnego wiatru lub wiatru rundy może punktować."
+        },
+        {
+          "pl": "- Yaku to warunek uprawniający rękę do wygranej, np. pung smoków. Potrzebujesz przynajmniej jednego yaku."
+        },
+        {
+          "pl": "- Han mierzą wartość yaku i premii. Fu zależą od budowy ręki. Gra oblicza wypłatę z han i fu; same fu nie zastępują yaku."
+        },
+        {
+          "pl": "- Ron to wygrana na odrzuceniu, tsumo z dobrania, a menzen oznacza rękę zamkniętą. Menzen tsumo daje yaku."
+        },
+        {
+          "pl": "- Riichi to zgłoszenie gotowości zamkniętej ręki. Kosztuje depozyt 1000 punktów i daje yaku, ale ogranicza późniejsze zmiany ręki."
+        },
+        {
+          "pl": "- Dora to bonusowe kamienie wskazane przez wskaźnik. Dodają han, lecz same nie są yaku."
+        },
+        {
+          "pl": "- Furiten blokuje wygraną na cudzym odrzuceniu, ale nie z własnego dobrania. Szczegóły są w rozdziale o Riichi i furiten."
+        },
+        {
+          "pl": "- Honba to premia po remisach i powtórzeniach rozdającego. Mangan i wyższe limity to poziomy wypłaty za cenne ręce."
+        },
+        {
+          "pl": "- Ukryty pung to trójka z własnych kamieni, trzymana na ręce do wygranej. Pung dopełniony cudzym odrzuceniem jest odkryty. Jeden kolor bez honorów oznacza wyłącznie bambusy, wyłącznie koła albo wyłącznie znaki, bez wiatrów i smoków."
+        }
+      ]
+    },
+    {
+      "id": "table_riichi_start",
+      "title": {
+        "pl": "Riichi — Początek rozdania"
+      },
+      "paragraphs": [
+        {
+          "pl": "Każdy zaczyna z 30 000 punktów. Wypłaty i przyjęte depozyty Riichi zmieniają ten bilans."
+        },
+        {
+          "pl": "Rozdający ma 14 kamieni i zaczyna od odrzucenia. Pozostali mają po 13; w swojej turze najpierw dobierają."
+        }
+      ]
+    },
+    {
+      "id": "table_riichi_play",
+      "title": {
+        "pl": "Riichi — Pierwsze tury krok po kroku"
+      },
+      "paragraphs": [
+        {
+          "pl": "W swojej turze wybierz Dobierz kamień i naciśnij Enter. Fokus przejdzie na dobrany kamień. Przejrzyj rękę strzałkami góra/dół, wybierz kamień do odrzucenia i naciśnij Enter. Możesz odrzucić nowy albo wcześniejszy kamień."
+        },
+        {
+          "pl": "Zachowuj kamienie pasujące do siebie. Do 4–5 pasuje 3 lub 6, do 4–6 tylko 5. Para może zostać końcową parą albo zmienić się w pung. Układów z własnych kamieni nie musisz wykładać: gra rozpozna je przy wygranej."
+        },
+        {
+          "pl": "Po cudzym odrzuceniu usłyszysz kamień i listę odpowiedzi. Pas znaczy: nie biorę tego kamienia. Jeśli wszyscy spasują, dobiera następny gracz. Inne dostępne odpowiedzi pozwalają przejąć kamień do układu lub wygrać."
+        },
+        {
+          "pl": "Gdy możesz wygrać, pojawi się opcja Zgłoś Mahjong. Wybierz ją przed odrzuceniem lub zamiast Pas. Gra sprawdza kształt ręki i punktację; nie kończy rozdania automatycznie tylko dlatego, że masz komplet. Wyczerpanie muru bez wygranej kończy rozdanie remisem."
+        },
+        {
+          "pl": "Tab i Shift+Tab zmieniają pola. Najpierw jest opis sytuacji, potem dostępne działania i twoje kamienie. Na listach wybierasz strzałkami i zatwierdzasz Enterem. Wyłożone układy pokazują układy wszystkich graczy z nazwami właścicieli, a Odrzucone kamienie ich odrzucenia. S odczytuje punkty, M liczbę kamieni w murze."
+        },
+        {
+          "pl": "W odczytuje wartość legalnej wygranej: fan albo han i fu oraz przyrost punktów. Bez legalnej wygranej nie podaje końcowej wartości ręki. Przed wygraną w Riichi pomija ukryte ura-dora, więc końcowa wartość może być wyższa. U odczytuje twoje wyłożone układy, Shift+U układy pozostałych graczy, a R numer rozdania, wiatry i bieżącą sytuację. W Riichi I odczytuje wskaźniki i kamienie dora, liczbę twoich dora, zgłoszenia Riichi, depozyty, honba oraz blokadę furiten. Te klawisze tylko odczytują informacje."
+        }
+      ]
+    },
+    {
+      "id": "table_riichi_build",
+      "title": {
+        "pl": "Riichi — Co trzeba ułożyć, żeby wygrać"
+      },
+      "paragraphs": [
+        {
+          "pl": "Zwykła ręka ma cztery układy i parę. Alternatywy to siedem różnych par oraz trzynaście sierot. Do wygranej potrzebujesz yaku; same dora i fu nie wystarczą. Gdy pojawi się legalna wygrana, wybierz Zgłoś Mahjong i naciśnij Enter. Tabele dalej podają wartości wszystkich przyznawanych yaku oraz fu."
+        }
+      ]
+    },
+    {
+      "id": "table_riichi_claims",
+      "title": {
+        "pl": "Riichi — Przejmowanie kamieni i zgłaszanie kongów"
+      },
+      "paragraphs": [
+        {
+          "pl": "Po cudzym odrzuceniu wybierz dostępną odpowiedź strzałkami i naciśnij Enter. Chow bierzesz tylko od gracza bezpośrednio przed tobą; pung lub kong od dowolnego przeciwnika. Np. mając dwa czerwone smoki, możesz przejąć trzeciego do punga."
+        },
+        {
+          "pl": "Wygrana ma pierwszeństwo przed układami, a pung i kong przed chow. Gdy kilku graczy może wygrać na tym samym kamieniu, wygrywa pierwszy po odrzucającym. Gra czeka na wymagane odpowiedzi. Po przejęciu do chow lub punga odrzucasz bez dobierania. Wyłożonego układu nie można już rozdzielić."
+        },
+        {
+          "pl": "Kong z czterech samodzielnie zebranych kamieni zgłaszasz z listy kongów ukrytych. Aby rozszerzyć wyłożony pung, po dobraniu czwartego kamienia przejdź Tabem do wyboru punga do rozszerzenia i zatwierdź go Enterem. Taki kong jest odkryty. Przeciwnik może wygrać na dokładanym kamieniu, co nazywamy obrabowaniem konga."
+        },
+        {
+          "pl": "Po zatwierdzeniu konga wybierz Dobierz kamień uzupełniający, dopiero potem odrzuć. Kong ma cztery kamienie, ale zajmuje miejsce jednego układu: pełna ręka z jednym kongiem ma 15 kamieni, z dwoma 16."
+        },
+        {
+          "pl": "Przejęcie układu może odebrać yaku za zamkniętą rękę. Pung smoków daje yaku również po wyłożeniu; przed przejęciem sprawdź, na czym oprzesz wygraną."
+        }
+      ]
+    },
+    {
+      "id": "table_riichi",
+      "title": {
+        "pl": "Riichi — zgłoszenie gotowości, dora i furiten"
+      },
+      "paragraphs": [
+        {
+          "pl": "Jeśli zamkniętej ręce brakuje jednego kamienia do wygranej, lista Riichi pokaże odrzucenia pozwalające zgłosić gotowość. Wybierz kamień i naciśnij Enter. Przyjęte zgłoszenie odkłada 1000 punktów na stół. Później odrzucasz dobrany kamień, chyba że wygrywasz; kong jest dozwolony tylko wtedy, gdy zachowuje wszystkie wymagane interpretacje ręki. Zwycięzca zbiera depozyty; nieodebrany depozyt przechodzi na kolejne rozdanie."
+        },
+        {
+          "pl": "Furiten blokuje wygraną na odrzuceniu, jeśli któryś z kamieni kończących rękę występuje w twoich własnych odrzuceniach. Pominięcie poprawnej wygranej na cudzym kamieniu również czasowo blokuje takie wygrane; po zgłoszeniu Riichi blokada trwa do końca rozdania. Nadal możesz wygrać z własnego dobrania."
+        },
+        {
+          "pl": "Przykład furiten: czekasz na 3 lub 6 bambusów, ale wcześniej sam odrzuciłeś 3 bambusów. Blokada dotyczy wtedy wygranej na cudzym odrzuceniu także na 6, a nie tylko na odrzuconej wcześniej 3. Samodzielnie dobrana 3 albo 6 nadal może dać wygraną, jeśli ręka spełnia pozostałe warunki."
+        }
+      ]
+    },
+    {
+      "id": "table_yaku",
+      "title": {
+        "pl": "Riichi — pełny katalog yaku i han"
+      },
+      "paragraphs": [
+        {
+          "pl": "Riichi wymaga poprawnej ręki i przynajmniej jednego yaku. Poniżej podano wszystkie zwykłe yaku przyznawane w tym wydaniu, z wartością zakrytej i odkrytej ręki. Zakryty kong nie otwiera ręki. Cudzy kamień kończący pung sprawia, że ten pung nie jest ukryty przy ocenie wygranej."
+        },
+        {
+          "pl": "- Riichi — zakryta gotowa ręka i przyjęta deklaracja z depozytem 1000 punktów. Tylko zakryta: 1 han."
+        },
+        {
+          "pl": "- Podwójne Riichi — deklaracja w pierwszym nieprzerwanym obiegu; zastępuje zwykłe Riichi. Tylko zakryta: 2 han."
+        },
+        {
+          "pl": "- Ippatsu — wygrana w pierwszym nieprzerwanym obiegu po Riichi. Tylko zakryta: 1 han."
+        },
+        {
+          "pl": "- Menzen tsumo — zakryta ręka wygrana własnym dobraniem. Tylko zakryta: 1 han."
+        },
+        {
+          "pl": "- Tanyao — wyłącznie liczby 2–8, bez honorów. Zakryta: 1 han; odkryta: 1 han."
+        },
+        {
+          "pl": "- Yakuhai — za każdy pung lub kong smoków osobno. Zakryta: 1 han; odkryta: 1 han."
+        },
+        {
+          "pl": "- Pung lub kong własnego wiatru. Zakryta: 1 han; odkryta: 1 han."
+        },
+        {
+          "pl": "- Pung lub kong wiatru rundy; ten sam wiatr co własny daje łącznie 2 han. Zakryta: 1 han; odkryta: 1 han."
+        },
+        {
+          "pl": "- Haitei — wygrana ostatnim zwykłym dobraniem z muru. Zakryta: 1 han; odkryta: 1 han."
+        },
+        {
+          "pl": "- Houtei — wygrana ostatnim odrzutem. Zakryta: 1 han; odkryta: 1 han."
+        },
+        {
+          "pl": "- Rinshan — wygrana kamieniem uzupełniającym po kongu. Zakryta: 1 han; odkryta: 1 han."
+        },
+        {
+          "pl": "- Chankan — obrabowanie konga. Zakryta: 1 han; odkryta: 1 han."
+        },
+        {
+          "pl": "- Pinfu — cztery chow, niepunktowana para i dwustronne oczekiwanie. Tylko zakryta: 1 han."
+        },
+        {
+          "pl": "- Iipeikou — dwa identyczne chow jednego koloru. Tylko zakryta: 1 han."
+        },
+        {
+          "pl": "- Ryanpeikou — dwie pary identycznych chow; zastępuje Iipeikou. Tylko zakryta: 3 han."
+        },
+        {
+          "pl": "- Chiitoitsu — siedem różnych par; cztery identyczne kamienie nie tworzą dwóch par. Tylko zakryta: 2 han."
+        },
+        {
+          "pl": "- Toitoi — cztery pungi lub kongi i para. Zakryta: 2 han; odkryta: 2 han."
+        },
+        {
+          "pl": "- Sanankou — trzy ukryte pungi lub kongi; czwarty układ może być odkryty. Zakryta: 2 han; odkryta: 2 han."
+        },
+        {
+          "pl": "- Sankantsu — trzy kongi. Zakryta: 2 han; odkryta: 2 han."
+        },
+        {
+          "pl": "- Shousangen — dwa smocze pungi lub kongi i para trzeciego smoka; doliczane są też Yakuhai za oba pungi. Zakryta: 2 han; odkryta: 2 han."
+        },
+        {
+          "pl": "- Sanshoku doujun — identyczny chow w każdym z trzech kolorów. Zakryta: 2 han; odkryta: 1 han."
+        },
+        {
+          "pl": "- Sanshoku doukou — pungi tej samej liczby w trzech kolorach. Zakryta: 2 han; odkryta: 2 han."
+        },
+        {
+          "pl": "- Ittsu — chow 123, 456 i 789 jednego koloru. Zakryta: 2 han; odkryta: 1 han."
+        },
+        {
+          "pl": "- Chanta — każdy układ i para zawierają skrajny kamień lub honor; są zarówno chow, jak i honory. Zakryta: 2 han; odkryta: 1 han."
+        },
+        {
+          "pl": "- Junchan — każdy układ i para zawierają 1 lub 9; są chow, nie ma honorów. Zakryta: 3 han; odkryta: 2 han."
+        },
+        {
+          "pl": "- Honroutou — wyłącznie skrajne kamienie i honory. Zakryta: 2 han; odkryta: 2 han."
+        },
+        {
+          "pl": "- Honitsu — jeden kolor liczbowy oraz honory. Zakryta: 3 han; odkryta: 2 han."
+        },
+        {
+          "pl": "- Chinitsu — jeden kolor liczbowy bez honorów. Zakryta: 6 han; odkryta: 5 han."
+        }
+      ]
+    },
+    {
+      "id": "table_riichi_dora",
+      "title": {
+        "pl": "Riichi — dodatkowe han za dora"
+      },
+      "paragraphs": [
+        {
+          "pl": "Dora — po 1 han za każdy posiadany kamień dora, ale tylko przy ręce z prawdziwym yaku. Dora nie jest yaku. Wskaźnik wskazuje następny kamień w cyklu; liczy się każda jego kopia w ręce lub własnych układach. Po przyjętym Riichi przy końcowej wygranej mogą dojść ukryte ura-dora. Podgląd przed wygraną ich nie ujawnia."
+        }
+      ]
+    },
+    {
+      "id": "table_riichi_yakuman",
+      "title": {
+        "pl": "Riichi — pełny katalog yakumanów"
+      },
+      "paragraphs": [
+        {
+          "pl": "Każda poniższa pozycja daje 1 yakuman i zastępuje zwykłe han oraz fu. Zgodne różne yakumany mogą się sumować. W tym wydaniu nie ma podwojenia yakumana za szczególny rodzaj oczekiwania ani za wielkie cztery wiatry."
+        },
+        {
+          "pl": "- 1 yakuman — Trzynaście sierot — wszystkie skrajne i honorowe oraz jeden powtórzony kamień; ręka zakryta."
+        },
+        {
+          "pl": "- 1 yakuman — Cztery ukryte pungi lub kongi — na cudzym odrzuceniu zwycięski kamień musi kończyć parę."
+        },
+        {
+          "pl": "- 1 yakuman — Wielkie trzy smoki — pungi lub kongi trzech rodzajów smoków."
+        },
+        {
+          "pl": "- 1 yakuman — Wielkie cztery wiatry — cztery pungi lub kongi wiatrów."
+        },
+        {
+          "pl": "- 1 yakuman — Małe cztery wiatry — trzy pungi lub kongi wiatrów i para czwartego."
+        },
+        {
+          "pl": "- 1 yakuman — Same honory — wyłącznie wiatry i smoki."
+        },
+        {
+          "pl": "- 1 yakuman — Same skrajne — wyłącznie jedynki i dziewiątki."
+        },
+        {
+          "pl": "- 1 yakuman — Same zielone — wyłącznie bambusy 2, 3, 4, 6, 8 i zielone smoki."
+        },
+        {
+          "pl": "- 1 yakuman — Cztery kongi i para."
+        },
+        {
+          "pl": "- 1 yakuman — Dziewięć bram — zakryta ręka jednego koloru: 1112345678999 i jeden dodatkowy kamień tego koloru."
+        },
+        {
+          "pl": "Niebiańska i ziemska ręka nie są obecnie przyznawane podczas rozgrywki. Nie doliczaj za nie premii za wygraną na początku rozdania."
+        }
+      ]
+    },
+    {
+      "id": "table_fu",
+      "title": {
+        "pl": "Riichi: fu za układy i oczekiwanie"
+      },
+      "paragraphs": [
+        {
+          "pl": "Han określają wartość yaku i premii, a fu są dodatkowymi punktami za budowę ręki. Nie przeliczasz każdego chow na punkty: chow daje 0 fu. Zwykła para też daje 0; para smoków, własnego wiatru lub wiatru rundy daje 2 fu. Jeśli ten sam wiatr jest jednocześnie własny i rundy, w tej grze para nadal daje 2 fu."
+        },
+        {
+          "pl": "Dla pungów i kongów znaczenie mają rodzaj kamienia i sposób utworzenia układu:"
+        },
+        {
+          "pl": "- Pung z kamieni od 2 do 8: odkryty 2 fu, ukryty 4 fu."
+        },
+        {
+          "pl": "- Pung jedynek, dziewiątek, wiatrów lub smoków: odkryty 4 fu, ukryty 8 fu."
+        },
+        {
+          "pl": "- Kong z kamieni od 2 do 8: odkryty 8 fu, ukryty 16 fu."
+        },
+        {
+          "pl": "- Kong jedynek, dziewiątek, wiatrów lub smoków: odkryty 16 fu, ukryty 32 fu."
+        },
+        {
+          "pl": "Pung utworzony dopiero przez zwycięski cudzy kamień ma przy naliczaniu fu wartość odkrytą. Pozostałe pungi trzymane w ręce pozostają ukryte. Kong dołożony do odkrytego punga jest odkryty."
+        },
+        {
+          "pl": "Zwykłe liczenie zaczyna się od 20 fu. Wygrana na cudzym odrzuceniu z zamkniętą ręką dodaje 10 fu, a wygrana z dobrania 2 fu. Oczekiwanie na parę, środek sekwencji albo brzeg sekwencji dodaje 2 fu. Brzeg oznacza 3 do 1–2 albo 7 do 8–9; środek to na przykład 5 do 4–6. Dwustronne oczekiwanie, na przykład 3 lub 6 do 4–5, nie dodaje fu."
+        },
+        {
+          "pl": "Sumę zaokrągla się w górę do pełnych dziesiątek: 32 fu staje się 40. Wyjątki: siedem par ma zawsze 25 fu, a pinfu z własnego dobrania 20 fu bez dodatkowych 2 za dobranie. Pozostała ręka, która miałaby tylko 20 fu, otrzymuje minimum 30."
+        }
+      ]
+    },
+    {
+      "id": "table_riichi_payments",
+      "title": {
+        "pl": "Riichi: przeliczanie han i fu na punkty"
+      },
+      "paragraphs": [
+        {
+          "pl": "Przy zwykłej wygranej podstawę oblicza się z fu i han: fu razy 2 do potęgi han plus 2, z limitem podstawy 2000. Przy 1 han i 30 fu podstawa to 30 razy 8, czyli 240. Ostateczne płatności zaokrągla się w górę do setek."
+        },
+        {
+          "pl": "Na cudzym odrzuceniu zwycięzca inny niż rozdający otrzymuje cztery podstawy od odrzucającego. Rozdający otrzymuje sześć. Przy własnym dobraniu zwycięzca inny niż rozdający dostaje dwie podstawy od rozdającego i po jednej od pozostałych; jeśli wygra rozdający, każdy płaci dwie."
+        },
+        {
+          "pl": "- Mangan: 5 han lub osiągnięcie limitu podstawy; w tej grze także 3 han 60 fu i 4 han 30 fu. Nierozdający dostaje 8000 na odrzuceniu, rozdający 12 000."
+        },
+        {
+          "pl": "- Haneman: 6–7 han, odpowiednio 12 000 albo 18 000 na odrzuceniu."
+        },
+        {
+          "pl": "- Baiman: 8–10 han, odpowiednio 16 000 albo 24 000."
+        },
+        {
+          "pl": "- Sanbaiman: 11–12 han, odpowiednio 24 000 albo 36 000."
+        },
+        {
+          "pl": "- Yakuman lub co najmniej 13 han: odpowiednio 32 000 albo 48 000. Kilka zgodnych yakumanów mnoży tę wypłatę."
+        },
+        {
+          "pl": "Każde honba dodaje 300 punktów do płatności na odrzuceniu albo po 100 od każdego przeciwnika przy dobraniu. Depozyty Riichi trafiają dodatkowo do zwycięzcy. Honba rośnie po remisie lub powtórzeniu rozdającego, a po wygranej innego gracza wraca do zera."
+        }
+      ]
+    },
+    {
+      "id": "table_riichi_match",
+      "title": {
+        "pl": "Riichi — Rozdania i długość meczu"
+      },
+      "paragraphs": [
+        {
+          "pl": "Domyślnie grają cztery osoby, każdy zaczyna z 30 000 punktów, a mecz obejmuje Wschód i Południe. Każdy kończy okres rozdawania najpierw we Wschodzie, potem w Południu: minimum osiem rozdań, więcej przy powtórzeniach rozdającego. Wypłaty i przyjęte depozyty Riichi zmieniają bilans w trakcie meczu."
+        },
+        {
+          "pl": "Rozdający powtarza po własnej wygranej albo remisie z wyczerpania muru, jeśli ma gotową rękę."
+        },
+        {
+          "pl": "Przy remisie z wyczerpania muru 3000 punktów przechodzi od niegotowych do gotowych rąk, chyba że gotowi są wszyscy albo nikt. Po rozdaniu każdy potwierdza gotowość do kolejnego. Mecz trwa wybrane rundy; ujemny wynik ani prowadzenie ostatniego rozdającego nie kończy go tu wcześniej. Wygrywa najwyższy końcowy bilans; równe najwyższe wyniki dają remis."
+        }
+      ]
+    },
+    {
+      "id": "table_riichi_variants",
+      "title": {
+        "pl": "Riichi — wariant trzyosobowy i długość gry"
+      },
+      "paragraphs": [
+        {
+          "pl": "Długość gry wybierasz w opcjach gry przed rozpoczęciem. Krótsze ustawienia opisane poniżej zmieniają liczbę rozdań, a nie zasady układania zwycięskiej ręki."
+        },
+        {
+          "pl": "Jedno rozdanie kończy się jedną wygraną albo remisem po wyczerpaniu muru. Runda wschodnia daje każdemu okres rozdawania: minimum cztery rozdania w cztery osoby albo trzy w sanmie. Wschód i Południe to dwie takie rundy: minimum osiem lub sześć rozdań. Rozdający powtarza po swojej wygranej albo remisie z gotową ręką, więc faktyczna liczba może być większa."
+        },
+        {
+          "pl": "Wiatr miejsca wynika z bieżącego rozdającego: Wschód, Południe, Zachód i przy czterech graczach Północ. Wiatr rundy pozostaje Wschodem, aż wszyscy zakończą swój okres rozdawania; w meczu dwurundowym potem staje się Południem. Punktowany wiatr może więc zmienić się w trakcie meczu. W sanmie usuwa się znaki 2–8, a ta wersja nie ma osobnego wykładania Północy."
+        },
+        {
+          "pl": "W sanmie nie wolno przejmować do chow; sekwencje z własnych kamieni nadal można budować."
+        },
+        {
+          "pl": "W sanmie brakujący czwarty gracz nie płaci i jego części nie przenosi się na innych. Dlatego wygrana z dobrania może przynieść mniej niż w grze czteroosobowej. Przy remisie dzieli się 2000 punktów między gotowych i niegotowych, zamiast 3000 w grze czteroosobowej."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_aim",
+      "title": {
+        "pl": "MCR — Cel i warunki wygranej"
+      },
+      "paragraphs": [
+        {
+          "pl": "Każdy z czterech graczy próbuje jako pierwszy ukończyć zwycięską rękę. Zwykły kształt to cztery układy i para, z wartością co najmniej 8 fan bez bonusów za kwiaty. Fan mierzą wartość zgodnych wzorów punktowych. Wygrana rozdania daje wypłatę, a cały mecz wygrywa osoba z najwyższym łącznym bilansem."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_terms",
+      "title": {
+        "pl": "MCR — Słownik pojęć"
+      },
+      "paragraphs": [
+        {
+          "pl": "Ręka to twoje kamienie. Rozdanie trwa do wygranej lub remisu; mecz składa się z jednego albo kilku rozdań."
+        },
+        {
+          "pl": "- Kolory to bambusy, koła i znaki, każdy z liczbami 1–9. Każdy rodzaj występuje cztery razy. Liczby skrajne to 1 i 9, środkowe to 2–8."
+        },
+        {
+          "pl": "- Honory to cztery wiatry: Wschód, Południe, Zachód i Północ, oraz trzy smoki: biały, zielony i czerwony. Nie mają numerów i nie tworzą chow."
+        },
+        {
+          "pl": "- Chow, inaczej chi, to trzy kolejne liczby jednego koloru, np. 3–4–5 bambusów."
+        },
+        {
+          "pl": "- Pung, także pong lub pon, to trzy identyczne kamienie, np. trzy czerwone smoki."
+        },
+        {
+          "pl": "- Kong, inaczej kan, to cztery identyczne kamienie. Zgłaszasz go osobną opcją i dobierasz kamień uzupełniający. Kong liczy się jako jeden układ."
+        },
+        {
+          "pl": "- Para to dwa identyczne kamienie. Zwykła zwycięska ręka zawiera cztery układy, czyli chow, pungi lub kongi, oraz jedną parę."
+        },
+        {
+          "pl": "- Mur to zakryty zapas kamieni. Dobierasz z niego do ręki. Odrzucony przez ciebie kamień mogą przejąć inni gracze."
+        },
+        {
+          "pl": "- Ręka zamknięta nie ma układów przejętych od przeciwnika. Przejęcie do chow, punga lub konga otwiera rękę. Kong z czterech samodzielnie zebranych kamieni pozostaje ukryty mimo zgłoszenia i nie otwiera ręki."
+        },
+        {
+          "pl": "- Wygrana z dobrania wykorzystuje kamień z muru, a wygrana na odrzuceniu kamień przeciwnika. W obu przypadkach musisz sam zgłosić Mahjong."
+        },
+        {
+          "pl": "- Gotowa ręka, czyli tenpai, potrzebuje jednego kamienia do ukończenia. Np. 4–5 bambusów może czekać na 3 lub 6. Do wygranej trzeba jeszcze spełnić warunki punktowe."
+        },
+        {
+          "pl": "- Wiatr miejsca to rola gracza: rozdający jest Wschodem, następni Południem, Zachodem i Północą. Wiatr rundy jest wspólny dla stołu. Pung własnego wiatru lub wiatru rundy może punktować."
+        },
+        {
+          "pl": "- MCR oznacza Mahjong Competition Rules, czyli zasady mahjonga sportowego. Potrzebujesz co najmniej 8 fan za zgodne wzory punktowe. Niektórych premii nie wolno sumować, bo większa zawiera już mniejszą."
+        },
+        {
+          "pl": "- Kwiaty i pory roku są automatycznie wykładane i zastępowane. Każdy dodaje 1 fan do wypłaty, ale nie do minimum 8 fan. Ręka za 7 fan z kwiatem nie wygrywa."
+        },
+        {
+          "pl": "- Ukryty pung to trójka z własnych kamieni, trzymana na ręce do wygranej. Pung dopełniony cudzym odrzuceniem jest odkryty. Jeden kolor bez honorów oznacza wyłącznie bambusy, wyłącznie koła albo wyłącznie znaki, bez wiatrów i smoków."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_start",
+      "title": {
+        "pl": "MCR — Początek rozdania"
+      },
+      "paragraphs": [
+        {
+          "pl": "Bilanse zaczynają się od zera; wypłaty za zwycięskie ręce dodają punkty, a przegrane je odejmują."
+        },
+        {
+          "pl": "Rozdający ma 14 kamieni i zaczyna od odrzucenia. Pozostali mają po 13; w swojej turze najpierw dobierają."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_play",
+      "title": {
+        "pl": "MCR — Pierwsze tury krok po kroku"
+      },
+      "paragraphs": [
+        {
+          "pl": "W swojej turze wybierz Dobierz kamień i naciśnij Enter. Fokus przejdzie na dobrany kamień. Przejrzyj rękę strzałkami góra/dół, wybierz kamień do odrzucenia i naciśnij Enter. Możesz odrzucić nowy albo wcześniejszy kamień."
+        },
+        {
+          "pl": "Zachowuj kamienie pasujące do siebie. Do 4–5 pasuje 3 lub 6, do 4–6 tylko 5. Para może zostać końcową parą albo zmienić się w pung. Układów z własnych kamieni nie musisz wykładać: gra rozpozna je przy wygranej."
+        },
+        {
+          "pl": "Po cudzym odrzuceniu usłyszysz kamień i listę odpowiedzi. Pas znaczy: nie biorę tego kamienia. Jeśli wszyscy spasują, dobiera następny gracz. Inne dostępne odpowiedzi pozwalają przejąć kamień do układu lub wygrać."
+        },
+        {
+          "pl": "Gdy możesz wygrać, pojawi się opcja Zgłoś Mahjong. Wybierz ją przed odrzuceniem lub zamiast Pas. Gra sprawdza kształt ręki i punktację; nie kończy rozdania automatycznie tylko dlatego, że masz komplet. Wyczerpanie muru bez wygranej kończy rozdanie remisem."
+        },
+        {
+          "pl": "Tab i Shift+Tab zmieniają pola. Najpierw jest opis sytuacji, potem dostępne działania i twoje kamienie. Na listach wybierasz strzałkami i zatwierdzasz Enterem. Wyłożone układy pokazują układy wszystkich graczy z nazwami właścicieli, a Odrzucone kamienie ich odrzucenia. S odczytuje punkty, M liczbę kamieni w murze."
+        },
+        {
+          "pl": "W odczytuje wartość legalnej wygranej: fan albo han i fu oraz przyrost punktów. Bez legalnej wygranej nie podaje końcowej wartości ręki. Przed wygraną w Riichi pomija ukryte ura-dora, więc końcowa wartość może być wyższa. U odczytuje twoje wyłożone układy, Shift+U układy pozostałych graczy, a R numer rozdania, wiatry i bieżącą sytuację. W Riichi I odczytuje wskaźniki i kamienie dora, liczbę twoich dora, zgłoszenia Riichi, depozyty, honba oraz blokadę furiten. Te klawisze tylko odczytują informacje."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_build",
+      "title": {
+        "pl": "MCR — Co trzeba ułożyć, żeby wygrać"
+      },
+      "paragraphs": [
+        {
+          "pl": "Zwykła ręka ma cztery układy i parę, ale MCR dopuszcza także siedem par, trzynaście sierot i ręce plecione opisane w katalogu. Potrzebujesz co najmniej 8 fan bez kwiatów. Gdy ręka spełnia warunki, wybierz Zgłoś Mahjong i naciśnij Enter. W katalogu każda pozycja ma nazwę, wartość i warunek odkrycia."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_claims",
+      "title": {
+        "pl": "MCR — Przejmowanie kamieni i zgłaszanie kongów"
+      },
+      "paragraphs": [
+        {
+          "pl": "Po cudzym odrzuceniu wybierz dostępną odpowiedź strzałkami i naciśnij Enter. Chow bierzesz tylko od gracza bezpośrednio przed tobą; pung lub kong od dowolnego przeciwnika. Np. mając dwa czerwone smoki, możesz przejąć trzeciego do punga."
+        },
+        {
+          "pl": "Wygrana ma pierwszeństwo przed układami, a pung i kong przed chow. Gdy kilku graczy może wygrać na tym samym kamieniu, wygrywa pierwszy po odrzucającym. Gra czeka na wymagane odpowiedzi. Po przejęciu do chow lub punga odrzucasz bez dobierania. Wyłożonego układu nie można już rozdzielić."
+        },
+        {
+          "pl": "Kong z czterech samodzielnie zebranych kamieni zgłaszasz z listy kongów ukrytych. Aby rozszerzyć wyłożony pung, po dobraniu czwartego kamienia przejdź Tabem do wyboru punga do rozszerzenia i zatwierdź go Enterem. Taki kong jest odkryty. Przeciwnik może wygrać na dokładanym kamieniu, co nazywamy obrabowaniem konga."
+        },
+        {
+          "pl": "Po zatwierdzeniu konga wybierz Dobierz kamień uzupełniający, dopiero potem odrzuć. Kong ma cztery kamienie, ale zajmuje miejsce jednego układu: pełna ręka z jednym kongiem ma 15 kamieni, z dwoma 16."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_sets",
+      "title": {
+        "pl": "MCR — jak czytać katalog 81 pozycji"
+      },
+      "paragraphs": [
+        {
+          "pl": "Poniższe 81 pozycji opisuje punktowane elementy MCR. Ręka musi mieć poprawny kształt i co najmniej 8 fan bez kwiatów. W opisie punga kong tego samego rodzaju również spełnia warunek. Kamienie liczbowe mają trzy kolory: znaki, koła i bambusy; honory to wiatry i smoki."
+        },
+        {
+          "pl": "Ręka zakryta nie ma układów przejętych z odrzutów; zgłoszony ukryty kong jej nie otwiera. Pung ukończony zwycięskim cudzym odrzuceniem liczy się jako odkryty. Inne pungi zachowane na ręce nadal są ukryte. W rękach plecionych podstawę tworzą 147 jednego koloru, 258 drugiego i 369 trzeciego; kolory można zamienić."
+        },
+        {
+          "pl": "Nie sumuj wszystkich pasujących nazw bez sprawdzenia wykluczeń. Wyższy wzór może zawierać niższy, a tych samych układów nie wolno dowolnie używać ponownie do premii złożonych. Gra wybiera zgodne połączenie. W wykazie wykluczeń numery oznaczają pozycje katalogu MCR, nie kolejność ruchów."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_fan_88",
+      "title": {
+        "pl": "MCR: 88 fan"
+      },
+      "paragraphs": [
+        {
+          "pl": "- MCR 1: 88 fan — Wielkie cztery wiatry — cztery pungi wiatrów. Ręka odkryta lub zakryta."
+        },
+        {
+          "pl": "- MCR 2: 88 fan — Wielkie trzy smoki — trzy pungi smoków. Ręka odkryta lub zakryta."
+        },
+        {
+          "pl": "- MCR 3: 88 fan — Wszystko zielone — wyłącznie bambusy 2, 3, 4, 6, 8 i zielony smok. Ręka odkryta lub zakryta."
+        },
+        {
+          "pl": "- MCR 4: 88 fan — Dziewięć bram — zakryta baza 1112345678999 jednego koloru, uzupełniona kamieniem tego koloru. Tylko ręka zakryta."
+        },
+        {
+          "pl": "- MCR 5: 88 fan — Cztery kongi. Ręka odkryta lub zakryta."
+        },
+        {
+          "pl": "- MCR 6: 88 fan — Siedem kolejnych par jednego koloru. Tylko ręka zakryta."
+        },
+        {
+          "pl": "- MCR 7: 88 fan — Trzynaście sierot — wszystkie różne skrajne i honorowe oraz dodatkowy kamień tworzący parę. Tylko ręka zakryta."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_fan_64",
+      "title": {
+        "pl": "MCR: 64 fan"
+      },
+      "paragraphs": [
+        {
+          "pl": "- MCR 8: 64 fan — Wyłącznie kamienie skrajne — jedynki i dziewiątki. Ręka odkryta lub zakryta."
+        },
+        {
+          "pl": "- MCR 9: 64 fan — Małe cztery wiatry — trzy pungi wiatrów i para czwartego. Ręka odkryta lub zakryta."
+        },
+        {
+          "pl": "- MCR 10: 64 fan — Małe trzy smoki — dwa pungi smoków i para trzeciego. Ręka odkryta lub zakryta."
+        },
+        {
+          "pl": "- MCR 11: 64 fan — Wyłącznie kamienie honorowe — wiatry i smoki. Ręka odkryta lub zakryta."
+        },
+        {
+          "pl": "- MCR 12: 64 fan — Cztery zakryte pungi. Wszystkie cztery pungi muszą być zakryte."
+        },
+        {
+          "pl": "- MCR 13: 64 fan — Czyste skrajne sekwensy — 123, 123, 789, 789 i para 55 jednego koloru. Ręka odkryta lub zakryta."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_fan_48",
+      "title": {
+        "pl": "MCR: 48 fan"
+      },
+      "paragraphs": [
+        {
+          "pl": "- MCR 14: 48 fan — Cztery identyczne sekwensy jednego koloru. Ręka odkryta lub zakryta."
+        },
+        {
+          "pl": "- MCR 15: 48 fan — Cztery kolejne pungi jednego koloru. Ręka odkryta lub zakryta."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_fan_32",
+      "title": {
+        "pl": "MCR: 32 fan"
+      },
+      "paragraphs": [
+        {
+          "pl": "- MCR 16: 32 fan — Cztery przesunięte sekwensy jednego koloru — przesunięcie zawsze o 1 albo zawsze o 2. Ręka odkryta lub zakryta."
+        },
+        {
+          "pl": "- MCR 17: 32 fan — Trzy kongi. Ręka odkryta lub zakryta."
+        },
+        {
+          "pl": "- MCR 18: 32 fan — Wyłącznie kamienie skrajne i honorowe — oba rodzaje obecne. Ręka odkryta lub zakryta."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_fan_24",
+      "title": {
+        "pl": "MCR: 24 fan"
+      },
+      "paragraphs": [
+        {
+          "pl": "- MCR 19: 24 fan — Siedem par. Tylko ręka zakryta."
+        },
+        {
+          "pl": "- MCR 20: 24 fan — Większy układ honorowych i plecionych — siedem różnych honorowych i siedem różnych plecionych. Tylko ręka zakryta."
+        },
+        {
+          "pl": "- MCR 21: 24 fan — Wyłącznie parzyste pungi — pungi/kongi i para z liczb 2, 4, 6, 8. Ręka odkryta lub zakryta."
+        },
+        {
+          "pl": "- MCR 22: 24 fan — Czysty kolor — wszystkie kamienie jednego koloru, bez honorowych. Ręka odkryta lub zakryta."
+        },
+        {
+          "pl": "- MCR 23: 24 fan — Trzy identyczne sekwensy jednego koloru. Ręka odkryta lub zakryta."
+        },
+        {
+          "pl": "- MCR 24: 24 fan — Trzy kolejne pungi jednego koloru. Ręka odkryta lub zakryta."
+        },
+        {
+          "pl": "- MCR 25: 24 fan — Wyłącznie liczby 7–9. Ręka odkryta lub zakryta."
+        },
+        {
+          "pl": "- MCR 26: 24 fan — Wyłącznie liczby 4–6. Ręka odkryta lub zakryta."
+        },
+        {
+          "pl": "- MCR 27: 24 fan — Wyłącznie liczby 1–3. Ręka odkryta lub zakryta."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_fan_16",
+      "title": {
+        "pl": "MCR: 16 fan"
+      },
+      "paragraphs": [
+        {
+          "pl": "- MCR 28: 16 fan — Czysty strit — 123, 456, 789 jednego koloru. Ręka odkryta lub zakryta."
+        },
+        {
+          "pl": "- MCR 29: 16 fan — Skrajne sekwensy trzech kolorów — 123 i 789 w każdym z dwóch kolorów, para 55 w trzecim. Ręka odkryta lub zakryta."
+        },
+        {
+          "pl": "- MCR 30: 16 fan — Trzy przesunięte sekwensy jednego koloru — przesunięcie zawsze o 1 albo zawsze o 2. Ręka odkryta lub zakryta."
+        },
+        {
+          "pl": "- MCR 31: 16 fan — Piątka w każdym zestawie i w parze. Ręka odkryta lub zakryta."
+        },
+        {
+          "pl": "- MCR 32: 16 fan — Trzy pungi tej samej liczby, po jednym z każdego koloru. Ręka odkryta lub zakryta."
+        },
+        {
+          "pl": "- MCR 33: 16 fan — Trzy zakryte pungi. Te trzy pungi zakryte; czwarty układ może być odkryty."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_fan_12",
+      "title": {
+        "pl": "MCR: 12 fan"
+      },
+      "paragraphs": [
+        {
+          "pl": "- MCR 34: 12 fan — Mniejszy układ honorowych i plecionych — 14 różnych kamieni z siedmiu honorowych i dziewięciu plecionych. Tylko ręka zakryta."
+        },
+        {
+          "pl": "- MCR 35: 12 fan — Pleciony strit — 147, 258 i 369, każda grupa w innym kolorze, oraz dodatkowy układ i para. Dziewięć plecionych kamieni zakrytych; dodatkowy układ może być odkryty."
+        },
+        {
+          "pl": "- MCR 36: 12 fan — Wyłącznie liczby 6–9. Ręka odkryta lub zakryta."
+        },
+        {
+          "pl": "- MCR 37: 12 fan — Wyłącznie liczby 1–4. Ręka odkryta lub zakryta."
+        },
+        {
+          "pl": "- MCR 38: 12 fan — Trzy pungi różnych wiatrów. Ręka odkryta lub zakryta."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_fan_8",
+      "title": {
+        "pl": "MCR: 8 fan"
+      },
+      "paragraphs": [
+        {
+          "pl": "- MCR 39: 8 fan — Mieszany strit — 123, 456 i 789, każdy sekwens w innym kolorze. Ręka odkryta lub zakryta."
+        },
+        {
+          "pl": "- MCR 40: 8 fan — Kamienie odwracalne — kółka 1–5, 8, 9; bambusy 2, 4, 5, 6, 8, 9; biały smok. Ręka odkryta lub zakryta."
+        },
+        {
+          "pl": "- MCR 41: 8 fan — Trzy identyczne sekwensy, po jednym w każdym kolorze. Ręka odkryta lub zakryta."
+        },
+        {
+          "pl": "- MCR 42: 8 fan — Trzy kolejne pungi, każdy w innym kolorze. Ręka odkryta lub zakryta."
+        },
+        {
+          "pl": "- MCR 43: 8 fan — Kurza ręka — brak innych elementów punktowanych, poza kwiatami. Ręka odkryta; wygrana z odrzutu."
+        },
+        {
+          "pl": "- MCR 44: 8 fan — Wygrana ostatnim doborem z muru. Ręka odkryta lub zakryta."
+        },
+        {
+          "pl": "- MCR 45: 8 fan — Wygrana odrzutem po ostatnim doborze z muru. Ręka odkryta lub zakryta."
+        },
+        {
+          "pl": "- MCR 46: 8 fan — Wygrana kamieniem uzupełniającym po kongu, nie po kwiecie. Ręka odkryta lub zakryta."
+        },
+        {
+          "pl": "- MCR 47: 8 fan — Obrabowanie konga — wygrana na kamieniu dodawanym do odkrytego punga. Ręka odkryta lub zakryta."
+        },
+        {
+          "pl": "- MCR 48: 8 fan — Dwa zakryte kongi. Oba kongi zakryte; pozostałe układy mogą być odkryte."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_fan_6",
+      "title": {
+        "pl": "MCR: 6 fan"
+      },
+      "paragraphs": [
+        {
+          "pl": "- MCR 49: 6 fan — Same pungi — cztery pungi/kongi i para. Ręka odkryta lub zakryta."
+        },
+        {
+          "pl": "- MCR 50: 6 fan — Półczysty kolor — jeden kolor oraz honorowe, oba rodzaje obecne. Ręka odkryta lub zakryta."
+        },
+        {
+          "pl": "- MCR 51: 6 fan — Trzy sekwensy przesunięte kolejno o 1, każdy w innym kolorze. Ręka odkryta lub zakryta."
+        },
+        {
+          "pl": "- MCR 52: 6 fan — Wszystkie rodzaje — obecne trzy kolory, co najmniej jeden wiatr i jeden smok. Ręka odkryta lub zakryta."
+        },
+        {
+          "pl": "- MCR 53: 6 fan — Całkowicie odkryta ręka — cztery zestawy z odrzutów, para ukończona odrzutem. Ręka odkryta; wygrana z odrzutu."
+        },
+        {
+          "pl": "- MCR 54: 6 fan — Dwa pungi smoków. Ręka odkryta lub zakryta."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_fan_4",
+      "title": {
+        "pl": "MCR: 4 fan"
+      },
+      "paragraphs": [
+        {
+          "pl": "- MCR 55: 4 fan — Zewnętrzna ręka — każdy zestaw i para zawierają kamień skrajny lub honorowy. Ręka odkryta lub zakryta."
+        },
+        {
+          "pl": "- MCR 56: 4 fan — Całkowicie zakryta ręka zakończona samodoborem. Tylko ręka zakryta."
+        },
+        {
+          "pl": "- MCR 57: 4 fan — Dwa odkryte kongi. Oba kongi odkryte."
+        },
+        {
+          "pl": "- MCR 58: 4 fan — Ostatni egzemplarz — trzy pozostałe identyczne kamienie są już widoczne na stole. Ręka odkryta lub zakryta."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_fan_2",
+      "title": {
+        "pl": "MCR: 2 fan"
+      },
+      "paragraphs": [
+        {
+          "pl": "- MCR 59: 2 fan — Pung smoka. Ręka odkryta lub zakryta."
+        },
+        {
+          "pl": "- MCR 60: 2 fan — Pung wiatru rundy. Ręka odkryta lub zakryta."
+        },
+        {
+          "pl": "- MCR 61: 2 fan — Pung własnego wiatru. Ręka odkryta lub zakryta."
+        },
+        {
+          "pl": "- MCR 62: 2 fan — Zakryta ręka zakończona odrzutem przeciwnika. Tylko ręka zakryta."
+        },
+        {
+          "pl": "- MCR 63: 2 fan — Same sekwensy — cztery chow i para liczbowa, bez honorów. Ręka odkryta lub zakryta."
+        },
+        {
+          "pl": "- MCR 64: 2 fan — Cztery identyczne kamienie wykorzystane poza kongiem. Ręka odkryta lub zakryta. Za każdy rodzaj osobno."
+        },
+        {
+          "pl": "- MCR 65: 2 fan — Dwa pungi tej samej liczby w różnych kolorach. Ręka odkryta lub zakryta."
+        },
+        {
+          "pl": "- MCR 66: 2 fan — Dwa zakryte pungi. Te dwa pungi zakryte; pozostałe układy mogą być odkryte."
+        },
+        {
+          "pl": "- MCR 67: 2 fan — Zakryty kong. Ten kong zakryty; pozostałe układy mogą być odkryte."
+        },
+        {
+          "pl": "- MCR 68: 2 fan — Same środkowe — wyłącznie liczby 2–8, bez honorowych. Ręka odkryta lub zakryta."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_fan_1",
+      "title": {
+        "pl": "MCR: 1 fan"
+      },
+      "paragraphs": [
+        {
+          "pl": "- MCR 69: 1 fan — Dwa identyczne sekwensy jednego koloru. Ręka odkryta lub zakryta."
+        },
+        {
+          "pl": "- MCR 70: 1 fan — Dwa identyczne sekwensy różnych kolorów. Ręka odkryta lub zakryta."
+        },
+        {
+          "pl": "- MCR 71: 1 fan — Krótki strit — dwa sekwensy tworzące sześć kolejnych liczb jednego koloru. Ręka odkryta lub zakryta."
+        },
+        {
+          "pl": "- MCR 72: 1 fan — Dwa skrajne sekwensy — 123 i 789 jednego koloru. Ręka odkryta lub zakryta."
+        },
+        {
+          "pl": "- MCR 73: 1 fan — Pung jedynek, dziewiątek lub wiatru, który nie jest własnym ani wiatrem rundy. Ręka odkryta lub zakryta."
+        },
+        {
+          "pl": "- MCR 74: 1 fan — Odkryty kong. Ten kong odkryty."
+        },
+        {
+          "pl": "- MCR 75: 1 fan — Brak jednego koloru — obecne dokładnie dwa kolory liczbowe, trzeci nie występuje; honory są dozwolone. Ręka odkryta lub zakryta."
+        },
+        {
+          "pl": "- MCR 76: 1 fan — Brak kamieni honorowych. Ręka odkryta lub zakryta."
+        },
+        {
+          "pl": "- MCR 77: 1 fan — Oczekiwanie skrajne — 12 na 3 albo 89 na 7. Ręka odkryta lub zakryta."
+        },
+        {
+          "pl": "- MCR 78: 1 fan — Oczekiwanie środkowe — np. 24 na 3. Ręka odkryta lub zakryta."
+        },
+        {
+          "pl": "- MCR 79: 1 fan — Oczekiwanie na uzupełnienie pary. Ręka odkryta lub zakryta."
+        },
+        {
+          "pl": "- MCR 80: 1 fan — Samodobór — wygrywający kamień dobrany samodzielnie. Ręka odkryta lub zakryta."
+        },
+        {
+          "pl": "- MCR 81: 1 fan — Każdy kwiat lub pora roku. Ręka odkryta lub zakryta."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_mixed_kongs",
+      "title": {
+        "pl": "MCR — dwa mieszane kongi: 6 fan"
+      },
+      "paragraphs": [
+        {
+          "pl": "Dwa kongi mieszane — 6 fan: jeden kong odkryty i jeden ukryty. Ta wartość zastępuje premie za pojedyncze kongi. To dodatkowe rozróżnienie w tej wersji; nie jest osobną pozycją pośród standardowych 81 nazw."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_exclusions",
+      "title": {
+        "pl": "MCR — premie zawarte w większych układach"
+      },
+      "paragraphs": [
+        {
+          "pl": "Nie sumuj wszystkich pasujących nazw bez sprawdzenia wykluczeń. Wyższy wzór może zawierać niższy, a tych samych układów nie wolno dowolnie używać ponownie do premii złożonych. Gra wybiera zgodne połączenie. W wykazie wykluczeń numery oznaczają pozycje katalogu MCR, nie kolejność ruchów."
+        },
+        {
+          "pl": "- Nie doliczaj do pozycji 1: 9, 38, 49, 60, 61, 73."
+        },
+        {
+          "pl": "- Nie doliczaj do pozycji 2: 10, 54, 59."
+        },
+        {
+          "pl": "- Nie doliczaj do pozycji 4: 22, 62, 73, 76."
+        },
+        {
+          "pl": "- Nie doliczaj do pozycji 5: 17, 48, 49, 57, 67, 74, 79."
+        },
+        {
+          "pl": "- Nie doliczaj do pozycji 6: 19, 22, 62, 76, 79."
+        },
+        {
+          "pl": "- Nie doliczaj do pozycji 7: 18, 52, 62, 79."
+        },
+        {
+          "pl": "- Nie doliczaj do pozycji 8: 18, 49, 55, 73, 76."
+        },
+        {
+          "pl": "- Nie doliczaj do pozycji 9: 38, 73."
+        },
+        {
+          "pl": "- Nie doliczaj do pozycji 10: 54, 59."
+        },
+        {
+          "pl": "- Nie doliczaj do pozycji 11: 18, 49, 55, 73."
+        },
+        {
+          "pl": "- Nie doliczaj do pozycji 12: 33, 49, 62, 66."
+        },
+        {
+          "pl": "- Nie doliczaj do pozycji 13: 19, 22, 63, 69, 72, 76."
+        },
+        {
+          "pl": "- Nie doliczaj do pozycji 14: 23, 64, 69."
+        },
+        {
+          "pl": "- Nie doliczaj do pozycji 15: 24, 49."
+        },
+        {
+          "pl": "- Nie doliczaj do pozycji 16: 30, 71."
+        },
+        {
+          "pl": "- Nie doliczaj do pozycji 17: 48, 57, 67, 74."
+        },
+        {
+          "pl": "- Nie doliczaj do pozycji 18: 49, 55, 73."
+        },
+        {
+          "pl": "- Nie doliczaj do pozycji 19: 62, 79."
+        },
+        {
+          "pl": "- Nie doliczaj do pozycji 20: 34, 52, 62."
+        },
+        {
+          "pl": "- Nie doliczaj do pozycji 21: 49, 68, 76."
+        },
+        {
+          "pl": "- Nie doliczaj do pozycji 22: 76."
+        },
+        {
+          "pl": "- Nie doliczaj do pozycji 23: 69."
+        },
+        {
+          "pl": "- Nie doliczaj do pozycji 25: 36, 76."
+        },
+        {
+          "pl": "- Nie doliczaj do pozycji 26: 68, 76."
+        },
+        {
+          "pl": "- Nie doliczaj do pozycji 27: 37, 76."
+        },
+        {
+          "pl": "- Nie doliczaj do pozycji 29: 63, 69, 70, 72, 76."
+        },
+        {
+          "pl": "- Nie doliczaj do pozycji 31: 68, 76."
+        },
+        {
+          "pl": "- Nie doliczaj do pozycji 33: 66."
+        },
+        {
+          "pl": "- Nie doliczaj do pozycji 34: 52, 62."
+        },
+        {
+          "pl": "- Nie doliczaj do pozycji 36: 76."
+        },
+        {
+          "pl": "- Nie doliczaj do pozycji 37: 76."
+        },
+        {
+          "pl": "- Nie doliczaj do pozycji 40: 75."
+        },
+        {
+          "pl": "- Nie doliczaj do pozycji 44: 80."
+        },
+        {
+          "pl": "- Nie doliczaj do pozycji 46: 80."
+        },
+        {
+          "pl": "- Nie doliczaj do pozycji 47: 58."
+        },
+        {
+          "pl": "- Nie doliczaj do pozycji 48: 57, 66, 67, 74."
+        },
+        {
+          "pl": "- Nie doliczaj do pozycji 53: 62, 79."
+        },
+        {
+          "pl": "- Nie doliczaj do pozycji 54: 59."
+        },
+        {
+          "pl": "- Nie doliczaj do pozycji 56: 62, 80."
+        },
+        {
+          "pl": "- Nie doliczaj do pozycji 57: 67, 74."
+        },
+        {
+          "pl": "- Nie doliczaj do pozycji 63: 76."
+        },
+        {
+          "pl": "- Nie doliczaj do pozycji 68: 76."
+        },
+        {
+          "pl": "Trzy pungi wiatrów (38) wykluczają 1 fan za niepunktowany wiatr (73) tylko dla tych samych pungów. Inne niezależne pungi mogą nadal punktować."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_payments",
+      "title": {
+        "pl": "MCR — Punktacja i wypłaty"
+      },
+      "paragraphs": [
+        {
+          "pl": "Każdy przeciwnik płaci podstawowe 8 punktów. Przy wygranej na odrzuceniu odrzucający dodatkowo płaci wartość ręki wraz z kwiatami; przy własnym dobraniu tę wartość dopłacają wszyscy przeciwnicy. Kwiaty i pory roku dają po 1 fan do wypłaty, ale nie do minimum 8 fan."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_match",
+      "title": {
+        "pl": "MCR — Rozdania i długość meczu"
+      },
+      "paragraphs": [
+        {
+          "pl": "Domyślnie grasz 16 rozdań: po cztery we Wschodzie, Południu, Zachodzie i Północy. Każdy raz rozdaje w każdej rundzie wiatrów. Rozdający zmienia się po każdym rozdaniu, także po własnej wygranej lub remisie. Wraz z nim zmieniają się wiatry miejsca."
+        },
+        {
+          "pl": "Punkty sumują się od zera. Remis nie zmienia bilansów. Przed kolejnym rozdaniem każdy wybiera Gotowy do następnego rozdania. Mecz wygrywa najwyższy bilans; równe najwyższe wyniki dają remis."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_variants",
+      "title": {
+        "pl": "MCR — Wybór długości gry"
+      },
+      "paragraphs": [
+        {
+          "pl": "W opcjach gry przed rozpoczęciem możesz wybrać Jedno rozdanie zamiast domyślnych czterech rund wiatrów. Gra skończy się po jednej wygranej albo remisie z wyczerpania muru. Zasady wygranej i punktacja pozostają takie same."
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "title": {
+        "pl": "Skróty i obsługa"
+      },
+      "paragraphs": [
+        {
+          "pl": "Tab: następne pole."
+        },
+        {
+          "pl": "Shift+Tab: poprzednie pole."
+        },
+        {
+          "pl": "Strzałki góra/dół: wybór kamienia lub działania na liście."
+        },
+        {
+          "pl": "Enter: zatwierdzenie działania albo odrzucenia."
+        },
+        {
+          "pl": "S: odczyt bieżących punktów wszystkich graczy."
+        },
+        {
+          "pl": "M: liczba kamieni w murze; w pasjansie liczba kamieni w układzie."
+        },
+        {
+          "pl": "lewo/prawo (pasjans): zmiana kolumny."
+        },
+        {
+          "pl": "góra/dół (pasjans): zmiana wiersza."
+        },
+        {
+          "pl": "1 (pasjans): dolna warstwa."
+        },
+        {
+          "pl": "2 (pasjans): druga warstwa Tarasów."
+        },
+        {
+          "pl": "3 (pasjans): górna warstwa Tarasów."
+        },
+        {
+          "pl": "D (pasjans): odczyt warstwy, wiersza i kolumny."
+        },
+        {
+          "pl": "Enter (pasjans): zaznaczenie pierwszego kamienia albo zdjęcie pasującego drugiego."
+        },
+        {
+          "pl": "Escape (pasjans): anulowanie zaznaczenia."
+        },
+        {
+          "pl": "D (gry przy stole): odczyt kamienia oczekującego na twoją odpowiedź."
+        },
+        {
+          "pl": "W (gry przy stole): wartość legalnej wygranej i przyrost punktów."
+        },
+        {
+          "pl": "U (gry przy stole): twoje wyłożone układy."
+        },
+        {
+          "pl": "Shift+U (gry przy stole): wyłożone układy pozostałych graczy."
+        },
+        {
+          "pl": "R (gry przy stole): numer rozdania, wiatry i bieżąca sytuacja."
+        },
+        {
+          "pl": "I (Riichi): dora, zgłoszenia, depozyty, honba i twoje furiten."
+        }
+      ]
+    }
+  ],
+  "option_chapters": {
+    "variant": "table_aim",
+    "layout": "layout",
+    "riichi_seats": "table_riichi_variants",
+    "hong_kong_winds": "table_hk_variants",
+    "riichi_winds": "table_riichi_variants",
+    "mcr_winds": "table_mcr_variants",
+    "fan_progress": "table_aim"
+  }
+}

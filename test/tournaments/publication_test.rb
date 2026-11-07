@@ -76,7 +76,7 @@ module PublicationTest
 
   def choice_variants(game)
     definitions = game.effective_option_definitions
-    choices = definitions.select { |definition| definition.kind.to_s == 'choice' }
+    choices = definitions.select { |definition| definition.kind.to_s == 'choice' && !definition.visible_if }
     variants = choices.flat_map do |definition|
       definition.choices.map { |choice| { definition.key.to_s => choice.value } }
     end
@@ -84,8 +84,9 @@ module PublicationTest
     variants.dup.each do |selected|
       game.effective_option_definitions(selected).each do |definition|
         next unless definition.kind.to_s == 'choice'
+        next unless game.option_visible?(definition, selected)
         base = choices.find { |item| item.key == definition.key }
-        next if base && base.choices.map(&:value).eql?(definition.choices.map(&:value))
+        next if base && !definition.visible_if && base.choices.map(&:value).eql?(definition.choices.map(&:value))
         definition.choices.each { |choice| variants << selected.merge(definition.key.to_s => choice.value) }
       end
     end
@@ -265,8 +266,13 @@ PublicationTest.test('bounded choice wszystkich 32 modeli zachowują dokładne w
       assert(options.all? { |key, value| expected.fetch(key).eql?(value) }, "Normalizator zmienił choice: #{id} #{options.inspect}")
       count = (game.minimum_players..game.maximum_players).find { |size| game.validation_error(expected, player_count: size).nil? }
       assert(count, "Brak legalnej liczebności: #{id} #{options.inspect}")
-      value = PublicationTest.draft(id).merge('game_options' => options, 'players_per_match' => count)
-      PublicationTest.roundtrip(value, expected_options: expected)
+      tournament_count = game.tournament_capabilities(options: expected).fetch(:player_counts).first
+      value = PublicationTest.draft(id).merge('game_options' => options, 'players_per_match' => tournament_count || count)
+      if tournament_count
+        PublicationTest.roundtrip(value, expected_options: expected)
+      else
+        assert_equal(:unsupported_match_size, PublicationTest.invalid(value).code, "Variant without a tournament result was accepted: #{id}")
+      end
     end
     game.effective_option_definitions.each do |definition|
       next unless definition.kind.to_s == 'choice'
@@ -371,7 +377,7 @@ end
 
 PublicationTest.test('duplikat głębokiej opcji odrzuca wcześniej poprawny model gry') do
   options = { 'variant' => { 'levels' => [{ 'leaf' => 1, 'sibling' => { 'leaf' => 2 } }] } }
-  game = Object.new
+  game = GameRoomGames::Base.new
   game.define_singleton_method(:default_options) { options }
   game.define_singleton_method(:effective_option_definitions) { |_selected = {}| [] }
   game.define_singleton_method(:normalize_options) { |value| value }
@@ -395,7 +401,7 @@ PublicationTest.test('duplikaty identyczne, różne i escapowane w poprawnych do
   row = PublicationTest.row
   assert_equal(1, PublicationTest.project([row])['announcements'].length)
   {
-    'settings_json' => ['"rematch":false', '"bot_delay":0'],
+    'settings_json' => ['"rematch":false', '"bot_delay":1'],
     'schedule_json' => ['"start":"12:00"']
   }.each do |field, tokens|
     tokens.each do |token|

@@ -1,4 +1,5 @@
 require 'digest'
+require 'json'
 require_relative "../support/translation_reference"
 require_relative "../support/ui"
 require_relative "../support/log"
@@ -392,6 +393,155 @@ assert(entry_251.changes[7].include?('separate window') && !entry_251.changes[7]
 assert(GameRoomChangelog.pending_entries(nil, 251).map(&:build) == [251], 'first build 251 launch repeats history')
 assert(GameRoomChangelog.pending_entries(251, 251).empty?, 'build 251 reopens after being read')
 assert(GameRoomChangelog.list_items([entry_251]).first == 'Version 2.0.5, build 251', 'build 251 heading differs')
+entry_252 = entries.find { |entry| entry.build == 252 }
+assert(entry_252.version == '2.0.5.1' && entry_252.changes.length == 27, 'build 252 has incorrect release metadata')
+assert(entry_252.changes.uniq.length == 27, 'build 252 contains duplicate notes')
+assert(entry_252.changes.any? { |note| note.include?('blacklist') }, 'build 252 omits the invitation blacklist')
+assert(entry_252.changes.any? { |note| note.include?('Invitations to tournament matches are not blocked.') },
+  'build 252 omits the tournament invitation exception')
+ordinary_departure = entry_252.changes.find { |note| note.start_with?('In ordinary Countries and Cities,') }
+assert(ordinary_departure && ordinary_departure.include?('unfinished round') && ordinary_departure.include?('fewer than two'),
+  'build 252 omits ordinary Categories departure consequences')
+assert(!ordinary_departure.include?('five minutes'), 'Ordinary departure must not promise the tournament return allowance')
+assert(entry_252.changes.any? { |note| note.include?('total of five minutes') && note.include?('without ending') },
+  'build 252 omits the return allowance or continued play after elimination')
+assert(entry_252.changes.last.include?('HRTF') && entry_252.changes.last.include?('sound settings'),
+  'build 252 omits optional spatial audio and where to switch it off')
+assert(GameRoomChangelog.pending_entries(251, 252).map(&:build) == [252], 'build 252 repeats older notes')
+assert(GameRoomChangelog.pending_entries(nil, 252).map(&:build) == [252], 'first build 252 launch repeats history')
+assert(GameRoomChangelog.pending_entries(252, 252).empty?, 'build 252 reopens after being read')
+assert(GameRoomChangelog.list_items([entry_252]).first == 'Version 2.0.5.1, build 252', 'build 252 heading differs')
+assert(entry_252.changes[6].include?('lose this protection') && entry_252.changes[6].include?('Ordinary games'),
+  'Private-hand release notes omit disclosure or ordinary-game limitations')
+%w[Bridge Poker Countries Duck Chat Ctrl+F Statistics].each do |topic|
+  assert(entry_252.changes.join(' ').include?(topic), "build 252 lacks #{topic}")
+end
+assert(entry_252.changes[6].include?('Tournament matches cannot be saved'),
+  'Tournament release notes omit the uniform no-save policy')
+entry_253 = entries.find { |entry| entry.build == 253 }
+assert(entry_253.version == '2.0.5.2' && entry_253.changes.length == 1, 'build 253 has incorrect release metadata')
+assert(entry_253.changes.first.include?('Axel Pong') && entry_253.changes.first.include?('Audio Ball'),
+  'build 253 omits the tournament match start correction')
+assert(GameRoomChangelog.pending_entries(252, 253).map(&:build) == [253], 'build 253 repeats older notes')
+assert(GameRoomChangelog.pending_entries(nil, 253).map(&:build) == [253], 'first build 253 launch repeats history')
+assert(GameRoomChangelog.pending_entries(253, 253).empty?, 'build 253 reopens after being read')
+assert(GameRoomChangelog.list_items([entry_253]).first == 'Version 2.0.5.2, build 253', 'build 253 heading differs')
+entry_254 = entries.find { |entry| entry.build == 254 }
+assert(entry_254.version == '2.0.5.3' && entry_254.changes.length == 13, 'build 254 has incorrect release metadata')
+assert(entry_254.changes.first.include?('Mahjong by Guliwer'), 'build 254 lacks the Mahjong author credit')
+%w[Solitaire Riichi MCR private Back deadline Tournament language Krowa paulinux SJP turekcom Zuzler Standings].each do |topic|
+  assert(entry_254.changes.join(' ').include?(topic), "build 254 lacks #{topic}")
+end
+assert(GameRoomChangelog.pending_entries(253, 254).map(&:build) == [254], 'build 254 repeats older notes')
+assert(GameRoomChangelog.pending_entries(nil, 254).map(&:build) == [254], 'first build 254 launch repeats history')
+assert(GameRoomChangelog.pending_entries(254, 254).empty?, 'build 254 reopens after being read')
+assert(GameRoomChangelog.list_items([entry_254]).first == 'Version 2.0.5.3, build 254', 'build 254 heading differs')
+entry_255 = entries.find { |entry| entry.build == 255 }
+assert(entry_255.version == '2.0.5.4' && entry_255.changes.length == 13, 'build 255 has incorrect release metadata')
+assert(entry_255.changes.uniq.length == 13, 'build 255 contains duplicate notes')
+%w[conference confirmation UNO penalty forfeits knockout one-second Drink Mahjong Ctrl+L Ctrl+T Makao Krowa].each do |topic|
+  assert(entry_255.changes.join(' ').include?(topic), "build 255 lacks #{topic}")
+end
+assert(GameRoomChangelog.pending_entries(254, 255).map(&:build) == [255], 'build 255 repeats older notes')
+assert(GameRoomChangelog.pending_entries(nil, 255).map(&:build) == [255], 'first build 255 launch repeats history')
+assert(GameRoomChangelog.pending_entries(255, 255).empty?, 'build 255 reopens after being read')
+assert(GameRoomChangelog.list_items([entry_255]).first == 'Version 2.0.5.4, build 255', 'build 255 heading differs')
+entry_256 = entries.find { |entry| entry.build == 256 }
+assert(entry_256 && entry_256.version == '2.0.5.5' && entry_256.changes.length == 11, 'build 256 has incorrect release metadata')
+assert(entry_256.changes.uniq.length == 11, 'build 256 contains duplicate notes')
+%w[Audio partner receives doubles Ctrl+P Ctrl+Shift+M Mahjong bratczyk96].each do |topic|
+  assert(entry_256.changes.join(' ').include?(topic), "build 256 lacks #{topic}")
+end
+assert(GameRoomChangelog.pending_entries(255, 256).map(&:build) == [256], 'build 256 repeats older notes')
+assert(GameRoomChangelog.pending_entries(nil, 256).map(&:build) == [256], 'first build 256 launch repeats history')
+assert(GameRoomChangelog.pending_entries(256, 256).empty?, 'build 256 reopens after being read')
+assert(GameRoomChangelog.list_items([entry_256]).first == 'Version 2.0.5.5, build 256', 'build 256 heading differs')
+entry_257 = entries.find { |entry| entry.build == 257 }
+assert(entry_257 && entry_257.version == '2.0.5.6' && entry_257.changes.length == 9, 'build 257 has incorrect release metadata')
+assert(entry_257.changes.uniq.length == 9, 'build 257 contains duplicate notes')
+['Mahjong', 'stacked draw penalties', '15 points', 'Tic Tac Toe', 'Audio Ball', 'tournament', 'Ctrl+Shift+M', 'context menu', 'Channel space', 'leaderboards', 'My statistics'].each do |topic|
+  assert(entry_257.changes.join(' ').include?(topic), "build 257 lacks #{topic}")
+end
+uno_note_257 = entry_257.changes.find { |note| note.start_with?('Fixed UNO') }
+assert(uno_note_257.include?('Other players') && uno_note_257.include?('when that penalty is settled'),
+  'build 257 must describe remembered finishers after a returned penalty, not removal of a legitimate penalty')
+assert(GameRoomChangelog.pending_entries(256, 257).map(&:build) == [257], 'build 257 repeats older notes')
+assert(GameRoomChangelog.pending_entries(nil, 257).map(&:build) == [257], 'first build 257 launch repeats history')
+assert(GameRoomChangelog.pending_entries(257, 257).empty?, 'build 257 reopens after being read')
+assert(GameRoomChangelog.list_items([entry_257]).first == 'Version 2.0.5.6, build 257', 'build 257 heading differs')
+entry_258 = entries.find { |entry| entry.build == 258 }
+assert(entry_258 && entry_258.version == '2.0.5.7' && entry_258.changes.length == 6, 'build 258 has incorrect release metadata')
+assert(entry_258.changes.uniq.length == 6, 'build 258 contains duplicate notes')
+['Inferno', 'background', 'Leaving a table', 'five-of-a-kind', '100-point bonus', 'T shortcut', 'Russian'].each do |topic|
+  assert(entry_258.changes.join(' ').include?(topic), "build 258 lacks #{topic}")
+end
+assert(GameRoomChangelog.pending_entries(257, 258).map(&:build) == [258], 'build 258 repeats older notes')
+assert(GameRoomChangelog.pending_entries(nil, 258).map(&:build) == [258], 'first build 258 launch repeats history')
+assert(GameRoomChangelog.pending_entries(258, 258).empty?, 'build 258 reopens after being read')
+assert(GameRoomChangelog.list_items([entry_258]).first == 'Version 2.0.5.7, build 258', 'build 258 heading differs')
+entry_259 = entries.find { |entry| entry.build == 259 }
+assert(entry_259 && entry_259.version == '2.0.5.8' && entry_259.changes.length == 8, 'build 259 has incorrect release metadata')
+assert(entry_259.changes.uniq.length == 8, 'build 259 contains duplicate notes')
+['Bouillabaisse', 'Scopa', 'Unfortunately', 'Statistics', '5, 10', 'Ctrl+C', 'Ctrl+P', 'Zuzler', 'paulinux', 'developer mode'].each do |topic|
+  assert(entry_259.changes.join(' ').include?(topic), "build 259 lacks #{topic}")
+end
+assert(GameRoomChangelog.pending_entries(258, 259).map(&:build) == [259], 'build 259 repeats older notes')
+assert(GameRoomChangelog.pending_entries(nil, 259).map(&:build) == [259], 'first build 259 launch repeats history')
+assert(GameRoomChangelog.pending_entries(259, 259).empty?, 'build 259 reopens after being read')
+assert(GameRoomChangelog.list_items([entry_259]).first == 'Version 2.0.5.8, build 259', 'build 259 heading differs')
+entry_260 = entries.find { |entry| entry.build == 260 }
+assert(entry_260 && entry_260.version == '2.0.5.9' && entry_260.changes.length == 10, 'build 260 has incorrect release metadata')
+assert(entry_260.changes.uniq.length == 10, 'build 260 contains duplicate notes')
+['opponent list', 'Balteam', 'Krowa', 'Paulina', 'following day', 'Shift+R', 'suit order',
+ 'read-only text field', 'Harry Potter', '985', 'LordKiller', '42', 'Zuzler', 'Scopa', 'Bouillabaisse'].each do |topic|
+  assert(entry_260.changes.join(' ').include?(topic), "build 260 lacks #{topic}")
+end
+assert(GameRoomChangelog.pending_entries(259, 260).map(&:build) == [260], 'build 260 repeats older notes')
+assert(GameRoomChangelog.pending_entries(nil, 260).map(&:build) == [260], 'first build 260 launch repeats history')
+assert(GameRoomChangelog.pending_entries(260, 260).empty?, 'build 260 reopens after being read')
+assert(GameRoomChangelog.list_items([entry_260]).first == 'Version 2.0.5.9, build 260', 'build 260 heading differs')
+assert(GameRoomChangelog.available_entries(260).first.equal?(entry_260),
+  'build 260 is not the newest available entry at that build')
+entry_261 = entries.find { |entry| entry.build == 261 }
+assert(entry_261 && entry_261.version == '2.0.5.10' && entry_261.changes.length == 12, 'build 261 has incorrect release metadata')
+assert(entry_261.changes.uniq.length == 12, 'build 261 contains duplicate notes')
+['3.0.5', 'Ctrl+Shift+S', 'replay', 'perspective', 'Import from messages', 'Countries and Cities',
+ 'no longer expire', 'blacklist', 'Leave only the table', 'chat', 'Monopoly', 'Harry Potter', 'Power Games'].each do |topic|
+  assert(entry_261.changes.join(' ').include?(topic), "build 261 lacks #{topic}")
+end
+assert(GameRoomChangelog.pending_entries(260, 261).map(&:build) == [261], 'build 261 repeats older notes')
+assert(GameRoomChangelog.pending_entries(nil, 261).map(&:build) == [261], 'first build 261 launch repeats history')
+assert(GameRoomChangelog.pending_entries(261, 261).empty?, 'build 261 reopens after being read')
+assert(GameRoomChangelog.list_items([entry_261]).first == 'Version 2.0.5.10, build 261', 'build 261 heading differs')
+assert(GameRoomChangelog.available_entries(261).first.equal?(entry_261), 'build 261 is not the newest entry')
+entry_262 = entries.find { |entry| entry.build == 262 }
+assert(entry_262 && entry_262.version == '2.0.5.11' && entry_262.changes.length == 3, 'build 262 has incorrect release metadata')
+assert(entry_262.changes.uniq.length == 3, 'build 262 contains duplicate notes')
+['Axel Pong', 'Audio Ball', 'replay library', 'translations'].each do |topic|
+  assert(entry_262.changes.join(' ').include?(topic), "build 262 lacks #{topic}")
+end
+assert(GameRoomChangelog.pending_entries(261, 262).map(&:build) == [262], 'build 262 repeats older notes')
+assert(GameRoomChangelog.pending_entries(260, 262).map(&:build) == [262, 261], 'updating from build 260 loses notes')
+assert(GameRoomChangelog.pending_entries(nil, 262).map(&:build) == [262], 'first build 262 launch repeats history')
+assert(GameRoomChangelog.pending_entries(262, 262).empty?, 'build 262 reopens after being read')
+assert(GameRoomChangelog.list_items([entry_262]).first == 'Version 2.0.5.11, build 262', 'build 262 heading differs')
+assert(GameRoomChangelog.available_entries(262).first.equal?(entry_262), 'build 262 is not the newest entry')
+entry_263 = entries.find { |entry| entry.build == 263 }
+assert(entry_263 && entry_263.version == '2.0.6' && entry_263.changes.uniq.size == 10 &&
+  entry_263.changes.size == 10, 'build 263 has incorrect release metadata or duplicate notes')
+['Typoholism', 'Bridge', 'four nines', 'the talon', 'Bouillabaisse', 'Rummy', 'Ctrl+Shift+P',
+ 'Russian interface', 'Zuzler', 'F12'].each do |topic|
+  assert(entry_263.changes.join(' ').include?(topic), "build 263 lacks #{topic}")
+end
+assert(GameRoomChangelog.pending_entries(262, 263).map(&:build) == [263], 'build 263 repeats earlier notes')
+assert(GameRoomChangelog.pending_entries(nil, 263).map(&:build) == [263], 'first build 263 launch repeats history')
+assert(GameRoomChangelog.list_items([entry_263]).first == 'Version 2.0.6, build 263', 'build 263 heading differs')
+latest = entries.max_by(&:build)
+manifest = JSON.parse(File.read(File.expand_path('../../manifest.json', __dir__)))
+runtime_release = [EltenGameRoom::GAME_ROOM_VERSION, EltenGameRoom::GAME_ROOM_BUILD_ID]
+assert(runtime_release == [latest.version, latest.build] &&
+  runtime_release == [manifest.fetch('version'), Integer(manifest.fetch('build_id'), 10)],
+  'runtime, manifest and latest release metadata differ')
 %w[PL CS ES RU].each do |language|
   bytes = File.binread(File.expand_path("../../locale/#{language}.mo", __dir__))
   total, source_table, target_table = bytes.byteslice(8, 12).unpack('V3')
@@ -409,5 +559,29 @@ assert(GameRoomChangelog.list_items([entry_251]).first == 'Version 2.0.5, build 
     "build 250 has untranslated #{language} notes")
   assert(entry_251.changes.all? { |source| !release_catalog.fetch(source, '').empty? },
     "build 251 has untranslated #{language} notes")
+  assert(entry_252.changes.all? { |source| !release_catalog.fetch(source, '').empty? },
+    "build 252 has untranslated #{language} notes")
+  assert(entry_253.changes.all? { |source| !release_catalog.fetch(source, '').empty? },
+    "build 253 has untranslated #{language} notes")
+  assert(entry_254.changes.all? { |source| !release_catalog.fetch(source, '').empty? },
+    "build 254 has untranslated #{language} notes")
+  assert(entry_255.changes.all? { |source| !release_catalog.fetch(source, '').empty? },
+    "build 255 has untranslated #{language} notes")
+  assert(entry_256.changes.all? { |source| !release_catalog.fetch(source, '').empty? },
+    "build 256 has untranslated #{language} notes")
+  assert(entry_257.changes.all? { |source| !release_catalog.fetch(source, '').empty? },
+    "build 257 has untranslated #{language} notes")
+  assert(entry_258.changes.all? { |source| !release_catalog.fetch(source, '').empty? },
+    "build 258 has untranslated #{language} notes")
+  assert(entry_259.changes.all? { |source| !release_catalog.fetch(source, '').empty? },
+    "build 259 has untranslated #{language} notes")
+  assert(entry_260.changes.all? { |source| !release_catalog.fetch(source, '').empty? },
+    "build 260 has untranslated #{language} notes")
+  assert(entry_261.changes.all? { |source| !release_catalog.fetch(source, '').empty? },
+    "build 261 has untranslated #{language} notes")
+  assert(entry_262.changes.all? { |source| !release_catalog.fetch(source, '').empty? },
+    "build 262 has untranslated #{language} notes")
+  assert(latest.changes.all? { |source| !release_catalog.fetch(source, '').empty? },
+    "build #{latest.build} has untranslated #{language} notes")
 end
-puts "Changelog tests passed: first launch, updates, downgrade, Enter, storage, old notes preserved and multilingual build 251 notes"
+puts "Changelog tests passed: first launch, updates, downgrade, Enter, storage, old notes and multilingual release metadata"

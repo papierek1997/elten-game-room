@@ -170,7 +170,8 @@ class TranslationExtractorTest < Minitest::Test
     books = Dir.glob('*.json', base: File.join(ROOT, 'tools/data/rulebooks')).map { |name| File.join(ROOT, 'tools/data/rulebooks', name) }
     sources = JSON.parse(File.read(File.join(ROOT, 'tools/rulebook_sources.json'), encoding: 'UTF-8'))
     refute_empty sources
-    assert_equal sources.keys.sort, books.map { |file| File.basename(file) }.sort
+    assert_equal sources.keys.sort, books.map { |file| File.basename(file) }.sort,
+      "Every declared rulebook must be scanned, including newly added games"
     books.each do |file|
       book = JSON.parse(File.read(file, encoding: "UTF-8"))
       book.fetch("sections").each do |section|

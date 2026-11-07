@@ -1,8 +1,12 @@
 {
   "deathmatch": { "mode": "match", "map": "maps", "frag_limit": "match", "team_frag_limit": "match", "round_limit": "match" },
+  "mania_pisania": { "variant": "main_5", "text": "main_6", "minutes": "main_6", "input": "main_11", "difficulty": "main_10", "rounds": "main_13", "word_language": "main_2" },
   "audio_ball": { "mode": "court", "difficulty": "pace", "sets_to_win": "match" },
   "axel_pong": { "arcade": "arcade", "team_size": "doubles", "difficulty": "difficulty", "target": "rally", "custom_target": "rally" },
   "battleship": { "fleet": "fleet", "touching": "fleet" },
+  "bridge": { "variant": "variants", "boards": "variants", "scoring": "variants", "honors": "honors" },
+  "bouillabaisse": { "all_or_nothing": "scoring" },
+  "scopa": { "score_limit": "points", "two_point_lead": "points", "team_size": "teams", "escoba": "variants", "scopone": "variants", "muerto": "variants" },
   "duck_racing": { "laps": "aim", "question_language": "settings", "question_sets": "settings", "challenges": "settings" },
   "mancala": { "variant": "board", "stones": "board", "skill": "computer", "capture": "kalah" },
   "biblios": {
@@ -181,9 +185,7 @@
   "yahtzee": {
     "matches": "sheets",
     "extra_categories": "scores",
-    "upper_bonus": "bonuses",
-    "yahtzee_bonus": "bonuses",
-    "joker_rule": "bonuses"
+    "upper_bonus": "bonuses"
   },
   "war": { "deck": "deck", "battle_limit": "ending" },
   "scientific_war": { "trick_limit": "ending" },
@@ -218,5 +220,14 @@
     "puncture_proof_cards": "custom_deck",
     "driving_ace_cards": "custom_deck",
     "instant_repair_cards": "custom_deck"
+  },
+  "mahjong": {
+    "variant": "table_aim",
+    "layout": "layout",
+    "riichi_seats": "table_riichi_variants",
+    "hong_kong_winds": "table_hk_variants",
+    "riichi_winds": "table_riichi_variants",
+    "mcr_winds": "table_mcr_variants",
+    "fan_progress": "table_aim"
   }
 }

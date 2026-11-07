@@ -51,6 +51,20 @@
       ]
     },
     {
+      "id": "redeal",
+      "title": {
+        "en": "Requesting a new deal"
+      },
+      "paragraphs": [
+        {
+          "en": "If your initial hand contains all four nines, you may request a new deal. On your first bidding turn, before bidding or passing, press Shift+D or choose “Request a redeal” at the end of your card list."
+        },
+        {
+          "en": "The same player deals again. The cancelled deal changes neither scores nor penalty counters and does not use up a chance on the barrel."
+        }
+      ]
+    },
+    {
       "id": "auction",
       "title": {
         "en": "Bidding"
@@ -66,7 +80,7 @@
           "en": "Without a marriage in your hand, your highest bid is 120. Each marriage raises that ceiling by its value, up to an absolute maximum of 400. The list offers only bids your cards allow."
         },
         {
-          "en": "When everyone else has passed, the last bidder wins. Their final bid becomes their contract: the number of points they must score in this deal. Press B to hear the bids."
+          "en": "When everyone else has passed, the last bidder wins. Their final bid becomes their contract: the number of points they must score in this deal. Press B to hear the bids. R reads just the current amount and bidder."
         }
       ]
     },
@@ -166,7 +180,7 @@
       },
       "paragraphs": [
         {
-          "en": "After seeing the talon, the highest bidder may surrender instead of playing the deal. Decide before giving away the first card. Tab to Surrender deal and press Enter."
+          "en": "After seeing the talon, the highest bidder may surrender instead of playing the deal. Decide before giving away the first card, then press Shift+R to surrender."
         },
         {
           "en": "Surrendering does not subtract your contract. Each opponent receives half its value, with a minimum of 60 points, rounded up to the next multiple of five. Every third time you surrender costs you 120 points."
@@ -193,6 +207,23 @@
         },
         {
           "en": "The game ends when someone reaches at least 1,000 points. A large enough contract can take you straight to a win without going onto the barrel. If several players cross the target in the same deal, the highest score wins."
+        }
+      ]
+    },
+    {
+      "id": "redeal_variants",
+      "title": {
+        "en": "Redeal options"
+      },
+      "paragraphs": [
+        {
+          "en": "Two independent settings are available when creating the table:"
+        },
+        {
+          "en": "- Redealing with four nines in an initial hand is enabled by default. You can turn it off."
+        },
+        {
+          "en": "- Two nines in the talon do not normally allow a redeal. If you enable this option, the auction winner may press Shift+D when the revealed talon contains at least two nines, before passing or setting aside the first card. The same player deals again, without points, penalties or using a barrel chance."
         }
       ]
     },
@@ -264,6 +295,12 @@
           "en": "B: after exchanging cards and before the opening lead, change your contract; otherwise, read the bids."
         },
         {
+          "en": "R: read the current contract and bidder."
+        },
+        {
+          "en": "Shift+R: surrender the deal."
+        },
+        {
           "en": "H: read your hand."
         },
         {
@@ -298,6 +335,9 @@
         },
         {
           "en": "Shift+M: restore the order in which you received the cards."
+        },
+        {
+          "en": "Shift+D: request a redeal when its conditions are met."
         }
       ]
     }
@@ -306,6 +346,8 @@
     "variant": "variants",
     "talon_size": "variants",
     "last_trick_talon": "variants",
-    "score_limit": "variants"
+    "score_limit": "variants",
+    "redeal_four_nines": "redeal",
+    "redeal_talon_nines": "redeal_variants"
   }
 }

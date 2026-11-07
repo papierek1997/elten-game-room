@@ -1,14 +1,19 @@
 {
   "packs": {
     "quiz.wikidata.pl": {
-      "count": 14894,
-      "version": 13,
-      "checksum": "82f2b359e00d7f0e0f15553730a858d042df74c2ce999c427192bf5b421c494a"
+      "count": 14940,
+      "version": 22,
+      "checksum": "b857e9337d332f807de6619e586bae0d79e764240c2ec0152e306838ea3cca16"
     },
     "quiz.general.en": {
       "count": 13903,
       "version": 4,
       "checksum": "4f1cf5d680f8387506bf0b65e456404aa4a102591f1617540dc61c1ec1b09634"
+    },
+    "quiz.harry_potter.books.pl": {
+      "count": 985,
+      "version": 2,
+      "checksum": "7592f7682d77cdee9d9f372593d23b673c71a18e517b5608b434537bac984b93"
     },
     "quiz.witcher.books.pl": {
       "count": 1449,
@@ -17,12 +22,24 @@
     }
   },
   "excluded_ids": {
+    "quiz.harry_potter.books.pl": [
+      "community_hp_lk_0097",
+      "community_hp_lk_0438",
+      "community_hp_lk_0559",
+      "community_hp_lk_0836",
+      "community_hp_lk_0839",
+      "community_hp_lk_0954",
+      "community_hp_lk_0955",
+      "community_hp_lk_0982"
+    ],
     "quiz.wikidata.pl": [
       "832ccdf6d5c1",
       "1d1d6d91bd9e",
       "a92f2dd83f15",
       "69843c5d9805",
-      "09559cfc46fe"
+      "09559cfc46fe",
+      "polqa_05804",
+      "polqa_03179"
     ],
     "quiz.witcher.books.pl": [
       "36884a770c73",

@@ -6,6 +6,11 @@ module GameRoomGames
   using GameRoomLocalization::Translations
 
   class MilleBornes < Base
+    def tournament_small_point_policy(options:)
+      tournament_target_small_points(normalize_options(options).fetch('target_score'))
+    end
+
+    def player_spatial_audio?; true; end
     def tournament_export_scores(replay, options:)
       tournament_public_unit_scores(replay, options: options)
     end
@@ -58,10 +63,6 @@ module GameRoomGames
 
     def supports_bots?
       true
-    end
-
-    def default_bot_move_delay
-      1
     end
 
     def perfect_information?
@@ -161,6 +162,10 @@ end
 
 require_relative "mille_bornes/deck_options"
 require_relative "mille_bornes/model"
+require_relative '../lib/server_random'
+GameRoomServerRandom.register('mille_bornes', ['deal'])
+require_relative "mille_bornes/private_cards"
+require_relative "mille_bornes/private_model"
 require_relative "mille_bornes/presentation"
 require_relative "mille_bornes/bots"
 require_relative "generated/rulebooks/mille_bornes"

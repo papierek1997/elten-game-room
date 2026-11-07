@@ -14,13 +14,16 @@ languages.each do |language|
   EltenGameRoom::GAME_REGISTRY.ids.each do |id|
     game = EltenGameRoom::GAME_REGISTRY.build(id)
     doc = game.rule_book.documents.find { |item| item.id == :controls }
-    authored = JSON.parse(File.read(File.expand_path("../../tools/data/rulebooks/#{language.upcase}/#{id}.json", __dir__), encoding: "UTF-8"))
+    # The unreleased Deathmatch rulebook has authored English and Polish
+    # versions. Exercise the English fallback in the other interfaces.
+    rule_language = id == 'deathmatch' && language != 'pl' ? 'en' : language
+    authored = JSON.parse(File.read(File.expand_path("../../tools/data/rulebooks/#{rule_language.upcase}/#{id}.json", __dir__), encoding: "UTF-8"))
       .fetch("sections").find { |s| s["id"] == "controls" }.fetch("paragraphs")
-    assert(doc.paragraphs == authored.map { |p| p.fetch(language) }, "#{language}/#{id}: unrelated help added")
+    assert(doc.paragraphs == authored.map { |p| p.fetch(rule_language) }, "#{language}/#{id}: unrelated help added")
     keys = authored.map do |row|
-      text = row.fetch(language)
+      text = row.fetch(rule_language)
       key, body = text.split(/: | — /, 2)
-      assert(body && !key.match?(/,| and | or | i | lub /), "#{language}/#{id}: condensed row: #{text}")
+      assert(body && (key == ',' || !key.match?(/,| and | or | i | lub /)), "#{language}/#{id}: condensed row: #{text}")
       # Match whole words, not e.g. Czech "poslouchat" (listen).
       global_key = key.match?(/\A(?:Ctrl\+(?:F1|R|Q)|F[23])\z/i)
       chat_reference = body.match?(/(?<!\p{L})(?:chat|czat|чат)(?!\p{L})/i)

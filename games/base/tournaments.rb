@@ -88,6 +88,48 @@ module GameRoomGames
       # Optional game-owned hook. No score is inferred from private state fields.
       def tournament_scores(_replay, options:); nil; end
 
+      # Administrative interruption is distinct from a normally finished game.
+      # A missing adapter must not be interpreted as an empty scored round or
+      # permission to remove a player from a fixed-roster game.
+      def tournament_forfeit_continuation(_replay, losing_unit:, options:)
+        {'status'=>'unsupported'}
+      end
+
+      def tournament_scored_checkpoint(_replay, options:)
+        {'status'=>'unsupported'}
+      end
+
+      # Only the validated boundary projection supplies this internal marker.
+      # An ordinary game_action cannot authorize administrative elimination.
+      # Keep the original roster and return the affected original seats.
+      def tournament_elimination_players(event, players:)
+        return nil unless event['action'] == 'tournament_elimination' && event['__tournament_elimination'] == true
+        seats = JSON.parse(event['value'])
+        return nil unless seats.is_a?(Array) && !seats.empty? && seats.uniq == seats &&
+          seats.all? { |seat| seat.is_a?(Integer) && seat.between?(0, players.length - 1) }
+        seats.map { |seat| players.fetch(seat) }
+      rescue JSON::ParserError, TypeError
+        nil
+      end
+
+      def tournament_active_players(replay, options:)
+        return replay.players.dup unless replay.state
+        tournament_remaining_players(replay.state, players: replay.players)
+      end
+
+      def tournament_remaining_players(state, players: state.fetch(:players))
+        removed = state.fetch(:tournament_eliminations, []).flatten
+        players.reject { |player| GameRoomParticipants.includes?(removed, player) }
+      end
+
+      # Called only at a game-owned, fully scored round/deal boundary. Copy the
+      # cumulative public scores now, before later partial scoring can alter them.
+      def remember_tournament_checkpoint(state, event_id:, index:, kind: 'round', order: 'higher')
+        state[:tournament_checkpoint] = {'status'=>'scored','event_id'=>event_id,
+          'index'=>index,'kind'=>kind,'order'=>order,'scores'=>state.fetch(:scores).dup}
+      end
+      private :remember_tournament_checkpoint
+
       # New accepted plans opt into this export; old receipts retain the old
       # tournament_scores contract. Games declare their own scoring semantics.
       def tournament_export_scores(replay, options:)
@@ -116,6 +158,34 @@ module GameRoomGames
 
       def tournament_ranking_scores(replay, options:)
         tournament_export_small_scores(replay, options: options)
+      end
+
+      # v7-only placement hooks. Defaults preserve each game's existing
+      # authoritative result; older receipt policies never call these hooks.
+      def tournament_placement_result(replay, options:)
+        tournament_ranking_result(replay, options: options)
+      end
+
+      def tournament_placement_scores(replay, options:)
+        tournament_ranking_scores(replay, options: options)
+      end
+
+      # Opt-in for new tournament receipts. Legacy score hooks above are kept
+      # unchanged so published results remain verifiable under their policy.
+      def tournament_small_point_policy(options:); nil; end
+
+      def tournament_target_small_points(target, order: 'higher')
+        unless target.is_a?(Integer) && target.positive? && %w[higher lower].include?(order)
+          raise InvalidResult, 'Invalid technical score target'
+        end
+        {order: order, winner: order == 'higher' ? target : 0,
+          loser: order == 'higher' ? 0 : target}.freeze
+      end
+
+      def tournament_selected_small_scores(replay, options:)
+        policy = tournament_small_point_policy(options: options)
+        return {scores: nil, order: 'higher'} unless policy
+        {scores: tournament_public_unit_scores(replay, options: options), order: policy.fetch(:order)}
       end
 
       # Opt-in for games that publicly name all winning people, rather than

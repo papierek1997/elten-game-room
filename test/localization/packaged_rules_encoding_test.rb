@@ -14,14 +14,17 @@ GameRoomBotNames::NAMES.each do |token, name|
     raise "Binary lobby bot announcement lost name" unless global.valid_encoding? && global.include?(name) && !global.include?("komputer")
   end
 end
-raise "Lost games during binary loading" unless registry.ids.length == 35
+raise "Lost games during binary loading" unless registry.ids.length == 40
 raise "Deathmatch was not loaded from binary sources" unless registry.ids.include?("deathmatch")
-raise "Duck Racing was not loaded from binary sources" unless registry.ids.include?("duck_racing")
+raise "Typing Mania was not loaded from binary sources" unless registry.ids.include?('mania_pisania')
+%w[bouillabaisse scopa].each { |id| raise "Missing new card game: #{id}" unless registry.ids.include?(id) }
+raise "Bridge was not loaded from binary sources" unless registry.ids.include?("bridge")
 raise "Audio Ball was not loaded from binary sources" unless registry.ids.include?("audio_ball")
 raise "Quiz Party was not loaded from binary sources" unless registry.ids.include?("quiz")
 raise "Mille Bornes was not loaded from binary sources" unless registry.ids.include?("mille_bornes")
 raise "Duck Racing was not loaded from binary sources" unless registry.ids.include?("duck_racing")
-%w[quiz.general.en quiz.general.ru quiz.wikidata.pl quiz.witcher.books.pl].each do |id|
+raise "Mahjong was not loaded from binary sources" unless registry.ids.include?("mahjong")
+%w[quiz.general.en quiz.general.ru quiz.wikidata.pl quiz.witcher.books.pl quiz.harry_potter.books.pl].each do |id|
   pack = GameRoomContent.registry.pack(id)
   raise "Question data loaded eagerly" if pack.verified?
 end
@@ -31,7 +34,8 @@ end
 registry.ids.each do |id|
   game = registry.build(id)
   documents = game.rule_book(options: game.default_options).documents
-  raise "Wrong rules documents: #{id}" unless documents.length == 3
+  expected_ids = id == 'mania_pisania' ? [:rules, :controls, :touch_typing, :current_options] : [:rules, :controls, :current_options]
+  raise "Wrong rules documents: #{id}" unless documents.map(&:id) == expected_ids
   documents.each do |document|
     raise "Wrong title encoding: #{id}" unless document.title.encoding == Encoding::UTF_8 && document.title.valid_encoding?
     raise "Wrong text encoding: #{id}" unless document.text.encoding == Encoding::UTF_8 && document.text.valid_encoding?
@@ -45,7 +49,7 @@ GameRoomContent::MonopolyBoards.choices.each do |choice|
     raise "Binary field name in #{choice.value}" unless square[:name].encoding == Encoding::UTF_8
   end
 end
-%w[quiz.general.en quiz.general.ru quiz.wikidata.pl quiz.witcher.books.pl].each do |id|
+%w[quiz.general.en quiz.general.ru quiz.wikidata.pl quiz.witcher.books.pl quiz.harry_potter.books.pl].each do |id|
   pack = GameRoomContent.registry.pack(id)
   questions = pack.data.fetch("questions")
   raise "Binary lazy Quiz data failed to verify" unless pack.verified? && pack.entry_count == questions.length
@@ -54,7 +58,7 @@ end
 metadata = BinaryRulesLoad.instance_variable_get(:@metadata) || JSON.parse(File.read(File.join(BinaryRulesLoad::ROOT, "manifest.json")))
 raise "Runtime build differs from package manifest" unless EltenGameRoom::GAME_ROOM_BUILD_ID.to_s == metadata.fetch("build_id").to_s
 raise "Runtime version differs from package manifest" unless EltenGameRoom::GAME_ROOM_VERSION == metadata.fetch("version")
-raise "Wrong target ELTEN runtime" unless metadata.fetch('EltenAPIVersion') == '3.0.4'
+raise "Wrong target ELTEN runtime" unless metadata.fetch('EltenAPIVersion') == '3.0.5'
 current_changelog = GameRoomChangelog::ENTRIES.find { |entry| entry.build == EltenGameRoom::GAME_ROOM_BUILD_ID }
 raise "Binary changelog version differs" unless current_changelog && current_changelog.version == EltenGameRoom::GAME_ROOM_VERSION
 current_changelog.changes.each do |change|
@@ -74,7 +78,9 @@ end
 # second ordinary require of the checkout. No network or host UI is used.
 raise "Missing binary save engine" unless defined?(GameRoomSavedGameArchive) && GameRoomSavedGameArchive::FORMAT == 1
 raise "Missing binary saved games menu" unless EltenGameRoom::MAIN_OPTIONS.include?(RULES_CATALOG.fetch("Saved games"))
-raise "Wrong number of saveable games" unless registry.ids.count { |id| registry.build(id).supports_saved_games? } == 29
+raise "Wrong number of saveable games" unless registry.ids.count { |id| registry.build(id).supports_saved_games? } == 34
+raise "Typing Mania saves were lost during binary loading" unless registry.build('mania_pisania').supports_saved_games?
+raise "Bridge saves were lost during binary loading" unless registry.build("bridge").supports_saved_games?
 raise "Mille Bornes saves were lost during binary loading" unless registry.build("mille_bornes").supports_saved_games?
 raise "Duck Racing saves were lost during binary loading" unless registry.build("duck_racing").supports_saved_games?
 %w[reversi checkers chess].each do |id|
@@ -95,11 +101,14 @@ raise "Binary purchase requires Enter" unless monopoly.automatic_action(purchase
 
 # Check the invitation fix from the decoded package, including the application
 # entry point, not just an ordinary require of the checkout's helper class.
+module Session
+  def self.name; "Bob"; end
+end
 invitation_gateway = Object.new
 invitation_gateway.define_singleton_method(:list) { |*_arguments, **_keywords| [] }
 collector = InvitationNotifications.new(client: :binary_client, app_uuid: "binary-test", gateway: invitation_gateway)
-opened_notice = Struct.new(:id, :app_uuid, :revoked, :type, :metadata).new(
-  42, "binary-test", true, "game_room.invitation", {
+opened_notice = Struct.new(:id, :app_uuid, :revoked, :type, :sender, :metadata).new(
+  42, "binary-test", true, "game_room.invitation", "Alice", {
     "invitation_id" => 7, "table_id" => 12, "live_session_id" => "binary-session",
     "sender" => "Alice", "expires_at" => Time.now.to_i + 300
   })
@@ -113,7 +122,9 @@ invitation_app.define_singleton_method(:initialize_services) {}
 invitation_app.define_singleton_method(:check_server_table_access) {}
 invitation_app.define_singleton_method(:run_network_task) { |*_args, **_kwargs, &operation| operation.call }
 invitation_app.define_singleton_method(:load_pending_invitations) do
-  collector.pending(recipient: "Bob").map { |row| { invitation: Struct.new(:id).new(row["__id"]) } }
+  collector.pending(recipient: "Bob").map do |row|
+    { invitation: InvitationRepository::PendingInvitation.new(invitation: row, table: {"__id"=>row["table_id"]}) }
+  end
 end
 invitation_app.define_singleton_method(:select_notification_invitation_action) { :accept }
 invitation_app.define_singleton_method(:accept_pending_invitation) do |pending, notification_id:|

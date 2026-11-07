@@ -1,6 +1,7 @@
 require_relative "game_participants"
 require_relative "game_turn_clock"
 require_relative "game_sound_output"
+require_relative "game_spatial_sound"
 
 module GameRoomSounds
   ASSET_NAMES = %w[
@@ -10,6 +11,7 @@ module GameRoomSounds
     notice
     table_notice
     invitation_rejected
+    conference_created
     buzzer
     buzzer2
     quiz_wrong_answer
@@ -21,14 +23,25 @@ module GameRoomSounds
     war_open
     ding
     shuffle
+    scopa
+    scopa_deal
+    scopa_take
     card-shuffle
     draw
     draw2
+    bouillabaisse_rank
+    bouillabaisse_card
     domino_refill
     domino_move_tile
     domino_take_chip
     farkle
     farkle_bank
+    poker_fold
+    poker_check
+    poker_call
+    poker_raise
+    poker_all_in
+    poker_pot
     cht-roll-dice
     cht-bank
     cht-lost-points
@@ -36,6 +49,9 @@ module GameRoomSounds
     cht-cat-plus-8
     ninety3366
     1000_mariage
+    tysiac_surrender
+    tysiac_contract_made
+    tysiac_contract_failed
     mille_accident
     mille_distance_25
     mille_distance_50
@@ -80,6 +96,15 @@ module GameRoomSounds
     win1
     win2
     win_party
+    typing_error_1
+    typing_error_2
+    typing_error_3
+    typing_error_4
+    typing_error_5
+    typing_endgame
+    typing_survival_easy
+    typing_survival_medium
+    typing_survival_hard
   ].freeze
 
   BATTLESHIP_HITS = %w[hit_ship1 hit_ship2].freeze
@@ -125,12 +150,14 @@ module GameRoomSounds
 
   def table_activity(program, entry, viewer:)
     return play(program, "chatmsg") if entry.kind == "chat" && !GameRoomParticipants.same?(entry.actor, viewer)
+    return play(program, "conference_created") if entry.kind == "voice_started"
     if entry.kind == "invitation_rejected" && GameRoomParticipants.same?(entry.actor, viewer)
       play(program, "invitation_rejected")
     end
   end
 
-  def play(program, name)
+  # `spatial` is an optional HRTF direction of the seat the cue belongs to.
+  def play(program, name, spatial: nil)
     return nil if name == nil || !ASSET_NAMES.include?(name.to_s)
     if program.respond_to?(:game_room_sound_enabled?, true)
       return nil if !program.send(:game_room_sound_enabled?, name.to_s)
@@ -141,11 +168,9 @@ module GameRoomSounds
       volume = program.send(:game_room_sound_volume, name.to_s) * gain
       return nil if volume <= 0
 
-      play_asset(program, name.to_s, volume)
-    elsif gain != 1.0
-      play_asset(program, name.to_s, gain)
+      play_asset(program, name.to_s, volume, spatial: spatial)
     else
-      play_asset(program, name.to_s, 1.0)
+      play_asset(program, name.to_s, gain, spatial: spatial)
     end
   rescue Exception => error
     Log.warning("ELTEN Game Room sound #{name} failed: #{error.class}: #{error.message}") if defined?(Log)
@@ -156,9 +181,15 @@ module GameRoomSounds
     names.to_a.each { |name| play(program, name) }
   end
 
-  def play_asset(program, name, volume)
-    if %w[connect disconnect chatmsg notice table_notice invitation_rejected ding].include?(name)
+  def play_asset(program, name, volume, spatial: nil)
+    if %w[connect disconnect chatmsg notice table_notice invitation_rejected conference_created ding].include?(name)
       program.play_sound_from_asset(name, volume: volume)
+    elsif spatial
+      # The host returns nil when the 3D voice cannot start; stay audible.
+      placed = volume * GameRoomSpatialSound.gain(spatial)
+      (GameRoomSpatialSound.distant?(spatial) && GameRoomSpatialSound.play_distant(program, name, placed, spatial)) ||
+        GameRoomSoundOutput.play(program, name, volume: placed, spatial: spatial) ||
+        GameRoomSoundOutput.play(program, name, volume: volume)
     else
       GameRoomSoundOutput.play(program, name, volume: volume)
     end
@@ -203,6 +234,13 @@ module GameRoomSounds
   end
 
   def result_cue(game, before_replay, after_replay, viewer)
+    cue = default_result_cue(game, before_replay, after_replay, viewer)
+    return cue unless game.respond_to?(:result_sound_cue)
+    game.result_sound_cue(before_replay: before_replay, after_replay: after_replay,
+      viewer: viewer, default_cue: cue)
+  end
+
+  def default_result_cue(game, before_replay, after_replay, viewer)
     # Initial reconstruction is silent. Permanent elimination is a transition,
     # not a property to announce again for every later move or final result.
     return nil if before_replay == nil || after_replay == nil || before_replay.finished?

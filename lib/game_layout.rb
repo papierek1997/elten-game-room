@@ -3,10 +3,54 @@ require_relative "context_help"
 require_relative "table_activity_repository"
 
 require_relative "game_room_localization"
+require_relative "table_voice_protocol"
 
 module GameRoomLayout
   using GameRoomLocalization::Translations
+  def self.voice_button_label(table, viewer: Session.name, conference: (Conference if defined?(Conference)))
+    voice = table['voice']
+    return _("Create voice conversation") unless voice && voice['status'] == 'ready'
+
+    disconnect = GameRoomParticipants.same?(voice['creator'], viewer) || GameRoomTableVoice.connected?(voice,conference)
+    disconnect ? _("Disconnect voice conversation") : _("Join voice conversation")
+  end
+
+  # Native Conference updates its local state asynchronously. Resolve the label
+  # when this control is read/focused, without a table refresh or network poll.
+  module VoiceButton
+    def voice_table=(table)
+      previous=@voice_table
+      @connected_voice=nil unless previous && previous['__id']==table['__id']
+      conference=Conference if defined?(Conference)
+      if previous && GameRoomTableVoice.connected?(previous['voice'],conference)
+        @connected_voice=previous['voice']
+      end
+      @voice_table=table
+    end
+    def voice_table
+      conference=Conference if defined?(Conference)
+      if @voice_table && GameRoomTableVoice.connected?(@connected_voice,conference)
+        @voice_table.merge('voice'=>@connected_voice)
+      else
+        @voice_table
+      end
+    end
+    def label
+      GameRoomLayout.voice_button_label(voice_table || {})
+    end
+    def focus(*arguments)
+      @label=label
+      super
+    end
+    def update
+      @label=label
+      super
+    end
+  end
+
   module ShortcutFormBehavior
+    attr_accessor :game_shortcut_fields
+
     def game_shortcut_keys=(keys)
       @game_shortcut_keys = keys.to_a.map do |key|
         key.to_s.sub(/\Akey_/, "").downcase
@@ -33,6 +77,14 @@ module GameRoomLayout
         return true if editable_text_field? && !%w[comma period , . < >].include?(normalized)
 
         return false
+      end
+      # A read-only text control still owns native selection/copy commands.
+      # Only text that is explicitly part of the game may opt into game keys.
+      field = fields[index.to_i]
+      if game_shortcut_fields && field.is_a?(EditBox) &&
+          (field.flags.to_i & EditBox::Flags::ReadOnly) != 0 &&
+          !game_shortcut_fields.include?(field)
+        return super
       end
       if @game_shortcut_keys.to_a.include?(normalized)
         if editable_text_field?
@@ -115,7 +167,11 @@ module GameRoomLayout
     attr_accessor :activity_cursor, :session_id, :game_client
     attr_reader :binding_generation
     attr_reader :surface, :history, :users, :chat, :back_button, :form,
-      :primary_button, :restart_button, :waiting_status, :phase
+      :primary_button, :restart_button, :waiting_status, :phase, :voice_button, :channel_space
+
+    def computer_changes
+      @computer_changes ||= GameRoomUI::ComputerChangeBuffer.new
+    end
 
     def initialize(
       view_spec:, surface_state: {}, history_items: [], user_items: [],
@@ -135,12 +191,15 @@ module GameRoomLayout
       )
       @chat.restore_selection(index: chat_index, check: chat_check) if chat_control == nil
       @primary_button = Button.new(_("Start game"))
+      @voice_button = Button.new(GameRoomLayout.voice_button_label({})).extend(VoiceButton)
       @restart_button = Button.new(_("Restart game"))
       @waiting_status = GameSurfaces::RefreshAwareListBox.new([], header: "", quiet: true)
       @status_command_buttons = {}
       @back_button = Button.new(_("Leave"))
       @form = GameSurfaces::RefreshAwareForm.new([], index: 0, quiet: true)
       @form.game_room_entry_boundary = true
+      @form.game_room_table_controls = true
+      @form.game_room_conference_refresh = -> { refresh_conference_controls }
       @preserved_hand_surface_state = nil
       @form.extend(ShortcutFormBehavior)
       binding_controls.each { |control| control.extend(Bindings) }
@@ -157,6 +216,8 @@ module GameRoomLayout
       binding_controls.each(&:reset_bindings!)
       GameRoomContextHelp.replace(@form.fields, [], source: :game)
       @form.game_shortcut_signatures = []
+      @form.game_shortcut_fields = []
+      @history.game_shortcut_signatures = []
       @form.history_navigation_signatures = []
       @form.game_room_general_help_tips = []
       @form.game_room_text_help_tips = []
@@ -197,6 +258,8 @@ module GameRoomLayout
       phase: :active, own_table: false, surface_state: nil, focus_location: nil,
       history_index: nil, users_index: nil, reset_surface: false, new_game: false)
       raise ArgumentError, "a game screen requires a view specification" if !view_spec.is_a?(ViewSpec)
+      previous_decision_key = @view_spec&.decision_focus_key
+      @decision_focus_changed = false
 
       # Chat, history and people belong to the room, not the match. A remote
       # start/end must not take focus from them or interrupt a text selection.
@@ -251,23 +314,15 @@ module GameRoomLayout
       @waiting_status.options = [waiting_text] if @waiting_status.options != [waiting_text]
       @waiting_status.index = 0
       reconcile_status_command_buttons(view_spec.status_commands)
-      status_actions = view_spec.status_commands.filter_map do |command|
-        @status_command_buttons[command.id.to_s]
-      end
-      status_fields = if phase == :waiting
-        (own_table ? [@primary_button] : [@waiting_status]) + status_actions
-      elsif phase == :finished
-        (own_table && view_spec.restartable ? [@restart_button] : [@waiting_status]) + status_actions
-      else
-        []
-      end
+      status_fields = phase_status_fields(view_spec, phase, own_table)
       game_fields = @surface == nil ? [] : @surface.fields
+      location = decision_focus_location(view_spec, location, game_fields, phase, new_game, previous_decision_key)
       trailing_fields = @surface.respond_to?(:fields_for_parts) ? @surface.fields_for_parts(view_spec.trailing_parts) : []
       section_fields = {
         status: status_fields,
         game: game_fields - trailing_fields,
         game_actions: trailing_fields,
-        users: [@users],
+        users: [@users,@voice_button,*Array(@channel_space)],
         chat: [@chat], history: [@history]
       }
       @content_fields = []
@@ -281,7 +336,69 @@ module GameRoomLayout
       new_fields = @content_fields + [@back_button]
       replace_form_fields(new_fields, location, surface_changed: old_identity != @surface_identity)
       @form.cancel_button = @back_button
+      @surface.attach_form(@form) if @surface.respond_to?(:attach_form)
+      refresh_conference_controls
       self
+    end
+
+    # Conference membership changes locally, without a table/game event. Keep
+    # the same control and focused object; only its visibility changes.
+    def refresh_conference_controls
+      return unless @content_fields&.include?(@voice_button)
+      connected = GameRoomConferenceControls.connected?
+      focused = @form.fields[@form.index.to_i]
+      if connected && @channel_space == nil
+        @channel_space = GameRoomConferenceControls.build_space
+        index = @content_fields.index(@voice_button) + 1
+        @content_fields.insert(index, @channel_space)
+        @field_locations.insert(index, [:users, 2])
+        @form.fields.insert(@form.fields.index(@voice_button) + 1, @channel_space)
+        # Native hidden flags use field indices. Inserting a control shifts
+        # Leave too; reset the same table-owned flags as the normal update.
+        @form.show_all
+        @form.hide(@back_button)
+        @form.index = @form.fields.index(focused) if focused
+      end
+      return if @channel_space == nil
+      if connected
+        @form.show(@channel_space)
+      else
+        @form.hide(@channel_space)
+        @form.index = @form.fields.index(@voice_button) if focused.equal?(@channel_space)
+      end
+    end
+
+    private def phase_status_fields(view_spec, phase, own_table)
+      status_actions = view_spec.status_commands.filter_map do |command|
+        @status_command_buttons[command.id.to_s]
+      end
+      if phase == :waiting
+        (own_table ? [@primary_button] : [@waiting_status]) + status_actions
+      elsif phase == :finished
+        (own_table && view_spec.restartable ? [@restart_button] : [@waiting_status]) + status_actions
+      else
+        []
+      end
+    end
+
+    private def decision_focus_location(view_spec, location, game_fields, phase, new_game, previous_decision_key)
+      # A new decision may select its actionable control, once per boundary.
+      # Never interrupt room text, or refocus for another participant's reply.
+      if phase == :active && location[0] == :game && view_spec.decision_focus_key != nil &&
+          (new_game || previous_decision_key != view_spec.decision_focus_key) &&
+          @surface.respond_to?(:fields_for_parts)
+        target = @surface.fields_for_parts([view_spec.decision_focus_part.to_s]).first
+        if target && game_fields.include?(target)
+          index = view_spec.decision_focus_index
+          if index.is_a?(Integer) && index >= 0 && target.respond_to?(:index=) &&
+              target.respond_to?(:options) && index < target.options.length
+            target.index = index
+          end
+          location = [:game, game_fields.index(target)]
+          @decision_focus_changed = true
+        end
+      end
+      location
     end
 
     private def transition_focus_location(previous_location, phase, phase_transition)
@@ -296,6 +413,8 @@ module GameRoomLayout
     def focus_location
       @field_locations&.[](@form.index.to_i)
     end
+
+    def decision_focus_changed?; @decision_focus_changed == true; end
 
     def focus_users
       @form.index = form_index_for_location([:users, 0])
@@ -312,7 +431,7 @@ module GameRoomLayout
     end
 
     def shortcut_fields
-      @content_fields.reject { |field| field.equal?(@chat) }
+      @content_fields.reject { |field| field.equal?(@chat) || field.equal?(@history) }
     end
 
     # Only visible game controls, never the participant list, history or chat.
@@ -353,7 +472,7 @@ module GameRoomLayout
     private
 
     def binding_controls
-      [@form, @users, @history, @primary_button, @restart_button, @waiting_status,
+      [@form, @users, @history, @primary_button, @restart_button, @waiting_status, @voice_button,
         *@status_command_buttons.values, @back_button]
     end
 
@@ -407,7 +526,8 @@ module GameRoomLayout
     end
 
     def reconciled_surface?(spec)
-      [GameSurfaces::WordBoardSpec, GameSurfaces::TabooSpec, GameSurfaces::DeathmatchSpec].any? { |kind| spec.is_a?(kind) }
+      [GameSurfaces::WordBoardSpec, GameSurfaces::TabooSpec, GameSurfaces::DuckChallengeSpec,
+        GameSurfaces::DeathmatchSpec].any? { |kind| spec.is_a?(kind) }
     end
 
     def surface_identity_for(spec)

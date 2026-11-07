@@ -6,7 +6,10 @@ options = {'map' => 'custom:content-fixture', key => 'a' * GameRoomSessionConten
 h = NativeRoomHarness.new(users: %w[Alice Bob], options: options)
 assert(h.core.metadata.fetch(GameRoomSessionContent::METADATA_KEY)['payload'] == options[key], 'native metadata has no content')
 assert(!JSON.generate(h.core.discovery_metadata).include?(options[key]), 'discovery exposed the content')
-assert(h.core.metadata['protocol'] > GameRoomLiveSessionStore::CURRENT_DISCOVERY_PROTOCOL, 'old clients can enter custom tables')
+assert(h.core.metadata['protocol'] == GameRoomLiveSessionStore::CONTENT_DISCOVERY_PROTOCOL, 'custom table lost its content protocol')
+assert(![GameRoomLiveSessionStore::CURRENT_DISCOVERY_PROTOCOL, GameRoomLiveSessionStore::SERVER_RANDOM_DISCOVERY_PROTOCOL,
+  GameRoomLiveSessionStore::PRIVATE_CARDS_DISCOVERY_PROTOCOL].include?(h.core.metadata['protocol']),
+  'the content protocol collides with an older protocol')
 h.core.stack_entry_bytes = 1536
 h.start
 h.add_client('Late')

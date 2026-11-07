@@ -1,0 +1,2139 @@
+{
+  "source": "games/mahjong_rules.rb",
+  "sections": [
+    {
+      "id": "table_aim",
+      "title": {
+        "en": "Mahjong: aim of the game",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "In the default Solitaire game you remove matching pairs and win by clearing the layout. Hong Kong, Riichi and MCR are separate games against other players: you build your own winning hand and score points. Each has its own complete part below, starting with its aim and terms.",
+          "pl": ""
+        },
+        {
+          "en": "Sounds distinguish dealing, drawing and discarding a tile, declaring a set and ending a hand. Solitaire also sounds pair removal and undo. Passing and browsing tiles are silent. Spoken descriptions still identify the tile and result.",
+          "pl": ""
+        },
+        {
+          "en": "While responding to a tile, D reads the tile to which Pass, Chow, Pung, Kong or Mahjong applies. It does not change or submit your choice. In Solitaire, D still reads coordinates.",
+          "pl": ""
+        },
+        {
+          "en": "In Hong Kong, Riichi and MCR, W also reads a subtotal of basic bonuses already present: dragon and scoring-wind triplets, plus the applicable bonus tiles or an accepted Riichi declaration. Concealed triplets count while you keep them together. This is not the value of an unfinished hand: whole-hand patterns may replace basic bonuses. In MCR, flowers are listed separately and do not help reach 8 fan; Riichi lists visible dora separately because dora require yaku. When creating a table, Basic scoring preview under W defaults to Yes; choose No to keep only the legal-win readout. The setting never changes scoring or permission to win. MCR: 2/3/4 concealed pungs = 2/16/64 fan; these awards replace one another. W uses a concise subtotal while incomplete and the full legal-win value when available.",
+          "pl": ""
+        },
+        {
+          "en": "After a win, Hand value lists the scoring components actually awarded, excluding replaced patterns. In MCR it separates the hand fan from flower/season extras and states their total for payment; extras never count towards the 8-fan qualifying minimum.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "aim",
+      "title": {
+        "en": "Solitaire — terms and aim",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "Remove all 144 tiles in matching pairs. You play alone and win when you remove the last pair.",
+          "pl": ""
+        },
+        {
+          "en": "In Solitaire, the layout is the whole arrangement of tiles. A pair is two matching pieces; a layer is a height level; rows run across and columns down. A free tile has nothing above it and at least one open side, left or right. A visible tile can still be blocked on both sides.",
+          "pl": ""
+        },
+        {
+          "en": "You do not build chows, pungs or kongs, or count fan, han or yaku in this variant. Those belong to the multiplayer games. Here you win by removing every pair from the layout.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "tiles",
+      "title": {
+        "en": "Solitaire: Matching and free tiles",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "A pair normally contains two tiles with the same suit and number, the same wind, or the same dragon. Any two flowers match each other, as do any two seasons. A flower does not match a season.",
+          "pl": ""
+        },
+        {
+          "en": "Both tiles must be free: no tile may overlap them from above, and each must have an open left or right side. A visible tile can still be blocked on both sides. Covered tiles are announced without revealing their faces.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "play",
+      "title": {
+        "en": "Solitaire: Choosing a pair",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "In Tiles in the layout, Left and Right move between columns; Up and Down move between rows. Press 1, 2 or 3 to switch layers in Terraces; Flat has only layer 1. A layer is a height level, not a row. Press D to hear the layer, row and column, counted separately within each layer.",
+          "pl": ""
+        },
+        {
+          "en": "Each visible tile is announced as available from the left, from the right, from both sides, or blocked on both sides. A covered tile is announced without its face. Empty positions remain after removal, so the coordinates of the other tiles do not change.",
+          "pl": ""
+        },
+        {
+          "en": "Find a free tile and press Enter to mark it. Then find another free matching tile and press Enter to remove both. The first selection alone removes nothing. A mismatched second tile leaves the first selected. Press Enter again on the first tile, or Escape, to cancel the selection. The game does not list matching pairs for you.",
+          "pl": ""
+        },
+        {
+          "en": "Removing a pair can free tiles underneath or beside it. Consider which tiles your choice will uncover. A new puzzle has a solution, but some choices can leave you without another matching pair.",
+          "pl": ""
+        },
+        {
+          "en": "Example: find a free bamboo 5 and press Enter to mark it. Find another free bamboo 5, possibly on another layer, and press Enter. Both are removed. If the second 5 is covered or blocked, first free it by removing other pairs.",
+          "pl": ""
+        },
+        {
+          "en": "When several identical tiles are available, consider which copies to remove. Removing an edge tile may free its neighbour; removing an upper tile uncovers one below. Not every available pair leads to a solution. Undo the last pair lets you return and try another order.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "ending",
+      "title": {
+        "en": "Solitaire: Undo, progress and finishing",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "Use Undo the last pair to restore the most recently removed tiles. You can undo several moves, one pair at a time, until the starting layout returns.",
+          "pl": ""
+        },
+        {
+          "en": "Progress shows how many pairs you have removed and how many tiles remain. Your score is the number of removed pairs, up to 72. When no pair is available, undo a move to try another route or choose End this puzzle. Ending early does not count as clearing the layout.",
+          "pl": ""
+        },
+        {
+          "en": "S reads your removed-pair score. M reads how many tiles remain in the layout. A new puzzle has 144 tiles; removing one pair leaves 142.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "solitaire_points",
+      "title": {
+        "en": "Solitaire — points for removing pairs",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "Solitaire uses no fan, han or fu. The score is the number of removed pairs: each pair scores 1, and undoing its removal subtracts that point. Clear all 144 tiles, or 72 pairs, to win.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "layout",
+      "title": {
+        "en": "Solitaire: Layout choice",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "Terraces is the default layered layout. Flat places all tiles on one layer. The matching rule and the requirement for a free left or right side are the same in both layouts.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "table_hk_aim",
+      "title": {
+        "en": "Hong Kong — Aim and winning conditions",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "Four players compete to complete a winning hand first. The normal shape is four sets and a pair, and it must be worth at least 3 fan: fan measure the hand’s scoring value. Over a full match, the player with the highest total points wins. The terms below explain the sets and scoring units before your first turn.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "table_hk_terms",
+      "title": {
+        "en": "Hong Kong — How the terms work",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "You play against the other players. Tiles in your hand are yours to arrange into a winning pattern; you do not remove matching pairs from a layout as in Solitaire. A hand is one deal and its play. A match may contain many hands.",
+          "pl": ""
+        },
+        {
+          "en": "- A tile is one piece, such as bamboo 5. Its kind is its suit and number, or its particular wind or dragon. There are four copies of each ordinary kind.",
+          "pl": ""
+        },
+        {
+          "en": "- Suits are characters, bamboo and circles, numbered 1–9. Different suits do not mix in one sequence. Terminals are 1 and 9; simples are 2–8.",
+          "pl": ""
+        },
+        {
+          "en": "- Honors are East, South, West and North winds, and white, green and red dragons. They have no number and cannot form a sequence.",
+          "pl": ""
+        },
+        {
+          "en": "- A chow or chi is three consecutive numbers in one suit: bamboo 3, 4 and 5. Bamboo 3, circles 4 and bamboo 5 do not qualify. Nor do 8, 9 and 1 of one suit.",
+          "pl": ""
+        },
+        {
+          "en": "- A pung, also written pong or pon, is three identical tiles, such as three red dragons. Three fives from different suits are not a pung.",
+          "pl": ""
+        },
+        {
+          "en": "- A kong or kan is four identical tiles. You must declare it through the kong action; simply holding four copies does not declare a kong. It is one set, with an extra replacement draw.",
+          "pl": ""
+        },
+        {
+          "en": "- A pair is two identical tiles. A set is a chow, pung or kong. An ordinary winning hand needs four sets and one pair, not merely several pairs or a large number of tiles of one suit.",
+          "pl": ""
+        },
+        {
+          "en": "- The wall is the supply of tiles you draw from. Drawing adds a tile to your hand; discarding removes one tile from your hand and offers it to opponents.",
+          "pl": ""
+        },
+        {
+          "en": "- A closed hand has no sets claimed from opponents. Claiming a chow, pung or exposed kong opens it. Sets formed entirely from your own tiles can stay concealed. A declared concealed kong keeps your hand closed.",
+          "pl": ""
+        },
+        {
+          "en": "- A self-draw win uses the tile you have just drawn. A discard win uses an opponent’s discarded tile to finish your hand. Claim Mahjong to win; do not discard the winning tile first.",
+          "pl": ""
+        },
+        {
+          "en": "- A wait is a tile kind that would finish your hand. With bamboo 4–5 you might wait for bamboo 3 or 6. Being one tile from a complete shape is called tenpai. A complete shape must still satisfy this variant’s scoring conditions.",
+          "pl": ""
+        },
+        {
+          "en": "- Fan are scoring units awarded for patterns and winning circumstances. You need at least 3 fan to win this profile. They are converted into match points; 3 fan does not mean you gain only 3 points.",
+          "pl": ""
+        },
+        {
+          "en": "- Your seat wind is your current role: the dealer is East, followed by South, West and North. The round wind belongs to the whole table. A pung of your own wind or the round wind can score; a pair of that wind is not enough for that award.",
+          "pl": ""
+        },
+        {
+          "en": "- Flowers and seasons are bonus tiles. The game exposes and replaces them automatically. They do not fill a chow, pung or the pair and are separate from wind rounds.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "table_hk_start",
+      "title": {
+        "en": "Hong Kong — Starting the hand",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "Balances start at zero; winning hands add payments and losing them subtracts payments.",
+          "pl": ""
+        },
+        {
+          "en": "The dealer starts with 14 tiles and discards first. Everyone else starts with 13. On a normal turn, choose Draw a tile and press Enter. Drawing is an action; moving through the tile list does not draw.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "table_hk_play",
+      "title": {
+        "en": "Hong Kong — Your first turns",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "Before your first discard, read your hand with Up and Down. Think of numbered tiles as possible sequences, identical tiles as possible pungs, and one pair as your eventual pair. You do not select all four sets in the interface: sets left in your hand are recognised when you declare a win.",
+          "pl": ""
+        },
+        {
+          "en": "While you browse game fields, a new turn focuses Draw a tile. After drawing, focus moves to the newly drawn tile in your hand, marked just drawn. This does not discard it. You can move to another tile with the arrows or keep the new tile and discard an old one.",
+          "pl": ""
+        },
+        {
+          "en": "To discard, find one tile in the available-to-discard list and press Enter. You lose that copy from your hand. If you hold several identical copies, discarding one does not remove the others.",
+          "pl": ""
+        },
+        {
+          "en": "After another player discards, listen to the tile and read the response list. Pass means you do not claim that tile; it does not end your participation or concede the hand. If everyone passes, the next player draws. Passing several times does not mean you must draw each time: it may still be another player’s turn.",
+          "pl": ""
+        },
+        {
+          "en": "The first field describes the current situation. All available actions follow it: responses, Draw, Declare Mahjong, kong choices or Riichi when applicable. Your tile lists come after those actions. Tab and Shift+Tab move between fields; arrows choose within a list, and Enter confirms. An unavailable action is omitted.",
+          "pl": ""
+        },
+        {
+          "en": "Read Exposed sets to inspect everyone’s declared sets; each entry names its owner. Discards records which tiles each player has discarded. These fields help you see what is already used and what opponents may need. You can review them without submitting a move.",
+          "pl": ""
+        },
+        {
+          "en": "If a tile completes an eligible winning hand, choose Declare Mahjong rather than discarding it or passing. The game checks both the shape and this variant’s scoring requirements. If the wall runs out first, the hand is a draw; nobody wins merely for having the most nearly complete hand.",
+          "pl": ""
+        },
+        {
+          "en": "Press S to hear the current points of every player. Press M to hear how many tiles remain in the wall for drawing. These are read-only announcements: they do not draw, discard or pass, and do not reveal other hands.",
+          "pl": ""
+        },
+        {
+          "en": "W reads a legal winning hand value: fan or han and fu, and the points gained. Without a legal win it does not give a final hand value. Before a Riichi win it excludes hidden ura-dora, so the final value may be higher. U reads your exposed sets, Shift+U those of the other players, and R the hand number, winds and current situation. In Riichi, I reads dora indicators and tiles, your dora count, Riichi declarations, deposits, honba and your furiten restriction. These keys only read information.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "table_hand",
+      "title": {
+        "en": "Hong Kong — What you must build to win",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "Build four chows, pungs or kongs and a pair, counting both declared and retained sets. A chow has three consecutive numbers in one suit, a pung three identical tiles, a kong four and a pair two. You also need 3 fan. When both conditions hold, choose Declare Mahjong and press Enter. The full scoring reference follows; drawing a matching tile does not end the hand automatically.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "table_hk_claims",
+      "title": {
+        "en": "Hong Kong — Claiming tiles and declaring kongs",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "When another player discards, the response list offers only legal choices. Select Pass if you do not want the tile. To claim it, choose Chow, Pung, Kong or Declare Mahjong and press Enter. A chow may be claimed only from the player immediately before you. A pung or kong can use a discard from any opponent.",
+          "pl": ""
+        },
+        {
+          "en": "A winning claim takes priority over a set claim; pung and kong take priority over chow. If several players can win on the same tile, the first in turn order after the discarder wins. The hand waits for every required response. After claiming chow or pung, discard without drawing; the claimed set stays exposed.",
+          "pl": ""
+        },
+        {
+          "en": "After declaring a kong, draw a replacement tile before discarding. If you hold all four copies, the concealed-kong list lets you declare them together. You may also add your fourth tile to an exposed pung. Opponents can claim a win on that added tile before the kong is completed.",
+          "pl": ""
+        },
+        {
+          "en": "Example: you hold two red dragons and someone discards a red dragon. Pung lets you take it and expose all three. You then discard one of your remaining tiles without first drawing. With bamboo 4–5, a bamboo 3 or 6 discarded by the player immediately before you may allow Chow. A matching tile from a different player cannot be claimed for Chow.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "table_hk_sets",
+      "title": {
+        "en": "Hong Kong — complete scoring reference",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "A normal win needs four sets and a pair and at least 3 fan. Seven pairs and thirteen orphans use different shapes. The complete scoring reference for this version follows; entries allow open and closed hands unless restricted. An ordinary single chow, numbered pung or pair has no separate bonus.",
+          "pl": ""
+        },
+        {
+          "en": "Compatible ordinary bonuses add together. Little and big three dragons replace the component dragon-pung bonuses. Special hands worth 10 fan or more use only the highest applicable special award, without ordinary bonuses. A concealed hand or four concealed pungs has no separate award. All eight bonus tiles give 4 fan; seven pairs give 4 fan.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "table_hk_fan_1",
+      "title": {
+        "en": "Hong Kong: 1 fan",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "- 1 fan — Self-draw: draw the winning tile yourself.",
+          "pl": ""
+        },
+        {
+          "en": "- 1 fan — All chows: four sequences and a pair, which may be honours.",
+          "pl": ""
+        },
+        {
+          "en": "- 1 fan — Pung or kong of red dragons.",
+          "pl": ""
+        },
+        {
+          "en": "- 1 fan — Pung or kong of green dragons.",
+          "pl": ""
+        },
+        {
+          "en": "- 1 fan — Pung or kong of white dragons.",
+          "pl": ""
+        },
+        {
+          "en": "- 1 fan — Pung or kong of your seat wind.",
+          "pl": ""
+        },
+        {
+          "en": "- 1 fan — Pung or kong of the round wind; matching seat and round wind scores 2 fan in total.",
+          "pl": ""
+        },
+        {
+          "en": "- 1 fan — Win on a kong replacement tile; self-draw also counts.",
+          "pl": ""
+        },
+        {
+          "en": "- 1 fan — Robbing a kong: win on the tile being added to an exposed pung.",
+          "pl": ""
+        },
+        {
+          "en": "- 1 fan — Last ordinary wall draw; self-draw also counts.",
+          "pl": ""
+        },
+        {
+          "en": "- 1 fan — Win on the last discard after the ordinary wall is empty.",
+          "pl": ""
+        },
+        {
+          "en": "- 1 fan — No bonus tiles: neither flowers nor seasons.",
+          "pl": ""
+        },
+        {
+          "en": "- 1 fan — Your flower: its number matches your seat wind.",
+          "pl": ""
+        },
+        {
+          "en": "- 1 fan — Your season: its number matches your seat wind.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "table_hk_fan_2",
+      "title": {
+        "en": "Hong Kong: 2 fan",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "- 2 fan — All four flowers: replaces the 1 fan for your flower.",
+          "pl": ""
+        },
+        {
+          "en": "- 2 fan — All four seasons: replaces the 1 fan for your season.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "table_hk_fan_3_8",
+      "title": {
+        "en": "Hong Kong: 3–8 fan",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "- 3 fan — All pungs: four pungs or kongs and a pair.",
+          "pl": ""
+        },
+        {
+          "en": "- 3 fan — Half flush: one numbered suit and honours, both present.",
+          "pl": ""
+        },
+        {
+          "en": "- 4 fan — Seven pairs: four identical tiles not declared as a kong may count as two pairs.",
+          "pl": ""
+        },
+        {
+          "en": "- 5 fan — Little three dragons: two dragon pungs or kongs and a pair of the third; includes dragon-pung bonuses.",
+          "pl": ""
+        },
+        {
+          "en": "- 7 fan — Full flush: only Bamboo, only Dots or only Characters, no honours.",
+          "pl": ""
+        },
+        {
+          "en": "- 8 fan — Big three dragons: pungs or kongs of all three dragons; includes dragon-pung bonuses.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "table_hk_fan_special",
+      "title": {
+        "en": "Hong Kong: 10–18 fan",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "- 10 fan — Little four winds: three wind pungs or kongs and a pair of the fourth.",
+          "pl": ""
+        },
+        {
+          "en": "- 10 fan — All honours: a valid winning hand using only winds and dragons.",
+          "pl": ""
+        },
+        {
+          "en": "- 10 fan — All terminals: only numbered 1s and 9s, no honours.",
+          "pl": ""
+        },
+        {
+          "en": "- 13 fan — Thirteen orphans: every suited 1 and 9, all four winds and three dragons, plus one duplicate for a pair; closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- 15 fan — Big four winds: four wind pungs or kongs and a pair.",
+          "pl": ""
+        },
+        {
+          "en": "- 15 fan — Nine gates: concealed exact base 1112345678999 in one suit before the winning draw or claim of another tile of that suit.",
+          "pl": ""
+        },
+        {
+          "en": "- 18 fan — Four kongs and a pair.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "table_hk_bonus",
+      "title": {
+        "en": "Hong Kong — flowers and seasons by seat wind",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "Your flower and season follow your seat wind, not the round wind. Number 1 is East, 2 South, 3 West, 4 North. A complete family replaces its own-tile bonus; the two families score separately.",
+          "pl": ""
+        },
+        {
+          "en": "- East: Plum flower and Spring.",
+          "pl": ""
+        },
+        {
+          "en": "- South: Orchid flower and Summer.",
+          "pl": ""
+        },
+        {
+          "en": "- West: Chrysanthemum flower and Autumn.",
+          "pl": ""
+        },
+        {
+          "en": "- North: Bamboo flower and Winter.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "table_hk_payments",
+      "title": {
+        "en": "Hong Kong — Scoring and payments",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "Payment bases are: 3 fan — 8 points; 4 — 16; 5 — 24; 6 — 32; 7 — 48; 8 or more — 64. A hand may exceed 8 fan, but its payment base does not increase.",
+          "pl": ""
+        },
+        {
+          "en": "On a discard win, the discarder pays two bases and the other opponents one each. On self-draw, every opponent pays two bases.",
+          "pl": ""
+        },
+        {
+          "en": "Heavenly and earthly hands are not currently awarded during play. Do not add a special opening-win bonus for them.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "table_winds",
+      "title": {
+        "en": "Hong Kong — Hands and match length",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "The default match has four wind rounds: East, South, West and North. Every player completes a dealer period in each round, making at least sixteen hands. Hand payments accumulate from zero; winning one hand does not necessarily win the match.",
+          "pl": ""
+        },
+        {
+          "en": "The dealer repeats after their win or any draw, so East takes at least four hands and can take more. Four wind rounds are East, South, West and North: at least 16 hands. Seasons are bonus tiles, not these rounds.",
+          "pl": ""
+        },
+        {
+          "en": "After a hand, inspect the winner, hand value and point changes. In a longer match everyone chooses Ready for the next hand. A draw changes no hand points in Hong Kong. After the selected rounds, the highest total wins; equal highest totals tie.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "table_hk_variants",
+      "title": {
+        "en": "Hong Kong — Match length options",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "Choose match length in the game options before play. The following shorter settings change how many hands the match contains, not the rules for completing a winning hand.",
+          "pl": ""
+        },
+        {
+          "en": "One hand ends the game after one win or wall draw. East round means that all four players complete a dealer period. The dealer is East, but the shared round wind also remains East throughout that round. It is not one personal turn.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "table_riichi_aim",
+      "title": {
+        "en": "Riichi — Aim and winning conditions",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "In the standard four-player game you aim to complete your hand before the others. Usually it has four sets and a pair, but it also needs a yaku: a recognised winning condition. A complete shape without yaku may be unable to win. The match winner has the highest final points; the following terms explain these conditions.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "table_riichi_terms",
+      "title": {
+        "en": "Riichi — How the terms work",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "You play against the other players. Tiles in your hand are yours to arrange into a winning pattern; you do not remove matching pairs from a layout as in Solitaire. A hand is one deal and its play. A match may contain many hands.",
+          "pl": ""
+        },
+        {
+          "en": "- A tile is one piece, such as bamboo 5. Its kind is its suit and number, or its particular wind or dragon. There are four copies of each ordinary kind.",
+          "pl": ""
+        },
+        {
+          "en": "- Suits are characters, bamboo and circles, numbered 1–9. Different suits do not mix in one sequence. Terminals are 1 and 9; simples are 2–8.",
+          "pl": ""
+        },
+        {
+          "en": "- Honors are East, South, West and North winds, and white, green and red dragons. They have no number and cannot form a sequence.",
+          "pl": ""
+        },
+        {
+          "en": "- A chow or chi is three consecutive numbers in one suit: bamboo 3, 4 and 5. Bamboo 3, circles 4 and bamboo 5 do not qualify. Nor do 8, 9 and 1 of one suit.",
+          "pl": ""
+        },
+        {
+          "en": "- A pung, also written pong or pon, is three identical tiles, such as three red dragons. Three fives from different suits are not a pung.",
+          "pl": ""
+        },
+        {
+          "en": "- A kong or kan is four identical tiles. You must declare it through the kong action; simply holding four copies does not declare a kong. It is one set, with an extra replacement draw.",
+          "pl": ""
+        },
+        {
+          "en": "- A pair is two identical tiles. A set is a chow, pung or kong. An ordinary winning hand needs four sets and one pair, not merely several pairs or a large number of tiles of one suit.",
+          "pl": ""
+        },
+        {
+          "en": "- The wall is the supply of tiles you draw from. Drawing adds a tile to your hand; discarding removes one tile from your hand and offers it to opponents.",
+          "pl": ""
+        },
+        {
+          "en": "- A closed hand has no sets claimed from opponents. Claiming a chow, pung or exposed kong opens it. Sets formed entirely from your own tiles can stay concealed. A declared concealed kong keeps your hand closed.",
+          "pl": ""
+        },
+        {
+          "en": "- A self-draw win uses the tile you have just drawn. A discard win uses an opponent’s discarded tile to finish your hand. Claim Mahjong to win; do not discard the winning tile first.",
+          "pl": ""
+        },
+        {
+          "en": "- A wait is a tile kind that would finish your hand. With bamboo 4–5 you might wait for bamboo 3 or 6. Being one tile from a complete shape is called tenpai. A complete shape must still satisfy this variant’s scoring conditions.",
+          "pl": ""
+        },
+        {
+          "en": "- Yaku is a named condition that makes a winning shape eligible. You need at least one yaku. For example, a pung of dragons is a yaku; a random complete shape is not necessarily one.",
+          "pl": ""
+        },
+        {
+          "en": "- Han measure the value of yaku and bonuses. Fu are smaller points for how your sets, pair and wait are built. Han and fu together determine the payment. Fu alone do not supply the required yaku.",
+          "pl": ""
+        },
+        {
+          "en": "- Ron means a win on an opponent’s discard; tsumo means a win on your own draw. Menzen means closed. Menzen tsumo is therefore a closed-hand self-draw win and is itself a yaku.",
+          "pl": ""
+        },
+        {
+          "en": "- Riichi is a declaration that your closed hand is one tile from completion. It costs a 1000-point deposit and supplies a yaku, but restricts later changes to your hand.",
+          "pl": ""
+        },
+        {
+          "en": "- Dora is a bonus tile kind named by an indicator. Each copy adds han after you have a real yaku. Holding dora alone does not permit a win.",
+          "pl": ""
+        },
+        {
+          "en": "- Furiten is a restriction on winning from other players’ discards. It can arise from your own discards or from declining a winning discard. It does not prevent self-draw wins.",
+          "pl": ""
+        },
+        {
+          "en": "- Honba is the carry-over counter that adds payments after draws or dealer continuations. Mangan and higher limits are payment levels for valuable hands, not extra sets you must build.",
+          "pl": ""
+        },
+        {
+          "en": "- Your seat wind is your role relative to the dealer: East for the dealer, then South, West and North. Round wind is shared by the table. A pung of either value wind can score, and one set can serve both roles when they coincide.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "table_riichi_start",
+      "title": {
+        "en": "Riichi — Starting the hand",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "Everyone starts with 30,000 points. Payments and accepted Riichi deposits change that balance.",
+          "pl": ""
+        },
+        {
+          "en": "The dealer starts with 14 tiles and discards first. Everyone else starts with 13. On a normal turn, choose Draw a tile and press Enter. Drawing is an action; moving through the tile list does not draw.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "table_riichi_play",
+      "title": {
+        "en": "Riichi — Your first turns",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "Before your first discard, read your hand with Up and Down. Think of numbered tiles as possible sequences, identical tiles as possible pungs, and one pair as your eventual pair. You do not select all four sets in the interface: sets left in your hand are recognised when you declare a win.",
+          "pl": ""
+        },
+        {
+          "en": "While you browse game fields, a new turn focuses Draw a tile. After drawing, focus moves to the newly drawn tile in your hand, marked just drawn. This does not discard it. You can move to another tile with the arrows or keep the new tile and discard an old one.",
+          "pl": ""
+        },
+        {
+          "en": "To discard, find one tile in the available-to-discard list and press Enter. You lose that copy from your hand. If you hold several identical copies, discarding one does not remove the others.",
+          "pl": ""
+        },
+        {
+          "en": "After another player discards, listen to the tile and read the response list. Pass means you do not claim that tile; it does not end your participation or concede the hand. If everyone passes, the next player draws. Passing several times does not mean you must draw each time: it may still be another player’s turn.",
+          "pl": ""
+        },
+        {
+          "en": "The first field describes the current situation. All available actions follow it: responses, Draw, Declare Mahjong, kong choices or Riichi when applicable. Your tile lists come after those actions. Tab and Shift+Tab move between fields; arrows choose within a list, and Enter confirms. An unavailable action is omitted.",
+          "pl": ""
+        },
+        {
+          "en": "Read Exposed sets to inspect everyone’s declared sets; each entry names its owner. Discards records which tiles each player has discarded. These fields help you see what is already used and what opponents may need. You can review them without submitting a move.",
+          "pl": ""
+        },
+        {
+          "en": "If a tile completes an eligible winning hand, choose Declare Mahjong rather than discarding it or passing. The game checks both the shape and this variant’s scoring requirements. If the wall runs out first, the hand is a draw; nobody wins merely for having the most nearly complete hand.",
+          "pl": ""
+        },
+        {
+          "en": "Press S to hear the current points of every player. Press M to hear how many tiles remain in the wall for drawing. These are read-only announcements: they do not draw, discard or pass, and do not reveal other hands.",
+          "pl": ""
+        },
+        {
+          "en": "W reads a legal winning hand value: fan or han and fu, and the points gained. Without a legal win it does not give a final hand value. Before a Riichi win it excludes hidden ura-dora, so the final value may be higher. U reads your exposed sets, Shift+U those of the other players, and R the hand number, winds and current situation. In Riichi, I reads dora indicators and tiles, your dora count, Riichi declarations, deposits, honba and your furiten restriction. These keys only read information.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "table_riichi_build",
+      "title": {
+        "en": "Riichi — What you must build to win",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "The ordinary shape is four sets and a pair. Seven distinct pairs and thirteen orphans are alternatives. A win requires yaku; dora and fu alone do not qualify. When a legal win is available, choose Declare Mahjong and press Enter. The references below give every awarded yaku and the fu values.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "table_riichi_claims",
+      "title": {
+        "en": "Riichi — Claiming tiles and declaring kongs",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "When another player discards, the response list offers only legal choices. Select Pass if you do not want the tile. To claim it, choose Chow, Pung, Kong or Declare Mahjong and press Enter. A chow may be claimed only from the player immediately before you. A pung or kong can use a discard from any opponent.",
+          "pl": ""
+        },
+        {
+          "en": "A winning claim takes priority over a set claim; pung and kong take priority over chow. If several players can win on the same tile, the first in turn order after the discarder wins. The hand waits for every required response. After claiming chow or pung, discard without drawing; the claimed set stays exposed.",
+          "pl": ""
+        },
+        {
+          "en": "After declaring a kong, draw a replacement tile before discarding. If you hold all four copies, the concealed-kong list lets you declare them together. You may also add your fourth tile to an exposed pung. Opponents can claim a win on that added tile before the kong is completed.",
+          "pl": ""
+        },
+        {
+          "en": "Opening your hand can remove your planned yaku. Riichi and closed self-draw require a closed hand, while dragon pungs still score when exposed. Before claiming Chow or Pung, decide what yaku will remain.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "table_riichi",
+      "title": {
+        "en": "Riichi — declaring readiness, dora and furiten",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "If your closed hand is one tile from winning, the Riichi list offers legal declaration discards. Select one and press Enter. An accepted declaration places 1,000 points on the table. Afterwards you must discard the drawn tile unless it wins; only a kong preserving all required hand interpretations is allowed. The winner collects the deposits; an unclaimed deposit carries to the next hand.",
+          "pl": ""
+        },
+        {
+          "en": "Furiten prevents winning on a discard when one of your winning tiles appears among your own discards. Passing a legal winning discard also blocks discard wins temporarily; after declaring Riichi, this block lasts for the rest of the hand. You can still win by drawing the tile yourself.",
+          "pl": ""
+        },
+        {
+          "en": "Suppose you wait for bamboo 3 or 6 but previously discarded bamboo 3. Furiten blocks a discard win on both winning kinds, including 6; it is not limited to the exact tile you discarded. A self-drawn 3 or 6 can still win if the hand qualifies.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "table_yaku",
+      "title": {
+        "en": "Riichi — complete yaku and han reference",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "Riichi needs a valid hand and at least one yaku. Below are all ordinary yaku awarded in this version, with closed and open values. A concealed kong does not open the hand. A pung completed by the winning discard is not concealed when scoring that win.",
+          "pl": ""
+        },
+        {
+          "en": "- Riichi: a closed ready hand and accepted declaration with a 1000-point deposit. Closed only: 1 han.",
+          "pl": ""
+        },
+        {
+          "en": "- Double riichi: declaration in the first uninterrupted circuit; replaces ordinary riichi. Closed only: 2 han.",
+          "pl": ""
+        },
+        {
+          "en": "- Ippatsu: win in the first uninterrupted circuit after riichi. Closed only: 1 han.",
+          "pl": ""
+        },
+        {
+          "en": "- Menzen tsumo: closed-hand self-draw. Closed only: 1 han.",
+          "pl": ""
+        },
+        {
+          "en": "- Tanyao: only numbered 2 to 8, without honours. Closed: 1 han; open: 1 han.",
+          "pl": ""
+        },
+        {
+          "en": "- Yakuhai: each dragon pung or kong separately. Closed: 1 han; open: 1 han.",
+          "pl": ""
+        },
+        {
+          "en": "- Seat wind pung or kong. Closed: 1 han; open: 1 han.",
+          "pl": ""
+        },
+        {
+          "en": "- Round wind pung or kong; matching seat wind gives 2 han in total. Closed: 1 han; open: 1 han.",
+          "pl": ""
+        },
+        {
+          "en": "- Haitei: win on the last ordinary wall draw. Closed: 1 han; open: 1 han.",
+          "pl": ""
+        },
+        {
+          "en": "- Houtei: win on the last discard. Closed: 1 han; open: 1 han.",
+          "pl": ""
+        },
+        {
+          "en": "- Rinshan: win on the replacement draw after a kong. Closed: 1 han; open: 1 han.",
+          "pl": ""
+        },
+        {
+          "en": "- Chankan: robbing a kong. Closed: 1 han; open: 1 han.",
+          "pl": ""
+        },
+        {
+          "en": "- Pinfu: four chows, a non-value pair and a two-sided wait. Closed only: 1 han.",
+          "pl": ""
+        },
+        {
+          "en": "- Iipeikou: two identical chows in one suit. Closed only: 1 han.",
+          "pl": ""
+        },
+        {
+          "en": "- Ryanpeikou: two pairs of identical chows; replaces iipeikou. Closed only: 3 han.",
+          "pl": ""
+        },
+        {
+          "en": "- Chiitoitsu: seven distinct pairs; four identical tiles cannot count as two pairs. Closed only: 2 han.",
+          "pl": ""
+        },
+        {
+          "en": "- Toitoi: four pungs or kongs and a pair. Closed: 2 han; open: 2 han.",
+          "pl": ""
+        },
+        {
+          "en": "- Sanankou: three concealed pungs or kongs; the fourth set may be open. Closed: 2 han; open: 2 han.",
+          "pl": ""
+        },
+        {
+          "en": "- Sankantsu: three kongs. Closed: 2 han; open: 2 han.",
+          "pl": ""
+        },
+        {
+          "en": "- Shousangen: two dragon pungs or kongs and a pair of the third; both dragon yakuhai also count. Closed: 2 han; open: 2 han.",
+          "pl": ""
+        },
+        {
+          "en": "- Sanshoku doujun: the same chow in all three suits. Closed: 2 han; open: 1 han.",
+          "pl": ""
+        },
+        {
+          "en": "- Sanshoku doukou: pungs of the same number in all three suits. Closed: 2 han; open: 2 han.",
+          "pl": ""
+        },
+        {
+          "en": "- Ittsu: chows 123, 456 and 789 in one suit. Closed: 2 han; open: 1 han.",
+          "pl": ""
+        },
+        {
+          "en": "- Chanta: every set and pair contains a terminal or honour, with both chows and honours present. Closed: 2 han; open: 1 han.",
+          "pl": ""
+        },
+        {
+          "en": "- Junchan: every set and pair contains a 1 or 9, with chows and no honours. Closed: 3 han; open: 2 han.",
+          "pl": ""
+        },
+        {
+          "en": "- Honroutou: only terminals and honours. Closed: 2 han; open: 2 han.",
+          "pl": ""
+        },
+        {
+          "en": "- Honitsu: one numbered suit and honours. Closed: 3 han; open: 2 han.",
+          "pl": ""
+        },
+        {
+          "en": "- Chinitsu: one numbered suit without honours. Closed: 6 han; open: 5 han.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "table_riichi_dora",
+      "title": {
+        "en": "Riichi — bonus han from dora",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "Dora add 1 han for each owned dora tile, but only to a hand with a real yaku. Dora are not yaku. An indicator points to the next tile in its cycle; every copy in the hand or own sets counts. After accepted riichi, hidden ura-dora may add to the final win; the pre-win preview does not reveal them.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "table_riichi_yakuman",
+      "title": {
+        "en": "Riichi — complete yakuman reference",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "Each entry below awards 1 yakuman and replaces ordinary han and fu. Different compatible yakuman can stack. This version does not double a yakuman for a special wait or for big four winds.",
+          "pl": ""
+        },
+        {
+          "en": "- 1 yakuman — Thirteen orphans: all terminals and honours plus one duplicate; closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- 1 yakuman — Four concealed pungs or kongs: a discard win must complete the pair.",
+          "pl": ""
+        },
+        {
+          "en": "- 1 yakuman — Big three dragons: pungs or kongs of all three dragons.",
+          "pl": ""
+        },
+        {
+          "en": "- 1 yakuman — Big four winds: four wind pungs or kongs.",
+          "pl": ""
+        },
+        {
+          "en": "- 1 yakuman — Little four winds: three wind pungs or kongs and a pair of the fourth.",
+          "pl": ""
+        },
+        {
+          "en": "- 1 yakuman — All honours: only winds and dragons.",
+          "pl": ""
+        },
+        {
+          "en": "- 1 yakuman — All terminals: only 1s and 9s.",
+          "pl": ""
+        },
+        {
+          "en": "- 1 yakuman — All green: only Bamboo 2, 3, 4, 6, 8 and green dragons.",
+          "pl": ""
+        },
+        {
+          "en": "- 1 yakuman — Four kongs and a pair.",
+          "pl": ""
+        },
+        {
+          "en": "- 1 yakuman — Nine gates: closed single-suit hand, 1112345678999 plus one extra tile of that suit.",
+          "pl": ""
+        },
+        {
+          "en": "Heavenly and earthly hands are not currently awarded during play. Do not add a special opening-win bonus for them.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "table_fu",
+      "title": {
+        "en": "Riichi: fu for sets and waits",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "Han measure yaku and bonuses; fu measure features of the hand’s construction. A chow gives 0 fu. An ordinary pair also gives 0; a dragon, seat-wind or round-wind pair gives 2. This game still awards 2 fu when the same wind is both your seat and the round wind.",
+          "pl": ""
+        },
+        {
+          "en": "Pung and kong values depend on exposure and tile type:",
+          "pl": ""
+        },
+        {
+          "en": "- Pung of simples, numbers 2–8: exposed 2 fu, concealed 4 fu.",
+          "pl": ""
+        },
+        {
+          "en": "- Pung of terminals or honors: exposed 4 fu, concealed 8 fu.",
+          "pl": ""
+        },
+        {
+          "en": "- Kong of simples: exposed 8 fu, concealed 16 fu.",
+          "pl": ""
+        },
+        {
+          "en": "- Kong of terminals or honors: exposed 16 fu, concealed 32 fu.",
+          "pl": ""
+        },
+        {
+          "en": "A pung completed by the winning discard counts as exposed for fu. Other pungs held in your hand stay concealed. Adding a fourth tile to an exposed pung makes an exposed kong.",
+          "pl": ""
+        },
+        {
+          "en": "Ordinary calculation starts at 20 fu. A closed discard win adds 10; self-draw adds 2. A pair wait, closed wait or edge wait adds 2. Edge means waiting for 3 with 1–2, or 7 with 8–9; a closed wait means, for example, 5 with 4–6. A two-sided wait such as 3 or 6 with 4–5 adds no fu.",
+          "pl": ""
+        },
+        {
+          "en": "Round the total up to a multiple of ten: 32 becomes 40. Seven pairs is always 25 fu. Pinfu self-draw is 20 fu without the extra 2 for self-draw. Any other hand that would have only 20 receives a minimum of 30.",
+          "pl": ""
+        },
+        {
+          "en": "For example, 20 base, 10 for a closed discard win, 4 for a concealed pung of fives and 2 for a dragon pair total 36, rounded to 40 fu. You still need a yaku: fu alone cannot make the hand eligible to win.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "table_riichi_payments",
+      "title": {
+        "en": "Riichi: converting han and fu to points",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "For an ordinary win the base is fu multiplied by 2 to the power of han plus 2, capped at 2000. With 1 han and 30 fu it is 30 times 8, or 240. Round each final payment up to hundreds.",
+          "pl": ""
+        },
+        {
+          "en": "On a discard, a non-dealer winner receives four bases from the discarder; a dealer receives six. On self-draw, a non-dealer receives two bases from the dealer and one from each other player. When the dealer wins, everyone pays two bases.",
+          "pl": ""
+        },
+        {
+          "en": "For 1 han 30 fu without bonuses, a non-dealer wins 1000 on a discard, or 500 from the dealer and 300 from each other opponent on self-draw, totaling 1100. A dealer wins 1500 on a discard or 500 from each opponent, also 1500.",
+          "pl": ""
+        },
+        {
+          "en": "- Mangan: 5 han or reaching the base cap; this game also includes 3 han 60 fu and 4 han 30 fu. Discard payments are 8000 for a non-dealer or 12,000 for a dealer.",
+          "pl": ""
+        },
+        {
+          "en": "- Haneman: 6–7 han, respectively 12,000 or 18,000 on a discard.",
+          "pl": ""
+        },
+        {
+          "en": "- Baiman: 8–10 han, respectively 16,000 or 24,000.",
+          "pl": ""
+        },
+        {
+          "en": "- Sanbaiman: 11–12 han, respectively 24,000 or 36,000.",
+          "pl": ""
+        },
+        {
+          "en": "- Yakuman or at least 13 han: respectively 32,000 or 48,000. Multiple compatible yakuman multiply that payment.",
+          "pl": ""
+        },
+        {
+          "en": "Each honba adds 300 to a discard payment or 100 from each opponent on self-draw. Riichi deposits are awarded to the winner in addition. Honba increases after a draw or dealer repeat and resets after another player wins.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "table_riichi_match",
+      "title": {
+        "en": "Riichi — Hands and match length",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "The default is four players and East and South rounds, with 30,000 starting points each. Everyone completes a dealer period in East, then in South: at least eight hands, with dealer continuations adding more. Payments and accepted Riichi deposits change the balances during the match.",
+          "pl": ""
+        },
+        {
+          "en": "The dealer repeats after a dealer win or an exhaustive draw with a tenpai dealer.",
+          "pl": ""
+        },
+        {
+          "en": "On a wall draw, 3000 points move from noten to tenpai hands, unless everyone or nobody is tenpai. After each hand everyone confirms readiness. The selected rounds decide the end; this version does not stop early for a negative score or a leading final dealer. Highest final points wins, with tied highest scores a draw.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "table_riichi_variants",
+      "title": {
+        "en": "Riichi — three-player variant and match length",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "Choose match length in the game options before play. The following shorter settings change how many hands the match contains, not the rules for completing a winning hand.",
+          "pl": ""
+        },
+        {
+          "en": "One hand ends after one win or wall draw. East round gives each player a dealer period: at least four hands with four players or three in sanma. East and South gives two such rounds: at least eight or six hands. The dealer repeats after winning, or after a draw when tenpai, so the actual count may be larger.",
+          "pl": ""
+        },
+        {
+          "en": "The seat wind follows the current dealer: East, South, West, then North with four players. The round wind stays East until everyone has completed a dealer period, then becomes South in a two-round match. Value-wind sets may therefore score differently later. Sanma removes characters 2–8 and does not provide a separate North extraction action in this version.",
+          "pl": ""
+        },
+        {
+          "en": "In sanma you cannot claim Chow, but you may form sequences from your own numbered tiles.",
+          "pl": ""
+        },
+        {
+          "en": "In sanma the absent fourth player does not pay, and that share is not redistributed. Self-draw can therefore earn less than with four players. Draw settlements divide 2000 between tenpai and noten players, instead of 3000 with four players.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_aim",
+      "title": {
+        "en": "MCR — Aim and winning conditions",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "Four players try to finish a winning hand first. The usual shape is four sets and a pair, with at least 8 fan before flower bonuses. Fan are the value of compatible scoring patterns. A hand win earns a payment; the match winner is the player with the highest combined balance.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_terms",
+      "title": {
+        "en": "MCR — How the terms work",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "You play against the other players. Tiles in your hand are yours to arrange into a winning pattern; you do not remove matching pairs from a layout as in Solitaire. A hand is one deal and its play. A match may contain many hands.",
+          "pl": ""
+        },
+        {
+          "en": "- A tile is one piece, such as bamboo 5. Its kind is its suit and number, or its particular wind or dragon. There are four copies of each ordinary kind.",
+          "pl": ""
+        },
+        {
+          "en": "- Suits are characters, bamboo and circles, numbered 1–9. Different suits do not mix in one sequence. Terminals are 1 and 9; simples are 2–8.",
+          "pl": ""
+        },
+        {
+          "en": "- Honors are East, South, West and North winds, and white, green and red dragons. They have no number and cannot form a sequence.",
+          "pl": ""
+        },
+        {
+          "en": "- A chow or chi is three consecutive numbers in one suit: bamboo 3, 4 and 5. Bamboo 3, circles 4 and bamboo 5 do not qualify. Nor do 8, 9 and 1 of one suit.",
+          "pl": ""
+        },
+        {
+          "en": "- A pung, also written pong or pon, is three identical tiles, such as three red dragons. Three fives from different suits are not a pung.",
+          "pl": ""
+        },
+        {
+          "en": "- A kong or kan is four identical tiles. You must declare it through the kong action; simply holding four copies does not declare a kong. It is one set, with an extra replacement draw.",
+          "pl": ""
+        },
+        {
+          "en": "- A pair is two identical tiles. A set is a chow, pung or kong. An ordinary winning hand needs four sets and one pair, not merely several pairs or a large number of tiles of one suit.",
+          "pl": ""
+        },
+        {
+          "en": "- The wall is the supply of tiles you draw from. Drawing adds a tile to your hand; discarding removes one tile from your hand and offers it to opponents.",
+          "pl": ""
+        },
+        {
+          "en": "- A closed hand has no sets claimed from opponents. Claiming a chow, pung or exposed kong opens it. Sets formed entirely from your own tiles can stay concealed. A declared concealed kong keeps your hand closed.",
+          "pl": ""
+        },
+        {
+          "en": "- A self-draw win uses the tile you have just drawn. A discard win uses an opponent’s discarded tile to finish your hand. Claim Mahjong to win; do not discard the winning tile first.",
+          "pl": ""
+        },
+        {
+          "en": "- A wait is a tile kind that would finish your hand. With bamboo 4–5 you might wait for bamboo 3 or 6. Being one tile from a complete shape is called tenpai. A complete shape must still satisfy this variant’s scoring conditions.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR means Mahjong Competition Rules. Fan measure scoring patterns. You need at least 8 fan before flower bonuses. Fan are then used in the payment calculation; they are not the same as your total match score.",
+          "pl": ""
+        },
+        {
+          "en": "- A scoring pattern describes a feature of the whole hand or its sets. Some patterns can combine; others already include a smaller pattern and exclude its extra points. Do not sum every name that seems to fit.",
+          "pl": ""
+        },
+        {
+          "en": "- Flowers and seasons are exposed and replaced automatically. Each adds 1 fan to a valid win but does not help reach the required 8. A 7-fan hand plus a flower cannot win.",
+          "pl": ""
+        },
+        {
+          "en": "- Seat wind is your role relative to the dealer; round wind is shared by everyone. A pung of your seat wind or round wind is a scoring pattern. Seasons are bonus tiles, unrelated to the four wind rounds.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_start",
+      "title": {
+        "en": "MCR — Starting the hand",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "Balances start at zero; winning hands add payments and losing them subtracts payments.",
+          "pl": ""
+        },
+        {
+          "en": "The dealer starts with 14 tiles and discards first. Everyone else starts with 13. On a normal turn, choose Draw a tile and press Enter. Drawing is an action; moving through the tile list does not draw.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_play",
+      "title": {
+        "en": "MCR — Your first turns",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "Before your first discard, read your hand with Up and Down. Think of numbered tiles as possible sequences, identical tiles as possible pungs, and one pair as your eventual pair. You do not select all four sets in the interface: sets left in your hand are recognised when you declare a win.",
+          "pl": ""
+        },
+        {
+          "en": "While you browse game fields, a new turn focuses Draw a tile. After drawing, focus moves to the newly drawn tile in your hand, marked just drawn. This does not discard it. You can move to another tile with the arrows or keep the new tile and discard an old one.",
+          "pl": ""
+        },
+        {
+          "en": "To discard, find one tile in the available-to-discard list and press Enter. You lose that copy from your hand. If you hold several identical copies, discarding one does not remove the others.",
+          "pl": ""
+        },
+        {
+          "en": "After another player discards, listen to the tile and read the response list. Pass means you do not claim that tile; it does not end your participation or concede the hand. If everyone passes, the next player draws. Passing several times does not mean you must draw each time: it may still be another player’s turn.",
+          "pl": ""
+        },
+        {
+          "en": "The first field describes the current situation. All available actions follow it: responses, Draw, Declare Mahjong, kong choices or Riichi when applicable. Your tile lists come after those actions. Tab and Shift+Tab move between fields; arrows choose within a list, and Enter confirms. An unavailable action is omitted.",
+          "pl": ""
+        },
+        {
+          "en": "Read Exposed sets to inspect everyone’s declared sets; each entry names its owner. Discards records which tiles each player has discarded. These fields help you see what is already used and what opponents may need. You can review them without submitting a move.",
+          "pl": ""
+        },
+        {
+          "en": "If a tile completes an eligible winning hand, choose Declare Mahjong rather than discarding it or passing. The game checks both the shape and this variant’s scoring requirements. If the wall runs out first, the hand is a draw; nobody wins merely for having the most nearly complete hand.",
+          "pl": ""
+        },
+        {
+          "en": "Press S to hear the current points of every player. Press M to hear how many tiles remain in the wall for drawing. These are read-only announcements: they do not draw, discard or pass, and do not reveal other hands.",
+          "pl": ""
+        },
+        {
+          "en": "W reads a legal winning hand value: fan or han and fu, and the points gained. Without a legal win it does not give a final hand value. Before a Riichi win it excludes hidden ura-dora, so the final value may be higher. U reads your exposed sets, Shift+U those of the other players, and R the hand number, winds and current situation. In Riichi, I reads dora indicators and tiles, your dora count, Riichi declarations, deposits, honba and your furiten restriction. These keys only read information.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_build",
+      "title": {
+        "en": "MCR — What you must build to win",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "The normal shape is four sets and a pair; MCR also allows seven pairs, thirteen orphans and the knitted hands defined in the reference. You need at least 8 fan without flowers. When eligible, choose Declare Mahjong and press Enter. Each catalog entry gives its name, value and exposure requirement.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_claims",
+      "title": {
+        "en": "MCR — Claiming tiles and declaring kongs",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "When another player discards, the response list offers only legal choices. Select Pass if you do not want the tile. To claim it, choose Chow, Pung, Kong or Declare Mahjong and press Enter. A chow may be claimed only from the player immediately before you. A pung or kong can use a discard from any opponent.",
+          "pl": ""
+        },
+        {
+          "en": "A winning claim takes priority over a set claim; pung and kong take priority over chow. If several players can win on the same tile, the first in turn order after the discarder wins. The hand waits for every required response. After claiming chow or pung, discard without drawing; the claimed set stays exposed.",
+          "pl": ""
+        },
+        {
+          "en": "After declaring a kong, draw a replacement tile before discarding. If you hold all four copies, the concealed-kong list lets you declare them together. You may also add your fourth tile to an exposed pung. Opponents can claim a win on that added tile before the kong is completed.",
+          "pl": ""
+        },
+        {
+          "en": "Suppose you have two white dragons and a third is discarded. Pung exposes them and secures a 2-fan dragon pattern, but you still need the rest of your hand to reach 8. Claiming a tile changes which concealed-hand patterns remain available. A legal Pung button does not promise that your eventual hand will meet the winning minimum.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_sets",
+      "title": {
+        "en": "MCR — using the 81-entry reference",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "The following 81 entries describe MCR scoring elements. A valid hand shape and at least 8 fan excluding flowers are required. A kong also qualifies wherever a pung of that kind is required. The three numbered suits are Characters, Dots and Bamboo; honours are winds and dragons.",
+          "pl": ""
+        },
+        {
+          "en": "A closed hand has no sets claimed from discards; a declared concealed kong does not open it. A pung completed by the winning discard counts as exposed; other retained pungs remain concealed. A knitted set uses 147 in one suit, 258 in another and 369 in the third, in any suit assignment.",
+          "pl": ""
+        },
+        {
+          "en": "Do not add every matching name without checking exclusions. A larger pattern can include a smaller one, and the same sets cannot be freely reused for compound bonuses. The game selects compatible patterns. Numbers in the exclusion list refer to MCR catalog entries, not a sequence of moves.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_fan_88",
+      "title": {
+        "en": "MCR: 88 fan",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "- MCR 1: 88 fan — Big four winds: four wind pungs. Open or closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 2: 88 fan — Big three dragons: three dragon pungs. Open or closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 3: 88 fan — All green: only Bamboo 2, 3, 4, 6, 8 and green dragons. Open or closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 4: 88 fan — Nine gates: concealed 1112345678999 in one suit, completed with another tile of that suit. Closed hand only.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 5: 88 fan — Four kongs. Open or closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 6: 88 fan — Seven consecutive pairs in one suit. Closed hand only.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 7: 88 fan — Thirteen orphans: all different terminals and honours, plus one duplicate forming a pair. Closed hand only.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_fan_64",
+      "title": {
+        "en": "MCR: 64 fan",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "- MCR 8: 64 fan — All terminals: only numbered 1s and 9s. Open or closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 9: 64 fan — Little four winds: three wind pungs and a pair of the fourth wind. Open or closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 10: 64 fan — Little three dragons: two dragon pungs and a pair of the third dragon. Open or closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 11: 64 fan — All honours: only winds and dragons. Open or closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 12: 64 fan — Four concealed pungs. All four pungs concealed.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 13: 64 fan — Pure terminal chows: 123, 123, 789, 789 and pair 55, all in one suit. Open or closed hand.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_fan_48",
+      "title": {
+        "en": "MCR: 48 fan",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "- MCR 14: 48 fan — Four identical chows in one suit. Open or closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 15: 48 fan — Four consecutive numbered pungs in one suit. Open or closed hand.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_fan_32",
+      "title": {
+        "en": "MCR: 32 fan",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "- MCR 16: 32 fan — Four shifted chows in one suit: every shift is 1, or every shift is 2. Open or closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 17: 32 fan — Three kongs. Open or closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 18: 32 fan — All terminals and honours, with both types present. Open or closed hand.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_fan_24",
+      "title": {
+        "en": "MCR: 24 fan",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "- MCR 19: 24 fan — Seven pairs. Closed hand only.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 20: 24 fan — Greater honours and knitted tiles: all seven honours and seven different tiles from a knitted set. Closed hand only.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 21: 24 fan — All even pungs: pungs or kongs and a pair, using only 2, 4, 6 and 8. Open or closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 22: 24 fan — Full flush: one numbered suit without honours. Open or closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 23: 24 fan — Three identical chows in one suit. Open or closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 24: 24 fan — Three consecutive numbered pungs in one suit. Open or closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 25: 24 fan — Only numbers 7 to 9. Open or closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 26: 24 fan — Only numbers 4 to 6. Open or closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 27: 24 fan — Only numbers 1 to 3. Open or closed hand.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_fan_16",
+      "title": {
+        "en": "MCR: 16 fan",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "- MCR 28: 16 fan — Pure straight: 123, 456 and 789 in one suit. Open or closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 29: 16 fan — Three-suited terminal chows: 123 and 789 in each of two suits, pair 55 in the third. Open or closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 30: 16 fan — Three shifted chows in one suit, with equal steps of 1 or 2. Open or closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 31: 16 fan — Every set and the pair contain a numbered 5. Open or closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 32: 16 fan — Three pungs of the same number, one in each suit. Open or closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 33: 16 fan — Three concealed pungs. These three pungs concealed; the fourth set may be exposed.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_fan_12",
+      "title": {
+        "en": "MCR: 12 fan",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "- MCR 34: 12 fan — Lesser honours and knitted tiles: 14 different tiles chosen from all seven honours and a nine-tile knitted set. Closed hand only.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 35: 12 fan — Knitted straight: 147, 258 and 369, each group in a different suit, plus a set and a pair. The nine knitted tiles concealed; the additional set may be exposed.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 36: 12 fan — Only numbers 6 to 9. Open or closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 37: 12 fan — Only numbers 1 to 4. Open or closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 38: 12 fan — Three pungs of different winds. Open or closed hand.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_fan_8",
+      "title": {
+        "en": "MCR: 8 fan",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "- MCR 39: 8 fan — Mixed straight: 123, 456 and 789, each chow in a different suit. Open or closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 40: 8 fan — Reversible tiles: Dots 1 to 5, 8, 9; Bamboo 2, 4, 5, 6, 8, 9; white dragon. Open or closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 41: 8 fan — Three identical chows, one in each suit. Open or closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 42: 8 fan — Three consecutive numbered pungs, each in a different suit. Open or closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 43: 8 fan — Chicken hand: no other scoring element, disregarding flowers; open hand won on a discard. Open hand; win on a discard.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 44: 8 fan — Win on the last ordinary wall draw. Open or closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 45: 8 fan — Win on the discard following the last ordinary wall draw. Open or closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 46: 8 fan — Win on a replacement tile drawn after a kong, not a flower replacement. Open or closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 47: 8 fan — Robbing a kong: win on the tile added to an exposed pung. Open or closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 48: 8 fan — Two concealed kongs. Both kongs concealed; other sets may be exposed.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_fan_6",
+      "title": {
+        "en": "MCR: 6 fan",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "- MCR 49: 6 fan — All pungs: four pungs or kongs and a pair. Open or closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 50: 6 fan — Half flush: one numbered suit and honours, both present. Open or closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 51: 6 fan — Three chows shifted by 1 each time, each in a different suit. Open or closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 52: 6 fan — All types: all three suits, at least one wind and one dragon. Open or closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 53: 6 fan — Melded hand: all four sets claimed from discards, pair completed on a discard; no concealed kong. Open hand; win on a discard.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 54: 6 fan — Two dragon pungs. Open or closed hand.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_fan_4",
+      "title": {
+        "en": "MCR: 4 fan",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "- MCR 55: 4 fan — Outside hand: every set and the pair contain a terminal or honour. Open or closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 56: 4 fan — Fully concealed hand won by self-draw. Closed hand only.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 57: 4 fan — Two exposed kongs. Both kongs exposed.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 58: 4 fan — Last of its kind: the other three identical tiles are already publicly visible. Open or closed hand.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_fan_2",
+      "title": {
+        "en": "MCR: 2 fan",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "- MCR 59: 2 fan — Dragon pung. Open or closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 60: 2 fan — Round wind pung. Open or closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 61: 2 fan — Seat wind pung. Open or closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 62: 2 fan — Concealed hand won on a discard; concealed kongs are allowed. Closed hand only.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 63: 2 fan — All chows: four chows and a numbered pair, without honours. Open or closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 64: 2 fan — Four identical tiles used outside a declared kong. Open or closed hand. For each tile kind separately.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 65: 2 fan — Two pungs of the same number in different suits. Open or closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 66: 2 fan — Two concealed pungs. These two pungs concealed; other sets may be exposed.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 67: 2 fan — One concealed kong. This kong concealed; other sets may be exposed.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 68: 2 fan — All simples: only numbers 2 to 8, without honours. Open or closed hand.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_fan_1",
+      "title": {
+        "en": "MCR: 1 fan",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "- MCR 69: 1 fan — Two identical chows in one suit. Open or closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 70: 1 fan — Two matching chows in different suits. Open or closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 71: 1 fan — Short straight: two chows making six consecutive numbers in one suit. Open or closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 72: 1 fan — Two terminal chows: 123 and 789 in one suit. Open or closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 73: 1 fan — Pung of 1s, 9s or a wind that is neither seat nor round wind. Open or closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 74: 1 fan — One exposed kong. This kong exposed.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 75: 1 fan — One voided suit: exactly two numbered suits are present and the third is absent; honours are allowed. Open or closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 76: 1 fan — No honours. Open or closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 77: 1 fan — Edge wait: 12 waiting for 3, or 89 waiting for 7; the only winning tile kind. Open or closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 78: 1 fan — Closed wait: a middle tile, such as 24 waiting for 3; the only winning tile kind. Open or closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 79: 1 fan — Pair wait: the only winning tile kind completes the pair. Open or closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 80: 1 fan — Self-draw: draw the winning tile yourself. Open or closed hand.",
+          "pl": ""
+        },
+        {
+          "en": "- MCR 81: 1 fan — Each flower or season: one extra point, excluded from the eight-fan minimum. Open or closed hand.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_mixed_kongs",
+      "title": {
+        "en": "MCR — two mixed kongs: 6 fan",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "Two mixed kongs — 6 fan: one exposed and one concealed kong. This replaces the individual kong bonuses. This version distinguishes that combination in addition to the standard 81 named entries.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_exclusions",
+      "title": {
+        "en": "MCR — bonuses included in larger patterns",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "Do not add every matching name without checking exclusions. A larger pattern can include a smaller one, and the same sets cannot be freely reused for compound bonuses. The game selects compatible patterns. Numbers in the exclusion list refer to MCR catalog entries, not a sequence of moves.",
+          "pl": ""
+        },
+        {
+          "en": "- Do not add to entry 1: 9, 38, 49, 60, 61, 73.",
+          "pl": ""
+        },
+        {
+          "en": "- Do not add to entry 2: 10, 54, 59.",
+          "pl": ""
+        },
+        {
+          "en": "- Do not add to entry 4: 22, 62, 73, 76.",
+          "pl": ""
+        },
+        {
+          "en": "- Do not add to entry 5: 17, 48, 49, 57, 67, 74, 79.",
+          "pl": ""
+        },
+        {
+          "en": "- Do not add to entry 6: 19, 22, 62, 76, 79.",
+          "pl": ""
+        },
+        {
+          "en": "- Do not add to entry 7: 18, 52, 62, 79.",
+          "pl": ""
+        },
+        {
+          "en": "- Do not add to entry 8: 18, 49, 55, 73, 76.",
+          "pl": ""
+        },
+        {
+          "en": "- Do not add to entry 9: 38, 73.",
+          "pl": ""
+        },
+        {
+          "en": "- Do not add to entry 10: 54, 59.",
+          "pl": ""
+        },
+        {
+          "en": "- Do not add to entry 11: 18, 49, 55, 73.",
+          "pl": ""
+        },
+        {
+          "en": "- Do not add to entry 12: 33, 49, 62, 66.",
+          "pl": ""
+        },
+        {
+          "en": "- Do not add to entry 13: 19, 22, 63, 69, 72, 76.",
+          "pl": ""
+        },
+        {
+          "en": "- Do not add to entry 14: 23, 64, 69.",
+          "pl": ""
+        },
+        {
+          "en": "- Do not add to entry 15: 24, 49.",
+          "pl": ""
+        },
+        {
+          "en": "- Do not add to entry 16: 30, 71.",
+          "pl": ""
+        },
+        {
+          "en": "- Do not add to entry 17: 48, 57, 67, 74.",
+          "pl": ""
+        },
+        {
+          "en": "- Do not add to entry 18: 49, 55, 73.",
+          "pl": ""
+        },
+        {
+          "en": "- Do not add to entry 19: 62, 79.",
+          "pl": ""
+        },
+        {
+          "en": "- Do not add to entry 20: 34, 52, 62.",
+          "pl": ""
+        },
+        {
+          "en": "- Do not add to entry 21: 49, 68, 76.",
+          "pl": ""
+        },
+        {
+          "en": "- Do not add to entry 22: 76.",
+          "pl": ""
+        },
+        {
+          "en": "- Do not add to entry 23: 69.",
+          "pl": ""
+        },
+        {
+          "en": "- Do not add to entry 25: 36, 76.",
+          "pl": ""
+        },
+        {
+          "en": "- Do not add to entry 26: 68, 76.",
+          "pl": ""
+        },
+        {
+          "en": "- Do not add to entry 27: 37, 76.",
+          "pl": ""
+        },
+        {
+          "en": "- Do not add to entry 29: 63, 69, 70, 72, 76.",
+          "pl": ""
+        },
+        {
+          "en": "- Do not add to entry 31: 68, 76.",
+          "pl": ""
+        },
+        {
+          "en": "- Do not add to entry 33: 66.",
+          "pl": ""
+        },
+        {
+          "en": "- Do not add to entry 34: 52, 62.",
+          "pl": ""
+        },
+        {
+          "en": "- Do not add to entry 36: 76.",
+          "pl": ""
+        },
+        {
+          "en": "- Do not add to entry 37: 76.",
+          "pl": ""
+        },
+        {
+          "en": "- Do not add to entry 40: 75.",
+          "pl": ""
+        },
+        {
+          "en": "- Do not add to entry 44: 80.",
+          "pl": ""
+        },
+        {
+          "en": "- Do not add to entry 46: 80.",
+          "pl": ""
+        },
+        {
+          "en": "- Do not add to entry 47: 58.",
+          "pl": ""
+        },
+        {
+          "en": "- Do not add to entry 48: 57, 66, 67, 74.",
+          "pl": ""
+        },
+        {
+          "en": "- Do not add to entry 53: 62, 79.",
+          "pl": ""
+        },
+        {
+          "en": "- Do not add to entry 54: 59.",
+          "pl": ""
+        },
+        {
+          "en": "- Do not add to entry 56: 62, 80.",
+          "pl": ""
+        },
+        {
+          "en": "- Do not add to entry 57: 67, 74.",
+          "pl": ""
+        },
+        {
+          "en": "- Do not add to entry 63: 76.",
+          "pl": ""
+        },
+        {
+          "en": "- Do not add to entry 68: 76.",
+          "pl": ""
+        },
+        {
+          "en": "Three wind pungs (38) exclude the non-value wind pung point (73) only for those same pungs. Other independent pungs may still score.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_payments",
+      "title": {
+        "en": "MCR — Scoring and payments",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "Every opponent pays a base 8 points. On a discard win the discarder additionally pays the hand value including flowers; on self-draw every opponent adds that value. Each flower and season adds 1 fan to payment, but not to the 8-fan qualifying minimum.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_match",
+      "title": {
+        "en": "MCR — Hands and match length",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "The default match has four wind rounds and exactly sixteen hands, with balances starting at zero. East, South, West and North each last four hands. The dealer always changes after a hand, so a dealer win or a draw does not add an extra repeat.",
+          "pl": ""
+        },
+        {
+          "en": "Seat wind changes with the dealer, while round wind changes only after the four dealer periods. This changes which wind pungs score. Seasons remain separate bonus tiles. After each hand inspect the result and score; everyone must confirm readiness before the next hand.",
+          "pl": ""
+        },
+        {
+          "en": "A draw gives no hand points in MCR. After all sixteen hands the highest balance wins; equal highest balances tie. Winning many small hands and losing one very expensive hand can still leave you behind, so a hand win and a match win are different goals.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_variants",
+      "title": {
+        "en": "MCR — Match length options",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "Choose match length in the game options before play. The following shorter settings change how many hands the match contains, not the rules for completing a winning hand.",
+          "pl": ""
+        },
+        {
+          "en": "One hand ends after one win or wall draw. Four wind rounds means sixteen hands: four with round wind East, four South, four West, four North. Within each round every player deals once. The dealer always advances, even after winning or a draw, so these sixteen hands do not grow through dealer repeats.",
+          "pl": ""
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "title": {
+        "en": "Keyboard reference",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "Tab: next field.",
+          "pl": ""
+        },
+        {
+          "en": "Shift+Tab: previous field.",
+          "pl": ""
+        },
+        {
+          "en": "Up/Down: choose a tile or action in a list.",
+          "pl": ""
+        },
+        {
+          "en": "Enter: confirm the selected action or discard.",
+          "pl": ""
+        },
+        {
+          "en": "S: read every player’s current points.",
+          "pl": ""
+        },
+        {
+          "en": "M: read remaining wall tiles; in Solitaire, remaining layout tiles.",
+          "pl": ""
+        },
+        {
+          "en": "Left/Right (Solitaire): move between columns.",
+          "pl": ""
+        },
+        {
+          "en": "Up/Down (Solitaire): move between rows.",
+          "pl": ""
+        },
+        {
+          "en": "1 (Solitaire): bottom layer.",
+          "pl": ""
+        },
+        {
+          "en": "2 (Solitaire): second layer in Terraces.",
+          "pl": ""
+        },
+        {
+          "en": "3 (Solitaire): top layer in Terraces.",
+          "pl": ""
+        },
+        {
+          "en": "D (Solitaire): read layer, row and column.",
+          "pl": ""
+        },
+        {
+          "en": "Enter (Solitaire): mark the first tile or remove a matching second tile.",
+          "pl": ""
+        },
+        {
+          "en": "Escape (Solitaire): cancel the marked tile.",
+          "pl": ""
+        },
+        {
+          "en": "D (table games): read the tile awaiting your response.",
+          "pl": ""
+        },
+        {
+          "en": "W (table games): legal winning hand value and points gained.",
+          "pl": ""
+        },
+        {
+          "en": "U (table games): your exposed sets.",
+          "pl": ""
+        },
+        {
+          "en": "Shift+U (table games): other players exposed sets.",
+          "pl": ""
+        },
+        {
+          "en": "R (table games): hand number, winds and current situation.",
+          "pl": ""
+        },
+        {
+          "en": "I (Riichi): dora, declarations, deposits, honba and your furiten.",
+          "pl": ""
+        }
+      ]
+    }
+  ],
+  "option_chapters": {
+    "variant": "table_aim",
+    "layout": "layout",
+    "riichi_seats": "table_riichi_variants",
+    "hong_kong_winds": "table_hk_variants",
+    "riichi_winds": "table_riichi_variants",
+    "mcr_winds": "table_mcr_variants",
+    "fan_progress": "table_aim"
+  }
+}

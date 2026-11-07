@@ -1,5 +1,6 @@
 # Pure presentation values: safe to load without native ELTEN controls.
 module GameSurfaces
+  TypingSpec = Struct.new(:round, :enabled, :status, :commands, :remaining_sentence, :remaining_word, :auto_commit, :choose_text, keyword_init: true)
   MovementCommandResult = Struct.new(:action, :message, keyword_init: true)
 
   DuckChallengeSpec = Struct.new(:challenge_id, :kind, :viewer, :view, keyword_init: true)
@@ -67,6 +68,10 @@ module GameSurfaces
     keyword_init: true
   )
 
+  LayeredTileCell = Struct.new(:id, :label, :match_key, :selectable, keyword_init: true)
+  LayeredTileLayer = Struct.new(:number, :cells, keyword_init: true)
+  LayeredTileBoardSpec = Struct.new(:header, :layers, :epoch, :question_id, :editable, keyword_init: true)
+
   FleetGridSpec = Struct.new(
     :width,
     :height,
@@ -99,7 +104,7 @@ module GameSurfaces
 
   CardZoneSpec = Struct.new(:id, :header, :cards, :empty_label, :hand_order, :hand_epoch, :commands, :select_drawn, keyword_init: true)
 
-  CardTableSpec = Struct.new(:zones, keyword_init: true)
+  CardTableSpec = Struct.new(:zones, :default_sort, keyword_init: true)
 
   AnswerField = Struct.new(
     :id,
@@ -120,7 +125,7 @@ module GameSurfaces
     keyword_init: true
   )
 
-  AudioBallSpec = Struct.new(:game_id, :header, :players, :viewer, :scores, :sets, :set_number, :finished, keyword_init: true)
+  AudioBallSpec = Struct.new(:game_id, :header, :players, :viewer, :scores, :sets, :set_number, :finished, :teams, :score_labels, keyword_init: true)
   DeathmatchSpec = Struct.new(:game_id, :header, :players, :viewer, :scores, :deaths, :finished, :can_join, :teams, :hill_scores,
     :lives, :round_scores, :round, :active, keyword_init: true)
 
@@ -201,7 +206,9 @@ module GameSurfaces
     :max_length,
     :submit_on_select,
     :prompt_in_choices,
+    :prompt_as_text,
     :clear_on_submit,
+    :clear_on_rejection,
     :extra_commands,
     keyword_init: true
   )
@@ -227,6 +234,7 @@ module GameSurfaces
     :empty_label,
     :submit_label,
     :read_only,
+    :confirmation_hint,
     keyword_init: true
   )
 

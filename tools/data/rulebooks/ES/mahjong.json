@@ -1,0 +1,1684 @@
+{
+  "source": "games/mahjong_rules.rb",
+  "sections": [
+    {
+      "id": "table_aim",
+      "title": {
+        "es": "Mahjong: objetivo"
+      },
+      "paragraphs": [
+        {
+          "es": "En el Solitario predeterminado retiras parejas y ganas vaciando el diseño. Hong Kong, Riichi y MCR son juegos distintos contra otras personas: formas una mano ganadora y consigues puntos. Cada uno tiene su parte completa, empezando por objetivo y términos."
+        },
+        {
+          "es": "Los sonidos distinguen el reparto, el robo y el descarte de una ficha, la declaración de un grupo y el final de una mano. En Solitario también se oyen la retirada de una pareja y deshacer. Pasar y recorrer las fichas no producen sonidos. La descripción hablada sigue indicando la ficha y el resultado."
+        },
+        {
+          "es": "Al responder a una ficha, D lee la ficha a la que se refiere Pasar, Chow, Pung, Kong o Mahjong. No cambia ni confirma la elección. En Solitario, D sigue leyendo las coordenadas."
+        },
+        {
+          "es": "W lee brevemente el total actual de bonificaciones reconocidas y sus motivos. Si dependen de conjuntos ocultos, indica que debes conservarlos ocultos. En MCR, dos, tres y cuatro pungs ocultos valen 2, 16 y 64 fan; estas bonificaciones se sustituyen, no se suman. No es el valor completo de una mano incompleta. Las flores de MCR y las dora de Riichi se anuncian aparte. Cuando es posible declarar Mahjong, W da el valor completo de la victoria. La opción de vista previa bajo W está activada por defecto; No conserva solo el valor de una victoria legal. No cambia la puntuación."
+        },
+        {
+          "es": "Tras una victoria, Valor de la mano enumera las bonificaciones realmente concedidas, sin patrones sustituidos. En MCR separa los fan de la mano de los extras por flores y estaciones e indica el total para el pago. Los extras no cuentan para el mínimo de 8 fan."
+        }
+      ]
+    },
+    {
+      "id": "aim",
+      "title": {
+        "es": "Solitario — términos y objetivo"
+      },
+      "paragraphs": [
+        {
+          "es": "Retira las 144 fichas por parejas coincidentes. Juegas en solitario y ganas al retirar la última pareja."
+        },
+        {
+          "es": "En el solitario, el diseño es toda la disposición de fichas. Una pareja son dos piezas que coinciden; una capa es un nivel de altura; las filas van horizontalmente y las columnas verticalmente. Una ficha libre no tiene otra encima y tiene abierto al menos un lado, izquierdo o derecho. Puede estar visible y bloqueada por ambos lados."
+        },
+        {
+          "es": "Aquí no formas chows, pungs ni kongs ni cuentas fan, han o yaku. Esos términos pertenecen a los juegos contra otras personas. En esta variante ganas retirando todas las parejas del diseño."
+        }
+      ]
+    },
+    {
+      "id": "tiles",
+      "title": {
+        "es": "Solitario: Fichas coincidentes y libres"
+      },
+      "paragraphs": [
+        {
+          "es": "Una pareja reúne dos fichas del mismo palo y número, dos vientos iguales o dos dragones iguales. Dos flores cualesquiera coinciden entre sí, al igual que dos estaciones cualesquiera. Una flor no forma pareja con una estación."
+        },
+        {
+          "es": "Las dos fichas deben estar libres: ninguna ficha puede cubrirlas desde arriba y cada una debe tener libre su lado izquierdo o derecho. Una ficha visible puede seguir bloqueada por ambos lados. Las fichas cubiertas se anuncian sin revelar su valor."
+        }
+      ]
+    },
+    {
+      "id": "play",
+      "title": {
+        "es": "Solitario: Elegir una pareja"
+      },
+      "paragraphs": [
+        {
+          "es": "En Fichas del diseño, Izquierda y Derecha recorren las columnas; Arriba y Abajo recorren las filas. Pulsa 1, 2 o 3 para cambiar de capa en Terrazas; el diseño plano solo tiene la capa 1. Una capa indica altura, no una fila. Pulsa D para oír capa, fila y columna, numeradas por separado en cada capa."
+        },
+        {
+          "es": "Cada ficha visible indica si está libre por la izquierda, por la derecha, por ambos lados o bloqueada por ambos lados. Una ficha cubierta no revela su identidad. Las casillas vacías permanecen tras retirar fichas, de modo que las coordenadas de las demás no cambian."
+        },
+        {
+          "es": "Busca una ficha libre y pulsa Enter para marcarla. Después busca otra ficha libre que forme pareja y pulsa Enter para retirar ambas. La primera selección no retira nada. Si la segunda no coincide, la primera sigue marcada. Pulsa Enter otra vez sobre la primera, o Escape, para cancelar. El juego no te muestra una lista de parejas resueltas."
+        },
+        {
+          "es": "Retirar una pareja puede liberar fichas debajo o al lado. Piensa qué descubrirá tu elección. Un diseño nuevo tiene solución, pero algunas decisiones pueden dejarte sin otra pareja disponible."
+        },
+        {
+          "es": "Ejemplo: busca un bambú 5 libre y pulsa Enter para marcarlo. Busca otro bambú 5 libre, quizá en otra capa, y pulsa Enter. Ambos desaparecen. Si el segundo está cubierto o bloqueado, libéralo antes retirando otras parejas."
+        },
+        {
+          "es": "Si hay varias fichas idénticas, piensa qué copias retirar. Una ficha del borde puede liberar a la vecina; una superior descubre la inferior. No toda pareja disponible conduce a la solución. Deshacer la última pareja permite probar otro orden."
+        }
+      ]
+    },
+    {
+      "id": "ending",
+      "title": {
+        "es": "Solitario: Deshacer y terminar"
+      },
+      "paragraphs": [
+        {
+          "es": "El botón para deshacer la última pareja devuelve las dos fichas retiradas más recientemente. Puedes usarlo varias veces para retroceder hasta la disposición inicial."
+        },
+        {
+          "es": "El progreso indica cuántas parejas has retirado y cuántas fichas quedan. Tu puntuación es el número de parejas retiradas, hasta 72. Si no hay parejas disponibles, deshaz una jugada para probar otro camino o usa el botón para terminar este tablero. Terminar antes de retirar todas las fichas no cuenta como victoria."
+        },
+        {
+          "es": "S lee la puntuación, las parejas retiradas. M las fichas que quedan. Un diseño nuevo tiene 144; al retirar una pareja quedan 142."
+        }
+      ]
+    },
+    {
+      "id": "solitaire_points",
+      "title": {
+        "es": "Solitario — puntos por retirar parejas"
+      },
+      "paragraphs": [
+        {
+          "es": "El solitario no usa fan, han ni fu. La puntuación es el número de parejas retiradas: cada una da 1 punto y deshacerla lo resta. Ganas al retirar las 144 fichas, es decir, 72 parejas."
+        }
+      ]
+    },
+    {
+      "id": "layout",
+      "title": {
+        "es": "Solitario: Elegir la disposición"
+      },
+      "paragraphs": [
+        {
+          "es": "Terrazas es la disposición predeterminada y tiene varias capas. La disposición plana utiliza una sola capa. Las reglas para formar parejas y dejar libre un lado son las mismas en ambas."
+        }
+      ]
+    },
+    {
+      "id": "table_hk_aim",
+      "title": {
+        "es": "Hong Kong — Objetivo y condiciones de victoria"
+      },
+      "paragraphs": [
+        {
+          "es": "Cuatro jugadores buscan completar primero una mano ganadora. La forma normal son cuatro grupos y pareja por al menos 3 fan, unidades de valor de la mano. Gana la partida quien tenga más puntos totales. Los términos siguientes explican grupos y unidades antes del primer turno."
+        }
+      ]
+    },
+    {
+      "id": "table_hk_terms",
+      "title": {
+        "es": "Hong Kong — Significado de los términos"
+      },
+      "paragraphs": [
+        {
+          "es": "Juegas contra los demás. Formas una mano ganadora con tus fichas; no retiras parejas de un diseño como en el solitario. Tu mano es el conjunto de tus fichas. Una mano de juego va desde el reparto hasta una victoria o empate; la partida puede contener varias."
+        },
+        {
+          "es": "- Una ficha es una pieza, como bambú 5. Su tipo es el palo y número, o el viento o dragón concreto. Hay cuatro copias de cada tipo normal."
+        },
+        {
+          "es": "- Los palos son caracteres, bambúes y círculos, con números 1–9. Una secuencia no mezcla palos. Los terminales son 1 y 9; los simples son 2–8."
+        },
+        {
+          "es": "- Los honores son los vientos Este, Sur, Oeste y Norte y los dragones blanco, verde y rojo. No tienen número ni forman secuencias."
+        },
+        {
+          "es": "- Un chow o chi son tres números consecutivos de un palo: bambúes 3, 4 y 5. Bambú 3, círculo 4 y bambú 5 no sirven, ni tampoco 8, 9 y 1 del mismo palo."
+        },
+        {
+          "es": "- Un pung, también pong o pon, son tres fichas idénticas, como tres dragones rojos. Tres cincos de palos distintos no son pung."
+        },
+        {
+          "es": "- Un kong o kan son cuatro fichas idénticas. Debes declararlo con la acción de kong; tener las cuatro no lo declara. Cuenta como un grupo y permite un robo de reposición."
+        },
+        {
+          "es": "- Una pareja son dos fichas idénticas. Un grupo es chow, pung o kong. Una mano ganadora normal necesita cuatro grupos y una pareja; varias parejas o muchas fichas de un palo no bastan."
+        },
+        {
+          "es": "- El muro es la reserva de fichas para robar. Robar añade una ficha a tu mano; descartar quita una y permite a los demás reclamarla."
+        },
+        {
+          "es": "- Una mano cerrada no tiene grupos reclamados a rivales. Reclamar chow, pung o kong expuesto la abre. Los grupos de fichas propias pueden quedarse ocultos. Un kong oculto declarado no abre la mano."
+        },
+        {
+          "es": "- Una victoria por robo propio usa la ficha que acabas de robar; una victoria por descarte usa la descartada por un rival. Elige Declarar Mahjong para ganar: no descartes antes la ficha ganadora."
+        },
+        {
+          "es": "- Una espera es un tipo de ficha que completaría la mano. Con bambúes 4–5 puedes esperar 3 o 6. Tenpai significa estar a una ficha de una forma completa. Para ganar también debe cumplirse la condición de puntuación de la variante."
+        },
+        {
+          "es": "- Los fan son unidades del valor de la mano por patrones y circunstancias. Este perfil exige al menos 3 fan para ganar. Luego se convierten en puntos de partida: 3 fan no significa ganar solo 3 puntos."
+        },
+        {
+          "es": "- El viento propio es tu función: quien reparte es Este, seguido de Sur, Oeste y Norte. El viento de ronda es común. Un pung del viento propio o de ronda puede puntuar; una pareja no recibe ese premio."
+        },
+        {
+          "es": "- Las flores y estaciones son bonos: el juego las expone y repone automáticamente. No ocupan un chow, pung ni la pareja y no indican rondas de vientos."
+        }
+      ]
+    },
+    {
+      "id": "table_hk_start",
+      "title": {
+        "es": "Hong Kong — Inicio de la mano"
+      },
+      "paragraphs": [
+        {
+          "es": "Los saldos empiezan en cero; los pagos ganados suman puntos y los perdidos los restan."
+        },
+        {
+          "es": "Quien reparte empieza con 14 fichas y descarta primero; los demás tienen 13. En un turno normal elige Robar una ficha y pulsa Enter. Recorrer la lista no roba. Si empiezas repartiendo, ya tienes la ficha adicional para descartar."
+        }
+      ]
+    },
+    {
+      "id": "table_hk_play",
+      "title": {
+        "es": "Hong Kong — Tus primeros turnos"
+      },
+      "paragraphs": [
+        {
+          "es": "Antes del primer descarte, recorre tu mano con Arriba y Abajo. Busca números próximos para chows, fichas iguales para pungs y una pareja final. No marcas por separado los grupos que conservas en la mano: el juego los reconoce al declarar victoria."
+        },
+        {
+          "es": "Si estás en los campos del juego, tu nuevo turno enfoca Robar una ficha. Tras robar, el foco pasa a la ficha nueva, marcada como recién robada. No la descarta. Puedes recorrer otras fichas, conservar la nueva y descartar una antigua."
+        },
+        {
+          "es": "Para descartar, busca una ficha en la lista de descartes permitidos y pulsa Enter. Solo pierdes esa copia. Si tenías tres iguales, las otras dos permanecen."
+        },
+        {
+          "es": "Tras un descarte ajeno oirás la ficha y verás respuestas. Pasar solo significa no reclamar esa ficha; no abandona ni concede la mano. Si todos pasan, roba el siguiente jugador. Puedes pasar varias veces antes de que te toque robar."
+        },
+        {
+          "es": "El primer campo describe la situación. Después van todas las acciones disponibles: respuestas, robar, declarar Mahjong, kongs o Riichi cuando corresponda. Luego vienen tus fichas. Tab y Shift+Tab cambian de campo; las flechas eligen y Enter confirma. Las acciones no disponibles se omiten."
+        },
+        {
+          "es": "Grupos expuestos muestra los grupos declarados de todos con el nombre de su dueño. Descartes indica quién descartó cada ficha. Sirven para saber qué se ha usado y qué podrían necesitar los rivales. Consultarlos no realiza una jugada."
+        },
+        {
+          "es": "Si una ficha completa una mano apta, elige Declarar Mahjong en vez de descartarla o pasar. El juego comprueba forma y requisitos de puntuación. Si antes se agota el muro, hay empate; no gana automáticamente quien esté más cerca de completar su mano."
+        },
+        {
+          "es": "S lee los puntos actuales de todos. M indica cuántas fichas quedan por robar en el muro. Solo informan: no roban, descartan ni pasan ni revelan manos ajenas."
+        },
+        {
+          "es": "W lee el valor de una victoria válida: fan o han y fu, y los puntos ganados. Sin una victoria válida no indica el valor final de la mano. Antes de ganar en Riichi excluye las ura-dora ocultas, por lo que el valor final puede ser mayor. U lee tus grupos expuestos, Mayús+U los de los demás y R el número de mano, los vientos y la situación actual. En Riichi, I lee los indicadores y fichas dora, tu cantidad de dora, las declaraciones de Riichi, los depósitos, honba y tu restricción furiten. Estas teclas solo leen información."
+        }
+      ]
+    },
+    {
+      "id": "table_hand",
+      "title": {
+        "es": "Hong Kong — Qué formar para ganar"
+      },
+      "paragraphs": [
+        {
+          "es": "Forma cuatro chows, pungs o kongs y una pareja, contando grupos declarados y conservados. Un chow son tres números consecutivos de un palo, un pung tres fichas iguales, un kong cuatro y una pareja dos. También necesitas 3 fan. Al cumplir ambas condiciones elige Declarar Mahjong y pulsa Enter. El catálogo de puntuación aparece después; robar una ficha adecuada no termina la mano automáticamente."
+        }
+      ]
+    },
+    {
+      "id": "table_hk_claims",
+      "title": {
+        "es": "Hong Kong — Reclamar fichas y declarar kongs"
+      },
+      "paragraphs": [
+        {
+          "es": "Cuando otro jugador descarta, la lista de respuestas muestra las acciones permitidas. Elige Pasar si no quieres la ficha. Para reclamarla, selecciona Chow, Pung, Kong o la declaración de mahjong y pulsa Enter. Solo puedes reclamar un chow al jugador inmediatamente anterior. Un pung o kong puede usar el descarte de cualquier rival."
+        },
+        {
+          "es": "Una declaración de victoria tiene prioridad sobre una combinación; pung y kong tienen prioridad sobre chow. Si varios jugadores pueden ganar con la misma ficha, gana el primero en el orden de turno después de quien descartó. Se esperan todas las respuestas necesarias. Tras reclamar chow o pung, descarta sin robar; la combinación queda expuesta."
+        },
+        {
+          "es": "Después de declarar un kong, roba una ficha de reemplazo antes de descartar. Si tienes las cuatro copias, puedes declararlas desde la lista de kongs ocultos. También puedes añadir una cuarta ficha a un pung expuesto. Antes de completarse ese kong, los rivales pueden declarar victoria con la ficha añadida."
+        },
+        {
+          "es": "Si tienes dos dragones rojos y alguien descarta otro, Pung toma la ficha y expone los tres. Luego descartas sin robar. Con bambúes 4–5 puedes reclamar Chow con 3 o 6 solo del jugador inmediatamente anterior, no de otro rival."
+        }
+      ]
+    },
+    {
+      "id": "table_hk_sets",
+      "title": {
+        "es": "Hong Kong — catálogo completo de puntuación"
+      },
+      "paragraphs": [
+        {
+          "es": "Una victoria normal requiere cuatro grupos y pareja y al menos 3 fan. Siete parejas y trece huérfanos usan otras formas. El catálogo completo de esta versión aparece a continuación; salvo restricción, admite manos abiertas y cerradas. Un chow normal aislado, pung numérico o pareja no da un bono propio."
+        },
+        {
+          "es": "Los bonos normales compatibles se suman. Los tres pequeños y grandes dragones sustituyen los bonos de sus pungs. Las manos especiales de 10 fan o más reciben solo el mayor premio especial aplicable, sin bonos normales. Una mano cerrada o cuatro pungs ocultos no tienen premio aparte. Las ocho fichas de bonificación dan 4 fan; siete parejas dan 4 fan."
+        }
+      ]
+    },
+    {
+      "id": "table_hk_fan_1",
+      "title": {
+        "es": "Hong Kong: 1 fan"
+      },
+      "paragraphs": [
+        {
+          "es": "- 1 fan — Robo propio: roba la ficha ganadora."
+        },
+        {
+          "es": "- 1 fan — Todo chows: cuatro secuencias y una pareja, que puede ser de honores."
+        },
+        {
+          "es": "- 1 fan — Pung o kong de dragones rojos."
+        },
+        {
+          "es": "- 1 fan — Pung o kong de dragones verdes."
+        },
+        {
+          "es": "- 1 fan — Pung o kong de dragones blancos."
+        },
+        {
+          "es": "- 1 fan — Pung o kong del viento propio."
+        },
+        {
+          "es": "- 1 fan — Pung o kong del viento de la ronda; si coincide con el propio, suma 2 fan en total."
+        },
+        {
+          "es": "- 1 fan — Ganar con la reposición de un kong; también cuenta el robo propio."
+        },
+        {
+          "es": "- 1 fan — Robar un kong: ganar con la ficha añadida a un pung expuesto."
+        },
+        {
+          "es": "- 1 fan — Último robo normal del muro; también cuenta el robo propio."
+        },
+        {
+          "es": "- 1 fan — Ganar con el último descarte tras agotarse el muro normal."
+        },
+        {
+          "es": "- 1 fan — Sin fichas de bonificación: ninguna flor ni estación."
+        },
+        {
+          "es": "- 1 fan — Tu flor: su número corresponde al viento propio."
+        },
+        {
+          "es": "- 1 fan — Tu estación: su número corresponde al viento propio."
+        }
+      ]
+    },
+    {
+      "id": "table_hk_fan_2",
+      "title": {
+        "es": "Hong Kong: 2 fan"
+      },
+      "paragraphs": [
+        {
+          "es": "- 2 fan — Las cuatro flores: sustituye el fan por tu flor."
+        },
+        {
+          "es": "- 2 fan — Las cuatro estaciones: sustituye el fan por tu estación."
+        }
+      ]
+    },
+    {
+      "id": "table_hk_fan_3_8",
+      "title": {
+        "es": "Hong Kong: 3–8 fan"
+      },
+      "paragraphs": [
+        {
+          "es": "- 3 fan — Todo pungs: cuatro pungs o kongs y una pareja."
+        },
+        {
+          "es": "- 3 fan — Palo mixto: un palo numérico y honores, ambos presentes."
+        },
+        {
+          "es": "- 4 fan — Siete parejas: cuatro fichas idénticas sin declarar kong pueden formar dos parejas."
+        },
+        {
+          "es": "- 5 fan — Tres pequeños dragones: dos pungs o kongs de dragones y pareja del tercero; incluye los bonos por pungs de dragones."
+        },
+        {
+          "es": "- 7 fan — Palo puro: solo bambúes, círculos o caracteres, sin honores."
+        },
+        {
+          "es": "- 8 fan — Tres grandes dragones: pungs o kongs de los tres dragones; incluye los bonos por sus pungs."
+        }
+      ]
+    },
+    {
+      "id": "table_hk_fan_special",
+      "title": {
+        "es": "Hong Kong: 10–18 fan"
+      },
+      "paragraphs": [
+        {
+          "es": "- 10 fan — Cuatro pequeños vientos: tres pungs o kongs de vientos y pareja del cuarto."
+        },
+        {
+          "es": "- 10 fan — Todo honores: mano ganadora válida formada solo por vientos y dragones."
+        },
+        {
+          "es": "- 10 fan — Todo terminales: solo unos y nueves, sin honores."
+        },
+        {
+          "es": "- 13 fan — Trece huérfanos: cada 1 y 9, los cuatro vientos y tres dragones, más una repetida para la pareja; mano cerrada."
+        },
+        {
+          "es": "- 15 fan — Cuatro grandes vientos: cuatro pungs o kongs de vientos y pareja."
+        },
+        {
+          "es": "- 15 fan — Nueve puertas: base oculta exacta 1112345678999 de un palo antes de robar o reclamar otra ficha de ese palo."
+        },
+        {
+          "es": "- 18 fan — Cuatro kongs y una pareja."
+        }
+      ]
+    },
+    {
+      "id": "table_hk_bonus",
+      "title": {
+        "es": "Hong Kong — flores y estaciones según el viento"
+      },
+      "paragraphs": [
+        {
+          "es": "Tu flor y estación dependen del viento propio, no del de la ronda. El 1 es Este, 2 Sur, 3 Oeste y 4 Norte. Una familia completa sustituye su bono por ficha propia; las dos familias puntúan por separado."
+        },
+        {
+          "es": "- Este: flor de ciruelo y primavera."
+        },
+        {
+          "es": "- Sur: flor de orquídea y verano."
+        },
+        {
+          "es": "- Oeste: flor de crisantemo y otoño."
+        },
+        {
+          "es": "- Norte: flor de bambú y invierno."
+        }
+      ]
+    },
+    {
+      "id": "table_hk_payments",
+      "title": {
+        "es": "Hong Kong — Puntuación y pagos"
+      },
+      "paragraphs": [
+        {
+          "es": "Bases de pago: 3 fan — 8 puntos; 4 — 16; 5 — 24; 6 — 32; 7 — 48; 8 o más — 64. Una mano puede superar 8 fan, pero no aumenta su base de pago."
+        },
+        {
+          "es": "Con descarte, quien descarta paga dos bases y los otros rivales una cada uno. Con robo propio, cada rival paga dos bases."
+        },
+        {
+          "es": "Las manos celestial y terrenal no se premian actualmente durante la partida. No añadas por ellas un bono de victoria inicial."
+        }
+      ]
+    },
+    {
+      "id": "table_winds",
+      "title": {
+        "es": "Hong Kong — Manos y duración de la partida"
+      },
+      "paragraphs": [
+        {
+          "es": "La partida predeterminada tiene cuatro rondas: Este, Sur, Oeste y Norte. Todos completan un período de reparto en cada una, al menos dieciséis manos. Los pagos se acumulan desde cero; una victoria de mano no garantiza ganar la partida."
+        },
+        {
+          "es": "Quien reparte repite tras su victoria o cualquier empate. Este dura al menos cuatro manos, a veces más. Cuatro rondas son Este, Sur, Oeste y Norte: al menos 16 manos. Las estaciones son bonos, no estas rondas."
+        },
+        {
+          "es": "Tras la mano consulta ganador, valor y cambios de puntos. En partidas largas todos eligen estar listos para la siguiente. El empate no cambia puntos de mano en Hong Kong. Tras las rondas elegidas gana el mayor saldo; máximos iguales empatan."
+        }
+      ]
+    },
+    {
+      "id": "table_hk_variants",
+      "title": {
+        "es": "Hong Kong — Elegir la duración"
+      },
+      "paragraphs": [
+        {
+          "es": "Elige la duración en las opciones antes de jugar. Los ajustes más cortos cambian el número de manos, no cómo se forma una mano ganadora."
+        },
+        {
+          "es": "Una mano acaba tras una victoria o empate por muro agotado. Ronda Este significa que los cuatro completan su período de reparto. Quien reparte es Este y el viento común sigue siendo Este durante esa ronda. No es un turno individual."
+        }
+      ]
+    },
+    {
+      "id": "table_riichi_aim",
+      "title": {
+        "es": "Riichi — Objetivo y condiciones de victoria"
+      },
+      "paragraphs": [
+        {
+          "es": "En la partida normal de cuatro buscas completar tu mano antes que los rivales. Suele tener cuatro grupos y pareja, pero necesita un yaku, una condición reconocida de victoria. Una forma completa sin yaku puede no ganar. Gana el mayor saldo final; el siguiente capítulo explica los términos."
+        }
+      ]
+    },
+    {
+      "id": "table_riichi_terms",
+      "title": {
+        "es": "Riichi — Significado de los términos"
+      },
+      "paragraphs": [
+        {
+          "es": "Juegas contra los demás. Formas una mano ganadora con tus fichas; no retiras parejas de un diseño como en el solitario. Tu mano es el conjunto de tus fichas. Una mano de juego va desde el reparto hasta una victoria o empate; la partida puede contener varias."
+        },
+        {
+          "es": "- Una ficha es una pieza, como bambú 5. Su tipo es el palo y número, o el viento o dragón concreto. Hay cuatro copias de cada tipo normal."
+        },
+        {
+          "es": "- Los palos son caracteres, bambúes y círculos, con números 1–9. Una secuencia no mezcla palos. Los terminales son 1 y 9; los simples son 2–8."
+        },
+        {
+          "es": "- Los honores son los vientos Este, Sur, Oeste y Norte y los dragones blanco, verde y rojo. No tienen número ni forman secuencias."
+        },
+        {
+          "es": "- Un chow o chi son tres números consecutivos de un palo: bambúes 3, 4 y 5. Bambú 3, círculo 4 y bambú 5 no sirven, ni tampoco 8, 9 y 1 del mismo palo."
+        },
+        {
+          "es": "- Un pung, también pong o pon, son tres fichas idénticas, como tres dragones rojos. Tres cincos de palos distintos no son pung."
+        },
+        {
+          "es": "- Un kong o kan son cuatro fichas idénticas. Debes declararlo con la acción de kong; tener las cuatro no lo declara. Cuenta como un grupo y permite un robo de reposición."
+        },
+        {
+          "es": "- Una pareja son dos fichas idénticas. Un grupo es chow, pung o kong. Una mano ganadora normal necesita cuatro grupos y una pareja; varias parejas o muchas fichas de un palo no bastan."
+        },
+        {
+          "es": "- El muro es la reserva de fichas para robar. Robar añade una ficha a tu mano; descartar quita una y permite a los demás reclamarla."
+        },
+        {
+          "es": "- Una mano cerrada no tiene grupos reclamados a rivales. Reclamar chow, pung o kong expuesto la abre. Los grupos de fichas propias pueden quedarse ocultos. Un kong oculto declarado no abre la mano."
+        },
+        {
+          "es": "- Una victoria por robo propio usa la ficha que acabas de robar; una victoria por descarte usa la descartada por un rival. Elige Declarar Mahjong para ganar: no descartes antes la ficha ganadora."
+        },
+        {
+          "es": "- Una espera es un tipo de ficha que completaría la mano. Con bambúes 4–5 puedes esperar 3 o 6. Tenpai significa estar a una ficha de una forma completa. Para ganar también debe cumplirse la condición de puntuación de la variante."
+        },
+        {
+          "es": "- Un yaku es una condición con nombre que permite ganar con una forma completa. Necesitas al menos uno. Un pung de dragones es yaku; una forma completa cualquiera puede no tener ninguno."
+        },
+        {
+          "es": "- Los han miden el valor de yaku y bonos. Los fu son puntos menores por grupos, pareja y espera. Juntos determinan el pago. Los fu por sí solos no sustituyen el yaku exigido."
+        },
+        {
+          "es": "- Ron es ganar con descarte ajeno; tsumo, con robo propio. Menzen significa cerrado. Menzen tsumo es ganar por robo propio con mano cerrada y constituye un yaku."
+        },
+        {
+          "es": "- Riichi declara que a tu mano cerrada le falta una ficha. Depositas 1000 puntos y obtienes un yaku, pero restringe los cambios posteriores."
+        },
+        {
+          "es": "- Dora es un tipo de ficha de bonificación indicado por un marcador. Cada copia añade han cuando ya tienes yaku. Solo dora no permite ganar."
+        },
+        {
+          "es": "- Furiten restringe ganar con descartes ajenos. Puede venir de tus descartes o de rechazar un descarte ganador. No impide ganar por robo propio."
+        },
+        {
+          "es": "- Honba es el contador de pagos extra tras empates o repeticiones. Mangan y límites superiores son niveles de pago de manos valiosas, no grupos adicionales que debas formar."
+        },
+        {
+          "es": "- El viento propio depende de quien reparte: Este para él, luego Sur, Oeste y Norte. El viento de ronda es común. Un pung de cualquiera de los dos puede puntuar; si coinciden, un grupo cumple ambas condiciones."
+        }
+      ]
+    },
+    {
+      "id": "table_riichi_start",
+      "title": {
+        "es": "Riichi — Inicio de la mano"
+      },
+      "paragraphs": [
+        {
+          "es": "Todos empiezan con 30 000 puntos. Los pagos y depósitos Riichi aceptados cambian ese saldo."
+        },
+        {
+          "es": "Quien reparte empieza con 14 fichas y descarta primero; los demás tienen 13. En un turno normal elige Robar una ficha y pulsa Enter. Recorrer la lista no roba. Si empiezas repartiendo, ya tienes la ficha adicional para descartar."
+        }
+      ]
+    },
+    {
+      "id": "table_riichi_play",
+      "title": {
+        "es": "Riichi — Tus primeros turnos"
+      },
+      "paragraphs": [
+        {
+          "es": "Antes del primer descarte, recorre tu mano con Arriba y Abajo. Busca números próximos para chows, fichas iguales para pungs y una pareja final. No marcas por separado los grupos que conservas en la mano: el juego los reconoce al declarar victoria."
+        },
+        {
+          "es": "Si estás en los campos del juego, tu nuevo turno enfoca Robar una ficha. Tras robar, el foco pasa a la ficha nueva, marcada como recién robada. No la descarta. Puedes recorrer otras fichas, conservar la nueva y descartar una antigua."
+        },
+        {
+          "es": "Para descartar, busca una ficha en la lista de descartes permitidos y pulsa Enter. Solo pierdes esa copia. Si tenías tres iguales, las otras dos permanecen."
+        },
+        {
+          "es": "Tras un descarte ajeno oirás la ficha y verás respuestas. Pasar solo significa no reclamar esa ficha; no abandona ni concede la mano. Si todos pasan, roba el siguiente jugador. Puedes pasar varias veces antes de que te toque robar."
+        },
+        {
+          "es": "El primer campo describe la situación. Después van todas las acciones disponibles: respuestas, robar, declarar Mahjong, kongs o Riichi cuando corresponda. Luego vienen tus fichas. Tab y Shift+Tab cambian de campo; las flechas eligen y Enter confirma. Las acciones no disponibles se omiten."
+        },
+        {
+          "es": "Grupos expuestos muestra los grupos declarados de todos con el nombre de su dueño. Descartes indica quién descartó cada ficha. Sirven para saber qué se ha usado y qué podrían necesitar los rivales. Consultarlos no realiza una jugada."
+        },
+        {
+          "es": "Si una ficha completa una mano apta, elige Declarar Mahjong en vez de descartarla o pasar. El juego comprueba forma y requisitos de puntuación. Si antes se agota el muro, hay empate; no gana automáticamente quien esté más cerca de completar su mano."
+        },
+        {
+          "es": "S lee los puntos actuales de todos. M indica cuántas fichas quedan por robar en el muro. Solo informan: no roban, descartan ni pasan ni revelan manos ajenas."
+        },
+        {
+          "es": "W lee el valor de una victoria válida: fan o han y fu, y los puntos ganados. Sin una victoria válida no indica el valor final de la mano. Antes de ganar en Riichi excluye las ura-dora ocultas, por lo que el valor final puede ser mayor. U lee tus grupos expuestos, Mayús+U los de los demás y R el número de mano, los vientos y la situación actual. En Riichi, I lee los indicadores y fichas dora, tu cantidad de dora, las declaraciones de Riichi, los depósitos, honba y tu restricción furiten. Estas teclas solo leen información."
+        }
+      ]
+    },
+    {
+      "id": "table_riichi_build",
+      "title": {
+        "es": "Riichi — Qué formar para ganar"
+      },
+      "paragraphs": [
+        {
+          "es": "La forma normal es cuatro grupos y una pareja. Las alternativas son siete parejas distintas y trece huérfanos. Para ganar necesitas yaku; solo dora y fu no bastan. Cuando haya victoria válida elige Declarar Mahjong y pulsa Enter. Los catálogos siguientes incluyen todos los yaku premiados y los valores de fu."
+        }
+      ]
+    },
+    {
+      "id": "table_riichi_claims",
+      "title": {
+        "es": "Riichi — Reclamar fichas y declarar kongs"
+      },
+      "paragraphs": [
+        {
+          "es": "Cuando otro jugador descarta, la lista de respuestas muestra las acciones permitidas. Elige Pasar si no quieres la ficha. Para reclamarla, selecciona Chow, Pung, Kong o la declaración de mahjong y pulsa Enter. Solo puedes reclamar un chow al jugador inmediatamente anterior. Un pung o kong puede usar el descarte de cualquier rival."
+        },
+        {
+          "es": "Una declaración de victoria tiene prioridad sobre una combinación; pung y kong tienen prioridad sobre chow. Si varios jugadores pueden ganar con la misma ficha, gana el primero en el orden de turno después de quien descartó. Se esperan todas las respuestas necesarias. Tras reclamar chow o pung, descarta sin robar; la combinación queda expuesta."
+        },
+        {
+          "es": "Después de declarar un kong, roba una ficha de reemplazo antes de descartar. Si tienes las cuatro copias, puedes declararlas desde la lista de kongs ocultos. También puedes añadir una cuarta ficha a un pung expuesto. Antes de completarse ese kong, los rivales pueden declarar victoria con la ficha añadida."
+        },
+        {
+          "es": "Abrir puede eliminar el yaku planeado. Riichi y robo propio cerrado exigen mano cerrada; los pungs de dragones puntúan abiertos. Antes de reclamar piensa qué yaku quedará."
+        }
+      ]
+    },
+    {
+      "id": "table_riichi",
+      "title": {
+        "es": "Riichi — declarar tenpai, dora y furiten"
+      },
+      "paragraphs": [
+        {
+          "es": "Si a tu mano cerrada le falta una ficha para ganar, la lista Riichi ofrece los descartes que permiten declarar que estás preparado. Elige uno y pulsa Enter. La declaración aceptada deposita 1 000 puntos en la mesa. Después debes descartar la ficha robada salvo que ganes; solo se permite un kong que conserve todas las interpretaciones exigidas. El ganador recoge los depósitos; los no reclamados pasan a la siguiente mano."
+        },
+        {
+          "es": "Furiten impide ganar por descarte si alguna ficha que completaría tu mano aparece entre tus propios descartes. Pasar una victoria válida sobre una ficha ajena también bloquea temporalmente esas victorias; tras declarar Riichi, el bloqueo dura hasta el final de la mano. Aún puedes ganar por robo propio."
+        },
+        {
+          "es": "Ejemplo de furiten: esperas bambú 3 o 6 pero antes descartaste 3. Se bloquea ganar por descarte con ambos, también con 6, no solo con la ficha descartada. Robar tú 3 o 6 aún puede ganar."
+        }
+      ]
+    },
+    {
+      "id": "table_yaku",
+      "title": {
+        "es": "Riichi — catálogo completo de yaku y han"
+      },
+      "paragraphs": [
+        {
+          "es": "Riichi requiere una mano válida y al menos un yaku. Se indican todos los yaku normales premiados en esta versión, con sus valores para mano cerrada y abierta. Un kong oculto no abre la mano. Un pung completado por el descarte ganador no se considera oculto al puntuar."
+        },
+        {
+          "es": "- Riichi: mano cerrada preparada y declaración aceptada con depósito de 1000 puntos. Solo cerrada: 1 han."
+        },
+        {
+          "es": "- Doble riichi: declaración en la primera vuelta sin interrupciones; sustituye al riichi normal. Solo cerrada: 2 han."
+        },
+        {
+          "es": "- Ippatsu: ganar en la primera vuelta sin interrupciones tras riichi. Solo cerrada: 1 han."
+        },
+        {
+          "es": "- Menzen tsumo: robo propio con mano cerrada. Solo cerrada: 1 han."
+        },
+        {
+          "es": "- Tanyao: solo números del 2 al 8, sin honores. Cerrada: 1 han; abierta: 1 han."
+        },
+        {
+          "es": "- Yakuhai: cada pung o kong de dragones por separado. Cerrada: 1 han; abierta: 1 han."
+        },
+        {
+          "es": "- Pung o kong del viento propio. Cerrada: 1 han; abierta: 1 han."
+        },
+        {
+          "es": "- Pung o kong del viento de la ronda; si coincide con el propio, 2 han en total. Cerrada: 1 han; abierta: 1 han."
+        },
+        {
+          "es": "- Haitei: ganar con el último robo normal del muro. Cerrada: 1 han; abierta: 1 han."
+        },
+        {
+          "es": "- Houtei: ganar con el último descarte. Cerrada: 1 han; abierta: 1 han."
+        },
+        {
+          "es": "- Rinshan: ganar con la reposición de un kong. Cerrada: 1 han; abierta: 1 han."
+        },
+        {
+          "es": "- Chankan: robar un kong. Cerrada: 1 han; abierta: 1 han."
+        },
+        {
+          "es": "- Pinfu: cuatro chows, pareja sin valor y espera de dos lados. Solo cerrada: 1 han."
+        },
+        {
+          "es": "- Iipeikou: dos chows idénticos de un palo. Solo cerrada: 1 han."
+        },
+        {
+          "es": "- Ryanpeikou: dos parejas de chows idénticos; sustituye a iipeikou. Solo cerrada: 3 han."
+        },
+        {
+          "es": "- Chiitoitsu: siete parejas distintas; cuatro fichas idénticas no forman dos parejas. Solo cerrada: 2 han."
+        },
+        {
+          "es": "- Toitoi: cuatro pungs o kongs y pareja. Cerrada: 2 han; abierta: 2 han."
+        },
+        {
+          "es": "- Sanankou: tres pungs o kongs ocultos; el cuarto grupo puede estar expuesto. Cerrada: 2 han; abierta: 2 han."
+        },
+        {
+          "es": "- Sankantsu: tres kongs. Cerrada: 2 han; abierta: 2 han."
+        },
+        {
+          "es": "- Shousangen: dos pungs o kongs de dragones y pareja del tercero; también cuentan ambos yakuhai. Cerrada: 2 han; abierta: 2 han."
+        },
+        {
+          "es": "- Sanshoku doujun: el mismo chow en los tres palos. Cerrada: 2 han; abierta: 1 han."
+        },
+        {
+          "es": "- Sanshoku doukou: pungs del mismo número en los tres palos. Cerrada: 2 han; abierta: 2 han."
+        },
+        {
+          "es": "- Ittsu: chows 123, 456 y 789 de un palo. Cerrada: 2 han; abierta: 1 han."
+        },
+        {
+          "es": "- Chanta: cada grupo y pareja contiene un terminal u honor, con chows y honores presentes. Cerrada: 2 han; abierta: 1 han."
+        },
+        {
+          "es": "- Junchan: cada grupo y pareja contiene un 1 o 9; hay chows y no hay honores. Cerrada: 3 han; abierta: 2 han."
+        },
+        {
+          "es": "- Honroutou: solo terminales y honores. Cerrada: 2 han; abierta: 2 han."
+        },
+        {
+          "es": "- Honitsu: un palo numérico y honores. Cerrada: 3 han; abierta: 2 han."
+        },
+        {
+          "es": "- Chinitsu: un palo numérico sin honores. Cerrada: 6 han; abierta: 5 han."
+        }
+      ]
+    },
+    {
+      "id": "table_riichi_dora",
+      "title": {
+        "es": "Riichi — han adicionales por dora"
+      },
+      "paragraphs": [
+        {
+          "es": "Las dora suman 1 han por cada ficha dora propia, solo si la mano tiene un yaku real. No son yaku. El indicador señala la siguiente ficha de su ciclo; cuenta cada copia en la mano o grupos propios. Tras un riichi aceptado, las ura-dora ocultas pueden sumarse a la victoria final; la vista previa no las revela."
+        }
+      ]
+    },
+    {
+      "id": "table_riichi_yakuman",
+      "title": {
+        "es": "Riichi — catálogo completo de yakuman"
+      },
+      "paragraphs": [
+        {
+          "es": "Cada entrada da 1 yakuman y sustituye los han y fu normales. Distintos yakuman compatibles pueden sumarse. Esta versión no duplica un yakuman por una espera especial ni por cuatro grandes vientos."
+        },
+        {
+          "es": "- 1 yakuman — Trece huérfanos: todos los terminales y honores y una ficha repetida; mano cerrada."
+        },
+        {
+          "es": "- 1 yakuman — Cuatro pungs o kongs ocultos: al ganar con descarte, este debe completar la pareja."
+        },
+        {
+          "es": "- 1 yakuman — Tres grandes dragones: pungs o kongs de los tres dragones."
+        },
+        {
+          "es": "- 1 yakuman — Cuatro grandes vientos: cuatro pungs o kongs de vientos."
+        },
+        {
+          "es": "- 1 yakuman — Cuatro pequeños vientos: tres pungs o kongs de vientos y pareja del cuarto."
+        },
+        {
+          "es": "- 1 yakuman — Todo honores: solo vientos y dragones."
+        },
+        {
+          "es": "- 1 yakuman — Todo terminales: solo unos y nueves."
+        },
+        {
+          "es": "- 1 yakuman — Todo verde: solo bambúes 2, 3, 4, 6, 8 y dragones verdes."
+        },
+        {
+          "es": "- 1 yakuman — Cuatro kongs y pareja."
+        },
+        {
+          "es": "- 1 yakuman — Nueve puertas: mano cerrada de un palo, 1112345678999 y una ficha adicional de ese palo."
+        },
+        {
+          "es": "Las manos celestial y terrenal no se premian actualmente durante la partida. No añadas por ellas un bono de victoria inicial."
+        }
+      ]
+    },
+    {
+      "id": "table_fu",
+      "title": {
+        "es": "Riichi: fu por grupos y esperas"
+      },
+      "paragraphs": [
+        {
+          "es": "Los han valoran los yaku y las bonificaciones; los fu valoran la construcción de la mano. Un chow da 0 fu. Una pareja normal también da 0; una pareja de dragones, del viento propio o del viento de ronda da 2. En este juego sigue dando 2 fu si el viento propio coincide con el de ronda."
+        },
+        {
+          "es": "El valor de pungs y kongs depende de las fichas y de si están expuestos:"
+        },
+        {
+          "es": "- Pung de simples, números 2–8: expuesto 2 fu, oculto 4 fu."
+        },
+        {
+          "es": "- Pung de terminales u honores: expuesto 4 fu, oculto 8 fu."
+        },
+        {
+          "es": "- Kong de simples: expuesto 8 fu, oculto 16 fu."
+        },
+        {
+          "es": "- Kong de terminales u honores: expuesto 16 fu, oculto 32 fu."
+        },
+        {
+          "es": "El pung completado con el descarte ganador cuenta como expuesto para los fu. Los demás pungs conservados en la mano siguen ocultos. Añadir la cuarta ficha a un pung expuesto forma un kong expuesto."
+        },
+        {
+          "es": "El cálculo normal empieza en 20 fu. Ganar por descarte con mano cerrada añade 10; ganar por robo propio añade 2. Esperar la pareja, el centro o el borde de una secuencia añade 2. Borde significa esperar 3 con 1–2, o 7 con 8–9; centro, por ejemplo, 5 con 4–6. Una espera por dos lados, como 3 o 6 con 4–5, no añade fu."
+        },
+        {
+          "es": "Redondea el total hacia arriba a decenas: 32 pasa a 40 fu. Siete parejas siempre vale 25 fu. Pinfu por robo propio vale 20 fu sin los 2 adicionales del robo. Cualquier otra mano que solo tuviera 20 recibe un mínimo de 30."
+        },
+        {
+          "es": "Por ejemplo: 20 de base, 10 por victoria cerrada por descarte, 4 por un pung oculto de cincos y 2 por pareja de dragones suman 36, que se redondea a 40 fu. Sigue haciendo falta un yaku: los fu por sí solos no permiten ganar."
+        }
+      ]
+    },
+    {
+      "id": "table_riichi_payments",
+      "title": {
+        "es": "Riichi: convertir han y fu en puntos"
+      },
+      "paragraphs": [
+        {
+          "es": "Para una victoria normal la base es fu por 2 elevado a han más 2, con límite de 2000. Con 1 han y 30 fu es 30 por 8, es decir 240. Cada pago final se redondea hacia arriba a centenas."
+        },
+        {
+          "es": "Por descarte, quien gana sin repartir recibe cuatro bases de quien descarta; quien reparte recibe seis. Por robo propio, quien no reparte recibe dos bases de quien reparte y una de cada otro jugador. Si gana quien reparte, todos pagan dos bases."
+        },
+        {
+          "es": "Con 1 han 30 fu sin bonos, quien no reparte gana 1000 por descarte, o 500 de quien reparte y 300 de cada otro rival por robo propio, total 1100. Quien reparte gana 1500 por descarte o 500 de cada rival, también 1500."
+        },
+        {
+          "es": "- Mangan: 5 han o alcanzar el límite de base; aquí también 3 han 60 fu y 4 han 30 fu. Por descarte son 8000 sin repartir o 12 000 repartiendo."
+        },
+        {
+          "es": "- Haneman: 6–7 han, respectivamente 12 000 o 18 000 por descarte."
+        },
+        {
+          "es": "- Baiman: 8–10 han, 16 000 o 24 000."
+        },
+        {
+          "es": "- Sanbaiman: 11–12 han, 24 000 o 36 000."
+        },
+        {
+          "es": "- Yakuman o al menos 13 han: 32 000 o 48 000. Varios yakuman compatibles multiplican ese pago."
+        },
+        {
+          "es": "Cada honba añade 300 al pago por descarte o 100 de cada rival por robo propio. Quien gana también recibe los depósitos de Riichi. Honba aumenta tras un empate o repetición del reparto y vuelve a cero cuando gana otro jugador."
+        }
+      ]
+    },
+    {
+      "id": "table_riichi_match",
+      "title": {
+        "es": "Riichi — Manos y duración de la partida"
+      },
+      "paragraphs": [
+        {
+          "es": "Por defecto juegan cuatro con 30 000 puntos y rondas Este y Sur. Cada uno completa su reparto en ambas: mínimo ocho manos, más con repeticiones. Los pagos y depósitos Riichi aceptados cambian los saldos durante la partida."
+        },
+        {
+          "es": "Quien reparte repite tras su victoria o un empate de muro si está en tenpai."
+        },
+        {
+          "es": "En empate de muro se transfieren 3000 puntos de noten a tenpai, salvo que todos o ninguno estén listos. Después todos confirman la siguiente mano. Se juegan las rondas elegidas; aquí un saldo negativo o líder que reparte al final no termina antes. Gana el mayor saldo; máximos iguales empatan."
+        }
+      ]
+    },
+    {
+      "id": "table_riichi_variants",
+      "title": {
+        "es": "Riichi — variante de tres y duración"
+      },
+      "paragraphs": [
+        {
+          "es": "Elige la duración en las opciones antes de jugar. Los ajustes más cortos cambian el número de manos, no cómo se forma una mano ganadora."
+        },
+        {
+          "es": "Una mano acaba con victoria o empate por muro agotado. Ronda Este da a cada uno un período de reparto: mínimo cuatro manos con cuatro o tres en sanma. Este y Sur son dos rondas: mínimo ocho o seis. Quien reparte repite tras ganar o empatar en tenpai, así que puede haber más manos."
+        },
+        {
+          "es": "Los vientos propios siguen desde quien reparte: Este, Sur, Oeste y Norte con cuatro. El de ronda sigue Este hasta completar todos el reparto, luego Sur en dos rondas. Los vientos de valor pueden cambiar. Sanma elimina caracteres 2–8 y esta versión no tiene extracción separada de Norte."
+        },
+        {
+          "es": "En sanma no puedes reclamar Chow, aunque sí formar secuencias con tus fichas."
+        },
+        {
+          "es": "En sanma el cuarto jugador ausente no paga y su parte no se redistribuye. Por eso el robo propio puede ganar menos que con cuatro jugadores. Los empates reparten 2000 entre tenpai y noten, en vez de 3000."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_aim",
+      "title": {
+        "es": "MCR — Objetivo y condiciones de victoria"
+      },
+      "paragraphs": [
+        {
+          "es": "Cuatro jugadores intentan completar primero una mano ganadora. La forma normal son cuatro grupos y pareja con al menos 8 fan sin flores. Los fan valoran patrones compatibles. Ganar una mano da un pago; gana la partida el mayor saldo acumulado."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_terms",
+      "title": {
+        "es": "MCR — Significado de los términos"
+      },
+      "paragraphs": [
+        {
+          "es": "Juegas contra los demás. Formas una mano ganadora con tus fichas; no retiras parejas de un diseño como en el solitario. Tu mano es el conjunto de tus fichas. Una mano de juego va desde el reparto hasta una victoria o empate; la partida puede contener varias."
+        },
+        {
+          "es": "- Una ficha es una pieza, como bambú 5. Su tipo es el palo y número, o el viento o dragón concreto. Hay cuatro copias de cada tipo normal."
+        },
+        {
+          "es": "- Los palos son caracteres, bambúes y círculos, con números 1–9. Una secuencia no mezcla palos. Los terminales son 1 y 9; los simples son 2–8."
+        },
+        {
+          "es": "- Los honores son los vientos Este, Sur, Oeste y Norte y los dragones blanco, verde y rojo. No tienen número ni forman secuencias."
+        },
+        {
+          "es": "- Un chow o chi son tres números consecutivos de un palo: bambúes 3, 4 y 5. Bambú 3, círculo 4 y bambú 5 no sirven, ni tampoco 8, 9 y 1 del mismo palo."
+        },
+        {
+          "es": "- Un pung, también pong o pon, son tres fichas idénticas, como tres dragones rojos. Tres cincos de palos distintos no son pung."
+        },
+        {
+          "es": "- Un kong o kan son cuatro fichas idénticas. Debes declararlo con la acción de kong; tener las cuatro no lo declara. Cuenta como un grupo y permite un robo de reposición."
+        },
+        {
+          "es": "- Una pareja son dos fichas idénticas. Un grupo es chow, pung o kong. Una mano ganadora normal necesita cuatro grupos y una pareja; varias parejas o muchas fichas de un palo no bastan."
+        },
+        {
+          "es": "- El muro es la reserva de fichas para robar. Robar añade una ficha a tu mano; descartar quita una y permite a los demás reclamarla."
+        },
+        {
+          "es": "- Una mano cerrada no tiene grupos reclamados a rivales. Reclamar chow, pung o kong expuesto la abre. Los grupos de fichas propias pueden quedarse ocultos. Un kong oculto declarado no abre la mano."
+        },
+        {
+          "es": "- Una victoria por robo propio usa la ficha que acabas de robar; una victoria por descarte usa la descartada por un rival. Elige Declarar Mahjong para ganar: no descartes antes la ficha ganadora."
+        },
+        {
+          "es": "- Una espera es un tipo de ficha que completaría la mano. Con bambúes 4–5 puedes esperar 3 o 6. Tenpai significa estar a una ficha de una forma completa. Para ganar también debe cumplirse la condición de puntuación de la variante."
+        },
+        {
+          "es": "- MCR significa Mahjong Competition Rules. Los fan miden patrones puntuables. Necesitas al menos 8 fan antes de los bonos de flores. Luego sirven para calcular pagos; no son tu saldo total de partida."
+        },
+        {
+          "es": "- Un patrón describe una característica de la mano o sus grupos. Algunos se combinan; otros incluyen uno menor y excluyen sus puntos extra. No sumes todos los nombres que parezcan encajar."
+        },
+        {
+          "es": "- Las flores y estaciones se exponen y reponen automáticamente. Cada una añade 1 fan a una victoria válida, pero no ayuda a alcanzar los 8. Siete fan y una flor no permiten ganar."
+        },
+        {
+          "es": "- El viento propio es tu función respecto a quien reparte; el de ronda es común. Un pung de cualquiera de esos vientos puede puntuar. Las estaciones son bonos, no las cuatro rondas de vientos."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_start",
+      "title": {
+        "es": "MCR — Inicio de la mano"
+      },
+      "paragraphs": [
+        {
+          "es": "Los saldos empiezan en cero; los pagos ganados suman puntos y los perdidos los restan."
+        },
+        {
+          "es": "Quien reparte empieza con 14 fichas y descarta primero; los demás tienen 13. En un turno normal elige Robar una ficha y pulsa Enter. Recorrer la lista no roba. Si empiezas repartiendo, ya tienes la ficha adicional para descartar."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_play",
+      "title": {
+        "es": "MCR — Tus primeros turnos"
+      },
+      "paragraphs": [
+        {
+          "es": "Antes del primer descarte, recorre tu mano con Arriba y Abajo. Busca números próximos para chows, fichas iguales para pungs y una pareja final. No marcas por separado los grupos que conservas en la mano: el juego los reconoce al declarar victoria."
+        },
+        {
+          "es": "Si estás en los campos del juego, tu nuevo turno enfoca Robar una ficha. Tras robar, el foco pasa a la ficha nueva, marcada como recién robada. No la descarta. Puedes recorrer otras fichas, conservar la nueva y descartar una antigua."
+        },
+        {
+          "es": "Para descartar, busca una ficha en la lista de descartes permitidos y pulsa Enter. Solo pierdes esa copia. Si tenías tres iguales, las otras dos permanecen."
+        },
+        {
+          "es": "Tras un descarte ajeno oirás la ficha y verás respuestas. Pasar solo significa no reclamar esa ficha; no abandona ni concede la mano. Si todos pasan, roba el siguiente jugador. Puedes pasar varias veces antes de que te toque robar."
+        },
+        {
+          "es": "El primer campo describe la situación. Después van todas las acciones disponibles: respuestas, robar, declarar Mahjong, kongs o Riichi cuando corresponda. Luego vienen tus fichas. Tab y Shift+Tab cambian de campo; las flechas eligen y Enter confirma. Las acciones no disponibles se omiten."
+        },
+        {
+          "es": "Grupos expuestos muestra los grupos declarados de todos con el nombre de su dueño. Descartes indica quién descartó cada ficha. Sirven para saber qué se ha usado y qué podrían necesitar los rivales. Consultarlos no realiza una jugada."
+        },
+        {
+          "es": "Si una ficha completa una mano apta, elige Declarar Mahjong en vez de descartarla o pasar. El juego comprueba forma y requisitos de puntuación. Si antes se agota el muro, hay empate; no gana automáticamente quien esté más cerca de completar su mano."
+        },
+        {
+          "es": "S lee los puntos actuales de todos. M indica cuántas fichas quedan por robar en el muro. Solo informan: no roban, descartan ni pasan ni revelan manos ajenas."
+        },
+        {
+          "es": "W lee el valor de una victoria válida: fan o han y fu, y los puntos ganados. Sin una victoria válida no indica el valor final de la mano. Antes de ganar en Riichi excluye las ura-dora ocultas, por lo que el valor final puede ser mayor. U lee tus grupos expuestos, Mayús+U los de los demás y R el número de mano, los vientos y la situación actual. En Riichi, I lee los indicadores y fichas dora, tu cantidad de dora, las declaraciones de Riichi, los depósitos, honba y tu restricción furiten. Estas teclas solo leen información."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_build",
+      "title": {
+        "es": "MCR — Qué formar para ganar"
+      },
+      "paragraphs": [
+        {
+          "es": "La forma normal es cuatro grupos y una pareja; MCR también permite siete parejas, trece huérfanos y las manos tejidas del catálogo. Necesitas al menos 8 fan sin flores. Al cumplir las condiciones elige Declarar Mahjong y pulsa Enter. Cada entrada indica nombre, valor y condición de exposición."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_claims",
+      "title": {
+        "es": "MCR — Reclamar fichas y declarar kongs"
+      },
+      "paragraphs": [
+        {
+          "es": "Cuando otro jugador descarta, la lista de respuestas muestra las acciones permitidas. Elige Pasar si no quieres la ficha. Para reclamarla, selecciona Chow, Pung, Kong o la declaración de mahjong y pulsa Enter. Solo puedes reclamar un chow al jugador inmediatamente anterior. Un pung o kong puede usar el descarte de cualquier rival."
+        },
+        {
+          "es": "Una declaración de victoria tiene prioridad sobre una combinación; pung y kong tienen prioridad sobre chow. Si varios jugadores pueden ganar con la misma ficha, gana el primero en el orden de turno después de quien descartó. Se esperan todas las respuestas necesarias. Tras reclamar chow o pung, descarta sin robar; la combinación queda expuesta."
+        },
+        {
+          "es": "Después de declarar un kong, roba una ficha de reemplazo antes de descartar. Si tienes las cuatro copias, puedes declararlas desde la lista de kongs ocultos. También puedes añadir una cuarta ficha a un pung expuesto. Antes de completarse ese kong, los rivales pueden declarar victoria con la ficha añadida."
+        },
+        {
+          "es": "Si tienes dos dragones blancos y se descarta otro, Pung los expone y asegura un patrón de 2 fan. El resto de la mano aún debe llegar a 8. Reclamar cambia los patrones de mano cerrada disponibles. Que Pung esté disponible no garantiza el mínimo futuro."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_sets",
+      "title": {
+        "es": "MCR — cómo leer el catálogo de 81 entradas"
+      },
+      "paragraphs": [
+        {
+          "es": "Las siguientes 81 entradas describen los elementos puntuables de MCR. Necesitas una forma válida y al menos 8 fan sin flores. Un kong también cumple un requisito de pung del mismo tipo. Los palos numéricos son caracteres, círculos y bambúes; los honores son vientos y dragones."
+        },
+        {
+          "es": "Una mano cerrada no tiene grupos reclamados de descartes; declarar un kong oculto no la abre. Un pung completado por el descarte ganador se considera expuesto; los demás pungs conservados siguen ocultos. La base tejida usa 147 de un palo, 258 de otro y 369 del tercero, con cualquier asignación de palos."
+        },
+        {
+          "es": "No sumes todos los nombres coincidentes sin comprobar las exclusiones. Un patrón mayor puede incluir otro menor y no se pueden reutilizar libremente los mismos grupos para bonos compuestos. El juego selecciona patrones compatibles. Los números de las exclusiones remiten al catálogo MCR, no a una secuencia de jugadas."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_fan_88",
+      "title": {
+        "es": "MCR: 88 fan"
+      },
+      "paragraphs": [
+        {
+          "es": "- MCR 1: 88 fan — Cuatro grandes vientos: cuatro pungs de vientos. Mano abierta o cerrada."
+        },
+        {
+          "es": "- MCR 2: 88 fan — Tres grandes dragones: tres pungs de dragones. Mano abierta o cerrada."
+        },
+        {
+          "es": "- MCR 3: 88 fan — Todo verde: solo bambúes 2, 3, 4, 6, 8 y dragones verdes. Mano abierta o cerrada."
+        },
+        {
+          "es": "- MCR 4: 88 fan — Nueve puertas: base oculta 1112345678999 de un palo, completada con otra ficha de ese palo. Solo mano cerrada."
+        },
+        {
+          "es": "- MCR 5: 88 fan — Cuatro kongs. Mano abierta o cerrada."
+        },
+        {
+          "es": "- MCR 6: 88 fan — Siete parejas consecutivas de un palo. Solo mano cerrada."
+        },
+        {
+          "es": "- MCR 7: 88 fan — Trece huérfanos: todos los terminales y honores distintos y una ficha repetida para la pareja. Solo mano cerrada."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_fan_64",
+      "title": {
+        "es": "MCR: 64 fan"
+      },
+      "paragraphs": [
+        {
+          "es": "- MCR 8: 64 fan — Todo terminales: solo unos y nueves. Mano abierta o cerrada."
+        },
+        {
+          "es": "- MCR 9: 64 fan — Cuatro pequeños vientos: tres pungs de vientos y pareja del cuarto. Mano abierta o cerrada."
+        },
+        {
+          "es": "- MCR 10: 64 fan — Tres pequeños dragones: dos pungs de dragones y pareja del tercero. Mano abierta o cerrada."
+        },
+        {
+          "es": "- MCR 11: 64 fan — Todo honores: solo vientos y dragones. Mano abierta o cerrada."
+        },
+        {
+          "es": "- MCR 12: 64 fan — Cuatro pungs ocultos. Los cuatro pungs deben estar ocultos."
+        },
+        {
+          "es": "- MCR 13: 64 fan — Chows terminales puros: 123, 123, 789, 789 y pareja 55 del mismo palo. Mano abierta o cerrada."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_fan_48",
+      "title": {
+        "es": "MCR: 48 fan"
+      },
+      "paragraphs": [
+        {
+          "es": "- MCR 14: 48 fan — Cuatro chows idénticos de un palo. Mano abierta o cerrada."
+        },
+        {
+          "es": "- MCR 15: 48 fan — Cuatro pungs numéricos consecutivos de un palo. Mano abierta o cerrada."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_fan_32",
+      "title": {
+        "es": "MCR: 32 fan"
+      },
+      "paragraphs": [
+        {
+          "es": "- MCR 16: 32 fan — Cuatro chows desplazados de un palo: todos los saltos de 1 o todos de 2. Mano abierta o cerrada."
+        },
+        {
+          "es": "- MCR 17: 32 fan — Tres kongs. Mano abierta o cerrada."
+        },
+        {
+          "es": "- MCR 18: 32 fan — Solo terminales y honores, con ambos tipos presentes. Mano abierta o cerrada."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_fan_24",
+      "title": {
+        "es": "MCR: 24 fan"
+      },
+      "paragraphs": [
+        {
+          "es": "- MCR 19: 24 fan — Siete parejas. Solo mano cerrada."
+        },
+        {
+          "es": "- MCR 20: 24 fan — Honores y fichas tejidas mayores: los siete honores y siete fichas distintas de una serie tejida. Solo mano cerrada."
+        },
+        {
+          "es": "- MCR 21: 24 fan — Todo pungs pares: pungs o kongs y pareja, solo con 2, 4, 6 y 8. Mano abierta o cerrada."
+        },
+        {
+          "es": "- MCR 22: 24 fan — Palo puro: un solo palo sin honores. Mano abierta o cerrada."
+        },
+        {
+          "es": "- MCR 23: 24 fan — Tres chows idénticos de un palo. Mano abierta o cerrada."
+        },
+        {
+          "es": "- MCR 24: 24 fan — Tres pungs numéricos consecutivos de un palo. Mano abierta o cerrada."
+        },
+        {
+          "es": "- MCR 25: 24 fan — Solo números del 7 al 9. Mano abierta o cerrada."
+        },
+        {
+          "es": "- MCR 26: 24 fan — Solo números del 4 al 6. Mano abierta o cerrada."
+        },
+        {
+          "es": "- MCR 27: 24 fan — Solo números del 1 al 3. Mano abierta o cerrada."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_fan_16",
+      "title": {
+        "es": "MCR: 16 fan"
+      },
+      "paragraphs": [
+        {
+          "es": "- MCR 28: 16 fan — Escalera pura: 123, 456 y 789 de un palo. Mano abierta o cerrada."
+        },
+        {
+          "es": "- MCR 29: 16 fan — Chows terminales de tres palos: 123 y 789 en cada uno de dos palos, pareja 55 en el tercero. Mano abierta o cerrada."
+        },
+        {
+          "es": "- MCR 30: 16 fan — Tres chows desplazados de un palo, con saltos iguales de 1 o 2. Mano abierta o cerrada."
+        },
+        {
+          "es": "- MCR 31: 16 fan — Cada grupo y la pareja contienen un cinco. Mano abierta o cerrada."
+        },
+        {
+          "es": "- MCR 32: 16 fan — Tres pungs del mismo número, uno de cada palo. Mano abierta o cerrada."
+        },
+        {
+          "es": "- MCR 33: 16 fan — Tres pungs ocultos. Estos tres pungs ocultos; el cuarto grupo puede estar expuesto."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_fan_12",
+      "title": {
+        "es": "MCR: 12 fan"
+      },
+      "paragraphs": [
+        {
+          "es": "- MCR 34: 12 fan — Honores y fichas tejidas menores: 14 fichas distintas elegidas entre los siete honores y nueve fichas tejidas. Solo mano cerrada."
+        },
+        {
+          "es": "- MCR 35: 12 fan — Escalera tejida: 147, 258 y 369, cada grupo de un palo distinto, más un grupo y una pareja. Las nueve fichas tejidas ocultas; el grupo adicional puede estar expuesto."
+        },
+        {
+          "es": "- MCR 36: 12 fan — Solo números del 6 al 9. Mano abierta o cerrada."
+        },
+        {
+          "es": "- MCR 37: 12 fan — Solo números del 1 al 4. Mano abierta o cerrada."
+        },
+        {
+          "es": "- MCR 38: 12 fan — Tres pungs de vientos distintos. Mano abierta o cerrada."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_fan_8",
+      "title": {
+        "es": "MCR: 8 fan"
+      },
+      "paragraphs": [
+        {
+          "es": "- MCR 39: 8 fan — Escalera mixta: 123, 456 y 789, cada chow de un palo distinto. Mano abierta o cerrada."
+        },
+        {
+          "es": "- MCR 40: 8 fan — Fichas reversibles: círculos 1 a 5, 8, 9; bambúes 2, 4, 5, 6, 8, 9; dragón blanco. Mano abierta o cerrada."
+        },
+        {
+          "es": "- MCR 41: 8 fan — Tres chows idénticos, uno de cada palo. Mano abierta o cerrada."
+        },
+        {
+          "es": "- MCR 42: 8 fan — Tres pungs numéricos consecutivos, cada uno de un palo distinto. Mano abierta o cerrada."
+        },
+        {
+          "es": "- MCR 43: 8 fan — Mano de pollo: ningún otro elemento puntuable salvo flores; mano abierta ganada con descarte. Mano abierta; victoria con descarte."
+        },
+        {
+          "es": "- MCR 44: 8 fan — Ganar con el último robo normal del muro. Mano abierta o cerrada."
+        },
+        {
+          "es": "- MCR 45: 8 fan — Ganar con el descarte posterior al último robo normal del muro. Mano abierta o cerrada."
+        },
+        {
+          "es": "- MCR 46: 8 fan — Ganar con la ficha de reposición de un kong, no de una flor. Mano abierta o cerrada."
+        },
+        {
+          "es": "- MCR 47: 8 fan — Robar un kong: ganar con la ficha añadida a un pung expuesto. Mano abierta o cerrada."
+        },
+        {
+          "es": "- MCR 48: 8 fan — Dos kongs ocultos. Ambos kongs ocultos; los demás grupos pueden estar expuestos."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_fan_6",
+      "title": {
+        "es": "MCR: 6 fan"
+      },
+      "paragraphs": [
+        {
+          "es": "- MCR 49: 6 fan — Todo pungs: cuatro pungs o kongs y una pareja. Mano abierta o cerrada."
+        },
+        {
+          "es": "- MCR 50: 6 fan — Palo mixto: un palo numérico y honores, ambos presentes. Mano abierta o cerrada."
+        },
+        {
+          "es": "- MCR 51: 6 fan — Tres chows desplazados sucesivamente en 1, cada uno de un palo distinto. Mano abierta o cerrada."
+        },
+        {
+          "es": "- MCR 52: 6 fan — Todos los tipos: los tres palos, al menos un viento y un dragón. Mano abierta o cerrada."
+        },
+        {
+          "es": "- MCR 53: 6 fan — Mano expuesta: cuatro grupos tomados de descartes y pareja completada con descarte; sin kong oculto. Mano abierta; victoria con descarte."
+        },
+        {
+          "es": "- MCR 54: 6 fan — Dos pungs de dragones. Mano abierta o cerrada."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_fan_4",
+      "title": {
+        "es": "MCR: 4 fan"
+      },
+      "paragraphs": [
+        {
+          "es": "- MCR 55: 4 fan — Mano exterior: cada grupo y la pareja contienen un terminal o un honor. Mano abierta o cerrada."
+        },
+        {
+          "es": "- MCR 56: 4 fan — Mano completamente oculta ganada por robo propio. Solo mano cerrada."
+        },
+        {
+          "es": "- MCR 57: 4 fan — Dos kongs expuestos. Ambos kongs expuestos."
+        },
+        {
+          "es": "- MCR 58: 4 fan — Último ejemplar: las otras tres fichas idénticas ya están visibles públicamente. Mano abierta o cerrada."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_fan_2",
+      "title": {
+        "es": "MCR: 2 fan"
+      },
+      "paragraphs": [
+        {
+          "es": "- MCR 59: 2 fan — Pung de dragones. Mano abierta o cerrada."
+        },
+        {
+          "es": "- MCR 60: 2 fan — Pung del viento de la ronda. Mano abierta o cerrada."
+        },
+        {
+          "es": "- MCR 61: 2 fan — Pung del viento propio. Mano abierta o cerrada."
+        },
+        {
+          "es": "- MCR 62: 2 fan — Mano oculta ganada con descarte; se permiten kongs ocultos. Solo mano cerrada."
+        },
+        {
+          "es": "- MCR 63: 2 fan — Todo chows: cuatro chows y una pareja numérica, sin honores. Mano abierta o cerrada."
+        },
+        {
+          "es": "- MCR 64: 2 fan — Cuatro fichas idénticas usadas fuera de un kong declarado. Mano abierta o cerrada. Por cada tipo de ficha por separado."
+        },
+        {
+          "es": "- MCR 65: 2 fan — Dos pungs del mismo número en palos distintos. Mano abierta o cerrada."
+        },
+        {
+          "es": "- MCR 66: 2 fan — Dos pungs ocultos. Estos dos pungs ocultos; los demás grupos pueden estar expuestos."
+        },
+        {
+          "es": "- MCR 67: 2 fan — Un kong oculto. Este kong oculto; los demás grupos pueden estar expuestos."
+        },
+        {
+          "es": "- MCR 68: 2 fan — Todo simples: solo números del 2 al 8, sin honores. Mano abierta o cerrada."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_fan_1",
+      "title": {
+        "es": "MCR: 1 fan"
+      },
+      "paragraphs": [
+        {
+          "es": "- MCR 69: 1 fan — Dos chows idénticos de un palo. Mano abierta o cerrada."
+        },
+        {
+          "es": "- MCR 70: 1 fan — Dos chows iguales en palos distintos. Mano abierta o cerrada."
+        },
+        {
+          "es": "- MCR 71: 1 fan — Escalera corta: dos chows que forman seis números consecutivos de un palo. Mano abierta o cerrada."
+        },
+        {
+          "es": "- MCR 72: 1 fan — Dos chows terminales: 123 y 789 de un palo. Mano abierta o cerrada."
+        },
+        {
+          "es": "- MCR 73: 1 fan — Pung de unos, nueves o un viento que no sea el propio ni el de la ronda. Mano abierta o cerrada."
+        },
+        {
+          "es": "- MCR 74: 1 fan — Un kong expuesto. Este kong expuesto."
+        },
+        {
+          "es": "- MCR 75: 1 fan — Falta un palo: hay exactamente dos palos numéricos y el tercero está ausente; se permiten honores. Mano abierta o cerrada."
+        },
+        {
+          "es": "- MCR 76: 1 fan — Sin honores. Mano abierta o cerrada."
+        },
+        {
+          "es": "- MCR 77: 1 fan — Espera de borde: 12 para 3 u 89 para 7; único tipo de ficha ganadora. Mano abierta o cerrada."
+        },
+        {
+          "es": "- MCR 78: 1 fan — Espera cerrada: ficha central, como 24 para 3; único tipo de ficha ganadora. Mano abierta o cerrada."
+        },
+        {
+          "es": "- MCR 79: 1 fan — Espera de pareja: el único tipo de ficha ganadora completa la pareja. Mano abierta o cerrada."
+        },
+        {
+          "es": "- MCR 80: 1 fan — Robo propio: robar la ficha ganadora. Mano abierta o cerrada."
+        },
+        {
+          "es": "- MCR 81: 1 fan — Cada flor o estación: un punto adicional, fuera del mínimo de ocho fan. Mano abierta o cerrada."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_mixed_kongs",
+      "title": {
+        "es": "MCR — dos kongs mixtos: 6 fan"
+      },
+      "paragraphs": [
+        {
+          "es": "Dos kongs mixtos — 6 fan: uno expuesto y uno oculto. Sustituye los bonos individuales de kong. Esta versión distingue esa combinación además de las 81 entradas habituales."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_exclusions",
+      "title": {
+        "es": "MCR — bonos incluidos en patrones mayores"
+      },
+      "paragraphs": [
+        {
+          "es": "No sumes todos los nombres coincidentes sin comprobar las exclusiones. Un patrón mayor puede incluir otro menor y no se pueden reutilizar libremente los mismos grupos para bonos compuestos. El juego selecciona patrones compatibles. Los números de las exclusiones remiten al catálogo MCR, no a una secuencia de jugadas."
+        },
+        {
+          "es": "- No añadas a la entrada 1: 9, 38, 49, 60, 61, 73."
+        },
+        {
+          "es": "- No añadas a la entrada 2: 10, 54, 59."
+        },
+        {
+          "es": "- No añadas a la entrada 4: 22, 62, 73, 76."
+        },
+        {
+          "es": "- No añadas a la entrada 5: 17, 48, 49, 57, 67, 74, 79."
+        },
+        {
+          "es": "- No añadas a la entrada 6: 19, 22, 62, 76, 79."
+        },
+        {
+          "es": "- No añadas a la entrada 7: 18, 52, 62, 79."
+        },
+        {
+          "es": "- No añadas a la entrada 8: 18, 49, 55, 73, 76."
+        },
+        {
+          "es": "- No añadas a la entrada 9: 38, 73."
+        },
+        {
+          "es": "- No añadas a la entrada 10: 54, 59."
+        },
+        {
+          "es": "- No añadas a la entrada 11: 18, 49, 55, 73."
+        },
+        {
+          "es": "- No añadas a la entrada 12: 33, 49, 62, 66."
+        },
+        {
+          "es": "- No añadas a la entrada 13: 19, 22, 63, 69, 72, 76."
+        },
+        {
+          "es": "- No añadas a la entrada 14: 23, 64, 69."
+        },
+        {
+          "es": "- No añadas a la entrada 15: 24, 49."
+        },
+        {
+          "es": "- No añadas a la entrada 16: 30, 71."
+        },
+        {
+          "es": "- No añadas a la entrada 17: 48, 57, 67, 74."
+        },
+        {
+          "es": "- No añadas a la entrada 18: 49, 55, 73."
+        },
+        {
+          "es": "- No añadas a la entrada 19: 62, 79."
+        },
+        {
+          "es": "- No añadas a la entrada 20: 34, 52, 62."
+        },
+        {
+          "es": "- No añadas a la entrada 21: 49, 68, 76."
+        },
+        {
+          "es": "- No añadas a la entrada 22: 76."
+        },
+        {
+          "es": "- No añadas a la entrada 23: 69."
+        },
+        {
+          "es": "- No añadas a la entrada 25: 36, 76."
+        },
+        {
+          "es": "- No añadas a la entrada 26: 68, 76."
+        },
+        {
+          "es": "- No añadas a la entrada 27: 37, 76."
+        },
+        {
+          "es": "- No añadas a la entrada 29: 63, 69, 70, 72, 76."
+        },
+        {
+          "es": "- No añadas a la entrada 31: 68, 76."
+        },
+        {
+          "es": "- No añadas a la entrada 33: 66."
+        },
+        {
+          "es": "- No añadas a la entrada 34: 52, 62."
+        },
+        {
+          "es": "- No añadas a la entrada 36: 76."
+        },
+        {
+          "es": "- No añadas a la entrada 37: 76."
+        },
+        {
+          "es": "- No añadas a la entrada 40: 75."
+        },
+        {
+          "es": "- No añadas a la entrada 44: 80."
+        },
+        {
+          "es": "- No añadas a la entrada 46: 80."
+        },
+        {
+          "es": "- No añadas a la entrada 47: 58."
+        },
+        {
+          "es": "- No añadas a la entrada 48: 57, 66, 67, 74."
+        },
+        {
+          "es": "- No añadas a la entrada 53: 62, 79."
+        },
+        {
+          "es": "- No añadas a la entrada 54: 59."
+        },
+        {
+          "es": "- No añadas a la entrada 56: 62, 80."
+        },
+        {
+          "es": "- No añadas a la entrada 57: 67, 74."
+        },
+        {
+          "es": "- No añadas a la entrada 63: 76."
+        },
+        {
+          "es": "- No añadas a la entrada 68: 76."
+        },
+        {
+          "es": "Tres pungs de vientos (38) excluyen el punto por viento sin valor (73) solo para esos mismos pungs. Otros pungs independientes pueden puntuar."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_payments",
+      "title": {
+        "es": "MCR — Puntuación y pagos"
+      },
+      "paragraphs": [
+        {
+          "es": "Cada rival paga 8 puntos de base. Con descarte, quien descarta añade el valor de la mano con flores; con robo propio lo añaden todos los rivales. Cada flor o estación suma 1 fan al pago, no al mínimo necesario de 8 fan."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_match",
+      "title": {
+        "es": "MCR — Manos y duración de la partida"
+      },
+      "paragraphs": [
+        {
+          "es": "La partida predeterminada tiene cuatro rondas y exactamente dieciséis manos desde saldo cero. Este, Sur, Oeste y Norte duran cuatro cada una. El reparto siempre cambia, sin repetir por victoria del repartidor ni empate."
+        },
+        {
+          "es": "El viento propio cambia con quien reparte; el de ronda solo tras los cuatro períodos. Eso cambia qué vientos puntúan. Las estaciones siguen siendo bonos separados. Consulta resultado y saldo tras cada mano; todos deben confirmar la siguiente."
+        },
+        {
+          "es": "Un empate no da puntos de mano en MCR. Tras dieciséis manos gana el mayor saldo; máximos iguales empatan. Varias victorias baratas pueden no compensar una derrota cara. Ganar una mano y la partida son objetivos distintos."
+        }
+      ]
+    },
+    {
+      "id": "table_mcr_variants",
+      "title": {
+        "es": "MCR — Elegir la duración"
+      },
+      "paragraphs": [
+        {
+          "es": "Elige la duración en las opciones antes de jugar. Los ajustes más cortos cambian el número de manos, no cómo se forma una mano ganadora."
+        },
+        {
+          "es": "Una mano termina con victoria o empate de muro. Cuatro rondas son dieciséis manos: cuatro de viento Este, cuatro Sur, cuatro Oeste y cuatro Norte. Cada jugador reparte una vez en cada ronda. El reparto siempre avanza, incluso tras ganar o empatar, sin repeticiones que alarguen esas dieciséis."
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "title": {
+        "es": "Referencia de teclado"
+      },
+      "paragraphs": [
+        {
+          "es": "Tab: campo siguiente."
+        },
+        {
+          "es": "Shift+Tab: campo anterior."
+        },
+        {
+          "es": "Arriba/Abajo: elegir ficha o acción en una lista."
+        },
+        {
+          "es": "Enter: confirmar acción o descarte."
+        },
+        {
+          "es": "S: leer puntos actuales de todos."
+        },
+        {
+          "es": "M: fichas restantes del muro; en Solitario, del diseño."
+        },
+        {
+          "es": "Izquierda/Derecha (solitario): cambiar columna."
+        },
+        {
+          "es": "Arriba/Abajo (solitario): cambiar fila."
+        },
+        {
+          "es": "1 (solitario): capa inferior."
+        },
+        {
+          "es": "2 (solitario): segunda capa de Terrazas."
+        },
+        {
+          "es": "3 (solitario): capa superior de Terrazas."
+        },
+        {
+          "es": "D (solitario): leer capa, fila y columna."
+        },
+        {
+          "es": "Enter (solitario): marcar primera ficha o retirar la segunda coincidente."
+        },
+        {
+          "es": "Escape (solitario): cancelar selección."
+        },
+        {
+          "es": "D (juegos de mesa): leer la ficha pendiente de tu respuesta."
+        },
+        {
+          "es": "W (juegos de mesa): valor de una victoria válida y puntos ganados."
+        },
+        {
+          "es": "U (juegos de mesa): tus grupos expuestos."
+        },
+        {
+          "es": "Mayús+U (juegos de mesa): grupos expuestos de los demás jugadores."
+        },
+        {
+          "es": "R (juegos de mesa): número de mano, vientos y situación actual."
+        },
+        {
+          "es": "I (Riichi): dora, declaraciones, depósitos, honba y tu furiten."
+        }
+      ]
+    }
+  ],
+  "option_chapters": {
+    "variant": "table_aim",
+    "layout": "layout",
+    "riichi_seats": "table_riichi_variants",
+    "hong_kong_winds": "table_hk_variants",
+    "riichi_winds": "table_riichi_variants",
+    "mcr_winds": "table_mcr_variants",
+    "fan_progress": "table_aim"
+  }
+}

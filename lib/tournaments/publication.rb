@@ -21,9 +21,10 @@ module GameRoomTournaments
     MAX_INTEGER = (2**63) - 1
 
     class Invalid < ArgumentError
-      attr_reader :code
-      def initialize(code)
+      attr_reader :code, :details
+      def initialize(code, **details)
         @code = code
+        @details = details.freeze
         super(code.to_s)
       end
     end
@@ -198,6 +199,7 @@ module GameRoomTournaments
       schedule = Data.copy({ 'windows' => draft['windows'] })
       optional = draft.key?('starts_at')
       schedule.merge!('starts_at' => draft['starts_at'], 'deadline_at' => draft.fetch('deadline_at', 0)) if optional
+      schedule['daily_hours']=Data.copy(draft['daily_hours']) if optional && draft['daily_hours']
       row = Data.copy({ 'publication_key' => publication_key, 'schema_version' => optional ? 2 : 1,
         'title' => draft['name'], 'game' => draft['game_id'], 'rules' => rules,
         'settings_json' => JSON.generate(settings), 'schedule_json' => JSON.generate(schedule),
@@ -291,8 +293,9 @@ module GameRoomTournaments
         same_type = defaults.key?(key) && (prototype.class == value.class ||
           ([true, false].include?(prototype) && [true, false].include?(value)))
         seats = key == 'team_seats' && Array === value && value.all? { |seat| Integer === seat }
-        extra = game.tournament_extra_option_valid?(key, value, options: options)
-        raise Invalid, :invalid_options unless same_type || seats || extra
+        unless same_type || seats || game.tournament_extra_option_valid?(key, value, options: options)
+          raise Invalid, :invalid_options
+        end
       end
       normalized = Data.copy(game.normalize_options(options))
       unchanged = options.all? do |key, value|

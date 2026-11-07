@@ -32,7 +32,8 @@ module GameRoomTournaments
         display['knockout']=candidate['knockout'].slice('round','seeds','players_per_match') if candidate['knockout']
         display['knockout']['qualification']=true if candidate.dig('knockout','qualification')
         history << {'candidate'=>display,'view'=>{'standings'=>view['standings'],
-          'results'=>view['results'].map{|receipt|receipt.slice('kind','match_id','leg','summary')}}}
+          'results'=>view['results'].map{|receipt|receipt.slice('kind','match_id','leg','summary','decision','organizer')}}}
+        history.last['view']['settled_without_play']=view['settled_without_play'] if view['settled_without_play']
         history.last['view']['progress_times']=view['progress_times'] if view['progress_times']
         raise Publication::Invalid,:phase_read_limit if JSON.generate(history).bytesize>1_048_576
         candidate=stored.fetch('candidate')
@@ -63,14 +64,15 @@ module GameRoomTournaments
       archive(parent,root).publish(intent_id:'server-sporting-phase-v1:'+retained['operation_key'],document:document,anchor:retained)
       current
     end
-    def reconcile(id)
+    def reconcile(id,completed_only:false)
       check!
       record=@journal.fetch(id)
       raise OperationJournal::Invalid,:missing_plan_operation unless record
       document=StrictJson.parse(record['values']['document_json'],max_nesting:12)
       root=root!
       parent=find_parent(root,document['parent_schedule_id'])
-      archive(parent,root).resume(id)
+      writer=archive(parent,root)
+      completed_only ? writer.reconcile(id) : writer.resume(id)
     end
     private
     def find_parent(root,wanted)

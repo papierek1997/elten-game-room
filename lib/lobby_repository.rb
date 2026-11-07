@@ -91,24 +91,24 @@ class LobbyRepository
     return snapshot == nil ? nil : native_snapshot(snapshot)
   end
 
-  def create_table(name:, game:, owner:, game_options: "{}", private_table: false, resume_save_id: nil, bot_count: 0, bot_names: nil, tournament_match: nil)
+  def create_table(name:, game:, owner:, game_options: "{}", private_table: false, resume_save_id: nil, bot_count: 0, bot_names: nil, tournament_match: nil, history_capacity: nil, creation_guard: nil)
     clean_name = normalized_name(name)
     raise ArgumentError, "Invalid table name" if !valid_table_name?(clean_name)
 
-    existing = current_table_for(owner)
-    return CreateResult.new(table: existing, created: false) if existing != nil
-
-    table = @transport.create_room(
+    room_arguments = {
       name: clean_name,
       game: game,
       owner: owner,
       game_options: game_options,
       capacity: DEFAULT_ROOM_CAPACITY,
       private_table: private_table, resume_save_id: resume_save_id, bot_count: bot_count, bot_names: bot_names,
+      **(creation_guard ? {creation_guard: creation_guard} : {}),
       **(tournament_match ? {tournament_match: tournament_match} : {})
-    )
+    }
+    room_arguments[:stack_entries] = history_capacity unless history_capacity.nil?
+    table = @transport.create_room(**room_arguments)
     append_activity(table, "created", actor: owner, table_users: [owner])
-    return CreateResult.new(table: table, created: true)
+    CreateResult.new(table: table, created: true)
   end
 
   def join_table(row, user, announce: true)
@@ -141,8 +141,7 @@ class LobbyRepository
     if owner_of(snapshot.table).casecmp(user.to_s) == 0
       successor = successor_for(snapshot, user)
       unless successor
-        @transport.deactivate_table(table_id: table_id(snapshot.table))
-        return :closed
+        return @transport.deactivate_table(table_id: table_id(snapshot.table)) ? :closed : nil
       end
       @transport.transfer_room_owner(snapshot.table, successor, **(control_guard ? {control_guard: control_guard} : {}))
       snapshot = snapshot_for(snapshot.table)
@@ -150,8 +149,7 @@ class LobbyRepository
         GameRoomParticipants.same?(owner_of(snapshot.table), successor)
     end
     append_activity(snapshot.table, "left", actor: user, table_users: snapshot.members)
-    @transport.deactivate_table(table_id: table_id(snapshot.table))
-    return :left
+    @transport.deactivate_table(table_id: table_id(snapshot.table)) ? :left : nil
   end
 
   def successor_for(snapshot, departing)
@@ -215,9 +213,9 @@ class LobbyRepository
     snapshot = snapshot_for(row, force: true)
     return nil if snapshot == nil
     own_role = GameRoomParticipants.same?(user, Session.name)
-    raise ArgumentError, "Only the table master may change another user's role" unless own_role || GameRoomParticipants.same?(owner_of(snapshot.table), Session.name)
+    raise GameRoomNetworkErrors::RoleChangeUnavailable, :not_owner unless own_role || GameRoomParticipants.same?(owner_of(snapshot.table), Session.name)
     raise ArgumentError, "A computer cannot observe a game" if GameRoomParticipants.bot?(user)
-    raise ArgumentError, "The user is not at this table" if !GameRoomParticipants.includes?(snapshot.members, user)
+    raise GameRoomNetworkErrors::RoleChangeUnavailable, :not_member if !GameRoomParticipants.includes?(snapshot.members, user)
 
     if own_role
       @transport.set_observer(snapshot.table, observing, actor: Session.name)

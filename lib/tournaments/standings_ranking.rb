@@ -10,19 +10,21 @@ module GameRoomTournaments
       end
       table = Standings.calculate(units: units, results: results, points: points)
       ranked = []
-      table.group_by { |row| row['points'] }.sort_by { |value, _| -value }.each do |_, tied|
+      numeric_groups(table) { |row| row['points'] }.each do |tied|
         groups = [tied]
         criteria.each do |criterion|
           groups = groups.flat_map do |group|
             next [group] if group.size == 1
             keys = values(group, results, points, criterion)
             next [group] unless keys
-            group.group_by { |row| keys.fetch(row['unit']) }.sort_by { |value, _| -value }.map(&:last)
+            numeric_groups(group) { |row| keys.fetch(row['unit']) }
           end
         end
         groups.each do |group|
           place = ranked.size + 1
-          group.sort_by { |row| row['unit'] }.each { |row| ranked << row.merge('place' => place) }
+          # Provisional ties list players with games still in hand first.
+          # This is display order, not an extra qualification criterion.
+          group.sort_by { |row| [row['played'], row['unit']] }.each { |row| ranked << row.merge('place' => place) }
         end
       end
       Publication::Data.freeze_tree(Publication::Data.copy(ranked, max_bytes: 262_144, max_nodes: 16_384, max_depth: 8))
@@ -41,13 +43,24 @@ module GameRoomTournaments
       else
         # Compare small points only if every tied unit has numeric scores for
         # every played match. Missing scores are not treated as zero.
-        return nil unless group.all? { |row| row['played'].positive? && row['scored_matches'] == row['played'] }
+        return nil unless group.all? do |row|
+          eligible=results.count { |result|result['participants'].include?(row['unit']) && result['resolution']!='all_zero' }
+          eligible.positive? && row['scored_matches']==eligible
+        end
         group.to_h do |row|
           value = criterion == 'difference' ? row['score_for'] - row['score_against'] : row['score_for']
           [row['unit'], row['score_order'] == 'lower' ? -value : value]
         end
       end
     end
-    private_class_method :values
+
+    # Hash equality distinguishes Integer and Float keys (0 and 0.0), while
+    # sporting scores compare numerically. Keep exact large integers intact.
+    def self.numeric_groups(rows)
+      rows.map { |row| [yield(row), row] }.sort_by { |value, _row| -value }
+        .chunk_while { |left, right| (left.first <=> right.first).zero? }
+        .map { |group| group.map(&:last) }
+    end
+    private_class_method :values, :numeric_groups
   end
 end

@@ -26,10 +26,21 @@ check("Yahtzee pairs count all five dice, including the unpaired die") do
   state = initial(game)
   [["pair", [2, 2, 3, 4, 6], 17], ["pair", [1, 2, 3, 4, 6], 0],
    ["two_pairs", [1, 3, 3, 5, 5], 17], ["two_pairs", [2, 2, 5, 5, 5], 19],
-   ["two_pairs", [1, 4, 4, 4, 4], 0], ["misery", [1, 1, 1, 1, 1], 31],
-   ["misery", [6, 6, 6, 6, 6], 6]].each do |category, dice, points|
+   ["two_pairs", [1, 4, 4, 4, 4], 0]].each do |category, dice, points|
     actual = game.send(:score_category, category, dice, state, "Alice")
     assert(actual == points, "#{category}: #{dice} scored #{actual}, expected #{points}")
+  end
+end
+
+check("Yahtzee misery uses the ordinary sum unless five of a kind gives the special score") do
+  game = GameRoomGames::Yahtzee.new
+  state = initial(game)
+  # Keep ordinary Misery coverage separate from the approved Yahtzee score.
+  # Both extremes used to follow 36 minus the sum even for five equal dice.
+  [[[1, 1, 1, 1, 2], 30], [[6, 6, 6, 6, 5], 7],
+   [[1, 1, 1, 1, 1], 40], [[6, 6, 6, 6, 6], 40]].each do |dice, points|
+    actual = game.send(:score_category, 'misery', dice, state, 'Alice')
+    assert(actual == points, "misery: #{dice} scored #{actual}, expected #{points}")
   end
 end
 
@@ -168,11 +179,17 @@ end
         assert(stages.map(&:text) == ["First betting round.", "Card exchange.", "Second betting round."], stages.map(&:text).inspect)
         assert(replay.state[:community].empty?, "draw unexpectedly exposes community cards")
       end
-      assert(history.any? { |entry| entry.text.start_with?("Showdown:") }, "missing showdown")
+      assert(history.any? { |entry| entry.key.start_with?("showdown:") && entry.kind == :round_result }, "missing showdown")
+      assert(history.count { |entry| entry.key.start_with?("showdown_hand:") } == PLAYERS.length, "missing separately shown hands")
       assert(game.replay(session, events, REPO).history.map(&:text) == history.map(&:text), "replay differs")
       stages.each do |stage|
         source = events.find { |item| item["id"] == stage.event_id }
-        assert(game.describe_event(source, REPO, replay, "Carol").include?(stage.text), "phase not spoken")
+        spoken = game.describe_event(source, REPO, replay, "Carol")
+        if source['action'] == 'deal'
+          assert(!spoken.include?(stage.text), 'Deal repeated its initial betting-stage announcement')
+        else
+          assert(spoken.include?(stage.text), "phase not spoken")
+        end
       end
     end
   end

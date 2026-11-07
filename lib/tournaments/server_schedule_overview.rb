@@ -3,22 +3,24 @@ require_relative 'tournament_window'
 require_relative 'match_order'
 require_relative 'server_forfeit_screen'
 require_relative 'view_refresh'
+require_relative 'phase_description'
 
 module GameRoomTournaments
   # Shared schedule and explicit ordinary-table entry for the selected fixture.
   class ServerScheduleOverview < TournamentWindow
     using GameRoomLocalization::Translations
-    def initialize(program:, workspace:, owner:, publication:,mode: :matches)
+    def initialize(program:, workspace:, owner:, publication:,mode: :matches,initial_phase_id:nil)
       super(program: program, workspace: workspace, owner: owner)
       @publication = publication
       @mode=mode
+      @initial_phase_id=initial_phase_id
     end
     private
     def build_form
       @details = readonly(_("Information"), '')
       refresh = button(_("Refresh")) { refresh_schedule }
-      @match_list = ListBox.new([],header:text(_("Matches")),quiet:true)
-      @standings_list=ListBox.new([],header:text(_("Results")),quiet:true)
+      @match_list = ListBox.new([],header:text(_("Tournament matches")),quiet:true)
+      @standings_list=ListBox.new([],header:text(_("Standings")),quiet:true)
       @phases=ListBox.new([],header:text(_("Tournament phase")),quiet:true)
       @phases.on(:move){interaction(restore:false,focus:false){render_phase}}
       @play = button(_("Play")) do
@@ -42,20 +44,10 @@ module GameRoomTournaments
           schedule_id=@candidate['schedule_id']
           units=match['unit_ids'] || match['players']
           teams=(@candidate.dig('membership','units') || []).to_h{|unit|[unit['unit_id'],unit['accounts'].join(' + ')]}
-          winner=ServerForfeitScreen.new(program:@program,names:units.map{|unit|teams.fetch(unit,unit)}).run
-          next if winner.nil? || !current?
-          @program.award_ordinary_tournament_forfeit(@publication,match,units.fetch(winner),schedule_id)
-          refresh_schedule if current?
-        end
-        @cancel_forfeit=button(_("Cancel tournament match and award forfeit")) do
-          next unless current? && cancel_forfeit_available?
-          match=@matches[@match_list.index]
-          schedule_id=@candidate['schedule_id']
-          units=match['unit_ids'] || match['players']
-          teams=(@candidate.dig('membership','units') || []).to_h{|unit|[unit['unit_id'],unit['accounts'].join(' + ')]}
-          winner=ServerForfeitScreen.new(program:@program,names:units.map{|unit|teams.fetch(unit,unit)},cancellation:true).run
-          next if winner.nil? || !current?
-          @program.award_ordinary_tournament_forfeit(@publication,match,units.fetch(winner),schedule_id,cancel_started:true)
+          selected=@matches && @matches[@match_list.index]
+          next unless selected && @candidate['schedule_id']==schedule_id && selected['match_id']==match['match_id'] && selected['leg']==match['leg']
+          @program.award_ordinary_tournament_forfeit(@publication,match,nil,schedule_id,names:teams,
+            game_id:@candidate['game_id'],options:@candidate['game_options'])
           refresh_schedule if current?
         end
       end
@@ -123,10 +115,17 @@ module GameRoomTournaments
         @standings_list.update_options([],keys:[])
         message = case result[:reason]
         when :registration_open then _("Registration is still open. Matches and groups will be created after it closes.")
-        when :incomplete_pairs then _("Some participants still need partners. Complete the pairs before creating matches.")
+        when :incomplete_pairs
+          _("Cannot start: unpaired participants: %{count}. An even number is required.")
+        when :too_few_players
+          _("Cannot start: %{count} participants registered; at least %{minimum} are required.")
         else _("Plan operation blocked: %{reason}")
         end
-        @details.set_text(text(message) % {reason: result[:reason]})
+        values=(result[:details] || {}).transform_keys(&:to_sym)
+        # Older adapters may only provide a reason; do not invent a count.
+        message=_("There are not enough participants to start this tournament.") if result[:reason]==:too_few_players && !values[:minimum]
+        message=_("Some participants still need partners. Complete the pairs before creating matches.") if result[:reason]==:incomplete_pairs && !values[:count]
+        @details.set_text(text(message) % values.merge(reason: result[:reason]))
         return
       end
       storage = result.fetch('storage')
@@ -167,6 +166,11 @@ module GameRoomTournaments
       @phases.update_options(@result_phases.map{|phase|phase_label(phase['candidate'])},
         keys:@result_phases.map{|phase|phase['candidate']['schedule_id']})
       @phases.index=@result_phases.size-1 if was_current
+      if @initial_phase_id
+        requested=@result_phases.index{|phase|phase['candidate']['schedule_id']==@initial_phase_id}
+        @phases.index=requested if requested
+        @initial_phase_id=nil
+      end
       render_phase
     end
 
@@ -182,6 +186,7 @@ module GameRoomTournaments
       end
       lines=[@publication['title'],text(label)]
       lines<<text(_("Tournament winner: %{player}"))%{player:team_names.fetch(@result_view['champion'],@result_view['champion'])} if @result_view && @result_view['champion']
+      lines.concat(forfeit_diagnostics(@result_view))
       @details.set_text(lines.join("\n"))
     end
 
@@ -206,18 +211,26 @@ module GameRoomTournaments
       return unless phase
       teams=(phase['candidate'].dig('membership','units') || []).to_h{|unit|[unit['unit_id'],unit['accounts'].join(' + ')]}
       rows=phase['view']['standings'] || []
-      @standings_list.header=text(_("Results — %{phase}"))%{phase:phase_label(phase['candidate'])}
-      @standings_list.update_options(rows.map do |row|
-        prefix=row['group'] ? text(_("Group"))+" #{row['group']}; " : ''
-        prefix+(text(_("%{place}. %{player}; points: %{points}; played: %{played}"))%{
-          place:row.fetch('place'),player:teams.fetch(row['unit'],row['unit']),points:row['points'],played:row['played']})
-      end,keys:rows.map{|row|[row['group'],row['unit']]})
+      @standings_list.header=text(_("Standings — %{phase}"))%{phase:phase_label(phase['candidate'])}
+      @standings_list.update_options(rows.map{|row|standings_row_label(row,teams)},keys:rows.map{|row|[row['group'],row['unit']]})
       lines=[]
       if (winner=phase['view']['champion'])
         lines << text(_("Tournament winner: %{player}"))%{player:teams.fetch(winner,winner)}
       end
+      lines.concat(forfeit_diagnostics(phase['view']))
       @details.set_text(lines.join("\n"))
       lines.empty? ? @form.hide(@details) : @form.show(@details)
+    end
+
+    def standings_row_label(row,teams)
+      prefix=row['group'] ? text(_("Group"))+" #{row['group']}; " : ''
+      label=prefix+(text(_("%{place}. %{player}; points: %{points}; played: %{played}"))%{
+        place:row.fetch('place'),player:teams.fetch(row['unit'],row['unit']),points:row['points'],played:row['played']})
+      if row['score_for'] && row['score_against'] && row['scored_matches'].positive?
+        label+='; '+(text(_("Small points: scored %{scored}, conceded %{conceded}, difference %{difference}"))%{
+          scored:row['score_for'],conceded:row['score_against'],difference:row['score_for']-row['score_against']})
+      end
+      label
     end
 
     def render_phase
@@ -244,13 +257,20 @@ module GameRoomTournaments
     end
 
     def completed_match?(match)
-      @result_view && @result_view['results'].any?{|receipt|receipt['match_id']==match['match_id'] && receipt['leg']==match['leg']}
+      !!receipt_for(match)
+    end
+
+    def receipt_for(match)
+      return unless @result_view
+      source=@result_view.fetch('settled_without_play',[]).find { |row|row.values_at('match_id','leg')==match.values_at('match_id','leg') }
+      identity=source ? source.fetch('source').values_at('match_id','leg') : match.values_at('match_id','leg')
+      @result_view['results'].find { |receipt|receipt.values_at('match_id','leg')==identity }
     end
 
     def forfeit_available?
       match=@matches && @matches[@match_list.index]
       @candidate && @candidate['schedule_id']==@current_schedule_id && @result_view && match && @publication['__insertion_user'].downcase==@workspace.actor.downcase &&
-        (@result_view['forfeitable_matches'] || []).any?{|row|row['match_id']==match['match_id'] && row['leg']==match['leg']} &&
+        ((@result_view['forfeitable_matches'] || [])+(@result_view['cancellable_matches'] || [])).any?{|row|row['match_id']==match['match_id'] && row['leg']==match['leg']} &&
         !@result_view['results'].any?{|receipt|receipt['match_id']==match['match_id'] && receipt['leg']==match['leg']}
     end
     def experimental_ui?;@workspace.respond_to?(:experimental_ui?) && @workspace.experimental_ui?;end
@@ -262,14 +282,35 @@ module GameRoomTournaments
     def show_match_result
       return unless current? && completed_match_selected?
       match=@matches[@match_list.index]
-      receipt=@result_view['results'].find{|row|row['match_id']==match['match_id'] && row['leg']==match['leg']}
-      details=readonly(_("Match result"),result_label(receipt.fetch('summary'),team_names))
+      receipt=receipt_for(match)
+      value=result_label(receipt.fetch('summary'),team_names)
+      if receipt['kind']=='ordinary-match-forfeit-v3'
+        value += "\n"+text(_("Administrative result. Organizer: %{organizer}."))%{organizer:receipt.fetch('organizer')}
+      elsif receipt['kind']=='ordinary-match-forfeit-v2'
+        loser=receipt.fetch('decision').fetch('loser')
+        value += "\n"+text(_("%{player} loses by forfeit. Organizer: %{organizer}."))%{
+          player:team_names.fetch(loser,loser),organizer:receipt.fetch('organizer')}
+        explanation=ServerForfeitScreen.explanation(receipt)
+        value += "\n"+text(explanation) if explanation
+      end
+      details=readonly(_("Result details"),value)
       back=Button.new(text(_("Back")))
       form=GameRoomUI::Form.new([details,back],program:@program,quiet:true)
       form.hide(back)
       form.cancel_button=back
       back.on(:press){form.resume}
       form.wait
+    end
+
+    def forfeit_diagnostics(view)
+      lines=[]
+      if view && !view.fetch('forfeit_conflicts',[]).empty?
+        lines << text(_("Conflicting match results were recorded. The first complete result remains in effect."))
+      end
+      if view && !view.fetch('forfeit_unavailable_matches',[]).empty?
+        lines << text(_("The current game history is unavailable. Join the table as an observer and try again. No forfeit was recorded."))
+      end
+      lines
     end
 
     def match_context(menu)
@@ -283,11 +324,19 @@ module GameRoomTournaments
       identity=[@candidate['schedule_id'],match['match_id'],match['leg']]
       actions=[]
       if completed_match?(match)
-        actions << [_("Match result"),'w',-> {interaction{show_match_result}}]
+        actions << [_("Result details"),'w',-> {interaction{show_match_result}}]
+        if return_match_for(match)
+          actions << [_("Play return match"),'g',-> {
+            following=return_match_for(match)
+            if following
+              @match_list.index=@matches.index(following)
+              @play.press
+            end
+          }]
+        end
       elsif @candidate['schedule_id']==@current_schedule_id
         actions << [_("Play"),'g',-> {@play.press}] if match['players'].include?(@workspace.actor.downcase)
         actions << [_("Award forfeit"),'f',-> {@forfeit.press}] if @forfeit && forfeit_available?
-        actions << [_("Cancel tournament match and award forfeit"),'F',-> {@cancel_forfeit.press}] if @cancel_forfeit && cancel_forfeit_available?
       end
       actions.each do |label,key,action|
         menu.option(text(label),nil,key) do
@@ -296,58 +345,51 @@ module GameRoomTournaments
         end
       end
     end
-    def cancel_forfeit_available?
-      match=@matches && @matches[@match_list.index]
-      @candidate && @candidate['schedule_id']==@current_schedule_id && @result_view && match && @publication['__insertion_user'].downcase==@workspace.actor.downcase &&
-        (@result_view['cancellable_matches'] || []).any?{|row|row['match_id']==match['match_id'] && row['leg']==match['leg']} &&
-        !@result_view['results'].any?{|receipt|receipt['match_id']==match['match_id'] && receipt['leg']==match['leg']}
-    end
 
+    def return_match_for(match)
+      return unless @candidate['schedule_id']==@current_schedule_id && match['players'].include?(@workspace.actor.downcase)
+      @matches.compact.find do |following|
+        following['leg']>match['leg'] && following['players'].sort==match['players'].sort &&
+          following['unit_ids']&.sort==match['unit_ids']&.sort && !completed_match?(following)
+      end
+    end
     def ordered_matches(matches)
       matches.group_by{|match|[match['players'].sort,match['unit_ids']&.sort]}.values.flat_map{|pair|pair.sort_by{|match|match['leg']}}
     end
 
     def phase_label(candidate)
-      case candidate['format']
-      when 'round_robin'
-        text(_("Round robin"))
-      when 'groups_knockout'
-        text(_("Group stage"))
-      when 'knockout'
-        knockout=candidate.fetch('knockout')
-        return text(_("Additional matches to resolve group qualification")) if knockout['qualification']
-        # Seeds cover the whole round, including teams, byes and already resolved
-        # matches. A replay or a deciding leg may contain only one of its matches.
-        label=if knockout['players_per_match']==2
-          case knockout.fetch('seeds').size
-          when 2 then _("Final")
-          when 3..4 then _("Semifinals")
-          when 5..8 then _("Quarterfinals")
-          when 9..16 then _("Round of 16")
-          end
-        end
-        label ? text(label) : text(_("Knockout round: %{round}"))%{round:knockout.fetch('round')}
-      else
-        text(_("Tournament phase"))
-      end
+      PhaseDescription.label(candidate)
     end
 
     def match_label(match)
       names=match['unit_ids'] ? MatchOrder.players(@candidate['matches'],match,key:'unit_ids').map{|id|team_names.fetch(id)} : MatchOrder.players(@candidate['matches'],match)
-      result=@result_view && @result_view['results'].find{|receipt|receipt['match_id']==match['match_id'] && receipt['leg']==match['leg']}
-      status=result ? result_label(result['summary'],team_names).lines.first.strip : text(_("To be played"))
-      status=text(_("Forfeit"))+"; "+status if result && %w[ordinary-match-forfeit-v1 ordinary-match-cancel-forfeit-v1].include?(result['kind'])
+      result=receipt_for(match)
+      status=result ? result_label(result['summary'],team_names).lines.map(&:strip).join('; ') : text(_("To be played"))
+      status=text(_("Forfeit"))+"; "+status if result && %w[ordinary-match-forfeit-v1 ordinary-match-cancel-forfeit-v1 ordinary-match-forfeit-v2 ordinary-match-forfeit-v3].include?(result['kind'])
       label=names.join(' — ')
       label+="; "+text(_("Return match")) if match['leg']==2
       label+"; "+status
     end
 
     def result_label(summary,teams={})
+      return text(_("Everyone receives zero tournament points.")) if summary['resolution']=='all_zero'
       outcome=summary['draw'] ? text(_("Draw")) : text(_("Winner: %{players}"))%{players:summary.fetch('winners').map{|unit|teams.fetch(unit,unit)}.join(', ')}
+      if summary['places']
+        place=1
+        outcome=summary['places'].map do |group|
+          line="#{place}. "+group.map do |unit|
+            name=teams.fetch(unit,unit)
+            summary.fetch('forfeits',[]).include?(unit) ? name+"; "+text(_("Forfeit")) : name
+          end.join(', ')
+          place+=group.size
+          line
+        end.join("\n")
+      end
       scores=summary['scores']
       return outcome unless scores && !scores.empty?
       score=summary.fetch('participants').map{|player|"#{teams.fetch(player,player)}: #{scores.fetch(player)}"}.join('; ')
-      outcome+"\n"+text(_("Game score: %{score}"))%{score:score}
+      label=summary['resolution']=='administrative' ? text(_("Administrative small points"))+": "+score : text(_("Game score: %{score}"))%{score:score}
+      outcome+"\n"+label
     end
   end
 end

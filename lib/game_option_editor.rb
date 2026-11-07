@@ -41,7 +41,17 @@ class GameRoomOptionEditor
     else
       game.normalize_options(initial_options)
     end
-    definitions = game.effective_option_definitions(selected).to_a
+    # Keep canonical non-control values (for example a category-pool version
+    # or team seats). Content-pack identity is derived again from the visible
+    # language/set controls, as before, so changing them cannot keep a stale pack.
+    # Remembered hidden controls may belong to a custom profile. Normalize the
+    # non-control metadata, not those raw control values: a default preset would
+    # otherwise overwrite them before the user switches back to Custom.
+    base_options = game.normalize_options(selected).reject do |key, _value|
+      [GameRoomContent::PACK_OPTION_KEY, GameRoomContent::PACK_VERSION_KEY,
+        GameRoomContent::PACK_CHECKSUM_KEY].include?(key)
+    end
+    definitions = game.option_editor_definitions(selected).to_a
     return selected if definitions.empty? && !creating_table && !require_confirmation
     built_language = selected[GameRoomContent::LANGUAGE_OPTION_KEY].to_s
     private_table = initial_private_table == true
@@ -53,65 +63,21 @@ class GameRoomOptionEditor
         privacy_control = CheckBox.new(GameRoomContent.utf8(_("Private table")), checked: private_table)
         controls << privacy_control
       end
-      bindings = []
-      defaults = selected
-      definitions.each do |definition|
-        case definition.kind.to_s
-        when "boolean"
-          control = CheckBox.new(
-            definition.label.to_s,
-            checked: GameRoomOptionValues.read(definition, defaults) == true
-          )
-          controls << control
-          bindings << [definition, control]
-        when "choice"
-          choices = definition.choices.to_a
-          default_index = choices.index do |choice|
-            choice.value.to_s == GameRoomOptionValues.read(definition, defaults).to_s
-          end.to_i
-          control = choice_control(definition, index: default_index)
-          controls << control
-          bindings << [definition, control]
-        when "multiple_choice", "multiple_values"
-          if definition.kind.to_s == "multiple_values"
-            definition = multiple_values_definition(definition, GameRoomOptionValues.read(definition, defaults))
-          end
-          choices = definition.choices.to_a
-          control = choice_control(definition, multiple: true)
-          selected_indices = if definition.kind.to_s == "multiple_values"
-            selected_values = GameRoomOptionValues.read(definition, defaults)
-            choices.each_index.select { |index| selected_values.is_a?(Array) && selected_values.include?(choices[index].value) }
-          else
-            mask = GameRoomOptionValues.read(definition, defaults).to_i
-            choices.each_index.select { |index| (mask & (1 << index)) != 0 }
-          end
-          control.select_multiselection_indices(selected_indices)
-          controls << control
-          bindings << [definition, control]
-        when "integer"
-          control = EditBox.new(
-            definition.label.to_s,
-            type: EditBox::Flags::Numbers,
-            text: GameRoomOptionValues.read(definition, defaults).to_i.to_s,
-            quiet: true
-          )
-          control.select_all if !control.text.to_s.empty?
-          controls << control
-          bindings << [definition, control]
-        else
-          raise ArgumentError, "Unsupported game option type: #{definition.kind}"
-        end
-      end
+      option_controls, bindings = build_option_controls(definitions, selected)
+      controls.concat(option_controls)
 
+      extension = game.build_option_editor_extension(@program, selected)
+      controls.concat(extension.fields) if extension
       action = nil
       save_button = Button.new(submit_label || _("Create table"))
       cancel_button = Button.new(_("Cancel"))
       form = GameRoomUI::Form.new(controls + [save_button, cancel_button], program: @program, index: 0, quiet: true)
       form.accept_button = save_button
       form.cancel_button = cancel_button
-      previous_options = game.normalize_options(game_option_values(bindings))
+      previous_options = game.normalize_options(game_option_values(bindings, base_options))
       refresh_visibility = lambda do
-        previous_options = refresh_option_controls(game, bindings, previous_options, form)
+        previous_options = refresh_option_controls(game, bindings, previous_options, form, base_options)
+        extension&.refresh(previous_options, form)
       end
       bindings.each do |definition, control|
         event = definition.kind.to_s == "boolean" ? :change : :move
@@ -133,8 +99,8 @@ class GameRoomOptionEditor
         language_binding[1].on(:move) do
           # Replace only the dependent choices. Recreating the form here
           # steals focus (and speech) from the language being browsed.
-          options = game.normalize_options(game_option_values(bindings))
-          definitions = game.effective_option_definitions(options).to_a
+          options = game.normalize_options(game_option_values(bindings, base_options))
+          definitions = game.option_editor_definitions(options).to_a
           set_binding = bindings.find { |definition, _control| definition.key.to_s == GameRoomContent::SET_OPTION_KEY }
           set_definition = definitions.find { |definition| definition.key.to_s == GameRoomContent::SET_OPTION_KEY }
           if set_binding && set_definition
@@ -154,13 +120,19 @@ class GameRoomOptionEditor
         return nil if action != :save
 
         private_table = privacy_control.checked == true if creating_table
-        raw = game_option_values(bindings)
+        raw = game_option_values(bindings, base_options)
         options = game.normalize_options(raw)
+        begin
+          options = extension.prepare(options) if extension
+        rescue ArgumentError, IOError, SystemCallError => error
+          @alert.call(GameRoomContent.utf8(error.message))
+          next
+        end
         chosen_language = options[GameRoomContent::LANGUAGE_OPTION_KEY].to_s
         if chosen_language != built_language
           selected = options
           built_language = chosen_language
-          definitions = game.effective_option_definitions(selected).to_a
+          definitions = game.option_editor_definitions(selected).to_a
           break
         end
         error = game.validation_error(options)
@@ -178,6 +150,61 @@ class GameRoomOptionEditor
 
   private
 
+  def build_option_controls(definitions, selected)
+    controls = []
+    bindings = []
+    defaults = selected
+    definitions.each do |definition|
+      case definition.kind.to_s
+      when "boolean"
+        control = CheckBox.new(
+          definition.label.to_s,
+          checked: GameRoomOptionValues.read(definition, defaults) == true
+        )
+        controls << control
+        bindings << [definition, control]
+      when "choice"
+        choices = definition.choices.to_a
+        default_index = choices.index do |choice|
+          choice.value.to_s == GameRoomOptionValues.read(definition, defaults).to_s
+        end.to_i
+        control = choice_control(definition, index: default_index)
+        controls << control
+        bindings << [definition, control]
+      when "multiple_choice", "multiple_values"
+        if definition.kind.to_s == "multiple_values"
+          definition = multiple_values_definition(definition, GameRoomOptionValues.read(definition, defaults))
+        end
+        choices = definition.choices.to_a
+        control = choice_control(definition, multiple: true)
+        selected_indices = if definition.kind.to_s == "multiple_values"
+          selected_values = GameRoomOptionValues.read(definition, defaults)
+          choices.each_index.select { |index| selected_values.is_a?(Array) && selected_values.include?(choices[index].value) }
+        else
+          mask = GameRoomOptionValues.read(definition, defaults).to_i
+          choices.each_index.select { |index| (mask & (1 << index)) != 0 }
+        end
+        control.select_multiselection_indices(selected_indices)
+        controls << control
+        bindings << [definition, control]
+      when "integer"
+        control = EditBox.new(
+          definition.label.to_s,
+          type: EditBox::Flags::Numbers,
+          text: GameRoomOptionValues.read(definition, defaults).to_i.to_s,
+          quiet: true
+        )
+        control.select_all if !control.text.to_s.empty?
+        controls << control
+        bindings << [definition, control]
+      else
+        raise ArgumentError, "Unsupported game option type: #{definition.kind}"
+      end
+    end
+
+    [controls, bindings]
+  end
+
   def choice_control(definition, index: 0, multiple: false)
     choices = definition.choices.to_a
     control = ListBox.new(choices.map { |choice| choice.label.to_s },
@@ -193,8 +220,8 @@ class GameRoomOptionEditor
     control.choice_descriptions = descriptions if control.is_a?(ChoiceDescriptions)
   end
 
-  def refresh_option_controls(game, bindings, previous_options, form)
-    raw_values = game_option_values(bindings)
+  def refresh_option_controls(game, bindings, previous_options, form, base_options)
+    raw_values = game_option_values(bindings, base_options)
     values = game.normalize_options(raw_values)
     changes = game.option_editor_changes(previous_options, values)
     changes.each do |key, value|
@@ -227,7 +254,7 @@ class GameRoomOptionEditor
         binding[0] = replacement
       end
     end
-    values = game.normalize_options(game_option_values(bindings))
+    values = game.normalize_options(game_option_values(bindings, base_options))
     bindings.each do |definition, control|
       if game.option_visible?(definition, values)
         form.show(control)
@@ -254,8 +281,8 @@ class GameRoomOptionEditor
     copy
   end
 
-  def game_option_values(bindings)
-    bindings.each_with_object({}) do |(definition, control), raw|
+  def game_option_values(bindings, base_options = {})
+    bindings.each_with_object(base_options.dup) do |(definition, control), raw|
       key = definition.key.to_s
       raw[key] = if definition.kind.to_s == "boolean"
         control.checked == true

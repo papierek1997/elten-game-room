@@ -7,7 +7,7 @@ module DeathmatchSessionTest
 
     def initialize(users: %w[Alice Bob], bots: 0, options: {}, tournament_match: nil)
       @game = GameRoomGames::Deathmatch.new
-      @room = NativeRoomHarness.new(game: @game, users: users, bots: bots, options: {'map' => 'arena'}.merge(options), tournament_match: tournament_match)
+      @room = NativeRoomHarness.new(game: @game, users: users, bots: bots, options: {'map' => 'arena'}.merge(options), tournament: tournament_match)
       @room.start
       @runner = runner_for(@room)
       super(players: @room.session['__players'], viewers: [], native: true, options: options,

@@ -21,6 +21,7 @@ module GameSurfaces
 
   module ActionEmitter
     include StateReader
+    attr_reader :action_guard
     def action_guard=(guard)
       @action_guard = guard
     end
@@ -32,6 +33,14 @@ module GameSurfaces
     def on_action(&handler)
       @action_handler = handler
       self
+    end
+
+    def action_accepted(_selection)
+      nil
+    end
+
+    def action_rejected(_selection, _status)
+      false
     end
 
     def suppress_next_focus!(_field_index = 0)
@@ -63,6 +72,24 @@ module GameSurfaces
   # ELTEN 3.0.4 owns quiet refresh and input-safe resume. Only the surface's
   # one-shot focus suppression needs clearing before returning to its wait.
   class RefreshAwareForm < GameRoomUI::Form
+    attr_writer :game_named_shortcut_keys
+
+    private
+
+    # The host does not emit key_semicolon. Extend only an active game form
+    # with this declared shortcut; do not patch the host's global event map.
+    def keyevents
+      events = super
+      if @game_named_shortcut_keys.to_a.include?('semicolon') && key_pressed?(0xba) &&
+          events.none? { |event, _key| event == :key_semicolon }
+        events + [[:key_semicolon, :semicolon]]
+      else
+        events
+      end
+    end
+
+    public
+
     def wait_without_announcement
       current = fields[@index.to_i]
       current.clear_suppressed_focus! if current.respond_to?(:clear_suppressed_focus!)
@@ -324,11 +351,46 @@ module GameSurfaces
   class RefreshAwareEditBox < EditBox
     def initialize(*arguments, **options)
       super
-      on(:change) { @game_room_edit_generation = game_room_edit_generation + 1 }
+      on(:insert) do |position, inserted|
+        # Only native tail insertions extend a captured submission. A reset,
+        # deletion, replacement or newer submission must keep its own draft.
+        receipt = @game_room_submission
+        @game_room_appending_submission = receipt && !inserted.to_s.empty? &&
+          game_room_edit_generation == @game_room_submission_generation &&
+          position == receipt.text.length + @game_room_submission_tail_length
+        @game_room_submission_tail_length += inserted.to_s.length if @game_room_appending_submission
+      end
+      on(:change) do
+        @game_room_edit_generation = game_room_edit_generation + 1
+        if @game_room_appending_submission && @game_room_submission_generation + 1 == game_room_edit_generation
+          @game_room_submission_generation = game_room_edit_generation
+        else
+          @game_room_submission = nil
+        end
+        @game_room_appending_submission = false
+      end
     end
 
     def game_room_edit_generation
       @game_room_edit_generation.to_i
+    end
+
+    def game_room_track_submission(receipt)
+      @game_room_submission = receipt
+      @game_room_submission_generation = game_room_edit_generation
+      @game_room_submission_tail_length = 0
+      @game_room_appending_submission = false
+    end
+
+    def game_room_submission_tail(receipt)
+      return unless receipt.same_draft?(@game_room_submission) &&
+        game_room_edit_generation == @game_room_submission_generation &&
+        @game_room_submission_tail_length.positive?
+
+      current = text.to_s
+      return unless current.length == receipt.text.length + @game_room_submission_tail_length && current.start_with?(receipt.text)
+
+      current[receipt.text.length..]
     end
 
     def set_text(*arguments, **options)
@@ -565,7 +627,7 @@ module GameSurfaces
       @zones.each do |zone|
         changed = false
         same_epoch = true
-        cards = sorted_cards(zone.cards.to_a, @card_sort_mode)
+        cards = sorted_cards(zone.cards.to_a, active_card_sort_mode)
         validate_card_choices!(cards)
         zone_id = zone.id.to_s
         @cards[zone_id] = cards
@@ -679,6 +741,12 @@ module GameSurfaces
       @controls
     end
 
+    # Expose named card zones to the shared decision-focus policy without
+    # splitting one table's cursor/sorting state across separate surfaces.
+    def fields_for_parts(ids)
+      @zones.each_with_index.filter_map { |zone, index| @controls[index] if ids.include?(zone.id.to_s) }
+    end
+
     def suppress_next_focus!(field_index = 0)
       control = @controls[field_index.to_i]
       control.suppress_next_focus! if control != nil
@@ -732,7 +800,7 @@ module GameSurfaces
       @cursor_announcements.clear
       @zones.each_with_index do |zone, field_index|
         zone_id = zone.id.to_s
-        next_cards = sorted_cards(zone.cards.to_a, @card_sort_mode)
+        next_cards = sorted_cards(zone.cards.to_a, active_card_sort_mode)
         validate_card_choices!(next_cards)
         next_cards, index, changed = CardHandCursor.resolve(next_cards, zone.hand_order, zone.hand_epoch,
           remembered.fetch("hand_cursors", {})[zone_id], remembered["zones"][zone_id], sorted: sorted_hand?, select_drawn: zone.select_drawn != false)
@@ -1035,8 +1103,10 @@ module GameSurfaces
   require_relative "game_surfaces/audio_ball_surface"
   require_relative "game_surfaces/deathmatch_surface"
   require_relative "game_surfaces/duck_challenge_surface"
+  require_relative "game_surfaces/typing_surface"
   require_relative "game_surfaces/pawn_track"
   require_relative "game_surfaces/piece_board"
+  require_relative "game_surfaces/layered_tile_board"
   require_relative "game_surfaces/dice_tray"
   require_relative "game_surfaces/roll_and_score"
   require_relative "game_surfaces/packet_cards"
@@ -1263,6 +1333,8 @@ module GameSurfaces
       FleetGrid.new(spec, state: state)
     when GridSpec
       GridBoard.new(spec, state: state)
+    when LayeredTileBoardSpec
+      LayeredTileBoard.new(spec, state: state)
     when CardTableSpec
       CardTable.new(spec, state: state)
     when MeldHandSpec
@@ -1279,6 +1351,8 @@ module GameSurfaces
       DeathmatchSurface.new(spec, state: state)
     when DuckChallengeSpec
       DuckChallengeSurface.new(spec, state: state)
+    when TypingSpec
+      TypingSurface.new(spec, state: state)
     when PawnTrackSpec
       PawnTrackSurface.new(spec, state: state)
     when PieceBoardSpec

@@ -77,7 +77,7 @@
       },
       "paragraphs": [
         {
-          "pl": "Gracie do co najmniej 100 punktów. Gdy ktoś je zdobędzie, dokańczacie rundy z obecnego cyklu tak, żeby każdy był sędzią tyle samo razy. Następnie porównujecie wyniki. Wygrywa osoba, która ma najwięcej punktów."
+          "pl": "Gracie do co najmniej 50 punktów. Gdy ktoś je zdobędzie, dokańczacie rundy z obecnego cyklu tak, żeby każdy był sędzią tyle samo razy. Następnie porównujecie wyniki. Wygrywa osoba, która ma najwięcej punktów."
         },
         {
           "pl": "Jeśli najwyższy wynik ma kilka osób, rozgrywają dogrywkę. Odpowiadają już tylko te osoby, a sędzią zostaje ktoś z pozostałych graczy. Jeśli remisują wszyscy, każdy nadal pełni rolę sędziego po kolei. Gracie dalej, aż po zakończeniu takiego cyklu jedna osoba będzie miała najwięcej punktów."
@@ -103,16 +103,19 @@
           "pl": "- Łatwa jest pulą domyślną. Zawiera dziewięć kategorii, między innymi państwo, miasto, imię i zwierzę."
         },
         {
-          "pl": "- Średnia rozszerza łatwą pulę do osiemnastu kategorii, dodając między innymi znane osoby, sport i książki."
+          "pl": "- Średnia rozszerza łatwą pulę do osiemnastu kategorii. Dochodzą między innymi napoje, narzędzia i znani sportowcy."
         },
         {
-          "pl": "- Trudna zawiera dwadzieścia siedem kategorii. Dochodzą do niej na przykład rzeki, wynalazki i pierwiastki chemiczne."
+          "pl": "- Trudna zawiera dwadzieścia siedem kategorii. Obejmuje też między innymi rzeki, znanych aktorów i znanych pisarzy."
         },
         {
           "pl": "- Własna pozwala zaznaczyć dowolne kategorie z całego zestawu. To z nich będą losowane zadania."
         },
         {
           "pl": "Osobno wybieracie liczbę kategorii losowanych na każdą rundę. Zamiast sześciu można ustawić od jednej do dziewięciu, ale nie więcej, niż jest w wybranej puli."
+        },
+        {
+          "pl": "- Po zaznaczeniu opcji „Osobna litera dla każdej kategorii” każda kategoria w rundzie ma inną literę, na przykład pojazd na D, a jedzenie na F. Literę usłyszysz przy polu odpowiedzi i podczas oceniania. W następnej rundzie litery są losowane ponownie."
         }
       ]
     },
@@ -132,7 +135,7 @@
           "pl": "- Zamiast zmiennego sędziego można wybrać stałe sędziowanie przez gospodarza. Gospodarz ocenia każdą rundę i nie bierze udziału w rywalizacji punktowej. Osiągnięcie celu rozstrzyga się wtedy po rundzie, bez czekania na cykl sędziów."
         },
         {
-          "pl": "- Cel punktowy można zmienić ze 100 na inną wartość. Przy zmiennym sędziowaniu nadal trzeba dokończyć cały cykl."
+          "pl": "- Cel punktowy można zmienić z 50 na inną wartość. Przy zmiennym sędziowaniu nadal trzeba dokończyć cały cykl."
         },
         {
           "pl": "- Remis można uznać za wspólne zwycięstwo zamiast rozgrywać dogrywkę."
@@ -161,7 +164,7 @@
           "pl": "Ctrl+T: odczytaj pozostały czas odpowiedzi."
         },
         {
-          "pl": "T poza wpisywaniem: odczytaj literę i sędziego."
+          "pl": "T poza wpisywaniem: odczytaj literę lub litery kategorii oraz sędziego."
         },
         {
           "pl": "S poza wpisywaniem: odczytaj wyniki."
@@ -180,6 +183,7 @@
     "round_category_count": "pools",
     "round_time": "options",
     "target_score": "options",
-    "tie_mode": "options"
+    "tie_mode": "options",
+    "separate_letters": "pools"
   }
 }

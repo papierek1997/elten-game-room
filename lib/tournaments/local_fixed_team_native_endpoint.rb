@@ -51,6 +51,10 @@ module GameRoomTournaments
       @mutex.synchronize { @closed }
     end
 
+    # This explicit local tournament simulator never calls a server. A local
+    # transport view alone does not imply this: diagnostics may use real APIs.
+    def offline?; true; end
+
     def on_invitation(&callback)
       access do
         handle = Callback.new(callback)
@@ -174,9 +178,12 @@ module GameRoomTournaments
       end
       def stack_read(after:, limit:, **_options)
         @endpoint.core(id) do |core|
-          entries = core['entries'].select { |row| row['seq'] > after }.take(limit)
-          cursor = entries.last ? entries.last['seq'] : after
-          @endpoint.detached({'entries' => entries, 'cursor' => cursor, 'has_more' => cursor < core['last_seq']})
+          gap = {'from' => after + 1, 'to' => core['trimmed_through']} if after < core['trimmed_through']
+          start = [after, core['trimmed_through']].max
+          entries = core['entries'].select { |row| row['seq'] > start }.take(limit)
+          cursor = entries.last ? entries.last['seq'] : start
+          @endpoint.detached({'session_id' => id, 'entries' => entries, 'cursor' => cursor,
+            'through' => core['last_seq'], 'has_more' => cursor < core['last_seq'], 'gap' => gap})
         end
       end
       def stack_push(packet, message_id:)

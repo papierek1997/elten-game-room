@@ -56,7 +56,7 @@ No test installer has been built as part of this setup. When one is requested,
 give the artifact an unmistakable `Deathmatch-TEST` name and a separate output
 directory. Do not overwrite a stable installer or publish the test artifact to
 the normal update channel. The current version/build remains the stable base
-2.0.5/251; this does not make the development code a released build.
+2.0.6/263; this does not make the development code a released build.
 
 ## Optional developer tools
 
@@ -128,17 +128,18 @@ The adaptation was supplied against build 244. It has been applied to main
 chat changes and player documentation. Unrelated Krowa and Thousand refactors
 and an old Thousand fixture rewrite were not imported.
 
-The development branch now incorporates stable build 251, including Duck Racing,
-tournaments, the quiz creator and reports, and their shared-interface fixes.
+The development branch incorporates the stable 2.0.6/build 263 sources, plus
+the latest bot strategies and CI test corrections. It targets ELTEN 3.0.5.
 The local Deathmatch work was preserved before merging the stable branch.
 Deathmatch remains unreleased; sharing the stable version number does not
 publish this edition or move its features into `main`.
 
-The shared foreground snapshot path and background session runner come from
-build 251; Deathmatch retains its own realtime timer, input and XP lifecycle.
+The shared foreground snapshot path and background session runner follow
+the stable branch; Deathmatch retains its own realtime timer, input and XP lifecycle.
 Custom map content remains in native session metadata, with bounded references
 in discovery and event records. The complete metadata budget includes the
-tournament marker when present.
+tournament marker when present. Map content uses discovery protocol 10,
+distinct from server randomness (8) and private card hands (9).
 
 All four Deathmatch modes use the ordinary tournament workflow while retaining
 realtime execution. Individual modes support two to eight planned players;
@@ -147,8 +148,10 @@ while LMS ranks rounds won and King of the Hill ranks control points.
 Unlimited-frag matches cannot produce tournament results and are not offered.
 
 Tournament rosters are fixed: late arrivals observe, absent players are not
-replaced by bots, and the realtime match waits for all planned players to
-return. Departure is not a forfeit. The native session's validated tournament
+replaced by bots, and play pauses while a planned player is absent. In a
+duel, the shared confirmed-absence policy handles return and the five-minute
+forfeit. Multiplayer Deathmatch still waits for the original roster.
+The native session's validated tournament
 marker survives projection into the game repository; neither a discovery label
 nor an unverified marker authorizes entry or a result. Normal tables retain
 their existing late-entry and replacement behavior.

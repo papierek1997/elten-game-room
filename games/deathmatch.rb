@@ -18,6 +18,10 @@ module GameRoomGames
   class Deathmatch < Base
     def id; 'deathmatch'; end
     def name; _('Deathmatch'); end
+    def short_description
+      _('Locate opponents by sound and fight in the arena on your own or with a team.')
+    end
+
     def maximum_players; 8; end
     def supports_bots?; true; end
     def supports_bot_move_delay?; false; end

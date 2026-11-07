@@ -10,6 +10,7 @@ require_relative "../lib/game_rules"
 require_relative "../lib/game_content"
 require_relative "../lib/audio_tutorial"
 require_relative "../lib/participant_replay"
+require_relative "../lib/server_random"
 
 require_relative "../lib/game_room_localization"
 
@@ -43,6 +44,9 @@ module GameRoomGames
     def client_start_error(_session); nil; end
     def background_client?; false; end
     def audio_game?; false; end
+    # Shared HRTF placement of move sounds by seat. A game opts in only when its
+    # event cues come from the moving player; audio and realtime games own their sound scene.
+    def player_spatial_audio?; false; end
     # Turn-based model/actions can continue behind another native scene. A
     # realtime client owns its simulation, focus and pause protocol separately.
     def session_runner?; true; end
@@ -51,6 +55,11 @@ module GameRoomGames
     # its event-local history and cosmetic RNG, then owns playback and mixing.
     def event_sound_cues(event:, before_replay:, after_replay:, history:, viewer:, random_variant:)
       nil
+    end
+
+    # A game with a local completion presenter may suppress the shared cue.
+    def result_sound_cue(before_replay:, after_replay:, viewer:, default_cue:)
+      default_cue
     end
 
     # A new participant inherits the existing place, never a rewritten event log.
@@ -65,6 +74,7 @@ module GameRoomGames
     # Replacing one place need not transfer another player's private input.
     # The default remains conservative for existing private-protocol games.
     def participant_replacement_error(replay, player:, replacement: nil)
+      return _("Players cannot be replaced in a tournament with private hands. The same player can rejoin the table.") if replay&.state&.dig(:private_cards)
       controller_change_error(replay, replacement: replacement == nil)
     end
 
@@ -91,12 +101,17 @@ module GameRoomGames
     # independent instance for the presenter's ordered historical prefixes.
     def build_presentation_game; self; end
     def build_start_guard(_program, user:, **_services); nil; end
+    def build_table_preparation(_program); nil; end
+    def build_option_editor_extension(_program, _options); nil; end
     def supports_leaderboards?; false; end
     def build_leaderboard_client(_program, **_services); nil; end
+    def supports_player_statistics?; false; end
+    def build_player_statistics_client(_program); nil; end
     def precise_action_clock?; false; end
     # Opt in only when a game can deterministically cancel its own pending
     # private/minigame phase at the accepted seat-change boundary.
     def replay_participant_transitions?; false; end
+    def session_history_capacity(_options); nil; end
     def private_table_required?(_options); false; end
     def table_join_error(_options, viewer:, owner:); nil; end
     def join_as_observer?(_options, viewer:, owner:); false; end
@@ -166,7 +181,7 @@ module GameRoomGames
         game_id: id,
         title: name,
         sections: localized_rule_sections || (rule_sections + (supports_bot_move_delay? ? [rule_section(:bot_pacing, GameRoomRules.translate("Time to follow a bot's move"),
-          GameRoomRules.translate("Bot move delay lets the table pause briefly before a computer acts, so people can follow the play. Choose 0 to 5 seconds. Zero removes the deliberate pause; it does not disable the bot or change its playing strength. UNO and Makao start at one second, other games at zero."),
+          GameRoomRules.translate("Bot move delay lets the table pause briefly before a computer acts, so people can follow the play. Choose 0 to 5 seconds. Zero removes the deliberate pause; it does not disable the bot or change its playing strength. The default delay is one second."),
           GameRoomRules.translate("The delay belongs to the table and is preserved when a supported game is saved. It does not prevent permitted human actions while waiting. Near a turn deadline the wait is shortened so it cannot keep the bot from acting in time."))] : []))
       )
       return book if options == nil
@@ -182,6 +197,9 @@ module GameRoomGames
       2
     end
 
+    def maximum_players_for_options(_options); maximum_players; end
+    def supports_bots_for_options?(_options); supports_bots?; end
+
     # Increment when a rules change makes old event archives incompatible.
     def saved_game_schema_version
       1
@@ -190,6 +208,9 @@ module GameRoomGames
     def supports_saved_games?
       true
     end
+
+    # A listening-only recording is separate from an archive used to resume.
+    def recording_audio_kind; nil; end
 
     # Seconds after the final move during which Restart ignores key presses.
     def restart_guard_seconds
@@ -203,6 +224,7 @@ module GameRoomGames
     end
 
     def save_game_error(replay)
+      return _("This tournament uses private hands. Return to the same table to continue; saving to another table is unavailable.") if replay.state&.dig(:private_cards)
       replay.finished? ? _("This game has already finished.") : nil
     end
 
@@ -225,6 +247,18 @@ module GameRoomGames
     # This never grants an observer the right to make ordinary player moves.
     def moderator_action?(_selection)
       false
+    end
+
+    # Confirmed native membership is reconciled by the existing executor.
+    # Games opt in explicitly; absence is never inferred from an idle UI.
+    def membership_action(_replay, members:, table_owner:)
+      nil
+    end
+
+    # A game may stop without declaring a winner. The runner publishes the
+    # existing abort boundary, so statistics/results do not count a victory.
+    def interruption_reason(_replay)
+      nil
     end
 
     def automatic_actor(replay, viewer, table_owner:)
@@ -256,6 +290,8 @@ module GameRoomGames
     # Timer announcements are local UI cues. A stable key lets the screen say
     # each cue once without writing cosmetic events to the shared game log.
     # Entries contain [key, message, optional_sound_asset].
+    # An optional fourth value :skip_on_reconstruction marks an expired cue
+    # as historical on entry/rejoin; ordinary new timer crossings still play.
     def timer_announcements(_replay, _viewer, now: GameRoomClock.now.to_i)
       []
     end
@@ -297,8 +333,9 @@ module GameRoomGames
 
     # Override only for permanent removal from this match. A lost round,
     # folded hand, passed turn, all-in or disconnection is not elimination.
-    def eliminated_from_game?(_replay, _viewer)
-      false
+    def eliminated_from_game?(replay, viewer)
+      groups = replay&.state&.fetch(:tournament_eliminations, []) || []
+      GameRoomParticipants.includes?(groups.flatten, viewer)
     end
 
     attr_accessor :board_presentation_preferences
@@ -524,6 +561,10 @@ module GameRoomGames
 
     def event_plan(action, value)
       ActionPlan.single(action: action, value: value)
+    end
+
+    def server_seed_plan(action, template: '{seed}', seats: [0])
+      ActionPlan.new(events: [GameRoomServerRandom.text_seed_command(action: action, template: template, seats: seats)])
     end
 
     def starting_history(players)

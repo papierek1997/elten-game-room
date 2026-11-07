@@ -45,12 +45,17 @@ class GameRoomScrabblePreview
   end
 
   def attach_view(form, surface)
+    # Private dealing and refill temporarily display the shared status list.
+    # Keep progress attached, but bind drafts only to an actual word board.
+    surface = nil unless surface.is_a?(GameSurfaces::WordBoardSurface)
     return if @surface.equal?(surface) && @form.equal?(form)
     @surface.on_draft_changed = nil if @surface
     @form, @surface = form, surface
-    @surface.on_draft_changed = method(:draft_changed)
-    draft_changed(@surface.public_draft) if author?
-    @surface.remote_draft = @remote
+    if @surface
+      @surface.on_draft_changed = method(:draft_changed)
+      draft_changed(@surface.public_draft) if author?
+      @surface.remote_draft = @remote
+    end
     @progress.attach(form)
   end
 
@@ -192,7 +197,7 @@ class GameRoomScrabblePreview
     payload = @pending
     # There is only one in-flight request and one replaceable latest sketch.
     # Native send has a bounded timeout; failure never blocks a legal move.
-    if @work.start { @transport.send_game_preview(table_id: @table_id, session_id: @session_id,
+    if GameRoomBackground.admit(@work) { @transport.send_game_preview(table_id: @table_id, session_id: @session_id,
         payload: payload, message_id: SecureRandom.uuid) }
       @sent = payload
       @pending = nil

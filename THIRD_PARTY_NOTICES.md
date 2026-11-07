@@ -1,5 +1,18 @@
 # Third-party notices
 
+## Krowa: SJP inflection rules
+
+`games/krowa_support/sjp_noun_forms.rb` adapts a small subset of the noun
+inflection rules in SJP.PL's `polish.aff`, version 2026-09-01. The source is
+[sjp-ispell-pl-20260901-src.tar.bz2](https://sjp.pl/sl/ort/sjp-ispell-pl-20260901-src.tar.bz2),
+distributed by [SJP.PL](https://sjp.pl/sl/ort/). We use the offered
+[CC BY 4.0](LICENSES/CC-BY-4.0.txt) license. Contact: sjpslownik@gmail.com.
+
+The adaptation selects noun nominative rules, rewrites suffix conditions
+as Ruby regular expressions and applies them only to forms present in the
+current SJP response. It imports no word list. Unclassified forms retain
+the definition lookup's fallback. SJP.PL does not endorse the application.
+
 ## Polish general-knowledge question set
 
 Since version 2.0.4.4, the “Wiedza ogólna” (General knowledge) set has used
@@ -35,6 +48,67 @@ instructions. The Ayoayo variant retains the author's rules. This is not
 a statement that the PRs have been merged on GitHub.
 
 ## Sounds
+
+### Bouillabaisse — scoring-card cues
+
+`audio/bouillabaisse_rank.opus` and `audio/bouillabaisse_card.opus`
+are lower-pitched derivatives of the existing `audio/draw2.opus` cue,
+by three and six semitones respectively. Duration and channel count are
+preserved. The explicit authoring script is
+`tools/author-bouillabaisse-sounds.rb`; these files use the project's
+144 kb/s VBR Opus settings. This processing introduces no new recording
+or separate license grant for the underlying sound.
+
+### Thousand — surrender
+
+`audio/tysiac_surrender.opus` uses “Opening/Pop-up.wav” by **GabrielAraujo**,
+Freesound [242605](https://freesound.org/s/242605/), supplied by the user
+with its [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) notice.
+The complete HQ Ogg preview was converted to 144 kb/s VBR Opus, 48 kHz,
+20 ms frames, audio mode and complexity 10. Channels, duration and level
+are preserved; the original file remains unchanged outside the project.
+
+### Thousand — contract results
+
+The user supplied these HQ Ogg previews with their CC0 1.0 notices:
+
+- `audio/tysiac_contract_made.opus`: “done sound” by **Licht2003**,
+  Freesound [808521](https://freesound.org/s/808521/), for a fulfilled contract.
+- `audio/tysiac_contract_failed.opus`: “Done sound.ogg” by **TheMrAngelGames584**,
+  Freesound [674827](https://freesound.org/s/674827/), for an unfulfilled contract.
+
+Both complete recordings were converted to 144 kb/s VBR Opus, 48 kHz,
+20 ms frames, audio mode and complexity 10, preserving channels,
+duration and level. The supplied originals were not changed.
+
+### Poker — betting and pot sounds
+
+These six recordings were supplied with
+[PR #37](https://github.com/papierek1997/elten-game-room/pull/37).
+The integrated Opus files preserve the contribution's audio bytes; they
+were not encoded again during integration. The contribution converted
+Freesound HQ Ogg previews to Ogg Opus, 144 kb/s VBR, 48 kHz, 20 ms frames,
+audio mode and complexity 10.
+
+The fold sound uses the complete “Failure Jingle.ogg”, sped up from about
+3.2 to 2 seconds without changing pitch, with a gain of 1.15. The other
+five recordings were converted without trimming, normalization or gain
+changes. Channel counts and the imported files' metadata were retained;
+the authors' attribution is recorded below.
+
+| Application file | Original title and author | Source | License |
+| --- | --- | --- | --- |
+| `Audio/poker_fold.opus` | Failure Jingle.ogg — TitanKämpfer | [Freesound](https://freesound.org/people/TitanKaempfer/sounds/689902/) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `Audio/poker_check.opus` | Typewriter snippet02 — cabled_mess | [Freesound](https://freesound.org/people/cabled_mess/sounds/360602/) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `Audio/poker_call.opus` | poker_chips2.wav — fartheststar | [Freesound](https://freesound.org/people/fartheststar/sounds/201806/) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `Audio/poker_raise.opus` | clatter09 — SilverDubloons | [Freesound](https://freesound.org/people/SilverDubloons/sounds/817566/) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `Audio/poker_pot.opus` | Coins - 27.wav — DWOBoyle | [Freesound](https://freesound.org/people/DWOBoyle/sounds/140372/) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `Audio/poker_all_in.opus` | AllInPushChips.wav — Joma86 | [Freesound](https://freesound.org/people/Joma86/sounds/532861/) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+
+Full license texts: [CC0 1.0](LICENSES/CC0-1.0.txt) and
+[CC BY 4.0](LICENSES/CC-BY-4.0.txt). The authors do not endorse the
+application. Preserve the attribution, source links and modification
+notice when distributing these sounds.
 
 ### Farkle — banking points
 
@@ -159,6 +233,17 @@ These recordings are not covered by the RTR permission; their checksums are
 listed in `LICENSES/RTR-DEATHMATCH.txt`.
 
 ### Audio Ball
+
+`Audio/audio_ball_wrong_turn.opus` — [Hit on metal - 1](https://freesound.org/s/190022/)
+by **Aiwha**, licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The user supplied the high-quality Ogg preview and license notice on
+23 October 2026. The complete stereo recording was converted with
+`tools/encode_audio.rb` to Ogg Opus, 144 kb/s VBR, 48 kHz, 20 ms frames,
+audio mode and complexity 10. Its level, channels and metadata were preserved;
+no trimming or normalization was applied. It replaces the normal goal
+recordings for a doubles wrong-turn fault. The original remains outside
+the application. The local license text is `LICENSES/CC-BY-4.0.txt`.
 
 The preparation sound, `Audio/audio_ball_prepare.opus`, comes from
 “auto real older car door close rattly.wav”, **kyles**,
@@ -467,6 +552,35 @@ include recording license information, but the mapping between original
 names and these six renamed files has not been unambiguously confirmed.
 No single common license is assigned to them on that basis.
 
+### Table conference notification
+
+`Audio/conference_created.opus` uses [Message Notification 3](https://freesound.org/s/740422/)
+by **AnthonyRox**, released under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+The user supplied the Freesound `preview-hq-ogg` recording and its license notice.
+On 21 October 2026 it was converted to Opus 144 kb/s VBR, 48 kHz,
+20 ms frames, preserving channels, level and the full recording.
+
+### Scopa bonus
+
+`Audio/scopa.opus` uses [PS1 Pick up SFX 18](https://freesound.org/s/869686/)
+by **SignatureSoundsOrg**, released under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+The user supplied the Freesound `preview-hq-ogg` recording and its license notice.
+It was converted to Opus 144 kb/s VBR, 48 kHz, 20 ms frames, preserving
+channels, level, metadata and the complete recording.
+
+`Audio/scopa_deal.opus` uses [1 carte mélange-10](https://freesound.org/s/161075/)
+by **Julien Nicolas**, released under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+This recording is restricted to non-commercial use. The user supplied the
+Freesound `preview-hq-ogg` recording and its license notice. It was converted
+to Opus 144 kb/s VBR, 48 kHz, 20 ms frames, preserving channels, level,
+metadata and the complete recording.
+
+`Audio/scopa_take.opus` uses [Dealing Card](https://freesound.org/s/240777/)
+by **f4ngy**, released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The user supplied the Freesound `preview-hq-ogg` recording and its license notice.
+It was converted to Opus 144 kb/s VBR, 48 kHz, 20 ms frames, preserving
+channels, level, metadata and the complete recording.
+
 ### Krowa — dictionary and recordings
 
 Krowa was supplied by **paulinux** in PR #10 from the GitHub account
@@ -487,3 +601,62 @@ terms; obtain this information from the author before public distribution.
 Missing information is neither a statement of infringement nor a reason
 to assign the whole repository's license to these assets. Definitions
 shown on request come from SJP.pl and credit that source in the window.
+
+### Typoholism — error effects and Survival recordings
+
+The five effects `Audio/typing_error_1.opus` through `typing_error_5.opus`
+come from `Error1.opus` through `Error5.opus`, supplied by paulinux.
+They were encoded once to
+Opus 144 kb/s VBR, 48 kHz, 20 ms frames, complexity 10, preserving stereo
+and complete recordings without level filters. Originals remain outside
+the repository. Public redistribution terms have not been confirmed;
+the repository's code licence is not automatically assigned to them.
+
+The recordings `easy.opus`, `medium.opus`, `hard.opus` and `endgame.ogg`,
+supplied by paulinux, were included as `typing_survival_easy.opus`,
+`typing_survival_medium.opus`, `typing_survival_hard.opus` and
+`typing_endgame.opus`. Originals were encoded once to the same Opus standard,
+without level changes, trimming, normalisation or channel-count changes.
+Metadata was retained. Their public redistribution terms also need confirmation.
+
+### Typoholism — Polish braille tables
+
+`Pl-Pl-g1.utb` and `Pl-Pl-g2.utb` were supplied by paulinux. Their original
+bytes, headers and contraction rules are preserved. The first table and
+the supporting files `spaces.uti`, `text_nabcc.dis`, `latinLetterDef6Dots.uti`,
+`digits6Dots.uti` and `litdigits6Dots.uti` originate in Liblouis; supporting
+files were obtained from the local NVDA installation. Their headers identify
+authors and LGPL 2.1 or later. The licence text is in
+`LICENSES/LIBLOUIS-LGPL-2.1.txt`; source:
+https://github.com/liblouis/liblouis/blob/master/COPYING.LESSER.
+
+The tables are embedded in `content/mania_pisania_braille_tables.rb` and
+materialised in the program cache so Liblouis can read includes from a signed
+package. The generator does not alter table content. The package also embeds
+the Windows x86 and x64 Liblouis 3.39.0 libraries and the dependency closure
+of all 32 selectable literary, contracted, computer and regional tables for
+English, Czech, Spanish, Russian and Polish, as listed in
+`lib/mania_pisania/braille_catalog.rb`. Supplemental include/display files are
+bundled as dependencies, not offered as independent translation tables.
+NVDA is not required for these languages.
+Official binaries and corresponding source are available from
+https://github.com/liblouis/liblouis/releases/tag/v3.39.0 under LGPL 2.1 or later.
+Users may select another compatible Liblouis table in the game's settings.
+
+The original integral `pl-pl-g1.utb` from local NVDA is preserved separately
+as `pl-pl-integral.utb`, without byte changes. This keeps integral braille
+independent of the two supplied tables and avoids Windows filename collisions.
+
+The supplied `Pl-Pl-g2.utb` does not identify a separate author, provenance
+or redistribution terms. Confirm these before public redistribution. Local
+use does not assign the application's licence or the first table's licence
+to this table.
+
+### Typoholism — additional word dictionaries
+
+English, Czech, Spanish and Russian word forms are generated from the pinned
+wooorm/dictionaries sources using native Hunspell affix expansion and spelling
+validation. Provenance, processing and source links are documented in
+`content/mania_pisania_words_SOURCES.md`. Full upstream licence/credit notices
+are included in `LICENSES/TYPING-WORDS-{EN,CS,ES,RU}.txt`. The existing Polish
+word pack is unchanged. Hunspell is a build-time tool, not a runtime dependency.

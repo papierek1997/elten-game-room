@@ -1,5 +1,46 @@
 # Testing and building
 
+## Reproducing Typoholism dictionaries and braille tables
+
+`tools/data/typing-word-packs.json` pins the Hunspell and wooorm/dictionaries
+commits and all source/output hashes. Download `index.aff`, `index.dic` and
+`license` from each pinned `en`, `cs`, `es` and `ru` directory. Retain their
+original bytes and verify the recorded SHA-256 hashes before rebuilding.
+Download the pinned Hunspell source and build the local exporter with a C++17
+compiler; in PowerShell, with `g++` on PATH:
+
+```powershell
+./tools/build-typing-hunspell.ps1 -Source path/to/hunspell -Output path/to/typing-hunspell-export.exe
+path/to/typing-hunspell-export.exe path/to/en/index.aff path/to/en/index.dic tmp/en-raw.txt
+ruby tools/build-typing-word-list.rb en tmp/en-raw.txt path/to/words-en.txt
+```
+
+Repeat the last two commands for `cs`, `es` and `ru`. The `.txt` destination is
+the complete sorted export, one word per line. Only the generated compressed
+Ruby packs and licence/source notices enter the installer. Runtime words retain
+the existing 3–12-letter limit. Keep source and full export files in a development
+directory, outside release staging.
+
+The exporter adds one explicitly marked `friend` declaration to Hunspell's
+`AffixMgr` header to enumerate its parsed rules; it does not replace affix
+matching, Unicode handling or spelling validation. It handles the pinned
+dictionaries' one-prefix/two-suffix model and continuation classes. Arbitrary
+compound combinations are not enumerated. `-CompilerFlags` accepts extra
+compiler arguments where required by a local toolchain.
+
+To refresh the dependency closure of the braille catalogue, use:
+
+```console
+ruby tools/build-typing-braille.rb path/to/liblouis-3.39.0/share/liblouis/tables
+```
+
+The embedded original Polish tables and native DLLs are preserved byte for byte;
+new includes come from that Liblouis release. Do not replace historical dictionary
+packs in place: saved sequences depend on their checksum and ordering. Run the
+targeted `test/games/mania_pisania/` tests, the word-pack integrity test and the
+binary package language test after rebuilding. The full TXT hashes and the
+runtime pack hashes must match the manifest for a reproducibility check.
+
 ## Tests without ELTEN
 
 Game-logic tests are standalone Ruby scripts. Application and interface tests
@@ -17,10 +58,10 @@ times before stopping, rather than running tests without their dependencies.
 
 Ruby 4.0 is recommended, matching the current ELTEN environment.
 Host-contract tests also require matching host sources (currently ELTEN
-3.0.4). Set `ELTEN_HOST_SOURCE` to the directory containing `src/` and `locale/`.
+3.0.5). Set `ELTEN_HOST_SOURCE` to the directory containing `src/` and `locale/`.
 In CI, the host sources are pinned to a specific commit in the test workflow.
-The current pin is `3418d67dea40ee116f4a8ba545b1c409fd04706f` (release 3.0.4).
-The earlier RC1 does not provide the required parallel-scene contract.
+The current pin is `f29e82a0c32c66b1eca5e6fa5e5e7b858b61f480` (release 3.0.5).
+Use the final release, including its native notification and audio additions.
 
 ```console
 ruby test/run.rb --report tmp/test-results.json
@@ -63,20 +104,26 @@ without fixing any files.
 
 ### Krowa noun source
 
-The first 98 178 lines of `tools/data/krowa_nouns.txt` preserve the exact text of
+The original first 98 178 lines of `tools/data/krowa_nouns.txt` preserved the exact text of
 `GameRoomKrowa::NounData::WORDS` from commit `0c86d03`,
 without sorting, deduplication or word changes. SHA-256 of the UTF-8 text with LF:
 `5e9e97a7681e662e97527a794846f965a0b789e1f47b3c06c5fc8404490d0389`.
 The inputs to the old `generate_noun_data.ps1`, mentioned in the
 original header, could not be established. This preserves the repository state so that
-the Ruby can be reproduced, without reconstructing the former dictionary selection or changing credits and licenses.
+the Ruby could be reproduced, without reconstructing the former dictionary selection or changing credits and licenses.
 The TXT and generator stay outside the installer; the runtime uses the generated Ruby.
 Nine entries approved by the project author were appended to the list:
 łam, zacios, zaciosy, prosię, silnia, silnie, afro, szmat and ksero.
 On 5 October 2026, a further 60 approved entries were appended (34, followed by
-another 26), without changing the previous order. The current file contains
-98 247 lines; the generator
-and its test check this. Adding a noun does not create a local
+another 26), without changing the previous order. That intermediate file had
+98 247 rows. The later word contributions added 185 distinct nouns and removed
+13 305 duplicate rows while preserving the first occurrence of every old word.
+On 29 October 2026, another 12 nouns were appended (the other two submitted
+forms were already present), and cytacik, cytaciki, owocek and owocki were
+removed at the contributor's request. The current source contains 85 135
+unique entries; the generator and its test
+check this. Daily assignments do not depend on the dictionary index.
+Adding a noun does not create a local
 definition: explanations are retrieved from SJP on demand through the existing path.
 
 ## Interface translations

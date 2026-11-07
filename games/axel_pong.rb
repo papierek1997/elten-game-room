@@ -2,12 +2,18 @@
 require_relative 'base'
 require_relative '../lib/axel_pong/engine'
 require_relative '../lib/realtime/p2p_options'
+require_relative '../lib/sports_rankings/game'
 
 require_relative "../lib/game_room_localization"
 
 module GameRoomGames
   using GameRoomLocalization::Translations
   class AxelPong < Base
+    include GameRoomSportsRankings::Game
+    def tournament_small_point_policy(options:)
+      tournament_target_small_points(points_to_win(options) || 11)
+    end
+
     include PublicHistoryAnnouncements
     include GameRoomRealtime::P2POptions::GameOptions
 
@@ -26,6 +32,7 @@ module GameRoomGames
     def supports_bots?; true; end
     def supports_bot_move_delay?; false; end
     def supports_saved_games?; false; end
+    def recording_audio_kind; 'axel_pong'; end
     def shortcut_features; []; end
 
     def _(source); GameRoomContent.utf8(super(source)); end
@@ -38,7 +45,7 @@ module GameRoomGames
         OptionDefinition.new(key: 'team_size', label: _('Match type'), kind: :choice, default: 0,
           choices: [OptionChoice.new(value: 0, label: _('Single')), OptionChoice.new(value: 2, label: _('Doubles'))]),
         OptionDefinition.new(key: 'difficulty', label: _('Difficulty and ball speed'), kind: :choice, default: 2,
-          choices: [_('Easy'), _('Normal'), _('Hard'), _('Insane'), _('Impossible'), _('Nightmare')].each_with_index.map { |label, i| OptionChoice.new(value: i + 1, label: label) }),
+          choices: [_('Easy'), _('Normal'), _('Hard'), _('Insane'), _('Impossible'), _('Nightmare'), _('Inferno')].each_with_index.map { |label, i| OptionChoice.new(value: i + 1, label: label) }),
         OptionDefinition.new(key: 'target', label: _('Points to win'), kind: :choice, default: 11,
           choices: [7, 11, 21].map { |n| OptionChoice.new(value: n, label: n.to_s) } + [
             OptionChoice.new(value: 'custom', label: _('Custom number')),

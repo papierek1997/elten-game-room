@@ -11,6 +11,37 @@ section_titles = {
   'es' => ['Torneos', 'Colaborar en el programa'],
   'ru' => ['Турниры', 'Помощь в развитии программы']
 }.freeze
+invitation_filter_exception_text = {
+  'pl' => 'Filtry zaproszeń i czarna lista nie blokują zaproszeń do meczów turniejowych.',
+  'en' => 'Invitation filters and the blacklist do not block invitations to tournament matches.',
+  'cs' => 'Filtry pozvánek ani černá listina neblokují pozvánky k turnajovým zápasům.',
+  'es' => 'Los filtros de invitaciones y la lista negra no bloquean las invitaciones a partidas de torneo.',
+  'ru' => 'Фильтры приглашений и чёрный список не блокируют приглашения на турнирные матчи.'
+}.freeze
+permanent_notice_text = {
+  'pl' => ['Informacje o rozpoczęciu i zakończeniu turnieju nie wygasają automatycznie.',
+    'Podaje Twoje miejsce', 'zwycięzcę lub wspólnych zwycięzców'],
+  'en' => ['Start and completion notices do not expire automatically.',
+    'It gives your finishing place', 'the winner or joint winners'],
+  'cs' => ['Oznámení o zahájení a dokončení turnaje automaticky nevyprší.',
+    'Obsahuje vaše umístění', 'vítěze nebo společné vítěze'],
+  'es' => ['Los avisos de inicio y fin del torneo no caducan automáticamente.',
+    'Indica tu puesto', 'el ganador o los ganadores empatados'],
+  'ru' => ['Уведомления о начале и завершении турнира не имеют срока действия.',
+    'В нём указаны ваше место', 'победитель или участники, разделившие победу']
+}.freeze
+tournament_contract_text = {
+  'pl' => ['W pojedynku wybierz przegranego', 'Możesz ustawić wspólne miejsce',
+    'Przyznaj wszystkim 0 punktów', 'nie można zapisać ani wznowić z pliku'],
+  'en' => ['For a duel, choose the losing side', 'Shared places are allowed',
+    'Award zero points to everyone', 'No tournament game can be saved or resumed from a file'],
+  'cs' => ['V zápase jeden na jednoho vyberte poraženého', 'Místa lze sdílet',
+    'Přidělit všem 0 bodů', 'Žádnou turnajovou partii nelze uložit ani obnovit ze souboru'],
+  'es' => ['En un duelo, elige quién pierde', 'Se permiten puestos compartidos',
+    'Asignar 0 puntos a todos', 'Ninguna partida de torneo se puede guardar ni reanudar desde un archivo'],
+  'ru' => ['В матче один на один выберите проигравшего', 'Места можно делить',
+    'Назначить всем 0 очков', 'Ни одну турнирную партию нельзя сохранить или возобновить из файла']
+}.freeze
 assert(paths.keys.sort == manifest.fetch("supported_languages").sort, "Every interface language needs a complete README")
 assert(paths.values.sort == (["README.md"] + GameRoomReleaseFiles::README_TRANSLATIONS).sort, "README runtime and installer lists differ")
 assert(GameRoomReadmeView.path("future") == paths.fetch("en"), "Future unknown language has no English fallback")
@@ -43,14 +74,27 @@ paths.each do |language, path|
   bytes = File.binread(File.join(root, path))
   markdown = bytes.dup.force_encoding(Encoding::UTF_8)
   assert(markdown.valid_encoding?, "#{language}: invalid UTF-8")
+  assert(markdown.include?(invitation_filter_exception_text.fetch(language)),
+    "#{language}: invitation filters omit the tournament exception")
   tournament_title, help_title = section_titles.fetch(language)
   chapters = markdown.scan(/^## (.+)$/).flatten.map(&:strip)
+  # Sports results belong to Statistics, not to a competitive leaderboard.
+  sports = markdown.index(/^### Axel Pong /)
+  statistics_heading = {'pl'=>'Statystyki','en'=>'Statistics','cs'=>'Statistiky','es'=>'Estadísticas','ru'=>'Статистика'}.fetch(language)
+  statistics_offset = markdown.index(/^## #{Regexp.escape(statistics_heading)}\r?$/)
+  assert(sports && statistics_offset && sports > statistics_offset,
+    "#{language}: sports statistics remain in the leaderboard section")
+  assert(markdown.include?({'pl'=>'Wybierz gracza','en'=>'Choose player','cs'=>'Vybrat hráče','es'=>'Elegir jugador','ru'=>'Выбрать игрока'}.fetch(language)),
+    "#{language}: README does not explain selecting another player's statistics")
   tournament_index = chapters.index(tournament_title)
   assert(tournament_index && chapters[tournament_index + 1] == help_title,
     "#{language}: tournaments must immediately precede the contribution section")
   tournament_section = markdown[/^## #{Regexp.escape(tournament_title)}\r?\n(.*?)(?=^## |\z)/m, 1]
   assert(tournament_section && tournament_section.include?('guliwer'),
     "#{language}: tournament section is missing the contributor credit")
+  (tournament_contract_text.fetch(language) + permanent_notice_text.fetch(language)).each do |description|
+    assert(tournament_section.include?(description), "#{language}: current tournament help omits #{description}")
+  end
   contents_titles = markdown.lines.filter_map { |line| line[/\A- \[([^\]]+)\]\(#/, 1] }
   contents_index = contents_titles.index(tournament_title)
   assert(contents_index && contents_titles[contents_index + 1] == help_title,
@@ -65,7 +109,7 @@ paths.each do |language, path|
     assert(markdown.include?(key), "#{language}: missing tournament action shortcut #{key}")
   end
   cancel_forfeit_key=language=='es' ? 'Ctrl+Mayús+F' : 'Ctrl+Shift+F'
-  assert(markdown.include?(cancel_forfeit_key), "#{language}: missing started-match forfeit shortcut")
+  assert(!markdown.include?(cancel_forfeit_key), "#{language}: obsolete separate started-match forfeit shortcut")
   %w[Ctrl+R Ctrl+W Ctrl+I Ctrl+Shift+I Ctrl+J Ctrl+Shift+T Ctrl+O Ctrl+M Ctrl+Shift+R Ctrl+Q Ctrl+X Ctrl+F1 Ctrl+F4 Ctrl+P Ctrl+N Ctrl+S Ctrl+Shift+S Ctrl+Home Ctrl+End Shift+C Shift+H Shift+M Ctrl+C Ctrl+Shift+H Ctrl+H].each do |key|
     assert(markdown.include?(key), "#{language}: missing shortcut #{key}")
   end
@@ -84,7 +128,7 @@ paths.each do |language, path|
     assert(headings.map { |h| field.text_range(h.from, h.to) } == expected_titles, "#{language}: native headings or Unicode offsets changed")
     links = elements(field, EditBox::Element::Link)
     contents = links.select { |link| link.param[1].start_with?("#") }
-    assert(contents.length == (editor_document ? 20 : 19), "#{language}: lost a contents or chapter link, including tournaments")
+    assert(contents.length == (editor_document ? 21 : 20), "#{language}: lost a contents or chapter link, including separate leaderboards and statistics")
     contents.each do |link|
       target = field.instance_variable_get(:@contents_targets)[link]
       assert(target, "#{language}: broken internal link #{link.param[1]}")

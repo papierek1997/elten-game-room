@@ -7,6 +7,9 @@ class GameRoomLiveSessionStore
     def content_metadata(metadata)
       options, content = GameRoomSessionContent.extract(metadata['game_options'])
       if content
+        unless metadata['protocol'] == CURRENT_DISCOVERY_PROTOCOL
+          raise GameRoomSessionContent::Error, 'Table content cannot replace a required game protocol'
+        end
         metadata = metadata.merge('game_options' => options, 'protocol' => CONTENT_DISCOVERY_PROTOCOL,
           GameRoomSessionContent::METADATA_KEY => content)
         maximum = endpoint.limits.to_h.fetch('max_metadata_bytes', 8192) if endpoint.respond_to?(:limits)

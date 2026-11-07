@@ -1,17 +1,11 @@
 require_relative '../../support/session_runner'
 require_relative '../../support/tournament_public_service'
 require_relative '../../support/tournament_server_plan_table'
+require_relative '../../support/tournament_presence_native'
+require_relative '../../support/deathmatch/tournament_program'
 require_relative '../../../lib/tournaments/public_service'
 require_relative '../../../lib/tournaments/ordinary_match_service'
 include TournamentPublicServiceSupport
-
-class ProgramDouble
-  def self.deathmatch_progression_app; '11111111-1111-1111-1111-111111111111'; end
-  def server_table(name, uuid)
-    raise 'Wrong XP probe' unless name == 'deathmatch_xp' && uuid == self.class.deathmatch_progression_app
-    Object.new.tap { |table| table.define_singleton_method(:select) { |**_| [] } }
-  end
-end
 
 %w[deathmatch team lms hill].each do |mode|
   sandbox do |ctx|
@@ -34,17 +28,20 @@ end
     ctx.actor = 'Alice'
     if mode == 'team'
       [%w[alice bob],%w[bob alice],%w[carol dave],%w[dave carol]].each do |pair|
-        assert_equal('confirmed',publisher.set_partner(tournament_id:row['__id'],account:pair.first,
+        ctx.actor = pair.first.capitalize
+        participant_service = ctx.service(journal: ctx.reopen_journal)
+        assert_equal('confirmed',participant_service.set_partner(tournament_id:row['__id'],account:pair.first,
           partner:pair.last,intent_id:'pair-'+pair.first)['status'])
       end
     end
+    ctx.actor = 'Alice'
     ctx.now = 210
     source = publisher.server_schedule_source(publication_ref:reference)
     candidate = source.fetch('candidate')
     match = candidate.fetch('matches').first
     assert_equal(1,candidate['matches'].size)
     h = NativeRoomHarness.new(game:game,users:users,options:options)
-    programs = users.to_h { |user| [user,ProgramDouble.new(h.broker.endpoint(user))] }
+    programs = users.to_h { |user| [user,DeathmatchTournamentProgram.new(h.broker.endpoint(user))] }
     lobbies = users.to_h { |user| [user,LobbyRepository.new(programs[user],transport:h.transports[user],server_tables:Object.new)] }
     h.as('Alice') { lobbies['Alice'].close_table(h.table) }
     docs = TournamentServerPlanTableSupport::Table.new(user:-> {ctx.actor})
@@ -124,3 +121,37 @@ end
   end
 end
 puts 'PASS four Deathmatch modes: public publication/registration/teams/plan, native table/start, runner completion, single receipt and shared standings'
+
+game = GameRoomGames::Deathmatch.new
+TournamentForfeitNative.with_fixture(game: game, options: game.new_game_options(game.default_options),
+    program_class: DeathmatchTournamentProgram) do |fixture|
+  fixture.start
+  h, clock = fixture.h, [0.0]
+  runner = TournamentPresenceNative.runner(fixture, 'Alice', clock)
+  step(h, runner)
+  h.as('Bob') { h.view('Bob').leave }
+  step(h, runner)
+  assert_equal(['Bob'], TournamentPresenceNative.presence(h).fetch('absent'))
+  assert(TournamentPresenceNative.snapshot(h).session['__frozen'], 'Absence did not pause the realtime tournament')
+  clock[0] += 15
+  step(h, runner)
+  assert(h.join('Bob'))
+  step(h, runner)
+  assert(!TournamentPresenceNative.snapshot(h).session['__frozen'], 'The returning Deathmatch player did not resume the match')
+  h.as('Bob') { h.view('Bob').leave }
+  step(h, runner)
+  18.times { clock[0] += 15; step(h, runner) }
+  assert(!GameRoomTournamentPresence.ended?(TournamentPresenceNative.snapshot(h).session), 'Forfeit before five minutes')
+  clock[0] += 15
+  step(h, runner)
+  snapshot = TournamentPresenceNative.snapshot(h)
+  assert(GameRoomTournamentPresence.ended?(snapshot.session), 'The shared absence limit did not end the Deathmatch duel')
+  assert_equal('Bob', snapshot.session.dig('__tournament_presence', 'loser'))
+  binding = fixture.services.fetch('Alice').instance_variable_get(:@bindings).fetch(h.table['__id']).first
+  result = GameRoomTournaments::OrdinaryMatchResults.capture(registry: GameRoomGames::CATALOG,
+    binding: binding, session: snapshot.session, replay: h.replay('Alice'), events: snapshot.events)
+  assert_equal(['alice'], result.fetch('summary').fetch('winners'))
+ensure
+  runner&.close
+end
+puts 'PASS Deathmatch duel: shared absence timer, player return and automatic forfeit'

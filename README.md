@@ -21,7 +21,8 @@ będzie już znajomych.
 - [Dźwięki i gra w tle](#dźwięki-i-gra-w-tle)
 - [Języki](#języki)
 - [Zapis partii i historia](#zapis-partii-i-historia)
-- [Rankingi i statystyki](#rankingi-i-statystyki)
+- [Rankingi](#rankingi)
+- [Statystyki](#statystyki)
 - [Funkcje, które łatwo przeoczyć](#funkcje-które-łatwo-przeoczyć)
 - [Ściągawka ze skrótów](#ściągawka-ze-skrótów)
 - [Turnieje](#turnieje)
@@ -31,6 +32,8 @@ będzie już znajomych.
 - [Autorzy i licencja](#autorzy-i-licencja)
 
 ## Pierwsze kroki
+
+Power Games wymaga ELTEN-a w wersji 3.0.5 lub nowszej.
 
 Do gier audio warto używać słuchawek stereo — kierunek dźwięku ma w nich
 znaczenie.
@@ -61,16 +64,34 @@ następnego nagłówka, a Shift+H — do poprzedniego. Escape zamyka dokument.
 
 ## W co można zagrać
 
-Obecnie Power Games zawiera 34 gry:
+Obecnie Power Games zawiera 39 gier:
 
-- Karcianki: 3-5-8, 99, 1000 mil, Biblios, Makao, Piki, Poker, Remik, Tysiąc,
+- Karcianki: 3-5-8, 99, 1000 mil, Biblios, Bouillabaisse, Brydż, Makao, Piki, Poker, Remik, Scopa, Tysiąc,
   UNO, Wojna i Wojna naukowa.
 - Gry planszowe i strategiczne: Chińczyk, Cztery w rzędzie,
   Kółko i krzyżyk, Mankala, Monopoly, Reversi, Statki, Szachy, Warcaby
   i Wyścigi kaczek.
 - Kości i domino: Cat, head, tail, Domino, Farkle, Mexican Train i Yahtzee.
-- Słowa i wiedza: Krowa, Państwa-miasta, Quiz, Scrabble i Taboo.
+- Słowa i wiedza: Krowa, Mania pisania, Państwa-miasta, Quiz, Scrabble i Taboo.
 - Gry zręcznościowe audio: Axel Pong i Audio Ball.
+
+Mahjong ma jedną pozycję na liście gier. W jego opcjach najpierw wybierz pasjansa, Hong Kong, Riichi albo MCR; poniżej pojawią się ustawienia tej odmiany. W pasjansa grasz sam. Hong Kong i MCR wymagają czterech graczy, a Riichi czterech lub trzech w sanmie; brakujące miejsca uzupełnisz botami przez Ctrl+O przy stole. Po rozdaniu dłuższego meczu każdy potwierdza gotowość do kolejnego. Zasady i obsługę otworzysz przez Ctrl+F1.
+
+Dźwięki rozróżniają rozdanie, dobranie i odrzucenie kamienia, wyłożenie układu oraz zakończenie rozdania. W pasjansie słychać zdjęcie pary i cofnięcie ruchu. Pas i samo przeglądanie kamieni są ciche. Opis słowny nadal podaje rodzaj kamienia i wynik.
+
+D podczas odpowiedzi na cudzy kamień odczytuje kamień, którego dotyczy Pas, Chow, Pung, Kong lub Mahjong. Nie zmienia wyboru ani nie zatwierdza odpowiedzi. W pasjansie D nadal odczytuje współrzędne.
+
+W odczytuje wartość legalnej wygranej: fan albo han i fu oraz przyrost punktów. Bez legalnej wygranej nie podaje końcowej wartości ręki. Przed wygraną w Riichi pomija ukryte ura-dora, więc końcowa wartość może być wyższa. U odczytuje twoje wyłożone układy, Shift+U układy pozostałych graczy, a R numer rozdania, wiatry i bieżącą sytuację. W Riichi I odczytuje wskaźniki i kamienie dora, liczbę twoich dora, zgłoszenia Riichi, depozyty, honba oraz blokadę furiten. Te klawisze tylko odczytują informacje.
+
+W Hongkongu, Riichi i MCR klawisz W odczytuje też sumę podstawowych premii, które już masz: pungów smoków i punktowanych wiatrów oraz odpowiednich bonusów lub przyjętego zgłoszenia Riichi. Pungi na ręce liczą się, dopóki zachowasz je jako trójki. To nie jest wartość niepełnej ręki: większy układ może zastąpić podstawowe premie. W MCR kwiaty są podawane osobno i nie pomagają osiągnąć 8 fan; w Riichi widoczne dora również są osobno, bo wymagają yaku. Przy tworzeniu stołu opcja Podgląd podstawowej punktacji pod W ma domyślnie wartość Tak. Wybierz Nie, jeśli chcesz odczytywać tylko wartość legalnej wygranej. Ustawienie nie zmienia punktacji ani warunków wygranej.
+
+Każda odmiana ma osobne zestawienie punktacji: Hongkong podaje pełny katalog fanów i bonusów według wiatru, MCR wszystkie 81 pozycji pogrupowane według fanów, a Riichi yaku z wartością odkrytej i zakrytej ręki, yakumany oraz fu. Przy MCR podano też wykluczenia premii i dwa mieszane kongi za 6 fan. W pasjansie punktami są usunięte pary, nie fany.
+
+S odczytuje bieżące punkty wszystkich graczy. M podaje liczbę kamieni pozostałych do dobrania w murze. Te skróty tylko mówią: nie dobierają, nie odrzucają i nie pasują, ani nie ujawniają cudzych rąk. W pasjansie S odczytuje usunięte pary, a M pozostałe kamienie układu.
+
+Instrukcja opisuje kolejno pasjansa, Hong Kong, Riichi i MCR; każda odmiana stołowa opisuje cel, pojęcia, przygotowanie, przebieg, punktację i długość meczu. W grze wszystkie dostępne działania są zaraz za opisem sytuacji, przed twoimi kamieniami. Gdy jesteś w polach gry, nowa twoja tura ustawia fokus na Dobierz kamień, a po dobraniu zaznaczony jest nowy kamień. Samo przeniesienie fokusu nie wykonuje ruchu.
+
+W pasjansie sam wybierasz kamienie: strzałkami zmieniasz wiersz i kolumnę, klawiszami 1–3 warstwę, a D odczytuje współrzędne. Enter zaznacza pierwszy kamień i zatwierdza pasujący drugi; Escape anuluje zaznaczenie.
 
 Wiele gier ma kilka wariantów. Ich wybór, liczba uczestników, dostępność botów
 i dodatkowe ustawienia zależą od konkretnego tytułu. Szczegółowe reguły,
@@ -78,6 +99,47 @@ punktację i sterowanie opisuje dostępna w programie sekcja „Zasady gry”.
 
 W grze taboo potrzebujesz komunikacji z innymi graczami. Możesz użyć do tego
 konferencji w eltenie, innego komunikatora lub grać na żywo.
+
+Brajl jest dostępny we wszystkich czterech wariantach. Gra zawiera Liblouis dla Windows i tablice literackie polskie, angielskie, czeskie, hiszpańskie i rosyjskie; NVDA nie jest wymagane. Domyślna tablica i teksty odpowiadają językowi interfejsu. Lokalną tablicę wybierzesz w przeglądarce plików Eltena; obsługiwane rozszerzenia to .ctb, .utb, .tbl i .uti. W Łańcuchu pamięciowym słychać samo nowe słowo, a odczyt reszty słowa jest niedostępny. Pomoc zawiera instrukcję, listę skrótów oraz osobny tekst o pisaniu bezwzrokowym.
+
+W ustawieniach brajla dostępne są 32 tablice: literackie, skrótowe, komputerowe i regionalne dla pięciu obsługiwanych języków. Domyślnie wybierana jest tablica literacka języka interfejsu; zapisany wybór pozostaje bez zmian. Losowe słowa, Łańcuch pamięciowy i Tryb przetrwania korzystają ze słowników polskiego, angielskiego, czeskiego, hiszpańskiego i rosyjskiego, wraz z odmianami słów. Język słów wybierzesz w ustawieniach stołu. Nowy stół domyślnie używa języka interfejsu gospodarza, a wszyscy uczestnicy dostają słowa z tego samego słownika. Gra losuje wyrazy od 3 do 12 liter. Wielkość liter nie wpływa na poprawność wpisywanych słów; w brajlu nie trzeba dodawać oznaczeń wielkich liter.
+
+Listy gotowych tekstów, tablic brajlowskich i języków słownika obejmują tylko języki zaznaczone jako znane w ustawieniach Power Games. Gdy lista znanych języków jest pusta, dostępny jest wyłącznie język interfejsu, a wybór języka słów jest ukryty. Domyślna tablica jest literacka. W trybie mieszanym odczyt słowa podaje też sposób wpisywania. W Swobodnym pisaniu najpierw słychać całe zdanie, potem sposób wpisywania i pierwsze słowo.
+
+Mania pisania oferuje Swobodne pisanie, Losowe słowa, Łańcuch pamięciowy
+i Tryb przetrwania, solo lub z innymi osobami. Tryb przetrwania zatwierdza słowo po
+ostatnim poprawnym znaku, bez Spacji. Każde poprawne słowo przyspiesza muzykę
+o 2,5%. W pozostałych wariantach słownych
+przedwczesna Spacja jest ignorowana i nie dodaje błędu. Kara za bezczynność w wieloosobowych
+Losowych słowach i Łańcuchu pamięciowym następuje po pięciu sekundach;
+odczytywanie i literowanie nie zużywają tego limitu.
+
+Ctrl+L literuje słowo, Ctrl+O je odczytuje, Ctrl+średnik odczytuje jego resztę,
+a Ctrl+Shift+średnik resztę zdania w Swobodnym pisaniu. Ctrl+P otwiera
+ustawienia brajla, dźwięków i osobnego echa pisania. Echo dotyczy tylko pola
+gry; domyślnie korzysta z ustawienia Eltena. Opcja Wklej tekst otwiera pole edycyjne bez
+przeglądarki plików na tym samym ekranie co ustawienia stołu. Tytuł poprzedza
+treść w kolejności Tab; zmiana ustawień zachowuje oba pola.
+Importy mają limit 1 000 000 bajtów UTF-8 (1000 kB).
+Przekroczenie limitu wyświetla błąd importu; wklejona treść pozostaje do poprawienia.
+Pozostają lokalne, chyba że gospodarz wybierze konkretny tekst do wspólnej
+gry. Rozpoczęcie tej gry udostępnia wybrany tekst uczestnikom przez serwer
+i historię stołu, bez dodatkowego potwierdzenia.
+
+Tekst wybierasz przed utworzeniem stołu. Jego tytuł i liczba znaków ze spacjami
+są widoczne wraz z limitem czasu w opisie stołu i na widgecie przed dołączeniem do gry.
+
+Wygrywa ocena uwzględniająca błędy: WPM w Swobodnym pisaniu lub liczbę
+poprawnych słów w pozostałych wariantach mnożymy dwukrotnie przez
+współczynnik: poprawne słowa / (poprawne słowa + błędy). Dokładne zasady
+i przykład znajdziesz w pomocy gry. Każda nowa runda ustawia fokus w polu pisania.
+
+Partię Manii pisania można zapisać solo i multiplayer przez Ctrl+S lub menu
+kontekstowe stołu. Gospodarz zatrzymuje pisanie u graczy, a po potwierdzeniu zapisuje
+postęp na swoim koncie i zamyka stół. Nieudany zapis nie zamyka stołu.
+Zapisane partie w menu głównym przywracają także rozpoczęte słowo i pozostały
+czas. W multiplayerze muszą dołączyć wszyscy pierwotni gracze, bez obserwatorów.
+Tekst solo trafia do prywatnego archiwum konta, nie do publicznej biblioteki.
 
 ## Stoły i wspólna gra
 
@@ -102,6 +164,14 @@ Ten ostatni skrót działa w całym Power Games, również w widgecie.
 W grach dopuszczających obserwatorów można śledzić partię bez zajmowania
 miejsca gracza. To przydatne zarówno do kibicowania, jak i poznawania zasad.
 W Axel Pongu obserwator może także wybrać perspektywę słuchania.
+
+W Wyścigach kaczek możesz śledzić wyzwania zarówno jako obserwator stołu,
+jak i gracz, który nie bierze udziału w danym wyzwaniu. Usłyszysz publiczne
+rzuty, zagrania i wybory, a w indywidualnych próbach, takich jak Simon,
+rytm czy strzelanie do kaczek — tylko wyniki końcowe. Prywatne odpowiedzi
+pozostają ukryte do rozstrzygnięcia. Obserwator nie potwierdza gotowości
+ani nie słyszy odliczania przeznaczonego dla uczestników.
+
 Ctrl+Shift+O pozwala zgłosić się do gry lub obserwowania następnej partii,
 o ile dana gra udostępnia taki wybór. Ten skrót zmienia Twoją rolę.
 Gospodarz może zmienić rolę innej osoby w menu kontekstowym listy użytkowników;
@@ -110,6 +180,16 @@ odpowiednia opcja zawiera nick wybranej osoby.
 Na liście użytkowników Enter otwiera zwykłe menu użytkownika ELTEN-a.
 Stamtąd możesz między innymi wysłać wiadomość, dodać osobę do kontaktów
 lub do niej zadzwonić.
+
+### Rozmowa głosowa
+
+Przycisk „Utwórz rozmowę głosową” przy stole pozwala utworzyć kanał konferencji ELTEN-a. Wpisz nazwę, wybierz kanał publiczny lub ukryty i opcjonalnie ustaw hasło. Ukryty kanał nie pojawia się na zwykłej liście, ale sam ten wybór nie zastępuje hasła.
+
+Pozostali usłyszą krótkie zaproszenie, a przy stole pojawi się „Dołącz do rozmowy głosowej”. Po dołączeniu przycisk zmienia się na „Rozłącz rozmowę głosową”. Możesz nim wyjść z konferencji i później dołączyć ponownie. Gdy rozłącza się twórca, usuwa też zaproszenie przy stole; osoby, które już dołączyły, mogą nadal rozmawiać. Nic nie otwiera się samo w trakcie partii. Dołączenie do innej rozmowy wymaga potwierdzenia, jeśli jesteś już na konferencji. Twoje ustawienia mikrofonu i push-to-talk pozostają bez zmian.
+
+Jeśli jesteś na konferencji stołu, przy wychodzeniu możesz wybrać „Tak”, żeby opuścić stół i rozmowę, albo „Wyjdź tylko ze stołu”, żeby nadal rozmawiać. Ctrl+Shift+M wycisza lub włącza twój mikrofon w trwającej konferencji.
+
+Wyciszenie mikrofonu możesz też przełączyć w menu kontekstowym stołu. Usłyszysz, czy mikrofon jest wyciszony, czy włączony. Gdy jesteś na konferencji, za przyciskiem rozmowy pojawia się „Przestrzeń kanału”. Strzałkami zmieniasz w niej położenie, a Shift+strzałka w lewo lub w prawo obraca cię tak samo jak w oknie konferencji.
 
 ### Gospodarz, boty i drużyny
 
@@ -128,6 +208,13 @@ Po odejściu gospodarza stół może przejąć kolejny uczestnik. W obsługiwany
 grach program zastępuje wychodzącego gracza botem, dzięki czemu pozostali
 mogą kontynuować partię.
 
+W zwykłej partii Państw-miast potwierdzone odejście usuwa gracza z bieżącej
+rozgrywki; nie trzeba czekać na jego odpowiedzi. Jeśli odchodzi sędzia,
+niedokończona runda zostaje anulowana i rozpoczyna się nowa. Przy mniej
+niż dwóch uczestnikach gra zostaje przerwana, bez przyznawania zwycięstwa.
+Osoba, która wróci, może obserwować i dołączyć do następnej partii.
+Chwilowy błąd połączenia sam w sobie nie powoduje usunięcia gracza.
+
 Drużyny wybiera się w osobnym oknie. Możesz je wylosować, zmienić przydział
 Enterem lub przestawiać osoby skrótami Shift+strzałka w górę i Shift+strzałka
 w dół. Zatwierdzenie drużyn wraca do stołu; dopiero „Rozpocznij grę” uruchamia
@@ -139,7 +226,7 @@ może zakończyć bieżącą partię pod Ctrl+Q, a w przerwie zmienić ustawieni
 następnej pod Ctrl+X. Te same polecenia są dostępne w menu stołu.
 
 W ustawieniach wielu gier można określić limit czasu na ruch oraz opóźnienie
-ruchów botów. Opóźnienie bota reguluje tempo, nie jest wyborem jego poziomu
+ruchów botów. Domyślne opóźnienie ruchu bota wynosi 1 sekundę. Opóźnienie bota reguluje tempo, nie jest wyborem jego poziomu
 trudności. Skutek przekroczenia czasu zależy od zasad gry, dlatego opisano
 go w jej pomocy, zamiast stosować jedną karę do wszystkich tytułów.
 
@@ -166,6 +253,12 @@ Nie trzeba uczyć się wszystkich skrótów naraz:
 - Ctrl+F4 odczytuje opóźnienie połączenia, rozróżniając HTTP oraz dostępne
   połączenie Communications lub P2P.
 
+W Tysiącu R odczytuje tylko bieżącą wartość kontraktu i licytującego.
+Shift+R poddaje rozdanie, jeśli pozwalają na to zasady gry.
+Shift+D pozwala poprosić o ponowne rozdanie z czterema dziewiątkami w początkowej ręce. Osobna, domyślnie wyłączona opcja pozwala poprosić o powtórkę po odkryciu co najmniej dwóch dziewiątek w musiku, przed przekazaniem lub odrzuceniem pierwszej karty. Rozdaje ponownie ta sama osoba, bez zmiany punktów i liczników kar.
+
+W Quizie pytanie jest polem tekstowym tylko do odczytu. Ctrl+strzałka w lewo lub w prawo pozwala czytać je po słowach. Strzałką w dół przejdziesz do listy odpowiedzi, a strzałką w górę z pierwszej odpowiedzi wrócisz do pytania.
+
 Zasady można czytać przed utworzeniem stołu. Mają rozdziały i spis treści,
 po którym można przejść do wybranego fragmentu. Opis skrótów gry jest
 osobną listą — po jednej pozycji na skrót.
@@ -177,6 +270,8 @@ Niektóre gry mają także osobiste ustawienia pod Ctrl+P, dostępne z menu
 stołu. Dotyczy to między innymi Axel Ponga, Audio Balla i Krowy.
 Są to ustawienia Twojego sposobu korzystania z gry, odrębne od wspólnego
 wariantu wybranego przez gospodarza.
+
+Efekty dźwiękowe Krowy są domyślnie włączone, a muzyka wyłączona. Możesz to zmienić w jej ustawieniach pod Ctrl+P.
 
 ## Edytor map Deathmatcha
 
@@ -316,6 +411,11 @@ czy od nikogo. Powiadomienia o zaproszeniach i o nowych stołach mają różne
 dźwięki. Ich opisy zawierają krótką informację o grze i jej najważniejszych
 ustawieniach; pełny opis stołu jest dostępny pod Ctrl+R.
 
+W ustawieniach powiadomień znajdziesz też Czarną listę. Dodaj do niej nazwy
+użytkowników, od których nie chcesz widzieć zaproszeń. Na liście Ctrl+N dodaje
+osobę, a Delete usuwa wybraną. Zmiany zatwierdź przyciskiem Zapisz.
+Filtry zaproszeń i czarna lista nie blokują zaproszeń do meczów turniejowych.
+
 W Ustawienia → Komunikaty lobby osobno wybierasz, jakie komunikaty
 mają być odczytywane podczas przebywania w głównym oknie programu.
 
@@ -331,6 +431,24 @@ Głośność można regulować bez opuszczania gry:
 Do wyboru są wszystkie dźwięki razem lub oddzielnie: dźwięki gry, wejścia
 i wyjścia ze stołu, czat oraz zaproszenia i powiadomienia. Te same poziomy
 znajdziesz w Ustawienia → Dźwięki.
+
+Na początku tej kategorii jest pole dźwięku 3D (HRTF), domyślnie włączone.
+Dzięki niemu dźwięki ruchów
+innych graczy dochodzą z ich miejsc przy stole: siebie słyszysz na środku,
+a pozostałych graczy przed sobą: najpierw gracza po Twojej lewej — z przodu
+po lewej, a kolejnych zgodnie z ruchem wskazówek zegara aż do przodu po
+prawej. W grze we dwoje przeciwnik jest na wprost, a we czworo gracze siedzą
+z przodu po lewej, naprzeciwko i z przodu po prawej. Gracz naprzeciwko w grze
+we dwoje, we czworo i w sześć osób brzmi trochę głośniej i jakby z drugiego
+końca pokoju, żeby łatwo było odróżnić go od własnych dźwięków. Pod polem
+wyboru znajdziesz
+listę gier, w których dźwięk 3D ma działać; jej dwie pierwsze pozycje
+zaznaczają lub odznaczają wszystkie gry. Na liście nie ma gier, w których
+dźwięki nie pochodzą od ruchów poszczególnych graczy: Audio Ball i Axel Pong
+mają własny układ dźwięku, a w Krowie, Wyścigach kaczek, Państwach-miastach
+i Quizie dźwięki nie są przypisane do miejsc przy stole. Wygrana,
+przegrana, tasowanie i zgarnięcie puli w pokerze zawsze brzmią na środku.
+Najlepiej słychać to w słuchawkach.
 
 Przejście do wiadomości, konferencji lub innego okna ELTEN-a nie oznacza
 wstrzymania partii. To ważne szczególnie w grach zręcznościowych i przy
@@ -353,11 +471,11 @@ innych części ELTEN-a, jak i przejścia do innego programu.
 Power Games ma własny wybór języka interfejsu w Ustawienia → Ogólne.
 Dostępne są angielski, polski, czeski, hiszpański i rosyjski. Wybór nie
 zmienia języka całego ELTEN-a. Aby zastosować go we wszystkich częściach
-Power Games, także w widgecie, uruchom ELTEN-a ponownie.
+Power Games, także w widgecie, zamknij całkowicie ELTEN-a i uruchom go ponownie. Restart klawiszem F12 nie przeładowuje Power Games.
 
 Opcjonalna lista „Znane języki” służy do uzupełniania brakujących tłumaczeń.
 Jeśli tekstu nie ma w głównym języku, program może sięgnąć po jeden
-z zaznaczonych języków, a ostatecznie po angielski. aby korzystać z programu.
+z zaznaczonych języków, a ostatecznie po angielski.
 
 Język pytań, kart i słownika możesz wybrać w ustawieniach gier, które
 udostępniają taką możliwość. Przy tworzeniu nowego stołu program proponuje
@@ -369,11 +487,13 @@ wznowienie zapisanej partii nie zmienia jej języka.
 
 ### Przerwij teraz, dokończ później
 
-W grach obsługujących zapis gospodarz może użyć Ctrl+S, aby zapisać partię
-i zamknąć stół. Zapis jest przypisany do jego konta i przechowywany na
+W zwykłych partiach gier obsługujących zapis gospodarz może użyć Ctrl+S,
+aby zapisać partię i zamknąć stół. Zapis jest przypisany do jego konta i przechowywany na
 serwerze, więc można wrócić do niego także na innym komputerze.
 
-Do wznowienia służy pozycja „Zapisane gry” w głównym menu. Odtworzenie
+Partii turniejowych nie można zapisywać ani wznawiać z zapisu.
+
+Do wznowienia służy „Zapisane gry” → „Gry do wznowienia” w głównym menu. Odtworzenie
 tworzy stół, przy którym można ponownie zebrać uczestników i kontynuować
 rozgrywkę. Nie każdą grę można zapisać i nie każdy moment jest do tego
 odpowiedni — dostępność polecenia zależy od gry oraz bieżącego etapu.
@@ -399,26 +519,89 @@ razem. Skróty z przecinkiem i kropką działają również podczas pisania
 wiadomości. Ctrl+Home i Ctrl+End w edytowanym polu zachowują zwykłą
 nawigację po tekście.
 
-Ctrl+Shift+S zapisuje dostępną historię stołu do pliku TXT w wybranym
-folderze. Można w ten sposób zachować rozmowę lub przebieg partii.
-To eksport tekstu, nie zapis pozwalający później wznowić grę, i nie zamyka
-stołu. Pamiętaj, że plik może zawierać wiadomości innych uczestników,
-zanim udostępnisz go dalej.
+### Historie i powtórki
 
-## Rankingi i statystyki
+Ctrl+Shift+S dodaje historię do biblioteki, nie zamykając stołu. W grach turowych
+zapisuje tekst, a w Axel Pongu i Audio Ballu — powtórkę dźwiękową od chwili,
+w której zacząłeś śledzić partię, do momentu zapisu. Nie służy ona do wznowienia gry.
+Nagranie trzeba zachować tym skrótem; samo rozegranie meczu nie dodaje go do biblioteki.
 
-„Rankingi” zbierają wyniki gier, które mają taką funkcję. Krowa udostępnia
-między innymi ranking dzienny i wyniki Wieży słów. 
+Otwórz „Zapisane gry” → „Historie i powtórki”. Enter otwiera tekst lub odtwarzacz.
+Na polu odtwarzacza Spacja włącza i zatrzymuje odtwarzanie. S odczytuje wynik
+tak jak w danej grze, T przypomina serwującego, a L — miejsce w nagraniu.
+Cyfry 1 i 2 zmieniają perspektywę; w deblu Axel Ponga dostępne są też 3 i 4.
+Tabem przejdziesz do wyboru perspektywy i tempa.
 
-„Statystyki” pokazują aktywność w Power Games: między innymi rozpoczęte
-i ukończone partie, z podziałem na gry oraz rozgrywki z ludźmi, z botami
-i samotne. Można wybrać okres, na przykład ostatnie siedem dni lub cały
-czas zbierania danych. 
+Strzałki w lewo i w prawo cofają lub przesuwają nagranie o pięć sekund. A i N przechodzą do poprzedniej
+lub następnej akcji, G i H — punktu, a U i J — seta, jeśli nagranie je zawiera.
+K wraca do początku, E przechodzi do końca. Te skróty działają bez Ctrl na polu
+odtwarzacza. Menu kontekstowe i pomoc pod F1 pokazują dostępne w danej chwili opcje.
+
+Pliki trafiają do stałego folderu Power Games na tym komputerze, osobno dla każdego
+konta. Biblioteka wykrywa pliki dodane do tego folderu i pomija te, które zniknęły.
+W menu kontekstowym możesz zmienić nazwę, wyeksportować kopię, wysłać grę lub ją
+usunąć. Usunięcie z biblioteki kasuje jej plik, ale nie wyeksportowane kopie.
+
+Przesłaną grę znajdziesz przez Ctrl+M — „Importuj z wiadomości”. Możesz najpierw ją
+odsłuchać lub przeczytać, a potem dodać do biblioteki. Po dodaniu program zapyta,
+czy usunąć wiadomość. U nadawcy wysłana wiadomość znika automatycznie po potwierdzeniu
+wysłania, ale plik pozostaje w bibliotece. Ctrl+I importuje plik z dysku.
+Przed udostępnieniem historii pamiętaj, że tekst może zawierać rozmowę przy stole.
+
+## Rankingi
+
+W głównym menu wybierz „Rankingi”, a następnie grę.
+
+### Krowa
+
+- W rankingu słowa wyżej jest ten, kto odgadł je w mniejszej liczbie prób.
+  Wyszukiwarka pozwala znaleźć słowo lub jego fragment.
+- Dzienna Krowa ma osobny ranking na każdy dzień, również według liczby prób.
+  Słowo z bieżącego dnia pozostaje ukryte; rozwiązania wcześniejszych dni
+  można sprawdzić po ich zakończeniu.
+- W Wieży słów liczy się liczba ukończonych rund: im więcej, tym wyższe miejsce.
+  Enter na wyniku pokazuje słowa i próby z poszczególnych rund.
+
+Po odgadnięciu słowa w grze losowej lub dziennej Krowie możesz wybrać:
+„Opublikuj”, „Opublikuj bez listy prób” albo „Nie publikuj”. Taki sam wybór
+jest dostępny przy publikowaniu wyniku Wieży słów. Lista obejmuje tylko
+sprawdzone próby, w kolejności ich wykonania.
+Domyślnie zaznaczone jest „Opublikuj”. Strzałka w prawo przechodzi kolejno
+do dwóch pozostałych opcji, a w lewo wraca do poprzedniej. Enter zatwierdza
+wybór; Escape zamyka okno bez publikowania.
+
+W rankingu słowa lub dnia zaznacz wynik gracza i naciśnij Tab, aby przejść
+do jego listy prób. Każda pozycja zawiera słowo i liczbę zgodnych liter.
+W szczegółach Wieży słów wybierz rundę, a w swojej galerii — słowo, po czym
+również naciśnij Tab. Galeria zapisuje własne próby niezależnie od publikacji.
+Na liście galerii widać słowo i liczbę prób, bez liczby liter.
+Listy prób z dziennej Krowy są dostępne w rankingu dopiero następnego dnia,
+według daty serwera w Polsce. Starsze wyniki oraz wyniki opublikowane bez
+listy pokazują informację o braku zapisanych prób.
+Jeśli serwer nie obsługuje jeszcze list prób, możesz opublikować sam wynik.
+
+## Statystyki
+
+W głównym menu wybierz „Statystyki”, a następnie „Ogólne”, „Axel Pong” lub „Audio Ball”.
+
+### Ogólne
+
+Tutaj sprawdzisz aktywność w Power Games: między innymi rozpoczęte i ukończone partie, z podziałem na gry oraz rozgrywki z ludźmi, z botami i samotne. Można wybrać okres, na przykład ostatnie siedem dni lub cały czas zbierania danych.
 
 W głównym menu Power Games Ctrl+W otwiera „Obecnie w pokojach”:
 zestawienie liczby stołów i przebywających przy nich osób. To inne
 zastosowanie tego skrótu niż na liście stołów, gdzie odczytuje konkretną
 obsadę.
+
+### Axel Pong i Audio Ball
+
+Wybierz singiel lub debel. Domyślnie zobaczysz własne wyniki ze wszystkich zapisanych meczów: rozegrane mecze, wygrane, przegrane, bilans meczów, strzelone i stracone bramki oraz bilans bramek.
+
+Pod wynikami jest lista przeciwników: osób, z którymi grał wyświetlany gracz, a w deblu par przeciwników. Przy każdej pozycji widać liczbę rozegranych, wygranych i przegranych meczów w wybranym okresie. Enter na przeciwniku pokazuje wygrane i przegrane mecze z nim w każdym okresie.
+
+Kolejnym Tabem przejdziesz do wyboru okresu. Możesz sprawdzić ostatnie 7 dni, 30 dni, pół roku, rok albo cały okres. Przycisk „Wybierz gracza” pozwala wskazać inną osobę, a „Moje statystyki” wraca do Twoich wyników. „Odśwież” pobiera aktualne dane.
+
+W Audio Ballu sumują się bramki ze wszystkich setów. W deblu każdy gracz otrzymuje pełny wynik swojej drużyny. Wyniki zapisują się automatycznie po zakończeniu meczu, jeżeli obie strony składają się wtedy wyłącznie z ludzi. Liczą się także mecze turniejowe, a walkowery uwzględniają bramki przyznane w turnieju.
 
 ## Funkcje, które łatwo przeoczyć
 
@@ -458,6 +641,20 @@ przed zatwierdzeniem słowa. Ctrl+P włącza lub wyłącza lokalne komunikaty
 o tych zmianach. Domyślnie są wyłączone; nie trzeba włączać ich wszystkim
 przy stole.
 
+### Ocenianie odpowiedzi w Państwach-miastach
+
+Odpowiedzi są ułożone kategoriami, dzięki czemu łatwiej porównać podobne
+wpisy. Jako sędzia przechodź między nimi Tabem, wybieraj ocenę strzałkami
+i potwierdzaj Enterem. Przy wejściu na odpowiedź usłyszysz przypomnienie
+„Enter zatwierdza ocenę”, a po jej przyjęciu — „Oceniono”. Po ocenieniu
+wszystkich odpowiedzi wybierz „Zakończ ocenę”.
+
+Pola odpowiedzi dopowiadają przykład dla liter M i N, aby łatwiej je
+rozróżnić. Dźwięk sygnalizuje wysłanie odpowiedzi, a przy grze z limitem
+czasu osobne sygnały oznaczają ostatnie 20 sekund i koniec czasu.
+Po podliczeniu punktów jest przerwa przed następną rundą; jej czas
+na odpowiedzi zaczyna się dopiero po przerwie.
+
 ### Połączenie w grach audio
 
 Przy tworzeniu stołu Axel Ponga lub Audio Balla można opcjonalnie włączyć
@@ -479,7 +676,7 @@ do wskazanej listy lub pola gry, nie do wpisywania wiadomości.
 - F1 — pomoc dla aktywnego miejsca.
 - Ctrl+F1 — zasady gry przy stole.
 - Ctrl+J — przyjmowanie zaproszeń w Power Games i w widgecie.
-- Ctrl+Shift+T — szybki dostęp do własnych turniejów z lobby i widgetu.
+- Ctrl+T — turnieje; Ctrl+Shift+T — tylko Twoje turnieje. Oba skróty działają w lobby i w widgecie.
 - F2 — zmniejszenie głośności wybranej grupy dźwięków.
 - F3 — zwiększenie głośności wybranej grupy dźwięków.
 - Shift+F2 — wybór poprzedniej grupy dźwięków.
@@ -494,8 +691,8 @@ do wskazanej listy lub pola gry, nie do wpisywania wiadomości.
 - Ctrl+O — dodanie bota; dla gospodarza, gdy jest to dostępne.
 - Ctrl+Shift+O — wybór roli gracza lub obserwatora na następną partię.
 - Ctrl+P — ustawienia lub przełącznik osobisty, w grach, które go mają.
-- Ctrl+S — zapis partii i zamknięcie stołu; dla gospodarza, w obsługiwanych grach.
-- Ctrl+Shift+S — eksport historii stołu do TXT, bez zamykania partii.
+- Ctrl+S — zapis partii i zamknięcie stołu; dla gospodarza, w obsługiwanych grach poza turniejami.
+- Ctrl+Shift+S — historia tekstowa lub powtórka gry audio w bibliotece, bez zamykania partii.
 - Ctrl+Q — zakończenie bieżącej partii bez zamykania stołu; dla gospodarza.
 - Ctrl+X — zmiana ustawień następnej partii; dla gospodarza, poza edycją tekstu.
 
@@ -504,6 +701,7 @@ do wskazanej listy lub pola gry, nie do wpisywania wiadomości.
 - Enter — menu użytkownika ELTEN-a dla zaznaczonej osoby.
 - Ctrl+M — przekazanie gospodarza zaznaczonej osobie; dla gospodarza.
 - Ctrl+Shift+R — zastąpienie zaznaczonego gracza; dla gospodarza.
+- Ctrl+Shift+P — zmiana roli zaznaczonej osoby na gracza lub obserwatora następnej partii; dla gospodarza, na liście użytkowników.
 
 ### Na liście stołów i w widgecie
 
@@ -530,10 +728,11 @@ W Deathmatchu turnieje obejmują wszystkie cztery tryby. W grze drużynowej walc
 W lobby wybierz „Turnieje”. Strzałkami wybierz turniej, a Enterem otwórz listę jego działań. Tab przenosi między listą, filtrem i pozostałymi polami. Filtr pozwala wyświetlić:
 
 - bieżące turnieje, w tym te, do których można się jeszcze zapisać;
-- „Moje turnieje”, czyli bieżące turnieje, w których uczestniczysz lub które organizujesz;
 - zakończone turnieje, żeby wrócić do ich wyników.
 
-W bieżących turniejach najpierw zobaczysz te, w których uczestniczysz, potem te, do których możesz się zapisać, a na końcu pozostałe.
+W bieżących turniejach najpierw zobaczysz te, w których uczestniczysz lub które organizujesz, potem te, do których możesz się zapisać, a na końcu pozostałe.
+
+Po upływie terminu turniej pozostaje w tym samym miejscu w „Bieżących”, ze statusem „Termin minął”. Do „Zakończonych” trafia dopiero po rozstrzygnięciu wszystkich wymaganych meczów.
 
 Porzucony turniej znika po 14 dniach bez aktywności przed rozpoczęciem lub po 30 dniach bez postępu po rozpoczęciu. Zapisy i zmiany organizatora przedłużają ważność przed startem, a wyniki meczów — po starcie. Samo przeglądanie jej nie przedłuża. Jeśli zapisy lub start zaplanowano na przyszłość, turniej nie zniknie przed tym terminem. Wyniki ukończonych turniejów pozostają dostępne.
 
@@ -541,7 +740,9 @@ Przy nazwie turnieju znajdziesz grę, liczbę uczestników i stan rozgrywek. Na 
 
 - Ctrl+N — utwórz turniej.
 - Ctrl+R — odśwież listę turniejów.
-- Ctrl+Shift+T — otwórz swoje bieżące turnieje z lobby lub widgetu. Jeśli masz tylko jeden taki turniej, od razu otworzy się lista jego działań.
+- Ctrl+O — otwórz turniej; Ctrl+D — dołącz; Ctrl+M — mecze; Ctrl+W — tabela wyników; Ctrl+E — zarządzanie; Ctrl+L — wypisz się. Dostępne działania wraz ze skrótami znajdziesz również w menu kontekstowym.
+- Ctrl+T — otwórz moduł turniejów z lobby lub widgetu.
+- Ctrl+Shift+T — otwórz listę własnych turniejów. Lista pozostaje ograniczona do Twoich turniejów także wtedy, gdy jest pusta.
 - Ctrl+J — otwórz zwykłą listę zaproszeń, również tych do meczów turniejowych.
 
 F1 przypomina obsługę bieżącego okna, a Escape wraca do poprzedniego. Samo zamknięcie okna nie wypisuje Cię z turnieju.
@@ -550,33 +751,53 @@ F1 przypomina obsługę bieżącego okna, a Escape wraca do poprzedniego. Samo z
 
 Po otwarciu turnieju od razu trafiasz na listę działań. Wybierz pozycję strzałkami i naciśnij Enter. Nagłówek podaje nazwę turnieju i jego stan.
 
-- „Spotkania” — lista meczów. Tutaj wybierasz spotkanie do rozegrania lub sprawdzasz wynik zakończonego meczu.
-- „Wyniki” — klasyfikacja turnieju, również z wcześniejszych faz.
+- „Mecze turnieju” — lista meczów. Tutaj wybierasz spotkanie do rozegrania lub sprawdzasz wynik zakończonego meczu.
+- „Tabela wyników” — klasyfikacja turnieju, również z wcześniejszych faz.
 - „Uczestnicy” — lista osób zapisanych do turnieju.
-- „Zasady turnieju” — opis organizatora, ustawienia gry, sposób rozgrywania turnieju, zasady awansu oraz terminy.
+- „Informacje i zasady” — opis organizatora, ustawienia gry, sposób rozgrywania turnieju, zasady awansu oraz terminy.
 - „Zarządzaj turniejem” — działania organizatora. Inni uczestnicy nie mają tej pozycji.
 
 Opcje dołączenia, wypisania się i wyboru partnera pojawiają się wtedy, kiedy można z nich skorzystać.
+
+### Lista uczestników
+
+Wybierz „Uczestnicy”, aby przejrzeć zapisane osoby. W turnieju drużynowym u góry listy są drużyny, każda tylko raz, a niżej osoby bez partnera. Enter na drużynie otwiera listę jej członków; Enter na osobie — zwykłe menu użytkownika ELTEN-a. Escape wraca do tej samej drużyny, a Ctrl+R odświeża listę.
+
+Organizator ma w menu kontekstowym dodatkowe działania:
+
+- Ctrl+I — zaproś osoby z listy online i kontaktów. Spacją zaznaczasz osoby, a Enterem wysyłasz zaproszenia wszystkim zaznaczonym. Na liście nie ma już zapisanych ani wcześniej zaproszonych osób.
+- Delete — usuń zaznaczonego uczestnika po potwierdzeniu.
+- Ctrl+L — sprawdź zaproszone osoby i statusy „Oczekujące” lub „Odrzucono”. Ta lista nie służy do ponownego wysyłania zaproszeń.
+
+Zapraszanie wymaga otwartych zapisów; uczestników można usuwać przed startem turnieju.
 
 ### Zapisy i wybór partnera
 
 Aby się zapisać, wybierz „Dołącz do turnieju”. Jeśli ta opcja nie jest dostępna, sprawdź stan w nagłówku: zapisy mogą jeszcze się nie rozpocząć, być już zamknięte albo może brakować miejsc. Jeśli jesteś już uczestnikiem, nie musisz zapisywać się ponownie. Przed rozpoczęciem możesz zrezygnować przez „Wypisz się z turnieju”.
 
+Organizator może też wysłać Ci zaproszenie do turnieju. Otwiera ono jego listę działań; dopiero wybór „Dołącz do turnieju” zapisuje Cię na rozgrywki. To nie jest zaproszenie do konkretnego meczu.
+
+Możesz też wybrać „Odrzuć zaproszenie”. Nowe zaproszenia są ważne, dopóki zapisy pozostają otwarte, bez osobnego limitu dni. Organizator nie może ponownie zaprosić tej samej osoby do tego turnieju, również po odmowie. Odmowa nie blokuje samodzielnego zapisania się.
+
 W turnieju dla stałych par obie osoby najpierw zapisują się osobno. Następnie:
 
-1. Otwórz „Mój partner” i wybierz drugiego uczestnika.
-2. Poproś tę osobę, żeby w tym samym miejscu wybrała Ciebie.
-3. Po wzajemnym wyborze para jest potwierdzona. Na ekranie partnera sprawdzisz też, czy nadal czekasz na akceptację.
+1. Otwórz „Partner w drużynie” i wybierz osobę, z którą chcesz grać.
+2. Ta osoba otrzyma propozycję partnerstwa. Po otwarciu może ją przyjąć albo odrzucić; te same działania znajdzie w „Partnerze w drużynie”.
+3. Po przyjęciu oboje otrzymacie potwierdzenie. Drużyna pojawi się na liście uczestników.
 
-Przed startem możesz zmienić wybór lub zrezygnować z partnera. Organizator także może ustawić pary. Nie da się przygotować spotkań drużynowych, dopóki część uczestników nie ma kompletnych par. Przez cały turniej grasz z tym samym partnerem, a wynik liczy się dla Was wspólnie.
+Możesz mieć jedną wysłaną propozycję. Wybranie innej osoby wymaga potwierdzenia anulowania poprzedniej. Jeśli macie już ustaloną drużynę, najpierw potwierdź jej rozwiązanie. Partner dowie się o tej zmianie.
 
-O rozpoczęciu turnieju otrzymasz powiadomienie, również gdy przeglądasz turnieje. Jego dźwięk podlega zwykłym ustawieniom powiadomień.
+Przy rozpoczęciu turnieju program zachowuje uzgodnione pary, a pozostałe osoby łączy losowo. Organizator nie wybiera tych par. Jeśli bez partnera pozostanie nieparzysta liczba osób albo uczestników będzie za mało, otrzyma wyjaśnienie, dlaczego turniej nie może ruszyć. Po starcie drużyny pozostają stałe, a wynik liczy się dla Was wspólnie.
+
+Powiadomienie o rozpoczęciu turnieju otwiera jego mecze. Po zakończeniu fazy otrzymasz jeden komunikat z informacją o następnej, prowadzący do tabeli wyników zakończonej fazy. Po finale przychodzi już tylko powiadomienie o zakończeniu całego turnieju. Podaje Twoje miejsce — w grze drużynowej miejsce drużyny — oraz zwycięzcę lub wspólnych zwycięzców i otwiera końcową tabelę wyników. W części pucharowej osoby, które odpadły na tym samym etapie, mają wspólne miejsce. Nie porównuje się punktów osób wyeliminowanych z różnych grup.
+
+Informacje o rozpoczęciu i zakończeniu turnieju nie wygasają automatycznie. Zaproszenia do meczów turniejowych są widoczne niezależnie od filtrów zaproszeń i czarnej listy. Ich pięciominutowy termin pozostaje bez zmian. Dźwięki tych powiadomień nadal zależą od ustawień dźwięku i wyciszenia powiadomień w ELTEN-ie.
 
 ### Jak rozpocząć mecz
 
 Nie trzeba tworzyć osobnego stołu ani szukać go na liście publicznych partii.
 
-1. Otwórz swój turniej — z lobby lub widgetu możesz użyć Ctrl+Shift+T — i wybierz „Spotkania”.
+1. Otwórz swój turniej — z lobby lub widgetu możesz użyć Ctrl+Shift+T — i wybierz „Mecze turnieju”.
 2. Zaznacz swój nierozegrany mecz i naciśnij Enter lub Ctrl+G. Możesz też wybrać „Zagraj” z menu kontekstowego. Po potwierdzeniu program otworzy stół z ustawieniami turnieju i zaprosi pozostałych uczestników.
 3. Pozostali przyjmują zwykłe zaproszenie z powiadomienia ELTEN-a lub z listy pod Ctrl+J i od razu trafiają do stołu.
 4. Gdy wszyscy są przy stole, gospodarz wybiera „Rozpocznij grę”. Dalej korzystacie ze zwykłej obsługi wybranej gry.
@@ -585,35 +806,59 @@ Stół może otworzyć dowolny uczestnik danego meczu. Organizator nie musi być
 
 Osoby spoza składu tego meczu dołączają automatycznie jako obserwatorzy, także przed rozpoczęciem gry. Dotyczy to również uczestników turnieju, którzy mają rozegrać inne spotkanie.
 
-Zaproszenie jest ważne przez pięć minut. Odrzucenie go, jego wygaśnięcie ani wyjście ze stołu nie oznacza przegranej i nie wypisuje z turnieju. Wybierając ponownie „Zagraj”, wrócisz do istniejącego stołu i zaprosisz brakujące osoby.
+Zaproszenie jest ważne przez pięć minut. Odrzucenie go, jego wygaśnięcie ani wyjście ze stołu przed rozpoczęciem meczu nie oznacza przegranej i nie wypisuje z turnieju. Wybierając ponownie „Zagraj”, wrócisz do istniejącego stołu i zaprosisz brakujące osoby. Po rozpoczęciu meczu obowiązują opisane niżej zasady powrotu.
 
-Zanim wejdziesz do meczu, opuść inną partię. Nie możesz jednocześnie zająć miejsca przy dwóch stołach. Jeśli pusty stół zamknięto przed rozpoczęciem gry, możesz otworzyć mecz ponownie. Rozpoczętej partii nie zastępujemy automatycznie nową; do jej wznowienia służą „Zapisane gry”.
+Zanim wejdziesz do meczu, opuść inną partię. Nie możesz jednocześnie zająć miejsca przy dwóch stołach. Jeśli pusty stół zamknięto przed rozpoczęciem gry, możesz otworzyć mecz ponownie. Rozpoczętej partii nie zastępujemy automatycznie nową. Po utracie połączenia wróć do tego samego, nadal otwartego stołu.
 
 ### Spotkania, wyniki i przerwana partia
 
-„Spotkania” otwierają się na bieżącej fazie turnieju. Pierwsza pozycja listy podaje jej nazwę, np. „Ćwierćfinały”, oraz liczbę zakończonych meczów. Pod nią są najpierw Twoje nierozegrane mecze, potem nierozegrane mecze pozostałych uczestników, a na końcu wszystkie zakończone spotkania. Każdy widzi pełną listę.
+„Mecze turnieju” otwierają się na bieżącej fazie turnieju. Pierwsza pozycja listy podaje jej nazwę, np. „Ćwierćfinały”, oraz liczbę zakończonych meczów. Pod nią są najpierw Twoje nierozegrane mecze, potem nierozegrane mecze pozostałych uczestników, a na końcu wszystkie zakończone spotkania. Każdy widzi pełną listę.
 
 Tabem przechodzisz do listy faz. Możesz tam przejrzeć wcześniejsze etapy. Gdy oglądasz bieżącą fazę, lista automatycznie przejdzie do następnej po jej rozpoczęciu. Odświeżenie zachowuje wybrany mecz, jeśli nadal jest widoczny.
 
-Enter na zakończonym meczu informuje, że został już rozegrany. Jego wynik otworzysz przez Ctrl+W lub opcję „Wynik meczu” w menu kontekstowym. To samo menu pokazuje dostępne działania i ich skróty: Ctrl+G — zagraj, Ctrl+F — przyznaj walkower, Ctrl+Shift+F — anuluj rozpoczęty mecz i przyznaj walkower. Dwie ostatnie opcje są dostępne dla organizatora i wymagają wskazania zwycięzcy oraz potwierdzenia.
+Enter na zakończonym meczu informuje, że został już rozegrany. Jego wynik otworzysz przez Ctrl+W lub opcję „Szczegóły wyniku” w menu kontekstowym. To samo menu pokazuje dostępne działania i ich skróty: Ctrl+G — zagraj, Ctrl+F — przyznaj walkower. Ctrl+F otwiera rozliczenie organizatora, gdy mecz nie jest w trakcie gry.
 
-„Wyniki” od razu pokazują listę uczestników: miejsce, nazwę, punkty turniejowe i liczbę rozegranych meczów. Tabem przejdziesz do wyboru fazy. Wyniki zakończonych partii zapisują się automatycznie; nie trzeba przepisywać ich z historii gry.
+Wpis zakończonego meczu zawiera też wynik samej gry, jeśli gra go udostępnia. Jeśli masz jeszcze zaplanowany rewanż z tymi przeciwnikami, w menu tego meczu pojawi się „Zagraj rewanż” pod Ctrl+G. Wysyła zwykłe zaproszenia i nie rozpoczyna partii automatycznie.
 
-Jeżeli gra obsługuje zapis, gospodarz może użyć Ctrl+S. Partię wznawia się z „Zapisanych gier”, a jej kontynuacja nadal należy do tego samego meczu turniejowego. Samo wyjście gracza lub zerwanie połączenia nie oznacza remisu ani walkowera. Nierozstrzygnięty mecz pozostaje do dokończenia lub decyzji organizatora.
+„Tabela wyników” pokazuje od razu miejsce, uczestnika, punkty turniejowe i liczbę rozegranych meczów. Tabem przejdziesz do wyboru fazy. Wyniki zapisują się automatycznie; nie musisz przepisywać ich z historii gry.
+
+W grach obsługujących małe punkty tabela pokazuje dostępne sumy zdobyte i stracone oraz ich różnicę. Brak wyniku z jednego meczu nie ukrywa pozostałych sum i nie jest liczony jako zero. W UNO, Domino, Mexican Train i eliminacyjnym Remiku lepszy jest niższy wynik. W Audio Ballu sumowane są punkty ze wszystkich setów. Uczestnicy nadal dzielący miejsce są wyświetlani od najmniejszej liczby rozegranych meczów; ta kolejność nie rozstrzyga awansu.
+
+Żadnej partii turniejowej nie można zapisać ani wznowić z pliku. Polecenie zapisu i Ctrl+S nie są tu dostępne, ale Ctrl+Shift+S nadal pozwala zachować historię tekstową lub powtórkę gry audio.
+
+W rozpoczętym meczu indywidualnym gra zatrzymuje się, gdy gracz zostanie rozłączony. Ma łącznie pięć minut na powrót w ciągu całego meczu: powrót zatrzymuje odliczanie, ale nie odnawia limitu. Wróć na to samo konto i do tego samego stołu, aby grać dalej z zachowanymi kartami, wynikiem i czasem na ruch.
+
+Po wyczerpaniu limitu w meczu jeden na jednego wygrywa przeciwnik. Przy większej obsadzie rozłączony zajmuje ostatnie miejsce. Jeśli gra pozwala kontynuować bez niego, pozostali grają dalej; w przeciwnym razie o ich miejscach decydują wyniki ukończonych rund. Bez ukończonej rundy pozostali dzielą pierwsze miejsce. Automatyczny limit dotyczy meczów indywidualnych, nie drużynowych. Nieodebrane zaproszenie nie oznacza przegranej.
+
+### Prywatne karty w turniejach
+
+W turniejowym Mahjongu każdy otrzymuje tylko własne kamienie. Ukryta pozostaje też dalsza część ściany. Kamienie potrzebne do sprawdzenia wyniku są ujawniane po zakończeniu rozdania.
+
+W turniejach 1000 mil, Pików, Brydża, Tysiąca, 3-5-8, 99, Pokera, Wojny, Remika, Makao, Biblios i UNO serwer rozdaje karty osobno każdemu graczowi. Tak samo działa rozdawanie kostek w Domino i Mexican Train oraz liter w Scrabble. Inni gracze, obserwatorzy i gospodarz nie otrzymują zawartości Twojej ręki. Potrzebne karty, kostki lub litery są ujawniane przy zagrywaniu, przekazywaniu i rozliczaniu punktów. W brydżu ręka dziadka staje się widoczna po pierwszym zagraniu, a pozostałe karty są ujawniane po zakończeniu rozdania.
+
+Karty przekazywane innym graczom nie zachowują tej ochrony, choć zwykły interfejs nadal nie pokazuje cudzych rąk. Dotyczy to także całej przekazywanej ręki w UNO, kart zdobytych w Wojnie i kart zwracanych do talii. W UNO rozdający zna też dzikie karty pominięte przy wyborze pierwszej karty na stole. W Domino porównywana jest najwyższa kostka każdego gracza, żeby ustalić, kto zaczyna. Zasady gier pozostają bez zmian.
+
+W takim meczu nie można zastępować graczy, dodawać botów ani zapisywać partii do wznowienia przy innym stole. Po rozłączeniu wróć na to samo konto i do tego samego stołu — odzyskasz swoją rękę. Zmiana gospodarza nie ujawnia kart. Pozostawienie stołu otwartego nie przedłuża pięciominutowego limitu powrotu w rozpoczętym meczu indywidualnym.
+
+W turniejowym Taboo hasło i zakazane słowa otrzymują tylko opisujący oraz przeciwna drużyna. Gospodarz, który zgaduje, również ich nie widzi. Po zakończeniu tury hasła są ujawniane do przeglądu. Jeżeli opisujący straci połączenie, trzeba poczekać na jego powrót, aby zatwierdzić wynik. Takiego meczu również nie można zapisać do wznowienia przy innym stole ani zastąpić uczestnika.
+
+Zwykłe partie nadal obsługują boty, zastępstwa i zapis gry tam, gdzie dana gra na to pozwala.
 
 ### Tworzenie turnieju
 
 Na liście turniejów naciśnij Ctrl+N. Najpierw wybierz grę, potem jej wariant i zwykłe ustawienia stołu. Po ich zatwierdzeniu przejdziesz do formularza turnieju. Pola zmieniasz Tabem, wartości na listach strzałkami, a pola wyboru zaznaczasz Spacją.
 
 - Nazwa turnieju — nazwa widoczna dla pozostałych graczy.
+- Szczegóły od organizatora — opcjonalny tekst wyświetlany w zasadach turnieju.
 - Format — „Każdy z każdym” albo „Grupy i faza pucharowa”; różnice opisano poniżej.
 - Limit uczestników — maksymalna liczba zapisanych osób, domyślnie 16, nie więcej niż 128. W turnieju par liczy się osoby, nie drużyny. Nie trzeba wypełnić limitu, żeby rozpocząć.
 - Liczba graczy przy stole — ile osób bierze udział w jednym meczu, a nie w całym turnieju. Wybór pojawia się, jeśli gra pozwala na różne liczby graczy.
 - Mecze rewanżowe — dodatkowe spotkanie w tym samym składzie, ze zmienioną kolejnością miejsc. Ta opcja dotyczy rozgrywek każdy z każdym i grup; puchar oraz finał mają osobne ustawienia.
-- Ustawienia gry — powrót do wariantu i reguł, które będą obowiązywać w meczach.
 - „Daty i godziny gry” — opcjonalne terminy zapisów, rozpoczęcia i rozgrywania spotkań.
 
 Dodatkowe pola zależą od formatu i gry. Rewanże są domyślnie wyłączone. Na końcu wybierz publikację turnieju; samo wypełnianie formularza nie udostępnia go innym.
+
+Przycisk „Wstecz” pozwala wrócić do ustawień gry bez utraty danych wpisanych w formularzu turnieju.
 
 Publikacja zapisuje także Ciebie jako uczestnika. Jeśli chcesz tylko organizować, wypisz się przed rozpoczęciem — nadal pozostaniesz organizatorem.
 
@@ -680,25 +925,30 @@ W formularzu turnieju otwórz „Daty i godziny gry”. Nie musisz planować ża
 - Otwarcie zapisów — od razu po publikacji, o wybranym terminie albo dopiero na Twoje polecenie.
 - Zamknięcie zapisów — opcjonalna data, po której nowe osoby już się nie zapiszą. Samo zamknięcie nie uruchamia turnieju.
 - Rozpoczęcie turnieju — opcjonalna data automatycznego startu. Rozpoczęcie kończy również zapisy.
-- Termin końcowy — informacja dla uczestników, do kiedy powinni rozegrać mecze. Nie rozstrzyga zaległych spotkań i nie przyznaje walkowerów.
-- Godziny gry — po włączeniu ograniczenia dodaj przedziały, w których można umawiać mecze. Każdy ma datę i godzinę początku oraz końca; zapisane przedziały możesz edytować lub usuwać.
+- Termin końcowy — po tej dacie nie można rozpoczynać nowych meczów. Trwające partie można dokończyć; samo upłynięcie terminu nie rozstrzyga spotkań ani nie przyznaje walkowerów.
+- Godziny gry — opcjonalny przedział powtarzany codziennie, np. od 18:00 do 22:00. Wybierz godzinę początku, końca i strefę czasową. Koniec wcześniejszy od początku oznacza następny dzień, np. 22:00–02:00. Godziny ograniczają rozpoczynanie meczów; rozpoczęte partie można dokończyć. Wybrana strefa ma stałe przesunięcie względem UTC i nie zmienia się automatycznie na czas letni lub zimowy.
 
 Aby ustawić datę, Tabem przejdź do jej pola. Strzałki w lewo i w prawo wybierają rok, miesiąc, dzień, godzinę lub minutę; góra i dół zmieniają wartość wybranej części. Program pokazuje czas lokalny Twojego komputera.
 
 Po ustawieniu terminów zatwierdź je i wróć do formularza turnieju. Całość zapiszesz dopiero przez publikację lub zapis zmian. Terminy można łączyć z ręcznym sterowaniem, np. otworzyć zapisy od razu i zaplanować tylko start. Turniej kończy się po rozstrzygnięciu wymaganych spotkań, nie przez samo osiągnięcie daty końcowej.
+
+Do rozpoczętej partii wrócisz z listy stołów, również poza godzinami rozgrywek lub po końcowym terminie turnieju. Te ograniczenia dotyczą rozpoczynania nowych meczów.
 
 ### Działania organizatora
 
 Otwórz swój turniej i wybierz „Zarządzaj turniejem”. Przed rozpoczęciem możesz:
 
 - edytować nazwę, ustawienia rozgrywek i terminy;
-- przez „Zarządzaj uczestnikami” usunąć wybraną osobę lub ustawić partnerów w turnieju par;
 - otworzyć albo zamknąć zapisy;
 - wybrać „Rozpocznij turniej”, jeśli nie chcesz korzystać z zaplanowanego startu.
 
-W trakcie rozgrywek walkower przyznaje się na liście „Spotkania”. Wybierz mecz, otwórz menu kontekstowe i wybierz „Przyznaj walkower”. Wskaż zwycięzcę i potwierdź decyzję. Dla już rozpoczętego, ale nierozstrzygniętego spotkania służy osobna opcja anulowania meczu turniejowego i przyznania walkowera. Wybrany zwycięzca wyprzedza wszystkich pozostałych, którzy dzielą ostatnie miejsce. Punkty liczą się według zwykłego wzoru; nie dopisuje się wyniku samej gry.
+Organizator rozlicza walkower na liście „Mecze turnieju”: zaznacza nierozstrzygnięty mecz i wybiera Ctrl+F albo „Przyznaj walkower” z menu kontekstowego. To polecenie nie przerywa trwającej gry. Rozłączenie podczas meczu obsługuje opisany wcześniej pięciominutowy limit powrotu.
 
-Organizator może też anulować niezakończony turniej. Zrób to tylko wtedy, gdy chcesz odwołać całe rozgrywki, a nie pojedyncze zaproszenie. Przekroczenie terminu ani nieobecność gracza nie przyznają automatycznego walkowera — to decyzja organizatora.
+W pojedynku wybierz przegranego. Przy większej obsadzie określ miejsca na jednej liście i zaznacz osoby przegrywające walkowerem. Drużyna zajmuje jedną pozycję. Możesz ustawić wspólne miejsce, np. 1, 1, 3. W obsługiwanych grach pola małych punktów mają już proponowane wartości, które możesz poprawić.
+
+„Podsumowanie wyniku” pokazuje miejsca, wyliczone punkty turniejowe i małe punkty, jeśli gra je obsługuje. Każdy oznaczony jako przegrywający walkowerem otrzymuje 0 punktów turniejowych. Osobny przycisk „Przyznaj wszystkim 0 punktów” rozlicza mecz bez zwycięzcy, remisu i małych punktów. W drabince nikt z takiej pary nie awansuje. Dopiero „Zatwierdź wynik” zapisuje decyzję. Jeśli stan meczu się zmieni, trzeba sprawdzić nowy podgląd.
+
+Organizator może też anulować niezakończony turniej. To odwołuje całe rozgrywki, a nie pojedyncze zaproszenie. Samo przekroczenie terminu nie przyznaje walkowera.
 
 ### Gdy zmiana nie została potwierdzona
 

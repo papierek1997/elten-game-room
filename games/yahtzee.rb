@@ -1,16 +1,24 @@
 require_relative "base"
 require_relative "../lib/game_bots"
+require_relative "../lib/server_random"
 
 require_relative "../lib/game_room_localization"
 
 module GameRoomGames
   using GameRoomLocalization::Translations
   class Yahtzee < Base
+    def player_spatial_audio?; true; end
+    GameRoomServerRandom.register('yahtzee', ['roll'])
     STANDARD_CATEGORIES = %w[
       ones twos threes fours fives sixes three_kind four_kind full_house
       small_straight large_straight yahtzee chance
     ].freeze
     EXTRA_CATEGORIES = %w[pair two_pairs misery].freeze
+    YAHTZEE_SCORES = {
+      'pair' => 30, 'two_pairs' => 30, 'three_kind' => 40, 'four_kind' => 40,
+      'full_house' => 40, 'small_straight' => 40, 'large_straight' => 40,
+      'chance' => 40, 'misery' => 40, 'yahtzee' => 50
+    }.freeze
     CATEGORY_LABELS = {
       "ones" => _("Ones"), "twos" => _("Twos"), "threes" => _("Threes"),
       "fours" => _("Fours"), "fives" => _("Fives"), "sixes" => _("Sixes"),
@@ -63,9 +71,7 @@ module GameRoomGames
       [
         OptionDefinition.new(key: "matches", label: _("Number of matches"), kind: :integer, default: 1),
         OptionDefinition.new(key: "extra_categories", label: _("Pair, two pairs and misery"), kind: :boolean, default: true),
-        OptionDefinition.new(key: "upper_bonus", label: _("35-point bonus for Ones through Sixes"), kind: :boolean, default: true),
-        OptionDefinition.new(key: "yahtzee_bonus", label: _("Bonus for additional Yahtzees"), kind: :boolean, default: true),
-        OptionDefinition.new(key: "joker_rule", label: _("Yahtzee Joker rule"), kind: :boolean, default: true)
+        OptionDefinition.new(key: "upper_bonus", label: _("35-point bonus for Ones through Sixes"), kind: :boolean, default: true)
       ]
     end
 
@@ -78,9 +84,8 @@ module GameRoomGames
 
     def options_summary(options)
       values = normalize_options(options)
-      _("%{matches} matches; extra categories: %{extra}; Yahtzee bonus: %{bonus}; Joker: %{joker}") % {
-        matches: values["matches"], extra: yes_no(values["extra_categories"]),
-        bonus: yes_no(values["yahtzee_bonus"]), joker: yes_no(values["joker_rule"])
+      _("%{matches} matches; extra categories: %{extra}") % {
+        matches: values["matches"], extra: yes_no(values["extra_categories"])
       }
     end
 
@@ -92,6 +97,10 @@ module GameRoomGames
       events.each do |event|
         break if state[:winner] != nil || state[:draw]
         actor = repository.actor_of(event, session)
+        if event['action'] == 'tournament_elimination'
+          accepted << event if apply_tournament_elimination(state, event, repository, history)
+          next
+        end
         next if !same_user?(actor, state[:current_player])
 
         applied = case event["action"].to_s
@@ -146,6 +155,11 @@ module GameRoomGames
           parse_die_ids(selection["die_ids"])
         end
         return [:choose_dice, nil] if indices.empty?
+        if context.server_random
+          kept = state[:dice].each_with_index.filter_map { |value, index| value unless indices.include?(index) }
+          return [:ok, ActionPlan.new(events: [GameRoomServerRandom.command(action: 'roll',
+            count: indices.length, sides: 6, keep: kept, sort: true)])]
+        end
         dice = state[:dice].dup
         values = context.random_source.roll(count: indices.length, sides: 6).values
         return [:invalid, nil] if values.length != indices.length
@@ -201,6 +215,29 @@ module GameRoomGames
       state[:players].to_h { |player| [player, total_score(state, player)] }
     end
 
+    def tournament_placement_result(replay, options:)
+      result = super
+      active = tournament_active_players(replay, options: options)
+      totals = replay.state.fetch(:totals)
+      maximum = active.map { |player| totals.fetch(player) }.max
+      # The historical scalar replay calls every shared maximum a draw.
+      # New bindings retain the actual winning subset; the shared exporter
+      # recognizes a full-roster tie without changing old game/results data.
+      result.merge(winners: active.select { |player| totals.fetch(player) == maximum }, draw: false)
+    end
+
+    def tournament_placement_scores(replay, options:)
+      {scores: tournament_public_unit_scores(replay, options: options), order: 'higher'}
+    end
+
+    def tournament_forfeit_continuation(replay, losing_unit:, options:)
+      return {'status'=>'unsupported'} if replay.finished?
+      active = tournament_remaining_players(replay.state)
+      return {'status'=>'unsupported'} unless active.any? { |player| same_user?(player, losing_unit) }
+
+      {'status'=>active.length > 2 ? 'continue' : 'cannot_continue'}
+    end
+
     def custom_game_shortcuts(replay, viewer)
       shortcuts = []
       1.upto(6) do |value|
@@ -249,7 +286,6 @@ module GameRoomGames
       upper = %w[ones twos threes fours fives sixes].sum { |c| sheet[c].to_i }
       labels << (_("Ones through Sixes: %{points} of 63.") % { points: upper })
       labels << (_("Bonus for Ones through Sixes: %{points}.") % { points: upper >= 63 ? 35 : 0 }) if state[:options]["upper_bonus"]
-      labels << (_("Additional Yahtzee bonuses: %{points}.") % { points: state[:yahtzee_bonuses][player].to_i }) if state[:options]["yahtzee_bonus"]
       labels << (_("This sheet: %{points}.") % { points: sheet_total(state,player) })
       labels << (_("Total across matches: %{points}.") % { points: total_score(state,player) })
       labels.map { |label| ShortcutChoice.new(label: label,value: nil) }
@@ -278,7 +314,7 @@ module GameRoomGames
       # All 6^n outcomes are represented by a small memoized tree of sorted
       # multisets. This evaluates the remaining rolls without sampling or
       # inspecting any other player's future dice.
-      key = [state[:sheets][actor], state[:options], state[:yahtzee_bonuses][actor], state[:turn_rolls]].inspect
+      key = [state[:sheets][actor], state[:options], state[:turn_rolls]].inspect
       if @dice_plan_key != key
         @dice_plan_key = key
         @dice_expectations = {}
@@ -310,12 +346,24 @@ module GameRoomGames
         players: players, options: options, match: 1, current_player: players.first,
         dice: Array.new(5), turn_rolls: 0,
         sheets: new_sheets(players), totals: players.to_h { |player| [player, 0] },
-        yahtzee_bonuses: players.to_h { |player| [player, 0] }, winner: nil, draw: false
+        winner: nil, draw: false
       }
     end
 
     def apply_roll(state, event, actor, repository, history)
       return false if state[:turn_rolls].to_i >= 3
+      if (request = event['__server_random'])
+        return false unless GameRoomServerRandom.valid_request?(request)
+        kept = request['keep']
+        return false unless GameRoomServerRandom.valid_dice_event?(event,
+          count: 5 - kept.length, sides: 6, keep: kept, sort: true)
+        return false if state[:turn_rolls].zero? && !kept.empty?
+        remaining = state[:dice].dup
+        return false unless kept.all? do |value|
+          index = remaining.index(value)
+          index && remaining.delete_at(index)
+        end
+      end
       dice = event["value"].to_s.split(",").map { |value| Integer(value, 10) }
       return false if dice.length != 5 || dice.any? { |value| !value.between?(1, 6) } || dice != dice.sort
 
@@ -336,22 +384,15 @@ module GameRoomGames
       category = event["value"].to_s
       player = player_key(state, actor)
       return false if state[:turn_rolls].zero? || !available_scoring_categories(state, player).include?(category)
-      bonus_yahtzee = additional_yahtzee?(state, player)
       upper_before = %w[ones twos threes fours fives sixes].sum { |key| state[:sheets][player][key].to_i }
       points = score_category(category, state[:dice], state, player)
       state[:sheets][player][category] = points
-      if bonus_yahtzee
-        state[:yahtzee_bonuses][player] += 100
-      end
       id = repository.event_id(event)
       history << HistoryEntry.new(
         key: "score:#{id}", text: _("%{player} scored %{points} in %{category}.") % {
           player: participant_name(player), points: points, category: CATEGORY_LABELS.fetch(category)
         }, event_id: id, actor: player, kind: :score, value: points
       )
-      if bonus_yahtzee
-        history << HistoryEntry.new(key: "yahtzee_bonus:#{id}", text: _("%{player} receives 100 bonus points for another Yahtzee.") % { player: participant_name(player) }, event_id: id, actor: player, kind: :game)
-      end
       upper_after = %w[ones twos threes fours fives sixes].sum { |key| state[:sheets][player][key].to_i }
       if state[:options]["upper_bonus"] && upper_before < 63 && upper_after >= 63
         history << HistoryEntry.new(key: "upper_bonus:#{id}", text: _("%{player} receives 35 bonus points for Ones through Sixes.") % { player: participant_name(player) }, event_id: id, actor: player, kind: :game)
@@ -363,10 +404,10 @@ module GameRoomGames
     end
 
     def finish_or_advance(state, event_id, history)
+      active = tournament_remaining_players(state)
       current = player_index(state[:players], state[:current_player])
-      next_index = (current + 1) % state[:players].length
-      state[:current_player] = state[:players][next_index]
-      return if state[:sheets].values.any? { |sheet| sheet.length < categories(state).length }
+      state[:current_player] = state[:players].rotate(current + 1).find { |player| active.include?(player) }
+      return if active.any? { |player| state[:sheets].fetch(player).length < categories(state).length }
 
       state[:players].each do |player|
         state[:totals][player] += sheet_total(state, player)
@@ -377,8 +418,8 @@ module GameRoomGames
         actor: "", kind: :round_result
       )
       if state[:match].to_i >= state[:options]["matches"].to_i
-        maximum = state[:totals].values.max
-        winners = state[:players].select { |player| state[:totals][player] == maximum }
+        maximum = active.map { |player| state[:totals].fetch(player) }.max
+        winners = active.select { |player| state[:totals][player] == maximum }
         state[:winner] = winners.one? ? winners.first : nil
         state[:draw] = winners.length > 1
         history << result_history(event_id: event_id, winner: state[:winner], draw: state[:draw])
@@ -386,9 +427,23 @@ module GameRoomGames
         state[:match] += 1
         state[:sheets] = new_sheets(state[:players])
         state[:sheet_counted] = false
-        state[:yahtzee_bonuses] = state[:players].to_h { |player| [player, 0] }
-        state[:current_player] = state[:players][(state[:match] - 1) % state[:players].length]
+        first = (state[:match] - 1) % state[:players].length
+        state[:current_player] = state[:players].rotate(first).find { |player| active.include?(player) }
       end
+    end
+
+    def apply_tournament_elimination(state, event, repository, history)
+      departed = tournament_elimination_players(event, players:state[:players])
+      active = tournament_remaining_players(state)
+      return false unless departed && (departed - active).empty? && (active - departed).length >= 2
+
+      (state[:tournament_eliminations] ||= []) << departed
+      if departed.include?(state[:current_player])
+        state[:dice] = Array.new(5)
+        state[:turn_rolls] = 0
+        finish_or_advance(state, repository.event_id(event), history)
+      end
+      true
     end
 
     def categories(state)
@@ -402,14 +457,7 @@ module GameRoomGames
     end
 
     def available_scoring_categories(state, actor)
-      unused = unused_categories(state, actor)
-      return unused if !joker_active?(state, actor, state[:dice])
-
-      matching_upper = %w[ones twos threes fours fives sixes][state[:dice].first.to_i - 1]
-      return [matching_upper] if unused.include?(matching_upper)
-
-      lower = unused - %w[ones twos threes fours fives sixes]
-      lower.empty? ? unused : lower
+      unused_categories(state, actor)
     end
 
     def score_category(category, dice, state, actor)
@@ -417,13 +465,15 @@ module GameRoomGames
       counts = values.tally
       face = %w[ones twos threes fours fives sixes].index(category.to_s)
       return values.count(face + 1) * (face + 1) if face != nil
-      joker = joker_active?(state, actor, values)
+      if values.length == 5 && counts.values == [5]
+        return YAHTZEE_SCORES.fetch(category.to_s, 0)
+      end
       case category.to_s
       when "three_kind" then counts.values.max.to_i >= 3 ? values.sum : 0
-      when "four_kind" then counts.values.max.to_i >= 4 ? values.sum : 0
-      when "full_house" then (counts.values.sort == [2, 3] || joker) ? [25, values.sum].max : 0
-      when "small_straight" then straight_length(values) >= 4 || joker ? 30 : 0
-      when "large_straight" then straight_length(values) >= 5 || joker ? 40 : 0
+      when "four_kind" then counts.values.max.to_i >= 4 ? [15, values.sum].max : 0
+      when "full_house" then counts.values.sort == [2, 3] ? [25, values.sum].max : 0
+      when "small_straight" then straight_length(values) >= 4 ? 30 : 0
+      when "large_straight" then straight_length(values) >= 5 ? 40 : 0
       when "yahtzee" then counts.values.max.to_i == 5 ? 50 : 0
       when "chance" then values.sum
       when "pair" then counts.values.any? { |count| count >= 2 } ? values.sum : 0
@@ -444,22 +494,11 @@ module GameRoomGames
       best
     end
 
-    def joker_active?(state, actor, dice)
-      player = player_key(state, actor)
-      state[:options]["joker_rule"] && dice.uniq.length == 1 &&
-        state[:sheets][player]["yahtzee"].to_i == 50
-    end
-
-    def additional_yahtzee?(state, actor)
-      state[:options]["yahtzee_bonus"] && state[:dice].uniq.length == 1 &&
-        state[:sheets][actor]["yahtzee"].to_i == 50
-    end
-
     def sheet_total(state, player)
       sheet = state[:sheets][player]
       upper = %w[ones twos threes fours fives sixes].sum { |category| sheet[category].to_i }
       bonus = state[:options]["upper_bonus"] && upper >= 63 ? 35 : 0
-      sheet.values.sum + bonus + state[:yahtzee_bonuses][player].to_i
+      sheet.values.sum + bonus
     end
 
     def new_sheets(players)
@@ -499,7 +538,7 @@ module GameRoomGames
       # roll immediately. Upper-section progress also has value before 63.
       upper = %w[ones twos threes fours fives sixes]
       face = upper.index(category)
-      targets = { "three_kind" => 20, "four_kind" => 14, "full_house" => 20,
+      targets = { "three_kind" => 20, "four_kind" => 15, "full_house" => 20,
         "small_straight" => 25, "large_straight" => 23, "yahtzee" => 12,
         "chance" => 22, "pair" => 22, "two_pairs" => 20, "misery" => 24 }
       reserve = face ? (face + 1) * 3 : targets.fetch(category, 0)
@@ -511,9 +550,6 @@ module GameRoomGames
         before = bot_upper_bonus_probability(remaining, 63 - previous)
         after = bot_upper_bonus_probability(remaining - [face], 63 - previous - points.to_i)
         value += 35.0 * (after - before)
-      end
-      if state[:options]["yahtzee_bonus"] && dice.uniq.length == 1 && state[:sheets][actor]["yahtzee"] == 50
-        value += 100
       end
       value
     end
@@ -551,9 +587,7 @@ module GameRoomGames
       return false unless others.all? { |other| unused_categories(state, other).empty? }
 
       sheet = state[:sheets][player].merge(category => score_category(category, state[:dice], state, player))
-      bonuses = state[:yahtzee_bonuses].dup
-      bonuses[player] += 100 if additional_yahtzee?(state, player)
-      after = state.merge(sheets: state[:sheets].merge(player => sheet), yahtzee_bonuses: bonuses)
+      after = state.merge(sheets: state[:sheets].merge(player => sheet))
       others.all? { |other| total_score(after, player) > total_score(state, other) }
     end
 

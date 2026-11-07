@@ -63,6 +63,11 @@ module GameRoomLocalization
       @translator.primary
     end
 
+    def known_languages
+      boot unless @translator
+      @translator.known.dup
+    end
+
     # Opaque identity of the current catalogs and fallback-language settings.
     # Keep the object, not its object_id: a later boot may reuse an integer ID.
     def cache_token
@@ -73,6 +78,14 @@ module GameRoomLocalization
     def translate(source, **options)
       boot unless @translator
       @translator.translate(source, **options)
+    end
+
+    # Exact catalog forms, without changing the viewer's language or fallback
+    # settings. Used to recognize automatic text stored by older clients.
+    def translated_variants(source)
+      boot unless @translator
+      source = source.to_s.dup.force_encoding(Encoding::UTF_8)
+      [source, *@catalogs.values.filter_map { |catalog| catalog.translate(source) }].uniq.freeze
     end
 
     private
@@ -97,7 +110,8 @@ module GameRoomLocalization
     def language_name(code)
       name = @catalogs[code]&.metadata&.fetch("X-Language-Name", nil)
       if name.to_s.empty? && defined?(Lists) && Lists.respond_to?(:langs)
-        record = Lists.langs[code]
+        languages = Lists.langs
+        record = languages[code] if languages.is_a?(Hash)
         name = record["nativeName"] if record.is_a?(Hash)
       end
       name = { "en" => "English", "pl" => "polski" }.fetch(code, code) if name.to_s.empty?

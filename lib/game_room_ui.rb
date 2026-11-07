@@ -3,6 +3,7 @@ require_relative "game_room_preferences"
 require_relative "context_help"
 require_relative "game_room_ping"
 require_relative "game_room_pending_operation"
+require_relative "conference_controls"
 
 # The host handles function keys before Form events. Intercept dispatch, not
 # saved QuickActions or host sources. Only a currently waiting Game Room form
@@ -23,13 +24,13 @@ module GameRoomUI
     end
   end
   VOLUME_LABELS = {
-    "all" => "All Game Room sounds", "game" => "Game sounds",
+    "all" => "All Power Games sounds", "game" => "Game sounds",
     "room" => "Sounds when someone enters or leaves a room",
-    "chat" => "Chat sounds", "notifications" => "Invitation and Game Room notification sounds"
+    "chat" => "Chat sounds", "notifications" => "Invitation and Power Games notification sounds"
   }.freeze
   GLOBAL_TIPS = [
-    "F2: lower the selected Game Room sound volume.",
-    "F3: raise the selected Game Room sound volume.",
+    "F2: lower the selected Power Games sound volume.",
+    "F3: raise the selected Power Games sound volume.",
     "Shift+F2: select the previous sound group.",
     "Shift+F3: select the next sound group.",
     "Ctrl+F4: read HTTP ping and available Communications relay or P2P ping."
@@ -98,6 +99,7 @@ module GameRoomUI
     attr_accessor :game_room_entry_boundary
     attr_accessor :game_room_pending_operation
     attr_accessor :game_room_tournament_shortcut_enabled, :game_room_invitation_context_field
+    attr_accessor :game_room_table_controls, :game_room_conference_refresh
 
     def initialize(fields, program: nil, **options)
       @game_room_program = program
@@ -119,8 +121,14 @@ module GameRoomUI
     def context(menu, submenu = true)
       super
       return if submenu && !contextinglobal_enabled?
+      if game_room_table_controls && GameRoomConferenceControls.connected? && @game_room_program&.respond_to?(:toggle_conference_microphone, true)
+        menu.option(GameRoomContent.utf8(GameRoomConferenceControls.microphone_label), nil, "M") do
+          @game_room_program&.__send__(:toggle_conference_microphone)
+        end
+      end
       return unless game_room_invitation_context?
       menu.option(GameRoomContent.utf8(_("My tournaments")),nil,"T"){open_my_tournaments} if game_room_tournament_shortcut?
+      menu.option(GameRoomContent.utf8(_("Tournaments")),nil,"t"){open_tournaments} if game_room_tournament_shortcut? && @game_room_program.respond_to?(:show_tournaments,true)
       return if game_room_invitation_context_field && fields[index.to_i].equal?(game_room_invitation_context_field)
 
       append_game_room_invitation(menu)
@@ -161,6 +169,16 @@ module GameRoomUI
       clear_game_room_key
     end
 
+    def open_tournaments
+      return unless game_room_tournament_shortcut? && @game_room_program.respond_to?(:show_tournaments,true)
+      operation=game_room_pending_operation || @game_room_help_owner&.game_room_pending_operation
+      return operation.reject_action if operation
+      clear_game_room_key
+      @game_room_program.__send__(:show_tournaments)
+    ensure
+      clear_game_room_key
+    end
+
     def wait
       GameRoomUI.install_hotkeys
       @game_room_waiting = true
@@ -171,9 +189,18 @@ module GameRoomUI
 
     def update
       @game_room_program.send(:announce_volume_save_error) if @game_room_program&.respond_to?(:announce_volume_save_error, true)
+      game_room_conference_refresh&.call
+      if game_room_table_controls && game_room_hotkeys_active? && @game_room_program&.respond_to?(:toggle_conference_microphone,true) &&
+          keyboard_binding_pressed?([0x4D,:control,:shift],first:true)
+        clear_game_room_key
+        @game_room_program.send(:toggle_conference_microphone)
+      end
       if game_room_tournament_shortcut? && game_room_hotkeys_active? && !game_room_background_help? &&
           keyboard_binding_pressed?([0x54,:control,:shift],first:true)
         open_my_tournaments
+      elsif game_room_tournament_shortcut? && game_room_hotkeys_active? && !game_room_background_help? &&
+          keyboard_binding_pressed?([0x54,:control],first:true)
+        open_tournaments
       end
       if game_room_hotkeys_active? && @game_room_program&.respond_to?(:switch_to_invited_table, true) &&
           main_shortcut_pressed?('j', first: true)
@@ -298,6 +325,8 @@ module GameRoomUI
         global_tips.unshift(GameRoomContextHelp.shortcut_tip('Ctrl+J', _("Accept invitation")))
       end
       global_tips.unshift(GameRoomContextHelp.shortcut_tip('Ctrl+Shift+T',_("My tournaments"))) if game_room_tournament_shortcut?
+      global_tips.unshift(GameRoomContextHelp.shortcut_tip('Ctrl+T',_("Tournaments"))) if game_room_tournament_shortcut?
+      global_tips.unshift(GameRoomContextHelp.shortcut_tip('Ctrl+Shift+M',_("Mute or unmute the conference microphone"))) if game_room_table_controls && @game_room_program&.respond_to?(:toggle_conference_microphone,true)
       items = GameRoomContextHelp.clean_tips(tips + form_tips + history_tips + global_tips)
       items = [_("No shortcuts are available on this screen.")] if items.empty?
       @game_room_help_open = true

@@ -13,6 +13,8 @@ module GameRoomDuckRacing
 
     def project(kind:, view:, viewer:, previous_view: nil)
       raise ArgumentError, "Invalid challenge view" unless view.is_a?(Hash) && view[:type] == kind
+      participants = view[:participants] || view[:seats] || []
+      return observation(kind, view, previous_view) unless !viewer.nil? && participants.include?(viewer)
       return practice(kind, view, viewer, previous_view) if view[:practice]
 
       name, instruction, mode = description(kind)
@@ -23,7 +25,7 @@ module GameRoomDuckRacing
       done = view[:finished] || own[:done] || own[:finished] || own[:phase] == :finished ||
         (view[:answered] && view[:answered][viewer])
       turn = current_turn(view)
-      enabled = participating && !done && !view[:preparing] && (turn.nil? || turn == viewer)
+      enabled = participating && !done && !view[:preparing] && !view[:session_paused] && (turn.nil? || turn == viewer)
       options, keys = list_options(kind, view)
       prompt = prompt(kind, view)
       digits = answer_digits(kind, view)
@@ -38,12 +40,72 @@ module GameRoomDuckRacing
         enabled: !!enabled,
         # A phase transition suppresses keys already held, but a normal score,
         # attempt or draft refresh preserves both input and the native field.
-        boundary: [kind, !!done, participating, turn, own[:phase], own[:level], own[:target_index], !!view[:preparing]],
+        boundary: [kind, !!done, participating, turn, own[:phase], own[:level], own[:target_index], !!view[:preparing], !!view[:session_paused]],
         preparing: !!view[:preparing],
+        session_paused: !!view[:session_paused],
         phase: own[:phase], playback_id: own[:playback_id], replays_left: own[:replays_left],
         auto_submit_length: digits,
         max_length: digits || 12
       }
+    end
+
+    # Both kinds of nonparticipant get the same read-only projection. Keep
+    # private task hints out of the field AND the P reminder, not only speech.
+    # Results still come from accepted history, never a local observer model.
+    def observation_view(view)
+      result = view.reject { |key, _| [:own, :own_result, :own_answer, :answer_digits, :attempt_limit, :preparing].include?(key) }
+      result.delete(:question) unless %w[arithmetic race_question quiz].include?(view[:type])
+      result.delete(:public) if %w[rhythm sound_order simon hit_duck].include?(view[:type])
+      result.merge(observing: true)
+    end
+
+    def observation(kind, view, previous)
+      view = observation_view(view)
+      name = description(kind).first
+      question = observation_prompt(kind, view)
+      options, keys = %w[quiz numbered_balls].include?(kind) && !view[:practice] ? list_options(kind, view) : [[], []]
+      status = observation_status(kind, view)
+      initial = !previous.is_a?(Hash) || previous[:type] != kind || previous[:practice] && !view[:practice]
+      notice = []
+      notice << question if initial && !question.empty?
+      if %w[rock_paper_scissors quiz].include?(kind)
+        selected = observation_choices(view)
+        selected -= observation_choices(previous) unless initial || !previous
+        notice << (_('Already chosen: %{players}.') % {players: selected.join(', ')}) unless selected.empty?
+      end
+      {name: text(name), instruction: text(''), mode: options.empty? ? :button : :list,
+        header: [name, question, status].reject(&:empty?).map { |value| text(value) }.join(' '),
+        status: text(status), announcement: text(notice.join("\n")), options: options.map { |value| text(value) },
+        option_keys: keys, enabled: false, boundary: [kind, :observer, !!view[:practice]],
+        preparing: false, auto_submit_length: nil, max_length: 12}
+    end
+
+    def observation_prompt(kind, view)
+      view[:question] && %w[arithmetic race_question quiz].include?(kind) ? prompt(kind, view) : ''
+    end
+
+    def observation_choices(view)
+      chosen = view[:answered] || view[:ready] || {}
+      chosen.filter_map do |seat, ready|
+        text(GameRoomParticipants.display_name(view[:player_names].fetch(seat))) if ready && view[:player_names]&.key?(seat)
+      end
+    end
+
+    def observation_status(kind, view, totals: false)
+      parts = [_('You are watching.')]
+      turn = current_turn(view)
+      if !turn.nil? && view[:player_names]&.key?(turn)
+        parts << (_("%{player}'s turn.") % {player: text(GameRoomParticipants.display_name(view[:player_names].fetch(turn)))})
+      end
+      chosen = observation_choices(view) if %w[rock_paper_scissors quiz].include?(kind)
+      parts << (_('Already chosen: %{players}.') % {players: chosen.join(', ')}) if chosen && !chosen.empty?
+      if totals && kind == 'numbered_balls'
+        view.fetch(:scores, {}).each do |seat, score|
+          next unless view[:player_names]&.key?(seat)
+          parts << (_('%{player}: %{result}.') % {player: text(GameRoomParticipants.display_name(view[:player_names].fetch(seat))), result: score})
+        end
+      end
+      parts.join(' ')
     end
 
     def description(kind)
@@ -107,11 +169,12 @@ module GameRoomDuckRacing
         instruction = _('Ready. Waiting for: %{players}.') % {players: names}
       end
       instruction = _('You are watching.') unless participating
+      instruction = _('Game paused.') if view[:session_paused]
       message = !previous&.[](:practice) || previous.dig(:own, :ready) != ready ||
         ready && previous[:waiting] != view[:waiting] ? instruction : ''
       {name: text(description(kind).first), instruction: text(instruction), mode: :button,
         header: text(instruction), status: '', announcement: text(message), options: [], option_keys: [],
-        enabled: participating && !ready, boundary: [kind, :practice, participating, !!ready],
+        enabled: participating && !ready && !view[:session_paused], boundary: [kind, :practice, participating, !!ready, !!view[:session_paused]],
         practice: true, phase: :practice, preparing: false}
     end
 
@@ -176,6 +239,10 @@ module GameRoomDuckRacing
     end
 
     def reminder(kind, view)
+      if view[:observing]
+        return [description(kind).first, observation_prompt(kind, view), observation_status(kind, view, totals: true)]
+          .reject(&:empty?).join(' ')
+      end
       return memory_instruction(view) if kind == 'sound_memory'
       question = prompt(kind, view)
       return question unless question.empty?
@@ -242,6 +309,7 @@ module GameRoomDuckRacing
     end
 
     def phase_status(view, participating, done, turn, viewer)
+      return _('Game paused.') if view[:session_paused]
       return _('Challenge finished.') if view[:finished]
       return _('You are watching.') unless participating
       return _('Answer sent.') if done && %w[copy_number arithmetic race_question count_ducks].include?(view[:type])

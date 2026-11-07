@@ -77,7 +77,7 @@
       },
       "paragraphs": [
         {
-          "es": "La meta es alcanzar al menos 100 puntos. Cuando alguien la alcanza, se completan las rondas del ciclo actual para que todos hayan sido jueces el mismo número de veces. Entonces gana quien tenga más puntos."
+          "es": "La meta es alcanzar al menos 50 puntos. Cuando alguien la alcanza, se completan las rondas del ciclo actual para que todos hayan sido jueces el mismo número de veces. Entonces gana quien tenga más puntos."
         },
         {
           "es": "Si varias personas comparten la puntuación máxima, disputan un desempate. Solo ellas siguen respondiendo y alguien de los demás hace de juez. Si todos están empatados, el cargo de juez sigue rotando entre todos. Se continúa hasta que, al terminar un ciclo, una sola persona tenga la mayor puntuación."
@@ -103,16 +103,19 @@
           "es": "- Fácil es el grupo inicial. Tiene nueve categorías, como país, ciudad, nombre y animal."
         },
         {
-          "es": "- Medio amplía el grupo fácil a dieciocho categorías, con temas como personajes conocidos, deportes y libros."
+          "es": "- Medio amplía el grupo fácil a dieciocho categorías. Añade, entre otras, bebidas, herramientas y deportistas famosos."
         },
         {
-          "es": "- Difícil tiene veintisiete categorías e incluye, entre otras, ríos, inventos y elementos químicos."
+          "es": "- Difícil tiene veintisiete categorías e incluye también ríos, actores famosos y escritores famosos."
         },
         {
           "es": "- Personalizado permite marcar las categorías que quieras de todo el conjunto. Los sorteos se harán entre las elegidas."
         },
         {
           "es": "Por separado se elige cuántas categorías habrá en cada ronda. En lugar de seis pueden ser entre una y nueve, sin superar el número disponible en el grupo seleccionado."
+        },
+        {
+          "es": "- Activa «Una letra distinta para cada categoría» para que cada categoría de la ronda tenga una letra diferente; por ejemplo, un vehículo con D y una comida con F. La letra se anuncia en el campo de respuesta y al evaluar. En la siguiente ronda se vuelven a sortear las letras."
         }
       ]
     },
@@ -132,7 +135,7 @@
           "es": "- El anfitrión puede ser juez fijo en vez de rotar el cargo. Evalúa todas las rondas y no compite por puntos. En ese caso, basta con terminar la ronda en la que se alcance la meta, sin esperar un ciclo de jueces."
         },
         {
-          "es": "- La meta puede ser distinta de 100 puntos. Si el juez va rotando, sigue siendo necesario completar el ciclo."
+          "es": "- La meta puede ser distinta de 50 puntos. Si el juez va rotando, sigue siendo necesario completar el ciclo."
         },
         {
           "es": "- Un empate puede dar una victoria compartida, sin rondas de desempate."
@@ -161,7 +164,7 @@
           "es": "Ctrl+T: consultar el tiempo de respuesta restante."
         },
         {
-          "es": "T fuera de los campos de texto: consultar la letra y el juez."
+          "es": "T fuera de los campos de texto: consultar la letra o las letras de las categorías y el juez."
         },
         {
           "es": "S fuera de los campos de texto: consultar los resultados."
@@ -180,6 +183,7 @@
     "round_category_count": "pools",
     "round_time": "options",
     "target_score": "options",
-    "tie_mode": "options"
+    "tie_mode": "options",
+    "separate_letters": "pools"
   }
 }

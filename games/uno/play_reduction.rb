@@ -94,10 +94,10 @@ module GameRoomGames
             interception ? previous_current_player : next_active_player(state, player, 1)
           end
           state[:challenge_source] = player
-          state[:challenge_legal] = !state[:hands][player].any? { |candidate| !wild?(candidate) && card_color(candidate) == previous_colour }
+          state[:challenge_legal] = challenge_legality(state, player, previous_colour)
         end
         if type == "A"
-          discarded = state[:hands][player].select { |candidate| card_color(candidate) == card_color(card) }
+          discarded = discard_colour_cards(state, player, card_color(card))
           state[:hands][player] -= discarded
           state[:discard].insert(state[:discard].length - 1, *discarded)
         end
@@ -170,17 +170,22 @@ module GameRoomGames
         end
         finisher = active_players(state).find { |owner| state[:hands][owner].empty? }
         if finisher
-          if state[:pending_draw] > 0 || state[:pending_colour] != nil || state[:buzzer_active] || colour_choice_pending?(state)
-            state[:pending_finisher] ||= finisher
-          else
-            finish_round(state, finisher, id, history)
-            return true
-          end
+          state[:pending_finisher] ||= finisher
+          others = active_players(state).select { |owner| owner != state[:pending_finisher] && state[:hands][owner].empty? }
+          state[:pending_finishers] = (state.fetch(:pending_finishers, []) + others).uniq unless others.empty?
         else
           apply_no_mercy(state, player, id, history, deadline: deadline)
         end
         finish_pending_round(state, id, history) if state[:phase] == :playing
         true
+      end
+
+      def challenge_legality(state, player, previous_colour)
+        !state[:hands][player].any? { |candidate| !wild?(candidate) && card_color(candidate) == previous_colour }
+      end
+
+      def discard_colour_cards(state, player, colour)
+        state[:hands][player].select { |candidate| card_color(candidate) == colour }
       end
     end
 

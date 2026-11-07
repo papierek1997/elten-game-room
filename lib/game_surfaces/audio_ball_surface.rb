@@ -1,7 +1,9 @@
 require_relative "specifications"
 require_relative '../audio_ball/keyboard'
+require_relative '../audio_ball/rotation'
 
 require_relative "../game_room_localization"
+require_relative 'realtime_information'
 
 module GameSurfaces
   using GameRoomLocalization::Translations
@@ -162,15 +164,8 @@ module GameSurfaces
       case command
       when 'hurry'
         @on_audio_ball_command&.call(command)
-      when 'scores'
-        speak(@spec.players.each_with_index.map do |player, side|
-          _('%{player}. Points: %{points}. Sets: %{sets}.') % {
-            player: GameRoomContent.utf8(player), points: @spec.scores[side], sets: @spec.sets[side] }
-        end.join(' '))
-      when 'server'
-        server = @snapshot && @snapshot['server']
-        text = [0, 1].include?(server) ? (_('%{player} serves.') % { player: GameRoomContent.utf8(@spec.players[server]) }) : ''
-        speak([text, @status].reject(&:empty?).join(' '))
+      when 'scores', 'server'
+        speak(RealtimeInformation.audio_ball(command, spec: @spec, snapshot: @snapshot, status: @status))
       else
         return false
       end

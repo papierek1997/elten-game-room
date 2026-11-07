@@ -19,7 +19,7 @@ marker = {'publication_ref'=>{'author'=>'alice','publication_key'=>'dm-test'}, '
   users = mode == 'team' ? %w[Alice Bob Carol Dave] : %w[Alice Bob Carol]
   options = game.normalize_options('mode'=>mode,'map'=>'arena','round_limit'=>5,'team_frag_limit'=>5)
   options = game.with_team_assignment(options, players: users, seats: [0,1,0,1]) if mode == 'team'
-  h = NativeRoomHarness.new(game: game, users: users, options: options, tournament_match: marker)
+  h = NativeRoomHarness.new(game: game, users: users, options: options, tournament: marker)
   h.start
   assert_equal(marker, h.session['__tournament_match'])
   replay = h.replay('Alice')

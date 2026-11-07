@@ -11,7 +11,6 @@ class GameRoomTransport
       presence_changed: -> { @presence_listener&.changed }, clock: clock, local_view: local_view)
     @pending_table_changes = {}
     @pending_game_changes = {}
-    @game_change_tables = {}
     @pending_game_starts = {}
     @pending_recoveries = {}
     @newly_joined = {}
@@ -30,6 +29,10 @@ class GameRoomTransport
 
   def local_actor
     @live_store.local_actor
+  end
+
+  def invitation_account_identity
+    @live_store.invitation_account_identity
   end
 
   # Also used by the shared table-activity repository to choose its transport.
@@ -162,12 +165,15 @@ class GameRoomTransport
     @live_store.update_room(table_or_id, changes, actor: actor)
   end
 
+  def table_voice(table, **options); @live_store.table_voice(table, **options); end
+  def change_table_voice(table, data, actor:); @live_store.change_table_voice(table,data,actor:actor); end
+
   def change_game_options(**arguments)
     @live_store.change_game_options(**arguments)
   end
 
-  def abort_game(session)
-    @live_store.abort_game(session)
+  def abort_game(session, **options)
+    @live_store.abort_game(session, **options)
   end
 
   def append_activity(**arguments)
@@ -202,12 +208,24 @@ class GameRoomTransport
     @live_store.game_action_limits(table_or_id)
   end
 
-  def game_events(session, force: false)
-    @live_store.game_events(session, force: force)
+  def game_events(session, force: false, read_only: false)
+    @live_store.game_events(session, force: force, read_only: read_only)
+  end
+
+  def private_cards_snapshot(session, events)
+    @live_store.private_cards_snapshot(session, events)
+  end
+
+  def shared_private_draws_snapshot(session, audiences)
+    @live_store.shared_private_draws_snapshot(session, audiences)
   end
 
   def freeze_game(session, frozen: true, expected_boundary: nil)
     @live_store.freeze_game(session, frozen: frozen, expected_boundary: expected_boundary)
+  end
+
+  def append_tournament_presence(session, **options)
+    @live_store.append_tournament_presence(session, **options)
   end
 
   def pending_invitations
@@ -254,8 +272,8 @@ class GameRoomTransport
     @live_store.wait_for_room(table_id, timeout: timeout)
   end
 
-  def deactivate_table(table_id:)
-    @live_store.deactivate_room(table_id)
+  def deactivate_table(table_id:, deferred: false)
+    @live_store.deactivate_room(table_id, deferred: deferred)
   end
 
   def connected_users(table_id)
@@ -264,6 +282,14 @@ class GameRoomTransport
 
   def active_membership?(table_id)
     @live_store.active_membership?(table_id)
+  end
+
+  def membership_token(table_id)
+    @live_store.membership_token(table_id)
+  end
+
+  def ownership_token(table_id)
+    @live_store.ownership_token(table_id)
   end
 
   def consume_new_join(table_id, user)
@@ -292,9 +318,15 @@ class GameRoomTransport
 
   def consume_game_change(session_id)
     @mutex.synchronize do
-      @game_change_tables.delete(session_id.to_i)
-      @pending_game_changes.delete(session_id.to_i)
+      # Compatibility for ID-only adapters. Real screens know their room and
+      # use the bounded room signal below; game IDs are not globally unique.
+      matches = @pending_game_changes.select { |_id, change| change.first == session_id.to_i }
+      @pending_game_changes.delete(matches.keys.first)&.last if matches.one?
     end
+  end
+
+  def consume_room_game_change(table_id)
+    @mutex.synchronize { @pending_game_changes.delete(table_id.to_i)&.last }
   end
 
   def consume_game_start(table_id)
@@ -327,8 +359,11 @@ class GameRoomTransport
         @pending_table_changes[table_id.to_i] = true
       when :game
         if value.to_i.positive?
-          @pending_game_changes[value.to_i] ||= monotonic_time
-          @game_change_tables[value.to_i] = table_id.to_i
+          # A wake-up only requests a verified revision check, not a session
+          # switch. Retain one signal per room across rematches, including late
+          # historical/invalid hints; keep the earliest unconsumed timestamp.
+          previous = @pending_game_changes[table_id.to_i]
+          @pending_game_changes[table_id.to_i] = [value.to_i, previous ? previous.last : monotonic_time]
         end
       when :closed
         @pending_recoveries[table_id.to_i] = :closed
@@ -345,15 +380,10 @@ class GameRoomTransport
   end
 
   def prune_pending_rooms(retained)
-    [@pending_table_changes, @pending_game_starts, @pending_recoveries].each do |map|
+    [@pending_table_changes, @pending_game_changes, @pending_game_starts, @pending_recoveries].each do |map|
       map.delete_if { |id, _| !retained[id] }
     end
     @newly_joined.delete_if { |(id, _user), _| !retained[id] }
-    @game_change_tables.delete_if do |game_id, table_id|
-      next false if retained[table_id]
-      @pending_game_changes.delete(game_id)
-      true
-    end
   end
 
   def monotonic_time

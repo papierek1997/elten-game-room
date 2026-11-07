@@ -8,16 +8,19 @@ require_relative 'match_order'
 require_relative 'ordinary_team_players'
 require_relative 'knockout_standings'
 require_relative 'ordinary_match_forfeit'
+require_relative 'ordinary_match_presence'
 require_relative 'ordinary_saved_match'
 require_relative 'ordinary_match_entry'
 require_relative 'server_document_rows'
 require_relative 'server_capacity'
+require_relative 'registration_projection'
 
 module GameRoomTournaments
   # Ordinary invitations, one elected creator per table, first native game only.
   # Any bound participant can retain its verified result after creator departure.
   class OrdinaryMatchService
     include OrdinaryMatchForfeit
+    include OrdinaryMatchPresence
     include OrdinarySavedMatch
     include OrdinaryMatchEntry
     class Blocked < StandardError
@@ -26,24 +29,28 @@ module GameRoomTournaments
     end
     Data = Publication::Data
     attr_reader :owner
-    def initialize(program:, registry:, lobby:, games:, transport:, table:, journal:, source:, user:, entry_guard:nil, changed:->(_reference){}, read_scope:->(&block){block.call})
+    def initialize(program:, registry:, lobby:, games:, transport:, table:, journal:, source:, user:, entry_guard:nil, changed:->(_reference){}, read_scope:->(&block){block.call}, completed_source:nil, rankings_observer:nil)
       @program, @registry, @lobby, @games, @transport = program, registry, lobby, games, transport
       @table, @journal, @source, @user = table, journal, source, user
       @entry_guard,@result_changed=entry_guard,changed
       @read_scope=read_scope
+      @completed_source=completed_source
+      @rankings_observer=rankings_observer
       @owner = journal.owner
       @changed = false
-      @bindings, @seen, @errors = {}, {}, Queue.new
+      @bindings, @binding_usernames, @seen, @errors = {}, {}, {}, Queue.new
+      @result_jobs = {}
       @jobs, @lock, @closed = Queue.new, Mutex.new, false
       account!
     end
 
     def open_match(match_id:, leg:)
-      candidate, id = source!
+      candidate, id, usernames = source!
       match = candidate.fetch('matches').find { |m| m['match_id'] == match_id && m['leg'] == leg }
       raise Blocked, :missing_match unless match
+      reject_voided_return!(candidate,id,match,allow_incomplete:false)
       documents=match_documents(candidate,id,match)
-      raise Blocked,:result_already_recorded if forfeit_document(candidate,id,match,rows:documents['forfeit']) ||
+      raise Blocked,:result_already_recorded if forfeit_document(candidate,id,match,rows:documents['forfeit'],result_rows:documents['result'],allow_incomplete:false) ||
         read_result_document(candidate,id,match,rows:documents['result'])
       raise Blocked, :unsupported_match_players unless supported_match?(candidate,match)
       raise Blocked, :not_a_match_player unless match['players'].include?(@owner)
@@ -69,7 +76,7 @@ module GameRoomTournaments
         binding=create_match_table(candidate,id,match)
       end
       raise Blocked, :wrong_match_binding unless valid_binding?(binding, candidate, match)
-      @entry_guard&.call(candidate,match,binding)
+      entry_authorized=authorize_existing_entry(candidate,match,binding)
       room = binding.fetch('table')
       current_room = @lobby.current_table_for(@user.call)
       if current_room && current_room['__live_session_id'] != room['__live_session_id']
@@ -80,8 +87,16 @@ module GameRoomTournaments
         raise Blocked, :table_join_failed unless joined && [:joined,:already_here].include?(joined.status)
         room = joined.table
       end
+      unless entry_authorized
+        begin
+          authorize_existing_entry(candidate,match,binding,joined:true)
+        rescue Publication::Invalid
+          @lobby.leave_table(room,@user.call) unless current_room
+          raise
+        end
+      end
       account!
-      remember_binding(binding,candidate,id,match)
+      remember_binding(binding,candidate,id,match,usernames: usernames)
       room
     end
 
@@ -92,8 +107,9 @@ module GameRoomTournaments
       return {} unless row && row[0]['table']['__live_session_id']==table['__live_session_id']
       account!
       binding,candidate,id,match=row
+      reject_voided_return!(candidate,id,match,allow_incomplete:false)
       documents=match_documents(candidate,id,match)
-      raise Blocked,:result_already_recorded if forfeit_document(candidate,id,match,rows:documents['forfeit']) ||
+      raise Blocked,:result_already_recorded if forfeit_document(candidate,id,match,rows:documents['forfeit'],result_rows:documents['result'],allow_incomplete:false) ||
         read_result_document(candidate,id,match,rows:documents['result'])
       raise Blocked,:not_a_match_player unless match['players'].include?(@owner) && table['owner'].to_s.downcase==@owner
       current,current_id=source!
@@ -130,8 +146,9 @@ module GameRoomTournaments
       candidate,id=source!
       match=candidate.fetch('matches').find{|row|row['match_id']==match_id && row['leg']==leg}
       raise Blocked,:missing_match unless match && supported_match?(candidate,match)
+      reject_voided_return!(candidate,id,match,allow_incomplete:false)
       documents=match_documents(candidate,id,match)
-      raise Blocked,:result_already_recorded if forfeit_document(candidate,id,match,rows:documents['forfeit']) ||
+      raise Blocked,:result_already_recorded if forfeit_document(candidate,id,match,rows:documents['forfeit'],result_rows:documents['result'],allow_incomplete:false) ||
         read_result_document(candidate,id,match,rows:documents['result'])
       initial=initial_match_binding(candidate,id,match,rows:documents['binding'],creator_rows:documents['creator'])
       binding=initial && read_match_binding(candidate,id,match,nil,initial:initial)
@@ -141,18 +158,23 @@ module GameRoomTournaments
     end
 
     def observe(table, session, replay, events=nil)
-      return unless replay.finished? && session && table
+      return unless session && table && (replay.finished? || GameRoomTournamentPresence.ended?(session))
       @lock.synchronize do
         row = @bindings[table['__id']]
         return unless row && row[0]['players'].any? { |person| person['account'] == @owner } && !@closed
         return unless row[0]['table']['__live_session_id']==table['__live_session_id']
         return unless session['__id']==row[0]['session_id']
         key = [table['__id'], row[0]['match_id'], row[0]['leg']]
-        return if @seen[key]
-        raise Blocked, :result_queue_limit if @jobs.size >= 64
-        capture=events && OrdinaryMatchResults.capture(registry:@registry,binding:row[0],session:session,replay:replay,events:events)
-        @jobs << (capture ? row+[capture] : row)
-        @seen[key] = true
+        if @seen[key]
+          return unless queue_result_retry(@result_jobs[key])
+        else
+          raise Blocked, :result_queue_limit if @result_jobs.size >= 64
+          capture=events && OrdinaryMatchResults.capture(registry:@registry,binding:row[0],session:session,replay:replay,events:events)
+          job={key:key.freeze,row:(capture ? row+[capture] : row).freeze,queued:true,retryable:false}
+          @result_jobs[key]=job
+          @jobs << job
+          @seen[key] = true
+        end
       end
       true
     rescue Publication::Invalid=>error
@@ -160,38 +182,48 @@ module GameRoomTournaments
       false
     end
 
-    def result_view(include_match_status:false)
+    def result_view(include_match_status:false,allow_incomplete_forfeits:true)
       candidate, id = source!
       raise Blocked, :plan_too_large if candidate['matches'].size > ServerCapacity::MAX_MATCHES
       rows = ServerDocumentRows.read_keys(@table, result_document_keys(candidate,id), guard: method(:account!))
       grouped=rows.group_by{|row|row.fetch('operation_key')}
-      bindings=result_bindings(candidate,id,grouped)
-      read=->(key,creator) do
-        entries=ServerDocumentRows.owned(grouped[key['operation_key']] || [],creator)
-        entries.empty? ? nil : ServerPlanDocument.decode(entries,anchor:key,author:creator)
+      ordered=ordered_result_receipts(candidate,id,grouped,allow_incomplete_forfeits:allow_incomplete_forfeits)
+      effective_forfeits=ordered.transform_values do |attempts|
+        first=attempts.first
+        first && first['document']['kind']!='ordinary-match-result-v1' ? [first] : []
       end
+      bindings=result_bindings(candidate,id,grouped,forfeits:effective_forfeits)
+      start_keys=include_match_status ? candidate['matches'].filter_map do |match|
+        binding=bindings[[match['match_id'],match['leg']]]
+        entry_anchor(candidate,id,match,'start',binding)['operation_key'] if binding
+      end : []
+      starts=ServerDocumentRows.read_keys(@table,start_keys,guard:method(:account!)).group_by { |row| row.fetch('operation_key') }
       results = []
       result_times=[]
+      forfeit_conflicts=[]
       forfeitable=[]
       cancellable=[]
+      unavailable=[]
       candidate.fetch('matches').each do |match|
         next unless supported_match?(candidate,match)
-        creator=prepared_match(candidate,match)['players'].first['account']
-        forfeit=read.call(anchor(candidate,id,match,'forfeit'),candidate.fetch('publication_ref').fetch('author').downcase)
+        attempts=ordered.fetch([match['match_id'],match['leg']])
+        accepted=attempts.first
+        forfeit=accepted && accepted['document']['kind']!='ordinary-match-result-v1' && accepted['document']
+        if attempts.size>1
+          forfeit_conflicts << match.slice('match_id','leg').merge('accepted_digest'=>accepted['digest'],
+            'accepted_kind'=>accepted['document']['kind'],
+            'later_attempts'=>attempts.drop(1).map { |entry| entry.slice('digest','completed_row_id').merge('kind'=>entry['document']['kind']) })
+        end
         if forfeit
           validate_forfeit!(forfeit,candidate,match)
-          if forfeit['kind']=='ordinary-match-cancel-forfeit-v1'
+          if forfeit['kind']=='ordinary-match-cancel-forfeit-v1' || forfeit['kind']=='ordinary-match-forfeit-v2' && forfeit.key?('cancelled_game')
             binding=read_match_binding(candidate,id,match,nil)
             raise Blocked,:wrong_match_binding unless cancellation_valid_binding?(forfeit,binding,candidate,match)
             # Explicit organizer cancellation is the sporting cutoff. Native
             # history remains untouched; any later ordinary receipt is excluded.
-          else
-            raise Blocked,:conflicting_match_results if read_result_document(candidate,id,match,rows:grouped[anchor(candidate,id,match,'result')['operation_key']] || [])
           end
           results << forfeit
-          key=anchor(candidate,id,match,'forfeit')
-          parts=ServerPlanDocument.canonical_rows(ServerDocumentRows.owned(grouped[key['operation_key']] || [],candidate['publication_ref']['author']),anchor:key,author:candidate['publication_ref']['author'])
-          time=document_time(parts)
+          time=accepted['time']
           result_times << time if time
           next
         end
@@ -201,32 +233,63 @@ module GameRoomTournaments
           next
         end
         raise Blocked, :wrong_match_binding unless valid_binding?(binding,candidate,match)
-        result_time=nil
-        receipt = read_result_document(candidate,id,match,rows:grouped[anchor(candidate,id,match,'result')['operation_key']] || []) { |time| result_time=time }
+        result_time=accepted && accepted['time']
+        receipt=accepted && accepted['document']
         unless receipt
-          if include_match_status && @transport && @transport.game_sessions(binding['table'],force:true).empty?
-            forfeitable << {'match_id'=>match['match_id'],'leg'=>match['leg']}
-          elsif include_match_status && @games
-            begin
-              cancellation_boundary(binding)
-              cancellable << {'match_id'=>match['match_id'],'leg'=>match['leg']}
-            rescue Blocked=>error
-              raise unless error.code==:result_already_recorded
-            end
+          if include_match_status && @transport
+            status=unfinished_result_status(candidate,id,match,binding,starts)
+            forfeitable << match.slice('match_id','leg') if status==:forfeitable
+            cancellable << match.slice('match_id','leg') if status==:cancellable
+            unavailable << match.slice('match_id','leg') if status==:unavailable
           end
           next
         end
-        unless receipt['kind']=='ordinary-match-result-v1' && receipt['binding_digest']==Digest::SHA256.hexdigest(JSON.generate(binding)) &&
-            receipt['match_id']==match['match_id'] && receipt['leg']==match['leg'] &&
-            receipt['session_id']==binding['session_id'] && receipt['history_digest'].is_a?(String) &&
-            /\A[0-9a-f]{64}\z/.match?(receipt['history_digest']) && receipt['summary'].is_a?(Hash) &&
-            valid_summary?(receipt['summary'],match)
-          raise Blocked, :invalid_result_receipt
-        end
+        validate_bound_result!(receipt,match,binding)
         results << receipt
         result_times << result_time if result_time
       end
-      result_summary(candidate, id, results, result_times, forfeitable, cancellable, include_match_status: include_match_status)
+      result_summary(candidate, id, results, result_times, forfeitable, cancellable,
+        include_match_status: include_match_status,forfeit_conflicts:forfeit_conflicts,unavailable:unavailable)
+    end
+
+    private def ordered_result_receipts(candidate,id,grouped,allow_incomplete_forfeits:)
+      forfeits=candidate['matches'].to_h do |match|
+        [[match['match_id'],match['leg']],forfeit_receipts(candidate,id,match,
+          rows:grouped[anchor(candidate,id,match,'forfeit')['operation_key']] || [])]
+      end
+      candidate['matches'].to_h do |match|
+        key=[match['match_id'],match['leg']]
+        forfeit_rows=grouped[anchor(candidate,id,match,'forfeit')['operation_key']] || []
+        attempts=forfeits.fetch(key)
+        ordinary=ordinary_result_receipt(candidate,id,match,
+          rows:grouped[anchor(candidate,id,match,'result')['operation_key']] || [],
+          allow_incomplete:!attempts.empty?) if supported_match?(candidate,match)
+        accepted=ordered_match_receipts(attempts,ordinary)
+        # A result list may omit an unfinished administrative upload, but
+        # retention cannot mistake it for proof of an abandoned fixture.
+        # An already complete result remains decisive despite later chunks.
+        forfeit_receipts(candidate,id,match,rows:forfeit_rows,allow_incomplete:false) if !allow_incomplete_forfeits && accepted.empty?
+        [key,accepted]
+      end
+    end
+
+    private def unfinished_result_status(candidate,id,match,binding,starts)
+      start_key=entry_anchor(candidate,id,match,'start',binding)['operation_key']
+      administrative_boundary(candidate,id,match,start_rows:starts.fetch(start_key,[]),binding:binding)
+      :forfeitable
+    rescue Blocked=>error
+      raise unless [:result_already_recorded,:game_state_unavailable,:match_in_progress].include?(error.code)
+      :unavailable if error.code==:game_state_unavailable
+    end
+
+    private def validate_bound_result!(receipt,match,binding)
+      unless receipt['kind']=='ordinary-match-result-v1' && receipt['binding_digest']==Digest::SHA256.hexdigest(JSON.generate(binding)) &&
+          receipt['match_id']==match['match_id'] && receipt['leg']==match['leg'] &&
+          receipt['session_id']==binding['session_id'] && receipt['history_digest'].is_a?(String) &&
+          /\A[0-9a-f]{64}\z/.match?(receipt['history_digest']) && receipt['summary'].is_a?(Hash) &&
+          valid_summary?(receipt['summary'],match)
+        raise Blocked, :invalid_result_receipt
+      end
     end
 
     def result_document_keys(candidate,id)
@@ -235,12 +298,11 @@ module GameRoomTournaments
 
     # Traverse independent binding chains together. The same authenticated
     # lineage validation is used by entry/recovery; only SDK reads are batched.
-    private def result_bindings(candidate,id,grouped)
+    private def result_bindings(candidate,id,grouped,forfeits:)
       completed={}
       pending=candidate['matches'].filter_map do |match|
         next unless supported_match?(candidate,match)
-        forfeit_rows=grouped[anchor(candidate,id,match,'forfeit')['operation_key']] || []
-        next unless ServerDocumentRows.owned(forfeit_rows,candidate['publication_ref']['author']).empty?
+        next unless forfeits.fetch([match['match_id'],match['leg']]).empty?
         binding=initial_match_binding(candidate,id,match,rows:grouped[anchor(candidate,id,match,'binding')['operation_key']] || [],
           creator_rows:grouped[anchor(candidate,id,match,'creator')['operation_key']] || [])
         [match,binding] if binding
@@ -268,8 +330,8 @@ module GameRoomTournaments
       completed
     end
 
-    private def result_summary(candidate, id, results, result_times, forfeitable, cancellable, include_match_status:)
-      normalized = results.map { |r| r['summary'].slice('participants','winners','scores','score_order').merge('id'=>JSON.generate([r['match_id'],r['leg']])) }
+    private def result_summary(candidate, id, results, result_times, forfeitable, cancellable, include_match_status:,forfeit_conflicts:,unavailable:)
+      normalized = results.map { |r| r['summary'].slice('participants','winners','scores','score_order','places','forfeits','resolution').merge('id'=>JSON.generate([r['match_id'],r['leg']])) }
       team=candidate.key?('membership')
       units=team ? candidate['membership']['units'].map{|unit|unit['unit_id']} : candidate.fetch('roster')
       knockout=nil
@@ -284,7 +346,14 @@ module GameRoomTournaments
       current,current_id=source!
       raise Blocked,:source_changed unless current==candidate && current_id==id
       value={'results'=>results,'standings'=>standings,'schedule_id'=>candidate['schedule_id']}
-      completed=candidate['format']=='knockout' ? !!knockout['champion'] : candidate['format']=='round_robin' && !candidate['matches'].empty? && results.size==candidate['matches'].size
+      voided=KnockoutSeries.voided_matches(candidate:candidate,receipts:results)
+      unless voided.empty?
+        value['settled_without_play']=voided
+        keys=voided.map { |row|row.values_at('match_id','leg') }
+        forfeitable.reject! { |row|keys.include?(row.values_at('match_id','leg')) }
+        cancellable.reject! { |row|keys.include?(row.values_at('match_id','leg')) }
+      end
+      completed=candidate['format']=='knockout' ? knockout['knockout_state']=='completed' : candidate['format']=='round_robin' && !candidate['matches'].empty? && results.size==candidate['matches'].size
       value['completed']=completed
       if result_times.size==results.size && !result_times.empty?
         value['completed_at']=result_times.max if completed
@@ -292,11 +361,20 @@ module GameRoomTournaments
       end
       value['forfeitable_matches']=forfeitable if include_match_status
       value['cancellable_matches']=cancellable if include_match_status
+      value['forfeit_conflicts']=forfeit_conflicts unless forfeit_conflicts.empty?
+      value['forfeit_unavailable_matches']=unavailable unless unavailable.empty?
       value.merge!(knockout.slice('knockout_state','champion','series_progress')) if knockout
       Data.freeze_tree(value)
     end
 
-    def take_error; @errors.pop(true); rescue ThreadError; nil; end
+    def take_error
+      # Opening Matches is an explicit retry opportunity, not a polling loop.
+      # Only a failed LOCAL retain is queued again, with its original capture.
+      @lock.synchronize { @result_jobs.each_value { |job| queue_result_retry(job) } unless @closed }
+      @errors.pop(true)
+    rescue ThreadError
+      nil
+    end
     def operations; account!; @journal.list; end
     def reconcile(id)
       account!
@@ -304,56 +382,76 @@ module GameRoomTournaments
       raise Blocked,:missing_operation unless record
       candidate,tournament_id=source!
       document=StrictJson.parse(record['values']['document_json'],max_nesting:12)
+      raise Blocked,:tournament_saved_game_disabled if document['kind']=='ordinary-match-continuation-v1'
+      raise Blocked,:legacy_forfeit_write_disabled if %w[ordinary-match-forfeit-v1 ordinary-match-cancel-forfeit-v1 ordinary-match-forfeit-v2 ordinary-match-elimination-v1].include?(document['kind'])
       match=candidate['matches'].find{|m|m['match_id']==document['match_id'] && m['leg']==document['leg']}
+      if match && document['kind']=='ordinary-match-result-v1'
+        binding=read_match_binding(candidate,tournament_id,match,nil,stop_at:document['binding_digest'])
+        raise Blocked,:wrong_match_binding unless binding && binding_digest(binding)==document['binding_digest']
+        raise Blocked,:tournament_saved_game_disabled if binding.key?('continuation')
+      end
       if match && entry_operation?(document)
         return reconcile_entry_operation(record,document,candidate,tournament_id,match)
       end
-      is_forfeit=%w[ordinary-match-forfeit-v1 ordinary-match-cancel-forfeit-v1].include?(document['kind'])
+      is_forfeit=document['kind']=='ordinary-match-forfeit-v3'
       author=is_forfeit ? candidate.fetch('publication_ref').fetch('author').downcase : match && prepared_match(candidate,match)['players'].first['account']
-      if match && document['kind']=='ordinary-match-continuation-v1'
-        previous=read_match_binding(candidate,tournament_id,match,nil,stop_at:document['previous_digest'])
-        raise Blocked,:invalid_continuation unless previous && binding_digest(previous)==document['previous_digest'] &&
-          document.dig('binding','creator')==previous['creator']
-        author=previous['creator']
-      end
       authorized = author == @owner || document['kind'] == 'ordinary-match-result-v1' && match && match['players'].include?(@owner)
       raise Blocked,:source_changed unless match && candidate['schedule_id']==document.fetch('schedule_id',candidate['schedule_id']) && authorized
+      if is_forfeit
+        return forfeit_archive(document,candidate,tournament_id,match).resume(id).tap do
+          @result_changed.call(candidate.fetch('publication_ref'))
+          notify_sports_rankings(candidate,tournament_id,match)
+        end
+      end
       if document['kind']=='ordinary-match-create-v1'
         bound=read_document(anchor(candidate,tournament_id,match,'binding'),@owner)
         raise Blocked,:creation_unconfirmed unless bound && valid_binding?(bound,candidate,match)
         return record if record['status']=='confirmed'
         return @journal.resolve(id,status:'confirmed',evidence:{'table_id'=>bound['table']['__id'],'native_session_id'=>bound['table']['__live_session_id']},expected_revision:record['revision'])
       end
-      kind=is_forfeit ? 'forfeit' : document['kind']=='ordinary-match-binding-v1' ? 'binding' : 'result'
+      kind=document['kind']=='ordinary-match-binding-v1' ? 'binding' : 'result'
       expected=anchor(candidate,tournament_id,match,kind)
-      if document['kind']=='ordinary-match-continuation-v1'
-        expected=anchor(candidate,tournament_id,match,'binding').merge('operation_key'=>Digest::SHA256.hexdigest(JSON.generate([
-          'ordinary-continuation-v1',@journal.backend_identity,document['previous_digest']])))
-        raise Blocked,:invalid_continuation unless valid_binding?(document['binding'],candidate,match) && document['binding'].key?('continuation')
-      end
       ServerPlanArchive.new(table:@table,journal:@journal,user:-> {account!; @user.call},verify:->(doc,retained) do
         current,current_id=source!
-        if kind=='forfeit'
-          validate_forfeit!(doc,candidate,match)
-          creator=prepared_match(candidate,match)['players'].first['account']
-          if doc['kind']=='ordinary-match-cancel-forfeit-v1'
-            binding=read_match_binding(candidate,tournament_id,match,creator)
-            raise Blocked,:wrong_match_binding unless cancellation_valid_binding?(doc,binding,candidate,match)
-          else
-            raise Blocked,:conflicting_match_results if read_result_document(candidate,tournament_id,match)
-          end
-        end
         retained==expected && current==candidate && current_id==tournament_id && doc==document
       end).resume(id).tap do
         @result_changed.call(candidate.fetch('publication_ref')) if %w[forfeit result].include?(kind)
-        if document['kind']=='ordinary-match-continuation-v1'
-          binding=document['binding']
-          if read_match_binding(candidate,tournament_id,match,@owner)==binding
-            @lock.synchronize{@bindings[binding['table']['__id']]=[Data.freeze_tree(binding),candidate,tournament_id,match]}
-            start_worker
-          end
-        end
+        notify_sports_rankings(candidate,tournament_id,match) if kind == 'result'
       end
+    rescue Publication::Invalid=>error
+      raise unless error.code==:missing_publication && @completed_source && record
+      reconcile_completed_result(record)
+    end
+
+    # Expiry cannot authorize another append, but must not discard the ACK of
+    # an exact result already stored in full. This fallback only reads and
+    # resolves the existing local journal; never resume a missing document part.
+    private def reconcile_completed_result(record)
+      document=StrictJson.parse(record.fetch('values').fetch('document_json'),max_nesting:12)
+      is_forfeit=document['kind']=='ordinary-match-forfeit-v3'
+      raise Publication::Invalid,:missing_publication unless is_forfeit || document['kind']=='ordinary-match-result-v1'
+      candidate,id=source!(reader:@completed_source)
+      match=candidate.fetch('matches').find{|row|row['match_id']==document['match_id'] && row['leg']==document['leg']}
+      raise Blocked,:source_changed unless match && document['publication_ref']==candidate['publication_ref'] &&
+        document.fetch('schedule_id',candidate['schedule_id'])==candidate['schedule_id']
+      author=is_forfeit ? candidate.fetch('publication_ref').fetch('author').downcase : @owner
+      raise Blocked,:not_a_match_player unless author==@owner && (is_forfeit || match['players'].include?(@owner))
+      expected=anchor(candidate,id,match,is_forfeit ? 'forfeit' : 'result')
+      digest=Digest::SHA256.hexdigest(JSON.generate(document)) if is_forfeit
+      ServerPlanArchive.new(table:@table,journal:@journal,user:-> {account!;@user.call},document_digest:digest,
+        verify:->(value,retained) do
+          next false unless retained==expected && value==document
+          if is_forfeit
+            verify_administrative_intent!(value,candidate,id,match,source:@completed_source)
+          else
+            current,current_id=source!(reader:@completed_source)
+            binding=read_match_binding(candidate,id,match,nil,stop_at:value['binding_digest'])
+            raise Blocked,:wrong_match_binding unless binding && valid_binding?(binding,candidate,match)
+            raise Blocked,:tournament_saved_game_disabled if binding.key?('continuation')
+            validate_bound_result!(value,match,binding)
+            current==candidate && current_id==id
+          end
+        end).reconcile(record.fetch('id')).tap { notify_sports_rankings(candidate,id,match) }
     end
     def close
       @lock.synchronize { return if @closed; @closed=true; @jobs << nil }
@@ -361,30 +459,72 @@ module GameRoomTournaments
     end
 
     # Public for deterministic tests of the queue consumer, never a game executor.
-    def collect(row)
+    def collect(row, pending: nil)
       binding, candidate, id, match, captured = row
+      raise Blocked,:tournament_saved_game_disabled if binding.key?('continuation')
       # The runner already verified this terminal history. Retain its immutable
       # result locally before the first network read, so an outage cannot lose
       # the only completion callback. This grants no permission to publish:
       # the normal archive and recovery paths still revalidate the source.
-      result=captured && retain_result(captured,candidate,id,match)
+      result=captured && retain_observed_result(captured,row,pending)
       current, current_id = source!
       raise Blocked, :source_changed unless current == candidate && id == current_id
       documents=match_documents(candidate,id,match)
-      return if forfeit_document(candidate,id,match,rows:documents['forfeit'])
+      return if forfeit_document(candidate,id,match,rows:documents['forfeit'],result_rows:documents['result'])
       return unless read_match_binding(candidate,id,match,binding['creator'])==binding
       result ||= OrdinaryMatchResults.read(repository:@games,registry:@registry,transport:@transport,table:binding['table'],binding:binding)
       return unless result
-      result=retain_result(result,candidate,id,match) unless captured
+      result=retain_observed_result(result,row,pending) unless captured
       publish_document(result,anchor(candidate,id,match,'result')) do |document|
         fresh=captured || OrdinaryMatchResults.read(repository:@games,registry:@registry,transport:@transport,table:binding['table'],binding:binding)
         current,current_id=source!
         current==candidate && current_id==id && fresh && document==fresh.merge('publication_ref'=>candidate.fetch('publication_ref'))
       end
       @result_changed.call(candidate.fetch('publication_ref'))
+      notify_sports_rankings(candidate,id,match)
     end
 
     private
+    # Only confirmed, canonical receipts reach ranking persistence. A ranking
+    # outage must not turn a successfully saved sporting result into a failure.
+    def notify_sports_rankings(candidate,id,match)
+      return unless @rankings_observer && @registry.build(candidate['game_id']).respond_to?(:sports_ranking_result)
+      completed_at = nil
+      receipt = forfeit_document(candidate,id,match) { |entry| completed_at = entry.fetch('time') }
+      receipt ||= read_result_document(candidate,id,match) { |time| completed_at = time }
+      return unless receipt && completed_at.is_a?(Integer) && completed_at.positive?
+      people = prepared_match(candidate,match).fetch('players')
+      @rankings_observer.call(candidate,match,receipt,people,completed_at)
+    rescue StandardError => error
+      begin
+        Log.warning("Sports tournament ranking handoff failed: #{error.class}") if defined?(Log)
+      rescue StandardError
+        nil
+      end
+      nil
+    end
+
+    # Called under @lock. No recapture, journal access or network write here.
+    def queue_result_retry(job)
+      return false unless job && job[:retryable] && !job[:queued] && !@closed
+      job[:queued]=true
+      job[:retryable]=false
+      @jobs << job
+      true
+    end
+
+    def retain_observed_result(result,row,pending)
+      if pending
+        @lock.synchronize do
+          pending[:row]=(row.first(4)+[result]).freeze
+          pending[:retaining]=true
+        end
+      end
+      document=retain_result(result,*row.values_at(1,2,3))
+      @lock.synchronize { @result_jobs.delete(pending[:key]) } if pending
+      document
+    end
+
     def retain_result(result,candidate,id,match)
       account!
       document=Data.freeze_tree(ServerPlanDocument.copy_document(result.merge('publication_ref'=>candidate.fetch('publication_ref'))))
@@ -401,20 +541,33 @@ module GameRoomTournaments
       @thread = Thread.new do
         Thread.current.report_on_exception=false
         work = -> do
-          while (row=@jobs.pop)
+          while (job=@jobs.pop)
             break if @closed
+            failure=nil
+            stop=false
             begin
-              collect(row)
+              collect(job.fetch(:row),pending:job)
             rescue StandardError=>error
-              @errors << error if @errors.size<16
+              failure=error
               # A programming failure must not keep processing faulty work.
-              unless error.is_a?(Blocked) || error.is_a?(Publication::Invalid) || error.is_a?(IOError) ||
+              stop=!(error.is_a?(Blocked) || error.is_a?(Publication::Invalid) || error.is_a?(IOError) ||
                   error.is_a?(ServerPlanArchive::Unconfirmed) || error.is_a?(OperationJournal::Error) ||
-                  (defined?(EltenLink::Error) && error.is_a?(EltenLink::Error))
-                @lock.synchronize{@closed=true}
-                break
+                  (defined?(EltenLink::Error) && error.is_a?(EltenLink::Error)))
+            ensure
+              # Publish a retryable job only after this attempt is fully done.
+              # UI/runner may immediately requeue it when they read the error.
+              @lock.synchronize do
+                @closed=true if stop
+                if @result_jobs[job[:key]].equal?(job)
+                  job[:queued]=false
+                  job[:retryable]=!@closed && job[:retaining] && (failure.is_a?(IOError) ||
+                    failure.is_a?(OperationJournal::Error) && failure.code==:journal_io_error)
+                  @result_jobs.delete(job[:key]) unless job[:retryable]
+                end
               end
             end
+            @errors << failure if failure && @errors.size<16
+            break if stop
           end
         end
         runtime && defined?(Programs) ? Programs.with_runtime(runtime,&work) : work.call
@@ -422,11 +575,28 @@ module GameRoomTournaments
         @program.class.release(self) if @program.class.respond_to?(:release)
       end
     end
-    def source!
+    def source!(reader:@source)
       account!
-      source=@source.call
+      source=reader.call
       account!
-      [Data.freeze_tree(Data.copy(source.fetch('candidate').reject{|k,_|k=='observed_at'},max_bytes:262144,max_nodes:16384,max_depth:12)),source.fetch('tournament_id')]
+      names=source['usernames'] && Data.freeze_tree(Data.copy(source['usernames'],max_bytes:131072,max_nodes:1024))
+      [Data.freeze_tree(Data.copy(source.fetch('candidate').reject{|k,_|k=='observed_at'},max_bytes:262144,max_nodes:16384,max_depth:12)),source.fetch('tournament_id'),names]
+    end
+
+    def authorize_existing_entry(candidate,match,binding,joined:false)
+      @entry_guard&.call(candidate,match,binding)
+      true
+    rescue Publication::Invalid => error
+      # Timing limits forbid a new game, not returning to one already started.
+      # Creation/replacement and start_parameters use the strict guard.
+      raise unless %i[deadline_passed outside_window].include?(error.code) && @transport && @games
+      return true if @transport.game_sessions(binding.fetch('table'),force:true).
+        any?{|session|@games.session_id(session)==binding['session_id']}
+      # Native history becomes readable only after membership. This permits
+      # joining the verified table to inspect it, never creating/starting a game.
+      # A failed inspection releases only membership acquired by this call.
+      return false unless joined
+      raise
     end
     def account!
       value=Data.account(@user.call).downcase
@@ -452,7 +622,7 @@ module GameRoomTournaments
       keys.transform_values{|key|rows.fetch(key,[])}
     end
 
-    def read_result_document(candidate, id, match, rows: nil)
+    def read_result_document(candidate, id, match, rows: nil, allow_incomplete: false)
       key = anchor(candidate,id,match,'result')
       rows ||= ServerDocumentRows.read(@table,where:{'operation_key'=>key['operation_key']},guard:method(:account!))
       receipts = []
@@ -466,20 +636,20 @@ module GameRoomTournaments
             Data.integer?(receipt['session_id'],1) && %w[binding_digest history_digest].all? { |field| receipt[field].is_a?(String) && /\A[0-9a-f]{64}\z/.match?(receipt[field]) } &&
             valid_summary?(receipt['summary'],match)
           canonical=ServerPlanDocument.canonical_rows(parts,anchor:key,author:author)
-          receipts << [canonical.map { |row|row['__id'] }.max, receipt, document_time(canonical)]
+          receipts << [canonical.map { |row|row['__id'] }.max, receipt, document_time(canonical),canonical.first['document_digest']]
         rescue Publication::Invalid => error
           raise unless error.code == :incomplete_plan_document
           incomplete = true
         end
       end
-      raise ServerPlanArchive::Unconfirmed,'Result is incomplete' if receipts.empty? && incomplete
+      raise ServerPlanArchive::Unconfirmed,'Result is incomplete' if receipts.empty? && incomplete && !allow_incomplete
       return nil if receipts.empty?
       receipts.sort_by!(&:first)
       chosen = receipts.first[1]
       sporting = ->(value) { value.slice('binding_digest','session_id','match_id','leg').merge(
         'summary'=>value['summary'].reject { |field,_|field=='event_count' }) }
       raise Blocked,:conflicting_match_results unless receipts.all? { |_,value| sporting.call(value)==sporting.call(chosen) }
-      yield receipts.first[2] if block_given?
+      yield receipts.first[2],{'completed_row_id'=>receipts.first[0],'digest'=>receipts.first[3]} if block_given?
       chosen
     end
 
@@ -513,6 +683,7 @@ module GameRoomTournaments
         binding['table'].is_a?(Hash) && binding['table']['owner'].is_a?(String) && Data.integer?(binding['table']['__id'],1) &&
         binding['table']['__live_session_id'].is_a?(String) && !binding['table']['__live_session_id'].empty?
       return false if binding.key?('entry_version') && binding['entry_version']!=ENTRY_VERSION
+      return false if binding.key?('result_policy') && ![GameResult::RANKING_RESULT_POLICY, *GameResult::SELECTED_SMALL_POLICIES].include?(binding['result_policy'])
       if binding['entry_version']==ENTRY_VERSION
         marker=candidate.slice('publication_ref','schedule_id').merge(match.slice('match_id','leg'))
         return false unless binding['table']['tournament_match']==marker ||
@@ -544,11 +715,21 @@ module GameRoomTournaments
     end
 
     def valid_summary?(summary,match)
-      return false unless summary.is_a?(Hash) && (summary.keys-%w[participants winners draw scores event_count score_order]).empty? &&
+      return false unless summary.is_a?(Hash) && (summary.keys-%w[participants winners draw scores event_count score_order places forfeits]).empty? &&
         summary['participants']==(match['unit_ids'] || match['players']).sort && summary['winners'].is_a?(Array) && summary['winners'].uniq==summary['winners'] &&
         (summary['winners']-summary['participants']).empty? && [true,false].include?(summary['draw']) &&
         (summary['draw'] ? summary['winners'].empty? : !summary['winners'].empty?) && Data.integer?(summary['event_count']) &&
         (!summary.key?('score_order') || %w[higher lower].include?(summary['score_order']))
+      if summary.key?('places')
+        groups=summary['places']
+        return false unless groups.is_a?(Array) && !groups.empty? && groups.all? { |group| group.is_a?(Array) && !group.empty? && group.all? { |unit| unit.is_a?(String) } } &&
+          groups.flatten.sort==summary['participants'] && groups.first.sort==summary['winners'].sort && summary['draw']==false
+      end
+      if summary.key?('forfeits')
+        forfeits=summary['forfeits']
+        return false unless forfeits.is_a?(Array) && forfeits.uniq==forfeits && (forfeits-summary['participants']).empty? &&
+          (forfeits & summary['winners']).empty? && summary.key?('places')
+      end
       scores=summary['scores']
       scores.nil? || (scores.is_a?(Hash) && scores.keys.sort==summary['participants'] &&
         scores.values.all?{|value|value.is_a?(Integer) || value.is_a?(Float) && value.finite?})
@@ -556,7 +737,7 @@ module GameRoomTournaments
 
     module WorkerReads
       %i[open_match attach_table start_parameters entry_status result_view collect reconcile
-        saved_match_reference check_saved_match prepare_saved_match start_saved_match bind_resumed_match award_forfeit].each do |name|
+        saved_match_reference check_saved_match prepare_saved_match start_saved_match bind_resumed_match award_forfeit forfeit_preview confirm_forfeit].each do |name|
         define_method(name) do |*args,**keywords,&block|
           @read_scope.call { super(*args,**keywords,&block) }
         end
