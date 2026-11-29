@@ -3,7 +3,7 @@ require_relative '../../../tools/generate-krowa-nouns'
 include GameRoomTest::Assertions
 
 result = GameRoomNounGenerator.run(check: true)
-assert_equal(85_069, result[:entries])
+assert_equal(85_158, result[:entries])
 retired = File.read(File.join(GameRoomNounGenerator::ROOT, 'tools/data/krowa_retired_nouns.txt'), encoding: 'UTF-8')
 assert_equal(90, retired.lines.length)
 assert_raises(RuntimeError) { GameRoomNounGenerator.render("kot\n", retired: "kot\n") }
@@ -44,7 +44,15 @@ removed = %w[quadrivium quadrivia quantum quanta quarto quattrocento quattrocent
   exposú expres expresy sollux solluksy taxi fractocumulus fractocumulusy fractostratus fractostratusy]
 words = lines.map(&:chomp)
 followup_additions = %w[kilt kilty ploter plotery skaner skanery toner tonery ociekacz ociekacze]
-contributions = new_additions + next_additions + latest_additions + current_additions + followup_additions
+november_29_additions = %w[cudowanie cudowania potomkini potomkinie filament filamenty graczka graczki
+  wrotycz wrotycze rzęch rzęchy ramen atomizer atomizery gyros gyrosy falafel falafele tortilla
+  tortille wrap wrapy burrito burrita naczos naczosy czips czipsy nachos nachosy chips chipsy frytka
+  bajgiel bajgle panini pita pity podpłomyk podpłomyki langosz langosze sajgonka sajgonki sushi bao udon
+  kimchi tempura tempury curry naan hummus kuskus bulgur szakszuka szakszuki musaka musaki
+  spaghetti penne łazanka lazania lazanie leczo strogonow steki eskalopek eskalopki strips stripsy
+  pastrami tofu tiramisu sorbet sorbety dip dipy dressing dressingi pesto jaglanka jaglanki musli
+  cukinia cukinie awokado basmati]
+contributions = new_additions + next_additions + latest_additions + current_additions + followup_additions + november_29_additions
 assert_equal(contributions, words.last(contributions.length))
 assert_equal(words.uniq, words)
 (additions + contributions).each { |word| assert_equal(1, words.count(word)) }
