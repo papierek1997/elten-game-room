@@ -872,6 +872,20 @@ module GameRoomChangelog
         "Added 11 questions to the Polish general-knowledge quiz set and corrected four others. Thanks to Zuzler for the questions and reports!",
         "Power Games stops checking tournament tables in the background once the server confirms they are not accessible in developer mode."
       ].freeze
+    ).freeze,
+    Entry.new(
+      version: "2.0.6.13",
+      build: 276,
+      changes: [
+        "Cribbage now seats two to six players. Four or six can play in pairs, and six can also play in two teams of three. The host can set the score needed to win.",
+        "New Cribbage sounds mark points scored during play, a total of exactly 31 and the start of counting the hands.",
+        "French Tarot now supports three to six players. Options include calling a partner, Push, Misère, announcing a handful of trumps and a bonus for the 1 of trumps in the last trick. Bots take revealed partnerships into account.",
+        "In multiplayer Typoholism, a text pasted or chosen from a file is shared with everyone. The status field lists all players and updates as their results arrive without moving the cursor.",
+        "In multiplayer Free Typing, the score now rewards both correct words and accuracy. Ties are broken first by accuracy, then by typing speed.",
+        "Fixed a shortcut conflict in Rummy during the break between rounds. The host can pause and resume the game with Shift+P.",
+        "Added 89 words to the Polish Krowa dictionary and completed missing Russian translations of game rules, controls and settings.",
+        "Reworded six questions in the Polish general-knowledge set. Thanks to Zuzler for the reports, and to guliwer, paulinux and Danil (Kostenkov-2021) for their contributions to this version!"
+      ].freeze
     ).freeze
   ].freeze
 

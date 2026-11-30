@@ -1752,7 +1752,7 @@ msgstr "%{player} присоединился к столу игрока %{owner}
 msgid "%{player} joined the room."
 msgstr "%{player} вошёл в комнату."
 
-#: games/french_tarot_support/french_tarot_table.rb:470
+#: games/french_tarot_support/french_tarot_table.rb:477
 msgid "%{player} joins the declarer."
 msgstr "%{player} присоединяется к разыгрывающему."
 
@@ -2895,7 +2895,7 @@ msgstr "%{player} выигрывает испытание."
 msgid "%{player} wins the game."
 msgstr "%{player} выигрывает игру."
 
-#: games/french_tarot_support/french_tarot_table.rb:551
+#: games/french_tarot_support/french_tarot_table.rb:558
 msgid "%{player} wins the little one at the end bonus: %{points} points."
 msgstr "%{player} получает %{points} очков за первый козырь в последней взятке."
 
@@ -2933,7 +2933,7 @@ msgstr[2] "%{player} выигрывает взятку и забирает %{cou
 msgid "%{player} wins the trick for %{points} points."
 msgstr "%{player} берёт взятку на %{points} очков."
 
-#: games/bouillabaisse.rb:179 games/bridge/presentation.rb:102 games/french_tarot_support/french_tarot_table.rb:489 games/hearts_support/hearts_table.rb:372
+#: games/bouillabaisse.rb:179 games/bridge/presentation.rb:102 games/french_tarot_support/french_tarot_table.rb:496 games/hearts_support/hearts_table.rb:372
 msgid "%{player} wins the trick."
 msgstr "%{player} выигрывает взятку."
 
@@ -3143,7 +3143,7 @@ msgstr "%{player}, команда %{team}"
 msgid "%{player}, you have 10 seconds left."
 msgstr "%{player}, у вас осталось 10 секунд."
 
-#: games/french_tarot_support/french_tarot_table.rb:533
+#: games/french_tarot_support/french_tarot_table.rb:540
 msgid "%{player}. Card points: %{points}. Required: %{target}."
 msgstr "%{player}. Очки в картах: %{points}. Требуется: %{target}."
 
@@ -3542,7 +3542,7 @@ msgstr "%{property}; участков группы во владении: %{owne
 msgid "%{quantity} dice showing %{face}"
 msgstr "%{quantity} костей с гранью %{face}"
 
-#: games/card_game.rb:65 games/french_tarot_support/french_tarot_table.rb:447 games/makao.rb:915 games/makao.rb:922 games/ninety_nine.rb:1041 games/poker.rb:1626 games/spades.rb:1127 games/three_five_eight.rb:1155 games/tysiac.rb:1741
+#: games/card_game.rb:65 games/french_tarot_support/french_tarot_table.rb:454 games/makao.rb:915 games/makao.rb:922 games/ninety_nine.rb:1041 games/poker.rb:1626 games/spades.rb:1127 games/three_five_eight.rb:1155 games/tysiac.rb:1741
 msgid "%{rank} of %{suit}"
 msgstr "%{rank}, %{suit}"
 
@@ -7088,6 +7088,10 @@ msgstr "В Krowa добавлено 60 польских слов."
 msgid "Added 67 questions to the Polish General Knowledge and Harry Potter sets and corrected reported questions. Thanks to Zuzler for the submissions and reports!"
 msgstr "В польские наборы «Общие знания» и «Гарри Поттер» добавлено 67 вопросов. Также исправлены вопросы, на которые пожаловались игроки. Спасибо Zuzler за предложения и замечания!"
 
+#: lib/game_room_changelog.rb:886
+msgid "Added 89 words to the Polish Krowa dictionary and completed missing Russian translations of game rules, controls and settings."
+msgstr "В польский словарь игры Krowa добавлено 89 слов. На русский переведены недостающие описания правил, управления и настроек игр."
+
 #: lib/game_room_changelog.rb:241
 msgid "Added Audio Ball by budyn1211, known on ELTEN as balteam: an audio game for two players, against another person or a bot. Recognize three shot sounds, choose the matching defence and prepare your return. Sets are played to seven points with a two-point lead; choose one, two or three sets to win."
 msgstr "Добавлена игра Audio Ball от budyn1211, известного на ELTEN как balteam: аудио-игра для двух игроков, против другого человека или бота. Определяйте три звука удара, выбирайте соответствующую защиту и готовьте ответ. Сеты играются до семи очков с преимуществом в два очка; выберите один, два или три сета для победы."
@@ -7887,7 +7891,7 @@ msgstr "Ва-банк означает ставку всех оставшихс�
 msgid "All-in puts in your remaining chips, subject to the betting limits. Other players still have to respond. If you cannot afford a full call, you may call with everything you have. An all-in smaller than a full raise does not normally let players who already acted raise again; several small increases must add up to a full raise before that right returns. If nobody can continue betting, the game completes the board where needed and compares the hands."
 msgstr "При олл-ине вы ставите все оставшиеся фишки с учётом лимитов ставок. Остальные игроки всё равно должны ответить. Если фишек не хватает для полного колла, можно уравнять ставку всеми имеющимися фишками. Олл-ин меньше полного повышения обычно не возвращает право повысить ставку игрокам, которые уже сделали ход; несколько небольших повышений должны в сумме составить полное повышение, чтобы это право вернулось. Если никто больше не может делать ставки, игра при необходимости открывает оставшиеся общие карты и сравнивает комбинации."
 
-#: games/french_tarot_support/french_tarot_table.rb:170
+#: games/french_tarot_support/french_tarot_table.rb:149
 msgid "Allow Push for five or six players"
 msgstr "Разрешить повышение при пяти или шести игроках"
 
@@ -7941,7 +7945,7 @@ msgstr "Добор при наличии подходящей кости по у
 msgid "Allow exchanging all five cards"
 msgstr "Разрешить обмен всех пяти карт"
 
-#: games/french_tarot_support/french_tarot_table.rb:168
+#: games/french_tarot_support/french_tarot_table.rb:147
 msgid "Allow handful announcements"
 msgstr "Разрешить объявлять горсть козырей"
 
@@ -7956,7 +7960,7 @@ msgstr "Добровольный пас также разрешён по умо�
 msgid "Allow passing is on by default. P gives your turn to the opponent even if you can place a disc. There is no limit on voluntary passes and repeated passes do not end the game. When passing is disabled, a turn is skipped only if no placement is possible. A full board or no possible placement for either player ends the game: more discs wins, equal numbers draw. Old saved games retain their original rules."
 msgstr "По умолчанию режим «разрешить передачу». P отдаёт ваш ход сопернику, даже если вы можете поставить диск. Нет ограничения на добровольные передачи, и повторные передачи не завершают игру. Когда передача отключена, ход пропускается только если позиционирование невозможно. Полная доска или отсутствие возможного места для любого игрока заканчивает игру: выигрывает больше дисков, равное количество ничьих. Старые сохранения сохраняют свои оригинальные правила."
 
-#: games/french_tarot_support/french_tarot_table.rb:172
+#: games/french_tarot_support/french_tarot_table.rb:151
 msgid "Allow three, five or six players"
 msgstr "Разрешить игру втроём, впятером и вшестером"
 
@@ -8132,7 +8136,7 @@ msgstr "Угол в градусах (от 0 до 359,99)"
 msgid "Animal"
 msgstr "Животное"
 
-#: games/french_tarot_support/french_tarot_table.rb:224 games/french_tarot_support/french_tarot_variants.rb:89
+#: games/french_tarot_support/french_tarot_table.rb:203 games/french_tarot_support/french_tarot_variants.rb:89
 msgid "Announce a handful"
 msgstr "Объявить горсть козырей"
 
@@ -10434,7 +10438,7 @@ msgstr "Оспорить блеф"
 msgid "Call exactly"
 msgstr "Объявить точное количество"
 
-#: games/french_tarot_support/french_tarot_table.rb:171
+#: games/french_tarot_support/french_tarot_table.rb:150
 msgid "Call partners with five or six players"
 msgstr "Вызывать партнёров при пяти или шести игроках"
 
@@ -12760,11 +12764,11 @@ msgstr "Продолжить редактирование"
 msgid "Continue without drawing"
 msgstr "Продолжить без добора"
 
-#: games/french_tarot_support/french_tarot_table.rb:535
+#: games/french_tarot_support/french_tarot_table.rb:542
 msgid "Contract failed."
 msgstr "Контракт не выполнен."
 
-#: games/french_tarot_support/french_tarot_table.rb:535
+#: games/french_tarot_support/french_tarot_table.rb:542
 msgid "Contract fulfilled."
 msgstr "Контракт выполнен."
 
@@ -13214,6 +13218,10 @@ msgstr "В криббедж играют двое. Побеждает первы
 #: games/generated/rulebooks/cribbage.rb:10
 msgid "Cribbage is for two to six players. The first player or team to reach the table's point target wins. In the table settings, enter a positive number under Points to win. The default is 121. The deal rotates after each hand, and the crib scores for the dealer."
 msgstr "В криббедж играют от двух до шести человек. Побеждает игрок или команда, которые первыми набирают нужное количество очков. В настройках стола можно указать положительное число очков для победы. По умолчанию это 121. Сдающий меняется после каждой сдачи и получает очки за криб."
+
+#: lib/game_room_changelog.rb:880
+msgid "Cribbage now seats two to six players. Four or six can play in pairs, and six can also play in two teams of three. The host can set the score needed to win."
+msgstr "В криббедж теперь могут играть от двух до шести человек. Вчетвером или вшестером можно играть парами, а вшестером — ещё и двумя тройками. Хозяин стола выбирает, до скольких очков идёт игра."
 
 #: games/kosciane.rb:205
 msgid "Cross out %{category}"
@@ -14000,7 +14008,7 @@ msgstr "День"
 msgid "Deadline passed"
 msgstr "Срок истёк"
 
-#: games/french_tarot_support/french_tarot_table.rb:351
+#: games/french_tarot_support/french_tarot_table.rb:358
 msgid "Deal %{round} of %{total}."
 msgstr "Сдача %{round} из %{total}."
 
@@ -14012,7 +14020,7 @@ msgstr "Сдача %{round} из 18. Сдающий: %{dealer}; %{chooser} вы�
 msgid "Deal %{round} of 18. %{details}."
 msgstr "Сдача %{round} из 18. %{details}."
 
-#: games/french_tarot_support/french_tarot_table.rb:349 games/scopa.rb:160
+#: games/french_tarot_support/french_tarot_table.rb:356 games/scopa.rb:160
 msgid "Deal %{round}."
 msgstr "Раздача %{round}."
 
@@ -14028,7 +14036,7 @@ msgstr "Сдача %{round}. Сдаёт %{dealer}. %{vulnerability}."
 msgid "Deal cards"
 msgstr "Раздать карты"
 
-#: games/french_tarot_support/french_tarot_table.rb:165
+#: games/french_tarot_support/french_tarot_table.rb:144
 msgid "Deal limit (0 for no limit)"
 msgstr "Предел раздач (0 — без предела)"
 
@@ -14130,7 +14138,7 @@ msgstr "Заказать следующий удар"
 msgid "Declared: %{ball}; %{pocket}."
 msgstr "Заказ: %{ball}; %{pocket}."
 
-#: games/french_tarot_support/french_tarot_table.rb:151
+#: games/french_tarot_support/french_tarot_table.rb:130
 msgid "Declarer: %{declarer}. Defenders: %{defenders}."
 msgstr "Разыгрывающий: %{declarer}. Защита: %{defenders}."
 
@@ -14138,7 +14146,7 @@ msgstr "Разыгрывающий: %{declarer}. Защита: %{defenders}."
 msgid "Declarer: %{player}."
 msgstr "Разыгрывающий: %{player}."
 
-#: games/french_tarot_support/french_tarot_table.rb:287
+#: games/french_tarot_support/french_tarot_table.rb:294
 msgid "Declarer: %{player}. Contract: %{contract}."
 msgstr "Разыгрывающий: %{player}. Контракт: %{contract}."
 
@@ -14515,18 +14523,18 @@ msgstr "Сброс"
 msgid "Discard %{card}?"
 msgstr "Сбросить карту %{card}?"
 
-#: games/french_tarot_support/french_tarot_table.rb:292
+#: games/french_tarot_support/french_tarot_table.rb:299
 msgid "Discard %{count} more card."
 msgid_plural "Discard %{count} more cards."
 msgstr[0] "Отложите ещё %{count} карту."
 msgstr[1] "Отложите ещё %{count} карты."
 msgstr[2] "Отложите ещё %{count} карт."
 
-#: games/french_tarot_support/french_tarot_table.rb:209
+#: games/french_tarot_support/french_tarot_table.rb:188
 msgid "Discard an ordinary suited card while you still have one that can be discarded."
 msgstr "Пока у вас есть обычные мастевые карты, разрешённые для сноса, нужно выбрать одну из них."
 
-#: games/french_tarot_support/french_tarot_table.rb:338
+#: games/french_tarot_support/french_tarot_table.rb:345
 msgid "Discard complete. Play begins."
 msgstr "Сброс завершён. Начинается розыгрыш."
 
@@ -15640,7 +15648,7 @@ msgstr "Взятие на проходе — это специальное вз�
 msgid "En passant is available only immediately after an opposing pawn advances two fields and finishes beside your pawn. Move your pawn diagonally to the field that opposing pawn passed; that pawn is captured even though the destination was empty."
 msgstr "Взятие на проходе возможно только сразу после хода пешки соперника на два поля, если она остановилась рядом с вашей. Переместите свою пешку по диагонали на поле, которое она пересекла; пешка соперника снимается, хотя поле назначения было пустым."
 
-#: games/french_tarot_support/french_tarot_table.rb:179
+#: games/french_tarot_support/french_tarot_table.rb:158
 msgid "Enable additional player counts to play with three, five or six players."
 msgstr "Для игры втроём, впятером или вшестером включите дополнительные варианты числа игроков."
 
@@ -15692,7 +15700,7 @@ msgstr "Конец встречного движения снимает толь
 msgid "End of speed limit"
 msgstr "Конец ограничения скорости"
 
-#: games/french_tarot_support/french_tarot_table.rb:561
+#: games/french_tarot_support/french_tarot_table.rb:568
 msgid "End of the deal."
 msgstr "Конец раздачи."
 
@@ -16030,7 +16038,7 @@ msgstr "Enter в списке заявок: сделать выбранную з
 msgid "Enter in the rules inserts a new line. Only the Publish in local test button submits. Escape cancels."
 msgstr "Enter в тексте правил добавляет новую строку. Отправляет только кнопка «Опубликовать в локальном тесте». Escape отменяет."
 
-#: games/french_tarot_support/french_tarot_table.rb:182
+#: games/french_tarot_support/french_tarot_table.rb:161
 msgid "Enter non-negative limits."
 msgstr "Введите неотрицательные пределы."
 
@@ -17326,6 +17334,10 @@ msgstr "Исправлена ошибка чата, из-за которой п�
 msgid "Fixed a rare Makao error with jokers enabled that could interrupt the game while checking available plays."
 msgstr "Исправлена редкая ошибка в Makao с включёнными джокерами, которая могла прерывать игру при проверке доступных ходов."
 
+#: lib/game_room_changelog.rb:885
+msgid "Fixed a shortcut conflict in Rummy during the break between rounds. The host can pause and resume the game with Shift+P."
+msgstr "В игре «Румми» исправлен конфликт сочетаний клавиш во время перерыва между раундами. Хозяин стола может приостановить и возобновить игру сочетанием Shift+P."
+
 #: lib/game_room_changelog.rb:445
 msgid "Fixed an error that could prevent Krowa from opening after Duck Racing was added."
 msgstr "Исправлена ошибка, из-за которой после добавления Утиных гонок могла не открываться игра Krowa."
@@ -17550,7 +17562,7 @@ msgstr "Ход в масть, перебивание и игра козырем"
 msgid "Food"
 msgstr "Еда"
 
-#: games/french_tarot_support/french_tarot_table.rb:311 games/french_tarot_support/french_tarot_table.rb:442
+#: games/french_tarot_support/french_tarot_table.rb:318 games/french_tarot_support/french_tarot_table.rb:449
 msgid "Fool"
 msgstr "Шут"
 
@@ -17863,6 +17875,10 @@ msgstr "Свободная печать заканчивается, когда �
 #: games/french_tarot_support/french_tarot_table.rb:22
 msgid "French Tarot"
 msgstr "Французское таро"
+
+#: lib/game_room_changelog.rb:882
+msgid "French Tarot now supports three to six players. Options include calling a partner, Push, Misère, announcing a handful of trumps and a bonus for the 1 of trumps in the last trick. Bots take revealed partnerships into account."
+msgstr "Во французское таро теперь могут играть от трёх до шести человек. Можно включить вызов партнёра, повышение, мизер, объявление горсти козырей и премию за козырную единицу в последней взятке. Боты учитывают, кто за кого играет, когда это становится известно."
 
 #: games/roulette.rb:37
 msgid "French: single zero and la partage"
@@ -19758,6 +19774,14 @@ msgstr "Если соединение прервалось в матче с за
 msgid "In mixed mode, the game randomly selects an input method for each word."
 msgstr "В смешанном режиме игра случайным образом выбирает способ ввода для каждого слова."
 
+#: lib/game_room_changelog.rb:884
+msgid "In multiplayer Free Typing, the score now rewards both correct words and accuracy. Ties are broken first by accuracy, then by typing speed."
+msgstr "В многопользовательском режиме «Свободная печать» результат зависит и от количества правильно набранных слов, и от точности. При равенстве очков сначала сравнивается точность, а затем скорость печати."
+
+#: lib/game_room_changelog.rb:883
+msgid "In multiplayer Typoholism, a text pasted or chosen from a file is shared with everyone. The status field lists all players and updates as their results arrive without moving the cursor."
+msgstr "В многопользовательской Клавомании все получают один и тот же текст из буфера обмена или файла. В поле состояния видны все игроки. По мере поступления результатов список обновляется, но курсор остаётся на месте."
+
 #: games/generated/rulebooks/mania_pisania.rb:37
 msgid "In multiplayer, the results appear once everyone has finished. The player with the highest score wins. If two or more players have exactly the same score, it's a tie."
 msgstr "В сетевой игре результаты появляются после завершения печати всеми игроками. Побеждает игрок с наибольшим результатом. Если два или более игрока набрали одинаковое число очков, объявляется ничья."
@@ -20574,7 +20598,7 @@ msgstr "Приоритет дамки требует правила максим
 msgid "King's cross station"
 msgstr "Вокзал Кингс-Кросс"
 
-#: games/french_tarot_support/french_tarot_table.rb:207
+#: games/french_tarot_support/french_tarot_table.rb:186
 msgid "Kings and the three oudlers cannot be discarded."
 msgstr "Нельзя сносить королей и ни одного из трёх удлеров."
 
@@ -20594,7 +20618,7 @@ msgctxt "categories"
 msgid "Kitchen utensil"
 msgstr "Кухонная принадлежность"
 
-#: games/french_tarot_support/french_tarot_table.rb:427 games/french_tarot_support/french_tarot_variants.rb:22
+#: games/french_tarot_support/french_tarot_table.rb:434 games/french_tarot_support/french_tarot_variants.rb:22
 msgid "Kitty: %{cards}."
 msgstr "Прикуп: %{cards}."
 
@@ -21050,7 +21074,7 @@ msgstr "Выход из-за стола"
 msgid "Leaving the playfield"
 msgstr "Выход с игрового поля"
 
-#: games/french_tarot_support/french_tarot_table.rb:132
+#: games/french_tarot_support/french_tarot_table.rb:111
 msgid "Led suit: %{suit}."
 msgstr "Масть захода: %{suit}."
 
@@ -21280,7 +21304,7 @@ msgstr "Как слушать удар"
 msgid "Little"
 msgstr "Малая игра"
 
-#: games/french_tarot_support/french_tarot_table.rb:167
+#: games/french_tarot_support/french_tarot_table.rb:146
 msgid "Little one at the end bonus"
 msgstr "Премия за первый козырь в последней взятке"
 
@@ -22435,7 +22459,7 @@ msgstr "При отсутствии перевода используются д
 msgid "Mistakes are handled differently depending on the mode. In Free Typing, you can correct the current word with Backspace until you confirm it with Space. In the other modes, the game checks each character as you type. If you press an incorrect key, it waits for the correct one instead of moving on."
 msgstr "Обработка ошибок зависит от режима. В Свободной печати можно исправить текущее слово клавишей Backspace, пока вы не подтвердили его Пробелом. В остальных режимах игра проверяет каждый символ при вводе. Если вы нажмёте неверную клавишу, она будет ждать правильную, а не переходить дальше."
 
-#: games/french_tarot_support/french_tarot_bidding.rb:76 games/french_tarot_support/french_tarot_table.rb:284 games/french_tarot_support/french_tarot_variants.rb:200
+#: games/french_tarot_support/french_tarot_bidding.rb:76 games/french_tarot_support/french_tarot_table.rb:291 games/french_tarot_support/french_tarot_variants.rb:200
 msgid "Misère. Avoid taking card points."
 msgstr "Мизер. Старайтесь брать как можно меньше очков."
 
@@ -22873,6 +22897,10 @@ msgstr "При создании стола Денежного аукциона �
 #: lib/game_room_changelog.rb:560
 msgid "New Countries and Cities games have Drink, Tool, Known athlete, Known actor and Known writer instead of Surname, Chemical element, Building, Invention and Famous person. Existing and saved games keep their categories."
 msgstr "В новых партиях игры «Страны и города» категории «Фамилия», «Химический элемент», «Постройка», «Изобретение» и «Известная личность» заменены на «Напиток», «Инструмент», «Известный спортсмен», «Известный актёр» и «Известный писатель». Текущие и сохранённые партии сохраняют свои категории."
+
+#: lib/game_room_changelog.rb:881
+msgid "New Cribbage sounds mark points scored during play, a total of exactly 31 and the start of counting the hands."
+msgstr "В криббедже разные звуки отмечают получение очков за ход, сумму ровно 31 и начало подсчёта очков за карты на руках."
 
 #: lib/game_room_changelog.rb:416
 msgid "New English, Czech, Spanish and Russian rulebooks for every game."
@@ -23592,7 +23620,7 @@ msgstr "Без последовательностей; единицы — ста
 msgid "No straights; sixes high"
 msgstr "Без последовательностей; шестёрки старшие"
 
-#: games/french_tarot_support/french_tarot_table.rb:132
+#: games/french_tarot_support/french_tarot_table.rb:111
 msgid "No suit has been led yet."
 msgstr "Масть захода ещё не определена."
 
@@ -25277,7 +25305,7 @@ msgstr "Играть в Darts с помощью мыши или сенсорно
 msgid "Play Mahjong Solitaire, Hong Kong, Riichi or MCR."
 msgstr "Играй в пасьянс маджонг, гонконгский маджонг, риичи или MCR."
 
-#: games/french_tarot_support/french_tarot_table.rb:169
+#: games/french_tarot_support/french_tarot_table.rb:148
 msgid "Play Misère without a Guard"
 msgstr "Играть мизер без заявки «Защита»"
 
@@ -27244,11 +27272,11 @@ msgstr "Прочитать направление кия"
 msgid "Read current position"
 msgstr "Прочитать текущее положение"
 
-#: games/french_tarot_support/french_tarot_table.rb:139
+#: games/french_tarot_support/french_tarot_table.rb:118
 msgid "Read deal progress"
 msgstr "Объявить номер сдачи"
 
-#: games/french_tarot_support/french_tarot_table.rb:150
+#: games/french_tarot_support/french_tarot_table.rb:129
 msgid "Read points from completed tricks"
 msgstr "Прочитать очки завершённых взяток"
 
@@ -28294,6 +28322,10 @@ msgstr "Революция! Порядок обратный: двойка теп
 #: games/scientific_war.rb:533
 msgid "Revolution! The usual order is back: ace is the strongest card again."
 msgstr "Революция! Обычный порядок возвращён: туз снова самая сильная карта."
+
+#: lib/game_room_changelog.rb:887
+msgid "Reworded six questions in the Polish general-knowledge set. Thanks to Zuzler for the reports, and to guliwer, paulinux and Danil (Kostenkov-2021) for their contributions to this version!"
+msgstr "Уточнены формулировки шести вопросов в польском наборе на общие знания. Спасибо Zuzler за замечания, а также guliwer, paulinux и Данилу (Kostenkov-2021) за вклад в эту версию!"
 
 #: lib/game_room_changelog.rb:414
 msgid "Rewritten the Polish rules for all games. The explanations guide you through play and introduce the relevant keys alongside each action. Optional variants are described separately."
@@ -29500,7 +29532,7 @@ msgctxt "cat_head_tail"
 msgid "Score limit"
 msgstr "Лимит очков"
 
-#: games/french_tarot_support/french_tarot_table.rb:166
+#: games/french_tarot_support/french_tarot_table.rb:145
 msgid "Score limit (0 for no limit)"
 msgstr "Предел очков (0 — без предела)"
 
@@ -30012,7 +30044,7 @@ msgstr "Служба и возвращение"
 msgid "Serving, scoring and winning"
 msgstr "Подача, набирая очки и выигрывая"
 
-#: games/french_tarot_support/french_tarot_table.rb:183
+#: games/french_tarot_support/french_tarot_table.rb:162
 msgid "Set a deal limit or a score limit."
 msgstr "Задайте предел раздач или очков."
 
@@ -37057,7 +37089,7 @@ msgstr "Взятки и марьяжи"
 msgid "Tricks: %{tricks}."
 msgstr "Взятки: %{tricks}."
 
-#: games/french_tarot_support/french_tarot_table.rb:443
+#: games/french_tarot_support/french_tarot_table.rb:450
 msgid "Trump %{rank}"
 msgstr "Козырь %{rank}"
 
@@ -37065,7 +37097,7 @@ msgstr "Козырь %{rank}"
 msgid "Trump: %{suit}."
 msgstr "Козырь: %{suit}."
 
-#: games/french_tarot_support/french_tarot_table.rb:310
+#: games/french_tarot_support/french_tarot_table.rb:317
 msgctxt "Card suit"
 msgid "Trumps"
 msgstr "Козыри"
@@ -40210,11 +40242,11 @@ msgstr "Вы должны закрыть дубль %{number} в поезде и
 msgid "You must cover double %{number} on the Mexican train."
 msgstr "Вы должны закрыть дубль %{number} в мексиканском поезде."
 
-#: games/french_tarot_support/french_tarot_table.rb:273
+#: games/french_tarot_support/french_tarot_table.rb:280
 msgid "You must follow %{suit}."
 msgstr "Нужно сыграть карту масти %{suit}."
 
-#: games/french_tarot_support/french_tarot_table.rb:196 games/tysiac.rb:530
+#: games/french_tarot_support/french_tarot_table.rb:175 games/tysiac.rb:530
 msgid "You must follow suit or play a trump when required."
 msgstr "Вы обязаны ходить в масть или козырять, когда это требуется."
 
@@ -40245,11 +40277,11 @@ msgstr "Вы не должны захватывать все камни с пр�
 msgid "You must play a higher trump."
 msgstr "Нужно сыграть более старшим козырем."
 
-#: games/french_tarot_support/french_tarot_table.rb:277
+#: games/french_tarot_support/french_tarot_table.rb:284
 msgid "You must play a trump higher than %{rank}."
 msgstr "Нужно сыграть козырь старше %{rank}."
 
-#: games/belote_support/belote_table.rb:101 games/french_tarot_support/french_tarot_table.rb:279
+#: games/belote_support/belote_table.rb:101 games/french_tarot_support/french_tarot_table.rb:286
 msgid "You must play a trump."
 msgstr "Нужно сыграть козырь."
 
@@ -41511,7 +41543,7 @@ msgstr "закрывающая круглая скобка"
 msgid "closing square bracket"
 msgstr "закрывающая квадратная скобка"
 
-#: games/bouillabaisse.rb:214 games/bridge/presentation.rb:276 games/card_game.rb:62 games/french_tarot_support/french_tarot_table.rb:131 games/french_tarot_support/french_tarot_table.rb:272 games/french_tarot_support/french_tarot_table.rb:446 games/hearts_support/hearts_table.rb:98 games/makao.rb:30 games/ninety_nine.rb:29 games/poker.rb:43 games/spades.rb:34 games/three_five_eight.rb:49 games/tysiac.rb:27
+#: games/bouillabaisse.rb:214 games/bridge/presentation.rb:276 games/card_game.rb:62 games/french_tarot_support/french_tarot_table.rb:110 games/french_tarot_support/french_tarot_table.rb:279 games/french_tarot_support/french_tarot_table.rb:453 games/hearts_support/hearts_table.rb:98 games/makao.rb:30 games/ninety_nine.rb:29 games/poker.rb:43 games/spades.rb:34 games/three_five_eight.rb:49 games/tysiac.rb:27
 msgid "clubs"
 msgstr "трефы"
 
@@ -41601,7 +41633,7 @@ msgstr "объявить УНО или поймать нарушение"
 msgid "describe the selected card"
 msgstr "описание выбранной карты"
 
-#: games/bouillabaisse.rb:214 games/bridge/presentation.rb:276 games/card_game.rb:62 games/french_tarot_support/french_tarot_table.rb:131 games/french_tarot_support/french_tarot_table.rb:272 games/french_tarot_support/french_tarot_table.rb:446 games/hearts_support/hearts_table.rb:98 games/makao.rb:30 games/ninety_nine.rb:30 games/poker.rb:43 games/spades.rb:35 games/three_five_eight.rb:49 games/tysiac.rb:28
+#: games/bouillabaisse.rb:214 games/bridge/presentation.rb:276 games/card_game.rb:62 games/french_tarot_support/french_tarot_table.rb:110 games/french_tarot_support/french_tarot_table.rb:279 games/french_tarot_support/french_tarot_table.rb:453 games/hearts_support/hearts_table.rb:98 games/makao.rb:30 games/ninety_nine.rb:30 games/poker.rb:43 games/spades.rb:35 games/three_five_eight.rb:49 games/tysiac.rb:28
 msgid "diamonds"
 msgstr "бубны"
 
@@ -41918,7 +41950,7 @@ msgstr "сложный набор категорий"
 msgid "hash sign"
 msgstr "решётка"
 
-#: games/bouillabaisse.rb:214 games/bridge/presentation.rb:276 games/card_game.rb:63 games/french_tarot_support/french_tarot_table.rb:131 games/french_tarot_support/french_tarot_table.rb:272 games/french_tarot_support/french_tarot_table.rb:446 games/hearts_support/hearts_table.rb:98 games/makao.rb:30 games/ninety_nine.rb:31 games/poker.rb:43 games/spades.rb:36 games/three_five_eight.rb:50 games/tysiac.rb:29
+#: games/bouillabaisse.rb:214 games/bridge/presentation.rb:276 games/card_game.rb:63 games/french_tarot_support/french_tarot_table.rb:110 games/french_tarot_support/french_tarot_table.rb:279 games/french_tarot_support/french_tarot_table.rb:453 games/hearts_support/hearts_table.rb:98 games/makao.rb:30 games/ninety_nine.rb:31 games/poker.rb:43 games/spades.rb:36 games/three_five_eight.rb:50 games/tysiac.rb:29
 msgid "hearts"
 msgstr "червы"
 
@@ -42045,7 +42077,7 @@ msgstr "в короткую сторону"
 msgid "kings: %{kings}, queens: %{queens}, rooks: %{rooks}, bishops: %{bishops}, knights: %{knights}, pawns: %{pawns}"
 msgstr "королей: %{kings}, ферзей: %{queens}, ладей: %{rooks}, слонов: %{bishops}, коней: %{knights}, пешек: %{pawns}"
 
-#: games/chess.rb:285 games/chess.rb:896 games/french_tarot_support/french_tarot_table.rb:447
+#: games/chess.rb:285 games/chess.rb:896 games/french_tarot_support/french_tarot_table.rb:454
 msgid "knight"
 msgstr "рыцарь"
 
@@ -43240,7 +43272,7 @@ msgstr "сортировать карты по достоинству"
 msgid "space"
 msgstr "пробел"
 
-#: games/bouillabaisse.rb:214 games/bridge/presentation.rb:276 games/card_game.rb:63 games/french_tarot_support/french_tarot_table.rb:131 games/french_tarot_support/french_tarot_table.rb:272 games/french_tarot_support/french_tarot_table.rb:446 games/hearts_support/hearts_table.rb:98 games/makao.rb:30 games/ninety_nine.rb:32 games/poker.rb:43 games/spades.rb:37 games/three_five_eight.rb:50 games/tysiac.rb:30
+#: games/bouillabaisse.rb:214 games/bridge/presentation.rb:276 games/card_game.rb:63 games/french_tarot_support/french_tarot_table.rb:110 games/french_tarot_support/french_tarot_table.rb:279 games/french_tarot_support/french_tarot_table.rb:453 games/hearts_support/hearts_table.rb:98 games/makao.rb:30 games/ninety_nine.rb:32 games/poker.rb:43 games/spades.rb:37 games/three_five_eight.rb:50 games/tysiac.rb:30
 msgid "spades"
 msgstr "пики"
 
@@ -43433,7 +43465,7 @@ msgstr "утроение буквы"
 msgid "triple word"
 msgstr "утроение слова"
 
-#: games/french_tarot_support/french_tarot_table.rb:131
+#: games/french_tarot_support/french_tarot_table.rb:110
 msgid "trumps"
 msgstr "козыри"
 
