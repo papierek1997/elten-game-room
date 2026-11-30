@@ -986,6 +986,9 @@ msgid_plural "%{player} also discards %{count} %{colour} cards."
 msgstr[0] ""
 msgstr[1] ""
 
+msgid "%{player} announces a handful: %{cards}."
+msgstr ""
+
 #: games/cash_auction/presentation.rb:147
 msgid "%{player} answered correctly and takes the pool: %{amount}."
 msgstr ""
@@ -1103,6 +1106,9 @@ msgstr ""
 
 #: games/liars_dice.rb:247
 msgid "%{player} calls %{call}. Reveal the dice."
+msgstr ""
+
+msgid "%{player} calls %{card}."
 msgstr ""
 
 #: games/liars_dice.rb:289
@@ -1696,6 +1702,9 @@ msgstr ""
 
 #: lib/table_activity_repository.rb:205
 msgid "%{player} joined the room."
+msgstr ""
+
+msgid "%{player} joins the declarer."
 msgstr ""
 
 #: games/monopoly/board_events.rb:161
@@ -2815,6 +2824,9 @@ msgstr ""
 
 #: games/ludo.rb:329
 msgid "%{player} wins the game."
+msgstr ""
+
+msgid "%{player} wins the little one at the end bonus: %{points} points."
 msgstr ""
 
 #: games/billiards.rb:299
@@ -7781,6 +7793,9 @@ msgstr ""
 msgid "All-in puts in your remaining chips, subject to the betting limits. Other players still have to respond. If you cannot afford a full call, you may call with everything you have. An all-in smaller than a full raise does not normally let players who already acted raise again; several small increases must add up to a full raise before that right returns. If nobody can continue betting, the game completes the board where needed and compares the hands."
 msgstr ""
 
+msgid "Allow Push for five or six players"
+msgstr ""
+
 #: games/tysiac_redeals.rb:9
 msgid "Allow a redeal with at least two nines in the talon"
 msgstr ""
@@ -7831,6 +7846,9 @@ msgstr ""
 msgid "Allow exchanging all five cards"
 msgstr ""
 
+msgid "Allow handful announcements"
+msgstr ""
+
 #: games/reversi.rb:60
 msgid "Allow passing even when a move exists"
 msgstr ""
@@ -7840,6 +7858,9 @@ msgid "Allow passing is also enabled by default. It lets you give the turn to yo
 msgstr ""
 
 msgid "Allow passing is on by default. P gives your turn to the opponent even if you can place a disc. There is no limit on voluntary passes and repeated passes do not end the game. When passing is disabled, a turn is skipped only if no placement is possible. A full board or no possible placement for either player ends the game: more discs wins, equal numbers draw. Old saved games retain their original rules."
+msgstr ""
+
+msgid "Allow three, five or six players"
 msgstr ""
 
 #: games/generated/rulebooks/billiards.rb:16
@@ -8012,6 +8033,9 @@ msgstr ""
 
 #: games/categories.rb:1345
 msgid "Animal"
+msgstr ""
+
+msgid "Announce a handful"
 msgstr ""
 
 msgid "Announce lobby changes"
@@ -9497,6 +9521,9 @@ msgstr ""
 msgid "Bid amount; type A for all-in and press Enter"
 msgstr ""
 
+msgid "Bid for a contract and capture tricks to fulfil it."
+msgstr ""
+
 #: games/tysiac.rb:99
 msgid "Bid how many points you will score, then collect valuable cards and announce king-and-queen pairs to keep your promise."
 msgstr ""
@@ -10299,6 +10326,15 @@ msgstr ""
 
 #: games/liars_dice_players.rb:25
 msgid "Call exactly"
+msgstr ""
+
+msgid "Call partners with five or six players"
+msgstr ""
+
+msgid "Call the first partner"
+msgstr ""
+
+msgid "Call the second partner"
 msgstr ""
 
 #: games/bingo.rb:218
@@ -13852,6 +13888,9 @@ msgstr ""
 msgid "Deadline passed"
 msgstr ""
 
+msgid "Deal %{round} of %{total}."
+msgstr ""
+
 #: games/three_five_eight.rb:566
 msgid "Deal %{round} of 18. %{dealer} deals; %{chooser} chooses the contract from the first six cards."
 msgstr ""
@@ -14370,6 +14409,9 @@ msgstr[1] ""
 
 #: games/french_tarot_support/french_tarot_table.rb:165
 msgid "Discard an ordinary suited card while you still have one that can be discarded."
+msgstr ""
+
+msgid "Discard complete. Play begins."
 msgstr ""
 
 #: games/rummy.rb:68
@@ -15479,6 +15521,9 @@ msgid "En passant is a special pawn capture. If an opposing pawn advances two sq
 msgstr ""
 
 msgid "En passant is available only immediately after an opposing pawn advances two fields and finishes beside your pawn. Move your pawn diagonally to the field that opposing pawn passed; that pawn is captured even though the destination was empty."
+msgstr ""
+
+msgid "Enable additional player counts to play with three, five or six players."
 msgstr ""
 
 msgid "Enable availability when you want to play. Each player must accept the proposed match. Results are recorded automatically."
@@ -18255,6 +18300,15 @@ msgstr ""
 msgid "Groups use the confirmed roster order. Group results and qualification must be completed before knockout matches are planned."
 msgstr ""
 
+msgid "Guard"
+msgstr ""
+
+msgid "Guard against the kitty"
+msgstr ""
+
+msgid "Guard without the kitty"
+msgstr ""
+
 msgid "Guess a Polish noun. An attempt tells you how many letters are in the correct positions, for example 2 of 5. It does not identify which letters match."
 msgstr ""
 
@@ -20956,6 +21010,9 @@ msgstr ""
 msgid "Letters: %{letters}."
 msgstr ""
 
+msgid "Level %{level}. Show: %{cards}."
+msgstr ""
+
 #: games/generated/rulebooks/liars_dice.rb:9 games/liars_dice.rb:22
 msgid "Liar's dice"
 msgstr ""
@@ -21071,6 +21128,12 @@ msgstr ""
 
 #: games/generated/rulebooks/billiards.rb:33
 msgid "Listening to a shot"
+msgstr ""
+
+msgid "Little"
+msgstr ""
+
+msgid "Little one at the end bonus"
 msgstr ""
 
 msgid "Liverpool Street station"
@@ -22221,6 +22284,9 @@ msgstr ""
 
 #: games/generated/rulebooks/mania_pisania.rb:29
 msgid "Mistakes are handled differently depending on the mode. In Free Typing, you can correct the current word with Backspace until you confirm it with Space. In the other modes, the game checks each character as you type. If you press an incorrect key, it waits for the correct one instead of moving on."
+msgstr ""
+
+msgid "Misère. Avoid taking card points."
 msgstr ""
 
 #: games/mahjong_support/score_breakdown.rb:34
@@ -25056,6 +25122,9 @@ msgstr ""
 msgid "Play Mahjong Solitaire, Hong Kong, Riichi or MCR."
 msgstr ""
 
+msgid "Play Misère without a Guard"
+msgstr ""
+
 #: games/bridge/presentation.rb:47
 msgid "Play a card from dummy."
 msgstr ""
@@ -26547,6 +26616,9 @@ msgstr ""
 msgid "Pung and kong values depend on exposure and tile type:"
 msgstr ""
 
+msgid "Push"
+msgstr ""
+
 #: lib/billiards/match_presentation.rb:46
 msgid "Push stroke."
 msgstr ""
@@ -27009,6 +27081,9 @@ msgstr ""
 
 #: lib/conference_controls.rb:44
 msgid "Read current position"
+msgstr ""
+
+msgid "Read deal progress"
 msgstr ""
 
 #: games/french_tarot_support/french_tarot_table.rb:115

@@ -1022,6 +1022,9 @@ msgstr[0] "%{player} также сбрасывает %{count} карту; цве
 msgstr[1] "%{player} также сбрасывает %{count} карты; цвет: %{colour}."
 msgstr[2] "%{player} также сбрасывает %{count} карт; цвет: %{colour}."
 
+msgid "%{player} announces a handful: %{cards}."
+msgstr "%{player} объявляет горсть козырей: %{cards}."
+
 #: games/cash_auction/presentation.rb:147
 msgid "%{player} answered correctly and takes the pool: %{amount}."
 msgstr "%{player} отвечает верно и получает банк: %{amount}."
@@ -1140,6 +1143,9 @@ msgstr "%{player} уравнивает ставку: %{amount}."
 #: games/liars_dice.rb:247
 msgid "%{player} calls %{call}. Reveal the dice."
 msgstr "%{player} объявляет %{call}. Раскройте кости."
+
+msgid "%{player} calls %{card}."
+msgstr "%{player} вызывает карту %{card}."
 
 #: games/liars_dice.rb:289
 msgid "%{player} calls Calza correctly and recovers a die, up to the starting limit."
@@ -1743,6 +1749,9 @@ msgstr "%{player} присоединился к столу игрока %{owner}
 #: lib/table_activity_repository.rb:205
 msgid "%{player} joined the room."
 msgstr "%{player} вошёл в комнату."
+
+msgid "%{player} joins the declarer."
+msgstr "%{player} присоединяется к разыгрывающему."
 
 #: games/monopoly/board_events.rb:161
 msgid "%{player} keeps a Get out of jail card."
@@ -2882,6 +2891,9 @@ msgstr "%{player} выигрывает испытание."
 #: games/ludo.rb:329
 msgid "%{player} wins the game."
 msgstr "%{player} выигрывает игру."
+
+msgid "%{player} wins the little one at the end bonus: %{points} points."
+msgstr "%{player} получает %{points} очков за первый козырь в последней взятке."
 
 #: games/billiards.rb:299
 msgid "%{player} wins the match, %{score}."
@@ -7870,6 +7882,9 @@ msgstr "Ва-банк означает ставку всех оставшихс�
 msgid "All-in puts in your remaining chips, subject to the betting limits. Other players still have to respond. If you cannot afford a full call, you may call with everything you have. An all-in smaller than a full raise does not normally let players who already acted raise again; several small increases must add up to a full raise before that right returns. If nobody can continue betting, the game completes the board where needed and compares the hands."
 msgstr "При олл-ине вы ставите все оставшиеся фишки с учётом лимитов ставок. Остальные игроки всё равно должны ответить. Если фишек не хватает для полного колла, можно уравнять ставку всеми имеющимися фишками. Олл-ин меньше полного повышения обычно не возвращает право повысить ставку игрокам, которые уже сделали ход; несколько небольших повышений должны в сумме составить полное повышение, чтобы это право вернулось. Если никто больше не может делать ставки, игра при необходимости открывает оставшиеся общие карты и сравнивает комбинации."
 
+msgid "Allow Push for five or six players"
+msgstr "Разрешить повышение при пяти или шести игроках"
+
 #: games/tysiac_redeals.rb:9
 msgid "Allow a redeal with at least two nines in the talon"
 msgstr "Разрешить пересдачу при двух или более девятках в прикупе"
@@ -7920,6 +7935,9 @@ msgstr "Добор при наличии подходящей кости по у
 msgid "Allow exchanging all five cards"
 msgstr "Разрешить обмен всех пяти карт"
 
+msgid "Allow handful announcements"
+msgstr "Разрешить объявлять горсть козырей"
+
 #: games/reversi.rb:60
 msgid "Allow passing even when a move exists"
 msgstr "Разрешить пас при наличии допустимого хода"
@@ -7930,6 +7948,9 @@ msgstr "Добровольный пас также разрешён по умо�
 
 msgid "Allow passing is on by default. P gives your turn to the opponent even if you can place a disc. There is no limit on voluntary passes and repeated passes do not end the game. When passing is disabled, a turn is skipped only if no placement is possible. A full board or no possible placement for either player ends the game: more discs wins, equal numbers draw. Old saved games retain their original rules."
 msgstr "По умолчанию режим «разрешить передачу». P отдаёт ваш ход сопернику, даже если вы можете поставить диск. Нет ограничения на добровольные передачи, и повторные передачи не завершают игру. Когда передача отключена, ход пропускается только если позиционирование невозможно. Полная доска или отсутствие возможного места для любого игрока заканчивает игру: выигрывает больше дисков, равное количество ничьих. Старые сохранения сохраняют свои оригинальные правила."
+
+msgid "Allow three, five or six players"
+msgstr "Разрешить игру втроём, впятером и вшестером"
 
 #: games/generated/rulebooks/billiards.rb:16
 msgid "Alongside round wins, each legal object-ball pot earns 1 point, including a legal final ball. The cue ball earns no points. A foul shot or an early final-ball pot earns no pot points. These points accumulate across every round of the match; they do not decide round wins or break a tied match. S reads round wins and pot points aloud without opening a window; Shift+P includes both in the current match status."
@@ -8102,6 +8123,9 @@ msgstr "Угол в градусах (от 0 до 359,99)"
 #: games/categories.rb:1345
 msgid "Animal"
 msgstr "Животное"
+
+msgid "Announce a handful"
+msgstr "Объявить горсть козырей"
 
 msgid "Announce lobby changes"
 msgstr "Объявлять изменения в общем зале"
@@ -9593,6 +9617,9 @@ msgstr "Сумма ставки"
 msgid "Bid amount; type A for all-in and press Enter"
 msgstr "Сумма ставки; для ва-банка введите A и нажмите Enter"
 
+msgid "Bid for a contract and capture tricks to fulfil it."
+msgstr "Выиграйте торги и наберите во взятках очки для выполнения контракта."
+
 #: games/tysiac.rb:99
 msgid "Bid how many points you will score, then collect valuable cards and announce king-and-queen pairs to keep your promise."
 msgstr "Объяви, сколько очков наберёшь, а затем собирай ценные карты и объявляй пары короля с дамой, чтобы выполнить обещание."
@@ -10396,6 +10423,15 @@ msgstr "Оспорить блеф"
 #: games/liars_dice_players.rb:25
 msgid "Call exactly"
 msgstr "Объявить точное количество"
+
+msgid "Call partners with five or six players"
+msgstr "Вызывать партнёров при пяти или шести игроках"
+
+msgid "Call the first partner"
+msgstr "Вызвать первого партнёра"
+
+msgid "Call the second partner"
+msgstr "Вызвать второго партнёра"
 
 #: games/bingo.rb:218
 msgid "Called bingo numbers"
@@ -13951,6 +13987,9 @@ msgstr "День"
 msgid "Deadline passed"
 msgstr "Срок истёк"
 
+msgid "Deal %{round} of %{total}."
+msgstr "Сдача %{round} из %{total}."
+
 #: games/three_five_eight.rb:566
 msgid "Deal %{round} of 18. %{dealer} deals; %{chooser} chooses the contract from the first six cards."
 msgstr "Сдача %{round} из 18. Сдающий: %{dealer}; %{chooser} выбирает контракт по первым шести картам."
@@ -14472,6 +14511,9 @@ msgstr[2] "Отложите ещё %{count} карт."
 #: games/french_tarot_support/french_tarot_table.rb:165
 msgid "Discard an ordinary suited card while you still have one that can be discarded."
 msgstr "Пока у вас есть обычные мастевые карты, разрешённые для сноса, нужно выбрать одну из них."
+
+msgid "Discard complete. Play begins."
+msgstr "Сброс завершён. Начинается розыгрыш."
 
 #: games/rummy.rb:68
 msgid "Discard mode"
@@ -15582,6 +15624,9 @@ msgstr "Взятие на проходе — это специальное вз�
 
 msgid "En passant is available only immediately after an opposing pawn advances two fields and finishes beside your pawn. Move your pawn diagonally to the field that opposing pawn passed; that pawn is captured even though the destination was empty."
 msgstr "Взятие на проходе возможно только сразу после хода пешки соперника на два поля, если она остановилась рядом с вашей. Переместите свою пешку по диагонали на поле, которое она пересекла; пешка соперника снимается, хотя поле назначения было пустым."
+
+msgid "Enable additional player counts to play with three, five or six players."
+msgstr "Для игры втроём, впятером или вшестером включите дополнительные варианты числа игроков."
 
 msgid "Enable availability when you want to play. Each player must accept the proposed match. Results are recorded automatically."
 msgstr "Включите готовность, когда захотите играть. Каждый участник должен принять предложенный матч. Результаты записываются автоматически."
@@ -18360,6 +18405,15 @@ msgstr "Группы по три или четыре участника, пре�
 msgid "Groups use the confirmed roster order. Group results and qualification must be completed before knockout matches are planned."
 msgstr "Группы формируются по подтверждённому порядку участников. Перед составлением плей-офф нужно завершить группы и определить выходящих."
 
+msgid "Guard"
+msgstr "Защита"
+
+msgid "Guard against the kitty"
+msgstr "Защита против прикупа"
+
+msgid "Guard without the kitty"
+msgstr "Защита без прикупа"
+
 msgid "Guess a Polish noun. An attempt tells you how many letters are in the correct positions, for example 2 of 5. It does not identify which letters match."
 msgstr "Угадайте польское существительное. Попытка показывает, сколько букв находится в правильных позициях, например, 2 из 5. Она не определяет, какие буквы совпадают."
 
@@ -21078,6 +21132,9 @@ msgstr "Буква %{letter}; судья: %{judge}; %{status}."
 msgid "Letters: %{letters}."
 msgstr "Буквы: %{letters}."
 
+msgid "Level %{level}. Show: %{cards}."
+msgstr "Уровень %{level}. Показать: %{cards}."
+
 #: games/generated/rulebooks/liars_dice.rb:9 games/liars_dice.rb:22
 msgid "Liar's dice"
 msgstr "Кости лжеца"
@@ -21194,6 +21251,12 @@ msgstr "Аудиопакеты и звуковые пакеты"
 #: games/generated/rulebooks/billiards.rb:33
 msgid "Listening to a shot"
 msgstr "Как слушать удар"
+
+msgid "Little"
+msgstr "Малая игра"
+
+msgid "Little one at the end bonus"
+msgstr "Премия за первый козырь в последней взятке"
 
 msgid "Liverpool Street station"
 msgstr "Вокзал Ливерпуль-стрит"
@@ -22345,6 +22408,9 @@ msgstr "При отсутствии перевода используются д
 #: games/generated/rulebooks/mania_pisania.rb:29
 msgid "Mistakes are handled differently depending on the mode. In Free Typing, you can correct the current word with Backspace until you confirm it with Space. In the other modes, the game checks each character as you type. If you press an incorrect key, it waits for the correct one instead of moving on."
 msgstr "Обработка ошибок зависит от режима. В Свободной печати можно исправить текущее слово клавишей Backspace, пока вы не подтвердили его Пробелом. В остальных режимах игра проверяет каждый символ при вводе. Если вы нажмёте неверную клавишу, она будет ждать правильную, а не переходить дальше."
+
+msgid "Misère. Avoid taking card points."
+msgstr "Мизер. Старайтесь брать как можно меньше очков."
 
 #: games/mahjong_support/score_breakdown.rb:34
 msgid "Mixed exposed and concealed kongs"
@@ -25184,6 +25250,9 @@ msgstr "Играть в Darts с помощью мыши или сенсорно
 msgid "Play Mahjong Solitaire, Hong Kong, Riichi or MCR."
 msgstr "Играй в пасьянс маджонг, гонконгский маджонг, риичи или MCR."
 
+msgid "Play Misère without a Guard"
+msgstr "Играть мизер без заявки «Защита»"
+
 #: games/bridge/presentation.rb:47
 msgid "Play a card from dummy."
 msgstr "Сыграйте карту с болвана."
@@ -26675,6 +26744,9 @@ msgstr "Панг"
 msgid "Pung and kong values depend on exposure and tile type:"
 msgstr "Фу за панги и конги зависят от открытости и вида костей:"
 
+msgid "Push"
+msgstr "Повышение"
+
 #: lib/billiards/match_presentation.rb:46
 msgid "Push stroke."
 msgstr "Пропих."
@@ -27138,6 +27210,9 @@ msgstr "Прочитать направление кия"
 #: lib/conference_controls.rb:44
 msgid "Read current position"
 msgstr "Прочитать текущее положение"
+
+msgid "Read deal progress"
+msgstr "Объявить номер сдачи"
 
 #: games/french_tarot_support/french_tarot_table.rb:115
 msgid "Read points from completed tricks"
