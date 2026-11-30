@@ -78,6 +78,7 @@ hry, procvičování psaní i hry založené na sluchu a postřehu.
 - Slova a vědomosti: Aukce o peníze, Krowa, Psanománie, Státy a města, Quiz Party,
   Scrabble a Taboo.
 - Zvukové akční hry: Kulečník, Axel Pong, Audio Ball a Šipky.
+- Strategie v reálném čase: SoundRTS. Rozvíjej osadu a vel svému vojsku v kampani nebo v bitvě u stolu.
 
 Žetony ve hrách jsou pouze virtuální.
 

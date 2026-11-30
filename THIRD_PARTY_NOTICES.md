@@ -1,5 +1,11 @@
 # Third-party notices
 
+SoundRTS uses the complete effects bank from the SoundRTS soundpack, with
+selected original-game effects for cues the mod does not replace. Source,
+credits and the scope of the distribution permission: [SoundRTS recordings](LICENSES/SOUNDRTS-AUDIO.txt).
+The original battlefields, missions and rule data have separate
+[source and redistribution notes](LICENSES/SOUNDRTS-MAPS.txt).
+
 Billiards uses CC0 ball/rail recordings by Za-Games and mccarthy@bedmas.com,
 and a CC BY 4.0 pool recording by cmusounddesign. Sources and edits are documented in
 `LICENSES/BILLIARDS-SOUNDS.txt`; the CC BY license is included in

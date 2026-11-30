@@ -100,7 +100,7 @@ class LobbyRepository
       game: game,
       owner: owner,
       game_options: game_options,
-      capacity: DEFAULT_ROOM_CAPACITY,
+      capacity: GameRoomTableControl.seat_limit(game),
       private_table: private_table, resume_save_id: resume_save_id, bot_count: bot_count, bot_names: bot_names,
       **(creation_guard ? {creation_guard: creation_guard} : {}),
       **(tournament_match ? {tournament_match: tournament_match} : {})
@@ -186,7 +186,7 @@ class LobbyRepository
 
   def capacity_of(row)
     requested = [row["max_players"].to_i, DEFAULT_ROOM_CAPACITY].max
-    [requested, MAX_ROOM_CAPACITY].min
+    [requested, GameRoomTableControl.seat_limit(row["game"])].min
   end
 
   def bot_count(row)

@@ -384,5 +384,12 @@
     "variant": "settings",
     "score_limit": "settings"
   },
-  "hearts": {}
+  "hearts": {},
+  "sound_rts": {
+    "mode": "settings",
+    "map": "settings",
+    "difficulty": "settings",
+    "team_size": "settings",
+    "speed": "settings"
+  }
 }

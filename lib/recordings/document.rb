@@ -60,8 +60,8 @@ module GameRoomRecordings
       raise Invalid,'Unsupported recording format' unless value.is_a?(Hash) && value['format']==FORMAT && value['version']==VERSION
       meta=value['metadata']
       raise Invalid,'Invalid recording description' unless meta.is_a?(Hash) && UUID.match?(meta['id'].to_s) &&
-        %w[axel_pong audio_ball].include?(meta['game']) && text?(meta['game_name'],256) && text?(meta['title'],512) &&
-        meta['players'].is_a?(Array) && [2,4].include?(meta['players'].size) && meta['players'].all? { |name| text?(name,256) } &&
+        %w[axel_pong audio_ball sound_rts].include?(meta['game']) && text?(meta['game_name'],256) && text?(meta['title'],512) &&
+        meta['players'].is_a?(Array) && (meta['game']=='sound_rts' ? meta['players'].size.between?(1,16) : [2,4].include?(meta['players'].size)) && meta['players'].all? { |name| text?(name,256) } &&
         meta['recorded_at'].is_a?(Integer) && meta['recorded_at'].positive? && meta['options'].is_a?(Hash) &&
         JSON.generate(meta['options']).bytesize<=16_384 && text?(meta['build'],64,empty:true) &&
         (meta['seat'].nil? || integer?(meta['seat'],0,meta['players'].size-1)) &&
@@ -74,6 +74,11 @@ module GameRoomRecordings
       validate_header(value)
       events=value['timeline']
       raise Invalid,'Invalid recording timeline' unless events.is_a?(Array) && events.size.between?(1,MAX_EVENTS)
+      if value['metadata']['game']=='sound_rts'
+        require_relative '../sound_rts/recording_format'
+        GameRoomRTS::RecordingFormat.validate(events,value['metadata']['duration_ms'],value['metadata']['complete_end'])
+        return value
+      end
       prior=0
       events.each do |event|
         raise Invalid,'Invalid recording event' unless event.is_a?(Hash) && event.keys.sort==%w[data kind t] &&

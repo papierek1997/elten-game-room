@@ -1,0 +1,187 @@
+{
+  "source": "games/sound_rts.rb",
+  "sections": [
+    {
+      "id": "settlement",
+      "title": {
+        "cs": "První osada"
+      },
+      "paragraphs": [
+        {
+          "cs": "Mapu procházej šipkami. Klávesa B přečte obsah sektoru. Posun kurzoru nepřesune vojáky ani neodhalí nepřátele. V běžné bitvě prohraješ ztrátou poslední budovy osady; zdi, brány ani věže se nepočítají. Některé mapy mají vlastní cíl."
+        },
+        {
+          "cs": "Radnici, farmu a další blízké budovy poznáš po zvuku. Při přesunu kurzoru uslyšíš, na které straně je řeka. Zvuky neprozradí neviditelného nepřítele."
+        },
+        {
+          "cs": "Chceš-li se vzdát, vyber v nabídce bojiště možnost Vzdát se. Stáhne se jen tvá armáda, spojenci mohou hrát dál."
+        }
+      ]
+    },
+    {
+      "id": "economy",
+      "title": {
+        "cs": "Dělníci a zásoby"
+      },
+      "paragraphs": [
+        {
+          "cs": "E vybere dělníka, Alt+E vyhledá nečinného. Je-li v sektoru vhodný sklad, nečinní dělníci sami těží. Chceš-li určit ložisko, vyber ho Tabulátorem a stiskni Backspace. Dělník může náklad odevzdat ve skladu spojence, suroviny ale získáš ty. Dělníci také opravují poškozené budovy a stroje."
+        },
+        {
+          "cs": "Vyber jednoho nebo více dělníků, budovu a volné stavební místo. Dělníci staví společně na jednom místě. Loděnice potřebuje břeh, hradba nebo brána průchod. Při zrušení stavby dostaneš zpět vynaložené suroviny. Farma poskytuje osm jednotek zásobování, radnice jednu. Radnice také léčí živé jednotky v okolí."
+        }
+      ]
+    },
+    {
+      "id": "army",
+      "title": {
+        "cs": "Výcvik a velení"
+      },
+      "paragraphs": [
+        {
+          "cs": "Klávesa W vybere budovu, ale neposune mapu. V kasárnách vyhledej jednotku klávesou A a stisknutím Enteru ji vycvič. Opakováním rozkazu přidáš do fronty další. Můžeš také zvolit nepřetržitý výcvik. Když dojdou suroviny nebo místo, výcvik počká a pak sám pokračuje, dokud ho nezastavíš."
+        },
+        {
+          "cs": "S vybere tvé vojsko v sektoru, M ho pošle na místo pod kurzorem. Příkazy procházej klávesou A a potvrď Enterem. Můžeš zablokovat průchod, změnit postoj nebo soustředit palbu na konkrétního viditelného nepřítele. Nastavíš-li shromaždiště budovy na ložisko, noví dělníci začnou rovnou těžit. Dokončený výzkum platí i pro spojence."
+        },
+        {
+          "cs": "Stisknutím Ctrl+6 ulož vybrané jednotky jako oddíl. Klávesou 6 ho pak znovu vybereš. Oddíl pochoduje rychlostí nejpomalejší jednotky. Když jednomu vojákovi vydáš samostatný rozkaz, z oddílu se odpojí. Chceš-li vylepšit lučištníky, nemusíš je vybírat zvlášť: ostatní jednotky tento rozkaz neprovedou. Vojáci v boji vyrazí až po skončení střetu. Chceš-li je stáhnout hned, potvrď rozkaz k přesunu klávesami Ctrl+Enter."
+        },
+        {
+          "cs": "V jedné budově probíhá výcvik a výzkum postupně. Počítání od 0 do 10 ti napoví, jak daleko práce pokročila. Když zrušíš poslední objednávku, získáš vynaložené suroviny zpět."
+        },
+        {
+          "cs": "Vyber přepravní jednotku a přikaž jí naložit jednoho cestujícího nebo všechny jednotky v sektoru. Loď může nakládat i vykládat jen u sousedního nízkého břehu. Vzducholoď si pro jednotky doletí, zatímco do věže mohou vstoupit jen jednotky v jejím sektoru."
+        }
+      ]
+    },
+    {
+      "id": "settings",
+      "title": {
+        "cs": "Mapy, týmy a kampaň"
+      },
+      "paragraphs": [
+        {
+          "cs": "Při zakládání stolu nastavíš rychlost pro všechny: poloviční, běžnou, dvojnásobnou nebo čtyřnásobnou. V bitvě vybereš také mapu, týmy a obtížnost. Při běžné rychlosti lehký soupeř nevyrazí na výpravu dříve než za čtyři minuty, běžný za dvě minuty a těžký za 45 sekund. Svou osadu může každý bránit hned od začátku."
+        },
+        {
+          "cs": "V týmové bitvě může hostitel sestavit různě velké týmy, třeba dva proti jednomu. Po bitvě si můžeš prohlédnout ztráty i výrobu každé armády. Chceš-li uložit záznam, přepni klávesou F4 ke stolu a stiskni Ctrl+Shift+S. V kampani lze uložit i rozehranou misi. F9 připomene cíl; vítězstvím se odemkne další mise."
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "title": {
+        "cs": "Klávesové zkratky"
+      },
+      "paragraphs": [
+        {
+          "cs": "Šipky: Posuň se o jeden sektor, se Shiftem o pět."
+        },
+        {
+          "cs": "Tab / Shift+Tab: Procházej objekty v sektoru oběma směry."
+        },
+        {
+          "cs": "Ctrl+Tab / Ctrl+Shift+Tab: Procházej užitečné cíle, například naleziště a průchody. F4 přepíná mezi mapou a stolem. U stolu přecházíš tabulátorem mezi poli jako obvykle. F7 otevře chat, F11 přečte jména hráčů, aniž bys opustil mapu."
+        },
+        {
+          "cs": "W / Shift+W: Vyber další nebo předchozí budovu, které můžeš zadat příkaz. Ctrl+W zahrne i budovy bez příkazů, třeba farmy."
+        },
+        {
+          "cs": "E / Shift+E: Vyber dalšího nebo předchozího dělníka. Alt+E nebo apostrof najde volného dělníka."
+        },
+        {
+          "cs": "Q / Shift+Q: Vyber jednu vlastní jednotku nebo budovu v tomto sektoru."
+        },
+        {
+          "cs": "D / S / Shift+S: Vyber v sektoru dělníky, vojáky nebo obě skupiny."
+        },
+        {
+          "cs": "R T Y U I O P: Vyber pěšáka, lučištníka, jezdce, obléhací stroj, draka, kouzelníka nebo loď. Se Shiftem procházej opačným směrem."
+        },
+        {
+          "cs": "F G H J K L ;: Vyber v sektoru celou skupinu příslušného druhu ve stejném pořadí."
+        },
+        {
+          "cs": "1–5 / Ctrl+1–5: Vyber všechny odpovídající jednotky, polovinu, třetinu, čtvrtinu nebo pětinu. S Ctrl platí výběr pro celou mapu."
+        },
+        {
+          "cs": "0: Ponech vybranou jedinou jednotku."
+        },
+        {
+          "cs": "6–9: Vyvolej skupinu. Ctrl s jejím číslem skupinu uloží, Shift k ní přidá výběr."
+        },
+        {
+          "cs": "A / Shift+A: Procházej příkazy oběma směry. U nedostupných uslyšíš požadavky. Ctrl+A a Ctrl+Shift+A procházejí pouze nedostupné příkazy."
+        },
+        {
+          "cs": "Enter: Vydej vybraný rozkaz. Pokud není žádný vybraný, převezmeš velení vlastní jednotky pod kurzorem."
+        },
+        {
+          "cs": "Shift+Enter: Zařaď vybraný příkaz za stávající. Nový běžný příkaz nahradí celou frontu."
+        },
+        {
+          "cs": "Ctrl+Enter / Ctrl+Shift+Enter: Vydej příkaz s předností nebo ho se Shiftem zařaď do fronty. Tytéž kombinace s Backspace platí pro výchozí příkaz."
+        },
+        {
+          "cs": "Alt+R znovu vybere předchozí rozkaz. Alt+G ho zopakuje, Shift+Alt+G ho přidá do fronty. Pokud rozkaz vyžaduje cíl, ukaž na něj a stiskni Enter."
+        },
+        {
+          "cs": "Backspace: Vydej rozkaz podle vybraného cíle. Dělník těží na nalezišti nebo opraví poškozenou budovu, voják zablokuje průchod. Bez vybraného objektu se jednotky přesunou ke kurzoru. Cíl můžeš vybrat ještě před jednotkami."
+        },
+        {
+          "cs": "M / Shift+M: Pošli výběr do sektoru; se Shiftem přidej bod trasy."
+        },
+        {
+          "cs": "Mezerník: Přesuň poslech k vybrané jednotce nebo skupině. Samotný výběr vojska, budovy či uložené skupiny poslech nepřesune. V přečte zdraví, B popíše pole pod kurzorem."
+        },
+        {
+          "cs": "Z / X / C: Zjisti stav zlata, dřeva nebo bydlení."
+        },
+        {
+          "cs": "Shift+B / Shift+K: Najdi jednotku či budovu nebo zjisti cenu a požadavky."
+        },
+        {
+          "cs": "Home / End nebo plus a minus na numerické klávesnici mění hlasitost bojiště. Mezerník najde vybrané jednotky. Shift+Home sleduje jednotku se severem nahoře. Ctrl+mezerník přepne poslech k jednotce: šipky vlevo a vpravo tě otáčejí a Esc tě vrátí na mapu."
+        },
+        {
+          "cs": "F8 / F9: Prozkoumej vnitřek sektoru nebo si připomeň cíl."
+        },
+        {
+          "cs": "F5 / F6: Přečti předchozí nebo následující upozornění."
+        },
+        {
+          "cs": "Page Down / Page Up: Procházej sektory, které právě vidíš. Se Shiftem hledej známá ložiska, s Ctrl viditelné nepřátele a s Altem neprozkoumané sektory."
+        },
+        {
+          "cs": "Ctrl+Q / Ctrl+Shift+Q vybere jednotku z celé mapy. Zpětné lomítko vybere vlastní zaměřenou jednotku. Alt+W najde nečinnou budovu."
+        },
+        {
+          "cs": "Ctrl+E nebo Ctrl+D vybere všechny dělníky. Alt+D vybere volné dělníky v sektoru; Ctrl+Alt+D, Ctrl+Alt+E nebo Ctrl+apostrof na celé mapě. Samotný apostrof vybere jednoho volného dělníka, Alt+Shift+E předchozího."
+        },
+        {
+          "cs": "Podrž Ctrl a stiskni R T Y U I O P nebo F G H J K L a středník pro výběr všech jednotek daného druhu na mapě. Ctrl+S vybere celé vojsko. Shift+S nebo Alt+S vybere vojsko i dělníky v sektoru; přidej Ctrl pro celou mapu."
+        },
+        {
+          "cs": "Alt+A přečte písmena dostupných rozkazů. Písmenem rozkaz vyber; Esc výběr zruší, aniž by se rozkaz provedl. Samotný Ctrl popíše zaměřený objekt nebo sektor."
+        },
+        {
+          "cs": "Ctrl+šipky posunou kurzor přes překážku, ale jednotky se nepohnou. Přidej Shift pro posun o pět sektorů. F3 přečte čas bitvy, Ctrl+F3 přepne minutový signál a Ctrl+Shift+F3 zvuk kroků simulace."
+        },
+        {
+          "cs": "F1 otevře nápovědu k bojišti; F2 nebo Shift+F1 přečte předchozí radu. F10 nebo Ctrl+C otevře nabídku mapy. Samotný Shift nebo Alt přeruší čtení procházeného hlášení."
+        },
+        {
+          "cs": "Ctrl+F1: Otevři pravidla hry."
+        }
+      ]
+    }
+  ],
+  "option_chapters": {
+    "mode": "settings",
+    "map": "settings",
+    "difficulty": "settings",
+    "team_size": "settings",
+    "speed": "settings"
+  }
+}

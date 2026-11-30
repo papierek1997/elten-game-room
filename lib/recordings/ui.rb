@@ -131,6 +131,10 @@ module GameRoomRecordings
     end
 
     def play(value)
+      if value['metadata']['game']=='sound_rts'
+        require_relative '../sound_rts/recording_player'
+        return GameRoomRTS::RecordingPlayer.new(@program,value).show
+      end
       progress=nil
       output=GameRoomSoundOutput.new(@program,audio_game:true,covered:-> { progress&.covered? })
       player=Player.new(value,renderer:->(clock) {

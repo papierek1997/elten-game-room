@@ -57,6 +57,17 @@ a valid sender before its local participant list catches up. Preserve current
 sender, match/epoch, sequence and delivery checks during recovery. Regression:
 `test/realtime/channel_roster_history_test.rb`.
 
+An addressed `send` or `send_event` takes `only: account`; a missing
+recipient must never turn a private packet into a broadcast. Sound RTS uses
+this for each seat's fog-limited observations and sounds. Its event dialect
+opts into `membership_sequences: true`: a restarted sequence belongs to the
+authenticated returning account only when the native member identity has
+actually changed. The seat's independent order receipt and client
+correlation still apply; a delayed reply cannot purchase a unit again.
+Default Pong and Audio Ball dialects keep their original watermarks.
+Regressions: `test/realtime/private_recipient_test.rb` and
+`test/games/sound_rts/radio_test.rb`.
+
 Pong's Inferno difficulty adds `-inferno-1` to its existing event dialect,
 including mixed and doubles matches. Earlier clients normalize an unknown
 difficulty to Normal and cannot simulate this ball speed; their invitations

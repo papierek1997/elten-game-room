@@ -17,7 +17,7 @@ class GameRepository
   MAX_PLAYERS = GameRoomTableControl::MAX_SEATS
   MAX_PLAYER_LENGTH = 64
   PLAYERS_FORMAT_VERSION = 1
-  MAX_PLAYERS_JSON_LENGTH = 1_024
+  MAX_PLAYERS_JSON_LENGTH = 2_560
 
   def initialize(program, transport: nil, server_tables: nil)
     @program = program
@@ -285,7 +285,8 @@ class GameRepository
 
     participants = unique_users(players)
     raise ArgumentError, "A game requires at least one player" if participants.empty?
-    raise ArgumentError, "A game supports at most #{MAX_PLAYERS} players" if participants.length > MAX_PLAYERS
+    limit = GameRoomTableControl.seat_limit(game)
+    raise ArgumentError, "A game supports at most #{limit} players" if participants.length > limit
     raise ArgumentError, "A game participant name is too long" if participants.any? { |participant| participant.length > MAX_PLAYER_LENGTH }
     inserted = @transport.start_game(
       table: table,
@@ -315,7 +316,7 @@ class GameRepository
     return [] if !payload.is_a?(Hash) || payload["version"].to_i != PLAYERS_FORMAT_VERSION
 
     seats = payload["seats"]
-    return [] if !seats.is_a?(Array) || seats.empty? || seats.length > MAX_PLAYERS
+    return [] if !seats.is_a?(Array) || seats.empty? || seats.length > GameRoomTableControl.seat_limit(session["game"])
     return [] if seats.map { |seat| seat.is_a?(Hash) ? seat["id"] : nil } != (1..seats.length).to_a
 
     players = seats.map { |seat| seat["controller"].to_s }

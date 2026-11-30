@@ -12,6 +12,10 @@ module GameRoomEventProtocol
   ARCHIVE_EVENT_FIELDS = %w[id sequence actor action value created_at game_time].freeze
   module_function
 
+  def valid_interruption_reason?(reason, game)
+    reason == 'not_enough_players' || (reason == 'rts_authority_lost' && game == 'sound_rts')
+  end
+
   def command_value(command, key)
     return command.public_send(key) if command.respond_to?(key)
     return nil if !command.respond_to?(:key?)

@@ -1,0 +1,187 @@
+{
+  "source": "games/sound_rts.rb",
+  "sections": [
+    {
+      "id": "settlement",
+      "title": {
+        "en": "Your first settlement"
+      },
+      "paragraphs": [
+        {
+          "en": "Explore the map with the arrows. Press B to hear what is in this sector. Moving the cursor does not move your troops or uncover enemies. In a standard skirmish you lose when your last settlement building falls; walls, gates and towers do not count. Some maps have their own objective."
+        },
+        {
+          "en": "The nearby town hall, farm and other working buildings have distinct sounds. The river follows the map cursor in stereo. These sounds never reveal an unseen enemy."
+        },
+        {
+          "en": "To withdraw from a skirmish, choose Surrender in the battle map menu. Only your own army leaves; your allies can keep playing."
+        }
+      ]
+    },
+    {
+      "id": "economy",
+      "title": {
+        "en": "Workers and supplies"
+      },
+      "paragraphs": [
+        {
+          "en": "E selects a worker; Alt+E finds an idle one. In a sector with a suitable store, idle workers can gather on their own. To choose a deposit, point to it with Tab and press Backspace. Workers can deliver to an ally’s store without giving away the resources. They can also repair damaged buildings and machines."
+        },
+        {
+          "en": "Select one or more workers and choose a building and a free plot. They work on one site together. A shipyard needs a shore; a wall or gate needs a passage. Cancelling construction returns what you paid. A farm supports eight units of food; a town hall supplies one and heals nearby living troops."
+        }
+      ]
+    },
+    {
+      "id": "army",
+      "title": {
+        "en": "Raising an army"
+      },
+      "paragraphs": [
+        {
+          "en": "W selects a building without moving the map. At the barracks, find the unit with A, then press Enter to train one. Give the order again to add another recruit. Choose continuous training to keep recruiting until you stop it; if resources or housing run out, it waits and resumes on its own."
+        },
+        {
+          "en": "S selects your troops in the sector; M sends them to the cursor. Use A to find orders and Enter to confirm. You can block a passage, choose a stance or concentrate fire on one visible enemy. To put new workers straight to work, set a building’s rally point to a deposit. Allies share completed research."
+        },
+        {
+          "en": "Press Ctrl+6 to save the selected units as a group and 6 to recall them. They march at the pace of the slowest member. If you give one soldier a separate order, they leave the group. You can give a mixed army an order meant for only some of its members: for example, only the archers will upgrade. Troops already fighting finish the fight before moving on, unless you confirm the move with Ctrl+Enter to make it a priority."
+        },
+        {
+          "en": "Training and research in the same building take turns. The count from 0 to 10 tells you how far the current job has progressed. If you cancel the last order, you get its cost back."
+        },
+        {
+          "en": "Select a transport to pick up one passenger or everyone in a sector. Ships board and unload only at a low neighbouring shore. An aircraft can fly to its passengers; a tower can only take in units in its own sector."
+        }
+      ]
+    },
+    {
+      "id": "settings",
+      "title": {
+        "en": "Maps, teams and missions"
+      },
+      "paragraphs": [
+        {
+          "en": "When creating the table, choose the game speed: half, normal, double or quadruple. It applies to everyone. In a skirmish you also choose a map, teams and difficulty. At normal speed an easy opponent waits at least four minutes before launching an expedition, a normal one two minutes, and a hard one 45 seconds. They can defend their settlement from the start."
+        },
+        {
+          "en": "In a team skirmish the host can set unequal sides, for example two against one. After the battle, review each army’s losses and production. To save a replay, switch to the table with F4 and press Ctrl+Shift+S. In a solo campaign you can also save a mission to resume it later. F9 repeats the objective; victory unlocks the next mission."
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "title": {
+        "en": "Keyboard shortcuts"
+      },
+      "paragraphs": [
+        {
+          "en": "Arrows: Explore one sector; hold Shift to move five."
+        },
+        {
+          "en": "Tab / Shift+Tab: Browse objects in the sector."
+        },
+        {
+          "en": "Ctrl+Tab / Ctrl+Shift+Tab: Browse useful targets, such as deposits and passages. F4 switches between the map and the table. At the table, Tab moves between fields as usual. F7 opens chat; F11 reads the players’ names without leaving the map."
+        },
+        {
+          "en": "W / Shift+W: Select the next or previous building with orders. Ctrl+W also includes buildings with no orders, such as farms."
+        },
+        {
+          "en": "E / Shift+E: Select the next or previous worker. Alt+E or the apostrophe finds an idle worker."
+        },
+        {
+          "en": "Q / Shift+Q: Select one of your units or buildings in this sector."
+        },
+        {
+          "en": "D / S / Shift+S: Select local workers, troops, or both."
+        },
+        {
+          "en": "R T Y U I O P: Select one infantryman, archer, rider, siege unit, dragon, spellcaster or ship. Hold Shift to go backwards."
+        },
+        {
+          "en": "F G H J K L ;: Select the local group of the corresponding type in the same order."
+        },
+        {
+          "en": "1–5 / Ctrl+1–5: Select all matching units, half, a third, a quarter or a fifth. Hold Ctrl to group them across the map."
+        },
+        {
+          "en": "0: Keep just one of the selected units."
+        },
+        {
+          "en": "6–9: Recall a group. Ctrl with the same number saves it; Shift adds the selection to it."
+        },
+        {
+          "en": "A / Shift+A: Browse orders in either direction. Unavailable orders include their requirements. Ctrl+A and Ctrl+Shift+A browse only those orders."
+        },
+        {
+          "en": "Enter: Give the chosen order. With no order chosen, take control of your own unit under the cursor."
+        },
+        {
+          "en": "Shift+Enter: Add the chosen order after the current one. A new ordinary order replaces the queue."
+        },
+        {
+          "en": "Ctrl+Enter / Ctrl+Shift+Enter: Give a priority order now, or add it to the queue with Shift. With Backspace the same modifiers apply to the default order."
+        },
+        {
+          "en": "Alt+R: Select the previous order. Alt+G repeats it, or Shift+Alt+G queues it. If it needs a target, point to the target and press Enter."
+        },
+        {
+          "en": "Backspace: Give the default order for the target. A worker gathers at a deposit or repairs a damaged building; a soldier blocks a passage. With no object selected, the units move to the cursor. You can point to a target before selecting the units."
+        },
+        {
+          "en": "M / Shift+M: Move the selection to the sector; hold Shift to add a waypoint."
+        },
+        {
+          "en": "Space: Move the listener to the selected unit or group. Selecting troops, buildings or saved groups does not move the listener. V reads health, B describes the sector under the cursor."
+        },
+        {
+          "en": "Z / X / C: Check gold, timber or housing."
+        },
+        {
+          "en": "Shift+B / Shift+K: Find a unit or building, or check costs and requirements."
+        },
+        {
+          "en": "Home / End or numpad + / −: Adjust battlefield volume. Space locates your selection. Shift+Home follows it with north fixed. Ctrl+Space listens from the unit; turn with Left or Right and leave this view with Esc."
+        },
+        {
+          "en": "F8 / F9: Explore inside the sector, or hear the objective."
+        },
+        {
+          "en": "F5 / F6: Hear the previous or next alert."
+        },
+        {
+          "en": "Page Down / Page Up: Browse sectors you can see now. Hold Shift for deposits, Ctrl for visible enemies or Alt for unexplored sectors."
+        },
+        {
+          "en": "Ctrl+Q / Ctrl+Shift+Q: Find one unit anywhere. Backslash selects your own unit under the cursor. Alt+W finds a building with no work in progress."
+        },
+        {
+          "en": "Ctrl+E or Ctrl+D selects all workers. Alt+D selects idle workers here; Ctrl+Alt+D, Ctrl+Alt+E or Ctrl+apostrophe selects all idle workers. Apostrophe selects one; Alt+Shift+E cycles backwards."
+        },
+        {
+          "en": "Hold Ctrl with R T Y U I O P or F G H J K L ; to select that troop type across the map. Ctrl+S selects the whole army. Shift+S or Alt+S selects everyone in this sector; add Ctrl for the whole map."
+        },
+        {
+          "en": "Alt+A: Hear the letters of available orders, then press a letter to select an order. Esc cancels the selection without issuing it. Tap Ctrl on its own to hear the indicated object or sector."
+        },
+        {
+          "en": "Ctrl+arrows: Move the cursor past blocked passages without moving troops. Add Shift to move five sectors. F3 reads battle time; Ctrl+F3 toggles a minute bell and Ctrl+Shift+F3 toggles simulation ticks."
+        },
+        {
+          "en": "F1 opens field help; F2 or Shift+F1 reads the previous tip. F10 or Ctrl+C opens the map menu. Tapping Shift or Alt stops an alert you are reviewing."
+        },
+        {
+          "en": "Ctrl+F1: Open the game rules."
+        }
+      ]
+    }
+  ],
+  "option_chapters": {
+    "mode": "settings",
+    "map": "settings",
+    "difficulty": "settings",
+    "team_size": "settings",
+    "speed": "settings"
+  }
+}

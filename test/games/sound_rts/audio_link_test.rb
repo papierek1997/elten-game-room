@@ -1,0 +1,62 @@
+require_relative '../../../lib/sound_rts/audio_link'
+require_relative '../../../lib/sound_rts/match'
+require_relative '../../../lib/sound_rts/soundscape'
+require_relative '../../support/assertions'
+include GameRoomTest::Assertions
+k=GameRoomRTS::AudioLink
+channel=Class.new do
+  attr_reader :sent
+  attr_accessor :fail
+  def initialize; @sent=[];end
+  def send(bytes,only:);return false if fail;@sent<<[only,JSON.parse(bytes)];true;end
+end.new
+map=GameRoomRTS::Terrain.new(7,1,types:[:plain]*7,passages:(0...6).map { |s| [s,s+1] })
+w=GameRoomRTS::World.new(map:map,starts:[0,6],deposits:{0=>[100,0],6=>[0,100]})
+authority=GameRoomRTS::Match.new(w,%w[A B])
+now=0.0
+host=k.new(channel,'battle',->{now})
+guest=k.new(channel,'battle',->{now})
+bank=Object.new
+bank.define_singleton_method(:play) { |*| true }
+mix=GameRoomRTS::Soundscape.new(bank,7)
+host.subscribe('B','guest',authority)
+host.subscribe('Spectator','public',authority)
+assert_equal(:ok,w.command(0,1,:work,[2],[0,0]))
+assert_equal(:ok,w.command(1,1,:work,[6],[6,1]))
+w.step
+host.broadcast(authority,'e')
+assert_equal(1,channel.sent.size)
+name,frame=channel.sent.first
+assert_equal('B',name)
+assert_equal([[6,k::CODE[:harvest_wood]]],frame['d']['fx'].map { |r| r.take(2) }.uniq,'Only sounds from B’s visible timber site may be sent to B')
+assert_equal(frame['d']['fx'].size,frame['d']['fx'].uniq.size,'Workers in separate positions may sound, but do not duplicate one source')
+assert(frame['d']['fx'].first.fetch(2).between?(0,10200))
+host.broadcast(authority,'e')
+assert_equal(1,channel.sent.size)
+guest.receive(frame,'wrong-client')
+assert_equal([],guest.present(mix,listener:6))
+guest.receive(frame,'guest')
+heard=guest.present(mix,listener:5)
+assert_equal(:harvest_wood,heard.first[2])
+assert_equal([],guest.present(mix,listener:5))
+guest.receive(frame,'guest')
+assert_equal([],guest.present(mix,listener:5))
+poor=JSON.parse(JSON.generate(frame))
+poor['n']=3;poor['d']['tick']=2;poor['d']['fx']=[[-1,0]]
+guest.receive(poor,'guest')
+assert_equal([],guest.present(mix,listener:5))
+now+=2
+poor['d']['fx']=frame['d']['fx']
+guest.receive(poor,'guest')
+assert_equal([],guest.present(mix,listener:5),'A covered game must not replay queued sounds')
+channel.fail=true
+8.times { w.step;host.broadcast(authority,'e') }
+channel.fail=false
+80.times { w.step;host.broadcast(authority,'e') }
+assert(channel.sent.size>1,'A dropped audio packet permanently silenced the guest')
+assert(channel.sent.all? { |n,p| n=='B' && p['d']['fx'].all? { |s,_| s==6 } })
+assert_equal(48,k::LIMIT)
+max=GameRoomRealtime::Protocol.encode(match:'m'*96,epoch:'e'*16,sequence:345601,kind:'state',
+  body:{'tick'=>345600,'client'=>'a'*16,'fx'=>[[4095,k::EVENTS.size-1,10200]]*48})
+assert(max.bytesize<=GameRoomRealtime::Protocol::MAX_BYTES)
+puts 'Sound RTS: private native-frame protocol, bounded packets, missing effects and freshness passed.'

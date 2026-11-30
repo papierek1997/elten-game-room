@@ -1,0 +1,283 @@
+# frozen_string_literal: true
+require_relative '../game_room_localization'
+
+module GameRoomRTS
+  # Inspection, command selection and listening position are independent.
+  # Only use_target can issue an order, and it checks the indicated object
+  # again: the next item in a changed list is never a substitute target.
+  module FieldNavigation
+    using GameRoomLocalization::Translations
+
+    def follow_frame(audible:true)
+      if @audible_ticks
+        tick=@seat.summary[:tick]
+        @soundscape&.signal(:target,0.1) if audible && tick!=@sound_tick
+        @sound_tick=tick
+      end
+      if @bell
+        minute=@seat.summary[:tick].to_i/240
+        @soundscape&.signal(:target) if audible && minute>@bell_minute.to_i
+        @bell_minute=minute
+      end
+      return unless @following && audible
+      stamp=[@seat.summary[:tick],(@seat.revision if @seat.respond_to?(:revision))]
+      return if @follow_stamp==stamp
+      @follow_stamp=stamp
+      update_ears if @immersed
+      return if choosing_destination? || !map_in_focus?
+      row=group_head
+      unless row
+        stop_follow if !@seat.respond_to?(:roster_complete?) || @seat.roster_complete?
+        return
+      end
+      @following=row[0]
+      point=@seat.owned_point(row[0])
+      return if @view.sector==row[2] && (!@detail || in_detail?(point))
+      @target=nil
+      locate_row(row)
+      speak_location
+    end
+
+    private
+    def choosing_destination?
+      @chosen_order && @chosen_order.first!=:unavailable_plan && !targetless_order?(@chosen_order)
+    end
+    def locate_row(row)
+      clear_map_intent if @view.sector!=row[2]
+      @view.goto(row[2])
+      point=@seat.owned_point(row[0])
+      if @detail && point
+        @detail=Terrain.offset(point).map { |v| (v*3).round.clamp(-1,1) }
+      end
+      update_detail
+      sync_grid
+    end
+    # The cursor follows the unit closest to the objective. Only in
+    # first person are the ears actually on the first selected unit.
+    def update_ears
+      anchor=@view.selection.first if @immersed
+      @ear_sector=anchor && anchor[2]
+      return unless @soundscape
+      # Zoom orders aim at a third's centre; SoundRTS places the ears one
+      # eighth of the way in from its southern edge (map Y increases south).
+      point=Terrain.point((@detail[0]*100.0/3).round,(@detail[1]*100.0/3+12.5).round) if @detail
+      @soundscape.listener_point=anchor ? @seat.owned_point(anchor[0]) : point
+    end
+    def group_head
+      selected=@view.selection
+      rows=selected.select { |r| World::TROOPS.key?(r[1]) }
+      return selected.first if rows.empty?
+      return rows.first if rows.size<2 || !@seat.respond_to?(:distance_to_goal)
+      rows.min_by { |r| @seat.distance_to_goal(r[0]) || Float::INFINITY }
+    end
+    def inspect_plans
+      types=@view.selection.map { |r| r[1] }.uniq
+      return @say.call(_('Select workers, troops or a building first.')) if types.empty?
+      options=types.flat_map { |k| @seat.tree&.plans(k) || [] }.uniq
+      return @say.call(_('No orders of this kind are available here.')) if options.empty?
+      i=@choose.call(_('Costs and requirements'),options.map { |o| label(o[1]) })
+      return unless i.is_a?(Integer) && i.between?(0,options.size-1)
+      @say.call(plan_details(options[i],unavailable:false))
+    end
+    def plan_details(plan,unavailable:true)
+      _,kind,(gold,wood,food,stone),required=plan
+      words=[label(kind)+'.',_('Gold: %{gold}. Timber: %{wood}.') % {gold:gold,wood:wood}]
+      words.insert(1,_('Not available now.')) if unavailable
+      words << (_('Stone: %{count}.') % {count:stone}) if stone.to_i.positive?
+      words << (_('Housing needed: %{count}.') % {count:food}) if food.to_i.positive?
+      words << (_('Requires: %{items}.') % {items:required.map { |k| label(k) }.join(', ')}) unless required.empty?
+      words << _('Unavailable in this scenario.') if Array(@seat.technologies[:forbidden]).include?(kind)
+      words.join(' ')
+    end
+    def map_in_focus?
+      !defined?($activecontrols) || $activecontrols.to_a.empty? || $activecontrols.to_a.last.equal?(@grid)
+    end
+    def stop_follow
+      return unless @following || @immersed
+      @immersed=nil
+      @soundscape.immersed=false if @soundscape.respond_to?(:immersed=)
+      @soundscape.heading=0 if @bearing && @soundscape
+      @bearing=nil
+      @following=nil
+      @follow_stamp=nil
+      update_detail
+    end
+    def toggle_follow
+      if @following
+        stop_follow
+        return @say.call(_('Stopped following.'))
+      end
+      row=group_head
+      return @say.call(_('Select a unit to follow.')) unless row
+      @follow_stamp=nil
+      @following=row[0]
+      locate_row(row) unless choosing_destination?
+      @say.call(_('Following %{unit}.') % {unit:unit_line(row)})
+    end
+
+    def browse_landmark(kind,step)
+      stop_follow
+      from=@view.sector
+      dest=@seat.find_sector(from,kind,step)
+      land_at(dest) unless dest==:pending
+    end
+    def land_at(dest)
+      return @say.call(_('No matching sector.')) if dest.nil?
+      stop_follow
+      @target=@detail=nil
+      update_detail
+      @view.goto(dest)
+      sync_grid
+      speak_location
+    end
+
+    def objects_here(useful:false)
+      s=@view.sector
+      v=@view.inspect_sector
+      return [] unless v[:visibility]==:visible
+      items=[]
+      objects=@seat.respond_to?(:objects) ? @seat.objects(s) : []
+      own=@view.available.select { |r| r[2]==s }.to_h { |r| [r[0],r] }
+      objects.each do |row|
+        case row[0]
+        when 0
+          _,id,side,kind,point,damaged,site=row
+          txt=[@seat.allied?(side) ? _('Friendly') : _('Enemy'),label(kind),id.to_s]
+          txt<<_('Damaged') if damaged==1
+          items<<[[:entity,id,side,kind],txt.join(' ')]
+        when 1
+          _,point,i,q=row
+          items<<[[:node,i,point],[[_('Gold deposit: %{count}.'),_('Timber: %{count}.'),_('Stone: %{count}.')][i] % {count:q},plot_location(point)].join(' ')]
+        when 2
+          items<<[[:plot,row[1]],[label(:meadow),plot_location(row[1])].join(' ')]
+        end
+      end
+      tiles,items=items.partition { |id,_| id[0]==:plot }
+      Array(v[:deposits]).each_with_index do |n,i|
+        next if objects.any? { |r| r[0]==1 && r[2]==i }
+        items << [[:deposit,i],[_('Gold deposit: %{count}.'),_('Timber: %{count}.'),_('Stone: %{count}.')][i] % {count:n}] if n.positive?
+      end
+      items.concat(tiles)
+      if v[:plots].to_i.positive? && objects.none? { |r| r[0]==2 }
+        items << [[:plots],_('Free building plots: %{count}.') % {count:v[:plots]}]
+      end
+      own.values.sort_by(&:first).each do |r|
+        items << [[:own,r[0]],unit_line(r)]
+      end
+      represented=objects.filter_map { |r| [r[2],r[3]] if r[0]==0 }.to_h { |k| [k,true] }
+      (v[:counts] || {}).sort_by { |(side,type),_| [side,type.to_s] }.each do |(side,type),n|
+        next if side==@seat.number || represented[[side,type]]
+        items << [[:army,side,type],_('%{side}: %{unit}, %{count}.') % {side:@seat.allied?(side) ? _('Friendly') : _('Enemy'),unit:label(type),count:n}]
+      end
+      Array(v[:exits]).each do |to,kind,open|
+        next unless open
+        place=@grid.coordinate_label(to%@seat.width,to/@seat.width)
+        text=if kind==:bridge then _('Bridge to %{place}')
+          elsif [:portal,:teleport].include?(kind) then _('Portal to %{place}')
+          else _('Passage to %{place}') end
+        items << [[:exit,to],text % {place:place}]
+      end
+      damaged=objects.filter_map { |r| r[1] if r[0]==0 && (r[5]==1 || r[6]==1) }.to_h { |id| [id,true] }
+      if useful
+        items.select! do |(t,id),_|
+          case t
+          when :node,:deposit,:plots,:plot,:exit then true
+          when :entity then damaged.key?(id)
+          when :own
+            r=own.fetch(id)
+            r[4] || (World::BUILDINGS.key?(r[1]) || @seat.tree.property(r[1],'is_repairable','0')=='1') &&
+              r[3]<(World::BUILDINGS[r[1]]&.[](3) || World::TROOPS.fetch(r[1]).first)
+          end
+        end
+      end
+      points=objects.filter_map { |r| [r[1],r[4]] if r[0]==0 }.to_h
+      selected=@view.selection.to_h { |r| [r[0],true] } if @immersed
+      ex,ey=@soundscape&.listener_point ? Terrain.offset(@soundscape.listener_point) : [0,0.375]
+      direction=(@bearing || 0)*Math::PI/4 if @immersed
+      ranked=items.each_with_index.filter_map do |(id,words),i|
+        t,a=id
+        p=case t
+        when :entity then points[a]
+        when :exit
+          dx=a%@seat.width-s%@seat.width;dy=a/@seat.width-s/@seat.width
+          Terrain.point((dx<=>0)*48,(dy<=>0)*48)
+        else @seat.target_point(s,id)
+        end
+        x,y=p ? Terrain.offset(p) : [0.0,0.0]
+        next if @detail && (!p || (x*3).round.clamp(-1,1)!=@detail[0] || (y*3).round.clamp(-1,1)!=@detail[1])
+        dx,dy=x-ex,y-ey
+        if @immersed
+          next if t==:own && selected[a]
+          next if (dx*Math.sin(direction)-dy*Math.cos(direction)) <= -0.08715574*Math.hypot(dx,dy) && (!dx.zero? || !dy.zero?)
+        end
+        rank=if @chosen_order&.first==:build
+          {plot:0,plots:0,exit:0.5}.fetch(t,10)
+        elsif t==:entity && !@seat.allied?(id[2]) || t==:army && !@seat.allied?(a)
+          0.5
+        elsif [:deposit,:node].include?(t)
+          1+a/100.0
+        elsif t==:entity && damaged[a] || t==:own && (r=own[a]) && (r[4] || World::BUILDINGS.key?(r[1]) && r[3]<World::BUILDINGS[r[1]][3])
+          2
+        else
+          {plot:3,plots:3,exit:4}.fetch(t,10)
+        end
+        [rank,dx*dx+dy*dy,i,id,words]
+      end
+      ranked.sort_by! { |rank,d,i,_,_| [rank,d,i] }
+      ranked.map! { |_,_,_,id,words| [id,words] }
+    end
+    def plot_location(p)
+      x,y=Terrain.offset(p)
+      vertical=y.abs<0.16 ? nil : (y<0 ? _('North') : _('South'))
+      horizontal=x.abs<0.16 ? nil : (x<0 ? _('West') : _('East'))
+      [vertical,horizontal].compact.join(' ')
+    end
+    def browse_object(step,useful:false)
+      if @view.inspect_sector[:visibility]==:loading
+        @pending_object=[@view.sector,step,useful]
+        return
+      end
+      list=objects_here(useful:useful)
+      if list.empty?
+        @target=@view.object=nil
+        return @say.call(_('No objects in sight here.'))
+      end
+      idx=list.index { |id,_| @target==[@view.sector,id] }
+      id,words=list[idx ? (idx+step)%list.size : (step.positive? ? 0 : -1)]
+      @target=@view.object=[@view.sector,id]
+      if @soundscape
+        if id.first==:exit
+          dx=id[1]%@seat.width-@view.sector%@seat.width
+          dy=id[1]/@seat.width-@view.sector/@seat.width
+          point=Terrain.point(dx*48,dy*48) if dx.abs+dy.abs==1
+        else
+          point=@seat.target_point(@view.sector,id)
+        end
+        @soundscape.mark_target(point) if point
+      end
+      @say.call(words)
+    end
+    def use_target(flags=0)
+      return @say.call(_('Select workers, troops or a building first.')) if @view.selection.empty?
+      s=@view.sector
+      if @target && (@target[0]!=s || !objects_here.any? { |pair| pair.first==@target[1] })
+        clear_map_intent
+        return @say.call(_('That object is no longer here.'))
+      end
+      id=@target&.last
+      args=case id&.first
+      when nil then @view.aim ? [1,@view.aim] : [0]
+      when :entity,:own then [2,id[1]]
+      when :deposit,:node then [3,*id.drop(1)]
+      when :exit then [4,id[1]]
+      when :plot then [5,id[1]]
+      when :plots then [5,@seat.target_point(s,id)]
+      end
+      return @say.call(_('That object is no longer here.')) unless args && args.all? { |n| n.is_a?(Integer) }
+      origin=order_origin
+      result=@view.default_order([s,flags,*args])
+      @chosen_order=nil
+      speak_order_result(result,flags,origin) unless result==:queued
+    end
+  end
+end

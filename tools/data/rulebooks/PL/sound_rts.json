@@ -1,0 +1,187 @@
+{
+  "source": "games/sound_rts.rb",
+  "sections": [
+    {
+      "id": "settlement",
+      "title": {
+        "pl": "Pierwsza osada"
+      },
+      "paragraphs": [
+        {
+          "pl": "Strzałkami zwiedzasz mapę. Naciśnij B, żeby usłyszeć, co znajduje się w danym sektorze. Przesunięcie kursora nie porusza wojska ani nie odkrywa przeciwników. W zwykłej potyczce przegrywasz po utracie ostatniego budynku osady. Mury, bramy i wieże się nie liczą. Niektóre mapy mają własny cel."
+        },
+        {
+          "pl": "Ratusz, farma i inne pobliskie budynki mają charakterystyczne odgłosy. Gdy przesuwasz kursor, usłyszysz, po której stronie płynie rzeka. Odgłosy nie zdradzają pozycji niewidocznego przeciwnika."
+        },
+        {
+          "pl": "Aby poddać potyczkę, wybierz „Poddaj się” w menu pola bitwy. Wycofasz tylko własne wojsko; sojusznicy mogą grać dalej."
+        }
+      ]
+    },
+    {
+      "id": "economy",
+      "title": {
+        "pl": "Robotnicy i surowce"
+      },
+      "paragraphs": [
+        {
+          "pl": "E wybiera robotnika, a Alt+E znajduje bezczynnego. Jeśli w sektorze jest odpowiedni magazyn, wolni robotnicy sami zbierają surowce. Aby wybrać konkretne złoże, wskaż je Tabulatorem i naciśnij Backspace. Robotnik może odnieść ładunek do magazynu sojusznika, ale surowce nadal trafiają do ciebie. Może też naprawiać uszkodzone budynki i maszyny."
+        },
+        {
+          "pl": "Wybierz jednego lub kilku robotników, a następnie budynek i wolne miejsce pod budowę. Robotnicy pracują razem na jednym placu. Stocznia wymaga brzegu, a mur lub brama – przejścia. Gdy anulujesz budowę, odzyskasz wydane surowce. Gospodarstwo zapewnia osiem miejsc dla jednostek, a ratusz jedno. Ratusz leczy też pobliskie żywe jednostki."
+        }
+      ]
+    },
+    {
+      "id": "army",
+      "title": {
+        "pl": "Szkolenie i dowodzenie"
+      },
+      "paragraphs": [
+        {
+          "pl": "W wybiera budynek, ale nie przesuwa mapy. W koszarach znajdź jednostkę klawiszem A i naciśnij Enter, żeby ją wyszkolić. Ponów rozkaz, żeby dodać następną do kolejki. Możesz też wybrać szkolenie ciągłe. Trwa, dopóki go nie zatrzymasz; gdy zabraknie surowców lub miejsca, czeka i wznawia się samo."
+        },
+        {
+          "pl": "S wybiera twoje wojsko w sektorze, a M wysyła je w miejsce wskazane kursorem. Klawiszem A przeglądasz rozkazy, a Enterem je wydajesz. Możesz zablokować przejście, zmienić postawę jednostki lub skupić ostrzał na konkretnym widocznym przeciwniku. Jeśli ustawisz punkt zbiórki budynku na złożu, nowi robotnicy od razu zajmą się wydobyciem. Z ukończonych badań korzystają też sojusznicy."
+        },
+        {
+          "pl": "Naciśnij Ctrl+6, żeby zapisać wybrane jednostki jako oddział. Pod cyfrą 6 możesz go później wybrać. Oddział maszeruje w tempie najwolniejszego żołnierza. Jeśli jednemu z nich wydasz osobny rozkaz, odłączy się od oddziału. Nie musisz wybierać samych łuczników, żeby ich ulepszyć: inne jednostki po prostu nie wykonają tego rozkazu. Żołnierze zajęci walką najpierw ją dokończą. Jeśli chcesz ich od razu wycofać, zatwierdź rozkaz ruchu klawiszami Ctrl+Enter."
+        },
+        {
+          "pl": "Ten sam budynek szkoli jednostki i prowadzi badania po kolei. Liczenie od 0 do 10 pozwala usłyszeć postęp bieżącej pracy. Jeśli anulujesz ostatnie zamówienie, odzyskasz jego koszt."
+        },
+        {
+          "pl": "Wybierz transportowiec, żeby zabrać jednego pasażera lub cały oddział z sektora. Statek zabiera i wysadza pasażerów tylko na sąsiednim, niskim brzegu. Sterowiec może przylecieć po oddział, a do wieży wejdą tylko jednostki z jej sektora."
+        }
+      ]
+    },
+    {
+      "id": "settings",
+      "title": {
+        "pl": "Mapy, drużyny i kampania"
+      },
+      "paragraphs": [
+        {
+          "pl": "Przy tworzeniu stołu wybierasz tempo gry: dwukrotnie wolniejsze, normalne, dwukrotnie lub czterokrotnie szybsze. Jest wspólne dla wszystkich. W potyczce wybierasz też mapę, drużyny i poziom trudności. Przy normalnym tempie łatwy bot wyruszy na pierwszą wyprawę najwcześniej po czterech minutach, normalny po dwóch minutach, a trudny po 45 sekundach. Każdy może od początku bronić swojej osady."
+        },
+        {
+          "pl": "W potyczce drużynowej gospodarz może ustawić nierówne siły, np. dwóch na jednego. Po bitwie sprawdzisz straty i produkcję każdej armii. Żeby zapisać powtórkę, przejdź do stołu klawiszem F4 i naciśnij Ctrl+Shift+S. W kampanii jednoosobowej możesz też zachować misję, żeby później ją dokończyć. F9 przypomina cel; zwycięstwo odblokowuje kolejną misję."
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "title": {
+        "pl": "Skróty klawiszowe"
+      },
+      "paragraphs": [
+        {
+          "pl": "Strzałki: Przejdź o jeden sektor; z Shiftem o pięć."
+        },
+        {
+          "pl": "Tab / Shift+Tab: Wskaż następny lub poprzedni obiekt w sektorze."
+        },
+        {
+          "pl": "Ctrl+Tab / Ctrl+Shift+Tab: Przejdź do następnego lub poprzedniego celu, np. złoża albo przejścia. F4 przełącza między mapą a stołem. Przy stole Tab przechodzi między polami jak zwykle. F7 otwiera czat, a F11 odczytuje graczy bez opuszczania mapy."
+        },
+        {
+          "pl": "W / Shift+W: Wybierz następny lub poprzedni budynek, któremu można wydać rozkaz. Ctrl+W uwzględnia też budynki bez rozkazów, np. farmy."
+        },
+        {
+          "pl": "E / Shift+E: Wybierz następnego lub poprzedniego robotnika. Alt+E lub apostrof znajduje bezczynnego."
+        },
+        {
+          "pl": "Q / Shift+Q: Wybierz pojedynczą własną jednostkę lub budynek w tym sektorze."
+        },
+        {
+          "pl": "D / S / Shift+S: Wybierz robotników, wojsko albo obie grupy w bieżącym sektorze."
+        },
+        {
+          "pl": "R T Y U I O P: Wybierz piechura, łucznika, jeźdźca, machinę oblężniczą, smoka, maga lub statek. Z Shiftem przeglądasz wstecz."
+        },
+        {
+          "pl": "F G H J K L ;: Wybierz w sektorze całą grupę danego rodzaju, w tej samej kolejności."
+        },
+        {
+          "pl": "1–5 / Ctrl+1–5: Wybierz wszystkie pasujące jednostki, połowę, jedną trzecią, czwartą lub piątą. Z Ctrl wybierasz je z całej mapy."
+        },
+        {
+          "pl": "0: Zostaw zaznaczoną tylko jedną jednostkę."
+        },
+        {
+          "pl": "6–9: Przywołaj grupę. Ctrl z jej numerem zapisuje grupę, a Shift dodaje do niej zaznaczone jednostki."
+        },
+        {
+          "pl": "A / Shift+A: Przeglądaj rozkazy w obu kierunkach. Przy niedostępnych usłyszysz wymagania. Ctrl+A i Ctrl+Shift+A przeglądają tylko niedostępne."
+        },
+        {
+          "pl": "Enter: Wydaj wybrany rozkaz. Jeśli nie wybierzesz rozkazu, przejmiesz kontrolę nad własną jednostką wskazaną kursorem."
+        },
+        {
+          "pl": "Shift+Enter: Dodaj wybrany rozkaz po obecnym. Nowy zwykły rozkaz zastępuje kolejkę."
+        },
+        {
+          "pl": "Ctrl+Enter / Ctrl+Shift+Enter: Wydaj rozkaz z pierwszeństwem, a z Shiftem dodaj go do kolejki. Te same modyfikatory z Backspace dotyczą domyślnego rozkazu dla wskazanego obiektu."
+        },
+        {
+          "pl": "Alt+R ponownie wybiera ostatni rozkaz. Alt+G go powtarza, a Shift+Alt+G dodaje do kolejki. Jeśli rozkaz wymaga celu, wskaż go i naciśnij Enter."
+        },
+        {
+          "pl": "Backspace: Wydaj rozkaz odpowiedni dla wskazanego celu. Robotnik zbiera surowce ze złoża lub naprawia uszkodzony budynek, a żołnierz blokuje przejście. Jeśli nie wskażesz obiektu, jednostki ruszą do kursora. Możesz najpierw wskazać cel, a dopiero potem wybrać jednostki."
+        },
+        {
+          "pl": "M / Shift+M: Wyślij zaznaczone jednostki do sektora; z Shiftem dodaj punkt trasy."
+        },
+        {
+          "pl": "Spacja: Przenieś odsłuch do wybranej jednostki lub grupy. Sam wybór wojska, budynku czy zapisanej grupy nie przesuwa odsłuchu. V odczytuje zdrowie, a B opisuje pole pod kursorem."
+        },
+        {
+          "pl": "Z / X / C: Sprawdź złoto, drewno lub miejsca w mieszkaniach."
+        },
+        {
+          "pl": "Shift+B / Shift+K: Znajdź jednostkę lub budynek albo sprawdź koszty i wymagania."
+        },
+        {
+          "pl": "Home / End lub plus i minus na klawiaturze numerycznej zmieniają głośność pola bitwy. Spacja odnajduje zaznaczenie. Shift+Home śledzi jednostkę z północą u góry. Ctrl+Spacja pozwala słuchać z jej perspektywy. Strzałkami w lewo i w prawo obracasz się, a Esc wraca na mapę."
+        },
+        {
+          "pl": "F8 / F9: Zwiedź wnętrze sektora albo przypomnij sobie cel gry."
+        },
+        {
+          "pl": "F5 / F6: Odczytaj poprzedni lub następny alarm."
+        },
+        {
+          "pl": "Page Down / Page Up: Przeglądaj sektory, które teraz widzisz. Z Shiftem przeglądasz znane złoża, z Ctrl widocznych przeciwników, a z Altem nierozpoznane sektory."
+        },
+        {
+          "pl": "Ctrl+Q / Ctrl+Shift+Q: Znajdź jednostkę na całej mapie. Ukośnik odwrotny wybiera wskazaną własną jednostkę. Alt+W znajduje budynek, który nie pracuje."
+        },
+        {
+          "pl": "Ctrl+E lub Ctrl+D wybiera wszystkich robotników. Alt+D wybiera bezczynnych w tym sektorze, a Ctrl+Alt+D, Ctrl+Alt+E lub Ctrl+apostrof – na całej mapie. Sam apostrof wybiera jednego bezczynnego robotnika. Alt+Shift+E wybiera poprzedniego."
+        },
+        {
+          "pl": "Ctrl z klawiszami R T Y U I O P lub F G H J K L i średnikiem wybiera wszystkie jednostki danego rodzaju na mapie. Ctrl+S wybiera całe wojsko. Shift+S lub Alt+S wybiera wojsko i robotników w sektorze; dodaj Ctrl, żeby wybrać ich na całej mapie."
+        },
+        {
+          "pl": "Alt+A podaje litery dostępnych rozkazów. Naciśnij literę, żeby wybrać rozkaz. Esc anuluje wybór bez wydawania rozkazu. Sam Ctrl przypomina, jaki obiekt lub sektor wskazujesz."
+        },
+        {
+          "pl": "Ctrl+strzałki przesuwają kursor przez przeszkody bez poruszania wojska. Dodaj Shift, żeby przejść o pięć sektorów. F3 odczytuje czas bitwy, Ctrl+F3 włącza lub wyłącza sygnał co minutę, a Ctrl+Shift+F3 sygnał każdego kroku symulacji."
+        },
+        {
+          "pl": "F1 otwiera pomoc dla pola bitwy. F2 lub Shift+F1 czyta poprzednią wskazówkę. F10 lub Ctrl+C otwiera menu mapy. Sam Shift lub Alt przerywa odczyt przeglądanego alarmu."
+        },
+        {
+          "pl": "Ctrl+F1: Otwórz zasady gry."
+        }
+      ]
+    }
+  ],
+  "option_chapters": {
+    "mode": "settings",
+    "map": "settings",
+    "difficulty": "settings",
+    "team_size": "settings",
+    "speed": "settings"
+  }
+}

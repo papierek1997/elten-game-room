@@ -135,7 +135,8 @@ class GameRoomLiveSessionStore
         end
         same_user?(sender, owner) && same_user?(actor, owner) && positive_integer?(data["session_id"]) &&
           [true, false].include?(data["frozen"]) &&
-          (!data.key?('reason') || (data['aborted'] == true && data['reason'] == 'not_enough_players')) &&
+          (!data.key?('reason') || (data['aborted'] == true && GameRoomEventProtocol.valid_interruption_reason?(
+            data['reason'], @starts[data['session_id']]&.packet&.dig('data', 'game')))) &&
           (!data.key?("aborted") || (data["aborted"] == true && data["frozen"] == true))
       when "game_action"
         valid_game_action_record?(sender, actor, data, owner, ledger: ledger, sequence: sequence,

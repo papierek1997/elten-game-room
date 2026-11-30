@@ -35,7 +35,7 @@ class GameRoomLiveSessionStore
   PRIVATE_CARDS_DISCOVERY_PROTOCOL = 9
   DISCOVERY_BYTES = 1024
   MAX_OPTIONS_BYTES = 8192
-  MAX_CAPACITY = 8
+  MAX_CAPACITY = GameRoomTableControl::MAX_SEATS
   STACK_ENTRIES = 4_096
   STACK_ENTRY_BYTES = 16_384
   ARCHIVE_EVENTS_PER_RECORD = 10
@@ -213,7 +213,7 @@ class GameRoomLiveSessionStore
     end
   end
 
-  def create_room(name:, game:, owner:, game_options:, capacity: MAX_CAPACITY, private_table: false, resume_save_id: nil, bot_count: 0, bot_names: nil, tournament_match: nil, stack_entries: STACK_ENTRIES, creation_guard: nil)
+  def create_room(name:, game:, owner:, game_options:, capacity: GameRoomTableControl::DEFAULT_LIMIT, private_table: false, resume_save_id: nil, bot_count: 0, bot_names: nil, tournament_match: nil, stack_entries: STACK_ENTRIES, creation_guard: nil)
     unless stack_entries.is_a?(Integer) && stack_entries.between?(STACK_ENTRIES, 32_768)
       raise ArgumentError, "Invalid session history capacity"
     end
@@ -221,7 +221,7 @@ class GameRoomLiveSessionStore
     account = invitation_account_identity
     raise GameRoomNetworkErrors::GamePaused, 'Room creation account changed' unless same_user?(account.last, owner)
     table_id = unused_identifier
-    maximum = bounded_capacity(capacity)
+    maximum = [bounded_capacity(capacity), GameRoomTableControl.seat_limit(game)].min
     offline = @local_view && endpoint.respond_to?(:offline?) && endpoint.offline?
     metadata = {
       "kind" => KIND,
@@ -772,7 +772,7 @@ class GameRoomLiveSessionStore
   end
 
   def abort_game(session, reason: nil)
-    raise ArgumentError, 'Invalid interruption reason' unless reason == nil || reason == 'not_enough_players'
+    raise ArgumentError, 'Invalid interruption reason' unless reason.nil? || GameRoomEventProtocol.valid_interruption_reason?(reason,session['game'])
     table_id = table_identifier(session["table_id"])
     id = session["__id"].to_i
     ensure_current(table_id, force: true)

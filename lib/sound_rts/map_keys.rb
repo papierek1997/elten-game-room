@@ -1,0 +1,198 @@
+# frozen_string_literal: true
+require_relative '../game_room_localization'
+require_relative '../context_help'
+
+module GameRoomRTS
+  # The native Form handles Tab before giving the focused grid an update.
+  # Tab (including Ctrl+Tab) belongs to the map. F4 traverses table
+  # switches between map and ordinary table controls without rebuilding either.
+  module MapTabRouting
+    # The native quick action dispatcher runs before Form#update. Let only
+    # the map's own handler run its F keys; global bindings return in chat.
+    MAP_FUNCTION_KEYS=[1,-1,2,3,4,-4,5,6,7,8,9,10,11,15,-15].freeze
+    MAP_KEY_HANDLED=GameRoomUI::HotkeyAction.new(-> {}).freeze
+    def game_room_hotkey_action(key)
+      return MAP_KEY_HANDLED if key==4 && !game_room_background_help? && fields.any? { |f| f.is_a?(MapGrid) }
+      return MAP_KEY_HANDLED if fields[index].is_a?(MapGrid) && !game_room_background_help? && MAP_FUNCTION_KEYS.include?(key)
+      super
+    end
+    def update
+      g=fields[index]
+      active=!game_room_background_help?
+      toggle=active && (keyboard_binding_pressed?([115],first:true) || keyboard_binding_pressed?([115,:shift],first:true))
+      if g.is_a?(MapGrid) && active
+        @rts_escape_owned=g.escape_context? && keyboard_binding_pressed?([27])
+        g.table_field_request=:chat if keyboard_binding_pressed?([118],first:true)
+        g.table_field_request=:players if keyboard_binding_pressed?([122],first:true)
+      end
+      super
+      return unless toggle || (g.is_a?(MapGrid) && g.table_field_request)
+      names=fields.compact
+      if toggle
+        map=g.is_a?(MapGrid) ? g : names.find { |f| f.is_a?(MapGrid) }
+        return unless map
+        if g.equal?(map)
+          target=@rts_last_table_field if names.include?(@rts_last_table_field)
+          target ||= rts_chat_field(names) || names.find { |f| f!=map }
+        else
+          @rts_last_table_field=g
+          target=map
+        end
+      elsif g.is_a?(MapGrid) && (want=g.table_field_request)
+        g.table_field_request=nil
+        if want==:players
+          players=names.find { |f| f.is_a?(ListBox) && !f.is_a?(MapGrid) }
+          players ? g.trigger(:read_players,players.options.join(', ')) : g.trigger(:field_unavailable)
+          return
+        end
+        target=rts_chat_field(names)
+      else
+        return
+      end
+      return g.trigger(:field_unavailable) unless target
+      self.index=fields.index(target)
+      focus
+    ensure
+      @rts_escape_owned=nil
+    end
+    def rts_chat_field(names)
+      names.find { |f| f.is_a?(EditBox) && (f.flags.to_i & EditBox::Flags::ReadOnly).zero? }
+    end
+    private :rts_chat_field
+    # ShortcutFormBehavior normally gives the table first refusal on every
+    # key it registered. On this field the map owns its exact chords; F4
+    # restores normal table shortcuts, including Ctrl+T, in the other fields.
+    def key_processed(key)
+      field=fields[index]
+      return true if field.is_a?(MapGrid) && !game_room_background_help? && field.owns_map_chord?(key)
+      super
+    end
+    def main_shortcut_pressed?(key,**flags)
+      return false if key.to_s.downcase=='j' && fields[index].is_a?(MapGrid) &&
+        keyboard_binding_pressed?([0x4a,:control])
+      super
+    end
+    def key_pressed?(key, **flags)
+      return false if key==:key_escape && @rts_escape_owned
+      if key==9 && fields[index].is_a?(MapGrid)
+        return false if raw_key_pressed?(9)
+      end
+      return false if key==:key_enter && fields[index].is_a?(MapGrid)
+      super
+    end
+    private :key_pressed?
+  end
+
+  module MapKeys
+    using GameRoomLocalization::Translations
+    private
+    def bind_map_keys
+      bind=->(source,action){ @grid.bind_action(action,key:source) }
+      tips=[]
+      tip=->(keys,label){ tips<<GameRoomContextHelp.shortcut_tip(keys,label) }
+      pair=->(key,action,reverse,keys,description){
+        bind.call(key,action);bind.call([key,:shift],reverse);tip.call(keys,description)
+      }
+      single=->(key,action,keys,description){bind.call(key,action);tip.call(keys,description)}
+      pair.call(:tab,:next_object,:previous_object,'Tab / Shift+Tab',_('Browse objects in this sector'))
+      bind.call([:tab,:control],:useful_target);bind.call([:tab,:control,:shift],:previous_useful)
+      tip.call('Ctrl+Tab / Ctrl+Shift+Tab',_('Browse useful targets'))
+      tip.call('F4',_('Switch between the battle map and table controls'))
+      pair.call(:w,:buildings,:previous_building,'W / Shift+W',_('Select a building'))
+      single.call([:w,:control],:all_buildings,'Ctrl+W',_('Include buildings without orders'))
+      single.call([:w,:option],:idle_building,'Alt+W',_('Select an idle building'))
+      pair.call(:e,:worker_one,:worker_prev,'E / Shift+E',_('Select one worker'))
+      single.call([:e,:option],:idle,'Alt+E',_('Next idle worker'))
+      bind.call([:e,:option,:shift],:idle_prev)
+      bind.call(0xDE,:idle)
+      bind.call([0xDE,:control],:all_idle);bind.call([:e,:control,:option],:all_idle);bind.call([:d,:control,:option],:all_idle)
+      tip.call("Ctrl+Alt+E / Ctrl+Alt+D / Ctrl+'",_('Select all idle workers'))
+      tip.call("'",_('Next idle worker'))
+      pair.call(:q,:local_one,:local_prev,'Q / Shift+Q',_('Select one unit here'))
+      bind.call([:q,:control],:any_one);bind.call([:q,:control,:shift],:any_prev)
+      tip.call('Ctrl+Q / Ctrl+Shift+Q',_('Select one unit anywhere'))
+      single.call(0xDC,:command_object,'\\',_('Take control of the indicated unit'))
+      single.call(:d,:local_workers,'D',_('Select workers in this sector'))
+      single.call([:d,:option],:local_idle,'Alt+D',_('Select idle workers in this sector'))
+      bind.call([:d,:control],:all_workers);bind.call([:e,:control],:all_workers)
+      tip.call('Ctrl+D / Ctrl+E',_('Select all workers'))
+      single.call(:s,:local_troops,'S',_('Select troops in this sector'))
+      single.call([:s,:shift],:local_all,'Shift+S',_('Select workers and troops here'))
+      bind.call([:s,:option],:local_all);bind.call([:s,:control],:all_troops)
+      bind.call([:s,:control,:shift],:all_mobile);bind.call([:s,:control,:option],:all_mobile)
+      tip.call('Ctrl+S',_('Select all troops'))
+      tip.call('Ctrl+Shift+S / Ctrl+Alt+S',_('Select all workers and troops'))
+      types=%i[r t y u i o p]
+      local=[:f,:g,:h,:j,:k,:l,0xBA]
+      types.each_with_index do |key,i|
+        bind.call(key,:"one_type#{i}");bind.call([key,:shift],:"prev_type#{i}");bind.call(local[i],:"local_type#{i}")
+        bind.call([key,:control],:"global_type#{i}");bind.call([local[i],:control],:"global_type#{i}")
+      end
+      tip.call('R T Y U I O P',_('Select one soldier by type; Shift goes back'))
+      tip.call('F G H J K L ;',_('Select all local units of the corresponding type'))
+      tip.call('Ctrl+R T Y U I O P / Ctrl+F G H J K L ;',_('Select that unit type across the map'))
+      pair.call(:a,:next_order,:prev_order,'A / Shift+A',_('Browse orders for the selection'))
+      bind.call([:a,:control],:next_unavailable);bind.call([:a,:control,:shift],:prev_unavailable)
+      tip.call('Ctrl+A / Ctrl+Shift+A',_('Browse unavailable orders'))
+      single.call(:enter,:validate,'Enter',_('Give the chosen order or take control of the indicated unit'))
+      single.call([:enter,:shift],:queue_order,'Shift+Enter',_('Add the chosen order to the queue'))
+      bind.call([:enter,:control],:force_order);bind.call([:enter,:control,:shift],:force_queue)
+      tip.call('Ctrl+Enter / Ctrl+Shift+Enter',_('Give a priority order now or add it to the queue'))
+      single.call(8,:use_target,'Backspace',_('Use the selected object or move to this sector'))
+      bind.call([8,:shift],:queue_default);bind.call([8,:control],:force_default);bind.call([8,:control,:shift],:force_queue_default)
+      tip.call('Shift+Backspace',_('Queue the default order for the target'))
+      tip.call('Ctrl+Backspace / Ctrl+Shift+Backspace',_('Give or queue the default order with priority'))
+      single.call([:r,:option],:repeat_order,'Alt+R',_('Select the last order again'))
+      single.call([:a,:option],:pick_mnemonic,'Alt+A',_('Choose an order by letter'))
+      bind.call([:g,:option],:repeat_now);bind.call([:g,:option,:shift],:repeat_queue)
+      tip.call('Alt+G / Alt+Shift+G',_('Repeat an order, or queue it; targeted orders still need a target'))
+      single.call(:space,:unit_status,'Space',_('Locate and inspect the selection'))
+      single.call(:v,:health,'V',_('Health of the selection'))
+      single.call(:b,:inspect,'B',_('Inspect this sector'))
+      single.call([:b,:shift],:directory,'Shift+B',_('Find a unit or building'))
+      single.call([:k,:shift],:plans,'Shift+K',_('Costs and requirements'))
+      single.call(:z,:gold,'Z',_('Gold'));single.call(:x,:wood,'X',_('Timber'));single.call(:c,:housing,'C',_('Housing'))
+      single.call(:m,:move,'M',_('Move here'))
+      single.call([:m,:shift],:waypoint,'Shift+M',_('Add this sector to the route'))
+      bind.call(:home,:louder);bind.call(107,:louder);bind.call(:end,:quieter);bind.call(109,:quieter)
+      tip.call('Home / End / Num+ / Num−',_('Adjust battlefield sound volume'))
+      single.call([:home,:shift],:follow,'Shift+Home',_('Follow the selected unit'))
+      single.call([:space,:control],:immersion,'Ctrl+Space',_('Listen from the selected unit'))
+      single.call(27,:escape_map,'Esc',_('Cancel the current order, view or target'))
+      single.call(:f3,:battle_clock,'F3',_('Elapsed battle time'))
+      single.call([:f3,:control],:toggle_bell,'Ctrl+F3',_('Toggle the minute bell'))
+      single.call([:f3,:control,:shift],:toggle_tick,'Ctrl+Shift+F3',_('Toggle audible simulation ticks'))
+      bind.call(:f1,:help_next);bind.call(113,:help_back);bind.call([:f1,:shift],:help_back)
+      tip.call('F1 / Shift+F1 / F2',_('Keyboard help'))
+      bind.call(121,:battle_menu);bind.call([:c,:control],:battle_menu)
+      tip.call('F10 / Ctrl+C',_('Open the battle menu'))
+      tip.call('F7 / F11',_('Open chat or hear the names of the players'))
+      tip.call('Ctrl',_('Examine the indicated object or sector'))
+      single.call(:f8,:zoom,'F8',_('Explore inside the sector'))
+      single.call(:f9,:objective,'F9',_('Current objective'))
+      single.call(:f5,:older_alert,'F5',_('Previous alert'));single.call(:f6,:newer_alert,'F6',_('Next alert'))
+      @landmarks=[
+        [:page_down,:page_up,:scouted,'Page Down / Page Up',_('Visible sectors')],
+        [[:page_down,:shift],[:page_up,:shift],:resources,'Shift+Page Down / Page Up',_('Known deposits')],
+        [[:page_down,:control],[:page_up,:control],:enemy,'Ctrl+Page Down / Page Up',_('Visible enemies')],
+        [[:page_down,:option],[:page_up,:option],:unexplored,'Alt+Page Down / Page Up',_('Unexplored sectors')]]
+      @landmarks.each do |forward,back,kind,keys,name|
+        bind.call(forward,:"next_#{kind}");bind.call(back,:"prev_#{kind}");tip.call(keys,name)
+      end
+      (1..5).each do |n|
+        bind.call(n.to_s,:"portion#{n}");bind.call([n.to_s,:control],:"global_portion#{n}")
+      end
+      tip.call('1–5',_('Group matching units here: all, half, a third, a quarter or a fifth'))
+      tip.call('Ctrl+1–5',_('Group that share across the map'))
+      single.call('0',:ungroup,'0',_('Keep one unit from the selection'))
+      (6..9).each do |n|
+        bind.call(n.to_s,:"group#{n}");bind.call([n.to_s,:control],:"store#{n}");bind.call([n.to_s,:shift],:"extend#{n}")
+      end
+      tip.call('Ctrl+6–9',_('Save the selection as a group'))
+      tip.call('6–9',_('Select a saved group'))
+      tip.call('Shift+6–9',_('Add the selection to a group'))
+      tip.call('Ctrl+arrows / Ctrl+Shift+arrows',_('Explore across blocked passages without moving units'))
+      [_('Arrows: explore one sector.'), _('Shift+arrows: move the map cursor five sectors.'), *tips].each { |s| @grid.add_tip(s) }
+    end
+  end
+end

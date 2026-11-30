@@ -1,0 +1,187 @@
+{
+  "source": "games/sound_rts.rb",
+  "sections": [
+    {
+      "id": "settlement",
+      "title": {
+        "es": "Tu primer asentamiento"
+      },
+      "paragraphs": [
+        {
+          "es": "Explora el mapa con las flechas. Pulsa B para saber qué hay en el sector. Mover el cursor no desplaza a las tropas ni descubre enemigos. En una escaramuza normal pierdes al quedarte sin edificios en tu asentamiento. Las murallas, puertas y torres no cuentan. Algunos mapas tienen un objetivo propio."
+        },
+        {
+          "es": "El ayuntamiento, la granja y otros edificios cercanos tienen sonidos propios. Al mover el cursor puedes oír a qué lado está el río. Los sonidos no revelan enemigos que no estén a la vista."
+        },
+        {
+          "es": "Para rendirte en una escaramuza, elige Rendirse en el menú del campo de batalla. Solo se retira tu ejército; tus aliados pueden seguir jugando."
+        }
+      ]
+    },
+    {
+      "id": "economy",
+      "title": {
+        "es": "Trabajadores y suministros"
+      },
+      "paragraphs": [
+        {
+          "es": "E selecciona un trabajador y Alt+E busca uno libre. Si en el sector hay un almacén adecuado, los trabajadores libres recogen recursos por su cuenta. Para elegir un yacimiento, señálalo con Tab y pulsa Retroceso. Pueden descargar en un almacén aliado sin ceder los recursos. También reparan edificios y máquinas."
+        },
+        {
+          "es": "Selecciona uno o varios trabajadores, elige un edificio y señala un solar libre. Todos trabajarán en la misma obra. Un astillero necesita una orilla; una muralla o una puerta, un paso. Si cancelas la construcción, recuperas los recursos. Una granja aporta ocho plazas de población y un ayuntamiento aporta una. El ayuntamiento también cura a las unidades vivas cercanas."
+        }
+      ]
+    },
+    {
+      "id": "army",
+      "title": {
+        "es": "Entrenar y dirigir tropas"
+      },
+      "paragraphs": [
+        {
+          "es": "W selecciona un edificio sin mover el mapa. En el cuartel, busca la unidad con A y pulsa Intro para entrenarla. Repite la orden para añadir otra a la cola. También puedes elegir el entrenamiento continuo: si faltan recursos o alojamiento, se interrumpe y se reanuda en cuanto vuelven a estar disponibles."
+        },
+        {
+          "es": "S selecciona tus tropas del sector y M las envía al cursor. Recorre las órdenes con A y confirma con Intro. Puedes bloquear un paso, cambiar la actitud de una unidad o concentrar el fuego en un enemigo visible. Si fijas el punto de reunión de un edificio en un yacimiento, los nuevos trabajadores irán allí a recoger recursos. Los aliados comparten las investigaciones terminadas."
+        },
+        {
+          "es": "Pulsa Ctrl+6 para guardar las unidades seleccionadas como grupo y 6 para volver a seleccionarlo. El grupo avanza al paso de su unidad más lenta. Si le das una orden por separado a un soldado, este abandona el grupo. No hace falta seleccionar solo a los arqueros para mejorarlos: las demás unidades no ejecutarán esa orden. Las tropas que estén combatiendo esperarán a que termine el combate antes de moverse. Para retirarlas de inmediato, confirma la orden de movimiento con Ctrl+Intro."
+        },
+        {
+          "es": "Un edificio no puede entrenar unidades e investigar al mismo tiempo. La cuenta del 0 al 10 indica cuánto ha avanzado la tarea en curso. Si cancelas el último encargo, recuperas su coste."
+        },
+        {
+          "es": "Selecciona un transporte para recoger a un pasajero o a todas las unidades de un sector. Los barcos solo pueden embarcar y desembarcar en una orilla baja contigua. Una aeronave puede ir a buscar a sus pasajeros; una torre solo puede acoger unidades de su sector."
+        }
+      ]
+    },
+    {
+      "id": "settings",
+      "title": {
+        "es": "Mapas, equipos y campaña"
+      },
+      "paragraphs": [
+        {
+          "es": "Al crear la mesa eliges la velocidad para todos: media, normal, doble o cuádruple. En una escaramuza también eliges mapa, equipos y dificultad. A velocidad normal, el rival fácil espera al menos cuatro minutos antes de salir de expedición; el normal, dos minutos, y el difícil, 45 segundos. Todos pueden defender su asentamiento desde el principio."
+        },
+        {
+          "es": "En una escaramuza por equipos, el anfitrión puede organizar bandos desiguales, por ejemplo dos contra uno. Al terminar puedes consultar las bajas y la producción de cada ejército. Para guardar la repetición, vuelve a la mesa con F4 y pulsa Ctrl+Mayús+S. En la campaña también puedes guardar una misión para continuarla más tarde. F9 recuerda el objetivo; la victoria desbloquea la siguiente misión."
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "title": {
+        "es": "Atajos de teclado"
+      },
+      "paragraphs": [
+        {
+          "es": "Flechas: Avanza un sector, o cinco con Mayús."
+        },
+        {
+          "es": "Tab / Shift+Tab: Recorre los objetos del sector en ambos sentidos."
+        },
+        {
+          "es": "Ctrl+Tab / Ctrl+Mayús+Tab: Recorre objetivos útiles, como yacimientos y pasos. F4 alterna entre el mapa y la mesa. En la mesa, Tab cambia de campo como de costumbre. F7 abre el chat y F11 lee los nombres de los jugadores sin salir del mapa."
+        },
+        {
+          "es": "W / Shift+W: Selecciona el edificio siguiente o anterior al que puedas dar órdenes. Ctrl+W incluye también edificios sin órdenes, como las granjas."
+        },
+        {
+          "es": "E / Shift+E: Selecciona el trabajador siguiente o el anterior. Alt+E o el apóstrofo busca uno desocupado."
+        },
+        {
+          "es": "Q / Shift+Q: Selecciona una unidad o un edificio propio en este sector."
+        },
+        {
+          "es": "D / S / Shift+S: Selecciona los trabajadores del sector, sus tropas o ambos grupos."
+        },
+        {
+          "es": "R T Y U I O P: Selecciona un infante, arquero, jinete, arma de asedio, dragón, mago o barco. Con Mayús recorres la lista hacia atrás."
+        },
+        {
+          "es": "F G H J K L ;: Selecciona el grupo local del tipo correspondiente, en el mismo orden."
+        },
+        {
+          "es": "1–5 / Ctrl+1–5: Selecciona todas las unidades del mismo tipo, la mitad, un tercio, un cuarto o un quinto. Con Ctrl se tienen en cuenta las de todo el mapa."
+        },
+        {
+          "es": "0: Conserva una sola unidad de la selección."
+        },
+        {
+          "es": "6–9: Recupera un grupo. Ctrl con su número lo guarda; Mayús añade la selección al grupo."
+        },
+        {
+          "es": "A / Shift+A: Recorre las órdenes en ambos sentidos. En las no disponibles oirás los requisitos. Ctrl+A y Ctrl+Mayús+A recorren sólo las no disponibles."
+        },
+        {
+          "es": "Intro: Da la orden seleccionada. Si no has elegido una orden, toma el mando de la unidad propia señalada por el cursor."
+        },
+        {
+          "es": "Shift+Enter: Añade la orden elegida a la cola. Dar una orden normal sustituye la cola anterior."
+        },
+        {
+          "es": "Ctrl+Enter / Ctrl+Shift+Enter: Da la orden con prioridad o añádela a la cola con Mayús. Con Retroceso, los mismos modificadores se aplican a la orden predeterminada."
+        },
+        {
+          "es": "Alt+R vuelve a seleccionar la última orden. Alt+G la repite y Mayús+Alt+G la añade a la cola. Si necesita un objetivo, señálalo y pulsa Intro."
+        },
+        {
+          "es": "Retroceso: Da la orden que corresponde al objetivo. Un trabajador recoge recursos en un yacimiento o repara un edificio dañado; un soldado bloquea un paso. Sin un objeto seleccionado, las unidades se mueven al cursor. Puedes señalar el objetivo antes de seleccionar las unidades."
+        },
+        {
+          "es": "M / Shift+M: Envía las unidades seleccionadas al sector; con Mayús, añade un punto a la ruta."
+        },
+        {
+          "es": "Espacio: Lleva el punto de escucha a la unidad o al grupo seleccionado. Elegir tropas, edificios o grupos guardados no cambia desde dónde escuchas. V lee la salud y B describe el sector del cursor."
+        },
+        {
+          "es": "Z / X / C: Consulta el oro, la madera o el alojamiento."
+        },
+        {
+          "es": "Shift+B / Shift+K: Busca una unidad o un edificio, o consulta costes y requisitos."
+        },
+        {
+          "es": "Inicio / Fin, o más y menos del teclado numérico, ajustan el volumen del campo de batalla. Espacio localiza la selección. Mayús+Inicio sigue a la unidad con el norte fijo. Ctrl+Espacio permite escuchar desde su posición; gira con las flechas izquierda y derecha y vuelve al mapa con Esc."
+        },
+        {
+          "es": "F8 / F9: Explora el interior del sector o escucha el objetivo."
+        },
+        {
+          "es": "F5 / F6: Escucha el aviso anterior o el siguiente."
+        },
+        {
+          "es": "Page Down / Page Up: Recorre los sectores que puedes ver ahora. Mantén Mayús para buscar yacimientos conocidos, Ctrl para enemigos visibles o Alt para sectores sin explorar."
+        },
+        {
+          "es": "Ctrl+Q / Ctrl+Mayús+Q selecciona una unidad en cualquier parte del mapa. La barra inversa selecciona la unidad propia señalada. Alt+W busca un edificio inactivo."
+        },
+        {
+          "es": "Ctrl+E o Ctrl+D selecciona a todos los trabajadores. Alt+D selecciona a los desocupados del sector; Ctrl+Alt+D, Ctrl+Alt+E o Ctrl+apóstrofo los selecciona en todo el mapa. El apóstrofo selecciona a uno y Alt+Mayús+E al anterior."
+        },
+        {
+          "es": "Mantén Ctrl y pulsa R T Y U I O P o F G H J K L y punto y coma para seleccionar las tropas de ese tipo en todo el mapa. Ctrl+S selecciona todo el ejército. Mayús+S o Alt+S selecciona a trabajadores y tropas del sector; añade Ctrl para abarcar todo el mapa."
+        },
+        {
+          "es": "Alt+A anuncia las letras de las órdenes disponibles. Pulsa una letra para seleccionar la orden. Esc cancela la selección sin dar la orden. Ctrl solo describe el objeto señalado o el sector."
+        },
+        {
+          "es": "Ctrl+flechas mueve el cursor más allá de un obstáculo sin mover tropas. Añade Mayús para avanzar cinco sectores. F3 anuncia el tiempo de batalla; Ctrl+F3 activa o desactiva la señal de minuto y Ctrl+Mayús+F3 el sonido de los pasos de simulación."
+        },
+        {
+          "es": "F1 abre la ayuda del campo de batalla; F2 o Mayús+F1 lee el consejo anterior. F10 o Ctrl+C abre el menú del mapa. Pulsa Mayús o Alt sin otra tecla para interrumpir la lectura de una alerta del historial."
+        },
+        {
+          "es": "Ctrl+F1: Abre las reglas del juego."
+        }
+      ]
+    }
+  ],
+  "option_chapters": {
+    "mode": "settings",
+    "map": "settings",
+    "difficulty": "settings",
+    "team_size": "settings",
+    "speed": "settings"
+  }
+}

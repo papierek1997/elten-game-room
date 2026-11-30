@@ -1,0 +1,20 @@
+Recordings for the SoundRTS adaptation in Power Games
+
+Source: https://github.com/soundmud/soundrts
+Revision: f3bd98384fb991e17b55e2f40bf31bf9e1f14989
+Source paths: mods/soundpack/ui/effects (47 recordings, all included)
+and res/ui/effects (additional recordings used only where there is no modded cue,
+including the original positional target marker, effect 1003).
+The production counts (6000–6010 and 6100–6110), acknowledgements
+(1194–1196), building completion (1100, 1200) and unit losses (1309, 1310)
+come from res/ui/actor and the cs, es and ru actor banks.
+There is no separate Polish recording of the production counts in this
+revision; it uses the original default actor. The locale prefixes in the
+Power Games asset IDs keep different recordings of one line distinct.
+All recordings were encoded as Opus without trimming or level changes.
+
+The Power Games maintainer confirmed on 2026-11-24 that they have permission
+to distribute these recordings in Power Games. This does not grant others a
+general permission to redistribute them independently. SoundRTS's BSD notice
+for its Python code is not a licence for the sound recordings. See the source
+project's README.txt for its credits and notices.

@@ -1,0 +1,183 @@
+# frozen_string_literal: true
+require_relative 'base'
+
+module GameRoomGames
+  class SoundRTS < Base
+    using GameRoomLocalization::Translations
+    include PublicHistoryAnnouncements
+    BEGIN_ACTION = 'rts_begin'
+    HANDOFF_ACTION = 'rts_referee'
+    END_ACTION = 'rts_result'
+    SKIRMISH = ->(options) { options['mode'] != 'campaign' }
+
+    def id; 'sound_rts'; end
+    def name; 'SoundRTS'; end
+    def short_description; _('Build a settlement, train an army and command it by sound.'); end
+    def maximum_players; 16; end
+    def supports_bots?; true; end
+    def supports_bot_move_delay?; false; end
+    def background_client?; true; end
+    def audio_game?; true; end
+    def recording_audio_kind; 'sound_rts'; end
+    def player_spatial_audio?; true; end
+    def supports_saved_games?; false; end
+    def shortcut_features; []; end
+    def tournament_execution_kind; :realtime; end
+    def tournament_capabilities(options: {}); super.merge(player_counts: [].freeze).freeze; end
+    def rule_sections; generated_rule_sections; end
+    def assignment_type(size)
+      return super unless size==1
+      require_relative '../lib/sound_rts/alliances'
+      GameRoomRTS::Alliances
+    end
+    def team_size(options, player_count:); normalize_options(options)['team_size']; end
+    def option_definitions
+      require_relative '../lib/sound_rts/map_catalog'
+      [
+        choice('mode', _('Game mode'), [['skirmish', _('Skirmish')], ['campaign', _('Campaign')]]),
+        choice('map', _('Battle map'), GameRoomRTS::MapCatalog.choices(maximum_players), SKIRMISH),
+        choice('speed', _('Game speed'), [[0.5,_('Slow (0.5×)')],[1,_('Normal (1×)')],
+          [2,_('Fast (2×)')],[4,_('Very fast (4×)')]], nil, default:1),
+        choice('difficulty', _('Computer opponents'), [['easy', _('Easy')], ['normal', _('Normal')],
+          ['hard', _('Hard')]], SKIRMISH),
+        choice('team_size', _('Teams'), [[0, _('Free for all')], [2, _('Teams of two')], [1, _('Custom alliances')]], SKIRMISH)
+      ]
+    end
+    def notification_option_keys(_options); %w[map speed team_size]; end
+    def notification_variant(options)
+      %w[map speed team_size].filter_map { |key| notification_choice(options,key) }.join(', ')
+    end
+    def options_error(options, player_count: nil)
+      return if !player_count || options['mode']=='campaign'
+      require_relative '../lib/sound_rts/map_index'
+      range=GameRoomRTS::OriginalLayouts::SEATS[options['map']]
+      return _('Choose a battle map.') unless range
+      lo,hi=range
+      return _('This map is for %{min} to %{max} players.') % {min:lo,max:[hi,maximum_players].min} unless player_count.between?(lo,hi)
+      if options['team_size']==2 && (player_count<4 || player_count.odd?)
+        _('Teams of two need an even number of players and at least two teams.')
+      end
+    end
+    def build_table_preparation(program)
+      require_relative '../lib/sound_rts/table_preparation'
+      GameRoomRTS::TablePreparation.new(program,self)
+    end
+    def build_client(program, **services)
+      require_relative '../lib/sound_rts/client'
+      GameRoomRTS::Client.new(program,self,**services.slice(:clock, :channel_factory))
+    end
+    def participant_replacement_error(replay, **)
+      _('Players keep their armies until the battle ends.') if replay && !replay.finished?
+    end
+    def surface_spec(_replay, _viewer)
+      GameSurfaces::BattleMapSpec.new(header: _('Battle map'))
+    end
+
+    # Only generations, transfer receipts and a final result are public.
+    def replay(session, events, repository)
+      players = repository.players_for(session)
+      opts = options_from_json(session['options'])
+      initial = (session['__insertion_user'] || session['player_one'] || players.first).to_s
+      state = {options: opts, owner: session['__table_owner'] || initial, boot: nil, referee: nil}
+      teams = team_assignment(opts,players: players)
+      units = teams ? teams.team_ids : players
+      history, accepted, winner, draw = [starting_history(players)], [], nil, false
+      events.each do |event|
+        author = event['__insertion_user'] || repository.actor_of(event,session)
+        next unless same_user?(author,event['__authority_user'] || initial)
+        value = event['value']
+        case event['action']
+        when BEGIN_ACTION
+          next unless !state[:boot] && boot_token?(value)
+          state[:boot], state[:generation], state[:referee] = value, value, author
+        when HANDOFF_ACTION
+          next unless receipt?(value,state[:generation]) && !same_user?(author,state[:referee])
+          state[:generation],state[:receipt],state[:referee]=value[16,16],value[32,32],author
+        when END_ACTION
+          next unless state[:boot] && (decoded=result_values(value,units.length,players.size))
+          value,scores=decoded
+          next unless value=='interrupted' || same_user?(author,state[:referee])
+          if value == 'interrupted'
+            state[:interrupted] = true
+            accepted << event
+            break # The normal room interruption closes this game, not a draw or a ranked result.
+          end
+          state[:scores]=scores if scores
+          draw = value == 'draw'
+          winner = units.fetch(value.to_i) unless draw
+          entry = result_history(event_id: repository.event_id(event),winner: winner,draw: draw)
+          if winner && teams
+            entry.text = _('%{player} won the game.') % {player: teams.members_for(winner).map { |p| participant_name(p) }.join(', ')}
+          end
+          history << entry
+          accepted << event
+          break
+        else
+          next
+        end
+        accepted << event
+      end
+      Replay.new(board: nil, players: players, current_player: nil, winner: winner, draw: draw,
+        accepted_events: accepted, history: history, state: state)
+    end
+    def result_text(replay); replay.finished? ? replay.history.last.text : nil; end
+    def interruption_reason(replay); 'rts_authority_lost' if replay.state[:interrupted]; end
+    def automatic_actor(_replay,viewer,table_owner:); viewer; end
+    def automatic_action(replay, actor, context: nil)
+      return unless context && !replay.finished? && !replay.state[:interrupted] &&
+        (same_user?(actor,context.table_owner) || same_user?(actor,replay.players.first)) &&
+        same_user?(context.table_owner,replay.state[:owner])
+      data = context.local_data || {}
+      if !replay.state[:boot]
+        token = data['rts_boot']
+        return {'kind'=>'command','action'=>BEGIN_ACTION,'value'=>token} if boot_token?(token)
+      else
+        if !same_user?(context.table_owner,replay.state[:referee])
+          receipt=data[HANDOFF_ACTION]
+          return {'kind'=>'command','action'=>HANDOFF_ACTION,'value'=>receipt} if receipt?(receipt,replay.state[:generation])
+          return unless data[END_ACTION]=='interrupted'
+        end
+        value = data[END_ACTION]
+        teams = team_assignment(replay.state[:options],players: replay.players)
+        return {'kind'=>'command','action'=>END_ACTION,'value'=>value} if result_values(value,teams ? teams.team_ids.size : replay.players.size,replay.players.size)
+      end
+      nil
+    end
+    def automatic_action_due?(replay, actor, context: nil); !automatic_action(replay,actor,context:context).nil?; end
+    def moderator_action?(selection); [BEGIN_ACTION,HANDOFF_ACTION,END_ACTION].include?(selection['action']); end
+    def action_for(selection, replay, actor, context: nil)
+      return [:finished,nil] if replay.finished?
+      wanted = automatic_action(replay,actor,context: context)
+      return [:invalid,nil] unless wanted && %w[kind action value].all? { |k| selection[k]==wanted[k] }
+      [:ok,event_plan(wanted['action'],wanted['value'])]
+    end
+
+    private
+    def receipt?(text,generation)
+      generation && text.is_a?(String) && /\A[0-9a-f]{64}\z/.match?(text) &&
+        text.start_with?(generation) && text[16,16]!=generation
+    end
+    def result_values(value,sides,count)
+      return [value,nil] if valid_result?(value,sides)
+      return unless value.is_a?(String) && value.start_with?('[') && value.bytesize<=4096
+      data=JSON.parse(value,max_nesting:4)
+      return unless data.is_a?(Array) && data.size==2
+      side,rows=data
+      return unless side!='interrupted' && valid_result?(side,sides) && rows.is_a?(Array) && rows.size==count &&
+        rows.all? { |r| r.is_a?(Array) && r.size==8 && r.all? { |n| n.is_a?(Integer) && n.between?(0,2**53-1) } }
+      [side,rows]
+    rescue JSON::ParserError
+      nil
+    end
+    def valid_result?(value,sides)
+      %w[draw interrupted].include?(value) ||
+        (value.is_a?(String) && /\A(?:[0-9]|1[0-5])\z/.match?(value) && value.to_i<sides)
+    end
+    def boot_token?(value); value.is_a?(String) && /\A[0-9a-f]{16}\z/.match?(value); end
+    def choice(key,label,pairs,visible_if=nil,default:pairs.first.first)
+      OptionDefinition.new(key:key,label:label,kind: :choice,default:default,visible_if:visible_if,
+        choices:pairs.map { |v,l| OptionChoice.new(value:v,label:l) })
+    end
+  end
+end
+require_relative 'generated/rulebooks/sound_rts'

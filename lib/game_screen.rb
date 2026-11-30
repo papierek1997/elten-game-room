@@ -353,7 +353,12 @@ class GameScreen
         # The confirmation is a covered view, not a departure. Keep the
         # runner, realtime client and presentation alive until leaving succeeds.
         if @leave_table
-          unless @leave_table.call(@table)
+          left = if @game_client&.respond_to?(:outgoing_referee?) && @game_client.outgoing_referee?
+            @leave_table.call(@table) { |owner, current| @game_client.await_successor(owner, current) }
+          else
+            @leave_table.call(@table)
+          end
+          unless left
             @suppress_surface_focus = true
             next
           end

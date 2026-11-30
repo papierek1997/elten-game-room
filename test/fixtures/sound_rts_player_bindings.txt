@@ -1,0 +1,167 @@
+# Original normal-game bindings, upstream f3bd98384fb991e17b55e2f40bf31bf9e1f14989.
+# Distinct combinations; the map editor's separate keyboard is not a battle UI.
+grid|Z
+grid|X
+grid|C
+grid|V
+grid|SPACE
+grid|PAGEDOWN
+grid|PAGEUP
+grid|CTRL PAGEDOWN
+grid|CTRL PAGEUP
+grid|ALT PAGEDOWN
+grid|ALT PAGEUP
+grid|SHIFT PAGEDOWN
+grid|SHIFT PAGEUP
+grid|F8
+grid|TAB
+grid|SHIFT TAB
+grid|CTRL TAB
+grid|CTRL SHIFT TAB
+grid|A
+grid|SHIFT A
+grid|CTRL A
+grid|CTRL SHIFT A
+grid|ALT A
+grid|RETURN
+grid|SHIFT RETURN
+grid|CTRL RETURN
+grid|CTRL SHIFT RETURN
+grid|BACKSPACE
+grid|SHIFT BACKSPACE
+grid|CTRL BACKSPACE
+grid|CTRL SHIFT BACKSPACE
+grid|ALT R
+grid|ALT G
+grid|SHIFT ALT G
+grid|Q
+grid|SHIFT Q
+grid|CTRL Q
+grid|CTRL SHIFT Q
+grid|BACKSLASH
+grid|W
+grid|ALT W
+grid|CTRL W
+grid|E
+grid|ALT E
+grid|CTRL ALT E
+grid|QUOTE
+grid|CTRL QUOTE
+grid|R
+grid|T
+grid|Y
+grid|U
+grid|I
+grid|O
+grid|P
+grid|SHIFT W
+grid|SHIFT E
+grid|ALT SHIFT E
+grid|SHIFT R
+grid|SHIFT T
+grid|SHIFT Y
+grid|SHIFT U
+grid|SHIFT I
+grid|SHIFT O
+grid|SHIFT P
+grid|CTRL E
+grid|CTRL R
+grid|CTRL T
+grid|CTRL Y
+grid|CTRL U
+grid|CTRL I
+grid|CTRL O
+grid|CTRL P
+grid|CTRL D
+grid|CTRL F
+grid|CTRL G
+grid|CTRL H
+grid|CTRL J
+grid|CTRL K
+grid|CTRL L
+grid|CTRL SEMICOLON
+grid|D
+grid|ALT D
+grid|CTRL ALT D
+grid|F
+grid|G
+grid|H
+grid|J
+grid|K
+grid|L
+grid|SEMICOLON
+grid|S
+grid|CTRL S
+grid|SHIFT S
+grid|CTRL SHIFT S
+grid|ALT S
+grid|CTRL ALT S
+grid|1
+grid|2
+grid|3
+grid|4
+grid|5
+grid|CTRL 1
+grid|CTRL 2
+grid|CTRL 3
+grid|CTRL 4
+grid|CTRL 5
+grid|0
+grid|6
+grid|7
+grid|8
+grid|9
+grid|CTRL 6
+grid|CTRL 7
+grid|CTRL 8
+grid|CTRL 9
+grid|SHIFT 6
+grid|SHIFT 7
+grid|SHIFT 8
+grid|SHIFT 9
+grid|ESCAPE
+grid|SHIFT F1
+grid|F2
+grid|F3
+grid|CTRL SHIFT F3
+grid|CTRL F3
+grid|F5
+grid|F6
+grid|F9
+grid|F10
+grid|CTRL C
+grid|HOME
+grid|END
+grid|CTRL SPACE
+navigation-or-modifier|LCTRL
+navigation-or-modifier|RCTRL
+navigation-or-modifier|UP
+navigation-or-modifier|DOWN
+navigation-or-modifier|LEFT
+navigation-or-modifier|RIGHT
+navigation-or-modifier|SHIFT UP
+navigation-or-modifier|SHIFT DOWN
+navigation-or-modifier|SHIFT LEFT
+navigation-or-modifier|SHIFT RIGHT
+navigation-or-modifier|CTRL UP
+navigation-or-modifier|CTRL DOWN
+navigation-or-modifier|CTRL LEFT
+navigation-or-modifier|CTRL RIGHT
+navigation-or-modifier|CTRL SHIFT UP
+navigation-or-modifier|CTRL SHIFT DOWN
+navigation-or-modifier|CTRL SHIFT LEFT
+navigation-or-modifier|CTRL SHIFT RIGHT
+navigation-or-modifier|LALT
+navigation-or-modifier|RALT
+navigation-or-modifier|LSHIFT
+navigation-or-modifier|RSHIFT
+host|F1
+host|CTRL F2
+host|ALT F4
+host|F11
+host|F7
+not-in-battle|CTRL SHIFT F2
+not-in-battle|CTRL SHIFT F4
+not-in-battle|BACKQUOTE
+not-in-battle|CTRL BACKQUOTE
+

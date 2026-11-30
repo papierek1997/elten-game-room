@@ -76,6 +76,7 @@ games, typing practice and games built around listening and quick reactions.
 - Words and knowledge: Cash Auction, Krowa, Typoholism, Countries and cities, Quiz Party,
   Scrabble and Taboo.
 - Audio action games: Billiards, Axel Pong, Audio Ball and Darts.
+- Real-time strategy: SoundRTS. Build a settlement and command your army in a solo campaign or a skirmish at the table.
 
 Games use virtual chips only.
 

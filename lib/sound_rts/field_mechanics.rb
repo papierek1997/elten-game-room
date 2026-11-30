@@ -1,0 +1,215 @@
+# frozen_string_literal: true
+
+module GameRoomRTS
+  # Orders use stable object identifiers. A remembered contact is never a
+  # live target. All economic credit belongs to the worker, not the depot.
+  module FieldMechanics
+    def computer_control(seat)
+      @computer[seat]=true if valid_seat?(seat)
+    end
+
+    def repairable?(u)
+      u && !u.unfinished && !u.aboard && (World::BUILDINGS.key?(u.kind) || @tree.property(u.kind,'is_repairable','0')=='1')
+    end
+    def wounded?(u)
+      repairable?(u) && u.hp<maximum_health(u)
+    end
+    def maximum_health(u)
+      World::TROOPS[u.kind]&.first || World::BUILDINGS.fetch(u.kind)[3]
+    end
+    def published_objects(seat,s)
+      return [] unless visible?(seat,s)
+      rows=@sites[s].each_value.filter_map do |u|
+        next if u.seat==seat || !perceived?(seat,u)
+        [0,u.id,u.seat,u.kind,u.plot,wounded?(u) ? 1 : 0,u.unfinished ? 1 : 0]
+      end
+      if @resource_nodes
+        @resource_nodes[s].each { |mat,q,point| rows<<[1,point,mat,q] }
+      end
+      @free_plots[s].each { |point| rows<<[2,point] }
+      rows
+    end
+    def automation_flags(seat,id)
+      u=@owned[seat][id]
+      [u.auto_gather!=false,u.auto_repair!=false,u.stance || (World::WORKERS.include?(u.kind) ? :defensive : :offensive)] if u
+    end
+    private
+    def site_health(hp,work,duration)
+      max=(hp*1000).round
+      start=max*5/100
+      (start+(max-start)*work/duration)/1000.0
+    end
+    def maintenance(kind)
+      @maintenance[kind] ||= begin
+        definition=@tree.has?(kind) ? @tree : TechTree.rule_for(kind)
+        time=[(definition.property(kind,'time_cost',0).to_f*1000).round,1].max
+        charge=definition.list(kind,'cost')
+        cost=3.times.map { |i| (charge[i].to_f*1000).round*30*300/(time*100) }.freeze
+        hp=(definition.property(kind,'hp_max').to_f*1000).round
+        [cost,(hp*70*300/(time*100))/1000.0].freeze
+      end
+    end
+    def nearby_workers_job(unit)
+      return if unit.aboard || @computer[unit.seat] || unit.seat>=@public_seats || @order_queues.key?(unit.id)
+      return unless !unit.order || unit.order.first==:gather && !@imperative_orders.key?(unit.id)
+      return if unit.auto_gather==false && unit.auto_repair==false
+      s=unit.sector
+      jobs=(@idle_jobs||={})[[@teams[unit.seat],s]] ||= begin
+        here=@sites[s].values.select { |u| allied?(u.seat,unit.seat) }
+        stores=here.reject(&:unfinished).flat_map { |u| @tree.list(u.kind,'storable_resource_types') }.uniq
+        [here.select { |u| wounded?(u) },stores.filter_map { |n| i=n.to_i; i if @stock[s]&.[](i).to_i.positive? }]
+      end
+      if unit.auto_repair!=false && (u=jobs[0].find { |v| wounded?(v) && v!=unit && @economies[unit.seat].affords_parts?(maintenance(v.kind).first) })
+        set_order(unit,[:repair,u.id])
+      elsif !unit.order && unit.auto_gather!=false && !jobs[1].empty?
+        i=jobs[1][(unit.id+s)%jobs[1].length]
+        set_order(unit,[:gather,s,i])
+      end
+    end
+    def store_for(u,material)
+      ally=@teams[u.seat]
+      key=[ally,u.sector,material]
+      @storage_paths ||= {}
+      return @storage_paths[key] if @storage_paths.key?(key)
+      @storage_paths[key]=@friends[ally].flat_map { |n| @depots[n].values }.select { |v|
+        @tree.list(v.kind,'storable_resource_types').include?(material.to_s) && map.next_step(u.sector,v.sector,:land,ally)
+      }.min_by { |v| [map.distance(u.sector,v.sector),v.id] }
+    end
+    def resource_target?(seat,arg)
+      return false unless arg.is_a?(Array) && arg.size.between?(2,3)
+      s,i,point=arg
+      map.sector?(s) && visible?(seat,s) && i.is_a?(Integer) && i.between?(0,@materials-1) &&
+        @stock[s]&.[](i).to_i.positive? && (point.nil? || @resource_nodes && @resource_nodes[s].any? { |m,q,p| m==i && q.positive? && p==point })
+    end
+
+    # Backspace designates one target, not one action for every selected
+    # type. Resolve it once on the referee, then let each original unit
+    # interpret it (worker gathers, barracks rallies, footman moves).
+    def default_at(seat,ids,descriptor)
+      return :finished if @outcome || @withdrawn[seat]
+      return :selection unless ids.is_a?(Array) && ids.size.between?(1,256) && ids.uniq.size==ids.size
+      units=ids.map { |id| @owned[seat][id] }
+      return :selection unless units.all? { |u| u && !u.aboard && !u.unfinished }
+      return :invalid unless descriptor.is_a?(Array) && descriptor.size.between?(3,5) && descriptor.all? { |n| n.is_a?(Integer) }
+      square,flags,tag,*args=descriptor
+      return :invalid unless map.sector?(square) && flags.between?(0,3)
+      return :no_target unless tag==0 || tag==1 || visible?(seat,square)
+      case tag
+      when 0 then return :invalid unless args.empty?
+      when 1 then return :invalid unless args.one? && args[0].between?(0,10200)
+        point=args[0]
+      when 2
+        entity=@sites[square][args[0]]
+        return :no_target unless args.one? && entity && perceived?(seat,entity)
+        point=entity.plot
+      when 3
+        resource=[square,*args]
+        return :no_target unless resource_target?(seat,resource)
+        point=args[1] || terrain_marks(seat,square)[args[0]]
+      when 4
+        return :no_target unless args.one? && map.sector?(args[0]) && map.crossing(square,args[0]) && map.passable?(square,args[0],@teams[seat])
+        passage=[square,args[0]]
+      when 5
+        return :no_target unless args.one? && @free_plots[square].include?(args[0])
+        point=args[0]
+      else return :invalid
+      end
+      successes=0
+      failure=:unavailable
+      units.each do |u|
+        id=u.id
+        action,arg=if passage
+          [:block,passage]
+        elsif flags>=2 && entity && !allied?(seat,entity.seat) && @weapons.key?(u.kind) && World::TROOPS.key?(u.kind)
+          [:focus_fire,[square,entity.kind,entity.id]]
+        elsif entity && entity.seat==seat && World::TRANSPORT.key?(u.kind) && World::TROOPS[entity.kind]&.last==:land && room_in(u)>=World::VOLUME.fetch(entity.kind)
+          [:load,entity.id]
+        elsif entity && entity.seat==seat && World::TRANSPORT.key?(entity.kind) && World::TROOPS[u.kind]&.last==:land && room_in(entity)>=World::VOLUME.fetch(u.kind)
+          [:embark,entity.id]
+        elsif resource && World::WORKERS.include?(u.kind)
+          [:work,resource]
+        elsif entity && allied?(seat,entity.seat) && World::WORKERS.include?(u.kind) && (entity.unfinished || wounded?(entity))
+          [entity.unfinished ? :resume_build : :repair,entity.id]
+        elsif Training::BUILDINGS.key?(u.kind) && @economies[seat].status(id)
+          [:rally,resource || square]
+        elsif World::TROOPS.key?(u.kind)
+          point ? [:position,[square,point]] : [:move,square]
+        end
+        next unless action
+        result=flags.zero? ? apply_order(seat,action,[id],arg) : dispatch_modified(seat,[id],[action,arg,flags])
+        if result==:ok
+          successes+=1
+          if flags.zero?
+            @order_queues.delete(id)
+            @imperative_orders.delete(id)
+          end
+        else
+          failure=result
+        end
+      end
+      successes.positive? ? :ok : failure
+    end
+    def start_rally(u,arg)
+      if arg.is_a?(Array)
+        s,material,point=arg
+        if World::WORKERS.include?(u.kind) && resource_target?(u.seat,arg)
+          set_order(u,[:gather,s,material,point].compact)
+          return
+        end
+      else
+        s=arg
+      end
+      set_order(u,[:move,s]) if u.sector!=s && map.next_step(u.sector,s,World::TROOPS.fetch(u.kind)[5],@teams[u.seat])
+    end
+    def cancel_job(seat,u)
+      bank=@economies[seat]
+      if u.unfinished
+        g,w=World::BUILDINGS.fetch(u.kind)
+        kill(u,cancelled:true)
+      elsif (job=@upgrades.delete(u.id))
+        end_progress(u.id,:upgrade)
+        g,w=TechTree.upgrade_cost(u.kind,job.first)
+      else
+        return bank.cancel(u.id,research:true) ? :ok : :unavailable
+      end
+      bank.deposit(g,w)
+      :ok
+    end
+    def share_tech(seat,tech)
+      @friends.fetch(@teams[seat]).each do |n|
+        next if @known[n][tech]
+        @known[n][tech]=true
+        @economies[n].prerequisites_changed
+      end
+    end
+    def remember_sector(team,s)
+      owner=@friends[team].first
+      contacts=Hash.new(0)
+      @sites[s].each_value do |u|
+        next if @teams[u.seat]==team || !perceived?(owner,u)
+        contacts[[u.seat,u.kind]]+=1
+      end
+      contacts.empty? ? @intelligence[team].delete(s) : @intelligence[team][s]=[@tick,contacts]
+    end
+    def last_contacts(team,s)
+      snap=@intelligence[team][s]
+      return {} unless snap
+      at,contacts=snap
+      return contacts.dup if @tick-at<=720
+      contacts.select { |(_,kind),_| World::BUILDINGS.key?(kind) }
+    end
+    def stationary_guard(u,edge=nil)
+      old=@guarding.delete(u.id)
+      if old
+        @guards[old].delete(u.id)
+        @guards.delete(old) if @guards[old].empty?
+        map.guard(old[0],old[1],@guards[old]&.values&.uniq)
+      end
+      if edge
+        @guarding[u.id]=edge
+        (@guards[edge]||={})[u.id]=@teams[u.seat]
+        map.guard(edge[0],edge[1],@guards[edge].values.uniq)
+      end
+    end
+  end
+end

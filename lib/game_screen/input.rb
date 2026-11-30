@@ -85,6 +85,7 @@ class GameScreen
       @game.board_presentation_preferences = @board_preferences.values
       @game.prepare_view(replay, Session.name, context: action_context)
       view_spec = @game.game_view_spec(replay, Session.name)
+      @game_client.bind_surface_spec(view_spec.surface) if @game_client.respond_to?(:bind_surface_spec)
       @board_view_spec = view_spec.surface
       @surface_state = @board_preferences.restore(@board_view_spec, @surface_state)
       history_items = combined_history_items(replay)

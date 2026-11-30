@@ -78,6 +78,7 @@ Power Games zawiera 57 gier: od karcianek i planszówek po zabawy słowne,
 - Pozostałe gry losowe: Bingo i Ruletka.
 - Słowa i wiedza: Awantura o kasę, Krowa, Mania pisania, Państwa-miasta, Quiz, Scrabble i Taboo.
 - Gry zręcznościowe audio: Bilard, Axel Pong, Audio Ball i Darts.
+- Strategia czasu rzeczywistego: SoundRTS. Rozwijaj osadę i dowódź armią w kampanii lub w potyczce przy stole.
 
 Żetony używane w grach są wyłącznie wirtualne.
 

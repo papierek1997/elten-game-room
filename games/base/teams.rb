@@ -10,13 +10,15 @@ module GameRoomGames
         0
       end
 
+      def assignment_type(_size); GameRoomTeams::Assignment; end
+
       def team_assignment(options, players:)
         participants = GameRoomParticipants.unique(players)
         size = team_size(options, player_count: participants.length).to_i
         return nil if size <= 0
 
         normalized = normalize_options(options)
-        GameRoomTeams::Assignment.new(
+        assignment_type(size).new(
           players: participants,
           team_size: size,
           seats: normalized[GameRoomTeams::OPTION_KEY]
@@ -27,15 +29,16 @@ module GameRoomGames
 
       def with_team_assignment(options, players:, seats:)
         normalized = normalize_options(options)
-        assignment = GameRoomTeams::Assignment.new(
+        size = team_size(normalized, player_count: players.length)
+        assignment = assignment_type(size).new(
           players: players,
-          team_size: team_size(normalized, player_count: players.length),
+          team_size: size,
           seats: seats
         )
         error = assignment.validation_error
         raise ArgumentError, error if error != nil
 
-        normalized.merge(GameRoomTeams::OPTION_KEY => assignment.seats.dup,
+        normalized.merge(GameRoomTeams::OPTION_KEY => assignment.seats_for(players),
           GameRoomTeams::PLAYERS_KEY => assignment.players.dup)
       end
 
@@ -55,7 +58,7 @@ module GameRoomGames
         return nil unless size.positive? && current.length % size == 0
         count = current.length / size
         return nil unless count >= 2 && seats.all? { |seat| seat.is_a?(Integer) && seat.between?(0, count - 1) }
-        assignment = GameRoomTeams::Assignment.new(players: saved, team_size: size, seats: seats)
+        assignment = assignment_type(size).new(players: saved, team_size: size, seats: seats)
         assignment.valid? ? assignment : nil
       rescue ArgumentError
         nil

@@ -340,5 +340,11 @@
     "kind": "class",
     "source": "games/billiards.rb",
     "output": "games/generated/rulebooks/billiards.rb"
+  },
+  "sound_rts.json": {
+    "class": "SoundRTS",
+    "kind": "class",
+    "source": "games/sound_rts.rb",
+    "output": "games/generated/rulebooks/sound_rts.rb"
   }
 }

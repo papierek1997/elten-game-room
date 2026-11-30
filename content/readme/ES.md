@@ -80,6 +80,7 @@ y los reflejos.
 - Palabras y conocimientos: Subasta por el bote, Krowa, Teclamanía, Países y ciudades, Quiz Party,
   Scrabble y Tabú.
 - Acción con audio: Billar, Axel Pong, Audio Ball y Dardos.
+- Estrategia en tiempo real: SoundRTS. Desarrolla un asentamiento y dirige tu ejército en una campaña individual o en una escaramuza en una mesa.
 
 Las fichas de los juegos son solo virtuales.
 

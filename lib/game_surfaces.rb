@@ -1479,6 +1479,8 @@ module GameSurfaces
 
   def self.build(spec, state: {})
     case spec
+    when BattleMapSpec
+      BattleMap.new(spec)
     when BilliardsSpec
       BilliardsSurface.new(spec, state: state)
     when TabooSpec
@@ -1530,5 +1532,19 @@ module GameSurfaces
     else
       raise ArgumentError, "unsupported game surface: #{spec.class}"
     end
+  end
+
+  # The realtime client owns this player's native grid, cursor, selections
+  # and command groups. Chat/history refreshes must not recreate them.
+  class BattleMap
+    include ActionEmitter
+    attr_reader :spec
+    def initialize(spec)
+      @spec = spec
+      @control = spec.control || Button.new(spec.header)
+    end
+    def fields; [@control]; end
+    def state; {}; end
+    def handle_command(_command, _payload = {}); false; end
   end
 end

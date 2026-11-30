@@ -17,9 +17,10 @@ module GameRoomRealtime
 
     # Default remains owner-mediated for other consumers. A peer game must
     # select a different wire dialect and authenticate actors in its rules.
-    def enable_events(mode = 'pong-local-1', routing: :owner)
+    def enable_events(mode = 'pong-local-1', routing: :owner, membership_sequences: false)
       raise ArgumentError, 'unknown event routing' unless [:owner, :peers].include?(routing)
       @event_protocol, @event_routing = mode, routing
+      @membership_sequences = membership_sequences
     end
 
     def required_members_present?
@@ -34,16 +35,24 @@ module GameRoomRealtime
       reconnect(reason: 'EventTickFailed')
     end
 
-    def send_event(data)
+    # With an explicit addressee this is private even if their seat departs
+    # while the worker is queued. Never turn a missing target into broadcast.
+    def send_event(data, only: nil)
       raise @internal_error if @internal_error
       return false unless !@closed && !@reconnect_requested && @event_protocol && connected? && data.is_a?(String) && data.bytesize <= Protocol::MAX_BYTES
-      required = required_names
-      return true if event_targets.empty? && required.empty?
+      if only.nil?
+        required = required_names
+        return true if event_targets.empty? && required.empty?
+      else
+        return false unless only.is_a?(String) && !only.empty? && event_targets.any? { |p| p.user.to_s.casecmp?(only) }
+        only = only.downcase.freeze
+        required = [only].freeze
+      end
       if @event_outbox.length >= LIMIT
         reconnect(reason: 'ReliableOutboxFull')
         return false
       end
-      @event_outbox << [@session, @event_generation, data.dup.freeze, required, @clock.call]
+      @event_outbox << [@session, @event_generation, data.dup.freeze, required, @clock.call, only]
       # Starting a finite worker does not run its RPC on this UI thread. Do
       # not wait for another form tick; also collect a completed prior send
       # before reusing its worker, preserving deliveries and FIFO ordering.
@@ -83,7 +92,11 @@ module GameRoomRealtime
       if (result = @event_work.take)
         value, error = result
         if value.is_a?(Array) && value[0] == @event_generation && value[1] == :recipients_missing && !@closed
-          @event_outbox.length >= LIMIT ? reconnect(reason: 'ReliableOutboxFull') : @event_outbox.unshift(value[2])
+          # A departed addressee needs a fresh recipient-owned baseline on
+          # return. It must not hold up unrelated players' queues.
+          if value[2][5].nil?
+            @event_outbox.length >= LIMIT ? reconnect(reason: 'ReliableOutboxFull') : @event_outbox.unshift(value[2])
+          end
         elsif value.is_a?(Array) && value[0] == @event_generation && value[1] && !@closed
           record_error(value[1], stage: :reliable)
           reconnect
@@ -128,18 +141,22 @@ module GameRoomRealtime
         return
       end
       entry = @event_outbox.first
-      session, generation, data, required, queued_at = entry
+      session, generation, data, required, queued_at, only = entry
       unless session.equal?(@session) && generation == @event_generation
         @event_outbox.shift
         return
       end
       unless missing_required(required, event_targets).empty?
-        if @clock.call - queued_at >= Operation::TIMEOUT
+        if only
+          @event_outbox.shift
+        elsif @clock.call - queued_at >= Operation::TIMEOUT
           reconnect(reason: 'RequiredRecipientMissing')
         end
         return
       end
-      allowed = allowed_members.map(&:downcase).freeze
+      allowed = allowed_members.map(&:downcase)
+      allowed.select! { |name| name == only } if only
+      allowed.freeze
       started = @event_work.start(:reliable) do
         begin
           # A scheduled worker may not run until after close/recovery. Do not
@@ -212,6 +229,22 @@ module GameRoomRealtime
       packet = Protocol.decode(message.data, match: @match, epoch: @epoch)
       return unless packet && packet['k'] == 'event'
       key = sender.downcase
+      if @membership_sequences
+        id=message.sender.id
+        previous=@event_memberships[key]
+        peers=session.participants.select { |p| p.user.to_s.casecmp?(sender) }
+        return unless !id.nil? && peers.any? { |p| p.id==id }
+        if !@event_memberships.key?(key) || previous != id
+          # A returning account gets a different native participant ID even
+          # when the relay session/epoch remains open. A delayed callback from
+          # a departed membership must not reset the new connection's watermark.
+          return if !previous.nil? && peers.any? { |p| p.id==previous }
+          return if peers.size != 1
+          return unless sequence_history_available?(@event_memberships,key)
+          @event_memberships[key]=id
+          @event_sequences.delete(key)
+        end
+      end
       return if packet['n'] <= @event_sequences.fetch(key, -1)
       if @event_sequences.key?(key) && packet['n'] != @event_sequences[key] + 1
         @last_error = 'ReliableSequenceGap'
@@ -233,6 +266,7 @@ module GameRoomRealtime
       super
       invalidate_events
       @event_sequences = {}
+      @event_memberships = {}
       return unless @event_protocol
       session.on_reliable do |message|
         next if @closed || !@session.equal?(session)

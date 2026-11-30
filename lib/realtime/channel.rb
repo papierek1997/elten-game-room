@@ -191,13 +191,15 @@ module GameRoomRealtime
       reconnect(reason: 'TickFailed')
     end
 
-    def send(data)
+    def send(data, only: nil)
       raise @internal_error if @internal_error
       return false unless connected? && data.is_a?(String) && data.bytesize <= Protocol::MAX_BYTES
+      return false if !only.nil? && (!only.is_a?(String) || only.empty?)
       targets = @session.participants.select do |p|
-        p.id != @session.self_id && authorized?(p.user) && (host? || p.user.casecmp?(@owner))
+        p.id != @session.self_id && authorized?(p.user) && (host? || p.user.casecmp?(@owner)) &&
+          (only.nil? || p.user.casecmp?(only))
       end
-      return true if targets.empty?
+      return only.nil? if targets.empty?
       # Verified API queues TCP fallback without waiting; UDP is nonblocking.
       @session.send_unreliable(data, to: targets)
       true

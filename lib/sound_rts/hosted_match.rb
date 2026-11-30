@@ -1,0 +1,228 @@
+# frozen_string_literal: true
+require 'json'
+require 'digest'
+require 'base64'
+require_relative 'match'
+require_relative 'scenarios'
+require_relative 'commander'
+
+module GameRoomRTS
+  # Keep semantic orders, never 4 world positions per second per unit. The
+  # journal is private to the simulation owner. A successor must already be
+  # the owner reported by LiveSessions before seeing even its first byte.
+  class HostedMatch
+    LIMIT=2*1024*1024
+    MAX_ORDERS=16_384
+    MAX_TICKS=345_600
+    CHUNK=480
+    class Invalid < StandardError; end
+    class ControlledSeat < Seat
+      def initialize(match,seat,login)
+        super(match.world,seat)
+        @authority,@login=match,login
+      end
+      def order(kind,ids,target=nil)
+        wire_ids=Match.wire_ids(kind,ids,target)
+        return :selection unless wire_ids
+        @authority.receive(@login,{'n'=>summary[:sequence]+1,'cmd'=>kind.to_s,'ids'=>wire_ids,'target'=>target}).last.to_sym
+      end
+    end
+
+    attr_reader :world,:mode
+    def initialize(match_id:,layout:,seed:,accounts:,owner:,teams:nil,bots:{})
+      raise Invalid,'invalid match identifier' unless match_id.is_a?(String) && match_id.bytesize.between?(1,96)
+      @names=accounts.map { |n| n.dup.freeze }.freeze
+      @owner=owner.dup.freeze
+      raise Invalid,'invalid computer seats' unless bots.all? { |seat,level| seat.is_a?(Integer) &&
+        seat.between?(0,@names.length-1) && Commander::INTERVAL.key?(level) }
+      @params=[match_id.dup.freeze,layout.to_s,seed,@names.map(&:downcase),teams&.dup&.freeze,
+        bots.sort.map { |s,d| [s,d.to_s] }].freeze
+      @world=World.new(**Scenarios.skirmish(layout,@names.size,seed:seed),teams:teams)
+      @game=Match.new(@world,@names)
+      @seats=@names.map(&:downcase).each_with_index.to_h
+      raise Invalid,'missing authority' if @owner.strip.empty?
+      @mode,@history,@bytes=:running,[],0
+      @commanders=bots.sort.to_h { |s,level| [s,Commander.new(seat(s),difficulty:level,seed:seed+s)] }
+    end
+    def seat(index); ControlledSeat.new(self,index,@names.fetch(index)); end
+    def query(...); @game.query(...); end
+    def view(...); @game.view(...); end
+    def sound_frame(...); @game.sound_frame(...); end
+    def step
+      return unless @mode==:running
+      @commanders.each_value(&:update)
+      @world.step
+    end
+    def receive(sender,msg)
+      return [nil,'paused'] unless @mode==:running || @replaying_computers
+      seat=@seats[sender.to_s.downcase]
+      return [nil,'spectator'] if seat.nil?
+      return [nil,'invalid'] unless msg.is_a?(Hash)
+      # Normalise trusted local symbol names and network strings identically.
+      wire=JSON.generate(msg)
+      return [nil,'invalid'] if wire.bytesize>1000
+      body=JSON.parse(wire,max_nesting:8)
+      before=@world.summary(seat)[:sequence]
+      result=@game.receive(sender,body)
+      if @history && @world.summary(seat)[:sequence]>before
+        if @replaying_computers
+          unless @rows[@cursor]==[@world.tick,seat,body,result.last]
+            raise Invalid,'computer order replay mismatch'
+          end
+          @cursor+=1
+        end
+        row=JSON.generate([@world.tick,seat,body,result.last])
+        @bytes+=row.bytesize+1
+        if @bytes>LIMIT-2048 || @history.size>=MAX_ORDERS
+          @history=nil # never silently migrate a truncated history
+        else
+          @history<<row.freeze
+        end
+      end
+      result
+    rescue JSON::ParserError,JSON::GeneratorError
+      [nil,'invalid']
+    end
+    def hold_for(successor,confirmed_owner:nil)
+      raise Invalid,'no complete handover available' unless @history && @world.tick<=MAX_TICKS
+      raise Invalid,'wrong successor' unless @mode==:running && successor.is_a?(String) &&
+        !successor.casecmp?(@owner) && (@seats.key?(successor.downcase) ||
+          (confirmed_owner.is_a?(String) && !successor.empty? && successor.casecmp?(confirmed_owner)))
+      @successor=successor.downcase.freeze
+      @mode=:holding
+    end
+    def cancel_hold(confirmed_owner:)
+      # Once the successor could have received its image, a stale ownership
+      # read at the old host must never start two authoritative clocks.
+      raise Invalid,'ownership already transferred' unless @mode==:holding && !@offered_digest && @owner.casecmp?(confirmed_owner)
+      @successor=nil
+      @mode=:running
+    end
+    def transfer(recipient:,confirmed_owner:)
+      raise Invalid,'not the confirmed successor' unless @mode==:holding && recipient.is_a?(String) &&
+        recipient.casecmp?(@successor) && recipient.casecmp?(confirmed_owner)
+      header=JSON.generate([1,@params,@world.tick])
+      bytes="["+header+",["+@history.join(',')+"]]"
+      raise Invalid,'transfer too large' if bytes.bytesize>LIMIT
+      @offered_digest=Digest::SHA256.hexdigest(bytes)
+      Transfer.new(bytes.freeze,@offered_digest)
+    end
+    def acknowledge(sender:,digest:,confirmed_owner:)
+      unless @mode==:holding && sender.is_a?(String) && sender.casecmp?(@successor) &&
+          sender.casecmp?(confirmed_owner) && @offered_digest && @offered_digest==digest
+        raise Invalid,'unconfirmed handover'
+      end
+      @mode=:retired
+      @history=@offered_digest=nil
+    end
+
+    class Transfer
+      attr_reader :digest,:parts
+      def initialize(bytes,digest)
+        @bytes,@digest=bytes,digest
+        @parts=(bytes.bytesize+CHUNK-1)/CHUNK
+      end
+      def part(n)
+        raise Invalid,'unknown part' unless n.is_a?(Integer) && n.between?(0,@parts-1)
+        {'hash'=>@digest,'i'=>n,'total'=>@parts,'body'=>Base64.strict_encode64(@bytes.byteslice(n*CHUNK,CHUNK))}
+      end
+    end
+
+    class Receiver
+      def digest; @digest if @complete; end
+      def initialize(old_owner:,viewer:)
+        @old,@viewer,@bytes,@taken=old_owner,viewer,+''.b,0
+        raise Invalid,'identical owners' if @old.casecmp?(@viewer)
+      end
+      def accept(sender:,confirmed_owner:,packet:)
+        raise Invalid,'wrong sender or owner' unless sender.is_a?(String) && @old.casecmp?(sender) && @viewer.casecmp?(confirmed_owner)
+        raise Invalid,'invalid chunk' unless packet.is_a?(Hash)
+        digest,i,total,body=packet.values_at('hash','i','total','body')
+        raise Invalid,'invalid header' unless digest.is_a?(String) && /\A[a-f0-9]{64}\z/.match?(digest) &&
+          total.is_a?(Integer) && total.between?(1,(LIMIT+CHUNK-1)/CHUNK) && i.is_a?(Integer) && i.between?(0,total-1) &&
+          body.is_a?(String) && body.bytesize<=4*((CHUNK+2)/3)
+        raise Invalid,'different stream' if @digest && (@digest!=digest || @total!=total)
+        @digest,@total=digest,total
+        return :duplicate if i<@taken
+        return :gap unless i==@taken
+        fragment=Base64.strict_decode64(body)
+        raise Invalid,'wrong chunk size' unless fragment.bytesize.between?(1,CHUNK) &&
+          (i==total-1 || fragment.bytesize==CHUNK) && @bytes.bytesize+fragment.bytesize<=LIMIT
+        @bytes << fragment
+        @taken+=1
+        return :more unless @taken==total
+        raise Invalid,'damaged transfer' unless Digest::SHA256.hexdigest(@bytes)==@digest
+        @complete=true
+        :complete
+      rescue ArgumentError
+        raise Invalid,'invalid chunk contents'
+      end
+      def recover(confirmed_owner:,**config)
+        raise Invalid,'transfer incomplete or not owned' unless @complete && @viewer.casecmp?(confirmed_owner)
+        target=HostedMatch.new(**config,owner:@viewer)
+        target.send(:prepare_restore,@bytes)
+        target
+      end
+    end
+
+    # Incremental replay: at most the requested number of simulation steps
+    # AND commands in a frame, even if every command has the same timestamp.
+    def restore_step(budget:16)
+      raise Invalid,'not restoring' unless @mode==:restoring && budget.is_a?(Integer) && budget.between?(1,256)
+      budget.times do
+        row=@rows[@cursor]
+        if row && row.first==world.tick && !@commanders.key?(row[1])
+          at,seat,body,result=row
+          unless @game.receive(@names.fetch(seat),body)==[body['n'],result] && @world.summary(seat)[:sequence]==body['n']
+            raise Invalid,'order replay mismatch'
+          end
+          @history << JSON.generate([at,seat,body,result]).freeze
+          @bytes+=@history.last.bytesize+1
+          @cursor+=1
+        elsif world.tick<@end_tick && world.outcome.nil?
+          # Run the same planners at the same ticks, including decisions
+          # which produced no order. This reconstructs their scouting memory,
+          # random stream and next decision time without sending object dumps.
+          begin
+            @replaying_computers=true
+            @commanders.each_value(&:update)
+          ensure
+            @replaying_computers=false
+          end
+          raise Invalid,'missing computer order' if @rows[@cursor]&.first==world.tick
+          world.step
+        elsif !row && world.tick==@end_tick
+          @rows=nil
+          @names.each_index { |s| world.take_activity(s);world.take_events(s) }
+          @mode=:running
+          return true
+        else
+          raise Invalid,'inconsistent replay time'
+        end
+      end
+      false
+    end
+    private
+    def prepare_restore(bytes)
+      doc=JSON.parse(bytes,max_nesting:12)
+      raise Invalid,'invalid journal' unless doc.is_a?(Array) && doc.size==2
+      head,rows=doc
+      raise Invalid,'different match' unless head.is_a?(Array) && head.size==3 && head.first==1 && head[1]==@params &&
+        head[2].is_a?(Integer) && head[2].between?(0,MAX_TICKS) && rows.is_a?(Array) && rows.size<=MAX_ORDERS
+      prior=-1
+      seq=Array.new(@names.size,0)
+      rows.each do |row|
+        raise Invalid,'bad row' unless row.is_a?(Array) && row.size==4
+        at,seat,body,result=row
+        raise Invalid,'bad row' unless at.is_a?(Integer) && at.between?(prior,head[2]) && at>=0 &&
+          seat.is_a?(Integer) && seat.between?(0,@names.size-1) && body.is_a?(Hash) &&
+          body['n']==seq[seat]+1 && body['n'].is_a?(Integer) && result.is_a?(String) && result.bytesize<32
+        prior=at
+        seq[seat]+=1
+      end
+      @end_tick,@rows,@cursor,@mode=head[2],rows,0,:restoring
+    rescue JSON::ParserError
+      raise Invalid,'invalid journal'
+    end
+  end
+end

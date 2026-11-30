@@ -26,6 +26,50 @@
       "auction_gavel", "auction_chest", "auction_call_low", "auction_call_high",
       "billiards_cue", "billiards_collision", "billiards_cushion", "billiards_pocket",
       "connect", "disconnect", "chatmsg", "notice", "table_notice", "invitation_rejected", "conference_created", "buzzer", "buzzer2", "quiz_wrong_answer", "bingo_draw", "roulette_spin", "roulette_chips", "duck_challenge", "duck_question", "duck_countdown", "duck_quack", "duck_correct", "duck_frozen",
+      "soundrts_1000", "soundrts_1003", "soundrts_1008", "soundrts_1012", "soundrts_1016",
+      "soundrts_1027", "soundrts_1029", "soundrts_1031", "soundrts_1034", "soundrts_1035",
+      "soundrts_1036", "soundrts_1037", "soundrts_1038", "soundrts_1039", "soundrts_1040",
+      "soundrts_1041", "soundrts_1042", "soundrts_1043", "soundrts_1046", "soundrts_1047",
+      "soundrts_1048", "soundrts_1049", "soundrts_1050", "soundrts_1051", "soundrts_1052",
+      "soundrts_1053", "soundrts_1054", "soundrts_1055", "soundrts_1056", "soundrts_1057",
+      "soundrts_1058", "soundrts_1059", "soundrts_1060", "soundrts_1061", "soundrts_1062",
+      "soundrts_1063", "soundrts_1064", "soundrts_1065", "soundrts_1067", "soundrts_1068",
+      "soundrts_1069", "soundrts_1070", "soundrts_1078", "soundrts_1079", "soundrts_1082",
+      "soundrts_1083", "soundrts_1084", "soundrts_1085", "soundrts_1087", "soundrts_1088",
+      "soundrts_1089", "soundrts_1090", "soundrts_1091", "soundrts_1092", "soundrts_1093",
+      "soundrts_1097", "soundrts_1098", "soundrts_1099", "soundrts_1100", "soundrts_1194",
+      "soundrts_1195", "soundrts_1196", "soundrts_1200", "soundrts_1300", "soundrts_1301",
+      "soundrts_1302", "soundrts_1303", "soundrts_1304", "soundrts_1305", "soundrts_1306",
+      "soundrts_1307", "soundrts_1308", "soundrts_1309", "soundrts_1310", "soundrts_1311",
+      "soundrts_1312", "soundrts_1313", "soundrts_1314", "soundrts_1316", "soundrts_1317",
+      "soundrts_1318", "soundrts_1319", "soundrts_1320", "soundrts_1321", "soundrts_1322",
+      "soundrts_1323", "soundrts_1324", "soundrts_1327", "soundrts_1328", "soundrts_1330",
+      "soundrts_1331", "soundrts_1332", "soundrts_1333", "soundrts_1334", "soundrts_1335",
+      "soundrts_1336", "soundrts_1337", "soundrts_1339", "soundrts_1341", "soundrts_1342",
+      "soundrts_1343", "soundrts_1344", "soundrts_1345", "soundrts_1346", "soundrts_1347",
+      "soundrts_1348", "soundrts_1349", "soundrts_1350", "soundrts_6000", "soundrts_6001",
+      "soundrts_6002", "soundrts_6003", "soundrts_6004", "soundrts_6005", "soundrts_6006",
+      "soundrts_6007", "soundrts_6008", "soundrts_6009", "soundrts_6010", "soundrts_6100",
+      "soundrts_6101", "soundrts_6102", "soundrts_6103", "soundrts_6104", "soundrts_6105",
+      "soundrts_6106", "soundrts_6107", "soundrts_6108", "soundrts_6109", "soundrts_6110",
+      "soundrts_6111", "soundrts_6112", "soundrts_6113", "soundrts_11100", "soundrts_11194",
+      "soundrts_11195", "soundrts_11196", "soundrts_11200", "soundrts_11309", "soundrts_11310",
+      "soundrts_16000", "soundrts_16001", "soundrts_16002", "soundrts_16003", "soundrts_16004",
+      "soundrts_16005", "soundrts_16006", "soundrts_16007", "soundrts_16008", "soundrts_16009",
+      "soundrts_16010", "soundrts_16100", "soundrts_16101", "soundrts_16102", "soundrts_16103",
+      "soundrts_16104", "soundrts_16105", "soundrts_16106", "soundrts_16107", "soundrts_16108",
+      "soundrts_16109", "soundrts_16110", "soundrts_21100", "soundrts_21194", "soundrts_21195",
+      "soundrts_21196", "soundrts_21200", "soundrts_21309", "soundrts_21310", "soundrts_26000",
+      "soundrts_26001", "soundrts_26002", "soundrts_26003", "soundrts_26004", "soundrts_26005",
+      "soundrts_26006", "soundrts_26007", "soundrts_26008", "soundrts_26009", "soundrts_26010",
+      "soundrts_26100", "soundrts_26101", "soundrts_26102", "soundrts_26103", "soundrts_26104",
+      "soundrts_26105", "soundrts_26106", "soundrts_26107", "soundrts_26108", "soundrts_26109",
+      "soundrts_26110", "soundrts_31100", "soundrts_31194", "soundrts_31195", "soundrts_31196",
+      "soundrts_31200", "soundrts_31309", "soundrts_31310", "soundrts_36000", "soundrts_36001",
+      "soundrts_36002", "soundrts_36003", "soundrts_36004", "soundrts_36005", "soundrts_36006",
+      "soundrts_36007", "soundrts_36008", "soundrts_36009", "soundrts_36010", "soundrts_36100",
+      "soundrts_36101", "soundrts_36102", "soundrts_36103", "soundrts_36104", "soundrts_36105",
+      "soundrts_36106", "soundrts_36107", "soundrts_36108", "soundrts_36109", "soundrts_36110",
       "duck_final_lap", "duck_shot", "darts_hit_1", "darts_hit_2", "darts_hit_3", "darts_hit_4", "darts_hit_5", "darts_edge", "darts_limit", "darts_throw", "darts_applause", "darts_consolation", "darts_locator_round", "darts_locator_clear", "darts_locator_bright", "duck_note_c", "duck_memory_bark", "duck_memory_bell", "duck_memory_drop", "duck_memory_clap", "duck_memory_zip",
       "duck_rhythm_f", "duck_rhythm_j", "war_open", "ding", "shuffle", "round_finished", "scopa", "scopa_deal", "scopa_take", "draw", "draw2", "bouillabaisse_rank", "bouillabaisse_card",
       "farkle", "cht-roll-dice", "cht-bank", "cht-lost-points", "cht-cat-minus-8", "cht-cat-plus-8",
@@ -2310,6 +2354,14 @@ class EltenGameRoom < Program
     choice = table_departure_choice(row, question)
     return false if choice == nil
 
+    if block_given? && own_table && state&.active?
+      successor=run_network_task(_("Updating table"),ui: :none) { @lobby.successor_for(state.room,Session.name) }
+      if successor
+        changed=change_table_control(row,:transfer_master,successor)
+        return false unless changed && GameRoomParticipants.same?(@lobby.owner_of(changed.table),successor)
+        return false unless yield(successor,state.replay)
+      end
+    end
     result = run_network_task(_("Leaving table")) do
       leave_current_table(row)
     end
@@ -3846,7 +3898,7 @@ class EltenGameRoom < Program
       save_recording: ->(client) { save_audio_history(client) },
       edit_options: ->(current_table) { change_table_game_options(current_table) },
       abort_game: ->(current_table, current_session) { abort_current_game(current_table, current_session) },
-      leave_table: ->(current_table) { leave_table_from_screen(current_table) },
+      leave_table: ->(current_table,&after_transfer) { leave_table_from_screen(current_table,&after_transfer) },
       save_game: game.supports_saved_games? && !GameRoomTournamentMarker.present?(table, session) ?
         ->(current_table, current_session, current_game) { save_current_game(current_table, current_session, current_game) } : nil
     )

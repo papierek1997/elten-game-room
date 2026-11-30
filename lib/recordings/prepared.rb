@@ -4,6 +4,7 @@ module GameRoomRecordings
   # Parsing, validation and timeline indexes run together on a finite worker.
   # The UI only receives an immutable passive document, never executable data.
   class Prepared
+    attr_reader :field_states,:field_sound_ids
     attr_reader :document,:frames,:points,:sets,:actions,:markers,:match_start_index,:scene_changes
     def self.load(bytes); new(Document.parse(bytes)); end
     def self.copy(document); new(Document.validate(Document.copy(document))); end
@@ -13,8 +14,20 @@ module GameRoomRecordings
       events=document.fetch('timeline')
       @frames=[];@points=[];@sets=[];@actions=[];@scene_changes=[]
       seen={}
+      field_active={}; @field_states={}; field_sounds={}
       events.each_with_index do |event,index|
-        if event['kind']=='audio'
+        if event['kind']=='field'
+          # Built by the same finite preparation worker as the other indexes.
+          @field_states[index]=field_active.dup.freeze if (index%512).zero?
+          d=event['data']
+          field_sounds[d['id']]=true if d['op']=='sound'
+          if d['op']=='ambient' && d['loop']
+            field_active[d['key']]=d
+          elsif %w[ambient drop].include?(d['op'])
+            field_active.delete(d['key'])
+          end
+          @actions << index if %w[sound voice].include?(event.dig('data','op'))
+        elsif event['kind']=='audio'
           method=event.dig('data','method')
           @scene_changes << index if Document::SCENE_METHODS.include?(method)
           if method=='start_match'
@@ -39,6 +52,8 @@ module GameRoomRecordings
       @markers={point:@points,set:@sets,action:@actions}.transform_values do |indexes|
         ([0]+indexes.map { |i| events[i]['t'] }).uniq.freeze
       end.freeze
+      @field_states.freeze
+      @field_sound_ids=field_sounds.keys.freeze
       freeze_data(@document)
       [@frames,@points,@sets,@actions,@scene_changes].each(&:freeze)
       freeze

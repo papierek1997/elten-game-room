@@ -1,0 +1,545 @@
+# frozen_string_literal: true
+require_relative 'world'
+require_relative 'scouting'
+
+module GameRoomRTS
+  # The same seat boundary as a human. Never give the strategy a world
+  # object, the opponent's starting position, holdings or its orders.
+  class Seat
+    attr_reader :width, :height
+    def initialize(world, seat)
+      raise ArgumentError unless world.summary(seat)
+      @world, @seat, @width, @height = world, seat, world.map.width, world.map.height
+    end
+    def summary; @world.summary(@seat); end
+    def roster; @world.roster(@seat); end
+    def survey(s); @world.survey(@seat, s); end
+    def number; @seat; end
+    def unit_number(id); @world.unit_number(@seat,id); end
+    def distance_to_goal(id); @world.distance_to_goal(@seat,id); end
+    def saved_groups; @world.saved_groups(@seat); end
+    def tree; @world.tree; end
+    def computer_control; @world.computer_control(@seat); end
+    def objects(s); @world.published_objects(@seat,s); end
+    def automation_flags(id); @world.automation_flags(@seat,id); end
+    def find_sector(from,kind,step); @world.find_sector(@seat,from,kind,step); end
+    def owned_point(id); @world.owned_point(@seat,id); end
+    def target_point(sector,id); @world.target_point(@seat,sector,id); end
+    def visible_sectors; @world.visible_sectors(@seat); end
+    def factory(id); @world.factory(@seat, id); end
+    def technologies; @world.technologies(@seat); end
+    def original_board?; @world.original_board?; end
+    def sector_metres; @world.map.sector_width; end
+    def can_build?(kind,sector); @world.can_plan_build?(@seat,kind,sector); end
+    def build_choices(sector); @world.build_choices(@seat,sector); end
+    def can_train?(kind); @world.can_plan_train?(@seat,kind); end
+    def producer_trains?(kind,type); @world.trainable?(@seat,kind,type); end
+    def stranded?; @world.stranded?(@seat); end
+    def allied?(seat); @world.allied?(@seat, seat); end
+    def order(kind, ids, target = nil)
+      @world.command(@seat, summary[:sequence]+1, kind, ids, target)
+    end
+  end
+
+  class Commander
+    INTERVAL = {easy: 24, normal: 16, hard: 10}.freeze
+    # Simulation ticks, not wall time. Defence and the civilian economy do
+    # not stop during the opening. Expedition membership is deterministic
+    # and is reconstructed by the ordinary host-transfer replay.
+    PACE = {easy: [960,360,2], normal: [480,180,4], hard: [180,80,8]}.transform_values(&:freeze).freeze
+
+    def initialize(seat, difficulty: :normal, seed: 0, scripted:false)
+      @seat = seat
+      seat.computer_control if seat.respond_to?(:computer_control)
+      @interval = INTERVAL.fetch(difficulty)
+      @level=difficulty
+      # Explicit attacks in map triggers still fire at their authored time.
+      # An easy autonomous campaign opponent gets the same quiet opening.
+      @pace=PACE.fetch(difficulty) unless scripted && difficulty!=:easy
+      @next_wave=@pace&.first
+      @expedition={}
+      @rng = Random.new(seed)
+      @next = 0
+      @enemy, @deposits, @bad_goals = {}, {}, {}
+      @chart=Scouting.new(seat.width,seat.height)
+      @landed,@ports={},{}
+      @rally_since={}
+      @air_routes={}
+    end
+
+    def update
+      economy = @seat.summary
+      tick = economy[:tick]
+      return if economy[:outcome] || tick < @next
+      @next = tick + @interval
+      units = @seat.roster
+      return if units.empty?
+      if !units.any? { |u| World::TROOPS.key?(u[1]) } && @seat.stranded?
+        return @seat.order(:resign,[])
+      end
+      orcs=units.any? { |u| [:peon,:great_hall].include?(u[1]) }
+      hall,fort,farm,worker,foot=orcs ? %i[great_hall orc_barracks pig_farm peon grunt] : %i[hall barracks farm worker infantry]
+      base = units.find { |u| [hall,:keep,:castle].include?(u[1]) && !u[4] }
+      home = (base || units.first)[2]
+      visible=@seat.visible_sectors
+      visible.each do |s|
+        observed = @seat.survey(s)
+        @chart.observe(s,observed,tick)
+        @deposits[s] = observed.fetch(:deposits)
+        hostile = observed.fetch(:counts).reject { |(owner,_k),_v| @seat.allied?(owner) }
+        if hostile.empty?
+          @enemy.delete(s)
+        else
+          @enemy[s] = [tick, hostile.any? { |(_owner,k),_v| World::BUILDINGS.key?(k) },
+            hostile.any? { |(_owner,k),_v| World::TROOPS[k]&.last == :air },
+            hostile.sum { |(_owner,k),n| World::TROOPS[k] && !World::WORKERS.include?(k) ? n : 0 },
+            hostile.any? { |(_owner,k),_| %i[hall keep castle great_hall tower].include?(k) }]
+        end
+      end
+      @enemy.delete_if { |_s,(last,building,_)| !building && tick-last > 80 }
+      @bad_goals.delete_if { |_s, expiry| tick >= expiry }
+      @chart.begin_turn(units,tick)
+      island=@chart.travelled(:land,home)
+      coast=island.keys.any? { |s| @chart.adjacent(s).any? { |a| @chart.wet[a] } }
+      sea_plan=base && !orcs && coast && @enemy.keys.none? { |s| island.key?(s) } &&
+        (island.size<12 || @chart.frontier(island,:land).empty?)
+      # A landlocked plateau may have neither a road nor a harbour. The map
+      # is not stuck: develop flight using the same visible choices as a human.
+      isolated=base && !orcs && !sea_plan && @seat.original_board? &&
+        @chart.frontier(island,:land).empty? && @enemy.keys.none? { |s| island.key?(s) } &&
+        island.size<@seat.width*@seat.height
+      flight=isolated || (!orcs && units.any? { |u| u[1]==:lair })
+      kinds=units.map { |u| u[1] }.tally
+      workers = units.select { |u| u[1] == worker }
+      mages=(kinds[:mage] || @spell_wave && kinds[:tower]) && !kinds[:lair] && (isolated || kinds[:workshop] || @spell_wave)
+      tech=@seat.technologies if mages
+      spell_route=mages && (tech[:available].include?(:summon_dragon) || tech[:known].include?(:summon_dragon))
+      air_port=spell_route && isolated && !kinds[:workshop] && tech[:known].include?(:summon_dragon)
+      if spell_route
+        if tech[:spells].include?(:summon_dragon)
+          # The same mana takes 150 game seconds to recover. Gather allied
+          # summons into a wave instead of losing a pair to the same defenders
+          # every few seconds. Each decision uses only the commander's own mages.
+          if tick>=(@spell_wave || 0)
+            ready=units.select { |u| u[1]==:mage && !u[4] && !%i[embark aboard].include?(u[5]&.first) }
+            cast=ready.count { |u| @seat.order(:cast,[u[0]],[:summon_dragon,u[2]])==:ok }
+            @spell_wave=tick+(cast.positive? ? 600 : 60)
+          end
+        elsif tech[:researching].none? { |_,(k,_)| k==:summon_dragon } && economy[:gold]>=(spell_cost=Development::TECH.fetch(:summon_dragon)[1])
+          # An opening without a hall has no way to deposit mined gold. Pay
+          # for a reachable, legal first hall before an optional spell.
+          needs_hall=!base && !kinds[hall] && !workers.empty? &&
+            visible.any? { |s| island.key?(s) && @seat.can_build?(hall,s) }
+          reserve=needs_hall ? World::BUILDINGS.fetch(hall)[0] : 0
+          lab=units.find { |u| u[1]==:tower && !u[4] && !tech[:researching].key?(u[0]) }
+          @seat.order(:research,[lab[0]],:summon_dragon) if lab && economy[:gold]-reserve>=spell_cost
+        end
+      end
+      forts = units.select { |u| u[1] == fort && !u[4] }
+      army = units.select { |u| !World::WORKERS.include?(u[1]) && (stats=World::TROOPS[u[1]]) && stats[1]>0 && !u[4] }
+      builder = workers.reject { |u| u[5]&.first == :build }.min_by { |u| [u[5] ? 1 : 0, distance(u[2],home)] }
+      available = economy[:housing] - economy[:reserved] - economy[:in_use]
+      construct = if !base && units.none? { |u| u[1] == hall }
+        hall
+      elsif forts.empty? && units.none? { |u| u[1] == fort }
+        fort
+      elsif air_port && base[1]!=:hall && workers.any? && @seat.can_train?(:air_transport)
+        :workshop
+      elsif available <= 1 && units.none? { |u| u[1] == farm && u[4] } &&
+          (!economy[:housing_limit] || economy[:housing]<economy[:housing_limit])
+        farm
+      elsif !orcs && !kinds.key?(:mill)
+        :mill
+      elsif sea_plan && units.none? { |u| u[1]==:shipyard }
+        :shipyard
+      elsif isolated && !spell_route && !kinds.key?(:lair)
+        if !kinds.key?(:forge) then :forge
+        elsif !kinds.key?(:stables) then :stables
+        elsif base[1]==:castle then :lair end
+      end
+      mine_site=nil
+      if !construct && base && !orcs && workers.size>=3 && !isolated && !sea_plan && economy[:gold]>=World::BUILDINGS.fetch(hall)[0]+5
+        stores=units.select { |u| [hall,:keep,:castle].include?(u[1]) }.map { |u| u[2] }
+        home_gold=island.keys.any? { |s| @deposits[s]&.first.to_i>=20 && stores.any? { |v| distance(v,s)<=1 } }
+        unless home_gold
+          mine_site=visible.select { |s| island.key?(s) && @deposits[s]&.first.to_i>=24 && mine_danger(s).zero? &&
+            stores.none? { |v| distance(v,s)<=1 } && @seat.can_build?(hall,s) }.min_by { |s| [island[s],s] }
+          construct=hall if mine_site
+        end
+      end
+      if construct && builder && affordable?(economy,World::BUILDINGS.fetch(construct))
+        land=@chart.travelled(:land,builder[2])
+        target = mine_site || visible.sort_by { |s| [land.fetch(s,10000),distance(home,s),s] }.find do |s|
+          land.key?(s) && !@enemy.key?(s) && @seat.can_build?(construct,s)
+        end
+        builder = nil unless target && @seat.order(:build,[builder[0]],[construct,target]) == :ok
+      else
+        builder = nil
+      end
+      # Repair an abandoned work site if its original builder was killed.
+      assigned = workers.filter_map { |u| u[5][1] if u[5]&.first == :build }
+      orphan = units.find { |u| u[4] && !assigned.include?(u[0]) }
+      spare = workers.find { |u| u != builder && u[5].nil? }
+      if orphan && spare
+        @seat.order(:resume_build,[spare[0]],orphan[0])
+        workers = workers - [spare]
+      end
+      gatherers = workers.reject { |u| u == builder || u[5]&.first == :build }
+      exhausted=economy[:gold]<Training::UNITS.fetch(foot)[0] && island.each_key.none? { |s| @deposits[s]&.first.to_i.positive? }
+      # On a depleted land front trained soldiers may be unaffordable.
+      # Workers can scout and fight too. Keep a pioneer for any new mine,
+      # and never pull passengers or the builder off a working assignment.
+      militia=if (!@pace || tick>=@pace.first) && exhausted && army.empty? && base && !forts.empty? && !sea_plan && !isolated
+        gatherers.select { |u| island.key?(u[2]) && !%i[embark aboard].include?(u[5]&.first) }.drop(1)
+      else
+        []
+      end
+      gatherers-=militia unless militia.empty?
+      gatherers.each_with_index do |u,i|
+        next if %i[embark aboard].include?(u[5]&.first)
+        resource = if !base && economy[:wood]<World::BUILDINGS.fetch(hall)[1]
+          1
+        elsif gatherers.size==1
+          # One pioneer must not mine forever while recruitment and a port
+          # wait for wood (or abandon a half-delivered load every tick).
+          if economy[:gold]<5 then 0
+          elsif economy[:wood]<10 then 1
+          else economy[:wood]*2<economy[:gold] ? 1 : 0 end
+        else
+          i%3==1 || i.zero? && gatherers.size==2 && economy[:wood]<4 ? 1 : 0
+        end
+        next if u[5]&.first==:gather && u[5][2]==resource && mine_danger(u[5][1]).zero?
+        reach=@chart.travelled(:land,u[2])
+        # A lumber mill can receive timber without a hall. Save the opening
+        # gold for the hall and send one pioneer to look if the mine/wood our
+        # economy needs is outside current sight; never order work in the fog.
+        if i.zero? && (resource.zero? ? economy[:gold]<16 : economy[:wood]<16) &&
+            visible.none? { |s| reach.key?(s) && @deposits[s][resource].positive? && mine_danger(s).zero? }
+          next if u[5]&.first==:move && reach.key?(u[5][1])
+          goal=reach.keys.select { |s| !visible.include?(s) && @deposits[s] && @deposits[s][resource].positive? && mine_danger(s).zero? }.
+            min_by { |s| reach[s] }
+          goal||=@chart.frontier(reach,:land).reject { |s| !mine_danger(s).zero? || s==u[2] }.min_by { |s| [reach[s],s] }
+          next if goal && @seat.order(:move,[u[0]],goal)==:ok
+        end
+        [resource,1-resource].each do |r|
+          site=visible.select { |s| reach.key?(s) && @deposits[s][r].positive? }.min_by { |s| [mine_danger(s),reach[s]+distance(home,s),s] }
+          break if site && (u[5]==[:gather,site,r] || @seat.order(:work,[u[0]],[site,r])==:ok)
+        end
+      end
+      if base
+        wants_worker = workers.size < 5
+        repeat = @seat.factory(base[0])[:repeat]
+        upgrade=isolated && (!spell_route || air_port && base[1]==:hall) && !kinds.key?(:lair) && !workers.empty? &&
+          ({hall: :keep,keep: :castle}[base[1]])
+        if upgrade && base[5]&.first!=:upgrade && @seat.technologies[:upgrades].fetch(base[1],[]).include?(upgrade) &&
+            upgrade_affordable?(economy,base[1],upgrade)
+          production(base[0],nil) if repeat
+          @seat.order(:upgrade,[base[0]],upgrade) unless @seat.factory(base[0])[:training]
+        elsif wants_worker && (workers.size<2 || !forts.empty?) && available > 0 && repeat != worker && base[5]&.first!=:upgrade
+          @seat.order(:train,[base[0]],worker)
+        elsif !wants_worker && repeat
+          @seat.order(:stop_training,[base[0]])
+        end
+      end
+      if spell_route && isolated && base && !workers.empty?
+        # A single mage cannot sustain a raid: even after the spell is
+        # learned, another 150 mana takes two and a half minutes to recover.
+        units.select { |u| u[1]==:tower && !u[4] }.each do |tower|
+          training=@seat.factory(tower[0])
+          next unless training && @seat.producer_trains?(:tower,:mage)
+          extra=tech[:known].include?(:summon_dragon) && (!air_port || economy[:gold]>=38) && kinds.fetch(:mage,0)<4 && (available>=3 || training[:repeat]==:mage)
+          production(tower[0],extra ? :mage : nil)
+        end
+      end
+      if flight
+        units.each do |u|
+          next if u[4]
+          type=({lair: :dragon,workshop: :gunship})[u[1]]
+          if u[1]==:workshop && army.any? { |r| World::TROOPS[r[1]].last==:land } &&
+              kinds.fetch(:air_transport,0)<2 && (isolated || (kinds[:lair] && !coast && island.size<=3))
+            type=:air_transport
+          end
+          if type && type!=:air_transport && @pace && tick<@pace.first && army.count { |r| World::TROOPS[r[1]].last==:air }>=2
+            production(u[0],nil)
+            next
+          end
+          production(u[0],type) if type && @seat.producer_trains?(u[1],type)
+        end
+      end
+      forts.each do |fort|
+        ranged = army.count { |u| u[1] == :archer }
+        type = !orcs && @seat.can_train?(:archer) && (@enemy.any? { |_s,(_,_,air)| air } || ranged*3 < army.size) ? :archer : foot
+        # Reserve materials and berths for the first crossing; additional
+        # infantry on just the home shore cannot finish an island game.
+        type=nil if sea_plan && army.size>=5 && units.none? { |u| u[1]==:boat }
+        type=nil if (!base && !workers.empty?) || (isolated && army.count { |u| World::TROOPS[u[1]].last==:land }>=3)
+        land_count=army.count { |u| World::TROOPS[u[1]].last==:land }
+        type=nil if @pace && ((@level==:easy && land_count>=5) || (tick<@pace.first && land_count>=@pace[2]))
+        # If only flyers can currently reach the other side, preserve the
+        # price of an aircraft instead of spending the last gold on archers.
+        type=nil if flight && !coast && @enemy.keys.none? { |s| island.key?(s) } && land_count>=2
+        production(fort[0],type)
+      end
+      yards=units.select { |u| u[1]==:shipyard && !u[4] }
+      boats=units.select { |u| u[1]==:boat }
+      yards.each do |yard|
+        production(yard[0],boats.empty? ? :boat : (army.count { |u| u[1]==:destroyer }<2 ? :destroyer : nil))
+      end
+      field_army=army+militia
+      if @pace
+        # A visible enemy base or scout is not an invasion. Reinforcements
+        # may defend an occupied friendly settlement, but never chase that
+        # contact beyond the settlement during the opening.
+        threatened=units.filter_map { |u| u[2] if World::BUILDINGS.key?(u[1]) && @enemy.dig(u[2],3).to_i>0 }.uniq
+        unless threatened.empty?
+          army.reject { |u| %i[embark aboard].include?(u[5]&.first) }.group_by { |u| [World::TROOPS[u[1]].last,u[2]] }.each do |(medium,at),group|
+            reach=@chart.travelled(medium,at)
+            dst=threatened.select { |s| reach.key?(s) }.min_by { |s| [reach[s],s] }
+            march(group,dst,tick) if dst
+          end
+        end
+        return if tick<@pace.first
+        # On a coast with no more gold a landing party may need pioneers
+        # even when the home garrison can no longer train a single soldier.
+        if exhausted && !boats.empty?
+          field_army |= gatherers.drop(1)
+        end
+        field_army=expedition(field_army,tick) if @level==:easy || tick<@pace.first+3*@pace[1]
+        field_army=field_army.reject { |u| threatened.include?(u[2]) || (u[5]&.first==:advance && threatened.include?(u[5][1])) } unless threatened.empty?
+      end
+      ferry_ids=ferry(boats,units,field_army,home,island,tick,exhausted)
+      carriers=units.select { |u| u[1]==:air_transport }
+      ferry_ids.merge!(airlift(carriers,units,field_army,home,island,tick)) unless carriers.empty?
+      ready=field_army.reject { |u| ferry_ids[u[0]] || %i[embark aboard].include?(u[5]&.first) }
+      ready.group_by { |u| [World::TROOPS[u[1]].last,u[2]] }.each do |(medium,at),here|
+        reach=@chart.travelled(medium,at)
+        enemy=enemy_goal(reach,at,home)
+        if !enemy && medium==:water && (base_goal=@enemy.find { |_,entry| entry[1] }&.first)
+          # A destroyer cannot sail onto the competing town hall; escort
+          # the landing and engage from water on the edge of its island.
+          enemy=reach.keys.select { |s| @chart.wet[s] }.min_by { |s| [distance(s,base_goal),reach[s]] }
+        end
+        if enemy
+          if isolated && spell_route && medium==:air && here.all? { |r| r[1]==:dragon }
+            # Fly past skirmishers. Pick a visible summoner first; if no one is
+            # currently in view, remember the enemy base, not a private target ID.
+            base_goal=@enemy.keys.select { |s| reach.key?(s) && @enemy[s][4] }.min_by { |s| [reach[s],s] }
+            if base_goal
+              targets=@seat.objects(base_goal).select { |r| r[0]==0 && !@seat.allied?(r[2]) }
+              victim=targets.min_by { |r| [%i[mage tower hall keep castle].index(r[3]) || 9,r[1]] }
+              if victim && %i[mage tower hall keep castle].include?(victim[3])
+                focus=[base_goal,victim[3],victim[1]]
+                group=here.reject { |u| u[5]==[:focus_fire,*focus] }
+                @seat.order(:focus_fire,group.map(&:first),focus) unless group.empty?
+              elsif at!=base_goal
+                group=here.reject { |u| u[5]==[:move,base_goal] }
+                @seat.order(:modified,group.map(&:first),[:move,base_goal,2]) unless group.empty?
+              end
+              next
+            end
+          end
+          # Do not feed the same group of defenders one fresh recruit every
+          # training cycle. Assemble locally; never wait to defend home, or
+          # forever when the rest of the army cannot afford to reinforce.
+          threat=@enemy.dig(enemy,3).to_i
+          if !flight && medium==:land && at==home && enemy!=home && threat>=3 && reach[enemy].to_i>1 && base && !forts.empty? &&
+              economy[:gold]>=Training::UNITS.fetch(foot)[0] && available>0 && here.size<[threat,8].min
+            started=(@rally_since[medium]||=tick)
+            next if tick-started<320
+          end
+          @rally_since.delete(medium) if at==home
+          march(here,enemy,tick)
+        else
+          scout=here.find { |u| u[5]&.first==:advance } || here.first
+          next if scout[5]&.first==:advance && reach.key?(scout[5][1]) && @chart.age(scout[5][1])<0
+          front=@chart.frontier(reach,medium).reject { |s| s==at || @bad_goals.key?([medium,at,s]) }
+          # Fallback only when something could actually have changed: do not
+          # shuttle an idle garrison up and down its completely charted beach.
+          front=reach.keys.select { |s| s!=at && @chart.seen.key?(s) && @chart.seen[s]<tick-120 && !@bad_goals.key?([medium,at,s]) } if front.empty? && (!sea_plan || medium!=:land)
+          goal=front.shuffle(random:@rng).min_by { |s| [@chart.age(s)<0 ? 0 : 1,reach[s],@chart.age(s)] }
+          if goal
+            group=!flight && medium==:land && here.size>=4 ? [scout]+here.reject { |u| u[0]==scout[0] || u[5] }.first(3) : [scout]
+            march(group,goal,tick)
+          end
+        end
+      end
+    end
+
+    private
+    def expedition(units,tick)
+      alive=units.to_h { |u| [u[0],true] }
+      @expedition.select! { |id,_| alive[id] }
+      if tick>=@next_wave
+        _,gap,size=@pace
+        allowance=@level==:easy ? [size-@expedition.size,0].max : size
+        # Prefer the units able to cross islands over additional infantry.
+        # If a specialist is available, keep it eligible even after a full
+        # easy land patrol has embarked or become stranded on a beach.
+        candidates=units.reject { |u| @expedition.key?(u[0]) }
+        if @level==:easy && allowance.zero? && candidates.any? { |u| World::TROOPS[u[1]].last==:air } && units.none? { |u| @expedition[u[0]] && World::TROOPS[u[1]].last==:air }
+          allowance=1
+        end
+        chosen=candidates.sort_by { |u| [World::TROOPS[u[1]].last==:land ? 1 : 0,u[0]] }.first(allowance)
+        chosen.each { |u| @expedition[u[0]]=true }
+        @next_wave=tick+gap unless chosen.empty?
+      end
+      units.select { |u| @expedition[u[0]] }
+    end
+    def mine_danger(s)
+      @enemy.sum { |other,(_,_,_,soldiers)| d=distance(s,other); d<=1 ? soldiers.to_i*(2-d) : 0 }
+    end
+    def affordable?(e,cost); e[:gold]>=cost[0] && e[:wood]>=cost[1]; end
+    def upgrade_affordable?(economy,from,to)
+      a,b=World::BUILDINGS.fetch(from),World::BUILDINGS.fetch(to)
+      economy[:gold]>=b[0]-a[0] && economy[:wood]>=b[1]-a[1]
+    end
+    def production(id,type)
+      return if @seat.factory(id)[:repeat]==type
+      type ? @seat.order(:train,[id],type) : @seat.order(:stop_training,[id])
+    end
+    def enemy_goal(reach,at,home)
+      @enemy.keys.select { |s| reach.key?(s) }.min_by { |s| [s==at ? 0 : 1,@enemy[s][4] ? 0 : 1,@enemy[s][1] ? 0 : 1,reach[s],distance(s,home)] }
+    end
+    def march(units,goal,tick)
+      return if units.empty?
+      first=units.first
+      key=[World::TROOPS[first[1]].last,first[2],goal]
+      return if @bad_goals[key]
+      units.reject { |u| u[2]==goal || u[5]==[:advance,goal] }.each_slice(64) do |group|
+        @bad_goals[key]=tick+120 if @seat.order(:advance,group.map(&:first),goal)==:route
+      end
+    end
+    # Use the same visible roster, remembered roads and legal embark/unload
+    # orders as a player. Do not discover an enemy island from its spawn.
+    def airlift(carriers,units,army,home,island,tick)
+      reserved={}
+      carriers.each do |ship|
+        id,_,at=ship
+        cargo=units.select { |u| u[5]==[:aboard,id] }
+        loading=units.select { |u| u[5]==[:embark,id] }
+        loading.each { |u| reserved[u[0]]=true }
+        next unless loading.empty?
+        if cargo.empty?
+          @air_routes.delete(id)
+          if at!=home
+            @seat.order(:move,[id],home) unless ship[5]==[:move,home]
+            next
+          end
+          room=World::TRANSPORT.fetch(ship[1])
+          troops=army.reject { |u| reserved[u[0]] || %i[embark aboard].include?(u[5]&.first) }.
+            select { |u| World::TROOPS[u[1]].last==:land && island.key?(u[2]) }.
+            sort_by { |u| [u[1]==:mage ? 0 : 1,u[2]==home ? 0 : 1,u[0]] }.select do |u|
+              vol=World::VOLUME.fetch(u[1]); next if vol>room
+              room-=vol; true
+            end
+          if troops.any? && @seat.order(:embark,troops.map(&:first),id)==:ok
+            troops.each { |u| reserved[u[0]]=true }
+          end
+          next
+        end
+        sky=@chart.travelled(:air,at)
+        goal=@air_routes[id]
+        unless goal
+          enemy=@enemy.keys.select { |s| !island.key?(s) && @chart.land?(s) }.min_by { |s| [@enemy[s][1] ? 0 : 1,distance(home,s),s] }
+          if enemy
+            shore=@chart.travelled(:land,enemy)
+            goal=shore.keys.select { |s| sky.key?(s) && @chart.land?(s) && !island.key?(s) }.
+              min_by { |s| [@enemy.key?(s) ? 1 : 0,shore[s],sky[s],s] }
+            @air_routes[id]=goal if goal
+          end
+        end
+        if goal && at==goal
+          @air_routes.delete(id) if @seat.order(:unload,[id],goal)==:ok
+        else
+          unless goal
+            goal=@chart.frontier(sky,:air).reject { |s| s==at }.min_by { |s| [@chart.age(s),sky[s],s] }
+          end
+          @seat.order(:move,[id],goal) if goal && ship[5]!=[:move,goal]
+        end
+      end
+      reserved
+    end
+    def ferry(boats,units,army,home,island,tick,exhausted)
+      reserved={}
+      boats.each do |ship|
+        id,_,at=ship
+        @ports[id] ||= at
+        water=@chart.travelled(:water,at)
+        cargo=units.select { |u| u[5]==[:aboard,id] }
+        loading=units.select { |u| u[5]==[:embark,id] }
+        loading.each { |u| reserved[u[0]]=true }
+        if cargo.empty?
+          next unless loading.empty?
+          port=@ports.fetch(id)
+          unless @chart.adjacent(port).any? { |land| island.key?(land) && @chart.low_shore?(land) }
+            # The shipyard itself may stand above a cliff. Steer to a
+            # landing on the home island, not necessarily the launch square.
+            port=water.keys.select { |sea| @chart.wet[sea] && @chart.adjacent(sea).any? { |land| island.key?(land) && @chart.low_shore?(land) } }.
+              min_by { |sea| [water[sea],distance(sea,home),sea] }
+            next unless port
+            @ports[id]=port
+          end
+          if at!=port
+            @seat.order(:move,[id],port) unless ship[5]==[:move,port]
+            next
+          end
+          slots=World::TRANSPORT.fetch(:boat)
+          # When the home mines are spent there is no point waiting for
+          # an unaffordable third soldier. Keep one builder in the town.
+          pioneers=exhausted && !@pace ? units.select { |u| World::WORKERS.include?(u[1]) }.drop(1) : []
+          batch=(army|pioneers).select do |u|
+            next unless World::TROOPS[u[1]].last==:land && island.key?(u[2]) && !reserved[u[0]] && !%i[aboard embark].include?(u[5]&.first)
+            vol=World::VOLUME.fetch(u[1])
+            next if vol>slots
+            slots-=vol
+            true
+          end
+          if batch.size>=(exhausted ? 1 : (@pace && @level==:easy ? 2 : 3))
+            shores=@chart.adjacent(at).select { |land| island.key?(land) && @chart.low_shore?(land) }
+            next if shores.empty?
+            ready,walking=batch.partition { |u| shores.include?(u[2]) }
+            walking.group_by { |u| shores.min_by { |land| [distance(u[2],land),land] } }.each do |land,squad|
+              march(squad,land,tick)
+            end
+            # Do not sail off after one scout while the rest is walking.
+            if walking.any? || @seat.order(:embark,ready.map(&:first),id)==:ok
+              batch.each { |u| reserved[u[0]]=true }
+            end
+          end
+          next
+        end
+        next unless loading.empty?
+        beaches=water.keys.flat_map do |sea|
+          next [] unless @chart.wet[sea]
+          @chart.adjacent(sea).filter_map do |land|
+            next if island.key?(land) || !@chart.low_shore?(land)
+            shores=@chart.travelled(:land,land)
+            next unless shores.any? { |s,_| @enemy.key?(s) } || !@landed.key?(land)
+            [shores.keys.any? { |s| @enemy[s]&.[](1) } ? 0 : (@landed.key?(land) ? 2 : 1),water[sea],-shores.size,land,sea]
+          end
+        end
+        # An unidentified beach is a scouting opportunity, not a reason
+        # to abandon eight soldiers there. The loaded ship keeps searching
+        # until it identifies a base, or has exhausted the coast it can see.
+        frontier=@chart.frontier(water,:water).reject { |s| s==at || @bad_goals[[:water,at,s]] }
+        landing=beaches.min
+        if landing && (landing.first.zero? || frontier.empty?)
+          _,_,_,land,destination=landing
+          if destination==at
+            @landed[land]=true if @seat.order(:unload,[id],land)==:ok
+          elsif ship[5]!=[:move,destination]
+            @seat.order(:move,[id],destination)
+          end
+          next
+        end
+        next if ship[5]&.first==:move && ship[5][1]!=at
+        goal=frontier.shuffle(random:@rng).min_by { |s| [@chart.age(s)<0 ? 0 : 1,water[s],-distance(s,home)] }
+        @bad_goals[[:water,at,goal]]=tick+160 if goal && @seat.order(:move,[id],goal)==:route
+      end
+      reserved
+    end
+    def distance(a,b)
+      ((a % @seat.width)-(b % @seat.width)).abs + ((a / @seat.width)-(b / @seat.width)).abs
+    end
+  end
+end
