@@ -126,7 +126,7 @@ msgstr "%{board}, nieruchomość %{number}"
 msgid "%{board}; free parking jackpot: %{jackpot}; automatic rent: %{rent}"
 msgstr "%{board}; jackpot na parkingu: %{jackpot}; automatyczny czynsz: %{rent}"
 
-#: lib/sound_rts/playfield.rb:931
+#: lib/sound_rts/playfield.rb:933
 msgid "%{building} on the way to %{place}"
 msgstr "%{building} przy przejściu do %{place}"
 
@@ -380,7 +380,7 @@ msgstr[2] "%{count} kategorii na rundę"
 msgid "%{count} concealed pungs"
 msgstr "Zakryte pungi: %{count}"
 
-#: games/french_tarot_support/french_tarot_table.rb:26
+#: games/french_tarot_support/french_tarot_table.rb:28
 msgid "%{count} deal"
 msgid_plural "%{count} deals"
 msgstr[0] "%{count} rozdanie"
@@ -785,11 +785,11 @@ msgstr "%{move}; zbije pionki przeciwników: %{count}"
 msgid "%{move}; safe field"
 msgstr "%{move}; bezpieczne pole"
 
-#: lib/sound_rts/playfield.rb:690
+#: lib/sound_rts/playfield.rb:692
 msgid "%{name} is ready at %{place}."
 msgstr "Ukończono budowę na polu %{place}: %{name}."
 
-#: lib/sound_rts/playfield.rb:687
+#: lib/sound_rts/playfield.rb:689
 msgid "%{name} lost at %{place}."
 msgstr "Strata na polu %{place}: %{name}."
 
@@ -1038,6 +1038,10 @@ msgstr[0] "%{player} odrzuca dodatkowo %{count} kartę; kolor: %{colour}."
 msgstr[1] "%{player} odrzuca dodatkowo %{count} karty; kolor: %{colour}."
 msgstr[2] "%{player} odrzuca dodatkowo %{count} kart; kolor: %{colour}."
 
+#: games/french_tarot_support/french_tarot_variants.rb:133
+msgid "%{player} announces a handful: %{cards}."
+msgstr "%{player} zgłasza garść atutów: %{cards}."
+
 #: games/cash_auction/presentation.rb:147
 msgid "%{player} answered correctly and takes the pool: %{amount}."
 msgstr "%{player} odpowiada poprawnie i otrzymuje pulę: %{amount}."
@@ -1107,7 +1111,7 @@ msgstr "%{player} deklaruje nil."
 msgid "%{player} bids %{amount}."
 msgstr "%{player} oferuje %{amount}."
 
-#: games/french_tarot_support/french_tarot_bidding.rb:63
+#: games/french_tarot_support/french_tarot_bidding.rb:70
 msgid "%{player} bids %{contract}."
 msgstr "%{player} licytuje %{contract}."
 
@@ -1156,6 +1160,10 @@ msgstr "%{player} sprawdza za %{amount}."
 #: games/liars_dice.rb:247
 msgid "%{player} calls %{call}. Reveal the dice."
 msgstr "%{player} sprawdza: %{call}. Odkryjcie kości."
+
+#: games/french_tarot_support/french_tarot_variants.rb:112
+msgid "%{player} calls %{card}."
+msgstr "%{player} woła kartę %{card}."
 
 #: games/liars_dice.rb:289
 msgid "%{player} calls Calza correctly and recovers a die, up to the starting limit."
@@ -1310,11 +1318,11 @@ msgstr "%{player} poprawia wynik karty %{card}: %{before} → %{after}."
 msgid "%{player} could not pay %{count} tokens for %{reason} and was eliminated."
 msgstr "%{player} nie może zapłacić %{count} żetonów za: %{reason}, i odpada z gry."
 
-#: games/cribbage_support/cribbage_table.rb:205
+#: games/cribbage_support/cribbage_table.rb:263
 msgid "%{player} counts the crib. Press Enter to give the score."
 msgstr "%{player} liczy crib. Naciśnij Enter, aby podać wynik."
 
-#: games/cribbage_support/cribbage_table.rb:207
+#: games/cribbage_support/cribbage_table.rb:265
 msgid "%{player} counts their hand. Press Enter to give the score."
 msgstr "%{player} liczy swoją rękę. Naciśnij Enter, aby podać wynik."
 
@@ -1760,6 +1768,10 @@ msgstr "%{player} dołączył do stołu gracza %{owner} do gry %{game}."
 msgid "%{player} joined the room."
 msgstr "%{player} dołączył do pokoju."
 
+#: games/french_tarot_support/french_tarot_table.rb:470
+msgid "%{player} joins the declarer."
+msgstr "%{player} dołącza do rozgrywającego."
+
 #: games/monopoly/board_events.rb:161
 msgid "%{player} keeps a Get out of jail card."
 msgstr "%{player} zachowuje kartę wyjścia z więzienia."
@@ -2024,7 +2036,7 @@ msgstr "%{player} otwiera czarną skrzynkę: bez zmiany."
 msgid "%{player} owes each other player %{amount}."
 msgstr "%{player} ma zapłacić po %{amount} każdemu pozostałemu graczowi."
 
-#: games/cribbage_support/cribbage_table.rb:213
+#: games/cribbage_support/cribbage_table.rb:270
 msgid "%{player} owns the crib."
 msgstr "%{player} będzie liczyć crib."
 
@@ -2055,7 +2067,7 @@ msgstr "%{player} przekazuje kij następnemu graczowi."
 msgid "%{player} passes."
 msgstr "%{player} pomija turę."
 
-#: games/cash_auction/presentation.rb:172 games/french_tarot_support/french_tarot_bidding.rb:62
+#: games/cash_auction/presentation.rb:172 games/french_tarot_support/french_tarot_bidding.rb:69
 msgctxt "Bidding"
 msgid "%{player} passes."
 msgstr "%{player} pasuje."
@@ -2293,7 +2305,7 @@ msgstr ""
 msgid "%{player} reaches the finish."
 msgstr "%{player} dociera do mety."
 
-#: games/cribbage_support/cribbage_table.rb:394 games/uno.rb:1246
+#: games/cribbage_support/cribbage_table.rb:491 games/uno.rb:1246
 msgid "%{player} received %{points} point."
 msgid_plural "%{player} received %{points} points."
 msgstr[0] "%{player} otrzymuje %{points} punkt."
@@ -2899,6 +2911,10 @@ msgstr "%{player} wygrywa wyzwanie."
 msgid "%{player} wins the game."
 msgstr "%{player} wygrywa grę."
 
+#: games/french_tarot_support/french_tarot_table.rb:551
+msgid "%{player} wins the little one at the end bonus: %{points} points."
+msgstr "%{player} otrzymuje %{points} punktów za atut 1 w ostatniej lewie."
+
 #: games/billiards.rb:299
 msgid "%{player} wins the match, %{score}."
 msgstr "%{player} wygrywa mecz, %{score}."
@@ -2933,7 +2949,7 @@ msgstr[2] "%{player} wygrywa lewę i zabiera %{count} kart."
 msgid "%{player} wins the trick for %{points} points."
 msgstr "%{player} wygrywa lewę za %{points} punktów."
 
-#: games/bouillabaisse.rb:179 games/bridge/presentation.rb:102 games/french_tarot_support/french_tarot_table.rb:375 games/hearts_support/hearts_table.rb:372
+#: games/bouillabaisse.rb:179 games/bridge/presentation.rb:102 games/french_tarot_support/french_tarot_table.rb:489 games/hearts_support/hearts_table.rb:372
 msgid "%{player} wins the trick."
 msgstr "%{player} wygrywa lewę."
 
@@ -3143,7 +3159,7 @@ msgstr "%{player}, drużyna %{team}"
 msgid "%{player}, you have 10 seconds left."
 msgstr "%{player}, zostało 10 sekund na uderzenie."
 
-#: games/french_tarot_support/french_tarot_table.rb:413
+#: games/french_tarot_support/french_tarot_table.rb:533
 msgid "%{player}. Card points: %{points}. Required: %{target}."
 msgstr "%{player}. Punkty z kart: %{points}. Wymagane: %{target}."
 
@@ -3324,6 +3340,7 @@ msgstr "%{player}: %{seeds}"
 msgid "%{player}: %{square}"
 msgstr "%{player}: %{square}"
 
+#: games/mania_pisania.rb:302
 msgid "%{player}: %{status}"
 msgstr "%{player}: %{status}"
 
@@ -3346,7 +3363,7 @@ msgstr "%{player}: %{tricks}/%{bid}"
 msgid "%{player}: %{tricks}/%{target}"
 msgstr "%{player}: %{tricks}/%{target}"
 
-#: games/mania_pisania.rb:171
+#: games/mania_pisania.rb:359
 msgid "%{player}: %{words} words, %{errors} errors, %{wpm} WPM."
 msgstr "%{player}: słów: %{words}, błędów: %{errors}, %{wpm} słów na minutę."
 
@@ -3541,7 +3558,7 @@ msgstr "%{property}; w tej grupie %{owned} z %{total}."
 msgid "%{quantity} dice showing %{face}"
 msgstr "%{quantity} kości z %{face} oczkami"
 
-#: games/card_game.rb:65 games/french_tarot_support/french_tarot_table.rb:344 games/makao.rb:915 games/makao.rb:922 games/ninety_nine.rb:1041 games/poker.rb:1626 games/spades.rb:1127 games/three_five_eight.rb:1155 games/tysiac.rb:1741
+#: games/card_game.rb:65 games/french_tarot_support/french_tarot_table.rb:447 games/makao.rb:915 games/makao.rb:922 games/ninety_nine.rb:1041 games/poker.rb:1626 games/spades.rb:1127 games/three_five_eight.rb:1155 games/tysiac.rb:1741
 msgid "%{rank} of %{suit}"
 msgstr "%{rank} %{suit}"
 
@@ -3703,7 +3720,7 @@ msgstr "%{side} wygrywa robra: %{points} punktów premii."
 msgid "%{side}: %{games} games, %{below} below and %{above} above the line, %{total} in total"
 msgstr "%{side}: wygrane partie %{games}, pod kreską %{below}, nad kreską %{above}, razem %{total}"
 
-#: lib/sound_rts/field_navigation.rb:170 lib/sound_rts/playfield.rb:437
+#: lib/sound_rts/field_navigation.rb:170 lib/sound_rts/playfield.rb:439
 msgid "%{side}: %{unit}, %{count}."
 msgstr "%{side}. %{unit}: %{count}."
 
@@ -3719,7 +3736,7 @@ msgstr "%{size} na %{size}; wybrany zestaw zasad"
 msgid "%{size} masts from %{bow} to %{stern} placed."
 msgstr "Postawiono statek: %{size} pól, od %{bow} do %{stern}."
 
-#: lib/sound_rts/playfield.rb:943
+#: lib/sound_rts/playfield.rb:945
 msgid "%{spell}: %{unit}"
 msgstr "%{spell}: %{unit}"
 
@@ -3832,7 +3849,7 @@ msgstr "%{turn} Pozostało %{seconds} sekund."
 msgid "%{turn} %{stores}"
 msgstr "%{turn} %{stores}"
 
-#: lib/sound_rts/playfield.rb:630 lib/sound_rts/playfield.rb:846
+#: lib/sound_rts/playfield.rb:632 lib/sound_rts/playfield.rb:848
 msgid "%{unit} %{number}"
 msgstr "%{unit} %{number}"
 
@@ -3844,7 +3861,7 @@ msgstr "%{unit}: %{score}"
 msgid "%{unit}: %{change} points this round, %{score} total."
 msgstr "%{unit}: zmiana w tej rundzie: %{change}, łącznie: %{score}."
 
-#: lib/sound_rts/playfield.rb:433 lib/sound_rts/playfield.rb:659 lib/sound_rts/playfield.rb:810 lib/sound_rts/playfield.rb:848
+#: lib/sound_rts/playfield.rb:435 lib/sound_rts/playfield.rb:661 lib/sound_rts/playfield.rb:812 lib/sound_rts/playfield.rb:850
 msgid "%{unit}: %{count}"
 msgstr "%{unit}: %{count}"
 
@@ -3923,7 +3940,7 @@ msgstr "%{winner} wygrywa grę."
 msgid "%{winner} won the match: %{scores}."
 msgstr "Mecz wygrywa para %{winner}: %{scores}."
 
-#: games/mania_pisania.rb:322
+#: games/mania_pisania.rb:337
 msgid "%{words} words, %{errors} errors, %{wpm} WPM."
 msgstr "Słów: %{words}, błędów: %{errors}, %{wpm} słów na minutę."
 
@@ -5634,7 +5651,7 @@ msgstr "1 hotel"
 msgid "1 hour before the start"
 msgstr "1 godzina przed rozpoczęciem"
 
-#: games/mania_pisania.rb:72
+#: games/mania_pisania.rb:73
 msgid "1 minute"
 msgstr "1 minuta"
 
@@ -5669,7 +5686,7 @@ msgstr ""
 msgid "10"
 msgstr "10"
 
-#: games/mania_pisania.rb:72
+#: games/mania_pisania.rb:73
 msgid "10 minutes"
 msgstr "10 minut"
 
@@ -5812,7 +5829,7 @@ msgstr "3 karty"
 msgid "3 hours before the start"
 msgstr "3 godziny przed rozpoczęciem"
 
-#: games/mania_pisania.rb:72
+#: games/mania_pisania.rb:73
 msgid "3 minutes"
 msgstr "3 minuty"
 
@@ -5920,7 +5937,7 @@ msgstr ""
 msgid "4: select one kept die showing 4 for rerolling."
 msgstr "4: zaznacz do rzutu jedną zachowaną kość o wartości 4."
 
-#: games/mania_pisania.rb:72
+#: games/mania_pisania.rb:73
 msgid "5 minutes"
 msgstr "5 minut"
 
@@ -6516,7 +6533,7 @@ msgstr "Operacja publikacji tej rewizji szkicu już istnieje. Sprawdź ją w okn
 msgid "A pung completed by the winning discard counts as exposed for fu. Other pungs held in your hand stay concealed. Adding a fourth tile to an exposed pung makes an exposed kong."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:685
+#: lib/sound_rts/playfield.rb:687
 msgid "A queued order at %{place} could not be carried out."
 msgstr "Nie udało się wykonać rozkazu z kolejki w sektorze %{place}."
 
@@ -6584,7 +6601,7 @@ msgstr "Każda wybrana kość musi należeć do punktującego układu; luźnych 
 msgid "A separate %{chance}%% chance: %{effect}"
 msgstr "Osobne losowanie, szansa %{chance}%%: %{effect}"
 
-#: lib/mania_pisania/shared_text.rb:24
+#: lib/mania_pisania/shared_text.rb:34
 msgid "A shared text may contain at most 1000000 UTF-8 bytes."
 msgstr "Wspólny tekst może zawierać maksymalnie 1000000 bajtów UTF-8."
 
@@ -7092,7 +7109,7 @@ msgstr "Dodaj wybrany rozkaz do kolejki"
 msgid "Add the selection to a group"
 msgstr "Dodaj wybrane jednostki do grupy"
 
-#: lib/sound_rts/map_keys.rb:156 lib/sound_rts/playfield.rb:924
+#: lib/sound_rts/map_keys.rb:156 lib/sound_rts/playfield.rb:926
 msgid "Add this sector to the route"
 msgstr "Dodaj ten sektor do trasy"
 
@@ -7807,7 +7824,7 @@ msgstr "Celowanie i uderzenie"
 msgid "Aiming sound (only for you)"
 msgstr "Dźwięk celownika tylko dla Ciebie"
 
-#: lib/sound_rts/playfield.rb:700
+#: lib/sound_rts/playfield.rb:702
 msgctxt "Sound RTS map"
 msgid "Air transport"
 msgstr "Transportowiec powietrzny"
@@ -7888,7 +7905,7 @@ msgstr "Wszystkich gier"
 msgid "All hands are set. Betting begins."
 msgstr "Wszyscy wybrali układy. Czas na licytację."
 
-#: lib/sound_rts/playfield.rb:669
+#: lib/sound_rts/playfield.rb:671
 msgid "All here: %{count}"
 msgstr "W tym sektorze: %{count}"
 
@@ -7903,7 +7920,7 @@ msgstr "Za wszystko; %{amount}"
 msgid "All matches"
 msgstr "Wszystkie mecze"
 
-#: lib/sound_rts/playfield.rb:670
+#: lib/sound_rts/playfield.rb:672
 msgid "All on the map: %{count}"
 msgstr "Wszystkie na mapie: %{count}"
 
@@ -7976,9 +7993,13 @@ msgstr "All-in stawia pozostałe żetony, jeśli pozwala na to struktura zakład
 msgid "All-in puts in your remaining chips, subject to the betting limits. Other players still have to respond. If you cannot afford a full call, you may call with everything you have. An all-in smaller than a full raise does not normally let players who already acted raise again; several small increases must add up to a full raise before that right returns. If nobody can continue betting, the game completes the board where needed and compares the hands."
 msgstr "All-in stawia pozostałe żetony, o ile pozwalają na to limity licytacji. Pozostali nadal muszą odpowiedzieć. Jeżeli nie stać Cię na pełne sprawdzenie, możesz sprawdzić za wszystko, co masz. All-in mniejszy od pełnego podbicia zwykle nie pozwala ponownie podbijać osobom, które już wykonały ruch. Kilka małych zwiększeń musi łącznie osiągnąć pełne podbicie, aby odzyskały to prawo. Gdy nikt nie może już licytować, gra w razie potrzeby uzupełnia stół i porównuje ręce."
 
-#: lib/sound_rts/playfield.rb:800
+#: lib/sound_rts/playfield.rb:802
 msgid "Allies: %{units}"
 msgstr "Sojusznicy: %{units}"
+
+#: games/french_tarot_support/french_tarot_table.rb:170
+msgid "Allow Push for five or six players"
+msgstr "Zezwól na Podbicie przy pięciu lub sześciu graczach"
 
 #: games/tysiac_redeals.rb:9
 msgid "Allow a redeal with at least two nines in the talon"
@@ -8030,6 +8051,10 @@ msgstr "Dobieranie mimo posiadania pasującej kostki jest domyślnie włączone.
 msgid "Allow exchanging all five cards"
 msgstr "Zezwalaj na wymianę wszystkich pięciu kart"
 
+#: games/french_tarot_support/french_tarot_table.rb:168
+msgid "Allow handful announcements"
+msgstr "Zezwól na zgłaszanie garści atutów"
+
 #: games/reversi.rb:60
 msgid "Allow passing even when a move exists"
 msgstr "Zezwalaj na pasowanie mimo możliwości ruchu"
@@ -8040,6 +8065,10 @@ msgstr "Możliwość pasowania również jest domyślnie włączona. Pozwala odd
 
 msgid "Allow passing is on by default. P gives your turn to the opponent even if you can place a disc. There is no limit on voluntary passes and repeated passes do not end the game. When passing is disabled, a turn is skipped only if no placement is possible. A full board or no possible placement for either player ends the game: more discs wins, equal numbers draw. Old saved games retain their original rules."
 msgstr "Pasowanie jest domyślnie dozwolone. P oddaje turę przeciwnikowi, nawet jeśli możesz postawić pionek. Nie ma limitu dobrowolnych pasów, a ich powtarzanie nie kończy partii. Przy wyłączonym pasowaniu tura jest pomijana tylko wtedy, gdy nie można nic postawić. Pełna plansza albo brak postawień u obu graczy kończy grę: wygrywa większa liczba pionków, równa liczba oznacza remis. Stare zapisane partie zachowują dawne zasady."
+
+#: games/french_tarot_support/french_tarot_table.rb:172
+msgid "Allow three, five or six players"
+msgstr "Zezwól na grę w trzy, pięć lub sześć osób"
 
 #: games/generated/rulebooks/billiards.rb:16
 msgid "Alongside round wins, each legal object-ball pot earns 1 point, including a legal final ball. The cue ball earns no points. A foul shot or an early final-ball pot earns no pot points. These points accumulate across every round of the match; they do not decide round wins or break a tied match. S reads round wins and pot points aloud without opening a window; Shift+P includes both in the current match status."
@@ -8061,7 +8090,7 @@ msgstr "Ten uczestnik jest już zapisany."
 msgid "Also added Biblios by dawidpieper (Pajper): a card game of building a library and bidding at auctions, for two to four players, with bots and Polish translation."
 msgstr "Dodano również Biblios autorstwa dawidpiepera (Pajpera): karcianą grę w rozbudowę biblioteki i licytacje dla dwóch–czterech graczy, z botami i polskim tłumaczeniem."
 
-#: lib/game_shortcut_bindings.rb:69
+#: lib/game_shortcut_bindings.rb:81
 msgid "Alt"
 msgstr "Alt"
 
@@ -8233,14 +8262,18 @@ msgstr "Kąt w stopniach (od 0 do 359,99)"
 msgid "Animal"
 msgstr "Zwierzę"
 
+#: games/french_tarot_support/french_tarot_table.rb:224 games/french_tarot_support/french_tarot_variants.rb:89
+msgid "Announce a handful"
+msgstr "Zgłoś garść atutów"
+
 msgid "Announce lobby changes"
 msgstr "Ogłaszaj zmiany w poczekalni"
 
-#: lib/mania_pisania/client.rb:346
+#: lib/mania_pisania/client.rb:356
 msgid "Announce typing errors with sounds"
 msgstr "Informuj o błędach dźwiękiem"
 
-#: lib/mania_pisania/client.rb:345
+#: lib/mania_pisania/client.rb:355
 msgid "Announce typing errors with speech"
 msgstr "Informuj o błędach mową"
 
@@ -8272,7 +8305,7 @@ msgstr "Komunikaty o kładzeniu i zabieraniu liter włączone."
 msgid "Announcer volume"
 msgstr "Głośność lektora"
 
-#: lib/sound_rts/playfield.rb:966
+#: lib/sound_rts/playfield.rb:968
 msgid "Another building is required first."
 msgstr "Najpierw postaw wymagany budynek."
 
@@ -8435,12 +8468,12 @@ msgstr "Arcade"
 msgid "Arcade: shields and invisible ball"
 msgstr "Arcade: tarcze i niewidzialna piłka"
 
-#: lib/sound_rts/playfield.rb:697
+#: lib/sound_rts/playfield.rb:699
 msgctxt "Sound RTS map"
 msgid "Archer"
 msgstr "Łucznik"
 
-#: lib/sound_rts/playfield.rb:768
+#: lib/sound_rts/playfield.rb:770
 msgctxt "Sound RTS map"
 msgid "Archer armour"
 msgstr "Zbroje łuczników"
@@ -8569,7 +8602,7 @@ msgstr "Strzałki: przeglądaj karty lub kolory do wyboru."
 msgid "Arrows: browse cards or combinations."
 msgstr "Strzałki: przeglądaj karty lub układy."
 
-#: games/generated/rulebooks/belote.rb:22 games/generated/rulebooks/cribbage.rb:18 games/generated/rulebooks/hearts.rb:16 games/generated/rulebooks/jass.rb:18
+#: games/generated/rulebooks/belote.rb:22 games/generated/rulebooks/cribbage.rb:22 games/generated/rulebooks/hearts.rb:16 games/generated/rulebooks/jass.rb:18
 msgid "Arrows: browse cards or menu choices."
 msgstr "Strzałki: przeglądaj karty lub pozycje menu."
 
@@ -8859,7 +8892,7 @@ msgstr "Króle atakujące"
 msgid "Attacking kings introduces a separate five-card attack. The king of spades starts it; the king of hearts can answer it and add five more. Thus spades followed by hearts makes the next player draw ten, unless they defend again. It does not reverse play. The other kings are ordinary cards, and a king attack is not combined with a two-or-three attack."
 msgstr "Króle atakujące wprowadzają osobny atak za pięć kart. Rozpoczyna go król pik, a król kier może na niego odpowiedzieć i dodać kolejne pięć. Pik przykryty kierem daje więc następnej osobie dziesięć kart, chyba że znów się obroni. Nie odwraca to kierunku gry. Pozostałe króle są zwykłymi kartami, a ataku królem nie łączy się z dwójkami i trójkami."
 
-#: lib/sound_rts/playfield.rb:647
+#: lib/sound_rts/playfield.rb:649
 msgid "Attacking: %{name}"
 msgstr "Cel ataku: %{name}"
 
@@ -9501,7 +9534,7 @@ msgstr "Banda: %{counts}."
 msgid "Barcelona board"
 msgstr "Plansza barcelońska"
 
-#: lib/sound_rts/playfield.rb:714
+#: lib/sound_rts/playfield.rb:716
 msgctxt "Sound RTS map"
 msgid "Barracks"
 msgstr "Koszary"
@@ -9550,7 +9583,7 @@ msgstr "Rozegrane bitwy: %{count} z %{limit}."
 msgid "Battleship"
 msgstr "Statki"
 
-#: lib/sound_rts/playfield.rb:708
+#: lib/sound_rts/playfield.rb:710
 msgctxt "Sound RTS map"
 msgid "Battleship"
 msgstr "Pancernik"
@@ -9819,6 +9852,10 @@ msgstr "Kwota oferty"
 msgid "Bid amount; type A for all-in and press Enter"
 msgstr "Kwota oferty; wpisz A, aby zagrać za wszystko, i naciśnij Enter"
 
+#: games/french_tarot_support/french_tarot_table.rb:23
+msgid "Bid for a contract and capture tricks to fulfil it."
+msgstr "Wylicytuj kontrakt i zdobądź w lewach punkty potrzebne do jego wykonania."
+
 #: games/tysiac.rb:99
 msgid "Bid how many points you will score, then collect valuable cards and announce king-and-queen pairs to keep your promise."
 msgstr "Licytuj, ile punktów zdobędziesz, a potem zbieraj cenne karty i ogłaszaj pary króla z damą, by dotrzymać obietnicy."
@@ -10000,7 +10037,7 @@ msgstr "Czarna lista"
 msgid "Blank"
 msgstr "Puste pole"
 
-#: lib/sound_rts/playfield.rb:761
+#: lib/sound_rts/playfield.rb:763
 msgctxt "Sound RTS map"
 msgid "Blight"
 msgstr "Zaraza"
@@ -10028,7 +10065,7 @@ msgstr "Ciemne, ante i wzrost stawek"
 msgid "Blinds: %{small} and %{big}."
 msgstr "Ciemne: %{small} i %{big}."
 
-#: lib/sound_rts/playfield.rb:921
+#: lib/sound_rts/playfield.rb:923
 msgid "Block the passage to %{place}"
 msgstr "Zablokuj przejście do %{place}"
 
@@ -10036,11 +10073,11 @@ msgstr "Zablokuj przejście do %{place}"
 msgid "Blocked by %{ball}."
 msgstr "Zasłonięta przez bilę: %{ball}."
 
-#: lib/sound_rts/playfield.rb:448
+#: lib/sound_rts/playfield.rb:450
 msgid "Blocked: %{place}"
 msgstr "Zablokowane: %{place}"
 
-#: lib/sound_rts/playfield.rb:646
+#: lib/sound_rts/playfield.rb:648
 msgid "Blocking the passage"
 msgstr "Blokuje przejście"
 
@@ -10075,7 +10112,7 @@ msgstr "Rozmiar planszy"
 msgid "Board to use"
 msgstr "Używana plansza"
 
-#: lib/sound_rts/playfield.rb:947
+#: lib/sound_rts/playfield.rb:949
 msgid "Board: %{name}"
 msgstr "Wejdź na pokład: %{name}"
 
@@ -10236,15 +10273,15 @@ msgstr ""
 msgid "Braille input"
 msgstr ""
 
-#: lib/mania_pisania/client.rb:377 lib/mania_pisania/client.rb:592
+#: lib/mania_pisania/client.rb:387 lib/mania_pisania/client.rb:631
 msgid "Braille is unavailable: %{reason}"
 msgstr "Brajl jest niedostępny: %{reason}"
 
-#: lib/mania_pisania/client.rb:343
+#: lib/mania_pisania/client.rb:353
 msgid "Braille table"
 msgstr "Tablica brajlowska"
 
-#: games/mania_pisania.rb:73
+#: games/mania_pisania.rb:74
 msgid "Braille typing"
 msgstr "Pisanie brajlem"
 
@@ -10276,7 +10313,7 @@ msgstr ""
 msgid "Bridge"
 msgstr "Brydż"
 
-#: lib/sound_rts/playfield.rb:747
+#: lib/sound_rts/playfield.rb:749
 msgctxt "Sound RTS map"
 msgid "Bridge"
 msgstr "Most"
@@ -10305,7 +10342,7 @@ msgstr "Do gry w brydża potrzeba czterech graczy."
 msgid "Bridge started: %{seats}."
 msgstr "Początek gry w brydża: %{seats}."
 
-#: lib/sound_rts/field_navigation.rb:175 lib/sound_rts/playfield.rb:449
+#: lib/sound_rts/field_navigation.rb:175 lib/sound_rts/playfield.rb:451
 msgid "Bridge to %{place}"
 msgstr "Most do %{place}"
 
@@ -10438,7 +10475,7 @@ msgstr "Rozbuduj osadę i pokonaj orków."
 msgid "Build words on a shared board and make use of bonus squares."
 msgstr "Układaj słowa na wspólnej planszy i wykorzystuj premie."
 
-#: lib/sound_rts/playfield.rb:930
+#: lib/sound_rts/playfield.rb:932
 msgid "Build: %{name}"
 msgstr "Budowa: %{name}"
 
@@ -10446,7 +10483,7 @@ msgstr "Budowa: %{name}"
 msgid "Building"
 msgstr "Budowla"
 
-#: lib/sound_rts/playfield.rb:642
+#: lib/sound_rts/playfield.rb:644
 msgctxt "Sound RTS unit activity"
 msgid "Building"
 msgstr "Buduje"
@@ -10614,7 +10651,7 @@ msgstr "C: odczytaj kartę, jeśli Twoja rola może ją widzieć."
 msgid "C: read the cards on the table, your own first, then each opponent's."
 msgstr "C: odczytaj karty na stole, najpierw swoje, potem każdego przeciwnika."
 
-#: games/generated/rulebooks/belote.rb:32 games/generated/rulebooks/cribbage.rb:23 games/generated/rulebooks/french_tarot.rb:25 games/generated/rulebooks/hearts.rb:22 games/generated/rulebooks/jass.rb:26
+#: games/generated/rulebooks/belote.rb:32 games/generated/rulebooks/cribbage.rb:27 games/generated/rulebooks/french_tarot.rb:25 games/generated/rulebooks/hearts.rb:22 games/generated/rulebooks/jass.rb:26
 msgid "C: read the cards on the table."
 msgstr "C: odczytaj karty na stole."
 
@@ -10706,6 +10743,18 @@ msgstr "Sprawdź blef"
 msgid "Call exactly"
 msgstr "Zgłoś dokładną liczbę"
 
+#: games/french_tarot_support/french_tarot_table.rb:171
+msgid "Call partners with five or six players"
+msgstr "Wołanie partnerów przy pięciu lub sześciu graczach"
+
+#: games/french_tarot_support/french_tarot_variants.rb:83
+msgid "Call the first partner"
+msgstr "Zawołaj pierwszego partnera"
+
+#: games/french_tarot_support/french_tarot_variants.rb:83
+msgid "Call the second partner"
+msgstr "Zawołaj drugiego partnera"
+
 #: games/bingo.rb:218
 msgid "Called bingo numbers"
 msgstr "Wywołane liczby bingo"
@@ -10734,11 +10783,11 @@ msgstr "Misje kampanii"
 msgid "Campaign progress could not be saved."
 msgstr "Nie udało się zapisać postępu kampanii."
 
-#: __app.rb:2391 __app.rb:3697 games/krowa_support/client.rb:220 games/krowa_support/client.rb:381 games/krowa_support/leaderboards.rb:252 games/rummy_ui.rb:26 lib/audio_ball/settings.rb:24 lib/axel_pong/settings.rb:41 lib/darts/settings.rb:43 lib/game_option_editor.rb:73 lib/game_room_screens.rb:363 lib/game_room_ui.rb:78 lib/game_screen.rb:737 lib/game_screen.rb:786 lib/game_surfaces/billiards_surface.rb:390 lib/game_surfaces/word_board.rb:208 lib/krowa_word_proposals.rb:119 lib/mania_pisania/client.rb:353 lib/mania_pisania/client.rb:623 lib/mania_pisania/text_import_dialog.rb:18 lib/quiz_contributions/views.rb:145 lib/quiz_contributions/views.rb:166 lib/sound_rts/client.rb:151 lib/table_voice_screen.rb:196 lib/tournaments/draft_details_editor.rb:123 lib/tournaments/draft_details_editor.rb:35 lib/tournaments/draft_editor.rb:42 lib/tournaments/local_fixed_team_execution_details.rb:40 lib/tournaments/local_fixed_team_execution_details.rb:68 lib/tournaments/local_test_dialogs.rb:182 lib/tournaments/local_test_dialogs.rb:213 lib/tournaments/match_entry_screen.rb:386 lib/tournaments/public_preview.rb:104 lib/tournaments/publication_editor.rb:82 lib/tournaments/server_forfeit_screen.rb:183 lib/tournaments/server_forfeit_screen.rb:207 lib/tournaments/server_forfeit_screen.rb:217 lib/tournaments/server_forfeit_screen.rb:30 lib/tournaments/server_forfeit_screen.rb:62 lib/tournaments/server_forfeit_screen.rb:86 lib/tournaments/tournament_dates_editor.rb:61 lib/tournaments/tournament_setup_editor.rb:30
+#: __app.rb:2391 __app.rb:3697 games/krowa_support/client.rb:220 games/krowa_support/client.rb:381 games/krowa_support/leaderboards.rb:252 games/rummy_ui.rb:26 lib/audio_ball/settings.rb:24 lib/axel_pong/settings.rb:41 lib/darts/settings.rb:43 lib/game_option_editor.rb:73 lib/game_room_screens.rb:363 lib/game_room_ui.rb:78 lib/game_screen.rb:737 lib/game_screen.rb:786 lib/game_surfaces/billiards_surface.rb:390 lib/game_surfaces/word_board.rb:208 lib/krowa_word_proposals.rb:119 lib/mania_pisania/client.rb:363 lib/mania_pisania/client.rb:662 lib/mania_pisania/text_import_dialog.rb:18 lib/quiz_contributions/views.rb:145 lib/quiz_contributions/views.rb:166 lib/sound_rts/client.rb:151 lib/table_voice_screen.rb:196 lib/tournaments/draft_details_editor.rb:123 lib/tournaments/draft_details_editor.rb:35 lib/tournaments/draft_editor.rb:42 lib/tournaments/local_fixed_team_execution_details.rb:40 lib/tournaments/local_fixed_team_execution_details.rb:68 lib/tournaments/local_test_dialogs.rb:182 lib/tournaments/local_test_dialogs.rb:213 lib/tournaments/match_entry_screen.rb:386 lib/tournaments/public_preview.rb:104 lib/tournaments/publication_editor.rb:82 lib/tournaments/server_forfeit_screen.rb:183 lib/tournaments/server_forfeit_screen.rb:207 lib/tournaments/server_forfeit_screen.rb:217 lib/tournaments/server_forfeit_screen.rb:30 lib/tournaments/server_forfeit_screen.rb:62 lib/tournaments/server_forfeit_screen.rb:86 lib/tournaments/tournament_dates_editor.rb:61 lib/tournaments/tournament_setup_editor.rb:30
 msgid "Cancel"
 msgstr "Anuluj"
 
-#: lib/sound_rts/playfield.rb:917
+#: lib/sound_rts/playfield.rb:919
 msgid "Cancel construction"
 msgstr "Anuluj budowę"
 
@@ -10766,15 +10815,15 @@ msgstr "Anuluj układane słowo przed zmianą kolejności stojaka."
 msgid "Cancel the invitation to %{old} and invite %{new}?"
 msgstr "Anulować zaproszenie dla %{old} i zaprosić %{new}?"
 
-#: lib/sound_rts/playfield.rb:942
+#: lib/sound_rts/playfield.rb:944
 msgid "Cancel the last recruit"
 msgstr "Anuluj ostatni rozkaz rekrutacji"
 
-#: lib/sound_rts/playfield.rb:474 lib/sound_rts/playfield.rb:527
+#: lib/sound_rts/playfield.rb:476 lib/sound_rts/playfield.rb:529
 msgid "Cancel the last recruit?"
 msgstr "Anulować ostatni rozkaz rekrutacji?"
 
-#: lib/sound_rts/playfield.rb:919
+#: lib/sound_rts/playfield.rb:921
 msgid "Cancel the last research project"
 msgstr "Anuluj ostatnie badanie"
 
@@ -10793,7 +10842,7 @@ msgstr "Anulować szkolenie tej jednostki i odzyskać surowce?"
 msgid "Cancel the unjudged round"
 msgstr "Anuluj nieocenioną rundę"
 
-#: lib/sound_rts/playfield.rb:918
+#: lib/sound_rts/playfield.rb:920
 msgid "Cancel the upgrade"
 msgstr "Anuluj ulepszenie"
 
@@ -10829,7 +10878,7 @@ msgstr "Anulowanie meczu turniejowego"
 msgid "Canne’s lands %{number}"
 msgstr "Ziemie Canne’a %{number}"
 
-#: lib/sound_rts/playfield.rb:726
+#: lib/sound_rts/playfield.rb:728
 msgctxt "Sound RTS map"
 msgid "Cannon tower"
 msgstr "Wieża armatnia"
@@ -11084,7 +11133,7 @@ msgstr "Karty posortowano według wartości."
 msgid "Cards still to pass: %{count}."
 msgstr "Pozostało kart do przekazania: %{count}."
 
-#: games/cribbage_support/cribbage_table.rb:112
+#: games/cribbage_support/cribbage_table.rb:166
 msgid "Cards to count"
 msgstr "Karty do podliczenia"
 
@@ -11186,7 +11235,7 @@ msgstr "W kasynie automatyczny krupier wypłaca według stałych kursów; żaden
 msgid "Casino: automatic croupier and fixed payouts"
 msgstr "Kasynowy: automatyczny krupier i stałe wypłaty"
 
-#: lib/sound_rts/playfield.rb:712
+#: lib/sound_rts/playfield.rb:714
 msgctxt "Sound RTS map"
 msgid "Castle"
 msgstr "Zamek"
@@ -11226,7 +11275,7 @@ msgstr "Cat, head, tail, to kościana gra dla dwóch do ośmiu osób stworzona p
 msgid "Cat, head, tail is a dice game for two to eight players, created by TD Programs and inspired by Pig from RS Games. You play with one eight-sided die. Try to finish with more points than everyone else, deciding after each roll whether to keep going or save the points from your turn."
 msgstr "Cat, head, tail to gra kościana dla dwóch do ośmiu osób, stworzona przez TD Programs i inspirowana grą Pig z RS Games. Używacie jednej ośmiościennej kości. Starasz się zakończyć grę z większą liczbą punktów niż pozostali, decydując po rzucie, czy grać dalej, czy zapisać punkty z tej tury."
 
-#: lib/sound_rts/playfield.rb:699
+#: lib/sound_rts/playfield.rb:701
 msgctxt "Sound RTS map"
 msgid "Catapult"
 msgstr "Katapulta"
@@ -11289,7 +11338,7 @@ msgstr "Kategoria: %{category}. Osoby, których nie stać na wpłatę, odpadają
 msgid "Central station"
 msgstr "Dworzec Centralny"
 
-#: lib/sound_rts/playfield.rb:622
+#: lib/sound_rts/playfield.rb:624
 msgid "Centre"
 msgstr "Środek"
 
@@ -11415,11 +11464,11 @@ msgstr "Nazwa kanału"
 msgid "Channel space"
 msgstr "Przestrzeń kanału"
 
-#: games/mahjong_support/tile_labels.rb:14 lib/mania_pisania/client.rb:351
+#: games/mahjong_support/tile_labels.rb:14 lib/mania_pisania/client.rb:361
 msgid "Characters"
 msgstr "Znaki"
 
-#: lib/mania_pisania/client.rb:351
+#: lib/mania_pisania/client.rb:361
 msgid "Characters and words"
 msgstr "Znaki i słowa"
 
@@ -11430,7 +11479,7 @@ msgstr "Czat"
 msgid "Chat history"
 msgstr "Historia czatu"
 
-#: lib/game_screen/input.rb:439
+#: lib/game_screen/input.rb:440
 msgid "Chat is not available."
 msgstr "Czat nie jest dostępny."
 
@@ -11606,7 +11655,7 @@ msgstr "Sprawdzanie aktualizacji Game Roomu"
 msgid "Checking for Power Games updates"
 msgstr "Sprawdzanie aktualizacji Power Games"
 
-#: lib/game_screen/input.rb:578
+#: lib/game_screen/input.rb:579
 msgid "Checking for game updates"
 msgstr "Sprawdzanie aktualizacji gry"
 
@@ -11668,7 +11717,7 @@ msgstr "Sprawdzanie stołu przed rozpoczęciem"
 msgid "Checking the table members"
 msgstr "Sprawdzanie uczestników stołu"
 
-#: lib/sound_rts/playfield.rb:774
+#: lib/sound_rts/playfield.rb:776
 msgid "Checking this sector."
 msgstr "Sprawdzanie sektora."
 
@@ -11770,6 +11819,10 @@ msgstr "Podczas tworzenia stołu wybierz Classic albo Arcade z listy Tryb gry. D
 msgid "Choose Classic or Coinchée when creating the table. Coinchée normally deals all eight cards before bidding. The five-card option instead uses two-stage dealing: the upcard goes to the winning bidder and hands are completed afterwards, but the upcard does not restrict the choice of trumps."
 msgstr "Przy tworzeniu stołu wybierz klasyczne Belote albo Coinchée. W Coinchée domyślnie dostajesz od razu osiem kart. Opcja pięciu kart włącza rozdawanie w dwóch etapach: odkryta karta trafia do zwycięzcy licytacji, a pozostałe karty rozdaje się po niej. Odkryta karta nie ogranicza tu wyboru atutu."
 
+#: games/generated/rulebooks/cribbage.rb:13
+msgid "Choose Go if no card fits. Skip players who passed or have no cards. If nobody can play, the last player to play scores one and the total resets. Reaching 31 scores two instead. The next player with cards leads."
+msgstr "Wybierz Pas, jeśli żadna karta nie mieści się w limicie. Pomija się osoby, które spasowały lub nie mają kart. Gdy nikt nie może dołożyć karty, ostatni zagrywający dostaje punkt, a suma wraca do zera. Dokładnie 31 daje dwa punkty. Zaczyna następna osoba, która ma karty."
+
 #: games/generated/rulebooks/cribbage.rb:12
 msgid "Choose Go when none of your cards fits. The other player may keep playing. When neither can continue, the last player to lay a card scores one and the total resets to zero. Reaching exactly 31 gives two points instead. After the reset, the other player leads if they still have cards."
 msgstr "Wybierz Pas, gdy żadna twoja karta nie mieści się w limicie. Druga osoba może dalej zagrywać. Gdy obie nie mogą już dołożyć, gracz, który położył ostatnią kartę, dostaje punkt, a suma wraca do zera. Dokładnie 31 daje zamiast tego dwa punkty. Po wyzerowaniu zaczyna druga osoba, jeśli ma jeszcze karty."
@@ -11854,7 +11907,7 @@ msgstr "Przed utworzeniem planu spotkań wybierz Tak albo Nie dla meczów rewan�
 msgid "Choose a 9 by 9, 13 by 13 or 19 by 19 board. Chinese-style area counts living stones plus surrounded empty points. Territory counts surrounded empty points plus captured and agreed dead opposing stones. White receives the selected komi. Atari Go ends at the first capture; two passes without a capture draw. All variants use positional superko: a placement may not recreate any earlier complete board position. Territory mode uses agreed dead groups and neutral seki regions, not automatic Japanese life-and-death adjudication. No automatic bent-four ruling or referee is implemented."
 msgstr "Wybierz planszę 9 na 9, 13 na 13 lub 19 na 19. Liczenie obszaru w stylu chińskim dodaje żywe kamienie do otoczonych pustych punktów. Liczenie terytorium dodaje do pustych punktów jeńców oraz uzgodnione martwe kamienie przeciwnika. Białe dostają wybrane komi. W Atari Go wygrywa pierwsze zbicie, a dwa pasy bez zbicia dają remis. We wszystkich odmianach obowiązuje pozycyjne superko: nie wolno odtworzyć wcześniejszego układu całej planszy. Tryb terytorialny wymaga uzgodnienia martwych grup i neutralnego seki; nie rozstrzyga automatycznie japońskich wyjątków życia i śmierci, na przykład zgiętej czwórki w rogu."
 
-#: lib/mania_pisania/client.rb:618
+#: lib/mania_pisania/client.rb:657
 msgid "Choose a Liblouis table: .ctb, .utb, .tbl or .uti."
 msgstr "Wybierz tablicę Liblouis: .ctb, .utb, .tbl lub .uti."
 
@@ -11931,11 +11984,11 @@ msgstr "Wybierz kolumnę i naciśnij Enter. Pionek spadnie na najniższe wolne p
 msgid "Choose a concealed kong"
 msgstr "Wybierz zamkniętego konga"
 
-#: games/french_tarot_support/french_tarot_bidding.rb:42
+#: games/french_tarot_support/french_tarot_bidding.rb:46
 msgid "Choose a contract"
 msgstr "Wybierz kontrakt"
 
-#: games/belote_support/belote_table.rb:138 games/belote_support/belote_table.rb:141 games/french_tarot_support/french_tarot_bidding.rb:41
+#: games/belote_support/belote_table.rb:138 games/belote_support/belote_table.rb:141 games/french_tarot_support/french_tarot_bidding.rb:45
 msgid "Choose a contract or pass"
 msgstr "Wybierz kontrakt lub spasuj"
 
@@ -11962,7 +12015,7 @@ msgstr "Wybierz tor, obroń i uderz"
 msgid "Choose a local draft"
 msgstr "Wybierz lokalny szkic"
 
-#: games/mania_pisania.rb:71
+#: games/mania_pisania.rb:72
 msgid "Choose a local text"
 msgstr "Wybierz tekst lokalny"
 
@@ -12183,7 +12236,7 @@ msgstr "Wybierz przeciwnika."
 msgid "Choose an order by letter"
 msgstr "Wybierz rozkaz literą"
 
-#: lib/sound_rts/playfield.rb:520
+#: lib/sound_rts/playfield.rb:522
 msgid "Choose an order with A first."
 msgstr "Najpierw wybierz rozkaz literą A."
 
@@ -12633,7 +12686,7 @@ msgstr "Daty i godziny według wskazanej strefy czasowej; bez przeliczania na in
 msgid "Claim bingo"
 msgstr "Zgłoś bingo"
 
-#: games/cribbage_support/cribbage_table.rb:375
+#: games/cribbage_support/cribbage_table.rb:471
 msgid "Claimed: %{claimed}; correct score: %{actual}. %{player} receives the difference: %{points}."
 msgstr "Podano %{claimed}, prawidłowy wynik to %{actual}. %{player} otrzymuje różnicę: %{points}."
 
@@ -13029,7 +13082,7 @@ msgstr "Poddaj bieżącą partię lub frejm"
 msgid "Concede this rack or frame?"
 msgstr "Poddać bieżącą partię lub frejm?"
 
-#: lib/sound_rts/playfield.rb:923
+#: lib/sound_rts/playfield.rb:925
 msgid "Concentrate fire on: %{name}"
 msgstr "Skup atak na: %{name}"
 
@@ -13136,11 +13189,11 @@ msgstr "Kontynuuj edycję"
 msgid "Continue without drawing"
 msgstr "Kontynuuj bez dobierania"
 
-#: games/french_tarot_support/french_tarot_table.rb:415
+#: games/french_tarot_support/french_tarot_table.rb:535
 msgid "Contract failed."
 msgstr "Kontrakt niewykonany."
 
-#: games/french_tarot_support/french_tarot_table.rb:415
+#: games/french_tarot_support/french_tarot_table.rb:535
 msgid "Contract fulfilled."
 msgstr "Kontrakt wykonany."
 
@@ -13179,11 +13232,11 @@ msgstr "Kontrakty, zera i nadmiarowe lewy"
 msgid "Contracts, nils and overtricks"
 msgstr "Kontrakty, zera i nadróbki"
 
-#: games/generated/rulebooks/belote.rb:21 games/generated/rulebooks/bingo.rb:18 games/generated/rulebooks/blackjack.rb:22 games/generated/rulebooks/blackjack_dice.rb:19 games/generated/rulebooks/cash_auction.rb:42 games/generated/rulebooks/cribbage.rb:17 games/generated/rulebooks/go.rb:15 games/generated/rulebooks/hearts.rb:15 games/generated/rulebooks/jass.rb:17 games/generated/rulebooks/krowa.rb:44 games/generated/rulebooks/liars_dice.rb:17 games/generated/rulebooks/roulette.rb:15
+#: games/generated/rulebooks/belote.rb:21 games/generated/rulebooks/bingo.rb:18 games/generated/rulebooks/blackjack.rb:22 games/generated/rulebooks/blackjack_dice.rb:19 games/generated/rulebooks/cash_auction.rb:42 games/generated/rulebooks/cribbage.rb:21 games/generated/rulebooks/go.rb:15 games/generated/rulebooks/hearts.rb:15 games/generated/rulebooks/jass.rb:17 games/generated/rulebooks/krowa.rb:44 games/generated/rulebooks/liars_dice.rb:17 games/generated/rulebooks/roulette.rb:15
 msgid "Controls"
 msgstr "Sterowanie"
 
-#: lib/sound_rts/playfield.rb:766
+#: lib/sound_rts/playfield.rb:768
 msgctxt "Sound RTS map"
 msgid "Conversion"
 msgstr "Przejęcie jednostki"
@@ -13327,7 +13380,7 @@ msgstr "Nie udało się otworzyć README."
 msgid "Could not prepare braille tables: %{reason}"
 msgstr "Nie można przygotować tablic brajlowskich: %{reason}"
 
-#: lib/mania_pisania/client.rb:322 lib/mania_pisania/client.rb:93
+#: lib/mania_pisania/client.rb:332 lib/mania_pisania/client.rb:96
 msgid "Could not prepare the typing save: %{reason}"
 msgstr "Nie udało się przygotować zapisu pisania: %{reason}"
 
@@ -13378,17 +13431,21 @@ msgstr "Nie udało się zapisać zmian we własnym słowniku."
 msgid "Could not save the local gallery or dictionary."
 msgstr "Nie udało się zapisać lokalnej galerii lub słownika."
 
-#: lib/mania_pisania/client.rb:586 lib/mania_pisania/text_library_dialog.rb:50
+#: lib/mania_pisania/client.rb:625 lib/mania_pisania/text_library_dialog.rb:50
 msgid "Could not save typing progress: %{reason}"
 msgstr "Nie udało się zapisać postępu: %{reason}"
 
-#: lib/mania_pisania/client.rb:379 lib/mania_pisania/settings.rb:32
+#: lib/mania_pisania/client.rb:389 lib/mania_pisania/settings.rb:32
 msgid "Could not save typing settings."
 msgstr "Nie udało się zapisać ustawień pisania."
 
 #: lib/mania_pisania/text_library.rb:140
 msgid "Could not save typing texts."
 msgstr "Nie udało się zapisać tekstów."
+
+#: games/generated/rulebooks/cribbage.rb:16
+msgid "Count all hands in seating order after the dealer, then the crib. Include the starter. Each combination totalling 15 and each pair score two. Each longest run of at least three scores one per card. A flush scores one per matching card when all hand cards match. In the crib the starter must also match. A jack matching the starter's suit adds one."
+msgstr "Policzcie ręce w kolejności od osoby po rozdającym, a na końcu crib. Doliczcie kartę startową. Każda kombinacja dająca 15 i każda para są warte dwa punkty. Każda najdłuższa sekwencja od trzech kart daje punkt za kartę. Kolor punktuje, gdy cała ręka jest jednego koloru. W cribie karta startowa również musi pasować. Walet w kolorze karty startowej daje punkt."
 
 #: games/duck_racing_support/presentation.rb:55 games/generated/rulebooks/duck_racing.rb:83
 msgid "Count the ducks"
@@ -13418,7 +13475,7 @@ msgstr "Policz kwaknięcia, wpisz odpowiedź i naciśnij Enter. F5 powtarza dźw
 msgid "Count the tiles left behind"
 msgstr "Policz kostki pozostałe w ręce"
 
-#: games/cribbage_support/cribbage_table.rb:96
+#: games/cribbage_support/cribbage_table.rb:150
 msgid "Count these cards"
 msgstr "Podaj wynik"
 
@@ -13580,17 +13637,21 @@ msgstr "Tworzenie stołu"
 msgid "Creating tournament table"
 msgstr "Tworzenie stołu turniejowego"
 
-#: games/cribbage_support/cribbage_table.rb:112
+#: games/cribbage_support/cribbage_table.rb:166
 msgid "Crib"
 msgstr "Crib"
 
-#: games/cribbage_support/cribbage_table.rb:15
+#: games/cribbage_support/cribbage_table.rb:16
 msgid "Cribbage"
 msgstr "Cribbage"
 
 #: games/generated/rulebooks/cribbage.rb:10
 msgid "Cribbage is for two players. Be the first to reach 121 points. Each deal gives you six cards; select two with Enter to put them in the crib, a separate four-card hand that will score for the dealer. The dealer changes after each deal."
 msgstr "W Cribbage grają dwie osoby. Wygrywa ta, która pierwsza zdobędzie 121 punktów. Dostajesz sześć kart. Wybierz dwie Enterem, aby odłożyć je do cribu, czyli osobnego czterokartowego układu, który zapunktuje dla rozdającego. Po każdym rozdaniu rozdaje druga osoba."
+
+#: games/generated/rulebooks/cribbage.rb:10
+msgid "Cribbage is for two to six players. The first player or team to reach the table's point target wins. In the table settings, enter a positive number under Points to win. The default is 121. The deal rotates after each hand, and the crib scores for the dealer."
+msgstr "W Cribbage gra od dwóch do sześciu osób. Wygrywa gracz lub drużyna, która pierwsza osiągnie cel punktowy. W ustawieniach stołu można wpisać dowolną dodatnią liczbę punktów potrzebnych do wygranej. Domyślnie jest to 121. Rozdający zmienia się po każdym rozdaniu i otrzymuje punkty za crib."
 
 #: games/kosciane.rb:205
 msgid "Cross out %{category}"
@@ -13616,12 +13677,12 @@ msgstr "Publiczność wyłączona."
 msgid "Crowd on."
 msgstr "Publiczność włączona."
 
-#: lib/sound_rts/playfield.rb:722
+#: lib/sound_rts/playfield.rb:724
 msgctxt "Sound RTS map"
 msgid "Crypt"
 msgstr "Krypta"
 
-#: lib/game_shortcut_bindings.rb:68
+#: lib/game_shortcut_bindings.rb:80
 msgid "Ctrl"
 msgstr "Control"
 
@@ -13657,7 +13718,7 @@ msgstr ""
 msgid "Ctrl+C: browse the trick cards."
 msgstr "Ctrl+C: przeglądaj karty w lewie."
 
-#: games/generated/rulebooks/belote.rb:33 games/generated/rulebooks/cribbage.rb:24 games/generated/rulebooks/hearts.rb:23 games/generated/rulebooks/jass.rb:27
+#: games/generated/rulebooks/belote.rb:33 games/generated/rulebooks/cribbage.rb:28 games/generated/rulebooks/hearts.rb:23 games/generated/rulebooks/jass.rb:27
 msgid "Ctrl+C: browse those cards."
 msgstr "Ctrl+C: przejrzyj te karty."
 
@@ -14121,7 +14182,7 @@ msgstr "Cutthroat wymaga dokładnie trzech graczy."
 msgid "Cutthroat: three players"
 msgstr "Cutthroat: trzech graczy"
 
-#: games/mania_pisania.rb:68
+#: games/mania_pisania.rb:69
 msgid "Czech"
 msgstr "Czeski"
 
@@ -14222,7 +14283,7 @@ msgstr "D: odczytaj ostatni rzut."
 msgid "D: read the rolled dice."
 msgstr "D: odczytaj wyrzucone kości."
 
-#: games/generated/rulebooks/cribbage.rb:20
+#: games/generated/rulebooks/cribbage.rb:24
 msgid "D: read the starter."
 msgstr "D: odczytaj kartę startową."
 
@@ -14362,7 +14423,7 @@ msgctxt "categories"
 msgid "Dance"
 msgstr "Taniec"
 
-#: lib/sound_rts/playfield.rb:731
+#: lib/sound_rts/playfield.rb:733
 msgctxt "Sound RTS map"
 msgid "Dark archer"
 msgstr "Mroczny łucznik"
@@ -14459,6 +14520,10 @@ msgstr "Termin minął"
 msgid "Deadly fog"
 msgstr "Zabójcza mgła"
 
+#: games/french_tarot_support/french_tarot_table.rb:351
+msgid "Deal %{round} of %{total}."
+msgstr "Rozdanie %{round} z %{total}."
+
 #: games/three_five_eight.rb:566
 msgid "Deal %{round} of 18. %{dealer} deals; %{chooser} chooses the contract from the first six cards."
 msgstr "Rozdanie %{round} z 18. Rozdaje %{dealer}; %{chooser} wybiera rodzaj rozgrywki z pierwszych sześciu kart."
@@ -14467,7 +14532,7 @@ msgstr "Rozdanie %{round} z 18. Rozdaje %{dealer}; %{chooser} wybiera rodzaj roz
 msgid "Deal %{round} of 18. %{details}."
 msgstr "Rozdanie %{round} z 18. %{details}."
 
-#: games/scopa.rb:160
+#: games/french_tarot_support/french_tarot_table.rb:349 games/scopa.rb:160
 msgid "Deal %{round}."
 msgstr "Rozdanie %{round}."
 
@@ -14483,7 +14548,7 @@ msgstr "Rozdanie %{round}. Rozdaje %{dealer}. %{vulnerability}."
 msgid "Deal cards"
 msgstr "Rozdaj karty"
 
-#: games/french_tarot_support/french_tarot_table.rb:130
+#: games/french_tarot_support/french_tarot_table.rb:165
 msgid "Deal limit (0 for no limit)"
 msgstr "Limit rozdań (0 oznacza brak limitu)"
 
@@ -14585,15 +14650,15 @@ msgstr "Zadeklaruj kolejny strzał"
 msgid "Declared: %{ball}; %{pocket}."
 msgstr "Deklaracja: %{ball}; %{pocket}."
 
-#: games/french_tarot_support/french_tarot_table.rb:116
+#: games/french_tarot_support/french_tarot_table.rb:151
 msgid "Declarer: %{declarer}. Defenders: %{defenders}."
 msgstr "Rozgrywający: %{declarer}. Obrona: %{defenders}."
 
-#: games/french_tarot_support/french_tarot_bidding.rb:69
+#: games/french_tarot_support/french_tarot_bidding.rb:78
 msgid "Declarer: %{player}."
 msgstr "Rozgrywający: %{player}."
 
-#: games/french_tarot_support/french_tarot_table.rb:216
+#: games/french_tarot_support/french_tarot_table.rb:287
 msgid "Declarer: %{player}. Contract: %{contract}."
 msgstr "Rozgrywający: %{player}. Kontrakt: %{contract}."
 
@@ -14675,7 +14740,7 @@ msgstr "Obrona i atak"
 msgid "Defending: %{player}."
 msgstr "Broni %{player}."
 
-#: lib/sound_rts/playfield.rb:912
+#: lib/sound_rts/playfield.rb:914
 msgid "Defensive stance"
 msgstr "Postawa obronna"
 
@@ -14762,7 +14827,7 @@ msgstr "Usuwanie turnieju"
 msgid "Deleting tournament draft"
 msgstr "Usuwanie szkicu turnieju"
 
-#: lib/sound_rts/playfield.rb:741
+#: lib/sound_rts/playfield.rb:743
 msgctxt "Sound RTS map"
 msgid "Dense forest"
 msgstr "Gęsty las"
@@ -14814,7 +14879,7 @@ msgstr "Opis (opcjonalnie)"
 msgid "Deselect all games"
 msgstr "Odznacz wszystkie gry"
 
-#: lib/sound_rts/playfield.rb:707
+#: lib/sound_rts/playfield.rb:709
 msgctxt "Sound RTS map"
 msgid "Destroyer"
 msgstr "Niszczyciel"
@@ -15004,11 +15069,11 @@ msgstr "Bezpośrednie trafienie jest możliwe."
 msgid "Dirty tricks"
 msgstr "Nieczyste zagrywki"
 
-#: lib/sound_rts/playfield.rb:913
+#: lib/sound_rts/playfield.rb:915
 msgid "Disable automatic gathering"
 msgstr "Wyłącz samodzielne zbieranie surowców"
 
-#: lib/sound_rts/playfield.rb:914
+#: lib/sound_rts/playfield.rb:916
 msgid "Disable automatic repair"
 msgstr "Wyłącz samodzielne naprawianie"
 
@@ -15024,16 +15089,20 @@ msgstr "Odrzuć"
 msgid "Discard %{card}?"
 msgstr "Czy chcesz odrzucić kartę %{card}?"
 
-#: games/french_tarot_support/french_tarot_table.rb:221
+#: games/french_tarot_support/french_tarot_table.rb:292
 msgid "Discard %{count} more card."
 msgid_plural "Discard %{count} more cards."
 msgstr[0] "Odłóż jeszcze %{count} kartę."
 msgstr[1] "Odłóż jeszcze %{count} karty."
 msgstr[2] "Odłóż jeszcze %{count} kart."
 
-#: games/french_tarot_support/french_tarot_table.rb:165
+#: games/french_tarot_support/french_tarot_table.rb:209
 msgid "Discard an ordinary suited card while you still have one that can be discarded."
 msgstr "Dopóki masz zwykłe karty w kolorach, które wolno odłożyć, musisz wybrać jedną z nich."
+
+#: games/french_tarot_support/french_tarot_table.rb:338
+msgid "Discard complete. Play begins."
+msgstr "Odkładanie kart zakończone. Rozpoczyna się gra."
 
 #: games/rummy.rb:68
 msgid "Discard mode"
@@ -15082,7 +15151,7 @@ msgctxt "categories"
 msgid "Disease"
 msgstr "Choroba"
 
-#: lib/sound_rts/playfield.rb:944
+#: lib/sound_rts/playfield.rb:946
 msgid "Disembark here"
 msgstr "Wysiądź tutaj"
 
@@ -15361,7 +15430,7 @@ msgstr "Szkic zapisany na koncie."
 msgid "Draft: %{name}; game: %{game}"
 msgstr "Szkic: %{name}; gra: %{game}"
 
-#: lib/sound_rts/playfield.rb:702
+#: lib/sound_rts/playfield.rb:704
 msgctxt "Sound RTS map"
 msgid "Dragon"
 msgstr "Smok"
@@ -15370,7 +15439,7 @@ msgstr "Smok"
 msgid "Dragon battle"
 msgstr "Bitwa smoków"
 
-#: lib/sound_rts/playfield.rb:719
+#: lib/sound_rts/playfield.rb:721
 msgctxt "Sound RTS map"
 msgid "Dragon nest"
 msgstr "Smocze gniazdo"
@@ -15678,7 +15747,7 @@ msgstr "W czasie gry możesz przeglądać dwie plansze. Wody przeciwnika pokazuj
 msgid "During play you hear the cue, ball collisions, cushions and pocket drops. The spoken outcome tells you what was hit and pocketed and gives the referee’s decision. U opens the chronological contacts of the last shot, with angle, power and spin. Y calculates the current whole shot and shows its outcome and final positions without moving the real balls. Escape closes a report."
 msgstr ""
 
-#: games/generated/rulebooks/cribbage.rb:14
+#: games/generated/rulebooks/cribbage.rb:15
 msgid "During play, a total of 15 scores two. Two, three or four consecutive cards of the same rank score 2, 6 or 12. A run of at least three consecutive ranks at the end of the sequence scores its length, regardless of their playing order. For example, 3, 5, 4 scores three."
 msgstr "Podczas zagrywania suma 15 daje dwa punkty. Dwie, trzy lub cztery kolejne karty tej samej wartości dają odpowiednio 2, 6 lub 12 punktów. Sekwencja co najmniej trzech kolejnych wartości na końcu zagrywanych kart daje punkt za każdą kartę, niezależnie od kolejności ich położenia. Na przykład 3, 5, 4 daje trzy punkty."
 
@@ -15993,7 +16062,7 @@ msgstr ""
 msgid "Each word has its own time limit, determined by the length of the recording."
 msgstr ""
 
-#: games/bridge/presentation.rb:243 lib/sound_rts/field_navigation.rb:232 lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:622
+#: games/bridge/presentation.rb:243 lib/sound_rts/field_navigation.rb:232 lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:624
 msgid "East"
 msgstr "Wschód"
 
@@ -16017,7 +16086,7 @@ msgstr "Wschód–Zachód"
 msgid "East-West vulnerable"
 msgstr "Wschód–Zachód po partii"
 
-#: games/axel_pong.rb:49 games/billiards.rb:99 games/darts.rb:73 games/mania_pisania.rb:74 games/sound_rts.rb:41
+#: games/axel_pong.rb:49 games/billiards.rb:99 games/darts.rb:73 games/mania_pisania.rb:75 games/sound_rts.rb:41
 msgid "Easy"
 msgstr "Łatwy"
 
@@ -16168,7 +16237,7 @@ msgstr "Eliminacja, kary i czas"
 msgid "Empty"
 msgstr "Puste"
 
-#: lib/sound_rts/playfield.rb:484
+#: lib/sound_rts/playfield.rb:486
 msgid "Empty group."
 msgstr "Grupa jest pusta."
 
@@ -16187,11 +16256,15 @@ msgstr "Bicie w przelocie jest szczególnym biciem pionem. Jeśli pion przeciwni
 msgid "En passant is available only immediately after an opposing pawn advances two fields and finishes beside your pawn. Move your pawn diagonally to the field that opposing pawn passed; that pawn is captured even though the destination was empty."
 msgstr "Bicie w przelocie jest dostępne wyłącznie bezpośrednio po tym, jak pion przeciwnika przeszedł o dwa pola i stanął obok Twojego piona. Przesuń swojego piona ukośnie na pole minięte przez przeciwnika; jego pion zostanie zbity mimo pustego pola docelowego."
 
-#: lib/sound_rts/playfield.rb:913
+#: games/french_tarot_support/french_tarot_table.rb:179
+msgid "Enable additional player counts to play with three, five or six players."
+msgstr "Włącz dodatkowe liczby graczy, aby zagrać w trzy, pięć lub sześć osób."
+
+#: lib/sound_rts/playfield.rb:915
 msgid "Enable automatic gathering"
 msgstr "Włącz samodzielne zbieranie surowców"
 
-#: lib/sound_rts/playfield.rb:914
+#: lib/sound_rts/playfield.rb:916
 msgid "Enable automatic repair"
 msgstr "Włącz samodzielne naprawianie"
 
@@ -16223,7 +16296,7 @@ msgstr "Data końca (RRRR-MM-DD; pusta oznacza datę początku)"
 msgid "End each turn by choosing one unused category. The list shows the points you would receive, including zero when the dice do not satisfy that category. Once used, a category cannot be changed or used again in that match. After everyone fills the sheet, the highest total wins, or the selected next match starts. Tied highest totals share the result."
 msgstr "Każdą turę kończysz wyborem jednej niewykorzystanej kategorii. Lista pokazuje punkty możliwe do zapisania, także zero, jeśli kości nie spełniają warunku kategorii. Raz użytej kategorii nie można poprawić ani użyć ponownie w tym meczu. Gdy wszyscy wypełnią tabelę, wygrywa najwyższa suma albo zaczyna się kolejny ustawiony mecz. Równe najwyższe wyniki oznaczają remis."
 
-#: games/mania_pisania.rb:286
+#: games/mania_pisania.rb:283
 msgid "End match"
 msgstr "Zakończ mecz"
 
@@ -16243,7 +16316,7 @@ msgstr "Koniec jazdy pod prąd usuwa wyłącznie efekt jazdy pod prąd. Nie usuw
 msgid "End of speed limit"
 msgstr "Koniec ograniczenia prędkości"
 
-#: games/french_tarot_support/french_tarot_table.rb:426
+#: games/french_tarot_support/french_tarot_table.rb:561
 msgid "End of the deal."
 msgstr "Koniec rozdania."
 
@@ -16337,11 +16410,11 @@ msgstr "Przerywanie partii"
 msgid "Ending the game"
 msgstr "Kończenie gry"
 
-#: lib/sound_rts/playfield.rb:799
+#: lib/sound_rts/playfield.rb:801
 msgid "Enemies: %{units}"
 msgstr "Przeciwnicy: %{units}"
 
-#: lib/sound_rts/field_navigation.rb:145 lib/sound_rts/field_navigation.rb:170 lib/sound_rts/playfield.rb:438
+#: lib/sound_rts/field_navigation.rb:145 lib/sound_rts/field_navigation.rb:170 lib/sound_rts/playfield.rb:440
 msgid "Enemy"
 msgstr "Wróg"
 
@@ -16361,7 +16434,7 @@ msgstr "Wody przeciwnika. %{turn}"
 msgid "Enemy waters. Choose a square and press Enter."
 msgstr "Wody przeciwnika. Wybierz pole i naciśnij Enter."
 
-#: content/languages.rb:7 games/categories.rb:204 games/categories.rb:272 games/mania_pisania.rb:68
+#: content/languages.rb:7 games/categories.rb:204 games/categories.rb:272 games/mania_pisania.rb:69
 msgid "English"
 msgstr "Angielski"
 
@@ -16589,7 +16662,7 @@ msgstr ""
 msgid "Enter in the rules inserts a new line. Only the Publish in local test button submits. Escape cancels."
 msgstr "Enter w regulaminie wstawia nowy wiersz. Wysyłanie uruchamia wyłącznie przycisk Opublikuj w lokalnym trybie testowym. Escape anuluje."
 
-#: games/french_tarot_support/french_tarot_table.rb:138
+#: games/french_tarot_support/french_tarot_table.rb:182
 msgid "Enter non-negative limits."
 msgstr "Podaj nieujemne limity."
 
@@ -16767,7 +16840,7 @@ msgstr "Enter: zatwierdź kontrakt lub zagraj kartę; podczas odkładania odłó
 msgid "Enter: confirm the selected grade or submission action."
 msgstr "Enter: potwierdź wybraną ocenę lub wysłanie odpowiedzi."
 
-#: games/generated/rulebooks/cribbage.rb:19
+#: games/generated/rulebooks/cribbage.rb:23
 msgid "Enter: discard or play the selected card; when counting, open the score field. Select Go when no card fits."
 msgstr "Enter: odłóż lub zagraj wybraną kartę; podczas liczenia otwórz pole wyniku. Gdy żadna karta nie mieści się w limicie, wybierz Pas."
 
@@ -17136,7 +17209,7 @@ msgstr "Wszyscy wybrali. Karty są odkrywane."
 msgid "Everyone hears the two cards each player receives and their total. Later draws are also announced."
 msgstr "Na początku usłyszysz, jakie dwie karty dostała każda osoba i ile wynosi ich suma. Kolejne dobrane karty też są ogłaszane."
 
-#: games/french_tarot_support/french_tarot_bidding.rb:76
+#: games/french_tarot_support/french_tarot_bidding.rb:81
 msgid "Everyone passed. The cards will be dealt again."
 msgstr "Wszyscy spasowali. Karty zostaną rozdane ponownie."
 
@@ -17262,7 +17335,7 @@ msgstr "Przyrząd do ćwiczeń"
 msgid "Exit"
 msgstr "Wyjdź"
 
-#: lib/sound_rts/playfield.rb:765
+#: lib/sound_rts/playfield.rb:767
 msgctxt "Sound RTS map"
 msgid "Exorcism"
 msgstr "Egzorcyzm"
@@ -17543,7 +17616,7 @@ msgstr "Po osiągnięciu limitu w Farkle kończymy bieżący obieg stołu. Wygry
 msgid "Farkle. %{player} lost %{points} points from this turn."
 msgstr "Farkle. %{player} traci %{points} punktów z tej tury."
 
-#: lib/sound_rts/playfield.rb:713
+#: lib/sound_rts/playfield.rb:715
 msgctxt "Sound RTS map"
 msgid "Farm"
 msgstr "Farma"
@@ -17627,7 +17700,7 @@ msgstr "Trójkąt z piętnastu bil, bez zasad turniejowych"
 msgid "Fifth set."
 msgstr "Piąty set."
 
-#: lib/sound_rts/playfield.rb:925
+#: lib/sound_rts/playfield.rb:927
 msgid "Fight on the way here"
 msgstr "Rusz tutaj, atakując po drodze"
 
@@ -17682,7 +17755,7 @@ msgstr ""
 msgid "Find a sector"
 msgstr "Znajdź sektor"
 
-#: lib/sound_rts/map_keys.rb:152 lib/sound_rts/playfield.rb:187 lib/sound_rts/playfield.rb:660
+#: lib/sound_rts/map_keys.rb:152 lib/sound_rts/playfield.rb:187 lib/sound_rts/playfield.rb:662
 msgid "Find a unit or building"
 msgstr "Znajdź jednostkę lub budynek"
 
@@ -18231,6 +18304,10 @@ msgstr "Dokładanie, przebijanie i atut"
 msgid "Food"
 msgstr "Jedzenie"
 
+#: games/french_tarot_support/french_tarot_table.rb:311 games/french_tarot_support/french_tarot_table.rb:442
+msgid "Fool"
+msgstr "Wymówka"
+
 #: games/generated/rulebooks/mahjong.rb:234
 msgid "For 1 han 30 fu without bonuses, a non-dealer wins 1000 on a discard, or 500 from the dealer and 300 from each other opponent on self-draw, totaling 1100. A dealer wins 1500 on a discard or 500 from each opponent, also 1500."
 msgstr ""
@@ -18355,12 +18432,12 @@ msgstr "Zakaz dobierania ze stosu zmienia grę w odmianę bez dobierania. Wyłą
 msgid "Forbidden Tomes"
 msgstr "Księgi zakazane"
 
-#: lib/sound_rts/playfield.rb:748
+#: lib/sound_rts/playfield.rb:750
 msgctxt "Sound RTS map"
 msgid "Ford"
 msgstr "Bród"
 
-#: lib/sound_rts/playfield.rb:744
+#: lib/sound_rts/playfield.rb:746
 msgctxt "Sound RTS map"
 msgid "Forest"
 msgstr "Las"
@@ -18389,17 +18466,17 @@ msgstr "Walkower — decyzja organizatora: %{reason}"
 msgid "Forfeits use technical small-point scores based on the game's target and variant. A participant losing by forfeit receives zero tournament points, including when several participants share last place."
 msgstr "Przy walkowerach małe punkty wynikają z limitu i wariantu gry. Osoba przegrywająca walkowerem otrzymuje zero punktów turniejowych, także wtedy, gdy kilka osób zajmuje wspólnie ostatnie miejsce."
 
-#: lib/sound_rts/playfield.rb:716
+#: lib/sound_rts/playfield.rb:718
 msgctxt "Sound RTS map"
 msgid "Forge"
 msgstr "Kuźnia"
 
-#: lib/sound_rts/playfield.rb:730
+#: lib/sound_rts/playfield.rb:732
 msgctxt "Sound RTS map"
 msgid "Fortified gate"
 msgstr "Wzmocniona brama"
 
-#: lib/sound_rts/playfield.rb:729
+#: lib/sound_rts/playfield.rb:731
 msgctxt "Sound RTS map"
 msgid "Fortified wall"
 msgstr "Wzmocniony mur"
@@ -18542,7 +18619,7 @@ msgstr ""
 msgid "Free ball available."
 msgstr "Dostępna wolna bila."
 
-#: lib/sound_rts/field_navigation.rb:162 lib/sound_rts/playfield.rb:444
+#: lib/sound_rts/field_navigation.rb:162 lib/sound_rts/playfield.rb:446
 msgid "Free building plots: %{count}."
 msgstr "Wolne miejsca pod budowę: %{count}."
 
@@ -18570,7 +18647,7 @@ msgstr "Swobodna kolejność stojaka."
 msgid "Free shot available; M optionally moves the cue ball into baulk."
 msgstr "Wolne uderzenie. M pozwala przenieść bilę rozgrywającą do baulk."
 
-#: games/mania_pisania.rb:66
+#: games/mania_pisania.rb:67
 msgid "Free typing"
 msgstr "Swobodne pisanie"
 
@@ -18578,7 +18655,7 @@ msgstr "Swobodne pisanie"
 msgid "Free typing ends at the end of the text, at the time limit, or when you choose Finish typing. Multiplayer results appear after everyone finishes. The score combines WPM with an accuracy factor; the highest score wins and equal scores tie. Results remain at the table and in its history. There is no separate Typing Mania server leaderboard."
 msgstr ""
 
-#: games/french_tarot_support/french_tarot_table.rb:20
+#: games/french_tarot_support/french_tarot_table.rb:22
 msgid "French Tarot"
 msgstr "Francuski tarot"
 
@@ -18586,7 +18663,7 @@ msgstr "Francuski tarot"
 msgid "French: single zero and la partage"
 msgstr "Francuskie: jedno zero i la partage"
 
-#: lib/sound_rts/field_navigation.rb:145 lib/sound_rts/field_navigation.rb:170 lib/sound_rts/playfield.rb:438
+#: lib/sound_rts/field_navigation.rb:145 lib/sound_rts/field_navigation.rb:170 lib/sound_rts/playfield.rb:440
 msgid "Friendly"
 msgstr "Sojusznicy"
 
@@ -18813,7 +18890,7 @@ msgstr "Szczegóły gry"
 msgid "Game duration: %{duration}."
 msgstr "Czas partii: %{duration}."
 
-#: lib/game_layout.rb:303
+#: lib/game_layout.rb:304
 msgid "Game history"
 msgstr "Historia gry"
 
@@ -18976,20 +19053,20 @@ msgstr "Dworzec Północny"
 msgid "Gas"
 msgstr "Zatankowanie"
 
-#: lib/sound_rts/playfield.rb:728
+#: lib/sound_rts/playfield.rb:730
 msgctxt "Sound RTS map"
 msgid "Gate"
 msgstr "Brama"
 
-#: lib/sound_rts/playfield.rb:928 lib/sound_rts/playfield.rb:940
+#: lib/sound_rts/playfield.rb:930 lib/sound_rts/playfield.rb:942
 msgid "Gather timber"
 msgstr "Zbieraj drewno"
 
-#: lib/sound_rts/playfield.rb:641
+#: lib/sound_rts/playfield.rb:643
 msgid "Gathering resources"
 msgstr "Zbiera surowce"
 
-#: lib/sound_rts/playfield.rb:641
+#: lib/sound_rts/playfield.rb:643
 msgid "Gathering timber"
 msgstr "Zbiera drewno"
 
@@ -19058,7 +19135,7 @@ msgstr "Dworzec Główny w Belgradzie"
 msgid "Go"
 msgstr "Go"
 
-#: games/cribbage_support/cribbage_table.rb:121
+#: games/cribbage_support/cribbage_table.rb:175
 msgctxt "Cribbage"
 msgid "Go"
 msgstr "Pas"
@@ -19100,7 +19177,7 @@ msgstr "Gole korzystają z efektów bramki i nagrań komentatora z Axel Ponga. P
 msgid "Going around the board"
 msgstr "Podróż dookoła planszy"
 
-#: lib/sound_rts/map_keys.rb:154 lib/sound_rts/playfield.rb:802
+#: lib/sound_rts/map_keys.rb:154 lib/sound_rts/playfield.rb:804
 msgid "Gold"
 msgstr "Złoto"
 
@@ -19108,7 +19185,7 @@ msgstr "Złoto"
 msgid "Gold %{value}"
 msgstr "Złoto %{value}"
 
-#: lib/sound_rts/field_navigation.rb:150 lib/sound_rts/field_navigation.rb:158 lib/sound_rts/playfield.rb:441
+#: lib/sound_rts/field_navigation.rb:150 lib/sound_rts/field_navigation.rb:158 lib/sound_rts/playfield.rb:443
 msgid "Gold deposit: %{count}."
 msgstr "Złoże złota: %{count}."
 
@@ -19116,7 +19193,7 @@ msgstr "Złoże złota: %{count}."
 msgid "Gold rush"
 msgstr "Gorączka złota"
 
-#: lib/sound_rts/playfield.rb:363
+#: lib/sound_rts/playfield.rb:365
 msgid "Gold: %{count}."
 msgstr "Złoto: %{count}."
 
@@ -19124,7 +19201,7 @@ msgstr "Złoto: %{count}."
 msgid "Gold: %{gold}. Timber: %{wood}."
 msgstr "Złoto: %{gold}. Drewno: %{wood}."
 
-#: lib/sound_rts/playfield.rb:408
+#: lib/sound_rts/playfield.rb:410
 msgid "Gold: %{gold}. Timber: %{wood}. Housing: %{used} of %{total}."
 msgstr "Złoto: %{gold}. Drewno: %{wood}. Zajęte miejsca: %{used} z %{total}."
 
@@ -19144,7 +19221,7 @@ msgstr "Udane dobranie"
 msgid "Good!"
 msgstr "Dobrze!"
 
-#: lib/sound_rts/playfield.rb:737
+#: lib/sound_rts/playfield.rb:739
 msgctxt "Sound RTS map"
 msgid "Great hall"
 msgstr "Wielka sala"
@@ -19169,7 +19246,7 @@ msgstr "Grupa %{group}; mecz %{number}; %{players}"
 msgid "Group %{number}"
 msgstr "Grupa %{number}"
 
-#: lib/sound_rts/playfield.rb:485
+#: lib/sound_rts/playfield.rb:487
 msgid "Group %{number} saved."
 msgstr "Zapisano grupę %{number}."
 
@@ -19209,7 +19286,7 @@ msgstr "Faza grupowa: %{state}"
 msgid "Group that share across the map"
 msgstr "Wybierz taką część jednostek z całej mapy"
 
-#: lib/sound_rts/playfield.rb:206 lib/sound_rts/playfield.rb:626
+#: lib/sound_rts/playfield.rb:206 lib/sound_rts/playfield.rb:628
 msgid "Groups"
 msgstr "Grupy"
 
@@ -19241,10 +19318,22 @@ msgstr "Grupy po trzy lub cztery osoby, w pierwszej kolejności po cztery. Dodat
 msgid "Groups use the confirmed roster order. Group results and qualification must be completed before knockout matches are planned."
 msgstr "Grupy są tworzone według kolejności potwierdzonego składu. Zaplanowanie meczów pucharowych wymaga ukończenia meczów grupowych i rozstrzygnięcia awansu."
 
-#: lib/sound_rts/playfield.rb:724
+#: games/french_tarot_support/french_tarot_bidding.rb:12
+msgid "Guard"
+msgstr "Guard"
+
+#: games/french_tarot_support/french_tarot_bidding.rb:14
+msgid "Guard against the kitty"
+msgstr "Guard against the kitty"
+
+#: lib/sound_rts/playfield.rb:726
 msgctxt "Sound RTS map"
 msgid "Guard tower"
 msgstr "Wieża strażnicza"
+
+#: games/french_tarot_support/french_tarot_bidding.rb:13
+msgid "Guard without the kitty"
+msgstr "Guard without the kitty"
 
 msgid "Guess a Polish noun. An attempt tells you how many letters are in the correct positions, for example 2 of 5. It does not identify which letters match."
 msgstr "Odgadnij polski rzeczownik. Wynik próby mówi, ile liter stoi na właściwych miejscach, np. 2 z 5. Nie podaje, które litery pasują."
@@ -19293,7 +19382,7 @@ msgstr "Steruj niestabilnym celownikiem dźwiękowym i rzuć trzema lotkami jak 
 msgid "Guided missile"
 msgstr "Pocisk naprowadzany"
 
-#: lib/sound_rts/playfield.rb:701
+#: lib/sound_rts/playfield.rb:703
 msgctxt "Sound RTS map"
 msgid "Gunship"
 msgstr "Kanonierka powietrzna"
@@ -19347,7 +19436,7 @@ msgstr "H: odczyt ręki i punktów honorowych."
 msgid "H: read your hand in a chip game"
 msgstr "H: przypomnij swój układ w grze na żetony"
 
-#: games/generated/rulebooks/belote.rb:31 games/generated/rulebooks/bouillabaisse.rb:31 games/generated/rulebooks/cribbage.rb:22 games/generated/rulebooks/french_tarot.rb:24 games/generated/rulebooks/hearts.rb:21 games/generated/rulebooks/jass.rb:25 games/generated/rulebooks/mille_bornes.rb:49 games/generated/rulebooks/ninety_nine.rb:29 games/generated/rulebooks/scopa.rb:36 games/generated/rulebooks/three_five_eight.rb:27 games/generated/rulebooks/tysiac.rb:44
+#: games/generated/rulebooks/belote.rb:31 games/generated/rulebooks/bouillabaisse.rb:31 games/generated/rulebooks/cribbage.rb:26 games/generated/rulebooks/french_tarot.rb:24 games/generated/rulebooks/hearts.rb:21 games/generated/rulebooks/jass.rb:25 games/generated/rulebooks/mille_bornes.rb:49 games/generated/rulebooks/ninety_nine.rb:29 games/generated/rulebooks/scopa.rb:36 games/generated/rulebooks/three_five_eight.rb:27 games/generated/rulebooks/tysiac.rb:44
 msgid "H: read your hand."
 msgstr "H: odczytaj rękę."
 
@@ -19419,7 +19508,7 @@ msgstr "Rozdania trwają ze zmieniającym się rozdającym, aż tylko jeden grac
 msgid "Hands or minutes between blind increases"
 msgstr "Liczba rozdań albo minut między podniesieniami ciemnych"
 
-#: games/axel_pong.rb:49 games/billiards.rb:100 games/darts.rb:73 games/mania_pisania.rb:74 games/sound_rts.rb:42
+#: games/axel_pong.rb:49 games/billiards.rb:100 games/darts.rb:73 games/mania_pisania.rb:75 games/sound_rts.rb:42
 msgid "Hard"
 msgstr "Trudny"
 
@@ -19456,7 +19545,7 @@ msgstr "Ulecz"
 msgid "Health of the selection"
 msgstr "Sprawdź zdrowie zaznaczonych jednostek"
 
-#: lib/sound_rts/playfield.rb:359 lib/sound_rts/playfield.rb:866
+#: lib/sound_rts/playfield.rb:361 lib/sound_rts/playfield.rb:868
 msgid "Health: %{current} of %{maximum}."
 msgstr "Zdrowie: %{current} z %{maximum}."
 
@@ -19489,7 +19578,7 @@ msgstr ""
 msgid "Helix"
 msgstr "Śruba napędowa"
 
-#: lib/sound_rts/playfield.rb:932
+#: lib/sound_rts/playfield.rb:934
 msgid "Help build: %{name}"
 msgstr "Pomóż przy budowie: %{name}"
 
@@ -19520,7 +19609,7 @@ msgstr "Elektrownia wodna Đerdap"
 msgid "High card"
 msgstr "Wysoka karta"
 
-#: lib/sound_rts/playfield.rb:778 lib/sound_rts/playfield.rb:798
+#: lib/sound_rts/playfield.rb:780 lib/sound_rts/playfield.rb:800
 msgid "High ground"
 msgstr "Wzniesienie"
 
@@ -19579,7 +19668,7 @@ msgstr "Hobby"
 msgid "Hold Ctrl with R T Y U I O P or F G H J K L ; to select that troop type across the map. Ctrl+S selects the whole army. Shift+S or Alt+S selects everyone in this sector; add Ctrl for the whole map."
 msgstr "Ctrl z klawiszami R T Y U I O P lub F G H J K L i średnikiem wybiera wszystkie jednostki danego rodzaju na mapie. Ctrl+S wybiera całe wojsko. Shift+S lub Alt+S wybiera wojsko i robotników w sektorze; dodaj Ctrl, żeby wybrać ich na całej mapie."
 
-#: lib/sound_rts/playfield.rb:922
+#: lib/sound_rts/playfield.rb:924
 msgid "Hold position"
 msgstr "Utrzymaj pozycję"
 
@@ -19595,7 +19684,7 @@ msgstr "Obroń placówkę przed najazdem, a potem pokonaj napastników."
 msgid "Hold'em uses blinds: forced bets made before seeing the hand develop. The small blind defaults to 5 and the big blind to 10. Both must be positive, and the big blind cannot be smaller. Five-card draw normally uses an ante of 5 from everyone instead. Its amount must be positive and no greater than the starting stack. Use blinds in five-card draw replaces that ante with blinds. Even with ante, the base big-blind value supplies the minimum betting unit."
 msgstr "Hold'em korzysta z ciemnych, czyli obowiązkowych zakładów wpłacanych przed właściwą rozgrywką. Mała ciemna wynosi domyślnie 5, a duża 10. Obie muszą być dodatnie; duża nie może być mniejsza od małej. Poker dobierany zwykle pobiera zamiast nich ante po 5 od każdego. Ante musi być dodatnie i nie może przekraczać początkowej liczby żetonów. Włączenie ciemnych w Pokerze dobieranym zastępuje nimi ante. Nawet przy ante podstawowa wartość dużej ciemnej wyznacza minimalną jednostkę licytacji."
 
-#: lib/sound_rts/playfield.rb:645
+#: lib/sound_rts/playfield.rb:647
 msgid "Holding position"
 msgstr "Utrzymuje pozycję"
 
@@ -19715,7 +19804,7 @@ msgstr "Honory"
 msgid "Honours are also scored above the line, whoever holds them, even a defender. Four of the five top trumps (ace, king, queen, jack, ten) in one hand earn 100 and all five earn 150. In no trump, all four aces in one hand earn 150. The table settings can turn honours off."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:757
+#: lib/sound_rts/playfield.rb:759
 msgctxt "Sound RTS map"
 msgid "Horseshoes"
 msgstr "Podkowy"
@@ -19739,7 +19828,7 @@ msgstr "Miejsca w mieszkaniach"
 msgid "Housing needed: %{count}."
 msgstr "Potrzebne miejsca: %{count}."
 
-#: lib/sound_rts/playfield.rb:365
+#: lib/sound_rts/playfield.rb:367
 msgid "Housing: %{used} of %{total}."
 msgstr "Zajęte miejsca: %{used} z %{total}."
 
@@ -19774,7 +19863,7 @@ msgstr "Ile kart ma %{player}?"
 msgid "How many feathers does %{player} have?"
 msgstr "Ile piór ma %{player}?"
 
-#: games/cribbage_support/cribbage_table.rb:97
+#: games/cribbage_support/cribbage_table.rb:151
 msgid "How many points do these cards score?"
 msgstr "Ile punktów dają te karty?"
 
@@ -19904,7 +19993,7 @@ msgstr "Identyczne karty — układy z takich samych kart"
 msgid "Identities, off by default, also permits three or four identical cards: the same rank and suit from different decks. This is different from an ordinary set, whose suits must differ. An identity combination gains an extra 10 points per card when scoring melds; the elimination mode still does not award points for melds."
 msgstr "Domyślnie wyłączone identyczne karty pozwalają również tworzyć układ z trzech lub czterech dokładnie takich samych kart: tej samej wartości i koloru z różnych talii. To inny układ niż zwykły zestaw, w którym kolory muszą się różnić. Przy punktowaniu wyłożeń taki układ daje dodatkowe 10 punktów za kartę. W trybie eliminacyjnym nadal nie przyznaje się punktów za wyłożenia."
 
-#: lib/sound_rts/playfield.rb:638 lib/sound_rts/playfield.rb:871
+#: lib/sound_rts/playfield.rb:640 lib/sound_rts/playfield.rb:873
 msgid "Idle"
 msgstr "Bez zajęcia"
 
@@ -20791,7 +20880,7 @@ msgstr ""
 msgid "In this mode, you transcribe a selected text word by word, either using regular typing or by simulating a Braille keyboard layout. In multiplayer, everyone receives the same text."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:882
+#: lib/sound_rts/playfield.rb:884
 msgid "In training: %{unit}."
 msgstr "W trakcie szkolenia: %{unit}."
 
@@ -20914,7 +21003,7 @@ msgstr "Plan indywidualny"
 msgid "Individual plan preview"
 msgstr "Podgląd planu indywidualnego"
 
-#: games/domino.rb:31 games/mille_bornes.rb:136 games/scopa.rb:28 games/spades.rb:285
+#: games/cribbage_support/cribbage_table.rb:25 games/domino.rb:31 games/mille_bornes.rb:136 games/scopa.rb:28 games/spades.rb:285
 msgid "Individual play"
 msgstr "Gra indywidualna"
 
@@ -20931,7 +21020,7 @@ msgstr "Sport indywidualny"
 msgid "Indonesian board"
 msgstr "Plansza indonezyjska"
 
-#: lib/sound_rts/playfield.rb:696
+#: lib/sound_rts/playfield.rb:698
 msgctxt "Sound RTS map"
 msgid "Infantry"
 msgstr "Piechur"
@@ -20948,7 +21037,7 @@ msgstr "Informacje"
 msgid "Information and rules"
 msgstr "Informacje i zasady"
 
-#: games/mania_pisania.rb:73
+#: games/mania_pisania.rb:74
 msgid "Input method"
 msgstr "Sposób wpisywania"
 
@@ -21377,7 +21466,7 @@ msgstr "Kalah (własny magazyn i dodatkowe ruchy)"
 msgid "Kalah: use your store and earn another move"
 msgstr "Kalah: korzystaj z magazynu i dodatkowych ruchów"
 
-#: lib/sound_rts/playfield.rb:711
+#: lib/sound_rts/playfield.rb:713
 msgctxt "Sound RTS map"
 msgid "Keep"
 msgstr "Warownia"
@@ -21444,7 +21533,7 @@ msgstr "Zachować ten szkic?"
 msgid "Keep this hand: %{hand}"
 msgstr "Zachowaj ten układ: %{hand}"
 
-#: lib/sound_rts/playfield.rb:938
+#: lib/sound_rts/playfield.rb:940
 msgid "Keep training: %{name}"
 msgstr "Stała rekrutacja: %{name}"
 
@@ -21473,11 +21562,11 @@ msgstr "Lotnisko Kennedy'ego"
 msgid "Kept dice from separate rolls cannot be combined into a new scoring set. If all six dice score, you have hot dice and may roll all six again while keeping the accumulated turn points. A roll with no scoring combination is a Farkle: the entire unbanked turn score is lost and the turn ends."
 msgstr "Kości zachowanych z osobnych rzutów nie można łączyć w nowy układ punktujący. Jeśli wszystkie sześć kości punktuje, otrzymujesz gorące kości i możesz ponownie rzucić wszystkimi sześcioma, zachowując zgromadzone punkty tury. Rzut bez kombinacji punktującej to Farkle: wszystkie niezapisane punkty tury przepadają, a tura się kończy."
 
-#: games/generated/rulebooks/backgammon.rb:18 games/generated/rulebooks/balut.rb:18 games/generated/rulebooks/french_tarot.rb:19 games/generated/rulebooks/kosciane.rb:26 games/mania_pisania.rb:73
+#: games/generated/rulebooks/backgammon.rb:18 games/generated/rulebooks/balut.rb:18 games/generated/rulebooks/french_tarot.rb:19 games/generated/rulebooks/kosciane.rb:26 games/mania_pisania.rb:74
 msgid "Keyboard"
 msgstr "Klawiatura"
 
-#: games/mania_pisania.rb:73
+#: games/mania_pisania.rb:74
 msgid "Keyboard and braille, randomly mixed"
 msgstr "Losowo klawiatura lub brajl"
 
@@ -21523,7 +21612,7 @@ msgstr "Pierwszeństwo damki wymaga zasady największej liczby bić."
 msgid "King's cross station"
 msgstr "Dworzec King's Cross"
 
-#: games/french_tarot_support/french_tarot_table.rb:163
+#: games/french_tarot_support/french_tarot_table.rb:207
 msgid "Kings and the three oudlers cannot be discarded."
 msgstr "Nie można odkładać króli ani żadnego z trzech oudlerów."
 
@@ -21543,7 +21632,7 @@ msgctxt "categories"
 msgid "Kitchen utensil"
 msgstr "Przybór kuchenny"
 
-#: games/french_tarot_support/french_tarot_bidding.rb:72 games/french_tarot_support/french_tarot_table.rb:324
+#: games/french_tarot_support/french_tarot_table.rb:427 games/french_tarot_support/french_tarot_variants.rb:22
 msgid "Kitty: %{cards}."
 msgstr "Talon: %{cards}."
 
@@ -21742,7 +21831,7 @@ msgstr "L: Twoja biblioteka. Ctrl+L: przegląd kategoriami. C: Skryptorium. Shif
 msgid "Lack of access to server tables no longer blocks the entire Settings window. Settings that do not need that access remain available."
 msgstr "Brak dostępu do tabel serwerowych nie blokuje już całego okna Ustawień. Ustawienia niewymagające tego dostępu pozostają dostępne."
 
-#: lib/sound_rts/playfield.rb:750
+#: lib/sound_rts/playfield.rb:752
 msgctxt "Sound RTS map"
 msgid "Lake"
 msgstr "Jezioro"
@@ -21752,7 +21841,7 @@ msgctxt "categories"
 msgid "Lake, sea or ocean"
 msgstr "Jezioro, morze lub ocean"
 
-#: lib/sound_rts/playfield.rb:453
+#: lib/sound_rts/playfield.rb:455
 msgid "Land exits: %{places}."
 msgstr "Przejścia lądowe: %{places}."
 
@@ -21838,7 +21927,7 @@ msgstr "Ostatni potwierdzony własny ruch: %{id}"
 msgid "Last game history"
 msgstr "Historia ostatniej gry"
 
-#: lib/sound_rts/playfield.rb:781
+#: lib/sound_rts/playfield.rb:783
 msgid "Last known enemies: %{units}"
 msgstr "Ostatnio widziani przeciwnicy: %{units}"
 
@@ -21857,7 +21946,7 @@ msgstr "Ostatni rzut: %{dice}"
 msgid "Last roll: %{dice}."
 msgstr "Ostatni rzut: %{dice}."
 
-#: lib/sound_rts/playfield.rb:777
+#: lib/sound_rts/playfield.rb:779
 msgid "Last seen: %{terrain}"
 msgstr "Ostatnio widziano: %{terrain}"
 
@@ -21877,7 +21966,7 @@ msgstr "Ostatni dzień turnieju"
 msgid "Last update"
 msgstr "Ostatnia aktualizacja"
 
-#: lib/sound_rts/playfield.rb:877
+#: lib/sound_rts/playfield.rb:879
 msgid "Last waypoint: %{place}."
 msgstr "Ostatni punkt trasy: %{place}."
 
@@ -22044,7 +22133,7 @@ msgstr "Opuszczanie stołu"
 msgid "Leaving the playfield"
 msgstr "Poza polem gry"
 
-#: games/french_tarot_support/french_tarot_table.rb:101
+#: games/french_tarot_support/french_tarot_table.rb:132
 msgid "Led suit: %{suit}."
 msgstr "Kolor wyjścia: %{suit}."
 
@@ -22148,6 +22237,10 @@ msgstr "Litera %{letter}; sędzia: %{judge}; %{status}."
 #: games/duck_racing_support/challenge_presentation.rb:166
 msgid "Letters: %{letters}."
 msgstr "Litery: %{letters}."
+
+#: games/french_tarot_support/french_tarot_variants.rb:70
+msgid "Level %{level}. Show: %{cards}."
+msgstr "Poziom %{level}. Pokaż: %{cards}."
 
 #: games/generated/rulebooks/liars_dice.rb:9 games/liars_dice.rb:22
 msgid "Liar's dice"
@@ -22269,6 +22362,14 @@ msgstr "Strona odsłuchu i pakiety dźwięków"
 #: games/generated/rulebooks/billiards.rb:33
 msgid "Listening to a shot"
 msgstr ""
+
+#: games/french_tarot_support/french_tarot_bidding.rb:10
+msgid "Little"
+msgstr "Little"
+
+#: games/french_tarot_support/french_tarot_table.rb:167
+msgid "Little one at the end bonus"
+msgstr "Premia za atut 1 w ostatniej lewie"
 
 msgid "Liverpool Street station"
 msgstr "Dworzec Liverpool Street"
@@ -22406,7 +22507,7 @@ msgstr "Komunikaty lobby"
 msgid "Lobby messages"
 msgstr "Komunikaty lobby"
 
-#: lib/mania_pisania/client.rb:340 lib/mania_pisania/client.rb:342
+#: lib/mania_pisania/client.rb:350 lib/mania_pisania/client.rb:352
 msgid "Local Liblouis table"
 msgstr "Lokalna tablica Liblouis"
 
@@ -22499,7 +22600,7 @@ msgstr "Testy lokalne wymagają czasu systemowego tego komputera, a nie strefy c
 msgid "Local text"
 msgstr "Tekst lokalny"
 
-#: lib/mania_pisania/client.rb:335 lib/mania_pisania/option_fields.rb:21
+#: lib/mania_pisania/client.rb:345 lib/mania_pisania/option_fields.rb:21
 msgid "Local texts and progress"
 msgstr "Lokalne teksty i postęp"
 
@@ -22533,7 +22634,7 @@ msgstr "Długa nieobecność"
 msgid "LongGammon"
 msgstr "LongGammon"
 
-#: lib/sound_rts/playfield.rb:756
+#: lib/sound_rts/playfield.rb:758
 msgctxt "Sound RTS map"
 msgid "Longbows"
 msgstr "Długie łuki"
@@ -22756,12 +22857,12 @@ msgstr ""
 msgid "Made Bridge announcements shorter, clarified bidding and improved navigation between your hand and dummy. Trump cards now use the same sound as in Spades."
 msgstr "Skrócono komunikaty w brydżu, doprecyzowano licytację i usprawniono przechodzenie między własną ręką a kartami dziadka. Zagranie atutu ma teraz taki sam dźwięk jak w pikach."
 
-#: lib/sound_rts/playfield.rb:703
+#: lib/sound_rts/playfield.rb:705
 msgctxt "Sound RTS map"
 msgid "Mage"
 msgstr "Mag"
 
-#: lib/sound_rts/playfield.rb:720
+#: lib/sound_rts/playfield.rb:722
 msgctxt "Sound RTS map"
 msgid "Mage tower"
 msgstr "Wieża magów"
@@ -22790,7 +22891,7 @@ msgstr "Odmiana Mahjonga"
 msgid "Mahjong: aim of the game"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:754
+#: lib/sound_rts/playfield.rb:756
 msgctxt "Sound RTS map"
 msgid "Mail armour"
 msgstr "Kolczuga"
@@ -23029,7 +23130,7 @@ msgstr "Zaznaczanie liczb"
 msgid "Marking the current bingo call."
 msgstr "Zaznaczanie bieżącej kulki bingo."
 
-#: lib/sound_rts/playfield.rb:749
+#: lib/sound_rts/playfield.rb:751
 msgctxt "Sound RTS map"
 msgid "Marsh"
 msgstr "Mokradła"
@@ -23273,7 +23374,7 @@ msgstr "Maksymalna liczba podbić w rundzie licytacji"
 msgid "Maximum simultaneous tables"
 msgstr "Maksymalna liczba równoczesnych stołów"
 
-#: lib/mania_pisania/client.rb:513 lib/mania_pisania/text_library.rb:128
+#: lib/mania_pisania/text_library.rb:128
 msgid "Maximum text size: %{bytes} UTF-8 bytes (1000 kB)."
 msgstr "Maksymalny rozmiar tekstu: %{bytes} bajtów UTF-8 (1000 kB)."
 
@@ -23285,7 +23386,7 @@ msgstr "Maksymalna liczba rzutów w turze"
 msgid "Maximum tournament participants"
 msgstr "Limit uczestników turnieju"
 
-#: lib/sound_rts/playfield.rb:740
+#: lib/sound_rts/playfield.rb:742
 msgctxt "Sound RTS map"
 msgid "Meadow"
 msgstr "Łąka"
@@ -23299,7 +23400,7 @@ msgstr "Sprzęt medyczny"
 msgid "Medieval bluff: one random card"
 msgstr "Średniowieczny blef: utrata jednej losowej karty"
 
-#: games/billiards.rb:99 games/mania_pisania.rb:74
+#: games/billiards.rb:99 games/mania_pisania.rb:75
 msgid "Medium"
 msgstr "Średni"
 
@@ -23331,7 +23432,7 @@ msgstr ""
 msgid "Memory Chain tests how well you can remember a growing sequence of words. With each attempt, you must reproduce all the words presented so far in the correct order."
 msgstr ""
 
-#: games/mania_pisania.rb:66
+#: games/mania_pisania.rb:67
 msgid "Memory chain"
 msgstr "Łańcuch pamięciowy"
 
@@ -23422,7 +23523,7 @@ msgstr "Mikrofon włączony"
 msgid "Mileage and victory bonuses"
 msgstr "Dystans i premie za zwycięstwo"
 
-#: lib/sound_rts/playfield.rb:715
+#: lib/sound_rts/playfield.rb:717
 msgctxt "Sound RTS map"
 msgid "Mill"
 msgstr "Młyn"
@@ -23431,7 +23532,7 @@ msgstr "Młyn"
 msgid "Mine"
 msgstr "Mina"
 
-#: lib/sound_rts/playfield.rb:928 lib/sound_rts/playfield.rb:940
+#: lib/sound_rts/playfield.rb:930 lib/sound_rts/playfield.rb:942
 msgid "Mine gold"
 msgstr "Wydobywaj złoto"
 
@@ -23443,7 +23544,7 @@ msgstr "Minimalny wynik potrzebny do zapisania tury"
 msgid "Minimum score to enter the game"
 msgstr "Minimalny wynik potrzebny do wejścia do gry"
 
-#: lib/sound_rts/playfield.rb:641
+#: lib/sound_rts/playfield.rb:643
 msgid "Mining gold"
 msgstr "Wydobywa złoto"
 
@@ -23511,6 +23612,10 @@ msgstr "Zapisano misję."
 #: games/generated/rulebooks/mania_pisania.rb:29
 msgid "Mistakes are handled differently depending on the mode. In Free Typing, you can correct the current word with Backspace until you confirm it with Space. In the other modes, the game checks each character as you type. If you press an incorrect key, it waits for the correct one instead of moving on."
 msgstr ""
+
+#: games/french_tarot_support/french_tarot_bidding.rb:76 games/french_tarot_support/french_tarot_table.rb:284 games/french_tarot_support/french_tarot_variants.rb:200
+msgid "Misère. Avoid taking card points."
+msgstr "Misère. Unikaj zdobywania punktów kartowych."
 
 #: games/mahjong_support/score_breakdown.rb:34
 msgid "Mixed exposed and concealed kongs"
@@ -23616,7 +23721,7 @@ msgstr "Wygrywa najwięcej punktów zwycięstwa. Przy remisie porównuje się po
 msgid "Mountain"
 msgstr "Góra"
 
-#: lib/sound_rts/playfield.rb:745
+#: lib/sound_rts/playfield.rb:747
 msgctxt "Sound RTS map"
 msgid "Mountain"
 msgstr "Góra"
@@ -23688,7 +23793,7 @@ msgstr "Przesuń się do przodu o %{count} pól."
 msgid "Move forward or back by a random distance from %{first} to %{last} squares."
 msgstr "Przesuń się do przodu albo cofnij o losową liczbę pól od %{first} do %{last}."
 
-#: lib/sound_rts/map_keys.rb:155 lib/sound_rts/playfield.rb:908 lib/sound_rts/playfield.rb:909
+#: lib/sound_rts/map_keys.rb:155 lib/sound_rts/playfield.rb:910 lib/sound_rts/playfield.rb:911
 msgid "Move here"
 msgstr "Rusz tutaj"
 
@@ -23757,7 +23862,7 @@ msgstr "W tym widoku gry komendy ruchu nie są dostępne."
 msgid "Moving"
 msgstr "W ruchu"
 
-#: lib/sound_rts/playfield.rb:651
+#: lib/sound_rts/playfield.rb:653
 msgctxt "Sound RTS unit activity"
 msgid "Moving"
 msgstr "W drodze"
@@ -23826,7 +23931,7 @@ msgstr "Muzyka i efekty są domyślnie wyłączone, mają osobne suwaki głośno
 msgid "Music group"
 msgstr "Zespół muzyczny"
 
-#: games/krowa_support/client.rb:216 lib/mania_pisania/client.rb:350
+#: games/krowa_support/client.rb:216 lib/mania_pisania/client.rb:360
 msgid "Music volume"
 msgstr "Głośność muzyki"
 
@@ -23947,7 +24052,7 @@ msgstr "Naturalne schronienie"
 msgid "Near the target: the barrel"
 msgstr "Blisko celu: beczka"
 
-#: lib/sound_rts/playfield.rb:705
+#: lib/sound_rts/playfield.rb:707
 msgctxt "Sound RTS map"
 msgid "Necromancer"
 msgstr "Nekromanta"
@@ -24096,7 +24201,7 @@ msgstr "Następna strona"
 msgid "Next point"
 msgstr "Następny punkt"
 
-#: games/mania_pisania.rb:285
+#: games/mania_pisania.rb:282
 msgid "Next round"
 msgstr "Następna runda"
 
@@ -24104,7 +24209,7 @@ msgstr "Następna runda"
 msgid "Next set"
 msgstr "Następny set"
 
-#: lib/sound_rts/playfield.rb:896
+#: lib/sound_rts/playfield.rb:898
 msgid "Next: %{unit}."
 msgstr "W następnej kolejności: %{unit}."
 
@@ -24226,7 +24331,7 @@ msgstr "Brak dodatkowych informacji o polu %{field}."
 msgid "No adjustment is possible"
 msgstr "Brak dostępnej zmiany"
 
-#: lib/sound_rts/playfield.rb:421
+#: lib/sound_rts/playfield.rb:423
 msgid "No alerts yet."
 msgstr "Nie ma jeszcze alarmów."
 
@@ -24313,7 +24418,7 @@ msgstr "W tej lewie nie zagrano jeszcze żadnej karty."
 msgid "No cards on the table"
 msgstr "Na stole nie ma kart"
 
-#: games/cribbage_support/cribbage_table.rb:197
+#: games/cribbage_support/cribbage_table.rb:255
 msgid "No cards on the table."
 msgstr "Brak kart na stole."
 
@@ -24443,7 +24548,7 @@ msgstr "Bez piekła"
 msgid "No houses in the bank: sell all buildings in %{group} at half price"
 msgstr "Brak domów w banku: sprzedaj wszystkie budynki z grupy %{group} za połowę ceny"
 
-#: lib/sound_rts/playfield.rb:402
+#: lib/sound_rts/playfield.rb:404
 msgid "No idle workers."
 msgstr "Nie ma wolnych robotników."
 
@@ -24517,7 +24622,7 @@ msgstr "Brak pasujących nieruchomości."
 msgid "No matching sector."
 msgstr "Nie ma takiego sektora."
 
-#: lib/sound_rts/playfield.rb:402 lib/sound_rts/playfield.rb:504 lib/sound_rts/playfield.rb:657
+#: lib/sound_rts/playfield.rb:404 lib/sound_rts/playfield.rb:506 lib/sound_rts/playfield.rb:659
 msgid "No matching units."
 msgstr "Nie masz takich jednostek."
 
@@ -24536,7 +24641,7 @@ msgstr "Nie można wybrać więcej kości o wartości %{value}."
 msgid "No more submissions."
 msgstr "Nie ma dalszych zgłoszeń."
 
-#: lib/game_layout.rb:304
+#: lib/game_layout.rb:305
 msgid "No moves yet"
 msgstr "Brak ruchów"
 
@@ -24576,7 +24681,7 @@ msgstr "Nikt nie wygrywa wyzwania."
 msgid "No opposing piece attacks %{field}."
 msgstr "Żadna figura przeciwnika nie atakuje pola %{field}."
 
-#: lib/sound_rts/field_navigation.rb:77 lib/sound_rts/playfield.rb:469 lib/sound_rts/playfield.rb:526 lib/sound_rts/playfield.rb:536 lib/sound_rts/playfield.rb:546
+#: lib/sound_rts/field_navigation.rb:77 lib/sound_rts/playfield.rb:471 lib/sound_rts/playfield.rb:528 lib/sound_rts/playfield.rb:538 lib/sound_rts/playfield.rb:548
 msgid "No orders of this kind are available here."
 msgstr "Tutaj nie można wydać takiego rozkazu."
 
@@ -24671,7 +24776,7 @@ msgstr "Brak czynszu: ta nieruchomość jest zastawiona."
 msgid "No results"
 msgstr "Brak wyników"
 
-#: lib/sound_rts/playfield.rb:686
+#: lib/sound_rts/playfield.rb:688
 msgid "No room for %{unit} at %{place}. The cost has been refunded."
 msgstr "%{place}: brak miejsca dla jednostki „%{unit}”. Zwrócono surowce."
 
@@ -24742,7 +24847,7 @@ msgstr "Bez stritów; jedynki to najwyższe asy"
 msgid "No straights; sixes high"
 msgstr "Bez stritów; szóstki najwyższe"
 
-#: games/french_tarot_support/french_tarot_table.rb:101
+#: games/french_tarot_support/french_tarot_table.rb:132
 msgid "No suit has been led yet."
 msgstr "Nie wyłożono jeszcze pierwszej karty."
 
@@ -24821,7 +24926,7 @@ msgctxt "categories"
 msgid "Non-alcoholic drink"
 msgstr "Napój bezalkoholowy"
 
-#: __app.rb:3669 lib/game_option_values.rb:105 lib/game_room_screens.rb:520 lib/mania_pisania/client.rb:351
+#: __app.rb:3669 lib/game_option_values.rb:105 lib/game_room_screens.rb:520 lib/mania_pisania/client.rb:361
 msgid "None"
 msgstr "Brak"
 
@@ -24829,7 +24934,7 @@ msgstr "Brak"
 msgid "None of the remaining dice can bear off this checker."
 msgstr "Żadna z pozostałych kości nie pozwala zdjąć tego pionka."
 
-#: games/cribbage_support/cribbage_table.rb:123
+#: games/cribbage_support/cribbage_table.rb:177
 msgid "None of your cards fits within 31"
 msgstr "Żadna karta nie mieści się w limicie 31"
 
@@ -24880,7 +24985,7 @@ msgstr "Zwykle stawiasz pionek na pustym polu tak, aby między nim a jednym z tw
 msgid "Normally, Space draws one tile. You may start drawing only once in a turn. If a legal play is available afterwards, you can make it; if none is available, your turn ends. Without any playable tile and with an empty boneyard, the game passes automatically. Having drawn is not permission to keep pressing Space for more tiles."
 msgstr "Zwykle Spacja dobiera jedną kostkę. Dobieranie można uruchomić tylko raz w turze. Jeśli potem jest dostępny legalny ruch, możesz go wykonać; gdy żadnego nie ma, tura się kończy. Przy braku pasującej kostki i pustym stosie gra sama pasuje. Dobranie nie pozwala naciskać Spacji w nieskończoność po kolejne kostki."
 
-#: games/bridge/presentation.rb:242 lib/sound_rts/field_navigation.rb:231 lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:622
+#: games/bridge/presentation.rb:242 lib/sound_rts/field_navigation.rb:231 lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:624
 msgid "North"
 msgstr "Północ"
 
@@ -24912,11 +25017,11 @@ msgstr "Północ–Południe %{ns}, Wschód–Zachód %{ew}"
 msgid "North-South vulnerable"
 msgstr "Północ–Południe po partii"
 
-#: lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:622
+#: lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:624
 msgid "Northeast"
 msgstr "Północny wschód"
 
-#: lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:622
+#: lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:624
 msgid "Northwest"
 msgstr "Północny zachód"
 
@@ -24940,15 +25045,15 @@ msgstr "Za mało bil doszło do band przy rozbiciu."
 msgid "Not enough cushion contacts before the second object ball."
 msgstr "Za mało kontaktów z bandami przed drugą bilą obiektową."
 
-#: lib/sound_rts/playfield.rb:956
+#: lib/sound_rts/playfield.rb:958
 msgid "Not enough gold or timber."
 msgstr "Brakuje złota lub drewna."
 
-#: lib/sound_rts/playfield.rb:957
+#: lib/sound_rts/playfield.rb:959
 msgid "Not enough housing."
 msgstr "Brakuje miejsca dla jednostek."
 
-#: lib/sound_rts/playfield.rb:964
+#: lib/sound_rts/playfield.rb:966
 msgid "Not enough mana."
 msgstr "Za mało many."
 
@@ -24976,7 +25081,7 @@ msgstr "Uwagi dla autora"
 msgid "Nothing changes hands until the recipient accepts. Both sides must still afford their payments and own the offered properties. Mortgaged properties and streets in a group with buildings cannot be traded. A bot may decline an apparently fair face-value purchase because the property completes or protects an important group; the printed price is not a promise that the owner will sell."
 msgstr "Nic nie zmienia właściciela, dopóki odbiorca nie zaakceptuje. Obie strony muszą nadal mieć środki na swoje wpłaty oraz posiadać oferowane pola. Nie można wymieniać nieruchomości zastawionych ani ulic z grupy, na której stoją budynki. Bot może odrzucić zakup za cenę z karty, jeśli pole uzupełnia lub chroni ważny komplet. Cena wydrukowana na polu nie zobowiązuje właściciela do sprzedaży."
 
-#: lib/sound_rts/playfield.rb:349 lib/sound_rts/playfield.rb:357 lib/sound_rts/playfield.rb:382 lib/sound_rts/playfield.rb:843
+#: lib/sound_rts/playfield.rb:351 lib/sound_rts/playfield.rb:359 lib/sound_rts/playfield.rb:384 lib/sound_rts/playfield.rb:845
 msgid "Nothing selected."
 msgstr "Nic nie zaznaczono."
 
@@ -25050,7 +25155,7 @@ msgstr "Liczba meczów wynosi domyślnie 1, można ustawić od 1 do 10. Każdy m
 msgid "Number of question rounds (8 to 32)"
 msgstr "Liczba rund z pytaniem (od 8 do 32)"
 
-#: games/blackjack.rb:41 games/blackjack_dice.rb:48 games/darts.rb:57 games/dice_poker.rb:44 games/mania_pisania.rb:75
+#: games/blackjack.rb:41 games/blackjack_dice.rb:48 games/darts.rb:57 games/dice_poker.rb:44 games/mania_pisania.rb:76
 msgid "Number of rounds"
 msgstr "Liczba rund"
 
@@ -25121,7 +25226,7 @@ msgstr "Obserwujesz bitwę."
 msgid "Occupied seats, including bots"
 msgstr "Liczba graczy, łącznie z botami"
 
-#: lib/sound_rts/playfield.rb:742
+#: lib/sound_rts/playfield.rb:744
 msgctxt "Sound RTS map"
 msgid "Ocean"
 msgstr "Ocean"
@@ -25138,7 +25243,7 @@ msgstr "Nieparzyste lub parzyste"
 msgid "Off the water"
 msgstr "Poza wodą"
 
-#: lib/sound_rts/playfield.rb:911
+#: lib/sound_rts/playfield.rb:913
 msgid "Offensive stance"
 msgstr "Postawa ofensywna"
 
@@ -25451,7 +25556,7 @@ msgstr "Tę czynność może wykonać tylko koordynator meczu."
 msgid "Only the organizer can do this."
 msgstr "Może to zrobić tylko organizator."
 
-#: lib/mania_pisania/client.rb:301
+#: lib/mania_pisania/client.rb:311
 msgid "Only the solo player can save their private typing progress."
 msgstr "Tylko gracz solo może zapisać swój prywatny postęp pisania."
 
@@ -25479,7 +25584,7 @@ msgstr ""
 msgid "Only the tricks promised beyond the first six earn contract points. If you make your contract, they are worth:"
 msgstr "Punkty za kontrakt otrzymujesz za obiecane lewy ponad pierwszych sześć. Jeśli para wypełni kontrakt, każda z nich daje:"
 
-#: __app.rb:1747 games/krowa_support/leaderboards.rb:342 games/krowa_support/leaderboards.rb:43 lib/darts/rankings/screen.rb:42 lib/game_room_screens.rb:111 lib/game_room_screens.rb:739 lib/game_statistics_screen.rb:17 lib/mania_pisania/client.rb:623 lib/quiz_contributions/views.rb:144 lib/recordings/ui.rb:246 lib/recordings/ui.rb:45 lib/sports_rankings/screen.rb:59
+#: __app.rb:1747 games/krowa_support/leaderboards.rb:342 games/krowa_support/leaderboards.rb:43 lib/darts/rankings/screen.rb:42 lib/game_room_screens.rb:111 lib/game_room_screens.rb:739 lib/game_statistics_screen.rb:17 lib/mania_pisania/client.rb:662 lib/quiz_contributions/views.rb:144 lib/recordings/ui.rb:246 lib/recordings/ui.rb:45 lib/sports_rankings/screen.rb:59
 msgid "Open"
 msgstr "Otwórz"
 
@@ -25689,17 +25794,17 @@ msgstr "Ustawienia: %{options}"
 msgid "Or Word Tower, a cooperative game. Words are drawn, and everyone takes turns entering guesses while seeing what the other players have entered."
 msgstr "Albo wierza słów, czyli gra kooperacyjna. Tutaj losują się słowa i zadaniem wszystkich osób jest wpisywać próby po kolei widząc, co wpisali inni gracze."
 
-#: lib/sound_rts/playfield.rb:738
+#: lib/sound_rts/playfield.rb:740
 msgctxt "Sound RTS map"
 msgid "Orc barracks"
 msgstr "Orcze koszary"
 
-#: lib/sound_rts/playfield.rb:736
+#: lib/sound_rts/playfield.rb:738
 msgctxt "Sound RTS map"
 msgid "Orc warrior"
 msgstr "Orczy wojownik"
 
-#: lib/sound_rts/playfield.rb:735
+#: lib/sound_rts/playfield.rb:737
 msgctxt "Sound RTS map"
 msgid "Orc worker"
 msgstr "Orczy robotnik"
@@ -25712,11 +25817,11 @@ msgstr "Kwiat orchidei"
 msgid "Order cancelled."
 msgstr "Anulowano wybór rozkazu."
 
-#: lib/sound_rts/playfield.rb:612
+#: lib/sound_rts/playfield.rb:614
 msgid "Order given."
 msgstr "Wydano rozkaz."
 
-#: lib/sound_rts/playfield.rb:612
+#: lib/sound_rts/playfield.rb:614
 msgid "Order queued."
 msgstr "Dodano rozkaz do kolejki."
 
@@ -25732,11 +25837,11 @@ msgstr "Ułóż dźwięki od najniższego do najwyższego. Cyfry 1–8 je odtwar
 msgid "Order the sounds."
 msgstr "Uporządkuj dźwięki."
 
-#: lib/sound_rts/keyboard_commands.rb:62 lib/sound_rts/playfield.rb:471
+#: lib/sound_rts/keyboard_commands.rb:62 lib/sound_rts/playfield.rb:473
 msgid "Orders"
 msgstr "Rozkazy"
 
-#: lib/sound_rts/playfield.rb:468
+#: lib/sound_rts/playfield.rb:470
 msgid "Orders are loading."
 msgstr "Pobieranie dostępnych rozkazów."
 
@@ -25744,7 +25849,7 @@ msgstr "Pobieranie dostępnych rozkazów."
 msgid "Orders for the selection"
 msgstr "Rozkazy dla zaznaczenia"
 
-#: lib/sound_rts/playfield.rb:898
+#: lib/sound_rts/playfield.rb:900
 msgid "Orders in queue: %{count}."
 msgstr "Liczba rozkazów w kolejce: %{count}."
 
@@ -26110,11 +26215,11 @@ msgstr "Para %{team} nie wykonuje kontraktu."
 msgid "Partnership %{team} makes the contract."
 msgstr "Para %{team} wykonuje kontrakt."
 
-#: games/biblios.rb:1102 games/french_tarot_support/french_tarot_bidding.rb:11 games/mahjong_support/table_presentation.rb:201 games/tysiac.rb:1475 games/tysiac.rb:1612
+#: games/biblios.rb:1102 games/french_tarot_support/french_tarot_bidding.rb:9 games/mahjong_support/table_presentation.rb:201 games/tysiac.rb:1475 games/tysiac.rb:1612
 msgid "Pass"
 msgstr "Pas"
 
-#: lib/sound_rts/playfield.rb:746
+#: lib/sound_rts/playfield.rb:748
 msgctxt "Sound RTS map"
 msgid "Pass"
 msgstr "Przełęcz"
@@ -26181,7 +26286,7 @@ msgstr "Pasowanie, wymiana i odrzucone słowa"
 msgid "Password (optional)"
 msgstr "Hasło (opcjonalne)"
 
-#: games/mania_pisania.rb:71
+#: games/mania_pisania.rb:72
 msgid "Paste a text"
 msgstr "Wklej tekst"
 
@@ -26197,11 +26302,11 @@ msgstr "Wklejony tekst"
 msgid "Path to a local Liblouis table"
 msgstr "Ścieżka do lokalnej tablicy Liblouis"
 
-#: lib/sound_rts/playfield.rb:926
+#: lib/sound_rts/playfield.rb:928
 msgid "Patrol to this sector and back"
 msgstr "Patroluj trasę do tego sektora i z powrotem"
 
-#: lib/sound_rts/playfield.rb:650
+#: lib/sound_rts/playfield.rb:652
 msgid "Patrolling"
 msgstr "Patroluje"
 
@@ -26396,11 +26501,11 @@ msgctxt "categories"
 msgid "Phone brand"
 msgstr "Marka telefonów"
 
-#: lib/sound_rts/playfield.rb:945
+#: lib/sound_rts/playfield.rb:947
 msgid "Pick up units here"
 msgstr "Zabierz stąd jednostki"
 
-#: lib/sound_rts/playfield.rb:946
+#: lib/sound_rts/playfield.rb:948
 msgid "Pick up: %{name}"
 msgstr "Zabierz: %{name}"
 
@@ -26421,7 +26526,7 @@ msgstr "Pionek wybrany. Wybierz pole docelowe."
 msgid "Piece selection cancelled."
 msgstr "Anulowano wybór pionka."
 
-#: lib/sound_rts/playfield.rb:739
+#: lib/sound_rts/playfield.rb:741
 msgctxt "Sound RTS map"
 msgid "Pig farm"
 msgstr "Chlewnia"
@@ -26537,7 +26642,7 @@ msgstr "O miejscach decydują punkty po ostatniej ukończonej rundzie."
 msgid "Placing a disc"
 msgstr "Stawianie pionka"
 
-#: lib/sound_rts/playfield.rb:743
+#: lib/sound_rts/playfield.rb:745
 msgctxt "Sound RTS map"
 msgid "Plain"
 msgstr "Równina"
@@ -26581,6 +26686,10 @@ msgstr "Graj w Dartsa za pomocą myszy lub touchpada"
 #: games/mahjong.rb:58
 msgid "Play Mahjong Solitaire, Hong Kong, Riichi or MCR."
 msgstr "Zagraj w pasjansa Mahjong lub w odmianę Hong Kong, Riichi albo MCR."
+
+#: games/french_tarot_support/french_tarot_table.rb:169
+msgid "Play Misère without a Guard"
+msgstr "Graj Misère, gdy nie wylicytowano Obrony"
 
 #: games/bridge/presentation.rb:47
 msgid "Play a card from dummy."
@@ -27083,7 +27192,7 @@ msgstr "Punkty rozdania"
 msgid "Points this deal: %{scores}."
 msgstr "Punkty za rozdanie: %{scores}."
 
-#: games/axel_pong.rb:50
+#: games/axel_pong.rb:50 games/cribbage_support/cribbage_table.rb:23
 msgid "Points to win"
 msgstr "Punkty do zwycięstwa"
 
@@ -27165,7 +27274,7 @@ msgstr "Wariant pokera"
 msgid "Poker's timed blind increases count active play, excluding breaks between hands and manual pauses."
 msgstr "Czas do zwiększenia ciemnych w pokerze obejmuje tylko samą grę. Przerwy między rozdaniami i ręczne pauzy nie są do niego wliczane."
 
-#: content/languages.rb:25 games/categories.rb:203 games/categories.rb:272 games/mania_pisania.rb:68
+#: content/languages.rb:25 games/categories.rb:203 games/categories.rb:272 games/mania_pisania.rb:69
 msgid "Polish"
 msgstr "Polski"
 
@@ -27275,7 +27384,7 @@ msgstr "Pool: One Pocket"
 msgid "Poor!"
 msgstr "Słabo!"
 
-#: lib/sound_rts/field_navigation.rb:176 lib/sound_rts/playfield.rb:450
+#: lib/sound_rts/field_navigation.rb:176 lib/sound_rts/playfield.rb:452
 msgid "Portal to %{place}"
 msgstr "Portal do %{place}"
 
@@ -27387,7 +27496,7 @@ msgstr ""
 msgid "Practice shot limit (1 to 500)"
 msgstr "Limit uderzeń treningowych (od 1 do 500)"
 
-#: games/mania_pisania.rb:22
+#: games/mania_pisania.rb:23
 msgid "Practise typing, braille and memory alone or with friends."
 msgstr "Ćwicz pisanie, brajl i pamięć samodzielnie albo ze znajomymi."
 
@@ -27681,6 +27790,14 @@ msgstr "Naciśnij Enter, żeby rzucić kością."
 msgid "Press Enter to roll. To keep your result, select Save result with Down and press Enter."
 msgstr "Enter rzuca kośćmi. Aby zapisać wynik, wybierz strzałką w dół „Zapisz wynik” i naciśnij Enter."
 
+#: games/generated/rulebooks/cribbage.rb:17
+msgid "Press Enter to submit the score. If it is wrong, the next opponent receives the difference and you receive at most the correct score. In a six-player game each hand and the crib have five cards plus the starter, and the maximum claim is 39."
+msgstr ""
+
+#: games/generated/rulebooks/cribbage.rb:17
+msgid "Press Enter to submit the score. If it is wrong, the next opponent receives the difference and you receive at most the correct score. In a six-player game each hand and the crib have five cards plus the starter, and the maximum claim is 46."
+msgstr "Naciśnij Enter, by podać punktację. Przy pomyłce następny przeciwnik otrzymuje różnicę, a ty dostajesz najwyżej prawidłową liczbę punktów. Przy sześciu osobach w każdej ręce i w cribie jest pięć kart plus karta startowa, a maksymalny wynik to 46."
+
 #: games/taboo_ui.rb:60
 msgid "Press Enter when everyone is ready."
 msgstr "Naciśnij Enter, gdy wszyscy będą gotowi."
@@ -27864,7 +27981,7 @@ msgstr "Poprzednia lewa: %{cards}. Lewa dla: %{seat}."
 msgid "Previous troop group"
 msgstr "Poprzednie zgrupowanie wojska"
 
-#: lib/sound_rts/playfield.rb:704
+#: lib/sound_rts/playfield.rb:706
 msgctxt "Sound RTS map"
 msgid "Priest"
 msgstr "Kapłan"
@@ -27892,7 +28009,7 @@ msgstr "Stół prywatny"
 msgid "Private tables can be selected when creating any game. They are available by invitation and do not appear in public table lists, the widget or lobby announcements."
 msgstr "Dodano prywatne stoły. Przy tworzeniu dowolnej gry można zaznaczyć „Stół prywatny”. Takie stoły są dostępne przez zaproszenie i nie pojawiają się na publicznych listach, w widgecie ani komunikatach lobby."
 
-#: lib/sound_rts/playfield.rb:900
+#: lib/sound_rts/playfield.rb:902
 msgid "Production will stop after this unit."
 msgstr "Rekrutacja zakończy się po wyszkoleniu tej jednostki."
 
@@ -28118,6 +28235,10 @@ msgstr "Pung"
 msgid "Pung and kong values depend on exposure and tile type:"
 msgstr ""
 
+#: games/french_tarot_support/french_tarot_bidding.rb:11
+msgid "Push"
+msgstr "Push"
+
 #: lib/billiards/match_presentation.rb:46
 msgid "Push stroke."
 msgstr "Pchnięcie stykającej się bili."
@@ -28181,7 +28302,7 @@ msgstr "Awansowali: %{players}"
 msgid "Qualifying places per group"
 msgstr "Liczba miejsc awansu z każdej grupy"
 
-#: lib/sound_rts/playfield.rb:928 lib/sound_rts/playfield.rb:940
+#: lib/sound_rts/playfield.rb:930 lib/sound_rts/playfield.rb:942
 msgid "Quarry stone"
 msgstr "Wydobywaj kamień"
 
@@ -28513,7 +28634,7 @@ msgstr "Podbij o %{raise}; łączny koszt %{amount}"
 msgid "Raise by:"
 msgstr "Podbij o:"
 
-#: lib/sound_rts/playfield.rb:763
+#: lib/sound_rts/playfield.rb:765
 msgctxt "Sound RTS map"
 msgid "Raise the dead"
 msgstr "Ożyw zmarłych"
@@ -28545,7 +28666,7 @@ msgstr ""
 msgid "Random word"
 msgstr "Losowe słowo"
 
-#: games/mania_pisania.rb:66
+#: games/mania_pisania.rb:67
 msgid "Random words"
 msgstr "Losowe słowa"
 
@@ -28631,7 +28752,11 @@ msgstr "Odczytaj kierunek kija"
 msgid "Read current position"
 msgstr "Odczytaj bieżące położenie"
 
-#: games/french_tarot_support/french_tarot_table.rb:115
+#: games/french_tarot_support/french_tarot_table.rb:139
+msgid "Read deal progress"
+msgstr "Odczytaj numer rozdania"
+
+#: games/french_tarot_support/french_tarot_table.rb:150
 msgid "Read points from completed tricks"
 msgstr "Odczytaj punkty z zakończonych lew"
 
@@ -28797,7 +28922,7 @@ msgstr "Powód decyzji organizatora"
 msgid "Rebound from the %{cushion}."
 msgstr "Odbicie: %{cushion}."
 
-#: lib/sound_rts/playfield.rb:759
+#: lib/sound_rts/playfield.rb:761
 msgctxt "Sound RTS map"
 msgid "Recall"
 msgstr "Przywołanie"
@@ -29105,7 +29230,7 @@ msgstr "Początek zapisów: rok"
 msgid "Registration outside the allowed window."
 msgstr "Zgłoszenie poza okresem zapisów."
 
-#: lib/sound_rts/playfield.rb:755
+#: lib/sound_rts/playfield.rb:757
 msgctxt "Sound RTS map"
 msgid "Reinforced arrows"
 msgstr "Wzmocnione strzały"
@@ -29315,15 +29440,15 @@ msgstr "Czynsz wynika z karty nieruchomości"
 msgid "Reorganised and edited the README in all five languages. Game rules remain in the separate rulebooks."
 msgstr "Uporządkowano i przeredagowano README we wszystkich pięciu językach. Zasady gier pozostają w osobnych dokumentach."
 
-#: lib/sound_rts/playfield.rb:934
+#: lib/sound_rts/playfield.rb:936
 msgid "Repair all buildings"
 msgstr "Napraw wszystkie budynki"
 
-#: lib/sound_rts/playfield.rb:933
+#: lib/sound_rts/playfield.rb:935
 msgid "Repair: %{name}"
 msgstr "Napraw: %{name}"
 
-#: lib/sound_rts/playfield.rb:643
+#: lib/sound_rts/playfield.rb:645
 msgid "Repairing"
 msgstr "Naprawia"
 
@@ -29473,11 +29598,11 @@ msgstr "Ustaw ponownie i rozbij sam"
 msgid "Rerack and let the opponent break"
 msgstr "Ustaw ponownie i oddaj rozbicie przeciwnikowi"
 
-#: lib/sound_rts/playfield.rb:689
+#: lib/sound_rts/playfield.rb:691
 msgid "Research complete: %{name}."
 msgstr "Ukończono badania: %{name}."
 
-#: lib/sound_rts/playfield.rb:884 lib/sound_rts/playfield.rb:935
+#: lib/sound_rts/playfield.rb:886 lib/sound_rts/playfield.rb:937
 msgid "Research: %{name}"
 msgstr "Badania: %{name}"
 
@@ -29521,7 +29646,7 @@ msgstr "Ustaw ponownie stykające się bile"
 msgid "Restart ELTEN to apply the interface language preferences."
 msgstr "Uruchom ponownie ELTEN, aby zastosować ustawienia języka interfejsu."
 
-#: lib/game_layout.rb:191 lib/game_layout.rb:308
+#: lib/game_layout.rb:191 lib/game_layout.rb:309
 msgid "Restart game"
 msgstr "Rozpocznij nową grę"
 
@@ -29529,7 +29654,7 @@ msgstr "Rozpocznij nową grę"
 msgid "Restart mission"
 msgstr "Zacznij misję od początku"
 
-#: lib/sound_rts/playfield.rb:758
+#: lib/sound_rts/playfield.rb:760
 msgctxt "Sound RTS map"
 msgid "Restoration"
 msgstr "Odnowienie"
@@ -29614,7 +29739,7 @@ msgstr "Wznów zapisany turniej"
 msgid "Resume the game"
 msgstr "Wznów grę"
 
-#: games/mania_pisania.rb:282
+#: games/mania_pisania.rb:279
 msgid "Resume typing without saving"
 msgstr "Wznów pisanie bez zapisu"
 
@@ -29633,7 +29758,7 @@ msgstr "Wznowienie zachowuje przebieg gry, ustawienia, boty i pozostały czas na
 msgid "Resupplying area"
 msgstr "Punkt zaopatrzenia"
 
-#: lib/sound_rts/playfield.rb:764
+#: lib/sound_rts/playfield.rb:766
 msgctxt "Sound RTS map"
 msgid "Resurrection"
 msgstr "Wskrzeszenie"
@@ -29697,7 +29822,7 @@ msgstr "Po powrocie do stołu zachowane są wpisywana wiadomość, pozycja kurso
 msgid "Returns to lap %{lap}."
 msgstr "Wraca na okrążenie %{lap}."
 
-#: lib/sound_rts/playfield.rb:762
+#: lib/sound_rts/playfield.rb:764
 msgctxt "Sound RTS map"
 msgid "Reveal this sector"
 msgstr "Odsłoń ten sektor"
@@ -29772,7 +29897,7 @@ msgstr "Napisano od nowa polskie zasady wszystkich gier. Opisy prowadzą przez r
 msgid "Rewritten the rules of all 23 games in Polish and English, with clearer explanations, examples and descriptions of the variants and settings available in Game Room."
 msgstr "Przepisano zasady wszystkich 23 gier po polsku i angielsku. Dodano pełniejsze wyjaśnienia, przykłady oraz opisy wariantów i ustawień dostępnych w Game Roomie."
 
-#: lib/sound_rts/playfield.rb:698
+#: lib/sound_rts/playfield.rb:700
 msgctxt "Sound RTS map"
 msgid "Rider"
 msgstr "Jeździec"
@@ -29914,7 +30039,7 @@ msgstr "Ryzykowne kości"
 msgid "Risky dice."
 msgstr "Ryzykowne kości."
 
-#: lib/sound_rts/playfield.rb:752
+#: lib/sound_rts/playfield.rb:754
 msgctxt "Sound RTS map"
 msgid "River"
 msgstr "Rzeka"
@@ -30220,7 +30345,7 @@ msgstr "Rozdanie %{round} przygotował %{dealer}. Suma stosu wynosi zero."
 msgid "Round %{round} was dealt. %{dealer} is the dealer."
 msgstr "Rozdano rundę %{round}. Rozdaje %{dealer}."
 
-#: games/mania_pisania.rb:168
+#: games/mania_pisania.rb:169
 msgid "Round %{round}."
 msgstr "Runda %{round}."
 
@@ -30459,7 +30584,7 @@ msgstr "W remiku nieprawidłowy układ kart jest teraz automatycznie odznaczany.
 msgid "Runs, sets and the position of a joker"
 msgstr "Sekwensy, zestawy i miejsce jokera"
 
-#: content/languages.rb:16 games/mania_pisania.rb:68
+#: content/languages.rb:16 games/mania_pisania.rb:69
 msgid "Russian"
 msgstr "rosyjski"
 
@@ -30644,7 +30769,7 @@ msgstr "S: odczytaj wyniki drużyn."
 msgid "S: read the match score."
 msgstr "S: odczytaj wynik meczu."
 
-#: games/generated/rulebooks/belote.rb:34 games/generated/rulebooks/bouillabaisse.rb:36 games/generated/rulebooks/bridge.rb:90 games/generated/rulebooks/cribbage.rb:25 games/generated/rulebooks/darts.rb:35 games/generated/rulebooks/hearts.rb:24 games/generated/rulebooks/jass.rb:28 games/generated/rulebooks/scopa.rb:40
+#: games/generated/rulebooks/belote.rb:34 games/generated/rulebooks/bouillabaisse.rb:36 games/generated/rulebooks/bridge.rb:90 games/generated/rulebooks/cribbage.rb:29 games/generated/rulebooks/darts.rb:35 games/generated/rulebooks/hearts.rb:24 games/generated/rulebooks/jass.rb:28 games/generated/rulebooks/scopa.rb:40
 msgid "S: read the scores."
 msgstr "S: odczyt wyniku."
 
@@ -30686,7 +30811,7 @@ msgstr "Kanapka"
 msgid "Sarajevo Railway Station"
 msgstr "Dworzec w Sarajewie"
 
-#: games/krowa_support/client.rb:220 lib/audio_ball/settings.rb:24 lib/axel_pong/settings.rb:41 lib/darts/settings.rb:43 lib/game_room_screens.rb:362 lib/mania_pisania/client.rb:353 lib/quiz_contributions/controller.rb:186 lib/quiz_contributions/views.rb:165
+#: games/krowa_support/client.rb:220 lib/audio_ball/settings.rb:24 lib/axel_pong/settings.rb:41 lib/darts/settings.rb:43 lib/game_room_screens.rb:362 lib/mania_pisania/client.rb:363 lib/quiz_contributions/controller.rb:186 lib/quiz_contributions/views.rb:165
 msgid "Save"
 msgstr "Zapisz"
 
@@ -30779,7 +30904,7 @@ msgstr "Zapisać tę partię i zamknąć stół dla wszystkich?"
 msgid "Save this question for a report"
 msgstr "Zapisz pytanie do zgłoszenia"
 
-#: lib/mania_pisania/client.rb:306
+#: lib/mania_pisania/client.rb:316
 msgid "Save this solo game on your Elten account? The text \"%{title}\" will be included in a private archive."
 msgstr "Zapisać tę grę solo na Twoim koncie Eltena? Tekst „%{title}” zostanie dołączony do prywatnego archiwum."
 
@@ -30990,6 +31115,10 @@ msgstr "Liczba kolumn"
 msgid "Score every word formed in the move. New letter bonuses apply first, then word multipliers; multiple word multipliers multiply. A shared letter scores in each word. Covered bonuses never apply again. A blank can activate a word bonus. Using seven rack tiles in one move adds 50 points after the other calculations."
 msgstr "Punkty przyznawane są za każde słowo utworzone w ruchu. Najpierw liczone są nowe premie literowe, potem mnożniki słowa; kilka mnożników słowa mnoży się przez siebie. Wspólna litera punktuje w każdym słowie. Zajęte wcześniej pola premiowe nie działają ponownie. Blank może uruchomić premię słowną. Wykorzystanie siedmiu płytek ze stojaka w jednym ruchu daje dodatkowe 50 punktów, doliczane na końcu."
 
+#: games/cribbage_support/cribbage_table.rb:20
+msgid "Score for card combinations and be the first to reach the target."
+msgstr "Zdobywaj punkty za układy kart. Wygrywa ten, kto pierwszy osiągnie ustalony wynik."
+
 #: games/cribbage_support/cribbage_table.rb:19
 msgid "Score for card combinations and play to 121 points."
 msgstr "Zdobywaj punkty za zagrania i układy kart. Wygrywa osoba, która pierwsza zdobędzie 121 punktów."
@@ -31007,7 +31136,7 @@ msgctxt "cat_head_tail"
 msgid "Score limit"
 msgstr ""
 
-#: games/french_tarot_support/french_tarot_table.rb:131
+#: games/french_tarot_support/french_tarot_table.rb:166
 msgid "Score limit (0 for no limit)"
 msgstr "Próg punktów (0 oznacza brak limitu)"
 
@@ -31050,7 +31179,7 @@ msgstr "Przyznaj zero punktów"
 msgid "Score: %{own} to %{opponent}."
 msgstr "Wynik: %{own} do %{opponent}."
 
-#: games/mania_pisania.rb:344
+#: games/mania_pisania.rb:366
 msgid "Score: %{score}; accuracy factor: %{accuracy} percent."
 msgstr "Ocena: %{score}; współczynnik dokładności: %{accuracy} procent."
 
@@ -31070,7 +31199,7 @@ msgstr "Punktacja"
 msgid "Scoring a rubber"
 msgstr "Punktacja i robr"
 
-#: games/generated/rulebooks/cribbage.rb:13
+#: games/generated/rulebooks/cribbage.rb:14
 msgid "Scoring and counting"
 msgstr "Punktacja i liczenie układów"
 
@@ -31111,7 +31240,7 @@ msgstr "Liczenie: zaznaczaj martwe grupy lub neutralne puste obszary. A zatwierd
 msgid "Scout the crossing at H8, then bring a rider back to A1."
 msgstr "Zbadaj przeprawę na H8 i wróć tym samym jeźdźcem do A1."
 
-#: lib/sound_rts/playfield.rb:725
+#: lib/sound_rts/playfield.rb:727
 msgctxt "Sound RTS map"
 msgid "Scout tower"
 msgstr "Wieża obserwacyjna"
@@ -31139,7 +31268,7 @@ msgstr "Scrabble wymaga od dwóch do czterech graczy, bez komputerów."
 msgid "Scriptorium: %{values}."
 msgstr "Skryptorium: %{values}."
 
-#: lib/sound_rts/playfield.rb:751
+#: lib/sound_rts/playfield.rb:753
 msgctxt "Sound RTS map"
 msgid "Sea"
 msgstr "Morze"
@@ -31200,7 +31329,7 @@ msgstr "Sekundy między wywołaniami (od 1 do 5)"
 msgid "Seconds between bingo balls (3-30)"
 msgstr "Sekundy między kulkami bingo (3–30)"
 
-#: lib/sound_rts/playfield.rb:856
+#: lib/sound_rts/playfield.rb:858
 msgid "Sectors: %{count}"
 msgstr "Liczba sektorów: %{count}"
 
@@ -31347,7 +31476,7 @@ msgstr "Wybierz jednego żołnierza danego rodzaju; z Shiftem przeglądaj wstecz
 msgid "Select one unit anywhere"
 msgstr "Wybierz jednostkę z całej mapy"
 
-#: lib/sound_rts/map_keys.rb:111 lib/sound_rts/playfield.rb:196 lib/sound_rts/playfield.rb:395
+#: lib/sound_rts/map_keys.rb:111 lib/sound_rts/playfield.rb:196 lib/sound_rts/playfield.rb:397
 msgid "Select one unit here"
 msgstr "Wybierz jedną jednostkę w tym sektorze"
 
@@ -31395,7 +31524,7 @@ msgstr "Wybierz robotników i wojsko w tym sektorze"
 msgid "Select workers in this sector"
 msgstr "Wybierz robotników w tym sektorze"
 
-#: lib/sound_rts/field_navigation.rb:261 lib/sound_rts/field_navigation.rb:75 lib/sound_rts/playfield.rb:467 lib/sound_rts/playfield.rb:518 lib/sound_rts/playfield.rb:546
+#: lib/sound_rts/field_navigation.rb:261 lib/sound_rts/field_navigation.rb:75 lib/sound_rts/playfield.rb:469 lib/sound_rts/playfield.rb:520 lib/sound_rts/playfield.rb:548
 msgid "Select workers, troops or a building first."
 msgstr "Najpierw wybierz robotników, wojsko lub budynek."
 
@@ -31645,7 +31774,7 @@ msgstr "Serwowanie i odbijanie"
 msgid "Serving, scoring and winning"
 msgstr "Serwis, punktacja i zwycięstwo"
 
-#: games/french_tarot_support/french_tarot_table.rb:139
+#: games/french_tarot_support/french_tarot_table.rb:183
 msgid "Set a deal limit or a score limit."
 msgstr "Ustaw limit rozdań lub próg punktów."
 
@@ -31669,7 +31798,7 @@ msgstr "Ustal termin końcowy"
 msgid "Set details"
 msgstr "Szczegóły zestawu"
 
-#: lib/sound_rts/playfield.rb:940
+#: lib/sound_rts/playfield.rb:942
 msgid "Set the rally point here"
 msgstr "Wyznacz tutaj punkt zbiórki"
 
@@ -31815,7 +31944,7 @@ msgstr "Wnikliwy (głębsza analiza, dłuższa odpowiedź)"
 msgid "Shelter before nightfall"
 msgstr "Schronienie przed zmrokiem"
 
-#: lib/game_shortcut_bindings.rb:70
+#: lib/game_shortcut_bindings.rb:82
 msgid "Shift"
 msgstr "Shift"
 
@@ -31913,7 +32042,7 @@ msgstr "Shift+C: sortowanie kart według koloru."
 msgid "Shift+C: sort your cards by suit."
 msgstr ""
 
-#: games/generated/rulebooks/belote.rb:38 games/generated/rulebooks/cribbage.rb:29 games/generated/rulebooks/hearts.rb:28 games/generated/rulebooks/jass.rb:32
+#: games/generated/rulebooks/belote.rb:38 games/generated/rulebooks/cribbage.rb:33 games/generated/rulebooks/hearts.rb:28 games/generated/rulebooks/jass.rb:32
 msgid "Shift+C: sort your hand by suit."
 msgstr "Shift+C: sortuj rękę według kolorów."
 
@@ -32045,7 +32174,7 @@ msgstr "Shift+H: sortowanie kart według wartości."
 msgid "Shift+H: sort your cards by rank."
 msgstr ""
 
-#: games/generated/rulebooks/belote.rb:39 games/generated/rulebooks/cribbage.rb:30 games/generated/rulebooks/hearts.rb:29 games/generated/rulebooks/jass.rb:33
+#: games/generated/rulebooks/belote.rb:39 games/generated/rulebooks/cribbage.rb:34 games/generated/rulebooks/hearts.rb:29 games/generated/rulebooks/jass.rb:33
 msgid "Shift+H: sort your hand by rank."
 msgstr "Shift+H: sortuj rękę według wartości."
 
@@ -32223,7 +32352,7 @@ msgstr "Shift+V: otwórz kartę punktacji przeciwnika."
 msgid "Shift+Z: find the previous playable card on your turn, outside the dirty-trick window."
 msgstr "Shift+Z: znajdź poprzednią kartę możliwą do zagrania we własnej turze, poza czasem na nieczystą zagrywkę."
 
-#: games/generated/rulebooks/belote.rb:37 games/generated/rulebooks/bridge.rb:82 games/generated/rulebooks/cribbage.rb:28 games/generated/rulebooks/hearts.rb:27 games/generated/rulebooks/jass.rb:31
+#: games/generated/rulebooks/belote.rb:37 games/generated/rulebooks/bridge.rb:82 games/generated/rulebooks/cribbage.rb:32 games/generated/rulebooks/hearts.rb:27 games/generated/rulebooks/jass.rb:31
 msgid "Shift+Z: find the previous playable card."
 msgstr "Shift+Z: poprzednia karta, którą można zagrać."
 
@@ -32287,7 +32416,7 @@ msgstr "Pozostałe długości statków: %{sizes}"
 msgid "Ships may touch"
 msgstr "Statki mogą się stykać"
 
-#: lib/sound_rts/playfield.rb:723
+#: lib/sound_rts/playfield.rb:725
 msgctxt "Sound RTS map"
 msgid "Shipyard"
 msgstr "Stocznia"
@@ -32463,7 +32592,7 @@ msgstr "dla sześcioliterowych - 42 próby"
 msgid "Sixes"
 msgstr "Szóstki"
 
-#: lib/sound_rts/playfield.rb:734
+#: lib/sound_rts/playfield.rb:736
 msgctxt "Sound RTS map"
 msgid "Skeleton"
 msgstr "Szkielet"
@@ -32701,7 +32830,7 @@ msgstr "Brakuje części pytań. Propozycja nie została przyjęta."
 msgid "Some tournament information could not be read. Refresh before making changes."
 msgstr "Nie udało się odczytać części danych turniejów. Odśwież listę przed wprowadzeniem zmian."
 
-#: lib/sound_rts/playfield.rb:967
+#: lib/sound_rts/playfield.rb:969
 msgid "Some units could no longer carry out that order."
 msgstr "Część jednostek nie mogła już wykonać rozkazu."
 
@@ -32788,7 +32917,7 @@ msgstr "Źródło (opcjonalnie)"
 msgid "Source: %{source}"
 msgstr "Źródło: %{source}"
 
-#: games/bridge/presentation.rb:244 lib/sound_rts/field_navigation.rb:231 lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:623
+#: games/bridge/presentation.rb:244 lib/sound_rts/field_navigation.rb:231 lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:625
 msgid "South"
 msgstr "Południe"
 
@@ -32808,15 +32937,15 @@ msgstr "Wiatr południowy"
 msgid "South-east Asia board"
 msgstr "Plansza Azji Południowo-Wschodniej"
 
-#: lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:623
+#: lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:625
 msgid "Southeast"
 msgstr "Południowy wschód"
 
-#: lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:623
+#: lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:625
 msgid "Southwest"
 msgstr "Południowy zachód"
 
-#: lib/game_shortcut_bindings.rb:62 lib/recordings/controls.rb:40
+#: lib/game_shortcut_bindings.rb:74 lib/recordings/controls.rb:40
 msgid "Space"
 msgstr "Spacja"
 
@@ -32960,7 +33089,7 @@ msgstr "Piki są zawsze atutem. Nie wolno wyjść w pika, dopóki pik nie zosta�
 msgid "Spades is played by 3 to 6 players. Individual play is the default. Four players may form two teams of two. Six players may form three teams of two or two teams of three. At 3 and 5 players the game is individual."
 msgstr "W Piki gra od 3 do 6 graczy. Domyślny jest tryb indywidualny. Czterech graczy może utworzyć dwie dwuosobowe drużyny. Sześciu graczy może utworzyć trzy drużyny dwuosobowe albo dwie drużyny trzyosobowe. Przy 3 i 5 graczach rozgrywka jest indywidualna."
 
-#: games/mania_pisania.rb:68
+#: games/mania_pisania.rb:69
 msgid "Spanish"
 msgstr "Hiszpański"
 
@@ -33089,7 +33218,7 @@ msgstr ""
 msgid "Squares can give you cards or feathers, move your duck, make you miss turns or ask a question. Press V to explore the track and hear each square's description, the ducks there and any card left on it."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:717
+#: lib/sound_rts/playfield.rb:719
 msgctxt "Sound RTS map"
 msgid "Stables"
 msgstr "Stajnie"
@@ -33181,7 +33310,7 @@ msgstr "Godzina początku (GG:MM)"
 msgid "Start tournament"
 msgstr "Rozpocznij turniej"
 
-#: lib/mania_pisania/client.rb:294
+#: lib/mania_pisania/client.rb:304
 msgid "Start typing before saving the game."
 msgstr "Rozpocznij pisanie przed zapisaniem partii."
 
@@ -33227,11 +33356,11 @@ msgstr "Rozpoczęte"
 msgid "Started individual tournament matches pause when a player disconnects. Each player has a total of five minutes to return during the match. After that, they lose a one-on-one match or place last in a multiplayer match; the others continue if the game allows it. The organizer can also eliminate a player with Ctrl+F without ending a game that can continue."
 msgstr "Rozpoczęte indywidualne mecze turniejowe zatrzymują się, gdy gracz zostanie rozłączony. Każdy ma łącznie pięć minut na powrót w ciągu całego meczu. Po wyczerpaniu limitu przegrywa mecz jeden na jednego lub zajmuje ostatnie miejsce przy większej obsadzie; pozostali grają dalej, jeśli pozwala na to gra. Organizator może też przez Ctrl+F wyeliminować gracza bez kończenia partii, którą da się kontynuować."
 
-#: games/cribbage_support/cribbage_table.rb:107
+#: games/cribbage_support/cribbage_table.rb:161
 msgid "Starter. %{card}"
 msgstr "Karta startowa. %{card}"
 
-#: games/cribbage_support/cribbage_table.rb:408 games/cribbage_support/cribbage_table.rb:89
+#: games/cribbage_support/cribbage_table.rb:143 games/cribbage_support/cribbage_table.rb:505
 msgid "Starter: %{card}."
 msgstr "Karta startowa: %{card}."
 
@@ -33364,7 +33493,7 @@ msgstr "Dworzec Trastevere"
 msgid "Steady (looks a few moves ahead)"
 msgstr "Zrównoważony (kilka ruchów naprzód)"
 
-#: lib/sound_rts/playfield.rb:753
+#: lib/sound_rts/playfield.rb:755
 msgctxt "Sound RTS map"
 msgid "Steel weapons"
 msgstr "Stalowa broń"
@@ -33373,16 +33502,16 @@ msgstr "Stalowa broń"
 msgid "Still choosing: %{players}."
 msgstr "Jeszcze wybierają: %{players}."
 
-#: lib/sound_rts/playfield.rb:802
+#: lib/sound_rts/playfield.rb:804
 msgid "Stone"
 msgstr "Kamień"
 
-#: lib/sound_rts/playfield.rb:732
+#: lib/sound_rts/playfield.rb:734
 msgctxt "Sound RTS map"
 msgid "Stone golem"
 msgstr "Kamienny golem"
 
-#: lib/sound_rts/field_navigation.rb:150 lib/sound_rts/field_navigation.rb:158 lib/sound_rts/field_navigation.rb:86 lib/sound_rts/playfield.rb:410 lib/sound_rts/playfield.rb:443
+#: lib/sound_rts/field_navigation.rb:150 lib/sound_rts/field_navigation.rb:158 lib/sound_rts/field_navigation.rb:86 lib/sound_rts/playfield.rb:412 lib/sound_rts/playfield.rb:445
 msgid "Stone: %{count}."
 msgstr "Kamień: %{count}."
 
@@ -33394,7 +33523,7 @@ msgstr "Zbicia: czarne %{black}, białe %{white}."
 msgid "Stop after the current unit"
 msgstr "Zakończ po wyszkoleniu tej jednostki"
 
-#: lib/sound_rts/playfield.rb:941
+#: lib/sound_rts/playfield.rb:943
 msgid "Stop automatic recruitment"
 msgstr "Zatrzymaj ciągłą rekrutację"
 
@@ -33402,7 +33531,7 @@ msgstr "Zatrzymaj ciągłą rekrutację"
 msgid "Stop following"
 msgstr "Przestań śledzić"
 
-#: lib/sound_rts/playfield.rb:927
+#: lib/sound_rts/playfield.rb:929
 msgid "Stop here"
 msgstr "Zatrzymaj się tutaj"
 
@@ -33426,7 +33555,7 @@ msgstr "Zgromadź 28 jednostek drewna, a potem poślij robotnika na D3."
 msgid "Stores: %{values}."
 msgstr "Magazyny: %{values}."
 
-#: lib/sound_rts/playfield.rb:760
+#: lib/sound_rts/playfield.rb:762
 msgctxt "Sound RTS map"
 msgid "Storm"
 msgstr "Burza"
@@ -33465,7 +33594,7 @@ msgstr "Ulice należą do grup kolorystycznych. Dopiero posiadanie wszystkich ul
 msgid "Striped balls"
 msgstr "Bile z pasem"
 
-#: lib/sound_rts/playfield.rb:709
+#: lib/sound_rts/playfield.rb:711
 msgctxt "Sound RTS map"
 msgid "Submarine"
 msgstr "Okręt podwodny"
@@ -33551,7 +33680,7 @@ msgstr "Suma wpisów: %{total}"
 msgid "Summer"
 msgstr "Lato"
 
-#: lib/sound_rts/playfield.rb:767
+#: lib/sound_rts/playfield.rb:769
 msgctxt "Sound RTS map"
 msgid "Summon dragons"
 msgstr "Przywołanie smoków"
@@ -33646,15 +33775,15 @@ msgstr ""
 msgid "Survival confirms a word automatically after its last correct character or braille cell: no Space is needed. Finish before the music ends. Easy, medium and hard recordings initially last about 16, 10.67 and 6.64 seconds. Each correct word speeds playback up by 2.5 percent and raises its pitch. Music expiry adds an error and moves to a new word without speeding up. A wrong key adds an error but keeps the current prefix. Space is ignored. Reading, spelling and muting do not pause this musical deadline; there is no additional inactivity timer."
 msgstr ""
 
-#: games/mania_pisania.rb:74
+#: games/mania_pisania.rb:75
 msgid "Survival difficulty"
 msgstr "Poziom trudności przetrwania"
 
-#: games/generated/rulebooks/mania_pisania.rb:73 games/mania_pisania.rb:66
+#: games/generated/rulebooks/mania_pisania.rb:73 games/mania_pisania.rb:67
 msgid "Survival mode"
 msgstr "Tryb przetrwania"
 
-#: lib/mania_pisania/client.rb:597
+#: lib/mania_pisania/client.rb:636
 msgid "Survival music is unavailable: %{reason}"
 msgstr "Muzyka przetrwania jest niedostępna: %{reason}"
 
@@ -33744,7 +33873,7 @@ msgstr "T: odczytaj, kto może działać."
 msgid "T: read whose turn it is and any double that must be covered."
 msgstr "T: odczytaj turę i ewentualny dublet do zamknięcia."
 
-#: games/generated/rulebooks/battleship.rb:37 games/generated/rulebooks/belote.rb:35 games/generated/rulebooks/biblios.rb:45 games/generated/rulebooks/billiards.rb:146 games/generated/rulebooks/bouillabaisse.rb:37 games/generated/rulebooks/bridge.rb:91 games/generated/rulebooks/checkers.rb:35 games/generated/rulebooks/chess.rb:31 games/generated/rulebooks/cribbage.rb:26 games/generated/rulebooks/darts.rb:36 games/generated/rulebooks/domino.rb:40 games/generated/rulebooks/farkle.rb:28 games/generated/rulebooks/four_in_a_row.rb:17 games/generated/rulebooks/french_tarot.rb:27 games/generated/rulebooks/hearts.rb:25 games/generated/rulebooks/jass.rb:29 games/generated/rulebooks/ludo.rb:38 games/generated/rulebooks/makao.rb:46 games/generated/rulebooks/mancala.rb:40 games/generated/rulebooks/mille_bornes.rb:53 games/generated/rulebooks/ninety_nine.rb:34 games/generated/rulebooks/poker.rb:56 games/generated/rulebooks/reversi.rb:22 games/generated/rulebooks/rummy.rb:60 games/generated/rulebooks/scopa.rb:41 games/generated/rulebooks/scrabble.rb:43 games/generated/rulebooks/spades.rb:40 games/generated/rulebooks/three_five_eight.rb:33 games/generated/rulebooks/tic_tac_toe.rb:17 games/generated/rulebooks/tysiac.rb:52 games/generated/rulebooks/uno.rb:49 games/generated/rulebooks/war.rb:26 games/generated/rulebooks/yahtzee.rb:37
+#: games/generated/rulebooks/battleship.rb:37 games/generated/rulebooks/belote.rb:35 games/generated/rulebooks/biblios.rb:45 games/generated/rulebooks/billiards.rb:146 games/generated/rulebooks/bouillabaisse.rb:37 games/generated/rulebooks/bridge.rb:91 games/generated/rulebooks/checkers.rb:35 games/generated/rulebooks/chess.rb:31 games/generated/rulebooks/cribbage.rb:30 games/generated/rulebooks/darts.rb:36 games/generated/rulebooks/domino.rb:40 games/generated/rulebooks/farkle.rb:28 games/generated/rulebooks/four_in_a_row.rb:17 games/generated/rulebooks/french_tarot.rb:27 games/generated/rulebooks/hearts.rb:25 games/generated/rulebooks/jass.rb:29 games/generated/rulebooks/ludo.rb:38 games/generated/rulebooks/makao.rb:46 games/generated/rulebooks/mancala.rb:40 games/generated/rulebooks/mille_bornes.rb:53 games/generated/rulebooks/ninety_nine.rb:34 games/generated/rulebooks/poker.rb:56 games/generated/rulebooks/reversi.rb:22 games/generated/rulebooks/rummy.rb:60 games/generated/rulebooks/scopa.rb:41 games/generated/rulebooks/scrabble.rb:43 games/generated/rulebooks/spades.rb:40 games/generated/rulebooks/three_five_eight.rb:33 games/generated/rulebooks/tic_tac_toe.rb:17 games/generated/rulebooks/tysiac.rb:52 games/generated/rulebooks/uno.rb:49 games/generated/rulebooks/war.rb:26 games/generated/rulebooks/yahtzee.rb:37
 msgid "T: read whose turn it is."
 msgstr "T: odczytaj, czyja jest tura."
 
@@ -33874,7 +34003,7 @@ msgstr ""
 msgid "Table shortcuts"
 msgstr "Skróty tworzenia stołów"
 
-#: games/mania_pisania.rb:178
+#: games/mania_pisania.rb:175
 msgid "Table text: %{title}."
 msgstr "Tekst do wspólnej gry: %{title}."
 
@@ -34129,7 +34258,7 @@ msgstr "Drużyna 1 otrzymuje %{first}, drużyna 2 otrzymuje %{second}. Łącznie
 msgid "Team 1: %{first}; team 2: %{second}."
 msgstr "Drużyna 1: %{first}; drużyna 2: %{second}."
 
-#: games/scopa.rb:27 games/spades.rb:281
+#: games/cribbage_support/cribbage_table.rb:24 games/scopa.rb:27 games/spades.rb:281
 msgid "Team arrangement"
 msgstr "Układ drużyn"
 
@@ -34145,7 +34274,7 @@ msgstr "Członkowie drużyny"
 msgid "Team partner"
 msgstr "Partner w drużynie"
 
-#: games/domino.rb:31
+#: games/domino.rb:31 games/generated/rulebooks/cribbage.rb:19
 msgid "Team play"
 msgstr "Drużynowo"
 
@@ -34182,23 +34311,27 @@ msgstr "Drużyny"
 msgid "Teams in seating order: %{teams}"
 msgstr "Drużyny według kolejności miejsc: %{teams}"
 
-#: games/scopa.rb:29 games/spades.rb:287
+#: games/cribbage_support/cribbage_table.rb:27 games/scopa.rb:29 games/spades.rb:287
 msgid "Teams of three"
 msgstr "Drużyny trzyosobowe"
 
-#: games/scopa.rb:42 games/spades.rb:369
+#: games/cribbage_support/cribbage_table.rb:43 games/scopa.rb:42 games/spades.rb:369
 msgid "Teams of three require exactly six players."
 msgstr "Drużyny trzyosobowe wymagają dokładnie sześciu graczy."
 
-#: games/scopa.rb:29 games/sound_rts.rb:43 games/spades.rb:286
+#: games/cribbage_support/cribbage_table.rb:26 games/scopa.rb:29 games/sound_rts.rb:43 games/spades.rb:286
 msgid "Teams of two"
 msgstr "Drużyny dwuosobowe"
+
+#: games/generated/rulebooks/cribbage.rb:20
+msgid "Teams of two are available with four or six players; teams of three require six. Teammates share points and sit in alternating team order. Keep cards in your hand private."
+msgstr "Pary są dostępne przy czterech lub sześciu osobach, a trójki przy sześciu. Partnerzy mają wspólną punktację i zajmują miejsca na zmianę z innymi drużynami. Nie pokazuj kart nawet partnerom."
 
 #: games/sound_rts.rb:58
 msgid "Teams of two need an even number of players and at least two teams."
 msgstr "Do gry w parach potrzeba parzystej liczby graczy i co najmniej dwóch par."
 
-#: games/scopa.rb:41 games/spades.rb:366
+#: games/cribbage_support/cribbage_table.rb:41 games/scopa.rb:41 games/spades.rb:366
 msgid "Teams of two require four or six players."
 msgstr "Drużyny dwuosobowe wymagają czterech albo sześciu graczy."
 
@@ -34239,7 +34372,7 @@ msgstr "Telekomunikacja"
 msgid "Telecomunicaciones"
 msgstr "Telekomunikacja"
 
-#: lib/sound_rts/playfield.rb:721
+#: lib/sound_rts/playfield.rb:723
 msgctxt "Sound RTS map"
 msgid "Temple"
 msgstr "Świątynia"
@@ -34282,11 +34415,11 @@ msgstr "Texas Hold'em i poker dobierany korzystają z tej samej talii, żetonów
 msgid "Texas Hold'em: two cards and a shared board"
 msgstr "Texas Hold'em: dwie karty i wspólny stół"
 
-#: games/mania_pisania.rb:70
+#: games/mania_pisania.rb:71
 msgid "Text"
 msgstr "Tekst"
 
-#: games/mania_pisania.rb:117 games/mania_pisania.rb:127
+#: games/mania_pisania.rb:118 games/mania_pisania.rb:128
 msgid "Text: %{title}; character count: %{count}"
 msgstr "Tekst: %{title}; liczba znaków: %{count}"
 
@@ -34310,7 +34443,7 @@ msgstr "Ta akcja licytacji nie jest teraz dostępna."
 msgid "That card cannot be played now."
 msgstr "Tej karty nie można teraz zagrać."
 
-#: games/cribbage_support/cribbage_table.rb:150
+#: games/cribbage_support/cribbage_table.rb:204
 msgid "That card would take the total above 31. Choose a lower card."
 msgstr "Ta karta podniosłaby sumę powyżej 31. Wybierz niższą kartę."
 
@@ -34328,7 +34461,7 @@ msgstr "Tej litery nie ma na planszy."
 msgid "That object is no longer here."
 msgstr "Tego obiektu już tu nie ma."
 
-#: lib/sound_rts/playfield.rb:970
+#: lib/sound_rts/playfield.rb:972
 msgid "That order is no longer available."
 msgstr "Ten rozkaz nie jest już dostępny."
 
@@ -34344,15 +34477,15 @@ msgstr "Z tej strony nie da się skierować bili bezpośrednio do tej łuzy."
 msgid "That scoring category has already been used."
 msgstr "Ta kategoria punktacji została już wykorzystana."
 
-#: lib/sound_rts/playfield.rb:963
+#: lib/sound_rts/playfield.rb:965
 msgid "That spell is not ready yet."
 msgstr "Tego zaklęcia nie można jeszcze powtórzyć."
 
-#: lib/sound_rts/playfield.rb:397
+#: lib/sound_rts/playfield.rb:399
 msgid "That unit has moved."
 msgstr "Jednostka zmieniła pozycję."
 
-#: lib/sound_rts/playfield.rb:677
+#: lib/sound_rts/playfield.rb:679
 msgid "That unit is no longer available."
 msgstr "Ta jednostka nie jest już dostępna."
 
@@ -34639,7 +34772,7 @@ msgstr "Beczka zawsze zaczyna się 120 punktów poniżej wybranego celu, trwa 3 
 msgid "The base score is then multiplied by that accuracy factor twice."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:969
+#: lib/sound_rts/playfield.rb:971
 msgid "The battle is paused."
 msgstr "Bitwa została wstrzymana."
 
@@ -35045,7 +35178,7 @@ msgstr "Nie udało się zapisać potwierdzenia wysyłki."
 msgid "The delivery status could not be checked. Your draft has been kept."
 msgstr "Nie udało się sprawdzić, czy wiadomość dotarła. Szkic został zachowany."
 
-#: lib/sound_rts/playfield.rb:688
+#: lib/sound_rts/playfield.rb:690
 msgid "The deposit at %{place} is exhausted."
 msgstr "Na polu %{place} skończyły się surowce."
 
@@ -35572,7 +35705,7 @@ msgstr "Gospodarz zmienia słowo. Próby i czas wyścigu zaczynają się od nowa
 msgid "The host chooses these settings before the race:"
 msgstr ""
 
-#: games/mania_pisania.rb:176
+#: games/mania_pisania.rb:173
 msgid "The host ended the match."
 msgstr "Gospodarz zakończył mecz."
 
@@ -36061,7 +36194,7 @@ msgstr "Przyczółek orków"
 msgid "The order from strongest to weakest is ace, ten, king, queen, jack, nine. A trump beats every non-trump. With no trump in the trick, the highest card of the led suit wins. At the beginning of the deal there is no trump suit."
 msgstr "Siła kart od największej to as, dziesiątka, król, dama, walet, dziewiątka. Atut przebija każdy inny kolor. Gdy w lewie nie ma atutu, wygrywa najwyższa karta koloru wyjścia. Na początku rozdania atutu jeszcze nie ma."
 
-#: lib/sound_rts/playfield.rb:960
+#: lib/sound_rts/playfield.rb:962
 msgid "The order queue is full."
 msgstr "Kolejka rozkazów jest pełna."
 
@@ -36409,7 +36542,7 @@ msgstr "Zgłoszenie wysłano, ale nie udało się usunąć jego kopii z wysłany
 msgid "The required baulk crossing was not completed."
 msgstr "Nie wykonano wymaganego przekroczenia linii baulk."
 
-#: lib/mania_pisania/client.rb:462
+#: lib/mania_pisania/client.rb:472
 msgid "The restored private typing progress is unavailable."
 msgstr "Przywrócony prywatny postęp pisania jest niedostępny."
 
@@ -36440,7 +36573,7 @@ msgstr "Zwycięzca rundy otrzymuje dodatkowo 500 punktów, jeśli każdy przeciw
 msgid "The round winner gets zero points. Others add the points of cards left in their hands: number cards their value, coloured action cards 20, and wild cards 50. Eliminate a player at this score defaults to 500 (50–5000). Reaching or exceeding it eliminates that player; the remaining players start another round. The last remaining player wins the whole game."
 msgstr "Zwycięzca rozdania dostaje zero punktów. Pozostali doliczają wartości kart na ręce: karty liczbowe według liczby, kolorowe specjalne po 20, dzikie po 50. Próg eliminacji wynosi domyślnie 500 (zakres 50–5000). Osiągnięcie lub przekroczenie go eliminuje gracza; pozostali zaczynają kolejne rozdanie. Ostatni gracz w grze wygrywa całą partię."
 
-#: lib/sound_rts/playfield.rb:959
+#: lib/sound_rts/playfield.rb:961
 msgid "The route already has eight waypoints."
 msgstr "Trasa ma już osiem dodatkowych punktów."
 
@@ -36517,7 +36650,7 @@ msgstr "Limit punktów musi wynosić od 1 do 100."
 msgid "The score limit must be from 50 to 5000."
 msgstr "Limit punktów musi wynosić od 50 do 5000."
 
-#: games/cat_head_tail.rb:82 games/farkle.rb:173 games/hearts_support/hearts_table.rb:28 games/scopa.rb:39 games/spades.rb:356
+#: games/cat_head_tail.rb:82 games/cribbage_support/cribbage_table.rb:36 games/farkle.rb:173 games/hearts_support/hearts_table.rb:28 games/scopa.rb:39 games/spades.rb:356
 msgid "The score limit must be greater than zero."
 msgstr "Wynik docelowy musi być większy od zera."
 
@@ -36627,7 +36760,7 @@ msgstr "Wybrane pytania lub słownik są niedostępne. Wybierz zainstalowany zes
 msgid "The selected text cannot be used. Check its characters and size before choosing it again."
 msgstr "Nie można użyć wybranego tekstu. Sprawdź jego znaki i rozmiar, a potem wybierz go ponownie."
 
-#: lib/mania_pisania/client.rb:136 lib/mania_pisania/client.rb:500 lib/mania_pisania/table_preparation.rb:42
+#: lib/mania_pisania/client.rb:139 lib/mania_pisania/client.rb:552 lib/mania_pisania/table_preparation.rb:42
 msgid "The selected text is no longer available on this computer. Choose it again in the table settings before starting."
 msgstr "Wybrany tekst nie jest już dostępny na tym komputerze. Przed rozpoczęciem wybierz go ponownie w ustawieniach stołu."
 
@@ -36754,7 +36887,7 @@ msgstr "Stawka musi być dodatnia i nie może przewyższać początkowej liczby 
 msgid "The started match was cancelled in the tournament. Its game history is preserved."
 msgstr "Rozpoczęty mecz został anulowany w turnieju. Historia gry jest zachowana."
 
-#: games/cribbage_support/cribbage_table.rb:89
+#: games/cribbage_support/cribbage_table.rb:143
 msgid "The starter has not been turned up yet."
 msgstr "Nie odkryto jeszcze karty startowej."
 
@@ -37314,7 +37447,7 @@ msgstr "Nie ma kolorów do wyboru"
 msgid "There are no contacts available to invite."
 msgstr "Nie ma kontaktów, które można zaprosić."
 
-#: lib/sound_rts/playfield.rb:962
+#: lib/sound_rts/playfield.rb:964
 msgid "There are no damaged buildings within reach."
 msgstr "W zasięgu robotników nie ma uszkodzonych budynków."
 
@@ -37480,7 +37613,7 @@ msgstr "Nie ma jeszcze pytania do oznaczenia."
 msgid "There is no rejected word to propose yet."
 msgstr "Nie ma jeszcze odrzuconego słowa do zgłoszenia."
 
-#: lib/sound_rts/playfield.rb:958
+#: lib/sound_rts/playfield.rb:960
 msgid "There is no route to that sector."
 msgstr "Do tego sektora nie prowadzi żadna dostępna droga."
 
@@ -37491,11 +37624,11 @@ msgstr "Na tym polu nie ma pionka, który można wybrać."
 msgid "There is no separate inactivity timer here, because the music itself sets the time limit for each word."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:965
+#: lib/sound_rts/playfield.rb:967
 msgid "There is no space to build here."
 msgstr "Nie ma tu miejsca na budowę."
 
-#: lib/sound_rts/playfield.rb:961
+#: lib/sound_rts/playfield.rb:963
 msgid "There is no suitable target here."
 msgstr "Nie ma tu odpowiedniego celu."
 
@@ -37712,7 +37845,7 @@ msgstr "Ten wariant Tysiąca wymaga dokładnie %{count} graczy."
 msgid "This Word Tower result has already been published."
 msgstr "Ten wynik Wieży jest już opublikowany."
 
-#: lib/game_screen.rb:1058 lib/game_screen.rb:1636
+#: lib/game_screen.rb:1058 lib/game_screen.rb:1636 lib/mania_pisania/shared_text.rb:30
 msgid "This action contains too much data and was not sent."
 msgstr "Ta akcja zawiera zbyt dużo danych i nie została wysłana."
 
@@ -38435,11 +38568,11 @@ msgstr "Kamienie w układzie"
 msgid "Tiles left: %{count}."
 msgstr "Pozostało kamieni: %{count}."
 
-#: lib/sound_rts/map_keys.rb:154 lib/sound_rts/playfield.rb:802
+#: lib/sound_rts/map_keys.rb:154 lib/sound_rts/playfield.rb:804
 msgid "Timber"
 msgstr "Drewno"
 
-#: lib/sound_rts/field_navigation.rb:150 lib/sound_rts/field_navigation.rb:158 lib/sound_rts/playfield.rb:364 lib/sound_rts/playfield.rb:442
+#: lib/sound_rts/field_navigation.rb:150 lib/sound_rts/field_navigation.rb:158 lib/sound_rts/playfield.rb:366 lib/sound_rts/playfield.rb:444
 msgid "Timber: %{count}."
 msgstr "Drewno: %{count}."
 
@@ -38489,7 +38622,7 @@ msgstr "Czas minął."
 msgid "Time is up. The table master reviews this turn."
 msgstr "Czas minął. Master rozlicza turę."
 
-#: games/mania_pisania.rb:72
+#: games/mania_pisania.rb:73
 msgid "Time limit"
 msgstr "Limit czasu"
 
@@ -38721,7 +38854,7 @@ msgstr "Razem: %{points}"
 msgid "Total: %{scores}."
 msgstr "Razem: %{scores}."
 
-#: games/cribbage_support/cribbage_table.rb:199
+#: games/cribbage_support/cribbage_table.rb:257
 msgid "Total: %{total}. Cards: %{cards}."
 msgstr "Suma: %{total}. Karty: %{cards}."
 
@@ -39015,7 +39148,7 @@ msgstr "Turnieje są niedostępne bez dostępu do tabel serwera."
 msgid "Tournaments whose deadline has passed stay in Current, in the same order, with the status Deadline passed. Only tournaments with all required matches resolved move to Completed."
 msgstr "Turnieje po terminie pozostają w „Bieżących”, w dotychczasowej kolejności, ze statusem „Termin minął”. Do „Zakończonych” trafiają dopiero po rozstrzygnięciu wszystkich wymaganych meczów."
 
-#: lib/sound_rts/playfield.rb:710
+#: lib/sound_rts/playfield.rb:712
 msgctxt "Sound RTS map"
 msgid "Town hall"
 msgstr "Ratusz"
@@ -39048,7 +39181,7 @@ msgstr "Wymiana z"
 msgid "Trade with %{player}: %{details}"
 msgstr "Wymiana z graczem %{player}: %{details}"
 
-#: lib/sound_rts/playfield.rb:937
+#: lib/sound_rts/playfield.rb:939
 msgid "Train: %{name}"
 msgstr "Wyszkol: %{name}"
 
@@ -39083,7 +39216,7 @@ msgstr "Przekaż tej osobie gospodarza stołu"
 msgid "Translation support by balteam (budyn1211): each language now has one editable PO file for interface text, game rules and the changelog, making it easier to add and maintain translations without changing game logic."
 msgstr "Dzięki zmianom balteama (budyn1211) tłumaczenia interfejsu, zasad i historii zmian mają teraz jeden edytowalny plik PO na język. Ułatwia to dodawanie i poprawianie tłumaczeń bez zmieniania logiki gier."
 
-#: lib/sound_rts/playfield.rb:706
+#: lib/sound_rts/playfield.rb:708
 msgctxt "Sound RTS map"
 msgid "Transport boat"
 msgstr "Łódź transportowa"
@@ -39124,7 +39257,7 @@ msgstr "Lewy i meldunki"
 msgid "Tricks: %{tricks}."
 msgstr "Lewy: %{tricks}."
 
-#: games/french_tarot_support/french_tarot_table.rb:340
+#: games/french_tarot_support/french_tarot_table.rb:443
 msgid "Trump %{rank}"
 msgstr "Atut %{rank}"
 
@@ -39132,7 +39265,7 @@ msgstr "Atut %{rank}"
 msgid "Trump: %{suit}."
 msgstr "Atut: %{suit}."
 
-#: games/french_tarot_support/french_tarot_table.rb:239
+#: games/french_tarot_support/french_tarot_table.rb:310
 msgctxt "Card suit"
 msgid "Trumps"
 msgstr "Atuty"
@@ -39204,6 +39337,10 @@ msgstr "Ujednolicono odmierzanie czasu w grach, zapisanych i wznawianych partiac
 #: games/war.rb:47
 msgid "Turn over cards and take your opponents' cards whenever yours is the highest."
 msgstr "Odkrywaj kolejne karty i zabieraj karty rywali, gdy twoja okaże się najwyższa."
+
+#: games/generated/rulebooks/cribbage.rb:12
+msgid "Turn up the starter after discards. A jack scores two for the dealer. Starting after the dealer, play one card at a time without exceeding 31. Aces count one, court cards ten, and other cards their face value."
+msgstr "Po odłożeniu kart odkrywa się kartę startową. Walet daje rozdającemu dwa punkty. Zaczyna osoba po rozdającym. Zagrywajcie kolejno po jednej karcie, bez przekraczania 31. As liczy się za jeden, figury za dziesięć, a karty liczbowe według wartości."
 
 #: games/generated/rulebooks/reversi.rb:9
 msgid "Turn your opponent's discs into your own"
@@ -39424,7 +39561,7 @@ msgstr "Dwójki i trójki mogą odpowiadać na siebie"
 msgid "Twos, threes, fours and kings"
 msgstr "Dwójki, trójki, czwórki i króle"
 
-#: __app.rb:2211 lib/game_screen/input.rb:434
+#: __app.rb:2211 lib/game_screen/input.rb:435
 msgid "Type a chat message first."
 msgstr "Najpierw wpisz wiadomość na czacie."
 
@@ -39537,7 +39674,7 @@ msgstr "Mania pisania"
 msgid "Typing Mania helps you practise speed and accuracy. Play alone or with up to seven other people. In the default Free typing game, everyone copies the same text and competes on typing speed adjusted for errors."
 msgstr ""
 
-#: games/mania_pisania.rb:137
+#: games/mania_pisania.rb:138
 msgid "Typing Mania settings"
 msgstr "Ustawienia manii pisania"
 
@@ -39545,7 +39682,7 @@ msgstr "Ustawienia manii pisania"
 msgid "Typing echo controls what the game reads aloud as you type."
 msgstr ""
 
-#: lib/mania_pisania/client.rb:352
+#: lib/mania_pisania/client.rb:362
 msgid "Typing echo during the game"
 msgstr "Echo pisania podczas gry"
 
@@ -39553,31 +39690,31 @@ msgstr "Echo pisania podczas gry"
 msgid "Typing echo now works with Braille input in Typoholism. An incomplete Braille prefix no longer ends the attempt."
 msgstr "Echo pisania działa również przy wprowadzaniu brajlem w Manii pisania. Niepełny zapis brajlowski nie przerywa już całej próby."
 
-#: games/mania_pisania.rb:321
+#: games/mania_pisania.rb:336
 msgid "Typing finished."
 msgstr "Pisanie zakończone."
 
-#: lib/mania_pisania/client.rb:311
+#: lib/mania_pisania/client.rb:321
 msgid "Typing has not started."
 msgstr "Pisanie jeszcze się nie rozpoczęło."
 
-#: games/mania_pisania.rb:179
+#: games/mania_pisania.rb:176
 msgid "Typing is paused while the game is being saved."
 msgstr "Pisanie zatrzymane na czas zapisywania partii."
 
-#: games/mania_pisania.rb:180
+#: games/mania_pisania.rb:177
 msgid "Typing resumed."
 msgstr "Pisanie wznowione."
 
-#: lib/game_surfaces/typing_surface.rb:137
+#: lib/game_surfaces/typing_surface.rb:135
 msgid "Typing status"
 msgstr "Stan pisania"
 
-#: games/mania_pisania.rb:65
+#: games/mania_pisania.rb:66
 msgid "Typing variant"
 msgstr "Wariant pisania"
 
-#: games/generated/rulebooks/mania_pisania.rb:9 games/mania_pisania.rb:21
+#: games/generated/rulebooks/mania_pisania.rb:9 games/mania_pisania.rb:22
 msgid "Typoholism"
 msgstr "Mania pisania"
 
@@ -39714,7 +39851,7 @@ msgstr "Niejednoznaczne pytanie"
 msgid "Undenufe: low cards win, no trumps"
 msgstr "Undenufe: bez atu, wygrywają niskie karty"
 
-#: lib/sound_rts/playfield.rb:637
+#: lib/sound_rts/playfield.rb:639
 msgid "Under construction"
 msgstr "W budowie"
 
@@ -39746,7 +39883,7 @@ msgstr ""
 msgid "Uneasy allies"
 msgstr "Niepewni sojusznicy"
 
-#: lib/sound_rts/playfield.rb:775
+#: lib/sound_rts/playfield.rb:777
 msgid "Unexplored"
 msgstr "Teren niezbadany"
 
@@ -39829,11 +39966,11 @@ msgstr "Do tej kontroli flota pozostaje w prywatnych danych na twoim komputerze.
 msgid "Until that first meld is accepted, you cannot draw from the discard pile, add to existing combinations, recover jokers or take and merge combinations. Once you have opened, you may use other players' combinations as well as your own. This permission resets with the next round."
 msgstr "Dopóki pierwsze wyłożenie nie zostanie przyjęte, nie możesz dobierać ze stosu odrzuconych, dokładać do leżących układów, odzyskiwać jokerów ani zabierać i łączyć układów. Po otwarciu możesz korzystać zarówno z cudzych układów, jak i własnych. W kolejnej rundzie trzeba ponownie spełnić warunek pierwszego wyłożenia."
 
-#: games/mania_pisania.rb:75
+#: games/mania_pisania.rb:76
 msgid "Until the host ends the match"
 msgstr "Do zakończenia przez gospodarza"
 
-#: games/mania_pisania.rb:72
+#: games/mania_pisania.rb:73
 msgid "Until the text ends"
 msgstr "Do końca tekstu"
 
@@ -39925,11 +40062,11 @@ msgstr "Zaktualizowano rosyjskie tłumaczenie autorstwa Danila (Kostenkov-2021) 
 msgid "Updating display name"
 msgstr "Aktualizowanie nazwy wyświetlanej"
 
-#: lib/game_screen.rb:1162 lib/game_screen.rb:475 lib/game_screen/input.rb:631
+#: lib/game_screen.rb:1162 lib/game_screen.rb:475 lib/game_screen/input.rb:632
 msgid "Updating game"
 msgstr "Aktualizowanie gry"
 
-#: __app.rb:1708 __app.rb:2079 __app.rb:2330 __app.rb:2339 __app.rb:2350 __app.rb:2358 __app.rb:2487 __app.rb:2536 __app.rb:3753 __app.rb:3762 __app.rb:3908 __app.rb:3925 __app.rb:3967 lib/game_screen.rb:1218 lib/game_screen/input.rb:599 lib/sound_rts/client.rb:152
+#: __app.rb:1708 __app.rb:2079 __app.rb:2330 __app.rb:2339 __app.rb:2350 __app.rb:2358 __app.rb:2487 __app.rb:2536 __app.rb:3753 __app.rb:3762 __app.rb:3908 __app.rb:3925 __app.rb:3967 lib/game_screen.rb:1218 lib/game_screen/input.rb:600 lib/sound_rts/client.rb:152
 msgid "Updating table"
 msgstr "Aktualizowanie stołu"
 
@@ -39937,11 +40074,11 @@ msgstr "Aktualizowanie stołu"
 msgid "Updating table status"
 msgstr "Aktualizowanie stanu stołu"
 
-#: lib/sound_rts/playfield.rb:936
+#: lib/sound_rts/playfield.rb:938
 msgid "Upgrade to %{name}"
 msgstr "Ulepsz: %{name}"
 
-#: lib/sound_rts/playfield.rb:648
+#: lib/sound_rts/playfield.rb:650
 msgid "Upgrading"
 msgstr "W trakcie ulepszania"
 
@@ -39975,7 +40112,7 @@ msgstr "Użyj przycisku „Sprawdź stan”, aby odczytać swoje potwierdzone za
 msgid "Use Ctrl+Comma and Ctrl+Period for the previous and next entry in the selected history category; Ctrl+Shift+Comma and Ctrl+Shift+Period change the category. Ctrl+Home and Ctrl+End read its first and last entry. These shortcuts leave normal editing intact in chat. New history entries preserve your reading position and selection."
 msgstr "Ctrl+przecinek i Ctrl+kropka odczytują poprzedni i następny wpis wybranej kategorii historii. Ctrl+Shift+przecinek i Ctrl+Shift+kropka zmieniają kategorię. Ctrl+Home i Ctrl+End odczytują jej pierwszy i ostatni wpis. W polu czatu zachowano zwykłą edycję tekstu. Nowe wpisy historii nie przestawiają miejsca czytania ani zaznaczenia."
 
-#: lib/mania_pisania/client.rb:351
+#: lib/mania_pisania/client.rb:361
 msgid "Use Elten setting"
 msgstr "Ustawienie Eltena"
 
@@ -40309,7 +40446,7 @@ msgstr "V: odczytaj podsumowanie rundy."
 msgid "V: read tricks, targets and the current deal."
 msgstr "V: odczytaj lewy, cele i numer bieżącego rozdania."
 
-#: games/generated/rulebooks/cribbage.rb:21
+#: games/generated/rulebooks/cribbage.rb:25
 msgid "V: read who owns the crib."
 msgstr "V: sprawdź, kto liczy crib."
 
@@ -40545,7 +40682,7 @@ msgstr "Poczekaj na swoją kolej."
 msgid "Wait until the auction ends before saving the game."
 msgstr "Poczekaj na zakończenie aukcji przed zapisaniem gry."
 
-#: games/base.rb:103 games/mania_pisania.rb:57
+#: games/base.rb:103 games/mania_pisania.rb:58
 msgid "Wait until the current game has finished before changing its controller."
 msgstr "Przed zmianą sterowania zaczekaj na zakończenie bieżącej partii."
 
@@ -40591,7 +40728,7 @@ msgstr "Oczekiwanie na rzut gracza %{player}."
 msgid "Waiting for a move: %{player}"
 msgstr "Oczekiwanie na ruch: %{player}"
 
-#: lib/game_layout.rb:309
+#: lib/game_layout.rb:310
 msgid "Waiting for a new game to start"
 msgstr "Oczekiwanie na rozpoczęcie nowej gry"
 
@@ -40607,7 +40744,7 @@ msgstr "Oczekiwanie na zgodę wszystkich uczestników meczu"
 msgid "Waiting for all players to accept."
 msgstr "Oczekiwanie na zgodę wszystkich graczy."
 
-#: games/mania_pisania.rb:291
+#: games/mania_pisania.rb:289
 msgid "Waiting for all players to confirm their progress for the save."
 msgstr "Oczekiwanie na potwierdzenie postępu wszystkich graczy do zapisu."
 
@@ -40638,11 +40775,11 @@ msgstr "Oczekiwanie na zgłoszenia do konga: %{tile}."
 msgid "Waiting for every participant to be ready."
 msgstr "Oczekiwanie na gotowość wszystkich uczestników."
 
-#: lib/sound_rts/playfield.rb:888
+#: lib/sound_rts/playfield.rb:890
 msgid "Waiting for gold."
 msgstr "Rekrutacja czeka na złoto."
 
-#: lib/sound_rts/playfield.rb:887
+#: lib/sound_rts/playfield.rb:889
 msgid "Waiting for housing."
 msgstr "Rekrutacja czeka na wolne miejsca."
 
@@ -40674,7 +40811,7 @@ msgstr "Oczekiwanie na graczy."
 msgid "Waiting for responses from: %{players}."
 msgstr "Oczekiwanie na odpowiedzi: %{players}."
 
-#: lib/sound_rts/playfield.rb:890
+#: lib/sound_rts/playfield.rb:892
 msgid "Waiting for stone."
 msgstr "Oczekiwanie na kamień."
 
@@ -40702,11 +40839,11 @@ msgstr "Oczekiwanie na rozdanie."
 msgid "Waiting for the describing player."
 msgstr "Oczekiwanie na osobę opisującą."
 
-#: games/mahjong_support/table_game.rb:207 lib/game_layout.rb:309
+#: games/mahjong_support/table_game.rb:207 lib/game_layout.rb:310
 msgid "Waiting for the game to start"
 msgstr "Oczekiwanie na rozpoczęcie gry"
 
-#: games/mania_pisania.rb:290
+#: games/mania_pisania.rb:287
 msgid "Waiting for the host to share the table text."
 msgstr "Oczekiwanie na udostępnienie tekstu przez gospodarza."
 
@@ -40742,7 +40879,7 @@ msgstr ""
 msgid "Waiting for the other players"
 msgstr "Oczekiwanie na pozostałych graczy"
 
-#: games/mania_pisania.rb:288
+#: games/mania_pisania.rb:293
 msgid "Waiting for the other players or the next round."
 msgstr "Oczekiwanie na pozostałych graczy lub następną rundę."
 
@@ -40766,7 +40903,7 @@ msgstr "Oczekiwanie na zapis punktu."
 msgid "Waiting for the private solution."
 msgstr "Oczekiwanie na prywatne przesłanie rozwiązania."
 
-#: lib/sound_rts/playfield.rb:891
+#: lib/sound_rts/playfield.rb:893
 msgid "Waiting for the required building."
 msgstr "Brakuje wymaganego budynku."
 
@@ -40774,7 +40911,7 @@ msgstr "Brakuje wymaganego budynku."
 msgid "Waiting for these players: %{players}."
 msgstr "Oczekiwanie na graczy: %{players}."
 
-#: lib/sound_rts/playfield.rb:889
+#: lib/sound_rts/playfield.rb:891
 msgid "Waiting for timber."
 msgstr "Rekrutacja czeka na drewno."
 
@@ -40797,7 +40934,7 @@ msgstr "W kolejce do szkolenia: %{count}."
 msgid "Wall"
 msgstr "Ściana"
 
-#: lib/sound_rts/playfield.rb:727
+#: lib/sound_rts/playfield.rb:729
 msgctxt "Sound RTS map"
 msgid "Wall"
 msgstr "Mur"
@@ -40878,7 +41015,7 @@ msgstr "Broń"
 msgid "Welcome to the audio tutorial. Here you will learn the sounds used in this game. Use the arrow keys to browse. Press Space or Enter to play a sound."
 msgstr "Witaj w tutorialu. Tu poznasz dźwięki używane w tej grze. Poruszaj się strzałkami. Aby odtworzyć dźwięk, wciśnij Spację lub Enter."
 
-#: games/bridge/presentation.rb:245 lib/sound_rts/field_navigation.rb:232 lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:622
+#: games/bridge/presentation.rb:245 lib/sound_rts/field_navigation.rb:232 lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:624
 msgid "West"
 msgstr "Zachód"
 
@@ -40969,6 +41106,10 @@ msgstr "Po osiągnięciu limitu odłożonych punktów należy dokończyć bież�
 #: games/generated/rulebooks/battleship.rb:13
 msgid "When a new game starts, each player chooses Randomly or Manually. Randomly places and seals your whole fleet at once, using the selected fleet and the rule about ships touching. Choose Manually if you want to decide where each ship goes: only then does the placement board open. Your choice does not affect how your opponent arranges their fleet."
 msgstr "Po rozpoczęciu nowej partii każdy gracz wybiera Losowo albo Ręcznie. Losowo od razu rozstawia i zatwierdza całą twoją flotę, zgodnie z wybranym zestawem statków i zasadą ich stykania się. Wybierz Ręcznie, jeśli chcesz sam zdecydować, gdzie staną poszczególne okręty — dopiero wtedy otworzy się plansza do rozstawiania. Twój wybór nie wpływa na sposób ustawienia floty przeciwnika."
+
+#: games/generated/rulebooks/cribbage.rb:18
+msgid "When a played card scores, you hear a short cue. Reaching exactly 31 has its own sound. A third sound signals that all cards have been played and counting is about to begin."
+msgstr "Za punktujące zagranie usłyszysz krótki sygnał. Osiągnięcie dokładnie 31 ma własny dźwięk. Trzeci sygnał rozlega się po zagraniu wszystkich kart, tuż przed liczeniem układów."
 
 #: games/generated/rulebooks/monopoly.rb:16
 msgid "When a purchase becomes an auction"
@@ -41480,6 +41621,10 @@ msgstr "Przy trzech graczach każdy dostaje siedem kart, a trzy pozostałe tworz
 msgid "With two pair, compare the higher pairs first, then the lower pairs if needed. With a full house, compare the three of a kind first, then the pair."
 msgstr ""
 
+#: games/generated/rulebooks/cribbage.rb:11
+msgid "With two players, deal six to each and discard two each. With three or four, deal five to each and discard one each. With three players, add a card from the deck to the crib. With five, deal four to the dealer and five to the others. With six, deal five to the dealer and six to the others. In the last two variants everyone except the dealer discards one."
+msgstr "Przy dwóch osobach każdy dostaje sześć kart i odkłada dwie. Przy trzech lub czterech każdy dostaje pięć i odkłada jedną. Przy trzech czwarta karta cribu pochodzi z talii. Przy pięciu osobach rozdający dostaje cztery karty, a pozostali po pięć. Przy sześciu rozdający dostaje pięć, a pozostali po sześć. W dwóch ostatnich wariantach tylko pozostali odkładają po jednej karcie."
+
 #: games/cash_auction/presentation.rb:13
 msgid "Withdraw from this auction"
 msgstr "Wycofaj się z tej licytacji"
@@ -41488,7 +41633,7 @@ msgstr "Wycofaj się z tej licytacji"
 msgid "Withdraw readiness"
 msgstr "Wycofaj gotowość"
 
-#: lib/sound_rts/playfield.rb:373
+#: lib/sound_rts/playfield.rb:375
 msgid "Withdraw your army from this battle?"
 msgstr "Czy chcesz wycofać swoje wojsko z tej bitwy?"
 
@@ -41572,7 +41717,7 @@ msgstr "Plansza słów"
 msgid "Word definition"
 msgstr "Znaczenie słowa"
 
-#: games/mania_pisania.rb:67
+#: games/mania_pisania.rb:68
 msgid "Word language"
 msgstr "Język słów"
 
@@ -41604,18 +41749,18 @@ msgstr "Słowo: %{word}."
 msgid "Wording or spelling"
 msgstr "Sformułowanie lub pisownia"
 
-#: lib/mania_pisania/client.rb:351
+#: lib/mania_pisania/client.rb:361
 msgid "Words"
 msgstr "Słowa"
 
 msgid "Words for the drawn letter"
 msgstr "Słowa na wylosowaną literę"
 
-#: lib/mania_pisania/client.rb:273
+#: lib/mania_pisania/client.rb:283
 msgid "Words: %{words}. Errors: %{errors}. WPM: %{wpm}."
 msgstr "Słów: %{words}. Błędów: %{errors}. WPM: %{wpm}."
 
-#: lib/sound_rts/playfield.rb:910
+#: lib/sound_rts/playfield.rb:912
 msgid "Work here: build, repair and gather"
 msgstr "Pracuj tutaj: buduj, naprawiaj i zbieraj surowce"
 
@@ -41635,7 +41780,7 @@ msgstr ""
 msgid "Work out the given addition, subtraction, multiplication or division. Type the result and press Enter. Divisions have whole-number answers."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:695
+#: lib/sound_rts/playfield.rb:697
 msgctxt "Sound RTS map"
 msgid "Worker"
 msgstr "Robotnik"
@@ -41644,16 +41789,16 @@ msgstr "Robotnik"
 msgid "Workers and supplies"
 msgstr "Robotnicy i surowce"
 
-#: lib/sound_rts/playfield.rb:644
+#: lib/sound_rts/playfield.rb:646
 msgid "Working in this sector"
 msgstr "Pracuje w tym sektorze"
 
-#: lib/sound_rts/playfield.rb:718
+#: lib/sound_rts/playfield.rb:720
 msgctxt "Sound RTS map"
 msgid "Workshop"
 msgstr "Warsztat"
 
-#: games/mania_pisania.rb:71
+#: games/mania_pisania.rb:72
 msgid "Write your own text (solo only)"
 msgstr "Pisz własny tekst (tylko solo)"
 
@@ -41667,7 +41812,7 @@ msgstr "Pisanie pionowe."
 msgid "Writing without a source text is available only in solo Free typing. Finish typing ends an unlimited session. Word variants offer a fixed number of rounds or a match the host ends between rounds. Joining, invitations, observers, chat and history use the shared PowerGames table."
 msgstr ""
 
-#: games/mania_pisania.rb:142
+#: games/mania_pisania.rb:143
 msgid "Writing without a source text is available only when playing alone. Choose a shared text for multiplayer."
 msgstr "Pisanie bez tekstu źródłowego jest dostępne tylko w grze solo. W multiplayerze wybierz tekst wspólny."
 
@@ -42115,7 +42260,7 @@ msgstr "Twój wybór: %{card}."
 msgid "You command a settlement in real time. In a skirmish, defeat the other sides by destroying their last units and buildings. You start at your town hall with workers. The map cursor is not your army: use the arrows to explore and press Space to hear what is in a sector. Ground you have not scouted does not reveal the enemy."
 msgstr "Kierujesz osadą w czasie rzeczywistym. W potyczce wygrywa strona, która jako ostatnia zachowa choć jedną jednostkę lub budynek. Zaczynasz przy ratuszu z grupą robotników. Strzałki przesuwają kursor mapy, a nie wojsko. Spacją sprawdzisz, co jest w danym sektorze. Dopóki go nie rozpoznasz, nie dowiesz się, czy jest tam przeciwnik."
 
-#: lib/sound_rts/playfield.rb:858
+#: lib/sound_rts/playfield.rb:860
 msgid "You control: %{units}"
 msgstr "Sterujesz: %{units}"
 
@@ -42307,7 +42452,7 @@ msgstr "Nie masz już statku o tej długości."
 msgid "You have no tournaments in this view."
 msgstr "Nie masz turniejów w tym widoku."
 
-#: lib/sound_rts/playfield.rb:391
+#: lib/sound_rts/playfield.rb:393
 msgid "You have no units here."
 msgstr "Nie masz jednostek w tym sektorze."
 
@@ -42427,11 +42572,11 @@ msgstr "Musisz zamknąć dublet %{number} na pociągu gracza %{player}."
 msgid "You must cover double %{number} on the Mexican train."
 msgstr "Musisz zamknąć dublet %{number} na pociągu meksykańskim."
 
-#: games/french_tarot_support/french_tarot_table.rb:203
+#: games/french_tarot_support/french_tarot_table.rb:273
 msgid "You must follow %{suit}."
 msgstr "Musisz dołożyć kartę w kolorze %{suit}."
 
-#: games/french_tarot_support/french_tarot_table.rb:152 games/tysiac.rb:530
+#: games/french_tarot_support/french_tarot_table.rb:196 games/tysiac.rb:530
 msgid "You must follow suit or play a trump when required."
 msgstr "Musisz dołożyć do koloru albo, gdy jest to wymagane, zagrać atutem."
 
@@ -42462,11 +42607,11 @@ msgstr "Nie wolno jednym biciem zabrać wszystkich kamieni ze strony przeciwnika
 msgid "You must play a higher trump."
 msgstr "Musisz przebić wyższym atutem."
 
-#: games/french_tarot_support/french_tarot_table.rb:207
+#: games/french_tarot_support/french_tarot_table.rb:277
 msgid "You must play a trump higher than %{rank}."
 msgstr "Musisz zagrać atut wyższy niż %{rank}."
 
-#: games/belote_support/belote_table.rb:101 games/french_tarot_support/french_tarot_table.rb:209
+#: games/belote_support/belote_table.rb:101 games/french_tarot_support/french_tarot_table.rb:279
 msgid "You must play a trump."
 msgstr "Musisz zagrać atut."
 
@@ -43069,7 +43214,7 @@ msgstr "Twoja moc: klawiszem C sprawdzisz, ile kart mają inni w rękach."
 msgid "Your power: you may swap your hand with your pile with C."
 msgstr "Twoja moc: klawiszem C zamienisz rękę ze swoim stosem."
 
-#: lib/sound_rts/playfield.rb:968
+#: lib/sound_rts/playfield.rb:970
 msgid "Your previous orders are still being sent."
 msgstr "Trwa wysyłanie poprzednich rozkazów."
 
@@ -43105,7 +43250,7 @@ msgstr ""
 msgid "Your scoring pocket: %{pocket}."
 msgstr "Twoja punktowana łuza: %{pocket}."
 
-#: lib/sound_rts/playfield.rb:684
+#: lib/sound_rts/playfield.rb:686
 msgid "Your settlement at %{place} is under attack."
 msgstr "Wróg atakuje twoją osadę na polu %{place}."
 
@@ -43152,7 +43297,7 @@ msgstr "Twoja kolej."
 msgid "Your turn. Press B to make your bid."
 msgstr "Twoja kolej. Naciśnij B, aby złożyć deklarację."
 
-#: lib/sound_rts/playfield.rb:801
+#: lib/sound_rts/playfield.rb:803
 msgid "Your units: %{units}"
 msgstr "Twoje jednostki: %{units}"
 
@@ -43223,7 +43368,7 @@ msgstr ""
 msgid "Z: find the next playable card on your turn, outside the dirty-trick window."
 msgstr "Z: znajdź następną kartę możliwą do zagrania we własnej turze, poza czasem na nieczystą zagrywkę."
 
-#: games/generated/rulebooks/belote.rb:36 games/generated/rulebooks/cribbage.rb:27 games/generated/rulebooks/hearts.rb:26 games/generated/rulebooks/jass.rb:30
+#: games/generated/rulebooks/belote.rb:36 games/generated/rulebooks/cribbage.rb:31 games/generated/rulebooks/hearts.rb:26 games/generated/rulebooks/jass.rb:30
 msgid "Z: find the next playable card."
 msgstr "Z: znajdź następną kartę, którą można zagrać."
 
@@ -43298,7 +43443,7 @@ msgstr "Zera w szkole blokują przyszłe premie"
 msgid "Zero tokens does not itself eliminate you. You drop out only when a later penalty costs more than you can pay. If you have one token and lose one, you stay; if you must then pay another, you are out. The last active player wins the game."
 msgstr "Samo zero żetonów jeszcze cię nie eliminuje. Odpadasz dopiero wtedy, gdy późniejsza kara przewyższy to, czym możesz zapłacić. Jeśli masz jeden żeton i tracisz jeden, zostajesz w grze. Jeśli potem musisz oddać następny, odpadasz. Ostatni aktywny gracz wygrywa partię."
 
-#: lib/sound_rts/playfield.rb:733
+#: lib/sound_rts/playfield.rb:735
 msgctxt "Sound RTS map"
 msgid "Zombie"
 msgstr "Żywy trup"
@@ -43763,7 +43908,7 @@ msgstr "zamknięcie nawiasu"
 msgid "closing square bracket"
 msgstr "zamknięcie nawiasu kwadratowego"
 
-#: games/bouillabaisse.rb:214 games/bridge/presentation.rb:276 games/card_game.rb:62 games/french_tarot_support/french_tarot_table.rb:100 games/french_tarot_support/french_tarot_table.rb:202 games/french_tarot_support/french_tarot_table.rb:343 games/hearts_support/hearts_table.rb:98 games/makao.rb:30 games/ninety_nine.rb:29 games/poker.rb:43 games/spades.rb:34 games/three_five_eight.rb:49 games/tysiac.rb:27
+#: games/bouillabaisse.rb:214 games/bridge/presentation.rb:276 games/card_game.rb:62 games/french_tarot_support/french_tarot_table.rb:131 games/french_tarot_support/french_tarot_table.rb:272 games/french_tarot_support/french_tarot_table.rb:446 games/hearts_support/hearts_table.rb:98 games/makao.rb:30 games/ninety_nine.rb:29 games/poker.rb:43 games/spades.rb:34 games/three_five_eight.rb:49 games/tysiac.rb:27
 msgid "clubs"
 msgstr "trefl"
 
@@ -43853,7 +43998,7 @@ msgstr "zgłoś UNO albo wyłap jego brak"
 msgid "describe the selected card"
 msgstr "opis wybranej karty"
 
-#: games/bouillabaisse.rb:214 games/bridge/presentation.rb:276 games/card_game.rb:62 games/french_tarot_support/french_tarot_table.rb:100 games/french_tarot_support/french_tarot_table.rb:202 games/french_tarot_support/french_tarot_table.rb:343 games/hearts_support/hearts_table.rb:98 games/makao.rb:30 games/ninety_nine.rb:30 games/poker.rb:43 games/spades.rb:35 games/three_five_eight.rb:49 games/tysiac.rb:28
+#: games/bouillabaisse.rb:214 games/bridge/presentation.rb:276 games/card_game.rb:62 games/french_tarot_support/french_tarot_table.rb:131 games/french_tarot_support/french_tarot_table.rb:272 games/french_tarot_support/french_tarot_table.rb:446 games/hearts_support/hearts_table.rb:98 games/makao.rb:30 games/ninety_nine.rb:30 games/poker.rb:43 games/spades.rb:35 games/three_five_eight.rb:49 games/tysiac.rb:28
 msgid "diamonds"
 msgstr "karo"
 
@@ -43877,7 +44022,7 @@ msgstr "odrzuć wskazaną kartę od razu"
 msgid "discard the selected card"
 msgstr "odrzuć wybraną kartę"
 
-#: games/base.rb:342 games/categories.rb:468 games/mania_pisania.rb:327 games/quiz_party.rb:323
+#: games/base.rb:342 games/categories.rb:468 games/mania_pisania.rb:342 games/quiz_party.rb:323
 msgid "disconnected"
 msgstr "rozłączony"
 
@@ -44027,7 +44172,7 @@ msgstr "zakończ zaznaczanie tej kulki"
 msgid "finished"
 msgstr "zakończono"
 
-#: games/mania_pisania.rb:328
+#: games/mania_pisania.rb:343
 msgid "finished typing"
 msgstr "pisanie zakończone"
 
@@ -44170,7 +44315,7 @@ msgstr "trudna pula kategorii"
 msgid "hash sign"
 msgstr "kratka"
 
-#: games/bouillabaisse.rb:214 games/bridge/presentation.rb:276 games/card_game.rb:63 games/french_tarot_support/french_tarot_table.rb:100 games/french_tarot_support/french_tarot_table.rb:202 games/french_tarot_support/french_tarot_table.rb:343 games/hearts_support/hearts_table.rb:98 games/makao.rb:30 games/ninety_nine.rb:31 games/poker.rb:43 games/spades.rb:36 games/three_five_eight.rb:50 games/tysiac.rb:29
+#: games/bouillabaisse.rb:214 games/bridge/presentation.rb:276 games/card_game.rb:63 games/french_tarot_support/french_tarot_table.rb:131 games/french_tarot_support/french_tarot_table.rb:272 games/french_tarot_support/french_tarot_table.rb:446 games/hearts_support/hearts_table.rb:98 games/makao.rb:30 games/ninety_nine.rb:31 games/poker.rb:43 games/spades.rb:36 games/three_five_eight.rb:50 games/tysiac.rb:29
 msgid "hearts"
 msgstr "kier"
 
@@ -44297,7 +44442,7 @@ msgstr "krótką"
 msgid "kings: %{kings}, queens: %{queens}, rooks: %{rooks}, bishops: %{bishops}, knights: %{knights}, pawns: %{pawns}"
 msgstr "króle: %{kings}, hetmany: %{queens}, wieże: %{rooks}, gońce: %{bishops}, skoczki: %{knights}, piony: %{pawns}"
 
-#: games/chess.rb:285 games/chess.rb:896 games/french_tarot_support/french_tarot_table.rb:344
+#: games/chess.rb:285 games/chess.rb:896 games/french_tarot_support/french_tarot_table.rb:447
 msgid "knight"
 msgstr "rycerz"
 
@@ -44936,7 +45081,7 @@ msgstr "odczytaj współrzędne bieżącego kamienia"
 msgid "read the current total"
 msgstr "odczytać bieżącą sumę"
 
-#: games/mania_pisania.rb:302
+#: games/mania_pisania.rb:317
 msgid "read the current word"
 msgstr "odczytaj słowo"
 
@@ -45048,11 +45193,11 @@ msgstr "odczytaj pozostałe statystyki"
 msgid "read the remaining time"
 msgstr "odczytaj pozostały czas"
 
-#: games/mania_pisania.rb:308
+#: games/mania_pisania.rb:323
 msgid "read the rest of the sentence"
 msgstr "odczytaj resztę zdania"
 
-#: games/mania_pisania.rb:305
+#: games/mania_pisania.rb:320
 msgid "read the rest of the word"
 msgstr "odczytaj resztę słowa"
 
@@ -45084,7 +45229,7 @@ msgstr "odczytaj serwującego"
 msgid "read the server and connection status"
 msgstr "odczytaj serwującego i stan połączenia"
 
-#: games/cribbage_support/cribbage_table.rb:88
+#: games/cribbage_support/cribbage_table.rb:142
 msgid "read the starter"
 msgstr "odczytaj kartę startową"
 
@@ -45128,7 +45273,7 @@ msgstr "odczytaj odkrytą kartę"
 msgid "read trumps and the suit led"
 msgstr "odczytaj atut i kolor wyjścia"
 
-#: games/mania_pisania.rb:303
+#: games/mania_pisania.rb:318
 msgid "read typing progress"
 msgstr "odczytaj postęp pisania"
 
@@ -45152,7 +45297,7 @@ msgstr "odczytaj, kto licytuje, a kto spasował"
 msgid "read who leads each category"
 msgstr "odczytuje przewagę w kategoriach z jawnych kart"
 
-#: games/cribbage_support/cribbage_table.rb:91
+#: games/cribbage_support/cribbage_table.rb:145
 msgid "read who owns the crib"
 msgstr "sprawdź, kto liczy crib"
 
@@ -45492,11 +45637,11 @@ msgstr "sortuj karty według wartości"
 msgid "space"
 msgstr "spacja"
 
-#: games/bouillabaisse.rb:214 games/bridge/presentation.rb:276 games/card_game.rb:63 games/french_tarot_support/french_tarot_table.rb:100 games/french_tarot_support/french_tarot_table.rb:202 games/french_tarot_support/french_tarot_table.rb:343 games/hearts_support/hearts_table.rb:98 games/makao.rb:30 games/ninety_nine.rb:32 games/poker.rb:43 games/spades.rb:37 games/three_five_eight.rb:50 games/tysiac.rb:30
+#: games/bouillabaisse.rb:214 games/bridge/presentation.rb:276 games/card_game.rb:63 games/french_tarot_support/french_tarot_table.rb:131 games/french_tarot_support/french_tarot_table.rb:272 games/french_tarot_support/french_tarot_table.rb:446 games/hearts_support/hearts_table.rb:98 games/makao.rb:30 games/ninety_nine.rb:32 games/poker.rb:43 games/spades.rb:37 games/three_five_eight.rb:50 games/tysiac.rb:30
 msgid "spades"
 msgstr "pik"
 
-#: games/mania_pisania.rb:301
+#: games/mania_pisania.rb:316
 msgid "spell the current word"
 msgstr "literuj słowo"
 
@@ -45685,7 +45830,7 @@ msgstr "potrójna premia literowa"
 msgid "triple word"
 msgstr "potrójna premia słowna"
 
-#: games/french_tarot_support/french_tarot_table.rb:100
+#: games/french_tarot_support/french_tarot_table.rb:131
 msgid "trumps"
 msgstr "atuty"
 
@@ -45697,7 +45842,7 @@ msgstr "dwie linie"
 msgid "two pairs"
 msgstr "dwie pary"
 
-#: games/mania_pisania.rb:328
+#: games/mania_pisania.rb:302 games/mania_pisania.rb:343
 msgid "typing"
 msgstr "pisze"
 

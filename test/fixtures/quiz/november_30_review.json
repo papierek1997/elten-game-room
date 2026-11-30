@@ -1,0 +1,34 @@
+{
+  "changes": [
+    {
+      "id": "1z10_48f4a2e9a48d4a71",
+      "before": {"correct": "Podczas I wojny światowej", "wrong": ["Podczas wojny francusko-pruskiej", "Podczas wojny krymskiej", "Podczas II wojny światowej"]},
+      "after": {"correct": "Podczas pierwszej wojny światowej", "wrong": ["Podczas wojny francusko-pruskiej", "Podczas wojny krymskiej", "Podczas drugiej wojny światowej"]}
+    },
+    {
+      "id": "polqa_04425",
+      "before": {"prompt": "Jaki kryptonim nosił plan agresji III Rzeszy na Związek Sowiecki?"},
+      "after": {"prompt": "Jaki kryptonim nosił niemiecki plan ataku na Związek Radziecki w 1941 roku?"}
+    },
+    {
+      "id": "1z10_3d8eb7832f6c2bec",
+      "before": {"prompt": "Zoologia. Indyjska, królewska, plująca. To są gatunki którego węża?", "wrong": ["Mamby", "Żmii", "Grzechotnika"]},
+      "after": {"prompt": "Które węże nazywa się indyjskimi, królewskimi lub plującymi?", "wrong": ["Mamby", "Żmije", "Grzechotniki"]}
+    },
+    {
+      "id": "polqa_04412",
+      "before": {"prompt": "Jak miała na imię dziewczynka, która uratowała swego przyjaciel Kaja w „Królowej Śniegu” Christiana Andersena?"},
+      "after": {"prompt": "Jak ma na imię dziewczynka, która ratuje swojego przyjaciela Kaja w baśni „Królowa śniegu” Hansa Christiana Andersena?"}
+    },
+    {
+      "id": "1z10_361af9958939ae23",
+      "before": {"prompt": "Z którym królem zawarto pierwszą umowę Pacta Conventa?"},
+      "after": {"prompt": "Z którym polskim królem zawarto pierwsze pacta conventa?"}
+    },
+    {
+      "id": "1z10_bfe85bdbb17e5ee8",
+      "before": {"prompt": "Który papież oficjalnie przyznał, że potępiając Galileusza Kościół popełnił błąd?"},
+      "after": {"prompt": "Który papież przyznał, że Kościół popełnił błąd, potępiając Galileusza?"}
+    }
+  ]
+}

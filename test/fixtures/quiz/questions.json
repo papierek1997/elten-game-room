@@ -2,8 +2,8 @@
   "packs": {
     "quiz.wikidata.pl": {
       "count": 14987,
-      "version": 25,
-      "checksum": "6248b900a7da933e96261d18b41d15184a4cc862656cab8d7876a309cc119d80"
+      "version": 26,
+      "checksum": "5afe99a5105e0b49becf0b53e8f396ebca62ecc35b276bd9e2f0962738e5106d"
     },
     "quiz.general.en": {
       "count": 13903,

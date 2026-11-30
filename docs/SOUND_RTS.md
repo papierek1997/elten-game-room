@@ -1,5 +1,10 @@
 # Sound RTS in Power Games
 
+SoundRTS lives on the separate GitHub branch `soundrts`. It is available in
+the lobby of that branch only. Synchronize shared changes **from** `main`;
+never merge this branch into `main` or `deathmatch` to publish those changes.
+The normal Power Games installer is built from `main`.
+
 For the current feature-by-feature comparison, including player controls and remaining differences, see [SoundRTS parity](SOUND_RTS_PARITY.md). Dated checkpoints below describe the build tested at the time.
 
 This is the design and acceptance contract for the adaptation, not a list

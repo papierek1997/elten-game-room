@@ -80,7 +80,7 @@ end
 raise "Missing binary save engine" unless defined?(GameRoomSavedGameArchive) && GameRoomSavedGameArchive::FORMAT == 1
 raise "Missing binary saved games menu" unless EltenGameRoom::MAIN_OPTIONS.include?(RULES_CATALOG.fetch("Saved games"))
 without_saves = registry.ids.reject { |id| registry.build(id).supports_saved_games? }
-raise "Unexpected games without saves" unless without_saves.sort == %w[audio_ball axel_pong battleship categories quiz]
+raise "Unexpected games without saves" unless without_saves.sort == %w[audio_ball axel_pong battleship categories quiz sound_rts]
 raise "Typing Mania saves were lost during binary loading" unless registry.build('mania_pisania').supports_saved_games?
 raise "Bridge saves were lost during binary loading" unless registry.build("bridge").supports_saved_games?
 raise "Mille Bornes saves were lost during binary loading" unless registry.build("mille_bornes").supports_saved_games?

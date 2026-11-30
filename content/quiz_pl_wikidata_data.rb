@@ -3,7 +3,7 @@ require 'json'
 module GameRoomContent
   module Packa0830f585cc4689a1e2a6335
     def self.load
-      JSON.parse(<<'QUIZ_DATA_6248b900a7da933e96261d18b41d15184a4cc862656cab8d7876a309cc119d80')
+      JSON.parse(<<'QUIZ_DATA_5afe99a5105e0b49becf0b53e8f396ebca62ecc35b276bd9e2f0962738e5106d')
 {
   "questions": [
     {
@@ -39706,7 +39706,7 @@ module GameRoomContent
       "id": "polqa_04425",
       "category": "Historia",
       "level": "medium",
-      "prompt": "Jaki kryptonim nosił plan agresji III Rzeszy na Związek Sowiecki?",
+      "prompt": "Jaki kryptonim nosił niemiecki plan ataku na Związek Radziecki w 1941 roku?",
       "correct": "Barbarossa",
       "wrong": [
         "Fall Weiss",
@@ -57370,7 +57370,7 @@ module GameRoomContent
       "id": "1z10_361af9958939ae23",
       "category": "Historia",
       "level": "medium",
-      "prompt": "Z którym królem zawarto pierwszą umowę Pacta Conventa?",
+      "prompt": "Z którym polskim królem zawarto pierwsze pacta conventa?",
       "correct": "Z Henrykiem Walezym",
       "wrong": [
         "Ze Stefanem Batorym",
@@ -68347,11 +68347,11 @@ module GameRoomContent
       "category": "Historia",
       "level": "medium",
       "prompt": "Podczas której wojny powstała w Niemczech lewicowa grupa Spartakusa?",
-      "correct": "Podczas I wojny światowej",
+      "correct": "Podczas pierwszej wojny światowej",
       "wrong": [
         "Podczas wojny francusko-pruskiej",
         "Podczas wojny krymskiej",
-        "Podczas II wojny światowej"
+        "Podczas drugiej wojny światowej"
       ],
       "source": "https://huggingface.co/datasets/ipipan/maupqa",
       "source_dataset": "1z10/MAUPQA",
@@ -114314,7 +114314,7 @@ module GameRoomContent
       "id": "polqa_04412",
       "category": "Literatura",
       "level": "medium",
-      "prompt": "Jak miała na imię dziewczynka, która uratowała swego przyjaciel Kaja w „Królowej Śniegu” Christiana Andersena?",
+      "prompt": "Jak ma na imię dziewczynka, która ratuje swojego przyjaciela Kaja w baśni „Królowa śniegu” Hansa Christiana Andersena?",
       "correct": "Gerda",
       "wrong": [
         "Gretel",
@@ -166154,12 +166154,12 @@ module GameRoomContent
       "id": "1z10_3d8eb7832f6c2bec",
       "category": "Przyroda",
       "level": "medium",
-      "prompt": "Zoologia. Indyjska, królewska, plująca. To są gatunki którego węża?",
+      "prompt": "Które węże nazywa się indyjskimi, królewskimi lub plującymi?",
       "correct": "Kobry",
       "wrong": [
         "Mamby",
-        "Żmii",
-        "Grzechotnika"
+        "Żmije",
+        "Grzechotniki"
       ],
       "source": "https://huggingface.co/datasets/ipipan/maupqa",
       "source_dataset": "1z10/MAUPQA",
@@ -181914,7 +181914,7 @@ module GameRoomContent
       "id": "1z10_bfe85bdbb17e5ee8",
       "category": "Religia",
       "level": "medium",
-      "prompt": "Który papież oficjalnie przyznał, że potępiając Galileusza Kościół popełnił błąd?",
+      "prompt": "Który papież przyznał, że Kościół popełnił błąd, potępiając Galileusza?",
       "correct": "Jan Paweł II",
       "wrong": [
         "Pius XII",
@@ -239904,7 +239904,7 @@ module GameRoomContent
   ],
   "source": "content/QUIZ_PL_GENERAL_SOURCES.txt"
 }
-QUIZ_DATA_6248b900a7da933e96261d18b41d15184a4cc862656cab8d7876a309cc119d80
+QUIZ_DATA_5afe99a5105e0b49becf0b53e8f396ebca62ecc35b276bd9e2f0962738e5106d
     end
   end
 end

@@ -91,7 +91,7 @@ paths.each do |language, path|
   catalogue_text = catalogue.gsub(/\s+/, ' ').downcase
   game_ids = GameRoomGames::CATALOG.ids
   assert(catalogue.include?(game_ids.length.to_s), "#{language}: game count differs from the catalogue")
-  assert(catalogue.lines.count { |line| line.start_with?('- ') } == 6,
+  assert(catalogue.lines.count { |line| line.start_with?('- ') } == 7,
     "#{language}: game catalogue is not a complete, grouped list")
   game_ids.each do |id|
     name = GameRoomContent.utf8(GameRoomGames::CATALOG.name(id))

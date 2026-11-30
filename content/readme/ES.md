@@ -65,7 +65,7 @@ pueden seguir funcionando si el servidor permite el acceso.
 
 ## A qué puedes jugar
 
-Power Games incluye 57 juegos: cartas, juegos de tablero, palabras
+Power Games incluye 58 juegos: cartas, juegos de tablero, palabras
 y conocimientos, práctica de escritura y juegos basados en el oído
 y los reflejos.
 

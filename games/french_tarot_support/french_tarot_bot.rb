@@ -50,11 +50,12 @@ module GameRoomGames
       plans.fetch(count).last
     end
 
-    def play(legal, trick, taker:, seat:, leader:, hand: legal)
+    def play(legal, trick, taker:, seat:, leader:, hand: legal, seats: 4, attackers: [taker], unknown_partners: false)
       return legal.min_by { |card| cost(card) } if trick.empty?
       current = FrenchTarotTrick.winner(trick)
-      own_side = (seat == taker)
-      allied = current && (((leader + current) % 4 == taker) == own_side)
+      attacking = attackers.include?(seat)
+      allied = current && attackers.include?((leader + current) % seats) == attacking &&
+        (attacking || !unknown_partners)
       winners = legal.select { |card| FrenchTarotTrick.winner(trick + [card]) == trick.size }
       excuse = legal.find { |card| card.first == :excuse }
       cheapest = legal.reject { |card| card.first == :excuse }.map { |card| cost(card) }.min.to_i
@@ -64,8 +65,12 @@ module GameRoomGames
         unless losers.empty?
           # A defender's current high card is not a secured allied trick while
           # declarer still has to play. Do not donate a king to a likely trump.
-          taker_played = (taker - leader) % 4 < trick.length
-          return losers.min_by { |card| cost(card) } unless taker_played
+          danger = if attacking
+            ((trick.length + 1)...seats).any? { |offset| !attackers.include?((leader + offset) % seats) }
+          else
+            unknown_partners || attackers.any? { |index| (index - leader) % seats > trick.length }
+          end
+          return losers.min_by { |card| cost(card) } if danger
           return losers.max_by { |card| FrenchTarotScoring.half_points(card) - (FrenchTarotScoring.oudler?(card) ? 20 : 0) }
         end
       end

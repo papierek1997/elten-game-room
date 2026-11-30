@@ -64,7 +64,7 @@ zawsze wyłączone; rankingi mogą działać, jeśli serwer zezwala na dostęp.
 
 ## W co można zagrać
 
-Power Games zawiera 57 gier: od karcianek i planszówek po zabawy słowne,
+Power Games zawiera 58 gier: od karcianek i planszówek po zabawy słowne,
 ćwiczenia pisania i gry, w których najważniejsze są słuch i refleks.
 
 - Karcianki: 3-5-8, 99, 1000 mil, Biblios, Blackjack, Bouillabaisse,

@@ -37,6 +37,14 @@ existing creator-text protection and source restrictions intact.
 
 ## Current contract
 
+- After every accepted change to `main`, synchronize the maintained
+  `deathmatch` and `soundrts` branches **from main**, not into it or into
+  each other. Preserve all unpublished work. Review shared registry, input,
+  audio, replay, tournament, localization and packaging conflicts against
+  both versions; test the affected common paths and each game's own entry
+  points. Confirm that neither experimental game nor its assets appear in
+  the release tree. Publish the branches separately when publishing updates.
+
 - The sources require the final ELTEN 3.0.5 release; the integration contract
   is described in [HOST_API.md](docs/HOST_API.md).
 - Use the required host API directly. Do not add fallback paths for older
