@@ -6,6 +6,12 @@ def assert(value, message); raise message unless value; end
 
 questions = GameRoomContent.registry.pack('quiz.wikidata.pl').data.fetch('questions')
 original = JSON.generate(questions)
+pack = GameRoomContent.registry.pack('quiz.wikidata.pl')
+november_29 = QuizEditorialBaseline.before_november_30_review(questions)
+previous_pack = GameRoomContent::Pack.new(id: pack.id, kind: pack.kind, language_id: pack.language_id,
+  title: pack.title, game_ids: pack.game_ids, version: 25, data: pack.data.merge('questions' => november_29))
+assert(previous_pack.checksum == '6248b900a7da933e96261d18b41d15184a4cc862656cab8d7876a309cc119d80',
+  'A change outside the six reviewed questions altered the November 19 edition')
 restored = QuizEditorialBaseline.before_november_review(questions)
 assert(JSON.generate(questions) == original, 'Editorial baseline mutated the released questions')
 before_latest = QuizEditorialBaseline.before_november_19_review(questions)

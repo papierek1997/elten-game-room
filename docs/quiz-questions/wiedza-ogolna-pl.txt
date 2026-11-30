@@ -19849,7 +19849,7 @@ D. z dynastii Jagiellonów
 Poprawna odpowiedź: A. z dynastii Piastów
 
 2482
-Jaki kryptonim nosił plan agresji III Rzeszy na Związek Sowiecki?
+Jaki kryptonim nosił niemiecki plan ataku na Związek Radziecki w 1941 roku?
 A. Fall Weiss
 B. Fall Gelb
 C. Seelöwe
@@ -28681,7 +28681,7 @@ D. W Pompejach
 Poprawna odpowiedź: A. W Rzymie
 
 3586
-Z którym królem zawarto pierwszą umowę Pacta Conventa?
+Z którym polskim królem zawarto pierwsze pacta conventa?
 A. Ze Stefanem Batorym
 B. Z Henrykiem Walezym
 C. Z Zygmuntem III Wazą
@@ -34170,11 +34170,11 @@ Poprawna odpowiedź: B. Hernán Cortés
 
 4272
 Podczas której wojny powstała w Niemczech lewicowa grupa Spartakusa?
-A. Podczas II wojny światowej
-B. Podczas I wojny światowej
-C. Podczas wojny francusko-pruskiej
+A. Podczas pierwszej wojny światowej
+B. Podczas wojny francusko-pruskiej
+C. Podczas drugiej wojny światowej
 D. Podczas wojny krymskiej
-Poprawna odpowiedź: B. Podczas I wojny światowej
+Poprawna odpowiedź: A. Podczas pierwszej wojny światowej
 
 4273
 Kto powoływał ministrów według Konstytucji 3 maja?
@@ -57153,7 +57153,7 @@ D. byli braćmi
 Poprawna odpowiedź: D. byli braćmi
 
 7145
-Jak miała na imię dziewczynka, która uratowała swego przyjaciel Kaja w „Królowej Śniegu” Christiana Andersena?
+Jak ma na imię dziewczynka, która ratuje swojego przyjaciela Kaja w baśni „Królowa śniegu” Hansa Christiana Andersena?
 A. Gaja
 B. Greta
 C. Gerda
@@ -83073,11 +83073,11 @@ D. Krzewem
 Poprawna odpowiedź: B. Byliną
 
 10385
-Zoologia. Indyjska, królewska, plująca. To są gatunki którego węża?
+Które węże nazywa się indyjskimi, królewskimi lub plującymi?
 A. Mamby
-B. Grzechotnika
+B. Grzechotniki
 C. Kobry
-D. Żmii
+D. Żmije
 Poprawna odpowiedź: C. Kobry
 
 10386
@@ -90953,7 +90953,7 @@ D. Perseusz
 Poprawna odpowiedź: A. Herakles
 
 11370
-Który papież oficjalnie przyznał, że potępiając Galileusza Kościół popełnił błąd?
+Który papież przyznał, że Kościół popełnił błąd, potępiając Galileusza?
 A. Jan XXIII
 B. Paweł VI
 C. Pius XII

@@ -19,7 +19,11 @@ module QuizEditorialBaseline
   end
 
   def before_november_19_review(questions)
-    restore(questions, 'november_19_review.json')
+    restore(before_november_30_review(questions), 'november_19_review.json')
+  end
+
+  def before_november_30_review(questions)
+    restore(questions, 'november_30_review.json')
   end
 
   def restore(questions, fixture_name)

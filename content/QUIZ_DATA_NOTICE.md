@@ -60,6 +60,10 @@ corrections. Four duplicate proposals and one ambiguous proposal are excluded.
 The general set now contains 14,987 questions. Community attribution and
 permission remain separate from the original datasets' licenses.
 
+Data version 26 revises the wording of six questions following seven reports
+from Zuzler. Regnal numerals in personal names are retained. No questions
+were added or removed; all 14,987 identifiers and their order are unchanged.
+
 ## Current Polish Witcher books set
 
 From Power Games 2.0.4.5 (build 244), `quiz.witcher.books.pl` replaces all

@@ -310,3 +310,22 @@ https://pro.sony/pl_PL/pdf/bravia-bz30j-series
 https://uke.gov.pl/blog/telewizja-naziemna-po-2030-roku-czy-czeka-nas-kolejna-rewolucja-w-eterze,164.html
 https://www.verbatim.com/en/cd/products/97488-cd-r-80min-700mb-52x-50pk-wrap
 https://www.wroclaw.pl/dla-mieszkanca/oto-10-wyjatkowych-mieszkancow-naszego-zoo
+
+Data version 26 — November 30, 2026
+Seven reports from Zuzler concern the existing general set. The Spartacus
+question now spells out the two world wars, and the Barbarossa question asks
+about the German plan for the 1941 attack. The cobra question drops its subject
+announcement and does not classify all spitting cobras as a single species.
+The Snow Queen question fixes the inflection of "przyjaciela" and Andersen's
+name. The Galileo and pacta conventa prompts have minor wording corrections.
+Regnal numerals in the answers remain unchanged; the Mieszko I question
+needed no change. No questions were added or removed; all 14,987 IDs,
+the order, attribution and factual answers are preserved.
+World War and Spartacus group: https://www.dhm.de/lemo/kapitel/weimarer-republik/revolution-191819/spartakusbund
+Barbarossa: https://encyclopedia.ushmm.org/content/pl/article/invasion-of-the-soviet-union-june-1941
+Cobra common names: https://eur-lex.europa.eu/legal-content/PL/TXT/?uri=CELEX:01997R0338-20080411
+King, Indian and spitting cobras: https://animals.sandiegozoo.org/animals/cobra
+Gerda and Kaj, seventh story: https://wolnelektury.pl/katalog/lektura/krolowa-sniegu.html
+First pacta conventa: https://muzhp.pl/wiedza-on-line/henryk-walezy-na-polskim-tronie
+Galileo, papal address of 31 October 1992: https://www.vatican.va/content/john-paul-ii/it/speeches/1992/october/documents/hf_jp-ii_spe_19921031_accademia-scienze.html
+Succession of Boleslaw: https://zpe.gov.pl/a/panowanie-boleslawa-chrobrego/DF5C6QR9N
