@@ -1,0 +1,105 @@
+{
+  "source": "games/blackjack_dice.rb",
+  "sections": [
+    {
+      "id": "play",
+      "title": {
+        "es": "Tiradas y puntuación"
+      },
+      "paragraphs": [
+        {
+          "es": "En tu turno, pulsa Espacio para tirar y sumar el resultado. Por debajo de 16 tiras dos dados; a partir de 16, uno. Puedes volver a tirar o elegir Plantarse con este total y pulsar Intro. Con 21 o más termina tu turno. Si te pasas, no puedes ganar la ronda."
+        },
+        {
+          "es": "Cuando todos han jugado, el mejor total que no pase de 21 vale un punto. Si es exactamente 21, vale dos. Un empate en cabeza o que todos se pasen deja la ronda sin puntos. El primer turno cambia en cada ronda. Gana quien alcance antes el objetivo, normalmente diez puntos."
+        },
+        {
+          "es": "Al crear la mesa puedes elegir tirar un solo dado durante toda la partida."
+        }
+      ]
+    },
+    {
+      "id": "chips",
+      "title": {
+        "es": "Partida con fichas"
+      },
+      "paragraphs": [
+        {
+          "es": "Elige las fichas virtuales al configurar cómo se resuelve la ronda para apostar antes de tirar. En vez de una meta de puntos, fija el saldo inicial, la entrada y el número de rondas."
+        },
+        {
+          "es": "El mejor total hasta 21 se lleva el bote. Los empatados lo reparten y las fichas sobrantes se asignan por orden de turno de la ronda. No puedes ganar de un rival más de lo que tú has puesto. Se devuelve lo que nadie igualó y las apuestas de un bote sin ningún resultado válido."
+        },
+        {
+          "es": "Si después de resolver el bote no te quedan fichas, quedas fuera. La partida termina tras la última ronda o si quedan menos de dos jugadores con fichas. Gana el saldo más alto; los saldos iguales en cabeza empatan."
+        }
+      ]
+    },
+    {
+      "id": "betting",
+      "title": {
+        "es": "Apuestas antes de tirar"
+      },
+      "paragraphs": [
+        {
+          "es": "Al comenzar la ronda, todos aportan la entrada de la mesa, normalmente diez fichas. Si tienes menos, aportas todas las que te quedan. Después se apuesta por turnos."
+        },
+        {
+          "es": "Pulsa C para pasar si no tienes nada que añadir o igualar la apuesta. Con F te retiras y pierdes lo aportado. Con A apuestas todo: sigues en la ronda, pero no puedes volver a apostar."
+        },
+        {
+          "es": "Para subir, pulsa R e indica cuánto quieres aumentar la apuesta. El juego añade lo necesario para igualarla. La primera subida es de al menos una ficha; las siguientes deben alcanzar la última subida completa. Un envite inferior con todas tus fichas no permite volver a subir a quien ya actuó, salvo que la suma de subidas alcance el mínimo."
+        },
+        {
+          "es": "Las apuestas terminan cuando solo queda un jugador o cuando todos los que siguen en juego y tienen fichas han actuado e igualado la apuesta."
+        },
+        {
+          "es": "Después tiran quienes no se han retirado. Si solo queda uno, se lleva el bote sin tirar."
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "title": {
+        "es": "Atajos de teclado"
+      },
+      "paragraphs": [
+        {
+          "es": "Espacio: tirar los dados"
+        },
+        {
+          "es": "C: leer el total durante las tiradas; pasar o igualar en las apuestas"
+        },
+        {
+          "es": "D: leer la última tirada"
+        },
+        {
+          "es": "S: consultar puntos o saldos"
+        },
+        {
+          "es": "T: consultar el turno"
+        },
+        {
+          "es": "F: retirarse de las apuestas"
+        },
+        {
+          "es": "A: apostarlo todo"
+        },
+        {
+          "es": "R: tirar los dados o subir la apuesta, según la fase"
+        },
+        {
+          "es": "B: subir la apuesta"
+        }
+      ]
+    }
+  ],
+  "option_chapters": {
+    "variant": "play",
+    "score_limit": "play",
+    "scoring": "chips",
+    "starting_chips": "chips",
+    "stake": "betting",
+    "round_limit": "chips"
+  }
+}

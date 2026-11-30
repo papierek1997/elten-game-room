@@ -7,6 +7,27 @@ Technical and contributor documentation is maintained in English, in the
 existing files. Player guides and game rules remain multilingual; their
 translations must be kept up to date together.
 
+## Start here for contributors and AI assistants
+
+Read [AGENTS.md](../AGENTS.md) and [CONTRIBUTING.md](../CONTRIBUTING.md) first.
+The contribution guide routes games, application features, UI fixes, bots and
+content work to their existing contracts; it does not replace reading them.
+
+- [New games](ADDING_A_GAME.md#tested-reference-game): a complete existing
+  reference game, an executable two-player scenario and capability-specific steps.
+- [Application features](../CONTRIBUTING.md#adding-or-changing-an-application-feature):
+  entry points, reuse, validation, failure, lifetime, presentation and completion.
+- [Interaction examples](GAME_ACCEPTANCE.md#record-the-interaction-not-just-the-result)
+  and [native modal](UI.md#single-choice-modal-dialogs): defaults, ordered speech,
+  confirmation, cancellation and return, not only a submitted action.
+- [Change-to-test map](TESTING.md#select-checks-from-the-change): select affected
+  scenarios and existing dependent tests; distinguish local, native and live proof.
+- [PR evidence template](../.github/pull_request_template.md): scope, exact
+  verification, player-visible behavior and remaining gaps.
+- [Question](QUIZ_EDITORIAL.md) and [rulebook](RULES_EDITORIAL.md) templates:
+  mandatory source and full language review; natural target-language writing,
+  not mechanically filled sentences or literal translation.
+
 ## For players
 
 - [Power Games — user guide](../content/readme/EN.md): getting started,
@@ -14,8 +35,26 @@ translations must be kept up to date together.
   The [Polish guide](../README.md) and the other translations in
   [content/readme/](../content/readme/) remain available.
 
-## Planned fixes
+The [billiards implementation contract](BILLIARDS.md) describes the practice
+stage, physics and wire units, module ownership and remaining disciplines.
 
+## Implementation and audit plans
+
+These dated plans record agreed scope, past decisions and status at their last
+update. They are not a competing current API specification or instructions to
+restart old work. For new contributions, use the maintained contracts below and
+the current code; confirm any unresolved decision before changing behavior.
+
+- [Extended Power Games audit — 11 November 2026](AUDIT_PLAN_2026_11_11.md):
+  correctness, cumulative costs, complete native interactions and speech,
+  menu/shortcut consistency, concurrency/recovery and proven dead-code cleanup.
+  Includes an independent precision/consistency review of contributor and AI
+  guidance, not limited to documentation of newly extracted shared code.
+  Started with one primary auditor, one independent code/test reviewer and an
+  additional read-only game-model/cost analyst authorized by the maintainer;
+  changed-path live verification and one final clean full source pass.
+  Completed on 12 November after a clean full source pass and independent
+  evidence check. Includes instructions for a fresh run and hash-checked continuation.
 - [Partnerships, conferences and Audio Ball doubles — 23 October 2026](FIXES_PLAN_2026_10_23.md):
   partner invitation and notification design, automatic pairing at tournament
   start, actionable start failures, table-conference leave/microphone behavior
@@ -45,8 +84,14 @@ translations must be kept up to date together.
 
 - [Unreleased Deathmatch work](DEATHMATCH_DEVELOPMENT.md): separate checkouts,
   stable releases, shared fixes and test editions.
+- [Bingo](BINGO.md): variants, tickets, manual/automatic marking, native draws and sound licensing.
+- [Dice games](DICE_GAMES.md): poker/Liar's dice variants, hidden rolls and controls; shared Yahtzee, General and Balut score-sheet feedback.
+- [Go and roulette](GO_ROULETTE.md): boards, scoring agreement, wheels, bets, social pool and rule sources.
+- [Local background music](BACKGROUND_MUSIC.md): general/game tracks, files, MIDI, volumes and lifecycle.
+- [Blackjack games](BLACKJACK.md): card and dice variants, scoring, replay,
+  virtual-chip boundaries and targeted verification.
 - [Architecture](ARCHITECTURE.md): data flow, layers and their responsibilities.
-- [Host API](HOST_API.md): the final ELTEN 3.0.4 contract.
+- [Host API](HOST_API.md): the required final ELTEN 3.0.5 contract.
 - [Building](BUILDING.md): dependencies, tests, generators and staging.
 - [Adding a game](ADDING_A_GAME.md): integrating the model, UI, content and bots.
 - [Snapshot ownership](SNAPSHOT_OWNERSHIP.md) and [benchmarks](BENCHMARKS.md).
@@ -56,6 +101,10 @@ translations must be kept up to date together.
 
 ## Feature contracts
 
+- [Tournament integration](TOURNAMENT_SERVER_INTEGRATION.md): publication,
+  participation, scheduling, invitations, match/results ownership and recovery;
+  [administrator handoff](TOURNAMENT_ADMIN_HANDOFF.md) separates local code from
+  authorized server deployment and diagnostic trials.
 - [Mahjong integration](MAHJONG.md): variants, scoring profiles, shared UI,
   ordinary games, server-private tournament hands and finite history budgets.
 
@@ -70,6 +119,8 @@ translations must be kept up to date together.
 - [Teams, roles and focus](TEAMS_ROLES_AND_FOCUS.md).
 - [Interface languages](INTERFACE_LANGUAGES.md).
 - [Statistics](STATISTICS.md) and their [schema fragment](STATISTICS_TABLES.json).
+- [Darts records and leaderboards](DARTS_RANKINGS.md): analytics lifecycle,
+  concurrent snapshot writes, bounded reads and deployment.
 - [Sports player statistics](SPORTS_LEADERBOARDS.md): match results, goal totals and background persistence.
 - [Question creator](QUIZ_CONTRIBUTIONS.md): private account drafts and
   proposals delivered through messages with a TXT/JSON attachment.
@@ -94,8 +145,9 @@ implementation details remain outside the rules.
 [tools/data/rulebooks/](../tools/data/rulebooks/) contains rulebook sources for
 the `tools/compile-rulebooks.rb` compiler. The game loads generated Ruby from
 `games/generated/rulebooks/` and MO translations; JSON stays outside the package.
-Polish source text is refreshed from PO; the procedure is described in
-[docs/TRANSLATIONS.md](TRANSLATIONS.md).
+Only the Polish fallback text in root-level books is refreshed from PO.
+Independently authored editions in the language subdirectories are edited there,
+not in PO; see [the translation procedure](TRANSLATIONS.md).
 
 The application's changelog has a single source:
 [game_room_changelog.rb](../lib/game_room_changelog.rb), translated through PO/MO

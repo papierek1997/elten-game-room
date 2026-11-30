@@ -16,9 +16,12 @@ module GameRoomGames
   using GameRoomLocalization::Translations
 
   class DuckRacing < Base
+    def round_timing_start_kinds; %i[challenge quiz_question]; end
+    def round_timing_end_kinds; [:challenge_result]; end
     include PublicHistoryAnnouncements
     include GameRoomDuckRacing::Bots
     Logic = GameRoomDuckRacing
+    CARD_HAND_ORDER = CardHandOrder.new(default_sort: 'none', sort_modes: %w[none], suits: [], ranks: Logic::Cards::POOL.map(&:to_s))
 
     def initialize(resources: nil, bot_cache: nil)
       @prepared_resources = resources
@@ -74,13 +77,15 @@ module GameRoomGames
     def content_language_option_key; "question_language"; end
 
     def remembered_option_definitions(definitions, options: nil)
-      super + definitions.select { |definition| definition.key == "question_language" }
+      # New tables use the interface language's general questions. Keep the
+      # challenge checklist preference, but never restore former question sets.
+      super.reject { |definition| definition.key.to_s == "question_sets" }
     end
 
     def table_creation_options(values = {})
       source = values.dup
-      # A remembered checklist belongs to its content language. Resolve that
-      # language from the packs when the preference contains only set IDs.
+      # Explicit table/preset choices belong to their content language. Resolve
+      # it from the packs when the supplied options contain only set IDs.
       ids = option_source_value(source, "question_sets")
       if option_source_value(source, "question_language").to_s.empty? && ids.is_a?(Array) && !ids.empty?
         languages = Logic::QuestionSets.languages(registry: content_registry).select do |language|
@@ -154,7 +159,7 @@ module GameRoomGames
     end
 
     def replay(session, events, repository)
-      input = Logic::ReplayCache::Input.new(session, events, repository)
+      input = prepared_duck_replay_input(session, events, repository)
       session, players = input.session, input.players
       options = options_from_json(session["options"])
       resources = resources_for(options)
@@ -229,6 +234,16 @@ module GameRoomGames
         bot_controller_epoch: session["__control_epoch"], controllers: session.fetch("__controllers", {}).dup,
         duck_challenge_events: challenge_events)
       replay_from_state(state, session, accepted, history)
+    end
+
+    private def prepared_duck_replay_input(session, events, repository)
+      # The native CAS changes on every write, not the meaning of the game.
+      # Reuse only the shared cache's sealed authenticated prefix, with the
+      # same bounded admission as other replay-cache consumers.
+      input = Logic::ReplayCache::Input.new(session.reject { |key, _| key == '__game_revision' }, events, repository,
+        previous: @duck_replay_input)
+      @duck_replay_input = input.retention_bytes <= Logic::ReplayCache::MAX_BYTES ? input : nil
+      input
     end
 
     def replay_from_state(state, session, accepted, history)
@@ -536,12 +551,12 @@ module GameRoomGames
         checked = (@duck_cleanup_checked ||= {})[key]
         next if checked && checked[0].equal?(hidden_submissions) && checked[1] == signature
         begin
-          Logic::LocalResult.cleanup(replay.state, user: actor, vault: hidden_submissions)
+          result_cleaned = Logic::LocalResult.cleanup(replay.state, user: actor, vault: hidden_submissions)
         rescue HiddenSubmissions::StorageError
           next
         end
         if Logic::PrivateRound.cleanup_confirmed(session_id: session_id, user: actor,
-            receipts: receipts, vault: hidden_submissions)
+            receipts: receipts, vault: hidden_submissions) && result_cleaned
           @duck_cleanup_checked[key] = [hidden_submissions, Logic::Session.copy(signature)]
         end
       end

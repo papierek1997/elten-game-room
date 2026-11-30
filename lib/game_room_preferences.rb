@@ -43,6 +43,7 @@ module GameRoomPreferences
       "invitation_blacklist" => [],
       "table_watch_contacts_only" => false,
       "game_sounds" => true,
+      "optional_game_sounds" => true,
       "room_membership_sounds" => true,
       "chat_sounds" => true,
       "invitation_sounds" => true,
@@ -90,6 +91,7 @@ module GameRoomPreferences
       source, allowed_games, "hrtf_games", "hrtf_known_games", allowed_games
     )
     result["hrtf_enabled"] = source["hrtf_enabled"] != false
+    result.delete("display_name")
     result["invitation_notifications"] = normalized_invitation_policy(result["invitation_notifications"])
     result["invitation_blacklist"] = invitation_blacklist(result["invitation_blacklist"])
     result["background_game_sounds"] = %w[all audio never].include?(source["background_game_sounds"]) ? source["background_game_sounds"] : "never"
@@ -99,6 +101,7 @@ module GameRoomPreferences
       background_table_speech
       background_turn_sound
       game_sounds
+      optional_game_sounds
       room_membership_sounds
       chat_sounds
       invitation_sounds
@@ -106,10 +109,21 @@ module GameRoomPreferences
       widget_show_unavailable
     ].each { |key| result[key] = result[key] != false }
     result["sound_volumes"] = sound_volumes(source)
+    result["background_music"] = background_music(source)
     LEGACY_SOUND_KEYS.each do |group, key|
       result[key] = result["sound_volumes"][group] > 0
     end
     result.merge(GameRoomLocalization.normalize_settings(result))
+  end
+
+  def background_music(values)
+    source = values['background_music'].is_a?(Hash) ? values['background_music'] : {}
+    %w[general game].to_h do |kind|
+      track = source[kind].is_a?(Hash) ? source[kind] : {}
+      volume = track['volume'].is_a?(Numeric) ? track['volume'].to_i.clamp(0, 100) : 30
+      path = track['file'].is_a?(String) && !track['file'].include?("\0") ? track['file'].dup : ''
+      [kind, {'enabled' => track['enabled'] == true, 'file' => path, 'volume' => volume}]
+    end
   end
 
   def lobby_announcement_enabled?(values, kind, game_id, game_ids)

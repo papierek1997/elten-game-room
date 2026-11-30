@@ -1,0 +1,87 @@
+{
+  "source": "games/go.rb",
+  "sections": [
+    {
+      "id": "aim",
+      "title": {
+        "pl": "Plansza i ruchy"
+      },
+      "paragraphs": [
+        {
+          "pl": "Otaczaj puste obszary i zachowuj na planszy własne kamienie, żeby zdobyć więcej punktów od przeciwnika. W Go grają dwie osoby. Na początku plansza jest pusta. Czarne zaczynają, a potem gracze na zmianę kładą po jednym kamieniu. Strzałkami przejdź na wolne przecięcie i naciśnij Enter. Kolumny są oznaczone literami od lewej, a wiersze numerami od dołu."
+        },
+        {
+          "pl": "Kamienie tego samego koloru połączone bokami tworzą grupę. Każde wolne przecięcie obok grupy to oddech. Gdy zabierzesz grupie przeciwnika ostatni oddech, zdejmujesz ją z planszy. Nie możesz dołożyć kamienia, który po ewentualnym zbiciu pozostawi twoją grupę bez oddechu. Nie wolno też odtwarzać wcześniejszego układu planszy."
+        }
+      ]
+    },
+    {
+      "id": "scoring",
+      "title": {
+        "pl": "Pas i liczenie punktów"
+      },
+      "paragraphs": [
+        {
+          "pl": "Jeśli nie chcesz kłaść kamienia, naciśnij P. Gdy obaj gracze spasują z rzędu, przechodzicie do liczenia. Wybierz kamień i naciśnij Enter, żeby oznaczyć całą grupę jako martwą lub przywrócić jej status żywej. Enter na pustym przecięciu zmienia status całego połączonego obszaru na neutralny lub z powrotem na liczony."
+        },
+        {
+          "pl": "Sprawdź proponowany wynik klawiszem S. Zatwierdź go klawiszem A, jeśli się zgadzasz. Po każdej zmianie oznaczeń trzeba zatwierdzić wynik ponownie; zmiana martwych grup kasuje też oznaczenia neutralnych obszarów. Jeśli chcecie dalej grać, naciśnij R. Kamienie zostają na planszy, oznaczenia znikają, a ruch ma przeciwnik."
+        },
+        {
+          "pl": "W podstawowej odmianie dostajesz punkt za każdy swój żywy kamień oraz za każde puste przecięcie w obszarze otoczonym wyłącznie twoim kolorem. Obszary neutralne nie dają punktów. Białe mają dodatkowe punkty, zwane komi. Gdy obie strony zatwierdzą wynik, wygrywa wyższy; równe wyniki dają remis."
+        }
+      ]
+    },
+    {
+      "id": "variants",
+      "title": {
+        "pl": "Rozmiar planszy i odmiany"
+      },
+      "paragraphs": [
+        {
+          "pl": "Przy tworzeniu stołu możesz wybrać planszę 9 na 9, 13 na 13 albo 19 na 19 oraz wysokość komi."
+        },
+        {
+          "pl": "- Liczenie terytorium: zamiast żywych kamieni liczysz zbite kamienie przeciwnika oraz jego grupy uznane za martwe. Nadal doliczasz otoczone puste przecięcia."
+        },
+        {
+          "pl": "- Atari Go: wygrywa pierwsze zbicie. Dwa pasy bez zbicia oznaczają remis; klawisz S podaje liczbę zbić zamiast punktów."
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "title": {
+        "pl": "Skróty klawiszowe"
+      },
+      "paragraphs": [
+        {
+          "pl": "Strzałki: przeglądaj przecięcia"
+        },
+        {
+          "pl": "Enter: połóż kamień albo zmień oznaczenie"
+        },
+        {
+          "pl": "P: spasuj"
+        },
+        {
+          "pl": "S: sprawdź proponowany wynik lub zbicia w Atari Go"
+        },
+        {
+          "pl": "A: zatwierdź wynik"
+        },
+        {
+          "pl": "R: wróć do gry po pasach"
+        },
+        {
+          "pl": "Q: poddaj partię"
+        }
+      ]
+    }
+  ],
+  "option_chapters": {
+    "variant": "variants",
+    "size": "variants",
+    "komi": "variants"
+  }
+}

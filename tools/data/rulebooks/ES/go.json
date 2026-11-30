@@ -1,0 +1,87 @@
+{
+  "source": "games/go.rb",
+  "sections": [
+    {
+      "id": "aim",
+      "title": {
+        "es": "Tablero y jugadas"
+      },
+      "paragraphs": [
+        {
+          "es": "Rodea zonas vacías y conserva tus piedras en el tablero para sumar más puntos que tu rival. El go se juega entre dos personas y empieza con el tablero vacío. Juegan primero las negras; después se coloca una piedra por turno. Muévete con las flechas a una intersección libre y pulsa Intro. Las columnas llevan letras desde la izquierda y las filas se numeran desde abajo."
+        },
+        {
+          "es": "Las piedras del mismo color unidas por las líneas forman un grupo. Las intersecciones libres a su lado son sus libertades. Si ocupas la última libertad de un grupo rival, lo retiras entero. Después de retirar las capturas, tu grupo debe tener alguna libertad. Tampoco puedes repetir una posición anterior del tablero."
+        }
+      ]
+    },
+    {
+      "id": "scoring",
+      "title": {
+        "es": "Pasar y contar los puntos"
+      },
+      "paragraphs": [
+        {
+          "es": "Pulsa P si prefieres pasar. Dos pases seguidos abren el recuento. Intro sobre una piedra marca todo el grupo como muerto o lo recupera. En un cruce vacío, cambia entre contar y no contar toda la región conectada."
+        },
+        {
+          "es": "Pulsa S para escuchar el resultado propuesto y A para aceptarlo. Cualquier cambio anula las dos aprobaciones; cambiar un grupo muerto también quita las marcas de regiones neutrales. R reanuda la partida: las piedras se quedan, las marcas se quitan y juega la otra persona."
+        },
+        {
+          "es": "En el recuento inicial, cada piedra viva de tu color y cada cruce vacío rodeado solo por tu color vale un punto. Las regiones neutrales no puntúan. Las blancas reciben una compensación llamada komi. Cuando ambos aceptan el resultado, gana la mayor puntuación. A igualdad, empate."
+        }
+      ]
+    },
+    {
+      "id": "variants",
+      "title": {
+        "es": "Tamaño del tablero y variantes"
+      },
+      "paragraphs": [
+        {
+          "es": "Al crear la mesa puedes elegir un tablero de 9×9, 13×13 o 19×19 y ajustar el komi."
+        },
+        {
+          "es": "- Recuento por territorio: en vez de piedras vivas, cuenta las capturas y las piedras rivales declaradas muertas. Los cruces vacíos rodeados también cuentan."
+        },
+        {
+          "es": "- Atari go: gana la primera captura. Dos pases sin capturas empatan. S lee las capturas, no el territorio."
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "title": {
+        "es": "Atajos de teclado"
+      },
+      "paragraphs": [
+        {
+          "es": "Flechas: recorrer las intersecciones"
+        },
+        {
+          "es": "Intro: colocar una piedra o cambiar una marca"
+        },
+        {
+          "es": "P: pasar"
+        },
+        {
+          "es": "S: leer el resultado propuesto o las capturas en Atari go"
+        },
+        {
+          "es": "A: aceptar el resultado"
+        },
+        {
+          "es": "R: reanudar después de pasar"
+        },
+        {
+          "es": "Q: abandonar"
+        }
+      ]
+    }
+  ],
+  "option_chapters": {
+    "variant": "variants",
+    "size": "variants",
+    "komi": "variants"
+  }
+}

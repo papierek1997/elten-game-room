@@ -8,13 +8,13 @@ GameRoomContent.registry.register_pack(GameRoomContent::Pack.new(
   set_id: "quiz.wikidata",
   kind: "quiz",
   language_id: "pl-PL",
-  title: GameRoomLocalization.translate("General knowledge"),
   game_ids: ["quiz"],
   author: "PolQA/MAUPQA (IPI PAN), Polsat; bratczyk96, turekcom, Zuzler (community questions); adaptation for Power Games",
   license: "Mixed: CC-BY-SA-4.0 (PolQA/MAUPQA); Milionerzy by permission; community submissions for Power Games. See QUIZ_PL_GENERAL_SOURCES.txt",
-  version: 22,
-  entry_count: 14940,
-  checksum: "b857e9337d332f807de6619e586bae0d79e764240c2ec0152e306838ea3cca16",
+  title: GameRoomLocalization.translate("General knowledge"),
+  version: 26,
+  entry_count: 14987,
+  checksum: "5afe99a5105e0b49becf0b53e8f396ebca62ecc35b276bd9e2f0962738e5106d",
   loader: lambda {
     require_relative "quiz_pl_wikidata_data"
     GameRoomContent::Packa0830f585cc4689a1e2a6335.load

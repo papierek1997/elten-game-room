@@ -16,6 +16,7 @@ require_relative "room_presentation"
 require_relative "participant_menu"
 require_relative "network_errors"
 require_relative "game_session_clock"
+require_relative "game_duration"
 require_relative "game_session_runner"
 require_relative "presentation_replay"
 require_relative "game_background_presentation"
@@ -175,6 +176,7 @@ class GameScreen
   end
 
   def close_covered_session
+    @program.background_music.leave_game(event_presenter) if @program.respond_to?(:background_music)
     stop_session_runner
     event_presenter.event_presentation&.close
     @game_client&.close
@@ -209,6 +211,11 @@ class GameScreen
         signal_received_at,
         stage_started_at: snapshot_started_at
       )
+      if payload && payload.first == :new_session
+        @new_session_id = payload.last
+        return :back if switch_to_new_session == false
+        next
+      end
       if payload == nil
         # nil from the network boundary means an unavailable read, NOT a
         # confirmed room closure. Keep the last complete projection.
@@ -256,8 +263,8 @@ class GameScreen
         signal_received_at,
         stage_started_at: replay_started_at
       )
-      process_new_events(replay, signal_received_at: signal_received_at)
       process_new_table_activity(replay)
+      process_new_events(replay, signal_received_at: signal_received_at)
       @pending_signal_received_at = nil
       verify_pending_move(replay) unless using_cached_payload
 
@@ -290,6 +297,12 @@ class GameScreen
         show_game_rules(replay)
       when :save_table_history
         save_presented_history(replay)
+      when :toggle_round_pause
+        status = network_task(_("Pause between rounds"), ui: :none) do
+          @session_runner.toggle_round_pause(session: @session, replay: replay)
+        end
+        speak(_("You can pause only between rounds.")) if status && status != :ok
+        @suppress_surface_focus = true
       when :save_game
         if GameRoomTournamentMarker.present?(@table, @session)
           speak(_("Tournament games cannot be saved or resumed from a saved game."))
@@ -364,6 +377,11 @@ class GameScreen
       end
     end
   ensure
+    close_game_runtime
+  end
+
+  private def close_game_runtime
+    @program.background_music.leave_game(event_presenter) if @program.respond_to?(:background_music)
     @chat_sends&.clear
     @layout&.computer_changes&.clear
     @pending_move_intent = nil
@@ -464,6 +482,9 @@ class GameScreen
     if packet && !packet.equal?(@background_presented_snapshot)
       @background_presented_snapshot = packet
       data = Marshal.load(Marshal.dump(packet))
+      if data[:session]['__aborted'] && @program.respond_to?(:background_music)
+        @program.background_music.leave_game(event_presenter)
+      end
       @background_timer_data = nil
       present_session_membership(data[:members])
       if @game.background_client? && !data[:session]["__aborted"]
@@ -494,6 +515,7 @@ class GameScreen
   end
 
   def background_session_closed
+    @program.background_music.leave_game(event_presenter) if @program.respond_to?(:background_music)
     @game_client&.close if @game.background_client?
     @sound_output&.close
   end
@@ -570,8 +592,16 @@ class GameScreen
   def activate_game_shortcut(shortcut, surface = nil, replay: nil)
     case shortcut.kind
     when :announcement
-      speak(shortcut.message) if !shortcut.message.to_s.empty?
+      message = game_announcement_text(shortcut, replay)
+      hand_id = shortcut.payload['hand_id']
+      if hand_id && replay && @game && surface.respond_to?(:displayed_hand_cards)
+        cards = surface.displayed_hand_cards(hand_id)
+        message = @game.displayed_hand_announcement(replay, Session.name, cards: cards, hand_id: hand_id) || message if cards
+      end
+      speak(message) if !message.to_s.empty?
       nil
+    when :grid_preview
+      show_shortcut_grid(shortcut, replay)
     when :browse
       browse_shortcut_choices(shortcut)
       nil
@@ -611,6 +641,14 @@ class GameScreen
     end
   end
 
+  def game_announcement_text(shortcut, replay)
+    scope = shortcut.payload['duration_scope']
+    return shortcut.message unless %w[game round].include?(scope)
+
+    GameRoomDuration.text(scope, game: @game, replay: replay, session: @session,
+      repository: @repository, now: @session && action_time)
+  end
+
   # The first selection is a small public event. Once it has been accepted,
   # the game supplies the actual form. Cancelling that form returns to the
   # player list; cancelling the player list refreshes the replay if at least
@@ -636,8 +674,8 @@ class GameScreen
     end
   end
 
-  def refreshed_announcement_shortcut(shortcut, replay, viewer)
-    return shortcut if shortcut.kind != :announcement
+  def refreshed_game_shortcut(shortcut, replay, viewer)
+    return shortcut unless %i[announcement grid_preview].include?(shortcut.kind)
 
     normalized_game_shortcuts(@game.game_shortcuts(replay, viewer)).find do |candidate|
       candidate.key == shortcut.key && candidate.modifiers.to_a == shortcut.modifiers.to_a
@@ -651,7 +689,7 @@ class GameScreen
       # Announce the error with the reopened field, rather than interrupting
       # an alert as soon as focus returns. No dependency on speech duration.
       prompt = error_text == nil ? shortcut.prompt : "#{GameRoomContent.utf8(error_text)} #{GameRoomContent.utf8(shortcut.prompt)}"
-      entered = input_text(
+      entered = number_shortcut_input(
         prompt,
         flags: EditBox::Flags::Numbers,
         text: value_text,
@@ -681,31 +719,34 @@ class GameScreen
     end
   end
 
-  def choice_shortcut_action(shortcut)
-    selected_index = 0
-    result = nil
-    choices = shortcut.choices.to_a
-    list = ListBox.new(
-      choices.map(&:label),
-      header: shortcut.prompt,
-      index: selected_index,
-      quiet: true
-    )
-    select_button = Button.new(_("Select"))
-    cancel_button = Button.new(_("Cancel"))
-    form = GameRoomUI::Form.new([list, select_button, cancel_button], program: @program, quiet: true)
-    form.accept_button = select_button
-    form.cancel_button = cancel_button
-    form.hide(select_button)
-    form.hide(cancel_button)
-    select_button.on(:press) do
-      selected_index = list.index.to_i
-      result = choices[selected_index]
-      form.resume
-    end
-    cancel_button.on(:press) { form.resume }
+  # One native form owns the initial focus. The host's input_text focuses
+  # both in EditBox's constructor and explicitly, announcing the same field
+  # twice. Keep this local to game number prompts; do not patch host controls.
+  def number_shortcut_input(prompt, flags:, text:, escapable:, select_all:)
+    opened = false
+    dialog_open
+    opened = true
+    field = EditBox.new(GameRoomContent.utf8(prompt), type: flags, text: text, quiet: true)
+    field.select_all if select_all
+    accept = Button.new(_("Select"))
+    cancel = Button.new(_("Cancel"))
+    form = GameRoomUI::Form.new([field], program: @program, quiet: true)
+    form.accept_button = accept
+    form.cancel_button = cancel if escapable
+    entered = nil
+    accept.on(:press) { entered = field.text; form.resume }
+    cancel.on(:press) { form.resume }
     form.wait
+    entered
+  ensure
+    dialog_close if opened
     EltenAPI::KeyboardState.clear_current_frame if defined?(EltenAPI::KeyboardState)
+  end
+
+  def choice_shortcut_action(shortcut)
+    choices = shortcut.choices.to_a
+    selected_index = GameRoomUI.choose_index(shortcut.prompt, choices.map(&:label), program: @program)
+    result = choices[selected_index] unless selected_index.nil?
     return nil if result == nil
 
     GameSurfaces::Action.new(
@@ -728,14 +769,15 @@ class GameScreen
       when :boolean
         CheckBox.new(definition.label, checked: definition.default == true)
       when :choice
-        ListBox.new(definition.choices.map(&:label), header: definition.label, index: 0, quiet: true)
+        ListBox.new(definition.choices.map(&:label), header: definition.label,
+          index: definition.choices.index { |choice| choice.value == definition.default } || 0, quiet: true)
       when :multiple_choice
         ListBox.new(definition.choices.map(&:label), header: definition.label, index: 0,
           flags: ListBox::Flags::MultiSelection, quiet: true)
       end
       [definition, control]
     end
-    submit = Button.new(_("Send proposal"))
+    submit = Button.new(shortcut.submit_label || _("Send proposal"))
     cancel = Button.new(_("Cancel"))
     form = GameRoomUI::Form.new(bindings.map(&:last) + [submit, cancel], program: @program, quiet: true)
     form.accept_button = submit
@@ -774,13 +816,48 @@ class GameScreen
     GameSurfaces::Action.new(kind: shortcut.action_kind, name: shortcut.action_name, payload: shortcut.payload.merge(result), source: "shortcut:#{shortcut.key}")
   end
 
+  def show_shortcut_grid(shortcut, replay)
+    surface = GameSurfaces.build(shortcut.default_value)
+    back = Button.new(_("Back"))
+    form = GameRoomUI::Form.new(surface.fields + [back], program: @program, quiet: true)
+    form.extend(GameRoomLayout::ShortcutFormBehavior)
+    form.cancel_button = back
+    form.hide(back)
+    back.on(:press) { form.resume }
+    result = nil
+    surface.on_action do |selection|
+      next if @layout&.form&.game_room_pending_operation || @session&.fetch("__frozen", false) || event_presentation_busy?
+      result = selection
+      form.resume
+    end
+    announcements = shortcut.default_value.shortcuts.to_a
+    if replay && @game
+      announcements += @game.game_shortcuts(replay, Session.name).select { |key| key.kind == :announcement }
+    end
+    unless announcements.empty?
+      raise ArgumentError, 'Grid inspection accepts announcement shortcuts only' unless announcements.all? { |key| key.kind == :announcement }
+      announcements = announcements.uniq { |key| [key.key, key.modifiers] }
+      bind_game_shortcuts(form, surface.fields, announcements) { |key| speak(game_announcement_text(key, replay)) }
+    end
+    if @layout&.form&.game_room_pending_operation
+      @layout.form.open_game_room_background_help(form)
+    else
+      form.wait
+    end
+    EltenAPI::KeyboardState.clear_current_frame if defined?(EltenAPI::KeyboardState)
+    result
+  end
+
   def browse_shortcut_choices(shortcut)
-    choices = shortcut.choices.to_a
-    index = choices.index { |choice| shortcut.default_value != nil && choice.value == shortcut.default_value } || 0
+    pages = [shortcut, shortcut.alternate_page].compact
+    position = 0
+    indices = pages.map do |page|
+      page.choices.index { |choice| page.default_value != nil && choice.value == page.default_value } || 0
+    end
     list = ListBox.new(
-      choices.map(&:label),
+      shortcut.choices.map(&:label),
       header: shortcut.prompt,
-      index: index,
+      index: indices.first,
       quiet: true
     )
     back_button = Button.new(_("Back"))
@@ -788,12 +865,30 @@ class GameScreen
     form.cancel_button = back_button
     form.hide(back_button)
     back_button.on(:press) { form.resume }
+    if pages.size == 2
+      %i[key_left key_right].each_with_index do |key, destination|
+        list.on(key) do
+          next if position == destination || !GameRoomUI.modifiers_when_pressed(list, key, include_insert: true).empty?
+
+          indices[position] = list.index
+          position = destination
+          page = pages[position]
+          list.header = page.prompt
+          list.options = page.choices.map(&:label)
+          list.index = indices[position]
+          list.focus
+        end
+      end
+    end
     list.on(:select) do
-      choice = choices[list.index.to_i]
+      choice = pages[position].choices[list.index.to_i]
       children = choice&.value
-      next unless children.is_a?(Array) && !children.empty? && children.all? { |child| child.is_a?(GameRoomGames::ShortcutChoice) }
-      nested = GameRoomGames::GameShortcut.new(key: shortcut.key, kind: :browse, label: choice.label, prompt: choice.label, choices: children)
-      browse_shortcut_choices(nested)
+      if children.is_a?(GameRoomGames::GameShortcut) && children.kind == :browse
+        browse_shortcut_choices(children)
+      elsif children.is_a?(Array) && !children.empty? && children.all? { |child| child.is_a?(GameRoomGames::ShortcutChoice) }
+        nested = GameRoomGames::GameShortcut.new(key: shortcut.key, kind: :browse, label: choice.label, prompt: choice.label, choices: children)
+        browse_shortcut_choices(nested)
+      end
     end
     if @layout&.form&.game_room_pending_operation
       @layout.form.open_game_room_background_help(form)
@@ -838,6 +933,11 @@ class GameScreen
     @selected_surface_action = nil
     surface, surface_session = @layout&.surface, @layout&.session_id
     actor = selected_action_actor(selection, replay)
+    if same_user?(actor, Session.name) && (message = @game.action_confirmation(selection, replay, actor))
+      answer = GameRoomUI.choose_index(message, [_("No"), _("Yes")], program: @program, flags: ListBox::Flags::AnyDir)
+      return false unless answer == 1 && @new_session_id.nil? && !@session['__frozen'] &&
+        !connection_recovery_pending? && !event_presentation_busy?
+    end
     if @session_runner
       result = submit_runner_action(replay, selection, actor, title: _("Sending action"), intent: intent)
       return false unless result
@@ -881,6 +981,9 @@ class GameScreen
   def confirm_surface_action(surface, selection, session_id:, status: :ok)
     return unless surface && @layout&.surface.equal?(surface) && @layout.session_id == session_id &&
       @repository.session_id(@session) == session_id
+    if status != :ok && @game_client&.respond_to?(:action_rejected)
+      @game_client.action_rejected(selection.to_h, status)
+    end
     changed = status == :ok ? surface.action_accepted(selection) : surface.action_rejected(selection, status)
     remember_layout_position if changed
   end
@@ -1066,9 +1169,21 @@ class GameScreen
         room = @room_snapshot || @room_snapshot_provider.call
         # Notifications carry persisted events. Only failed/uncertain reads
         # bypass local stack metadata; retain the complete room projection.
-        snapshot = @repository.snapshot_for(@session, read_only: true,
-          force_events: @automatic_recovery_pending && !@synchronizer.reconciled?)
-        [snapshot, room, @activity_entries || activity_entries_for(room)]
+        begin
+          snapshot = @repository.snapshot_for(@session, read_only: true,
+            force_events: @automatic_recovery_pending && !@synchronizer.reconciled?)
+        rescue GameRoomNetworkErrors::GamePaused
+          # A covered/just-opened screen may have missed the rematch wake-up.
+          # Retired moves must not become an empty replay of the old game.
+          # Use the existing full session switch; never reuse its old client.
+          latest = @repository.session_for_table(@table)
+          latest_id = @repository.session_id(latest)
+          raise unless latest_id.positive? && latest_id != @repository.session_id(@session)
+          next [:new_session, latest_id]
+        end
+        activity = @activity_entries
+        activity = nil if snapshot && snapshot.session['__game_boundary'] != @session['__game_boundary']
+        [snapshot, room, activity || activity_entries_for(room)]
       end
     end
   end
@@ -1203,10 +1318,17 @@ class GameScreen
       Session.name,
       surface_state: @surface_state
     )
+    local_entries = if @game_client&.respond_to?(:local_history_entries)
+      @game_client.local_history_entries.to_a.map do |text|
+        GameRoomHistory::Entry.new(text: text.to_s, category: :game)
+      end
+    else
+      []
+    end
     if @activity_repository == nil
       return game_entries.map do |entry|
         GameRoomHistory::Entry.new(text: entry.text.to_s, category: :game)
-      end
+      end + local_entries
     end
 
     @activity_repository.merged_history_entries(
@@ -1214,7 +1336,7 @@ class GameScreen
       game_events: replay.accepted_events,
       activity_entries: @activity_entries.to_a,
       game_name: @game_name
-    )
+    ) + local_entries
   end
 
   def combined_history_items(replay)
@@ -1224,6 +1346,20 @@ class GameScreen
   def refresh_history_control(history, replay)
     @layout.update_history(combined_history_items(replay))
     @history_index = history.entry_index
+  end
+
+  # Clients publish a cheap revision when private, presentation-only history
+  # changes independently of the durable game log. Consume it on the owning
+  # form timer, never from a background client frame or by rebuilding the form.
+  def refresh_local_client_history(replay)
+    client = @game_client
+    return unless client&.respond_to?(:local_history_revision) && @layout
+
+    revision = client.local_history_revision
+    return if @history_client.equal?(client) && @history_client_revision == revision
+
+    refresh_history_control(@layout.history, replay)
+    @history_client, @history_client_revision = client, revision
   end
 
   def process_new_table_activity(replay, entries: @activity_entries, background: false)

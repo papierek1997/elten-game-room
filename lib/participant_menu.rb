@@ -152,6 +152,13 @@ module GameRoomParticipantMenu
       actions << :personal_settings if settings && game&.personal_settings_action
       actions -= [:invite_online, :invite_contacts] if game && !game.table_invitations_allowed?(options.to_h)
       actions -= [:observe_next_game, :play_next_game, :manage_roles] if game && !game.role_selection_allowed?(options.to_h)
+      if actions.include?(:edit_options) || actions.include?(:edit_teams)
+        current_room = room&.call
+        current_control = control&.call
+        if GameRoomTournamentMarker.present?(current_room&.table, current_control.to_h[:session])
+          actions -= [:edit_options, :edit_teams]
+        end
+      end
       actions
     end
     layout.form.bind_context do |menu|
@@ -173,7 +180,7 @@ module GameRoomParticipantMenu
           if entry.action == :table_options
             read_options.call
           elsif entry.action == :personal_settings
-            settings.call
+            run_personal_settings(layout, focused, settings)
           else
             dispatch.call(entry.action, nil)
           end
@@ -255,7 +262,7 @@ module GameRoomParticipantMenu
 
   def participant_role_action(available:, room:, participant:, viewer: Session.name)
     return nil unless available.include?(:manage_roles) && room && GameRoomParticipants.human?(participant) &&
-      GameRoomParticipants.includes?(room.members, participant) && !GameRoomParticipants.same?(participant, viewer)
+      GameRoomParticipants.includes?(room.members, participant)
 
     room.observer?(participant) ? :make_player : :make_observer
   end
@@ -264,6 +271,32 @@ module GameRoomParticipantMenu
     (observing ? _("Make %{player} a player for the next game") : _("Make %{player} an observer for the next game")) % {
       player: GameRoomParticipants.display_name(participant)
     }
+  end
+
+  def run_personal_settings(layout, focused, settings)
+    saved = nil
+    begin
+      saved = settings.call
+    ensure
+      restore_personal_settings_focus(layout, focused, saved: !!saved)
+    end
+    saved
+  end
+
+  def restore_personal_settings_focus(layout, focused, saved:)
+    fields = layout.form.fields
+    return unless focused && fields[layout.form.index.to_i].equal?(focused)
+
+    attribute = if focused.respond_to?(:header) && focused.respond_to?(:header=) && !focused.header.to_s.empty?
+      :header
+    elsif focused.respond_to?(:label) && focused.respond_to?(:label=) && !focused.label.to_s.empty?
+      :label
+    end
+    original = focused.public_send(attribute) if attribute
+    focused.public_send("#{attribute}=", "#{_('Settings saved.')} #{original}") if saved && attribute
+    focused.focus(layout.form.index.to_i, fields.length)
+  ensure
+    focused.public_send("#{attribute}=", original) if attribute
   end
 
   def add_context_help(layout, actions, game: nil)

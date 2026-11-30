@@ -14,7 +14,9 @@ GameRoomBotNames::NAMES.each do |token, name|
     raise "Binary lobby bot announcement lost name" unless global.valid_encoding? && global.include?(name) && !global.include?("komputer")
   end
 end
-raise "Lost games during binary loading" unless registry.ids.length == 40
+expected_games = JSON.parse(File.read(File.join(__dir__, '../fixtures/game_descriptions_pl.json'), encoding: 'UTF-8')).keys
+missing_games, unexpected_games = expected_games - registry.ids, registry.ids - expected_games
+raise "Unexpected games during binary loading: missing=#{missing_games.inspect}, extra=#{unexpected_games.inspect}" unless missing_games.empty? && unexpected_games.empty?
 raise "Deathmatch was not loaded from binary sources" unless registry.ids.include?("deathmatch")
 raise "Typing Mania was not loaded from binary sources" unless registry.ids.include?('mania_pisania')
 %w[bouillabaisse scopa].each { |id| raise "Missing new card game: #{id}" unless registry.ids.include?(id) }
@@ -78,7 +80,8 @@ end
 # second ordinary require of the checkout. No network or host UI is used.
 raise "Missing binary save engine" unless defined?(GameRoomSavedGameArchive) && GameRoomSavedGameArchive::FORMAT == 1
 raise "Missing binary saved games menu" unless EltenGameRoom::MAIN_OPTIONS.include?(RULES_CATALOG.fetch("Saved games"))
-raise "Wrong number of saveable games" unless registry.ids.count { |id| registry.build(id).supports_saved_games? } == 34
+without_saves = registry.ids.reject { |id| registry.build(id).supports_saved_games? }
+raise "Unexpected games without saves" unless without_saves.sort == %w[audio_ball axel_pong battleship categories deathmatch quiz]
 raise "Typing Mania saves were lost during binary loading" unless registry.build('mania_pisania').supports_saved_games?
 raise "Bridge saves were lost during binary loading" unless registry.build("bridge").supports_saved_games?
 raise "Mille Bornes saves were lost during binary loading" unless registry.build("mille_bornes").supports_saved_games?
@@ -119,7 +122,9 @@ binary_transport = Object.new
 binary_transport.define_singleton_method(:start) { true }
 invitation_app.instance_variable_set(:@transport, binary_transport)
 invitation_app.define_singleton_method(:initialize_services) {}
-invitation_app.define_singleton_method(:check_server_table_access) {}
+invitation_app.define_singleton_method(:check_server_table_access) do |announce: true|
+  raise 'Ordinary invitation suppressed its access announcement' unless announce
+end
 invitation_app.define_singleton_method(:run_network_task) { |*_args, **_kwargs, &operation| operation.call }
 invitation_app.define_singleton_method(:load_pending_invitations) do
   collector.pending(recipient: "Bob").map do |row|

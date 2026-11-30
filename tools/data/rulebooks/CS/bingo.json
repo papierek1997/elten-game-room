@@ -1,0 +1,91 @@
+{
+  "source": "games/bingo.rb",
+  "sections": [
+    {
+      "id": "aim",
+      "title": {
+        "cs": "Karta a cíl hry"
+      },
+      "paragraphs": [
+        {
+          "cs": "Každý dostane jednu kartu a všichni slyší stejná čísla. Výchozí hra má 90 míčků. Nejdřív jde o jeden úplný řádek, potom o dva řádky a nakonec o celou kartu. Vyhrává ten, kdo ji vyplní první. Pokud ji více hráčů vyplní při stejném čísle, dělí se o výhru."
+        },
+        {
+          "cs": "Kartu procházíš šipkami. Ve výchozí hře se čísla označují automaticky a hra hlásí vítěze jednotlivých etap. Čísla se neopakují. L přečte poslední číslo, D otevře seznam všech vylosovaných čísel."
+        }
+      ]
+    },
+    {
+      "id": "marking",
+      "title": {
+        "cs": "Ruční označování"
+      },
+      "paragraphs": [
+        {
+          "cs": "V ručním režimu najeď šipkami na vylosované číslo na kartě a stiskni Enter. Číslo můžeš také napsat po stisknutí M. Označit lze i čísla z dřívějšího losování."
+        },
+        {
+          "cs": "Pokud máš požadovaný obrazec, ohlas bingo klávesou B. Jinak stiskni R, až budeš s označováním hotový. Další číslo se losuje, až skončí všichni. Hlášení u stejného čísla se posuzují společně, takže rychlost stisku B nerozhoduje."
+        },
+        {
+          "cs": "Po výhře za jeden či dva řádky u 90 míčků zkontroluj další cíl. Pokud ho už máš, ohlas ho ještě u stejného čísla. Jinak znovu stiskni R. Pokud míčky dojdou a nikdo správně neohlásí poslední obrazec, hra skončí remízou."
+        }
+      ]
+    },
+    {
+      "id": "variants",
+      "title": {
+        "cs": "Varianty binga"
+      },
+      "paragraphs": [
+        {
+          "cs": "Při vytváření stolu můžeš nastavit odstup mezi automatickými losováními. Výchozí odstup je pět sekund."
+        },
+        {
+          "cs": "- 90 míčků: tři řádky po pěti číslech v devíti sloupcích. Výhry za jeden a dva řádky se hlásí průběžně; rozhoduje celá karta."
+        },
+        {
+          "cs": "- 75 míčků: pět řádků a sloupce B, I, N, G, O. Volný střed se počítá od začátku."
+        },
+        {
+          "cs": "- 80 míčků: čtyři řádky a čtyři sloupce. U 75 a 80 míčků zvolíš řádek, sloupec či úhlopříčku, čtyři rohy, nebo celou kartu."
+        },
+        {
+          "cs": "- 30 míčků: tři řádky a tři sloupce bez volného pole. Vyhrává celá karta."
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "title": {
+        "cs": "Klávesové zkratky"
+      },
+      "paragraphs": [
+        {
+          "cs": "L: přečíst poslední číslo"
+        },
+        {
+          "cs": "D: procházet vylosovaná čísla"
+        },
+        {
+          "cs": "Enter na kartě: označit číslo v ručním režimu"
+        },
+        {
+          "cs": "M: zadat číslo k označení"
+        },
+        {
+          "cs": "B: ohlásit bingo"
+        },
+        {
+          "cs": "R: ukončit označování"
+        }
+      ]
+    }
+  ],
+  "option_chapters": {
+    "variant": "variants",
+    "pattern": "variants",
+    "marking": "marking",
+    "ball_interval": "marking"
+  }
+}

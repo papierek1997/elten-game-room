@@ -1,0 +1,113 @@
+{
+  "source": "games/dice_poker.rb",
+  "sections": [
+    {
+      "id": "aim",
+      "title": {
+        "cs": "Cíl hry"
+      },
+      "paragraphs": [
+        {
+          "cs": "S pěti kostkami sestav silnější kombinaci než soupeři a vyhraj žetony v banku. Výsledky svých hodů slyšíš jen ty. Každý odehraje svůj tah a ponechá si kombinaci, potom začne sázení. Po dohodnutém počtu kol vyhrává hráč s nejvíce žetony."
+        }
+      ]
+    },
+    {
+      "id": "turns",
+      "title": {
+        "cs": "Hody a výběr kostek"
+      },
+      "paragraphs": [
+        {
+          "cs": "Poprvé hoď Enterem. Mezerník přečte kostky. Chceš-li některé hodit znovu, vybírej je klávesami 1–6 podle hozené hodnoty. Dvakrát stisknutá pětka vybere dvě kostky s pětkou, pokud je máš. Stisk stejné číslice se Shiftem jednu takovou kostku z výběru odebere."
+        },
+        {
+          "cs": "Enter znovu hodí vybranými kostkami a ostatní ponechá. Pokud ti kombinace vyhovuje, ponech ji klávesou K nebo ji po posledním hodu vyber ze seznamu. Obvykle máš nejvýš tři hody. Je-li zapnutý limit prvního hráče, ostatní mají nejvýš tolik hodů, kolik použil on. V dalším kole začíná jiný hráč."
+        }
+      ]
+    },
+    {
+      "id": "variants",
+      "title": {
+        "cs": "Kombinace a varianty"
+      },
+      "paragraphs": [
+        {
+          "cs": "Od nejsilnější: pět stejných, čtveřice, full house, postupka, trojice, dva páry, pár a nejvyšší kostka. Postupka je 1–5 nebo 2–6, z nichž vyhrává 2–6. U stejné kombinace porovnej nejprve hodnoty, které ji tvoří, potom zbývající kostky."
+        },
+        {
+          "cs": "Můžeš hrát bez postupek, případně bez postupek s jedničkami jako nejvyšší hodnotou. Jinak jsou nejvyšší šestky."
+        }
+      ]
+    },
+    {
+      "id": "betting",
+      "title": {
+        "cs": "Hra o žetony"
+      },
+      "paragraphs": [
+        {
+          "cs": "Každý zaplatí vklad a odehraje svůj tah. Své kostky a kombinaci slyšíš jen ty, ostatní se dozvědí pouze to, že házíš. Klávesa H připomene tvou kombinaci i při čekání nebo sázení."
+        },
+        {
+          "cs": "Sázení začne, až všichni potvrdí své kombinace. C vyčká nebo dorovná, R či B zvýší sázku, F odstoupí a A vsadí všechno. Odstoupením se vzdáváš nároku na bank. Po skončení sázení se ukážou kombinace hráčů, kteří o něj dál hrají; ostatní zůstanou skryté. Pokud všichni kromě jednoho odstoupí, vítěz získá bank bez ukázání kostek."
+        },
+        {
+          "cs": "Bank získá nejlepší kombinace, při shodě se dělí. Zbylé žetony se přidělují podle pořadí v kole. Od soupeře nemůžeš vyhrát víc, než kolik jsi sám vsadil. Nedorovnaná část se vrací. Po posledním kole nebo když zbývá jediný hráč se žetony vyhrává nejvyšší zůstatek. Pokud na bank nemá nárok nikdo, vklady se vrátí. Shodný nejvyšší zůstatek znamená remízu."
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "title": {
+        "cs": "Klávesové zkratky"
+      },
+      "paragraphs": [
+        {
+          "cs": "Enter: hodit nebo potvrdit"
+        },
+        {
+          "cs": "1–6: vybrat kostku s touto hodnotou k novému hodu"
+        },
+        {
+          "cs": "Shift+1–6: zrušit výběr takové kostky"
+        },
+        {
+          "cs": "Mezerník: přečíst kostky a výběr"
+        },
+        {
+          "cs": "K: ponechat kombinaci"
+        },
+        {
+          "cs": "H: připomenout vlastní kombinaci"
+        },
+        {
+          "cs": "S: zjistit počty žetonů"
+        },
+        {
+          "cs": "C: vyčkat nebo dorovnat"
+        },
+        {
+          "cs": "F: odstoupit ze sázení"
+        },
+        {
+          "cs": "A: vsadit vše"
+        },
+        {
+          "cs": "R: zvýšit sázku"
+        },
+        {
+          "cs": "B: zvýšit sázku"
+        }
+      ]
+    }
+  ],
+  "option_chapters": {
+    "variant": "variants",
+    "throws": "turns",
+    "opener_limit": "turns",
+    "round_limit": "turns",
+    "starting_chips": "betting",
+    "stake": "betting"
+  }
+}

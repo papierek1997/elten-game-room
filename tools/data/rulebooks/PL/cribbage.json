@@ -1,0 +1,107 @@
+{
+  "source": "games/cribbage_support/cribbage_table.rb",
+  "sections": [
+    {
+      "id": "play",
+      "paragraphs": [
+        {
+          "pl": "W Cribbage gra od dwóch do sześciu osób. Wygrywa gracz lub drużyna, która pierwsza osiągnie cel punktowy. W ustawieniach stołu można wpisać dowolną dodatnią liczbę punktów potrzebnych do wygranej. Domyślnie jest to 121. Rozdający zmienia się po każdym rozdaniu i otrzymuje punkty za crib."
+        },
+        {
+          "pl": "Przy dwóch osobach każdy dostaje sześć kart i odkłada dwie. Przy trzech lub czterech każdy dostaje pięć i odkłada jedną. Przy trzech czwarta karta cribu pochodzi z talii. Przy pięciu osobach rozdający dostaje cztery karty, a pozostali po pięć. Przy sześciu rozdający dostaje pięć, a pozostali po sześć. W dwóch ostatnich wariantach tylko pozostali odkładają po jednej karcie."
+        },
+        {
+          "pl": "Po odłożeniu kart odkrywa się kartę startową. Walet daje rozdającemu dwa punkty. Zaczyna osoba po rozdającym. Zagrywajcie kolejno po jednej karcie, bez przekraczania 31. As liczy się za jeden, figury za dziesięć, a karty liczbowe według wartości."
+        },
+        {
+          "pl": "Wybierz Pas, jeśli żadna karta nie mieści się w limicie. Pomija się osoby, które spasowały lub nie mają kart. Gdy nikt nie może dołożyć karty, ostatni zagrywający dostaje punkt, a suma wraca do zera. Dokładnie 31 daje dwa punkty. Zaczyna następna osoba, która ma karty."
+        }
+      ],
+      "title": {
+        "pl": "Jak grać w Cribbage"
+      }
+    },
+    {
+      "id": "scoring",
+      "paragraphs": [
+        {
+          "pl": "Podczas zagrywania suma 15 daje dwa punkty. Dwie, trzy lub cztery kolejne karty tej samej wartości dają odpowiednio 2, 6 lub 12 punktów. Sekwencja co najmniej trzech kolejnych wartości na końcu zagrywanych kart daje punkt za każdą kartę, niezależnie od kolejności ich położenia. Na przykład 3, 5, 4 daje trzy punkty."
+        },
+        {
+          "pl": "Policzcie ręce w kolejności od osoby po rozdającym, a na końcu crib. Doliczcie kartę startową. Każda kombinacja dająca 15 i każda para są warte dwa punkty. Każda najdłuższa sekwencja od trzech kart daje punkt za kartę. Kolor punktuje, gdy cała ręka jest jednego koloru. W cribie karta startowa również musi pasować. Walet w kolorze karty startowej daje punkt."
+        },
+        {
+          "pl": "Naciśnij Enter, by podać punktację. Przy pomyłce następny przeciwnik otrzymuje różnicę, a ty dostajesz najwyżej prawidłową liczbę punktów. Przy sześciu osobach w każdej ręce i w cribie jest pięć kart plus karta startowa, a maksymalny wynik to 46."
+        },
+        {
+          "pl": "Za punktujące zagranie usłyszysz krótki sygnał. Osiągnięcie dokładnie 31 ma własny dźwięk. Trzeci sygnał rozlega się po zagraniu wszystkich kart, tuż przed liczeniem układów."
+        }
+      ],
+      "title": {
+        "pl": "Punktacja i liczenie układów"
+      }
+    },
+    {
+      "id": "teams",
+      "title": {
+        "pl": "Gra drużynowa"
+      },
+      "paragraphs": [
+        {
+          "pl": "Pary są dostępne przy czterech lub sześciu osobach, a trójki przy sześciu. Partnerzy mają wspólną punktację i zajmują miejsca na zmianę z innymi drużynami. Nie pokazuj kart nawet partnerom."
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "paragraphs": [
+        {
+          "pl": "Strzałki: przeglądaj karty lub pozycje menu."
+        },
+        {
+          "pl": "Enter: odłóż lub zagraj wybraną kartę; podczas liczenia otwórz pole wyniku. Gdy żadna karta nie mieści się w limicie, wybierz Pas."
+        },
+        {
+          "pl": "D: odczytaj kartę startową."
+        },
+        {
+          "pl": "V: sprawdź, kto liczy crib."
+        },
+        {
+          "pl": "H: odczytaj swoją rękę."
+        },
+        {
+          "pl": "C: odczytaj karty na stole."
+        },
+        {
+          "pl": "Ctrl+C: przejrzyj te karty."
+        },
+        {
+          "pl": "S: odczytaj wyniki."
+        },
+        {
+          "pl": "T: sprawdź, czyja jest tura."
+        },
+        {
+          "pl": "Z: znajdź następną kartę, którą można zagrać."
+        },
+        {
+          "pl": "Shift+Z: znajdź poprzednią kartę, którą można zagrać."
+        },
+        {
+          "pl": "Shift+C: sortuj rękę według kolorów."
+        },
+        {
+          "pl": "Shift+H: sortuj rękę według wartości."
+        }
+      ],
+      "title": {
+        "pl": "Skróty klawiszowe"
+      }
+    }
+  ],
+  "option_chapters": {
+    "team_size": "teams",
+    "score_limit": "play"
+  }
+}

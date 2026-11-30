@@ -3,6 +3,7 @@
 require 'digest'
 require 'thread'
 require_relative 'game_snapshot'
+require_relative 'game_participants'
 
 # One owned, authenticated prefix. A changed earlier record, actor, session or
 # dependency invalidates it; returned reducers never share its mutable model.
@@ -107,6 +108,13 @@ class GameRoomReplayCache
     @lock = Mutex.new
     @generation = 0
     @entry = nil
+  end
+
+  # Serialized owned checkpoint/log budget, not a process-memory measurement.
+  # Consumers retaining additional prepared inputs can drop those too when
+  # the bounded checkpoint was refused, without inspecting private Entry state.
+  def retained_bytes
+    @lock.synchronize { @entry ? @entry.checkpoint.bytesize : 0 }
   end
 
   # Reducer checkpoints precede any presentation-only pending transitions.

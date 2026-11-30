@@ -40,7 +40,7 @@ module GameRoomGames
         parsed = if input.source['__server_random'] || value.include?(',n:')
           parse_seeded_round(state,input.source)
         else
-          parse_round(value)
+          parse_round(value, options)
         end
         expected_round = state[:completed_rounds] + 1
         expected_attempt = state[:attempt] + 1
@@ -293,7 +293,8 @@ module GameRoomGames
           accepted_event = true
           history << history_entry(
             event_id,
-            _("%{player} scored %{points} points in this round.") % {
+            n_("%{player} scored %{points} point in this round.",
+              "%{player} scored %{points} points in this round.", parsed[:points]) % {
               player: participant_name(player),
               points: parsed[:points]
             },

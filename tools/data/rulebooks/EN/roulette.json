@@ -1,0 +1,88 @@
+{
+  "source": "games/roulette.rb",
+  "sections": [
+    {
+      "id": "aim",
+      "title": {
+        "en": "Betting and winning"
+      },
+      "paragraphs": [
+        {
+          "en": "On your turn, bet virtual chips on a number or a group of numbers. Use the arrows to choose a bet type and open it with Enter. Select a bet and press Enter to enter the stake. You can keep the suggested amount or change it, then confirm with Enter. You can place several bets as long as you have enough chips."
+        },
+        {
+          "en": "Before ending your turn, press C to withdraw your bets and get the stakes back. Press R when you are done betting. Once all players finish, the wheel spins automatically. Bets covering the winning number are paid."
+        },
+        {
+          "en": "The highest balance after the agreed spins wins. Equal highest balances draw. Bets use whole chips; payouts can include half a chip. Play ends early if nobody can still bet, or if only one player can bet at a social table."
+        }
+      ]
+    },
+    {
+      "id": "bets",
+      "title": {
+        "en": "Wheels and payouts"
+      },
+      "paragraphs": [
+        {
+          "en": "The European wheel has 0–36; the American wheel adds 00. Neither zero is part of a colour, odd/even or low/high bet. With the French wheel you get half of such a bet back if the ball lands on zero."
+        },
+        {
+          "en": "A winning bet returns your stake and pays a profit at the following rates:"
+        },
+        {
+          "en": "- One number: 35 to 1; two neighbours: 17 to 1; three: 11 to 1; four: 8 to 1."
+        },
+        {
+          "en": "- Six numbers: 5 to 1; the first five on an American wheel: 6 to 1."
+        },
+        {
+          "en": "- A dozen or column: 2 to 1; a colour, odd/even or low/high: 1 to 1."
+        }
+      ]
+    },
+    {
+      "id": "modes",
+      "title": {
+        "en": "Social table"
+      },
+      "paragraphs": [
+        {
+          "en": "At a social table, at least two people play. Once betting is closed, the player assigned to spin presses Space. This rotates among players who can still bet."
+        },
+        {
+          "en": "All stakes go into a shared pot. You get a share in proportion to the amount your bet would return at a casino table. If none of the bets returns anything, all players get their stakes back."
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "title": {
+        "en": "Keyboard shortcuts"
+      },
+      "paragraphs": [
+        {
+          "en": "C: withdraw your bets"
+        },
+        {
+          "en": "R: finish betting"
+        },
+        {
+          "en": "V: read your bets"
+        },
+        {
+          "en": "S: read balances"
+        },
+        {
+          "en": "Space: spin at a social table"
+        }
+      ]
+    }
+  ],
+  "option_chapters": {
+    "mode": "modes",
+    "wheel": "bets",
+    "starting_chips": "modes",
+    "round_limit": "modes"
+  }
+}

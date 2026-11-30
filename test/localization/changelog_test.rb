@@ -536,6 +536,85 @@ end
 assert(GameRoomChangelog.pending_entries(262, 263).map(&:build) == [263], 'build 263 repeats earlier notes')
 assert(GameRoomChangelog.pending_entries(nil, 263).map(&:build) == [263], 'first build 263 launch repeats history')
 assert(GameRoomChangelog.list_items([entry_263]).first == 'Version 2.0.6, build 263', 'build 263 heading differs')
+entry_264 = entries.find { |entry| entry.build == 264 }
+assert(entry_264 && entry_264.version == '2.0.6.1' && entry_264.changes.size == 5 &&
+  entry_264.changes.uniq.size == 5, 'build 264 has incorrect release metadata or duplicate notes')
+['high-card points', 'Bridge bots', 'Bouillabaisse bots', 'Scopa bots', 'Mahjong bots'].each do |topic|
+  assert(entry_264.changes.any? { |change| change.include?(topic) }, "build 264 lacks #{topic}")
+end
+assert(GameRoomChangelog.pending_entries(263, 264).map(&:build) == [264], 'build 264 repeats earlier notes')
+assert(GameRoomChangelog.pending_entries(nil, 264).map(&:build) == [264], 'first build 264 launch repeats history')
+assert(GameRoomChangelog.pending_entries(264, 264).empty?, 'build 264 reopens after being read')
+assert(GameRoomChangelog.list_items([entry_264]).first == 'Version 2.0.6.1, build 264', 'build 264 heading differs')
+entry_265 = entries.find { |entry| entry.build == 265 }
+assert(entry_265 && entry_265.version == '2.0.6.2' && entry_265.changes.size == 8 &&
+  entry_265.changes.uniq.size == 8, 'build 265 has incorrect release metadata or duplicate notes')
+['Bingo', 'press Space', 'calling bluffs', 'short deck', 'background music',
+  '86 categories', '67 questions', 'two salaries'].each do |topic|
+  assert(entry_265.changes.any? { |change| change.include?(topic) }, "build 265 lacks #{topic}")
+end
+categories_note = entry_265.changes.find { |change| change.include?('86 categories') }
+assert(categories_note.include?('Thanks to Peterman for suggesting a category!'), 'build 265 lacks the Categories credit')
+assert(GameRoomChangelog.pending_entries(264, 265).map(&:build) == [265], 'build 265 repeats earlier notes')
+assert(GameRoomChangelog.pending_entries(nil, 265).map(&:build) == [265], 'first build 265 launch repeats history')
+assert(GameRoomChangelog.pending_entries(265, 265).empty?, 'build 265 reopens after being read')
+assert(GameRoomChangelog.list_items([entry_265]).first == 'Version 2.0.6.2, build 265', 'build 265 heading differs')
+entry_266 = entries.find { |entry| entry.build == 266 }
+assert(entry_266 && entry_266.version == '2.0.6.3' && entry_266.changes.size == 10 &&
+  entry_266.changes.uniq.size == 10, 'build 266 has incorrect release metadata or duplicate notes')
+['word definitions', 'date list', 'Braille', 'Ctrl+Shift+P', 'Roulette', 'Delete',
+  'Ctrl+F2', 'Monopoly', 'discard recycling', 'td-programs'].each do |topic|
+  assert(entry_266.changes.any? { |change| change.include?(topic) }, "build 266 lacks #{topic}")
+end
+assert(GameRoomChangelog.pending_entries(265, 266).map(&:build) == [266], 'build 266 repeats earlier notes')
+assert(GameRoomChangelog.pending_entries(nil, 266).map(&:build) == [266], 'first build 266 launch repeats history')
+assert(GameRoomChangelog.pending_entries(266, 266).empty?, 'build 266 reopens after being read')
+assert(GameRoomChangelog.list_items([entry_266]).first == 'Version 2.0.6.3, build 266', 'build 266 heading differs')
+entry_267 = entries.find { |entry| entry.build == 267 }
+assert(entry_267 && entry_267.version == '2.0.6.4' && entry_267.changes.size == 19 &&
+  entry_267.changes.uniq.size == 19, 'build 267 has incorrect release metadata or duplicate notes')
+['29,987', 'paulinux', 'cannot be resumed', 'selection and copying', 'braille-table',
+  'Mahjong', 'Duck Racing', 'dialog cancellation', 'Read-only quiz', 'Typoholism',
+  'side pots', 'Tysiac', 'UNO', '24-card deck', 'Krowa', 'Sound Pairs',
+  'Tournament setup', 'Operations', 'Audio Ball', 'Mexican Train', 'Scopa',
+  'Replay', 'expired table notifications'].each do |topic|
+  assert(entry_267.changes.any? { |change| change.include?(topic) }, "build 267 lacks #{topic}")
+end
+assert(GameRoomChangelog.pending_entries(266, 267).map(&:build) == [267], 'build 267 repeats earlier notes')
+assert(GameRoomChangelog.pending_entries(nil, 267).map(&:build) == [267], 'first build 267 launch repeats history')
+assert(GameRoomChangelog.pending_entries(267, 267).empty?, 'build 267 reopens after being read')
+assert(GameRoomChangelog.list_items([entry_267]).first == 'Version 2.0.6.4, build 267', 'build 267 heading differs')
+assert(GameRoomChangelog.available_entries(267).first.equal?(entry_267), 'build 267 is not the newest entry')
+entry_268 = entries.find { |entry| entry.build == 268 }
+assert(entry_268 && entry_268.version == '2.0.6.5' && entry_268.changes.size == 11 &&
+  entry_268.changes.uniq.size == 11, 'build 268 has incorrect release metadata or duplicate notes')
+['Dice General', 'Balut', 'Billiards', 'Cash Auction', 'French Tarot', 'Backgammon',
+ 'display name', 'Ctrl+Shift+B', 'Typoholism', 'README', 'idle', 'guliwer', 'paulinux', 'postukujący', 'turekcom'].each do |topic|
+  assert(entry_268.changes.any? { |change| change.include?(topic) }, "build 268 lacks #{topic}")
+end
+assert(GameRoomChangelog.pending_entries(267, 268).map(&:build) == [268], 'build 268 repeats earlier notes')
+assert(GameRoomChangelog.pending_entries(nil, 268).map(&:build) == [268], 'first build 268 launch repeats history')
+assert(GameRoomChangelog.pending_entries(268, 268).empty?, 'build 268 reopens after being read')
+assert(GameRoomChangelog.list_items([entry_268]).first == 'Version 2.0.6.5, build 268', 'build 268 heading differs')
+assert(GameRoomChangelog.available_entries(268).first.equal?(entry_268), 'build 268 is not the newest entry')
+entry_269 = entries.find { |entry| entry.build == 269 }
+assert(entry_269 && entry_269.version == '2.0.6.6' && entry_269.changes.size == 1 &&
+  entry_269.changes.first.include?('Removed custom display names'), 'build 269 has incorrect removal notes')
+assert(GameRoomChangelog.pending_entries(268, 269).map(&:build) == [269], 'build 269 repeats earlier notes')
+assert(GameRoomChangelog.pending_entries(nil, 269).map(&:build) == [269], 'first build 269 launch repeats history')
+assert(GameRoomChangelog.pending_entries(269, 269).empty?, 'build 269 reopens after being read')
+assert(GameRoomChangelog.list_items([entry_269]).first == 'Version 2.0.6.6, build 269', 'build 269 heading differs')
+assert(GameRoomChangelog.available_entries(269).first.equal?(entry_269), 'build 269 is not the newest entry')
+entry_270 = entries.find { |entry| entry.build == 270 }
+assert(entry_270 && entry_270.version == '2.0.6.7' && entry_270.changes.size == 16,
+  'build 270 has incomplete release notes')
+assert(%w[guliwer postukujący turekcom].all? { |author| entry_270.changes.last.include?(author) },
+  'build 270 lacks contributor credits')
+assert(GameRoomChangelog.pending_entries(269, 270).map(&:build) == [270], 'build 270 repeats earlier notes')
+assert(GameRoomChangelog.pending_entries(nil, 270).map(&:build) == [270], 'first build 270 launch repeats history')
+assert(GameRoomChangelog.pending_entries(270, 270).empty?, 'build 270 reopens after being read')
+assert(GameRoomChangelog.list_items([entry_270]).first == 'Version 2.0.6.7, build 270',
+  'build 270 heading differs')
 latest = entries.max_by(&:build)
 manifest = JSON.parse(File.read(File.expand_path('../../manifest.json', __dir__)))
 runtime_release = [EltenGameRoom::GAME_ROOM_VERSION, EltenGameRoom::GAME_ROOM_BUILD_ID]
@@ -583,5 +662,6 @@ assert(runtime_release == [latest.version, latest.build] &&
     "build 262 has untranslated #{language} notes")
   assert(latest.changes.all? { |source| !release_catalog.fetch(source, '').empty? },
     "build #{latest.build} has untranslated #{language} notes")
+  assert(release_catalog.fetch(categories_note, '').include?('Peterman'), "build 265 lacks the Categories credit in #{language}")
 end
 puts "Changelog tests passed: first launch, updates, downgrade, Enter, storage, old notes and multilingual release metadata"

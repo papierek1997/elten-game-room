@@ -27,6 +27,8 @@ class GameRoomLiveSessionStore
           lifecycle.call(record, "game_aborted")
         elsif record.packet['kind'] == 'game_boundary' && record.packet.dig('data', 'tournament_presence', 'mode') == 'continue'
           lifecycle.call(record, 'tournament_elimination').merge('subject'=>record.packet['data']['tournament_presence']['loser'])
+        elsif record.packet['kind'] == 'game_boundary' && record.packet.dig('data', 'round_pause')
+          lifecycle.call(record, record.packet.dig('data', 'frozen') ? 'game_paused' : 'game_resumed')
         elsif record.packet["kind"] == "room_state" && record.packet.dig("data", "options_changed") == true
           lifecycle.call(record, "options_changed") if option_changes.include?(record.sequence)
         elsif record.packet["kind"] == "room_activity"
@@ -100,6 +102,15 @@ class GameRoomLiveSessionStore
       end
       records = records_for(table_id, read_only: true)
       ledger = control_ledger(table_id)
+      floor, current_id = @mutex.synchronize do
+        state = @rooms[table_id]
+        [state&.compacted_game_through.to_i, state&.compacted_game_id]
+      end
+      if floor.positive? && session_id != current_id && records.any? { |record|
+          record.sequence <= floor && record.packet['kind'] == 'game_started' &&
+            record.packet.dig('data', 'session_id') == session_id }
+        raise GameRoomNetworkErrors::GamePaused, 'A new game has replaced this game'
+      end
       identity = [session_id, session['__archive_id'].to_s]
       same_source = cached && cached[:source].equal?(source) && cached[:native].equal?(native) && cached[:identity] == identity
       if same_source && cached[:generation] == generation && cached[:ledger].equal?(ledger) && cached[:records].equal?(records)
@@ -125,13 +136,8 @@ class GameRoomLiveSessionStore
         intent_epochs: incremental ? cached[:intent_epochs].transform_values(&:dup) : {}}
       imported = if incremental
         cached[:imported]
-      elsif !session["__archive_id"].to_s.empty?
-        (game_record == nil ? [] : archive_events_for(game_record).to_a).reject { |item| item.key?('players') }.map do |event|
-              GameRoomSessionClock.archived_event(event).merge("__id" => event["id"], "session_id" => session_id, "table_id" => table_id,
-                "__insertion_user" => game_record.sender, "__controller" => true, "move_id" => "archive:#{game_record.message_id}:#{event['id']}")
-        end
       else
-        []
+        archive_projection_events(session, session_id, table_id, game_record)
       end
       current = (incremental ? records.drop(cached[:records].length) : records).flat_map do |record|
         project_game_record(record,session_id:session_id,game_record:action_game_record,ledger:ledger,
@@ -162,6 +168,15 @@ class GameRoomLiveSessionStore
         @mutex.synchronize { room.game_projection = nil if @rooms[table_id].equal?(room) && room.record_generation == generation }
       end
       read_only ? events : GameRoomSnapshot.copy(Array.new(events))
+    end
+
+    private def archive_projection_events(session, session_id, table_id, game_record)
+      return [] if session["__archive_id"].to_s.empty?
+
+      (game_record == nil ? [] : archive_events_for(game_record).to_a).reject { |item| item.key?('players') }.map do |event|
+        GameRoomSessionClock.archived_event(event).merge("__id" => event["id"], "session_id" => session_id, "table_id" => table_id,
+          "__insertion_user" => game_record.sender, "__controller" => true, "move_id" => "archive:#{game_record.message_id}:#{event['id']}")
+      end
     end
 
     def game_aborted?(table_id, session_id)
@@ -413,11 +428,12 @@ class GameRoomLiveSessionStore
       players = data["players"].to_a.map(&:to_s)
       id = positive_identifier(data["session_id"])
       return nil if id == nil || players.empty?
-      return nil if data.key?("archive_id") && archive_events_for(record) == nil
+      archive = archive_events_for(record) if data.key?('archive_id')
+      return nil if data.key?('archive_id') && archive.nil?
       clock = game_clock_state(record.table_id, id, data["clock_offset"].to_i)
       ledger = control_ledger(record.table_id)
       initial = data.fetch('initial_players', players).dup
-      restored_changes = data['archive_id'] ? archive_events_for(record).select { |item| item.key?('players') } : []
+      restored_changes = archive ? archive.select { |item| item.key?('players') } : []
       replacements = ledger.replacements(id, initial: players).map do |change|
         {'id' => data['event_id_base'].to_i + change.sequence * EVENT_ID_MULTIPLIER,
          'players' => change.packet['data']['players'].dup}
@@ -460,15 +476,10 @@ class GameRoomLiveSessionStore
         "__frozen" => clock[:frozen_at] != nil,
         "__aborted" => game_aborted?(record.table_id, id)
       }
+      session['__game_started_at'] = archived_start_time(data, archive) if archive
       session['__server_random'] = data['server_random'] if data.key?('server_random')
       session['__private_cards'] = data['private_cards'] if data.key?('private_cards')
-      boundaries = records_for(record.table_id).select do |item|
-        item.packet['kind'] == 'game_boundary' && item.packet.dig('data', 'session_id') == id
-      end
-      session['__game_boundary'] = boundaries.last&.message_id.to_s
-      session['__game_revision'] = records_for(record.table_id).reverse.find do |item|
-        item.packet['kind'] == 'game_action' && item.packet.dig('data', 'session_id') == id
-      end&.message_id.to_s
+      boundaries = apply_game_boundaries(session, record.table_id, id)
       presence, previous = nil, nil
       boundaries.each do |item|
         value = GameRoomTournamentPresence.transition(item.packet['data'], players: initial,
@@ -485,6 +496,28 @@ class GameRoomLiveSessionStore
         session['__statistics'] = GameRoomStatistics::Identity.copy(data['statistics'], started_at: record.created_at.to_i)
       end
       session
+    end
+
+    def archived_start_time(data, archive)
+      data.fetch('game_started_at') do
+        GameRoomSessionClock.archived_origin(archive, data['created_at'] - data['clock_offset'])
+      end
+    end
+
+    def apply_game_boundaries(session, table_id, id)
+      boundaries = records_for(table_id).select do |item|
+        item.packet['kind'] == 'game_boundary' && item.packet.dig('data', 'session_id') == id
+      end
+      session['__game_boundary'] = boundaries.last&.message_id.to_s
+      session['__round_pause'] = true if session['__frozen'] && boundaries.last&.packet&.dig('data', 'round_pause')
+      session['__game_revision'] = records_for(table_id).reverse.find do |item|
+        item.packet['kind'] == 'game_action' && item.packet.dig('data', 'session_id') == id
+      end&.message_id.to_s
+      pause = boundaries.reverse.find { |item| item.packet.dig('data', 'round_pause') }&.packet&.fetch('data')
+      if pause && pause['frozen'] == false && pause['round_pause']['revision'] == session['__game_revision']
+        session['__round_pause_released'] = true
+      end
+      boundaries
     end
 
     def game_clock_state(table_id, session_id, offset, before_sequence: nil)

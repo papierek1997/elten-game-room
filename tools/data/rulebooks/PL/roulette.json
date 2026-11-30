@@ -1,0 +1,88 @@
+{
+  "source": "games/roulette.rb",
+  "sections": [
+    {
+      "id": "aim",
+      "title": {
+        "pl": "Obstawianie i wynik"
+      },
+      "paragraphs": [
+        {
+          "pl": "W swojej turze możesz postawić wirtualne żetony na pojedynczy numer albo grupę numerów. Strzałkami wybierz rodzaj zakładu i otwórz go Enterem. Wybierz zakład i naciśnij Enter, aby wpisać stawkę. Możesz pozostawić proponowaną kwotę albo ją zmienić, a potem zatwierdzić Enterem. Wolno stawiać kilka zakładów, ale łącznie nie więcej, niż masz żetonów."
+        },
+        {
+          "pl": "Przed końcem swojej tury klawiszem C możesz zdjąć wszystkie swoje zakłady i odzyskać stawki. Klawisz R kończy obstawianie. Gdy wszyscy skończą, koło kręci się automatycznie, a zakłady obejmujące wylosowany numer wygrywają."
+        },
+        {
+          "pl": "Po ustalonej liczbie obrotów wygrywa osoba z największą liczbą żetonów. Równe najwyższe salda dają remis. Zakłady przyjmowane są od jednego żetonu; wypłata może zawierać połówkę. Mecz kończy się wcześniej, jeśli nikt nie może już obstawiać, a przy stole towarzyskim także wtedy, gdy może to robić tylko jedna osoba."
+        }
+      ]
+    },
+    {
+      "id": "bets",
+      "title": {
+        "pl": "Koła i wypłaty"
+      },
+      "paragraphs": [
+        {
+          "pl": "Europejskie koło ma numery od 0 do 36; amerykańskie ma także 00. Zero i 00 nie należą do zakładów na kolor, parzystość ani zakres 1–18 lub 19–36. Przy kole francuskim na zerze odzyskujesz połowę stawki z takiego zakładu."
+        },
+        {
+          "pl": "Przy wygranej odzyskujesz stawkę i dostajesz zysk według zakładu:"
+        },
+        {
+          "pl": "- Jeden numer: 35 do 1; dwa sąsiednie: 17 do 1; trzy: 11 do 1; cztery: 8 do 1."
+        },
+        {
+          "pl": "- Sześć numerów: 5 do 1; pierwsza piątka na kole amerykańskim: 6 do 1."
+        },
+        {
+          "pl": "- Tuzin albo kolumna: 2 do 1; kolor, parzystość lub połowa numerów: 1 do 1."
+        }
+      ]
+    },
+    {
+      "id": "modes",
+      "title": {
+        "pl": "Stół towarzyski"
+      },
+      "paragraphs": [
+        {
+          "pl": "W grze towarzyskiej potrzeba co najmniej dwóch osób. Po zakończeniu obstawiania jedna z nich kręci kołem Spacją. Zadanie przechodzi na kolejną osobę, która może jeszcze obstawiać."
+        },
+        {
+          "pl": "Gracze dzielą między siebie pulę wszystkich stawek. Im większy zwrot dałby twój zakład w kasynie, tym większą część puli dostaniesz. Jeśli żaden zakład nie daje zwrotu, każdy odzyskuje swoje stawki."
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "title": {
+        "pl": "Skróty klawiszowe"
+      },
+      "paragraphs": [
+        {
+          "pl": "C: wycofaj swoje zakłady"
+        },
+        {
+          "pl": "R: zakończ obstawianie"
+        },
+        {
+          "pl": "V: odczytaj swoje zakłady"
+        },
+        {
+          "pl": "S: sprawdź salda"
+        },
+        {
+          "pl": "Spacja: zakręć kołem przy stole towarzyskim"
+        }
+      ]
+    }
+  ],
+  "option_chapters": {
+    "mode": "modes",
+    "wheel": "bets",
+    "starting_chips": "modes",
+    "round_limit": "modes"
+  }
+}

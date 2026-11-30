@@ -1,0 +1,133 @@
+{
+  "source": "games/cribbage_support/cribbage_table.rb",
+  "sections": [
+    {
+      "id": "play",
+      "paragraphs": [
+        {
+          "en": "Cribbage is for two to six players. The first player or team to reach the table's point target wins. In the table settings, enter a positive number under Points to win. The default is 121. The deal rotates after each hand, and the crib scores for the dealer.",
+          "pl": "W Cribbage gra od dwóch do sześciu osób. Wygrywa gracz lub drużyna, która pierwsza osiągnie cel punktowy. W ustawieniach stołu można wpisać dowolną dodatnią liczbę punktów potrzebnych do wygranej. Domyślnie jest to 121. Rozdający zmienia się po każdym rozdaniu i otrzymuje punkty za crib."
+        },
+        {
+          "en": "With two players, deal six to each and discard two each. With three or four, deal five to each and discard one each. With three players, add a card from the deck to the crib. With five, deal four to the dealer and five to the others. With six, deal five to the dealer and six to the others. In the last two variants everyone except the dealer discards one.",
+          "pl": "Przy dwóch osobach każdy dostaje sześć kart i odkłada dwie. Przy trzech lub czterech każdy dostaje pięć i odkłada jedną. Przy trzech czwarta karta cribu pochodzi z talii. Przy pięciu osobach rozdający dostaje cztery karty, a pozostali po pięć. Przy sześciu rozdający dostaje pięć, a pozostali po sześć. W dwóch ostatnich wariantach tylko pozostali odkładają po jednej karcie."
+        },
+        {
+          "en": "Turn up the starter after discards. A jack scores two for the dealer. Starting after the dealer, play one card at a time without exceeding 31. Aces count one, court cards ten, and other cards their face value.",
+          "pl": "Po odłożeniu kart odkrywa się kartę startową. Walet daje rozdającemu dwa punkty. Zaczyna osoba po rozdającym. Zagrywajcie kolejno po jednej karcie, bez przekraczania 31. As liczy się za jeden, figury za dziesięć, a karty liczbowe według wartości."
+        },
+        {
+          "en": "Choose Go if no card fits. Skip players who passed or have no cards. If nobody can play, the last player to play scores one and the total resets. Reaching 31 scores two instead. The next player with cards leads.",
+          "pl": "Wybierz Pas, jeśli żadna karta nie mieści się w limicie. Pomija się osoby, które spasowały lub nie mają kart. Gdy nikt nie może dołożyć karty, ostatni zagrywający dostaje punkt, a suma wraca do zera. Dokładnie 31 daje dwa punkty. Zaczyna następna osoba, która ma karty."
+        }
+      ],
+      "title": {
+        "en": "Playing Cribbage",
+        "pl": "Jak grać w Cribbage"
+      }
+    },
+    {
+      "id": "scoring",
+      "paragraphs": [
+        {
+          "en": "During play, a total of 15 scores two. Two, three or four consecutive cards of the same rank score 2, 6 or 12. A run of at least three consecutive ranks at the end of the sequence scores its length, regardless of their playing order. For example, 3, 5, 4 scores three.",
+          "pl": "Podczas zagrywania suma 15 daje dwa punkty. Dwie, trzy lub cztery kolejne karty tej samej wartości dają odpowiednio 2, 6 lub 12 punktów. Sekwencja co najmniej trzech kolejnych wartości na końcu zagrywanych kart daje punkt za każdą kartę, niezależnie od kolejności ich położenia. Na przykład 3, 5, 4 daje trzy punkty."
+        },
+        {
+          "en": "Count all hands in seating order after the dealer, then the crib. Include the starter. Each combination totalling 15 and each pair score two. Each longest run of at least three scores one per card. A flush scores one per matching card when all hand cards match. In the crib the starter must also match. A jack matching the starter's suit adds one.",
+          "pl": "Policzcie ręce w kolejności od osoby po rozdającym, a na końcu crib. Doliczcie kartę startową. Każda kombinacja dająca 15 i każda para są warte dwa punkty. Każda najdłuższa sekwencja od trzech kart daje punkt za kartę. Kolor punktuje, gdy cała ręka jest jednego koloru. W cribie karta startowa również musi pasować. Walet w kolorze karty startowej daje punkt."
+        },
+        {
+          "en": "Press Enter to submit the score. If it is wrong, the next opponent receives the difference and you receive at most the correct score. In a six-player game each hand and the crib have five cards plus the starter, and the maximum claim is 46.",
+          "pl": "Naciśnij Enter, by podać punktację. Przy pomyłce następny przeciwnik otrzymuje różnicę, a ty dostajesz najwyżej prawidłową liczbę punktów. Przy sześciu osobach w każdej ręce i w cribie jest pięć kart plus karta startowa, a maksymalny wynik to 46."
+        },
+        {
+          "en": "When a played card scores, you hear a short cue. Reaching exactly 31 has its own sound. A third sound signals that all cards have been played and counting is about to begin.",
+          "pl": "Za punktujące zagranie usłyszysz krótki sygnał. Osiągnięcie dokładnie 31 ma własny dźwięk. Trzeci sygnał rozlega się po zagraniu wszystkich kart, tuż przed liczeniem układów."
+        }
+      ],
+      "title": {
+        "en": "Scoring and counting",
+        "pl": "Punktacja i liczenie układów"
+      }
+    },
+    {
+      "id": "teams",
+      "title": {
+        "en": "Team play",
+        "pl": "Drużynowo"
+      },
+      "paragraphs": [
+        {
+          "en": "Teams of two are available with four or six players; teams of three require six. Teammates share points and sit in alternating team order. Keep cards in your hand private.",
+          "pl": "Pary są dostępne przy czterech lub sześciu osobach, a trójki przy sześciu. Partnerzy mają wspólną punktację i zajmują miejsca na zmianę z innymi drużynami. Nie pokazuj kart nawet partnerom."
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "paragraphs": [
+        {
+          "en": "Arrows: browse cards or menu choices.",
+          "pl": "Strzałki: przeglądaj karty lub pozycje menu."
+        },
+        {
+          "en": "Enter: discard or play the selected card; when counting, open the score field. Select Go when no card fits.",
+          "pl": "Enter: odłóż lub zagraj wybraną kartę; podczas liczenia otwórz pole wyniku. Gdy żadna karta nie mieści się w limicie, wybierz Pas."
+        },
+        {
+          "en": "D: read the starter.",
+          "pl": "D: odczytaj kartę startową."
+        },
+        {
+          "en": "V: read who owns the crib.",
+          "pl": "V: sprawdź, kto liczy crib."
+        },
+        {
+          "en": "H: read your hand.",
+          "pl": "H: odczytaj rękę."
+        },
+        {
+          "en": "C: read the cards on the table.",
+          "pl": "C: odczytaj karty na stole."
+        },
+        {
+          "en": "Ctrl+C: browse those cards.",
+          "pl": "Ctrl+C: przejrzyj te karty."
+        },
+        {
+          "en": "S: read the scores.",
+          "pl": "S: odczyt wyniku."
+        },
+        {
+          "en": "T: read whose turn it is.",
+          "pl": "T: odczytaj, czyja jest tura."
+        },
+        {
+          "en": "Z: find the next playable card.",
+          "pl": "Z: znajdź następną kartę, którą można zagrać."
+        },
+        {
+          "en": "Shift+Z: find the previous playable card.",
+          "pl": "Shift+Z: poprzednia karta, którą można zagrać."
+        },
+        {
+          "en": "Shift+C: sort your hand by suit.",
+          "pl": "Shift+C: sortuj rękę według kolorów."
+        },
+        {
+          "en": "Shift+H: sort your hand by rank.",
+          "pl": "Shift+H: sortuj rękę według wartości."
+        }
+      ],
+      "title": {
+        "en": "Controls",
+        "pl": "Sterowanie"
+      }
+    }
+  ],
+  "option_chapters": {
+    "team_size": "teams",
+    "score_limit": "play"
+  }
+}

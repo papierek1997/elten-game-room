@@ -1,0 +1,88 @@
+{
+  "source": "games/roulette.rb",
+  "sections": [
+    {
+      "id": "aim",
+      "title": {
+        "es": "Apuestas y resultado"
+      },
+      "paragraphs": [
+        {
+          "es": "En tu turno puedes apostar fichas virtuales a un número o a un grupo. Elige el tipo de apuesta con las flechas y pulsa Intro para abrirlo. Selecciona una apuesta y pulsa Intro para indicar el importe. Puedes conservar la cantidad propuesta o cambiarla; confirma con Intro. Puedes hacer varias apuestas si tienes fichas suficientes."
+        },
+        {
+          "es": "Antes de ceder el turno, C retira todas tus apuestas y devuelve las fichas. Pulsa R cuando hayas terminado. Después de todas las apuestas, la rueda gira sola. Cobran las apuestas que incluyen el número en el que cae la bola."
+        },
+        {
+          "es": "Gana quien tenga más fichas al terminar las tiradas acordadas. Si coinciden los mejores saldos, hay empate. Las apuestas se hacen en fichas enteras; los pagos pueden incluir media ficha. La partida termina antes si nadie puede apostar, o si en la mesa social solo puede hacerlo una persona."
+        }
+      ]
+    },
+    {
+      "id": "bets",
+      "title": {
+        "es": "Ruedas y pagos"
+      },
+      "paragraphs": [
+        {
+          "es": "La rueda europea va del 0 al 36; la americana añade el 00. Ninguno de los ceros cuenta para las apuestas de color, paridad o mitad baja o alta. En la francesa, si sale cero se devuelve la mitad de esas apuestas."
+        },
+        {
+          "es": "Si aciertas, recuperas lo apostado y ganas lo siguiente:"
+        },
+        {
+          "es": "- Un número: 35 a 1; dos vecinos: 17 a 1; tres: 11 a 1; cuatro: 8 a 1."
+        },
+        {
+          "es": "- Seis números: 5 a 1; los cinco primeros de la rueda americana: 6 a 1."
+        },
+        {
+          "es": "- Docena o columna: 2 a 1; color, paridad o mitad: 1 a 1."
+        }
+      ]
+    },
+    {
+      "id": "modes",
+      "title": {
+        "es": "Mesa social"
+      },
+      "paragraphs": [
+        {
+          "es": "Juegan al menos dos personas. Cuando todos terminan de apostar, quien tenga asignado el giro pulsa Espacio. Ese turno va rotando entre quienes aún pueden apostar."
+        },
+        {
+          "es": "Las apuestas forman un bote común. La parte que te toca es proporcional a lo que te devolvería tu apuesta en el casino. Si ninguna apuesta devuelve nada, cada cual recupera lo que puso."
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "title": {
+        "es": "Atajos de teclado"
+      },
+      "paragraphs": [
+        {
+          "es": "C: retirar tus apuestas"
+        },
+        {
+          "es": "R: terminar de apostar"
+        },
+        {
+          "es": "V: leer tus apuestas"
+        },
+        {
+          "es": "S: consultar los saldos"
+        },
+        {
+          "es": "Espacio: girar la rueda en la mesa social"
+        }
+      ]
+    }
+  ],
+  "option_chapters": {
+    "mode": "modes",
+    "wheel": "bets",
+    "starting_chips": "modes",
+    "round_limit": "modes"
+  }
+}

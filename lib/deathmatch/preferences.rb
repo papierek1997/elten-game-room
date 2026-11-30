@@ -37,7 +37,7 @@ module GameRoomDeathmatch
     CAPTURE_KEY_NAMES = KEY_NAMES.merge(
       0x01 => N_('Left mouse button'), 0x02 => N_('Right mouse button'), 0x03 => N_('Break'),
       0x04 => N_('Middle mouse button'), 0x05 => N_('Mouse button 4'), 0x06 => N_('Mouse button 5'),
-      0x08 => N_('Backspace'), 0x09 => N_('Tab'), 0x0C => N_('Clear'), 0x0D => N_('Enter'),
+      0x08 => N_('Backspace'), 0x09 => N_('Tab'), 0x0C => N_('Clear key'), 0x0D => N_('Enter'),
       0x10 => N_('Shift'), 0x11 => N_('Ctrl'), 0x12 => N_('Alt'), 0x13 => N_('Pause'), 0x14 => N_('Caps Lock'),
       0x15 => N_('IME Kana / Hangul'), 0x16 => N_('IME on'), 0x17 => N_('IME Junja'),
       0x18 => N_('IME final'), 0x19 => N_('IME Hanja / Kanji'), 0x1A => N_('IME off'), 0x1B => N_('Escape'),
@@ -67,7 +67,7 @@ module GameRoomDeathmatch
       0xD9 => N_('Gamepad right stick right'), 0xDA => N_('Gamepad right stick left'),
       0xDF => N_('OEM 8'), 0xE2 => N_('OEM 102 (ISO backslash)'), 0xE5 => N_('IME process'), 0xE7 => N_('Unicode input'),
       0xF6 => N_('Attn'), 0xF7 => N_('CrSel'), 0xF8 => N_('ExSel'), 0xF9 => N_('Erase EOF'),
-      0xFA => N_('Media Play'), 0xFB => N_('Zoom'), 0xFD => N_('PA1'), 0xFE => N_('Clear')).freeze
+      0xFA => N_('Media Play'), 0xFB => N_('Zoom'), 0xFD => N_('PA1'), 0xFE => N_('Clear key')).freeze
     RESERVED = {
       0x47 => N_('Read experience and levels'),
       0x48 => N_('Read health / team health / toggle 3D sound'), 0x58 => N_('Read ammunition and magazines / Shift+X: read weapon name'),

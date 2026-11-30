@@ -1,0 +1,142 @@
+{
+  "source": "games/blackjack.rb",
+  "sections": [
+    {
+      "id": "aim",
+      "title": {
+        "es": "Objetivo"
+      },
+      "paragraphs": [
+        {
+          "es": "Supera la mano de la banca sin pasarte de 21. Las cartas numéricas valen lo que indican y las figuras valen diez. Un as cuenta como once si no hace que te pases; si no, vale uno. Se juega con fichas virtuales."
+        }
+      ]
+    },
+    {
+      "id": "betting",
+      "title": {
+        "es": "Entrada y apuestas"
+      },
+      "paragraphs": [
+        {
+          "es": "Al comenzar la ronda, todos aportan la entrada de la mesa, normalmente diez fichas. Si tienes menos, aportas todas las que te quedan. Después se apuesta por turnos."
+        },
+        {
+          "es": "Pulsa C para pasar si no tienes nada que añadir o igualar la apuesta. Con F te retiras y pierdes lo aportado. Con A apuestas todo: sigues en la ronda, pero no puedes volver a apostar."
+        },
+        {
+          "es": "Para subir, pulsa R e indica cuánto quieres aumentar la apuesta. El juego añade lo necesario para igualarla. La primera subida es de al menos una ficha; las siguientes deben alcanzar la última subida completa. Un envite inferior con todas tus fichas no permite volver a subir a quien ya actuó, salvo que la suma de subidas alcance el mínimo."
+        },
+        {
+          "es": "Las apuestas terminan cuando solo queda un jugador o cuando todos los que siguen en juego y tienen fichas han actuado e igualado la apuesta."
+        }
+      ]
+    },
+    {
+      "id": "play",
+      "title": {
+        "es": "Robar cartas"
+      },
+      "paragraphs": [
+        {
+          "es": "Al terminar las apuestas recibes dos cartas y la banca muestra una. La primera fila de la lista de juego se identifica como Carta de la banca; debajo están tus cartas, y el encabezado indica tu total. Pulsa H para volver a oír tus cartas y el total. En tu turno, pulsa Espacio para robar una carta o Intro para plantarte con el total actual. Si llegas a 21 o te pasas, tu turno termina."
+        },
+        {
+          "es": "Cuando todos terminan, la banca descubre su segunda carta. Roba por debajo de 17 y se planta a partir de 17, aunque cuente un as como once. Si tiene 21 en las dos primeras cartas, la mano se resuelve de inmediato."
+        }
+      ]
+    },
+    {
+      "id": "settlement",
+      "title": {
+        "es": "Resultado de la mano"
+      },
+      "paragraphs": [
+        {
+          "es": "Si pasas de 21, pierdes la apuesta aunque la banca también se pase. Si no, ganas cuando la banca se pasa o queda por debajo de ti. Una victoria normal devuelve tu apuesta y paga la misma cantidad. Con el mismo total recuperas lo apostado."
+        },
+        {
+          "es": "Tener 21 de entrada con dos cartas es un blackjack. Gana a un 21 normal y paga tres fichas de beneficio por cada dos apostadas. Si la banca también tiene blackjack, te devuelve la apuesta."
+        }
+      ]
+    },
+    {
+      "id": "variants",
+      "title": {
+        "es": "Fin de la partida y variante ampliada"
+      },
+      "paragraphs": [
+        {
+          "es": "Gana quien conserve más fichas al terminar la última ronda. Si el mejor saldo es igual, hay empate. Por defecto se juegan diez rondas y se empieza con cien fichas. La partida termina antes si nadie conserva fichas."
+        },
+        {
+          "es": "En la variante ampliada, pulsa D para doblar la apuesta y recibir una sola carta más. Con P puedes separar dos cartas del mismo valor en dos manos, aportando una segunda apuesta. Juega cada mano por separado: no puedes volver a separarlas ni doblar. Al separar ases recibes una carta para cada uno; ninguna mano separada cobra la prima del blackjack."
+        }
+      ]
+    },
+    {
+      "id": "social",
+      "title": {
+        "es": "Blackjack social"
+      },
+      "paragraphs": [
+        {
+          "es": "No hay mano de la banca. Después de apostar, pulsa D si te toca repartir; jugarás tu mano al final. Cambia el repartidor en cada ronda. No se dobla, no se separan parejas y no hay prima por blackjack."
+        },
+        {
+          "es": "El mayor total que no pase de 21 se lleva el bote. Si hay empate, los ganadores se lo reparten. De cada rival solo puedes ganar hasta lo que tú hayas aportado. Si todos los que pueden ganar un bote se pasan, se devuelven las aportaciones de ese bote."
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "title": {
+        "es": "Atajos de teclado"
+      },
+      "paragraphs": [
+        {
+          "es": "Espacio: robar una carta"
+        },
+        {
+          "es": "Intro: plantarse con el total actual"
+        },
+        {
+          "es": "H: leer tus cartas y el total"
+        },
+        {
+          "es": "S: consultar los saldos"
+        },
+        {
+          "es": "T: consultar el turno"
+        },
+        {
+          "es": "C: pasar o igualar"
+        },
+        {
+          "es": "F: retirarse de las apuestas"
+        },
+        {
+          "es": "A: apostarlo todo"
+        },
+        {
+          "es": "R: subir la apuesta"
+        },
+        {
+          "es": "B: subir la apuesta"
+        },
+        {
+          "es": "D: doblar en la variante ampliada o repartir en el blackjack social"
+        },
+        {
+          "es": "P: separar una pareja en la variante ampliada"
+        }
+      ]
+    }
+  ],
+  "option_chapters": {
+    "variant": "variants",
+    "round_limit": "variants",
+    "starting_chips": "variants",
+    "stake": "betting"
+  }
+}

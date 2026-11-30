@@ -3,8 +3,8 @@
   "id": "c24d98cc-9ccd-4d50-b801-459da324ff60",
   "name": "Power Games",
   "description": "Accessible multiplayer games for ELTEN users.",
-  "version": "2.0.6",
-  "build_id": "263",
+  "version": "2.0.6.12",
+  "build_id": "275",
   "EltenAPIVersion": "3.0.5",
   "main_language": "en",
   "supported_languages": ["en", "pl", "cs", "es", "ru"],
@@ -23,10 +23,26 @@
   },
   "required_assets": {
     "sounds": [
-      "connect", "disconnect", "chatmsg", "notice", "table_notice", "invitation_rejected", "conference_created", "buzzer", "buzzer2", "quiz_wrong_answer", "duck_challenge", "duck_question", "duck_countdown", "duck_quack", "duck_correct", "duck_frozen",
-      "duck_final_lap", "duck_shot", "duck_note_c", "duck_memory_bark", "duck_memory_bell", "duck_memory_drop", "duck_memory_clap", "duck_memory_zip",
-      "duck_rhythm_f", "duck_rhythm_j", "war_open", "ding", "shuffle", "scopa", "scopa_deal", "scopa_take", "draw", "draw2", "bouillabaisse_rank", "bouillabaisse_card",
+      "auction_gavel", "auction_chest", "auction_call_low", "auction_call_high",
+      "billiards_cue", "billiards_collision", "billiards_cushion", "billiards_pocket",
+      "connect", "disconnect", "chatmsg", "notice", "table_notice", "invitation_rejected", "conference_created", "buzzer", "buzzer2", "quiz_wrong_answer", "bingo_draw", "roulette_spin", "roulette_chips", "duck_challenge", "duck_question", "duck_countdown", "duck_quack", "duck_correct", "duck_frozen",
+      "duck_final_lap", "duck_shot", "darts_hit_1", "darts_hit_2", "darts_hit_3", "darts_hit_4", "darts_hit_5", "darts_edge", "darts_limit", "darts_throw", "darts_applause", "darts_consolation", "darts_locator_round", "darts_locator_clear", "darts_locator_bright", "duck_note_c", "duck_memory_bark", "duck_memory_bell", "duck_memory_drop", "duck_memory_clap", "duck_memory_zip",
+      "duck_rhythm_f", "duck_rhythm_j", "war_open", "ding", "shuffle", "round_finished", "scopa", "scopa_deal", "scopa_take", "draw", "draw2", "bouillabaisse_rank", "bouillabaisse_card",
       "farkle", "cht-roll-dice", "cht-bank", "cht-lost-points", "cht-cat-minus-8", "cht-cat-plus-8",
+      "five_dice_zero",
+      "five_dice_record", "five_dice_bonus", "five_dice_doubled",
+      "kosciane_column_1_bonus", "kosciane_column_1_doubled",
+      "kosciane_column_2_bonus", "kosciane_column_2_doubled",
+      "kosciane_column_3_bonus", "kosciane_column_3_doubled",
+      "kosciane_column_4_bonus", "kosciane_column_4_doubled",
+      "kosciane_column_5_bonus", "kosciane_column_5_doubled",
+      "kosciane_column_6_bonus", "kosciane_column_6_doubled",
+      "kosciane_column_1", "kosciane_column_1_draw2", "kosciane_column_1_lose3", "kosciane_column_1_win1", "kosciane_column_1_win2",
+      "kosciane_column_2", "kosciane_column_2_draw2", "kosciane_column_2_lose3", "kosciane_column_2_win1", "kosciane_column_2_win2",
+      "kosciane_column_3", "kosciane_column_3_draw2", "kosciane_column_3_lose3", "kosciane_column_3_win1", "kosciane_column_3_win2",
+      "kosciane_column_4", "kosciane_column_4_draw2", "kosciane_column_4_lose3", "kosciane_column_4_win1", "kosciane_column_4_win2",
+      "kosciane_column_5", "kosciane_column_5_draw2", "kosciane_column_5_lose3", "kosciane_column_5_win1", "kosciane_column_5_win2",
+      "kosciane_column_6", "kosciane_column_6_draw2", "kosciane_column_6_lose3", "kosciane_column_6_win1", "kosciane_column_6_win2",
       "hit1", "hit_ship1", "hit_ship2", "rocket_launch1", "rocket_launch2", "rocket_launch3", "rocket_miss",
       "interception", "lose1", "lose3", "play", "play2", "replay",
       "reverse", "reverse3", "roll", "skip", "win1", "win2",
@@ -395,6 +411,7 @@ require_relative "lib/game_room_transport"
 require_relative "lib/game_sync"
 require_relative "lib/game_table_background"
 require_relative "lib/game_room_server_tables"
+require_relative "lib/game_room_availability"
 require_relative "lib/game_room_user_registry"
 require_relative "lib/game_statistics_service"
 require_relative "lib/game_room_presence_store"
@@ -402,6 +419,7 @@ require_relative "lib/game_room_presence_collector"
 require_relative "lib/game_room_presence_screen"
 require_relative "lib/game_room_analytics_runtime"
 require_relative "lib/sports_rankings/runtime"
+require_relative "lib/darts/rankings/runtime"
 require_relative "lib/game_statistics_screen"
 require_relative "lib/table_activity_repository"
 require_relative "lib/table_history_exporter"
@@ -415,6 +433,7 @@ require_relative "lib/game_option_editor"
 require_relative "lib/audio_ball/settings"
 require_relative "lib/deathmatch/settings"
 require_relative "lib/deathmatch/map_editor/library"
+require_relative "lib/darts/settings"
 require_relative "lib/invitation_repository"
 require_relative "lib/invitation_notifications"
 require_relative "lib/game_room_notifications"
@@ -425,6 +444,7 @@ require_relative "lib/game_participants"
 require_relative "lib/game_sounds"
 require_relative "lib/game_room_preferences"
 require_relative "lib/volume_settings"
+require_relative "lib/background_music"
 require_relative "lib/game_room_widget"
 require_relative "lib/game_teams"
 require_relative "lib/game_bots"
@@ -469,12 +489,13 @@ class EltenGameRoom < Program
   extend GameRoomAnalyticsRuntime
   extend GameRoomDeathmatch::ProgressionRuntime
   extend GameRoomSportsRankings::Runtime
-  GAME_ROOM_VERSION = "2.0.6".freeze
-  GAME_ROOM_BUILD_ID = 263
+  extend GameRoomDartsRankings::Runtime
+  GAME_ROOM_VERSION = "2.0.6.12".freeze
+  GAME_ROOM_BUILD_ID = 275
   GAME_ROOM_CAPABILITIES = ["invitations", "live_sessions", "live_session_stack"].freeze
   LOBBY_ACTIVITY_POLL_INTERVAL = 5.0
 
-  SERVER_TABLES = GameRoomGames::KrowaServerSchema::TABLES.merge(GameRoomStatistics::Schema::TABLES).merge(GameRoomPresence::Schema::TABLES).merge(GameRoomSportsRankings::Schema::TABLES).merge({
+  SERVER_TABLES = GameRoomGames::KrowaServerSchema::TABLES.merge(GameRoomStatistics::Schema::TABLES).merge(GameRoomPresence::Schema::TABLES).merge(GameRoomSportsRankings::Schema::TABLES).merge(GameRoomDartsRankings::Schema::TABLES).merge({
     GameRoomTableWatch::TABLE => GameRoomTableWatch::SCHEMA,
     "game_room_users" => {
       "visibility" => "public",
@@ -551,6 +572,9 @@ class EltenGameRoom < Program
       extension.every("sports_rankings_upload", seconds: 1, autorun: false, persistent: false, first: :after_interval) do |context|
         run_sports_rankings_job(context.token)
       end
+      extension.every("darts_rankings_upload", seconds: 1, autorun: false, persistent: false, first: :after_interval) do |context|
+        run_darts_rankings_job(context.token)
+      end
       extension.start { table_watch_start; start_tournament_coordination(program) }
       extension.tick(interval: 1.0) do
         contacts_tick
@@ -560,6 +584,7 @@ class EltenGameRoom < Program
         InvitationResponseOutbox.tick_default
         analytics_tick
         sports_rankings_tick
+        darts_rankings_tick
         deathmatch_progression_tick
       end
       extension.stop do
@@ -568,6 +593,7 @@ class EltenGameRoom < Program
         stop_tournament_coordination
         stop_analytics
         stop_sports_rankings
+        stop_darts_rankings
         stop_deathmatch_progression
       end
       extension.main_tab(
@@ -611,6 +637,15 @@ class EltenGameRoom < Program
       manage(writer) if respond_to?(:manage)
       writer
     end
+  end
+
+  def self.background_music
+    @background_music ||= GameRoomBackgroundMusic.new(settings: method(:normalized_settings),
+      register: ->(music) { manage(music) })
+  end
+
+  def background_music
+    self.class.background_music
   end
 
   def self.map_notification(notification)
@@ -724,10 +759,11 @@ class EltenGameRoom < Program
   end
 
   def program_main
+    background_music.enter
     initialize_services
-    record_statistics_visit
     show_update_changelog
     check_server_table_access
+    record_statistics_visit
     current = run_network_task(_("Checking your current table")) do
       @transport.start
       register_game_room_user
@@ -737,6 +773,8 @@ class EltenGameRoom < Program
     end
     play_game_sound("connect") if current != nil
     run_program_interface(current)
+  ensure
+    background_music.leave
   end
 
   def notification_action(action, notification)
@@ -751,8 +789,9 @@ class EltenGameRoom < Program
 
     invitation_user = Session.name.to_s.dup.freeze
     initialize_services
+    check_server_table_access(announce: !tournament)
     record_statistics_visit
-    check_server_table_access
+    return true if tournament && !server_feature_available?(:tournaments)
     connected = run_network_task(_("Connecting to Elten")) { @transport.start }
     return true unless connected
     return true unless invitation_user.casecmp?(Session.name.to_s)
@@ -813,13 +852,16 @@ class EltenGameRoom < Program
   end
 
   def statistics_observer_for(game, service: self.class.statistics_service, viewer: Session.name.to_s.dup.freeze)
-    return nil unless self.class.analytics_enabled?
-    rankings = self.class.sports_rankings_service if game.respond_to?(:sports_ranking_result)
-    return nil unless rankings || service && self.class.analytics_enabled?
+    darts_rankings = self.class.darts_rankings_service if game.id == 'darts'
+    return nil unless darts_rankings || self.class.analytics_enabled?
+    rankings = self.class.sports_rankings_service if self.class.analytics_enabled? && game.respond_to?(:sports_ranking_result)
+    return nil unless darts_rankings || rankings || service
     lambda do |session, replay|
+      darts_rankings&.observe(session: session, replay: replay, viewer: viewer,
+        publish: darts_preferences['public_rankings'])
       next unless self.class.analytics_enabled?
       rankings&.observe(game: game, session: session, replay: replay)
-      next unless service && self.class.analytics_enabled?
+      next unless service
       participants = session.fetch("__players", [])
       if replay && game.eliminated_from_game?(replay, viewer)
         participants = participants.reject { |player| GameRoomParticipants.same?(player, viewer) }
@@ -893,41 +935,56 @@ class EltenGameRoom < Program
     register_room_presence
   end
 
-  def check_server_table_access
+  def check_server_table_access(announce: true)
     @announced_table_access_state = nil
     # Reset before entering Tasks.run: cancelling before the worker starts must
     # not retain access from an earlier invocation on this same instance.
     @server_tables.reset_access!
-    run_network_task(_("Checking server table access"), silent: true) do
+    self.class.server_table_access = @server_tables
+    run_network_task(_("Checking server table access"), silent: true, announce_access: announce) do
       @server_tables.check_access(username: Session.name)
     end
   end
 
   def announce_server_table_access
-    state = @server_tables&.access_state
-    return if ![:stamp_required, :unavailable].include?(state)
+    return if @server_tables&.access_state == :unchecked
+    state = [@server_tables&.access_state, $developer_mode == true]
     return if @announced_table_access_state == state
 
     @announced_table_access_state = state
-    if state == :stamp_required
-      alert(_("The server requires an official launcher stamp that this Elten session cannot provide. Changing developer mode does not grant server table access. Global lobby history and sending invitations are unavailable until server table access is confirmed."))
-    else
-      alert(_("Server table access could not be checked. Global lobby history and sending invitations are unavailable until you reopen Power Games."))
-    end
+    message = GameRoomAvailability.startup(tables: @server_tables)
+    alert(message) if message
   end
 
   def invitation_sending_available?
-    return true if @server_tables.available?
+    server_feature_available?(:invitations)
+  end
 
-    if @server_tables.stamp_required?
-      alert(_("Sending invitations is unavailable because the server requires an official launcher stamp that this Elten session cannot provide. Changing developer mode does not grant server table access."))
-    else
-      alert(_("Sending invitations is unavailable because server table access could not be confirmed."))
-    end
+  def server_feature_unavailable_message(feature)
+    GameRoomAvailability.unavailable(feature, tables: current_server_tables)
+  end
+  public :server_feature_unavailable_message
+
+  def server_feature_available?(feature)
+    check_server_table_access(announce: false) if current_server_tables&.access_state == :unchecked
+    message = server_feature_unavailable_message(feature)
+    return true unless message
+    alert(message)
     false
   end
 
+  def announce_table_server_availability(row)
+    game = game_definition(row['game'])
+    message = GameRoomAvailability.table(tables: current_server_tables, ranked: game&.supports_leaderboards?)
+    alert(message) if message
+  end
+
+  def current_server_tables
+    self.class.server_table_access || @server_tables
+  end
+
   def run_program_interface(initial_table = nil)
+    background_music.enter
     @lobby_activity_entries = []
     reset_lobby_activity_cursor
     current = initial_table
@@ -939,6 +996,8 @@ class EltenGameRoom < Program
       end
       current = switched
     end
+  ensure
+    background_music.leave
   end
 
   def show_main_menu
@@ -1101,12 +1160,15 @@ class EltenGameRoom < Program
   end
 
   def show_tournaments(mine: false,reference:nil,initial_action:nil,initial_phase_id:nil)
-    self.class.refresh_tournament_deadlines
-    GameRoomTournaments::Hub.new(program: self, registry: GAME_REGISTRY,
-      user: -> { Session.name }, alert: ->(message) { alert(message) },
-      confirm: ->(message) { confirm(message) },mine:mine,reference:reference,initial_action:initial_action,initial_phase_id:initial_phase_id).run
-  ensure
-    self.class.refresh_tournament_deadlines
+    return unless server_feature_available?(:tournaments)
+    begin
+      self.class.refresh_tournament_deadlines
+      GameRoomTournaments::Hub.new(program: self, registry: GAME_REGISTRY,
+        user: -> { Session.name }, alert: ->(message) { alert(message) },
+        confirm: ->(message) { confirm(message) },mine:mine,reference:reference,initial_action:initial_action,initial_phase_id:initial_phase_id).run
+    ensure
+      self.class.refresh_tournament_deadlines
+    end
   end
 
   def open_tournament_notification(action,notification)
@@ -1122,8 +1184,9 @@ class EltenGameRoom < Program
       (action=='open_tournament_partner' || metadata['publication_ref']['author']==notification.sender.to_s.downcase) &&
       metadata['backend_identity']=="elten-tournaments:#{self.class.server_app_uuid}"
     initialize_services
+    check_server_table_access(announce: false)
     record_statistics_visit
-    check_server_table_access
+    return true unless server_feature_available?(:tournaments)
     if action=='open_tournament_partner'
       service=self.class.instance_variable_get(:@tournament_event_services)&.fetch('partnership')
       raise GameRoomTournaments::ProposalNotice::Stale,'Partnership notices unavailable' unless service
@@ -1324,7 +1387,7 @@ class EltenGameRoom < Program
   public :open_ordinary_tournament_match, :ordinary_tournament_overview, :reconcile_ordinary_tournament_operation, :award_ordinary_tournament_forfeit
 
   def game_local_services
-    {server_tables: @server_tables, transport: @transport,
+    {server_tables: current_server_tables, transport: @transport,
       tournament_presence: ->(table, session, replay, events, decisive:) do
         @ordinary_tournament_services&.values&.filter_map do |service|
           service&.presence_context(table, session, replay, events, decisive: decisive)
@@ -1343,6 +1406,7 @@ class EltenGameRoom < Program
   end
 
   def show_leaderboards
+    return unless server_feature_available?(:rankings)
     ids = GAME_REGISTRY.ids.select { |id| game_definition(id).supports_leaderboards? }
     selected = select_game(_("Leaderboards"), ids)
     return if selected == nil
@@ -1353,6 +1417,7 @@ class EltenGameRoom < Program
   end
 
   def show_room_activity
+    return unless server_feature_available?(:room_activity)
     user = Session.name.to_s.dup.freeze
     GameRoomPresenceScreen.new(program: self, reader: -> {
       read_statistics do |token|
@@ -1363,15 +1428,17 @@ class EltenGameRoom < Program
           collector.store.report(cancellation_token: token)
         end
       end
-    }).run
+    }, unavailable: -> { server_feature_unavailable_message(:room_activity) }).run
   end
 
   def show_statistics
+    return unless server_feature_available?(:statistics)
     GameRoomStatisticsMenu.new(program: self, registry: GAME_REGISTRY,
       general: method(:show_general_statistics)).run
   end
 
   def show_general_statistics
+    return unless server_feature_available?(:statistics)
     service = self.class.statistics_service
     runtime = self.class.app_runtime if self.class.respond_to?(:app_runtime)
     account = [Session.name.to_s.downcase.freeze, Session.token.to_s.dup.freeze].freeze
@@ -1381,6 +1448,7 @@ class EltenGameRoom < Program
       program: self,
       registry: GAME_REGISTRY,
       valid: valid,
+      unavailable: -> { server_feature_unavailable_message(:statistics) },
       reader: ->(period, token) { service&.store&.report(period, cancellation_token: token, reuse_snapshot: true) if self.class.analytics_enabled? },
       years_reader: ->(token) { service&.store&.years(today: GameRoomStatistics::Periods.today, cancellation_token: token) if self.class.analytics_enabled? }
     ).run
@@ -1395,29 +1463,8 @@ class EltenGameRoom < Program
     end
   end
 
-  def bind_game_room_shortcuts(form, game, &dispatch)
-    return if game == nil
-    form.game_shortcut_signatures = game.room_shortcuts.map { |shortcut| [shortcut.key, shortcut.modifiers] } if form.respond_to?(:game_shortcut_signatures=)
-    game.room_shortcuts.each do |shortcut|
-      form.on(:"key_#{shortcut.key}") do |parameters|
-        shift, control, alt = parameters.to_a
-        held = []
-        held << :shift if shift == true
-        held << :control if control == true
-        held << :alt if alt == true
-        next unless held.sort == shortcut.modifiers.sort
-        dispatch.call(shortcut.action_name)
-      end
-      prefixes = []
-      prefixes << _("Ctrl") if shortcut.modifiers.include?(:control)
-      prefixes << _("Alt") if shortcut.modifiers.include?(:alt)
-      prefixes << _("Shift") if shortcut.modifiers.include?(:shift)
-      key = shortcut.key == "space" ? _("Space") : shortcut.key.upcase
-      form.add_tip(GameRoomContextHelp.shortcut_tip((prefixes + [key]).join("+"), shortcut.label))
-    end
-  end
-
   def game_join_allowed?(table)
+    return false if table['tournament_match'] && !server_feature_available?(:tournaments)
     game = game_definition(table["game"])
     return true unless game
     error = game.table_join_error(game.options_from_json(table["game_options"]),
@@ -1681,19 +1728,7 @@ class EltenGameRoom < Program
   end
 
   def select_saved_game_item(labels, header)
-    list = ListBox.new(labels, header: header, quiet: true)
-    open = Button.new(_("Open"))
-    back = Button.new(_("Back"))
-    form = GameRoomUI::Form.new([list, open, back], program: self, quiet: true)
-    selected = nil
-    form.accept_button = open
-    form.cancel_button = back
-    form.hide(open)
-    form.hide(back)
-    open.on(:press) { selected = list.index.to_i; form.resume }
-    back.on(:press) { form.resume }
-    form.wait
-    selected
+    GameRoomUI.choose_index(header, labels, program: self)
   end
 
   def create_saved_game_table(saved)
@@ -2134,30 +2169,9 @@ class EltenGameRoom < Program
   end
 
   def select_game(header, game_ids, descriptions: false)
-    selected_index = 0
-    action = nil
-    games = ListBox.new(
-      game_ids.map { |game_id| descriptions ? game_lobby_label(game_id) : game_name(game_id) },
-      header: header,
-      index: selected_index,
-      quiet: true
-    )
-    select_button = Button.new(_("Select"))
-    back_button = Button.new(_("Back"))
-    form = GameRoomUI::Form.new([games, select_button, back_button], program: self, quiet: true)
-    form.accept_button = select_button
-    form.cancel_button = back_button
-    form.hide(select_button)
-    form.hide(back_button)
-    select_button.on(:press) do
-      selected_index = games.index.to_i
-      action = :select
-      form.resume
-    end
-    back_button.on(:press) { form.resume }
-
-    form.wait
-    action == :select ? game_ids[selected_index] : nil
+    labels = game_ids.map { |game_id| descriptions ? game_lobby_label(game_id) : game_name(game_id) }
+    selected = GameRoomUI.choose_index(header, labels, program: self)
+    selected.nil? ? nil : game_ids[selected]
   end
 
   def configure_game_options(game, **options)
@@ -2176,10 +2190,7 @@ class EltenGameRoom < Program
       key = definition.key.to_s
       defaults[key] = stored[key] if stored.key?(key)
     end
-    # Keep remembered fields of a currently hidden profile (e.g. custom
-    # Makao). Normalising the simple profile would erase them before its
-    # controls can be shown. The submitted form is still fully validated.
-    game.table_creation_options(defaults).merge(defaults)
+    game.remembered_table_creation_options(defaults)
   rescue StandardError => error
     Log.warning("ELTEN Game Room could not read option preferences: #{error.class}: #{error.message}") if defined?(Log)
     game.table_creation_options
@@ -2217,9 +2228,11 @@ class EltenGameRoom < Program
     previous_reports = @question_reports
     return if row == nil
     if row['tournament_match']
+      return unless server_feature_available?(:tournaments)
       linked=run_network_task(_("Checking tournament match"),ui: :none){attach_tournament_table_on_worker(row,presentation_only:true)}
       return unless linked
     end
+    announce_table_server_availability(row)
 
     @question_reports = if game_definition(row["game"])&.respond_to?(:reportable_question)
       GameRoomQuizReports::Tracker.new(user: Session.name, current_user: -> { Session.name })
@@ -2413,7 +2426,6 @@ class EltenGameRoom < Program
     end
     layout.primary_button.on(:press) { dispatch.call(:start_game) }
     layout.bind_status_commands { |command| dispatch.call(:local_game_command, command) }
-    bind_game_room_shortcuts(form, state.game) { |command| dispatch.call(:local_game_command, command) }
     layout.back_button.on(:press) { dispatch.call(:leave) }
     layout.voice_button.on(:press) { dispatch.call(:voice) }
     bind_waiting_table_chat(layout, row, selection, chat_sends, chat_context, dispatch)
@@ -2803,22 +2815,11 @@ class EltenGameRoom < Program
   end
 
   def choose_table_participant(candidates, header)
-    return nil if candidates.empty?
     labels = candidates.map do |person|
       person == :new_bot ? _("Add a new computer in this place") : GameRoomParticipants.display_name(person)
     end.map { |label| GameRoomContent.utf8(label) }
-    selected = nil
-    list = ListBox.new(labels, header: GameRoomContent.utf8(header), index: 0, quiet: true)
-    accept = Button.new(_("Accept"))
-    cancel = Button.new(_("Cancel"))
-    form = GameRoomUI::Form.new([list, accept, cancel], program: self, quiet: true)
-    form.accept_button, form.cancel_button = accept, cancel
-    form.hide(accept)
-    form.hide(cancel)
-    accept.on(:press) { selected = candidates[list.index.to_i]; form.resume }
-    cancel.on(:press) { form.resume }
-    form.wait
-    selected
+    selected = GameRoomUI.choose_index(header, labels, program: self)
+    selected.nil? ? nil : candidates[selected]
   end
 
   def show_invite_users(row, source:)
@@ -2890,24 +2891,8 @@ class EltenGameRoom < Program
   end
 
   def select_invitation_recipient(users, header)
-    action = nil
-    selected_index = 0
-    list = ListBox.new(users, header: header, index: selected_index, quiet: true)
-    invite_button = Button.new(_("Invite"))
-    back_button = Button.new(_("Back"))
-    form = GameRoomUI::Form.new([list, invite_button, back_button], program: self, quiet: true)
-    form.accept_button = invite_button
-    form.cancel_button = back_button
-    form.hide(invite_button)
-    form.hide(back_button)
-    invite_button.on(:press) do
-      selected_index = list.index.to_i
-      action = :invite
-      form.resume
-    end
-    back_button.on(:press) { form.resume }
-    form.wait
-    action == :invite ? users[selected_index] : nil
+    selected = GameRoomUI.choose_index(header, users, program: self)
+    selected.nil? ? nil : users[selected]
   end
 
   def deliver_invitation_response(invitation, response)
@@ -3002,29 +2987,10 @@ class EltenGameRoom < Program
   end
 
   def select_pending_invitation(choices, mode: :accept)
-    action = nil
-    selected_index = 0
-    invitations = ListBox.new(
-      choices.map { |choice| pending_invitation_label(choice) },
-      header: _("Invitations"),
-      index: selected_index,
-      quiet: true
-    )
-    join_button = Button.new(mode == :reject ? _("Reject") : _("Accept"))
-    back_button = Button.new(_("Back"))
-    form = GameRoomUI::Form.new([invitations, join_button, back_button], program: self, quiet: true)
-    form.accept_button = join_button
-    form.cancel_button = back_button
-    form.hide(join_button)
-    form.hide(back_button)
-    join_button.on(:press) do
-      selected_index = invitations.index.to_i
-      action = mode
-      form.resume
-    end
-    back_button.on(:press) { form.resume }
-    form.wait
-    [:accept, :reject].include?(action) ? choices[selected_index] : nil
+    return nil unless [:accept, :reject].include?(mode)
+    labels = choices.map { |choice| pending_invitation_label(choice) }
+    selected = GameRoomUI.choose_index(_("Invitations"), labels, program: self)
+    selected.nil? ? nil : choices[selected]
   end
 
   def pending_invitation_label(choice)
@@ -3199,23 +3165,9 @@ class EltenGameRoom < Program
   end
 
   def select_notification_invitation_action
-    action = nil
     choices = [_("Accept invitation"), _("Reject invitation")]
-    actions = ListBox.new(choices, header: _("Invitation"), index: 0, quiet: true)
-    select_button = Button.new(_("Select"))
-    back_button = Button.new(_("Back"))
-    form = GameRoomUI::Form.new([actions, select_button, back_button], program: self, quiet: true)
-    form.accept_button = select_button
-    form.cancel_button = back_button
-    form.hide(select_button)
-    form.hide(back_button)
-    select_button.on(:press) do
-      action = actions.index.to_i == 0 ? :accept : :reject
-      form.resume
-    end
-    back_button.on(:press) { form.resume }
-    form.wait
-    action
+    selected = GameRoomUI.choose_index(_("Invitation"), choices, program: self)
+    selected.nil? ? nil : [:accept, :reject][selected]
   end
 
   def revoke_invitation_notification(invitation_id, notification_id: nil)
@@ -3284,6 +3236,7 @@ class EltenGameRoom < Program
     if reload || @game_room_settings == nil
       @pong_preferences = nil
       @audio_ball_preferences = nil
+      @darts_preferences = nil
       stored = read_json("settings.json", default: DEFAULT_SETTINGS.dup)
       @game_room_settings = GameRoomPreferences.normalize(stored, GAME_REGISTRY.ids)
       self.class.remember_settings(@game_room_settings)
@@ -3383,6 +3336,52 @@ class EltenGameRoom < Program
     @game_room_settings = game_room_settings.merge(changes)
   end
 
+  def darts_preferences
+    account = GameRoomDarts::Preferences.current_account
+    if @darts_preferences_account != account
+      @darts_preferences = nil
+      @darts_preferences_account = account
+    end
+    @darts_preferences ||= GameRoomDarts::Preferences.for_account(game_room_settings['darts'], account).freeze
+  end
+
+  def remember_darts_unlock(difficulty, account: Session.name)
+    return false if account.to_s.empty? || !GameRoomParticipants.same?(account, Session.name)
+    highest = GameRoomDarts::Difficulty.highest(darts_preferences['unlocked_difficulty'], difficulty)
+    return false if highest == darts_preferences['unlocked_difficulty']
+
+    updated = darts_preferences.merge('unlocked_difficulty'=>highest)
+    update_game_room_settings do |state|
+      state['darts'] = updated
+      state
+    end
+    @game_room_settings = game_room_settings.merge('darts'=>updated)
+    @darts_preferences = updated.freeze
+    true
+  end
+
+  def show_darts_settings(tick: nil, clock: -> { Process.clock_gettime(Process::CLOCK_MONOTONIC) })
+    outcome = GameRoomDarts::Settings.new(darts_preferences, program: self, tick: tick, clock: clock,
+      unavailable: -> { server_feature_unavailable_message(:rankings) },
+      withdraw: -> { self.class.darts_rankings_service&.withdraw_public_records == true }).wait
+    return unless outcome
+    updated = outcome.values
+    update_game_room_settings do |state|
+      state['darts'] = updated
+      state
+    end
+    @game_room_settings = game_room_settings.merge('darts' => updated)
+    @darts_preferences = updated.freeze
+    if outcome.publish_saved
+      service = self.class.darts_rankings_service
+      if service&.publish_saved_records
+        alert(_('Publication of your saved personal Darts records has been queued.'))
+      else
+        alert(server_feature_unavailable_message(:rankings) || _('Could not queue publication of your saved personal Darts records.'))
+      end
+    end
+  end
+
   def build_widget_control
     initialize_services
     return @widget_control if @widget_control
@@ -3405,7 +3404,7 @@ class EltenGameRoom < Program
         self.class.contacts_cache.snapshot(force: true) if game_room_settings(reload: true)["widget_contacts_only"]
       },
       id_for: ->(snapshot) { @lobby.table_id(snapshot.table) },
-      foreground: ->(&operation) { run_network_task(_("Loading Power Games tables"), silent: true, &operation) },
+      foreground: ->(&operation) { run_network_task(_("Loading Power Games tables"), silent: true, announce_access: false, &operation) },
       active: -> { widget_active? }
     )
     self.class.manage(@widget_control) if self.class.respond_to?(:manage)
@@ -3491,7 +3490,6 @@ class EltenGameRoom < Program
 
   def prepare_widget_program
     initialize_services
-    record_statistics_visit
     if @widget_program_prepared != true
       check_server_table_access
       run_network_task(_("Connecting to Elten"), silent: true) do
@@ -3500,6 +3498,7 @@ class EltenGameRoom < Program
       end
       @widget_program_prepared = true
     end
+    record_statistics_visit
   end
 
   def create_table_from_widget(slot = nil)
@@ -3571,7 +3570,7 @@ class EltenGameRoom < Program
     # Only subscriptions need the server. A denied, failed or cancelled read
     # must not block local preferences or turn unknown subscriptions into [].
     preferences_loader = nil
-    unless @server_tables && !@server_tables.available?
+    unless current_server_tables && !current_server_tables.available?
       self.class.table_watch_start(refresh: true)
       preferences_loader = -> { self.class.table_watch_preferences_snapshot }
     end
@@ -3580,6 +3579,7 @@ class EltenGameRoom < Program
     end
     screen = GameRoomScreens::Settings.new(settings, games: games, program: self,
       table_watch_available: false, table_watch_loader: preferences_loader,
+      table_watch_unavailable: -> { server_feature_unavailable_message(:subscriptions) },
       preset_editor: ->(entry) { edit_table_preset(entry) },
       preset_writer: ->(slot, entry) { save_table_preset(slot, entry) })
     updated = screen.wait
@@ -3598,11 +3598,13 @@ class EltenGameRoom < Program
 
     normalized = GameRoomPreferences.normalize(updated, GAME_REGISTRY.ids)
     update_game_room_settings do |state|
+      state.delete("display_name")
       normalized.each { |key, value| state[key] = value }
       state
     end
     @game_room_settings = nil
     @pong_preferences = nil
+    background_music.update(retry_failed: true)
     self.class.contacts_settings_changed(normalized)
     Programs::Extensions.refresh_ui if defined?(Programs::Extensions) && Programs::Extensions.respond_to?(:refresh_ui)
     language_changed = GameRoomLocalization.normalize_settings(settings) != GameRoomLocalization.normalize_settings(normalized)
@@ -3623,8 +3625,7 @@ class EltenGameRoom < Program
     initialize_services
     result = run_network_task(_("Checking table")) do
       @transport.start
-      if receiver.visible?(notification)
-        metadata = receiver.data(notification)
+      if receiver.visible?(notification) && (metadata = receiver.data(notification))
         [metadata, @lobby.open_table_snapshots(game: metadata["game"])]
       else
         [nil, nil]
@@ -3651,14 +3652,14 @@ class EltenGameRoom < Program
     true
   end
 
-  def run_network_task(title, ui: nil, silent: false, &operation)
+  def run_network_task(title, ui: nil, silent: false, announce_access: true, &operation)
     view = @table_network_view
     layout = view && view[:layout]
     client = layout&.game_client if layout&.binding_generation.to_i > 0
     task = GameRoomNetworkTask.new
     result = task.run(title, layout: layout, table_id: view&.dig(:table_id),
       ui: ui, client: client, chat_admission: view&.dig(:chat_sends) != nil, &operation)
-    announce_server_table_access
+    announce_server_table_access if announce_access
     result
   rescue EltenAPI::Tasks::Cancelled
     layout&.computer_changes&.clear
@@ -3670,7 +3671,7 @@ class EltenGameRoom < Program
     layout&.computer_changes&.clear
     Log.warning("ELTEN Game Room network operation failed: #{error.class}: #{error.message}")
     if @server_tables&.last_error.equal?(error)
-      announce_server_table_access
+      announce_server_table_access if announce_access
     else
       alert(_("The operation could not be completed. Please try again.")) if !silent
     end
@@ -3751,7 +3752,7 @@ class EltenGameRoom < Program
 
   def table_join_label(snapshot)
     label = GameRoomContent.utf8(_("%{owner}, %{count}/%{maximum}, %{status}")) % {
-      owner: GameRoomContent.utf8(GameRoomParticipants.display_name(@lobby.owner_of(snapshot.table))),
+      owner: GameRoomContent.utf8(@lobby.owner_of(snapshot.table)),
       count: snapshot.participant_count, maximum: @lobby.capacity_of(snapshot.table),
       status: table_status_label(snapshot.table)
     }
@@ -3838,10 +3839,6 @@ class EltenGameRoom < Program
 
   def table_status_label(row)
     @lobby.playing?(row) ? _("game in progress") : _("open")
-  end
-
-  def active_game?(state)
-    state.active?
   end
 
   def start_new_game(row, state: nil)
@@ -4039,25 +4036,8 @@ class EltenGameRoom < Program
   end
 
   def choose_team(assignment, current)
-    teams = ListBox.new(
-      Array.new(assignment.team_count) { |index| _("Team %{team}") % { team: index + 1 } },
-      header: _("Choose a team"),
-      index: current.to_i,
-      quiet: true
-    )
-    select_button = Button.new(_("Select"))
-    cancel_button = Button.new(_("Cancel"))
-    form = GameRoomUI::Form.new([teams, select_button, cancel_button], program: self, quiet: true)
-    form.accept_button = select_button
-    form.cancel_button = cancel_button
-    selected = nil
-    select_button.on(:press) do
-      selected = teams.index.to_i
-      form.resume
-    end
-    cancel_button.on(:press) { form.resume }
-    form.wait
-    selected
+    labels = Array.new(assignment.team_count) { |index| _("Team %{team}") % { team: index + 1 } }
+    GameRoomUI.choose_index(_("Choose a team"), labels, program: self, index: current)
   end
 
   def change_table_teams(table, state: nil)
@@ -4266,6 +4246,7 @@ class EltenGameRoom < Program
 
   def editable_table_state?(state)
     state.is_a?(GameRoomLifecycle::State) && state.available? && !state.active? && state.game != nil &&
+      !GameRoomTournamentMarker.present?(state.room.table, state.session) &&
       !legacy_table?(state.room.table) &&
       GameRoomParticipants.same?(Session.name, @lobby.owner_of(state.room.table)) &&
       !(state.session == nil && !state.room.table["resume_save_id"].to_s.empty?) &&
@@ -4298,6 +4279,24 @@ class EltenGameRoom < Program
 
   def game_room_sound_enabled?(name)
     GameRoomPreferences.sound_enabled?(game_room_settings, name, GAME_REGISTRY.ids)
+  end
+
+  def game_room_optional_sounds?
+    game_room_settings["optional_game_sounds"] != false
+  end
+
+  def toggle_optional_game_sounds
+    values = EltenAPI::Tasks.run(title: _("Saving sound settings"), ui: :none, cancellable: false) do
+      self.class.volume_settings(self).update do |settings|
+        settings["optional_game_sounds"] = settings["optional_game_sounds"] == false
+      end
+    end
+    speak(values["optional_game_sounds"] ? _("Additional game sound effects enabled.") : _("Additional game sound effects disabled."))
+    true
+  rescue IOError, SystemCallError => error
+    Log.warning("Power Games sound effects setting: #{error.class}: #{error.message}") if defined?(Log)
+    speak(_("The sound setting could not be saved."))
+    false
   end
 
   def game_room_sound_volume(name)
@@ -4336,6 +4335,7 @@ class EltenGameRoom < Program
           writer.call(group, level)
         else
           self.class.volume_settings(self).set(group, level)
+          background_music.update
         end
         levels[group] = level
       end

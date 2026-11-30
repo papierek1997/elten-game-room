@@ -1,0 +1,105 @@
+{
+  "source": "games/blackjack_dice.rb",
+  "sections": [
+    {
+      "id": "play",
+      "title": {
+        "pl": "Rzuty i punktacja"
+      },
+      "paragraphs": [
+        {
+          "pl": "W swojej turze naciskasz Spację, żeby rzucić, i dodajesz wyrzucone oczka do sumy. Poniżej 16 rzucasz dwiema kośćmi, od 16 jedną. Po każdym rzucie możesz rzucić ponownie albo wybrać „Zostań przy tej sumie” i potwierdzić Enterem. Przy 21 lub więcej tura kończy się sama. Jeśli przekroczysz 21, nie możesz wygrać tej rundy."
+        },
+        {
+          "pl": "Gdy każdy wykona swoją turę, najwyższa suma nieprzekraczająca 21 daje punkt. Za dokładnie 21 dostajesz dwa punkty. Jeśli najlepszy wynik osiągnęło kilka osób lub wszyscy przekroczyli 21, nikt nie dostaje punktów. W każdej rundzie zaczyna kolejna osoba. Wygrywa ten, kto pierwszy osiągnie ustalony limit, domyślnie 10 punktów."
+        },
+        {
+          "pl": "Przy tworzeniu stołu możesz wybrać wariant, w którym przez całą grę rzucasz tylko jedną kością."
+        }
+      ]
+    },
+    {
+      "id": "chips",
+      "title": {
+        "pl": "Gra o żetony"
+      },
+      "paragraphs": [
+        {
+          "pl": "W ustawieniu „Rozliczenie rundy” możesz wybrać wirtualne żetony. Przed rzutami gracie wtedy o pulę. Zamiast limitu punktów ustalasz liczbę rund, a także początkowe saldo i wpisowe."
+        },
+        {
+          "pl": "Najwyższa suma do 21 wygrywa pulę; remisujący ją dzielą. Żeton, którego nie da się podzielić, przypada według kolejności w rundzie. Jeśli ktoś wpłacił mniej od pozostałych, może wygrać od każdego najwyżej tyle, ile sam wpłacił. Niewyrównaną część stawki dostaje z powrotem ten, kto ją wpłacił. Jeśli nikt uprawniony do danej puli nie ma wyniku do 21, wpłaty do niej wracają."
+        },
+        {
+          "pl": "Kto po rozliczeniu nie ma żetonów, odpada. Mecz kończy się po ustalonej liczbie rund albo gdy mniej niż dwie osoby mają jeszcze żetony. Wygrywa najwyższe saldo; równe najwyższe salda dają remis."
+        }
+      ]
+    },
+    {
+      "id": "betting",
+      "title": {
+        "pl": "Licytacja przed rzutami"
+      },
+      "paragraphs": [
+        {
+          "pl": "Każda runda zaczyna się od wpisowego. Domyślnie wynosi 10 żetonów; jeśli brakuje ci do wpisowego, wpłacasz wszystkie swoje żetony. Potem każdy po kolei decyduje, czy zostać w rozdaniu."
+        },
+        {
+          "pl": "C pozwala zaczekać, gdy nie masz nic do dopłaty, lub wyrównać bieżącą stawkę. F oznacza pas: rezygnujesz z rundy i tracisz dotychczasowe wpłaty. Klawiszem A stawiasz wszystkie żetony. Nadal bierzesz udział w rundzie, ale nie licytujesz dalej."
+        },
+        {
+          "pl": "Żeby podbić, naciśnij R i wpisz, o ile chcesz zwiększyć stawkę. Gra doliczy kwotę potrzebną do jej wyrównania. Pierwsze podbicie wynosi co najmniej jeden żeton, następne co najmniej tyle, co ostatnie pełne podbicie. Mniejsze wejście za wszystko nie przywraca prawa do podbicia osobie, która już licytowała, dopóki suma tych podbić nie osiągnie pełnego podbicia."
+        },
+        {
+          "pl": "Licytacja kończy się, gdy pozostanie jedna osoba lub wszyscy niespasowani gracze z żetonami odpowiedzą i wyrównają stawkę."
+        },
+        {
+          "pl": "Po zamknięciu licytacji rzucają osoby, które nie spasowały. Jeśli została tylko jedna, wygrywa pulę bez rzucania."
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "title": {
+        "pl": "Skróty klawiszowe"
+      },
+      "paragraphs": [
+        {
+          "pl": "Spacja: rzuć kośćmi"
+        },
+        {
+          "pl": "C: odczytaj sumę podczas rzutów, a przy licytacji zaczekaj lub wyrównaj stawkę"
+        },
+        {
+          "pl": "D: odczytaj ostatni rzut"
+        },
+        {
+          "pl": "S: sprawdź punkty lub salda"
+        },
+        {
+          "pl": "T: sprawdź, kto wykonuje ruch"
+        },
+        {
+          "pl": "F: spasuj w licytacji"
+        },
+        {
+          "pl": "A: wejdź za wszystko"
+        },
+        {
+          "pl": "R: rzuć kośćmi albo podbij stawkę w licytacji"
+        },
+        {
+          "pl": "B: podbij stawkę w licytacji"
+        }
+      ]
+    }
+  ],
+  "option_chapters": {
+    "variant": "play",
+    "score_limit": "play",
+    "scoring": "chips",
+    "starting_chips": "chips",
+    "stake": "betting",
+    "round_limit": "chips"
+  }
+}

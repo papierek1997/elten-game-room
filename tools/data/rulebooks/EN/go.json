@@ -1,0 +1,87 @@
+{
+  "source": "games/go.rb",
+  "sections": [
+    {
+      "id": "aim",
+      "title": {
+        "en": "Board and moves"
+      },
+      "paragraphs": [
+        {
+          "en": "Surround empty areas and keep your own stones on the board to outscore your opponent. Go is played by two people on an empty board. Black goes first, and players take turns placing one stone. Move to an empty intersection with the arrows and press Enter. Columns are lettered from the left and rows numbered from the bottom."
+        },
+        {
+          "en": "Stones of the same colour joined along the lines form a group. Empty intersections next to a group are its liberties. Filling the last liberty takes the whole opposing group off the board. You cannot leave your own group with no liberties after removing any captures, or recreate an earlier board position."
+        }
+      ]
+    },
+    {
+      "id": "scoring",
+      "title": {
+        "en": "Passing and scoring"
+      },
+      "paragraphs": [
+        {
+          "en": "Press P instead of placing a stone to pass. Two passes in a row start scoring. Press Enter on a stone to mark its whole group dead or restore it. Enter on an empty intersection toggles whether its connected area is neutral."
+        },
+        {
+          "en": "Press S to hear the proposed score and A to accept it. A change cancels both approvals, and changing a dead group also clears neutral markings. Press R to resume with the same stones, clear the markings and give the other player the next move."
+        },
+        {
+          "en": "In the default game, each living stone of your colour and each empty intersection surrounded by your colour alone is worth one point. Neutral areas do not score. White gets a compensation called komi. Once both players agree, the higher score wins; equal scores draw."
+        }
+      ]
+    },
+    {
+      "id": "variants",
+      "title": {
+        "en": "Board size and variants"
+      },
+      "paragraphs": [
+        {
+          "en": "When creating the table, choose 9×9, 13×13 or 19×19 and set the komi."
+        },
+        {
+          "en": "- Territory scoring: count captured stones and agreed dead enemy stones instead of living stones. You still count surrounded empty intersections."
+        },
+        {
+          "en": "- Atari Go: the first capture wins. Two passes without a capture draw. S reads captures rather than a territory score."
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "title": {
+        "en": "Keyboard shortcuts"
+      },
+      "paragraphs": [
+        {
+          "en": "Arrows: move through the intersections"
+        },
+        {
+          "en": "Enter: place a stone or change a scoring mark"
+        },
+        {
+          "en": "P: pass"
+        },
+        {
+          "en": "S: read the proposed score or Atari captures"
+        },
+        {
+          "en": "A: accept the score"
+        },
+        {
+          "en": "R: resume play after passing"
+        },
+        {
+          "en": "Q: resign"
+        }
+      ]
+    }
+  ],
+  "option_chapters": {
+    "variant": "variants",
+    "size": "variants",
+    "komi": "variants"
+  }
+}

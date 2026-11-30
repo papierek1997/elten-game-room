@@ -9,6 +9,7 @@ require_relative "sjp_definition_provider"
 require_relative "profile"
 require_relative 'attempt_list_view'
 require_relative "private_reveal"
+require_relative '../../lib/krowa_word_proposals'
 
 require_relative "../../lib/game_room_localization"
 
@@ -37,6 +38,11 @@ module GameRoomGames
       false
     end
 
+    def run
+      prepare_local_services
+      @leaderboards.run
+    end
+
     def open_gallery(replay: @last_replay)
       return gallery_unavailable if replay && !replay.finished?
       prepare_local_services
@@ -58,7 +64,9 @@ module GameRoomGames
         user: Session.name,
         program: @program
       )
-      @leaderboards = KrowaLeaderboardClient.new(@program, @game, store: @server_store)
+      @leaderboards = KrowaLeaderboardClient.new(@program, @game, store: @server_store,
+        unavailable: -> { GameRoomAvailability.unavailable(:rankings, tables: @server_tables) },
+        definition: ->(word) { definition_dialog(word) })
       true
     end
 
@@ -101,6 +109,22 @@ module GameRoomGames
 
     def error(status)
       @audio.play(@game.error_sound(status))
+    end
+
+    def word_proposals
+      @word_proposals ||= KrowaWordProposals.new(@program, user: Session.name)
+    end
+
+    def local_shortcuts; word_proposals.shortcuts; end
+
+    def handle_local_shortcut(shortcut, surface:)
+      return false unless shortcut.action_kind == 'krowa_word_proposal'
+      word_proposals.submit(shortcut.action_name, surface: surface)
+      true
+    end
+
+    def action_rejected(selection, status)
+      word_proposals.rejected(selection, status)
     end
 
     def automatic_error(status)

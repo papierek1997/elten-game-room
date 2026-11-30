@@ -944,14 +944,14 @@ module SpadesPlanning
     end
 
     def score_unit(state, actor)
-      assignment = @game.team_assignment(state[:options], players: state[:players])
+      assignment = @game.send(:bot_team_assignment, state)
       return player_key(state, actor) if assignment == nil
 
       "team:#{assignment.team_index_for(actor)}"
     end
 
     def team_game?(state)
-      @game.team_assignment(state[:options], players: state[:players]) != nil
+      @game.send(:bot_team_assignment, state) != nil
     end
 
     def current_bags(state, actor)
@@ -1009,7 +1009,9 @@ module SpadesPlanning
       exact_limit
     )
       [
-        player_key(state, root_actor).to_s,
+        # Cache identity is bytes, like the digest below. Do not force Ruby
+        # to combine a non-ASCII UTF-8 participant name with a binary hash.
+        player_key(state, root_actor).to_s.b,
         variant.to_i % 4,
         allow_lookahead == true ? 1 : 0,
         exact_limit.to_i,

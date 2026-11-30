@@ -9,6 +9,10 @@ module GameRoomGames
       def prepare_tournament_options(_program, options, existing: nil); options; end
       def tournament_entry_error(_program, _options, user:); nil; end
       def tournament_extra_option_valid?(_key, _value, options:); false; end
+      # Reading a valid publication is distinct from offering its variant for
+      # a new match. Preserve existing publications unless the model requires
+      # a stricter format (such as a match that cannot yield any result).
+      def tournament_publication_size_valid?(_count, options:); true; end
 
       # New plans require every assigned seat to compete for the result.
       # Games with a permanent non-competing judge can reject that mode.
@@ -119,14 +123,14 @@ module GameRoomGames
 
       def tournament_remaining_players(state, players: state.fetch(:players))
         removed = state.fetch(:tournament_eliminations, []).flatten
-        players.reject { |player| GameRoomParticipants.includes?(removed, player) }
+        GameRoomParticipants.excluding(players, removed)
       end
 
       # Called only at a game-owned, fully scored round/deal boundary. Copy the
       # cumulative public scores now, before later partial scoring can alter them.
-      def remember_tournament_checkpoint(state, event_id:, index:, kind: 'round', order: 'higher')
+      def remember_tournament_checkpoint(state, event_id:, index:, kind: 'round', order: 'higher', scores: state.fetch(:scores))
         state[:tournament_checkpoint] = {'status'=>'scored','event_id'=>event_id,
-          'index'=>index,'kind'=>kind,'order'=>order,'scores'=>state.fetch(:scores).dup}
+          'index'=>index,'kind'=>kind,'order'=>order,'scores'=>scores.dup}
       end
       private :remember_tournament_checkpoint
 
@@ -168,6 +172,12 @@ module GameRoomGames
 
       def tournament_placement_scores(replay, options:)
         tournament_ranking_scores(replay, options: options)
+      end
+
+      # v8 may export all publicly winning units without changing the earlier
+      # placement/result hooks used to verify already bound v1-v7 receipts.
+      def tournament_winning_units_result(replay, options:)
+        tournament_placement_result(replay, options: options)
       end
 
       # Opt-in for new tournament receipts. Legacy score hooks above are kept

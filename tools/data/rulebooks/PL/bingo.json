@@ -1,0 +1,91 @@
+{
+  "source": "games/bingo.rb",
+  "sections": [
+    {
+      "id": "aim",
+      "title": {
+        "pl": "Kupon i cel gry"
+      },
+      "paragraphs": [
+        {
+          "pl": "Każdy dostaje kupon, a wszyscy słyszą te same losowania. Domyślnie gracie 90 kulkami: najpierw o jeden pełny wiersz, potem o dwa wiersze i wreszcie o cały kupon. Wygrywa osoba, która pierwsza zapełni cały kupon. Jeśli kilka osób zrobi to przy tej samej kulce, jest remis."
+        },
+        {
+          "pl": "Strzałkami przeglądasz swój kupon. W domyślnej grze liczby zaznaczają się automatycznie i gra sama ogłasza zwycięzców kolejnych etapów. Kulki nie powtarzają się. Klawiszem L odczytasz ostatnią, a D otworzysz listę wszystkich wylosowanych liczb."
+        }
+      ]
+    },
+    {
+      "id": "marking",
+      "title": {
+        "pl": "Ręczne zaznaczanie"
+      },
+      "paragraphs": [
+        {
+          "pl": "W ręcznym bingo strzałkami wybierz na kuponie wylosowaną liczbę i naciśnij Enter, żeby ją zaznaczyć. Możesz też wpisać liczbę po naciśnięciu M. Wolno zaznaczyć liczby z wcześniejszych losowań."
+        },
+        {
+          "pl": "Gdy masz wymagany układ, zgłoś bingo klawiszem B. W przeciwnym razie naciśnij R, żeby zakończyć zaznaczanie. Kolejne losowanie zacznie się, gdy wszyscy skończą. Zgłoszenia z tej samej kulki rozpatrywane są razem; nie trzeba naciskać B szybciej od innych."
+        },
+        {
+          "pl": "Po wygranej linii lub dwóch w grze na 90 kulek sprawdź nowy cel. Jeśli masz już potrzebny układ, możesz zgłosić go przy tej samej kulce. Jeśli nie, znów naciśnij R. Gdy kulki się skończą bez poprawnego zgłoszenia finałowego układu, jest remis."
+        }
+      ]
+    },
+    {
+      "id": "variants",
+      "title": {
+        "pl": "Odmiany bingo"
+      },
+      "paragraphs": [
+        {
+          "pl": "Przy tworzeniu stołu możesz zmienić odstęp między kulkami w trybie automatycznym. Domyślnie wynosi 5 sekund."
+        },
+        {
+          "pl": "- 90 kulek: kupon ma trzy wiersze po pięć liczb, rozmieszczonych w dziewięciu kolumnach. Zwycięstwa za jeden i dwa wiersze są ogłaszane po drodze; o wygranej decyduje cały kupon."
+        },
+        {
+          "pl": "- 75 kulek: kupon ma pięć wierszy i kolumny B, I, N, G, O. Środkowe pole jest wolne i zalicza się od początku."
+        },
+        {
+          "pl": "- 80 kulek: kupon ma cztery wiersze i cztery kolumny. W grze na 75 i 80 kulek wybierasz cel: wiersz, kolumna lub przekątna, cztery narożniki albo cały kupon."
+        },
+        {
+          "pl": "- 30 kulek: kupon ma trzy wiersze i trzy kolumny, bez wolnego pola. Wygrywa cały kupon."
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "title": {
+        "pl": "Skróty klawiszowe"
+      },
+      "paragraphs": [
+        {
+          "pl": "L: odczytaj ostatnią kulkę"
+        },
+        {
+          "pl": "D: przeglądaj wylosowane liczby"
+        },
+        {
+          "pl": "Enter na kuponie: zaznacz wybraną liczbę w trybie ręcznym"
+        },
+        {
+          "pl": "M: wpisz liczbę do zaznaczenia"
+        },
+        {
+          "pl": "B: zgłoś bingo"
+        },
+        {
+          "pl": "R: zakończ zaznaczanie"
+        }
+      ]
+    }
+  ],
+  "option_chapters": {
+    "variant": "variants",
+    "pattern": "variants",
+    "marking": "marking",
+    "ball_interval": "marking"
+  }
+}

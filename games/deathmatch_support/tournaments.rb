@@ -22,6 +22,10 @@ module GameRoomGames
       prepared && new_game_options(prepared)
     end
 
+    def tournament_publication_size_valid?(count, options:)
+      tournament_capabilities(options: options).fetch(:player_counts).include?(count)
+    end
+
     def tournament_entry_error(program, options, user:)
       result = build_start_guard(program, user: user).consume(options)
       result unless result == true

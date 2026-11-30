@@ -1,4 +1,4 @@
-Polish general knowledge — sources and rights (data version 19)
+Polish general knowledge — sources and rights (data version 25)
 
 This set replaces the earlier Wikidata-based Polish general set. Its legacy
 pack and set identifiers remain unchanged so that the existing Polish general
@@ -253,3 +253,79 @@ https://enauczanie.pg.edu.pl/moodle/mod/resource/view.php?id=1320031
 https://wsjp.pl/haslo/podglad/5663/bliznieta
 https://wsjp.pl/haslo/podglad/37336/ryby/4636978/znak-zodiaku
 https://wsjp.pl/haslo/podglad/111893/panierowac
+
+Data version 23 — November 8, 2026
+Zuzler proposed 42 questions; 37 were added to existing categories after
+editorial review, and 5 repeated or closely repeated existing questions.
+Four earlier questions were clarified or recategorized. The graffiti spelling
+item was removed because the text displayed its answer. The regnal numeral
+in the question on the last Ethiopian emperor was retained. Existing source
+attribution and license information were preserved. Total: 14,976 questions.
+https://catalogue.museogalileo.it/biography/AlessandroVolta.html
+https://wsjp.pl/haslo/podglad/51793/spam
+https://www.bn.org.pl/nagrody/nagroda-im.-koscielskich/laureaci/
+https://mbc.cyfrowemazowsze.pl/dlibra/publication/125383/edition/117112
+
+Data version 24 — November 17, 2026
+Six wording reports from Zuzler were reviewed. Unnecessary Geography/City
+introductions are removed, the Tartu/Narwa/Parnawa question is phrased naturally,
+Balladyna is identified as the character of Slowacki's drama, the established
+title "Dzieci kapitana Granta" replaces a damaged title, the missing verb in
+Marysienka's question is restored, and the part number in Dziady uses Arabic
+numerals. Answer keys, alternatives, all 14,976 IDs and their order are retained.
+Regnal numerals in personal names are not changed. The sources below verify
+the underlying facts and title, not copied question prose.
+https://visitestonia.com/en/where-to-go
+https://mops.wlodawa.eu/wp-content/uploads/2024/04/Strategia-Rozwiazywania-Problemow-Spolecznych-Miasta-Wlodawa-na-lata-2021-2027.pdf
+https://eink.wolnelektury.pl/katalog/lektura/balladyna.html
+https://pl.wikisource.org/wiki/Dzieci_kapitana_Granta
+https://wilanow-palac.pl/sobiesciana/tajny-slub-jana-sobieskiego-z-maria-kazimiera-d-arquien-sobiesciana
+https://wolnelektury.pl/katalog/lektura/dziady-dziady-poema-dziady-czesc-iii.html
+
+Data version 25 — November 19, 2026
+Four reports from Zuzler were accepted: two language questions move from
+Literature to Language, Nixon resigns "z fotela" rather than "z fotelu",
+and the redundant "Profesje" introduction is removed from the shoemaking
+question. Existing IDs, answers, alternatives and source rights are retained.
+Of 16 new proposals from Zuzler, 11 were edited and added to existing
+categories. Four repeat existing facts (Victoria/Nike, finis coronat opus,
+interlocutor and serval); the vinyl question has an ambiguous premise.
+The Herbert question uses different works from the existing Nike question.
+The AmRest question concerns restaurant operations, not ownership of brands,
+and is dated to June 2025. The television questions distinguish the screen
+from its housing and terrestrial UHF broadcasting from other reception;
+the CD-R question specifies an 80-minute disc. Total: 14,987 questions.
+Each added item records Zuzler, its factual reference, and the contributor's
+permission for Power Games without asserting a separate reuse license.
+https://wsjp.pl/haslo/podglad/73138/kamasznik
+https://wolnelektury.pl/katalog/lektura/maria-powiesc-ukrainska/
+https://fundacjaherberta.com/biblioteka-herberta/wiersze/
+https://pbl.ibl.poznan.pl/dostep/index.php?f=zapisy&p_dodosoba=H%C5%82askoMarek&s=d_biezacy
+https://www.polonistyka.uni.lodz.pl/fileadmin/Wydzialy/Wydzial_Filologiczny/Jednostki/Instytut_Filologii_Polskiej_i_Logopedii/LEKTURY/Literatura-po-1945-r.-zagadnienia-egzaminacyjne-2021-2022.pdf
+https://www.filolog.uni.lodz.pl/zlpimp/dla-studentow
+https://agencjaspinka.pl/szukaj/marek-siudym-616
+https://www.amrest.eu/pl/media/download/3002
+https://literat.ug.edu.pl/malwina/index.htm
+https://pro.sony/pl_PL/pdf/bravia-bz30j-series
+https://uke.gov.pl/blog/telewizja-naziemna-po-2030-roku-czy-czeka-nas-kolejna-rewolucja-w-eterze,164.html
+https://www.verbatim.com/en/cd/products/97488-cd-r-80min-700mb-52x-50pk-wrap
+https://www.wroclaw.pl/dla-mieszkanca/oto-10-wyjatkowych-mieszkancow-naszego-zoo
+
+Data version 26 — November 30, 2026
+Seven reports from Zuzler concern the existing general set. The Spartacus
+question now spells out the two world wars, and the Barbarossa question asks
+about the German plan for the 1941 attack. The cobra question drops its subject
+announcement and does not classify all spitting cobras as a single species.
+The Snow Queen question fixes the inflection of "przyjaciela" and Andersen's
+name. The Galileo and pacta conventa prompts have minor wording corrections.
+Regnal numerals in the answers remain unchanged; the Mieszko I question
+needed no change. No questions were added or removed; all 14,987 IDs,
+the order, attribution and factual answers are preserved.
+World War and Spartacus group: https://www.dhm.de/lemo/kapitel/weimarer-republik/revolution-191819/spartakusbund
+Barbarossa: https://encyclopedia.ushmm.org/content/pl/article/invasion-of-the-soviet-union-june-1941
+Cobra common names: https://eur-lex.europa.eu/legal-content/PL/TXT/?uri=CELEX:01997R0338-20080411
+King, Indian and spitting cobras: https://animals.sandiegozoo.org/animals/cobra
+Gerda and Kaj, seventh story: https://wolnelektury.pl/katalog/lektura/krolowa-sniegu.html
+First pacta conventa: https://muzhp.pl/wiedza-on-line/henryk-walezy-na-polskim-tronie
+Galileo, papal address of 31 October 1992: https://www.vatican.va/content/john-paul-ii/it/speeches/1992/october/documents/hf_jp-ii_spe_19921031_accademia-scienze.html
+Succession of Boleslaw: https://zpe.gov.pl/a/panowanie-boleslawa-chrobrego/DF5C6QR9N

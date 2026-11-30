@@ -25,11 +25,12 @@ module GameRoomTyping
       @prior_typing_seconds = 0.0
       @spelling_help = false
       @own_text = free? && text == nil
+      @written_text = +''
       if free?
         @engine = @own_text ? FreeWriting.new : FreeText.new(text, **progress.to_h.transform_keys(&:to_sym))
       else
         arguments = {word_source: word_bank, seed: seed, clock: clock,
-          expected_transform: ->(word, index) { braille_at?(index) ? @translator.translate(word.downcase, table: @table) : word }}
+          expected_transform: ->(word, index) { braille_at?(index) ? braille_spellings(word).values : word }}
         @engine = if survival?
           SurvivalStream.new(**arguments, difficulty: options.fetch('difficulty', 'easy'), recording_seconds: recording_seconds)
         else
@@ -46,6 +47,45 @@ module GameRoomTyping
     def current_word; finished? ? nil : @engine.current_word; end
     def braille?; braille_at?(free? ? @engine.correct_words + @engine.mistakes : (memory? ? @engine.word_index : @engine.typed_words)); end
     def errors; free? ? @engine.mistakes : @engine.errors; end
+
+    def select_braille_table(table)
+      # Never reinterpret an unfinished cell sequence using a different code.
+      @selected_table = table
+      apply_selected_table unless paused? || (braille? && !@buffer.empty?)
+    end
+
+    def display_buffer
+      # Native focus/navigation reads this text; keep raw cells only in the
+      # engine buffer, where braille validation and deletion need them.
+      text = braille? ? partial_braille_text(@buffer).to_s : @buffer
+      @own_text ? @written_text + text : text
+    end
+
+    def echo_text(text, character:)
+      return text unless braille?
+      return nil unless character == ' ' || character == "\b" || character.match?(/\A[\u2800-\u28ff]\z/)
+      return partial_braille_text(text) if character == ' '
+
+      if character == "\b"
+        current = partial_braille_text(@buffer)
+        remaining = partial_braille_text(@buffer[0...-1])
+        return current[remaining.length..].lstrip if current && remaining && current.start_with?(remaining)
+        return partial_braille_text(text)
+      end
+
+      previous = partial_braille_text(@buffer).to_s
+      current = partial_braille_text(@buffer + character)
+      current && current.start_with?(previous) ? current[previous.length..].lstrip : current
+    end
+
+    def undefined_braille_echo(character)
+      return unless braille? && character.match?(/\A[\u2800-\u28ff]\z/)
+      @translator.back_translate(@buffer + character, table: @table)
+      nil
+    rescue UndefinedBraille => exception
+      dots = (1..8).select { |dot| ((character.ord - 0x2800) & (1 << (dot - 1))) != 0 }.join
+      dots_speech(dots) if exception.patterns.include?(dots)
+    end
 
     def start
       return if @started_at
@@ -70,8 +110,9 @@ module GameRoomTyping
         elsif character == ' '
           return if @buffer.empty?
           previous_errors = @engine.mistakes
-          typed = braille? && @own_text ? @translator.back_translate(@buffer, table: @table) : @buffer
-          expected = braille? && !@own_text ? @translator.translate(current_word.downcase, table: @table) : nil
+          typed = braille? && @own_text ? own_braille_word : @buffer
+          @written_text << typed << ' ' if @own_text && !typed.empty?
+          expected = braille? && !@own_text ? braille_spellings(current_word).values : nil
           @engine.submit(typed, braille_expected: expected, first_key_at: @first_key_at || now, space_at: now, prior_seconds: @prior_typing_seconds)
           @prior_typing_seconds = 0.0
           @notices << [:error, _('Incorrect word.'), @engine.mistakes] if @engine.mistakes > previous_errors
@@ -97,6 +138,7 @@ module GameRoomTyping
           end
         end
       end
+      apply_selected_table if @buffer.empty? && !paused?
     end
 
     def tick
@@ -108,6 +150,7 @@ module GameRoomTyping
         before = @engine.errors
         state = @engine.tick(at: @clock.call)
         @buffer = @engine.buffer.dup
+        apply_selected_table if @buffer.empty?
         error_notice if @engine.errors > before
         @engine.finished? ? finish : announce_prompt if [:word, :finished].include?(state)
       end
@@ -133,7 +176,8 @@ module GameRoomTyping
       return nil if finished? || @own_text || memory?
       skipped = @buffer.each_char.count
       if braille?
-        skipped = @translator.source_position(current_word.downcase, cells: skipped, table: @table)
+        spelling = braille_spellings(current_word).find { |_word, cells| cells.start_with?(@buffer) }&.first || current_word.downcase
+        skipped = @translator.source_position(spelling, cells: skipped, table: @table)
       end
       rest = current_word.each_char.drop(skipped).join
       rest.empty? ? _('The word is complete; press Space.') : @prompt.announcement(rest)
@@ -196,6 +240,7 @@ module GameRoomTyping
       @started_at = now - data['elapsed']
       @result = data['result']&.freeze if data['finished']
       @paused = false
+      apply_selected_table if @buffer.empty? || !braille?
       @notices.clear
       announce_prompt(initial: true) unless finished?
     end
@@ -219,6 +264,37 @@ module GameRoomTyping
     end
 
     private
+
+    def braille_spellings(word)
+      [word.downcase, word, word.upcase, word.capitalize].uniq.to_h do |spelling|
+        [spelling, @translator.translate(spelling, table: @table)]
+      end
+    end
+
+    def apply_selected_table
+      return unless @selected_table
+      @table, @selected_table = @selected_table, nil
+      @engine.reset_expected unless free?
+    end
+
+    def partial_braille_text(cells)
+      return '' if cells.empty?
+      @translator.back_translate(cells, table: @table)
+    rescue UndefinedBraille => exception
+      exception.translation.gsub(UndefinedBraille::PATTERN) { " #{dots_speech(Regexp.last_match(1))} " }.strip
+    rescue BrailleUnavailable
+      nil
+    end
+
+    def dots_speech(dots)
+      _('Dots: %{dots}.') % {dots: dots.chars.join(', ')}
+    end
+
+    def own_braille_word
+      @translator.back_translate(@buffer, table: @table)
+    rescue UndefinedBraille
+      '' # Reject the whole word; never silently accept its defined prefix.
+    end
 
     def error_notice
       @notices << [:error, _('Errors: %{count} of 5.') % {count: @engine.errors}, @engine.errors]
@@ -264,17 +340,16 @@ module GameRoomTyping
   end
 
   class FreeWriting
-    attr_reader :correct_words, :active_seconds
-    def initialize; @correct_words = 0; @active_seconds = 0.0; end
+    attr_reader :correct_words, :active_seconds, :mistakes
+    def initialize; @correct_words = @mistakes = 0; @active_seconds = 0.0; end
     def current_word; nil; end
     def finished?; false; end
-    def mistakes; 0; end
-    def submit(_word, braille_expected: nil, first_key_at:, space_at:, prior_seconds: 0)
-      @correct_words += 1
+    def submit(word, braille_expected: nil, first_key_at:, space_at:, prior_seconds: 0)
+      word.empty? ? @mistakes += 1 : @correct_words += 1
       @active_seconds += [space_at - first_key_at, 0].max + prior_seconds
     end
-    def snapshot; {'position' => 0, 'correct_words' => @correct_words, 'mistakes' => 0, 'active_seconds' => @active_seconds}; end
-    def restore_snapshot(data); @correct_words, @active_seconds = data.values_at('correct_words', 'active_seconds'); end
+    def snapshot; {'position' => 0, 'correct_words' => @correct_words, 'mistakes' => @mistakes, 'active_seconds' => @active_seconds}; end
+    def restore_snapshot(data); @correct_words, @mistakes, @active_seconds = data.values_at('correct_words', 'mistakes', 'active_seconds'); end
     def wpm; @active_seconds > 0 ? (@correct_words * 60.0 / @active_seconds).round(1) : 0.0; end
   end
 end

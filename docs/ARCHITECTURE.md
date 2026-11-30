@@ -30,7 +30,26 @@ text library live in `lib/mania_pisania/`; `typing_surface.rb` in
 library owns the UTF-8 byte limit for both file and pasted imports. Dialogs
 report validation errors while retaining the input for correction. Table
 options use the game's option-editor extension and carry a bounded text
-descriptor; shared-text preparation handles transfer separately.
+descriptor. At multiplayer start the host's client resolves the chosen text
+once and hands the next fragment to the existing session runner. Each fragment
+is scoped to the session, host and round; players start after the full text is
+verified. The status field uses accepted results in player order and reuses its
+native control on content changes, preserving its selection without polling.
+The practice buffer retains raw braille cells for validation; the editing field
+receives their back-translation so native focus and navigation can read the
+entered prefix. Presentation never replaces the engine's raw input.
+Braille grading accepts the lowercase, source, title-case and uppercase
+spellings produced by the selected Liblouis table. Word streams retain the
+actual accepted cell prefix, including optional capital indicators, in saves.
+A newly selected table applies at an empty input boundary; a pending word
+keeps its old table until completion or deletion. Applying the new table also
+invalidates the stream's cached expected spellings.
+Personal settings expose the braille table as an inline list. Draft values,
+including that table, are saved in one settings write through the native form's
+accept button; Escape/Cancel discard them. A new custom-table choice opens the
+existing file browser on save, while an unchanged custom table remains selected
+by filename without reopening that browser. Active practice receives the new
+table only after validation and successful persistence.
 
 `lib/use_cases/` handles invitation acceptance and game saving, while the
 application provides their UI. `game_screen/input.rb` stores the current
@@ -41,6 +60,16 @@ It does not execute the model.
 `RoomState` is protected by the LiveSessions store's lock. Retention removes
 it as a whole; the native-connection index and discovery queue remain in the
 store. Projections, writes, invitations and archives have separate modules.
+Each retained state is bound to its opaque native resource ID. A new membership
+of that same ID preserves the ordered history and uncertain writes, but rotates
+the local visit token. A different resource with the same application table number
+is refused before reading or admitting its history; it does not replace the
+retained state or borrow its IO/subscription counters. Normal bounded inactive
+retention may later retire that alias. Own creation avoids all retained numbers;
+this is not an account-wide one-table limit or an automatic room substitution.
+Discovery joins, row-bound snapshots and lobby admission also compare the native
+ID. See `test/transport/native_room_resource_identity_test.rb` for the real SDK
+constructor/stack/callback control with local replies and no live network.
 The history validator still runs outside the lock and checks source identity
 before publishing the cache. Named contracts are in `game_session_contracts.rb`;
 adapters preserve the existing rows, revision pairs and wire format.
@@ -59,6 +88,35 @@ authenticated repository snapshot selects the current game and its revision.
 An old hint may request one harmless check, but cannot switch the game or
 accumulate after rematches. Runner subscriptions keep independent wake-ups.
 ID-only test/external transports retain the previous synchronizer fallback.
+
+`GameRoomReplayCache` is an optional bounded reducer checkpoint, not a source of
+write authority. Its adapters pass a copy of the session without only the native
+`__game_revision` CAS; the original session and its write guards keep that token.
+Pass the previous `Input` on the next read and retain it only while
+`retention_bytes <= GameRoomReplayCache::MAX_BYTES`. The shared input can reuse
+an immutable native prefix only for the same explicit repository authentication
+identity; mutable rows and changed authors/IDs/session context are checked again.
+Supply resource and localization identities to `reduce`, and return owned model
+copies. Duck Racing, Monopoly and Mahjong show the same contract. Their
+regressions compare cold/warm replay, native CAS-only updates, appended actions,
+changed earlier records, authority changes and historical views.
+
+Private Mahjong also binds the prepared input to the current local membership
+token. A missing token bypasses the optimization; obtaining it must not perform
+network I/O. Its input plus the complete session/player context has an 8 MiB
+serialized retention cap, separate from the shared checkpoint's 8 MiB cap;
+neither is a process-RSS measurement. Refused admission drops the prepared
+input, resource and checkpoint together. Adapter-local replay serialization
+keeps their admission/refusal in the same operation, without serializing other
+games, transport or executors.
+
+Checkpoint accepted moves and both private audit tapes as positions, never as
+Marshal-copied event Hashes. Only a full authenticated prefix/context match may
+hydrate those positions from the current canonical `Input`. Restore the tapes
+before an appended reduction and on a warm return, including after an older raw
+history view. Preserve absent/nil tapes before the hand starts. The maintained
+private-cache regression checks those transitions against complete cold replay,
+real scoring audit, account resource changes and both retention refusals.
 
 Surface specifications are pure data in `game_surfaces/specifications.rb`,
 independent of host controls. Rules are generated by the compiler described
@@ -106,13 +164,29 @@ download today's or future payloads. The local solo gallery retains its
 own best-result attempts independently of public sharing. Match state and
 saved games remain based exclusively on the existing accepted event log.
 
+Withdrawn Krowa nouns have a separate authored list, compiled with the active
+dictionary. They remain recognizable for historical scores, but never enter
+new draws or ordinary guesses. A canonical saved daily assignment may still
+authorize its own withdrawn answer; it does not authorize other retired nouns.
+Do not replace that whitelist with arbitrary public table text or recalculate
+an existing daily answer after changing the active dictionary.
+
+### Participant names
+
+Human labels use the complete ELTEN account name, not a configurable alias.
+The participant formatter only decodes computer-player IDs into their existing
+names. Native membership, discovery, invitations and game records do not publish
+custom human names. Obsolete profile records and alias metadata are ignored;
+there is no separate name directory or profile-publication task.
+
 ### Access to auxiliary tables
 
 Every `program_main` call and entry through a notification rechecks access to
 `game_room_users` with a minimal read for the current account.
 `GameRoomServerTables` shares the result with existing table handles.
-Detection uses the server response: the `apps.tables.stamp_required` code
-means developer mode without tables.
+Detection uses the server response: `apps.tables.stamp_required` means that
+the server requires official-launcher confirmation. Developer mode is a likely
+cause, not an alternative permission check; the author can have access in dev.
 
 After access is denied, no further reads or writes to auxiliary tables are
 performed. Global-lobby history polling does not start; features requiring
@@ -120,9 +194,29 @@ tables indicate the access restriction. Local Settings categories still work,
 and unknown subscriptions must not be saved as an empty list. Discovery,
 gameplay, invitations, room history and chat use LiveSessions and ELTEN
 notifications, not the former invitation table. Timeouts and other errors
-also suspend table operations until the next entry, but are presented as an
-access-check problem, not developer mode. Running main again may restore
-table features without creating a new application instance.
+also suspend table operations until the next entry. Present them as an
+inconclusive access check, with conditional developer-mode guidance rather than
+a false diagnosis. Running main again may restore table features without
+creating a new application instance.
+
+`GameRoomServerTables::Runtime` binds the checked provider to its authenticated
+login and native runtime. Do not replace it with an unchecked widget provider.
+A first explicit module entry may check an unchecked provider; refusals do not
+retry on every click. `GameRoomAvailability` owns the translated explanations shared by
+startup, feature admission, Settings and table entry. Rankings and tournaments
+refuse entry before building lists or starting readers. Statistics/presence also
+explain their intentional dev-mode opt-out, even with available tables. A table
+entry warns once about this client's missing uploads, not on each move or round;
+only games with a leaderboard mention ranking results. Known table denial also
+suspends captured analytics workers without deleting their backlog. This does
+not add access probes to UI frames or change ordinary gameplay admission.
+An unchecked provider has no refusal to announce yet. Passive widget discovery
+uses LiveSessions and does not announce auxiliary-table availability; explicit
+program/feature entry still checks and explains a confirmed restriction once.
+
+Background tournament coordination uses its first ordinary SDK read after
+login, without waiting for an explicit program entry. A launcher-stamp refusal
+pauses it and notice verification for this login; transient errors still retry.
 
 ### Game models
 
@@ -134,6 +228,18 @@ piece-to-square move model for turn-based board games.
 Every game must deterministically reconstruct the same state from the same
 events. Randomness should be represented by an event or a controlled source
 from `game_random.rb`.
+
+Quiz's current `question` event uses `round,position,q:<128-bit seed>` for
+both the question draw and answer order, with one native server request.
+Domain-separated SHA-256 entropy seeds `GameRoomRandom.shuffle` for answers;
+do not restart the question-selection RNG at its first draw for the shuffle.
+The accepted answer-order seed is replay-owned and shared by presentation,
+reporting and scoring, so reads and reconnects never reshuffle a question.
+The old `n:` and explicit-question events retain their original displayed
+order when read; current producers never emit them. Do not enforce answer
+quotas or suppress legitimate repeated positions. Check all 24 permutations,
+the approximately uniform correct-answer positions, two-client commit/reveal
+and the immutable historical corpus when changing this boundary.
 
 ### Shared interface
 
@@ -202,6 +308,30 @@ remain next to the current participants until the next game starts.
 The game describes the surface and actions. It should not create its own form,
 intercept system keys or manually drive the UI loop unnecessarily.
 
+Round-settlement pauses use `GameRoomRoundPause` in the existing session runner,
+before planning or submitting the next action. Games opt in through
+`round_pause_seconds` and their public settlement history kinds; an existing
+model-owned deadline can be exposed by `round_pause_deadline`. This is scheduling,
+not a new legality rule for replayed histories. The cached event-local deadline
+uses the session clock, including archive epochs and native freeze offsets.
+Do not add sleeps, polling, a new scheduler, or a pause after every player turn.
+Poker excludes actual inter-hand gaps from minute-based blind escalation;
+hand-count escalation and the next hand's full thinking time are unchanged.
+
+Shift+P lets the current host hold an inter-round break indefinitely. It uses
+the existing native game boundary/frozen clock, marked `round_pause` and guarded
+by the previous boundary and game revision. A stale request cannot freeze a new
+hand. Resume targets the marked boundary only, never a save/recovery/presence
+freeze. Failed saves preserve a pre-existing manual pause. The runner holds
+its normal operation lock and revalidates this control like a move; the UI
+only offers it at a round break or while that manual pause is held.
+Resuming ends that break immediately, without advancing the logical clock.
+The validated projection marks the release for its exact game revision; the
+shared clock attaches it for model-owned readiness checks, and the next game
+action expires it. It must never skip a later round's break. Foreground payloads
+invalidate cached room activity when the native game boundary changes, so pause
+and resume feedback is presented at that boundary, not after the next move.
+
 Games can declare `paced_event_presentation?` and return plain-data stages
 from `event_presentation_stages`. The existing presentation queue separates
 speech/sounds with monotonic, non-blocking delays; accepted events stay atomic.
@@ -258,6 +388,32 @@ Only this account's matching, confirmed or cancelled attempts are removed;
 uncertain writes and other scopes remain. Failed local cleanup is retried on
 a subsequent refresh. This does not compact server history: the existing
 4096-record limit remains a known limitation of sufficiently long races.
+
+### Private-card hand audits
+
+The shared pool ledger distinguishes irreversible native reveal observations
+from legal card use. Observing a valid authenticated reveal cannot be undone
+because the game rejects its associated rule move; neither may that observation
+consume a card, alter hand positions or become a public accepted game action.
+
+Mahjong's strict final hand replay retains the accepted moves separately from
+its chronological source tape, which also includes those observed-but-refused
+reveals. Replay that tape with the ordinary ownership/proof/rule checks and
+require the exact same accepted sequence before committing scores. Do not
+initialize the audit's known-card ledger with all later revelations: that would
+let a later disclosure authorize an earlier unsupported claim. The reducer
+shares append-only source snapshots between states, not mutable aliases to a
+caller's future event list. Checkpoints retain their positions as described
+above. The rejection regression covers cold replay
+and identical scores on four account views in Hong Kong, Riichi and MCR.
+
+Commit/reveal games also distinguish safe structural decoding from the final
+rule audit. In Battleship, sealing still requires a legal fleet, but a complete
+bounded self-reveal of an illegal fleet must reach `honest?` and disqualify its
+author; rejecting it at the reveal gate strands verification. This does not
+relax participant, phase or nonce gates, accept malformed structures or replace
+the native private-pool proof checks. Regression:
+`test/games/battleship/illegal_fleet_reveal_test.rb`.
 
 ### Tables, participants and the game lifecycle
 
@@ -367,6 +523,12 @@ stops the runner and reaches the UI/log; it does not masquerade as a transient
 disconnection or retry moves.
 
 `saved_game_archive.rb` describes the saved-game format and validation.
+The file validator and independent incoming native `game_archive` validator
+share `GameRoomEventProtocol::ARCHIVE_EVENT_FIELDS`: ID, sequence, actor,
+action, value, raw creation time and optional logical `game_time`. Reject
+unknown fields before replay; an archive checksum or authenticated room owner
+does not grant authority to import native proof/payload metadata. Roster-change
+rows retain their separate exact `id`/`players` schema.
 `AccountSavedGames` uses only the account's private files and confirms the
 write before closing the table. The legacy local adapter is separate, without
 automatic fallback. Safeguards for uncertain writes, game time and secrets
@@ -399,6 +561,19 @@ trained profiles and the simulation environment remain in `lib/`.
 
 ### Content and languages
 
+`game_content.rb` uses the bundled Unicode normalization implementation and
+pinned Unicode 17 tables, independently of the host's Unicode version. Its NFC
+and NFD caches retain at most 18,000 entries each, with at most 256 bytes of combined
+key/result string payload per entry. Larger matched sequences still normalize
+identically, but are not retained. This is a cache-payload bound, not an RSS or
+temporary-allocation guarantee. Do not change accepted characters, text limits
+or normalization results to repair cache retention. The compatibility test
+exercises binary application namespaces/three host versions; the cache-bound
+test also checks actual rejected typing-text imports without writing a profile.
+Only cold admission is serialized; ordinary Hash hits and normalization itself
+do not acquire that lock. Duplicate concurrent misses reuse the admitted value
+without evicting an unrelated entry.
+
 `game_content.rb` and `content/languages.rb` handle versioned content packs
 and language variants. Interface messages use `_()` and are delivered in
 `locale/<LANG>.mo`. English comes from the sources; catalog-selection rules
@@ -421,9 +596,28 @@ The opening-match cue is captured once per recording, not once per request:
 the live audio guards later requests at every rally. Playback and navigation
 indexes likewise ignore repeated opening requests in a passive timeline, so
 creating a new renderer after seeking cannot announce another match start.
+The header retains the starting participant names. Each current frame may
+contain its own participant roster for a same-session participant replacement;
+an explicit roster is validated against the fixed seat count. Playback readouts,
+contextual perspective actions and the native perspective list resolve that
+same current frame, including backward and forward seeking. A quiet keyed list
+refresh preserves the listening seat and focus and runs only on its active UI
+update, not from covered/background Progress. Replacement keeps the capture's
+existing timeline and does not record a second match opening.
 
 The versioned JSON document contains passive presentation data, never executable
-commands, Ruby objects or authoritative game state. Playback reuses the game's
+commands, Ruby objects or authoritative game state. `Prepared.load` validates
+the complete document before any playback renderer or sound handles are created.
+Validate participant-indexed contacts against the actual recorded roster, not
+the maximum game size. Pong's live and passive validators share the pure
+`axel_pong/snapshot_effects.rb` contact vocabulary. Both frame-level and scene
+team maps must use canonical singles or typed, balanced doubles for that roster;
+a doubles Pong scene also
+requires its receiver. Passive information and audio-event perspective use the
+same `Document.frame_teams` resolution (scene, then frame, then default), not
+independent assumptions about alternating seats. Invalid import data is a
+controlled `GameRoomRecordings::Invalid`, not an audio-frame rescue/fallback.
+Playback reuses the game's
 audio renderer with a virtual clock under the existing Progress bridge. Seeking
 does not replay historical goals; no session or statistics writer is created.
 TXT histories and JSON replays share a directory-authoritative library. Native
@@ -442,7 +636,7 @@ sender-copy removal and optional recipient removal after successful import.
 
 ## Detailed contracts
 
-- [HOST_API.md](HOST_API.md): adapters for the final ELTEN 3.0.4 release.
+- [HOST_API.md](HOST_API.md): adapters for the required final ELTEN 3.0.5 release.
 - [UI.md](UI.md) and [CARD_HAND.md](CARD_HAND.md): forms, help and card hands.
 - [BACKGROUND_GAME_EXECUTION.md](BACKGROUND_GAME_EXECUTION.md): the runner and background presentation.
 - [REALTIME.md](REALTIME.md): Communications authorization, delivery and latency.

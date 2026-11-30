@@ -2,13 +2,13 @@
 
 ## Unreleased Deathmatch development branch
 
-This checkout is `development/deathmatch`, separate from the stable `main`
+This checkout is the `deathmatch` development branch, separate from the stable `main`
 checkout. Follow [DEATHMATCH_DEVELOPMENT.md](docs/DEATHMATCH_DEVELOPMENT.md).
 Deathmatch is not approved for public release. Do not merge it into `main`,
 publish it, sign a public installer, or load it into a running ELTEN without
 an explicit request. Do not alter the stable checkout while working here.
 Ordinary Power Games releases come from `main`, not from this worktree.
-The manifest identifies the underlying 2.0.6/build 263 base; it is
+The manifest identifies the current stable base; it is
 not evidence that this development tree is the published package.
 
 The optional `developer/` tools are included in a package ONLY on the
@@ -30,7 +30,50 @@ access even at test tables. Recheck at entry and before starting, not per frame.
 Preserve the mode/profile through table edits, rematches and host transfers.
 Missing access alone must never unlock professions. See DEATHMATCH_PROGRESSION.md.
 
+## Starting a contribution
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md), then use its task routes and the
+[documentation index](docs/INDEX.md) to find the existing owner. For new games,
+read [ADDING_A_GAME.md](docs/ADDING_A_GAME.md) and
+[GAME_ACCEPTANCE.md](docs/GAME_ACCEPTANCE.md). For other new features, follow
+the [application-feature workflow](CONTRIBUTING.md#adding-or-changing-an-application-feature);
+the same requirements for complete interactions, dependent tests, bounded
+cost and documentation apply outside game models too.
+
+Use the [change-to-test map](docs/TESTING.md#select-checks-from-the-change)
+as a starting point, not exhaustive coverage. Test real consumers when a shared
+contract changes. The tested reference game and modal example demonstrate
+existing mechanisms; they do not authorize a new framework or copying every
+capability into every feature.
+
+Rules, interface translations and their generated files are mandatory parts of
+the same contribution, including imported PRs. Follow the
+[text acceptance gate](docs/TRANSLATIONS.md#required-acceptance-gate-for-text-changes):
+complete and edit every affected supported language, regenerate outputs and run
+the content checks after the final edit. Passing model tests alone is not enough;
+a stale catalog, missing option explanation or failing rulebook check blocks
+acceptance. Do not defer this work to a failed GitHub run or weaken the checks.
+Do not freeze translated UI labels in class constants at load time. Resolve
+their source messages when presenting them, and test language changes on the
+same game instance, including inherited score-sheet labels.
+Use the [recurring-risk review](docs/GAME_ACCEPTANCE.md#recurring-integration-risks)
+to select further regression cases from previous integration failures.
+
+The question and rulebook editorial templates below are mandatory, not optional
+style suggestions. Apply their process and separate full language review, but
+write natural target-language prose rather than mechanically filling their
+outline. Technical validation cannot establish natural wording. Keep the
+existing creator-text protection and source restrictions intact.
+
 ## Current contract
+
+- After every accepted change to `main`, synchronize the maintained
+  `deathmatch` and `soundrts` branches **from main**, not into it or into
+  each other. Preserve all unpublished work. Review shared registry, input,
+  audio, replay, tournament, localization and packaging conflicts against
+  both versions; test the affected common paths and each game's own entry
+  points. Confirm that neither experimental game nor its assets appear in
+  the release tree. Publish the branches separately when publishing updates.
 
 - The sources require the final ELTEN 3.0.5 release; the integration contract
   is described in [HOST_API.md](docs/HOST_API.md).
@@ -49,6 +92,34 @@ Missing access alone must never unlock professions. See DEATHMATCH_PROGRESSION.m
   Encryption protects the ordinary view, not against a modified client.
 - Preserve both stale-closure guards, participant epochs, immutable history,
   reconciliation of uncertain writes and protection of private phases.
+- Show human participants under their complete ELTEN account names everywhere,
+  including live speech and invitations. Ignore former custom aliases, even
+  from saved settings or remote metadata. The participant-name formatter only
+  decodes bot labels; do not restore name profiles or first-name shortening.
+- New games use one production rule reducer. Complete-round and bot tests must
+  drive that reducer, not a parallel Round/Match model unused by the table.
+  Private trick/discard audits must actually gate scoring; native ownership
+  evidence alone does not prove follow-suit or legal discard choices.
+- `participant_scores` exposes player-visible units, even when internal scores
+  use half-points. Read the user list, score shortcut and final result together.
+  Validate sound cues, language, quiet refresh and selection retention alongside
+  legal moves; successful startup is not an acceptance test.
+- A valid native card reveal remains evidence even if its associated rule
+  move is refused. A strict hand audit must replay that evidence in its original
+  chronology separately from accepted moves, and reproduce the exact accepted
+  sequence, not merely its length. Never seed a whole round with knowledge
+  learned only at the end or turn a rejected observation into an accepted move.
+  Transactional tile reducers must retain the authenticated disclosure before
+  copying the candidate model: the server cannot undo it after a rule refusal.
+  Retry that known tile with a claim, not a second native reveal. The refused
+  rule move must still leave the hand, turn and accepted history unchanged.
+- Reducer checkpoints must keep canonical authenticated event identity, including
+  private audit tapes. Cache positions and restore them from the current verified
+  input on both append and warm-return paths; copied event Hashes are not a safe
+  substitute. Bound the full private context/prepared input as well as the model,
+  and publish/drop related cache fields together. See `docs/ARCHITECTURE.md` and
+  `test/games/mahjong/private_replay_cache_test.rb` for historical/raw/native,
+  concurrent admission and refusal regressions.
 - An ordinary game has one executor, planning outside the write lock,
   revalidation before writing and a presentation bridge on the active UI
   thread. Realtime has a separate loop. Do not add UI/keyboard work to the
@@ -56,6 +127,11 @@ Missing access alone must never unlock professions. See DEATHMATCH_PROGRESSION.m
 - Do not restore a second bot scheduler in `GameScreen`: turn-based games
   are executed by `GameRoomSessionRunner`, realtime bots by their own client.
   Tests of bot move writes and acknowledgements must use the active executor.
+- Round breaks belong to the existing runner and session clock. Opt in through
+  `GameRoomRoundPause`; keep chat/navigation usable and give the next round its
+  full input time. Manual Shift+P pauses may release only their own marked
+  boundary, not a technical freeze. Poker blind intervals count active play,
+  excluding actual inter-hand gaps. Test these boundaries with the native runner.
 - Unfreezing after a failed write requires confirmation of that write's own
   boundary, the same game and the current host. Do not unlock a newer write.
   Accepting an invitation and leaving normally share the private-phase
@@ -67,6 +143,10 @@ Missing access alone must never unlock professions. See DEATHMATCH_PROGRESSION.m
   retrying the faulty action. Any intentional fallback must be explicit and bounded.
 - Presentation caches must not skip events or share mutable models; also
   test `nil` state in board games, participant changes and new sessions.
+- A lazy details cache belongs to the contents currently displayed, not the
+  last successful selection. Failure/hidden placeholders invalidate that
+  success; test A loaded -> B failed/hidden -> A, retrying B, and unchanged
+  successful selection/cursor reuse. Never leave A's private contents under B.
 - Keep training/experiments outside the runtime, in `tools/`. Tests share
   helpers from `test/support/`, not scenarios from other `*_test.rb` files.
 - Host tests use a single `ELTEN_HOST_SOURCE`. A missing dependency, skip or
@@ -92,6 +172,33 @@ Missing access alone must never unlock professions. See DEATHMATCH_PROGRESSION.m
   in progress or an unreconciled write. At callbacks and when publishing
   validation, check session/collection identity under the lock: a repeated
   counter value does not prove that the generation is the same.
+  A `RoomState` belongs to an immutable native resource ID, not just the
+  application table number. Rejoining that same native ID preserves history
+  and unresolved work; a different resource cannot reuse the retained alias,
+  even when inactive. Native session IDs are opaque, not application UUIDs.
+  Refuse that collision before native join/accept when possible; never clear
+  pending data or swap a state while numeric IO/subscription leases exist.
+  Row-bound snapshot/join and lobby admission must check `__live_session_id`.
+- Successive rematches must not retain every previous game's move/archive
+  payload in local records, receipt indexes or projection caches after a
+  confirmed native trim. Compact only below the cached authenticated floor,
+  with a later accepted start and complete authority ledger; keep current
+  imports, chat, room/control/start/boundary records and all unresolved or
+  unconsumed recovery evidence. Publish the collection, indexes and caches
+  atomically against exact source/generation/native identity. Late callbacks
+  must not resurrect retired payloads. A retired snapshot fails closed, never
+  as an empty old game; the screen uses its existing complete session switch.
+  Accepted start markers reserve IDs even after their archive is compacted.
+- Exponential schedules derived from timestamps or event counters need an
+  economic/work bound before exponentiation, not a rescue after allocation.
+  Poker preserves every achievable nominal blind exactly, then bounds powers
+  above the immutable chip pool where every possible stack is already all-in.
+  Test accepted ordinary/private deal transitions, chip conservation and cold
+  replay; a safe baseline guard must intercept huge powers before computing them.
+- Cache entry counts do not bound variable-sized text payloads. Bound owned
+  key/value bytes as well, including inputs rejected after normalization.
+  Serialize competing admissions when promising an exact count; keep ordinary
+  hits and expensive pure computation outside that admission lock.
 - The option editor and shortcut bindings have separate responsibilities.
   Do not add move writes or a second session executor to them. Games declare
   phase rules, local options and sound effects instead of adding another
@@ -108,6 +215,19 @@ Missing access alone must never unlock professions. See DEATHMATCH_PROGRESSION.m
   already bound tournament match. Its published options and identity must
   not be upgraded through `new_game_options`; ordinary starts still use
   the current new-game defaults.
+  New tournament drafts are different: initialize them through
+  `new_game_options(table_creation_options({}))`, then prepare the selected
+  options once more before first publication, after variant changes/Back.
+  Editing an existing publication is not a new draft. Publication validation
+  admits game-owned non-control markers using prototypes generated from
+  already validated controls only; never feed raw metadata back to a permissive
+  normalizer to discover its own allowed keys. Preserve semantic validation,
+  strict declared types and the existing byte/node limits.
+- Bound tournament tables keep their published game settings and team seats.
+  Filter settings/team edits from the shared menu and dynamic help, recheck
+  retained callbacks and direct editors, and refuse the fresh native write
+  when the table or session has a tournament marker. Keep read-only inspection
+  and personal settings available; never weaken the match binding instead.
 - Realtime clients reset their own fields; shared code manages channel
   lifetime, ping and announcement sequencing, not shared physics. Test player
   replacement, a spectator acting as host, stale-channel closure and ping re-registration.
@@ -147,11 +267,16 @@ Missing access alone must never unlock professions. See DEATHMATCH_PROGRESSION.m
   authenticated sender, recipient and exact event scope. Native lifecycle
   checks use existing local evidence only: missing verification or a cold
   clock is not proof of expiry. Keep the original invitation deadlines.
+  A later validation may cross the expiry boundary: check optional parsed
+  notice data again before indexing it, even after an earlier visible? check.
   Tournament match invitations bypass contact/blacklist filters, not sender
   authentication, quiet mode or sound settings. Start/final information has
   no expiry; per-publication journals preserve previous attempted sends.
   Final notice snapshots carry the recipient's place and winning unit names.
   Notice refresh is driven by verified tournament changes, not timer polling.
+  Partnership notification shortcuts share the menu's current-phase dispatch:
+  confirmed/drawn team information after start opens participants, not a partner
+  editor whose mutations are already prohibited by the service.
   Hide resolved notices locally without dropping their native lifecycle entry
   before the host has revoked the server notification.
 
@@ -159,14 +284,54 @@ Missing access alone must never unlock professions. See DEATHMATCH_PROGRESSION.m
   the base policy is disabled. Keep finishing places separate from numeric
   small-point exports, and preserve all earlier policies when verifying old
   receipts. A team is one unit. Do not turn missing scores into zeros.
+  Small-score keys must match result unit IDs, not each teammate's name; count
+  a repeated team total once. For games resetting their scoreboard each set,
+  derive match totals from accepted public events, without changing the normal
+  player display or personal statistics. Verify full singles/team results, not
+  only an isolated score dictionary.
+  Shared end-of-game feedback also uses game-owned `bot_reward`: when the
+  winner is a team ID, resolve the viewer's team before choosing a win/loss cue.
+  Cover both teams, spectators and silent cold reconstruction; do not compare
+  a team result ID directly with an account name or change the match result.
   v7 adds game-owned placement hooks for newly bound matches only. Keep v1-v6
   exports unchanged, including unfinished old bindings; never migrate them
   silently or enable numeric small points merely to distinguish finishing places.
+  v8 adds `tournament_winning_units_result` for complete public winning units;
+  its default delegates to the existing placement hook. Tile games opt in
+  through their shared family. Preserve v1-v7 receipt verification; changing
+  the current default must not rewrite an already bound match's policy.
+- Validate a tournament's actual roster with the existing shared planner/capacity
+  policy before committing Start; a legal advertised maximum does not prove every
+  smaller group roster is plannable. Keep the original registration chronology,
+  reject before preparing the Start amendment, and preserve the normal strict
+  schedule/entry gates. The automatic direct-final exception is exactly two
+  competing units, never three. No additional polling or table reads are needed.
+  Known roster/group refusals must explain that configuration using the existing
+  localized message, never masquerade as a connection failure.
+  Public setup/publication/Start share `ServerCapacity.supported_player_counts`:
+  public registration assembles fixed pairs, not larger teams. Preserve generic
+  game capabilities and the separate local larger-team planner; reject an
+  unsupported public size before a publication intent or write is prepared.
+  A new journal operation kind must also render in Operations, including its
+  confirmed-but-not-applied notice; do not hide its record or change its durable
+  status to avoid an unsupported UI case. Test real service-produced records in
+  the native list/details controls, not only an isolated label helper.
+  A verified coordination observation replaces its old scheduled wake, including
+  after cancellation or removal of a future start. Failed or unauthorized reads
+  must retain the previous timer and the existing bounded retry job.
 - New organizer settlements use v3 receipts and complete place groups outside
   active play only. A waiting table is not a start; unavailable native history
   is not proof of an unstarted match. All-zero is a resolved fixture, not a
   draw, and advances nobody from its knockout pairing. Preserve empty bracket
   positions and the original automatic cumulative 300-second absence boundary.
+  Historical receipt builders used only by tests belong in explicit test
+  support, extended only onto fixture instances. Keep the actual old receipt
+  readers/validators and the active v3 writer unchanged; do not restore an
+  unused production writer merely to construct a historical test document.
+  A composed knockout series progress view uses the same bounded copy budget
+  as its series plan, not the smaller generic publication default. Exercise
+  the actual maximum roster with legal long account names and scored results;
+  testing only short fixture names misses the combined-output byte boundary.
 - Table voice uses native Conference channels, not voice calls. The shared
   Program entry point must be public to GameScreen. Claims, publication and
   reset use ordered authenticated room records; record native host handover
@@ -176,6 +341,13 @@ Missing access alone must never unlock professions. See DEATHMATCH_PROGRESSION.m
   update before publishing a ready invitation; never issue a redundant join
   while the local channel cache is stale. Release the previous native membership
   before creation, and clear an unconfirmed creation claim without announcing it.
+  Creation already owns native membership even when its update is delayed.
+  On cancellation or unconfirmed/rejected publication, remove the observer and
+  leave only the created ID+name under the same account. If the cached view is
+  still delayed or leave fails, retain that exact local identity for ordinary
+  table departure; never guess a channel or leave a foreign reused ID.
+  A ready response alone is not confirmation: require accepted publication and
+  the exact created channel/name/creator before retaining it as published.
   The creator's Disconnect leaves only that conference and clears the exact
   table invitation head; it must not leave an unrelated native conference.
   A connected guest also gets Disconnect, but leaves locally without clearing
@@ -191,8 +363,18 @@ Missing access alone must never unlock professions. See DEATHMATCH_PROGRESSION.m
   checkpoints. Recheck actors and IDs, all earlier changed records, resource
   identities and session context; retain bounded memory and generation guards.
   Never let a shorter historical view evict the latest checkpoint.
+  Game adapters omit only the transport-only `__game_revision` from the copied
+  reducer input, not from the real session/write CAS. Retain a bounded previous
+  `Input` for opt-in native immutable-log authentication reuse; mutable rows or
+  a changed authority generation still need revalidation.
 - The default paced bot delay is one second; retain explicit choices and do
-  not apply sleeps or turn pacing to realtime physics. Categories use append-only
+  not apply sleeps or turn pacing to realtime physics. Sequential challenge
+  planning, scheduling and cached-plan identity must all use the reducer's
+  actual current-turn boundary. A timeout can change it without a player input
+  (audio memory keeps it in `model.public.turn_started_ms`, numeric challenges
+  in `model.turn_started_at_ms`). Test timeout after a first reveal, two empty
+  turns and unchanged-turn cache reuse through actual action/expiry transitions.
+  Categories use append-only
   wire IDs and versioned pools: old masks/options/rounds keep their old meanings.
 
 - Tournaments use the official `ServerWorkspace`; local trial adapters and
@@ -253,6 +435,33 @@ Missing access alone must never unlock professions. See DEATHMATCH_PROGRESSION.m
   write boundary. Team absence policy is separate, not inferred from singles.
   See [TOURNAMENT_SERVER_INTEGRATION.md](docs/TOURNAMENT_SERVER_INTEGRATION.md).
 
+- Local tournament diagnostic windows must bind an accepted preview to its
+  displayed full assignment input, not just a list index. Changing the selected
+  tournament, seats or team assignment requires a new preview before
+  configuration; changing only the table limit does not. Keep an uncertain original
+  intent and its shown input until readback resolves it. Reopening and accepting
+  the same assignment may create an alias: resolve its canonical accepted plan
+  at the dispatcher operation boundary for policies, availability, proposals
+  and executions. Do not relax document validation or add I/O to the UI's own
+  lease-due check. These local diagnostic APIs are not the ordinary player
+  tournament invitation flow described above.
+  Accepted descendant phases share the existing bounded execution document;
+  its record guard uses the document's MAX_RECORDS, not the separate eight-root
+  producer limit. Dispatch policy, availability and proposal maps cannot exceed
+  its canonical record count and must still validate every intent/roster key.
+  Preserve the root-plan, descendant-store, byte/node and execution limits.
+  Local readiness must retain and strictly validate the complete current
+  ScheduleCandidate, including optional dates, daily hours and series win
+  targets. Accepting that metadata must not open its gate or assign game roles.
+  Readiness phase comes from the exact persisted Start lineage, not a constant
+  or the UI. Reject new declarations after Start both at negotiation/snapshot
+  and atomically at store, without revoking its grant; still read back earlier
+  receipts idempotently. A phase conflict with an equal readiness revision
+  needs its specific reason and matching started scope/plan/fixture/parent proof,
+  not a blanket relaxation of corrupt-receipt validation. Test the actual local
+  port through Start and another legal move: a correct fake port alone is not
+  evidence that the real composition enforces this gate.
+
 - Legacy participant-lease recovery checkpoints summarize an authenticated observed prefix,
   not a CAS. Replay every row after their boundary; preserve original server
   timestamps, release markers and expiry of incomplete uploads. Do not use
@@ -282,6 +491,17 @@ Missing access alone must never unlock professions. See DEATHMATCH_PROGRESSION.m
 - Coordinate private answers between instances of the same native Program
   that share a file. Removing a Krowa word must survive replay: associate
   the addition marker with its source event, not an aggregate for the entire session.
+- An existing malformed hidden-answer snapshot is not a missing file. Reject
+  invalid JSON/shape as StorageError before choosing an older sidecar or writing
+  another envelope. Confirmed cleanup may return false; it must preserve bytes.
+  Regressions: `hidden_submissions_shape_test.rb` and
+  `hidden_submissions_corrupt_json_test.rb` in `test/persistence/`.
+  A false cleanup return is not successful completion: propagate it through
+  every adapter and memoize only after all applicable cleanup paths succeed.
+  Compact local Duck results use the existing atomic commitment-checked
+  removal, scoped to accepted closures, session and local account. Preserve
+  unresolved entries and replacements made between enumeration and deletion;
+  retry a transient storage refusal against the same replay.
 - Recheck host transfer and replacement at the write boundary, not just
   before opening the participant selector: a bot or human may confirm a
   private choice while the dialog is open. Replacement distinguishes the
@@ -333,6 +553,11 @@ Details: `docs/UI.md`.
   or input. Menus and covering windows neutralize keys but do not stop
   synchronization. When changing this, test multiple instances,
   backoff/uncertain writes, returning, deadlines, freeze/rematches and completion.
+  A retained background client must adopt the current UI owner when attaching
+  its visible view, just as its progress driver does. Coverage/presentation
+  checks must not keep the thread which originally created it behind another
+  window. Verify accepted input reaches the surface after return and remains
+  suppressed while the form is actually covered.
   Tests: game_session_runner*_test.rb and game_session_screen_test.rb.
 - Open the leave-table confirmation before `GameScreen#run` ends.
   Keep the executor, realtime client and presentation alive until leaving
@@ -400,6 +625,9 @@ Details: `docs/UI.md`.
   game or planner code, especially `shuffle(random: ...)`. For new calls,
   use `GameRoomRandom.shuffle(values, random: Random.new(seed))`, passing
   the shared seed recorded in the event, not a new random seed during replay.
+  Do not replace it with a hand-written generator and low-bit modulo choices.
+  Separate question-selection and answer-order entropy; test all 24 four-answer
+  permutations, approximately equal A–D frequencies and stable scoring on peers.
   Preserve existing deterministic helpers (`CardGame#shuffled_cards`,
   `GameRoomDominoTiles.shuffle`, planner helpers) and their seed conversion;
   do not migrate older games incidentally if that would change saved games.
@@ -413,13 +641,39 @@ Details: `docs/UI.md`.
 - Use ELTEN's new event-driven API. Do not write manual UI loops.
 - Extend the shared framework when behavior is common to a family of games;
   do not copy the same handling into several game classes.
+- A finite single-choice modal uses `GameRoomUI.choose_index`, not a copied
+  ListBox/Form loop. It returns an index (zero is valid) or nil; callers still
+  validate their token, selected identity and authority after it closes.
+  Do not force multi-selection/deadline forms into that simpler contract.
+  When introducing or extending shared capabilities, document exact current
+  entry points, ownership, defaults, cancellation/errors and required tests;
+  verify examples and migrate genuinely equivalent consumers in the same batch.
 - Do not move game rules into `GameScreen` or UI details into transport.
+- Match action-key modifiers at the press boundary, not from final held state
+  or native Form event parameters. Shared bindings/text gating use
+  `GameRoomUI.modifiers_when_pressed` before consuming input; keep modified
+  text navigation native. Test modifier release and addition after the key
+  inside one frame, not just a modifier held through the next UI update.
 - Do not bypass `action_for`, `GameRepository` or event replay.
 - New card games must use the shared hand handling rather than copy cursor
   logic: stable unique card IDs, `hand_order` in actual draw order, and
   `hand_epoch` identifying the owner and deal. Details are in
   `docs/CARD_HAND.md`. Do not mark other lists, boards or dice as card hands;
   this mechanism must not change their behavior or announcements.
+- Every card game explicitly declares `CARD_HAND_ORDER` on its concrete class,
+  including acquisition-order games, with its allowed `sort_modes` and a default
+  from that list. Pass both to the hand surface; shared shortcuts and surfaces
+  must reject disabled modes, including retained callbacks and local view state.
+  Reuse `CardHandOrder` and the shared
+  helpers for default/manual display and suit navigation; do not silently use
+  a standard order or confuse presentation with trick strength. Variant defaults
+  select an existing mode, not another duplicate "default" option. Keep the
+  catalog's actual marked-hand gate and the
+  [hand regression review](docs/CARD_HAND.md#required-hand-order-regression-review):
+  initial/received/passed cards, current-list readout, interleaved horizontal
+  jumps, whole-list vertical arrows, physical cursor/prepared packets, quiet
+  refresh and new hand epochs. Update dependent tests alongside an approved
+  default change; do not hide ordering failures by removing order assertions.
 - A new game with an actual card hand implements `playable_card_navigation`
   and groups all legal actions by the physical card's stable ID. The shared
   framework provides `Z` and `Shift+Z`. Mark a move as automatic only when
@@ -443,6 +697,34 @@ Details: `docs/UI.md`.
   and a UTF-8 result do not prove that the key matched. Test with the actual
   dictionary or a faithful binary stub.
 - A bot chooses an action but executes it through the standard game path.
+- Own-continuation proofs stop at unknown rival choices, draws and hand
+  transfers. Reuse `GameRoomBots::OwnContinuations`; never call an unfinished
+  branch a loss. UNO interception/super-interception and urgent reactions must
+  bypass deeper planning. Check their actual computation as well as legality;
+  do not silently replace the user's configured pacing.
+- Small score-table forecasts use the game's actual record/bonus/settlement
+  functions. Known final outcome outranks extra points, but expected points
+  still break certain-loss/tie cases. Do not predict another player's future
+  competitive bonus claim. Test rare-zero versus flexible-category choices,
+  not only whether a table finishes.
+- Value finite resources only while remaining entries can use them; terminal
+  or excess reserve has no future value. A bonus must remain physically
+  reachable, and retries must consume real remaining opportunities. Keep raw
+  score opportunity cost separate from a lost bonus. Reproduce earlier choices
+  leading to a late failure and compare full common-dice matches before adding
+  a more elaborate estimator. See the school/threshold value regressions under
+  `test/games/five_dice/`.
+- Joint hidden-piece/card models must respect one physical inventory. Budget
+  exhaustion is fallback, not a partial posterior. Hypothetical opponent hands
+  and neutral size estimates are not permission to read real concealed data.
+- A fast search transition must match production state, terminal outcome,
+  repetition/clock rights and tactical metadata through special moves. Faster
+  imports and legal choices alone do not establish strategic improvement.
+- A replay object can be updated in place (notably `DealtCardGame`). A bot's
+  decision cache must include its accepted-event revision as well as replay
+  identity and actor. Exercise consecutive turns of the same actor on that
+  same object; cold replay tests alone cannot detect a stale preferred card.
+  See [bot evaluation contracts](docs/BOT_TRAINING.md#bounded-planning-contracts).
 - The LiveSessions stack synchronizes table and game state. Discover public
   tables through discovery and join them directly; do not restore bootstrap
   or synchronization through Signals.
@@ -488,6 +770,13 @@ Details: `docs/UI.md`.
   delivery requirements. A new game gets a new client; stale tasks and
   repeated invitations must not affect the new connection. Recovery must
   work without the player pressing Enter.
+- Bound historical identities as well as inboxes. Invitation retry metadata may
+  follow the current roster; sequence watermarks must survive leave/rejoin in
+  the same epoch. Use Channel's shared history limit/generation-safe reconnect,
+  not in-place watermark eviction. Native messages can be authenticated and
+  ACKed before their sender appears in the local native roster; requiring that
+  roster ID without a recovery design can silently drop valid delivered input.
+  Regression: `test/realtime/channel_roster_history_test.rb`.
 - LiveSessions stores durable table state and results; do not make every
   movement or safe local presentation depend on a durable write. Do not
   improve speed at the expense of scoring permissions or consistent decisions.
@@ -532,6 +821,13 @@ and `docs/PRIVATE_STATE.md`:
   through `supports_saved_games?`. If event values contain controller names,
   implement `restored_event_value` for those specific fields. Do not replace
   players or close the table before the account archive write is confirmed.
+  Validate the exact canonical saved-event fields before replay. Native-only
+  proof/payload metadata belongs to the authenticated transport, not an imported
+  archive, even when its checksum is correct. Unknown fields must produce the
+  existing controlled archive-validation error, not reach game reducers.
+  The independent native `game_archive` validator enforces the same canonical
+  field allowlist; an authenticated room owner does not authenticate imported
+  native proof fields. Preserve normal moves, roster changes and `game_time`.
 
 - History/replay files (`lib/recordings`) are passive records, not resumable
   saves. Observe existing renderers; never rerun physics, publish results or
@@ -543,6 +839,13 @@ and `docs/PRIVATE_STATE.md`:
   sender copy, never the library file. Preview never removes received messages;
   ask about removal only after persistent import succeeds. Preserve the delivery
   journal on an uncertain send and reconcile rather than duplicate it.
+  The header describes the starting participants; same-session replacements
+  belong in the current frame roster using account names and existing bot labels.
+  Validate an explicit roster against the fixed seat count before rendering.
+  Information, context actions and perspective labels follow that frame while
+  preserving the listening seat. Refresh native controls quietly on their own
+  active UI update, never in covered/background Progress work. A roster change
+  must neither discard the existing capture nor create another match opening.
 
 - Update affected tests in the same change as the behavior they verify, not
   after a failed GitHub run. Search existing tests, shared fixtures, snapshots
@@ -553,7 +856,18 @@ and `docs/PRIVATE_STATE.md`:
   change. Never replace expected values merely to make a test pass. Historical
   corpora keep their explicit original inputs and compatibility guarantees.
 - Run targeted tests during development.
-- Before a pull request, run `ruby test/run.rb`.
+- After every UI fix, verify the resulting player interaction, not only the
+  submitted action or model state. Exercise the real native controls through
+  opening, editing, confirmation, cancellation and return; inspect focus,
+  cursor/default selection and the exact ordered speech output. Assert that
+  prompts occur once and local navigation does not reread unrelated table
+  status. A stubbed input dialog or handler-only test cannot establish this.
+  Keep a regression for the reported presentation defect and clearly separate
+  captured speech from actual listening or live-account verification.
+- Before a pull request, run the affected tests and their relevant dependencies
+  with `ruby test/run.rb <selected paths>`; follow the current scope restriction
+  above. Do not invoke the full runner without authorization. Include the
+  relevant common checks from [TESTING.md](docs/TESTING.md#select-checks-from-the-change).
 - Transport changes require `live_sessions_*`, `test/transport/transport_test.rb`,
   `test/transport/game_sync_test.rb` and a multi-client scenario.
 - Shared-surface changes require a test of the surface itself and at least
@@ -586,6 +900,12 @@ Renaming a file is not conversion. Packaging rejects other formats and
 invalid Opus headers but does not re-encode; sound IDs remain extensionless.
 `tools/generate-pong-echo.rb` also produces Opus from deterministic PCM.
 Procedure: `docs/BUILDING.md`. Preserve licensing and attribution.
+
+Presentation cues returned by a game's sound hook must be registered in
+`GameRoomSounds::ASSET_NAMES` and both required-assets manifests. A file in
+`Audio/` and a matching hook return value do not prove that it plays. Exercise
+the actual event through `GameRoomSounds.play_event` to the program's asset
+playback boundary, including volume, optional-effects and output gates.
 
 ## Contracts added after build 239
 
@@ -646,6 +966,19 @@ Procedure: `docs/BUILDING.md`. Preserve licensing and attribution.
   per 15 min. Developer mode still disables statistics. Smoothness tests
   must explicitly enable isolated statistics or they do not test this path.
   Details: docs/STATISTICS.md.
+- Darts records and leaderboards are not telemetry: their availability uses
+  the confirmed `GameRoomServerTables` access decision, never developer mode.
+  Gate factories, captured observers, workers and direct store reads alike;
+  preserve queued records on lost access. Keep general/presence/sports
+  statistics under their existing developer-mode policy. See
+  [DARTS_RANKINGS.md](docs/DARTS_RANKINGS.md).
+- Server-feature admission and explanations share `GameRoomAvailability` and
+  the account/runtime-bound `GameRoomServerTables::Runtime` decision. Refuse
+  unusable Rankings/Tournaments/Statistics screens before starting readers.
+  Explain missing uploads once on table entry; do not repeat on moves, mislabel
+  connection errors as confirmed dev mode, or imply that available-table Darts
+  records are disabled by the separate statistics opt-out. Every no-table
+  explanation includes conditional dev-mode/official-launcher guidance.
 - Statistics send at most 25 entries per batch and yield the worker after
   exceeding a soft budget between batches. Acknowledge only the returned,
   validated prefix; a lost response does not remove deduplication or
@@ -656,15 +989,22 @@ Procedure: `docs/BUILDING.md`. Preserve licensing and attribution.
   a fresh schema on every read; explicit Refresh and a write attempt
   invalidate the snapshot. Regressions: `statistics_audit_regressions_test.rb`,
   `game_room_analytics_client_test.rb`.
-- Statistics and presence reads do not stop at a short page. The server
+- Statistics, presence and Krowa table scans do not stop at a short page. The server
   may return 1000 records despite a schema limit of 2000, or fewer still.
   Request at most 1000 (or the table's lower limit), advance the offset/ID
   by the records actually received and stop only on an empty response or
-  a confirmed snapshot boundary. Preserve deduplication, canonical dates,
+  a confirmed snapshot boundary or the reader's explicit total acquisition cap.
+  Preserve deduplication, canonical dates,
   progress and cancellation checks; a later-page failure is not partial
   success. Test servers must be able to shorten pages independently of
   the schema. Regressions: `statistics_pagination_test.rb`,
   `room_presence_store_test.rb` and `game_room_analytics_client_test.rb`.
+  Krowa's grouped word browser retains its 2000-raw-row cap and canonical
+  daily assignments; `test/games/krowa/short_page_search_test.rb` covers short
+  responses independently from requested limits, plus later-page failure.
+  The bounded presence cleanup carries its cursor across nonempty short pages
+  between existing cleanup intervals; only an empty tail resets it. Preserve
+  native ownership and immediate renewed-row checks before deletion.
   Do not “fix” counts by inventing starts or capping completions at starts.
 - Board presentation is local. Save only explicitly allowed flags, and
   orientation relative to the player's seat; do not save cursors or drafts.
@@ -673,6 +1013,30 @@ Procedure: `docs/BUILDING.md`. Preserve licensing and attribution.
 - Ctrl+M and Ctrl+Shift+R act on the selected person in the participant
   list, not the game field. Help checks current availability, and execution
   rechecks permissions and identity, not just the row index.
+
+- Server schema declarations do not prove that a type or additive migration is
+  supported. Inspect the current SDK and live `Apps.preview_update` before an
+  authorized update; reject unexpected row resets, share removal or unrelated
+  changes. Adding one column can recreate its whole table. Darts v2 deliberately
+  retains its deployed 4096-byte columns and puts compact records and account
+  progression in the same document; never restore the rejected 8192-byte or
+  extra-column migration. See `docs/DARTS_RANKINGS.md`.
+- Account progression caches must carry their canonical account owner and
+  invalidate the memory view on account changes. Late callbacks must retain
+  their original account and refuse to update another user's preferences.
+  Private client history changes use the shared `local_history_revision` hook
+  on the owning form timer, not a full-game refresh or background control writes.
+
+## Acceptance review for new games and game PRs
+
+Use [the game review checklist](docs/GAME_ACCEPTANCE.md) when implementing,
+importing or reviewing a game, including a new variant. Passing a model test,
+starting a table or finishing an all-bot match is not sufficient. Before calling
+the game ready, walk through an ordinary round and relevant edge cases from
+the player and observer views. Check what the player hears, where focus goes,
+which native controls and shortcuts work, and what the rules tell a newcomer
+to do next. Fix issues in the same change; state separately what could not be
+verified in ELTEN or by listening. Apply the same review to a contributed PR.
 
 ## Writing game rules
 
@@ -778,6 +1142,13 @@ such as Henryk VIII, Jan Paweł II, II wojna światowa and Balet XX Wieku.
   (`test/realtime/covered_start_return_test.rb`).
   The ordinary executor writes agreed points. A Pong point proposal must
   match the current rally even before the validator is called.
+- Typing input validity is not provider availability. A Liblouis call that
+  succeeds and consumes its whole input may produce zero characters for an
+  unfinished number/capital marker. Space must then reject that word, not
+  cancel practice or count an empty word. Cover own-text as well as source-text
+  practice with the real bundled DLL, and preserve mistakes in checkpoints.
+  Failed calls, partial consumption and invalid output lengths remain errors;
+  do not hide them behind a blanket rescue.
 - The Scrabble preview client implements the full GameScreen client
   contract, not just message reception. Test its actual start/loop/close
   lifecycle. The draft contains only placed tiles, not the rest of the rack
@@ -835,6 +1206,19 @@ not shortened descriptions. Preserve the author's manual edits and removed
 passages. Do not reintroduce removed text while updating translations.
 Adding an interface language also requires a complete README, document
 selection wiring, an explicit installer resource list and extended tests.
+
+README is the player guide to the application, not a second rulebook. Keep
+the complete, briefly introduced game catalogue in its own section; explain
+individual games' rules, variants, scoring and controls in their rulebooks.
+The guide owns shared table/chat/help controls and complete instructions for
+application modules such as tournaments, statistics, recordings and question
+creation. Describe their current use, not implementation details or release
+history. When removing a duplicated game instruction, check its rulebook first;
+do not discard essential guidance or copy every redundant paragraph there.
+Keep leaderboards and statistics separate, and the detailed tournament chapter
+immediately before the contribution chapter. Preserve selected author wording
+and credits. Review every changed language as natural prose, not just as a
+matching outline; update the native README/navigation coverage alongside it.
 
 In README, rules and other documentation, maintain correct Markdown,
 heading hierarchy and order, paragraphs, lists, spacing, working links and

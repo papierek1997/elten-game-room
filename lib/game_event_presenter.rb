@@ -66,6 +66,7 @@ class GameRoomEventPresenter
 
   def process_new_events(replay, signal_received_at: nil, session:, background: false, timer_now: nil)
     return unless prepare_presentation_session(session, background: background)
+    update_game_background_music(replay)
     @presentation_session = session
     newest_id = replay.accepted_events.map { |event| @repository.call.event_id(event) }.max.to_i
     return present_reconstructed_events(replay, newest_id, session, background, timer_now) if @last_seen_event_id == nil
@@ -143,6 +144,13 @@ class GameRoomEventPresenter
     @event_presentation&.advance
   end
 
+  private def update_game_background_music(replay)
+    program = @program.call
+    if program&.respond_to?(:background_music)
+      program.background_music.game(self, replay, output: GameRoomSoundOutput.current(program))
+    end
+  end
+
   def present_reconstructed_events(replay, newest_id, session, background, timer_now)
     @last_seen_event_id = newest_id
     seed_reconstructed_timers(replay, now: timer_now) unless timer_now == nil
@@ -161,7 +169,7 @@ class GameRoomEventPresenter
         repository: @repository.call, viewer: @viewer.call, history: stage&.[](:history), include_result: include_result
       )
       position = GameRoomSpatialSound.event_position(@program.call, @game.call, event, before_replay, after_replay,
-        @repository.call, @viewer.call, @presentation_session) if cues
+        @repository.call, @viewer.call, @presentation_session, history: stage&.[](:history)) if cues
       Array(cues).map do |cue|
         spatial = GameRoomSpatialSound.cue_position(cue, position)
         # Keep ordinary centred playback on its original two-argument path.
@@ -180,6 +188,14 @@ class GameRoomEventPresenter
     # owns its automatic announcement (also after serialized sound playback).
     result = @game.call.result_text(after_replay) if after_replay != nil
     descriptions = descriptions.reject { |text| GameRoomContent.utf8(text) == GameRoomContent.utf8(result) } if result != nil
+    tail = @game.call.event_speech_tail_sound(event: event, before_replay: before_replay,
+      after_replay: after_replay, viewer: @viewer.call)
+    if tail && !descriptions.empty?
+      @trace.call('speech_queued', signal_received_at,
+        details: "event_id=#{@repository.call.event_id(event)} items=#{descriptions.length} tail=#{tail}")
+      present_speech_with_tail(descriptions, tail)
+      descriptions = []
+    end
     descriptions.each_with_index do |description, index|
       @trace.call("speech_queued", signal_received_at,
         details: "event_id=#{@repository.call.event_id(event)} item=#{index + 1}/#{descriptions.length}")
@@ -189,6 +205,20 @@ class GameRoomEventPresenter
     # history/turn speech. The same bounded UI queue owns their completion.
     sounds << client_playback if stage&.[](:wait_for_client) && client_playback.respond_to?(:finished?)
     sounds
+  end
+
+  def present_speech_with_tail(descriptions, asset)
+    program, session = @program.call, @presentation_session_id
+    if !GameRoomBackgroundPolicy.speech?(program, covered: @covered.call)
+      GameRoomSounds.play(program, asset)
+      return
+    end
+    output, runtime = GameRoomSoundOutput.current(program), program.class.app_runtime
+    tail = EltenAPI::Speech::SpeechCommands::CustomCommand.new do
+      next unless output && @presentation_session_id == session && GameRoomSoundOutput.current(program).equal?(output)
+      Programs.with_runtime(runtime) { GameRoomSounds.play(program, asset) }
+    end
+    @speech.call(EltenAPI::Speech::SpeechSequence.new(descriptions.join("\n"), tail))
   end
 
   def present_turn_transition(turn_entry, replay)

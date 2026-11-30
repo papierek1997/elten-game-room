@@ -6,8 +6,9 @@
   line. It contains no Deathmatch integration. Build ordinary releases there.
 - `development/deathmatch`, in `work/power-games-deathmatch`, contains the same
   current base plus the unreleased Deathmatch adaptation and its fixes.
-  Develop and test Deathmatch here. Do not publish or merge it into `main`
-  until the owner explicitly approves its release.
+  Develop and test Deathmatch here; its GitHub branch is `deathmatch`.
+  Publishing source on that branch does not authorize publishing a package
+  or merging the game into `main`. Never merge the other experimental game here.
 
 These are Git worktrees: they share history, but each has its own files, branch
 and index. Editing one checkout does not edit the other. Do not switch the
@@ -55,8 +56,8 @@ reuse a loader whose source directory still points at the other checkout.
 No test installer has been built as part of this setup. When one is requested,
 give the artifact an unmistakable `Deathmatch-TEST` name and a separate output
 directory. Do not overwrite a stable installer or publish the test artifact to
-the normal update channel. The current version/build remains the stable base
-2.0.6/263; this does not make the development code a released build.
+the normal update channel. The version/build follows the stable base in
+the manifest; this does not make the development code a released build.
 
 ## Optional developer tools
 
@@ -128,7 +129,7 @@ The adaptation was supplied against build 244. It has been applied to main
 chat changes and player documentation. Unrelated Krowa and Thousand refactors
 and an old Thousand fixture rewrite were not imported.
 
-The development branch incorporates the stable 2.0.6/build 263 sources, plus
+The development branch incorporates the current stable sources, plus
 the latest bot strategies and CI test corrections. It targets ELTEN 3.0.5.
 The local Deathmatch work was preserved before merging the stable branch.
 Deathmatch remains unreleased; sharing the stable version number does not

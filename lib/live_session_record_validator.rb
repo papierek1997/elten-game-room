@@ -111,12 +111,21 @@ class GameRoomLiveSessionStore
         nonempty_text?(data["archive_id"]) && data["archive_id"].length <= 64 && integer_between?(data["index"], 0, STACK_ENTRIES - 8) &&
           events.is_a?(Array) && events.length.between?(1, ARCHIVE_EVENTS_PER_RECORD) && events.all? do |event|
             next event.keys.sort == %w[id players] && positive_integer?(event['id']) && GameRoomTableControl.valid_players?(event['players']) if event.is_a?(Hash) && event.key?('players')
-            event.is_a?(Hash) && positive_integer?(event["id"]) && event["sequence"].is_a?(Integer) && event["sequence"] >= 0 &&
+            event.is_a?(Hash) && (event.keys - GameRoomEventProtocol::ARCHIVE_EVENT_FIELDS).empty? &&
+              positive_integer?(event["id"]) && event["sequence"].is_a?(Integer) && event["sequence"] >= 0 &&
               nonempty_text?(event["actor"]) && event["actor"].length <= 64 && GameRoomEventProtocol.valid_wire_command?(event) &&
               event["created_at"].is_a?(Integer) && event["created_at"] >= 0 &&
               (!event.key?('game_time') || GameRoomSessionClock.valid_event_time?(event['game_time']))
           end
       when "game_boundary"
+        if data.key?('round_pause')
+          pause = data['round_pause']
+          id = data['session_id']
+          return false unless pause.is_a?(Hash) && pause.keys.sort == %w[previous revision] &&
+            pause.values.all? { |value| value.is_a?(String) } && id == @latest_start && !@aborted[id] &&
+            pause['previous'] == @boundaries[id].to_s && pause['revision'] == @game_revisions[id].to_s &&
+            !data.key?('tournament_presence') && !data.key?('aborted') && !data.key?('reason')
+        end
         if data.key?('tournament_presence')
           presence = data['tournament_presence']
           authority = presence.is_a?(Hash) && presence['origin'] == 'organizer' ?
@@ -140,12 +149,17 @@ class GameRoomLiveSessionStore
       return false if !same_user?(sender, owner) || !same_user?(actor, owner)
       return false unless valid_private_start?(data) && valid_random_start?(data)
       return false if data.key?('statistics') && !GameRoomStatistics::Identity.valid?(data['statistics'])
+      return false unless positive_integer?(data['created_at'])
 
       if data.key?("archive_id")
         return false unless nonempty_text?(data["archive_id"]) && data["archive_id"].length <= 64 &&
           integer_between?(data["archive_events"], 0, MAX_ARCHIVE_EVENTS) &&
           data["event_id_base"].is_a?(Integer) && data["event_id_base"] >= 0 && data["clock_offset"].is_a?(Integer)
-      elsif %w[archive_events event_id_base clock_offset].any? { |key| data.key?(key) }
+        if data.key?('game_started_at') &&
+            !GameRoomSessionClock.valid_origin?(data['game_started_at'], data['created_at'] - data['clock_offset'])
+          return false
+        end
+      elsif %w[archive_events event_id_base clock_offset game_started_at].any? { |key| data.key?(key) }
         return false
       end
       players = data["players"]
@@ -161,8 +175,7 @@ class GameRoomLiveSessionStore
       players.is_a?(Array) && players.all? { |player| nonempty_text?(player) && player.length <= 64 } &&
         players.length.between?(1, MAX_CAPACITY) &&
         unique_users(players).length == players.length && positive_integer?(data["session_id"]) &&
-        nonempty_text?(data["game"]) && json_object_text?(data["options"]) &&
-        positive_integer?(data["created_at"])
+        nonempty_text?(data["game"]) && json_object_text?(data["options"])
     end
 
     def valid_game_action_record?(sender, actor, data, owner, ledger: nil, sequence: nil, server_random: nil, server_pool: nil)

@@ -1,0 +1,113 @@
+{
+  "source": "games/dice_poker.rb",
+  "sections": [
+    {
+      "id": "aim",
+      "title": {
+        "es": "Objetivo"
+      },
+      "paragraphs": [
+        {
+          "es": "Consigue con cinco dados una jugada mejor que la de tus rivales y gana las fichas del bote. Solo tú oyes tus tiradas. Cada jugador tira y confirma su jugada; después empiezan las apuestas. Gana quien tenga más fichas al final de las rondas acordadas."
+        }
+      ]
+    },
+    {
+      "id": "turns",
+      "title": {
+        "es": "Tiradas y selección de dados"
+      },
+      "paragraphs": [
+        {
+          "es": "Pulsa Intro para la primera tirada. Espacio lee los dados. Para volver a tirar solo algunos, elígelos con 1–6 según su valor. Si pulsas 5 dos veces, eliges dos cincos cuando los tienes. Mayús con la misma cifra quita un dado de ese valor de la selección."
+        },
+        {
+          "es": "Intro vuelve a tirar los dados elegidos y conserva los demás. Si la jugada te convence, consérvala con K o elígela de la lista tras la última tirada. Normalmente dispones de hasta tres tiradas. Con el límite de quien abre, nadie puede tirar más veces que el primer jugador de esa ronda. En la siguiente ronda empieza otra persona."
+        }
+      ]
+    },
+    {
+      "id": "variants",
+      "title": {
+        "es": "Jugadas y variantes"
+      },
+      "paragraphs": [
+        {
+          "es": "De mayor a menor: cinco iguales, póquer, full, escalera, trío, doble pareja, pareja y dado alto. Las escaleras son 1–5 y 2–6; gana la segunda. Si la categoría coincide, compara primero los valores que forman la jugada y después los demás dados."
+        },
+        {
+          "es": "Puedes jugar sin escaleras, o sin escaleras y con el uno como valor más alto. En los demás casos, el seis es el mayor."
+        }
+      ]
+    },
+    {
+      "id": "betting",
+      "title": {
+        "es": "Partida con fichas"
+      },
+      "paragraphs": [
+        {
+          "es": "Todos ponen la entrada y juegan sus turnos de dados. Solo tú oyes tus dados y tu jugada; los demás oyen que tiras. H te recuerda la jugada, también mientras esperas o apuestas."
+        },
+        {
+          "es": "Las apuestas empiezan cuando todos han confirmado su jugada. C pasa o iguala, R o B sube, F te retira y A apuesta todo. Al retirarte renuncias al bote. Al terminar las apuestas se muestran las jugadas de quienes siguen compitiendo; las de quienes se retiraron quedan ocultas. Si solo queda una persona, gana el bote sin mostrar los dados."
+        },
+        {
+          "es": "La mejor jugada se lleva el bote; los empatados lo reparten y las fichas sobrantes se asignan por orden de turno. De otro jugador solo puedes ganar hasta lo que hayas aportado. Se devuelve la parte que nadie igualó. Tras la última ronda, o cuando solo una persona conserva fichas, gana el saldo más alto. Si nadie puede ganar un bote, se devuelven sus apuestas. Si coinciden los mejores saldos, hay empate."
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "title": {
+        "es": "Atajos de teclado"
+      },
+      "paragraphs": [
+        {
+          "es": "Intro: tirar o confirmar"
+        },
+        {
+          "es": "1–6: elegir un dado de ese valor para volver a tirarlo"
+        },
+        {
+          "es": "Mayús+1–6: quitar un dado de ese valor de la selección"
+        },
+        {
+          "es": "Espacio: leer los dados y la selección"
+        },
+        {
+          "es": "K: conservar la jugada"
+        },
+        {
+          "es": "H: recordar tu jugada"
+        },
+        {
+          "es": "S: consultar los saldos de fichas"
+        },
+        {
+          "es": "C: pasar o igualar"
+        },
+        {
+          "es": "F: retirarse de las apuestas"
+        },
+        {
+          "es": "A: apostarlo todo"
+        },
+        {
+          "es": "R: subir la apuesta"
+        },
+        {
+          "es": "B: subir la apuesta"
+        }
+      ]
+    }
+  ],
+  "option_chapters": {
+    "variant": "variants",
+    "throws": "turns",
+    "opener_limit": "turns",
+    "round_limit": "turns",
+    "starting_chips": "betting",
+    "stake": "betting"
+  }
+}

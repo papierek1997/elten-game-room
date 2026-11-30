@@ -247,10 +247,21 @@
       },
       "paragraphs": [
         {
-          "en": "The table settings let you choose starting chips, the small and big blinds, and the ante. You can set how many hands or minutes pass between blind increases and how much they multiply, or turn increases off altogether. New blind levels take effect at the start of a hand."
+          "en": "The table settings let you choose starting chips, the small blind and the ante. The big blind is always twice the small blind. You can set how many hands or minutes pass between blind increases and how much they multiply, or turn increases off altogether. New blind levels take effect at the start of a hand."
         },
         {
           "en": "There is no decision time limit by default. If you enable one, running out of time folds your hand, even if you could have checked. The exception is exchanging cards after going all-in: you keep all your cards and remain in the hand."
+        }
+      ]
+    },
+    {
+      "id": "deck",
+      "title": {
+        "en": "Deck size"
+      },
+      "paragraphs": [
+        {
+          "en": "Choose the full 52-card deck or 24 cards from nine through ace. Ordinary poker hand ranking stays unchanged; no special short-deck flush or ace-low straight rule is added. Draw poker with 24 cards supports at most four seats, while Texas hold’em still supports eight. Private hands, exchanges and bot estimates use the chosen deck. With the all-five exchange option, the 24-card draw game is limited to three seats so the first exchange always has enough cards without returning that player’s own discards."
         }
       ]
     },
@@ -324,9 +335,6 @@
           "en": "Shift+H: during the draw, sort by rank; press again to reverse."
         },
         {
-          "en": "Shift+M: during the draw, restore the order in which you received the cards."
-        },
-        {
           "en": "1: read your first card."
         },
         {
@@ -365,6 +373,7 @@
     "blind_interval_value": "settings",
     "blind_multiplier": "settings",
     "draw_five": "draw",
-    "jacks_or_better": "draw"
+    "jacks_or_better": "draw",
+    "deck": "deck"
   }
 }

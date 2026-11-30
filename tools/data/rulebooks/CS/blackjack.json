@@ -1,0 +1,142 @@
+{
+  "source": "games/blackjack.rb",
+  "sections": [
+    {
+      "id": "aim",
+      "title": {
+        "cs": "Cíl hry"
+      },
+      "paragraphs": [
+        {
+          "cs": "Snaž se mít vyšší součet než krupiér, ale nepřekroč 21. Číselné karty mají svou hodnotu, figury deset a eso jedenáct, pokud se vejde do součtu 21, jinak jeden bod. Hraje se o virtuální žetony."
+        }
+      ]
+    },
+    {
+      "id": "betting",
+      "title": {
+        "cs": "Vklad a sázení"
+      },
+      "paragraphs": [
+        {
+          "cs": "Na začátku kola každý zaplatí vklad, obvykle deset žetonů. Kdo má méně, vloží všechny své žetony. Potom se hráči střídají v sázení."
+        },
+        {
+          "cs": "Klávesou C dorovnáš sázku, nebo vyčkáš, pokud nic nedoplácíš. Klávesou F odstoupíš a přijdeš o dosavadní vklad. Klávesa A vsadí všechny tvoje žetony. V kole zůstáváš, ale dál nesázíš."
+        },
+        {
+          "cs": "Chceš-li zvýšit sázku, stiskni R a zadej, o kolik ji chceš zvednout. Hra připočte částku potřebnou k dorovnání. Poprvé se zvyšuje nejméně o žeton, potom nejméně o poslední plné navýšení. Menší sázka za všechny žetony neumožní hráči, který už jednal, znovu zvyšovat, dokud se menší navýšení nesečtou na plnou částku."
+        },
+        {
+          "cs": "Sázení končí, když zůstane jediný hráč nebo všichni hráči, kteří neodstoupili a mají žetony, zareagují a dorovnají."
+        }
+      ]
+    },
+    {
+      "id": "play",
+      "title": {
+        "cs": "Dobírání karet"
+      },
+      "paragraphs": [
+        {
+          "cs": "Po sázení dostaneš dvě karty a vidíš jednu krupiérovu. První řádek herního seznamu je označen jako Karta krupiéra; pod ním jsou tvoje karty a záhlaví uvádí jejich součet. Klávesou H si karty i součet poslechneš znovu. Ve svém tahu dobíráš mezerníkem; Enterem zůstaneš na současném součtu. Při 21 a více tah končí sám."
+        },
+        {
+          "cs": "Jakmile hráči dohrají, krupiér otočí druhou kartu. Dobírá do 17 a stojí na 17 i s esem za jedenáct. Pokud má 21 už z prvních dvou karet, kolo se vyhodnotí hned."
+        }
+      ]
+    },
+    {
+      "id": "settlement",
+      "title": {
+        "cs": "Vyhodnocení rozdání"
+      },
+      "paragraphs": [
+        {
+          "cs": "Překročíš-li 21, prohraješ sázku, i když ji později překročí krupiér. Jinak vyhráváš, když má krupiér méně nebo je přes 21. Při běžné výhře se ti vrátí sázka a získáš stejnou částku navíc. Při shodném součtu se sázka vrací."
+        },
+        {
+          "cs": "Součet 21 z prvních dvou karet je blackjack. Porazí běžnou jednadvacítku a za dva vsazené žetony přinese tři žetony zisku. Pokud má blackjack i krupiér, dostaneš zpět jen sázku."
+        }
+      ]
+    },
+    {
+      "id": "variants",
+      "title": {
+        "cs": "Konec hry a rozšířená varianta"
+      },
+      "paragraphs": [
+        {
+          "cs": "Po posledním kole vyhrává nejvyšší zůstatek. Shoda na prvním místě znamená remízu. Výchozí hra má deset kol a sto žetonů na hráče. Pokud všichni přijdou o žetony, hra skončí dřív."
+        },
+        {
+          "cs": "V rozšířené hře klávesou D zdvojnásobíš sázku a dobereš jedinou kartu. Klávesou P rozdělíš dvě karty stejné hodnoty do dvou rukou za druhou sázku. Každou hraješ zvlášť; znovu ji dělit ani zdvojnásobit nesmíš. Rozdělená esa dostanou po jedné kartě. Za součet 21 v rozdělené ruce se prémie za blackjack nevyplácí."
+        }
+      ]
+    },
+    {
+      "id": "social",
+      "title": {
+        "cs": "Společenský blackjack"
+      },
+      "paragraphs": [
+        {
+          "cs": "Krupiér tu nehraje proti ostatním. Hráč, který je na řadě s rozdáváním, po sázení stiskne D a svou ruku hraje jako poslední. V dalším kole rozdává někdo jiný. Nezdvojnásobuje se, nedělí se páry a za blackjack není prémie."
+        },
+        {
+          "cs": "Bank získá nejvyšší součet do 21, při shodě se dělí. Od každého soupeře můžeš vyhrát nejvýš tolik, kolik jsi sám vložil. Překročí-li 21 všichni, kteří mohou vyhrát určitý bank, jejich vklady do něj se vrátí."
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "title": {
+        "cs": "Klávesové zkratky"
+      },
+      "paragraphs": [
+        {
+          "cs": "Mezerník: dobrat kartu"
+        },
+        {
+          "cs": "Enter: zůstat na současném součtu"
+        },
+        {
+          "cs": "H: přečíst karty a součet"
+        },
+        {
+          "cs": "S: zjistit zůstatky"
+        },
+        {
+          "cs": "T: zjistit, kdo je na tahu"
+        },
+        {
+          "cs": "C: vyčkat nebo dorovnat"
+        },
+        {
+          "cs": "F: odstoupit ze sázení"
+        },
+        {
+          "cs": "A: vsadit vše"
+        },
+        {
+          "cs": "R: zvýšit sázku"
+        },
+        {
+          "cs": "B: zvýšit sázku"
+        },
+        {
+          "cs": "D: zdvojnásobit sázku v rozšířené hře nebo rozdat ve společenské hře"
+        },
+        {
+          "cs": "P: rozdělit pár v rozšířené hře"
+        }
+      ]
+    }
+  ],
+  "option_chapters": {
+    "variant": "variants",
+    "round_limit": "variants",
+    "starting_chips": "variants",
+    "stake": "betting"
+  }
+}

@@ -3,7 +3,7 @@ require 'json'
 module GameRoomContent
   module Packa0830f585cc4689a1e2a6335
     def self.load
-      JSON.parse(<<'QUIZ_DATA_b857e9337d332f807de6619e586bae0d79e764240c2ec0152e306838ea3cca16')
+      JSON.parse(<<'QUIZ_DATA_5afe99a5105e0b49becf0b53e8f396ebca62ecc35b276bd9e2f0962738e5106d')
 {
   "questions": [
     {
@@ -15130,7 +15130,7 @@ module GameRoomContent
       "id": "1z10_5b5b64f5b3bbee7b",
       "category": "Geografia",
       "level": "medium",
-      "prompt": "Geografia Polski. Nad którą rzeką leży Włodawa?",
+      "prompt": "Nad którą rzeką leży Włodawa?",
       "correct": "Nad Bugiem",
       "wrong": [
         "Nad Wieprzem",
@@ -20522,7 +20522,7 @@ module GameRoomContent
       "id": "1z10_46314e99c70bbc6b",
       "category": "Geografia",
       "level": "medium",
-      "prompt": "Miasta. Tartu, Narwa i Parnawa. To miasta w którym bałtyckim państwie?",
+      "prompt": "W którym państwie bałtyckim leżą Tartu, Narwa i Parnawa?",
       "correct": "W Estonii",
       "wrong": [
         "Na Łotwie",
@@ -32234,7 +32234,7 @@ module GameRoomContent
       "id": "polqa_01416",
       "category": "Historia",
       "level": "medium",
-      "prompt": "W którym roku Nixon ustąpił z fotelu prezydenta USA z powodu afery Watergate?",
+      "prompt": "W którym roku Nixon ustąpił z fotela prezydenta USA z powodu afery Watergate?",
       "correct": "w 1974",
       "wrong": [
         "w 1968",
@@ -35578,7 +35578,7 @@ module GameRoomContent
       "id": "polqa_02877",
       "category": "Historia",
       "level": "medium",
-      "prompt": "Żoną którego króla Maria Kazimiera d'Arquien, zwana Marysieńką?",
+      "prompt": "Żoną którego króla była Maria Kazimiera d'Arquien, zwana Marysieńką?",
       "correct": "Jana III Sobieskiego",
       "wrong": [
         "Michała Korybuta Wiśniowieckiego",
@@ -39706,7 +39706,7 @@ module GameRoomContent
       "id": "polqa_04425",
       "category": "Historia",
       "level": "medium",
-      "prompt": "Jaki kryptonim nosił plan agresji III Rzeszy na Związek Sowiecki?",
+      "prompt": "Jaki kryptonim nosił niemiecki plan ataku na Związek Radziecki w 1941 roku?",
       "correct": "Barbarossa",
       "wrong": [
         "Fall Weiss",
@@ -57370,7 +57370,7 @@ module GameRoomContent
       "id": "1z10_361af9958939ae23",
       "category": "Historia",
       "level": "medium",
-      "prompt": "Z którym królem zawarto pierwszą umowę Pacta Conventa?",
+      "prompt": "Z którym polskim królem zawarto pierwsze pacta conventa?",
       "correct": "Z Henrykiem Walezym",
       "wrong": [
         "Ze Stefanem Batorym",
@@ -68347,11 +68347,11 @@ module GameRoomContent
       "category": "Historia",
       "level": "medium",
       "prompt": "Podczas której wojny powstała w Niemczech lewicowa grupa Spartakusa?",
-      "correct": "Podczas I wojny światowej",
+      "correct": "Podczas pierwszej wojny światowej",
       "wrong": [
         "Podczas wojny francusko-pruskiej",
         "Podczas wojny krymskiej",
-        "Podczas II wojny światowej"
+        "Podczas drugiej wojny światowej"
       ],
       "source": "https://huggingface.co/datasets/ipipan/maupqa",
       "source_dataset": "1z10/MAUPQA",
@@ -108392,7 +108392,7 @@ module GameRoomContent
     },
     {
       "id": "polqa_00806",
-      "category": "Literatura",
+      "category": "Język",
       "level": "medium",
       "prompt": "Co dosłownie oznacza zwrot „in vitro”?",
       "correct": "w szkle",
@@ -109032,9 +109032,9 @@ module GameRoomContent
     },
     {
       "id": "polqa_01139",
-      "category": "Literatura",
+      "category": "Kultura",
       "level": "medium",
-      "prompt": "W jakiej dziedzinie przyznawana jest Nagroda Kościelskich?",
+      "prompt": "Której dziedziny dotyczy Nagroda Kościelskich?",
       "correct": "literatury",
       "wrong": [
         "malarstwa",
@@ -109898,7 +109898,7 @@ module GameRoomContent
       "id": "polqa_01743",
       "category": "Literatura",
       "level": "medium",
-      "prompt": "„Tak, zemsta, zemsta na wroga, z Bogiem i choćby mimo Boga” – kto wypowiada te słowa w III części „Dziadów” Adama Mickiewicza?",
+      "prompt": "„Tak, zemsta, zemsta na wroga, z Bogiem i choćby mimo Boga” – kto wypowiada te słowa w 3. części „Dziadów” Adama Mickiewicza?",
       "correct": "Konrad",
       "wrong": [
         "ksiądz Piotr",
@@ -110840,7 +110840,7 @@ module GameRoomContent
     },
     {
       "id": "polqa_02270",
-      "category": "Literatura",
+      "category": "Język",
       "level": "medium",
       "prompt": "Do ilu razy sztuka według przysłowia?",
       "correct": "do trzech",
@@ -111354,7 +111354,7 @@ module GameRoomContent
       "id": "polqa_02519",
       "category": "Literatura",
       "level": "medium",
-      "prompt": "Kto jest autorem powieści „Dzieci pan Granta”?",
+      "prompt": "Kto jest autorem powieści „Dzieci kapitana Granta”?",
       "correct": "Juliusz Verne",
       "wrong": [
         "Robert Louis Stevenson",
@@ -114314,7 +114314,7 @@ module GameRoomContent
       "id": "polqa_04412",
       "category": "Literatura",
       "level": "medium",
-      "prompt": "Jak miała na imię dziewczynka, która uratowała swego przyjaciel Kaja w „Królowej Śniegu” Christiana Andersena?",
+      "prompt": "Jak ma na imię dziewczynka, która ratuje swojego przyjaciela Kaja w baśni „Królowa śniegu” Hansa Christiana Andersena?",
       "correct": "Gerda",
       "wrong": [
         "Gretel",
@@ -130138,7 +130138,7 @@ module GameRoomContent
       "id": "1z10_c99621ab81243487",
       "category": "Literatura",
       "level": "medium",
-      "prompt": "Jakie znamię pojawia się na czole Balladyny, bohaterki?",
+      "prompt": "Jakie znamię pojawia się na czole Balladyny, bohaterki dramatu Juliusza Słowackiego?",
       "correct": "Krwawa plama, której nie da się zmyć",
       "wrong": [
         "Blizna w kształcie krzyża",
@@ -132234,7 +132234,7 @@ module GameRoomContent
       "id": "1z10_e2c8dcc4a4d81201",
       "category": "Literatura",
       "level": "medium",
-      "prompt": "Powieść Marka Twena. Jeden z dwóch tytułowych bohaterów jest Królewicz. A kto jest drugim bohaterem?",
+      "prompt": "Kto oprócz królewicza jest tytułowym bohaterem powieści Marka Twaina?",
       "correct": "Żebrak",
       "wrong": [
         "Kupiec",
@@ -134712,14 +134712,14 @@ module GameRoomContent
     },
     {
       "id": "polqa_01468",
-      "category": "Nauka",
+      "category": "Życie codzienne",
       "level": "medium",
-      "prompt": "Jaką nazwę noszą niechciane wiadomości elektroniczne?",
+      "prompt": "Jak ogólnie nazywa się masowo rozsyłane, niezamówione wiadomości e-mail?",
       "correct": "spam",
       "wrong": [
-        "phishing",
         "newsletter",
-        "cookie"
+        "potwierdzenie odbioru",
+        "automatyczna odpowiedź"
       ],
       "source": "https://huggingface.co/datasets/ipipan/polqa",
       "review_required": false,
@@ -158138,7 +158138,7 @@ module GameRoomContent
       "id": "1z10_4a0d5047b6486d17",
       "category": "Nauka",
       "level": "medium",
-      "prompt": "Jaka jest nazwa włoskiego fizyka, który wynalazł baterię?",
+      "prompt": "Który włoski fizyk opisał w 1800 roku pierwszą baterię elektryczną?",
       "correct": "Alessandro Volta",
       "wrong": [
         "Luigi Galvani",
@@ -166154,12 +166154,12 @@ module GameRoomContent
       "id": "1z10_3d8eb7832f6c2bec",
       "category": "Przyroda",
       "level": "medium",
-      "prompt": "Zoologia. Indyjska, królewska, plująca. To są gatunki którego węża?",
+      "prompt": "Które węże nazywa się indyjskimi, królewskimi lub plującymi?",
       "correct": "Kobry",
       "wrong": [
         "Mamby",
-        "Żmii",
-        "Grzechotnika"
+        "Żmije",
+        "Grzechotniki"
       ],
       "source": "https://huggingface.co/datasets/ipipan/maupqa",
       "source_dataset": "1z10/MAUPQA",
@@ -181914,7 +181914,7 @@ module GameRoomContent
       "id": "1z10_bfe85bdbb17e5ee8",
       "category": "Religia",
       "level": "medium",
-      "prompt": "Który papież oficjalnie przyznał, że potępiając Galileusza Kościół popełnił błąd?",
+      "prompt": "Który papież przyznał, że Kościół popełnił błąd, potępiając Galileusza?",
       "correct": "Jan Paweł II",
       "wrong": [
         "Pius XII",
@@ -210455,22 +210455,6 @@ module GameRoomContent
       "review_required": false
     },
     {
-      "id": "1z10_281cbf9bc456d7ce",
-      "category": "Język",
-      "level": "medium",
-      "prompt": "Ile liter F występuje w wyrazie graffiti?",
-      "correct": "Dwie",
-      "wrong": [
-        "Jedna",
-        "Trzy",
-        "Cztery"
-      ],
-      "source": "https://huggingface.co/datasets/ipipan/maupqa",
-      "source_dataset": "1z10/MAUPQA",
-      "source_license": "CC-BY-SA-4.0",
-      "review_required": false
-    },
-    {
       "id": "1z10_7858dd1bb107d54d",
       "category": "Język",
       "level": "medium",
@@ -232154,7 +232138,7 @@ module GameRoomContent
       "id": "1z10_f621cf3dd44b14cb",
       "category": "Życie codzienne",
       "level": "medium",
-      "prompt": "Profesje. Elementy której części garderoby wytwarza kamasznik?",
+      "prompt": "Elementy której części garderoby wytwarza kamasznik?",
       "correct": "Obuwia",
       "wrong": [
         "Kapeluszy",
@@ -239100,11 +239084,827 @@ module GameRoomContent
       "source_dataset": "Power Games community",
       "source_license": "Submitted by the contributor for inclusion in Power Games; no separate reuse license specified",
       "review_required": false
+    },
+    {
+      "id": "community_zz_20261108a_01",
+      "category": "Literatura",
+      "level": "medium",
+      "prompt": "Kto napisał „Alfabet wspomnień”?",
+      "correct": "Antoni Słonimski",
+      "wrong": [
+        "Jan Brzechwa",
+        "Czesław Miłosz",
+        "Jerzy Andrzejewski"
+      ],
+      "source": "https://abc.uw.edu.pl/katalog/ksiazka/10149",
+      "author": "Zuzler",
+      "source_dataset": "Power Games community",
+      "source_license": "Submitted by the contributor for inclusion in Power Games; no separate reuse license specified",
+      "review_required": false
+    },
+    {
+      "id": "community_zz_20261108a_03",
+      "category": "Geografia",
+      "level": "medium",
+      "prompt": "Jak brzmi ukraińska nazwa miasta znanego po polsku jako Stanisławów?",
+      "correct": "Iwano-Frankiwsk",
+      "wrong": [
+        "Tarnopol",
+        "Drohobycz",
+        "Czerniowce"
+      ],
+      "source": "https://www.poradnia-jezykowa.uni.lodz.pl/szczegoly/iwano-frankowsk-czy-iwano-frankiwsk",
+      "author": "Zuzler",
+      "source_dataset": "Power Games community",
+      "source_license": "Submitted by the contributor for inclusion in Power Games; no separate reuse license specified",
+      "review_required": false
+    },
+    {
+      "id": "community_zz_20261108a_04",
+      "category": "Przyroda",
+      "level": "medium",
+      "prompt": "Jaką inną nazwę nosi kawia domowa?",
+      "correct": "Świnka morska",
+      "wrong": [
+        "Koszatniczka pospolita",
+        "Chomik syryjski",
+        "Myszoskoczek mongolski"
+      ],
+      "source": "https://technical-regulation-information-system.ec.europa.eu/mt/notification/25282/text/F/PL",
+      "author": "Zuzler",
+      "source_dataset": "Power Games community",
+      "source_license": "Submitted by the contributor for inclusion in Power Games; no separate reuse license specified",
+      "review_required": false
+    },
+    {
+      "id": "community_zz_20261108a_05",
+      "category": "Przyroda",
+      "level": "medium",
+      "prompt": "Który z tych ssaków morskich nie występuje naturalnie w Bałtyku?",
+      "correct": "Kotik afrykański",
+      "wrong": [
+        "Morświn",
+        "Foka szara",
+        "Foka obrączkowana"
+      ],
+      "source": "https://www.gov.pl/attachment/5256b6a8-a008-40c9-9029-ff7eb96b7f4c",
+      "author": "Zuzler",
+      "source_dataset": "Power Games community",
+      "source_license": "Submitted by the contributor for inclusion in Power Games; no separate reuse license specified",
+      "review_required": false
+    },
+    {
+      "id": "community_zz_20261108a_06",
+      "category": "Przyroda",
+      "level": "medium",
+      "prompt": "Ile gatunków ssaków morskich regularnie występuje w Bałtyku?",
+      "correct": "Cztery",
+      "wrong": [
+        "Trzy",
+        "Pięć",
+        "Sześć"
+      ],
+      "source": "https://www.gov.pl/attachment/5256b6a8-a008-40c9-9029-ff7eb96b7f4c",
+      "author": "Zuzler",
+      "source_dataset": "Power Games community",
+      "source_license": "Submitted by the contributor for inclusion in Power Games; no separate reuse license specified",
+      "review_required": false
+    },
+    {
+      "id": "community_zz_20261108a_07",
+      "category": "Życie codzienne",
+      "level": "medium",
+      "prompt": "Jak inaczej nazywa się kajmak, którym w polskiej kuchni polewa się mazurki?",
+      "correct": "Masa krówkowa",
+      "wrong": [
+        "Lukier królewski",
+        "Masa marcepanowa",
+        "Krem budyniowy"
+      ],
+      "source": "https://nck.pl/projekty-kulturalne/projekty/ojczysty-dodaj-do-ulubionych/ciekawostki-jezykowe/kajmak%2Cc%2C50018",
+      "author": "Zuzler",
+      "source_dataset": "Power Games community",
+      "source_license": "Submitted by the contributor for inclusion in Power Games; no separate reuse license specified",
+      "review_required": false
+    },
+    {
+      "id": "community_zz_20261108a_08",
+      "category": "Życie codzienne",
+      "level": "medium",
+      "prompt": "Które purée dodaje się do majonezu w sosie andaluzyjskim według przepisu Auguste’a Escoffiera?",
+      "correct": "Pomidorowe",
+      "wrong": [
+        "Dyniowe",
+        "Buraczane",
+        "Marchewkowe"
+      ],
+      "source": "https://www.mori.bz.it/gastronomia/Escoffier%20-%20Le%20guide%20culinaire.pdf",
+      "author": "Zuzler",
+      "source_dataset": "Power Games community",
+      "source_license": "Submitted by the contributor for inclusion in Power Games; no separate reuse license specified",
+      "review_required": false
+    },
+    {
+      "id": "community_zz_20261108a_09",
+      "category": "Literatura",
+      "level": "medium",
+      "prompt": "Z którą epoką literacką związana była publicystyka Aleksandra Świętochowskiego i Piotra Chmielowskiego?",
+      "correct": "Z pozytywizmem",
+      "wrong": [
+        "Z romantyzmem",
+        "Z oświeceniem",
+        "Z Młodą Polską"
+      ],
+      "source": "https://zpe.gov.pl/a/przeczytaj/DJ8kE0uws",
+      "author": "Zuzler",
+      "source_dataset": "Power Games community",
+      "source_license": "Submitted by the contributor for inclusion in Power Games; no separate reuse license specified",
+      "review_required": false
+    },
+    {
+      "id": "community_zz_20261108a_10",
+      "category": "Literatura",
+      "level": "medium",
+      "prompt": "Do której epoki literackiej należą „Skargi Jeremiego” Kornela Ujejskiego?",
+      "correct": "Do romantyzmu",
+      "wrong": [
+        "Do oświecenia",
+        "Do pozytywizmu",
+        "Do Młodej Polski"
+      ],
+      "source": "https://literat.ug.edu.pl/autors/ujejski.htm",
+      "author": "Zuzler",
+      "source_dataset": "Power Games community",
+      "source_license": "Submitted by the contributor for inclusion in Power Games; no separate reuse license specified",
+      "review_required": false
+    },
+    {
+      "id": "community_zz_20261108a_11",
+      "category": "Literatura",
+      "level": "medium",
+      "prompt": "Z którą epoką literacką związany był Władysław Syrokomla, autor „Gawęd”?",
+      "correct": "Z romantyzmem",
+      "wrong": [
+        "Z oświeceniem",
+        "Z pozytywizmem",
+        "Z Młodą Polską"
+      ],
+      "source": "https://wolnelektury.pl/katalog/lektura/syrokomla-gawedy/",
+      "author": "Zuzler",
+      "source_dataset": "Power Games community",
+      "source_license": "Submitted by the contributor for inclusion in Power Games; no separate reuse license specified",
+      "review_required": false
+    },
+    {
+      "id": "community_zz_20261108a_12",
+      "category": "Kultura",
+      "level": "medium",
+      "prompt": "Z czego znany był Tadeusz Faliszewski w międzywojennej Polsce?",
+      "correct": "Ze śpiewania i gry aktorskiej",
+      "wrong": [
+        "Z komponowania symfonii i dyrygowania",
+        "Z pisania powieści i reportaży",
+        "Z malowania obrazów i rzeźbienia"
+      ],
+      "source": "https://bibliotekapiosenki.pl/osoby/Faliszewski_Tadeusz",
+      "author": "Zuzler",
+      "source_dataset": "Power Games community",
+      "source_license": "Submitted by the contributor for inclusion in Power Games; no separate reuse license specified",
+      "review_required": false
+    },
+    {
+      "id": "community_zz_20261108a_13",
+      "category": "Literatura",
+      "level": "medium",
+      "prompt": "Kto napisał esej „Lalka i perła”, poświęcony powieści Bolesława Prusa?",
+      "correct": "Olga Tokarczuk",
+      "wrong": [
+        "Tadeusz Konwicki",
+        "Wisława Szymborska",
+        "Maria Janion"
+      ],
+      "source": "https://www.wydawnictwoliterackie.pl/index.php/produkt/3848/lalka-i-perla",
+      "author": "Zuzler",
+      "source_dataset": "Power Games community",
+      "source_license": "Submitted by the contributor for inclusion in Power Games; no separate reuse license specified",
+      "review_required": false
+    },
+    {
+      "id": "community_zz_20261108a_14",
+      "category": "Literatura",
+      "level": "medium",
+      "prompt": "Którą z tych książek napisał Tadeusz Konwicki?",
+      "correct": "„Zwierzoczłekoupiór”",
+      "wrong": [
+        "„Dolina Issy”",
+        "„Panny z Wilka”",
+        "„Ten obcy”"
+      ],
+      "source": "https://www.bn.org.pl/aktualnosci/678-tadeusz-konwicki-nie-zyje.html",
+      "author": "Zuzler",
+      "source_dataset": "Power Games community",
+      "source_license": "Submitted by the contributor for inclusion in Power Games; no separate reuse license specified",
+      "review_required": false
+    },
+    {
+      "id": "community_zz_20261108a_15",
+      "category": "Kultura",
+      "level": "medium",
+      "prompt": "Kim była Pola Gojawiczyńska, która zasłynęła w dwudziestoleciu międzywojennym?",
+      "correct": "Pisarką",
+      "wrong": [
+        "Malarką",
+        "Śpiewaczką operową",
+        "Rzeźbiarką"
+      ],
+      "source": "https://www.bn.org.pl/aktualnosci/413-120-rocznica-urodzin-poli-gojawiczynskiej.html",
+      "author": "Zuzler",
+      "source_dataset": "Power Games community",
+      "source_license": "Submitted by the contributor for inclusion in Power Games; no separate reuse license specified",
+      "review_required": false
+    },
+    {
+      "id": "community_zz_20261108a_16",
+      "category": "Historia",
+      "level": "medium",
+      "prompt": "Jakiego rodzaju amunicję zatapiano w Bałtyku po II wojnie światowej, pozbywając się m.in. zapasów iperytu?",
+      "correct": "Amunicję chemiczną",
+      "wrong": [
+        "Amunicję przeciwpancerną",
+        "Amunicję oświetlającą",
+        "Amunicję dymną"
+      ],
+      "source": "https://helcom.fi/baltic-sea-trends/hazardous-subtances/sea-dumped-chemical-munitions/",
+      "author": "Zuzler",
+      "source_dataset": "Power Games community",
+      "source_license": "Submitted by the contributor for inclusion in Power Games; no separate reuse license specified",
+      "review_required": false
+    },
+    {
+      "id": "community_zz_20261108a_17",
+      "category": "Literatura",
+      "level": "medium",
+      "prompt": "W jakim języku Aleksander Majkowski napisał „Życie i przygody Remusa”?",
+      "correct": "Po kaszubsku",
+      "wrong": [
+        "Po polsku",
+        "Po niemiecku",
+        "Po czesku"
+      ],
+      "source": "https://literat.ug.edu.pl/remus/index.htm",
+      "author": "Zuzler",
+      "source_dataset": "Power Games community",
+      "source_license": "Submitted by the contributor for inclusion in Power Games; no separate reuse license specified",
+      "review_required": false
+    },
+    {
+      "id": "community_zz_20261108b_01",
+      "category": "Literatura",
+      "level": "medium",
+      "prompt": "Kto napisał dla dzieci „Skarby śniegu” i „Tajemnicę Dzikiego Boru”?",
+      "correct": "Patricia St. John",
+      "wrong": [
+        "Lucy Maud Montgomery",
+        "Frances Hodgson Burnett",
+        "Edith Nesbit"
+      ],
+      "source": "https://sklep.ligabiblijna.pl/sklep/ksiazki/dla-dzieci/skarby-sniegu-patricia-st-john/",
+      "author": "Zuzler",
+      "source_dataset": "Power Games community",
+      "source_license": "Submitted by the contributor for inclusion in Power Games; no separate reuse license specified",
+      "review_required": false
+    },
+    {
+      "id": "community_zz_20261108b_02",
+      "category": "Literatura",
+      "level": "medium",
+      "prompt": "W której noweli Bolesława Prusa pan Tomasz pomaga niewidomej dziewczynce?",
+      "correct": "W „Katarynce”",
+      "wrong": [
+        "W „Kamizelce”",
+        "W „Michałku”",
+        "W „Powracającej fali”"
+      ],
+      "source": "https://wolnelektury.pl/katalog/lektura/katarynka/",
+      "author": "Zuzler",
+      "source_dataset": "Power Games community",
+      "source_license": "Submitted by the contributor for inclusion in Power Games; no separate reuse license specified",
+      "review_required": false
+    },
+    {
+      "id": "community_zz_20261108b_03",
+      "category": "Przyroda",
+      "level": "medium",
+      "prompt": "Do której części ciała dorosłego owada przyczepione są trzy pary odnóży krocznych?",
+      "correct": "Do tułowia",
+      "wrong": [
+        "Do głowy",
+        "Do odwłoka",
+        "Do głowotułowia"
+      ],
+      "source": "https://zpe.gov.pl/a/stawonogi/DI3fqwjFK",
+      "author": "Zuzler",
+      "source_dataset": "Power Games community",
+      "source_license": "Submitted by the contributor for inclusion in Power Games; no separate reuse license specified",
+      "review_required": false
+    },
+    {
+      "id": "community_zz_20261108b_04",
+      "category": "Życie codzienne",
+      "level": "medium",
+      "prompt": "Ile znaków ze spacjami mieści standardowa strona znormalizowanego maszynopisu?",
+      "correct": "1800",
+      "wrong": [
+        "1600",
+        "2000",
+        "2400"
+      ],
+      "source": "https://historia.ug.edu.pl/13399/informacje_autorow",
+      "author": "Zuzler",
+      "source_dataset": "Power Games community",
+      "source_license": "Submitted by the contributor for inclusion in Power Games; no separate reuse license specified",
+      "review_required": false
+    },
+    {
+      "id": "community_zz_20261108b_05",
+      "category": "Życie codzienne",
+      "level": "medium",
+      "prompt": "Ile znaków ze spacjami liczy jeden arkusz wydawniczy tekstu ciągłego?",
+      "correct": "40 000",
+      "wrong": [
+        "20 000",
+        "30 000",
+        "60 000"
+      ],
+      "source": "https://wydawnictwo.umw.edu.pl/files/arkusz.pdf",
+      "author": "Zuzler",
+      "source_dataset": "Power Games community",
+      "source_license": "Submitted by the contributor for inclusion in Power Games; no separate reuse license specified",
+      "review_required": false
+    },
+    {
+      "id": "community_zz_20261108b_07",
+      "category": "Nauka",
+      "level": "medium",
+      "prompt": "Która dziedzina medycyny zajmuje się leczeniem osób w podeszłym wieku?",
+      "correct": "Geriatria",
+      "wrong": [
+        "Pediatria",
+        "Hematologia",
+        "Nefrologia"
+      ],
+      "source": "https://www.gov.pl/web/zdrowie/szczegolna-opieka-geriatryczna",
+      "author": "Zuzler",
+      "source_dataset": "Power Games community",
+      "source_license": "Submitted by the contributor for inclusion in Power Games; no separate reuse license specified",
+      "review_required": false
+    },
+    {
+      "id": "community_zz_20261108b_08",
+      "category": "Nauka",
+      "level": "medium",
+      "prompt": "Skąd pobiera się materiał do badania cytologicznego w profilaktyce ginekologicznej?",
+      "correct": "Z szyjki macicy",
+      "wrong": [
+        "Z jajnika",
+        "Z trzonu macicy",
+        "Z jajowodu"
+      ],
+      "source": "https://pacjent.gov.pl/program-profilaktyczny/profilaktyka-raka-szyjki-macicy",
+      "author": "Zuzler",
+      "source_dataset": "Power Games community",
+      "source_license": "Submitted by the contributor for inclusion in Power Games; no separate reuse license specified",
+      "review_required": false
+    },
+    {
+      "id": "community_zz_20261108b_09",
+      "category": "Przyroda",
+      "level": "medium",
+      "prompt": "W którym miesiącu zwykle dojrzewają papierówki w polskich sadach?",
+      "correct": "W lipcu",
+      "wrong": [
+        "We wrześniu",
+        "W październiku",
+        "W listopadzie"
+      ],
+      "source": "https://instytutskrzynki.pl/informacje/papierowka-oliwka-zolta/",
+      "author": "Zuzler",
+      "source_dataset": "Power Games community",
+      "source_license": "Submitted by the contributor for inclusion in Power Games; no separate reuse license specified",
+      "review_required": false
+    },
+    {
+      "id": "community_zz_20261108b_10",
+      "category": "Geografia",
+      "level": "medium",
+      "prompt": "Na którym oceanie leży wyspiarskie państwo Vanuatu?",
+      "correct": "Na Oceanie Spokojnym",
+      "wrong": [
+        "Na Oceanie Indyjskim",
+        "Na Oceanie Atlantyckim",
+        "Na Oceanie Południowym"
+      ],
+      "source": "https://www.gov.vu/index.php/about/about-vanuatu",
+      "author": "Zuzler",
+      "source_dataset": "Power Games community",
+      "source_license": "Submitted by the contributor for inclusion in Power Games; no separate reuse license specified",
+      "review_required": false
+    },
+    {
+      "id": "community_zz_20261108b_11",
+      "category": "Literatura",
+      "level": "medium",
+      "prompt": "W którym wieku tworzył poeta Jan Andrzej Morsztyn?",
+      "correct": "W 17. wieku",
+      "wrong": [
+        "W 16. wieku",
+        "W 18. wieku",
+        "W 19. wieku"
+      ],
+      "source": "https://zpe.gov.pl/a/prezentacja-multimedialna/DdsDk9cFh",
+      "author": "Zuzler",
+      "source_dataset": "Power Games community",
+      "source_license": "Submitted by the contributor for inclusion in Power Games; no separate reuse license specified",
+      "review_required": false
+    },
+    {
+      "id": "community_zz_20261108b_12",
+      "category": "Sport",
+      "level": "medium",
+      "prompt": "W której konkurencji lekkoatletycznej wypycha się przyrząd jedną ręką od szyi lub podbródka?",
+      "correct": "W pchnięciu kulą",
+      "wrong": [
+        "W rzucie młotem",
+        "W rzucie oszczepem",
+        "W rzucie dyskiem"
+      ],
+      "source": "https://worldathletics.org/disciplines/throwing-event/shot-put",
+      "author": "Zuzler",
+      "source_dataset": "Power Games community",
+      "source_license": "Submitted by the contributor for inclusion in Power Games; no separate reuse license specified",
+      "review_required": false
+    },
+    {
+      "id": "community_zz_20261108b_13",
+      "category": "Język",
+      "level": "medium",
+      "prompt": "Z którego języka pochodzi pierwowzór polskiego słowa „burmistrz”?",
+      "correct": "Z niemieckiego",
+      "wrong": [
+        "Z węgierskiego",
+        "Z niderlandzkiego",
+        "Z łaciny"
+      ],
+      "source": "https://nck.pl/projekty-kulturalne/projekty/ojczysty-dodaj-do-ulubionych/ciekawostki-jezykowe/burmistrz",
+      "author": "Zuzler",
+      "source_dataset": "Power Games community",
+      "source_license": "Submitted by the contributor for inclusion in Power Games; no separate reuse license specified",
+      "review_required": false
+    },
+    {
+      "id": "community_zz_20261108b_14",
+      "category": "Język",
+      "level": "medium",
+      "prompt": "Czego nazwami własnymi są toponimy?",
+      "correct": "Miejsc",
+      "wrong": [
+        "Osób",
+        "Organizacji",
+        "Dzieł literackich"
+      ],
+      "source": "https://pisg.wgsr.uw.edu.pl/wp-content/uploads/2024/02/PiSG_68.4-03.pdf",
+      "author": "Zuzler",
+      "source_dataset": "Power Games community",
+      "source_license": "Submitted by the contributor for inclusion in Power Games; no separate reuse license specified",
+      "review_required": false
+    },
+    {
+      "id": "community_zz_20261108b_15",
+      "category": "Język",
+      "level": "medium",
+      "prompt": "Którą parę tworzą dwa języki południowosłowiańskie?",
+      "correct": "Słoweński i chorwacki",
+      "wrong": [
+        "Czeski i słowacki",
+        "Rosyjski i białoruski",
+        "Litewski i łotewski"
+      ],
+      "source": "https://bivaltyp.info/docs/Alfimova_2024_Object.pdf",
+      "author": "Zuzler",
+      "source_dataset": "Power Games community",
+      "source_license": "Submitted by the contributor for inclusion in Power Games; no separate reuse license specified",
+      "review_required": false
+    },
+    {
+      "id": "community_zz_20261108b_16",
+      "category": "Język",
+      "level": "medium",
+      "prompt": "Który z tych języków nie należy do języków słowiańskich?",
+      "correct": "Albański",
+      "wrong": [
+        "Serbski",
+        "Słoweński",
+        "Macedoński"
+      ],
+      "source": "https://bivaltyp.info/docs/Alfimova_2024_Object.pdf",
+      "author": "Zuzler",
+      "source_dataset": "Power Games community",
+      "source_license": "Submitted by the contributor for inclusion in Power Games; no separate reuse license specified",
+      "review_required": false
+    },
+    {
+      "id": "community_zz_20261108b_18",
+      "category": "Język",
+      "level": "medium",
+      "prompt": "Który z tych języków należy do języków bałtyckich?",
+      "correct": "Litewski",
+      "wrong": [
+        "Estoński",
+        "Fiński",
+        "Białoruski"
+      ],
+      "source": "https://glottolog.org/resource/languoid/id/lith1251",
+      "author": "Zuzler",
+      "source_dataset": "Power Games community",
+      "source_license": "Submitted by the contributor for inclusion in Power Games; no separate reuse license specified",
+      "review_required": false
+    },
+    {
+      "id": "community_zz_20261108b_19",
+      "category": "Literatura",
+      "level": "medium",
+      "prompt": "Pod jakim innym tytułem znany jest „Lament świętokrzyski”?",
+      "correct": "„Żale Matki Boskiej pod krzyżem”",
+      "wrong": [
+        "„Skarga umierającego”",
+        "„Kazania świętokrzyskie”",
+        "„Rozmyślanie przemyskie”"
+      ],
+      "source": "https://wolnelektury.pl/katalog/lektura/lament-swietokrzyski/",
+      "author": "Zuzler",
+      "source_dataset": "Power Games community",
+      "source_license": "Submitted by the contributor for inclusion in Power Games; no separate reuse license specified",
+      "review_required": false
+    },
+    {
+      "id": "community_zz_20261108b_20",
+      "category": "Literatura",
+      "level": "medium",
+      "prompt": "W jakim języku Gall Anonim napisał swoją kronikę?",
+      "correct": "Po łacinie",
+      "wrong": [
+        "Po polsku",
+        "Po czesku",
+        "Po niemiecku"
+      ],
+      "source": "https://zpe.gov.pl/a/kultura-starozytna-w-sredniowieczu/DUHD98smL",
+      "author": "Zuzler",
+      "source_dataset": "Power Games community",
+      "source_license": "Submitted by the contributor for inclusion in Power Games; no separate reuse license specified",
+      "review_required": false
+    },
+    {
+      "id": "community_zz_20261108b_21",
+      "category": "Religia",
+      "level": "medium",
+      "prompt": "W który dzień tygodnia przypada pierwszy dzień Zielonych Świątek?",
+      "correct": "W niedzielę",
+      "wrong": [
+        "W czwartek",
+        "W piątek",
+        "W sobotę"
+      ],
+      "source": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20180324_notificazione-mater-ecclesiae_en.html",
+      "author": "Zuzler",
+      "source_dataset": "Power Games community",
+      "source_license": "Submitted by the contributor for inclusion in Power Games; no separate reuse license specified",
+      "review_required": false
+    },
+    {
+      "id": "community_zz_20261108b_22",
+      "category": "Literatura",
+      "level": "medium",
+      "prompt": "Kto napisał dramat „Ślepcy”?",
+      "correct": "Maurice Maeterlinck",
+      "wrong": [
+        "Henryk Ibsen",
+        "August Strindberg",
+        "Anton Czechow"
+      ],
+      "source": "https://catalogue.bnf.fr/ark%3A/12148/cb39480826v.public",
+      "author": "Zuzler",
+      "source_dataset": "Power Games community",
+      "source_license": "Submitted by the contributor for inclusion in Power Games; no separate reuse license specified",
+      "review_required": false
+    },
+    {
+      "id": "community_zz_20261108b_24",
+      "category": "Społeczeństwo",
+      "level": "medium",
+      "prompt": "Jak nazywa się postawa, w której przekonanie o wyższości własnej grupy łączy się z pogardą wobec innych?",
+      "correct": "Szowinizm",
+      "wrong": [
+        "Patriotyzm",
+        "Kosmopolityzm",
+        "Konformizm"
+      ],
+      "source": "https://wsjp.pl/haslo/podglad/72097/szowinizm",
+      "author": "Zuzler",
+      "source_dataset": "Power Games community",
+      "source_license": "Submitted by the contributor for inclusion in Power Games; no separate reuse license specified",
+      "review_required": false
+    },
+    {
+      "id": "community_zz_20261119_02",
+      "category": "Literatura",
+      "level": "medium",
+      "prompt": "Kto napisał powieść poetycką „Maria”?",
+      "correct": "Antoni Malczewski",
+      "wrong": [
+        "Adam Mickiewicz",
+        "Kazimierz Brodziński",
+        "Juliusz Słowacki"
+      ],
+      "source": "https://wolnelektury.pl/katalog/lektura/maria-powiesc-ukrainska/",
+      "author": "Zuzler",
+      "source_dataset": "Power Games community",
+      "source_license": "Submitted by the contributor for inclusion in Power Games; no separate reuse license specified",
+      "review_required": false
+    },
+    {
+      "id": "community_zz_20261119_03",
+      "category": "Literatura",
+      "level": "medium",
+      "prompt": "Kto napisał wiersze „U wrót doliny” i „Dwie krople”?",
+      "correct": "Zbigniew Herbert",
+      "wrong": [
+        "Czesław Miłosz",
+        "Rafał Wojaczek",
+        "Krzysztof Kamil Baczyński"
+      ],
+      "source": "https://fundacjaherberta.com/biblioteka-herberta/wiersze/",
+      "author": "Zuzler",
+      "source_dataset": "Power Games community",
+      "source_license": "Submitted by the contributor for inclusion in Power Games; no separate reuse license specified",
+      "review_required": false
+    },
+    {
+      "id": "community_zz_20261119_04",
+      "category": "Literatura",
+      "level": "medium",
+      "prompt": "Którego z tych pisarzy nie zalicza się do „kaskaderów literatury”?",
+      "correct": "Stanisław Barańczak",
+      "wrong": [
+        "Marek Hłasko",
+        "Edward Stachura",
+        "Andrzej Bursa"
+      ],
+      "source": "https://pbl.ibl.poznan.pl/dostep/index.php?f=zapisy&p_dodosoba=H%C5%82askoMarek&s=d_biezacy",
+      "author": "Zuzler",
+      "source_dataset": "Power Games community",
+      "source_license": "Submitted by the contributor for inclusion in Power Games; no separate reuse license specified",
+      "review_required": false
+    },
+    {
+      "id": "community_zz_20261119_06",
+      "category": "Literatura",
+      "level": "medium",
+      "prompt": "Kto jest autorem nowel „Sieroca dola”, „Grzechy dzieciństwa” i „Nawrócony”?",
+      "correct": "Bolesław Prus",
+      "wrong": [
+        "Henryk Sienkiewicz",
+        "Maria Konopnicka",
+        "Eliza Orzeszkowa"
+      ],
+      "source": "https://www.filolog.uni.lodz.pl/zlpimp/dla-studentow",
+      "author": "Zuzler",
+      "source_dataset": "Power Games community",
+      "source_license": "Submitted by the contributor for inclusion in Power Games; no separate reuse license specified",
+      "review_required": false
+    },
+    {
+      "id": "community_zz_20261119_07",
+      "category": "Kultura",
+      "level": "medium",
+      "prompt": "Kto grał Stanisława Bogackiego w serialach „Lokatorzy” i „Sąsiedzi”?",
+      "correct": "Marek Siudym",
+      "wrong": [
+        "Stanisław Tym",
+        "Cezary Żak",
+        "Krzysztof Kowalewski"
+      ],
+      "source": "https://agencjaspinka.pl/szukaj/marek-siudym-616",
+      "author": "Zuzler",
+      "source_dataset": "Power Games community",
+      "source_license": "Submitted by the contributor for inclusion in Power Games; no separate reuse license specified",
+      "review_required": false
+    },
+    {
+      "id": "community_zz_20261119_09",
+      "category": "Życie codzienne",
+      "level": "medium",
+      "prompt": "Której z tych sieci restauracji AmRest nie prowadził w Polsce w czerwcu 2025 roku?",
+      "correct": "McDonald’s",
+      "wrong": [
+        "KFC",
+        "Pizza Hut",
+        "Burger King"
+      ],
+      "source": "https://www.amrest.eu/pl/media/download/3002",
+      "author": "Zuzler",
+      "source_dataset": "Power Games community",
+      "source_license": "Submitted by the contributor for inclusion in Power Games; no separate reuse license specified",
+      "review_required": false
+    },
+    {
+      "id": "community_zz_20261119_10",
+      "category": "Literatura",
+      "level": "medium",
+      "prompt": "Kto napisał powieść „Malwina, czyli domyślność serca”?",
+      "correct": "Maria Wirtemberska",
+      "wrong": [
+        "Franciszek Karpiński",
+        "Jean-Jacques Rousseau",
+        "Johann Wolfgang Goethe"
+      ],
+      "source": "https://literat.ug.edu.pl/malwina/index.htm",
+      "author": "Zuzler",
+      "source_dataset": "Power Games community",
+      "source_license": "Submitted by the contributor for inclusion in Power Games; no separate reuse license specified",
+      "review_required": false
+    },
+    {
+      "id": "community_zz_20261119_12",
+      "category": "Życie codzienne",
+      "level": "medium",
+      "prompt": "Co oznacza rozmiar 21 cali w opisie telewizora?",
+      "correct": "Długość przekątnej ekranu",
+      "wrong": [
+        "Szerokość ekranu",
+        "Wysokość ekranu",
+        "Długość przekątnej obudowy"
+      ],
+      "source": "https://pro.sony/pl_PL/pdf/bravia-bz30j-series",
+      "author": "Zuzler",
+      "source_dataset": "Power Games community",
+      "source_license": "Submitted by the contributor for inclusion in Power Games; no separate reuse license specified",
+      "review_required": false
+    },
+    {
+      "id": "community_zz_20261119_13",
+      "category": "Życie codzienne",
+      "level": "medium",
+      "prompt": "W jakim standardzie nadawano w Polsce naziemną telewizję cyfrową w paśmie UHF w 2026 roku?",
+      "correct": "DVB-T2",
+      "wrong": [
+        "DVB-T",
+        "DVB-S2",
+        "DVB-C"
+      ],
+      "source": "https://uke.gov.pl/blog/telewizja-naziemna-po-2030-roku-czy-czeka-nas-kolejna-rewolucja-w-eterze,164.html",
+      "author": "Zuzler",
+      "source_dataset": "Power Games community",
+      "source_license": "Submitted by the contributor for inclusion in Power Games; no separate reuse license specified",
+      "review_required": false
+    },
+    {
+      "id": "community_zz_20261119_14",
+      "category": "Życie codzienne",
+      "level": "medium",
+      "prompt": "Ile danych mieści płyta CD-R przeznaczona na 80 minut dźwięku?",
+      "correct": "Około 700 MB",
+      "wrong": [
+        "Około 250 MB",
+        "Około 400 MB",
+        "Około 1000 MB"
+      ],
+      "source": "https://www.verbatim.com/en/cd/products/97488-cd-r-80min-700mb-52x-50pk-wrap",
+      "author": "Zuzler",
+      "source_dataset": "Power Games community",
+      "source_license": "Submitted by the contributor for inclusion in Power Games; no separate reuse license specified",
+      "review_required": false
+    },
+    {
+      "id": "community_zz_20261119_16",
+      "category": "Przyroda",
+      "level": "medium",
+      "prompt": "Jak inaczej nazywa się kanczyl filipiński?",
+      "correct": "Myszojeleń",
+      "wrong": [
+        "Myszoskoczek",
+        "Mysikrólik",
+        "Myszołów"
+      ],
+      "source": "https://www.wroclaw.pl/dla-mieszkanca/oto-10-wyjatkowych-mieszkancow-naszego-zoo",
+      "author": "Zuzler",
+      "source_dataset": "Power Games community",
+      "source_license": "Submitted by the contributor for inclusion in Power Games; no separate reuse license specified",
+      "review_required": false
     }
   ],
   "source": "content/QUIZ_PL_GENERAL_SOURCES.txt"
 }
-QUIZ_DATA_b857e9337d332f807de6619e586bae0d79e764240c2ec0152e306838ea3cca16
+QUIZ_DATA_5afe99a5105e0b49becf0b53e8f396ebca62ecc35b276bd9e2f0962738e5106d
     end
   end
 end

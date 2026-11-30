@@ -53,6 +53,18 @@ module GameRoomGames
     def recording_audio_kind; 'audio_ball'; end
     def shortcut_features; []; end
 
+    def score_target_text(replay)
+      sets = replay.state[:options]['sets_to_win']
+      points = n_('Score limit: %{count} point.', 'Score limit: %{count} points.', POINTS_TO_WIN) % {count: POINTS_TO_WIN}
+      return points if sets == 1
+
+      (n_('First to %{count} set.', 'First to %{count} sets.', sets) % {count: sets}) + ' ' + points
+    end
+
+    def round_timing_event_ids(replay, repository:)
+      successive_round_timing_event_ids(replay, [:set])
+    end
+
     def _(source); GameRoomContent.utf8(super(source)); end
     def participant_name(player); GameRoomContent.utf8(super(player)); end
 
@@ -221,6 +233,12 @@ module GameRoomGames
       _('%{player} won the game.')%{player:score_labels(replay.state[:options],replay.players)[assignment.team_ids.index(replay.winner)]}
     end
 
+    def bot_reward(replay, actor)
+      return 0.0 if !replay.finished? || replay.draw || !GameRoomParticipants.includes?(replay.players, actor)
+      assignment = team_assignment(replay.state[:options], players: replay.players)
+      assignment ? (replay.winner == assignment.team_ids[assignment.team_index_for(actor)] ? 1.0 : -1.0) : super
+    end
+
     def participant_scores(replay)
       scores = replay.state[replay.state[:options]['sets_to_win'] > 1 ? :sets : :scores]
       assignment=team_assignment(replay.state[:options],players:replay.players)
@@ -239,7 +257,8 @@ module GameRoomGames
         scores[side[1].to_i] += 1
       end
       assignment=team_assignment(options,players:replay.players)
-      {scores: replay.players.each_with_index.to_h { |player, index| [player, scores[assignment ? assignment.team_index_for(player) : index]] }, order: 'higher'}
+      units = assignment ? assignment.team_ids : replay.players
+      {scores: units.each_with_index.to_h { |unit, side| [unit, scores.fetch(side)] }, order: 'higher'}
     end
 
     def tournament_selected_small_scores(replay, options:)
@@ -251,7 +270,7 @@ module GameRoomGames
         players: replay.players.map { |player| participant_name(player) }, viewer: player_index(replay.players, viewer),
         scores: replay.state[:scores], sets: replay.state[:sets], set_number: replay.state[:set_number], finished: replay.finished?,
         teams:team_assignment(replay.state[:options],players:replay.players)&.seats,
-        score_labels:score_labels(replay.state[:options],replay.players))
+        score_labels:score_labels(replay.state[:options],replay.players), score_target_text: score_target_text(replay))
     end
 
     def custom_game_shortcuts(replay, viewer)

@@ -1,4 +1,5 @@
 require_relative 'host_bridge'
+require_relative 'game_room_key_modifiers'
 require_relative "game_room_preferences"
 require_relative "context_help"
 require_relative "game_room_ping"
@@ -33,6 +34,7 @@ module GameRoomUI
     "F3: raise the selected Power Games sound volume.",
     "Shift+F2: select the previous sound group.",
     "Shift+F3: select the next sound group.",
+    "Ctrl+F2: enable or disable additional game sound effects.",
     "Ctrl+F4: read HTTP ping and available Communications relay or P2P ping."
   ].freeze
   HotkeyAction = Struct.new(:callback) do
@@ -63,6 +65,29 @@ module GameRoomUI
   end
 
   module_function
+
+  # A finite local choice, not a game action. Callers still revalidate their
+  # turn/token/authority before using the selected index. One form owns focus;
+  # every consumer has the same Escape and key-cleanup behavior.
+  def choose_index(prompt, labels, program: nil, index: 0, flags: 0)
+    labels = labels.to_a.map { |label| GameRoomContent.utf8(label) }
+    return nil if labels.empty?
+
+    list = ListBox.new(labels, header: GameRoomContent.utf8(prompt),
+      index: index.to_i.clamp(0, labels.length - 1), flags: flags, quiet: true)
+    accept, cancel = Button.new(_("Select")), Button.new(_("Cancel"))
+    form = Form.new([list, accept, cancel], program: program, quiet: true)
+    form.accept_button, form.cancel_button = accept, cancel
+    form.hide(accept)
+    form.hide(cancel)
+    result = nil
+    accept.on(:press) { result = list.index.to_i; form.resume }
+    cancel.on(:press) { form.resume }
+    form.wait
+    result
+  ensure
+    EltenAPI::KeyboardState.clear_current_frame if form && defined?(EltenAPI::KeyboardState)
+  end
 
   def install_hotkeys
     return unless defined?(EltenAPI::QuickActions)
@@ -181,10 +206,13 @@ module GameRoomUI
 
     def wait
       GameRoomUI.install_hotkeys
+      music = @game_room_program.background_music if @game_room_program&.respond_to?(:background_music)
+      music&.enter
       @game_room_waiting = true
       super
     ensure
       @game_room_waiting = false
+      music&.leave
     end
 
     def update
@@ -293,6 +321,12 @@ module GameRoomUI
 
     def game_room_hotkey_action(key)
       return HotkeyAction.new(-> { show_game_room_help }) if key == 1
+      if key == 14 && @game_room_program&.respond_to?(:toggle_optional_game_sounds, true)
+        return HotkeyAction.new(lambda do
+          clear_game_room_key
+          @game_room_program.send(:toggle_optional_game_sounds)
+        end)
+      end
       if key == 16 && @game_room_program
         return HotkeyAction.new(-> { request_game_room_ping })
       end

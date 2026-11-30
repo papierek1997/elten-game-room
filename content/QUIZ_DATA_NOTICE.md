@@ -18,10 +18,12 @@ English data retain the same license.
 
 ## Russian
 
-The Russian general-knowledge pack is an original editorial set prepared for
-ELTEN Game Room and released under CC0-1.0. It does not translate or derive
-questions from the English or Polish imports. The source intentionally writes
-the letter «ё» wherever standard Russian spelling requires it.
+The original 36 Russian general-knowledge questions were prepared for
+ELTEN Game Room and released under CC0-1.0. Data version 2 adds 31 reviewed
+community questions proposed by monstricek for Power Games. These additions
+are not relicensed as CC0; see `QUIZ_RU_GENERAL_SOURCES.txt` for their provenance
+and review decisions. The set does not translate the English or Polish imports.
+It intentionally writes «ё» wherever standard Russian spelling requires it.
 
 ## Current Polish general knowledge
 
@@ -44,6 +46,23 @@ This is a focused wording review, not a new factual audit of the entire set.
 Data version 9 integrates PR #32: centuries use Arabic numerals, while Roman
 numerals in rulers' names and proper names remain. The 14,887 questions and
 their identifiers are retained.
+
+Data version 23 adds 37 reviewed questions from Zuzler, corrects four
+reported questions and removes one whose prompt disclosed the answer. The
+set has 14,976 questions; see `QUIZ_PL_GENERAL_SOURCES.txt` for provenance.
+
+Data version 24 addresses six further wording reports from Zuzler, without
+changing the number of questions, their identifiers, categories or answers.
+
+Data version 25 incorporates four reports and 11 reviewed questions from
+Zuzler. Two existing questions move to Language; two receive minimal wording
+corrections. Four duplicate proposals and one ambiguous proposal are excluded.
+The general set now contains 14,987 questions. Community attribution and
+permission remain separate from the original datasets' licenses.
+
+Data version 26 revises the wording of six questions following seven reports
+from Zuzler. Regnal numerals in personal names are retained. No questions
+were added or removed; all 14,987 identifiers and their order are unchanged.
 
 ## Current Polish Witcher books set
 
@@ -87,7 +106,9 @@ individual review of the facts, wording and answer choices. Two duplicate
 questions and a film-only scene were rejected; five further details were
 withheld for insufficient literary confirmation. See
 `QUIZ_HARRY_POTTER_PL_SOURCES.md` for scope, attribution, exclusions and rights.
-This does not replace or change any existing question set.
+Data version 3 adds 30 questions from Zuzler after checking all 44 proposals
+against the Polish books and existing questions. The set now has 1,015
+questions. It remains a separate, books-only set.
 
 ## Earlier Polish imports and retired Witcher sets
 

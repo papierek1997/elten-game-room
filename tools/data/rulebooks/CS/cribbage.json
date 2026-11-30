@@ -1,0 +1,107 @@
+{
+  "source": "games/cribbage_support/cribbage_table.rb",
+  "sections": [
+    {
+      "id": "play",
+      "paragraphs": [
+        {
+          "cs": "Cribbage hrají dva až šest hráčů. Vyhrává hráč nebo tým, který jako první dosáhne cílového počtu bodů. V nastavení stolu zadejte kladný počet bodů potřebných k výhře. Výchozí hodnota je 121. Rozdávající se po každém rozdání střídá a získává body za crib."
+        },
+        {
+          "cs": "Ve dvou se rozdává po šesti kartách a každý dvě odloží. Ve třech nebo čtyřech se rozdává po pěti a každý jednu odloží. Ve třech se čtvrtá karta do cribu vezme z balíčku. V pěti dostane rozdávající čtyři karty a ostatní pět. V šesti dostane rozdávající pět a ostatní šest. V obou posledních variantách odkládají jednu kartu jen ostatní."
+        },
+        {
+          "cs": "Po odložení se otočí startovní karta. Kluk přinese rozdávajícímu dva body. Začíná hráč po rozdávajícím. Hraje se po jedné kartě do součtu 31. Eso má hodnotu jedna, figury deset a ostatní karty svou hodnotu."
+        },
+        {
+          "cs": "Zvolte Pas, pokud žádná karta nepřipadne v úvahu. Hráči bez karet nebo po pasu se přeskakují. Jakmile nikdo nemůže pokračovat, poslední hráč dostane bod; přesně 31 přináší dva body. Součet se vynuluje a začíná další hráč s kartami."
+        }
+      ],
+      "title": {
+        "cs": "Jak hrát Cribbage"
+      }
+    },
+    {
+      "id": "scoring",
+      "paragraphs": [
+        {
+          "cs": "Při vykládání dává součet 15 dva body. Dvě, tři nebo čtyři po sobě zahrané karty stejné hodnoty dávají 2, 6 nebo 12 bodů. Postupka nejméně tří posledních karet dává bod za kartu bez ohledu na pořadí. Například 3, 5, 4 dává tři body."
+        },
+        {
+          "cs": "Počítejte nejprve ruce v pořadí od hráče po rozdávajícím a nakonec crib. Započítejte startovní kartu. Každá kombinace za 15 a každý pár dávají dva body. Každá nejdelší postupka alespoň tří karet dává bod za kartu. Barva boduje, pokud jsou všechny karty v ruce stejné barvy. V cribu musí souhlasit i startovní karta. Kluk její barvy přináší bod."
+        },
+        {
+          "cs": "Stiskněte Enter a zadejte výsledek. Při chybě dostane rozdíl následující soupeř a vy získáte nejvýše správné skóre. V šesti má každá ruka i crib pět karet plus startovní kartu a lze zadat nejvýše 46 bodů."
+        },
+        {
+          "cs": "Bodovaný tah doprovází krátký zvuk. Součet přesně 31 má vlastní zvuk. Třetí signál zazní po zahrání všech karet, těsně před počítáním bodů."
+        }
+      ],
+      "title": {
+        "cs": "Bodování a počítání"
+      }
+    },
+    {
+      "id": "teams",
+      "title": {
+        "cs": "Týmová hra"
+      },
+      "paragraphs": [
+        {
+          "cs": "Dvojice jsou možné při čtyřech nebo šesti hráčích, trojice při šesti. Tým má společné skóre a týmy se u stolu střídají. Karty neukazujte ani spoluhráčům."
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "paragraphs": [
+        {
+          "cs": "Šipky: procházej karty nebo nabídku."
+        },
+        {
+          "cs": "Enter: odlož nebo zahraj vybranou kartu; při počítání otevři pole skóre. Pokud se žádná karta nevejde, zvol Go."
+        },
+        {
+          "cs": "D: přečti startovní kartu."
+        },
+        {
+          "cs": "V: zjisti, komu patří crib."
+        },
+        {
+          "cs": "H: přečti svou ruku."
+        },
+        {
+          "cs": "C: přečti karty na stole."
+        },
+        {
+          "cs": "Ctrl+C: prohlédni si tyto karty."
+        },
+        {
+          "cs": "S: přečti skóre."
+        },
+        {
+          "cs": "T: zjisti, kdo je na tahu."
+        },
+        {
+          "cs": "Z: najdi další hratelnou kartu."
+        },
+        {
+          "cs": "Shift+Z: najdi předchozí hratelnou kartu."
+        },
+        {
+          "cs": "Shift+C: seřaď ruku podle barev."
+        },
+        {
+          "cs": "Shift+H: seřaď ruku podle hodnot."
+        }
+      ],
+      "title": {
+        "cs": "Klávesové zkratky"
+      }
+    }
+  ],
+  "option_chapters": {
+    "team_size": "teams",
+    "score_limit": "play"
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "source": "games/liars_dice.rb",
+  "sections": [
+    {
+      "id": "aim",
+      "title": {
+        "es": "Apuestas y comprobaciones"
+      },
+      "paragraphs": [
+        {
+          "es": "Normalmente empiezas con cinco dados. Solo conoces tu tirada; pulsa V para oírla. La apuesta se refiere a todos los dados de la mesa. Por ejemplo, tres cuatros significa que hay al menos tres dados con un cuatro."
+        },
+        {
+          "es": "Pulsa B para indicar la cantidad y el valor, o usa las flechas e Intro para elegir la apuesta mínima permitida de un valor. L repite la última apuesta. Para subir, indica más dados o la misma cantidad con un valor mayor."
+        },
+        {
+          "es": "Si dudas de la última apuesta, pulsa K. Se descubren todos los dados. Si hay menos de los anunciados, pierde un dado quien apostó. Si hay tantos como dijo o más, lo pierdes tú."
+        },
+        {
+          "es": "En la modalidad inicial, D indica que la cantidad es exacta. Si aciertas, cada rival pierde un dado y abres la siguiente ronda. Si fallas, pierdes un dado. Después de una comprobación normal empieza quien perdió el dado, o la persona siguiente si quedó fuera. Sin dados, quedas eliminado. Gana la última persona con dados."
+        }
+      ]
+    },
+    {
+      "id": "variants",
+      "title": {
+        "es": "Clásico y Perudo"
+      },
+      "paragraphs": [
+        {
+          "es": "En la modalidad clásica no se canta la cantidad exacta y los unos solo cuentan como unos."
+        },
+        {
+          "es": "En Perudo los unos sirven de comodín para los otros valores. No puedes abrir una ronda normal con unos. Para pasar a unos, apuesta al menos la mitad de la cantidad anterior redondeada hacia arriba. Para volver a otro valor, apuesta al menos el doble de unos más uno. Si sigues con unos, aumenta la cantidad."
+        }
+      ]
+    },
+    {
+      "id": "special",
+      "title": {
+        "es": "Palifico y Calza"
+      },
+      "paragraphs": [
+        {
+          "es": "Con Palifico, la primera vez que alguien se queda con un solo dado cambia la ronda siguiente si quedan al menos tres personas. Los unos dejan de ser comodines. Solo puede cambiar el valor quien ya haya abierto una ronda de Palifico."
+        },
+        {
+          "es": "Con Calza, pulsa D para cantar la cantidad exacta, incluso fuera de tu turno, salvo que la apuesta sea tuya. Si aciertas, recuperas un dado hasta tu cantidad inicial y empieza la última persona que perdió uno. Si fallas, pierdes un dado."
+        }
+      ]
+    },
+    {
+      "id": "privacy",
+      "title": {
+        "es": "Volver a la mesa"
+      },
+      "paragraphs": [
+        {
+          "es": "Si pierdes la conexión, vuelve desde el mismo perfil de ELTEN para conservar acceso a tus dados. Mientras estén ocultos no puedes guardar la partida ni pasárselos a otra persona."
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "title": {
+        "es": "Atajos de teclado"
+      },
+      "paragraphs": [
+        {
+          "es": "V: leer tus dados"
+        },
+        {
+          "es": "L: repetir la última apuesta"
+        },
+        {
+          "es": "B: introducir una apuesta"
+        },
+        {
+          "es": "K: poner en duda la apuesta"
+        },
+        {
+          "es": "D: cantar la cantidad exacta cuando esté permitido"
+        }
+      ]
+    }
+  ],
+  "option_chapters": {
+    "variant": "variants",
+    "starting_dice": "aim",
+    "palifico": "special",
+    "calza": "special"
+  }
+}

@@ -1,5 +1,11 @@
 # Testing and building
 
+For an ordinary contribution, begin with [dependencies and host setup below](#tests-without-elten),
+then use [the change-to-test map](TESTING.md#select-checks-from-the-change).
+Dictionary reconstruction is needed only when changing those resources;
+packaging is a separate, explicitly requested workflow. New games and ordinary
+features follow [CONTRIBUTING.md](../CONTRIBUTING.md).
+
 ## Reproducing Typoholism dictionaries and braille tables
 
 `tools/data/typing-word-packs.json` pins the Hunspell and wooorm/dictionaries
@@ -11,6 +17,7 @@ compiler; in PowerShell, with `g++` on PATH:
 
 ```powershell
 ./tools/build-typing-hunspell.ps1 -Source path/to/hunspell -Output path/to/typing-hunspell-export.exe
+ruby test/tooling/check_typing_hunspell_export.rb path/to/typing-hunspell-export.exe
 path/to/typing-hunspell-export.exe path/to/en/index.aff path/to/en/index.dic tmp/en-raw.txt
 ruby tools/build-typing-word-list.rb en tmp/en-raw.txt path/to/words-en.txt
 ```
@@ -27,6 +34,27 @@ matching, Unicode handling or spelling validation. It handles the pinned
 dictionaries' one-prefix/two-suffix model and continuation classes. Arbitrary
 compound combinations are not enumerated. `-CompilerFlags` accepts extra
 compiler arguments where required by a local toolchain.
+The explicit native exporter check requires the newly built executable; it is
+not a skipped or stubbed test in the ordinary Ruby suite. It checks refusals
+without changing an existing export, successful affix expansion and output-open
+failure. Unsupported encoding or `COMPLEXPREFIXES` is rejected before opening
+the destination. Export into a development staging file: a write failure after
+validation is not an atomic replacement of an earlier full export.
+
+Polish uses the final owner-reviewed list `tools/data/typing-polish-words.txt`.
+Do not regenerate it from KWJP or restore excluded words. Rebuild its runtime
+pack from that exact source with:
+
+```console
+ruby tools/build-typing-polish-words.rb
+```
+
+The generator rejects invalid or duplicate entries and updates the runtime
+pack and manifest hashes/counts without editing the reviewed source. Its
+optional argument selects a separate sorted TXT export; the default is
+`tmp/typing-polish-export.txt`. The reviewed list contains 29,987 playable forms.
+See `content/mania_pisania_words_SOURCES.md` for the historical corpus selection
+and subsequent manual review. The source TXT stays outside the installer.
 
 To refresh the dependency closure of the braille catalogue, use:
 
@@ -35,8 +63,9 @@ ruby tools/build-typing-braille.rb path/to/liblouis-3.39.0/share/liblouis/tables
 ```
 
 The embedded original Polish tables and native DLLs are preserved byte for byte;
-new includes come from that Liblouis release. Do not replace historical dictionary
-packs in place: saved sequences depend on their checksum and ordering. Run the
+new includes come from that Liblouis release. Polish dictionary compatibility
+was explicitly discontinued when adopting KWJP; other packs remain unchanged.
+Saved sequences depend on their checksum and ordering. Run the
 targeted `test/games/mania_pisania/` tests, the word-pack integrity test and the
 binary package language test after rebuilding. The full TXT hashes and the
 runtime pack hashes must match the manifest for a reproducibility check.
@@ -64,7 +93,7 @@ The current pin is `f29e82a0c32c66b1eca5e6fa5e5e7b858b61f480` (release 3.0.5).
 Use the final release, including its native notification and audio additions.
 
 ```console
-ruby test/run.rb --report tmp/test-results.json
+ruby test/run.rb test/games/tic_tac_toe/rules_test.rb --report tmp/test-results.json
 ```
 
 The runner executes scripts in separate processes and continues after a failure,
@@ -120,9 +149,12 @@ another 26), without changing the previous order. That intermediate file had
 13 305 duplicate rows while preserving the first occurrence of every old word.
 On 29 October 2026, another 12 nouns were appended (the other two submitted
 forms were already present), and cytacik, cytaciki, owocek and owocki were
-removed at the contributor's request. The current source contains 85 135
-unique entries; the generator and its test
-check this. Daily assignments do not depend on the dictionary index.
+removed at the contributor's request. The 12 November update appended 14
+requested nouns and removed 90 existing entries from the exclusion list;
+the other 25 distinct excluded headwords were already absent. A further 10
+requested nouns brought the total to 85 069. On 29 November 2026, 89 new
+entries were appended from a list of 191, bringing the total to 85 158.
+Daily assignments do not depend on the dictionary index.
 Adding a noun does not create a local
 definition: explanations are retrieved from SJP on demand through the existing path.
 
@@ -165,7 +197,12 @@ open ELTEN Game Room from the programs menu.
 Use a separate test profile if the test can change table data.
 Do not copy the profile, logs or MCP settings into the repository.
 
-## Unsigned package
+## Audio assets and installer staging
+
+The unsigned builder invocation below is for an explicitly requested disposable
+fixture or unsigned diagnostic package. The maintainer's normal build requests
+require a signed package, including test releases; use [Signed package](#signed-package)
+after staging. These commands do not authorize a release, install or publication.
 
 ### Default recording format
 

@@ -1,0 +1,93 @@
+{
+  "source": "games/liars_dice.rb",
+  "sections": [
+    {
+      "id": "aim",
+      "title": {
+        "cs": "Nabídky a jejich ověření"
+      },
+      "paragraphs": [
+        {
+          "cs": "Na začátku máš obvykle pět kostek. Vidíš jen svůj hod; přečteš jej klávesou V. Nabídka platí pro všechny kostky u stolu. Tři čtyřky tedy znamenají, že jsou mezi nimi alespoň tři kostky s hodnotou čtyři."
+        },
+        {
+          "cs": "Klávesou B otevři formulář a zadej počet a hodnotu kostek. Šipkami a Enterem můžeš také vybrat nejnižší přípustnou nabídku pro danou hodnotu. L zopakuje poslední nabídku. Zvýšíš ji větším počtem kostek nebo stejným počtem s vyšší hodnotou."
+        },
+        {
+          "cs": "Pokud poslední nabídce nevěříš, stiskni K. Všichni odhalí kostky. Je-li odpovídajících kostek méně, ztrácí kostku poslední nabízející. Jinak ji ztrácíš ty."
+        },
+        {
+          "cs": "Ve výchozí variantě můžeš klávesou D prohlásit, že počet souhlasí přesně. Máš-li pravdu, ostatní ztratí po kostce a ty začneš další kolo. Při omylu ztrácíš kostku ty. Po běžném ověření začíná hráč, který o kostku přišel, nebo následující hráč, pokud vypadl. Kdo už nemá kostku, končí. Vyhrává poslední hráč s kostkami."
+        }
+      ]
+    },
+    {
+      "id": "variants",
+      "title": {
+        "cs": "Klasická hra a Perudo"
+      },
+      "paragraphs": [
+        {
+          "cs": "V klasické hře se přesný počet nehlásí a jedničky nezastupují jiné hodnoty."
+        },
+        {
+          "cs": "V Perudu jsou jedničky žolíky pro ostatní hodnoty. Běžné kolo jimi nezačíná. Přecházíš-li na jedničky, nabídni alespoň polovinu předchozího počtu, zaokrouhlenou nahoru. Při návratu k jiné hodnotě potřebuješ alespoň dvojnásobek počtu jedniček plus jedna. Při zvýšení bez změny hodnoty nabídni více jedniček."
+        }
+      ]
+    },
+    {
+      "id": "special",
+      "title": {
+        "cs": "Palifico a Calza"
+      },
+      "paragraphs": [
+        {
+          "cs": "Je-li zapnuté Palifico, první pokles na jedinou kostku změní následující kolo, pokud zbývají alespoň tři hráči. Jedničky nejsou žolíky. Hodnotu nabídky smí změnit jen hráč, který už zahajoval kolo Palifico."
+        },
+        {
+          "cs": "Při zapnuté Calze nahlásíš přesný počet klávesou D. Můžeš i mimo svůj tah, ale ne u vlastní nabídky. Správný odhad ti vrátí jednu kostku až do počátečního počtu; začne poslední hráč, který o kostku přišel. Chybný odhad stojí kostku."
+        }
+      ]
+    },
+    {
+      "id": "privacy",
+      "title": {
+        "cs": "Návrat ke stolu"
+      },
+      "paragraphs": [
+        {
+          "cs": "Po výpadku se vrať ze stejného profilu ELTENu, abys měl přístup ke svým kostkám. Dokud jsou kostky skryté, hru nelze uložit ani tyto kostky předat jinému hráči."
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "title": {
+        "cs": "Klávesové zkratky"
+      },
+      "paragraphs": [
+        {
+          "cs": "V: přečíst vlastní kostky"
+        },
+        {
+          "cs": "L: zopakovat poslední nabídku"
+        },
+        {
+          "cs": "B: zadat nabídku"
+        },
+        {
+          "cs": "K: ověřit bluf"
+        },
+        {
+          "cs": "D: ohlásit přesný počet, je-li to povoleno"
+        }
+      ]
+    }
+  ],
+  "option_chapters": {
+    "variant": "variants",
+    "starting_dice": "aim",
+    "palifico": "special",
+    "calza": "special"
+  }
+}

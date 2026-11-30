@@ -1,0 +1,91 @@
+{
+  "source": "games/bingo.rb",
+  "sections": [
+    {
+      "id": "aim",
+      "title": {
+        "es": "Cartón y objetivos"
+      },
+      "paragraphs": [
+        {
+          "es": "Cada persona recibe un cartón y oye las mismas bolas. La partida normal usa 90 bolas. Primero se juega a completar una fila, luego dos y por último todo el cartón. Gana quien lo complete antes. Si varios lo consiguen con la misma bola, comparten la victoria."
+        },
+        {
+          "es": "Recorre el cartón con las flechas. Por defecto, el juego marca los números y anuncia automáticamente quién completa cada objetivo. Los números no se repiten. L lee la última bola y D abre la lista de números cantados."
+        }
+      ]
+    },
+    {
+      "id": "marking",
+      "title": {
+        "es": "Marcado manual"
+      },
+      "paragraphs": [
+        {
+          "es": "Si marcas a mano, desplázate con las flechas hasta un número cantado de tu cartón y pulsa Intro. También puedes pulsar M y escribir el número. Puedes marcar números que salieron en bolas anteriores."
+        },
+        {
+          "es": "Si ya tienes la figura pedida, canta bingo con B. Si no, pulsa R cuando termines de marcar. La siguiente bola espera a que todos hayan terminado. Los bingos cantados en la misma bola se comprueban juntos, así que no tienes que pulsar B antes que los demás."
+        },
+        {
+          "es": "Tras ganar una o dos filas con 90 bolas, comprueba el siguiente objetivo. Si ya lo tienes, puedes cantarlo con la misma bola; si no, vuelve a pulsar R. Si no quedan bolas y nadie canta correctamente la figura final, hay empate."
+        }
+      ]
+    },
+    {
+      "id": "variants",
+      "title": {
+        "es": "Modalidades de bingo"
+      },
+      "paragraphs": [
+        {
+          "es": "Al crear la mesa puedes ajustar el intervalo entre bolas en el modo automático. Por defecto son cinco segundos."
+        },
+        {
+          "es": "- 90 bolas: tres filas con cinco números cada una, repartidos en nueve columnas. Se anuncian las victorias de una y dos filas; el cartón completo decide la partida."
+        },
+        {
+          "es": "- 75 bolas: cinco filas y columnas B, I, N, G y O. La casilla libre del centro cuenta desde el principio."
+        },
+        {
+          "es": "- 80 bolas: cuatro filas y cuatro columnas. En las partidas de 75 y 80 bolas puedes elegir una fila, columna o diagonal, las cuatro esquinas o el cartón completo."
+        },
+        {
+          "es": "- 30 bolas: tres filas y tres columnas, sin casilla libre. Gana el cartón completo."
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "title": {
+        "es": "Atajos de teclado"
+      },
+      "paragraphs": [
+        {
+          "es": "L: leer la última bola"
+        },
+        {
+          "es": "D: consultar los números cantados"
+        },
+        {
+          "es": "Intro en el cartón: marcar un número en el modo manual"
+        },
+        {
+          "es": "M: escribir el número que quieres marcar"
+        },
+        {
+          "es": "B: cantar bingo"
+        },
+        {
+          "es": "R: terminar de marcar"
+        }
+      ]
+    }
+  ],
+  "option_chapters": {
+    "variant": "variants",
+    "pattern": "variants",
+    "marking": "marking",
+    "ball_interval": "marking"
+  }
+}

@@ -17,7 +17,7 @@ module PublicationTest
 
   def draft(game_id = 'chess')
     game = GameRoomGames::CATALOG.build(game_id)
-    options = game.default_options
+    options = game.new_game_options(game.table_creation_options)
     { 'name' => 'Żółty turniej', 'game_id' => game_id, 'game_options' => options,
       'format' => 'round_robin', 'rematch' => false,
       'players_per_match' => GameRoomTest::ModelContract.players_for(game, options).length,
@@ -96,7 +96,9 @@ module PublicationTest
       game.effective_option_definitions(selected).each do |definition|
         next unless definition.kind.to_s == 'multiple_choice' && definition.visible_if
         next unless game.option_visible?(definition, selected)
-        selected[definition.key.to_s] = (1 << definition.choices.length) - 1
+        width = definition.choices.length
+        mask = (1 << width) - 1
+        selected[definition.key.to_s] = width > 63 ? mask.to_s : mask
       end
     end
     variants.uniq
@@ -201,7 +203,7 @@ PublicationTest.test('legalne choice Axel Ponga custom i unlimited przechodzą p
   assert_equal([], failures, 'Legalne choice odrzucone przed normalizacją')
 end
 
-PublicationTest.test('wszystkie 32 gry zachowują rzeczywiste opcje i legalną liczebność') do
+PublicationTest.test('wszystkie gry zachowują rzeczywiste opcje i legalną liczebność') do
   assert(GameRoomGames::CATALOG.ids.include?('mille_bornes'), 'Missing Power Games model')
   GameRoomGames::CATALOG.ids.each do |id|
     value = PublicationTest.draft(id)
@@ -254,7 +256,7 @@ PublicationTest.test('bool i team_seats zachowują ścisłe typy oraz walidację
   [true, false].each { |flag| PublicationTest.roundtrip(ludo.merge('game_options' => ludo['game_options'].merge('enter_on_one' => flag))) }
 end
 
-PublicationTest.test('bounded choice wszystkich 32 modeli zachowują dokładne wartości i zależne definicje') do
+PublicationTest.test('bounded choice wszystkich modeli zachowują dokładne wartości i zależne definicje') do
   counts = {}
   GameRoomGames::CATALOG.ids.each do |id|
     game = GameRoomGames::CATALOG.build(id)
@@ -263,12 +265,14 @@ PublicationTest.test('bounded choice wszystkich 32 modeli zachowują dokładne w
       # Normalizacja służy jedynie wyznaczeniu oczekiwanych brakujących domyślnych;
       # Publication otrzymuje pierwotne jawne choice, nigdy poprawiony wariant.
       expected = game.normalize_options(options)
-      assert(options.all? { |key, value| expected.fetch(key).eql?(value) }, "Normalizator zmienił choice: #{id} #{options.inspect}")
+      definitions = game.effective_option_definitions(options).to_h { |definition| [definition.key.to_s, definition] }
+      assert(options.all? { |key, value| expected.fetch(key) { definitions.fetch(key).default }.eql?(value) },
+        "Normalizator zmienił choice: #{id} #{options.inspect}")
       count = (game.minimum_players..game.maximum_players).find { |size| game.validation_error(expected, player_count: size).nil? }
       assert(count, "Brak legalnej liczebności: #{id} #{options.inspect}")
       tournament_count = game.tournament_capabilities(options: expected).fetch(:player_counts).first
       value = PublicationTest.draft(id).merge('game_options' => options, 'players_per_match' => tournament_count || count)
-      if tournament_count
+      if game.tournament_publication_size_valid?(tournament_count || count, options: expected)
         PublicationTest.roundtrip(value, expected_options: expected)
       else
         assert_equal(:unsupported_match_size, PublicationTest.invalid(value).code, "Variant without a tournament result was accepted: #{id}")
@@ -304,11 +308,32 @@ PublicationTest.test('zależne domyślne nie nadpisują jawnego wyboru ani nie n
   PublicationTest.roundtrip(PublicationTest.draft('quiz').merge('game_options' => options),
     expected_options: quiz.normalize_options(options))
   PublicationTest.reject_options(PublicationTest.draft('quiz'), { definition.key => dependent.value })
-  # Normalizator nie może usunąć niezadeklarowanych bitów multiple_choice.
-  categories = PublicationTest.draft('categories')
-  multiple = GameRoomGames::CATALOG.build('categories').effective_option_definitions.find { |item| item.kind.to_s == 'multiple_choice' }
-  assert(multiple, 'Brak fixture multiple_choice')
-  PublicationTest.reject_options(categories, categories['game_options'].merge(multiple.key => 1 << multiple.choices.length))
+end
+
+PublicationTest.test('własna pula kategorii zachowuje format zapisu i odrzuca nieznane bity') do
+  game = GameRoomGames::CATALOG.build('categories')
+  draft = PublicationTest.draft('categories')
+  key = 'custom_categories'
+  width = game.effective_option_definitions(draft.fetch('game_options')).find { |item| item.key == key }.choices.length
+  assert_equal(86, width)
+
+  first_undefined = 1 << width
+  wide = draft.fetch('game_options').merge('category_set' => 'custom', key => (first_undefined - 1).to_s)
+  wide_draft = draft.merge('game_options' => wide)
+  PublicationTest.roundtrip(wide_draft)
+  # Tekst z nieznanym bitem mieści się w JSON-ie, ale nie jest poprawną opcją.
+  [first_undefined.to_s, '01', 1].each do |invalid|
+    PublicationTest.reject_options(wide_draft, wide.merge(key => invalid))
+  end
+  # Taka liczba jest odrzucana już na granicy dokumentu, przed walidacją opcji.
+  PublicationTest.reject_options(wide_draft, wide.merge(key => first_undefined), code: :invalid_json)
+
+  legacy = game.normalize_options('category_set' => 'custom', 'round_category_count' => 1, key => 1)
+  legacy_width = game.effective_option_definitions(legacy).find { |item| item.key == key }.choices.length
+  assert(legacy_width.between?(1, 62), 'Historyczny wybór powinien zmieścić się w liczbie całkowitej')
+  legacy_draft = draft.merge('game_options' => legacy)
+  PublicationTest.roundtrip(legacy_draft)
+  PublicationTest.reject_options(legacy_draft, legacy.merge(key => 1 << legacy_width))
 end
 
 PublicationTest.test('retry ogłoszenia zachowuje aliasy, minimum ID i różnych autorów') do

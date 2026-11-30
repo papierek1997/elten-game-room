@@ -1,0 +1,105 @@
+{
+  "source": "games/blackjack_dice.rb",
+  "sections": [
+    {
+      "id": "play",
+      "title": {
+        "en": "Rolling and scoring"
+      },
+      "paragraphs": [
+        {
+          "en": "Press Space on your turn to roll and add the result to your total. Roll two dice below 16 and one from 16 onward. You can roll again or select Keep your total and press Enter. Reaching 21 or going over ends your turn; if you go over, you cannot win the round."
+        },
+        {
+          "en": "After every player has had a turn, the best total up to 21 earns a point, or two for exactly 21. No one scores if the best total is tied or everyone goes over. A different player starts each round. The first to the agreed target wins; the default is ten points."
+        },
+        {
+          "en": "You can choose to use only one die throughout the game in the table settings."
+        }
+      ]
+    },
+    {
+      "id": "chips",
+      "title": {
+        "en": "Playing for chips"
+      },
+      "paragraphs": [
+        {
+          "en": "Choose Virtual chips under Round settlement when creating the table to bet before rolling. Set the starting balance, opening stake and number of rounds instead of a points target."
+        },
+        {
+          "en": "The best total up to 21 wins the pot, with ties sharing it. Extra indivisible chips go to tied players in round order. You can win at most your own stake from each other player. Any amount no one matched is returned, and bets in a pot with no eligible total up to 21 are also returned."
+        },
+        {
+          "en": "A player with no chips after settlement is out. The match ends at the round limit or when fewer than two players have chips. Highest balance wins; equal highest balances draw."
+        }
+      ]
+    },
+    {
+      "id": "betting",
+      "title": {
+        "en": "Betting before rolling"
+      },
+      "paragraphs": [
+        {
+          "en": "Each player pays an opening stake, normally ten chips. If you cannot cover the table’s opening stake, you put in what you have. Players then bet in turn."
+        },
+        {
+          "en": "Press C to check if you owe nothing or call to match the bet. F folds: you leave the round and give up what you have paid. A puts in all your chips. You stay in the round but cannot bet again."
+        },
+        {
+          "en": "To raise, press R and enter how much higher the bet should be. Any amount you need to call is added to your payment. The first raise is at least one chip; later raises must match the last full raise. A smaller all-in does not let a player who already acted raise again unless the smaller increases together make a full raise."
+        },
+        {
+          "en": "Betting ends when one player remains or everyone still in the round with chips has responded and matched the bet."
+        },
+        {
+          "en": "Players who did not fold now roll. If only one player remains, they win the pot without rolling."
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "title": {
+        "en": "Keyboard shortcuts"
+      },
+      "paragraphs": [
+        {
+          "en": "Space: roll"
+        },
+        {
+          "en": "C: read the current total when rolling; check or call when betting"
+        },
+        {
+          "en": "D: read the last roll"
+        },
+        {
+          "en": "S: read scores or balances"
+        },
+        {
+          "en": "T: read the current turn"
+        },
+        {
+          "en": "F: fold in betting"
+        },
+        {
+          "en": "A: go all-in"
+        },
+        {
+          "en": "R: roll the dice or raise, depending on the phase"
+        },
+        {
+          "en": "B: raise when betting"
+        }
+      ]
+    }
+  ],
+  "option_chapters": {
+    "variant": "play",
+    "score_limit": "play",
+    "scoring": "chips",
+    "starting_chips": "chips",
+    "stake": "betting",
+    "round_limit": "chips"
+  }
+}

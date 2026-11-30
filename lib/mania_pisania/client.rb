@@ -20,13 +20,14 @@ module GameRoomTyping
   class Client
     using GameRoomLocalization::Translations
 
-    def initialize(program, game, clock: -> { Process.clock_gettime(Process::CLOCK_MONOTONIC) }, checkpoint_vault: nil, progress_factory: nil, **_services)
+    def initialize(program, game, clock: -> { Process.clock_gettime(Process::CLOCK_MONOTONIC) }, checkpoint_vault: nil, progress_factory: nil, transport: nil, **_services)
       @program, @game, @clock = program, game, clock
+      @transport = transport
       @ui_thread = Thread.current
       @progress_factory = progress_factory || ->(**options, &block) { GameRoomRealtime::Progress.new(**options, &block) }
       @library = TextLibrary.new(program)
       @settings = Settings.new(program)
-      @feedback = ErrorFeedback.new(program, @settings, speech: ->(text) { announce(text) })
+      @feedback = ErrorFeedback.new(program, @settings, speech: ->(text) { announce(text, stop: !@input_echo) })
       @round = nil
       @checkpoint_vault = checkpoint_vault
     end
@@ -82,8 +83,10 @@ module GameRoomTyping
           'save_id' => @replay.state[:saving][:id], 'checkpoint' => checkpoint})
         return {'typing_checkpoint' => checkpoint}
       end
-      if @shared_text_parts && @replay&.state&.[](:phase) == :setup && @viewer.to_s.casecmp?(@replay.state[:owner].to_s)
-        return {'typing_text_parts' => @shared_text_parts}
+      if @shared_text_parts && shared_text_pending?(@replay)
+        state = @replay.state
+        part = @shared_text_parts[SharedText.next_index(state[:text_transfer], @shared_text_parts.first)]
+        return {'typing_text_part' => {'session_id' => @session_id, 'owner' => state[:owner], 'round' => state[:round], 'part' => part}} if part
       end
       return {'typing_result' => @blocked_result} if @blocked_result && !@result_confirmed && !@result_error
       return {} unless @practice&.result && !@result_error && !@result_confirmed
@@ -106,13 +109,13 @@ module GameRoomTyping
         queue_save_action('save_resume', replay.state[:saving][:id])
       end
       if replay.state[:phase] == :setup && SharedText.required?(replay.state[:options], replay.players, owner: replay.state[:owner]) && !replay.state[:shared_text]
-        identity = [replay.state[:round], replay.state[:owner]]
-        if !covered? && viewer.casecmp?(replay.state[:owner]) && @shared_text_prompted != identity
-          @shared_text_prompted = identity
-          choose_shared_text
-        end
+        prepare_shared_text(replay) if shared_text_pending?(replay)
         return
       end
+      @shared_text_parts = nil
+      @shared_text_preparation_error = nil
+      @deferred_shared_text = false
+      @shared_limits_retry_at = nil
       @result_confirmed = replay.state[:results].keys.any? { |name| name.casecmp?(viewer) }
       synchronize_save_pause
       return unless replay.state[:phase] == :active && !@result_confirmed && replay.players.any? { |name| name.casecmp?(viewer) }
@@ -124,7 +127,9 @@ module GameRoomTyping
       # Picking/pasting a private text belongs to the visible game, never to
       # the active UI bridge while the player is reading Messages or the forum.
       options = replay.state[:options]
-      @word_bank = WordBank.for_options(options) unless @word_bank&.language == options.fetch('word_language', 'pl')
+      unless @word_bank&.language == options.fetch('word_language', 'pl')
+        @word_bank = WordBank.for_options(options)
+      end
       return if covered? && options['variant'] == 'free' && %w[local pasted].include?(options['text']) &&
         !replay.state[:shared_text] && !(@restored_session && @restore_round == replay.state[:round])
 
@@ -203,6 +208,7 @@ module GameRoomTyping
     def attach_view(form, surface)
       detach_view
       return unless surface.is_a?(GameSurfaces::TypingSurface)
+      @ui_thread = Thread.current
       @form, @surface = form, surface
       surface.on_character = method(:input)
       surface.on_command = method(:command)
@@ -225,7 +231,18 @@ module GameRoomTyping
     end
 
     def frame(background: false)
-      return if @presenting || @closed || !@practice
+      return if @presenting || @closed
+      if @shared_limits_retry_at && @clock.call >= @shared_limits_retry_at && shared_text_pending?(@replay)
+        prepare_shared_text(@replay)
+      end
+      if @deferred_shared_text && !background && !covered? && shared_text_pending?(@replay)
+        prepare_shared_text(@replay)
+      end
+      if @shared_text_preparation_error && !background && !covered?
+        message, @shared_text_preparation_error = @shared_text_preparation_error, nil
+        alert(message)
+      end
+      return unless @practice
       @background_frame = background
       complete_prompt unless speech_pending?
       @practice.tick
@@ -240,6 +257,7 @@ module GameRoomTyping
 
     def input(character)
       return if !@practice || @practice.paused? || @practice.finished? || @result_confirmed || @presenting
+      return if @practice.braille? && !SixKeyChord.input?(character)
       @input_echo = echo_input(character)
       complete_prompt # A fresh key intentionally interrupts the word prompt.
       @practice.input(character)
@@ -255,10 +273,6 @@ module GameRoomTyping
     end
 
     def command(command)
-      if command == 'typing_choose_text'
-        return choose_shared_text if @replay&.state&.[](:phase) == :setup && @viewer.to_s.casecmp?(@replay.state[:owner].to_s)
-        return
-      end
       return unless @practice && !@practice.paused?
       case command
       when 'typing_spell' then present_help { @practice.spell }
@@ -329,7 +343,15 @@ module GameRoomTyping
 
     def show_settings
       texts = Button.new(_('Local texts and progress'))
-      table = Button.new(_('Braille table'))
+      labels = BrailleCatalog.labels
+      tables = BrailleCatalog::FILES.keys.select { |id| BrailleCatalog.visible?(id) }.map { |id| [id, labels.fetch(id)] }
+      current_table = @settings['braille_table']
+      unless BrailleCatalog::FILES.key?(current_table)
+        tables << [current_table, _('Local Liblouis table') + ': ' + File.basename(current_table)]
+      end
+      tables << [nil, _('Local Liblouis table')]
+      table = ListBox.new(tables.map { |_id, label| GameRoomContent.utf8(label) }, header: _('Braille table'),
+        index: tables.index { |id, _label| id == current_table } || 0, quiet: true)
       speech = CheckBox.new(_('Announce typing errors with speech'), checked: @settings['error_speech'])
       sounds = CheckBox.new(_('Announce typing errors with sounds'), checked: @settings['error_sounds'])
       # Native Elten settings use descending percentage lists: Up increases
@@ -340,17 +362,33 @@ module GameRoomTyping
         header: _('Typing echo during the game'), index: Settings::ECHO_MODES.index(@settings['typing_echo']), quiet: true)
       save, cancel = Button.new(_('Save')), Button.new(_('Cancel'))
       form = GameRoomUI::Form.new([table, speech, sounds, volume, echo, texts, save, cancel], program: @program, quiet: true)
-      form.cancel_button = cancel
+      form.accept_button, form.cancel_button = save, cancel
       texts.on(:press) { choose_text(select: false); texts.focus }
-      table.on(:press) { choose_braille_table; table.focus }
       save.on(:press) do
+        translator = nil
         begin
-          @settings.save('error_speech' => speech.checked, 'error_sounds' => sounds.checked,
+          value = tables.fetch(table.index).first || choose_local_braille_table
+          unless value
+            form.index = 0
+            table.focus
+            next
+          end
+          table_changed = value != @settings['braille_table']
+          if table_changed
+            translator = LibLouis.discover(program: @program)
+            translator.table_path(value)
+          end
+          @settings.save('braille_table' => value, 'error_speech' => speech.checked, 'error_sounds' => sounds.checked,
             'music_volume' => 100 - volume.index, 'typing_echo' => Settings::ECHO_MODES.fetch(echo.index))
+          @practice&.select_braille_table(value) if table_changed
           @music&.update_volume
           form.resume
+        rescue BrailleUnavailable, Fiddle::DLError => exception
+          alert(_('Braille is unavailable: %{reason}') % {reason: GameRoomContent.utf8(exception.message)})
         rescue IOError, SystemCallError
           alert(_('Could not save typing settings.'))
+        ensure
+          translator&.close
         end
       end
       cancel.on(:press) { form.resume }
@@ -386,12 +424,18 @@ module GameRoomTyping
     end
 
     def echo_input(character)
-      return false if @practice.braille?
       mode = @settings.typing_echo
       text = if character == ' '
         @practice.buffer if %w[words characters_and_words].include?(mode)
       elsif %w[characters characters_and_words].include?(mode)
         character == "\b" ? (@practice.buffer[-1] if @practice.free?) : character
+      end
+      text = if text.to_s.empty?
+        # A rejected cell never enters the word stream's buffer. Even word-only
+        # echo must identify its points at the failed key, before it is lost.
+        @practice.undefined_braille_echo(character) if mode == 'words'
+      else
+        @practice.echo_text(text, character: character)
       end
       return false if text.to_s.empty?
       # Speak now, before input can generate a new word prompt. Queue behind
@@ -457,29 +501,58 @@ module GameRoomTyping
       end
     end
 
-    def choose_shared_text
-      return unless SharedText.required?(@replay.state[:options], @replay.players, owner: @replay.state[:owner])
-      options = @replay.state[:options]
-      if TextSelection.descriptor(options)
-        item = TextSelection.resolve(options, @library)
-        unless item
-          alert(_('The selected text is no longer available on this computer. Choose it again in the table settings before starting.'))
-          return
-        end
+    def shared_text_pending?(replay)
+      state = replay.state
+      state[:phase] == :setup && !state[:shared_text] && @viewer.to_s.casecmp?(state[:owner].to_s) &&
+        SharedText.required?(state[:options], replay.players, owner: state[:owner])
+    end
+
+    def prepare_shared_text(replay)
+      state = replay.state
+      options = state[:options]
+      descriptor = TextSelection.descriptor(options)
+      identity = [state[:round], state[:owner], options['text'], descriptor]
+      return if @shared_text_prepared == identity
+      return if @shared_limits_retry_at && @clock.call < @shared_limits_retry_at
+      limits = @transport&.game_action_limits(@table_id) || {}
+      unless limits.key?('max_stack_entry_bytes') && limits.key?('max_stack_entries')
+        # An unpopulated membership cache is not a rejection of this text.
+        # Recheck the local cache on the existing UI clock; no network poll.
+        @shared_limits_retry_at = @clock.call + 0.5
+        return
+      end
+      @shared_limits_retry_at = nil
+      # An already selected text needs no dialog and can be staged before the
+      # game form attaches. Only legacy tables can still require a picker.
+      if !descriptor && covered?
+        @deferred_shared_text = true
+        return
+      end
+      @deferred_shared_text = false
+      @shared_text_prepared = identity
+      @shared_text_parts = nil
+      @shared_text_preparation_error = nil
+      item = if descriptor
+        TextSelection.resolve(options, @library) || raise(TextSelection::Unavailable)
       else
         id = if options['text'] == 'pasted'
           TextImportDialog.new(@program, @library, paste_only: true).wait
         else
           choose_text
         end
-        item = id && @library.fetch(id)
+        id && @library.fetch(id)
       end
-      return unless item
-      if item['text'].bytesize > SharedText::MAX_BYTES
-        alert(_('Maximum text size: %{bytes} UTF-8 bytes (1000 kB).') % {bytes: SharedText::MAX_BYTES})
-        return
+      current = @replay.state
+      if item && shared_text_pending?(@replay) && current.values_at(:round, :owner, :options) == state.values_at(:round, :owner, :options)
+        packet = {session_id: @session_id, actor: replay.players.first}
+        @shared_text_parts = SharedText.parts(item, game_id: @game.id, round: state[:round], packet: packet, limits: limits)
       end
-      @shared_text_parts = SharedText.parts(item)
+    rescue ArgumentError => error
+      @shared_text_preparation_error = if error.is_a?(TextSelection::Unavailable)
+        _('The selected text is no longer available on this computer. Choose it again in the table settings before starting.')
+      else
+        GameRoomContent.utf8(error.message)
+      end
     end
 
     def present_help
@@ -523,7 +596,7 @@ module GameRoomTyping
         @music = nil
         GameRoomSounds.play(@program, 'typing_endgame')
       end
-      @surface&.present(buffer: @practice.buffer, braille: @practice.braille?) unless background || covered?
+      @surface&.present(buffer: @practice.display_buffer, braille: @practice.braille?) unless background || covered?
       if @focus_round && !background && !covered? && @focus_round == @round && @surface&.spec&.enabled && @surface.spec.round == @round
         target = @surface.fields.first
         index = @form&.fields&.index(target)
@@ -578,28 +651,6 @@ module GameRoomTyping
       end
       TextLibraryDialog.new(@program, @library, on_reset: reset,
         alert: ->(text) { alert(text) }, confirm: ->(text) { confirm(text) }).wait(select: select)
-    end
-
-    def choose_braille_table
-      translator = LibLouis.discover(program: @program)
-      tables = translator.tables.select { |id, _label, _path| BrailleCatalog.visible?(id) }
-      selected = nil
-      list = ListBox.new(tables.map { |_id, label, _path| GameRoomContent.utf8(label) } + [_('Local Liblouis table')],
-        header: _('Braille table'), index: tables.index { |id, _label, _path| id == @settings['braille_table'] } ||
-          tables.index { |id, _label, _path| id == BrailleCatalog.default(Languages.visible.first) } || 0, quiet: true)
-      close = Button.new(_('Cancel'))
-      form = GameRoomUI::Form.new([list, close], program: @program, quiet: true)
-      form.cancel_button = close
-      list.on(:select) { selected = list.index; form.resume }
-      close.on(:press) { form.resume }
-      form.wait
-      return if selected == nil
-      value = tables[selected] ? tables[selected][0] : choose_local_braille_table
-      return unless value
-      translator.table_path(value)
-      @settings.save('braille_table' => value)
-    rescue BrailleUnavailable, Fiddle::DLError, IOError, SystemCallError => exception
-      alert(_('Braille is unavailable: %{reason}') % {reason: exception.message})
     end
 
     def choose_local_braille_table

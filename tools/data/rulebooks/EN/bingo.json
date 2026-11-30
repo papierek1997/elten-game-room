@@ -1,0 +1,91 @@
+{
+  "source": "games/bingo.rb",
+  "sections": [
+    {
+      "id": "aim",
+      "title": {
+        "en": "Tickets and goals"
+      },
+      "paragraphs": [
+        {
+          "en": "Each player gets one ticket and hears the same calls. The default game uses 90 balls. It plays for one complete row, then two rows, then a full ticket. The first full ticket wins; players who complete it on the same call share the win."
+        },
+        {
+          "en": "Use the arrows to inspect your ticket. By default, numbers are marked as they are called and the game announces winners automatically. Numbers are not repeated. L reads the last ball; D opens the list of called numbers."
+        }
+      ]
+    },
+    {
+      "id": "marking",
+      "title": {
+        "en": "Manual marking"
+      },
+      "paragraphs": [
+        {
+          "en": "In a manual game, move to a called number with the arrows and press Enter to mark it. You can also press M and type the number. A number called earlier may still be marked."
+        },
+        {
+          "en": "Press B if your marks complete the pattern. Otherwise press R when you have finished marking. The next ball waits for everyone. Claims on the same ball are checked together; pressing B faster does not break a tie."
+        },
+        {
+          "en": "After a line or two-line win in 90-ball bingo, check the next goal. If you already have that pattern, claim it on the same ball; otherwise press R again. If there are no balls left and nobody claims the final pattern, the game draws."
+        }
+      ]
+    },
+    {
+      "id": "variants",
+      "title": {
+        "en": "Bingo variants"
+      },
+      "paragraphs": [
+        {
+          "en": "When creating the table, you can change the interval between automatic calls. The default is five seconds."
+        },
+        {
+          "en": "- 90 balls: three rows with five numbers in each, spread across nine columns. The one- and two-row winners are announced on the way; the full ticket decides the game."
+        },
+        {
+          "en": "- 75 balls: five rows and five columns, B, I, N, G and O. The free centre counts from the start."
+        },
+        {
+          "en": "- 80 balls: four rows and four columns. In the 75- and 80-ball games, choose a row, column or diagonal, four corners, or a full ticket."
+        },
+        {
+          "en": "- 30 balls: three rows and three columns, with no free space. A full ticket wins."
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "title": {
+        "en": "Keyboard shortcuts"
+      },
+      "paragraphs": [
+        {
+          "en": "L: read the last ball"
+        },
+        {
+          "en": "D: browse called numbers"
+        },
+        {
+          "en": "Enter on a ticket: mark a number in manual mode"
+        },
+        {
+          "en": "M: enter a number to mark"
+        },
+        {
+          "en": "B: claim bingo"
+        },
+        {
+          "en": "R: finish marking"
+        }
+      ]
+    }
+  ],
+  "option_chapters": {
+    "variant": "variants",
+    "pattern": "variants",
+    "marking": "marking",
+    "ball_interval": "marking"
+  }
+}
