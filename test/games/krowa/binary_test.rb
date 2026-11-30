@@ -55,7 +55,7 @@ windows = 0
   end
 end
 repository = GameRoomKrowa::WordRepository.default
-raise "Noun entries lost or duplicated" unless repository.words.length == 85_069 && repository.words.uniq.length == 85_069
+raise "Noun entries lost or duplicated" unless repository.words.length == 85_158 && repository.words.uniq.length == 85_158
 raise "Polish nouns corrupted" unless repository.include?("żółć")
 %w[łam zacios zaciosy prosię silnia silnie afro szmat ksero
   szamanka szamanki sokownik sokowniki geomanta geomantka geomanci geomantki
@@ -68,7 +68,8 @@ raise "Polish nouns corrupted" unless repository.include?("żółć")
   raise "Added noun missing from binary dictionary: #{word}" unless repository.include?(word)
 end
 %w[alias aliasy podolog podolodzy podolożka podolożki wibrys wibrysy kodek kodeki polik poliki kebab kebaby
-  tonik włam włamy funk kuluar schód zmywarka zmywarki bankomat bankomaty baner banery kofta kofty kilt kilty ploter plotery skaner skanery toner tonery ociekacz ociekacze].each do |word|
+  tonik włam włamy funk kuluar schód zmywarka zmywarki bankomat bankomaty baner banery kofta kofty kilt kilty ploter plotery skaner skanery toner tonery ociekacz ociekacze
+  cudowanie potomkini filament graczka rzęch podpłomyki szakszuka łazanka steki jaglanki basmati].each do |word|
   raise "Requested noun missing from binary dictionary: #{word}" unless repository.include?(word)
 end
 %w[cytacik cytaciki owocek owocki quiz quizy hiszpański fractocumulus volvo divertimento].each do |word|
