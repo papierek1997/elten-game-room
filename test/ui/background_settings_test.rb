@@ -57,4 +57,34 @@ GameRoomTestLocalization.use_language('en')
 updated = screen.wait
 raise 'Missing background blocked unrelated settings' unless updated && updated['background_music']['game'] == values['background_music']['game']
 raise 'Audio stream is not shared by the application runtime' unless EltenGameRoom.allocate.background_music.equal?(EltenGameRoom.background_music)
+
+class FirstMusicOfferFixture < EltenGameRoom
+  attr_accessor :saved, :answer, :events
+
+  def self.game_music_pack
+    Struct.new(:installed?).new(false)
+  end
+
+  def prepare_game_room_update(*); false; end
+  def game_room_settings; saved; end
+  def update_game_room_settings; yield saved; end
+  def download_game_music; events << :download; end
+
+  def confirm(message)
+    raise 'Download size missing from the first-launch offer' unless message.include?('84 MB')
+    events << :offer
+    yield if answer
+  end
+end
+
+[false, true].each do |answer|
+  saved, events = {}, []
+  2.times do
+    first_run = FirstMusicOfferFixture.allocate
+    first_run.saved, first_run.answer, first_run.events = saved, answer, events
+    GameRoomSingleInstance.enter(first_run, :program_main, []) { events << :open }
+  end
+  expected = answer ? %i[offer download open open] : %i[offer open open]
+  raise 'First-launch offer did not respect or remember the answer' unless events == expected
+end
 puts "Background settings: two independent native file selectors, MIDI filters, Save/Cancel, encoding and #{checks[:forms]} EN/PL/RU focus checks passed."

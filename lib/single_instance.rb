@@ -68,6 +68,7 @@ module GameRoomSingleInstance
         if program.respond_to?(:prepare_game_room_update, true) && program.__send__(:prepare_game_room_update, method, arguments)
           return true
         end
+        program.__send__(:offer_game_music) if program.respond_to?(:offer_game_music, true)
         # Direct table entries bypass the ordinary lobby loop. Give them the
         # same table-switch boundary as normal launches and invitations.
         switched = catch(:game_room_table_switch) { [:completed, yield] }

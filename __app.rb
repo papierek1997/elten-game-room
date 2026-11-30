@@ -188,6 +188,7 @@ require_relative "lib/game_sounds"
 require_relative "lib/game_room_preferences"
 require_relative "lib/volume_settings"
 require_relative "lib/background_music"
+require_relative "lib/game_music_pack"
 require_relative "lib/game_room_widget"
 require_relative "lib/game_teams"
 require_relative "lib/game_bots"
@@ -363,7 +364,11 @@ class EltenGameRoom < Program
 
   def self.background_music
     @background_music ||= GameRoomBackgroundMusic.new(settings: method(:normalized_settings),
-      register: ->(music) { manage(music) })
+      register: ->(music) { manage(music) }, downloaded_track: ->(id) { game_music_pack.track(id) })
+  end
+
+  def self.game_music_pack
+    @game_music_pack ||= GameRoomMusicPack.new(data_path("game-music/#{GameRoomMusicPack::VERSION}"))
   end
 
   def background_music
@@ -2941,6 +2946,34 @@ class EltenGameRoom < Program
     result
   end
 
+  def offer_game_music
+    return if @game_music_offered || game_room_settings["game_music_offered"] == true
+    @game_music_offered = true
+    return if self.class.game_music_pack.installed?
+    download = false
+    confirm(GameRoomContent.utf8(_("Would you like to download the optional game soundtracks (about 84 MB)?"))) { download = true }
+    update_game_room_settings { |state| state["game_music_offered"] = true }
+    download_game_music if download
+  rescue IOError, SystemCallError => error
+    Log.warning("Game soundtrack offer: #{error.class}: #{error.message}") if defined?(Log)
+  end
+
+  def download_game_music
+    pack = self.class.game_music_pack
+    title = GameRoomContent.utf8(_("Download game soundtracks"))
+    result = EltenAPI::Tasks.run(title: title, cancellable: true, timeout: 300, show_after: 0.3) do |progress, token|
+      pack.installed? ? :installed : pack.install(progress, token)
+    end
+    return unless result
+    background_music.update(retry_failed: true)
+    alert(GameRoomContent.utf8(result == :installed ? _("Game soundtracks are already installed.") : _("Game soundtracks are ready.")))
+  rescue EltenAPI::Tasks::Cancelled
+    nil
+  rescue StandardError, LoadError => error
+    Log.warning("Game soundtrack download: #{error.class}: #{error.message}") if defined?(Log)
+    alert(GameRoomContent.utf8(_("The game soundtracks could not be downloaded. You can try again in Sound settings.")))
+  end
+
   def pong_preferences
     @pong_preferences ||= GameRoomPong::Preferences.normalize(game_room_settings['pong']).freeze
   end
@@ -3238,7 +3271,7 @@ class EltenGameRoom < Program
       table_watch_available: false, table_watch_loader: preferences_loader,
       table_watch_unavailable: -> { server_feature_unavailable_message(:subscriptions) },
       preset_editor: ->(entry) { edit_table_preset(entry) },
-      preset_writer: ->(slot, entry) { save_table_preset(slot, entry) })
+      preset_writer: ->(slot, entry) { save_table_preset(slot, entry) }, music_downloader: method(:download_game_music))
     updated = screen.wait
     return if updated == nil
 

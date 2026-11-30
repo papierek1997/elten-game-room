@@ -1,0 +1,100 @@
+require 'net/http'
+require 'tmpdir'
+require_relative '../../lib/game_music_pack'
+require_relative '../../tools/support/release_files'
+
+root = File.expand_path('../..', __dir__)
+relative = "optional/game-music/#{GameRoomMusicPack::VERSION}"
+source = File.join(root, relative)
+files = GameRoomMusicManifest::FILES
+raise 'Soundtrack manifest and directory differ' unless Dir.children(source).sort == files.keys.sort
+bundled = files.keys.any? do |name|
+  GameRoomReleaseFiles.allowed?("#{relative}/#{name}")
+end
+raise 'Optional files are eligible for the installer' if bundled
+files.each do |name, (size, digest)|
+  path = File.join(source, name)
+  raise "Wrong published data for #{name}" unless File.size(path) == size && Digest::SHA256.file(path).hexdigest == digest
+end
+
+class FixtureResponse
+  def initialize(path, corrupt)
+    @path, @corrupt = path, corrupt
+  end
+
+  def code; '200'; end
+
+  def read_body
+    File.open(@path, 'rb') do |file|
+      while (chunk = file.read(64 * 1024))
+        chunk.setbyte(0, chunk.getbyte(0) ^ 1) if @corrupt
+        yield chunk
+      end
+    end
+  end
+end
+
+class FixtureHTTP
+  attr_accessor :max_retries, :corrupt
+  attr_reader :requests
+
+  def initialize(source)
+    @source = source
+    @requests = []
+  end
+
+  def request(request)
+    name = File.basename(request.path)
+    raise 'Unexpected download path' unless request.path == "#{GameRoomMusicPack::REMOTE_PATH}/#{name}"
+    @requests << name
+    yield FixtureResponse.new(File.join(@source, name), name == corrupt)
+  end
+end
+
+http = FixtureHTTP.new(source)
+Net::HTTP.define_singleton_method(:start) do |host, port, use_ssl:, **_options, &stream|
+  raise 'Downloads must use HTTPS' unless host == 'raw.githubusercontent.com' && port == 443 && use_ssl
+  stream.call(http)
+end
+
+progress = Object.new
+last_progress = nil
+progress.define_singleton_method(:update) { |bytes, **_options| last_progress = bytes }
+token = Object.new
+cancel_after = files.values.first.first + 1
+cancelled = Class.new(StandardError)
+token.define_singleton_method(:raise_if_cancelled!) do
+  raise cancelled if cancel_after && last_progress && last_progress >= cancel_after
+end
+
+Dir.mktmpdir do |directory|
+  pack = GameRoomMusicPack.new(directory)
+  begin
+    pack.install(progress, token)
+    raise 'Download ignored cancellation'
+  rescue cancelled
+    raise 'A partial pack was offered to the player' if pack.track('uno')
+    raise 'Cancellation published a partial file' unless Dir.children(directory) == [files.keys.first]
+  end
+
+  cancel_after = nil
+  http.requests.clear
+  http.corrupt = files.keys[1]
+  begin
+    pack.install(progress, token)
+    raise 'Download accepted corrupt bytes'
+  rescue IOError => error
+    raise unless error.message.include?('checksum mismatch')
+    raise 'A corrupt file was published' if File.exist?(File.join(directory, http.corrupt))
+  end
+
+  http.requests.clear
+  http.corrupt = nil
+  pack.install(progress, token)
+  raise 'Retry downloaded a verified file again' unless http.requests == files.keys.drop(1)
+  raise 'Download failed to report completion' unless last_progress == GameRoomMusicPack::TOTAL_BYTES
+  raise 'Fresh runtime could not find downloaded music' unless GameRoomMusicPack.new(directory).track('uno') == File.join(directory, 'uno.opus')
+  raise 'Unknown games must not select arbitrary paths' if pack.track('../uno')
+end
+
+puts 'Game soundtracks: published data, installer exclusion, cancellation, integrity and partial download retry passed.'

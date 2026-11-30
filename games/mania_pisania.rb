@@ -24,6 +24,7 @@ module GameRoomGames
     def minimum_players; 1; end
     def maximum_players; 8; end
     def background_client?; true; end
+    def room_background_music?(replay); replay.state.dig(:options, 'variant') != 'survival'; end
     def shortcut_features; []; end
     def content_language_option_key; 'word_language'; end
 
