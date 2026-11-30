@@ -24,6 +24,7 @@ module GameRoomGames
     def minimum_players; 1; end
     def maximum_players; 8; end
     def background_client?; true; end
+    def supports_leaderboards?; true; end
     def shortcut_features; []; end
     def content_language_option_key; 'word_language'; end
 
@@ -133,6 +134,11 @@ module GameRoomGames
     def build_client(program, **services)
       require_relative '../lib/mania_pisania/client'
       GameRoomTyping::Client.new(program, self, **services)
+    end
+
+    def build_leaderboard_client(program, server_tables: nil, **_services)
+      require_relative '../lib/mania_pisania/survival_rankings_screen'
+      GameRoomTyping::SurvivalRankingsScreen.new(program, server_tables: server_tables)
     end
 
     def personal_settings_label; _('Typing Mania settings'); end
