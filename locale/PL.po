@@ -11367,6 +11367,10 @@ msgstr "Podczas tworzenia stołu wybierz Classic albo Arcade z listy Tryb gry. D
 msgid "Choose Classic or Coinchée when creating the table. Coinchée normally deals all eight cards before bidding. The five-card option instead uses two-stage dealing: the upcard goes to the winning bidder and hands are completed afterwards, but the upcard does not restrict the choice of trumps."
 msgstr "Przy tworzeniu stołu wybierz klasyczne Belote albo Coinchée. W Coinchée domyślnie dostajesz od razu osiem kart. Opcja pięciu kart włącza rozdawanie w dwóch etapach: odkryta karta trafia do zwycięzcy licytacji, a pozostałe karty rozdaje się po niej. Odkryta karta nie ogranicza tu wyboru atutu."
 
+#: games/generated/rulebooks/cribbage.rb:13
+msgid "Choose Go if no card fits. Skip players who passed or have no cards. If nobody can play, the last player to play scores one and the total resets. Reaching 31 scores two instead. The next player with cards leads."
+msgstr ""
+
 #: games/generated/rulebooks/cribbage.rb:12
 msgid "Choose Go when none of your cards fits. The other player may keep playing. When neither can continue, the last player to lay a card scores one and the total resets to zero. Reaching exactly 31 gives two points instead. After the reset, the other player leads if they still have cards."
 msgstr "Wybierz Pas, gdy żadna twoja karta nie mieści się w limicie. Druga osoba może dalej zagrywać. Gdy obie nie mogą już dołożyć, gracz, który położył ostatnią kartę, dostaje punkt, a suma wraca do zera. Dokładnie 31 daje zamiast tego dwa punkty. Po wyzerowaniu zaczyna druga osoba, jeśli ma jeszcze karty."
@@ -12937,6 +12941,10 @@ msgstr "Nie udało się zapisać ustawień pisania."
 msgid "Could not save typing texts."
 msgstr "Nie udało się zapisać tekstów."
 
+#: games/generated/rulebooks/cribbage.rb:16
+msgid "Count all hands in seating order after the dealer, then the crib. Include the starter. Each combination totalling 15 and each pair score two. Each longest run of at least three scores one per card. A flush scores one per matching card when all hand cards match. In the crib the starter must also match. A jack matching the starter's suit adds one."
+msgstr ""
+
 #: games/duck_racing_support/presentation.rb:55 games/generated/rulebooks/duck_racing.rb:83
 msgid "Count the ducks"
 msgstr "Policz kaczki"
@@ -13138,6 +13146,10 @@ msgstr "Cribbage"
 #: games/generated/rulebooks/cribbage.rb:10
 msgid "Cribbage is for two players. Be the first to reach 121 points. Each deal gives you six cards; select two with Enter to put them in the crib, a separate four-card hand that will score for the dealer. The dealer changes after each deal."
 msgstr "W Cribbage grają dwie osoby. Wygrywa ta, która pierwsza zdobędzie 121 punktów. Dostajesz sześć kart. Wybierz dwie Enterem, aby odłożyć je do cribu, czyli osobnego czterokartowego układu, który zapunktuje dla rozdającego. Po każdym rozdaniu rozdaje druga osoba."
+
+#: games/generated/rulebooks/cribbage.rb:10
+msgid "Cribbage is for two to six players. The first player or team to reach the table's point target wins. In the table settings, enter a positive number under Points to win. The default is 121. The deal rotates after each hand, and the crib scores for the dealer."
+msgstr ""
 
 #: games/kosciane.rb:205
 msgid "Cross out %{category}"
@@ -26225,6 +26237,10 @@ msgstr "Naciśnij Enter, żeby rzucić kością."
 msgid "Press Enter to roll. To keep your result, select Save result with Down and press Enter."
 msgstr "Enter rzuca kośćmi. Aby zapisać wynik, wybierz strzałką w dół „Zapisz wynik” i naciśnij Enter."
 
+#: games/generated/rulebooks/cribbage.rb:17
+msgid "Press Enter to submit the score. If it is wrong, the next opponent receives the difference and you receive at most the correct score. In a six-player game each hand and the crib have five cards plus the starter, and the maximum claim is 39."
+msgstr ""
+
 #: games/taboo_ui.rb:60
 msgid "Press Enter when everyone is ready."
 msgstr "Naciśnij Enter, gdy wszyscy będą gotowi."
@@ -29324,6 +29340,10 @@ msgstr "Liczba kolumn"
 msgid "Score every word formed in the move. New letter bonuses apply first, then word multipliers; multiple word multipliers multiply. A shared letter scores in each word. Covered bonuses never apply again. A blank can activate a word bonus. Using seven rack tiles in one move adds 50 points after the other calculations."
 msgstr "Punkty przyznawane są za każde słowo utworzone w ruchu. Najpierw liczone są nowe premie literowe, potem mnożniki słowa; kilka mnożników słowa mnoży się przez siebie. Wspólna litera punktuje w każdym słowie. Zajęte wcześniej pola premiowe nie działają ponownie. Blank może uruchomić premię słowną. Wykorzystanie siedmiu płytek ze stojaka w jednym ruchu daje dodatkowe 50 punktów, doliczane na końcu."
 
+#: games/cribbage_support/cribbage_table.rb:20
+msgid "Score for card combinations and be the first to reach the target."
+msgstr "Punktuj za układy kart i jako pierwszy osiągnij cel."
+
 #: games/cribbage_support/cribbage_table.rb:19
 msgid "Score for card combinations and play to 121 points."
 msgstr "Zdobywaj punkty za zagrania i układy kart. Wygrywa osoba, która pierwsza zdobędzie 121 punktów."
@@ -32209,6 +32229,10 @@ msgstr "Drużyny trzyosobowe wymagają dokładnie sześciu graczy."
 #: games/scopa.rb:29 games/spades.rb:286
 msgid "Teams of two"
 msgstr "Drużyny dwuosobowe"
+
+#: games/generated/rulebooks/cribbage.rb:20
+msgid "Teams of two are available with four or six players; teams of three require six. Teammates share points and sit in alternating team order. Keep cards in your hand private."
+msgstr ""
 
 #: games/scopa.rb:41 games/spades.rb:366
 msgid "Teams of two require four or six players."
@@ -36962,6 +36986,10 @@ msgstr "Ujednolicono odmierzanie czasu w grach, zapisanych i wznawianych partiac
 msgid "Turn over cards and take your opponents' cards whenever yours is the highest."
 msgstr "Odkrywaj kolejne karty i zabieraj karty rywali, gdy twoja okaże się najwyższa."
 
+#: games/generated/rulebooks/cribbage.rb:12
+msgid "Turn up the starter after discards. A jack scores two for the dealer. Starting after the dealer, play one card at a time without exceeding 31. Aces count one, court cards ten, and other cards their face value."
+msgstr ""
+
 #: games/generated/rulebooks/reversi.rb:9
 msgid "Turn your opponent's discs into your own"
 msgstr "Zamieniaj pionki przeciwnika na swoje"
@@ -38611,6 +38639,10 @@ msgstr "Po osiągnięciu limitu odłożonych punktów należy dokończyć bież�
 msgid "When a new game starts, each player chooses Randomly or Manually. Randomly places and seals your whole fleet at once, using the selected fleet and the rule about ships touching. Choose Manually if you want to decide where each ship goes: only then does the placement board open. Your choice does not affect how your opponent arranges their fleet."
 msgstr "Po rozpoczęciu nowej partii każdy gracz wybiera Losowo albo Ręcznie. Losowo od razu rozstawia i zatwierdza całą twoją flotę, zgodnie z wybranym zestawem statków i zasadą ich stykania się. Wybierz Ręcznie, jeśli chcesz sam zdecydować, gdzie staną poszczególne okręty — dopiero wtedy otworzy się plansza do rozstawiania. Twój wybór nie wpływa na sposób ustawienia floty przeciwnika."
 
+#: games/generated/rulebooks/cribbage.rb:18
+msgid "When a played card scores, you hear a short cue. Reaching exactly 31 has its own sound. A third sound signals that all cards have been played and counting is about to begin."
+msgstr ""
+
 #: games/generated/rulebooks/monopoly.rb:16
 msgid "When a purchase becomes an auction"
 msgstr "Gdy zakup zamienia się w aukcję"
@@ -39111,6 +39143,10 @@ msgstr "Przy trzech graczach każdy dostaje siedem kart, a trzy pozostałe tworz
 
 #: games/generated/rulebooks/poker.rb:47
 msgid "With two pair, compare the higher pairs first, then the lower pairs if needed. With a full house, compare the three of a kind first, then the pair."
+msgstr ""
+
+#: games/generated/rulebooks/cribbage.rb:11
+msgid "With two players, deal six to each and discard two each. With three or four, deal five to each and discard one each. With three players, add a card from the deck to the crib. With five, deal four to the dealer and five to the others. With six, deal five to the dealer and six to the others. In the last two variants everyone except the dealer discards one."
 msgstr ""
 
 #: games/cash_auction/presentation.rb:13

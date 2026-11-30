@@ -11382,6 +11382,10 @@ msgstr "При создании стола выберите «Классику»
 msgid "Choose Classic or Coinchée when creating the table. Coinchée normally deals all eight cards before bidding. The five-card option instead uses two-stage dealing: the upcard goes to the winning bidder and hands are completed afterwards, but the upcard does not restrict the choice of trumps."
 msgstr "При создании стола выберите классический белот или куанш. В куанше обычно сразу раздают восемь карт. Опция пяти карт включает сдачу в два этапа: открытая карта достаётся победителю торгов, остальные карты раздаются после. Масть открытой карты здесь не ограничивает выбор козыря."
 
+#: games/generated/rulebooks/cribbage.rb:13
+msgid "Choose Go if no card fits. Skip players who passed or have no cards. If nobody can play, the last player to play scores one and the total resets. Reaching 31 scores two instead. The next player with cards leads."
+msgstr ""
+
 #: games/generated/rulebooks/cribbage.rb:12
 msgid "Choose Go when none of your cards fits. The other player may keep playing. When neither can continue, the last player to lay a card scores one and the total resets to zero. Reaching exactly 31 gives two points instead. After the reset, the other player leads if they still have cards."
 msgstr "Выберите Пас, если ни одна карта не укладывается в предел. Соперник может продолжить выкладывать карты. Когда оба больше не могут ходить, сыгравший последнюю карту получает одно очко, а сумма сбрасывается. Ровно 31 даёт вместо этого два очка. После сброса ходит другой игрок, если у него остались карты."
@@ -12952,6 +12956,10 @@ msgstr "Не удалось сохранить настройки печати."
 msgid "Could not save typing texts."
 msgstr "Не удалось сохранить тексты для печати."
 
+#: games/generated/rulebooks/cribbage.rb:16
+msgid "Count all hands in seating order after the dealer, then the crib. Include the starter. Each combination totalling 15 and each pair score two. Each longest run of at least three scores one per card. A flush scores one per matching card when all hand cards match. In the crib the starter must also match. A jack matching the starter's suit adds one."
+msgstr ""
+
 #: games/duck_racing_support/presentation.rb:55 games/generated/rulebooks/duck_racing.rb:83
 msgid "Count the ducks"
 msgstr "Посчитайте уток"
@@ -13153,6 +13161,10 @@ msgstr "Криббедж"
 #: games/generated/rulebooks/cribbage.rb:10
 msgid "Cribbage is for two players. Be the first to reach 121 points. Each deal gives you six cards; select two with Enter to put them in the crib, a separate four-card hand that will score for the dealer. The dealer changes after each deal."
 msgstr "В криббедж играют двое. Побеждает первый набравший 121 очко. Каждый получает шесть карт. Выберите две клавишей Enter и отложите их в криб — отдельную руку из четырёх карт, очки которой получит сдающий. После каждой сдачи сдающий меняется."
+
+#: games/generated/rulebooks/cribbage.rb:10
+msgid "Cribbage is for two to six players. The first player or team to reach the table's point target wins. In the table settings, enter a positive number under Points to win. The default is 121. The deal rotates after each hand, and the crib scores for the dealer."
+msgstr ""
 
 #: games/kosciane.rb:205
 msgid "Cross out %{category}"
@@ -26251,6 +26263,10 @@ msgstr "Нажмите Enter, чтобы бросить кубик."
 msgid "Press Enter to roll. To keep your result, select Save result with Down and press Enter."
 msgstr "Enter бросает кубики. Чтобы остановиться, выберите стрелкой вниз «Записать результат» и нажмите Enter."
 
+#: games/generated/rulebooks/cribbage.rb:17
+msgid "Press Enter to submit the score. If it is wrong, the next opponent receives the difference and you receive at most the correct score. In a six-player game each hand and the crib have five cards plus the starter, and the maximum claim is 39."
+msgstr ""
+
 #: games/taboo_ui.rb:60
 msgid "Press Enter when everyone is ready."
 msgstr "Нажмите Enter, когда все будут готовы."
@@ -29354,6 +29370,10 @@ msgstr "Число столбцов счёта"
 msgid "Score every word formed in the move. New letter bonuses apply first, then word multipliers; multiple word multipliers multiply. A shared letter scores in each word. Covered bonuses never apply again. A blank can activate a word bonus. Using seven rack tiles in one move adds 50 points after the other calculations."
 msgstr "Засчитывайте очки за каждое слово, составленное в ходе хода. Сначала применяются бонусы за новые буквы, затем множители слова; несколько множителей умножаются друг на друга. Общая буква засчитывается для каждого слова. Покрытые бонусы больше не применяются. Пустая клетка может активировать бонус слова. Использование всех семи плиток одной раздачи добавляет 50 очков после остальных расчётов."
 
+#: games/cribbage_support/cribbage_table.rb:20
+msgid "Score for card combinations and be the first to reach the target."
+msgstr "Набирайте очки за сочетания карт и достигните цели первыми."
+
 #: games/cribbage_support/cribbage_table.rb:19
 msgid "Score for card combinations and play to 121 points."
 msgstr "Получайте очки за комбинации и наберите 121 первым."
@@ -32244,6 +32264,10 @@ msgstr "Для команд по трое нужно ровно шесть иг�
 #: games/scopa.rb:29 games/spades.rb:286
 msgid "Teams of two"
 msgstr "Команды по двое"
+
+#: games/generated/rulebooks/cribbage.rb:20
+msgid "Teams of two are available with four or six players; teams of three require six. Teammates share points and sit in alternating team order. Keep cards in your hand private."
+msgstr ""
 
 #: games/scopa.rb:41 games/spades.rb:366
 msgid "Teams of two require four or six players."
@@ -37005,6 +37029,10 @@ msgstr "Таймеры, сохранённые и возобновлённые �
 msgid "Turn over cards and take your opponents' cards whenever yours is the highest."
 msgstr "Открывай карты и забирай карты соперников, когда твоя окажется самой старшей."
 
+#: games/generated/rulebooks/cribbage.rb:12
+msgid "Turn up the starter after discards. A jack scores two for the dealer. Starting after the dealer, play one card at a time without exceeding 31. Aces count one, court cards ten, and other cards their face value."
+msgstr ""
+
 #: games/generated/rulebooks/reversi.rb:9
 msgid "Turn your opponent's discs into your own"
 msgstr "Превратите фишки соперника в свои собственные"
@@ -38654,6 +38682,10 @@ msgstr "Когда общий итог счёта достигает лимит�
 msgid "When a new game starts, each player chooses Randomly or Manually. Randomly places and seals your whole fleet at once, using the selected fleet and the rule about ships touching. Choose Manually if you want to decide where each ship goes: only then does the placement board open. Your choice does not affect how your opponent arranges their fleet."
 msgstr "Когда начинается новая игра, каждый игрок выбирает Случайно или Вручную. Случайным образом размещает и запечатывает весь флот сразу, используя выбранный флот и правило о соприкосновении кораблей. Выберите Вручную, если хотите решить, куда пойдёт каждый корабль: только тогда открывается доска размещения. Ваш выбор не влияет на то, как противник расположит свой флот."
 
+#: games/generated/rulebooks/cribbage.rb:18
+msgid "When a played card scores, you hear a short cue. Reaching exactly 31 has its own sound. A third sound signals that all cards have been played and counting is about to begin."
+msgstr ""
+
 #: games/generated/rulebooks/monopoly.rb:16
 msgid "When a purchase becomes an auction"
 msgstr "Когда покупка становится аукционом"
@@ -39159,6 +39191,10 @@ msgstr "С тремя игроками каждый получает по сем
 #: games/generated/rulebooks/poker.rb:47
 msgid "With two pair, compare the higher pairs first, then the lower pairs if needed. With a full house, compare the three of a kind first, then the pair."
 msgstr "Для двух пар сначала сравнивают старшие пары, затем при необходимости младшие. Для фул-хауса сначала сравнивают тройки, затем пары."
+
+#: games/generated/rulebooks/cribbage.rb:11
+msgid "With two players, deal six to each and discard two each. With three or four, deal five to each and discard one each. With three players, add a card from the deck to the crib. With five, deal four to the dealer and five to the others. With six, deal five to the dealer and six to the others. In the last two variants everyone except the dealer discards one."
+msgstr ""
 
 #: games/cash_auction/presentation.rb:13
 msgid "Withdraw from this auction"
