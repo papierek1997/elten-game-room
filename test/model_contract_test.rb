@@ -144,6 +144,16 @@ cases << JSON.parse(File.read(File.join(__dir__, 'fixtures/contracts/v1/billiard
   cases << item
 end
 expected_ids = GameRoomGames::CATALOG.ids.reject { |id| %w[axel_pong audio_ball].include?(id) }.sort
+# Classic Cribbage and four-seat Tarot: replay the original inputs and keep
+# every actor, legal-action digest, RNG value and serialized event. The
+# multiplayer state and presentation add fields to the full-replay hash only.
+card_variants = JSON.parse(File.read(File.join(__dir__, 'fixtures/contracts/v4/multiplayer_card_variants.json')))
+assert_equal(%w[cribbage french_tarot], card_variants.keys.sort)
+card_variants.each do |id, hashes|
+  item = cases.find { |entry| entry.fetch('game') == id }
+  checkpoints = item.fetch('steps') + [item.fetch('final')]
+  hashes.each { |index, hash| checkpoints.fetch(Integer(index,10))['replay'] = hash }
+end
 custom_games = [duck, cash_auction, darts].map { |item| item.fetch('game') }
 assert_equal(expected_ids, (cases.map { |item| item.fetch('game') } + custom_games).sort, 'corpus must explicitly cover every turn-based game')
 assert((ARGV - expected_ids).empty?, 'unknown game requested for contract verification')

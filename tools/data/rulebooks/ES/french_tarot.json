@@ -80,7 +80,7 @@
           "es": "Flechas: elegir una oferta o carta."
         },
         {
-          "es": "Enter: confirmar la oferta, jugar una carta o descartarla durante el descarte."
+          "es": "Enter: confirmar la oferta, jugar una carta o descartarla durante el descarte. También puedes elegir el nivel disponible con Enter al final de tu mano."
         },
         {
           "es": "B: abrir las opciones de contrato."
@@ -107,10 +107,13 @@
           "es": "Shift+S: leer los puntos de las bazas terminadas de este reparto; el talón se cuenta al final."
         },
         {
-          "es": "Mayús+R anuncia el número de la mano y el límite establecido. También se anuncia al repartir."
+          "es": "Mayús+R: consultar el número de la mano y el límite de manos."
         },
         {
-          "es": "También puedes elegir el nivel disponible con Enter al final de tu mano."
+          "es": "Mayús+B: llamar a un compañero cuando se solicite."
+        },
+        {
+          "es": "Mayús+P: anunciar un puñado antes de jugar tu primera carta."
         }
       ]
     }

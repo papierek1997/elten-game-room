@@ -54,7 +54,7 @@ module GameRoomGames
               "V \u0161esti se samotn\u00FD vydra\u017Eitel vyrovn\u00E1 s p\u011Bti obr\u00E1nci. P\u0159id\u00E1-li se jen dr\u017Eitel prvn\u00ED volan\u00E9 karty, pod\u00EDl je dv\u011B t\u0159etiny pro vydra\u017Eitele a jedna t\u0159etina pro spoluhr\u00E1\u010De. P\u0159id\u00E1-li se jen dr\u017Eitel druh\u00E9 karty, je to p\u011Bt \u0161estin a jedna \u0161estina. M\u00E1-li ob\u011B karty stejn\u00FD spoluhr\u00E1\u010D, rozd\u011Bl\u00ED se body v pom\u011Bru t\u0159i \u010Dtvrtiny a jedna \u010Dtvrtina. Maj\u00ED-li karty dva r\u016Fzn\u00ED spoluhr\u00E1\u010Di, p\u0159ipadne vydra\u017Eiteli polovina, prvn\u00EDmu t\u0159etina a druh\u00E9mu \u0161estina."),
             rule_section(:controls, "Kl\u00E1vesnice",
               "\u0160ipky: v\u00FDb\u011Br nab\u00EDdky nebo karty.",
-              "Enter: potvrzen\u00ED nab\u00EDdky, zahr\u00E1n\u00ED nebo odlo\u017Een\u00ED vybran\u00E9 karty.",
+              "Enter: potvrzen\u00ED nab\u00EDdky, zahr\u00E1n\u00ED nebo odlo\u017Een\u00ED vybran\u00E9 karty. Dostupn\u00FD stupe\u0148 m\u016F\u017Eete vybrat tak\u00E9 Enterem na konci seznamu karet.",
               "B: otev\u0159en\u00ED nab\u00EDdek z\u00E1vazku.",
               "Escape: zav\u0159en\u00ED nab\u00EDdek z\u00E1vazku.",
               "H: p\u0159e\u010Dten\u00ED karet v ruce.",
@@ -63,8 +63,9 @@ module GameRoomGames
               "T: p\u0159e\u010Dten\u00ED hr\u00E1\u010De na tahu.",
               "S: sk\u00F3re dokon\u010Den\u00FDch rozd\u00E1n\u00ED.",
               "Shift+S: body z dokon\u010Den\u00FDch zdvih\u016F tohoto rozd\u00E1n\u00ED; talon se po\u010D\u00EDt\u00E1 p\u0159i vyhodnocen\u00ED.",
-              "Shift+R p\u0159e\u010Dte \u010D\u00EDslo rozd\u00E1n\u00ED a nastaven\u00FD limit. \u010C\u00EDslo se oznamuje tak\u00E9 p\u0159i rozd\u00E1n\u00ED karet.",
-              "Dostupn\u00FD stupe\u0148 m\u016F\u017Eete vybrat tak\u00E9 Enterem na konci seznamu karet.")
+              "Shift+R: p\u0159e\u010D\u00EDst \u010D\u00EDslo rozd\u00E1n\u00ED a po\u010Det pl\u00E1novan\u00FDch rozd\u00E1n\u00ED.",
+              "Shift+B: vybrat partnera p\u0159i v\u00FDzv\u011B.",
+              "Shift+P: ohl\u00E1sit hrst p\u0159ed zahr\u00E1n\u00EDm prvn\u00ED karty.")
           ]
         when "en"
           [
@@ -88,7 +89,7 @@ module GameRoomGames
               "With six players, a lone declarer settles the full amount with five defenders. If only the owner of the first called card joins, the declarer takes two thirds and the partner one third. If only the owner of the second called card joins, the shares are five sixths and one sixth. If both cards belong to the same partner, the shares are three quarters and one quarter. With two different partners, the declarer takes one half, the first partner one third and the second one sixth."),
             rule_section(:controls, "Keyboard",
               "Arrows: choose a bid or card.",
-              "Enter: confirm the selected bid or play a card; during discard, set the selected card aside.",
+              "Enter: confirm the selected bid or play a card; during discard, set the selected card aside. You can also choose an available level with Enter at the bottom of your hand.",
               "B: open the contract choices.",
               "Escape: close the contract choices.",
               "H: read your hand.",
@@ -97,8 +98,9 @@ module GameRoomGames
               "T: read whose turn it is.",
               "S: read scores from completed deals.",
               "Shift+S: read points from completed tricks in this deal; the kitty is counted at settlement.",
-              "Shift+R reads the deal number and the configured limit. The number is also announced when the cards are dealt.",
-              "You can also choose an available level with Enter at the bottom of your hand.")
+              "Shift+R: read the deal number and the deal limit.",
+              "Shift+B: call a partner when prompted.",
+              "Shift+P: announce a handful before playing your first card.")
           ]
         when "es"
           [
@@ -122,7 +124,7 @@ module GameRoomGames
               "Con seis jugadores, el declarante que juega solo liquida el total con cinco defensores. Si solo se une el due\u00F1o de la primera carta llamada, el declarante liquida dos tercios y el compa\u00F1ero un tercio. Si solo se une el due\u00F1o de la segunda, las partes son cinco sextos y un sexto. Si el mismo compa\u00F1ero tiene ambas cartas, se reparten tres cuartos y un cuarto. Con dos compa\u00F1eros distintos, corresponde la mitad al declarante, un tercio al primer compa\u00F1ero y un sexto al segundo."),
             rule_section(:controls, "Teclado",
               "Flechas: elegir una oferta o carta.",
-              "Enter: confirmar la oferta, jugar una carta o descartarla durante el descarte.",
+              "Enter: confirmar la oferta, jugar una carta o descartarla durante el descarte. Tambi\u00E9n puedes elegir el nivel disponible con Enter al final de tu mano.",
               "B: abrir las opciones de contrato.",
               "Escape: cerrar las opciones de contrato.",
               "H: leer tu mano.",
@@ -131,8 +133,9 @@ module GameRoomGames
               "T: indicar a qui\u00E9n le toca.",
               "S: leer los puntos de los repartos terminados.",
               "Shift+S: leer los puntos de las bazas terminadas de este reparto; el tal\u00F3n se cuenta al final.",
-              "May\u00FAs+R anuncia el n\u00FAmero de la mano y el l\u00EDmite establecido. Tambi\u00E9n se anuncia al repartir.",
-              "Tambi\u00E9n puedes elegir el nivel disponible con Enter al final de tu mano.")
+              "May\u00FAs+R: consultar el n\u00FAmero de la mano y el l\u00EDmite de manos.",
+              "May\u00FAs+B: llamar a un compa\u00F1ero cuando se solicite.",
+              "May\u00FAs+P: anunciar un pu\u00F1ado antes de jugar tu primera carta.")
           ]
         when "pl"
           [
@@ -160,13 +163,13 @@ module GameRoomGames
               "Domy\u015Blnie partia trwa jedno rozegrane rozdanie. W ustawieniach sto\u0142u mo\u017Cesz zmieni\u0107 limit rozda\u0144 lub ustawi\u0107 pr\u00F3g punkt\u00F3w. Wpisz zero, aby wy\u0142\u0105czy\u0107 dany limit. Gdy ustawisz oba limity, partia ko\u0144czy si\u0119 po rozdaniu, w kt\u00F3rym spe\u0142niono pierwszy z nich. Rozdania zako\u0144czone samymi pasami nie wliczaj\u0105 si\u0119 do limitu. Wygrywa gracz z najwy\u017Csz\u0105 sum\u0105 punkt\u00F3w.",
               "W\u0142\u0105cz premi\u0119 za atut 1 w ostatniej lewie w opcjach sto\u0142u. Gdy w ostatniej lewie zagrano atut 1, zdobywca lewy dostaje 30 punkt\u00F3w, a ka\u017Cdy z pozosta\u0142ych traci 10. Mno\u017Cnik kontraktu nie wp\u0142ywa na premi\u0119.",
               "Push jest odzywk\u0105 mi\u0119dzy Little a Guard, dost\u0119pn\u0105 po w\u0142\u0105czeniu tej opcji przy pi\u0119ciu lub sze\u015Bciu osobach. Rozgrywaj\u0105cy bierze talon, a wynik kontraktu ma mno\u017Cnik 1,5. Przy w\u0142\u0105czonym Mis\u00E8re rozdanie bez Guard lub wy\u017Cszej odzywki rozgrywa si\u0119 indywidualnie, unikaj\u0105c zdobywania punkt\u00F3w. Talon bierze zwyci\u0119zca ostatniej lewy. Wynik gracza to czterokrotno\u015B\u0107 r\u00F3\u017Cnicy mi\u0119dzy 91 a jego punktami kartowymi pomno\u017Conymi przez liczb\u0119 graczy.",
-              "Po w\u0142\u0105czeniu zg\u0142aszania gar\u015Bci u\u017Cyj Shift+P przed pierwszym zagraniem rozgrywaj\u0105cego. Progi pojedynczej, podw\u00F3jnej i potr\u00F3jnej gar\u015Bci to 13/15/18 przy trzech, 10/13/15 przy czterech, 8/10/13 przy pi\u0119ciu i 7/9/11 przy sze\u015Bciu osobach. Pokazuje si\u0119 najni\u017Cszy i najwy\u017Cszy atut. Fool uzupe\u0142nia gar\u015B\u0107, gdy pokazano wszystkie w\u0142a\u015Bciwe atuty. Za udany kontrakt rozgrywaj\u0105cy dostaje 20, 30 lub 40 punkt\u00F3w od ka\u017Cdego gracza, a za przegrany oddaje t\u0119 sam\u0105 kwot\u0119. Premia za jedynk\u0119 wynosi 10 punkt\u00F3w od ka\u017Cdej osoby poza zwyci\u0119zc\u0105 lewy.",
+              "Po w\u0142\u0105czeniu zg\u0142aszania gar\u015Bci u\u017Cyj Shift+P przed pierwszym zagraniem rozgrywaj\u0105cego. Progi pojedynczej, podw\u00F3jnej i potr\u00F3jnej gar\u015Bci to 13/15/18 przy trzech, 10/13/15 przy czterech, 8/10/13 przy pi\u0119ciu i 7/9/11 przy sze\u015Bciu osobach. Pokazuje si\u0119 najni\u017Cszy i najwy\u017Cszy atut. Wym\u00F3wka uzupe\u0142nia gar\u015B\u0107, gdy pokazano wszystkie w\u0142a\u015Bciwe atuty. Za udany kontrakt rozgrywaj\u0105cy dostaje 20, 30 lub 40 punkt\u00F3w od ka\u017Cdego gracza, a za przegrany oddaje t\u0119 sam\u0105 kwot\u0119. Premia za jedynk\u0119 wynosi 10 punkt\u00F3w od ka\u017Cdej osoby poza zwyci\u0119zc\u0105 lewy.",
               "Po rozliczeniu kontraktu ka\u017Cdy obro\u0144ca oddaje jego warto\u015B\u0107 stronie rozgrywaj\u0105cego, je\u015Bli kontrakt si\u0119 uda\u0142. Przy przegranej ka\u017Cdy obro\u0144ca otrzymuje t\u0119 kwot\u0119. Poni\u017Csze u\u0142amki dotycz\u0105 \u0142\u0105cznej kwoty od wszystkich obro\u0144c\u00F3w lub dla wszystkich obro\u0144c\u00F3w.",
               "Przy pi\u0119ciu graczach rozgrywaj\u0105cy bez partnera rozlicza ca\u0142o\u015B\u0107 z czterema obro\u0144cami. Gdy ma partnera, rozgrywaj\u0105cy otrzymuje lub p\u0142aci 2/3 \u0142\u0105cznej kwoty, a partner 1/3.",
               "Przy sze\u015Bciu graczach rozgrywaj\u0105cy bez partner\u00F3w rozlicza ca\u0142o\u015B\u0107 z pi\u0119cioma obro\u0144cami. Gdy do\u0142\u0105cza tylko w\u0142a\u015Bciciel pierwszej zawo\u0142anej karty, podzia\u0142 wynosi 2/3 dla rozgrywaj\u0105cego i 1/3 dla partnera. Gdy do\u0142\u0105cza tylko w\u0142a\u015Bciciel drugiej karty, podzia\u0142 wynosi 5/6 i 1/6. Je\u015Bli obie karty ma ten sam partner, podzia\u0142 wynosi 3/4 i 1/4. Je\u015Bli karty maj\u0105 dwaj r\u00F3\u017Cni partnerzy, rozgrywaj\u0105cy rozlicza 1/2, pierwszy partner 1/3, a drugi 1/6."),
             rule_section(:controls, "Klawiatura",
               "Strza\u0142ki: wybierz kontrakt lub kart\u0119.",
-              "Enter: zatwierd\u017A kontrakt lub zagraj kart\u0119; podczas odk\u0142adania od\u0142\u00F3\u017C wybran\u0105 kart\u0119.",
+              "Enter: zatwierd\u017A kontrakt lub zagraj kart\u0119; podczas odk\u0142adania od\u0142\u00F3\u017C wybran\u0105 kart\u0119. Dost\u0119pne poziomy mo\u017Cna te\u017C wybra\u0107 Enterem na ko\u0144cu listy kart.",
               "B: otw\u00F3rz wyb\u00F3r kontraktu.",
               "Escape: zamknij wyb\u00F3r kontraktu.",
               "H: odczytaj r\u0119k\u0119.",
@@ -175,8 +178,9 @@ module GameRoomGames
               "T: sprawd\u017A, czyja jest tura.",
               "S: odczytaj wyniki zako\u0144czonych rozda\u0144.",
               "Shift+S: odczytaj punkty z zako\u0144czonych lew bie\u017C\u0105cego rozdania; talon liczy si\u0119 przy rozliczeniu.",
-              "Shift+R odczytuje numer rozdania i ustawiony limit. Numer jest r\u00F3wnie\u017C og\u0142aszany przy rozdaniu kart.",
-              "Dost\u0119pne poziomy mo\u017Cna te\u017C wybra\u0107 Enterem na ko\u0144cu listy kart.")
+              "Shift+R: odczytaj numer rozdania i limit rozda\u0144.",
+              "Shift+B: wywo\u0142aj partnera, gdy gra o to poprosi.",
+              "Shift+P: zg\u0142o\u015B gar\u015B\u0107 przed zagraniem pierwszej karty.")
           ]
         when "ru"
           [
@@ -200,7 +204,7 @@ module GameRoomGames
               "\u041F\u0440\u0438 \u0448\u0435\u0441\u0442\u0438 \u0438\u0433\u0440\u043E\u043A\u0430\u0445 \u0440\u0430\u0437\u044B\u0433\u0440\u044B\u0432\u0430\u044E\u0449\u0438\u0439 \u0431\u0435\u0437 \u043F\u0430\u0440\u0442\u043D\u0451\u0440\u043E\u0432 \u0440\u0430\u0441\u0441\u0447\u0438\u0442\u044B\u0432\u0430\u0435\u0442\u0441\u044F \u0441 \u043F\u044F\u0442\u044C\u044E \u0437\u0430\u0449\u0438\u0442\u043D\u0438\u043A\u0430\u043C\u0438. \u0415\u0441\u043B\u0438 \u043F\u0440\u0438\u0441\u043E\u0435\u0434\u0438\u043D\u044F\u0435\u0442\u0441\u044F \u0442\u043E\u043B\u044C\u043A\u043E \u0432\u043B\u0430\u0434\u0435\u043B\u0435\u0446 \u043F\u0435\u0440\u0432\u043E\u0439 \u0432\u044B\u0437\u0432\u0430\u043D\u043D\u043E\u0439 \u043A\u0430\u0440\u0442\u044B, \u0434\u043E\u043B\u0438 \u0441\u043E\u0441\u0442\u0430\u0432\u043B\u044F\u044E\u0442 \u0434\u0432\u0435 \u0442\u0440\u0435\u0442\u0438 \u0438 \u043E\u0434\u043D\u0443 \u0442\u0440\u0435\u0442\u044C. \u0415\u0441\u043B\u0438 \u043F\u0440\u0438\u0441\u043E\u0435\u0434\u0438\u043D\u044F\u0435\u0442\u0441\u044F \u0442\u043E\u043B\u044C\u043A\u043E \u0432\u043B\u0430\u0434\u0435\u043B\u0435\u0446 \u0432\u0442\u043E\u0440\u043E\u0439 \u043A\u0430\u0440\u0442\u044B, \u0434\u043E\u043B\u0438 \u0441\u043E\u0441\u0442\u0430\u0432\u043B\u044F\u044E\u0442 \u043F\u044F\u0442\u044C \u0448\u0435\u0441\u0442\u044B\u0445 \u0438 \u043E\u0434\u043D\u0443 \u0448\u0435\u0441\u0442\u0443\u044E. \u0415\u0441\u043B\u0438 \u043E\u0431\u0435 \u043A\u0430\u0440\u0442\u044B \u0443 \u043E\u0434\u043D\u043E\u0433\u043E \u043F\u0430\u0440\u0442\u043D\u0451\u0440\u0430, \u0434\u043E\u043B\u0438 \u0441\u043E\u0441\u0442\u0430\u0432\u043B\u044F\u044E\u0442 \u0442\u0440\u0438 \u0447\u0435\u0442\u0432\u0435\u0440\u0442\u0438 \u0438 \u043E\u0434\u043D\u0443 \u0447\u0435\u0442\u0432\u0435\u0440\u0442\u044C. \u0415\u0441\u043B\u0438 \u043F\u0430\u0440\u0442\u043D\u0451\u0440\u043E\u0432 \u0434\u0432\u043E\u0435, \u0440\u0430\u0437\u044B\u0433\u0440\u044B\u0432\u0430\u044E\u0449\u0435\u043C\u0443 \u043F\u0440\u0438\u0445\u043E\u0434\u0438\u0442\u0441\u044F \u043F\u043E\u043B\u043E\u0432\u0438\u043D\u0430, \u043F\u0435\u0440\u0432\u043E\u043C\u0443 \u043F\u0430\u0440\u0442\u043D\u0451\u0440\u0443 \u2014 \u0442\u0440\u0435\u0442\u044C, \u0432\u0442\u043E\u0440\u043E\u043C\u0443 \u2014 \u0448\u0435\u0441\u0442\u0430\u044F \u0447\u0430\u0441\u0442\u044C."),
             rule_section(:controls, "\u041A\u043B\u0430\u0432\u0438\u0430\u0442\u0443\u0440\u0430",
               "\u0421\u0442\u0440\u0435\u043B\u043A\u0438: \u0432\u044B\u0431\u0440\u0430\u0442\u044C \u0437\u0430\u044F\u0432\u043A\u0443 \u0438\u043B\u0438 \u043A\u0430\u0440\u0442\u0443.",
-              "Enter: \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0434\u0438\u0442\u044C \u0437\u0430\u044F\u0432\u043A\u0443, \u0441\u044B\u0433\u0440\u0430\u0442\u044C \u043A\u0430\u0440\u0442\u0443 \u0438\u043B\u0438 \u043E\u0442\u043B\u043E\u0436\u0438\u0442\u044C \u0435\u0451 \u043F\u0440\u0438 \u0441\u043D\u043E\u0441\u0435.",
+              "Enter: \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0434\u0438\u0442\u044C \u0437\u0430\u044F\u0432\u043A\u0443, \u0441\u044B\u0433\u0440\u0430\u0442\u044C \u043A\u0430\u0440\u0442\u0443 \u0438\u043B\u0438 \u043E\u0442\u043B\u043E\u0436\u0438\u0442\u044C \u0435\u0451 \u043F\u0440\u0438 \u0441\u043D\u043E\u0441\u0435. \u0414\u043E\u0441\u0442\u0443\u043F\u043D\u044B\u0439 \u0443\u0440\u043E\u0432\u0435\u043D\u044C \u043C\u043E\u0436\u043D\u043E \u0442\u0430\u043A\u0436\u0435 \u0432\u044B\u0431\u0440\u0430\u0442\u044C \u043A\u043B\u0430\u0432\u0438\u0448\u0435\u0439 Enter \u0432 \u043A\u043E\u043D\u0446\u0435 \u0441\u043F\u0438\u0441\u043A\u0430 \u043A\u0430\u0440\u0442.",
               "B: \u043E\u0442\u043A\u0440\u044B\u0442\u044C \u0441\u043F\u0438\u0441\u043E\u043A \u043A\u043E\u043D\u0442\u0440\u0430\u043A\u0442\u043E\u0432.",
               "Escape: \u0437\u0430\u043A\u0440\u044B\u0442\u044C \u0441\u043F\u0438\u0441\u043E\u043A \u043A\u043E\u043D\u0442\u0440\u0430\u043A\u0442\u043E\u0432.",
               "H: \u043F\u0440\u043E\u0447\u0438\u0442\u0430\u0442\u044C \u0441\u0432\u043E\u044E \u0440\u0443\u043A\u0443.",
@@ -209,8 +213,9 @@ module GameRoomGames
               "T: \u0443\u0437\u043D\u0430\u0442\u044C, \u0447\u0435\u0439 \u0445\u043E\u0434.",
               "S: \u043F\u0440\u043E\u0447\u0438\u0442\u0430\u0442\u044C \u043E\u0447\u043A\u0438 \u0437\u0430\u0432\u0435\u0440\u0448\u0451\u043D\u043D\u044B\u0445 \u0440\u0430\u0437\u0434\u0430\u0447.",
               "Shift+S: \u043F\u0440\u043E\u0447\u0438\u0442\u0430\u0442\u044C \u043E\u0447\u043A\u0438 \u0437\u0430\u0432\u0435\u0440\u0448\u0451\u043D\u043D\u044B\u0445 \u0432\u0437\u044F\u0442\u043E\u043A \u0442\u0435\u043A\u0443\u0449\u0435\u0439 \u0440\u0430\u0437\u0434\u0430\u0447\u0438; \u043F\u0440\u0438\u043A\u0443\u043F \u0441\u0447\u0438\u0442\u0430\u0435\u0442\u0441\u044F \u043F\u0440\u0438 \u043F\u043E\u0434\u0432\u0435\u0434\u0435\u043D\u0438\u0438 \u0438\u0442\u043E\u0433\u043E\u0432.",
-              "Shift+R \u043E\u0431\u044A\u044F\u0432\u043B\u044F\u0435\u0442 \u043D\u043E\u043C\u0435\u0440 \u0441\u0434\u0430\u0447\u0438 \u0438 \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u043B\u0435\u043D\u043D\u044B\u0439 \u043F\u0440\u0435\u0434\u0435\u043B. \u041D\u043E\u043C\u0435\u0440 \u0442\u0430\u043A\u0436\u0435 \u043E\u0431\u044A\u044F\u0432\u043B\u044F\u0435\u0442\u0441\u044F \u043F\u0440\u0438 \u0440\u0430\u0437\u0434\u0430\u0447\u0435 \u043A\u0430\u0440\u0442.",
-              "\u0414\u043E\u0441\u0442\u0443\u043F\u043D\u044B\u0439 \u0443\u0440\u043E\u0432\u0435\u043D\u044C \u043C\u043E\u0436\u043D\u043E \u0442\u0430\u043A\u0436\u0435 \u0432\u044B\u0431\u0440\u0430\u0442\u044C \u043A\u043B\u0430\u0432\u0438\u0448\u0435\u0439 Enter \u0432 \u043A\u043E\u043D\u0446\u0435 \u0441\u043F\u0438\u0441\u043A\u0430 \u043A\u0430\u0440\u0442.")
+              "Shift+R: \u0443\u0437\u043D\u0430\u0442\u044C \u043D\u043E\u043C\u0435\u0440 \u0441\u0434\u0430\u0447\u0438 \u0438 \u043B\u0438\u043C\u0438\u0442 \u0441\u0434\u0430\u0447.",
+              "Shift+B: \u0432\u044B\u0437\u0432\u0430\u0442\u044C \u043F\u0430\u0440\u0442\u043D\u0451\u0440\u0430, \u043A\u043E\u0433\u0434\u0430 \u0438\u0433\u0440\u0430 \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0438\u0442 \u044D\u0442\u043E \u0441\u0434\u0435\u043B\u0430\u0442\u044C.",
+              "Shift+P: \u043E\u0431\u044A\u044F\u0432\u0438\u0442\u044C \u0433\u043E\u0440\u0441\u0442\u044C \u043F\u0435\u0440\u0435\u0434 \u0441\u0432\u043E\u0438\u043C \u043F\u0435\u0440\u0432\u044B\u043C \u0445\u043E\u0434\u043E\u043C.")
           ]
         end
       end

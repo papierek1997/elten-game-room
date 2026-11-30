@@ -115,6 +115,7 @@ module GameRoomTyping
       @shared_text_parts = nil
       @shared_text_preparation_error = nil
       @deferred_shared_text = false
+      @shared_limits_retry_at = nil
       @result_confirmed = replay.state[:results].keys.any? { |name| name.casecmp?(viewer) }
       synchronize_save_pause
       return unless replay.state[:phase] == :active && !@result_confirmed && replay.players.any? { |name| name.casecmp?(viewer) }
@@ -231,6 +232,9 @@ module GameRoomTyping
 
     def frame(background: false)
       return if @presenting || @closed
+      if @shared_limits_retry_at && @clock.call >= @shared_limits_retry_at && shared_text_pending?(@replay)
+        prepare_shared_text(@replay)
+      end
       if @deferred_shared_text && !background && !covered? && shared_text_pending?(@replay)
         prepare_shared_text(@replay)
       end
@@ -509,6 +513,15 @@ module GameRoomTyping
       descriptor = TextSelection.descriptor(options)
       identity = [state[:round], state[:owner], options['text'], descriptor]
       return if @shared_text_prepared == identity
+      return if @shared_limits_retry_at && @clock.call < @shared_limits_retry_at
+      limits = @transport&.game_action_limits(@table_id) || {}
+      unless limits.key?('max_stack_entry_bytes') && limits.key?('max_stack_entries')
+        # An unpopulated membership cache is not a rejection of this text.
+        # Recheck the local cache on the existing UI clock; no network poll.
+        @shared_limits_retry_at = @clock.call + 0.5
+        return
+      end
+      @shared_limits_retry_at = nil
       # An already selected text needs no dialog and can be staged before the
       # game form attaches. Only legacy tables can still require a picker.
       if !descriptor && covered?
@@ -532,7 +545,6 @@ module GameRoomTyping
       current = @replay.state
       if item && shared_text_pending?(@replay) && current.values_at(:round, :owner, :options) == state.values_at(:round, :owner, :options)
         packet = {session_id: @session_id, actor: replay.players.first}
-        limits = @transport&.game_action_limits(@table_id) || {}
         @shared_text_parts = SharedText.parts(item, game_id: @game.id, round: state[:round], packet: packet, limits: limits)
       end
     rescue ArgumentError => error

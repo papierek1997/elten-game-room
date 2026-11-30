@@ -31,7 +31,7 @@
           "cs": "Počítejte nejprve ruce v pořadí od hráče po rozdávajícím a nakonec crib. Započítejte startovní kartu. Každá kombinace za 15 a každý pár dávají dva body. Každá nejdelší postupka alespoň tří karet dává bod za kartu. Barva boduje, pokud jsou všechny karty v ruce stejné barvy. V cribu musí souhlasit i startovní karta. Kluk její barvy přináší bod."
         },
         {
-          "cs": "Stiskněte Enter a zadejte výsledek. Při chybě dostane rozdíl následující soupeř a vy získáte nejvýše správné skóre. V šesti má každá ruka i crib pět karet plus startovní kartu a lze zadat nejvýše 39 bodů."
+          "cs": "Stiskněte Enter a zadejte výsledek. Při chybě dostane rozdíl následující soupeř a vy získáte nejvýše správné skóre. V šesti má každá ruka i crib pět karet plus startovní kartu a lze zadat nejvýše 46 bodů."
         },
         {
           "cs": "Bodovaný tah doprovází krátký zvuk. Součet přesně 31 má vlastní zvuk. Třetí signál zazní po zahrání všech karet, těsně před počítáním bodů."

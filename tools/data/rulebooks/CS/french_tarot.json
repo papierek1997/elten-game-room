@@ -80,7 +80,7 @@
           "cs": "Šipky: výběr nabídky nebo karty."
         },
         {
-          "cs": "Enter: potvrzení nabídky, zahrání nebo odložení vybrané karty."
+          "cs": "Enter: potvrzení nabídky, zahrání nebo odložení vybrané karty. Dostupný stupeň můžete vybrat také Enterem na konci seznamu karet."
         },
         {
           "cs": "B: otevření nabídek závazku."
@@ -107,10 +107,13 @@
           "cs": "Shift+S: body z dokončených zdvihů tohoto rozdání; talon se počítá při vyhodnocení."
         },
         {
-          "cs": "Shift+R přečte číslo rozdání a nastavený limit. Číslo se oznamuje také při rozdání karet."
+          "cs": "Shift+R: přečíst číslo rozdání a počet plánovaných rozdání."
         },
         {
-          "cs": "Dostupný stupeň můžete vybrat také Enterem na konci seznamu karet."
+          "cs": "Shift+B: vybrat partnera při výzvě."
+        },
+        {
+          "cs": "Shift+P: ohlásit hrst před zahráním první karty."
         }
       ]
     }

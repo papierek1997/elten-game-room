@@ -272,7 +272,8 @@ module GameRoomGames
 
     def cribbage_dealer(state); state[:seats].fetch(state[:dealer]); end
     def kept_cards(state); state[:seats].size == 6 ? 5 : 4; end
-    def maximum_claim(state); state[:seats].size == 6 ? 39 : 29; end
+    # 4,4,5,5,6 with a second 6 as starter: 16 for fifteens, 6 for pairs, 24 for runs.
+    def maximum_claim(state); kept_cards(state) == 5 ? 46 : 29; end
     def counting_crib?(state); state[:count_index] == state[:seats].size; end
 
     def discard_count(state, seat)

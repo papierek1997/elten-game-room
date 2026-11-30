@@ -87,7 +87,7 @@
           "pl": "Push jest odzywką między Little a Guard, dostępną po włączeniu tej opcji przy pięciu lub sześciu osobach. Rozgrywający bierze talon, a wynik kontraktu ma mnożnik 1,5. Przy włączonym Misère rozdanie bez Guard lub wyższej odzywki rozgrywa się indywidualnie, unikając zdobywania punktów. Talon bierze zwycięzca ostatniej lewy. Wynik gracza to czterokrotność różnicy między 91 a jego punktami kartowymi pomnożonymi przez liczbę graczy."
         },
         {
-          "pl": "Po włączeniu zgłaszania garści użyj Shift+P przed pierwszym zagraniem rozgrywającego. Progi pojedynczej, podwójnej i potrójnej garści to 13/15/18 przy trzech, 10/13/15 przy czterech, 8/10/13 przy pięciu i 7/9/11 przy sześciu osobach. Pokazuje się najniższy i najwyższy atut. Fool uzupełnia garść, gdy pokazano wszystkie właściwe atuty. Za udany kontrakt rozgrywający dostaje 20, 30 lub 40 punktów od każdego gracza, a za przegrany oddaje tę samą kwotę. Premia za jedynkę wynosi 10 punktów od każdej osoby poza zwycięzcą lewy."
+          "pl": "Po włączeniu zgłaszania garści użyj Shift+P przed pierwszym zagraniem rozgrywającego. Progi pojedynczej, podwójnej i potrójnej garści to 13/15/18 przy trzech, 10/13/15 przy czterech, 8/10/13 przy pięciu i 7/9/11 przy sześciu osobach. Pokazuje się najniższy i najwyższy atut. Wymówka uzupełnia garść, gdy pokazano wszystkie właściwe atuty. Za udany kontrakt rozgrywający dostaje 20, 30 lub 40 punktów od każdego gracza, a za przegrany oddaje tę samą kwotę. Premia za jedynkę wynosi 10 punktów od każdej osoby poza zwycięzcą lewy."
         },
         {
           "pl": "Po rozliczeniu kontraktu każdy obrońca oddaje jego wartość stronie rozgrywającego, jeśli kontrakt się udał. Przy przegranej każdy obrońca otrzymuje tę kwotę. Poniższe ułamki dotyczą łącznej kwoty od wszystkich obrońców lub dla wszystkich obrońców."
@@ -110,7 +110,7 @@
           "pl": "Strzałki: wybierz kontrakt lub kartę."
         },
         {
-          "pl": "Enter: zatwierdź kontrakt lub zagraj kartę; podczas odkładania odłóż wybraną kartę."
+          "pl": "Enter: zatwierdź kontrakt lub zagraj kartę; podczas odkładania odłóż wybraną kartę. Dostępne poziomy można też wybrać Enterem na końcu listy kart."
         },
         {
           "pl": "B: otwórz wybór kontraktu."
@@ -137,10 +137,13 @@
           "pl": "Shift+S: odczytaj punkty z zakończonych lew bieżącego rozdania; talon liczy się przy rozliczeniu."
         },
         {
-          "pl": "Shift+R odczytuje numer rozdania i ustawiony limit. Numer jest również ogłaszany przy rozdaniu kart."
+          "pl": "Shift+R: odczytaj numer rozdania i limit rozdań."
         },
         {
-          "pl": "Dostępne poziomy można też wybrać Enterem na końcu listy kart."
+          "pl": "Shift+B: wywołaj partnera, gdy gra o to poprosi."
+        },
+        {
+          "pl": "Shift+P: zgłoś garść przed zagraniem pierwszej karty."
         }
       ]
     }

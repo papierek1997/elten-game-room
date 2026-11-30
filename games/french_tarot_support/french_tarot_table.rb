@@ -38,6 +38,22 @@ module GameRoomGames
     def bot_action_score(replay, actor, action, context: nil)
       state = replay.state
       return tarot_bid_score(state, actor, action) if action["action"] == "tarot_bid"
+      if action["action"] == "tarot_call"
+        # Prefer an absent honour in a short suit. Calling one's own card
+        # makes one play alone; do not inspect the other hands or the kitty.
+        value = action.fetch("choice")
+        hand = hand_for(state, actor)
+        return -1 if hand.include?(value)
+        suit = FrenchTarotCards::DECODED.fetch(value).first
+        return 20 - hand.count { |card| FrenchTarotCards::DECODED[card]&.first == suit }
+      end
+      if action["action"] == "tarot_handful"
+        # Legal announcements disclose only the selected trumps. Choose the
+        # strongest level when prepared to back the contract.
+        hand = hand_for(state, actor).filter_map { |card| FrenchTarotCards::DECODED[card] }
+        bid = FrenchTarotBot.bid(hand, [:pass, *FrenchTarotScoring::CONTRACTS.keys])
+        return bid == :pass ? -1 : 2 + action.fetch("choice").to_i
+      end
       return -1 unless action["kind"] == "card"
 
       if state[:phase] == :discard
@@ -58,9 +74,17 @@ module GameRoomGames
         winning = FrenchTarotTrick.winner(trick + [FrenchTarotCards.decode(action["card"])]) == trick.size
         return (winning ? -100 : 100) + FrenchTarotBot.cost(FrenchTarotCards.decode(action["card"]))
       end
+      own_hand = hand_for(state, actor)
+      called = state[:called_cards]
+      public_owners = state[:called_owners]
+      owned = called.select { |value| own_hand.include?(value) }
+      known_attackers = [state[:taker], *public_owners.values]
+      known_attackers << actor unless owned.empty?
       card = FrenchTarotBot.play(legal, trick, taker: player_index(seats, state[:taker]),
         seat: player_index(seats, actor), leader: player_index(seats, leader),
-        hand: hand_for(state, actor).map { |value| FrenchTarotCards.decode(value) }, seats: seats.size)
+        hand: own_hand.map { |value| FrenchTarotCards.decode(value) }, seats: seats.size,
+        attackers: known_attackers.uniq.map { |name| player_index(seats, name) },
+        unknown_partners: !(called - public_owners.keys - owned).empty?)
       return card && action["card"] == FrenchTarotCards.encode(card) ? 1 : 0 if seats.size != 4
       current = state[:trick].map { |player, value| [seats.index(player), FrenchTarotCards.decode(value)] }
       revision = replay.accepted_events.size

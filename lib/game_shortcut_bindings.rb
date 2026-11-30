@@ -5,12 +5,23 @@ require_relative 'game_room_key_modifiers'
 # know a session or submit moves; the screen supplies key consumption/action.
 module GameRoomShortcutBindings
   using GameRoomLocalization::Translations
+  def self.signature(shortcut)
+    [shortcut.key, shortcut.modifiers.to_a.sort]
+  end
+
+  # A contextual action (such as the host's pause) owns its key only while
+  # it exists. Never mutate a game's cached list or hide mistakes within it.
+  def self.with_contextual_action(shortcuts, action)
+    key = signature(action)
+    shortcuts.reject { |entry| signature(entry) == key } + [action]
+  end
+
   def self.normalize(shortcuts)
     result = shortcuts.to_a
     if result.any? { |shortcut| !shortcut.is_a?(GameRoomGames::GameShortcut) }
       raise ArgumentError, "a game shortcut must be a GameShortcut"
     end
-    keys = result.map { |shortcut| [shortcut.key, shortcut.modifiers.to_a] }
+    keys = result.map { |shortcut| signature(shortcut) }
     raise ArgumentError, "game shortcut keys must be unique" if keys.uniq.length != keys.length
 
     result
@@ -19,11 +30,12 @@ module GameRoomShortcutBindings
   def self.bind(form, fields, shortcuts, consume:, &handler)
     form.game_shortcut_fields = fields.dup if form.respond_to?(:game_shortcut_fields=)
     shortcut_by_key = shortcuts.group_by(&:key)
-    shortcut_signatures = shortcuts.map { |shortcut| [shortcut.key, shortcut.modifiers.to_a] }
+    shortcut_signatures = shortcuts.map { |shortcut| signature(shortcut) }
     shortcut_keys = shortcut_by_key.keys
     form.game_named_shortcut_keys = shortcut_keys if form.respond_to?(:game_named_shortcut_keys=)
     if shortcut_signatures.uniq.length != shortcut_signatures.length
-      raise ArgumentError, "game shortcut combinations must be unique"
+      duplicate = shortcut_signatures.tally.find { |_key, count| count > 1 }.first
+      raise ArgumentError, "game shortcut combinations must be unique: #{duplicate.inspect}"
     end
     fields.each do |field|
       if field.respond_to?(:game_shortcut_signatures=)

@@ -7,6 +7,10 @@ include GameRoomTest::Assertions
 game = GameRoomGames::CribbageTable.new
 players = %w[Alice Bob]
 assert_equal(121, game.default_options.fetch('score_limit'))
+hand = [[4,:spades],[4,:hearts],[5,:spades],[5,:hearts],[6,:spades]]
+assert_equal(46, GameRoomGames::CribbageScoring.hand(hand,[6,:hearts]))
+assert_equal(46, game.send(:maximum_claim, {seats:(1..6).to_a}))
+assert_equal(29, game.send(:maximum_claim, {seats:(1..5).to_a}))
 assert(game.validation_error({'score_limit'=>0}), 'Zero-point target must be rejected')
 assert(game.validation_error({'score_limit'=>-1}), 'Negative target must be rejected')
 

@@ -167,12 +167,12 @@ class GameScreen
       history = layout.history
       shortcuts = normalized_game_shortcuts(@game.game_shortcuts(wait.replay, Session.name))
       shortcuts += @game_client.local_shortcuts if @game_client&.respond_to?(:local_shortcuts)
-      append_round_pause_shortcut(shortcuts, wait.replay)
       reports = @question_reports if @game.respond_to?(:reportable_question)
       if reports
         reports.observe(@repository.session_id(@session), @game.reportable_question(wait.replay))
         shortcuts += reports.shortcuts
       end
+      shortcuts = with_round_pause_shortcut(shortcuts, wait.replay)
       handle_shortcut = lambda do |shortcut|
         next if handle_round_pause_shortcut(shortcut, wait, form, remember_position)
         # A bookmark is local and instantaneous, even during a pending answer.
@@ -238,11 +238,12 @@ class GameScreen
       bind_game_shortcuts(form, layout.shortcut_fields, shortcuts, &handle_shortcut)
     end
 
-    def append_round_pause_shortcut(shortcuts, replay)
-      return unless round_pause_shortcut_available?(replay)
-      shortcuts << GameRoomGames::GameShortcut.new(key: 'p', modifiers: [:shift], kind: :action,
+    def with_round_pause_shortcut(shortcuts, replay)
+      return shortcuts unless round_pause_shortcut_available?(replay)
+      pause = GameRoomGames::GameShortcut.new(key: 'p', modifiers: [:shift], kind: :action,
         label: @session['__round_pause'] ? _("Resume the game") : _("Pause between rounds"),
         action_kind: 'round_pause', action_name: 'toggle')
+      GameRoomShortcutBindings.with_contextual_action(shortcuts, pause)
     end
 
     def handle_round_pause_shortcut(shortcut, wait, form, remember_position)

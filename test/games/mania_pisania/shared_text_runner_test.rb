@@ -31,11 +31,24 @@ game = GameRoomGames::ManiaPisania.new
       program.define_singleton_method(:read_json) do |path, default:|
         path == GameRoomTyping::TextLibrary::STORE && name == host ? {'texts'=>{id=>item}} : default
       end
-      client = game.build_client(program, transport:h.transports.fetch(name))
+      transport = h.transports.fetch(name)
+      clock = 0.0
+      if name == host
+        normal_limits = transport.method(:game_action_limits)
+        transport.define_singleton_method(:game_action_limits) { |table| clock.zero? ? {} : normal_limits.call(table) }
+      end
+      client = game.build_client(program, transport:transport, clock:-> { clock })
       client.bind_screen(session_id:h.repositories.fetch(name).session_id(h.session), table_id:h.table['__id'],
         owner:host, viewer:name, members:-> { h.users })
       client.define_singleton_method(:covered?) { true }
       client.define_singleton_method(:choose_text) { raise 'The game reopened the local text picker' }
+      if name == host
+        client.before_wait(h.replay(name),name)
+        assert(client.context_data.empty?, 'No fragment should be prepared before native limits arrive')
+        clock = 1.0
+        client.frame(background:true)
+        assert(client.context_data.key?('typing_text_part'), 'Missing initial session limits permanently blocked the transfer')
+      end
       [name,client]
     end
     publish = lambda do |name, executor|

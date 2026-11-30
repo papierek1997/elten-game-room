@@ -80,7 +80,7 @@
           "en": "Arrows: choose a bid or card."
         },
         {
-          "en": "Enter: confirm the selected bid or play a card; during discard, set the selected card aside."
+          "en": "Enter: confirm the selected bid or play a card; during discard, set the selected card aside. You can also choose an available level with Enter at the bottom of your hand."
         },
         {
           "en": "B: open the contract choices."
@@ -107,10 +107,13 @@
           "en": "Shift+S: read points from completed tricks in this deal; the kitty is counted at settlement."
         },
         {
-          "en": "Shift+R reads the deal number and the configured limit. The number is also announced when the cards are dealt."
+          "en": "Shift+R: read the deal number and the deal limit."
         },
         {
-          "en": "You can also choose an available level with Enter at the bottom of your hand."
+          "en": "Shift+B: call a partner when prompted."
+        },
+        {
+          "en": "Shift+P: announce a handful before playing your first card."
         }
       ]
     }

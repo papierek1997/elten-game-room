@@ -384,7 +384,7 @@ msgstr[2] "%{count} категорий за раунд"
 msgid "%{count} concealed pungs"
 msgstr "Закрытые панги: %{count}"
 
-#: games/french_tarot_support/french_tarot_table.rb:26
+#: games/french_tarot_support/french_tarot_table.rb:28
 msgid "%{count} deal"
 msgid_plural "%{count} deals"
 msgstr[0] "%{count} раздача"
@@ -1022,6 +1022,7 @@ msgstr[0] "%{player} также сбрасывает %{count} карту; цве
 msgstr[1] "%{player} также сбрасывает %{count} карты; цвет: %{colour}."
 msgstr[2] "%{player} также сбрасывает %{count} карт; цвет: %{colour}."
 
+#: games/french_tarot_support/french_tarot_variants.rb:133
 msgid "%{player} announces a handful: %{cards}."
 msgstr "%{player} объявляет горсть козырей: %{cards}."
 
@@ -1094,7 +1095,7 @@ msgstr "%{player} заказал ноль взяток."
 msgid "%{player} bids %{amount}."
 msgstr "%{player} предлагает %{amount}."
 
-#: games/french_tarot_support/french_tarot_bidding.rb:63
+#: games/french_tarot_support/french_tarot_bidding.rb:70
 msgid "%{player} bids %{contract}."
 msgstr "%{player} заявляет %{contract}."
 
@@ -1144,6 +1145,7 @@ msgstr "%{player} уравнивает ставку: %{amount}."
 msgid "%{player} calls %{call}. Reveal the dice."
 msgstr "%{player} объявляет %{call}. Раскройте кости."
 
+#: games/french_tarot_support/french_tarot_variants.rb:112
 msgid "%{player} calls %{card}."
 msgstr "%{player} вызывает карту %{card}."
 
@@ -1300,11 +1302,11 @@ msgstr "%{player} исправляет %{card}: %{before} → %{after}."
 msgid "%{player} could not pay %{count} tokens for %{reason} and was eliminated."
 msgstr "%{player} не смог заплатить %{count} жетонов за %{reason} и выбыл."
 
-#: games/cribbage_support/cribbage_table.rb:205
+#: games/cribbage_support/cribbage_table.rb:263
 msgid "%{player} counts the crib. Press Enter to give the score."
 msgstr "%{player} считает криб. Нажмите Enter, чтобы указать очки."
 
-#: games/cribbage_support/cribbage_table.rb:207
+#: games/cribbage_support/cribbage_table.rb:265
 msgid "%{player} counts their hand. Press Enter to give the score."
 msgstr "%{player} считает свою руку. Нажмите Enter, чтобы указать очки."
 
@@ -1750,6 +1752,7 @@ msgstr "%{player} присоединился к столу игрока %{owner}
 msgid "%{player} joined the room."
 msgstr "%{player} вошёл в комнату."
 
+#: games/french_tarot_support/french_tarot_table.rb:470
 msgid "%{player} joins the declarer."
 msgstr "%{player} присоединяется к разыгрывающему."
 
@@ -2017,7 +2020,7 @@ msgstr "%{player} открывает чёрный сундук: без изме�
 msgid "%{player} owes each other player %{amount}."
 msgstr "%{player} должен заплатить остальным игрокам по %{amount}."
 
-#: games/cribbage_support/cribbage_table.rb:213
+#: games/cribbage_support/cribbage_table.rb:270
 msgid "%{player} owns the crib."
 msgstr "Криб принадлежит %{player}."
 
@@ -2048,7 +2051,7 @@ msgstr "%{player} передаёт ход следующему игроку."
 msgid "%{player} passes."
 msgstr "%{player} пасует."
 
-#: games/cash_auction/presentation.rb:172 games/french_tarot_support/french_tarot_bidding.rb:62
+#: games/cash_auction/presentation.rb:172 games/french_tarot_support/french_tarot_bidding.rb:69
 msgctxt "Bidding"
 msgid "%{player} passes."
 msgstr "%{player} пасует."
@@ -2286,7 +2289,7 @@ msgstr "%{player} достиг предела очков. Остальные и�
 msgid "%{player} reaches the finish."
 msgstr "%{player} достигает финиша."
 
-#: games/cribbage_support/cribbage_table.rb:394 games/uno.rb:1246
+#: games/cribbage_support/cribbage_table.rb:491 games/uno.rb:1246
 msgid "%{player} received %{points} point."
 msgid_plural "%{player} received %{points} points."
 msgstr[0] "%{player} получил %{points} очко."
@@ -2892,6 +2895,7 @@ msgstr "%{player} выигрывает испытание."
 msgid "%{player} wins the game."
 msgstr "%{player} выигрывает игру."
 
+#: games/french_tarot_support/french_tarot_table.rb:551
 msgid "%{player} wins the little one at the end bonus: %{points} points."
 msgstr "%{player} получает %{points} очков за первый козырь в последней взятке."
 
@@ -2929,7 +2933,7 @@ msgstr[2] "%{player} выигрывает взятку и забирает %{cou
 msgid "%{player} wins the trick for %{points} points."
 msgstr "%{player} берёт взятку на %{points} очков."
 
-#: games/bouillabaisse.rb:179 games/bridge/presentation.rb:102 games/french_tarot_support/french_tarot_table.rb:375 games/hearts_support/hearts_table.rb:372
+#: games/bouillabaisse.rb:179 games/bridge/presentation.rb:102 games/french_tarot_support/french_tarot_table.rb:489 games/hearts_support/hearts_table.rb:372
 msgid "%{player} wins the trick."
 msgstr "%{player} выигрывает взятку."
 
@@ -3139,7 +3143,7 @@ msgstr "%{player}, команда %{team}"
 msgid "%{player}, you have 10 seconds left."
 msgstr "%{player}, у вас осталось 10 секунд."
 
-#: games/french_tarot_support/french_tarot_table.rb:413
+#: games/french_tarot_support/french_tarot_table.rb:533
 msgid "%{player}. Card points: %{points}. Required: %{target}."
 msgstr "%{player}. Очки в картах: %{points}. Требуется: %{target}."
 
@@ -3320,6 +3324,7 @@ msgstr "%{player}: %{seeds}"
 msgid "%{player}: %{square}"
 msgstr "%{player}: %{square}"
 
+#: games/mania_pisania.rb:302
 msgid "%{player}: %{status}"
 msgstr "%{player}: %{status}"
 
@@ -3342,7 +3347,7 @@ msgstr "%{player}: %{tricks}/%{bid}"
 msgid "%{player}: %{tricks}/%{target}"
 msgstr "%{player}: %{tricks}/%{target}"
 
-#: games/mania_pisania.rb:171
+#: games/mania_pisania.rb:359
 msgid "%{player}: %{words} words, %{errors} errors, %{wpm} WPM."
 msgstr "%{player}: слов — %{words}, ошибок — %{errors}, %{wpm} слов в минуту."
 
@@ -3537,7 +3542,7 @@ msgstr "%{property}; участков группы во владении: %{owne
 msgid "%{quantity} dice showing %{face}"
 msgstr "%{quantity} костей с гранью %{face}"
 
-#: games/card_game.rb:65 games/french_tarot_support/french_tarot_table.rb:344 games/makao.rb:915 games/makao.rb:922 games/ninety_nine.rb:1041 games/poker.rb:1626 games/spades.rb:1127 games/three_five_eight.rb:1155 games/tysiac.rb:1741
+#: games/card_game.rb:65 games/french_tarot_support/french_tarot_table.rb:447 games/makao.rb:915 games/makao.rb:922 games/ninety_nine.rb:1041 games/poker.rb:1626 games/spades.rb:1127 games/three_five_eight.rb:1155 games/tysiac.rb:1741
 msgid "%{rank} of %{suit}"
 msgstr "%{rank}, %{suit}"
 
@@ -3899,7 +3904,7 @@ msgstr "%{winner} выиграл партию."
 msgid "%{winner} won the match: %{scores}."
 msgstr "Матч выигрывает пара %{winner}: %{scores}."
 
-#: games/mania_pisania.rb:322
+#: games/mania_pisania.rb:337
 msgid "%{words} words, %{errors} errors, %{wpm} WPM."
 msgstr "Слов — %{words}, ошибок — %{errors}, %{wpm} слов в минуту."
 
@@ -5613,7 +5618,7 @@ msgstr "1 отель"
 msgid "1 hour before the start"
 msgstr "За 1 час до начала"
 
-#: games/mania_pisania.rb:72
+#: games/mania_pisania.rb:73
 msgid "1 minute"
 msgstr "1 минута"
 
@@ -5648,7 +5653,7 @@ msgstr "1. Используйте все пальцы. За каждым пал�
 msgid "10"
 msgstr "10"
 
-#: games/mania_pisania.rb:72
+#: games/mania_pisania.rb:73
 msgid "10 minutes"
 msgstr "10 минут"
 
@@ -5783,7 +5788,7 @@ msgstr "3 карты"
 msgid "3 hours before the start"
 msgstr "За 3 часа до начала"
 
-#: games/mania_pisania.rb:72
+#: games/mania_pisania.rb:73
 msgid "3 minutes"
 msgstr "3 минуты"
 
@@ -5891,7 +5896,7 @@ msgstr "4 — прочитать вторую общую карту в холд�
 msgid "4: select one kept die showing 4 for rerolling."
 msgstr "4: выбрать один отложенный кубик с четвёркой для переброса."
 
-#: games/mania_pisania.rb:72
+#: games/mania_pisania.rb:73
 msgid "5 minutes"
 msgstr "5 минут"
 
@@ -6531,7 +6536,7 @@ msgstr "Каждый выбранный кубик должен входить �
 msgid "A separate %{chance}%% chance: %{effect}"
 msgstr "Отдельная вероятность %{chance}%%: %{effect}"
 
-#: lib/mania_pisania/shared_text.rb:24
+#: lib/mania_pisania/shared_text.rb:34
 msgid "A shared text may contain at most 1000000 UTF-8 bytes."
 msgstr "Общий текст может содержать не более 1000000 байт UTF-8."
 
@@ -7882,6 +7887,7 @@ msgstr "Ва-банк означает ставку всех оставшихс�
 msgid "All-in puts in your remaining chips, subject to the betting limits. Other players still have to respond. If you cannot afford a full call, you may call with everything you have. An all-in smaller than a full raise does not normally let players who already acted raise again; several small increases must add up to a full raise before that right returns. If nobody can continue betting, the game completes the board where needed and compares the hands."
 msgstr "При олл-ине вы ставите все оставшиеся фишки с учётом лимитов ставок. Остальные игроки всё равно должны ответить. Если фишек не хватает для полного колла, можно уравнять ставку всеми имеющимися фишками. Олл-ин меньше полного повышения обычно не возвращает право повысить ставку игрокам, которые уже сделали ход; несколько небольших повышений должны в сумме составить полное повышение, чтобы это право вернулось. Если никто больше не может делать ставки, игра при необходимости открывает оставшиеся общие карты и сравнивает комбинации."
 
+#: games/french_tarot_support/french_tarot_table.rb:170
 msgid "Allow Push for five or six players"
 msgstr "Разрешить повышение при пяти или шести игроках"
 
@@ -7935,6 +7941,7 @@ msgstr "Добор при наличии подходящей кости по у
 msgid "Allow exchanging all five cards"
 msgstr "Разрешить обмен всех пяти карт"
 
+#: games/french_tarot_support/french_tarot_table.rb:168
 msgid "Allow handful announcements"
 msgstr "Разрешить объявлять горсть козырей"
 
@@ -7949,6 +7956,7 @@ msgstr "Добровольный пас также разрешён по умо�
 msgid "Allow passing is on by default. P gives your turn to the opponent even if you can place a disc. There is no limit on voluntary passes and repeated passes do not end the game. When passing is disabled, a turn is skipped only if no placement is possible. A full board or no possible placement for either player ends the game: more discs wins, equal numbers draw. Old saved games retain their original rules."
 msgstr "По умолчанию режим «разрешить передачу». P отдаёт ваш ход сопернику, даже если вы можете поставить диск. Нет ограничения на добровольные передачи, и повторные передачи не завершают игру. Когда передача отключена, ход пропускается только если позиционирование невозможно. Полная доска или отсутствие возможного места для любого игрока заканчивает игру: выигрывает больше дисков, равное количество ничьих. Старые сохранения сохраняют свои оригинальные правила."
 
+#: games/french_tarot_support/french_tarot_table.rb:172
 msgid "Allow three, five or six players"
 msgstr "Разрешить игру втроём, впятером и вшестером"
 
@@ -7972,7 +7980,7 @@ msgstr "Вы уже зарегистрированы."
 msgid "Also added Biblios by dawidpieper (Pajper): a card game of building a library and bidding at auctions, for two to four players, with bots and Polish translation."
 msgstr "Также добавлена Biblios от dawidpieper (Pajper) — карточная игра для двух–четырёх участников о создании библиотеки и аукционных торгах, с ботами и польским переводом."
 
-#: lib/game_shortcut_bindings.rb:69
+#: lib/game_shortcut_bindings.rb:81
 msgid "Alt"
 msgstr "Alt"
 
@@ -8124,17 +8132,18 @@ msgstr "Угол в градусах (от 0 до 359,99)"
 msgid "Animal"
 msgstr "Животное"
 
+#: games/french_tarot_support/french_tarot_table.rb:224 games/french_tarot_support/french_tarot_variants.rb:89
 msgid "Announce a handful"
 msgstr "Объявить горсть козырей"
 
 msgid "Announce lobby changes"
 msgstr "Объявлять изменения в общем зале"
 
-#: lib/mania_pisania/client.rb:346
+#: lib/mania_pisania/client.rb:356
 msgid "Announce typing errors with sounds"
 msgstr "Сообщать об ошибках звуком"
 
-#: lib/mania_pisania/client.rb:345
+#: lib/mania_pisania/client.rb:355
 msgid "Announce typing errors with speech"
 msgstr "Сообщать об ошибках речью"
 
@@ -8445,7 +8454,7 @@ msgstr "Стрелки: просмотр карт или выбор цветов
 msgid "Arrows: browse cards or combinations."
 msgstr "Стрелки: просматривать карты или комбинации."
 
-#: games/generated/rulebooks/belote.rb:22 games/generated/rulebooks/cribbage.rb:18 games/generated/rulebooks/hearts.rb:16 games/generated/rulebooks/jass.rb:18
+#: games/generated/rulebooks/belote.rb:22 games/generated/rulebooks/cribbage.rb:22 games/generated/rulebooks/hearts.rb:16 games/generated/rulebooks/jass.rb:18
 msgid "Arrows: browse cards or menu choices."
 msgstr "Стрелки: просматривать карты или пункты меню."
 
@@ -9617,6 +9626,7 @@ msgstr "Сумма ставки"
 msgid "Bid amount; type A for all-in and press Enter"
 msgstr "Сумма ставки; для ва-банка введите A и нажмите Enter"
 
+#: games/french_tarot_support/french_tarot_table.rb:23
 msgid "Bid for a contract and capture tricks to fulfil it."
 msgstr "Выиграйте торги и наберите во взятках очки для выполнения контракта."
 
@@ -10012,15 +10022,15 @@ msgstr "Точкам Брайля соответствуют следующие 
 msgid "Braille input"
 msgstr "Ввод по Брайлю"
 
-#: lib/mania_pisania/client.rb:377 lib/mania_pisania/client.rb:592
+#: lib/mania_pisania/client.rb:387 lib/mania_pisania/client.rb:631
 msgid "Braille is unavailable: %{reason}"
 msgstr "Брайль недоступен: %{reason}"
 
-#: lib/mania_pisania/client.rb:343
+#: lib/mania_pisania/client.rb:353
 msgid "Braille table"
 msgstr "Таблица Брайля"
 
-#: games/mania_pisania.rb:73
+#: games/mania_pisania.rb:74
 msgid "Braille typing"
 msgstr "Ввод по Брайлю"
 
@@ -10332,7 +10342,7 @@ msgstr "C: прочитайте карточку, если ваша роль м�
 msgid "C: read the cards on the table, your own first, then each opponent's."
 msgstr "C: сначала читайте карты на столе, сначала свои, потом карты каждого соперника."
 
-#: games/generated/rulebooks/belote.rb:32 games/generated/rulebooks/cribbage.rb:23 games/generated/rulebooks/french_tarot.rb:25 games/generated/rulebooks/hearts.rb:22 games/generated/rulebooks/jass.rb:26
+#: games/generated/rulebooks/belote.rb:32 games/generated/rulebooks/cribbage.rb:27 games/generated/rulebooks/french_tarot.rb:25 games/generated/rulebooks/hearts.rb:22 games/generated/rulebooks/jass.rb:26
 msgid "C: read the cards on the table."
 msgstr "C: прочитать карты на столе."
 
@@ -10424,12 +10434,15 @@ msgstr "Оспорить блеф"
 msgid "Call exactly"
 msgstr "Объявить точное количество"
 
+#: games/french_tarot_support/french_tarot_table.rb:171
 msgid "Call partners with five or six players"
 msgstr "Вызывать партнёров при пяти или шести игроках"
 
+#: games/french_tarot_support/french_tarot_variants.rb:83
 msgid "Call the first partner"
 msgstr "Вызвать первого партнёра"
 
+#: games/french_tarot_support/french_tarot_variants.rb:83
 msgid "Call the second partner"
 msgstr "Вызвать второго партнёра"
 
@@ -10449,7 +10462,7 @@ msgstr "Спокойный (короткий поиск)"
 msgid "Calza: exact calls can recover a die"
 msgstr "Calza: точное количество может вернуть кость"
 
-#: __app.rb:2339 __app.rb:3645 games/krowa_support/client.rb:220 games/krowa_support/client.rb:381 games/krowa_support/leaderboards.rb:252 games/rummy_ui.rb:26 lib/audio_ball/settings.rb:24 lib/axel_pong/settings.rb:41 lib/darts/settings.rb:43 lib/game_option_editor.rb:73 lib/game_room_screens.rb:363 lib/game_room_ui.rb:78 lib/game_screen.rb:732 lib/game_screen.rb:781 lib/game_surfaces/billiards_surface.rb:390 lib/game_surfaces/word_board.rb:208 lib/krowa_word_proposals.rb:119 lib/mania_pisania/client.rb:353 lib/mania_pisania/client.rb:623 lib/mania_pisania/text_import_dialog.rb:18 lib/quiz_contributions/views.rb:145 lib/quiz_contributions/views.rb:166 lib/table_voice_screen.rb:196 lib/tournaments/draft_details_editor.rb:123 lib/tournaments/draft_details_editor.rb:35 lib/tournaments/draft_editor.rb:42 lib/tournaments/local_fixed_team_execution_details.rb:40 lib/tournaments/local_fixed_team_execution_details.rb:68 lib/tournaments/local_test_dialogs.rb:182 lib/tournaments/local_test_dialogs.rb:213 lib/tournaments/match_entry_screen.rb:386 lib/tournaments/public_preview.rb:104 lib/tournaments/publication_editor.rb:82 lib/tournaments/server_forfeit_screen.rb:183 lib/tournaments/server_forfeit_screen.rb:207 lib/tournaments/server_forfeit_screen.rb:217 lib/tournaments/server_forfeit_screen.rb:30 lib/tournaments/server_forfeit_screen.rb:62 lib/tournaments/server_forfeit_screen.rb:86 lib/tournaments/tournament_dates_editor.rb:61 lib/tournaments/tournament_setup_editor.rb:30
+#: __app.rb:2339 __app.rb:3645 games/krowa_support/client.rb:220 games/krowa_support/client.rb:381 games/krowa_support/leaderboards.rb:252 games/rummy_ui.rb:26 lib/audio_ball/settings.rb:24 lib/axel_pong/settings.rb:41 lib/darts/settings.rb:43 lib/game_option_editor.rb:73 lib/game_room_screens.rb:363 lib/game_room_ui.rb:78 lib/game_screen.rb:732 lib/game_screen.rb:781 lib/game_surfaces/billiards_surface.rb:390 lib/game_surfaces/word_board.rb:208 lib/krowa_word_proposals.rb:119 lib/mania_pisania/client.rb:363 lib/mania_pisania/client.rb:662 lib/mania_pisania/text_import_dialog.rb:18 lib/quiz_contributions/views.rb:145 lib/quiz_contributions/views.rb:166 lib/table_voice_screen.rb:196 lib/tournaments/draft_details_editor.rb:123 lib/tournaments/draft_details_editor.rb:35 lib/tournaments/draft_editor.rb:42 lib/tournaments/local_fixed_team_execution_details.rb:40 lib/tournaments/local_fixed_team_execution_details.rb:68 lib/tournaments/local_test_dialogs.rb:182 lib/tournaments/local_test_dialogs.rb:213 lib/tournaments/match_entry_screen.rb:386 lib/tournaments/public_preview.rb:104 lib/tournaments/publication_editor.rb:82 lib/tournaments/server_forfeit_screen.rb:183 lib/tournaments/server_forfeit_screen.rb:207 lib/tournaments/server_forfeit_screen.rb:217 lib/tournaments/server_forfeit_screen.rb:30 lib/tournaments/server_forfeit_screen.rb:62 lib/tournaments/server_forfeit_screen.rb:86 lib/tournaments/tournament_dates_editor.rb:61 lib/tournaments/tournament_setup_editor.rb:30
 msgid "Cancel"
 msgstr "Отмена"
 
@@ -10754,7 +10767,7 @@ msgstr "Карты отсортированы по достоинству."
 msgid "Cards still to pass: %{count}."
 msgstr "Осталось передать карт: %{count}."
 
-#: games/cribbage_support/cribbage_table.rb:112
+#: games/cribbage_support/cribbage_table.rb:166
 msgid "Cards to count"
 msgstr "Карты для подсчёта"
 
@@ -11071,11 +11084,11 @@ msgstr "Название комнаты"
 msgid "Channel space"
 msgstr "Пространство комнаты"
 
-#: games/mahjong_support/tile_labels.rb:14 lib/mania_pisania/client.rb:351
+#: games/mahjong_support/tile_labels.rb:14 lib/mania_pisania/client.rb:361
 msgid "Characters"
 msgstr "Символы"
 
-#: lib/mania_pisania/client.rb:351
+#: lib/mania_pisania/client.rb:361
 msgid "Characters and words"
 msgstr "Символы и слова"
 
@@ -11086,7 +11099,7 @@ msgstr "Чат"
 msgid "Chat history"
 msgstr "История чата"
 
-#: lib/game_screen/input.rb:438
+#: lib/game_screen/input.rb:439
 msgid "Chat is not available."
 msgstr "Чат недоступен."
 
@@ -11262,7 +11275,7 @@ msgstr "Проверка обновлений Game Room"
 msgid "Checking for Power Games updates"
 msgstr "Проверка обновлений Power Games"
 
-#: lib/game_screen/input.rb:577
+#: lib/game_screen/input.rb:578
 msgid "Checking for game updates"
 msgstr "Проверка обновлений партии"
 
@@ -11420,7 +11433,7 @@ msgstr "При создании стола выберите классическ
 
 #: games/generated/rulebooks/cribbage.rb:13
 msgid "Choose Go if no card fits. Skip players who passed or have no cards. If nobody can play, the last player to play scores one and the total resets. Reaching 31 scores two instead. The next player with cards leads."
-msgstr ""
+msgstr "Выберите «Пас», если ни одна карта не подходит. Игроков без карт и тех, кто спасовал, пропускают. Если никто не может продолжить, последний сделавший ход получает очко. За ровно 31 дают два. Сумма обнуляется, начинает следующий игрок с картами."
 
 #: games/generated/rulebooks/cribbage.rb:12
 msgid "Choose Go when none of your cards fits. The other player may keep playing. When neither can continue, the last player to lay a card scores one and the total resets to zero. Reaching exactly 31 gives two points instead. After the reset, the other player leads if they still have cards."
@@ -11506,7 +11519,7 @@ msgstr "Перед составлением плана матчей выбери
 msgid "Choose a 9 by 9, 13 by 13 or 19 by 19 board. Chinese-style area counts living stones plus surrounded empty points. Territory counts surrounded empty points plus captured and agreed dead opposing stones. White receives the selected komi. Atari Go ends at the first capture; two passes without a capture draw. All variants use positional superko: a placement may not recreate any earlier complete board position. Territory mode uses agreed dead groups and neutral seki regions, not automatic Japanese life-and-death adjudication. No automatic bent-four ruling or referee is implemented."
 msgstr "Доски 9, 13 или 19 пунктов по стороне. Подсчёт площади в китайском стиле складывает живые камни и окружённые пустые пункты. Подсчёт территории складывает пустые пункты, пленных и согласованные мёртвые камни противника. Белые получают выбранное коми. В Атари-го побеждает первый захват; два паса дают ничью. Во всех вариантах действует позиционное суперко. Территориальный вариант требует согласования мёртвых групп и нейтрального сэки, а не полного японского судейства жизни и смерти."
 
-#: lib/mania_pisania/client.rb:618
+#: lib/mania_pisania/client.rb:657
 msgid "Choose a Liblouis table: .ctb, .utb, .tbl or .uti."
 msgstr "Выберите таблицу Liblouis: .ctb, .utb, .tbl или .uti."
 
@@ -11579,11 +11592,11 @@ msgstr "Выберите столбец и нажмите Enter. Ваша фиш
 msgid "Choose a concealed kong"
 msgstr "Выберите закрытый конг"
 
-#: games/french_tarot_support/french_tarot_bidding.rb:42
+#: games/french_tarot_support/french_tarot_bidding.rb:46
 msgid "Choose a contract"
 msgstr "Выберите контракт"
 
-#: games/belote_support/belote_table.rb:138 games/belote_support/belote_table.rb:141 games/french_tarot_support/french_tarot_bidding.rb:41
+#: games/belote_support/belote_table.rb:138 games/belote_support/belote_table.rb:141 games/french_tarot_support/french_tarot_bidding.rb:45
 msgid "Choose a contract or pass"
 msgstr "Выбрать контракт или пас"
 
@@ -11610,7 +11623,7 @@ msgstr "Выберите ряд, защититесь, затем ударьте
 msgid "Choose a local draft"
 msgstr "Выберите локальный черновик"
 
-#: games/mania_pisania.rb:71
+#: games/mania_pisania.rb:72
 msgid "Choose a local text"
 msgstr "Выбрать локальный текст"
 
@@ -12265,7 +12278,7 @@ msgstr "Даты и время в указанном часовом поясе, 
 msgid "Claim bingo"
 msgstr "Заявить бинго"
 
-#: games/cribbage_support/cribbage_table.rb:375
+#: games/cribbage_support/cribbage_table.rb:471
 msgid "Claimed: %{claimed}; correct score: %{actual}. %{player} receives the difference: %{points}."
 msgstr "Указано: %{claimed}; верно: %{actual}. %{player} получает разницу: %{points}."
 
@@ -12747,11 +12760,11 @@ msgstr "Продолжить редактирование"
 msgid "Continue without drawing"
 msgstr "Продолжить без добора"
 
-#: games/french_tarot_support/french_tarot_table.rb:415
+#: games/french_tarot_support/french_tarot_table.rb:535
 msgid "Contract failed."
 msgstr "Контракт не выполнен."
 
-#: games/french_tarot_support/french_tarot_table.rb:415
+#: games/french_tarot_support/french_tarot_table.rb:535
 msgid "Contract fulfilled."
 msgstr "Контракт выполнен."
 
@@ -12790,7 +12803,7 @@ msgstr "Контракты, нулевые заявки и мешки"
 msgid "Contracts, nils and overtricks"
 msgstr "Контракты, нулевые заявки и лишние взятки"
 
-#: games/generated/rulebooks/belote.rb:21 games/generated/rulebooks/bingo.rb:18 games/generated/rulebooks/blackjack.rb:22 games/generated/rulebooks/blackjack_dice.rb:19 games/generated/rulebooks/cash_auction.rb:42 games/generated/rulebooks/cribbage.rb:17 games/generated/rulebooks/go.rb:15 games/generated/rulebooks/hearts.rb:15 games/generated/rulebooks/jass.rb:17 games/generated/rulebooks/krowa.rb:44 games/generated/rulebooks/liars_dice.rb:17 games/generated/rulebooks/roulette.rb:15
+#: games/generated/rulebooks/belote.rb:21 games/generated/rulebooks/bingo.rb:18 games/generated/rulebooks/blackjack.rb:22 games/generated/rulebooks/blackjack_dice.rb:19 games/generated/rulebooks/cash_auction.rb:42 games/generated/rulebooks/cribbage.rb:21 games/generated/rulebooks/go.rb:15 games/generated/rulebooks/hearts.rb:15 games/generated/rulebooks/jass.rb:17 games/generated/rulebooks/krowa.rb:44 games/generated/rulebooks/liars_dice.rb:17 games/generated/rulebooks/roulette.rb:15
 msgid "Controls"
 msgstr "Управление"
 
@@ -12929,7 +12942,7 @@ msgstr "Не удалось открыть путеводитель по Power G
 msgid "Could not prepare braille tables: %{reason}"
 msgstr "Не удалось подготовить таблицы Брайля: %{reason}"
 
-#: lib/mania_pisania/client.rb:322 lib/mania_pisania/client.rb:93
+#: lib/mania_pisania/client.rb:332 lib/mania_pisania/client.rb:96
 msgid "Could not prepare the typing save: %{reason}"
 msgstr "Не удалось подготовить сохранение: %{reason}"
 
@@ -12980,11 +12993,11 @@ msgstr "Не удалось сохранить изменения в вашем 
 msgid "Could not save the local gallery or dictionary."
 msgstr "Не удалось сохранить локальную галерею или словарь."
 
-#: lib/mania_pisania/client.rb:586 lib/mania_pisania/text_library_dialog.rb:50
+#: lib/mania_pisania/client.rb:625 lib/mania_pisania/text_library_dialog.rb:50
 msgid "Could not save typing progress: %{reason}"
 msgstr "Не удалось сохранить прогресс печати: %{reason}"
 
-#: lib/mania_pisania/client.rb:379 lib/mania_pisania/settings.rb:32
+#: lib/mania_pisania/client.rb:389 lib/mania_pisania/settings.rb:32
 msgid "Could not save typing settings."
 msgstr "Не удалось сохранить настройки печати."
 
@@ -12994,7 +13007,7 @@ msgstr "Не удалось сохранить тексты для печати.
 
 #: games/generated/rulebooks/cribbage.rb:16
 msgid "Count all hands in seating order after the dealer, then the crib. Include the starter. Each combination totalling 15 and each pair score two. Each longest run of at least three scores one per card. A flush scores one per matching card when all hand cards match. In the crib the starter must also match. A jack matching the starter's suit adds one."
-msgstr ""
+msgstr "Считайте руки по порядку от следующего за сдающим, затем криб. Учитывайте стартовую карту. Каждая комбинация на 15 и каждая пара дают два очка. Каждая самая длинная последовательность из трёх или более карт даёт очко за карту. Для флеша все карты руки должны быть одной масти, а в крибе должна совпасть и стартовая карта. Валет её масти даёт очко."
 
 #: games/duck_racing_support/presentation.rb:55 games/generated/rulebooks/duck_racing.rb:83
 msgid "Count the ducks"
@@ -13024,7 +13037,7 @@ msgstr "Посчитайте кряканья, введите ответ и на
 msgid "Count the tiles left behind"
 msgstr "Посчитайте оставшиеся кости"
 
-#: games/cribbage_support/cribbage_table.rb:96
+#: games/cribbage_support/cribbage_table.rb:150
 msgid "Count these cards"
 msgstr "Подсчитать эти карты"
 
@@ -13186,11 +13199,11 @@ msgstr "Создание стола"
 msgid "Creating tournament table"
 msgstr "Создание турнирного стола"
 
-#: games/cribbage_support/cribbage_table.rb:112
+#: games/cribbage_support/cribbage_table.rb:166
 msgid "Crib"
 msgstr "Криб"
 
-#: games/cribbage_support/cribbage_table.rb:15
+#: games/cribbage_support/cribbage_table.rb:16
 msgid "Cribbage"
 msgstr "Криббедж"
 
@@ -13200,7 +13213,7 @@ msgstr "В криббедж играют двое. Побеждает первы
 
 #: games/generated/rulebooks/cribbage.rb:10
 msgid "Cribbage is for two to six players. The first player or team to reach the table's point target wins. In the table settings, enter a positive number under Points to win. The default is 121. The deal rotates after each hand, and the crib scores for the dealer."
-msgstr ""
+msgstr "В криббедж играют от двух до шести человек. Побеждает игрок или команда, которые первыми набирают нужное количество очков. В настройках стола можно указать положительное число очков для победы. По умолчанию это 121. Сдающий меняется после каждой сдачи и получает очки за криб."
 
 #: games/kosciane.rb:205
 msgid "Cross out %{category}"
@@ -13218,7 +13231,7 @@ msgstr "Звуки зрителей выключены."
 msgid "Crowd on."
 msgstr "Звуки зрителей включены."
 
-#: lib/game_shortcut_bindings.rb:68
+#: lib/game_shortcut_bindings.rb:80
 msgid "Ctrl"
 msgstr "Ctrl"
 
@@ -13250,7 +13263,7 @@ msgstr "Ctrl+C: просмотреть текущую взятку."
 msgid "Ctrl+C: browse the trick cards."
 msgstr "Ctrl+C: просмотреть карты взятки."
 
-#: games/generated/rulebooks/belote.rb:33 games/generated/rulebooks/cribbage.rb:24 games/generated/rulebooks/hearts.rb:23 games/generated/rulebooks/jass.rb:27
+#: games/generated/rulebooks/belote.rb:33 games/generated/rulebooks/cribbage.rb:28 games/generated/rulebooks/hearts.rb:23 games/generated/rulebooks/jass.rb:27
 msgid "Ctrl+C: browse those cards."
 msgstr "Ctrl+C: просмотреть эти карты."
 
@@ -13670,7 +13683,7 @@ msgstr "Для Cutthroat нужны ровно три игрока."
 msgid "Cutthroat: three players"
 msgstr "Cutthroat: три игрока"
 
-#: games/mania_pisania.rb:68
+#: games/mania_pisania.rb:69
 msgid "Czech"
 msgstr "Чешский"
 
@@ -13767,7 +13780,7 @@ msgstr "D: прочитать последний бросок."
 msgid "D: read the rolled dice."
 msgstr "D: прочитать выпавшие значения кубиков."
 
-#: games/generated/rulebooks/cribbage.rb:20
+#: games/generated/rulebooks/cribbage.rb:24
 msgid "D: read the starter."
 msgstr "D: прочитать стартовую карту."
 
@@ -13987,6 +14000,7 @@ msgstr "День"
 msgid "Deadline passed"
 msgstr "Срок истёк"
 
+#: games/french_tarot_support/french_tarot_table.rb:351
 msgid "Deal %{round} of %{total}."
 msgstr "Сдача %{round} из %{total}."
 
@@ -13998,7 +14012,7 @@ msgstr "Сдача %{round} из 18. Сдающий: %{dealer}; %{chooser} вы�
 msgid "Deal %{round} of 18. %{details}."
 msgstr "Сдача %{round} из 18. %{details}."
 
-#: games/scopa.rb:160
+#: games/french_tarot_support/french_tarot_table.rb:349 games/scopa.rb:160
 msgid "Deal %{round}."
 msgstr "Раздача %{round}."
 
@@ -14014,7 +14028,7 @@ msgstr "Сдача %{round}. Сдаёт %{dealer}. %{vulnerability}."
 msgid "Deal cards"
 msgstr "Раздать карты"
 
-#: games/french_tarot_support/french_tarot_table.rb:130
+#: games/french_tarot_support/french_tarot_table.rb:165
 msgid "Deal limit (0 for no limit)"
 msgstr "Предел раздач (0 — без предела)"
 
@@ -14116,15 +14130,15 @@ msgstr "Заказать следующий удар"
 msgid "Declared: %{ball}; %{pocket}."
 msgstr "Заказ: %{ball}; %{pocket}."
 
-#: games/french_tarot_support/french_tarot_table.rb:116
+#: games/french_tarot_support/french_tarot_table.rb:151
 msgid "Declarer: %{declarer}. Defenders: %{defenders}."
 msgstr "Разыгрывающий: %{declarer}. Защита: %{defenders}."
 
-#: games/french_tarot_support/french_tarot_bidding.rb:69
+#: games/french_tarot_support/french_tarot_bidding.rb:78
 msgid "Declarer: %{player}."
 msgstr "Разыгрывающий: %{player}."
 
-#: games/french_tarot_support/french_tarot_table.rb:216
+#: games/french_tarot_support/french_tarot_table.rb:287
 msgid "Declarer: %{player}. Contract: %{contract}."
 msgstr "Разыгрывающий: %{player}. Контракт: %{contract}."
 
@@ -14501,17 +14515,18 @@ msgstr "Сброс"
 msgid "Discard %{card}?"
 msgstr "Сбросить карту %{card}?"
 
-#: games/french_tarot_support/french_tarot_table.rb:221
+#: games/french_tarot_support/french_tarot_table.rb:292
 msgid "Discard %{count} more card."
 msgid_plural "Discard %{count} more cards."
 msgstr[0] "Отложите ещё %{count} карту."
 msgstr[1] "Отложите ещё %{count} карты."
 msgstr[2] "Отложите ещё %{count} карт."
 
-#: games/french_tarot_support/french_tarot_table.rb:165
+#: games/french_tarot_support/french_tarot_table.rb:209
 msgid "Discard an ordinary suited card while you still have one that can be discarded."
 msgstr "Пока у вас есть обычные мастевые карты, разрешённые для сноса, нужно выбрать одну из них."
 
+#: games/french_tarot_support/french_tarot_table.rb:338
 msgid "Discard complete. Play begins."
 msgstr "Сброс завершён. Начинается розыгрыш."
 
@@ -15136,7 +15151,7 @@ msgstr "Во время игры вы можете просматривать д
 msgid "During play you hear the cue, ball collisions, cushions and pocket drops. The spoken outcome tells you what was hit and pocketed and gives the referee’s decision. U opens the chronological contacts of the last shot, with angle, power and spin. Y calculates the current whole shot and shows its outcome and final positions without moving the real balls. Escape closes a report."
 msgstr "Во время игры вы слышите удар кия, столкновения шаров, удары о борта и падения в лузы. Голосовой итог сообщает касания и забитые шары, а также решение судьи. U открывает последовательность контактов последнего удара с углом, силой и вращением. Y рассчитывает весь текущий удар и показывает его результат и конечные позиции, не двигая настоящие шары. Escape закрывает отчёт."
 
-#: games/generated/rulebooks/cribbage.rb:14
+#: games/generated/rulebooks/cribbage.rb:15
 msgid "During play, a total of 15 scores two. Two, three or four consecutive cards of the same rank score 2, 6 or 12. A run of at least three consecutive ranks at the end of the sequence scores its length, regardless of their playing order. For example, 3, 5, 4 scores three."
 msgstr "При выкладывании сумма 15 даёт два очка. Две, три или четыре карты одного достоинства подряд дают 2, 6 или 12 очков. Последовательность из трёх и более соседних достоинств в конце ряда даёт по очку за карту независимо от порядка выкладывания: 3, 5, 4 дают три очка."
 
@@ -15463,7 +15478,7 @@ msgstr "Восток–Запад"
 msgid "East-West vulnerable"
 msgstr "Восток–Запад в зоне"
 
-#: games/axel_pong.rb:49 games/billiards.rb:99 games/darts.rb:73 games/mania_pisania.rb:74
+#: games/axel_pong.rb:49 games/billiards.rb:99 games/darts.rb:73 games/mania_pisania.rb:75
 msgid "Easy"
 msgstr "Лёгкий"
 
@@ -15625,6 +15640,7 @@ msgstr "Взятие на проходе — это специальное вз�
 msgid "En passant is available only immediately after an opposing pawn advances two fields and finishes beside your pawn. Move your pawn diagonally to the field that opposing pawn passed; that pawn is captured even though the destination was empty."
 msgstr "Взятие на проходе возможно только сразу после хода пешки соперника на два поля, если она остановилась рядом с вашей. Переместите свою пешку по диагонали на поле, которое она пересекла; пешка соперника снимается, хотя поле назначения было пустым."
 
+#: games/french_tarot_support/french_tarot_table.rb:179
 msgid "Enable additional player counts to play with three, five or six players."
 msgstr "Для игры втроём, впятером или вшестером включите дополнительные варианты числа игроков."
 
@@ -15656,7 +15672,7 @@ msgstr "Дата окончания (ГГГГ-ММ-ДД; пусто — дата
 msgid "End each turn by choosing one unused category. The list shows the points you would receive, including zero when the dice do not satisfy that category. Once used, a category cannot be changed or used again in that match. After everyone fills the sheet, the highest total wins, or the selected next match starts. Tied highest totals share the result."
 msgstr "Завершайте ход выбором неиспользованной категории. Список показывает будущие очки, включая ноль, если кубики не подходят. Записанную категорию нельзя изменить или использовать снова в этом матче. Когда все заполнят лист, побеждает наибольшая сумма либо начинается следующий выбранный матч. При равных максимумах результат делится."
 
-#: games/mania_pisania.rb:286
+#: games/mania_pisania.rb:283
 msgid "End match"
 msgstr "Завершить матч"
 
@@ -15676,7 +15692,7 @@ msgstr "Конец встречного движения снимает толь
 msgid "End of speed limit"
 msgstr "Конец ограничения скорости"
 
-#: games/french_tarot_support/french_tarot_table.rb:426
+#: games/french_tarot_support/french_tarot_table.rb:561
 msgid "End of the deal."
 msgstr "Конец раздачи."
 
@@ -15786,7 +15802,7 @@ msgstr "Вражеские воды. %{turn}"
 msgid "Enemy waters. Choose a square and press Enter."
 msgstr "Поле соперника. Выберите клетку и нажмите Enter."
 
-#: content/languages.rb:7 games/categories.rb:204 games/categories.rb:272 games/mania_pisania.rb:68
+#: content/languages.rb:7 games/categories.rb:204 games/categories.rb:272 games/mania_pisania.rb:69
 msgid "English"
 msgstr "Английский"
 
@@ -16014,7 +16030,7 @@ msgstr "Enter в списке заявок: сделать выбранную з
 msgid "Enter in the rules inserts a new line. Only the Publish in local test button submits. Escape cancels."
 msgstr "Enter в тексте правил добавляет новую строку. Отправляет только кнопка «Опубликовать в локальном тесте». Escape отменяет."
 
-#: games/french_tarot_support/french_tarot_table.rb:138
+#: games/french_tarot_support/french_tarot_table.rb:182
 msgid "Enter non-negative limits."
 msgstr "Введите неотрицательные пределы."
 
@@ -16180,7 +16196,7 @@ msgstr "Enter — подтвердить выбранную ставку или 
 msgid "Enter: confirm the selected grade or submission action."
 msgstr "Enter: подтвердите выбранную оценку или действие по сдаче."
 
-#: games/generated/rulebooks/cribbage.rb:19
+#: games/generated/rulebooks/cribbage.rb:23
 msgid "Enter: discard or play the selected card; when counting, open the score field. Select Go when no card fits."
 msgstr "Enter: отложить или сыграть выбранную карту; при подсчёте открыть поле очков. Если ни одна карта не подходит, выберите Пас."
 
@@ -16533,7 +16549,7 @@ msgstr "Все выбрали. Карты раскрываются."
 msgid "Everyone hears the two cards each player receives and their total. Later draws are also announced."
 msgstr "В начале игры вы услышите обе карты каждого игрока и их сумму. Каждая следующая взятая карта тоже объявляется."
 
-#: games/french_tarot_support/french_tarot_bidding.rb:76
+#: games/french_tarot_support/french_tarot_bidding.rb:81
 msgid "Everyone passed. The cards will be dealt again."
 msgstr "Все спасовали. Карты будут сданы заново."
 
@@ -17534,6 +17550,10 @@ msgstr "Ход в масть, перебивание и игра козырем"
 msgid "Food"
 msgstr "Еда"
 
+#: games/french_tarot_support/french_tarot_table.rb:311 games/french_tarot_support/french_tarot_table.rb:442
+msgid "Fool"
+msgstr "Шут"
+
 #: games/generated/rulebooks/mahjong.rb:234
 msgid "For 1 han 30 fu without bonuses, a non-dealer wins 1000 on a discard, or 500 from the dealer and 300 from each other opponent on self-draw, totaling 1100. A dealer wins 1500 on a discard or 500 from each opponent, also 1500."
 msgstr "При 1 хан 30 фу без бонусов несдающий получает 1000 на сбросе либо 500 от сдающего и по 300 от остальных при победе со стены, всего 1100. Сдающий получает 1500 на сбросе или по 500 от каждого соперника, также 1500."
@@ -17832,7 +17852,7 @@ msgstr "Фишки упорядочены вручную."
 msgid "Free shot available; M optionally moves the cue ball into baulk."
 msgstr "Доступен свободный удар. Клавиша M позволяет перенести биток в болкер."
 
-#: games/mania_pisania.rb:66
+#: games/mania_pisania.rb:67
 msgid "Free typing"
 msgstr "Свободная печать"
 
@@ -17840,7 +17860,7 @@ msgstr "Свободная печать"
 msgid "Free typing ends at the end of the text, at the time limit, or when you choose Finish typing. Multiplayer results appear after everyone finishes. The score combines WPM with an accuracy factor; the highest score wins and equal scores tie. Results remain at the table and in its history. There is no separate Typing Mania server leaderboard."
 msgstr "Свободная печать заканчивается, когда текст набран до конца, истекло отведённое время или выбрана команда «Завершить печать». В сетевой игре результаты появляются после завершения печати всеми игроками. Итоговые очки учитывают скорость в словах в минуту (WPM) и коэффициент точности; побеждает наибольший результат, при равенстве очков объявляется ничья. Результаты остаются за столом и в его истории. Отдельной серверной таблицы рекордов Мании печати нет."
 
-#: games/french_tarot_support/french_tarot_table.rb:20
+#: games/french_tarot_support/french_tarot_table.rb:22
 msgid "French Tarot"
 msgstr "Французское таро"
 
@@ -18063,7 +18083,7 @@ msgstr "Детали игры"
 msgid "Game duration: %{duration}."
 msgstr "Длительность партии: %{duration}."
 
-#: lib/game_layout.rb:303
+#: lib/game_layout.rb:304
 msgid "Game history"
 msgstr "История партии"
 
@@ -18271,7 +18291,7 @@ msgstr "Главный железнодорожный вокзал — Белг�
 msgid "Go"
 msgstr "Го"
 
-#: games/cribbage_support/cribbage_table.rb:121
+#: games/cribbage_support/cribbage_table.rb:175
 msgctxt "Cribbage"
 msgid "Go"
 msgstr "Пас"
@@ -18405,12 +18425,15 @@ msgstr "Группы по три или четыре участника, пре�
 msgid "Groups use the confirmed roster order. Group results and qualification must be completed before knockout matches are planned."
 msgstr "Группы формируются по подтверждённому порядку участников. Перед составлением плей-офф нужно завершить группы и определить выходящих."
 
+#: games/french_tarot_support/french_tarot_bidding.rb:12
 msgid "Guard"
 msgstr "Защита"
 
+#: games/french_tarot_support/french_tarot_bidding.rb:14
 msgid "Guard against the kitty"
 msgstr "Защита против прикупа"
 
+#: games/french_tarot_support/french_tarot_bidding.rb:13
 msgid "Guard without the kitty"
 msgstr "Защита без прикупа"
 
@@ -18506,7 +18529,7 @@ msgstr "H: ваша рука и очки за фигуры."
 msgid "H: read your hand in a chip game"
 msgstr "H: прочитать свою комбинацию в игре на фишки"
 
-#: games/generated/rulebooks/belote.rb:31 games/generated/rulebooks/bouillabaisse.rb:31 games/generated/rulebooks/cribbage.rb:22 games/generated/rulebooks/french_tarot.rb:24 games/generated/rulebooks/hearts.rb:21 games/generated/rulebooks/jass.rb:25 games/generated/rulebooks/mille_bornes.rb:49 games/generated/rulebooks/ninety_nine.rb:29 games/generated/rulebooks/scopa.rb:36 games/generated/rulebooks/three_five_eight.rb:27 games/generated/rulebooks/tysiac.rb:44
+#: games/generated/rulebooks/belote.rb:31 games/generated/rulebooks/bouillabaisse.rb:31 games/generated/rulebooks/cribbage.rb:26 games/generated/rulebooks/french_tarot.rb:24 games/generated/rulebooks/hearts.rb:21 games/generated/rulebooks/jass.rb:25 games/generated/rulebooks/mille_bornes.rb:49 games/generated/rulebooks/ninety_nine.rb:29 games/generated/rulebooks/scopa.rb:36 games/generated/rulebooks/three_five_eight.rb:27 games/generated/rulebooks/tysiac.rb:44
 msgid "H: read your hand."
 msgstr "H: прочитать свои карты."
 
@@ -18578,7 +18601,7 @@ msgstr "Раздачи продолжаются со сменой дилера, 
 msgid "Hands or minutes between blind increases"
 msgstr "Раздач или минут между повышениями блайндов"
 
-#: games/axel_pong.rb:49 games/billiards.rb:100 games/darts.rb:73 games/mania_pisania.rb:74
+#: games/axel_pong.rb:49 games/billiards.rb:100 games/darts.rb:73 games/mania_pisania.rb:75
 msgid "Hard"
 msgstr "Сложный"
 
@@ -18855,7 +18878,7 @@ msgstr "Сколько карт у игрока %{player}?"
 msgid "How many feathers does %{player} have?"
 msgstr "Сколько перьев у игрока %{player}?"
 
-#: games/cribbage_support/cribbage_table.rb:97
+#: games/cribbage_support/cribbage_table.rb:151
 msgid "How many points do these cards score?"
 msgstr "Сколько очков дают эти карты?"
 
@@ -19976,7 +19999,7 @@ msgstr "Индивидуальный план"
 msgid "Individual plan preview"
 msgstr "Просмотр индивидуального плана"
 
-#: games/domino.rb:31 games/mille_bornes.rb:136 games/scopa.rb:28 games/spades.rb:285
+#: games/cribbage_support/cribbage_table.rb:25 games/domino.rb:31 games/mille_bornes.rb:136 games/scopa.rb:28 games/spades.rb:285
 msgid "Individual play"
 msgstr "Индивидуальная игра"
 
@@ -20005,7 +20028,7 @@ msgstr "Информация"
 msgid "Information and rules"
 msgstr "Информация и правила"
 
-#: games/mania_pisania.rb:73
+#: games/mania_pisania.rb:74
 msgid "Input method"
 msgstr "Способ ввода"
 
@@ -20505,11 +20528,11 @@ msgstr "Аэропорт имени Кеннеди"
 msgid "Kept dice from separate rolls cannot be combined into a new scoring set. If all six dice score, you have hot dice and may roll all six again while keeping the accumulated turn points. A roll with no scoring combination is a Farkle: the entire unbanked turn score is lost and the turn ends."
 msgstr "Отложенные в разных бросках кубики нельзя объединять в новую комбинацию. Если очки принесли все шесть, можно бросить все снова, сохранив накопленное за ход. Бросок без зачётной комбинации — фаркл: все незаписанные очки хода сгорают, ход заканчивается."
 
-#: games/generated/rulebooks/backgammon.rb:18 games/generated/rulebooks/balut.rb:18 games/generated/rulebooks/french_tarot.rb:19 games/generated/rulebooks/kosciane.rb:26 games/mania_pisania.rb:73
+#: games/generated/rulebooks/backgammon.rb:18 games/generated/rulebooks/balut.rb:18 games/generated/rulebooks/french_tarot.rb:19 games/generated/rulebooks/kosciane.rb:26 games/mania_pisania.rb:74
 msgid "Keyboard"
 msgstr "Клавиатура"
 
-#: games/mania_pisania.rb:73
+#: games/mania_pisania.rb:74
 msgid "Keyboard and braille, randomly mixed"
 msgstr "Клавиатура и Брайль в случайном порядке"
 
@@ -20551,7 +20574,7 @@ msgstr "Приоритет дамки требует правила максим
 msgid "King's cross station"
 msgstr "Вокзал Кингс-Кросс"
 
-#: games/french_tarot_support/french_tarot_table.rb:163
+#: games/french_tarot_support/french_tarot_table.rb:207
 msgid "Kings and the three oudlers cannot be discarded."
 msgstr "Нельзя сносить королей и ни одного из трёх удлеров."
 
@@ -20571,7 +20594,7 @@ msgctxt "categories"
 msgid "Kitchen utensil"
 msgstr "Кухонная принадлежность"
 
-#: games/french_tarot_support/french_tarot_bidding.rb:72 games/french_tarot_support/french_tarot_table.rb:324
+#: games/french_tarot_support/french_tarot_table.rb:427 games/french_tarot_support/french_tarot_variants.rb:22
 msgid "Kitty: %{cards}."
 msgstr "Прикуп: %{cards}."
 
@@ -21027,7 +21050,7 @@ msgstr "Выход из-за стола"
 msgid "Leaving the playfield"
 msgstr "Выход с игрового поля"
 
-#: games/french_tarot_support/french_tarot_table.rb:101
+#: games/french_tarot_support/french_tarot_table.rb:132
 msgid "Led suit: %{suit}."
 msgstr "Масть захода: %{suit}."
 
@@ -21132,6 +21155,7 @@ msgstr "Буква %{letter}; судья: %{judge}; %{status}."
 msgid "Letters: %{letters}."
 msgstr "Буквы: %{letters}."
 
+#: games/french_tarot_support/french_tarot_variants.rb:70
 msgid "Level %{level}. Show: %{cards}."
 msgstr "Уровень %{level}. Показать: %{cards}."
 
@@ -21252,9 +21276,11 @@ msgstr "Аудиопакеты и звуковые пакеты"
 msgid "Listening to a shot"
 msgstr "Как слушать удар"
 
+#: games/french_tarot_support/french_tarot_bidding.rb:10
 msgid "Little"
 msgstr "Малая игра"
 
+#: games/french_tarot_support/french_tarot_table.rb:167
 msgid "Little one at the end bonus"
 msgstr "Премия за первый козырь в последней взятке"
 
@@ -21394,7 +21420,7 @@ msgstr "Объявления общего зала"
 msgid "Lobby messages"
 msgstr "Сообщения общего зала"
 
-#: lib/mania_pisania/client.rb:340 lib/mania_pisania/client.rb:342
+#: lib/mania_pisania/client.rb:350 lib/mania_pisania/client.rb:352
 msgid "Local Liblouis table"
 msgstr "Локальная таблица Liblouis"
 
@@ -21487,7 +21513,7 @@ msgstr "Для локальных тестов нужно системное м�
 msgid "Local text"
 msgstr "Локальный текст"
 
-#: lib/mania_pisania/client.rb:335 lib/mania_pisania/option_fields.rb:21
+#: lib/mania_pisania/client.rb:345 lib/mania_pisania/option_fields.rb:21
 msgid "Local texts and progress"
 msgstr "Локальные тексты и прогресс"
 
@@ -22212,7 +22238,7 @@ msgstr "Максимум повышений за круг торговли"
 msgid "Maximum simultaneous tables"
 msgstr "Максимум одновременных столов"
 
-#: lib/mania_pisania/client.rb:513 lib/mania_pisania/text_library.rb:128
+#: lib/mania_pisania/text_library.rb:128
 msgid "Maximum text size: %{bytes} UTF-8 bytes (1000 kB)."
 msgstr "Максимальный размер: %{bytes} байт UTF-8 (1000 кБ)."
 
@@ -22233,7 +22259,7 @@ msgstr "Медицинское оборудование"
 msgid "Medieval bluff: one random card"
 msgstr "Средневековый блеф: одна случайная карта"
 
-#: games/billiards.rb:99 games/mania_pisania.rb:74
+#: games/billiards.rb:99 games/mania_pisania.rb:75
 msgid "Medium"
 msgstr "Средний"
 
@@ -22265,7 +22291,7 @@ msgstr "Цепочка памяти"
 msgid "Memory Chain tests how well you can remember a growing sequence of words. With each attempt, you must reproduce all the words presented so far in the correct order."
 msgstr "Цепочка памяти проверяет, насколько хорошо вы запоминаете растущую последовательность слов. В каждой попытке нужно воспроизвести все предложенные до этого слова в правильном порядке."
 
-#: games/mania_pisania.rb:66
+#: games/mania_pisania.rb:67
 msgid "Memory chain"
 msgstr "Цепочка памяти"
 
@@ -22409,6 +22435,7 @@ msgstr "При отсутствии перевода используются д
 msgid "Mistakes are handled differently depending on the mode. In Free Typing, you can correct the current word with Backspace until you confirm it with Space. In the other modes, the game checks each character as you type. If you press an incorrect key, it waits for the correct one instead of moving on."
 msgstr "Обработка ошибок зависит от режима. В Свободной печати можно исправить текущее слово клавишей Backspace, пока вы не подтвердили его Пробелом. В остальных режимах игра проверяет каждый символ при вводе. Если вы нажмёте неверную клавишу, она будет ждать правильную, а не переходить дальше."
 
+#: games/french_tarot_support/french_tarot_bidding.rb:76 games/french_tarot_support/french_tarot_table.rb:284 games/french_tarot_support/french_tarot_variants.rb:200
 msgid "Misère. Avoid taking card points."
 msgstr "Мизер. Старайтесь брать как можно меньше очков."
 
@@ -22706,7 +22733,7 @@ msgstr "Музыка и звуковые эффекты по умолчанию 
 msgid "Music group"
 msgstr "Музыкальная группа"
 
-#: games/krowa_support/client.rb:216 lib/mania_pisania/client.rb:350
+#: games/krowa_support/client.rb:216 lib/mania_pisania/client.rb:360
 msgid "Music volume"
 msgstr "Громкость музыки"
 
@@ -22959,7 +22986,7 @@ msgstr "Следующая страница"
 msgid "Next point"
 msgstr "Следующее очко"
 
-#: games/mania_pisania.rb:285
+#: games/mania_pisania.rb:282
 msgid "Next round"
 msgstr "Следующий раунд"
 
@@ -23168,7 +23195,7 @@ msgstr "В этой взятке ещё не сыграно ни одной ка
 msgid "No cards on the table"
 msgstr "На столе нет карт"
 
-#: games/cribbage_support/cribbage_table.rb:197
+#: games/cribbage_support/cribbage_table.rb:255
 msgid "No cards on the table."
 msgstr "На столе нет карт."
 
@@ -23375,7 +23402,7 @@ msgstr "Больше нельзя выбрать кубиков со значе�
 msgid "No more submissions."
 msgstr "Больше предложений нет."
 
-#: lib/game_layout.rb:304
+#: lib/game_layout.rb:305
 msgid "No moves yet"
 msgstr "Ходов ещё нет"
 
@@ -23565,7 +23592,7 @@ msgstr "Без последовательностей; единицы — ста
 msgid "No straights; sixes high"
 msgstr "Без последовательностей; шестёрки старшие"
 
-#: games/french_tarot_support/french_tarot_table.rb:101
+#: games/french_tarot_support/french_tarot_table.rb:132
 msgid "No suit has been led yet."
 msgstr "Масть захода ещё не определена."
 
@@ -23644,7 +23671,7 @@ msgctxt "categories"
 msgid "Non-alcoholic drink"
 msgstr "Безалкогольный напиток"
 
-#: __app.rb:3617 lib/game_option_values.rb:105 lib/game_room_screens.rb:520 lib/mania_pisania/client.rb:351
+#: __app.rb:3617 lib/game_option_values.rb:105 lib/game_room_screens.rb:520 lib/mania_pisania/client.rb:361
 msgid "None"
 msgstr "Нет"
 
@@ -23652,7 +23679,7 @@ msgstr "Нет"
 msgid "None of the remaining dice can bear off this checker."
 msgstr "Ни одна из оставшихся костей не позволяет снять эту шашку."
 
-#: games/cribbage_support/cribbage_table.rb:123
+#: games/cribbage_support/cribbage_table.rb:177
 msgid "None of your cards fits within 31"
 msgstr "Ни одна карта не укладывается в предел 31"
 
@@ -23841,7 +23868,7 @@ msgstr "Число матчей по умолчанию 1, диапазон 1–
 msgid "Number of question rounds (8 to 32)"
 msgstr "Количество раундов с вопросом (от 8 до 32)"
 
-#: games/blackjack.rb:41 games/blackjack_dice.rb:48 games/darts.rb:57 games/dice_poker.rb:44 games/mania_pisania.rb:75
+#: games/blackjack.rb:41 games/blackjack_dice.rb:48 games/darts.rb:57 games/dice_poker.rb:44 games/mania_pisania.rb:76
 msgid "Number of rounds"
 msgstr "Количество раундов"
 
@@ -24221,7 +24248,7 @@ msgstr "Это действие доступно только координат
 msgid "Only the organizer can do this."
 msgstr "Это может сделать только организатор."
 
-#: lib/mania_pisania/client.rb:301
+#: lib/mania_pisania/client.rb:311
 msgid "Only the solo player can save their private typing progress."
 msgstr "Только одиночный игрок может сохранить свой личный прогресс."
 
@@ -24249,7 +24276,7 @@ msgstr "Учитываются только взятки сверх первых
 msgid "Only the tricks promised beyond the first six earn contract points. If you make your contract, they are worth:"
 msgstr "Выполненный контракт приносит очки за обещанные взятки сверх первых шести:"
 
-#: __app.rb:1703 games/krowa_support/leaderboards.rb:342 games/krowa_support/leaderboards.rb:43 lib/darts/rankings/screen.rb:42 lib/game_room_screens.rb:111 lib/game_room_screens.rb:739 lib/game_statistics_screen.rb:17 lib/mania_pisania/client.rb:623 lib/quiz_contributions/views.rb:144 lib/recordings/ui.rb:242 lib/recordings/ui.rb:45 lib/sports_rankings/screen.rb:59
+#: __app.rb:1703 games/krowa_support/leaderboards.rb:342 games/krowa_support/leaderboards.rb:43 lib/darts/rankings/screen.rb:42 lib/game_room_screens.rb:111 lib/game_room_screens.rb:739 lib/game_statistics_screen.rb:17 lib/mania_pisania/client.rb:662 lib/quiz_contributions/views.rb:144 lib/recordings/ui.rb:242 lib/recordings/ui.rb:45 lib/sports_rankings/screen.rb:59
 msgid "Open"
 msgstr "Открыть"
 
@@ -24817,7 +24844,7 @@ msgstr "Пара %{team} не выполняет контракт."
 msgid "Partnership %{team} makes the contract."
 msgstr "Пара %{team} выполняет контракт."
 
-#: games/biblios.rb:1102 games/french_tarot_support/french_tarot_bidding.rb:11 games/mahjong_support/table_presentation.rb:201 games/tysiac.rb:1475 games/tysiac.rb:1612
+#: games/biblios.rb:1102 games/french_tarot_support/french_tarot_bidding.rb:9 games/mahjong_support/table_presentation.rb:201 games/tysiac.rb:1475 games/tysiac.rb:1612
 msgid "Pass"
 msgstr "Пас"
 
@@ -24879,7 +24906,7 @@ msgstr "Пропуск, обмен и отклонённые слова"
 msgid "Password (optional)"
 msgstr "Пароль (необязательно)"
 
-#: games/mania_pisania.rb:71
+#: games/mania_pisania.rb:72
 msgid "Paste a text"
 msgstr "Вставить текст"
 
@@ -25250,6 +25277,7 @@ msgstr "Играть в Darts с помощью мыши или сенсорно
 msgid "Play Mahjong Solitaire, Hong Kong, Riichi or MCR."
 msgstr "Играй в пасьянс маджонг, гонконгский маджонг, риичи или MCR."
 
+#: games/french_tarot_support/french_tarot_table.rb:169
 msgid "Play Misère without a Guard"
 msgstr "Играть мизер без заявки «Защита»"
 
@@ -25750,7 +25778,7 @@ msgstr "Очки за сдачу"
 msgid "Points this deal: %{scores}."
 msgstr "Очки за сдачу: %{scores}."
 
-#: games/axel_pong.rb:50
+#: games/axel_pong.rb:50 games/cribbage_support/cribbage_table.rb:23
 msgid "Points to win"
 msgstr "Очки для победы"
 
@@ -25832,7 +25860,7 @@ msgstr "Вариант покера"
 msgid "Poker's timed blind increases count active play, excluding breaks between hands and manual pauses."
 msgstr "Время до повышения блайндов в Покере учитывает только саму игру. Перерывы между сдачами и ручные паузы в него не входят."
 
-#: content/languages.rb:25 games/categories.rb:203 games/categories.rb:272 games/mania_pisania.rb:68
+#: content/languages.rb:25 games/categories.rb:203 games/categories.rb:272 games/mania_pisania.rb:69
 msgid "Polish"
 msgstr "Польский"
 
@@ -26050,7 +26078,7 @@ msgstr "Тренируйтесь регулярно. Начните с коро�
 msgid "Practice shot limit (1 to 500)"
 msgstr "Лимит тренировочных ударов (от 1 до 500)"
 
-#: games/mania_pisania.rb:22
+#: games/mania_pisania.rb:23
 msgid "Practise typing, braille and memory alone or with friends."
 msgstr "Тренируйте печать, брайль и память самостоятельно или с друзьями."
 
@@ -26335,6 +26363,10 @@ msgstr "Enter бросает кубики. Чтобы остановиться, 
 #: games/generated/rulebooks/cribbage.rb:17
 msgid "Press Enter to submit the score. If it is wrong, the next opponent receives the difference and you receive at most the correct score. In a six-player game each hand and the crib have five cards plus the starter, and the maximum claim is 39."
 msgstr ""
+
+#: games/generated/rulebooks/cribbage.rb:17
+msgid "Press Enter to submit the score. If it is wrong, the next opponent receives the difference and you receive at most the correct score. In a six-player game each hand and the crib have five cards plus the starter, and the maximum claim is 46."
+msgstr "Нажмите Enter и укажите число очков. При ошибке разницу получает следующий соперник, а вам начисляют не больше правильной суммы. Вшестером в каждой руке и в крибе по пять карт плюс стартовая, максимум 46 очков."
 
 #: games/taboo_ui.rb:60
 msgid "Press Enter when everyone is ready."
@@ -26744,6 +26776,7 @@ msgstr "Панг"
 msgid "Pung and kong values depend on exposure and tile type:"
 msgstr "Фу за панги и конги зависят от открытости и вида костей:"
 
+#: games/french_tarot_support/french_tarot_bidding.rb:11
 msgid "Push"
 msgstr "Повышение"
 
@@ -27137,7 +27170,7 @@ msgstr "В Случайных словах нужно набирать слов�
 msgid "Random word"
 msgstr "Случайное слово"
 
-#: games/mania_pisania.rb:66
+#: games/mania_pisania.rb:67
 msgid "Random words"
 msgstr "Случайные слова"
 
@@ -27211,10 +27244,11 @@ msgstr "Прочитать направление кия"
 msgid "Read current position"
 msgstr "Прочитать текущее положение"
 
+#: games/french_tarot_support/french_tarot_table.rb:139
 msgid "Read deal progress"
 msgstr "Объявить номер сдачи"
 
-#: games/french_tarot_support/french_tarot_table.rb:115
+#: games/french_tarot_support/french_tarot_table.rb:150
 msgid "Read points from completed tricks"
 msgstr "Прочитать очки завершённых взяток"
 
@@ -28058,7 +28092,7 @@ msgstr "Выставить соприкасающиеся шары на отме
 msgid "Restart ELTEN to apply the interface language preferences."
 msgstr "Перезапустите ELTEN, чтобы применить настройки языка интерфейса."
 
-#: lib/game_layout.rb:191 lib/game_layout.rb:308
+#: lib/game_layout.rb:191 lib/game_layout.rb:309
 msgid "Restart game"
 msgstr "Начать партию заново"
 
@@ -28133,7 +28167,7 @@ msgstr "Продолжить сохранённый турнир"
 msgid "Resume the game"
 msgstr "Возобновить игру"
 
-#: games/mania_pisania.rb:282
+#: games/mania_pisania.rb:279
 msgid "Resume typing without saving"
 msgstr "Продолжить печать без сохранения"
 
@@ -28703,7 +28737,7 @@ msgstr "Раунд %{round}, сдавал %{dealer}. Сумма стопки р�
 msgid "Round %{round} was dealt. %{dealer} is the dealer."
 msgstr "Карты на раунд %{round} сданы. Сдающий: %{dealer}."
 
-#: games/mania_pisania.rb:168
+#: games/mania_pisania.rb:169
 msgid "Round %{round}."
 msgstr "Раунд %{round}."
 
@@ -28942,7 +28976,7 @@ msgstr "В румми после неверной комбинации выде�
 msgid "Runs, sets and the position of a joker"
 msgstr "Серии, группы и место джокера"
 
-#: content/languages.rb:16 games/mania_pisania.rb:68
+#: content/languages.rb:16 games/mania_pisania.rb:69
 msgid "Russian"
 msgstr "Русский"
 
@@ -29115,7 +29149,7 @@ msgstr "S: прочитайте очки команды."
 msgid "S: read the match score."
 msgstr "S — прочитать счёт матча."
 
-#: games/generated/rulebooks/belote.rb:34 games/generated/rulebooks/bouillabaisse.rb:36 games/generated/rulebooks/bridge.rb:90 games/generated/rulebooks/cribbage.rb:25 games/generated/rulebooks/darts.rb:35 games/generated/rulebooks/hearts.rb:24 games/generated/rulebooks/jass.rb:28 games/generated/rulebooks/scopa.rb:40
+#: games/generated/rulebooks/belote.rb:34 games/generated/rulebooks/bouillabaisse.rb:36 games/generated/rulebooks/bridge.rb:90 games/generated/rulebooks/cribbage.rb:29 games/generated/rulebooks/darts.rb:35 games/generated/rulebooks/hearts.rb:24 games/generated/rulebooks/jass.rb:28 games/generated/rulebooks/scopa.rb:40
 msgid "S: read the scores."
 msgstr "S: счёт."
 
@@ -29157,7 +29191,7 @@ msgstr "Бутерброд"
 msgid "Sarajevo Railway Station"
 msgstr "Вокзал Сараево"
 
-#: games/krowa_support/client.rb:220 lib/audio_ball/settings.rb:24 lib/axel_pong/settings.rb:41 lib/darts/settings.rb:43 lib/game_room_screens.rb:362 lib/mania_pisania/client.rb:353 lib/quiz_contributions/controller.rb:186 lib/quiz_contributions/views.rb:165
+#: games/krowa_support/client.rb:220 lib/audio_ball/settings.rb:24 lib/axel_pong/settings.rb:41 lib/darts/settings.rb:43 lib/game_room_screens.rb:362 lib/mania_pisania/client.rb:363 lib/quiz_contributions/controller.rb:186 lib/quiz_contributions/views.rb:165
 msgid "Save"
 msgstr "Сохранить"
 
@@ -29234,7 +29268,7 @@ msgstr "Сохранить эту партию и закрыть стол для
 msgid "Save this question for a report"
 msgstr "Сохранить вопрос для сообщения об ошибке"
 
-#: lib/mania_pisania/client.rb:306
+#: lib/mania_pisania/client.rb:316
 msgid "Save this solo game on your Elten account? The text \"%{title}\" will be included in a private archive."
 msgstr "Сохранить одиночную игру в учётной записи Elten? Текст «%{title}» будет включён в личный архив."
 
@@ -29466,7 +29500,7 @@ msgctxt "cat_head_tail"
 msgid "Score limit"
 msgstr "Лимит очков"
 
-#: games/french_tarot_support/french_tarot_table.rb:131
+#: games/french_tarot_support/french_tarot_table.rb:166
 msgid "Score limit (0 for no limit)"
 msgstr "Предел очков (0 — без предела)"
 
@@ -29509,7 +29543,7 @@ msgstr "Начислить ноль очков"
 msgid "Score: %{own} to %{opponent}."
 msgstr "Счёт: %{own} к %{opponent}."
 
-#: games/mania_pisania.rb:344
+#: games/mania_pisania.rb:366
 msgid "Score: %{score}; accuracy factor: %{accuracy} percent."
 msgstr "Оценка: %{score}; коэффициент точности: %{accuracy} процентов."
 
@@ -29529,7 +29563,7 @@ msgstr "Подсчёт очков"
 msgid "Scoring a rubber"
 msgstr "Очки и роббер"
 
-#: games/generated/rulebooks/cribbage.rb:13
+#: games/generated/rulebooks/cribbage.rb:14
 msgid "Scoring and counting"
 msgstr "Начисление и подсчёт очков"
 
@@ -29978,7 +30012,7 @@ msgstr "Служба и возвращение"
 msgid "Serving, scoring and winning"
 msgstr "Подача, набирая очки и выигрывая"
 
-#: games/french_tarot_support/french_tarot_table.rb:139
+#: games/french_tarot_support/french_tarot_table.rb:183
 msgid "Set a deal limit or a score limit."
 msgstr "Задайте предел раздач или очков."
 
@@ -30116,7 +30150,7 @@ msgstr "Передача доступа не подтверждена. Черн�
 msgid "Sharp (searches deeply and answers more slowly)"
 msgstr "Вдумчивый (глубокий поиск, более медленные ответы)"
 
-#: lib/game_shortcut_bindings.rb:70
+#: lib/game_shortcut_bindings.rb:82
 msgid "Shift"
 msgstr "Shift"
 
@@ -30206,7 +30240,7 @@ msgstr "Shift+C: сортировка по масти."
 msgid "Shift+C: sort your cards by suit."
 msgstr "Shift+C: упорядочить карты по мастям."
 
-#: games/generated/rulebooks/belote.rb:38 games/generated/rulebooks/cribbage.rb:29 games/generated/rulebooks/hearts.rb:28 games/generated/rulebooks/jass.rb:32
+#: games/generated/rulebooks/belote.rb:38 games/generated/rulebooks/cribbage.rb:33 games/generated/rulebooks/hearts.rb:28 games/generated/rulebooks/jass.rb:32
 msgid "Shift+C: sort your hand by suit."
 msgstr "Shift+C: отсортировать руку по мастям."
 
@@ -30334,7 +30368,7 @@ msgstr "Shift+H: сортировка по старшинству."
 msgid "Shift+H: sort your cards by rank."
 msgstr "Shift+H: упорядочить карты по достоинству."
 
-#: games/generated/rulebooks/belote.rb:39 games/generated/rulebooks/cribbage.rb:30 games/generated/rulebooks/hearts.rb:29 games/generated/rulebooks/jass.rb:33
+#: games/generated/rulebooks/belote.rb:39 games/generated/rulebooks/cribbage.rb:34 games/generated/rulebooks/hearts.rb:29 games/generated/rulebooks/jass.rb:33
 msgid "Shift+H: sort your hand by rank."
 msgstr "Shift+H: отсортировать руку по достоинству."
 
@@ -30512,7 +30546,7 @@ msgstr "Shift+V: открыть таблицу соперника."
 msgid "Shift+Z: find the previous playable card on your turn, outside the dirty-trick window."
 msgstr "Shift+Z: найти предыдущую доступную для розыгрыша карту в свой ход, вне периода контратаки."
 
-#: games/generated/rulebooks/belote.rb:37 games/generated/rulebooks/bridge.rb:82 games/generated/rulebooks/cribbage.rb:28 games/generated/rulebooks/hearts.rb:27 games/generated/rulebooks/jass.rb:31
+#: games/generated/rulebooks/belote.rb:37 games/generated/rulebooks/bridge.rb:82 games/generated/rulebooks/cribbage.rb:32 games/generated/rulebooks/hearts.rb:27 games/generated/rulebooks/jass.rb:31
 msgid "Shift+Z: find the previous playable card."
 msgstr "Shift+Z: предыдущая допустимая карта."
 
@@ -31066,7 +31100,7 @@ msgstr "Южный ветер"
 msgid "South-east Asia board"
 msgstr "Поле Юго-Восточной Азии"
 
-#: lib/game_shortcut_bindings.rb:62 lib/recordings/controls.rb:40
+#: lib/game_shortcut_bindings.rb:74 lib/recordings/controls.rb:40
 msgid "Space"
 msgstr "Пробел"
 
@@ -31198,7 +31232,7 @@ msgstr "Пики всегда козырь. Заходить с пики нел�
 msgid "Spades is played by 3 to 6 players. Individual play is the default. Four players may form two teams of two. Six players may form three teams of two or two teams of three. At 3 and 5 players the game is individual."
 msgstr "В «Пики» играют от 3 до 6 игроков. По умолчанию индивидуально. Четверо могут образовать две команды по двое, шестеро — три по двое или две по трое. При 3 и 5 игроках игра индивидуальная."
 
-#: games/mania_pisania.rb:68
+#: games/mania_pisania.rb:69
 msgid "Spanish"
 msgstr "Испанский"
 
@@ -31412,7 +31446,7 @@ msgstr "Время начала (ЧЧ:ММ)"
 msgid "Start tournament"
 msgstr "Начать турнир"
 
-#: lib/mania_pisania/client.rb:294
+#: lib/mania_pisania/client.rb:304
 msgid "Start typing before saving the game."
 msgstr "Начните печать перед сохранением."
 
@@ -31458,11 +31492,11 @@ msgstr "Начало"
 msgid "Started individual tournament matches pause when a player disconnects. Each player has a total of five minutes to return during the match. After that, they lose a one-on-one match or place last in a multiplayer match; the others continue if the game allows it. The organizer can also eliminate a player with Ctrl+F without ending a game that can continue."
 msgstr "Начавшийся индивидуальный турнирный матч приостанавливается, если игрок теряет соединение. Каждому даётся в общей сложности пять минут на возвращение за весь матч. По истечении лимита он проигрывает матч один на один или занимает последнее место при большем числе участников; остальные продолжают, если игра это позволяет. Организатор также может исключить игрока через Ctrl+F, не завершая партию, которую можно продолжить."
 
-#: games/cribbage_support/cribbage_table.rb:107
+#: games/cribbage_support/cribbage_table.rb:161
 msgid "Starter. %{card}"
 msgstr "Стартовая карта. %{card}"
 
-#: games/cribbage_support/cribbage_table.rb:408 games/cribbage_support/cribbage_table.rb:89
+#: games/cribbage_support/cribbage_table.rb:143 games/cribbage_support/cribbage_table.rb:505
 msgid "Starter: %{card}."
 msgstr "Стартовая карта: %{card}."
 
@@ -31816,15 +31850,15 @@ msgstr "Выживание сочетает набор случайных сло
 msgid "Survival confirms a word automatically after its last correct character or braille cell: no Space is needed. Finish before the music ends. Easy, medium and hard recordings initially last about 16, 10.67 and 6.64 seconds. Each correct word speeds playback up by 2.5 percent and raises its pitch. Music expiry adds an error and moves to a new word without speeding up. A wrong key adds an error but keeps the current prefix. Space is ignored. Reading, spelling and muting do not pause this musical deadline; there is no additional inactivity timer."
 msgstr "Выживание автоматически подтверждает слово после последнего правильного символа или брайлевской ячейки: Пробел не нужен. Успейте до конца музыки. Записи лёгкого, среднего и сложного уровней изначально длятся около 16, 10,67 и 6,64 секунды. Каждое правильное слово ускоряет воспроизведение на 2,5 процента и повышает тон. Окончание музыки добавляет ошибку и переводит к новому слову без ускорения. Неверная клавиша добавляет ошибку, но сохраняет набранное начало. Пробел игнорируется. Чтение целиком, по буквам и отключение звука не приостанавливают этот музыкальный отсчёт; дополнительного таймера бездействия нет."
 
-#: games/mania_pisania.rb:74
+#: games/mania_pisania.rb:75
 msgid "Survival difficulty"
 msgstr "Сложность выживания"
 
-#: games/generated/rulebooks/mania_pisania.rb:73 games/mania_pisania.rb:66
+#: games/generated/rulebooks/mania_pisania.rb:73 games/mania_pisania.rb:67
 msgid "Survival mode"
 msgstr "Режим выживания"
 
-#: lib/mania_pisania/client.rb:597
+#: lib/mania_pisania/client.rb:636
 msgid "Survival music is unavailable: %{reason}"
 msgstr "Музыка выживания недоступна: %{reason}"
 
@@ -31906,7 +31940,7 @@ msgstr "T: узнать, кто может действовать."
 msgid "T: read whose turn it is and any double that must be covered."
 msgstr "T: прочитать, чей сейчас ход и какой дубль нужно закрыть."
 
-#: games/generated/rulebooks/battleship.rb:37 games/generated/rulebooks/belote.rb:35 games/generated/rulebooks/biblios.rb:45 games/generated/rulebooks/billiards.rb:146 games/generated/rulebooks/bouillabaisse.rb:37 games/generated/rulebooks/bridge.rb:91 games/generated/rulebooks/checkers.rb:35 games/generated/rulebooks/chess.rb:31 games/generated/rulebooks/cribbage.rb:26 games/generated/rulebooks/darts.rb:36 games/generated/rulebooks/domino.rb:40 games/generated/rulebooks/farkle.rb:28 games/generated/rulebooks/four_in_a_row.rb:17 games/generated/rulebooks/french_tarot.rb:27 games/generated/rulebooks/hearts.rb:25 games/generated/rulebooks/jass.rb:29 games/generated/rulebooks/ludo.rb:38 games/generated/rulebooks/makao.rb:46 games/generated/rulebooks/mancala.rb:40 games/generated/rulebooks/mille_bornes.rb:53 games/generated/rulebooks/ninety_nine.rb:34 games/generated/rulebooks/poker.rb:56 games/generated/rulebooks/reversi.rb:22 games/generated/rulebooks/rummy.rb:60 games/generated/rulebooks/scopa.rb:41 games/generated/rulebooks/scrabble.rb:43 games/generated/rulebooks/spades.rb:40 games/generated/rulebooks/three_five_eight.rb:33 games/generated/rulebooks/tic_tac_toe.rb:17 games/generated/rulebooks/tysiac.rb:52 games/generated/rulebooks/uno.rb:49 games/generated/rulebooks/war.rb:26 games/generated/rulebooks/yahtzee.rb:37
+#: games/generated/rulebooks/battleship.rb:37 games/generated/rulebooks/belote.rb:35 games/generated/rulebooks/biblios.rb:45 games/generated/rulebooks/billiards.rb:146 games/generated/rulebooks/bouillabaisse.rb:37 games/generated/rulebooks/bridge.rb:91 games/generated/rulebooks/checkers.rb:35 games/generated/rulebooks/chess.rb:31 games/generated/rulebooks/cribbage.rb:30 games/generated/rulebooks/darts.rb:36 games/generated/rulebooks/domino.rb:40 games/generated/rulebooks/farkle.rb:28 games/generated/rulebooks/four_in_a_row.rb:17 games/generated/rulebooks/french_tarot.rb:27 games/generated/rulebooks/hearts.rb:25 games/generated/rulebooks/jass.rb:29 games/generated/rulebooks/ludo.rb:38 games/generated/rulebooks/makao.rb:46 games/generated/rulebooks/mancala.rb:40 games/generated/rulebooks/mille_bornes.rb:53 games/generated/rulebooks/ninety_nine.rb:34 games/generated/rulebooks/poker.rb:56 games/generated/rulebooks/reversi.rb:22 games/generated/rulebooks/rummy.rb:60 games/generated/rulebooks/scopa.rb:41 games/generated/rulebooks/scrabble.rb:43 games/generated/rulebooks/spades.rb:40 games/generated/rulebooks/three_five_eight.rb:33 games/generated/rulebooks/tic_tac_toe.rb:17 games/generated/rulebooks/tysiac.rb:52 games/generated/rulebooks/uno.rb:49 games/generated/rulebooks/war.rb:26 games/generated/rulebooks/yahtzee.rb:37
 msgid "T: read whose turn it is."
 msgstr "T: прочитать, чей сейчас ход."
 
@@ -32032,7 +32066,7 @@ msgstr "В настройках стола можно выбрать две па
 msgid "Table shortcuts"
 msgstr "Сочетания клавиш для стола"
 
-#: games/mania_pisania.rb:178
+#: games/mania_pisania.rb:175
 msgid "Table text: %{title}."
 msgstr "Текст стола: %{title}."
 
@@ -32275,7 +32309,7 @@ msgstr "Команда 1 получает %{first}; команда 2 получ�
 msgid "Team 1: %{first}; team 2: %{second}."
 msgstr "Команда 1: %{first}; команда 2: %{second}."
 
-#: games/scopa.rb:27 games/spades.rb:281
+#: games/cribbage_support/cribbage_table.rb:24 games/scopa.rb:27 games/spades.rb:281
 msgid "Team arrangement"
 msgstr "Состав команд"
 
@@ -32291,7 +32325,7 @@ msgstr "Участники команды"
 msgid "Team partner"
 msgstr "Напарник по команде"
 
-#: games/domino.rb:31
+#: games/domino.rb:31 games/generated/rulebooks/cribbage.rb:19
 msgid "Team play"
 msgstr "Командная игра"
 
@@ -32328,23 +32362,23 @@ msgstr "Команды"
 msgid "Teams in seating order: %{teams}"
 msgstr "Команды по порядку мест: %{teams}"
 
-#: games/scopa.rb:29 games/spades.rb:287
+#: games/cribbage_support/cribbage_table.rb:27 games/scopa.rb:29 games/spades.rb:287
 msgid "Teams of three"
 msgstr "Команды по трое"
 
-#: games/scopa.rb:42 games/spades.rb:369
+#: games/cribbage_support/cribbage_table.rb:43 games/scopa.rb:42 games/spades.rb:369
 msgid "Teams of three require exactly six players."
 msgstr "Для команд по трое нужно ровно шесть игроков."
 
-#: games/scopa.rb:29 games/spades.rb:286
+#: games/cribbage_support/cribbage_table.rb:26 games/scopa.rb:29 games/spades.rb:286
 msgid "Teams of two"
 msgstr "Команды по двое"
 
 #: games/generated/rulebooks/cribbage.rb:20
 msgid "Teams of two are available with four or six players; teams of three require six. Teammates share points and sit in alternating team order. Keep cards in your hand private."
-msgstr ""
+msgstr "Пары доступны при четырёх или шести игроках, тройки при шести. У команды общие очки, места чередуются между командами. Не раскрывайте карты даже партнёрам."
 
-#: games/scopa.rb:41 games/spades.rb:366
+#: games/cribbage_support/cribbage_table.rb:41 games/scopa.rb:41 games/spades.rb:366
 msgid "Teams of two require four or six players."
 msgstr "Для команд по двое нужно четыре или шесть игроков."
 
@@ -32419,11 +32453,11 @@ msgstr "Техасский холдем и пятикарточный дро-п�
 msgid "Texas Hold'em: two cards and a shared board"
 msgstr "Техасский Холдем: две карты и общая доска"
 
-#: games/mania_pisania.rb:70
+#: games/mania_pisania.rb:71
 msgid "Text"
 msgstr "Текст"
 
-#: games/mania_pisania.rb:117 games/mania_pisania.rb:127
+#: games/mania_pisania.rb:118 games/mania_pisania.rb:128
 msgid "Text: %{title}; character count: %{count}"
 msgstr "Текст: %{title}; число символов: %{count}"
 
@@ -32447,7 +32481,7 @@ msgstr "Это действие торговли сейчас недоступн
 msgid "That card cannot be played now."
 msgstr "Эту карту сейчас нельзя сыграть."
 
-#: games/cribbage_support/cribbage_table.rb:150
+#: games/cribbage_support/cribbage_table.rb:204
 msgid "That card would take the total above 31. Choose a lower card."
 msgstr "Эта карта увеличит сумму выше 31. Выберите карту поменьше."
 
@@ -33625,7 +33659,7 @@ msgstr "Ведущий меняет слово. Попытки и время в 
 msgid "The host chooses these settings before the race:"
 msgstr "Перед гонкой хозяин выбирает следующие настройки:"
 
-#: games/mania_pisania.rb:176
+#: games/mania_pisania.rb:173
 msgid "The host ended the match."
 msgstr "Ведущий завершил матч."
 
@@ -34406,7 +34440,7 @@ msgstr "Сообщение отправлено, но его копию не у�
 msgid "The required baulk crossing was not completed."
 msgstr "Не выполнено обязательное пересечение линии болкера."
 
-#: lib/mania_pisania/client.rb:462
+#: lib/mania_pisania/client.rb:472
 msgid "The restored private typing progress is unavailable."
 msgstr "Восстановленный личный прогресс печати недоступен."
 
@@ -34506,7 +34540,7 @@ msgstr "Лимит очков должен быть от 1 до 100."
 msgid "The score limit must be from 50 to 5000."
 msgstr "Предел очков должен быть от 50 до 5000."
 
-#: games/cat_head_tail.rb:82 games/farkle.rb:173 games/hearts_support/hearts_table.rb:28 games/scopa.rb:39 games/spades.rb:356
+#: games/cat_head_tail.rb:82 games/cribbage_support/cribbage_table.rb:36 games/farkle.rb:173 games/hearts_support/hearts_table.rb:28 games/scopa.rb:39 games/spades.rb:356
 msgid "The score limit must be greater than zero."
 msgstr "Предел очков должен быть больше нуля."
 
@@ -34616,7 +34650,7 @@ msgstr "Выбранные вопросы или словарь недоступ
 msgid "The selected text cannot be used. Check its characters and size before choosing it again."
 msgstr "Выбранный текст нельзя использовать. Проверьте символы и размер, затем выберите его снова."
 
-#: lib/mania_pisania/client.rb:136 lib/mania_pisania/client.rb:500 lib/mania_pisania/table_preparation.rb:42
+#: lib/mania_pisania/client.rb:139 lib/mania_pisania/client.rb:552 lib/mania_pisania/table_preparation.rb:42
 msgid "The selected text is no longer available on this computer. Choose it again in the table settings before starting."
 msgstr "Выбранный текст больше недоступен на этом компьютере. Перед началом выберите его заново в настройках стола."
 
@@ -34739,7 +34773,7 @@ msgstr "Ставка должна быть положительной и не п
 msgid "The started match was cancelled in the tournament. Its game history is preserved."
 msgstr "Начатый матч отменён в турнире. История игры сохранена."
 
-#: games/cribbage_support/cribbage_table.rb:89
+#: games/cribbage_support/cribbage_table.rb:143
 msgid "The starter has not been turned up yet."
 msgstr "Стартовая карта ещё не открыта."
 
@@ -35669,7 +35703,7 @@ msgstr "Этот вариант Tysiac требует ровно %{count} игр
 msgid "This Word Tower result has already been published."
 msgstr "Этот результат Word Tower уже опубликован."
 
-#: lib/game_screen.rb:1053 lib/game_screen.rb:1631
+#: lib/game_screen.rb:1053 lib/game_screen.rb:1631 lib/mania_pisania/shared_text.rb:30
 msgid "This action contains too much data and was not sent."
 msgstr "Действие содержит слишком много данных и не отправлено."
 
@@ -36428,7 +36462,7 @@ msgstr "Время вышло."
 msgid "Time is up. The table master reviews this turn."
 msgstr "Время вышло. Хозяин стола проверяет итоги хода."
 
-#: games/mania_pisania.rb:72
+#: games/mania_pisania.rb:73
 msgid "Time limit"
 msgstr "Ограничение времени"
 
@@ -36642,7 +36676,7 @@ msgstr "Сумма: %{points}"
 msgid "Total: %{scores}."
 msgstr "Всего: %{scores}."
 
-#: games/cribbage_support/cribbage_table.rb:199
+#: games/cribbage_support/cribbage_table.rb:257
 msgid "Total: %{total}. Cards: %{cards}."
 msgstr "Сумма: %{total}. Карты: %{cards}."
 
@@ -37023,7 +37057,7 @@ msgstr "Взятки и марьяжи"
 msgid "Tricks: %{tricks}."
 msgstr "Взятки: %{tricks}."
 
-#: games/french_tarot_support/french_tarot_table.rb:340
+#: games/french_tarot_support/french_tarot_table.rb:443
 msgid "Trump %{rank}"
 msgstr "Козырь %{rank}"
 
@@ -37031,7 +37065,7 @@ msgstr "Козырь %{rank}"
 msgid "Trump: %{suit}."
 msgstr "Козырь: %{suit}."
 
-#: games/french_tarot_support/french_tarot_table.rb:239
+#: games/french_tarot_support/french_tarot_table.rb:310
 msgctxt "Card suit"
 msgid "Trumps"
 msgstr "Козыри"
@@ -37106,7 +37140,7 @@ msgstr "Открывай карты и забирай карты соперни�
 
 #: games/generated/rulebooks/cribbage.rb:12
 msgid "Turn up the starter after discards. A jack scores two for the dealer. Starting after the dealer, play one card at a time without exceeding 31. Aces count one, court cards ten, and other cards their face value."
-msgstr ""
+msgstr "После сбросов открывают стартовую карту. Если это валет, сдающий получает два очка. Начинает следующий за сдающим. Играйте по одной карте, не превышая 31. Туз стоит одно очко, картинки десять, остальные карты считаются по номиналу."
 
 #: games/generated/rulebooks/reversi.rb:9
 msgid "Turn your opponent's discs into your own"
@@ -37327,7 +37361,7 @@ msgstr "Двойки и тройки могут отвечать друг на �
 msgid "Twos, threes, fours and kings"
 msgstr "Двойки, тройки, четвёрки и короли"
 
-#: __app.rb:2167 lib/game_screen/input.rb:433
+#: __app.rb:2167 lib/game_screen/input.rb:434
 msgid "Type a chat message first."
 msgstr "Сначала введите сообщение чата."
 
@@ -37440,7 +37474,7 @@ msgstr "Мания печати"
 msgid "Typing Mania helps you practise speed and accuracy. Play alone or with up to seven other people. In the default Free typing game, everyone copies the same text and competes on typing speed adjusted for errors."
 msgstr "Мания печати помогает развивать скорость и точность набора. Играйте в одиночку или с другими — до восьми человек всего. В режиме Свободной печати, выбранном по умолчанию, все перепечатывают один и тот же текст и соревнуются в скорости набора с учётом ошибок."
 
-#: games/mania_pisania.rb:137
+#: games/mania_pisania.rb:138
 msgid "Typing Mania settings"
 msgstr "Настройки Мании печати"
 
@@ -37448,7 +37482,7 @@ msgstr "Настройки Мании печати"
 msgid "Typing echo controls what the game reads aloud as you type."
 msgstr "Эхо ввода определяет, что игра озвучивает во время печати."
 
-#: lib/mania_pisania/client.rb:352
+#: lib/mania_pisania/client.rb:362
 msgid "Typing echo during the game"
 msgstr "Эхо ввода во время игры"
 
@@ -37456,31 +37490,31 @@ msgstr "Эхо ввода во время игры"
 msgid "Typing echo now works with Braille input in Typoholism. An incomplete Braille prefix no longer ends the attempt."
 msgstr "В «Клавомании» эхо ввода теперь работает и при печати по Брайлю. Незавершённая брайлевская последовательность больше не прерывает попытку."
 
-#: games/mania_pisania.rb:321
+#: games/mania_pisania.rb:336
 msgid "Typing finished."
 msgstr "Печать завершена."
 
-#: lib/mania_pisania/client.rb:311
+#: lib/mania_pisania/client.rb:321
 msgid "Typing has not started."
 msgstr "Печать ещё не началась."
 
-#: games/mania_pisania.rb:179
+#: games/mania_pisania.rb:176
 msgid "Typing is paused while the game is being saved."
 msgstr "Печать приостановлена на время сохранения."
 
-#: games/mania_pisania.rb:180
+#: games/mania_pisania.rb:177
 msgid "Typing resumed."
 msgstr "Печать возобновлена."
 
-#: lib/game_surfaces/typing_surface.rb:137
+#: lib/game_surfaces/typing_surface.rb:135
 msgid "Typing status"
 msgstr "Состояние печати"
 
-#: games/mania_pisania.rb:65
+#: games/mania_pisania.rb:66
 msgid "Typing variant"
 msgstr "Вариант печати"
 
-#: games/generated/rulebooks/mania_pisania.rb:9 games/mania_pisania.rb:21
+#: games/generated/rulebooks/mania_pisania.rb:9 games/mania_pisania.rb:22
 msgid "Typoholism"
 msgstr "Клавомания"
 
@@ -37708,11 +37742,11 @@ msgstr "До этой проверки ваш флот остаётся в ча�
 msgid "Until that first meld is accepted, you cannot draw from the discard pile, add to existing combinations, recover jokers or take and merge combinations. Once you have opened, you may use other players' combinations as well as your own. This permission resets with the next round."
 msgstr "Пока первое выкладывание не принято, нельзя брать карты из сброса, дополнять готовые комбинации, забирать из них джокеров, брать или объединять комбинации. После первого выкладывания доступны и собственные комбинации, и комбинации других игроков. В следующем раунде первое выкладывание нужно выполнить заново."
 
-#: games/mania_pisania.rb:75
+#: games/mania_pisania.rb:76
 msgid "Until the host ends the match"
 msgstr "Пока ведущий не завершит матч"
 
-#: games/mania_pisania.rb:72
+#: games/mania_pisania.rb:73
 msgid "Until the text ends"
 msgstr "До конца текста"
 
@@ -37804,11 +37838,11 @@ msgstr "Обновлён русский перевод от Данила (Kosten
 msgid "Updating display name"
 msgstr "Обновление отображаемого имени"
 
-#: lib/game_screen.rb:1157 lib/game_screen.rb:470 lib/game_screen/input.rb:630
+#: lib/game_screen.rb:1157 lib/game_screen.rb:470 lib/game_screen/input.rb:631
 msgid "Updating game"
 msgstr "Обновление партии"
 
-#: __app.rb:1664 __app.rb:2035 __app.rb:2286 __app.rb:2295 __app.rb:2306 __app.rb:2435 __app.rb:2484 __app.rb:3701 __app.rb:3710 __app.rb:3856 __app.rb:3873 __app.rb:3915 lib/game_screen.rb:1213 lib/game_screen/input.rb:598
+#: __app.rb:1664 __app.rb:2035 __app.rb:2286 __app.rb:2295 __app.rb:2306 __app.rb:2435 __app.rb:2484 __app.rb:3701 __app.rb:3710 __app.rb:3856 __app.rb:3873 __app.rb:3915 lib/game_screen.rb:1213 lib/game_screen/input.rb:599
 msgid "Updating table"
 msgstr "Обновление стола"
 
@@ -37846,7 +37880,7 @@ msgstr "Используйте «Проверить состояние» для 
 msgid "Use Ctrl+Comma and Ctrl+Period for the previous and next entry in the selected history category; Ctrl+Shift+Comma and Ctrl+Shift+Period change the category. Ctrl+Home and Ctrl+End read its first and last entry. These shortcuts leave normal editing intact in chat. New history entries preserve your reading position and selection."
 msgstr "Используйте Ctrl+Запятую и Ctrl+Точка для предыдущей и следующей записи в выбранной категории истории; Ctrl+Shift+Запятая и Ctrl+Shift+Точка меняют категорию. Ctrl+Home и Ctrl+End считывают первую и последнюю записи. Эти сочетания клавиш сохраняют нормальное редактирование в чате. Новые исторические записи сохраняют вашу позицию чтения и выбор."
 
-#: lib/mania_pisania/client.rb:351
+#: lib/mania_pisania/client.rb:361
 msgid "Use Elten setting"
 msgstr "Использовать настройку Elten"
 
@@ -38172,7 +38206,7 @@ msgstr "V: прочитайте краткое содержание раунда
 msgid "V: read tricks, targets and the current deal."
 msgstr "V: прочитать число взяток, цели и сведения о текущей сдаче."
 
-#: games/generated/rulebooks/cribbage.rb:21
+#: games/generated/rulebooks/cribbage.rb:25
 msgid "V: read who owns the crib."
 msgstr "V: узнать, кому принадлежит криб."
 
@@ -38364,7 +38398,7 @@ msgstr "Дождитесь своего хода."
 msgid "Wait until the auction ends before saving the game."
 msgstr "Дождитесь окончания аукциона перед сохранением."
 
-#: games/base.rb:103 games/mania_pisania.rb:57
+#: games/base.rb:103 games/mania_pisania.rb:58
 msgid "Wait until the current game has finished before changing its controller."
 msgstr "Прежде чем менять управляющего, дождитесь завершения текущей игры."
 
@@ -38410,7 +38444,7 @@ msgstr "Ожидание броска игрока %{player}."
 msgid "Waiting for a move: %{player}"
 msgstr "Ожидание хода: %{player}"
 
-#: lib/game_layout.rb:309
+#: lib/game_layout.rb:310
 msgid "Waiting for a new game to start"
 msgstr "Ожидание начала новой партии"
 
@@ -38426,7 +38460,7 @@ msgstr "Ожидание согласия всех участников матч
 msgid "Waiting for all players to accept."
 msgstr "Ожидание согласия всех игроков."
 
-#: games/mania_pisania.rb:291
+#: games/mania_pisania.rb:289
 msgid "Waiting for all players to confirm their progress for the save."
 msgstr "Ожидание подтверждения прогресса всех игроков для сохранения."
 
@@ -38509,11 +38543,11 @@ msgstr "Ожидание раздачи."
 msgid "Waiting for the describing player."
 msgstr "Ожидание объясняющего игрока."
 
-#: games/mahjong_support/table_game.rb:207 lib/game_layout.rb:309
+#: games/mahjong_support/table_game.rb:207 lib/game_layout.rb:310
 msgid "Waiting for the game to start"
 msgstr "Ожидание начала партии"
 
-#: games/mania_pisania.rb:290
+#: games/mania_pisania.rb:287
 msgid "Waiting for the host to share the table text."
 msgstr "Ожидание передачи текста ведущим."
 
@@ -38549,7 +38583,7 @@ msgstr "Ожидание другого игрока"
 msgid "Waiting for the other players"
 msgstr "Ожидание остальных игроков"
 
-#: games/mania_pisania.rb:288
+#: games/mania_pisania.rb:293
 msgid "Waiting for the other players or the next round."
 msgstr "Ожидание остальных игроков или следующего раунда."
 
@@ -38759,7 +38793,7 @@ msgstr "Когда начинается новая игра, каждый игр
 
 #: games/generated/rulebooks/cribbage.rb:18
 msgid "When a played card scores, you hear a short cue. Reaching exactly 31 has its own sound. A third sound signals that all cards have been played and counting is about to begin."
-msgstr ""
+msgstr "Когда выложенная карта приносит очки, звучит короткий сигнал. Для суммы ровно 31 есть отдельный звук. Третий сигнал звучит после розыгрыша всех карт, перед подсчётом очков."
 
 #: games/generated/rulebooks/monopoly.rb:16
 msgid "When a purchase becomes an auction"
@@ -39269,7 +39303,7 @@ msgstr "Для двух пар сначала сравнивают старши�
 
 #: games/generated/rulebooks/cribbage.rb:11
 msgid "With two players, deal six to each and discard two each. With three or four, deal five to each and discard one each. With three players, add a card from the deck to the crib. With five, deal four to the dealer and five to the others. With six, deal five to the dealer and six to the others. In the last two variants everyone except the dealer discards one."
-msgstr ""
+msgstr "Вдвоём раздают по шесть карт и сбрасывают по две. Втроём или вчетвером раздают по пять и сбрасывают по одной. Втроём четвёртую карту криба берут из колоды. Впятером сдающий получает четыре карты, остальные по пять. Вшестером он получает пять, остальные по шесть. В двух последних вариантах сдающий не сбрасывает карты, остальные сбрасывают по одной."
 
 #: games/cash_auction/presentation.rb:13
 msgid "Withdraw from this auction"
@@ -39359,7 +39393,7 @@ msgstr "Поле для слов"
 msgid "Word definition"
 msgstr "Определение слова"
 
-#: games/mania_pisania.rb:67
+#: games/mania_pisania.rb:68
 msgid "Word language"
 msgstr "Язык слов"
 
@@ -39391,14 +39425,14 @@ msgstr "Слово: %{word}."
 msgid "Wording or spelling"
 msgstr "Формулировка или орфография"
 
-#: lib/mania_pisania/client.rb:351
+#: lib/mania_pisania/client.rb:361
 msgid "Words"
 msgstr "Слова"
 
 msgid "Words for the drawn letter"
 msgstr "Слова на выпавшую букву"
 
-#: lib/mania_pisania/client.rb:273
+#: lib/mania_pisania/client.rb:283
 msgid "Words: %{words}. Errors: %{errors}. WPM: %{wpm}."
 msgstr "Слов: %{words}. Ошибок: %{errors}. Слов в минуту: %{wpm}."
 
@@ -39418,7 +39452,7 @@ msgstr "Решите пример на сложение, вычитание, у�
 msgid "Work out the given addition, subtraction, multiplication or division. Type the result and press Enter. Divisions have whole-number answers."
 msgstr "Решите пример на сложение, вычитание, умножение или деление. Введите результат и нажмите Enter. Результаты деления целые."
 
-#: games/mania_pisania.rb:71
+#: games/mania_pisania.rb:72
 msgid "Write your own text (solo only)"
 msgstr "Писать свой текст (только в одиночку)"
 
@@ -39432,7 +39466,7 @@ msgstr "Писать вертикально."
 msgid "Writing without a source text is available only in solo Free typing. Finish typing ends an unlimited session. Word variants offer a fixed number of rounds or a match the host ends between rounds. Joining, invitations, observers, chat and history use the shared PowerGames table."
 msgstr "Писать без исходного текста можно только в одиночной Свободной печати. Команда «Завершить печать» заканчивает игру без ограничения времени. В словесных режимах можно выбрать фиксированное число раундов или матч, который ведущий завершает между раундами. Присоединение, приглашения, наблюдение, чат и история работают через общий стол PowerGames."
 
-#: games/mania_pisania.rb:142
+#: games/mania_pisania.rb:143
 msgid "Writing without a source text is available only when playing alone. Choose a shared text for multiplayer."
 msgstr "Печать без исходного текста доступна только одному игроку. Для совместной игры выберите общий текст."
 
@@ -40176,11 +40210,11 @@ msgstr "Вы должны закрыть дубль %{number} в поезде и
 msgid "You must cover double %{number} on the Mexican train."
 msgstr "Вы должны закрыть дубль %{number} в мексиканском поезде."
 
-#: games/french_tarot_support/french_tarot_table.rb:203
+#: games/french_tarot_support/french_tarot_table.rb:273
 msgid "You must follow %{suit}."
 msgstr "Нужно сыграть карту масти %{suit}."
 
-#: games/french_tarot_support/french_tarot_table.rb:152 games/tysiac.rb:530
+#: games/french_tarot_support/french_tarot_table.rb:196 games/tysiac.rb:530
 msgid "You must follow suit or play a trump when required."
 msgstr "Вы обязаны ходить в масть или козырять, когда это требуется."
 
@@ -40211,11 +40245,11 @@ msgstr "Вы не должны захватывать все камни с пр�
 msgid "You must play a higher trump."
 msgstr "Нужно сыграть более старшим козырем."
 
-#: games/french_tarot_support/french_tarot_table.rb:207
+#: games/french_tarot_support/french_tarot_table.rb:277
 msgid "You must play a trump higher than %{rank}."
 msgstr "Нужно сыграть козырь старше %{rank}."
 
-#: games/belote_support/belote_table.rb:101 games/french_tarot_support/french_tarot_table.rb:209
+#: games/belote_support/belote_table.rb:101 games/french_tarot_support/french_tarot_table.rb:279
 msgid "You must play a trump."
 msgstr "Нужно сыграть козырь."
 
@@ -40946,7 +40980,7 @@ msgstr "Z: очистить весь черновик."
 msgid "Z: find the next playable card on your turn, outside the dirty-trick window."
 msgstr "Z: найти следующую доступную для розыгрыша карту в свой ход, вне периода контратаки."
 
-#: games/generated/rulebooks/belote.rb:36 games/generated/rulebooks/cribbage.rb:27 games/generated/rulebooks/hearts.rb:26 games/generated/rulebooks/jass.rb:30
+#: games/generated/rulebooks/belote.rb:36 games/generated/rulebooks/cribbage.rb:31 games/generated/rulebooks/hearts.rb:26 games/generated/rulebooks/jass.rb:30
 msgid "Z: find the next playable card."
 msgstr "Z: найти следующую допустимую карту."
 
@@ -41477,7 +41511,7 @@ msgstr "закрывающая круглая скобка"
 msgid "closing square bracket"
 msgstr "закрывающая квадратная скобка"
 
-#: games/bouillabaisse.rb:214 games/bridge/presentation.rb:276 games/card_game.rb:62 games/french_tarot_support/french_tarot_table.rb:100 games/french_tarot_support/french_tarot_table.rb:202 games/french_tarot_support/french_tarot_table.rb:343 games/hearts_support/hearts_table.rb:98 games/makao.rb:30 games/ninety_nine.rb:29 games/poker.rb:43 games/spades.rb:34 games/three_five_eight.rb:49 games/tysiac.rb:27
+#: games/bouillabaisse.rb:214 games/bridge/presentation.rb:276 games/card_game.rb:62 games/french_tarot_support/french_tarot_table.rb:131 games/french_tarot_support/french_tarot_table.rb:272 games/french_tarot_support/french_tarot_table.rb:446 games/hearts_support/hearts_table.rb:98 games/makao.rb:30 games/ninety_nine.rb:29 games/poker.rb:43 games/spades.rb:34 games/three_five_eight.rb:49 games/tysiac.rb:27
 msgid "clubs"
 msgstr "трефы"
 
@@ -41567,7 +41601,7 @@ msgstr "объявить УНО или поймать нарушение"
 msgid "describe the selected card"
 msgstr "описание выбранной карты"
 
-#: games/bouillabaisse.rb:214 games/bridge/presentation.rb:276 games/card_game.rb:62 games/french_tarot_support/french_tarot_table.rb:100 games/french_tarot_support/french_tarot_table.rb:202 games/french_tarot_support/french_tarot_table.rb:343 games/hearts_support/hearts_table.rb:98 games/makao.rb:30 games/ninety_nine.rb:30 games/poker.rb:43 games/spades.rb:35 games/three_five_eight.rb:49 games/tysiac.rb:28
+#: games/bouillabaisse.rb:214 games/bridge/presentation.rb:276 games/card_game.rb:62 games/french_tarot_support/french_tarot_table.rb:131 games/french_tarot_support/french_tarot_table.rb:272 games/french_tarot_support/french_tarot_table.rb:446 games/hearts_support/hearts_table.rb:98 games/makao.rb:30 games/ninety_nine.rb:30 games/poker.rb:43 games/spades.rb:35 games/three_five_eight.rb:49 games/tysiac.rb:28
 msgid "diamonds"
 msgstr "бубны"
 
@@ -41591,7 +41625,7 @@ msgstr "немедленно сбросить текущую карту"
 msgid "discard the selected card"
 msgstr "сбросить выбранную карту"
 
-#: games/base.rb:342 games/categories.rb:468 games/mania_pisania.rb:327 games/quiz_party.rb:323
+#: games/base.rb:342 games/categories.rb:468 games/mania_pisania.rb:342 games/quiz_party.rb:323
 msgid "disconnected"
 msgstr "отключён"
 
@@ -41741,7 +41775,7 @@ msgstr "завершить отметку этого шара"
 msgid "finished"
 msgstr "завершено"
 
-#: games/mania_pisania.rb:328
+#: games/mania_pisania.rb:343
 msgid "finished typing"
 msgstr "завершил печать"
 
@@ -41884,7 +41918,7 @@ msgstr "сложный набор категорий"
 msgid "hash sign"
 msgstr "решётка"
 
-#: games/bouillabaisse.rb:214 games/bridge/presentation.rb:276 games/card_game.rb:63 games/french_tarot_support/french_tarot_table.rb:100 games/french_tarot_support/french_tarot_table.rb:202 games/french_tarot_support/french_tarot_table.rb:343 games/hearts_support/hearts_table.rb:98 games/makao.rb:30 games/ninety_nine.rb:31 games/poker.rb:43 games/spades.rb:36 games/three_five_eight.rb:50 games/tysiac.rb:29
+#: games/bouillabaisse.rb:214 games/bridge/presentation.rb:276 games/card_game.rb:63 games/french_tarot_support/french_tarot_table.rb:131 games/french_tarot_support/french_tarot_table.rb:272 games/french_tarot_support/french_tarot_table.rb:446 games/hearts_support/hearts_table.rb:98 games/makao.rb:30 games/ninety_nine.rb:31 games/poker.rb:43 games/spades.rb:36 games/three_five_eight.rb:50 games/tysiac.rb:29
 msgid "hearts"
 msgstr "червы"
 
@@ -42011,7 +42045,7 @@ msgstr "в короткую сторону"
 msgid "kings: %{kings}, queens: %{queens}, rooks: %{rooks}, bishops: %{bishops}, knights: %{knights}, pawns: %{pawns}"
 msgstr "королей: %{kings}, ферзей: %{queens}, ладей: %{rooks}, слонов: %{bishops}, коней: %{knights}, пешек: %{pawns}"
 
-#: games/chess.rb:285 games/chess.rb:896 games/french_tarot_support/french_tarot_table.rb:344
+#: games/chess.rb:285 games/chess.rb:896 games/french_tarot_support/french_tarot_table.rb:447
 msgid "knight"
 msgstr "рыцарь"
 
@@ -42650,7 +42684,7 @@ msgstr "прочитать координаты текущей кости"
 msgid "read the current total"
 msgstr "прочитать текущую сумму"
 
-#: games/mania_pisania.rb:302
+#: games/mania_pisania.rb:317
 msgid "read the current word"
 msgstr "прочитать текущее слово"
 
@@ -42762,11 +42796,11 @@ msgstr "прочитать оставшуюся статистику"
 msgid "read the remaining time"
 msgstr "прочитать оставшееся время"
 
-#: games/mania_pisania.rb:308
+#: games/mania_pisania.rb:323
 msgid "read the rest of the sentence"
 msgstr "прочитать остаток предложения"
 
-#: games/mania_pisania.rb:305
+#: games/mania_pisania.rb:320
 msgid "read the rest of the word"
 msgstr "прочитать остаток слова"
 
@@ -42798,7 +42832,7 @@ msgstr "прочитать подающего"
 msgid "read the server and connection status"
 msgstr "прочитать подающего и состояние соединения"
 
-#: games/cribbage_support/cribbage_table.rb:88
+#: games/cribbage_support/cribbage_table.rb:142
 msgid "read the starter"
 msgstr "прочитать стартовую карту"
 
@@ -42842,7 +42876,7 @@ msgstr "прочитать открытую карту"
 msgid "read trumps and the suit led"
 msgstr "прочитать козырь и масть хода"
 
-#: games/mania_pisania.rb:303
+#: games/mania_pisania.rb:318
 msgid "read typing progress"
 msgstr "прочитать прогресс печати"
 
@@ -42866,7 +42900,7 @@ msgstr "прочитать, кто делает ставки, а кто спас
 msgid "read who leads each category"
 msgstr "прочитать лидеров каждой категории"
 
-#: games/cribbage_support/cribbage_table.rb:91
+#: games/cribbage_support/cribbage_table.rb:145
 msgid "read who owns the crib"
 msgstr "узнать, кому принадлежит криб"
 
@@ -43206,11 +43240,11 @@ msgstr "сортировать карты по достоинству"
 msgid "space"
 msgstr "пробел"
 
-#: games/bouillabaisse.rb:214 games/bridge/presentation.rb:276 games/card_game.rb:63 games/french_tarot_support/french_tarot_table.rb:100 games/french_tarot_support/french_tarot_table.rb:202 games/french_tarot_support/french_tarot_table.rb:343 games/hearts_support/hearts_table.rb:98 games/makao.rb:30 games/ninety_nine.rb:32 games/poker.rb:43 games/spades.rb:37 games/three_five_eight.rb:50 games/tysiac.rb:30
+#: games/bouillabaisse.rb:214 games/bridge/presentation.rb:276 games/card_game.rb:63 games/french_tarot_support/french_tarot_table.rb:131 games/french_tarot_support/french_tarot_table.rb:272 games/french_tarot_support/french_tarot_table.rb:446 games/hearts_support/hearts_table.rb:98 games/makao.rb:30 games/ninety_nine.rb:32 games/poker.rb:43 games/spades.rb:37 games/three_five_eight.rb:50 games/tysiac.rb:30
 msgid "spades"
 msgstr "пики"
 
-#: games/mania_pisania.rb:301
+#: games/mania_pisania.rb:316
 msgid "spell the current word"
 msgstr "произнести текущее слово по буквам"
 
@@ -43399,7 +43433,7 @@ msgstr "утроение буквы"
 msgid "triple word"
 msgstr "утроение слова"
 
-#: games/french_tarot_support/french_tarot_table.rb:100
+#: games/french_tarot_support/french_tarot_table.rb:131
 msgid "trumps"
 msgstr "козыри"
 
@@ -43411,7 +43445,7 @@ msgstr "две линии"
 msgid "two pairs"
 msgstr "две пары"
 
-#: games/mania_pisania.rb:328
+#: games/mania_pisania.rb:302 games/mania_pisania.rb:343
 msgid "typing"
 msgstr "печать"
 
