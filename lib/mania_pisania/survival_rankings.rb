@@ -17,6 +17,7 @@ module GameRoomTyping
         'limits'=>{'max_select_limit'=>DISPLAY_LIMIT}}
     end.freeze
     Unavailable = Class.new(StandardError)
+    RECEIPT_LOCK = Mutex.new
     module_function
 
     # A focus change is not a decision. Keep at most one undisplayed offer
@@ -29,6 +30,19 @@ module GameRoomTyping
         @pending_offers = {}
       end
       @pending_offers
+    end
+
+    # A confirmed private write is not consent. If its follow-up read fails,
+    # another screen for this account can verify that exact row before asking.
+    # Never infer ownership of a tie from the score alone.
+    def update_receipt(scope, difficulty)
+      RECEIPT_LOCK.synchronize do
+        if @receipt_scope != scope
+          @receipt_scope = scope
+          @receipts = {}
+        end
+        yield @receipts, difficulty
+      end
     end
 
     def candidate(replay, viewer)
@@ -52,6 +66,7 @@ module GameRoomTyping
         @app_uuid = program.server_app_uuid
         @server_tables, @account = server_tables, account
         @user, @session_token = account.call.map { |value| value.to_s.dup.freeze }
+        @receipt_scope = [@app_uuid, @user.downcase].freeze
         @client = client || EltenLink::Client.new
       end
 
@@ -66,12 +81,17 @@ module GameRoomTyping
         validate_candidate!(difficulty, score)
         table, = tables(PERSONAL, PUBLIC, token: token)
         previous = best(table, difficulty, token)
-        return false if previous && previous.fetch('score') >= score
+        return claim_record(previous, difficulty, score) if previous && previous.fetch('score') >= score
 
         written = insert(table, difficulty, score, token)
+        SurvivalRankings.update_receipt(@receipt_scope, difficulty) do |receipts, key|
+          prior = receipts[key]
+          id = written.fetch('__id')
+          receipts[key] = [score, id] if !prior || score > prior.first || (score == prior.first && id < prior.last)
+        end
         # With simultaneous finishes, only the earliest confirmed row at the
         # current maximum can offer publication.
-        best(table, difficulty, token)&.fetch('__id') == written.fetch('__id')
+        claim_record(best(table, difficulty, token), difficulty, score)
       end
 
       def publish(difficulty, score, token: nil)
@@ -107,6 +127,19 @@ module GameRoomTyping
       end
 
       private
+
+      def claim_record(best_row, difficulty, score)
+        return false unless best_row
+        SurvivalRankings.update_receipt(@receipt_scope, difficulty) do |receipts, key|
+          receipt = receipts[key]
+          next false unless receipt
+          best_score, best_id = best_row.values_at('score', '__id')
+          matches = score == best_score && receipt == [best_score, best_id]
+          superseded = best_score > receipt.first || (best_score == receipt.first && best_id < receipt.last)
+          receipts.delete(key) if matches || superseded
+          matches
+        end
+      end
 
       def tables(*names, token:)
         headers = {'X-Elten-Name'=>@user, 'X-Elten-Token'=>@session_token}

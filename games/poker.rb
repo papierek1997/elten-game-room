@@ -17,24 +17,32 @@ module GameRoomGames
     def round_pause_deadline(replay); replay.state[:hand_resume_at]; end
     CARD_HAND_ORDER = PLAYROOM_HAND_ORDER
     def player_spatial_audio?; true; end
-    VARIANTS = [
-      OptionChoice.new(value: "holdem", label: _("Texas Hold'em")),
-      OptionChoice.new(value: "draw", label: _("Five-card draw"))
-    ].freeze
-    DECK_OPTION = OptionDefinition.new(key: "deck", label: _("Poker deck"), kind: :choice, default: "full", choices: [
-      OptionChoice.new(value: "full", label: _("Full deck: 52 cards")),
-      OptionChoice.new(value: "nine", label: _("Short deck: 24 cards, nine through ace"))])
-    STRUCTURES = [
-      OptionChoice.new(value: "no_limit", label: _("No limit")),
-      OptionChoice.new(value: "pot_limit", label: _("Pot limit")),
-      OptionChoice.new(value: "half_pot", label: _("Half-pot limit")),
-      OptionChoice.new(value: "fixed", label: _("Fixed limit"))
-    ].freeze
-    BLIND_INTERVALS = [
-      OptionChoice.new(value: "never", label: _("Never")),
-      OptionChoice.new(value: "hands", label: _("After a number of hands")),
-      OptionChoice.new(value: "minutes", label: _("After a number of minutes"))
-    ].freeze
+    VARIANTS = GameRoomLocalization.catalog_data do
+      [
+        OptionChoice.new(value: "holdem", label: _("Texas Hold'em")),
+        OptionChoice.new(value: "draw", label: _("Five-card draw"))
+      ]
+    end
+    DECK_OPTION = GameRoomLocalization.catalog_data do
+      OptionDefinition.new(key: "deck", label: _("Poker deck"), kind: :choice, default: "full", choices: [
+        OptionChoice.new(value: "full", label: _("Full deck: 52 cards")),
+        OptionChoice.new(value: "nine", label: _("Short deck: 24 cards, nine through ace"))])
+    end
+    STRUCTURES = GameRoomLocalization.catalog_data do
+      [
+        OptionChoice.new(value: "no_limit", label: _("No limit")),
+        OptionChoice.new(value: "pot_limit", label: _("Pot limit")),
+        OptionChoice.new(value: "half_pot", label: _("Half-pot limit")),
+        OptionChoice.new(value: "fixed", label: _("Fixed limit"))
+      ]
+    end
+    BLIND_INTERVALS = GameRoomLocalization.catalog_data do
+      [
+        OptionChoice.new(value: "never", label: _("Never")),
+        OptionChoice.new(value: "hands", label: _("After a number of hands")),
+        OptionChoice.new(value: "minutes", label: _("After a number of minutes"))
+      ]
+    end
     DRAW_VARIANT = ->(options) { options["variant"].to_s == "draw" }
     USES_BLINDS = lambda do |options|
       options["variant"].to_s == "holdem" || options["draw_uses_blinds"] == true
@@ -42,8 +50,6 @@ module GameRoomGames
     INCREASES_BLINDS = lambda do |options|
       USES_BLINDS.call(options) && options["blind_interval"].to_s != "never"
     end
-    SUIT_NAMES = { "C" => _("clubs"), "D" => _("diamonds"), "H" => _("hearts"), "S" => _("spades") }.freeze
-    RANK_NAMES = { "T" => "10", "J" => _("jack"), "Q" => _("queen"), "K" => _("king"), "A" => _("ace") }.freeze
 
     def event_sound_cues(event:, before_replay:, after_replay:, history:, viewer:, random_variant:)
       return nil unless GameRoomSnapshot.includes_event?(after_replay.accepted_events, event)
@@ -127,8 +133,8 @@ module GameRoomGames
 
     def option_definitions
       [
-        OptionDefinition.new(key: "variant", label: _("Poker variant"), kind: :choice, default: "holdem", choices: VARIANTS),
-        DECK_OPTION,
+        OptionDefinition.new(key: "variant", label: _("Poker variant"), kind: :choice, default: "holdem", choices: VARIANTS.call),
+        DECK_OPTION.call,
         OptionDefinition.new(key: "starting_chips", label: _("Starting chips"), kind: :integer, default: 1_000),
         OptionDefinition.new(key: "small_blind", label: _("Small blind"), kind: :integer, default: 5, visible_if: USES_BLINDS),
         OptionDefinition.new(key: "big_blind", label: _("Big blind"), kind: :integer, default: 10,
@@ -137,11 +143,11 @@ module GameRoomGames
           visible_if: ->(options) { DRAW_VARIANT.call(options) && !options["draw_uses_blinds"] }),
         OptionDefinition.new(key: "draw_uses_blinds", label: _("Use blinds in five-card draw"), kind: :boolean, default: false,
           visible_if: DRAW_VARIANT),
-        OptionDefinition.new(key: "betting", label: _("Betting structure"), kind: :choice, default: "no_limit", choices: STRUCTURES),
+        OptionDefinition.new(key: "betting", label: _("Betting structure"), kind: :choice, default: "no_limit", choices: STRUCTURES.call),
         OptionDefinition.new(key: "raise_cap_enabled", label: _("Limit raises per betting round"), kind: :boolean, default: false),
         OptionDefinition.new(key: "raise_cap", label: _("Maximum raises per betting round"), kind: :integer, default: 3,
           visible_if: { "raise_cap_enabled" => true }),
-        OptionDefinition.new(key: "blind_interval", label: _("Increase blinds"), kind: :choice, default: "hands", choices: BLIND_INTERVALS,
+        OptionDefinition.new(key: "blind_interval", label: _("Increase blinds"), kind: :choice, default: "hands", choices: BLIND_INTERVALS.call,
           visible_if: USES_BLINDS),
         OptionDefinition.new(key: "blind_interval_value", label: _("Hands or minutes between blind increases"), kind: :integer, default: 5,
           visible_if: INCREASES_BLINDS),
@@ -197,13 +203,13 @@ module GameRoomGames
     end
 
     def poker_deck(options)
-      GameRoomOptionValues.read(DECK_OPTION, options) == "nine" ? standard_deck.select { |card| %w[9 T J Q K A].include?(playing_card_rank(card)) } : standard_deck
+      GameRoomOptionValues.read(DECK_OPTION.call, options) == "nine" ? standard_deck.select { |card| %w[9 T J Q K A].include?(playing_card_rank(card)) } : standard_deck
     end
 
     def options_summary(options)
       values = normalize_options(options)
-      variant = VARIANTS.find { |choice| choice.value == values["variant"] }&.label
-      structure = STRUCTURES.find { |choice| choice.value == values["betting"] }&.label
+      variant = VARIANTS.call.find { |choice| choice.value == values["variant"] }&.label
+      structure = STRUCTURES.call.find { |choice| choice.value == values["betting"] }&.label
       stakes = if USES_BLINDS.call(values)
         _("blinds %{small}/%{big}") % { small: values["small_blind"], big: values["big_blind"] }
       else
@@ -1170,7 +1176,7 @@ module GameRoomGames
 
     def rank_label(index)
       rank = %w[2 3 4 5 6 7 8 9 T J Q K A][index.to_i]
-      RANK_NAMES.fetch(rank, rank)
+      standard_card_name(rank)
     end
 
     def rank_index(card)
@@ -1732,7 +1738,7 @@ module GameRoomGames
     end
 
     def poker_card_label(card)
-      _("%{rank} of %{suit}") % { rank: RANK_NAMES.fetch(card.to_s[0], card.to_s[0]), suit: SUIT_NAMES.fetch(card.to_s[1], card.to_s[1]) }
+      _("%{rank} of %{suit}") % { rank: standard_card_name(card.to_s[0]), suit: standard_card_name(card.to_s[1]) }
     end
 
     def stack_text(state, viewer)

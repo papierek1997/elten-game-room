@@ -36,17 +36,21 @@ module GameRoomContent
   end
 
   class LanguageProfile
-    attr_reader :id, :label, :alphabet
+    attr_reader :id, :alphabet
 
     def initialize(id:, label:, alphabet:, normalizer: nil)
       @id = GameRoomContent.utf8(id).strip
-      @label = GameRoomContent.utf8(label).strip
+      @label = label.respond_to?(:call) ? label : GameRoomContent.utf8(label).strip
       @alphabet = alphabet.to_a.map { |letter| normalize_unicode(letter).downcase }.freeze
       @normalizer = normalizer
       raise ArgumentError, "a language profile requires a valid language id" if !LANGUAGE_ID_PATTERN.match?(@id)
-      raise ArgumentError, "a language profile requires a label" if @label.empty?
+      raise ArgumentError, "a language profile requires a label" if self.label.empty?
       raise ArgumentError, "a language profile requires an alphabet" if @alphabet.empty?
       raise ArgumentError, "language alphabet entries must be unique" if @alphabet.uniq.length != @alphabet.length
+    end
+
+    def label
+      @label.respond_to?(:call) ? GameRoomContent.utf8(@label.call).strip : @label
     end
 
     def normalize(text)

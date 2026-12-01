@@ -643,8 +643,12 @@ grace_context = context.dup
 grace_context.now = 200 + GameRoomGames::QuizParty::DEADLINE_SUBMISSION_GRACE
 assert(game.automatic_action_due?(pending_replay, "Alice", context: grace_context), "the grace period never woke the game")
 assert(
-  game.timer_announcements(pending_replay, "Bob", now: 196).any? { |key, text, cue| key.include?("five") && text.include?("5") && cue == "buzzer2" },
+  game.timer_announcements(pending_replay, "Bob", now: 195).any? { |key, text, cue| key.include?("five") && text.include?("5") && cue == "buzzer2" },
   "the five-second warning is missing"
+)
+assert(
+  game.timer_announcements(pending_replay, "Bob", now: 196).any? { |key, text, cue| key.include?("five") && text.include?("4") && cue == "buzzer2" },
+  "a first presentation one second late still claims five seconds remain"
 )
 assert(
   game.timer_announcements(pending_replay, "Bob", now: 200).any? { |key, _| key.include?("expired") },

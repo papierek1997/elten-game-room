@@ -20,17 +20,17 @@ module GameRoomGames
       definitions.reject { |definition| definition.key.to_s == "profile" }
     end
 
-    PROFILES = [
-      OptionChoice.new(value: "simple", label: _("Simple Makao")),
-      OptionChoice.new(value: "polish", label: _("Polish extended Makao")),
-      OptionChoice.new(value: "joker", label: _("Makao with jokers")),
-      OptionChoice.new(value: "custom", label: _("Custom rules"))
-    ].freeze
+    PROFILES = GameRoomLocalization.catalog_data do
+      [
+        OptionChoice.new(value: "simple", label: _("Simple Makao")),
+        OptionChoice.new(value: "polish", label: _("Polish extended Makao")),
+        OptionChoice.new(value: "joker", label: _("Makao with jokers")),
+        OptionChoice.new(value: "custom", label: _("Custom rules"))
+      ]
+    end
     SUITS = %w[C D H S].freeze
     RANKS = %w[2 3 4 5 6 7 8 9 T J Q K A].freeze
     REQUEST_RANKS = %w[5 6 7 8 9 T].freeze
-    SUIT_NAMES = { "C" => _("clubs"), "D" => _("diamonds"), "H" => _("hearts"), "S" => _("spades") }.freeze
-    RANK_NAMES = { "T" => "10", "J" => _("jack"), "Q" => _("queen"), "K" => _("king"), "A" => _("ace") }.freeze
 
     def event_sound_cues(event:, before_replay:, after_replay:, history:, viewer:, random_variant:)
       action = event["action"].to_s
@@ -80,7 +80,7 @@ module GameRoomGames
     def option_definitions
       custom_rules = { "profile" => "custom" }
       [
-        OptionDefinition.new(key: "profile", label: _("Rule profile"), kind: :choice, default: "simple", choices: PROFILES),
+        OptionDefinition.new(key: "profile", label: _("Rule profile"), kind: :choice, default: "simple", choices: PROFILES.call),
         OptionDefinition.new(key: "jokers", label: _("Use two jokers"), kind: :boolean, default: false,
           visible_if: custom_rules),
         OptionDefinition.new(key: "hand_size", label: _("Cards dealt to each player"), kind: :integer, default: 5,
@@ -145,7 +145,7 @@ module GameRoomGames
 
     def options_summary(options)
       values = normalize_options(options)
-      profile = PROFILES.find { |choice| choice.value == values["profile"] }&.label || values["profile"]
+      profile = PROFILES.call.find { |choice| choice.value == values["profile"] }&.label || values["profile"]
       _("%{profile}; %{cards} cards; jokers: %{jokers}; bot delay: %{delay} s") % {
         profile: profile,
         cards: values["hand_size"],
@@ -621,9 +621,9 @@ module GameRoomGames
         text += " " + _("%{player}'s joker represents %{card}.") % { player: participant_name(player), card: makao_card_label("#{effective[:rank]}#{effective[:suit]}") }
       end
       if effective[:rank] == "A" && state[:options]["ace_changes_suit"]
-        text += " " + _("%{player} changes the suit to %{suit}.") % { player: participant_name(player), suit: SUIT_NAMES.fetch(effective[:suit]) }
+        text += " " + _("%{player} changes the suit to %{suit}.") % { player: participant_name(player), suit: standard_card_name(effective[:suit]) }
       elsif effective[:request] != nil
-        text += " " + _("%{player} requests %{rank}.") % { player: participant_name(player), rank: RANK_NAMES.fetch(effective[:request], effective[:request]) }
+        text += " " + _("%{player} requests %{rank}.") % { player: participant_name(player), rank: standard_card_name(effective[:request]) }
       end
       history << HistoryEntry.new(key: "play:#{id}", text: text, event_id: id, actor: actor, kind: :play)
       if state[:hands][player].empty?
@@ -930,16 +930,16 @@ module GameRoomGames
 
     def makao_card_label(card)
       return _("joker") if joker?(card)
-      _("%{rank} of %{suit}") % { rank: RANK_NAMES.fetch(card_rank(card), card_rank(card)), suit: SUIT_NAMES.fetch(card_suit(card), card_suit(card)) }
+      _("%{rank} of %{suit}") % { rank: standard_card_name(card_rank(card)), suit: standard_card_name(card_suit(card)) }
     end
 
     def choice_label(choice)
       return _("no declaration") if choice.to_s.empty?
-      return SUIT_NAMES.fetch(choice) if SUITS.include?(choice)
-      return RANK_NAMES.fetch(choice, choice) if choice.length == 1
-      label = _("%{rank} of %{suit}") % { rank: RANK_NAMES.fetch(choice[0], choice[0]), suit: SUIT_NAMES.fetch(choice[1], choice[1]) }
+      return standard_card_name(choice) if SUITS.include?(choice)
+      return standard_card_name(choice) if choice.length == 1
+      label = _("%{rank} of %{suit}") % { rank: standard_card_name(choice[0]), suit: standard_card_name(choice[1]) }
       request = choice.to_s.split(":", 2)[1]
-      label += ", " + _("Requested rank: %{rank}") % { rank: RANK_NAMES.fetch(request, request) } if request
+      label += ", " + _("Requested rank: %{rank}") % { rank: standard_card_name(request) } if request
       label
     end
 
@@ -1018,8 +1018,8 @@ module GameRoomGames
 
       _("Top card: %{card}; declared suit: %{suit}%{request}.") % {
         card: top == nil ? _("none") : joker?(top) ? _("joker as %{card}") % { card: makao_card_label("#{state[:declared_rank]}#{state[:declared_suit]}") } : makao_card_label(top),
-        suit: SUIT_NAMES.fetch(state[:declared_suit], state[:declared_suit]),
-        request: state[:requested_rank] == nil ? "" : _("; requested rank %{rank}") % { rank: RANK_NAMES.fetch(state[:requested_rank], state[:requested_rank]) }
+        suit: standard_card_name(state[:declared_suit]),
+        request: state[:requested_rank] == nil ? "" : _("; requested rank %{rank}") % { rank: standard_card_name(state[:requested_rank]) }
       }
     end
 

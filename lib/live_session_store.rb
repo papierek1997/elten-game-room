@@ -729,7 +729,7 @@ class GameRoomLiveSessionStore
           cache = room&.validated_records
           next false unless cache && cache[:records].equal?(records) && cache[:source].equal?(room.records) &&
             cache[:key] == [room.record_generation, native, anchor]
-          current = cache[:latest_game_start]
+          current = cache.fetch(:game_starts).last
           @sessions[table_id].equal?(native) && room&.attachment.equal?(expected_membership) &&
             current&.packet&.dig('data', 'session_id').to_i == expected_session_id.to_i
         end
@@ -925,7 +925,7 @@ class GameRoomLiveSessionStore
     latest = game_sessions(table_id).max_by { |row| row["__stack_sequence"].to_i }
     current = latest.to_h["__id"].to_i == session["__id"].to_i && same_user?(endpoint.user, owner_for(table_id))
     if expected_boundary
-      boundary = records_for(table_id).reverse.find { |record| record.packet["kind"] == "game_boundary" && record.packet.dig("data", "session_id") == session["__id"].to_i }
+      boundary = game_timeline(table_id, session["__id"].to_i).first.last
       # Only release this operation's pause, never a later save, aborted match
       # or a different master's game. The confirmed record is the receipt.
       expected_id = expected_boundary.respond_to?(:message_id) ? expected_boundary.message_id : expected_boundary
@@ -1369,14 +1369,17 @@ class GameRoomLiveSessionStore
   end
 
   def latest_game_start_record(table_id)
-    records = records_for(table_id, read_only: true)
+    room_game_starts(table_id).last
+  end
+
+  def room_game_starts(table_id, records: records_for(table_id, read_only: true))
     @mutex.synchronize do
       cache = @rooms[table_id]&.validated_records
-      return cache[:latest_game_start] if cache && cache[:records].equal?(records)
+      return cache.fetch(:game_starts) if cache && cache[:records].equal?(records)
     end
     # A concurrent reader may have replaced the snapshot. Its match is not
     # necessarily ours; use only the records authenticated by this read.
-    records.reverse_each.find { |record| record.packet['kind'] == 'game_started' }
+    records.select { |record| record.packet['kind'] == 'game_started' }
   end
 
   # Room roles, chat, options and match boundaries never come from a game
@@ -1394,6 +1397,44 @@ class GameRoomLiveSessionStore
   def lifecycle_record?(record)
     kind = record.packet['kind']
     kind != 'game_action' && kind != 'game_archive'
+  end
+
+  EMPTY_TIMELINE = [].freeze
+  EMPTY_BOUNDARIES = {}.freeze
+
+  # Keep the actual pause/abort records, in order, from this accepted snapshot
+  # only. Neither moves nor a long-running room's chat belong on the hot path.
+  def extend_boundaries(index, additions)
+    return index if additions.empty?
+    extra = {}
+    additions.each do |item|
+      next unless item.packet['kind'] == 'game_boundary'
+      (extra[item.packet.dig('data', 'session_id')] ||= []) << item
+    end
+    return index if extra.empty?
+    merged = index.dup
+    extra.each { |id, list| merged[id] = (index.fetch(id, EMPTY_TIMELINE) + list).freeze }
+    merged.freeze
+  end
+
+  def game_timeline(table_id, session_id)
+    records = records_for(table_id, read_only: true)
+    cache = @mutex.synchronize { @rooms[table_id]&.validated_records }
+    if cache && cache[:records].equal?(records)
+      return [cache.fetch(:game_boundaries).fetch(session_id, EMPTY_TIMELINE), cache.fetch(:game_revisions)[session_id]]
+    end
+    # Another reader may have published a different snapshot since our read.
+    # Resolve both values from our own accepted records, not that newer index.
+    boundaries = []
+    revision = nil
+    records.each do |item|
+      next unless item.packet.dig('data', 'session_id') == session_id
+      case item.packet['kind']
+      when 'game_boundary' then boundaries << item
+      when 'game_action' then revision = item.message_id
+      end
+    end
+    [boundaries, revision]
   end
 
   def records_for(table_id, read_only: false)
@@ -1436,8 +1477,9 @@ class GameRoomLiveSessionStore
     else
       cache ? cache[:records].select { |record| record.sequence < prefix_end } : []
     end
-    latest = unchanged_prefix ? cache[:latest_game_start] : accepted.reverse_each.find { |record| record.packet['kind'] == 'game_started' }
     lifecycle = unchanged_prefix ? cache.fetch(:lifecycle) : accepted.select { |record| lifecycle_record?(record) }.freeze
+    starts = unchanged_prefix ? cache.fetch(:game_starts) : lifecycle.select { |record| record.packet['kind'] == 'game_started' }.freeze
+    boundaries = unchanged_prefix ? cache.fetch(:game_boundaries) : extend_boundaries(EMPTY_BOUNDARIES, lifecycle)
     added_lifecycle = []
     retained = accepted.to_h { |record| [record.sequence, true] }
     validator = unchanged_prefix ? cache[:validator].restore : RecordValidator.new(accepted, metadata: metadata)
@@ -1446,10 +1488,15 @@ class GameRoomLiveSessionStore
       next if retained[record.sequence]
       next unless validator.accept(record, owner: ledger.owner_at(record.sequence), ledger: ledger)
       accepted << record
-      latest = record if record.packet['kind'] == 'game_started'
       added_lifecycle << record if lifecycle_record?(record)
     end
-    lifecycle = (lifecycle + added_lifecycle).freeze unless added_lifecycle.empty?
+    unless added_lifecycle.empty?
+      lifecycle = (lifecycle + added_lifecycle).freeze
+      new_starts = added_lifecycle.select { |record| record.packet['kind'] == 'game_started' }
+      starts = (starts + new_starts).freeze unless new_starts.empty?
+    end
+    boundaries = extend_boundaries(boundaries, added_lifecycle)
+    revisions = validator.game_revisions
     checkpoint = GameRoomSnapshot.capture(validator)
     owned_metadata, owned_anchor = GameRoomSnapshot.copy([metadata, anchor])
     @mutex.synchronize do
@@ -1457,8 +1504,9 @@ class GameRoomLiveSessionStore
       # membership too, so a slower reader cannot publish into a rejoined room.
       if source && @rooms[table_id]&.records.equal?(source) &&
           @sessions[table_id].equal?(native) && room_state(table_id).record_generation == generation
-        room_state(table_id).validated_records = {key: [generation, native, owned_anchor], records: accepted.freeze, latest_game_start: latest,
-          source: source, input: raw.freeze, corrections: corrections, metadata: owned_metadata, validator: checkpoint, lifecycle: lifecycle}
+        room_state(table_id).validated_records = {key: [generation, native, owned_anchor], records: accepted.freeze, game_starts: starts,
+          source: source, input: raw.freeze, corrections: corrections, metadata: owned_metadata, validator: checkpoint, lifecycle: lifecycle,
+          game_boundaries: boundaries, game_revisions: revisions}
       end
     end
     accepted = compact_previous_game_records(table_id, accepted.freeze, raw: raw,
@@ -1503,8 +1551,12 @@ class GameRoomLiveSessionStore
     rows = raw.reject(&obsolete)
     kept = accepted.reject(&obsolete).freeze
     if rows.length != raw.length
-      validator = GameRoomSnapshot.capture(RecordValidator.new(kept, metadata: metadata))
+      validator = RecordValidator.new(kept, metadata: metadata)
+      revisions = validator.game_revisions
+      checkpoint = GameRoomSnapshot.capture(validator)
       lifecycle = kept.select { |record| lifecycle_record?(record) }.freeze
+      starts = lifecycle.select { |record| record.packet['kind'] == 'game_started' }.freeze
+      boundaries = extend_boundaries(EMPTY_BOUNDARIES, lifecycle)
     end
     @mutex.synchronize do
       room = @rooms[table_id]
@@ -1520,8 +1572,9 @@ class GameRoomLiveSessionStore
       room.history_corrections += 1
       room.control_projection = room.game_projection = nil
       room.validated_records = {key: [room.record_generation, native, GameRoomSnapshot.copy(ledger.anchor)],
-        source: rows, input: rows.dup.freeze, records: kept, latest_game_start: latest, corrections: room.history_corrections,
-        metadata: GameRoomSnapshot.copy(metadata), validator: validator, lifecycle: lifecycle}
+        source: rows, input: rows.dup.freeze, records: kept, game_starts: starts, corrections: room.history_corrections,
+        metadata: GameRoomSnapshot.copy(metadata), validator: checkpoint, lifecycle: lifecycle,
+        game_boundaries: boundaries, game_revisions: revisions}
     end
     kept
   end

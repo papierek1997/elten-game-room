@@ -1,4 +1,5 @@
 require_relative "base"
+require_relative "public_event_replay"
 require_relative "../lib/hidden_submissions"
 
 require_relative "../lib/game_room_localization"
@@ -16,6 +17,7 @@ module GameRoomGames
     end
 
     include HiddenSubmissions::Cleanup
+    include TimedSubmissionReplay
     def tournament_private_protocol?; true; end
     LEGACY_EASY_CATEGORY_IDS = %w[
       country city name animal plant thing profession food color
@@ -284,38 +286,6 @@ module GameRoomGames
         time: time,
         target: notification_points(normalized, "target_score")
       }
-    end
-
-    def replay(session, events, repository)
-      players = repository.players_for(session)
-      options = options_from_json(session["options"])
-      state = initial_state(players, options)
-      HiddenSubmissions::Cleanup.start(state, session)
-      accepted = []
-      history = [starting_history(players)]
-      frame = GameRoomReduction::Frame.new(state: state, players: players, options: options, history: history, draw: false)
-      events.each do |event|
-        input = GameRoomReduction.decode(event, session, repository)
-        next unless input
-        timestamp = GameRoomReduction.timestamp(event)
-        input.timestamp = GameRoomSessionClock.from_server(session, timestamp, event: event) if timestamp != nil
-        accepted << event if apply_replay_event(frame, input)
-      end
-
-      winner, draw = frame.winner, frame.draw
-      state[:winner] = winner
-      state[:draw] = draw
-      GameRoomSessionClock.attach(state, session)
-      Replay.new(
-        board: [],
-        players: players,
-        current_player: current_actor(state),
-        winner: winner,
-        draw: draw,
-        accepted_events: accepted,
-        history: history,
-        state: state
-      )
     end
 
     def surface_spec(replay, viewer)

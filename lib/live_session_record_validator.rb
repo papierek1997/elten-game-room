@@ -33,6 +33,12 @@ class GameRoomLiveSessionStore
       valid
     end
 
+    # This is already maintained while authenticating each accepted move.
+    # A published snapshot must not change when validation continues.
+    def game_revisions
+      @game_revisions.dup.freeze
+    end
+
     private
 
     def remember(record)

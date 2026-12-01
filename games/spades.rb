@@ -1,6 +1,7 @@
 require_relative "../lib/game_card_wire"
 require "digest"
 require_relative "base"
+require_relative "public_event_replay"
 require_relative "../lib/game_bots"
 require_relative "../lib/spades_learning"
 require_relative "../lib/spades_round_planner"
@@ -12,6 +13,7 @@ GameRoomServerRandom.register('spades', ['deal'])
 module GameRoomGames
   using GameRoomLocalization::Translations
   class Spades < Base
+    include AccountCardReplay
     def round_pause_seconds(_replay); GameRoomRoundPause::SECONDS; end
     CARD_HAND_ORDER = PLAYROOM_HAND_ORDER
     def tournament_small_point_policy(options:)
@@ -30,27 +32,6 @@ module GameRoomGames
     DECK_SUIT_COUNTS = DECKS.transform_values do |deck|
       SUITS.to_h { |suit| [suit, deck.count { |card| card[1] == suit }] }.freeze
     end.freeze
-    SUIT_NAMES = {
-      "C" => _("clubs"),
-      "D" => _("diamonds"),
-      "H" => _("hearts"),
-      "S" => _("spades")
-    }.freeze
-    RANK_NAMES = {
-      "2" => "2",
-      "3" => "3",
-      "4" => "4",
-      "5" => "5",
-      "6" => "6",
-      "7" => "7",
-      "8" => "8",
-      "9" => "9",
-      "T" => "10",
-      "J" => _("jack"),
-      "Q" => _("queen"),
-      "K" => _("king"),
-      "A" => _("ace")
-    }.freeze
     DIFFICULT_CONTRACT_THRESHOLD = {
       3 => 10,
       4 => 7,
@@ -390,34 +371,6 @@ module GameRoomGames
       }
     end
 
-    def replay(session, events, repository)
-      players = repository.players_for(session)
-      options = options_from_json(session["options"])
-      scoring = Scoring.new(players, options)
-      state = initial_state(players, options, scoring)
-      GameRoomPrivateCardLedger.initialize_state(state, session) if GameRoomPrivateCards.enabled?(session)
-      accepted = []
-      history = [starting_history(players)]
-
-      events.each do |event|
-        break if state[:winner] != nil
-
-        applied = apply_replay_event(state, event, session, repository, history, scoring)
-        accepted << event if applied
-      end
-
-      Replay.new(
-        board: nil,
-        players: players,
-        current_player: state[:current_player],
-        winner: state[:winner],
-        draw: false,
-        accepted_events: accepted,
-        history: history,
-        state: state
-      )
-    end
-
     # Training matches can contain thousands of actions. Replaying the whole
     # event stream after every card makes their running time quadratic. The
     # production replay remains the source of truth; the simulator merely uses
@@ -654,6 +607,14 @@ module GameRoomGames
 
     private
 
+    def reduce_public_events(state, events, repository, session, _seen, history)
+      scoring = Scoring.new(state[:players], state[:options])
+      events.each_with_index do |event, index|
+        break if state[:winner]
+        yield event, index if apply_replay_event(state, event, session, repository, history, scoring)
+      end
+    end
+
     def apply_replay_event(state, event, session, repository, history, scoring)
       actor = repository.actor_of(event, session)
       case event["action"].to_s
@@ -676,7 +637,7 @@ module GameRoomGames
       turn_information_text(replay.state)
     end
 
-    def initial_state(players, options, scoring)
+    def initial_state(players, options, scoring = Scoring.new(players, options))
       units = scoring.unit_ids
       {
         players: players,
@@ -896,7 +857,7 @@ module GameRoomGames
       if unit.to_s.start_with?("team:")
         members = Scoring.new(state[:players], state[:options]).members_for(unit)
         return _("Team %{players}") % {
-          players: members.map { |player| participant_name(player) }.join(" and ")
+          players: participant_list_text(members)
         }
       end
 
@@ -960,7 +921,7 @@ module GameRoomGames
       return _("No suit has been led.") if state[:current_trick].empty?
 
       suit = card_suit(state[:current_trick].first[:card])
-      _("The led suit is %{suit}.") % { suit: SUIT_NAMES.fetch(suit, suit) }
+      _("The led suit is %{suit}.") % { suit: standard_card_name(suit) }
     end
 
     def round_information_text(state)
@@ -1128,8 +1089,8 @@ module GameRoomGames
 
     def card_label(card)
       _("%{rank} of %{suit}") % {
-        rank: RANK_NAMES.fetch(card_rank(card), card_rank(card)),
-        suit: SUIT_NAMES.fetch(card_suit(card), card_suit(card))
+        rank: standard_card_name(card_rank(card)),
+        suit: standard_card_name(card_suit(card))
       }
     end
 

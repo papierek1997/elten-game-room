@@ -6,40 +6,44 @@ require_relative "../lib/game_room_localization"
 module GameRoomContent
   using GameRoomLocalization::Translations
   module MonopolyBoards
-    BOARD_NAMES = {
-      "atlantic_city" => _("American board / Atlantic City"),
-      "london" => _("English board / London"),
-      "europe" => _("European board"),
-      "roma" => _("Italian board / Roma"),
-      "latin_america" => _("Latin America board"),
-      "barcelona" => _("Barcelona board"),
-      "turkey" => _("Turkish board"),
-      "slovakia" => _("Slovak board"),
-      "serbia" => _("Serbian board"),
-      "czechia" => _("Czech board"),
-      "russia" => _("Russian board"),
-      "ukraine" => _("Ukrainian board"),
-      "romania" => _("Romanian board"),
-      "balkans" => _("Balkanic board"),
-      "indonesia" => _("Indonesian board"),
-      "southeast_asia" => _("South-east Asia board"),
-      "india" => _("Indian board"),
-      "twelve_nations" => _("Super board of twelve nations"),
-      "poland" => _("Polish board")
-    }.freeze
+    BOARD_NAMES = GameRoomLocalization.catalog_data do
+      {
+        "atlantic_city" => _("American board / Atlantic City"),
+        "london" => _("English board / London"),
+        "europe" => _("European board"),
+        "roma" => _("Italian board / Roma"),
+        "latin_america" => _("Latin America board"),
+        "barcelona" => _("Barcelona board"),
+        "turkey" => _("Turkish board"),
+        "slovakia" => _("Slovak board"),
+        "serbia" => _("Serbian board"),
+        "czechia" => _("Czech board"),
+        "russia" => _("Russian board"),
+        "ukraine" => _("Ukrainian board"),
+        "romania" => _("Romanian board"),
+        "balkans" => _("Balkanic board"),
+        "indonesia" => _("Indonesian board"),
+        "southeast_asia" => _("South-east Asia board"),
+        "india" => _("Indian board"),
+        "twelve_nations" => _("Super board of twelve nations"),
+        "poland" => _("Polish board")
+      }
+    end
 
     # Custom Polish edition; the other editions use observed regional layouts.
     THEMES = {
       "poland" => %w[Konopacka Stalowa Targowa Radzymińska Jagiellońska Puławska Belwederska Ujazdowskie Marszałkowska Świętokrzyska Krakowskie_Przedmieście Nowy_Świat Aleje_Jerozolimskie Złota Chmielna Mickiewicza Słowackiego Krasińskiego Francuska Zwycięzców Plac_Trzech_Krzyży Aleje_Ujazdowskie]
     }.freeze
 
-    CURRENCIES = {
-      "london" => _("pounds"), "europe" => _("euros"), "roma" => _("euros"),
-      "barcelona" => _("euros"), "turkey" => _("lira"), "slovakia" => _("euros"),
-      "serbia" => _("dinars"), "czechia" => _("crowns"), "russia" => _("rubles"),
-      "ukraine" => _("hryvnias"), "romania" => _("lei"), "indonesia" => _("rupiahs"),
-      "india" => _("rupees"), "poland" => _("zlotys")
-    }.freeze
+    CURRENCIES = GameRoomLocalization.catalog_data do
+      {
+        "london" => _("pounds"), "europe" => _("euros"), "roma" => _("euros"),
+        "barcelona" => _("euros"), "turkey" => _("lira"), "slovakia" => _("euros"),
+        "serbia" => _("dinars"), "czechia" => _("crowns"), "russia" => _("rubles"),
+        "ukraine" => _("hryvnias"), "romania" => _("lei"), "indonesia" => _("rupiahs"),
+        "india" => _("rupees"), "poland" => _("zlotys")
+      }
+    end
 
     GROUPS = %w[brown brown light_blue light_blue light_blue pink pink pink orange orange orange red red red yellow yellow yellow green green green dark_blue dark_blue].freeze
     PRICES = [60, 60, 100, 100, 120, 140, 140, 160, 180, 180, 200, 220, 220, 240, 260, 260, 280, 300, 300, 320, 350, 400].freeze
@@ -57,14 +61,14 @@ module GameRoomContent
     module_function
 
     def choices
-      BOARD_NAMES.map { |value, label| GameRoomGames::OptionChoice.new(value: value, label: label) }
+      BOARD_NAMES.call.map { |value, label| GameRoomGames::OptionChoice.new(value: value, label: label) }
     end
 
     def build(id)
-      key = BOARD_NAMES.key?(id.to_s) ? id.to_s : "atlantic_city"
+      key = BOARD_NAMES.call.key?(id.to_s) ? id.to_s : "atlantic_city"
       return build_regional(key) if MonopolyRegionalData::PROFILES.key?(key)
 
-      title = BOARD_NAMES.fetch(key)
+      title = BOARD_NAMES.call.fetch(key)
       properties = property_names(key, title)
       property_cursor = 0
       railroad_cursor = 0
@@ -98,7 +102,7 @@ module GameRoomContent
           special_square(index, type)
         end
       end
-      { id: key, name: title, currency: CURRENCIES.fetch(key, _("dollars")), currency_symbol: "zł",
+      { id: key, name: title, currency: CURRENCIES.call.fetch(key, _("dollars")), currency_symbol: "zł",
         money_factor: 1, starting_cash: 1500, salary: 200, bank_houses: 32, bank_hotels: 12,
         jail_index: 10, card_destinations: card_destinations(squares),
         squares: squares.each(&:freeze).freeze }.freeze
@@ -132,7 +136,7 @@ module GameRoomContent
         end
         square.freeze
       end
-      { id: key, name: BOARD_NAMES.fetch(key), currency: CURRENCIES.fetch(key, profile[:currency_symbol]),
+      { id: key, name: BOARD_NAMES.call.fetch(key), currency: CURRENCIES.call.fetch(key, profile[:currency_symbol]),
         currency_symbol: profile[:currency_symbol], money_factor: factor,
         starting_cash: profile[:starting_cash], salary: profile[:salary],
         bank_houses: profile[:bank_houses], bank_hotels: profile[:bank_hotels],

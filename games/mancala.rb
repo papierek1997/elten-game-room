@@ -32,17 +32,21 @@ module GameRoomGames
       "sharp" => { depth: 8, nodes: 60_000 }
     }.freeze
 
-    SKILLS = [
-      OptionChoice.new(value: "calm", label: _("Calm (short search)")),
-      OptionChoice.new(value: "steady", label: _("Steady (looks a few moves ahead)")),
-      OptionChoice.new(value: "sharp", label: _("Sharp (searches deeply and answers more slowly)"))
-    ].freeze
+    SKILLS = GameRoomLocalization.catalog_data do
+      [
+        OptionChoice.new(value: "calm", label: _("Calm (short search)")),
+        OptionChoice.new(value: "steady", label: _("Steady (looks a few moves ahead)")),
+        OptionChoice.new(value: "sharp", label: _("Sharp (searches deeply and answers more slowly)"))
+      ]
+    end
 
-    VARIANTS = [
-      OptionChoice.new(value: "oware", label: _("Oware (capture two or three seeds in the other row)")),
-      OptionChoice.new(value: "ayoayo", label: _("Ayoayo (keep sowing on from every pit that was not empty)")),
-      OptionChoice.new(value: "kalah", label: _("Kalah (sow into your own store and sow again from it)"))
-    ].freeze
+    VARIANTS = GameRoomLocalization.catalog_data do
+      [
+        OptionChoice.new(value: "oware", label: _("Oware (capture two or three seeds in the other row)")),
+        OptionChoice.new(value: "ayoayo", label: _("Ayoayo (keep sowing on from every pit that was not empty)")),
+        OptionChoice.new(value: "kalah", label: _("Kalah (sow into your own store and sow again from it)"))
+      ]
+    end
 
     def event_sound_cues(event:, before_replay:, after_replay:, history:, viewer:, random_variant:)
       action = event["action"].to_s
@@ -105,10 +109,10 @@ module GameRoomGames
 
     def option_definitions
       [
-        OptionDefinition.new(key: "variant", label: _("Game"), kind: :choice, default: "oware", choices: VARIANTS),
+        OptionDefinition.new(key: "variant", label: _("Game"), kind: :choice, default: "oware", choices: VARIANTS.call),
         OptionDefinition.new(key: "stones", label: _("Seeds in each pit"), kind: :integer, default: 4),
         OptionDefinition.new(key: "skill", label: _("How hard the computer plays"), kind: :choice,
-          default: "steady", choices: SKILLS),
+          default: "steady", choices: SKILLS.call),
         OptionDefinition.new(key: "capture", label: _("Capture from an empty pit"), kind: :boolean, default: true,
           visible_if: ->(values) { values["variant"] == "kalah" })
       ]
@@ -139,7 +143,7 @@ module GameRoomGames
 
     def options_summary(options)
       values = normalize_options(options)
-      variant = VARIANTS.find { |choice| choice.value == values["variant"] }
+      variant = VARIANTS.call.find { |choice| choice.value == values["variant"] }
       text = _("%{variant}; %{seeds} seeds in each pit") % { variant: variant&.label, seeds: values["stones"] }
       values["variant"] == "kalah" && !values["capture"] ? text + "; " + _("no capturing") : text
     end
