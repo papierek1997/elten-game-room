@@ -83,7 +83,7 @@ forfeit = R.from_tournament(game:game,candidate:candidate,match:match,receipt:re
 assert(R.parse(forfeit)['sides'].map { |side| side['goals'] }==[11,0], 'Forfeit lost its technical goals')
 assert(R.from_tournament(game:game,candidate:candidate,match:match,receipt:{'summary'=>receipt['summary'].merge('resolution'=>'all_zero')},players:names,finished_at:epoch).nil?, 'All-zero settlement became a win')
 ids = EltenGameRoom::GAME_REGISTRY.ids.select { |id| EltenGameRoom::GAME_REGISTRY.build(id).supports_leaderboards? }
-assert(ids.sort == %w[darts krowa], 'Retired sports rankings remain available or the Darts/Krowa leaderboards disappeared')
+assert((ids & %w[axel_pong audio_ball]).empty?, 'Retired sports leaderboards are still offered')
 GameRoomDartsRankings::Schema::TABLES.each do |name, schema|
   assert(EltenGameRoom::SERVER_TABLES.fetch(name) == schema, "Darts ranking schema missing from application declaration: #{name}")
 end

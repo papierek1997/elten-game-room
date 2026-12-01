@@ -37,34 +37,13 @@ module GameRoomGames
 
     def bot_action_score(replay, actor, action, context: nil)
       state = replay.state
-      return tarot_bid_score(state, actor, action) if action["action"] == "tarot_bid"
-      if action["action"] == "tarot_call"
-        # Prefer an absent honour in a short suit. Calling one's own card
-        # makes one play alone; do not inspect the other hands or the kitty.
-        value = action.fetch("choice")
-        hand = hand_for(state, actor)
-        return -1 if hand.include?(value)
-        suit = FrenchTarotCards::DECODED.fetch(value).first
-        return 20 - hand.count { |card| FrenchTarotCards::DECODED[card]&.first == suit }
-      end
-      if action["action"] == "tarot_handful"
-        # Legal announcements disclose only the selected trumps. Choose the
-        # strongest level when prepared to back the contract.
-        hand = hand_for(state, actor).filter_map { |card| FrenchTarotCards::DECODED[card] }
-        bid = FrenchTarotBot.bid(hand, [:pass, *FrenchTarotScoring::CONTRACTS.keys])
-        return bid == :pass ? -1 : 2 + action.fetch("choice").to_i
+      case action["action"]
+      when "tarot_bid" then return tarot_bid_score(state, actor, action)
+      when "tarot_call" then return tarot_call_score(state, actor, action)
+      when "tarot_handful" then return tarot_handful_score(state, actor, action)
       end
       return -1 unless action["kind"] == "card"
-
-      if state[:phase] == :discard
-        hand = hand_for(state, actor).filter_map { |value| FrenchTarotCards::DECODED[value] }
-        key = [actor, hand, state[:kitty].size]
-        if @tarot_discard_key != key
-          @tarot_discard_cards = FrenchTarotBot.discard(hand, count: tarot_kitty_size(state) - state[:kitty].size)
-          @tarot_discard_key = key
-        end
-        return @tarot_discard_cards.include?(FrenchTarotCards.decode(action["card"])) ? 1 : 0
-      end
+      return tarot_discard_score(state, actor, action) if state[:phase] == :discard
 
       seats = state[:seats]
       legal = legal_cards(state, actor).map { |card| FrenchTarotCards.decode(card) }
@@ -264,6 +243,34 @@ module GameRoomGames
     end
 
     protected
+
+    def tarot_call_score(state, actor, action)
+      # Prefer an absent honour in a short suit. Calling one's own card
+      # makes one play alone; do not inspect the other hands or the kitty.
+      value = action.fetch("choice")
+      hand = hand_for(state, actor)
+      return -1 if hand.include?(value)
+
+      suit = FrenchTarotCards::DECODED.fetch(value).first
+      20 - hand.count { |card| FrenchTarotCards::DECODED[card]&.first == suit }
+    end
+
+    def tarot_handful_score(state, actor, action)
+      # Prefer the strongest legal announcement only with a bidding hand.
+      hand = hand_for(state, actor).filter_map { |card| FrenchTarotCards::DECODED[card] }
+      bid = FrenchTarotBot.bid(hand, [:pass, *FrenchTarotScoring::CONTRACTS.keys])
+      bid == :pass ? -1 : 2 + action.fetch("choice").to_i
+    end
+
+    def tarot_discard_score(state, actor, action)
+      hand = hand_for(state, actor).filter_map { |value| FrenchTarotCards::DECODED[value] }
+      key = [actor, hand, state[:kitty].size]
+      if @tarot_discard_key != key
+        @tarot_discard_cards = FrenchTarotBot.discard(hand, count: tarot_kitty_size(state) - state[:kitty].size)
+        @tarot_discard_key = key
+      end
+      @tarot_discard_cards.include?(FrenchTarotCards.decode(action["card"])) ? 1 : 0
+    end
 
     def tarot_play_error(state, actor)
       cards = hand_for(state, actor).filter_map { |value| FrenchTarotCards::DECODED[value] }

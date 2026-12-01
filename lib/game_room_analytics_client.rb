@@ -3,10 +3,12 @@ require "uri"
 class GameRoomAnalyticsClient
   REQUEST_TIMEOUT = 5
 
-  def initialize(client, app_uuid:, tables:, error:, cancellation_token: nil)
+  def initialize(client, app_uuid:, tables:, error:, cancellation_token: nil, headers: nil)
     @client, @error = client, error
     parameters = client.respond_to?(:api_data) ? client.method(:api_data).parameters : []
-    @options = {timeout: REQUEST_TIMEOUT, cancellation_token: cancellation_token}.select do |key, _|
+    options = {timeout: REQUEST_TIMEOUT, cancellation_token: cancellation_token}
+    options[:headers] = headers if headers
+    @options = options.select do |key, _|
       parameters.any? { |kind, name| kind == :keyrest || ([:key, :keyreq].include?(kind) && name == key) }
     end.freeze
     root = "/api/v1/apps/#{URI.encode_www_form_component(app_uuid).gsub('*', '%2A')}/tables"
