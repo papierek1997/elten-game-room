@@ -160,6 +160,7 @@ module GameRoomPong
             end
           end
           if @side == nil
+            recording_observer_sync(body['turn'], body['goal']) unless rally_state.snapshot
             rally_state.snapshot = body['state']
             @observer_turn = body['turn']
           else

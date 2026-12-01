@@ -49,19 +49,22 @@ module GameRoomSimulation
     attr_reader :game, :session, :events, :repository, :random_source
 
     def self.new_game(game:, players:, options: nil, seed: 1)
-      normalized = game.normalize_options(options || {})
+      roster = GameRoomParticipants.unique(players)
+      # Start exactly the game a new table would start. from_snapshot below
+      # deliberately keeps an older game's recorded options and opening.
+      normalized = game.game_start_options(options || {}, players: roster)
       session = {
         "__id" => 1,
         "table_id" => 1,
         "game" => game.id,
         "options" => JSON.generate(normalized),
-        "__players" => GameRoomParticipants.unique(players)
+        "__players" => roster
       }
       new(
         game: game,
         session: session,
         events: [],
-        players: players,
+        players: roster,
         random_source: GameRoomRandom::SeededSource.new(seed),
         seed: seed
       ).tap(&:stabilize!)

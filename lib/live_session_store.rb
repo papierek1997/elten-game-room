@@ -1397,6 +1397,23 @@ class GameRoomLiveSessionStore
     records.reverse_each.find { |record| record.packet['kind'] == 'game_started' }
   end
 
+  # Room roles, chat, options and match boundaries never come from a game
+  # action or an archive chunk. Derive this small index from the exact same
+  # authenticated snapshot; never use the raw stack to resolve membership.
+  def room_lifecycle_records(table_id)
+    records = records_for(table_id, read_only: true)
+    @mutex.synchronize do
+      cache = @rooms[table_id]&.validated_records
+      return cache.fetch(:lifecycle) if cache && cache[:records].equal?(records)
+    end
+    records.select { |record| lifecycle_record?(record) }
+  end
+
+  def lifecycle_record?(record)
+    kind = record.packet['kind']
+    kind != 'game_action' && kind != 'game_archive'
+  end
+
   def records_for(table_id, read_only: false)
     source, raw, generation, corrections, cache = @mutex.synchronize do
       room = @rooms[table_id]
@@ -1438,6 +1455,8 @@ class GameRoomLiveSessionStore
       cache ? cache[:records].select { |record| record.sequence < prefix_end } : []
     end
     latest = unchanged_prefix ? cache[:latest_game_start] : accepted.reverse_each.find { |record| record.packet['kind'] == 'game_started' }
+    lifecycle = unchanged_prefix ? cache.fetch(:lifecycle) : accepted.select { |record| lifecycle_record?(record) }.freeze
+    added_lifecycle = []
     retained = accepted.to_h { |record| [record.sequence, true] }
     validator = unchanged_prefix ? cache[:validator].restore : RecordValidator.new(accepted, metadata: metadata)
     pending = unchanged_prefix ? raw.drop(cache[:input].length) : raw
@@ -1446,7 +1465,9 @@ class GameRoomLiveSessionStore
       next unless validator.accept(record, owner: ledger.owner_at(record.sequence), ledger: ledger)
       accepted << record
       latest = record if record.packet['kind'] == 'game_started'
+      added_lifecycle << record if lifecycle_record?(record)
     end
+    lifecycle = (lifecycle + added_lifecycle).freeze unless added_lifecycle.empty?
     checkpoint = GameRoomSnapshot.capture(validator)
     owned_metadata, owned_anchor = GameRoomSnapshot.copy([metadata, anchor])
     @mutex.synchronize do
@@ -1455,7 +1476,7 @@ class GameRoomLiveSessionStore
       if source && @rooms[table_id]&.records.equal?(source) &&
           @sessions[table_id].equal?(native) && room_state(table_id).record_generation == generation
         room_state(table_id).validated_records = {key: [generation, native, owned_anchor], records: accepted.freeze, latest_game_start: latest,
-          source: source, input: raw.freeze, corrections: corrections, metadata: owned_metadata, validator: checkpoint}
+          source: source, input: raw.freeze, corrections: corrections, metadata: owned_metadata, validator: checkpoint, lifecycle: lifecycle}
       end
     end
     accepted = compact_previous_game_records(table_id, accepted.freeze, raw: raw,
@@ -1499,7 +1520,10 @@ class GameRoomLiveSessionStore
     end
     rows = raw.reject(&obsolete)
     kept = accepted.reject(&obsolete).freeze
-    validator = GameRoomSnapshot.capture(RecordValidator.new(kept, metadata: metadata)) if rows.length != raw.length
+    if rows.length != raw.length
+      validator = GameRoomSnapshot.capture(RecordValidator.new(kept, metadata: metadata))
+      lifecycle = kept.select { |record| lifecycle_record?(record) }.freeze
+    end
     @mutex.synchronize do
       room = @rooms[table_id]
       return accepted unless room && room.records.equal?(source) && room.record_generation == generation &&
@@ -1515,7 +1539,7 @@ class GameRoomLiveSessionStore
       room.control_projection = room.game_projection = nil
       room.validated_records = {key: [room.record_generation, native, GameRoomSnapshot.copy(ledger.anchor)],
         source: rows, input: rows.dup.freeze, records: kept, latest_game_start: latest, corrections: room.history_corrections,
-        metadata: GameRoomSnapshot.copy(metadata), validator: validator}
+        metadata: GameRoomSnapshot.copy(metadata), validator: validator, lifecycle: lifecycle}
     end
     kept
   end

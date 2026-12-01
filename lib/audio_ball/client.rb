@@ -355,7 +355,10 @@ module GameRoomAudioBall
           next unless state['server'] == @replay.state[:server] && state['level'] == @replay.state[:options]['difficulty'] &&
             state['turn'] == body['turn'] && state['goal'] == body['goal']
           if rally_state.engine.restore(state)
-            presentation_state.observer_audio_floor = rally_state.engine.turn unless presentation_state.observer_synced
+            unless presentation_state.observer_synced
+              recording_observer_sync(rally_state.engine.turn, rally_state.engine.goal)
+              presentation_state.observer_audio_floor = rally_state.engine.turn
+            end
             presentation_state.observer_synced = true
             connection_state.recovering = false if @channel.connected?
           end

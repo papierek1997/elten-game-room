@@ -231,17 +231,27 @@ module GameRoomTyping
       @paused = true
     end
 
-    def restore(data, written_text: nil)
+    def restore(data, written_text: nil, paused: true)
       raise ArgumentError, _('Invalid typing checkpoint') unless Checkpoint.valid?(data, variant: @options['variant'], seed: @seed)
       @written_text = written_text.dup if written_text && @own_text && !@multiplayer
       @display_text = nil
       @pause_snapshot = Marshal.load(Marshal.dump(data))
       @paused = true
+      # Status and the editable buffer must already describe the archived
+      # attempt if the player re-enters while everyone is waiting to save.
+      paused ? restore_progress(@pause_snapshot) : resume
     end
 
     def resume
       return unless paused?
-      data = @pause_snapshot
+      restore_progress(@pause_snapshot)
+      @paused = false
+      apply_selected_table if @buffer.empty? || !braille?
+      @notices.clear
+      announce_prompt(initial: true) unless finished?
+    end
+
+    private def restore_progress(data)
       now = @clock.call
       if free?
         @engine.restore_snapshot(data.fetch('engine'))
@@ -253,11 +263,7 @@ module GameRoomTyping
       @buffer = data['buffer'].dup
       @spelling_help = data['assisted']
       @started_at = now - data['elapsed']
-      @result = data['result']&.freeze if data['finished']
-      @paused = false
-      apply_selected_table if @buffer.empty? || !braille?
-      @notices.clear
-      announce_prompt(initial: true) unless finished?
+      @result = data['finished'] ? data['result']&.freeze : nil
     end
 
     def finish
