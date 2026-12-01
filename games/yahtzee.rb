@@ -382,7 +382,7 @@ module GameRoomGames
 
     def describe_event(event, repository, replay, viewer)
       id = repository.event_id(event).to_i
-      messages = replay.history.filter_map { |entry| entry.text if entry.event_id.to_i == id }
+      messages = GameRoomSnapshot.history_for_event(replay.history, id).map(&:text)
       messages.empty? ? nil : messages
     end
 

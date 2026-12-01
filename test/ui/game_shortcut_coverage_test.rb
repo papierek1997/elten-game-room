@@ -24,7 +24,11 @@ assert(own.choices.any? { |c| c.label.start_with?('One pair:') },'variant catego
 assert(own.choices.any? { |c| c.label.start_with?('Bonus for Ones through Sixes:') },'upper bonus')
 assert(own.choices.none? { |c| c.label.start_with?('Additional Yahtzee bonuses:') },'retired bonus omitted')
 others = keys.find { |s| s.key == 'v' && s.modifiers == [:shift] }
-assert(others.choices.map(&:label) == %w[B C] && others.choices.all? { |c| c.value.is_a?(Array) },'choose opponent then sheet')
+assert(others.choices.map(&:label) == %w[B C] && others.choices.all? { |c|
+  page = c.value
+  page.is_a?(GameRoomGames::GameShortcut) && page.kind == :browse &&
+    page.prompt == "#{c.label}'s score sheet, match 1" && page.choices.any? { |row| row.label == 'Ones: not filled' }
+},'choosing an opponent opens that player’s named sheet with the actual categories')
 assert(yahtzee.game_shortcuts(replay,'observer').none? { |s| s.key == 'v' && s.modifiers.empty? },'no imaginary observer sheet')
 assert(Marshal.dump(state) == before,'read-only sheet does not change state')
 state[:options]['extra_categories'] = false
@@ -39,6 +43,6 @@ assert(GameRoomGames::Farkle.new.shortcut_features.include?(:last_roll),'Farkle 
 assert(!GameRoomGames::Monopoly.new.shortcut_features.include?(:last_roll),'Monopoly D not replaced')
 names = %w[Żaba Zebra Łódź Las Ącki Ala Ćma Czapla 99 UNO Źrebak].shuffle
 expected = %w[99 Ala Ącki Czapla Ćma Las Łódź UNO Zebra Źrebak Żaba]
-assert(names.sort_by { |n| GameRoomGames::Registry.sort_key(n) } == expected,'Polish alphabetical ordering')
-assert(names.map(&:b).sort_by { |n| GameRoomGames::Registry.sort_key(n) }.map { |n| n.force_encoding('UTF-8') } == expected,'binary-loaded game names must sort without an encoding error')
+assert(names.sort_by { |n| GameRoomGames::Registry.sort_key(n, language: 'pl') } == expected,'Polish alphabetical ordering')
+assert(names.map(&:b).sort_by { |n| GameRoomGames::Registry.sort_key(n, language: 'pl') }.map { |n| n.force_encoding('UTF-8') } == expected,'binary-loaded game names must sort without an encoding error')
 puts 'Dice reading, score sheets, game ordering and stable 99 ID: OK'

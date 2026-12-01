@@ -147,7 +147,7 @@ profile.data['gallery'].merge!('kot' => {'attempts' => 2, 'at' => 1, 'words' => 
   'las' => {'attempts' => 1, 'at' => 2})
 Form.driver = lambda do |form|
   list, attempts = form.fields.first(2)
-  assert(list.options == ['las: 1 attempts', 'kot: 2 attempts'], 'gallery must show words and attempts only, newest first')
+  assert(list.options == ['las: 1 attempt', 'kot: 2 attempts'], 'gallery must show words and attempts only, newest first')
   attempts.trigger(:before_focus)
   assert(attempts.options.empty?, 'legacy gallery entry invented attempts')
   list.index = 1

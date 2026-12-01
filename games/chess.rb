@@ -336,9 +336,11 @@ module GameRoomGames
       end
       finish_chess_turn!(state,actor,event_id,history) unless state[:pending_promotion]
       event = {'id'=>event_id,'actor'=>actor,'action'=>name,'value'=>value}
+      # Only the last hypothetical move can be a recapture target. Draw
+      # counters, castling rights and promotion are already in the state.
       [:ok,Replay.new(board:state[:board],players:state[:players],current_player:state[:current_player],
         winner:state[:winner],draw:state[:draw],state:state,history:history,
-        accepted_events:replay.accepted_events+[event])]
+        accepted_events:[event])]
     end
 
     def bot_forced_continuation?(replay)

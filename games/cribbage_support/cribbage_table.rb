@@ -99,6 +99,14 @@ module GameRoomGames
     end
 
     def cribbage_preferred_card(state, actor)
+      # Only use the other seats' public card counts. A spoken Go is not
+      # an empty hand: those seats can still play when the count restarts.
+      if state[:phase] == :playing && state[:hands].all? { |seat, cards| same_user?(seat, actor) || cards.empty? }
+        hand = hand_for(state, actor).map { |card| CribbageCards.decode(card) }
+        legal = legal_cards(state, actor).map { |card| CribbageCards.decode(card) }
+        return CribbageBot.lone_play(legal, state[:sequence], hand: hand,
+          points_needed: cribbage_score_limit(state) - state[:scores].fetch(state[:current_player]))
+      end
       if state[:seats].size > 2
         if state[:phase] == :discard
           hand = hand_for(state, actor).map { |card| CribbageCards.decode(card) }

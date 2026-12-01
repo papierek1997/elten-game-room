@@ -1,5 +1,6 @@
 require_relative "base"
 require_relative "shared_wins"
+require_relative "public_event_replay"
 require_relative "../lib/game_bots"
 require_relative "../lib/farkle_strategy"
 require_relative "../lib/game_snapshot"
@@ -11,6 +12,7 @@ module GameRoomGames
   using GameRoomLocalization::Translations
   class Farkle < Base
     include SharedWins
+    include PublicEventReplay
     def tournament_small_point_policy(options:)
       tournament_target_small_points(normalize_options(options).fetch('score_limit'))
     end
@@ -188,15 +190,6 @@ module GameRoomGames
       }
     end
 
-    def replay(session, events, repository)
-      players = repository.players_for(session)
-      state = initial_state(players, options_from_json(session["options"]))
-      accepted = []
-      history = [starting_history(players)]
-      apply_events!(state, events, repository, session, accepted, history)
-      replay_from_state(state, accepted, history)
-    end
-
     def incremental_replay(replay, session, events, repository)
       return nil if replay == nil || replay.state == nil
       # Historical seat projection owns both the old authors and decision
@@ -206,9 +199,15 @@ module GameRoomGames
         replay.state[:options] == options_from_json(session['options'])
 
       state = GameRoomSnapshot.copy(replay.state)
-      accepted, history = replay.accepted_events.dup, replay.history.dup
-      apply_events!(state, events, repository, session, accepted, history)
-      replay_from_state(state, accepted, history)
+      accepted, entries = [], []
+      reduce_public_events(state, events, repository, session, nil, entries) { |row, _| accepted << row }
+      previous = replay.history
+      history = if previous.is_a?(GameRoomSnapshot::HistoryLog) && previous.owned?
+        GameRoomSnapshot::HistoryLog.append(previous, entries)
+      else
+        previous + entries
+      end
+      public_replay_result(state, replay.accepted_events + accepted, history)
     end
 
     def active_actors(replay)
@@ -412,7 +411,7 @@ module GameRoomGames
 
     def describe_event(event, repository, replay, viewer)
       event_id = repository.event_id(event)
-      entries = replay.history.select { |entry| entry.event_id.to_i == event_id.to_i }
+      entries = GameRoomSnapshot.history_for_event(replay.history, event_id)
       entries.empty? ? nil : entries.map(&:text)
     end
 
@@ -446,16 +445,8 @@ module GameRoomGames
 
     private
 
-    def replay_from_state(state, accepted, history)
-      Replay.new(
-        board: nil, players: state[:players], current_player: state[:current_player],
-        winner: state[:winner], draw: state[:draw] == true,
-        accepted_events: accepted, history: history, state: state
-      )
-    end
-
-    def apply_events!(state, events, repository, session, accepted, history)
-      events.each do |event|
+    def reduce_public_events(state, events, repository, session, _seen, history)
+      events.each_with_index do |event, index|
         break if state[:phase] == :finished
 
         actor = repository.actor_of(event, session)
@@ -467,7 +458,7 @@ module GameRoomGames
         when 'tournament_elimination' then apply_tournament_elimination(state, event, repository, history)
         else false
         end
-        accepted << event if applied
+        yield event, index if applied
       end
     end
 

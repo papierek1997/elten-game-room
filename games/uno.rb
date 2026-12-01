@@ -279,18 +279,22 @@ module GameRoomGames
       state = replay.state
       return [] if state[:current_player] == nil
       return [state[:colour_choice_player]] if colour_choice_pending?(state)
+      active = active_players(state)
       if state[:buzzer_active]
-        return active_players(state).reject { |player| state[:buzzer_pressed][player] }
+        return active.reject { |player| state[:buzzer_pressed][player] }
       end
-      actors = active_players(state).select { |player| hand_for(state, player).length == 1 && !(state[:uno_declarations] || {})[player] }
+      actors = active.select { |player| hand_for(state, player).length == 1 && !(state[:uno_declarations] || {})[player] }
       straight_actor = state[:straight_actor]
-      if straight_actor != nil && active_players(state).include?(straight_actor) &&
+      if straight_actor != nil && active.include?(straight_actor) &&
           hand_for(state, straight_actor).any? { |card| straight_continuation?(state, straight_actor, card) }
         actors << straight_actor
       end
       actors << state[:current_player]
+      # Anyone still playing may catch the exposed player; that player may
+      # declare UNO instead. Keep declaration/current-turn priority intact.
+      return (actors + active).uniq if catchable_player(state)
       if state[:options]["interceptions"] && state[:phase] == :playing
-        active_players(state).each do |player|
+        active.each do |player|
           next if same_user?(player, state[:current_player])
           actors << player if hand_for(state, player).any? { |card| interceptable?(state, card) }
         end
@@ -1369,6 +1373,7 @@ module GameRoomGames
     def catchable_player(state, actor = nil)
       player = state[:uno_window]
       return nil if state[:phase] != :playing || player == nil || same_user?(player, actor)
+      return nil if state[:eliminated][player] || state[:round_eliminated][player]
       player if state[:hands][player].length == 1 && !(state[:uno_declarations] || {})[player]
     end
 
