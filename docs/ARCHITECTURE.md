@@ -38,6 +38,14 @@ native control on content changes, preserving its selection without polling.
 The practice buffer retains raw braille cells for validation; the editing field
 receives their back-translation so native focus and navigation can read the
 entered prefix. Presentation never replaces the engine's raw input.
+
+Survival leaderboards use two Elten application tables, one for private account
+records and one for scores published with consent. The foreground completion
+hook submits the best completed round, scored to a hundredth of a point, to
+the server's private records and offers publication only after a confirmed
+improvement. Appends preserve newer scores from concurrent clients, and public
+reads group by account within one difficulty. The [deployment guide](TYPING_SURVIVAL_RANKINGS.md)
+describes the two tables and schema preview for the app owner.
 Braille grading accepts the lowercase, source, title-case and uppercase
 spellings produced by the selected Liblouis table. Word streams retain the
 actual accepted cell prefix, including optional capital indicators, in saves.

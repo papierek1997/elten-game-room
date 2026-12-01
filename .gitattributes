@@ -12,4 +12,6 @@ tools/data/typing-polish-words.txt -text
 # Preserve upstream dictionary notices byte for byte, including their spacing.
 LICENSES/TYPING-WORDS-*.txt -text -whitespace
 *.ogg binary
+*.opus binary
 *.mo binary
+optional/game-music/*/CREDITS.txt text eol=lf

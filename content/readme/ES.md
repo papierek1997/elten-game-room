@@ -328,6 +328,15 @@ y para las partidas. Ambas opciones están desactivadas inicialmente.
 Al comenzar una partida, la música de juego sustituye a la de los menús;
 al terminar vuelve la de los menús. Solo afecta a lo que tú escuchas.
 
+La primera vez que abras Power Games, podrás descargar música para las
+partidas (unos 84 MB). También puedes hacerlo más tarde con «Descargar música
+para las partidas», en Configuración → Sonidos. Activa o desactiva «Reproducir
+la música descargada para las partidas» para decidir si quieres escucharla.
+Si activas un archivo propio para las partidas, este tiene prioridad. El
+volumen de fondo de las partidas se aplica a ambos tipos de música. En el
+modo Supervivencia de Typoholism, escucharás la música que marca la duración
+de la ronda.
+
 El sonido 3D (HRTF) está activado por defecto. En los juegos compatibles,
 ayuda a distinguir a los jugadores por la dirección de sus jugadas:
 tú te oyes en el centro y los demás delante, de izquierda a derecha según
@@ -452,6 +461,13 @@ Antes de compartir un historial, recuerda que puede incluir el chat de la mesa.
 Elige «Clasificaciones» en el menú principal y después un juego.
 Las clasificaciones comparan resultados; los totales de victorias,
 derrotas y goles están aparte, en «Estadísticas».
+
+### Teclamanía
+
+En el modo Supervivencia hay una clasificación por nivel de dificultad. Al
+terminar la partida, se compara tu mejor ronda con tu récord personal. Si lo
+superas, el nuevo récord se guarda en tu cuenta. Solo se muestra a los demás
+si decides publicarlo.
 
 ### Darts
 

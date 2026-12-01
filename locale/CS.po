@@ -501,7 +501,7 @@ msgstr "%{deck}; bodový limit %{score}; reakce na trestné dobírání: %{respo
 msgid "%{deck}; up to %{count} battles"
 msgstr ""
 
-#: lib/darts/rankings/screen.rb:69
+#: lib/darts/rankings/screen.rb:69 lib/mania_pisania/survival_rankings_screen.rb:49
 msgid "%{difficulty}: %{ranking}"
 msgstr "%{difficulty}: %{ranking}"
 
@@ -584,7 +584,7 @@ msgstr "%{from} → %{to}, kostka %{die}"
 msgid "%{game} (%{waiting}/%{total})"
 msgstr "%{game} (%{waiting}/%{total})"
 
-#: lib/game_room_screens.rb:737
+#: lib/game_room_screens.rb:745
 msgid "%{game} rules"
 msgstr "Pravidla hry %{game}"
 
@@ -592,7 +592,7 @@ msgstr "Pravidla hry %{game}"
 msgid "%{game}, %{owner}"
 msgstr "%{game}, %{owner}"
 
-#: __app.rb:3460
+#: __app.rb:3498
 msgid "%{game}, %{table}"
 msgstr "%{game}, %{table}"
 
@@ -600,15 +600,15 @@ msgstr "%{game}, %{table}"
 msgid "%{game}: %{mode}"
 msgstr "%{game}: %{mode}"
 
-#: lib/game_room_screens.rb:750
+#: lib/game_room_screens.rb:758
 msgid "%{game}: %{section}"
 msgstr "%{game}: %{section}"
 
-#: __app.rb:1700
+#: __app.rb:1708
 msgid "%{game}; %{date}; %{players}"
 msgstr "%{game}; %{date}; %{players}"
 
-#: __app.rb:2999
+#: __app.rb:3007
 msgid "%{game}; %{table}; invited by %{sender}; %{count}/%{maximum}"
 msgstr "%{game}; %{table}; zve vás %{sender}; %{count}/%{maximum}"
 
@@ -624,7 +624,7 @@ msgstr ""
 msgid "%{giver} gave a trump card to %{target}; %{target} chooses the return card."
 msgstr ""
 
-#: __app.rb:4344
+#: __app.rb:4382
 msgid "%{group}, %{volume}%%"
 msgstr "%{group}, %{volume}%%"
 
@@ -900,7 +900,7 @@ msgstr "%{owner} požaduje nájemné. %{player} platí %{rent}."
 msgid "%{owner} waived the rent from %{player}."
 msgstr "Hráč %{owner} odpustil hráči %{player} nájemné."
 
-#: __app.rb:3754
+#: __app.rb:3792
 msgid "%{owner}, %{count}/%{maximum}, %{status}"
 msgstr "%{owner}, %{count}/%{maximum}, %{status}"
 
@@ -1700,11 +1700,11 @@ msgstr "%{player} tě zve do dvojice v turnaji %{name}."
 msgid "%{player} is all in for %{amount}."
 msgstr "Hráč %{player} vsadil vše, celkem %{amount}."
 
-#: games/base.rb:385 games/base.rb:427 games/bridge/presentation.rb:44 games/spades.rb:908
+#: games/base.rb:386 games/base.rb:428 games/bridge/presentation.rb:44 games/spades.rb:908
 msgid "%{player} is bidding."
 msgstr "Hráč %{player} licituje."
 
-#: games/base.rb:399 games/base.rb:431
+#: games/base.rb:400 games/base.rb:432
 msgid "%{player} is choosing a category."
 msgstr "Hráč %{player} vybírá kategorii."
 
@@ -1767,7 +1767,7 @@ msgstr "Hráč %{player} se připravuje na popisování."
 msgid "%{player} is ready for the next hand."
 msgstr "%{player} je připraven na další rozdání."
 
-#: games/base.rb:392 games/base.rb:429
+#: games/base.rb:393 games/base.rb:430
 msgid "%{player} is reviewing the answers."
 msgstr "Hráč %{player} hodnotí odpovědi."
 
@@ -1803,7 +1803,7 @@ msgstr "Hráč %{player} se připojil do místnosti."
 msgid "%{player} joined with the badge %{badge}."
 msgstr ""
 
-#: games/french_tarot_support/french_tarot_table.rb:470
+#: games/french_tarot_support/french_tarot_table.rb:477
 msgid "%{player} joins the declarer."
 msgstr "Hráč %{player} se přidává k vydražiteli."
 
@@ -2934,7 +2934,7 @@ msgstr "%{player} vyhrává výzvu."
 msgid "%{player} wins the game."
 msgstr ""
 
-#: games/french_tarot_support/french_tarot_table.rb:551
+#: games/french_tarot_support/french_tarot_table.rb:558
 msgid "%{player} wins the little one at the end bonus: %{points} points."
 msgstr "%{player} získává %{points} bodů za první trumf v posledním zdvihu."
 
@@ -2972,7 +2972,7 @@ msgstr[2] ""
 msgid "%{player} wins the trick for %{points} points."
 msgstr "%{player} bere zdvih za %{points} bodů."
 
-#: games/bouillabaisse.rb:179 games/bridge/presentation.rb:102 games/french_tarot_support/french_tarot_table.rb:489 games/hearts_support/hearts_table.rb:372
+#: games/bouillabaisse.rb:179 games/bridge/presentation.rb:102 games/french_tarot_support/french_tarot_table.rb:496 games/hearts_support/hearts_table.rb:372
 msgid "%{player} wins the trick."
 msgstr "%{player} získává zdvih."
 
@@ -3021,7 +3021,7 @@ msgstr "Hráč %{player} vyhrál aukci nemovitosti %{property} za %{amount}."
 msgid "%{player} won the game with %{points} points."
 msgstr "Hráč %{player} vyhrál hru s bodovým ziskem %{points}."
 
-#: games/audio_ball.rb:164 games/audio_ball.rb:233 games/axel_pong.rb:146 games/axel_pong.rb:206 games/base.rb:545 games/base.rb:668 games/categories.rb:973 games/dealt_card_game.rb:185 games/ludo.rb:196 games/ludo.rb:396 games/mille_bornes/presentation.rb:127 games/quiz_party.rb:838 games/rummy.rb:585
+#: games/audio_ball.rb:164 games/audio_ball.rb:233 games/axel_pong.rb:146 games/axel_pong.rb:206 games/base.rb:546 games/base.rb:669 games/categories.rb:973 games/dealt_card_game.rb:185 games/ludo.rb:196 games/ludo.rb:396 games/mille_bornes/presentation.rb:127 games/quiz_party.rb:838 games/rummy.rb:585
 msgid "%{player} won the game."
 msgstr "Hráč %{player} vyhrál hru."
 
@@ -3190,7 +3190,7 @@ msgstr "%{player}, tým %{team}"
 msgid "%{player}, you have 10 seconds left."
 msgstr "%{player}, zbývá vám 10 sekund."
 
-#: games/french_tarot_support/french_tarot_table.rb:533
+#: games/french_tarot_support/french_tarot_table.rb:540
 msgid "%{player}. Card points: %{points}. Required: %{target}."
 msgstr "%{player}. Body z karet: %{points}. Potřeba: %{target}."
 
@@ -3390,7 +3390,7 @@ msgstr "%{player}: %{seeds}"
 msgid "%{player}: %{square}"
 msgstr "%{player}: %{square}"
 
-#: games/mania_pisania.rb:302
+#: games/mania_pisania.rb:313
 msgid "%{player}: %{status}"
 msgstr "%{player}: %{status}"
 
@@ -3409,7 +3409,7 @@ msgstr "%{player}: %{tricks}/%{bid}"
 msgid "%{player}: %{tricks}/%{target}"
 msgstr ""
 
-#: games/mania_pisania.rb:359
+#: games/mania_pisania.rb:384
 msgid "%{player}: %{words} words, %{errors} errors, %{wpm} WPM."
 msgstr "%{player}: %{words} slov, %{errors} chyb, %{wpm} slov za minutu."
 
@@ -3600,7 +3600,7 @@ msgstr "%{property}; vlastnictví ve skupině: %{owned} z %{total}."
 msgid "%{quantity} dice showing %{face}"
 msgstr "%{quantity} kostek s hodnotou %{face}"
 
-#: games/card_game.rb:65 games/french_tarot_support/french_tarot_table.rb:447 games/makao.rb:915 games/makao.rb:922 games/ninety_nine.rb:1041 games/poker.rb:1626 games/spades.rb:1127 games/three_five_eight.rb:1155 games/tysiac.rb:1741
+#: games/card_game.rb:65 games/french_tarot_support/french_tarot_table.rb:454 games/makao.rb:915 games/makao.rb:922 games/ninety_nine.rb:1041 games/poker.rb:1626 games/spades.rb:1127 games/three_five_eight.rb:1155 games/tysiac.rb:1741
 msgid "%{rank} of %{suit}"
 msgstr "%{rank}, %{suit}"
 
@@ -3675,11 +3675,11 @@ msgstr "Zbývající čas: %{seconds} s"
 msgid "%{seconds} seconds remaining."
 msgstr "Zbývající čas: %{seconds} s."
 
-#: __app.rb:707
+#: __app.rb:714
 msgid "%{sender} invites you to %{table} (%{game})."
 msgstr "Hráč %{sender} vás zve ke stolu %{table} (%{game})."
 
-#: __app.rb:705
+#: __app.rb:712
 msgid "%{sender} invites you to a tournament match (%{game})."
 msgstr "%{sender} tě zve na turnajový zápas (%{game})."
 
@@ -3687,11 +3687,11 @@ msgstr "%{sender} tě zve na turnajový zápas (%{game})."
 msgid "%{sender} invites you to register for %{name} (%{game})."
 msgstr "%{sender} tě zve k přihlášení do turnaje %{name} (%{game})."
 
-#: __app.rb:707
+#: __app.rb:714
 msgid "%{sender} invites you to resume %{table} (%{game})."
 msgstr "Hráč %{sender} vás zve k pokračování hry u stolu %{table} (%{game})."
 
-#: __app.rb:705
+#: __app.rb:712
 msgid "%{sender} invites you to resume a tournament match (%{game})."
 msgstr "%{sender} tě zve k pokračování turnajového zápasu (%{game})."
 
@@ -3793,7 +3793,7 @@ msgstr ""
 msgid "%{suit}: %{cards}"
 msgstr "%{suit}: %{cards}"
 
-#: __app.rb:3464
+#: __app.rb:3502
 msgid "%{table}, unavailable"
 msgstr "%{table}, nedostupný"
 
@@ -3909,7 +3909,7 @@ msgstr "Uživatel %{user} odmítl pozvánku hráče %{player}."
 msgid "%{user} declined your invitation to %{table}."
 msgstr "Uživatel %{user} odmítl vaše pozvání ke stolu %{table}."
 
-#: __app.rb:4414
+#: __app.rb:4452
 msgid "%{user}'s table"
 msgstr "Stůl uživatele %{user}"
 
@@ -3992,7 +3992,7 @@ msgstr "Vítěz hry: %{winner}."
 msgid "%{winner} won the match: %{scores}."
 msgstr "Zápas vyhrává dvojice %{winner}: %{scores}."
 
-#: games/mania_pisania.rb:337
+#: games/mania_pisania.rb:348
 msgid "%{words} words, %{errors} errors, %{wpm} WPM."
 msgstr "%{words} slov, %{errors} chyb, %{wpm} slov za minutu."
 
@@ -5731,7 +5731,7 @@ msgstr "1 hotel"
 msgid "1 hour before the start"
 msgstr ""
 
-#: games/mania_pisania.rb:73
+#: games/mania_pisania.rb:75
 msgid "1 minute"
 msgstr "1 minuta"
 
@@ -5766,7 +5766,7 @@ msgstr ""
 msgid "10"
 msgstr "10"
 
-#: games/mania_pisania.rb:73
+#: games/mania_pisania.rb:75
 msgid "10 minutes"
 msgstr "10 minut"
 
@@ -5917,7 +5917,7 @@ msgstr "3 karty"
 msgid "3 hours before the start"
 msgstr ""
 
-#: games/mania_pisania.rb:73
+#: games/mania_pisania.rb:75
 msgid "3 minutes"
 msgstr "3 minuty"
 
@@ -6053,7 +6053,7 @@ msgstr ""
 msgid "4: select one kept die showing 4 for rerolling."
 msgstr "4: vyberte jednu ponechanou kostku s hodnotou 4 k novému hodu."
 
-#: games/mania_pisania.rb:73
+#: games/mania_pisania.rb:75
 msgid "5 minutes"
 msgstr "5 minut"
 
@@ -6495,7 +6495,7 @@ msgstr ""
 msgid "A full raise must be at least the big blind, or at least as large as the most recent full raise if that was larger. You may raise more, up to all your chips. The amount field tells you the available range."
 msgstr ""
 
-#: __app.rb:3855 __app.rb:3897
+#: __app.rb:3893 __app.rb:3935
 msgid "A game has already started. Opening the current game."
 msgstr "Hra již začala. Otevírání probíhající hry."
 
@@ -7023,7 +7023,7 @@ msgstr ""
 msgid "About this adaptation"
 msgstr ""
 
-#: __app.rb:2720
+#: __app.rb:2728
 msgid "Accept"
 msgstr "Přijmout"
 
@@ -7039,7 +7039,7 @@ msgstr ""
 msgid "Accept displayed plan"
 msgstr ""
 
-#: __app.rb:3168 lib/deathmatch/settings.rb:45 lib/game_room_ui.rb:165 lib/game_room_ui.rb:359 lib/game_room_widget.rb:198 lib/game_room_widget.rb:204
+#: __app.rb:3176 lib/deathmatch/settings.rb:45 lib/game_room_ui.rb:165 lib/game_room_ui.rb:359 lib/game_room_widget.rb:198 lib/game_room_widget.rb:204
 msgid "Accept invitation"
 msgstr "Přijmout pozvání"
 
@@ -7051,7 +7051,7 @@ msgstr ""
 msgid "Accept partnership with %{player}"
 msgstr "Přijmout dvojici s %{player}"
 
-#: __app.rb:3987
+#: __app.rb:4025
 msgid "Accept teams"
 msgstr "Potvrdit týmy"
 
@@ -7109,7 +7109,7 @@ msgstr "Přijatých účastníků: %{count}"
 msgid "Accepted: %{players}"
 msgstr "Přijali: %{players}"
 
-#: __app.rb:3039 __app.rb:3062
+#: __app.rb:3047 __app.rb:3070
 msgid "Accepting invitation"
 msgstr "Přijímání pozvánky"
 
@@ -7216,7 +7216,7 @@ msgstr "Přidat počítačového hráče"
 msgid "Add a new category"
 msgstr "Přidat novou kategorii"
 
-#: __app.rb:2819
+#: __app.rb:2827
 msgid "Add a new computer in this place"
 msgstr "Přidat na toto místo nového bota"
 
@@ -7543,7 +7543,7 @@ msgstr "Přidány zvuky pro vzdání hry a pro splnění či nesplnění závazk
 msgid "Added statistics by balteam: visits, started and completed games, with game and period filters. Open Statistics in the main menu. Ctrl+W on that menu's options list reads current public and private table counts and human memberships, including observers but not bots. Developer mode does not collect new statistics."
 msgstr ""
 
-#: __app.rb:2681
+#: __app.rb:2689
 msgid "Adding computer"
 msgstr "Přidávání počítačového hráče"
 
@@ -7551,11 +7551,11 @@ msgstr "Přidávání počítačového hráče"
 msgid "Additional Yahtzee bonuses: %{points}."
 msgstr "Bonusy za další Yahtzee: %{points}."
 
-#: __app.rb:4294
+#: __app.rb:4332
 msgid "Additional game sound effects disabled."
 msgstr "Doplňkové zvukové efekty her jsou vypnuté."
 
-#: __app.rb:4294
+#: __app.rb:4332
 msgid "Additional game sound effects enabled."
 msgstr "Doplňkové zvukové efekty her jsou zapnuté."
 
@@ -8088,7 +8088,7 @@ msgstr "Všichni čtyři hráči pasovali. Rozdání se nehraje."
 msgid "All four seasons"
 msgstr "Všechna čtyři roční období"
 
-#: lib/game_room_screens.rb:369
+#: lib/game_room_screens.rb:376
 msgid "All games"
 msgstr ""
 
@@ -8180,7 +8180,7 @@ msgstr ""
 msgid "All-in puts in your remaining chips, subject to the betting limits. Other players still have to respond. If you cannot afford a full call, you may call with everything you have. An all-in smaller than a full raise does not normally let players who already acted raise again; several small increases must add up to a full raise before that right returns. If nobody can continue betting, the game completes the board where needed and compares the hands."
 msgstr ""
 
-#: games/french_tarot_support/french_tarot_table.rb:170
+#: games/french_tarot_support/french_tarot_table.rb:149
 msgid "Allow Push for five or six players"
 msgstr "Povolit přihazování při pěti nebo šesti hráčích"
 
@@ -8234,7 +8234,7 @@ msgstr ""
 msgid "Allow exchanging all five cards"
 msgstr "Povolit výměnu všech pěti karet"
 
-#: games/french_tarot_support/french_tarot_table.rb:168
+#: games/french_tarot_support/french_tarot_table.rb:147
 msgid "Allow handful announcements"
 msgstr "Povolit hlášení hrsti trumfů"
 
@@ -8249,7 +8249,7 @@ msgstr ""
 msgid "Allow passing is on by default. P gives your turn to the opponent even if you can place a disc. There is no limit on voluntary passes and repeated passes do not end the game. When passing is disabled, a turn is skipped only if no placement is possible. A full board or no possible placement for either player ends the game: more discs wins, equal numbers draw. Old saved games retain their original rules."
 msgstr ""
 
-#: games/french_tarot_support/french_tarot_table.rb:172
+#: games/french_tarot_support/french_tarot_table.rb:151
 msgid "Allow three, five or six players"
 msgstr "Povolit hru ve třech, pěti nebo šesti"
 
@@ -8374,7 +8374,7 @@ msgstr "Přídavná nádrž chrání před nedostatkem paliva, neprorazitelné p
 msgid "An extra tank protects against running out of gas, puncture-proof tires protect against flat tires, and the driving ace protects against accidents. Right of way protects against red lights and speed limits and removes the need for green lights. A safety removes the corresponding current problem and protects you until the round ends."
 msgstr "Přídavná nádrž chrání před nedostatkem paliva, pneumatiky odolné proti propíchnutí před defektem a řidičské eso před nehodami. Přednost v jízdě chrání před červenou a omezením rychlosti a ruší nutnost hrát zelenou. Ochrana odstraní odpovídající aktuální problém a chrání vás až do konce kola."
 
-#: __app.rb:2885
+#: __app.rb:2893
 msgid "An invitation to this table is already pending for this user."
 msgstr "Tento uživatel už má nevyřízenou pozvánku k tomuto stolu."
 
@@ -8441,42 +8441,42 @@ msgstr "Úhel ve stupních (0 až 359,99)"
 msgid "Animal"
 msgstr "Zvíře"
 
-#: games/french_tarot_support/french_tarot_table.rb:224 games/french_tarot_support/french_tarot_variants.rb:89
+#: games/french_tarot_support/french_tarot_table.rb:203 games/french_tarot_support/french_tarot_variants.rb:89
 msgid "Announce a handful"
 msgstr "Ohlásit hrst trumfů"
 
 msgid "Announce lobby changes"
 msgstr "Oznamovat změny v čekárně"
 
-#: lib/mania_pisania/client.rb:356
+#: lib/mania_pisania/client.rb:360
 msgid "Announce typing errors with sounds"
 msgstr "Oznamovat chyby zvukem"
 
-#: lib/mania_pisania/client.rb:355
+#: lib/mania_pisania/client.rb:359
 msgid "Announce typing errors with speech"
 msgstr "Oznamovat chyby řečí"
 
-#: lib/game_room_screens.rb:337
+#: lib/game_room_screens.rb:338
 msgid "Announce when a computer is added to or removed from a table"
 msgstr "Oznamovat přidání nebo odebrání počítačového hráče u stolu"
 
-#: lib/game_room_screens.rb:329
+#: lib/game_room_screens.rb:330
 msgid "Announce when a player joins a table"
 msgstr "Oznamovat připojení hráče ke stolu"
 
-#: lib/game_room_screens.rb:333
+#: lib/game_room_screens.rb:334
 msgid "Announce when a player leaves a table"
 msgstr "Oznamovat odchod hráče od stolu"
 
-#: lib/game_room_screens.rb:325
+#: lib/game_room_screens.rb:326
 msgid "Announce when a table is created"
 msgstr "Oznamovat vytvoření stolu"
 
-#: __app.rb:3276
+#: __app.rb:3314
 msgid "Announcements of placed and removed letters disabled."
 msgstr "Oznamování položených a odebraných písmen je vypnuté."
 
-#: __app.rb:3276
+#: __app.rb:3314
 msgid "Announcements of placed and removed letters enabled."
 msgstr "Oznamování položených a odebraných písmen je zapnuté."
 
@@ -8488,7 +8488,7 @@ msgstr "Hlasitost komentátora"
 msgid "Another person is playing now."
 msgstr "Teď hraje jiná osoba."
 
-#: __app.rb:1262
+#: __app.rb:1270
 msgid "Another player is creating this match's table. Accept their invitation or try again shortly."
 msgstr "Jiný hráč právě vytváří stůl pro tento zápas. Přijměte jeho pozvánku nebo to za chvíli zkuste znovu."
 
@@ -8936,7 +8936,7 @@ msgstr "Ohodnoceno."
 msgid "Assign automatically"
 msgstr "Přiřadit automaticky"
 
-#: lib/game_room_screens.rb:617 lib/game_room_screens.rb:622
+#: lib/game_room_screens.rb:625 lib/game_room_screens.rb:630
 msgid "Assign or edit"
 msgstr "Přiřadit nebo upravit"
 
@@ -9169,11 +9169,11 @@ msgstr "Nastavení Audio Ball"
 msgid "Audio Ball."
 msgstr ""
 
-#: lib/game_room_screens.rb:369
+#: lib/game_room_screens.rb:376
 msgid "Audio games only"
 msgstr ""
 
-#: lib/audio_tutorial.rb:53 lib/game_room_screens.rb:735
+#: lib/audio_tutorial.rb:53 lib/game_room_screens.rb:743
 msgid "Audio tutorial"
 msgstr "Zvukový průvodce"
 
@@ -9291,7 +9291,7 @@ msgstr "Vyhýbej se trestným kartám a v posledním ze šesti kol si pokus skó
 msgid "Awaiting review"
 msgstr "Čeká na posouzení"
 
-#: __app.rb:1294 __app.rb:1299 lib/tournaments/server_schedule_overview.rb:339 lib/tournaments/server_schedule_overview.rb:41
+#: __app.rb:1302 __app.rb:1307 lib/tournaments/server_schedule_overview.rb:339 lib/tournaments/server_schedule_overview.rb:41
 msgid "Award forfeit"
 msgstr "Přiznat kontumační výhru"
 
@@ -9444,7 +9444,7 @@ msgstr ""
 msgid "B: respond to the buzzer."
 msgstr "B: zareagujte na bzučák."
 
-#: __app.rb:1988 __app.rb:2032 games/krowa_support/leaderboards.rb:44 lib/darts/rankings/screen.rb:42 lib/game_room_presence_screen.rb:17 lib/game_room_screens.rb:740 lib/game_room_screens.rb:757 lib/game_screen.rb:821 lib/game_screen.rb:863 lib/game_statistics_screen.rb:116 lib/game_statistics_screen.rb:17 lib/game_statistics_screen.rb:78 lib/recordings/ui.rb:243 lib/sports_rankings/screen.rb:212 lib/sports_rankings/screen.rb:59 lib/sports_rankings/screen.rb:89 lib/table_voice_screen.rb:158 lib/table_voice_screen.rb:176 lib/tournaments/draft_preview.rb:24 lib/tournaments/draft_preview.rb:77 lib/tournaments/draft_screen.rb:26 lib/tournaments/local_fixed_team_execution_details.rb:19 lib/tournaments/local_fixed_team_execution_screen.rb:103 lib/tournaments/local_fixed_team_plan_screen.rb:69 lib/tournaments/local_game_choice_dialog.rb:28 lib/tournaments/local_individual_plan_screen.rb:25 lib/tournaments/local_organizer_decision_screen.rb:28 lib/tournaments/local_participant_manager.rb:16 lib/tournaments/local_realtime_game_dialog.rb:44 lib/tournaments/local_test_hub.rb:58 lib/tournaments/local_tournament_overview.rb:26 lib/tournaments/match_entry_screen.rb:280 lib/tournaments/match_entry_screen.rb:375 lib/tournaments/operations_screen.rb:59 lib/tournaments/participant_manager.rb:20 lib/tournaments/partner_choice.rb:55 lib/tournaments/public_preview.rb:127 lib/tournaments/public_preview.rb:190 lib/tournaments/public_preview.rb:211 lib/tournaments/public_screen.rb:75 lib/tournaments/server_proposal_screen.rb:31 lib/tournaments/server_schedule_overview.rb:297 lib/tournaments/server_schedule_overview.rb:38 lib/tournaments/server_trial_hub.rb:32 lib/tournaments/tournament_invitation_screen.rb:13 lib/tournaments/tournament_invite_picker.rb:24 lib/tournaments/tournament_setup_editor.rb:118
+#: __app.rb:1996 __app.rb:2040 games/krowa_support/leaderboards.rb:44 lib/darts/rankings/screen.rb:42 lib/game_room_presence_screen.rb:17 lib/game_room_screens.rb:748 lib/game_room_screens.rb:765 lib/game_screen.rb:821 lib/game_screen.rb:863 lib/game_statistics_screen.rb:116 lib/game_statistics_screen.rb:17 lib/game_statistics_screen.rb:78 lib/mania_pisania/survival_rankings_screen.rb:31 lib/recordings/ui.rb:243 lib/sports_rankings/screen.rb:212 lib/sports_rankings/screen.rb:59 lib/sports_rankings/screen.rb:89 lib/table_voice_screen.rb:158 lib/table_voice_screen.rb:176 lib/tournaments/draft_preview.rb:24 lib/tournaments/draft_preview.rb:77 lib/tournaments/draft_screen.rb:26 lib/tournaments/local_fixed_team_execution_details.rb:19 lib/tournaments/local_fixed_team_execution_screen.rb:103 lib/tournaments/local_fixed_team_plan_screen.rb:69 lib/tournaments/local_game_choice_dialog.rb:28 lib/tournaments/local_individual_plan_screen.rb:25 lib/tournaments/local_organizer_decision_screen.rb:28 lib/tournaments/local_participant_manager.rb:16 lib/tournaments/local_realtime_game_dialog.rb:44 lib/tournaments/local_test_hub.rb:58 lib/tournaments/local_tournament_overview.rb:26 lib/tournaments/match_entry_screen.rb:280 lib/tournaments/match_entry_screen.rb:375 lib/tournaments/operations_screen.rb:59 lib/tournaments/participant_manager.rb:20 lib/tournaments/partner_choice.rb:55 lib/tournaments/public_preview.rb:127 lib/tournaments/public_preview.rb:190 lib/tournaments/public_preview.rb:211 lib/tournaments/public_screen.rb:75 lib/tournaments/server_proposal_screen.rb:31 lib/tournaments/server_schedule_overview.rb:297 lib/tournaments/server_schedule_overview.rb:38 lib/tournaments/server_trial_hub.rb:32 lib/tournaments/tournament_invitation_screen.rb:13 lib/tournaments/tournament_invite_picker.rb:24 lib/tournaments/tournament_setup_editor.rb:118
 msgid "Back"
 msgstr "Zpět"
 
@@ -9462,7 +9462,7 @@ msgstr "Zpět ke stolu"
 msgid "Backgammon"
 msgstr "Vrhcáby"
 
-#: lib/game_room_screens.rb:497
+#: lib/game_room_screens.rb:505
 msgid "Background volume"
 msgstr "Hlasitost pozadí"
 
@@ -10334,7 +10334,7 @@ msgstr "Prodleva tahu počítače v sekundách (1 až 5)"
 msgid "Bot move delay is 1–5 seconds, default 1. It delays only computer decisions; it does not delay human moves or synchronization."
 msgstr "Prodleva tahů počítače je 1–5 sekund, výchozí hodnota je 1. Zpomaluje pouze rozhodování počítačových hráčů, nikoli tahy lidí ani synchronizaci."
 
-#: games/base.rb:217
+#: games/base.rb:218
 msgid "Bot move delay lets the table pause briefly before a computer acts, so people can follow the play. Choose 0 to 5 seconds. Zero removes the deliberate pause; it does not disable the bot or change its playing strength. The default delay is one second."
 msgstr "Prodleva tahu bota umožňuje krátkou pauzu před tahem počítače, aby hráči mohli sledovat průběh hry. Zvolte 0 až 5 sekund. Nula vypne záměrnou pauzu; nevypne bota ani nezmění jeho herní sílu. Výchozí prodleva je jedna sekunda."
 
@@ -10407,15 +10407,15 @@ msgstr ""
 msgid "Braille input"
 msgstr ""
 
-#: lib/mania_pisania/client.rb:387 lib/mania_pisania/client.rb:631
+#: lib/mania_pisania/client.rb:391 lib/mania_pisania/client.rb:685
 msgid "Braille is unavailable: %{reason}"
 msgstr "Braillovo písmo není dostupné: %{reason}"
 
-#: lib/mania_pisania/client.rb:353
+#: lib/mania_pisania/client.rb:357
 msgid "Braille table"
 msgstr "Brajlovská tabulka"
 
-#: games/mania_pisania.rb:74
+#: games/mania_pisania.rb:76
 msgid "Braille typing"
 msgstr "Psaní brajlem"
 
@@ -10851,7 +10851,7 @@ msgstr "Zpochybnit bluf"
 msgid "Call exactly"
 msgstr "Vyhlásit přesný počet"
 
-#: games/french_tarot_support/french_tarot_table.rb:171
+#: games/french_tarot_support/french_tarot_table.rb:150
 msgid "Call partners with five or six players"
 msgstr "Volat spoluhráče při pěti nebo šesti hráčích"
 
@@ -10879,7 +10879,7 @@ msgstr "Klidný (krátká analýza)"
 msgid "Calza: exact calls can recover a die"
 msgstr "Calza: přesný počet může vrátit kostku"
 
-#: __app.rb:2623 __app.rb:2720 __app.rb:3988 games/krowa_support/client.rb:220 games/krowa_support/client.rb:381 games/krowa_support/leaderboards.rb:252 games/rummy_ui.rb:26 lib/audio_ball/settings.rb:24 lib/axel_pong/settings.rb:41 lib/darts/settings.rb:43 lib/deathmatch/map_editor/dialogs.rb:27 lib/deathmatch/map_editor/dialogs.rb:39 lib/deathmatch/map_editor/screen.rb:177 lib/deathmatch/preferences.rb:75 lib/deathmatch/settings.rb:267 lib/deathmatch/settings.rb:90 lib/game_option_editor.rb:74 lib/game_room_screens.rb:363 lib/game_room_ui.rb:78 lib/game_screen.rb:732 lib/game_screen.rb:781 lib/game_surfaces/billiards_surface.rb:390 lib/game_surfaces/word_board.rb:208 lib/krowa_word_proposals.rb:119 lib/mania_pisania/client.rb:363 lib/mania_pisania/client.rb:662 lib/mania_pisania/text_import_dialog.rb:18 lib/quiz_contributions/views.rb:145 lib/quiz_contributions/views.rb:166 lib/table_voice_screen.rb:196 lib/tournaments/draft_details_editor.rb:123 lib/tournaments/draft_details_editor.rb:35 lib/tournaments/draft_editor.rb:42 lib/tournaments/local_fixed_team_execution_details.rb:40 lib/tournaments/local_fixed_team_execution_details.rb:68 lib/tournaments/local_test_dialogs.rb:182 lib/tournaments/local_test_dialogs.rb:213 lib/tournaments/match_entry_screen.rb:386 lib/tournaments/public_preview.rb:104 lib/tournaments/publication_editor.rb:82 lib/tournaments/server_forfeit_screen.rb:183 lib/tournaments/server_forfeit_screen.rb:207 lib/tournaments/server_forfeit_screen.rb:217 lib/tournaments/server_forfeit_screen.rb:30 lib/tournaments/server_forfeit_screen.rb:62 lib/tournaments/server_forfeit_screen.rb:86 lib/tournaments/tournament_dates_editor.rb:61 lib/tournaments/tournament_setup_editor.rb:30
+#: __app.rb:2631 __app.rb:2728 __app.rb:4026 games/krowa_support/client.rb:220 games/krowa_support/client.rb:381 games/krowa_support/leaderboards.rb:252 games/rummy_ui.rb:26 lib/audio_ball/settings.rb:24 lib/axel_pong/settings.rb:41 lib/darts/settings.rb:43 lib/deathmatch/map_editor/dialogs.rb:27 lib/deathmatch/map_editor/dialogs.rb:39 lib/deathmatch/map_editor/screen.rb:177 lib/deathmatch/preferences.rb:75 lib/deathmatch/settings.rb:267 lib/deathmatch/settings.rb:90 lib/game_option_editor.rb:74 lib/game_room_screens.rb:370 lib/game_room_ui.rb:78 lib/game_screen.rb:732 lib/game_screen.rb:781 lib/game_surfaces/billiards_surface.rb:390 lib/game_surfaces/word_board.rb:208 lib/krowa_word_proposals.rb:119 lib/mania_pisania/client.rb:367 lib/mania_pisania/client.rb:716 lib/mania_pisania/text_import_dialog.rb:18 lib/quiz_contributions/views.rb:145 lib/quiz_contributions/views.rb:166 lib/table_voice_screen.rb:196 lib/tournaments/draft_details_editor.rb:123 lib/tournaments/draft_details_editor.rb:35 lib/tournaments/draft_editor.rb:42 lib/tournaments/local_fixed_team_execution_details.rb:40 lib/tournaments/local_fixed_team_execution_details.rb:68 lib/tournaments/local_test_dialogs.rb:182 lib/tournaments/local_test_dialogs.rb:213 lib/tournaments/match_entry_screen.rb:386 lib/tournaments/public_preview.rb:104 lib/tournaments/publication_editor.rb:82 lib/tournaments/server_forfeit_screen.rb:183 lib/tournaments/server_forfeit_screen.rb:207 lib/tournaments/server_forfeit_screen.rb:217 lib/tournaments/server_forfeit_screen.rb:30 lib/tournaments/server_forfeit_screen.rb:62 lib/tournaments/server_forfeit_screen.rb:86 lib/tournaments/tournament_dates_editor.rb:61 lib/tournaments/tournament_setup_editor.rb:30
 msgid "Cancel"
 msgstr "Zrušit"
 
@@ -10942,7 +10942,7 @@ msgstr "Nelze změnit frekvenci hudby pro přežití."
 msgid "Cannot open survival music."
 msgstr "Nelze otevřít hudbu pro přežití."
 
-#: lib/game_room_screens.rb:525
+#: lib/game_room_screens.rb:533
 msgid "Cannot open this background file. Choose a supported audio or MIDI file."
 msgstr "Soubor pozadí nelze otevřít. Zvolte podporované audio nebo MIDI."
 
@@ -11462,7 +11462,7 @@ msgstr "Změnit partnera vybraného účastníka"
 msgid "Change settings for the next game"
 msgstr "Změnit nastavení příští partie"
 
-#: __app.rb:3985 lib/game_room_screens.rb:21
+#: __app.rb:4023 lib/game_room_screens.rb:21
 msgid "Change team"
 msgstr "Změnit tým"
 
@@ -11536,11 +11536,11 @@ msgstr ""
 msgid "Character voices"
 msgstr ""
 
-#: games/mahjong_support/tile_labels.rb:14 lib/mania_pisania/client.rb:361
+#: games/mahjong_support/tile_labels.rb:14 lib/mania_pisania/client.rb:365
 msgid "Characters"
 msgstr "Znaky"
 
-#: lib/mania_pisania/client.rb:361
+#: lib/mania_pisania/client.rb:365
 msgid "Characters and words"
 msgstr "Znaky a slova"
 
@@ -11746,11 +11746,11 @@ msgstr "Kontrola aktualizací hry"
 msgid "Checking game availability"
 msgstr "Kontrola dostupnosti hry"
 
-#: __app.rb:1642
+#: __app.rb:1650
 msgid "Checking game before saving"
 msgstr "Kontrola partie před uložením"
 
-#: __app.rb:3017
+#: __app.rb:3025
 msgid "Checking invitation"
 msgstr "Ověřování pozvánky"
 
@@ -11774,7 +11774,7 @@ msgstr "Kontrola uloženého turnajového zápasu"
 msgid "Checking server date"
 msgstr ""
 
-#: __app.rb:944
+#: __app.rb:951
 msgid "Checking server table access"
 msgstr "Kontrola přístupu k serverovým tabulkám"
 
@@ -11782,30 +11782,34 @@ msgstr "Kontrola přístupu k serverovým tabulkám"
 msgid "Checking set details"
 msgstr "Kontrola údajů sady"
 
-#: __app.rb:3626
+#: __app.rb:3664
 msgid "Checking table"
 msgstr "Kontrola stolu"
 
 msgid "Checking the current game"
 msgstr "Kontrola aktuální hry"
 
-#: __app.rb:1752
+#: __app.rb:1760
 msgid "Checking the current table"
 msgstr "Kontrola aktuálního stolu"
 
-#: __app.rb:3845
+#: __app.rb:3883
 msgid "Checking the table before starting"
 msgstr "Kontrola stolu před zahájením"
 
-#: __app.rb:2667 __app.rb:3052 __app.rb:3891
+#: __app.rb:2675 __app.rb:3060 __app.rb:3929
 msgid "Checking the table members"
 msgstr "Kontrola účastníků u stolu"
 
-#: __app.rb:2232
+#: __app.rb:2240
 msgid "Checking tournament match"
 msgstr "Kontrola turnajového zápasu"
 
-#: __app.rb:767
+#: lib/mania_pisania/client.rb:429
+msgid "Checking your Survival record"
+msgstr "Kontrola rekordu v Přežití"
+
+#: __app.rb:774
 msgid "Checking your current table"
 msgstr "Kontrola vašeho aktuálního stolu"
 
@@ -11983,7 +11987,7 @@ msgstr ""
 msgid "Choose a 9 by 9, 13 by 13 or 19 by 19 board. Chinese-style area counts living stones plus surrounded empty points. Territory counts surrounded empty points plus captured and agreed dead opposing stones. White receives the selected komi. Atari Go ends at the first capture; two passes without a capture draw. All variants use positional superko: a placement may not recreate any earlier complete board position. Territory mode uses agreed dead groups and neutral seki regions, not automatic Japanese life-and-death adjudication. No automatic bent-four ruling or referee is implemented."
 msgstr "Deska má 9, 13 nebo 19 bodů na straně. Čínské počítání oblasti sčítá živé kameny a obklopené prázdné body. Územní počítání sčítá území a zajatce včetně dohodnutých mrtvých kamenů. Bílý získá zvolené komi. Atari Go vyhrává první zajetí; dva pasy znamenají remízu. Vždy platí poziční superko. Územní varianta používá dohodu o mrtvých skupinách a neutrálním seki, nikoli úplné japonské rozhodování života a smrti."
 
-#: lib/mania_pisania/client.rb:657
+#: lib/mania_pisania/client.rb:711
 msgid "Choose a Liblouis table: .ctb, .utb, .tbl or .uti."
 msgstr "Vyberte tabulku Liblouis: .ctb, .utb, .tbl nebo .uti."
 
@@ -12037,7 +12041,7 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-#: games/base.rb:397 lib/quiz_contributions/model.rb:114
+#: games/base.rb:398 lib/quiz_contributions/model.rb:114
 msgid "Choose a category."
 msgstr "Vyberte kategorii."
 
@@ -12080,7 +12084,7 @@ msgstr "Vyberte cíl: %{destinations}."
 msgid "Choose a frag limit for a Deathmatch tournament."
 msgstr "Vyber limit zabití pro turnaj v Deathmatchi."
 
-#: __app.rb:3543
+#: __app.rb:3581
 msgid "Choose a game for the preset"
 msgstr "Vyberte hru pro předvolbu"
 
@@ -12091,7 +12095,7 @@ msgstr ""
 msgid "Choose a local draft"
 msgstr ""
 
-#: games/mania_pisania.rb:72
+#: games/mania_pisania.rb:74
 msgid "Choose a local text"
 msgstr "Vybrat místní text"
 
@@ -12126,7 +12130,7 @@ msgstr "Vyberte hráče"
 msgid "Choose a player for the trade"
 msgstr "Vyberte hráče pro výměnu"
 
-#: __app.rb:2779
+#: __app.rb:2787
 msgid "Choose a player in the current game."
 msgstr "Vyberte hráče aktuální partie."
 
@@ -12229,7 +12233,7 @@ msgstr "Vyberte talon."
 msgid "Choose a target pocket"
 msgstr "Vybrat cílovou kapsu"
 
-#: __app.rb:4040
+#: __app.rb:4078
 msgid "Choose a team"
 msgstr "Vyberte tým"
 
@@ -12482,11 +12486,11 @@ msgstr "Na výběr je hra každý s každým nebo skupinová fáze následovaná
 msgid "Choose rubber or estimated-reference scoring."
 msgstr "Vyber robra nebo srovnání s orientačním výsledkem."
 
-#: __app.rb:3971 lib/participant_menu.rb:27
+#: __app.rb:4009 lib/participant_menu.rb:27
 msgid "Choose teams"
 msgstr "Vybrat týmy"
 
-#: __app.rb:3986
+#: __app.rb:4024
 msgid "Choose teams randomly"
 msgstr "Náhodně rozdělit týmy"
 
@@ -12564,7 +12568,7 @@ msgstr "Zvolte 52 karet nebo 24 karet od devítky po eso. Pořadí kombinací se
 msgid "Choose the full 52-card deck or 24 cards from nine through ace. Ordinary poker hand ranking stays unchanged; no special short-deck flush or ace-low straight rule is added. Draw poker with 24 cards supports at most four seats, while Texas hold’em still supports eight. Private hands, exchanges and bot estimates use the chosen deck. With the all-five exchange option, the 24-card draw game is limited to three seats so the first exchange always has enough cards without returning that player’s own discards."
 msgstr "Zvolte 52 karet nebo 24 karet od devítky po eso. Pořadí kombinací se nemění a nevznikají zvláštní pravidla pro barvu ani nízkou postupku s esem. Dobírací poker s 24 kartami má nejvýše čtyři místa, Texas hold’em osm. Soukromé ruce, výměny i bot používají zvolený balíček. Při výměně všech pěti karet je limit tří míst, aby první výměna měla dostatek karet bez vrácení vlastních odhozů."
 
-#: __app.rb:2775
+#: __app.rb:2783
 msgid "Choose the new table master"
 msgstr "Vyberte nového hostitele stolu"
 
@@ -12591,7 +12595,7 @@ msgstr ""
 msgid "Choose the quiz language, then tick the question sets you want. Initially only the general set in that language is selected. Every checked set has the same chance of being chosen, followed by a random question from that set. The same selection applies to duels, group challenges, question squares and Curiosity."
 msgstr ""
 
-#: __app.rb:2793
+#: __app.rb:2801
 msgid "Choose the replacement"
 msgstr "Vyberte náhradu"
 
@@ -12849,7 +12853,7 @@ msgstr "Úpravna vody"
 msgid "Clear"
 msgstr "Čistý"
 
-#: lib/game_room_screens.rb:619
+#: lib/game_room_screens.rb:627
 msgid "Clear assignment"
 msgstr "Zrušit přiřazení"
 
@@ -12865,11 +12869,11 @@ msgstr ""
 msgid "Clearing the table with your play earns a scopa worth 1 point, including on the last play of the round. Receiving leftover cards at the end is not a scopa."
 msgstr ""
 
-#: games/krowa_support/client.rb:201 games/krowa_support/client.rb:249 games/krowa_support/client.rb:291 games/krowa_support/leaderboards.rb:342 games/krowa_support/leaderboards.rb:343 lib/darts/rankings/screen.rb:71 lib/deathmatch/map_editor/dialogs.rb:52 lib/deathmatch/map_editor/dialogs.rb:65 lib/deathmatch/map_editor/library.rb:18 lib/deathmatch/settings.rb:236 lib/game_room_screens.rb:66 lib/game_room_screens.rb:82 lib/game_room_ui.rb:372 lib/game_surfaces/billiards_surface.rb:438 lib/mania_pisania/text_library_dialog.rb:21 lib/quiz_contributions/views.rb:121 lib/recordings/ui.rb:161 lib/recordings/ui.rb:232
+#: games/krowa_support/client.rb:201 games/krowa_support/client.rb:249 games/krowa_support/client.rb:291 games/krowa_support/leaderboards.rb:342 games/krowa_support/leaderboards.rb:343 lib/darts/rankings/screen.rb:71 lib/deathmatch/map_editor/dialogs.rb:52 lib/deathmatch/map_editor/dialogs.rb:65 lib/deathmatch/map_editor/library.rb:18 lib/deathmatch/settings.rb:236 lib/game_room_screens.rb:66 lib/game_room_screens.rb:82 lib/game_room_ui.rb:372 lib/game_surfaces/billiards_surface.rb:438 lib/mania_pisania/survival_rankings_screen.rb:51 lib/mania_pisania/text_library_dialog.rb:21 lib/quiz_contributions/views.rb:121 lib/recordings/ui.rb:161 lib/recordings/ui.rb:232
 msgid "Close"
 msgstr "Zavřít"
 
-#: __app.rb:3613
+#: __app.rb:3651
 msgid "Close ELTEN completely and start it again to apply the interface language preferences. Restarting with F12 does not reload Power Games."
 msgstr "Chcete-li použít nastavení jazyků rozhraní, ELTEN úplně ukončete a znovu spusťte. Restart klávesou F12 Power Games znovu nenačte."
 
@@ -12884,11 +12888,11 @@ msgstr "Uzavřít přihlašování"
 msgid "Close the table for everyone"
 msgstr ""
 
-#: __app.rb:2756
+#: __app.rb:2764
 msgid "Close the table for everyone?"
 msgstr "Zavřít stůl pro všechny?"
 
-#: __app.rb:2757
+#: __app.rb:2765
 msgid "Closing table"
 msgstr "Zavírání stolu"
 
@@ -12896,7 +12900,7 @@ msgstr "Zavírání stolu"
 msgid "Clothing item"
 msgstr "Kus oblečení"
 
-#: games/base.rb:595
+#: games/base.rb:596
 msgctxt "Card suit"
 msgid "Clubs"
 msgstr "Kříže"
@@ -13129,7 +13133,7 @@ msgstr "Počítač provádí tah"
 msgid "Computer is thinking"
 msgstr "Počítač přemýšlí"
 
-#: __app.rb:2718
+#: __app.rb:2726
 msgid "Computer level"
 msgstr ""
 
@@ -13165,7 +13169,7 @@ msgstr "Vzdát aktuální partii nebo frame"
 msgid "Concede this rack or frame?"
 msgstr "Vzdát aktuální partii nebo frame?"
 
-#: __app.rb:2622 lib/deathmatch/map_editor/dialogs.rb:27 lib/deathmatch/map_editor/dialogs.rb:39 lib/deathmatch/preferences.rb:75 lib/deathmatch/settings.rb:267
+#: __app.rb:2630 lib/deathmatch/map_editor/dialogs.rb:27 lib/deathmatch/map_editor/dialogs.rb:39 lib/deathmatch/preferences.rb:75 lib/deathmatch/settings.rb:267
 msgid "Confirm"
 msgstr "Potvrzení"
 
@@ -13237,7 +13241,7 @@ msgstr "Napojte slovo na písmena, která už leží na herní desce."
 msgid "Connecting the match."
 msgstr "Navazování spojení pro zápas."
 
-#: __app.rb:3495 __app.rb:795
+#: __app.rb:3533 __app.rb:802
 msgid "Connecting to Elten"
 msgstr "Připojování k Eltenu"
 
@@ -13268,11 +13272,11 @@ msgstr "Pokračovat v úpravách"
 msgid "Continue without drawing"
 msgstr "Pokračovat bez dobrání"
 
-#: games/french_tarot_support/french_tarot_table.rb:535
+#: games/french_tarot_support/french_tarot_table.rb:542
 msgid "Contract failed."
 msgstr "Závazek nesplněn."
 
-#: games/french_tarot_support/french_tarot_table.rb:535
+#: games/french_tarot_support/french_tarot_table.rb:542
 msgid "Contract fulfilled."
 msgstr "Závazek splněn."
 
@@ -13430,7 +13434,7 @@ msgstr "K žebříčku šipek se nepodařilo připojit."
 msgid "Could not connect to the Krowa leaderboard."
 msgstr "Nepodařilo se připojit k žebříčku hry Krowa."
 
-#: __app.rb:4373
+#: __app.rb:4411
 msgid "Could not disconnect the voice conversation. Open Conferences to leave it."
 msgstr "Hlasový hovor se nepodařilo odpojit. Otevři Konference a opusť ho tam."
 
@@ -13446,7 +13450,7 @@ msgstr "Nepodařilo se načíst nastavení hry Krowa. Zkuste to znovu."
 msgid "Could not load the attempt list. Return to the result and try again."
 msgstr "Seznam pokusů se nepodařilo načíst. Vraťte se k výsledku a zkuste to znovu."
 
-#: __app.rb:1528
+#: __app.rb:1536
 msgid "Could not open the README."
 msgstr "README se nepodařilo otevřít."
 
@@ -13454,7 +13458,7 @@ msgstr "README se nepodařilo otevřít."
 msgid "Could not prepare braille tables: %{reason}"
 msgstr "Nepodařilo se připravit brajlovské tabulky: %{reason}"
 
-#: lib/mania_pisania/client.rb:332 lib/mania_pisania/client.rb:96
+#: lib/mania_pisania/client.rb:336 lib/mania_pisania/client.rb:99
 msgid "Could not prepare the typing save: %{reason}"
 msgstr "Nepodařilo se připravit uložení psaní: %{reason}"
 
@@ -13466,11 +13470,11 @@ msgstr ""
 msgid "Could not publish the Word Tower result."
 msgstr "Výsledek Věže slov se nepodařilo zveřejnit."
 
-#: games/krowa_support/leaderboards.rb:107
+#: games/krowa_support/leaderboards.rb:107 lib/mania_pisania/client.rb:461
 msgid "Could not publish the result."
 msgstr "Výsledek se nepodařilo zveřejnit."
 
-#: __app.rb:3380
+#: __app.rb:3418
 msgid "Could not queue publication of your saved personal Darts records."
 msgstr "Zveřejnění uložených osobních rekordů v Dartsu se nepodařilo zařadit do fronty."
 
@@ -13505,11 +13509,11 @@ msgstr "Změny ve vašem slovníku se nepodařilo uložit."
 msgid "Could not save the local gallery or dictionary."
 msgstr "Nepodařilo se uložit místní galerii nebo slovník."
 
-#: lib/mania_pisania/client.rb:625 lib/mania_pisania/text_library_dialog.rb:50
+#: lib/mania_pisania/client.rb:679 lib/mania_pisania/text_library_dialog.rb:50
 msgid "Could not save typing progress: %{reason}"
 msgstr "Nepodařilo se uložit průběh psaní: %{reason}"
 
-#: lib/mania_pisania/client.rb:389 lib/mania_pisania/settings.rb:32
+#: lib/mania_pisania/client.rb:393 lib/mania_pisania/settings.rb:32
 msgid "Could not save typing settings."
 msgstr "Nepodařilo se uložit nastavení psaní."
 
@@ -13664,11 +13668,11 @@ msgstr ""
 msgid "Create a new set"
 msgstr "Vytvořit novou sadu"
 
-#: __app.rb:1591 __app.rb:531 lib/game_room_widget.rb:178
+#: __app.rb:1599 __app.rb:533 lib/game_room_widget.rb:178
 msgid "Create a new table"
 msgstr "Vytvořit nový stůl"
 
-#: __app.rb:2695
+#: __app.rb:2703
 msgid "Create a new table to add named computers."
 msgstr "Chcete-li přidávat pojmenované boty, vytvořte nový stůl."
 
@@ -13707,15 +13711,15 @@ msgstr "Vytvořit hlasový hovor"
 msgid "Create your own question sets"
 msgstr "Tvorba vlastních sad otázek"
 
-#: __app.rb:535 lib/quiz_contributions/views.rb:47
+#: __app.rb:537 lib/quiz_contributions/views.rb:47
 msgid "Create your own quiz question sets"
 msgstr "Tvorba vlastních sad kvízových otázek"
 
-#: __app.rb:1610
+#: __app.rb:1618
 msgid "Creating table"
 msgstr "Vytváření stolu"
 
-#: __app.rb:1248
+#: __app.rb:1256
 msgid "Creating tournament table"
 msgstr "Vytváření turnajového stolu"
 
@@ -14215,7 +14219,7 @@ msgstr "Cutthroat vyžaduje přesně tři hráče."
 msgid "Cutthroat: three players"
 msgstr "Cutthroat: tři hráči"
 
-#: games/mania_pisania.rb:69
+#: games/mania_pisania.rb:71
 msgid "Czech"
 msgstr "Čeština"
 
@@ -14403,7 +14407,7 @@ msgstr ""
 msgid "Daily Krowa leaderboard"
 msgstr ""
 
-#: __app.rb:4230
+#: __app.rb:4268
 msgid "Daily Krowa requires a private table. Create a new private table for this variant."
 msgstr "Denní Krowa vyžaduje soukromý stůl. Pro tuto variantu vytvořte nový soukromý stůl."
 
@@ -14536,7 +14540,7 @@ msgstr "Den"
 msgid "Deadline passed"
 msgstr "Termín uplynul"
 
-#: games/french_tarot_support/french_tarot_table.rb:351
+#: games/french_tarot_support/french_tarot_table.rb:358
 msgid "Deal %{round} of %{total}."
 msgstr "Rozdání %{round} z %{total}."
 
@@ -14548,7 +14552,7 @@ msgstr ""
 msgid "Deal %{round} of 18. %{details}."
 msgstr ""
 
-#: games/french_tarot_support/french_tarot_table.rb:349 games/scopa.rb:160
+#: games/french_tarot_support/french_tarot_table.rb:356 games/scopa.rb:160
 msgid "Deal %{round}."
 msgstr "Rozdání %{round}."
 
@@ -14564,7 +14568,7 @@ msgstr "Rozdání %{round}. Rozdává %{dealer}. %{vulnerability}."
 msgid "Deal cards"
 msgstr "Rozdat karty"
 
-#: games/french_tarot_support/french_tarot_table.rb:165
+#: games/french_tarot_support/french_tarot_table.rb:144
 msgid "Deal limit (0 for no limit)"
 msgstr "Počet rozdání (0 bez omezení)"
 
@@ -14624,7 +14628,7 @@ msgstr ""
 msgid "Deathmatch is a real-time shooting game for two to eight players. Everyone plays for themselves. You can play with other people, with bots, or with both. Defeat an opponent to earn one frag. The first player to reach the chosen frag limit wins."
 msgstr ""
 
-#: __app.rb:538 lib/deathmatch/map_editor/library.rb:18
+#: __app.rb:540 lib/deathmatch/map_editor/library.rb:18
 msgid "Deathmatch map editor"
 msgstr ""
 
@@ -14702,7 +14706,7 @@ msgstr "Ohlásit další strk"
 msgid "Declared: %{ball}; %{pocket}."
 msgstr "Ohlášeno: %{ball}; %{pocket}."
 
-#: games/french_tarot_support/french_tarot_table.rb:151
+#: games/french_tarot_support/french_tarot_table.rb:130
 msgid "Declarer: %{declarer}. Defenders: %{defenders}."
 msgstr "Hlavní hráč: %{declarer}. Obrana: %{defenders}."
 
@@ -14710,7 +14714,7 @@ msgstr "Hlavní hráč: %{declarer}. Obrana: %{defenders}."
 msgid "Declarer: %{player}."
 msgstr "Hlavní hráč: %{player}."
 
-#: games/french_tarot_support/french_tarot_table.rb:287
+#: games/french_tarot_support/french_tarot_table.rb:294
 msgid "Declarer: %{player}. Contract: %{contract}."
 msgstr "Hlavní hráč: %{player}. Závazek: %{contract}."
 
@@ -14787,7 +14791,7 @@ msgstr "Smazat koncept"
 msgid "Delete removes the draft tile under the cursor; Backspace undoes the last placement; Z cancels the draft; F submits. G exchanges tiles; P passes. C reads the rack; I cycles free, alphabetic and vowel-first rack order; Y previews words and points; L lists played words; E reads tile counts; S reads scores; T reads whose turn it is. Writing advances past committed letters. Sorting requires cancelling the draft. These shortcuts do not act in chat."
 msgstr "Delete odstraní kámen z návrhu tahu pod kurzorem; Backspace vrátí poslední položení; Z zruší návrh tahu; F jej odešle. G vymění kameny; P vynechá tah. C přečte stojánek; I přepíná volné a abecední řazení stojánku a řazení se samohláskami na začátku; Y zobrazí náhled slov a bodů; L zobrazí seznam zahraných slov; E přečte počty kamenů; S přečte skóre; T přečte, kdo je na tahu. Psaní přeskakuje již potvrzená písmena. Řazení vyžaduje zrušení návrhu tahu. Tyto zkratky nefungují v chatu."
 
-#: __app.rb:1706
+#: __app.rb:1714
 msgid "Delete saved game"
 msgstr "Smazat uloženou hru"
 
@@ -14811,7 +14815,7 @@ msgstr ""
 msgid "Delete this recording file from the library? Exported copies will remain."
 msgstr "Smazat soubor tohoto záznamu z knihovny? Exportované kopie zůstanou."
 
-#: __app.rb:1723
+#: __app.rb:1731
 msgid "Delete this saved game?"
 msgstr "Smazat tuto uloženou hru?"
 
@@ -14851,7 +14855,7 @@ msgstr "Mazání záznamu"
 msgid "Deleting recording message"
 msgstr "Mazání zprávy se záznamem"
 
-#: __app.rb:1723 __app.rb:1936
+#: __app.rb:1731 __app.rb:1944
 msgid "Deleting saved game"
 msgstr "Mazání uložené hry"
 
@@ -14940,7 +14944,7 @@ msgstr "Vývojový režim bez přístupu k databázovým tabulkám serveru. Glob
 msgid "Devlet su isleri"
 msgstr "Státní vodohospodářská správa"
 
-#: games/base.rb:594
+#: games/base.rb:595
 msgctxt "Card suit"
 msgid "Diamonds"
 msgstr "Kára"
@@ -15110,14 +15114,14 @@ msgstr "Odhodit"
 msgid "Discard %{card}?"
 msgstr "Chcete odhodit kartu %{card}?"
 
-#: games/french_tarot_support/french_tarot_table.rb:292
+#: games/french_tarot_support/french_tarot_table.rb:299
 msgid "Discard %{count} more card."
 msgid_plural "Discard %{count} more cards."
 msgstr[0] "Odložte ještě %{count} kartu."
 msgstr[1] "Odložte ještě %{count} karty."
 msgstr[2] "Odložte ještě %{count} karet."
 
-#: games/french_tarot_support/french_tarot_table.rb:209
+#: games/french_tarot_support/french_tarot_table.rb:188
 msgid "Discard an ordinary suited card while you still have one that can be discarded."
 msgstr "Dokud máte běžnou barevnou kartu, kterou lze odložit, musíte vybrat jednu z nich."
 
@@ -15125,7 +15129,7 @@ msgstr "Dokud máte běžnou barevnou kartu, kterou lze odložit, musíte vybrat
 msgid "Discard changes"
 msgstr ""
 
-#: games/french_tarot_support/french_tarot_table.rb:338
+#: games/french_tarot_support/french_tarot_table.rb:345
 msgid "Discard complete. Play begins."
 msgstr "Odložení karet je hotové. Hra začíná."
 
@@ -15219,7 +15223,7 @@ msgstr "Nekupovat tuto nemovitost"
 msgid "Do not collect rent while in jail"
 msgstr "Nevybírat nájemné během pobytu ve vězení"
 
-#: lib/game_room_screens.rb:369
+#: lib/game_room_screens.rb:376
 msgid "Do not mute"
 msgstr ""
 
@@ -15250,11 +15254,11 @@ msgstr ""
 msgid "Do you want to exit ELTEN Game Room?"
 msgstr "Chcete ukončit ELTEN Game Room?"
 
-#: __app.rb:1030
+#: __app.rb:1038
 msgid "Do you want to exit Power Games?"
 msgstr "Chcete ukončit Power Games?"
 
-#: __app.rb:2576
+#: __app.rb:2584
 msgid "Do you want to leave the table?"
 msgstr "Chcete opustit stůl?"
 
@@ -15262,7 +15266,7 @@ msgstr "Chcete opustit stůl?"
 msgid "Do you want to leave the table? The table will be closed for everyone."
 msgstr "Chcete opustit stůl? Stůl bude uzavřen pro všechny."
 
-#: __app.rb:3058
+#: __app.rb:3066
 msgid "Do you want to leave your current table and join the invited table?"
 msgstr "Chcete opustit svůj aktuální stůl a připojit se ke stolu z pozvánky?"
 
@@ -15454,6 +15458,10 @@ msgstr "Šipka dolů z otázky: přejít k odpovědím. Šipky vybírají možno
 #: games/generated/rulebooks/billiards.rb:141 lib/billiards/controls.rb:56
 msgid "Down: decrease power by 1 percent."
 msgstr "Dolů: snížit sílu o 1 procento."
+
+#: __app.rb:3286 lib/game_room_screens.rb:351
+msgid "Download game soundtracks"
+msgstr "Stáhnout hudbu do her"
 
 #: lib/recordings/ui.rb:118
 msgid "Downloading recording"
@@ -16121,7 +16129,7 @@ msgstr "Východ–Západ ve druhé hře"
 msgid "East."
 msgstr ""
 
-#: games/axel_pong.rb:49 games/billiards.rb:99 games/darts.rb:73 games/mania_pisania.rb:75 lib/deathmatch/bot_levels.rb:17
+#: games/axel_pong.rb:49 games/billiards.rb:99 games/darts.rb:73 games/mania_pisania.rb:77 lib/deathmatch/bot_levels.rb:17 lib/mania_pisania/survival_rankings_screen.rb:16
 msgid "Easy"
 msgstr "Snadná"
 
@@ -16295,18 +16303,18 @@ msgstr ""
 msgid "En passant is available only immediately after an opposing pawn advances two fields and finishes beside your pawn. Move your pawn diagonally to the field that opposing pawn passed; that pawn is captured even though the destination was empty."
 msgstr ""
 
-#: games/french_tarot_support/french_tarot_table.rb:179
+#: games/french_tarot_support/french_tarot_table.rb:158
 msgid "Enable additional player counts to play with three, five or six players."
 msgstr "Pro hru ve třech, pěti nebo šesti povolte další počty hráčů."
 
 msgid "Enable availability when you want to play. Each player must accept the proposed match. Results are recorded automatically."
 msgstr "Až budete chtít hrát, zapněte dostupnost. Každý hráč musí navržený zápas přijmout. Výsledky se zapisují automaticky."
 
-#: __app.rb:2737
+#: __app.rb:2745
 msgid "Enabling observer mode"
 msgstr "Zapínání režimu diváka"
 
-#: __app.rb:2737
+#: __app.rb:2745
 msgid "Enabling player mode"
 msgstr "Zapínání režimu hráče"
 
@@ -16324,7 +16332,7 @@ msgstr ""
 msgid "End each turn by choosing one unused category. The list shows the points you would receive, including zero when the dice do not satisfy that category. Once used, a category cannot be changed or used again in that match. After everyone fills the sheet, the highest total wins, or the selected next match starts. Tied highest totals share the result."
 msgstr ""
 
-#: games/mania_pisania.rb:283
+#: games/mania_pisania.rb:294
 msgid "End match"
 msgstr "Ukončit zápas"
 
@@ -16344,7 +16352,7 @@ msgstr "Konec jízdy proti směru odstraní pouze účinek jízdy proti směru. 
 msgid "End of speed limit"
 msgstr "Konec omezení rychlosti"
 
-#: games/french_tarot_support/french_tarot_table.rb:561
+#: games/french_tarot_support/french_tarot_table.rb:568
 msgid "End of the deal."
 msgstr "Konec rozdání."
 
@@ -16356,7 +16364,7 @@ msgstr ""
 msgid "End on the start date"
 msgstr "Skončit ve stejný den"
 
-#: __app.rb:4258
+#: __app.rb:4296
 msgid "End the current game for everyone? The table and chat will stay open, and no winner will be recorded."
 msgstr "Ukončit aktuální hru pro všechny? Stůl a chat zůstanou otevřené a vítěz nebude zaznamenán."
 
@@ -16430,7 +16438,7 @@ msgstr ""
 msgid "Ending and agreeing the score"
 msgstr "Počítání"
 
-#: __app.rb:4265
+#: __app.rb:4303
 msgid "Ending game"
 msgstr "Ukončování partie"
 
@@ -16454,7 +16462,7 @@ msgstr "Vody soupeře. %{turn}"
 msgid "Enemy waters. Choose a square and press Enter."
 msgstr "Soupeřovy vody. Vyberte pole a stiskněte Enter."
 
-#: content/languages.rb:7 games/categories.rb:204 games/categories.rb:272 games/mania_pisania.rb:69
+#: content/languages.rb:7 games/categories.rb:204 games/categories.rb:272 games/mania_pisania.rb:71
 msgid "English"
 msgstr "Angličtina"
 
@@ -16694,7 +16702,7 @@ msgstr ""
 msgid "Enter in the rules inserts a new line. Only the Publish in local test button submits. Escape cancels."
 msgstr ""
 
-#: games/french_tarot_support/french_tarot_table.rb:182
+#: games/french_tarot_support/french_tarot_table.rb:161
 msgid "Enter non-negative limits."
 msgstr "Zadejte nezáporné limity."
 
@@ -17941,7 +17949,7 @@ msgstr "První den turnaje"
 msgid "First, the game gives you one word to type. It then adds another, but reads aloud only the new word."
 msgstr ""
 
-#: __app.rb:1268
+#: __app.rb:1276
 msgid "First-to-wins knockout series currently run only in the local tournament test. The ordinary-table server trial cannot play subsequent games yet."
 msgstr "Vyřazovací série do počtu výher nyní fungují pouze v lokálním testu. Serverový test běžných stolů zatím nepodporuje další partie."
 
@@ -18283,7 +18291,7 @@ msgstr ""
 msgid "Food"
 msgstr "Jídlo"
 
-#: games/french_tarot_support/french_tarot_table.rb:311 games/french_tarot_support/french_tarot_table.rb:442
+#: games/french_tarot_support/french_tarot_table.rb:318 games/french_tarot_support/french_tarot_table.rb:449
 msgid "Fool"
 msgstr "Blázen"
 
@@ -18593,7 +18601,7 @@ msgstr "Volné pořadí kamenů ve stojánku."
 msgid "Free shot available; M optionally moves the cue ball into baulk."
 msgstr "Volný strk. Klávesou M můžete přesunout hrací kouli do pole baulk."
 
-#: games/mania_pisania.rb:67
+#: games/mania_pisania.rb:69
 msgid "Free typing"
 msgstr "Volné psaní"
 
@@ -18612,15 +18620,15 @@ msgstr "Francouzské: jedna nula a la partage"
 msgid "From auction to the last trick"
 msgstr ""
 
-#: lib/game_room_screens.rb:542
+#: lib/game_room_screens.rb:550
 msgid "From contacts"
 msgstr "Od kontaktů"
 
-#: lib/game_room_screens.rb:542
+#: lib/game_room_screens.rb:550
 msgid "From everyone"
 msgstr "Od všech"
 
-#: lib/game_room_screens.rb:542
+#: lib/game_room_screens.rb:550
 msgid "From nobody"
 msgstr "Od nikoho"
 
@@ -18840,7 +18848,7 @@ msgstr "Historie hry"
 msgid "Game in progress"
 msgstr ""
 
-#: __app.rb:670 __app.rb:710
+#: __app.rb:677 __app.rb:717
 msgid "Game invitation"
 msgstr "Pozvánka ke hře"
 
@@ -18895,7 +18903,7 @@ msgstr "Herní body: %{points}. Součet zápisů: %{total}."
 msgid "Game resumed."
 msgstr "Hra byla obnovena."
 
-#: __app.rb:1574 __app.rb:540 lib/game_rules.rb:119 lib/participant_menu.rb:23
+#: __app.rb:1582 __app.rb:542 lib/game_rules.rb:119 lib/participant_menu.rb:23
 msgid "Game rules"
 msgstr "Pravidla hry"
 
@@ -18923,11 +18931,19 @@ msgstr "Nastavení hry"
 msgid "Game sounds"
 msgstr "Herní zvuky"
 
-#: games/base.rb:646
+#: __app.rb:3292
+msgid "Game soundtracks are already installed."
+msgstr "Hudba do her už je nainstalovaná."
+
+#: __app.rb:3292
+msgid "Game soundtracks are ready."
+msgstr "Hudba do her je připravená."
+
+#: games/base.rb:647
 msgid "Game started: %{first} versus %{second}."
 msgstr "Hra začala: %{first} proti %{second}."
 
-#: games/base.rb:651 games/ludo.rb:378 lib/game_table_background.rb:129
+#: games/base.rb:652 games/ludo.rb:378 lib/game_table_background.rb:129
 msgid "Game started: %{players}."
 msgstr "Hra byla zahájena. Hráči: %{players}."
 
@@ -19047,11 +19063,11 @@ msgstr "Hry přidané od verze 2.0 jsou nyní vybrány pro zprávy lobby a dalš
 msgid "Games completed: %{count}"
 msgstr ""
 
-#: lib/game_room_screens.rb:323
+#: lib/game_room_screens.rb:324
 msgid "Games covered by lobby messages"
 msgstr "Hry zahrnuté do zpráv v lobby"
 
-#: lib/game_room_screens.rb:353
+#: lib/game_room_screens.rb:360
 msgid "Games shown on the main screen"
 msgstr "Hry zobrazované na hlavní obrazovce"
 
@@ -19063,7 +19079,7 @@ msgstr ""
 msgid "Games to resume"
 msgstr "Hry k pokračování"
 
-#: lib/game_room_screens.rb:564
+#: lib/game_room_screens.rb:572
 msgid "Games with 3D sound"
 msgstr "Hry s 3D zvukem"
 
@@ -19087,7 +19103,7 @@ msgstr "Severní nádraží"
 msgid "Gas"
 msgstr "Palivo"
 
-#: lib/deathmatch/settings.rb:79 lib/game_room_screens.rb:320 lib/game_statistics_screen.rb:15
+#: lib/deathmatch/settings.rb:79 lib/game_room_screens.rb:321 lib/game_statistics_screen.rb:15
 msgid "General"
 msgstr "Obecné"
 
@@ -19458,7 +19474,7 @@ msgstr ""
 msgid "Hands or minutes between blind increases"
 msgstr "Počet rozdání nebo minut mezi zvýšeními blindů"
 
-#: games/axel_pong.rb:49 games/billiards.rb:100 games/darts.rb:73 games/mania_pisania.rb:75 lib/deathmatch/bot_levels.rb:17
+#: games/axel_pong.rb:49 games/billiards.rb:100 games/darts.rb:73 games/mania_pisania.rb:77 lib/deathmatch/bot_levels.rb:17 lib/mania_pisania/survival_rankings_screen.rb:16
 msgid "Hard"
 msgstr "Těžká"
 
@@ -19490,7 +19506,7 @@ msgstr "Útoky a nápravy"
 msgid "Hearts"
 msgstr "Srdce"
 
-#: games/base.rb:592
+#: games/base.rb:593
 msgctxt "Card suit"
 msgid "Hearts"
 msgstr "Srdce"
@@ -20828,7 +20844,7 @@ msgstr ""
 msgid "In turn-based challenges, the starting player is chosen at random."
 msgstr "Ve výzvách na tahy se začínající hráč losuje."
 
-#: lib/game_room_screens.rb:493
+#: lib/game_room_screens.rb:501
 msgid "In-game background"
 msgstr "Pozadí při hře"
 
@@ -20964,7 +20980,7 @@ msgstr "Indonéská hrací deska"
 msgid "Inferno"
 msgstr "Inferno"
 
-#: __app.rb:1706 lib/tournaments/server_schedule_overview.rb:20
+#: __app.rb:1714 lib/tournaments/server_schedule_overview.rb:20
 msgid "Information"
 msgstr "Informace"
 
@@ -20976,7 +20992,7 @@ msgstr "Informace a pravidla"
 msgid "Initial turning speed (degrees per second)"
 msgstr ""
 
-#: games/mania_pisania.rb:74
+#: games/mania_pisania.rb:76
 msgid "Input method"
 msgstr "Způsob zadávání"
 
@@ -21127,7 +21143,7 @@ msgstr "Vynález"
 msgid "Investment"
 msgstr "Investice"
 
-#: __app.rb:3169
+#: __app.rb:3177
 msgid "Invitation"
 msgstr "Pozvánka"
 
@@ -21150,7 +21166,7 @@ msgstr "Pozvánka byla odmítnuta."
 msgid "Invitation sent."
 msgstr "Pozvánka odeslána."
 
-#: __app.rb:2992
+#: __app.rb:3000
 msgid "Invitations"
 msgstr "Pozvánky"
 
@@ -21174,11 +21190,11 @@ msgstr "Pozvat"
 msgid "Invite an online Elten user"
 msgstr "Pozvat přihlášeného uživatele Eltenu"
 
-#: __app.rb:2862
+#: __app.rb:2870
 msgid "Invite an online user"
 msgstr "Pozvat uživatele, který je online"
 
-#: __app.rb:2862
+#: __app.rb:2870
 msgid "Invite from contacts"
 msgstr "Pozvat z kontaktů"
 
@@ -21202,7 +21218,7 @@ msgstr "Ostrov"
 msgid "It is %{player}'s turn (%{seat})."
 msgstr "Na řadě je %{player} (%{seat})."
 
-#: games/base.rb:405 games/base.rb:433 games/board_game.rb:235 games/bridge/presentation.rb:53 games/spades.rb:910
+#: games/base.rb:406 games/base.rb:434 games/board_game.rb:235 games/bridge/presentation.rb:53 games/spades.rb:910
 msgid "It is %{player}'s turn."
 msgstr "Na tahu je hráč %{player}."
 
@@ -21226,14 +21242,14 @@ msgstr ""
 msgid "It is not the card-exchange stage."
 msgstr "Právě neprobíhá fáze výměny karet."
 
-#: games/base.rb:449 games/monopoly/presentation.rb:241 games/rummy_ui.rb:127 games/rummy_ui.rb:136
+#: games/base.rb:450 games/monopoly/presentation.rb:241 games/rummy_ui.rb:127 games/rummy_ui.rb:136
 msgid "It is not your turn."
 msgstr "Nejste na tahu."
 
 msgid "It is your birthday: collect 25 from every other player."
 msgstr "Máte narozeniny: získejte 25 od každého dalšího hráče."
 
-#: games/base.rb:403 games/bridge/presentation.rb:51 games/ludo.rb:184
+#: games/base.rb:404 games/bridge/presentation.rb:51 games/ludo.rb:184
 msgid "It is your turn."
 msgstr "Jste na tahu."
 
@@ -21320,11 +21336,11 @@ msgctxt "categories"
 msgid "Jewelry material"
 msgstr "Šperkařský materiál"
 
-#: __app.rb:2031
+#: __app.rb:2039
 msgid "Join"
 msgstr "Připojit se"
 
-#: __app.rb:1983 __app.rb:532
+#: __app.rb:1991 __app.rb:534
 msgid "Join a table"
 msgstr "Připojte se ke stolu"
 
@@ -21356,7 +21372,7 @@ msgstr ""
 msgid "Joining a match already in progress"
 msgstr ""
 
-#: __app.rb:2112
+#: __app.rb:2120
 msgid "Joining table"
 msgstr "Připojování ke stolu"
 
@@ -21368,7 +21384,7 @@ msgstr "Společní vítězové: %{players}"
 msgid "Joker"
 msgstr ""
 
-#: games/base.rb:598
+#: games/base.rb:599
 msgctxt "Card suit"
 msgid "Jokers"
 msgstr "Žolíci"
@@ -21540,11 +21556,11 @@ msgstr ""
 msgid "Key configuration"
 msgstr ""
 
-#: games/generated/rulebooks/backgammon.rb:18 games/generated/rulebooks/balut.rb:18 games/generated/rulebooks/french_tarot.rb:19 games/generated/rulebooks/kosciane.rb:26 games/mania_pisania.rb:74
+#: games/generated/rulebooks/backgammon.rb:18 games/generated/rulebooks/balut.rb:18 games/generated/rulebooks/french_tarot.rb:19 games/generated/rulebooks/kosciane.rb:26 games/mania_pisania.rb:76
 msgid "Keyboard"
 msgstr "Klávesnice"
 
-#: games/mania_pisania.rb:74
+#: games/mania_pisania.rb:76
 msgid "Keyboard and braille, randomly mixed"
 msgstr "Klávesnice a brajl, náhodné střídání"
 
@@ -21614,7 +21630,7 @@ msgstr "Přednost dámy vyžaduje pravidlo největšího počtu braných kamenů
 msgid "King's cross station"
 msgstr "Nádraží King's Cross"
 
-#: games/french_tarot_support/french_tarot_table.rb:207
+#: games/french_tarot_support/french_tarot_table.rb:186
 msgid "Kings and the three oudlers cannot be discarded."
 msgstr "Krále ani žádný ze tří oudlerů nelze odložit."
 
@@ -21634,7 +21650,7 @@ msgctxt "categories"
 msgid "Kitchen utensil"
 msgstr "Kuchyňské náčiní"
 
-#: games/french_tarot_support/french_tarot_table.rb:427 games/french_tarot_support/french_tarot_variants.rb:22
+#: games/french_tarot_support/french_tarot_table.rb:434 games/french_tarot_support/french_tarot_variants.rb:22
 msgid "Kitty: %{cards}."
 msgstr "Talon: %{cards}."
 
@@ -21694,7 +21710,7 @@ msgstr ""
 msgid "Knockout seeding"
 msgstr ""
 
-#: lib/game_room_screens.rb:379
+#: lib/game_room_screens.rb:386
 msgid "Known languages"
 msgstr "Jazyky, kterým rozumíte"
 
@@ -22037,14 +22053,14 @@ msgstr "Žebříček: posledního půl roku"
 msgid "Leaderboard: last year"
 msgstr "Žebříček: poslední rok"
 
-#: __app.rb:1411 __app.rb:536
+#: __app.rb:1419 __app.rb:538
 msgid "Leaderboards"
 msgstr "Žebříčky"
 
 msgid "Leaderboards will become available after the first playable game is added."
 msgstr "Žebříčky budou dostupné po přidání první hratelné hry."
 
-#: __app.rb:2399 lib/game_layout.rb:194 lib/game_screen/input.rb:118 lib/participant_menu.rb:32
+#: __app.rb:2407 lib/game_layout.rb:194 lib/game_screen/input.rb:118 lib/participant_menu.rb:32
 msgid "Leave"
 msgstr "Odejít"
 
@@ -22088,7 +22104,7 @@ msgstr "Polož ji na své pole. Kachna, která na něj příště vstoupí, bude
 msgid "Leave it on your square. When a duck lands there, everyone draws a card."
 msgstr "Polož ji na své pole. Až na něj vstoupí kachna, každý hráč si dobere kartu."
 
-#: __app.rb:2619
+#: __app.rb:2627
 msgid "Leave only the table"
 msgstr "Opustit pouze stůl"
 
@@ -22112,7 +22128,7 @@ msgstr "Opustit současnou konferenci a připojit se k tomuto hovoru?"
 msgid "Leave your current table before accepting a tournament match."
 msgstr "Před přijetím turnajového zápasu opusťte současný stůl."
 
-#: __app.rb:1264
+#: __app.rb:1272
 msgid "Leave your current table before opening another tournament match."
 msgstr "Před otevřením dalšího turnajového zápasu opusťte současný stůl."
 
@@ -22128,7 +22144,7 @@ msgstr "Při odchodu od stolu se odpojíš i od jeho hlasové konference. Ctrl+S
 msgid "Leaving a table now waits for confirmation. If the connection fails, you stay at the table and can retry instead of returning to the lobby without leaving."
 msgstr "Při odchodu od stolu program čeká na potvrzení. Když vypadne spojení, zůstaneš u stolu a můžeš odchod zkusit znovu, místo aby ses vrátil do hlavní nabídky bez skutečného opuštění stolu."
 
-#: __app.rb:2597
+#: __app.rb:2605
 msgid "Leaving table"
 msgstr "Opouštění stolu"
 
@@ -22136,7 +22152,7 @@ msgstr "Opouštění stolu"
 msgid "Leaving the playfield"
 msgstr ""
 
-#: games/french_tarot_support/french_tarot_table.rb:132
+#: games/french_tarot_support/french_tarot_table.rb:111
 msgid "Led suit: %{suit}."
 msgstr "Vynesená barva: %{suit}."
 
@@ -22418,7 +22434,7 @@ msgstr ""
 msgid "Little"
 msgstr "Malá hra"
 
-#: games/french_tarot_support/french_tarot_table.rb:167
+#: games/french_tarot_support/french_tarot_table.rb:146
 msgid "Little one at the end bonus"
 msgstr "Prémie za první trumf v posledním zdvihu"
 
@@ -22452,9 +22468,13 @@ msgstr "Načítání historie Game Room"
 msgid "Loading Game Room tables"
 msgstr "Načítání stolů Game Room"
 
-#: __app.rb:3407 lib/game_room_widget.rb:148 lib/game_room_widget.rb:152 lib/game_room_widget.rb:50
+#: __app.rb:3445 lib/game_room_widget.rb:148 lib/game_room_widget.rb:152 lib/game_room_widget.rb:50
 msgid "Loading Power Games tables"
 msgstr "Načítání stolů Power Games"
+
+#: lib/mania_pisania/survival_rankings_screen.rb:44
+msgid "Loading Survival leaderboard"
+msgstr "Načítání žebříčku Přežití"
 
 #: games/krowa_support/leaderboards.rb:292
 msgid "Loading Word Tower leaderboard"
@@ -22468,11 +22488,11 @@ msgstr "Načítání kol Věže slov"
 msgid "Loading attempt list"
 msgstr "Načítání seznamu pokusů"
 
-#: __app.rb:1969
+#: __app.rb:1977
 msgid "Loading available tables"
 msgstr "Načítání dostupných stolů"
 
-#: __app.rb:3432
+#: __app.rb:3470
 msgid "Loading contacts"
 msgstr "Načítání kontaktů"
 
@@ -22488,7 +22508,7 @@ msgstr ""
 msgid "Loading histories and replays"
 msgstr "Načítání historie a záznamů"
 
-#: __app.rb:2972
+#: __app.rb:2980
 msgid "Loading invitations"
 msgstr "Načítání pozvánek"
 
@@ -22500,7 +22520,7 @@ msgstr ""
 msgid "Loading local test tournaments"
 msgstr ""
 
-#: lib/game_room_screens.rb:575
+#: lib/game_room_screens.rb:583
 msgid "Loading notification settings"
 msgstr "Načítání nastavení oznámení"
 
@@ -22528,22 +22548,22 @@ msgstr "Načítání zpráv se záznamy"
 msgid "Loading saved drafts"
 msgstr "Načítání uložených konceptů"
 
-#: __app.rb:1709 __app.rb:1717 __app.rb:1915
+#: __app.rb:1717 __app.rb:1725 __app.rb:1923
 msgid "Loading saved game"
 msgstr "Načítání uložené hry"
 
-#: __app.rb:1693
+#: __app.rb:1701
 msgid "Loading saved games"
 msgstr "Načítání uložených her"
 
 msgid "Loading server time"
 msgstr "Načítání času serveru"
 
-#: __app.rb:1459 lib/game_statistics_screen.rb:150 lib/game_statistics_screen.rb:153 lib/sports_rankings/screen.rb:124 lib/sports_rankings/screen.rb:125 lib/sports_rankings/screen.rb:80 lib/sports_rankings/screen.rb:85
+#: __app.rb:1467 lib/game_statistics_screen.rb:150 lib/game_statistics_screen.rb:153 lib/sports_rankings/screen.rb:124 lib/sports_rankings/screen.rb:125 lib/sports_rankings/screen.rb:80 lib/sports_rankings/screen.rb:85
 msgid "Loading statistics"
 msgstr "Načítání statistik"
 
-#: __app.rb:2014
+#: __app.rb:2022
 msgid "Loading tables"
 msgstr "Načítání stolů"
 
@@ -22551,7 +22571,7 @@ msgstr "Načítání stolů"
 msgid "Loading tournament drafts"
 msgstr ""
 
-#: __app.rb:2830 lib/tournaments/tournament_invite_picker.rb:12
+#: __app.rb:2838 lib/tournaments/tournament_invite_picker.rb:12
 msgid "Loading users"
 msgstr "Načítání uživatelů"
 
@@ -22562,11 +22582,11 @@ msgstr "Načítání žebříčku pro slovo"
 msgid "Lobby announcements"
 msgstr "Oznámení v lobby"
 
-#: lib/game_room_screens.rb:320
+#: lib/game_room_screens.rb:321
 msgid "Lobby messages"
 msgstr "Zprávy v lobby"
 
-#: lib/mania_pisania/client.rb:350 lib/mania_pisania/client.rb:352
+#: lib/mania_pisania/client.rb:354 lib/mania_pisania/client.rb:356
 msgid "Local Liblouis table"
 msgstr "Místní tabulka Liblouis"
 
@@ -22609,7 +22629,7 @@ msgstr ""
 msgid "Local readiness operation in progress. Back discards its presentation, not its durable intent."
 msgstr ""
 
-#: __app.rb:3612
+#: __app.rb:3650
 msgid "Local settings saved. New-table notification subscriptions could not be saved."
 msgstr "Místní nastavení bylo uloženo. Odběr upozornění na nové stoly se nepodařilo uložit."
 
@@ -22653,7 +22673,7 @@ msgstr ""
 msgid "Local text"
 msgstr "Místní text"
 
-#: lib/mania_pisania/client.rb:345 lib/mania_pisania/option_fields.rb:21
+#: lib/mania_pisania/client.rb:349 lib/mania_pisania/option_fields.rb:21
 msgid "Local texts and progress"
 msgstr "Místní texty a průběh"
 
@@ -23470,7 +23490,7 @@ msgstr "Zdravotnické vybavení"
 msgid "Medieval bluff: one random card"
 msgstr "Středověký bluf: ztráta jedné náhodné karty"
 
-#: games/billiards.rb:99 games/mania_pisania.rb:75
+#: games/billiards.rb:99 games/mania_pisania.rb:77 lib/mania_pisania/survival_rankings_screen.rb:16
 msgid "Medium"
 msgstr "Střední"
 
@@ -23502,7 +23522,7 @@ msgstr ""
 msgid "Memory Chain tests how well you can remember a growing sequence of words. With each attempt, you must reproduce all the words presented so far in the correct order."
 msgstr ""
 
-#: games/mania_pisania.rb:67
+#: games/mania_pisania.rb:69
 msgid "Memory chain"
 msgstr "Paměťový řetězec"
 
@@ -23654,7 +23674,7 @@ msgstr "Minutí: dva body soupeři."
 msgid "Missing reveals count as blank answers: %{players}."
 msgstr "Neodhalené odpovědi se počítají jako prázdné: %{players}."
 
-#: lib/game_room_screens.rb:384
+#: lib/game_room_screens.rb:391
 msgid "Missing translations use other known languages, then English. Close ELTEN completely and start it again to apply language changes; F12 is not enough."
 msgstr "Chybějící překlady se doplní z dalších známých jazyků a poté z angličtiny. Aby se změna jazyka projevila, ELTEN úplně ukončete a znovu spusťte; F12 nestačí."
 
@@ -23666,7 +23686,7 @@ msgstr "Chybějící překlady se nahrazují jinými známými jazyky a nakonec 
 msgid "Mistakes are handled differently depending on the mode. In Free Typing, you can correct the current word with Backspace until you confirm it with Space. In the other modes, the game checks each character as you type. If you press an incorrect key, it waits for the correct one instead of moving on."
 msgstr ""
 
-#: games/french_tarot_support/french_tarot_bidding.rb:76 games/french_tarot_support/french_tarot_table.rb:284 games/french_tarot_support/french_tarot_variants.rb:200
+#: games/french_tarot_support/french_tarot_bidding.rb:76 games/french_tarot_support/french_tarot_table.rb:291 games/french_tarot_support/french_tarot_variants.rb:200
 msgid "Misère. Avoid taking card points."
 msgstr "Misère. Vyhýbejte se získávání bodů za karty."
 
@@ -24054,7 +24074,7 @@ msgstr "Hudba a zvukové efekty jsou ve výchozím nastavení vypnuté, mají sa
 msgid "Music group"
 msgstr "Hudební skupina"
 
-#: games/krowa_support/client.rb:216 lib/mania_pisania/client.rb:360
+#: games/krowa_support/client.rb:216 lib/mania_pisania/client.rb:364
 msgid "Music volume"
 msgstr "Hlasitost hudby"
 
@@ -24062,7 +24082,7 @@ msgstr "Hlasitost hudby"
 msgid "Musical instrument"
 msgstr "Hudební nástroj"
 
-#: lib/game_room_screens.rb:370
+#: lib/game_room_screens.rb:377
 msgid "Mute game sounds when switching to another window"
 msgstr ""
 
@@ -24227,6 +24247,10 @@ msgstr "Nové hry jsou ve widgetu standardně označené a uložená ruční zru
 msgid "New map"
 msgstr ""
 
+#: lib/mania_pisania/client.rb:443
+msgid "New personal Survival record of %{score} points. Publish it on the leaderboard?"
+msgstr "Nový osobní rekord v Přežití. Chceš výsledek %{score} bodu zveřejnit v žebříčku?"
+
 #: lib/darts/client.rb:566
 msgid "New personal three-dart record: %{score} points in %{seconds} seconds."
 msgstr "Nový osobní rekord za tři šipky: %{score} bodů za %{seconds} sekundy."
@@ -24243,7 +24267,7 @@ msgstr "Nová sada otázek"
 msgid "New set"
 msgstr "Nová sada"
 
-#: __app.rb:691 __app.rb:697
+#: __app.rb:698 __app.rb:704
 msgid "New table"
 msgstr "Nový stůl"
 
@@ -24258,7 +24282,7 @@ msgstr "Nové stoly vyžadují Game Room 2.0 u všech účastníků, aby všichn
 msgid "New word: %{word}. Type the whole sequence from the beginning."
 msgstr ""
 
-#: lib/game_room_screens.rb:576
+#: lib/game_room_screens.rb:584
 msgid "New-table notification settings could not be loaded. Reopen Settings to try again. Other settings can still be changed."
 msgstr "Nastavení oznámení o nových stolech se nepodařilo načíst. Zavři a znovu otevři Nastavení. Ostatní nastavení můžeš nadále měnit."
 
@@ -24315,7 +24339,7 @@ msgstr "Další stránka"
 msgid "Next point"
 msgstr "Následující bod"
 
-#: games/mania_pisania.rb:282
+#: games/mania_pisania.rb:293
 msgid "Next round"
 msgstr "Další kolo"
 
@@ -24348,7 +24372,7 @@ msgstr ""
 msgid "Ninoy Aquino International Airport"
 msgstr "Mezinárodní letiště Ninoye Aquina"
 
-#: __app.rb:2619 games/mahjong_support/options.rb:28 games/mille_bornes.rb:139 lib/deathmatch/map_editor/dialogs.rb:60 lib/deathmatch/map_editor/screen.rb:216 lib/deathmatch/settings.rb:297 lib/game_option_values.rb:99 lib/game_screen.rb:937 lib/game_surfaces/billiards_surface.rb:142 lib/game_surfaces/billiards_surface.rb:150 lib/game_surfaces/card_actions.rb:96 lib/game_surfaces/taboo_surface.rb:82 lib/game_surfaces/word_board.rb:106 lib/quiz_contributions/views.rb:24 lib/tournaments/draft_editor.rb:66 lib/tournaments/draft_preview.rb:171 lib/tournaments/draft_preview.rb:172 lib/tournaments/public_text.rb:101 lib/tournaments/public_text.rb:132 lib/tournaments/public_text.rb:133 lib/tournaments/tournament_setup_editor.rb:66 lib/tournaments/tournament_setup_editor.rb:85
+#: __app.rb:2627 games/mahjong_support/options.rb:28 games/mille_bornes.rb:139 lib/deathmatch/map_editor/dialogs.rb:60 lib/deathmatch/map_editor/screen.rb:216 lib/deathmatch/settings.rb:297 lib/game_option_values.rb:99 lib/game_screen.rb:937 lib/game_surfaces/billiards_surface.rb:142 lib/game_surfaces/billiards_surface.rb:150 lib/game_surfaces/card_actions.rb:96 lib/game_surfaces/taboo_surface.rb:82 lib/game_surfaces/word_board.rb:106 lib/quiz_contributions/views.rb:24 lib/tournaments/draft_editor.rb:66 lib/tournaments/draft_preview.rb:171 lib/tournaments/draft_preview.rb:172 lib/tournaments/public_text.rb:101 lib/tournaments/public_text.rb:132 lib/tournaments/public_text.rb:133 lib/tournaments/tournament_setup_editor.rb:66 lib/tournaments/tournament_setup_editor.rb:85
 msgid "No"
 msgstr "Ne"
 
@@ -24651,7 +24675,7 @@ msgstr "Z tohoto přehledu se další přihláška neodešle."
 msgid "No game points can be earned in this category."
 msgstr "Za tuto kategorii už nelze získat body."
 
-#: __app.rb:2222 __app.rb:2223
+#: __app.rb:2230 __app.rb:2231
 msgid "No games have been played yet"
 msgstr "Zatím nebyla odehrána žádná partie"
 
@@ -24850,7 +24874,7 @@ msgstr "Bez bodů"
 msgid "No points yet."
 msgstr "Zatím žádné body."
 
-#: games/krowa_support/leaderboards.rb:217 games/krowa_support/leaderboards.rb:82
+#: games/krowa_support/leaderboards.rb:217 games/krowa_support/leaderboards.rb:82 lib/mania_pisania/survival_rankings_screen.rb:50
 msgid "No published results"
 msgstr "Žádné zveřejněné výsledky"
 
@@ -24925,7 +24949,7 @@ msgstr "Zatím nebyla umístěna žádná loď."
 msgid "No ship you still own fits from %{field}."
 msgstr "Od pole %{field} se nevejde žádná z vašich zbývajících lodí."
 
-#: lib/game_room_screens.rb:681 lib/game_room_ui.rb:365
+#: lib/game_room_screens.rb:689 lib/game_room_ui.rb:365
 msgid "No shortcuts are available on this screen."
 msgstr "Na této obrazovce nejsou dostupné žádné klávesové zkratky."
 
@@ -24953,7 +24977,7 @@ msgstr "Bez postupek; jedničky jsou nejvyšší esa"
 msgid "No straights; sixes high"
 msgstr "Bez postupek; šestky nejvyšší"
 
-#: games/french_tarot_support/french_tarot_table.rb:132
+#: games/french_tarot_support/french_tarot_table.rb:111
 msgid "No suit has been led yet."
 msgstr "Dosud nebyla vynesena žádná barva."
 
@@ -24961,7 +24985,7 @@ msgstr "Dosud nebyla vynesena žádná barva."
 msgid "No suit has been led."
 msgstr "Zatím nebyla vynesena žádná barva."
 
-#: __app.rb:3514
+#: __app.rb:3552
 msgid "No table preset is assigned to this shortcut."
 msgstr "K této zkratce není přiřazeno žádné přednastavení stolu."
 
@@ -25032,7 +25056,7 @@ msgctxt "categories"
 msgid "Non-alcoholic drink"
 msgstr "Nealkoholický nápoj"
 
-#: __app.rb:3960 lib/game_option_values.rb:105 lib/game_room_screens.rb:520 lib/mania_pisania/client.rb:361
+#: __app.rb:3998 lib/game_option_values.rb:105 lib/game_room_screens.rb:528 lib/mania_pisania/client.rb:365
 msgid "None"
 msgstr "Nikdo"
 
@@ -25171,7 +25195,7 @@ msgstr "Poznámka pro autora"
 msgid "Nothing changes hands until the recipient accepts. Both sides must still afford their payments and own the offered properties. Mortgaged properties and streets in a group with buildings cannot be traded. A bot may decline an apparently fair face-value purchase because the property completes or protects an important group; the printed price is not a promise that the owner will sell."
 msgstr ""
 
-#: lib/game_room_screens.rb:320
+#: lib/game_room_screens.rb:321
 msgid "Notification settings"
 msgstr "Nastavení oznámení"
 
@@ -25179,11 +25203,11 @@ msgstr "Nastavení oznámení"
 msgid "Notification settings now include a blacklist. Add a user name to hide ordinary invitations from that person, or remove it to see them again. Invitations to tournament matches are not blocked."
 msgstr "V nastavení oznámení je nově Černá listina. Přidejte uživatelské jméno, pokud nechcete vidět běžné pozvánky od daného člověka. Po odebrání jména se jeho pozvánky opět zobrazí. Pozvánky k turnajovým zápasům se neblokují."
 
-#: lib/game_room_screens.rb:340
+#: lib/game_room_screens.rb:341
 msgid "Notify me about games on public tables"
 msgstr "Upozorňovat mě na hry u veřejných stolů"
 
-#: lib/game_room_screens.rb:554
+#: lib/game_room_screens.rb:562
 msgid "Notify me about new tables only from contacts"
 msgstr "Upozorňovat na nové stoly pouze od kontaktů"
 
@@ -25245,7 +25269,7 @@ msgstr ""
 msgid "Number of question rounds (8 to 32)"
 msgstr "Počet kol s otázkou (8 až 32)"
 
-#: games/blackjack.rb:41 games/blackjack_dice.rb:48 games/darts.rb:57 games/dice_poker.rb:44 games/mania_pisania.rb:76
+#: games/blackjack.rb:41 games/blackjack_dice.rb:48 games/darts.rb:57 games/dice_poker.rb:44 games/mania_pisania.rb:78
 msgid "Number of rounds"
 msgstr "Počet kol"
 
@@ -25705,15 +25729,15 @@ msgstr ""
 msgid "Only the organizer can do this."
 msgstr "Tuto akci může provést pouze pořadatel."
 
-#: lib/mania_pisania/client.rb:311
+#: lib/mania_pisania/client.rb:315
 msgid "Only the solo player can save their private typing progress."
 msgstr "Soukromý postup může uložit jen samotný hráč sólo."
 
-#: __app.rb:2747
+#: __app.rb:2755
 msgid "Only the table master may change another user's role."
 msgstr "Roli jiné osoby může změnit pouze hostitel stolu."
 
-#: __app.rb:3851
+#: __app.rb:3889
 msgid "Only the table master may start a game."
 msgstr "Hru může zahájit pouze hostitel stolu."
 
@@ -25733,7 +25757,7 @@ msgstr ""
 msgid "Only the tricks promised beyond the first six earn contract points. If you make your contract, they are worth:"
 msgstr "Splněný závazek přináší body za slíbené zdvihy nad prvních šest:"
 
-#: __app.rb:1987 games/krowa_support/leaderboards.rb:342 games/krowa_support/leaderboards.rb:43 lib/darts/rankings/screen.rb:42 lib/game_room_screens.rb:111 lib/game_room_screens.rb:739 lib/game_statistics_screen.rb:17 lib/mania_pisania/client.rb:662 lib/quiz_contributions/views.rb:144 lib/recordings/ui.rb:242 lib/recordings/ui.rb:45 lib/sports_rankings/screen.rb:59
+#: __app.rb:1995 games/krowa_support/leaderboards.rb:342 games/krowa_support/leaderboards.rb:43 lib/darts/rankings/screen.rb:42 lib/game_room_screens.rb:111 lib/game_room_screens.rb:747 lib/game_statistics_screen.rb:17 lib/mania_pisania/client.rb:716 lib/mania_pisania/survival_rankings_screen.rb:31 lib/quiz_contributions/views.rb:144 lib/recordings/ui.rb:242 lib/recordings/ui.rb:45 lib/sports_rankings/screen.rb:59
 msgid "Open"
 msgstr "Otevřít"
 
@@ -25852,7 +25876,7 @@ msgstr "K otevření sázení je potřeba alespoň pár kluků."
 msgid "Opening the black chests!"
 msgstr "Otevíráme černé truhly!"
 
-#: __app.rb:3894
+#: __app.rb:3932
 msgid "Opening the current game"
 msgstr "Otevírání aktuální hry"
 
@@ -26419,7 +26443,7 @@ msgstr ""
 msgid "Password (optional)"
 msgstr "Heslo (nepovinné)"
 
-#: games/mania_pisania.rb:72
+#: games/mania_pisania.rb:74
 msgid "Paste a text"
 msgstr "Vložit text"
 
@@ -26655,7 +26679,7 @@ msgstr "Pigmenty"
 msgid "Pile: %{total}."
 msgstr "Hromádka: %{total}."
 
-#: games/krowa_support/leaderboards.rb:216 games/krowa_support/leaderboards.rb:307 games/krowa_support/leaderboards.rb:79 lib/darts/rankings/screen.rb:68 lib/tournaments/server_forfeit_screen.rb:81
+#: games/krowa_support/leaderboards.rb:216 games/krowa_support/leaderboards.rb:307 games/krowa_support/leaderboards.rb:79 lib/darts/rankings/screen.rb:68 lib/mania_pisania/survival_rankings_screen.rb:48 lib/tournaments/server_forfeit_screen.rb:81
 msgid "Place"
 msgstr "Pořadí"
 
@@ -26810,7 +26834,7 @@ msgstr "Hrát Darts pomocí myši nebo touchpadu"
 msgid "Play Mahjong Solitaire, Hong Kong, Riichi or MCR."
 msgstr "Zahraj si Mahjong solitaire, Hong Kong, Riichi nebo MCR."
 
-#: games/french_tarot_support/french_tarot_table.rb:169
+#: games/french_tarot_support/french_tarot_table.rb:148
 msgid "Play Misère without a Guard"
 msgstr "Hrát misère bez obrany"
 
@@ -26836,7 +26860,7 @@ msgstr "Abyste se rozjeli, zahrajte zelenou. Červená zastaví soupeře. Na ned
 msgid "Play a random two-player challenge against your opponent."
 msgstr "Zahrajte si náhodnou výzvu ve dvou s vybraným soupeřem."
 
-#: lib/game_room_screens.rb:367
+#: lib/game_room_screens.rb:374
 msgid "Play a sound for my turn outside the table window"
 msgstr ""
 
@@ -26866,6 +26890,10 @@ msgstr "Hraj karty, které mění společný součet, a snaž se udržet si žet
 
 msgid "Play continues only through the last seat in the current circuit. Anyone who has already played in that circuit does not get an extra turn. If the last player is the first to reach the limit, the game ends at the end of that very turn. The highest banked score wins. If two or more players share the highest score, the game ends in a draw."
 msgstr ""
+
+#: lib/game_room_screens.rb:353
+msgid "Play downloaded game soundtracks"
+msgstr "Přehrávat staženou hudbu do her"
 
 msgid "Play every card in your hand. Say Makao when one card remains; another player may catch an undeclared Makao before that player's next turn."
 msgstr ""
@@ -27006,7 +27034,7 @@ msgstr "Odehráno"
 msgid "Played words"
 msgstr "Zahraná slova"
 
-#: lib/darts/rankings/screen.rb:68 lib/sports_rankings/screen.rb:99
+#: lib/darts/rankings/screen.rb:68 lib/mania_pisania/survival_rankings_screen.rb:48 lib/sports_rankings/screen.rb:99
 msgid "Player"
 msgstr "Hráč"
 
@@ -27066,7 +27094,7 @@ msgstr ""
 msgid "Players and teams"
 msgstr "Hráči a týmy"
 
-#: games/base.rb:97
+#: games/base.rb:98
 msgid "Players cannot be replaced in a tournament with private hands. The same player can rejoin the table."
 msgstr "V turnaji se soukromými kartami nelze nahrazovat hráče. Stejný hráč se může ke stolu vrátit."
 
@@ -27101,7 +27129,7 @@ msgstr ""
 msgid "Players: %{count}"
 msgstr ""
 
-#: __app.rb:3961 lib/table_roster_reader.rb:69
+#: __app.rb:3999 lib/table_roster_reader.rb:69
 msgid "Players: %{players}."
 msgstr "Hráči: %{players}."
 
@@ -27394,7 +27422,7 @@ msgstr "Varianta pokeru"
 msgid "Poker's timed blind increases count active play, excluding breaks between hands and manual pauses."
 msgstr "Čas pro zvyšování blindů v Pokeru zahrnuje pouze samotnou hru. Přestávky mezi rozdáními ani ruční pozastavení se nezapočítávají."
 
-#: content/languages.rb:25 games/categories.rb:203 games/categories.rb:272 games/mania_pisania.rb:69
+#: content/languages.rb:25 games/categories.rb:203 games/categories.rb:272 games/mania_pisania.rb:71
 msgid "Polish"
 msgstr "Polština"
 
@@ -27544,7 +27572,7 @@ msgstr "Bank: %{amount}."
 msgid "Pot: %{chips} chips"
 msgstr "Bank: %{chips} žetonů"
 
-#: __app.rb:601 lib/game_room_screens.rb:104
+#: __app.rb:603 lib/game_room_screens.rb:104
 msgid "Power Games"
 msgstr "Power Games"
 
@@ -27552,7 +27580,7 @@ msgstr "Power Games"
 msgid "Power Games also ends the game automatically on threefold repetition, after 50 moves by each side without a pawn move or capture, and in the insufficient-material positions recognised by the program. You do not have to claim these draws. There is no chess clock or alternative chess variant in the current game."
 msgstr ""
 
-#: lib/game_room_screens.rb:493
+#: lib/game_room_screens.rb:501
 msgid "Power Games background"
 msgstr "Pozadí Power Games"
 
@@ -27701,7 +27729,7 @@ msgstr "Příprava hlášení otázky"
 msgid "Preparing round %{round}."
 msgstr "Příprava kola %{round}."
 
-#: __app.rb:1810 __app.rb:1844
+#: __app.rb:1818 __app.rb:1852
 msgid "Preparing saved game"
 msgstr "Příprava uložené hry"
 
@@ -27848,7 +27876,7 @@ msgstr "Na seznamu figurek stiskněte Enter, chcete-li hodit kostkou nebo vybrat
 msgid "Press Enter on the pawn list to roll. If exactly one pawn can move, it moves automatically. If several pawns can move, the list shows only those choices together with their destinations; use the Arrow keys and Enter to choose."
 msgstr "Stiskněte Enter v seznamu figurek a hoďte kostkou. Pokud se může pohnout právě jedna figurka, pohne se automaticky. Pokud se může pohnout více figurek, seznam zobrazí pouze tyto možnosti spolu s cílovými poli; vyberte šipkami a klávesou Enter."
 
-#: lib/game_room_screens.rb:653
+#: lib/game_room_screens.rb:661
 msgid "Press Enter to assign."
 msgstr "Pro přiřazení stiskněte Enter."
 
@@ -27860,7 +27888,7 @@ msgstr "Začněte stisknutím Enteru."
 msgid "Press Enter to bid."
 msgstr "Stiskněte Enter pro podání nabídky."
 
-#: lib/game_room_screens.rb:653
+#: lib/game_room_screens.rb:661
 msgid "Press Enter to edit."
 msgstr "Pro úpravu stiskněte Enter."
 
@@ -28101,7 +28129,7 @@ msgstr "Předchozí zdvih: %{cards}. Zdvih vzal %{seat}."
 msgid "Previous weapon"
 msgstr ""
 
-#: lib/game_room_screens.rb:376
+#: lib/game_room_screens.rb:383
 msgid "Primary interface language"
 msgstr "Hlavní jazyk rozhraní"
 
@@ -28252,7 +28280,7 @@ msgstr "Zveřejnění nebylo potvrzeno. Před dalším pokusem zkontrolujte Oper
 msgid "Publication not confirmed. This form cannot send again. Check the operation in the local test hub."
 msgstr ""
 
-#: __app.rb:3378
+#: __app.rb:3416
 msgid "Publication of your saved personal Darts records has been queued."
 msgstr "Zveřejnění uložených osobních rekordů v Dartsu bylo zařazeno do fronty."
 
@@ -28342,7 +28370,7 @@ msgstr ""
 msgid "Publishing also enrolls you as a participant. You can withdraw before the tournament starts."
 msgstr "Zveřejněním turnaje se do něj také přihlásíte. Před zahájením se můžete odhlásit."
 
-#: games/krowa_support/leaderboards.rb:93
+#: games/krowa_support/leaderboards.rb:93 lib/mania_pisania/client.rb:453
 msgid "Publishing result"
 msgstr "Zveřejňování výsledku"
 
@@ -28668,7 +28696,7 @@ msgstr "R: odmítněte příchozí nabídku."
 msgid "R: reload the selected firearm."
 msgstr ""
 
-#: __app.rb:541 lib/game_room_screens.rb:81
+#: __app.rb:543 lib/game_room_screens.rb:81
 msgid "README"
 msgstr "README"
 
@@ -28768,7 +28796,7 @@ msgstr ""
 msgid "Random word"
 msgstr "Náhodné slovo"
 
-#: games/mania_pisania.rb:67
+#: games/mania_pisania.rb:69
 msgid "Random words"
 msgstr "Náhodná slova"
 
@@ -28854,7 +28882,7 @@ msgstr "Přečíst směr tága"
 msgid "Read current position"
 msgstr "Přečíst aktuální polohu"
 
-#: games/french_tarot_support/french_tarot_table.rb:139
+#: games/french_tarot_support/french_tarot_table.rb:118
 msgid "Read deal progress"
 msgstr "Přečíst číslo rozdání"
 
@@ -28874,7 +28902,7 @@ msgstr ""
 msgid "Read health / toggle 3D sound"
 msgstr ""
 
-#: games/french_tarot_support/french_tarot_table.rb:150
+#: games/french_tarot_support/french_tarot_table.rb:129
 msgid "Read points from completed tricks"
 msgstr "Přečíst body z dokončených zdvihů"
 
@@ -28898,7 +28926,7 @@ msgstr "Přečíst sílu strku"
 msgid "Read submitted version"
 msgstr "Přečíst odeslanou verzi"
 
-#: lib/game_room_screens.rb:365
+#: lib/game_room_screens.rb:372
 msgid "Read table messages outside the table window"
 msgstr ""
 
@@ -28938,11 +28966,11 @@ msgstr "Nejprve si přečtěte pravidla a termíny. Tabem přejděte na Přihlá
 msgid "Read the selected current match first. Historical readback does not authorize a new declaration."
 msgstr ""
 
-#: __app.rb:2097 __app.rb:2102 lib/game_room_widget.rb:190 lib/game_room_widget.rb:207
+#: __app.rb:2105 __app.rb:2110 lib/game_room_widget.rb:190 lib/game_room_widget.rb:207
 msgid "Read the table participants"
 msgstr "Přečíst účastníky u stolu"
 
-#: __app.rb:2098 __app.rb:2101 lib/game_room_widget.rb:189 lib/game_room_widget.rb:208 lib/participant_menu.rb:24
+#: __app.rb:2106 __app.rb:2109 lib/game_room_widget.rb:189 lib/game_room_widget.rb:208 lib/participant_menu.rb:24
 msgid "Read the table variant and settings"
 msgstr "Přečíst variantu a nastavení stolu"
 
@@ -29304,7 +29332,7 @@ msgstr "Přihlášení je mimo povolený termín."
 msgid "Reject"
 msgstr "Odmítnout"
 
-#: __app.rb:3168 lib/game_room_screens.rb:140
+#: __app.rb:3176 lib/game_room_screens.rb:140
 msgid "Reject invitation"
 msgstr "Odmítněte pozvánku"
 
@@ -29320,7 +29348,7 @@ msgstr "Zamítnuto"
 msgid "Rejected or conflicting entry reports — announcements: %{announcements}; registrations: %{registrations}. These are not accepted entries."
 msgstr "Odmítnuté nebo konfliktní záznamy: oznámení %{announcements}, přihlášky %{registrations}. Nejsou započítány mezi přijaté záznamy."
 
-#: __app.rb:3132
+#: __app.rb:3140
 msgid "Rejecting invitation"
 msgstr "Odmítání pozvánky"
 
@@ -29490,7 +29518,7 @@ msgstr ""
 msgid "Removing a red light or the lack of an initial green light allows driving only if no other problem blocks it. Repairing a fuel, tire or accident problem still requires a green light unless you have Right of way. Other problems remain unchanged. Instant repair is not a safety or an immediate response to an attack: it grants no immunity, extra turn, or 100- or 300-point bonus."
 msgstr "Odstranění červené nebo chybějící počáteční zelené umožní jízdu pouze tehdy, nebrání-li jí jiný problém. Po odstranění problému s palivem, pneumatikou nebo nehodou je stále nutná zelená, pokud nemáte Přednost v jízdě. Ostatní problémy zůstávají beze změny. Okamžitá oprava není ochranná karta ani okamžitá reakce na útok: nedává imunitu, další tah ani bonus 100 či 300 bodů."
 
-#: __app.rb:2681
+#: __app.rb:2689
 msgid "Removing computer"
 msgstr "Odebírání počítačového hráče"
 
@@ -29759,7 +29787,7 @@ msgstr ""
 msgid "Result details"
 msgstr "Podrobnosti výsledku"
 
-#: games/krowa_support/leaderboards.rb:99
+#: games/krowa_support/leaderboards.rb:99 lib/mania_pisania/client.rb:456
 msgid "Result published."
 msgstr "Výsledek zveřejněn."
 
@@ -29775,7 +29803,7 @@ msgstr "Výsledky"
 msgid "Results — %{phase}"
 msgstr "Výsledky — %{phase}"
 
-#: __app.rb:1706 __app.rb:3965
+#: __app.rb:1714 __app.rb:4003
 msgid "Resume game"
 msgstr "Pokračovat ve hře"
 
@@ -29787,11 +29815,11 @@ msgstr ""
 msgid "Resume the game"
 msgstr "Obnovit hru"
 
-#: games/mania_pisania.rb:279
+#: games/mania_pisania.rb:290
 msgid "Resume typing without saving"
 msgstr "Pokračovat v psaní bez uložení"
 
-#: __app.rb:1929
+#: __app.rb:1937
 msgid "Resuming game"
 msgstr "Obnovování hry"
 
@@ -30417,7 +30445,7 @@ msgstr "Karty pro kolo %{round} rozdal %{dealer}. Součet hromádky je nula."
 msgid "Round %{round} was dealt. %{dealer} is the dealer."
 msgstr "Byly rozdány karty pro kolo %{round}. Rozdává hráč %{dealer}."
 
-#: games/mania_pisania.rb:169
+#: games/mania_pisania.rb:180
 msgid "Round %{round}."
 msgstr "Kolo %{round}."
 
@@ -30629,7 +30657,7 @@ msgstr "Pravidla a digitální úpravy"
 msgid "Rules for this game are not available in this version of ELTEN Game Room."
 msgstr "Pravidla této hry nejsou v této verzi ELTEN Game Room k dispozici."
 
-#: __app.rb:1582
+#: __app.rb:1590
 msgid "Rules for this game are not available in this version of Power Games."
 msgstr "Pravidla této hry nejsou v této verzi Power Games k dispozici."
 
@@ -30664,7 +30692,7 @@ msgstr "V Rummy se nyní po neplatné kombinaci automaticky zruší označení k
 msgid "Runs, sets and the position of a joker"
 msgstr ""
 
-#: content/languages.rb:16 games/mania_pisania.rb:69
+#: content/languages.rb:16 games/mania_pisania.rb:71
 msgid "Russian"
 msgstr "ruština"
 
@@ -30883,7 +30911,7 @@ msgstr "Sendvič"
 msgid "Sarajevo Railway Station"
 msgstr "Železniční stanice Sarajevo"
 
-#: games/krowa_support/client.rb:220 lib/audio_ball/settings.rb:24 lib/axel_pong/settings.rb:41 lib/darts/settings.rb:43 lib/deathmatch/map_editor/screen.rb:177 lib/deathmatch/settings.rb:90 lib/game_room_screens.rb:362 lib/mania_pisania/client.rb:363 lib/quiz_contributions/controller.rb:186 lib/quiz_contributions/views.rb:165
+#: games/krowa_support/client.rb:220 lib/audio_ball/settings.rb:24 lib/axel_pong/settings.rb:41 lib/darts/settings.rb:43 lib/deathmatch/map_editor/screen.rb:177 lib/deathmatch/settings.rb:90 lib/game_room_screens.rb:369 lib/mania_pisania/client.rb:367 lib/quiz_contributions/controller.rb:186 lib/quiz_contributions/views.rb:165
 msgid "Save"
 msgstr "Uložit"
 
@@ -30895,7 +30923,7 @@ msgstr "Hru Rummy ukládejte na začátku tahu, před dobráním karty nebo mani
 msgid "Save Taboo between turns, after the table master approves the review."
 msgstr "Taboo ukládejte mezi tahy, až hostitel stolu schválí hodnocení."
 
-#: __app.rb:4202
+#: __app.rb:4240
 msgid "Save changes"
 msgstr "Uložit změny"
 
@@ -30940,7 +30968,7 @@ msgstr ""
 msgid "Save partner"
 msgstr "Uložit partnera"
 
-#: __app.rb:3550
+#: __app.rb:3588
 msgid "Save preset"
 msgstr "Uložit předvolbu"
 
@@ -30960,7 +30988,7 @@ msgstr "Uložit partii a zavřít stůl"
 msgid "Save the game at the beginning of a trick, before any person has chosen a card."
 msgstr ""
 
-#: __app.rb:1649
+#: __app.rb:1657
 msgid "Save this game and close the table for everyone?"
 msgstr "Uložit tuto partii a zavřít stůl pro všechny?"
 
@@ -30968,7 +30996,7 @@ msgstr "Uložit tuto partii a zavřít stůl pro všechny?"
 msgid "Save this question for a report"
 msgstr "Uložit otázku k nahlášení"
 
-#: lib/mania_pisania/client.rb:316
+#: lib/mania_pisania/client.rb:320
 msgid "Save this solo game on your Elten account? The text \"%{title}\" will be included in a private archive."
 msgstr "Uložit tuto hru sólo na účet Eltenu? Text „%{title}“ bude součástí soukromého archivu."
 
@@ -30980,7 +31008,7 @@ msgstr "Uložit změny turnaje"
 msgid "Saved drafts"
 msgstr "Uložené koncepty"
 
-#: __app.rb:1703 __app.rb:533 lib/recordings/runtime.rb:65
+#: __app.rb:1711 __app.rb:535 lib/recordings/runtime.rb:65
 msgid "Saved games"
 msgstr "Uložené hry"
 
@@ -31028,7 +31056,7 @@ msgstr "Ukládání konceptu na účet"
 msgid "Saving editorial decision"
 msgstr "Ukládání rozhodnutí redakce"
 
-#: __app.rb:1651
+#: __app.rb:1659
 msgid "Saving game"
 msgstr "Ukládání hry"
 
@@ -31040,7 +31068,7 @@ msgstr "Ukládání je dostupné pouze ve variantách Závod a Věž slov."
 msgid "Saving is not supported for this game."
 msgstr "Tuto hru nelze uložit."
 
-#: __app.rb:3591
+#: __app.rb:3629
 msgid "Saving notification settings"
 msgstr "Ukládání nastavení oznámení"
 
@@ -31052,19 +31080,19 @@ msgstr "Ukládání otázky k nahlášení"
 msgid "Saving replay"
 msgstr "Ukládání záznamu"
 
-#: __app.rb:4289
+#: __app.rb:4327
 msgid "Saving sound settings"
 msgstr "Ukládání nastavení zvuku"
 
-#: __app.rb:1681
+#: __app.rb:1689
 msgid "Saving table history"
 msgstr "Ukládání historie stolu"
 
-#: __app.rb:4236 developer/entry.rb:40
+#: __app.rb:4274 developer/entry.rb:40
 msgid "Saving table settings"
 msgstr "Ukládání nastavení stolu"
 
-#: __app.rb:4065
+#: __app.rb:4103
 msgid "Saving teams"
 msgstr "Ukládání týmů"
 
@@ -31156,7 +31184,7 @@ msgstr "Scopone"
 msgid "Scopone: an empty table and larger hands instead of three-card deals"
 msgstr "Scopone: prázdný stůl a větší ruce místo rozdávání po třech kartách"
 
-#: lib/darts/rankings/screen.rb:68
+#: lib/darts/rankings/screen.rb:68 lib/mania_pisania/survival_rankings_screen.rb:48
 msgid "Score"
 msgstr "Skóre"
 
@@ -31200,7 +31228,7 @@ msgctxt "cat_head_tail"
 msgid "Score limit"
 msgstr "Bodový limit"
 
-#: games/french_tarot_support/french_tarot_table.rb:166
+#: games/french_tarot_support/french_tarot_table.rb:145
 msgid "Score limit (0 for no limit)"
 msgstr "Bodový limit (0 bez omezení)"
 
@@ -31243,7 +31271,7 @@ msgstr "Přidělit nula bodů"
 msgid "Score: %{own} to %{opponent}."
 msgstr "Skóre: %{own} ku %{opponent}."
 
-#: games/mania_pisania.rb:366
+#: games/mania_pisania.rb:391
 msgid "Score: %{score}; accuracy factor: %{accuracy} percent."
 msgstr "Skóre: %{score}; koeficient přesnosti: %{accuracy} procent."
 
@@ -31455,11 +31483,11 @@ msgstr "Označte alespoň jednu osobu."
 msgid "Select at least one word."
 msgstr "Označte alespoň jedno slovo."
 
-#: lib/game_room_screens.rb:499
+#: lib/game_room_screens.rb:507
 msgid "Select background audio or MIDI file"
 msgstr "Vyberte zvukový soubor pozadí nebo MIDI"
 
-#: lib/game_room_screens.rb:519
+#: lib/game_room_screens.rb:527
 msgid "Select background file: %{file}"
 msgstr "Vybrat soubor pozadí: %{file}"
 
@@ -31486,7 +31514,7 @@ msgstr "Vybrat další cílovou kouli"
 msgid "Select the previous object ball"
 msgstr "Vybrat předchozí cílovou kouli"
 
-#: lib/game_room_screens.rb:624
+#: lib/game_room_screens.rb:632
 msgid "Select this table shortcut for editing"
 msgstr "Vybrat tuto zkratku stolu k úpravě"
 
@@ -31601,7 +31629,7 @@ msgstr "Odeslání a odmítnutí pozvánek se zaznamenává do historie místnos
 msgid "Sending assessment"
 msgstr "Odesílání hodnocení"
 
-#: __app.rb:2550 lib/game_screen.rb:1447
+#: __app.rb:2558 lib/game_screen.rb:1447
 msgid "Sending chat message"
 msgstr "Odesílání zprávy do chatu"
 
@@ -31609,7 +31637,7 @@ msgstr "Odesílání zprávy do chatu"
 msgid "Sending has not been confirmed. Try again to check delivery; the file will not be sent twice."
 msgstr "Odeslání nebylo potvrzeno. Zkuste to znovu pro ověření doručení; soubor nebude odeslán dvakrát."
 
-#: __app.rb:1251 __app.rb:1890 __app.rb:2866 lib/tournaments/tournament_invite_picker.rb:47
+#: __app.rb:1259 __app.rb:1898 __app.rb:2874 lib/tournaments/tournament_invite_picker.rb:47
 msgid "Sending invitation"
 msgstr "Odesílání pozvánky"
 
@@ -31741,7 +31769,7 @@ msgstr ""
 msgid "Serving, scoring and winning"
 msgstr ""
 
-#: games/french_tarot_support/french_tarot_table.rb:183
+#: games/french_tarot_support/french_tarot_table.rb:162
 msgid "Set a deal limit or a score limit."
 msgstr "Nastavte počet rozdání nebo bodový limit."
 
@@ -31796,7 +31824,7 @@ msgstr "Počet setů potřebných k vítězství"
 msgid "Sets: %{own} to %{opponent}."
 msgstr "Sety: %{own} ku %{opponent}."
 
-#: __app.rb:539 lib/game_room_screens.rb:321
+#: __app.rb:541 lib/game_room_screens.rb:322
 msgid "Settings"
 msgstr "Nastavení"
 
@@ -31804,11 +31832,11 @@ msgstr "Nastavení"
 msgid "Settings changed. Preview the plan again before accepting."
 msgstr ""
 
-#: __app.rb:3618 lib/participant_menu.rb:296
+#: __app.rb:3656 lib/participant_menu.rb:296
 msgid "Settings saved."
 msgstr "Nastavení uloženo."
 
-#: __app.rb:3616
+#: __app.rb:3654
 msgid "Settings saved. Close ELTEN completely and start it again to apply the interface language preferences. Restarting with F12 does not reload Power Games."
 msgstr "Nastavení uloženo. Chcete-li použít nastavení jazyků rozhraní, ELTEN úplně ukončete a znovu spusťte. Restart klávesou F12 Power Games znovu nenačte."
 
@@ -32438,15 +32466,15 @@ msgstr ""
 msgid "Show Game Room on the ELTEN main screen"
 msgstr "Zobrazovat Game Room na hlavní obrazovce ELTEN"
 
-#: lib/game_room_screens.rb:350
+#: lib/game_room_screens.rb:357
 msgid "Show Power Games on the ELTEN main screen"
 msgstr "Zobrazovat Power Games na hlavní obrazovce ELTEN"
 
-#: lib/game_room_screens.rb:355
+#: lib/game_room_screens.rb:362
 msgid "Show full or unavailable tables"
 msgstr "Zobrazovat plné nebo nedostupné stoly"
 
-#: lib/game_room_screens.rb:543
+#: lib/game_room_screens.rb:551
 msgid "Show invitation notifications from"
 msgstr "Zobrazovat oznámení o pozvánkách od"
 
@@ -32454,7 +32482,7 @@ msgstr "Zobrazovat oznámení o pozvánkách od"
 msgid "Show matches"
 msgstr "Zobrazit zápasy"
 
-#: lib/game_room_screens.rb:359
+#: lib/game_room_screens.rb:366
 msgid "Show only tables created by contacts"
 msgstr "Zobrazovat pouze stoly vytvořené kontakty"
 
@@ -32866,7 +32894,7 @@ msgstr ""
 msgid "Sound training is available only at a one-player table."
 msgstr "Zvukový trénink je dostupný jen u stolu pro jednoho hráče."
 
-#: lib/game_room_screens.rb:320
+#: lib/game_room_screens.rb:321
 msgid "Sounds"
 msgstr "Zvuky"
 
@@ -33055,7 +33083,7 @@ msgstr "Mezerník: spustí zaměřování; po zvuku připravenosti provede hod."
 msgid "Spades"
 msgstr "Piky"
 
-#: games/base.rb:593
+#: games/base.rb:594
 msgctxt "Card suit"
 msgid "Spades"
 msgstr "Piky"
@@ -33066,7 +33094,7 @@ msgstr ""
 msgid "Spades is played by 3 to 6 players. Individual play is the default. Four players may form two teams of two. Six players may form three teams of two or two teams of three. At 3 and 5 players the game is individual."
 msgstr ""
 
-#: games/mania_pisania.rb:69
+#: games/mania_pisania.rb:71
 msgid "Spanish"
 msgstr "Španělština"
 
@@ -33258,7 +33286,7 @@ msgstr "Začít z dolního počátečního bodu"
 msgid "Start from the upper opening spot"
 msgstr "Začít z horního počátečního bodu"
 
-#: __app.rb:3974 games/krowa_support/presentation.rb:15 lib/game_layout.rb:189
+#: __app.rb:4012 games/krowa_support/presentation.rb:15 lib/game_layout.rb:189
 msgid "Start game"
 msgstr "Spusťte hru"
 
@@ -33282,7 +33310,7 @@ msgstr ""
 msgid "Start tournament"
 msgstr "Zahájit turnaj"
 
-#: lib/mania_pisania/client.rb:304
+#: lib/mania_pisania/client.rb:308
 msgid "Start typing before saving the game."
 msgstr "Před uložením začni psát."
 
@@ -33372,7 +33400,7 @@ msgstr "Počáteční počet žetonů musí být od 100 do 100000."
 msgid "Starting dice per player (1-5)"
 msgstr "Počáteční kostky na hráče (1–5)"
 
-#: __app.rb:3930
+#: __app.rb:3968
 msgid "Starting game"
 msgstr "Zahajování hry"
 
@@ -33409,7 +33437,7 @@ msgstr "Nádraží Gambir"
 msgid "Stasiun Hall Bandung"
 msgstr "Nádraží Hall Bandung"
 
-#: __app.rb:537 lib/game_statistics_screen.rb:16 lib/game_statistics_screen.rb:69
+#: __app.rb:539 lib/game_statistics_screen.rb:16 lib/game_statistics_screen.rb:69
 msgid "Statistics"
 msgstr "Statistiky"
 
@@ -33702,15 +33730,19 @@ msgstr ""
 msgid "Survival confirms a word automatically after its last correct character or braille cell: no Space is needed. Finish before the music ends. Easy, medium and hard recordings initially last about 16, 10.67 and 6.64 seconds. Each correct word speeds playback up by 2.5 percent and raises its pitch. Music expiry adds an error and moves to a new word without speeding up. A wrong key adds an error but keeps the current prefix. Space is ignored. Reading, spelling and muting do not pause this musical deadline; there is no additional inactivity timer."
 msgstr ""
 
-#: games/mania_pisania.rb:75
+#: games/mania_pisania.rb:77
 msgid "Survival difficulty"
 msgstr "Obtížnost přežití"
 
-#: games/generated/rulebooks/mania_pisania.rb:73 games/mania_pisania.rb:67
+#: lib/mania_pisania/survival_rankings_screen.rb:30 lib/mania_pisania/survival_rankings_screen.rb:49
+msgid "Survival leaderboards"
+msgstr "Žebříčky Přežití"
+
+#: games/generated/rulebooks/mania_pisania.rb:73 games/mania_pisania.rb:69
 msgid "Survival mode"
 msgstr "Režim přežití"
 
-#: lib/mania_pisania/client.rb:636
+#: lib/mania_pisania/client.rb:690
 msgid "Survival music is unavailable: %{reason}"
 msgstr "Hudba pro přežití není dostupná: %{reason}"
 
@@ -33893,11 +33925,11 @@ msgstr ""
 msgid "Table chat messages can now contain up to 2000 characters instead of 400."
 msgstr "Zprávy v chatu u stolu mohou mít až 2000 znaků místo dosavadních 400."
 
-#: __app.rb:1267
+#: __app.rb:1275
 msgid "Table creation is not confirmed. Check Operations; the table will not be created again automatically."
 msgstr "Vytvoření stolu není potvrzeno. Zkontrolujte Operace; stůl se znovu automaticky nevytvoří."
 
-#: __app.rb:1680
+#: __app.rb:1688
 msgid "Table history"
 msgstr "Historie stolu"
 
@@ -33925,11 +33957,11 @@ msgstr ""
 msgid "Table settings offer two pairs with four players, or teams of two or three with six. Partners take turns between opposing players and share captured cards, scopas and points. Each team counts as one side for every scoring rule."
 msgstr ""
 
-#: lib/game_room_screens.rb:614
+#: lib/game_room_screens.rb:622
 msgid "Table shortcuts"
 msgstr "Zkratky pro vytváření stolů"
 
-#: games/mania_pisania.rb:175
+#: games/mania_pisania.rb:186
 msgid "Table text: %{title}."
 msgstr "Text stolu: %{title}."
 
@@ -34131,7 +34163,7 @@ msgstr "Tým %{number}: %{score}"
 msgid "Team %{players}"
 msgstr "Tým %{players}"
 
-#: __app.rb:4039 lib/game_surfaces/deathmatch_surface.rb:502
+#: __app.rb:4077 lib/game_surfaces/deathmatch_surface.rb:502
 msgid "Team %{team}"
 msgstr "Tým %{team}"
 
@@ -34338,11 +34370,11 @@ msgstr ""
 msgid "Texas Hold'em: two cards and a shared board"
 msgstr ""
 
-#: games/mania_pisania.rb:71
+#: games/mania_pisania.rb:73
 msgid "Text"
 msgstr "Text"
 
-#: games/mania_pisania.rb:118 games/mania_pisania.rb:128
+#: games/mania_pisania.rb:120 games/mania_pisania.rb:130
 msgid "Text: %{title}; character count: %{count}"
 msgstr "Text: %{title}; počet znaků: %{count}"
 
@@ -34548,6 +34580,10 @@ msgstr ""
 #: games/generated/rulebooks/kosciane.rb:21
 msgid "The School section has a row for each value from one to six. To record a result, you need three dice of that value, counting any reserve you have built up. You must have at least one in the current roll. Score only the dice actually rolled. For example, four sixes score 24 and add one six to your reserve. Later, two sixes can use that reserve six to qualify, but still score only 12."
 msgstr ""
+
+#: lib/mania_pisania/survival_rankings_screen.rb:65
+msgid "The Survival leaderboard could not be loaded."
+msgstr "Žebříček Přežití se nepodařilo načíst."
 
 #: games/generated/rulebooks/jass.rb:15
 msgid "The Trumps variant offers four trump suits. Schieber also offers Obenabe and Undenufe, both without trumps. In Obenabe the highest card of the suit led wins and eights score eight. In Undenufe the lowest card wins; sixes score eleven, aces zero and eights eight. In either mode you must follow suit if possible."
@@ -34934,7 +34970,7 @@ msgstr "Hrací koule byla zahrána do bandy, které se dotýkala."
 msgid "The current game contains private data that cannot be transferred at this stage."
 msgstr "Aktuální hra obsahuje soukromá data, která v této fázi nelze předat."
 
-#: __app.rb:1310 lib/tournaments/server_schedule_overview.rb:311
+#: __app.rb:1318 lib/tournaments/server_schedule_overview.rb:311
 msgid "The current game history is unavailable. Join the table as an observer and try again. No forfeit was recorded."
 msgstr "Aktuální historie hry není dostupná. Připoj se ke stolu jako divák a zkus to znovu. Kontumace nebyla zapsána."
 
@@ -35057,7 +35093,7 @@ msgstr ""
 msgid "The default variant deals two private cards to each player. There are four betting rounds: before the flop, after the three-card flop, after the one-card turn, and after the one-card river. The five table cards are shared. At showdown choose the best five cards from the seven available: both, one or neither of your private cards may be used. The game announces each stage and newly exposed table cards."
 msgstr ""
 
-#: games/base.rb:218
+#: games/base.rb:219
 msgid "The delay belongs to the table and is preserved when a supported game is saved. It does not prevent permitted human actions while waiting. Near a turn deadline the wait is shortened so it cannot keep the bot from acting in time."
 msgstr "Prodleva je nastavením stolu a při uložení podporované hry se zachová. Během čekání nebrání povoleným akcím lidských hráčů. Blíží-li se konec časového limitu tahu, čekání se zkrátí, aby bot mohl včas provést tah."
 
@@ -35384,7 +35420,7 @@ msgstr ""
 msgid "The game announces when someone goes onto the barrel and records it in the history. S reads scores and marks the players currently on the barrel. Shift+S also tells you how many barrel chances they have left."
 msgstr ""
 
-#: __app.rb:3908
+#: __app.rb:3946
 msgid "The game cannot start until these players join the real-time session: %{players}."
 msgstr "Hru nelze zahájit, dokud se tito hráči nepřipojí k relaci v reálném čase: %{players}."
 
@@ -35395,7 +35431,7 @@ msgstr "Stav hry se změnil, než byla vaše akce přijata. Vyberte prosím znov
 msgid "The game could not be opened. Please try again."
 msgstr "Hru se nepodařilo otevřít. Zkuste to prosím znovu."
 
-#: __app.rb:1674
+#: __app.rb:1682
 msgid "The game could not be saved. The table was not closed by this operation."
 msgstr "Hru se nepodařilo uložit. Tato operace stůl nezavřela."
 
@@ -35406,7 +35442,7 @@ msgstr ""
 msgid "The game ended in a draw between %{players}."
 msgstr ""
 
-#: games/base.rb:547 games/base.rb:676 games/chess.rb:443 games/dealt_card_game.rb:186 games/mille_bornes/presentation.rb:125
+#: games/base.rb:548 games/base.rb:677 games/chess.rb:443 games/dealt_card_game.rb:186 games/mille_bornes/presentation.rb:125
 msgid "The game ended in a draw."
 msgstr "Hra skončila remízou."
 
@@ -35436,7 +35472,7 @@ msgstr ""
 msgid "The game field shows the dealer’s visible card above your hand and total. Press Space to draw a card or Enter to keep your total. In the extended variant, D doubles the original two-card hand and draws exactly one further card. P splits a matching-rank pair once into two hands. Each requires an additional stake. Split aces receive one card each and stop; split hands never earn the natural bonus. There is no insurance, surrender, resplitting or double after splitting."
 msgstr "V herním poli je nahoře odkrytá karta krupiéra a pod ní tvoje ruka se součtem. Mezerníkem dobereš kartu, Enterem zůstaneš na současném součtu. V rozšířené variantě klávesa D zdvojnásobí sázku na původní dvoukaretní ruku a dobere právě jednu další kartu. Klávesa P jednou rozdělí pár stejné hodnoty do dvou rukou. Obě možnosti vyžadují další sázku. Rozdělená esa dostanou po jedné kartě a tah tím končí; za rozdělené ruce se prémie za blackjack nevyplácí. Není tu pojištění, vzdání, opakované dělení ani zdvojnásobení po rozdělení."
 
-#: games/base.rb:447
+#: games/base.rb:448
 msgid "The game has already ended."
 msgstr "Hra již skončila."
 
@@ -35444,7 +35480,7 @@ msgstr "Hra již skončila."
 msgid "The game has already started."
 msgstr ""
 
-#: __app.rb:1660
+#: __app.rb:1668
 msgid "The game has been saved."
 msgstr "Partie byla uložena."
 
@@ -35455,7 +35491,7 @@ msgstr "Hra skončila. Herní desku si můžete dál prohlížet."
 msgid "The game includes the agreed international board list and a Polish board. Every board uses the same rules engine and differs only in names and presentation."
 msgstr ""
 
-#: games/base.rb:620 games/ludo.rb:418 games/ninety_nine.rb:948 games/scientific_war.rb:827
+#: games/base.rb:621 games/ludo.rb:418 games/ninety_nine.rb:948 games/scientific_war.rb:827
 msgid "The game is finished."
 msgstr "Hra skončila."
 
@@ -35478,6 +35514,10 @@ msgstr "Nastavení hry je neplatné."
 msgid "The game shows the cards to count. Press Enter and give their score. If your count is wrong, you receive no more than the correct score and your opponent receives the difference. The match ends as soon as either player reaches 121, including during play or counting."
 msgstr "Hra ukáže karty k počítání. Stiskni Enter a zadej skóre. Při chybě dostaneš nejvýše správné skóre a rozdíl získá soupeř. Hra končí ihned po dosažení 121 bodů, i během vykládání nebo počítání."
 
+#: __app.rb:3297
+msgid "The game soundtracks could not be downloaded. You can try again in Sound settings."
+msgstr "Hudbu do her se nepodařilo stáhnout. Můžete to zkusit znovu v nastavení zvuku."
+
 msgid "The game uses the standard 8 by 8 chessboard and the orthodox initial position. White moves first."
 msgstr ""
 
@@ -35485,7 +35525,7 @@ msgstr ""
 msgid "The game was interrupted because fewer than two participants remain."
 msgstr "Hra byla přerušena, protože zůstali méně než dva účastníci."
 
-#: __app.rb:1944
+#: __app.rb:1952
 msgid "The game was resumed, but its saved copy could not be deleted. Remove it from Saved games."
 msgstr "Hra byla obnovena, ale její uloženou kopii se nepodařilo smazat. Odstraňte ji ze seznamu uložených her."
 
@@ -35552,7 +35592,7 @@ msgstr ""
 msgid "The highest total of 21 or less wins. Each loser pays the difference between their total and the winner's in feathers. Going over 21 also costs one extra feather for each point over, paid to the game."
 msgstr ""
 
-#: __app.rb:1683
+#: __app.rb:1691
 msgid "The history has been added to Histories and replays."
 msgstr "Historie byla přidána do historie a záznamů."
 
@@ -35572,7 +35612,7 @@ msgstr "Hostitel stolu mění slovo. Pokusy i čas závodu se počítají znovu 
 msgid "The host chooses these settings before the race:"
 msgstr ""
 
-#: games/mania_pisania.rb:173
+#: games/mania_pisania.rb:184
 msgid "The host ended the match."
 msgstr "Hostitel ukončil zápas."
 
@@ -35865,7 +35905,7 @@ msgstr ""
 msgid "The map operation failed: %{reason}"
 msgstr ""
 
-#: __app.rb:1302
+#: __app.rb:1310
 msgid "The match changed. Review the updated consequences before confirming again."
 msgstr "Stav zápasu se změnil. Před dalším potvrzením si zkontroluj aktuální důsledky rozhodnutí."
 
@@ -36002,7 +36042,7 @@ msgstr "Úvodní strk musí zasáhnout červenou přímo."
 msgid "The opening shot uses the coloured ball from behind the home line at the left quarter. After hitting an object ball, either pot a ball, send three different object balls to cushions, or send two to cushions and an object ball across the centre line."
 msgstr ""
 
-#: __app.rb:1906 __app.rb:2883 __app.rb:3676 lib/game_room_widget.rb:251 lib/game_screen.rb:1782
+#: __app.rb:1914 __app.rb:2891 __app.rb:3714 lib/game_room_widget.rb:251 lib/game_screen.rb:1782
 msgid "The operation could not be completed. Please try again."
 msgstr "Operaci se nepodařilo dokončit. Zkuste to prosím znovu."
 
@@ -36318,7 +36358,7 @@ msgstr "Byl dosažen limit zvýšení pro toto sázkové kolo."
 msgid "The readiness revision changed. Check status before a new declaration."
 msgstr ""
 
-#: __app.rb:2068 __app.rb:3046 __app.rb:3074 __app.rb:3473
+#: __app.rb:2076 __app.rb:3054 __app.rb:3082 __app.rb:3511
 msgid "The real-time connection to this table could not be established. Please try again."
 msgstr "Nepodařilo se navázat spojení s tímto stolem v reálném čase. Zkuste to prosím znovu."
 
@@ -36382,7 +36422,7 @@ msgstr "Hlášení bylo odesláno, ale jeho kopii se nepodařilo odstranit z ode
 msgid "The required baulk crossing was not completed."
 msgstr "Nebylo provedeno požadované překročení čáry baulk."
 
-#: lib/mania_pisania/client.rb:472
+#: lib/mania_pisania/client.rb:526
 msgid "The restored private typing progress is unavailable."
 msgstr "Obnovený soukromý průběh psaní není dostupný."
 
@@ -36429,11 +36469,11 @@ msgstr "Stejné hodiny platí každý den. Pokud konec předchází začátku, j
 msgid "The saved draft is damaged."
 msgstr "Uložený koncept je poškozený."
 
-#: __app.rb:1917
+#: __app.rb:1925
 msgid "The saved game is no longer available."
 msgstr "Uložená hra již není dostupná."
 
-#: __app.rb:1727
+#: __app.rb:1735
 msgid "The saved game storage is damaged or incompatible."
 msgstr "Úložiště uložených her je poškozené nebo nekompatibilní."
 
@@ -36499,7 +36539,7 @@ msgstr "Cílové skóre musí být větší než nula."
 msgid "The score sheet is full."
 msgstr "Bodovací tabulka je plná."
 
-#: __app.rb:1309
+#: __app.rb:1317
 msgid "The scores from a completed round are unavailable. No forfeit was recorded."
 msgstr "Výsledky dokončeného kola nejsou dostupné. Kontumace nebyla zapsána."
 
@@ -36600,7 +36640,7 @@ msgstr "Vybrané otázky nebo slovník nejsou dostupné. Vyberte nainstalovanou 
 msgid "The selected text cannot be used. Check its characters and size before choosing it again."
 msgstr "Vybraný text nelze použít. Zkontroluj jeho znaky a velikost a vyber ho znovu."
 
-#: lib/mania_pisania/client.rb:139 lib/mania_pisania/client.rb:552 lib/mania_pisania/table_preparation.rb:42
+#: lib/mania_pisania/client.rb:142 lib/mania_pisania/client.rb:606 lib/mania_pisania/table_preparation.rb:42
 msgid "The selected text is no longer available on this computer. Choose it again in the table settings before starting."
 msgstr "Vybraný text už není v tomto počítači dostupný. Před začátkem ho znovu vyber v nastavení stolu."
 
@@ -36647,7 +36687,7 @@ msgstr "Server vyžaduje ověření oficiálním spouštěčem, které tato rela
 msgid "The server tournament test failed. No local fallback was used. Check Operations before repeating a write."
 msgstr "Serverový test turnaje selhal. Nebylo použito místní úložiště jako náhrada. Před opakováním zápisu zkontrolujte Operace."
 
-#: __app.rb:3787 lib/table_roster_reader.rb:79
+#: __app.rb:3825 lib/table_roster_reader.rb:79
 msgid "The settings of this table are not available."
 msgstr "Nastavení tohoto stolu není dostupné."
 
@@ -36676,7 +36716,7 @@ msgstr ""
 msgid "The ship does not fit there."
 msgstr "Loď se sem nevejde."
 
-#: lib/game_room_screens.rb:662
+#: lib/game_room_screens.rb:670
 msgid "The shortcut could not be saved. Please try again."
 msgstr "Klávesovou zkratku se nepodařilo uložit. Zkuste to prosím znovu."
 
@@ -36704,11 +36744,11 @@ msgstr "Není zde ruka krupiéra. Hráči se střídají v rozdávání. Po spol
 msgid "The soft nest looks like a good place for a nap."
 msgstr "Měkké hnízdo přímo láká ke zdřímnutí."
 
-#: __app.rb:4298
+#: __app.rb:4336
 msgid "The sound setting could not be saved."
 msgstr "Nastavení zvuku se nepodařilo uložit."
 
-#: __app.rb:4347 __app.rb:4352
+#: __app.rb:4385 __app.rb:4390
 msgid "The sound volume could not be saved."
 msgstr "Hlasitost zvuků se nepodařilo uložit."
 
@@ -36774,7 +36814,7 @@ msgstr ""
 msgid "The table and score use Power Games's normal session; movement uses Communications. During a human match, each player calculates their own flight and return locally. Lost or delayed paddle-position updates alone do not stop the ball. Serves, returns and misses travel separately in order. An actual connection failure pauses the rally; a replacement connection restarts the unfinished point with the confirmed score unchanged. Observers may listen but cannot control a paddle. Unfinished matches cannot currently be saved."
 msgstr ""
 
-#: __app.rb:4069 __app.rb:4221 __app.rb:4240 developer/entry.rb:36 developer/entry.rb:44
+#: __app.rb:4107 __app.rb:4259 __app.rb:4278 developer/entry.rb:36 developer/entry.rb:44
 msgid "The table changed while you were editing. Open its settings again."
 msgstr "Během úprav se stůl změnil. Otevřete jeho nastavení znovu."
 
@@ -36811,7 +36851,7 @@ msgstr ""
 msgid "The table form shows only settings relevant to the chosen variant. Number of letters is available in Random word and Race; Scoring criterion appears only in Race. Daily Krowa and Word Tower select their own lengths and hide both settings."
 msgstr ""
 
-#: __app.rb:1687
+#: __app.rb:1695
 msgid "The table history could not be saved."
 msgstr "Historii stolu se nepodařilo uložit."
 
@@ -36827,7 +36867,7 @@ msgstr "Hostitel stolu může pomocí Ctrl+Shift+P na svém jméně zvolit, zda 
 msgid "The table is empty."
 msgstr "Stůl je prázdný."
 
-#: __app.rb:1884
+#: __app.rb:1892
 msgid "The table is waiting for the original players. Start the game when everyone has joined."
 msgstr "U stolu se čeká na původní hráče. Až se všichni připojí, spusťte hru."
 
@@ -37008,7 +37048,7 @@ msgstr "Turnaj se změnil. Obnovte zobrazení a vyberte akci znovu."
 msgid "The tournament changed. Refresh its view before changing it again."
 msgstr "Turnaj se změnil. Před další úpravou obnov jeho zobrazení."
 
-#: __app.rb:1275 __app.rb:3923 lib/tournaments/public_text.rb:69
+#: __app.rb:1283 __app.rb:3961 lib/tournaments/public_text.rb:69
 msgid "The tournament deadline has passed. New matches cannot be started; games already in progress may finish."
 msgstr "Konečný termín turnaje uplynul. Nové zápasy nelze zahájit; rozehrané hry lze dokončit."
 
@@ -37105,7 +37145,7 @@ msgstr ""
 msgid "The upper-section bonus adds 35 points if the six upper rows total at least 63. It is enabled by default. You do not need three of each value separately: a strong result in Sixes can compensate for a weak result in Ones. Switching the bonus off leaves the rows themselves unchanged."
 msgstr ""
 
-#: __app.rb:3902 __app.rb:4057
+#: __app.rb:3940 __app.rb:4095
 msgid "The users at the table changed while teams were being selected. Please start again."
 msgstr "Během výběru týmů se změnilo složení uživatelů u stolu. Začněte prosím znovu."
 
@@ -37275,19 +37315,19 @@ msgstr "Na stole nejsou žádné kombinace."
 msgid "There are no non-empty answers to review"
 msgstr "Nejsou žádné neprázdné odpovědi k hodnocení"
 
-#: __app.rb:2855
+#: __app.rb:2863
 msgid "There are no online contacts available to invite."
 msgstr "Nejsou k dispozici žádné online kontakty, které lze pozvat."
 
-#: __app.rb:2855
+#: __app.rb:2863
 msgid "There are no online users available to invite."
 msgstr "Žádní online uživatelé nejsou k dispozici pro pozvání."
 
-#: __app.rb:2019
+#: __app.rb:2027
 msgid "There are no open tables for this game."
 msgstr "Pro tuto hru nejsou žádné otevřené stoly."
 
-#: __app.rb:1974
+#: __app.rb:1982
 msgid "There are no open tables."
 msgstr "Nejsou k dispozici žádné otevřené stoly."
 
@@ -37295,7 +37335,7 @@ msgstr "Nejsou k dispozici žádné otevřené stoly."
 msgid "There are no optional board sizes or alternative placement rules in this game. Either player can be a bot."
 msgstr ""
 
-#: __app.rb:2946
+#: __app.rb:2954
 msgid "There are no pending invitations."
 msgstr "Žádné nevyřízené pozvánky."
 
@@ -37351,14 +37391,14 @@ msgstr ""
 msgid "There is a short break before the next serve after an ordinary point, and a five-second break between sets. The game automatically announces the set number and who is serving. You do not need to request these announcements."
 msgstr ""
 
-#: __app.rb:4397
+#: __app.rb:4435
 msgid "There is currently %{current} user at the table."
 msgid_plural "There are currently %{current} users at the table."
 msgstr[0] "Aktuální počet uživatelů u stolu: %{current}."
 msgstr[1] "Aktuální počet uživatelů u stolu: %{current}."
 msgstr[2] "Aktuální počet uživatelů u stolu: %{current}."
 
-#: games/base.rb:621 games/board_game.rb:232
+#: games/base.rb:622 games/board_game.rb:232
 msgid "There is no active turn."
 msgstr "Právě není nikdo na tahu."
 
@@ -37444,7 +37484,7 @@ msgstr ""
 msgid "There is no trump suit."
 msgstr "Není určena žádná trumfová barva."
 
-#: __app.rb:2790
+#: __app.rb:2798
 msgid "There is nobody available to replace this player."
 msgstr "Není k dispozici nikdo, kdo by tohoto hráče nahradil."
 
@@ -37805,15 +37845,15 @@ msgstr ""
 msgid "This game does not provide a numeric score."
 msgstr "Tato hra neposkytuje číselné skóre."
 
-#: games/base.rb:89
+#: games/base.rb:90
 msgid "This game does not support computers."
 msgstr ""
 
-#: __app.rb:1308
+#: __app.rb:1316
 msgid "This game does not yet support removing a participant from a tournament match in progress. No result was recorded."
 msgstr "V této hře zatím nelze odebrat účastníka z probíhajícího turnajového zápasu. Výsledek nebyl uložen."
 
-#: games/base.rb:261
+#: games/base.rb:262
 msgid "This game has already finished."
 msgstr "Tato partie již skončila."
 
@@ -37821,7 +37861,7 @@ msgstr "Tato partie již skončila."
 msgid "This game is not supported by this version of ELTEN Game Room."
 msgstr "Tato verze ELTEN Game Room tuto hru nepodporuje."
 
-#: __app.rb:3867 __app.rb:4135 __app.rb:4387
+#: __app.rb:3905 __app.rb:4173 __app.rb:4425
 msgid "This game is not supported by this version of Power Games."
 msgstr "Tato verze Power Games tuto hru nepodporuje."
 
@@ -37833,7 +37873,7 @@ msgstr ""
 msgid "This game requires %{minimum} to %{maximum} players per match."
 msgstr ""
 
-#: __app.rb:4393
+#: __app.rb:4431
 msgid "This game requires exactly %{required} players."
 msgstr "Tato hra vyžaduje přesný počet hráčů: %{required}."
 
@@ -37841,7 +37881,7 @@ msgstr "Tato hra vyžaduje přesný počet hráčů: %{required}."
 msgid "This game requires exactly %{required} players. There are currently %{current} users at the table."
 msgstr "Tato hra vyžaduje přesný počet hráčů: %{required}. Aktuální počet uživatelů u stolu: %{current}."
 
-#: __app.rb:4395
+#: __app.rb:4433
 msgid "This game requires from %{minimum} to %{maximum} players."
 msgstr "Počet hráčů pro tuto hru musí být v rozmezí %{minimum} až %{maximum}."
 
@@ -37853,7 +37893,7 @@ msgstr "Počet hráčů pro tuto hru musí být v rozmezí %{minimum} až %{maxi
 msgid "This game uses virtual chips only. Place any number of bets within your balance before finishing your turn. Players bet in order; after everyone is ready, no further bets can be changed for this spin. The outcome comes from native server randomness, not the spinner’s choice."
 msgstr "Používají se pouze virtuální žetony. Hráči postupně uzavírají více sázek v mezích zůstatku. Po připravenosti všech již nelze sázky měnit. Výsledek losuje nativní server."
 
-#: __app.rb:1266
+#: __app.rb:1274
 msgid "This game variant requires a private table and is not supported by this server test."
 msgstr "Tato varianta hry vyžaduje soukromý stůl a v tomto serverovém testu není podporována."
 
@@ -37871,11 +37911,11 @@ msgstr ""
 msgid "This invitation expired. Choose Play to send a new one."
 msgstr "Platnost pozvánky vypršela. Zvolte Hrát a odešlete novou."
 
-#: __app.rb:3123 __app.rb:806
+#: __app.rb:3131 __app.rb:813
 msgid "This invitation has expired."
 msgstr "Platnost této pozvánky vypršela."
 
-#: __app.rb:2958 __app.rb:3026 __app.rb:3160
+#: __app.rb:2966 __app.rb:3034 __app.rb:3168
 msgid "This invitation is no longer available."
 msgstr "Tato pozvánka již není dostupná."
 
@@ -37915,7 +37955,7 @@ msgstr "Tuto hlášku nyní nelze ohlásit."
 msgid "This match has already been played."
 msgstr "Tento zápas už byl odehrán."
 
-#: __app.rb:1311
+#: __app.rb:1319
 msgid "This match has already been resolved."
 msgstr "Tento zápas už byl rozhodnut."
 
@@ -37923,15 +37963,15 @@ msgstr "Tento zápas už byl rozhodnut."
 msgid "This match has already finished."
 msgstr "Tento zápas již skončil."
 
-#: __app.rb:1265
+#: __app.rb:1273
 msgid "This match has unsupported player counts or team assignments for the selected game."
 msgstr "Tento zápas má počet hráčů nebo sestavy týmů nepodporované vybranou hrou."
 
-#: __app.rb:670 lib/tournaments/server_proposal_screen.rb:49
+#: __app.rb:677 lib/tournaments/server_proposal_screen.rb:49
 msgid "This match invitation is no longer available."
 msgstr "Tato pozvánka k zápasu už není platná."
 
-#: __app.rb:1307
+#: __app.rb:1315
 msgid "This match is still being played. A manual forfeit cannot interrupt it."
 msgstr "Tento zápas stále probíhá. Pořadatel ho nemůže přerušit kontumací."
 
@@ -37942,7 +37982,7 @@ msgstr "Tento rozpis zápasů byl načten ze serveru a ověřen podle aktuální
 msgid "This match proposal changed. Refresh before responding; no new opponent was accepted."
 msgstr "Nabídka zápasu se změnila. Před odpovědí obnovte stav; nový soupeř nebyl přijat."
 
-#: __app.rb:1263
+#: __app.rb:1271
 msgid "This match was started or its state is uncertain, so it cannot be started again. Use 'Check pending changes' in the tournament list to check any unconfirmed operation."
 msgstr "Tento zápas už začal nebo jeho stav není potvrzený, a proto ho nelze spustit znovu. V seznamu turnajů vyberte „Zkontrolovat nevyřízené změny“ a ověřte operace, jejichž provedení nebylo potvrzeno."
 
@@ -37968,7 +38008,7 @@ msgstr ""
 msgid "This move does not resolve the check on your king."
 msgstr "Tento tah neodstraňuje šach vašemu králi."
 
-#: games/base.rb:455 games/mexican_train.rb:141 games/mexican_train.rb:159 lib/game_surfaces/tile_hand.rb:232
+#: games/base.rb:456 games/mexican_train.rb:141 games/mexican_train.rb:159 lib/game_surfaces/tile_hand.rb:232
 msgid "This move is not available."
 msgstr "Tento tah není k dispozici."
 
@@ -38002,7 +38042,7 @@ msgstr "Tento test běžného stolu podporuje dva samostatné hráče. Stoly dvo
 msgid "This participant already has a partner."
 msgstr "Tento účastník už má spoluhráče."
 
-#: __app.rb:2797
+#: __app.rb:2805
 msgid "This participant cannot replace the selected player."
 msgstr "Tento účastník nemůže nahradit vybraného hráče."
 
@@ -38014,7 +38054,7 @@ msgstr "Toto pozvání do dvojice stále čeká na odpověď."
 msgid "This pawn cannot move after the current roll."
 msgstr "Po tomto hodu nelze touto figurkou táhnout."
 
-#: __app.rb:2748
+#: __app.rb:2756
 msgid "This person is no longer at the table. Their role was not changed."
 msgstr "Tato osoba už není u stolu. Její role se nezměnila."
 
@@ -38030,7 +38070,7 @@ msgstr "Na této platformě nelze místní čas bezpečně převést. Vyberte ji
 msgid "This player already has a partner. Refresh the list and choose a free player."
 msgstr ""
 
-#: __app.rb:2783
+#: __app.rb:2791
 msgid "This player is no longer at the table."
 msgstr "Tento hráč již není u stolu."
 
@@ -38038,7 +38078,7 @@ msgstr "Tento hráč již není u stolu."
 msgid "This poker deck and exchange setting support at most %{count} players."
 msgstr "Tento balíček a nastavení výměny podporují nejvýše %{count} hráčů."
 
-#: __app.rb:3519
+#: __app.rb:3557
 msgid "This preset needs updating. Check its game and options before creating a table."
 msgstr "Tuto předvolbu je třeba aktualizovat. Před vytvořením stolu zkontrolujte zvolenou hru a její nastavení."
 
@@ -38082,11 +38122,11 @@ msgstr "Záznam je pro přílohu zprávy příliš velký. Exportujte soubor a s
 msgid "This runtime cannot safely read local tournament test data."
 msgstr ""
 
-#: __app.rb:1798 __app.rb:1962
+#: __app.rb:1806 __app.rb:1970
 msgid "This saved game is not compatible with this version or is damaged."
 msgstr "Tato uložená hra není kompatibilní s touto verzí nebo je poškozená."
 
-#: __app.rb:1747
+#: __app.rb:1755
 msgid "This saved game needs %{count} seats, but tables support at most %{maximum}."
 msgstr "Tato uložená hra vyžaduje %{count} míst, ale stoly podporují nejvýše %{maximum}."
 
@@ -38124,7 +38164,7 @@ msgstr "Toto pole nemá list vlastnictví."
 msgid "This table already has a game. A forfeit cannot replace a game in progress or a finished result."
 msgstr "Na tomto stole již začala hra. Kontumační výhra nemůže nahradit probíhající hru ani uložený výsledek."
 
-#: __app.rb:3637 __app.rb:698
+#: __app.rb:3675 __app.rb:705
 msgid "This table announcement has expired or is no longer available."
 msgstr "Toto oznámení o stole vypršelo nebo již není dostupné."
 
@@ -38132,11 +38172,11 @@ msgstr "Toto oznámení o stole vypršelo nebo již není dostupné."
 msgid "This table has no pockets."
 msgstr "Tento stůl nemá kapsy."
 
-#: __app.rb:2082 __app.rb:2693 __app.rb:3034 __app.rb:3078 __app.rb:3087 __app.rb:3485
+#: __app.rb:2090 __app.rb:2701 __app.rb:3042 __app.rb:3086 __app.rb:3095 __app.rb:3523
 msgid "This table is full."
 msgstr "Tento stůl je plný."
 
-#: __app.rb:1876 __app.rb:1901 __app.rb:2085 __app.rb:2694 __app.rb:2889 __app.rb:3026 __app.rb:3078 __app.rb:3090 __app.rb:3487 __app.rb:3650 __app.rb:819 lib/game_table_background.rb:116 lib/table_roster_reader.rb:48
+#: __app.rb:1884 __app.rb:1909 __app.rb:2093 __app.rb:2702 __app.rb:2897 __app.rb:3034 __app.rb:3086 __app.rb:3098 __app.rb:3525 __app.rb:3688 __app.rb:826 lib/game_table_background.rb:116 lib/table_roster_reader.rb:48
 msgid "This table is no longer available."
 msgstr "Tento stůl již není k dispozici."
 
@@ -38176,11 +38216,11 @@ msgstr ""
 msgid "This tournament is no longer available."
 msgstr "Tento turnaj již není dostupný."
 
-#: __app.rb:1205 lib/tournaments/tournament_start_runtime.rb:115 lib/tournaments/tournament_start_runtime.rb:135 lib/tournaments/tournament_start_runtime.rb:190
+#: __app.rb:1213 lib/tournaments/tournament_start_runtime.rb:115 lib/tournaments/tournament_start_runtime.rb:135 lib/tournaments/tournament_start_runtime.rb:190
 msgid "This tournament notification is no longer available."
 msgstr "Toto oznámení o turnaji už není aktuální."
 
-#: games/base.rb:260
+#: games/base.rb:261
 msgid "This tournament uses private hands. Return to the same table to continue; saving to another table is unavailable."
 msgstr "V tomto turnaji jsou karty soukromé. Pokračovat můžete u stejného stolu; uložení pro obnovení u jiného stolu není možné."
 
@@ -38188,7 +38228,7 @@ msgstr "V tomto turnaji jsou karty soukromé. Pokračovat můžete u stejného s
 msgid "This trade is no longer valid. Check the player, properties and available cash."
 msgstr "Tento obchod již není platný. Zkontrolujte hráče, nemovitosti a dostupnou hotovost."
 
-#: __app.rb:2887
+#: __app.rb:2895
 msgid "This user is already at the table."
 msgstr "Tento uživatel už je u stolu."
 
@@ -38439,7 +38479,7 @@ msgstr "Čas vypršel."
 msgid "Time is up. The table master reviews this turn."
 msgstr "Čas vypršel. Hostitel stolu hodnotí tento tah."
 
-#: games/mania_pisania.rb:73
+#: games/mania_pisania.rb:75
 msgid "Time limit"
 msgstr "Časový limit"
 
@@ -38456,7 +38496,7 @@ msgctxt "Darts training"
 msgid "Time starts"
 msgstr "Čas běží"
 
-#: games/base.rb:216
+#: games/base.rb:217
 msgid "Time to follow a bot's move"
 msgstr "Čas na sledování tahu bota"
 
@@ -38561,7 +38601,7 @@ msgstr ""
 msgid "To use the new game rules, create a table in Game Room 2.0. All players need version 2.0 or later."
 msgstr "Chcete-li používat nová pravidla hry, vytvořte stůl v Game Room 2.0. Všichni hráči potřebují verzi 2.0 nebo novější."
 
-#: __app.rb:3859
+#: __app.rb:3897
 msgid "To use the new game rules, create a table in Power Games. All players need version 2.0 or later."
 msgstr "Chcete-li používat nová pravidla hry, vytvořte stůl v Power Games. Všichni hráči potřebují verzi 2.0 nebo novější."
 
@@ -38758,7 +38798,7 @@ msgstr "Formát turnaje"
 msgid "Tournament game result: %{id}"
 msgstr "Výsledek hry: turnaj %{id}"
 
-#: __app.rb:1663 __app.rb:1787 __app.rb:1951 lib/game_screen.rb:308
+#: __app.rb:1671 __app.rb:1795 __app.rb:1959 lib/game_screen.rb:308
 msgid "Tournament games cannot be saved or resumed from a saved game."
 msgstr "Turnajové hry nelze ukládat ani obnovovat z uložené hry."
 
@@ -38781,7 +38821,7 @@ msgstr "Seznam turnajů"
 msgid "Tournament list scope"
 msgstr "Zobrazení seznamu turnajů"
 
-#: __app.rb:3762 __app.rb:3766 lib/tournaments/server_proposal_screen.rb:27
+#: __app.rb:3800 __app.rb:3804 lib/tournaments/server_proposal_screen.rb:27
 msgid "Tournament match"
 msgstr "Turnajový zápas"
 
@@ -38845,7 +38885,7 @@ msgstr "Turnajové dvojice"
 msgid "Tournament participants and invitations are now managed from the participant list. Organizers can invite several online users or contacts at once; Ctrl+L shows pending and declined invitations."
 msgstr "Účastníci turnaje i pozvánky se nyní spravují v seznamu účastníků. Organizátor může najednou pozvat více lidí ze seznamu online uživatelů nebo kontaktů; Ctrl+L zobrazí čekající a odmítnuté pozvánky."
 
-#: __app.rb:1193 lib/tournaments/tournament_start_runtime.rb:137
+#: __app.rb:1201 lib/tournaments/tournament_start_runtime.rb:137
 msgid "Tournament partnership"
 msgstr "Dvojice v turnaji"
 
@@ -38921,11 +38961,11 @@ msgstr "Vytvoření stolu: turnaj %{id}"
 msgid "Tournament table link: %{id}"
 msgstr "Propojení stolu: turnaj %{id}"
 
-#: __app.rb:1269 __app.rb:1312 __app.rb:1329 __app.rb:1666 __app.rb:1790 __app.rb:1954 __app.rb:3919
+#: __app.rb:1277 __app.rb:1320 __app.rb:1337 __app.rb:1674 __app.rb:1798 __app.rb:1962 __app.rb:3957
 msgid "Tournament table operation blocked: %{reason}"
 msgstr "Operace turnajového stolu zablokována: %{reason}"
 
-#: __app.rb:1277 __app.rb:1317 __app.rb:1333 __app.rb:1670 __app.rb:1794 __app.rb:1958
+#: __app.rb:1285 __app.rb:1325 __app.rb:1341 __app.rb:1678 __app.rb:1802 __app.rb:1966
 msgid "Tournament table or result not confirmed. Check Operations before trying again."
 msgstr "Turnajový stůl nebo výsledek není potvrzen. Před dalším pokusem zkontrolujte Operace."
 
@@ -38945,7 +38985,7 @@ msgstr "Turnaj byl aktualizován."
 msgid "Tournament winner: %{player}"
 msgstr "Vítěz turnaje: %{player}"
 
-#: __app.rb:534 lib/game_room_ui.rb:156 lib/game_room_ui.rb:362 lib/game_room_widget.rb:200 lib/game_room_widget.rb:206 lib/tournaments/public_screen.rb:181 lib/tournaments/public_screen.rb:65 lib/tournaments/server_workspace.rb:775
+#: __app.rb:536 lib/game_room_ui.rb:156 lib/game_room_ui.rb:362 lib/game_room_widget.rb:200 lib/game_room_widget.rb:206 lib/tournaments/public_screen.rb:181 lib/tournaments/public_screen.rb:65 lib/tournaments/server_workspace.rb:775
 msgid "Tournaments"
 msgstr "Turnaje"
 
@@ -39052,7 +39092,7 @@ msgstr ""
 msgid "Tricks: %{tricks}."
 msgstr "Zdvihy: %{tricks}."
 
-#: games/french_tarot_support/french_tarot_table.rb:443
+#: games/french_tarot_support/french_tarot_table.rb:450
 msgid "Trump %{rank}"
 msgstr "Trumf %{rank}"
 
@@ -39060,7 +39100,7 @@ msgstr "Trumf %{rank}"
 msgid "Trump: %{suit}."
 msgstr "Trumf: %{suit}."
 
-#: games/french_tarot_support/french_tarot_table.rb:310
+#: games/french_tarot_support/french_tarot_table.rb:317
 msgctxt "Card suit"
 msgid "Trumps"
 msgstr "Trumfy"
@@ -39408,7 +39448,7 @@ msgstr "Na dvojky a trojky lze vzájemně navazovat"
 msgid "Twos, threes, fours and kings"
 msgstr ""
 
-#: __app.rb:2451 lib/game_screen/input.rb:434
+#: __app.rb:2459 lib/game_screen/input.rb:434
 msgid "Type a chat message first."
 msgstr "Nejprve napište zprávu do chatu."
 
@@ -39521,7 +39561,7 @@ msgstr "Mánie psaní"
 msgid "Typing Mania helps you practise speed and accuracy. Play alone or with up to seven other people. In the default Free typing game, everyone copies the same text and competes on typing speed adjusted for errors."
 msgstr ""
 
-#: games/mania_pisania.rb:138
+#: games/mania_pisania.rb:145
 msgid "Typing Mania settings"
 msgstr "Nastavení Mánie psaní"
 
@@ -39529,7 +39569,7 @@ msgstr "Nastavení Mánie psaní"
 msgid "Typing echo controls what the game reads aloud as you type."
 msgstr ""
 
-#: lib/mania_pisania/client.rb:362
+#: lib/mania_pisania/client.rb:366
 msgid "Typing echo during the game"
 msgstr "Odezva psaní ve hře"
 
@@ -39537,19 +39577,19 @@ msgstr "Odezva psaní ve hře"
 msgid "Typing echo now works with Braille input in Typoholism. An incomplete Braille prefix no longer ends the attempt."
 msgstr "Odezva psaní v Psanománii nyní funguje i při zadávání braillem. Neúplný braillský zápis už neukončí celý pokus."
 
-#: games/mania_pisania.rb:336
+#: games/mania_pisania.rb:347
 msgid "Typing finished."
 msgstr "Psaní dokončeno."
 
-#: lib/mania_pisania/client.rb:321
+#: lib/mania_pisania/client.rb:325
 msgid "Typing has not started."
 msgstr "Psaní ještě nezačalo."
 
-#: games/mania_pisania.rb:176
+#: games/mania_pisania.rb:187
 msgid "Typing is paused while the game is being saved."
 msgstr "Psaní je během ukládání pozastaveno."
 
-#: games/mania_pisania.rb:177
+#: games/mania_pisania.rb:188
 msgid "Typing resumed."
 msgstr "Psaní pokračuje."
 
@@ -39557,7 +39597,7 @@ msgstr "Psaní pokračuje."
 msgid "Typing status"
 msgstr "Stav psaní"
 
-#: games/mania_pisania.rb:66
+#: games/mania_pisania.rb:68
 msgid "Typing variant"
 msgstr "Varianta psaní"
 
@@ -39821,11 +39861,11 @@ msgstr ""
 msgid "Until that first meld is accepted, you cannot draw from the discard pile, add to existing combinations, recover jokers or take and merge combinations. Once you have opened, you may use other players' combinations as well as your own. This permission resets with the next round."
 msgstr ""
 
-#: games/mania_pisania.rb:76
+#: games/mania_pisania.rb:78
 msgid "Until the host ends the match"
 msgstr "Dokud hostitel neukončí zápas"
 
-#: games/mania_pisania.rb:73
+#: games/mania_pisania.rb:75
 msgid "Until the text ends"
 msgstr "Do konce textu"
 
@@ -39929,7 +39969,7 @@ msgstr "Aktualizace zobrazovaného jména"
 msgid "Updating game"
 msgstr "Aktualizace hry"
 
-#: __app.rb:1948 __app.rb:2319 __app.rb:2570 __app.rb:2579 __app.rb:2590 __app.rb:2753 __app.rb:2802 __app.rb:4044 __app.rb:4053 __app.rb:4199 __app.rb:4217 __app.rb:4259 developer/entry.rb:26 lib/game_screen.rb:1222 lib/game_screen/input.rb:599
+#: __app.rb:1956 __app.rb:2327 __app.rb:2578 __app.rb:2587 __app.rb:2598 __app.rb:2761 __app.rb:2810 __app.rb:4082 __app.rb:4091 __app.rb:4237 __app.rb:4255 __app.rb:4297 developer/entry.rb:26 lib/game_screen.rb:1222 lib/game_screen/input.rb:599
 msgid "Updating table"
 msgstr "Aktualizace stolu"
 
@@ -39943,7 +39983,7 @@ msgstr "Horní část: %{points} z 63."
 msgid "Upper-section bonus: %{points}."
 msgstr "Bonus za horní část: %{points}."
 
-#: lib/game_room_screens.rb:562
+#: lib/game_room_screens.rb:570
 msgid "Use 3D sound (HRTF) to hear other players around the table"
 msgstr "Používat 3D zvuk (HRTF) a slyšet ostatní hráče kolem stolu"
 
@@ -39967,7 +40007,7 @@ msgstr ""
 msgid "Use Ctrl+Comma and Ctrl+Period for the previous and next entry in the selected history category; Ctrl+Shift+Comma and Ctrl+Shift+Period change the category. Ctrl+Home and Ctrl+End read its first and last entry. These shortcuts leave normal editing intact in chat. New history entries preserve your reading position and selection."
 msgstr "Ctrl+čárka a Ctrl+tečka přečtou předchozí a následující záznam ve vybrané kategorii historie; Ctrl+Shift+čárka a Ctrl+Shift+tečka mění kategorii. Ctrl+Home a Ctrl+End přečtou její první a poslední záznam. Tyto zkratky nenarušují běžné úpravy textu v chatu. Nové záznamy historie zachovávají pozici čtení i výběr."
 
-#: lib/mania_pisania/client.rb:361
+#: lib/mania_pisania/client.rb:365
 msgid "Use Elten setting"
 msgstr "Použít nastavení Eltenu"
 
@@ -40176,7 +40216,7 @@ msgstr "Uživatelé u stolu (%{count})"
 msgid "Users at the table. %{name}; %{game}; host: %{owner}; %{count}/%{maximum}"
 msgstr "Uživatelé u stolu. %{name}; %{game}; hostitel stolu: %{owner}; %{count}/%{maximum}"
 
-#: __app.rb:3771
+#: __app.rb:3809
 msgid "Users at the table. %{status}; %{name}; %{game}; host: %{owner}; %{count}/%{maximum}"
 msgstr "Uživatelé u stolu. %{status}; %{name}; %{game}; hostitel stolu: %{owner}; %{count}/%{maximum}"
 
@@ -40566,7 +40606,7 @@ msgstr "Počkejte na svůj tah."
 msgid "Wait until the auction ends before saving the game."
 msgstr "Před uložením partie počkejte na konec dražby."
 
-#: games/base.rb:104 games/mania_pisania.rb:58
+#: games/base.rb:105 games/mania_pisania.rb:60
 msgid "Wait until the current game has finished before changing its controller."
 msgstr "Před změnou správce počkejte na dokončení aktuální hry."
 
@@ -40628,7 +40668,7 @@ msgstr "Čekání na souhlas všech účastníků zápasu"
 msgid "Waiting for all players to accept."
 msgstr "Čekání na souhlas všech hráčů."
 
-#: games/mania_pisania.rb:289
+#: games/mania_pisania.rb:300
 msgid "Waiting for all players to confirm their progress for the save."
 msgstr "Čekání na potvrzení postupu všech hráčů k uložení."
 
@@ -40715,7 +40755,7 @@ msgstr "Čeká se na popisujícího hráče."
 msgid "Waiting for the game to start"
 msgstr "Čekání na zahájení hry"
 
-#: games/mania_pisania.rb:287
+#: games/mania_pisania.rb:298
 msgid "Waiting for the host to share the table text."
 msgstr "Čekání, až hostitel nasdílí text stolu."
 
@@ -40735,7 +40775,7 @@ msgstr ""
 msgid "Waiting for the next round"
 msgstr "Čekání na další kolo"
 
-#: games/base.rb:451
+#: games/base.rb:452
 msgid "Waiting for the next round."
 msgstr "Přestávka před dalším kolem."
 
@@ -40755,7 +40795,7 @@ msgstr "Čekání na druhého hráče"
 msgid "Waiting for the other players"
 msgstr "Čekání na ostatní hráče"
 
-#: games/mania_pisania.rb:293
+#: games/mania_pisania.rb:304
 msgid "Waiting for the other players or the next round."
 msgstr "Čeká se na ostatní hráče nebo další kolo."
 
@@ -40779,7 +40819,7 @@ msgstr ""
 msgid "Waiting for the private solution."
 msgstr "Čekání na soukromé předání řešení."
 
-#: __app.rb:1926
+#: __app.rb:1934
 msgid "Waiting for these players: %{players}."
 msgstr "Čeká se na tyto hráče: %{players}."
 
@@ -40956,7 +40996,7 @@ msgstr ""
 msgid "What your card will do"
 msgstr ""
 
-#: __app.rb:542 lib/game_room_screens.rb:63
+#: __app.rb:544 lib/game_room_screens.rb:63
 msgid "What's new"
 msgstr "Co je nového"
 
@@ -41326,7 +41366,7 @@ msgstr ""
 msgid "Wide lily leaves float on the water."
 msgstr "Na vodě plavou široké listy leknínů."
 
-#: lib/game_room_screens.rb:320
+#: lib/game_room_screens.rb:321
 msgid "Widget"
 msgstr "Widget"
 
@@ -41641,7 +41681,7 @@ msgstr "Slovní herní deska"
 msgid "Word definition"
 msgstr "Definice slova"
 
-#: games/mania_pisania.rb:68
+#: games/mania_pisania.rb:70
 msgid "Word language"
 msgstr "Jazyk slov"
 
@@ -41673,14 +41713,14 @@ msgstr "Slovo: %{word}."
 msgid "Wording or spelling"
 msgstr "Formulace nebo pravopis"
 
-#: lib/mania_pisania/client.rb:361
+#: lib/mania_pisania/client.rb:365
 msgid "Words"
 msgstr "Slova"
 
 msgid "Words for the drawn letter"
 msgstr ""
 
-#: lib/mania_pisania/client.rb:283
+#: lib/mania_pisania/client.rb:287
 msgid "Words: %{words}. Errors: %{errors}. WPM: %{wpm}."
 msgstr "Slova: %{words}. Chyby: %{errors}. Slov za minutu: %{wpm}."
 
@@ -41700,7 +41740,11 @@ msgstr ""
 msgid "Work out the given addition, subtraction, multiplication or division. Type the result and press Enter. Divisions have whole-number answers."
 msgstr ""
 
-#: games/mania_pisania.rb:72
+#: __app.rb:3277
+msgid "Would you like to download the optional game soundtracks (about 84 MB)?"
+msgstr "Chcete stáhnout volitelnou hudbu do her (asi 84 MB)?"
+
+#: games/mania_pisania.rb:74
 msgid "Write your own text (solo only)"
 msgstr "Psát vlastní text (pouze samostatně)"
 
@@ -41714,7 +41758,7 @@ msgstr "Psaní svisle."
 msgid "Writing without a source text is available only in solo Free typing. Finish typing ends an unlimited session. Word variants offer a fixed number of rounds or a match the host ends between rounds. Joining, invitations, observers, chat and history use the shared PowerGames table."
 msgstr ""
 
-#: games/mania_pisania.rb:143
+#: games/mania_pisania.rb:150
 msgid "Writing without a source text is available only when playing alone. Choose a shared text for multiplayer."
 msgstr "Psaní bez předlohy je dostupné pouze sólo. Pro více hráčů vyber sdílený text."
 
@@ -41809,7 +41853,7 @@ msgstr "Rok"
 msgid "Yellowbelly die"
 msgstr "Zbabělá kostka"
 
-#: __app.rb:2619 games/mahjong_support/options.rb:28 lib/deathmatch/map_editor/dialogs.rb:60 lib/deathmatch/map_editor/screen.rb:216 lib/deathmatch/settings.rb:297 lib/game_option_values.rb:99 lib/game_screen.rb:937 lib/game_surfaces/billiards_surface.rb:142 lib/game_surfaces/billiards_surface.rb:150 lib/game_surfaces/card_actions.rb:96 lib/game_surfaces/taboo_surface.rb:82 lib/game_surfaces/word_board.rb:106 lib/quiz_contributions/views.rb:24 lib/tournaments/draft_editor.rb:66 lib/tournaments/draft_preview.rb:171 lib/tournaments/public_text.rb:101 lib/tournaments/public_text.rb:132 lib/tournaments/public_text.rb:133 lib/tournaments/tournament_setup_editor.rb:66 lib/tournaments/tournament_setup_editor.rb:85
+#: __app.rb:2627 games/mahjong_support/options.rb:28 lib/deathmatch/map_editor/dialogs.rb:60 lib/deathmatch/map_editor/screen.rb:216 lib/deathmatch/settings.rb:297 lib/game_option_values.rb:99 lib/game_screen.rb:937 lib/game_surfaces/billiards_surface.rb:142 lib/game_surfaces/billiards_surface.rb:150 lib/game_surfaces/card_actions.rb:96 lib/game_surfaces/taboo_surface.rb:82 lib/game_surfaces/word_board.rb:106 lib/quiz_contributions/views.rb:24 lib/tournaments/draft_editor.rb:66 lib/tournaments/draft_preview.rb:171 lib/tournaments/public_text.rb:101 lib/tournaments/public_text.rb:132 lib/tournaments/public_text.rb:133 lib/tournaments/tournament_setup_editor.rb:66 lib/tournaments/tournament_setup_editor.rb:85
 msgid "Yes"
 msgstr "Ano"
 
@@ -41833,15 +41877,15 @@ msgstr "Odpověděli jste nesprávně."
 msgid "You are already at a table."
 msgstr "Již jste u stolu."
 
-#: __app.rb:1766 __app.rb:1780 __app.rb:2078 __app.rb:3093 __app.rb:3482
+#: __app.rb:1774 __app.rb:1788 __app.rb:2086 __app.rb:3101 __app.rb:3520
 msgid "You are already at another table."
 msgstr "Už jste u jiného stolu."
 
-#: __app.rb:3044
+#: __app.rb:3052
 msgid "You are already at this table."
 msgstr "U tohoto stolu již jste."
 
-#: games/base.rb:383 games/bridge/presentation.rb:42
+#: games/base.rb:384 games/bridge/presentation.rb:42
 msgid "You are bidding."
 msgstr "Jste na řadě s nabídkou."
 
@@ -41913,7 +41957,7 @@ msgstr ""
 msgid "You are registered"
 msgstr "Jste přihlášeni"
 
-#: games/base.rb:390
+#: games/base.rb:391
 msgid "You are reviewing the answers."
 msgstr "Hodnotíte odpovědi."
 
@@ -42198,7 +42242,7 @@ msgstr ""
 msgid "You chose %{card}."
 msgstr ""
 
-#: __app.rb:1627
+#: __app.rb:1635
 msgid "You created a room."
 msgstr "Vytvořili jste místnost."
 
@@ -42374,7 +42418,7 @@ msgstr "Nemáš dost bodů na vyšší nabídku."
 msgid "You have no properties available to mortgage now."
 msgstr "Nyní nemáte žádné nemovitosti, které můžete zastavit."
 
-#: __app.rb:1696
+#: __app.rb:1704
 msgid "You have no saved games."
 msgstr "Nemáte žádné uložené hry."
 
@@ -42425,7 +42469,7 @@ msgstr ""
 msgid "You hold your cards in your hand and choose which one to play. The cards in your hand are always listed from the lowest to the highest, with the joker last. The cards you win go to a separate pile."
 msgstr ""
 
-#: __app.rb:3203
+#: __app.rb:3211
 msgid "You joined %{player}'s room."
 msgstr "Nyní jste v místnosti hráče %{player}."
 
@@ -42514,11 +42558,11 @@ msgstr "Musíte uzavřít dvojitý kámen %{number} na vlaku hráče %{player}."
 msgid "You must cover double %{number} on the Mexican train."
 msgstr "Musíte uzavřít dvojitý kámen %{number} na mexickém vlaku."
 
-#: games/french_tarot_support/french_tarot_table.rb:273
+#: games/french_tarot_support/french_tarot_table.rb:280
 msgid "You must follow %{suit}."
 msgstr "Musíte přiznat barvu %{suit}."
 
-#: games/french_tarot_support/french_tarot_table.rb:196 games/tysiac.rb:530
+#: games/french_tarot_support/french_tarot_table.rb:175 games/tysiac.rb:530
 msgid "You must follow suit or play a trump when required."
 msgstr "Musíte přiznat barvu, nebo pokud to pravidla vyžadují, zahrát trumf."
 
@@ -42545,11 +42589,11 @@ msgstr ""
 msgid "You must play a higher trump."
 msgstr "Musíš přebít vyšším trumfem."
 
-#: games/french_tarot_support/french_tarot_table.rb:277
+#: games/french_tarot_support/french_tarot_table.rb:284
 msgid "You must play a trump higher than %{rank}."
 msgstr "Musíte zahrát trumf vyšší než %{rank}."
 
-#: games/belote_support/belote_table.rb:101 games/french_tarot_support/french_tarot_table.rb:279
+#: games/belote_support/belote_table.rb:101 games/french_tarot_support/french_tarot_table.rb:286
 msgid "You must play a trump."
 msgstr "Musíte zahrát trumf."
 
@@ -42704,11 +42748,11 @@ msgstr "Přijdete o všechny získané prémie (%{points} b.)."
 msgid "You will not be able to earn any more bonuses in this game."
 msgstr "V této hře už nebudete moci získat žádné další prémie."
 
-#: __app.rb:2743
+#: __app.rb:2751
 msgid "You will observe the next game."
 msgstr "Příští hru budete sledovat jako divák."
 
-#: __app.rb:2743
+#: __app.rb:2751
 msgid "You will play in the next game."
 msgstr "Budete hrát v příští hře."
 
@@ -42766,7 +42810,7 @@ msgstr "Vaše figura %{piece} na poli %{field} nemá v této pozici žádný pov
 msgid "Your Pong settings"
 msgstr ""
 
-#: games/base.rb:453
+#: games/base.rb:454
 msgid "Your answer could not be saved on this device and was not sent. Please try again."
 msgstr "Vaši odpověď se nepodařilo uložit na tomto zařízení a nebyla odeslána. Zkuste to znovu."
 
@@ -43829,7 +43873,7 @@ msgstr "pravá kulatá závorka"
 msgid "closing square bracket"
 msgstr "pravá hranatá závorka"
 
-#: games/bouillabaisse.rb:214 games/bridge/presentation.rb:276 games/card_game.rb:62 games/french_tarot_support/french_tarot_table.rb:131 games/french_tarot_support/french_tarot_table.rb:272 games/french_tarot_support/french_tarot_table.rb:446 games/hearts_support/hearts_table.rb:98 games/makao.rb:30 games/ninety_nine.rb:29 games/poker.rb:43 games/spades.rb:34 games/three_five_eight.rb:49 games/tysiac.rb:27
+#: games/bouillabaisse.rb:214 games/bridge/presentation.rb:276 games/card_game.rb:62 games/french_tarot_support/french_tarot_table.rb:110 games/french_tarot_support/french_tarot_table.rb:279 games/french_tarot_support/french_tarot_table.rb:453 games/hearts_support/hearts_table.rb:98 games/makao.rb:30 games/ninety_nine.rb:29 games/poker.rb:43 games/spades.rb:34 games/three_five_eight.rb:49 games/tysiac.rb:27
 msgid "clubs"
 msgstr "trefy"
 
@@ -43915,7 +43959,7 @@ msgstr "ohlásit UNO nebo přistihnout hráče, který ho neohlásil"
 msgid "describe the selected card"
 msgstr "popsat vybranou kartu"
 
-#: games/bouillabaisse.rb:214 games/bridge/presentation.rb:276 games/card_game.rb:62 games/french_tarot_support/french_tarot_table.rb:131 games/french_tarot_support/french_tarot_table.rb:272 games/french_tarot_support/french_tarot_table.rb:446 games/hearts_support/hearts_table.rb:98 games/makao.rb:30 games/ninety_nine.rb:30 games/poker.rb:43 games/spades.rb:35 games/three_five_eight.rb:49 games/tysiac.rb:28
+#: games/bouillabaisse.rb:214 games/bridge/presentation.rb:276 games/card_game.rb:62 games/french_tarot_support/french_tarot_table.rb:110 games/french_tarot_support/french_tarot_table.rb:279 games/french_tarot_support/french_tarot_table.rb:453 games/hearts_support/hearts_table.rb:98 games/makao.rb:30 games/ninety_nine.rb:30 games/poker.rb:43 games/spades.rb:35 games/three_five_eight.rb:49 games/tysiac.rb:28
 msgid "diamonds"
 msgstr "káry"
 
@@ -43939,7 +43983,7 @@ msgstr "okamžitě odhodit aktuální kartu"
 msgid "discard the selected card"
 msgstr "odhodit vybranou kartu"
 
-#: games/base.rb:347 games/categories.rb:468 games/mania_pisania.rb:342 games/quiz_party.rb:323
+#: games/base.rb:348 games/categories.rb:468 games/mania_pisania.rb:353 games/quiz_party.rb:323
 msgid "disconnected"
 msgstr "odpojen"
 
@@ -44089,7 +44133,7 @@ msgstr "dokončit označování této koule"
 msgid "finished"
 msgstr "dokončeno"
 
-#: games/mania_pisania.rb:343
+#: games/mania_pisania.rb:354
 msgid "finished typing"
 msgstr "dokončil psaní"
 
@@ -44156,7 +44200,7 @@ msgstr "tečka"
 msgid "game finished"
 msgstr "hra skončila"
 
-#: __app.rb:3841
+#: __app.rb:3879
 msgid "game in progress"
 msgstr "hra probíhá"
 
@@ -44228,7 +44272,7 @@ msgstr "sada těžkých kategorií"
 msgid "hash sign"
 msgstr "mřížka"
 
-#: games/bouillabaisse.rb:214 games/bridge/presentation.rb:276 games/card_game.rb:63 games/french_tarot_support/french_tarot_table.rb:131 games/french_tarot_support/french_tarot_table.rb:272 games/french_tarot_support/french_tarot_table.rb:446 games/hearts_support/hearts_table.rb:98 games/makao.rb:30 games/ninety_nine.rb:31 games/poker.rb:43 games/spades.rb:36 games/three_five_eight.rb:50 games/tysiac.rb:29
+#: games/bouillabaisse.rb:214 games/bridge/presentation.rb:276 games/card_game.rb:63 games/french_tarot_support/french_tarot_table.rb:110 games/french_tarot_support/french_tarot_table.rb:279 games/french_tarot_support/french_tarot_table.rb:453 games/hearts_support/hearts_table.rb:98 games/makao.rb:30 games/ninety_nine.rb:31 games/poker.rb:43 games/spades.rb:36 games/three_five_eight.rb:50 games/tysiac.rb:29
 msgid "hearts"
 msgstr "srdce"
 
@@ -44355,7 +44399,7 @@ msgstr "krátká"
 msgid "kings: %{kings}, queens: %{queens}, rooks: %{rooks}, bishops: %{bishops}, knights: %{knights}, pawns: %{pawns}"
 msgstr "králové: %{kings}, dámy: %{queens}, věže: %{rooks}, střelci: %{bishops}, jezdci: %{knights}, pěšci: %{pawns}"
 
-#: games/chess.rb:285 games/chess.rb:896 games/french_tarot_support/french_tarot_table.rb:447
+#: games/chess.rb:285 games/chess.rb:896 games/french_tarot_support/french_tarot_table.rb:454
 msgid "knight"
 msgstr "jezdec"
 
@@ -44599,7 +44643,7 @@ msgstr "jeden řádek"
 msgid "one pair"
 msgstr "jeden pár"
 
-#: __app.rb:3841 games/mexican_train.rb:187
+#: __app.rb:3879 games/mexican_train.rb:187
 msgid "open"
 msgstr "otevřený"
 
@@ -45034,7 +45078,7 @@ msgstr "přečíst souřadnice aktuálního kamene"
 msgid "read the current total"
 msgstr "přečíst aktuální součet"
 
-#: games/mania_pisania.rb:317
+#: games/mania_pisania.rb:328
 msgid "read the current word"
 msgstr "přečíst aktuální slovo"
 
@@ -45150,11 +45194,11 @@ msgstr "přečíst zbývající statistiky"
 msgid "read the remaining time"
 msgstr "přečíst zbývající čas"
 
-#: games/mania_pisania.rb:323
+#: games/mania_pisania.rb:334
 msgid "read the rest of the sentence"
 msgstr "přečíst zbytek věty"
 
-#: games/mania_pisania.rb:320
+#: games/mania_pisania.rb:331
 msgid "read the rest of the word"
 msgstr "přečíst zbytek slova"
 
@@ -45230,7 +45274,7 @@ msgstr "přečíst otočenou kartu"
 msgid "read trumps and the suit led"
 msgstr "přečíst trumfy a vynesenou barvu"
 
-#: games/mania_pisania.rb:318
+#: games/mania_pisania.rb:329
 msgid "read typing progress"
 msgstr "přečíst průběh psaní"
 
@@ -45602,11 +45646,11 @@ msgstr "seřadit karty podle hodnoty"
 msgid "space"
 msgstr "mezera"
 
-#: games/bouillabaisse.rb:214 games/bridge/presentation.rb:276 games/card_game.rb:63 games/french_tarot_support/french_tarot_table.rb:131 games/french_tarot_support/french_tarot_table.rb:272 games/french_tarot_support/french_tarot_table.rb:446 games/hearts_support/hearts_table.rb:98 games/makao.rb:30 games/ninety_nine.rb:32 games/poker.rb:43 games/spades.rb:37 games/three_five_eight.rb:50 games/tysiac.rb:30
+#: games/bouillabaisse.rb:214 games/bridge/presentation.rb:276 games/card_game.rb:63 games/french_tarot_support/french_tarot_table.rb:110 games/french_tarot_support/french_tarot_table.rb:279 games/french_tarot_support/french_tarot_table.rb:453 games/hearts_support/hearts_table.rb:98 games/makao.rb:30 games/ninety_nine.rb:32 games/poker.rb:43 games/spades.rb:37 games/three_five_eight.rb:50 games/tysiac.rb:30
 msgid "spades"
 msgstr "piky"
 
-#: games/mania_pisania.rb:316
+#: games/mania_pisania.rb:327
 msgid "spell the current word"
 msgstr "hláskovat aktuální slovo"
 
@@ -45799,7 +45843,7 @@ msgstr "trojnásobná hodnota písmene"
 msgid "triple word"
 msgstr "trojnásobek hodnoty slova"
 
-#: games/french_tarot_support/french_tarot_table.rb:131
+#: games/french_tarot_support/french_tarot_table.rb:110
 msgid "trumps"
 msgstr "trumfy"
 
@@ -45811,7 +45855,7 @@ msgstr "dva řádky"
 msgid "two pairs"
 msgstr "dva páry"
 
-#: games/mania_pisania.rb:302 games/mania_pisania.rb:343
+#: games/mania_pisania.rb:313 games/mania_pisania.rb:354
 msgid "typing"
 msgstr "psaní"
 
