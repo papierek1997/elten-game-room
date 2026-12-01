@@ -1,4 +1,5 @@
 require_relative "base"
+require_relative "public_event_replay"
 require_relative "../content/languages"
 require_relative "../content/quiz_general_en"
 require_relative "../content/quiz_general_ru"
@@ -23,6 +24,7 @@ module GameRoomGames
     end
 
     include HiddenSubmissions::Cleanup
+    include TimedSubmissionReplay
     def tournament_private_protocol?; true; end
     QUESTIONS_PER_ROUND = 3
     ROUND_CATEGORY_CHOICES = 3
@@ -180,38 +182,6 @@ module GameRoomGames
       pack_set.title
     end
 
-    def replay(session, events, repository)
-      players = repository.players_for(session)
-      options = options_from_json(session["options"])
-      state = initial_state(players, options)
-      HiddenSubmissions::Cleanup.start(state, session)
-      accepted = []
-      history = [starting_history(players)]
-      frame = GameRoomReduction::Frame.new(state: state, players: players, options: options, history: history, draw: false)
-      events.each do |event|
-        input = GameRoomReduction.decode(event, session, repository)
-        next unless input
-        timestamp = GameRoomReduction.timestamp(event)
-        input.timestamp = GameRoomSessionClock.from_server(session, timestamp, event: event) if timestamp != nil
-        accepted << event if apply_replay_event(frame, input)
-      end
-
-      winner, draw = frame.winner, frame.draw
-      state[:winner] = winner
-      state[:draw] = draw
-      GameRoomSessionClock.attach(state, session)
-      Replay.new(
-        board: [],
-        players: players,
-        current_player: current_actor(state),
-        winner: winner,
-        draw: draw,
-        accepted_events: accepted,
-        history: history,
-        state: state
-      )
-    end
-
     def surface_spec(replay, viewer)
       state = replay.state
       case state[:phase]
@@ -226,7 +196,7 @@ module GameRoomGames
 
     def game_field_header(replay, viewer)
       state = replay.state
-      return name if state[:round].to_i <= 0
+      return name unless state[:phase] == :answering
 
       _("Round %{round}; category %{category}; question %{position} of %{total}") % {
         round: state[:round],
@@ -454,7 +424,7 @@ module GameRoomGames
       state = replay.state
       case feature.to_sym
       when :turn
-        { message: current_question_text(state) }
+        { message: current_question_text(state, viewer) }
       when :remaining_time
         { message: remaining_time_text(state), modifiers: [:control, :alt] }
       when :scores
@@ -570,7 +540,7 @@ module GameRoomGames
       if same_user?(current_chooser(state), viewer) && !categories.empty?
         return GameSurfaces::QuestionSpec.new(
           id: category_surface_id(state),
-          prompt: _("Choose the category for round %{round}") % { round: state[:completed_rounds] + 1 },
+          prompt: category_choice_prompt(state, viewer),
           mode: :single_choice,
           options: categories.map do |category|
             GameSurfaces::QuestionOption.new(id: category, label: category_label(category))
@@ -580,13 +550,15 @@ module GameRoomGames
         )
       end
 
-      information_surface(
-        "quiz_choosing",
-        _("%{player} is choosing the category for round %{round}.") % {
-          player: participant_name(current_chooser(state)),
-          round: state[:completed_rounds] + 1
-        }
-      )
+      information_surface("quiz_choosing", category_choice_prompt(state, viewer))
+    end
+
+    def category_choice_prompt(state, viewer)
+      chooser = current_chooser(state)
+      round = state[:completed_rounds] + 1
+      return _("Choose the category for round %{round}") % { round: round } if same_user?(chooser, viewer)
+
+      _("%{player} is choosing the category for round %{round}.") % { player: participant_name(chooser), round: round }
     end
 
     def answering_surface(state, viewer)
@@ -775,14 +747,15 @@ module GameRoomGames
       question = current_question(state)
       return [] if question == nil
 
-      correct = shuffled_options(state)[correct_option_index(state)].to_s
+      correct = question["correct"].to_s
+      correct_index = correct_option_index(state)
       entries = [history_entry(event_id, _("Correct answer: %{answer}.") % { answer: correct }, actor, :answer)]
       right = []
       wrong = []
       active = tournament_remaining_players(state)
       active.each do |player|
         answer = player_hash_value(state[:reveals], player)
-        if answer != nil && answer.to_i == correct_option_index(state)
+        if answer != nil && answer.to_i == correct_index
           right << player
         else
           wrong << player
@@ -943,7 +916,8 @@ module GameRoomGames
     end
 
     def category_by_code(state, code)
-      available_categories(state)[code.to_i]
+      index = code.to_i
+      available_categories(state)[index] unless index.negative?
     end
 
     def category_label(category)
@@ -1214,10 +1188,12 @@ module GameRoomGames
       nil
     end
 
-    def current_question_text(state)
-      return _("The first round is being prepared.") if state[:round].to_i <= 0
+    def current_question_text(state, viewer)
+      return category_choice_prompt(state, viewer) if state[:phase] == :choosing
+      return _("The answer time has ended.") if state[:phase] == :revealing
+      return status_text(state, viewer) unless state[:phase] == :answering
       question = current_question(state)
-      return round_summary_text(state) if question == nil || state[:phase] != :answering
+      return status_text(state, viewer) unless question
 
       _("%{prompt} %{answers}") % {
         prompt: question["prompt"].to_s,

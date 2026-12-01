@@ -5,21 +5,15 @@ def assert(value, message); raise message unless value; end
 dictionary, english = $rules_dictionary, $rules_english
 previous_language = GameRoomTestLocalization.language
 begin
+  game = GameRoomGames::Uno.new
   [:pl, :en, :fallback].each do |language|
     $rules_english = language == :en
     GameRoomTestLocalization.use_language(language)
     $rules_dictionary = language == :fallback ? BinaryRuleDictionary.new({}) : dictionary
-    # UNO's face names are constants translated at load time, as in a new
-    # app runtime. Reload only the class with the selected native dictionary.
-    GameRoomGames.send(:remove_const, :Uno)
-    path = File.join(BinaryRulesLoad::ROOT, 'games/uno.rb')
-    BinaryRulesLoad.instance_variable_get(:@loaded).delete(path)
-    BinaryRulesLoad.load(path)
-    game = GameRoomGames::Uno.new
     state = game.send(:initial_state, %w[Alice Bob], game.default_options)
     colours = language == :pl ? %w[czerwony żółty zielony niebieski pomarańczowy różowy turkusowy fioletowy] :
       %w[red yellow green blue orange pink teal purple]
-    GameRoomGames::Uno::COLOR_NAMES.keys.each_with_index do |colour, i|
+    GameRoomGames::Uno::COLOR_NAMES.call.keys.each_with_index do |colour, i|
       text = game.send(:uno_label, "#{colour}9a", state)
       assert(text == "#{colours[i]} 9", "#{language}: colour/number contains a comma or wrong name: #{text}")
       assert(text.valid_encoding?, "#{language}: invalid card encoding")

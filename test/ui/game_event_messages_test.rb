@@ -1,4 +1,5 @@
 require_relative "../support/new_games_fixture"
+require_relative "../support/dealt_card_games"
 
 players = %w[Alice Bob Carol]
 repository = NewGames116Repository.new(players)
@@ -11,15 +12,13 @@ check = lambda do |name, &block|
 end
 
 check.call("Poker: R, G and draw-poker card numbers") do
-  game = GameRoomGames::Poker.new
-  state = game.send(:initial_state, players, game.default_options.merge("variant" => "draw"))
-  state.update(phase: :betting, current_player: "Alice")
-  state[:hands]["Alice"] = %w[2C 3D 5H 7S 9C]
-  view = GameRoomGames::Replay.new(players: players, state: state, current_player: "Alice")
+  table = GameRoomTest::DealtCardTable.new('poker', count: 3, options: {'variant'=>'draw'}, seed: 5)
+  game, view, state = table.game, table.replay, table.state
+  assert(view.current_player == "Alice", "Unexpected starting player")
   shortcuts = game.custom_game_shortcuts(view, "Alice")
   assert(shortcuts.find { |s| s.key == "r" }.prompt == "Raise by:", "Raise prompt is verbose")
   assert(shortcuts.find { |s| s.key == "g" }.message == "You have no combination.", "G reads high card")
-  displayed_cards = %w[5H 7S 3D 2C 9C]
+  displayed_cards = %w[5S 7S QS 4D AD]
   1.upto(5) do |n|
     assert(shortcuts.find { |s| s.key == n.to_s }.message == game.send(:poker_card_label, displayed_cards[n - 1]), "Wrong displayed draw card #{n}")
   end

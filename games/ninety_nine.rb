@@ -28,27 +28,6 @@ module GameRoomGames
     include GameRoomCardDeckHistory
     RANKS = %w[2 3 4 5 6 7 8 9 T J Q K A].freeze
     SUITS = %w[C D H S].freeze
-    SUIT_NAMES = {
-      "C" => _("clubs"),
-      "D" => _("diamonds"),
-      "H" => _("hearts"),
-      "S" => _("spades")
-    }.freeze
-    RANK_NAMES = {
-      "2" => "2",
-      "3" => "3",
-      "4" => "4",
-      "5" => "5",
-      "6" => "6",
-      "7" => "7",
-      "8" => "8",
-      "9" => "9",
-      "T" => "10",
-      "J" => _("jack"),
-      "Q" => _("queen"),
-      "K" => _("king"),
-      "A" => _("ace")
-    }.freeze
 
     def event_sound_cues(event:, before_replay:, after_replay:, history:, viewer:, random_variant:)
       action = event["action"].to_s
@@ -916,15 +895,8 @@ module GameRoomGames
     end
 
     def penalty_text(actors, amount)
-      names = actors.to_a.map { |actor| participant_name(actor) }
-      players = if names.length <= 1
-        names.first.to_s
-      elsif names.length == 2
-        _("%{first} and %{second}") % { first: names[0], second: names[1] }
-      else
-        _("%{others}, and %{last}") % { others: names[0...-1].join(", "), last: names[-1] }
-      end
-      singular, plural = if names.length == 1
+      players = participant_list_text(actors)
+      singular, plural = if actors.length == 1
         ["%{players} loses %{count} token.", "%{players} loses %{count} tokens."]
       else
         ["%{players} lose %{count} token.", "%{players} lose %{count} tokens."]
@@ -1033,8 +1005,8 @@ module GameRoomGames
 
     def card_label(card)
       _("%{rank} of %{suit}") % {
-        rank: RANK_NAMES.fetch(card_rank(card), card_rank(card)),
-        suit: SUIT_NAMES.fetch(card_suit(card), card_suit(card))
+        rank: standard_card_name(card_rank(card)),
+        suit: standard_card_name(card_suit(card))
       }
     end
 

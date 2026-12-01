@@ -37,12 +37,14 @@ module GameRoomGames
     include PublicHistoryAnnouncements
     Rules = GameRoomRummyRules
     CARD_HAND_ORDER = CardHandOrder.new(default_sort: 'colour', sort_modes: %w[colour number], suits: PLAYROOM_SUIT_ORDER, ranks: Rules::RANKS)
-    DISCARDS = [
-      OptionChoice.new(value: "none", label: _("No discard pile")),
-      OptionChoice.new(value: "discard", label: _("Discarding without taking discards")),
-      OptionChoice.new(value: "single", label: _("Take the top discard")),
-      OptionChoice.new(value: "multiple", label: _("Take a discard and all cards above it"))
-    ].freeze
+    DISCARDS = GameRoomLocalization.catalog_data do
+      [
+        OptionChoice.new(value: "none", label: _("No discard pile")),
+        OptionChoice.new(value: "discard", label: _("Discarding without taking discards")),
+        OptionChoice.new(value: "single", label: _("Take the top discard")),
+        OptionChoice.new(value: "multiple", label: _("Take a discard and all cards above it"))
+      ]
+    end
 
     def id; "rummy"; end
     def notification_option_keys(_options); %w[elimination manipulation]; end
@@ -69,7 +71,7 @@ module GameRoomGames
 
     def option_definitions
       [
-        OptionDefinition.new(key: "discard_mode", label: _("Discard mode"), kind: :choice, default: "single", choices: DISCARDS),
+        OptionDefinition.new(key: "discard_mode", label: _("Discard mode"), kind: :choice, default: "single", choices: DISCARDS.call),
         OptionDefinition.new(key: "elimination", label: _("Elimination mode — fewer points is better"), kind: :boolean, default: false),
         OptionDefinition.new(key: "rounded", label: _("Round card values to five-point units"), kind: :boolean, default: true),
         OptionDefinition.new(key: "manipulation", label: _("Combination manipulation — take and rearrange melds"), kind: :boolean, default: false),

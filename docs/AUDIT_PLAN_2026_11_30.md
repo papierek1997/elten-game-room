@@ -1,6 +1,10 @@
 # Stable Power Games audit — 30 November 2026
 
-Status: started. Baseline: local `main` at
+Status: discovery paused at the maintainer's request (1 December 2026).
+Pass 1 was not completed; no clean pass is claimed. Power Games 2.0.6.14
+(build 277) includes the fixes confirmed before the pause. The range ledgers
+are retained for a future restart if the maintainer requests one.
+Baseline: local `main` at
 `3a83a2d11145e213feef182f48f8734720a495a9` (2.0.6.13, build 276).
 Use the [extended audit method](AUDIT_PLAN_2026_11_11.md) for whole-source
 coverage, review tracks, repair, verification and the single clean-pass rule.

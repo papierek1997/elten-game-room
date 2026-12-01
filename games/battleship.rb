@@ -22,10 +22,12 @@ module GameRoomGames
       "polish" => [4, 3, 3, 2, 2, 2, 1, 1, 1, 1].freeze,
       "classic" => [5, 4, 3, 3, 2].freeze
     }.freeze
-    FLEET_CHOICES = [
-      OptionChoice.new(value: "polish", label: _("One 4, two 3, three 2 and four 1")),
-      OptionChoice.new(value: "classic", label: _("5, 4, 3, 3 and 2"))
-    ].freeze
+    FLEET_CHOICES = GameRoomLocalization.catalog_data do
+      [
+        OptionChoice.new(value: "polish", label: _("One 4, two 3, three 2 and four 1")),
+        OptionChoice.new(value: "classic", label: _("5, 4, 3, 3 and 2"))
+      ]
+    end
     def event_sound_cues(event:, before_replay:, after_replay:, history:, viewer:, random_variant:)
       action = event["action"].to_s
       kinds = history.map(&:kind)
@@ -91,14 +93,14 @@ module GameRoomGames
 
     def option_definitions
       [
-        OptionDefinition.new(key: "fleet", label: _("Fleet"), kind: :choice, default: "polish", choices: FLEET_CHOICES),
+        OptionDefinition.new(key: "fleet", label: _("Fleet"), kind: :choice, default: "polish", choices: FLEET_CHOICES.call),
         OptionDefinition.new(key: "touching", label: _("Ships may touch"), kind: :boolean, default: false)
       ]
     end
 
     def options_summary(options)
       values = normalize_options(options)
-      fleet = FLEET_CHOICES.find { |choice| choice.value == values["fleet"] }
+      fleet = FLEET_CHOICES.call.find { |choice| choice.value == values["fleet"] }
       return fleet.label.to_s if !values["touching"]
 
       _("%{fleet}; ships may touch") % { fleet: fleet&.label }

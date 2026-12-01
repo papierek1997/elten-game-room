@@ -22,6 +22,20 @@ module GameRoomLocalization
   end
 
   class << self
+    # Keep immutable presentation data for one active catalog only. Loading
+    # the game class must not fix its labels to the language used at startup.
+    def catalog_data(&build)
+      entry = nil
+      lambda do
+        token = cache_token
+        current = entry
+        return current.last if current && current.first.equal?(token)
+        value = build.call.freeze
+        entry = [token, value].freeze
+        value
+      end
+    end
+
     def boot(runtime: nil, directory: File.expand_path("../locale", __dir__), settings: nil, host_language: nil, known_languages: nil)
       runtime ||= Programs.current_runtime if defined?(Programs) && Programs.respond_to?(:current_runtime)
       host_language ||= Configuration.language if defined?(Configuration) && Configuration.respond_to?(:language)

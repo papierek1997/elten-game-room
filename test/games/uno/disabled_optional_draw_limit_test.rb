@@ -40,4 +40,17 @@ end.first
 assert(playable, 'No bounded ordinary playable fixture')
 status, = game.action_for({ 'kind' => 'command', 'action' => 'draw' }, playable, playable.current_player)
 assert(status == :cannot_draw, 'Ignoring an inactive limit enabled voluntary drawing')
+options = game.table_creation_options('allow_optional_draw' => true, 'maximum_optional_draws' => 1)
+assert(!game.validation_error(options, player_count: players.length), 'Invalid optional-draw fixture')
+session = {'options' => JSON.generate(options)}
+played = game.replay(session, playable.accepted_events.dup, repository)
+actor = played.current_player
+status, plan = game.action_for({'kind'=>'command', 'action'=>'draw'}, played, actor)
+assert(status == :ok, 'A voluntary draw was not available at the start')
+events = played.accepted_events + plan.events.map { |c| {'id'=>2, 'actor'=>actor, 'action'=>c.action, 'value'=>c.value} }
+required = game.replay(session, events, repository)
+choices = game.legal_actions(required, actor).map { |a| a['action'] }
+assert(required.current_player == actor && required.state[:optional_draws] == 1, 'Real draw did not reach the limit')
+assert(choices.include?('play') && (choices & %w[pass draw]).empty?, 'At the limit the bot can skip a card the player must play')
+assert(game.action_for({'kind'=>'command', 'action'=>'pass'}, required, actor).first == :invalid, 'UI submitted an invisible pass')
 puts 'PASS UNO inactive optional limit: real deal, zero/negative hidden values, necessary/optional draws, draw-until and accepted replay'

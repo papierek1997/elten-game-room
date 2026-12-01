@@ -3,7 +3,7 @@ require_relative '../../support/new_games_fixture'
 players = %w[Alice Bob Carol]
 repository = NewGames116Repository.new(players)
 
-boards = GameRoomContent::MonopolyBoards::BOARD_NAMES.keys
+boards = GameRoomContent::MonopolyBoards::BOARD_NAMES.call.keys
 assert(boards.length == 19 && boards.include?("poland"), "Monopoly does not expose all agreed boards")
 boards.each do |board_id|
   board = GameRoomContent::MonopolyBoards.build(board_id)

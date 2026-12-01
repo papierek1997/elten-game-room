@@ -27,20 +27,6 @@ module GameRoomGames
     def player_spatial_audio?; true; end
     RANKS = %w[9 J Q K T A].freeze
     SUITS = %w[H S D C].freeze
-    SUIT_NAMES = {
-      "C" => _("clubs"),
-      "D" => _("diamonds"),
-      "H" => _("hearts"),
-      "S" => _("spades")
-    }.freeze
-    RANK_NAMES = {
-      "9" => "9",
-      "J" => _("jack"),
-      "Q" => _("queen"),
-      "K" => _("king"),
-      "T" => "10",
-      "A" => _("ace")
-    }.freeze
     CARD_POINTS = {
       "9" => 0,
       "J" => 2,
@@ -500,7 +486,7 @@ module GameRoomGames
       when :led_suit
         {
           label: _("read the trump suit"),
-          message: state[:trump] == nil ? _("There is no trump suit.") : _("Trump: %{suit}.") % { suit: SUIT_NAMES.fetch(state[:trump]) }
+          message: state[:trump] == nil ? _("There is no trump suit.") : _("Trump: %{suit}.") % { suit: standard_card_name(state[:trump]) }
         }
       when :scores
         { message: scores_text(state, sorted: true) }
@@ -946,7 +932,7 @@ module GameRoomGames
         state[:trump] = suit
         text = _("%{player} declared the %{suit} marriage for %{points} points by playing %{card}. %{suit} is now trump.") % {
           player: participant_name(player),
-          suit: SUIT_NAMES.fetch(suit),
+          suit: standard_card_name(suit),
           points: bonus,
           card: card_label(card)
         }
@@ -1751,8 +1737,8 @@ module GameRoomGames
 
     def card_label(card)
       _("%{rank} of %{suit}") % {
-        rank: RANK_NAMES.fetch(card_rank(card), card_rank(card)),
-        suit: SUIT_NAMES.fetch(card_suit(card), card_suit(card))
+        rank: standard_card_name(card_rank(card)),
+        suit: standard_card_name(card_suit(card))
       }
     end
 

@@ -19,7 +19,7 @@ end
 
 class SurvivalRankingServer
   attr_reader :requests, :rows, :definitions
-  attr_accessor :before_insert
+  attr_accessor :before_insert, :after_private_write
 
   def initialize
     @definitions = Marshal.load(Marshal.dump(GameRoomTyping::SurvivalRankings::TABLES))
@@ -49,9 +49,15 @@ class SurvivalRankingServer
     if method == 'POST'
       values = params.fetch('values')
       @before_insert&.call(name, user, values)
-      return {'row'=>append(name, user, values).reject { |key, _| key == '__insertion_user' }}
+      row = append(name, user, values)
+      @read_after_ack = true if @after_private_write && name == GameRoomTyping::SurvivalRankings::PERSONAL
+      return {'row'=>row.reject { |key, _| key == '__insertion_user' }}
     end
 
+    if @read_after_ack
+      @read_after_ack = @after_private_write = false
+      raise EltenLink::Error.new('temporary lost read', code:'temporary')
+    end
     filters = JSON.parse(params.fetch('where'))
     assert(filters.fetch('__insertion_user') == user && params.fetch('limit') == 1, 'Record lookup must be account-scoped and bounded')
     selected = @rows.fetch(name).select { |row| filters.all? { |key, value| row[key] == value } }
@@ -202,9 +208,16 @@ assert(prompts.size == 6 && database.rows[private_name].count { |row| row['score
   database.rows[public_name].none? { |row| row['score'] == 2600 }, 'Declining was not final for that record')
 resumed.close
 
+database.after_private_write = true
+play.call('hard', [29], client_for.call(true))
+assert(prompts.size == 6 && database.rows[private_name].count { |row| row['score'] == 2900 } == 1, 'An unverified record asked for consent')
+2.times { play.call('hard', [29], client_for.call(true)) }
+assert(prompts.size == 7 && database.rows[public_name].count { |row| row['score'] == 2900 } == 1,
+  'Reopening after a confirmed write must offer that record exactly once')
+
 database.definitions[private_name]['visibility'] = 'public'
 before = database.rows[private_name].length
 play.call('easy', [25], client_for.call(true))
-assert(database.rows[private_name].length == before && prompts.length == 6, 'An unsafe schema was used to store a private record')
+assert(database.rows[private_name].length == before && prompts.length == 7, 'An unsafe schema was used to store a private record')
 
 puts 'PASS Survival rankings: finished matches, private account records, separate difficulties, consent, publication and ties'

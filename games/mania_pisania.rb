@@ -327,10 +327,10 @@ module GameRoomGames
         players = replay.players.map do |player|
           if (result = state[:results][player])
             player_result_text(player, result, state)
-          elsif state[:phase] == :setup
-            participant_name(player)
+          elsif (label = participant_status(replay, player))
+            _('%{player}: %{status}') % {player: participant_name(player), status: label}
           else
-            _('%{player}: %{status}') % {player: participant_name(player), status: _('typing')}
+            participant_name(player)
           end
         end
         status = [status, *players].compact.join("\n")
@@ -382,7 +382,14 @@ module GameRoomGames
     end
     def participant_status(replay, participant, connected: true)
       return _('disconnected') unless connected
-      replay.state[:results].keys.any? { |name| same_user?(name, participant) } ? _('finished typing') : _('typing')
+      state = replay.state
+      player = replay.players.find { |name| same_user?(name, participant) }
+      return unless player
+      return _('finished typing') if state[:results].key?(player)
+      if (saving = state[:saving])
+        return saving[:checkpoints].key?(player) ? _('progress confirmed') : _('paused for saving')
+      end
+      _('typing') if state[:phase] == :active
     end
 
     def rule_sections
