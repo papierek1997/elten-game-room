@@ -208,3 +208,29 @@ f.context.now = cancelled.state[:resume_at]
 continued = f.commit('Alice')
 assert(!continued.finished? && continued.state.values_at(:judge,:active_players) == ['Bob',['Dave']],
   'The permanent judge was their own only contestant')
+
+# The last rotating judge leaves after the target was reached. Cancelling
+# that judge's unfinished round also settles the match; there is no next one.
+f = CategoriesMembershipFixture.new(players:%w[Alice Bob Carol], extra_options:{
+  'custom_categories'=>categories, 'round_category_count'=>5, 'target_score'=>10})
+%w[Alice Bob].each_with_index do |judge, index|
+  assert(f.replay.state[:judge] == judge, 'Unexpected judge in final-cycle setup')
+  contestants = f.replay.state[:active_players]
+  contestants.each do |actor|
+    answers = index.zero? && actor == 'Bob' ? %w[Argentina Athens Apple Asparagus ABBA] : Array.new(5,'')
+    f.commit(actor, surface_action('answer_sheet','submit','answers'=>categories.zip(answers).to_h))
+  end
+  f.commit('Alice')
+  contestants.each { |actor| f.commit(actor) }
+  f.commit('Alice')
+  f.grade
+  round = f.commit('Alice')
+  f.context.now = round.state.fetch(:resume_at)
+  f.commit('Alice')
+end
+assert(f.replay.state[:judge] == 'Carol', 'Did not reach last rotating judge')
+final = f.remove(['Carol'])
+assert(final.finished? && final.winner == 'Bob' && final.state[:scores]['Bob'] == 10, 'Lost the match result on departure')
+tail = final.history.select { |line| line.event_id == f.events.last['id'] }
+assert(tail.map(&:kind) == [:departure, :round_cancelled, :result, :final_scores], 'Incorrect final-score history or order')
+assert(!/new round/i.match?(tail[1].text), 'Announced a next round after the match ended')

@@ -19,4 +19,23 @@ assert(Marshal.dump(state) == before, 'Probability model changed a library')
 state[:revealed]['Bob'] = game.send(:setup_deck, state[:players]) - state[:hands]['Alice']
 assert(game.send(:category_strength, state, 'Alice', 'm', state[:hands]['Alice']) == secured,
   'Fully accounted-for inventory made an impossible concealed-size estimate erase a secured majority')
+
+# Exact probabilities are the authoritative result, including zero.
+# Compute the approximation once and only when the exact search exhausts its budget.
+model = GameRoomBibliosCategoryModel
+original = model.method(:win_probability)
+begin
+  [0.0, 0.5, nil].each do |result|
+    model.define_singleton_method(:win_probability) { |*, **| result }
+    trial = GameRoomGames::Biblios.new
+    trial_state = blank_state(trial, %w[Alice Bob Carol])
+    trial_state[:hands]['Alice'] = %w[mE mF]
+    marginal_calls = 0
+    monitor = TracePoint.new(:call) { |e| marginal_calls += 1 if e.self.equal?(trial) && e.method_id == :marginal_category_probability }
+    score = monitor.enable { trial.send(:category_strength, trial_state, 'Alice', 'm', trial_state[:hands]['Alice']) }
+    assert(score.finite? && marginal_calls == (result.nil? ? 1 : 0), 'Computed the wrong probability path')
+  end
+ensure
+  model.define_singleton_method(:win_probability, original)
+end
 puts 'PASS Biblios public probability, secured category saturation, hidden-card/hidden-size isolation and nonmutation'

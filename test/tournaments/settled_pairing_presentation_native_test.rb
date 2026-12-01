@@ -30,6 +30,9 @@ T=GameRoomTournaments
   driver=TournamentControlCallbacks.new
   driver.step(loc.call('Tournament matches')) do |form|
     list=form.fields.first
+    details=form.fields.find{|f|f.respond_to?(:header) && f.header==loc.call('Information')}
+    assert(!details.text.include?(loc.call('Choose a match and press Enter to play. Results are recorded automatically.')),
+      'A player with no remaining fixture was told to play')
     assert(list.options[0].include?('4/4') && list.options[1].include?(unplayed) && !list.options[1].include?(loc.call('Forfeit')), 'The unplayed leg looks like a second forfeit')
     (1..4).each{|i|list.index=i;list.trigger(:select)}
     assert(alerts==[unplayed,loc.call('Administrative result. Organizer: %{organizer}.')%{organizer:'alpha'},

@@ -935,6 +935,15 @@ module GameRoomGames
       true
     end
 
+    def settle_match_if_due(frame, input)
+      state = frame.state
+      frame.winner, frame.draw = update_match_ending(state, frame.history, input.id)
+      return unless frame.winner || frame.draw
+
+      state[:phase] = :finished
+      frame.history << history_entry(input.id, scores_text(state, sorted: true), input.actor, :final_scores)
+    end
+
     def update_match_ending(state, history, event_id)
       target = state[:options]["target_score"].to_i
       contestants = state[:tie_break_players].to_a

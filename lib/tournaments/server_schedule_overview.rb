@@ -176,17 +176,18 @@ module GameRoomTournaments
       render_phase
     end
 
-    def render_match_status
+    def render_match_status(own_match_available)
       label=if @result_view && @result_view['completed']
         _("Completed — all required matches have been resolved")
       elsif @candidate['schedule_id']!=@current_schedule_id
         _("Previous tournament phase")
       elsif %w[confirmed observed].include?(@storage)
-        _("Choose a match and press Enter to play. Results are recorded automatically.")
+        _("Choose a match and press Enter to play. Results are recorded automatically.") if own_match_available
       else
         _("The match plan has not been confirmed yet. Refresh before playing.")
       end
-      lines=[@publication['title'],text(label)]
+      lines=[@publication['title']]
+      lines << text(label) if label
       lines<<text(_("Tournament winner: %{player}"))%{player:team_names.fetch(@result_view['champion'],@result_view['champion'])} if @result_view && @result_view['champion']
       lines.concat(forfeit_diagnostics(@result_view))
       @details.set_text(lines.join("\n"))
@@ -218,6 +219,7 @@ module GameRoomTournaments
       @match_list.update_options(labels,keys:keys)
       @match_list.index=0 if @shown_schedule_id!=@candidate['schedule_id']
       @shown_schedule_id=@candidate['schedule_id']
+      !own.empty?
     end
 
     def render_results
@@ -254,8 +256,8 @@ module GameRoomTournaments
       if @mode==:results
         render_results
       else
-        render_matches
-        render_match_status
+        own_match_available = render_matches
+        render_match_status(own_match_available)
       end
       if @advance
         available=@candidate['schedule_id']==@current_schedule_id && !@result_view['champion'] &&
