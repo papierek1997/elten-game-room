@@ -44,6 +44,7 @@ module GameRoomGames
     def build_client(_program, **_services); nil; end
     def client_start_error(_session); nil; end
     def background_client?; false; end
+    def room_background_music?(_replay); true; end
     def audio_game?; false; end
     # Shared HRTF placement of move sounds by seat. A game opts in only when its
     # event cues come from the moving player; audio and realtime games own their sound scene.

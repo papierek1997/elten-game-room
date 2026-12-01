@@ -147,7 +147,9 @@ class GameRoomEventPresenter
   private def update_game_background_music(replay)
     program = @program.call
     if program&.respond_to?(:background_music)
-      program.background_music.game(self, replay, output: GameRoomSoundOutput.current(program))
+      game = @game.call
+      program.background_music.game(self, replay, game_id: game.id, output: GameRoomSoundOutput.current(program),
+        background_allowed: game.room_background_music?(replay))
     end
   end
 

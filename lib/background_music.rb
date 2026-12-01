@@ -2,9 +2,11 @@ require_relative 'game_room_preferences'
 
 # One local stream for this application runtime. Only the active UI calls it.
 class GameRoomBackgroundMusic
-  def initialize(settings:, register: nil, open_sound: ->(path) { ::Sound.new(path, loop: true, sample: false) })
+  def initialize(settings:, register: nil, downloaded_track: ->(_id) { nil },
+    open_sound: ->(path) { ::Sound.new(path, loop: true, sample: false) })
     @settings, @open_sound = settings, open_sound
     @register = register
+    @downloaded_track = downloaded_track
     @depth, @games = 0, {}
   end
 
@@ -18,9 +20,9 @@ class GameRoomBackgroundMusic
     update
   end
 
-  def game(owner, replay, output: nil)
+  def game(owner, replay, game_id: nil, output: nil, background_allowed: true)
     return leave_game(owner) if replay.finished?
-    @games[owner] = output
+    @games[owner] = [output, game_id, background_allowed]
     update
   end
 
@@ -34,17 +36,20 @@ class GameRoomBackgroundMusic
     values = @settings.call
     tracks = GameRoomPreferences.background_music(values)
     kind = @games.empty? ? 'general' : 'game'
-    output = @games.values.last
+    output, game_id, background_allowed = @games.values.last
     track = tracks.fetch(kind)
     master = GameRoomPreferences.sound_volumes(values).fetch('all') / 100.0
     volume = track['volume'] / 100.0 * master
-    desired = [kind, track['file'], output] if (@depth > 0 || !@games.empty?) &&
-      track['enabled'] && !track['file'].empty? && volume > 0
+    if (@depth > 0 || !@games.empty?) && background_allowed != false && volume > 0
+      file = track['file'] if track['enabled'] && !track['file'].empty?
+      file ||= @downloaded_track.call(game_id) if game_id && values['downloaded_game_music'] != false
+      desired = [kind, file, output] if file
+    end
     if desired != @desired || (retry_failed && desired && !@sound)
       stop
       @desired = desired
       if desired
-        path = File.expand_path(track['file'])
+        path = File.expand_path(file)
         raise IOError, 'Background audio file is unavailable' unless File.file?(path)
         @register&.call(self)
         @register = nil
