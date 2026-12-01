@@ -270,6 +270,9 @@
         },
         {
           "cs": "I zde můžeš používat běžnou klávesnici, braillský vstup nebo smíšený režim."
+        },
+        {
+          "cs": "V nabídce Žebříčky vyber Psanománii a zvol obtížnost. Po skončení zápasu hra porovná hodnocení tvého nejlepšího kola s rekordem na tvém účtu Elten pro danou obtížnost. Pokud rekord překonáš, můžeš výsledek zveřejnit. Hra uloží osobní rekord i v případě, že zveřejnění odmítneš."
         }
       ]
     },

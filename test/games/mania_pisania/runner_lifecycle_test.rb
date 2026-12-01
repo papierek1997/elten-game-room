@@ -21,6 +21,7 @@ begin
   step(h,runners['Watcher'],'Watcher',count:3)
   replay = h.replay('Watcher')
   assert(replay.state[:phase] == :active && replay.players == %w[Alice Bob], 'An observing host could not start without becoming a player')
+  assert(game.room_background_music?(replay), 'Random Words suppressed the room background')
   save_id = 'abc123' * 5 + '00'
   request = {'action'=>'save_begin','save_id'=>save_id,'round'=>replay.state[:round],'owner'=>'Watcher'}
   publish.call('Watcher',{'typing_save_action'=>request})
@@ -59,4 +60,9 @@ begin
 ensure
   runners.each_value(&:close)
 end
+
+survival = NativeRoomHarness.new(game: game, users: ['Alice'], options: {'variant' => 'survival', 'word_language' => 'en'})
+survival.start
+assert(survival.replay('Alice').state.dig(:options, 'variant') == 'survival', 'Expected a Survival replay')
+assert(!game.room_background_music?(survival.replay('Alice')), 'Survival allowed the room background to play')
 puts 'PASS typing native runner: spectator host, authenticated moderator start/save/cancel, two checkpoints, no bot replacement, player return and converged completion'

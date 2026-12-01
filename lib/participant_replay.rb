@@ -10,13 +10,16 @@ require 'digest'
 # strings in its state (a username could also be a card, colour or word).
 module GameRoomParticipantReplay
   class Repository
-    def initialize(source, players)
-      @source, @players = source, players
+    def initialize(source, players, originals, session)
+      @source, @players, @originals, @session = source, players, originals, session
     end
 
     def players_for(_session); @players; end
     def actor_of(event, _session = nil); event.fetch('__replay_actor'); end
     def event_id(event); @source.event_id(event); end
+    # Account records are personal, unlike a seat's score. Consult the same
+    # authenticated source row used by the projection, not its new occupant.
+    def original_actor_of(event); @source.actor_of(@originals.fetch(event_id(event)), @session); end
   end
 
   def self.roster_at(session, event_id = Float::INFINITY)
@@ -51,7 +54,7 @@ module GameRoomParticipantReplay
         event.merge('__replay_actor' => actor, 'actor' => actor,
           'value' => restored_event_value(event, mapping))
       end
-      super(plain.merge('__players' => roster), adapted, Repository.new(repository, roster))
+      super(plain.merge('__players' => roster), adapted, Repository.new(repository, roster, originals, session))
     end
     result = build.call(participants, events)
 

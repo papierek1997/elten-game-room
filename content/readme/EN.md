@@ -314,6 +314,13 @@ or MIDI file and a volume separately for menus and gameplay. Both are off
 by default. During a game, the gameplay track replaces the menu track;
 afterwards the menu track returns. These choices affect only what you hear.
 
+On the first launch, Power Games offers to download optional game soundtracks
+(about 84 MB). You can download them later under Settings → Sounds, using
+“Download game soundtracks”. Use “Play downloaded game soundtracks” to turn
+them on or off. If you also enable a custom in-game file, it takes priority.
+The in-game background volume applies to both. In Typoholism's Survival mode,
+you hear the music that times the round.
+
 3D sound (HRTF) is on by default. In supported games, it helps identify
 players by the direction of their moves: you hear yourself in the centre
 and others in front of you, from left to right according to their seats.
@@ -429,6 +436,12 @@ that it may contain the table chat.
 Choose “Leaderboards” in the main menu, then a game. Leaderboards compare
 players' results; win, loss and goal totals are listed separately
 under “Statistics”.
+
+### Typoholism
+
+Survival has a separate leaderboard for each difficulty. At the end of a match,
+your best round counts towards your personal record. A new record is saved to
+your account. Other players see the score only if you choose to publish it.
 
 ### Darts
 
