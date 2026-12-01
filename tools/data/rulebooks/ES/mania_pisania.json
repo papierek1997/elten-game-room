@@ -270,6 +270,9 @@
         },
         {
           "es": "También puedes utilizar un teclado normal, la entrada braille o el modo mixto."
+        },
+        {
+          "es": "En el menú Clasificaciones, elige Teclamanía y un nivel de dificultad. Al terminar la partida, el juego compara la puntuación de tu mejor ronda con el récord de tu cuenta de Elten para ese nivel. Si lo superas, puedes publicar el resultado. Tu récord personal se guarda aunque prefieras mantenerlo en privado."
         }
       ]
     },

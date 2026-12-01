@@ -7,12 +7,29 @@ stored only in the current user's `settings.json`, never table options or moves.
 Cancel discards edits. The picker verifies a newly selected file; a missing
 track stays silent and never prevents saving other settings.
 
+The Sounds page also offers **Download game soundtracks**. The first
+interactive launch offers the same optional download once. The decision is
+local, and choosing No or cancelling the download still opens Power Games.
+The Sounds page remains available to retry. Its **Play downloaded game
+soundtracks** checkbox is on by default and can be changed independently of
+the download. A selected and enabled custom in-game file takes priority.
+Both use **Background volume** under **In-game background**.
+
 The native `Sound` decoder handles MP3, WAV, Ogg, Opus, FLAC, AAC/M4A, WMA,
 AIFF, tracker formats and MIDI (MID/MIDI/RMI), subject to the host's installed
 decoders. The picker filters these common formats. Native MIDI decoding was
 also exercised in ELTEN 3.0.5. Unsupported or missing files are reported by the
 editor; a later unavailable file is logged once per selection, not retried every
-frame. There is no download or file conversion during playback.
+frame. Playback reads local files only.
+
+The versioned download is stored in the user's Power Games data directory.
+The worker streams the files over HTTPS, verifies their size and SHA-256
+against the runtime manifest, then publishes each verified file by renaming
+it. An incomplete pack is silent and a retry reuses verified files. Progress
+and cancellation use the host's native task. The source Opus files and
+attributions are in `optional/game-music/v1`. That directory is outside the
+release staging allowlist. Keep a published pack's filenames and bytes stable
+for older clients. A changed pack needs a new directory and matching manifest.
 
 `GameRoomBackgroundMusic` owns one looping native stream for the current
 application runtime. Main entry points retain it across forms. Shared forms
@@ -27,7 +44,9 @@ Only one background plays at once. Its volume combines the track's level with
 All Power Games sounds; it does not change the global mixer or acquire HRTF
 effects. During a game the loop uses the same output gate as the other game
 sounds, including muting when the table is covered. It does not restart when
-the window is uncovered. Existing per-game music retains its own controls.
+the window is uncovered. A game can suppress the room background for a
+particular replay. Typoholism uses this during Survival to let its timed
+music play on its own. Existing per-game music retains its own controls.
 If a selected track is disabled, its context is silent rather than playing the
 other background. No timer or polling was added for switching.
 

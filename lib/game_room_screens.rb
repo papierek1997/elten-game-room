@@ -301,7 +301,7 @@ module GameRoomScreens
     attr_reader :table_watch_baseline
 
     def initialize(values, games:, program: nil, preset_editor: nil, preset_writer: nil,
-      table_watch_available: true, table_watch_loader: nil, table_watch_unavailable: -> { nil })
+      table_watch_available: true, table_watch_loader: nil, table_watch_unavailable: -> { nil }, music_downloader: nil)
       @program = program
       @table_watch_unavailable = table_watch_unavailable
       @values = values.to_h
@@ -309,6 +309,7 @@ module GameRoomScreens
       @hrtf_games = @games.select { |game| game[:spatial_audio] == true }
       @preset_editor = preset_editor
       @preset_writer = preset_writer
+      @music_downloader = music_downloader
       @table_watch_available = table_watch_available
       @table_watch_loader = table_watch_loader
       @table_watch_baseline = @values["table_watch_games"].to_a.dup if table_watch_available
@@ -346,6 +347,12 @@ module GameRoomScreens
       end
       hrtf = hrtf_controls
       backgrounds, background_fields = background_music_controls
+      if @music_downloader
+        download_music = Button.new(GameRoomContent.utf8(_("Download game soundtracks")))
+        download_music.on(:press) { @music_downloader.call }
+        downloaded_music = CheckBox.new(GameRoomContent.utf8(_("Play downloaded game soundtracks")),
+          checked: setting_enabled?("downloaded_game_music"))
+      end
       widget_enabled = CheckBox.new(
         _("Show Power Games on the ELTEN main screen"),
         checked: setting_enabled?("widget_enabled")
@@ -390,7 +397,7 @@ module GameRoomScreens
         [primary_language, known_languages, background_speech, background_turn, background_sounds],
         [lobby_games, created, joined, left, computers],
         [invitation_policy, watched_games, watched_contacts, invitation_blacklist],
-        hrtf + volume_fields.values + background_fields.values.flatten,
+        hrtf + volume_fields.values + background_fields.values.flatten + [download_music, downloaded_music].compact,
         [widget_enabled, widget_games, widget_unavailable, widget_contacts, presets].compact
       ]
       form = PresetSettingsForm.new([sections] + groups.flatten + [save_button, cancel_button], program: @program, quiet: true)
@@ -481,6 +488,7 @@ module GameRoomScreens
         "widget_show_unavailable" => widget_unavailable.checked
       })
       result["table_watch_games"] = selected_game_ids(watched_games) if @table_watch_available
+      result["downloaded_game_music"] = downloaded_music.checked if downloaded_music
       result
     end
 

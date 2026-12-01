@@ -88,4 +88,29 @@ output.tick
 raise 'Music ignores later changes to window focus' unless probe.volume.zero?
 muted.close
 output.close
+
+values = {'sound_volumes' => {'all' => 50}, 'background_music' => tracks}
+values['background_music']['game']['enabled'] = false
+requested = []
+opened = []
+downloaded = GameRoomBackgroundMusic.new(settings: -> { values },
+  downloaded_track: ->(id) { requested << id; __FILE__ if id == 'mania_pisania' },
+  open_sound: ->(path) { opened << path; BackgroundSoundProbe.new })
+replay = Struct.new(:finished?).new(false)
+downloaded.enter
+downloaded.game(owner, replay, game_id: 'mania_pisania')
+raise 'Downloaded game soundtrack did not start' unless opened.size == 2 && requested == ['mania_pisania']
+downloaded.game(owner, replay, game_id: 'mania_pisania', background_allowed: false)
+values['background_music']['game']['enabled'] = true
+downloaded.update
+raise 'A background started in Survival' unless opened.size == 2 && requested == ['mania_pisania']
+downloaded.leave_game(owner)
+raise 'Menu background did not resume after Survival' unless opened.size == 3
+downloaded.game(owner, replay, game_id: 'mania_pisania')
+raise 'Custom file did not take priority' unless opened.size == 4 && requested == ['mania_pisania']
+values['background_music']['game']['enabled'] = false
+values['downloaded_game_music'] = false
+downloaded.update
+raise 'Downloaded soundtrack ignored opt-out' unless opened.size == 4 && requested == ['mania_pisania']
+downloaded.close
 puts 'Background music: local loops, nested forms, game transition, volume, cleanup and unavailable file passed.'
