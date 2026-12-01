@@ -13,8 +13,7 @@ SecureRandom.define_singleton_method(:hex) do |n=16|
   Array.new(n) { random.rand(256).to_s(16).rjust(2,'0') }.join
 end
 begin
-  env = GameRoomTest::PrivateSimulation.new_game(game:game, players:reference.fetch('players'),
-    options:reference.fetch('options'), seed:reference.fetch('seed'))
+  env = GameRoomTest::PrivateSimulation.from_contract(game:game, item:reference)
   hashes = {}
   # PrivateSimulation can automatically deal again before its next recorded
   # checkpoint. Derive settlement boundaries from the fixed legal plays,

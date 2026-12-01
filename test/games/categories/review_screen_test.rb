@@ -37,8 +37,8 @@ Form.driver = lambda do |form|
     runner = screen.instance_variable_get(:@session_runner)
     assert(runner.is_a?(GameRoomSessionRunner), 'screen did not create the real session runner')
     real_submit = runner.method(:submit)
-    runner.define_singleton_method(:submit) do |**arguments|
-      result = real_submit.call(**arguments)
+    runner.define_singleton_method(:submit) do |**arguments, &confirmed|
+      result = real_submit.call(**arguments, &confirmed)
       submissions << {revision: arguments.fetch(:replay).accepted_events.length,
         action: arguments.fetch(:selection)['action'], result: result.first}
       result
@@ -52,7 +52,8 @@ Form.driver = lambda do |form|
     review_surface ||= surface
     review_form ||= form
     assert(surface.equal?(review_surface) && form.equal?(review_form), 'inline review unexpectedly rebuilt its form')
-    assert(events.length == prefix_count + step, 'earlier inline grade was not committed exactly once')
+    assert(events.length == prefix_count + step,
+      "Earlier grade not committed exactly once at step #{step}: #{events.drop(prefix_count).map { |e| e['action'] }}, #{submissions.inspect}")
     if step < choices.length
       index, choice = choices[step]
       control = surface.fields[1 + index]

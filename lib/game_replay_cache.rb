@@ -91,9 +91,12 @@ class GameRoomReplayCache
 
     # Reducers return one index per accepted input, in wire order. When
     # every input was accepted the owned native log is already the result.
-    def accepted_rows(indices)
+    def accepted_rows(indices, mutable_raw: false)
       return @source if @source && indices.size == @source.size
       selected = indices.size == @events.size ? @events : indices.map { |i| @events.fetch(i) }
+      # Some legacy reducers expose a writable result list for raw callers.
+      # Never hand out our own array; its authenticated entries stay sealed.
+      return selected.frozen? ? selected.dup : selected if mutable_raw && !@source
       GameRoomSnapshot::Log.from_sealed(selected, bytes: @retained_bytes)
     end
 

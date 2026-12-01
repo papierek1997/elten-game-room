@@ -159,7 +159,9 @@ module GameRoomGames
 
     def game_start_options(values, players:, fixed: false)
       result = super
-      result['rack_seed'] = SecureRandom.random_number(2**31) if !fixed && B::Rules.competition?(result)
+      if !fixed && B::Rules.competition?(result)
+        result['rack_seed'] = block_given? ? yield(2**31) : SecureRandom.random_number(2**31)
+      end
       result
     end
 
@@ -200,12 +202,18 @@ module GameRoomGames
           indices << prefix + offset
           history << HistoryEntry.new(key: "billiards:#{event_id}", event_id: event_id, actor: actor,
             kind: :move, text: event_text(event['action'], actor, state, data, input.players, previous_ruling))
+          if state[:phase] == :finished && B::Rules.competition?(options)
+            winner = state[:winner] && input.players.fetch(state[:winner])
+            entry = result_history(event_id: event_id, winner: winner, draw: winner.nil?)
+            entry.text = match_result_text(state, winner)
+            history << entry
+          end
         end
         [state, indices, history, timing]
       end
       result = Replay.new(players: input.players, current_player: state[:phase] == :finished ? nil : input.players[state[:turn]],
         winner: state[:winner] && input.players[state[:winner]], draw: state[:phase] == :finished && state[:winner].nil?, board: nil, state: state, history: history,
-        accepted_events: indices.map { |i| input.events.fetch(i) })
+        accepted_events: input.accepted_rows(indices, mutable_raw: true))
       result.round_timing = timing
       result
     end
@@ -289,8 +297,7 @@ module GameRoomGames
     def result_text(replay)
       return nil unless replay.finished?
       return _('Practice finished.') unless B::Rules.competition?(replay.state[:options])
-      return _('The match is tied, %{score}.') % {score: replay.state[:racks].join(':')} if replay.draw
-      _('%{player} wins the match, %{score}.') % {player: participant_name(replay.winner), score: replay.state[:racks].join(':')}
+      match_result_text(replay.state, replay.winner)
     end
 
     def surface_spec(replay, viewer)
@@ -349,6 +356,12 @@ module GameRoomGames
     end
 
     private
+
+    def match_result_text(state, winner)
+      score = state[:racks].join(':')
+      return _('The match is tied, %{score}.') % {score: score} unless winner
+      _('%{player} wins the match, %{score}.') % {player: participant_name(winner), score: score}
+    end
 
     def initial_billiards_state(options, input)
       initial = {balls: starting_balls(options['layout']), options: options,

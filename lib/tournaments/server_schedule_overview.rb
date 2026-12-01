@@ -9,6 +9,7 @@ module GameRoomTournaments
   # Shared schedule and explicit ordinary-table entry for the selected fixture.
   class ServerScheduleOverview < TournamentWindow
     using GameRoomLocalization::Translations
+    FORFEIT_KINDS = %w[ordinary-match-forfeit-v1 ordinary-match-cancel-forfeit-v1 ordinary-match-forfeit-v2 ordinary-match-forfeit-v3].freeze
     def initialize(program:, workspace:, owner:, publication:,mode: :matches,initial_phase_id:nil)
       super(program: program, workspace: workspace, owner: owner)
       @publication = publication
@@ -73,8 +74,9 @@ module GameRoomTournaments
       make_form(fields+[back], cancel: back)
       @form.hide(back)
       @match_list.on(:select) do
-        if completed_match_selected?
-          interaction{@owner.notify(text(_("This match has already been played.")))}
+        match=@matches && @matches[@match_list.index]
+        if match && (receipt=receipt_for(match))
+          interaction{@owner.notify(completion_notice(match,receipt))}
         else
           @play.press
         end
@@ -301,15 +303,38 @@ module GameRoomTournaments
         !@result_view['results'].any?{|receipt|receipt['match_id']==match['match_id'] && receipt['leg']==match['leg']}
     end
     def experimental_ui?;@workspace.respond_to?(:experimental_ui?) && @workspace.experimental_ui?;end
-    def completed_match_selected?
-      match=@matches && @matches[@match_list.index]
-      match && completed_match?(match)
+    def unplayed_pairing_leg?(match,receipt)
+      match['leg']!=receipt['leg'] || match['match_id']!=receipt['match_id']
+    end
+
+    def unplayed_pairing_notice
+      text(_("Not played. No points were awarded for this pairing."))
+    end
+
+    def completion_notice(match,receipt)
+      return unplayed_pairing_notice if unplayed_pairing_leg?(match,receipt)
+      return text(_("Administrative result. Organizer: %{organizer}."))%{organizer:receipt.fetch('organizer')} if receipt['kind']=='ordinary-match-forfeit-v3'
+      return text(_("This match was decided by forfeit.")) if FORFEIT_KINDS.include?(receipt['kind'])
+      text(_("This match has already been played."))
     end
 
     def show_match_result
-      return unless current? && completed_match_selected?
-      match=@matches[@match_list.index]
-      receipt=receipt_for(match)
+      return unless current? && @matches && (match=@matches[@match_list.index]) && (receipt=receipt_for(match))
+      value=if unplayed_pairing_leg?(match,receipt)
+        unplayed_pairing_notice
+      else
+        receipt_details(receipt)
+      end
+      details=readonly(_("Result details"),value)
+      back=Button.new(text(_("Back")))
+      form=GameRoomUI::Form.new([details,back],program:@program,quiet:true)
+      form.hide(back)
+      form.cancel_button=back
+      back.on(:press){form.resume}
+      form.wait
+    end
+
+    def receipt_details(receipt)
       value=result_label(receipt.fetch('summary'),team_names)
       if receipt['kind']=='ordinary-match-forfeit-v3'
         value += "\n"+text(_("Administrative result. Organizer: %{organizer}."))%{organizer:receipt.fetch('organizer')}
@@ -320,13 +345,7 @@ module GameRoomTournaments
         explanation=ServerForfeitScreen.explanation(receipt)
         value += "\n"+text(explanation) if explanation
       end
-      details=readonly(_("Result details"),value)
-      back=Button.new(text(_("Back")))
-      form=GameRoomUI::Form.new([details,back],program:@program,quiet:true)
-      form.hide(back)
-      form.cancel_button=back
-      back.on(:press){form.resume}
-      form.wait
+      value
     end
 
     def forfeit_diagnostics(view)
@@ -389,8 +408,14 @@ module GameRoomTournaments
     end
 
     def match_label(match,names,result,teams)
-      status=result ? result_label(result['summary'],teams).lines.map(&:strip).join('; ') : text(_("To be played"))
-      status=text(_("Forfeit"))+"; "+status if result && %w[ordinary-match-forfeit-v1 ordinary-match-cancel-forfeit-v1 ordinary-match-forfeit-v2 ordinary-match-forfeit-v3].include?(result['kind'])
+      status=if !result
+        text(_("To be played"))
+      elsif unplayed_pairing_leg?(match,result)
+        unplayed_pairing_notice
+      else
+        summary=result_label(result['summary'],teams).lines.map(&:strip).join('; ')
+        FORFEIT_KINDS.include?(result['kind']) ? text(_("Forfeit"))+"; "+summary : summary
+      end
       label=names.join(' — ')
       label+="; "+text(_("Return match")) if match['leg']==2
       label+"; "+status

@@ -16,8 +16,7 @@ random = Random.new(reference.fetch('seed'))
 SecureRandom.define_singleton_method(:hex) { |n = 16| Array.new(n) { random.rand(256).to_s(16).rjust(2,'0') }.join }
 historical_game = GameRoomGames::QuizParty.new
 historical_game.extend(GameRoomTest::HistoricalQuizQuestionProducer)
-env = GameRoomTest::PrivateSimulation.new_game(game:historical_game,
-  players:reference.fetch('players'), options:reference.fetch('options'), seed:reference.fetch('seed'))
+env = GameRoomTest::PrivateSimulation.from_contract(game:historical_game, item:reference)
 old_stages = [*reference.fetch('steps'), reference.fetch('final')]
 new_stages = [*current.fetch('steps'), current.fetch('final')]
 old_stages.each_with_index do |expected, index|

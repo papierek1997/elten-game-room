@@ -192,6 +192,22 @@ and reproduces all 17 former full hashes, while checking unchanged rule state,
 text, actions, events, actor, legal order and RNG. Updating hashes without this
 semantic proof is not an acceptable way to validate a strategy change.
 
+Restore archived model fixtures with `PrivateSimulation.from_contract`.
+Starting a new table instead silently applies today's first-player, blind or
+rack rules to a historical sequence. Check new starts separately with the
+live setup path; offline paired training must use the same opening seed.
+
+The sparse v5 replay reference was checked against release `3a83a2d1` on
+392 checkpoints of the original eleven traces. It changes 242 full replay
+hashes, no recorded action, actor, legal choice, RNG sample or serialized
+event. The field-level differences are chess's retained repetition positions;
+Solitaire Mahjong's derived board data and event bounds; Five Dice's planning
+revision; the explicit winner in Typing Mania; Mancala's sowing-side label;
+the settled-deal checkpoint in Hearts, Belote and Jass; Cribbage's go/count
+announcements; Darts's roster, round boundary and tie-break notice; and, in
+Billiards, the order of two option fields and the final match score in the
+exported history. Earlier reference files remain intact.
+
 `fixtures/polish_messages.json` contains independent expected text for
 translation regressions, grouped by the behavior being checked. It comes
 from existing wording checks and release history; the translation CLI never

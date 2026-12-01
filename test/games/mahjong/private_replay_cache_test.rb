@@ -64,7 +64,7 @@ ensure
 end
 
 def check_private_cache_refusal(game, session, events, repository)
-  adapter = game.send(:adapter_for_options, 'variant'=>'hong_kong')
+  adapter = game.send(:adapter_for_variant, 'hong_kong')
   reduce = adapter.method(:private_table_reduce)
   adapter.define_singleton_method(:private_table_reduce) do |*arguments|
     result = reduce.call(*arguments)
@@ -114,7 +114,7 @@ def check_private_cache_concurrency(game, session, events, native)
   release << true
   results = Timeout.timeout(5) { threads.map(&:value) }
   assert(results.all? { |result| normalized_private_replay(result) == normalized_private_replay(expected) }, 'Concurrent replay changed either account result')
-  adapter = game.send(:adapter_for_options, 'variant'=>'hong_kong')
+  adapter = game.send(:adapter_for_variant, 'hong_kong')
   %i[@mahjong_private_input @mahjong_private_resource @mahjong_private_cache].each do |name|
     assert(adapter.instance_variable_get(name).nil?, "A concurrent refusal resurrected #{name}")
   end
@@ -167,7 +167,7 @@ end
       assert(counts[:private_table_apply] >= raw.size, 'A new attachment reused a prior visit')
       repository.resource = nil
       checked_private_cache(tested, initial.session, raw, repository, label: 'missing attachment')
-      adapter = tested.send(:adapter_for_options, 'variant'=>variant)
+      adapter = tested.send(:adapter_for_variant, variant)
       assert(!adapter.instance_variable_get(:@mahjong_private_input) && !adapter.instance_variable_get(:@mahjong_private_cache), 'Missing resource retained a private cache')
       repository.resource = native.replay_resource_identity(initial.session)
       checked_private_cache(tested, initial.session, raw, repository, label: 'restored attachment')

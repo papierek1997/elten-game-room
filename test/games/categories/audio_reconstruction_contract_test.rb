@@ -8,7 +8,7 @@ repository = CategoriesRepository.new(%w[Alice Bob])
 session = {'id' => 901, 'options' => JSON.generate(game.default_options.merge('round_time' => 30))}
 context = GameRoomGames::ActionContext.new(session_id: 901, table_id: 902, now: 100,
   hidden_submissions: HiddenSubmissions::Vault.new(HiddenSubmissions::MemoryStorage.new),
-  random_source: GameRoomRandom::SequenceSource.new([1]))
+  random_source: GameRoomRandom::SeededSource.new(1))
 events = []
 initial = game.replay(session, events, repository)
 status, plan = game.action_for(game.automatic_action(initial, 'Alice', context: context), initial, 'Alice', context: context)
@@ -30,7 +30,7 @@ end
 [10, 15, 19, 20].each do |duration|
   short = session.merge('options' => JSON.generate(game.default_options.merge('round_time' => duration)))
   before = game.replay(short, [], repository)
-  ctx = GameRoomGames::ActionContext.new(now: 100, random_source: GameRoomRandom::SequenceSource.new([1]))
+  ctx = GameRoomGames::ActionContext.new(now: 100, random_source: GameRoomRandom::SeededSource.new(1))
   status, move = game.action_for(game.automatic_action(before, 'Alice', context: ctx), before, 'Alice', context: ctx)
   assert(status == :ok, 'Timed round setup failed')
   rows = []

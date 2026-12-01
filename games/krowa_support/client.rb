@@ -141,8 +141,8 @@ module GameRoomGames
       record_daily_completion(replay, viewer)
       begin
         word = if replay.state[:options]["variant"] == "race"
-          EltenAPI::Tasks.run(title: _("Receiving the private solution"), cancellable: true, show_after: 2) do
-            @private_reveal.update(replay, viewer, context)
+          @private_reveal.update(replay, viewer, context) do |work|
+            EltenAPI::Tasks.run(title: _("Receiving the private solution"), cancellable: true, show_after: 2) { work.call }
           end
         end
         identity = [replay.state[:commitment], word]
