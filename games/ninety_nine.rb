@@ -1,11 +1,13 @@
 require_relative "../lib/game_card_wire"
 require "digest"
 require_relative "base"
+require_relative "public_event_replay"
 require_relative "../lib/card_deck_history"
 require_relative "../lib/game_bots"
 require_relative "../lib/game_tree_search"
 require_relative "../lib/ninety_nine_strategy"
 require_relative "../lib/game_turn_clock"
+require_relative "../lib/game_round_cues"
 
 require_relative "../lib/game_room_localization"
 
@@ -14,6 +16,7 @@ GameRoomServerRandom.register('ninety_nine', ['deal'])
 module GameRoomGames
   using GameRoomLocalization::Translations
   class NinetyNine < Base
+    include AccountCardReplay
     def round_pause_seconds(_replay); GameRoomRoundPause::SECONDS; end
     def standard_round_end_sound?; false; end
     CARD_HAND_ORDER = PLAYROOM_HAND_ORDER
@@ -25,27 +28,6 @@ module GameRoomGames
     include GameRoomCardDeckHistory
     RANKS = %w[2 3 4 5 6 7 8 9 T J Q K A].freeze
     SUITS = %w[C D H S].freeze
-    SUIT_NAMES = {
-      "C" => _("clubs"),
-      "D" => _("diamonds"),
-      "H" => _("hearts"),
-      "S" => _("spades")
-    }.freeze
-    RANK_NAMES = {
-      "2" => "2",
-      "3" => "3",
-      "4" => "4",
-      "5" => "5",
-      "6" => "6",
-      "7" => "7",
-      "8" => "8",
-      "9" => "9",
-      "T" => "10",
-      "J" => _("jack"),
-      "Q" => _("queen"),
-      "K" => _("king"),
-      "A" => _("ace")
-    }.freeze
 
     def event_sound_cues(event:, before_replay:, after_replay:, history:, viewer:, random_variant:)
       action = event["action"].to_s
@@ -55,7 +37,6 @@ module GameRoomGames
 
       previous_total = before_replay&.state.to_h.fetch(:total, 0).to_i
       current_total = after_replay&.state.to_h.fetch(:total, previous_total).to_i
-      viewer_played = GameRoomParticipants.same?(event["actor"], viewer)
       cues = ["play"]
       card, _mode = event["value"].to_s.split("|", 2)
       rank = card.to_s[1]
@@ -65,8 +46,11 @@ module GameRoomGames
       end
       cues << "draw2" if [33, 66].any? { |limit| previous_total < limit && current_total > limit }
       cues << "ninety3366" if [33, 66].include?(current_total) && current_total > previous_total
-      cues << (viewer_played ? "win1" : "lose1") if current_total == 99
-      cues << (viewer_played ? "lose1" : "win1") if current_total > 99
+      if current_total >= 99 && GameRoomRoundCues.active_listener?(self,before_replay,viewer)
+        actor_won = current_total == 99
+        viewer_played = GameRoomParticipants.same?(event["actor"], viewer)
+        cues << (actor_won == viewer_played ? "win1" : "lose1")
+      end
       cues << "draw" if action == "play_draw"
       cues
     end
@@ -197,49 +181,9 @@ module GameRoomGames
     end
 
     def replay(session, events, repository)
-      players = repository.players_for(session)
-      state = initial_state(players, options_from_json(session["options"]))
-      GameRoomPrivateCardLedger.initialize_state(state, session) if GameRoomPrivateCards.enabled?(session)
-      accepted = []
-      seen = {}
-      history = [starting_history(players)]
-
-      events.each do |event|
-        break if state[:winner] != nil
-        original_event = event
-        event_id = repository.event_id(event)
-        next if seen[event_id]
-        # Native disclosure remains public even when a timeout has already
-        # made this play's turn envelope stale. It does not accept the play.
-        GameRoomPrivateCardLedger.observe_reveal(state, event, repository.actor_of(event, session)) if state[:private_cards]
-        internal = state[:private_cards] && %w[private_deal private_recycle private_ready initial_hand private_draw].include?(event['action'])
-        decoded = internal ? [event, GameRoomSessionClock.from_server(session, event['created_at'].to_i, event: event)] : GameRoomTurnClock.decode(state, event)
-        next unless decoded
-        event, time = decoded
-        next if %w[play play_draw draw skip_draw no_cards].include?(event["action"]) && ninety_deadline_reached?(state, time)
-        actor = repository.actor_of(event, session)
-        previous_recycle = state[:recycle_count]
-        applied = apply_replay_event(state, event, session, repository, history, time)
-        if applied
-          record_deck_reshuffle(history, previous_recycle, state[:recycle_count], event_id)
-          # A standalone legacy play still owes a draw, with the same clock.
-          waiting = state[:phase] == :awaiting_draw || (state[:private_cards] && private_waiting?(state))
-          GameRoomTurnClock.advance(state, time, running: state[:phase] == :playing) unless waiting
-          accepted << original_event
-          seen[event_id] = true
-        end
-      end
-      GameRoomTurnClock.attach_session(state, session)
-      Replay.new(
-        board: nil,
-        players: players,
-        current_player: state[:current_player],
-        winner: state[:winner],
-        draw: false,
-        accepted_events: accepted,
-        history: compact_penalties(history),
-        state: state
-      )
+      result = super
+      GameRoomTurnClock.attach_session(result.state, session)
+      result
     end
 
     def automatic_action(replay, actor, context: nil)
@@ -414,32 +358,66 @@ module GameRoomGames
 
     def describe_event(event, repository, replay, viewer)
       event_id = repository.event_id(event)
-      entries = history_entries_for_display(replay, viewer).select { |entry| entry.event_id.to_i == event_id.to_i }
-      entries.empty? ? nil : entries.map(&:text)
+      entries = GameRoomSnapshot.history_for_event(replay.history, event_id)
+      entries.empty? ? nil : entries.map { |entry| display_history_entry(entry, viewer).text }
     end
 
     def history_entries_for_display(replay, viewer, surface_state: {})
-      replay.history.map do |entry|
-        if entry.kind == :timeout_penalty && same_user?(entry.actor, viewer)
-          HistoryEntry.new(**entry.to_h.merge(text: _("You lose 1 token for running out of time.")))
-        else
-          entry
-        end
-      end
+      replay.history.map { |entry| display_history_entry(entry, viewer) }
     end
 
     private
 
+    def display_history_entry(entry, viewer)
+      return entry unless entry.kind == :timeout_penalty && same_user?(entry.actor, viewer)
+      HistoryEntry.new(**entry.to_h.merge(text: _("You lose 1 token for running out of time.")))
+    end
+
+    def reduce_public_events(state, events, repository, session, seen, history)
+      events.each_with_index do |original, index|
+        break if state[:winner]
+        id = repository.event_id(original)
+        next if seen[id]
+        actor = repository.actor_of(original, session)
+        # A stale play may still contain an authoritative public reveal.
+        GameRoomPrivateCardLedger.observe_reveal(state, original, actor) if state[:private_cards]
+        internal = state[:private_cards] && %w[private_deal private_recycle private_ready initial_hand private_draw].include?(original['action'])
+        decoded = internal ? [original, GameRoomSessionClock.from_server(session, original['created_at'].to_i, event: original)] : GameRoomTurnClock.decode(state, original)
+        next unless decoded
+        event, time = decoded
+        next if %w[play play_draw draw skip_draw no_cards].include?(event['action']) && ninety_deadline_reached?(state,time)
+        batch = []
+        previous = state[:recycle_count]
+        applied = if state[:private_cards]
+          apply_replay_event(state, event, session, repository, batch, time)
+        else
+          # Authenticate the original receipt, not a decoded copy of its payload.
+          apply_rule_event(state, event, actor, id, batch, time)
+        end
+        record_deck_reshuffle(batch, previous, state[:recycle_count], id) if applied
+        # Penalties group by receipt, never across independent moves.
+        history.concat(batch.any? { |e| e.kind == :penalty } ? compact_penalties(batch) : batch)
+        next unless applied
+        waiting = state[:phase] == :awaiting_draw || (state[:private_cards] && private_waiting?(state))
+        GameRoomTurnClock.advance(state, time, running: state[:phase] == :playing) unless waiting
+        seen[id] = true
+        yield original, index
+      end
+    end
+
     def apply_replay_event(state, event, session, repository, history, time)
-      actor = repository.actor_of(event, session)
+      apply_rule_event(state, event, repository.actor_of(event, session), repository.event_id(event), history, time)
+    end
+
+    def apply_rule_event(state, event, actor, id, history, time)
       case event['action']
-      when 'deal' then apply_deal(state, event, actor, repository, history)
-      when 'play' then apply_play(state, event, actor, repository, history)
-      when 'play_draw' then apply_play_draw(state, event, actor, repository, history)
-      when 'draw' then apply_draw(state, event, actor, repository, history)
-      when 'skip_draw' then apply_skip_draw(state, event, actor, repository, history)
-      when 'no_cards' then apply_no_cards(state, event, actor, repository, history)
-      when 'turn_timeout' then apply_timeout(state, event, actor, repository, history, time)
+      when 'deal' then apply_deal(state, event, actor, id, history)
+      when 'play' then apply_play(state, event, actor, id, history)
+      when 'play_draw' then apply_play_draw(state, event, actor, id, history)
+      when 'draw' then apply_draw(state, actor)
+      when 'skip_draw' then apply_skip_draw(state, actor, id, history)
+      when 'no_cards' then apply_no_cards(state, actor, id, history)
+      when 'turn_timeout' then apply_timeout(state, event, actor, id, history, time)
       else false
       end
     end
@@ -452,11 +430,10 @@ module GameRoomGames
       [:playing, :awaiting_draw].include?(state[:phase]) && GameRoomTurnClock.expired?(state, now)
     end
 
-    def apply_timeout(state, event, actor, repository, history, time)
+    def apply_timeout(state, event, actor, event_id, history, time)
       return false unless same_user?(actor, state[:players].first) && ninety_deadline_reached?(state, time)
       return false unless /\A[0-9a-z]+\z/.match?(event["value"].to_s) && event["value"].to_i(36) == state[:turn_deadline]
       player = state[:current_player]
-      event_id = repository.event_id(event)
       charges = []
       charge_player(state, player, 1, event_id, charges, "")
       history << HistoryEntry.new(key: "timeout:#{event_id}",
@@ -470,7 +447,7 @@ module GameRoomGames
         next_player = next_active_player(state, player, 1) if next_player == nil || state[:eliminated][next_player]
         # Old split play/draw events may owe a replacement card. Complete that
         # obligation, but never draw an extra card or choose a card to play.
-        apply_draw(state, event, player, repository, history) if state[:phase] == :awaiting_draw && !state[:eliminated][player]
+        apply_draw(state, player) if state[:phase] == :awaiting_draw && !state[:eliminated][player]
         state[:phase] = :playing
         state[:current_player] = next_player
         state[:pending_player] = nil
@@ -501,7 +478,7 @@ module GameRoomGames
       }
     end
 
-    def apply_deal(state, event, actor, repository, history)
+    def apply_deal(state, event, actor, event_id, history)
       return false if !same_user?(actor, state[:players].first)
       return false if ![:awaiting_deal, :round_complete].include?(state[:phase])
 
@@ -538,7 +515,6 @@ module GameRoomGames
       state[:hands] = hands
       state[:draw_pile] = deck
       state[:discard] = []
-      event_id = repository.event_id(event)
       history << HistoryEntry.new(
         key: "deal:#{round}",
         text: _("Round %{round} was dealt by %{dealer}. Pile: zero.") % {
@@ -554,7 +530,7 @@ module GameRoomGames
       false
     end
 
-    def apply_play(state, event, actor, repository, history)
+    def apply_play(state, event, actor, event_id, history)
       return false if state[:phase] != :playing
       return false if !same_user?(state[:current_player], actor)
 
@@ -569,7 +545,6 @@ module GameRoomGames
       state[:discard] << card
       state[:total] = new_total
       state[:direction] *= -1 if card_rank(card) == "4" && active_players(state).length > 2
-      event_id = repository.event_id(event)
       history << HistoryEntry.new(
         key: "play:#{event_id}",
         text: _("%{player} played %{card}. Pile: %{total}.") % {
@@ -633,7 +608,7 @@ module GameRoomGames
       false
     end
 
-    def apply_draw(state, event, actor, repository, history)
+    def apply_draw(state, actor)
       return false if state[:phase] != :awaiting_draw
       return false if !same_user?(state[:current_player], actor)
 
@@ -650,11 +625,11 @@ module GameRoomGames
     # drawing its replacement can never be split by a failed second request.
     # Apply the compound event to a private state first and commit it only when
     # both parts are valid.
-    def apply_play_draw(state, event, actor, repository, history)
+    def apply_play_draw(state, event, actor, event_id, history)
       next_state = Marshal.load(Marshal.dump(state))
       next_history = []
-      return false if !apply_play(next_state, event, actor, repository, next_history)
-      return false if !apply_draw(next_state, event, actor, repository, next_history)
+      return false if !apply_play(next_state, event, actor, event_id, next_history)
+      return false if !apply_draw(next_state, actor)
 
       state.replace(next_state)
       history.concat(next_history)
@@ -663,11 +638,10 @@ module GameRoomGames
       false
     end
 
-    def apply_skip_draw(state, event, actor, repository, history)
+    def apply_skip_draw(state, actor, event_id, history)
       return false if state[:phase] != :awaiting_draw
       return false if !same_user?(state[:current_player], actor)
 
-      event_id = repository.event_id(event)
       history << HistoryEntry.new(
         key: "skip_draw:#{event_id}",
         text: _("%{player} continued without drawing and now has %{count} cards.") % {
@@ -682,13 +656,12 @@ module GameRoomGames
       true
     end
 
-    def apply_no_cards(state, event, actor, repository, history)
+    def apply_no_cards(state, actor, event_id, history)
       return false if state[:phase] != :playing
       return false if !same_user?(state[:current_player], actor)
       return false if !hand_for(state, actor).empty?
 
       player = player_key(state, actor)
-      event_id = repository.event_id(event)
       charge_player(state, player, 3, event_id, history, _("starting a turn without cards"))
       history << HistoryEntry.new(
         key: "no_cards:#{event_id}",
@@ -922,15 +895,8 @@ module GameRoomGames
     end
 
     def penalty_text(actors, amount)
-      names = actors.to_a.map { |actor| participant_name(actor) }
-      players = if names.length <= 1
-        names.first.to_s
-      elsif names.length == 2
-        _("%{first} and %{second}") % { first: names[0], second: names[1] }
-      else
-        _("%{others}, and %{last}") % { others: names[0...-1].join(", "), last: names[-1] }
-      end
-      singular, plural = if names.length == 1
+      players = participant_list_text(actors)
+      singular, plural = if actors.length == 1
         ["%{players} loses %{count} token.", "%{players} loses %{count} tokens."]
       else
         ["%{players} lose %{count} token.", "%{players} lose %{count} tokens."]
@@ -1039,8 +1005,8 @@ module GameRoomGames
 
     def card_label(card)
       _("%{rank} of %{suit}") % {
-        rank: RANK_NAMES.fetch(card_rank(card), card_rank(card)),
-        suit: SUIT_NAMES.fetch(card_suit(card), card_suit(card))
+        rank: standard_card_name(card_rank(card)),
+        suit: standard_card_name(card_suit(card))
       }
     end
 

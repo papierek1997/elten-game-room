@@ -8,6 +8,8 @@ module GameRoomQuizContributions
   class Drafts
     using GameRoomLocalization::Translations
     FILE = 'quiz_creator_recovery.json'
+    UNREAD = Object.new.freeze
+    private_constant :UNREAD
 
     def initialize(storage, user:, current_user:)
       @storage, @user, @current_user = storage, user.to_s.downcase, current_user
@@ -25,7 +27,7 @@ module GameRoomQuizContributions
     end
 
     def list
-      transaction do |account|
+      read_account do |account|
         entries(account).map { |_, _, value| editor_copy(value) }
       end
     end
@@ -59,7 +61,7 @@ module GameRoomQuizContributions
     end
 
     def delivered?(key)
-      transaction { |account| account['delivered'].include?(key) }
+      read_account { |account| account['delivered'].include?(key) }
     end
 
     def delivered(key)
@@ -100,6 +102,37 @@ module GameRoomQuizContributions
       copy
     end
 
+    def read_account
+      check_account
+      root = @storage.read_json(FILE, default: UNREAD)
+      if root.equal?(UNREAD)
+        # A writer may have created the file between the read and this check.
+        root = File.exist?(@storage.data_path(FILE)) ? @storage.read_json(FILE, default: UNREAD) : empty_root
+      end
+      check_account
+      result = yield account_data(root)
+      check_account
+      result
+    end
+
+    def empty_root
+      {'version' => 1, 'accounts' => {}}
+    end
+
+    def account_data(root, create: false)
+      unless root.is_a?(Hash) && root['version'] == 1 && root['accounts'].is_a?(Hash)
+        raise Invalid, _('The local question drafts could not be read. The file has not been replaced.')
+      end
+      account = root['accounts'].fetch(@user) do
+        fresh = {'drafts' => {}, 'delivered' => []}
+        root['accounts'][@user] = fresh if create
+        fresh
+      end
+      raise Invalid, _('Invalid local drafts.') unless account.is_a?(Hash) && account['drafts'].is_a?(Hash) &&
+        account['delivered'].is_a?(Array) && (!account.key?('branches') || account['branches'].is_a?(Hash))
+      account
+    end
+
     def transaction
       check_account
       result = nil
@@ -107,15 +140,9 @@ module GameRoomQuizContributions
         check_account
         if root == {'new_creator_file' => true}
           raise Invalid, _('The local question drafts could not be read. The file has not been replaced.') if File.exist?(@storage.data_path(FILE))
-          root.replace('version' => 1, 'accounts' => {})
+          root.replace(empty_root)
         end
-        unless root.is_a?(Hash) && root['version'] == 1 && root['accounts'].is_a?(Hash)
-          raise Invalid, _('The local question drafts could not be read. The file has not been replaced.')
-        end
-        account = root['accounts'][@user] ||= {'drafts' => {}, 'delivered' => []}
-        raise Invalid, _('Invalid local drafts.') unless account.is_a?(Hash) && account['drafts'].is_a?(Hash) &&
-          account['delivered'].is_a?(Array) && (!account.key?('branches') || account['branches'].is_a?(Hash))
-        result = yield account
+        result = yield account_data(root, create: true)
         check_account
       end
       result

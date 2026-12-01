@@ -1,6 +1,7 @@
 require_relative '../../../lib/game_simulation'
 require_relative '../../../games/monopoly'
 require_relative '../../support/assertions'
+require_relative '../../support/snapshot_work'
 include GameRoomTest::Assertions
 
 class FullReplayMonopoly < GameRoomGames::Monopoly
@@ -106,8 +107,33 @@ end
 auth = 1
 other.define_singleton_method(:replay_authentication_identity) { auth }
 native = GameRoomSnapshot::Log.from_owned(GameRoomSnapshot.copy(appended))
-assert_equal(expected.call(native, session, other).to_h, game.replay(session, native, other).to_h)
+sealed_view = game.replay(session, native, other)
+assert_equal(expected.call(native, session, other).to_h, sealed_view.to_h)
+assert(sealed_view.accepted_events.equal?(native), 'Unchanged accepted native rows were copied')
+assert(sealed_view.history.is_a?(GameRoomSnapshot::HistoryLog) && sealed_view.history.ordered && sealed_view.history.frozen?,
+  'Native display requires sealed, indexed history')
+last_row = native.last
+last_id = other.event_id(last_row)
+expected_text = sealed_view.history.select { |entry| entry.event_id == last_id }.map(&:text)
+assert(!expected_text.empty?, 'Expected at least one announcement for the selected move')
+# Count work, not milliseconds. Reading a single late move must not walk all
+# earlier announcements, even if the spoken text would still be identical.
+reads = 0
+getter = GameRoomGames::HistoryEntry.instance_method(:event_id)
+begin
+  GameRoomGames::HistoryEntry.define_method(:event_id) { reads += 1; getter.bind_call(self) }
+  assert_equal(expected_text, Array(game.describe_event(last_row, other, sealed_view, players.first)))
+ensure
+  GameRoomGames::HistoryEntry.define_method(:event_id, getter)
+end
+assert(reads <= expected_text.size + 12 && sealed_view.history.size > reads * 3, 'Displaying one move traversed earlier history')
+later = GameRoomSnapshot::Log.append_owned(native, GameRoomSnapshot.copy(cached.events[native.size, 1]))
+later_view = GameRoomTest::SnapshotWork.without_prefix_walk { game.replay(session, later, other) }
+assert_equal(expected.call(later, session, other).to_h, later_view.to_h)
+assert(later_view.history.direct_append_of?(sealed_view.history), 'One more move replaced the entire native history')
 other.define_singleton_method(:actor_of) { |event, _session = nil| event['id'] == 1 && auth == 2 ? 'Outsider' : event.fetch('actor') }
 auth = 2
-assert_equal(expected.call(native, session, other).to_h, game.replay(session, native, other).to_h, 'Sealed rows bypassed changed authentication')
+rechecked = game.replay(session, native, other)
+assert_equal(expected.call(native, session, other).to_h, rechecked.to_h, 'Sealed rows bypassed changed authentication')
+assert(!rechecked.accepted_events.equal?(native), 'Rejected actor still shared the all-accepted native log')
 puts "PASS Monopoly cache: #{moves}-move eight-seat match, identical decisions/RNG, buildings/hotels, owned snapshots, append/CAS/history/actor/rules/language/authority boundaries"

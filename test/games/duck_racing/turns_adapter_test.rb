@@ -24,7 +24,7 @@ case_filter = Regexp.new(ENV.fetch('DUCK_TURNS_CASE')) if ENV.key?('DUCK_TURNS_C
       [actor, GameRoomEventPresenter.new(game: -> { h.game }, repository: -> { h.repository },
         program: -> { program }, viewer: -> { actor }, client: -> { nil }, surface_state: -> { {} },
         clock: -> { h.now_ms / 1_000.0 }, covered: -> { true }, speech: ->(*) {}, trace: ->(*) {},
-        history_changed: ->(*) {}, session_changed: -> {})]
+        session_changed: -> {})]
     end
     presenters.each_value { |presenter| presenter.send(:present_required_decision, nil, h.replay) }
     while (round = h.replay.state[:round])

@@ -1,6 +1,7 @@
 require "json"
 require "securerandom"
 require_relative "base"
+require_relative "public_event_replay"
 require_relative "../lib/hidden_submissions"
 require_relative "../lib/game_participants"
 require_relative "../lib/battleship_strategy"
@@ -12,6 +13,7 @@ module GameRoomGames
   class Battleship < Base
     def player_spatial_audio?; true; end
     include HiddenSubmissions::Cleanup
+    include PublicEventReplay
 
     def tournament_private_protocol?; true; end
     SIZE = 10
@@ -20,10 +22,12 @@ module GameRoomGames
       "polish" => [4, 3, 3, 2, 2, 2, 1, 1, 1, 1].freeze,
       "classic" => [5, 4, 3, 3, 2].freeze
     }.freeze
-    FLEET_CHOICES = [
-      OptionChoice.new(value: "polish", label: _("One 4, two 3, three 2 and four 1")),
-      OptionChoice.new(value: "classic", label: _("5, 4, 3, 3 and 2"))
-    ].freeze
+    FLEET_CHOICES = GameRoomLocalization.catalog_data do
+      [
+        OptionChoice.new(value: "polish", label: _("One 4, two 3, three 2 and four 1")),
+        OptionChoice.new(value: "classic", label: _("5, 4, 3, 3 and 2"))
+      ]
+    end
     def event_sound_cues(event:, before_replay:, after_replay:, history:, viewer:, random_variant:)
       action = event["action"].to_s
       kinds = history.map(&:kind)
@@ -89,31 +93,28 @@ module GameRoomGames
 
     def option_definitions
       [
-        OptionDefinition.new(key: "fleet", label: _("Fleet"), kind: :choice, default: "polish", choices: FLEET_CHOICES),
+        OptionDefinition.new(key: "fleet", label: _("Fleet"), kind: :choice, default: "polish", choices: FLEET_CHOICES.call),
         OptionDefinition.new(key: "touching", label: _("Ships may touch"), kind: :boolean, default: false)
       ]
     end
 
     def options_summary(options)
       values = normalize_options(options)
-      fleet = FLEET_CHOICES.find { |choice| choice.value == values["fleet"] }
+      fleet = FLEET_CHOICES.call.find { |choice| choice.value == values["fleet"] }
       return fleet.label.to_s if !values["touching"]
 
       _("%{fleet}; ships may touch") % { fleet: fleet&.label }
     end
 
-    def replay(session, events, repository)
-      players = repository.players_for(session)
-      state = initial_state(players, options_from_json(session["options"]))
-      accepted = []
-      history = [starting_history(players)]
-
-      events.each do |event|
+    # Only public seals, shots and eventually opened fleets are replayed.
+    # A player's unrevealed layout stays in their own vault/prepare_view.
+    def reduce_public_events(state, events, repository, session, _seen, history)
+      events.each_with_index do |event, index|
         break if state[:phase] == :finished
 
         actor = repository.actor_of(event, session)
         applied = case event["action"].to_s
-        when "start" then same_user?(actor, players.first) && apply_begin(state, event, repository, history)
+        when "start" then same_user?(actor, state[:players].first) && apply_begin(state, event, repository, history)
         when "place" then apply_place(state, event, actor, repository, history)
         when "shoot" then apply_shoot(state, event, actor, repository, history)
         when "answer" then apply_answer(state, event, actor, repository, history)
@@ -121,24 +122,28 @@ module GameRoomGames
         when "fleet" then apply_fleet(state, event, actor, repository, history)
         else false
         end
-        accepted << event if applied
+        next unless applied
+        yield event, index
+        if state[:phase] == :finished
+          HiddenSubmissions::Cleanup.start(state, session)
+          HiddenSubmissions::Cleanup.confirm(state, ROUND_ID, state[:commitments])
+        end
       end
-      if state[:phase] == :finished
-        HiddenSubmissions::Cleanup.start(state, session)
-        HiddenSubmissions::Cleanup.confirm(state, ROUND_ID, state[:commitments])
-      end
+    end
 
+    def public_replay_result(state, accepted, history)
       Replay.new(
-        board: nil, players: players, current_player: state[:current_player],
+        board: nil, players: state[:players], current_player: state[:current_player],
         winner: state[:winner], draw: state[:tie], accepted_events: accepted,
         history: history, state: state
       )
     end
+    private :reduce_public_events, :public_replay_result
 
     def automatic_action(replay, actor, context: nil)
       state = replay.state
       return nil if replay.finished?
-      return { "kind" => "command", "action" => "begin" } if !state[:started] && same_user?(actor, state[:players].first)
+      return { "kind" => "command", "action" => "begin" } if placement_intro_due?(state, actor)
 
       case state[:phase]
       when :answering
@@ -229,7 +234,7 @@ module GameRoomGames
 
       case selection["action"].to_s
       when "begin"
-        state[:started] || !same_user?(actor, state[:players].first) ? [:invalid, nil] : [:ok, event_plan("start", "")]
+        placement_intro_due?(state, actor) ? [:ok, event_plan("start", "")] : [:invalid, nil]
       when "select"
         state[:phase] == :placing ? seal_fleet(selection, state, actor, context) : shoot(selection, state, actor)
       when "seal"
@@ -312,14 +317,14 @@ module GameRoomGames
 
     def describe_event(event, repository, replay, viewer)
       event_id = repository.event_id(event)
-      entries = replay.history.select { |entry| entry.event_id.to_i == event_id.to_i }
+      entries = GameRoomSnapshot.history_for_event(replay.history, event_id)
       entries.empty? ? nil : entries.map(&:text)
     end
 
     def describe_event_for_display(event, repository, replay, viewer, surface_state: {})
       if event["action"].to_s == "place" && surface_state["setup_mode"] == "random"
-        entry = replay.history.find do |item|
-          item.kind == :seal && item.event_id.to_i == repository.event_id(event).to_i && same_user?(item.actor, viewer)
+        entry = GameRoomSnapshot.history_for_event(replay.history, repository.event_id(event)).find do |item|
+          item.kind == :seal && same_user?(item.actor, viewer)
         end
         return [_("Your ships have been placed automatically.")] if entry != nil
       end
@@ -584,11 +589,15 @@ module GameRoomGames
       true
     end
 
+    def placement_intro_due?(state, actor)
+      state[:phase] == :placing && !state[:started] && same_user?(actor, state[:players].first)
+    end
+
     def apply_begin(state, event, repository, history)
       return false if state[:started]
 
       state[:started] = true
-      history << entry("start", _("The fleets are being placed."), repository.event_id(event), "", :phase)
+      history << entry("start", _("The fleets are being placed."), repository.event_id(event), "", :phase) if state[:phase] == :placing
       true
     end
 

@@ -48,6 +48,24 @@ base[:hands]["Alice"] = %w[2S0 3S0 4S0]
 base[:melds] = []
 action = game.legal_actions(r, "Alice").max_by { |a| game.bot_action_score(r, "Alice", a) }
 assert(action["action"] == "meld", "missed round finish")
+base[:drawn] = base[:acted] = false
+base[:hands]["Alice"] = %w[9C0]
+base[:melds] = [GameRoomRummyRules.validate(%w[2H0 3H1 4H1]).merge(id: 3)]
+base[:discard] = %w[QS0 5H0]
+choose = -> { game.bot_strategy.choose(actions: game.legal_actions(r, "Alice"), actor: "Alice", game: game, replay: r, random_source: context_for.random_source) }
+[%w[X11], %w[7S1]].each do |unknown|
+  base[:stock] = unknown
+  assert(choose.call.values_at("action", "depth") == ["draw", 1], "the bot ignored a visible win or inspected the stock")
+end
+base[:drawn] = true
+base[:hands]["Alice"] << base[:discard].pop
+assert(choose.call.values_at("action", "card", "mode") == ["add", "5H0", "extend"], "the bot failed to follow its winning draw")
+base[:hands]["Alice"].delete("5H0")
+assert(choose.call.values_at("action", "card") == ["discard", "9C0"], "the bot did not finish")
+base[:drawn] = false
+base[:discard] = %w[3H0]
+base[:melds] = [GameRoomRummyRules.validate(%w[2H0 X11 4H1]).merge(id: 3)]
+assert(choose.call.values_at("action", "depth") == ["draw", 0], "exchanging a card for a joker was mistaken for a winning extension")
 assert(game.option_editor_changes({ "elimination" => false }, { "elimination" => true, "score_limit" => 1000 }) == { "score_limit" => 500 }, "elimination default")
 assert(game.option_editor_changes({ "elimination" => false }, { "elimination" => true, "score_limit" => 1500 }).empty?, "overwrote custom limit")
 puts "Rummy archive, remapped bots, save boundary, defaults and tactical decisions: OK"

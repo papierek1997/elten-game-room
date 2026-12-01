@@ -17,7 +17,7 @@ module GameRoomDuckRacing
       return observation(kind, view, previous_view) unless !viewer.nil? && participants.include?(viewer)
       return practice(kind, view, viewer, previous_view) if view[:practice]
 
-      name, instruction, mode = description(kind)
+      name, instruction, mode = description(kind, view)
       own = view[:own] || view[:own_result] || {}
       participants = view[:participants] || view[:seats] || []
       participating = !viewer.nil? && participants.include?(viewer)
@@ -108,7 +108,7 @@ module GameRoomDuckRacing
       parts.join(' ')
     end
 
-    def description(kind)
+    def description(kind, view = nil)
       case kind
       when "rock_paper_scissors"
         [_('Rock, paper, scissors.'), _('Choose with the arrow keys, then press Enter.'), :list]
@@ -117,7 +117,12 @@ module GameRoomDuckRacing
       when "blackjack"
         [_('Twenty-one.'), _('Press Space to draw a card or Enter to keep your cards.'), :button]
       when "risky_dice"
-        [_('Risky dice.'), _('Reach at most 25. Enter rolls the dice. Down, then Enter saves your result.'), :list]
+        instruction = if view && !view.dig(:own, :roll_choices).to_a.include?('save')
+          _('Roll with Enter. Stay at or below 25. After your first roll, use Down and Enter to save.')
+        else
+          _('Reach at most 25. Enter rolls the dice. Down, then Enter saves your result.')
+        end
+        [_('Risky dice.'), instruction, :list]
       when "guess_number"
         [_('Guess the number.'), _('Number from 1 to 999.'), :text]
       when "copy_number"
@@ -203,7 +208,8 @@ module GameRoomDuckRacing
       when "rock_paper_scissors"
         [[_('Rock'), _('Paper'), _('Scissors')], %w[rock paper scissors]]
       when "risky_dice"
-        [[_('Roll'), _('Save result')], %w[roll save]]
+        keys = view.fetch(:own).fetch(:roll_choices)
+        [keys.map { |key| key == 'roll' ? _('Roll') : _('Save result') }, keys]
       when "numbered_balls"
         balls = view.fetch(:remaining)
         [balls.map(&:to_s),
@@ -253,7 +259,7 @@ module GameRoomDuckRacing
         [_('Number from 1 to 999.'), digit_hint(kind, view),
           status(kind, view, own, true, false, nil, nil)].reject(&:empty?).join(' ')
       else
-        description(kind).first(2).reject(&:empty?).join(' ')
+        description(kind, view).first(2).reject(&:empty?).join(' ')
       end
     end
 
@@ -381,7 +387,7 @@ module GameRoomDuckRacing
     end
 
     def initial_announcement(kind, view, viewer)
-      _name, instruction, = description(kind)
+      _name, instruction, = description(kind, view)
       participating = !viewer.nil? && (view[:participants] || view[:seats] || []).include?(viewer)
       # Accepted history announces the challenge name. Keep it in the field's
       # header for manual inspection, but do not repeat it on automatic entry.
@@ -400,7 +406,7 @@ module GameRoomDuckRacing
       own = view[:own] || view[:own_result] || {}
       turn = current_turn(view)
       details = kind == 'blackjack' ? '' : inspection_details(kind, view, own, participating)
-      choice = list_options(kind, view).first.first.to_s
+      choice = kind == 'risky_dice' ? '' : list_options(kind, view).first.first.to_s
       phase = phase_status(view, participating, false, turn, viewer)
       [instruction, digit_hint(kind, view), details, phase, choice].reject(&:empty?).join(' ')
     end

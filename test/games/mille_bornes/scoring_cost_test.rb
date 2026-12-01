@@ -24,10 +24,20 @@ include MilleBornesTest
   equal(0, copies, 'Internal candidate scoring must not deep-copy an entire observation')
   decision = GameRoomBots::Coordinator.new.decide(game: game, replay: current, actor: actor,
     context: fixture.context, controlled_actors: [actor])
-  equal(1, copies, 'Coordinator retains the single isolated public observation')
+  equal(0, copies, 'The built-in heuristic does not consume a separate public observation')
   assert(actions.include?(decision.action), 'Coordinator did not return a legal candidate')
   equal(scores.max, game.bot_action_score(current, actor, decision.action), 'Choice no longer maximizes the same heuristic')
   equal(before, Marshal.dump(current), 'Scoring or choosing modified the live replay')
+
+  external = Object.new
+  external.define_singleton_method(:choose) do |actions:, observation:, **_|
+    observation.fetch('hand').clear
+    actions.first
+  end
+  GameRoomBots::Coordinator.new.decide(game:game,replay:current,actor:actor,context:fixture.context,
+    strategy:external,controlled_actors:[actor])
+  equal(1, copies, 'An observation-consuming strategy receives exactly one owned observation')
+  equal(before, Marshal.dump(current), 'External strategy mutated the live hand')
 
   public_copy = game.bot_observation(current, actor)
   public_copy.fetch('tracks').first[:miles] = 777

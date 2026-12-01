@@ -10,7 +10,7 @@ require_relative '../../lib/tournaments/operations_screen'
 include GameRoomTest::Assertions
 T = GameRoomTournaments
 GameRoomLocalization.boot(settings:{'interface_language'=>'en','known_languages'=>['en']})
-row = TournamentPublicUI.publication(game:'spades',options:{'team_size'=>2},**{'players_per_match'=>4})
+row = TournamentPublicUI.publication(game:'spades',options:{'team_size'=>2},**{'players_per_match'=>4,'participant_limit'=>4})
 actor = row['__insertion_user']
 members = %w[Alpha Beta Gamma Delta].map { |name| {'tournament_id'=>11,'account'=>name.downcase,'username'=>name} }
 data = {'announcements'=>[row], 'members'=>members, 'pairs'=>[], 'invitations'=>[
@@ -40,11 +40,14 @@ driver.step('Participants') do |form|
   list.index=2
   list.trigger(:select)
   assert_equal([:user,'Gamma'],calls.last)
-  assert_equal([:invite,:remove,:invitations,:refresh],manager.send(:available_actions).map(&:first))
+  assert_equal([:remove,:invitations,:refresh],manager.send(:available_actions).map(&:first))
+  manager.send(:execute,:invite)
+  assert(!calls.include?(:invite), 'A full roster still opened the invitation picker')
   manager.send(:execute,:partner)
   manager.send(:execute,:invitations)
   manager.send(:execute,:remove)
   assert_equal(%w[Alpha Beta Delta],list.options)
+  assert_equal([:invite,:remove,:invitations,:refresh],manager.send(:available_actions).map(&:first))
   assert_equal('Delta',list.options[list.index], 'Removal lost the neighbouring selection')
   form.cancel_button.press
 end

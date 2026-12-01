@@ -61,7 +61,7 @@ module GameRoomTournaments
       @form.operations_interaction = method(:interaction)
       @form.cancel_button = back
       @form.game_room_general_help_tips = [context,
-        text(_("Enter on the list: read operation details. Check selected operation only reads and reconciles evidence; it never sends the request again."))]
+        text(_("Press Enter to read the details. Checking a publication can complete your registration as organizer. It does not publish the tournament again."))]
       @list.on(:select) { interaction(restore_focus: false) { @form.index = 1 } }
       @list.on(:move) { render_details unless @busy || @finished }
       check.on(:press) { interaction { check_selected } }
@@ -166,6 +166,7 @@ module GameRoomTournaments
       when 'prepared' then _("prepared; not confirmed")
       when 'attempted' then _("attempted; not confirmed")
       when 'confirmed' then _("confirmed")
+      when 'full' then _("The tournament is full.")
       when 'outside_window' then _("outside the registration window")
       when 'conflict' then _("conflict; no further submission")
       else

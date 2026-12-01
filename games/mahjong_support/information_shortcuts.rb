@@ -87,9 +87,15 @@ module GameRoomGames
       else
         _('%{han} han, %{fu} fu') % {han: score.han, fu: score.fu}
       end
-      # An unsettled Riichi pot is not included in the scorer's base payments.
-      pot = !round.finished? && round.riichi_state ? round.riichi_state.sticks * 1000 : 0
-      text = _('%{value}. Points gained: %{points}.') % {value: value, points: result.payments.fetch(own) + pot}
+      # Use the same change from the starting balance before and after a win.
+      # Returning the winner's own deposit is not extra income. Hidden ura
+      # is still excluded from the preview's base payments above.
+      payments = if !round.finished? && round.riichi_state
+        round.riichi_state.settle(payments: result.payments, winner: own).delta
+      else
+        result.payments
+      end
+      text = _('%{value}. Points gained: %{points}.') % {value: value, points: payments.fetch(own)}
       if !round.finished? && round.riichi_state && round.riichi_state.levels.fetch(own).positive?
         text += ' ' + _('Preview excludes hidden ura-dora; the final value may be higher.')
       end
@@ -106,7 +112,11 @@ module GameRoomGames
       lines = indicators.empty? ? [_('No dora indicators.')] :
         [_('Dora indicators: %{tiles}.') % {tiles: indicators.join(', ')},
          _('Dora tiles: %{tiles}.') % {tiles: dora.join(', ')}]
-      lines << _('Your dora: %{count}.') % {count: GameRoomMahjong::RiichiDeal.dora_count(flow, winner: own)}
+      # On ron the winning discard belongs to the settlement, not to the
+      # winner's concealed tiles. A self-drawn tile is already in the hand.
+      result = round.result
+      claimed = result.winning_tile if result && result.winner == own && !result.discarder.nil?
+      lines << _('Your dora: %{count}.') % {count: GameRoomMahjong::RiichiDeal.dora_count(flow, winner: own, claimed_tile: claimed)}
       declarations = replay.players.each_index.filter_map do |seat|
         next if ledger.levels.fetch(seat).zero?
         text = ledger.levels.fetch(seat) == 2 ? _('%{player}: double riichi') : _('%{player}: riichi')

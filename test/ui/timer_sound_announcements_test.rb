@@ -18,7 +18,7 @@ program = Object.new
 program.define_singleton_method(:play_sound_from_asset) { |asset, **_options| sounds << asset; nil }
 presenter = GameRoomEventPresenter.new(game: -> { game }, repository: -> {}, program: -> { program },
   viewer: -> { "Alice" }, client: -> {}, surface_state: -> {}, clock: -> { 10 }, covered: -> { false },
-  speech: ->(text) { speech << text }, trace: ->(*) {}, history_changed: ->(*) {}, session_changed: -> { resets << true })
+  speech: ->(text) { speech << text }, trace: ->(*) {}, session_changed: -> { resets << true })
 
 presenter.prepare_presentation_session({"id" => 90})
 announcements.replace([["text", "Ten seconds remain."], ["sound", "", "buzzer2"],

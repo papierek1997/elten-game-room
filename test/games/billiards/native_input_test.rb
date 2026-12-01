@@ -13,6 +13,10 @@ module BilliardsNativeInputTest
     surface.action_guard = -> { allowed }
     surface.on_action { |action| actions << action }
     SpeechOutput.reset
+    labels = 0
+    probe = TracePoint.new(:call) { |event| labels += 1 if event.self == GameRoomBilliards::Controls && event.method_id == :adjustments }
+    probe.enable { 20.times { driver.frame(cue) } }
+    assert_equal(0, labels, 'Idle game frames reconstructed the translated arrow help')
     driver.frame(cue, [0x25])
     driver.frame(cue, [0x25], repeat: 0x25)
     assert_equal(200, surface.state['shot']['angle'], 'Held arrow did not use native repeats')

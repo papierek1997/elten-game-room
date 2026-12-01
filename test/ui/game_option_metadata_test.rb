@@ -31,7 +31,7 @@ changed = submit.call(categories, fresh) do |form|
   control.deselect_multiselection_indices(control.multiselections)
   control.select_multiselection_indices(definition.choices.each_index.select { |index| %w[tool soft_drink].include?(definition.choices[index].value) })
 end
-check.call(changed['category_version'] == 4, 'Changing a visible field dropped the current category dialect')
+check.call(changed['category_version'] == 5, 'Changing a visible field dropped the current category dialect')
 check.call(categories.send(:selected_category_pool, changed) == %w[soft_drink tool], 'New custom checklist used legacy choices')
 check.call(fresh == categories.table_creation_options('category_set' => 'custom',
   'custom_categories' => %w[soft_drink unit_of_measurement], 'round_category_count' => 2), 'The initial options were mutated')

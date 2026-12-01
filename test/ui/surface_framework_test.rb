@@ -380,6 +380,9 @@ assert(piece_control.cells[1][0].include?("available move"), "piece board did no
 piece_control.trigger(:select, [2, 2])
 assert(piece_actions.empty?, "piece board emitted an unavailable move")
 assert($spoken_messages.last.include?("cannot move the selected piece"), "piece board did not explain an unavailable move")
+piece_control.set_logical_position(2, 0)
+piece_board.handle_command('announce_moves')
+assert($spoken_messages.last == 'Available moves from A1: A2, B1.', 'V on an empty destination lost the selected piece')
 
 piece_control.trigger(:select, [1, 2])
 assert(piece_actions.length == 1, "piece board did not emit a legal move")
@@ -826,6 +829,20 @@ readable.fields[0].trigger(:select)
 assert(readable_action["answer"] == "rome", "the last answer below the question mapped to the wrong option")
 restored_readable = GameSurfaces.build(readable_spec, state: readable.state)
 assert(restored_readable.fields[0].index == 4, "refreshing the answer list lost its position")
+hinted = GameSurfaces::QuestionSpec.new(**readable_spec.to_h.merge(options: readable_spec.options.values_at(1, 3)))
+after_hint = GameSurfaces.build(hinted, state: readable.state)
+assert(after_hint.submission_action['answer'] == 'rome', 'A hint silently moved selection to a different remaining answer')
+next_question = GameSurfaces::QuestionSpec.new(**hinted.to_h.merge(id: 'another-question', prompt_as_text: true))
+fresh_question = GameSurfaces.build(next_question, state: after_hint.state)
+assert(fresh_question.submission_action['answer'] == 'warsaw', 'A new question inherited the previous answer')
+multispec = GameSurfaces::QuestionSpec.new(**readable_spec.to_h.merge(mode: :multiple_choice, prompt_in_choices: false))
+checks = GameSurfaces.build(multispec)
+checks.fields[0].select_multiselection_indices([1, 3])
+resorted = GameSurfaces::QuestionSpec.new(**multispec.to_h.merge(options: multispec.options.values_at(3, 0, 1)))
+assert(GameSurfaces.build(resorted, state: checks.state).submission_action['answer'] == %w[rome warsaw],
+  'Reordering a multiple-choice list transferred checkmarks to different answers')
+assert(GameSurfaces.build(GameSurfaces::QuestionSpec.new(**resorted.to_h.merge(id: 'new-set')), state: checks.state).
+  submission_action['answer'] == [], 'New multiple-choice question inherited the old checkmarks')
 
 information = GameSurfaces.build(
   GameSurfaces::QuestionSpec.new(

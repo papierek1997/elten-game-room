@@ -27,8 +27,12 @@ module GameRoomDuckRacing
       true
     end
 
+    def expiry_due?(state, now_ms:)
+      !state[:finished] && now_ms.is_a?(Integer) && now_ms >= state[:deadline_ms]
+    end
+
     def expire(state, now_ms:)
-      return false if state[:finished] || !now_ms.is_a?(Integer) || now_ms < state[:deadline_ms]
+      return false unless expiry_due?(state, now_ms: now_ms)
 
       state[:finished] = true
       true

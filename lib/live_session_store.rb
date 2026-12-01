@@ -190,10 +190,7 @@ class GameRoomLiveSessionStore
   end
 
   def take_private_game_messages(table_id, session_id)
-    @mutex.synchronize do
-      messages = room_state(table_id).take_private_game_messages || []
-      messages.select { |item| item[:session_id] == session_id.to_i }
-    end
+    @mutex.synchronize { @rooms[table_id]&.take_private_game_messages(session_id.to_i) || [] }
   end
 
   # Replaceable public presentation only, never a stack entry or an accepted
@@ -207,10 +204,7 @@ class GameRoomLiveSessionStore
   end
 
   def take_game_previews(table_id, session_id)
-    @mutex.synchronize do
-      messages = @rooms[table_id]&.take_public_game_previews || []
-      messages.select { |item| item[:session_id] == session_id.to_i }
-    end
+    @mutex.synchronize { @rooms[table_id]&.take_public_game_previews(session_id.to_i) || [] }
   end
 
   def create_room(name:, game:, owner:, game_options:, capacity: MAX_CAPACITY, private_table: false, resume_save_id: nil, bot_count: 0, bot_names: nil, tournament_match: nil, stack_entries: STACK_ENTRIES, creation_guard: nil)
@@ -537,7 +531,7 @@ class GameRoomLiveSessionStore
     ledger = control_ledger(id)
     return false unless ledger.complete
     return false if same_user?(ledger.current_owner, native.owner.user)
-    latest = records_for(id).reverse.find { |r| r.packet["kind"] == "game_started" }
+    latest = latest_game_start_record(id)
     game_id = latest&.packet&.dig("data", "session_id").to_i
     initial = latest&.packet&.dig('data', 'players').to_a
     publish_control(id, game_id, {}, players: initial.empty? ? nil : ledger.players(game_id, initial: initial))
@@ -575,7 +569,7 @@ class GameRoomLiveSessionStore
       raise GameRoomNetworkErrors::GamePaused, "Incomplete control history" unless ledger.complete
       if replacement
         control_guard&.call
-        latest = records_for(table_id).reverse.find { |row| row.packet['kind'] == 'game_started' }
+        latest = latest_game_start_record(table_id)
         raise GameRoomNetworkErrors::GamePaused, 'The game has changed' unless latest && latest.packet.dig('data', 'session_id') == session_id.to_i
         current = game_session(session_id, table: table_id)
         raise GameRoomNetworkErrors::GamePaused, 'The game is being saved' if current['__frozen']
@@ -604,7 +598,7 @@ class GameRoomLiveSessionStore
       data = {"previous" => checkpoint_from ? nil : ledger.anchor, "owner" => native.owner.user,
         "session_id" => session_id.to_i, "controllers" => controllers, "from" => checkpoint_from || 0}
       data['players'] = players if players
-      record = append_record(table_id, GameRoomTableControl::KIND, data, actor: Session.name)
+      record = append_record(table_id, GameRoomTableControl::KIND, data, actor: endpoint.user)
       # The stack orders remote actions and this candidate. Recheck its exact
       # prior prefix before authenticating the new roster. Failure leaves an
       # inert, unanchored record, just like an unconfirmed metadata write.
@@ -625,19 +619,23 @@ class GameRoomLiveSessionStore
     end_room_io(table_id)
   end
 
-  def deactivate_room(table_or_id, deferred: false)
+  def deactivate_room(table_or_id, deferred: false, expected_guest: nil)
     table_id = table_identifier(table_or_id)
     return false if table_id == nil
 
-    session, attachment = @mutex.synchronize { [@sessions[table_id], @rooms[table_id]&.attachment] }
+    session, attachment, connection = @mutex.synchronize { [@sessions[table_id], @rooms[table_id]&.attachment, @endpoint] }
     return false if session == nil
+    if expected_guest
+      return false unless expected_guest.equal?(attachment) && !session.owner? && native_resource_id(table_or_id) == session.id.to_s &&
+        @endpoint_provider.call.equal?(connection) && connection.sessions.any? { |candidate| candidate.equal?(session) }
+    end
 
     begin_room_io(table_id)
     io_started = true
     if deferred
       # Rejected provisional joins have no table screen to retain. Preserve
       # the SDK's deferred cleanup, without reporting a successful UI exit.
-      session.owner? ? session.close : session.leave
+      !expected_guest && session.owner? ? session.close : session.leave
     else
       confirmed_native_departure(session)
     end
@@ -649,8 +647,7 @@ class GameRoomLiveSessionStore
       next false unless room && room.attachment.equal?(attachment)
       current = @sessions[table_id]
       next false if current && !current.equal?(session)
-      room.pending_move = nil
-      room.take_recovered_moves
+      room.finish_visit
       @native_session_ids.delete_if { |_native_id, id| id == table_id }
       @sessions.delete(table_id)
       retain_inactive_room(table_id)
@@ -704,6 +701,16 @@ class GameRoomLiveSessionStore
     session && !session.closed? ? session.limits.slice('max_stack_entry_bytes', 'max_stack_entries').dup : {}
   end
 
+  # Used only after a definite capacity refusal. Neither accessor starts
+  # synchronization: these are the SDK's locally confirmed quota and trim.
+  def game_history_space(table_or_id)
+    native = active_session(table_identifier(table_or_id))
+    return unless native
+    state, limit = native.stack_state, native.limits['max_stack_entries']
+    return unless limit && state.key?('count') && state.key?('trimmed_through')
+    {capacity: limit, trimmed: state['trimmed_through'], free: limit - state['count']}
+  end
+
   def append_activity(table:, kind:, actor:, message: "", subject: nil, invitation_id: nil,
     message_id: nil, expected_session_id: nil, expected_membership: nil)
     table_id = table_identifier(table)
@@ -715,13 +722,14 @@ class GameRoomLiveSessionStore
         # Reuse the authenticated projection. An arbitrary participant may
         # append an invalid game_started packet, but cannot change this guard's
         # match identity. Validation is local and may not run under @mutex.
-        records_for(table_id)
+        records = records_for(table_id, read_only: true)
         anchor = control_metadata(native)[GameRoomTableControl::ANCHOR_KEY]
         @mutex.synchronize do
           room = @rooms[table_id]
           cache = room&.validated_records
-          next false unless cache && cache[:key] == [room.record_generation, native, anchor]
-          current = cache[:records].reverse.find { |record| record.packet['kind'] == 'game_started' }
+          next false unless cache && cache[:records].equal?(records) && cache[:source].equal?(room.records) &&
+            cache[:key] == [room.record_generation, native, anchor]
+          current = cache.fetch(:game_starts).last
           @sessions[table_id].equal?(native) && room&.attachment.equal?(expected_membership) &&
             current&.packet&.dig('data', 'session_id').to_i == expected_session_id.to_i
         end
@@ -735,6 +743,12 @@ class GameRoomLiveSessionStore
       "owner" => table["owner"].to_s,
       "game" => table["game"].to_s
     }
+    if %w[created joined].include?(kind.to_s)
+      native = active_session(table_id)
+      member = native&.participants.to_a.find { |person| same_user?(person.user, actor) }
+      data['visit'] = member.id.to_s if member
+      write_guard = ->(current) { current.equal?(native) && current && !current.closed? }
+    end
     if %w[invited invitation_rejected].include?(kind.to_s)
       data.merge!("subject" => subject.to_s, "invitation_id" => invitation_id.to_i)
       # A lost HTTP reply must not duplicate a confirmed invitation activity.
@@ -911,7 +925,7 @@ class GameRoomLiveSessionStore
     latest = game_sessions(table_id).max_by { |row| row["__stack_sequence"].to_i }
     current = latest.to_h["__id"].to_i == session["__id"].to_i && same_user?(endpoint.user, owner_for(table_id))
     if expected_boundary
-      boundary = records_for(table_id).reverse.find { |record| record.packet["kind"] == "game_boundary" && record.packet.dig("data", "session_id") == session["__id"].to_i }
+      boundary = game_timeline(table_id, session["__id"].to_i).first.last
       # Only release this operation's pause, never a later save, aborted match
       # or a different master's game. The confirmed record is the receipt.
       expected_id = expected_boundary.respond_to?(:message_id) ? expected_boundary.message_id : expected_boundary
@@ -951,7 +965,7 @@ class GameRoomLiveSessionStore
 
     ledger = control_ledger(table_id)
     if ledger.anchor
-      latest = records_for(table_id).reverse.find { |record| record.packet["kind"] == "game_started" }
+      latest = latest_game_start_record(table_id)
       # Establish a new owner-anchored root before discarding the old chain.
       # If publication is uncertain, the old log remains available in full.
       publish_control(table_id, latest.packet.dig("data", "session_id"), {}, checkpoint_from: through + 1)
@@ -1049,10 +1063,7 @@ class GameRoomLiveSessionStore
     removed = @mutex.synchronize do
       next false unless @sessions[table_id].equal?(session)
       room = room_state(table_id)
-      room.pending_move = nil
-      room.take_recovered_moves
-      room.take_private_game_messages
-      room.take_public_game_previews
+      room.finish_visit
       @native_session_ids.delete(session.id.to_s)
       @sessions.delete(table_id)
       retain_inactive_room(table_id)
@@ -1133,11 +1144,18 @@ class GameRoomLiveSessionStore
 
     attachment = Object.new
 
-    attach_game_message_handler(table_id, session) if session.respond_to?(:on_message)
+    attach_game_message_handler(table_id, session, attachment) if session.respond_to?(:on_message)
 
     attach_stack_handlers(table_id, session)
-    session.on_participant_joined { |_participant| emit_change(table_id, :table, nil); emit_presence_change } if session.respond_to?(:on_participant_joined)
-    session.on_participant_left { |_participant, _reason = nil| emit_change(table_id, :table, nil); emit_presence_change } if session.respond_to?(:on_participant_left)
+    if session.respond_to?(:on_participant_joined)
+      session.on_participant_joined { |_participant| note_visit_change(table_id, session, attachment, presence: true) }
+    end
+    if session.respond_to?(:on_participant_left)
+      session.on_participant_left do |participant, reason|
+        note_visit_change(table_id, session, attachment, presence: true,
+          departed: (participant if reason == :left))
+      end
+    end
     if session.respond_to?(:on_owner_changed)
       session.on_owner_changed do |_previous, _current|
         current = @mutex.synchronize do
@@ -1149,9 +1167,11 @@ class GameRoomLiveSessionStore
         emit_change(table_id, :table, nil) if current
       end
     end
-    session.on_discovery_metadata_changed { |_metadata| emit_change(table_id, :table, nil) } if session.respond_to?(:on_discovery_metadata_changed)
+    if session.respond_to?(:on_discovery_metadata_changed)
+      session.on_discovery_metadata_changed { |_metadata| note_visit_change(table_id, session, attachment) }
+    end
     if session.respond_to?(:on_closed)
-      session.on_closed do |_reason|
+      session.on_closed do |reason|
         current_closed = @mutex.synchronize do
           # A recovered membership may already have replaced this native
           # object. Its delayed close callback must not close the new view or
@@ -1161,10 +1181,7 @@ class GameRoomLiveSessionStore
           room = @rooms[table_id]
           next false unless room && room.attachment.equal?(attachment)
           @sessions.delete(table_id)
-          room.pending_move = nil
-          room.take_recovered_moves
-          room.take_private_game_messages
-          room.take_public_game_previews
+          room.finish_visit(keep_writes: reason == :expired || reason == :queue_overflow)
           @native_session_ids.delete(session.id.to_s) if session.respond_to?(:id)
           retain_inactive_room(table_id)
           true
@@ -1176,8 +1193,12 @@ class GameRoomLiveSessionStore
       end
     end
     @mutex.synchronize do
+      room = room_state(table_id)
+      # The old close callback may arrive after the new visit. Do not copy
+      # per-visit input, even if both native objects refer to the same table.
+      room.finish_visit(keep_writes: true) if room.attachment && !@sessions[table_id].equal?(session)
       @sessions[table_id] = session
-      room_state(table_id).attachment = attachment
+      room.attachment = attachment
       @inactive_rooms.delete(table_id)
       @native_session_ids[session.id.to_s] = table_id if session.respond_to?(:id)
     end
@@ -1186,6 +1207,18 @@ class GameRoomLiveSessionStore
     session
   ensure
     end_room_io(table_id) if io_started
+  end
+
+  def note_visit_change(table_id, session, attachment, presence: false, departed: nil)
+    current = @mutex.synchronize do
+      room = @rooms[table_id]
+      next false unless @sessions[table_id].equal?(session) && room&.attachment.equal?(attachment)
+      room.note_departure(departed) if departed
+      true
+    end
+    return unless current
+    emit_change(table_id, :table, nil)
+    emit_presence_change if presence
   end
 
   private def attach_stack_handlers(table_id, session)
@@ -1212,15 +1245,16 @@ class GameRoomLiveSessionStore
     end
   end
 
-  def attach_game_message_handler(table_id, session)
+  def attach_game_message_handler(table_id, session, attachment)
     session.on_message(with_metadata: true) do |sender, packet, info|
       if info.respond_to?(:private?) && !info.private? && packet.is_a?(Hash) &&
           packet["type"] == "game_room_preview" && packet["version"] == 1 &&
           packet["session_id"].is_a?(Integer) && packet["session_id"].positive? &&
           packet["payload"].is_a?(Hash) && JSON.generate(packet["payload"]).bytesize <= 2048
         @mutex.synchronize do
-          next unless @sessions[table_id].equal?(session)
-          queue = room_state(table_id).public_game_previews
+          room = @rooms[table_id]
+          next unless @sessions[table_id].equal?(session) && room&.attachment.equal?(attachment)
+          queue = room.public_game_previews
           queue << {sender: sender.user.to_s, session_id: packet["session_id"],
             payload: JSON.parse(JSON.generate(packet["payload"]))}
           queue.shift while queue.length > 64
@@ -1232,16 +1266,18 @@ class GameRoomLiveSessionStore
         packet["type"] == "game_room_private" && packet["version"] == 1 &&
         packet["session_id"].is_a?(Integer) && packet["session_id"].positive? &&
         packet["payload"].is_a?(Hash) && JSON.generate(packet["payload"]).bytesize <= 2048
-      @mutex.synchronize do
-        next unless @sessions[table_id].equal?(session)
-        queue = room_state(table_id).private_game_messages
+      delivered = @mutex.synchronize do
+        room = @rooms[table_id]
+        next false unless @sessions[table_id].equal?(session) && room&.attachment.equal?(attachment)
+        queue = room.private_game_messages
         queue << {sender: sender.user.to_s, session_id: packet["session_id"],
           payload: JSON.parse(JSON.generate(packet["payload"]))}
         queue.shift while queue.length > 64
+        true
       end
       # Addressed draw delivery wakes the existing snapshot worker. No UI
       # callback performs I/O and no second polling loop is needed.
-      emit_change(table_id, :game, packet['session_id']) if packet['payload']['type'] == 'private_draw_share'
+      emit_change(table_id, :game, packet['session_id']) if delivered && packet['payload']['type'] == 'private_draw_share'
     end
   end
 
@@ -1332,11 +1368,89 @@ class GameRoomLiveSessionStore
     end_room_io(table_id)
   end
 
+  def latest_game_start_record(table_id)
+    room_game_starts(table_id).last
+  end
+
+  def room_game_starts(table_id, records: records_for(table_id, read_only: true))
+    @mutex.synchronize do
+      cache = @rooms[table_id]&.validated_records
+      return cache.fetch(:game_starts) if cache && cache[:records].equal?(records)
+    end
+    # A concurrent reader may have replaced the snapshot. Its match is not
+    # necessarily ours; use only the records authenticated by this read.
+    records.select { |record| record.packet['kind'] == 'game_started' }
+  end
+
+  # Room roles, chat, options and match boundaries never come from a game
+  # action or an archive chunk. Derive this small index from the exact same
+  # authenticated snapshot; never use the raw stack to resolve membership.
+  def room_lifecycle_records(table_id)
+    records = records_for(table_id, read_only: true)
+    @mutex.synchronize do
+      cache = @rooms[table_id]&.validated_records
+      return cache.fetch(:lifecycle) if cache && cache[:records].equal?(records)
+    end
+    records.select { |record| lifecycle_record?(record) }
+  end
+
+  def lifecycle_record?(record)
+    kind = record.packet['kind']
+    kind != 'game_action' && kind != 'game_archive'
+  end
+
+  EMPTY_TIMELINE = [].freeze
+  EMPTY_BOUNDARIES = {}.freeze
+
+  # Keep the actual pause/abort records, in order, from this accepted snapshot
+  # only. Neither moves nor a long-running room's chat belong on the hot path.
+  def extend_boundaries(index, additions)
+    return index if additions.empty?
+    extra = {}
+    additions.each do |item|
+      next unless item.packet['kind'] == 'game_boundary'
+      (extra[item.packet.dig('data', 'session_id')] ||= []) << item
+    end
+    return index if extra.empty?
+    merged = index.dup
+    extra.each { |id, list| merged[id] = (index.fetch(id, EMPTY_TIMELINE) + list).freeze }
+    merged.freeze
+  end
+
+  def game_timeline(table_id, session_id)
+    records = records_for(table_id, read_only: true)
+    cache = @mutex.synchronize { @rooms[table_id]&.validated_records }
+    if cache && cache[:records].equal?(records)
+      return [cache.fetch(:game_boundaries).fetch(session_id, EMPTY_TIMELINE), cache.fetch(:game_revisions)[session_id]]
+    end
+    # Another reader may have published a different snapshot since our read.
+    # Resolve both values from our own accepted records, not that newer index.
+    boundaries = []
+    revision = nil
+    records.each do |item|
+      next unless item.packet.dig('data', 'session_id') == session_id
+      case item.packet['kind']
+      when 'game_boundary' then boundaries << item
+      when 'game_action' then revision = item.message_id
+      end
+    end
+    [boundaries, revision]
+  end
+
   def records_for(table_id, read_only: false)
     source, raw, generation, corrections, cache = @mutex.synchronize do
-      source = @rooms[table_id]&.records
-      [source, source.to_a.dup, (@rooms[table_id]&.record_generation || 0),
-        (@rooms[table_id]&.history_corrections || 0), @rooms[table_id]&.validated_records]
+      room = @rooms[table_id]
+      source = room&.records
+      generation = room&.record_generation || 0
+      cached = room&.validated_records
+      # Use the exact immutable input, not a second copy of the same raw
+      # history on every rally. Authority and membership are checked below.
+      raw = if cached && cached[:source].equal?(source) && cached[:key].first == generation
+        cached.fetch(:input)
+      else
+        source.to_a.dup
+      end
+      [source, raw, generation, room&.history_corrections || 0, cached]
     end
     native = active_session(table_id)
     anchor = control_metadata(native)[GameRoomTableControl::ANCHOR_KEY]
@@ -1363,13 +1477,26 @@ class GameRoomLiveSessionStore
     else
       cache ? cache[:records].select { |record| record.sequence < prefix_end } : []
     end
+    lifecycle = unchanged_prefix ? cache.fetch(:lifecycle) : accepted.select { |record| lifecycle_record?(record) }.freeze
+    starts = unchanged_prefix ? cache.fetch(:game_starts) : lifecycle.select { |record| record.packet['kind'] == 'game_started' }.freeze
+    boundaries = unchanged_prefix ? cache.fetch(:game_boundaries) : extend_boundaries(EMPTY_BOUNDARIES, lifecycle)
+    added_lifecycle = []
     retained = accepted.to_h { |record| [record.sequence, true] }
     validator = unchanged_prefix ? cache[:validator].restore : RecordValidator.new(accepted, metadata: metadata)
     pending = unchanged_prefix ? raw.drop(cache[:input].length) : raw
     pending.each do |record|
       next if retained[record.sequence]
-      accepted << record if validator.accept(record, owner: ledger.owner_at(record.sequence), ledger: ledger)
+      next unless validator.accept(record, owner: ledger.owner_at(record.sequence), ledger: ledger)
+      accepted << record
+      added_lifecycle << record if lifecycle_record?(record)
     end
+    unless added_lifecycle.empty?
+      lifecycle = (lifecycle + added_lifecycle).freeze
+      new_starts = added_lifecycle.select { |record| record.packet['kind'] == 'game_started' }
+      starts = (starts + new_starts).freeze unless new_starts.empty?
+    end
+    boundaries = extend_boundaries(boundaries, added_lifecycle)
+    revisions = validator.game_revisions
     checkpoint = GameRoomSnapshot.capture(validator)
     owned_metadata, owned_anchor = GameRoomSnapshot.copy([metadata, anchor])
     @mutex.synchronize do
@@ -1377,8 +1504,9 @@ class GameRoomLiveSessionStore
       # membership too, so a slower reader cannot publish into a rejoined room.
       if source && @rooms[table_id]&.records.equal?(source) &&
           @sessions[table_id].equal?(native) && room_state(table_id).record_generation == generation
-        room_state(table_id).validated_records = {key: [generation, native, owned_anchor], records: accepted.freeze,
-          source: source, input: raw.freeze, corrections: corrections, metadata: owned_metadata, validator: checkpoint}
+        room_state(table_id).validated_records = {key: [generation, native, owned_anchor], records: accepted.freeze, game_starts: starts,
+          source: source, input: raw.freeze, corrections: corrections, metadata: owned_metadata, validator: checkpoint, lifecycle: lifecycle,
+          game_boundaries: boundaries, game_revisions: revisions}
       end
     end
     accepted = compact_previous_game_records(table_id, accepted.freeze, raw: raw,
@@ -1393,14 +1521,15 @@ class GameRoomLiveSessionStore
   def compact_previous_game_records(table_id, accepted, raw:, source:, generation:, native:, metadata:)
     return accepted unless native && source && native.respond_to?(:stack_state)
     floor = native.stack_state['trimmed_through'].to_i
-    eligible = @mutex.synchronize do
+    receipts = @mutex.synchronize do
       room = @rooms[table_id]
-      room && room.records.equal?(source) && room.record_generation == generation &&
-        @sessions[table_id].equal?(native) && floor > room.compacted_game_through &&
-        !room.pending_move && room.recovered_moves.empty?
+      next unless room && room.records.equal?(source) && room.record_generation == generation &&
+        @sessions[table_id].equal?(native) && !room.pending_move &&
+        (floor > room.compacted_game_through || room.compaction_recheck)
+      room.recovered_moves.dup
     end
-    return accepted unless eligible
-    latest = accepted.reverse.find { |record| record.packet['kind'] == 'game_started' }
+    return accepted unless receipts
+    latest = accepted.reverse_each.find { |record| record.packet['kind'] == 'game_started' }
     return accepted unless latest
     ledger = control_ledger(table_id)
     return accepted unless ledger.complete
@@ -1412,19 +1541,29 @@ class GameRoomLiveSessionStore
     end
     through = [floor, latest.sequence - 1].min
     current_id, archive_id = latest.packet['data'].values_at('session_id', 'archive_id')
+    protected_keys = receipts.to_h { |record| [[record.sender.downcase, record.message_id], true] } unless receipts.empty?
     obsolete = lambda do |record|
       record.sequence <= through &&
         ((record.packet['kind'] == 'game_action' && record.packet.dig('data', 'session_id') != current_id) ||
-         (record.packet['kind'] == 'game_archive' && record.packet.dig('data', 'archive_id') != archive_id))
+         (record.packet['kind'] == 'game_archive' && record.packet.dig('data', 'archive_id') != archive_id)) &&
+        !(protected_keys && protected_keys.key?([record.sender.downcase, record.message_id]))
     end
     rows = raw.reject(&obsolete)
     kept = accepted.reject(&obsolete).freeze
-    validator = GameRoomSnapshot.capture(RecordValidator.new(kept, metadata: metadata)) if rows.length != raw.length
+    if rows.length != raw.length
+      validator = RecordValidator.new(kept, metadata: metadata)
+      revisions = validator.game_revisions
+      checkpoint = GameRoomSnapshot.capture(validator)
+      lifecycle = kept.select { |record| lifecycle_record?(record) }.freeze
+      starts = lifecycle.select { |record| record.packet['kind'] == 'game_started' }.freeze
+      boundaries = extend_boundaries(EMPTY_BOUNDARIES, lifecycle)
+    end
     @mutex.synchronize do
       room = @rooms[table_id]
       return accepted unless room && room.records.equal?(source) && room.record_generation == generation &&
-        @sessions[table_id].equal?(native) && !room.pending_move && room.recovered_moves.empty?
+        @sessions[table_id].equal?(native) && !room.pending_move && room.recovered_moves == receipts
       room.compacted_game_through, room.compacted_game_id, room.compacted_archive_id = through, current_id, archive_id
+      room.compaction_recheck = false
       return accepted if rows.length == raw.length
       room.records = rows
       room.record_keys = rows.to_h { |record| [[record.sequence, record.message_id], true] }
@@ -1433,8 +1572,9 @@ class GameRoomLiveSessionStore
       room.history_corrections += 1
       room.control_projection = room.game_projection = nil
       room.validated_records = {key: [room.record_generation, native, GameRoomSnapshot.copy(ledger.anchor)],
-        source: rows, input: rows.dup.freeze, records: kept, corrections: room.history_corrections,
-        metadata: GameRoomSnapshot.copy(metadata), validator: validator}
+        source: rows, input: rows.dup.freeze, records: kept, game_starts: starts, corrections: room.history_corrections,
+        metadata: GameRoomSnapshot.copy(metadata), validator: checkpoint, lifecycle: lifecycle,
+        game_boundaries: boundaries, game_revisions: revisions}
     end
     kept
   end

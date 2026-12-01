@@ -8,7 +8,7 @@ assert(game.default_options['separate_letters'] == false, 'New variant enabled b
   [1, 6, 9].each do |count|
     options = game.default_options.merge('answer_language'=>language, 'separate_letters'=>true, 'round_category_count'=>count)
     session = {'options'=>JSON.generate(options)}
-    context = GameRoomGames::ActionContext.new(now:100, random_source:GameRoomRandom::SequenceSource.new(Array.new(12, 1)))
+    context = GameRoomGames::ActionContext.new(now:100, random_source:GameRoomRandom::SequenceSource.new(Array.new(count * 2, 1)))
     before = game.replay(session, [], repo)
     status, plan = game.action_for(game.automatic_action(before, 'Alice', context:context), before, 'Alice', context:context)
     assert(status == :ok, 'Round plan rejected')
@@ -80,4 +80,22 @@ old_categories = %w[cocktail_name alcohol_brand male_writer screen_character myt
 assert(old_round.fetch(:round_categories) == old_categories &&
   old_round.fetch(:category_letters) == old_categories.zip(%w[W T M C Y I Q O N]).to_h,
   'Updating the pools changed the interpretation of a previous server seed')
+cumulative = server_round.call(previous.merge('category_version'=>4))
+old_categories = %w[country insect food hobby phone_brand astronomical_object philosopher exercise_equipment newspaper]
+assert(cumulative.fetch(:category_letters) == old_categories.zip(%w[W T M C Y I Q O N]).to_h,
+  'Independent selection reinterpreted the physical seed of a pre-existing table')
+
+# Exercise the exact server receipt parser, not a histogram of the first letter.
+options = game.table_creation_options('category_set'=>'hard', 'round_category_count'=>1, 'round_time'=>0)
+state = game.replay({'options'=>JSON.generate(options)}, [], repo).state
+recipe = GameRoomServerRandom.text_seed_command(action:'category_round', template:'1,1,n:{seed},0')
+by_letter = Hash.new { |sets, letter| sets[letter] = [] }
+1024.times do |seed|
+  row = {'actor'=>'Alice','action'=>recipe.action,'__server_random'=>recipe.random_request,
+    'value'=>"1,1,n:#{seed.to_s(16).rjust(32,'0')},0"}
+  round = game.send(:parse_seeded_round, state, row)
+  by_letter[round.fetch(:letter)] << round.fetch(:categories).first
+end
+assert(by_letter.values.all? { |categories| categories.uniq.size > 1 }, 'A letter dictated the category of the round')
+assert(by_letter.values.flatten.uniq.sort == catalog::POOLS.fetch('hard').sort, 'The opening draw cannot reach the full pool')
 puts 'PASS category letters: local/server rounds, cumulative pools, original seeded replay and validation'

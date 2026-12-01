@@ -93,7 +93,7 @@ module GameRoomGames
           history << entry
         end
       else
-        announce_count_start(state, event, repository, history)
+        announce_count_turn(state, event, repository, history)
       end
     end
   end

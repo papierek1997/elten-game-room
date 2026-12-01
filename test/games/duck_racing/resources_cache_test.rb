@@ -19,7 +19,13 @@ make_registry = lambda do |correct = 'four'|
 end
 options = {'question_language' => 'en', 'question_sets' => %w[test.first test.second]}
 registry = make_registry.call
-prepared = cache.prepare(options, registry: registry)
+lookups = Hash.new(0)
+lookup_trace = TracePoint.new(:call) do |event|
+  lookups[event.method_id] += 1 if event.self.equal?(registry) && %i[pack_for language].include?(event.method_id)
+end
+prepared = nil
+lookup_trace.enable { prepared = cache.prepare(options, registry: registry) }
+assert_equal({pack_for: 2, language: 2}, lookups, 'Resolve each pack and its profile once, not again per question')
 assert_equal(8, checks, 'The first preparation must validate every question')
 assert(prepared.frozen? && prepared[:questions].frozen?)
 expected = prepared[:questions].draw(seed: 21)

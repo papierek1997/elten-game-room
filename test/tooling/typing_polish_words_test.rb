@@ -33,8 +33,26 @@ Dir.mktmpdir('reviewed-polish-') do |fixture|
   words = data::BLOCKS.flat_map { |block| Zlib::Inflate.inflate(Base64.strict_decode64(block)).force_encoding('UTF-8').split("\n") }
   assert(words == %w[dom kot koty zażółć], 'Generation changed the set of reviewed words')
   expected_pack, expected_manifest = File.binread(pack_path), File.binread(manifest_path)
-  output, status = Open3.capture2e(*command, source_path, chdir:fixture)
-  assert(!status.success? && output.include?('Keep the reviewed source unchanged'), 'Source overwrite was allowed')
+  sorted = File.join(fixture,'tmp/typing-polish-export.txt')
+  previous = [pack_path,manifest_path,sorted].to_h { |p| [p,File.binread(p)] }
+  [source_path, pack_path, manifest_path].each do |reserved|
+    output, status = Open3.capture2e(*command, reserved, chdir:fixture)
+    assert(!status.success? && output.include?('Keep the reviewed source unchanged'), 'Overlapping input/manifest/export was allowed')
+    assert(previous.all? { |p,data| File.binread(p)==data } && File.binread(source_path)==source.b, 'Rejected path changed existing files')
+  end
+  fault = File.join(fixture,'manifest_full.rb')
+  File.binwrite(fault, <<~RUBY)
+    File.singleton_class.prepend(Module.new do
+      def rename(from,to)
+        raise Errno::ENOSPC, 'test manifest only' if File.basename(from).start_with?('.game-room-output-stage-') && to == #{manifest_path.dump}
+        super
+      end
+    end)
+  RUBY
+  File.binwrite(source_path, source + "nowy\n")
+  output,status = Open3.capture2e(command.first,'-r',fault,command.last,chdir:fixture)
+  assert(!status.success? && output.include?('test manifest only'), 'Did not reach manifest installation')
+  assert(previous.all? { |p,data| File.binread(p)==data }, 'Manifest refusal split the three outputs across versions')
   ["kot\nkot\n", "kot\nnot-a-word\n", "kot\n\n", "\xff\n".b].each do |invalid|
     File.binwrite(source_path, invalid)
     output, status = Open3.capture2e(*command, chdir:fixture)

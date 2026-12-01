@@ -16,7 +16,7 @@ def repository.event_id(event); event.fetch('__id'); end
 spoken = []
 presenter = GameRoomEventPresenter.new(game: -> { game }, repository: -> { repository }, program: -> { nil },
   viewer: -> { 'Viewer' }, client: -> { nil }, surface_state: -> { {} }, clock: -> { 0.0 }, covered: -> { false },
-  speech: ->(text) { spoken << text }, trace: ->(*) {}, history_changed: ->(*) {}, session_changed: -> {})
+  speech: ->(text) { spoken << text }, trace: ->(*) {}, session_changed: -> {})
 entry = GameRoomGames::HistoryEntry.new(key: '1', text: 'Alice_Login bids 10.', event_id: 1, actor: 'Alice_Login', kind: :bid)
 replay = GameRoomGames::Replay.new(players: %w[Alice_Login Bob_Login], current_player: 'Alice_Login', history: [entry], state: {})
 event = {'__id'=>1, 'actor'=>'Alice_Login', 'action'=>'bid', 'value'=>'10'}

@@ -75,3 +75,24 @@ players.each do |actor|
   assert(entries.one? && entries.first.value == 'kosciane_column_1_win2', 'Completing the school lacks its single success cue')
 end
 puts 'PASS school completion: one announcement per player and a real column/success sound'
+
+# These are public dice; only the rolling player can change the dice kept,
+# and only between rolls. Everyone else can still use Space to hear them.
+rolls = %w[1,2,3,4,5 1,2,3,4,6 1,3,4,5,6].each_with_index.map { |s,i| cht_event(i+1, 'Alice', 'roll', s) }
+[GameRoomGames::Yahtzee.new, game, balut].each do |model|
+  (0..3).each do |n|
+    view = model.replay({}, rolls.take(n), repository)
+    %w[Alice Bob Observer].each do |viewer|
+      keys = model.game_shortcuts(view, viewer)
+      space = keys.find { |k| k.key == 'space' && k.modifiers.empty? }
+      selection = keys.select { |k| %w[select_die unselect_die].include?(k.action_name) }
+      if viewer == 'Alice' && n.between?(1,2)
+        assert(space.action_name == 'announce_dice' && selection.size == 12, 'Lost active dice selection')
+      else
+        expected = n.zero? ? 'The dice have not been rolled.' : rolls[n-1]['value'].split(',').join(', ') + '.'
+        assert(space.kind == :announcement && space.message == expected && selection.empty?,
+          "#{model.id}, #{viewer}, roll #{n}: hidden selection or missing public dice")
+      end
+    end
+  end
+end

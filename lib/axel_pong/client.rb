@@ -1,5 +1,6 @@
 require_relative 'client_state'
 require_relative 'snapshot_effects'
+require_relative 'score_text'
 require_relative 'engine'
 require_relative 'bot'
 require_relative 'audio'
@@ -124,8 +125,7 @@ module GameRoomPong
       winner = [0, 1].find { |i| after.state[:scores][i] > before.state[:scores][i] }
       preview = point_state.goal_preview if point_state.goal_preview && point_state.goal_preview[:rally] == before.state[:rally] && point_state.goal_preview[:winner] == winner
       labels = @game.score_labels(after.state[:options], after.players)
-      order = team == 1 ? [1, 0] : [0, 1]
-      score_text = order.map { |i| "#{labels[i]}: #{after.state[:scores][i]}" }.join('; ') + '.'
+      score_text = ScoreText.point(labels, after.state[:scores], team)
       @audio.point(after.state[:scores], viewer: team, winner: winner, finished: after.finished?,
         goal_at: preview && preview[:at], score_text: score_text, result_text: @game.result_text(after))
       if preview

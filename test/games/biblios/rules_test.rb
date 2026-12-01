@@ -80,6 +80,15 @@ assert(game.send(:victory_points, state, "Alice") == game.send(:victory_points, 
 assert(game.send(:gold_total, state, "Alice") == 1, "Gold 1 is not worth one")
 assert(game.send(:gold_total, state, "Bob") == 2, "Gold 2 is not worth two")
 assert((game.send(:final_key, state, "Bob") <=> game.send(:final_key, state, "Alice")) == 1, "more Gold did not break the tie")
+game.send(:conclude_game, state, 7, [])
+assert(state[:winner] == "Bob", "the second seat should win on Gold")
+assert(game.shortcut_feature_data(:scores, replay_of(state), "Watcher")[:message] == "Victory Points: Bob: 0; Alice: 0.",
+  "the final score shortcut did not put the winner on Gold first")
+
+state = blank_state(game, %w[Alice Bob])
+game.send(:conclude_game, state, 8, [])
+assert(state[:tie] && game.shortcut_feature_data(:scores, replay_of(state), "Bob")[:message] == "Victory Points: Alice: 0; Bob: 0.",
+  "fully tied libraries did not retain the seat order")
 
 state = blank_state(game, %w[Alice Bob])
 state[:card] = "mA"
@@ -278,6 +287,7 @@ state[:high] = 3
 payment = game.surface_spec(replay_of(state), "Alice")
 assert(payment.is_a?(GameSurfaces::PacketCardSpec), "the payment is not a single list")
 assert(payment.cards.last.value == "decline", "Do not pay is not the last entry of the payment list")
+assert(payment.standalone_ids == ["decline"], "Declining must never add a card to the payment")
 status, = game.action_for(
   { "kind" => "card_packet", "action" => "pay", "cards" => JSON.generate(["decline"]) },
   replay_of(state), "Alice"
@@ -303,6 +313,23 @@ assert(status == :ok, "Do not pay was rejected from the payment list")
   assert(state[:phase] == :auction, "the auction did not resume (#{variant})")
   assert(state[:current_player] != "Alice", "the penalised player was asked to bid (#{variant})")
   assert(history.any? { |entry| entry.kind == :penalty }, "the penalty is missing from the history (#{variant})")
+  view = replay_of(state)
+  view.history = history
+  repo = NewGames116Repository.new(state[:players])
+  shown = (state[:players] + ['Observer']).to_h do |viewer|
+    [viewer, game.describe_event_for_display({'id'=>7, 'action'=>'pay'}, repo, view, viewer)]
+  end
+  public_line = history.find { |entry| entry.kind == :penalty }.text
+  assert(shown.fetch('Observer') == [public_line], 'The public penalty revealed cards to an observer')
+  lost = %w[mB mC mD] - state[:hands]['Alice']
+  assert(shown['Alice'].size == 2 && lost.all? { |card| shown['Alice'].last.include?(game.send(:card_label,card)) },
+    'The payer did not hear each card actually lost')
+  %w[Bob Carol].each do |other|
+    cards = state[:hands][other]
+    assert(cards.empty? ? shown[other] == [public_line] :
+      shown[other] == [public_line,"You receive #{game.send(:card_label,cards.first)}."],
+      'A recipient heard the wrong private card or someone else’s transfer')
+  end
   if variant == "bluff"
     assert(state[:hands]["Alice"].length == 2, "the medieval bluff did not discard exactly one card")
     assert(state[:hands]["Bob"].empty? && state[:hands]["Carol"].empty?, "the medieval bluff handed cards to opponents")

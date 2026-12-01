@@ -17,6 +17,7 @@ module GameRoomGames
     ENTRY_INDICES = [0, 13, 26, 39].freeze
     SAFE_TRACK_INDICES = ENTRY_INDICES.freeze
     PAWN_MOVE_ACTION = "move_pawn"
+    SPOKEN_KINDS = %i[roll move capture pass turn_end].freeze
 
     def board_preference_definitions
       [GameRoomBoardPreference::Definition.new(key: 'player_labels', values: %w[names colours],
@@ -153,11 +154,7 @@ module GameRoomGames
     end
 
     def describe_event(event, repository, replay, _viewer)
-      event_id = repository.event_id(event).to_i
-      spoken_kinds = [:roll, :move, :capture, :pass, :turn_end]
-      replay.history.filter_map do |entry|
-        entry.text if entry.event_id.to_i == event_id && spoken_kinds.include?(entry.kind)
-      end
+      spoken_event_rows(event, repository, replay, &:text)
     end
 
     def history_presentation_depends_on_surface_state?; true; end
@@ -172,10 +169,10 @@ module GameRoomGames
       end
     end
 
-    def describe_event_for_display(event, repository, replay, viewer, surface_state: {})
-      event_id = repository.event_id(event).to_i
-      history_entries_for_display(replay, viewer, surface_state: surface_state).filter_map do |entry|
-        entry.text if entry.event_id.to_i == event_id && [:roll, :move, :capture, :pass, :turn_end].include?(entry.kind)
+    def describe_event_for_display(event, repository, replay, _viewer, surface_state: {})
+      spoken_event_rows(event, repository, replay) do |entry|
+        data = entry.value
+        data.is_a?(Hash) && data.key?(:ludo_seat) ? display_history_entry(entry, data, surface_state) : entry.text
       end
     end
 
@@ -369,6 +366,13 @@ module GameRoomGames
       entry = super
       entry.value = {ludo_seat: nil, players: players.dup.freeze}.freeze
       entry
+    end
+
+    def spoken_event_rows(event, repository, replay)
+      event_id = repository.event_id(event).to_i
+      replay.history.filter_map do |entry|
+        yield entry if entry.event_id.to_i == event_id && SPOKEN_KINDS.include?(entry.kind)
+      end
     end
 
     def display_history_entry(entry, data, presentation)

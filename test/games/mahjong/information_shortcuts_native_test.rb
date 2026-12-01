@@ -95,7 +95,15 @@ assert(round.winning_result(0).score.han > round.winning_result(0,include_ura:fa
 first=info_replay(round)
 w=info_key(game,first,'Alice','w')
 assert(w.message.include?('excludes hidden ura-dora'))
-assert(w.message.include?((round.winning_result(0,include_ura:false).payments[0]+1000).to_s))
+base_gain=round.winning_result(0,include_ura:false).payments.fetch(0)
+assert(w.message.include?("Points gained: #{base_gain}."), 'Getting your own deposit back is not a gain over the start of the hand')
+# A second player's accepted deposit is a real gain. It may change the
+# scorer's yaku independently, so compare against that hand's visible value.
+both=GameRoomMahjong::RiichiState.new(points:[29000,29000,30000,30000],starting_points:[30000]*4,
+  levels:[1,1,0,0],waits:[[31],[0],[],[]],sticks:2)
+other_paid=round.with(riichi_state:both)
+with_other=info_key(game,info_replay(other_paid),'Alice','w').message
+assert(with_other.include?("Points gained: #{other_paid.winning_result(0,include_ura:false).payments.fetch(0)+1000}."))
 other_rest=rest.dup
 other_rest.delete(other)
 other_rest << reserve[9]
@@ -105,6 +113,32 @@ second_flow=GameRoomMahjong::TileFlow.new(hands:flow.hands,wall:other_rest,reser
   phase: :discard,last_draw:flow.last_draw,draw_origin: :normal,replacement_source: :riichi)
 second=info_replay(GameRoomMahjong::TableRound.new(flow:second_flow,variant:'riichi',dealer:0,riichi_state:ledger))
 %w[w i r].each { |key| assert_equal(info_key(game,first,'Alice',key).message,info_key(game,second,'Alice',key).message) }
+
+# The white dragon that completes a pair may arrive from either source.
+# At ron it is never physically inserted into the concealed hand.
+[false, true].each do |self_draw|
+  base = ready_flow('123456789m1115z','5z',self_draw:self_draw)
+  rest = base.wall.dup
+  red = rest.delete(rest.find { |tile| GameRoomMahjong::Tiles.kind(tile)==33 })
+  reserve = rest.shift(13).insert(4,red)
+  flow = GameRoomMahjong::TileFlow.new(hands:base.hands, wall:rest, reserve:reserve, seat:base.seat,
+    discards:base.discards, phase:base.phase, last_draw:base.last_draw, draw_origin:base.draw_origin, replacement_source: :riichi)
+  hand = GameRoomMahjong::TableRound.new(flow:flow, variant:'riichi', dealer:0)
+  if self_draw
+    hand = hand.action(seat:0,type: :win,generation:flow.generation)
+  else
+    hand = hand.with(window:GameRoomMahjong::ClaimOffers.for_discard(flow,
+      win_checker: ->(seat,*) { !hand.winning_result(seat).nil? }))
+    assert(info_key(game,info_replay(hand),'Alice','i').message.include?('Your dora: 1.'))
+    until hand.finished?
+      seat = hand.window.pending.first
+      hand = hand.action(seat:seat,type: :claim,choice:seat.zero? ? [:win] : [:pass],generation:flow.generation)
+    end
+  end
+  assert_equal(2,hand.result.score.yaku[:dora])
+  assert(info_key(game,info_replay(hand),'Alice','i').message.include?('Your dora: 2.'))
+  assert_equal(nil,info_key(game,info_replay(hand),'Observer','i'))
+end
 
 # Furiten from one's own discards and temporary/after-Riichi refusal are distinct.
 ron_flow=ready_flow('123456789m1115z','5z',own_discard:'5z')

@@ -1,5 +1,5 @@
 name: Bug report
-description: Report a reproducible problem in ELTEN Game Room
+description: Report a reproducible problem in Power Games
 title: "[Bug] "
 labels: [bug]
 body:
@@ -7,7 +7,7 @@ body:
     id: version
     attributes:
       label: Version and build
-      placeholder: "e.g. 1.1.0, build 176"
+      description: Copy the Power Games version and build installed when the problem occurred.
     validations:
       required: true
   - type: input

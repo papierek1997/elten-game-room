@@ -61,4 +61,19 @@ assert(surface.items.map(&:id) == %w[1:0:0 1:1:0 1:0:1],
 assert(surface.items.last.status == 'identical answer from 2 players',
   'Category-first review lost the identical-answer group')
 
+# Re-reading earlier decisions must not compare all players' words again for
+# every grade. Rebuild a real review with corrections, not just its menu.
+graded = events.take_while { |event| event['action'] != 'review_commit' }
+12.times do |index|
+  graded << {'id' => graded.length + 1, 'actor' => 'Alice', 'created_at' => context.now,
+    'action' => index.even? ? 'review_unique' : 'review_clear', 'value' => '1:0:0'}
+end
+normalizations = 0
+game.define_singleton_method(:normalize_answer) { |word| normalizations += 1; super(word) }
+revised = game.replay(session, graded, repository)
+assert(revised.accepted_events.length == graded.length && revised.state[:decisions].empty? &&
+  revised.history.count { |entry| entry.kind == :review } == 12, 'A corrected or cleared grade went missing')
+game.surface_spec(revised, 'Alice')
+assert(normalizations == 4, "Expected to group four revealed answers once, not #{normalizations} times")
+
 puts 'PASS Categories: category-first display, stable IDs/grouping, historical mixed positional grades and scores preserved'

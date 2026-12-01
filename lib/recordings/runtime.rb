@@ -5,8 +5,62 @@ require_relative 'renderer'
 require_relative 'ui'
 
 module GameRoomRecordings
+  # Capture writers and snapshot leases can finish after their game form has
+  # closed. The existing extension tick drains their requests across all forms.
+  class CacheCleanup
+    def initialize(&build_work)
+      @build_work = build_work
+      @lock, @pump, @pending = Mutex.new, Mutex.new, []
+    end
+
+    def enqueue(capture)
+      @lock.synchronize { @pending << capture }
+    end
+
+    def tick
+      return unless @pump.try_lock
+      begin
+        if @work
+          outcome = @work.take
+          warn_failure(outcome[1]) if outcome && outcome[1]
+          return if @work.busy?
+        end
+        batch = @lock.synchronize { @pending.first(16) unless @pending.empty? }
+        unless batch
+          @work&.close
+          @work = nil
+          return
+        end
+        @work ||= @build_work.call
+        accepted = GameRoomBackground.admit(@work) do
+          batch.each do |capture|
+            begin
+              capture.cleanup_cache
+            rescue Invalid, IOError, SystemCallError => e
+              warn_failure(e)
+            end
+          end
+        end
+        @lock.synchronize { @pending.shift(batch.size) } if accepted
+      ensure
+        @pump.unlock
+      end
+    end
+
+    private
+
+    def warn_failure(error)
+      Log.warning("Power Games recording cache cleanup failed: #{error.class}") if defined?(Log)
+    end
+  end
+
   module Runtime
     using GameRoomLocalization::Translations
+
+    def self.included(host)
+      cleanup = CacheCleanup.new { GameRoomBackground::Work.new(runtime: host.app_runtime) }
+      host.define_singleton_method(:recording_cache_cleanup) { cleanup }
+    end
 
     def recording_library
       account=Session.name.to_s.downcase
@@ -27,37 +81,22 @@ module GameRoomRecordings
     end
 
     def schedule_recording_cache_cleanup(capture)
-      (@recording_cleanup_lock ||= Mutex.new).synchronize do
-        (@recording_cleanup_queue ||= []) << capture
-      end
-    end
-
-    def pump_recording_cleanup
-      return unless @recording_cleanup_lock
-      @recording_cleanup_work ||= GameRoomBackground::Work.new(runtime:self.class.app_runtime)
-      if (outcome=@recording_cleanup_work.take) && outcome[1]
-        Log.warning("Power Games recording cache cleanup failed: #{outcome[1].class}") if defined?(Log)
-      end
-      return if @recording_cleanup_work.busy?
-      batch=@recording_cleanup_lock.synchronize { @recording_cleanup_queue.shift(16) }
-      return if batch.empty?
-      @recording_cleanup_work.start { batch.each(&:cleanup_cache) }
+      self.class.recording_cache_cleanup.enqueue(capture)
     end
 
     def save_audio_history(client)
       capture=client&.recording
-      unless capture && @recording_account==Session.name.to_s.downcase
+      library=recording_library if capture && !capture.awaiting_first_frame?
+      unless library && @recording_account==library.account
         alert(_("The recording is not available yet."))
         return false
       end
       snapshot=capture.snapshot
-      name=recording_task(_("Saving replay")) { recording_library.save_document(snapshot.document) }
-      return false unless name
+      return false unless save_to_recording_library(library, _("Saving replay")) { library.save_document(snapshot.document) }
       alert(_("The replay has been added to Histories and replays."))
       true
     ensure
       snapshot&.close
-      pump_recording_cleanup
     end
 
     def show_saved_games
@@ -74,6 +113,8 @@ module GameRoomRecordings
 
     def recording_task(title,&operation)
       run_network_task(title,ui: :none,&operation)
+    rescue Library::AccountChanged
+      nil # The former account's operation is not a notification for the new user.
     rescue UserMessage=>error
       alert(GameRoomContent.utf8(error.message))
       nil
@@ -81,6 +122,13 @@ module GameRoomRecordings
       Log.warning("Power Games recording operation failed: #{error.class}: #{error.message}") if defined?(Log)
       alert(_("The history or replay could not be opened or saved. The existing files have not been removed."))
       nil
+    end
+
+    def save_to_recording_library(library, title)
+      # Bind the directory to the person who pressed Save, before a worker can
+      # start under a different login. An already committed file stays theirs.
+      saved = recording_task(title) { library.check!; yield }
+      saved && library.current?
     end
 
     def recording_audio(metadata,clock:)

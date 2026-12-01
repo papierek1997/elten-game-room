@@ -3,12 +3,14 @@ require 'json'
 require 'digest'
 require_relative 'text'
 require_relative 'braille_catalog'
+require_relative 'shared_text'
 
 module GameRoomTyping
   using GameRoomLocalization::Translations
   module Checkpoint
     FORMAT = 1
     MAX_BYTES = 6000
+    MAX_PARTS = 128
     MAX_MEMORY_WORDS = 10_000
     TABLES = (BrailleCatalog::FILES.keys + ['custom']).freeze
     module_function
@@ -18,6 +20,7 @@ module GameRoomTyping
       return false unless data['buffer'].is_a?(String) && data['buffer'].valid_encoding? && data['buffer'].length <= 4096
       return false unless [true, false].include?(data['assisted']) && [true, false].include?(data['finished'])
       return false unless number?(data['elapsed']) && number?(data['partial_seconds'])
+      return false if data.key?('word_started') && (variant != 'free' || data['word_started'] != true)
       if data['finished']
         result = data['result']
         return false unless result.is_a?(Hash) && %w[words errors levels elapsed_ms].all? { |key|
@@ -47,6 +50,30 @@ module GameRoomTyping
 
     def number?(value)
       value.is_a?(Numeric) && value.finite? && value.between?(0, 1_000_000_000)
+    end
+
+    def delivery(data, game_id:, round:, save_id:, packet:, limits:)
+      base = {'round' => round, 'save_id' => save_id}
+      single = {'checkpoint' => data}
+      return [single] if !limits || SharedText.packet_fits?(game_id,
+        base.merge('action' => 'checkpoint').merge(single), packet, limits.fetch('max_stack_entry_bytes'))
+      SharedText.fitted_parts(JSON.generate(data), max_parts: [MAX_PARTS, limits.fetch('max_stack_entries') - 1].min) do |part|
+        SharedText.packet_fits?(game_id, base.merge('action' => 'checkpoint_part', 'part' => part),
+          packet, limits.fetch('max_stack_entry_bytes'))
+      end.map { |part| {'part' => part}.freeze }.freeze
+    end
+
+    # Partial writes are never a valid saved checkpoint. Only the complete,
+    # authenticated player's own payload is decoded and validated.
+    def accept_part(previous, part, variant:, seed:)
+      return unless part.is_a?(Hash) && !part.key?('title')
+      transfer = SharedText.accumulate(previous, part, max_parts: MAX_PARTS, max_bytes: MAX_BYTES)
+      return unless transfer
+      return [transfer, nil] if transfer[:chunks].size < transfer[:total]
+      parsed = JSON.parse(transfer[:chunks].join)
+      [nil, parsed] if valid?(parsed, variant: variant, seed: seed)
+    rescue JSON::ParserError
+      nil
     end
 
     def validate_word_source!(data, word_bank:)

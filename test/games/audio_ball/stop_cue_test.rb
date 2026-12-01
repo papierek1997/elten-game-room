@@ -5,6 +5,26 @@ class AudioBallCueProbe < AudioBallTestAudio
   def refresh_preferences; @calls << [:refresh_preferences]; end
 end
 
+# The observer processes the reliable preparation and the next flight in one
+# UI update. Existing spectators hear the cue; a late arrival must not.
+h=AudioBallHarness.new
+h.advance(24)
+people=%w[Alice Bob]
+h.surfaces['Alice'].push('prepare');h.advance(1,names:people)
+h.surfaces['Alice'].push('up');h.advance(3,names:people)
+h.advance(1)
+trace=h.audios['Watcher'].calls
+assert(trace.count{|e|e.first==:prepare}==1,'A live observer missed a quick preparation')
+assert(h.clients['Watcher'].engine.phase==:flying,'Observer audio delayed the game state')
+assert(trace.none?{|e|e.first==:update && e[1] && e[1]['phase']=='flying'},'Flight cut off the newly started cue in the same frame')
+h.add_client('Late')
+h.advance(6)
+packet=h.network['alice'].event_sent.find{|e|JSON.parse(e).dig('d','action')=='prepare'}
+h.network['alice'].deliver_event(packet);h.advance(3)
+assert(h.audios['Late'].calls.none?{|e|e.first==:prepare} && trace.count{|e|e.first==:prepare}==1,'Historical or duplicate preparation')
+assert(trace.any?{|e|e.first==:update && e[1] && e[1]['phase']=='flying'},'Audio never resumed following the new flight')
+h.close
+
 %w[Alice Bob].each do |server|
   side = server == 'Alice' ? 0 : 1
   receiver = side == 0 ? 'Bob' : 'Alice'

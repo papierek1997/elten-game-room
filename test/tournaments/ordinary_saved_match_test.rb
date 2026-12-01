@@ -70,6 +70,11 @@ GameRoomTest::TemporaryDirectory.create('saved-match-') do |directory|
       'prefix_digest' => Digest::SHA256.hexdigest(JSON.generate(snapshot.events.map { |event| event.slice('actor', 'action', 'value') }))}
     legacy = T::Publication::Data.copy(legacy)
     assert(service.send(:valid_binding?, legacy, candidate, match), 'Historical fixture has an invalid binding')
+    error = assert_raises(T::Publication::Invalid) do
+      T::OrdinaryMatchResults.capture(registry: GameRoomGames::CATALOG, binding: legacy,
+        session: snapshot.session, replay: replay, events: snapshot.events)
+    end
+    assert_equal(:tournament_saved_game_disabled, error.code, 'A saved binding cannot export a newly finished result')
     document = {'kind' => 'ordinary-match-continuation-v1', 'publication_ref' => candidate['publication_ref'],
       'schedule_id' => candidate['schedule_id'], 'match_id' => match['match_id'], 'leg' => 1,
       'previous_digest' => service.send(:binding_digest, binding), 'binding' => legacy}

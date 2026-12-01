@@ -55,6 +55,22 @@ module BilliardsCompetitionNativeTest
     assert_equal([0, 5000, 5000], placed.first.to_h.values_at('ball', 'x', 'y'))
     assert_equal(:ok, scratch.game.action_for(placed.first, replay, 'Bob').first)
     assert_equal(objects, Marshal.dump(replay.state[:balls].drop(1)))
+    assert(replay.history.last.text.include?('Foul:'), 'The scratch itself must be announced')
+    replay = scratch.submit('place', {'ball'=>0, 'x'=>5000, 'y'=>5000})
+    assert_equal([1, 0], replay.state[:fouls])
+    assert(!replay.history.last.text.include?('Foul:'), 'Placing the white repeated the preceding foul')
+    assert(!scratch.submit('concede').history.last.text.include?('Foul:'), 'Conceding repeated the preceding foul')
+
+    weak = BilliardsFixture::Match.new(players: %w[Alice Bob], options: {'discipline'=>'nine','rack_seed'=>12})
+    action = weak.game.legal_actions(weak.replay,'Alice').find { |a| a['action']=='shot' }
+    replay = weak.submit('shot', action.reject { |k,_| %w[kind action revision].include?(k) }.merge('shot'=>action['shot'].merge('power'=>30)))
+    assert_equal(:no_contact, replay.state[:ruling][:foul])
+    assert_equal(1, replay.history.last.text.scan('No object ball was hit.').size)
+    black = BilliardsFixture::Match.new(players: %w[Alice Bob], options: {'discipline'=>'blackball','rack_seed'=>12})
+    action = black.game.legal_actions(black.replay,'Alice').find { |a| a['action']=='shot' }
+    replay = black.submit('shot', action.reject { |k,_| %w[kind action revision].include?(k) }.merge('shot'=>action['shot'].merge('power'=>400)))
+    assert_equal(:break_spread, replay.state[:ruling][:foul])
+    assert(replay.history.last.text.include?('centre line') && !replay.history.last.text.include?('cushions'), 'Blackball announced the pool break rule')
 
     snooker = BilliardsFixture::Match.new(players: %w[Alice Bob], options: {'discipline'=>'snooker'})
     replay = snooker.replay
@@ -65,6 +81,18 @@ module BilliardsCompetitionNativeTest
     driver.dialog = ->(dialog) { dialog.fields.first.index = 5; dialog.accept_button.trigger(:press) }
     surface.send(:submit, 'shot', 'shot'=>snooker.shot)
     assert_equal(21, declared.first['call'])
+    pyramid = BilliardsFixture::Match.new(players: %w[Alice Bob], options: {'discipline'=>'pyramid'})
+    placed = []
+    boundary, = attach(pyramid)
+    boundary.on_action { |action| placed << action }
+    driver.dialog = ->(dialog) do
+      dialog.fields[0].set_text('3.40'); dialog.fields[1].set_text('88.75')
+      dialog.accept_button.press
+      dialog.cancel_button.press if placed.empty? && SpeechOutput.calls.last&.first.to_s.include?('Check the numbers')
+    end
+    boundary.handle_command('place')
+    assert_equal([[340, 8875]], placed.map { |a| [a['x'], a['y']] }, 'The editor rejected a legal cushion contact')
+    assert_equal(:ok, pyramid.game.action_for(placed.first, pyramid.replay, 'Alice').first)
     assert_equal(:ok, snooker.game.action_for(declared.first, replay, 'Alice').first)
     assert_equal('Ball 8, red', B::Presentation.ball(8, discipline: 'snooker'))
     assert_equal('Ball 21, black', B::Presentation.ball(21, discipline: 'snooker'))

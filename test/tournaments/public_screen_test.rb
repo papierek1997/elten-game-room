@@ -85,11 +85,30 @@ rows[7]=rows[7].merge('__insertion_user'=>T::ACTOR,'registration_opens_at'=>160)
 members=[T.registration(101,tournament_id:2),T.registration(102,tournament_id:7,user:T::ACTOR.upcase),
   T.registration(103,tournament_id:5,user:'Alpha'),T.registration(104,tournament_id:5,user:'Beta')]
 ordered=T.snapshot(rows,members)
+# Reading the directory is a local render, but it should also cost only one
+# membership pass, not separate whole-roster scans per row/label/priority.
+roster_reads=0
+counted=ordered.fetch('members').map do |member|
+  entry=member.dup
+  original_fetch=entry.method(:fetch)
+  entry.define_singleton_method(:fetch){|key,*args,&block|roster_reads+=1 if key=='tournament_id';original_fetch.call(key,*args,&block)}
+  entry
+end
+schedule_reads=0
+announcements=ordered.fetch('announcements').map do |row|
+  entry=row.dup
+  original_fetch=entry.method(:fetch)
+  entry.define_singleton_method(:fetch){|key,*args,&block|schedule_reads+=1 if key=='schedule_json';original_fetch.call(key,*args,&block)}
+  entry
+end
+ordered=ordered.merge('members'=>counted,'announcements'=>announcements)
 loads=0
 T.script(lambda do |form|
   list=form.fields.first
   assert_equal([2,7,8,3,6,1,4,5],list.instance_variable_get(:@item_keys))
   assert_equal(1,loads,'Sorting performed additional server reads')
+  assert_equal(announcements.size,schedule_reads,'Status and next refresh should share each active schedule')
+  assert(roster_reads<=counted.size*2, "Directory repeatedly scanned memberships: #{roster_reads}")
   filter=T.field(form,'Show tournaments')
   filter.index=1
   filter.trigger(:move)
@@ -97,6 +116,7 @@ T.script(lambda do |form|
   filter.index=0
   filter.trigger(:move)
   assert_equal([2,7,8,3,6,1,4,5],list.instance_variable_get(:@item_keys))
+  assert_equal(announcements.size*3,schedule_reads,'Filter changes recomputed a schedule within a single render')
   form.cancel_button.trigger(:press)
 end) {screen(ordered,clock:-> {150},load:-> {loads+=1;ordered}).run}
 puts 'PASS current ordering: membership first, eligible open places next, full/closed/future last; stable groups and organizer distinction'

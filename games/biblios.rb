@@ -31,10 +31,12 @@ module GameRoomGames
     BLUFF_WINDOW = 5
     BLUFF_REACH = 2
 
-    PENALTIES = [
-      OptionChoice.new(value: "bluff", label: _("Medieval bluff: one random card")),
-      OptionChoice.new(value: "full", label: _("Full: every other player takes a card"))
-    ].freeze
+    PENALTIES = GameRoomLocalization.catalog_data do
+      [
+        OptionChoice.new(value: "bluff", label: _("Medieval bluff: one random card")),
+        OptionChoice.new(value: "full", label: _("Full: every other player takes a card"))
+      ]
+    end
 
     def event_sound_cues(event:, before_replay:, after_replay:, history:, viewer:, random_variant:)
       action = event["action"].to_s
@@ -83,14 +85,14 @@ module GameRoomGames
           label: _("Penalty for an unpaid bid"),
           kind: :choice,
           default: "bluff",
-          choices: PENALTIES
+          choices: PENALTIES.call
         )
       ]
     end
 
     def options_summary(options)
       values = normalize_options(options)
-      choice = PENALTIES.find { |penalty| penalty.value == values["penalty"] }
+      choice = PENALTIES.call.find { |penalty| penalty.value == values["penalty"] }
       choice == nil ? "" : choice.label
     end
 
@@ -273,6 +275,14 @@ module GameRoomGames
       state[:players].to_h { |player| [player, victory_points(state, player)] }
     end
 
+    # Biblios has no cross-match small points. Places within the match use
+    # its actual library tiebreakers, including gold and card letters.
+    def tournament_shared_leaders_result(replay, options:)
+      outcome = super
+      groups = final_places(replay.state)
+      outcome.merge(winners: groups.one? ? [] : groups.first, draw: groups.one?, places: groups)
+    end
+
     def shortcut_features
       [:turn, :scores, :bidding]
     end
@@ -327,8 +337,18 @@ module GameRoomGames
 
     def describe_event(event, repository, replay, viewer)
       event_id = repository.event_id(event)
-      entries = replay.history.select { |entry| entry.event_id.to_i == event_id.to_i && ![:start, :turn, :result].include?(entry.kind) }
-      messages = entries.map(&:text)
+      entries = GameRoomSnapshot.history_for_event(replay.history, event_id).reject { |entry| [:start, :turn, :result].include?(entry.kind) }
+      messages = []
+      entries.each do |entry|
+        messages << entry.text
+        next unless entry.kind == :penalty && entry.value
+        if same_user?(entry.actor, viewer)
+          cards = entry.value[:lost]
+          messages << _("You lose %{cards}.") % {cards: cards.map { |card| card_label(card) }.join(", ")} unless cards.empty?
+        elsif (card = entry.value[:received][player_key(replay.state, viewer)])
+          messages << _("You receive %{card}.") % {card: card_label(card)}
+        end
+      end
       taken = entries.find { |entry| entry.kind == :allocate && entry.field == "self" && same_user?(entry.actor, viewer) }
       messages << _("You pick up %{card}.") % { card: card_label(taken.value) } if taken != nil
       drawn = drawn_card_message(replay.state, viewer)
@@ -767,15 +787,20 @@ module GameRoomGames
 
     def penalise(state, player, event_id, history)
       hand = state[:hands][player]
+      lost = []
+      received = {}
       state[:revealed][player].clear
       if state[:options]["penalty"] == "full"
         others_in_order(state[:players], player).each do |other|
           break if hand.empty?
 
-          state[:hands][other] << hand.delete_at(random_index(state, event_id, hand.length, other))
+          card = hand.delete_at(random_index(state, event_id, hand.length, other))
+          lost << card
+          received[other] = card
+          state[:hands][other] << card
         end
       elsif !hand.empty?
-        hand.delete_at(random_index(state, event_id, hand.length, player))
+        lost << hand.delete_at(random_index(state, event_id, hand.length, player))
       end
       state[:barred] << player
       state[:passed] = []
@@ -784,7 +809,7 @@ module GameRoomGames
       history << HistoryEntry.new(
         key: "penalty:#{event_id}",
         text: _("%{player} does not pay and is penalised.") % { player: participant_name(player) },
-        event_id: event_id, actor: player, kind: :penalty
+        event_id: event_id, actor: player, kind: :penalty, value: {lost: lost, received: received}
       )
       if state[:players].all? { |candidate| barred?(state, candidate) }
         discard_auction_card(state, event_id, history)
@@ -952,8 +977,7 @@ module GameRoomGames
     end
 
     def conclude_game(state, event_id, history)
-      best = state[:players].map { |player| final_key(state, player) }.max
-      winners = state[:players].select { |player| final_key(state, player) == best }
+      winners = final_places(state).first
       state[:winner] = winners.one? ? winners.first : nil
       state[:tie] = winners.length > 1
       state[:phase] = :finished
@@ -972,6 +996,11 @@ module GameRoomGames
         key << -letter_rank(state, player, category)
       end
       key
+    end
+
+    def final_places(state)
+      state.fetch(:players).group_by { |player| final_key(state, player) }.
+        sort_by(&:first).reverse.map(&:last)
     end
 
     def total_of(cards, category)
@@ -1112,7 +1141,7 @@ module GameRoomGames
       GameSurfaces::PacketCardSpec.new(
         id: "biblios_payment", default_sort: default_hand_sort, sort_modes: hand_sort_modes, header: payment_header(state), cards: cards,
         action_name: "pay", allow_packet: true, empty_label: _("You have nothing to pay with"),
-        hand_order: available + [DECLINE], hand_epoch: "#{viewer}:#{state[:pointer]}"
+        hand_order: available + [DECLINE], hand_epoch: "#{viewer}:#{state[:pointer]}", standalone_ids: [DECLINE]
       )
     end
 
@@ -1283,6 +1312,7 @@ module GameRoomGames
     end
 
     def auction_text(state)
+      return _("There is no auction in progress.") if state[:phase] == :finished
       return _("The Auction pile holds %{count} cards.") % { count: state[:auction].length } if state[:card] == nil
 
       passed = state[:passed].map { |player| participant_name(player) }
@@ -1293,7 +1323,7 @@ module GameRoomGames
     end
 
     def scores_text(state, sorted: false)
-      players = sorted ? score_announcement_order(state[:players], state[:players].to_h { |p| [p, victory_points(state, p)] }) : state[:players]
+      players = sorted ? final_places(state).flatten(1) : state[:players]
       values = players.map do |player|
         _("%{player}: %{score}") % { player: participant_name(player), score: victory_points(state, player) }
       end
@@ -1332,16 +1362,27 @@ module GameRoomGames
       key = [category, mine, available, unknown.size, facts, state[:dice][category]]
       @biblios_category_models = {} if !@biblios_category_models || @biblios_category_models.size >= 128
       return @biblios_category_models[key] if @biblios_category_models.key?(key)
+      probability = GameRoomBibliosCategoryModel.win_probability(
+        available.map { |card|[card_value(card),LETTERS.index(card[1])] },mine:mine,population:unknown.size,
+        rivals:facts.map { |revealed,size|[total_of(revealed,category),-letter_rank_of(revealed,category),size-revealed.size] })
+      if probability.nil?
+        probability = marginal_category_probability(category, mine, available, unknown.size, facts)
+      end
+      supply = (RICH_CATEGORIES.include?(category) ? RICH_VALUES : PLAIN_VALUES).sum
+      @biblios_category_models[key] = state[:dice][category] * probability * 2 + [mine.first, supply / 2.0].min * 0.35
+    end
+
+    def marginal_category_probability(category, mine, available, population, facts)
       subsets = [[0, LETTERS.size, 0]]
       available.each do |card|
         subsets += subsets.map { |total, letter, count| [total + card_value(card), [letter, LETTERS.index(card[1])].min, count + 1] }
       end
-      probability = facts.reduce(1.0) do |chance, (revealed, size)|
-        hidden = (size - revealed.size).clamp(0, unknown.size)
+      facts.reduce(1.0) do |chance, (revealed, size)|
+        hidden = (size - revealed.size).clamp(0, population)
         total = total_of(revealed, category)
         letter = letter_rank_of(revealed, category)
         weights = (0..available.size).map do |count|
-          rest, population = available.size - count, unknown.size
+          rest = available.size - count
           next 0.0 if count > hidden || rest > population - hidden
           numerator = (0...count).reduce(1.0) { |value, i| value * (hidden - i) }
           numerator *= (0...rest).reduce(1.0) { |value, i| value * (population - hidden - i) }
@@ -1352,12 +1393,6 @@ module GameRoomGames
           (mine <=> [total + extra, -[letter, earliest].min]) > 0 ? weights[count] : 0.0
         end
       end
-      joint = GameRoomBibliosCategoryModel.win_probability(
-        available.map { |card|[card_value(card),LETTERS.index(card[1])] },mine:mine,population:unknown.size,
-        rivals:facts.map { |revealed,size|[total_of(revealed,category),-letter_rank_of(revealed,category),size-revealed.size] })
-      probability = joint unless joint.nil?
-      supply = (RICH_CATEGORIES.include?(category) ? RICH_VALUES : PLAIN_VALUES).sum
-      @biblios_category_models[key] = state[:dice][category] * probability * 2 + [mine.first, supply / 2.0].min * 0.35
     end
 
     def marginal_card_cost(state, player, card, own_cards)

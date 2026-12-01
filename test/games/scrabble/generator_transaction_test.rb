@@ -34,6 +34,12 @@ GameRoomTest::TemporaryDirectory.create('scrabble-generator-') do |root|
   File.binwrite(File.join(inputs, 'pl-PL.txt'), original)
   build.call
   before = snapshot.call
+  File.binwrite(File.join(inputs, 'pl-PL.txt'), "1\n?\n")
+  error = assert_raises(RuntimeError) do
+    GameRoomScrabbleDictionaries.build(source_dir: inputs, destination: content, sources: invalid_sources)
+  end
+  assert(error.message.include?('No playable words in pl-PL.txt'), 'Empty dictionary did not identify its source')
+  assert_equal(before, snapshot.call, 'An empty but readable source replaced the installed dictionary set')
   changed = original + "las\n"
   File.binwrite(File.join(inputs, 'pl-PL.txt'), changed)
   sources[-1] = sources.last.merge(sha: Digest::SHA256.hexdigest(changed))

@@ -16,9 +16,10 @@ module GameRoomStatistics
     MAX_PENDING = 4096
     MAX_ACKNOWLEDGED = 2048
 
-    def initialize(storage:, user:, before_write: nil, path: PATH)
+    def initialize(storage:, user:, before_write: nil, path: PATH, on_already_acknowledged: nil)
       @storage, @user = storage, copy_user(user).freeze
       @before_write = before_write
+      @on_already_acknowledged = on_already_acknowledged
       @path = path
     end
 
@@ -30,21 +31,29 @@ module GameRoomStatistics
     # Do not weaken comparisons for a different game, mode or match identity.
     def self.equivalent?(first, second)
       return true if first.eql?(second)
-      if first.is_a?(Hash) && second.is_a?(Hash) && first['kind'] == 'sports_result' &&
+      return false unless first.is_a?(Hash) && second.is_a?(Hash)
+      if first['kind'] == 'darts_result' && first['result_key'].is_a?(String) &&
+          first['result_key'].match?(/\A[0-9a-f]{64}\z/) && first['match'] == first['result_key'] &&
+          [true, false].include?(first['publish']) && [true, false].include?(second['publish'])
+        # A later opt-in or opt-out applies to future finishes. Retain the
+        # first result's publication choice; all sporting data must match.
+        return first.except('publish').eql?(second.except('publish'))
+      end
+      if first['kind'] == 'sports_result' &&
           first['match_key'].is_a?(String) && !first['match_key'].empty?
         # A local append acknowledgement can precede the canonical server time
         # by a second. Preserve the first date, never relax the actual outcome.
         return first.reject { |field, _| %w[finished_at day_key].include?(field) }.eql?(
           second.reject { |field, _| %w[finished_at day_key].include?(field) })
       end
-      return false unless first.is_a?(Hash) && second.is_a?(Hash) &&
-        %w[started completed].include?(first["kind"]) && first["match"].is_a?(String)
+      return false unless %w[started completed].include?(first["kind"]) && first["match"].is_a?(String)
       first.reject { |field, _| field == "day_key" }.eql?(second.reject { |field, _| field == "day_key" })
     end
 
     def push_many(entries)
       entries = entries.map { |key, payload| [copy_key(key), copy_payload(payload)] }
       added = false
+      acknowledged = [] if @on_already_acknowledged
       update_state do |state|
         account = state["accounts"][@user] ||= {"pending" => {}, "acknowledged" => {}}
         entries.each do |key, payload|
@@ -53,6 +62,7 @@ module GameRoomStatistics
             unless self.class.equivalent?(previous, payload)
               raise ConflictingPayload.new("Statistics queue key has a different payload", key: key)
             end
+            acknowledged << previous if acknowledged && account["acknowledged"].key?(key)
           else
             raise QueueFull, "Statistics pending queue is full" if account["pending"].size >= MAX_PENDING
             account["pending"][key] = payload
@@ -60,6 +70,7 @@ module GameRoomStatistics
           end
         end
       end
+      acknowledged&.each { |payload| @on_already_acknowledged.call(payload) }
       added
     end
 

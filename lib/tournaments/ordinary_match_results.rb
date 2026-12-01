@@ -15,7 +15,7 @@ module GameRoomTournaments
       end
       session = repository.session_by_id(binding.fetch('session_id'), table: table)
       return nil unless session
-      snapshot = session && repository.snapshot_for(session, force_events: true)
+      snapshot = repository.snapshot_for(session, force_events: true)
       raise Publication::Invalid, :missing_bound_session unless snapshot
       session = snapshot.session
       unless session['table_id'] == table['__id'] && session['game'] == binding['game_id'] &&
@@ -34,7 +34,7 @@ module GameRoomTournaments
         raise Publication::Invalid, :tournament_saved_game_disabled
       end
       unless session['__id']==binding['session_id'] && session['table_id']==binding['table']['__id'] && session['game']==binding['game_id'] &&
-          ((!session['__aborted'] && !session['__frozen']) || GameRoomTournamentPresence.ended?(session)) && valid_continuation?(binding,session,events)
+          ((!session['__aborted'] && !session['__frozen']) || GameRoomTournamentPresence.ended?(session))
         raise Publication::Invalid,:wrong_bound_session
       end
       game=registry.build(binding['game_id'])
@@ -96,13 +96,6 @@ module GameRoomTournaments
         'match_id'=>binding['match_id'], 'leg'=>binding['leg'], 'session_id'=>binding['session_id'],
         'history_digest'=>Digest::SHA256.hexdigest(JSON.generate([events, presence])), 'summary'=>summary,
         'absence'=>{'loser'=>loser, 'boundary_id'=>presence['boundary_id'], 'elapsed_ms'=>GameRoomTournamentPresence::LIMIT_MS}})
-    end
-    def self.valid_continuation?(binding,session,events)
-      marker=binding['continuation']
-      return !session['__archive_id'] unless marker
-      marker.is_a?(Hash) && marker['archive_id']==session['__archive_id'] &&
-        marker['event_count'].is_a?(Integer) && marker['event_count']>=0 && events.size>=marker['event_count'] &&
-        marker['prefix_digest']==Digest::SHA256.hexdigest(JSON.generate(events.first(marker['event_count']).map{|event|event.slice('actor','action','value')}))
     end
   end
 end

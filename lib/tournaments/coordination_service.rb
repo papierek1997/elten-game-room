@@ -29,12 +29,12 @@ module GameRoomTournaments
 
     private
 
-    def result(state, reason, operation=nil, binding=nil)
-      {state:state,reason:reason,operation_id:(operation || @current_operation)&.fetch('operation_id'),binding:binding}.freeze
+    def result(state, reason, operation=@current_operation, binding=nil)
+      {state:state,reason:reason,operation_id:operation&.fetch('operation_id'),binding:binding}.freeze
     end
 
     def run(raw, mutate:)
-      return result(:blocked,:local_busy) unless @mutex.try_lock
+      return result(:blocked,:local_busy,nil) unless @mutex.try_lock
       begin
         @current_operation=nil
         unless @port.respond_to?(:identity) && @port.respond_to?(:negotiate)

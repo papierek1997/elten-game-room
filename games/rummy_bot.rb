@@ -67,7 +67,10 @@ module GameRoomGames
         return -100_000 unless preview
         used = action["groups"].flatten
         debt_gain = GameRoomRummyPlanner.repaid(used, state[:debts]) * 2000
-        finish = used.length == cards.length ? 50_000 : 0
+        leftover = cards.length - used.length
+        can_discard_last = leftover == 1 && state[:options]["discard_mode"] != "none" &&
+          GameRoomRummyPlanner.repaid(used, state[:debts]) == state[:debts].size
+        finish = (leftover.zero? || can_discard_last) ? 50_000 : 0
         return finish + debt_gain + used.length * 100 + preview[:points] unless await_rummy?(state, actor, cards)
         -100 # A bounded strategic hold, never used near an opponent's finish.
       when "add"
@@ -79,7 +82,7 @@ module GameRoomGames
           return -100_000 unless plan && plan[:cards].include?(item[:joker])
           return 150 + plan[:cards].length * 70
         end
-        return 50_000 if cards.one?
+        return 50_000 if cards.one? || (cards.size == 2 && state[:debts].empty? && state[:options]["discard_mode"] != "none")
         debt_gain = state[:debts].include?(Rules.face(action["card"])) ? 2000 : 0
         # Prefer a multi-card meld over breaking it to lay off a single card.
         return 110 + debt_gain + Rules.hand_value(action["card"], rounded: rounded)
@@ -113,16 +116,7 @@ module GameRoomGames
       when "merge"
         -100_000 # Rearranging alone sheds no card; don't make pointless loops.
       when "draw"
-        depth = action["depth"].to_i
-        return 1 if depth == 0
-        # Inspect only public discards, never the hidden draw pile.
-        packet = state[:discard].last(depth).reverse
-        return -20_000 if depth > 12
-        before = hand_plans(state, cards).first
-        after = hand_plans(state, cards + packet).first
-        new_used = (after && after[:cards].length || 0) - (before && before[:cards].length || 0)
-        valuable = packet.sum { |c| GameRoomRummyPlanner.card_usefulness(c, cards + packet) }
-        new_used * 30 + valuable - depth * 45
+        draw_action_score(state, cards, action["depth"].to_i)
       when "discard"
         card = action["card"]
         return 50_000 if cards.one? && state[:debts].empty?
@@ -141,6 +135,30 @@ module GameRoomGames
     end
 
     protected
+
+    def draw_action_score(state, cards, depth)
+      return 1 if depth.zero?
+      # Inspect only public discards, never the hidden draw pile.
+      return -20_000 if depth > 12
+      packet = state[:discard].last(depth).reverse
+      projected = cards + packet
+      after = hand_plans(state, projected).first
+      # Replacing a joker is not an extension: it puts another card in our hand.
+      remaining = after ? projected - after[:cards] : projected
+      return 50_000 - depth if remaining.length <= 1 || (remaining.length == 2 && public_layoff?(state, remaining))
+      before = hand_plans(state, cards).first
+      new_used = (after && after[:cards].length || 0) - (before && before[:cards].length || 0)
+      valuable = packet.sum { |c| GameRoomRummyPlanner.card_usefulness(c, projected) }
+      new_used * 30 + valuable - depth * 45
+    end
+
+    def public_layoff?(state, cards)
+      cards.any? do |card|
+        state[:melds].any? do |meld|
+          Rules.additions(meld, card, identities: state[:options]["identities"]).any? { |item| item[:mode] == :extend }
+        end
+      end
+    end
 
     def await_rummy?(state, actor, cards)
       return false if state[:options]["elimination"] || state[:first_meld][actor] || cards.length < 6

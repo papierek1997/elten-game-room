@@ -2,6 +2,12 @@
 require_relative '../../support/game_option_form'
 require_relative '../../../lib/mania_pisania/practice'
 
+keyboard = GameRoomTyping::KeyboardText
+raw = "  Ś–piew\u00a0i\u2009„głos”\r\nＡ－Ｂ, ¼…\u200b żo\u0301łw."
+assert(keyboard.normalize(raw) == "  Ś-piew i \"głos\"\nA-B, 1/4... żółw.",'Typography, full-width keys, spacing or NFC changed')
+assert(keyboard.unsupported(raw + '♜☃♜') == %w[♜ ☃],'The unique unsupported keyboard symbols lost their order')
+assert(keyboard.normalize("a-b\rc") == "a-b\nc",'ASCII line endings changed')
+
 %w[Hello PŘÍLIŠ Niño ПРИВЕТ ŻÓŁĆ].each do |word|
   %w[free words memory survival].each do |variant|
     practice=GameRoomTyping::Practice.new(options:{'variant'=>variant,'input'=>'keyboard'},

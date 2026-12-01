@@ -52,12 +52,22 @@ module TournamentPublicServiceTest
     end
   end
 
-  def test_03_publikacja_32_gier_trwala_i_niezmienna
+  def competitive_params(id)
+    input = params(id)
+    if id == 'krowa'
+      input[:draft].merge!('game_options'=>GameRoomGames::CATALOG.build(id).normalize_options('variant'=>'race'), 'players_per_match'=>2)
+    end
+    input
+  end
+
+  def test_03_publikacja_gier_trwala_i_niezmienna
     sandbox do |c|
       service = c.service
       assert(service.respond_to?(:publish), 'Brak publikowania przez dziennik')
+      invalid = assert_raises(T::Publication::Invalid) { service.publish(**params('krowa')) }
+      assert_equal(:non_competing_player, invalid.code)
       records = GameRoomGames::CATALOG.ids.map do |id|
-        input = params(id)
+        input = competitive_params(id)
         before = Marshal.dump(input)
         result = service.publish(**input)
         assert_equal('confirmed', result['status'])
@@ -177,11 +187,11 @@ module TournamentPublicServiceTest
     end
   end
 
-  def test_07_join_32_gier_dwa_konta_i_powrot_przez_alias
+  def test_07_join_gier_dwa_konta_i_powrot_przez_alias
     sandbox do |c|
       service = c.service
       assert(service.respond_to?(:join), 'Brak samodzielnego zapisu')
-      GameRoomGames::CATALOG.ids.each { |id| service.publish(**params(id)) }
+      GameRoomGames::CATALOG.ids.each { |id| service.publish(**competitive_params(id)) }
       rows = service.list['announcements']
       c.actor = 'Testowy Bartek'
       second = c.service(journal: c.reopen_journal)
@@ -465,6 +475,10 @@ module TournamentPublicServiceTest
     sandbox do |c|
       record = c.service.publish(**params)
       other = c.reopen_journal
+      # An unchanged receipt is read-only. Add genuine new evidence so two
+      # writers still compete to commit different revisions of this record.
+      assert_equal(record['revision'], c.service.reconcile(operation_id: record['id'])['revision'])
+      c.gateway.append(ANN, record['values'])
       original = c.journal.method(:resolve)
       c.journal.define_singleton_method(:resolve) do |id, **args|
         other.resolve(id, status: 'conflict', evidence: {'status' => 'conflict'}, expected_revision: args[:expected_revision])
@@ -473,7 +487,7 @@ module TournamentPublicServiceTest
       error = assert_raises(T::OperationJournal::Conflict) { c.service.reconcile(operation_id: record['id']) }
       assert_equal(:revision_conflict, error.code)
       assert_equal('conflict', other.fetch(record['id'])['status'])
-      assert_equal(1, c.inserts.length)
+      assert_equal(2, c.inserts.length)
     end
   end
 

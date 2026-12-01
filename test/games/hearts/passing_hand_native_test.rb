@@ -31,6 +31,12 @@ sent = []
   assert_equal(['Card passed.'], game.describe_event(event, table.repository, replay, actor))
   other = replay.players.find { |player| player != actor }
   assert_equal([], game.describe_event(event, table.repository, replay, other), 'Another player heard private confirmation')
+  summary = ->(viewer) { game.game_shortcuts(replay, viewer).find { |item| item.key == 'v' && item.modifiers.to_a.empty? }.message }
+  passer = replay.current_player
+  target = table.state[:seats][(table.state[:seats].index(passer) + table.state[:pass_offset]) % 4]
+  assert_equal("#{passer} is passing three cards to #{target}.", summary.call('Observer'), 'A spectator was told to choose cards')
+  assert_equal(summary.call('Observer'), summary.call(replay.players.find { |p| p != passer }), 'A waiting player received an actionable instruction')
+  assert(summary.call(passer.swapcase).include?("Selected: #{(index+1)%3} of 3"), 'Incorrect accepted count for the active account')
   surface.update_spec(spec)
   assert(surface.fields.first.equal?(field), 'A pass rebuilt the hand control')
   cursor = surface.take_cursor_announcement(0)

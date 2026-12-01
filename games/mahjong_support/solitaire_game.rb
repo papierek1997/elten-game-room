@@ -1,17 +1,21 @@
 # frozen_string_literal: true
 require_relative '../base'
 require_relative 'solitaire'
+require_relative 'accepted_rows'
+require_relative '../../lib/game_snapshot'
 require_relative 'tiles'
 require_relative '../mahjong_rules'
 
 module GameRoomGames
   using GameRoomLocalization::Translations
 
-  # Internal solitaire adapter for the future single Mahjong catalog entry.
-  # Does not register a second game or add a second execution loop.
+  # Solitaire uses the same catalog entry as table Mahjong, without a second execution loop.
   module MahjongSolitaireGame
     include MahjongRules
     SOLITAIRE_EVENT_KEYS = {'v'=>'v', 'action'=>'a', 'turn'=>'t', 'seed'=>'r', 'first'=>'f', 'second'=>'s'}.freeze
+    def self.blocked_message
+      _('No matching pairs are available. The last move can be undone.')
+    end
     def mahjong_rulebook_scope; :solitaire; end
     def build_presentation_game
       build_session_game
@@ -30,8 +34,10 @@ module GameRoomGames
       end
       @mahjong_solitaire_repository = repository
       state = {session_id: session_id, players: players, layout: layout.dup.freeze, phase: :awaiting_deal,
-        board: nil, turn: 0, moves: [].freeze, winner: nil, draw: false}.freeze
-      reduce_solitaire(state, [], [starting_history(players)], events, session, repository)
+        board: nil, turn: 0, moves: [].freeze, winner: nil, draw: false, mahjong_max_event_id: 0}.freeze
+      current = reduce_solitaire(state, [], [starting_history(players)], events, session, repository)
+      current.history = GameRoomSnapshot::HistoryLog.append([], current.history)
+      current
     end
 
     def incremental_replay(previous, session, events, repository)
@@ -40,8 +46,9 @@ module GameRoomGames
       return nil unless repository.players_for(session) == previous.players
       layout = options_from_json(session['options']).fetch('layout', 'terraces')
       return nil unless previous.state[:layout] == layout
-      reduce_solitaire(previous.state, previous.accepted_events.dup, previous.history.dup,
-        events, session, repository)
+      current = reduce_solitaire(previous.state, previous.accepted_events.dup, [], events, session, repository)
+      current.history = GameRoomSnapshot::HistoryLog.append(previous.history, current.history)
+      current
     end
 
     def action_for(selection, replay, actor, context: nil)
@@ -85,6 +92,11 @@ module GameRoomGames
       {replay.players.first => replay.state[:moves].length}
     end
 
+    def result_text(replay)
+      return _('The mahjong solitaire puzzle was ended.') if replay.finished? && replay.winner.nil?
+      super
+    end
+
     private
 
     def solitaire_input(selection, state, context)
@@ -99,7 +111,7 @@ module GameRoomGames
         return nil unless input['turn'].is_a?(Integer) && input['turn'] == state[:turn]
         data['action'] = input['action']
         if data['action'] == 'deal'
-          return nil unless context&.random_source
+          return nil unless state[:phase] == :awaiting_deal && context&.random_source
           values = context.random_source.roll(count: 8, sides: 256).values
           return nil unless values.is_a?(Array) && values.length == 8 && values.all? { |value| value.is_a?(Integer) && value.between?(1, 256) }
           data['seed'] = values.reduce(0) { |seed, value| (seed << 8) | (value - 1) } & ((1 << 63) - 1)
@@ -161,7 +173,7 @@ module GameRoomGames
         return [:invalid, state] unless state[:phase] == :playing && !state[:moves].empty?
         board = state[:board]
         pair = state[:moves].last
-        restored = GameRoomMahjong::Solitaire.new(positions: board.positions, tiles: board.tiles, remaining: board.remaining + pair)
+        restored = board.restore_pair(*pair)
         changes.merge!(board: restored, moves: state[:moves][0...-1].freeze)
       when 'surrender'
         return [:invalid, state] unless state[:phase] == :playing
@@ -172,19 +184,21 @@ module GameRoomGames
     end
 
     def reduce_solitaire(state, accepted, history, events, session, repository)
-      seen = accepted.to_h { |event| [repository.event_id(event).to_i, true] }
+      rows = GameRoomMahjong::AcceptedRows.new(state, accepted, repository)
       events.each do |event|
         event_id = repository.event_id(event).to_i
-        next if event_id <= 0 || seen[event_id] || event['action'] != 'mahjong'
+        next if event_id <= 0 || event['action'] != 'mahjong' || rows.seen?(event_id)
         next unless same_user?(repository.actor_of(event, session), state[:players].first)
         data = solitaire_decode(event['value'])
         next unless data
         status, next_state = solitaire_apply(state, data)
         next unless status == :ok
         history << solitaire_history(data, state, event_id)
-        state = next_state
-        accepted << event
-        seen[event_id] = true
+        if data['action'] == 'remove' && next_state[:board].blocked?
+          history << HistoryEntry.new(key: "mahjong:#{event_id}:blocked", event_id: event_id, actor: state[:players].first,
+            kind: :solitaire_blocked, text: GameRoomContent.utf8(MahjongSolitaireGame.blocked_message))
+        end
+        state = next_state.merge(mahjong_max_event_id: rows.append(event, event_id), mahjong_last_event_id: event_id).freeze
       end
       Replay.new(board: nil, players: state[:players], current_player: state[:phase] == :finished ? nil : state[:players].first,
         winner: state[:winner], draw: state[:draw], accepted_events: accepted, history: history, state: state)

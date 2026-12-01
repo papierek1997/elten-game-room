@@ -89,7 +89,7 @@ Dir.mktmpdir('krowa-audio-preferences-') do |directory|
   begin
     audio.save('music' => false, 'music_volume' => 10)
     raise 'failed preference write was reported as success'
-  rescue RuntimeError => error
+  rescue IOError => error
     assert(error.message == 'Cannot save audio settings', 'wrong save failure')
   end
   assert(audio.settings == expected && File.binread(runtime.data_path(name)) == bytes,

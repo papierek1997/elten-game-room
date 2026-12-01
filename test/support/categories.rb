@@ -57,7 +57,8 @@ def play_unique_round(game, session, repository, events, context, owner:, judge:
   replay = game.replay(session, events, repository)
 
   assert(replay.state[:round_categories].include?("country"), "The scoring fixture requires the country category")
-  answers = { "country" => { "A" => "Austria", "B" => "Belgium" }.fetch(replay.state[:letter]) }
+  countries = %w[Austria Belgium Canada Denmark Egypt Finland Germany Hungary India Japan Kenya Laos Mexico Nepal Oman Peru Qatar Rwanda Spain Turkey Uruguay Vietnam]
+  answers = { "country" => countries.find { |country| country.start_with?(replay.state[:letter]) } || raise("Missing fixture country for #{replay.state[:letter]}") }
   status, plan = game.action_for(surface_action("answer_sheet", "submit", "answers" => answers), replay, answerer, context: context)
   raise "submission failed" if status != :ok
   append_plan(events, plan, answerer, now: context.now)

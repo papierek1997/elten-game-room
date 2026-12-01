@@ -230,7 +230,11 @@ module GameRoomGames
       end
 
       def net_worth(state, player)
-        state[:cash][player].to_i + owned_squares(state, player).sum { |square| square[:price].to_i + state[:houses][square[:index]].to_i * square[:house_cost].to_i }
+        state[:cash][player].to_i + owned_squares(state, player).sum do |square|
+          index = square[:index]
+          principal = state[:mortgaged][index] ? square[:mortgage] : 0
+          square[:price] - principal + state[:houses][index].to_i * square[:house_cost].to_i
+        end
       end
     end
 

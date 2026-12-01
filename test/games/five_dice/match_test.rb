@@ -11,6 +11,11 @@ def play(match, category, faces = [6] * 5)
 end
 
 match = GameRoomGames::FiveDiceMatch.new(%w[A B])
+old_view = match.sheet_view('A')
+check(old_view.frozen? && old_view.values.all?(&:frozen?))
+independent = match.sheet('A')
+independent.fetch(6) << 19
+check(old_view.fetch(6).empty?)
 check(!match.roll("B", (0..4).to_a, [6] * 5))
 check(!match.roll("A", [0], [6]))
 3.times do
@@ -18,6 +23,12 @@ check(!match.roll("A", [0], [6]))
   play(match, 6)
 end
 check(match.bonuses("A") == {[:row, 6] => 30})
+check(old_view.fetch(6).empty? && match.sheet_view('A').fetch(6) == [30, 30, 30])
+check(old_view.fetch(4).equal?(match.sheet_view('A').fetch(4)))
+restored = Marshal.load(Marshal.dump(match))
+check(restored.sheet_view('A').values.all?(&:frozen?))
+play(restored, 5, [5] * 5)
+check(restored.sheet_view('A').fetch(5) == [25] && match.sheet_view('A').fetch(5).empty?)
 check(match.bonuses("B").empty?)
 check(match.reserve("A", 6) == 6)
 check(match.roll("A", (0..4).to_a, [1, 1, 1, 1, 6]))

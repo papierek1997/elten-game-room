@@ -54,7 +54,7 @@ logic = GameRoomDuckRacing
     presenter = GameRoomEventPresenter.new(game: -> { h.game }, repository: -> { h.repository },
       program: -> { program }, viewer: -> { viewer }, client: -> { nil }, surface_state: -> { {} },
       clock: -> { program.now_ms / 1000.0 }, covered: -> { false }, speech: ->(text) { spoken << text },
-      trace: ->(*_args, **_options) {}, history_changed: ->(*_args) {}, session_changed: -> {})
+      trace: ->(*_args, **_options) {}, session_changed: -> {})
     presented = Marshal.load(Marshal.dump(after))
     presenter.process_new_events(Marshal.load(Marshal.dump(before)), session: h.session)
     presenter.process_new_events(presented, session: h.session)

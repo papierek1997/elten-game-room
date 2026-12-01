@@ -96,7 +96,11 @@ module GameRoomTournaments
           end.sort_by { |row| [row['place'], row['unit']] }
           group['qualification'] = GroupQualification.from_table(table: table, places: group['places'])
         else
-          snapshot['wildcard_order'].merge!(order)
+          # A replay only ranks the entrants who are still tied. Keep their
+          # existing band, including when a second or third replay is needed.
+          wildcards = snapshot['wildcard_order']
+          base = wildcards.fetch(task['units'].first, 1)
+          wildcards.merge!(order.transform_values { |place| base + place - 1 })
         end
       end
       view = projection(snapshot)

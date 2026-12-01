@@ -57,4 +57,12 @@ TournamentForfeitNative.with_fixture do |f|
   error=assert_raises(T::Publication::Invalid) { T::ServerPhasePlan.build(candidate:c,results:view['results']) }
   assert_equal(:tournament_completed,error.code)
 end
+# With only ordinary results there is no return leg to void. Even a full
+# bracket should not be walked to find pairs in this common case.
+no_pair_scan = Object.new
+def no_pair_scan.each(*); raise 'Unexpected schedule scan without an all-zero decision'; end
+def no_pair_scan.to_h(*); raise 'Unexpected schedule index without an all-zero decision'; end
+assert_equal([], T::KnockoutSeries.voided_matches(candidate: {'format'=>'knockout',
+  'knockout'=>{'rematch'=>true}, 'matches'=>no_pair_scan}, receipts:
+  Array.new(128) { |i| {'match_id'=>i.to_s, 'leg'=>1, 'summary'=>{'winners'=>['Alice']}} }))
 puts 'PASS native no-award receipts, return-leg closure without invented results, correct bracket bye, cold read and final without champion'

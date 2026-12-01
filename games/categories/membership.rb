@@ -118,15 +118,17 @@ module GameRoomGames
     def apply_departed_players(frame, input, departed:, judge_departed:, authority:)
       state = frame.state
       permanent = state[:options]['judge_mode'] == JUDGE_MASTER
-      old_groups = review_items(state)
-      old_decisions = state[:decisions].dup
+      old_groups = review_index(state) if state[:phase] == :review
       unfinished = [:answering, :revealing, :review].include?(state[:phase])
       rollback_incomplete_scores(state) if unfinished
       state[:departed_players].concat(departed)
       state[:roster_revision] += 1
       state[:judge_queue] -= departed
-      state[:tie_break_players]&.reject! { |player| includes_player?(departed, player) }
       state[:permanent_judge] = authority if permanent && judge_departed
+      if state[:tie_break_players]
+        eligible = remaining_contestants(state)
+        state[:tie_break_players].select! { |player| includes_player?(eligible, player) }
+      end
       departed.each do |player|
         frame.history << history_entry(input.id,
           _("%{player} left this game.") % {player: participant_name(player)}, player, :departure)
@@ -139,14 +141,7 @@ module GameRoomGames
         %i[commitments reveals reveal_parts].each do |key|
           state[key].delete_if { |player, _| includes_player?(departed, player) }
         end
-        state[:decisions] = review_items(state).each_with_object({}) do |item, preserved|
-          before = old_groups.find { |group| group[:id] == item[:id] }
-          decision = old_decisions[item[:id]]
-          if before && before[:players] == item[:players] && review_decision_allowed?(item, decision)
-            preserved[item[:id]] = decision
-          end
-        end
-        state[:review_finished] = false unless state[:decisions].length == review_items(state).length
+        refresh_review_after_departure(state, old_groups) if old_groups
       end
       if state[:final_end_round] && state[:options]['judge_mode'] == JUDGE_ROTATING
         remaining = state[:tie_break_players].to_a.empty? ? state[:judge_queue].length :
@@ -167,15 +162,24 @@ module GameRoomGames
         state[:resume_at] = input.timestamp.to_i + NEXT_ROUND_PAUSE
         state[:active_players] = []
         %i[commitments reveals reveal_parts decisions].each { |key| state[key] = {} }
+        state.delete(:review_index)
         state[:review_finished] = false
         frame.history << history_entry(input.id,
-          _("The judge left. This round was cancelled; a new round will begin."), '', :round_cancelled)
+          _("The judge left. This round was cancelled."), '', :round_cancelled)
       end
       if state[:phase] == :round_complete && state[:final_end_round] && state[:final_end_round] <= state[:completed_rounds]
-        frame.winner, frame.draw = update_match_ending(state, frame.history, input.id)
-        state[:phase] = :finished if frame.winner || frame.draw
+        settle_match_if_due(frame, input)
       end
       true
+    end
+
+    def refresh_review_after_departure(state, old_groups)
+      groups = state[:review_index] = build_review_index(state)
+      state[:decisions] = state[:decisions].select do |id, decision|
+        before, item = old_groups[id], groups[id]
+        before && item && before[:players] == item[:players] && review_decision_allowed?(item, decision)
+      end
+      state[:review_finished] = false unless state[:decisions].length == groups.length
     end
 
     def rollback_incomplete_scores(state)

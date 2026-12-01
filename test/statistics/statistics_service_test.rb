@@ -286,9 +286,10 @@ module StatisticsServiceTests
       assert(service.flush(Token.new), "Offline Store upload failed: #{service.last_error.inspect}")
       equal([], queue.batch)
       rows = api.tables.fetch(GameRoomStatistics::Schema::EVENTS).rows
-      equal(%w[visit started player completed], rows.map { |row| row["kind"] })
-      equal(20260926, rows.last["day_key"])
-      equal([7, 0, 7, 0], rows.map { |row| row["person"] })
+      equal(%w[completed player started visit], rows.map { |row| row["kind"] }.sort)
+      equal(20260926, rows.find { |row| row["kind"] == "completed" }["day_key"])
+      equal({"visit" => 7, "player" => 7, "started" => 0, "completed" => 0},
+        rows.to_h { |row| [row["kind"], row["person"]] })
       assert(rows.all? { |row| (row.keys - (GameRoomStatistics::Schema::FIELDS + ["__id"])).empty? }, "Unexpected public activity fields")
       assert(!JSON.generate(rows).match?(/Alice|Bob|native-private-id|12345678-1234/), "Public activity retained private correlation data")
       equal(nil, service.last_error)
@@ -588,6 +589,35 @@ module StatisticsServiceTests
       legacy = session.reject { |key, _| key == "__statistics" }
       equal(false, observe(service, session: legacy, participants: ["Bob"]))
       equal([], queue.batch)
+    end
+
+    def test_cold_clock_keeps_match_receipts_and_dates_only_real_participation
+      ready, mono, signals = false, 10.0, 0
+      midnight = Time.utc(2026, 9, 29, 22).to_i # midnight in Warsaw
+      service, _, storage, store = build(clock: -> { raise 'cold clock read in UI' unless ready; midnight + 2 },
+        clock_ready: -> { ready }, monotonic: -> { mono }, trigger: -> { signals += 1 },
+        synchronize_clock: -> { raise 'unexpected clock request' })
+      active = Replay.new(false, [], nil)
+      finished = Replay.new(true, [{"created_at" => midnight - 5}], nil)
+      200.times { observe(service, replay: active) }
+      observe(service, replay: finished)
+      # A distinct game whose final screen was only opened *after* midnight.
+      other = session
+      other["__statistics"]["id"] = "12345678-1234-4234-8234-123456789ab0"
+      mono = 14
+      observe(service, session: other, replay: finished, game_id: "uno")
+      200.times { observe(service, replay: active) }
+      equal(0, storage.updates)
+      equal([], store.writes)
+      assert(signals <= 7 && service.last_error.nil?, 'Cold updates woke the worker repeatedly or failed')
+      ready = true
+      equal(true, service.flush)
+      rows = store.writes.flatten
+      equal(%w[started completed].sort, rows.select { |row| row["game"] == "uno" }.map { |row| row["kind"] }.sort)
+      equal([20260929, 20260930], rows.select { |row| row["kind"] == "player" }.map { |row| row["day_key"] }.sort)
+      equal([20260929, 20260929], rows.select { |row| row["kind"] == "completed" }.map { |row| row["day_key"] })
+      equal(true, service.flush)
+      equal(1, store.writes.size)
     end
 
     def test_completion_uses_last_positive_accepted_server_timestamp_and_survives_restore

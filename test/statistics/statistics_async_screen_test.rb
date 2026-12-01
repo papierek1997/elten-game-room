@@ -78,6 +78,52 @@ ensure
   runtime.close
 end
 
+# Returning to the in-flight selection must use its result, not discard it
+# in favour of a second read that might even fail. A requested year refresh
+# cannot, however, be satisfied by an in-flight data-only read.
+[:initial, :stronger].each do |mode|
+  runtime = TestTaskRuntime.new("statistics-revisit-#{mode}")
+  gate, entered, reads, year_reads = Queue.new, Queue.new, [], 0
+  Form.driver = lambda do |form|
+    summary, periods, _table, refresh = form.fields.first(4)
+    if mode == :stronger
+      Timeout.timeout(5) { Thread.pass while form.instance_variable_get(:@statistics_update).call }
+      periods.index = 1
+      periods.trigger(:move)
+    end
+    Timeout.timeout(5) { entered.pop }
+    initial = periods.index
+    periods.index = 2
+    periods.trigger(:move)
+    periods.index = initial
+    periods.trigger(:move)
+    refresh.trigger(:press) if mode == :stronger
+    gate << true
+    Timeout.timeout(5) { Thread.pass while form.instance_variable_get(:@statistics_update).call }
+    expected = mode == :initial ? %w[today] : %w[today last_7 last_7]
+    assert(reads == expected && year_reads == (mode == :initial ? 1 : 2),
+      "Redundant read or lost year refresh: #{reads.inspect}, years #{year_reads}")
+    assert(summary.text.include?('Visitors: 12'), 'Valid in-flight report was discarded')
+    form.cancel_button.trigger(:press)
+  end
+  begin
+    Programs.with_runtime(runtime) do
+      GameRoomStatisticsScreen.new(program:Object.new, registry:registry, today:Date.new(2026, 11, 30),
+        reader: ->(period, *) {
+          reads << period.key
+          if reads.size == (mode == :initial ? 1 : 2)
+            entered << true
+            gate.pop
+          end
+          data
+        }, years_reader: ->(*) { year_reads += 1; [2025] }).run
+    end
+  ensure
+    gate << true
+    runtime.close
+  end
+end
+
 # Closing must not join or kill a pending HTTP read. Test native Escape as
 # well as Back, account invalidation and runtime teardown, before releasing it.
 [:back, :escape, :account, :runtime].each do |closing|

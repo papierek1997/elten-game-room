@@ -9,8 +9,10 @@ package,inventory,verification,output=ARGV
 raise 'Usage: PACKAGE INVENTORY VERIFIED_REPORT NEW_ZIP' unless output
 raise 'Output already exists' if File.exist?(output) || File.exist?(output + '.verification.json')
 root=File.expand_path('../..',__dir__)
-report=JSON.parse(File.read(verification))
-raise 'Package not verified' unless report['state']=='PASS' && report['sha256']==Digest::SHA256.file(package).hexdigest
+verification_bytes=File.binread(verification)
+report=JSON.parse(verification_bytes)
+package_bytes=File.binread(package)
+raise 'Package not verified' unless report['state']=='PASS' && report['sha256']==Digest::SHA256.hexdigest(package_bytes)
 entries={}
 %w[lib games content Audio locale LICENSES docs tools test].each do |folder|
   Dir.glob(File.join(root,folder,'**','*'),File::FNM_DOTMATCH).sort.each do |path|
@@ -26,9 +28,9 @@ end
   path=File.join(root,name)
   entries['source/power-games/'+name]=File.binread(path) if File.file?(path)
 end
-entries['client/Power-Games-turnieje-admin.eltsetup']=File.binread(package)
+entries['client/Power-Games-turnieje-admin.eltsetup']=package_bytes
 entries['client/inventory.json']=File.binread(inventory)
-entries['client/verification.json']=File.binread(verification)
+entries['client/verification.json']=verification_bytes
 entries['schema/tournament-tables.json']=JSON.pretty_generate({'tables'=>GameRoomTournaments::ServerSchema::PROPOSED_TABLES,
   'notifications'=>true,'coordination'=>'authenticated_client_records','deployment'=>'not_performed_by_this_tool'})+"\n"
 entries['README-ADMIN.txt']=<<~TEXT

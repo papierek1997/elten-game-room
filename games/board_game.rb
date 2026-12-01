@@ -74,6 +74,15 @@ module GameRoomGames
       "move"
     end
 
+    def piece_navigation_shortcut(key:, owner:, kind:, label:, empty_message:, observer_piece: nil, modifiers: [])
+      if observer_piece
+        label = _("%{player}'s %{piece}") % {player: participant_name(owner), piece: observer_piece}
+        empty_message = "#{label}. #{_('No matching pieces were found.')}"
+      end
+      surface_shortcut(key: key, modifiers: modifiers, label: label, command: "navigate_piece",
+        payload: {"owner" => owner, "kind" => kind, "empty_message" => empty_message})
+    end
+
     def move_error(status)
       return _("This move is not legal in the current position.") if status == :invalid_move
 

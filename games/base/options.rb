@@ -130,6 +130,8 @@ module GameRoomGames
 
       # Published tournament options already belong to a fixed match identity.
       # New-game defaults must not silently upgrade that accepted document.
+      # Games drawing new setup values can use an optional block (exclusive
+      # upper bound) for offline seeded starts, otherwise their normal source.
       def game_start_options(values, players:, fixed: false)
         options = fixed ? normalize_options(values) : new_game_options(values)
         options_for_team_roster(options, players: players)
@@ -194,15 +196,24 @@ module GameRoomGames
         {}
       end
 
-      def validation_error(options, player_count: nil)
+      # Starting a new table may need locally installed resources or a viable
+      # custom setup. Reading an existing log still checks the rules and types,
+      # but does not retroactively impose requirements for starting a new game.
+      def validation_error(options, player_count: nil, recorded: false)
         return _('The game settings are invalid.') unless GameRoomOptionValues.normalizable_options?(options)
-        content_options_error(options) || multiple_values_options_error(options) || thinking_time_options_error(options) || bot_delay_options_error(options) || options_error(options, player_count: player_count)
+        content_options_error(options) || multiple_values_options_error(options, recorded: recorded) ||
+          thinking_time_options_error(options) || bot_delay_options_error(options) ||
+          options_error(options, player_count: player_count) || (new_table_options_error(options, player_count: player_count) unless recorded)
       end
+
+      def new_table_options_error(_options, player_count: nil); nil; end
+
+      def detached_recorded_selection?(_key, _value); false; end
 
       # ID-based checklists are opt-in. Keep unavailable IDs until validation
       # so a changed catalogue cannot silently select a different resource.
       # Existing multiple_choice options retain their historical bit masks.
-      def multiple_values_options_error(options)
+      def multiple_values_options_error(options, recorded: false)
         effective_option_definitions(options).each do |definition|
           next unless definition.kind.to_s == "multiple_values"
 
@@ -216,6 +227,7 @@ module GameRoomGames
           unless choices.all? { |choice| choice.is_a?(String) && !choice.empty? && choice.valid_encoding? } && choices.uniq.length == choices.length
             raise ArgumentError, "ID-based option choices must be unique strings"
           end
+          next if recorded && detached_recorded_selection?(key, value)
           unless value.is_a?(Array) && value.all? { |item| item.is_a?(String) && choices.include?(item) }
             return _("The selection for %{option} contains an unavailable choice.") % { option: definition.label }
           end

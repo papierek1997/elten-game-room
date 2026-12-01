@@ -1,4 +1,5 @@
 require_relative "contracts"
+require_relative "../lib/game_snapshot"
 require_relative "../lib/game_surfaces/specifications"
 require_relative "../lib/game_session_clock"
 require_relative "../lib/game_round_pause"
@@ -23,10 +24,10 @@ module GameRoomGames
   module PublicHistoryAnnouncements
     def describe_event(event, repository, replay, _viewer)
       event_id = repository.event_id(event).to_i
-      replay.history.to_a.filter_map do |entry|
-        next unless entry.event_id.to_i == event_id
+      GameRoomSnapshot.history_for_event(replay.history, event_id).filter_map do |entry|
         next if [:start, :turn, :result].include?(entry.kind)
-        entry.text unless entry.text.to_s.empty?
+        text = block_given? ? yield(entry) : entry.text
+        text unless text.to_s.empty?
       end
     end
   end
@@ -251,6 +252,8 @@ module GameRoomGames
     def restored_event_value(event, _controller_mapping)
       event["value"]
     end
+
+    def incomplete_saved_replay_error(_replay); "Incompatible saved game events"; end
 
     def save_game_error(replay)
       return _("This tournament uses private hands. Return to the same table to continue; saving to another table is unavailable.") if replay.state&.dig(:private_cards)
@@ -695,6 +698,22 @@ module GameRoomGames
 
     def participant_name(participant)
       GameRoomParticipants.display_name(participant)
+    end
+
+    def participant_list_text(players)
+      names = players.map { |player| participant_name(player) }
+      return names.first.to_s if names.size < 2
+      return _("%{first} and %{second}") % {first: names.first, second: names.last} if names.size == 2
+      _("%{others}, and %{last}") % {others: names[0...-1].join(", "), last: names.last}
+    end
+
+    STANDARD_CARD_NAMES = GameRoomLocalization.catalog_data do
+      {"C"=>_("clubs"), "D"=>_("diamonds"), "H"=>_("hearts"), "S"=>_("spades"),
+       "T"=>_("10"), "J"=>_("jack"), "Q"=>_("queen"), "K"=>_("king"), "A"=>_("ace")}
+    end
+
+    def standard_card_name(code)
+      STANDARD_CARD_NAMES.call.fetch(code, code)
     end
 
     def selection_value(selection, key)

@@ -16,8 +16,9 @@ module GameRoomTournaments
     SELECTED_SMALL_RESULT_POLICY = 'game-owned-result-v6'.freeze
     PLACEMENT_RESULT_POLICY = 'game-owned-result-v7'.freeze
     WINNING_UNITS_RESULT_POLICY = 'game-owned-result-v8'.freeze
-    CURRENT_RESULT_POLICY = WINNING_UNITS_RESULT_POLICY
-    PLACEMENT_POLICIES = [PLACEMENT_RESULT_POLICY, WINNING_UNITS_RESULT_POLICY].freeze
+    SHARED_LEADERS_RESULT_POLICY = 'game-owned-result-v9'.freeze
+    CURRENT_RESULT_POLICY = SHARED_LEADERS_RESULT_POLICY
+    PLACEMENT_POLICIES = [PLACEMENT_RESULT_POLICY, WINNING_UNITS_RESULT_POLICY, SHARED_LEADERS_RESULT_POLICY].freeze
     SELECTED_SMALL_POLICIES = [SELECTED_SMALL_RESULT_POLICY, *PLACEMENT_POLICIES].freeze
     ORDERED_POLICIES = [SCORE_ORDER_POLICY, RANKING_RESULT_POLICY, *SELECTED_SMALL_POLICIES].freeze
     RESULT_POLICIES = [RESULT_EXPORT_POLICY, DRAW_RESULT_POLICY, *ORDERED_POLICIES].freeze
@@ -60,17 +61,7 @@ module GameRoomTournaments
           replay.players.map { |name| Data.account(name).downcase }.sort == players.map { |p| p['account'] }.sort
         raise Publication::Invalid, :invalid_game_result
       end
-      outcome = if result_policy == WINNING_UNITS_RESULT_POLICY
-        game.tournament_winning_units_result(replay, options: options)
-      elsif result_policy == PLACEMENT_RESULT_POLICY
-        game.tournament_placement_result(replay, options: options)
-      elsif [RANKING_RESULT_POLICY, SELECTED_SMALL_RESULT_POLICY].include?(result_policy)
-        game.tournament_ranking_result(replay,options:options)
-      elsif RESULT_POLICIES.include?(result_policy)
-        game.tournament_export_result(replay, options: options)
-      else
-        game.tournament_result(replay, options: options)
-      end
+      outcome = game_outcome(game, replay, options, result_policy)
       if RESULT_POLICIES.include?(result_policy)
         unless outcome.is_a?(Hash) && outcome[:units].is_a?(Hash) && outcome[:winners].is_a?(Array) &&
             outcome[:winners].uniq == outcome[:winners] && outcome[:winners].all? { |unit| outcome[:units].key?(unit) } &&
@@ -125,10 +116,36 @@ module GameRoomTournaments
       Data.freeze_tree(Data.copy(result))
     end
 
+    def self.game_outcome(game, replay, options, policy)
+      case policy
+      when SHARED_LEADERS_RESULT_POLICY then game.tournament_shared_leaders_result(replay, options: options)
+      when WINNING_UNITS_RESULT_POLICY then game.tournament_winning_units_result(replay, options: options)
+      when PLACEMENT_RESULT_POLICY then game.tournament_placement_result(replay, options: options)
+      when RANKING_RESULT_POLICY, SELECTED_SMALL_RESULT_POLICY then game.tournament_ranking_result(replay, options: options)
+      when *RESULT_POLICIES then game.tournament_export_result(replay, options: options)
+      else game.tournament_result(replay, options: options)
+      end
+    end
+    private_class_method :game_outcome
+
     # Disabling numeric small points must not merge distinct finishing places.
     # Use the policy's game-owned ranking export only to project places; never
     # publish its numbers or use them as a cross-match small-point tie-break.
     def self.ranking_places(game:, replay:, options:, outcome:, mapping:, result_policy:)
+      # Some games order equal raw scores by several public tiebreakers. Do
+      # not invent numerical small points or collapse all non-winning units.
+      if result_policy == SHARED_LEADERS_RESULT_POLICY && outcome.key?(:places)
+        groups = outcome[:places]
+        unless groups.is_a?(Array) && !groups.empty? &&
+            groups.all? { |group| group.is_a?(Array) && !group.empty? && group.all? { |unit| mapping.key?(unit) } } &&
+            groups.flatten(1).sort == mapping.keys.sort && groups.first.sort == outcome.fetch(:winners).sort
+          raise Publication::Invalid, :invalid_game_result
+        end
+        # A tie is one position. Receipts require its first group in exactly
+        # the same order as winners (not necessarily alphabetical).
+        first = outcome.fetch(:winners).map { |unit| mapping.fetch(unit) }
+        return [first, *groups.drop(1).map { |group| group.map { |unit| mapping.fetch(unit) }.sort }]
+      end
       ranked = if PLACEMENT_POLICIES.include?(result_policy)
         game.tournament_placement_scores(replay, options: options)
       else

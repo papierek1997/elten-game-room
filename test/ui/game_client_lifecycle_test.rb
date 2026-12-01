@@ -30,7 +30,7 @@ def lifecycle_screen(game, program, unavailable_snapshot: false, services: {})
   repo.define_singleton_method(:session_by_id) { |id, table:| {'__id' => id, 'options' => '{}'} }
   repo.define_singleton_method(:session_for_table) { |table, force: false| {'__id' => 2, 'options' => '{}'} if table['__id'] == 7 }
   repo.define_singleton_method(:snapshot_for) { |current, **| GameRepository::GameSnapshot.new(session: current, events: []) }
-  repo.define_singleton_method(:confirmed_event_ids) { |_| [] }
+  repo.define_singleton_method(:confirmed_event_ids) { |_, **| [] }
   repo.define_singleton_method(:events_revision) { |_| [0, 0] }
   table = {'__id' => 7, 'owner' => 'Alice', 'game' => game.id, 'status' => 'playing'}
   room = LobbyRepository::TableSnapshot.new(table: table, members: %w[Alice Bob], bots: [])
@@ -43,7 +43,7 @@ def lifecycle_screen(game, program, unavailable_snapshot: false, services: {})
   screen.define_singleton_method(:synchronized_network_task) { |_title, **_options, &operation| operation.call }
   screen.define_singleton_method(:synchronize_table_status) { |_| }
   screen.define_singleton_method(:process_new_events) { |*, **| }
-  screen.define_singleton_method(:process_new_table_activity) { |_| }
+  screen.define_singleton_method(:process_new_table_activity) { }
   screen.define_singleton_method(:stop_pending_speech) {}
   screen.define_singleton_method(:activity_entries_for) { |_| [] }
   screen.define_singleton_method(:perform_automatic_action) { |_| false }

@@ -1,4 +1,24 @@
 require_relative '../support/table_voice_controller'
+
+notices = []
+creation = GameRoomTableVoiceScreen::Creation.new(program:voice_program(notices),table_name:'Existing name')
+control = TournamentControlCallbacks.new
+control.step('Channel name') do |form|
+  name = form.fields.first
+  create = form.fields.grep(Button).find { |b| b.label == 'Create voice conversation' }
+  ['', '   ', '  Table channel  '].each do |typed|
+    before = notices.size
+    name.set_text(typed)
+    form.index = form.fields.index(create)
+    create.press
+    if typed.strip.empty?
+      assert_equal(['Enter a channel name.'], notices.drop(before))
+      assert_equal(0, form.index, 'Focus did not return to the missing channel name')
+    end
+  end
+end
+assert_equal('Table channel',creation.run.fetch(:name))
+control.finish
 h=NativeRoomHarness.new(users:%w[Alice Bob])
 host, guest=h.transports.values_at('Alice','Bob')
 notices, confirmations=[], []

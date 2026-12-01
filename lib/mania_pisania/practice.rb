@@ -57,9 +57,22 @@ module GameRoomTyping
     def display_buffer
       # Native focus/navigation reads this text; keep raw cells only in the
       # engine buffer, where braille validation and deletion need them.
-      text = braille? ? partial_braille_text(@buffer).to_s : @buffer
-      @own_text ? @written_text + text : text
+      braille = braille?
+      return @buffer unless braille || @own_text
+      if @display_text && @display_cells == @buffer && @display_table == @table &&
+          @display_braille == braille && @display_prefix_size == @written_text.bytesize
+        return @display_text
+      end
+      text = braille ? partial_braille_text(@buffer) : @buffer
+      # Retry an unavailable provider; an unfinished/correctly undefined cell
+      # sequence, on the other hand, has a stable presentable translation.
+      return @written_text.dup if text.nil?
+      @display_cells, @display_table, @display_braille = @buffer.dup, @table, braille
+      @display_prefix_size = @written_text.bytesize
+      @display_text = (@own_text ? @written_text + text : text).freeze
     end
+
+    def completed_writing; @written_text.dup if @own_text && !@multiplayer; end
 
     def echo_text(text, character:)
       return text unless braille?
@@ -205,6 +218,9 @@ module GameRoomTyping
         'elapsed' => @started_at ? [now - @started_at, 0].max : 0.0,
         'partial_seconds' => @prior_typing_seconds + (@first_key_at ? [now - @first_key_at, 0].max : 0.0),
         'finished' => finished?, 'result' => @result}
+      # Erasing all characters does not end a word. Even an immediate
+      # pause can therefore have an empty buffer and zero accrued seconds.
+      data['word_started'] = true if free? && @first_key_at
       raise ArgumentError, _('The typing checkpoint is too large or invalid.') if validate && !Checkpoint.valid?(data, variant: @options['variant'], seed: @seed)
       data
     end
@@ -218,31 +234,40 @@ module GameRoomTyping
       @paused = true
     end
 
-    def restore(data)
+    def restore(data, written_text: nil, paused: true)
       raise ArgumentError, _('Invalid typing checkpoint') unless Checkpoint.valid?(data, variant: @options['variant'], seed: @seed)
+      @written_text = written_text.dup if written_text && @own_text && !@multiplayer
+      @display_text = nil
       @pause_snapshot = Marshal.load(Marshal.dump(data))
       @paused = true
+      # Status and the editable buffer must already describe the archived
+      # attempt if the player re-enters while everyone is waiting to save.
+      paused ? restore_progress(@pause_snapshot) : resume
     end
 
     def resume
       return unless paused?
-      data = @pause_snapshot
+      restore_progress(@pause_snapshot)
+      @paused = false
+      apply_selected_table if @buffer.empty? || !braille?
+      @notices.clear
+      announce_prompt(initial: true) unless finished?
+    end
+
+    private def restore_progress(data)
       now = @clock.call
       if free?
         @engine.restore_snapshot(data.fetch('engine'))
         @prior_typing_seconds = data['partial_seconds']
-        @first_key_at = nil
+        started = data['word_started'] || !data['buffer'].empty? || @prior_typing_seconds.positive?
+        @first_key_at = started ? now : nil
       else
         @engine.restore_snapshot(data.fetch('engine'), buffer: data['buffer'], at: now)
       end
       @buffer = data['buffer'].dup
       @spelling_help = data['assisted']
       @started_at = now - data['elapsed']
-      @result = data['result']&.freeze if data['finished']
-      @paused = false
-      apply_selected_table if @buffer.empty? || !braille?
-      @notices.clear
-      announce_prompt(initial: true) unless finished?
+      @result = data['finished'] ? data['result']&.freeze : nil
     end
 
     def finish

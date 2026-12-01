@@ -2,6 +2,9 @@ require_relative "invitation_identity"
 
 class GameRoomLiveSessionStore
   module Invitations
+    NativeReference = Struct.new(:id, :invitation_id, :generation)
+    private_constant :NativeReference
+
     public
 
     # Read the current authenticated provider without dispatching callbacks,
@@ -85,8 +88,12 @@ class GameRoomLiveSessionStore
       native_id = data["invitation_id"] || data["id"]
       raise GameRoomNetworkErrors::UnsupportedInvitation, "The server did not provide the private invitation identity" if native_id.to_s.empty?
 
-      identity = Struct.new(:id, :invitation_id, :generation).new(item.id, native_id, data["generation"].to_i)
-      endpoint.reject_invitation(identity)
+      current = endpoint
+      account = [current, current.user.to_s.dup]
+      identity = NativeReference.new(item.id, native_id, data["generation"].to_i)
+      current.reject_invitation(identity)
+      key = native_invitation_resolution_key(item.id, native_id, data["generation"])
+      retire_discovered_invitation(table_identifier(table), key, account)
       true
     end
 
@@ -204,16 +211,19 @@ class GameRoomLiveSessionStore
       end
     end
 
-    # Discovery consumes the server invitation too, but the SDK leaves an
-    # already delivered Invitation wrapper in its original pending state.
-    # Retire only the confirmed native identity, without another server write.
     def resolve_discovered_invitation(table_id, session, account:)
-      return unless invitation_account_current?(account) && session.respond_to?(:join_context)
+      return unless session.respond_to?(:join_context)
       context = session.join_context
       return unless context.is_a?(Hash) && context['method'] == 'invitation'
       key = native_invitation_resolution_key(session.id, context['invitation_id'], context['invitation_generation'])
-      return unless key
+      retire_discovered_invitation(table_id, key, account)
+    end
 
+    # Discovery consumes an invitation on accept or reject. The SDK may keep
+    # an already handed-out wrapper pending. Retire only the confirmed native
+    # generation on its original endpoint, without another server write.
+    def retire_discovered_invitation(table_id, key, account)
+      return unless key && invitation_account_current?(account)
       @mutex.synchronize do
         next if @local_view_closed || !@endpoint.equal?(account.first) || !@invitation_endpoint.equal?(account.first)
         @pending_invitations.delete_if do |scope, stored|

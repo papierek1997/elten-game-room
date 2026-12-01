@@ -1,5 +1,6 @@
 # encoding: UTF-8
 require_relative '../../../lib/darts/audio'
+require_relative '../../../lib/game_room_preferences'
 
 def assert(value, message)
   raise message unless value
@@ -23,7 +24,7 @@ class DartsTestSound
 end
 
 class DartsAudioProgram
-  attr_accessor :locator_sound
+  attr_accessor :locator_sound, :levels
   attr_reader :sounds, :created, :managed, :released
 
   def initialize
@@ -42,6 +43,7 @@ class DartsAudioProgram
   private
 
   def darts_preferences; {'locator_sound' => @locator_sound}; end
+  def game_room_sound_volume(name); GameRoomPreferences.sound_volume({'sound_volumes'=>@levels}, name); end
 end
 
 program = DartsAudioProgram.new
@@ -145,6 +147,20 @@ assert(program.sounds['darts_applause'].plays == 1 && program.sounds['darts_cons
   'winner and consolation applause were not distinct')
 assert(audio.round_started == 0.4 && program.sounds['round_finished'].plays == 1,
   'the next-round cue does not expose its tail to the ordered throw presentation')
+
+[[0,100,100,0.0],[50,40,90,0.2],[100,0,100,0.0],[100,100,0,1.0]].each do |master,game,notice,wanted|
+  program.levels = {'all'=>master,'game'=>game,'notifications'=>notice}
+  audio.update(0,0,active:true)
+  audio.ready
+  audio.throw_dart
+  audio.impact(100,x:0,y:0)
+  assert(audio.quality(100)==0.4 && audio.result(won:true)==0.4 && audio.round_started==0.4,
+    'Muting altered the timing of the ordered feedback')
+  [GameRoomDarts::Preferences::LOCATOR_ASSETS.fetch(program.locator_sound),'ding','darts_throw','darts_hit_1','notice','darts_applause','round_finished'].each do |asset|
+    actual = program.sounds.fetch(asset).volume
+    assert((actual - wanted).abs < 0.000001, "#{asset}: expected game volume #{wanted} but played at #{actual}")
+  end
+end
 
 audio.close
 assert(program.released.tally == program.managed.tally && program.sounds.values.all? { |sound| sound.closes == 1 },

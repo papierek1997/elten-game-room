@@ -18,28 +18,28 @@ def distance_position(game, remaining, miles: [950, 975], reverse: false)
 end
 
 state = distance_position(game, {})
-assert(game.send(:round_over?, state), 'A recycled deck with no distances never ends')
-assert(!game.send(:distance_finish_impossible?, distance_position(game, {'50' => 1})), 'The last usable 50-mile card was ignored')
-assert(!game.send(:distance_finish_impossible?, distance_position(game, {'25' => 1})), 'The last usable 25-mile card was ignored')
-assert(game.send(:distance_finish_impossible?, distance_position(game, {'100' => 4})), 'Unusable exact-finish distances keep the round alive')
+assert(game.send(:round_end_reason, state), 'A recycled deck with no distances never ends')
+assert(!game.send(:recycled_impasse, distance_position(game, {'50' => 1})), 'The last usable 50-mile card was ignored')
+assert(!game.send(:recycled_impasse, distance_position(game, {'25' => 1})), 'The last usable 25-mile card was ignored')
+assert(game.send(:recycled_impasse, distance_position(game, {'100' => 4})), 'Unusable exact-finish distances keep the round alive')
 state[:options]['recycle_discard'] = false
-assert(!game.send(:round_over?, state), 'Traditional nonrecycling play ended before hands ran out')
+assert(!game.send(:round_end_reason, state), 'Traditional nonrecycling play ended before hands ran out')
 state = distance_position(game, {'200' => 1}, miles: [800, 800])
 state[:tracks].each { |track| track[:two_hundreds] = 2 }
-assert(game.send(:distance_finish_impossible?, state), 'A forbidden third 200-mile card kept the round alive')
-assert(!game.send(:distance_finish_impossible?, distance_position(game, {'100' => 12}, reverse: true)),
+assert(game.send(:recycled_impasse, state), 'A forbidden third 200-mile card kept the round alive')
+assert(!game.send(:recycled_impasse, distance_position(game, {'100' => 12}, reverse: true)),
   'Potential reverse/reset travel was prematurely ruled out')
 
 state = distance_position(game, {'50' => 1})
 state[:private_cards], state[:private_viewer] = true, 'Alice'
 state[:hands]['Bob'] = ['hidden:secret:0']
-assert(!game.send(:distance_finish_impossible?, state), 'Private hands changed the public impasse decision')
+assert(!game.send(:recycled_impasse, state), 'Private hands changed the public impasse decision')
 state[:tracks][0][:moving] = false
 state[:tracks][0][:hazards] = ['flat_tire']
-assert(!game.send(:distance_finish_impossible?, state), 'A temporary hazard was treated as proof of an impasse')
+assert(!game.send(:recycled_impasse, state), 'A temporary hazard was treated as proof of an impasse')
 state[:reaction] = {token: 'reaction'}
 state[:spent] << '50:1'
-assert(!game.send(:distance_finish_impossible?, state), 'An impasse cut off the dirty-trick response window')
+assert(!game.send(:recycled_impasse, state), 'An impasse cut off the dirty-trick response window')
 
 # Real accepted draw -> the ordinary settlement; no completion bonus, no
 # injected deck or direct state replacement in the event application path.
@@ -77,7 +77,7 @@ end
   [[25, 50, 75, 100], [25, 100, 100, 200], [75, 75, 100, 100]].each do |cards|
     next unless reachable_finish?(miles, cards)
     counts = cards.tally.transform_keys(&:to_s)
-    assert(!game.send(:distance_finish_impossible?, distance_position(game, counts, miles: [miles, miles], reverse: true)),
+    assert(!game.send(:recycled_impasse, distance_position(game, counts, miles: [miles, miles], reverse: true)),
       'Optimistic public reachability rejected a real backwards/forwards path')
   end
 end

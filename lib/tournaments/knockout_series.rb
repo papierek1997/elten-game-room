@@ -8,15 +8,19 @@ module GameRoomTournaments
     def voided_matches(candidate:, receipts:)
       return [] unless candidate['format']=='knockout' && candidate.dig('knockout','rematch') &&
         !candidate.dig('knockout','qualification')
-      matches=candidate.fetch('matches')
-      recorded=receipts.map { |row|[row['match_id'],row['leg']] }
-      closed=receipts.filter_map do |row|
-        match=matches.find { |item|[item['match_id'],item['leg']]==[row['match_id'],row['leg']] }
-        match if match && row.dig('summary','resolution')=='all_zero'
+      no_awards = receipts.select { |row| row.dig('summary', 'resolution') == 'all_zero' }
+      return [] if no_awards.empty?
+      matches = candidate.fetch('matches')
+      recorded = receipts.to_h { |row| [row.values_at('match_id', 'leg'), true] }
+      by_match = matches.to_h { |row| [row.values_at('match_id', 'leg'), row] }
+      closed = {}
+      no_awards.each do |row|
+        source = by_match[row.values_at('match_id', 'leg')]
+        closed[(source['unit_ids'] || source.fetch('players')).sort] ||= source if source
       end
       matches.filter_map do |match|
-        next if recorded.include?([match['match_id'],match['leg']])
-        source=closed.find { |item|(item['unit_ids'] || item['players']).sort==(match['unit_ids'] || match['players']).sort }
+        next if recorded.key?(match.values_at('match_id', 'leg'))
+        source = closed[(match['unit_ids'] || match.fetch('players')).sort]
         match.slice('match_id','leg').merge('source'=>source.slice('match_id','leg')) if source
       end
     end

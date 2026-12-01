@@ -76,7 +76,7 @@ module GameRoomTournaments
       session=snapshot.session
       raise OrdinaryMatchService::Blocked,:wrong_bound_session unless session['__id']==binding['session_id'] &&
         session['table_id']==binding['table']['__id'] && session['game']==binding['game_id'] &&
-        OrdinaryMatchResults.valid_continuation?(binding,session,snapshot.events)
+        legacy_continuation_valid?(binding,session,snapshot.events)
       game=@registry.build(binding['game_id'])
       replay=game.replay(session,snapshot.events,@games)
       raise OrdinaryMatchService::Blocked,:game_state_unavailable unless GameResult.valid_replay_history?(replay,snapshot.events) &&
@@ -85,6 +85,14 @@ module GameRoomTournaments
       boundary={'binding_digest'=>Digest::SHA256.hexdigest(JSON.generate(binding)),'session_id'=>binding['session_id'],
         'event_count'=>snapshot.events.size,'history_digest'=>Digest::SHA256.hexdigest(JSON.generate(snapshot.events))}
       [boundary,game,replay,session]
+    end
+
+    def legacy_continuation_valid?(binding,session,events)
+      marker=binding['continuation']
+      return !session['__archive_id'] unless marker
+      marker.is_a?(Hash) && marker['archive_id']==session['__archive_id'] &&
+        marker['event_count'].is_a?(Integer) && marker['event_count']>=0 && events.size>=marker['event_count'] &&
+        marker['prefix_digest']==Digest::SHA256.hexdigest(JSON.generate(events.first(marker['event_count']).map{|event|event.slice('actor','action','value')}))
     end
   end
 end

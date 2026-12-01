@@ -54,7 +54,7 @@ snapshot = DuckGameAdapterTest.semantic(after.state)
       program: -> { program }, viewer: -> { 'Bob' }, client: -> { client }, surface_state: -> { {} },
       clock: -> { program.now_ms / 1000.0 }, covered: -> { covered },
       speech: ->(text) { spoken << [program.now_ms, text] }, trace: ->(*_args, **_options) {},
-      history_changed: ->(*_args) {}, session_changed: -> {})
+      session_changed: -> {})
     # The fixture supplies one already accepted transition; the actual queue,
     # event sounds, history filtering and duplicate-refresh handling run here.
     presenter.define_singleton_method(:event_replays_for) do |_replay, events, session:|

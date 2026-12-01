@@ -19,7 +19,15 @@ module DuckSessionFixture
   ENGINE = GameRoomDuckRacing::ChallengeEngine
   BOT = GameRoomDuckRacing::ChallengeBot
   PROTOCOL = GameRoomDuckRacing::PrivateRound
-  FINGERPRINT = "a" * 64
+  registry = GameRoomContent::Registry.new
+  registry.register_language(GameRoomContent::LanguageProfile.new(id: "en", label: "English", alphabet: ("a".."z").to_a,
+    normalizer: ->(value) { value.downcase }))
+  registry.register_pack(GameRoomContent::Pack.new(id: "test.duck.session.quiz", set_id: "test.duck.session.quiz", kind: "quiz",
+    language_id: "en", version: 1, title: "Test", game_ids: ["quiz"], data: {"questions" => [
+      {"id" => "q", "category" => "Test", "prompt" => "How many wheels?", "correct" => "four", "wrong" => %w[one two three]}
+    ]}))
+  RESOURCES = {questions: GameRoomDuckRacing::QuestionSets.prepare_selected(ids: ["test.duck.session.quiz"], language: "en", registry: registry)}.freeze
+  FINGERPRINT = RESOURCES.fetch(:questions).fingerprint
 
   def semantic(value)
     case value
@@ -165,14 +173,7 @@ module DuckSessionFixture
 end
 
 include DuckSessionFixture
-registry = GameRoomContent::Registry.new
-registry.register_language(GameRoomContent::LanguageProfile.new(id: "en", label: "English", alphabet: ("a".."z").to_a,
-  normalizer: ->(value) { value.downcase }))
-registry.register_pack(GameRoomContent::Pack.new(id: "test.duck.session.quiz", set_id: "test.duck.session.quiz", kind: "quiz",
-  language_id: "en", version: 1, title: "Test", game_ids: ["quiz"], data: {"questions" => [
-    {"id" => "q", "category" => "Test", "prompt" => "How many wheels?", "correct" => "four", "wrong" => %w[one two three]}
-  ]}))
-resources = {questions: GameRoomDuckRacing::QuestionSets.prepare_selected(ids: ["test.duck.session.quiz"], language: "en", registry: registry)}
+resources = DuckSessionFixture::RESOURCES
 cases = []
 case_filter = Regexp.new(ENV.fetch("DUCK_SESSION_CASE")) if ENV.key?("DUCK_SESSION_CASE")
 check = lambda do |name, &block|
@@ -393,6 +394,32 @@ end
     assert_equal(semantic(h.state[:last_resolution]), semantic(late.state[:last_resolution]),
       "Sparse polling must keep the same rolls and settlement as deadline-by-deadline processing")
     late.reject("advance", moderator: true, at: first_deadline + interval + 1_000)
+  end
+end
+
+check.call("idle shared deadlines inspect only timers and never simulate an action") do
+  {"blackjack" => 30_000, "risky_dice" => 30_000, "dice_duel" => 10_000,
+   "numbered_balls" => 60_000, "sound_memory" => 15_000,
+   "sound_order" => ENGINE::ORDER_PREPARATION_MS + 45_000}.each do |kind, deadline|
+    count = %w[numbered_balls sound_memory].include?(kind) ? 2 : 8
+    h = Harness.new(kind: kind, count: count, resources: resources)
+    h.challenge(group: count > 2)
+    h.begin_round
+    start = h.state.fetch(:round).fetch(:started_at)
+    before = Marshal.dump(h.state)
+    work = []
+    trace = TracePoint.new(:call) do |entry|
+      work << entry.method_id if (entry.self == SESSION && entry.method_id == :copy) ||
+        (entry.self == ENGINE && entry.method_id == :expire)
+    end
+    trace.enable do
+      [0, 1, deadline / 2, deadline - 1].each { |offset| assert_equal(nil, SESSION.automatic(h.state, now_ms: start + offset)) }
+      assert_equal("advance", SESSION.automatic(h.state, now_ms: start + deadline))
+    end
+    assert_equal([], work, "Idle checks simulated or copied #{kind}")
+    assert_equal(before, Marshal.dump(h.state), "Checking #{kind} changed its engine or RNG")
+    h.accept("advance", moderator: true, at: start + deadline)
+    assert_equal(nil, SESSION.automatic(h.state, now_ms: start + deadline), "Repeated expired #{kind} action")
   end
 end
 

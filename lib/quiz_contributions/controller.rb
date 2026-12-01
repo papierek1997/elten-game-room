@@ -27,8 +27,8 @@ module GameRoomQuizContributions
         local = @unsaved.values + local.to_a.reject { |draft| @unsaved.key?(Drafts.branch_key(draft)) }
         cloud = task(_('Loading saved drafts')) { |token| @repository.list(token: token) }
         rows = local + cloud.to_a.reject do |ref|
-          local.any? { |draft| draft['resource_id'] == ref['resource_id'] ||
-            ref['resource_name'] == "#{Repository::PREFIX}#{draft['id']}-#{draft['snapshot']}.json.deflate" }
+          !ref['damaged'] && local.any? { |draft| draft['resource_id'] == ref['resource_id'] ||
+            ref['resource_name'] == Repository.snapshot_name(draft) }
         end
         action, index = @views.library(rows, index: index)
         case action

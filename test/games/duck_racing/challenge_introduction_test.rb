@@ -59,7 +59,7 @@ class DuckChallengeIntroductionTest
       program: -> { @program }, viewer: -> { viewer }, client: -> { client }, surface_state: -> { {} },
       clock: -> { @program.now_ms / 1000.0 }, covered: -> { @covered },
       speech: ->(text) { @spoken << [@program.now_ms, text] }, trace: ->(*_args, **_options) {},
-      history_changed: ->(*_args) {}, session_changed: -> {})
+      session_changed: -> {})
   end
 
   def emit(p, h, replay = h.replay)
@@ -248,7 +248,8 @@ class DuckChallengeIntroductionTest
     @program.now_ms = delay
     p.event_presentation.advance
     advance(delay)
-    assert_equal(1, @game.loads)
+    assert_equal(kind == 'quiz' ? 1 : 0, @game.loads, 'Only quiz needs the installed question sets')
+    assert(@client.context_data['duck_ready'], 'The player was not ready after the encounter pause')
     h.begin_round
     emit(p, h)
     @replay = h.replay

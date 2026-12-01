@@ -1,5 +1,7 @@
 require "securerandom"
 require_relative "card_game"
+require_relative "public_event_replay"
+require_relative "named_leader_draw"
 require_relative "../lib/game_bots"
 require_relative "../lib/scientific_war_bot"
 require_relative "../lib/hidden_submissions"
@@ -12,22 +14,13 @@ module GameRoomGames
     CARD_HAND_ORDER = CardHandOrder.new(default_sort: 'number', sort_modes: %w[number], suits: CARD_SUITS, ranks: CARD_RANKS)
     def player_spatial_audio?; true; end
     include HiddenSubmissions::Cleanup
+    include PublicEventReplay
+    include WarCardStandings
     SUIT_ORDER = %w[H S D C].freeze
     TRICK_LIMITS = (20..100).freeze
     EVENT_BUDGET = 1_900
     NONCE_PATTERN = /\A[0-9a-f]{32}\z/
     DIGEST_PATTERN = /\A[A-Za-z0-9+\/]{43}=\z/
-
-    def tournament_placement_result(replay, options:)
-      result = super
-      counts = tournament_placement_scores(replay, options: options).fetch(:scores)
-      most = counts.values.max
-      result.merge(winners: replay.players.select { |player| counts.fetch(player) == most }, draw: false)
-    end
-
-    def tournament_placement_scores(replay, options:)
-      {scores: replay.players.to_h { |player| [player, total(replay.state, player)] }, order: 'higher'}
-    end
 
     def event_sound_cues(event:, before_replay:, after_replay:, history:, viewer:, random_variant:)
       kinds = history.map(&:kind)
@@ -171,33 +164,39 @@ module GameRoomGames
       _("up to %{count} tricks") % { count: values["trick_limit"] }
     end
 
-    def replay(session, events, repository)
-      players = repository.players_for(session)
-      state = initial_state(players, options_from_json(session["options"]))
+    def initial_public_replay_state(players, session)
+      state = super
       HiddenSubmissions::Cleanup.start(state, session)
-      accepted = []
-      seen = {}
-      history = [starting_history(players)]
-      events.each do |event|
+      state
+    end
+
+    # Only public commitments, reveals and their derived rule state enter
+    # this cache. A viewer's chosen card and envelope stay in prepare_view.
+    def reduce_public_events(state, events, repository, session, seen, history)
+      events.each_with_index do |event, index|
         break if state[:phase] == :finished
         event_id = repository.event_id(event)
         next if seen[event_id]
         actor = repository.actor_of(event, session)
         applied = case event["action"].to_s
         when "commit" then apply_commit(state, event, actor, event_id, history)
-        when "reveal" then apply_reveal(state, event, actor, event_id, history)
-        when "spy_play" then apply_spy_play(state, event, actor, event_id, history)
+        when "reveal" then apply_reveal(state, event, actor, event_id, history, seen.size + 1)
+        when "spy_play" then apply_spy_play(state, event, actor, event_id, history, seen.size + 1)
         when "swap" then apply_swap(state, event, actor, event_id, history)
         else false
         end
         next unless applied
-        accepted << event
+        yield(event, index)
         seen[event_id] = true
-        check_event_budget(state, accepted.length, event_id, history)
+        check_event_budget(state, seen.size, event_id, history)
       end
-      Replay.new(board: nil, players: players, current_player: current_actor(state), winner: state[:winner],
+    end
+
+    def public_replay_result(state, accepted, history)
+      Replay.new(board: nil, players: state[:players], current_player: current_actor(state), winner: state[:winner],
         draw: state[:draw], accepted_events: accepted, history: history, state: state)
     end
+    private :initial_public_replay_state, :reduce_public_events, :public_replay_result
 
     def prepare_view(replay, viewer, context: nil)
       state = replay.state
@@ -417,25 +416,15 @@ module GameRoomGames
     end
 
     def history_entries_for_display(replay, viewer, surface_state: {})
-      replay.history.filter_map do |entry|
-        next if entry.field.to_s == "private" && !same_user?(entry.actor, viewer)
-        next entry unless entry.kind == :commit && same_user?(entry.actor, viewer)
-
-        card = (@chosen || {})[[viewer.to_s.downcase, entry.value]]
-        next entry if card == nil
-
-        displayed = entry.dup
-        displayed.text = _("You chose %{card}.") % { card: playing_card_label(card) }
-        displayed
-      end
+      replay.history.filter_map { |entry| displayed_history_entry(entry, viewer) }
     end
 
     def describe_event(event, repository, replay, viewer)
       event_id = repository.event_id(event).to_i
-      history_entries_for_display(replay, viewer).filter_map do |entry|
-        next unless entry.event_id.to_i == event_id
+      GameRoomSnapshot.history_for_event(replay.history,event_id).filter_map do |entry|
         next if [:start, :turn, :result].include?(entry.kind)
-        entry.text unless entry.text.to_s.empty?
+        text = displayed_history_entry(entry, viewer)&.text
+        text unless text.to_s.empty?
       end
     end
 
@@ -446,6 +435,14 @@ module GameRoomGames
     end
 
     private
+
+    def displayed_history_entry(entry, viewer)
+      return if entry.field.to_s == "private" && !same_user?(entry.actor, viewer)
+      return entry unless entry.kind == :commit && same_user?(entry.actor, viewer)
+      card = (@chosen || {})[[viewer.to_s.downcase, entry.value]]
+      return entry unless card
+      entry.dup.tap { |item| item.text = _("You chose %{card}.") % { card: playing_card_label(card) } }
+    end
 
     def initial_state(players, options)
       hands = {}
@@ -474,7 +471,7 @@ module GameRoomGames
       true
     end
 
-    def apply_reveal(state, event, actor, id, history)
+    def apply_reveal(state, event, actor, id, history, accepted_count)
       player = player_key(state, actor)
       return false if state[:phase] != :revealing || player == nil || !pending_reveal?(state, player)
       trick, nonce, card = event["value"].to_s.split(":", 3)
@@ -490,19 +487,19 @@ module GameRoomGames
         history << entry(id, spy(state), :spying, _("Everyone else has chosen. %{player} is looking at their cards.") % {
           player: participant_name(spy(state)) })
       else
-        resolve_trick(state, id, history)
+        resolve_trick(state, id, history, accepted_count)
       end
       true
     end
 
-    def apply_spy_play(state, event, actor, id, history)
+    def apply_spy_play(state, event, actor, id, history, accepted_count)
       player = player_key(state, actor)
       trick, card = event["value"].to_s.split(":", 2)
       return false if state[:phase] != :spying || player == nil || player != spy(state)
       return false if trick != state[:trick].to_s || !state[:hands][player].include?(card)
 
       state[:reveals][player] = card
-      resolve_trick(state, id, history)
+      resolve_trick(state, id, history, accepted_count)
       true
     end
 
@@ -521,7 +518,7 @@ module GameRoomGames
       true
     end
 
-    def resolve_trick(state, id, history)
+    def resolve_trick(state, id, history, accepted_count = 0)
       plays = state[:players].each_with_object({}) { |player, result| result[player] = state[:reveals][player] if state[:reveals].key?(player) }
       plays.each { |player, card| state[:hands][player].delete_at(state[:hands][player].index(card)) }
       summary = [_("Cards: %{cards}.") % { cards: plays_text(plays) }]
@@ -545,33 +542,40 @@ module GameRoomGames
         summary << text
       end
       pot = state[:carried] + plays.values
-      text = case kind
+      state[:piles][winner].concat(pot) if winner
+      state[:carried] = winner ? [] : pot
+      remaining = active_players(state).select { |player| total(state, player).positive? }
+      ending = if remaining.length <= 1
+        :elimination
+      elsif state[:trick] >= state[:options]["trick_limit"].to_i || !room_for_trick?(accepted_count, remaining.length)
+        :limit
+      end
+      text = trick_award_text(kind, winner, pot.length, ending)
+      history << entry(id, winner || "", kind, text)
+      summary << text
+      state[:powers] = ending ? {} : grant_powers(plays, remaining, id, history, summary)
+      refill_and_eliminate(state, id, history, summary, announce_refill: !ending)
+      state[:last_trick] = summary.join(" ")
+      next_trick(state, id, history, remaining, ending)
+    end
+
+    def trick_award_text(kind, winner, count, ending)
+      return _("No one takes the cards.") if ending && !winner
+      case kind
       when :take
-        n_("%{player} wins the trick and takes %{count} card.", "%{player} wins the trick and takes %{count} cards.", pot.length) % {
-          player: participant_name(winner), count: pot.length }
+        n_("%{player} wins the trick and takes %{count} card.", "%{player} wins the trick and takes %{count} cards.", count) % {
+          player: participant_name(winner), count: count }
       when :joker_win
         n_("The joker cancels the war: %{player} wins the trick and takes %{count} card.",
-          "The joker cancels the war: %{player} wins the trick and takes %{count} cards.", pot.length) % {
-          player: participant_name(winner), count: pot.length }
+          "The joker cancels the war: %{player} wins the trick and takes %{count} cards.", count) % {
+          player: participant_name(winner), count: count }
       when :forced_war
         n_("The joker forces a war. %{count} card stays on the table for the next trick.",
-          "The joker forces a war. %{count} cards stay on the table for the next trick.", pot.length) % { count: pot.length }
+          "The joker forces a war. %{count} cards stay on the table for the next trick.", count) % { count: count }
       else
         n_("War! %{count} card stays on the table for the next trick.", "War! %{count} cards stay on the table for the next trick.",
-          pot.length) % { count: pot.length }
+          count) % { count: count }
       end
-      if winner != nil
-        state[:piles][winner].concat(pot)
-        state[:carried] = []
-      else
-        state[:carried] = pot
-      end
-      history << entry(id, winner || "", kind == :forced_war ? :forced_war : kind, text)
-      summary << text
-      state[:powers] = grant_powers(plays, id, history, summary)
-      refill_and_eliminate(state, id, history, summary)
-      state[:last_trick] = summary.join(" ")
-      next_trick(state, id, history)
     end
 
     def trick_outcome(state, plays, jacks_applied: false)
@@ -589,10 +593,10 @@ module GameRoomGames
       tied.length == 1 ? [tied.first, :take] : [nil, :war]
     end
 
-    def grant_powers(plays, id, history, summary)
+    def grant_powers(plays, remaining, id, history, summary)
       powers = {}
       queens = plays.select { |_player, card| playing_card_rank(card) == "Q" }.keys
-      if queens.length == 1
+      if queens.length == 1 && remaining.include?(queens.first)
         powers[queens.first] = "Q"
         text = _("%{player} played a queen and will see the other players' cards in the next trick before choosing.") % {
           player: participant_name(queens.first) }
@@ -604,6 +608,7 @@ module GameRoomGames
         summary << text
       end
       plays.each do |player, card|
+        next unless remaining.include?(player)
         case playing_card_rank(card)
         when "3"
           powers[player] = "3"
@@ -620,7 +625,7 @@ module GameRoomGames
       powers
     end
 
-    def refill_and_eliminate(state, id, history, summary)
+    def refill_and_eliminate(state, id, history, summary, announce_refill:)
       state[:players].each do |player|
         next if state[:eliminated][player] || !state[:hands][player].empty?
 
@@ -628,8 +633,10 @@ module GameRoomGames
           count = state[:piles][player].length
           state[:hands][player], state[:piles][player] = state[:piles][player], []
           state[:new_hands][player] = state[:new_hands][player].to_i + 1
-          history << private_entry(id, player, :refill, n_("Your hand is empty, so you take %{count} card from your pile into your hand.",
-            "Your hand is empty, so you take %{count} cards from your pile into your hand.", count) % { count: count })
+          if announce_refill
+            history << private_entry(id, player, :refill, n_("Your hand is empty, so you take %{count} card from your pile into your hand.",
+              "Your hand is empty, so you take %{count} cards from your pile into your hand.", count) % { count: count })
+          end
         else
           state[:eliminated][player] = true
           state[:powers].delete(player)
@@ -640,11 +647,10 @@ module GameRoomGames
       end
     end
 
-    def next_trick(state, id, history)
-      remaining = active_players(state)
-      if remaining.length <= 1
+    def next_trick(state, id, history, remaining, ending)
+      if ending == :elimination
         finish_game(state, remaining, id, history)
-      elsif state[:trick] >= state[:options]["trick_limit"].to_i
+      elsif ending == :limit
         finish_by_limit(state, id, history)
       else
         state.update(trick: state[:trick] + 1, commits: {}, reveals: {}, phase: :choosing)
@@ -654,9 +660,13 @@ module GameRoomGames
 
     def check_event_budget(state, count, id, history)
       return if state[:phase] != :choosing || state[:commits].any?
-      return if count + 3 * active_players(state).length <= EVENT_BUDGET
+      return if room_for_trick?(count, active_players(state).length)
 
       finish_by_limit(state, id, history)
+    end
+
+    def room_for_trick?(count, players)
+      count + 3 * players <= EVENT_BUDGET
     end
 
     def finish_by_limit(state, id, history)
@@ -668,9 +678,7 @@ module GameRoomGames
 
     def finish_game(state, leaders, id, history)
       state.update(phase: :finished, commits: {}, reveals: {}, powers: {})
-      state[:winner] = leaders.first if leaders.length == 1
-      state[:draw] = leaders.length != 1
-      history << result_history(event_id: id, winner: state[:winner], draw: state[:draw])
+      record_leader_result(state, leaders, id, history)
     end
 
     def commit_plan(state, player, actor, card, context)

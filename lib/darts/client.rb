@@ -69,6 +69,22 @@ module GameRoomDarts
         viewer: @viewer, clock: @clock, members: members)
     end
 
+    def update_table_control(session)
+      return if @closed
+      identity = session.dig('__statistics', 'id')
+      if identity != @ranking_identity
+        @ranking_identity = identity.is_a?(String) ? identity.dup.freeze : nil
+        @ranking_announcements.clear
+        @ranking_outbox.clear
+        @ranking_seen.clear
+        unless @private_record_history.empty?
+          @private_record_history.clear
+          @local_history_revision += 1
+        end
+      end
+      super
+    end
+
     def start
       return false if @closed
       register_ping_channel if @channel
@@ -91,9 +107,7 @@ module GameRoomDarts
       clear_remote_cursor
       x, y = match[2].to_i, match[3].to_i
       throw_index = match[1].to_i
-      recorded = after.state.fetch(:throws, {}).each_value.flat_map { |items| items }.find do |item|
-        item[:index] == throw_index
-      end
+      recorded = recorded_throw(after, before&.current_player, throw_index)
       difficulty = recorded&.[](:difficulty) || after.state.dig(:options, 'difficulty')
       points = Scoring.points(x, y, difficulty: difficulty)
       now = @clock.call.to_f
@@ -287,7 +301,7 @@ module GameRoomDarts
         return
       end
 
-      difficulty = active_difficulty(@replay.state)
+      difficulty = Difficulty.for_round(@replay.state[:options], @replay.state[:round])
       identity = [@replay.state[:throw_index], @replay.current_player.to_s.downcase, difficulty]
       if @aim_identity != identity && @awaiting_start_identity != identity
         @aim_identity = nil
@@ -306,7 +320,7 @@ module GameRoomDarts
     def start_aim(now)
       return false unless awaiting_start? && !presentation_pending?
 
-      difficulty = active_difficulty(@replay.state)
+      difficulty = Difficulty.for_round(@replay.state[:options], @replay.state[:round])
       identity = [@replay.state[:throw_index], @replay.current_player.to_s.downcase, difficulty]
       return false unless identity == @awaiting_start_identity
 
@@ -407,6 +421,20 @@ module GameRoomDarts
       return :observer unless GameRoomParticipants.includes?(after.players, viewer)
 
       GameRoomParticipants.same?(after.winner, viewer) ? :win : :loss
+    end
+
+    def recorded_throw(replay, actor, index)
+      groups = replay.state.fetch(:throws, {})
+      # For a newly delivered throw the actor's last dart is the one we want.
+      # Catch-up can supply a later replay; per-seat indices are still ordered.
+      last = groups[actor]&.last
+      return last if last && last[:index] == index
+      groups.each_value do |throws|
+        next if throws.empty? || throws.first[:index] > index || throws.last[:index] < index
+        item = throws.bsearch { |entry| entry[:index] >= index }
+        return item if item && item[:index] == index
+      end
+      nil
     end
 
     def next_throw_prompt(replay, viewer)
@@ -560,6 +588,14 @@ module GameRoomDarts
       return unless @ranking_service
       @ranking_service.take_feedback.each do |feedback|
         next unless feedback.is_a?(Hash) && GameRoomParticipants.same?(feedback['user'], @viewer)
+        unlocked = feedback['unlocked_difficulty']
+        new_level = GameRoomDarts::Difficulty::IDS.include?(unlocked)
+        if new_level && @program.respond_to?(:remember_darts_unlock, true)
+          @program.send(:remember_darts_unlock, unlocked, account: @viewer)
+        end
+        # Progress belongs to the account; speech, history and relay belong to the match.
+        key = GameRoomDartsRankings::Result.key_for(@ranking_identity, @viewer)
+        next unless key && key == feedback['result_key']
         record = feedback['personal_record']
         if record.is_a?(Hash)
           seconds = GameRoomDartsRankings::TimeText.seconds(record.fetch('time_ms'))
@@ -570,9 +606,7 @@ module GameRoomDarts
           @private_record_history.shift while @private_record_history.length > MAX_RANKING_MESSAGES
           @local_history_revision += 1
         end
-        unlocked = feedback['unlocked_difficulty']
-        if GameRoomDarts::Difficulty::IDS.include?(unlocked)
-          @program.send(:remember_darts_unlock, unlocked, account: @viewer) if @program.respond_to?(:remember_darts_unlock, true)
+        if new_level
           queue_ranking_announcement(_('Darts difficulty unlocked: %{difficulty}.') % {
             difficulty: @game.difficulty_label(unlocked)})
         end
@@ -686,7 +720,8 @@ module GameRoomDarts
         %w[triple average].include?(body['category']) && body['place'].is_a?(Integer) &&
         body['place'].between?(1, GameRoomDartsRankings::DISPLAY_LIMIT)
       player = body['player']
-      player.is_a?(String) && player.valid_encoding? && !player.empty? && player.bytesize <= 64 && table_member?(player)
+      player.is_a?(String) && player.valid_encoding? && !player.empty? && player.bytesize <= 64 && table_member?(player) &&
+        body['key'] == GameRoomDartsRankings::Result.key_for(@ranking_identity, player)
     end
 
     def table_member?(name)
@@ -779,15 +814,6 @@ module GameRoomDarts
 
     def command(name)
       announce_training_position if name.to_s == 'position' && training? && active_aim?
-    end
-
-    def active_difficulty(state)
-      return state[:options]['difficulty'] unless state[:options]['progressive']
-      rounds = state[:options]['rounds'].to_i
-      progress = (state[:round].to_i - 1).to_f / [rounds, 1].max
-      return 'easy' if progress < 1.0 / 3
-      return 'normal' if progress < 2.0 / 3
-      'hard'
     end
 
     def pending_index(value)

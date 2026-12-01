@@ -52,7 +52,8 @@ assert(race_lease && repository.bot_turn_controller(5).equal?(racing), 'retireme
 
 # Keep each non-idle source even when ordinary inactive room pressure is high.
 source.send(:room_state, 10).pending_move = {uncertain: true}
-source.send(:room_state, 11).recovered_moves = [:unconsumed]
+source.send(:room_state, 11).recovered_moves = [GameRoomLiveSessionStore::Record.new(sender: 'Alice',
+  message_id: 'unconsumed', packet: {'data' => {'session_id' => 113}})]
 source.send(:begin_room_io, 12)
 lock = Mutex.new
 lock.lock
@@ -74,7 +75,7 @@ feed1.close
 assert(source.send(:room_state, 14).subscription_count == 1, 'double close decremented another feed')
 feed2.close
 (source.send(:room_state, 10).pending_move = nil)
-source.send(:room_state, 11).take_recovered_moves
+source.send(:room_state, 11).take_recovered_moves(113)
 source.send(:end_room_io, 12)
 lock.unlock
 source.instance_variable_get(:@mutex).synchronize do

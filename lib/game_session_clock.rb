@@ -24,6 +24,9 @@ class GameRoomSessionClock
   # created_at intact; a later restored epoch must not translate it again.
   def self.archived_event(event)
     projected = event.reject { |key, _| key == '__game_time' || key == '__clock_offset' }
+    # Set only after the archive's field allow-list, locally or on a restored
+    # stack. An archived result is not a new server attestation.
+    projected['__archive_replay'] = true
     if event.key?('game_time')
       raise ArgumentError, 'Invalid archived event time' unless valid_event_time?(event['game_time'])
       projected['__game_time'] = event['game_time']

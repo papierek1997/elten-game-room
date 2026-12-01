@@ -137,7 +137,7 @@ module GameRoomTournaments
     end
 
     def resolve(id, status:, evidence:, expected_revision:)
-      raise Invalid, :invalid_status unless %w[confirmed outside_window conflict].include?(status)
+      raise Invalid, :invalid_status unless %w[confirmed outside_window conflict full].include?(status)
       id = id.dup if id.is_a?(String)
       status = status.dup
       unless expected_revision.is_a?(Integer) && expected_revision.between?(1, (2**63) - 1)
@@ -150,6 +150,7 @@ module GameRoomTournaments
         document = read
         record = document['operations'].find { |entry| entry['id'] == id }
         raise Conflict, :missing_operation unless record
+        raise Invalid, :invalid_status if status == 'full' && record['kind'] != 'join'
         raise Conflict, :revision_conflict unless record['revision'] == expected_revision
         unless %w[prepared attempted].include?(record['status']) || record['status'] == status || status == 'conflict'
           raise Conflict, :terminal_conflict
@@ -234,6 +235,7 @@ module GameRoomTournaments
       fields += %w[account partner pairing_generation amendment_json] if Partnerships::KINDS.include?(kind)
       fields += ['publication_generation'] if %w[amendment cancellation].include?(kind)
       fields += ['amendment_json'] if kind == 'amendment'
+      fields += ['pairing_generation'] if kind == 'amendment' && values.is_a?(Hash) && values.key?('pairing_generation')
       unless values.is_a?(Hash) && values.keys.all? { |key| key.is_a?(String) } && values.keys.sort == fields.sort
         raise Invalid, :invalid_values
       end
@@ -257,6 +259,9 @@ module GameRoomTournaments
         if %w[amendment cancellation].include?(kind)
           raise Invalid, :invalid_values unless key?(values['publication_generation'])
           if kind == 'amendment'
+            if values.key?('pairing_generation')
+              raise Invalid, :invalid_values unless Publication.amendment_guard?(values['pairing_generation'])
+            end
             raise Invalid, :invalid_values unless text?(values['amendment_json'])
             parsed = JSON.parse(values['amendment_json'], allow_duplicate_key: false, max_nesting: 12)
             raise Invalid, :invalid_values unless parsed.is_a?(Hash) && parsed.keys.sort == PUBLICATION_FIELDS.sort
@@ -424,6 +429,7 @@ module GameRoomTournaments
       when 'prepared' then record['revision'] == 1 && record['evidence'].nil?
       when 'attempted' then record['revision'] == 2 && record['evidence'].nil?
       when 'confirmed', 'outside_window', 'conflict' then record['revision'] >= 2 && record['evidence'].is_a?(Hash)
+      when 'full' then record['kind'] == 'join' && record['revision'] >= 2 && record['evidence'].is_a?(Hash)
       else false
       end
       raise Corrupt, :corrupt_journal unless valid

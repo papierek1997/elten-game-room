@@ -46,17 +46,16 @@ all_in_state.update(
 all_in_history = []
 assert(poker.send(:apply_bet, all_in_state,
   { "id" => 99, "actor" => "Alice", "action" => "bet", "value" => "all_in|100" },
-  "Alice", repository, all_in_history), "Poker rejected a legal all-in")
+  "Alice", 99, all_in_history), "Poker rejected a legal all-in")
 assert(all_in_state[:phase] == :betting && all_in_state[:current_player] == "Bob",
   "Poker ended the hand immediately instead of letting the opponent answer an all-in")
 
 heads_up_players = %w[Alice Bob]
-heads_up_repository = NewGames116Repository.new(heads_up_players)
 heads_up_state = poker.send(:initial_state, heads_up_players, poker.default_options)
 heads_up_history = []
 assert(poker.send(:apply_deal, heads_up_state,
   { "id" => 100, "actor" => "Alice", "action" => "deal", "value" => "1|0|0123456789abcdef0123456789abcdef|1800000000" },
-  "Alice", heads_up_repository, heads_up_history), "Heads-up Hold'em deal failed")
+  "Alice", 100, heads_up_history), "Heads-up Hold'em deal failed")
 assert(heads_up_state[:street_bets]["Alice"] == 5 && heads_up_state[:street_bets]["Bob"] == 10 &&
   heads_up_state[:current_player] == "Alice",
   "Heads-up Hold'em did not place the dealer in the small blind with first pre-flop action")

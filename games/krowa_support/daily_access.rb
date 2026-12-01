@@ -101,13 +101,13 @@ module GameRoomGames
         @completed = true
         unavailable_message
       else
-        _("Could not record opening Daily Krowa on the server. Please try again.")
+        unconfirmed_message
       end
     rescue StandardError => error
       raise if defined?(EltenAPI::Tasks::Cancelled) && error.is_a?(EltenAPI::Tasks::Cancelled)
 
       Log.warning("Krowa daily start: #{error.class}: #{error.message}") if defined?(Log)
-      _("Could not record opening Daily Krowa on the server. Please try again.")
+      unconfirmed_message
     end
 
     def close; end
@@ -129,6 +129,10 @@ module GameRoomGames
 
     def unavailable_message
       _("Today's Daily Krowa is no longer available. Come back tomorrow for a new word.")
+    end
+
+    def unconfirmed_message
+      _("Could not confirm opening Daily Krowa. Try again. If the server recorded it, today's attempt has already been used.")
     end
 
     def access_error_message

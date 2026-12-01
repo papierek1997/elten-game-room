@@ -58,11 +58,17 @@ module GameRoomGames
       _('Play Mahjong Solitaire, Hong Kong, Riichi or MCR.')
     end
 
+    def describe_event(event, repository, replay, viewer)
+      return super unless event['action'] == 'mahjong' && replay.state[:board]
+      notice = GameRoomSnapshot.history_for_event(replay.history,repository.event_id(event)).find { |entry| entry.kind == :solitaire_blocked }
+      notice.text if notice && GameRoomSnapshot.includes_event?(replay.accepted_events,event)
+    end
+
     def event_sound_cues(event:, before_replay:, after_replay:, history:, viewer:, random_variant:)
-      return nil unless before_replay&.state && after_replay&.state &&
-        after_replay.accepted_events.include?(event) && !before_replay.accepted_events.include?(event)
+      return nil unless before_replay&.state && after_replay&.state
       before, after = before_replay.state, after_replay.state
       return nil unless before[:session_id] == after[:session_id]
+      return nil unless GameRoomMahjong::AcceptedRows.newly_accepted?(event, before_replay, after_replay)
 
       if event['action'] == 'mahjong'
         return 'domino_refill' if !before[:board] && after[:board]
@@ -99,12 +105,12 @@ module GameRoomGames
 
 
     def replay(session, events, repository)
-      adapter_for_options(options_from_json(session['options'])).replay(session, events, repository)
+      adapter_for_variant(options_from_json(session['options']).fetch('variant')).replay(session, events, repository)
     end
 
     def incremental_replay(previous, session, events, repository)
       return nil unless previous && previous.state
-      adapter_for_options(options_from_json(session['options'])).incremental_replay(previous, session, events, repository)
+      adapter_for_variant(options_from_json(session['options']).fetch('variant')).incremental_replay(previous, session, events, repository)
     end
 
     def action_for(selection, replay, actor, context: nil)
@@ -149,6 +155,10 @@ module GameRoomGames
       adapter_for_replay(replay).participant_scores(replay)
     end
 
+    def result_text(replay)
+      adapter_for_replay(replay).result_text(replay)
+    end
+
     def tournament_scores(replay, options:)
       participant_scores(replay)
     end
@@ -183,8 +193,8 @@ module GameRoomGames
           shortcuts << announcement_shortcut(key: 'd', label: _('read the tile awaiting your response'),
             message: GameRoomMahjong::TileLabels.label(tile))
         end
-      elsif (board = replay.state[:board])
-        message = _('%{pairs} pairs removed; %{tiles} tiles remaining.') % {pairs: replay.state[:moves].length, tiles: board.remaining.length}
+      elsif replay.state[:board]
+        message = MahjongSolitairePresentation.progress_text(replay.state)
         shortcuts << announcement_shortcut(key: 'm', label: _('read the number of tiles left in the layout'), message: message)
       end
       shortcuts
@@ -242,8 +252,10 @@ module GameRoomGames
       end
     end
 
-    def adapter_for_options(options)
-      variant = normalize_options(options).fetch('variant')
+    # Session options are normalized on input. A replay already carries
+    # its validated profile; dispatch must not construct the settings form.
+    def adapter_for_variant(variant)
+      variant = 'solitaire' unless MahjongOptions::TABLE_VARIANTS.include?(variant)
       @adapters ||= {}
       @adapters[variant] ||= variant == 'solitaire' ? Solitaire.new : Table.new
     end
@@ -251,7 +263,7 @@ module GameRoomGames
     def adapter_for_replay(replay)
       raise ArgumentError, 'Missing Mahjong replay' unless replay && replay.state
       variant = replay.state[:profile]&.fetch('variant') || 'solitaire'
-      adapter_for_options('variant'=>variant)
+      adapter_for_variant(variant)
     end
   end
 end

@@ -3,6 +3,7 @@ require_relative "../lib/game_card_wire"
 require "digest"
 require_relative "base"
 require_relative "../lib/game_bots"
+require_relative "public_event_replay"
 require_relative "../lib/participant_decision_events"
 require_relative "../lib/trick_forecast"
 
@@ -18,6 +19,7 @@ module GameRoomGames
   # reconstructed from the public deal seed, while only information intended
   # by the rules is announced to other players.
   class ThreeFiveEight < Base
+    include AccountCardReplay
     def round_pause_seconds(_replay); GameRoomRoundPause::SECONDS; end
     def standard_round_end_sound?; false; end
     CARD_HAND_ORDER = PLAYROOM_HAND_ORDER
@@ -45,14 +47,6 @@ module GameRoomGames
         fallback
       end
     end
-    SUIT_NAMES = {
-      "C" => _("clubs"), "D" => _("diamonds"),
-      "H" => _("hearts"), "S" => _("spades")
-    }.freeze
-    RANK_NAMES = {
-      "T" => _("10"), "J" => _("jack"), "Q" => _("queen"),
-      "K" => _("king"), "A" => _("ace")
-    }.freeze
 
     def id
       "three_five_eight"
@@ -68,7 +62,7 @@ module GameRoomGames
       cues = []
       cues << "shuffle" if action == "deal"
       # Own-turn dings belong to the shared, preference-aware presenter.
-      cues << "draw" if %w[exchange return stop_exchange discard].include?(action)
+      cues << "draw" if %w[exchange return discard].include?(action) || history.any? { |entry| entry.kind == :kitty }
       if action == "play"
         cues << "play"
         trump = after_replay&.state.to_h[:contract].to_s
@@ -250,25 +244,6 @@ module GameRoomGames
       encoded.fetch(selected)
     end
 
-    def replay(session, events, repository)
-      players = repository.players_for(session)
-      state = initial_state(players, options_from_json(session["options"]))
-      GameRoomPrivateCardLedger.initialize_state(state, session) if GameRoomPrivateCards.enabled?(session)
-      accepted = []
-      history = [starting_history(players)]
-      events.each do |event|
-        break if state[:phase] == :finished
-
-        applied = apply_replay_event(state, event, session, repository, history)
-        accepted << event if applied
-      end
-      Replay.new(
-        board: nil, players: players, current_player: state[:current_player],
-        winner: state[:winner], draw: state[:draw], accepted_events: accepted,
-        history: history, state: state
-      )
-    end
-
     def automatic_action(replay, actor, context: nil)
       state = replay.state
       return nil if state == nil || state[:phase] == :finished
@@ -444,8 +419,7 @@ module GameRoomGames
     end
 
     def describe_event(event, repository, replay, viewer)
-      event_id = repository.event_id(event).to_i
-      replay.history.select { |entry| entry.event_id.to_i == event_id }.map(&:text)
+      GameRoomSnapshot.history_for_event(replay.history, repository.event_id(event)).map(&:text)
     end
 
     def participant_scores(replay)
@@ -1089,7 +1063,7 @@ module GameRoomGames
       case contract.to_s
       when "NT" then _("no trump")
       when "MISERE" then _("misere; take as few tricks as possible")
-      else _("%{suit} as trump") % { suit: SUIT_NAMES.fetch(contract.to_s, contract.to_s) }
+      else _("%{suit} as trump") % { suit: standard_card_name(contract.to_s) }
       end
     end
 
@@ -1152,7 +1126,7 @@ module GameRoomGames
     end
 
     def card_label(card)
-      _("%{rank} of %{suit}") % { rank: RANK_NAMES.fetch(card_rank(card), card_rank(card)), suit: SUIT_NAMES.fetch(card_suit(card), card_suit(card)) }
+      _("%{rank} of %{suit}") % { rank: standard_card_name(card_rank(card)), suit: standard_card_name(card_suit(card)) }
     end
 
     def card_sort_key(card)

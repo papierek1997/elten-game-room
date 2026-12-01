@@ -40,11 +40,11 @@ module GameRoomGames
       GameRoomPrivateCardDealing.recycle(state, cards, players: active_players(state))
     end
 
-    def private_received_cards(state, _purpose, cards, event, repository, history)
+    def private_received_cards(state, _purpose, cards, _event, _repository, _history)
       # Feed just this receipt to the unchanged draw/turn rule. The rest of
       # the pile remains opaque, including after a host transfer.
       state[:draw_pile][0, cards.size] = cards
-      apply_draw(state, event, state[:current_player], repository, history)
+      apply_draw(state, state[:current_player])
     end
   end
 end

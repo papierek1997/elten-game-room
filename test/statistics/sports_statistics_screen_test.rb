@@ -61,7 +61,9 @@ build_screen = -> {
   GameRoomSportsRankings::Screen.new(program:program,game:game,
     service:Struct.new(:store).new(store),today:-> {Date.new(2026,10,24)})
 }
+sample_day = Date.new(2026,10,24)
 screen = build_screen.call
+screen.instance_variable_set(:@today, -> { sample_day })
 screen.instance_variable_set(:@mode, 'singles')
 screen.define_singleton_method(:input_user) { |_header| 'Bob' }
 Form.driver = lambda do |form|
@@ -89,8 +91,11 @@ Form.driver = lambda do |form|
   assert(form.index == 1 && opponents.index == 1 && opponents.rows[opponents.index].first == 'Carol',
     'Loading/repeated Refresh lost the selected opponent or moved form focus')
   form.index = 2
+  reads_before_period = calls.size
   period.index = 1
   period.trigger(:move)
+  assert(field.text.lines.first.chomp == 'Matches played: 1' && calls.size == reads_before_period,
+    'A period already present in the report triggered a loading screen or a second history read')
   settle_sports(form)
   assert(field.text.include?('Matches played: 1') && field.text.include?('Matches won: 1'), 'The seven-day period is not inclusive')
   assert(form.index == 2 && period.index == 1, 'A completed read stole focus from the period selector')
@@ -105,6 +110,13 @@ Form.driver = lambda do |form|
   refresh.trigger(:press)
   settle_sports(form)
   assert(calls.last[:fresh], 'Explicit Refresh reused the old snapshot')
+  before_midnight = calls.size
+  sample_day = Date.new(2026,10,25)
+  period.index = 2
+  period.trigger(:move)
+  settle_sports(form)
+  assert(calls.size == before_midnight + 1 && calls.last[:today] == sample_day,
+    'A report from yesterday was reused for a different date')
   assert(GameRoomSportsRankings::Personal.first_days(Date.new(2026,10,24))['half_year']==20260425, 'The six-month calendar period differs')
   form.cancel_button.trigger(:press)
 end
@@ -148,8 +160,8 @@ begin
     assert(calls.size==before, 'Rapid selections launched overlapping network reads')
     gate << true
     settle_sports(form)
-    assert(calls.size==before+1 && calls.last[:mode]=='doubles' && form.fields[2].index==1,
-      'The final selection was dropped or intermediate selections were queried')
+    assert(calls.size==before && calls.last[:mode]=='doubles' && form.fields[2].index==1 &&
+      form.fields.first.text.include?('Matches played: 1'), 'A pending all-period read did not satisfy the final selection')
     assert(form.fields.first.header=='Alice: Last 7 days', 'A stale read replaced the current report')
     form.cancel_button.trigger(:press)
   end

@@ -30,4 +30,13 @@ assert(room_category == "Room events", "room history category announced more tha
 all_category = navigator.change_category(entries, 1)
 assert(all_category == "All", "history categories did not wrap back to the short all label")
 
+view = Struct.new(:entry_index).new
+navigator.change_category(entries, 1)
+[[2,-1,1],[2,1,3],[0,-1,1],[0,1,1],[3,1,3],[1,-1,1]].each do |from, direction, expected|
+  view.entry_index = from
+  said = navigator.navigate(entries, :move, direction, view: view, focused: true)
+  assert(view.entry_index == expected && said == entries[expected].text,
+    "Expected immediate neighbour from #{from} in direction #{direction}, got #{view.entry_index}")
+end
+
 puts "Game history navigation tests passed"

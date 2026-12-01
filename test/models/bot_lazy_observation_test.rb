@@ -1,6 +1,7 @@
 require_relative '../support/assertions'
 require_relative '../support/mahjong_table_game'
 require_relative '../../lib/game_random'
+require_relative '../../lib/game_tree_search'
 include GameRoomTest::Assertions
 
 bot = GameRoomParticipants.bot_id(812, 1)
@@ -21,6 +22,19 @@ decision = coordinator.decide(game:game, replay:replay, actor:bot, context:conte
 assert_equal('test', decision.action['action'])
 assert_equal(0, game.observations.to_i, 'A strategy which cannot receive observation caused its construction')
 
+# These public methods still accept old callers' observations, but do not
+# traverse even a long accepted history just to discard it when coordinating.
+[GameRoomBots::RandomStrategy, GameRoomBots::HeuristicStrategy].each do |base|
+  [base, Class.new(base)].each do |type|
+    before = game.observations.to_i
+    result = coordinator.decide(game:game, replay:replay, actor:bot, context:context, strategy:type.new)
+    assert_equal(decision.action, result.action)
+    assert_equal(before, game.observations.to_i, "#{type} materialized an unused observation")
+    assert_equal(decision.action, type.new.choose(actions:[decision.action], actor:bot,
+      observation:{'supplied'=>true}, random_source:context.random_source))
+  end
+end
+
 [[:explicit, Class.new do
   attr_reader :received
   def choose(actions:, observation:, actor:, random_source:); @received=observation; actions.first; end
@@ -30,6 +44,9 @@ end], [:optional, Class.new do
 end], [:external_rest, Class.new do
   attr_reader :received
   def choose(actions:, **extra); @received=extra.fetch(:observation); actions.first; end
+end], [:external_override, Class.new(GameRoomBots::HeuristicStrategy) do
+  attr_reader :received
+  def choose(actions:, **keywords); @received=keywords.fetch(:observation); actions.first; end
 end]].each do |label, type|
   strategy = type.new
   before = game.observations.to_i
@@ -46,6 +63,19 @@ receiver = Class.new do
 end.new
 GameRoomBots.choose(receiver, {actions:[decision.action], observation:supplied}) { raise 'Existing observation was rebuilt' }
 assert(receiver.received.equal?(supplied), 'Explicit observations must retain the original API/identity')
+
+# Alpha-beta reads the model; a fallback can still request its own view.
+search = GameRoomBots::AlphaBetaStrategy.new(max_depth:2, node_limit:5, fallback:receiver)
+game.define_singleton_method(:perfect_information?) { true }
+before = game.observations
+result = coordinator.decide(game:game, replay:replay, actor:bot, context:context, simulation:Object.new, strategy:search)
+assert_equal(decision.action, result.action)
+assert_equal(before, game.observations)
+game.define_singleton_method(:perfect_information?) { false }
+result = coordinator.decide(game:game, replay:replay, actor:bot, context:context, simulation:Object.new, strategy:search)
+assert_equal(decision.action, result.action)
+assert_equal(before+1, game.observations)
+assert_equal({'private'=>'same safe object'}, receiver.received)
 
 before = game.observations
 game.define_singleton_method(:legal_actions) { |*, **| [] }

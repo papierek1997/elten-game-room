@@ -27,8 +27,25 @@ Dir.mktmpdir('pg-recording-library-') do |temporary|
   text_name=library.save_text(['Pierwszy ruch.','Zażółć gęślą jaźń.'],game_name:'Tysiąc',players:%w[Alice Bob],now:Time.at(1_800_000_000))
   assert(library.read(text_name).force_encoding('UTF-8').include?('Zażółć'))
   assert(library.list.find { |row| row['filename']==text_name }['kind']=='text')
+  # A non-recording with a familiar suffix is not itself a library entry.
+  Dir.mkdir(File.join(library.root,'not-a-replay.json'))
+  assert(library.list.map { |row|row['filename'] }.sort==[text_name,'copied.json'].sort,
+    'A directory with a recording suffix blocked ordinary histories')
   library.rename(text_name,'Dobre rozdanie')
   assert(library.list.find { |row| row['filename']==text_name }['title']=='Dobre rozdanie')
+  [text_name,'copied.json'].each do |old_name|
+    original_bytes=library.read(old_name)
+    old_path=File.join(library.root,old_name)
+    # Keep header and length unchanged, like a broken file still visible in the list.
+    damaged=original_bytes.dup
+    damaged.setbyte(damaged.bytesize-2,255)
+    File.binwrite(old_path,damaged)
+    extension=File.extname(old_name)
+    recovered=library.import_bytes(original_bytes,extension:extension)
+    assert(recovered!=old_name && library.read(recovered)==original_bytes,'Valid copy could not be recovered')
+    assert(File.binread(old_path)==damaged,'Recovery replaced the old file')
+    assert(library.import_bytes(original_bytes,extension:extension)==recovered,'Exact copy was not deduplicated')
+  end
   refuses {library.read('../outside.txt')}
   refuses {library.delete('..')}
   account='Bob'

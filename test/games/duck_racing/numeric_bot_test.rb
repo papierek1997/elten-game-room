@@ -14,6 +14,10 @@ snapshot = {board_length: 30, laps: 3, racers: (0..7).to_h do |seat|
 end}
 results = []
 
+[[0,-2,2],[9,1,8],[10,-3,13],[99,3,96],[100,-2,102],[999,1,998],[42,-2,40]].each do |answer, offset, expected|
+  assert_equal(expected, bot.mistyped_answer(answer, offset), 'A bot typo must fit the actual answer field')
+end
+
 # These are scheduled MODEL actions, not live ELTEN games or physical input.
 # Each bot sees exactly its public projection, plus the frozen public facts.
 engine::TYPES.each_key do |type|

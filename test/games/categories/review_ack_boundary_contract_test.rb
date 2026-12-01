@@ -115,5 +115,30 @@ ensure
   runner.close
 end
 
+# A second accepted change can reach the same native snapshot before the
+# first receipt returns. Its history and form must not slip back one revision.
+h, screen, runner, layout, review, wait, alerts = CategoriesReviewAckContract.fixture
+begin
+  selected = CategoriesReviewAckContract.select(layout, review, 1)
+  first = selected['item_id']
+  other = (h.game.send(:review_items, wait.replay.state).map { |item| item[:id] } - [first]).first
+  injected = false
+  h.repositories.fetch('Alice').define_singleton_method(:append_events) do |**args|
+    written = super(**args)
+    unless injected
+      injected = true
+      h.submit('Alice', {'kind'=>'review', 'action'=>'change', 'item_id'=>other, 'decision'=>'partial'})
+    end
+    written
+  end
+  refreshed = CategoriesReviewAckContract.submit(h, screen, wait, layout, selected)
+  expected = {first=>'unique', other=>'partial'}
+  assert(h.replay('Alice').state[:decisions] == expected, 'Fixture did not accept both changes in order')
+  assert(wait.replay.state[:decisions] == expected, 'The inline receipt lost a change already confirmed by the runner')
+  assert(refreshed && wait.action == :refresh, 'The open form would leave the other accepted grade invisible')
+ensure
+  runner.close
+end
+
 puts JSON.pretty_generate(evidence)
 puts 'PASS independent Categories receipt boundaries: native before/after timeout, no optimistic confirmation, stable recovery identity, newer local choice, callback-before-timeout, accepted clearing and retry'

@@ -4,17 +4,17 @@ module GameRoomGames
   class CashAuction
     module ReplayModel
       def replay(session, events, repository)
-        input = GameRoomReplayCache::Input.new(session, events, repository)
+        @auction_replay_cache ||= GameRoomReplayCache.new
+        input = @auction_replay_cache.public_input(session, events, repository)
         options = options_from_json(session['options'])
         error = options_error(options, player_count: input.players.length)
         raise ArgumentError, error if error
         bank = question_bank(options)
-        @auction_replay_cache ||= GameRoomReplayCache.new
         state, positions, history = @auction_replay_cache.reduce(input, context: options,
-          identities: [GameRoomLocalization.cache_token]) do |checkpoint, prefix|
-          initial = R.initial(input.players, options).merge(game_id: input.session['__id'] || input.session['id'],
-            seen: {}, used_questions: [], revision: 0, resume_at: 0, time: 0)
-          state, positions, history = checkpoint || [initial, [], [starting_history(input.players)]]
+          identities: [repository, GameRoomLocalization.cache_token, bank]) do |checkpoint, prefix|
+          state, positions, history = checkpoint || [
+            R.initial(input.players, options).merge(game_id: input.session['__id'] || input.session['id'],
+              seen: {}, used_questions: [], revision: 0, resume_at: 0, time: 0), [], [starting_history(input.players)]]
           input.events.drop(prefix).each_with_index do |event, offset|
             break if R.finished?(state)
             actor, event_id = input.actor_of(event), input.event_id(event)
@@ -40,7 +40,7 @@ module GameRoomGames
         GameRoomSessionClock.attach(state, session)
         current = state[:phase] == :answering ? input.players[state[:leader]] : nil
         Replay.new(board: nil, players: input.players, current_player: current, winner: state[:winner], draw: state[:draw],
-          state: state, accepted_events: positions.map { |position| input.events.fetch(position) }, history: history)
+          state: state, accepted_events: input.accepted_rows(positions, mutable_raw: true), history: history)
       end
 
       private
@@ -60,7 +60,9 @@ module GameRoomGames
         return false unless seat
         value = event['value']
         return false unless value.is_a?(String) && value.bytesize <= 128
-        return false if %w[wheel question chest hint open_chests].include?(event['action']) && !event['__server_random'].is_a?(Hash)
+        if %w[wheel question chest hint open_chests].include?(event['action'])
+          return false unless event['__archive_replay'] == true || event['__server_random'].is_a?(Hash)
+        end
         round = state[:round]
         case event['action']
         when 'wheel'

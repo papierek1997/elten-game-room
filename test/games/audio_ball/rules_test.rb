@@ -147,7 +147,7 @@ audio_ball_test('owner-coordinated points preserve authentication, sequence, tim
     assert(game.replay(session, events + [event], repository).state == replay.state, 'duplicate point was counted twice')
     next_point = audio_ball_event('audio_ball_point', '1:1:timeout', actor: actor, id: 3)
     forged = next_point.merge('__insertion_user' => 'Mallory', 'actor' => 'Alice')
-    invalid_values = ['2:1', '0:1', '-1:1', '01:1', '1:2', '1:1:late', "1:1\n", '0' * 65 + ':1', nil, 1]
+    invalid_values = ['2:1', '0:1', '-1:1', '01:1', '1:2', '1:1:late', '1:1:wrong_turn', "1:1\n", '0' * 65 + ':1', nil, 1]
     invalid_events = invalid_values.map { |value| next_point.merge('value' => value) }
     ignored = [forged, next_point.merge('action' => 'pong_point')] + invalid_events
     assert(game.replay(session, events + ignored, repository).state == replay.state, 'unauthenticated, duplicate, out-of-order or malformed point changed replay')

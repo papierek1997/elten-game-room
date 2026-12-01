@@ -10,6 +10,7 @@ require_relative "game_room_localization"
 module GameRoomParticipantMenu
   using GameRoomLocalization::Translations
   Entry = Struct.new(:action, :label, :menu_key, :help_key, keyword_init: true)
+  NEXT_GAME_ACTIONS = %i[edit_options edit_teams add_bot remove_bot observe_next_game play_next_game manage_roles].freeze
 
   module_function
 
@@ -69,8 +70,11 @@ module GameRoomParticipantMenu
 
     actions = []
     options = game&.options_from_json(room.table['game_options'])
-    maximum = game == nil ? 0 : [room.table["max_players"].to_i, game.maximum_players_for_options(options).to_i].min
-    actions << :add_bot if game&.supports_bots_for_options?(options) && room.participants.length < maximum
+    # Spectators occupy a place at the table, but not a seat in the game.
+    if game&.supports_bots_for_options?(options) && room.participants.length < room.table["max_players"].to_i &&
+        room.game_participants.length < game.maximum_players_for_options(options).to_i
+      actions << :add_bot
+    end
     actions << :remove_bot if !room.bots.to_a.empty?
     actions
   end
@@ -152,12 +156,9 @@ module GameRoomParticipantMenu
       actions << :personal_settings if settings && game&.personal_settings_action
       actions -= [:invite_online, :invite_contacts] if game && !game.table_invitations_allowed?(options.to_h)
       actions -= [:observe_next_game, :play_next_game, :manage_roles] if game && !game.role_selection_allowed?(options.to_h)
-      if actions.include?(:edit_options) || actions.include?(:edit_teams)
-        current_room = room&.call
-        current_control = control&.call
-        if GameRoomTournamentMarker.present?(current_room&.table, current_control.to_h[:session])
-          actions -= [:edit_options, :edit_teams]
-        end
+      if actions.intersect?(NEXT_GAME_ACTIONS) &&
+          (GameRoomTournamentMarker.present?(room&.call&.table) || GameRoomTournamentMarker.present?(control&.call.to_h[:session]))
+        actions -= NEXT_GAME_ACTIONS
       end
       actions
     end
@@ -278,7 +279,7 @@ module GameRoomParticipantMenu
     begin
       saved = settings.call
     ensure
-      restore_personal_settings_focus(layout, focused, saved: !!saved)
+      restore_personal_settings_focus(layout, focused, saved: !!saved) unless saved == :keep_focus
     end
     saved
   end

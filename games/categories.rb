@@ -1,4 +1,5 @@
 require_relative "base"
+require_relative "public_event_replay"
 require_relative "../lib/hidden_submissions"
 
 require_relative "../lib/game_room_localization"
@@ -16,6 +17,7 @@ module GameRoomGames
     end
 
     include HiddenSubmissions::Cleanup
+    include TimedSubmissionReplay
     def tournament_private_protocol?; true; end
     LEGACY_EASY_CATEGORY_IDS = %w[
       country city name animal plant thing profession food color
@@ -38,7 +40,8 @@ module GameRoomGames
     CATEGORY_INDEX = CATEGORY_IDS.each_with_index.to_h.freeze
     CATEGORY_VERSION_KEY = 'category_version'.freeze
     ORIGINAL_CATALOG_VERSION = 3
-    CURRENT_CATEGORY_VERSION = 4
+    CUMULATIVE_CATALOG_VERSION = 4
+    CURRENT_CATEGORY_VERSION = 5
     LEGACY_CATEGORY_SETS = {
       'easy' => LEGACY_EASY_CATEGORY_IDS,
       'medium' => LEGACY_MEDIUM_CATEGORY_IDS,
@@ -49,6 +52,7 @@ module GameRoomGames
       2 => { 'easy' => LEGACY_EASY_CATEGORY_IDS, 'medium' => V2_MEDIUM_CATEGORY_IDS, 'hard' => V2_HARD_CATEGORY_IDS }.freeze,
       # Seeded rounds reconstruct their categories from the pool at creation.
       ORIGINAL_CATALOG_VERSION => CategoriesCatalog::BY_DIFFICULTY,
+      CUMULATIVE_CATALOG_VERSION => CategoriesCatalog::POOLS,
       CURRENT_CATEGORY_VERSION => CategoriesCatalog::POOLS
     }.freeze
     CATEGORY_SET_CUSTOM = "custom".freeze
@@ -284,38 +288,6 @@ module GameRoomGames
       }
     end
 
-    def replay(session, events, repository)
-      players = repository.players_for(session)
-      options = options_from_json(session["options"])
-      state = initial_state(players, options)
-      HiddenSubmissions::Cleanup.start(state, session)
-      accepted = []
-      history = [starting_history(players)]
-      frame = GameRoomReduction::Frame.new(state: state, players: players, options: options, history: history, draw: false)
-      events.each do |event|
-        input = GameRoomReduction.decode(event, session, repository)
-        next unless input
-        timestamp = GameRoomReduction.timestamp(event)
-        input.timestamp = GameRoomSessionClock.from_server(session, timestamp, event: event) if timestamp != nil
-        accepted << event if apply_replay_event(frame, input)
-      end
-
-      winner, draw = frame.winner, frame.draw
-      state[:winner] = winner
-      state[:draw] = draw
-      GameRoomSessionClock.attach(state, session)
-      Replay.new(
-        board: [],
-        players: players,
-        current_player: current_actor(state),
-        winner: winner,
-        draw: draw,
-        accepted_events: accepted,
-        history: history,
-        state: state
-      )
-    end
-
     def surface_spec(replay, viewer)
       state = replay.state
       case state[:phase]
@@ -451,7 +423,7 @@ module GameRoomGames
 
       remaining = state[:deadline].to_i - now.to_i
       announcements = []
-      if remaining <= 20 && remaining > 0
+      if state[:options].fetch('round_time').to_i >= 20 && remaining.between?(1, 20)
         announcements << ["categories:#{round_id(state)}:twenty", _("20 seconds remain."), "buzzer2", :skip_on_reconstruction]
       end
       if remaining <= 0
@@ -541,7 +513,9 @@ module GameRoomGames
         end
         return []
       end
-      entries.map(&:text)
+      # The final standings stay in history. The presenter speaks the
+      # definitive result, including the winning score, after those standings.
+      entries.filter_map { |entry| entry.text unless entry.kind == :result }
     end
 
     def result_text(replay)
@@ -842,7 +816,9 @@ module GameRoomGames
         judge = judge_index(state[:options], state[:players], round, state)
         duration = state[:options]["round_time"].to_i
         deadline = duration > 0 ? context.now.to_i + duration : 0
-        categories = draw_categories(state[:options], draw, round)
+        categories = draw_categories(state[:options], draw, round) do |size|
+          context.random_source.roll(count: 1, sides: size).values.first - 1
+        end
         letters = draw_round_letters(state[:options], categories, letter) do |size|
           context.random_source.roll(count: 1, sides: size).values.first - 1
         end
@@ -929,6 +905,15 @@ module GameRoomGames
       true
     end
 
+    def settle_match_if_due(frame, input)
+      state = frame.state
+      frame.winner, frame.draw = update_match_ending(state, frame.history, input.id)
+      return unless frame.winner || frame.draw
+
+      state[:phase] = :finished
+      frame.history << history_entry(input.id, scores_text(state, sorted: true), input.actor, :final_scores)
+    end
+
     def update_match_ending(state, history, event_id)
       target = state[:options]["target_score"].to_i
       contestants = state[:tie_break_players].to_a
@@ -938,12 +923,9 @@ module GameRoomGames
       if state[:final_end_round] == nil && highest >= target
         remaining = state[:options]["judge_mode"] == JUDGE_ROTATING ? state[:judge_queue].length : 0
         state[:final_end_round] = state[:completed_rounds] + remaining
-        history << history_entry(
-          event_id,
-          _("The target score was reached. The final judge cycle has begun."),
-          "",
-          :final_cycle
-        )
+        if remaining.positive?
+          history << history_entry(event_id, _("The target score was reached. The final judge cycle has begun."), "", :final_cycle)
+        end
       end
       return [nil, false] if state[:final_end_round] == nil || state[:completed_rounds] < state[:final_end_round]
 
@@ -954,14 +936,14 @@ module GameRoomGames
           leaders.any? { |leader| same_user?(leader, player) }
         end
         state[:final_end_round] = state[:completed_rounds] + (outside_judges.empty? ? cycle : 1)
-        history << history_entry(
-          event_id,
+        message = if outside_judges.empty?
+          _("The lead is tied. Another complete judge cycle will be played.")
+        else
           _("The lead is tied. A tie-break will be played only by %{players}; the judge will be selected from the other participants.") % {
             players: leaders.map { |player| participant_name(player) }.join(", ")
-          },
-          "",
-          :tie_cycle
-        )
+          }
+        end
+        history << history_entry(event_id, message, "", :tie_cycle)
         return [nil, false]
       end
 
@@ -989,12 +971,23 @@ module GameRoomGames
     end
 
     def review_items(state)
+      review_index(state).values
+    end
+
+    def review_index(state)
+      state[:review_index] || build_review_index(state)
+    end
+
+    # A revealed sheet is fixed once judging begins. Preserve insertion order:
+    # historical review_commit codes refer to positions, individual grades to IDs.
+    def build_review_index(state)
       groups = {}
+      categories = round_category_ids(state)
       state[:active_players].each_with_index do |player, player_index|
         player_index = state[:round_player_order].index(player) || player_index
         answers = player_hash_value(state[:reveals], player)
         next if !answers.respond_to?(:key?)
-        round_category_ids(state).each_with_index do |category, category_index|
+        categories.each_with_index do |category, category_index|
           answer = answers[category].to_s.strip
           next if answer.empty?
           group_key = [category, normalize_answer(answer)]
@@ -1007,7 +1000,7 @@ module GameRoomGames
           group[:players] << player
         end
       end
-      groups.values
+      groups.each_value.to_h { |group| [group[:id], group] }
     end
 
     def parse_review_commit(state, value)
@@ -1029,7 +1022,7 @@ module GameRoomGames
     end
 
     def review_item_by_id(state, id)
-      review_items(state).find { |item| item[:id] == id.to_s }
+      review_index(state)[id.to_s]
     end
 
     def review_item_status(state, item)
@@ -1178,7 +1171,7 @@ module GameRoomGames
     def category_set_definition(version)
       easy = catalog_version?(version) ? _("Easy, 29 categories") : _("Easy, 9 categories")
       medium, hard = case version
-      when CURRENT_CATEGORY_VERSION then [_("Medium, 58 categories"), _("Hard, 86 categories")]
+      when CUMULATIVE_CATALOG_VERSION, CURRENT_CATEGORY_VERSION then [_("Medium, 58 categories"), _("Hard, 86 categories")]
       when ORIGINAL_CATALOG_VERSION then [_("Medium, 29 categories"), _("Hard, 28 categories")]
       else [_("Medium, 18 categories"), _("Hard, 27 categories")]
       end
@@ -1204,7 +1197,7 @@ module GameRoomGames
     end
 
     def catalog_version?(version)
-      version == ORIGINAL_CATALOG_VERSION || version == CURRENT_CATEGORY_VERSION
+      version.is_a?(Integer) && version.between?(ORIGINAL_CATALOG_VERSION, CURRENT_CATEGORY_VERSION)
     end
 
     def custom_category_ids(version)
@@ -1234,6 +1227,18 @@ module GameRoomGames
     def draw_categories(options, random_value, round)
       pool = selected_category_pool(options)
       count = options["round_category_count"].to_i
+      if category_pool_version(options) == CURRENT_CATEGORY_VERSION
+        return pool.dup if count >= pool.size
+        # Sample without replacement from the remaining entropy of the same
+        # round, independent of the letter. Display in catalogue order.
+        shuffled = pool.dup
+        count.times do |index|
+          selected = index + yield(shuffled.size - index)
+          shuffled[index], shuffled[selected] = shuffled[selected], shuffled[index]
+        end
+        return pool & shuffled.first(count)
+      end
+      # The physical seed in older tables was interpreted through the letter.
       seed = random_value.to_i * 1_000_003 + round.to_i * 97 + pool.length
       shuffled = pool.dup
       (shuffled.length - 1).downto(1) do |index|
@@ -1321,7 +1326,7 @@ module GameRoomGames
       available = available_letters(state[:options],state[:used_letters])
       random = Random.new(seed.to_i(16))
       draw = random.rand(available.size)+1
-      categories = draw_categories(state[:options],draw,round)
+      categories = draw_categories(state[:options],draw,round) { |size| random.rand(size) }
       letters = draw_round_letters(state[:options], categories, available[draw-1]) { |size| random.rand(size) }
       {attempt:attempt, round:round, judge_index:judge_index(state[:options],state[:players],round,state),
         letter:letters.first, letters:letters, deadline:parts.last.to_i, categories:categories}
@@ -1329,7 +1334,7 @@ module GameRoomGames
 
     def parse_score(value)
       parts = value.to_s.split(",", 2)
-      return nil if parts.length != 2
+      return nil unless parts.length == 2 && /\A[0-9]+\z/.match?(parts[0])
 
       { player_index: Integer(parts[0], 10), points: Integer(parts[1], 10) }
     rescue ArgumentError

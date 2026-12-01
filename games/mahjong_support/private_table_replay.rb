@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+require_relative 'accepted_rows'
 module GameRoomGames
   using GameRoomLocalization::Translations
 
@@ -6,10 +7,10 @@ module GameRoomGames
     private
 
     def private_table_reduce(state, accepted, history, events, session, repository)
-      seen = accepted.to_h { |event| [repository.event_id(event).to_i, true] }
+      rows = GameRoomMahjong::AcceptedRows.new(state, accepted, repository)
       events.each do |event|
         number = repository.event_id(event).to_i
-        next if number <= 0 || seen[number] || state[:phase] == :finished || state[:private_error]
+        next if number <= 0 || state[:phase] == :finished || state[:private_error] || rows.seen?(number)
         actor = repository.actor_of(event, session)
         observed = GameRoomPrivateCardLedger.observe_reveal(state, event, actor)
         candidate = private_table_copy(state)
@@ -28,8 +29,8 @@ module GameRoomGames
         end
         private_table_audit(candidate, session, repository, additions) if candidate[:private_audit_ready] && !candidate[:private_auditing]
         state = candidate
-        accepted << event
-        seen[number] = true
+        state[:mahjong_max_event_id] = rows.append(event, number)
+        state[:mahjong_last_event_id] = number
         additions.each do |text|
           history << HistoryEntry.new(key: "mahjong:#{number}:#{history.length}", event_id: number,
             actor: actor, kind: :move, text: GameRoomContent.utf8(text))

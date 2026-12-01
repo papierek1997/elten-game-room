@@ -45,6 +45,14 @@ result = paused_screen.send(:network_task, "move") { raise GameRoomNetworkErrors
 assert(result == nil && paused_sync.recovery_pending? && !paused_sync.waiting?, "save race crashed or imposed a network retry delay")
 assert(paused_screen.instance_variable_get(:@test_alerts).to_a.empty?, "save race announced a network error")
 
+h, full_screen, full_sync, = ui_fixture
+reads = h.view('Alice').calls[:read]
+full_screen.send(:network_task, 'move') { raise EltenAPI::LiveSessions::StackFull }
+full_screen.send(:network_task, 'silent activity', silent: true) { raise EltenAPI::LiveSessions::StackFull }
+notice = "This table's history is full. No further moves can be recorded here."
+assert(full_screen.instance_variable_get(:@test_alerts) == [notice], 'Foreground refusal produced a generic, silent, or duplicate notice')
+assert(!full_sync.recovery_pending? && h.view('Alice').calls[:read] == reads, 'Definitive full-history refusal attempted to reconnect')
+
 h, screen, sync, clock = ui_fixture
 stage = 0
 reads = nil

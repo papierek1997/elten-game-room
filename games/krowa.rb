@@ -1,6 +1,7 @@
 # encoding: UTF-8
 
 require_relative "base"
+require_relative "public_event_replay"
 require_relative "../lib/hidden_submissions"
 require_relative "krowa_support/word_bank"
 require_relative "krowa_support/presentation"
@@ -13,11 +14,15 @@ module GameRoomGames
   # Rules and deterministic replay only. Room membership, invites, observers,
   # reconnects and the ordered event log belong to the shared Game Room stack.
   class Krowa < Base
+    include PublicEventReplay
     def round_ended?(history:, **context)
       history.any? { |entry| entry.kind == :solution } || super(history: history, **context)
     end
     def round_timing_end_kinds; [:solution]; end
     def tournament_private_protocol?; true; end
+    def tournament_publication_problem(player_count:, options:)
+      options['variant'] == 'race' ? super : :non_competing_player
+    end
     include KrowaPresentation
     include KrowaSavedSecret
     include HiddenSubmissions::Cleanup
@@ -68,6 +73,12 @@ module GameRoomGames
       result = super
       leaders = replay.state.fetch(:winners)
       leaders.empty? ? result : result.merge(winners: leaders.dup, draw: false)
+    end
+
+    def tournament_shared_leaders_result(replay, options:)
+      result = super
+      return result unless replay.state[:options]['variant'] == 'race' && !result[:winners].empty?
+      result.merge(places: race_places(replay.state))
     end
 
     def personal_settings_label; _("Krowa settings"); end
@@ -206,32 +217,36 @@ module GameRoomGames
       options["variant"] == "race" ? "#{label}; #{length}; #{score}" : "#{label}; #{length}"
     end
 
-    def replay(session, events, repository)
-      players = repository.players_for(session)
+    def initial_public_replay_state(players, session)
       options = options_from_json(session["options"])
-      state = {options: options, phase: :setup, round: 0, length: 0, started_ms: 0,
+      phase = options_error(options, player_count: players.length) ? :invalid : :setup
+      {options: options, phase: phase, round: 0, length: 0, started_ms: 0,
         players: players, pending: {}, attempts: [], results: {}, completed: [],
         used_words: [], turn: 0, commitment: nil, nonce: nil, solution: nil,
         last_solution: nil, day: nil, reason: nil, winners: [], vocabulary: [],
         surrender_words: {}}
-      history = [starting_history(players)]
-      accepted = []
-      if options_error(options, player_count: players.length)
-        state[:phase] = :invalid
-      else
-        events.each do |event|
-          actor = repository.actor_of(event, session)
-          actor = players.find { |player| same_user?(player, actor) }
-          next unless actor
-          event_id = repository.event_id(event).to_i
-          next unless apply_event(state, event, actor, event_id, history)
-          if event['action'] == 'krowa_word'
-            HiddenSubmissions::Cleanup.start(state, session) unless state[:answer_cleanup]
-            HiddenSubmissions::Cleanup.confirm(state, "krowa:#{state[:round]}", {actor => state[:commitment]})
-          end
-          accepted << event
+    end
+
+    def public_replay_cache_minimum; 16; end
+
+    # Only the public log goes into the framework checkpoint. The host's
+    # active solution is kept separately in its vault until the public reveal.
+    def reduce_public_events(state, events, repository, session, _seen, history)
+      events.each_with_index do |event, index|
+        break if [:invalid, :finished].include?(state[:phase])
+        sender = repository.actor_of(event, session)
+        actor = state[:players].find { |player| same_user?(player, sender) }
+        next unless actor && apply_event(state, event, actor, repository.event_id(event).to_i, history)
+        if event['action'] == 'krowa_word'
+          HiddenSubmissions::Cleanup.start(state, session) unless state[:answer_cleanup]
+          HiddenSubmissions::Cleanup.confirm(state, "krowa:#{state[:round]}", {actor => state[:commitment]})
         end
+        yield event, index
       end
+    end
+
+    def public_replay_result(state, accepted, history)
+      players = state[:players]
       finished = [:finished, :invalid].include?(state[:phase])
       Replay.new(board: [], players: players,
         current_player: tower?(state) && state[:phase] == :active ? players[state[:turn]] : nil,
@@ -239,6 +254,7 @@ module GameRoomGames
         draw: finished && state[:winners].empty?, accepted_events: accepted,
         history: history, state: state)
     end
+    private :initial_public_replay_state, :public_replay_cache_minimum, :reduce_public_events, :public_replay_result
 
     def action_for(selection, replay, actor, context: nil)
       return [:finished, nil] if replay.finished?
@@ -351,19 +367,18 @@ module GameRoomGames
       elsif state[:options]["variant"] == "race" && state[:pending].empty? &&
           state[:results].length == state[:players].length - 1
         last = state[:players].find { |player| !state[:results].key?(player) }
-        return if attempt_race_still_open_for?(state, last)
+        return if race_still_open_for?(state, last)
         state[:results][last] = {solved: false, attempts: attempts_for(state, last).length, race_closed: true}
         state[:phase], state[:reason] = :revealing, :complete
       end
     end
 
-    def attempt_race_still_open_for?(state, player)
-      return false unless state[:options]["race_scoring"] == "attempts"
+    def race_still_open_for?(state, player)
       solved_attempts = state[:results].values.filter_map do |result|
         result[:attempts].to_i if result[:solved]
       end
-      return false if solved_attempts.empty?
-      attempts_for(state, player).length < solved_attempts.min
+      return state[:last_contender_plays] if solved_attempts.empty?
+      state[:options]["race_scoring"] == "attempts" && attempts_for(state, player).length < solved_attempts.min
     end
 
     def attempts_for(state, player)
@@ -424,6 +439,9 @@ module GameRoomGames
             round_id: "krowa:#{round}", user: actor, payload: {"word" => word, "day" => day})
         end
         meta = [round, stored.payload["word"].length, (context.now.to_f * 1000).round, stored.payload["day"]]
+        # The round event pins the end condition; already-revealed historical
+        # draws must not become unfinished matches when the log is replayed.
+        meta << "last_contender_plays" if state[:options]["variant"] == "race"
         commands = [EventCommand.new(action: "krowa_round", value: JSON.generate(meta)),
           EventCommand.new(action: "krowa_commit", value: stored.commitment)]
         [:ok, ActionPlan.new(events: commands)]
@@ -448,6 +466,22 @@ module GameRoomGames
       [:local_storage_unavailable, nil]
     end
 
+    def apply_round_start(state, actor, value)
+      return false unless owner?(state, actor) && state[:phase] == :setup
+      round, length, started, day, race_end_rule = JSON.parse(value)
+      return false unless round.is_a?(Integer) && round == state[:round] + 1 && length.is_a?(Integer) && (3..13).cover?(length)
+      return false unless started.is_a?(Integer) && started.positive?
+      return false if tower?(state) && length > 8
+      return false if state[:options]["variant"] == "daily" && (length > 9 || !/\A\d{4}-\d{2}-\d{2}\z/.match?(day.to_s))
+      configured = state[:options]["length"].to_i
+      return false if %w[random race].include?(state[:options]["variant"]) && configured.positive? && length != configured
+      state.merge!(round: round, length: length, started_ms: started, day: day, phase: :preparing,
+        last_contender_plays: race_end_rule == "last_contender_plays",
+        pending: {}, attempts: [], results: {}, commitment: nil, nonce: nil, solution: nil, reason: nil,
+        turn: tower?(state) ? state[:turn] : 0, surrender_words: {})
+      true
+    end
+
     def apply_event(state, event, actor, event_id, history)
       action, value = event["action"].to_s, event["value"].to_s
       return false if [:finished, :invalid].include?(state[:phase])
@@ -458,17 +492,7 @@ module GameRoomGames
         state[:vocabulary] |= [value]
         history << entry(event_id, _("%{player} adds a noun: %{word}.") % {player: participant_name(actor), word: value}, actor, :dictionary)
       when "krowa_round"
-        return false unless owner?(state, actor) && state[:phase] == :setup
-        round, length, started, day = JSON.parse(value)
-        return false unless round.is_a?(Integer) && round == state[:round] + 1 && length.is_a?(Integer) && (3..13).cover?(length)
-        return false unless started.is_a?(Integer) && started.positive?
-        return false if tower?(state) && length > 8
-        return false if state[:options]["variant"] == "daily" && (length > 9 || !/\A\d{4}-\d{2}-\d{2}\z/.match?(day.to_s))
-        configured = state[:options]["length"].to_i
-        return false if %w[random race].include?(state[:options]["variant"]) && configured.positive? && length != configured
-        state.merge!(round: round, length: length, started_ms: started, day: day, phase: :preparing,
-          pending: {}, attempts: [], results: {}, commitment: nil, nonce: nil, solution: nil, reason: nil,
-          turn: tower?(state) ? state[:turn] : 0, surrender_words: {})
+        return apply_round_start(state, actor, value)
       when "krowa_commit"
         return false unless owner?(state, actor) && state[:phase] == :preparing && /\A[0-9a-f]{64}\z/.match?(value)
         state[:commitment], state[:phase] = value, :active
@@ -496,7 +520,9 @@ module GameRoomGames
         }, pending[:player], :guess)
         if matches == state[:length]
           state[:results][pending[:player]] = {attempts: attempts_for(state, pending[:player]).length, elapsed: elapsed, solved: true}
-          history << entry(event_id, _("%{player} guesses the word in %{count} attempts.") % {player: participant_name(pending[:player]), count: state[:results][pending[:player]][:attempts]}, pending[:player], :solved)
+          count = state[:results][pending[:player]][:attempts]
+          solved = n_("%{player} guesses the word in %{count} attempt.", "%{player} guesses the word in %{count} attempts.", count)
+          history << entry(event_id, solved % {player: participant_name(pending[:player]), count: count}, pending[:player], :solved)
           state[:phase], state[:reason] = :revealing, :solved if tower?(state)
         end
         if tower?(state)
@@ -558,9 +584,21 @@ module GameRoomGames
 
     def winners(state)
       solved = state[:results].select { |_player, result| result[:solved] }
-      metric = state[:options]["variant"] == "race" && state[:options]["race_scoring"] == "time" ? :elapsed : :attempts
+      metric = race_metric(state)
       best = solved.values.map { |result| result[metric] }.min
       solved.select { |_player, result| result[metric] == best }.keys
+    end
+
+    def race_metric(state)
+      state[:options]['variant'] == 'race' && state[:options]['race_scoring'] == 'time' ? :elapsed : :attempts
+    end
+
+    def race_places(state)
+      metric = race_metric(state)
+      state[:players].group_by do |player|
+        row = state[:results][player]
+        row && row[:solved] ? [0, row.fetch(metric)] : [1, 0]
+      end.sort_by(&:first).map(&:last)
     end
 
     def entry(event_id, text, actor, kind)

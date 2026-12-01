@@ -1,4 +1,5 @@
 require_relative 'base'
+require_relative 'public_event_replay'
 require_relative '../lib/game_bots'
 require_relative '../lib/go_position'
 
@@ -7,6 +8,7 @@ module GameRoomGames
 
   class Go < Base
     include PublicHistoryAnnouncements
+    include PublicEventReplay
     def id; 'go'; end
     def name; _('Go'); end
     def short_description; _('Surround territory, capture stones and protect the liberties of your groups.'); end
@@ -29,21 +31,22 @@ module GameRoomGames
          end)]
     end
 
-    def replay(session, events, repository)
-      players, options = repository.players_for(session), options_from_json(session['options'])
+    def initial_state(players, options)
       board = Array.new(options['size'].to_i ** 2)
-      state = {players: players, options: options, stones: board, seen: {GameRoomGoPosition.key(board) => true},
+      {players: players, options: options, stones: board, seen: {GameRoomGoPosition.key(board) => true},
         captures: [0, 0], passes: 0, phase: :playing, dead: [], neutral: [], approved: [], moves: 0,
         current_player: players.first, winner: nil, draw: false, scores: nil}
-      accepted, history, seen = [], [starting_history(players)], {}
-      events.each do |event|
+    end
+
+    def reduce_public_events(state, events, repository, session, seen, history)
+      events.each_with_index do |event, index|
         break if state[:phase] == :finished
         event_id, actor = repository.event_id(event), repository.actor_of(event, session)
         next if seen[event_id] || !same_user?(actor, state[:current_player])
         action, value = event['action'].to_s, event['value'].to_s
         before_captures = state[:captures].sum
         next unless apply_go_event(state, action, value, actor)
-        accepted << event
+        yield(event, index)
         seen[event_id] = true
         history << HistoryEntry.new(key: "go:#{event_id}", event_id: event_id, actor: actor,
           kind: :move, text: go_event_text(action, value, actor, state))
@@ -63,10 +66,14 @@ module GameRoomGames
         end
         history << result_history(event_id: event_id, winner: state[:winner], draw: state[:draw]) if state[:phase] == :finished
       end
-      Replay.new(board: state[:stones].each_slice(options['size'].to_i).map(&:dup), players: players,
+    end
+
+    def public_replay_result(state, accepted, history)
+      Replay.new(board: state[:stones].each_slice(state[:options]['size'].to_i).to_a, players: state[:players],
         current_player: state[:current_player], winner: state[:winner], draw: state[:draw],
         state: state, accepted_events: accepted, history: history)
     end
+    private :initial_state, :reduce_public_events, :public_replay_result
 
     def legal_actions(replay, actor, context: nil)
       return [] if replay.finished? || !same_user?(replay.current_player, actor)
@@ -133,18 +140,22 @@ module GameRoomGames
       replay.players.zip(replay.state[:scores].map { |score| score / 2.0 }).to_h
     end
 
+    def bot_decision_scorer(replay, actor, context: nil)
+      if replay.state[:phase] == :scoring
+        preferred = disputed_go_score?(replay.state) ? 'resume' : 'accept'
+        return ->(action) { go_review_score(action['action'], preferred) }
+      end
+      current_score = nil
+      ->(action) { bot_action_score(replay, actor, action, context: context) { current_score ||= GameRoomGoPosition.score(replay.state) } }
+    end
+
     def bot_action_score(replay, actor, action, context: nil)
       state, board = replay.state, replay.state[:stones]
       marker, size = state[:players].index(state[:current_player]), state[:options]['size'].to_i
       return -100_000 if action['action'] == 'resign'
       if state[:phase] == :scoring
-        if %w[accept resume].include?(action['action'])
-          wrong = state[:dead].any? do |point|
-            board[point] == marker && GameRoomGoPosition.group(board, point, size).last.count { |liberty| go_eye?(board, liberty, marker, size) } >= 2
-          end
-          return action['action'] == (wrong ? 'resume' : 'accept') ? 100 : -100
-        end
-        return -200
+        return -200 unless %w[accept resume].include?(action['action'])
+        return go_review_score(action['action'], disputed_go_score?(state) ? 'resume' : 'accept')
       end
       if action['action'] == 'pass'
         # Captures can make a perfectly useful game longer than twice the
@@ -168,7 +179,7 @@ module GameRoomGames
         captures = state[:captures].dup
         captures[marker] += captured.size
         following = state.merge(stones: next_board, captures: captures)
-        before = GameRoomGoPosition.score(state)
+        before = block_given? ? yield : GameRoomGoPosition.score(state)
         after = GameRoomGoPosition.score(following)
         ((after[marker] - after[1 - marker]) - (before[marker] - before[1 - marker])) * 10
       else
@@ -193,6 +204,39 @@ module GameRoomGames
     end
 
     private
+
+    def go_review_score(action, preferred)
+      return 100 if action == preferred
+      return -100 if action == 'accept' || action == 'resume'
+      action == 'resign' ? -100_000 : -200
+    end
+
+    def disputed_go_score?(state)
+      board, size = state[:stones], state[:options]['size'].to_i
+      marker = state[:players].index(state[:current_player])
+      disputed = state[:dead].any? do |point|
+        board[point] == marker && GameRoomGoPosition.group(board, point, size).last.count { |liberty| go_eye?(board, liberty, marker, size) } >= 2
+      end
+      return true if disputed
+
+      # Only challenge a neutral point we can prove is an eye: the same
+      # connected chain encloses it and a second separate empty point.
+      eyes_by_stone = {}
+      state[:neutral].any? do |point|
+        next false unless board[point].nil?
+        adjacent = GameRoomGoPosition.neighbors(point, size)
+        next false unless adjacent.all? { |stone| board[stone] == marker }
+        anchor = adjacent.first
+        unless eyes_by_stone.key?(anchor)
+          stones, liberties = GameRoomGoPosition.group(board, anchor, size)
+          chain = stones.to_h { |stone| [stone, true] }
+          eyes = liberties.select { |p| GameRoomGoPosition.neighbors(p, size).all? { |stone| chain.key?(stone) } }
+          protected_eyes = eyes.length >= 2 ? eyes : []
+          stones.each { |stone| eyes_by_stone[stone] = protected_eyes }
+        end
+        eyes_by_stone.fetch(anchor).include?(point)
+      end
+    end
 
     def go_eye?(board, point, marker, size)
       neighbors = GameRoomGoPosition.neighbors(point, size)

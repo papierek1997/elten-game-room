@@ -1,5 +1,7 @@
 # encoding: UTF-8
 require_relative "base"
+require_relative "shared_wins"
+require_relative "scrabble_replay"
 require_relative "../content/languages"
 require_relative "../content/scrabble_words_en"
 require_relative "../content/scrabble_words_pl"
@@ -18,6 +20,8 @@ module GameRoomGames
   class Scrabble < Base
     def player_spatial_audio?; true; end
     include PublicHistoryAnnouncements
+    include SharedWins
+    include ScrabbleReplay
     Rules = GameRoomScrabbleRules
     def event_sound_cues(event:, before_replay:, after_replay:, history:, viewer:, random_variant:)
       action = event["action"].to_s
@@ -73,28 +77,6 @@ module GameRoomGames
         idle_turns: 0, words: [], winner: nil, draw: false }
     end
 
-    def replay(session, events, repository)
-      state = initial_state(repository.players_for(session), options_from_json(session["options"]))
-      if GameRoomPrivateCards.enabled?(session)
-        GameRoomPrivateCardLedger.initialize_state(state, session)
-        state[:hands] = state[:racks]
-      end
-      history, accepted, seen = [starting_history(state[:players])], [], {}
-      GameRoomActionPayload.each(events, id, repository, session, controls: !!state[:private_cards]) do |data, actor, batch|
-        next if state[:phase] == :finished || batch.any? { |event| seen[repository.event_id(event)] }
-        candidate, additions = copy_state(state), []
-        event = data ? batch.last.merge('action'=>data['action'], '__payload'=>data) : batch.last
-        next unless apply_replay_event(candidate, event, session, repository, additions)
-        state = candidate
-        history.concat(additions)
-        accepted.concat(batch)
-        batch.each { |event| seen[repository.event_id(event)] = true }
-      end
-      GameRoomSessionClock.attach(state, session)
-      Replay.new(board: state[:board], players: state[:players], current_player: state[:current_player],
-        winner: state[:winner], draw: state[:draw], state: state, history: history, accepted_events: accepted)
-    end
-
     def action_for(selection, replay, actor, context: nil)
       return [:finished, nil] if replay.finished?
       input = selection.to_h.transform_keys(&:to_s)
@@ -123,10 +105,7 @@ module GameRoomGames
     def participant_scores(replay); replay.state[:scores].dup; end
 
     def tournament_placement_result(replay, options:)
-      result = super
-      scores = participant_scores(replay)
-      best = scores.values.max
-      result.merge(winners: replay.players.select { |player| scores.fetch(player) == best }, draw: false)
+      super.merge(winners: score_leaders(replay.state), draw: false)
     end
 
     # Current-policy places use the final adjusted public totals, without
@@ -166,6 +145,12 @@ module GameRoomGames
     end
 
     protected
+
+    def score_leaders(state)
+      best = state[:scores].values.max
+      state[:players].select { |player| state[:scores].fetch(player) == best }
+    end
+    def shared_outcome_winners(replay); score_leaders(replay.state); end
 
     def apply_replay_event(state, event, session, repository, history)
       if state[:private_cards] && event['action'] != 'deal'
@@ -280,10 +265,10 @@ module GameRoomGames
       leftovers.each { |p,points| state[:scores][p] -= points }
       state[:scores][finisher] += leftovers.values.sum if finisher
       record(history, event_id, finisher, :score, _("Final scores after subtracting unused tiles: %{scores}.") % { scores: scores_text(state) })
-      winners = state[:players].select { |p| state[:scores][p] == state[:scores].values.max }
+      winners = score_leaders(state)
       state[:winner], state[:draw] = winners.one? ? [winners.first,false] : [nil,true]
       state[:phase], state[:current_player], state[:turn_deadline] = :finished, nil, 0
-      history << result_history(event_id: event_id, winner: state[:winner], draw: state[:draw])
+      history << finished_result_history(event_id, winners, state[:players])
     end
   end
 end

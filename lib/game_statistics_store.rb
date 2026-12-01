@@ -271,29 +271,45 @@ module GameRoomStatistics
     end
 
     def first_records(table, keys, token:, require_all:, snapshot: nil)
-      check_context!(token)
-      scope = {"event_key" => {"in" => keys}}
-      scope["__id"] = {"lte" => snapshot} if snapshot
-      first = table.select(where: scope,
-        columns: ["event_key"], group_by: ["event_key"],
-        aggregates: {"first_id" => {"function" => "min", "column" => "__id"}}, limit: keys.length)
-      check_context!(token)
-      unless first.is_a?(Array) && (require_all ? first.length == keys.length : first.length <= keys.length) && first.all? { |row|
-          row.is_a?(Hash) && keys.include?(row["event_key"]) && row["first_id"].is_a?(Integer) && row["first_id"] > 0 &&
-            (!snapshot || row["first_id"] <= snapshot)
-        } && first.map { |row| row["event_key"] }.uniq.length == first.length
-        raise Unavailable, "Invalid canonical statistics identities"
+      first = lookup_pages(keys, "event_key", token, optional: !require_all) do |pending|
+        scope = {"event_key" => {"in" => pending}}
+        scope["__id"] = {"lte" => snapshot} if snapshot
+        table.select(where: scope, columns: ["event_key"], group_by: ["event_key"],
+          aggregates: {"first_id" => {"function" => "min", "column" => "__id"}}, limit: pending.length)
       end
+      raise Unavailable, "Invalid canonical statistics identities" unless first.all? { |row|
+        row["first_id"].is_a?(Integer) && row["first_id"] > 0 && (!snapshot || row["first_id"] <= snapshot)
+      }
       expected = first.to_h { |row| [row["event_key"], row["first_id"]] }
-      return {} if expected.empty?
-      rows = table.select(where: {"__id" => {"in" => expected.values}}, columns: Schema::FIELDS + ["__id"], limit: expected.length)
-      check_context!(token)
-      unless rows.is_a?(Array) && rows.length == expected.length && rows.all? { |row|
-          valid_record?(row) && expected[row["event_key"]] == row["__id"]
-        } && rows.map { |row| row["event_key"] }.sort == expected.keys.sort
+      rows = lookup_pages(expected.values, "__id", token) do |pending|
+        table.select(where: {"__id" => {"in" => pending}}, columns: Schema::FIELDS + ["__id"], limit: pending.length)
+      end
+      unless rows.length == expected.size && rows.all? { |row| valid_record?(row) && expected[row["event_key"]] == row["__id"] }
         raise Unavailable, "Invalid canonical statistics records"
       end
       rows.to_h { |row| [row["event_key"], row] }
+    end
+
+    # The server may return a shorter page than requested. Query only the
+    # remaining identities: no unstable offset, and one request for a full
+    # batch or an entirely missing batch. Never insert after a partial error.
+    def lookup_pages(keys, column, token, optional: false)
+      pending, result = keys, []
+      until pending.empty?
+        check_context!(token)
+        rows = yield pending
+        check_context!(token)
+        unless rows.is_a?(Array) && rows.length <= pending.length &&
+            rows.all? { |row| row.is_a?(Hash) && pending.include?(row[column]) }
+          raise Unavailable, "Invalid statistics lookup page"
+        end
+        break if rows.empty? && optional
+        received = rows.map { |row| row[column] }
+        raise Unavailable, "Incomplete statistics lookup" if received.empty? || received.uniq.length != received.length
+        result.concat(rows)
+        pending -= received
+      end
+      result
     end
 
     def period_scope(period)

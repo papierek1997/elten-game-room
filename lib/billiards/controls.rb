@@ -5,7 +5,7 @@ module GameRoomBilliards
     using GameRoomLocalization::Translations
     module_function
 
-    def shortcuts(competition: false)
+    def shortcuts(competition: false, pockets: true)
       bindings = [
         ['k', [], 'angle', _('Read cue direction')],
         ['f', [], 'power', _('Read shot power')],
@@ -36,6 +36,7 @@ module GameRoomBilliards
         ['p', [:shift], 'pass', _('Pass the cue to the next player')],
         ['q', [], 'finish', _('Finish practice')]
       ]
+      bindings.reject! { |_, _, command, _| %w[pocket pocket_aim].include?(command) } unless pockets
       return bindings unless competition
       bindings.reject! { |_, _, command, _| %w[place undo reset pass finish].include?(command) }
       bindings + [['m', [], 'place', _('Place the cue ball in hand')],

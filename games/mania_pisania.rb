@@ -1,5 +1,6 @@
 # encoding: UTF-8
 require_relative 'base'
+require_relative 'shared_wins'
 require_relative '../lib/game_action_payload'
 require_relative '../lib/mania_pisania/text_library'
 require_relative '../lib/mania_pisania/shared_text'
@@ -15,6 +16,7 @@ module GameRoomGames
   # speech and timers belong to the local client and never block on a write.
   class ManiaPisania < Base
     include PublicHistoryAnnouncements
+    include SharedWins
     include ManiaPisaniaSaving
     Scoring = GameRoomTyping::Scoring
 
@@ -166,6 +168,7 @@ module GameRoomGames
         next unless apply(state, data, actor)
         accepted.concat(batch)
         event_id = repository.event_id(batch.last)
+        state[:saving][:event_id] = event_id if data['action'] == 'save_begin'
         if data['action'] == 'result' && state[:options]['variant'] == 'survival' &&
             event_id > session['__event_id_base'].to_i && batch.none? { |event| event['__controller'] == true }
           record_survival_score(state, data.fetch('result'), actor, repository, batch)
@@ -187,9 +190,16 @@ module GameRoomGames
         when 'save_begin' then _('Typing is paused while the game is being saved.')
         when 'save_cancel', 'save_resume' then _('Typing resumed.')
         end
-        history << HistoryEntry.new(key: "typing:#{event_id}", event_id: event_id, actor: actor, kind: :move, text: message) if message
-        if state[:phase] == :finished
-          history << result_history(event_id: event_id, winner: state[:winner], draw: state[:draw])
+        # A solo final submission is the result, not a second move to speak
+        # just before the same figures. Earlier rounds and other players'
+        # submissions are public as soon as they arrive.
+        solo_result = data['action'] == 'result' && players.one? && state[:phase] == :finished
+        if message
+          history << HistoryEntry.new(key: "typing:#{event_id}", event_id: event_id, actor: actor,
+            kind: solo_result ? :result : :move, text: message)
+        end
+        if state[:phase] == :finished && !solo_result
+          history << finished_result_history(event_id, state.fetch(:winners), players)
         end
       end
       result = Replay.new(board: nil, players: players, current_player: nil, state: state,
@@ -214,6 +224,7 @@ module GameRoomGames
       elsif ManiaPisaniaSaving::SAVE_ACTIONS.include?(action)
         data['save_id'] = selection['save_id']
         data['checkpoint'] = selection['checkpoint'] if action == 'checkpoint'
+        data['part'] = selection['part'] if action == 'checkpoint_part'
       end
       candidate = Marshal.load(Marshal.dump(replay.state))
       return [:invalid, nil] unless apply(candidate, data, actor)
@@ -236,10 +247,19 @@ module GameRoomGames
         end
         return pending.merge('kind' => 'command')
       end
-      if replay.state[:saving]
-        checkpoint = local['typing_checkpoint']
-        return nil unless checkpoint && !replay.state[:saving][:checkpoints].keys.any? { |name| same_user?(name, actor) }
-        return {'kind' => 'typing', 'action' => 'checkpoint', 'save_id' => replay.state[:saving][:id], 'checkpoint' => checkpoint}
+      if (saving = replay.state[:saving])
+        pending = local['typing_checkpoint']
+        player = replay.players.find { |name| same_user?(name, actor) }
+        return nil unless player && pending && !saving[:checkpoints].key?(player) &&
+          pending['session_id'] == context.session_id && pending['round'] == replay.state[:round] &&
+          pending['save_id'] == saving[:id] && same_user?(pending['actor'], player)
+        selection = {'kind' => 'typing', 'save_id' => saving[:id]}
+        if (part = pending['part'])
+          return nil unless part['index'] == GameRoomTyping::SharedText.next_index(saving.dig(:parts, player), part)
+          return selection.merge('action' => 'checkpoint_part', 'part' => part)
+        end
+        return selection.merge('action' => 'checkpoint', 'checkpoint' => pending['checkpoint']) if pending['checkpoint']
+        return nil
       end
       if replay.state[:phase] == :setup && shared_text_required?(replay.state) && !replay.state[:shared_text]
         pending = local['typing_text_part']
@@ -307,30 +327,36 @@ module GameRoomGames
         players = replay.players.map do |player|
           if (result = state[:results][player])
             player_result_text(player, result, state)
-          elsif state[:phase] == :setup
-            participant_name(player)
+          elsif (label = participant_status(replay, player))
+            _('%{player}: %{status}') % {player: participant_name(player), status: label}
           else
-            _('%{player}: %{status}') % {player: participant_name(player), status: _('typing')}
+            participant_name(player)
           end
         end
         status = [status, *players].compact.join("\n")
       end
       GameSurfaces::TypingSpec.new(round: state[:round], enabled: playing, status: status, commands: commands,
-        remaining_sentence: sentence_help?(state[:options]), remaining_word: state[:options] && state[:options]['variant'] != 'memory' && !(state[:options]['variant'] == 'free' && state[:options]['text'] == 'own'),
+        remaining_sentence: sentence_help?(state[:options]), remaining_word: remaining_word_help?(state[:options]),
         auto_commit: state[:options] && state[:options]['variant'] == 'survival',
-        own_text: state[:phase] != :setup && replay.players.length == 1 && same_user?(viewer, replay.players.first) && state[:options]['variant'] == 'free' && state[:options]['text'] == 'own')
+        own_text: state[:phase] != :setup && replay.players.length == 1 && same_user?(viewer, replay.players.first) && free_writing?(state[:options]))
     end
 
     def custom_game_shortcuts(replay, viewer)
-      return [] if replay.state[:saving]
-      return [] unless replay.state[:phase] == :active && replay.players.any? { |name| same_user?(name, viewer) }
-      shortcuts = [surface_shortcut(key: 'l', modifiers: [:control], label: _('spell the current word'), command: 'typing_spell'),
-        surface_shortcut(key: 'o', modifiers: [:control], label: _('read the current word'), command: 'typing_repeat'),
-        surface_shortcut(key: 's', modifiers: [:alt], label: _('read typing progress'), command: 'typing_status')]
-      unless replay.state[:options] && (replay.state[:options]['variant'] == 'memory' || (replay.state[:options]['variant'] == 'free' && replay.state[:options]['text'] == 'own'))
+      state = replay.state
+      return [] if state[:saving] || state[:phase] != :active || !replay.players.any? { |name| same_user?(name, viewer) }
+      options = state[:options]
+      progress = surface_shortcut(key: 's', modifiers: [:alt], label: _('read typing progress'), command: 'typing_status')
+      return [progress] if state[:results].keys.any? { |name| same_user?(name, viewer) }
+      shortcuts = []
+      unless free_writing?(options)
+        shortcuts << surface_shortcut(key: 'l', modifiers: [:control], label: _('spell the current word'), command: 'typing_spell')
+        shortcuts << surface_shortcut(key: 'o', modifiers: [:control], label: _('read the current word'), command: 'typing_repeat')
+      end
+      shortcuts << progress
+      if remaining_word_help?(options)
         shortcuts << surface_shortcut(key: 'semicolon', modifiers: [:control], label: _('read the rest of the word'), command: 'typing_word_rest')
       end
-      if sentence_help?(replay.state[:options])
+      if sentence_help?(options)
         shortcuts << surface_shortcut(key: 'semicolon', modifiers: [:control, :shift], label: _('read the rest of the sentence'), command: 'typing_sentence')
       end
       shortcuts
@@ -340,6 +366,11 @@ module GameRoomGames
 
     def participant_scores(replay); replay.state[:scores]; end
     def tournament_scores(replay, options:); participant_scores(replay); end
+    def tournament_shared_leaders_result(replay, options:)
+      outcome = super
+      leaders = partial_winners(replay)
+      leaders ? outcome.merge(winners: leaders.dup, draw: false) : outcome
+    end
     def result_text(replay)
       return nil unless replay.finished?
       return super unless replay.players.length == 1
@@ -351,7 +382,14 @@ module GameRoomGames
     end
     def participant_status(replay, participant, connected: true)
       return _('disconnected') unless connected
-      replay.state[:results].keys.any? { |name| same_user?(name, participant) } ? _('finished typing') : _('typing')
+      state = replay.state
+      player = replay.players.find { |name| same_user?(name, participant) }
+      return unless player
+      return _('finished typing') if state[:results].key?(player)
+      if (saving = state[:saving])
+        return saving[:checkpoints].key?(player) ? _('progress confirmed') : _('paused for saving')
+      end
+      _('typing') if state[:phase] == :active
     end
 
     def rule_sections
@@ -365,6 +403,8 @@ module GameRoomGames
     end
 
     private
+
+    def shared_outcome_winners(replay); replay.state.fetch(:winners, []); end
 
     def record_survival_score(state, result, actor, repository, batch)
       return if result['assisted'] || result['words'].zero?
@@ -404,6 +444,14 @@ module GameRoomGames
       options && options['variant'] == 'free' && options['text'] != 'own'
     end
 
+    def free_writing?(options)
+      options && options['variant'] == 'free' && options['text'] == 'own'
+    end
+
+    def remaining_word_help?(options)
+      options && options['variant'] != 'memory' && !free_writing?(options)
+    end
+
     def apply(state, data, actor)
       return false if state[:phase] == :finished || data['round'] != state[:round]
       return apply_save_action(state, data, actor) if ManiaPisaniaSaving::SAVE_ACTIONS.include?(data['action'])
@@ -417,6 +465,8 @@ module GameRoomGames
         return false unless scoring_version.nil? || scoring_version == Scoring::ACCURACY_ADJUSTED ||
           (Scoring::MULTIPLAYER_FREE_VERSIONS.include?(scoring_version) && multiplayer_free?(state))
         state[:round] += 1
+        state.delete(:resume_checkpoints)
+        state.delete(:resume_id)
         state[:scoring] = scoring_version
         state[:seed], state[:phase], state[:results] = data['seed'], :active, {}
       when 'text_part'
@@ -472,6 +522,7 @@ module GameRoomGames
     def finish_match(state)
       best = state[:scores].values.max
       winners = state[:players].select { |name| state[:scores][name] == best }
+      state[:winners] = winners
       state[:winner] = winners.first if winners.length == 1
       state[:draw] = winners.length != 1
       state[:phase] = :finished

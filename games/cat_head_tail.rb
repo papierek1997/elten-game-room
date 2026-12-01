@@ -1,4 +1,6 @@
 require_relative "base"
+require_relative "named_leader_draw"
+require_relative "public_event_replay"
 require_relative "../lib/cat_head_tail_strategy"
 
 GameRoomServerRandom.register('cat_head_tail', ['roll'])
@@ -8,11 +10,24 @@ require_relative "../lib/game_room_localization"
 module GameRoomGames
   using GameRoomLocalization::Translations
   class CatHeadTail < Base
+    include NamedLeaderDraw
+    include PublicEventReplay
+
+    def tournament_shared_leaders_result(replay, options:)
+      outcome = super
+      return outcome unless outcome[:draw]
+      leaders = final_draw_leaders(replay.state)
+      leaders.size == replay.players.size ? outcome : outcome.merge(winners: leaders, draw: false)
+    end
+
     def tournament_small_point_policy(options:)
       tournament_target_small_points(normalize_options(options).fetch('score_limit'))
     end
 
     def player_spatial_audio?; true; end
+    def session_history_capacity(options)
+      32_768 if normalize_options(options).fetch('score_limit') > 100
+    end
     def event_sound_cues(event:, before_replay:, after_replay:, history:, viewer:, random_variant:)
       action = event["action"].to_s
       entries = history
@@ -88,13 +103,8 @@ module GameRoomGames
       _("to %{limit} points") % { limit: normalize_options(options)["score_limit"] }
     end
 
-    def replay(session, events, repository)
-      players = repository.players_for(session)
-      state = initial_state(players, options_from_json(session["options"]))
-      accepted = []
-      history = [starting_history(players)]
-
-      events.each do |event|
+    def reduce_public_events(state, events, repository, session, _seen, history)
+      events.each_with_index do |event, index|
         break if state[:phase] == :finished
 
         actor = repository.actor_of(event, session)
@@ -108,12 +118,14 @@ module GameRoomGames
         else
           false
         end
-        accepted << event if applied
+        yield event, index if applied
       end
+    end
 
+    def public_replay_result(state, accepted, history)
       Replay.new(
         board: nil,
-        players: players,
+        players: state[:players],
         current_player: state[:current_player],
         winner: state[:winner],
         draw: state[:draw],
@@ -122,6 +134,7 @@ module GameRoomGames
         state: state
       )
     end
+    private :reduce_public_events, :public_replay_result
 
     def active_actors(replay)
       replay.current_player == nil ? [] : [replay.current_player]
@@ -218,7 +231,7 @@ module GameRoomGames
 
     def describe_event(event, repository, replay, viewer)
       event_id = repository.event_id(event)
-      entries = replay.history.select { |entry| entry.event_id.to_i == event_id.to_i }
+      entries = GameRoomSnapshot.history_for_event(replay.history, event_id)
       entries.empty? ? nil : entries.map(&:text)
     end
 
@@ -376,16 +389,19 @@ module GameRoomGames
         end
       end
       if state[:final_round] && same_user?(next_actor, active.first)
-        highest = active.map { |player| state[:scores].fetch(player) }.max
-        winners = active.select { |player| state[:scores][player] == highest }
-        state[:winner] = winners.first if winners.length == 1
-        state[:draw] = winners.length > 1
         state[:phase] = :finished
         state[:current_player] = nil
-        history << result_history(event_id: event_id, winner: state[:winner], draw: state[:draw])
+        record_leader_result(state, final_draw_leaders(state), event_id, history)
       else
         state[:current_player] = next_actor
       end
+    end
+
+    def final_draw_leaders(state)
+      active = tournament_remaining_players(state)
+      scores = state.fetch(:scores)
+      highest = active.map { |player| scores.fetch(player) }.max
+      active.select { |player| scores.fetch(player) == highest }
     end
 
     def parse_roll(value)

@@ -9,6 +9,18 @@ fixture = TwoPlayerTysiacFixture.new
 game = fixture.game
 assert(find_key(game, fixture.replay, 'Alice').message == 'There is no contract yet.', 'R invents a contract before bidding')
 fixture.deal
+auctions_built = 0
+game.define_singleton_method(:legal_bid_values) do |*arguments|
+  auctions_built += 1
+  super(*arguments)
+end
+bidder = fixture.replay.current_player
+bid_cards = game.surface_spec(fixture.replay, bidder).zones.first.cards
+assert(bid_cards.size > 1 && auctions_built == 1, 'Rendering the bidder rebuilt the same auction for every card')
+assert(bid_cards.all? { |card| card.choices.equal?(bid_cards.first.choices) }, 'Bid choices were copied for every card')
+assert(bid_cards.first.choices.map(&:value).include?(100), 'Initial bid missing')
+game.surface_spec(fixture.replay, 'Observer')
+assert(auctions_built == 1, 'A spectator constructed bids for a hand they cannot use')
 fixture.move({'kind'=>'command','action'=>'bid','bid'=>100})
 assert(find_key(game, fixture.replay, 'Observer').message == 'Bob: 100', 'R does not read the standing bid to an observer')
 fixture.move({'kind'=>'command','action'=>'bid','bid'=>'pass'})

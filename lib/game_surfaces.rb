@@ -411,6 +411,10 @@ module GameSurfaces
         spk = false
       end
       @last_focus_spoken = spk
+      # Some spectator/finished fields use their status as both the accessible
+      # name and the empty-list message (also read by the native arrow keys).
+      # Suppress only the duplicate prefix for this focus, not either property.
+      header = "" if @options.empty? && @empty_label && (header || @header) == @empty_label
       super(index, count, header, spk)
     end
 
@@ -800,6 +804,7 @@ module GameSurfaces
   end
 
   class CardTable
+    include CardChoiceCursor
     include CardSorting
     include CardActions
     include CardListRows
@@ -839,7 +844,8 @@ module GameSurfaces
         index, changed = restore_command_cursor(zone, cards, state, index, changed)
         index, changed = restore_leading_cursor(zone, cards, state, index, changed)
         @cursor_announcements[zone_id] = card_label(cards[index]) if changed
-        pending = changed || !same_epoch ? nil : remembered_choice(remembered_choices, zone_id, cards)
+        pending, cancelled = restore_choice_cursor(zone_id, state, remembered_choices[zone_id], cards, index, available: !changed && same_epoch)
+        @cursor_announcements[zone_id] = cancelled if cancelled
         labels = card_list_labels(zone, cards)
         header = zone.header.to_s
         if pending != nil
@@ -858,6 +864,7 @@ module GameSurfaces
         control.card_navigation_source = -> { navigation_hand_cards(zone_id) }
         control.card_navigation_offset = pending ? 0 : leading_rows(zone).length
         control.card_activation_tip = pending ? nil : zone.activation_tip
+        control.on(:move) { @closed_choices.delete(zone_id) }
         control.on(:select) do |params|
           select_card_row(zone_id, control, params.to_a[0].to_i)
         end
@@ -905,11 +912,7 @@ module GameSurfaces
           end
         else
           indices[zone_id] = pending[:card_index]
-          choices[zone_id] = {
-            "card_id" => card_id(pending[:card]),
-            "card_index" => pending[:card_index],
-            "choice_index" => @controls[index].index.to_i
-          }
+          choices[zone_id] = choice_snapshot(pending, @controls[index].index.to_i)
         end
         if zone.hand_order != nil
           cursors[zone_id] = CardHandCursor.snapshot(@cards.fetch(zone_id), zone.hand_order,
@@ -917,6 +920,7 @@ module GameSurfaces
         end
       end
       result = { "zones" => indices }
+      result['closed_card_choices'] = @closed_choices.dup unless @closed_choices.empty?
       result["selected_commands"] = selected_commands unless selected_commands.empty?
       result['selected_leading_rows'] = selected_leading unless selected_leading.empty?
       result["hand_cursors"] = cursors unless cursors.empty?
@@ -947,7 +951,8 @@ module GameSurfaces
         index, changed = restore_command_cursor(zone, next_cards, remembered, index, changed)
         index, changed = restore_leading_cursor(zone, next_cards, remembered, index, changed)
         same_epoch = remembered.fetch("hand_cursors", {}).fetch(zone_id, {})["epoch"] == zone.hand_epoch.to_s
-        pending = changed || !same_epoch ? nil : remembered_choice(remembered["card_choices"] || {}, zone_id, next_cards)
+        pending, cancelled = restore_choice_cursor(zone_id, remembered, remembered.dig('card_choices', zone_id),
+          next_cards, index, available: !changed && same_epoch)
         @pending_choices.delete(zone_id)
         @pending_choices[zone_id] = pending if pending
         control = @controls[field_index]
@@ -959,6 +964,7 @@ module GameSurfaces
         control.empty_label = zone.empty_label.to_s if control.respond_to?(:empty_label=)
         control.index = pending ? pending[:choice_index] : index + leading_rows(zone).length
         @cursor_announcements[zone_id] = card_label(next_cards[index]) if changed && !pending
+        @cursor_announcements[zone_id] = cancelled if cancelled
       end
       self
     end
@@ -1145,25 +1151,6 @@ module GameSurfaces
       true
     end
 
-    def remembered_choice(remembered, zone_id, cards)
-      return nil if !remembered.respond_to?(:key?)
-      value = remembered[zone_id]
-      value = remembered[zone_id.to_sym] if value == nil && zone_id.respond_to?(:to_sym)
-      return nil if !value.respond_to?(:[])
-
-      card_id_value = value["card_id"] || value[:card_id]
-      card_index = (value["card_index"] || value[:card_index]).to_i
-      card = cards[card_index]
-      card = cards.find { |candidate| card_id(candidate) == card_id_value.to_s } if card_id(card) != card_id_value.to_s
-      return nil if card == nil || card_choices(card).empty?
-
-      {
-        card: card,
-        card_index: cards.index(card),
-        choice_index: (value["choice_index"] || value[:choice_index]).to_i
-      }
-    end
-
     def choice_header(card)
       custom = if card.respond_to?(:choice_header)
         card.choice_header
@@ -1206,16 +1193,6 @@ module GameSurfaces
       end
 
       []
-    end
-
-    def choice_id(choice)
-      return choice.id.to_s if choice.respond_to?(:id)
-      if choice.respond_to?(:key?)
-        return choice["id"].to_s if choice.key?("id")
-        return choice[:id].to_s if choice.key?(:id)
-      end
-
-      ""
     end
 
     def choice_label(choice)

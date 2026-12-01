@@ -94,7 +94,7 @@ screen.send(:event_presenter).instance_variable_set(:@last_seen_activity_id, 0)
 screen.instance_variable_set(:@game_name, game_name)
 spoken = []
 screen.define_singleton_method(:speak) { |text, **_options| spoken << text }
-2.times { screen.send(:process_new_table_activity, nil) }
+2.times { screen.send(:process_new_table_activity) }
 assert(spoken == expected, "active-game speech is generic or duplicated")
 
 # A private room must keep the name inside its native log, not publish it.

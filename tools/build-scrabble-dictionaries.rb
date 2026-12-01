@@ -33,6 +33,7 @@ module GameRoomScrabbleDictionaries
         words << word if source[:alphabet].match?(word)
       end
       words.sort!.uniq!
+      raise "No playable words in #{source[:input]} (#{source[:language]})" if words.empty?
       chunks = words.each_slice(2048).to_a
       data = { "keys" => chunks.map(&:first), "blocks" => chunks.map { |chunk| Base64.strict_encode64(Zlib::Deflate.deflate(chunk.join("\n"), 9)) },
         "source" => source[:source], "source_sha256" => sha, "count" => words.length }

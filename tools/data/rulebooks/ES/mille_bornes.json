@@ -204,7 +204,7 @@
           "es": "- Acumular peligros permite añadir distintas averías a un coche ya detenido. Debe resolverlas todas antes de arrancar. No puede repetirse una avería que siga activa, y el rojo sigue requiriendo un coche en marcha."
         },
         {
-          "es": "- Reutilizar descartes crea un nuevo mazo con las cartas descartadas cuando se acaba el anterior. No recupera las cartas que se usaron para avanzar, reparar o atacar. Si nadie puede alcanzar exactamente las 1000 millas con las cartas de distancia que quedan, la ronda termina. Se cuentan los puntos conseguidos, sin la bonificación por completar el recorrido."
+          "es": "- Reutilizar descartes: cuando se acaba el mazo, se barajan los descartes para formar uno nuevo. Las cartas que ya se jugaron en la carretera no vuelven al mazo. La ronda termina si nadie puede llegar exactamente a 1000 millas con las cartas de distancia que quedan. También termina si todos los coches están parados, ninguno puede volver a arrancar y nadie puede jugar otra carta de protección. Se conservan los puntos conseguidos, pero nadie recibe la bonificación por completar el recorrido."
         },
         {
           "es": "- Puedes quitar las protecciones del mazo. No habrá protección permanente ni coup fourré; las reparaciones normales y el verde seguirán funcionando igual."

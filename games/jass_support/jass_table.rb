@@ -112,11 +112,19 @@ module GameRoomGames
     def bot_action_score(replay, actor, action, context: nil)
       state = replay.state
       if action['action'] == 'choose_trump'
-        hand = hand_for(state, actor).compact.map { |card| JassCards.decode(card) }
-        preferred = JassBot.bid(bids: trump_choices(state), hand: hand)
-        return action['choice'] == preferred.to_s ? 1 : 0
+        preferred = cached_card_bot_decision(replay, actor, :bid) do
+          hand = hand_for(state, actor).compact.map { |card| JassCards.decode(card) }
+          JassBot.bid(bids: trump_choices(state), hand: hand).to_s
+        end
+        return action['choice'] == preferred ? 1 : 0
       end
       return 0 unless action['kind'] == 'card'
+      preferred = cached_card_bot_decision(replay, actor, :play) { preferred_jass_play(replay, actor) }
+      preferred && action['card'] == preferred ? 1 : 0
+    end
+
+    private def preferred_jass_play(replay, actor)
+      state = replay.state
       legal = legal_cards(state, actor).map { |card| JassCards.decode(card) }
       seats, trump = state[:seats], state[:trump]
       units = seats.map { |player| unit_for(state, player) }
@@ -127,21 +135,17 @@ module GameRoomGames
       end
       policy = ->(cards, table, who, hand) { JassBot.play(legal_cards: cards, trick: table.map(&:last), trump: trump,
         hand: hand, partner_winning: allied.call(table, who)) }
-      preferred = policy.call(legal, current, seat, hand_for(state, actor).map { |card| JassCards.decode(card) })
-      revision = replay.accepted_events.size
-      unless @jass_bot_replay.equal?(replay) && @jass_bot_revision == revision && @jass_bot_actor == actor
-        played = GameRoomTrickForecast.public_plays(GameRoomParticipantDecisionEvents.for(replay), seats, JassCards::DECODED)
-        view = {seat: seat, units: units, hand: hand_for(state, actor).map { |card| JassCards.decode(card) },
-          counts: seats.map { |player| state[:hands][player].size }, played: played, trick: current, deck: JassRules::DECK}
-        @jass_bot_card = GameRoomTrickForecast.new(view,
-          legal: ->(hand, table, _who) { JassRules.legal(hand, table.map(&:last), trump) },
-          winner: ->(cards) { JassRules.settle_trick(cards, trump).first },
-          points: ->(cards, last) { JassRules.settle_trick(cards, trump, last: last).last }, policy: policy,
-          voided: ->(lead, card) { card.first != lead && card.first != trump }).choose(legal, preferred)
-        @jass_bot_replay, @jass_bot_revision, @jass_bot_actor = replay, revision, actor
-      end
-      preferred = @jass_bot_card
-      preferred && action['card'] == JassCards.encode(preferred) ? 1 : 0
+      hand = hand_for(state, actor).map { |card| JassCards.decode(card) }
+      preferred = policy.call(legal, current, seat, hand)
+      played = GameRoomTrickForecast.public_plays(GameRoomParticipantDecisionEvents.for(replay), seats, JassCards::DECODED)
+      view = {seat: seat, units: units, hand: hand, counts: seats.map { |player| state[:hands][player].size },
+        played: played, trick: current, deck: JassRules::DECK}
+      card = GameRoomTrickForecast.new(view,
+        legal: ->(cards, table, _who) { JassRules.legal(cards, table.map(&:last), trump) },
+        winner: ->(cards) { JassRules.settle_trick(cards, trump).first },
+        points: ->(cards, last) { JassRules.settle_trick(cards, trump, last: last).last }, policy: policy,
+        voided: ->(lead, card) { card.first != lead && card.first != trump }).choose(legal, preferred)
+      JassCards.encode(card) if card
     end
 
     def legal_actions(replay, actor, context: nil)
@@ -226,7 +230,7 @@ module GameRoomGames
       add_history(history, event, repository, :trump, round_information_text(state), actor: state[:current_player]) unless state[:private_cards]
     end
 
-    def private_dealing_applied(state, event, _session, repository, history)
+    def private_initial_hands_dealt(state, event, _session, repository, history)
       add_history(history, event, repository, :trump, round_information_text(state), actor: state[:current_player])
     end
 
@@ -281,6 +285,7 @@ module GameRoomGames
       end
 
       if repository && state[:units]
+        remember_scored_deal(state, event, repository)
         state[:units].each do |unit|
           name = GameRoomContent.utf8(unit_label(state, unit))
           add_history(history, event, repository, :round_result,

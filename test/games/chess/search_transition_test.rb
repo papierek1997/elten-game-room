@@ -9,6 +9,8 @@ random,checks = Random.new(1729),0
     normal,fast = env.fork,env.fork_for_search
     assert(normal.step(action)==fast.step_for_search(action),'Chess fast status differs from ordinary play')
     assert(normal.replay.state==fast.replay.state,'Chess fast transition differs from production state')
+    assert(fast.replay.accepted_events == [normal.replay.accepted_events.last.slice('id','actor','action','value')],
+      'Planning must keep the last move without copying the played match into every branch')
     assert(game.bot_tactical_actions(normal.replay)==game.bot_tactical_actions(fast.replay),'Fast branch lost the last recapture target') unless fast.finished?
     checks += 1
   end

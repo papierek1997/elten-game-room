@@ -14,6 +14,9 @@ module GameRoomDuckRacing
       "arithmetic" => 1_800, "race_question" => 1_500,
       "numbered_balls" => 1_100
     }.freeze
+    PAIR_WEIGHTS = Dice::SIDES.to_h do |sides|
+      [sides, (2..2*sides).to_h { |sum| [sum, sides - (sum - sides - 1).abs] }.freeze]
+    end.freeze
 
     module_function
 
@@ -61,27 +64,30 @@ module GameRoomDuckRacing
         own.fetch(:cards).each { |card| counts[card / 4 + 1] -= 1 }
         counts.reject { |_rank, count| count.zero? }
       else
-        (1..own.fetch(:die).fetch(:die_sides)).to_h { |value| [value, 1] }
+        PAIR_WEIGHTS.fetch(own.fetch(:die).fetch(:die_sides))
       end
       value_of = ->(rank, total) { cards && rank == 1 ? (total + 11 <= limit ? 11 : 1) : (cards ? [rank, 10].min : rank) }
       # Undecided opponents follow a neutral stopping model. Their unknown
       # cards are never read, and the expectation is not claimed to be exact.
-      unknown_draws = cards ? (1..13).to_h { |rank| [rank, 4] } : (1..6).to_h { |value| [value, 1] }
-      distributions = {}
-      distribution = lambda do |total|
-        next distributions[total] if distributions.key?(total)
-        next distributions[total] = {total => 1.0} if total >= threshold
+      unknown_cards = (1..13).to_h { |rank| [rank, 4] } if cards
+      distributions = Hash.new { |hash, sides| hash[sides] = {} }
+      distribution = lambda do |total, sides|
+        memo = distributions[sides]
+        next memo[total] if memo.key?(total)
+        next memo[total] = {total => 1.0} if total >= threshold
         result = Hash.new(0.0)
+        unknown_draws = cards ? unknown_cards : PAIR_WEIGHTS.fetch(sides)
+        count = unknown_draws.values.sum
         unknown_draws.each do |rank, weight|
-          distribution.call(total + value_of.call(rank, total)).each do |score, probability|
-            result[score] += probability * weight.fdiv(unknown_draws.values.sum)
+          distribution.call(total + value_of.call(rank, total), sides).each do |score, probability|
+            result[score] += probability * weight.fdiv(count)
           end
         end
-        distributions[total] = result
+        memo[total] = result
       end
       completed = view.fetch(:completed_totals, {})
       opponents = (view.fetch(:participants) - [seat]).map do |other|
-        completed.key?(other) ? {completed.fetch(other) => 1.0} : distribution.call(0)
+        completed.key?(other) ? {completed.fetch(other) => 1.0} : distribution.call(0, view.fetch(:die_sides, {}).fetch(other, 6))
       end
       utility = lambda do |total|
         gain = -[total - limit, 0].max.to_f
@@ -105,15 +111,16 @@ module GameRoomDuckRacing
         gain
       end
       values = {}
+      draw_count = draws.values.sum
       best = lambda do |total|
         next values[total] if values.key?(total)
         stand = utility.call(total)
         next values[total] = stand if total >= limit
-        roll = draws.sum { |rank, weight| weight * best.call(total + value_of.call(rank, total)) }.fdiv(draws.values.sum)
+        roll = draws.sum { |rank, weight| weight * best.call(total + value_of.call(rank, total)) }.fdiv(draw_count)
         values[total] = [stand, roll].max
       end
       total = own.fetch(:total)
-      roll = draws.sum { |rank, weight| weight * best.call(total + value_of.call(rank, total)) }.fdiv(draws.values.sum)
+      roll = draws.sum { |rank, weight| weight * best.call(total + value_of.call(rank, total)) }.fdiv(draw_count)
       roll > utility.call(total) + 1e-9
     end
     private_class_method :ceiling_decision
@@ -167,11 +174,20 @@ module GameRoomDuckRacing
       # the visible stimulus again, never a leaked hidden correct answer.
       error_percent = view[:type] == "arithmetic" ? 10 : 4
       if view[:own].fetch(:attempts).empty? && random.rand(100) < error_percent
-        answer += (random.rand(3) + 1) * (random.rand(2).zero? ? -1 : 1)
+        answer = mistyped_answer(answer, (random.rand(3) + 1) * (random.rand(2).zero? ? -1 : 1))
       end
       {kind: :answer, value: answer}
     end
     private_class_method :answer_question
+
+    # A human's field accepts digits only and submits on the last digit. If
+    # the small slip crosses that width, make the same slip inwards instead.
+    def mistyped_answer(answer, offset)
+      ceiling = 10**answer.to_s.length
+      floor = answer < 10 ? 0 : ceiling / 10
+      value = answer + offset
+      value.between?(floor, ceiling - 1) ? value : answer - offset
+    end
 
     # At most twelve visible balls. Dynamic programming maximises the final
     # score difference against the opponent without exponential tree growth.

@@ -106,4 +106,35 @@ f.now = f.replay.state[:resume_at]
 f.automatic
 check.call(f.replay.current_player == 'Bob', 'mid-round removal double-advanced chooser')
 f.assert_roster(%w[Bob Carol Dave])
+
+# A question belongs to its own roster. Losing a seat must not change its
+# old result, the observer's history cursor key, or announce the totals twice.
+%w[Alice Carol].each do |departing|
+  f=build.call
+  f.automatic
+  choose.call(f)
+  f.automatic
+  f.players.each_with_index{|who,i|answer.call(f,who,i.even?)}
+  finish_question.call(f)
+  event=f.events.last
+  id=event.fetch('id')
+  viewers=f.players+['Watcher']
+  lines=->(who,row){f.game.history_entries_for_display(f.replay,who).select{|e|e.kind==:answer_result && e.event_id==row}.map{|e|[e.key,e.text]}}
+  before=viewers.to_h{|who|[who,lines.call(who,id)]}
+  check.call(before.values.all?{|rows|rows.size==1},'Four players must each hear one summary')
+  f.eliminate(departing)
+  f.now=f.replay.state[:resume_at]
+  f.automatic
+  active=f.players-[departing]
+  active.each_with_index{|who,i|answer.call(f,who,i.zero?)}
+  finish_question.call(f)
+  viewers.each do |who|
+    check.call(lines.call(who,id)==before.fetch(who),'Earlier answers changed after an elimination')
+    described=f.game.describe_event(event,f.repository,f.replay,who)
+    check.call(described.drop(1)==before.fetch(who).map(&:last),'Old answer announced twice')
+    rows=lines.call(who,f.events.last.fetch('id'))
+    check.call(rows.size==3 && rows.none?{|_,s|s.include?('2 answered')},'New question did not name the remaining three players')
+  end
+  f.assert_cold
+end
 puts 'Quiz tournament elimination: chooser/answers, original score bits, cleanup, checkpoints and natural finish OK'

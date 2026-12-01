@@ -109,8 +109,11 @@ module GameRoomAudioBall
       @point_audio.point(scores, viewer: viewer, winner: winner, score_text: score_text, goal_at: goal_at)
       @presents_point = @point_audio.presents_point
       parts = []
-      if set_finished
-        parts << if viewer == nil
+      winning_pair = yield if viewer.nil? && (set_finished || finished) && block_given?
+      if set_finished && !(winning_pair && finished)
+        parts << if winning_pair
+          GameRoomContent.utf8(_("Team %{players} wins the set.")) % {players: winning_pair}
+        elsif viewer == nil
           GameRoomContent.utf8(_("Player %{player} wins the set.")) % {player: winner + 1}
         else
           winner == viewer ? _("You win the set.") : _("You lose the set.")
@@ -121,7 +124,9 @@ module GameRoomAudioBall
         parts << GameRoomContent.utf8(_("Sets: %{own} to %{opponent}.")) % {own: ordered_sets[0], opponent: ordered_sets[1]}
       end
       if finished
-        parts << if viewer == nil
+        parts << if winning_pair
+          GameRoomContent.utf8(_("Team %{players} wins the match.")) % {players: winning_pair}
+        elsif viewer == nil
           GameRoomContent.utf8(_("Player %{player} wins the match.")) % {player: winner + 1}
         else
           winner == viewer ? _("You win the match.") : _("You lose the match.")
@@ -197,6 +202,7 @@ module GameRoomAudioBall
     end
 
     def silence
+      return unless @flight || @cue_name
       @sounds.each_value { |sound| sound.pause if sound.playing? }
       @flight = nil
       @cue_name = nil
@@ -222,11 +228,9 @@ module GameRoomAudioBall
     end
 
     def stop_flight
-      SHOTS.each_key do |role|
-        name = @pack[role]
-        sound = @sounds[name]
-        sound.pause if sound && sound.playing?
-      end
+      return unless @flight
+      sound = @sounds[@flight.first]
+      sound.pause if sound && sound.playing?
       @flight = nil
     end
 

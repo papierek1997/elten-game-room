@@ -77,6 +77,22 @@ module GameRoomGames
       (winners.empty? ? legal : winners).min_by { |card| cost(card) }
     end
 
+    def misere_play_score(card, trick, closes_trick:, last_trick:)
+      cards = trick + [card]
+      winner = FrenchTarotTrick.winner(cards)
+      unless closes_trick
+        # A regular card already beaten by the lead cannot subsequently win.
+        # Keeping the Fool costs four points even if another player takes it.
+        return 100 if card.first == :excuse && !last_trick
+        return (winner == trick.size ? -100 : 100) + cost(card)
+      end
+
+      # On the last seat the penalty is known, including the Fool's compensation.
+      # Prefer unloading a dangerous card only when the immediate cost is equal.
+      penalty = FrenchTarotScoring.misere_penalties(cards, winner: winner, last: last_trick).last
+      -penalty * 128 + cost(card)
+    end
+
     def cost(card)
       suit, rank = card
       return 100 if FrenchTarotScoring.oudler?(card)

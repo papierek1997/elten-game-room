@@ -163,7 +163,7 @@ class DuckAnswerSoundsTest
     service = GameRoomEventPresenter.new(game: -> { h.game }, repository: -> { h.repository },
       program: -> { program }, viewer: -> { viewer }, client: -> { nil }, surface_state: -> { {} },
       clock: -> { program.now_ms / 1000.0 }, covered: -> { false }, speech: ->(_text) {},
-      trace: ->(*_args, **_options) {}, history_changed: ->(*_args) {}, session_changed: -> {})
+      trace: ->(*_args, **_options) {}, session_changed: -> {})
     service.process_new_events(h.replay, session: h.session)
     [service, program]
   end

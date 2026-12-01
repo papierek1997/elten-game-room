@@ -98,7 +98,7 @@ module GameRoomDuckRacing
       @deferred_wait = nil
       @replay, @seat = replay, replay.players.index { |name| same?(name, viewer) }
       @seat = nil if @seat && GameRoomParticipants.bot?(replay.players[@seat])
-      incoming = roster_matches?(replay) ? identity_for(replay) : nil
+      incoming = roster_matches?(replay) && !Session.unverified_quiz?(replay.state) ? identity_for(replay) : nil
       if incoming != @identity
         clear_attempt
         @identity = incoming
@@ -222,6 +222,10 @@ module GameRoomDuckRacing
       end
     end
 
+    def failure_message(replay, viewer)
+      @technical_error if @technical_error && valid_replay?(replay, viewer) && @identity == identity_for(replay)
+    end
+
     def shortcuts(replay, viewer)
       return [] unless view_matches?(replay, viewer) && realtime? && @realtime.active?
       @realtime.projection.matches?(replay) ? @realtime.projection.shortcuts(viewer) : []
@@ -292,7 +296,7 @@ module GameRoomDuckRacing
               if advance_preparation
                 now = elapsed_ms
                 changed = @trace.tick(at: now)
-                @audio&.play(ChallengeEngine.stimulus(@trace.state, seat: @seat))
+                sync_attempt_audio
                 @audio&.step(now)
                 consume_input unless @technical_error || @preparation || background || covered?
               else
@@ -379,14 +383,19 @@ module GameRoomDuckRacing
     private
 
     def prepare_resources
-      @resources = @game.resources_for(@replay.state[:options])
-      if @resources[:fingerprint] != @replay.state[:fingerprint]
-        technical_failure(_('The installed word or question sets do not match this table. The challenge will be cancelled.'))
-      else
-        @ready = participant? && !presentation_busy? && (!practicing? || practice_ready?)
+      @resources = {}
+      if @challenge[:kind] == 'quiz'
+        @resources = @game.resources_for(@replay.state[:options])
+        return question_set_failure unless QuestionSets.matching?(@resources, @replay.state[:fingerprint])
       end
+      @ready = participant? && !presentation_busy? && (!practicing? || practice_ready?)
     rescue QuestionSets::Unavailable, IOError, SystemCallError => error
-      technical_failure(_('The challenge resources could not be loaded. The challenge will be cancelled.'), error)
+      question_set_failure(error)
+    end
+
+    def question_set_failure(error = nil)
+      technical_failure(_('Your question sets do not match this race. The quiz will be cancelled.'), error,
+        observer_message: _('Your question sets do not match this race. You cannot follow this quiz.'))
     end
 
     def ensure_attempt
@@ -419,7 +428,7 @@ module GameRoomDuckRacing
           begin_preparation
         end
         @audio = build_audio(clock_ms: -> { elapsed_ms }) if AudioChallenges::TYPES.value?(@challenge[:kind])
-        @audio&.play(ChallengeEngine.stimulus(@trace.state, seat: @seat))
+        sync_attempt_audio
         queue_finished_trace
       end
       @view_dirty = true
@@ -517,6 +526,17 @@ module GameRoomDuckRacing
           preview_sound(sound: :audio_ball, tone: lane) if lane
         end
       end
+    end
+
+    # The model assigns a new ID to each melody, replay or target. Keep the
+    # private cue copy at this boundary, but build it once per change, not on
+    # every frame. A transition to nil still stops obsolete playback.
+    def sync_attempt_audio
+      return unless @audio
+      id = ChallengeEngine.stimulus_id(@trace.state, seat: @seat)
+      return if id == @presented_playback_id
+      @presented_playback_id = id
+      @audio.play(ChallengeEngine.stimulus(@trace.state, seat: @seat))
     end
 
     def build_audio(clock_ms:, memory: false, challenge_id: @challenge[:id])
@@ -652,7 +672,7 @@ module GameRoomDuckRacing
             score = ChallengeEngine.view(@trace.state, seat: @seat).fetch(:own).fetch(:last_target_score)
             @audio.shot(pan: (input[:value] - 5) / 4.0, announcement: ChallengePresentation.shot_quality(score))
           end
-          @audio&.play(ChallengeEngine.stimulus(@trace.state, seat: @seat))
+          sync_attempt_audio
         elsif shared? && @inputs.length < INPUT_LIMIT
           candidate = copy(@replay.state[:round][:engine])
           now = sequential_ms
@@ -770,9 +790,9 @@ module GameRoomDuckRacing
       @presented_surface, @presented_view = @surface, @view
     end
 
-    def technical_failure(message, error = nil)
+    def technical_failure(message, error = nil, observer_message: nil)
       return if @technical_error || @closed
-      @technical_error = true
+      @technical_error = participant? ? message : (observer_message || _('You cannot follow this challenge on this device.'))
       @ready = false
       @audio&.close
       @preview_audio&.close
@@ -781,7 +801,7 @@ module GameRoomDuckRacing
       @inputs.clear
       @cancel_request = request('cancel').merge('reason' => 'technical') if participant?
       @refresh = true
-      announce(message)
+      announce(@technical_error)
       if error && defined?(Log)
         Log.warning("Power Games Duck Racing challenge failed: #{error.class}: #{error.message}")
       end
@@ -815,6 +835,7 @@ module GameRoomDuckRacing
       @preparation_audio&.close
       @preparation_audio = nil
       @audio = @trace = @watch_view = @view = @origin_ms = nil
+      @presented_playback_id = nil
       @report_question = nil
       @preparation = nil
       @presented_surface = @presented_view = nil

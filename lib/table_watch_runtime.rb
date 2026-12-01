@@ -102,18 +102,7 @@ module GameRoomTableWatchRuntime
     @table_watch_receipt_writer&.tick
     if (!GameRoomClock.server_available? || GameRoomClock.synchronized?) && defined?(EltenAPI::NotificationService) && EltenAPI::NotificationService.respond_to?(:active_notifications)
       GameRoomTableWatch::Timing.measure(:list_cleanup) do
-        ids = nil
-        EltenAPI::NotificationService.active_notifications.each do |row|
-          next unless row.cat.to_s == "app" && row.app_uuid.to_s.casecmp?(server_app_uuid.to_s)
-          notification = Programs.app_notification_from(row)
-          next unless notification.type.to_s == GameRoomTableWatch::TYPE
-          next if receiver.visible?(notification) || @table_watch_pruned[row.id.to_i]
-          @table_watch_pruned[row.id.to_i] = true
-          (ids ||= []) << row.id.to_i
-        end
-        # Only this new type; never change the deferred invitation expiration.
-        EltenAPI::NotificationService.revoke_active_notifications(ids) if ids
-        @table_watch_pruned.shift while @table_watch_pruned.size > 2048
+        prune_expired_table_notices(receiver, EltenAPI::NotificationService)
       end
     end
   rescue StandardError => error
@@ -156,6 +145,27 @@ module GameRoomTableWatchRuntime
   end
 
   private
+
+  def prune_expired_table_notices(receiver, service)
+    ids = nil
+    uuid = server_app_uuid.to_s
+    service.active_notifications.each do |row|
+      next unless row.cat.to_s == "app" && uuid.casecmp?(row.app_uuid.to_s)
+      # Some tournament notices stay forever: do not expand their metadata.
+      payload = row.payload
+      type = payload.is_a?(Hash) ? (payload["type"] || payload[:type]) : nil
+      next unless (type || row.alert).to_s == GameRoomTableWatch::TYPE
+      id = row.id.to_i
+      next if @table_watch_pruned[id] || receiver.visible?(Programs.app_notification_from(row))
+      (ids ||= []) << id
+    end
+    # On a session change the native service can refuse without raising.
+    # Remember only actual dismissals so the next normal tick can retry.
+    if ids && service.revoke_active_notifications(ids)
+      ids.each { |id| @table_watch_pruned[id] = true }
+    end
+    @table_watch_pruned.shift while @table_watch_pruned.size > 2048
+  end
 
   def drain_table_watch_preferences(receiver)
     return unless @table_watch_loader && (result = @table_watch_loader.take)

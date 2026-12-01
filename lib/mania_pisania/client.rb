@@ -51,7 +51,7 @@ module GameRoomTyping
     end
     def background_progress?; true; end
     def update_table_control(session)
-      @restored_session = session['__event_id_base'].to_i > 0
+      @restored_through = session['__event_id_base'].to_i
     end
     def refresh_due?; @ranking_waiting == true && !covered?; end
     def action(_selection, _replay, _viewer); false; end
@@ -79,12 +79,7 @@ module GameRoomTyping
     def context_data
       return {'typing_save_action' => @save_action} if @save_action
       if @replay&.state&.[](:saving) && @practice&.paused? && @replay.players.length > 1 && !@result_confirmed && !@checkpoint_error
-        checkpoint = @practice.snapshot
-        # Reject an oversized atomic move here, not in GameScreen's planner.
-        # This leaves the local pause intact and the host's cancel button usable.
-        GameRoomActionPayload.commands(@game.id, {'action' => 'checkpoint', 'round' => @round,
-          'save_id' => @replay.state[:saving][:id], 'checkpoint' => checkpoint})
-        return {'typing_checkpoint' => checkpoint}
+        return checkpoint_context(@replay.state[:saving])
       end
       if @shared_text_parts && shared_text_pending?(@replay)
         state = @replay.state
@@ -103,13 +98,10 @@ module GameRoomTyping
     def before_wait(replay, viewer)
       @viewer ||= viewer
       @replay = replay
-      if @restored_session && !@restore_boundary_recorded
-        @restore_round = replay.state[:round] if replay.state[:phase] == :active
-        @restore_boundary_recorded = true
-      end
-      if @restored_session && replay.state[:saving] && @viewer.to_s.casecmp?(replay.state[:owner].to_s) && !@restore_resume_requested
+      saving = replay.state[:saving]
+      if saving && archived_event?(saving[:event_id]) && @viewer.to_s.casecmp?(replay.state[:owner].to_s) && !@restore_resume_requested
         @restore_resume_requested = true
-        queue_save_action('save_resume', replay.state[:saving][:id])
+        queue_save_action('save_resume', saving[:id])
       end
       if replay.state[:phase] == :setup && SharedText.required?(replay.state[:options], replay.players, owner: replay.state[:owner]) && !replay.state[:shared_text]
         prepare_shared_text(replay) if shared_text_pending?(replay)
@@ -134,7 +126,7 @@ module GameRoomTyping
         @word_bank = WordBank.for_options(options)
       end
       return if covered? && options['variant'] == 'free' && %w[local pasted].include?(options['text']) &&
-        !replay.state[:shared_text] && !(@restored_session && @restore_round == replay.state[:round])
+        !replay.state[:shared_text] && !archived_event?(replay.round_timing&.first)
 
       start_round(replay, viewer, options)
     rescue TextSelection::Unavailable
@@ -155,14 +147,15 @@ module GameRoomTyping
       @practice = nil
       text_id = "builtin:#{options['text']}"
       shared = replay.state[:shared_text]
-      restoring = @restored_session && @restore_round == replay.state[:round] && !@restored_round_loaded
+      restoring = archived_event?(replay.round_timing&.first) && !@restored_round_loaded
       @restored_private_data = nil unless restoring
       restored = restored_checkpoint(replay, viewer) if restoring
       private_source = @restored_private_data && @restored_private_data['source']
       private_source = private_source.merge('id' => @restored_private_data['text_id']) if private_source
       shared ||= private_source
       @shared_text_parts = nil if shared
-      selected = TextSelection.resolve(options, @library) if !shared && TextSelection.descriptor(options)
+      document = nil
+      selected = TextSelection.resolve(options, @library) { |verified| document = verified } if !shared && TextSelection.descriptor(options)
       if selected
         shared = selected
       elsif !shared && options['variant'] == 'free' && TextSelection.descriptor(options)
@@ -181,10 +174,11 @@ module GameRoomTyping
         text = @library.fetch(text_id)
         cancelled = true
       end
-      @translator = LibLouis.discover(program: @program) if options['input'] != 'keyboard'
+      @translator ||= LibLouis.discover(program: @program) if options['input'] != 'keyboard'
       progress = replay.players.length == 1 ? @library.progress_for(text_id).slice('position') : {}
-      if text && progress['position'].to_i >= Document.new(text['text']).tokens.length
-        progress = {}
+      if text && options['variant'] == 'free'
+        document ||= Document.new(text.fetch('text'))
+        progress = {} if progress['position'].to_i >= document.tokens.length
       end
       @round = replay.state[:round]
       @focus_round = @round
@@ -193,11 +187,15 @@ module GameRoomTyping
         @music = SurvivalMusic.new(@program, difficulty: options.fetch('difficulty', 'easy'), settings: @settings)
       end
       @practice = Practice.new(options: options, word_bank: @word_bank, seed: replay.state[:seed],
-        multiplayer: replay.players.length > 1, text: text && text['text'], text_id: text_id,
+        multiplayer: replay.players.length > 1, text: document, text_id: text_id,
         progress: progress, translator: @translator, table: restored && restored['table'] != 'custom' ? restored['table'] : @settings['braille_table'], clock: @clock,
         recording_seconds: @music&.duration)
       @source_item = text && {'title' => text['title'], 'text' => text['text']}
-      restored ? @practice.restore(restored) : @practice.start
+      if restored
+        @practice.restore(restored, written_text: @restored_private_data&.[]('written_text'), paused: !!replay.state[:saving])
+      else
+        @practice.start
+      end
       @restored_round_loaded = true if restoring
       @practice.finish if cancelled
       synchronize_save_pause
@@ -324,8 +322,13 @@ module GameRoomTyping
       if replay.players.length == 1
         raise ArgumentError, _('Typing has not started.') unless @practice
         @checkpoint_vault ||= context.hidden_submissions
+        payload = {'format' => 1, 'checkpoint' => @practice.snapshot, 'source' => @source_item, 'text_id' => @practice.text_id}
+        if (written = @practice.completed_writing)
+          raise ArgumentError, _('The typing checkpoint is too large or invalid.') unless TextLibrary.valid_written_text?(written)
+          payload['written_text'] = written
+        end
         @checkpoint_vault.prepare(session_id: context.session_id, round_id: "mania-save:#{replay.state[:round]}",
-          user: @viewer, payload: {'format' => 1, 'checkpoint' => @practice.snapshot, 'source' => @source_item, 'text_id' => @practice.text_id})
+          user: @viewer, payload: payload)
       end
       @save_requested = true
       @checkpoint_error = false
@@ -367,6 +370,7 @@ module GameRoomTyping
       save, cancel = Button.new(_('Save')), Button.new(_('Cancel'))
       form = GameRoomUI::Form.new([table, speech, sounds, volume, echo, texts, save, cancel], program: @program, quiet: true)
       form.accept_button, form.cancel_button = save, cancel
+      saved = false
       texts.on(:press) { choose_text(select: false); texts.focus }
       save.on(:press) do
         translator = nil
@@ -386,6 +390,7 @@ module GameRoomTyping
             'music_volume' => 100 - volume.index, 'typing_echo' => Settings::ECHO_MODES.fetch(echo.index))
           @practice&.select_braille_table(value) if table_changed
           @music&.update_volume
+          saved = true
           form.resume
         rescue BrailleUnavailable, Fiddle::DLError => exception
           alert(_('Braille is unavailable: %{reason}') % {reason: GameRoomContent.utf8(exception.message)})
@@ -397,6 +402,7 @@ module GameRoomTyping
       end
       cancel.on(:press) { form.resume }
       form.wait
+      saved
     end
 
     def close
@@ -406,6 +412,8 @@ module GameRoomTyping
       detach_view
       @music&.close
       @music = nil
+      @translator&.close
+      @translator = nil
       save_progress
     end
 
@@ -518,6 +526,29 @@ module GameRoomTyping
       @checkpoint_vault ||= HiddenSubmissions::Vault.new(HiddenSubmissions::ProgramStorage.new(@program))
     end
 
+    def checkpoint_context(saving)
+      player = @replay.players.find { |name| name.casecmp?(@viewer) }
+      return {} unless player && !saving[:checkpoints].key?(player)
+      scope = {'session_id' => @session_id, 'round' => @round, 'save_id' => saving[:id], 'actor' => player}
+      unless @checkpoint_scope == scope
+        limits = @transport&.game_action_limits(@table_id)
+        return {} if @transport && !(limits && limits.key?('max_stack_entry_bytes') && limits.key?('max_stack_entries'))
+        @checkpoint_delivery = Checkpoint.delivery(@practice.snapshot, game_id: @game.id, round: @round,
+          save_id: saving[:id], packet: {session_id: @session_id, actor: player}, limits: limits)
+        @checkpoint_scope = scope.freeze
+      end
+      first = @checkpoint_delivery.first
+      index = first.key?('part') ? SharedText.next_index(saving.dig(:parts, player), first['part']) : 0
+      piece = @checkpoint_delivery[index]
+      piece ? {'typing_checkpoint' => @checkpoint_scope.merge(piece)} : {}
+    end
+
+    # A returning client may first see a round that began after the save.
+    # The accepted start event, not the first snapshot we see, is the boundary.
+    def archived_event?(event_id)
+      event_id.to_i.between?(1, @restored_through.to_i)
+    end
+
     def restored_checkpoint(replay, viewer)
       return nil unless replay.state[:phase] == :active
       if replay.players.length == 1
@@ -526,14 +557,18 @@ module GameRoomTyping
         raise ArgumentError, _('The restored private typing progress is unavailable.') unless @restored_private_data
         @restored_private_data['checkpoint']
       else
-        saved = replay.state[:saving]&.[](:checkpoints) || replay.state[:resume_checkpoints] || {}
-        saved.find { |name, _checkpoint| name.casecmp?(viewer) }&.last
+        [replay.state.dig(:saving, :checkpoints), replay.state[:resume_checkpoints]].compact.each do |saved|
+          prior = saved.find { |name, _checkpoint| name.casecmp?(viewer) }
+          return prior.last if prior
+        end
+        nil
       end
     end
 
     def synchronize_save_pause
       return unless @replay
       saving = @replay.state[:saving]
+      @checkpoint_scope = @checkpoint_delivery = nil unless saving
       @save_action = nil if saving && @save_action && @save_action['action'] == 'save_begin' && @save_action['save_id'] == saving[:id]
       if !saving && @save_action && %w[save_cancel save_resume].include?(@save_action['action'])
         @save_action = nil

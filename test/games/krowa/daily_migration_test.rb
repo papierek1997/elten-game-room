@@ -8,7 +8,8 @@ dates.each { |date| table.insert('day_key' => date.delete('-').to_i, 'status' =>
 store = GameRoomGames::KrowaServerStore.new(server_tables: tables, bank: Object.new, user: 'Alice')
 2.times { assert(store.synchronize_daily([dates.first, dates[500], dates.last]), 'existing migration failed') }
 assert(table.rows.length == 1101, 'migration duplicated a day outside first page')
-assert(table.queries.any? { |query| query[:offset] == 1000 && query[:order] == [['__id', 'asc']] }, 'migration did not traverse stable ordered pages')
+assert(table.queries.size == 2 && table.queries.all? { |query| query.dig(:where, 'day_key', 'in') == [dates.first, dates[500], dates.last].map { |d| d.delete('-').to_i } },
+  'Three previously opened dates caused a scan of unrelated server history')
 fresh = Array.new(601) { |index| (Date.new(2026, 1, 1) + index).strftime('%Y-%m-%d') }
 assert(store.synchronize_daily(fresh), 'long local migration failed')
 assert(fresh.all? { |date| table.rows.any? { |row| row['day_key'] == date.delete('-').to_i } }, 'local migration silently discarded older dates')

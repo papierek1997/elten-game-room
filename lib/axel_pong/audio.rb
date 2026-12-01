@@ -84,7 +84,8 @@ module GameRoomPong
       now = @clock.call
       if gain('pong_goal') <= 0
         clear_announcements
-        @sounds.each_value(&:pause)
+        @levels.each_key { |name| @sounds[name].pause if @sounds[name]&.playing? }
+        @levels.clear
         return
       end
       if @crowd_result && now >= @crowd_result[0]
@@ -92,9 +93,7 @@ module GameRoomPong
         @crowd_result = nil
       end
       retire_announcements(now)
-      @levels.each do |name, level|
-        apply_mix(name, @pans[name], level) if @sounds[name]&.playing?
-      end
+      remix_playing { |name, level| apply_mix(name, @pans[name], level) }
       advance_score_queue(now)
     end
 
@@ -124,7 +123,9 @@ module GameRoomPong
     end
 
     def suspend
+      return if @effects_suspended
       @sounds.each { |name, sound| sound.pause unless ANNOUNCEMENTS.include?(name) }
+      @effects_suspended = true
     end
 
     def close
@@ -208,13 +209,15 @@ module GameRoomPong
     end
 
     def update_movement_cues(snapshot, viewer)
-      @movement_cue_sources.each do |name, source|
-        next unless @sounds[name]&.playing?
-        next if source == nil
-        pan, = spatial(snapshot['p'][viewer], snapshot['p'][source],
-          court_side(snapshot, source) * 20, court_side(snapshot, viewer))
-        @pans[name] = pan
-        apply_mix(name, pan, @levels[name])
+      @movement_cue_sources.delete_if do |name, source|
+        playing = source && @levels.key?(name) && @sounds[name]&.playing?
+        if playing
+          pan, = spatial(snapshot['p'][viewer], snapshot['p'][source],
+            court_side(snapshot, source) * 20, court_side(snapshot, viewer))
+          @pans[name] = pan
+          apply_mix(name, pan, @levels[name])
+        end
+        !playing
       end
     end
 
@@ -316,17 +319,20 @@ module GameRoomPong
       sound.frequency = @frequencies[name] * pitch
       sound.position = 0
       sound.play
+      @effects_suspended = false unless ANNOUNCEMENTS.include?(name)
       sound
     end
 
     def loop_sound(name, pan: 0, level:)
       sound = @sounds[name]
       return unless sound
-      @pans[name], @levels[name] = pan, level
       audible_level = apply_mix(name, pan, level)
       if audible_level > 0
+        @pans[name], @levels[name] = pan, level
         sound.play unless sound.playing?
+        @effects_suspended = false
       else
+        @levels.delete(name)
         sound.pause if sound.playing?
       end
     end

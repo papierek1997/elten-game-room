@@ -38,10 +38,19 @@ module GameRoomBilliards
       end
     end
 
-    def ruling(state)
-      ruling = state[:ruling]
+    def break_reason(discipline)
+      case discipline
+      when 'blackball' then _('Fewer than two object balls crossed the centre line on the break.')
+      when 'pyramid' then _('Without a pot, three object balls must reach cushions, or two must reach cushions and an object ball must cross the centre line.')
+      when 'straight' then _('The opening break did not meet the cushion requirement.')
+      else _('Not enough balls reached cushions on the break.')
+      end
+    end
+
+    def ruling(state, decision: state[:ruling], warnings: true)
+      ruling = decision
       foul = {scratch: _('Cue ball pocketed.'), wrong_first: _('Wrong ball first.'), no_contact: _('No object ball was hit.'),
-        no_rail: _('No cushion contact after the object ball.'), break_spread: _('Not enough balls reached cushions on the break.'),
+        no_rail: _('No cushion contact after the object ball.'), break_spread: break_reason(state[:options]['discipline']),
         three_ball_break: _('The break did not satisfy the three-ball rule.'), early_eight: _('The 8-ball was pocketed incorrectly.'),
         wrong_pot: _('A ball that was not on was pocketed.'), push: _('Push stroke.'), free_ball_snooker: _('The free ball snookered the opponent.'),
         head_string: _('Illegal direct contact behind the head string.'),
@@ -74,8 +83,8 @@ module GameRoomBilliards
         parts << _('Point penalty: %{points}.') % {points: -ruling[:points]}
       end
       parts << _('Foul and a Miss.') if ruling[:miss]
-      parts << _('Two consecutive fouls: another foul carries the discipline\'s three-foul penalty.') if state[:fouls]&.include?(2) && ruling[:notice] != :two_fouls
-      parts << _('Warning: another miss from this restored open position loses the frame.') if state[:miss_chain] == 2
+      parts << _('Two consecutive fouls: another foul carries the discipline\'s three-foul penalty.') if warnings && state[:fouls]&.include?(2) && ruling[:notice] != :two_fouls
+      parts << _('Warning: another miss from this restored open position loses the frame.') if warnings && state[:miss_chain] == 2
       parts << _('Free ball available.') if state[:free_ball]
       parts << _('P: choose the decision.') unless state[:choices].empty?
       GameRoomContent.utf8(parts.join(' '))

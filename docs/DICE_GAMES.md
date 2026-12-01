@@ -159,3 +159,11 @@ Regressions: `test/games/five_dice/shared_sounds_test.rb`,
 `score_sounds_playback_test.rb` and `feedback_contract_test.rb` in the same
 directory. Also run the three games' model contracts and the affected native,
 localization and rulebook checks. A names-only test does not prove playback.
+
+For end-of-match feedback, distinguish one winner, several winners ahead of
+other players, and a draw of everyone. The sheet, history and cue recipients
+must agree. Observers do not get a victory or defeat cue. Games using
+`SharedWins` supply the actual winners of their own rules: for example Bingo's
+final winning tickets, not the players who collected the most earlier awards.
+See the [three-seat score-sheet test](../test/games/five_dice/shared_win_test.rb)
+and [Bingo final award](../test/games/bingo/final_award_test.rb).

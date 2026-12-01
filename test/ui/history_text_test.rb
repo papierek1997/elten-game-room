@@ -75,8 +75,8 @@ view.replace_entries(texts)
 view.entry_index = 2
 selection = [view.index, view.check]
 normalizations = 0
-normalize = GameRoomContent.method(:utf8)
-GameRoomContent.define_singleton_method(:utf8) { |value| normalizations += 1; normalize.call(value) }
+normalize = GameRoomContent.method(:history_entry_text)
+GameRoomContent.define_singleton_method(:history_entry_text) { |value| normalizations += 1; normalize.call(value) }
 view.replace_entries(texts.map(&:dup))
 assert(normalizations.zero? && [view.index, view.check] == selection, 'unchanged normalized entries rebuilt history')
 texts[0].replace('corrected earlier')
@@ -86,5 +86,53 @@ texts[0].replace('changed again outside view')
 assert(view.items.first == 'corrected earlier', 'history retained caller-owned text')
 view.replace_entries(["binary\r\nentry\n".b])
 assert(view.items == ["binary\nentry"] && view.items.first.encoding == Encoding::UTF_8, 'normalization skipped for changed input')
-GameRoomContent.define_singleton_method(:utf8, normalize)
+view.replace_entries(["before\rafter".b])
+assert(view.items==["before\nafter"], 'An isolated carriage return joined two spoken lines')
+GameRoomContent.define_singleton_method(:history_entry_text, normalize)
 puts 'PASS history value reuse: no normalization on equal values, same-array corrections, duplicate anchors and caller ownership'
+
+# The normal refresh appends one received line to the existing public history.
+# Its length must not determine how many strings are transcoded and copied.
+costs = [32, 4096].map do |count|
+  field = GameRoomHistory::View.new
+  lines = Array.new(count) { |i| "Row #{i}" }
+  field.replace_entries(lines)
+  normalizations = 0
+  GameRoomContent.define_singleton_method(:history_entry_text) { |value| normalizations += 1; normalize.call(value) }
+  newest = "Łukasz: next\r\nline\n".b
+  begin
+    field.replace_entries(lines + [newest])
+    assert(field.entry_index == count && field.items.last == "Łukasz: next\nline", 'Appending lost tail or UTF-8 normalization')
+    newest.replace('changed after append')
+    assert(field.items.last == "Łukasz: next\nline", 'Appended history retained caller bytes')
+    normalizations
+  ensure
+    GameRoomContent.define_singleton_method(:history_entry_text, normalize)
+  end
+end
+assert(costs == [1, 1], "Appending one history row renormalized older entries: #{costs.inspect}")
+puts "PASS appending to 32/4096 history rows normalized #{costs.inspect} rows"
+
+# Reading a single entry near the top, or retaining it while a new message
+# arrives, must not scan the old history a second time to locate the caret.
+[32, 4096].each do |count|
+  field = GameRoomHistory::View.new
+  lines = Array.new(count) { |i| "Row #{i}" }
+  field.replace_entries(lines)
+  field.entry_index = 1
+  field.index += 1
+  field.check += 3
+  old = [field.index, field.check]
+  offsets = field.instance_variable_get(:@offsets)
+  comparisons = 0
+  %i[rindex bsearch_index].each do |operation|
+    original = offsets.method(operation)
+    offsets.define_singleton_method(operation) do |&compare|
+      original.call { |position| comparisons += 1; compare.call(position) }
+    end
+  end
+  assert(field.entry_index == 1, 'Wrong entry near the start of a long history')
+  field.replace_entries(lines + ['Next'])
+  assert([field.index, field.check] == old && field.entry_index == 1, 'Appending moved an older native selection')
+  assert(comparisons <= 56, "Finding/retaining one early caret scanned #{comparisons} offsets out of #{count}")
+end

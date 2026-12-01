@@ -241,7 +241,7 @@ end
 
 ranking_network = DartsCursorNetwork.new
 ranking_speech = %w[Alice Bob Watcher].to_h { |name| [name, []] }
-feedback = {'result_key'=>'a' * 64, 'user'=>'Alice', 'difficulty'=>'normal',
+feedback = {'result_key'=>GameRoomDartsRankings::Result.key_for('ranked-game', 'Alice'), 'user'=>'Alice', 'difficulty'=>'normal',
   'personal_record'=>{'score'=>271, 'time_ms'=>4321},
   'placements'=>[{'category'=>'triple', 'place'=>3}]}
 ranking_clients = %w[Alice Bob Watcher].to_h do |name|
@@ -252,8 +252,8 @@ end
 finished_state = state.merge(phase: :finished, throw_index: 24)
 finished = DartsCursorReplay.new(nil, finished_state, true)
 ranking_clients.each do |name, client|
-  client.update_table_control(initial_control)
-  client.update_table_control(replacement)
+  client.update_table_control(initial_control.merge('__statistics'=>{'id'=>'ranked-game'}))
+  client.update_table_control(replacement.merge('__statistics'=>{'id'=>'ranked-game'}))
   client.before_wait(finished, name)
 end
 ranking_clients.fetch('Alice').frame

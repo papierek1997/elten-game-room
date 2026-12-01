@@ -16,23 +16,23 @@ class GameRoomPresentationReplay
   def transitions(session, replay, new_events)
     return {} if new_events.empty?
     events = replay.accepted_events
-    first_index = events.index(new_events.first)
-    raise ArgumentError, "Presentation events must be a suffix of accepted events" unless first_index && events[first_index..] == new_events
-    prefix = events.take(first_index)
+    first_index = events.length - new_events.length
+    raise ArgumentError, "Presentation events must be a suffix of accepted events" unless first_index >= 0 && events.last(new_events.length) == new_events
     key = session_key(session)
-    before = if @previous && @session_key == key && @previous.accepted_events == prefix
+    prefix = nil
+    previous_events = @previous.accepted_events if @previous && @session_key == key
+    direct = previous_events && previous_events.length == first_index &&
+      events.is_a?(GameRoomSnapshot::Log) && events.direct_append_of?(previous_events)
+    before = if direct || (previous_events && previous_events == (prefix = events.take(first_index)))
       copy(@previous)
-    else
-      nil
     end
-    before ||= @game.replay(session, prefix, @repository)
+    before ||= @game.replay(session, prefix || events.take(first_index), @repository)
     result = {}
     new_events.each_with_index do |event, index|
-      prefix << event
       # The executor has already validated the final state. Reuse a copy of
       # that state, but still reconstruct EVERY intermediate transition.
       after = index == new_events.length - 1 ? copy(replay) : incremental(before, session, event)
-      after ||= @game.replay(session, prefix, @repository)
+      after ||= @game.replay(session, events.take(first_index + index + 1), @repository)
       result[@repository.event_id(event)] = [before, after]
       before = after
     end

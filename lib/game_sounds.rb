@@ -1,4 +1,5 @@
 require_relative "game_participants"
+require_relative "game_snapshot"
 require_relative "game_turn_clock"
 require_relative "game_sound_output"
 require_relative "game_spatial_sound"
@@ -334,7 +335,7 @@ module GameRoomSounds
 
   def history_for_event(replay, event, repository)
     event_id = repository.event_id(event).to_i
-    replay.to_h.fetch(:history, []).to_a.select { |entry| entry.event_id.to_i == event_id }
+    GameRoomSnapshot.history_for_event(replay.to_h.fetch(:history, []), event_id)
   end
 
   def random_variant(names)

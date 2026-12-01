@@ -68,6 +68,17 @@ module GameRoomGames
       super
     end
 
+    def describe_event(event, repository, replay, viewer)
+      state = replay.state
+      super do |entry|
+        next entry.text unless %i[cribbage_count_start cribbage_count_next].include?(entry.field) &&
+          state[:phase] == :manual_count && same_user?(entry.actor, viewer) &&
+          entry.value == [state[:round], state[:count_index]]
+
+        count_announcement(state, prompt: true)
+      end
+    end
+
     def bot_strategy
       @bot_strategy ||= GameRoomBots::HeuristicStrategy.new
     end
@@ -80,7 +91,7 @@ module GameRoomGames
       seat = state[:current_player]
       key = [state[:phase], seat, hand.dup, state[:sequence].dup, cribbage_score_limit(state),
         state.fetch(:crib).fetch(seat).dup, state[:discard_slots].fetch(seat, []).dup, first_player(state),
-        state[:played].values.map(&:dup), state[:scores].dup, state[:go].dup]
+        state[:played].values.map(&:dup), state[:scores].dup, unit_for(state, seat), state[:go].dup]
       cached = @cribbage_bot_choice
       preferred = cached && cached.first == key ? cached.last : cribbage_preferred_card(state, actor)
       @cribbage_bot_choice = [key, preferred]
@@ -88,6 +99,14 @@ module GameRoomGames
     end
 
     def cribbage_preferred_card(state, actor)
+      # Only use the other seats' public card counts. A spoken Go is not
+      # an empty hand: those seats can still play when the count restarts.
+      if state[:phase] == :playing && state[:hands].all? { |seat, cards| same_user?(seat, actor) || cards.empty? }
+        hand = hand_for(state, actor).map { |card| CribbageCards.decode(card) }
+        legal = legal_cards(state, actor).map { |card| CribbageCards.decode(card) }
+        return CribbageBot.lone_play(legal, state[:sequence], hand: hand,
+          points_needed: cribbage_points_needed(state, actor))
+      end
       if state[:seats].size > 2
         if state[:phase] == :discard
           hand = hand_for(state, actor).map { |card| CribbageCards.decode(card) }
@@ -124,8 +143,8 @@ module GameRoomGames
         other = state[:seats].find { |seat| !same_user?(seat, actor) }
         CribbageBot.play(cards, state[:sequence], hand: hand, seen: seen,
           opponent_count: state[:go].include?(other) ? 0 : state[:hands].fetch(other).size,
-          points_needed: cribbage_score_limit(state) - state[:scores].fetch(state[:current_player]),
-          opponent_points_needed: cribbage_score_limit(state) - state[:scores].fetch(other))
+          points_needed: cribbage_points_needed(state, actor),
+          opponent_points_needed: cribbage_points_needed(state, other))
       end
       preferred
     end
@@ -245,6 +264,10 @@ module GameRoomGames
       state.fetch(:options, {}).fetch("score_limit", DEFAULT_SCORE_LIMIT)
     end
 
+    def cribbage_points_needed(state, actor)
+      cribbage_score_limit(state) - state[:scores].fetch(unit_for(state, actor))
+    end
+
     def table_cards(state)
       cards = state[:phase] == :manual_count ? count_cards(state) : state.fetch(:sequence_cards, [])
       cards
@@ -257,13 +280,14 @@ module GameRoomGames
       _('Total: %{total}. Cards: %{cards}.') % {total: state[:sequence].sum { |rank| [rank, 10].min }, cards: cards_text(cards)}
     end
 
-    def count_announcement(state)
+    def count_announcement(state, prompt: false)
       name = GameRoomContent.utf8(participant_name(state[:current_player]))
       if counting_crib?(state)
-        _('%{player} counts the crib. Press Enter to give the score.') % {player: name}
+        text = prompt ? _('%{player} counts the crib. Press Enter to give the score.') : _('%{player} counts the crib.')
       else
-        _('%{player} counts their hand. Press Enter to give the score.') % {player: name}
+        text = prompt ? _('%{player} counts their hand. Press Enter to give the score.') : _('%{player} counts their hand.')
       end
+      text % {player: name}
     end
 
     def crib_dealer_text(state)
@@ -390,6 +414,7 @@ module GameRoomGames
       return false if state[:sequence].empty? || !state[:last_play]
       return false unless state[:private_cards] || legal_cards(state, seat).empty?
 
+      add_history(history, event, repository, :go, _('%{player} says Go.') % {player: participant_name(seat)}, actor: seat)
       state[:go] << seat
       if (next_seat = next_pegging_player(state, seat))
         state[:current_player] = next_seat
@@ -426,12 +451,13 @@ module GameRoomGames
     def count_round(state, event, repository, history)
       state[:count_index] = 0
       state[:phase], state[:current_player] = :manual_count, first_player(state)
-      announce_count_start(state, event, repository, history)
+      announce_count_turn(state, event, repository, history)
     end
 
-    def announce_count_start(state, event, repository, history)
-      add_history(history, event, repository, :count, count_announcement(state))
-      history.last.field = :cribbage_count_start
+    def announce_count_turn(state, event, repository, history)
+      add_history(history, event, repository, :count, count_announcement(state),
+        actor: state[:current_player], value: [state[:round], state[:count_index]])
+      history.last.field = state[:count_index].zero? ? :cribbage_count_start : :cribbage_count_next
     end
 
     def count_cards(state)
@@ -464,7 +490,9 @@ module GameRoomGames
       return true if award_points(state, actor, points, event, repository, history)
 
       missed = (actual - submitted).abs
-      if missed.positive?
+      if missed.zero? && points.zero?
+        record_cribbage_points(actor, 0, event, repository, history)
+      elsif missed.positive?
         opponent = seats_after(state, actor).find { |seat| unit_for(state, seat) != unit_for(state, actor) }
         name = GameRoomContent.utf8(participant_name(opponent))
         add_history(history, event, repository, :count,
@@ -475,21 +503,26 @@ module GameRoomGames
 
       state[:count_index] += 1
       if state[:count_index] > state[:seats].size
+        remember_scored_deal(state, event, repository)
         state[:phase] = :round_complete
       else
         state[:current_player] = counting_crib?(state) ? cribbage_dealer(state) : next_player(state, actor)
-        add_history(history, event, repository, :count, count_announcement(state))
+        announce_count_turn(state, event, repository, history)
       end
       true
+    end
+
+    def record_cribbage_points(seat, points, event, repository, history)
+      add_history(history, event, repository, :score,
+        n_('%{player} received %{points} point.', '%{player} received %{points} points.', points) % {
+          player: participant_name(seat), points: points}, actor: seat, value: points)
     end
 
     def award_points(state, seat, points, event, repository, history)
       return false unless points.positive?
       unit = unit_for(state, seat)
       state[:scores][unit] += points
-      add_history(history, event, repository, :score,
-        n_('%{player} received %{points} point.', '%{player} received %{points} points.', points) % {
-          player: participant_name(seat), points: points}, actor: seat, value: points)
+      record_cribbage_points(seat, points, event, repository, history)
       return false if state[:scores][unit] < cribbage_score_limit(state)
 
       if state[:private_cards] && !state[:private_crib_audited]

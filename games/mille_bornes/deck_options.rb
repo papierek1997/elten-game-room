@@ -8,6 +8,7 @@ module GameRoomGames
       "instant_repair" => 2
     ).freeze
     CUSTOM_CARD_COUNT_RANGE = (0..100).freeze
+    START_CARDS = %w[go right_of_way instant_repair].freeze
 
     def deck_counts_for(options)
       values = normalize_options(options)
@@ -122,7 +123,7 @@ module GameRoomGames
       end
       safety = SAFETIES.any? { |type| counts.fetch(type).positive? }
       mileage = DISTANCES.any? { |type| counts.fetch(type).positive? }
-      start = %w[go right_of_way instant_repair].any? { |type| counts.fetch(type).positive? }
+      start = START_CARDS.any? { |type| counts.fetch(type).positive? }
       unless safety || (mileage && start)
         return _("The deck must allow players to score points: include a safety card, or mileage cards and a Green light, Right of way or Instant repair card.")
       end

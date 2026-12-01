@@ -17,20 +17,33 @@ assert(translator.translate("A missing Game Room translation") == "A missing Gam
 assert(translator.translate("Chess").encoding == Encoding::UTF_8, "translated labels are not UTF-8")
 puts "Independent English and Polish Game Room catalogs passed"
 
-def catalog(entries, plural: "nplurals=2; plural=(n != 1);", name: nil)
+def catalog(entries, plural: "nplurals=2; plural=(n != 1);", name: nil, order: "V")
   messages = { "" => "Content-Type: text/plain; charset=UTF-8\nPlural-Forms: #{plural}\nX-Language-Name: #{name}\n" }.merge(entries).sort
   offset = 28 + messages.length * 16
   blob = "".b
   tables = [messages.map(&:first), messages.map(&:last)].map do |strings|
     strings.map do |string|
-      entry = [string.bytesize, offset + blob.bytesize].pack("V2")
+      entry = [string.bytesize, offset + blob.bytesize].pack("#{order}2")
       blob << string.b << "\0"
       entry
     end.join
   end
-  GameRoomLocalization::Catalog.new([0x950412de, 0, messages.length, 28, 28 + messages.length * 8, 0, 0].pack("V7") + tables.join + blob)
+  bytes = [0x950412de, 0, messages.length, 28, 28 + messages.length * 8, 0, 0].pack("#{order}7") + tables.join + blob
+  GameRoomLocalization::Catalog.new(block_given? ? yield(bytes) : bytes)
 end
 
+%w[V N].each do |order|
+  item = catalog({"one\0many" => "jeden\0", "context\u0004ok" => "żółć"}, order: order)
+  item.translate("ok", context: "context").clear
+  assert(item.translate("ok", context: "context") == "żółć", "a caller changed the stored translation")
+  assert(item.translate("one", count: 1) == "jeden" && item.translate("one", count: 2).nil?, "empty plural handling changed")
+  begin
+    catalog({"z" => "last"}, order: order) { |bytes| bytes.byteslice(0, bytes.bytesize - 3) }
+    raise "accepted a translation extending past the catalog"
+  rescue ArgumentError => error
+    assert(error.message == "truncated translation catalog", "unexpected error on truncated catalog")
+  end
+end
 czech = catalog({ "Only in Czech" => "Pouze česky", "Same text" => "Same text", "roll\u0004Roll" => "Hodit", "coin\0coins" => "mince\0mince\0mincí" },
   plural: "nplurals=3; plural=(n == 1) ? 0 : (n >= 2 && n <= 4) ? 1 : 2;", name: "Čeština")
 other = catalog({ "Only in Czech" => "Do not use an unknown language" })
@@ -73,6 +86,8 @@ end
 GameRoomLocalization.boot(runtime: runtime, host_language: "en-GB", known_languages: ["en"])
 assert(GameRoomLocalization.translate("Chess") == "Szachy", "persisted Polish UI did not override English host at startup")
 assert(GameRoomLocalization.primary_language == "pl", "effective interface language was not exposed")
+GameRoomLocalization.known_languages.clear
+assert(GameRoomLocalization.known_languages.sort == %w[en pl], "changing a returned preference list changed translation fallbacks")
 assert(GameRoomLocalization.available_languages.map { |language| language.fetch(:id) } == %w[en pl], "language options depend on host translations")
 100.times { GameRoomLocalization.translate("Chess") }
 assert(runtime.instance_variable_get(:@reads) == 1, "UI translation rereads preferences")

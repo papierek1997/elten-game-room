@@ -241,18 +241,17 @@ module GameRoomTyping
     attr_reader :sentences, :position, :correct_words, :mistakes, :active_seconds, :document
 
     def initialize(text, position: 0, correct_words: 0, mistakes: 0, active_seconds: 0.0)
-      @document = Document.new(text)
+      @document = text.is_a?(Document) ? text : Document.new(text)
       @sentences = @document.sentences
-      @words = @document.tokens.map(&:text)
 
-      @position = [[position.to_i, 0].max, @words.length].min
+      @position = position.to_i.clamp(0, @document.tokens.length)
       @correct_words, @mistakes = correct_words.to_i, mistakes.to_i
       @active_seconds = active_seconds.to_f
     end
 
-    def current_word; @words[@position]; end
-    def finished?; @position >= @words.length; end
-    def progress; ((@position.to_f / @words.length) * 100).round(1); end
+    def current_word; @document.tokens[@position]&.text; end
+    def finished?; @position >= @document.tokens.length; end
+    def progress; ((@position.to_f / @document.tokens.length) * 100).round(1); end
     def wpm; @active_seconds.positive? ? (@correct_words * 60.0 / @active_seconds).round(1) : 0.0; end
 
     def current_sentence
@@ -265,7 +264,14 @@ module GameRoomTyping
     def remaining_sentence
       token = @document.tokens[@position]
       return nil unless token
-      @document.tokens.drop(@position).take_while { |item| item.sentence == token.sentence }.map(&:text).join(' ')
+      return @sentences[token.sentence] if token.sentence_start
+      words = [token.text]
+      index = @position + 1
+      while (part = @document.tokens[index]) && part.sentence == token.sentence
+        words << part.text
+        index += 1
+      end
+      words.join(' ')
     end
 
     def submit(word, braille_expected: nil, first_key_at:, space_at:, prior_seconds: 0)
@@ -289,7 +295,7 @@ module GameRoomTyping
 
     def restore_snapshot(data)
       position = data.fetch('position')
-      raise ArgumentError, _('Invalid saved text position') unless position.between?(0, @words.length)
+      raise ArgumentError, _('Invalid saved text position') unless position.between?(0, @document.tokens.length)
       @position, @correct_words, @mistakes, @active_seconds = data.values_at('position', 'correct_words', 'mistakes', 'active_seconds')
     end
   end

@@ -1,5 +1,6 @@
 require "digest"
 require_relative "card_game"
+require_relative "public_event_replay"
 require_relative "../lib/game_turn_clock"
 require_relative "../lib/game_bots"
 
@@ -10,6 +11,7 @@ GameRoomServerRandom.register('makao', ['deal'])
 module GameRoomGames
   using GameRoomLocalization::Translations
   class Makao < CardGame
+    include DistinctAccountCardReplay
     CARD_HAND_ORDER = PLAYROOM_HAND_ORDER
     def player_spatial_audio?; true; end
     def remembered_option_definitions(definitions, options: nil)
@@ -18,27 +20,23 @@ module GameRoomGames
       definitions.reject { |definition| definition.key.to_s == "profile" }
     end
 
-    PROFILES = [
-      OptionChoice.new(value: "simple", label: _("Simple Makao")),
-      OptionChoice.new(value: "polish", label: _("Polish extended Makao")),
-      OptionChoice.new(value: "joker", label: _("Makao with jokers")),
-      OptionChoice.new(value: "custom", label: _("Custom rules"))
-    ].freeze
+    PROFILES = GameRoomLocalization.catalog_data do
+      [
+        OptionChoice.new(value: "simple", label: _("Simple Makao")),
+        OptionChoice.new(value: "polish", label: _("Polish extended Makao")),
+        OptionChoice.new(value: "joker", label: _("Makao with jokers")),
+        OptionChoice.new(value: "custom", label: _("Custom rules"))
+      ]
+    end
     SUITS = %w[C D H S].freeze
     RANKS = %w[2 3 4 5 6 7 8 9 T J Q K A].freeze
     REQUEST_RANKS = %w[5 6 7 8 9 T].freeze
-    SUIT_NAMES = { "C" => _("clubs"), "D" => _("diamonds"), "H" => _("hearts"), "S" => _("spades") }.freeze
-    RANK_NAMES = { "T" => "10", "J" => _("jack"), "Q" => _("queen"), "K" => _("king"), "A" => _("ace") }.freeze
 
     def event_sound_cues(event:, before_replay:, after_replay:, history:, viewer:, random_variant:)
       action = event["action"].to_s
       return "shuffle" if action == "deal"
       return "play" if action == "play"
-      return "draw" if %w[draw catch].include?(action)
-      if action == "makao_timeout"
-        entries = history
-        return "draw" if entries.any? { |entry| entry.kind == :draw }
-      end
+      return "draw" if %w[draw catch makao_timeout].include?(action) && history.any? { |entry| draw_history?(entry) }
       if action == "makao"
         event_history = history
         return "buzzer2" if event_history.any? { |entry| entry.key.to_s.start_with?("makao:") }
@@ -82,7 +80,7 @@ module GameRoomGames
     def option_definitions
       custom_rules = { "profile" => "custom" }
       [
-        OptionDefinition.new(key: "profile", label: _("Rule profile"), kind: :choice, default: "simple", choices: PROFILES),
+        OptionDefinition.new(key: "profile", label: _("Rule profile"), kind: :choice, default: "simple", choices: PROFILES.call),
         OptionDefinition.new(key: "jokers", label: _("Use two jokers"), kind: :boolean, default: false,
           visible_if: custom_rules),
         OptionDefinition.new(key: "hand_size", label: _("Cards dealt to each player"), kind: :integer, default: 5,
@@ -147,7 +145,7 @@ module GameRoomGames
 
     def options_summary(options)
       values = normalize_options(options)
-      profile = PROFILES.find { |choice| choice.value == values["profile"] }&.label || values["profile"]
+      profile = PROFILES.call.find { |choice| choice.value == values["profile"] }&.label || values["profile"]
       _("%{profile}; %{cards} cards; jokers: %{jokers}; bot delay: %{delay} s") % {
         profile: profile,
         cards: values["hand_size"],
@@ -157,26 +155,7 @@ module GameRoomGames
     end
 
     def replay(session, events, repository)
-      players = repository.players_for(session)
-      state = initial_state(players, options_from_json(session["options"]))
-      GameRoomPrivateCardLedger.initialize_state(state, session) if GameRoomPrivateCards.enabled?(session)
-      accepted = []
-      seen = {}
-      history = [starting_history(players)]
-      events.each do |event|
-        break if state[:winner] != nil
-        original_event = event
-        event_id = repository.event_id(event)
-        next if seen[event_id]
-        applied = apply_replay_event(state, event, session, repository, history)
-        if applied
-          accepted << original_event
-          seen[event_id] = true
-        end
-      end
-      GameRoomTurnClock.attach_session(state, session)
-      Replay.new(board: nil, players: players, current_player: state[:current_player], winner: state[:winner],
-        draw: false, accepted_events: accepted, history: history, state: state)
+      super.tap { |view| GameRoomTurnClock.attach_session(view.state, session) }
     end
 
     def automatic_action(replay, actor, context: nil)
@@ -231,6 +210,7 @@ module GameRoomGames
           group = hand.select { |card| joker?(card) || card_rank(card) == rank }
           1.upto(group.length) do |count|
             group.combination(count) do |packet|
+              next unless includes_drawn_card?(state, hand, packet)
               packet_orders(packet, distinguish_king_order: rank == "K" && state[:options]["attacking_kings"]).each do |ordered|
                 choices = packet_choices_for(state, ordered, rank)
                 choices.each do |choice|
@@ -241,13 +221,8 @@ module GameRoomGames
             end
           end
         end
-        if state[:skip_penalty].to_i > 0
-          actions << { "kind" => "command", "action" => "accept_skip" }
-        elsif state[:draw_penalty] > 0 || (!state[:drawn_this_turn] && (state[:options]["allow_playable_draw"] || actions.empty?))
-          actions << { "kind" => "command", "action" => "draw" }
-        elsif state[:drawn_this_turn]
-          actions << { "kind" => "command", "action" => "pass" }
-        end
+        command = turn_end_command(state) { !actions.empty? }
+        actions << { "kind" => "command", "action" => command } if command
       end
       actions << { "kind" => "command", "action" => "makao" } if hand_for(state, actor).length == 1 && !(state[:makao_declarations] || {})[player_key(state, actor)]
       actions << { "kind" => "command", "action" => "catch" } if catchable_player(state, actor) != nil
@@ -328,8 +303,20 @@ module GameRoomGames
         return [status, nil] if status != :ok
         return [:ok, timed_makao_plan("play", "#{cards.join(',')}|#{choice}", state, context)]
       end
-      if %w[draw accept_skip makao catch pass].include?(action) && legal_actions(replay, actor).any? { |item| item["action"] == action }
-        return [:ok, timed_makao_plan(action, action == "catch" ? catchable_player(state, actor) : "", state, context)]
+      player = player_key(state, actor)
+      return [:invalid, nil] unless state[:phase] == :playing && player
+      return [:invalid, nil] if state[:private_cards] && !same_user?(state[:private_viewer], player)
+      case action
+      when "catch"
+        target = catchable_player(state, player)
+        return [:ok, timed_makao_plan(action, target, state, context)] if target
+      when "makao"
+        return [:ok, timed_makao_plan(action, "", state, context)] if hand_for(state, player).length == 1 && !state[:makao_declarations][player]
+      when "draw", "pass", "accept_skip"
+        if same_user?(state[:current_player], player)
+          command = turn_end_command(state) { playable_hand?(state, player) }
+          return [:ok, timed_makao_plan(action, "", state, context)] if action == command
+        end
       end
       [:invalid, nil]
     rescue JSON::ParserError
@@ -342,19 +329,20 @@ module GameRoomGames
 
     def surface_spec(replay, viewer)
       state = replay.state
-      cards = hand_for(state, viewer).sort_by { |card| makao_sort_key(card) }.map do |card|
+      hand = hand_for(state, viewer)
+      cards = hand.each_with_index.sort_by { |card, _position| makao_sort_key(card) }.map do |card, position|
         choices = card_choices_for(state, card).map do |choice|
           GameSurfaces::CardChoice.new(id: choice, label: choice_label(choice), value: choice)
         end
         GameSurfaces::Card.new(id: card, label: makao_card_label(card), value: card, choices: choices,
           navigation_group: standard_hand_navigation_group(rank: card_rank(card), suit: card_suit(card)),
-          sort_keys: standard_hand_sort_keys(rank: card_rank(card), suit: card_suit(card), position: hand_for(state, viewer).index(card)),
+          sort_keys: standard_hand_sort_keys(rank: card_rank(card), suit: card_suit(card), position: position),
           choice_header: joker?(card) ? _("Choose the card represented by the joker") : card_rank(card) == "A" ? _("Choose a suit") : _("Choose the requested rank"))
       end
       packet = GameSurfaces::PacketCardSpec.new(id: "makao_hand", default_sort: default_hand_sort, sort_modes: hand_sort_modes, header: same_user?(state[:current_player], viewer) ? _("Your hand") : _("Waiting for %{player}") % { player: participant_name(state[:current_player]) },
         activation_tip: _("Press Enter to play the current card or the prepared packet."),
         cards: cards, action_name: "play", allow_packet: true, empty_label: _("Your hand is empty"),
-        hand_order: hand_for(state, viewer).dup, hand_epoch: [viewer, state[:seed]].join(":"))
+        hand_order: hand.dup, hand_epoch: [viewer, state[:seed]].join(":"))
       return packet if state[:skip_penalty].to_i <= 0 || !same_user?(state[:current_player], viewer)
 
       command = GameSurfaces::CommandPanelSpec.new(commands: [
@@ -432,6 +420,7 @@ module GameRoomGames
       when :invalid_packet then _("The selected cards do not form a legal packet.")
       when :card_not_in_hand then _("One of these cards is not in your hand.")
       when :wrong_rank then _("All cards in a packet must have the same value.")
+      when :drawn_card_required then _("Play the card you just drew or end your turn.")
       when :illegal_card then _("The first card in the packet cannot begin this move.")
       else super
       end
@@ -463,11 +452,26 @@ module GameRoomGames
 
     def describe_event(event, repository, replay, viewer)
       id = repository.event_id(event).to_i
-      values = replay.history.filter_map { |entry| entry.text if entry.event_id.to_i == id }
+      values = GameRoomSnapshot.history_for_event(replay.history, id).filter_map(&:text)
       values.empty? ? nil : values
     end
 
     private
+
+    def draw_history?(entry)
+      entry.kind == :draw || (entry.kind == :game && entry.key.to_s.start_with?("catch:"))
+    end
+
+    def playable_hand?(state, actor)
+      hand_for(state, actor).any? { |card| playable_first?(state, card) }
+    end
+
+    def turn_end_command(state)
+      return "accept_skip" if state[:skip_penalty].to_i > 0
+      return "draw" if state[:draw_penalty] > 0
+      return "pass" if state[:drawn_this_turn]
+      "draw" if state[:options]["allow_playable_draw"] || !yield
+    end
 
     def apply_replay_event(state, event, session, repository, history)
       if state[:private_cards] && event['action'] != 'deal'
@@ -476,28 +480,28 @@ module GameRoomGames
       reduce_event(state, event, session, repository, history)
     end
 
-    def reduce_event(state, event, session, repository, history)
+    def reduce_event(state, event, session, repository, target)
       decoded = GameRoomTurnClock.decode(state, event)
       return false unless decoded
-      event, time = decoded
+      # Only the game payload is decoded. Authentication, ID and history
+      # always refer to the original accepted row, even with a turn clock.
+      value, time = decoded.first['value'], decoded.last
       return false if %w[play draw pass accept_skip].include?(event['action']) && makao_deadline_reached?(state, time)
       actor = repository.actor_of(event, session)
-      previous_recycle = state[:recycle]
-      applied = case event['action'].to_s
-      when 'deal' then apply_deal(state, event, actor, repository, history)
-      when 'play' then apply_play(state, event, actor, repository, history)
-      when 'draw' then apply_draw(state, event, actor, repository, history)
-      when 'accept_skip' then apply_accept_skip(state, event, actor, repository, history)
-      when 'makao' then apply_makao(state, event, actor, repository, history)
-      when 'catch' then apply_catch(state, event, actor, repository, history)
-      when 'pass' then apply_pass(state, event, actor, repository, history)
-      when 'makao_timeout' then apply_timeout(state, event, actor, repository, history, time)
-      else false
+      applied = with_deck_event_history(target, state, event, repository) do |history|
+        case event['action'].to_s
+        when 'deal' then apply_deal(state, event, actor, repository, history, value: value)
+        when 'play' then apply_play(state, event, actor, repository, history, value: value)
+        when 'draw' then apply_draw(state, event, actor, repository, history)
+        when 'accept_skip' then apply_accept_skip(state, event, actor, repository, history)
+        when 'makao' then apply_makao(state, event, actor, repository, history)
+        when 'catch' then apply_catch(state, event, actor, repository, history, value: value)
+        when 'pass' then apply_pass(state, event, actor, repository, history)
+        when 'makao_timeout' then apply_timeout(state, event, actor, repository, history, time, value)
+        else false
+        end
       end
-      if applied
-        record_deck_reshuffle(history, previous_recycle, state[:recycle], repository.event_id(event))
-        refresh_makao_clock(state, event['action'], time) if time
-      end
+      refresh_makao_clock(state, event['action'], time) if applied && time
       applied
     end
 
@@ -565,11 +569,11 @@ module GameRoomGames
         declared_makao: nil, makao_declarations: {}, makao_windows: {}, drawn_this_turn: false, winner: nil }
     end
 
-    def apply_deal(state, event, actor, repository, history)
+    def apply_deal(state, event, actor, repository, history, value: event["value"])
       return false unless GameRoomServerRandom.valid_text_seed_event?(event, template: '{dealer}|{seed}',
         seats: (0...state[:players].length).to_a, clock: GameRoomTurnClock.enabled?(state))
       return false if state[:phase] != :awaiting_deal || !same_user?(actor, state[:players].first)
-      dealer_text, seed = event["value"].to_s.split("|", 2)
+      dealer_text, seed = value.to_s.split("|", 2)
       dealer = Integer(dealer_text, 10)
       return false if seed !~ /\A[0-9a-f]{32}\z/ || !dealer.between?(0, state[:players].length - 1)
       return false if options_error(state[:options], player_count: state[:players].length)
@@ -593,8 +597,8 @@ module GameRoomGames
       false
     end
 
-    def apply_play(state, event, actor, repository, history)
-      cards_text, choice = event["value"].to_s.split("|", 2)
+    def apply_play(state, event, actor, repository, history, value: event["value"])
+      cards_text, choice = value.to_s.split("|", 2)
       cards = cards_text.to_s.split(",").reject(&:empty?)
       return false if validate_packet(state, actor, cards, choice.to_s) != :ok
       player = player_key(state, actor)
@@ -606,6 +610,7 @@ module GameRoomGames
       state[:requested_rank] = effective[:request]
       apply_packet_effects(state, cards, effective)
       state[:drawn_this_turn] = false
+      state.delete(:response_card_index)
       (state[:makao_declarations] ||= {}).delete(player)
       (state[:makao_windows] ||= {}).delete(player)
       state[:makao_windows][player] = true if state[:hands][player].length == 1
@@ -616,9 +621,9 @@ module GameRoomGames
         text += " " + _("%{player}'s joker represents %{card}.") % { player: participant_name(player), card: makao_card_label("#{effective[:rank]}#{effective[:suit]}") }
       end
       if effective[:rank] == "A" && state[:options]["ace_changes_suit"]
-        text += " " + _("%{player} changes the suit to %{suit}.") % { player: participant_name(player), suit: SUIT_NAMES.fetch(effective[:suit]) }
+        text += " " + _("%{player} changes the suit to %{suit}.") % { player: participant_name(player), suit: standard_card_name(effective[:suit]) }
       elsif effective[:request] != nil
-        text += " " + _("%{player} requests %{rank}.") % { player: participant_name(player), rank: RANK_NAMES.fetch(effective[:request], effective[:request]) }
+        text += " " + _("%{player} requests %{rank}.") % { player: participant_name(player), rank: standard_card_name(effective[:request]) }
       end
       history << HistoryEntry.new(key: "play:#{id}", text: text, event_id: id, actor: actor, kind: :play)
       if state[:hands][player].empty?
@@ -650,9 +655,9 @@ module GameRoomGames
       GameRoomTurnClock.advance(state, time, running: state[:phase] == :playing)
     end
 
-    def apply_timeout(state, event, actor, repository, history, time)
+    def apply_timeout(state, event, actor, repository, history, time, value)
       return false unless same_user?(actor, makao_timeout_actor(state)) && makao_deadline_reached?(state, time)
-      return false unless /\A[0-9a-z]+\z/.match?(event["value"].to_s) && event["value"].to_i(36) == state[:turn_deadline]
+      return false unless /\A[0-9a-z]+\z/.match?(value.to_s) && value.to_i(36) == state[:turn_deadline]
       player = state[:current_player]
       if state[:skip_penalty].to_i > 0
         apply_accept_skip(state, event, player, repository, history)
@@ -667,7 +672,7 @@ module GameRoomGames
       player = player_key(state, actor)
       penalty = state[:draw_penalty] > 0
       if !timeout && !penalty && !state[:options]["allow_playable_draw"]
-        return false if private_hand_decision(state, actor, 'playable_hand') { hand_for(state, actor).any? { |card| playable_first?(state, card) } }
+        return false if private_hand_decision(state, actor, 'playable_hand') { playable_hand?(state, actor) }
       end
       count = state[:draw_penalty] > 0 ? state[:draw_penalty] : 1
       drawn = draw_cards(state, count, player: player)
@@ -676,20 +681,24 @@ module GameRoomGames
       (state[:makao_windows] ||= {}).delete(player)
       id = repository.event_id(event)
       text = penalty ? n_("%{player} drew %{count} penalty card.", "%{player} drew %{count} penalty cards.", drawn.length) : n_("%{player} drew %{count} card.", "%{player} drew %{count} cards.", drawn.length)
-      history << HistoryEntry.new(key: "draw:#{id}", text: text % { player: participant_name(player), count: drawn.length }, event_id: id, actor: actor, kind: :draw)
+      history << HistoryEntry.new(key: "draw:#{id}", text: text % { player: participant_name(player), count: drawn.length }, event_id: id, actor: actor,
+        kind: drawn.empty? ? :no_draw : :draw)
       state[:draw_penalty] = 0
       state[:penalty_kind] = nil
-      state[:drawn_this_turn] = true
       if penalty && state[:skip_turns].to_h[player].to_i > 0
         # Paying a draw attack is this waiting player's entire scheduled turn.
         state[:skip_turns][player] -= 1
       end
       if !timeout && !penalty && state[:options]["draw_responses"] && drawn.length == 1 &&
           private_hand_decision(state, actor, 'playable_draw') { playable_first?(state, drawn.first) }
-        # The drawn card stays available to play in the same turn.
+        # A single private draw has its own receipt. Its place in the hand is
+        # public; its value is not. Revealing a packet replaces tokens in place.
+        state[:drawn_this_turn] = true
+        state[:response_card_index] = state[:hands][player].size - 1
       else
         state[:current_player] = advance_player(state, player, 1)
         state[:drawn_this_turn] = false
+        state.delete(:response_card_index)
       end
       true
     end
@@ -698,6 +707,7 @@ module GameRoomGames
       return false if state[:phase] != :playing || !same_user?(actor, state[:current_player]) || !state[:drawn_this_turn]
       state[:current_player] = advance_player(state, actor, 1)
       state[:drawn_this_turn] = false
+      state.delete(:response_card_index)
       history << HistoryEntry.new(key: "pass:#{repository.event_id(event)}", text: _("%{player} ended the turn.") % { player: participant_name(actor) }, event_id: repository.event_id(event), actor: actor, kind: :pass)
       true
     end
@@ -727,9 +737,9 @@ module GameRoomGames
       true
     end
 
-    def apply_catch(state, event, actor, repository, history)
+    def apply_catch(state, event, actor, repository, history, value: event["value"])
       target = catchable_player(state, actor)
-      return false if target == nil || player_key(state, actor) == nil || (!event["value"].to_s.empty? && !same_user?(target, event["value"]))
+      return false if target == nil || player_key(state, actor) == nil || (!value.to_s.empty? && !same_user?(target, value))
       cards = draw_cards(state, state[:options]["makao_penalty"].to_i, player: target)
       state[:hands][target].concat(cards)
       state[:declared_makao] = target
@@ -737,8 +747,15 @@ module GameRoomGames
       id = repository.event_id(event)
       text = _("%{player} caught %{target} without Makao.") % { player: participant_name(actor), target: participant_name(target) }
       text += " " + n_("%{player} drew %{count} penalty card.", "%{player} drew %{count} penalty cards.", cards.length) % { player: participant_name(target), count: cards.length }
-      history << HistoryEntry.new(key: "catch:#{id}", text: text, event_id: id, actor: actor, kind: :game)
+      history << HistoryEntry.new(key: "catch:#{id}", text: text, event_id: id, actor: actor,
+        kind: cards.empty? ? :no_draw : :game)
       true
+    end
+
+    def includes_drawn_card?(state, hand, cards)
+      return true unless state[:drawn_this_turn]
+      index = state[:response_card_index]
+      !index.nil? && cards.include?(hand[index])
     end
 
     def validate_packet(state, actor, cards, choice)
@@ -750,6 +767,7 @@ module GameRoomGames
       return :invalid_packet if cards.empty? || cards.uniq.length != cards.length
       hand = hand_for(state, actor)
       return :card_not_in_hand if cards.any? { |card| !hand.include?(card) }
+      return :drawn_card_required unless includes_drawn_card?(state, hand, cards)
       ranks = cards.reject { |card| joker?(card) }.map { |card| card_rank(card) }.uniq
       return :wrong_rank if ranks.length > 1
       return :illegal_card if !playable_first?(state, cards.first)
@@ -912,16 +930,16 @@ module GameRoomGames
 
     def makao_card_label(card)
       return _("joker") if joker?(card)
-      _("%{rank} of %{suit}") % { rank: RANK_NAMES.fetch(card_rank(card), card_rank(card)), suit: SUIT_NAMES.fetch(card_suit(card), card_suit(card)) }
+      _("%{rank} of %{suit}") % { rank: standard_card_name(card_rank(card)), suit: standard_card_name(card_suit(card)) }
     end
 
     def choice_label(choice)
       return _("no declaration") if choice.to_s.empty?
-      return SUIT_NAMES.fetch(choice) if SUITS.include?(choice)
-      return RANK_NAMES.fetch(choice, choice) if choice.length == 1
-      label = _("%{rank} of %{suit}") % { rank: RANK_NAMES.fetch(choice[0], choice[0]), suit: SUIT_NAMES.fetch(choice[1], choice[1]) }
+      return standard_card_name(choice) if SUITS.include?(choice)
+      return standard_card_name(choice) if choice.length == 1
+      label = _("%{rank} of %{suit}") % { rank: standard_card_name(choice[0]), suit: standard_card_name(choice[1]) }
       request = choice.to_s.split(":", 2)[1]
-      label += ", " + _("Requested rank: %{rank}") % { rank: RANK_NAMES.fetch(request, request) } if request
+      label += ", " + _("Requested rank: %{rank}") % { rank: standard_card_name(request) } if request
       label
     end
 
@@ -1000,8 +1018,8 @@ module GameRoomGames
 
       _("Top card: %{card}; declared suit: %{suit}%{request}.") % {
         card: top == nil ? _("none") : joker?(top) ? _("joker as %{card}") % { card: makao_card_label("#{state[:declared_rank]}#{state[:declared_suit]}") } : makao_card_label(top),
-        suit: SUIT_NAMES.fetch(state[:declared_suit], state[:declared_suit]),
-        request: state[:requested_rank] == nil ? "" : _("; requested rank %{rank}") % { rank: RANK_NAMES.fetch(state[:requested_rank], state[:requested_rank]) }
+        suit: standard_card_name(state[:declared_suit]),
+        request: state[:requested_rank] == nil ? "" : _("; requested rank %{rank}") % { rank: standard_card_name(state[:requested_rank]) }
       }
     end
 

@@ -27,7 +27,7 @@ module GameRoomGames
       return super unless after_replay.state[:private_cards]
       return nil if after_replay.state[:private_effect]
       action = history.any? { |entry| entry.kind == :play } ? 'play' :
-        history.any? { |entry| entry.kind == :draw || entry.key.to_s.start_with?('catch:') } ? 'draw' : event['action']
+        history.any? { |entry| draw_history?(entry) } ? 'draw' : event['action']
       super(event:event.merge('action'=>action), before_replay:before_replay, after_replay:after_replay, history:history, **args)
     end
 

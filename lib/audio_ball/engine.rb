@@ -8,7 +8,7 @@ module GameRoomAudioBall
     INITIAL_DURATION = Difficulty::PROFILES.map { |profile| profile.fetch(:duration) }.freeze
     ACCELERATION = Array.new(Difficulty::PROFILES.length, Difficulty::SPEED_MULTIPLIER).freeze
 
-    attr_reader :phase, :holder, :receiver, :shot, :turn, :goal, :warning,
+    attr_reader :phase, :holder, :receiver, :shot, :turn, :goal, :warning, :fault,
       :duration, :position, :hits, :server, :level
 
     def initialize(level: 1, server: 0, teams: [0,1])

@@ -84,16 +84,25 @@ module GameRoomTranslationCLI
       codes = arguments.empty? ? catalog_codes(directory, "po") : arguments
       raise ArgumentError, "No PO catalogs to compile" if codes.empty?
       codes = codes.map { |code| language_code(code) }.uniq
-      codes.each do |code|
+      documents = nil
+      # Validate all selected inputs, including the Polish rulebooks, before
+      # publishing anything. A later invalid draft must not partially compile.
+      catalogs = codes.map do |code|
         input = File.join(directory, "#{code}.po")
-        GameRoomTranslationCatalog.compile_file(input, File.join(directory, "#{code}.mo"), check: check)
+        output = File.join(directory, "#{code}.mo")
+        bytes, po = GameRoomTranslationCatalog.prepare_compiled_file(input, output, language: code)
+        if code == "PL"
+          documents = GameRoomTranslationDocuments.prepare(root, GameRoomTranslationCatalog.message_map(po))
+        end
+        [code, output, bytes]
+      end
+      catalogs.each do |code, output, bytes|
+        GameRoomTranslationCatalog.publish_compiled_file(output, bytes, check: check)
         puts "#{check ? 'Verified' : 'Compiled'} #{code}.po -> #{code}.mo"
       end
-      if codes.include?("PL")
-        catalog = GameRoomTranslationCatalog.read_po(File.join(directory, "PL.po"))
-        messages = GameRoomTranslationCatalog.message_map(catalog)
-        documents = GameRoomTranslationDocuments.sync(root, messages, check: check)
-        puts "#{check ? 'Verified' : 'Refreshed'} Polish rulebooks (#{documents.length} changed)"
+      if documents
+        changed = GameRoomTranslationDocuments.publish(documents, check: check)
+        puts "#{check ? 'Verified' : 'Refreshed'} Polish rulebooks (#{changed.length} changed)"
       end
     else
       raise ArgumentError, parser.to_s

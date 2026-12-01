@@ -9,7 +9,7 @@ program = Object.new
 program.define_singleton_method(:normalized_settings) { {} }
 presenter = GameRoomEventPresenter.new(game: -> { game }, repository: -> { table.repository }, program: -> { program },
   viewer: -> { "Alice" }, client: -> {}, surface_state: -> { {} }, clock: -> { 0.0 }, covered: -> { false },
-  speech: ->(text) { messages << text }, trace: ->(*_) {}, history_changed: ->(*) {}, session_changed: -> {})
+  speech: ->(text) { messages << text }, trace: ->(*_) {}, session_changed: -> {})
 play = GameRoomSounds.method(:play)
 # Intentionally never-finished sound: Bridge must not wait for it.
 sound = Object.new

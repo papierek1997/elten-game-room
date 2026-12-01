@@ -39,5 +39,12 @@ module GameRoomGames
       shooter = scores.index(26)
       shooter ? scores.each_index.map { |i| i == shooter ? 0 : 26 } : scores
     end
+
+    # Reaching the limit ends the match only with a sole lowest score.
+    def match_winner(totals, limit)
+      return if totals.max < limit
+      lowest = totals.min
+      totals.index(lowest) if totals.count(lowest) == 1
+    end
   end
 end

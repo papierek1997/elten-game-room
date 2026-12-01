@@ -61,7 +61,25 @@ Dir.mktmpdir('mania-braille-focus-') do |cache|
     driver.press([27])
     assert(!driver.instance_variable_get(:@fiber).alive?, 'Native typing form did not close')
   end
+  # Opening more rounds reuses the loaded native translator, and closing the
+  # client twice releases that library only once.
+  game = GameRoomGames::ManiaPisania.new
+  client = GameRoomTyping::Client.new(program, game)
+  options = game.default_options.merge('variant'=>'free', 'text'=>'own', 'input'=>'braille')
+  view = Struct.new(:state, :players)
+  counts = Hash.new(0)
+  trace = TracePoint.new(:call) do |ev|
+    counts[:open] += 1 if ev.self.equal?(GameRoomTyping::LibLouis) && ev.method_id == :discover
+    counts[:close] += 1 if ev.defined_class == GameRoomTyping::LibLouis && ev.method_id == :close
+  end
+  trace.enable do
+    [1, 1, 2].each do |round|
+      client.before_wait(view.new({phase: :active, round:round, seed:round, results:{}, options:options}, %w[Alice Bob]), 'Alice')
+    end
+    2.times { client.close }
+  end
+  assert(counts == {open:1, close:1}, "Native translator lifetime did not match the client: #{counts.inspect}")
 ensure
-  translator&.instance_variable_get(:@library)&.close
+  translator&.close
 end
 puts "PASS native Tab/Shift+Tab prefix reading, Backspace echo and continued typing in keyboard, braille and mixed modes; #{NativeOptionTest.checks} checks"

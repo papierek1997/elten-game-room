@@ -70,9 +70,24 @@ assert(model.roll('Bob',(0...5).to_a,[1,1,1,3,5]),'Reviewed own dice refused')
 state = {players:%w[Alice Bob],current_player:'Bob',match_model:model,dice:model.dice,turn_rolls:1,
   options:game.normalize_options('columns'=>3,'double_first'=>true)}
 replay = GameRoomGames::Replay.new(players:state[:players],current_player:'Bob',state:state)
-choice = game.bot_strategy.choose(actions:game.legal_actions(replay,'Bob'),actor:'Bob',game:game,replay:replay,
-  random_source:GameRoomRandom::SeededSource.new(17))
+key_reads = 0
+trace = TracePoint.new(:call){|e|key_reads += 1 if e.self.equal?(model) && e.method_id==:planning_key}
+choice = trace.enable do
+  game.bot_strategy.choose(actions:game.legal_actions(replay,'Bob'),actor:'Bob',game:game,replay:replay,
+    random_source:GameRoomRandom::SeededSource.new(17))
+end
+assert(key_reads==1,'Scoring sibling moves serialized the same scorecard more than once')
 rerolled = choice.fetch('die_ids').split(',').map { |id|id.delete_prefix('d').to_i }
 assert(choice['action']=='roll' && state[:dice].each_with_index.filter_map { |face,i|face unless rerolled.include?(i) }==[1,1,1],
   'The reviewed early triple is still discarded for one high die')
+key = game.send(:planning_key_for,model)
+assert(model.roll('Bob',[0],[6]) && key.equal?(game.send(:planning_key_for,model)),'A die change invalidated a scorecard-only key')
+assert(!model.record('Bob',:chance) && key.equal?(game.send(:planning_key_for,model)),'A rejected score changed the previous planning key')
+category=model.categories.find{|c|model.preview(c)}
+assert(category && model.record('Bob',category),'No legal score recorded for the revision check')
+assert(key!=game.send(:planning_key_for,model),'Recording points retained the previous planning key')
+assert(game.send(:planning_key_for,model)==model.planning_key,'Warm and cold keys differ after a score')
+forecast = model.forecast_record('Bob',4,dice:[4,4,4,5,6],rolls:1)
+assert(forecast && game.send(:planning_key_for,forecast)==forecast.planning_key && game.send(:planning_key_for,model)==model.planning_key,
+  'A simulated turn reused or replaced the scorecard of its source')
 puts 'PASS school survival, finite flexible retries, terminal/capped reserve, owned state and production valuation'

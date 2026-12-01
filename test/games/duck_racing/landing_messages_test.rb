@@ -41,7 +41,7 @@ presenters = (players + ['Observer']).to_h do |viewer|
   [viewer, GameRoomEventPresenter.new(game: -> { h.game }, repository: -> { h.repository },
     program: -> { nil }, viewer: -> { viewer }, client: -> { nil }, surface_state: -> { {} },
     clock: -> { clock.first }, covered: -> { false }, speech: ->(text) { speeches[viewer] << text },
-    trace: ->(*) {}, history_changed: ->(*) {}, session_changed: -> {})]
+    trace: ->(*) {}, session_changed: -> {})]
 end
 presenters.each_value { |presenter| presenter.process_new_events(h.replay, session: h.session) }
 h.accept({'action' => 'race', 'input' => {'kind' => 'roll'}}, actor: 'Alice')
@@ -64,6 +64,38 @@ presenters.each_value { |presenter| presenter.process_new_events(h.replay, sessi
 assert_equal(snapshot, JSON.generate(speeches), 'Refresh repeated a landing description')
 cold = GameRoomGames::DuckRacing.new(resources: h.resources).replay(h.session, h.events, h.repository)
 assert_equal(cold.history.map(&:to_h), h.replay.history.map(&:to_h))
+
+# Exercise the indexed production read, not only the mutable local adapter.
+# Speech for one roll must not first filter the entire match for this viewer.
+native = NativeHarness.new(game: game, users: players, options: game.normalize_options('laps' => 10, 'challenges' => ['dice_duel']))
+native.start
+native.submit_at({'action' => 'start'}, actor: 'Alice', at: 1_000_000, seed: 361)
+port = native.repositories.fetch('Alice')
+current = -> { s = port.snapshot_for(native.session, read_only: true); game.replay(s.session, s.events, port) }
+12.times do |index|
+  prior = current.call
+  duck = prior.state[:race][:racers].fetch(prior.state[:race][:turn])
+  skip = duck[:skip_turns].positive? || duck[:frozen_turns].positive?
+  native.submit_at({'action' => 'race', 'input' => {'kind' => skip ? 'skip' : 'roll'}},
+    actor: skip ? 'Alice' : prior.current_player, at: 1_000_010 + 20 * (index + 1), seed: 361 + 524_287 * (index + 1))
+  following = current.call
+  event = following.accepted_events.last
+  assert(following.history.instance_of?(GameRoomSnapshot::HistoryLog) && following.history.ordered && following.history.frozen?)
+  assert(following.history.equal?(current.call.history), 'Unchanged history rebuilt during a native read')
+  group = following.history.select { |line| line.event_id == port.event_id(event) }
+  (players + ['Observer']).each do |viewer|
+    scans = 0
+    meter = TracePoint.new(:call) { |t| scans += 1 if t.self.equal?(game) && t.method_id == :history_entries_for_display }
+    stages, described = meter.enable do
+      [game.event_presentation_stages(event, port, prior, following, viewer), game.describe_event(event, port, following, viewer)]
+    end
+    assert_equal(0, scans, 'A current move visited the complete display history')
+    expected = group.reject { |line| [:turn, :result].include?(line.kind) || (line.kind == :scenery && line.actor != viewer) }.map(&:text)
+    assert_equal(expected, described)
+    assert_equal(expected, stages.flat_map { |stage| stage[:descriptions] })
+    assert_equal(group, stages.flat_map { |stage| stage[:history] })
+  end
+end
 
 # Expiration is a notice, not a second roll or a new random draw. Modifiers
 # still last exactly the requested number of race rolls.

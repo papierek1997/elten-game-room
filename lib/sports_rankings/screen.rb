@@ -74,7 +74,7 @@ module GameRoomSportsRankings
 
     def show_statistics
       @player ||= @user
-      @generation, @pending_request, @active_request = 0, nil, nil
+      @generation, @pending_request, @active_request, @report = 0, nil, nil, nil
       @period = ListBox.new(period_labels.map { |label| text(label) }, header: text(_('Period')), quiet: true)
       control = EditBox.new(text(_('Player statistics')), type: EditBox::Flags::ReadOnly | EditBox::Flags::MultiLine,
         text: text(_('Loading statistics')), quiet: true)
@@ -102,7 +102,7 @@ module GameRoomSportsRankings
         request_results(control)
       end
       own.on(:press) { @player = @user; request_results(control) }
-      @period.on(:move) { request_results(control) }
+      @period.on(:move) { change_period(control) }
       @work = GameRoomBackground::Work.new
       refresh.on(:press) { request_results(control, fresh: true) }
       @form.statistics_update = -> { receive_results(control) }
@@ -111,19 +111,49 @@ module GameRoomSportsRankings
     ensure
       @token&.cancel
       @work&.close
-      @work = @token = @pending_request = @active_request = @opponents_control = nil
+      @work = @token = @pending_request = @active_request = @opponents_control = @report = nil
       @form.statistics_update = nil if @form
     end
 
     def request_results(control, fresh: false)
       return unless current?
       @generation += 1
+      @report = nil
       @pending_request = {generation: @generation, player: @player.dup.freeze,
-        mode: @mode, period: @period.index, fresh: fresh}.freeze
-      control.header = text(_('%{player}: %{period}')) % {player: text(@player), period: text(period_labels.fetch(@period.index))}
+        mode: @mode, fresh: fresh}.freeze
+      update_header(control)
       control.set_text(text(_('Loading statistics')))
       show_opponents(nil, text(_('Loading statistics')))
       start_pending
+    end
+
+    def update_header(control)
+      control.header = text(_('%{player}: %{period}')) % {player: text(@player), period: text(period_labels.fetch(@period.index))}
+    end
+
+    def report_for_today?(day)
+      day == @today.call
+    rescue GameRoomNetworkErrors::ClockUnavailable
+      false
+    end
+
+    def change_period(control)
+      return unless current?
+      update_header(control)
+      # The current request covers all five periods. Keep only the aggregates
+      # for this open form, never the underlying matches or a previous player.
+      if @report && report_for_today?(@report.fetch(:day))
+        display_period(control)
+      elsif !@active_request && !@pending_request
+        request_results(control)
+      end
+    end
+
+    def display_period(control)
+      period = @period.index
+      row = @report.fetch(:totals).fetch(Personal::PERIODS.fetch(period))
+      control.set_text(statistics_text(row || empty_statistics(@player)))
+      show_opponents(@report.fetch(:opponents), text(_('No matches against other players')), period: period)
     end
 
     def start_pending
@@ -135,8 +165,10 @@ module GameRoomSportsRankings
         raise Unavailable, 'Statistics account changed' unless current?
         GameRoomClock.synchronize
         today = @today.call
-        @service.store.player_statistics(game: @game.id, mode: request.fetch(:mode), today: today,
+        totals, personal = @service.store.player_statistics(game: @game.id, mode: request.fetch(:mode), today: today,
           player: request.fetch(:player), cancellation_token: token, fresh: request.fetch(:fresh))
+        raise Unavailable, 'Missing statistics response' unless totals.is_a?(Hash) && personal.is_a?(Array)
+        {day: today, totals: totals, opponents: personal.reject { |entry| entry.fetch('own') }}
       end
       @active_request, @token, @pending_request = request, token, nil
     end
@@ -146,12 +178,11 @@ module GameRoomSportsRankings
       if (outcome = @work.take)
         request, @active_request, @token = @active_request, nil, nil
         value, error = outcome
-        totals, personal = value if value.is_a?(Array)
         if request && request.fetch(:generation) == @generation
-          if totals.is_a?(Hash) && personal.is_a?(Array) && !error
-            row = totals.fetch(Personal::PERIODS.fetch(request.fetch(:period)))
-            control.set_text(statistics_text(row || empty_statistics(request.fetch(:player))))
-            show_opponents(personal.reject { |entry| entry.fetch('own') }, text(_('No matches against other players')), period: request.fetch(:period))
+          if value && !error
+            return request_results(control) unless report_for_today?(value.fetch(:day))
+            @report = value
+            display_period(control)
           else
             show_error(control, error || Unavailable.new('Missing statistics response'))
           end

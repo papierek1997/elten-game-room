@@ -35,7 +35,9 @@ warning = game.timer_announcements(initial, "Alice", now: deadline - 5)
 assert_equal(1, warning.length)
 assert_equal(["5 seconds remain.", "buzzer2"], warning.first.drop(1))
 [4, 3, 2, 1].each do |remaining|
-  assert_equal(warning, game.timer_announcements(initial, "Bob", now: deadline - remaining))
+  delayed = game.timer_announcements(initial, "Bob", now: deadline - remaining)
+  unit = remaining == 1 ? 'second' : 'seconds'
+  assert_equal([[warning.first.first, "#{remaining} #{unit}", 'buzzer2', :skip_on_reconstruction]], delayed)
 end
 expired = game.timer_announcements(initial, "Alice", now: deadline)
 assert_equal(1, expired.length)

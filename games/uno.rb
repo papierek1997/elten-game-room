@@ -1,6 +1,7 @@
 require "digest"
 require_relative "card_game"
 require_relative "../lib/game_bots"
+require_relative "../lib/game_round_cues"
 
 require_relative "../lib/game_room_localization"
 
@@ -35,23 +36,29 @@ module GameRoomGames
         CARD_HAND_ORDER
       end
     end
-    COLOR_NAMES = {
-      "R" => _("red"), "Y" => _("yellow"), "G" => _("green"), "B" => _("blue"),
-      "O" => _("orange"), "P" => _("pink"), "T" => _("teal"), "U" => _("purple")
-    }.freeze
-    TYPE_NAMES = {
-      "S" => _("skip"), "V" => _("reverse"), "D" => _("draw two"),
-      "W" => _("wild"), "F" => _("wild draw four"), "E" => _("skip everyone"),
-      "A" => _("discard all"), "X" => _("draw four"), "6" => _("wild draw six"),
-      "T" => _("wild draw ten"), "R" => _("wild reverse draw four"),
-      "C" => _("wild colour roulette"), "I" => _("draw one"),
-      "H" => _("draw five"), "L" => _("flip"), "B" => _("buzzer")
-    }.freeze
-    DECKS = [
-      OptionChoice.new(value: "classic", label: _("Classic UNO deck")),
-      OptionChoice.new(value: "no_mercy", label: _("UNO No Mercy deck")),
-      OptionChoice.new(value: "flip", label: _("UNO Flip deck"))
-    ].freeze
+    COLOR_NAMES = GameRoomLocalization.catalog_data do
+      {
+        "R" => _("red"), "Y" => _("yellow"), "G" => _("green"), "B" => _("blue"),
+        "O" => _("orange"), "P" => _("pink"), "T" => _("teal"), "U" => _("purple")
+      }
+    end
+    TYPE_NAMES = GameRoomLocalization.catalog_data do
+      {
+        "S" => _("skip"), "V" => _("reverse"), "D" => _("draw two"),
+        "W" => _("wild"), "F" => _("wild draw four"), "E" => _("skip everyone"),
+        "A" => _("discard all"), "X" => _("draw four"), "6" => _("wild draw six"),
+        "T" => _("wild draw ten"), "R" => _("wild reverse draw four"),
+        "C" => _("wild colour roulette"), "I" => _("draw one"),
+        "H" => _("draw five"), "L" => _("flip"), "B" => _("buzzer")
+      }
+    end
+    DECKS = GameRoomLocalization.catalog_data do
+      [
+        OptionChoice.new(value: "classic", label: _("Classic UNO deck")),
+        OptionChoice.new(value: "no_mercy", label: _("UNO No Mercy deck")),
+        OptionChoice.new(value: "flip", label: _("UNO Flip deck"))
+      ]
+    end
     NO_MERCY_DECK = ->(options) { options["deck"].to_s == "no_mercy" }
 
     def event_sound_cues(event:, before_replay:, after_replay:, history:, viewer:, random_variant:)
@@ -64,7 +71,7 @@ module GameRoomGames
       elsif action == "uno"
         cues << "buzzer2" if event_history.any? { |entry| entry.key.to_s.start_with?("uno:") }
       elsif %w[draw turn_timeout catch challenge].include?(action)
-        cues << "draw"
+        cues << "draw" if event_history.any? { |entry| entry.field == "cards_drawn" && entry.value.to_i.positive? }
       elsif action == "play"
         cues << "play"
         type = event["value"].to_s[1]
@@ -77,7 +84,7 @@ module GameRoomGames
         cues << "interception"
       end
       round_result = event_history.find { |entry| entry.kind == :round_result }
-      if round_result && GameRoomParticipants.includes?(after_replay.players, viewer)
+      if round_result && GameRoomRoundCues.active_listener?(self,before_replay,viewer)
         cues << (GameRoomParticipants.same?(round_result.actor, viewer) ? "win1" : "lose1")
       end
       cues
@@ -87,11 +94,11 @@ module GameRoomGames
       "uno"
     end
 
-    def notification_option_keys(_options); %w[deck interceptions super_interceptions score_limit]; end
+    def notification_option_keys(_options); %w[deck interceptions score_limit]; end
     def notification_variant(options)
-      interception = if options["interceptions"] == true || options["super_interceptions"] == true
+      interception = if options["interceptions"] == true
         _("with interceptions")
-      elsif options["interceptions"] == false && options["super_interceptions"] == false
+      elsif options["interceptions"] == false
         _("without interceptions")
       end
       [notification_choice(options, "deck"), interception, notification_points(options, "score_limit")].compact.join(", ")
@@ -131,7 +138,7 @@ module GameRoomGames
 
     def option_definitions
       [
-        OptionDefinition.new(key: "deck", label: _("UNO deck"), kind: :choice, default: "classic", choices: DECKS),
+        OptionDefinition.new(key: "deck", label: _("UNO deck"), kind: :choice, default: "classic", choices: DECKS.call),
         OptionDefinition.new(key: "score_limit", label: _("Eliminate a player at this score"), kind: :integer, default: 500),
         OptionDefinition.new(key: "draw_responses", label: _("Draw responses"), kind: :boolean, default: true),
         OptionDefinition.new(key: "advanced_responses", label: _("Advanced responses"), kind: :boolean, default: false,
@@ -190,6 +197,8 @@ module GameRoomGames
       [ids.length, ids.max.to_i]
     end
 
+    def cache_bot_delay_revision?; true; end
+
     def bot_move_delay(replay, actor, context: nil)
       state = replay.state
       return 0.0 if colour_choice_pending?(state) && same_user?(state[:colour_choice_player], actor)
@@ -199,10 +208,10 @@ module GameRoomGames
 
     def options_summary(options)
       values = normalize_options(options)
-      deck = DECKS.find { |choice| choice.value == values["deck"] }&.label
+      deck = DECKS.call.find { |choice| choice.value == values["deck"] }&.label
       _("%{deck}; score limit %{score}; draw responses: %{responses}; optional draw limit: %{draws}; thinking time: %{time}; bot delay: %{delay} s") % {
         deck: deck, score: values["score_limit"], responses: values["draw_responses"] ? _("on") : _("off"),
-        draws: values["maximum_optional_draws"], delay: values["bot_delay"],
+        draws: values["allow_optional_draw"] ? values["maximum_optional_draws"] : 0, delay: values["bot_delay"],
         time: values["thinking_time"].to_i.zero? ? _("unlimited") : _("%{seconds} seconds") % { seconds: values["thinking_time"] }
       }
     end
@@ -227,10 +236,10 @@ module GameRoomGames
       reduce_event(state, event, session, repository, history)
     end
 
-    def reduce_event(state, event, session, repository, history)
+    def reduce_event(state, event, session, repository, target)
       actor = repository.actor_of(event, session)
-      previous_recycle = state[:recycle]
-      applied = case event["action"].to_s
+      with_deck_event_history(target, state, event, repository) do |history|
+        case event["action"].to_s
         when "deal" then apply_deal(state, event, actor, repository, history)
         when "play" then apply_play(state, event, actor, repository, history)
         when "choose_colour" then apply_choose_colour(state, event, actor, repository, history)
@@ -243,8 +252,7 @@ module GameRoomGames
         when "buzz" then apply_buzz(state, event, actor, repository, history)
         else false
         end
-      record_deck_reshuffle(history, previous_recycle, state[:recycle], repository.event_id(event)) if applied
-      applied
+      end
     end
 
     def automatic_action(replay, actor, context: nil)
@@ -276,18 +284,22 @@ module GameRoomGames
       state = replay.state
       return [] if state[:current_player] == nil
       return [state[:colour_choice_player]] if colour_choice_pending?(state)
+      active = active_players(state)
       if state[:buzzer_active]
-        return active_players(state).reject { |player| state[:buzzer_pressed][player] }
+        return active.reject { |player| state[:buzzer_pressed][player] }
       end
-      actors = active_players(state).select { |player| hand_for(state, player).length == 1 && !(state[:uno_declarations] || {})[player] }
+      actors = active.select { |player| hand_for(state, player).length == 1 && !(state[:uno_declarations] || {})[player] }
       straight_actor = state[:straight_actor]
-      if straight_actor != nil && active_players(state).include?(straight_actor) &&
+      if straight_actor != nil && active.include?(straight_actor) &&
           hand_for(state, straight_actor).any? { |card| straight_continuation?(state, straight_actor, card) }
         actors << straight_actor
       end
       actors << state[:current_player]
+      # Anyone still playing may catch the exposed player; that player may
+      # declare UNO instead. Keep declaration/current-turn priority intact.
+      return (actors + active).uniq if catchable_player(state)
       if state[:options]["interceptions"] && state[:phase] == :playing
-        active_players(state).each do |player|
+        active.each do |player|
           next if same_user?(player, state[:current_player])
           actors << player if hand_for(state, player).any? { |card| interceptable?(state, card) }
         end
@@ -306,8 +318,7 @@ module GameRoomGames
         end
       end
       if state[:buzzer_active]
-        player = player_key(state, actor)
-        return [] if player == nil || state[:buzzer_pressed][player]
+        return [] unless can_buzz?(state, actor)
         return [{ "kind" => "command", "action" => "buzz" }]
       end
       announcements = []
@@ -331,9 +342,8 @@ module GameRoomGames
         playable?(state, card) ? card_actions(card, state, false, actor) : []
       end
       actions << { "kind" => "command", "action" => "draw" } if can_draw?(state, actor)
-      actions << { "kind" => "command", "action" => "pass" } if state[:optional_draws].to_i > 0 && state[:pending_draw].zero?
       actions.concat(announcements)
-      actions << { "kind" => "command", "action" => "challenge" } if state[:options]["bluff_challenge"] && state[:challenge_player] != nil
+      actions << { "kind" => "command", "action" => "challenge" } if can_challenge?(state, actor)
       actions
     end
 
@@ -341,7 +351,8 @@ module GameRoomGames
       state = replay.state
       return nil if state == nil || state[:phase] != :playing || state[:buzzer_active]
       return nil if colour_choice_pending?(state) || !same_user?(state[:current_player], viewer)
-      return nil if %w[straights interceptions super_interceptions buzzers].any? { |key| state[:options][key] }
+      options = state[:options]
+      return nil if options["straights"] || options["interceptions"] || buzzer_cards_active?(options)
 
       actions = legal_actions(replay, viewer).select do |action|
         action["kind"] == "card" && action["action"] == "play" && !action["interception"] && !action["straight"]
@@ -418,10 +429,10 @@ module GameRoomGames
           next_turn_deadline(state, context)
         end
         [:ok, event_plan("play", [card, choice, event_deadline].join("|"))]
-      when "draw", "pass", "uno", "catch", "challenge", "buzz"
+      when "draw", "uno", "catch", "challenge", "buzz"
         return [:cannot_draw, nil] if action == "draw" && !legal.any? { |item| item["action"] == "draw" }
         return [:invalid, nil] if !legal.any? { |item| item["action"] == action }
-        timed_value = %w[draw pass challenge buzz].include?(action) ? next_turn_deadline(state, context).to_s : ""
+        timed_value = %w[draw challenge buzz].include?(action) ? next_turn_deadline(state, context).to_s : ""
         timed_value = "#{catchable_player(state, actor)}|#{next_turn_deadline(state, context)}" if action == "catch"
         [:ok, event_plan(action, timed_value)]
       else
@@ -438,7 +449,7 @@ module GameRoomGames
       state = replay.state
       if colour_choice_pending?(state) && same_user?(state[:colour_choice_player], viewer)
         colours = colour_choice_order(state).map do |colour|
-          GameSurfaces::Card.new(id: colour, label: COLOR_NAMES.fetch(colour), value: colour,
+          GameSurfaces::Card.new(id: colour, label: COLOR_NAMES.call.fetch(colour), value: colour,
             choices: [], sort_keys: {})
         end
         return GameSurfaces::CardTableSpec.new(zones: [GameSurfaces::CardZoneSpec.new(
@@ -451,7 +462,7 @@ module GameRoomGames
         choices = colour_choice_pending?(state) || too_late_interception?(state, viewer, card) ? [] : card_choices(card, state, viewer)
         GameSurfaces::Card.new(id: card, label: uno_label(card, state), value: card, choices: choices,
           navigation_group: GameSurfaces::CardNavigationGroup.new(id: card_color(card) || "wild",
-            label: card_color(card) ? COLOR_NAMES.fetch(card_color(card)) : _("Wild cards"),
+            label: card_color(card) ? COLOR_NAMES.call.fetch(card_color(card)) : _("Wild cards"),
             order: hand_suit_order.index(card_color(card)) || hand_suit_order.length),
           choice_header: state[:options]["zero_seven"] && card_number(card) == 7 ? _("Choose a player to exchange hands with") : _("Choose a colour"), sort_keys: {
             "colour" => uno_sort_key(card),
@@ -512,8 +523,7 @@ module GameRoomGames
         announcement_shortcut(key: "e", label: _("read card counts"), message: card_counts_text(state)),
         announcement_shortcut(key: "s", label: _("read the scores"), message: scores_text(state, sorted: true)),
         GameShortcut.new(key: "u", label: _("declare or catch UNO"), kind: :action, action_kind: "command", action_name: hand_for(state, viewer).length == 1 && !(state[:uno_declarations] || {})[player_key(state, viewer)] ? "uno" : (catchable_player(state, viewer) ? "catch" : "uno")),
-        GameShortcut.new(key: "f", label: _("challenge Wild Draw Four"), kind: :action, action_kind: "command", action_name: "challenge"),
-        announcement_shortcut(key: "g", label: _("read the draw obligation"), message: penalty_text(state)),
+        announcement_shortcut(key: "g", label: _("read the draw obligation"), message: penalty_text(state, viewer)),
         surface_shortcut(key: "c", modifiers: [:shift], label: _("sort cards by colour"),
           command: "sort_cards", payload: { "mode" => "colour", "toggle" => true,
             "ascending_message" => _("Your cards are now sorted by ascending color."),
@@ -523,7 +533,11 @@ module GameRoomGames
             "ascending_message" => _("Your cards are now sorted by ascending number."),
             "descending_message" => _("Your cards are now sorted by descending number.") })
       ]
-      if state[:buzzer_active] && !state[:buzzer_pressed][player_key(state, viewer)]
+      if can_challenge?(state, viewer)
+        shortcuts << GameShortcut.new(key: "f", label: _("challenge Wild Draw Four"), kind: :action,
+          action_kind: "command", action_name: "challenge")
+      end
+      if can_buzz?(state, viewer)
         shortcuts << GameShortcut.new(key: "b", label: _("press the buzzer"), kind: :action,
           action_kind: "command", action_name: "buzz")
       end
@@ -545,7 +559,6 @@ module GameRoomGames
         return hand_for(state, actor).count { |card| !wild?(card) && card_color(card) == colour } * 45.0
       end
       return -50.0 * [state[:pending_draw].to_i, 4].max if action["action"] == "draw"
-      return -300.0 if action["action"] == "pass"
       return 10_000.0 if %w[uno catch buzz].include?(action["action"])
       if action["action"] == "challenge"
         count = hand_for(state, state[:challenge_source]).length
@@ -710,7 +723,7 @@ module GameRoomGames
       id = repository.event_id(event)
       history << HistoryEntry.new(key: "colour:#{id}",
         text: _("%{player} chose %{colour}.") % {
-          player: participant_name(player), colour: COLOR_NAMES.fetch(colour)
+          player: participant_name(player), colour: COLOR_NAMES.call.fetch(colour)
         }, event_id: id, actor: actor, kind: :game)
       finish_pending_round(state, id, history)
       true
@@ -740,7 +753,7 @@ module GameRoomGames
       id = repository.event_id(event)
       history << HistoryEntry.new(key: "draw:#{id}", text: penalty ?
         n_("%{player} drew %{count} penalty card.", "%{player} drew %{count} penalty cards.", drawn.length) % { player: participant_name(player), count: drawn.length } :
-        n_("%{player} drew %{count} card.", "%{player} drew %{count} cards.", drawn.length) % { player: participant_name(player), count: drawn.length }, event_id: id, actor: actor, kind: :draw)
+        n_("%{player} drew %{count} card.", "%{player} drew %{count} cards.", drawn.length) % { player: participant_name(player), count: drawn.length }, event_id: id, actor: actor, kind: :draw, field: "cards_drawn", value: drawn.length)
       clear_pending_penalty(state) if penalty
       state[:challenge_player] = nil if penalty
       state[:challenge_legal] = nil if penalty
@@ -759,6 +772,7 @@ module GameRoomGames
       true
     end
 
+    # Earlier accepted games could record this bot-only action.
     def apply_pass(state, event, actor, repository, history)
       return false if !same_user?(actor, state[:current_player]) || state[:optional_draws].zero? || state[:pending_draw] > 0
       clear_straight(state)
@@ -782,11 +796,16 @@ module GameRoomGames
       target = catchable_player(state, actor)
       expected, deadline = event["value"].to_s.split("|", 2)
       return false if expected == nil || target == nil || player_key(state, actor) == nil || (!expected.empty? && !same_user?(expected, target))
-      draw_cards(state, 2, player: target).each { |card| state[:hands][target] << card }
+      cards = draw_cards(state, 2, player: target)
+      state[:hands][target].concat(cards)
       state[:declared_uno] = target
       state[:uno_window] = nil
       apply_no_mercy(state, target, repository.event_id(event), history, deadline: deadline.to_i)
-      history << HistoryEntry.new(key: "catch:#{repository.event_id(event)}", text: _("%{player} caught %{target} without UNO. %{target} draws two cards.") % { player: participant_name(actor), target: participant_name(target) }, event_id: repository.event_id(event), actor: actor, kind: :game)
+      text = n_("%{player} caught %{target} without UNO. %{target} draws %{count} card.",
+        "%{player} caught %{target} without UNO. %{target} draws %{count} cards.", cards.size) % {
+          player: participant_name(actor), target: participant_name(target), count: cards.size }
+      history << HistoryEntry.new(key: "catch:#{repository.event_id(event)}", text: text,
+        event_id: repository.event_id(event), actor: actor, kind: :game, field: "cards_drawn", value: cards.size)
       true
     end
 
@@ -805,7 +824,8 @@ module GameRoomGames
       outcome = challenge_was_legal ? _("Challenge failed.") : _("Challenge succeeded.")
       payment = n_("%{player} drew %{count} penalty card.", "%{player} drew %{count} penalty cards.", drawn.length) % { player: participant_name(player), count: drawn.length }
       text = _("%{challenger} challenges the +4 played by %{source}. %{outcome} %{payment}") % { challenger: participant_name(actor), source: participant_name(source), outcome: outcome, payment: payment }
-      history << HistoryEntry.new(key: "challenge:#{id}", text: text, event_id: id, actor: actor, kind: :game)
+      history << HistoryEntry.new(key: "challenge:#{id}", text: text, event_id: id, actor: actor, kind: :game,
+        field: "cards_drawn", value: drawn.size)
       clear_pending_penalty(state)
       state[:challenge_player] = nil
       state[:challenge_legal] = nil
@@ -817,7 +837,7 @@ module GameRoomGames
 
     def apply_buzz(state, event, actor, repository, history)
       player = player_key(state, actor)
-      return false if state[:phase] != :playing || !state[:buzzer_active] || !active_players(state).include?(player) || state[:buzzer_pressed][player]
+      return false unless can_buzz?(state, player)
 
       state[:buzzer_pressed][player] = true
       id = repository.event_id(event)
@@ -829,9 +849,10 @@ module GameRoomGames
         state[:buzzer_player] = nil
         state[:free_play] = true
         state[:turn_deadline] = event["value"].to_s.to_i
-        history << HistoryEntry.new(key: "buzzer:#{id}", text: _("%{player} was last at the buzzer and draws two cards.") % {
-          player: participant_name(player)
-        }, event_id: id, actor: actor, kind: :game)
+        history << HistoryEntry.new(key: "buzzer:#{id}", text: n_("%{player} was last at the buzzer and draws %{count} card.",
+          "%{player} was last at the buzzer and draws %{count} cards.", cards.size) % {
+          player: participant_name(player), count: cards.size
+        }, event_id: id, actor: actor, kind: :game, field: "cards_drawn", value: cards.size)
         (state[:uno_declarations] ||= {}).delete(player)
         apply_no_mercy(state, player, id, history, deadline: event["value"].to_s.to_i)
         finish_pending_round(state, id, history)
@@ -864,7 +885,7 @@ module GameRoomGames
       id = repository.event_id(event)
       history << HistoryEntry.new(key: "timeout:#{id}", text: n_("%{player} ran out of time and drew %{count} card.", "%{player} ran out of time and drew %{count} cards.", cards.length) % {
         player: participant_name(player), count: cards.length
-      }, event_id: id, actor: actor, kind: :game)
+      }, event_id: id, actor: actor, kind: :game, field: "cards_drawn", value: cards.size)
       apply_no_mercy(state, player, id, history, deadline: next_deadline)
       finish_pending_round(state, id, history)
       advance_turn(state, player, next_deadline) if state[:phase] == :playing && same_user?(state[:current_player], player)
@@ -996,9 +1017,13 @@ module GameRoomGames
       when "flip" then flip_deck
       else classic_deck
       end
-      return cards if !options["buzzers"] || options["deck"].to_s == "flip"
+      return cards unless buzzer_cards_active?(options)
 
       cards + buzzer_cards
+    end
+
+    def buzzer_cards_active?(options)
+      options["buzzers"] && options["deck"].to_s != "flip"
     end
 
     def buzzer_cards
@@ -1103,7 +1128,7 @@ module GameRoomGames
         return _("wild draw two") if type == "F" && state[:side] == :light
         return _("wild draw colour") if type == "C" && state[:side] == :dark
       end
-      TYPE_NAMES.fetch(type, type)
+      TYPE_NAMES.call.fetch(type, type)
     end
 
     def face_sort_index(face)
@@ -1161,12 +1186,12 @@ module GameRoomGames
       face = card_face(card)
       value = card_type_name(card, state)
       return value if wild?(card)
-      _("%{colour} %{value}") % { colour: COLOR_NAMES.fetch(card_color(card)), value: value }
+      _("%{colour} %{value}") % { colour: COLOR_NAMES.call.fetch(card_color(card)), value: value }
     end
 
     def played_label(card, choice, state = nil)
       return uno_label(card, state) if !wild?(card) || buzzer?(card)
-      _("%{card}; colour %{colour}") % { card: uno_label(card, state), colour: COLOR_NAMES.fetch(choice, choice) }
+      _("%{card}; colour %{colour}") % { card: uno_label(card, state), colour: COLOR_NAMES.call.fetch(choice, choice) }
     end
 
     def uno_sort_key(card)
@@ -1361,6 +1386,7 @@ module GameRoomGames
     def catchable_player(state, actor = nil)
       player = state[:uno_window]
       return nil if state[:phase] != :playing || player == nil || same_user?(player, actor)
+      return nil if state[:eliminated][player] || state[:round_eliminated][player]
       player if state[:hands][player].length == 1 && !(state[:uno_declarations] || {})[player]
     end
 
@@ -1380,7 +1406,7 @@ module GameRoomGames
 
       return _("%{card}; any card may be played.") % { card: uno_label(top, state) } if state[:free_play]
 
-      _("%{card}; current colour: %{colour}.") % { card: uno_label(top, state), colour: COLOR_NAMES.fetch(state[:colour], state[:colour]) }
+      _("%{card}; current colour: %{colour}.") % { card: uno_label(top, state), colour: COLOR_NAMES.call.fetch(state[:colour], state[:colour]) }
     end
 
     def top_card_text(state)
@@ -1396,7 +1422,7 @@ module GameRoomGames
       colour = state[:colour].to_s
       return _("There is no current colour.") if colour.empty?
 
-      _("Current colour: %{colour}.") % { colour: COLOR_NAMES.fetch(colour, colour) }
+      _("Current colour: %{colour}.") % { colour: COLOR_NAMES.call.fetch(colour, colour) }
     end
 
     def scores_text(state, sorted: false)
@@ -1410,10 +1436,25 @@ module GameRoomGames
       end.join(". ") + "."
     end
 
-    def penalty_text(state)
-      return _("Buzzer: press B.") if state[:buzzer_active]
+    def can_challenge?(state, viewer)
+      state[:phase] == :playing && state[:options]["bluff_challenge"] && state[:options]["deck"] == "classic" &&
+        state[:challenge_player] && same_user?(state[:challenge_player], viewer) && same_user?(state[:current_player], viewer)
+    end
+
+    def can_buzz?(state, viewer)
+      return false unless state[:phase] == :playing && state[:buzzer_active]
+      player = player_key(state, viewer)
+      player && !state[:eliminated][player] && !state[:round_eliminated][player] && !state[:buzzer_pressed][player]
+    end
+
+    def buzzer_status(state, viewer)
+      can_buzz?(state, viewer) ? _("Buzzer: press B.") : _("Waiting for the other players.")
+    end
+
+    def penalty_text(state, viewer = nil)
+      return buzzer_status(state, viewer) if state[:buzzer_active]
       if state[:pending_type] == "C" && state[:pending_colour] != nil
-        return _("%{player} must draw until a %{colour} card appears.") % { player: participant_name(state[:current_player]), colour: COLOR_NAMES.fetch(state[:pending_colour]) }
+        return _("%{player} must draw until a %{colour} card appears.") % { player: participant_name(state[:current_player]), colour: COLOR_NAMES.call.fetch(state[:pending_colour]) }
       end
       return _("There is no draw obligation.") if state[:pending_draw].zero?
       n_("%{player} must draw %{count} card.", "%{player} must draw %{count} cards.", state[:pending_draw]) % { player: participant_name(state[:current_player]), count: state[:pending_draw] }
@@ -1427,7 +1468,7 @@ module GameRoomGames
           player: participant_name(state[:colour_choice_player])
         }
       end
-      return _("Buzzer: press B.") if state[:buzzer_active]
+      return buzzer_status(state, viewer) if state[:buzzer_active]
       _("Waiting for %{player}") % { player: participant_name(state[:current_player]) }
     end
   end

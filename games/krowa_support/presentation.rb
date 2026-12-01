@@ -5,6 +5,10 @@ require_relative "../../lib/game_room_localization"
 module GameRoomGames
   using GameRoomLocalization::Translations
   module KrowaPresentation
+    def attempt_count_text(count)
+      n_("%{count} attempt", "%{count} attempts", count) % {count: count}
+    end
+
     def rule_sections
       generated_rule_sections
     end
@@ -79,19 +83,34 @@ module GameRoomGames
 
     def event_sounds(event, _before, after, viewer, repository)
       return [] unless event["action"] == "krowa_score"
-      trial = after.state[:attempts].find { |item| item[:event_id] == repository.event_id(event).to_i }
+      event_id = repository.event_id(event).to_i
+      trial = after.state[:attempts].reverse_each.find { |item| item[:event_id] == event_id }
       return [] unless trial && trial[:matches] == after.state[:length]
       after.state[:options]["variant"] == "race" && !same_user?(trial[:player], viewer) ? ["krowa-opponent-guessed"] : ["krowa-success"]
     end
 
     def history_entries_for_display(replay, viewer, surface_state: {})
-      return replay.history if tower?(replay.state) || !replay.players.any? { |name| same_user?(name, viewer) }
-      entries = replay.history.reject { |item| item.kind == :guess && !same_user?(item.actor, viewer) }
+      trials = nil
+      visible_krowa_history(replay, viewer, replay.history) do |id|
+        trials ||= replay.state[:attempts].to_h { |trial| [trial[:event_id], trial] }
+        trials[id]
+      end
+    end
+
+    def describe_event(event, repository, replay, viewer)
+      entries = GameRoomSnapshot.history_for_event(replay.history, repository.event_id(event))
+      visible_krowa_history(replay, viewer, entries) do |id|
+        replay.state[:attempts].reverse_each.find { |trial| trial[:event_id] == id }
+      end.map(&:text)
+    end
+
+    def visible_krowa_history(replay, viewer, entries)
+      return entries if tower?(replay.state) || !replay.players.any? { |name| same_user?(name, viewer) }
+      entries = entries.reject { |item| item.kind == :guess && !same_user?(item.actor, viewer) }
       return entries unless solo_view?(replay, viewer)
 
-      trials = replay.state[:attempts].to_h { |trial| [trial[:event_id], trial] }
       entries.map do |item|
-        trial = trials[item.event_id] if item.kind == :guess
+        trial = yield(item.event_id) if item.kind == :guess
         next item unless trial
 
         copy = item.dup
@@ -100,9 +119,7 @@ module GameRoomGames
       end
     end
 
-    def describe_event(event, repository, replay, viewer)
-      history_entries_for_display(replay, viewer).select { |item| item.event_id == repository.event_id(event).to_i }.map(&:text)
-    end
+    private :visible_krowa_history
 
     def participant_status(replay, participant, connected: true)
       return super unless connected
@@ -170,24 +187,23 @@ module GameRoomGames
             count: state[:completed].length, used: state[:attempts].length, limit: tower_attempt_limit(state[:length])}]
         end
         state[:completed].each_with_index do |round, index|
-          lines << _("%{round}. %{word}: %{attempts} attempts") % {
-            round: index + 1, word: round[:word], attempts: round[:attempts]
+          lines << _("%{round}. %{word}: %{attempts}") % {
+            round: index + 1, word: round[:word], attempts: attempt_count_text(round[:attempts])
           }
         end
         return lines.join("\r\n")
       end
-      metric = state[:options]["race_scoring"] == "time" ? :elapsed : :attempts
-      state[:players].sort_by { |player| result = state[:results][player]; result && result[:solved] ? [0, result[metric]] : [1, 0] }.map do |player|
+      race_places(state).flatten(1).map do |player|
         result = state[:results][player]
         if result.nil?
-          _("%{player}: %{attempts} attempts, playing") % {player: participant_name(player), attempts: attempts_for(state, player).length}
+          _("%{player}: %{attempts}, playing") % {player: participant_name(player), attempts: attempt_count_text(attempts_for(state, player).length)}
         elsif result[:race_closed]
-          _("%{player}: not guessed, %{attempts} attempts") % {player: participant_name(player), attempts: result[:attempts]}
+          _("%{player}: not guessed, %{attempts}") % {player: participant_name(player), attempts: attempt_count_text(result[:attempts])}
         elsif !result[:solved]
           _("%{player}: surrendered") % {player: participant_name(player)}
         else
-          _("%{player}: %{attempts} attempts, %{seconds} s") % {
-            player: participant_name(player), attempts: result[:attempts], seconds: format('%.3f', result[:elapsed] / 1000.0)
+          _("%{player}: %{attempts}, %{seconds} s") % {
+            player: participant_name(player), attempts: attempt_count_text(result[:attempts]), seconds: format('%.3f', result[:elapsed] / 1000.0)
           }
         end
       end.join("\r\n")

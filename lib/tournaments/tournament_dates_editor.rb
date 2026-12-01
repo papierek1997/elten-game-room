@@ -12,12 +12,22 @@ module GameRoomTournaments
       return {'opens'=>nil,'closes'=>0,'starts'=>0,'deadline'=>0,'windows'=>[]} unless publication
       schedule=TournamentTiming.schedule(publication)
       values={'opens'=>publication['registration_opens_at'],'closes'=>publication['registration_closes_at'],
-        'starts'=>TournamentTiming.starts_at(publication) || 0,'deadline'=>TournamentTiming.deadline_at(publication) || 0,
+        'starts'=>TournamentTiming.starts_at(publication,schedule) || 0,'deadline'=>TournamentTiming.deadline_at(publication,schedule) || 0,
         'windows'=>Publication::Data.copy(schedule.fetch('windows'))}
       values['timezone']=publication.fetch('timezone') unless values['windows'].empty?
       hours=schedule['daily_hours']
       values['daily_hours']=Publication::Data.copy(hours) if hours
       values
+    end
+
+    def self.validation_message(code)
+      case code
+      when :registration_opens_after_start then _("Registration cannot open after the tournament starts.")
+      when :registration_after_start then _("Registration must close no later than the tournament starts.")
+      when :invalid_registration_time,:invalid_registration_window then _("Registration cannot close before it opens.")
+      when :deadline_before_start then _("The deadline must be later than the tournament start.")
+      when :invalid_playing_hours then _("Choose different start and end times, or turn off the playing-hours limit.")
+      end
     end
 
     def initialize(program:,values:,alert:,clock:)
@@ -32,14 +42,18 @@ module GameRoomTournaments
       introduction=readonly(_("Dates and playing hours"),_("Dates are optional. Without a date, you open or close registration and start the tournament yourself. The final deadline prevents new matches from starting, but does not stop games already in progress or award results."))
       @opening=ListBox.new([_("Immediately"),_("At a chosen time"),_("Manually by the organizer")].map{|s|text(s)},
         header:text(_("Open registration")),index:@values['opens'].nil? ? 0 : @values['opens']==0 ? 2 : 1,flags:ListBox::Flags::AnyDir,quiet:true)
-      @open_date=TournamentDateTimeField.new(time:@values['opens'].to_i>0 ? Time.at(@values['opens']).getlocal : now,label:text(_("Registration opens")))
+      @open_date=TournamentDateTimeField.new(time:@values['opens'].to_i>0 ? Time.at(@values['opens']).getlocal : now,label:text(_("Registration opens")),deferred:true)
       @dates={}
       @scheduled={}
       [['closes',_("Schedule the close of registration"),_("Registration closes")],
         ['starts',_("Schedule the tournament start"),_("Tournament starts")],
         ['deadline',_("Set an optional deadline"),_("Tournament deadline")]].each do |key,label,date_label|
         @scheduled[key]=CheckBox.new(text(label),checked:@values[key]>0)
-        @dates[key]=TournamentDateTimeField.new(time:@values[key]>0 ? Time.at(@values[key]).getlocal : now+3600,label:text(date_label))
+        @dates[key]=TournamentDateTimeField.new(time:@values[key]>0 ? Time.at(@values[key]).getlocal : now+3600,label:text(date_label),deferred:true)
+      end
+      if @values['deadline'].zero?
+        @dates['deadline'].suggest_day_after(@dates['starts'])
+        @dates['starts'].on_change { @dates['deadline'].suggest_day_after(@dates['starts']) }
       end
       hours=@values['daily_hours']
       @limited=CheckBox.new(text(_("Limit playing hours")),checked:!hours.nil?)
@@ -64,20 +78,25 @@ module GameRoomTournaments
       @hour_fields=[*@daily_start.fields,*@daily_end.fields,@zone,@hours_help]
       make_form(fields+[@keep_windows,@windows_description,@limited,*@hour_fields,save,back].compact,cancel:back)
       @form.accept_button=save
-      @opening.on(:move){interaction(focus:false){update_visibility}}
-      @scheduled.values.each{|control|control.on(:change){interaction(focus:false){update_visibility}}}
-      @limited.on(:change){interaction(focus:false){@keep_windows.checked=false if @limited.checked && @keep_windows; update_visibility}}
-      @keep_windows&.on(:change){interaction(focus:false){@limited.checked=false if @keep_windows.checked; update_visibility}}
+      @opening.on(:move){interaction(restore:false,focus:false){update_visibility}}
+      @scheduled.values.each{|control|control.on(:change){interaction(restore:false,focus:false){update_visibility}}}
+      @limited.on(:change){interaction(restore:false,focus:false){@keep_windows.checked=false if @limited.checked && @keep_windows; update_visibility}}
+      @keep_windows&.on(:change){interaction(restore:false,focus:false){@limited.checked=false if @keep_windows.checked; update_visibility}}
       update_visibility
     end
 
     def update_visibility
-      @open_date.fields.each{|field|@opening.index==1 ? @form.show(field) : @form.hide(field)}
-      @dates.each{|key,part|part.fields.each{|field|@scheduled[key].checked ? @form.show(field) : @form.hide(field)}}
+      show_date(@open_date,@opening.index==1)
+      @dates.each{|key,part|show_date(part,@scheduled[key].checked)}
       @hour_fields.each{|field|@limited.checked ? @form.show(field) : @form.hide(field)}
       if @windows_description
         @keep_windows.checked ? @form.show(@windows_description) : @form.hide(@windows_description)
       end
+    end
+
+    def show_date(part,visible)
+      part.activate if visible
+      part.fields.each{|field|visible ? @form.show(field) : @form.hide(field)}
     end
 
     def time_field(value,label)
@@ -98,21 +117,13 @@ module GameRoomTournaments
       values.delete('timezone') if values['windows'].empty?
       values['daily_hours']={'start'=>@daily_start.time,'end'=>@daily_end.time,'utc_offset_minutes'=>@offsets.fetch(@zone.index)} if @limited.checked
       row={'schema_version'=>2,'registration_opens_at'=>values['opens'] || @clock.call,'registration_closes_at'=>values['closes']}
-      if values['starts']>0 && values['deadline']>0 && values['deadline']<values['starts']
-        raise Publication::Invalid,:deadline_before_start
-      end
       schedule={'windows'=>values['windows'],'starts_at'=>values['starts'],'deadline_at'=>values['deadline']}
       schedule['daily_hours']=values['daily_hours'] if values['daily_hours']
       TournamentTiming.validate!(row,schedule)
       finish(values)
     rescue Publication::Invalid=>error
-      message=case error.code
-      when :registration_after_start then _("Registration must close no later than the tournament starts.")
-      when :deadline_before_start then _("The deadline cannot be earlier than the tournament start.")
-      when :invalid_playing_hours then _("Choose different start and end times, or turn off the playing-hours limit.")
-      else _("Registration cannot close before it opens.")
-      end
-      @alert.call(text(message))
+      message=self.class.validation_message(error.code) || _("Check tournament settings and dates: %{reason}")
+      @alert.call(text(message)%{reason:error.code})
     rescue LocalRegistrationTime::Invalid=>error
       @alert.call(error.message)
     end

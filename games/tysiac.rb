@@ -1,6 +1,8 @@
 require_relative "../lib/game_card_wire"
 require "digest"
 require_relative "base"
+require_relative "shared_wins"
+require_relative "public_event_replay"
 require_relative "../lib/tysiac_strategy"
 
 require_relative "../lib/game_room_localization"
@@ -13,6 +15,8 @@ module GameRoomGames
   # The private-hand adapter preserves the same rules and presentation.
   # The interface never announces cards passed to the other defenders.
   class Tysiac < Base
+    include SharedWins
+    include AccountCardReplay
     def round_pause_seconds(_replay); GameRoomRoundPause::SECONDS; end
     def standard_round_end_sound?; false; end
     CARD_HAND_ORDER = PLAYROOM_HAND_ORDER
@@ -23,20 +27,6 @@ module GameRoomGames
     def player_spatial_audio?; true; end
     RANKS = %w[9 J Q K T A].freeze
     SUITS = %w[H S D C].freeze
-    SUIT_NAMES = {
-      "C" => _("clubs"),
-      "D" => _("diamonds"),
-      "H" => _("hearts"),
-      "S" => _("spades")
-    }.freeze
-    RANK_NAMES = {
-      "9" => "9",
-      "J" => _("jack"),
-      "Q" => _("queen"),
-      "K" => _("king"),
-      "T" => "10",
-      "A" => _("ace")
-    }.freeze
     CARD_POINTS = {
       "9" => 0,
       "J" => 2,
@@ -120,12 +110,12 @@ module GameRoomGames
     end
 
     def bot_reward(replay, actor)
-      return 0.0 unless replay.finished?
+      return super if !replay.finished? || replay.draw
       replay.winner == score_unit(replay.state, actor) ? 1.0 : -1.0
     end
 
     def result_text(replay)
-      return nil unless replay.winner
+      return super unless replay.winner
       _("%{winner} won the game.") % {winner: unit_label(replay.state, replay.winner)}
     end
 
@@ -245,34 +235,9 @@ module GameRoomGames
       "#{controller_mapping.fetch(target.downcase)}|#{card}"
     end
 
-    def replay(session, events, repository)
-      players = repository.players_for(session)
-      state = initial_state(players, options_from_json(session["options"]))
-      GameRoomPrivateCardLedger.initialize_state(state, session) if GameRoomPrivateCards.enabled?(session)
-      accepted = []
-      history = [starting_history(players)]
-      events.each do |event|
-        break if state[:winner] != nil
-
-        applied = apply_replay_event(state, event, session, repository, history)
-        accepted << event if applied
-      end
-
-      Replay.new(
-        board: nil,
-        players: players,
-        current_player: state[:current_player],
-        winner: state[:winner],
-        draw: false,
-        accepted_events: accepted,
-        history: history,
-        state: state
-      )
-    end
-
     def automatic_action(replay, actor, context: nil)
       state = replay.state
-      return nil if state == nil || state[:winner] != nil
+      return nil if state == nil || replay.finished?
       return nil if !same_user?(actor, replay.players.first)
       return nil if ![:awaiting_deal, :round_complete].include?(state[:phase])
 
@@ -285,7 +250,7 @@ module GameRoomGames
 
     def legal_actions(replay, actor, context: nil)
       state = replay.state
-      return [] if state == nil || state[:winner] != nil
+      return [] if state == nil || replay.finished?
       return [] if !same_user?(state[:current_player], actor)
 
       case state[:phase]
@@ -435,10 +400,13 @@ module GameRoomGames
           ], value: "0", required: true, submit_on_select: true
         )
       end
-      hand_cards = hand_for(state, viewer).sort_by { |card| card_sort_key(card) }.map do |card|
-        item = surface_card(state, viewer, card)
-        item.sort_keys = standard_hand_sort_keys(rank: card_rank(card), suit: card_suit(card), position: hand_for(state, viewer).index(card))
-          item.navigation_group = standard_hand_navigation_group(rank: card_rank(card), suit: card_suit(card))
+      hand = hand_for(state, viewer)
+      bids = surface_bid_choices(state, viewer) unless hand.empty?
+      hand_cards = hand.each_with_index.sort_by { |card, _position| card_sort_key(card) }.map do |card, position|
+        item = surface_card(state, viewer, card, bids)
+        rank, suit = card_rank(card), card_suit(card)
+        item.sort_keys = standard_hand_sort_keys(rank: rank, suit: suit, position: position)
+        item.navigation_group = standard_hand_navigation_group(rank: rank, suit: suit)
         item
       end
       cards = GameSurfaces::CardTableSpec.new(default_sort: default_hand_sort, sort_modes: hand_sort_modes, zones: [
@@ -446,7 +414,7 @@ module GameRoomGames
           id: "hand",
           header: hand_header(state, viewer),
           cards: hand_cards,
-          hand_order: hand_for(state, viewer).dup, hand_epoch: [viewer, state[:round], state[:redeal_count]].compact.join(":"),
+          hand_order: hand.dup, hand_epoch: [viewer, state[:round], state[:redeal_count]].compact.join(":"),
           empty_label: _("Your hand is empty")
         )
       ])
@@ -463,6 +431,21 @@ module GameRoomGames
 
     def participant_scores(replay)
       replay.players.to_h { |player| [player, replay.state[:scores].fetch(score_unit(replay.state, player))] }
+    end
+
+    def tournament_result(replay, options: {})
+      outcome = super
+      return outcome unless replay.draw && replay.state[:winners]&.any?
+      # Policies issued before shared leaders were supported signed the first
+      # high scorer in deal order. Do not invalidate an existing receipt.
+      outcome.merge(winners: [replay.state[:winners].first], draw: false)
+    end
+
+    def tournament_shared_leaders_result(replay, options:)
+      outcome = super
+      return outcome unless replay.draw && replay.state[:winners]&.any?
+      leaders = replay.state[:winners]
+      leaders.size == outcome[:units].size ? outcome.merge(winners: [], draw: true) : outcome.merge(winners: leaders, draw: false)
     end
 
     def tournament_forfeit_continuation(_replay, losing_unit:, options:)
@@ -503,7 +486,7 @@ module GameRoomGames
       when :led_suit
         {
           label: _("read the trump suit"),
-          message: state[:trump] == nil ? _("There is no trump suit.") : _("Trump: %{suit}.") % { suit: SUIT_NAMES.fetch(state[:trump]) }
+          message: state[:trump] == nil ? _("There is no trump suit.") : _("Trump: %{suit}.") % { suit: standard_card_name(state[:trump]) }
         }
       when :scores
         { message: scores_text(state, sorted: true) }
@@ -538,25 +521,13 @@ module GameRoomGames
     end
 
     def history_entries_for_display(replay, viewer, surface_state: {})
-      replay.history.map do |entry|
-        next entry if ![:pass_card, :discard_card].include?(entry.kind)
-
-        displayed = entry.dup
-        displayed.text = if entry.kind == :discard_card
-          same_user?(entry.actor, viewer) ? _("You set aside %{card}.") % { card: card_label(entry.value) } : entry.text
-        else
-          passed_card_text(entry.actor, entry.field, entry.value, viewer)
-        end
-        displayed
-      end
+      replay.history.map { |entry| displayed_card_entry(entry, viewer) }
     end
 
     def describe_event(event, repository, replay, viewer)
       event_id = repository.event_id(event)
-      entries = history_entries_for_display(replay, viewer).select do |entry|
-        entry.event_id.to_i == event_id.to_i
-      end
-      messages = entries.map(&:text)
+      entries = GameRoomSnapshot.history_for_event(replay.history, event_id)
+      messages = entries.map { |entry| displayed_card_entry(entry, viewer).text }
       if event["action"].to_s == "pass_card" && same_user?(repository.actor_of(event), viewer)
         target, card = event["value"].to_s.split("|", 2)
         if target != nil && card != nil
@@ -587,6 +558,17 @@ module GameRoomGames
     end
 
     private
+
+    def displayed_card_entry(entry, viewer)
+      return entry unless [:pass_card, :discard_card].include?(entry.kind)
+      displayed = entry.dup
+      displayed.text = if entry.kind == :discard_card
+        same_user?(entry.actor, viewer) ? _("You set aside %{card}.") % { card: card_label(entry.value) } : entry.text
+      else
+        passed_card_text(entry.actor, entry.field, entry.value, viewer)
+      end
+      displayed
+    end
 
     def deal_action_for(replay, actor, context)
       state = replay.state
@@ -950,7 +932,7 @@ module GameRoomGames
         state[:trump] = suit
         text = _("%{player} declared the %{suit} marriage for %{points} points by playing %{card}. %{suit} is now trump.") % {
           player: participant_name(player),
-          suit: SUIT_NAMES.fetch(suit),
+          suit: standard_card_name(suit),
           points: bonus,
           card: card_label(card)
         }
@@ -1051,12 +1033,16 @@ module GameRoomGames
           event_id: event_id, actor: player, kind: :barrel
         )
       end
-      if state[:winner] != nil
+      if state[:winner] || state[:draw]
         state[:phase] = :finished
         state[:current_player] = nil
-        entry = result_history(event_id: event_id, winner: state[:winner])
-        entry.text = _("%{winner} won the game.") % {winner: unit_label(state, state[:winner])}
-        history << entry
+        if state[:draw]
+          history << finished_result_history(event_id, tied_players(state), state[:players])
+        else
+          entry = result_history(event_id: event_id, winner: state[:winner])
+          entry.text = _("%{winner} won the game.") % {winner: unit_label(state, state[:winner])}
+          history << entry
+        end
       else
         state[:phase] = :round_complete
         state[:current_player] = nil
@@ -1130,7 +1116,13 @@ module GameRoomGames
 
       winners = scoring_units(state).select { |player| state[:scores][player] >= target }
       if !winners.empty?
-        state[:winner] = winners.max_by { |player| state[:scores][player] }
+        best = winners.map { |unit| state[:scores].fetch(unit) }.max
+        leaders = winners.select { |unit| state[:scores].fetch(unit) == best }
+        if leaders.one?
+          state[:winner] = leaders.first
+        else
+          state[:winners], state[:draw] = leaders, true
+        end
         return
       end
 
@@ -1257,8 +1249,6 @@ module GameRoomGames
         0.75
       elsif aces == 1
         0.55
-      elsif protected_tens > 0
-        0.40
       else
         0.20
       end
@@ -1467,30 +1457,32 @@ module GameRoomGames
       end[:player]
     end
 
-    def surface_card(state, viewer, card)
-      if state[:phase] == :bidding && same_user?(state[:current_player], viewer)
-        choices = legal_bid_values(state, viewer).map do |value|
-          GameSurfaces::CardChoice.new(
-            id: "bid:#{value}",
-            label: value.to_s == "pass" ? _("Pass") : value.to_s,
-            value: value
-          )
-        end
+    def surface_bid_choices(state, viewer)
+      return unless state[:phase] == :bidding && same_user?(state[:current_player], viewer)
+
+      legal_bid_values(state, viewer).map do |value|
+        GameSurfaces::CardChoice.new(id: "bid:#{value}", label: value == "pass" ? _("Pass") : value.to_s,
+          value: value).freeze
+      end.freeze
+    end
+
+    def surface_card(state, viewer, card, bids)
+      if bids
         return GameSurfaces::Card.new(
           id: card,
           label: card_label(card),
           value: card,
-          choices: choices,
+          choices: bids,
           choice_header: _("Choose your bid")
         )
       end
       if state[:phase] == :playing
-        normal = GameSurfaces::CardChoice.new(
-          id: "normal",
-          label: _("Play without declaring a marriage"),
-          value: "normal|#{card}"
-        )
         if marriage_available?(state, viewer, card)
+          normal = GameSurfaces::CardChoice.new(
+            id: "normal",
+            label: _("Play without declaring a marriage"),
+            value: "normal|#{card}"
+          )
           marriage = GameSurfaces::CardChoice.new(
             id: "marriage",
             label: _("Declare the marriage"),
@@ -1577,6 +1569,12 @@ module GameRoomGames
     def scoring_units(state)
       team_game?(state) ? state[:scores].keys : round_players(state)
     end
+
+    def tied_players(state)
+      state[:players].select { |player| state.fetch(:winners, []).include?(score_unit(state, player)) }
+    end
+
+    def shared_outcome_winners(replay); tied_players(replay.state); end
 
     def unit_points(state, unit)
       return state[:round_points][unit].to_i unless team_game?(state)
@@ -1739,8 +1737,8 @@ module GameRoomGames
 
     def card_label(card)
       _("%{rank} of %{suit}") % {
-        rank: RANK_NAMES.fetch(card_rank(card), card_rank(card)),
-        suit: SUIT_NAMES.fetch(card_suit(card), card_suit(card))
+        rank: standard_card_name(card_rank(card)),
+        suit: standard_card_name(card_suit(card))
       }
     end
 

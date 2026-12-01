@@ -2,6 +2,7 @@ require_relative 'base'
 require_relative 'base/round_tournament'
 require_relative '../lib/game_bots'
 require_relative '../lib/roulette_bets'
+require_relative 'roulette_support/final_spin'
 
 module GameRoomGames
   using GameRoomLocalization::Translations
@@ -15,7 +16,7 @@ module GameRoomGames
     def id; 'roulette'; end
     def name; _('Roulette'); end
     def round_timing_event_ids(replay, repository:)
-      successive_round_timing_event_ids(replay, [:settlement])
+      successive_round_timing_event_ids(replay, round_pause_end_kinds)
     end
     def short_description; _('Place chips on numbers or groups and spin a European, American or French wheel.'); end
     def minimum_players; 1; end
@@ -71,11 +72,24 @@ module GameRoomGames
     end
 
     def legal_actions(replay, actor, context: nil)
+      roulette_choices(replay, actor, plan_stakes: true)
+    end
+
+    private def roulette_choices(replay, actor, plan_stakes: false)
       return [] if replay.finished? || !same_user?(replay.current_player, actor)
       state = replay.state
       return state[:options]['mode'] == 'social' ? [{'kind' => 'command', 'action' => 'spin'}] : [] if state[:phase] == :spinning
-      amount = [10, state[:chips][state[:current_player]] / 2].min
-      actions = amount > 0 ? bet_definitions(state).map { |bet| {'kind' => 'command', 'action' => 'bet', 'bet' => bet[:key], 'amount' => amount, 'round' => state[:round]} } : []
+      available = [state[:chips].fetch(state[:current_player]) / 2, 1_000_000_000].min
+      suggested = [10, available].min
+      final = final_spin_plan(state) if plan_stakes && available.positive?
+      actions = if available.positive?
+        bet_definitions(state).map do |bet|
+          amount = final ? final.best_amount(bet, available) : suggested
+          {'kind'=>'command', 'action'=>'bet', 'bet'=>bet[:key], 'amount'=>amount, 'round'=>state[:round]}
+        end
+      else
+        []
+      end
       actions << {'kind' => 'command', 'action' => 'clear', 'round' => state[:round]} unless state[:bets][state[:current_player]].empty?
       actions << {'kind' => 'command', 'action' => 'ready', 'round' => state[:round]}
       actions
@@ -100,7 +114,7 @@ module GameRoomGames
         amount, key = selection['amount'], selection['bet']
         amount = amount.to_i if amount.is_a?(String) && /\A[1-9]\d{0,9}\z/.match?(amount)
         return [:invalid_bet, nil] unless amount.is_a?(Integer) && amount.between?(1, 1_000_000_000) && amount * 2 <= state[:chips][player] &&
-          bet_definitions(state).any? { |bet| bet[:key] == key }
+          bet_index(state).key?(key)
         return [:ok, event_plan('bet', "#{state[:round]}|#{key}|#{amount}")]
       when 'clear', 'ready'
         return [:ok, event_plan(action, state[:round].to_s)]
@@ -114,9 +128,11 @@ module GameRoomGames
       items = []
       menus = {}
       if player && same_user?(replay.current_player, player) && !replay.finished?
-        actions = legal_actions(replay, viewer)
+        # A human chooses any legal amount in the editor. Do not price the
+        # wheel or change its familiar editable default when building a menu.
+        actions = roulette_choices(replay, viewer)
         bets = actions.select { |action| action['action'] == 'bet' }
-        definitions = bet_definitions(state).to_h { |bet| [bet[:key], bet] }
+        definitions = bet_index(state)
         grouped = bets.group_by { |action| GameRoomRouletteBets.category(definitions.fetch(action['bet'])) }
         GameRoomRouletteBets::CATEGORIES.each do |category|
           choices = grouped.fetch(category, [])
@@ -126,7 +142,7 @@ module GameRoomGames
             action: GameSurfaces::Action.new(kind: 'surface', name: 'open_menu', payload: {'menu' => menu_id}))
           menus[menu_id] = choices.map do |action|
             bet = definitions.fetch(action['bet'])
-            GameSurfaces::PawnTrackItem.new(id: "bet:#{action['bet']}", label: bet_label(bet),
+            GameSurfaces::PawnTrackItem.new(id: "bet:#{action['bet']}", label: bet_label(bet, state[:options]['mode']),
               action: GameSurfaces::Action.from_h(action))
           end
         end
@@ -149,7 +165,7 @@ module GameRoomGames
       return nil if replay.finished? || !same_user?(replay.current_player, viewer)
       state = replay.state
       return nil unless state[:phase] == :betting && selection['round'] == state[:round]
-      bet = bet_definitions(state).find { |entry| entry[:key] == selection['bet'] }
+      bet = bet_index(state)[selection['bet']]
       maximum = [state[:chips][state[:current_player]] / 2, 1_000_000_000].min
       return nil unless bet && maximum.positive?
       GameShortcut.new(key: 'enter', label: _('Place bet'), kind: :number_input,
@@ -165,7 +181,7 @@ module GameRoomGames
       player = state[:players].find { |p| same_user?(p, viewer) }
       if player
         bets = state[:bets][player].map do |key, amount|
-          bet = bet_definitions(state).find { |b| b[:key] == key }
+          bet = bet_index(state).fetch(key)
           "#{bet_name(bet)}: #{roulette_amount(amount)}"
         end
         shortcuts << announcement_shortcut(key: 'v', label: _('read your roulette bets'), message: bets.empty? ? _('You have no bets on this spin.') : bets.join('; '))
@@ -189,27 +205,22 @@ module GameRoomGames
       player = replay.players.find { |p| same_user?(p, viewer) }
       player && replay.state[:chips][player] < 2 && replay.state[:bets][player].empty?
     end
+    def bot_decision_scorer(replay, _actor, context: nil)
+      state = replay.state
+      final, definitions = final_spin_plan(state), bet_index(state)
+      lambda do |action|
+        next 100 if action['action'] == 'spin'
+        next -100 if action['action'] == 'clear'
+        ready = action['action'] == 'ready'
+        next (ready ? 100 : -1) unless state[:bets].fetch(state[:current_player]).empty?
+        bet = definitions.fetch(action['bet']) unless ready
+        next (ready ? -1 : bet[:numbers].size) unless final
+        ready ? final.score + 0.2 : final.score(bet, action.fetch('amount')) + bet[:numbers].size / 100.0
+      end
+    end
+
     def bot_action_score(replay, actor, action, context: nil)
-      state, player = replay.state, replay.current_player
-      return 100 if action['action'] == 'spin'
-      return -100 if action['action'] == 'clear'
-      ready = action['action'] == 'ready'
-      return ready ? 100 : -1 unless state[:bets][player].empty?
-
-      bet = bet_definitions(state).find { |item| item[:key] == action['bet'] } unless ready
-      if state[:options]['mode'] != 'casino' || state[:round] != state[:options]['round_limit']
-        return ready ? -1 : bet[:numbers].size
-      end
-
-      # On the last casino spin, prefer the best chance to finish
-      # ahead of public balances and stakes. The wheel result is still unknown.
-      @bot_final_spin = [replay, roulette_final_scores(state, player)] unless @bot_final_spin&.first.equal?(replay)
-      amount, wheel = ready ? 0 : action['amount'] * 2, state[:options]['wheel']
-      chance = @bot_final_spin.last.sum do |number, own, others|
-        chips = ready ? own : own - amount + GameRoomRouletteBets.payout(bet, amount, number, wheel)
-        chips > others ? 2 : chips == others ? 1 : 0
-      end
-      chance + (ready ? 0.2 : bet[:numbers].size / 100.0)
+      bot_decision_scorer(replay, actor, context: context).call(action)
     end
 
     def required_decision_key(replay, viewer)
@@ -260,17 +271,26 @@ module GameRoomGames
 
     def roulette_amount(amount); amount.even? ? amount / 2 : amount / 2.0; end
 
-    def roulette_final_scores(state, player)
+    def final_spin_plan(state)
+      return unless state[:phase] == :betting && state[:options]['mode'] == 'casino' && state[:round] == state[:options]['round_limit']
+      player = state[:current_player]
+      return unless state[:bets].fetch(player).empty?
       wheel = state[:options]['wheel']
-      definitions = bet_definitions(state).to_h { |bet| [bet[:key], bet] }
-      (0..(wheel == 'american' ? 37 : 36)).map do |number|
-        scores = tournament_remaining_players(state).to_h do |person|
+      definitions, players = bet_index(state), tournament_remaining_players(state)
+      margins = (0..(wheel == 'american' ? 37 : 36)).map do |number|
+        scores = players.to_h do |person|
           returned = state[:bets][person].sum { |key, paid| GameRoomRouletteBets.payout(definitions.fetch(key), paid, number, wheel) }
           [person, state[:chips][person] + returned]
         end
         own = scores.delete(player)
-        [number, own, scores.values.max || 0]
+        own - (scores.values.max || 0)
       end
+      RouletteFinalSpin.new(wheel, margins)
+    end
+
+    def bet_index(state)
+      @bet_index ||= {}
+      @bet_index[state[:options]['wheel']] ||= bet_definitions(state).to_h { |bet| [bet[:key],bet] }
     end
 
     def bet_definitions(state)
@@ -279,24 +299,43 @@ module GameRoomGames
     end
 
     def category_label(category)
-      {
-        'numbers' => _('Single numbers'), 'splits' => _('Pairs of numbers'),
-        'streets' => _('Rows of three numbers'), 'corners' => _('Groups of four numbers'),
-        'lines' => _('Groups of six numbers'), 'dozens' => _('Dozens'),
-        'columns' => _('Columns'), 'colours' => _('Colours'), 'parity' => _('Odd or even'),
-        'range' => _('Low or high'), 'zero' => _('Bets including zero')
-      }.fetch(category)
+      case category
+      when 'numbers' then _('Single numbers')
+      when 'splits' then _('Pairs of numbers')
+      when 'streets' then _('Rows of three numbers')
+      when 'corners' then _('Groups of four numbers')
+      when 'lines' then _('Groups of six numbers')
+      when 'dozens' then _('Dozens')
+      when 'columns' then _('Columns')
+      when 'colours' then _('Colours')
+      when 'parity' then _('Odd or even')
+      when 'range' then _('Low or high')
+      when 'zero' then _('Bets including zero')
+      else raise KeyError, "Unknown roulette category: #{category.inspect}"
+      end
     end
 
     def bet_name(bet)
-      labels = {'red' => _('Red'), 'black' => _('Black'), 'odd' => _('Odd'), 'even' => _('Even'),
-        'low' => _('Low: 1-18'), 'high' => _('High: 19-36'),
-        'dozen1' => _('First dozen'), 'dozen2' => _('Second dozen'), 'dozen3' => _('Third dozen'),
-        'column1' => _('First column'), 'column2' => _('Second column'), 'column3' => _('Third column')}
-      GameRoomContent.utf8(labels.fetch(bet[:label], bet[:label]))
+      label = case bet[:label]
+      when 'red' then _('Red')
+      when 'black' then _('Black')
+      when 'odd' then _('Odd')
+      when 'even' then _('Even')
+      when 'low' then _('Low: 1-18')
+      when 'high' then _('High: 19-36')
+      when 'dozen1' then _('First dozen')
+      when 'dozen2' then _('Second dozen')
+      when 'dozen3' then _('Third dozen')
+      when 'column1' then _('First column')
+      when 'column2' then _('Second column')
+      when 'column3' then _('Third column')
+      else bet[:label]
+      end
+      GameRoomContent.utf8(label)
     end
 
-    def bet_label(bet)
+    def bet_label(bet, mode)
+      return bet_name(bet) if mode == 'social'
       GameRoomContent.utf8(_('%{bet}, pays %{odds} to 1')) % {bet: bet_name(bet), odds: bet[:odds]}
     end
 
@@ -328,10 +367,11 @@ module GameRoomGames
         match = /\A([1-9]\d{0,2})\|([a-z0-9]+)\|([1-9]\d{0,15})\z/.match(value)
         return false unless match && match[1].to_i == state[:round]
         key, amount = match[2], match[3].to_i * 2
-        return false unless amount <= 2_000_000_000 && amount <= state[:chips][player] && bet_definitions(state).any? { |b| b[:key] == key }
+        bet = bet_index(state)[key]
+        return false unless amount <= 2_000_000_000 && amount <= state[:chips][player] && bet
         state[:chips][player] -= amount
         state[:bets][player][key] = state[:bets][player].fetch(key, 0) + amount
-        label = bet_name(bet_definitions(state).find { |b| b[:key] == key })
+        label = bet_name(bet)
         message = _('%{player} bets %{amount} on %{bet}.') % {player: participant_name(player), amount: roulette_amount(amount), bet: label}
       elsif action == 'clear' && value == state[:round].to_s
         refund_bets(state, player)
@@ -368,7 +408,7 @@ module GameRoomGames
     def settle_spin(state, number, event_id, history)
       payouts = state[:players].to_h do |player|
         winnings = state[:bets][player].sum do |key, amount|
-          GameRoomRouletteBets.payout(bet_definitions(state).find { |b| b[:key] == key }, amount, number, state[:options]['wheel'])
+          GameRoomRouletteBets.payout(bet_index(state).fetch(key), amount, number, state[:options]['wheel'])
         end
         [player, winnings]
       end
@@ -385,7 +425,10 @@ module GameRoomGames
       end
       payouts.each { |player, amount| state[:chips][player] += amount }
       state[:last_number] = number
-      history << HistoryEntry.new(key: "roulette:#{event_id}", event_id: event_id, actor: state[:spinner], kind: :move,
+      # A spin still ends the round when everyone passed. In that case the
+      # number itself is the settlement; there is no payout line to mark it.
+      kind = state[:bets].each_value.all?(&:empty?) ? :settlement : :move
+      history << HistoryEntry.new(key: "roulette:#{event_id}", event_id: event_id, actor: state[:spinner], kind: kind,
         text: _('The ball lands on %{number}.') % {number: GameRoomRouletteBets.display(number)})
       payouts.each do |player, amount|
         stake = state[:bets][player].values.sum
@@ -406,11 +449,9 @@ module GameRoomGames
       if state[:round] >= state[:options]['round_limit'] || alive.empty? || (state[:options]['mode'] == 'social' && alive.size < 2)
         best = contenders.map { |player| state[:chips].fetch(player) }.max
         winners = contenders.select { |p| state[:chips][p] == best }
-        record_tournament_winners(state, winners)
-        state.merge!(phase: :finished, current_player: nil, winner: winners.one? ? winners.first : nil, draw: winners.size > 1)
         state[:last_bets] = state[:bets]
         state[:bets] = state[:players].to_h { |p| [p, {}] }
-        history << result_history(event_id: event_id, winner: state[:winner], draw: state[:draw])
+        finish_round_match(state, winners, event_id, history)
       else
         state[:round] += 1
         offset = state[:options]['mode'] == 'social' ? state[:players].index(state[:spinner]) + 1 : (state[:round] - 1) % state[:players].size

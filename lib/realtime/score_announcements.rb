@@ -86,6 +86,16 @@ module GameRoomRealtime
       end
     end
 
+    # A fresh play registers the voice again. Do not query the native device
+    # every frame for every score or effect heard earlier in the match.
+    def remix_playing
+      @levels.delete_if do |name, level|
+        playing = @sounds[name]&.playing?
+        yield(name, level) if playing
+        !playing
+      end
+    end
+
     def advance_score_queue(now)
       # A recording queued before leaving the table must not become audible
       # on return merely because its scheduled start was still in the future.

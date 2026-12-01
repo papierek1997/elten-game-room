@@ -85,4 +85,25 @@ weak_two = {'seat'=>2, 'hand'=>%w[AS KS 8S 4S AH 3H QD 7D 3D 2D 9C 6C 5C],
   'calls'=>[[0,'2H'],[1,'P']], 'vulnerability'=>'both'}
 assert_equal(R::PASS, GameRoomGames::BridgeStrategy::Bidding.new(weak_two).call,
   'Do not jump to 3NT on 13 HCP opposite a weak two with no fit')
+
+# After 40 ordinary plays the voids alone do not place every card, but
+# the fixed sizes of the two remaining hidden hands force their contents.
+# The optimal cards here were verified by playing every legal continuation.
+{91=>['2S',%w[KD KH]],114=>['2C',%w[8D]]}.each do |seed,(opening,winners)|
+  t=GameRoomTest::BridgeTable.new(%w[Alice Bob Carol Dave],{'variant'=>'duplicate','boards'=>4,'scoring'=>'imp'},seed:seed)
+  t.calls(opening,'P','P','P')
+  random=Random.new(seed+7312)
+  40.times do
+    rp=t.replay
+    actor=rp.current_player
+    assert_equal(:ok,t.act(actor,t.game.legal_actions(rp,actor).sample(random:random)))
+  end
+  rp=t.replay
+  actor=rp.current_player
+  view=t.game.bot_observation(rp,actor)
+  worlds,exact=GameRoomGames::BridgePlayPlanner.new(view).send(:worlds_for)
+  assert(exact && worlds.one?, 'Publicly forced deal was treated as a guess')
+  action=t.game.bot_strategy.choose(actions:t.game.legal_actions(rp,actor),observation:view,actor:actor,random_source:nil)
+  assert(winners.include?(action.fetch('card')), 'Lost a sure trick in a forced ending')
+end
 puts 'PASS bridge strategy: ruff against a public void, take a dummy entry and respect the weak-two range'

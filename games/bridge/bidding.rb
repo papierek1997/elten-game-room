@@ -29,10 +29,15 @@ module GameRoomGames
       @opponents = bids.reject { |bid| R.side_of(bid.seat) == @side }
       @last = bids.last
       @contested = @last && R.side_of(@last.seat) != @side
+      if @last && @last.level == 7 && @last.strain == 'N' && @legal.include?(R::DOUBLE)
+        declarer = R.declarer_for(calls, R.side_of(@last.seat), 'N')
+        @setting_lead = R.setting_grand_lead(hand, 7, 'N', declarer, @seat)
+      end
       @minimum, @estimate = partner_strength
     end
 
     def call
+      return R::DOUBLE if @setting_lead
       (if @own.empty? && @partners.empty?
         @contested ? overcall : opening
       elsif @own.empty?

@@ -7,7 +7,17 @@ module GameRoomRecordings
     BATCH = 64
     QUEUE_LIMIT = 2048
     FRAME_INTERVAL = 0.04
+    CACHE_GUARD = '.capture.lock'.freeze
+    ROW_LIMIT = 65_536
+    BYTE_LIMIT = Document::MAX_BYTES - ROW_LIMIT
     attr_reader :error
+
+    def self.account_row!(total, length)
+      raise Invalid,'Recording chunk is too large' if length + 1 > ROW_LIMIT
+      total += length + 2 # Inclusive of the separator and the timeline envelope margin.
+      raise Unavailable,'The recording exceeded its safe size limit' if total > BYTE_LIMIT
+      total
+    end
 
     # Chunks are immutable once published. An export leases the paths and a
     # copy of the pending suffix, never races an append to a half-written file.
@@ -16,14 +26,18 @@ module GameRoomRecordings
         capture=lock.synchronize { value,self.owner=owner,nil; value }
         raise Unavailable,'The recording export has already finished' unless capture
         raise Unavailable,error.message if error
-        rows=[]
+        rows=[]; bytes=0
         paths.each do |path|
           raise Invalid,'Unsafe recording chunk' unless File.file?(path) && !File.symlink?(path)
           File.foreach(path) do |line|
-            raise Invalid,'Recording chunk is too large' if line.bytesize>65_536 || rows.size>=Document::MAX_EVENTS
+            raise Invalid,'Recording chunk is too large' if rows.size>=Document::MAX_EVENTS
+            bytes=Capture.account_row!(bytes,line.bytesize - (line.end_with?("\n") ? 1 : 0))
             rows << JSON.parse(line,max_nesting:16)
           end
         end
+        # A partial or in-flight batch may not have reached a writer yet. The
+        # export worker enforces exactly the same bound on this suffix.
+        tail.each { |row| bytes=Capture.account_row!(bytes,JSON.generate(row).bytesize) }
         Document.validate(Document.copy(header).merge('timeline'=>rows+Document.copy(tail)))
       rescue JSON::ParserError
         raise Invalid,'The recording is damaged or unsupported'
@@ -55,9 +69,16 @@ module GameRoomRecordings
       important=force || effects!=@last_effect || paused!=@last_paused
       return if !important && now-@last_frame_at<FRAME_INTERVAL
       @last_frame_at,@last_effect,@last_paused=now,effects,paused
-      data=Document.copy(@context.call)
-      data.merge!('snapshot'=>snapshot,'paused'=>paused,'generation'=>@generation)
+      data=@context.call.merge('snapshot'=>snapshot,'paused'=>paused,'generation'=>@generation)
       add('frame',data)
+    end
+
+    def confirm_opening
+      @lock.synchronize { @meta['complete_start'] = true }
+    end
+
+    def awaiting_first_frame?
+      !@error && !@last_frame_at.finite?
     end
 
     def audio(method,args,kwargs)
@@ -66,7 +87,7 @@ module GameRoomRecordings
         return if @match_start_recorded
         @match_start_recorded=true
       end
-      kwargs=Document.copy(kwargs)
+      kwargs=kwargs.transform_keys(&:to_s)
       kwargs['goal_at']=[kwargs['goal_at']-@started,0.0].max if kwargs['goal_at'].is_a?(Numeric)
       @generation+=1 if method=='reset'
       if method=='point' && kwargs['finished']==true
@@ -77,44 +98,56 @@ module GameRoomRecordings
     end
 
     def pump
-      @program.pump_recording_cleanup if @program.respond_to?(:pump_recording_cleanup)
       return if @closed
-      if (outcome=@work.take)
-        path,problem=outcome
+      @last_t=[elapsed_ms,@last_t].max unless @finished_at && @clock.call>@finished_at+10
+      return if @error || (!@batch && @queue.size<BATCH)
+      if @batch && (outcome=@work.take)
+        written,problem=outcome
         @lock.synchronize do
-          @paths << path if path && !problem
+          if written && !problem
+            @paths << written.first
+            @bytes = written.last
+          end
           @error=problem if problem
           @batch=nil
         end
       end
-      @last_t=[elapsed_ms,@last_t].max unless @finished_at && @clock.call>@finished_at+10
-      return if @error || @work.busy?
-      batch,index=nil,nil
+      return if @error || @batch
+      batch,index,committed_bytes=nil,nil,nil
       @lock.synchronize do
-        if @queue.size>=BATCH
+        if !@batch && @queue.size>=BATCH
           batch,@queue=@queue,[]
           @batch=batch
           index=@paths.size
+          committed_bytes=@bytes
         end
       end
       return unless batch
-      @work.start do
+      admitted = GameRoomBackground.admit(@work) do
         allowed=@lock.synchronize { @writing=true unless @closed }
         if allowed
-          directory=cache_directory
-          FileUtils.mkdir_p(directory)
-          raise Invalid,'Unsafe recording cache' if File.lstat(directory).symlink?
-          prune_stale_cache unless @pruned_cache
-          @pruned_cache=true
+          directory=@cache_directory || open_cache
           path=File.join(directory,"chunk-#{index}.jsonl")
           File.open(path,File::WRONLY|File::CREAT|File::EXCL|File::BINARY,0o600) do |file|
-            batch.each { |row| file.write(JSON.generate(row)+"\n") }
+            batch.each do |row|
+              encoded=JSON.generate(row)
+              committed_bytes=Capture.account_row!(committed_bytes,encoded.bytesize)
+              file.write(encoded << "\n")
+            end
           end
-          path
+          [path,committed_bytes]
         end
       ensure
         @lock.synchronize { @writing=false }
         request_cleanup
+      end
+      unless admitted
+        @lock.synchronize do
+          # No write began. Keep the older events ahead of anything captured
+          # during admission; an export still sees a single continuous suffix.
+          @queue = batch.concat(@queue)
+          @batch = nil
+        end
       end
     rescue StandardError => problem
       @error=problem
@@ -150,17 +183,14 @@ module GameRoomRecordings
     # Called only by the program's finite background cleanup task. Snapshot
     # leases and a running writer must have finished before this is queued.
     def cleanup_cache
-      directory=cache_directory
-      return unless File.directory?(directory)
+      guard=@cache_guard
+      return unless guard
+      directory=@cache_directory
       raise Invalid,'Unsafe recording cache' if File.lstat(directory).symlink?
-      Dir.children(directory).each do |name|
-        raise Invalid,'Unexpected recording cache file' unless /\Achunk-\d+\.jsonl\z/.match?(name)
-        path=File.join(directory,name)
-        stat=File.lstat(path)
-        raise Invalid,'Unsafe recording chunk' unless stat.file? && !stat.symlink? && stat.nlink==1
-        File.delete(path)
-      end
-      Dir.rmdir(directory)
+      remove_guarded_cache(directory,guard)
+    ensure
+      guard&.close unless guard&.closed?
+      @cache_guard=nil
     end
 
     private
@@ -170,6 +200,23 @@ module GameRoomRecordings
       path=File.expand_path(File.join(root,@meta.fetch('id')))
       raise Invalid,'Unsafe recording cache' unless Document::UUID.match?(@meta['id']) && File.dirname(path)==root
       path
+    end
+
+    def open_cache
+      directory=cache_directory
+      root=File.dirname(directory)
+      FileUtils.mkdir_p(root)
+      raise Invalid,'Unsafe recording cache root' if File.lstat(root).symlink?
+      # The UUID belongs to this capture. Never take over an existing cache.
+      Dir.mkdir(directory)
+      guard=File.open(File.join(directory,CACHE_GUARD),File::RDWR|File::CREAT|File::EXCL,0o600)
+      unless guard.flock(File::LOCK_EX|File::LOCK_NB)
+        guard.close
+        raise Unavailable,'The recording cache is already in use'
+      end
+      @cache_directory,@cache_guard=directory,guard
+      prune_stale_cache(root)
+      directory
     end
 
     def request_cleanup
@@ -183,35 +230,57 @@ module GameRoomRecordings
 
     # A crashed/unloaded runtime can no longer drain its cleanup queue. Reap
     # only old, recognisable cache chunks; never library files or active writers.
-    def prune_stale_cache
-      root=File.dirname(cache_directory)
-      raise Invalid,'Unsafe recording cache root' if File.lstat(root).symlink?
+    def prune_stale_cache(root)
       Dir.children(root).each do |name|
         next if name==@meta['id'] || !Document::UUID.match?(name)
         directory=File.join(root,name)
         stat=File.lstat(directory)
         next unless stat.directory? && !stat.symlink? && stat.mtime<Time.now-1800
-        entries=Dir.children(directory)
-        next unless entries.all? { |entry| /\Achunk-\d+\.jsonl\z/.match?(entry) &&
-          (item=File.lstat(File.join(directory,entry))).file? && !item.symlink? && item.nlink==1 }
-        entries.each { |entry| File.delete(File.join(directory,entry)) }
-        Dir.rmdir(directory)
+        # Age does not prove a paused game or a pending export is dead.
+        # The OS releases this separate marker after a process crash. Never
+        # reap an unknown/unmarked directory or contend with a live writer.
+        marker=File.join(directory,CACHE_GUARD)
+        next unless safe_cache_file?(marker)
+        File.open(marker,File::RDWR) do |guard|
+          remove_guarded_cache(directory,guard) if guard.flock(File::LOCK_EX|File::LOCK_NB)
+        end
+      rescue Invalid, SystemCallError
+        next # A sibling removed, changed or locked its cache. Our writer is independent.
       end
+    end
+
+    def safe_cache_file?(path)
+      stat=File.lstat(path)
+      stat.file? && !stat.symlink? && stat.nlink==1
+    end
+
+    def remove_guarded_cache(directory,guard)
+      entries=Dir.children(directory)-[CACHE_GUARD]
+      paths=entries.map do |name|
+        path=File.join(directory,name)
+        raise Invalid,'Unsafe recording chunk' unless /\Achunk-\d+\.jsonl\z/.match?(name) && safe_cache_file?(path)
+        path
+      end
+      paths.each { |path| File.delete(path) }
+      guard.close
+      File.delete(File.join(directory,CACHE_GUARD))
+      Dir.rmdir(directory)
     end
 
     def elapsed_ms; [[((@clock.call-@started)*1000).round,0].max,Document::MAX_DURATION].min; end
     def add(kind,data)
+      # Detach the scene exactly once. JSON encoding and exact byte limits
+      # belong to the chunk/export workers, never the live collision callback.
       row={'t'=>elapsed_ms,'kind'=>kind,'data'=>Document.copy(data)}
       @lock.synchronize do
         @last_t=row['t']
         @queue << row
-        @bytes+=JSON.generate(row).bytesize+2
         @count+=1
-        if @queue.size>QUEUE_LIMIT || @count>Document::MAX_EVENTS || @bytes>Document::MAX_BYTES-65_536
+        if @queue.size>QUEUE_LIMIT || @count>Document::MAX_EVENTS
           @error=Unavailable.new('The recording exceeded its safe size limit')
         end
       end
-      pump
+      pump if @queue.size>=BATCH
     rescue StandardError => problem
       @error=problem
       nil
@@ -226,18 +295,19 @@ module GameRoomRecordings
     end
 
     def update(snapshot,viewer:,paused:false)
-      observe { |capture| capture.frame(snapshot,paused:paused) }
-      @audio.update(snapshot,viewer:viewer,paused:paused)
+      @audio.update(snapshot,viewer:viewer,paused:paused).tap do
+        observe { |capture| capture.frame(snapshot,paused:paused) }
+      end
     end
 
     def feedback(snapshot,viewer:,paused:)
-      observe { |capture| capture.frame(snapshot,paused:paused,force:true) }
-      @audio.feedback(snapshot,viewer:viewer,paused:paused)
+      @audio.feedback(snapshot,viewer:viewer,paused:paused).tap do
+        observe { |capture| capture.frame(snapshot,paused:paused,force:true) }
+      end
     end
 
     def tick
-      observe(&:pump)
-      @audio.tick
+      @audio.tick.tap { observe(&:pump) }
     end
 
     Document::AUDIO_METHODS.each do |method|
@@ -279,12 +349,32 @@ module GameRoomRecordings
       return if @recording_unavailable
       return unless @replay && @players && @program.respond_to?(:create_game_recording) && !@single_point
       @recording=@program.create_game_recording(@game,players:@players,options:@replay.state[:options],
-        viewer:@viewer,complete_start:@replay.state[:rally].to_i.zero?,clock:@clock,context:method(:recording_context))
+        viewer:@viewer,complete_start:recording_opening == :complete,clock:@clock,context:method(:recording_context))
     rescue StandardError=>error
       @recording_unavailable=true
       Log.warning("Power Games recording unavailable: #{error.class}: #{error.message}") if defined?(Log)
       nil
     end
+
+    # A spectator can arrive after the serve while the durable score is
+    # still 0:0. Only their first accepted owner frame tells us whether
+    # they saw the opening. A later rally or reconnect cannot promote it.
+    def recording_observer_sync(turn, goal)
+      return unless @audio.is_a?(AudioTap) && recording_opening == :awaiting_owner
+      @recording_opening = @replay.state[:rally].zero? && turn.zero? && goal.nil? ? :complete : :partial
+      @recording&.confirm_opening if @recording_opening == :complete
+    end
+
+    def recording_opening
+      @recording_opening ||= if @replay.state[:rally].to_i != 0
+        :partial
+      elsif @side.nil? && !host?
+        :awaiting_owner
+      else
+        :complete
+      end
+    end
+    private :recording_opening
 
     def recording_context
       state=@replay&.state || {}

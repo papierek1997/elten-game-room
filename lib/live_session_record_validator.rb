@@ -14,6 +14,7 @@ class GameRoomLiveSessionStore
   class RecordValidator
     def initialize(accepted = [], metadata: {})
       @starts = {}
+      @visits = {}
       @boundaries, @tournament_presence, @aborted, @game_revisions = {}, {}, {}, {}
       @metadata = metadata
       accepted.each { |record| remember(record) }
@@ -32,9 +33,27 @@ class GameRoomLiveSessionStore
       valid
     end
 
+    # This is already maintained while authenticating each accepted move.
+    # A published snapshot must not change when validation continues.
+    def game_revisions
+      @game_revisions.dup.freeze
+    end
+
     private
 
     def remember(record)
+      packet = record.packet
+      if packet['kind'] == 'room_departure'
+        @visits.delete(packet['data']['subject'].downcase)
+      elsif packet['kind'] == 'room_activity'
+        actor = record.sender.downcase
+        case packet['data']['activity_kind']
+        when 'created', 'joined'
+          visit = packet['data']['visit']
+          visit ? @visits[actor] = visit : @visits.delete(actor)
+        when 'left' then @visits.delete(actor)
+        end
+      end
       @voice=GameRoomTableVoice.after_departure(@voice,record)
       if record.packet['kind']=='room_voice'
         @voice=GameRoomTableVoice.transition(@voice,record,owner:record.sender)
@@ -96,12 +115,19 @@ class GameRoomLiveSessionStore
           (!data.key?("subject") || (same_user?(actor, owner) && nonempty_text?(data["subject"]) &&
             data["subject"].length <= 64 && GameRoomParticipants.human?(data["subject"])))
       when "room_activity"
+        if data.key?('visit')
+          return false unless %w[created joined].include?(data['activity_kind']) && GameRoomEventProtocol.visit_id?(data['visit'])
+        end
         if %w[invited invitation_rejected].include?(data["activity_kind"])
           return false unless nonempty_text?(data["subject"]) && data["subject"].length <= 64 && positive_integer?(data["invitation_id"])
         end
         same_user?(sender, actor) &&
           %w[created joined left bot_added bot_removed chat invited invitation_rejected].include?(data["activity_kind"]) &&
           %w[message owner game].all? { |key| data[key].is_a?(String) }
+      when 'room_departure'
+        data.keys.sort == %w[subject visit] && same_user?(sender, actor) && same_user?(sender, owner) &&
+          GameRoomEventProtocol.account_name?(data['subject']) && !same_user?(sender, data['subject']) &&
+          GameRoomEventProtocol.visit_id?(data['visit']) && @visits[data['subject'].downcase] == data['visit']
       when "game_started"
         valid_start_record?(sender, actor, data, owner)
       when "game_archive"

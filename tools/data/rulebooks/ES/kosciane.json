@@ -8,7 +8,7 @@
       },
       "paragraphs": [
         {
-          "es": "De dos a ocho jugadores tiran cinco dados y rellenan sus propias tablas por turnos. Cada fila tiene tres casillas. En tu turno anotas en la primera casilla libre de la fila elegida. Cuando todas las tablas están llenas, gana quien sume más puntos y bonificaciones. Si varios jugadores alcanzan la puntuación más alta, comparten la victoria."
+          "es": "De dos a ocho jugadores tiran cinco dados y rellenan sus propias tablas por turnos. Por defecto, cada fila tiene tres casillas. En tu turno anotas en la primera casilla libre de la fila elegida. Cuando todas las tablas están llenas, gana quien sume más puntos y bonificaciones. Si varios jugadores alcanzan la puntuación más alta, comparten la victoria."
         }
       ]
     },
@@ -78,7 +78,7 @@
       },
       "paragraphs": [
         {
-          "es": "Con una o dos columnas no hay bonificaciones. Las filas opcionales de pares e impares suman los dados cuando todos tienen la paridad indicada. Con la puntuación fija, el trío vale 20, la escalera corta 25, la larga 30, el full 35, el póquer 40 y los cinco iguales 50. La opción de duplicar la primera tirada no se aplica a la escuela. En la variante estricta, anotar un cero en la escuela también impide ganar bonificaciones futuras."
+          "es": "Al crear la mesa puedes elegir entre una y seis columnas de puntuación. Con una o dos columnas no hay bonificaciones. Las filas opcionales de pares e impares suman los dados cuando todos tienen la paridad indicada. Con la puntuación fija, el trío vale 20, la escalera corta 25, la larga 30, el full 35, el póquer 40 y los cinco iguales 50. La opción de duplicar la primera tirada no se aplica a la escuela. En la variante estricta, anotar un cero en la escuela también impide ganar bonificaciones futuras."
         }
       ]
     },

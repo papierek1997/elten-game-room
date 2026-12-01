@@ -12,7 +12,15 @@ end.new(%w[Alice Bob])
   definition_reads = 0
   original = game.method(:bet_definitions)
   game.define_singleton_method(:bet_definitions) { |state| definition_reads += 1; original.call(state) }
-  spec = game.surface_spec(replay, 'Alice')
+  labels = Hash.new(0)
+  trace = TracePoint.new(:call) do |call|
+    if call.defined_class == GameRoomLocalization.singleton_class && call.method_id == :translate
+      labels[call.binding.local_variable_get(:source)] += 1
+    end
+  end
+  spec = trace.enable { game.surface_spec(replay, 'Alice') }
+  assert(%w[Red Black Odd Even].all? { |key| labels[key] == 1 } && labels['Single numbers'] == 1,
+    'Rendering a numerical bet also translated unrelated named bets or categories')
   assert(definition_reads <= 2, 'Grouped presentation repeatedly searches/rebuilds the bet catalog')
   game.singleton_class.send(:remove_method, :bet_definitions)
   assert(spec.items.size == 12 && spec.menus.size == 11, 'Bet types are still a flat action list')
@@ -21,6 +29,12 @@ end.new(%w[Alice Bob])
     'Grouping dropped, duplicated or invented a bet')
   numbers = spec.menus.fetch('bets:numbers').map { |item| item.action.payload['bet'] }
   assert(numbers == (0..(wheel == 'american' ? 37 : 36)).map { |n| "n#{n}" }, 'Numbers are not in numeric order')
+  social = game.replay({'options' => JSON.generate(game.normalize_options('mode' => 'social', 'wheel' => wheel))}, [], repo)
+  social_bets = game.surface_spec(social, 'Alice').menus.values.flatten
+  assert(social_bets.find { |b| b.id == 'bet:n17' }.label == '17' &&
+    social_bets.none? { |b| b.label.include?('pays') } &&
+    spec.menus.fetch('bets:numbers').find { |b| b.id == 'bet:n17' }.label == '17, pays 35 to 1',
+    'Shared-pool roulette promised a fixed payout or casino roulette lost its odds')
   surface = GameSurfaces::PawnTrackSurface.new(spec)
   emitted = []
   surface.on_action { |action| emitted << action }

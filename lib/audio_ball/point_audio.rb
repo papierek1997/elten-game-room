@@ -58,7 +58,7 @@ module GameRoomAudioBall
       now = @clock.call
       return clear_announcements unless presentation_enabled?
       retire_announcements(now)
-      @levels.each { |name, level| apply_mix(name, level) if @sounds[name]&.playing? }
+      remix_playing { |name, level| apply_mix(name, level) }
       advance_score_queue(now)
     end
 

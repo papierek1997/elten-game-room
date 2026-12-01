@@ -44,8 +44,9 @@ module GameRoomAnalyticsRuntime
         storage = analytics_storage
         collector = GameRoomPresence::Collector.new(user: context[1], enabled: enabled,
           trigger: -> { job&.request }, store_factory: -> {
-            reporter = GameRoomPresence::Collector.reporter_key(storage: storage, user: context[1], valid: enabled)
-            GameRoomPresence::Store.new(app_uuid: server_app_uuid, user: context[1], reporter_key: reporter)
+            reporter = -> { GameRoomPresence::Collector.reporter_key(storage: storage, user: context[1], valid: enabled) }
+            GameRoomPresence::Store.new(app_uuid: server_app_uuid, user: context[1], reporter_key: reporter,
+              current_user: -> { Session.name if enabled.call })
           })
         job = GameRoomAnalyticsJob.new(trigger: -> { @statistics_extension ? @statistics_extension.trigger("room_presence") : false },
           enabled: enabled, delay: 1, heartbeat: GameRoomPresence::Collector::HEARTBEAT_SECONDS,

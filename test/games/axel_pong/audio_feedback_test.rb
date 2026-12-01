@@ -1,6 +1,31 @@
 require_relative "../../support/pong_audio"
 require_relative "../../../lib/axel_pong/bot"
 
+# A guest waiting for the first snapshot should not call the audio engine
+# for every stopped effect every frame; a newly played effect must still stop.
+[2,4].each do |seats|
+  program=PongAudioProgram.new
+  audio=GameRoomPong::Audio.new(program)
+  audio.load
+  audio.prepare_players(seats)
+  pauses=0
+  program.managed.each do |sound|
+    original=sound.method(:pause)
+    sound.define_singleton_method(:pause){pauses+=1;original.call}
+  end
+  audio.suspend
+  baseline=pauses
+  25.times{audio.update(nil,viewer:1,paused:true)}
+  assert(pauses==baseline,'Waiting for the first Pong snapshot repeatedly pauses native handles')
+  state=GameRoomPong::Engine.new(teams:seats==2 ? [0,1] : [0,1,0,1]).snapshot
+  state['fx']=[[1,'step',1,15,20]]
+  audio.feedback(state,viewer:1,paused:true)
+  assert(program.managed.count(&:playing?)==1,'Resumed guest movement failed to play its own voice')
+  audio.suspend
+  assert(program.managed.none?(&:playing?),'A new movement cue survived suspension')
+  audio.close
+end
+
 # Original default gain: own cue 50%, far opponent 20%. Highest pitch at
 # the centre, regardless of which end of the court the listener occupies.
 [0, 1].each do |viewer|

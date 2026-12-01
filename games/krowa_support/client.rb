@@ -141,8 +141,8 @@ module GameRoomGames
       record_daily_completion(replay, viewer)
       begin
         word = if replay.state[:options]["variant"] == "race"
-          EltenAPI::Tasks.run(title: _("Receiving the private solution"), cancellable: true, show_after: 2) do
-            @private_reveal.update(replay, viewer, context)
+          @private_reveal.update(replay, viewer, context) do |work|
+            EltenAPI::Tasks.run(title: _("Receiving the private solution"), cancellable: true, show_after: 2) { work.call }
           end
         end
         identity = [replay.state[:commitment], word]
@@ -186,8 +186,8 @@ module GameRoomGames
           end
         end
         list.options = words.map do |word|
-          _("%{word}: %{attempts} attempts") % {
-            word: word, attempts: entries[word]["attempts"]
+          _("%{word}: %{attempts}") % {
+            word: word, attempts: @game.attempt_count_text(entries[word]["attempts"])
           }
         end
         list.index = words.index(selected) || 0
@@ -220,7 +220,8 @@ module GameRoomGames
       save, cancel = Button.new(_("Save")), Button.new(_("Cancel"))
       form = GameRoomUI::Form.new([music, music_volume, effects, effects_volume, dictionary, save, cancel],
         program: @program, quiet: true)
-      form.cancel_button = cancel
+      form.accept_button, form.cancel_button = save, cancel
+      saved = false
       dictionary.on(:press) do
         dictionary_dialog
         dictionary.focus
@@ -228,10 +229,14 @@ module GameRoomGames
       save.on(:press) do
         @audio.save("music" => music.checked, "effects" => effects.checked,
           "music_volume" => 100 - music_volume.index, "effects_volume" => 100 - effects_volume.index)
+        saved = true
         form.resume
+      rescue IOError, SystemCallError
+        alert(_("Local settings could not be saved."))
       end
       cancel.on(:press) { form.resume }
       form.wait
+      saved
     end
 
     def dictionary_dialog
@@ -332,9 +337,10 @@ module GameRoomGames
         key = "#{variant}:#{state[:day]}:#{word}:#{result[:attempts]}:#{state[:started_ms]}"
         return if @publication_offered[key]
         @publication_offered[key] = true
+        count = @game.attempt_count_text(result[:attempts])
         title = variant == 'daily' ?
-          _("Publish your Daily Krowa result: %{attempts} attempts?") % {attempts: result[:attempts]} :
-          _("Publish the result for %{word}: %{attempts} attempts?") % {word: word, attempts: result[:attempts]}
+          _("Publish your Daily Krowa result: %{attempts}?") % {attempts: count} :
+          _("Publish the result for %{word}: %{attempts}?") % {word: word, attempts: count}
         return publish_with_choice(title) do |include_attempts|
           words = include_attempts ? KrowaAttemptHistory.rounds(replay).fetch(state[:round], []) : nil
           if variant == "daily"

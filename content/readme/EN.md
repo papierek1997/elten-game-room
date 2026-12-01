@@ -213,10 +213,10 @@ the previous window. Each game's help also has a separate shortcut list.
 Some games provide personal settings or toggles through Ctrl+P and the table
 menu. These change your own experience, not the shared variant set by the host.
 
-Games with a break after round settlement wait five seconds. During that break,
-the host can press Shift+P in the game area to pause indefinitely. Press it again
-to resume; the rest of the short break then elapses. Chat and history remain
-available. In Poker, time between hands does not count towards the next blind increase.
+In games with a five-second break between rounds, the host can press Shift+P
+in the game area during the break to pause for longer. Pressing Shift+P again
+ends the break immediately. Chat and history remain available while paused.
+In Poker, time between hands does not count towards the next blind increase.
 
 ### Sorting cards and finding a playable move
 

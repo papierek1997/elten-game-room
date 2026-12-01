@@ -111,22 +111,11 @@ module GameRoomGames
     end
 
     def bot_finish_possible?(replay, track, type)
-      remaining = 1000 - track[:miles] - type.to_i
-      return false if remaining < 0
-
-      effective_counts = deck_counts_for(replay.state[:options])
-      counts = DISTANCES.to_h { |distance| [distance, effective_counts.fetch(distance, 0)] }
-      replay.state[:spent].each do |card|
-        played = card_type(card)
-        counts[played] -= 1 if counts.key?(played)
-      end
+      miles = track[:miles] + type.to_i
+      return false if miles > 1000
+      counts = public_unspent_counts(replay.state)
       counts[type] -= 1
-      counts["200"] = [counts["200"], 2 - track[:two_hundreds] - (type == "200" ? 1 : 0)].min
-      reachable = 1
-      counts.each do |distance, count|
-        count.times { reachable |= reachable << (distance.to_i / 25) }
-      end
-      reachable[remaining / 25] == 1
+      distance_reachable?(counts, miles: miles, two_hundreds: track[:two_hundreds] + (type == "200" ? 1 : 0), reverse: false)
     end
   end
 end

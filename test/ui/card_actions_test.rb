@@ -99,4 +99,54 @@ begin
 rescue ArgumentError => error
   assert(error.message == 'card zone activation must be a surface action', 'Unexpected activation validation failure')
 end
+
+# While another player is finishing their turn, a previously prepared target
+# can move or disappear. The next Enter must never name the new row occupant.
+def recipient_hand(ids, packet)
+  spec = hand_spec(%w[first second], packet: packet)
+  cards = packet ? spec.cards : spec.zones.first.cards
+  cards.last.choices = ids.map { |id| GameSurfaces::CardChoice.new(id:id, label:'Recipient', value:"send:#{id}") }
+  spec
+end
+[false, true].product([false, true], %w[Carol Alice]).each do |packet, rebuild, target|
+  old = %w[Alice Carol Dave]
+  view = GameSurfaces.build(recipient_hand(old, packet))
+  field = view.fields.first
+  field.index = 1
+  field.trigger(:select, [1])
+  field.index = old.index(target)
+  changed = recipient_hand(%w[Carol Dave], packet)
+  view = rebuild ? GameSurfaces.build(changed, state:view.state) : view.update_spec(changed)
+  submitted = []
+  view.on_action { |action| submitted << action }
+  field = view.fields.first
+  field.trigger(:select, [field.index])
+  if target == 'Alice'
+    assert(submitted.empty?, 'Enter silently sent a different recipient after the selected one left')
+  else
+    value = submitted.first&.[](packet ? 'choice' : 'card')
+    assert(submitted.one? && value == 'send:Carol', "Refresh lost actual recipient: packet=#{packet}, rebuild=#{rebuild}, value=#{value.inspect}")
+  end
+end
+# A legal UNO interception can become a late, penalised ordinary play while
+# its target picker is open. An old Enter must not be reinterpreted as that play.
+[false, true].product([false, true]).each do |packet, rebuild|
+  view = GameSurfaces.build(recipient_hand(%w[Alice Carol], packet))
+  field = view.fields.first
+  field.index = 1
+  field.trigger(:select, [1])
+  plain = recipient_hand([], packet)
+  view = rebuild ? GameSurfaces.build(plain, state:view.state) : view.update_spec(plain)
+  assert(view.take_cursor_announcement(0).to_s.include?('choose again'), 'Silent cancellation of a pending target')
+  view.update_spec(plain)
+  assert(!view.take_cursor_announcement(0), 'Repeated cancellation during a quiet refresh')
+  view = GameSurfaces.build(plain, state:view.state)
+  field = view.fields.first
+  sent = []
+  view.on_action { |action| sent << action }
+  field.trigger(:select, [field.index])
+  assert(sent.empty?, 'Stale target confirmation submitted a new direct play')
+  field.trigger(:select, [field.index])
+  assert(sent.one?, 'A genuinely new direct play was still blocked')
+end
 puts "PASS shared card actions: optional confirmation, sorted physical IDs, single emission, cancellation, guards, pending choices, program ownership and field-scoped activation/help"

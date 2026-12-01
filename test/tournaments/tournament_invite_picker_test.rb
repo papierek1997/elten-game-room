@@ -56,4 +56,24 @@ driver.step('Invite to tournament') { |form|form.fields.first.select_multiselect
 picker.call.run
 driver.finish
 assert_equal(2,calls.size,'Cancel sent selected invitations')
+require_relative '../../lib/tournaments/tables_gateway'
+require_relative '../../lib/tournaments/proposal_notice'
+[T::ProposalNotice::Unavailable,T::TablesGateway::ProviderFailure].each do |failure|
+  attempts=[]
+  PickerProgram.define_singleton_method(:send_tournament_event) do |recipient:,**|
+    attempts << recipient
+    raise failure,'First delivery not confirmed' if attempts.size==1
+    [:sent]
+  end
+  alerts.clear
+  driver=TournamentControlCallbacks.new
+  driver.step('Invite to tournament') do |form|
+    form.fields.first.select_multiselection_indices([0,1])
+    form.accept_button.press
+  end
+  picker.call.run
+  driver.finish
+  assert_equal(%w[Contact Online],attempts)
+  assert_equal(['Invitations sent: 1. Unconfirmed: 1.'],alerts)
+end
 puts 'PASS native tournament checkbox picker: contacts/online, canonical exclusions including declines, Enter sends batch once, aggregate feedback and Cancel; ordinary picker untouched'

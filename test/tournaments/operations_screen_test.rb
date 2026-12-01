@@ -176,7 +176,8 @@ module TournamentOperationsScreenTest
           end
         end
         driver.step('Keyboard shortcuts') do |form|
-          assert(form.fields.first.text.include?('never sends the request again'), 'Pominięto wspólną pomoc F1')
+          help = form.fields.first.text
+          assert(help.include?('complete your registration as organizer') && help.include?('does not publish the tournament again'), 'F1 must distinguish enrollment from publishing twice')
           form.game_room_hotkey_action(1).call
           reenter.call(:modal)
           parent.fields.first.index = 0

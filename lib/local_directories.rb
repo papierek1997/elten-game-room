@@ -6,14 +6,19 @@ require 'thread'
 # host or another program. A reload gets a new Runtime and fresh directories.
 module GameRoomLocalDirectories
   LOCK = Mutex.new
+  CLOCK = -> { Process.clock_gettime(Process::CLOCK_MONOTONIC) }
+  CLEANUP_RETRY = 300.0
 
-  def self.ready?(runtime)
-    runtime.is_a?(PreparedPaths) && runtime.instance_variable_get(:@game_room_local_settings_cleaned) == true
+  def self.ready?(runtime, clock: CLOCK)
+    return false unless runtime.is_a?(PreparedPaths)
+    return true if runtime.instance_variable_get(:@game_room_local_settings_cleaned)
+    retry_at = runtime.instance_variable_get(:@game_room_settings_cleanup_retry_at)
+    !retry_at.nil? && clock.call < retry_at
   end
 
-  def self.prepare(runtime)
+  def self.prepare(runtime, clock: CLOCK)
     LOCK.synchronize do
-      return if ready?(runtime)
+      return if ready?(runtime, clock: clock)
 
       unless runtime.is_a?(PreparedPaths)
         roots = {data: runtime.data_dir.dup.freeze, cache: runtime.cache_path.dup.freeze}.freeze
@@ -21,17 +26,24 @@ module GameRoomLocalDirectories
         runtime.instance_variable_set(:@game_room_directory_roots, roots)
         runtime.extend(PreparedPaths)
       end
-      # Run once in the existing finite startup task. Re-read under the host's
-      # JSON lock so removing an obsolete key cannot overwrite a concurrent edit.
-      settings = runtime.read_json('settings.json', default: nil)
-      if settings.is_a?(Hash) && settings.key?('display_name')
-        runtime.update_json('settings.json', default: {}) do |current|
-          current.delete('display_name') if current.is_a?(Hash)
-        end
-      end
-      runtime.instance_variable_set(:@game_room_local_settings_cleaned, true)
+      clean_retired_setting(runtime, clock)
     end
   end
+
+  def self.clean_retired_setting(runtime, clock)
+    # Re-read under the host's JSON lock to preserve concurrent settings edits.
+    settings = runtime.read_json('settings.json', default: nil)
+    if settings.is_a?(Hash) && settings.key?('display_name')
+      runtime.update_json('settings.json', default: {}) { |current| current.delete('display_name') if current.is_a?(Hash) }
+    end
+    runtime.instance_variable_set(:@game_room_local_settings_cleaned, true)
+  rescue IOError, SystemCallError => error
+    # The obsolete alias is never displayed. A failed cleanup does not make
+    # a readable installation unusable; the next entry after backoff retries.
+    runtime.instance_variable_set(:@game_room_settings_cleanup_retry_at, clock.call + CLEANUP_RETRY)
+    Log.warning("Power Games could not clean obsolete settings: #{error.class}") if defined?(Log)
+  end
+  private_class_method :clean_retired_setting
 
   module PreparedPaths
     def data_dir

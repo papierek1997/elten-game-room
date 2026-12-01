@@ -32,7 +32,8 @@ begin
     practice = GameRoomTyping::Practice.new(options:replay.state[:options],
       word_bank:GameRoomTyping::WordBank.for_options(replay.state[:options]),seed:replay.state[:seed],multiplayer:true)
     practice.start; practice.pause
-    publish.call(name,{'typing_checkpoint'=>practice.snapshot})
+    publish.call(name,{'typing_checkpoint'=>{'session_id'=>h.repositories.fetch(name).session_id(h.session),
+      'round'=>replay.state[:round], 'save_id'=>save_id, 'actor'=>name, 'checkpoint'=>practice.snapshot}})
     step(h,runners[name],name,count:3)
   end
   assert(game.save_ready?(h.replay('Watcher')), 'Both private local practices did not acknowledge their multiplayer checkpoints')

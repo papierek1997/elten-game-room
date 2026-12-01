@@ -17,12 +17,12 @@ class DuckPacingClientTest
       assert_equal(nil, request)
       busy = false
       advance(2_000, background: background)
-      assert_equal(1, @game.loads)
+      assert_equal(0, @game.loads, 'Copy the number should not load the quiz')
       assert_equal(2_000, @client.instance_variable_get(:@origin_ms), 'Attempt time included the preceding race pause')
       assert(@client.local_view)
       assert(@client.local_view[:preparing], 'The race pause consumed the speed challenge preparation')
       advance(2_100, background: background)
-      assert_equal(1, @game.loads, 'Deferred activation repeated resource loading')
+      assert_equal(0, @game.loads, 'Deferred activation read unrelated question sets')
       trace = @client.instance_variable_get(:@trace)
       busy = true
       previous = @replay
@@ -38,7 +38,7 @@ class DuckPacingClientTest
       busy = false
       advance(3_000, background: background)
       assert_equal({}, @client.context_data, 'A closed client resumed its deferred view')
-      assert_equal(1, @game.loads)
+      assert_equal(0, @game.loads)
     end
     %w[axel_pong audio_ball].each do |kind|
       busy = false

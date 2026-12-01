@@ -23,5 +23,20 @@ module GameRoomGames
       sign = margin.negative? ? -1 : 1
       sign * (50 + margin.abs) * CONTRACTS.fetch(contract)
     end
+
+    # Half-points credited to each seat in trick order. Before the final
+    # trick the Fool's owner keeps four points; the taker gets the half-point.
+    def misere_penalties(cards, winner:, last:)
+      points = Array.new(cards.size, 0)
+      cards.each_with_index do |card, seat|
+        if card.first == :excuse && !last && seat != winner
+          points[seat] += 8
+          points[winner] += 1
+        else
+          points[winner] += half_points(card)
+        end
+      end
+      points
+    end
   end
 end

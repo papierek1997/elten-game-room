@@ -33,20 +33,25 @@ module GameRoomTournaments
     def self.values(group, results, points, criterion)
       if criterion == 'head_to_head'
         units = group.map { |row| row['unit'] }
-        direct = results.select { |result| (result['participants'] - units).empty? }
-        # An incomplete/unbalanced mini-table must not decide a final tie.
-        counts = units.combination(2).map do |pair|
-          direct.count { |result| (pair - result['participants']).empty? }
+        index = units.each_with_index.to_h
+        direct = results.select { |result| result['participants'].all? { |u| index.key?(u) } }
+        # A balanced mini-table requires each pair to have met equally often.
+        # Cheaply exclude sparse rotations before enumerating actual encounters.
+        pairs = units.size * (units.size - 1) / 2
+        encounters = direct.sum { |r| n = r['participants'].size; n * (n - 1) / 2 }
+        return nil if encounters < pairs || encounters % pairs != 0
+        counts = Hash.new(0)
+        direct.each do |result|
+          result['participants'].map { |u| index.fetch(u) }.sort.combination(2) do |a,b|
+            counts[a * units.size + b] += 1
+          end
         end
-        return nil unless counts.all?(&:positive?) && counts.uniq.size == 1
+        return nil unless counts.size == pairs && counts.values.all? { |count| count == encounters / pairs }
         Standings.calculate(units: units, results: direct, points: points).to_h { |row| [row['unit'], row['points']] }
       else
         # Compare small points only if every tied unit has numeric scores for
         # every played match. Missing scores are not treated as zero.
-        return nil unless group.all? do |row|
-          eligible=results.count { |result|result['participants'].include?(row['unit']) && result['resolution']!='all_zero' }
-          eligible.positive? && row['scored_matches']==eligible
-        end
+        return nil unless group.all? { |row| Standings.complete_scores?(row) }
         group.to_h do |row|
           value = criterion == 'difference' ? row['score_for'] - row['score_against'] : row['score_for']
           [row['unit'], row['score_order'] == 'lower' ? -value : value]

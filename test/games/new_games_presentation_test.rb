@@ -60,7 +60,7 @@ def verify_auction_audio(env, actions)
   presenter = GameRoomEventPresenter.new(game: -> { env.game }, repository: -> { env.repository },
     program: -> { program }, viewer: -> { "Alice" }, client: -> {}, surface_state: -> { {} },
     clock: -> { 0 }, covered: -> { false }, speech: ->(line) { speech << line }, trace: ->(*, **) {},
-    history_changed: ->(*args) {}, session_changed: -> {})
+    session_changed: -> {})
   actions.each do |action, cue|
     if action == "ante"
       before = env.game.replay(env.session, [], env.repository)

@@ -178,4 +178,66 @@ unconfirmed = RankingScopeFixture.new
 unconfirmed.browse
 assert(unconfirmed.views.empty? && unconfirmed.calls.empty?, 'Unconfirmed time read or displayed a daily solution')
 assert(unconfirmed.alerts == ['Could not connect to the Krowa leaderboard.'], 'Clock failure lost its existing feedback')
+
+# Server time can lose confirmation after a valid-looking sample. In both
+# nested actions this is recoverable and must precede any private data read.
+[:search, :attempts].each do |route|
+  synchronized = true
+  reset_on_read = false
+  GameRoomClock.define_singleton_method(:synchronized?) { synchronized }
+  GameRoomClock.define_singleton_method(:now) do
+    synchronized = false if reset_on_read
+    Time.utc(2026, 10, 18, 12).to_f
+  end
+  sample = RankingScopeFixture.new(histories: true)
+  begin
+    Form.driver = lambda do |form|
+      reset_on_read = true
+      if route == :search
+        form.fields.first.set_text('kot')
+        form.accept_button.trigger(:press)
+      else
+        field = form.fields.fetch(1)
+        field.trigger(:before_focus)
+        assert(field.options.empty? && field.empty_label.include?('try again'), 'Unconfirmed attempts should permit retry')
+        form.cancel_button.trigger(:press)
+      end
+    end
+    if route == :search
+      sample.client.send(:search_words)
+      assert(sample.calls.empty?, 'Search queried records after losing its date')
+    else
+      sample.client.send(:show_daily_ranking, '2026-10-17', today: '2026-10-18')
+      assert(sample.calls.none? { |call| call[:table] == 'krowa_attempt_lists' }, 'Downloaded an unconfirmed attempt list')
+    end
+    assert(sample.alerts == unconfirmed.alerts && sample.unchanged?, 'A clock reset escaped the ranking or issued duplicate feedback')
+  ensure
+    Form.driver = nil
+  end
+end
+
+{publish_word: [['kot', 4], {}], publish_daily: [['2026-10-17', 4], {}],
+ publish_tower: [[], {run_code: 'audit', participants: %w[Alice Bob], rounds: []}]}.each do |action, (args, kwargs)|
+  [:cancelled, :io, :unavailable, :programming_error].each do |outcome|
+    sample = RankingScopeFixture.new
+    sample.client.instance_variable_get(:@store).define_singleton_method(action) do |*, **|
+      case outcome
+      when :cancelled then raise EltenAPI::Tasks::Cancelled
+      when :io then raise IOError, 'network interruption'
+      when :programming_error then raise NoMethodError, 'unexpected test fault'
+      else :unavailable
+      end
+    end
+    begin
+      result = sample.client.public_send(action, *args, **kwargs)
+      raise 'Unexpected client error was hidden' if outcome == :programming_error
+      assert(result == false, 'Failed or cancelled publication reported success')
+      assert(sample.alerts.size == (outcome == :cancelled ? 0 : 1), "#{action}: duplicate or incorrect alert on #{outcome}")
+    rescue NoMethodError => problem
+      raise unless outcome == :programming_error && problem.message.include?('unexpected test fault')
+      assert(sample.alerts.empty?, 'Unexpected client error was presented as network failure')
+    end
+    assert(sample.unchanged? && sample.views.empty?, 'Unconfirmed publication changed ranking or opened a partial view')
+  end
+end
 puts 'PASS Krowa leaderboard task scope: public UI paths and lazy histories, native workers, failures/cancellation and date privacy'

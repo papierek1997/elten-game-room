@@ -8,7 +8,7 @@ repository = CategoriesRepository.new(%w[Alice Bob])
 session = {'id' => 901, 'options' => JSON.generate(game.default_options.merge('round_time' => 30))}
 context = GameRoomGames::ActionContext.new(session_id: 901, table_id: 902, now: 100,
   hidden_submissions: HiddenSubmissions::Vault.new(HiddenSubmissions::MemoryStorage.new),
-  random_source: GameRoomRandom::SequenceSource.new([1]))
+  random_source: GameRoomRandom::SeededSource.new(1))
 events = []
 initial = game.replay(session, events, repository)
 status, plan = game.action_for(game.automatic_action(initial, 'Alice', context: context), initial, 'Alice', context: context)
@@ -23,8 +23,26 @@ make_presenter = lambda do
   presenter = GameRoomEventPresenter.new(game: -> { game }, repository: -> { repository },
     program: -> { program }, viewer: -> { 'Alice' }, client: -> { nil },
     surface_state: -> { {} }, clock: -> { 0 }, covered: -> { false },
-    speech: ->(text) { speech << text }, trace: ->(*) {}, history_changed: ->(*) {}, session_changed: -> {})
+    speech: ->(text) { speech << text }, trace: ->(*) {}, session_changed: -> {})
   [presenter, sounds, speech]
+end
+
+[10, 15, 19, 20].each do |duration|
+  short = session.merge('options' => JSON.generate(game.default_options.merge('round_time' => duration)))
+  before = game.replay(short, [], repository)
+  ctx = GameRoomGames::ActionContext.new(now: 100, random_source: GameRoomRandom::SeededSource.new(1))
+  status, move = game.action_for(game.automatic_action(before, 'Alice', context: ctx), before, 'Alice', context: ctx)
+  assert(status == :ok, 'Timed round setup failed')
+  rows = []
+  append_plan(rows, move, 'Alice', now: 100)
+  started = game.replay(short, rows, repository)
+  display, audio, said = make_presenter.call
+  display.process_new_events(before, session: short, timer_now: 100)
+  display.process_new_events(started, session: short, timer_now: 100)
+  [100, 101, 100 + duration, 100 + duration].each { |at| display.announce_due_timers(started, now: at) }
+  expected = duration == 20 ? 1 : 0
+  assert(said.count('20 seconds remain.') == expected && audio.count('buzzer2') == expected, "False 20-second warning in a #{duration}-second round")
+  assert(said.count('Time is up.') == 1 && audio.count('buzzer') == 1, 'The actual short-round expiry must still be announced once')
 end
 
 presenter, sounds, speech = make_presenter.call

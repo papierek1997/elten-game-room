@@ -44,6 +44,9 @@ module GameRoomBots
   # Iterative alpha-beta search for deterministic perfect-information games.
   # It uses the production simulation instead of copying any game's rules.
   class AlphaBetaStrategy
+    # The search uses the supplied replay; its fallback requests its own
+    # observation lazily if that strategy actually consumes one.
+    USES_BOT_OBSERVATION = false
     TranspositionEntry = Struct.new(:value, :bound, :best_action_key, keyword_init: true)
 
     attr_reader :last_stats
@@ -364,13 +367,12 @@ module GameRoomBots
     def fallback_choice(actions, actor, random_source, game, replay, context)
       GameRoomBots.choose(@fallback, {
         actions: actions,
-        observation: game.bot_observation(replay, actor),
         actor: actor,
         random_source: random_source,
         game: game,
         replay: replay,
         context: context
-      })
+      }) { game.bot_observation(replay, actor) }
     end
   end
 end

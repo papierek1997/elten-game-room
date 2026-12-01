@@ -38,6 +38,35 @@ GameRoomTest::TemporaryDirectory.create('playing-hours-rejoin-') do |directory|
   assert_equal(:outside_window,error.code)
   assert_equal(nil,lobbies['Bob'].current_table_for('Bob'),'Inspection retained unstarted membership')
   assert_equal(before,Marshal.dump(documents.rows),'Inspection wrote a tournament document')
+  # A timeout on the second read must not strand a newly admitted player.
+  # Conversely, an existing visit or a new visit made during that read is
+  # not the tentative membership owned by the failed operation.
+  bob=h.transports.fetch('Bob')
+  real_read=bob.method(:game_sessions)
+  [:new_visit, :already_here, :rejoined_during_read].each do |mode|
+    h.as('Bob'){lobbies['Bob'].join_table(table,'Bob')} if mode==:already_here
+    fired=false
+    bob.define_singleton_method(:game_sessions) do |*args,**kw|
+      if !fired && active_membership?(table) && caller_locations(1,1).first.base_label=='authorize_existing_entry'
+        fired=true
+        if mode==:rejoined_during_read
+          lobbies.fetch('Bob').leave_table(table,'Bob')
+          lobbies.fetch('Bob').join_table(table,'Bob')
+        end
+        raise EltenAPI::LiveSessions::TimeoutError,'Test: inspection interrupted'
+      end
+      real_read.call(*args,**kw)
+    end
+    begin
+      h.as('Bob'){assert_raises(EltenAPI::LiveSessions::TimeoutError){services['Bob'].open_match(match_id:'d'*64,leg:1)}}
+      assert(fired)
+      assert_equal(mode!=:new_visit,bob.active_membership?(table),"Wrong membership after #{mode}")
+      assert_equal(before,Marshal.dump(documents.rows),'Inspection changed the tournament')
+    ensure
+      bob.define_singleton_method(:game_sessions,real_read)
+      h.as('Bob'){lobbies['Bob'].leave_table(table,'Bob')} if bob.active_membership?(table)
+    end
+  end
   error=assert_raises(GameRoomTournaments::Publication::Invalid) do
     h.as('Alice'){services['Alice'].start_parameters(table,players:%w[Alice Bob])}
   end
