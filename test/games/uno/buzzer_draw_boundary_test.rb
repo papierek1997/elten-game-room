@@ -56,6 +56,11 @@ require_relative '../../support/private_card_games'
     actor = before.current_player
     mine = h.replay(actor)
     assert(game.legal_actions(mine, actor).map { |choice| choice['action'] } == ['buzz'], 'Unexpected buzzer actions')
+    shortcuts = ->(r, viewer) { game.game_shortcuts(r, viewer).map(&:action_name) }
+    assert(shortcuts.call(mine, actor).include?('buzz') && !shortcuts.call(mine, actor).include?('challenge'),
+      'Buzzer or challenge shortcut disagrees with the current move')
+    assert(!shortcuts.call(mine, 'Spectator').include?('buzz') && game.legal_actions(mine, 'Spectator').empty?,
+      'An observer was asked to press the buzzer')
     status, plan = game.action_for({'kind'=>'command', 'action'=>'draw'}, mine, actor, context:context)
     assert(status == :cannot_draw && plan.nil?, 'Planning allowed a draw during the buzzer')
     raw_count = h.events(h.users.first).size
@@ -75,7 +80,14 @@ require_relative '../../support/private_card_games'
     else
       h.assert_converged('rejected buzzer draw, cold client')
     end
-    h.users.each { |user| submit.call(user, {'kind'=>'command', 'action'=>'buzz'}) }
+    h.users.each_with_index do |user, index|
+      submit.call(user, {'kind'=>'command', 'action'=>'buzz'})
+      if index.zero?
+        pressed = h.replay(user)
+        assert(pressed.state[:buzzer_active] && !shortcuts.call(pressed, user).include?('buzz') &&
+          shortcuts.call(pressed, h.users[1]).include?('buzz'), 'Waiting and already-pressed players got the same shortcut')
+      end
+    end
     after = h.replay(h.users.first)
     assert(!after.state[:buzzer_active] && after.state[:phase] == :playing, 'Buzzer did not finish normally')
     actor = after.current_player

@@ -119,7 +119,7 @@ class GameRoomLiveSessionStore
         return read_only ? cached[:events] : GameRoomSnapshot.copy(Array.new(cached[:events]))
       end
       previous_expansions = same_source ? cached[:expansions] : {}
-      starts = records.select { |record| record.packet['kind'] == 'game_started' && record.packet.dig('data', 'session_id') == session_id }
+      starts = room_game_starts(table_id, records: records).select { |record| record.packet.dig('data', 'session_id') == session_id }
       # Historical archive lookup used the first start; live action expansion
       # used the latest start's ID base. Reuse both without changing that format.
       game_record = starts.first
@@ -258,7 +258,7 @@ class GameRoomLiveSessionStore
       ids = table_id == nil ? active_table_ids : [table_id]
       ids.compact.flat_map do |id|
         ensure_current(id, force: force)
-        room_lifecycle_records(id).select { |record| record.packet['kind'] == 'game_started' }
+        room_game_starts(id)
       end
     end
 
@@ -437,7 +437,8 @@ class GameRoomLiveSessionStore
       return nil if id == nil || players.empty?
       archive = archive_events_for(record) if data.key?('archive_id')
       return nil if data.key?('archive_id') && archive.nil?
-      clock = game_clock_state(record.table_id, id, data["clock_offset"].to_i)
+      boundaries, revision = game_timeline(record.table_id, id)
+      clock = game_clock_state(boundaries, data["clock_offset"].to_i)
       ledger = control_ledger(record.table_id)
       initial = data.fetch('initial_players', players).dup
       restored_changes = archive ? archive.select { |item| item.key?('players') } : []
@@ -481,12 +482,12 @@ class GameRoomLiveSessionStore
         "__archive_id" => data["archive_id"], "__event_id_base" => data["event_id_base"].to_i,
         "__clock_offset" => clock[:offset], "__frozen_at" => clock[:frozen_at],
         "__frozen" => clock[:frozen_at] != nil,
-        "__aborted" => game_aborted?(record.table_id, id)
+        "__aborted" => boundaries.any? { |item| item.packet.dig('data', 'aborted') == true }
       }
       session['__game_started_at'] = archived_start_time(data, archive) if archive
       session['__server_random'] = data['server_random'] if data.key?('server_random')
       session['__private_cards'] = data['private_cards'] if data.key?('private_cards')
-      boundaries = apply_game_boundaries(session, record.table_id, id, ledger)
+      apply_game_boundaries(session, boundaries, revision, ledger)
       presence, previous = nil, nil
       boundaries.each do |item|
         value = GameRoomTournamentPresence.transition(item.packet['data'], players: initial,
@@ -511,31 +512,24 @@ class GameRoomLiveSessionStore
       end
     end
 
-    def apply_game_boundaries(session, table_id, id, ledger)
-      boundaries = records_for(table_id).select do |item|
-        item.packet['kind'] == 'game_boundary' && item.packet.dig('data', 'session_id') == id
-      end
+    def apply_game_boundaries(session, boundaries, revision, ledger)
       # A seat/host change or pause can advance with no new move. Their
       # verified stack numbers, unlike digests or message IDs, order UI views.
       control_sequence = ledger.complete ? ledger.anchor&.fetch('seq').to_i : 0
       session['__presentation_control_sequence'] = [control_sequence, boundaries.last&.sequence.to_i].max
-      session['__game_boundary'] = boundaries.last&.message_id.to_s
+      session['__game_boundary'] = boundaries.last&.message_id.to_s.dup
       session['__round_pause'] = true if session['__frozen'] && boundaries.last&.packet&.dig('data', 'round_pause')
-      session['__game_revision'] = records_for(table_id).reverse.find do |item|
-        item.packet['kind'] == 'game_action' && item.packet.dig('data', 'session_id') == id
-      end&.message_id.to_s
-      pause = boundaries.reverse.find { |item| item.packet.dig('data', 'round_pause') }&.packet&.fetch('data')
+      session['__game_revision'] = revision.to_s.dup
+      pause = boundaries.reverse_each.find { |item| item.packet.dig('data', 'round_pause') }&.packet&.fetch('data')
       if pause && pause['frozen'] == false && pause['round_pause']['revision'] == session['__game_revision']
         session['__round_pause_released'] = true
       end
-      boundaries
     end
 
-    def game_clock_state(table_id, session_id, offset, before_sequence: nil)
+    def game_clock_state(boundaries, offset, before_sequence: nil)
       clock = {offset: offset, frozen_at: nil}
-      records_for(table_id).each do |item|
+      boundaries.each do |item|
         break if before_sequence && item.sequence >= before_sequence
-        next unless item.packet["kind"] == "game_boundary" && item.packet.dig("data", "session_id") == session_id
         advance_game_clock(clock, item)
       end
       clock
@@ -610,10 +604,10 @@ class GameRoomLiveSessionStore
       data = record.packet["data"].to_h
       table_id = table_id_for_record(record)
       actor = record.packet["actor"].to_s
-      game_record ||= records_for(table_id).reverse.find { |item| item.packet["kind"] == "game_started" && item.packet.dig("data", "session_id") == data["session_id"] }
+      game_record ||= room_game_starts(table_id).reverse_each.find { |item| item.packet.dig("data", "session_id") == data["session_id"] }
       ledger ||= control_ledger(table_id)
       id_base = game_record&.packet&.dig("data", "event_id_base").to_i
-      clock ||= game_clock_state(table_id, data['session_id'],
+      clock ||= game_clock_state(game_timeline(table_id, data['session_id']).first,
         game_record&.packet&.dig('data', 'clock_offset').to_i, before_sequence: record.sequence)
       # ACK/recovered events and a full history read must carry the same clock.
       # A consumed in-flight receipt completes at the pause's logical time.

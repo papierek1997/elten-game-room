@@ -49,7 +49,7 @@ module GameRoomGames
 
     def cached_public_replay(input, repository)
       state, _, indices, history = @public_replay_cache.reduce(input, context: id,
-        identities: [repository, GameRoomLocalization.cache_token]) do |before, prefix|
+        identities: public_replay_identities(repository)) do |before, prefix|
         if before
           state, seen, old_indices, old_history = before
         else
@@ -65,6 +65,59 @@ module GameRoomGames
         [state, seen, indices.finish, history.finish]
       end
       public_replay_result(state, input.accepted_rows(indices), history)
+    end
+
+    def public_replay_identities(repository)
+      [repository, GameRoomLocalization.cache_token]
+    end
+  end
+
+  # Cache only the authenticated table log: commitments and publicly revealed
+  # answers. Unsent answers and nonces stay in the individual player's vault.
+  module TimedSubmissionReplay
+    include PublicEventReplay
+
+    def replay(session, events, repository)
+      super.tap { |result| GameRoomSessionClock.attach(result.state, session) }
+    end
+
+    private
+
+    # A seat replacement needs the complete historical, per-roster projection.
+    def incremental_public_seat_replay?; false; end
+
+    def public_replay_input(session, events, repository)
+      return unless repository.replay_authentication_identity && content_registry.respond_to?(:cache_token)
+      # The counter wakes the screen when the host confirms a timestamp. It is
+      # not an input to these rules. An actual correction is still detected in
+      # the authenticated prefix, session start, freeze time or clock offset.
+      super(session.reject { |key, _| key == '__clock_revision' }, events, repository)
+    end
+
+    def public_replay_identities(repository)
+      super + [content_registry.cache_token]
+    end
+
+    def initial_public_replay_state(players, session)
+      super.tap { |state| HiddenSubmissions::Cleanup.start(state, session) }
+    end
+
+    def reduce_public_events(state, events, repository, session, _seen, history)
+      frame = GameRoomReduction::Frame.new(state: state, players: state[:players], options: state[:options],
+        history: history, winner: state[:winner], draw: state.fetch(:draw, false))
+      events.each_with_index do |row, index|
+        input = GameRoomReduction.decode(row, session, repository)
+        next unless input
+        timestamp = GameRoomReduction.timestamp(row)
+        input.timestamp = GameRoomSessionClock.from_server(session, timestamp, event: row) if timestamp
+        yield row, index if apply_replay_event(frame, input)
+      end
+      state[:winner], state[:draw] = frame.winner, frame.draw
+    end
+
+    def public_replay_result(state, accepted, history)
+      Replay.new(board: [], players: state[:players], current_player: current_actor(state),
+        winner: state[:winner], draw: state[:draw], accepted_events: accepted, history: history, state: state)
     end
   end
 

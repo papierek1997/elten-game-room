@@ -110,7 +110,7 @@ module GameRoomGames
           history << HistoryEntry.new(key: "flip:#{id}", text: _("Flip: %{side}. %{top}") % { side: side, top: top_text(state) }, event_id: id, actor: actor, kind: :game)
         end
         if type == "A" && !discarded.empty?
-          text = n_("%{player} also discards %{count} %{colour} card.", "%{player} also discards %{count} %{colour} cards.", discarded.length) % { player: participant_name(player), count: discarded.length, colour: COLOR_NAMES.fetch(card_color(card)) }
+          text = n_("%{player} also discards %{count} %{colour} card.", "%{player} also discards %{count} %{colour} cards.", discarded.length) % { player: participant_name(player), count: discarded.length, colour: COLOR_NAMES.call.fetch(card_color(card)) }
           history << HistoryEntry.new(key: "discard_colour:#{id}", text: text, event_id: id, actor: actor, kind: :game)
         end
         cancels_penalty = responding_to_penalty && state[:options]["advanced_responses"] && %w[A E].include?(type)

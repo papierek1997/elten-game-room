@@ -47,14 +47,6 @@ module GameRoomGames
         fallback
       end
     end
-    SUIT_NAMES = {
-      "C" => _("clubs"), "D" => _("diamonds"),
-      "H" => _("hearts"), "S" => _("spades")
-    }.freeze
-    RANK_NAMES = {
-      "T" => _("10"), "J" => _("jack"), "Q" => _("queen"),
-      "K" => _("king"), "A" => _("ace")
-    }.freeze
 
     def id
       "three_five_eight"
@@ -1071,7 +1063,7 @@ module GameRoomGames
       case contract.to_s
       when "NT" then _("no trump")
       when "MISERE" then _("misere; take as few tricks as possible")
-      else _("%{suit} as trump") % { suit: SUIT_NAMES.fetch(contract.to_s, contract.to_s) }
+      else _("%{suit} as trump") % { suit: standard_card_name(contract.to_s) }
       end
     end
 
@@ -1134,7 +1126,7 @@ module GameRoomGames
     end
 
     def card_label(card)
-      _("%{rank} of %{suit}") % { rank: RANK_NAMES.fetch(card_rank(card), card_rank(card)), suit: SUIT_NAMES.fetch(card_suit(card), card_suit(card)) }
+      _("%{rank} of %{suit}") % { rank: standard_card_name(card_rank(card)), suit: standard_card_name(card_suit(card)) }
     end
 
     def card_sort_key(card)

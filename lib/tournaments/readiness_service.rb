@@ -93,12 +93,12 @@ module GameRoomTournaments
       result(answer['status'].to_sym,:readback,receipt:answer)
     end
 
-    def result(state, reason, current:nil, receipt:nil)
-      {state:state, reason:reason, current:current, receipt:receipt, operation_id:@operation && @operation['operation_id']}.freeze
+    def result(state, reason, current:nil, receipt:nil, operation:@operation)
+      {state:state, reason:reason, current:current, receipt:receipt, operation_id:operation && operation['operation_id']}.freeze
     end
 
     def run(scope, match_ref)
-      return result(:blocked, :local_busy) unless @mutex.try_lock
+      return result(:blocked, :local_busy, operation:nil) unless @mutex.try_lock
       begin
         @attempt_id = SecureRandom.uuid
         @operation = nil

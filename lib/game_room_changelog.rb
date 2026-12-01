@@ -886,6 +886,20 @@ module GameRoomChangelog
         "Added 89 words to the Polish Krowa dictionary and completed missing Russian translations of game rules, controls and settings.",
         "Reworded six questions in the Polish general-knowledge set. Thanks to Zuzler for the reports, and to guliwer, paulinux and Danil (Kostenkov-2021) for their contributions to this version!"
       ].freeze
+    ).freeze,
+    Entry.new(
+      version: "2.0.6.14",
+      build: 277,
+      changes: [
+        "You can download optional game soundtracks in Settings, under Sounds. You can also choose your own music for the lobby and for games.",
+        "In Typoholism Survival, each difficulty has its own personal record and leaderboard. Your record stays private unless you choose to publish it. Thanks to paulinux (paoscripts) for the rankings and music!",
+        "Recording an Axel Pong match now takes less work during a rally. This does not change how fast the paddle moves. In the replay player, you can step back again after letting playback continue.",
+        "Long games and tables with a busy chat now refresh more efficiently. In Spades, 3-5-8 and Quiz, a new move or answer no longer requires replaying the entire match.",
+        "In UNO, bots must play by the same draw limit as people. Buzzer and challenge shortcuts appear only when you can use them, and the game reports how many cards you actually received. In Makao, playing after a voluntary draw requires using the card you just drew.",
+        "Poker returns the part of a bet no opponent could match. Tysiac now recognises tied leaders after a surrender, and Biblios resolves a tie using gold.",
+        "In Quiz, T names the player choosing the category for the current round. In Categories, if the final judge leaves after the target score has been reached, the game announces the result instead of promising another round.",
+        "After changing the interface language, card names, team names and table options now use the new language without restarting Power Games."
+      ].freeze
     ).freeze
   ].freeze
 

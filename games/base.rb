@@ -705,6 +705,22 @@ module GameRoomGames
       GameRoomParticipants.display_name(participant)
     end
 
+    def participant_list_text(players)
+      names = players.map { |player| participant_name(player) }
+      return names.first.to_s if names.size < 2
+      return _("%{first} and %{second}") % {first: names.first, second: names.last} if names.size == 2
+      _("%{others}, and %{last}") % {others: names[0...-1].join(", "), last: names.last}
+    end
+
+    STANDARD_CARD_NAMES = GameRoomLocalization.catalog_data do
+      {"C"=>_("clubs"), "D"=>_("diamonds"), "H"=>_("hearts"), "S"=>_("spades"),
+       "T"=>_("10"), "J"=>_("jack"), "Q"=>_("queen"), "K"=>_("king"), "A"=>_("ace")}
+    end
+
+    def standard_card_name(code)
+      STANDARD_CARD_NAMES.call.fetch(code, code)
+    end
+
     def selection_value(selection, key)
       return selection[key].to_i if selection.respond_to?(:key?) && selection.key?(key)
       symbol = key.to_sym

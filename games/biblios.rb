@@ -31,10 +31,12 @@ module GameRoomGames
     BLUFF_WINDOW = 5
     BLUFF_REACH = 2
 
-    PENALTIES = [
-      OptionChoice.new(value: "bluff", label: _("Medieval bluff: one random card")),
-      OptionChoice.new(value: "full", label: _("Full: every other player takes a card"))
-    ].freeze
+    PENALTIES = GameRoomLocalization.catalog_data do
+      [
+        OptionChoice.new(value: "bluff", label: _("Medieval bluff: one random card")),
+        OptionChoice.new(value: "full", label: _("Full: every other player takes a card"))
+      ]
+    end
 
     def event_sound_cues(event:, before_replay:, after_replay:, history:, viewer:, random_variant:)
       action = event["action"].to_s
@@ -83,14 +85,14 @@ module GameRoomGames
           label: _("Penalty for an unpaid bid"),
           kind: :choice,
           default: "bluff",
-          choices: PENALTIES
+          choices: PENALTIES.call
         )
       ]
     end
 
     def options_summary(options)
       values = normalize_options(options)
-      choice = PENALTIES.find { |penalty| penalty.value == values["penalty"] }
+      choice = PENALTIES.call.find { |penalty| penalty.value == values["penalty"] }
       choice == nil ? "" : choice.label
     end
 
