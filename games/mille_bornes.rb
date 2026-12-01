@@ -97,12 +97,21 @@ module GameRoomGames
       result = super
       source = values.is_a?(Hash) ? values : {}
       normalize_deck_options(source, result)
+      if result["recycle_discard"] && option_source_value(source, "settle_stationary_round") == true
+        result["settle_stationary_round"] = true
+      end
       roster = source[GameRoomTeams::PLAYERS_KEY] || source[GameRoomTeams::PLAYERS_KEY.to_sym]
       if roster.is_a?(Array) && roster.length <= maximum_players &&
           roster.all? { |player| player.is_a?(String) && !player.empty? && player.length <= 64 }
         result[GameRoomTeams::PLAYERS_KEY] = roster.dup
       end
       result
+    end
+
+    def new_game_options(values)
+      options = super
+      options["settle_stationary_round"] = true if options["recycle_discard"]
+      options
     end
 
     def options_error(options, player_count: nil)
@@ -122,6 +131,22 @@ module GameRoomGames
     def team_size(options, player_count:)
       count = normalize_options(options)["team_count"]
       TEAM_COUNTS.fetch(player_count, []).include?(count) ? player_count / count : 0
+    end
+
+    def new_table_options_error(options, player_count: nil)
+      return unless option_source_value(options, "custom_deck") && option_source_value(options, "recycle_discard")
+      values = normalize_options(options)
+      return unless values["custom_deck"] && values["recycle_discard"]
+      counts = effective_deck_counts(values)
+      return if distance_reachable?(counts, miles: 0, two_hundreds: 0, reverse: counts.fetch("counterflow").positive?)
+      # If every card is dealt, the first move is a play rather than a draw:
+      # a safety can still score before an impasse settles the round.
+      seats, leftover = counts.values.sum.divmod(6)
+      if leftover.zero? && seats.between?(minimum_players, maximum_players) && (!player_count || player_count == seats) &&
+          SAFETIES.any? { |type| counts.fetch(type).positive? }
+        return
+      end
+      _("Every round would end before anyone could score. Add mileage cards that can total 1000, or turn off recycling.")
     end
 
     def notification_option_keys(options)

@@ -69,6 +69,26 @@ end
   assert(selected.size == 1 && selected.first.kind == expected, "#{timing}: wrong R/Shift+R action")
 end
 
+# A standalone control at the bottom of a packet hand is not another card.
+# Shift must never submit it, and declining must not accidentally pay a card.
+packet = GameSurfaces::PacketCardSpec.new(id: 'payment', header: 'Pay', allow_packet: true,
+  cards: %w[gold decline].map { |id| GameSurfaces::Card.new(id: id, label: id, value: id) },
+  hand_order: %w[gold decline], hand_epoch: 'auction', standalone_ids: ['decline'])
+driver = DuckChallengeNativeDriver.new
+surface = GameSurfaces.build(packet)
+submitted = []
+surface.on_action { |action| submitted << JSON.parse(action.to_h.fetch('cards')) }
+form = driver.form(surface)
+drive_press(driver, form, 0x0d, :released)
+surface.fields.first.index = 1
+drive_press(driver, form, 0x0d, :released)
+assert(submitted.empty? && surface.state['selected_ids'] == ['gold'], 'Shift+Enter on Decline changed the prepared payment')
+drive_press(driver, form, 0x0d, :plain)
+assert(submitted == [['decline']], 'Declining included the prepared payment')
+restored = surface.state.merge('selected_ids' => %w[gold decline])
+surface = GameSurfaces.build(packet, state: restored)
+assert(surface.state['selected_ids'] == ['gold'], 'A standalone entry was restored as a card')
+
 # Press-time matching and editable gating must agree, including punctuation
 # not listed in KeyboardScheme.KEY_CODES and both Ctrl and Alt shortcuts.
 { control: 0x11, alt: 0x12 }.each do |modifier, code|

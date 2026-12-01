@@ -5,6 +5,25 @@ module GameRoomGames
   module BackgammonBot
     module_function
 
+    # One checker in the home board bears off if the total reaches its point.
+    # Doubles supply four moves. Even the shortest roll advances three pips.
+    ROLL_DISTANCE = (1..6).to_a.repeated_permutation(2).map { |a,b| a == b ? 4 * a : a + b }.freeze
+    HOME_FINISH = (0..6).map { |point| ROLL_DISTANCE.count { |distance| distance >= point } / 36.0 }.freeze
+
+    def last_checker_race(board, roller)
+      return unless board.all? { |pieces| pieces.keys.all? { |point| point <= 6 } }
+      first, second = board.values_at(roller, 1 - roller).map do |pieces|
+        point = pieces.keys.find(&:positive?)
+        point if point && pieces.fetch(point) == 1 && pieces.size == (pieces.key?(0) ? 2 : 1)
+      end
+      return unless first
+      return 1.0 if HOME_FINISH[first] == 1.0
+      return unless second
+
+      # If both miss, the first checker is at most three pips from home.
+      HOME_FINISH[first] + (1 - HOME_FINISH[first]) * (1 - HOME_FINISH[second])
+    end
+
     def value(board, side)
       own, other = board.values_at(side, 1 - side)
       pips = ->(pieces) { pieces.sum { |point, count| point * count } }

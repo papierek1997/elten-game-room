@@ -1,4 +1,5 @@
 require_relative 'server_random'
+require_relative 'game_snapshot'
 
 module GameRoomBots
   # Coordinates every automated seat at one table. A computer may calculate
@@ -174,8 +175,24 @@ module GameRoomBots
     # `verified` means this snapshot came from the delayed control read, not
     # merely from the optimistic local cache. The return value is useful for
     # diagnostics; normal callers only need the updated controller state.
-    def observe(session_id:, events:, confirmed_event_ids:, verified: false)
+    def observe(session_id:, events:, confirmed_event_ids: nil, verified: false)
+      if block_given?
+        attempt = @mutex.synchronize do
+          prepare_session(session_id)
+          advance_cooldown
+          return @state unless @state == :waiting_for_confirmation && @attempt
+          @attempt
+        end
+        # A local recovery read can call into the SDK. Never hold the turn
+        # mutex while doing it, or let its result discharge a newer attempt.
+        confirmed_event_ids = if attempt.event_ids.empty?
+          yield(after: attempt.revision[1])
+        else
+          yield(only: attempt.event_ids)
+        end
+      end
       @mutex.synchronize do
+        return @state if attempt && !attempt.equal?(@attempt)
         prepare_session(session_id)
         advance_cooldown
         return :idle if @state == :idle
@@ -261,7 +278,8 @@ module GameRoomBots
       return 0 if @attempt.plan.empty?
 
       base_id = @attempt.revision[1].to_i
-      rows = events.to_a.select do |event|
+      suffix = events.rows_after(base_id) if events.is_a?(GameRoomSnapshot::EventLog)
+      rows = (suffix || events.to_a).select do |event|
         id = event_value(event, "__id") || event_value(event, "id")
         id = id.to_i
         id > base_id && confirmed_ids.include?(id)

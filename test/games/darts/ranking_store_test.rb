@@ -6,6 +6,8 @@ operation = result_operation(first, publish:true)
 assert(store.write_batch([operation]) == 1, 'first Darts ranking result was not acknowledged')
 assert(store.write_batch([operation]) == 1 && api.table_object.rows.length == 1,
   'retry created another public row for the same Darts player')
+assert(api.table_object.queries.none? { |q| !q[:where].key?('__insertion_user') },
+  'a background publication scanned the whole leaderboard without a pending table receipt')
 stored_public = stored_darts_records(api.table_object.rows.first)
 assert(stored_public.dig('normal', 'triple').length == 1,
   'retry duplicated a result inside the public Darts player row')
@@ -36,8 +38,14 @@ limit_api = DartsRankingMemoryApi.new
   limit_api.table_object.seed("Player#{index}", single_record_set(row))
 end
 limit_store = store_for(limit_api, 'Alice')
-assert(limit_store.ranking(difficulty:'normal', category:'triple').length == GameRoomDartsRankings::DISPLAY_LIMIT,
+record_checks = 0
+trace = TracePoint.new(:call) do |event|
+  record_checks += 1 if event.self.equal?(limit_store) && event.method_id == :validate_record_set!
+end
+leaders = trace.enable { limit_store.ranking(difficulty:'normal', category:'triple') }
+assert(leaders.length == GameRoomDartsRankings::DISPLAY_LIMIT,
   'the public Darts ranking exposes more than thirty records')
+assert(record_checks == 30, "Expected each independent snapshot to be checked once, got #{record_checks}")
 
 boundary_feedback = []
 boundary_store = store_for(limit_api, 'Alice', feedback_requested:->(_key) { true },
@@ -86,6 +94,25 @@ assert(progress_store.highest_unlocked_difficulty == 'hard',
 end
 assert(progress_feedback.map { |value| value['unlocked_difficulty'] }.compact == %w[expert master legendary] &&
   progress_updates.include?('legendary'), 'unlock feedback or account progression was lost')
+
+[:personal_table, :table_object].each do |uncertain_write|
+  retry_api, receipts = DartsRankingMemoryApi.new, []
+  retry_api.public_send(uncertain_write).lose_ack = true
+  retry_store = store_for(retry_api, 'Alice', feedback_requested:->(_) { true }, on_feedback:->(r) { receipts << r })
+  earning = ranking_row("uncertain-#{uncertain_write}", score:300, time:3000, total:900, total_time:9000,
+    throws:9, difficulty:'hard')
+  op = result_operation(earning, publish:true)
+  begin
+    retry_store.write_batch([op])
+    raise 'uncertain Darts write was treated as confirmed'
+  rescue IOError
+    assert(receipts.empty?, 'unconfirmed Darts write announced an unlock')
+  end
+  2.times { retry_store.write_batch([op]) }
+  assert(retry_store.highest_unlocked_difficulty == 'expert' &&
+    receipts.filter_map { |r| r['unlocked_difficulty'] } == ['expert'] && retry_api.personal_table.rows.one? &&
+    retry_api.table_object.rows.one?, 'retry lost or repeated the earned unlock or duplicated a row')
+end
 
 legacy_api = DartsRankingMemoryApi.new
 legacy_api.personal_table.seed('Alice', single_record_set(ranking_row('legacy', score:200, time:4000)))

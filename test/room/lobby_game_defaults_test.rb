@@ -32,11 +32,11 @@ assert(GameRoomPreferences.normalize(legacy.merge("lobby_games" => []), ids)["lo
 assert(migrated["widget_games"] == ["makao"], "lobby changes reset widget opt-outs")
 muted = GameRoomPreferences.normalize({"lobby_games" => [], "announce_lobby_changes" => false}, ids)
 %w[created joined left bot_added bot_removed].each do |kind|
-  assert(!GameRoomPreferences.lobby_announcement_enabled?(muted, kind, "axel_pong", ids), "migration unmuted #{kind}")
+  assert(!GameRoomPreferences.lobby_announcement_enabled?(muted, kind, "axel_pong"), "migration unmuted #{kind}")
 end
-assert(GameRoomPreferences.lobby_announcement_enabled?(migrated, :created, "axel_pong", ids), "new game not announced")
-assert(!GameRoomPreferences.lobby_announcement_enabled?(migrated, :joined, "axel_pong", ids), "join switch ignored")
-assert(!GameRoomPreferences.lobby_announcement_enabled?(migrated, :created, "chess", ids), "old opt-out ignored")
+assert(GameRoomPreferences.lobby_announcement_enabled?(migrated, :created, "axel_pong"), "new game not announced")
+assert(!GameRoomPreferences.lobby_announcement_enabled?(migrated, :joined, "axel_pong"), "join switch ignored")
+assert(!GameRoomPreferences.lobby_announcement_enabled?(migrated, :created, "chess"), "old opt-out ignored")
 
 # Remember manual choices, including an empty list, through restarts and two
 # upgrades. Merely reordering or temporarily removing games is not an upgrade.

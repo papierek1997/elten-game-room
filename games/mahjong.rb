@@ -58,11 +58,17 @@ module GameRoomGames
       _('Play Mahjong Solitaire, Hong Kong, Riichi or MCR.')
     end
 
+    def describe_event(event, repository, replay, viewer)
+      return super unless event['action'] == 'mahjong' && replay.state[:board]
+      notice = GameRoomSnapshot.history_for_event(replay.history,repository.event_id(event)).find { |entry| entry.kind == :solitaire_blocked }
+      notice.text if notice && GameRoomSnapshot.includes_event?(replay.accepted_events,event)
+    end
+
     def event_sound_cues(event:, before_replay:, after_replay:, history:, viewer:, random_variant:)
-      return nil unless before_replay&.state && after_replay&.state &&
-        after_replay.accepted_events.include?(event) && !before_replay.accepted_events.include?(event)
+      return nil unless before_replay&.state && after_replay&.state
       before, after = before_replay.state, after_replay.state
       return nil unless before[:session_id] == after[:session_id]
+      return nil unless GameRoomMahjong::AcceptedRows.newly_accepted?(event, before_replay, after_replay)
 
       if event['action'] == 'mahjong'
         return 'domino_refill' if !before[:board] && after[:board]
@@ -149,6 +155,10 @@ module GameRoomGames
       adapter_for_replay(replay).participant_scores(replay)
     end
 
+    def result_text(replay)
+      adapter_for_replay(replay).result_text(replay)
+    end
+
     def tournament_scores(replay, options:)
       participant_scores(replay)
     end
@@ -183,8 +193,8 @@ module GameRoomGames
           shortcuts << announcement_shortcut(key: 'd', label: _('read the tile awaiting your response'),
             message: GameRoomMahjong::TileLabels.label(tile))
         end
-      elsif (board = replay.state[:board])
-        message = _('%{pairs} pairs removed; %{tiles} tiles remaining.') % {pairs: replay.state[:moves].length, tiles: board.remaining.length}
+      elsif replay.state[:board]
+        message = MahjongSolitairePresentation.progress_text(replay.state)
         shortcuts << announcement_shortcut(key: 'm', label: _('read the number of tiles left in the layout'), message: message)
       end
       shortcuts

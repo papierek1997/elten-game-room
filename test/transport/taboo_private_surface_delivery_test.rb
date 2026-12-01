@@ -23,6 +23,13 @@ play.call(giver, 'start')
 play.call(h.core.owner, 'begin', h.replay(giver).state[:deadline])
 before = viewers.to_h { |user| [user, h.replay(user)] }
 assert(before.values.all? { |replay| replay.state[:phase] == :describing }, 'missing describing transition')
+viewers.each do |user|
+  pending = GameSurfaces.build(game.surface_spec(before.fetch(user), user))
+  pending.on_action { |_| raise 'An empty target field emitted a game action' }
+  pending.fields.first.trigger(:select)
+  assert(!pending.handle_command('taboo_buzzed').is_a?(GameSurfaces::Action) &&
+    !pending.handle_command('taboo_skipped').is_a?(GameSurfaces::Action), 'A pending card accepted a shortcut')
+end
 assert(before.values.all? { |replay| game.card_lines(replay.state, replay.state[:private_viewer]).empty? }, 'draw already delivered')
 card_keys = %w[c 1 2 3 4 5 6 p b]
 viewers.each do |user|

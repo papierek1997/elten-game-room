@@ -53,7 +53,7 @@ module GameRoomTournaments
       if extra.positive?
         raise Publication::Invalid, :invalid_cross_group_seeding unless candidates.map { |row| row['played'] }.uniq.size == 1
         # Missing small points do not become zero and cannot decide a tie.
-        numeric = candidates.all? { |row| row['scored_matches'] == row['played'] && row['played'].positive? }
+        numeric = candidates.all? { |row| Standings.complete_scores?(row) }
         keys = candidates.to_h do |row|
           sign = row['score_order'] == 'lower' ? -1 : 1
           [row['unit'], [row['points'], numeric ? sign * (row['score_for'] - row['score_against']) : 0,

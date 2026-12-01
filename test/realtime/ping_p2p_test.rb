@@ -16,8 +16,9 @@ paths.instance_variable_set(:@sessions, {'native-session' => native_state})
 
 program, work = ChannelProgram.new('Alice'), ChannelWork.new
 members = ['Alice']
+roster_reads = 0
 channel = GameRoomRealtime::Channel.new(program: program, match: 'ping-p2p', owner: 'Alice', viewer: 'Alice',
-  clock: -> { clock }, members: -> { members }, work: work)
+  clock: -> { clock }, members: -> { roster_reads += 1; members }, work: work)
 channel.tick; work.finish; channel.tick; work.finish; channel.tick
 members.concat(%w[Bob Watcher])
 endpoint = program.endpoints.first
@@ -32,7 +33,9 @@ ping = GameRoomPing.new(program, worker: PingManualWorker.new, clock: -> { clock
 ping.communications_channel = channel
 announcement = -> { ping.send(:communications_announcement) }
 
+before_ping = roster_reads
 assert(announcement.call == 'P2P with Bob: 24 ms. P2P with Watcher: 6 ms.', 'Direct RTT or participant mapping is wrong')
+assert_equal(before_ping + 1, roster_reads, 'one ping fetched the local roster per participant')
 assert(!announcement.call.include?('Unrelated'), 'Ping exposed a non-roster participant')
 bob.last_pong = 0.0
 expected = 'Communications: mixed P2P and relay connections. P2P with Watcher: 6 ms. Communications via relay: Bob. Communications UDP relay ping: 15 ms.'

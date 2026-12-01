@@ -174,7 +174,12 @@ existing creator-text protection and source restrictions intact.
   counter value does not prove that the generation is the same.
   A `RoomState` belongs to an immutable native resource ID, not just the
   application table number. Rejoining that same native ID preserves history
-  and unresolved work; a different resource cannot reuse the retained alias,
+  and unresolved work after an involuntary expiry. Reconcile only the same
+  account and game, with the original operation ID. A confirmed voluntary
+  exit cancels that visit's intentions; ephemeral previews and addressed
+  input never cross visits. Test both orders of the old close callback and
+  the new join, checking actual accepted moves as well as local queues.
+  A different resource cannot reuse the retained alias,
   even when inactive. Native session IDs are opaque, not application UUIDs.
   Refuse that collision before native join/accept when possible; never clear
   pending data or swap a state while numeric IO/subscription leases exist.
@@ -300,6 +305,10 @@ existing creator-text protection and source restrictions intact.
   its default delegates to the existing placement hook. Tile games opt in
   through their shared family. Preserve v1-v7 receipt verification; changing
   the current default must not rewrite an already bound match's policy.
+  v9 distinguishes a partial tie for first from a draw among all entrants.
+  Opt in via `tournament_shared_leaders_result` when needed. Test a lower
+  finisher's actual standings points as well as both leaders' announcement;
+  existing v1-v8 bindings must verify their original receipts unchanged.
 - Validate a tournament's actual roster with the existing shared planner/capacity
   policy before committing Start; a legal advertised maximum does not prove every
   smaller group roster is plannable. Keep the original registration chronology,

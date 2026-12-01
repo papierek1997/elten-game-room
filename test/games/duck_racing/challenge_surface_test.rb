@@ -65,11 +65,29 @@ expected.each do |kind, (key, action_kind, value)|
 end
 
 model = challenge_state('risky_dice')
-surface, form, field = connect_surface(model, seat: ENGINE.current_turn(model))
-field.index = 1 # Stub lists do not implement host navigation; covered natively.
-assert_equal(:save, press_surface(surface, form, 0x0D).first[:kind])
+seat = ENGINE.current_turn(model)
+surface, form, field = connect_surface(model, seat: seat)
+assert_equal(['roll'], surface.presentation[:option_keys])
+field.index = 1 # A stale or missing row must not submit an unavailable command.
+assert_equal([], press_surface(surface, form, 0x0D))
+field.index = -1
+assert_equal([], press_surface(surface, form, 0x0D))
 field.index = 0
-assert_equal(:roll, press_surface(surface, form, 0x0D).first[:kind])
+roll = press_surface(surface, form, 0x0D).fetch(0)
+assert_equal(:roll, roll[:kind])
+assert(ENGINE.submit(model, seat: seat, action: roll, now_ms: 1))
+surface.present(ENGINE.view(model, seat: seat))
+assert_equal(%w[roll save], surface.presentation[:option_keys])
+assert(surface.fields.first.equal?(field), 'First roll replaced the active field')
+field.index = 1
+assert_equal(:save, press_surface(surface, form, 0x0D).first[:kind])
+
+model = challenge_state('numbered_balls')
+surface, form, field = connect_surface(model, seat: ENGINE.current_turn(model))
+view = ENGINE.view(model, seat: ENGINE.current_turn(model))
+surface.present(view.merge(remaining: view[:remaining].last(1)))
+assert_equal([], press_surface(surface, form, 0x32))
+assert_equal({kind: :take, value: 1, press_id: 1}, press_surface(surface, form, 0x31).fetch(0))
 
 model = challenge_state('sound_order')
 surface, form, field = connect_surface(model)

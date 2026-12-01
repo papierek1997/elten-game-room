@@ -24,7 +24,7 @@ make_presenter = lambda do |viewer|
   presenter = GameRoomEventPresenter.new(game: -> { game }, repository: -> { h.repositories['Alice'] },
     program: -> { Object.new }, viewer: -> { viewer }, client: -> { nil },
     surface_state: -> { {} }, clock: -> { 0 }, covered: -> { false },
-    speech: ->(text) { speech << text }, trace: ->(*) {}, history_changed: ->(*) {}, session_changed: -> {})
+    speech: ->(text) { speech << text }, trace: ->(*) {}, session_changed: -> {})
   presenter.process_new_events(initial, session: h.session)
   speech.clear
   [presenter, speech]

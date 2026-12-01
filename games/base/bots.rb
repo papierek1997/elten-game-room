@@ -62,6 +62,12 @@ module GameRoomGames
         revision
       end
 
+      # Opt in only if the delay key is expensive and depends solely on the
+      # confirmed snapshot. A local challenge clock/cache may change between polls.
+      def cache_bot_delay_revision?
+        false
+      end
+
       # Opt in only for games with simultaneous or out-of-turn actions.
       # Their normal action_for/replay validation still decides legality.
       def actions_during_bot_turn?

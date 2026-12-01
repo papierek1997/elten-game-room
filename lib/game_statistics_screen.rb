@@ -85,7 +85,10 @@ class GameRoomStatisticsScreen
     @period_list.on(:move) do
       next if @periods.empty?
       @period = @periods.fetch(@period_list.index)
-      request_data
+      previous_date = @date
+      update_periods(only_if_changed: true)
+      render_periods if @date != previous_date
+      request_data(refresh_years: @date && @date.year != previous_date.year)
     end
     refresh.on(:press) do
       update_periods
@@ -124,9 +127,11 @@ class GameRoomStatisticsScreen
     GameRoomContent.utf8(value)
   end
 
-  def update_periods
+  def update_periods(only_if_changed: false)
     @period_key = @period&.key || @period_key
-    @date = @today.respond_to?(:call) ? @today.call : @today
+    current = @today.respond_to?(:call) ? @today.call : @today
+    return if only_if_changed && current == @date
+    @date = current
     rebuild_periods
   rescue GameRoomNetworkErrors::ClockUnavailable
     # A cold or changed account may not have a confirmed server date yet.

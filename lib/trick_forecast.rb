@@ -7,11 +7,12 @@ require_relative 'participant_decision_events'
 # legal-card, winner and point functions; this helper owns no game rules.
 class GameRoomTrickForecast
   attr_reader :stats
+  ORDINARY_PLAYS = %w[play].freeze
 
-  def self.public_plays(events, players, decoded)
+  def self.public_plays(events, players, decoded, actions: ORDINARY_PLAYS)
     indices = players.each_with_index.to_h { |player, seat| [player.to_s.downcase, seat] }
-    events.reverse.take_while { |event| !%w[deal private_deal].include?(event['action']) }.reverse.filter_map do |event|
-      next unless event['action'] == 'play' && decoded.key?(event['value'])
+    events.reverse_each.take_while { |event| !%w[deal private_deal].include?(event['action']) }.reverse_each.filter_map do |event|
+      next unless actions.include?(event['action']) && decoded.key?(event['value'])
       seat = indices[event['actor'].to_s.downcase]
       [seat, decoded.fetch(event['value'])] if seat
     end

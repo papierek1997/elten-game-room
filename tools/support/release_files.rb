@@ -36,51 +36,51 @@ module GameRoomReleaseFiles
       candidates.concat(DEVELOPER_FILES) if developer_tools
       candidates.select { |path| File.file?(path) && allowed?(path, developer_tools: developer_tools) }.sort
     end
-    if File.file?(File.join(source,'lib/tournaments/shared_hub.rb'))
-      ruby=selected.grep(/\.rb\z/)
-      retained=ruby.reject{|path|path.start_with?('lib/tournaments/')}.to_h{|path|[path,true]}
-      pending=retained.keys.dup
-      until pending.empty?
-        relative=pending.pop
-        File.read(File.join(source,relative),encoding:'UTF-8').scan(/\brequire_relative\s*(?:\(\s*)?["']([^"']+)["']/).flatten.each do |dependency|
-          dependency += '.rb' if File.extname(dependency).empty?
-          resolved=Pathname.new(File.join(File.dirname(relative),dependency)).cleanpath.to_s.tr('\\','/')
-          next unless ruby.include?(resolved) && !retained[resolved]
-          retained[resolved]=true
-          pending << resolved
-        end
+    ruby = selected.grep(/\.rb\z/).to_h { |path| [path, true] }
+    roots = ruby.key?('lib/tournaments/shared_hub.rb') ? ruby.keys.reject { |path| path.start_with?('lib/tournaments/') } : ruby.keys
+    retained = roots.to_h { |path| [path, true] }
+    until roots.empty?
+      relative = roots.pop
+      path = contained_file(source, relative)
+      File.read(path, encoding: 'UTF-8').scan(/\brequire_relative\s*(?:\(\s*)?["']([^"']+)["']/) do |dependency,|
+        dependency += '.rb' if File.extname(dependency).empty?
+        resolved = Pathname.new(File.join(File.dirname(relative), dependency)).cleanpath.to_s.tr('\\', '/')
+        raise "Release dependency is absent: #{relative} -> #{resolved}" unless ruby.key?(resolved)
+        next if retained.key?(resolved)
+        retained[resolved] = true
+        roots << resolved
       end
-      selected=selected.reject{|path|path.start_with?('lib/tournaments/') && path.end_with?('.rb') && !retained[path]}
     end
+    selected.reject! { |path| ruby.key?(path) && !retained.key?(path) }
     missing = (REQUIRED_FILES + (developer_tools ? DEVELOPER_FILES : [])) - selected
     raise "Missing release files: #{missing.join(', ')}" unless missing.empty?
     folded = selected.map(&:downcase)
     raise "Case-insensitive release path collision" unless folded.uniq == folded
+    sounds = Hash.new(0)
     selected.each do |relative|
-      actual = File.realpath(File.join(source, relative))
-      raise "Release file escapes source: #{relative}" unless actual.start_with?(source + "/")
+      next if retained.key?(relative) # Already checked before dependency parsing.
+      actual = contained_file(source, relative)
       if relative.start_with?("Audio/")
         header = File.binread(actual, 128)
         unless File.extname(relative) == ".opus" && header.start_with?("OggS") && header.include?("OpusHead")
           raise "Release audio must be Ogg Opus (.opus), authored at 144 kb/s VBR: #{relative}"
         end
-      end
-    end
-    ruby = selected.grep(/\.rb\z/)
-    ruby.each do |relative|
-      File.read(File.join(source, relative), encoding: "UTF-8").scan(/\brequire_relative\s*(?:\(\s*)?["']([^"']+)["']/).flatten.each do |dependency|
-        dependency += ".rb" if File.extname(dependency).empty?
-        resolved = Pathname.new(File.join(File.dirname(relative), dependency)).cleanpath.to_s.tr("\\", "/")
-        raise "Release dependency is absent: #{relative} -> #{resolved}" unless ruby.include?(resolved)
+        sounds[File.basename(relative, '.opus').downcase] += 1
       end
     end
     manifest = JSON.parse(File.read(File.join(source, "manifest.json")))
     manifest.fetch("required_assets", {}).fetch("sounds", []).each do |sound|
-      matches = selected.select { |file| file.start_with?("Audio/") && File.basename(file, File.extname(file)).casecmp(sound).zero? }
-      raise "Required sound must have exactly one file: #{sound}" unless matches.length == 1
+      raise "Required sound must have exactly one file: #{sound}" unless sounds[sound.downcase] == 1
     end
     selected.freeze
   end
+
+  def self.contained_file(source, relative)
+    actual = File.realpath(File.join(source, relative))
+    raise "Release file escapes source: #{relative}" unless actual.start_with?(source + "/")
+    actual
+  end
+  private_class_method :contained_file
 
   def self.stage(source, destination, workspace_staging: false, developer_tools: false)
     source = File.realpath(source)

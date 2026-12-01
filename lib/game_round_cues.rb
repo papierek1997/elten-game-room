@@ -20,13 +20,20 @@ module GameRoomRoundCues
       after_replay: after_replay, history: history)
   end
 
-  def for_event(history, replay, viewer, assets:)
+  # Test the seats before the scoring move: the person eliminated by this
+  # result really played it; someone already out did not lose a second time.
+  def active_listener?(game, before_replay, viewer)
+    before_replay && GameRoomParticipants.includes?(before_replay.players, viewer) &&
+      !game.eliminated_from_game?(before_replay, viewer)
+  end
+
+  def for_event(history, before_replay, viewer, game:, assets:)
     cues = []
     %i[deal draw play].zip(assets).each do |kind, cue|
       cues << cue if history.any? { |entry| entry.kind == kind }
     end
     result = history.find { |entry| entry.kind == :round_result }
-    if result && !result.actor.to_s.empty? && GameRoomParticipants.includes?(replay.players, viewer)
+    if result && !result.actor.to_s.empty? && active_listener?(game,before_replay,viewer)
       winners = result.value.is_a?(Array) ? result.value : [result.actor]
       cues << (winners.any? { |player| GameRoomParticipants.same?(player, viewer) } ? 'win1' : 'lose1')
     end

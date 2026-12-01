@@ -51,15 +51,24 @@ assert(header.include?('Żółw') || header.include?('Лена'), 'Provided publ
   end
 end
 state = challenge_state('risky_dice')
-view = ENGINE.view(state, seat: 0)
-view[:turn_seat] = 0
-view[:own].merge!(rolls: [[1, 2], [3, 4], [5, 6]], total: 21)
-projected = presentation.project(kind: 'risky_dice', view: view, viewer: 0)
-assert_equal('Roll: 5, 6. Total: 21.', projected[:status])
+seat = ENGINE.current_turn(state)
+first = ENGINE.view(state, seat: seat)
+initial = presentation.project(kind: 'risky_dice', view: first, viewer: seat)
+assert_equal(['Roll'], initial[:options])
+assert(initial[:announcement].include?('25') && initial[:announcement].include?('After your first roll'))
+assert(presentation.reminder('risky_dice', first).include?('After your first roll'))
+assert(ENGINE.submit(state, seat: seat, action: {kind: :roll, press_id: 1}, now_ms: 1))
+view = ENGINE.view(state, seat: seat)
+projected = presentation.project(kind: 'risky_dice', view: view, viewer: seat, previous_view: first)
+inspection = "Roll: #{view[:own][:rolls].last.join(', ')}. Total: #{view[:own][:total]}."
+assert_equal(inspection, projected[:status])
 assert(projected[:instruction].include?('Down') && projected[:instruction].include?('Enter'))
-view[:turn_seat] = 1
-waiting = presentation.project(kind: 'risky_dice', view: view, viewer: 0)
-assert_equal('Waiting for your turn. Roll: 5, 6. Total: 21.', waiting[:status])
+assert_equal('', projected[:announcement], 'The first accepted roll should speak its result, not a second instruction')
+assert_equal('', presentation.project(kind: 'risky_dice', view: view, viewer: seat, previous_view: view)[:announcement])
+assert(presentation.reminder('risky_dice', view).include?('Down'))
+view[:turn_seat] = 1 - seat
+waiting = presentation.project(kind: 'risky_dice', view: view, viewer: seat)
+assert_equal("Waiting for your turn. #{inspection}", waiting[:status])
 assert_equal(false, waiting[:enabled])
 assert_equal('1 attempt left.', presentation.attempts_left(1))
 assert_equal('0 attempts left.', presentation.attempts_left(0))

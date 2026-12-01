@@ -43,4 +43,25 @@ check_bid(two_suits, %w[1D P 1S P], 'P', 'A minimum should not reverse to a high
 check_bid(two_suits.map { |card| card == '9C' ? 'AC' : card }, %w[1D P 1S P], '2H',
   'An opener with extras can show the higher-ranking second suit')
 
+# The first player to bid notrump declares, not necessarily the player bidding 7NT.
+ace = %w[AH 2H 4H 6H 2C 3C 6C 8C 2D 3D 4D 5S 8S]
+check_bid(ace, %w[1N P 6N P 7N], 'X', 'Opening leader with a cashable ace allows 7NT to pass')
+check_bid(ace, %w[1N P 6N P 7N P P], 'P', 'Other defender has no guaranteed entry')
+check_bid(ace, %w[1H P 1N P 7N], 'P', 'Mistook the grand bidder for the declarer')
+check_bid(ace.map { |c| c == 'AH' ? 'KH' : c }, %w[7N], 'P', 'A king is not a guaranteed winner')
+check_bid(ace, %w[7S], 'P', 'A side-suit ace can be trumped')
+
+[1, 2, 3].each do |seed|
+  table = GameRoomTest::BridgeTable.new(%w[Alice Bob Carol Dave], {'variant'=>'duplicate','boards'=>4,'scoring'=>'imp'}, seed:seed)
+  table.calls('1N', 'P', '6N', 'P', '7N', 'X', 'P', 'P', 'P')
+  replay = table.replay
+  player = replay.current_player
+  lead = table.game.bot_strategy.choose(actions: table.game.legal_actions(replay, player),
+    observation: table.game.bot_observation(replay, player), actor: player, random_source: nil)
+  assert_equal('A', R.card_rank(lead.fetch('card')), 'Opening lead let the declarer run thirteen winners')
+  assert_equal(:ok, table.play(lead.fetch('card')))
+  3.times { assert_equal(:ok, table.play_lowest_legal) }
+  assert_equal(player, table.state[:seats][table.state[:completed_tricks].first[:winner]])
+end
+
 puts 'PASS Bridge bidding: support and invitations, stopper, available competition, natural rebids and unchanged observation'

@@ -172,6 +172,26 @@ miss_client.frame
 assert(darts_presentation_speech.map(&:first).first == 'Miss',
   'training did not announce a miss before its score and next-throw prompt')
 
+# Catch-up may present a dart against a later snapshot, with no preceding
+# actor (or a replaced actor). The landing sound uses the original difficulty.
+late_audio = DartsPresentationAudio.new
+late_client = GameRoomDarts::Client.new(Object.new, DartsPresentationGame.new, clock: clock,
+  audio: late_audio, mouse: DartsPresentationMouse.new)
+late = DartsPresentationReplay.new(false, nil, %w[Alice Bob], {throw_index: 10, round: 2,
+  options: {'difficulty'=>'normal'}, throws: {
+    'Alice'=>[0, 1, 2, 6, 7, 8].map { |i| {index: i, difficulty: 'easy'} },
+    'Bob'=>[3, 4, 5, 9].map { |i| {index: i, difficulty: i == 4 ? 'legendary' : 'hard'} }
+  }}, 'Alice')
+late_event = {'__id'=>5, 'action'=>'darts_throw', 'value'=>'4:300:0:500:m'}
+now = 8.0
+late_client.event(late_event, nil, late, 'Watcher', DartsPresentationRepository.new)
+now = 8.91
+late_client.frame
+original_points = GameRoomDarts::Scoring.points(300, 0, difficulty: 'legendary')
+assert(original_points != score && late_audio.calls.last == [:impact, original_points, 300, 0],
+  'catch-up played the newest or default difficulty instead of the original dart')
+late_client.close
+
 client.close
 local.close
 next_client.close

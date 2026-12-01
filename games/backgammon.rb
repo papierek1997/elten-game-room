@@ -4,6 +4,7 @@ require_relative "backgammon_support/backgammon_bot"
 require_relative "../lib/server_random"
 require_relative "../lib/game_bots"
 require_relative "../lib/game_replay_cache"
+require_relative "../lib/game_history_view_cache"
 
 module GameRoomGames
   using GameRoomLocalization::Translations
@@ -63,93 +64,110 @@ module GameRoomGames
     end
 
     def replay(session, events, repository)
-      input = GameRoomReplayCache::Input.new(session, events, repository)
+      @backgammon_cache ||= GameRoomReplayCache.new
+      input = @backgammon_cache.public_input(session, events, repository)
       players = input.players
       options = options_from_json(session["options"])
-      variant = options["variant"]
-      @backgammon_cache ||= GameRoomReplayCache.new
-      state, accepted, history = @backgammon_cache.reduce(input, context: options) do |checkpoint, prefix|
-        state, accepted, history = checkpoint || [initial_game_state(options), [], [starting_history(players)]]
-        seen = state[:seen]
-        input.events.drop(prefix).each_with_index do |event, offset|
-          break if state[:winner]
-          key = input.event_id(event)
-          actor = players[state[:turn]]
-          next if seen[key] || !same_user?(actor, input.actor_of(event))
-          phase = state[:phase]
-          action = event["action"]
-          if action == "double" && can_double?(state) && event["value"] == ""
-            history << HistoryEntry.new(key: "cube:#{key}", event_id: key, actor: actor, kind: :notice,
-              text: _("%{player} offers to double the stake to %{stake}.") % {player: participant_name(actor), stake: state[:cube] * 2})
-            state[:phase], state[:turn] = :cube_reply, 1 - state[:turn]
-          elsif phase == :cube_reply && %w[take drop].include?(action) && event["value"] == ""
-            responder = state[:turn]
-            state[:turn] = 1 - responder
-            if action == "take"
-              history << HistoryEntry.new(key: "cube:#{key}", event_id: key, actor: actor, kind: :notice,
-                text: _("%{player} accepts the double.") % {player: participant_name(actor)})
-              state[:cube] *= 2
-              state[:cube_owner] = responder
-              state[:phase] = :roll
-            else
-              history << HistoryEntry.new(key: "cube:#{key}", event_id: key, actor: actor, kind: :notice,
-                text: _("%{player} declines the double.") % {player: participant_name(actor)})
-              settle_game(state, players, variant, state[:cube], history, key)
-            end
-          elsif (phase == :opening && event["action"] == "opening") || (phase == :roll && event["action"] == "roll")
-            next unless event["value"].to_s.match?(/\A[1-6],[1-6]\z/)
-            if event["__server_random"]
-              next unless GameRoomServerRandom.valid_dice_event?(event, count: 2, sides: 6)
-            end
-            dice = event["value"].split(",").map(&:to_i)
-            if phase == :opening
-              state[:turn] = dice[0] > dice[1] ? 0 : 1 unless dice.uniq.one?
-            end
-            history << HistoryEntry.new(key: "roll:#{key}", event_id: key, actor: actor, kind: :roll,
-              text: roll_history_text(phase, players, dice, actor, state[:turn]))
-            unless phase == :opening && dice.uniq.one?
-              state[:dice] = dice.uniq.one? ? dice * 2 : dice
-              advance(state, history, players[state[:turn]], key)
-            end
-          elsif phase == :move && event["action"] == "move"
-            move = choices(state).find { |candidate| candidate.join(",") == event["value"] }
-            next unless move
-            destination = move[1]
-            hit = destination.positive? && state[:board][1 - state[:turn]].fetch(25 - destination, 0) == 1
-            state[:board] = BackgammonRules.apply(state[:board], state[:turn], move)
-            state[:dice].delete_at(state[:dice].index(move.last))
-            history << HistoryEntry.new(key: "move:#{key}", event_id: key, actor: actor, kind: :move,
-              value: {backgammon_seat: state[:turn], move: move.dup.freeze, hit: hit}.freeze,
-              text: move_history_text(actor, move) + (hit ? ' ' + _("The opponent's checker goes to the bar.") : ''))
-            if state[:board][state[:turn]].fetch(0, 0) == state[:checker_count]
-              settle_game(state, players, variant, BackgammonRules.stake(state[:board], state[:turn]) * state[:cube], history, key)
-            else
-              advance(state, history, players[state[:turn]], key)
-            end
-          else
-            next
-          end
-          seen[key] = true
-          accepted << prefix + offset
-        end
-        [state, accepted, history]
+      native = !input.public_owner.nil?
+      state, accepted, history = @backgammon_cache.reduce(input, context: [options, native],
+        identities: [repository, GameRoomLocalization.cache_token]) do |checkpoint, prefix|
+        reduce_backgammon_input(input, checkpoint, prefix, options, native)
       end
+      rows = native ? input.accepted_rows(accepted) : accepted.map { |position| input.events.fetch(position) }
       Replay.new(players: players, board: state[:board], current_player: state[:winner] ? nil : players[state[:turn]],
-        winner: state[:winner], draw: false, state: state, accepted_events: accepted.map { |position| input.events.fetch(position) }, history: history)
+        winner: state[:winner], draw: false, state: state, accepted_events: rows, history: history)
+    end
+
+    private def reduce_backgammon_input(input, checkpoint, prefix, options, native)
+      players, variant = input.players, options["variant"]
+      state, positions, entries = checkpoint
+      state ||= initial_game_state(options)
+      accepted = native ? GameRoomSnapshot::Log.appending(positions) : (positions || [])
+      history = native ? GameRoomSnapshot::HistoryLog.appending(entries) : (entries || [])
+      history << starting_history(players) unless checkpoint
+      seen = state[:seen]
+      input.events.drop(prefix).each_with_index do |event, offset|
+        break if state[:winner]
+        key = input.event_id(event)
+        actor = players[state[:turn]]
+        next if seen[key] || !same_user?(actor, input.actor_of(event))
+        phase = state[:phase]
+        action = event["action"]
+        if action == "double" && can_double?(state) && event["value"] == ""
+          history << HistoryEntry.new(key: "cube:#{key}", event_id: key, actor: actor, kind: :notice,
+            text: _("%{player} offers to double the stake to %{stake}.") % {player: participant_name(actor), stake: state[:cube] * 2})
+          state[:phase], state[:turn] = :cube_reply, 1 - state[:turn]
+        elsif phase == :cube_reply && %w[take drop].include?(action) && event["value"] == ""
+          responder = state[:turn]
+          state[:turn] = 1 - responder
+          if action == "take"
+            history << HistoryEntry.new(key: "cube:#{key}", event_id: key, actor: actor, kind: :notice,
+              text: _("%{player} accepts the double.") % {player: participant_name(actor)})
+            state[:cube] *= 2
+            state[:cube_owner] = responder
+            state[:phase] = :roll
+          else
+            history << HistoryEntry.new(key: "cube:#{key}", event_id: key, actor: actor, kind: :notice,
+              text: _("%{player} declines the double.") % {player: participant_name(actor)})
+            settle_game(state, players, variant, state[:cube], history, key)
+          end
+        elsif (phase == :opening && event["action"] == "opening") || (phase == :roll && event["action"] == "roll")
+          next unless event["value"].to_s.match?(/\A[1-6],[1-6]\z/)
+          if event["__server_random"]
+            next unless GameRoomServerRandom.valid_dice_event?(event, count: 2, sides: 6)
+          end
+          dice = event["value"].split(",").map(&:to_i)
+          if phase == :opening
+            state[:turn] = dice[0] > dice[1] ? 0 : 1 unless dice.uniq.one?
+          end
+          history << HistoryEntry.new(key: "roll:#{key}", event_id: key, actor: actor, kind: :roll,
+            text: roll_history_text(phase, players, dice, actor, state[:turn]))
+          unless phase == :opening && dice.uniq.one?
+            state[:dice] = dice.uniq.one? ? dice * 2 : dice
+            advance(state, history, players[state[:turn]], key)
+          end
+        elsif phase == :move && event["action"] == "move"
+          move = choices(state).find { |candidate| candidate.join(",") == event["value"] }
+          next unless move
+          destination = move[1]
+          hit = destination.positive? && state[:board][1 - state[:turn]].fetch(25 - destination, 0) == 1
+          state[:board] = BackgammonRules.apply(state[:board], state[:turn], move)
+          state[:dice].delete_at(state[:dice].index(move.last))
+          history << HistoryEntry.new(key: "move:#{key}", event_id: key, actor: actor, kind: :move,
+            value: {backgammon_seat: state[:turn], move: move.dup.freeze, hit: hit}.freeze,
+            text: move_history_text(actor, move) + (hit ? ' ' + _("The opponent's checker goes to the bar.") : ''))
+          if state[:board][state[:turn]].fetch(0, 0) == state[:checker_count]
+            settle_game(state, players, variant, BackgammonRules.stake(state[:board], state[:turn]) * state[:cube], history, key)
+          else
+            advance(state, history, players[state[:turn]], key)
+          end
+        else
+          next
+        end
+        seen[key] = true
+        accepted << prefix + offset
+      end
+      native ? [state, accepted.finish, history.finish] : [state, accepted, history]
     end
 
     def legal_actions(replay, actor, context: nil)
-      return [] if replay.finished? || !same_user?(replay.current_player, actor)
+      return [] unless actionable_turn?(replay, actor)
       state = replay.state
+      return dice_or_cube_actions(state) unless state[:phase] == :move
+      choices(state).map { |move| {"kind" => "pawn", "action" => "move", "move" => move.join(",")} }
+    end
+
+    private def actionable_turn?(replay, actor)
+      !replay.finished? && same_user?(replay.current_player, actor)
+    end
+
+    private def dice_or_cube_actions(state)
       if state[:phase] == :cube_reply
         return %w[take drop].map { |action| {"kind" => "command", "action" => action} }
       end
-      unless state[:phase] == :move
-        actions = [{"kind" => "dice", "action" => state[:phase].to_s}]
-        actions << {"kind" => "command", "action" => "double"} if can_double?(state)
-        return actions
-      end
-      choices(state).map { |move| {"kind" => "pawn", "action" => "move", "move" => move.join(",")} }
+      actions = [{"kind" => "dice", "action" => state[:phase].to_s}]
+      actions << {"kind" => "command", "action" => "double"} if can_double?(state)
+      actions
     end
 
     def action_for(selection, replay, actor, context: nil)
@@ -170,9 +188,14 @@ module GameRoomGames
     end
 
     def surface_spec(replay, viewer)
-      actions = legal_actions(replay, viewer)
-      if replay.state[:phase] == :move && !actions.empty?
-        return board_grid(replay, viewer, point_moves: choices(replay.state))
+      actions = []
+      if actionable_turn?(replay, viewer)
+        if replay.state[:phase] == :move
+          moves = choices(replay.state)
+          return board_grid(replay, viewer, point_moves: moves) unless moves.empty?
+        else
+          actions = dice_or_cube_actions(replay.state)
+        end
       end
       if actions.any? { |action| action["kind"] == "command" }
         labels = {"roll" => _("Roll the dice"), "double" => _("Offer a double"),
@@ -186,29 +209,23 @@ module GameRoomGames
         header = replay.state[:phase] == :cube_reply ? _("Double the stake from %{from} to %{to}.") % {from: stake, to: stake * 2} : _("Stake: %{stake}.") % {stake: stake}
         return GameSurfaces::PawnTrackSpec.new(id: id, header: header, items: items)
       end
-      items = []
-      if items.empty?
-        label = replay.finished? ? result_text(replay) : actions.empty? ? current_turn_shortcut_text(replay, viewer) : _("Roll the dice")
-        items << GameSurfaces::PawnTrackItem.new(id: "status", label: label)
-      end
-      activation = actions.first
-      activation = if activation && !activation["move"]
-        GameSurfaces::Action.new(kind: "dice", name: activation["action"], source: id)
-      end
+      label = replay.finished? ? result_text(replay) : actions.empty? ? current_turn_shortcut_text(replay, viewer) : _("Roll the dice")
+      item = GameSurfaces::PawnTrackItem.new(id: "status", label: label)
+      activation = GameSurfaces::Action.new(kind: "dice", name: actions.first["action"], source: id) unless actions.empty?
       GameSurfaces::PawnTrackSpec.new(id: id, header: name,
-        items: items, activation_action: activation)
+        items: [item], activation_action: activation)
     end
 
     def history_entries_for_display(replay, viewer, surface_state: {})
       side = presentation_side(replay, viewer)
-      replay.history.map { |entry| displayed_history_entry(entry, side) }
+      @board_history_views ||= GameRoomHistoryViewCache.new(slots: 2)
+      @board_history_views.project(replay.history, side) { |entry| displayed_history_entry(entry, side) }
     end
 
     def describe_event_for_display(event, repository, replay, viewer, surface_state: {})
       event_id = repository.event_id(event).to_i
       side = presentation_side(replay, viewer)
-      replay.history.filter_map do |entry|
-        next unless entry.event_id.to_i == event_id
+      GameRoomSnapshot.history_for_event(replay.history, event_id).filter_map do |entry|
         next if [:start, :turn, :result].include?(entry.kind)
 
         text = displayed_history_entry(entry, side).text
@@ -270,12 +287,7 @@ module GameRoomGames
     end
 
     def bot_action_score(replay, _actor, action, context: nil)
-      probability = bot_winning_chance(replay.board, replay.state[:turn])
-      case action['action']
-      when 'double' then return probability > 0.67 ? 5 : -5
-      when 'take' then return probability >= 0.25 ? 2 : -2
-      when 'drop' then return probability < 0.25 ? 2 : -2
-      end
+      return bot_cube_score(replay, action['action']) if %w[double take drop].include?(action['action'])
       return 0 unless action["move"]
       state = replay.state
       key = [replay.board.map(&:dup), state[:turn], state[:dice].dup, state[:point_limit]]
@@ -291,6 +303,20 @@ module GameRoomGames
     end
 
     private
+
+    def bot_cube_score(replay, action)
+      state = replay.state
+      side = state[:turn]
+      # On refusal the offerer receives the old stake. Do not concede the
+      # match when accepting still leaves a chance, or offer an empty raise.
+      offerer = action == 'double' ? side : 1 - side
+      match_at_stake = state[:target].positive? && state[:scores][offerer] + state[:cube] >= state[:target]
+      return action == 'take' ? 2 : -5 if match_at_stake
+      first_roll = BackgammonBot.last_checker_race(replay.board, offerer)
+      chance = first_roll ? (side == offerer ? first_roll : 1.0 - first_roll) : bot_winning_chance(replay.board, side)
+      return chance > 0.67 ? 5 : -5 if action == 'double'
+      (action == 'take') == (chance >= 0.25) ? 2 : -2
+    end
 
     def presentation_side(replay, viewer)
       replay.players.index { |player| same_user?(player, viewer) } || 0
@@ -453,17 +479,6 @@ module GameRoomGames
       else
         state[:phase] = :move
       end
-    end
-
-    def point_label(point)
-      return _("bar") if point == 25
-      return _("borne off") if point.zero?
-      _("point %{point}") % {point: point}
-    end
-
-    def move_label(move)
-      from, to, die = move
-      _("%{from} to %{to}, die %{die}") % {from: point_label(from), to: point_label(to), die: die}
     end
 
     def move_history_text(actor, move)

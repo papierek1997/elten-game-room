@@ -39,3 +39,25 @@ begin
 ensure
   runners.each_value(&:close)
 end
+
+# Exercise the fourth deal through the ordinary private ready/take events,
+# without needing to replay three unrelated full rounds in every CI run.
+keep_game = Class.new(GameRoomGames::HeartsTable) do
+  private
+  def initial_state(players, options)
+    super.merge(round: 3)
+  end
+end.new
+keep, workers = PrivateCardGamesTest.create(keep_game, users: %w[Alice Bob Carol Dan])
+begin
+  keep.users.each do |viewer|
+    opened = keep.replay(viewer)
+    receipts = opened.accepted_events.select { |e| e['action'] == 'initial_hand' }
+    notices = opened.history.select { |e| e.text == 'Keep all your cards this deal.' }
+    assert(opened.state[:round] == 4 && receipts.size == 4)
+    assert(notices.size == 1 && notices.first.event_id == keep.repositories.fetch(viewer).event_id(receipts.last),
+      'Announce a no-passing deal once, after all four players have their cards')
+  end
+ensure
+  workers.each_value(&:close)
+end

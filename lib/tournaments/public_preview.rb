@@ -258,10 +258,12 @@ module GameRoomTournaments
       @withdrawal_requested, @withdrawal_confirmed = true, false
       result = @withdraw.call(@publication.fetch('__id'))
       @withdrawal_confirmed = result && result['status'] == 'confirmed'
-      @result_text = text(result && result['status'] == 'confirmed' ? _("Withdrawal confirmed.") : _("Withdrawal not confirmed. Check Operations before trying again."))
-      @join_requested = false if result && result['status'] == 'confirmed'
+      # On nil, the workspace has already announced the refusal or failure;
+      # a pending journal entry, unlike a refusal, needs reconciliation.
+      @result_text = result && text(@withdrawal_confirmed ? _("Withdrawal confirmed.") : _("Withdrawal not confirmed. Check Operations before trying again."))
+      @join_requested = false if @withdrawal_confirmed
       refresh_snapshot
-      @alert.call(@result_text)
+      @alert.call(@result_text) if @result_text
     end
 
     def request_join
@@ -277,6 +279,9 @@ module GameRoomTournaments
       @join_requested, @join_confirmed = true, false
       record = @virtual_name ? @join_virtual.call(@publication.fetch('__id'), text(@virtual_name.text).strip) : @join.call(@publication.fetch('__id'))
       @join_confirmed = record && record['status'] == 'confirmed'
+      # A rejected seat is a final, known outcome. A later manual join may
+      # claim a newly available place; refreshing alone never sends one.
+      @join_requested = false if record && record['status'] == 'full'
       @withdrawal_requested = false if record && record['status'] == 'confirmed'
       @result_text = result_text(record)
       render_status
@@ -293,6 +298,7 @@ module GameRoomTournaments
       return text(_("Registration not confirmed. The request was cancelled or failed. No automatic retry.")) unless record
       case record.fetch('status')
       when 'confirmed' then text(_("Registration confirmed."))
+      when 'full' then text(_("The tournament is full."))
       when 'prepared', 'attempted' then text(_("Registration not confirmed. No automatic retry."))
       when 'outside_window' then text(_("Registration outside the allowed window."))
       when 'conflict' then text(_("Conflict — registration was not sent again."))

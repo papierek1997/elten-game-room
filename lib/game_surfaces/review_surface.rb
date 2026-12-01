@@ -13,6 +13,7 @@ module GameSurfaces
     def initialize(spec, state: {})
       @spec = spec
       raise ArgumentError, "a review surface requires an id" if @spec.id.to_s.empty?
+      state = {} unless state_value(state, "review_id", nil).to_s == @spec.id.to_s
       @items = @spec.items.to_a
       @decisions = @spec.decisions.to_a
       @read_only = @spec.read_only == true
@@ -31,9 +32,10 @@ module GameSurfaces
     end
 
     def state
-      return { "index" => @list.index.to_i } if @read_only
+      return { "review_id" => @spec.id.to_s, "index" => @list.index.to_i } if @read_only
 
       {
+        "review_id" => @spec.id.to_s,
         "decisions" => selected_decisions,
         "confirmed" => @confirmed_decisions.dup
       }
@@ -141,7 +143,13 @@ module GameSurfaces
         decisions = decisions_for(item)
         selected = @controls[index].index.to_i - 1
         decision = decisions[selected] if selected >= 0
-        result[item.id.to_s] = decision.id.to_s if decision != nil
+        id = item.id.to_s
+        if decision
+          result[id] = decision.id.to_s
+        elsif @confirmed_decisions.key?(id)
+          # A highlighted clear is an edit too; only Enter changes the grade.
+          result[id] = ""
+        end
       end
       result
     end

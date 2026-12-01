@@ -72,7 +72,7 @@ begin
   screen.define_singleton_method(:present_session_membership) { |_| }
   screen.define_singleton_method(:synchronize_table_status) { |_| }
   screen.define_singleton_method(:process_new_events) { |*, **| }
-  screen.define_singleton_method(:process_new_table_activity) { |_| }
+  screen.define_singleton_method(:process_new_table_activity) { }
   screen.define_singleton_method(:perform_automatic_action) { |_| false }
   screen.define_singleton_method(:stop_pending_speech) {}
   actions = [:voice, :edit_options, :edit_teams, :back]

@@ -45,7 +45,7 @@ module GameRoomRealtime
         normalized
       end
 
-      def validation_error(options, player_count: nil)
+      def validation_error(options, player_count: nil, recorded: false)
         error = super
         return error if error
         values = normalize_options(options)

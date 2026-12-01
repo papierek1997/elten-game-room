@@ -213,11 +213,10 @@ také samostatný seznam zkratek.
 Některé hry nabízejí osobní nastavení či přepínače pod Ctrl+P a v nabídce
 stolu. Týkají se vašeho způsobu hraní, ne společné varianty zvolené hostitelem.
 
-Ve hrách s přestávkou po vyhodnocení kola trvá tato přestávka pět sekund.
-Během ní může hostitel v herním poli stisknout Shift+P a hru pozastavit
-na libovolně dlouhou dobu. Dalším Shift+P ji obnoví a doběhne zbývající část
-krátké přestávky. Chat i historie zůstávají dostupné. V Pokeru se čas mezi
-rozdáními nezapočítává do doby do dalšího zvýšení blindů.
+Ve hrách s pětisekundovou přestávkou mezi koly může hostitel během přestávky
+stisknout v herním poli Shift+P a hru pozastavit na delší dobu. Dalším
+stisknutím Shift+P přestávka ihned skončí. Chat i historie zůstávají dostupné.
+V Pokeru se čas mezi rozdáními nezapočítává do doby do dalšího zvýšení blindů.
 
 ### Řazení karet a hledání možného tahu
 

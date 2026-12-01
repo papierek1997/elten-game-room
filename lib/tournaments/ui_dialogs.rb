@@ -99,7 +99,7 @@ module GameRoomTournaments
         return if @busy || @finished
         @busy = true
         previous = @form&.index
-        positions = @form ? @form.fields.filter_map do |field|
+        positions = restore && @form ? @form.fields.filter_map do |field|
           if field.is_a?(ListBox)
             [field, field.index, nil, field.options.dup]
           elsif field.is_a?(EditBox)
@@ -137,8 +137,8 @@ module GameRoomTournaments
           text: text(value), quiet: true)
       end
 
-      def button(label, &action)
-        Button.new(text(label)).tap { |control| control.on(:press) { interaction(&action) } if action }
+      def button(label, **options, &action)
+        Button.new(text(label)).tap { |control| control.on(:press) { interaction(**options, &action) } if action }
       end
 
       def text(value)

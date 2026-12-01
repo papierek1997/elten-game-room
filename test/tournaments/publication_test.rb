@@ -105,6 +105,24 @@ module PublicationTest
   end
 end
 
+PublicationTest.test('existing publications retain accepted deck rules without relaxing new tournament setup') do
+  include GameRoomTest::Assertions
+  value = PublicationTest.draft('mille_bornes').merge('players_per_match' => 2)
+  game = GameRoomGames::CATALOG.build('mille_bornes')
+  counts = game.class::CARD_ORDER.to_h { |kind| ["#{kind}_cards", 0] }
+  stable = game.new_game_options(game.table_creation_options(counts.merge(
+    'custom_deck' => true, 'recycle_discard' => false, 'go_cards' => 8, '100_cards' => 5)))
+  publication = PublicationTest.build(value.merge('game_options' => stable)).to_row
+  previous = stable.merge('recycle_discard' => true)
+  assert_equal(:game_validation, PublicationTest.invalid(value.merge('game_options' => previous)).code)
+  row = publication.merge('__id' => 14, '__insertion_user' => 'Alice', '__insertion_time' => 90,
+    'settings_json' => JSON.generate(JSON.parse(publication['settings_json']).merge('game_options' => previous)))
+  projected = PublicationTest.project([row])
+  assert_equal([], projected['diagnostics'])
+  assert_equal(previous, JSON.parse(projected['announcements'].fetch(0).fetch('settings_json')).fetch('game_options'))
+  PublicationTest.reject_options(value, stable.merge('recycle_discard' => 'true'))
+end
+
 PublicationTest.test('snapshot treści nie publikuje ręcznego rosteru ani lokalnej tożsamości') do
   include GameRoomTest::Assertions
   assert(defined?(GameRoomTournaments::Publication), 'Brak modelu Publication')
@@ -408,7 +426,7 @@ PublicationTest.test('duplikat głębokiej opcji odrzuca wcześniej poprawny mod
   game.define_singleton_method(:normalize_options) { |value| value }
   game.define_singleton_method(:minimum_players) { 2 }
   game.define_singleton_method(:maximum_players) { 2 }
-  game.define_singleton_method(:validation_error) { |_value, player_count:| nil }
+  game.define_singleton_method(:validation_error) { |_value, player_count:, recorded: false| nil }
   registry = Object.new
   registry.define_singleton_method(:build) { |_id| game }
   row = PublicationTest.row

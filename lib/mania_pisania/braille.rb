@@ -75,17 +75,14 @@ module GameRoomTyping
 
     def tables
       labels = BrailleCatalog.labels
-      DEFAULT_TABLES.filter_map do |id, filename|
-        root = @bundled_table_root || @table_root
-        filename = 'pl-pl-g1.utb' if id == 'polish_integral' && !@bundled_table_root
-        path = root && File.join(root, filename)
+      DEFAULT_TABLES.keys.filter_map do |id|
+        path = preset_path(id)
         [id, labels.fetch(id), path] if path && File.file?(path)
       end
     end
 
     def table_path(id_or_path)
-      item = tables.find { |id, _label, _path| id == id_or_path.to_s }
-      path = item ? item[2] : File.expand_path(id_or_path.to_s)
+      path = preset_path(id_or_path.to_s) || File.expand_path(id_or_path.to_s)
       raise BrailleUnavailable, _('Choose an existing Liblouis table.') unless File.file?(path)
       raise BrailleUnavailable, _('Unsupported Liblouis table type.') unless TABLE_EXTENSIONS.include?(File.extname(path).downcase)
       raise BrailleUnavailable, _('The Liblouis table is too large.') if File.size(path) > 2_000_000
@@ -119,6 +116,14 @@ module GameRoomTyping
     end
 
     private
+
+    def preset_path(id)
+      filename = DEFAULT_TABLES[id]
+      root = @bundled_table_root || @table_root
+      return unless filename && root
+      filename = 'pl-pl-g1.utb' if id == 'polish_integral' && !@bundled_table_root
+      File.join(root, filename)
+    end
 
     def back_translation(cells, path:, mode:)
       encoding = @char_size == 2 ? Encoding::UTF_16LE : Encoding::UTF_32LE

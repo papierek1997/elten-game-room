@@ -1,7 +1,6 @@
 require_relative "base"
 require_relative "../lib/game_bots"
 require_relative "../lib/game_tree_search"
-require_relative "../lib/board_presentation"
 
 require_relative "../lib/game_room_localization"
 
@@ -33,7 +32,7 @@ module GameRoomGames
       end
     end
     def player_spatial_audio?; true; end
-    include GameRoomBoardPresentation
+    include PublicHistoryAnnouncements
 
     SIZE = 8
     DIRECTIONS = [-1, 0, 1].product([-1, 0, 1]).reject { |dx, dy| dx == 0 && dy == 0 }.freeze

@@ -246,7 +246,10 @@ leaving or switching windows, host behavior resumes.
 F1 collects `GameShortcut` entries and the screen's dynamic actions through
 `GameRoomContextHelp`. The list order is game, screen, control help, history
 and volume. Duplicates are removed while preserving order; replacing phase
-definitions removes old entries. Editable chat retains unmodified letter keys
+definitions removes old entries. Build translated labels in the current
+interface language when requesting the binding, not when loading a class:
+a key can work correctly while its help remains in the previous language.
+Editable chat retains unmodified letter keys
 and native text-editing navigation. Explicitly declared Ctrl/Alt+letter commands,
 such as question reporting, may work there through the shared bindings; this
 does not enable game shortcuts over read-only history's native copy commands.

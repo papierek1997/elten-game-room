@@ -4,13 +4,14 @@ require_relative "belote_bidding"
 require_relative "../../lib/private_card_round_audit"
 
 GameRoomServerRandom.register("belote", ["deal"])
-GameRoomPrivateCards.register("belote", host: %w[private_deal], claim: %w[private_ready belote_bid belote_meld belote_skip_meld],
+GameRoomPrivateCards.register("belote", host: %w[private_deal], claim: %w[private_ready belote_bid belote_meld],
   take: %w[initial_hand private_draw], reveal: %w[play belote_play_meld], random: %w[deal])
 
 module GameRoomGames
   using GameRoomLocalization::Translations
   class BeloteTable < DealtCardGame
     CARD_HAND_ORDER = PLAYROOM_HAND_ORDER
+    PUBLIC_PLAYS = %w[play belote_play_meld].freeze
     include BeloteBidding
 
     def id; "belote"; end
@@ -29,7 +30,8 @@ module GameRoomGames
       [OptionDefinition.new(key: "variant", label: _('Variant'), kind: :choice, default: "classic", choices: [
         OptionChoice.new(value: "classic", label: _('Classic: choose a trump suit')),
         OptionChoice.new(value: "coinchee", label: _('Coinchée: bid a point contract'))
-      ]), OptionDefinition.new(key: "coinchee_two_stage", label: _('Coinchée: deal five cards before bidding'), kind: :boolean, default: false)]
+      ]), OptionDefinition.new(key: "coinchee_two_stage", label: _('Coinchée: deal five cards before bidding'), kind: :boolean, default: false,
+        visible_if: {"variant" => "coinchee"})]
     end
 
     def surface_spec(replay, viewer)
@@ -37,10 +39,11 @@ module GameRoomGames
       return surface unless surface.is_a?(GameSurfaces::CardTableSpec)
 
       state = replay.state
+      legal = legal_cards(state, viewer)
       surface.zones.each do |zone|
         zone.cards.each do |card|
           card.shift_choice = "meld" if state[:phase] == :playing
-          next unless meld_available?(state, viewer, card.id)
+          next unless legal.include?(card.id) && can_declare_card?(state, viewer, card.id)
 
           declaration = state[:belote_announced][viewer] ? "rebelote" : "belote"
           card.choices = [
@@ -54,16 +57,10 @@ module GameRoomGames
     end
 
     def action_for(selection, replay, actor, context: nil)
-      if selection["action"] == "belote_skip_meld" && replay.state[:phase] == :meld_end &&
-          same_user?(replay.current_player, actor)
-        plan = event_plan("belote_skip_meld", replay.state[:play_count].to_s)
-        return private_secure_plan(plan, replay.state, actor) if replay.state[:private_cards]
-        return [:ok, plan]
-      end
       if selection["kind"] == "card" && selection["choice_id"] == "meld" &&
           legal_cards(replay.state, actor).include?(selection["card"])
         card = selection["card"]
-        return [:belote_no_meld, nil] unless meld_available?(replay.state, actor, card)
+        return [:belote_no_meld, nil] unless can_declare_card?(replay.state, actor, card)
 
         plan = event_plan("belote_play_meld", card)
         return private_secure_plan(plan, replay.state, actor) if replay.state[:private_cards]
@@ -163,29 +160,32 @@ module GameRoomGames
 
     def bot_action_score(replay, actor, action, context: nil)
       state = replay.state
-      return bid_score(state, actor, action) if action["action"] == "belote_bid"
+      if action["action"] == "belote_bid"
+        bid = cached_card_bot_decision(replay, actor, :bid) { preferred_bid(state, actor) }
+        return action['choice'] == bid ? 1 : 0
+      end
+      return 1 if action["action"] == "belote_meld"
       return 0 unless action["kind"] == "card"
 
-      legal = legal_cards(state, actor).map { |card| BeloteCards.decode(card) }
-      trick = table_cards(state).map { |card| BeloteCards.decode(card) }
-      partner_winning = !trick.empty? && unit_for(state, state[:trick][BeloteTrick.winner(trick, state[:trump])].first) == unit_for(state, actor)
-      preferred = BeloteBot.play(legal, state.fetch(:trump), trick: trick, partner_winning: partner_winning)
-      seats, trump = state[:seats], state[:trump]
-      units = seats.map { |player| unit_for(state, player) }
-      current = state[:trick].map { |player, card| [seats.index(player), BeloteCards.decode(card)] }
-      revision = replay.accepted_events.size
-      unless @belote_bot_replay.equal?(replay) && @belote_bot_revision == revision && @belote_bot_actor == actor
+      preferred = cached_card_bot_decision(replay, actor, :play) do
+        legal = legal_cards(state, actor).map { |card| BeloteCards.decode(card) }
+        trick = table_cards(state).map { |card| BeloteCards.decode(card) }
+        seats, trump = state[:seats], state[:trump]
+        units = seats.map { |player| unit_for(state, player) }
+        current = state[:trick].map { |player, card| [seats.index(player), BeloteCards.decode(card)] }
+        partner_winning = !trick.empty? && units[current[BeloteTrick.winner(trick, trump)].first] == unit_for(state, actor)
+        preferred = BeloteBot.play(legal, trump, trick: trick, partner_winning: partner_winning)
         allied = ->(table, seat) { !table.empty? && units[table[BeloteTrick.winner(table.map(&:last), trump)].first] == units[seat] }
         view = {seat: seats.index(actor), units: units, hand: hand_for(state, actor).map { |card| BeloteCards.decode(card) },
           counts: seats.map { |player| state[:hands][player].size }, trick: current, deck: BeloteRules::DECK,
-          played: GameRoomTrickForecast.public_plays(GameRoomParticipantDecisionEvents.for(replay), seats, BeloteCards::DECODED)}
+          played: GameRoomTrickForecast.public_plays(GameRoomParticipantDecisionEvents.for(replay), seats, BeloteCards::DECODED, actions: PUBLIC_PLAYS)}
         order = state[:units]
         root = order.index(unit_for(state, actor))
         taker = order.index(unit_for(state, state[:taker]))
         bonuses = order.map { |unit| state[:bonuses].fetch(unit) }
         points_before = order.map { |unit| state[:trick_points].fetch(unit) }
         tricks_before = order.map { |unit| state[:tricks_won].fetch(unit) }
-        @belote_bot_card = GameRoomTrickForecast.new(view,
+        GameRoomTrickForecast.new(view,
           legal: ->(hand, table, who) { BeloteRules.legal(hand, table.map(&:last), trump: trump, partner_winning: allied.call(table, who)) },
           winner: ->(cards) { BeloteTrick.winner(cards, trump) },
           points: ->(cards, last) { BeloteTrick.points(cards, trump, last: last) },
@@ -203,10 +203,9 @@ module GameRoomGames
             result[:scores][root] - result[:scores][1 - root]
           end,
           voided: ->(lead, card) { card.first != lead }).choose(legal, preferred)
-        @belote_bot_replay, @belote_bot_revision, @belote_bot_actor = replay, revision, actor
       end
-      preferred = @belote_bot_card
-      preferred && action["card"] == BeloteCards.encode(preferred) ? 1 : 0
+      return 0 unless preferred && action["card"] == BeloteCards.encode(preferred)
+      action['choice_id'] == 'meld' ? 2 : 1
     end
 
     protected
@@ -313,8 +312,10 @@ module GameRoomGames
     end
 
     def meld_available?(state, actor, card)
-      return false unless legal_cards(state, actor).include?(card)
+      legal_cards(state, actor).include?(card) && can_declare_card?(state, actor, card)
+    end
 
+    def can_declare_card?(state, actor, card)
       suit, rank = BeloteCards.decode(card)
       return false unless suit == state[:trump]
 
@@ -351,7 +352,7 @@ module GameRoomGames
         state[:pending_meld] = [actor, rank]
       end
       if event["belote_declared"]
-        apply_meld(state, event.merge("value" => state[:play_count].to_s), nil, repository, history, actor: actor, resume: false)
+        apply_meld(state, event.merge("value" => state[:play_count].to_s), nil, repository, history, actor: actor)
       end
       trick << [actor, card]
       if trick.size < 4
@@ -377,24 +378,12 @@ module GameRoomGames
       end
     end
 
-    def pause_for_meld(state, actor)
-      state[:after_meld_player] = state[:current_player]
-      state[:phase], state[:current_player] = :meld_end, actor
-    end
-
-    def finish_meld_decision(state, event, repository, history)
-      state[:pending_meld] = nil
-      state[:phase], state[:current_player] = :playing, state.delete(:after_meld_player)
-      settle_belote_round(state, event, repository, history) if state[:play_count] == 32
-    end
-
-    def apply_meld(state, event, session, repository, history, actor: repository.actor_of(event, session), resume: true)
+    def apply_meld(state, event, session, repository, history, actor: repository.actor_of(event, session))
       pending = state[:pending_meld]
       return false unless pending && event["value"] == state[:play_count].to_s
       owner, rank = pending
       return false unless same_user?(owner, actor)
 
-      state[:pending_meld] = nil
       unless state[:belote_announced][actor]
         partner_card = BeloteCards.encode([state[:trump], 25 - rank])
         return false unless state[:private_cards] || hand_for(state, actor).include?(partner_card)
@@ -405,13 +394,13 @@ module GameRoomGames
         state[:bonuses][unit_for(state, actor)] += 20
         label = _('rebelote, 20 points')
       end
+      state[:pending_meld] = nil
       add_history(history, event, repository, :belote, "#{GameRoomContent.utf8(participant_name(actor))}: #{label}.", actor: actor) unless state[:private_cards]
-      finish_meld_decision(state, event, repository, history) if resume && state[:phase] == :meld_end
       true
     end
 
     def private_after_event(state, event, session, repository, history)
-      return unless %w[play belote_play_meld belote_meld belote_skip_meld].include?(event["action"])
+      return unless %w[play belote_play_meld belote_meld].include?(event["action"])
 
       state.fetch(:private_round_actions) << event
       return unless state[:phase] == :private_round_end
@@ -449,6 +438,7 @@ module GameRoomGames
         coinchee: coinchee?(state) ? state.fetch(:contract) : nil, multiplier: state.fetch(:multiplier, 1))
       state[:carry] = settlement.fetch(:carry)
       units.zip(settlement.fetch(:scores)).each { |unit, points| state[:scores][unit] += points }
+      remember_scored_deal(state, event, repository)
       winner = settlement.fetch(:winner)
       pair = GameRoomContent.utf8(unit_label(state, units.fetch(taker)))
       outcome = if winner.nil?

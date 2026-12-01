@@ -224,12 +224,20 @@ module GameRoomTranslationCatalog
   private_class_method :build_entry
 
   def compile_file(input, output, check: false)
+    bytes, = prepare_compiled_file(input, output)
+    publish_compiled_file(output, bytes, check: check)
+  end
+
+  def prepare_compiled_file(input, output, language: nil)
     if File.expand_path(input) == File.expand_path(output) || (File.exist?(output) && File.identical?(input, output))
       raise Error, "Compiled output must not be the same file as the PO input"
     end
     reject_english_path(output)
     po = read_po(input)
     validate!(po)
+    if language && !metadata(po).fetch("Language").casecmp?(language)
+      raise Error, "#{input}: Language header does not match target #{language}"
+    end
     mo = GetText::MO.new
     message_map(po).each do |key, value|
       mo[key] = value if key.empty? || value.split("\0", -1).any? { |form| !form.empty? }
@@ -237,7 +245,12 @@ module GameRoomTranslationCatalog
     buffer = StringIO.new("".b)
     mo.save_to_stream(buffer)
     bytes = buffer.string
-    return :unchanged if File.file?(output) && File.binread(output) == bytes
+    bytes = nil if File.file?(output) && File.binread(output) == bytes
+    [bytes, po]
+  end
+
+  def publish_compiled_file(output, bytes, check: false)
+    return :unchanged unless bytes
     raise Error, "Stale compiled catalog: #{output}" if check
     Tempfile.create([".catalog-", ".mo"], File.dirname(File.expand_path(output))) do |file|
       file.binmode

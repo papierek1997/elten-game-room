@@ -15,7 +15,7 @@ module TournamentLocalExecutionPlanSupport
     include TournamentLocalExecutionPlanSupport
     attr_reader :directory, :tables, :reference, :journal, :session, :context, :author_service, :registry
     attr_accessor :now, :actor, :owner
-    def initialize(directory, names: %w[Beta Alpha], rematch: true, game: 'chess', windows: nil, reopen: false,
+    def initialize(directory, names: %w[Beta Alpha], rematch: true, game: 'chess', windows: nil, reopen: false, historical_publication: false,
       registry: GameRoomGames::CATALOG, players_per_match: nil, game_options: nil, group_count: nil, places_per_group: nil, group_advancement: nil, knockout_rematch: nil, final_rematch: nil, knockout_wins_to:nil,final_wins_to:nil, timezone: 'local_test:system')
       @registry = registry
       @directory, @now, @actor, @owner = directory, 150, 'Organizator', 'WlascicielPlikow'
@@ -38,7 +38,16 @@ module TournamentLocalExecutionPlanSupport
       settings['final_wins_to']=final_wins_to if final_wins_to
       settings['players_per_match'] = players_per_match if players_per_match
       settings['windows'] = windows if windows
-      result = @author_service.publish(**params(game, draft: settings, timezone: timezone))
+      arguments = params(game, draft: settings, timezone: timezone)
+      if historical_publication
+        # Exercise historical plan acceptance/readback with a genuine
+        # previous publication intent, not by turning off today's validation.
+        arguments[:intent_id] = 'historical-publication'
+        values = T::Publication.from_draft(**arguments.reject { |key,_| key == :intent_id },
+          registry: registry, publication_key: 'historical-fixture').to_row
+        @journal.prepare(kind:'publication',intent_id:arguments[:intent_id],values:values)
+      end
+      result = @author_service.publish(**arguments)
       assert_equal('confirmed', result['status'], 'Rzeczywista publikacja sandboxa')
       row = @author_service.list['announcements'].first
       @reference = {'author' => row['__insertion_user'], 'publication_key' => row['publication_key']}

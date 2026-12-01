@@ -1,6 +1,8 @@
 # encoding: UTF-8
 require_relative 'base'
+require_relative 'public_event_replay'
 require_relative '../lib/axel_pong/engine'
+require_relative '../lib/axel_pong/score_text'
 require_relative '../lib/realtime/p2p_options'
 require_relative '../lib/sports_rankings/game'
 
@@ -10,14 +12,19 @@ module GameRoomGames
   using GameRoomLocalization::Translations
   class AxelPong < Base
     include GameRoomSportsRankings::Game
+    include RealtimePointReplay
     def tournament_small_point_policy(options:)
       tournament_target_small_points(points_to_win(options) || 11)
+    end
+
+    def tournament_publication_problem(player_count:, options:)
+      points_to_win(options) ? super : :tournament_point_limit
     end
 
     include PublicHistoryAnnouncements
     include GameRoomRealtime::P2POptions::GameOptions
 
-    CUSTOM_TARGET_RANGE = (2..999).freeze
+    CUSTOM_TARGET_RANGE = GameRoomScoreTargets::PONG_CUSTOM_RANGE
 
     def notification_option_keys(_options); %w[team_size arcade difficulty]; end
     def audio_game?; true; end
@@ -48,7 +55,7 @@ module GameRoomGames
         OptionDefinition.new(key: 'difficulty', label: _('Difficulty and ball speed'), kind: :choice, default: 2,
           choices: [_('Easy'), _('Normal'), _('Hard'), _('Insane'), _('Impossible'), _('Nightmare'), _('Inferno')].each_with_index.map { |label, i| OptionChoice.new(value: i + 1, label: label) }),
         OptionDefinition.new(key: 'target', label: _('Points to win'), kind: :choice, default: 11,
-          choices: [7, 11, 21].map { |n| OptionChoice.new(value: n, label: n.to_s) } + [
+          choices: GameRoomScoreTargets::PONG_PRESETS.map { |n| OptionChoice.new(value: n, label: n.to_s) } + [
             OptionChoice.new(value: 'custom', label: _('Custom number')),
             OptionChoice.new(value: 'unlimited', label: _('Unlimited'))]),
         OptionDefinition.new(key: 'custom_target', label: _('Custom number of points (2-999)'),
@@ -73,9 +80,7 @@ module GameRoomGames
     end
 
     def points_to_win(options)
-      values = normalize_options(options)
-      return nil if values['target'] == 'unlimited'
-      values['target'] == 'custom' ? values['custom_target'] : values['target']
+      GameRoomScoreTargets.pong_limit(normalize_options(options))
     end
 
     def team_size(options, player_count:)
@@ -106,15 +111,7 @@ module GameRoomGames
 
     def score_labels(options, players)
       assignment = team_assignment(options, players: players)
-      if assignment
-        assignment.team_ids.map.with_index do |team, index|
-          names = assignment.members_for(team).map { |player| participant_name(player) }
-          _('Team %{team}: %{players}') % { team: %w[A B][index],
-            players: _('%{first} and %{second}') % { first: names[0], second: names[1] } }
-        end
-      else
-        players.map { |player| participant_name(player) }
-      end
+      GameRoomPong::ScoreText.labels(players.map { |player| participant_name(player) }, assignment&.seats)
     end
 
     def participant_scores(replay)
@@ -164,53 +161,34 @@ module GameRoomGames
     def personal_settings_label; _('Pong settings'); end
     def personal_settings_action; :show_pong_settings; end
 
-    def replay(session, events, repository)
-      players = repository.players_for(session)
-      owner = session['__insertion_user'].to_s
-      owner = session['player_one'].to_s if owner.empty?
-      owner = players.first.to_s if owner.empty?
+    def initial_public_replay_state(players, session)
       raw_options = begin
         JSON.parse(session['options'].to_s.empty? ? '{}' : session['options'])
       rescue JSON::ParserError
         {}
       end
       options = normalize_options(raw_options)
-      target = points_to_win(options)
-      valid = valid_roster?(players, raw_options)
-      assignment = valid ? team_assignment(options, players: players) : nil
-      labels = valid ? score_labels(options, players) : players.map { |player| participant_name(player) }
-      scores = [0, 0]
-      accepted = []
-      history = [starting_history(players)]
-      winner = nil
-      events.each do |event|
-        break if winner
-        author = event['__insertion_user'] || repository.actor_of(event, session)
-        next unless event['action'] == 'pong_point' && same_user?(author, event['__authority_user'] || owner)
-        match = /\A(\d{1,8}):([01])(:timeout)?\z/.match(event['value'].to_s)
-        next unless valid && match && match[1].to_i == accepted.length
-        side = match[2].to_i
-        scores[side] += 1
-        accepted << event
-        event_id = repository.event_id(event)
-        if match[3]
-          history << HistoryEntry.new(key: "timeout:#{event_id}", event_id: event_id, actor: assignment ? assignment.team_ids[1 - side] : players[1 - side], kind: :move,
-            text: _('%{player} did not serve in time. The opponent receives a point.') % { player: labels[1 - side] })
-        end
-        history << HistoryEntry.new(key: "point:#{event_id}", event_id: event_id, actor: assignment ? assignment.team_ids[side] : players[side], kind: :move,
-          text: _('%{player} scores. %{first}: %{one}; %{second}: %{two}.') % {
-            player: labels[side], first: labels[0], one: scores[0], second: labels[1], two: scores[1] })
-        if target && scores[side] >= target && (scores[0] - scores[1]).abs >= 2
-          winner = assignment ? assignment.team_ids[side] : players[side]
-          result = result_history(event_id: event_id, winner: winner)
-          result.text = _('%{player} won the game.') % { player: labels[side] } if assignment
-          history << result
-        end
-      end
-      Replay.new(board: nil, players: players, current_player: nil, winner: winner, draw: false,
-        accepted_events: accepted, history: history,
-        state: { options: options, scores: scores, rally: accepted.length, owner: session['__table_owner'] || owner })
+      point_replay_model(players, session, options, valid_roster?(players, raw_options)).merge(target: points_to_win(options))
     end
+
+    def apply_score_event(model, event, repository, _session, history)
+      return false unless event['action'] == 'pong_point'
+      match = /\A(\d{1,8}):([01])(:timeout)?\z/.match(event['value'].to_s)
+      state = model[:data]
+      return false unless match && match[1].to_i == state[:rally]
+      side, event_id = match[2].to_i, repository.event_id(event)
+      scores, target = state[:scores], model[:target]
+      scores[side] += 1
+      state[:rally] += 1
+      if match[3]
+        history << HistoryEntry.new(key: "timeout:#{event_id}", event_id: event_id, actor: model[:units][1 - side], kind: :move,
+          text: _('%{player} did not serve in time. The opponent receives a point.') % { player: model[:labels][1 - side] })
+      end
+      history << point_scored_history(model, side, event_id)
+      history << point_winner_history(model, side, event_id) if target && scores[side] >= target && (scores[0] - scores[1]).abs >= 2
+      true
+    end
+    private :initial_public_replay_state, :apply_score_event
 
     def action_for(selection, replay, actor, context: nil)
       return [:finished, nil] if replay.finished?

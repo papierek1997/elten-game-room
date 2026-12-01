@@ -220,11 +220,11 @@ Niektóre gry udostępniają osobiste ustawienia lub przełączniki pod Ctrl+P
 i w menu stołu. Zmieniają one Twój sposób korzystania z gry, nie wspólny
 wariant wybrany przez gospodarza.
 
-W grach z przerwą po rozliczeniu rundy trwa ona 5 sekund. W tym czasie
-gospodarz może nacisnąć Shift+P w polu gry, aby zatrzymać grę bezterminowo.
-Kolejne Shift+P ją wznawia; potem kończy się pozostała część krótkiej przerwy.
-Czat i historia są nadal dostępne. W Pokerze czas między rozdaniami nie
-przybliża kolejnej podwyżki ciemnych.
+W grach z pięciosekundową przerwą między rundami gospodarz może w tym czasie
+nacisnąć Shift+P w polu gry, by zatrzymać partię na dłużej. Kolejne Shift+P
+kończy przerwę od razu. Podczas pauzy można korzystać z czatu i historii.
+W Pokerze przerwy między rozdaniami nie wliczają się do czasu do następnej
+podwyżki ciemnych.
 
 ### Porządkowanie kart i wyszukiwanie zagrania
 

@@ -27,14 +27,12 @@ module GameRoomUseCases
       current = account_guard(invitation)
       return [nil, nil, nil] unless current.call
       tables = @transport.discover_rooms(include_private: true)
-      snapshots = tables.map do |table|
-        @lobby.snapshot_for(table) || LobbyRepository::TableSnapshot.new(table: table,
-          members: [@lobby.owner_of(table)], bots: @lobby.bots_for(table))
-      end
       return [nil, nil, nil] unless current.call
-      pending = @invitations.pending_by_id(invitation, user, tables: snapshots.map(&:table))
+      pending = @invitations.pending_by_id(invitation, user, tables: tables)
       return [nil, nil, nil] unless current.call
-      snapshot = snapshots.find { |item| @lobby.table_id(item.table) == invitation.table_id }
+      target = tables.find { |row| @lobby.table_id(row) == invitation.table_id }
+      snapshot = @lobby.discovered_snapshot_for(target) if target
+      return [nil, nil, nil] unless current.call
       table = @lobby.current_table_for(user)
       current.call ? [pending, snapshot, table] : [nil, nil, nil]
     end

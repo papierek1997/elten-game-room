@@ -24,9 +24,22 @@ daily_table.lost_ack = true
 lost_guard = GameRoomGames::KrowaDailyAccess.new(run.program, user: "Alice", store: store,
   fetch: -> { Time.utc(2026, 9, 22, 12) })
 lost_options = {"variant" => "daily"}
-assert(lost_guard.consume(lost_options).is_a?(String) && !lost_options.key?("__daily_day"), "failed daily claim started a game")
-assert(lost_guard.consume(lost_options).is_a?(String), "lost daily acknowledgement allowed a second attempt")
+first_message = lost_guard.consume(lost_options)
+assert(first_message.is_a?(String) && first_message.include?("today's attempt") && !lost_options.key?("__daily_day"),
+  "An uncertain write started a game or promised that the attempt was not used")
+assert(lost_guard.consume(lost_options).include?("Come back tomorrow"), "lost daily acknowledgement allowed a second attempt")
 assert(daily_table.rows.count { |row| row["day_key"] == 20260922 } == 1, "daily retry duplicated the claim")
+
+daily_table.define_singleton_method(:select) do |**query|
+  if query[:order] == [['__id', 'asc']] && (@retry_read ||= 0).zero?
+    @retry_read += 1
+    raise IOError, 'lost confirmation read'
+  end
+  super(**query)
+end
+assert(store.record_daily_open("2026-09-23") == :opened, "A transient read after a known insertion consumed the day")
+assert(daily_table.rows.count { |row| row["day_key"] == 20260923 } == 1, "Confirmation repeated the insert")
+daily_table.singleton_class.remove_method(:select)
 
 code = "a" * 64
 rounds = [{word: "kot", attempts: 2, solved: true}, {word: "las", attempts: 3, solved: true}, {word: "dom", attempts: 24, solved: false}]
@@ -81,6 +94,12 @@ program.level = 0.2
 audio.update("krowa-single"); audio.play("krowa-success")
 assert((program.sounds.last.volume - 0.08).abs < 0.00001, "music ignores shared volume")
 assert((program.effects.last[1][:volume] - 0.14).abs < 0.00001, "effect ignores shared volume")
+mix_reads = 0
+program.define_singleton_method(:game_room_sound_volume) { |asset| mix_reads += 1; super(asset) }
+held_stream = program.sounds.last
+25.times { audio.update("krowa-single") }
+assert(mix_reads == 25 && program.sounds.last.equal?(held_stream) && held_stream.plays == 1,
+  "An unchanged music tick must sample the current gain once without restarting the stream")
 program.enabled = false
 audio.update("krowa-single"); audio.play("krowa-success")
 assert(program.sounds.last.closed && program.effects.length == 2, "shared mute ignored")

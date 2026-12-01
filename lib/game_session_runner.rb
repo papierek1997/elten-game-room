@@ -164,7 +164,8 @@ class GameRoomSessionRunner
   # Human input and automatic actions share the same commit boundary. Reject a
   # stale view before action_for can consume a hidden answer or randomness.
   def submit(session:, replay:, selection:, actor:, controller: false)
-    synchronize do
+    confirmed = nil
+    result = synchronize do
       raise @internal_error if @internal_error
       raise StaleView if closed? || !activate_executor || @sync.waiting?
       refresh(force: @sync.recovery_pending?)
@@ -180,16 +181,20 @@ class GameRoomSessionRunner
       if result.first == :ok
         snapshot = @repository.snapshot_for(@session, read_only: true)
         if snapshot
-          events = (snapshot.events + result.last).uniq { |event| @repository.event_id(event) }.sort_by { |event| @repository.event_id(event) }
+          receipt = GameRoomSessionContracts::ActionReceipt
+          events = receipt.confirmed_input(snapshot.events, result.last, @repository)
           confirmed = @game.replay(snapshot.session, events, @repository)
-          ids = confirmed.accepted_events.to_h { |event| [@repository.event_id(event), true] }
-          return [:stale_view, nil] unless result.last.all? { |event| ids[@repository.event_id(event)] }
+          return [:stale_view, nil] unless receipt.accepted?(confirmed.accepted_events, result.last, @repository)
         else
           return [:stale_view, nil]
         end
       end
       result
     end
+    # Inline forms can use this exact accepted projection without replaying
+    # only their own rows. Never call back while holding the operation lock.
+    yield confirmed if block_given? && confirmed
+    result
   end
 
   # The normal controller owns this room-wide pause. Revalidate under the same
@@ -203,7 +208,11 @@ class GameRoomSessionRunner
         GameRoomSessionContracts::SessionIdentity.from_row(session) == GameRoomSessionContracts::SessionIdentity.from_row(@session) &&
         revision(replay) == revision(@replay) && !@session['__aborted'] && @session['__control_ready'] != false
       return :unavailable unless GameRoomParticipants.same?(@owner, @viewer)
-      paused = @session['__round_pause'] == true
+      # Interpret the control the player actually saw. A lost acknowledgement
+      # can leave that control on screen after the pause was already stored.
+      paused = session['__round_pause'] == true
+      return :stale_view if paused != (@session['__round_pause'] == true) ||
+        session['__game_boundary'] != @session['__game_boundary']
       return :unavailable if !paused && (@session['__frozen'] || !round_pause_active?)
       receipt = @transport.freeze_game(@session, frozen: !paused, round_pause: true,
         expected_boundary: paused ? @session['__game_boundary'] : nil)
@@ -247,7 +256,7 @@ class GameRoomSessionRunner
   def take_error
     # A covered screen may return after the worker has already recovered.
     # Do not turn that historical failure into a fresh UI outage.
-    return nil unless @internal_error || @sync.recovery_pending?
+    return nil unless @internal_error || @history_refusal || @sync.recovery_pending?
     @errors.pop(true)
   rescue ThreadError
     nil
@@ -273,6 +282,10 @@ class GameRoomSessionRunner
     @transport.dispatch_pending_events
     synchronize do
       return if closed?
+      # Trimming may free native space without delivering a new game row.
+      # Only a runner that actually received StackFull inspects this cheap
+      # local state; a full room never causes an automatic network probe.
+      @dirty = true if @history_refusal && update_history_refusal
       event = @sync.next_event
       if event&.kind == :closed
         close
@@ -285,7 +298,7 @@ class GameRoomSessionRunner
       end
       verified = @turn.verification_due?
       refresh(force: verified || event&.kind == :recovery) if @dirty || verified
-      return unless @snapshot && @replay
+      return unless @snapshot && @replay && !@history_refusal
       return if reconcile_tournament_presence
       return if closed? || @session["__frozen"] || @session["__aborted"] || @session["__control_ready"] == false
       update_table_status
@@ -301,7 +314,9 @@ class GameRoomSessionRunner
   rescue StandardError => error
     @presence_clock = nil
     @dirty = true
-    if GameRoomNetworkErrors.expected?(error) || GameRoomNetworkErrors.cancelled?(error)
+    if GameRoomNetworkErrors.history_full?(error)
+      synchronize { remember_history_refusal(error) }
+    elsif GameRoomNetworkErrors.expected?(error) || GameRoomNetworkErrors.cancelled?(error)
       @sync.failed!(error)
       synchronize { @execution_group&.defer(recovery_delay) }
       @turn.defer_verification
@@ -316,6 +331,34 @@ class GameRoomSessionRunner
   end
 
   private
+
+  def remember_history_refusal(error)
+    @history_refusal ||= [@repository.session_id(@session), @transport.game_history_space(@table_id), error]
+  end
+
+  def update_history_refusal
+    return unless @history_refusal
+    session_id, previous = @history_refusal
+    if session_id != @repository.session_id(@session)
+      @history_refusal = nil
+      true
+    else
+      space = @transport.game_history_space(@table_id)
+      # The membership may have expired between the refusal and the first
+      # quota read. A new membership supplies the missing confirmed snapshot.
+      if space && space[:free].positive? &&
+        (!previous || space[:trimmed] > previous[:trimmed] || space[:capacity] > previous[:capacity])
+        @history_refusal = nil
+        # A previous timeout can predate the final capacity refusal. Only
+        # reconciliation of the original UUID may complete that move.
+        @sync.request_recovery! if @transport.pending_move_error(@table_id)
+        true
+      elsif space && !previous
+        @history_refusal[1] = space
+        false
+      end
+    end
+  end
 
   def register_execution_group
     @execution_key = [@program.class, @table_id, @viewer.downcase]
@@ -345,6 +388,8 @@ class GameRoomSessionRunner
 
   def refresh(force: false)
     @sync.synchronize do
+      @automatic_option_key = nil
+      @cached_bot_delay_revision = nil
       room = @room_snapshot_provider.call
       unless room
         @snapshot = @replay = nil
@@ -367,7 +412,8 @@ class GameRoomSessionRunner
       end
       @snapshot, @session = snapshot, snapshot.session
       @replay = @game.replay(@session, snapshot.events, @repository)
-      if reconcile_departed_players || reconcile_membership_action
+      update_history_refusal
+      if !@history_refusal && (reconcile_departed_players || reconcile_membership_action)
         snapshot = @repository.snapshot_for(@session, read_only: true)
         @snapshot, @session = snapshot, snapshot.session
         @replay = @game.replay(@session, snapshot.events, @repository)
@@ -377,8 +423,9 @@ class GameRoomSessionRunner
       end
       @statistics_observer&.call(@session, @replay)
       @completion_observer&.call(@session,@replay,snapshot.events) if @replay.finished? || GameRoomTournamentPresence.ended?(@session)
-      @turn.observe(session_id: @repository.session_id(@session), events: snapshot.events,
-        confirmed_event_ids: @repository.confirmed_event_ids(@session), verified: force)
+      @turn.observe(session_id: @repository.session_id(@session), events: snapshot.events, verified: force) do |**scope|
+        @repository.confirmed_event_ids(@session, **scope)
+      end
       # Named bots have their own seats, not legacy controller records. A
       # former owner may still hold their confirmed local envelopes, too.
       cleanup_actors = [@viewer, *controlled_actors, *@replay.players.select { |actor| GameRoomParticipants.bot?(actor) }]
@@ -389,24 +436,41 @@ class GameRoomSessionRunner
         snapshot: snapshot, room: room))
       @state_lock.synchronize { @presentation_snapshot = presentation; @dirty = false }
     end
-    @errors.clear unless @sync.recovery_pending?
+    @errors.clear unless @sync.recovery_pending? || @history_refusal
   end
 
-  def context
+  def context(automatic: false)
     view = @state_lock.synchronize { @view }
     GameRoomGames::ActionContext.new(
       session_id: @repository.session_id(@session), table_id: @table_id,
       hidden_submissions: @context_template.hidden_submissions,
       random_source: @context_template.random_source,
       server_random: @session['__server_random'] == GameRoomServerRandom::VERSION,
-      options: @game.options_from_json(@session["options"]), table_owner: @owner,
+      options: automatic ? poll_options : @game.options_from_json(@session['options']), table_owner: @owner,
       local_data: view ? view[:local_data] : @context_template.local_data,
       now: @clock.public_send(@game.precise_action_clock? ? :now_f : :now, @session)
     )
   end
 
+  # A passive clock check may run twenty times per second. Retain only the
+  # normalized options for this snapshot, not its clock, local draft or actor.
+  # A bot decision and every actual commit still validate the current options.
+  def poll_options
+    raw = @session['options']
+    catalog = @game.content_registry
+    return @game.options_from_json(raw) unless catalog.respond_to?(:cache_token)
+
+    key = [raw, catalog.cache_token, GameRoomLocalization.cache_token]
+    unless @automatic_option_key == key
+      @automatic_options = GameRoomSnapshot.capture(@game.options_from_json(raw))
+      key[0] = raw.dup.freeze if raw.is_a?(String)
+      @automatic_option_key = key
+    end
+    @automatic_options.restore
+  end
+
   def perform_automatic(view)
-    ctx = context
+    ctx = nil
     key = [@repository.session_id(@session), revision(@replay), @session['__control_epoch']]
     now = Process.clock_gettime(Process::CLOCK_MONOTONIC)
     retrying = @automatic_retry_key == key
@@ -414,7 +478,7 @@ class GameRoomSessionRunner
     if GameRoomParticipants.same?(@viewer, @owner)
       controlled_actors.each do |seat|
         next unless @game.automatic_action_allowed?(@replay, seat, table_owner: @owner)
-        selection = @game.automatic_action(@replay, seat, context: ctx)
+        selection = @game.automatic_action(@replay, seat, context: ctx ||= context(automatic: true))
         return execute_automatic(selection, seat, key, now, controller: true) if selection
       end
     end
@@ -423,13 +487,14 @@ class GameRoomSessionRunner
     # that draft in its own round; action_for validates the current phase.
     if !controlled_actors.include?(@viewer) && view && view[:session_id] == @repository.session_id(@session) && view[:surface] &&
         view[:surface_identity] && view[:surface_identity] == @game.automatic_surface_identity(@replay)
-      local = @game.automatic_surface_action(@replay, @viewer, surface: view[:surface], context: ctx)
+      local = @game.automatic_surface_action(@replay, @viewer, surface: view[:surface], context: ctx ||= context(automatic: true))
       return execute_automatic(local, @viewer, key, now) if local
     end
     return false unless @game.automatic_action_allowed?(@replay, @viewer, table_owner: @owner)
     return false if controlled_actors.include?(@viewer) && !GameRoomParticipants.same?(@owner, @viewer)
     actor = @game.automatic_actor(@replay, @viewer, table_owner: @owner)
     return false if actor.to_s.empty?
+    ctx ||= context(automatic: true)
     return false if @automatic_checked == key && !retrying &&
       !@game.automatic_action_due?(@replay, actor, context: ctx)
     @automatic_checked = key
@@ -476,7 +541,7 @@ class GameRoomSessionRunner
     ctx = context
     rev = @repository.events_revision(@snapshot.events)
     @turn.schedule_decision(session_id: @repository.session_id(@session), actor: actor,
-      revision: @game.bot_delay_revision(@replay, rev), delay: @game.bot_move_delay(@replay, actor, context: ctx))
+      revision: bot_wait_revision(rev), delay: @game.bot_move_delay(@replay, actor, context: ctx))
     lease = @turn.acquire(session_id: @repository.session_id(@session), actor: actor, revision: rev)
     return nil unless lease
     {lease: lease, actor: actor, context: ctx, session: copy(@session), replay: copy(@replay),
@@ -485,6 +550,11 @@ class GameRoomSessionRunner
   rescue Exception
     @turn.cancel(lease) if lease
     raise
+  end
+
+  def bot_wait_revision(revision)
+    return @game.bot_delay_revision(@replay, revision) unless @game.cache_bot_delay_revision?
+    @cached_bot_delay_revision ||= @game.bot_delay_revision(@replay, revision)
   end
 
   # Planning has its own game/caches and an immutable input snapshot. It must
@@ -537,6 +607,7 @@ class GameRoomSessionRunner
 
   def commit(selection, actor, controller: false, lease: nil, write_guard: nil)
     return [:closed, nil] if closed?
+    raise @history_refusal.last if @history_refusal
     action_context = context
     return [:round_pause, nil] if round_pause_active?(action_context.now)
     @action_context_observer&.call(action_context)
@@ -565,7 +636,9 @@ class GameRoomSessionRunner
     rescue Exception => error
       @turn.submission_failed(lease) if lease
       @dirty = true
-      if GameRoomNetworkErrors.expected?(error) || GameRoomNetworkErrors.cancelled?(error)
+      if GameRoomNetworkErrors.history_full?(error)
+        remember_history_refusal(error)
+      elsif GameRoomNetworkErrors.expected?(error) || GameRoomNetworkErrors.cancelled?(error)
         @sync.request_recovery!(delay: GameRoomSync::ERROR_BACKOFF)
         @execution_group&.defer(recovery_delay)
       end

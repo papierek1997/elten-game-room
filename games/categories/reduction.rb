@@ -62,6 +62,7 @@ module GameRoomGames
           state[:judge_queue] = remaining_players(state) if state[:judge_queue].empty?
           state[:commitments] = {}
           state[:reveals] = {}
+          state.delete(:review_index)
           state[:reveal_parts] = {}
           state[:decisions] = {}
           state[:review_finished] = false
@@ -169,6 +170,7 @@ module GameRoomGames
         accepted_event = false
         if state[:phase] == :revealing && (owner?(players, actor) || same_user?(state[:judge], actor))
           state[:phase] = :review
+          state[:review_index] = build_review_index(state)
           accepted_event = true
           missing = state[:commitments].keys.reject { |player| player_hash_key?(state[:reveals], player) }
           if !missing.empty?

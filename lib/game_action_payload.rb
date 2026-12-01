@@ -12,6 +12,7 @@ module GameRoomActionPayload
   CHUNK = 46
   MAX_PARTS = GameRoomEventProtocol::MAX_EVENTS
   MAX_JSON = 12_000
+  FRAGMENT = /\A([0-9a-z]+)\.([0-9a-z]+)\.([0-9a-f]{10})\.([A-Za-z0-9+\/=]+)\z/
   module_function
 
   # Used at the ordinary write/validation boundary as well as by replay.
@@ -43,7 +44,7 @@ module GameRoomActionPayload
     actor = nil
     header = nil
     events.each do |event|
-      match = /\A([0-9a-z]+)\.([0-9a-z]+)\.([0-9a-f]{10})\.([A-Za-z0-9+\/=]+)\z/.match(event["value"].to_s)
+      match = FRAGMENT.match(event["value"].to_s)
       who = repository.actor_of(event, session)
       unless event["action"].to_s == action && match
         batch = []; header = nil
@@ -82,6 +83,21 @@ module GameRoomActionPayload
       end
       yield(parsed, actor, batch.map(&:first)) if parsed.is_a?(Hash)
       batch = []; header = nil
+    end
+  end
+
+  # A prefix can end in the middle of a move. Its first new fragment names
+  # the only earlier position at which that move could have started. The
+  # normal decoder rechecks the entire batch, including digest and actor.
+  def each_appended(input, action, prefix)
+    first = input.events[prefix]
+    return unless first
+    header = FRAGMENT.match(first['value'].to_s) if prefix.positive? && first['action'].to_s == action
+    offset = header ? header[1].to_i(36) : 0
+    from = offset.between?(1, MAX_PARTS - 1) ? [0, prefix - offset].max : prefix
+    each(input.events.drop(from), action, input, input.session) do |data, actor, batch|
+      # A bad new fragment must not retry an old, previously rejected move.
+      yield(data, actor, batch) if input.index_of(batch.last) >= prefix
     end
   end
 end

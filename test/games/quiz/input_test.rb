@@ -10,6 +10,10 @@ end
 
 assert_equal('Name & label Actor', QuizInput.text("  [[Article|Name]] &amp; <b>label</b>\n[https://example.org Actor] "))
 assert_equal('', QuizInput.text(nil))
+assert_equal('x < 6 and 2 > x', QuizInput.text('x < 6 and 2 > x'))
+assert_equal('x<y and y>x', QuizInput.text('x&lt;y and y&gt;x'))
+assert_equal('What does <b> mean?', QuizInput.text('What does &lt;b&gt; mean?'))
+assert_equal('Which number?', QuizInput.text('Which <span title="3 > 2">number?</span>'))
 assert_equal('missing actor/context', QuizInput.problem(question('(serial, 2019 — którą postać zagrała ta osoba?')))
 assert_equal('depends on another question', QuizInput.problem(question('Who was in the previous question?')))
 assert_equal('unresolved import markup', QuizInput.problem(question('Unfinished [[link')))

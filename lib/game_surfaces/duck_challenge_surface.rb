@@ -214,7 +214,9 @@ module GameSurfaces
 
     def state
       result = {'challenge_id' => @spec.challenge_id, 'press_id' => @press_id}
-      if @presentation[:mode] == :text
+      if @question_surface
+        result['question'] = @question_surface.state
+      elsif @presentation[:mode] == :text
         result.merge!('text' => @field.text.to_s, 'index' => @field.index, 'check' => @field.check)
         if @presentation[:auto_submit_length]
           result['number_submitted'] = @number_submitted_generation == @field.game_room_edit_generation
@@ -298,16 +300,17 @@ module GameSurfaces
 
       digit = DIGITS[code]
       action = case @spec.kind
-      when 'rock_paper_scissors'
-        {kind: :choose, value: %w[rock paper scissors][@field.index]} if code == ENTER
+      when 'rock_paper_scissors', 'risky_dice'
+        if code == ENTER && @field.index.is_a?(Integer) && @field.index >= 0
+          selected = @presentation[:option_keys][@field.index]
+          (@spec.kind == 'risky_dice' ? {kind: selected.to_sym} : {kind: :choose, value: selected}) if selected
+        end
       when 'dice_duel'
         {kind: :roll} if code == ENTER
       when 'blackjack'
         code == SPACE ? {kind: :hit} : code == ENTER ? {kind: :stand} : nil
-      when 'risky_dice'
-        {kind: @field.index.zero? ? :roll : :save} if code == ENTER
       when 'numbered_balls'
-        {kind: :take, value: digit} if digit && digit.between?(1, 3)
+        {kind: :take, value: digit} if digit && digit.between?(1, 3) && digit <= @presentation[:options].length
       when 'quiz'
         index = if digit && digit.between?(1, 4)
           digit - 1
@@ -428,7 +431,7 @@ module GameSurfaces
         options: @presentation[:options].each_with_index.map do |label, index|
           QuestionOption.new(id: index.to_s, label: label, value: index)
         end)
-      @question_surface = QuestionSurface.new(question, state: state)
+      @question_surface = QuestionSurface.new(question, state: state_value(state, 'question', {}))
       @question_surface.fields.first.extend(DuckChallengeField)
     end
 

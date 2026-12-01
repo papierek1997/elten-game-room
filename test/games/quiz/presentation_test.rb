@@ -23,7 +23,7 @@ presenter = GameRoomEventPresenter.new(game: -> { game }, repository: -> { nil }
   program: -> { program }, viewer: -> { 'Alice' }, client: -> { nil },
   surface_state: -> { {} }, clock: -> { 0 }, covered: -> { false },
   speech: ->(text) { spoken << text }, trace: ->(*) {},
-  history_changed: ->(*) {}, session_changed: -> {})
+  session_changed: -> {})
 presenter.prepare_presentation_session({'id' => 1})
 presenter.announce_due_timers(replay, now: 114)
 assert(spoken.empty? && sounds.empty?, 'Warning before five seconds')

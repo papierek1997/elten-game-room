@@ -103,7 +103,14 @@ module GameRoomGames
       end
       return super unless feature == :round_summary && state[:phase] == :passing
 
-      count = state[:passes].fetch(viewer, []).size
+      passer = state.fetch(:current_player)
+      unless same_user?(passer, viewer)
+        seats = state.fetch(:seats)
+        target = seats.fetch((seats.index(passer) + state.fetch(:pass_offset)) % seats.size)
+        return {message: _('%{player} is passing three cards to %{recipient}.') % {
+          player: GameRoomContent.utf8(participant_name(passer)), recipient: GameRoomContent.utf8(participant_name(target))}}
+      end
+      count = state[:passes].fetch(passer, []).size
       {message: passing_instruction(state) + ' ' + _('Selected: %{count} of 3 cards.') % {count: count}}
     end
 
@@ -111,22 +118,22 @@ module GameRoomGames
       return 0 unless action["kind"] == "card"
       state = replay.state
       if state[:phase] == :passing
-        hand = known_hand(state, actor).map { |card| HeartsCards.decode(card) }
-        if @hearts_pass_hand != hand
-          @hearts_pass_cards = HeartsBot.pass(hand).map { |card| HeartsCards.encode(card) }
-          @hearts_pass_hand = hand
+        preferred = cached_card_bot_decision(replay, actor, :pass) do
+          hand = known_hand(state, actor)
+          saved = @hearts_pass_plan
+          next saved.last if saved && saved.first == hand
+          cards = HeartsBot.pass(hand.map { |card| HeartsCards.decode(card) }).map { |card| HeartsCards.encode(card) }
+          @hearts_pass_plan = [hand, cards]
+          cards
         end
-        preferred = @hearts_pass_cards
         return preferred.include?(action["card"]) ? 1 : 0
       end
-      legal = legal_cards(state, actor).map { |card| HeartsCards.decode(card) }
-      revision = replay.accepted_events.size
-      unless @hearts_bot_replay.equal?(replay) && @hearts_bot_revision == revision && @hearts_bot_actor == actor
-        @hearts_bot_choice = HeartsBot::Position.new(hearts_bot_view(replay, actor)).choose(legal)
-        @hearts_bot_replay, @hearts_bot_revision, @hearts_bot_actor = replay, revision, actor
+      preferred = cached_card_bot_decision(replay, actor, :play) do
+        legal = legal_cards(state, actor).map { |card| HeartsCards.decode(card) }
+        card = HeartsBot::Position.new(hearts_bot_view(replay, actor)).choose(legal)
+        HeartsCards.encode(card) if card
       end
-      preferred = @hearts_bot_choice
-      preferred && action["card"] == HeartsCards.encode(preferred) ? 1 : 0
+      preferred && action["card"] == preferred ? 1 : 0
     end
 
     def hearts_bot_view(replay, actor)
@@ -226,7 +233,7 @@ module GameRoomGames
       add_history(history, event, repository, :exchange, _('Keep all your cards this deal.'))
     end
 
-    def private_dealing_applied(state, event, _session, repository, history)
+    def private_initial_hands_dealt(state, event, _session, repository, history)
       announce_exchange(state, event, repository, history)
     end
 
@@ -387,6 +394,7 @@ module GameRoomGames
       penalties = HeartsRules.settle(seats.map { |seat| state.fetch(:captured).fetch(seat) })
       seats.zip(penalties).each { |seat, points| state.fetch(:scores)[seat] += points }
       state[:round_penalties] = seats.zip(penalties).to_h
+      remember_scored_deal(state, event, repository)
       moon = penalties.index(0) if penalties.count(26) == 3
       if moon
         name = GameRoomContent.utf8(participant_name(seats.fetch(moon)))
@@ -398,7 +406,7 @@ module GameRoomGames
           _('%{player}: this deal: %{points}; total: %{total}.') % {player: name, points: points, total: state[:scores].fetch(seat)})
       end
       state[:current_player] = nil
-      if state[:scores].values.max >= state[:options].fetch('score_limit') && winning_units(state).one?
+      if HeartsRules.match_winner(seats.map { |seat| state[:scores].fetch(seat) }, state[:options].fetch('score_limit'))
         finish_game(state, event, repository, history)
       else
         state[:phase] = :round_complete

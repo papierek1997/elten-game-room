@@ -1,5 +1,27 @@
 require_relative '../support/tournament_phase_connection'
 include TournamentPhaseConnectionSupport
+
+# Public order follows the original catalog, not graph traversal. Each row
+# can be reached from an earlier or later parent, or from an explicit root
+# whose own record isn't in this catalog. Unrelated or cyclic branches do
+# not belong to another tournament.
+reads = 0
+make_row = lambda do |id, parent|
+  item = {'record'=>{'preview'=>{'intent_id'=>id, 'source'=>{'knockout_parent_intent'=>parent}}}}
+  item.define_singleton_method(:[]) { |key| reads += 1 if key == 'record'; super(key) }
+  item
+end
+ordered_ids = (1..48).to_a.reverse.map(&:to_s)
+rows = ordered_ids.map { |id| make_row.call(id, id == '1' ? 'external' : (id.to_i-1).to_s) }
+rows.insert(3, make_row.call('unknown', 'absent'))
+rows.concat([make_row.call('cycle-b','cycle-a'), make_row.call('cycle-a','cycle-b')])
+connection = T::LocalFixedTeamConnection.allocate
+connection.define_singleton_method(:tournament_catalog) { |publication_ref:| rows }
+selected = connection.tournament_branch_catalog(publication_ref: {}, root_intents: %w[external external].freeze)
+assert_equal(ordered_ids, selected.map { |r| r.fetch('record')['preview']['intent_id'] })
+assert(reads <= 3 * rows.size, "Computing descendants repeatedly scanned the same #{rows.size} catalog rows (#{reads} lookups)")
+assert_equal(rows.last(2), connection.tournament_branch_catalog(publication_ref: {}, root_intents: ['cycle-a']))
+
 with_fixture(game: 'tic_tac_toe', names: %w[Alpha Beta Gamma Delta], rematch: false,
   group_advancement: T::GroupAdvancement::AUTOMATIC) do |fixture|
   backend = fixture.backend

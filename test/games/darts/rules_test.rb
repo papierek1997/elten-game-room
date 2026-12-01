@@ -107,12 +107,21 @@ end
 tied = game.replay(session, events, repo)
 assert(tied.state[:phase] == :tiebreak && tied.current_player == 'Alice' && tied.state[:scores] == {'Alice'=>300, 'Bob'=>300},
   'equal match totals did not enter a sudden-death tie-break')
+assert(game.describe_event(events.last, repo, tied, 'Observer').last == 'Tie-break 1: one dart each for Alice, Bob.',
+  'Spectators and competitors must both hear who plays the tie-break after the score of the last dart')
+assert(game.surface_spec(tied, 'Bob').header == 'Tie-break 1. Alice to throw.' && game.throw_prompt_text(tied) == 'Your turn.',
+  'The first sudden-death throw was presented as an ordinary round')
 
 events << darts_event('darts_throw', throw_value(6, 800, 0), actor: 'Alice', id: events.length + 1)
 one_tiebreak_dart = game.replay(session, events, repo)
 assert(one_tiebreak_dart.current_player == 'Bob' && one_tiebreak_dart.state[:tiebreak_index] == 1,
   'first tied player received more than one tie-break dart')
 assert(one_tiebreak_dart.state[:scores] == {'Alice'=>300, 'Bob'=>300}, 'tie-break dart polluted the ranked match total')
+repeat_event = darts_event('darts_throw', throw_value(7, 800, 0), actor: 'Bob', id: events.length + 1)
+second_tie = game.replay(session, events + [repeat_event], repo)
+assert(game.describe_event(repeat_event, repo, second_tie, 'Alice').last == 'Tie-break 2: one dart each for Alice, Bob.' &&
+  game.surface_spec(second_tie, 'Observer').header == 'Tie-break 2. Alice to throw.',
+  'Repeating a drawn tie-break did not identify the new extra round')
 events << darts_event('darts_throw', throw_value(7, 1_000, 1_000), actor: 'Bob', id: events.length + 1)
 finished = game.replay(session, events, repo)
 assert(finished.winner == 'Alice' && finished.finished?, 'one-dart sudden death did not resolve the tie')
@@ -127,6 +136,31 @@ assert(game.describe_event(events.last, repo, finished, 'Bob').last == final_ent
 assert(game.surface_spec(finished, 'Alice') == nil, 'finished Darts retained an actionless playfield button')
 assert(finished.state[:throws]['Alice'].last[:tiebreak] && finished.state[:throws]['Bob'].last[:tiebreak],
   'tie-break darts cannot be separated from ordinary ranking throws')
+
+# A new published dart must validate only its suffix, without skipping any
+# check after a replacement of an earlier throw or a change of authority.
+native_repo = DartsRepository.new
+native_repo.define_singleton_method(:replay_authentication_identity) { self }
+sealed = ->(rows) { GameRoomSnapshot::EventLog.from_owned(Marshal.load(Marshal.dump(rows))) }
+game.replay(session, sealed.call(events.take(events.length - 1)), native_repo)
+native = sealed.call(events)
+parses = 0
+trace = TracePoint.new(:call) { |event| parses += 1 if event.self.equal?(game) && event.method_id == :parse_throw }
+projected = trace.enable { game.replay(session, native, native_repo) }
+assert(projected == finished && parses == 1, 'Appending one dart replayed past throws or changed the score')
+projected.state[:scores]['Alice'] = -5
+assert(trace.enable { game.replay(session, native, native_repo) } == finished && parses == 1,
+  'An unchanged log replayed old throws or exposed a mutable cached score')
+corrected = events.dup
+corrected[1] = corrected[1].merge('value'=>throw_value(0, 900, 0))
+assert(game.replay(session, sealed.call(corrected), native_repo) == game.replay(session, corrected, repo),
+  'A correction in the middle reused the old result')
+transferred = session.merge('__table_owner'=>'Carol')
+assert(game.replay(transferred, native, native_repo) == game.replay(transferred, events, repo),
+  'An old start was authenticated with the wrong table owner')
+assert(game.round_timing_event_ids(tied, repository: repo).first == events[6]['__id'] &&
+  game.round_timing_event_ids(second_tie, repository: repo).first == repeat_event['__id'],
+  'The clock for a tie-break restarted at the wrong throw')
 
 malformed = [
   darts_event('darts_throw', throw_value(0, 0, 0), actor: 'Bob', id: 2),

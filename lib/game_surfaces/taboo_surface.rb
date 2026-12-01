@@ -71,7 +71,7 @@ module GameSurfaces
     def select
       if @spec.action
         send_action(@spec.action)
-      elsif @spec.master && @spec.phase == :review
+      elsif @spec.master && @spec.phase == :review && !@spec.review.empty?
         token, index = @spec.token, @list.index.to_i
         choice = choose(_("Correct this card's result"), @spec.results.map(&:last))
         send_action("correct_result", "index" => index, "result" => @spec.results[choice][0]) if choice && token == @spec.token

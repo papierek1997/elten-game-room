@@ -175,17 +175,16 @@ activity_provider = Object.new
 activity_provider.define_singleton_method(:text_for) { |entry, **_options| "activity #{entry.id}" }
 screen.instance_variable_set(:@activity_repository, activity_provider)
 screen.instance_variable_set(:@activity_entries, [activity])
-screen.instance_variable_set(:@history_follows_tail, false)
 screen.send(:event_presenter).instance_variable_set(:@last_seen_activity_id, nil)
 layout.activity_cursor = 10
 spoken_before = $spoken_messages.length
-screen.send(:process_new_table_activity, replay)
+screen.send(:process_new_table_activity)
 assert($spoken_messages.length == spoken_before, "game repeated an event already announced by its table")
 activity.id = 11
-screen.send(:process_new_table_activity, replay)
+screen.send(:process_new_table_activity)
 assert(layout.activity_cursor == 11 && $spoken_messages.last == "activity 11", "game did not share its newest announcement cursor")
 screen.send(:event_presenter).instance_variable_set(:@last_seen_activity_id, nil)
-screen.send(:process_new_table_activity, replay)
+screen.send(:process_new_table_activity)
 assert($spoken_messages.length == spoken_before + 1, "reopening the game repeated its latest announcement")
 
 # The finished board stays in the same screen. Ending focuses Restart once;
@@ -267,7 +266,7 @@ match_repository.define_singleton_method(:bot_turn_controller) { |_id| match_con
 match_repository.define_singleton_method(:snapshot_for) do |current, **_options|
   GameRepository::GameSnapshot.new(session: current, events: match_events.dup)
 end
-match_repository.define_singleton_method(:confirmed_event_ids) { |_current| match_events.map { |event| event["id"] } }
+match_repository.define_singleton_method(:confirmed_event_ids) { |_current, **| match_events.map { |event| event["id"] } }
 match_repository.define_singleton_method(:events_revision) { |events| [events.length, events.last.to_h["id"].to_i] }
 match_repository.define_singleton_method(:next_sequence) { |_current, events| events.length + 1 }
 writes = 0

@@ -45,6 +45,16 @@ end
 
 # This is model input and deterministic replay, NOT a live ELTEN session.
 # The verifier rebuilds each participant independently and recomputes scores.
+unless turn_only
+  race = {board_length: 30, racers: {0 => {progress: 4, feathers: 10, card_count: 3}, 1 => {progress: 8, feathers: 16, card_count: 4}}}
+  {'arithmetic' => [7, 19, 9], 'race_question' => [20, 31, 9], 'copy_number' => [392, 31, 999], 'count_ducks' => [7, 2, 9]}.each do |kind, (seed, decisions, correct)|
+    challenge = {kind: kind, seed: seed, participants: [0, 1], race_snapshot: race}
+    trace = bot.plan(challenge, seat: 0, seed: decisions, resources: resources)
+    guesses = trace.fetch('actions').filter_map { |entry| entry.dig('input', 'value') if entry.dig('input', 'kind') == 'answer' }
+    assert(guesses.length == 2 && guesses.first != correct && guesses.last == correct, "#{kind}: expected a mistake and a successful retry: #{guesses.inspect}")
+    assert(guesses.all? { |guess| guess >= 0 && guess.to_s.size == correct.to_s.size }, "#{kind}: an answer cannot be typed into its native field: #{guesses.inspect}")
+  end
+end
 private_types.each do |kind|
   12.times do |seed|
     check.call("#{kind}/seed#{seed}") do

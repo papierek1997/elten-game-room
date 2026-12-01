@@ -12,6 +12,46 @@ clock = RunnerTestClock.new(Time.now.to_i)
 r.instance_variable_set(:@clock, clock)
 step(h, r, count: 2)
 assert(h.replay('Alice').state[:phase] == :playing, 'covered Scrabble did not deal')
+# A settled two-person table is still ticked by both workers. Recheck the
+# real deadline, but don't repeatedly rebuild the language/set selectors.
+guest = runner_for(h, 'Bob')
+step(h, guest, 'Bob')
+parses = Hash.new(0)
+games = [r, guest].map { |runner| runner.instance_variable_get(:@game) }
+probe = TracePoint.new(:call) { |ev| parses[ev.self] += 1 if ev.method_id == :options_from_json && games.include?(ev.self) }
+probe.enable do
+  12.times { step(h, r); step(h, guest, 'Bob') }
+end
+assert(parses.values.sum <= 2, "Untouched table reparsed game options on every tick: #{parses.values.inspect}")
+guest.close
+
+# The passive cache must never share a mutable value, outlive changed source
+# bytes, or treat a changed catalog as the same set of choices.
+owned = games.first
+source = owned.content_registry
+catalog = GameRoomContent::Registry.new
+source.languages.each { |language| catalog.register_language(language) }
+source.packs_for(game_id: owned.id).each { |pack| catalog.register_pack(pack) }
+owned.define_singleton_method(:content_registry) { catalog }
+row = r.instance_variable_get(:@session)
+raw = JSON.generate(scrabble.default_options.merge('thinking_time' => 31))
+begin
+  r.instance_variable_set(:@session, row.merge('options' => raw))
+  parses.clear
+  poll = -> { r.send(:context, automatic: true).options }
+  probe.enable do
+    poll.call['thinking_time'] = 999
+    assert(poll.call['thinking_time'] == 31, 'Mutating a returned option leaked into the next poll')
+    raw.replace(raw.sub('31', '32'))
+    assert(poll.call['thinking_time'] == 32, 'An in-place change to the serialized options was missed')
+    catalog.register_language(GameRoomContent::LanguageProfile.new(id: 'zz', label: 'Test', alphabet: %w[a b], normalizer: ->(name) { name }))
+    assert(poll.call['thinking_time'] == 32 && parses[owned] == 3, 'Changed content was not revalidated, or an unchanged poll was reparsed')
+    assert(r.send(:context).options['thinking_time'] == 32 && parses[owned] == 4, 'Commit/bot contexts reused the passive presentation cache')
+  end
+ensure
+  r.instance_variable_set(:@session, row)
+  owned.singleton_class.send(:remove_method, :content_registry)
+end
 actor = h.replay('Alice').current_player
 hand = h.replay('Alice').state[:racks][actor].dup
 clock.value += 30

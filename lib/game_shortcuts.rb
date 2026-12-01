@@ -5,21 +5,21 @@ module GameRoomShortcuts
   Definition = Struct.new(:id, :key, :label, :modifiers, keyword_init: true)
 
   DEFINITIONS = {
-    turn: ["t", _("read whose turn it is")],
-    scores: ["s", _("read the scores")],
-    material: ["s", _("read the remaining pieces of each player")],
-    hand: ["h", _("read your hand")],
-    table_cards: ["c", _("read the cards on the table")],
-    table_cards_list: ["c", _("browse the cards on the table"), [:control]],
-    led_suit: ["f", _("read the led suit")],
-    bidding: ["b", _("read the bids")],
-    draw_card: ["space", _("draw a card")],
-    current_total: ["c", _("read the current total")],
-    last_roll: ["d", _("read the last roll")],
-    round_summary: ["v", _("read the round information")],
-    round_information: ["i", _("read the round information")],
-    remaining_time: ["t", _("read the remaining time"), [:control]],
-    statistics: ["s", _("read the remaining statistics"), [:shift]]
+    turn: ["t", -> { _("read whose turn it is") }],
+    scores: ["s", -> { _("read the scores") }],
+    material: ["s", -> { _("read the remaining pieces of each player") }],
+    hand: ["h", -> { _("read your hand") }],
+    table_cards: ["c", -> { _("read the cards on the table") }],
+    table_cards_list: ["c", -> { _("browse the cards on the table") }, [:control]],
+    led_suit: ["f", -> { _("read the led suit") }],
+    bidding: ["b", -> { _("read the bids") }],
+    draw_card: ["space", -> { _("draw a card") }],
+    current_total: ["c", -> { _("read the current total") }],
+    last_roll: ["d", -> { _("read the last roll") }],
+    round_summary: ["v", -> { _("read the round information") }],
+    round_information: ["i", -> { _("read the round information") }],
+    remaining_time: ["t", -> { _("read the remaining time") }, [:control]],
+    statistics: ["s", -> { _("read the remaining statistics") }, [:shift]]
   }.freeze
 
   def self.build(game, feature_ids, replay, viewer)
@@ -48,7 +48,7 @@ module GameRoomShortcuts
     Definition.new(
       id: feature_id.to_sym,
       key: values[0],
-      label: values[1],
+      label: values[1].call,
       modifiers: values[2].to_a
     )
   end

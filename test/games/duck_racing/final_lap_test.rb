@@ -73,7 +73,7 @@ before, after, event = transition(h, progress: 59, action: :roll)
         program: -> { program }, viewer: -> { viewer }, client: -> { nil }, surface_state: -> { {} },
         clock: -> { program.now_ms / 1000.0 }, covered: -> { covered },
         speech: ->(text) { spoken << text }, trace: ->(*_args, **_options) {},
-        history_changed: ->(*_args) {}, session_changed: -> {})
+        session_changed: -> {})
       presenter.define_singleton_method(:event_replays_for) do |_replay, events, session:|
         events.to_h { |item| [item['id'], [before, after]] }
       end

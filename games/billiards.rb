@@ -22,8 +22,7 @@ module GameRoomGames
 
     def score_target(replay)
       options = replay.state[:options]
-      return if options['discipline'] == 'english' && options['english_limit'] == 'time'
-      options['point_target'] if %w[straight english carom one_cushion three_cushion].include?(options['discipline'])
+      options['point_target'] if B::Rules.uses_point_target?(options)
     end
     def short_description; _('Play pool, snooker, English billiards or carom with spoken aiming and simulated ball contacts.'); end
     def notification_option_keys(options)
@@ -79,10 +78,10 @@ module GameRoomGames
         OptionChoice.new(value: 'pyramid', label: _('Free Pyramid'))]),
        OptionDefinition.new(key: 'race_to', label: _('Racks or frames needed to win (1 to 25)'), kind: :integer, default: 1,
          visible_if: {'discipline'=>%w[eight nine snooker ten straight one_pocket bank_short bank_full cutthroat blackball english carom one_cushion three_cushion pyramid]}),
-       OptionDefinition.new(key: 'point_target', label: _('Points needed to win (1 to 1000)'), kind: :integer, default: 100,
-         visible_if: {'discipline'=>%w[straight english carom one_cushion three_cushion]}),
        OptionDefinition.new(key: 'english_limit', label: _('English Billiards match limit'), kind: :choice, default: 'points', visible_if: {'discipline'=>'english'}, choices: [
          OptionChoice.new(value: 'points', label: _('Points')), OptionChoice.new(value: 'time', label: _('Time'))]),
+       OptionDefinition.new(key: 'point_target', label: _('Points needed to win (1 to 1000)'), kind: :integer, default: 100,
+         visible_if: B::Rules.method(:uses_point_target?)),
        OptionDefinition.new(key: 'time_limit_minutes', label: _('Time limit in minutes (1 to 180)'), kind: :integer, default: 30,
          visible_if: {'discipline'=>'english', 'english_limit'=>'time'}),
        OptionDefinition.new(key: 'baulk_crossing', label: _('Require baulk crossing during long English billiards breaks'), kind: :boolean, default: false, visible_if: {'discipline'=>'english'}),
@@ -123,8 +122,7 @@ module GameRoomGames
         if options['discipline'] != 'friendly'
           return _('The match target must be from 1 to 25.') unless options['race_to'].between?(1, 25)
         end
-        if %w[straight english carom one_cushion three_cushion].include?(options['discipline']) &&
-            !(options['discipline'] == 'english' && options['english_limit'] == 'time')
+        if B::Rules.uses_point_target?(options)
           return _('The point target must be from 1 to 1000.') unless options['point_target'].between?(1, 1000)
         end
         if options['discipline'] == 'english' && options['english_limit'] == 'time'
@@ -170,18 +168,13 @@ module GameRoomGames
     end
 
     def replay(session, events, repository)
-      input = GameRoomReplayCache::Input.new(session, events, repository)
-      options = options_from_json(session['options'])
       @replay_cache ||= GameRoomReplayCache.new
-      state, indices, history, timing = @replay_cache.reduce(input, context: options) do |checkpoint, prefix|
-        initial = {balls: starting_balls(options['layout']), options: options,
-          game_id: session['__id'] || session['id'], revision: 0, shots: 0, scores: Array.new(input.players.length, 0), turn: 0, phase: :playing, last: nil, undo: nil, seen: {}}
-        if !checkpoint && B::Rules.competition?(options)
-          raise ArgumentError, 'Invalid billiards player count' if options_error(options, player_count: input.players.length)
-          initial.merge!(racks: Array.new(input.players.length, 0), rack_number: 0, winner: nil)
-          B::Rules.setup(initial)
-        end
-        state, indices, history, timing = checkpoint || [initial, [], [starting_history(input.players)], [nil, nil]]
+      input = @replay_cache.public_input(session, events, repository)
+      options = options_from_json(session['options'])
+      state, indices, history, timing = @replay_cache.reduce(input, context: options,
+        identities: [repository, GameRoomLocalization.cache_token]) do |checkpoint, prefix|
+        state, indices, history, timing = checkpoint ||
+          [initial_billiards_state(options, input), [], [starting_history(input.players)], [nil, nil]]
         input.events.drop(prefix).each_with_index do |event, offset|
           break if state[:phase] == :finished
           actor, event_id = input.actor_of(event), input.event_id(event)
@@ -193,6 +186,7 @@ module GameRoomGames
           time = event['created_at'] && GameRoomSessionClock.from_server(session, event['created_at'].to_i, event: event)
           next unless timed_event_allowed?(state, event['action'], time)
           previous_rack = state[:rack_number]
+          previous_ruling = state[:ruling]&.dup if event['action'] == 'choice'
           if clock_action
             apply_clock_event(state, event['action'], time)
           else
@@ -205,7 +199,7 @@ module GameRoomGames
           state[:seen][event_id] = true
           indices << prefix + offset
           history << HistoryEntry.new(key: "billiards:#{event_id}", event_id: event_id, actor: actor,
-            kind: :move, text: event_text(event['action'], actor, state, data, input.players))
+            kind: :move, text: event_text(event['action'], actor, state, data, input.players, previous_ruling))
         end
         [state, indices, history, timing]
       end
@@ -310,7 +304,9 @@ module GameRoomGames
     end
 
     def custom_game_shortcuts(replay, viewer)
-      definitions = B::Controls.shortcuts(competition: B::Rules.competition?(replay.state[:options]))
+      options = replay.state[:options]
+      definitions = B::Controls.shortcuts(competition: B::Rules.competition?(options),
+        pockets: B::Table.pockets_for?(options['discipline']))
       definitions.map do |key, modifiers, command, label|
         surface_shortcut(key: key, modifiers: modifiers, label: label, command: command)
       end
@@ -334,7 +330,7 @@ module GameRoomGames
         {descriptions: [], history: items.map { |item| HistoryEntry.new(kind: :billiards_sound, value: item.dup) },
           delay: [(following - items.first[:t]), 1.5].min, defer_replay: true, wait_for_sounds: false}
       end
-      stages << {descriptions: after.history.select { |h| h.event_id == repository.event_id(event) }.map(&:text), history: [], delay: 0.0}
+      stages << {descriptions: GameRoomSnapshot.history_for_event(after.history, repository.event_id(event)).map(&:text), history: [], delay: 0.0}
       stages
     end
 
@@ -353,6 +349,18 @@ module GameRoomGames
     end
 
     private
+
+    def initial_billiards_state(options, input)
+      initial = {balls: starting_balls(options['layout']), options: options,
+        game_id: input.session['__id'] || input.session['id'], revision: 0, shots: 0,
+        scores: Array.new(input.players.length, 0), turn: 0, phase: :playing, last: nil, undo: nil, seen: {}}
+      if B::Rules.competition?(options)
+        raise ArgumentError, 'Invalid billiards player count' if options_error(options, player_count: input.players.length)
+        initial.merge!(racks: Array.new(input.players.length, 0), rack_number: 0, winner: nil)
+        B::Rules.setup(initial)
+      end
+      initial
+    end
 
     def parse_value(action, value)
       return nil unless value.is_a?(String) && value.bytesize <= 64
@@ -479,21 +487,37 @@ module GameRoomGames
       end
     end
 
-    def event_text(action, actor, state, data, players)
+    def event_text(action, actor, state, data, players, previous_ruling = nil)
       player = participant_name(actor)
       discipline = state[:options].fetch('discipline', 'practice')
       if B::Rules.competition?(state[:options])
         text = case action
         when 'clock_start' then _('The timed frame has started.')
         when 'time' then _('The time limit has been reached.')
-        when 'shot' then _('%{player} plays a shot. %{summary}') % {player: player, summary: B::Presentation.summary(state[:last], discipline: discipline)}
+        when 'shot' then _('%{player} plays a shot. %{summary}') % {player: player,
+          summary: B::Presentation.summary(state[:last], discipline: discipline, describe_miss: state[:ruling][:foul] != :no_contact)}
         when 'concede' then _('%{player} concedes the rack or frame.') % {player: player}
         when 'choice' then _('%{player} confirms the decision.') % {player: player}
         when 'place' then _('%{player} places the cue ball.') % {player: player}
         when 'stalemate' then _('%{player} proposes reracking without a winner.') % {player: player}
         when 'head_spot' then _('%{player} requests spotting the nearest legal object ball.') % {player: player}
         end
-        parts = [text, B::MatchPresentation.ruling(state), B::MatchPresentation.next_stroke(state)]
+        # A foul belongs to the stroke, not to the next player who places the
+        # cue ball. A subsequent choice can add its own result (pyramid).
+        decision = if action == 'shot'
+          state[:ruling]
+        elsif action == 'choice'
+          state[:ruling].reject { |key,value| previous_ruling && previous_ruling[key] == value }
+        else
+          {}
+        end
+        parts = [text, B::MatchPresentation.ruling(state, decision: decision, warnings: action == 'shot')]
+        if (award = decision[:opponent_award])
+          seat, points = award
+          parts << n_('%{player} scores %{points} point.', '%{player} scores %{points} points.', points) %
+            {player: participant_name(players.fetch(seat)), points: points}
+        end
+        parts << B::MatchPresentation.next_stroke(state)
         if state[:phase] == :rack_end
           parts << if state[:rack_winner].nil?
             _('The rack or frame is tied. Score: %{score}.') % {score: state[:racks].join(':')}

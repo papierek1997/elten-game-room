@@ -29,9 +29,11 @@ module GameRoomPresence
 
     def initialize(app_uuid:, user:, reporter_key:, client: nil, api: nil, current_user: -> { Session.name }, clock: -> { GameRoomClock.now },
       monotonic: -> { Process.clock_gettime(Process::CLOCK_MONOTONIC) })
-      raise ArgumentError, "Invalid room presence reporter key" unless digest?(reporter_key)
+      # Only sending a report needs the installation's persistent identity.
+      # Opening the public report must also work on a read-only or full disk.
+      @reporter_key_source = reporter_key if reporter_key.respond_to?(:call)
+      @installation_key = checked_reporter_key(reporter_key) unless @reporter_key_source
       @app_uuid, @user = app_uuid.to_s.dup.freeze, user.to_s.dup.freeze
-      @installation_key = reporter_key.dup.freeze
       @client, @api = client || EltenLink::Client.new, api || EltenLink::Apps
       @current_user, @clock = current_user, clock
       @monotonic = monotonic
@@ -41,6 +43,7 @@ module GameRoomPresence
 
     def publish(data, cancellation_token: nil)
       check_context!(cancellation_token)
+      @installation_key ||= checked_reporter_key(@reporter_key_source.call)
       slot = current_slot
       values = write_values(data, slot)
       client = operation_client(cancellation_token)
@@ -90,6 +93,11 @@ module GameRoomPresence
     end
 
     private
+
+    def checked_reporter_key(key)
+      raise ArgumentError, "Invalid room presence reporter key" unless digest?(key)
+      key.dup.freeze
+    end
 
     # At most one bounded page per 15 minutes of publishing, not a separate job.
     # Keep a full slot of grace beyond the reader's six-slot window. Access flags

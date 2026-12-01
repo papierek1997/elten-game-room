@@ -12,6 +12,14 @@ Dir.singleton_class.prepend(Module.new do
   end
 end)
 
+File.singleton_class.prepend(Module.new do
+  def read(path, ...)
+    reads = Thread.current[:release_ruby_reads]
+    reads[path] += 1 if reads && File.extname(path) == '.rb'
+    super
+  end
+end)
+
 def assert(value, message)
   raise message unless value
 end
@@ -26,7 +34,15 @@ def must_reject(message)
 end
 
 repo = File.expand_path("../..", __dir__)
-selected = GameRoomReleaseFiles.files(repo)
+reads = Hash.new(0)
+begin
+  Thread.current[:release_ruby_reads] = reads
+  selected = GameRoomReleaseFiles.files(repo)
+ensure
+  Thread.current[:release_ruby_reads] = nil
+end
+expected_ruby = selected.grep(/\.rb\z/).map { |file| File.realpath(File.join(repo, file)) }
+assert(reads.keys.sort == expected_ruby.sort && reads.values.uniq == [1], 'Release dependency scan did not read each shipped source exactly once')
 app_source = File.read(File.join(repo, '__app.rb'), encoding: 'UTF-8')
 embedded_manifest = JSON.parse(app_source.split('=begin Elten3AppInfo', 2).last.split('=end', 2).first)
 assert(embedded_manifest == JSON.parse(File.read(File.join(repo, 'manifest.json'), encoding: 'UTF-8')),
@@ -122,6 +138,9 @@ Dir.mktmpdir("gr-release-test-") do |directory|
   File.binwrite(File.join(source, "Audio/future.opus"), "not opus")
   must_reject("Renaming a file was treated as encoding") { GameRoomReleaseFiles.files(source) }
   File.delete(File.join(source, "Audio/future.opus"))
+  File.binwrite(File.join(source, "Audio/future/TEST.opus"), fixture_audio)
+  must_reject("Two valid Opus files with the same required name admitted") { GameRoomReleaseFiles.files(source) }
+  File.delete(File.join(source, "Audio/future/TEST.opus"))
   File.binwrite(File.join(source, "Audio/test.mp3"), "duplicate")
   must_reject("Ambiguous duplicate sound admitted") { GameRoomReleaseFiles.files(source) }
 end

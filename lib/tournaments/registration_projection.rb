@@ -78,7 +78,7 @@ module GameRoomTournaments
         values.map { |rows| rows.min_by { |row| row['__id'] } }.group_by { |row| row['canonical_tournament_id'] }
       Data.freeze_tree(@activity)
       Data.freeze_tree(@versions)
-      @pairing_ids = accepted.select { |row| (['pairing'] + Partnerships::KINDS).include?(row['kind']) }.map { |row| row['canonical_tournament_id'] }.uniq.freeze
+      @pairing_ids = accepted.filter_map { |row| row['canonical_tournament_id'] if (['pairing'] + Partnerships::KINDS).include?(row['kind']) || @start_draws.key?(row['__id']) }.uniq.freeze
       data = { 'announcements' => published,
         'members' => members(accepted), 'operations' => operations,
         'diagnostics' => { 'announcements' => publications['diagnostics'],
@@ -94,6 +94,11 @@ module GameRoomTournaments
         data['pair_requests']=@pair_requests
         data['partner_changes']=@partner_changes unless @partner_changes.empty?
       end
+      # Transient membership replay evidence, not part of the retained projection.
+      remove_instance_variable(:@ignored_events)
+      remove_instance_variable(:@full_seats)
+      remove_instance_variable(:@ordered_eligible)
+      remove_instance_variable(:@start_draws)
       Data.freeze_tree(@partnership_states)
       @applied_pairings.freeze
       @data = Data.freeze_tree(data)
@@ -212,6 +217,11 @@ module GameRoomTournaments
         Data.key!(row['publication_generation'])
         values['publication_generation'] = row['publication_generation']
         if row['kind'] == 'amendment'
+          if row['pairing_generation'] && row['pairing_generation'] != ''
+            guard = row['pairing_generation']
+            raise Invalid, :invalid_amendment unless Publication.amendment_guard?(guard)
+            values['pairing_generation'] = guard
+          end
           raise Invalid, :invalid_amendment unless Data.text?(row['amendment_json'])
           begin
             revised = StrictJson.parse(row['amendment_json'], max_nesting: 8)
@@ -233,38 +243,47 @@ module GameRoomTournaments
         first = group.min_by { |row| row['__id'] }
         tournament = @by_id[first['tournament_id']]
         eligible = group.select do |row|
-          tournament = publication_at(row)
-          time = row['__insertion_time']
-          creator = row['__insertion_user'].downcase == tournament['__insertion_user'].downcase && time >= tournament['__insertion_time']
           if %w[amendment cancellation].include?(row['kind'])
             @applied_changes.include?(row['__id'])
-          elsif %w[invitation invite_declined].include?(row['kind'])
-            TournamentTiming.registration_open?(tournament,time) && !TournamentTiming.started?(tournament,time) && !cancelled_at?(row)
-          elsif row['kind'] == 'pair_draw'
-            !cancelled_at?(row) && time >= tournament['__insertion_time']
-          elsif %w[withdrawal removal pairing partnership].include?(row['kind'])
-            (TournamentTiming.registration_open?(tournament,time) || creator || TournamentTiming.registration_closed?(tournament,time)) && !TournamentTiming.started?(tournament,time) && !cancelled_at?(row)
+          elsif @ordered_eligible.key?(row['__id'])
+            @ordered_eligible[row['__id']]
           else
-            (TournamentTiming.registration_open?(tournament,time) || creator) && !TournamentTiming.registration_closed?(tournament,time) && !cancelled_at?(row)
+            !cancelled_at?(row) && eligible_at?(row, publication_at(row))
           end
         end
         (group - eligible).each do |row|
           diagnostics << { 'code' => 'outside_window', 'ids' => [row['__id']],
             'account' => row['__insertion_user'].downcase, 'key' => row['operation_key'] }
         end
-        accepted.concat(eligible)
+        full = !eligible.empty? && eligible.all? { |row| @full_seats.key?(row['__id']) }
+        accepted.concat(eligible.reject { |row| @ignored_events.key?(row['__id']) || @full_seats.key?(row['__id']) })
         { 'tournament_id' => tournament['__id'], 'account' => first['__insertion_user'].downcase,
-          'operation_key' => first['operation_key'], 'status' => eligible.empty? ? 'outside_window' : 'confirmed',
+          'operation_key' => first['operation_key'], 'status' => eligible.empty? ? 'outside_window' : (full ? 'full' : 'confirmed'),
           'record_ids' => group.map { |row| row['__id'] }.sort,
           'eligible_ids' => eligible.map { |row| row['__id'] }.sort }
       end.sort_by { |item| [item['tournament_id'], item['account'], item['operation_key']] }
       [operations, accepted]
     end
 
+    def eligible_at?(row, tournament)
+      time = row['__insertion_time']
+      creator = row['__insertion_user'].downcase == tournament['__insertion_user'].downcase && time >= tournament['__insertion_time']
+      case row['kind']
+      when 'invitation', 'invite_declined'
+        TournamentTiming.registration_open?(tournament,time) && !TournamentTiming.started?(tournament,time)
+      when 'pair_draw'
+        time >= tournament['__insertion_time']
+      when 'withdrawal', 'removal', 'pairing', 'partnership'
+        (TournamentTiming.registration_open?(tournament,time) || creator || TournamentTiming.registration_closed?(tournament,time)) && !TournamentTiming.started?(tournament,time)
+      else
+        (TournamentTiming.registration_open?(tournament,time) || creator) && !TournamentTiming.registration_closed?(tournament,time)
+      end
+    end
+
     def members(accepted)
       accepted = accepted.select { |row| %w[join withdrawal removal].include?(row['kind']) }
-      # Czas i ID są wyłącznie deterministycznym wyborem dowodu tego konta.
-      # Nie definiują kolejki miejsc, limitu, punktacji ani pierwszeństwa awansu.
+      # Seat admission has already been resolved. Pick the first receipt of
+      # the active enrollment, never an old join predating the last departure.
       accepted.group_by { |row| [row['canonical_tournament_id'], row['kind'] == 'removal' ? row['account'] : row['__insertion_user'].downcase] }.map do |key, rows|
         last = rows.max_by { |row| [row['__insertion_time'], row['__id']] }
         next if %w[withdrawal removal].include?(last['kind'])
@@ -281,7 +300,7 @@ module GameRoomTournaments
       accepted.group_by { |row| row['canonical_tournament_id'] }.flat_map do |id, rows|
         ledger = Partnerships.new
         rows.sort_by { |row| [row['__insertion_time'], row['__id']] }.each do |row|
-          ledger.apply(row, organizer: row['__insertion_user'].downcase == @by_id[id]['__insertion_user'].downcase)
+          ledger.apply(@start_draws.fetch(row['__id'], row), organizer: row['__insertion_user'].downcase == @by_id[id]['__insertion_user'].downcase)
         end
         ledger.applied.each { |row_id| @applied_pairings[row_id] = true }
         state = ledger.state
@@ -306,12 +325,71 @@ module GameRoomTournaments
       Digest::SHA256.hexdigest(JSON.generate(Publication::COLUMNS.to_h { |column| [column, row[column]] }))
     end
 
+    # Check only restrictions the edit actually changes. Opening a new
+    # registration window must not invalidate earlier, lawful memberships
+    # when the organizer later edits only the title or notes.
+    def self.edit_members_problem(before, revised, members)
+      limit = JSON.parse(revised['settings_json'])['participant_limit']
+      return :participant_limit_reached if limit && limit != JSON.parse(before['settings_json'])['participant_limit'] && members.size > limit
+      opens, closes = revised.values_at('registration_opens_at', 'registration_closes_at')
+      new_open = opens.positive? && opens != before['registration_opens_at']
+      new_close = closes.positive? && closes != before['registration_closes_at']
+      return unless new_open || new_close
+      organizer = before['__insertion_user'].downcase
+      return :registration_members_outside_window if members.any? do |person|
+        (new_open && person['account'] != organizer && person['joined_at'] < opens) ||
+          (new_close && person['joined_at'] >= closes)
+      end
+      nil
+    end
+
+    def admit_ordered(action, current, settings, ledger, decisions)
+      actor = action['__insertion_user'].downcase
+      key = [actor, action['operation_key']]
+      if decisions.key?(key)
+        (decisions[key] == :full ? @full_seats : @ignored_events)[action['__id']] = true
+      elsif action['kind'] == 'join' && !ledger.active?(actor) &&
+          settings['participant_limit'] && ledger.active_count >= settings['participant_limit']
+        decisions[key] = :full
+        @full_seats[action['__id']] = true
+      else
+        decisions[key] = :received
+        ledger.apply(action, organizer: actor == current['__insertion_user'].downcase)
+      end
+    end
+
+    def apply_start_draw(action, current, settings, ledger)
+      return unless @registry.build(current['game']).team_size(settings['game_options'], player_count: settings['players_per_match']) == 2
+      draw = action.merge('kind'=>'pair_draw', 'account'=>action['__insertion_user'].downcase,
+        'pairing_generation'=>ledger.draw_generation,
+        'amendment_json'=>JSON.generate({'version'=>1, 'seed'=>Digest::SHA256.hexdigest(action['operation_key'])}))
+      ledger.apply(draw, organizer: true)
+      @start_draws[action['__id']] = draw if ledger.applied.last == action['__id']
+    end
+
     def lifecycle(announcements, accepted)
-      @versions, @cancelled, @applied_changes = {}, {}, []
+      @versions, @cancelled, @applied_changes = {}, {}, {}
+      @ignored_events, @full_seats, @start_draws, @ordered_eligible = {}, {}, {}, {}
+      by_tournament = accepted.group_by { |row| row['canonical_tournament_id'] }
       announcements.filter_map do |original|
         current, cancelled = original, false
-        @versions[original['__id']] = [[nil, original]]
-        accepted.select { |row| row['canonical_tournament_id'] == original['__id'] && %w[amendment cancellation].include?(row['kind']) }.sort_by { |row| [row['__insertion_time'], row['__id']] }.each do |action|
+        id = original['__id']
+        settings = JSON.parse(original['settings_json'])
+        policy = settings['registration_policy']
+        ledger, decisions = Partnerships.new, {} if policy
+        @versions[id] = [[nil, original]]
+        rows = by_tournament.fetch(id, [])
+        times = nil
+        rows = rows.select { |row| %w[amendment cancellation].include?(row['kind']) } unless policy
+        rows.sort_by { |row| [row['__insertion_time'], row['__id']] }.each do |action|
+          unless %w[amendment cancellation].include?(action['kind'])
+            @ordered_eligible[action['__id']] = !cancelled && eligible_at?(action, current)
+            next unless @ordered_eligible[action['__id']]
+            # Repeated inserts of a logical action are receipts, not a second
+            # turn in a queue. Only a fresh explicit Join can claim a freed seat.
+            admit_ordered(action, current, settings, ledger, decisions)
+            next
+          end
           next if cancelled || action['publication_generation'] != self.class.publication_generation(current)
           next if action['kind'] != 'cancellation' && TournamentTiming.started?(current,action['__insertion_time'])
           if action['kind'] == 'cancellation'
@@ -319,13 +397,26 @@ module GameRoomTournaments
             @cancelled[original['__id']] = [action['__insertion_time'],action['__id']]
           else
             revised = StrictJson.parse(action['amendment_json'], max_nesting: 8)
+            next_settings = JSON.parse(revised['settings_json'])
+            next unless next_settings['registration_policy'] == policy
             # A manual Start records its instant before the server write.
             # Historical membership is evaluated against the version that
             # existed when each registration was inserted, not this final one.
             next if !TournamentTiming.optional?(revised) && TournamentTiming.started?(revised,action['__insertion_time'])
+            if action['pairing_generation'] == Publication::ENROLLMENT_EDIT
+              next unless ledger
+              times ||= rows.to_h { |r| r.values_at('__id', '__insertion_time') }
+              next if self.class.edit_members_problem(current, revised, ledger.enrollments(times))
+            elsif action['pairing_generation']
+              # One authenticated start commits both the exact roster and any
+              # necessary pair draw. A departure before it invalidates both.
+              next unless ledger && action['pairing_generation'] == ledger.generation
+              apply_start_draw(action, current, settings, ledger)
+            end
+            settings = next_settings
             current = revised.merge(current.slice('__id', '__insertion_time', '__insertion_user', 'alias_ids'))
           end
-          @applied_changes << action['__id']
+          @applied_changes[action['__id']] = true
           @versions[original['__id']] << [[action['__insertion_time'],action['__id']],current]
         end
         original['alias_ids'].each { |id| @by_id[id] = current }

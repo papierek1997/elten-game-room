@@ -16,7 +16,7 @@ original_play = GameRoomSounds.method(:play)
 GameRoomSounds.define_singleton_method(:play) { |_program, cue, **| cues << cue }
 presenter = GameRoomEventPresenter.new(game: -> { game }, repository: -> { repository }, program: -> { program },
   viewer: -> { 'Alice' }, client: -> { nil }, surface_state: -> { {} }, clock: -> { 1000.0 }, covered: -> { covered },
-  speech: ->(text) { spoken << text }, trace: ->(*) {}, history_changed: ->(*) {}, session_changed: -> {})
+  speech: ->(text) { spoken << text }, trace: ->(*) {}, session_changed: -> {})
 begin
   presenter.process_new_events(replay, session: {'__id'=>1}, timer_now: 1000)
   assert_equal([:auction, 1, 1], game.required_decision_key(replay, 'Alice'), 'First auction has no pending decision')

@@ -24,7 +24,7 @@ original_play = GameRoomSounds.method(:play)
 GameRoomSounds.define_singleton_method(:play) { |owner, asset, **| played << [owner, asset] }
 presenter = GameRoomEventPresenter.new(game: -> { game }, repository: -> { repository }, program: -> { program },
   viewer: -> { 'Alice' }, client: -> { nil }, surface_state: -> { {} }, clock: -> { 0.0 }, covered: -> { false },
-  speech: ->(text) { spoken << text }, trace: ->(*) {}, history_changed: ->(*) {}, session_changed: -> {})
+  speech: ->(text) { spoken << text }, trace: ->(*) {}, session_changed: -> {})
 replay = GameRoomGames::Replay.new(players: %w[Alice Bob], state: {}, history: [], accepted_events: [])
 event = {'id'=>1, 'action'=>'auction_closed', 'actor'=>'Alice'}
 begin

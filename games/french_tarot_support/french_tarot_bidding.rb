@@ -86,9 +86,9 @@ module GameRoomGames
       true
     end
 
-    def tarot_bid_score(state, actor, action)
+    def preferred_tarot_bid(state, actor)
       hand = hand_for(state, actor).filter_map { |card| FrenchTarotCards::DECODED[card] }
-      action["choice"] == FrenchTarotBot.bid(hand, bids(state)).to_s ? 1 : 0
+      FrenchTarotBot.bid(hand, bids(state)).to_s
     end
   end
 end

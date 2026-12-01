@@ -5,8 +5,7 @@ require_relative 'rules'
 module GameRoomGames
   using GameRoomLocalization::Translations
 
-  # One configuration form for the future single catalog entry. Only settings
-  # implemented by the corresponding adapter are exposed.
+  # The single Mahjong entry exposes only the selected variant's settings.
   module MahjongOptions
     TABLE_VARIANTS = %w[hong_kong riichi mcr].freeze
     LENGTH_KEYS = {'hong_kong'=>'hong_kong_winds', 'riichi'=>'riichi_winds', 'mcr'=>'mcr_winds'}.freeze

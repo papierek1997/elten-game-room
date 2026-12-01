@@ -56,6 +56,14 @@ new game that has already been announced. Join/leave sounds also use one
 participant projection so that the old screen buffer does not produce a
 spurious departure and re-entry.
 
+Within one session, compare the last **raw** event ID and the durable control
+sequence before presenting a worker snapshot. A rejected move is still a log
+entry, and a replacement or pause need not add a move. An older game view
+cannot ring a turn or drive the realtime client. It may still carry new chat:
+the room's activity cursor advances independently. Read only the unseen tail
+of each ordered log; an unchanged tail is not a reason to skip a current
+timer or seat change. See [the crossed-delivery regression](../test/ui/background_stale_worker_turn_test.rb).
+
 The host bridge does not retain a closure from the old application namespace.
 It is installed once, and managed registrations are removed when the game
 closes. Without an active registration, it reads and plays nothing. ELTEN's

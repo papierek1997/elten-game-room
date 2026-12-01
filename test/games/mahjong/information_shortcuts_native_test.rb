@@ -95,7 +95,15 @@ assert(round.winning_result(0).score.han > round.winning_result(0,include_ura:fa
 first=info_replay(round)
 w=info_key(game,first,'Alice','w')
 assert(w.message.include?('excludes hidden ura-dora'))
-assert(w.message.include?((round.winning_result(0,include_ura:false).payments[0]+1000).to_s))
+base_gain=round.winning_result(0,include_ura:false).payments.fetch(0)
+assert(w.message.include?("Points gained: #{base_gain}."), 'Getting your own deposit back is not a gain over the start of the hand')
+# A second player's accepted deposit is a real gain. It may change the
+# scorer's yaku independently, so compare against that hand's visible value.
+both=GameRoomMahjong::RiichiState.new(points:[29000,29000,30000,30000],starting_points:[30000]*4,
+  levels:[1,1,0,0],waits:[[31],[0],[],[]],sticks:2)
+other_paid=round.with(riichi_state:both)
+with_other=info_key(game,info_replay(other_paid),'Alice','w').message
+assert(with_other.include?("Points gained: #{other_paid.winning_result(0,include_ura:false).payments.fetch(0)+1000}."))
 other_rest=rest.dup
 other_rest.delete(other)
 other_rest << reserve[9]

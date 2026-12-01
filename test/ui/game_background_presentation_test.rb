@@ -38,7 +38,6 @@ begin
   screen.instance_variable_set(:@game_services, {transport: h.transports['Alice']})
   screen.send(:process_new_events, h.replay('Alice'))
   screen.send(:event_presenter).instance_variable_set(:@last_seen_activity_id, 0)
-  screen.instance_variable_set(:@history_index, 7)
   screen.instance_variable_set(:@chat_text, 'Szkic ąż')
   screen.instance_variable_set(:@layout, ForbiddenCoveredLayout.new)
   screen.send(:start_session_runner)
@@ -58,8 +57,11 @@ begin
       assert(sounds.length >= 7, 'Sound effects waited for return')
       assert(spoken.all? { |row| row[2] == Thread.current && row[1] == {stop: false, break_sequence: false} }, 'Speech ran in worker or interrupted reading')
       assert(sounds.all? { |row| row[1] == Thread.current }, 'Audio ran outside the active UI thread')
-      assert(screen.instance_variable_get(:@history_index) == 7, 'Background moved history cursor')
       assert(screen.instance_variable_get(:@chat_text) == 'Szkic ąż', 'Background changed chat draft')
+      applied = screen.instance_variable_get(:@background_timer_data)
+      original = screen.instance_variable_get(:@background_presented_snapshot)
+      assert(original.snapshot.events.equal?(applied.snapshot.events), 'Background UI copied the entire sealed event log')
+      assert(!original.session.equal?(applied.session), 'Background UI adopted worker-owned mutable session data')
 
       # Rematch while still covered: the first new move is not discarded as
       # initial history, and an old/cached foreground replay cannot rewind it.
@@ -83,6 +85,17 @@ begin
   assert([spoken.length, sounds.length] == counts, 'Returning repeated speech or sounds')
   packet = runner.presentation_snapshot
   assert(packet[:replay].history.none? { |entry| entry.kind == :turn }, 'UI mutated worker packet')
+  draft = {'input'=>['first']}
+  client = Object.new
+  client.define_singleton_method(:context_data) { draft }
+  screen.instance_variable_set(:@game_client, client)
+  option_reads = 0
+  meter = TracePoint.new(:call) { |t| option_reads += 1 if t.self.equal?(h.game) && t.method_id == :options_from_json }
+  meter.enable { 20.times { screen.send(:publish_session_view, packet.replay, nil) } }
+  assert(option_reads.zero?, 'Publishing the current UI draft reparsed unchanged game options')
+  draft['input'].first.replace('next')
+  assert(runner.instance_variable_get(:@view)[:local_data] == {'input'=>['first']}, 'An edit changed an already published view')
+  screen.instance_variable_set(:@game_client, nil)
   screen.send(:stop_session_runner)
   assert(EltenAPI::UI.instance_variable_get(:@game_room_presenters).empty?, 'Closed screen retained a presenter')
 
@@ -144,7 +157,8 @@ begin
   timed.send(:event_presenter).instance_variable_set(:@last_seen_event_id, 0)
   timed.send(:event_presenter).instance_variable_set(:@spoken_timer_announcements, {})
   timer_replay = Struct.new(:state).new({phase: :answering, deadline: 120, round: 1, position: 1})
-  timed.instance_variable_set(:@background_timer_data, {session: {}, replay: timer_replay})
+  timer_snapshot = GameRoomSessionContracts::GameSnapshot.new(session: {}, events: [])
+  timed.instance_variable_set(:@background_timer_data, {session: {}, replay: timer_replay, snapshot: timer_snapshot})
   session_time = 114
   clock = Object.new
   clock.define_singleton_method(:now) { |_session| session_time }
@@ -161,7 +175,7 @@ begin
   3.times { timed.send(:present_background_session, snapshot_runner) }
   timed.send(:announce_due_timers, timer_replay, now: session_time)
   assert(timer_speech == ['5 seconds remain.', 'Time is up.'], 'Quiz deadline was lost or repeated on return')
-  aborted = {session: {'__aborted'=>true}}
+  aborted = {session: {'__aborted'=>true}, snapshot: timer_snapshot}
   snapshot_runner.define_singleton_method(:presentation_snapshot) { aborted }
   timed.send(:present_background_session, snapshot_runner)
   assert(timed.instance_variable_get(:@background_timer_data).nil?, 'Aborted quiz retained its countdown')

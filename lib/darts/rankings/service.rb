@@ -17,6 +17,9 @@ module GameRoomDartsRankings
         feedback_requested: ->(key) { feedback_requested?(key) }, on_feedback: ->(value) { confirm_feedback(value) },
         on_progression: ->(value) { update_progression(value) })
       queue ||= GameRoomStatistics::Queue.new(storage: storage, user: user, path: PATH,
+        on_already_acknowledged: ->(payload) {
+          @feedback_lock.synchronize { @feedback_keys.delete(payload['result_key']) } if payload['kind'] == 'darts_result'
+        },
         before_write: -> { check_context!(@flush_token) })
       super(program: program, user: user, storage: storage, store: store, queue: queue, **options)
     end

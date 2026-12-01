@@ -18,8 +18,17 @@ until black.empty?
   raise 'White prefix rejected' unless env.step(action, actor:'Bob') == :ok
 end
 before = Marshal.dump(env.replay)
-chosen = GameRoomBots.choose(game.bot_strategy, actions:env.legal_actions, actor:'Alice',
-  random_source:GameRoomRandom::SeededSource.new(1), game:game, replay:env.replay, context:env.context)
+current=env.replay; board_scores=Hash.new(0)
+calls=TracePoint.new(:call) do |e|
+  if e.defined_class==GameRoomGoPosition.singleton_class && e.method_id==:score
+    board_scores[e.binding.local_variable_get(:state).equal?(current.state) ? :current : :candidate]+=1
+  end
+end
+chosen = calls.enable do
+  GameRoomBots.choose(game.bot_strategy, actions:env.legal_actions, actor:'Alice',
+    random_source:GameRoomRandom::SeededSource.new(1), game:game, replay:current, context:env.context)
+end
+raise "Repeated scoring of unchanged Go board: #{board_scores}" unless board_scores[:current]==1 && board_scores[:candidate]>1
 raise 'Bot passes a lost score instead of claiming neutral area' unless chosen.values_at('x','y') == [4,4]
 raise 'Scoring analysis mutates real replay' unless before == Marshal.dump(env.replay)
 raise 'Chosen improvement rejected' unless env.step(chosen, actor:'Alice') == :ok

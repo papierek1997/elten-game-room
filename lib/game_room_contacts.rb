@@ -18,13 +18,15 @@ module GameRoomContacts
     def snapshot(force: false)
       @lock.synchronize do
         collect
-        if !@user.empty? && !@worker.closed? && !@worker.busy? && @clock.call >= @retry_at &&
-            (force || @forced || @loaded_at == nil || @clock.call - @loaded_at >= TTL)
+        if !@user.empty? && !@worker.closed? && @clock.call >= @retry_at
+          # An explicit refresh can join a TTL read already in flight.
           @forced = true if force
-          GameRoomBackground.admit(@worker) do
-            values = @loader.call
-            raise TypeError, "Invalid contact list" unless values.is_a?(Array)
-            values.each_with_object({}) { |name, set| set[name.to_s.strip.downcase] = true unless name.to_s.strip.empty? }.freeze
+          if (@forced || @loaded_at == nil || @clock.call - @loaded_at >= TTL) && !@worker.busy?
+            GameRoomBackground.admit(@worker) do
+              values = @loader.call
+              raise TypeError, "Invalid contact list" unless values.is_a?(Array)
+              values.each_with_object({}) { |name, set| set[name.to_s.strip.downcase] = true unless name.to_s.strip.empty? }.freeze
+            end
           end
         end
         @forced ? nil : @contacts

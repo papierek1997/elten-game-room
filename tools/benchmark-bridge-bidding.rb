@@ -18,17 +18,30 @@ module BridgeBiddingBenchmark
     commit, status = Open3.capture2e(*command, 'rev-parse', '--verify', '--end-of-options', "#{ref}^{commit}", chdir: root)
     raise "Unknown baseline: #{commit}" unless status.success?
     commit = commit.strip
-    source, status = Open3.capture2e(*command, 'show', "#{commit}:games/bridge/bot.rb", chdir: root)
-    raise source unless status.success?
+    bidder = bidder_at_revision(commit) do |path|
+      source, read = Open3.capture2e(*command, 'show', "#{commit}:#{path}", chdir: root)
+      raise source unless read.success?
+      source
+    end
+    [commit, bidder]
+  end
+
+  def bidder_at_revision(commit)
+    bot = yield('games/bridge/bot.rb')
     namespace = Module.new
     games = Module.new
     games.const_set(:BridgeRules, R)
     namespace.const_set(:GameRoomGames, games)
-    # Use the old strategy in its own namespace, without its play dependency.
-    body = source[/^module GameRoomGames\n.*\z/m]
-    raise 'Unsupported baseline strategy source' unless body
-    namespace.module_eval(body, "bridge-bot-#{commit}.rb")
-    [commit, games.const_get(:BridgeStrategy).const_get(:Bidding)]
+    # Both layouts use the named revision, never the bidder on the worktree.
+    # Do not execute arbitrary require_relative paths from the old strategy.
+    sources = []
+    sources << yield('games/bridge/bidding.rb') if bot.match?(/^\s*Bidding\s*=\s*BridgeBidding\s*$/)
+    (sources << bot).each do |source|
+      body = source[/^module GameRoomGames\r?\n.*\z/m]
+      raise 'Unsupported baseline strategy source' unless body
+      namespace.module_eval(body, "bridge-bidder-#{commit}.rb")
+    end
+    games.const_get(:BridgeStrategy, false).const_get(:Bidding, false)
   end
 
   def auction(hands, dealer, vulnerability, bidders)
@@ -57,11 +70,7 @@ module BridgeBiddingBenchmark
       legal = R.legal_cards(cards.fetch(seat), trick)
       view.merge!('seat'=>actor, 'seat_to_play'=>seat, 'hand'=>cards.fetch(actor),
         'dummy'=>played.empty? && trick.empty? ? nil : cards.fetch(dummy))
-      card = legal.first
-      if legal.size > 1
-        card = STRATEGY::Play.new(view).card(legal)
-        card = GameRoomGames::BridgePlayPlanner.new(view).choose(legal, card) if planner
-      end
+      card = STRATEGY.play_card(legal, view, planner: planner)
       raise 'Evaluator chose an illegal card' unless legal.include?(card)
       cards.fetch(seat).delete(card)
       trick << [seat, card]
@@ -79,7 +88,7 @@ module BridgeBiddingBenchmark
 
   def score(hands, contract, vulnerability, cache, planner:)
     return [0, 0] unless contract
-    key = planner ? contract : [contract.declarer, contract.strain]
+    key = planner ? contract : [contract.declarer, contract.strain, contract.level == 7]
     count = cache[key] ||= tricks(hands, contract, vulnerability, planner: planner)
     points = R.duplicate_score(contract, count, vulnerable: R.vulnerable?(vulnerability, contract.side))
     [contract.side.zero? ? points : -points, count]
@@ -90,7 +99,7 @@ module BridgeBiddingBenchmark
     summary[:contracts] += 1
     summary[:defeated] += 1 if count < contract.tricks_needed
     summary[:undertricks] += [contract.tricks_needed - count, 0].max
-    if R.trick_value(contract.strain, contract.level) >= 100
+    if R.contract_score(contract, contract.tricks_needed, vulnerable: false).trick_score >= 100
       summary[:games] += 1
       summary[:games_made] += 1 if count >= contract.tricks_needed
     end

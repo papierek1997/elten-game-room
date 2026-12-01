@@ -346,6 +346,7 @@ class DuckClientPromptNativeTest
 
   def initial_token(kind)
     return 'You are watching.' unless @viewer == 'Alice'
+    return 'Roll with Enter.' if kind == 'risky_dice'
     return @surface.presentation[:instruction] if @client.local_view&.[](:practice)
     QUESTION_KINDS.include?(kind) ? prompt : GameRoomDuckRacing::ChallengePresentation.description(kind)[1]
   end
@@ -376,7 +377,7 @@ class DuckClientPromptNativeTest
     assert_equal([0, false], calls.first.drop(1), "#{kind}: ordinary focus interrupted the queued instruction")
     text = calls.first.first
     assert(observed[:queue].include?(text), "#{kind}: the initial announcement was removed from the speech queue")
-    name, instruction, mode = GameRoomDuckRacing::ChallengePresentation.description(kind)
+    name, instruction, mode = GameRoomDuckRacing::ChallengePresentation.description(kind, @client.local_view)
     if observer
       assert(text.include?('You are watching.'), "#{kind}: observer status was omitted")
       if instruction.empty?

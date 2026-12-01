@@ -40,6 +40,7 @@ module StatisticsClockRecoveryContract
   registry.define_singleton_method(:ids) { ['quiz'] }
   registry.define_singleton_method(:name) { |_id| 'Quiz' }
   reads, years, ready = [], 0, false
+  current_date = Date.new(2026, 10, 18)
   data = {'visitors' => 1, 'players' => 1, 'started' => 1, 'completed' => 0,
     'games' => [], 'first_day' => 20261018, 'partial' => false}
   Form.clock_driver = lambda do |form|
@@ -75,10 +76,23 @@ module StatisticsClockRecoveryContract
     settle_statistics(form)
     assert(reads.last.key == 'last_7' && period.options[period.index].start_with?('Last 7'),
       'clock recovery lost the selected period identity')
+    current_date = Date.new(2027, 1, 1)
+    year_reads = years
+    period.index = 0
+    period.trigger(:move)
+    settle_statistics(form)
+    assert(reads.last.key == 'today' && reads.last.to_day == 20270101 &&
+      summary.text.include?('2027-01-01 to 2027-01-01') && period.options.include?('2027'),
+      'Selecting Today silently queried the date on which the still-open screen was created')
+    assert(years == year_reads + 1, 'The year list was not refreshed at the New Year boundary')
+    period.index = 1
+    period.trigger(:move)
+    settle_statistics(form)
+    assert(years == year_reads + 1, 'Changing period within a day reloaded all years')
     form.cancel_button.trigger(:press)
   end
   GameRoomStatisticsScreen.new(program: Object.new, registry: registry,
-    today: -> { raise GameRoomNetworkErrors::ClockUnavailable, 'no server sample' unless ready; Date.new(2026, 10, 18) },
+    today: -> { raise GameRoomNetworkErrors::ClockUnavailable, 'no server sample' unless ready; current_date },
     reader: ->(period, _token) { reads << period; data }, years_reader: ->(_token) { years += 1; [2026] }).run
   puts "PASS statistics unavailable-clock recovery: #{@checks} assertions"
 end

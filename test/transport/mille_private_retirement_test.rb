@@ -7,7 +7,7 @@ options = GameRoomGames::MilleBornes::DECK_COUNTS.keys.to_h do |type|
   ["#{type}_cards", type == '100' ? 13 : (type == 'go' ? 1 : 0)]
 end.merge('custom_deck' => true, 'include_safeties' => false, 'recycle_discard' => true)
 h, runners = MillePrivateTest.create(options: options)
-assert(!h.game.send(:distance_finish_impossible?, h.replay('Alice').state), 'retirement fixture cannot reach 1000 miles')
+assert(!h.game.send(:recycled_impasse, h.replay('Alice').state), 'retirement fixture cannot reach 1000 miles')
 70.times do
   h.users.each do |user|
     4.times { MillePrivateTest.tick(h, runners) }

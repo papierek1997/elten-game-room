@@ -1,10 +1,12 @@
 require_relative '../../lib/tournament_marker'
+require_relative '../shared_wins'
 
 module GameRoomGames
   # Round games may remove a seat through the authenticated tournament boundary.
   # Models retain the original roster for result validation and historical actors.
   module RoundTournament
     using GameRoomLocalization::Translations
+    include SharedWins
 
     def tournament_active_players(replay, options:)
       tournament_contenders(replay.state)
@@ -68,8 +70,18 @@ module GameRoomGames
         scores: tournament_round_scores(state))
     end
 
-    def record_tournament_winners(state, winners)
-      state[:winners] = winners.dup if state[:round_tournament]
+    def shared_outcome_winners(replay)
+      replay.state.fetch(:winners, [])
+    end
+
+    def finish_round_match(state, winners, event_id, history)
+      # Tournaments also need the exact roster for a full tie. In an ordinary
+      # game the scalar replay result is sufficient except for a shared win.
+      if state[:round_tournament] || winners.size.between?(2, state[:players].size - 1)
+        state[:winners] = winners.dup
+      end
+      state.merge!(phase: :finished, current_player: nil, winner: winners.one? ? winners.first : nil, draw: !winners.one?)
+      history << finished_result_history(event_id, winners, state[:players])
     end
   end
 end

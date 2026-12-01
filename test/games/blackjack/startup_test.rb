@@ -26,7 +26,7 @@ module BlackjackStartupChecks
     presenter = GameRoomEventPresenter.new(game: -> { game }, repository: -> { repository },
       program: -> { QuietProgram.new }, viewer: -> { actor }, client: -> {}, surface_state: -> { {} },
       clock: -> { 0 }, covered: -> { false }, speech: ->(_text) {}, trace: ->(*_args) {},
-      history_changed: -> {}, session_changed: -> {})
+      session_changed: -> {})
     presenter.__send__(:present_required_decision, nil, replay)
     raise "Missing replay must not request a decision" unless game.required_decision_key(nil, actor).nil?
     puts "Blackjack startup: real first decision accepts a missing previous replay"

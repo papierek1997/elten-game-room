@@ -44,8 +44,17 @@ module GameRoomCashAuction
     def revised?(state); revised_options?(state[:options]); end
     def percentage_chests?(state); (3..CURRENT_VERSION).include?(state[:options]['auction_rules_version']); end
     def percentage_penalty?(options); (5..CURRENT_VERSION).include?(options['auction_rules_version']); end
-    def opening_bid_minimum(state)
-      state[:leader].nil? && (6..CURRENT_VERSION).include?(state[:options]['auction_rules_version']) ? state[:options]['ante'] : 0
+    def ante_opening?(options); (6..CURRENT_VERSION).include?(options['auction_rules_version']); end
+    def opening_bid_minimum(state); state[:leader].nil? && ante_opening?(state[:options]) ? state[:options]['ante'] : 0; end
+
+    def can_bid?(state, seat)
+      return false unless state[:phase] == :auction && active?(state, seat) && !state[:passed][seat] && state[:cash][seat].positive?
+      maximum = state[:contributions][seat] + state[:cash][seat]
+      maximum >= opening_bid_minimum(state) && (!revised?(state) || maximum > state[:highest])
+    end
+
+    def has_auction_action?(state, seat)
+      can_bid?(state, seat) || (state[:phase] == :auction && active?(state, seat) && !state[:passed][seat] && !revised?(state) && state[:leader] != seat)
     end
     def inactivity_penalty(state, seat)
       cash = state[:cash][seat]

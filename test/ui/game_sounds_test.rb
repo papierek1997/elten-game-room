@@ -86,7 +86,21 @@ assert(cue("cat_head_tail", cht_bank, playing, cht_after, repository, viewer) ==
   after.history.last.value = ["Bob"]
   assert(cue(game_id, event, playing, after, repository, viewer) == [sounds.last, "lose1"], "#{game_id} round loser sound")
   assert(cue(game_id, event, playing, after, repository, "Observer") == sounds.last, "observer receives a result meant for players")
+  earlier = playing.dup
+  earlier.state = {units:{'Bob'=>['Bob'],viewer=>[viewer]},eliminated:{viewer=>true}}
+  assert(cue(game_id,event,earlier,after,repository,viewer)==sounds.last,"#{game_id}: a previously eliminated player lost the next round")
+  active = playing.dup
+  active.state = earlier.state.merge(eliminated:{})
+  after.state = earlier.state
+  assert(cue(game_id,event,active,after,repository,viewer)==[sounds.last,'lose1'],"#{game_id}: omitted the last round actually played")
 end
+uno_last = {'id'=>8001,'actor'=>'Bob','action'=>'play','value'=>'R4'}
+uno_after = playing.dup
+uno_after.history=[History.new(event_id:8001,kind: :round_result,actor:'Bob')]
+already_out = playing.dup
+already_out.state={eliminated:{viewer=>true}}
+assert(cue('uno',uno_last,already_out,uno_after,repository,viewer)=='play','UNO: personal result after elimination')
+assert(cue('uno',uno_last,playing,uno_after,repository,viewer)==%w[play lose1],'UNO: actual player missed her result')
 assert(cue("spades", { "id" => 1, "action" => "deal" }, playing, playing, repository, viewer) == "shuffle", "Spades did not shuffle on a deal")
 assert(cue("spades", { "id" => 2, "action" => "play", "value" => "AS" }, playing, playing, repository, viewer) == ["play", "draw2"], "Spades trump did not layer draw2 over the card sound")
 assert(cue("spades", { "id" => 3, "action" => "play", "value" => "AH" }, playing, playing, repository, viewer) == "play", "ordinary Spades card did not use play")
@@ -110,6 +124,15 @@ assert(cue("ninety_nine", { "id" => 6, "actor" => "Bob", "action" => "play", "va
 after_100 = Replay.new(players: [viewer, "Bob"], winner: nil, draw: false, state: { total: 100, eliminated: { viewer => false, "Bob" => false } }, history: [])
 assert(cue("ninety_nine", { "id" => 7, "actor" => viewer, "action" => "play", "value" => "02C|normal" }, before_98, after_100, repository, viewer) == ["play", "lose1"], "the viewer exceeding 99 lost one of its sounds")
 assert(cue("ninety_nine", { "id" => 8, "actor" => "Bob", "action" => "play", "value" => "02C|normal" }, before_98, after_100, repository, viewer) == ["play", "win1"], "an opponent exceeding 99 lost one of its sounds")
+earlier_out = Replay.new(players: [viewer,'Bob','Carol'],draw:false,history:[],
+  state:{total:98,eliminated:{viewer=>false,'Bob'=>false,'Carol'=>true}})
+['Watcher','Carol'].each do |listener|
+  [[after_99,'0AC|one'],[after_100,'02C|normal']].each do |after,card|
+    after = Replay.new(players:earlier_out.players,draw:false,history:[],state:earlier_out.state.merge(total:after.state[:total]))
+    sound = cue('ninety_nine',{'id'=>8,'actor'=>viewer,'action'=>'play_draw','value'=>card},earlier_out,after,repository,listener)
+    assert(sound == %w[play draw],"Non-playing listener #{listener} heard an individual result: #{sound.inspect}")
+  end
+end
 
 three_active = Replay.new(players: [viewer, "Bob", "Carol"], winner: nil, draw: false, state: { total: 10, eliminated: { viewer => false, "Bob" => false, "Carol" => false } }, history: [])
 assert(cue("ninety_nine", { "id" => 9, "action" => "play", "value" => "04C|normal" }, three_active, three_active, repository, viewer) == ["play", "reverse3"], "a Ninety-Nine direction change lost one of its sounds")

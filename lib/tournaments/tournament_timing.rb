@@ -55,7 +55,7 @@ module GameRoomTournaments
       opening && now >= opening && !registration_closed?(row, now)
     end
 
-    def validate!(row, value)
+    def validate!(row, value, recorded: false)
       data = Publication::Data
       unless value.is_a?(Hash) && (value.keys - ['daily_hours']).sort == %w[deadline_at starts_at windows] &&
           %w[starts_at deadline_at].all? { |key| data.integer?(value[key]) } && value['windows'].is_a?(Array)
@@ -64,6 +64,11 @@ module GameRoomTournaments
       opening, closing = row.values_at('registration_opens_at', 'registration_closes_at')
       raise Publication::Invalid, :invalid_registration_time unless data.integer?(opening) && data.integer?(closing)
       start = value['starts_at']
+      # On publication the end is exclusive: equality leaves no playable instant.
+      # Never invalidate the history of a tournament published before this check.
+      if !recorded && start.positive? && value['deadline_at'].positive? && value['deadline_at'] <= start
+        raise Publication::Invalid, :deadline_before_start
+      end
       raise Publication::Invalid, :invalid_registration_time if opening > 0 && closing > 0 && closing < opening
       raise Publication::Invalid, :registration_after_start if start > 0 && (opening > start || closing > start)
       validate_daily_hours!(value['daily_hours']) if value.key?('daily_hours')

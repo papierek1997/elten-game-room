@@ -33,6 +33,8 @@ class GameRoomLiveSessionStore
           lifecycle.call(record, "options_changed") if option_changes.include?(record.sequence)
         elsif record.packet["kind"] == "room_activity"
           activity_record(record, ledger: ledger)
+        elsif record.packet['kind'] == 'room_departure'
+          lifecycle.call(record, 'left').merge('subject'=>record.packet['data']['subject'], '__confirmed_departure'=>true)
         elsif record.packet['kind']=='room_voice' && record.packet.dig('data','operation')=='publish'
           lifecycle.call(record,'voice_started')
         elsif record.packet["kind"] == "room_role" && record.packet.dig("data", "subject")
@@ -143,13 +145,7 @@ class GameRoomLiveSessionStore
         project_game_record(record,session_id:session_id,game_record:action_game_record,ledger:ledger,
           progress:progress,expansions:expansions,previous:previous_expansions)
       end
-      combined = (incremental ? cached[:events] : imported) + current
-      # A normal append has increasing native event IDs. Imported historical
-      # shapes retain the old explicit ordering when that condition is absent.
-      combined.sort_by! { |row| row['__id'].to_i } unless incremental &&
-        (current.empty? || cached[:events].empty? || cached[:events].last['__id'].to_i < current.first['__id'].to_i)
-      events = GameRoomSnapshot::Log.from_owned(combined,
-        previous: same_source ? cached[:events] : nil)
+      events = projected_event_log(current, imported, same_source && cached[:events], incremental)
       if events.retained_bytes + expansions.length * 128 <= GAME_PROJECTION_BYTES
         projection = {source: source, native: native, identity: identity, generation: generation,
           ledger: ledger, events: events, expansions: expansions, records: records.freeze,
@@ -168,6 +164,17 @@ class GameRoomLiveSessionStore
         @mutex.synchronize { room.game_projection = nil if @rooms[table_id].equal?(room) && room.record_generation == generation }
       end
       read_only ? events : GameRoomSnapshot.copy(Array.new(events))
+    end
+
+    # Only an authenticated native append owns its prefix. Restored or
+    # corrected records must still be ordered and checked against the old log.
+    private def projected_event_log(current, imported, previous, incremental)
+      if incremental && (current.empty? || previous.empty? || previous.last['__id'].to_i < current.first['__id'].to_i)
+        return GameRoomSnapshot::EventLog.append_owned(previous, current)
+      end
+      combined = (incremental ? previous : imported) + current
+      combined.sort_by! { |row| row['__id'].to_i }
+      GameRoomSnapshot::EventLog.from_owned(combined, previous: previous)
     end
 
     private def archive_projection_events(session, session_id, table_id, game_record)
@@ -305,7 +312,7 @@ class GameRoomLiveSessionStore
       members = connected_users(table_id)
       row["player_count"] = (members - observer_users(table_id, members: members)).length + row["bot_count"].to_i
       row["status"] = "waiting" if row["status"].to_s.empty?
-      latest = records_for(table_id).reverse.find { |record| record.packet["kind"] == "game_started" }
+      latest = latest_game_start_record(table_id)
       latest_id = latest&.packet&.dig("data", "session_id")
       row["status"] = "waiting" if latest_id && game_aborted?(table_id, latest_id)
       row["player_count"] = latest.packet.dig("data", "players").to_a.length if latest && row["status"] == "playing"
@@ -331,7 +338,7 @@ class GameRoomLiveSessionStore
       voice_ledger = nil
       records.each do |record|
         case record.packet["kind"].to_s
-        when 'room_activity'
+        when 'room_activity', 'room_departure'
           row['voice']=GameRoomTableVoice.after_departure(row['voice'],record)
         when "room_created"
           data = record.packet["data"].to_h
@@ -479,7 +486,7 @@ class GameRoomLiveSessionStore
       session['__game_started_at'] = archived_start_time(data, archive) if archive
       session['__server_random'] = data['server_random'] if data.key?('server_random')
       session['__private_cards'] = data['private_cards'] if data.key?('private_cards')
-      boundaries = apply_game_boundaries(session, record.table_id, id)
+      boundaries = apply_game_boundaries(session, record.table_id, id, ledger)
       presence, previous = nil, nil
       boundaries.each do |item|
         value = GameRoomTournamentPresence.transition(item.packet['data'], players: initial,
@@ -504,10 +511,14 @@ class GameRoomLiveSessionStore
       end
     end
 
-    def apply_game_boundaries(session, table_id, id)
+    def apply_game_boundaries(session, table_id, id, ledger)
       boundaries = records_for(table_id).select do |item|
         item.packet['kind'] == 'game_boundary' && item.packet.dig('data', 'session_id') == id
       end
+      # A seat/host change or pause can advance with no new move. Their
+      # verified stack numbers, unlike digests or message IDs, order UI views.
+      control_sequence = ledger.complete ? ledger.anchor&.fetch('seq').to_i : 0
+      session['__presentation_control_sequence'] = [control_sequence, boundaries.last&.sequence.to_i].max
       session['__game_boundary'] = boundaries.last&.message_id.to_s
       session['__round_pause'] = true if session['__frozen'] && boundaries.last&.packet&.dig('data', 'round_pause')
       session['__game_revision'] = records_for(table_id).reverse.find do |item|

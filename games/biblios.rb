@@ -273,6 +273,14 @@ module GameRoomGames
       state[:players].to_h { |player| [player, victory_points(state, player)] }
     end
 
+    # Biblios has no cross-match small points. Places within the match use
+    # its actual library tiebreakers, including gold and card letters.
+    def tournament_shared_leaders_result(replay, options:)
+      outcome = super
+      groups = final_places(replay.state)
+      outcome.merge(winners: groups.one? ? [] : groups.first, draw: groups.one?, places: groups)
+    end
+
     def shortcut_features
       [:turn, :scores, :bidding]
     end
@@ -952,8 +960,7 @@ module GameRoomGames
     end
 
     def conclude_game(state, event_id, history)
-      best = state[:players].map { |player| final_key(state, player) }.max
-      winners = state[:players].select { |player| final_key(state, player) == best }
+      winners = final_places(state).first
       state[:winner] = winners.one? ? winners.first : nil
       state[:tie] = winners.length > 1
       state[:phase] = :finished
@@ -972,6 +979,11 @@ module GameRoomGames
         key << -letter_rank(state, player, category)
       end
       key
+    end
+
+    def final_places(state)
+      state.fetch(:players).group_by { |player| final_key(state, player) }.
+        sort_by(&:first).reverse.map(&:last)
     end
 
     def total_of(cards, category)
@@ -1112,7 +1124,7 @@ module GameRoomGames
       GameSurfaces::PacketCardSpec.new(
         id: "biblios_payment", default_sort: default_hand_sort, sort_modes: hand_sort_modes, header: payment_header(state), cards: cards,
         action_name: "pay", allow_packet: true, empty_label: _("You have nothing to pay with"),
-        hand_order: available + [DECLINE], hand_epoch: "#{viewer}:#{state[:pointer]}"
+        hand_order: available + [DECLINE], hand_epoch: "#{viewer}:#{state[:pointer]}", standalone_ids: [DECLINE]
       )
     end
 
@@ -1283,6 +1295,7 @@ module GameRoomGames
     end
 
     def auction_text(state)
+      return _("There is no auction in progress.") if state[:phase] == :finished
       return _("The Auction pile holds %{count} cards.") % { count: state[:auction].length } if state[:card] == nil
 
       passed = state[:passed].map { |player| participant_name(player) }
@@ -1293,7 +1306,7 @@ module GameRoomGames
     end
 
     def scores_text(state, sorted: false)
-      players = sorted ? score_announcement_order(state[:players], state[:players].to_h { |p| [p, victory_points(state, p)] }) : state[:players]
+      players = sorted ? final_places(state).flatten(1) : state[:players]
       values = players.map do |player|
         _("%{player}: %{score}") % { player: participant_name(player), score: victory_points(state, player) }
       end

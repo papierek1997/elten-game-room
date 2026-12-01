@@ -21,6 +21,8 @@ class DartsNativeSettingsProgram
   end
   def manage(resource); resource; end
   def release(resource); resource; end
+  private
+  def game_room_sound_volume(_name); 0.2; end
 end
 
 driver = DuckChallengeNativeDriver.new
@@ -45,9 +47,9 @@ withdrawn, publish_prompt = 0, 0
 outcome = GameRoomDarts::Settings.new({}, program:program, withdraw:-> { withdrawn += 1; true },
   confirm_withdraw:-> { true }, confirm_publish:-> { publish_prompt += 1; true }, notify:->(_text) {}).wait
 assert(outcome.values == {'locator_sound'=>'bright', 'public_rankings'=>true,
-  'unlocked_difficulty'=>'hard', 'unlocked_account'=>'',
   'private_records_in_history'=>true, 'mouse_input'=>false} && outcome.publish_saved,
   'The native save did not preserve sound and publication selections')
 assert(withdrawn == 1 && publish_prompt == 1, 'The native settings repeated or lost an account operation')
 assert(program.sounds.length == 1 && program.sounds.first.closed, 'Native preview leaked after closing settings')
+assert(program.sounds.first.volume==0.2, 'The aiming preview ignored the sound level used while playing')
 puts 'PASS native Darts settings: actual controls, saved values, separate account actions and preview cleanup'

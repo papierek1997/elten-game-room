@@ -3,7 +3,7 @@ require_relative "context_help"
 require_relative "table_activity_repository"
 
 require_relative "game_room_localization"
-require_relative "table_voice_protocol"
+require_relative "table_voice_membership"
 require_relative "game_room_key_modifiers"
 
 module GameRoomLayout
@@ -19,22 +19,16 @@ module GameRoomLayout
   # Native Conference updates its local state asynchronously. Resolve the label
   # when this control is read/focused, without a table refresh or network poll.
   module VoiceButton
+    attr_writer :voice_membership
+    def voice_membership
+      @voice_membership ||= GameRoomTableVoiceMembership.new(conference:(Conference if defined?(Conference)))
+    end
     def voice_table=(table)
-      previous=@voice_table
-      @connected_voice=nil unless previous && previous['__id']==table['__id']
-      conference=Conference if defined?(Conference)
-      if previous && GameRoomTableVoice.connected?(previous['voice'],conference)
-        @connected_voice=previous['voice']
-      end
+      voice_membership.observe(@voice_table) if @voice_table
       @voice_table=table
     end
     def voice_table
-      conference=Conference if defined?(Conference)
-      if @voice_table && GameRoomTableVoice.connected?(@connected_voice,conference)
-        @voice_table.merge('voice'=>@connected_voice)
-      else
-        @voice_table
-      end
+      voice_membership.context(@voice_table) if @voice_table
     end
     def label
       GameRoomLayout.voice_button_label(voice_table || {})
@@ -174,7 +168,7 @@ module GameRoomLayout
       history_index: nil, users_index: 0,
       focus_location: nil, previous_surface_identity: nil,
       users_header: "", chat_text: "", chat_index: 0, chat_check: 0,
-      chat_control: nil, phase: :active, own_table: false
+      chat_control: nil, phase: :active, own_table: false, final_status: nil
     )
       @surface_identity = previous_surface_identity
       @history_items = []
@@ -202,7 +196,7 @@ module GameRoomLayout
       update(
         view_spec: view_spec, surface_state: surface_state,
         history_items: history_items, user_items: user_items, users_header: users_header,
-        phase: phase, own_table: own_table, focus_location: focus_location,
+        phase: phase, own_table: own_table, final_status: final_status, focus_location: focus_location,
         history_index: history_index, users_index: users_index
       )
     end
@@ -251,7 +245,7 @@ module GameRoomLayout
     end
 
     def update(view_spec:, history_items:, user_items:, users_header:,
-      phase: :active, own_table: false, surface_state: nil, focus_location: nil,
+      phase: :active, own_table: false, final_status: nil, surface_state: nil, focus_location: nil,
       history_index: nil, users_index: nil, reset_surface: false, new_game: false)
       raise ArgumentError, "a game screen requires a view specification" if !view_spec.is_a?(ViewSpec)
       previous_decision_key = @view_spec&.decision_focus_key
@@ -307,10 +301,11 @@ module GameRoomLayout
       @restart_button.label = text_or_default(view_spec.restart_label, _("Restart game"))
       waiting_text = phase == :finished ? _("Waiting for a new game to start") : _("Waiting for the game to start")
       waiting_text = view_spec.finished_text if phase == :finished && view_spec.finished_text != nil
+      waiting_text = final_status if phase == :finished && final_status
       @waiting_status.options = [waiting_text] if @waiting_status.options != [waiting_text]
       @waiting_status.index = 0
       reconcile_status_command_buttons(view_spec.status_commands)
-      status_fields = phase_status_fields(view_spec, phase, own_table)
+      status_fields = phase_status_fields(view_spec, phase, own_table && !final_status)
       game_fields = @surface == nil ? [] : @surface.fields
       location = decision_focus_location(view_spec, location, game_fields, phase, new_game, previous_decision_key)
       trailing_fields = @surface.respond_to?(:fields_for_parts) ? @surface.fields_for_parts(view_spec.trailing_parts) : []

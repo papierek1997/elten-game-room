@@ -57,9 +57,22 @@ module GameRoomTyping
     def display_buffer
       # Native focus/navigation reads this text; keep raw cells only in the
       # engine buffer, where braille validation and deletion need them.
-      text = braille? ? partial_braille_text(@buffer).to_s : @buffer
-      @own_text ? @written_text + text : text
+      braille = braille?
+      return @buffer unless braille || @own_text
+      if @display_text && @display_cells == @buffer && @display_table == @table &&
+          @display_braille == braille && @display_prefix_size == @written_text.bytesize
+        return @display_text
+      end
+      text = braille ? partial_braille_text(@buffer) : @buffer
+      # Retry an unavailable provider; an unfinished/correctly undefined cell
+      # sequence, on the other hand, has a stable presentable translation.
+      return @written_text.dup if text.nil?
+      @display_cells, @display_table, @display_braille = @buffer.dup, @table, braille
+      @display_prefix_size = @written_text.bytesize
+      @display_text = (@own_text ? @written_text + text : text).freeze
     end
+
+    def completed_writing; @written_text.dup if @own_text && !@multiplayer; end
 
     def echo_text(text, character:)
       return text unless braille?
@@ -218,8 +231,10 @@ module GameRoomTyping
       @paused = true
     end
 
-    def restore(data)
+    def restore(data, written_text: nil)
       raise ArgumentError, _('Invalid typing checkpoint') unless Checkpoint.valid?(data, variant: @options['variant'], seed: @seed)
+      @written_text = written_text.dup if written_text && @own_text && !@multiplayer
+      @display_text = nil
       @pause_snapshot = Marshal.load(Marshal.dump(data))
       @paused = true
     end

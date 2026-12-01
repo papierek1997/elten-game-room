@@ -11,7 +11,7 @@
           "en": "Two to eight players build several domino chains, called trains. Try to empty your hand: tiles left over when a round ends give you penalty points."
         },
         {
-          "en": "Rounds continue until only one player remains. Anyone whose score reaches 100 is eliminated."
+          "en": "Rounds continue until only one player remains. You are eliminated when your score reaches the agreed limit (100 by default)."
         }
       ]
     },
@@ -163,7 +163,7 @@
           "en": "- The 0–0 tile is always worth ten points."
         },
         {
-          "en": "After scoring, players with at least 100 points are eliminated. The last survivor wins. If everyone remaining reaches the limit together, the lowest score wins; equal lowest scores share victory. Press S to hear the scores."
+          "en": "After scoring, players who have reached the limit are eliminated. The last survivor wins. If everyone remaining reaches the limit together, the lowest score wins; equal lowest scores share victory. Press S to hear the scores."
         }
       ]
     },

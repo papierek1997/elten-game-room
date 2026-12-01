@@ -8,6 +8,8 @@ module GameRoomBilliards
     CAROMS = %w[carom one_cushion three_cushion].freeze
     TELEMETRY = %w[ten straight one_pocket bank_short bank_full cutthroat blackball english carom one_cushion three_cushion pyramid].freeze
 
+    def self.pockets_for?(discipline); !CAROMS.include?(discipline); end
+
     def initialize(pockets: nil, discipline: 'practice')
       @discipline = discipline
       @width, @height, @radius, @mass = 2.54, 1.27, 0.028575, 0.17
@@ -22,7 +24,7 @@ module GameRoomBilliards
         @corner_outer, @side_outer, @jaw_depth = 0.0615, 0.0515, 0.05
         @corner_depth, @side_depth, @side_capture = 0.05, 0.04, 0.0515
       end
-      pockets = !CAROMS.include?(discipline) if pockets.nil?
+      pockets = self.class.pockets_for?(discipline) if pockets.nil?
       @pockets = pockets ? [[0.0, 0.0], [@width / 2, 0.0], [@width, 0.0],
         [0.0, @height], [@width / 2, @height], [@width, @height]] : []
       @rails = []
@@ -127,9 +129,12 @@ module GameRoomBilliards
       candidates = [[ax, ay], [bx, by]].filter_map { |cx, cy| ray_circle(x, y, dx, dy, cx, cy, radius) }
       velocity = dx * nx + dy * ny
       if velocity.abs > 1e-10
-        [-radius, radius].each do |offset|
-          distance = (offset - (x - ax) * nx - (y - ay) * ny) / velocity
-          next if distance < 0
+        # The outward face is an exit, not a hit. In particular a ball
+        # touching a cushion may be aimed back into the playing area.
+        offset = velocity.positive? ? -radius : radius
+        distance = (offset - (x - ax) * nx - (y - ay) * ny) / velocity
+        if distance >= -1e-10
+          distance = [distance, 0.0].max
           projection = (x + distance * dx - ax) * tx + (y + distance * dy - ay) * ty
           candidates << distance if projection.between?(0.0, length)
         end

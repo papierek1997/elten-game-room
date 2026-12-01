@@ -66,7 +66,10 @@ module WarHistoricalSummaryTest
     end
     replay = room.replay('Alice')
     assert(replay.state[:last_battle].actor == 'Alice', 'the seeded war was not won by Alice')
-    original = summary(game, replay, 'Alice')
+    scans = 0
+    meter = TracePoint.new(:call) { |t| scans += 1 if t.self.equal?(game) && t.method_id == :history_entries_for_display }
+    original = meter.enable { summary(game, replay, 'Alice') }
+    assert(scans.zero?, 'One battle summary requested the entire formatted history')
     assert(original.include?("Your opponent's hidden cards: queen of diamonds.") && original.include?('Your hidden cards: 9 of clubs.'),
       "the private-view winner narration was lost: #{original}")
     summaries = replace_twice(room)

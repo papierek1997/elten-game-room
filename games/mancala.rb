@@ -14,7 +14,18 @@ module GameRoomGames
     TOTAL = SIDE * 2
     STONE_CHOICES = (2..8).to_a.freeze
     IDLE_LIMIT = 120
-    RELAY_LIMIT = 200
+    RELAY_CHECKPOINT = 201
+    # Oware and Ayoayo skip both stores and never sow back into the origin.
+    # Kalah skips only the opponent's store, even on a second lap.
+    PIT_ROUTES = Array.new(TOTAL) do |origin|
+      (1...TOTAL).map { |step| (origin + step) % TOTAL }.reject { |pit| pit % SIDE == PITS }.freeze
+    end.freeze
+    KALAH_ROUTES = Array.new(2) do |side|
+      other_store = (1 - side) * SIDE + PITS
+      Array.new(TOTAL) do |origin|
+        (1..TOTAL).map { |step| (origin + step) % TOTAL }.reject { |pit| pit == other_store }.freeze
+      end.freeze
+    end.freeze
     LEVELS = {
       "calm" => { depth: 2, nodes: 3_000 },
       "steady" => { depth: 4, nodes: 12_000 },
@@ -101,6 +112,20 @@ module GameRoomGames
         OptionDefinition.new(key: "capture", label: _("Capture from an empty pit"), kind: :boolean, default: true,
           visible_if: ->(values) { values["variant"] == "kalah" })
       ]
+    end
+
+    def normalize_options(values)
+      options = super
+      if options["variant"] == "ayoayo" && values.is_a?(Hash) && option_source_value(values, "ayoayo_complete_relay") == true
+        options["ayoayo_complete_relay"] = true
+      end
+      options
+    end
+
+    def new_game_options(values)
+      options = super
+      options["ayoayo_complete_relay"] = true if options["variant"] == "ayoayo"
+      options
     end
 
     def options_error(options, player_count: nil)
@@ -234,25 +259,17 @@ module GameRoomGames
     end
 
     def describe_event(event, repository, replay, viewer)
-      event_id = repository.event_id(event)
-      entries = history_entries_for_display(replay, viewer).select { |entry| entry.event_id.to_i == event_id.to_i }
-      entries.empty? ? nil : entries.map(&:text)
+      event_id = repository.event_id(event).to_i
+      side = side_of(replay.state, viewer) || 0
+      lines = replay.history.filter_map do |entry|
+        display_history_entry(entry, side).text if entry.event_id.to_i == event_id
+      end
+      lines unless lines.empty?
     end
 
     def history_entries_for_display(replay, viewer, surface_state: {})
       view_side = side_of(replay.state, viewer) || 0
-      replay.history.map do |item|
-        next item unless item.kind == :sow && item.value.is_a?(Hash)
-        own = side_of(replay.state, item.actor) == view_side
-        pit = item.value.fetch("pit")
-        field = own ? field_label(pit, 0) : field_label(PITS - 1 - pit, 1)
-        displayed = item.dup
-        displayed.field = field
-        displayed.text = _("%{player} sows %{seeds} from %{pit}.") % {
-          player: participant_name(item.actor), seeds: seed_count(item.value.fetch("seeds")), pit: field
-        }
-        displayed
-      end
+      replay.history.map { |item| display_history_entry(item, view_side) }
     end
 
     def bot_search_key(replay, actor)
@@ -287,6 +304,18 @@ module GameRoomGames
 
     private
 
+    def display_history_entry(item, view_side)
+      return item unless item.kind == :sow && item.value.is_a?(Hash)
+      pit = item.value.fetch("pit")
+      field = item.value.fetch("side") == view_side ? field_label(pit, 0) : field_label(PITS - 1 - pit, 1)
+      item.dup.tap do |displayed|
+        displayed.field = field
+        displayed.text = _("%{player} sows %{seeds} from %{pit}.") % {
+          player: participant_name(item.actor), seeds: seed_count(item.value.fetch("seeds")), pit: field
+        }
+      end
+    end
+
     def initial_state(players, options)
       seeds = options["stones"].to_i
       pits = Array.new(TOTAL) { |index| (index % SIDE) == PITS ? 0 : seeds }
@@ -309,7 +338,7 @@ module GameRoomGames
       history << entry("sow:#{event_id}", _("%{player} sows %{seeds} from %{pit}.") % {
         player: participant_name(actor), seeds: seed_count(seeds), pit: field_label(pit, 0)
       }, event_id, actor, :sow)
-      history.last.value = { "pit" => pit, "seeds" => seeds }
+      history.last.value = { "side" => side, "pit" => pit, "seeds" => seeds }
       taken = harvest(state[:pits], state, side, landing)
       if taken.positive?
         state[:pits][store_index(side)] += taken
@@ -334,34 +363,53 @@ module GameRoomGames
 
     def scatter(pits, state, side, pit)
       cursor = side * SIDE + pit
-      laps = 0
+      return sow_along(pits, cursor, KALAH_ROUTES[side][cursor]) if kalah?(state)
+      return sow_along(pits, cursor, PIT_ROUTES[cursor]) unless relay?(state)
+
+      RELAY_CHECKPOINT.times do
+        cursor = sow_along(pits, cursor, PIT_ROUTES[cursor])
+        return cursor if pits[cursor] == 1
+      end
+      # Do not reinterpret a saved game or an already published match.
+      return cursor unless state[:options]["ayoayo_complete_relay"]
+      finish_long_relay(pits, cursor)
+    end
+
+    def sow_along(pits, origin, route)
+      seeds = pits[origin]
+      pits[origin] = 0
+      if seeds >= route.size
+        laps = seeds / route.size
+        route.each { |pit| pits[pit] += laps }
+        seeds %= route.size
+      end
+      seeds.times { |step| pits[route[step]] += 1 }
+      route[seeds - 1]
+    end
+
+    # An Ayoayo move can actually cycle. Compare both the pit to be picked up
+    # and the board, keeping two snapshots rather than a set of every lap.
+    # Only a proven cycle falls back to the original deterministic handoff.
+    def finish_long_relay(pits, cursor)
+      fallback = anchor = pits.dup
+      fallback_cursor = anchor_cursor = cursor
+      window = 1
+      steps = 0
       loop do
-        cursor = sow_once(pits, state, side, cursor)
-        laps += 1
-        break if !relay?(state) || pits[cursor] < 2 || laps > RELAY_LIMIT
+        cursor = sow_along(pits, cursor, PIT_ROUTES[cursor])
+        return cursor if pits[cursor] == 1
+        if cursor == anchor_cursor && pits == anchor
+          pits.replace(fallback)
+          return fallback_cursor
+        end
+        steps += 1
+        if steps == window
+          anchor = pits.dup
+          anchor_cursor = cursor
+          window *= 2
+          steps = 0
+        end
       end
-      cursor
-    end
-
-    def sow_once(pits, state, side, origin)
-      cursor = origin
-      seeds = pits[cursor]
-      pits[cursor] = 0
-      while seeds.positive?
-        cursor = (cursor + 1) % TOTAL
-        next if skipped?(state, side, cursor, origin)
-
-        pits[cursor] += 1
-        seeds -= 1
-      end
-      cursor
-    end
-
-    def skipped?(state, side, cursor, origin)
-      return true if cursor == store_index(1 - side)
-      return false if kalah?(state)
-
-      cursor == store_index(side) || cursor == origin
     end
 
     def harvest(pits, state, side, landing)

@@ -1,10 +1,12 @@
 require 'fileutils'
 require_relative 'document'
+require_relative '../game_content'
 
 module GameRoomRecordings
   # The directory, not an index of arbitrary external paths, owns the library.
   # All methods touching paths/files run on a finite background task.
   class Library
+    class AccountChanged < Unavailable; end
     attr_reader :account
     def initialize(program, account:, current_account:)
       @program,@account,@current_account=program,account.to_s.downcase,current_account
@@ -27,11 +29,11 @@ module GameRoomRecordings
         begin
           meta=description(path)
           meta.merge('filename'=>name,'kind'=>File.extname(name).downcase=='.txt' ? 'text' : 'audio')
-        rescue Invalid,JSON::ParserError,ArgumentError,EncodingError
-          {'filename'=>name,'kind'=>'damaged','title'=>name,'recorded_at'=>File.mtime(path).to_i,'players'=>[]}
+        rescue Invalid,JSON::ParserError,ArgumentError,EncodingError,Errno::EACCES
+          {'filename'=>name,'kind'=>'damaged','title'=>name,'recorded_at'=>safe_file!(path).mtime.to_i,'players'=>[]}
         end
-      rescue Errno::ENOENT
-        nil # A manual removal during the scan is just a missing library file.
+      rescue Errno::ENOENT,Errno::EACCES,Invalid
+        nil # Ignore vanished, linked or non-file entries; keep the rest of the library usable.
       end.sort_by { |row| [-row['recorded_at'],row['filename']] }
     end
 
@@ -57,8 +59,9 @@ module GameRoomRecordings
       size=safe_file!(path).size
       raise Invalid,'The recording is too large' if size>Document::MAX_BYTES
       bytes=File.binread(path)
-      File.extname(name).downcase=='.txt' ? Document.text_metadata(bytes) : Document.parse(bytes)
+      metadata = File.extname(name).downcase=='.txt' ? Document.text_metadata(bytes) : Document.parse(bytes).fetch('metadata')
       check!
+      yield metadata if block_given?
       bytes
     end
 
@@ -70,10 +73,11 @@ module GameRoomRecordings
     end
 
     def save_text(entries,game_name:,players:[],now:Time.now)
-      bytes=Document.text_header(game_name:game_name,players:players,now:now)+entries.to_a.map do |entry|
-        text=entry.respond_to?(:text) ? entry.text : entry
-        text.to_s.dup.force_encoding(Encoding::UTF_8).encode(Encoding::UTF_8,invalid: :replace,undef: :replace).gsub(/\r\n?/,"\n").sub(/\n+\z/,'')
-      end.join("\n").gsub("\n","\r\n")+"\r\n"
+      bytes=Document.text_header(game_name:game_name,players:players,now:now)
+      entries.to_a.each do |entry|
+        text=GameRoomContent.history_entry_text(entry)
+        bytes << text.gsub("\n","\r\n") << "\r\n" unless text.empty?
+      end
       save_bytes(bytes,extension:'.txt')
     end
 
@@ -86,13 +90,20 @@ module GameRoomRecordings
     end
 
     def import_bytes(bytes,extension:)
-      meta=extension=='.json' ? Document.parse(bytes).fetch('metadata') : Document.text_metadata(bytes)
-      existing=list.find do |row|
-        row['kind']!='damaged' && File.extname(row['filename']).downcase==extension &&
-          (!meta['id'] || row['id']==meta['id']) && Digest::SHA256.hexdigest(read(row['filename']))==Digest::SHA256.hexdigest(bytes)
+      check!
+      raise Invalid,'The recording is too large' if bytes.bytesize>Document::MAX_BYTES
+      case extension
+      when '.json' then Document.parse(bytes)
+      when '.txt' then Document.text_metadata(bytes)
+      else raise Invalid,'Unsupported recording file'
       end
-      return existing['filename'] if existing
-      save_bytes(bytes,extension:extension)
+      # Only the incoming copy needs validation. An unrelated damaged file
+      # must not block recovery; preserve it rather than repairing it in place.
+      existing=Dir.each_child(root).find do |name|
+        File.extname(name).downcase==extension && identical_file?(name,bytes)
+      end
+      check!
+      existing || save_bytes(bytes,extension:extension)
     end
 
     def delivery_state(key)
@@ -145,11 +156,35 @@ module GameRoomRecordings
       true
     end
 
+    def current?
+      !@account.empty? && @current_account.call.to_s.downcase == @account
+    end
+
     def check!
-      raise Unavailable,'The signed-in account has changed' if @account.empty? || @current_account.call.to_s.downcase!=@account
+      raise AccountChanged,'The signed-in account has changed' unless current?
     end
 
     private
+
+    def identical_file?(name,bytes)
+      path=owned_path(name)
+      expected=safe_file!(path)
+      return false unless expected.size==bytes.bytesize
+      File.open(path,'rb') do |file|
+        actual=file.stat
+        # On Windows fstat.dev and lstat.dev may differ even for the same
+        # opened file. Compare the handle with the path using the native API.
+        return false unless actual.file? && actual.nlink==1 && actual.ino==expected.ino && actual.size==expected.size && File.identical?(file,path)
+        offset=0
+        while (part=file.read(65_536))
+          return false unless part==bytes.byteslice(offset,part.bytesize)&.b
+          offset+=part.bytesize
+        end
+        offset==bytes.bytesize
+      end
+    rescue Invalid,Errno::ENOENT,Errno::EACCES
+      false
+    end
 
     def delivery_path(key)
       raise Invalid,'Unsafe replay delivery key' unless /\A[0-9a-f]{64}\z/.match?(key.to_s)

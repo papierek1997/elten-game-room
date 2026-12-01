@@ -1,5 +1,6 @@
 # encoding: UTF-8
 require_relative 'attempt_history'
+require_relative '../../lib/network_errors'
 
 module GameRoomGames
   # Optional immutable details. Scores reference a history only after every
@@ -34,7 +35,7 @@ module GameRoomGames
         begin
           table.insert_many(batch)
         rescue StandardError => error
-          raise unless error.is_a?(IOError) || (defined?(EltenLink::Error) && error.is_a?(EltenLink::Error))
+          raise unless GameRoomNetworkErrors.read_after_uncertain_write?(error)
           # Reconcile only this write. Never repeat the uncertain batch.
           return nil unless fetch(scope, key, user: @user) == list
           return key

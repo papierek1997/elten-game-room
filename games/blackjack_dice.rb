@@ -18,11 +18,11 @@ module GameRoomGames
     def id; "blackjack_dice"; end
     def name; _("Blackjack Dice"); end
     def round_ended?(history:, **context)
-      history.any? { |entry| entry.kind == :round } || super(history: history, **context)
+      history.any? { |entry| round_pause_end_kinds.include?(entry.kind) } || super(history: history, **context)
     end
 
     def round_timing_event_ids(replay, repository:)
-      successive_round_timing_event_ids(replay, %i[round settlement])
+      successive_round_timing_event_ids(replay, round_pause_end_kinds)
     end
     def short_description; _("Roll towards 21, stop before going bust and outscore the other players."); end
     def minimum_players; 2; end
@@ -427,9 +427,7 @@ module GameRoomGames
         contenders = tournament_remaining_players(state)
         highest = contenders.map { |player| state[:chips].fetch(player) }.max
         leaders = contenders.select { |player| state[:chips][player] == highest }
-        record_tournament_winners(state, leaders)
-        state.merge!(phase: :finished, current_player: nil, winner: leaders.one? ? leaders.first : nil, draw: !leaders.one?)
-        history << result_history(event_id: event_id, winner: state[:winner], draw: state[:draw])
+        finish_round_match(state, leaders, event_id, history)
       else
         state[:round] += 1
         state[:order] = active.rotate((state[:round] - 1) % active.size)

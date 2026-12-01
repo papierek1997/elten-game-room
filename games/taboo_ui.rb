@@ -10,7 +10,7 @@ module GameRoomGames
       lines = card_lines(state,viewer)
       action = if state[:phase] == :ready && same_user?(viewer,state[:current_player])
         "start"
-      elsif state[:phase] == :describing && same_user?(viewer,state[:current_player])
+      elsif !lines.empty? && same_user?(viewer,state[:current_player])
         "correct"
       end
       review = state[:phase] == :review ? state[:review].map do |entry|
@@ -20,7 +20,7 @@ module GameRoomGames
       GameSurfaces::TabooSpec.new(token: token(state), phase: state[:phase], lines: lines,
         status: role_text(state,viewer), action: action, master: master, review: review,
         results: RESULTS.map { |r| [r,result_label(r)] },
-        opponent: card_visible?(state,viewer) && !same_user?(viewer,state[:current_player]))
+        opponent: !lines.empty? && !same_user?(viewer,state[:current_player]))
     end
     def custom_game_shortcuts(replay, viewer)
       state = replay.state

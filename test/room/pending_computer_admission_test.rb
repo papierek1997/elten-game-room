@@ -28,6 +28,24 @@ def computer_menu(layout, action, participant = nil)
   option.last.call
 end
 
+chess = GameRoomGames::Chess.new
+room_with_guest = NativeRoomHarness.new(game: chess, users: %w[Alice Bob])
+room_with_guest.as('Alice') do
+  chess_lobby = LobbyRepository.new(ProgramDouble.new(room_with_guest.broker.endpoint('Alice')),
+    transport: room_with_guest.transports['Alice'])
+  can_add = ->(snapshot) { GameRoomParticipantMenu.management_actions(room: snapshot, game: chess,
+    active: false, viewer: 'Alice', owner: 'Alice').include?(:add_bot) }
+  both_playing = chess_lobby.snapshot_for(room_with_guest.table)
+  assert(!can_add.call(both_playing), 'An occupied chess seat was offered to a third player')
+  watching = chess_lobby.set_observer(room_with_guest.table, 'Bob', true)
+  assert(can_add.call(watching), 'An observer used up a playing seat')
+  at_table_limit = watching.dup
+  at_table_limit.table = watching.table.merge('max_players'=>2)
+  assert(!can_add.call(at_table_limit), 'An observer stopped counting towards total room capacity')
+  added = chess_lobby.add_bot(room_with_guest.table, snapshot: watching)
+  assert(added.updated? && !can_add.call(added.snapshot), 'A host could not fill just the free playing seat')
+  assert(added.snapshot.observer?('Bob') && added.snapshot.game_participants.size == 2, 'Adding a bot displaced the observer')
+end
 h = NativeRoomHarness.new(game: GameRoomGames::Farkle.new, users: ['Alice'])
 activity = TableActivityRepository.new(server_tables: {}, transport: h.transports['Alice'])
 lobby = LobbyRepository.new(ProgramDouble.new(h.broker.endpoint('Alice')),

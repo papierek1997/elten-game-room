@@ -56,6 +56,27 @@ assert(tournament_report.results.all? { |entry| entry[:result].finished? }, "a t
 
 puts "Bot training and tournament tests passed"
 
+# A team id denotes different people after a seat rotation. The report counts
+# the real lineup, never a fictional "team:0" strategy or second-place rewards.
+require_relative "../../games/spades"
+lineup = %w[Blue Amber Cyan Red]
+chooser = Class.new do
+  def choose(actions:, actor:, random_source:)
+    actions.find { |action| action['bid'] == 1 } || GameRoomBots.random_choice(actions, random_source)
+  end
+end.new
+teams = GameRoomTraining::Tournament.new(game: GameRoomGames::Spades.new, competitors: lineup.to_h { |n| [n, chooser] },
+  options: {'team_size'=>2, 'score_limit'=>10}, max_actions: 1200)
+paired = teams.run_lineups([lineup, lineup.rotate(1)].map { |seats| {names: seats, seed: 13} })
+assert(paired.results.all? { |row| row[:result].finished? && !row[:result].draw }, "Training fixture did not finish")
+expected = Hash.new(0)
+paired.results.each do |entry|
+  match = entry[:result]
+  assert(match.rewards.values.sort == [-1.0, -1.0, 1.0, 1.0], "Not a complete two-team finish")
+  match.players.each_with_index { |player,i| expected[entry[:lineup].fetch(i)] += 1 if match.rewards.fetch(player) == 1.0 }
+end
+assert(expected == paired.wins && paired.ratings.empty?, "Team win credited to a side id or to the wrong competitor")
+
 # Six-episode extraction regression on a separate seed and fresh policy.
 policy = GameRoomTraining::PolicyTable.new
 trainer = GameRoomTraining::SelfPlayTrainer.new(game: GameRoomGames::TicTacToe.new, policy: policy)

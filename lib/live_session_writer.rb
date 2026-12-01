@@ -66,14 +66,10 @@ class GameRoomLiveSessionStore
 
     def consume_recovered_game_events(session)
       table_id = session["table_id"].to_i
-      records = @mutex.synchronize do
-        room_state(table_id).take_recovered_moves.to_a.map do |record|
-          room_state(table_id).message_records[[record.sender.downcase, record.message_id]] || record
-        end
-      end
-      return [] if game_aborted?(table_id, session["__id"])
-      records.select { |record| record.packet.dig("data", "session_id").to_i == session["__id"].to_i }
-        .flat_map { |record| expand_game_action(record) }
+      session_id = session["__id"].to_i
+      records = @mutex.synchronize { @rooms[table_id]&.take_recovered_moves(session_id) }
+      return [] if !records || records.empty? || game_aborted?(table_id, session_id)
+      records.flat_map { |record| expand_game_action(record) }
     end
 
     # Only invoked by error/gap recovery, never by an ordinary cached read.
@@ -90,12 +86,14 @@ class GameRoomLiveSessionStore
       return false if !ensure_current(table_id, force: true)
 
       pending = @mutex.synchronize { @rooms[table_id]&.pending_move }
-      latest_game = records_for(table_id).reverse.find { |record| record.packet["kind"] == "game_started" }
-      if pending != nil && latest_game != nil && pending[:packet].dig("data", "session_id") != latest_game.packet.dig("data", "session_id")
+      latest_game = latest_game_start_record(table_id)
+      if pending && (!same_user?(pending.sender, endpoint.user) ||
+          latest_game && pending[:packet].dig("data", "session_id") != latest_game.packet.dig("data", "session_id"))
         @mutex.synchronize { (room_state(table_id).pending_move = nil) if room_state(table_id).pending_move.equal?(pending) }
         pending = nil
       end
       if pending != nil
+        return false unless latest_game
         # An empty read is not evidence that a timed-out request cannot arrive
         # later. Keep its UUID, packet, actor, random values and event sequence.
         write_record(table_id, pending) unless reconcile_tournament_presence_write(table_id, pending)

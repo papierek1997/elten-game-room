@@ -1,5 +1,6 @@
 require_relative '../support/recordings'
 require_relative '../support/pong_audio'
+require_relative '../../lib/axel_pong/peer_engine'
 require_relative '../../lib/recordings/renderer'
 include RecordingTest
 
@@ -60,4 +61,41 @@ assert(programs.last.sounds['pong_gamestart'].plays==1,'Replaying from zero lost
 prepared=GameRoomRecordings::Prepared.copy(value)
 assert(prepared.actions.length==1,'Repeated opening calls became phantom navigation actions')
 player.close
+
+# Fast admission can record more than one frame at the same millisecond.
+# Opening, changing perspective or rewinding must not sound any of those
+# frames early, consume their effects, or duplicate them on the next tick.
+Dir.mktmpdir('pg-recording-first-serve-') do |dir|
+  [[0,false],[0,true],[5,false]].each do |ms,earlier_frame|
+    wall=10.0
+    capture=GameRoomRecordings::Capture.new(program:RecordingTest::Program.new(dir),
+      metadata:GameRoomRecordings::Document.metadata(game:'axel_pong',game_name:'Axel Pong',players:%w[Alice Bob],seat:0),
+      clock:-> {wall},context:-> {RecordingTest.context},work:RecordingTest::Work.new)
+    live=PongAudioProgram.new
+    audio=GameRoomPong::Audio.new(live,clock:-> {wall});audio.load
+    tap=GameRoomRecordings::AudioTap.new(audio,Struct.new(:recording).new(capture))
+    engine=GameRoomPong::PeerEngine.new(side:0,authority:true,rng:Random.new(3))
+    tap.update(engine.snapshot,viewer:0,paused:false) if earlier_frame
+    wall+=ms/1000.0
+    engine.move(0,1);assert(engine.strike(0),'Missing starting serve in the live test')
+    tap.update(engine.snapshot,viewer:0,paused:false)
+    wall+=0.1;tap.tick
+    plays=->(program){ %w[pong_move pong_hit].map { |asset| program.sounds.fetch(asset).plays } }
+    assert(plays.call(live)==[1,1],'Expected one live step and one live serve')
+    programs=[]
+    replay=GameRoomRecordings::Player.new(capture.snapshot.document,clock:-> {wall},renderer:->(clock) {
+      p=PongAudioProgram.new;programs<<p
+      a=GameRoomPong::Audio.new(p,clock:clock);a.load;GameRoomRecordings::Renderer.new(a)
+    })
+    2.times do
+      assert(plays.call(programs.last)==[0,0],'Opening or rewinding played an action while paused')
+      replay.play
+      wall+=0.025;replay.tick;wall+=0.005;replay.tick
+      assert(plays.call(programs.last)==[1,1],'An opening action was skipped or duplicated')
+      replay.pause;replay.seek(0)
+    end
+  ensure
+    replay&.close;audio&.close;capture&.close
+  end
+end
 puts 'PASS opening cue: recorded once, repeated calls ignored after seek, actual beginning preserved and no phantom action markers'

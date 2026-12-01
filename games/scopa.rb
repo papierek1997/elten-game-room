@@ -122,14 +122,11 @@ module GameRoomGames
       muerto ? raw.to_h { |unit, _| [unit, raw.values.sum - raw[unit]] } : raw
     end
 
-    def event_sound_cues(event:, before_replay:, after_replay:, history:, viewer:, random_variant:)
-      cues = Array(super).map { |cue| cue == 'shuffle' ? 'scopa_deal' : cue }
-      cues << 'scopa_take' if history.any? { |entry| entry.kind == :take }
-      cues << 'scopa' if history.any? { |entry| entry.kind == :scopa }
-      cues
-    end
+    SCOPA_HISTORY_CUES = DEALT_HISTORY_CUES.merge(take: 'scopa_take', scopa: 'scopa', redeal: 'scopa_deal').freeze
 
     protected
+
+    def dealt_history_cues; SCOPA_HISTORY_CUES; end
 
     # Captures depend on values and sums; ace is one, not the highest card.
     def table_cards(state); state[:table].to_a; end

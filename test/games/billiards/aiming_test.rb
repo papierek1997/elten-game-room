@@ -17,6 +17,14 @@ module BilliardsAimingTest
     close = g.nearby(table, balls, 0, 4, spread: 5)
     check(close.any? { |v| v[:id] == 3 } && g.trace(table, balls, 0, 0)[:id] != 3, 'Nearby confused with direct contact')
     check(!table.placement?(balls, 0, 1, 0.5) && !table.placement?(balls, 0, Float::INFINITY, 0.5), 'Invalid placement')
+    pyramid = B::Table.new(discipline: 'pyramid')
+    cue = B::Ball.new(id: 0, x: pyramid.radius, y: pyramid.height / 2)
+    target = B::Ball.new(id: 1, x: 1, y: cue.y)
+    check(pyramid.placement?([cue, target], 0, cue.x, cue.y), 'Control position is not legal')
+    [0, 180].zip([[:ball, 1], [:rail, :left]]).each do |angle, wanted|
+      check(g.trace(pyramid, [cue, target], 0, angle).values_at(:kind, :id) == wanted,
+        "Aiming at #{angle} degrees from the cushion picked the wrong first contact")
+    end
     thin = [B::Ball.new(id: 0, x: 1.25, y: 0.56), B::Ball.new(id: 1, x: 1.27, y: 0.635)]
     check(g.pocket_aim(table, thin, 0, 1, 5).nil?, 'Impossible cut approached the ghost ball from inside the object ball')
     puts 'Billiards aiming: radii, nearest contact, hidden/nearby balls, rail/pocket and 0.01-degree boundary passed.'

@@ -17,6 +17,11 @@ module GameRoomTyping
     using GameRoomLocalization::Translations
     STORE = 'mania_pisania/texts.json'.freeze
     MAX_BYTES = 1_000_000
+
+    def self.valid_written_text?(value)
+      value.is_a?(String) && value.bytesize <= MAX_BYTES && value.valid_encoding? &&
+        (value.encoding == Encoding::UTF_8 || value.ascii_only?)
+    end
     BUILTIN = BuiltinTexts::STORIES.merge(
       BuiltinTextsEN::STORIES.transform_keys { |id| id + '_en' },
       BuiltinTextsCS::STORIES.transform_keys { |id| id + '_cs' },
@@ -41,12 +46,19 @@ module GameRoomTyping
       raw = program.read_json(STORE, default: {})
       @records = raw.is_a?(Hash) && raw['texts'].is_a?(Hash) ? raw['texts'] : {}
       @progress = raw.is_a?(Hash) && raw['progress'].is_a?(Hash) ? raw['progress'] : {}
+      @word_counts = {}
     end
 
-    def entries
-      builtin = self.class.builtin_texts.map { |id, item| entry("builtin:#{id}", item, imported: false) }
+    def entries(include_id: nil, progress: true)
+      languages = Languages.visible
+      builtin = BUILTIN.filter_map do |id, item|
+        key = "builtin:#{id}"
+        next unless key == include_id || languages.include?(Languages.text_language(id))
+        entry(key, item, imported: false, progress: progress)
+      end
       imported = @records.filter_map do |id, item|
-        entry(id, item, imported: true) if Languages.visible.include?(item.fetch('language', self.class.language))
+        next unless id == include_id || languages.include?(item.fetch('language') { self.class.language })
+        entry(id, item, imported: true, progress: progress)
       end
       builtin + imported.sort_by { |item| item['title'].downcase }
     end
@@ -75,7 +87,7 @@ module GameRoomTyping
       raise ArgumentError, _('The text file must be UTF-8.') unless text.valid_encoding?
       text = text.gsub("\r\n", "\n").strip
       raise ArgumentError, _('The file has no words.') if text.empty? || !text.match?(/\S+/)
-      Document.new(text) # Validate and detect unsupported keyboard characters.
+      document = Document.new(text) # Validate and detect unsupported keyboard characters.
 
       id = "local:#{Digest::SHA256.hexdigest(text)}"
       label = GameRoomContent.utf8(title.to_s).strip
@@ -85,6 +97,7 @@ module GameRoomTyping
         'language' => @records.dig(id, 'language') || self.class.language })
       persist!(records: records)
       @records = records
+      @word_counts[id] = document.tokens.length
       id
     end
 
@@ -119,6 +132,7 @@ module GameRoomTyping
       records, progress = @records.reject { |id, _| id == key }, @progress.reject { |id, _| id == key }
       persist!(records: records, progress: progress)
       @records, @progress = records, progress
+      @word_counts.delete(key)
       true
     end
 
@@ -128,12 +142,17 @@ module GameRoomTyping
       _('Maximum text size: %{bytes} UTF-8 bytes (1000 kB).') % {bytes: MAX_BYTES}
     end
 
-    def entry(id, item, imported:)
-      text = item.fetch('text').to_s
-      words = Document.new(text).tokens.length
+    def entry(id, item, imported:, progress:)
+      row = { 'id' => id, 'title' => item.fetch('title').to_s, 'imported' => imported }
+      return row unless progress
       position = @progress.fetch(id, {}).fetch('position', 0).to_i
-      { 'id' => id, 'title' => item.fetch('title').to_s, 'imported' => imported,
-        'progress' => words.zero? ? 0.0 : (position.to_f / words * 100).round(1) }
+      row['progress'] = if position.positive?
+        words = @word_counts[id] ||= Document.new(item.fetch('text')).tokens.length
+        (position.to_f / words * 100).round(1)
+      else
+        0.0
+      end
+      row
     end
 
     def persist!(records: @records, progress: @progress)

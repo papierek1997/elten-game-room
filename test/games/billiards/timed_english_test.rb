@@ -6,6 +6,15 @@ module BilliardsTimedEnglishTest
   def self.run
     game = GameRoomGames::Billiards.new
     options = {'discipline'=>'english', 'english_limit'=>'time', 'time_limit_minutes'=>1, 'race_to'=>2}
+    definitions = game.option_definitions.to_h { |d| [d.key, d] }
+    [['english','time',false,true], ['english','points',true,false], ['carom','time',true,false], ['eight','time',false,false]].each do |disc,limit,points,minutes|
+      cfg=game.normalize_options(options.merge('discipline'=>disc,'english_limit'=>limit))
+      summary=game.table_options_announcement(cfg)
+      {'point_target'=>points, 'time_limit_minutes'=>minutes}.each do |key,expected|
+        assert_equal(expected,game.option_visible?(definitions.fetch(key),cfg), "Editor: #{disc}/#{limit}/#{key}")
+        assert_equal(expected,summary.include?(definitions.fetch(key).label), "Room: #{disc}/#{limit}/#{key}")
+      end
+    end
     match = BilliardsFixture::Match.new(players: %w[Alice Bob], options: options)
     assert_equal([], game.legal_actions(match.replay, 'Alice'), 'Timed play started without an accepted clock boundary')
     start = game.automatic_action(match.replay, 'Alice', context: GameRoomGames::ActionContext.new(now: 1000))

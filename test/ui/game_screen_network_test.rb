@@ -145,11 +145,13 @@ history_replay = Struct.new(:history).new([
   history_entry.call(4, "third card", :play),
   history_entry.call(4, "round result", :result)
 ])
-screen.send(:event_presenter).instance_variable_set(:@turn_history_entries, {
-  2 => history_entry.call(2, "next turn after a silent draw", :turn),
-  4 => history_entry.call(4, "next turn after the round result", :turn),
-  5 => history_entry.call(5, "final silent transition", :turn)
-})
+turn_game = Object.new
+turn_game.define_singleton_method(:turn_transition_history_entry) { |_, entry, event_id:| entry }
+screen.instance_variable_set(:@game, turn_game)
+{2 => "next turn after a silent draw", 4 => "next turn after the round result",
+  5 => "final silent transition"}.each do |id, text|
+  screen.send(:remember_turn_transition, nil, history_entry.call(id, text, :turn), id)
+end
 screen.send(:merge_turn_history!, history_replay)
 assert(
   history_replay.history.map(&:text) == [
@@ -182,8 +184,7 @@ assert(
 history_layout = GameRoomLayout::Screen.new(view_spec: GameRoomLayout::ViewSpec.new)
 screen.instance_variable_set(:@layout, history_layout)
 history_control = history_layout.history
-screen.instance_variable_set(:@history_follows_tail, true)
-screen.send(:refresh_history_control, history_control, history_replay)
+screen.send(:refresh_history_control, history_replay)
 assert(history_control.items.last == "final silent transition:algebraic", "the visible history was not updated after a local presentation change")
 assert(history_control.entry_index == history_control.items.length - 1, "refreshing local history lost its tail position")
 

@@ -91,11 +91,11 @@ module GameSurfaces
       raise ArgumentError, "a question requires an id" if @spec.id.to_s.empty?
       @mode = (@spec.mode || :text).to_sym
       raise ArgumentError, "unsupported question mode" if !MODES.include?(@mode)
+      state = {} unless state_value(state, "question_id", nil).to_s == @spec.id.to_s
 
       @options = @spec.options.to_a
       validate_options! if [:single_choice, :multiple_choice].include?(@mode)
       if prompt_as_text?
-        state = {} if state_value(state, "question_id", @spec.id).to_s != @spec.id.to_s
         @prompt = PromptText.new(_("Question"), type: EditBox::Flags::ReadOnly,
           text: @spec.prompt.to_s, quiet: true)
         @prompt.restore_selection(index: state_value(state, "prompt_index", 0), check: state_value(state, "prompt_check", 0))
@@ -131,13 +131,17 @@ module GameSurfaces
       when :text
         { "text" => @answer.text.to_s, "index" => @answer.index,
           "check" => @answer.check, "question_id" => @spec.id }
-      when :single_choice
-        result = { "index" => @answer.index.to_i }
-        result.merge!("question_id" => @spec.id, "prompt_index" => @prompt.index,
-          "prompt_check" => @prompt.check) if @prompt
+      when :single_choice, :multiple_choice
+        index = @answer.index.to_i - (prompt_in_choices? ? 1 : 0)
+        result = {"question_id" => @spec.id.to_s}
+        if index.negative?
+          result["prompt_row"] = true
+        else
+          result["option_id"] = @options[index]&.id.to_s
+        end
+        result.merge!("prompt_index" => @prompt.index, "prompt_check" => @prompt.check) if @prompt
+        result["selected_ids"] = @answer.multiselections.map { |i| @options.fetch(i).id.to_s } if @mode == :multiple_choice
         result
-      when :multiple_choice
-        { "selected" => @answer.multiselections }
       else
         {}
       end
@@ -189,8 +193,6 @@ module GameSurfaces
     def build_answer_control(state)
       case @mode
       when :text
-        remembered_id = state_value(state, "question_id", @spec.id)
-        state = {} if remembered_id != @spec.id
         text = state_value(state, "text", @spec.value.to_s)
         flags = @spec.read_only == true ? EditBox::Flags::ReadOnly : 0
         control = AnswerText.new(
@@ -234,8 +236,14 @@ module GameSurfaces
           quiet: true
         )
         if @mode == :multiple_choice
-          selected = state_value(state, "selected", selected_option_indices)
-          list.select_multiselection_indices(selected.to_a.map(&:to_i))
+          remembered = state_value(state, "selected_ids", nil)
+          selected = if remembered.is_a?(Array)
+            ids = remembered.to_h { |id| [id, true] }
+            @options.each_index.select { |i| ids.key?(@options[i].id.to_s) }
+          else
+            selected_option_indices
+          end
+          list.select_multiselection_indices(selected)
         end
         list
       end
@@ -300,8 +308,10 @@ module GameSurfaces
     end
 
     def selected_index(state)
-      stored = state_value(state, "index", nil)
-      return stored.to_i if stored != nil
+      return 0 if prompt_in_choices? && state_value(state, "prompt_row", false)
+      id = state_value(state, "option_id", nil)
+      index = @options.index { |option| option.id.to_s == id } if id
+      return index + (prompt_in_choices? ? 1 : 0) if index
 
       values = Array(@spec.value).map(&:to_s)
       index = @options.index do |option|

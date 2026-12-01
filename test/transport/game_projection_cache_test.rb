@@ -28,6 +28,7 @@ before = expansions
 second = repo.snapshot_for(h.session, read_only: true)
 assert_equal(2, second.events.size)
 assert(second.events.first.equal?(first.events.first), 'An appended move rebuilt the earlier record')
+assert(second.events.direct_append_of?(first.events), 'A native append lost the authenticated parent proof for its reader')
 assert_equal(1, expansions-before, 'An append expanded something other than its new row')
 assert_equal(h.events('Bob'), second.events)
 
@@ -41,6 +42,7 @@ corrected = repo.snapshot_for(h.session, read_only: true)
 assert_equal(old_time+7, corrected.events.first['created_at'])
 assert_equal(old_time, first.events.first['created_at'])
 assert_equal(2, corrected.events.size)
+assert(!corrected.events.direct_append_of?(second.events), 'A timestamp correction masqueraded as an append')
 
 # Native metadata participates in validation even with the same generation.
 # An ordinary session cannot silently become a private-hand session while an

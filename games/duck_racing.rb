@@ -47,7 +47,9 @@ module GameRoomGames
     end
 
     def challenge_surface_spec(replay, viewer)
-      local_client&.surface_spec(replay, viewer) || info_surface(_("Preparing the challenge."))
+      return info_surface(unverified_quiz_message) if Logic::Session.unverified_quiz?(replay.state)
+      client = local_client
+      client&.surface_spec(replay, viewer) || info_surface(client&.failure_message(replay, viewer) || _("Preparing the challenge."))
     end
 
     def realtime_shortcuts(replay, viewer)
@@ -113,7 +115,7 @@ module GameRoomGames
       language = selected["question_language"] || selected[:question_language] || definitions.find { |item| item.key == "question_language" }.default
       choices = Logic::QuestionSets.choices(language: language, registry: content_registry)
       definition = OptionDefinition.new(key: "question_sets", label: _("Question sets"), kind: :multiple_values,
-        default: Logic::QuestionSets.defaults(language, registry: content_registry),
+        default: Logic::QuestionSets.available_defaults(language, registry: content_registry),
         choices: choices.map { |choice| OptionChoice.new(value: choice[:value], label: choice[:label]) })
       definitions.insert(definitions.index { |item| item.key == "challenges" }, definition)
     end
@@ -121,15 +123,20 @@ module GameRoomGames
     def normalize_options(values)
       options = super
       source = values.is_a?(Hash) ? values : {}
+      # A missing edition must not translate a published race into a race in
+      # a different language. Only a new table selects installed defaults.
+      if source.key?("question_language") || source.key?(:question_language)
+        options["question_language"] = option_source_value(source, "question_language")
+      end
       unless source.key?("question_sets") || source.key?(:question_sets)
-        options["question_sets"] = Logic::QuestionSets.defaults(options["question_language"], registry: content_registry)
+        options["question_sets"] = Logic::QuestionSets.available_defaults(options["question_language"], registry: content_registry)
       end
       options
     end
 
     def option_editor_changes(previous, current)
       return {} if previous["question_language"] == current["question_language"]
-      {"question_sets" => Logic::QuestionSets.defaults(current["question_language"], registry: content_registry)}
+      {"question_sets" => Logic::QuestionSets.available_defaults(current["question_language"], registry: content_registry)}
     end
 
     def options_error(options, player_count: nil)
@@ -140,9 +147,21 @@ module GameRoomGames
           Logic::Challenges.eligible(player_count: 2, enabled: options["challenges"]).empty?
         return _("Select at least one challenge for the whole group and for a duel.")
       end
+      unless Logic::QuestionSets::GENERAL_SET_IDS.key?(options["question_language"]) && Logic::QuestionSets.valid_selection?(options["question_sets"])
+        return _("The selected questions are unavailable. Choose an installed set.")
+      end
+      nil
+    end
+
+    def detached_recorded_selection?(key, value)
+      (key == "question_language" && Logic::QuestionSets::GENERAL_SET_IDS.key?(value)) ||
+        (key == "question_sets" && Logic::QuestionSets.valid_selection?(value))
+    end
+
+    def new_table_options_error(options, player_count: nil)
       resources_for(options)
       nil
-    rescue Logic::QuestionSets::Unavailable
+    rescue Logic::QuestionSets::Unavailable, IOError, SystemCallError
       _("The selected questions are unavailable. Choose an installed set.")
     end
 
@@ -158,28 +177,35 @@ module GameRoomGames
       Logic::Resources.prepare(options, registry: content_registry)
     end
 
+    private def resources_for_replay(options)
+      resources_for(options)
+    rescue Logic::QuestionSets::Unavailable, IOError, SystemCallError
+      Logic::Resources::MISSING
+    end
+
+    private def unverified_quiz_message
+      _("The score cannot be verified without the question sets used to start this race.")
+    end
+
     def replay(session, events, repository)
       input = prepared_duck_replay_input(session, events, repository)
       session, players = input.session, input.players
       options = options_from_json(session["options"])
-      resources = resources_for(options)
+      resources = resources_for_replay(options)
       physical_id = session["__id"] || session["id"]
+      owned_history = repository.respond_to?(:native_event_log?) && repository.native_event_log?(events)
       @duck_replay_cache ||= Logic::ReplayCache.new
       reduced = @duck_replay_cache.reduce(input,
-        context: [options, resources.fetch(:fingerprint)],
+        context: [options, resources.fetch(:fingerprint), owned_history],
         identities: [resources, GameRoomLocalization.cache_token]) do |previous, prefix|
         model, history, accepted, transitions, seen, last_time, challenge_events = previous || [
           Logic::Session.initial(session_id: physical_id && physical_id.to_i,
             player_count: players.length, laps: options["laps"], enabled_challenges: options["challenges"],
             fingerprint: resources.fetch(:fingerprint)),
           [starting_history(players)], [], session.fetch("__replay_participant_transitions", []).dup, {}, 0, []]
-        # A final incomplete payload may have started in the old prefix. No
-        # valid action spans more than MAX_PARTS fragments. Revisit just that
-        # overlap; never retry a complete, previously rejected action against
-        # a newer state where it could incorrectly become legal.
-        from = [0, prefix - GameRoomActionPayload::MAX_PARTS + 1].max
-        GameRoomActionPayload.each(input.events.drop(from), id, input, session) do |data, actor, batch|
-          next if input.index_of(batch.last) < prefix
+        previous_history = history if previous && owned_history
+        history = [] if previous_history
+        GameRoomActionPayload.each_appended(input, id, prefix) do |data, actor, batch|
           boundary = input.event_id(batch.first)
           while transitions.first && transitions.first["id"] < boundary
             change = transitions.shift
@@ -221,18 +247,31 @@ module GameRoomGames
           batch.each { |event| seen[input.event_id(event)] = true }
           append_notices(history, model[:notices], input.event_id(batch.last), players)
         end
+        history = GameRoomSnapshot::HistoryLog.append(previous_history || [], history) if owned_history
         [model, history, accepted, transitions, seen, last_time, challenge_events]
       end
+      duck_view_after_pending_changes(reduced, input, options, resources)
+    end
+
+    private def duck_view_after_pending_changes(reduced, input, options, resources)
+      session, players = input.session, input.players
       model, history, accepted, transitions, _seen, last_time, challenge_events = reduced
+      # A not-yet-consumed seat change belongs only to the current view, never
+      # to the checkpoint to which the next accepted input will be appended.
+      trailing = history.frozen? ? [] : history
       transitions.each do |change|
         if Logic::Session.participants_changed(model, seats: change["seats"], now_ms: last_time)
-          append_notices(history, model[:notices], change["id"], players)
+          append_notices(trailing, model[:notices], change["id"], players)
           challenge_events = []
         end
       end
+      history = GameRoomSnapshot::HistoryLog.append(history, trailing) if history.frozen? && !trailing.empty?
       state = model.merge(players: players, options: options, owner: session["__table_owner"] || players.first,
         bot_controller_epoch: session["__control_epoch"], controllers: session.fetch("__controllers", {}).dup,
         duck_challenge_events: challenge_events)
+      if model.dig(:round, :challenge, :kind) == 'quiz' && !Logic::QuestionSets.matching?(resources, model[:fingerprint])
+        state[:unavailable_quiz] = true
+      end
       replay_from_state(state, session, accepted, history)
     end
 
@@ -259,11 +298,13 @@ module GameRoomGames
 
     def action_for(selection, replay, actor, context: nil)
       return [:finished, nil] if replay.finished?
+      return [:invalid, nil] if Logic::Session.unverified_quiz?(replay.state)
       return [:invalid, nil] unless context && context.session_id.to_i == replay.state[:session_id]
       seat = player_index(replay.players, actor)
       return [:not_your_turn, nil] unless seat
       raw = selection.to_h.transform_keys(&:to_s)
       raw = normalize_surface_action(raw)
+      return [:invalid, nil] if replay.state[:unavailable_quiz] && %w[submit_trace ready commit].include?(raw['action'])
       data = raw.slice("action", "input", "challenge", "fingerprint", "value", "page", "receipt", "reason", "trace", "answer")
       if raw["action"] == "submit_trace"
         return prepare_trace(raw, replay, actor, seat, context)
@@ -282,7 +323,8 @@ module GameRoomGames
         else
           context.random_source.roll(count:16,sides:256).values.reduce(0) { |seed,value| seed*256+value-1 }
         end
-        data["fingerprint"] = resources_for(replay.state[:options]).fetch(:fingerprint)
+        data["fingerprint"] = replay.state[:fingerprint]
+        return [:invalid, nil] unless data["fingerprint"]
         data['challenge_flow'] = 2
       elsif data["action"] == "point"
         return [:invalid, nil] unless data["receipt"] && data["receipt"] == context.local_data.to_h["duck_realtime_point"]
@@ -290,7 +332,7 @@ module GameRoomGames
       private_plan = duck_private_plan(data, replay, actor, context) if %w[commit reveal cancel attempt result].include?(data["action"])
       candidate = Logic::Session.copy(replay.state)
       return [:invalid, nil] unless Logic::Session.apply(candidate, data, seat: seat, moderator: moderator,
-        now_ms: data["at"], resources: resources_for(replay.state[:options]))
+        now_ms: data["at"], resources: resources_for_replay(replay.state[:options]))
       if random_action && context.server_random
         return [:ok, ActionPlan.new(events:[GameRoomServerRandom.payload_seed_command(action:id,data:data)])]
       end
@@ -317,7 +359,7 @@ module GameRoomGames
       return [:invalid, nil] unless round[:private] && context.hidden_submissions
       duck_cleanup_private(replay, actor, context)
       if round[:private][:compact]
-        Logic::CompactAttempt.verify(round[:challenge], raw['trace'], seat: seat, resources: resources_for(replay.state[:options]))
+        Logic::CompactAttempt.verify(round[:challenge], raw['trace'], seat: seat, resources: resources_for_replay(replay.state[:options]))
       end
       prepared = Logic::PrivateRound.prepare(round[:private], seat: seat, user: actor,
         trace: raw["trace"], vault: context.hidden_submissions,
@@ -370,7 +412,9 @@ module GameRoomGames
         bots = round[:challenge][:participants].select do |seat|
           duck_bot_controlled?(replay.state, replay.players.fetch(seat))
         end
-        pending = if round[:phase] == :preparing
+        pending = if replay.state[:unavailable_quiz] && !Logic::Session.unverified_quiz?(replay.state)
+          bots.first
+        elsif round[:phase] == :preparing
           bots.find { |seat| !round[:ready][seat] }
         elsif round[:private]&.fetch(:phase) == :revealing
           bots.find { |seat| !round[:private][:reveals].key?(seat) }
@@ -391,20 +435,23 @@ module GameRoomGames
     end
 
     def automatic_action(replay, actor, context: nil)
-      return if replay.finished? || !context
+      return if replay.finished? || !context || Logic::Session.unverified_quiz?(replay.state)
       state, local = replay.state, context.local_data.to_h
       host = local["duck_host"] == true
       seat = player_index(replay.players, actor)
       return unless seat
       duck_cleanup_private(replay, actor, context)
       if !state[:race]
-        return {"kind" => "duck", "action" => "start"} if host
+        return {"kind" => "duck", "action" => "start"} if host && state[:fingerprint]
         return
       end
       round = state[:round]
       if round
         base = {"kind" => "duck", "challenge" => round[:challenge][:id]}
         participant = round[:challenge][:participants].include?(seat)
+        if state[:unavailable_quiz] && host && participant && duck_bot_controlled?(state, actor)
+          return base.merge("action" => "cancel", "reason" => "technical")
+        end
         if host && Logic::Session.idle?(round, (context.now.to_f * 1000).round)
           return base.merge("action" => "cancel")
         end
@@ -463,16 +510,17 @@ module GameRoomGames
     end
 
     def automatic_action_due?(replay, actor, context: nil)
-      return false unless context && !replay.finished?
+      return false unless context && !replay.finished? && !Logic::Session.unverified_quiz?(replay.state)
       state, local = replay.state, context.local_data.to_h
       round, seat = state[:round], player_index(replay.players, actor)
       return false unless seat
-      return local["duck_host"] == true unless state[:race]
+      return local["duck_host"] == true && !state[:fingerprint].nil? unless state[:race]
       return false unless round
       challenge = round[:challenge][:id]
       participant = round[:challenge][:participants].include?(seat)
       if participant
         bot = local["duck_host"] == true && duck_bot_controlled?(state, actor)
+        return true if bot && state[:unavailable_quiz]
         if round[:results] && !round[:results].key?(seat) && (local['duck_seat'] == seat || bot) && context.hidden_submissions
           return true unless duck_result_recovery(state)[actor.to_s.downcase] == :empty
         end
@@ -562,7 +610,12 @@ module GameRoomGames
       end
     end
 
+    def incomplete_saved_replay_error(replay)
+      Logic::Session.unverified_quiz?(replay.state) ? unverified_quiz_message : super
+    end
+
     def save_game_error(replay)
+      return unverified_quiz_message if Logic::Session.unverified_quiz?(replay.state)
       return super if replay.finished?
       race = replay.state[:race]
       _("Finish the current turn or challenge before saving the race.") unless race &&
@@ -570,12 +623,12 @@ module GameRoomGames
     end
 
     def participant_scores(replay)
-      return unless replay.state[:race]
+      return unless replay.state[:race] && !Logic::Session.unverified_quiz?(replay.state)
       replay.players.each_with_index.to_h { |name, seat| [name, replay.state[:race][:racers].fetch(seat)[:progress]] }
     end
 
     def required_decision_key(replay, viewer)
-      return unless replay
+      return unless replay && !replay.state[:unavailable_quiz]
       return if skipped_race_turn?(replay)
       round = replay.state[:round]
       return super unless round

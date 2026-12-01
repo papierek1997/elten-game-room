@@ -4,12 +4,16 @@ require "cgi"
 module QuizInput
   module_function
 
+  # Only markup in the source is markup. An escaped tag can be the subject of
+  # a question; comparison signs are ordinary text, with or without spaces.
+  FORMAT_TAG = %r{</?(?:a|abbr|b|bdi|bdo|big|blockquote|br|cite|code|dd|del|div|dl|dt|em|font|hr|i|img|ins|li|mark|ol|p|ref|s|small|span|strong|sub|sup|table|tbody|td|th|tr|u|ul)(?=[\s/>])(?:[^<>"']|"[^"]*"|'[^']*')*>}i
+
   # Preserve visible labels; links remain in the provenance rather than speech.
   def text(value)
-    CGI.unescapeHTML(value.to_s)
+    CGI.unescapeHTML(value.to_s.gsub(FORMAT_TAG, " "))
       .gsub(/\[\[(?:[^\]|]+\|)?([^\]]+)\]\]/, '\\1')
       .gsub(/\[https?:\/\/[^\s\]]+\s+([^\]]+)\]/, '\\1')
-      .gsub(/<[^>]+>/, " ").gsub(/\s+/, " ").strip
+      .gsub(/\s+/, " ").strip
   end
 
   def problem(question)

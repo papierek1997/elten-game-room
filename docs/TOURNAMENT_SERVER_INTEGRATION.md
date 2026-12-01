@@ -76,16 +76,19 @@ empty document.
 
 ## Game-owned results and bound policies
 
-New bindings use `GameResult::CURRENT_RESULT_POLICY` (v8). The game's
+New bindings use `GameResult::CURRENT_RESULT_POLICY` (v9). Its default
+`tournament_shared_leaders_result` delegates to the v8 winning-unit hook.
+Override it for a game where a tie among the leaders is not a draw for every
+entrant (see Cat, head, tail). The game's
 `tournament_winning_units_result(replay, options:)` returns the complete public
 winning units; by default it delegates to `tournament_placement_result`. Tile
 games share an implementation using `tournament_result_from_public_winners`,
 so a blocked Mexican Train game can retain every public co-winner. A complete
 team is one unit; arbitrary private state fields are not a generic result API.
 
-The binding retains its policy. v1-v7 results still use their original hooks,
+The binding retains its policy. v1-v8 results still use their original hooks,
 including pending old games, and no stored receipt is migrated or recomputed
-under v8. Placement scores and the explicit small-point capability remain
+under v9. Placement scores and the explicit small-point capability remain
 separate from the winning-unit export. Verify tied winners, a full draw, teams,
 standings, unchanged historical exports and creation/reuse of old bindings.
 Regression: `test/tournaments/tile_winning_units_policy_test.rb`.

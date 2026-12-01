@@ -79,19 +79,34 @@ module GameRoomGames
 
     def event_sounds(event, _before, after, viewer, repository)
       return [] unless event["action"] == "krowa_score"
-      trial = after.state[:attempts].find { |item| item[:event_id] == repository.event_id(event).to_i }
+      event_id = repository.event_id(event).to_i
+      trial = after.state[:attempts].reverse_each.find { |item| item[:event_id] == event_id }
       return [] unless trial && trial[:matches] == after.state[:length]
       after.state[:options]["variant"] == "race" && !same_user?(trial[:player], viewer) ? ["krowa-opponent-guessed"] : ["krowa-success"]
     end
 
     def history_entries_for_display(replay, viewer, surface_state: {})
-      return replay.history if tower?(replay.state) || !replay.players.any? { |name| same_user?(name, viewer) }
-      entries = replay.history.reject { |item| item.kind == :guess && !same_user?(item.actor, viewer) }
+      trials = nil
+      visible_krowa_history(replay, viewer, replay.history) do |id|
+        trials ||= replay.state[:attempts].to_h { |trial| [trial[:event_id], trial] }
+        trials[id]
+      end
+    end
+
+    def describe_event(event, repository, replay, viewer)
+      entries = GameRoomSnapshot.history_for_event(replay.history, repository.event_id(event))
+      visible_krowa_history(replay, viewer, entries) do |id|
+        replay.state[:attempts].reverse_each.find { |trial| trial[:event_id] == id }
+      end.map(&:text)
+    end
+
+    def visible_krowa_history(replay, viewer, entries)
+      return entries if tower?(replay.state) || !replay.players.any? { |name| same_user?(name, viewer) }
+      entries = entries.reject { |item| item.kind == :guess && !same_user?(item.actor, viewer) }
       return entries unless solo_view?(replay, viewer)
 
-      trials = replay.state[:attempts].to_h { |trial| [trial[:event_id], trial] }
       entries.map do |item|
-        trial = trials[item.event_id] if item.kind == :guess
+        trial = yield(item.event_id) if item.kind == :guess
         next item unless trial
 
         copy = item.dup
@@ -100,9 +115,7 @@ module GameRoomGames
       end
     end
 
-    def describe_event(event, repository, replay, viewer)
-      history_entries_for_display(replay, viewer).select { |item| item.event_id == repository.event_id(event).to_i }.map(&:text)
-    end
+    private :visible_krowa_history
 
     def participant_status(replay, participant, connected: true)
       return super unless connected

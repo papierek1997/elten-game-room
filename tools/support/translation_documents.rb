@@ -6,6 +6,10 @@ module GameRoomTranslationDocuments
   module_function
 
   def sync(root, messages, check: false)
+    publish(prepare(root, messages), check: check)
+  end
+
+  def prepare(root, messages)
     root = File.expand_path(root)
     outputs = {}
     Dir.glob('*.json', base: File.join(root, 'tools/data/rulebooks')).sort.each do |name|
@@ -18,7 +22,10 @@ module GameRoomTranslationDocuments
       end
       outputs[path] = json_output(path, book)
     end
-    changed = outputs.reject { |path, content| File.file?(path) && File.binread(path) == content.b }
+    outputs.reject { |path, content| File.file?(path) && File.binread(path) == content.b }
+  end
+
+  def publish(changed, check: false)
     raise StaleFiles, "Translated documents are stale: #{changed.keys.join(', ')}" if check && !changed.empty?
     changed.each { |path, content| atomic_write(path, content) } unless check
     changed.keys

@@ -153,10 +153,22 @@ uno_state[:hands]["Alice"] = %w[NW0 G2a]
 wild = shortcut(navigation_shortcuts(uno, uno_state), 1)
 assert(wild.payload["card_ids"] == ["NW0"] && wild.payload["auto_action"] == nil,
   "a Wild card was allowed to skip its required colour decision")
-%w[straights interceptions super_interceptions buzzers].each do |option|
+[
+  {'straights' => true}, {'interceptions' => true},
+  {'interceptions' => true, 'super_interceptions' => true}, {'buzzers' => true}
+].each do |options|
   blocked = Marshal.load(Marshal.dump(uno_state))
-  blocked[:options][option] = true
-  assert(navigation_shortcuts(uno, blocked).empty?, "UNO navigation remained active with #{option}")
+  blocked[:options].merge!(options)
+  assert(navigation_shortcuts(uno, blocked).empty?, "UNO navigation remained active with #{options}")
+end
+[
+  {'interceptions' => false, 'super_interceptions' => true},
+  {'deck' => 'flip', 'buzzers' => true}
+].each do |options|
+  inactive = Marshal.load(Marshal.dump(uno_state))
+  inactive[:options].merge!(options)
+  assert(navigation_shortcuts(uno, inactive).map(&:modifiers) == uno_shortcuts.map(&:modifiers),
+    "An inactive option removed Z or Shift+Z: #{options}")
 end
 uno_state[:current_player] = "Bob"
 assert(navigation_shortcuts(uno, uno_state).empty?, "UNO navigation leaked outside the viewer's turn")

@@ -1,13 +1,11 @@
 require_relative "yahtzee"
 require_relative "kosciane_support/five_dice_match"
 require_relative "kosciane_support/school_strategy"
-require_relative "score_sheet_results"
 
 module GameRoomGames
   using GameRoomLocalization::Translations
 
   class Kosciane < Yahtzee
-    include ScoreSheetResults
     GameRoomServerRandom.register("kosciane", ["roll"])
     LABEL_KEYS = {triple: "three_kind", four: "four_kind", poker: "yahtzee"}.freeze
 
@@ -53,13 +51,14 @@ module GameRoomGames
       options_summary(options)
     end
 
-    def replay(session, events, repository)
-      players = repository.players_for(session)
-      options = options_from_json(session["options"])
+    def initial_state(players, options)
       match = FiveDiceMatch.new(players, **options.slice(*%w[columns parity fixed double_first strict_school]).transform_keys(&:to_sym))
-      state = {players: players, match_model: match, options: options}
-      history, accepted, seen = [starting_history(players)], [], {}
-      events.each do |event|
+      {players: players, match_model: match, options: options}
+    end
+
+    def reduce_public_events(state, events, repository, session, seen, history)
+      match, options = state.values_at(:match_model, :options)
+      events.each_with_index do |event, index|
         player = match.current_player
         break unless player
         key = repository.event_id(event)
@@ -72,7 +71,7 @@ module GameRoomGames
           category, cross = decode_choice(match, event["value"])
           before_bonuses = match.bonuses(player)
           next unless category
-          school = match.sheet(player).values_at(*(1..6))
+          school = match.sheet_view(player).values_at(*(1..6))
           school_intact = school.none? { |row| row.include?(:cross) }
           doubled = options["double_first"] && match.rolls == 1 && !category.is_a?(Integer) && !cross
           next unless match.record(player, category, cross: cross)
@@ -82,7 +81,7 @@ module GameRoomGames
           effect = if school_intact && category.is_a?(Integer) && cross
             score.text = "#{GameRoomContent.utf8(score.text)} #{GameRoomContent.utf8(_("%{player} did not complete the school.") % {player: GameRoomContent.utf8(participant_name(player))})}"
             :failure
-          elsif school_intact && category.is_a?(Integer) && match.sheet(player).values_at(*(1..6)).all? { |row| row.size == options["columns"] }
+          elsif school_intact && category.is_a?(Integer) && match.sheet_view(player).values_at(*(1..6)).all? { |row| row.size == options["columns"] }
             score.text = "#{GameRoomContent.utf8(score.text)} #{GameRoomContent.utf8(_("%{player} completed the school.") % {player: GameRoomContent.utf8(participant_name(player))})}"
             :complete
           elsif entries.size > 1 && !cross
@@ -90,20 +89,25 @@ module GameRoomGames
           elsif doubled
             :doubled
           end
-          column = match.sheet(player).fetch(category).size
+          column = match.sheet_view(player).fetch(category).size
           score.value = GameRoomFiveDiceSounds.score(column: column, effect: effect)
           history.concat(entries)
         else
           next
         end
         seen[key] = true
-        accepted << event
+        yield(event, index)
       end
+    end
+
+    def public_replay_result(state, accepted, history)
+      players, match = state.values_at(:players, :match_model)
       winners = match.winners
       state.merge!(current_player: match.current_player, turn_rolls: match.rolls, dice: match.dice)
       Replay.new(players: players, current_player: match.current_player, winner: winners&.one? ? winners.first : nil,
         draw: winners && winners.length > 1, accepted_events: accepted, history: history, state: state)
     end
+    private :initial_state, :reduce_public_events, :public_replay_result
 
     def bot_observation(replay, actor)
       match = replay.state[:match_model]
@@ -123,26 +127,27 @@ module GameRoomGames
 
       indices = parse_die_ids(action["die_ids"])
       kept = match.dice.each_with_index.filter_map { |face, index| face unless indices.include?(index) }
-      key = match.planning_key
-      if key != @score_plan_key
-        @score_plan_key = key
+      key = planning_key_for(match)
+      entry = @score_plan
+      unless entry && entry[0] == key
         model = Marshal.load(Marshal.dump(match))
-        school = school_strategy(model)
-        open = model.sheet(actor).select { |_category, row| row.size < replay.state[:options]["columns"] }.keys
-        @score_planner = GameRoomFiveDicePlanner.new do |dice, rolls|
+        school = school_strategy(model, key)
+        open = model.sheet_view(actor).select { |_category, row| row.size < replay.state[:options]["columns"] }.keys
+        planner = GameRoomFiveDicePlanner.new do |dice, rolls|
           open.filter_map do |category|
             category_value(model, category, dice, rolls, school: school) || (cross_value(model, actor, category) if rolls == 3)
           end.max
         end
+        entry = @score_plan = [key, planner]
       end
-      @score_planner.roll_value(kept.sort, 3 - match.rolls) - 0.0001
+      entry[1].roll_value(kept.sort, 3 - match.rolls) - 0.0001
     end
 
 
     def available_scoring_categories(state, actor)
       match = state[:match_model]
       return [] unless match.rolls.positive? && same_user?(actor, match.current_player)
-      open_rows = match.sheet(match.current_player)
+      open_rows = match.sheet_view(match.current_player)
       match.categories.flat_map do |category|
         next [] if open_rows[category].size >= state[:options]["columns"]
         choices = []
@@ -189,10 +194,6 @@ module GameRoomGames
         shortcuts << browse_shortcut(key: 'f', modifiers: [:shift], label: _("View another player's categories"),
           prompt: _("Choose a player"), choices: choices)
       end
-      if state[:turn_rolls] == 3
-        shortcuts.reject! { |shortcut| shortcut.key == "space" }
-        shortcuts << announcement_shortcut(key: "space", label: _("read the dice"), message: dice_text(state))
-      end
       shortcuts << announcement_shortcut(key: "d", label: _("read the dice"), message: dice_text(state))
       entries = replay.players.map do |player|
         match = state[:match_model]
@@ -213,9 +214,10 @@ module GameRoomGames
         category, cross = decode_choice(match, choice)
         cross && match.preview(category)
       end if writable
+      sheet = match.sheet_view(player)
       rows = choices.map do |choice|
         category, cross = writable ? decode_choice(match, choice) : [choice, false]
-        entries = match.sheet(player).fetch(category)
+        entries = sheet.fetch(category)
         label = category_label(category)
         if writable
           points = cross ? 0 : match.preview(category).first
@@ -243,7 +245,7 @@ module GameRoomGames
       match = state[:match_model]
       columns = state[:options]["columns"]
       bonuses = match.bonuses(player)
-      rows = match.sheet(player).filter_map do |category, entries|
+      rows = match.sheet_view(player).filter_map do |category, entries|
         complete = entries.size >= columns
         next if (view == :unfilled && complete) || (view == :completed && !complete)
 
@@ -268,7 +270,7 @@ module GameRoomGames
       match = replay.state[:match_model]
       category, cross = decode_choice(match, selection['category'])
       return unless cross && FiveDiceScoring::SCHOOL.include?(category) && match.rolls == 3 &&
-        match.sheet(match.current_player).fetch(category).size < match.columns
+        match.sheet_view(match.current_player).fetch(category).size < match.columns
 
       lines = [_("Record zero for %{category}?") % {category: category_label(category)}]
       points = match.bonuses(match.current_player).values.sum
@@ -298,7 +300,7 @@ module GameRoomGames
     end
 
     def recorded_score_history(match, player, category, cross, event_id, before_bonuses)
-      row = match.sheet(player).fetch(category)
+      row = match.sheet_view(player).fetch(category)
       values = {player: participant_name(player), category: category_label(category), column: row.size}
       text = _("%{player} records %{points} in %{category}, column %{column}.") %
         values.merge(points: cross ? 0 : row.last)
@@ -334,13 +336,21 @@ module GameRoomGames
       points + school.value(category, reserve_delta, match.preview_bonus(category, points)) - target
     end
 
-    def school_strategy(match)
-      key = match.planning_key
-      if @school_strategy_key != key
-        @school_strategy_key = key
-        @school_strategy = GeneralSchoolStrategy.new(match, match.current_player)
-      end
-      @school_strategy
+    def planning_key_for(match)
+      entry = @planning_identity
+      revision = match.planning_revision
+      return entry[2] if entry && entry[0].equal?(match) && entry[1] == revision
+      key = match.planning_key.freeze
+      @planning_identity = [match, revision, key]
+      key
+    end
+
+    def school_strategy(match, key = planning_key_for(match))
+      entry = @school_plan
+      return entry[1] if entry && entry[0] == key
+      strategy = GeneralSchoolStrategy.new(match, match.current_player)
+      @school_plan = [key, strategy]
+      strategy
     end
 
     def cross_value(match, actor, category)
@@ -349,11 +359,11 @@ module GameRoomGames
 
     def bot_tail_position(state, _actor); state[:match_model]; end
     def bot_tail_slots(position, actor)
-      position.sheet(actor).sum { |_,row|position.columns-row.size }
+      position.sheet_view(actor).sum { |_,row|position.columns-row.size }
     end
-    def bot_tail_identity(position, _actor); position.planning_key; end
+    def bot_tail_identity(position, _actor); planning_key_for(position); end
     def bot_tail_choices(position, actor, dice, rolls)
-      position.sheet(actor).flat_map do |category,row|
+      position.sheet_view(actor).flat_map do |category,row|
         next [] if row.size>=position.columns
         choices = []
         choices << category.to_s if position.forecast_record(actor,category,dice:dice,rolls:rolls)

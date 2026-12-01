@@ -325,4 +325,22 @@ LeaguePlanTest.test('cykl przy 256 uczestnikach jest deterministyczny, równy i 
   end
 end
 
+LeaguePlanTest.test('capacity counts agree with the schedule without building it') do
+  planner = GameRoomTournaments::LeaguePlan
+  %w[all_combinations balanced_cycle].each do |pairing|
+    [false, true].each do |rematch|
+      (2..7).each do |seats|
+        (seats..9).each do |n|
+          inputs = {players_per_match: seats, pairing: pairing, rematch: rematch}
+          expected = LeaguePlanTest.build(participants: Array.new(n) { |i| "P#{i}" }, **inputs).size
+          LeaguePlanTest.assert_equal(expected, planner.match_count(participant_count: n, **inputs))
+        end
+      end
+    end
+  end
+  error = LeaguePlanTest.assert_raises(planner::Invalid) { planner.match_count(participant_count: 24, players_per_match: 2,
+    pairing: 'all_combinations', rematch: false, limit: 256) }
+  LeaguePlanTest.assert_equal(:too_many_matches, error.code)
+end
+
 LeaguePlanTest.finish

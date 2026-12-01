@@ -86,18 +86,22 @@ assert(prepared.scene_changes.frozen? && resets.map { |i| prepared.document['tim
       player.play
       [0.1,0.15,0.2].each { |time| now=time; player.tick }
       program, audio = renders.last
+      # The initial frame itself contains a hit. It is audible only when the
+      # recorded rally was running. Subsequent counts refer to later rallies.
+      opening_hits=paused ? 0 : 1
+      assert(Rally.hits(audio)==opening_hits,'Opening hit did not follow its recorded pause state')
       assert(audio.instance_variable_get(:@last_effect)==0, 'Reset consumed an effect from the previous rally')
       assert(!program.sounds['pong_ball'].playing?, 'Reset resumed the previous rally flight')
       [0.24,0.4,0.5].each { |time| now=time; player.tick }
-      assert(Rally.hits(audio)==2, 'The first serve or return after a goal is missing')
+      assert(Rally.hits(audio)==opening_hits+2, 'The first serve or return after a goal is missing')
       assert(program.sounds['pong_ball'].playing?, 'The new rally flight is missing')
       now=0.6;player.tick
-      assert(Rally.hits(audio)==2, 'An unchanged frame replayed an impact')
+      assert(Rally.hits(audio)==opening_hits+2, 'An unchanged frame replayed an impact')
       [0.8,0.85,0.9].each { |time| now=time; player.tick }
-      assert(audio.instance_variable_get(:@last_effect)==0 && Rally.hits(audio)==2,
+      assert(audio.instance_variable_get(:@last_effect)==0 && Rally.hits(audio)==opening_hits+2,
         'The second reset reused effects from the preceding rally')
       [0.94,1.1,1.2].each { |time| now=time; player.tick }
-      assert(Rally.hits(audio)==4, 'The second rally lost or duplicated a serve/return')
+      assert(Rally.hits(audio)==opening_hits+4, 'The second rally lost or duplicated a serve/return')
       player.close
     end
   end

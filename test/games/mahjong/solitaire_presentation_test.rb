@@ -42,8 +42,11 @@ spectator = game.surface_spec(moved, 'Bob')
 assert(spectator.parts.none? { |part| part.id == 'commands' })
 assert_equal(false, spectator.parts.find { |part| part.id == 'board' }.surface.editable)
 assert(spectator.parts.select { |part| part.surface.is_a?(GameSurfaces::QuestionSpec) }.all? { |part| part.surface.read_only })
-%w[tiles pairs].each do |text|
-  assert(next_spec.parts.last.surface.value.include?(text), 'Progress must describe pairs and remaining tiles')
+assert_equal('Pairs removed: 1. Tiles remaining: 142.', next_spec.parts.last.surface.value)
+quit = game.action_for({'kind'=>'command','action'=>'surrender','turn'=>moved.state[:turn]}, moved, 'Alice', context: context).last
+ended = game.incremental_replay(moved, session, [mahjong_event(3, quit.events.first)], repository)
+%w[Alice Carol].each do |viewer|
+  assert_equal('The mahjong solitaire puzzle was ended.', game.surface_spec(ended, viewer).parts.find { |p| p.id == 'status' }.surface.value)
 end
 assert_equal(%w[1 2 3 d], game.custom_game_shortcuts(replay, 'Alice').map(&:key))
 puts 'PASS solitaire presentation: manual layered board, no pair hints, covered faces, layer shortcuts, spectators, undo and stale choices'

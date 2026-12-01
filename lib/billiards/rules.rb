@@ -7,6 +7,11 @@ module GameRoomBilliards
     module_function
 
     def competition?(options); options['discipline'] != 'practice' && !options['discipline'].nil?; end
+    def uses_point_target?(options)
+      discipline = options['discipline']
+      discipline == 'straight' || Table::CAROMS.include?(discipline) ||
+        (discipline == 'english' && options['english_limit'] != 'time')
+    end
     def snooker?(state); state[:options]['discipline'] == 'snooker'; end
     def table(options); Table.new(discipline: options.fetch('discipline', 'practice')); end
     def group(id); id.between?(1, 7) ? 0 : (id.between?(9, 15) ? 1 : nil); end

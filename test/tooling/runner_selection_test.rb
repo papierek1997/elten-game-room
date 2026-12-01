@@ -63,6 +63,14 @@ Dir.mktmpdir('game-room-runner-options-') do |folder|
   assert_equal(nested, GameRoomTestSuites.paths(root: folder), 'default discovery includes fixtures or omits nested scenarios')
   assert_equal(nested, GameRoomTestRunner.expand(['test'], root: folder).map { |entry| entry[:script] })
   assert_equal([File.join(folder, nested.first)], GameRoomTestRunner.expand([File.join(folder, 'test')]).map { |entry| entry[:script] }, 'absolute directory discovery differs')
+  %w[support fixtures].each do |ancestor|
+    checkout=File.join(folder,ancestor,'checkout')
+    FileUtils.cp_r(File.join(folder,'test'),FileUtils.mkdir_p(checkout).first)
+    test_dir=File.join(checkout,'test')
+    assert_equal([File.join(checkout,nested.first)],GameRoomTestRunner.expand([test_dir],root:checkout).map{|e|e[:script]})
+    assert_equal([File.join(checkout,nested.first)],GameRoomTestRunner.expand([test_dir]).map{|e|e[:script]})
+    assert_raises(ArgumentError){GameRoomTestRunner.expand([File.join(test_dir,'support')],root:checkout)}
+  end
   result = GameRoomTestRunner.run(['test'], root: folder, output: StringIO.new)
   assert(GameRoomTestRunner.success?(result) && result.first[:output].include?('nested scenario ran'), 'nested scenario was not executed')
 

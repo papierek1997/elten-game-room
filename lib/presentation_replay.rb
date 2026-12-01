@@ -16,8 +16,8 @@ class GameRoomPresentationReplay
   def transitions(session, replay, new_events)
     return {} if new_events.empty?
     events = replay.accepted_events
-    first_index = events.index(new_events.first)
-    raise ArgumentError, "Presentation events must be a suffix of accepted events" unless first_index && events[first_index..] == new_events
+    first_index = events.length - new_events.length
+    raise ArgumentError, "Presentation events must be a suffix of accepted events" unless first_index >= 0 && events.last(new_events.length) == new_events
     prefix = events.take(first_index)
     key = session_key(session)
     before = if @previous && @session_key == key && @previous.accepted_events == prefix

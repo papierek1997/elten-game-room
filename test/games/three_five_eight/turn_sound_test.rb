@@ -96,6 +96,17 @@ begin
   # branch explicitly without changing the score of the legal game above.
   game = GameRoomGames::ThreeFiveEight.new
   after = GameRoomGames::Replay.new(state: {contract: 'H'})
+  # A player may end an exchange without moving any cards. The kitty is
+  # announced when it is actually delivered, not at each decision to stop.
+  kitty = GameRoomGames::HistoryEntry.new(kind: :kitty)
+  [['stop_exchange', [], []], ['stop_exchange', [kitty], ['draw']],
+   ['choose_contract', [kitty], ['draw']], ['private_draw', [], []],
+   ['private_draw', [kitty], ['draw']], ['return', [kitty], ['draw']]].each do |action, history, expected|
+    actual = game.event_sound_cues(event: {'action' => action}, before_replay: nil,
+      after_replay: after, history: history, viewer: 'Alice', random_variant: nil)
+    failures << "#{action}, kitty=#{!history.empty?}: #{actual.inspect} instead of #{expected.inspect}" unless actual == expected
+    checks += 1
+  end
   [-1, 0, 1].each do |delta|
     entry = GameRoomGames::HistoryEntry.new(kind: :round_result, actor: 'Alice', value: delta)
     cues = game.event_sound_cues(event: {'action' => 'play', 'value' => '2C'}, before_replay: nil,

@@ -11,13 +11,26 @@ include GameRoomTest::Assertions
   end
   identity = env.replay
   checks = 0
+  scoring = false
+  enumerations = 0
+  game.define_singleton_method(:legal_cards) do |*args|
+    enumerations += 1 if scoring
+    super(*args)
+  end
   150.times do
     break if env.replay.state[:phase] == :round_complete || env.finished?
     actor, replay = env.active_actor, env.replay
     actions = env.legal_actions(actor)
-    scores = actions.map { |action| game.bot_action_score(replay, actor, action) }
+    enumerations = 0
+    scoring = true
+    begin
+      scores = actions.map { |action| game.bot_action_score(replay, actor, action) }
+    ensure
+      scoring = false
+    end
     if replay.state[:phase] == :playing
       assert(scores.max.to_f.positive?, "#{id}: retained a card from a previous revision instead of a current legal preference")
+      assert(enumerations <= 1, "#{id}: rebuilt the legal hand #{enumerations} times while scoring a single choice")
       checks += 1
     end
     choice = GameRoomBots.choose(game.bot_strategy, actions: actions, actor: actor,

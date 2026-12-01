@@ -15,14 +15,15 @@ module GameRoomTyping
       @title = EditBox.new(_('Title of the pasted text'), text: item ? item['title'] : '', quiet: true)
       @text = EditBox.new(_('Paste text for typing practice'), type: EditBox::Flags::MultiLine,
         text: item ? item['text'] : '', quiet: true)
-      @entries = @library.entries
+      current_id = item['id'] if item && options['text'] == 'local'
+      @entries = @library.entries(include_id: current_id, progress: false)
       @local = ListBox.new(@entries.map { |entry| GameRoomContent.utf8(entry['title']) },
         header: _('Local text'), index: @entries.index { |entry| entry['id'] == item&.[]('id') }.to_i, quiet: true)
       @manage = Button.new(_('Local texts and progress'))
       @manage.on(:press) do
         previous = @entries[@local.index.to_i]&.[]('id')
         chosen = TextLibraryDialog.new(program, @library).wait
-        @entries = @library.entries
+        @entries = @library.entries(include_id: current_id, progress: false)
         @local.options = @entries.map { |entry| GameRoomContent.utf8(entry['title']) }
         @local.index = @entries.index { |entry| entry['id'] == (chosen || previous) }.to_i
       end

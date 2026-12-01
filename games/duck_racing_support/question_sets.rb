@@ -11,6 +11,10 @@ module GameRoomDuckRacing
 
     module_function
 
+    def matching?(resources, fingerprint)
+      resources[:questions] && (resources[:fingerprint] || resources[:questions].fingerprint) == fingerprint
+    end
+
     # Metadata only: opening the checklist must not parse every question pack.
     # Each set retains its stable ID; language variants stay explicit, never
     # chosen through the interface language or a first-available fallback.
@@ -45,19 +49,27 @@ module GameRoomDuckRacing
       end
     end
 
-    def defaults(language, registry: GameRoomContent.registry)
+    def available_defaults(language, registry: GameRoomContent.registry)
       id = GENERAL_SET_IDS[language]
-      unless id && registry.pack_for(game_id: "quiz", kind: "quiz", set_id: id, language_id: language)
-        raise Unavailable, "The general question set for #{language} is unavailable"
-      end
-      [id]
+      id && registry.pack_for(game_id: "quiz", kind: "quiz", set_id: id, language_id: language) ? [id] : []
+    end
+
+    def defaults(language, registry: GameRoomContent.registry)
+      selected = available_defaults(language, registry: registry)
+      raise Unavailable, "The general question set for #{language} is unavailable" if selected.empty?
+      selected
+    end
+
+    def valid_selection?(ids)
+      ids.is_a?(Array) && !ids.empty? && ids.all? { |id| id.is_a?(String) &&
+        id.valid_encoding? && GameRoomContent::PACK_ID_PATTERN.match?(id) } && ids.uniq.length == ids.length
     end
 
     def selected_packs(ids:, language:, registry: GameRoomContent.registry)
       unless language.is_a?(String) && !language.empty?
         raise Unavailable, "Select the question language"
       end
-      unless ids.is_a?(Array) && !ids.empty? && ids.all? { |id| id.is_a?(String) && !id.empty? } && ids.uniq.length == ids.length
+      unless valid_selection?(ids)
         raise Unavailable, "Select at least one question set without duplicate identifiers"
       end
       ids.sort.map do |id|
@@ -66,10 +78,14 @@ module GameRoomDuckRacing
       end
     end
 
-    def prepare_selected(ids:, language:, registry: GameRoomContent.registry)
-      selected_packs(ids: ids, language: language, registry: registry)
+    def resolved_selection(ids:, language:, registry: GameRoomContent.registry)
+      selected_packs(ids: ids, language: language, registry: registry).map do |pack|
+        [pack, registry.language(pack.language_id)].freeze
+      end.freeze
+    end
 
-      prepare(selection: ids.to_h { |id| [id, language] }, weights: ids.to_h { |id| [id, 1] }, registry: registry)
+    def prepare_selected(ids:, language:, registry: GameRoomContent.registry)
+      prepare_resolved(resolved_selection(ids: ids, language: language, registry: registry))
     end
 
     # selection: { stable_set_id => exact_language_id }
@@ -87,18 +103,25 @@ module GameRoomDuckRacing
         raise Unavailable, "Question-set weights must be specified for every selected set"
       end
 
-      entries = selection.keys.sort.map do |set_id|
+      resolved = selection.keys.sort.map do |set_id|
         language = selection.fetch(set_id)
         pack = registry.pack_for(game_id: "quiz", kind: "quiz", set_id: set_id, language_id: language)
         raise Unavailable, "Selected question set #{set_id}/#{language} is unavailable" unless pack
 
+        [pack, registry.language(language)]
+      end
+      prepare_resolved(resolved, weights: weights)
+    end
+
+    def prepare_resolved(resolved, weights: nil)
+      entries = resolved.map do |pack, profile|
         questions = pack.data["questions"]
         unless questions.is_a?(Array) && !questions.empty? &&
-            questions.all? { |question| valid_question?(question, registry.language(language)) } &&
+            questions.all? { |question| valid_question?(question, profile) } &&
             questions.map { |question| question["id"] }.uniq.length == questions.length
-          raise Unavailable, "Selected question set #{set_id}/#{language} is empty or invalid"
+          raise Unavailable, "Selected question set #{pack.set_id}/#{pack.language_id} is empty or invalid"
         end
-        { pack: pack, questions: questions, weight: weights.fetch(set_id) }.freeze
+        { pack: pack, questions: questions, weight: weights ? weights.fetch(pack.set_id) : 1 }.freeze
       end
       Prepared.new(entries)
     end

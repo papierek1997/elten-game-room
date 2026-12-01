@@ -27,6 +27,8 @@ require_relative "../support/binary_rule_dictionary"
   screen = GameScreen.allocate
   screen.send(:bind_game_shortcuts, form, [field], shortcuts) { raise "Help invoked a move" }
   tips = GameRoomContextHelp.game_field_tips([field])
+  turn_tip = language == "pl" ? "T, odczytać, czyja jest kolej." : "T, read whose turn it is."
+  raise "Wrong F1 turn shortcut after switching to #{language}: #{tips.grep(/^T,/).inspect}" unless tips.grep(/^T,/) == [turn_tip]
   wanted = shortcuts.map { |s| GameRoomContextHelp.shortcut_tip(GameRoomShortcutBindings.key_label(s),s.label) }
   raise "Rules and F1 disagree" unless tips == wanted && wanted.all? { |tip| field.get_tips.include?(tip) }
   raise "Verbose wrapper retained" if tips.any? { |tip| tip.start_with?("Press ","Naciśnij ") || tip.include?(", aby:") }

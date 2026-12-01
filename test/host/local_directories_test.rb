@@ -186,16 +186,16 @@ Dir.mktmpdir('pg-directory-contract-') do |root|
   retry_cleanup = Programs::DirectoryFixture.new(File.join(root, 'retry-cleanup'))
   retry_cleanup.write_json('settings.json', {'display_name'=>'Old', 'untouched'=>123})
   original_update = retry_cleanup.method(:update_json)
-  retry_cleanup.define_singleton_method(:update_json) { |*| raise IOError, 'write refused' }
-  begin
-    GameRoomLocalDirectories.prepare(retry_cleanup)
-    raise 'A failed cleanup was acknowledged'
-  rescue IOError
-    assert(!GameRoomLocalDirectories.ready?(retry_cleanup), 'Failed cleanup prevented retry')
-    assert_equal('Old', retry_cleanup.read_json('settings.json')['display_name'])
-  end
+  now, refusals = 100.0, 0
+  clock = -> { now }
+  retry_cleanup.define_singleton_method(:update_json) { |*| refusals += 1; raise IOError, 'write refused' }
+  10.times { GameRoomLocalDirectories.prepare(retry_cleanup, clock: clock) }
+  assert(GameRoomLocalDirectories.ready?(retry_cleanup, clock: clock), 'Optional cleanup blocked usable directories')
+  assert_equal(1, refusals, 'Opening the widget retried a known failed write')
+  assert_equal('Old', retry_cleanup.read_json('settings.json')['display_name'])
   retry_cleanup.define_singleton_method(:update_json, original_update)
-  GameRoomLocalDirectories.prepare(retry_cleanup)
+  now += GameRoomLocalDirectories::CLEANUP_RETRY
+  GameRoomLocalDirectories.prepare(retry_cleanup, clock: clock)
   assert_equal({'untouched'=>123}, retry_cleanup.read_json('settings.json'))
   [obsolete, clean, missing, corrupt, concurrent, retry_cleanup].each(&:close)
 end

@@ -141,17 +141,26 @@ module GameRoomLocalization
       if revision != 0 || [originals, translations].any? { |offset| offset < 28 || offset + count * 8 > data.bytesize }
         raise ArgumentError, "invalid translation catalog tables"
       end
+      # Decode the two fixed-width tables once. Most entries are singular:
+      # keep those as strings, without splitting and allocating form arrays.
+      descriptor = "#{order}*"
+      originals = data.byteslice(originals, count * 8).unpack(descriptor)
+      translations = data.byteslice(translations, count * 8).unpack(descriptor)
       read = lambda do |table, index|
-        length, offset = data.byteslice(table + index * 8, 8).unpack("#{order}2")
+        length, offset = table[index], table[index + 1]
         raise ArgumentError, "truncated translation catalog" if offset + length > data.bytesize
-        text = data.byteslice(offset, length).dup.force_encoding(Encoding::UTF_8)
+        text = data.byteslice(offset, length).force_encoding(Encoding::UTF_8)
         raise ArgumentError, "invalid translation encoding" unless text.valid_encoding?
         text
       end
-      @entries = count.times.to_h do |index|
-        [read.call(originals, index).split("\0").first.to_s, read.call(translations, index).split("\0", -1)]
+      @entries = {}
+      count.times do |i|
+        key = read.call(originals, i * 2)
+        key = key.split("\0", 2).first.to_s if key.include?("\0")
+        value = read.call(translations, i * 2)
+        @entries[key.freeze] = value.include?("\0") ? value.split("\0", -1) : value
       end
-      @metadata = @entries.fetch("", []).first.to_s.lines.to_h do |line|
+      @metadata = Array(@entries[""]).first.to_s.lines.to_h do |line|
         name, value = line.split(":", 2)
         [name.to_s.strip, value.to_s.strip]
       end
@@ -165,7 +174,8 @@ module GameRoomLocalization
       key = context ? "#{context}\u0004#{source}" : source
       index = count.nil? ? 0 : @plural_rule.index(count)
       return nil unless index.is_a?(Integer) && index >= 0 && index < @plural_count
-      value = @entries[key]&.[](index)
+      entry = @entries[key]
+      value = entry.is_a?(Array) ? entry[index] : (entry if index.zero?)
       value.dup unless value.to_s.empty?
     end
   end
@@ -175,14 +185,15 @@ module GameRoomLocalization
 
     def initialize(catalogs:, primary:, known: [])
       @catalogs = catalogs
-      @primary = primary.to_s
-      @known = known.to_a.map(&:to_s).uniq
+      @primary = primary.to_s.dup.freeze
+      @known = known.to_a.map { |language| language.to_s.dup.freeze }.uniq.freeze
+      @fallbacks = ([@primary] + @known.reject { |language| language == "en" } + ["en"]).uniq.freeze
     end
 
     def translate(source, plural: nil, count: nil, context: nil, fallback_to_common: false)
       source = source.to_s.dup.force_encoding(Encoding::UTF_8)
       fallback = plural && count.to_i != 1 ? plural.to_s.dup.force_encoding(Encoding::UTF_8) : source
-      ([@primary] + @known.reject { |language| language == "en" } + ["en"]).uniq.each do |language|
+      @fallbacks.each do |language|
         return fallback if language == "en"
         translated = @catalogs[language]&.translate(source, context: context, count: count)
         if !translated && context && fallback_to_common

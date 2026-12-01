@@ -1,4 +1,5 @@
 require_relative "base"
+require_relative "shared_wins"
 require_relative "../lib/game_bots"
 require_relative "../lib/farkle_strategy"
 require_relative "../lib/game_snapshot"
@@ -9,6 +10,7 @@ require_relative "../lib/game_room_localization"
 module GameRoomGames
   using GameRoomLocalization::Translations
   class Farkle < Base
+    include SharedWins
     def tournament_small_point_policy(options:)
       tournament_target_small_points(normalize_options(options).fetch('score_limit'))
     end
@@ -376,10 +378,7 @@ module GameRoomGames
       outcome = tournament_export_result(replay, options: options)
       return outcome unless outcome[:draw]
 
-      scores = participant_scores(replay)
-      active = tournament_remaining_players(replay.state)
-      highest = active.map { |player| scores.fetch(player) }.max
-      outcome.merge(winners: active.select { |player| scores.fetch(player) == highest }, draw: false)
+      outcome.merge(winners: shared_outcome_winners(replay), draw: false)
     end
 
     def shortcut_features
@@ -634,16 +633,24 @@ module GameRoomGames
       true
     end
 
+    def shared_outcome_winners(replay); final_leaders(replay.state); end
+
+    def final_leaders(state)
+      scores = state.fetch(:scores)
+      active = tournament_remaining_players(state)
+      highest = active.map { |player| scores.fetch(player) }.max
+      active.select { |player| scores.fetch(player) == highest }
+    end
+
     def finish_turn(state, actor, event_id, history)
       active = tournament_remaining_players(state)
       next_actor = next_active_player(state, actor)
       if state[:final_round] && same_user?(next_actor, active.first)
-        highest = active.map { |player| state[:scores].fetch(player) }.max
-        winners = active.select { |player| state[:scores][player] == highest }
+        winners = final_leaders(state)
         state[:winner] = winners.first if winners.length == 1
         state[:draw] = winners.length > 1
         state[:phase], state[:current_player] = :finished, nil
-        history << result_history(event_id: event_id, winner: state[:winner], draw: state[:draw])
+        history << finished_result_history(event_id, winners, state.fetch(:players))
         return
       end
       state[:phase] = :awaiting_roll

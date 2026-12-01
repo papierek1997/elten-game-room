@@ -1,6 +1,7 @@
 # encoding: UTF-8
 require_relative 'preferences'
 require_relative '../game_room_ui'
+require_relative '../game_sound_output'
 
 require_relative '../game_room_localization'
 
@@ -61,12 +62,12 @@ module GameRoomDarts
       form.add_timer(timer) if timer
       form.wait
       return unless accepted
-      values = Preferences.normalize('locator_sound' => choices.fetch(locator.index.to_i),
+      # Only the fields the player can edit belong to this dialog. The ranking
+      # worker can confirm a new difficulty while the form is open.
+      values = {'locator_sound' => choices.fetch(locator.index.to_i),
         'public_rankings' => public_rankings.checked == true,
-        'unlocked_difficulty' => @values['unlocked_difficulty'],
-        'unlocked_account' => @values['unlocked_account'],
         'private_records_in_history' => private_history.checked == true,
-        'mouse_input' => mouse_input.checked == true)
+        'mouse_input' => mouse_input.checked == true}
       publish_saved = !@values['public_rankings'] && values['public_rankings'] && @confirm_publish.call
       Outcome.new(values: values, publish_saved: publish_saved)
     ensure
@@ -85,7 +86,7 @@ module GameRoomDarts
         return
       end
       @program.manage(@preview) if @program.respond_to?(:manage)
-      @preview.volume = 1.0 if @preview.respond_to?(:volume=)
+      GameRoomSoundOutput.apply_game(@program, @preview, 1.0, restart: true)
       @preview.play
     end
 

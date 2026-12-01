@@ -18,7 +18,7 @@ begin
       presenter = GameRoomEventPresenter.new(game: -> { game }, repository: -> { h.repositories['Alice'] },
         program: -> { ProgramDouble.new(h.broker.endpoint('Alice')) }, viewer: -> { 'Alice' }, client: -> { nil },
         surface_state: -> { nil }, clock: -> { nil }, covered: -> { true }, speech: ->(*) {}, trace: ->(*) {},
-        history_changed: ->(*) {}, session_changed: -> {})
+        session_changed: -> {})
       # The first real presenter callback compares this key with a nil prior
       # replay. Opening the table must neither crash nor emit duplicate cues.
       presenter.process_new_events(replay, session: h.session)

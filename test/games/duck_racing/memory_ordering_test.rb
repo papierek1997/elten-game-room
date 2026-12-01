@@ -35,7 +35,7 @@ class DuckMemoryOrderingTest
       program: -> { @program }, viewer: -> { viewer }, client: -> { @client }, surface_state: -> { {} },
       clock: -> { @program.now_ms / 1000.0 }, covered: -> { covered },
       speech: ->(text) { $spoken_messages << text }, trace: ->(*_args, **_options) {},
-      history_changed: ->(*_args) {}, session_changed: -> {})
+      session_changed: -> {})
     @presenter.process_new_events(@replay, session: @h.session)
     @client.before_wait(@replay, viewer)
     $spoken_messages.clear

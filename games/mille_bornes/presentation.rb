@@ -129,12 +129,20 @@ module GameRoomGames
 
     def describe_event(event, repository, replay, _viewer)
       event_id = repository.event_id(event)
-      replay.history.select { |entry| entry.event_id == event_id }.map(&:text)
+      GameRoomSnapshot.history_for_event(replay.history, event_id).map(&:text)
     end
 
     def event_sound_cues(event:, before_replay:, after_replay:, history:, viewer:, random_variant:)
-      return nil if before_replay == nil || history.empty?
-      return nil if before_replay.history.any? { |entry| entry.event_id == history.first.event_id }
+      return nil unless before_replay
+      recycled = after_replay.state[:recycle_count] > before_replay.state[:recycle_count]
+      if event["action"] == "private_recycle"
+        # The pool changes before anyone can draw. It has no spoken history
+        # entry; the later private acknowledgements and draw are distinct.
+        state = after_replay.state
+        return "card-shuffle" if recycled && event["value"] == "#{state[:round]}|#{state[:private_pool]}"
+        return nil
+      end
+      return nil if history.empty? || !GameRoomSnapshot.history_for_event(before_replay.history, history.first.event_id).empty?
 
       cues = case event["action"]
       when "deal", "private_deal" then "shuffle"
@@ -145,7 +153,7 @@ module GameRoomGames
         sound = card_sound(card_type(selection.fetch("card")))
         event["action"] == "dirty_trick" ? [sound, "mille_dirty_trick"] : sound
       end
-      if after_replay.state[:recycle_count] > before_replay.state[:recycle_count]
+      if recycled
         cues = ["card-shuffle"] + Array(cues)
       end
       cues

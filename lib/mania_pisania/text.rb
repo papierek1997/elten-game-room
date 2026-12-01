@@ -28,27 +28,30 @@ module GameRoomTyping
       "\u00ad" => '', "\u200b" => '', "\u2060" => '', "\ufeff" => ''
     }.freeze
     BASIC = /\A[\x20-\x7e\p{Latin}\p{Cyrillic}¡¿\s]*\z/
+    # Match only characters whose spelling changes. Ordinary letters, spaces
+    # and hyphens need no per-character strings or Ruby callbacks.
+    TYPOGRAPHY = Regexp.union(*REPLACEMENTS.keys, /[\p{Pd}\p{Zs}&&[^ \-]]/, /[\uff01-\uff5e]/)
 
     def self.normalize(value)
       text = GameRoomContent.utf8(value)
+      return text.gsub(/\r\n?/, "\n") if text.ascii_only?
       text = UnicodeNormalize.normalize(text, :nfc)
-      text.each_char.map do |character|
-        if REPLACEMENTS.key?(character)
-          REPLACEMENTS.fetch(character)
-        elsif character.match?(/\p{Pd}/)
-          '-'
-        elsif character.match?(/\p{Zs}/)
-          ' '
-        elsif character.ord.between?(0xff01, 0xff5e)
+      text.gsub(TYPOGRAPHY) do |character|
+        REPLACEMENTS.fetch(character) do
+          next '-' if character.match?(/\p{Pd}/)
+          next ' ' if character.match?(/\p{Zs}/)
           (character.ord - 0xfee0).chr
-        else
-          character
         end
-      end.join.gsub(/\r\n?/, "\n")
+      end.gsub(/\r\n?/, "\n")
     end
 
     def self.unsupported(value)
-      normalize(value).each_char.reject { |character| BASIC.match?(character) }.uniq
+      unsupported_normalized(normalize(value))
+    end
+
+    def self.unsupported_normalized(text)
+      return [] if BASIC.match?(text)
+      text.each_char.reject { |character| BASIC.match?(character) }.uniq
     end
 
     def self.equivalent?(actual, expected)
@@ -63,7 +66,7 @@ module GameRoomTyping
 
     def initialize(text)
       @text = KeyboardText.normalize(text).strip.freeze
-      invalid = KeyboardText.unsupported(@text)
+      invalid = KeyboardText.unsupported_normalized(@text)
       raise UnsupportedCharacters, invalid unless invalid.empty?
       raise ArgumentError, 'text has no words' if @text.empty?
 
@@ -81,6 +84,7 @@ module GameRoomTyping
       @sentences << current.join(' ').freeze unless current.empty?
       @tokens.freeze
       @sentences.freeze
+      freeze
     end
 
     private

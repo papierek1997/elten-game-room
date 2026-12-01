@@ -1,6 +1,12 @@
 require_relative '../../support/ui'
 require_relative '../../../games/darts'
 require_relative '../../../lib/darts/rankings/screen'
+require_relative '../../../lib/darts/settings'
+
+class CheckBox < FakeControl
+  attr_accessor :checked
+  def initialize(_, checked: false); super(); @checked = checked; end
+end unless defined?(CheckBox)
 
 def assert(value, message); raise message unless value; end
 
@@ -24,7 +30,7 @@ end
 # Load the actual application accessors, not a copied cache implementation.
 path = File.expand_path('../../../__app.rb', __dir__)
 source = File.read(path, encoding: 'UTF-8')
-%w[darts_preferences remember_darts_unlock].each do |name|
+%w[darts_preferences remember_darts_unlock show_darts_settings].each do |name|
   fragment = source[/^  def #{name}(?:\([^\n]*\))?\r?\n.*?^  end\b/m]
   raise "Application method boundary missing: #{name}" unless fragment
   DartsAccountPreferencesProgram.class_eval(fragment, path)
@@ -52,4 +58,32 @@ assert(GameRoomDarts::Preferences.for_account({'unlocked_difficulty'=>'legendary
   .fetch('unlocked_difficulty') == 'hard', 'an unowned legacy cache granted an account unlock')
 assert(GameRoomDarts::Preferences.normalize('unlocked_account'=>'x' * 65)['unlocked_account'] == '',
   'an invalid account identity entered the progression cache')
+
+# The result worker can deliver progression while a different application
+# instance has its Settings form open. Neither operation owns the other's fields.
+DartsAccountPreferencesProgram.settings = {'darts'=>{}}
+editor, worker = 2.times.map { DartsAccountPreferencesProgram.new }
+save = true
+original_wait = Form.instance_method(:wait)
+Form.send(:define_method, :wait) do
+  assert(worker.remember_darts_unlock('expert'), 'the independent result did not arrive')
+  fields.fetch(2).index = 2
+  (save ? accept_button : cancel_button).trigger(:press)
+end
+begin
+  [true, false].each do |accept|
+    save = accept
+    DartsAccountPreferencesProgram.settings = {'darts'=>{}}
+    editor, worker = 2.times.map { DartsAccountPreferencesProgram.new }
+    worker.darts_preferences
+    editor.show_darts_settings
+    [DartsAccountPreferencesProgram.settings.fetch('darts'), editor.darts_preferences, worker.darts_preferences].each do |values|
+      assert(values['unlocked_account']=='alice' && values['unlocked_difficulty']=='expert',
+        'closing settings reverted the level just earned on this account')
+      assert(values['locator_sound']==(save ? 'bright' : 'round'), 'settings and progression used different preference snapshots')
+    end
+  end
+ensure
+  Form.send(:define_method, :wait, original_wait)
+end
 puts 'PASS Darts progression: actual application cache, account switch/return and late feedback isolation'

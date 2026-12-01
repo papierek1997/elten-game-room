@@ -101,7 +101,6 @@ module GameRoomGames
       end
 
       def members_for(unit)
-        return @players if unit == "all"
         return @assignment.members_for(unit) if @assignment != nil
 
         @players.select { |player| player.to_s.casecmp(unit.to_s) == 0 }
@@ -538,7 +537,9 @@ module GameRoomGames
         card = selection["card"].to_s
         hand = hand_for(state, actor)
         return [:card_not_in_hand, nil] if hand == nil || !hand.include?(card)
-        return [:must_follow_suit, nil] if !legal_cards(state, actor).include?(card)
+        unless legal_cards(state, actor).include?(card)
+          return [state[:current_trick].empty? ? :spades_not_broken : :must_follow_suit, nil]
+        end
 
         [:ok, event_plan("play", card)]
       else
@@ -562,6 +563,8 @@ module GameRoomGames
         _("This card is not in your hand.")
       when :must_follow_suit
         _("You must follow the suit that was led.")
+      when :spades_not_broken
+        _("You cannot lead a spade yet. Lead another suit.")
       else
         super
       end
@@ -569,7 +572,7 @@ module GameRoomGames
 
     def describe_event(event, repository, replay, viewer)
       event_id = repository.event_id(event)
-      entries = replay.history.select { |entry| entry.event_id.to_i == event_id }
+      entries = GameRoomSnapshot.history_for_event(replay.history, event_id)
       return nil if entries.empty?
 
       entries.map(&:text)

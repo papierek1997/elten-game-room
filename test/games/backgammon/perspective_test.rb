@@ -1,6 +1,7 @@
 require_relative '../../support/typing_native_form'
 require_relative '../../../games/backgammon'
 require_relative '../../support/assertions'
+require_relative '../../support/snapshot_work'
 include GameRoomTest::Assertions
 
 repository = Object.new
@@ -67,4 +68,38 @@ NativeOptionTest.language = 'en'
   assert_equal([expected], game.describe_event_for_display(event, repository, replay, 'Bob'))
   assert_equal(expected, game.history_entries_for_display(replay, 'Bob').find { |entry| entry.kind == :move }.text)
 end
+
+# A redraw (e.g. chat) has no new moves to translate. One real append
+# translates only the new move, in each seat's own coordinates.
+game = GameRoomGames::Backgammon.new
+def repository.replay_authentication_identity; :native_test; end
+native_log = ->(rows) { GameRoomSnapshot::EventLog.from_owned(GameRoomSnapshot.copy(rows)) }
+prefix = native_log.call(events[0...-1])
+first = game.replay({}, prefix, repository)
+translated = 0
+game.define_singleton_method(:displayed_history_entry) do |entry, side|
+  translated += 1 if entry.kind == :move
+  super(entry, side)
+end
+%w[Alice Bob].each { |name| game.history_entries_for_display(first, name) }
+translated = 0
+game.history_entries_for_display(game.replay({}, prefix, repository), 'Watcher')
+assert_equal(0, translated, 'A spectator redraw reformatted existing checker moves')
+native = GameRoomSnapshot::EventLog.from_owned(prefix + [events.last.dup], previous: prefix)
+extended = GameRoomTest::SnapshotWork.without_prefix_walk { game.replay({}, native, repository) }
+assert(extended.history.is_a?(GameRoomSnapshot::HistoryLog) && extended.history.ordered)
+%w[Alice Bob].each { |name| game.history_entries_for_display(extended, name) }
+assert_equal(2, translated, 'A new move must be projected once per seat, not once per old move')
+assert_equal(8, GameRoomSnapshot.history_for_event(extended.history, 8).fetch(0).event_id)
+NativeOptionTest.language = 'pl'
+again = game.history_entries_for_display(extended, 'Alice')
+assert(again.last.text.include?('z pola 15 na pole 16'), 'A retained English projection crossed a change of language')
+NativeOptionTest.language = 'en'
+corrected = native_log.call([events.first, events[1].merge('value'=>'13,7,6')])
+amended = game.replay({}, corrected, repository)
+assert(game.history_entries_for_display(amended, 'Alice').last.text.include?('point 12 to point 18'),
+  'Corrected earlier moves reused the wrong perspective history')
+raw = game.replay({}, events, repository)
+raw.history.last.text = 'local copy only'
+assert(game.replay({}, events, repository).history.last.text != 'local copy only', 'Mutable history corrupted its checkpoint')
 puts 'PASS reported Backgammon capture: board, live speech and exported history agree for both seats, observers, five languages, replacements, entry and bearing off'

@@ -220,7 +220,8 @@ module GameRoomGames
       save, cancel = Button.new(_("Save")), Button.new(_("Cancel"))
       form = GameRoomUI::Form.new([music, music_volume, effects, effects_volume, dictionary, save, cancel],
         program: @program, quiet: true)
-      form.cancel_button = cancel
+      form.accept_button, form.cancel_button = save, cancel
+      saved = false
       dictionary.on(:press) do
         dictionary_dialog
         dictionary.focus
@@ -228,10 +229,14 @@ module GameRoomGames
       save.on(:press) do
         @audio.save("music" => music.checked, "effects" => effects.checked,
           "music_volume" => 100 - music_volume.index, "effects_volume" => 100 - effects_volume.index)
+        saved = true
         form.resume
+      rescue IOError, SystemCallError
+        alert(_("Local settings could not be saved."))
       end
       cancel.on(:press) { form.resume }
       form.wait
+      saved
     end
 
     def dictionary_dialog

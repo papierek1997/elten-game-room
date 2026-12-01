@@ -7,6 +7,46 @@ module GameRoomSessionContracts
     def local_session_actor; user; end
   end
   GameSnapshot = Struct.new(:session, :events, keyword_init: true)
+
+  module ActionReceipt
+    module_function
+
+    def indexed?(events, repository)
+      repository.respond_to?(:native_event_log?) && repository.native_event_log?(events)
+    end
+
+    def confirmed_input(events, inserted, repository)
+      if indexed?(events, repository) && inserted.all? { |row| events.row_for(repository.event_id(row)) }
+        return events
+      end
+      (events + inserted).uniq { |row| repository.event_id(row) }.sort_by { |row| repository.event_id(row) }
+    end
+
+    def accepted?(events, inserted, repository)
+      wanted = inserted.to_h { |row| [repository.event_id(row), row['move_id']] }
+      includes_expected?(events, wanted, repository)
+    end
+
+    def accepted_ids?(events, ids, repository)
+      includes_expected?(events, ids.to_h { |id| [id, nil] }, repository)
+    end
+
+    def includes_expected?(events, wanted, repository)
+      return true if wanted.empty?
+      if indexed?(events, repository)
+        return wanted.all? { |id, move| (row = events.row_for(id)) && (!move || row['move_id'] == move) }
+      end
+      events.reverse_each do |row|
+        id = repository.event_id(row)
+        if wanted.key?(id) && (!wanted[id] || wanted[id] == row['move_id'])
+          wanted.delete(id)
+          return true if wanted.empty?
+        end
+      end
+      false
+    end
+    private_class_method :includes_expected?
+  end
   RoomSnapshot = Struct.new(:table, :members, :bots, :observers, keyword_init: true)
   PresentationSnapshot = Struct.new(:session, :table, :replay, :members, :activity, :snapshot, :room, keyword_init: true)
   PendingWrite = Struct.new(:message_id, :packet, :sender, :writing, :uncertain, :error, :random_request, :pool_request, :write_guard,

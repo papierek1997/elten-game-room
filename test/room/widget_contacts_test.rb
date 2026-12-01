@@ -33,12 +33,12 @@ app.define_singleton_method(:widget_table_available?) { |_row| true }
 app.define_singleton_method(:game_room_settings) { |reload: false| settings }
 assert(app.send(:load_widget_table_snapshots).is_a?(GameRoomWidget::Loading) && loads == 0, "cold filter pretended to have no tables or waited for contacts")
 worker.finish
-assert(app.send(:load_widget_table_snapshots) == [rows[0]], "widget did not intersect owners with selected games")
+assert(app.send(:load_widget_table_snapshots).for_display == [rows[0]], "widget did not intersect owners with selected games")
 names = ["Eve"]
 cache.snapshot(force: true)
 assert(app.send(:load_widget_table_snapshots).is_a?(GameRoomWidget::Loading), "R reused old contacts")
 worker.finish
-assert(app.send(:load_widget_table_snapshots) == [rows[1]], "R did not update contact add/remove")
+assert(app.send(:load_widget_table_snapshots).for_display == [rows[1]], "R did not update contact add/remove")
 settings = settings.merge("widget_contacts_only" => false)
 assert(app.send(:load_widget_table_snapshots) == [rows[0], rows[1], rows[3]], "disabled contact filter changed ordinary widget behavior")
 

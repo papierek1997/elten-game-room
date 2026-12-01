@@ -9,7 +9,9 @@ catalog = count.times.to_h do |i|
   length, offset = bytes.byteslice(translations + i * 8, 8).unpack("V2")
   [key, bytes.byteslice(offset, length).force_encoding("UTF-8")]
 end
-messages = GameRoomTranslationCatalog.read_po(File.join(root, 'locale/pl.po')).filter_map do |entry|
+po = GameRoomTranslationCatalog.read_po(File.join(root, 'locale/PL.po'))
+GameRoomTranslationCatalog.validate!(po)
+messages = po.filter_map do |entry|
     # Empty plural forms are represented by NUL separators, not an empty
     # Ruby string. Like the compiler, exclude untranslated/obsolete entries.
     next if entry.msgid.empty? || entry.msgstr.to_s.delete("\0").empty? || entry.fuzzy? || entry.obsolete?
@@ -19,9 +21,6 @@ messages = GameRoomTranslationCatalog.read_po(File.join(root, 'locale/pl.po')).f
     value = entry.msgstr
     raise "Uncompiled translation: #{key}" unless catalog[key] == value
     raise "Invalid encoding: #{key}" unless value.valid_encoding?
-    value.split("\0").each do |variant|
-      raise "Invalid placeholders: #{key}" unless variant.scan(/%\{[^}]+\}/).sort == key.split("\0").first.scan(/%\{[^}]+\}/).sort
-    end
     raise "Missing Polish plural: #{key}" if key.include?("\0") && value.split("\0").length != 3
     key
 end

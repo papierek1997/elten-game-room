@@ -80,6 +80,10 @@ module GameRoomTwentyOneStrategy
           coefficient = coefficient * (remaining - tied) / (tied + 1)
           term
         end
+      elsif best == 21
+        # A sole 21 would score for an opponent. Matching it keeps the
+        # round scoreless, but only if no other seat also makes 21.
+        sum == best && ties == 1 ? below**remaining : 0.0
       else
         sum > best ? below**remaining * (sum == 21 ? 1 + bonus : 1) : 0.0
       end

@@ -38,6 +38,40 @@ cases.run("property groups and rent details") do
   assert(state[:last_roll].to_i == 0, "Inspection changed the game")
 end
 
+cases.run("current deed explains terms without expanding every browse row; mortgage does not create wealth") do
+  game = GameRoomGames::Monopoly.new
+  state = game.send(:initial_state, %w[Alice Bob], game.default_options)
+  replay = GameRoomGames::Replay.new(state: state, players: state[:players], current_player: "Alice")
+  at = ->(index) do
+    state[:positions]["Alice"] = index
+    game.custom_game_shortcuts(replay, "Alice").find { |item| item.key == "f" }.message
+  end
+  assert(at.call(6).include?("Base rent: 6. Building cost: 50. Mortgage value: 50."), "Street deed lacks its terms")
+  assert(at.call(5).include?("Base rent: 25."), "Railroad deed lacks its basic rent")
+  assert(at.call(12).include?("4 times the dice total"), "Utility deed used a previous dice roll")
+  assert(at.call(0) == "This square has no deed.", "Start acquired a fictitious deed")
+  state[:owners][6] = 'Alice'
+  worth = game.participant_scores(replay)['Alice']
+  state[:cash]['Alice'] += 50
+  state[:mortgaged][6] = true
+  assert(game.participant_scores(replay)['Alice'] == worth, "Mortgage was counted as a gain")
+  assert(at.call(6).include?("No rent: this property is mortgaged."), "Mortgage did not disable current rent")
+  rows = game.custom_game_shortcuts(replay, "Alice").find { |item| item.key == "v" && item.modifiers.empty? }.choices
+  assert(rows.none? { |row| row.label.include?("Base rent") }, "F details clutter the holdings list")
+end
+
+cases.run("a property translates only its own group") do
+  game = GameRoomGames::Monopoly.new
+  %w[azure light_blue dark_blue blue red missing].zip(['light blue group','light blue group','dark blue group','dark blue group','red group','missing']).each do |colour,expected|
+    translated=[]
+    trace=TracePoint.new(:call) do |e|
+      translated << e.binding.local_variable_get(:source) if e.defined_class==GameRoomLocalization.singleton_class && e.method_id==:translate
+    end
+    label=trace.enable { game.send(:property_group_label,{type: :property,group: colour}) }
+    assert(label==expected && translated==(colour=='missing' ? [] : [expected]),"Wrong or redundant group translations for #{colour}: #{translated.inspect}")
+  end
+end
+
 cases.run("presentation avoids bot trade enumeration") do
   game = GameRoomGames::Monopoly.new
   players = %w[Alice Bob Carol Dave]

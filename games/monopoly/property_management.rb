@@ -4,6 +4,8 @@ module GameRoomGames
   using GameRoomLocalization::Translations
   class Monopoly
     module PropertyManagement
+      RAILROAD_RENTS = [25, 50, 100, 200, 400, 600].freeze
+      UTILITY_MULTIPLIERS = [4, 10, 25, 50].freeze
       private
 
       def apply_buy(state, event, actor, repository, history)
@@ -38,7 +40,9 @@ module GameRoomGames
           state[:auction_passed] = {}
           state[:auction_origin] = actor
           state[:current_player] = next_active_player(state, actor)
+          # An already settled auction from an older client must retain its buyer.
           set_auction_deadline(state, event["value"].to_i, id)
+          state[:auction_enforce_deadline] = state[:auction_deadline].positive? && event["value"].to_s.end_with?("|timed")
           history << HistoryEntry.new(key: "auction_start:#{id}", text: _("Auction begins: %{property}.") % { property: property_name_and_group(square) }, event_id: id, actor: actor, kind: :game)
         else
           state[:phase] = :turn_complete
@@ -171,11 +175,11 @@ module GameRoomGames
       def rent_for(state, square, owner)
         if square[:type] == :railroad
           count = owned_squares(state, owner).count { |item| item[:type] == :railroad }
-          return money(state, [25, 50, 100, 200, 400, 600].fetch(count - 1))
+          return money(state, RAILROAD_RENTS.fetch(count - 1))
         end
         if square[:type] == :utility
           utilities = owned_squares(state, owner).count { |item| item[:type] == :utility }
-          return state[:last_roll].to_i * money(state, [4, 10, 25, 50].fetch(utilities - 1))
+          return state[:last_roll].to_i * money(state, UTILITY_MULTIPLIERS.fetch(utilities - 1))
         end
         houses = state[:houses][square[:index]].to_i
         rent = square[:rents][houses]

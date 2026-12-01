@@ -208,6 +208,10 @@ class GameRoomTransport
     @live_store.game_action_limits(table_or_id)
   end
 
+  def game_history_space(table_or_id)
+    @live_store.game_history_space(table_or_id)
+  end
+
   def game_events(session, force: false, read_only: false)
     @live_store.game_events(session, force: force, read_only: read_only)
   end
@@ -272,8 +276,8 @@ class GameRoomTransport
     @live_store.wait_for_room(table_id, timeout: timeout)
   end
 
-  def deactivate_table(table_id:, deferred: false)
-    @live_store.deactivate_room(table_id, deferred: deferred)
+  def deactivate_table(table_id:, deferred: false, expected_guest: nil)
+    @live_store.deactivate_room(table_id, deferred: deferred, **(expected_guest ? {expected_guest: expected_guest} : {}))
   end
 
   def connected_users(table_id)

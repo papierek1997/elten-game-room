@@ -37,7 +37,7 @@ balut = GameRoomGames::Balut.new
   GameRoomTestLocalization.use_language(language)
   assert(general.send(:category_label, 1) == expected, "#{language}: General retained a category's load-time language")
   state = yahtzee.send(:initial_state, %w[Alice Bob], yahtzee.default_options)
-  first_row = yahtzee.score_sheet_choices(state, 'Alice')[1].label
+  first_row = yahtzee.score_sheet_choices(state, 'Alice').first.label
   assert(first_row.start_with?(expected + ':'), "#{language}: Yahtzee retained a category's load-time language")
   expected_fours = GameRoomLocalization.translate('Fours')
   assert(balut.send(:category_label, :fours) == expected_fours, "#{language}: Balut retained a category's load-time language")

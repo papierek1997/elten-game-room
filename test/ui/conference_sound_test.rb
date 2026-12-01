@@ -11,7 +11,7 @@ program.define_singleton_method(:game_room_sound_enabled?) { |_| enabled }
 entry = Struct.new(:id, :kind, :actor).new(1, 'voice_started', 'Alice')
 build = -> { GameRoomEventPresenter.new(game:nil, repository:nil, program:-> {program}, viewer:nil,
   client:nil, surface_state:nil, clock:nil, covered:nil, speech:->(*) {}, trace:nil,
-  history_changed:nil, session_changed:nil) }
+  session_changed:nil) }
 presenter = build.call
 presenter.process_table_activity([], viewer:'Bob', text:->(*) {''})
 2.times { presenter.process_table_activity([entry], viewer:'Bob', text:->(*) {''}) }

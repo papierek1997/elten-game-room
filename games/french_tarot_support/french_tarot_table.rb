@@ -38,22 +38,43 @@ module GameRoomGames
     def bot_action_score(replay, actor, action, context: nil)
       state = replay.state
       case action["action"]
-      when "tarot_bid" then return tarot_bid_score(state, actor, action)
+      when "tarot_bid"
+        bid = cached_card_bot_decision(replay, actor, :bid) { preferred_tarot_bid(state, actor) }
+        return action["choice"] == bid ? 1 : 0
       when "tarot_call" then return tarot_call_score(state, actor, action)
-      when "tarot_handful" then return tarot_handful_score(state, actor, action)
+      when "tarot_handful"
+        announce = cached_card_bot_decision(replay, actor, :handful) do
+          hand = hand_for(state, actor).filter_map { |card| FrenchTarotCards::DECODED[card] }
+          FrenchTarotBot.bid(hand, [:pass, *FrenchTarotScoring::CONTRACTS.keys]) != :pass
+        end
+        return announce ? 2 + action.fetch("choice").to_i : -1
       end
       return -1 unless action["kind"] == "card"
-      return tarot_discard_score(state, actor, action) if state[:phase] == :discard
-
-      seats = state[:seats]
-      legal = legal_cards(state, actor).map { |card| FrenchTarotCards.decode(card) }
-      trick = table_cards(state).map { |card| FrenchTarotCards.decode(card) }
-      leader = state[:trick].first&.first || actor
-      if state[:tarot_misere]
-        winning = FrenchTarotTrick.winner(trick + [FrenchTarotCards.decode(action["card"])]) == trick.size
-        return (winning ? -100 : 100) + FrenchTarotBot.cost(FrenchTarotCards.decode(action["card"]))
+      if state[:phase] == :discard
+        cards = cached_card_bot_decision(replay, actor, :discard) do
+          hand = hand_for(state, actor).filter_map { |card| FrenchTarotCards::DECODED[card] }
+          FrenchTarotBot.discard(hand, count: tarot_kitty_size(state) - state[:kitty].size)
+        end
+        return cards.include?(FrenchTarotCards.decode(action["card"])) ? 1 : 0
       end
+      if state[:tarot_misere]
+        trick = cached_card_bot_decision(replay, actor, :misere_trick) { table_cards(state).map { |card| FrenchTarotCards.decode(card) } }
+        return FrenchTarotBot.misere_play_score(FrenchTarotCards.decode(action["card"]), trick,
+          closes_trick: trick.size + 1 == state[:seats].size, last_trick: hand_for(state, actor).size == 1)
+      end
+      preferred = cached_card_bot_decision(replay, actor, :play) { preferred_tarot_play(replay, actor) }
+      preferred && action["card"] == preferred ? 1 : 0
+    end
+
+    private def preferred_tarot_play(replay, actor)
+      state = replay.state
+      seats = state[:seats]
+      current = state[:trick].map { |player, value| [seats.index(player), FrenchTarotCards.decode(value)] }
+      trick = current.map(&:last)
+      legal = legal_cards(state, actor).map { |card| FrenchTarotCards.decode(card) }
+      leader = state[:trick].first&.first || actor
       own_hand = hand_for(state, actor)
+      hand = own_hand.map { |value| FrenchTarotCards.decode(value) }
       called = state[:called_cards]
       public_owners = state[:called_owners]
       owned = called.select { |value| own_hand.include?(value) }
@@ -61,22 +82,19 @@ module GameRoomGames
       known_attackers << actor unless owned.empty?
       card = FrenchTarotBot.play(legal, trick, taker: player_index(seats, state[:taker]),
         seat: player_index(seats, actor), leader: player_index(seats, leader),
-        hand: own_hand.map { |value| FrenchTarotCards.decode(value) }, seats: seats.size,
+        hand: hand, seats: seats.size,
         attackers: known_attackers.uniq.map { |name| player_index(seats, name) },
         unknown_partners: !(called - public_owners.keys - owned).empty?)
-      return card && action["card"] == FrenchTarotCards.encode(card) ? 1 : 0 if seats.size != 4
-      current = state[:trick].map { |player, value| [seats.index(player), FrenchTarotCards.decode(value)] }
-      revision = replay.accepted_events.size
-      unless @tarot_bot_replay.equal?(replay) && @tarot_bot_revision == revision && @tarot_bot_actor == actor
+      if seats.size == 4
         taker = seats.index(state[:taker])
         units = seats.each_index.map { |seat| seat == taker ? 0 : 1 }
         known_discard = seats.index(actor) == taker && %i[petite pousse garde].include?(state[:contract])
         view = {seat: seats.index(actor), units: units, trick: current, deck: FrenchTarotCards::CARDS,
-          hand: hand_for(state, actor).map { |value| FrenchTarotCards.decode(value) },
+          hand: hand,
           counts: seats.map { |player| state[:hands][player].size },
           played: GameRoomTrickForecast.public_plays(GameRoomParticipantDecisionEvents.for(replay), seats, FrenchTarotCards::DECODED),
           dead: known_discard ? state[:kitty].map { |value| FrenchTarotCards.decode(value) } : [], reserve: known_discard ? 0 : 6}
-        @tarot_bot_card = GameRoomTrickForecast.new(view,
+        card = GameRoomTrickForecast.new(view,
           legal: ->(hand, table, _seat) { FrenchTarotTrick.legal(hand, table.map(&:last)) },
           winner: ->(cards) { FrenchTarotTrick.winner(cards) },
           points: ->(cards, _last) { cards.sum { |value| FrenchTarotScoring.half_points(value) } },
@@ -93,10 +111,8 @@ module GameRoomGames
           policy: ->(cards, table, who, hand) { FrenchTarotBot.play(cards, table.map(&:last), taker: taker, seat: who,
             leader: table.first&.first || who, hand: hand) },
           voided: ->(lead, value) { value.first != lead && value.first != :excuse }).choose(legal, card)
-        @tarot_bot_replay, @tarot_bot_revision, @tarot_bot_actor = replay, revision, actor
       end
-      card = @tarot_bot_card
-      card && action["card"] == FrenchTarotCards.encode(card) ? 1 : 0
+      FrenchTarotCards.encode(card) if card
     end
 
     def shortcut_features
@@ -118,7 +134,7 @@ module GameRoomGames
         label: _("Read deal progress"), message: tarot_deal_progress(state))
       add_tarot_variant_shortcuts(shortcuts, state, viewer)
       return shortcuts unless state[:phase] == :playing && !state[:tarot_misere]
-      return shortcuts unless state[:called_cards].empty?
+      return shortcuts unless state[:called_cards].all? { |card| state[:called_owners].key?(card) }
 
       points = state.fetch(:piles).each_with_index.map do |cards, side|
         half_points = cards.sum { |card| FrenchTarotScoring.half_points(card) }
@@ -188,6 +204,9 @@ module GameRoomGames
           return _("Discard an ordinary suited card while you still have one that can be discarded.")
         end
       elsif status == :must_follow_suit
+        if forbidden_tarot_lead?(state, selection['card'])
+          return _("To lead a called suit on the first trick, play a called card.")
+        end
         return tarot_play_error(state, actor)
       end
       super
@@ -244,6 +263,15 @@ module GameRoomGames
 
     protected
 
+    def tournament_deal_score_values(state)
+      # Partner shares and Push retain exact fractions in game state. Only
+      # the result interface needs JSON numbers; retain its half-point scale.
+      super.transform_values do |value|
+        next value unless value.is_a?(Rational)
+        value.denominator == 1 ? value.numerator : value.to_f
+      end
+    end
+
     def tarot_call_score(state, actor, action)
       # Prefer an absent honour in a short suit. Calling one's own card
       # makes one play alone; do not inspect the other hands or the kitty.
@@ -253,23 +281,6 @@ module GameRoomGames
 
       suit = FrenchTarotCards::DECODED.fetch(value).first
       20 - hand.count { |card| FrenchTarotCards::DECODED[card]&.first == suit }
-    end
-
-    def tarot_handful_score(state, actor, action)
-      # Prefer the strongest legal announcement only with a bidding hand.
-      hand = hand_for(state, actor).filter_map { |card| FrenchTarotCards::DECODED[card] }
-      bid = FrenchTarotBot.bid(hand, [:pass, *FrenchTarotScoring::CONTRACTS.keys])
-      bid == :pass ? -1 : 2 + action.fetch("choice").to_i
-    end
-
-    def tarot_discard_score(state, actor, action)
-      hand = hand_for(state, actor).filter_map { |value| FrenchTarotCards::DECODED[value] }
-      key = [actor, hand, state[:kitty].size]
-      if @tarot_discard_key != key
-        @tarot_discard_cards = FrenchTarotBot.discard(hand, count: tarot_kitty_size(state) - state[:kitty].size)
-        @tarot_discard_key = key
-      end
-      @tarot_discard_cards.include?(FrenchTarotCards.decode(action["card"])) ? 1 : 0
     end
 
     def tarot_play_error(state, actor)
@@ -437,6 +448,9 @@ module GameRoomGames
 
     def receive_tarot_kitty(state, cards)
       state[:private_tarot_kitty] = cards.dup if state[:private_cards]
+      # Only the kitty actually shown to everyone passes here. Its called
+      # cards bring no partner; do not infer anything from a closed kitty.
+      (state[:called_cards] & cards).each { |value| state[:called_owners][value] = state[:taker] }
       state.fetch(:hands).fetch(state.fetch(:taker)).concat(cards)
       state[:kitty] = []
     end
@@ -471,10 +485,16 @@ module GameRoomGames
     def play_card(state, actor, value, event, repository, history)
       trick = state.fetch(:trick)
       trick << [actor, value]
-      if state[:called_cards].include?(value) && !same_user?(actor, state[:taker])
+      if state[:called_cards].include?(value)
+        new_partner = tarot_side(state, actor) == 1
         state[:called_owners][value] = actor
-        add_history(history, event, repository, :notice,
-          _("%{player} joins the declarer.") % {player: participant_name(actor)}, actor: actor)
+        if new_partner
+          # Tricks won before this card was played now belong to the
+          # declared side too, including the Fool and its compensation.
+          rebuild_completed_tarot_tricks(state)
+          add_history(history, event, repository, :notice,
+            _("%{player} joins the declarer.") % {player: participant_name(actor)}, actor: actor)
+        end
       end
       if trick.size < state[:seats].size
         state[:current_player] = next_player(state, actor)
@@ -487,10 +507,7 @@ module GameRoomGames
       if last && state[:options]["petit_au_bout"] && cards.include?([:trump, 1])
         state[:little_one_winner] = winner
       end
-      owners = state[:seats]
-      added, owed = FrenchTarotTrick.distribute(trick.map { |owner, value| [owners.index(owner), FrenchTarotCards.decode(value)] },
-        units: owners.map { |owner| tarot_side(state, owner) }, winner: owners.index(winner), last: last)
-      2.times { |side| state[:piles][side].concat(added[side]); state[:excuse_debt][side] += owed[side] }
+      collect_tarot_trick(state, trick, winner, last: last)
       state[:tarot_tricks] << [trick.dup, winner]
       trick.clear
       add_history(history, event, repository, :trick, _("%{player} wins the trick.") % {player: participant_name(winner)}, actor: winner)
@@ -528,7 +545,6 @@ module GameRoomGames
         return finish_tarot_deal(state, event, repository, history)
       end
 
-      rebuild_tarot_piles(state) unless state[:called_cards].empty?
       piles = state[:piles]
       destination = state[:contract] == :garde_contre ? 1 : 0
       piles[destination].concat(state[:kitty].map { |value| FrenchTarotCards.decode(value) })
@@ -558,6 +574,7 @@ module GameRoomGames
           _("%{player} wins the little one at the end bonus: %{points} points.") % {player: participant_name(winner), points: 10 * (state[:seats].size - 1)})
       end
       state[:completed_deals] = state.fetch(:completed_deals, 0) + 1
+      remember_scored_deal(state, event, repository, index: state[:completed_deals])
       round_limit = state[:options].fetch("round_limit", 1)
       score_limit = state[:options].fetch("score_limit", 0)
       if (round_limit.positive? && state[:completed_deals] >= round_limit) ||
@@ -593,6 +610,9 @@ module GameRoomGames
         return GameRoomPrivateCardRoundAudit.reject_round(state, event, repository, history)
       end
       state.merge!(audit)
+      # The ordinary reducer inside the audit saw the final play. The public
+      # result became valid only with this later, verified disclosure.
+      state.fetch(:tournament_checkpoint)['event_id'] = repository.event_id(event)
       audit_history.select { |entry| [:score, :round_result, :result].include?(entry.kind) }.each do |entry|
         entry.event_id = repository.event_id(event)
         history << entry

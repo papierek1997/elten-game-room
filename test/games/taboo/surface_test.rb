@@ -32,6 +32,11 @@ opponent = GameSurfaces.build(game.surface_spec(replay,'B'))
 assert(opponent.handle_command('taboo_buzzed').name == 'buzzed',"opponent buzzer")
 state[:master] = 'watcher'
 state[:phase] = :review
+empty_turn = GameSurfaces.build(game.surface_spec(replay,'watcher'))
+empty_turn.define_singleton_method(:choose) { |*| raise 'No card exists to correct' }
+empty_turn.on_action { |_| raise 'An empty turn emitted a correction' }
+empty_turn.fields.first.trigger(:select)
+assert(empty_turn.fields.length == 3, 'Empty review must still permit approval or a restart')
 state[:review] = [{ card: 0, result: 'neutral', actor: 'A' }]
 assert(GameSurfaces.build(game.surface_spec(replay,'watcher')).fields.length == 3,"observing master can review and restart")
 assert(GameSurfaces.build(game.surface_spec(replay,'A')).fields.length == 1,"first player is not necessarily master")

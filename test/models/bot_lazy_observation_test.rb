@@ -21,6 +21,19 @@ decision = coordinator.decide(game:game, replay:replay, actor:bot, context:conte
 assert_equal('test', decision.action['action'])
 assert_equal(0, game.observations.to_i, 'A strategy which cannot receive observation caused its construction')
 
+# These public methods still accept old callers' observations, but do not
+# traverse even a long accepted history just to discard it when coordinating.
+[GameRoomBots::RandomStrategy, GameRoomBots::HeuristicStrategy].each do |base|
+  [base, Class.new(base)].each do |type|
+    before = game.observations.to_i
+    result = coordinator.decide(game:game, replay:replay, actor:bot, context:context, strategy:type.new)
+    assert_equal(decision.action, result.action)
+    assert_equal(before, game.observations.to_i, "#{type} materialized an unused observation")
+    assert_equal(decision.action, type.new.choose(actions:[decision.action], actor:bot,
+      observation:{'supplied'=>true}, random_source:context.random_source))
+  end
+end
+
 [[:explicit, Class.new do
   attr_reader :received
   def choose(actions:, observation:, actor:, random_source:); @received=observation; actions.first; end
@@ -30,6 +43,9 @@ end], [:optional, Class.new do
 end], [:external_rest, Class.new do
   attr_reader :received
   def choose(actions:, **extra); @received=extra.fetch(:observation); actions.first; end
+end], [:external_override, Class.new(GameRoomBots::HeuristicStrategy) do
+  attr_reader :received
+  def choose(actions:, **keywords); @received=keywords.fetch(:observation); actions.first; end
 end]].each do |label, type|
   strategy = type.new
   before = game.observations.to_i

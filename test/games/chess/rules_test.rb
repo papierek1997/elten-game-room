@@ -33,6 +33,21 @@ castle_blocked_message = chess_surface.destination_error.call(
 )
 assert(castle_blocked_message.include?("path between the king and rook is blocked"), "Chess did not explain blocked castling")
 
+# After castling, a rook can occupy the king's old square. E1–C1 (or
+# E8–C8) then describes an ordinary rook move, not an attempted castle.
+[[0, "w", "Alice"], [7, "b", "Bob"]].each do |row, side, viewer|
+  board = chess_replay.board.map(&:dup)
+  board[row][4], board[row][6], board[row][7] = "#{side}R", "#{side}K", nil
+  moved = chess_replay.dup
+  moved.board = board
+  moved.state = chess_replay.state.merge(board: board, current_player: viewer, castling: "")
+  moved.current_player = viewer
+  field = chess.surface_spec(moved, viewer)
+  from, to = "E#{row + 1}", "C#{row + 1}"
+  message = field.destination_error.call([4, row], [2, row], from, to, field.pieces[row][4], field.pieces[row][2], ->(position) { position.join(",") })
+  assert(message == "The path from #{from} to #{to} is blocked.", "A rook move was described as castling: #{message}")
+end
+
 pinned_board = Array.new(8) { Array.new(8) }
 pinned_board[0][4] = "wK"
 pinned_board[1][4] = "wB"
@@ -52,6 +67,9 @@ pinned_destination_message = pinned_surface.destination_error.call(
 )
 assert(pinned_destination_message == "This move would leave your king in check.", "Chess did not explain a self-check move")
 chess_shortcuts = chess.game_shortcuts(chess_replay, "Alice")
+observer_keys = chess.game_shortcuts(chess_replay, 'Watcher').select { |k| k.action_name == 'navigate_piece' }
+assert(observer_keys.size == 6 && observer_keys.all? { |k| k.payload['owner'] == 'Alice' && k.label.include?('Alice') && !k.payload['empty_message'].include?('You have') },
+  'An observer was told that one of the players’ pieces was their own')
 %w[k d r b n p].each do |key|
   assert(chess_shortcuts.any? { |shortcut| shortcut.key == key && shortcut.kind == :surface }, "Chess has no #{key.upcase} piece-navigation shortcut")
 end
@@ -63,8 +81,19 @@ threat_board[7][7] = "bK"
 threat_board[7][0] = "bR"
 threat_state = chess.send(:initial_state, players).merge(board: threat_board, castling: "", en_passant: nil)
 threats = chess.send(:square_threat_details, threat_state, "Alice")
-assert(threats[2][0] == "A3 is attacked by black rook from A8.", "Chess E does not identify a threat on an empty field")
-assert(threats[2][1] == "No opposing piece attacks B3.", "Chess E does not report an unattacked empty field")
+assert(threats.call(0, 2) == "A3 is attacked by black rook from A8.", "Chess E does not identify a threat on an empty field")
+assert(threats.call(1, 2) == "No opposing piece attacks B3.", "Chess E does not report an unattacked empty field")
+threat_board[7][0] = nil
+assert(threats.call(0, 2).include?("black rook from A8"), "A pending refresh changed the previous surface's field")
+assert(chess.send(:square_threat_details, threat_state, "Alice").call(0, 2).start_with?("No opposing"), "Fresh board retained the removed rook")
+%w[Alice Bob Observer].each do |viewer|
+  queries = 0
+  trace = TracePoint.new(:call) { |event| queries += 1 if event.self.equal?(chess) && event.method_id == :attackers_of }
+  spec = trace.enable { chess.surface_spec(chess_replay, viewer) }
+  assert(queries.zero?, "Opening the board calculated unrequested threats for #{viewer}")
+  trace.enable { spec.square_details.call(0, 2) }
+  assert(queries == 1, "E should calculate exactly one square for #{viewer}")
+end
 [
   ["Alice", [4, 1], [4, 3]],
   ["Bob", [4, 6], [4, 4]],
@@ -82,10 +111,14 @@ assert(threats[2][1] == "No opposing piece attacks B3.", "Chess E does not repor
 end
 assert(chess_replay.winner == "Alice", "Chess did not detect checkmate")
 assert(chess_replay.current_player == nil, "Chess left a turn active after checkmate")
+id_reads = 0
+counted = Object.new
+counted.define_singleton_method(:event_id) { |event| id_reads += 1; repository.event_id(event) }
 assert(
-  chess.describe_event(chess_events.first, repository, chess_replay, "Bob").to_s.include?("white pawn from"),
+  chess.describe_event(chess_events.first, counted, chess_replay, "Bob").to_s.include?("white pawn from"),
   "Chess did not expose its move announcement"
 )
+assert(id_reads == 1, "Reading one move consulted its ID once per previous announcement")
 empty_chess = Array.new(8) { Array.new(8) }
 empty_chess[0][4] = "wK"
 empty_chess[0][7] = "wR"

@@ -40,7 +40,8 @@ module GameRoomBots
   # here keeps them compatible while new strategies can receive the game and a
   # forkable simulation environment.
   def choose(strategy, arguments)
-    parameters = strategy.method(:choose).parameters
+    implementation = strategy.method(:choose)
+    parameters = implementation.parameters
     accepts_all = parameters.any? { |kind, _name| kind == :keyrest }
     accepted = parameters.each_with_object([]) do |(kind, name), names|
       names << name if [:key, :keyreq].include?(kind)
@@ -49,7 +50,12 @@ module GameRoomBots
     # Observation can map a long event history. Build it only if the actual
     # keyword contract receives it; unknown **keywords strategies still do.
     if block_given? && !keywords.key?(:observation) && (accepts_all || accepted.include?(:observation))
-      keywords = keywords.merge(observation: yield)
+      # Only the declaration on the actual method owner counts. A subclass
+      # overriding choose(**keywords) must not inherit another body's opt-out.
+      owner = implementation.owner
+      unless owner.const_defined?(:USES_BOT_OBSERVATION, false) && !owner.const_get(:USES_BOT_OBSERVATION, false)
+        keywords = keywords.merge(observation: yield)
+      end
     end
     strategy.choose(**keywords)
   end
@@ -65,14 +71,16 @@ module GameRoomBots
 
   class RandomStrategy
     include ReplayOnlyStrategy
+    USES_BOT_OBSERVATION = false
 
-    def choose(actions:, observation:, actor:, random_source:, **_extra)
+    def choose(actions:, actor:, random_source:, **_extra)
       GameRoomBots.random_choice(actions, random_source)
     end
   end
 
   class HeuristicStrategy
     include ReplayOnlyStrategy
+    USES_BOT_OBSERVATION = false
 
     def choose(actions:, actor:, random_source:, game: nil, replay: nil, context: nil, **_extra)
       if game == nil || replay == nil
@@ -82,8 +90,11 @@ module GameRoomBots
         return GameRoomBots.random_choice(actions, random_source)
       end
 
+      # Some games compare every candidate with the same expensive position.
+      # An optional scorer belongs to this decision only, never the next turn.
+      scorer = game.bot_decision_scorer(replay, actor, context: context) if game.respond_to?(:bot_decision_scorer)
       scored = actions.to_a.map do |action|
-        value = game.bot_action_score(replay, actor, action, context: context)
+        value = scorer ? scorer.call(action) : game.bot_action_score(replay, actor, action, context: context)
         [action, value.is_a?(ExpectedValue) ? value : value.to_f]
       end
       return nil if scored.empty?

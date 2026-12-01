@@ -50,20 +50,20 @@ module GameRoomHistory
       indices[[@position, indices.length - 1].min] unless indices.empty?
     end
 
-    def select_index(entries, index)
-      indices = entries.to_a.each_index.select { |i| @category == :all || entries[i].category.to_sym == @category }
-      @position = indices.index(index)
-    end
-
     def navigate(entries, operation, value, view: nil, focused: false)
-      select_index(entries, view.entry_index) if focused && operation == :move
+      if focused && view && operation == :move
+        anchor = view.entry_index
+        return move_from_caret(entries, value, view, anchor) unless anchor.nil?
+      end
       message = case operation
       when :category then change_category(entries, value)
       when :move then move(entries, value)
       when :jump then jump(entries, value)
       end
-      selected = selected_index(entries)
-      view.entry_index = selected if focused && view && selected != nil && operation != :category
+      if focused && view && operation != :category
+        selected = selected_index(entries)
+        view.entry_index = selected unless selected.nil?
+      end
       message
     end
 
@@ -96,6 +96,18 @@ module GameRoomHistory
     end
 
     private
+
+    # Native arrows can leave the caret on an entry outside our current
+    # category. Search from that absolute row, not from the newest message.
+    def move_from_caret(entries, direction, view, anchor)
+      indices = entries.to_a.each_index.select { |i| @category == :all || entries[i].category.to_sym == @category }
+      return category_message([]) if indices.empty?
+      forward = direction.to_i.positive?
+      next_row = indices.bsearch_index { |id| forward ? id > anchor : id >= anchor }
+      @position = forward ? (next_row || indices.size - 1) : [(next_row || indices.size) - 1, 0].max
+      view.entry_index = indices[@position]
+      entries[indices[@position]].text.to_s
+    end
 
     def matching_entries(entries)
       values = entries.to_a
