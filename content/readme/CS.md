@@ -425,6 +425,12 @@ Ctrl+I importuje soubor z disku. Před sdílením historie pamatujte,
 V hlavní nabídce vyberte „Žebříčky“ a potom hru. Žebříčky porovnávají
 výsledky hráčů; počty výher, proher a gólů najdete zvlášť ve statistikách.
 
+### Psanománie
+
+V režimu přežití má každá obtížnost vlastní žebříček. Po hře se nejlepší kolo
+porovná s vaším osobním rekordem. Nový rekord se uloží na váš účet. Ostatní
+hráči ho uvidí, jen když souhlasíte se zveřejněním.
+
 ### Darts
 
 Vyberte Darts, obtížnost a potom žebříček nejlepšího kola se třemi šipkami nebo

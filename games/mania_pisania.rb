@@ -24,6 +24,7 @@ module GameRoomGames
     def minimum_players; 1; end
     def maximum_players; 8; end
     def background_client?; true; end
+    def supports_leaderboards?; true; end
     def shortcut_features; []; end
     def content_language_option_key; 'word_language'; end
 
@@ -135,6 +136,11 @@ module GameRoomGames
       GameRoomTyping::Client.new(program, self, **services)
     end
 
+    def build_leaderboard_client(program, server_tables: nil, **_services)
+      require_relative '../lib/mania_pisania/survival_rankings_screen'
+      GameRoomTyping::SurvivalRankingsScreen.new(program, server_tables: server_tables)
+    end
+
     def personal_settings_label; _('Typing Mania settings'); end
     def personal_settings_action; :show_typing_settings; end
 
@@ -159,6 +165,10 @@ module GameRoomGames
         next unless apply(state, data, actor)
         accepted.concat(batch)
         event_id = repository.event_id(batch.last)
+        if data['action'] == 'result' && state[:options]['variant'] == 'survival' &&
+            event_id > session['__event_id_base'].to_i && batch.none? { |event| event['__controller'] == true }
+          record_survival_score(state, data.fetch('result'), actor, repository, batch)
+        end
         if data['action'] == 'start'
           round_timing = [event_id, nil]
         elsif round_timing && !round_timing.last && %i[between finished].include?(state[:phase])
@@ -354,6 +364,20 @@ module GameRoomGames
     end
 
     private
+
+    def record_survival_score(state, result, actor, repository, batch)
+      return if result['assisted'] || result['words'].zero?
+      owner = actor
+      if repository.respond_to?(:original_actor_of)
+        owner = repository.original_actor_of(batch.first)
+        return unless batch.all? { |event| same_user?(owner, repository.original_actor_of(event)) }
+      end
+      return unless GameRoomParticipants.human?(owner)
+      key = owner.downcase
+      bests = state[:survival_bests] ||= {}
+      score = (100 * Scoring.points(result, 'survival', version: Scoring::ACCURACY_ADJUSTED)).round
+      bests[key] = score if score > bests.fetch(key, 0)
+    end
 
     def player_result_text(player, result, state)
       text = _('%{player}: %{words} words, %{errors} errors, %{wpm} WPM.') % {

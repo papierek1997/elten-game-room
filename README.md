@@ -440,6 +440,12 @@ W głównym menu wybierz „Rankingi”, a następnie grę. Rankingi porównują
 wyniki graczy; zestawienia wygranych, przegranych i bramek znajdziesz
 osobno w „Statystykach”.
 
+### Mania pisania
+
+W trybie Przetrwanie każdy poziom trudności ma osobny ranking. Po partii gra
+porównuje Twoją najlepszą rundę z Twoim rekordem. Nowy rekord zapisuje się na
+Twoim koncie. Inni gracze zobaczą wynik tylko wtedy, gdy zgodzisz się go opublikować.
+
 ### Darts
 
 Po wybraniu Dartsa wskaż poziom trudności, a następnie ranking najlepszej rundy

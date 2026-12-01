@@ -165,6 +165,7 @@ require_relative "lib/game_room_presence_screen"
 require_relative "lib/game_room_analytics_runtime"
 require_relative "lib/sports_rankings/runtime"
 require_relative "lib/darts/rankings/runtime"
+require_relative "lib/mania_pisania/survival_rankings"
 require_relative "lib/game_statistics_screen"
 require_relative "lib/table_activity_repository"
 require_relative "lib/table_history_exporter"
@@ -236,7 +237,7 @@ class EltenGameRoom < Program
   GAME_ROOM_CAPABILITIES = ["invitations", "live_sessions", "live_session_stack"].freeze
   LOBBY_ACTIVITY_POLL_INTERVAL = 5.0
 
-  SERVER_TABLES = GameRoomGames::KrowaServerSchema::TABLES.merge(GameRoomStatistics::Schema::TABLES).merge(GameRoomPresence::Schema::TABLES).merge(GameRoomSportsRankings::Schema::TABLES).merge(GameRoomDartsRankings::Schema::TABLES).merge({
+  SERVER_TABLES = GameRoomGames::KrowaServerSchema::TABLES.merge(GameRoomStatistics::Schema::TABLES).merge(GameRoomPresence::Schema::TABLES).merge(GameRoomSportsRankings::Schema::TABLES).merge(GameRoomDartsRankings::Schema::TABLES).merge(GameRoomTyping::SurvivalRankings::TABLES).merge({
     GameRoomTableWatch::TABLE => GameRoomTableWatch::SCHEMA,
     "game_room_users" => {
       "visibility" => "public",

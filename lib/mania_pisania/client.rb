@@ -8,6 +8,7 @@ require_relative 'error_feedback'
 require_relative 'text_import_dialog'
 require_relative 'text_library_dialog'
 require_relative 'survival_music'
+require_relative 'survival_rankings'
 require_relative 'shared_text'
 require_relative '../game_sounds'
 require_relative '../game_room_ui'
@@ -20,9 +21,11 @@ module GameRoomTyping
   class Client
     using GameRoomLocalization::Translations
 
-    def initialize(program, game, clock: -> { Process.clock_gettime(Process::CLOCK_MONOTONIC) }, checkpoint_vault: nil, progress_factory: nil, transport: nil, **_services)
+    def initialize(program, game, clock: -> { Process.clock_gettime(Process::CLOCK_MONOTONIC) }, checkpoint_vault: nil,
+      progress_factory: nil, transport: nil, server_tables: nil, ranking_store: nil, **_services)
       @program, @game, @clock = program, game, clock
       @transport = transport
+      @server_tables, @ranking_store = server_tables, ranking_store
       @ui_thread = Thread.current
       @progress_factory = progress_factory || ->(**options, &block) { GameRoomRealtime::Progress.new(**options, &block) }
       @library = TextLibrary.new(program)
@@ -50,7 +53,7 @@ module GameRoomTyping
     def update_table_control(session)
       @restored_session = session['__event_id_base'].to_i > 0
     end
-    def refresh_due?; false; end
+    def refresh_due?; @ranking_waiting == true && !covered?; end
     def action(_selection, _replay, _viewer); false; end
     def error(_status); end
 
@@ -203,6 +206,7 @@ module GameRoomTyping
     def after_events(replay, viewer, context:)
       before_wait(replay, viewer)
       save_progress if @practice&.finished?
+      offer_survival_record(replay, viewer)
     end
 
     def attach_view(form, surface)
@@ -406,6 +410,56 @@ module GameRoomTyping
     end
 
     private
+
+    def offer_survival_record(replay, viewer)
+      return if @closed || @ranking_done || !replay.finished?
+      if covered?
+        @ranking_waiting = true
+        return
+      end
+      @ranking_waiting = false
+      candidate = SurvivalRankings.candidate(replay, viewer)
+      return @ranking_done = true unless candidate
+      @ranking_store ||= SurvivalRankings::Store.new(@program, server_tables: @server_tables) if @server_tables&.available?
+      return unless @ranking_store&.available_to?(viewer)
+      difficulty, score = candidate
+      offers = SurvivalRankings.pending_offers(viewer)
+      unless offers[difficulty] == score
+        @ranking_done = true
+        improved = EltenAPI::Tasks.run(title: _('Checking your Survival record'), cancellable: true, show_after: 2) do |_progress, token|
+          @ranking_store.record(difficulty, score, token: token)
+        end
+        return unless improved && @ranking_store.available_to?(viewer)
+        offers[difficulty] = score
+      end
+      return if @closed
+      if covered?
+        @ranking_done = false
+        @ranking_waiting = true
+        return
+      end
+      @ranking_done = true
+      offers.delete(difficulty)
+      message = _('New personal Survival record of %{score} points. Publish it on the leaderboard?') %
+        {score: SurvivalRankings.score_text(score)}
+      publish_survival_record(difficulty, score) if confirm(message) && !@closed && @ranking_store.available_to?(viewer)
+    rescue EltenAPI::Tasks::Cancelled
+      nil
+    rescue SurvivalRankings::Unavailable, EltenLink::Error => error
+      Log.warning("Survival personal record: #{error.class}") if defined?(Log)
+    end
+
+    def publish_survival_record(difficulty, score)
+      result = EltenAPI::Tasks.run(title: _('Publishing result'), cancellable: true, show_after: 2) do |_progress, token|
+        @ranking_store.publish(difficulty, score, token: token)
+      end
+      alert(_('Result published.')) if result == :published
+    rescue EltenAPI::Tasks::Cancelled
+      nil
+    rescue SurvivalRankings::Unavailable, EltenLink::Error => error
+      Log.warning("Survival record publication: #{error.class}") if defined?(Log)
+      alert(_('Could not publish the result.'))
+    end
 
     def queue_save_action(action, save_id)
       @save_action = {'action' => action, 'save_id' => save_id,

@@ -453,6 +453,13 @@ Elige «Clasificaciones» en el menú principal y después un juego.
 Las clasificaciones comparan resultados; los totales de victorias,
 derrotas y goles están aparte, en «Estadísticas».
 
+### Teclamanía
+
+En el modo Supervivencia hay una clasificación por nivel de dificultad. Al
+terminar la partida, se compara tu mejor ronda con tu récord personal. Si lo
+superas, el nuevo récord se guarda en tu cuenta. Solo se muestra a los demás
+si decides publicarlo.
+
 ### Darts
 
 Elige Darts, la dificultad y después la clasificación de la mejor ronda de tres

@@ -430,6 +430,12 @@ Choose “Leaderboards” in the main menu, then a game. Leaderboards compare
 players' results; win, loss and goal totals are listed separately
 under “Statistics”.
 
+### Typoholism
+
+Survival has a separate leaderboard for each difficulty. At the end of a match,
+your best round counts towards your personal record. A new record is saved to
+your account. Other players see the score only if you choose to publish it.
+
 ### Darts
 
 Choose Darts, a difficulty, and then either Best three-dart round or Best average

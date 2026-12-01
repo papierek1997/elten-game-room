@@ -11326,6 +11326,10 @@ msgstr "Sprawdzanie uczestników stołu"
 msgid "Checking tournament match"
 msgstr "Sprawdzanie meczu turniejowego"
 
+#: lib/mania_pisania/client.rb:422
+msgid "Checking your Survival record"
+msgstr "Sprawdzanie rekordu w Przetrwaniu"
+
 #: __app.rb:489
 msgid "Checking your current table"
 msgstr "Sprawdzanie bieżącego stołu"
@@ -21290,6 +21294,10 @@ msgstr "Wczytywanie stołów Game Roomu"
 msgid "Loading Power Games tables"
 msgstr "Wczytywanie stołów Power Games"
 
+#: lib/mania_pisania/survival_rankings_screen.rb:44
+msgid "Loading Survival leaderboard"
+msgstr "Wczytywanie rankingu Przetrwania"
+
 #: games/krowa_support/leaderboards.rb:292
 msgid "Loading Word Tower leaderboard"
 msgstr "Pobieranie rankingu Wieży"
@@ -22871,6 +22879,10 @@ msgstr "Nowy szkic"
 #: lib/game_room_changelog.rb:133
 msgid "New games are selected in the widget by default, while saved manual deselections are remembered. Older settings also enable Rummy, Domino, Mexican Train, Scrabble, Taboo and Biblios once."
 msgstr "Nowe gry są domyślnie zaznaczane w widgecie, a zapisane ręczne odznaczenia są zapamiętywane. W starszych ustawieniach jednorazowo włączane są także Rummy, Domino, Mexican Train, Scrabble, Taboo i Biblios."
+
+#: lib/mania_pisania/client.rb:427
+msgid "New personal Survival record of %{score} points. Publish it on the leaderboard?"
+msgstr "Nowy rekord w Przetrwaniu to %{score} pkt. Czy opublikować wynik w rankingu?"
 
 #: lib/darts/client.rb:566
 msgid "New personal three-dart record: %{score} points in %{seconds} seconds."
@@ -31819,6 +31831,10 @@ msgstr ""
 msgid "Survival difficulty"
 msgstr "Poziom trudności przetrwania"
 
+#: lib/mania_pisania/survival_rankings_screen.rb:30 lib/mania_pisania/survival_rankings_screen.rb:49
+msgid "Survival leaderboards"
+msgstr "Rankingi Przetrwania"
+
 #: games/generated/rulebooks/mania_pisania.rb:73 games/mania_pisania.rb:67
 msgid "Survival mode"
 msgstr "Tryb przetrwania"
@@ -32608,6 +32624,10 @@ msgstr "Pozycja Rankingi w menu głównym udostępnia wyniki dla słów oraz lic
 #: games/generated/rulebooks/kosciane.rb:21
 msgid "The School section has a row for each value from one to six. To record a result, you need three dice of that value, counting any reserve you have built up. You must have at least one in the current roll. Score only the dice actually rolled. For example, four sixes score 24 and add one six to your reserve. Later, two sixes can use that reserve six to qualify, but still score only 12."
 msgstr ""
+
+#: lib/mania_pisania/survival_rankings_screen.rb:65
+msgid "The Survival leaderboard could not be loaded."
+msgstr "Nie udało się wczytać rankingu Przetrwania."
 
 #: games/generated/rulebooks/jass.rb:15
 msgid "The Trumps variant offers four trump suits. Schieber also offers Obenabe and Undenufe, both without trumps. In Obenabe the highest card of the suit led wins and eights score eight. In Undenufe the lowest card wins; sixes score eleven, aces zero and eights eight. In either mode you must follow suit if possible."
