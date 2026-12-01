@@ -25,6 +25,7 @@ module GameRoomGames
     def maximum_players; 8; end
     def background_client?; true; end
     def supports_leaderboards?; true; end
+    def room_background_music?(replay); replay.state.dig(:options, 'variant') != 'survival'; end
     def shortcut_features; []; end
     def content_language_option_key; 'word_language'; end
 
@@ -372,7 +373,7 @@ module GameRoomGames
         owner = repository.original_actor_of(batch.first)
         return unless batch.all? { |event| same_user?(owner, repository.original_actor_of(event)) }
       end
-      return unless GameRoomParticipants.human?(owner)
+      return unless owner.is_a?(String) && !owner.empty? && GameRoomParticipants.human?(owner)
       key = owner.downcase
       bests = state[:survival_bests] ||= {}
       score = (100 * Scoring.points(result, 'survival', version: Scoring::ACCURACY_ADJUSTED)).round

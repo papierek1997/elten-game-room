@@ -312,6 +312,13 @@ Obě možnosti jsou ve výchozím stavu vypnuté. Při zahájení partie herní
 hudba nahradí hudbu nabídek a po skončení se opět vrátí hudba nabídek.
 Tato nastavení ovlivňují pouze váš poslech.
 
+Při prvním spuštění vám Power Games nabídne stažení hudby do her (asi 84 MB).
+Stáhnout ji můžete i později v nabídce Nastavení → Zvuky tlačítkem „Stáhnout
+hudbu do her“. Přehrávání zapnete nebo vypnete volbou „Přehrávat staženou hudbu
+do her“. Pokud si zapnete vlastní soubor pro hru, má přednost. Hlasitost
+obou druhů hudby nastavíte u hudby na pozadí hry. V režimu Přežití ve hře
+Mánie psaní uslyšíte hudbu, která odměřuje čas kola.
+
 3D zvuk (HRTF) je ve výchozím stavu zapnutý. V podporovaných hrách pomáhá
 rozlišovat hráče podle směru jejich tahů: sebe slyšíte uprostřed,
 ostatní před sebou zleva doprava podle míst u stolu. V seznamu pod

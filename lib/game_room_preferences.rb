@@ -44,6 +44,7 @@ module GameRoomPreferences
       "table_watch_contacts_only" => false,
       "game_sounds" => true,
       "optional_game_sounds" => true,
+      "downloaded_game_music" => true,
       "room_membership_sounds" => true,
       "chat_sounds" => true,
       "invitation_sounds" => true,
@@ -102,6 +103,7 @@ module GameRoomPreferences
       background_turn_sound
       game_sounds
       optional_game_sounds
+      downloaded_game_music
       room_membership_sounds
       chat_sounds
       invitation_sounds
