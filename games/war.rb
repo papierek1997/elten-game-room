@@ -13,7 +13,7 @@ module GameRoomGames
     CARD_HAND_ORDER = ACQUISITION_HAND_ORDER
     def player_spatial_audio?; true; end
     include PublicHistoryAnnouncements
-    include AccountCardReplay
+    include DistinctAccountCardReplay
     include WarCardStandings
 
     SHORT_RANKS = %w[9 T J Q K A].freeze
@@ -91,23 +91,11 @@ module GameRoomGames
       _("%{deck}; up to %{count} battles") % { deck: deck, count: values["battle_limit"] }
     end
 
-    def reduce_public_events(state, events, repository, session, seen, history)
-      events.each_with_index do |event, index|
-        break if state[:phase] == :finished
-        event_id = repository.event_id(event)
-        next if seen[event_id]
-        applied = apply_replay_event(state, event, session, repository, history)
-        next unless applied
-        yield event, index
-        seen[event_id] = true
-      end
-    end
-
     def public_replay_result(state, accepted, history)
       Replay.new(board: nil, players: state[:players], current_player: current_actor(state), winner: state[:winner],
         draw: state[:draw], accepted_events: accepted, history: history, state: state)
     end
-    private :reduce_public_events, :public_replay_result
+    private :public_replay_result
 
     def automatic_action(replay, actor, context: nil)
       return nil if replay.finished? || replay.state[:phase] != :awaiting_deal

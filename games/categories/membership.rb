@@ -165,11 +165,10 @@ module GameRoomGames
         state.delete(:review_index)
         state[:review_finished] = false
         frame.history << history_entry(input.id,
-          _("The judge left. This round was cancelled; a new round will begin."), '', :round_cancelled)
+          _("The judge left. This round was cancelled."), '', :round_cancelled)
       end
       if state[:phase] == :round_complete && state[:final_end_round] && state[:final_end_round] <= state[:completed_rounds]
-        frame.winner, frame.draw = update_match_ending(state, frame.history, input.id)
-        state[:phase] = :finished if frame.winner || frame.draw
+        settle_match_if_due(frame, input)
       end
       true
     end

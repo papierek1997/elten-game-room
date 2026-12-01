@@ -336,21 +336,27 @@ module GameRoomGames
         status = [status, *players].compact.join("\n")
       end
       GameSurfaces::TypingSpec.new(round: state[:round], enabled: playing, status: status, commands: commands,
-        remaining_sentence: sentence_help?(state[:options]), remaining_word: state[:options] && state[:options]['variant'] != 'memory' && !(state[:options]['variant'] == 'free' && state[:options]['text'] == 'own'),
+        remaining_sentence: sentence_help?(state[:options]), remaining_word: remaining_word_help?(state[:options]),
         auto_commit: state[:options] && state[:options]['variant'] == 'survival',
-        own_text: state[:phase] != :setup && replay.players.length == 1 && same_user?(viewer, replay.players.first) && state[:options]['variant'] == 'free' && state[:options]['text'] == 'own')
+        own_text: state[:phase] != :setup && replay.players.length == 1 && same_user?(viewer, replay.players.first) && free_writing?(state[:options]))
     end
 
     def custom_game_shortcuts(replay, viewer)
-      return [] if replay.state[:saving]
-      return [] unless replay.state[:phase] == :active && replay.players.any? { |name| same_user?(name, viewer) }
-      shortcuts = [surface_shortcut(key: 'l', modifiers: [:control], label: _('spell the current word'), command: 'typing_spell'),
-        surface_shortcut(key: 'o', modifiers: [:control], label: _('read the current word'), command: 'typing_repeat'),
-        surface_shortcut(key: 's', modifiers: [:alt], label: _('read typing progress'), command: 'typing_status')]
-      unless replay.state[:options] && (replay.state[:options]['variant'] == 'memory' || (replay.state[:options]['variant'] == 'free' && replay.state[:options]['text'] == 'own'))
+      state = replay.state
+      return [] if state[:saving] || state[:phase] != :active || !replay.players.any? { |name| same_user?(name, viewer) }
+      options = state[:options]
+      progress = surface_shortcut(key: 's', modifiers: [:alt], label: _('read typing progress'), command: 'typing_status')
+      return [progress] if state[:results].keys.any? { |name| same_user?(name, viewer) }
+      shortcuts = []
+      unless free_writing?(options)
+        shortcuts << surface_shortcut(key: 'l', modifiers: [:control], label: _('spell the current word'), command: 'typing_spell')
+        shortcuts << surface_shortcut(key: 'o', modifiers: [:control], label: _('read the current word'), command: 'typing_repeat')
+      end
+      shortcuts << progress
+      if remaining_word_help?(options)
         shortcuts << surface_shortcut(key: 'semicolon', modifiers: [:control], label: _('read the rest of the word'), command: 'typing_word_rest')
       end
-      if sentence_help?(replay.state[:options])
+      if sentence_help?(options)
         shortcuts << surface_shortcut(key: 'semicolon', modifiers: [:control, :shift], label: _('read the rest of the sentence'), command: 'typing_sentence')
       end
       shortcuts
@@ -429,6 +435,14 @@ module GameRoomGames
 
     def sentence_help?(options)
       options && options['variant'] == 'free' && options['text'] != 'own'
+    end
+
+    def free_writing?(options)
+      options && options['variant'] == 'free' && options['text'] == 'own'
+    end
+
+    def remaining_word_help?(options)
+      options && options['variant'] != 'memory' && !free_writing?(options)
     end
 
     def apply(state, data, actor)

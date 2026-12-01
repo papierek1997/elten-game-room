@@ -218,6 +218,9 @@ module GameRoomTyping
         'elapsed' => @started_at ? [now - @started_at, 0].max : 0.0,
         'partial_seconds' => @prior_typing_seconds + (@first_key_at ? [now - @first_key_at, 0].max : 0.0),
         'finished' => finished?, 'result' => @result}
+      # Erasing all characters does not end a word. Even an immediate
+      # pause can therefore have an empty buffer and zero accrued seconds.
+      data['word_started'] = true if free? && @first_key_at
       raise ArgumentError, _('The typing checkpoint is too large or invalid.') if validate && !Checkpoint.valid?(data, variant: @options['variant'], seed: @seed)
       data
     end
@@ -256,7 +259,8 @@ module GameRoomTyping
       if free?
         @engine.restore_snapshot(data.fetch('engine'))
         @prior_typing_seconds = data['partial_seconds']
-        @first_key_at = nil
+        started = data['word_started'] || !data['buffer'].empty? || @prior_typing_seconds.positive?
+        @first_key_at = started ? now : nil
       else
         @engine.restore_snapshot(data.fetch('engine'), buffer: data['buffer'], at: now)
       end

@@ -30,9 +30,9 @@ class GameRoomTrickForecast
     # Long-deal greedy continuations are an unreliable substitute for knowing
     # an opponent's policy. Concentrate this inexpensive lookahead on the
     # constrained endgame instead of overriding sound opening heuristics.
-    return fallback if @view.fetch(:hand).size > 4
+    return fallback if cards.size <= 1 || @view.fetch(:hand).size > 4
     worlds = possible_hands
-    return fallback if worlds.empty? || cards.size <= 1
+    return fallback if worlds.empty?
     candidates = ([fallback] + cards).uniq
     reference = worlds.map { |hands| forecast(hands, fallback) }
     choice = candidates.max_by do |card|

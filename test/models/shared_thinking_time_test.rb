@@ -59,7 +59,8 @@ end
   s = timeout_position(game, drawn: drawn, penalty: penalty, skip: skip)
   before = GameRoomGames::Replay.new(players: s[:players], state: Marshal.load(Marshal.dump(s)))
   hist = []
-  assert(game.send(:apply_timeout, s, {"id"=>2,"value"=>120.to_s(36)}, "A", repo, hist, 120), "accept Makao timeout scenario")
+  timeout = {"id" => 2, "actor" => "A", "action" => "makao_timeout", "value" => "#{120.to_s(36)}~1:#{120.to_s(36)}"}
+  assert(game.send(:reduce_event, s, timeout, {}, repo, hist), "accept the authenticated and clocked Makao timeout")
   assert(s[:hands]["B"].length == 2 + extra && s[:current_player] == "A", "Makao double draw/penalty/skip")
   assert(s[:discard] == %w[7H], "timeout played a card")
   after = GameRoomGames::Replay.new(players: s[:players], state: s, history: hist)

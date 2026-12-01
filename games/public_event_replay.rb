@@ -94,6 +94,24 @@ module GameRoomGames
 
   end
 
+  # For rules that accept at most one action per authenticated event ID. A
+  # rejected row must not reserve its ID against a later, valid delivery.
+  module DistinctAccountCardReplay
+    include AccountCardReplay
+
+    private
+
+    def reduce_public_events(state, events, repository, session, seen, history)
+      events.each_with_index do |event, index|
+        break if state[:phase] == :finished
+        id = repository.event_id(event)
+        next if seen[id] || !apply_replay_event(state, event, session, repository, history)
+        seen[id] = true
+        yield event, index
+      end
+    end
+  end
+
   # Only committed start/point rows enter this cache. Paddle input, physics,
   # peer packets and the game-specific scoring rules stay in their own clients.
   module RealtimePointReplay

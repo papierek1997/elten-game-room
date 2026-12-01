@@ -3,6 +3,8 @@ require_relative '../../../lib/game_simulation'
 require_relative '../../support/assertions'
 include GameRoomTest::Assertions
 checks = 0
+forced = 0
+with_choices = 0
 GameRoomGames::ThreeFiveEight::CONTRACTS.each_with_index do |contract, index|
   game = GameRoomGames::ThreeFiveEight.new
   game.define_singleton_method(:automatic_action) do |replay, actor, context: nil|
@@ -21,7 +23,19 @@ GameRoomGames::ThreeFiveEight::CONTRACTS.each_with_index do |contract, index|
           random_source: GameRoomRandom::SeededSource.new(91), game: game, replay: position)
       end
       before = Marshal.dump(replay)
-      move = choose.call(replay)
+      if replay.state[:phase] == :playing && replay.state[:hands][actor].size <= 4
+        samples = 0
+        monitor = TracePoint.new(:call) { |e| samples += 1 if e.method_id == :possible_hands && e.defined_class == GameRoomTrickForecast }
+        move = monitor.enable { choose.call(replay) }
+        if actions.size == 1
+          assert(samples.zero? && move == actions.first, 'Sampled hidden hands for the only legal move')
+          forced += 1
+        elsif samples.positive?
+          with_choices += 1
+        end
+      else
+        move = choose.call(replay)
+      end
       if replay.state[:phase] == :playing && replay.state[:hands][actor].size <= 4
         masked = Marshal.load(Marshal.dump(replay))
         masked.state[:hands].each do |player, hand|
@@ -39,4 +53,5 @@ GameRoomGames::ThreeFiveEight::CONTRACTS.each_with_index do |contract, index|
   assert(env.replay.state[:phase] == :round_complete || env.finished?, "Incomplete #{contract} deal")
 end
 assert(checks >= 60, 'Did not test the short tail of every contract')
+assert(forced.positive? && with_choices.positive?, 'Did not test both forced moves and actual endgame planning')
 puts "PASS 3-5-8 #{checks} late decisions, all six contracts, production acceptance, private-hand/kitty isolation and nonmutation"
