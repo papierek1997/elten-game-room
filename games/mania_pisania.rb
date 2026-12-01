@@ -168,6 +168,7 @@ module GameRoomGames
         next unless apply(state, data, actor)
         accepted.concat(batch)
         event_id = repository.event_id(batch.last)
+        state[:saving][:event_id] = event_id if data['action'] == 'save_begin'
         if data['action'] == 'result' && state[:options]['variant'] == 'survival' &&
             event_id > session['__event_id_base'].to_i && batch.none? { |event| event['__controller'] == true }
           record_survival_score(state, data.fetch('result'), actor, repository, batch)
@@ -223,6 +224,7 @@ module GameRoomGames
       elsif ManiaPisaniaSaving::SAVE_ACTIONS.include?(action)
         data['save_id'] = selection['save_id']
         data['checkpoint'] = selection['checkpoint'] if action == 'checkpoint'
+        data['part'] = selection['part'] if action == 'checkpoint_part'
       end
       candidate = Marshal.load(Marshal.dump(replay.state))
       return [:invalid, nil] unless apply(candidate, data, actor)
@@ -245,10 +247,19 @@ module GameRoomGames
         end
         return pending.merge('kind' => 'command')
       end
-      if replay.state[:saving]
-        checkpoint = local['typing_checkpoint']
-        return nil unless checkpoint && !replay.state[:saving][:checkpoints].keys.any? { |name| same_user?(name, actor) }
-        return {'kind' => 'typing', 'action' => 'checkpoint', 'save_id' => replay.state[:saving][:id], 'checkpoint' => checkpoint}
+      if (saving = replay.state[:saving])
+        pending = local['typing_checkpoint']
+        player = replay.players.find { |name| same_user?(name, actor) }
+        return nil unless player && pending && !saving[:checkpoints].key?(player) &&
+          pending['session_id'] == context.session_id && pending['round'] == replay.state[:round] &&
+          pending['save_id'] == saving[:id] && same_user?(pending['actor'], player)
+        selection = {'kind' => 'typing', 'save_id' => saving[:id]}
+        if (part = pending['part'])
+          return nil unless part['index'] == GameRoomTyping::SharedText.next_index(saving.dig(:parts, player), part)
+          return selection.merge('action' => 'checkpoint_part', 'part' => part)
+        end
+        return selection.merge('action' => 'checkpoint', 'checkpoint' => pending['checkpoint']) if pending['checkpoint']
+        return nil
       end
       if replay.state[:phase] == :setup && shared_text_required?(replay.state) && !replay.state[:shared_text]
         pending = local['typing_text_part']
@@ -433,6 +444,8 @@ module GameRoomGames
         return false unless scoring_version.nil? || scoring_version == Scoring::ACCURACY_ADJUSTED ||
           (Scoring::MULTIPLAYER_FREE_VERSIONS.include?(scoring_version) && multiplayer_free?(state))
         state[:round] += 1
+        state.delete(:resume_checkpoints)
+        state.delete(:resume_id)
         state[:scoring] = scoring_version
         state[:seed], state[:phase], state[:results] = data['seed'], :active, {}
       when 'text_part'

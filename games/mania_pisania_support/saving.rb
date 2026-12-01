@@ -6,7 +6,7 @@ require_relative '../../lib/mania_pisania/word_bank'
 module GameRoomGames
   module ManiaPisaniaSaving
     using GameRoomLocalization::Translations
-    SAVE_ACTIONS = %w[save_begin checkpoint save_cancel save_resume].freeze
+    SAVE_ACTIONS = %w[save_begin checkpoint checkpoint_part save_cancel save_resume].freeze
 
     def supports_saved_games?; true; end
 
@@ -84,19 +84,34 @@ module GameRoomGames
         return false unless state[:phase] == :active && !state[:saving] && same_user?(actor, state[:players].first)
         return false unless data['save_id'].is_a?(String) && data['save_id'].match?(/\A[0-9a-f]{32}\z/)
         state[:saving] = {id: data['save_id'], checkpoints: {}}
-      when 'checkpoint'
+      when 'checkpoint', 'checkpoint_part'
         saving = state[:saving]
         player = state[:players].find { |name| same_user?(name, actor) }
         return false unless saving && saving[:id] == data['save_id'] && player && state[:players].length > 1 && !saving[:checkpoints].key?(player)
-        return false unless GameRoomTyping::Checkpoint.valid?(data['checkpoint'], variant: state[:options]['variant'], seed: state[:seed])
-        state[:saving] = saving.merge(checkpoints: saving[:checkpoints].merge(player => data['checkpoint']))
+        parts = saving.fetch(:parts, {})
+        options = {variant: state[:options]['variant'], seed: state[:seed]}
+        if data['action'] == 'checkpoint_part'
+          assembled = GameRoomTyping::Checkpoint.accept_part(parts[player], data['part'], **options)
+          return false unless assembled
+          partial, checkpoint = assembled
+        else
+          checkpoint = data['checkpoint']
+          return false unless GameRoomTyping::Checkpoint.valid?(checkpoint, **options)
+        end
+        state[:saving] = if partial
+          saving.merge(parts: parts.merge(player => partial))
+        else
+          saving.merge(parts: parts.reject { |key, _| key == player }, checkpoints: saving[:checkpoints].merge(player => checkpoint))
+        end
       when 'save_cancel', 'save_resume'
         saving = state[:saving]
         return false unless saving && saving[:id] == data['save_id'] && same_user?(actor, state[:players].first)
         if data['action'] == 'save_resume'
           return false unless state[:players].all? { |player| state[:players].length == 1 || state[:results].key?(player) || saving[:checkpoints].key?(player) }
         end
-        state[:resume_checkpoints] = saving[:checkpoints]
+        # A cancelled attempt may contain only one participant's confirmation.
+        # Keep everyone else's last complete progress from this same round.
+        state[:resume_checkpoints] = state.fetch(:resume_checkpoints, {}).merge(saving[:checkpoints])
         state[:resume_id] = saving[:id]
         state[:saving] = nil
       else

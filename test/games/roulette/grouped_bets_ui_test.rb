@@ -29,6 +29,12 @@ end.new(%w[Alice Bob])
     'Grouping dropped, duplicated or invented a bet')
   numbers = spec.menus.fetch('bets:numbers').map { |item| item.action.payload['bet'] }
   assert(numbers == (0..(wheel == 'american' ? 37 : 36)).map { |n| "n#{n}" }, 'Numbers are not in numeric order')
+  social = game.replay({'options' => JSON.generate(game.normalize_options('mode' => 'social', 'wheel' => wheel))}, [], repo)
+  social_bets = game.surface_spec(social, 'Alice').menus.values.flatten
+  assert(social_bets.find { |b| b.id == 'bet:n17' }.label == '17' &&
+    social_bets.none? { |b| b.label.include?('pays') } &&
+    spec.menus.fetch('bets:numbers').find { |b| b.id == 'bet:n17' }.label == '17, pays 35 to 1',
+    'Shared-pool roulette promised a fixed payout or casino roulette lost its odds')
   surface = GameSurfaces::PawnTrackSurface.new(spec)
   emitted = []
   surface.on_action { |action| emitted << action }

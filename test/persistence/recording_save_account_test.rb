@@ -25,8 +25,13 @@ game = GameRoomGames::AxelPong.new
     else
       capture = program.create_game_recording(game, players: %w[Alice Carol], options: game.default_options, viewer: 'Alice',
         complete_start: true, clock: -> { 1.0 }, context: -> { RecordingTest.context.merge('players'=>%w[Alice Carol]) })
+      capture.audio('reset', [], {})
+      client = Struct.new(:recording).new(capture)
+      raise 'Exported a replay before the first court frame' if program.save_audio_history(client)
+      raise 'Misreported an early save or ran its worker' unless account == 'Alice' && alerts == ['The recording is not available yet.']
+      alerts.clear
       capture.frame(RecordingTest.scene, paused: false)
-      result = program.save_audio_history(Struct.new(:recording).new(capture))
+      result = program.save_audio_history(client)
       capture.close
     end
     counts = %w[Alice Bob].map { |name| account = name; program.recording_library.list.length }

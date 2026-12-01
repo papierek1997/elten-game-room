@@ -44,7 +44,41 @@ Dir.mktmpdir('pg-native-recordings-') do |directory|
     end
     ball.close
   end
+  # A passive observer hasn't witnessed the opening just because the durable
+  # score is 0:0. Hold their first receive frame until after the real serve.
+  players=%w[Alice Bob]; opening=players+['AtOpen']; viewers=opening+['Late']
+  [PongHarness,AudioBallHarness].each do |type|
+    match=type.new(players:players,viewers:viewers)
+    begin
+      flag=->(who) do
+        lease=match.clients.fetch(who).recording.snapshot
+        begin; lease.header.fetch('metadata').fetch('complete_start'); ensure; lease.close; end
+      end
+      raise 'Unsynchronized spectator was labelled complete' if flag.call('Late') || flag.call('AtOpen')
+      raise 'Missing participant opening' unless flag.call('Alice')
+      match.advance(120,names:opening)
+      raise 'Dropped the observed opening' unless flag.call('AtOpen')
+      server=players.fetch(match.clients.fetch('Alice').engine.server)
+      if type==PongHarness
+        match.press(server)
+      else
+        match.surfaces.fetch(server).push('prepare','up')
+      end
+      match.advance(10,names:opening)
+      raise 'Test did not reach a real opening rally' unless match.clients.fetch('Alice').engine.turn.positive? && match.replay.state[:rally]==0
+      match.advance(12)
+      value=match.clients.fetch('Late').recording.snapshot.document
+      raise 'Late spectator did not record the flight' unless value.fetch('timeline').any? do |event|
+        frame=event.dig('data','snapshot')
+        frame && (type==PongHarness ? frame.dig('b','dy')!=0 : frame['turn'].positive?)
+      end
+      raise 'The first accepted state promoted a partial recording' if value.fetch('metadata').fetch('complete_start')
+      raise 'Earlier observer lost their completed opening' unless flag.call('AtOpen')
+    ensure
+      match.close
+    end
+  end
   RecordingClientFixture.captures.each(&:close)
   raise 'Temporary recording chunks survived cleanup' unless Dir.glob(File.join(directory,'*','chunk-*.jsonl')).empty?
 end
-puts 'PASS production audio clients: captured real Pong and Audio Ball frames/events, singles/doubles and observers, schema validation and leased-cache cleanup'
+puts 'PASS production audio clients: captured Pong/Audio Ball singles/doubles, complete versus late first-rally recordings, schema and leased-cache cleanup'

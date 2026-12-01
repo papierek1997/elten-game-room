@@ -6,7 +6,10 @@ include GameRoomTest::Assertions
 
 cases = GameRoomTest::Cases.new
 cases.run('snapshot isolates a real nil-state board replay') do
-  env = GameRoomSimulation::Environment.new_game(game: GameRoomGames::TicTacToe.new, players: %w[Alice Bob])
+  # This archived opening predates randomized first turns and genuinely has
+  # no auxiliary state. A newly created game must use the current rules.
+  env = GameRoomSimulation::Environment.from_snapshot(game: GameRoomGames::TicTacToe.new,
+    session: {'__id'=>1, 'table_id'=>1, 'options'=>'{}'}, events: [], players: %w[Alice Bob])
   original = env.replay
   copy = GameRoomSnapshot.copy(original)
   assert(original.state.nil? && copy.state.nil?, 'optional state normalized into another type')

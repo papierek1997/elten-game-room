@@ -32,21 +32,28 @@ module GameRoomTyping
 
       text = Document.new(item.fetch('text')).text
       raise ArgumentError, _('A shared text may contain at most 1000000 UTF-8 bytes.') if text.bytesize > MAX_BYTES
-      chunks = split_text(text)
-      digest = Digest::SHA256.hexdigest(text).freeze
       title = GameRoomContent.utf8(item.fetch('title')).each_char.take(150).join.freeze
       max_parts = [MAX_PARTS, stack_entries - 1].min # The round starts with a separate write.
+      fitted_parts(text, max_parts: max_parts, title: title) do |part|
+        packet_fits?(game_id, action_data(round, part), packet, packet_limit)
+      end
+    end
 
+    # Measure the complete native write, not just its JSON fragment.
+    def fitted_parts(text, max_parts:, title: nil)
+      chunks = split_text(text)
+      digest = Digest::SHA256.hexdigest(text).freeze
+      too_large = _('This action contains too much data and was not sent.')
       loop do
         raise ArgumentError, too_large if chunks.length > max_parts
         parts = chunks.each_with_index.map do |chunk, index|
           part = {'digest' => digest, 'index' => index, 'total' => chunks.length, 'text' => chunk}
-          part['title'] = title if index == 0
+          part['title'] = title if title && index == 0
           part.freeze
         end
         resized = parts.flat_map do |part|
           chunk = part.fetch('text')
-          next [chunk] if packet_bytes(game_id, action_data(round, part), packet) <= packet_limit
+          next [chunk] if yield(part)
 
           midpoint = chunk.length / 2
           raise ArgumentError, too_large if midpoint.zero?
@@ -70,6 +77,12 @@ module GameRoomTyping
       JSON.generate(packet).bytesize
     end
 
+    def packet_fits?(game_id, data, metadata, limit)
+      packet_bytes(game_id, data, metadata) <= limit
+    rescue ArgumentError
+      false # Even before native framing a single action can exceed MAX_EVENTS.
+    end
+
     def split_text(text)
       chunks, buffer = [], +''
       text.each_char do |character|
@@ -90,29 +103,36 @@ module GameRoomTyping
       transfer[:chunks].length
     end
 
-    def apply(state, part)
+    def accumulate(transfer, part, max_parts:, max_bytes:)
       return false unless part.is_a?(Hash)
       digest, title, index, total, text = part.values_at('digest', 'title', 'index', 'total', 'text')
-      transfer = state[:text_transfer]
-      selection = TextSelection.descriptor(state[:options])
-      return false if selection && (digest != selection['text_sha256'] || index == 0 && title != selection['text_title'])
       title = transfer[:title] if index.is_a?(Integer) && index > 0 && transfer
       return false unless digest.is_a?(String) && digest.match?(/\A[0-9a-f]{64}\z/)
-      return false unless title.is_a?(String) && title.valid_encoding? && title.length <= 150
-      return false unless index.is_a?(Integer) && total.is_a?(Integer) && total.between?(1, MAX_PARTS) && index.between?(0, total - 1)
+      return false unless !title || (title.is_a?(String) && title.valid_encoding? && title.length <= 150)
+      return false unless index.is_a?(Integer) && total.is_a?(Integer) && total.between?(1, max_parts) && index.between?(0, total - 1)
       return false unless text.is_a?(String) && text.valid_encoding? && !text.empty? && text.bytesize <= CHUNK_BYTES
       return false if index == 0 && transfer && transfer.values_at(:digest, :title, :total) == [digest, title, total]
       transfer = {digest: digest, title: title, total: total, chunks: []} if index == 0
       return false unless transfer && transfer.values_at(:digest, :title, :total) == [digest, title, total] && transfer[:chunks].length == index
       chunks = transfer[:chunks] + [text.dup.freeze]
-      return false if chunks.sum(&:bytesize) > MAX_BYTES
+      return false if chunks.sum(&:bytesize) > max_bytes
+      return false if chunks.length == total && Digest::SHA256.hexdigest(chunks.join) != digest
+      transfer.merge(chunks: chunks.freeze).freeze
+    end
+
+    def apply(state, part)
+      transfer = accumulate(state[:text_transfer], part, max_bytes: MAX_BYTES, max_parts: MAX_PARTS)
+      return false unless transfer && transfer[:title].is_a?(String)
+      digest, title, total, chunks = transfer.values_at(:digest, :title, :total, :chunks)
+      selection = TextSelection.descriptor(state[:options])
+      return false if selection && (digest != selection['text_sha256'] || title != selection['text_title'])
       if chunks.length == total
         joined = chunks.join
-        return false unless Digest::SHA256.hexdigest(joined) == digest && Document.new(joined).text == joined
+        return false unless Document.new(joined).text == joined
         return false if selection && joined.length != selection['text_characters']
         state[:shared_text] = {'title' => title, 'text' => joined, 'id' => "shared:#{digest}"}.freeze
       end
-      state[:text_transfer] = transfer.merge(chunks: chunks.freeze).freeze
+      state[:text_transfer] = transfer
       true
     rescue UnsupportedCharacters, ArgumentError
       false

@@ -85,9 +85,9 @@ module GameRoomRecordings
     end
 
     def save_audio_history(client)
-      library=recording_library
       capture=client&.recording
-      unless capture && @recording_account==library.account
+      library=recording_library if capture && !capture.awaiting_first_frame?
+      unless library && @recording_account==library.account
         alert(_("The recording is not available yet."))
         return false
       end
