@@ -142,7 +142,7 @@ module GameRoomGames
             action: GameSurfaces::Action.new(kind: 'surface', name: 'open_menu', payload: {'menu' => menu_id}))
           menus[menu_id] = choices.map do |action|
             bet = definitions.fetch(action['bet'])
-            GameSurfaces::PawnTrackItem.new(id: "bet:#{action['bet']}", label: bet_label(bet),
+            GameSurfaces::PawnTrackItem.new(id: "bet:#{action['bet']}", label: bet_label(bet, state[:options]['mode']),
               action: GameSurfaces::Action.from_h(action))
           end
         end
@@ -334,7 +334,8 @@ module GameRoomGames
       GameRoomContent.utf8(label)
     end
 
-    def bet_label(bet)
+    def bet_label(bet, mode)
+      return bet_name(bet) if mode == 'social'
       GameRoomContent.utf8(_('%{bet}, pays %{odds} to 1')) % {bet: bet_name(bet), odds: bet[:odds]}
     end
 

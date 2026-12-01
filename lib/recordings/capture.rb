@@ -75,11 +75,21 @@ module GameRoomRecordings
 
     def field(op,data={})
       return if @closed || @error || @finished_at
+      @field_opened = true if @count.zero? && op=='start' && data.empty?
       if op=='end'
         @meta['complete_end']=true
         @finished_at=@clock.call
       end
       add('field',data.merge('op'=>op))
+    end
+
+    def confirm_opening
+      @lock.synchronize { @meta['complete_start'] = true }
+    end
+
+    def awaiting_first_frame?
+      return false if @error
+      @meta['game']=='sound_rts' ? !@field_opened : !@last_frame_at.finite?
     end
 
     def audio(method,args,kwargs)
@@ -350,12 +360,32 @@ module GameRoomRecordings
       return if @recording_unavailable
       return unless @replay && @players && @program.respond_to?(:create_game_recording) && !@single_point
       @recording=@program.create_game_recording(@game,players:@players,options:@replay.state[:options],
-        viewer:@viewer,complete_start:@replay.state[:rally].to_i.zero?,clock:@clock,context:method(:recording_context))
+        viewer:@viewer,complete_start:recording_opening == :complete,clock:@clock,context:method(:recording_context))
     rescue StandardError=>error
       @recording_unavailable=true
       Log.warning("Power Games recording unavailable: #{error.class}: #{error.message}") if defined?(Log)
       nil
     end
+
+    # A spectator can arrive after the serve while the durable score is
+    # still 0:0. Only their first accepted owner frame tells us whether
+    # they saw the opening. A later rally or reconnect cannot promote it.
+    def recording_observer_sync(turn, goal)
+      return unless @audio.is_a?(AudioTap) && recording_opening == :awaiting_owner
+      @recording_opening = @replay.state[:rally].zero? && turn.zero? && goal.nil? ? :complete : :partial
+      @recording&.confirm_opening if @recording_opening == :complete
+    end
+
+    def recording_opening
+      @recording_opening ||= if @replay.state[:rally].to_i != 0
+        :partial
+      elsif @side.nil? && !host?
+        :awaiting_owner
+      else
+        :complete
+      end
+    end
+    private :recording_opening
 
     def recording_context
       state=@replay&.state || {}

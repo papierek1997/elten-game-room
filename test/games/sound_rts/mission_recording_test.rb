@@ -2,6 +2,8 @@
 require_relative '../../../lib/sound_rts/journey'
 require_relative '../../../lib/sound_rts/recording_format'
 require_relative '../../../lib/recordings/prepared'
+require_relative '../../../lib/recordings/capture'
+require_relative '../../../lib/sound_rts/field_recording'
 require_relative '../../support/assertions'
 include GameRoomTest::Assertions
 store=Class.new do
@@ -40,6 +42,16 @@ fresh=GameRoomRTS::Campaign.open(0,seed:181)
 fresh.journal.load(bad)
 assert_raises(GameRoomRTS::MissionJournal::Invalid) { fresh.journal.advance }
 doc=GameRoomRecordings::Document
+recorder=Object.new
+recorder.define_singleton_method(:create_game_recording) do |_game,players:,options:,viewer:,complete_start:,clock:,context:|
+  meta=doc.metadata(game:'sound_rts',game_name:'SoundRTS',players:players,seat:0,options:options,complete_start:complete_start)
+  capture=GameRoomRecordings::Capture.new(program:self,metadata:meta,clock:clock,context:context,work:Object.new)
+  raise 'A battlefield without its opening must not be exportable' unless capture.awaiting_first_frame?
+  capture
+end
+started_capture=GameRoomRTS::FieldRecording.start(recorder,Object.new,['Player'],'Player',true,-> { 1.0 })
+assert(!started_capture.awaiting_first_frame?, 'A SoundRTS battlefield starts with an event, never a ball frame')
+assert_equal('start', started_capture.snapshot.document.fetch('timeline').first.dig('data','op'))
 meta=doc.metadata(game:'sound_rts',game_name:'SoundRTS',players:['Player'],seat:0);meta.merge!('duration_ms'=>9000,'complete_end'=>true)
 row=->(time,op,payload={}) { {'kind'=>'field','t'=>time,'data'=>payload.merge('op'=>op)} }
 ambient={'key'=>1,'id'=>GameRoomRTS::Cues::ALL_IDS.first,'xy'=>[0.2,-0.4],'loop'=>true,'gain'=>0.6,'start'=>true}

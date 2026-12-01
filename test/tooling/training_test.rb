@@ -84,3 +84,29 @@ report = trainer.train(episodes: 6, seed: 38)
 raise "training did not finish after extraction" unless report.episodes == 6 && report.unfinished == 0
 raise "training did not update policy" unless policy.state_count > 0 && policy.decision_count > 0
 puts "PASS LearnedStrategy loads only from training and completes six deterministic self-play episodes"
+
+require_relative '../../games/poker'
+require_relative '../../games/roulette'
+require_relative '../../games/scopa'
+openers = (1..32).map do |seed|
+  env = GameRoomSimulation::Environment.new_game(game: game, players: first_players, seed: seed)
+  assert(env.events.map { |e| e['action'] } == ['tic_tac_toe_start'], 'Training skipped the real random first turn')
+  env.replay.current_player
+end
+assert(openers.uniq.sort == first_players.sort, 'Training always gave the same seat the opening')
+poker = GameRoomSimulation::Environment.new_game(game: GameRoomGames::Poker.new,
+  players: first_players, options: {'small_blind' => 50})
+assert(JSON.parse(poker.session['options']).values_at('small_blind','big_blind') == [50,100], 'Training used obsolete blinds')
+passer = Class.new { def choose(actions:, **); actions.find { |a| a['action'] == 'ready' } || actions.first; end }.new
+competitors = {'First'=>passer,'Second'=>passer}
+social = GameRoomTraining::Tournament.new(game: GameRoomGames::Roulette.new, competitors: competitors,
+  options: {'mode'=>'social', 'round_limit'=>1}, max_actions: 8).run(seeds:[1])
+assert(social.matches == 2 && social.unfinished.zero?, 'A game supporting solo and pairs refused a legal tournament')
+begin
+  GameRoomTraining::Tournament.new(game: GameRoomGames::Scopa.new, competitors: competitors,
+    options: {'team_size'=>2}).run(seeds:[1])
+  raise 'Invalid two-person doubles were counted as a training match'
+rescue ArgumentError => error
+  assert(error.message.include?('four or six'), 'Invalid teams did not explain the game constraint')
+end
+puts 'PASS offline new-table rules, real blinds and variant-dependent training roster'

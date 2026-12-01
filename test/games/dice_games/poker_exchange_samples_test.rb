@@ -82,4 +82,21 @@ assert_equal([game.send(:five_card_rank, %w[JS JH KS KH KD])], fixed)
 assert_equal([[0,1,'AC','AD','TS'].map(&:to_s).sort], symbolic.map { |h| h.map(&:to_s).sort })
 assert_equal(%w[AS 9H], world[:stock])
 assert_equal(%w[TS], world[:muck])
+
+# A bot sees the count, never the identity of a discarded card. It must
+# neither walk previous deals nor retain counts from a mutable replacement.
+events = [Object.new, {'action'=>'deal'}, {'action'=>'exchange','actor'=>'A','value'=>'AS,KH'}]
+replay = Struct.new(:state, :accepted_events).new({options: {}}, events)
+assert_equal({'A'=>2}, game.send(:poker_public_exchanges, replay))
+events.last['value'] = '8S,4H'
+assert_equal({'A'=>2}, game.send(:poker_public_exchanges, replay))
+events.last['value'] = '7D,8D,QS'
+assert_equal({'A'=>3}, game.send(:poker_public_exchanges, replay))
+sealed = GameRoomSnapshot::EventLog.from_owned([{'action'=>'deal'}, {'action'=>'exchange','actor'=>'B','value'=>'~1:2'}])
+GameRoomParticipantDecisionEvents.attach(replay, sealed)
+replay.state[:options]['thinking_time'] = 5
+assert_equal({'B'=>0}, game.send(:poker_public_exchanges, replay))
+assert(game.send(:poker_public_exchanges, replay).equal?(game.send(:poker_public_exchanges, replay)))
+replay.state[:options].clear
+assert_equal({'B'=>1}, game.send(:poker_public_exchanges, replay), 'Only a timed game strips the clock envelope')
 puts 'PASS Poker exchange samples: legal full/short draws, complete observed exchanges, ordered recycling, finite scores and unchanged replay'

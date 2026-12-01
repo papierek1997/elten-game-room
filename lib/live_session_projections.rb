@@ -12,7 +12,7 @@ class GameRoomLiveSessionStore
 
       ensure_current(table_id)
       ended = {}
-      records = records_for(table_id)
+      records = room_lifecycle_records(table_id)
       base = table_from_metadata(active_session(table_id)&.metadata.to_h, table_id) || {}
       projection, option_changes = project_room_records(table_id, base, records: records)
       ledger = control_ledger(table_id)
@@ -187,13 +187,13 @@ class GameRoomLiveSessionStore
     end
 
     def game_aborted?(table_id, session_id)
-      records_for(table_id).any? do |record|
+      room_lifecycle_records(table_id).any? do |record|
         record.packet["kind"] == "game_boundary" && record.packet.dig("data", "session_id") == session_id.to_i && record.packet.dig("data", "aborted") == true
       end
     end
 
     def game_frozen?(table_id, session_id)
-      boundary = records_for(table_id).reverse.find { |record| record.packet["kind"] == "game_boundary" && record.packet.dig("data", "session_id") == session_id.to_i }
+      boundary = room_lifecycle_records(table_id).reverse_each.find { |record| record.packet["kind"] == "game_boundary" && record.packet.dig("data", "session_id") == session_id.to_i }
       boundary != nil && boundary.packet.dig("data", "frozen") == true
     end
 
@@ -258,7 +258,7 @@ class GameRoomLiveSessionStore
       ids = table_id == nil ? active_table_ids : [table_id]
       ids.compact.flat_map do |id|
         ensure_current(id, force: force)
-        records_for(id).select { |record| record.packet['kind'] == 'game_started' }
+        room_lifecycle_records(id).select { |record| record.packet['kind'] == 'game_started' }
       end
     end
 
@@ -266,7 +266,7 @@ class GameRoomLiveSessionStore
       roles = {}
       starts = {}
       ledger = control_ledger(table_id)
-      records_for(table_id).each do |record|
+      room_lifecycle_records(table_id).each do |record|
         case record.packet["kind"].to_s
         when "game_started"
           starts[record.packet.dig('data', 'session_id')] ||= record
