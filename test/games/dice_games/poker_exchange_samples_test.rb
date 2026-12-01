@@ -4,10 +4,20 @@ require_relative '../../support/assertions'
 include GameRoomTest::Assertions
 
 class CompleteHandPoker < GameRoomGames::Poker
-  attr_reader :ranked_samples
+  attr_reader :ranked_samples, :observed_draws
+
+  def poker_model_exchange_count(hand, count, preferred)
+    super.tap { @observed = [count, hand.dup] }
+  end
 
   def five_card_rank(cards)
     raise "Exchange planner ranked #{cards.length} cards instead of five" unless cards.length == 5
+    raise 'A sampled hand contained a card twice' unless cards.uniq.size == cards.size
+    if @observed
+      count, old = @observed
+      (@observed_draws ||= []) << [count, (cards - old).size]
+      @observed = nil
+    end
     @ranked_samples = @ranked_samples.to_i + 1
     super
   end
@@ -38,4 +48,38 @@ end
   assert(env.replay.state[:hands].values.all? { |hand| hand.length == 5 }, 'Exchange changed an actual hand size')
   assert_equal(env.replay, game.replay(env.session, env.events, env.repository))
 end
-puts 'PASS Poker exchange samples: complete five-card worlds for short/full decks, both exchange caps, finite scores, legal strategy and unchanged replay'
+
+# The fourth player sees three publicly announced three-card draws. Four
+# undealt cards have to serve everyone by recycling the EARLIER discards.
+%w[nine full].each do |deck|
+  game = CompleteHandPoker.new
+  sim = GameRoomTest::PrivateSimulation.new_game(game: game, players: %w[A B C D], seed: 24,
+    options: {'deck'=>deck, 'variant'=>'draw', 'jacks_or_better'=>false, 'draw_five'=>false})
+  4.times do
+    break if sim.replay.state[:phase] == :exchange
+    assert_equal(:ok, sim.step(sim.legal_actions.find { |a| %w[call check].include?(a['action']) }))
+  end
+  3.times do
+    p = sim.active_actor
+    hand = sim.replay.state[:hands].fetch(p).dup
+    exchange = sim.legal_actions.find { |a| JSON.parse(a.fetch('cards')).size == 3 }
+    assert_equal(:ok, sim.step(exchange))
+    assert_equal(3, (sim.replay.state[:hands].fetch(p) - hand).size)
+  end
+  assert_equal([3,3,3], game.send(:poker_public_exchanges, sim.replay).values)
+  game.bot_action_score(sim.replay, sim.active_actor, sim.legal_actions.first)
+  assert_equal({[3,3] => 288}, game.observed_draws.tally, 'A publicly exchanged card was left in a simulated rival hand')
+end
+
+# If we occupy an earlier seat, our discards can reach a LATER player
+# only after their stock is exhausted. No player receives their own discard.
+game = CompleteHandPoker.new
+world = {stock: %w[AS 9H], muck: %w[TS], seed: 14,
+  later: [[%w[AD AC], %w[KS KH KD]], [%w[JS JH], %w[QC QD QH]]]}
+draw, fixed, symbolic = game.send(:poker_exchange_continuation, world, 2)
+assert_equal(%w[AS 9H], draw)
+assert_equal([game.send(:five_card_rank, %w[JS JH KS KH KD])], fixed)
+assert_equal([[0,1,'AC','AD','TS'].map(&:to_s).sort], symbolic.map { |h| h.map(&:to_s).sort })
+assert_equal(%w[AS 9H], world[:stock])
+assert_equal(%w[TS], world[:muck])
+puts 'PASS Poker exchange samples: legal full/short draws, complete observed exchanges, ordered recycling, finite scores and unchanged replay'

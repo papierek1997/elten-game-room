@@ -91,7 +91,7 @@ module GameRoomGames
       seat = state[:current_player]
       key = [state[:phase], seat, hand.dup, state[:sequence].dup, cribbage_score_limit(state),
         state.fetch(:crib).fetch(seat).dup, state[:discard_slots].fetch(seat, []).dup, first_player(state),
-        state[:played].values.map(&:dup), state[:scores].dup, state[:go].dup]
+        state[:played].values.map(&:dup), state[:scores].dup, unit_for(state, seat), state[:go].dup]
       cached = @cribbage_bot_choice
       preferred = cached && cached.first == key ? cached.last : cribbage_preferred_card(state, actor)
       @cribbage_bot_choice = [key, preferred]
@@ -105,7 +105,7 @@ module GameRoomGames
         hand = hand_for(state, actor).map { |card| CribbageCards.decode(card) }
         legal = legal_cards(state, actor).map { |card| CribbageCards.decode(card) }
         return CribbageBot.lone_play(legal, state[:sequence], hand: hand,
-          points_needed: cribbage_score_limit(state) - state[:scores].fetch(state[:current_player]))
+          points_needed: cribbage_points_needed(state, actor))
       end
       if state[:seats].size > 2
         if state[:phase] == :discard
@@ -143,8 +143,8 @@ module GameRoomGames
         other = state[:seats].find { |seat| !same_user?(seat, actor) }
         CribbageBot.play(cards, state[:sequence], hand: hand, seen: seen,
           opponent_count: state[:go].include?(other) ? 0 : state[:hands].fetch(other).size,
-          points_needed: cribbage_score_limit(state) - state[:scores].fetch(state[:current_player]),
-          opponent_points_needed: cribbage_score_limit(state) - state[:scores].fetch(other))
+          points_needed: cribbage_points_needed(state, actor),
+          opponent_points_needed: cribbage_points_needed(state, other))
       end
       preferred
     end
@@ -262,6 +262,10 @@ module GameRoomGames
 
     def cribbage_score_limit(state)
       state.fetch(:options, {}).fetch("score_limit", DEFAULT_SCORE_LIMIT)
+    end
+
+    def cribbage_points_needed(state, actor)
+      cribbage_score_limit(state) - state[:scores].fetch(unit_for(state, actor))
     end
 
     def table_cards(state)

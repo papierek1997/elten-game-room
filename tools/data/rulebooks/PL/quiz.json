@@ -25,13 +25,13 @@
           "pl": "Na początku rundy jedna osoba wybiera kategorię spośród trzech wylosowanych propozycji. Gdy wybór kategorii należy do ciebie, wskaż ją strzałkami i zatwierdź Enterem. W tej rundzie odpowiecie na trzy pytania z wybranej kategorii. W następnej rundzie wybiera kolejna osoba."
         },
         {
-          "pl": "Przy każdym pytaniu masz 20 sekund na decyzję. Strzałkami przejrzyj cztery odpowiedzi i zatwierdź wybraną Enterem. Od tej chwili nie możesz jej zmienić. Twoja decyzja pozostaje ukryta, dopóki wszyscy nie odpowiedzą albo nie skończy się czas."
+          "pl": "Domyślnie masz 20 sekund na odpowiedź. Strzałkami przejrzyj cztery odpowiedzi i zatwierdź wybraną Enterem. Od tej chwili nie możesz jej zmienić. Twoja decyzja pozostaje ukryta, dopóki wszyscy nie odpowiedzą albo nie skończy się czas."
         },
         {
           "pl": "Jeżeli chcesz usłyszeć pytanie ponownie, naciśnij T. Ctrl+Alt+T przypomina pozostały czas. Na pięć sekund przed końcem usłyszysz sygnał ostrzegawczy. Nieudzielenie odpowiedzi w terminie daje zero punktów."
         },
         {
-          "pl": "Gdy wszyscy odpowiedzą albo upłynie czas, poznacie poprawną odpowiedź i dowiecie się, kto zdobył punkt. Po trzecim pytaniu kończy się runda. Przed kolejną jest pięć sekund przerwy. Podsumowanie rundy sprawdzisz klawiszem V, a wyniki graczy klawiszem S."
+          "pl": "Gdy wszyscy odpowiedzą albo upłynie czas, gra poda poprawną odpowiedź i podsumuje wyniki. Po trzecim pytaniu kończy się runda. Przed kolejną jest pięć sekund przerwy. Podsumowanie rundy sprawdzisz klawiszem V, a wyniki graczy klawiszem S."
         }
       ]
     },
@@ -42,7 +42,7 @@
       },
       "paragraphs": [
         {
-          "pl": "Celem jest zdobycie co najmniej 15 punktów. Nawet jeśli ktoś osiągnie ten wynik po pierwszym pytaniu rundy, i tak odpowiadacie na pozostałe pytania. Potem zwycięża osoba z najwyższą sumą."
+          "pl": "Domyślnie gracie do 15 punktów. Nawet jeśli ktoś osiągnie ten wynik po pierwszym pytaniu rundy, i tak odpowiadacie na pozostałe pytania. Potem zwycięża osoba z najwyższą sumą."
         },
         {
           "pl": "Przy remisie na pierwszym miejscu rozgrywacie kolejną rundę trzech pytań. Gracie dalej, aż po zakończeniu rundy jedna osoba będzie miała więcej punktów niż pozostali."

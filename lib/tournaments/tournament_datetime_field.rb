@@ -23,9 +23,13 @@ module GameRoomTournaments
       @fields=[@control]
       activate unless deferred
       @control.on(:move) do
-        @values[@part]=choices.begin+@control.index
-        @values[2]=[@values[2],Date.new(@values[0],@values[1],-1).day].min
+        value=choices.begin+@control.index
+        next if @values[@part]==value
+        @values[@part]=value
+        @values[2]=[@values[2],Date.new(@values[0],@values[1],-1,Date::GREGORIAN).day].min
+        @edited=true
         update_header
+        @on_change&.call
       end
       {key_left:-1,key_right:1}.each do |key,direction|
         @control.on(key) do |modifiers|
@@ -46,6 +50,17 @@ module GameRoomTournaments
     end
     def date; format('%04d-%02d-%02d',*@values.take(3)); end
     def time; format('%02d:%02d',*@values.last(2)); end
+    def on_change(&block); @on_change=block; end
+    # Keep a suggestion at the same local hour on the next calendar day,
+    # including across daylight-saving changes. Never overwrite an edit.
+    def suggest_day_after(field)
+      return if @edited
+      day=Date.iso8601(field.date,Date::GREGORIAN).next_day
+      values=day.year>9999 ? [9999,12,31,23,59] : [day.year,day.month,day.day,*field.time.split(':').map(&:to_i)]
+      return if @values==values
+      @values=values
+      refresh if @active
+    end
     def label=(value)
       @label=GameRoomContent.utf8(value)
       update_header
@@ -55,14 +70,17 @@ module GameRoomTournaments
       case @part
       when 0 then 1..9999
       when 1 then 1..12
-      when 2 then 1..Date.new(@values[0],@values[1],-1).day
+      when 2 then 1..Date.new(@values[0],@values[1],-1,Date::GREGORIAN).day
       when 3 then 0..23
       else 0..59
       end
     end
     def refresh
       values=choices
-      @control.options=values.map{|v|format(@part==0 ? '%04d' : '%02d',v)}
+      if @displayed_choices!=[@part,values.size]
+        @control.options=values.map{|v|format(@part==0 ? '%04d' : '%02d',v)}
+        @displayed_choices=[@part,values.size]
+      end
       @control.index=@values[@part]-values.begin
       update_header
     end

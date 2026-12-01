@@ -25,13 +25,13 @@
           "es": "Al empezar una ronda, una persona elige entre tres categorías sorteadas. Si te toca, recórrelas con las flechas y confirma con Enter. Esa ronda tendrá tres preguntas de la categoría elegida. En la siguiente elige otra persona."
         },
         {
-          "es": "Tienes 20 segundos por pregunta. Recorre las cuatro respuestas con las flechas y confirma una con Enter. Ya no podrás cambiarla. Tu elección permanece oculta hasta que todos contesten o termine el plazo."
+          "es": "Por defecto, tienes 20 segundos por pregunta. Recorre las cuatro respuestas con las flechas y confirma una con Enter. Ya no podrás cambiarla. Tu elección permanece oculta hasta que todos contesten o termine el plazo."
         },
         {
           "es": "T repite la pregunta y Ctrl+Alt+T indica cuánto tiempo queda. Oirás un aviso a cinco segundos del final. No responder a tiempo da cero puntos."
         },
         {
-          "es": "Cuando todos hayan respondido o se agote el tiempo, se anuncia la respuesta correcta y quién ha ganado un punto. La tercera pregunta cierra la ronda. Antes de la siguiente hay una pausa de cinco segundos. V consulta el resumen de la ronda y S las puntuaciones."
+          "es": "Cuando todos hayan respondido o se agote el tiempo, se anuncia la respuesta correcta y se resumen los resultados. La tercera pregunta cierra la ronda. Antes de la siguiente hay una pausa de cinco segundos. V consulta el resumen de la ronda y S las puntuaciones."
         }
       ]
     },
@@ -42,7 +42,7 @@
       },
       "paragraphs": [
         {
-          "es": "La meta es al menos 15 puntos. Aunque alguien llegue tras la primera pregunta de una ronda, se juegan las preguntas restantes. Al final gana quien tenga más puntos."
+          "es": "Por defecto, la meta es llegar a 15 puntos. Aunque alguien llegue tras la primera pregunta de una ronda, se juegan las preguntas restantes. Al final gana quien tenga más puntos."
         },
         {
           "es": "Si el primer puesto está empatado, se juega otra ronda de tres preguntas. Se continúa hasta que, al terminar una ronda, una sola persona tenga la puntuación más alta."

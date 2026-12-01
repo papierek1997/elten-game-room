@@ -139,6 +139,14 @@ module GameRoomGames
 
         signatures[hands] = true
         state = State.new(hands, @remaining, @voids, @trick, @tricks, @turn, !@view['dummy'].nil?).branch
+        if weighted.empty? && @remaining.size <= 12 && hidden.size == 2
+          # With two hidden hands of fixed sizes any other valid deal must
+          # move a card in each direction. An allowed swap also suffices.
+          a, b = hidden
+          exact ||= found.fetch(a).none? { |card| allowed.call(b, card) } ||
+            found.fetch(b).none? { |card| allowed.call(a, card) }
+        end
+        return [[state], true] if exact
         # Weighted sampling without hard rejection. Even an unusual human
         # auction retains support; voids still remain actual hard evidence.
         priority = Math.log([random.rand, Float::MIN].max) / auction_weight(hands)

@@ -240,9 +240,10 @@ module GameRoomGames
         if event["action"] == "deal" && time != nil
           event = event.merge("value" => "#{event['value']}|#{time}")
         end
-        previous_recycle = state[:recycle]
         previous_phase = state[:phase]
-        applied = apply_replay_event(state, event, session, repository, history, time, original_event)
+        applied = with_deck_event_history(history, state, original_event, repository) do |batch|
+          apply_replay_event(state, event, session, repository, batch, time, original_event)
+        end
         if applied
           if state[:phase] == :hand_complete && previous_phase != :hand_complete
             completed_at = time
@@ -251,7 +252,6 @@ module GameRoomGames
             end
             state[:hand_resume_at] = completed_at + HAND_PAUSE_SECONDS if completed_at != nil
           end
-          record_deck_reshuffle(history, previous_recycle, state[:recycle], event_id)
           GameRoomTurnClock.advance(state, time, running: [:betting, :exchange].include?(state[:phase])) unless state[:private_cards] && private_waiting?(state)
           yield original_event, index
           seen[event_id] = true
@@ -1221,16 +1221,25 @@ module GameRoomGames
     end
 
     def poker_public_exchanges(replay)
-      events = GameRoomParticipantDecisionEvents.for(replay).to_a
-      start = events.rindex { |event| event["action"] == "deal" }
-      events = events[(start + 1)..] if start
+      events = GameRoomParticipantDecisionEvents.for(replay)
+      return {} unless events
+      # Only a sealed log is safe to reuse; a replacement, projected roster or
+      # mutable historical edit must not reuse observations from another deal.
+      sealed = events.is_a?(GameRoomSnapshot::EventLog) && events.owned?
+      timed = GameRoomTurnClock.enabled?(replay.state)
+      return @exchange_counts if sealed && @exchange_events.equal?(events) && @exchange_timed == timed
       # Only the announced NUMBER of exchanged cards is usable by opponents.
       # A timeout's forced stand-pat is not a voluntary hint of hand strength.
-      events.each_with_object({}) do |event, result|
-        if event["action"] == "exchange"
-          result[event["actor"]] = GameRoomTurnClock.payload(replay.state, event).split(",").reject(&:empty?).length
-        end
+      counts = []
+      events.reverse_each do |event|
+        break if event["action"] == "deal"
+        next unless event["action"] == "exchange"
+        payload = GameRoomTurnClock.payload(replay.state, event)
+        counts << [event["actor"], payload.empty? ? 0 : payload.count(',') + 1]
       end
+      result = counts.reverse.to_h.freeze
+      @exchange_events, @exchange_counts, @exchange_timed = events, result, timed if sealed
+      result
     end
 
     def poker_raise_expectation(state, actor, paid, ranges, pot:, raise_by:)
@@ -1394,46 +1403,50 @@ module GameRoomGames
     def poker_exchange_value(state, actor, discards, exchanges: {})
       own = hand_for(state, actor)
       opponents = contenders(state).reject { |player| same_user?(player, actor) }
+      maximum = state[:options]["draw_five"] ? 5 : 3
+      short = state[:options]["deck"] == "nine"
+      dealt = state[:hands].count { |_, hand| !hand.empty? }
+      crowded = (short ? 24 : 52) - 5 * dealt < 5 + maximum * opponents.size
+      # A missed exchange by an all-in player is public stand-pat, but not a
+      # voluntary indication of strength. It still changes the simulated stock.
+      forced = opponents.select { |p| state[:exchanged].to_h[p] && !exchanges.key?(p) }
       key = [actor, own, opponents, state[:options]["draw_five"], exchanges].inspect
-      key += ':nine' if state[:options]["deck"] == "nine"
+      key += ':nine' if short
+      key += forced.inspect unless forced.empty?
+      if crowded
+        order = state[:players].rotate(state[:dealer_index].to_i + 1).select { |p| p == actor || opponents.include?(p) }
+        key += [dealt, order].inspect
+      end
       if @exchange_plan_key != key
-        @exchange_plan_key = key
         random = Random.new(Digest::SHA256.hexdigest(key).to_i(16))
         unknown = poker_deck(state[:options]) - own
-        maximum = state[:options]["draw_five"] ? 5 : 3
         @exchange_samples = Array.new(96) do
+          if crowded
+            stock = GameRoomRandom.shuffle(unknown, random: random)
+            stock.shift(5 * (dealt - opponents.size - 1)) # unseen folded hands stay out
+            next poker_crowded_exchange_sample(stock, order, actor, maximum, exchanges, forced, random)
+          end
           sample = unknown.dup
           sample.length.times do |index|
             other = index + random.rand(sample.length - index)
             sample[index], sample[other] = sample[other], sample[index]
           end
-          # Keep five cards for every rival before reserving our draw. On a
-          # full deck this preserves the same sampled worlds; with 24 cards
-          # and four seats only four unknown cards remain outside the hands.
-          draw = sample.shift([5, sample.length - opponents.length * 5].min)
+          # With ample stock this joint sample can deal independent,
+          # disjoint positions to everyone without recycling.
+          draw = sample.shift(5)
           hands = Array.new(opponents.length) { sample.shift(5) }
           weight = 1.0
           ranks = hands.each_with_index.map do |hand, index|
-            discard = poker_model_discards(hand, maximum)
-            observed = exchanges[opponents[index]]
-            if observed
-              # Weight worlds consistent with the public decision more highly;
-              # retain bluff/deceptive exchanges instead of declaring impossible.
-              weight *= observed == discard.length ? 3.0 : 0.5
-              discard = poker_model_exchange_count(hand, observed, discard)
-            end
-            # Recycle previously discarded cards only if the pool runs out,
-            # never the cards this opponent is currently exchanging.
-            count = [discard.length, sample.length].min
-            final = (hand - discard.first(count)) + sample.shift(count)
-            sample.concat(discard.first(count))
-            five_card_rank(final)
+            discard, evidence = poker_sample_exchange(hand, opponents[index], maximum, exchanges, forced)
+            weight *= evidence
+            five_card_rank((hand - discard) + sample.shift(discard.size))
           end
           [draw, ranks, weight]
         end
         @exchange_scores = {}
         @exchange_outcomes = {}
         @exchange_reference = poker_model_discards(own, maximum).sort
+        @exchange_plan_key = key
       end
       @exchange_scores[discards.sort] ||= begin
         outcomes = poker_exchange_outcomes(own, discards)
@@ -1454,11 +1467,74 @@ module GameRoomGames
     end
 
     def poker_exchange_outcomes(own, discards)
-      @exchange_outcomes[discards.sort] ||= @exchange_samples.map do |draw, opponents, _weight|
+      discards = discards.sort
+      @exchange_outcomes[discards] ||= @exchange_samples.map do |draw, opponents, _weight, future|
+        if future
+          draw, fixed, symbolic = (future[:by_count][discards.size] ||= poker_exchange_continuation(future, discards.size))
+          opponents = opponents + fixed + symbolic.map do |hand|
+            five_card_rank(hand.map { |card| card.is_a?(Integer) ? discards.fetch(card) : card })
+          end
+        end
         rank = five_card_rank((own - discards) + draw.first(discards.length))
         comparisons = opponents.map { |opponent| rank <=> opponent }
         comparisons.include?(-1) ? 0.0 : 1.0 / (1 + comparisons.count(0))
       end
+    end
+
+    def poker_sample_exchange(hand, player, maximum, exchanges, forced)
+      return [[], 1.0] if forced.include?(player)
+      preferred = poker_model_discards(hand, maximum)
+      return [preferred, 1.0] unless exchanges.key?(player)
+      count = exchanges.fetch(player)
+      [poker_model_exchange_count(hand, count, preferred), count == preferred.size ? 3.0 : 0.5]
+    end
+
+    # Mirror the accepted deal: exhaust the stock, shuffle ONLY earlier
+    # players' discards, then release the current player's discarded cards.
+    def poker_exchange_draw(stock, muck, count, random)
+      if stock.size < count
+        stock.concat(GameRoomRandom.shuffle(muck, random: random))
+        muck.clear
+      end
+      stock.shift(count)
+    end
+
+    def poker_crowded_exchange_sample(stock, order, actor, maximum, exchanges, forced, random)
+      at = order.index(actor)
+      hands = (order - [actor]).to_h { |p| [p, stock.shift(5)] }
+      prior, later, muck, weight = [], [], [], 1.0
+      order.each_with_index do |player, i|
+        next if i == at
+        hand = hands.fetch(player)
+        discard, evidence = poker_sample_exchange(hand, player, maximum, exchanges, forced)
+        weight *= evidence
+        kept = hand - discard
+        if i < at
+          prior << five_card_rank(kept + poker_exchange_draw(stock, muck, discard.size, random))
+          muck.concat(discard)
+        else
+          later << [kept, discard]
+        end
+      end
+      return [poker_exchange_draw(stock, muck, maximum, random), prior, weight] if later.empty?
+      [nil, prior, weight, {stock: stock, muck: muck, later: later, seed: random.rand(1 << 30), by_count: {}}]
+    end
+
+    # Only the number discarded determines the subsequent draw positions.
+    # Slots stand for our discarded cards; a later rival may draw them, but
+    # neither that rival nor we can immediately receive our own discards.
+    def poker_exchange_continuation(world, count)
+      random = Random.new(world[:seed])
+      stock, muck = world[:stock].dup, world[:muck].dup
+      draw = poker_exchange_draw(stock, muck, count, random)
+      muck.concat((0...count).to_a)
+      fixed, symbolic = [], []
+      world[:later].each do |kept, discard|
+        hand = kept + poker_exchange_draw(stock, muck, discard.size, random)
+        hand.any?(Integer) ? symbolic << hand : fixed << five_card_rank(hand)
+        muck.concat(discard)
+      end
+      [draw, fixed, symbolic]
     end
 
     def poker_model_exchange_count(hand, count, preferred)

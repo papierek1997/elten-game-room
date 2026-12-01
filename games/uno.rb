@@ -230,10 +230,10 @@ module GameRoomGames
       reduce_event(state, event, session, repository, history)
     end
 
-    def reduce_event(state, event, session, repository, history)
+    def reduce_event(state, event, session, repository, target)
       actor = repository.actor_of(event, session)
-      previous_recycle = state[:recycle]
-      applied = case event["action"].to_s
+      with_deck_event_history(target, state, event, repository) do |history|
+        case event["action"].to_s
         when "deal" then apply_deal(state, event, actor, repository, history)
         when "play" then apply_play(state, event, actor, repository, history)
         when "choose_colour" then apply_choose_colour(state, event, actor, repository, history)
@@ -246,8 +246,7 @@ module GameRoomGames
         when "buzz" then apply_buzz(state, event, actor, repository, history)
         else false
         end
-      record_deck_reshuffle(history, previous_recycle, state[:recycle], repository.event_id(event)) if applied
-      applied
+      end
     end
 
     def automatic_action(replay, actor, context: nil)

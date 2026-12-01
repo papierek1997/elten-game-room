@@ -478,28 +478,26 @@ module GameRoomGames
       reduce_event(state, event, session, repository, history)
     end
 
-    def reduce_event(state, event, session, repository, history)
+    def reduce_event(state, event, session, repository, target)
       decoded = GameRoomTurnClock.decode(state, event)
       return false unless decoded
       event, time = decoded
       return false if %w[play draw pass accept_skip].include?(event['action']) && makao_deadline_reached?(state, time)
       actor = repository.actor_of(event, session)
-      previous_recycle = state[:recycle]
-      applied = case event['action'].to_s
-      when 'deal' then apply_deal(state, event, actor, repository, history)
-      when 'play' then apply_play(state, event, actor, repository, history)
-      when 'draw' then apply_draw(state, event, actor, repository, history)
-      when 'accept_skip' then apply_accept_skip(state, event, actor, repository, history)
-      when 'makao' then apply_makao(state, event, actor, repository, history)
-      when 'catch' then apply_catch(state, event, actor, repository, history)
-      when 'pass' then apply_pass(state, event, actor, repository, history)
-      when 'makao_timeout' then apply_timeout(state, event, actor, repository, history, time)
-      else false
+      applied = with_deck_event_history(target, state, event, repository) do |history|
+        case event['action'].to_s
+        when 'deal' then apply_deal(state, event, actor, repository, history)
+        when 'play' then apply_play(state, event, actor, repository, history)
+        when 'draw' then apply_draw(state, event, actor, repository, history)
+        when 'accept_skip' then apply_accept_skip(state, event, actor, repository, history)
+        when 'makao' then apply_makao(state, event, actor, repository, history)
+        when 'catch' then apply_catch(state, event, actor, repository, history)
+        when 'pass' then apply_pass(state, event, actor, repository, history)
+        when 'makao_timeout' then apply_timeout(state, event, actor, repository, history, time)
+        else false
+        end
       end
-      if applied
-        record_deck_reshuffle(history, previous_recycle, state[:recycle], repository.event_id(event))
-        refresh_makao_clock(state, event['action'], time) if time
-      end
+      refresh_makao_clock(state, event['action'], time) if applied && time
       applied
     end
 

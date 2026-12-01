@@ -8,6 +8,20 @@ module GameRoomCardDeckHistory
   using GameRoomLocalization::Translations
   protected
 
+  # Put the reshuffle before this action's messages without ever inserting
+  # into a sealed replay prefix. Reducers that already own an event batch
+  # (Rummy, 99) can use record_deck_reshuffle directly on that batch.
+  def with_deck_event_history(history, state, event, repository)
+    previous = state[:recycle]
+    batch = []
+    accepted = yield(batch)
+    if accepted && state[:recycle].to_i > previous.to_i
+      record_deck_reshuffle(batch, previous, state[:recycle], repository.event_id(event))
+    end
+    history.concat(batch) unless batch.empty?
+    accepted
+  end
+
   def record_deck_reshuffle(history, previous_count, current_count, event_id)
     return unless current_count.to_i > previous_count.to_i
     key = "reshuffle:#{event_id}"
