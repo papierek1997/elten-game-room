@@ -26,6 +26,17 @@ target = catcher = nil
   replay = append_action(game, session, repository, events, replay, actor, action, context)
 end
 assert(target && replay.state[:hands][target].size == 1, 'No real catch window was reached')
+off_turn = (players - [target, replay.current_player]).first
+coordinator = GameRoomBots::Coordinator.new
+decision = coordinator.decide_next(game:game,replay:replay,context:context,controlled_actors:[off_turn])
+assert(off_turn && decision&.actor==off_turn && decision.action['action']=='catch',
+  'The off-turn seat with a legal catch was not offered to the bot coordinator')
+assert(!game.active_actors(replay).include?('Observer'), 'A spectator was scheduled to catch')
+declared = events + [{'id'=>events.size+1,'actor'=>target,'action'=>'uno','value'=>''}]
+post_declaration = game.replay(session,declared,repository)
+assert(post_declaration.accepted_events.last == declared.last, 'UNO declaration was rejected')
+assert(!game.legal_actions(post_declaration, off_turn).any? { |a| a['action']=='catch' },
+  'An already-declared hand was still catchable')
 assert(GameRoomEventProtocol.valid_wire_command?({'action' => 'catch', 'value' => ''}),
   'The empty-string boundary no longer reaches the game reducer')
 before_state = Marshal.dump(replay.state)

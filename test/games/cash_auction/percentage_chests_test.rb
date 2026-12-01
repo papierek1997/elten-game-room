@@ -220,7 +220,7 @@ module CashAuctionPercentageChestsTest
     presenter = GameRoomEventPresenter.new(game: -> { f.game }, repository: -> { f.repository },
       program: -> { Object.new }, viewer: -> { 'Alice' }, client: -> { nil },
       surface_state: -> { {} }, clock: -> { now }, covered: -> { false },
-      speech: ->(text) { spoken << text }, trace: ->(*) {}, 
+      speech: ->(text) { spoken << text }, trace: ->(*) {},
       session_changed: -> {})
     begin
       presenter.process_new_events(before, session: f.session)

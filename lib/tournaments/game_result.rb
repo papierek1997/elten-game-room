@@ -141,7 +141,10 @@ module GameRoomTournaments
             groups.flatten(1).sort == mapping.keys.sort && groups.first.sort == outcome.fetch(:winners).sort
           raise Publication::Invalid, :invalid_game_result
         end
-        return groups.map { |group| group.map { |unit| mapping.fetch(unit) }.sort }
+        # A tie is one position. Receipts require its first group in exactly
+        # the same order as winners (not necessarily alphabetical).
+        first = outcome.fetch(:winners).map { |unit| mapping.fetch(unit) }
+        return [first, *groups.drop(1).map { |group| group.map { |unit| mapping.fetch(unit) }.sort }]
       end
       ranked = if PLACEMENT_POLICIES.include?(result_policy)
         game.tournament_placement_scores(replay, options: options)
