@@ -15,7 +15,7 @@ module GameRoomDuration
     ended = if last
       event_time(last, replay, session, repository)
     elsif replay.finished?
-      event_time(repository.event_id(replay.accepted_events.last), replay, session, repository) unless replay.accepted_events.empty?
+      row_time(replay.accepted_events.last, session)
     else
       now
     end
@@ -26,7 +26,16 @@ module GameRoomDuration
   end
 
   def event_time(id, replay, session, repository)
-    event = replay.accepted_events.reverse_each.find { |item| repository.event_id(item) == id }
+    rows = replay.accepted_events
+    event = if id.is_a?(Integer) && repository.respond_to?(:native_event_log?) && repository.native_event_log?(rows)
+      rows.row_for(id)
+    else
+      rows.reverse_each.find { |item| repository.event_id(item) == id }
+    end
+    row_time(event, session)
+  end
+
+  def row_time(event, session)
     return unless event
     return event['__game_time'] if GameRoomSessionClock.valid_event_time?(event['__game_time'])
     timestamp = event['created_at']

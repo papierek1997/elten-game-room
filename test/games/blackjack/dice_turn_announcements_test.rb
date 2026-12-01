@@ -22,7 +22,7 @@ original_play = GameRoomSounds.method(:play)
 GameRoomSounds.define_singleton_method(:play) { |*| nil }
 presenter = GameRoomEventPresenter.new(game: -> { game }, repository: -> { repo }, program: -> { program },
   viewer: -> { 'Alice' }, client: -> { nil }, surface_state: -> { {} }, clock: -> { 100.0 }, covered: -> { false },
-  speech: ->(text) { spoken << text }, trace: ->(*) {}, history_changed: ->(*) {}, session_changed: -> {})
+  speech: ->(text) { spoken << text }, trace: ->(*) {}, session_changed: -> {})
 begin
   presenter.process_new_events(initial, session:session)
   events.each_index do |index|

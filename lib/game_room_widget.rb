@@ -11,6 +11,23 @@ module GameRoomWidget
   using GameRoomLocalization::Translations
   Loading = Struct.new(:label)
 
+  def self.loading_contacts
+    Loading.new(GameRoomContent.utf8(_("Loading contacts")))
+  end
+
+  # A discovery response may arrive after R requested a new contact list.
+  # Intersect local rows at presentation time; never repeat discovery just to
+  # check which owners are contacts, or announce the pre-R list as fresh.
+  ContactRows = Struct.new(:rows, :cache, :owner_of) do
+    def for_display
+      return [] unless cache.user == Session.name.to_s.strip.downcase
+      contacts = cache.snapshot
+      return GameRoomWidget.loading_contacts unless contacts
+
+      rows.select { |row| contacts.key?(owner_of.call(row.table).to_s.strip.downcase) }
+    end
+  end
+
   class TableList < ListBox
     include GameRoomUI::PingControl
     attr_reader :snapshots
@@ -119,17 +136,9 @@ module GameRoomWidget
           accept_invitation
           return
         end
-        if @creator
-          key = creation_actions.find { |item| GameRoomTablePresets.pressed?(self, item[0], item[3]) }
-          if key
-            GameRoomTablePresets.consume_key(self)
-            create_table(key[1])
-            return
-          end
-        end
+        return if @creator && handle_creation_shortcut
         apply_ready_result
         if key_pressed?(0x52)
-          @manual_refresh.call
           refresh(announce: true)
           return
         end
@@ -142,7 +151,14 @@ module GameRoomWidget
     end
 
     def refresh(announce: false)
-      return false unless active? && !@entry_refresh && @clock.call >= @retry_at
+      return false unless active? && !@entry_refresh
+      if @clock.call < @retry_at
+        @manual_retry ||= announce
+        return false
+      end
+      announce ||= @manual_retry
+      @manual_retry = false
+      @manual_refresh.call if announce && !(@worker.busy? && @announce_refresh)
       if @worker.busy?
         @announce_refresh ||= announce
         self.empty_label = _("Loading Power Games tables") if @snapshots.empty?
@@ -174,9 +190,26 @@ module GameRoomWidget
 
     private
 
-    def creation_actions
-      @creation_actions ||= [["n", nil, _("Create a new table"), :control]] + GameRoomTablePresets::BINDINGS.each_with_index.map do |(key, modifier), index|
-        [key, index, GameRoomContent.utf8(_("Create a table from preset %{number}")) % {number: GameRoomTablePresets.shortcut(index)}, modifier]
+    def handle_creation_shortcut
+      unless GameRoomTablePresets.pressed?(self, 'n', :control)
+        slot = GameRoomTablePresets.pressed_slot(self)
+        return false if slot.nil?
+      end
+      GameRoomTablePresets.consume_key(self)
+      create_table(slot)
+      true
+    end
+
+    def each_creation_action
+      return unless @creator
+      yield 'n', nil, _("Create a new table"), 'Ctrl+N'
+      slots = @presets.call
+      return unless slots.is_a?(Array)
+      GameRoomTablePresets::BINDINGS.each_with_index do |(key, modifier), slot|
+        next unless slots[slot].is_a?(Hash)
+        shortcut = GameRoomTablePresets.shortcut(slot)
+        menu_key = modifier == :control ? key : shortcut.downcase.tr('+', '_').to_sym
+        yield menu_key, slot, GameRoomTablePresets.title(slots[slot]), shortcut
       end
     end
 
@@ -188,18 +221,14 @@ module GameRoomWidget
         menu.option(GameRoomContent.utf8(_("Game description")), nil, "o") { read_game_description } if @description
         menu.option(GameRoomContent.utf8(_("Read the table variant and settings")), nil, "r") { @options_reader.request } if @options_reader
         menu.option(GameRoomContent.utf8(_("Read the table participants")), nil, "w") { @roster_reader.request } if @roster_reader
-        saved = GameRoomTablePresets.slots(@presets.call) if @creator
-        (@creator ? creation_actions : []).each do |key, slot, label, modifier|
-          next if slot != nil && saved[slot] == nil
-          label = GameRoomTablePresets.title(saved[slot]) if slot != nil
-          shortcut = modifier == :control ? key : GameRoomTablePresets.shortcut(slot).downcase.tr("+", "_").to_sym
-          menu.option(GameRoomContent.utf8(label), nil, shortcut) { create_table(slot) }
+        each_creation_action do |menu_key, slot, label, _shortcut|
+          menu.option(GameRoomContent.utf8(label), nil, menu_key) { create_table(slot) }
         end
         menu.option(GameRoomContent.utf8(_("Accept invitation")), nil, "j") { accept_invitation } if @invitations
         menu.option(GameRoomContent.utf8(_("My tournaments")),nil,"T"){open_my_tournaments} if @tournaments
         menu.option(GameRoomContent.utf8(_("Tournaments")),nil,"t"){open_tournament_browser} if @tournament_browser
       end
-      tips = (@creator ? creation_actions : []).map { |_key, slot, label| GameRoomContextHelp.shortcut_tip(slot == nil ? 'Ctrl+N' : GameRoomTablePresets.shortcut(slot), label) }
+      tips = []
       tips.unshift(GameRoomContextHelp.shortcut_tip('Ctrl+O', _("Game description"))) if @description
       tips.unshift(GameRoomContextHelp.shortcut_tip('Ctrl+J', _("Accept invitation"))) if @invitations
       tips.unshift(GameRoomContextHelp.shortcut_tip('Ctrl+Shift+T',_("My tournaments"))) if @tournaments
@@ -208,6 +237,11 @@ module GameRoomWidget
       tips.unshift(GameRoomContextHelp.shortcut_tip('Ctrl+R', _("Read the table variant and settings"))) if @options_reader
       tips << GameRoomContent.utf8(_("Ctrl+F4: read HTTP ping and available Communications relay or P2P ping.")) if @game_room_program
       GameRoomContextHelp.replace([self], tips)
+      self.game_room_context_help_provider = lambda do
+        current = tips.dup
+        each_creation_action { |_key, _slot, label, shortcut| current << GameRoomContextHelp.shortcut_tip(shortcut, label) }
+        current
+      end
     end
 
     def read_game_description
@@ -283,6 +317,7 @@ module GameRoomWidget
       @entry_refresh = true
       @generation += 1
       @announce_refresh = false
+      @manual_retry = false
       @worker.take # discard a response prepared before this entry
       if @clock.call < @retry_at
         clear_failed_entry
@@ -321,6 +356,7 @@ module GameRoomWidget
     end
 
     def apply_result(loaded, error, announce:, clear_on_error: false)
+      loaded = loaded.for_display if loaded.is_a?(ContactRows) && !error
       if loaded.is_a?(Loading) && !error
         @snapshots = []
         self.options = []

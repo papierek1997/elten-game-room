@@ -53,7 +53,13 @@ assert(game.history_entries_for_display(replay, 'Observer', surface_state:{'play
 assert(game.history_entries_for_display(replay, 'Observer', surface_state:{'player_labels'=>'names'}).map(&:text) == names, 'replacement renamed history')
 game.board_presentation_preferences = {'player_labels'=>'colours'}
 assert(game.history_entries_for_display(replay, 'Observer').map(&:text) == colours, 'stored preference not used before surface creation')
+rendered_ids = []
+game.define_singleton_method(:display_history_entry) do |entry, data, presentation|
+  rendered_ids << entry.event_id
+  super(entry, data, presentation)
+end
 assert(game.describe_event_for_display(events.first, repo, replay, 'Observer') == ['red rolled 1.', 'red, from the base to track 1.'], 'speech differs from display')
+assert(rendered_ids == [1, 1], 'A spoken move reformatted unrelated history')
 replay.winner = nil
 replay.current_player = 'Bob'
 turn = game.turn_transition_history_entry(nil, replay, event_id:9)

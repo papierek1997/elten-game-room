@@ -16,4 +16,10 @@ assert(entry && entry.kind == :turn && entry.actor == "Alice", "setup to play lo
 assert(game.turn_announcement(ready, "Alice") == "It is your turn.", "wrong first-player announcement")
 assert(game.turn_announcement(ready, "Bob") == "It is Alice's turn.", "wrong opponent announcement")
 assert(game.turn_transition_history_entry(ready, ready, event_id: 2) == nil, "refresh repeated the first turn")
+assert(game.automatic_action(ready, "Alice").nil?, "the owner started the placement announcement after both fleets were already sealed")
+assert(game.action_for({"action" => "begin"}, ready, "Alice").first == :invalid, "a stale placement command was still offered")
+late = {"id" => 3, "actor" => "Alice", "action" => "start", "value" => ""}
+delayed = game.replay(session, events + [late], repo)
+assert(delayed.current_player == "Alice" && delayed.accepted_events.include?(late), "a previously stored late introduction disturbed the shooting turn")
+assert(Array(game.describe_event(late, repo, delayed, "Bob")).empty?, "stored late introduction still announces placement during shooting")
 puts "PASS Battleship: first shooting turn is announced exactly at the setup boundary"

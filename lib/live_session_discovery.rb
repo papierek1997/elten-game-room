@@ -6,7 +6,7 @@ class GameRoomLiveSessionStore
       return false unless GameRoomClock.synchronized?
       native = active_session(table_id)
       return false unless native
-      latest = records_for(table_id).reverse.find { |record| record.packet['kind'] == 'game_started' }
+      latest = latest_game_start_record(table_id)
       return false unless latest&.packet&.dig('data', 'session_id') == session_id
       @mutex.synchronize { @realtime_activity[table_id] = [native, session_id, GameRoomClock.now.to_i] }
       queue_discovery_publication(table_id, activity_only: true)
@@ -111,7 +111,10 @@ class GameRoomLiveSessionStore
         end
         return unless job
         id, (native, _) = job
-        unless GameRoomBackground.admit(@discovery_work) { publish_discovery(id, expected_session: native) }
+        unless GameRoomBackground.admit(@discovery_work) {
+            publish_confirmed_departures(id, native)
+            publish_discovery(id, expected_session: native)
+          }
           queue_discovery_publication(id)
         end
       ensure
@@ -119,10 +122,65 @@ class GameRoomLiveSessionStore
       end
     end
 
+    # Native callbacks never write to the network. The currently authenticated
+    # owner records actual departures on the existing background room worker.
+    # Repeated notifications/ACK loss share a UUID; a later visit to the same
+    # table is not that departure, even when it has the same account name.
+    def publish_confirmed_departures(id, native)
+      pending, retry_at = @mutex.synchronize do
+        room = @rooms[id]
+        next unless @sessions[id].equal?(native) && room && !room.departures.empty?
+        [room.departures.dup, room.departure_retry_at]
+      end
+      return unless pending && native.owner? && !native.closed?
+      remaining = retry_at - Process.clock_gettime(Process::CLOCK_MONOTONIC)
+      return queue_discovery_publication(id, delay: remaining) if remaining.positive?
+      # A native handover precedes the successor's first screen refresh.
+      # Establish its signed position before recording any witnessed departure.
+      reconcile_control_owner(id)
+      return queue_discovery_publication(id, delay: 5) unless same_user?(control_ledger(id).current_owner, native.owner&.user)
+      records = records_for(id)
+      pending.each do |key, entry|
+        visit, user, receipt_id = entry
+        prior = records.reverse_each.find do |record|
+          data = record.packet['data']
+          case record.packet['kind']
+          when 'room_departure' then same_user?(data['subject'], user)
+          when 'room_activity' then %w[created joined left].include?(data['activity_kind']) && same_user?(record.sender,user)
+          end
+        end
+        if prior && prior.packet['kind'] == 'room_activity' && prior.packet.dig('data','visit') == visit
+          guard = ->(current) {
+            current.equal?(native) && !native.closed? && native.owner? &&
+              native.participants.none? { |person| same_user?(person.user, user) } &&
+              @mutex.synchronize { @sessions[id].equal?(native) && @rooms[id]&.departures&.[](key).equal?(entry) }
+          }
+          if native.participants.any? { |person| person.id == visit }
+            # Some SDKs dispatch the event just before updating the roster.
+            queue_discovery_publication(id, delay: 1)
+            next
+          end
+          append_record(id, 'room_departure', {'subject'=>user, 'visit'=>visit}, actor:native.owner.user,
+            message_id:receipt_id, write_guard:guard)
+        end
+        @mutex.synchronize do
+          room = @rooms[id]
+          room.departures.delete(key) if @sessions[id].equal?(native) && room&.departures&.[](key).equal?(entry) && native.owner?
+        end
+      end
+    rescue StandardError => error
+      @mutex.synchronize do
+        room = @rooms[id]
+        room.departure_retry_at = Process.clock_gettime(Process::CLOCK_MONOTONIC) + 5 if @sessions[id].equal?(native) && room
+      end
+      log_warning('confirmed departure activity', id, error)
+      queue_discovery_publication(id, delay: 5)
+    end
+
     def discovery_roster(table_id, native, row)
       return nil if row['private'] || (native.respond_to?(:hide_participants?) && native.hide_participants?)
       members = native.participants.to_a
-      latest = records_for(table_id).reverse.find { |record| record.packet['kind'] == 'game_started' }
+      latest = latest_game_start_record(table_id)
       if row['status'] == 'playing' && latest
         playing = game_session_from(latest)&.fetch('__players', nil)
         return nil unless playing

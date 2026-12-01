@@ -20,6 +20,9 @@ dealt = game.incremental_replay(initial, session, events, repository)
 assert_equal(:playing, dealt.state[:phase])
 assert_equal(144, dealt.state[:board].remaining.length)
 assert_equal(1, random.calls)
+assert_equal(:invalid, game.action_for({'kind'=>'command','action'=>'deal','turn'=>dealt.state[:turn]},
+  dealt, 'Alice', context: context).first)
+assert_equal(1, random.calls, 'An already-dealt puzzle must reject a second deal before consuming randomness')
 seed = JSON.parse(events.first['value']).fetch('r')
 solution = GameRoomMahjong::Solitaire.deal(seed: seed).solution
 first, second = solution.first

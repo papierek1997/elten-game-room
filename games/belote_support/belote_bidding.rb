@@ -11,15 +11,12 @@ module GameRoomGames
 
     def legal_actions(replay, actor, context: nil)
       state = replay.state
-      if state[:phase] == :meld_end
-        return [] unless same_user?(state[:current_player], actor)
-        skip = {"kind" => "command", "action" => "belote_skip_meld"}
-        pending = state[:pending_meld]
-        if pending.last == 13
-          queen = BeloteCards.encode([state[:trump], 12])
-          return [skip] unless hand_for(state, actor).include?(queen)
+      if state[:phase] == :playing
+        ordinary = super
+        declarations = ordinary.filter_map do |action|
+          action.merge('choice_id' => 'meld') if can_declare_card?(state, actor, action.fetch('card'))
         end
-        return [{"kind" => "command", "action" => "belote_meld", "play" => state[:play_count]}, skip]
+        return ordinary.concat(declarations)
       end
       return super unless state[:phase] == :bidding
       return [] unless same_user?(state[:current_player], actor)
@@ -121,13 +118,6 @@ module GameRoomGames
 
     def apply_extra_card_event(state, event, session, repository, history)
       return apply_meld(state, event, session, repository, history) if event["action"] == "belote_meld"
-      if event["action"] == "belote_skip_meld"
-        return false unless state[:phase] == :meld_end && event["value"] == state[:play_count].to_s &&
-          same_user?(state[:current_player], repository.actor_of(event, session))
-
-        finish_meld_decision(state, event, repository, history)
-        return true
-      end
       return super unless event["action"] == "belote_bid"
       return false unless state[:phase] == :bidding
 
@@ -161,16 +151,20 @@ module GameRoomGames
       true
     end
 
-    def bid_score(state, actor, action)
+    def preferred_bid(state, actor)
       hand = hand_for(state, actor).filter_map { |card| BeloteCards::DECODED[card] }
       if coinchee?(state)
-        return 1 if state[:contract] && action["choice"] == "pass"
+        if state[:contract]
+          defending = unit_for(state, actor) != unit_for(state, state[:taker])
+          return 'double' if defending && state[:multiplier] == 1 && BeloteBot.certain_defeat?(hand, state[:trump], state[:contract])
+          return 'redouble' if !defending && state[:multiplier] == 2 && BeloteBot.certain_contract?(hand, state[:trump], state[:contract])
+          return 'pass'
+        end
         strongest = BeloteRules::SUITS.max_by { |suit| BeloteBot.strength(hand, suit) }
-        return action["choice"] == "80:#{strongest}" ? 1 : 0
+        return "80:#{strongest}"
       end
 
-      choice = BeloteBot.bid(bid_choices(state), hand, BeloteCards.decode(state.fetch(:upcard)))
-      action["choice"] == choice.to_s ? 1 : 0
+      BeloteBot.bid(bid_choices(state), hand, BeloteCards.decode(state.fetch(:upcard))).to_s
     end
   end
 end

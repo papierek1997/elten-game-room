@@ -19,11 +19,6 @@ module GameSurfaces
       view = table_view_state
       @controls.first.index = @hand_index if @view
       result = super.merge(view)
-      result.fetch("card_choices", {}).each do |zone, remembered|
-        pending = @pending_choices[zone]
-        selected = pending && card_choices(pending[:card])[remembered["choice_index"]]
-        remembered["choice_id"] = choice_id(selected) if selected
-      end
       result["tile_side"] = @preferred_target if @spec.default_target
       result
     ensure
@@ -84,15 +79,6 @@ module GameSurfaces
     end
 
     private
-
-    def remembered_choice(remembered, zone_id, cards)
-      result = super
-      choice = remembered.dig(zone_id, "choice_id") if remembered.respond_to?(:dig)
-      if result && choice
-        result[:choice_index] = card_choices(result[:card]).index { |item| choice_id(item) == choice } || 0
-      end
-      result
-    end
 
     def emit_action(kind, name, payload = {}, source: nil)
       if kind == "card"

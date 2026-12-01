@@ -91,6 +91,7 @@ module GameRoomGames
 
     def publish_word(word, attempts, words: nil)
       result = network(_("Publishing result")) { @store.publish_word(word, attempts, words: words) }
+      return false if result.nil?
       case result
       when :history_unavailable
         alert(_("Attempt lists are not enabled on the server yet. You can publish the result without the list."))
@@ -111,6 +112,7 @@ module GameRoomGames
 
     def publish_daily(date_id, attempts, words: nil)
       result = network(_("Publishing Daily Krowa result")) { @store.publish_daily(date_id, attempts, words: words) }
+      return false if result.nil?
       case result
       when :history_unavailable
         alert(_("Attempt lists are not enabled on the server yet. You can publish the result without the list."))
@@ -133,6 +135,7 @@ module GameRoomGames
       result = network(_("Publishing Word Tower result")) do
         @store.publish_tower(run_code: run_code, participants: participants, rounds: rounds)
       end
+      return false if result.nil?
       case result
       when :history_unavailable
         alert(_("Attempt lists are not enabled on the server yet. You can publish the result without the list."))
@@ -155,12 +158,14 @@ module GameRoomGames
 
     private
 
+    def confirmed_today
+      stamp = GameRoomClock.now
+      raise GameRoomNetworkErrors::ClockUnavailable, "Unconfirmed server time" unless GameRoomClock.synchronized?
+      GameRoomKrowa::WarsawDate.today_id(clock: -> { Time.at(stamp).utc })
+    end
+
     def show_daily_dates
-      today = network(_("Checking server date")) do
-        GameRoomClock.synchronize
-        raise "Unconfirmed server time" unless GameRoomClock.synchronized?
-        GameRoomKrowa::WarsawDate.today_id(clock: -> { Time.at(GameRoomClock.now).utc })
-      end
+      today = network(_("Checking server date")) { confirmed_today }
       return if today == nil
 
       loaded = network(_("Loading Daily Krowa dates")) do
@@ -169,34 +174,20 @@ module GameRoomGames
       end
       return if loaded == nil
       dates, rows = loaded
-      index = 0
-      loop do
-        selected = show_table(
-          [_('Date'), _('Word')], rows, header: _("Daily Krowa leaderboard"),
-          empty_label: _("No daily results"), index: index,
-          definition_word: ->(position) do
-            word = rows[position] && rows[position][1].to_s
-            word unless word.to_s.empty?
-          end
-        )
-        return if selected == nil
-
-        index = selected
-        show_daily_ranking(dates[selected], today: today)
-      end
+      browse_table([_('Date'), _('Word')], rows, header: _("Daily Krowa leaderboard"),
+        empty_label: _("No daily results"), definition_word: ->(position) {
+          word = rows[position] && rows[position][1].to_s
+          word unless word.to_s.empty?
+        }) { |selected| show_daily_ranking(dates[selected], today: today) }
     end
 
     def show_daily_ranking(date_id, today: nil)
       date = date_id.to_s
       loaded = network(_("Loading Daily Krowa leaderboard")) do
-        results = @store.daily_ranking(date)
         # A direct post-publication view also needs confirmed server time
         # before an old solution can be revealed.
-        unless today
-          GameRoomClock.synchronize
-          raise "Unconfirmed server time" unless GameRoomClock.synchronized?
-          today = GameRoomKrowa::WarsawDate.today_id(clock: -> { Time.at(GameRoomClock.now).utc })
-        end
+        today ||= confirmed_today
+        results = @store.daily_ranking(date)
         header, word = daily_ranking_details(date, today)
         [results, header, word]
       end
@@ -219,12 +210,8 @@ module GameRoomGames
         attempts: ->(index) do
           result = results[index]
           if result
-            load_attempt_list do
-              GameRoomClock.synchronize
-              raise 'Unconfirmed server time' unless GameRoomClock.synchronized?
-              current = GameRoomKrowa::WarsawDate.today_id(clock: -> { Time.at(GameRoomClock.now).utc })
-              @store.daily_attempt_list(date, user: result['__insertion_user'], attempts: result['attempts'], today: current)
-            end
+            load_attempt_list { @store.daily_attempt_list(date, user: result['__insertion_user'],
+              attempts: result['attempts'], today: confirmed_today) }
           end
         end
       )
@@ -264,10 +251,7 @@ module GameRoomGames
         return
       end
       words = network(_("Searching words")) do
-        GameRoomClock.synchronize
-        raise "Unconfirmed server time" unless GameRoomClock.synchronized?
-        today = GameRoomKrowa::WarsawDate.today_id(clock: -> { Time.at(GameRoomClock.now).utc })
-        @store.search_ranked_words(needle, today: today)
+        @store.search_ranked_words(needle, today: confirmed_today)
       end
       return if words == nil
       show_word_browser(words, header: _("Search results: %{query}") % {query: needle})
@@ -279,13 +263,13 @@ module GameRoomGames
         [row["word"].to_s, ranking, row["best_attempts"].to_i.to_s,
           row["result_count"].to_i.to_s, score_date(row["last_result_at"])]
       end
-      selected = show_table(
+      browse_table(
         [_('Word'), _('Leaderboard'), _('Best result'), _('Results'), _('Last update')],
         rows, header: header, empty_label: _("No matching words")
-      )
-      return if selected == nil
-      row = words[selected]
-      row['daily_date'] ? show_daily_ranking(row['daily_date']) : show_word_ranking(row['word'])
+      ) do |selected|
+        row = words[selected]
+        row['daily_date'] ? show_daily_ranking(row['daily_date']) : show_word_ranking(row['word'])
+      end
     end
 
     def show_tower_ranking
@@ -303,11 +287,10 @@ module GameRoomGames
         names = [result["__insertion_user"].to_s] if names.empty?
         [rank.to_s, names.join(", "), rounds.to_s, score_date(result["__insertion_time"])]
       end
-      selected = show_table(
+      browse_table(
         [_('Place'), _('Participants'), _('Rounds'), _('Date')],
         rows, header: _("Word Tower leaderboard"), empty_label: _("No results")
-      )
-      show_tower_details(results[selected]) if selected != nil
+      ) { |selected| show_tower_details(results[selected]) }
     end
 
     def show_tower_details(result)
@@ -334,6 +317,13 @@ module GameRoomGames
       # Wrap nil so a missing legacy history differs from a failed/cancelled read.
       result = network(_("Loading attempt list")) { [yield] }
       result ? result.first : :failed
+    end
+
+    def browse_table(columns, rows, **options)
+      index = 0
+      while (index = show_table(columns, rows, **options, index: index))
+        yield index
+      end
     end
 
     def show_table(columns, rows, header:, empty_label:, selectable: true, attempts: nil, definition_word: nil, index: 0)
@@ -378,6 +368,7 @@ module GameRoomGames
     rescue EltenAPI::Tasks::Cancelled
       nil
     rescue StandardError => error
+      raise unless error.is_a?(IOError) || error.is_a?(SystemCallError) || GameRoomNetworkErrors.expected?(error)
       Log.warning("Krowa leaderboard: #{error.class}: #{error.message}") if defined?(Log)
       alert(@unavailable.call || _("Could not connect to the Krowa leaderboard."))
       nil

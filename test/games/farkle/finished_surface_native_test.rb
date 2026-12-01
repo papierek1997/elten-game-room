@@ -26,6 +26,16 @@ assert(replay.finished? && replay.winner == 'Alice' && replay.accepted_events.si
     users_header: 'Users', phase: :finished, own_table: viewer == 'Alice')
   list = layout.surface.fields.find { |field| field.is_a?(EltenAPI::Controls::ListBox) }
   assert(list, 'Missing native game surface')
+  speech = []
+  list.define_singleton_method(:lspeak) { |s, *_, **_| speech << s.to_s.strip }
+  list.focus
+  assert(speech == [game.result_text(replay)], 'Focusing the empty finished game should read the result only once')
+  assert(list.empty_label == list.header && !list.empty_label.empty?, 'Empty-list navigation still needs a status and an accessible name')
+  list.focus(nil, nil, 'Game status')
+  assert(speech.last.start_with?('Game status') && speech.last.end_with?(game.result_text(replay)), 'A separate header must still be spoken')
+  list.suppress_next_focus!
+  list.focus
+  assert(speech.size == 2, 'A quiet refresh should remain quiet')
   screen = GameScreen.allocate
   screen.instance_variable_set(:@session, session)
   screen.instance_variable_set(:@layout, layout)

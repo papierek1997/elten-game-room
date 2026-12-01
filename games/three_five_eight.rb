@@ -3,6 +3,7 @@ require_relative "../lib/game_card_wire"
 require "digest"
 require_relative "base"
 require_relative "../lib/game_bots"
+require_relative "public_event_replay"
 require_relative "../lib/participant_decision_events"
 require_relative "../lib/trick_forecast"
 
@@ -18,6 +19,7 @@ module GameRoomGames
   # reconstructed from the public deal seed, while only information intended
   # by the rules is announced to other players.
   class ThreeFiveEight < Base
+    include AccountCardReplay
     def round_pause_seconds(_replay); GameRoomRoundPause::SECONDS; end
     def standard_round_end_sound?; false; end
     CARD_HAND_ORDER = PLAYROOM_HAND_ORDER
@@ -68,7 +70,7 @@ module GameRoomGames
       cues = []
       cues << "shuffle" if action == "deal"
       # Own-turn dings belong to the shared, preference-aware presenter.
-      cues << "draw" if %w[exchange return stop_exchange discard].include?(action)
+      cues << "draw" if %w[exchange return discard].include?(action) || history.any? { |entry| entry.kind == :kitty }
       if action == "play"
         cues << "play"
         trump = after_replay&.state.to_h[:contract].to_s
@@ -250,25 +252,6 @@ module GameRoomGames
       encoded.fetch(selected)
     end
 
-    def replay(session, events, repository)
-      players = repository.players_for(session)
-      state = initial_state(players, options_from_json(session["options"]))
-      GameRoomPrivateCardLedger.initialize_state(state, session) if GameRoomPrivateCards.enabled?(session)
-      accepted = []
-      history = [starting_history(players)]
-      events.each do |event|
-        break if state[:phase] == :finished
-
-        applied = apply_replay_event(state, event, session, repository, history)
-        accepted << event if applied
-      end
-      Replay.new(
-        board: nil, players: players, current_player: state[:current_player],
-        winner: state[:winner], draw: state[:draw], accepted_events: accepted,
-        history: history, state: state
-      )
-    end
-
     def automatic_action(replay, actor, context: nil)
       state = replay.state
       return nil if state == nil || state[:phase] == :finished
@@ -444,8 +427,7 @@ module GameRoomGames
     end
 
     def describe_event(event, repository, replay, viewer)
-      event_id = repository.event_id(event).to_i
-      replay.history.select { |entry| entry.event_id.to_i == event_id }.map(&:text)
+      GameRoomSnapshot.history_for_event(replay.history, repository.event_id(event)).map(&:text)
     end
 
     def participant_scores(replay)

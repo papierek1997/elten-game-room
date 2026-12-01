@@ -54,6 +54,20 @@ updated_spec = GameSurfaces::ReviewSpec.new(**spec.to_h.merge(items: [
   GameSurfaces::ReviewItem.new(id: 'country', category: 'Country', answer: 'Austria', decision: 'unique')]))
 restored = GameSurfaces.build(updated_spec, state: surface.state)
 assert_equal({'country' => 'unique'}, restored.state['confirmed'])
+restored.fields[1].index = 0
+clearing = GameSurfaces.build(updated_spec, state: restored.state)
+assert_equal(0, clearing.fields[1].index, 'A refresh silently discarded the pending selection of Not assessed')
+assert_equal({'country' => 'unique'}, clearing.state['confirmed'], 'Moving the cursor must not revoke an accepted grade')
+clear_actions = []
+clearing.on_action { |action| clear_actions << action }
+clearing.fields[1].trigger(:select)
+assert_equal([''], clear_actions.map { |action| action['decision'] }, 'Enter must still be able to clear the grade')
+next_spec = GameSurfaces::ReviewSpec.new(**spec.to_h.merge(id: 'another-attempt', items: [
+  GameSurfaces::ReviewItem.new(id: 'country', category: 'Country', answer: 'Australia')]))
+new_attempt = GameSurfaces.build(next_spec, state: surface.state)
+assert_equal({}, new_attempt.state['decisions'], 'A different answer inherited an unconfirmed grade from the cancelled attempt')
+assert_equal(0, new_attempt.fields[1].index, 'The first grade in the new review must be Not assessed')
+assert_equal({}, new_attempt.state['confirmed'])
 
 # The source route must select only the original child of a composite surface.
 composite = GameSurfaces.build(GameSurfaces::CompositeSpec.new(parts: [

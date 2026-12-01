@@ -3,6 +3,7 @@ require_relative '../../support/billiards'
 module BilliardsCompetitionModelTest
   extend GameRoomTest::Assertions
   def self.run
+    one_pocket_recipient
     match = BilliardsFixture::Match.new(players: %w[Alice Bob], options: {'discipline'=>'nine', 'rack_seed'=>12})
     start = match.replay
     assert_equal(nil, match.game.options_error(start.state[:options], player_count: 2))
@@ -65,6 +66,24 @@ module BilliardsCompetitionModelTest
     assert(agreed.state[:breaking])
     assert_equal(1, agreed.state[:rack_number])
     puts 'Competitive billiards model: real scratch/white-only placement, authenticated compact actions, practice commands rejected, cold replay, declared legal actions and match winner passed.'
+  end
+
+  def self.one_pocket_recipient
+    [0, 1].each do |choice|
+      match = BilliardsFixture::Match.new(players: %w[Alice Bob], options: {'discipline'=>'one_pocket', 'rack_seed'=>12})
+      before = match.submit('choice', {'choice'=>choice})
+      after = match.submit('shot', {'shot'=>match.shot.merge('angle'=>35700, 'power'=>900),
+        'call'=>0, 'pocket'=>0, 'mode'=>0, 'rails'=>[], 'cue'=>0})
+      assert_equal(choice.zero? ? [1, 0] : [0, 1], after.state[:scores])
+      %w[Alice Bob Observer].each do |viewer|
+        lines = match.game.event_presentation_stages(match.events.last, match.repository, before, after, viewer)
+          .flat_map { |stage| stage[:descriptions] }.join(' ')
+        assert_equal(choice.zero? ? 0 : 1, lines.scan('Bob scores 1 point.').size, lines)
+        assert_equal(choice.zero? ? 1 : 0, lines.scan('Points scored: 1.').size, lines)
+      end
+      ended = match.submit('concede')
+      assert(!ended.history.last.text.include?('scores 1 point'), 'The score was announced a second time')
+    end
   end
 end
 BilliardsCompetitionModelTest.run if $PROGRAM_NAME == __FILE__

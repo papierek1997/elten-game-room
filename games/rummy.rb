@@ -1,5 +1,7 @@
 # encoding: UTF-8
 require_relative "card_game"
+require_relative "fragmented_card_replay"
+require_relative "shared_wins"
 require_relative "../lib/game_round_cues"
 require_relative "../lib/game_action_payload"
 require_relative "../lib/rummy_rules"
@@ -12,6 +14,8 @@ GameRoomServerRandom.register_payload('rummy', ['deal'])
 module GameRoomGames
   using GameRoomLocalization::Translations
   class Rummy < CardGame
+    include SharedWins
+    include FragmentedCardReplay
     def round_pause_seconds(_replay); GameRoomRoundPause::SECONDS; end
     def standard_round_end_sound?; false; end
     def tournament_small_point_policy(options:)
@@ -48,7 +52,7 @@ module GameRoomGames
     end
 
     def event_sound_cues(event:, before_replay:, after_replay:, history:, viewer:, random_variant:)
-      GameRoomRoundCues.for_event(history, after_replay, viewer, assets: %w[shuffle draw play])
+      GameRoomRoundCues.for_event(history, before_replay, viewer, game: self, assets: %w[shuffle draw play])
     end
     def eliminated_from_game?(replay, viewer)
       replay.state.fetch(:eliminated, {}).any? { |player, out| out && same_user?(player, viewer) }
@@ -107,31 +111,13 @@ module GameRoomGames
         blocked_turns: 0, turn_deadline: 0 }
     end
 
-    def replay(session, events, repository)
-      state = initial_state(repository.players_for(session), options_from_json(session["options"]))
-      GameRoomPrivateCardLedger.initialize_state(state, session) if GameRoomPrivateCards.enabled?(session)
-      accepted = []
-      history = [starting_history(state[:players])]
-      seen = {}
-      GameRoomActionPayload.each(events, "rummy", repository, session, controls: !!state[:private_cards]) do |data, actor, batch|
-        next if state[:phase] == :finished || batch.any? { |e| seen[repository.event_id(e)] }
-        event = data ? batch.last.merge('action'=>data['action'], '__payload'=>data) : batch.last
-        # A rejected card action cannot undo its authenticated native reveal.
-        # Keep the public receipt even when the transactional model copy fails.
-        GameRoomPrivateCardLedger.observe_reveal(state, event, actor) if state[:private_cards]
-        copy = copy_state(state)
-        additions = []
-        event_id = repository.event_id(batch.last)
-        next unless apply_replay_event(copy, event, session, repository, additions)
-        record_deck_reshuffle(additions, state[:recycle], copy[:recycle], event_id)
-        state = copy
-        history.concat(additions)
-        accepted.concat(batch)
-        batch.each { |e| seen[repository.event_id(e)] = true }
-      end
-      GameRoomSessionClock.attach(state, session)
-      Replay.new(board: nil, players: state[:players], current_player: state[:current_player],
-        winner: state[:winner], draw: state[:draw], accepted_events: accepted, history: history, state: state)
+    private def apply_payload_transaction(state, event, actor, session, repository, additions)
+      # Even if the action is invalid, an authentic card reveal is still public.
+      GameRoomPrivateCardLedger.observe_reveal(state, event, actor) if state[:private_cards]
+      candidate = copy_state(state)
+      return unless apply_replay_event(candidate, event, session, repository, additions)
+      record_deck_reshuffle(additions, state[:recycle], candidate[:recycle], repository.event_id(event))
+      candidate
     end
 
     def action_for(selection, replay, actor, context: nil)
@@ -195,6 +181,8 @@ module GameRoomGames
       return _("Shared victory: %{players}.") % { players: replay.state[:winners].map { |p| participant_name(p) }.join(", ") } if replay.state[:winners].length > 1
       super
     end
+
+    private def shared_outcome_winners(replay); replay.state.fetch(:winners); end
 
     def move_error(status)
       return _("The prepared melds do not reach the first meld minimum.") if status == :first_meld_too_small
@@ -562,14 +550,17 @@ module GameRoomGames
       winners = []
       limit = state[:options]["score_limit"]
       if elimination
-        players.each do |player|
-          next if state[:scores][player] < limit
+        out, remaining = players.partition { |player| state[:scores].fetch(player) >= limit }
+        if remaining.empty?
+          lowest = players.map { |player| state[:scores].fetch(player) }.min
+          winners = players.select { |player| state[:scores].fetch(player) == lowest }
+        elsif remaining.one?
+          winners = remaining
+        end
+        (out - winners).each do |player|
           state[:eliminated][player] = true
           add_history(history, id, player, :game, _("%{player} is eliminated.") % { player: participant_name(player) })
         end
-        remaining = active_players(state)
-        winners = remaining if remaining.one?
-        winners = players.select { |p| state[:scores][p] == players.map { |a| state[:scores][a] }.min } if remaining.empty?
       elsif state[:scores].values.max >= limit
         leaders = players.select { |p| state[:scores][p] == state[:scores].values.max }
         winners = leaders if leaders.one?

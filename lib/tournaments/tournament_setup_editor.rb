@@ -11,8 +11,9 @@ module GameRoomTournaments
   # Game selection, game options, then tournament rules; no write before publish.
   class TournamentSetupEditor < DraftEditor
     using GameRoomLocalization::Translations
-    def initialize(program:, registry:, configure:, publish:, alert:, clock: -> { Time.now.to_i }, publication: nil, publish_label: nil)
+    def initialize(program:, registry:, configure:, publish:, alert:, clock: -> { Time.now.to_i }, publication: nil, publish_label: nil, server_limits: true)
       @publish_label = publish_label
+      @server_limits = server_limits
       @clock, @publish_callback = clock, publish
       @initial_publication = publication
       @timing=TournamentDatesEditor.values(publication)
@@ -40,6 +41,7 @@ module GameRoomTournaments
             initial=game.new_game_options(game.table_creation_options({}))
             options=@configure.call(game,copy(initial))
             if options
+              next unless competitive_setup?(game, options)
               @setup_game_id=game.id
               @prepared_options=copy(options)
               selection.resume
@@ -121,14 +123,29 @@ module GameRoomTournaments
         (@initial_publication ? fields[2] : nil),dates,enrollment,@advancement, @group_count, @group_places, back, fields[-2], fields[-1]].compact
     end
     def configure_settings
+      game = selected_game
+      previous = options_for(game) if game
       super
+      @options_by_game[game.id] = previous if game && !competitive_setup?(game, options_for(game))
       update_match_sizes
+    end
+    def setup_counts(game, options)
+      ServerCapacity.supported_player_counts(game: game, options: options).select do |count|
+        count.between?(2, 8) && !ServerCapacity.publication_problem(game: game, options: options, player_count: count, previous: @initial_publication)
+      end
+    end
+    def competitive_setup?(game, options)
+      return true unless setup_counts(game, options).empty?
+      count = ServerCapacity.supported_player_counts(game: game, options: options).first
+      problem = game.tournament_publication_problem(player_count: count, options: options) if count
+      @alert.call(text(ServerCapacity.publication_message(problem)))
+      false
     end
     def update_match_sizes
       game = selected_game
       return unless game
       previous = @seat_counts[@seats.index]
-      @seat_counts = ServerCapacity.supported_player_counts(game: game, options: options_for(game)).select { |n| n.between?(2, 8) }
+      @seat_counts = setup_counts(game, options_for(game))
       @seats.options = @seat_counts.map(&:to_s)
       @seats.index = @seat_counts.index(previous) || 0
       @seat_counts.size == 1 ? @form.hide(@seats) : @form.show(@seats)
@@ -149,7 +166,7 @@ module GameRoomTournaments
       closes=@timing['closes']
       windows=@timing['windows']
       count = @seat_counts[@seats.index]
-      raise Publication::Invalid, :unsupported_match_size unless count
+      raise Publication::Invalid, :non_competing_player unless count
       if attributes['format'] == 'groups_knockout'
         game = @registry.build(attributes['game_id'])
         team_size = game.team_size(attributes['game_options'], player_count: count)
@@ -179,8 +196,9 @@ module GameRoomTournaments
       rules = text(@organizer_notes.text)
       rules = ScoringText::DEFAULT if rules.strip.empty?
       timezone = @timing.fetch('timezone', 'UTC')
-      Publication.from_draft(draft: draft, registry: @registry, publication_key: 'setup-preflight', rules: rules,
+      publication = Publication.from_draft(draft: draft, registry: @registry, publication_key: ServerCapacity::PREFLIGHT_KEY, rules: rules,
         registration_opens_at: opens, registration_closes_at: closes, timezone: timezone)
+      ServerCapacity.validate_content!(publication.to_row, registry: @registry, amendment: !@initial_publication.nil?) if @server_limits
       @submitted = true
       result = @publish_callback.call(draft: draft, rules: rules, registration_opens_at: opens,
         registration_closes_at: closes, timezone: timezone)
@@ -189,19 +207,23 @@ module GameRoomTournaments
         return nil
       end
       enrollment = result['organizer_registration']
-      if enrollment && !%w[confirmed withdrawn].include?(enrollment['status'])
+      if enrollment && (enrollment['status'] == 'full' ||
+          (enrollment['status'] == 'blocked' && enrollment['reason'] == 'participant_limit_reached'))
+        @alert.call(text(_("Tournament published. You did not join because it is full.")))
+      elsif enrollment && !%w[confirmed withdrawn].include?(enrollment['status'])
         @alert.call(text(_("Tournament published, but organizer enrollment was not confirmed. Check Operations before joining again.")))
       end
       result
     rescue Publication::Invalid, LocalRegistrationTime::Invalid => error
-      message=case error.code
+      message=ServerCapacity.rejection_message(error) || case error.code
       when :invalid_participant_limit then _("Participant limit: enter a number from 2 to 128.")
       when :invalid_win_target then _("Required wins: enter a number from 1 to 99.")
       when :invalid_name,:invalid_title then _("Tournament name: enter a name.")
       when :registration_after_start then _("Registration must close no later than the tournament starts.")
       when :invalid_registration_window,:invalid_registration_time then _("Registration cannot close before it opens.")
-      when :deadline_before_start then _("The deadline cannot be earlier than the tournament start.")
+      when :deadline_before_start then _("The deadline must be later than the tournament start.")
       when :invalid_playing_hours then _("Choose different start and end times, or turn off the playing-hours limit.")
+      when :invalid_group_configuration then _("These group settings do not fit the participant limit. Change the limit or choose round robin.")
       else _("Check tournament settings and dates: %{reason}")
       end
       @alert.call(text(message)%{reason:error.code})

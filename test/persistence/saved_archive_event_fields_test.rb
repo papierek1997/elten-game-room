@@ -21,7 +21,7 @@ check(archive.validate(row, game: game) == row, 'ordinary canonical archive was 
 # A matching checksum is not authority for native-only replay metadata.
 # These fields must be rejected at the shared archive boundary, before any
 # game's decoder interprets them or raises an unrelated implementation error.
-{'__server_random' => true, '__server_pool' => {'operation' => 'take'},
+{'__server_random' => true, '__archive_replay' => true, '__server_pool' => {'operation' => 'take'},
  '__payload' => {'action' => 'roll'}, 'unknown_field' => 'extra'}.each do |key, value|
   damaged = JSON.parse(JSON.generate(row))
   damaged.fetch('events').first[key] = value

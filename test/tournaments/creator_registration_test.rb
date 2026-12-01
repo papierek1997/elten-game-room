@@ -35,4 +35,33 @@ sandbox do |context|
   assert_equal(1, context.inserts.count { |name, _values| name == REG })
   assert_equal(1, service.list['members'].size)
 end
-puts 'PASS creator enrollment before registration opens, no duplicate, ordinary deadline and no forced reenrollment'
+sandbox do |context|
+  context.actor = 'Owner'
+  service = -> { context.service(journal: context.reopen_journal) }
+  args = params('tic_tac_toe', timezone: 'UTC')
+  args[:draft]['participant_limit'] = 2
+  record = service.call.publish(**args)
+  id = record.dig('evidence', 'canonical_id')
+  join = ->(name) { context.actor = name; service.call.join(tournament_id: id) }
+  assert_equal('confirmed', join.call('First')['status'])
+  context.before_insert = lambda do |table, data|
+    next unless table == REG && data['kind'] == 'join'
+    context.before_insert = nil
+    assert_equal('confirmed', join.call('Second')['status'])
+    context.actor = 'Owner'
+  end
+  context.actor = 'Owner'
+  assert_equal('full', service.call.register_creator(publication_record: record)['status'])
+  context.actor = 'First'
+  assert_equal('confirmed', service.call.withdraw(tournament_id: id)['status'])
+  context.actor = 'Owner'
+  before = context.inserts.size
+  assert_equal('full', service.call.register_creator(publication_record: record)['status'],
+    'Checking a publication must not turn a refused registration into a new one')
+  assert_equal(before, context.inserts.size)
+  assert_equal(%w[second], service.call.list.fetch('members').map { |m| m['account'] })
+  admitted = join.call('Owner')
+  assert_equal('confirmed', admitted['status'])
+  assert_equal(admitted['id'], service.call.register_creator(publication_record: record)['id'])
+end
+puts 'PASS creator enrollment before registration opens, no duplicate, ordinary deadline and no forced reenrollment after withdrawal or a full tournament'

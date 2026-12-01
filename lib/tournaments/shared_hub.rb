@@ -57,7 +57,7 @@ module GameRoomTournaments
       entry=snapshot.fetch('invitations',[]).find { |item| item['tournament_id']==row['__id'] && item['account']==@owner.current.downcase && item['status']=='pending' && !item['resolved'] }
       return unless entry
       result=@workspace.decline_tournament_invitation(row['__id'],entry['operation_key'],'decline:'+entry['operation_key'])
-      @alert.call(text(result && result['status']=='confirmed' ? _("Invitation declined.") : _("The invitation response could not be confirmed. Refresh to check its status.")))
+      announce_change(result, _("Invitation declined."), _("The invitation response could not be confirmed. Refresh to check its status."))
     end
     def show_schedule(row,mode: :matches)
       phase_id=@initial_phase_id
@@ -70,7 +70,7 @@ module GameRoomTournaments
       generation=RegistrationProjection.publication_generation(row)
       intent=@phase_intents[[row['__id'],generation,action]] ||= SecureRandom.uuid
       result=@workspace.change_phase(tournament_id:row['__id'],action:action,intent_id:intent,expected_generation:generation)
-      @alert.call(text(result && result['status']=='confirmed' ? _("Tournament updated.") : _("The change could not be confirmed. Refresh to check its status.")))
+      announce_change(result, _("Tournament updated."))
     end
     def manage_participants(row)
       ParticipantManager.new(program:@program,workspace:@workspace,owner:@owner,publication:row,confirm:@confirm,alert:@alert,
@@ -88,7 +88,11 @@ module GameRoomTournaments
       @deletion_intents ||= {}
       intent=@deletion_intents[row['__id']] ||= 'delete:'+SecureRandom.uuid
       result=@workspace.delete_tournament(row['__id'],intent,RegistrationProjection.publication_generation(row))
-      @alert.call(text(result && result['status']=='confirmed' ? _("Tournament cancelled.") : _("The change could not be confirmed. Refresh to check its status.")))
+      announce_change(result, _("Tournament cancelled."))
+    end
+    def announce_change(result, confirmed, uncertain = _("The change could not be confirmed. Refresh to check its status."))
+      return if !result && @workspace.respond_to?(:last_error) && @workspace.last_error
+      @alert.call(text(result && result['status']=='confirmed' ? confirmed : uncertain))
     end
     def show_operations
       OperationsScreen.new(program:@program,load:@workspace.method(:operations),reconcile:@workspace.method(:reconcile),

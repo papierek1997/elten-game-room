@@ -12,6 +12,15 @@ checkers_start = checkers.replay(session, [], repository)
 assert(checkers_start.board.flatten.count { |piece| piece == "0m" } == 12, "Checkers does not give the first player 12 pieces")
 assert(checkers_start.board.flatten.count { |piece| piece == "1m" } == 12, "Checkers does not give the second player 12 pieces")
 assert(checkers.legal_actions(checkers_start, "Alice").length == 7, "Checkers has an invalid opening move count")
+searches = 0
+TracePoint.new(:call) { |call| searches += 1 if call.self.equal?(checkers) && call.method_id == :moves_for_state }.enable do
+  5.times do
+    own = checkers.surface_spec(checkers_start, "Alice")
+    assert(!own.selectable.empty?, "Cached opening moves vanished from the board")
+    assert(checkers.surface_spec(checkers_start, "Observer").selectable.empty?, "Observer was offered a move")
+  end
+end
+assert(searches.zero?, "Redrawing an unchanged board repeated the legal-move search #{searches} times")
 checkers_surface = checkers.surface_spec(checkers_start, "Alice")
 assert(checkers_surface.default_coordinate_label_set == "numeric", "Checkers does not default to draughts numbering")
 assert(checkers_surface.coordinate_label_sets["numeric"][7][1] == "1", "Checkers numbering does not begin at the upper left playable field")
@@ -39,6 +48,10 @@ assert(checkers_surface.pieces[0][0].label == "white man", "Checkers does not de
 assert(checkers_surface.default_orientation == "normal", "The first checkers player does not start at the bottom")
 assert(checkers.surface_spec(checkers_start, "Bob").default_orientation == "rotated", "The second checkers player does not start at the bottom")
 checkers_shortcuts = checkers.game_shortcuts(checkers_start, "Alice")
+watch = checkers.game_shortcuts(checkers_start, 'Watcher').select { |k| k.action_name == 'navigate_piece' }
+assert(watch.map { |k| [k.modifiers,k.payload['owner']] } == [[[],'Alice'],[[:shift],'Bob']], 'Observer navigation changed sides')
+assert(watch.all? { |k| k.label.include?(k.payload['owner']) && k.payload['empty_message'].include?(k.payload['owner']) },
+  'An observer is told that they or their opponent have no kings')
 assert(checkers_shortcuts.any? { |shortcut| shortcut.key == "k" && shortcut.modifiers.empty? && shortcut.kind == :surface }, "Checkers K does not navigate through the player's kings")
 assert(checkers_shortcuts.any? { |shortcut| shortcut.key == "k" && shortcut.modifiers == [:shift] && shortcut.kind == :surface }, "Checkers Shift+K does not navigate through opposing kings")
 assert(checkers_shortcuts.any? { |shortcut| shortcut.key == "h" && shortcut.modifiers == [:control] }, "Checkers has no notation shortcut")
@@ -71,6 +84,17 @@ algebraic_history = checkers.history_entries_for_display(
 assert(numeric_history.last.text.include?("from 21 to 17"), "Checkers default history lost draughts field numbering")
 assert(algebraic_history.last.text.include?("from A3 to B4"), "Checkers history did not apply the local algebraic-notation filter")
 assert(checkers_after.history.last.text.include?("from 21 to 17"), "The local history filter changed the authoritative replay history")
+next_checkers = append_surface_action(checkers, session, repository, checkers_events, checkers_after, 'Bob',
+  checkers.legal_actions(checkers_after, 'Bob').first)
+renderer = GameRoomGames::Checkers.new
+rendered = []
+renderer.define_singleton_method(:checkers_move_history_text) do |data, notation:|
+  rendered << data
+  super(data, notation: notation)
+end
+spoken = renderer.describe_event_for_display(checkers_events.first, repository, next_checkers, 'Watcher',
+  surface_state: {'coordinate_label_set'=>'algebraic'})
+assert(spoken == algebraic_history.last.text && rendered.one?, 'Speaking one move formatted another move or lost its notation')
 capture_board = Array.new(8) { Array.new(8) }
 capture_board[2][0] = "0m"
 capture_board[2][4] = "0m"
@@ -90,6 +114,16 @@ capture_actions = checkers.legal_actions(capture_replay, "Alice")
 assert(capture_actions.length == 1, "Mandatory capture did not suppress ordinary checkers moves")
 assert(capture_actions.first["to_x"] == 2 && capture_actions.first["to_y"] == 4, "Checkers generated the wrong capture")
 capture_surface = checkers.surface_spec(capture_replay, "Alice")
+[[checkers_surface, [2,2], [7,7], 'cannot capture'],
+ [capture_surface, [0,2], [1,3], 'empty landing field']].each do |surface, from, to, explanation|
+  %w[numeric algebraic].each do |notation|
+    labels = surface.coordinate_label_sets.fetch(notation)
+    name = ->((x,y)) { labels[y][x] }
+    message = surface.destination_error.call(from, to, name.call(from), name.call(to),
+      surface.pieces[from[1]][from[0]], surface.pieces[to[1]][to[0]], name)
+    assert(message.include?(explanation) && message.include?(name.call(to)), "Incorrect capture advice: #{message}")
+  end
+end
 non_capturing_piece = capture_surface.pieces[2][4]
 mandatory_message = capture_surface.origin_error.call(
   [4, 2],
@@ -109,11 +143,43 @@ sequence_state = checkers_start.state.merge(
   board: sequence_board, current_player: "Alice", forced_from: nil, last_to: nil,
   captured_this_turn: false, promoted_this_turn: false
 )
+position_copies = 0
+positions = sequence_state.fetch(:positions).dup
+positions.define_singleton_method(:dup) { position_copies += 1; super() }
+sequence_state[:positions] = positions
+unchanged_board = sequence_board.map(&:dup)
 first_jump = checkers.send(:moves_for_state, sequence_state, "Alice").first
+assert(position_copies.zero? && sequence_board == unchanged_board && sequence_state.fetch(:capture_blockers, []).empty?,
+  'A capture preview copied the repetition log or altered the real board')
+committed = checkers.send(:duplicate_state, sequence_state)
+assert(position_copies == 1 && !committed.fetch(:positions).equal?(positions), 'Real moves share a mutable repetition log')
 checkers.send(:apply_move!, sequence_state, first_jump, "Alice")
 assert(sequence_state[:forced_from] == [2, 4], "Checkers did not retain the moving piece during a multiple capture")
+pending = checkers_start.dup
+pending.state, pending.board = sequence_state, sequence_state[:board]
+blocker = [1, 3]
+blocked_text = 'Captured piece. This square stays blocked until the capture ends.'
+%w[Alice Bob Observer].each do |viewer|
+  board = checkers.surface_spec(pending, viewer)
+  assert(board.cell_labels.dig(3, 1) == blocked_text && board.pieces[3][1].nil? &&
+    !board.selectable.include?(blocker), 'Blocked field was announced as empty or became a playable piece')
+end
+board = checkers.surface_spec(pending, 'Alice')
+assert(board.selectable == [[2, 4]], 'A copied projection reused moves from its previous board')
+assert(board.origin_error.call(blocker, 'B4', nil, ->(_) { 'B4' }) == blocked_text, 'Blocked origin called empty')
+assert(board.destination_error.call([2,4], blocker, 'C5', 'B4', board.pieces[4][2], nil, ->(_) { 'B4' }) == blocked_text,
+  'Unavailable landing square did not explain pending capture')
 second_jump = checkers.send(:moves_for_state, sequence_state, "Alice").first
 assert(second_jump.from == [2, 4] && second_jump.to == [4, 6], "Checkers did not expose the continuation of a multiple capture")
+checkers.send(:apply_move!, sequence_state, second_jump, 'Alice')
+checkers.send(:finish_turn!, sequence_state, 'Alice', 2, [])
+assert(checkers.surface_spec(pending, 'Observer').cell_labels.nil?, 'Captured-piece labels survived the turn')
+instant = checkers_start.state.merge(board: Array.new(8) { Array.new(8) },
+  rules: checkers_start.state[:rules] & ~GameRoomGames::Checkers::DEFER_CAPTURE_REMOVAL)
+instant[:board][2][0], instant[:board][3][1], instant[:board][5][3] = '0m', '1m', '1m'
+checkers.send(:apply_move!, instant, checkers.send(:moves_for_state, instant, 'Alice').first, 'Alice')
+pending.state = instant
+assert(instant[:forced_from] && checkers.surface_spec(pending, 'Observer').cell_labels.nil?, 'Immediate removal left a ghost piece')
 promotion_board = Array.new(8) { Array.new(8) }
 promotion_board[6][0] = "0m"
 promotion_state = checkers_start.state.merge(

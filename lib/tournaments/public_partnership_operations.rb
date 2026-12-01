@@ -59,6 +59,8 @@ module GameRoomTournaments
       unless starting || TournamentTiming.started?(row, boundary { @clock.call })
         raise PublicService::Error, :tournament_not_started
       end
+      ServerCapacity.validate!(registry: @registry, game_id: row['game'],
+        settings: settings.merge('participant_limit' => state['active'].size))
       generation = state['draw_generation']
       intent = "pair-draw:#{row['__id']}:#{generation}"
       previous = boundary { @journal.find(kind: 'pair_draw', intent_id: intent) }

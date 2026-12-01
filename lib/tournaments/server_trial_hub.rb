@@ -11,6 +11,7 @@ module GameRoomTournaments
     private
 
     def setup_publish_label; _("Publish in server test"); end
+    def server_setup_limits?; true; end
 
     def use_participant(actor)
       return unless @owner.check && actor && actor.downcase == @owner.current.downcase

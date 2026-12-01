@@ -28,6 +28,10 @@ module GameRoomNetworkErrors
     defined?(EltenAPI::Tasks::Cancelled) && error.is_a?(EltenAPI::Tasks::Cancelled)
   end
 
+  def self.history_full?(error)
+    defined?(EltenAPI::LiveSessions::StackFull) && error.is_a?(EltenAPI::LiveSessions::StackFull)
+  end
+
   def self.transient?(error)
     return true if error.is_a?(PendingMove) || error.is_a?(UncertainWrite) || error.is_a?(ClockUnavailable) || cancelled?(error)
     return false if !expected?(error)
@@ -50,5 +54,15 @@ module GameRoomNetworkErrors
     advertised = error.respond_to?(:retry_after) ? error.retry_after.to_f : 0.0
     advertised = 0.0 if !advertised.finite?
     [limited ? rate_limit : normal, advertised].max
+  end
+
+  # A write may have reached the server despite a lost reply. Only read it
+  # back now if transport failed; cancellation, denial and throttling stand.
+  def self.read_after_uncertain_write?(error)
+    return false if cancelled?(error) || (error.respond_to?(:code) && error.code.to_s == 'cancelled')
+    status = error.respond_to?(:status) ? error.status.to_i : 0
+    return false if status.between?(400, 499) && status != 408
+    (error.is_a?(IOError) || (expected?(error) && status == 408) || transient?(error)) &&
+      retry_delay(error, normal: 0, rate_limit: 1).zero?
   end
 end

@@ -69,8 +69,12 @@ It does not execute the model.
 it as a whole; the native-connection index and discovery queue remain in the
 store. Projections, writes, invitations and archives have separate modules.
 Each retained state is bound to its opaque native resource ID. A new membership
-of that same ID preserves the ordered history and uncertain writes, but rotates
-the local visit token. A different resource with the same application table number
+of that same ID preserves the ordered history but rotates the local visit token.
+An involuntary disconnect retains an uncertain move for the same account and
+match; a confirmed decision to leave cancels that input. Ephemeral previews
+and addressed messages belong to one visit. Within it, each game consumes only
+its own messages and recovered move acknowledgements, including during a rematch.
+A different resource with the same application table number
 is refused before reading or admitting its history; it does not replace the
 retained state or borrow its IO/subscription counters. Normal bounded inactive
 retention may later retire that alias. Own creation avoids all retained numbers;
@@ -97,17 +101,66 @@ An old hint may request one harmless check, but cannot switch the game or
 accumulate after rematches. Runner subscriptions keep independent wake-ups.
 ID-only test/external transports retain the previous synchronizer fallback.
 
-`GameRoomReplayCache` is an optional bounded reducer checkpoint, not a source of
-write authority. Its adapters pass a copy of the session without only the native
-`__game_revision` CAS; the original session and its write guards keep that token.
-Pass the previous `Input` on the next read and retain it only while
-`retention_bytes <= GameRoomReplayCache::MAX_BYTES`. The shared input can reuse
-an immutable native prefix only for the same explicit repository authentication
-identity; mutable rows and changed authors/IDs/session context are checked again.
-Supply resource and localization identities to `reduce`, and return owned model
-copies. Duck Racing, Monopoly and Mahjong show the same contract. Their
-regressions compare cold/warm replay, native CAS-only updates, appended actions,
-changed earlier records, authority changes and historical views.
+`GameRoomReplayCache` is an optional bounded reducer checkpoint, never write
+authority. For a public game with no private inputs, use
+`cache.public_input(session, events, repository)`: only the native delivery
+revision is ignored; the real session keeps its write guard. Supply the actual
+repository, current localization token and any other changing model dependency
+as identities to `reduce`. A changed row, author, roster or ruleset must give
+the same result as a fresh game. Never use public row bytes as a substitute for
+a private hand, disclosure or membership. Duck Racing, Monopoly and Mahjong
+have additional game-specific resource contracts.
+
+Go, the five-dice score sheets and several other games share
+`GameRoomGames::PublicEventReplay`. Even a game with secrets can use it
+for public actions if the reducer consumes only authenticated disclosures:
+Liar's Dice still reads the owner's unrevealed cup from the local vault.
+Its game implements `initial_state(players, options)`, `reduce_public_events`
+(yield each accepted row and its offset) and `public_replay_result`. Short or
+mutable inputs may use the identical uncached reducer. Accepted rows are
+restored from their positions in the current authenticated log. On a suitable
+native log, one public checkpoint can own its matching prepared input, including
+the source log and context, with separate 8 MiB admission limits on input and
+checkpoint. Do not keep another copy outside that lifecycle. The
+[cache boundary test](../test/models/public_replay_cache_test.rb) checks new
+and corrected rows, historical reads, changed actors, locale and size limits.
+
+Reducers append history with `<<` or `concat`; its length and last entry
+include the already published part. Never edit an older entry in place.
+When the producer builds a new log from an owned prefix plus new entries,
+only the new entries need sealing. If the producer instead receives a
+replacement log, even one of the same length and with the same IDs, it must
+validate the previous entries before reusing them. Keep the cached and
+uncached reducers equivalent, including message order and event ownership.
+
+A successful append acknowledges storage, not that the move was legal.
+The runner confirms the submitted row's own ID and move ID in the accepted
+projection, even when another player's row arrived before or after it.
+Native read-only event logs certify increasing IDs; a raw/adapted or
+reordered log still needs normalization. Do not drop the stale-view check
+or acknowledge the last row merely because it belongs to the right account.
+When the server confirms the ID of an appended bot move, check that exact
+receipt without rescanning old IDs. An uncertain reply is not a receipt:
+keep the pending move and reconcile against authoritative history.
+
+After a seat change, historical text retains the original author and board
+side. Keep the side on the historical event rather than looking the old name
+up in today's seating chart. Reformat only the current event when speaking;
+use the full history for browsing or export. Changing language or correcting
+a controller must invalidate previously prepared historical text as well.
+For long two-sided boards, test a chat-only refresh from both seats and an
+observer. A new move should not retranslate old moves. Reuse only an owned
+unchanged prefix in the same language and perspective, bound both source and
+rendered text, and keep a mutable offline view independent of that cache.
+For a one-entry-per-event-line conversion, use `GameRoomHistoryViewCache`
+with a fixed slot per perspective or notation. Leave the native notation
+alone when it already matches the requested view. Changing how coordinates
+are read must not change the stored move, its player, or the game result.
+The history field can read a detached, immutable mix of moves, room events
+and chat. Navigation or export callers that edit entries receive their own
+copies. A corrected message or timestamp must reorder the view even when
+the number of rows and their IDs are unchanged. Preserve the reader's
+selection, or follow the newest entry if the reader was already at the end.
 
 Private Mahjong also binds the prepared input to the current local membership
 token. A missing token bypasses the optimization; obtaining it must not perform
@@ -131,6 +184,12 @@ independent of host controls. Rules are generated by the compiler described
 in [BUILDING.md](BUILDING.md). The game declares local board preferences, and
 validation allows only permitted values to be stored. Cursor data, drafts and
 model state are not preferences.
+
+Settings dialogs return only the fields they edit. Merge them inside the
+confirmed settings write, not into the snapshot from when the form opened:
+for example, in Darts a ranking result can unlock a difficulty while the player
+chooses an aiming sound. Keep that account's achievement when saving or
+cancelling, and never apply another account's late result.
 
 ### Manifest and program composition
 
@@ -558,10 +617,13 @@ strategies are in `*_strategy.rb` files; the shared tree search is in
 
 The coordinator builds an observation only when the strategy's `choose`
 signature accepts `observation` or arbitrary keywords. Keep precise keyword
-signatures for replay-only consumers that do not need that potentially large
-projection. Existing external `**keywords` strategies and the original
-four-keyword contract still receive the same observation. This is independent
-of `ReplayOnlyStrategy`, which controls simulation, not observation.
+signatures for consumers that do not need that potentially large projection.
+If a strategy must accept spare keywords for direct callers but never reads
+the observation, declare `USES_BOT_OBSERVATION = false` on the class or module
+that defines that `choose` method. An override has to make its own declaration;
+unknown strategies still receive the observation, including the original
+four-keyword contract. This is independent of `ReplayOnlyStrategy`, which
+controls simulation, not observation.
 
 Training, the arena, campaigns and strategy comparisons are in
 `tools/training/`. The application does not load them. Production policies,

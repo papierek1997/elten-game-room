@@ -12,7 +12,15 @@ end.new(%w[Alice Bob])
   definition_reads = 0
   original = game.method(:bet_definitions)
   game.define_singleton_method(:bet_definitions) { |state| definition_reads += 1; original.call(state) }
-  spec = game.surface_spec(replay, 'Alice')
+  labels = Hash.new(0)
+  trace = TracePoint.new(:call) do |call|
+    if call.defined_class == GameRoomLocalization.singleton_class && call.method_id == :translate
+      labels[call.binding.local_variable_get(:source)] += 1
+    end
+  end
+  spec = trace.enable { game.surface_spec(replay, 'Alice') }
+  assert(%w[Red Black Odd Even].all? { |key| labels[key] == 1 } && labels['Single numbers'] == 1,
+    'Rendering a numerical bet also translated unrelated named bets or categories')
   assert(definition_reads <= 2, 'Grouped presentation repeatedly searches/rebuilds the bet catalog')
   game.singleton_class.send(:remove_method, :bet_definitions)
   assert(spec.items.size == 12 && spec.menus.size == 11, 'Bet types are still a flat action list')

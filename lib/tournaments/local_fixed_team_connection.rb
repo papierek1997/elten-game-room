@@ -107,22 +107,30 @@ module GameRoomTournaments
     # as the advanced form. No background loop and no participant impersonation.
     def tournament_branch_catalog(publication_ref:, root_intents:)
       rows = tournament_catalog(publication_ref: publication_ref)
-      accepted = root_intents.dup
-      rows.size.times do
-        rows.each do |item|
-          record = item['record']
-          parent = record.dig('preview', 'source', 'knockout_parent_intent')
-          intent = record['preview']['intent_id']
-          accepted << intent if parent && accepted.include?(parent) && !accepted.include?(intent)
+      children = {}
+      rows.each do |item|
+        preview = item['record']['preview']
+        parent = preview.dig('source', 'knockout_parent_intent')
+        (children[parent] ||= []) << preview['intent_id'] if parent
+      end
+      reached = root_intents.to_h { |id| [id, true] }
+      pending = reached.keys
+      until pending.empty?
+        descendants = children[pending.pop]
+        next unless descendants
+        descendants.each do |intent|
+          next if reached.key?(intent)
+          reached[intent] = true
+          pending << intent
         end
       end
-      rows.select { |item| accepted.include?(item['record']['preview']['intent_id']) }
+      rows.select { |item| reached.key?(item['record']['preview']['intent_id']) }
     end
 
     def advance_tournament(publication_ref:, root_intents:)
       rows = tournament_branch_catalog(publication_ref: publication_ref, root_intents: root_intents)
-      parents = rows.map { |item| item['record'].dig('preview', 'source', 'knockout_parent_intent') }.compact
-      leaves = rows.reject { |item| parents.include?(item['record']['preview']['intent_id']) }
+      parents = rows.to_h { |item| [item['record'].dig('preview', 'source', 'knockout_parent_intent'), true] }
+      leaves = rows.reject { |item| parents.key?(item['record']['preview']['intent_id']) }
       outcomes = leaves.filter_map do |item|
         record = item['record']
         candidate = record['preview']['source']['candidate']

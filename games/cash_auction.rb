@@ -21,6 +21,16 @@ module GameRoomGames
   class CashAuction < Base
     def round_timing_start_actions; ['wheel']; end
     def round_timing_end_kinds; %i[correct_answer wrong_answer]; end
+    def round_timing_event_ids(replay, repository:)
+      first, last = super
+      return [first, last] if !first || last || !%i[drawing opening_chests finished].include?(replay.state[:phase])
+
+      # A chest or a round without bids settles without an answer. End at
+      # that auction, not at a later opening of the prize boxes.
+      event = replay.accepted_events.reverse_each.find { |row| %w[auction_start auction_closed all_in].include?(row['action']) }
+      settled = repository.event_id(event) if event
+      [first, settled && settled >= first ? settled : nil]
+    end
     include PublicHistoryAnnouncements
     R = GameRoomCashAuction::Rules
     CHEST_REWARDS = R::CHEST_REWARDS
@@ -69,6 +79,13 @@ module GameRoomGames
       content_options_error(values)
     end
 
+    def new_table_options_error(options, player_count: nil)
+      values = normalize_options(options)
+      if R.ante_opening?(values) && values['starting_points'] < 2 * values['ante']
+        _('Starting points must cover both the ante and a first bid of the same amount.')
+      end
+    end
+
     def participant_scores(replay)
       replay.players.each_with_index.to_h { |player, seat| [player, replay.state[:cash][seat]] }
     end
@@ -82,7 +99,7 @@ module GameRoomGames
       state = replay.state
       return [] if replay.finished?
       seats = case state[:phase]
-      when :auction then R.active_seats(state).reject { |seat| state[:passed][seat] || seat == state[:leader] }
+      when :auction then R.active_seats(state).select { |seat| seat != state[:leader] && R.has_auction_action?(state, seat) }
       when :answering then [state[:leader]]
       when :opening_chests then R.percentage_chests?(state) ? [] : state[:chests].each_index.select { |seat| state[:chests][seat] > 0 }
       else []
@@ -94,7 +111,7 @@ module GameRoomGames
       return nil if replay.nil? || replay.finished?
       if replay.state[:phase] == :auction
         seat = player_index(replay.players, viewer)
-        return [:auction, replay.state[:game_id], replay.state[:round]] if seat && !replay.state[:eliminated][seat] && !replay.state[:passed][seat]
+        return [:auction, replay.state[:game_id], replay.state[:round]] if R.has_auction_action?(replay.state, seat)
         return nil
       end
       return nil unless active_actors(replay).any? { |actor| same_user?(actor, viewer) }

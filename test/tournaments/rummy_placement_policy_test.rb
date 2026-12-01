@@ -2,6 +2,7 @@ require_relative '../support/new_games_fixture'
 require_relative '../../games/rummy'
 require_relative '../../lib/tournaments/game_result'
 require_relative '../../lib/tournaments/standings'
+require_relative '../../lib/game_sounds'
 require 'digest'
 
 # Fixed legal local shuffle inputs, not hand/result injection or SDK receipts.
@@ -73,4 +74,19 @@ unique=build.call('00000000000000000000000000000000')
 assert(unique[:replay].state[:winners].one?,'The complete unique-winner control is not unique')
 assert(type.from_replay(**unique,result_policy:type::CURRENT_RESULT_POLICY)==
   type.from_replay(**unique,result_policy:'game-owned-result-v6'),'Unique-winner result changed')
+[arguments,unique].each do |trial|
+  final=trial.fetch(:replay)
+  previous=game.replay(session,trial[:events][0...-1],repository)
+  expected=trial.equal?(unique) ? %w[Bob] : %w[Bob Carol]
+  lines=game.describe_event(trial[:events].last,repository,final,'Observer')
+  assert(expected.none? { |name| lines.include?("#{name} is eliminated.") || game.eliminated_from_game?(final,name) },
+    'A Rummy winner was simultaneously eliminated')
+  assert((players-expected).all? { |name| lines.count("#{name} is eliminated.") == 1 },
+    'A losing player who crossed the limit was not reported exactly once')
+  (players+['Observer']).each do |name|
+    cue=name=='Observer' ? nil : (expected.include?(name) ? 'win_party' : 'lose_party')
+    assert(GameRoomSounds.result_cue(game,previous,final,name)==cue,'Inconsistent end-of-match cue')
+    assert(game.bot_reward(final,name)==(expected.include?(name) ? 1 : -1),'Rummy bot outcome disagrees with standings') if players.include?(name)
+  end
+end
 puts 'PASS complete accepted Rummy matches: shared/unique winners, lower small points, unchanged state/RNG and exact persisted v1-v6 summaries'

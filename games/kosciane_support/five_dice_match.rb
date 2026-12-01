@@ -2,7 +2,7 @@ require_relative "five_dice_scoring"
 
 module GameRoomGames
   class FiveDiceMatch
-    attr_reader :current_player, :rolls, :categories, :columns
+    attr_reader :current_player, :rolls, :categories, :columns, :planning_revision
 
     def initialize(players, columns: 3, parity: false, fixed: false, double_first: false, strict_school: false)
       raise ArgumentError unless players.size >= 2 && players.uniq == players && columns.is_a?(Integer) && columns.positive?
@@ -22,6 +22,15 @@ module GameRoomGames
 
     def sheet(player)
       @sheets.fetch(player).transform_values(&:dup)
+    end
+
+    # A stable read-only view for rendering and planning. Scoring replaces
+    # one row, so a table already on screen never sees a later move. Marshal
+    # restores ordinary mutable containers: seal a restored view on first use.
+    def sheet_view(player)
+      rows = @sheets.fetch(player)
+      rows.each_value(&:freeze).freeze unless rows.frozen?
+      rows
     end
 
     def reserve(player, category)
@@ -97,18 +106,19 @@ module GameRoomGames
       rows = @sheets.fetch(player)
       row = rows[category]
       return false unless row && row.size < @columns
+      return false if cross && @rolls != 3
+      result = preview(category) unless cross
+      return false unless cross || result
+
+      row = (row + [cross ? :cross : result.first]).freeze
+      rows = @sheets[player] = rows.merge(category => row)
       if cross
-        return false unless @rolls == 3
-        row << :cross
         if FiveDiceScoring::SCHOOL.include?(category)
           @bonuses.fetch(player).clear
           @blocked[player] = true if @strict_school
         end
       else
-        result = preview(category)
-        return false unless result
         points, delta = result
-        row << points
         @reserves.fetch(player)[category] += delta if FiveDiceScoring::SCHOOL.include?(category)
         if row.size == @columns && !row.include?(:cross)
           claim(player, [:row, category].freeze, points)
@@ -128,6 +138,9 @@ module GameRoomGames
     private
 
     def begin_turn(player)
+      # Records, awards and forecasts all pass this boundary. Rerolling dice
+      # leaves the sheet (and its planning identity) unchanged.
+      @planning_revision = (@planning_revision || 0) + 1
       @current_player = player
       @dice = Array.new(5)
       @rolls = 0

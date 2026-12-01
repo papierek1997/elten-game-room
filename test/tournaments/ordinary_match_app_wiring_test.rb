@@ -14,6 +14,10 @@ service.define_singleton_method(:invitation_players){|_|%w[Bob Carol]}
 lobby=Object.new
 lobby.define_singleton_method(:snapshot_for){|_|Struct.new(:members).new(%w[Alice Carol])}
 app.instance_variable_set(:@lobby,lobby)
+transport=Object.new
+visit=Object.new
+transport.define_singleton_method(:membership_token){|_|visit}
+app.instance_variable_set(:@transport,transport)
 app.define_singleton_method(:deliver_table_invitation){|row,person|calls << [:invite,row,person]}
 app.define_singleton_method(:ordinary_tournament_service){|_|service}
 app.define_singleton_method(:run_network_task){|*_,**_,&operation|operation.call}
@@ -21,6 +25,47 @@ app.define_singleton_method(:activate_table_transport){|row|calls << [:activate,
 app.define_singleton_method(:show_table_screen){|row|calls << [:show,row]}
 app.open_ordinary_tournament_match({'title'=>'Turniej','__insertion_user'=>'Alice','publication_key'=>'fixture-publication'},{'match_id'=>'match-2','leg'=>2})
 assert_equal([['match-2',2],[:activate,table],[:invite,table,'Bob'],[:show,table]],calls)
+
+# Only Bob's notification is unavailable. Already seated Carol is skipped;
+# Dave must still be invited, with a single specific message for the host.
+notices=[]
+app.define_singleton_method(:alert){|message|notices << message}
+service.define_singleton_method(:invitation_players){|_|%w[Bob Carol Dave]}
+app.define_singleton_method(:deliver_table_invitation) do |_,person|
+  calls << [:attempt,person]
+  raise GameRoomNetworkErrors::UnsupportedInvitation, 'not confirmed' if person=='Bob'
+  true
+end
+calls.clear
+app.open_ordinary_tournament_match({}, {'match_id'=>'match-2','leg'=>2})
+assert_equal(%w[Bob Dave], calls.filter_map{|kind,person|person if kind==:attempt})
+assert_equal(1,notices.size)
+assert(notices.first.include?('Bob') && !notices.first.include?('Dave'),'Only the unconfirmed recipient should be named')
+assert_equal([:show,table], calls.last)
+# Leaving and rejoining even the same table is a different visit. Do not
+# send the remaining invitations or open the first visit's screen.
+calls.clear
+app.define_singleton_method(:deliver_table_invitation) do |_,person|
+  calls << [:attempt,person]; visit=Object.new; true
+end
+app.open_ordinary_tournament_match({}, {'match_id'=>'match-2','leg'=>2})
+assert_equal(['Bob'], calls.filter_map{|kind,person|person if kind==:attempt})
+assert(!calls.any?{|kind,_|kind==:show},'An abandoned visit reopened the table')
+# Cancelling while Bob is being invited is not a timeout for Bob and must
+# not start a second delivery. Use the same Tasks exception as the host.
+calls.clear
+cancelled=false
+cancel_token=Object.new
+cancel_token.define_singleton_method(:raise_if_cancelled!){raise EltenAPI::Tasks::Cancelled if cancelled}
+app.define_singleton_method(:run_network_task) do |*_,with_cancellation:false,**_,&work|
+  with_cancellation ? work.call(cancel_token) : work.call
+rescue EltenAPI::Tasks::Cancelled
+  nil
+end
+app.define_singleton_method(:deliver_table_invitation){|_,person|calls<<[:attempt,person];cancelled=true;true}
+app.open_ordinary_tournament_match({}, {'match_id'=>'match-2','leg'=>2})
+assert_equal(['Bob'],calls.filter_map{|kind,person|person if kind==:attempt})
+assert_equal(1,notices.size,'Cancellation was reported as a failed recipient')
 workspace=Object.new
 overview_calls=[]
 workspace.define_singleton_method(:schedule_overview){|**args|overview_calls<<args; :overview}

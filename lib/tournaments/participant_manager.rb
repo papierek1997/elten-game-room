@@ -76,7 +76,7 @@ module GameRoomTournaments
       actions = []
       actions << [:members, _("Team members"), :Enter] if selected_row && selected_row['accounts'].length > 1 && !@stale
       if editable?
-        actions << [:invite, _("Invite to tournament"), 'i'] if @invite && TournamentTiming.registration_open?(@publication, @clock.call)
+        actions << [:invite, _("Invite to tournament"), 'i'] if @invite && !@full && TournamentTiming.registration_open?(@publication, @clock.call)
         actions << [:remove, _("Remove selected participant"), :Delete] if selected
       end
       actions << [:invitations, _("Invited users"), 'l'] if organizer? && !@stale
@@ -107,6 +107,7 @@ module GameRoomTournaments
       @publication = current if current
       @attempted.delete_if { |_account, status| status == :confirmed } if current
       @members = snapshot['members'].select { |person| person['tournament_id'] == @publication['__id'] }
+      @full = TournamentLifecycle.full?(JSON.parse(@publication['settings_json']), @members.size)
       teams = pair_game? ? snapshot.fetch('pairs', []).select { |pair| pair['tournament_id'] == @publication['__id'] } : []
       @rows = ParticipantRows.build(@members, teams)
       if @member_accounts

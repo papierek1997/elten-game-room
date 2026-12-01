@@ -5,7 +5,7 @@ module GameRoomGames
     module Presentation
       def surface_spec(replay, viewer)
         state, seat = replay.state, player_index(replay.players, viewer)
-        if state[:phase] == :auction && seat && !state[:eliminated][seat] && !state[:passed][seat]
+        if R.has_auction_action?(state, seat)
           GameSurfaces::QuestionSpec.new(id: auction_id(state), mode: :text,
             prompt: _('Bid amount'), digits_only: true,
             show_submit_button: false, clear_on_submit: true, max_length: 8)
@@ -23,8 +23,12 @@ module GameRoomGames
           GameSurfaces::CommandPanelSpec.new(commands: [GameSurfaces::Command.new(id: 'open_chest',
             label: _('Open a black chest'), enabled: true, payload: {'round'=>state[:round], 'remaining'=>state[:chests][seat]})])
         else
+          text = status_text(replay, viewer)
+          if state[:phase] == :auction && R.active?(state, seat) && !state[:passed][seat]
+            text = "#{text} #{move_error_for(:invalid_bet, replay: replay, actor: viewer)}"
+          end
           GameSurfaces::QuestionSpec.new(id: "cash-auction:status:#{state[:round]}", mode: :information,
-            prompt: _('Cash Auction'), value: status_text(replay, viewer), read_only: true)
+            prompt: _('Cash Auction'), value: text, read_only: true)
         end
       end
 
@@ -42,7 +46,7 @@ module GameRoomGames
         ].map do |key, modifiers, label, message|
           GameShortcut.new(key: key, modifiers: modifiers, label: label, kind: :announcement, message: message)
         end
-        if state[:phase] == :auction && seat && !state[:eliminated][seat] && !state[:passed][seat]
+        if R.can_bid?(state, seat)
           shortcuts << GameShortcut.new(key: 'a', label: _('go all-in'), kind: :action,
             action_kind: 'question', action_name: 'submit',
             payload: {'question_id'=>auction_id(state), 'answer'=>'A'})
@@ -147,7 +151,10 @@ module GameRoomGames
             _('%{player} answered correctly and takes the pool: %{amount}.')
           template % {player: player, answer: answer, amount: pot}
         else
-          _('%{player} answered incorrectly. Correct answer: %{answer}. The pool carries over.') % {player: player, answer: answer}
+          template = state[:phase] == :drawing ?
+            _('%{player} answered incorrectly. Correct answer: %{answer}. The pool carries over.') :
+            _('%{player} answered incorrectly. Correct answer: %{answer}.')
+          template % {player: player, answer: answer}
         end
       end
 
@@ -179,7 +186,7 @@ module GameRoomGames
               player: participant_name(state[:players][before[:leader]]), amount: before[:highest]}
             text
           else
-            _('No bid was made. The pool carries over to the next round.')
+            state[:phase] == :drawing ? _('No bid was made. The pool carries over to the next round.') : _('No bid was made.')
           end
         when 'question'
           kind = :question
@@ -256,7 +263,8 @@ module GameRoomGames
         state = replay.state
         return result_text(replay) if replay.finished?
         case state[:phase]
-        when :drawing, :spinning then _('The category wheel is spinning.')
+        when :drawing then _('Waiting for the category draw.')
+        when :spinning then _('The category wheel is spinning.')
         when :auction
           leader = state[:leader] ? participant_name(replay.players[state[:leader]]) : _('No bids yet')
           _('Round %{round}; pool: %{pool}; highest bid: %{amount}; leader: %{player}.') % {

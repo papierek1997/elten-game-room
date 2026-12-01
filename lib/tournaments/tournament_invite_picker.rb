@@ -49,7 +49,7 @@ module GameRoomTournaments
           invitation_key: receipt.fetch('values').fetch('operation_key'))
       end
       result.is_a?(Array) && !result.empty? && result.all? { |state| state == :sent }
-    rescue ProposalNotice::Stale, Publication::Invalid
+    rescue ProposalNotice::Unavailable, ProposalNotice::Stale, Publication::Invalid, TablesGateway::ProviderFailure
       false
     end
   end

@@ -2,6 +2,7 @@
 # Review copies only: the signed application still loads the Ruby data packs.
 require 'digest'
 require 'fileutils'
+require_relative 'support/output_set'
 require_relative '../content/languages'
 require_relative '../content/quiz_general_en'
 require_relative '../content/quiz_general_ru'
@@ -79,7 +80,7 @@ module QuizTextExport
       raise "Out-of-date quiz lists: #{stale.join(', ')}; run ruby tools/export-quiz-text.rb" unless stale.empty?
     else
       FileUtils.mkdir_p(directory)
-      stale.each { |name| File.write(File.join(directory, name), content.fetch(name), encoding: 'UTF-8', mode: 'wb') }
+      GameRoomToolOutputs.commit(stale.to_h { |name| [File.join(directory, name), content.fetch(name)] }, label: 'Quiz review lists')
     end
     content.keys
   end

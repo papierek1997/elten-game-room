@@ -149,6 +149,28 @@ assert(state[:pits][6] == 8, "the player who could not feed did not take their o
 assert(state[:winner] == "Alice", "the larger store did not win after the forced ending")
 
 relay = { "variant" => "ayoayo" }
+# Actual reachable positions. The first two chains end naturally after 292
+# and 456 relays; the third repeats the very same position after 288 relays.
+[
+  [4, [1,4,2,3,0,10,11,0,1,0,1,5,2,8], 1,
+    [6,4,6,0,1,2,13,1,6,0,0,1,0,8], [6,1,0,1,2,3,11,2,4,1,0,4,5,8]],
+  [8, [5,0,1,0,3,2,39,0,2,1,2,5,0,36], 5,
+    [0,3,0,3,0,3,43,0,3,2,3,0,0,36], [3,0,5,2,2,3,39,0,1,2,1,0,2,36]],
+  [8, [2,0,1,0,6,0,40,1,9,0,3,0,1,33], 0,
+    [3,2,4,1,0,1,40,0,1,3,6,0,2,33], [3,2,4,1,0,1,40,0,1,3,6,0,2,33]]
+].each do |stones, before, pit, current_board, recorded_board|
+  raw = relay.merge("stones"=>stones)
+  new_options = game.game_start_options(raw, players: players)
+  recorded_options = game.game_start_options(raw, players: players, fixed: true)
+  [[new_options, current_board], [recorded_options, recorded_board]].each do |options, expected|
+    state = mancala_state(game, players, game.options_from_json(JSON.generate(options)))
+    state[:pits] = before.dup
+    applied, = mancala_sow(game, state, "Alice", pit)
+    assert(applied && state[:pits] == expected && state[:current_player] == "Bob",
+      "Ayoayo stopped at the wrong pit: #{state[:pits].inspect} != #{expected.inspect}")
+  end
+end
+
 state = mancala_state(game, players, relay)
 state[:pits] = [0, 2, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0]
 mancala_sow(game, state, "Alice", 1)

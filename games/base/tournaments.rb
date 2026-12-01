@@ -8,6 +8,12 @@ module GameRoomGames
       # Games with a permanent non-competing judge can reject that mode.
       def tournament_competitive_roster?(player_count:, options: {}); true; end
 
+      # Only a new publication or a change to its game mode consults this
+      # hook. Existing schedules and receipts keep their original contract.
+      def tournament_publication_problem(player_count:, options:)
+        :non_competing_player unless tournament_competitive_roster?(player_count: player_count, options: options)
+      end
+
       # Some ordinary game protocols bind moderation to a particular seat.
       # Nil leaves the existing deterministic coordinator selection in place.
       def tournament_table_creator_seat(options:, player_count:); nil; end
@@ -168,6 +174,12 @@ module GameRoomGames
       # placement/result hooks used to verify already bound v1-v7 receipts.
       def tournament_winning_units_result(replay, options:)
         tournament_placement_result(replay, options: options)
+      end
+
+      # Start bindings fix a result policy. A closed v8 receipt must still
+      # reconstruct its original summary, even if a game now names co-leaders.
+      def tournament_shared_leaders_result(replay, options:)
+        tournament_winning_units_result(replay, options: options)
       end
 
       # Opt-in for new tournament receipts. Legacy score hooks above are kept

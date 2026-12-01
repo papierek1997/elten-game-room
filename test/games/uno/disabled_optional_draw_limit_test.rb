@@ -3,6 +3,10 @@ require_relative '../../support/new_games_fixture'
 game = GameRoomGames::Uno.new
 players = %w[Alice Bob Carol]
 repository = NewGames116Repository.new(players)
+hidden = game.default_options.merge('allow_optional_draw' => false, 'maximum_optional_draws' => 17)
+assert(game.options_summary(hidden).include?('optional draw limit: 0'), 'The room advertises voluntary draws even though none are allowed')
+assert(game.options_summary(hidden.merge('allow_optional_draw' => true)).include?('optional draw limit: 17'),
+  'Re-enabling optional draws lost the selected limit')
 deal = { 'id' => 1, 'actor' => 'Alice', 'action' => 'deal', 'value' => '1|0|0000000000000000000000000000000b|0' }
 [-5, 0, 3].each do |hidden_limit|
   [false, true].each do |draw_until|

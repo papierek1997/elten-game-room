@@ -18,4 +18,19 @@ flat = GameRoomMahjong::Solitaire.new(positions: [0, 1].flat_map { |row|
 assert_equal([], flat.open_sides(1))
 assert_equal(false, flat.covered?(1))
 assert_equal(false, flat.free?(1))
+solitaire = GameRoomMahjong::Solitaire
+solitaire::LAYOUTS.each do |layout|
+  first = solitaire.deal(seed: 25, layout: layout)
+  next_deal = solitaire.deal(seed: 26, layout: layout)
+  assert(first.game.positions.equal?(next_deal.game.positions), 'A fixed layout should reuse its immutable geometry across deals')
+  assert(first.game.tiles != next_deal.game.tiles && first.game.tiles.frozen?, 'A new seed must still choose fresh faces')
+  pair = first.solution.first
+  moved = first.game.remove(*pair)
+  restored = moved.restore_pair(*pair)
+  [moved, restored].each do |game|
+    assert(game.positions.equal?(first.game.positions) && game.tiles.equal?(first.game.tiles), 'Removing or undoing cannot rebuild the deal geometry or faces')
+  end
+  assert_equal([144, 142, 144], [first.game, moved, restored].map { |game| game.remaining.length })
+  assert_equal(first.game.free_slots, restored.free_slots)
+end
 puts 'PASS Solitaire side status: left/right/both, side-blocked versus covered and original free-tile rules'

@@ -14,6 +14,17 @@ T=GameRoomTournaments
   editor=T::TournamentDatesEditor.new(program:fixture[:program],values:values,alert:->(s){alerts<<s},clock:-> {Time.utc(2026,10,14,12).to_i})
   driver=TournamentNativeDriver.new
   driver.step(l.call('Dates and playing hours'),[13]) do |form|
+    dates=[editor.instance_variable_get(:@open_date), *editor.instance_variable_get(:@dates).values]
+    assert_equal([0,0,0,0],dates.map{|date|date.fields.first.options.size},'Hidden optional dates should not build their year lists')
+    check=editor.instance_variable_get(:@scheduled).fetch('starts')
+    check.checked=true;check.trigger(:change)
+    assert_equal([0,0,9999,0],dates.map{|date|date.fields.first.options.size},'Scheduling one date built unrelated lists')
+    year=dates[2].fields.first
+    year.index=2040;year.trigger(:move)
+    check.checked=false;check.trigger(:change);check.checked=true;check.trigger(:change)
+    assert_equal(2040,year.index,'Hiding a date lost the chosen year')
+    assert(dates[2].date.start_with?('2041-'),'Moving in the year list no longer updates the date')
+    check.checked=false;check.trigger(:change)
     editor.instance_variable_get(:@opening).index=2
     editor.send(:update_visibility)
     form.index=form.fields.index(form.accept_button)

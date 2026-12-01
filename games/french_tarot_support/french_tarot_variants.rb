@@ -143,24 +143,29 @@ module GameRoomGames
       state[:called_cards].any? { |card| FrenchTarotCards.decode(card).first == suit }
     end
 
-    def rebuild_tarot_piles(state)
-      owners = state[:seats]
-      units = owners.map { |seat| tarot_side(state, seat) }
+    def rebuild_completed_tarot_tricks(state)
       state[:piles] = [[], []]
       state[:excuse_debt] = [0, 0]
-      state[:tarot_tricks].each_with_index do |(trick, winner), index|
-        cards = trick.map { |actor, card| [owners.index(actor), FrenchTarotCards.decode(card)] }
-        piles, debt = FrenchTarotTrick.distribute(cards, units: units, winner: owners.index(winner),
-          last: index == state[:tarot_tricks].size - 1)
-        2.times { |side| state[:piles][side].concat(piles[side]); state[:excuse_debt][side] += debt[side] }
+      # A partner is revealed during a still-open trick, so none of the
+      # tricks already collected here can be the last one of the deal.
+      state[:tarot_tricks].each do |trick, winner|
+        collect_tarot_trick(state, trick, winner, last: false)
       end
+    end
+
+    def collect_tarot_trick(state, trick, winner, last:)
+      seats = state[:seats]
+      cards = trick.map { |actor, card| [seats.index(actor), FrenchTarotCards.decode(card)] }
+      piles, debt = FrenchTarotTrick.distribute(cards, units: seats.map { |seat| tarot_side(state, seat) },
+        winner: seats.index(winner), last: last)
+      2.times { |side| state[:piles][side].concat(piles[side]); state[:excuse_debt][side] += debt[side] }
     end
 
     def apply_tarot_contract_scores(state, score)
       seats = state[:seats]
       taker = state[:taker]
       called = state[:called_cards].map { |value| state[:called_owners][value] }
-      partners = called.compact.uniq
+      partners = called.compact.uniq - [taker]
       defenders = seats - [taker] - partners
       unit = score
       total = defenders.size * unit
@@ -185,15 +190,10 @@ module GameRoomGames
       points = seats.to_h { |seat| [seat, 0] }
       tricks = state[:tarot_tricks]
       tricks.each_with_index do |(trick, winner), index|
-        trick.each do |owner, card|
-          suit_rank = FrenchTarotCards.decode(card)
-          if suit_rank.first == :excuse && index < tricks.size - 1 && owner != winner
-            points[owner] += 8
-            points[winner] += 1
-          else
-            points[winner] += FrenchTarotScoring.half_points(suit_rank)
-          end
-        end
+        cards = trick.map { |_, card| FrenchTarotCards.decode(card) }
+        winner_index = trick.index { |owner, _| owner == winner }
+        penalties = FrenchTarotScoring.misere_penalties(cards, winner: winner_index, last: index == tricks.size - 1)
+        trick.each_with_index { |(owner, _), seat| points[owner] += penalties.fetch(seat) }
       end
       points[tricks.last.last] += state[:kitty].sum { |card| FrenchTarotScoring.half_points(FrenchTarotCards.decode(card)) }
       seats.each { |seat| state[:scores][seat] += 4 * (182 - seats.size * points.fetch(seat)) }

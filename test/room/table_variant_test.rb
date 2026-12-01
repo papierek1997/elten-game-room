@@ -53,6 +53,9 @@ assert(read.call("uno", {"score_limit" => 500}) == "500 points", "UNO points mis
 end
 assert(!read.call("poker", registry.build("poker").default_options).match?(/limit|chips|blind/i), "Poker extras")
 assert(read.call("uno", {"deck" => "flip", "interceptions" => true}).include?("with interceptions"), "UNO interception missing")
+assert(read.call('uno', {'interceptions' => false, 'super_interceptions' => true}) == 'without interceptions',
+  'UNO advertised a disabled interception rule')
+assert(read.call('uno', {'super_interceptions' => true}).empty?, 'UNO guessed the rule without the controlling option')
 assert(read.call("uno", {}).empty?, "UNO absent data guessed")
 assert(read.call("domino", {"tile_set" => "2d6", "teams" => true}) == "2 × Double 6, Team play", "Domino description too detailed")
 assert(read.call("axel_pong", {"team_size" => 2, "arcade" => true, "difficulty" => 3}) == "Doubles, Arcade, Hard", "Pong variant incomplete")

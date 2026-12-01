@@ -42,7 +42,12 @@ scenarios = []
   scenarios << "#{language}:initial-create"
 
   driver = NativeOptionTest::Driver.new(game, creating_table: true)
-  driver.toggle("custom_deck")
+  normalizations = 0
+  count = TracePoint.new(:call) do |call|
+    normalizations += 1 if call.self.equal?(game) && call.method_id == :normalize_options && call.defined_class == game.class
+  end
+  count.enable { driver.toggle("custom_deck") }
+  assert(normalizations.between?(1, 4), "A toggle normalized the whole deck #{normalizations} times")
   assert(driver.visible?("25_cards"), "Custom deck did not reveal native integer fields")
   driver.number("25_cards", 17)
   assert(!driver.visible?("counterflow_cards") && !driver.visible?("end_counterflow_cards"), "Counterflow counts visible while disabled")

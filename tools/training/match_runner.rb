@@ -36,14 +36,13 @@ module GameRoomSimulation
         strategy = strategy_for(actor)
         action = GameRoomBots.choose(strategy, {
           actions: actions,
-          observation: environment.observation(actor),
           actor: actor,
           random_source: environment.random_source,
           game: @game,
           replay: environment.replay,
           context: environment.context,
           simulation: environment
-        })
+        }) { environment.observation(actor) }
         if action == nil || environment.step(action, actor: actor) != :ok
           reason = :invalid_strategy_action
           break

@@ -734,14 +734,9 @@ module GameRoomTournaments
 
     def publication_content!(values, amendment: false)
       fields = %w[draft rules registration_opens_at registration_closes_at timezone]
-      content = Publication.from_draft(registry: @registry, publication_key: 'server-trial-preflight',
+      content = Publication.from_draft(registry: @registry, publication_key: ServerCapacity::PREFLIGHT_KEY,
         **values.slice(*fields).transform_keys(&:to_sym)).to_row
-      ServerCapacity.validate!(registry:@registry,game_id:content['game'],settings:JSON.parse(content['settings_json']))
-      limits = {'title' => 1024, 'rules' => 2048, 'settings_json' => 2048, 'schedule_json' => 2048}
-      if limits.any? { |key, limit| content.fetch(key).bytesize > limit } ||
-          (amendment && JSON.generate(content).bytesize + 64 > 2048)
-        raise Publication::Invalid, :server_trial_payload_limit
-      end
+      ServerCapacity.validate_content!(content, registry: @registry, amendment: amendment)
     end
 
     def account!
@@ -787,11 +782,7 @@ module GameRoomTournaments
       result
     rescue *(ERRORS + (defined?(EltenLink::Error) ? [EltenLink::Error] : [])) => error
       @last_error = error
-      message = if error.is_a?(Publication::Invalid) && error.code == :server_trial_payload_limit
-        _("Tournament fields are limited to 2048 bytes. Shorten the rules or settings. Nothing was sent.")
-      elsif error.is_a?(Publication::Invalid) && error.code == :server_match_capacity
-        _("These settings would create more than 256 matches in one phase. Reduce the participant limit, choose groups or use rotating compositions. Nothing was sent.")
-      elsif error.is_a?(TablesGateway::ContextChanged) || error.is_a?(ServerPlanArchive::ContextChanged)
+      message = ServerCapacity.rejection_message(error) || if error.is_a?(TablesGateway::ContextChanged) || error.is_a?(ServerPlanArchive::ContextChanged)
         _("The account changed. Close tournaments and reopen them.")
       elsif error.is_a?(TablesGateway::UnconfirmedWrite) || error.is_a?(ServerPlanArchive::Unconfirmed)
         _("The change could not be confirmed. Refresh to check its status.")

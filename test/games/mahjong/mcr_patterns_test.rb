@@ -50,6 +50,11 @@ assert(found.any? { |fan| fan.id == 63 }, 'The fourth chow may be exposed')
 assert_raises(ArgumentError) { candidates('123456m23455p678s', '8s', flags: {replacement: true}) }
 assert_raises(ArgumentError) { candidates('123456m23455p678s', '8s', self_draw: true, flags: {robbing_kong: true}) }
 assert_raises(ArgumentError) do
+  hand = mahjong_kinds('123456m23455p678s')
+  foreign = GameRoomMahjong::MCRShapes.forms(mahjong_kinds('11122233344455z')).first
+  GameRoomMahjong::MCRPatterns.candidates(concealed: hand, winning_tile: mahjong_kinds('8s').first, form: foreign)
+end
+assert_raises(ArgumentError) do
   concealed = mahjong_kinds('123456m23455p678s')
   form = GameRoomMahjong::MCRShapes.forms(concealed).first
   GameRoomMahjong::MCRPatterns.candidates(concealed: concealed, winning_tile: 25.0, form: form)

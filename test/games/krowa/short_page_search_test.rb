@@ -100,4 +100,39 @@ word_scores.define_singleton_method(:select) do |**query|
   select.call(**query)
 end
 assert_raises(IOError) { store.search_ranked_words(target, today: '2026-11-11') }
+
+# The list of players for a word and the list of completed towers have their
+# own row limits, separate from the word search and individual tower rounds.
+rank_tables = KrowaTestTables.new
+rank_store = GameRoomGames::KrowaServerStore.new(server_tables: rank_tables, bank: bank, user: 'Alice')
+individual = rank_tables.fetch('krowa_word_scores')
+towers = rank_tables.fetch('krowa_tower_scores')
+8.times do |index|
+  name = "Player#{index}"
+  individual.user = towers.user = name
+  individual.insert('word' => 'kot', 'attempts' => index + 2)
+  towers.insert('run_code' => index.to_s, 'rounds' => index)
+end
+individual.user = 'Player0'
+individual.insert('word' => 'kot', 'attempts' => 80)
+towers.user = 'Player7'
+towers.insert('run_code' => '7', 'rounds' => 7)
+[[individual, ->(limit) { rank_store.word_ranking('kot', limit: limit) }, %w[Player0 Player1 Player2 Player3 Player4]],
+ [towers, ->(limit) { rank_store.tower_ranking(limit: limit) }, %w[Player7 Player6 Player5 Player4]]].each do |source, read, names|
+  # The tower acquisition cap counts raw rows; duplicate publications consume
+  # a row but the same run must never appear twice, even across a page break.
+  cap_krowa_pages(source, 1)
+  source.queries.clear
+  result = read.call(5)
+  assert_equal(names, result.map { |row| row.fetch('__insertion_user') })
+  assert_equal([0, 1, 2, 3, 4], source.queries.map { |query| query.fetch(:offset, 0) })
+  assert_equal([5, 4, 3, 2, 1], source.queries.map { |query| query.fetch(:limit) })
+  assert_equal([names.first], read.call(0).map { |row| row.fetch('__insertion_user') })
+  original = source.method(:select)
+  source.define_singleton_method(:select) do |**query|
+    raise IOError, 'Lost second result page' if query.fetch(:offset, 0).positive?
+    original.call(**query)
+  end
+  assert_raises(IOError) { read.call(5) }
+end
 puts 'PASS Krowa short pages: public word/day search, exact offsets, existing bounds/order, canonical/private dates, migration, tower details and later-page failure'

@@ -69,6 +69,23 @@ driver = open_map(shortcut, keys: [[], [0x28], [], [0x26], [], [0x24], [], [0x23
 assert_equal([14, 15, 14, 0, 29], driver.indices.chunk(&:itself).map(&:first),
   'Arrows/Home/End no longer follow the normal track order')
 
+# Crossing the line is not a landing on the following lap. Keep the final
+# race distance for ranking, but show the winner at the finish in every view.
+race = replay.state[:race]
+race[:phase], race[:winner] = :finished, 0
+race[:racers][0][:progress] = race[:laps] * 30 + 3
+race[:racers][1][:progress] = 18
+saved = Marshal.dump(race)
+keys = game.custom_game_shortcuts(replay, 'Alice').to_h { |key| [key.key, key] }
+map = keys.fetch('v')
+assert_equal(30, map.default_value)
+assert_equal(29, open_map(map).indices.first)
+assert(map.choices.fetch(29).label.include?('Ducks: Alice.'), 'The winner is missing from the finish')
+assert(!map.choices.fetch(3).label.include?('Alice') && map.choices.fetch(18).label.include?('Ducks: Bob.'), 'The final map misplaced a duck')
+assert(keys.fetch('c').message.include?('finish') && !keys.fetch('c').message.include?('square 4'), 'C announced a nonexistent lap')
+assert(keys.fetch('s').message.start_with?(keys.fetch('c').message) && keys.fetch('s').message.include?('square 19'), 'The final standings disagree with the track')
+assert_equal(saved, Marshal.dump(race))
+
 # Existing browse shortcuts without a default keep the first row, as does
 # an out-of-date value. Feature-built shortcuts preserve an explicit value.
 choices = shortcut.choices

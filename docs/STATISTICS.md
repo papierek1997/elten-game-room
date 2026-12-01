@@ -30,7 +30,13 @@ There is no periodic historical-statistics upload. A startup check discovers dur
 
 Retryable failures use 30, 60, 120, then 300 seconds between attempts, or longer when the server's `retry_after` requires it. New records are still persisted during backoff, without bypassing the network retry deadline. Unconfirmed writes stay pending; acknowledgements require the same account/runtime and a confirmed server response. Corrupt local data or unsafe server schemas stop that job rather than retrying indefinitely. The native extension tick checks only in-memory deadlines, never files or tables.
 
-Before the clock's first synchronization, a visit records only its monotonic instant in bounded memory. The worker synchronizes the server clock and derives the Warsaw date of entry, including when the response arrives after midnight. A clock failure retains the intent for retry; it does not freeze an untrusted OS date into the outbox. No clock HTTP runs in the UI callback or during network backoff.
+Starts and completions use their accepted server timestamps, even if the viewer
+has not synchronized a clock yet and immediately closes the finished board.
+An undated visit or participation instead remembers the first and last actual
+observation per monotonic hour and activity in bounded memory. The worker uses
+the synchronized clock to recover only the Warsaw dates that were observed.
+A failed synchronization retains those observations for retry; it never
+substitutes the OS date or performs clock HTTP in a UI callback or during backoff.
 
 While navigating periods, a statistics dialog may reuse its read boundary, collection start and canonical match records for up to 15 seconds; canonical records are capped at 4096. The schema is still verified on every operation. Explicit Refresh renews the metadata through year discovery, expiry refreshes it automatically on the next read, and any attempted write (including an uncertain one) invalidates it. This is a short consistent snapshot, not automatic background polling or permanent report caching.
 

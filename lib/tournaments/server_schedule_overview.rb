@@ -43,7 +43,7 @@ module GameRoomTournaments
           match=@matches[@match_list.index]
           schedule_id=@candidate['schedule_id']
           units=match['unit_ids'] || match['players']
-          teams=(@candidate.dig('membership','units') || []).to_h{|unit|[unit['unit_id'],unit['accounts'].join(' + ')]}
+          teams=team_names
           selected=@matches && @matches[@match_list.index]
           next unless selected && @candidate['schedule_id']==schedule_id && selected['match_id']==match['match_id'] && selected['leg']==match['leg']
           @program.award_ordinary_tournament_forfeit(@publication,match,nil,schedule_id,names:teams,
@@ -191,17 +191,29 @@ module GameRoomTournaments
     end
 
     def render_matches
-      return unless @candidate && @ordered
-      unfinished,completed_matches=@ordered.partition{|match|!completed_match?(match)}
-      own,others=unfinished.partition{|match|match['players'].include?(@workspace.actor.downcase)}
+      matches=@candidate.fetch('matches')
+      receipts=display_receipts
+      teams=team_names
+      first_legs=Hash.new{|by_key,key|by_key[key]=MatchOrder.first_legs(matches,key:key)}
+      actor=@workspace.actor.downcase
+      unfinished,completed_matches=ordered_matches(matches).partition{|match|!receipts[match.values_at('match_id','leg')]}
+      own,others=unfinished.partition{|match|match['players'].include?(actor)}
       visible=own+others+completed_matches
       # The first row describes the phase, not a fixture. Keep its nil mapping so
       # Enter and context actions cannot accidentally target the first match.
       @matches=[nil,*visible]
-      completed=@ordered.count{|match|completed_match?(match)}
-      summary=text(_("Matches — %{phase}; completed: %{done}/%{total}"))%{phase:phase_label(@candidate),done:completed,total:@ordered.size}
-      @match_list.update_options([summary,*visible.map{|match|match_label(match)}],
-        keys:[:phase_summary,*visible.map{|match|[match['match_id'],match['leg']]}])
+      summary=text(_("Matches — %{phase}; completed: %{done}/%{total}"))%{phase:phase_label(@candidate),done:completed_matches.size,total:matches.size}
+      keys=[:phase_summary]
+      labels=[summary]
+      visible.each do |match|
+        id=match.values_at('match_id','leg')
+        keys << id
+        key=match['unit_ids'] ? 'unit_ids' : 'players'
+        seats=MatchOrder.players(matches,match,key:key,first_legs:(first_legs[key] if match['leg']==2))
+        names=match['unit_ids'] ? seats.map{|unit|teams.fetch(unit)} : seats
+        labels << match_label(match,names,receipts[id],teams)
+      end
+      @match_list.update_options(labels,keys:keys)
       @match_list.index=0 if @shown_schedule_id!=@candidate['schedule_id']
       @shown_schedule_id=@candidate['schedule_id']
     end
@@ -209,7 +221,7 @@ module GameRoomTournaments
     def render_results
       phase=@result_phases && @result_phases[@phases.index]
       return unless phase
-      teams=(phase['candidate'].dig('membership','units') || []).to_h{|unit|[unit['unit_id'],unit['accounts'].join(' + ')]}
+      teams=team_names
       rows=phase['view']['standings'] || []
       @standings_list.header=text(_("Standings — %{phase}"))%{phase:phase_label(phase['candidate'])}
       @standings_list.update_options(rows.map{|row|standings_row_label(row,teams)},keys:rows.map{|row|[row['group'],row['unit']]})
@@ -237,7 +249,6 @@ module GameRoomTournaments
       phase=@result_phases && @result_phases[@phases.index]
       return unless phase
       @candidate,@result_view=phase.values_at('candidate','view')
-      @ordered=ordered_matches(@candidate.fetch('matches'))
       if @mode==:results
         render_results
       else
@@ -265,6 +276,22 @@ module GameRoomTournaments
       source=@result_view.fetch('settled_without_play',[]).find { |row|row.values_at('match_id','leg')==match.values_at('match_id','leg') }
       identity=source ? source.fetch('source').values_at('match_id','leg') : match.values_at('match_id','leg')
       @result_view['results'].find { |receipt|receipt.values_at('match_id','leg')==identity }
+    end
+
+    # One index per repaint only. User actions still check the current phase
+    # again. An unplayed return can refer to an original receipt, not an alias.
+    def display_receipts
+      return {} unless @result_view
+      receipts=@result_view.fetch('results').each_with_object({}) do |row,by_id|
+        by_id[row.values_at('match_id','leg')] ||= row
+      end
+      aliases=@result_view.fetch('settled_without_play',[])
+      return receipts if aliases.empty?
+      displayed=receipts.dup
+      aliases.reverse_each do |row|
+        displayed[row.values_at('match_id','leg')]=receipts[row.fetch('source').values_at('match_id','leg')]
+      end
+      displayed
     end
 
     def forfeit_available?
@@ -361,10 +388,8 @@ module GameRoomTournaments
       PhaseDescription.label(candidate)
     end
 
-    def match_label(match)
-      names=match['unit_ids'] ? MatchOrder.players(@candidate['matches'],match,key:'unit_ids').map{|id|team_names.fetch(id)} : MatchOrder.players(@candidate['matches'],match)
-      result=receipt_for(match)
-      status=result ? result_label(result['summary'],team_names).lines.map(&:strip).join('; ') : text(_("To be played"))
+    def match_label(match,names,result,teams)
+      status=result ? result_label(result['summary'],teams).lines.map(&:strip).join('; ') : text(_("To be played"))
       status=text(_("Forfeit"))+"; "+status if result && %w[ordinary-match-forfeit-v1 ordinary-match-cancel-forfeit-v1 ordinary-match-forfeit-v2 ordinary-match-forfeit-v3].include?(result['kind'])
       label=names.join(' — ')
       label+="; "+text(_("Return match")) if match['leg']==2

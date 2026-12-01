@@ -13,26 +13,27 @@ class GameRoomAudio
 
   def save(settings)
     next_settings = normalize(settings)
-    raise "Cannot save audio settings" if @program.write_json(@path, next_settings) == false
+    raise IOError, "Cannot save audio settings" if @program.write_json(@path, next_settings) == false
     @settings = next_settings
     update(@requested_asset)
   end
 
   def update(asset)
     @requested_asset = asset
-    desired = @settings["music"] && shared_volume(asset).positive? ? asset : nil
+    gain = @settings["music"] ? shared_volume(asset) : 0.0
+    desired = gain.positive? ? asset : nil
     if desired != @asset
       close
       if desired
         @music = @program.create_sound_from_asset(desired, loop: true, sample: false)
         raise "Cannot open music asset" unless @music
         @program.manage(@music)
-        GameRoomSoundOutput.apply(@program, @music, @settings["music_volume"] / 100.0 * shared_volume(desired), continuous: true)
+        GameRoomSoundOutput.apply(@program, @music, @settings["music_volume"] / 100.0 * gain, continuous: true)
         @music.play
         @asset = desired
       end
     elsif @music
-      GameRoomSoundOutput.apply(@program, @music, @settings["music_volume"] / 100.0 * shared_volume(desired), continuous: true)
+      GameRoomSoundOutput.apply(@program, @music, @settings["music_volume"] / 100.0 * gain, continuous: true)
     end
   rescue StandardError => error
     close

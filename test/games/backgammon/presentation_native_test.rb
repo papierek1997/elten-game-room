@@ -11,7 +11,12 @@ def repository.actor_of(event, _session); event.fetch('actor'); end
 def repository.event_id(event); event.fetch('id'); end
 event = {'id'=>1, 'actor'=>'Alice', 'action'=>'opening', 'value'=>'4,3'}
 replay = game.replay({}, [event], repository)
+enumerations = 0
+game.define_singleton_method(:choices) { |state| enumerations += 1; super(state) }
 spec = game.surface_spec(replay, 'Alice')
+assert_equal(1, enumerations, 'Enumerate legal continuations once per playable grid')
+game.surface_spec(replay, 'Observer')
+assert_equal(1, enumerations, 'An observer does not enumerate playable continuations')
 assert(spec.cells.first.first.start_with?('Point 24:'), 'The first field is an empty bar rather than the board')
 assert_equal([12, 2], [spec.width, spec.height])
 assert_equal((24.downto(13).to_a + (1..12).to_a), spec.cells.flatten.map { |label| label[/\APoint (\d+):/, 1].to_i })

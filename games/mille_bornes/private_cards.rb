@@ -25,10 +25,6 @@ module GameRoomGames
 
     private
 
-    def initialize_private_cards(state, session)
-      GameRoomPrivateCardLedger.initialize_state(state, session)
-    end
-
     def private_retirable_pools(state, fresh: false)
       GameRoomPrivateCardLedger.retirable_pools(state, fresh: fresh)
     end

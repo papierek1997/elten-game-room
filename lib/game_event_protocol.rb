@@ -12,6 +12,13 @@ module GameRoomEventProtocol
   ARCHIVE_EVENT_FIELDS = %w[id sequence actor action value created_at game_time].freeze
   module_function
 
+  def single_line_text?(value, limit, empty: false)
+    value.is_a?(String) && (empty || !value.empty?) && value.length <= limit && !value.match?(/[\r\n\0]/)
+  end
+
+  def account_name?(value); single_line_text?(value, 64); end
+  def visit_id?(value); single_line_text?(value, 128); end
+
   def command_value(command, key)
     return command.public_send(key) if command.respond_to?(key)
     return nil if !command.respond_to?(:key?)

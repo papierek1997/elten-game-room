@@ -22,63 +22,62 @@ module GameRoomGames
     end
 
     def observe(replay)
-      before = JSON.generate(@data)
-      dictionary_additions(replay).each do |word, identity, already_processed|
-        next if @data["dictionary_events"][identity]
-        @data["dictionary"] |= [word] unless already_processed
-        @data["dictionary_events"][identity] = true
+      changes = {}
+      additions = dictionary_additions(replay)
+      unless additions.empty?
+        changes["dictionary_events"] = @data["dictionary_events"].merge(additions.to_h { |_, identity, _| [identity, true] })
+        words = additions.filter_map { |word, _, processed| word unless processed }
+        changes["dictionary"] = @data["dictionary"] | words unless words.empty?
       end
-      state = replay.state
-      if %w[random daily].include?(state[:options]["variant"])
-        own = state[:results].find { |name, _result| name.to_s.casecmp(@user).zero? }
-        if own
-          variant, result = state[:options]["variant"], own.last
-          allowed = variant != "daily" || !@data["daily"].include?(state[:day])
-          @data["daily"] |= [state[:day]] if variant == "daily"
-          if allowed && result[:solved]
-            trial = state[:attempts].find { |item| item[:player] == own.first && item[:matches] == state[:length] }
-            if trial
-              word = trial[:word]
-              old = @data["gallery"][word]
-              if old.nil? || result[:attempts] < old["attempts"] ||
-                  (result[:attempts] == old['attempts'] && old['words'].nil?)
-                words = state[:attempts].select { |item| item[:player] == own.first }.map { |item| item[:word] }
-                @data["gallery"][word] = {"attempts" => result[:attempts], "at" => state[:started_ms],
-                  "words" => KrowaAttemptHistory.words(words, count: result[:attempts], solution: word, solved: true)}
-              end
-            end
-          end
-        end
-      end
-      return false if JSON.generate(@data) == before
-      raise "Cannot save Krowa profile" if @program.write_json(@path, @data) == false
-      true
-    rescue StandardError
-      @data = JSON.parse(before) if before
-      raise
+      note_solo_result(changes, replay.state)
+      persist(changes)
     end
 
     def remove_dictionary(words)
-      before = JSON.generate(@data)
       removed = words.to_a.map { |word| word.to_s.downcase }
-      @data["dictionary"] = @data["dictionary"].to_a.reject do |word|
-        removed.include?(word.to_s.downcase)
-      end
-      return false if JSON.generate(@data) == before
-
-      raise "Cannot save Krowa profile" if @program.write_json(@path, @data) == false
-      true
-    rescue StandardError
-      @data = JSON.parse(before) if before
-      raise
+      original = @data["dictionary"]
+      remaining = original.reject { |word| removed.include?(word.to_s.downcase) }
+      return false if remaining.size == original.size
+      persist("dictionary" => remaining)
     end
 
     private
+
+    def persist(changes)
+      return false if changes.empty?
+      proposed = @data.merge(changes)
+      raise IOError, "Cannot save Krowa profile" if @program.write_json(@path, proposed) == false
+      @data.replace(proposed)
+      true
+    end
+
+    def note_solo_result(changes, state)
+      variant = state[:options]["variant"]
+      return unless %w[random daily].include?(variant)
+      own = state[:results].find { |name, _result| name.to_s.casecmp(@user).zero? }
+      return unless own
+      if variant == "daily"
+        return if @data["daily"].include?(state[:day])
+        changes["daily"] = @data["daily"] + [state[:day]]
+      end
+      player, result = own
+      return unless result[:solved]
+      trial = state[:attempts].find { |item| item[:player] == player && item[:matches] == state[:length] }
+      return unless trial
+      word = trial[:word]
+      best = @data["gallery"][word]
+      return if best && (best["attempts"] < result[:attempts] || (best["attempts"] == result[:attempts] && !best["words"].nil?))
+      words = state[:attempts].filter_map { |item| item[:word] if item[:player] == player }
+      entry = {"attempts" => result[:attempts], "at" => state[:started_ms],
+        "words" => KrowaAttemptHistory.words(words, count: result[:attempts], solution: word, solved: true)}
+      changes["gallery"] = @data["gallery"].merge(word => entry)
+    end
 
     def dictionary_additions(replay)
       own_entries = replay.history.each_with_object({}) do |entry, ids|
         ids[entry.event_id.to_i] = true if entry.kind == :dictionary && entry.actor.to_s.casecmp(@user).zero?
       end
+      return [] if own_entries.empty?
       events = replay.accepted_events
       # Old versions hashed the whole event with the CURRENT commitment,
       # including commitments of later rerolls. Recognize those old markers

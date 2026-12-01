@@ -8,7 +8,7 @@
       },
       "paragraphs": [
         {
-          "pl": "W grze może uczestniczyć od dwóch do ośmiu osób. Rzucasz pięcioma kośćmi i zapisujesz wyniki w swojej tabeli. Każdy wiersz ma trzy pola. W turze wypełniasz pierwsze wolne pole wybranego wiersza. Gdy wszyscy zapełnią tabele, wygrywa osoba z najwyższą sumą punktów i premii. Jeśli kilka osób ma najwyższy wynik, wygrywają wspólnie."
+          "pl": "W grze może uczestniczyć od dwóch do ośmiu osób. Rzucasz pięcioma kośćmi i zapisujesz wyniki w swojej tabeli. Domyślnie każdy wiersz ma trzy pola. W turze wypełniasz pierwsze wolne pole wybranego wiersza. Gdy wszyscy zapełnią tabele, wygrywa osoba z najwyższą sumą punktów i premii. Jeśli kilka osób ma najwyższy wynik, wygrywają wspólnie."
         }
       ]
     },
@@ -78,7 +78,7 @@
       },
       "paragraphs": [
         {
-          "pl": "Przy jednej lub dwóch kolumnach nie ma premii. Opcjonalne kategorie parzyste i nieparzyste liczą sumę oczek, jeśli wszystkie kości są odpowiednio parzyste albo nieparzyste. Stała punktacja daje 20 za trójkę, 25 za małego strita, 30 za dużego, 35 za fulla, 40 za karetę i 50 za generała. Opcja podwajania wyniku z pierwszego rzutu nie obejmuje szkoły. W surowym wariancie zapisanie zera w szkole blokuje także przyszłe premie."
+          "pl": "Przy tworzeniu stołu wybierasz od jednej do sześciu kolumn punktacji. Przy jednej lub dwóch kolumnach nie ma premii. Opcjonalne kategorie parzyste i nieparzyste liczą sumę oczek, jeśli wszystkie kości są odpowiednio parzyste albo nieparzyste. Stała punktacja daje 20 za trójkę, 25 za małego strita, 30 za dużego, 35 za fulla, 40 za karetę i 50 za generała. Opcja podwajania wyniku z pierwszego rzutu nie obejmuje szkoły. W surowym wariancie zapisanie zera w szkole blokuje także przyszłe premie."
         }
       ]
     },

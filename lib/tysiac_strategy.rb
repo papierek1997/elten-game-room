@@ -43,9 +43,12 @@ module TysiacPlanning
       return nil if choices.empty?
       return choices.first if choices.length == 1
       redeal = choices.find { |action| action["action"] == "redeal" }
-      return redeal if redeal
+      return redeal if redeal && redeal["reason"] != "talon_nines"
 
       planner = Planner.new(game, replay, actor, random_source)
+      secured = planner.secured_match_contract(choices)
+      return secured if secured
+      return redeal if redeal
       selected = case replay.state[:phase]
       when :bidding
         planner.choose_bid(choices, samples: BIDDING_SAMPLES)
@@ -64,13 +67,12 @@ module TysiacPlanning
 
       GameRoomBots.choose(@fallback, {
         actions: choices,
-        observation: game.bot_observation(replay, actor),
         actor: actor,
         random_source: random_source,
         game: game,
         replay: replay,
         context: context
-      })
+      }) { game.bot_observation(replay, actor) }
     end
   end
 
@@ -103,6 +105,53 @@ module TysiacPlanning
       @inferred_void_suits = inferred_void_suits
       @deck = deck
       @talon_limits = public_talon_limits
+    end
+
+    # A bidder on lead can cash each ace before any trump is declared.
+    # Count only those ace points and one marriage, never a defender's cards.
+    def secured_match_contract(actions)
+      phase = @state[:phase]
+      return unless %i[passing discarding contract playing].include?(phase) && @teams.empty? && @state[:players].size.between?(2,3) &&
+        same_player?(@state[:taker], @actor) && @state[:trump].nil?
+      return if phase == :playing && !@state[:current_trick].to_a.empty?
+      target = @state[:contract].to_i
+      return unless projected_win?(@actor, target)
+      points = @state[:round_points].fetch(@actor, 0)
+      return if points >= target
+      hand = @state[:hands].fetch(@actor)
+      aces = hand.select { |card| card_rank(card) == 'A' }
+      suit, bonus = @marriage_points.select { |s, _| hand.include?("Q#{s}") && hand.include?("K#{s}") }.max_by(&:last)
+      return unless suit && points + bonus + aces.size * @card_points.fetch('A') >= target
+      return if aces.empty? && (phase != :playing || @state[:trick_number].to_i.zero?)
+
+      # Making the contract is not enough: a defender can cross the same
+      # target with a higher score. Before the first trump all collected points
+      # are ordinary trick points. Only count the minimum actually needed
+      # before declaring; a rich first trick can replace a second ace lead.
+      blockers = @suits.filter_map { |s| ["Q#{s}","K#{s}"].find { |card| hand.include?(card) } }
+      first_trick = phase != :playing || @state[:trick_number].to_i.zero?
+      secured_pips = [points, target-bonus, first_trick ? @card_points.fetch('A') : 0].max
+      available_melds = @marriage_points.reject { |s,_| blockers.any? { |card| card_suit(card)==s } }.values.sum
+      max_gain = @game.send(:round_nearest_five, @suits.size * @card_points.values.sum - secured_pips + available_melds)
+      winning_score = @state[:scores].fetch(@actor) + target
+      return if (@players-[@actor]).any? { |other| @state[:scores].fetch(other) + (barrel_active?(other) ? 0 : max_gain) >= winning_score }
+
+      case phase
+      when :passing, :discarding
+        # Retain this guarantee through *all* outstanding transfers.
+        remaining = (phase == :passing ? @game.send(:pass_recipients, @state).length : @game.send(:talon_size, @state)) - @state[:pass_index].to_i
+        reserve = aces + blockers + ["K#{suit}", "Q#{suit}"]
+        spare = actions.select { |a| a['kind'] == 'card' && !reserve.include?(a['card']) }
+        spare.min_by { |a| @card_points.fetch(card_rank(a['card'])) } if spare.size >= remaining
+      when :contract
+        actions.find { |a| a['action'] == 'contract' && a['bid'].to_i == target }
+      when :playing
+        if @state[:trick_number].to_i.positive? && points + bonus >= target
+          actions.find { |a| a['card'] == "marriage|Q#{suit}" }
+        else
+          actions.find { |a| mode, card = parse_action_card(a); mode == 'normal' && aces.include?(card) }
+        end
+      end
     end
 
     def choose_bid(actions, samples:)

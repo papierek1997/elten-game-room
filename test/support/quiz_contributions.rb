@@ -34,6 +34,12 @@ module QuestionContributionTest
     attr_accessor :fail
     def initialize(path); @path = path; @lock = Mutex.new; end
     def data_path(file); File.join(@path, file); end
+    def read_json(file, default:)
+      @lock.synchronize do
+        raise IOError, 'disk unavailable' if @fail
+        begin JSON.parse(File.read(data_path(file))); rescue IOError, SystemCallError, JSON::ParserError; default; end
+      end
+    end
     def update_json(file, default:)
       @lock.synchronize do
         raise IOError, 'disk unavailable' if @fail

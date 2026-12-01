@@ -29,18 +29,18 @@ assert(migrated["lobby_games"] == game_ids, "legacy settings lost the per-game d
 empty = GameRoomPreferences.normalize({ "lobby_games" => [], "widget_games" => [] }, game_ids)
 assert(empty["lobby_games"].empty? && empty["widget_games"].empty?, "an intentionally empty game selection was reset")
 selected = defaults.merge("lobby_games" => ["uno"])
-assert(GameRoomPreferences.lobby_announcement_enabled?(selected, :created, "uno", game_ids), "selected game lobby message was hidden")
-assert(!GameRoomPreferences.lobby_announcement_enabled?(selected, :created, "chess", game_ids), "unselected game lobby message was announced")
-assert(!GameRoomPreferences.lobby_announcement_enabled?(selected, :chat, "uno", game_ids), "unsupported lobby event was announced")
+assert(GameRoomPreferences.lobby_announcement_enabled?(selected, :created, "uno"), "selected game lobby message was hidden")
+assert(!GameRoomPreferences.lobby_announcement_enabled?(selected, :created, "chess"), "unselected game lobby message was announced")
+assert(!GameRoomPreferences.lobby_announcement_enabled?(selected, :chat, "uno"), "unsupported lobby event was announced")
 
 sound_settings = defaults.merge(
   "game_sounds" => false,
   "room_membership_sounds" => true,
   "chat_sounds" => false
 )
-assert(!GameRoomPreferences.sound_enabled?(sound_settings, "roll", game_ids), "game sound switch did not suppress a game cue")
-assert(GameRoomPreferences.sound_enabled?(sound_settings, "connect", game_ids), "room sound switch affected the wrong category")
-assert(!GameRoomPreferences.sound_enabled?(sound_settings, "chatmsg", game_ids), "chat sound switch affected the wrong category")
+assert(!GameRoomPreferences.sound_enabled?(sound_settings, "roll"), "game sound switch did not suppress a game cue")
+assert(GameRoomPreferences.sound_enabled?(sound_settings, "connect"), "room sound switch affected the wrong category")
+assert(!GameRoomPreferences.sound_enabled?(sound_settings, "chatmsg"), "chat sound switch affected the wrong category")
 
 # The settings form is one category list followed by the controls belonging to
 # the selected category. Saving returns all values in one operation.

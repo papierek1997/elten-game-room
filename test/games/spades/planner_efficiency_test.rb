@@ -54,6 +54,25 @@ assert(exact_calls == 1 && calls == 1 && value == exact.fetch('A'), 'exact rollo
   assert(value == exact.fetch('A'), "deterministic rollout changed: #{variant}")
 end
 
+# These are hypothetical hands *inside* the rollout, never a fair bot's real
+# opponents. One legal response needs no evaluation; two share the same world.
+world = tail.merge(hands: {'A' => %w[3H 4H], 'B' => %w[5H 6H], 'C' => %w[7H 8H]})
+planner = SpadesPlanning::RoundPlanner.new(game)
+calls = []
+probe = TracePoint.new(:call) do |ev|
+  if ev.self.equal?(game) && ev.method_id == :bot_exact_trick_win_probability
+    context = ev.binding.local_variable_get(:context)
+    calls << (context[:known_hands].equal?(world[:hands]) && !context.key?(:unseen_cards) && !context.key?(:void_suits))
+  end
+end
+before = Marshal.dump(world)
+probe.enable do
+  assert(planner.send(:rollout_card, world, 'A', ['3H'], 0) == '3H' && calls.empty?, 'forced rollout scored a non-choice')
+  move = planner.send(:rollout_card, world, 'A', world[:hands]['A'], 0, allow_lookahead: false)
+  assert(world[:hands]['A'].include?(move) && calls == [true, true], 'rollout rebuilt hidden-hand or suit summaries')
+end
+assert(Marshal.dump(world) == before, 'scoring modified the sampled world')
+
 # Deck order and subsequent RNG match the old constructor for all deck sizes.
 {3 => 1, 4 => 0, 5 => 2, 6 => 4}.each do |count, removed|
   expected = GameRoomGames::Spades::SUITS.product(GameRoomGames::Spades::RANKS).map { |suit, rank| "#{rank}#{suit}" }

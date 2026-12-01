@@ -29,7 +29,8 @@ module GameRoomUI
       show_categories word_rack word_read word_sort word_preview meld_read
       scores server position effects echo crowd perspective_first perspective_second
       perspective_third perspective_fourth
-      tile_table tile_side meld_table open_menu
+      tile_table tile_side tile_coordinates tile_layer meld_table open_menu
+      taboo_time typing_status
     ].freeze
 
     def initialize(layout:, table_id:, session_id:, token:, title:, clock: nil, chat_admission: false, local_input: nil, move_admission: nil)

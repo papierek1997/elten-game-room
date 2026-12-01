@@ -567,6 +567,7 @@ module GameSurfaces
 
     def announce_moves
       position = [logical_x(@control.x), logical_y(@control.y)]
+      position = @selected if @selected && piece_at(position).nil?
       moves = @targets[position].to_a
       if moves.empty?
         announce(_("There are no available moves from %{field}.") % { field: coordinate_label(position) })
@@ -608,7 +609,7 @@ module GameSurfaces
 
     def announce_square_details
       position = [logical_x(@control.x), logical_y(@control.y)]
-      message = @square_details&.dig(position[1], position[0]).to_s
+      message = @square_details&.call(*position).to_s
       message = _("No additional information is available for %{field}.") % { field: coordinate_label(position) } if message.empty?
       announce(message)
       true
@@ -657,9 +658,10 @@ module GameSurfaces
     end
 
     def normalize_square_details
-      return nil if @spec.square_details == nil
-
-      normalize_rows(@spec.square_details, "square detail rows", allow_any: true)
+      source = @spec.square_details
+      return source if source.nil? || source.respond_to?(:call)
+      rows = normalize_rows(source, "square detail rows", allow_any: true)
+      ->(x, y) { rows.dig(y, x) }
     end
 
     def normalized_orientation(value)

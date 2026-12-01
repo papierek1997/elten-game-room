@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+require_relative 'game_event_protocol'
 module GameRoomTableVoice
   CLAIM_SECONDS = 30
   module_function
@@ -22,9 +23,9 @@ module GameRoomTableVoice
     else false
     end
   end
-  def person?(value); text?(value,64); end
+  def person?(value); GameRoomEventProtocol.account_name?(value); end
   def text?(value,limit,empty:false)
-    value.is_a?(String) && (empty || !value.empty?) && value.length <= limit && !value.match?(/[\r\n\0]/)
+    GameRoomEventProtocol.single_line_text?(value,limit,empty:empty)
   end
   def transition(previous, record, owner:)
     previous ||= empty
@@ -54,10 +55,13 @@ module GameRoomTableVoice
   # It does not close the native channel or force other guests to leave.
   def after_departure(previous, record)
     previous ||= empty
-    return previous unless previous && previous['status']=='ready' && record.packet['kind']=='room_activity' &&
-      record.packet.dig('data','activity_kind')=='left' &&
-      GameRoomParticipants.same?(record.sender,record.packet['actor']) &&
-      GameRoomParticipants.same?(record.sender,previous['creator'])
+    return previous unless %w[preparing ready].include?(previous['status']) &&
+      GameRoomParticipants.same?(record.sender,record.packet['actor'])
+    person = case record.packet['kind']
+    when 'room_activity' then record.sender if record.packet.dig('data','activity_kind')=='left'
+    when 'room_departure' then record.packet.dig('data','subject') # owner- and visit-validated
+    end
+    return previous unless GameRoomParticipants.same?(person,previous['creator'])
     {'head'=>record.message_id,'status'=>'none'}
   end
 end

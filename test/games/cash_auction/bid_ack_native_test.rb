@@ -55,7 +55,7 @@ class CashBidAcknowledgementFixture
     screen.define_singleton_method(:alert) { |message| alerts << message }
     # Speech/history are separate from acknowledgement and draft ownership.
     screen.define_singleton_method(:process_new_events) { |_replay| }
-    screen.define_singleton_method(:refresh_history_control) { |_history, _replay| }
+    screen.define_singleton_method(:refresh_history_control) { |_replay| }
     @wait = GameScreen::WaitState.new(replay: replay,
       revision: h.repositories['Alice'].events_revision(replay.accepted_events),
       session: h.session, actor: 'Alice', membership: h.transports['Alice'].membership_token(h.table['__id']))

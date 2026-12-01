@@ -3,8 +3,9 @@ require_relative "../support/realtime_channel"
 now = 0.0
 work, program = ChannelWork.new, ChannelProgram.new('Alice')
 members = %w[Alice Bob Watcher bot:local]
+roster_reads = 0
 channel = GameRoomRealtime::Channel.new(program: program, match: 'match', owner: 'Alice', viewer: 'Alice',
-  clock: -> { now }, members: -> { members }, work: work)
+  clock: -> { now }, members: -> { roster_reads += 1; members }, work: work)
 channel.tick
 assert(work.operation && program.endpoints.empty?, 'endpoint setup blocked caller')
 work.finish
@@ -34,13 +35,20 @@ packets = channel.take_packets
 assert(packets.keys.sort == %w[bob watcher] && packets['bob']['n'] == 99, 'inbox not bounded latest-per-member')
 session.deliver('Bob', payload.call(90))
 assert(channel.take_packets.empty?, 'old sequence accepted after draining queue')
+before_send = roster_reads
 channel.send('state')
 assert(session.sent.last == ['state', %w[Bob Watcher]], 'sent to uninvited or local participant')
+assert_equal(before_send + 1, roster_reads, 'one frame read the room roster separately for every peer')
 assert(!channel.send('x' * 1201), 'oversized packet sent')
 members.delete('Watcher')
+channel.send('next')
+assert(session.sent.last == ['next', ['Bob']], 'next frame retained a departed observer')
 session.deliver('Watcher', payload.call(999))
 assert(channel.take_packets.empty?, 'removed member still authorized')
 session.transfer
+sent_count = session.sent.length
+assert(!channel.send('during ownership change') && session.sent.size == sent_count,
+  'After a native ownership change a stale frame was sent before the next tick')
 channel.tick
 assert(endpoint.closed? && !channel.connected? && channel.epoch.nil?, 'owner transfer adopted rather than reset')
 channel.close

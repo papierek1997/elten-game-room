@@ -26,6 +26,8 @@ assert_equal(:invalid, f.plan(withdraw, actor: 'Bob').first, 'Removed withdrawal
 assert_equal(before, f.replay, 'Refused withdrawal changed the auction')
 assert_equal(:ok, f.plan(f.bid_selection('Bob', 150), actor: 'Bob').first, 'Bob lost the right to raise')
 f.close_auction
+assert_equal(nil, f.game.round_timing_event_ids(f.replay, repository: f.repository).last,
+  'The clock stopped before the buyer could answer the question')
 assert_equal('Alice', f.replay.players[f.replay.state[:leader]])
 assert(f.replay.history.last.text.start_with?('Sold to Alice'), 'Closing repeated the third call')
 f.reveal_question
@@ -46,4 +48,19 @@ assert_equal([], surface.extra_commands)
 f.answer_correct('Alice')
 assert(f.replay.history.last.text.include?(state[:question][:choices][state[:question][:correct_index]]), 'A correct answer was not named')
 assert_equal(f.replay, GameRoomGames::CashAuction.new.replay(f.session, f.events, f.repository))
+[:no_bid, :chest, :chest_all_in].each do |outcome|
+  round = CashAuctionFixture::Match.new(rules_version: GameRoomCashAuction::Rules::CURRENT_VERSION)
+  round.begin_round(chest: outcome != :no_bid)
+  if outcome == :chest_all_in
+    round.submit(round.bid_selection('Alice', 'A'), actor: 'Alice')
+  else
+    round.bid('Alice', 200) if outcome == :chest
+    round.close_auction
+  end
+  timing = -> { round.game.round_timing_event_ids(round.replay, repository: round.repository) }
+  assert_equal(round.events.last['id'], timing.call.last, "The clock continued after #{outcome}")
+  round.now = round.replay.state[:resume_at]
+  round.automatic
+  assert_equal([round.events.last['id'], nil], timing.call, 'The next wheel did not restart the round clock')
+end
 puts 'PASS auction third-call grace, raising/reset and stale close; withdrawal, authenticated paid hint, stable answers and correct-answer feedback'

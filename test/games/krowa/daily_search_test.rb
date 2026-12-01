@@ -28,13 +28,21 @@ assert(store.search_ranked_words('', today: '2026-09-28').empty?, 'empty search 
 assert(scores.queries.none? { |query| query[:where].key?('day_key') }, 'search performs one request per day')
 
 client = GameRoomGames::KrowaLeaderboardClient.new(nil, nil, store: store)
-def client.show_table(_columns, rows, **_options); @seen_rows = rows; @selected; end
+def client.show_table(_columns, rows, **options)
+  (@visits ||= []) << [rows.object_id, options.fetch(:index, 0)]
+  selected, @selected = @selected, nil
+  selected
+end
 def client.show_daily_ranking(date); @opened = [:daily, date]; end
 def client.show_word_ranking(word); @opened = [:word, word]; end
 rows.each_with_index do |row, index|
   client.instance_variable_set(:@selected, index)
+  client.instance_variable_set(:@visits, [])
   client.send(:show_word_browser, rows, header: 'search')
   expected = row['daily_date'] ? [:daily, row['daily_date']] : [:word, row['word']]
   assert(client.instance_variable_get(:@opened) == expected, 'search opened the wrong leaderboard')
+  visits = client.instance_variable_get(:@visits)
+  assert(visits.map(&:last) == [0, index] && visits.map(&:first).uniq.size == 1,
+    'Back from the search result should restore the selected word without searching again')
 end
 puts 'PASS Krowa search: canonical past days, ordinary words, private today, no guessed history and correct UI routing'

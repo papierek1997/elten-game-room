@@ -48,6 +48,13 @@ module GameRoomGames
         raise ArgumentError, 'Invalid private typing checkpoint'
       end
       source = data['source']
+      if data.key?('written_text')
+        options = replay.state[:options]
+        unless options['variant'] == 'free' && options['text'] == 'own' && !source &&
+            GameRoomTyping::TextLibrary.valid_written_text?(data['written_text'])
+          raise ArgumentError, 'Invalid private writing transcript'
+        end
+      end
       if source
         raise ArgumentError, 'Invalid saved typing text' unless source.is_a?(Hash) && source['title'].is_a?(String) &&
           source['title'].length <= 150 && source['text'].is_a?(String) && source['text'].bytesize <= GameRoomTyping::TextLibrary::MAX_BYTES

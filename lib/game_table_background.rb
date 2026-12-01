@@ -130,7 +130,7 @@ class GameRoomTableBackground
     game = @program.send(:game_definition, session["game"])
     # The same screen is later adopted by the visible table. Realtime clients
     # own a separate active-UI progress timer, including a start while covered.
-    return unless game&.session_runner? && game.validation_error(game.options_from_json(session["options"])) == nil
+    return unless game&.session_runner? && game.validation_error(game.options_from_json(session["options"]), recorded: true) == nil
     screen = @screen_builder.call(session, game, table)
     @game_screen = screen
     screen.start_covered_session(covered: @covered, activity_cursor: @activity_cursor)

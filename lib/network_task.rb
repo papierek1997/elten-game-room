@@ -1,7 +1,7 @@
 # Native task mechanics only. Recovery, messages and access announcements stay
 # with the caller that understands the operation's consequences.
 class GameRoomNetworkTask
-  def run(title, layout: nil, table_id: nil, ui: nil, client: nil, runner: nil, before_close: nil, chat_admission: false, move_admission: nil, &operation)
+  def run(title, layout: nil, table_id: nil, ui: nil, client: nil, runner: nil, before_close: nil, chat_admission: false, move_admission: nil, with_cancellation: false, &operation)
     @before_close = before_close
     if layout&.binding_generation.to_i > 0
       token = EltenAPI::Tasks::CancellationToken.new
@@ -21,13 +21,14 @@ class GameRoomNetworkTask
     end
     EltenAPI::Tasks.run(**options) do |_progress, cancellation|
       cancellation.raise_if_cancelled!
+      work = with_cancellation ? -> { operation.call(cancellation) } : operation
       if runner
         runner.synchronize do
           cancellation.raise_if_cancelled!
-          operation.call
+          work.call
         end
       else
-        operation.call
+        work.call
       end
     end
   end

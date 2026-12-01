@@ -1,4 +1,5 @@
 require_relative 'card_game'
+require_relative 'named_leader_draw'
 require_relative '../lib/game_bots'
 require_relative '../lib/game_card_wire'
 require_relative '../lib/private_card_game'
@@ -16,6 +17,7 @@ module GameRoomGames
     def round_pause_seconds(_replay); GameRoomRoundPause::SECONDS; end
     using GameRoomLocalization::Translations
     include PublicHistoryAnnouncements
+    include NamedDrawText
     prepend DealtCardPrivate
 
     def supports_bots?; true; end
@@ -152,7 +154,7 @@ module GameRoomGames
       replay.players.to_h { |player| [player, replay.state[:scores].fetch(unit_for(replay.state, player))] }
     end
 
-    def tournament_scores(replay, options:); replay.state[:scores].dup; end
+    def tournament_scores(replay, options:); tournament_deal_score_values(replay.state).dup; end
     def tournament_placement_scores(replay, options:)
       {scores: tournament_scores(replay, options: options), order: score_order}
     end
@@ -181,24 +183,49 @@ module GameRoomGames
 
     def result_text(replay)
       return nil unless replay.finished?
-      winners = winning_units(replay.state).map { |unit| unit_label(replay.state, unit) }
-      return _("%{player} won the game.") % {player: winners.first} if winners.size == 1
-      _("The game ended in a draw.")
+      state = replay.state
+      winners = winning_units(state)
+      return _("%{player} won the game.") % {player: unit_label(state, winners.first)} if winners.one?
+      named_draw_text(winners, state[:units]) { |unit| unit_label(state, unit) } || _("The game ended in a draw.")
     end
 
+    DEALT_HISTORY_CUES = {play: 'play', redeal: 'shuffle'}.freeze
+
     def event_sound_cues(event:, before_replay:, after_replay:, history:, viewer:, random_variant:)
-      return 'shuffle' if event['action'] == 'deal'
-      cues = []
-      cues << 'play' if history.any? { |entry| entry.kind == :play }
-      cues << 'shuffle' if history.any? { |entry| entry.kind == :redeal }
-      cues
+      mapping = dealt_history_cues
+      return mapping.fetch(:redeal) if event['action'] == 'deal'
+      history.filter_map { |entry| mapping[entry.kind] }.uniq
     end
 
     protected
 
+    # All candidates for one bot decision share the same perspective. The
+    # simulation also reuses its Replay in place, so identity alone is not
+    # enough. Publish the entire entry only after a successful calculation.
+    def cached_card_bot_decision(replay, actor, kind)
+      revision = replay.accepted_events.size
+      entry = @card_bot_decision
+      return entry.last if entry && entry[0].equal?(replay) && entry[1] == revision && entry[2] == actor && entry[3] == kind
+
+      choice = yield
+      @card_bot_decision = [replay, revision, actor, kind, choice]
+      choice
+    end
+
+    def dealt_history_cues; DEALT_HISTORY_CUES; end
+
     def hand_for_display(state, viewer); hand_for(state, viewer); end
 
     def score_order; 'higher'; end
+
+    def tournament_deal_score_values(state); state.fetch(:scores); end
+
+    # Called by the reducer only after the actual deal was scored. A new deal
+    # after everyone passes, or a mid-deal change of score, is not a boundary.
+    def remember_scored_deal(state, event, repository, index: state.fetch(:round))
+      remember_tournament_checkpoint(state, event_id: repository.event_id(event), index: index,
+        kind: 'deal', order: score_order, scores: tournament_deal_score_values(state))
+    end
 
     def initial_state(players, options)
       assignment = team_assignment(options, players: players)

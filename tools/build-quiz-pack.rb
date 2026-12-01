@@ -29,8 +29,12 @@ end.parse!
   abort "missing --#{key.to_s.tr('_', '-')}" if options[key].to_s.empty?
 end
 
-raw = JSON.parse(File.read(options[:json], encoding: "utf-8"))
-questions = raw.is_a?(Array) ? raw : (raw["questions"] || raw["pytania"])
+begin
+  raw = JSON.parse(File.read(options[:json], encoding: "utf-8"))
+rescue JSON::ParserError => error
+  abort "invalid JSON: #{error.message}"
+end
+questions = raw.is_a?(Hash) ? (raw["questions"] || raw["pytania"]) : raw
 abort "the JSON file contains no questions" if !questions.is_a?(Array) || questions.empty?
 
 LEVELS = %w[easy medium hard].freeze
@@ -38,6 +42,19 @@ LEVELS = %w[easy medium hard].freeze
 seen_ids = {}
 problems = []
 prepared = questions.each_with_index.map do |question, index|
+  unless question.is_a?(Hash)
+    problems << "question #{index + 1}: expected a question object"
+    next
+  end
+  invalid = %w[category level prompt correct source].find { |field| !question[field].nil? && !question[field].is_a?(String) }
+  if invalid
+    problems << "question #{index + 1}: #{invalid} must be text"
+    next
+  end
+  unless question["wrong"].is_a?(Array) && question["wrong"].all? { |answer| answer.is_a?(String) }
+    problems << "question #{index + 1}: wrong must be a list of three text answers"
+    next
+  end
   category = QuizInput.text(question["category"])
   level = question["level"].to_s.strip
   prompt = QuizInput.text(question["prompt"])

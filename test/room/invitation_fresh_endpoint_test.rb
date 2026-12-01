@@ -5,14 +5,44 @@ gateway = DurableNoticeGateway.new
 alice = InvitationAppDriver.new(broker, "Alice", gateway)
 $game_room_test_user = "Alice"
 table = alice.transport.create_room(name: "Public", game: "makao", owner: "Alice", game_options: "{}")
+alice.transport.create_room(name: "No invitation", game: "makao", owner: "Alice", game_options: "{}")
 result = alice.send(:deliver_table_invitation, table, "Bob")
 assert(result.created?, "public app notification was not sent")
 assert(broker.endpoint("Bob").next_invitation == nil, "public room unnecessarily sent a native invitation")
 assert(alice.sent.last[2] == 300, "public notification does not last five minutes")
 bob = InvitationAppDriver.new(broker, "Bob", gateway, fresh: true)
 $game_room_test_user = "Bob"
+snapshots = []
+switch_after_read = false
+lobby = bob.instance_variable_get(:@lobby)
+original_snapshot = lobby.method(:snapshot_for)
+lobby.define_singleton_method(:snapshot_for) do |row, **options|
+  snapshots << table_id(row)
+  value = original_snapshot.call(row, **options)
+  $game_room_test_user = 'Alice' if switch_after_read
+  value
+end
 pending = bob.send(:load_pending_invitations)
+assert(snapshots == [table['__id']], "Viewing invitations prepared unrelated tables: #{snapshots.inspect}")
 assert(pending.length == 1 && bob.transport.pending_invitations.empty?, "fresh endpoint depended on an old native invitation queue")
+snapshots.clear
+looked_up, target, = bob.send(:invitation_acceptance).lookup(pending.first[:invitation])
+assert(looked_up && target.table['__id'] == table['__id'] && snapshots == [table['__id']],
+  "Opening one invitation prepared unrelated rooms")
+switch_after_read = true
+assert(bob.send(:load_pending_invitations).nil?, 'Previous account invitations returned after a login change')
+switch_after_read = false
+$game_room_test_user = "Bob"
+switch_after_task = true
+task_method = bob.method(:run_network_task)
+bob.define_singleton_method(:run_network_task) do |*args, **keys, &task|
+  result = task_method.call(*args, **keys, &task)
+  $game_room_test_user = "Alice" if switch_after_task
+  result
+end
+assert(bob.send(:load_pending_invitations).nil?, 'Displayed a result delivered after logout')
+switch_after_task = false
+$game_room_test_user = "Bob"
 assert(bob.send(:accept_pending_invitation, pending.first[:invitation]) != nil, "fresh program did not accept public notification: #{bob.errors}")
 assert(gateway.rows["Bob"].all?(&:revoked), "successful notification join did not clear same-table invitations")
 $game_room_test_user = "Alice"

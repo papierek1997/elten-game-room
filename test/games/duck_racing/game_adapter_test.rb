@@ -130,6 +130,12 @@ check.call('participant wrapper cancels affected private challenge and preserves
   h.replace(1, 'Replacement')
   replay = h.replay
   assert_equal(:participant_changed, replay.state[:last_resolution][:cancelled])
+  boundary = h.session.fetch('__seat_changes').last.fetch('id')
+  [replay, h.replay].each do |shown|
+    notices = shown.history.select { |entry| entry.kind == :challenge_cancelled }
+    assert_equal([boundary], notices.map(&:event_id), 'The discontinued challenge must appear once at the seat change')
+    assert_equal('Challenge cancelled. Feathers unchanged.', notices.first.text)
+  end
   assert_equal(old_round[:balances], replay.state[:race][:racers].transform_values { |racer| racer[:feathers] })
   assert_equal(before, h.events, 'Participant replay rewrote accepted historical events')
   assert_equal(h.events, replay.accepted_events)

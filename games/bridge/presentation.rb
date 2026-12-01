@@ -79,8 +79,7 @@ module GameRoomGames
     # Automatic speech needs only the action and its immediate consequence.
     def describe_event_for_display(event, repository, replay, viewer, surface_state: {})
       event_id = repository.event_id(event).to_i
-      replay.history.filter_map do |entry|
-        next unless entry.event_id.to_i == event_id
+      GameRoomSnapshot.history_for_event(replay.history, event_id).filter_map do |entry|
         next if [:start, :turn, :result].include?(entry.kind)
 
         case entry.kind
@@ -89,9 +88,7 @@ module GameRoomGames
         when :bid
           _("%{player}: %{call}.") % { player: participant_name(entry.actor), call: call_label(entry.value) }
         when :play
-          played = replay.state[:trick].find { |_seat, card| card == entry.value } ||
-            replay.state[:completed_tricks].flat_map { |trick| trick[:cards] }.find { |_seat, card| card == entry.value }
-          if played && played.first == dummy_seat(replay.state)
+          if entry.field == 'dummy'
             _("Dummy: %{card}.") % { card: card_label(entry.value) }
           else
             _("%{player}: %{card}.") % { player: participant_name(entry.actor), card: card_label(entry.value) }
@@ -358,7 +355,7 @@ module GameRoomGames
       dealt = initial_hand(state, seat)
       return _("Your hand") if dealt.empty?
 
-      _("Your hand, high card points: %{points}") % { points: R.high_card_points(dealt) }
+      _("Your hand, starting high card points: %{points}") % { points: R.high_card_points(dealt) }
     end
 
     def call_question(state, viewer)

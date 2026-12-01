@@ -89,6 +89,7 @@ class GameScreen
       @surface_state = @board_preferences.restore(@board_view_spec, @surface_state)
       history_items = combined_history_items(replay)
       phase = replay.finished? ? :finished : :active
+      final_status = _("This match has already been played.") if phase == :finished && GameRoomTournamentMarker.present?(@table, @session)
       finished_presentation_pending = finished_presentation_pending?(replay)
       own_table_controls = same_user?(@table_owner, Session.name) && !finished_presentation_pending
       @finished_at = phase == :finished ? (@layout&.phase == :active ? monotonic_time : @finished_at) : nil
@@ -98,14 +99,14 @@ class GameScreen
           view_spec: view_spec, surface_state: @surface_state, history_items: history_items, user_items: user_items,
           users_header: users_header, chat_control: @chat_control,
           phase: phase,
-          own_table: own_table_controls
+          own_table: own_table_controls, final_status: final_status
         )
         @layout.form.game_room_program = @program
       else
         @layout.update(
           view_spec: view_spec, history_items: history_items, user_items: user_items,
           users_header: users_header, phase: phase,
-          own_table: own_table_controls,
+          own_table: own_table_controls, final_status: final_status,
           surface_state: @surface_state, reset_surface: @surface_identity == nil,
           new_game: @focus_new_game == true
         )
@@ -116,6 +117,7 @@ class GameScreen
       layout = @layout
       layout.begin_bindings
       layout.back_button.label = _("Leave")
+      layout.voice_button.voice_membership = @program.table_voice_membership if @program.respond_to?(:table_voice_membership)
       layout.voice_button.voice_table = @room_snapshot ? @room_snapshot.table : @table
       layout.activity_cursor = event_presenter.last_seen_activity_id
       @chat_control = layout.chat
@@ -164,7 +166,6 @@ class GameScreen
     def bind_wait_shortcuts(wait, layout, remember_position)
       surface = layout.surface
       form = layout.form
-      history = layout.history
       shortcuts = normalized_game_shortcuts(@game.game_shortcuts(wait.replay, Session.name))
       shortcuts += @game_client.local_shortcuts if @game_client&.respond_to?(:local_shortcuts)
       reports = @question_reports if @game.respond_to?(:reportable_question)
@@ -211,13 +212,13 @@ class GameScreen
             layout.focus_game(field_index: field_index || 0, silent: true)
           end
           remember_position.call
-          refresh_history_control(history, wait.replay) if @game.history_presentation_depends_on_surface_state?
+          refresh_history_control(wait.replay) if @game.history_presentation_depends_on_surface_state?
           next
         end
         if selection == :inline_refresh
           remember_position.call
           if pending
-            refresh_history_control(history, wait.replay)
+            refresh_history_control(wait.replay)
             next
           end
           wait.action = :refresh
@@ -352,6 +353,7 @@ class GameScreen
       form = layout.form
       layout.restart_button.on(:press) do
         next if wait.action != nil || !wait.replay.finished? || !same_user?(@table_owner, Session.name)
+        next unless form.fields.include?(layout.restart_button) && !GameRoomTournamentMarker.present?(@table, @session)
         next if event_presentation_busy? || finished_presentation_pending?(wait.replay)
         next if @finished_at && monotonic_time - @finished_at < @game.restart_guard_seconds.to_f
 
@@ -552,6 +554,7 @@ class GameScreen
       surface, surface_session = layout.surface, layout.session_id
       inline_result = submit_inline_action(wait.replay, selection)
       if inline_result != nil
+        previous_count = wait.replay.accepted_events.size
         wait.replay, inserted = inline_result
         newest_id = inserted.map { |event| @repository.event_id(event) }.max.to_i
         wait.revision = [wait.revision[0].to_i + inserted.length, [wait.revision[1].to_i, newest_id].max]
@@ -561,7 +564,13 @@ class GameScreen
           # A later feed may therefore have nothing to refresh. Present the
           # accepted events now through the same deduplicating path as a refresh.
           process_new_events(wait.replay)
-          refresh_history_control(layout.history, wait.replay)
+          refresh_history_control(wait.replay)
+          # Only our own field was updated inline. Another accepted change
+          # in that receipt may affect a different answer or end the round.
+          if wait.replay.accepted_events.size != previous_count + inserted.size
+            wait.action = :refresh
+            return true
+          end
         end
       end
       false
@@ -592,9 +601,7 @@ class GameScreen
       false
     end
 
-    def handle_room_wait(wait, layout)
-      history = layout.history
-      users = layout.users
+    def handle_room_wait(wait, _layout)
       room_status, snapshot, activity_entries, remote_action, remote_session_id = synchronized_network_task(
         _("Updating table"),
         ui: refresh_input_ui, complete: false, admit_move: true
@@ -611,7 +618,7 @@ class GameScreen
         wait.action = :room_closed
         return true
       elsif room_status == :updated
-        apply_room_snapshot(users, history, wait.replay, snapshot, activity_entries)
+        apply_room_snapshot(wait.replay, snapshot, activity_entries)
       end
       if remote_action == :new_session
         @new_session_id = remote_session_id
@@ -624,9 +631,7 @@ class GameScreen
       false
     end
 
-    def handle_recovery_wait(wait, layout)
-      history = layout.history
-      users = layout.users
+    def handle_recovery_wait(wait, _layout)
       recovery_started_at = monotonic_time
       payload = synchronized_network_task(_("Updating game"), ui: refresh_input_ui) do
         recover_game_update(wait.revision)
@@ -642,7 +647,7 @@ class GameScreen
         wait.action = :room_closed
         return true
       end
-      apply_room_snapshot(users, history, wait.replay, snapshot, activity_entries) if room_status == :updated
+      apply_room_snapshot(wait.replay, snapshot, activity_entries) if room_status == :updated
       if remote_action == :new_session
         @new_session_id = remote_session_id
         wait.action = :new_session

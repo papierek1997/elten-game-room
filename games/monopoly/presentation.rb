@@ -53,7 +53,7 @@ module GameRoomGames
           announcement_shortcut(key: "i", label: _("read player positions"), message: positions_text(state)),
           (announcement_shortcut(key: "c", label: _("read your cash"), message: _("Your cash: %{cash}.") % { cash: state[:cash][player].to_i }) if player != nil),
           announcement_shortcut(key: "s", label: _("read finances"), message: finances_text(state)),
-          (announcement_shortcut(key: "f", label: _("read the current deed"), message: deed_text(state, current_square(state, player))) if player != nil),
+          (announcement_shortcut(key: "f", label: _("read the current deed"), message: current_deed_text(state, current_square(state, player))) if player != nil),
           browse_shortcut(key: "d", label: _("browse unowned property"), prompt: _("Unowned property"), choices: property_choices(state) { |square| state[:owners][square[:index]] == nil }),
           browse_shortcut(key: "d", modifiers: [:shift], label: _("browse the board"), prompt: _("Board"), choices: board_choices(state)),
           (browse_shortcut(key: "v", label: _("browse your holdings"), prompt: _("Your holdings"), choices: property_choices(state, group_progress: true) { |square| same_user?(state[:owners][square[:index]], player) }) if player != nil),
@@ -135,6 +135,7 @@ module GameRoomGames
       end
 
       def move_error(status)
+        return _("Time is up.") if status == :auction_time_expired
         return _("Your auction bid must exceed the current bid and fit your available cash.") if status == :invalid_auction_bid
         if status.to_s.start_with?("insolvent_")
           amount = status.to_s.delete_prefix("insolvent_").to_i
@@ -145,7 +146,7 @@ module GameRoomGames
 
       def describe_event(event, repository, replay, viewer)
         id = repository.event_id(event).to_i
-        values = replay.history.filter_map { |entry| entry.text if entry.event_id.to_i == id }
+        values = GameRoomSnapshot.history_for_event(replay.history, id).map(&:text)
         values.empty? ? nil : values
       end
 
@@ -281,6 +282,22 @@ module GameRoomGames
         }
       end
 
+      def current_deed_text(state, square)
+        summary = deed_text(state, square)
+        return summary unless [:property, :railroad, :utility].include?(square[:type])
+        terms = case square[:type]
+        when :property
+          _("Base rent: %{rent}. Building cost: %{cost}.") % {rent: square[:rents].first, cost: square[:house_cost]}
+        when :railroad
+          _("Base rent: %{rent}.") % {rent: money(state, PropertyManagement::RAILROAD_RENTS.first)}
+        when :utility
+          _("With one utility, rent is %{multiplier} times the dice total.") % {multiplier: money(state, PropertyManagement::UTILITY_MULTIPLIERS.first)}
+        end
+        mortgage = _("Mortgage value: %{mortgage}.") % {mortgage: square[:mortgage]}
+        current = property_rent_text(state, square) if state[:owners][square[:index]]
+        [summary, terms, mortgage, current].compact.join(" ")
+      end
+
       def waiting_text(state)
         template = case state[:phase]
         when :property_decision then _("Waiting for %{player} to decide whether to buy.")
@@ -300,22 +317,21 @@ module GameRoomGames
         return _("railroad") if square[:type] == :railroad
         return _("utility") if square[:type] == :utility
 
-        {
-          "brown" => _("brown group"),
-          "light_blue" => _("light blue group"),
-          "azure" => _("light blue group"),
-          "pink" => _("pink group"),
-          "purple" => _("purple group"),
-          "orange" => _("orange group"),
-          "red" => _("red group"),
-          "yellow" => _("yellow group"),
-          "green" => _("green group"),
-          "dark_blue" => _("dark blue group"),
-          "blue" => _("dark blue group"),
-          "white" => _("white group"),
-          "gray" => _("gray group"),
-          "magenta" => _("magenta group")
-        }.fetch(square[:group].to_s, square[:group].to_s)
+        case group = square[:group].to_s
+        when "brown" then _("brown group")
+        when "light_blue", "azure" then _("light blue group")
+        when "pink" then _("pink group")
+        when "purple" then _("purple group")
+        when "orange" then _("orange group")
+        when "red" then _("red group")
+        when "yellow" then _("yellow group")
+        when "green" then _("green group")
+        when "dark_blue", "blue" then _("dark blue group")
+        when "white" then _("white group")
+        when "gray" then _("gray group")
+        when "magenta" then _("magenta group")
+        else group
+        end
       end
 
       def property_choices(state, group_progress: false)

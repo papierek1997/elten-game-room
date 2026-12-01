@@ -9,18 +9,20 @@ require_relative 'game_participants'
 # dependency invalidates it; returned reducers never share its mutable model.
 class GameRoomReplayCache
   MAX_BYTES = 8 * 1024 * 1024
-  Entry = Data.define(:key, :identities, :count, :signature, :checkpoint)
+  Entry = Data.define(:key, :identities, :count, :signature, :checkpoint, :prepared)
 
   class Input
-    attr_reader :session, :players, :events, :retained_bytes, :retention_bytes
+    class UnserializableContext < TypeError; end
+    attr_reader :session, :players, :events, :records, :retained_bytes, :retention_bytes, :public_owner
 
-    def initialize(session, events, repository, previous: nil)
-      @session, @players = Marshal.load(Marshal.dump([session, repository.players_for(session)]))
-      sealed = events.is_a?(GameRoomSnapshot::Log) && events.frozen?
+    def initialize(session, events, repository, previous: nil, public_input: false)
+      @session, @players = copy_context(session, repository.players_for(session))
+      sealed = events.is_a?(GameRoomSnapshot::Log) && events.owned?
       @source = sealed ? events : nil
       @authentication = repository.replay_authentication_identity if sealed && repository.respond_to?(:replay_authentication_identity)
+      @public_owner = repository if public_input && @authentication
       reusable = @authentication && previous && previous.instance_variable_get(:@authentication) == @authentication &&
-        previous.session == @session && previous.players == @players
+        previous.instance_variable_get(:@context_key) == @context_key
       prior_source = previous.instance_variable_get(:@source) if reusable
       if prior_source && prior_source.equal?(events)
         %i[by_event sizes retained_bytes borrowed_bytes signatures records events retention_bytes].each do |name|
@@ -28,15 +30,15 @@ class GameRoomReplayCache
         end
         return
       end
-      prefix = prior_source && prior_source.length <= events.length &&
-        prior_source.each_with_index.all? { |item, index| item.equal?(events[index]) } ? prior_source.length : 0
+      prefix = matching_prefix_length(prior_source, events)
       @by_event = prefix.positive? ? previous.instance_variable_get(:@by_event).dup : {}.compare_by_identity
       @sizes = prefix.positive? ? previous.instance_variable_get(:@sizes).dup : []
       @retained_bytes = prefix.positive? ? previous.retained_bytes : 0
       @borrowed_bytes = prefix.positive? ? previous.instance_variable_get(:@borrowed_bytes) : 0
       @signatures = prefix.positive? ? previous.instance_variable_get(:@signatures).dup : [Digest::SHA256.digest('authenticated-replay-prefix-v1').freeze]
       @records = prefix.positive? ? previous.instance_variable_get(:@records).dup : []
-      events.to_a.drop(prefix).each_with_index do |event, offset|
+      source = events.is_a?(Array) ? events : events.to_a
+      source.drop(prefix).each_with_index do |event, offset|
         index = prefix + offset
         prior = previous && previous.record_at(index)
         # Reuse only owned, sealed values. Recheck authentication even for an
@@ -87,6 +89,22 @@ class GameRoomReplayCache
     def event_id(event); @by_event.fetch(event).last[1]; end
     def index_of(event); @by_event.fetch(event).first; end
 
+    # Reducers return one index per accepted input, in wire order. When
+    # every input was accepted the owned native log is already the result.
+    def accepted_rows(indices)
+      return @source if @source && indices.size == @source.size
+      selected = indices.size == @events.size ? @events : indices.map { |i| @events.fetch(i) }
+      GameRoomSnapshot::Log.from_sealed(selected, bytes: @retained_bytes)
+    end
+
+    # A reducer continuing an authenticated checkpoint needs a writable
+    # list of its canonical records. Most checkpoints accepted every input;
+    # copy that slice without resolving one stored index per old turn.
+    def mutable_accepted_prefix(indices, count)
+      return @events.take(count) if indices.size == count
+      indices.map { |i| @events.fetch(i) }
+    end
+
     def signature(count = @records.length)
       @signatures.fetch(count)
     end
@@ -94,7 +112,28 @@ class GameRoomReplayCache
     def record_at(index); @records[index]; end
     def record_bytes(index); @sizes.fetch(index); end
 
+    def retain_public_input?(additional_bytes: 0)
+      @public_owner && @retention_bytes + @context_bytes + @source.retained_bytes + additional_bytes <= MAX_BYTES
+    end
+
     private
+    def matching_prefix_length(prior, events)
+      return 0 unless prior && prior.size <= events.size
+      return prior.size if events.is_a?(GameRoomSnapshot::Log) && events.direct_append_of?(prior)
+      prior.each_with_index.all? { |item, i| item.equal?(events[i]) } ? prior.size : 0
+    end
+
+    def copy_context(session, players)
+      encoded = Marshal.dump([session, players])
+      @context_bytes = encoded.bytesize
+      # Some games expose their returned roster as a mutable view. Never
+      # use that view to authenticate the next call's original seat context.
+      @context_key = Digest::SHA256.digest(encoded).freeze
+      Marshal.load(encoded)
+    rescue TypeError => error
+      raise UnserializableContext, error.message
+    end
+
     def seal(value)
       case value
       when Hash then value.each { |key,item| seal(key); seal(item) }
@@ -115,6 +154,19 @@ class GameRoomReplayCache
   # the bounded checkpoint was refused, without inspecting private Entry state.
   def retained_bytes
     @lock.synchronize { @entry ? @entry.checkpoint.bytesize : 0 }
+  end
+
+  # For public reducers whose game rules do not read the delivery revision.
+  # A newer revision still rechecks the actual rows, actor authority, roster
+  # and all semantic session fields. Mutable/offline adapters always re-read.
+  def public_input(session, events, repository)
+    unless events.is_a?(GameRoomSnapshot::Log) && events.owned? && repository.respond_to?(:replay_authentication_identity)
+      return Input.new(session, events, repository)
+    end
+    candidate = @lock.synchronize { @entry&.prepared }
+    previous = candidate if candidate && candidate.public_owner.equal?(repository)
+    Input.new(session.reject { |key, _| key == '__game_revision' }, events, repository,
+      previous: previous, public_input: true)
   end
 
   # Reducer checkpoints precede any presentation-only pending transitions.
@@ -141,7 +193,8 @@ class GameRoomReplayCache
       if ticket == @generation
         historical = same_context && entry.equal?(@entry) && @entry.count > count
         unless historical
-          @entry = encoded.bytesize <= MAX_BYTES ? Entry.new(key, identities.dup.freeze, count, signature, encoded) : nil
+          prepared = input if input.retain_public_input?
+          @entry = encoded.bytesize <= MAX_BYTES ? Entry.new(key, identities.dup.freeze, count, signature, encoded, prepared) : nil
         end
       end
     end

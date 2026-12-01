@@ -147,10 +147,21 @@ module GameRoomGames
       bid_seat, bid = last_bid(calls)
       strain = bid_strain(bid)
       side = side_of(bid_seat)
-      declarer = calls.find { |seat, call| side_of(seat) == side && bid?(call) && bid_strain(call) == strain }[0]
+      declarer = declarer_for(calls, side, strain)
       after_bid = calls.drop(calls.rindex { |_seat, call| call == bid } + 1)
       doubled = after_bid.count { |_seat, call| [DOUBLE, REDOUBLE].include?(call) }
       Contract.new(level: bid_level(bid), strain: strain, doubled: [doubled, 2].min, declarer: declarer)
+    end
+
+    def declarer_for(calls, side, strain)
+      calls.find { |seat, call| side_of(seat) == side && bid?(call) && bid_strain(call) == strain }.first
+    end
+
+    # With no higher contract to escape to, the opening leader can set 7NT
+    # immediately. An ace on the OTHER defender's side is not the same proof.
+    def setting_grand_lead(cards, level, strain, declarer, seat)
+      return unless level == 7 && strain == 'N' && next_seat(declarer) == seat
+      cards.find { |card| card_rank(card) == 'A' }
     end
 
     # Card play ----------------------------------------------------------------

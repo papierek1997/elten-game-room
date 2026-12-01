@@ -13,8 +13,12 @@ module GameRoomTyping
 
     def describe(id, item)
       text = Document.new(item.fetch('text')).text
+      describe_normalized(id, item.fetch('title'), text)
+    end
+
+    def describe_normalized(id, raw_title, text)
       raise ArgumentError, _('The prepared text exceeds the UTF-8 byte limit.') if text.bytesize > TextLibrary::MAX_BYTES
-      title = GameRoomContent.utf8(item.fetch('title')).gsub(/\s+/, ' ').strip
+      title = GameRoomContent.utf8(raw_title).gsub(/\s+/, ' ').strip
       if title.bytesize > 128
         shortened = +''
         title.each_char { |char| break if shortened.bytesize + char.bytesize > 125; shortened << char }
@@ -23,6 +27,7 @@ module GameRoomTyping
       {'text_id' => id, 'text_title' => title, 'text_characters' => text.length,
         'text_sha256' => Digest::SHA256.hexdigest(text)}
     end
+    private_class_method :describe_normalized
 
     def descriptor(options)
       return nil unless options.is_a?(Hash)
@@ -41,8 +46,11 @@ module GameRoomTyping
       selected = descriptor(options)
       return nil unless selected
       item = library.fetch(selected['text_id'])
-      return nil unless item && describe(selected['text_id'], item) == selected
-      {'id' => selected['text_id'], 'title' => selected['text_title'], 'text' => Document.new(item['text']).text}
+      return nil unless item
+      document = Document.new(item.fetch('text'))
+      return nil unless describe_normalized(selected['text_id'], item.fetch('title'), document.text) == selected
+      yield document if block_given?
+      {'id' => selected['text_id'], 'title' => selected['text_title'], 'text' => document.text}
     end
 
     BUILTIN = TextLibrary::BUILTIN.to_h do |id, item|

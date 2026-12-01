@@ -12,6 +12,7 @@ module GameRoomDuckRacing
       22 => "count_ducks", 24 => "rhythm", 25 => "sound_order",
       26 => "simon", 27 => "sound_memory", 28 => "hit_duck"
     }.freeze
+    ORDER_LIMIT_MS = 45_000
 
     module_function
 
@@ -85,19 +86,36 @@ module GameRoomDuckRacing
     # Timeouts are explicit transitions, not a side effect of rejected input.
     # Playback failures/disconnections belong to the outer lifecycle. In
     # particular, Simon has no timeout while a sequence is still being heard.
-    def expire(state, now_ms:)
+    def expiry_due?(state, now_ms:)
       return false if state[:finished] || !valid_time?(now_ms) || now_ms < state[:started_ms]
+      case state[:type]
+      when "sound_memory"
+        public = state[:public]
+        now_ms >= public[:deadline_ms] || now_ms >= public[:turn_deadline_ms]
+      when "sound_order"
+        now_ms >= state[:started_ms] + ORDER_LIMIT_MS
+      else
+        players(state).each_value.any? { |player| player_expiry_due?(player, now_ms) }
+      end
+    end
+
+    def player_expiry_due?(player, now_ms)
+      player[:phase] != :finished && player[:deadline_ms] && now_ms >= player[:deadline_ms]
+    end
+    private_class_method :player_expiry_due?
+
+    def expire(state, now_ms:)
+      return false unless expiry_due?(state, now_ms: now_ms)
       return expire_memory(state, now_ms) if state[:type] == "sound_memory"
-      if state[:type] == 'sound_order'
-        return false if now_ms < state[:started_ms] + 45_000
-        finish_order(state, nil, state[:started_ms] + 45_000)
+      if state[:type] == "sound_order"
+        finish_order(state, nil, state[:started_ms] + ORDER_LIMIT_MS)
         return true
       end
 
       changed = false
       players(state).each do |seat, player|
         deadline = player[:deadline_ms]
-        next unless deadline && now_ms >= deadline && player[:phase] != :finished
+        next unless player_expiry_due?(player, now_ms)
 
         case state[:type]
         when "count_ducks"
@@ -145,10 +163,17 @@ module GameRoomDuckRacing
     end
 
     def stimulus(state, seat:)
-      return nil unless state[:seats].include?(seat)
-
-      copy(players(state).fetch(seat)[:playback])
+      copy(pending_playback(state, seat))
     end
+
+    def stimulus_id(state, seat:)
+      pending_playback(state, seat)&.fetch(:id)
+    end
+
+    def pending_playback(state, seat)
+      players(state).fetch(seat)[:playback] if state[:seats].include?(seat)
+    end
+    private_class_method :pending_playback
 
     def valid_time?(value)
       value.is_a?(Integer) && value >= 0
@@ -343,7 +368,7 @@ module GameRoomDuckRacing
       arrangement = arrangement.rotate if arrangement == (1..8).to_a
       state[:public] = {sound_serial: 0, sound_event: nil}
       players(state).each_value do |player|
-        player[:arrangement], player[:deadline_ms] = arrangement.dup, now_ms + 45_000
+        player[:arrangement], player[:deadline_ms] = arrangement.dup, now_ms + ORDER_LIMIT_MS
       end
     end
     private_class_method :start_order

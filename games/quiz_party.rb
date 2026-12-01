@@ -461,7 +461,8 @@ module GameRoomGames
       return [] if ["answer_nonce", "answer_pick", "answers_closed", "answer_commit"].include?(action)
 
       event_id = repository.event_id(event)
-      history_entries_for_display(replay, viewer).select { |entry| entry.event_id.to_i == event_id }.map(&:text)
+      entries = GameRoomSnapshot.history_for_event(replay.history,event_id).reject { |entry| entry.kind == :result }
+      display_quiz_history(entries, replay.state, viewer).map(&:text)
     end
 
     def result_text(replay)
@@ -509,11 +510,17 @@ module GameRoomGames
     end
 
     def history_entries_for_display(replay, viewer, surface_state: {})
-      entries = replay.history.map do |entry|
+      display_quiz_history(replay.history, replay.state, viewer)
+    end
+
+    private
+
+    def display_quiz_history(source, state, viewer)
+      entries = source.map do |entry|
         next entry if entry.kind != :answer_result
 
         displayed = entry.dup
-        displayed.text = answer_result_text(replay.state, entry, viewer).to_s
+        displayed.text = answer_result_text(state, entry, viewer).to_s
         displayed
       end.reject { |entry| entry.kind == :answer_result && entry.text.to_s.empty? }
       # Only reorder each result group, never the questions or room history.
@@ -521,8 +528,6 @@ module GameRoomGames
         key.first == :ordinary ? group : group.sort_by { |entry| same_user?(entry.actor, viewer) ? 0 : 1 }
       end
     end
-
-    private
 
     def initial_state(players, options)
       {

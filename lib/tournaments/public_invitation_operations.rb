@@ -1,3 +1,5 @@
+require_relative 'tournament_lifecycle'
+
 module GameRoomTournaments
   module PublicInvitationOperations
     Data = Publication::Data
@@ -9,7 +11,7 @@ module GameRoomTournaments
         raise PublicService::Error, :already_invited if data.fetch('invitations', []).any? { |entry| entry['tournament_id'] == row['__id'] && entry['account'] == recipient.downcase }
         settings = JSON.parse(row['settings_json'])
         count = data['members'].count { |person| person['tournament_id'] == row['__id'] }
-        raise PublicService::Error, :participant_limit_reached if settings['participant_limit'] && count >= settings['participant_limit']
+        raise PublicService::Error, :participant_limit_reached if TournamentLifecycle.full?(settings, count)
         {'account' => recipient, 'operation_key' => SecureRandom.uuid}
       end
     end
@@ -36,7 +38,7 @@ module GameRoomTournaments
       row = data['announcements'].find { |item| item['alias_ids'].include?(id) }
       raise PublicService::Error, :unknown_tournament unless row
       now = boundary { @clock.call }
-      raise PublicService::Error, :not_open unless TournamentTiming.registration_open?(row, now)
+      require_open_registration!(row, now)
       before_tournament_start!(row)
       extra = yield row, data
       extra['operation_key'] = previous['values']['operation_key'] if previous && kind == 'invitation'

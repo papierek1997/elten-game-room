@@ -1,13 +1,11 @@
 require_relative "yahtzee"
 require_relative "balut_support/balut_scoring"
 require_relative "balut_support/balut_score_grid"
-require_relative "score_sheet_results"
 
 module GameRoomGames
   using GameRoomLocalization::Translations
 
   class Balut < Yahtzee
-    include ScoreSheetResults
     include BalutScoreGrid
     GameRoomServerRandom.register("balut", ["roll"])
 
@@ -32,12 +30,14 @@ module GameRoomGames
 
     def rule_sections; generated_rule_sections; end
 
-    def replay(session, events, repository)
-      players = repository.players_for(session)
+    def initial_state(players, _options)
       sheets = players.to_h { |p| [p, BalutScoring::CATEGORIES.to_h { |c| [c, []] }] }
-      state = {players: players, current_player: players.first, turn_rolls: 0, dice: Array.new(5), sheets: sheets}
-      history, accepted, seen = [starting_history(players)], [], {}
-      events.each do |event|
+      {players: players, current_player: players.first, turn_rolls: 0, dice: Array.new(5), sheets: sheets}
+    end
+
+    def reduce_public_events(state, events, repository, session, seen, history)
+      players, sheets = state.values_at(:players, :sheets)
+      events.each_with_index do |event, index|
         player = state[:current_player]
         break unless player
         key = repository.event_id(event)
@@ -59,15 +59,20 @@ module GameRoomGames
           next
         end
         seen[key] = true
-        accepted << event
+        yield(event, index)
       end
+    end
+
+    def public_replay_result(state, accepted, history)
+      players = state.fetch(:players)
       leaders = unless state[:current_player]
         totals = players.to_h { |p| [p, total_score(state, p)] }
-        totals.keys.select { |p| totals[p] == totals.values.max }
+        score_sheet_leaders(players, totals)
       end
       Replay.new(players: players, current_player: state[:current_player], state: state, accepted_events: accepted,
         history: history, winner: leaders&.one? ? leaders.first : nil, draw: leaders && leaders.size > 1)
     end
+    private :initial_state, :reduce_public_events, :public_replay_result
 
     def available_scoring_categories(state, actor)
       sheet = state[:sheets][player_key(state, actor)]
@@ -127,12 +132,10 @@ module GameRoomGames
           browse_shortcut(key: "f", label: _("View unfilled categories"),
             prompt: _("Unfilled categories"), choices: missing)
         end
-        writable = same_user?(owner, replay.current_player) && state[:turn_rolls].to_i.positive?
+        writable = !replay.finished? && same_user?(owner, replay.current_player) && state[:turn_rolls].to_i.positive?
         shortcuts << GameShortcut.new(key: "b", kind: :grid_preview,
           label: _("Open the score sheet"), default_value: score_grid(state, owner, writable: writable))
       end
-      shortcuts = shortcuts.reject { |shortcut| shortcut.key == "space" } if state[:turn_rolls] == 3
-      shortcuts << announcement_shortcut(key: "space", label: _("read the dice"), message: dice_text(state)) if state[:turn_rolls] == 3
       shortcuts + [
         announcement_shortcut(key: "s", label: _("read the scores"), message: points.join("\n")),
         GameShortcut.new(key: "s", modifiers: [:shift], kind: :announcement,

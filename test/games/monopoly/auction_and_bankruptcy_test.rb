@@ -10,7 +10,9 @@ state = fresh.call
 state.update(phase: :property_decision)
 state[:positions]["Alice"] = 3
 history = []
-game.send(:apply_decline, state, { "id" => 1, "value" => "1000" }, "Alice", repo, history)
+status, start = game.action_for({"action"=>"decline"}, view.call(state), "Alice", context:ctx.call(1000))
+assert(status == :ok, "Could not start a timed auction")
+game.send(:apply_decline, state, { "id" => 1, "value" => start.events.first.value }, "Alice", repo, history)
 assert(state[:auction_deadline] == 1030 && state[:current_player] == "Bob", "Auction timer did not start")
 assert(history.last.text.start_with?("Auction begins:"), "Auction start is silent")
 assert(!game.automatic_action_due?(view.call(state), "Alice", context: ctx.call(1029)), "Early timeout")
@@ -24,6 +26,21 @@ timeout_event = { "id" => 3, "action" => "auction_timeout", "value" => late_plan
   assert(shortcut.kind == :number_input && shortcut.allowed_values.begin == 1, "B does not accept arbitrary bid")
 end
 state[:current_player] = "Bob"
+snapshot = Marshal.dump([state,history])
+[1030,1031].each do |now|
+  bid = {"action"=>"auction_bid","amount"=>37}
+  assert(game.action_for(bid, view.call(state), "Bob", context: ctx.call(now)).first == :auction_time_expired,
+    "A bid was admitted after the decision expired but before the owner's clock tick")
+  assert(game.action_for({"action"=>"auction_pass"},view.call(state),"Bob",context:ctx.call(now)).first == :auction_time_expired &&
+    game.legal_actions(view.call(state),"Bob",context:ctx.call(now)).empty?, "Expired choices were still actionable")
+  assert(!game.send(:apply_auction, state, {"id"=>2,"action"=>"auction_bid","value"=>"37|#{now}"}, "Bob", repo, history),
+    "A late bid in the confirmed history displaced the timeout")
+end
+%w[37|999 37|1025|1026 37|].each do |value|
+  assert(!game.send(:apply_auction, state, {"id"=>2,"action"=>"auction_bid","value"=>value}, "Bob", repo, history),
+    "An ambiguous or pre-turn timestamp was accepted")
+end
+assert(Marshal.dump([state,history]) == snapshot,"Refused late bid changed money, ownership or turn")
 status, plan = game.action_for({ "action" => "auction_bid", "amount" => "37" }, view.call(state), "Bob", context: ctx.call(1029))
 assert(status == :ok, "Custom amount refused")
 game.send(:apply_auction, state, { "id" => 2, "action" => "auction_bid", "value" => plan.events.first.value }, "Bob", repo, history)
@@ -98,4 +115,10 @@ events = [
 copies = Array.new(4) { game.replay(session, events, repo) }
 assert(copies.all? { |copy| copy.accepted_events.length == 5 && copy.state == copies.first.state && copy.history.map(&:text) == copies.first.history.map(&:text) }, "Auction replay diverges")
 assert(copies.first.state[:owners][3] == "Bob", "Replay did not award auction")
+legacy = events.map(&:dup)
+legacy[2]["value"]="37|1010" # Old clients used to accept a bid exactly at the deadline.
+legacy[3]["value"]="3|2|1020|1020"
+legacy[4]["value"]="1021"
+old=game.replay(session,legacy,repo)
+assert(old.accepted_events.size==5 && old.state[:owners][3]=="Bob","Reopening a previously settled sale changed its buyer")
 puts "Monopoly auction input, deadlines, stale/duplicate events, zero limit, bankruptcy and four-reader replay passed"

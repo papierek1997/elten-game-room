@@ -21,7 +21,7 @@ row = archive.put(game:game, table:{'owner'=>'Alice', 'name'=>'Saved dice'},
   repository:source_repository, now:100)
 assert(row.fetch('events').length == 2, 'Normal dice archive fixture did not contain its ante and accepted roll')
 
-cases = [[nil, nil], ['game_time', 1], ['__server_random', true],
+cases = [[nil, nil], ['game_time', 1], ['__server_random', true], ['__archive_replay', true],
   ['__server_pool', {'operation'=>'take'}], ['__payload', {'action'=>'roll'}],
   ['__game_time', 9000], ['__clock_offset', []], ['unknown_field', 'extra']]
 

@@ -108,6 +108,7 @@ assert(failed_room.records.none? { |row| row.packet['kind'] == 'game_action' }, 
 recovery = NativeRoomHarness.new(users: %w[Alice Bob])
 recovery.start
 recover_session = recovery.session.dup
+recovery.write('Alice', [GameRoomGames::EventCommand.new(action: 'tick', value: 'unrelated')])
 recovery.broker.automatic_delivery = false
 recovery.view('Bob').fail_next_push = :after
 begin
@@ -123,6 +124,9 @@ recovery.start
 recovery.repositories['Bob'].session_for_table(recovery.table, force: true)
 assert(recovery_room.recovered_moves.one?, 'The read did not confirm the uncertain move')
 assert(recovery_room.records.any? { |row| row.packet['kind'] == 'game_action' }, 'Compaction erased unconsumed recovery evidence')
+assert_equal([], recovery_store.consume_recovered_game_events(recovery.session))
+assert(recovery_room.records.none? { |row| row.packet.dig('data', 'events', 0, 'value') == 'unrelated' },
+  'One unconsumed old receipt pinned unrelated past moves after a confirmed trim')
 recovered = recovery_store.consume_recovered_game_events(recover_session)
 assert(recovered.one? && recovered.first['value'] == 'uncertain', 'The existing recovery consumer lost its move')
 recovery_store.send(:records_for, recovery.table['__id'])

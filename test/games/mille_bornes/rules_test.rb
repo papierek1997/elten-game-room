@@ -2,6 +2,40 @@ require_relative "../../support/elten_array_shuffle"
 require_relative "../../support/mille_bornes"
 include MilleBornesTest
 
+test('ordinary native receipts validate only new rows; corrections and private perspectives never borrow those hands') do
+  f=Fixture.new(players:%w[Alice Bob],options:{'recycle_discard'=>true})
+  f.start
+  4.times do
+    r=f.replay;player=r.current_player
+    drawn=f.act(player,{'kind'=>'command','action'=>'draw'},before:r)
+    f.act(player,{'kind'=>'card','action'=>'discard','card'=>drawn.state[:hands][player].first},before:drawn)
+  end
+  repo=f.repository
+  repo.define_singleton_method(:replay_authentication_identity){self}
+  seal=->(rows){GameRoomSnapshot::EventLog.from_owned(Marshal.load(Marshal.dump(rows)))}
+  cold=f.replay
+  f.game.replay(f.session,seal.call(f.events.take(f.events.size-1)),repo)
+  log=seal.call(f.events);count=0
+  trace=TracePoint.new(:call){|e|count+=1 if e.self.equal?(f.game) && e.method_id==:apply_event}
+  fresh=trace.enable{f.game.replay(f.session,log,repo)}
+  equal(cold,fresh,'native append changed scoring or hands')
+  equal(cold.session_identity,fresh.session_identity,'lost exact session identity needed for a reaction')
+  equal(1,count,'revalidated old moves when appending one discard')
+  fresh.state[:hands]['Alice'].clear
+  equal(cold,trace.enable{f.game.replay(f.session,log,repo)},'mutable hand escaped')
+  equal(1,count,'replayed the unchanged stack')
+  changed=f.events.map.with_index{|e,i|i==1 ? e.merge('actor'=>'intruder') : e}
+  equal(f.game.class.new.replay(f.session,changed,repo),f.game.replay(f.session,seal.call(changed),repo),'ignored changed author in prefix')
+  other=f.session.merge('id'=>33)
+  equal(33,f.game.replay(other,log,repo).session_identity,'returned stale table identity')
+  %w[Alice Bob].each do |viewer|
+    private_session=f.session.merge('__private_cards'=>1,'__private_viewer'=>viewer)
+    result=f.game.replay(private_session,log,repo)
+    assert(result.state[:private_viewer]==viewer && result.state[:private_cards] && result.state[:hands].values.all?(&:empty?),
+      'ordinary public cards reached a private session or the viewer changed')
+  end
+end
+
 test("standard deck, explicit draw, determinism and rejected events") do
   fixture = Fixture.new
   game = fixture.game

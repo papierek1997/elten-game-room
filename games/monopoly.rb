@@ -140,15 +140,17 @@ module GameRoomGames
       @monopoly_replay_cache ||= GameRoomReplayCache.new
       state, positions, history = @monopoly_replay_cache.reduce(input, context: :monopoly,
         identities: [repository, GameRoomLocalization.cache_token]) do |previous, prefix|
-        previous ||= [initial_state(input.players, options_from_json(input.session["options"])), [], [starting_history(input.players)]]
-        state, previous_positions, previous_history = previous
-        state, positions, history = reduce_monopoly_events(state, previous_positions.dup, previous_history.dup,
-          input.events.drop(prefix), input.session, input, offset: prefix)
-        [state, GameRoomSnapshot::Log.from_owned(positions, previous: previous_positions),
-          GameRoomSnapshot::Log.from_owned(history, previous: previous_history)]
+        state, old_positions, old_history = previous
+        state ||= initial_state(input.players, options_from_json(input.session["options"]))
+        positions = GameRoomSnapshot::Log.appending(old_positions)
+        history = GameRoomSnapshot::HistoryLog.appending(old_history)
+        history << starting_history(input.players) unless previous
+        reduce_monopoly_events(state, positions, history, input.events.drop(prefix), input.session, input, offset: prefix)
+        [state, positions.finish, history.finish]
       end
-      accepted = GameRoomSnapshot::Log.from_sealed(positions.map { |position| input.events.fetch(position) }, bytes: input.retained_bytes)
-      monopoly_replay_result(state, input.players, accepted, history, session)
+      accepted = input.accepted_rows(positions)
+      readonly = events.is_a?(GameRoomSnapshot::Log) && events.frozen?
+      monopoly_replay_result(state, input.players, accepted, history, session, readonly: readonly)
     end
 
     def active_actors(replay)
@@ -170,8 +172,7 @@ module GameRoomGames
       return true if same_user?(actor, replay.current_player) && unaffordable_purchase?(state)
       return false if !same_user?(actor, replay.players.first)
       return true if unavoidable_bankruptcy?(state)
-      state[:phase] == :auction &&
-        state[:auction_deadline].to_i > 0 && context&.now != nil && context.now.to_i >= state[:auction_deadline].to_i
+      state[:phase] == :auction && auction_time_expired?(state, context&.now)
     end
 
     def automatic_action(replay, actor, context: nil)
@@ -203,6 +204,7 @@ module GameRoomGames
         actions.concat(trade_actions(state, player)) if include_trade_offers
         actions << { "kind" => "command", "action" => "bankrupt" } if state[:cash][player] < 0
       when :auction
+        return [] if auction_time_expired?(state, context&.now)
         amount = state[:auction_bid].to_i + auction_increment(state)
         actions << { "kind" => "command", "action" => "auction_bid", "amount" => amount } if state[:cash][player] >= amount
         actions << { "kind" => "command", "action" => "auction_pass" }
@@ -230,11 +232,7 @@ module GameRoomGames
         return [:ok, event_plan("auction_timeout", value)]
       end
       return [:not_your_turn, nil] if !same_user?(state[:current_player], actor)
-      if action == "auction_bid"
-        amount = Integer(selection["amount"].to_s, 10)
-        return [:invalid_auction_bid, nil] if state[:phase] != :auction || amount <= state[:auction_bid] || amount > state[:cash][player_key(state, actor)]
-        return [:ok, event_plan(action, "#{amount}|#{auction_action_time(context, state)}")]
-      end
+      return auction_decision(action, selection, state, actor, context) if %w[auction_bid auction_pass].include?(action)
       if action == "trade_offer"
         return [:invalid, nil] if ![:awaiting_roll, :turn_complete].include?(state[:phase])
         value = selection["offer"].to_s
@@ -276,19 +274,14 @@ module GameRoomGames
       end
       legal = legal_actions(replay, actor, context: context, include_trade_offers: false)
       candidate = legal.find do |item|
-        item["action"] == action && (selection["property"].to_s.empty? || item["property"].to_s == selection["property"].to_s) &&
-          (action != "auction_bid" || item["amount"].to_i == selection["amount"].to_i) &&
-          (action != "trade_offer" || item["offer"].to_s == selection["offer"].to_s)
+        item["action"] == action && (selection["property"].to_s.empty? || item["property"].to_s == selection["property"].to_s)
       end
       return [:invalid, nil] if candidate == nil
       value = if %w[build sell mortgage unmortgage].include?(action)
         candidate["property"].to_s
-      elsif action == "auction_bid"
-        candidate["amount"].to_i.to_s
-      elsif action == "trade_offer"
-        candidate["offer"].to_s
-      elsif %w[decline auction_pass].include?(action)
-        auction_action_time(context, state).to_s
+      elsif action == "decline"
+        stamp = auction_action_time(context, state)
+        state[:options]["auction_unsold"] && state[:options]["auction_decision_time"].to_i.positive? ? "#{stamp}|timed" : stamp.to_s
       else ""
       end
       [:ok, event_plan(action, value)]
@@ -305,11 +298,11 @@ module GameRoomGames
       false
     end
 
-    def monopoly_replay_result(state, players, accepted, history, session)
+    def monopoly_replay_result(state, players, accepted, history, session, readonly: false)
       GameRoomSessionClock.attach(state, session)
       Replay.new(board: state[:board], players: players, current_player: state[:current_player], winner: state[:winner],
         draw: false, accepted_events: accepted,
-        history: Array.new(GameRoomSnapshot::Log.from_owned(history)), state: state)
+        history: readonly ? history : Array.new(GameRoomSnapshot::Log.from_owned(history)), state: state)
     end
 
     def reduce_monopoly_events(state, positions, history, events, session, repository, offset: 0)

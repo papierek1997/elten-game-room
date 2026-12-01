@@ -27,6 +27,23 @@ events.finish; channel.tick
 assert(session.reliable_sent == [[data, %w[Bob Watcher]]], 'reliable routing')
 assert(!channel.send_event('x' * 1201), 'oversize reliable packet')
 
+# The media session can remain connected after a person leaves the table.
+# Hold the actual dispatch worker across that change, not just the UI preflight.
+channel.required_members = %w[Bob]
+assert(channel.send_event(data), 'optional observer fixture was not admitted')
+members.delete('Watcher')
+events.finish; channel.tick
+assert(session.reliable_sent.last == [data, %w[Bob]], 'departed observer still received a queued reliable event')
+count = session.reliable_sent.length
+assert(channel.send_event(data), 'required player fixture was not admitted')
+members.delete('Bob')
+events.finish; channel.tick
+assert(session.reliable_sent.length == count && !events.operation, 'missing required player was counted as a successful send')
+members << 'Bob'
+channel.tick; events.finish; channel.tick
+assert(session.reliable_sent.length == count + 1 && session.reliable_sent.last == [data, %w[Bob]], 'did not send exactly once after the required player returned')
+members << 'Watcher'
+
 # A failing old send cannot close an already replaced endpoint.
 channel.send_event(packet.call(5)); channel.tick
 session.reliable_error = true

@@ -11,7 +11,7 @@
           "cs": "Mexican Train je pro dva až osm hráčů. Přikládáte domino do několika řad zvaných vlaky. Snažíš se co nejrychleji zbavit kamenů, protože zbytek na konci kola přináší trestné body."
         },
         {
-          "cs": "Hraje se více kol. Kdo nasbírá alespoň sto bodů, vypadne; vítězí poslední hráč ve hře."
+          "cs": "Hraje se více kol. Kdo dosáhne stanoveného limitu bodů (ve výchozím nastavení 100), vypadne. Vyhrává poslední hráč ve hře."
         }
       ]
     },
@@ -163,7 +163,7 @@
           "cs": "- Kámen 0–0 má vždy hodnotu deset bodů."
         },
         {
-          "cs": "Po sečtení vypadnou hráči s alespoň sto body. Poslední zbývající vyhraje. Dosáhnou-li limitu současně všichni dosud hrající, rozhodne nejnižší skóre; při shodě se o vítězství dělí. Výsledky přečte S."
+          "cs": "Po sečtení vypadnou hráči, kteří dosáhli bodového limitu. Poslední zbývající vyhraje. Dosáhnou-li limitu současně všichni dosud hrající, rozhodne nejnižší skóre; při shodě se o vítězství dělí. Výsledky přečte S."
         }
       ]
     },

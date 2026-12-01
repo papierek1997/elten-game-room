@@ -202,12 +202,9 @@ module GameRoomTraining
           draws += 1
           elo.record(names[0], names[1], 0.5) if names.length == 2
         else
-          winner_index = players.index { |player| GameRoomParticipants.same?(player, result.winner) }
-          winner_name = winner_index == nil ? result.winner.to_s : names[winner_index]
-          wins[winner_name] += 1
-          if names.length == 2
-            elo.record(names[0], names[1], winner_index == 0 ? 1.0 : 0.0)
-          end
+          indices = winning_seats(result)
+          indices.map { |index| names.fetch(index) }.uniq.each { |name| wins[name] += 1 }
+          elo.record(names[0], names[1], indices.first.zero? ? 1.0 : 0.0) if names.length == 2 && indices.one?
         end
       end
       TournamentReport.new(
@@ -218,6 +215,20 @@ module GameRoomTraining
         matches: results.length,
         results: results
       )
+    end
+
+    private
+
+    def winning_seats(result)
+      players = result.players
+      individual = players.index { |player| GameRoomParticipants.same?(player, result.winner) }
+      return [individual] if individual
+
+      teams = @game.team_assignment(@options || {}, players: players)
+      unless teams && teams.valid? && teams.team_ids.include?(result.winner)
+        raise ArgumentError, "Match winner does not identify a competitor or team: #{result.winner.inspect}"
+      end
+      teams.members_for(result.winner).map { |player| players.index(player) }
     end
   end
 end

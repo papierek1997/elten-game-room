@@ -96,7 +96,6 @@ begin
     withdraw:-> { withdrawn += 1; true }, confirm_withdraw:-> { withdrawal_prompts += 1; true },
     confirm_publish:-> { publish_prompts += 1; true }, notify:->(_message) {}).wait
   assert(result.values == {'locator_sound'=>'bright', 'public_rankings'=>true,
-    'unlocked_difficulty'=>'hard', 'unlocked_account'=>'',
     'private_records_in_history'=>true, 'mouse_input'=>false} && result.publish_saved,
     'Darts settings did not return the opt-in and saved-record publication choice')
   assert(withdrawn == 1 && withdrawal_prompts == 1 && publish_prompts == 1,

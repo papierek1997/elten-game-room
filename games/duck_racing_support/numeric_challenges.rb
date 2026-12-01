@@ -21,11 +21,14 @@ module GameRoomDuckRacing
       "numbered_balls" => [2, 2, 60_000]
     }.transform_values(&:freeze).freeze
     ANSWER_TYPES = %w[copy_number arithmetic race_question].freeze
+    ROLL_TYPES = %w[dice_duel risky_dice].freeze
     TURN_TYPES = %w[dice_duel blackjack risky_dice numbered_balls].freeze
     ATTEMPT_TURN_TYPES = %w[blackjack risky_dice].freeze
     ACTION_KINDS = %w[choose roll hit stand save answer take].to_h { |name| [name, name.to_sym] }.freeze
     ACTION_KEYS = %w[kind value press_id repeat].freeze
     CHOICES = %w[rock paper scissors].freeze
+    FIRST_RISKY_ROLL = %w[roll].freeze
+    RISKY_ROLL_OR_SAVE = %w[roll save].freeze
     BALL_VALUES = [-10, -7, -3, -2, -1, 1, 2, 3, 7, 10].freeze
     DICE_SIDES = [3, 6, 10, 12].freeze
     BLACKJACK_CARDS = (0...52).to_a.freeze
@@ -104,7 +107,7 @@ module GameRoomDuckRacing
     # adapter must not assign a new identity to keyboard autorepeat or retries.
     # Syntax errors and illegal actions do not consume an attempt or RNG value.
     # A validly written but incorrect answer is an accepted attempt.
-    def submit(state, seat:, action:, now_ms:)
+    def submit(state, seat:, action:, now_ms:, roll_seed: nil)
       return false unless time?(now_ms) && !state.fetch(:finished)
       player = state.fetch(:players)[seat]
       return false unless player && !player[:done] && now_ms >= player[:last_input_ms] &&
@@ -116,6 +119,10 @@ module GameRoomDuckRacing
       input = normalize_action(action)
       return false unless input && input[:press_id] > player[:last_press_id]
       return false unless permitted_action?(state, seat, player, input)
+      unless roll_seed.nil?
+        return false unless input[:kind] == :roll && valid_roll_seed?(state, roll_seed)
+        player[:random] = Random.new(roll_seed)
+      end
 
       state[:notices] = []
       player[:last_press_id] = input[:press_id]
@@ -158,8 +165,19 @@ module GameRoomDuckRacing
 
     # Advance only explicit deadlines. A late poll settles the recorded
     # deadline, not its delivery time; repeated calls cannot repeat a roll.
-    def expire(state, now_ms:)
-      return false unless time?(now_ms) && !state.fetch(:finished) && now_ms >= state.fetch(:deadline_ms)
+    def expiry_due?(state, now_ms:)
+      time?(now_ms) && !state.fetch(:finished) && now_ms >= state.fetch(:deadline_ms)
+    end
+
+    def expire(state, now_ms:, roll_seed: nil)
+      return false unless expiry_due?(state, now_ms: now_ms)
+      unless roll_seed.nil?
+        return false unless valid_roll_seed?(state, roll_seed)
+        # A late delivery may close more than one seat's turn. Keep independent
+        # streams in seat order, and install them only after accepting the deadline.
+        random = Random.new(roll_seed)
+        state[:participants].each { |seat| state[:players].fetch(seat)[:random] = Random.new(random.rand(1 << 128)) }
+      end
 
       state[:notices] = []
       if TURN_TYPES.include?(state[:type])
@@ -206,6 +224,9 @@ module GameRoomDuckRacing
         ready: state[:players].transform_values { |player| player[:done] }
       }
       view[:question] = duplicate(state[:question]) if state.key?(:question)
+      # Die modifiers are visible on the race board; do not expose another
+      # player's pending result, random stream or future rolls.
+      view[:die_sides] = state[:dice].transform_values { |die| die.fetch(:die_sides) } if state[:type] == "risky_dice"
       # The input announces the required width and submits on the final digit.
       # This is an agreed public hint, including in Guess the number.
       view[:answer_digits] = state[:answer].to_s.length if state.key?(:answer)
@@ -228,6 +249,7 @@ module GameRoomDuckRacing
       end
       if state[:players].key?(viewer)
         view[:own] = player_view(state[:players].fetch(viewer))
+        view[:own][:roll_choices] = risky_moves(view[:own]) if state[:type] == 'risky_dice'
         view[:own][:die] = state[:dice].fetch(viewer).dup if state.key?(:dice)
         if state[:type] == "guess_number" && !state[:finished]
           # Even the guessing player receives only higher/lower feedback.
@@ -251,6 +273,11 @@ module GameRoomDuckRacing
       value.is_a?(Integer) && value >= 0
     end
     private_class_method :time?
+
+    def valid_roll_seed?(state, seed)
+      ROLL_TYPES.include?(state[:type]) && seed.is_a?(Integer) && seed.between?(0, (1 << 128) - 1)
+    end
+    private_class_method :valid_roll_seed?
 
     def normalize_action(action)
       return nil unless action.is_a?(Hash) && action.keys.all? { |key| ACTION_KEYS.include?(key.to_s) }
@@ -280,6 +307,11 @@ module GameRoomDuckRacing
     end
     private_class_method :integer_answer
 
+    def risky_moves(player)
+      player.fetch(:rolls).empty? ? FIRST_RISKY_ROLL : RISKY_ROLL_OR_SAVE
+    end
+    private_class_method :risky_moves
+
     def permitted_action?(state, seat, player, input)
       kind = input[:kind]
       case state[:type]
@@ -290,7 +322,7 @@ module GameRoomDuckRacing
       when "blackjack"
         !input.key?(:value) && (kind == :stand || (kind == :hit && !player[:deck].empty?))
       when "risky_dice"
-        !input.key?(:value) && (kind == :roll || (kind == :save && !player[:rolls].empty?))
+        !input.key?(:value) && risky_moves(player).include?(kind.to_s)
       when "guess_number", *ANSWER_TYPES
         return false unless kind == :answer
         value = integer_answer(input[:value])

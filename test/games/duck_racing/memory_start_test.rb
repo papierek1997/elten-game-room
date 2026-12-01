@@ -69,7 +69,7 @@ class DuckMemoryStartTest
       program: -> { @program }, viewer: -> { 'Alice' }, client: -> { @copies['Alice'][:client] },
       surface_state: -> { {} }, clock: -> { @program.now_ms / 1000.0 }, covered: -> { false },
       speech: ->(text) { messages << text }, trace: ->(*_args, **_options) {},
-      history_changed: ->(*_args) {}, session_changed: -> {})
+      session_changed: -> {})
     presenter.process_new_events(h.replay, session: h.session)
     messages.clear
     press(second, 0x0D)

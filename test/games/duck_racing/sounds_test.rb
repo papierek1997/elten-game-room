@@ -49,7 +49,7 @@ class DuckSoundsTest
     GameRoomEventPresenter.new(game: -> { harness.game }, repository: -> { harness.repository },
       program: -> { @program }, viewer: -> { viewer }, client: -> { nil }, surface_state: -> { {} },
       clock: -> { @program.now_ms / 1000.0 }, covered: -> { @covered }, speech: ->(_text) {},
-      trace: ->(*_args, **_options) {}, history_changed: ->(*_args) {}, session_changed: -> {})
+      trace: ->(*_args, **_options) {}, session_changed: -> {})
   end
 
   def emit(presenter, harness, replay = harness.replay)

@@ -16,14 +16,19 @@ Dir.mktmpdir('quiz-null-storage-') do |directory|
   runtime.define_singleton_method(:data_dir) { directory }
   drafts = Q::Drafts.new(runtime, user: 'guest', current_user: -> { 'guest' })
   path = runtime.data_path(Q::Drafts::FILE)
+  writes = 0
+  writer = runtime.method(:write_binary_file)
+  runtime.define_singleton_method(:write_binary_file) { |file, data| writes += 1; writer.call(file,data) }
+  assert(drafts.list.empty? && !drafts.delivered?('missing') && !File.exist?(path), 'Viewing an empty library created a file')
   value = Q::Model.new_draft('set').merge('title' => nil, 'language' => nil, 'description' => nil,
     'snapshot' => SecureRandom.uuid, 'resource_id' => 9, 'resource_name' => 'saved-name', 'opaque' => {'a' => nil})
   value['items'] << Q::Model.new_question.merge('prompt' => nil, 'category' => nil, 'source' => nil,
     'note' => nil, 'choices' => [nil, '  untrimmed  ', nil, ''], 'correct_index' => 3)
   root = {'version' => 1, 'accounts' => {'guest' => {'drafts' => {value['id'] => value}, 'delivered' => []}}}
-  bytes = JSON.generate(root)
+  bytes = JSON.pretty_generate(root) + "\r\n"
   File.binwrite(path, bytes)
   listed = drafts.list.fetch(0)
+  assert(!drafts.delivered?('missing') && writes.zero?, 'Checking drafts or a receipt wrote to disk')
   assert(File.binread(path) == bytes.b, 'Native read rewrote nullable recovery bytes')
   assert(Q::Model.draft(listed) == Q::Model.draft(value), 'Recovery changed canonical content')
   assert(%w[title language description].all? { |key| listed[key] == '' }, 'Draft nulls are not empty UI text')

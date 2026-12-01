@@ -17,7 +17,7 @@ identity=layout.voice_button.object_id
   [{'status'=>'none'},'Create voice conversation']
 ].each do |voice,label|
   room.table=room.table.merge('voice'=>voice)
-  screen.send(:apply_room_snapshot,layout.users,layout.history,replay,room,[])
+  screen.send(:apply_room_snapshot,replay,room,[])
   assert(layout.voice_button.label==label,'A table-only update retained the previous voice action label')
   assert(layout.voice_button.object_id==identity,'A voice update replaced the existing button')
   assert(layout.form.fields[layout.form.index].equal?(layout.chat),'A voice update stole focus')

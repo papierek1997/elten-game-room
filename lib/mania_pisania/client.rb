@@ -162,7 +162,8 @@ module GameRoomTyping
       private_source = private_source.merge('id' => @restored_private_data['text_id']) if private_source
       shared ||= private_source
       @shared_text_parts = nil if shared
-      selected = TextSelection.resolve(options, @library) if !shared && TextSelection.descriptor(options)
+      document = nil
+      selected = TextSelection.resolve(options, @library) { |verified| document = verified } if !shared && TextSelection.descriptor(options)
       if selected
         shared = selected
       elsif !shared && options['variant'] == 'free' && TextSelection.descriptor(options)
@@ -181,10 +182,11 @@ module GameRoomTyping
         text = @library.fetch(text_id)
         cancelled = true
       end
-      @translator = LibLouis.discover(program: @program) if options['input'] != 'keyboard'
+      @translator ||= LibLouis.discover(program: @program) if options['input'] != 'keyboard'
       progress = replay.players.length == 1 ? @library.progress_for(text_id).slice('position') : {}
-      if text && progress['position'].to_i >= Document.new(text['text']).tokens.length
-        progress = {}
+      if text && options['variant'] == 'free'
+        document ||= Document.new(text.fetch('text'))
+        progress = {} if progress['position'].to_i >= document.tokens.length
       end
       @round = replay.state[:round]
       @focus_round = @round
@@ -193,11 +195,11 @@ module GameRoomTyping
         @music = SurvivalMusic.new(@program, difficulty: options.fetch('difficulty', 'easy'), settings: @settings)
       end
       @practice = Practice.new(options: options, word_bank: @word_bank, seed: replay.state[:seed],
-        multiplayer: replay.players.length > 1, text: text && text['text'], text_id: text_id,
+        multiplayer: replay.players.length > 1, text: document, text_id: text_id,
         progress: progress, translator: @translator, table: restored && restored['table'] != 'custom' ? restored['table'] : @settings['braille_table'], clock: @clock,
         recording_seconds: @music&.duration)
       @source_item = text && {'title' => text['title'], 'text' => text['text']}
-      restored ? @practice.restore(restored) : @practice.start
+      restored ? @practice.restore(restored, written_text: @restored_private_data&.[]('written_text')) : @practice.start
       @restored_round_loaded = true if restoring
       @practice.finish if cancelled
       synchronize_save_pause
@@ -324,8 +326,13 @@ module GameRoomTyping
       if replay.players.length == 1
         raise ArgumentError, _('Typing has not started.') unless @practice
         @checkpoint_vault ||= context.hidden_submissions
+        payload = {'format' => 1, 'checkpoint' => @practice.snapshot, 'source' => @source_item, 'text_id' => @practice.text_id}
+        if (written = @practice.completed_writing)
+          raise ArgumentError, _('The typing checkpoint is too large or invalid.') unless TextLibrary.valid_written_text?(written)
+          payload['written_text'] = written
+        end
         @checkpoint_vault.prepare(session_id: context.session_id, round_id: "mania-save:#{replay.state[:round]}",
-          user: @viewer, payload: {'format' => 1, 'checkpoint' => @practice.snapshot, 'source' => @source_item, 'text_id' => @practice.text_id})
+          user: @viewer, payload: payload)
       end
       @save_requested = true
       @checkpoint_error = false
@@ -367,6 +374,7 @@ module GameRoomTyping
       save, cancel = Button.new(_('Save')), Button.new(_('Cancel'))
       form = GameRoomUI::Form.new([table, speech, sounds, volume, echo, texts, save, cancel], program: @program, quiet: true)
       form.accept_button, form.cancel_button = save, cancel
+      saved = false
       texts.on(:press) { choose_text(select: false); texts.focus }
       save.on(:press) do
         translator = nil
@@ -386,6 +394,7 @@ module GameRoomTyping
             'music_volume' => 100 - volume.index, 'typing_echo' => Settings::ECHO_MODES.fetch(echo.index))
           @practice&.select_braille_table(value) if table_changed
           @music&.update_volume
+          saved = true
           form.resume
         rescue BrailleUnavailable, Fiddle::DLError => exception
           alert(_('Braille is unavailable: %{reason}') % {reason: GameRoomContent.utf8(exception.message)})
@@ -397,6 +406,7 @@ module GameRoomTyping
       end
       cancel.on(:press) { form.resume }
       form.wait
+      saved
     end
 
     def close
@@ -406,6 +416,8 @@ module GameRoomTyping
       detach_view
       @music&.close
       @music = nil
+      @translator&.close
+      @translator = nil
       save_progress
     end
 

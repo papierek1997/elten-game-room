@@ -52,7 +52,7 @@ ranked=T::StandingsRanking.calculate(units:%w[a b c],results:scores,points:T::St
   criteria:%w[difference scored head_to_head])
 assert_equal([1,2,3],ranked.map { |row|row['place'] },'No-award outcome made complete actual scores unavailable')
 missing=scores+[{'id'=>'a-c-return','participants'=>%w[a c],'winners'=>[],'scores'=>nil}]
-eligible=ranked.first(2)
+eligible=T::Standings.calculate(units:%w[a b c], results:missing, points:T::Standings::MATCH_POINTS).first(2)
 assert_equal(nil,T::StandingsRanking.send(:values,eligible,missing,T::Standings::MATCH_POINTS,'difference'),
   'A genuinely missing game score was treated as a zero contribution')
 puts 'PASS complete placement groups, forfeit-zero override, editable small scores and no-winner knockout settlement'

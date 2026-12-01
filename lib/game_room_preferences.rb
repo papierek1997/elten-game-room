@@ -128,8 +128,8 @@ module GameRoomPreferences
     end
   end
 
-  def lobby_announcement_enabled?(values, kind, game_id, game_ids)
-    settings = normalize(values, game_ids)
+  # Like game_room_settings, this receives the published, normalized snapshot.
+  def lobby_announcement_enabled?(settings, kind, game_id)
     key = case kind.to_s
     when "created" then "announce_table_created"
     when "joined" then "announce_player_joined"
@@ -141,7 +141,7 @@ module GameRoomPreferences
     settings["lobby_games"].include?(game_id.to_s)
   end
 
-  def sound_enabled?(values, name, game_ids = [])
+  def sound_enabled?(values, name)
     sound_volume(values, name) > 0
   end
 
@@ -156,22 +156,22 @@ module GameRoomPreferences
   def sound_volumes(values)
     source = values.is_a?(Hash) ? values : {}
     stored = source["sound_volumes"].is_a?(Hash) ? source["sound_volumes"] : {}
-    SOUND_GROUPS.to_h do |group|
-      fallback = source[LEGACY_SOUND_KEYS[group]] == false ? 0 : 100
-      level = stored.key?(group) ? stored[group] : fallback
-      begin
-        level = [[Integer(level), 0].max, 100].min
-      rescue ArgumentError, TypeError
-        level = fallback
-      end
-      [group, level]
-    end
+    SOUND_GROUPS.to_h { |group| [group, volume_level(source, stored, group)] }
   end
 
   def sound_volume(values, name)
-    levels = sound_volumes(values)
-    levels["all"] * levels[sound_group(name)] / 10_000.0
+    source = values.is_a?(Hash) ? values : {}
+    stored = source["sound_volumes"].is_a?(Hash) ? source["sound_volumes"] : {}
+    volume_level(source, stored, "all") * volume_level(source, stored, sound_group(name)) / 10_000.0
   end
+
+  def volume_level(source, stored, group)
+    fallback = source[LEGACY_SOUND_KEYS[group]] == false ? 0 : 100
+    Integer(stored.fetch(group, fallback)).clamp(0, 100)
+  rescue ArgumentError, TypeError
+    fallback
+  end
+  private_class_method :volume_level
 
   def hrtf_game?(values, game_id)
     values.is_a?(Hash) && values["hrtf_enabled"] == true && values["hrtf_games"].to_a.map(&:to_s).include?(game_id.to_s)

@@ -1,5 +1,6 @@
 require_relative "base"
 require_relative "base/round_tournament"
+require_relative "public_event_replay"
 require_relative "../lib/game_bots"
 require_relative "../lib/dice_poker_strategy"
 require_relative "../lib/blackjack_auction"
@@ -15,6 +16,7 @@ module GameRoomGames
     include DicePokerPresentation
     include BlackjackAuction
     include RoundTournament
+    include PublicEventReplay
     GameRoomServerRandom.register("dice_poker", ["roll"])
 
     def id; "dice_poker"; end
@@ -55,15 +57,17 @@ module GameRoomGames
       nil
     end
 
-    def replay(session, events, repository)
-      players = repository.players_for(session)
+    def initial_public_replay_state(players, session)
       state = {players: players, options: options_from_json(session["options"]), round: 1, turn: 0,
         dice: Array.new(5), rolls: 0, hands: {}, budget: nil,
         current_player: players.first, winner: nil, draw: false, phase: :awaiting_ante}
       state.merge!(chips: players.to_h { |p| [p,state[:options]["starting_chips"]] }, eliminated: [], pot: 0)
       enable_round_tournament(state, session)
-      accepted, history, seen = [], [starting_history(players)], {}
-      events.each do |event|
+      state
+    end
+
+    def reduce_public_events(state, events, repository, session, seen, history)
+      events.each_with_index do |event, index|
         break if state[:phase] == :finished
         event_id = repository.event_id(event)
         next if seen[event_id]
@@ -73,12 +77,11 @@ module GameRoomGames
           next unless same_user?(repository.actor_of(event, session), state[:current_player])
           next unless apply_event(state, event, event_id, history)
         end
-        accepted << event
         seen[event_id] = true
+        yield event, index
       end
-      Replay.new(players: players, current_player: state[:current_player], state: state, board: nil,
-        winner: state[:winner], draw: state[:draw], history: history, accepted_events: accepted)
     end
+    private :initial_public_replay_state, :reduce_public_events
 
     def legal_actions(replay, actor, context: nil)
       return [] if replay.finished? || !same_user?(replay.current_player, actor)
@@ -255,9 +258,7 @@ module GameRoomGames
         contenders = tournament_remaining_players(state)
         best = contenders.map { |player| state[:chips].fetch(player) }.max
         winners = contenders.select { |player| state[:chips][player] == best }
-        record_tournament_winners(state, winners)
-        state.merge!(phase: :finished, current_player: nil, winner: winners.one? ? winners.first : nil, draw: !winners.one?)
-        history << result_history(event_id:event_id,winner:state[:winner],draw:state[:draw])
+        finish_round_match(state, winners, event_id, history)
       else
         state.delete(:auction)
         state.merge!(phase: :awaiting_ante,round:state[:round]+1,hands:{},budget:nil,dice:Array.new(5),rolls:0,turn:0,current_player:state[:players].first)

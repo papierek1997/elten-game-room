@@ -99,6 +99,7 @@ module GameRoomAudioBall
       changed = !@replay || @replay.state.values_at(:rally, :server) != replay.state.values_at(:rally, :server)
       @replay, @players = replay, replay.players
       @teams=@game.team_assignment(replay.state[:options],players:@players)&.seats || [0,1]
+      @current_service = service_for(replay)
       @side = @players.index { |player| player.to_s.casecmp?(viewer.to_s) }
       @side = nil if bot_seat?(viewer)
       @required = @players.reject { |player| bot_seat?(player) || player.to_s.casecmp?(@viewer) }
@@ -125,8 +126,19 @@ module GameRoomAudioBall
       side = seat && @teams[seat]
       preview = point_state.goal_preview if point_state.goal_preview && point_state.goal_preview[:rally] == before.state[:rally] &&
         point_state.goal_preview[:winner] == result[:winner]
+      goal_at = preview && preview[:at]
+      if !goal_at && result[:reason] == 'wrong_turn'
+        # A durable result can arrive before its peer preview, even for an
+        # observer. Use the same goal/point pair recorded by the normal path.
+        goal_at = @clock.call
+        @audio.goal(viewer: side, winner: result[:winner], reason: 'wrong_turn')
+      end
       @audio.point(result[:scores], sets: after.state[:sets], set_finished: result[:set_finished],
-        winner: result[:winner], viewer: side, finished: after.finished?, goal_at: preview && preview[:at])
+        winner: result[:winner], viewer: side, finished: after.finished?, goal_at: goal_at) do
+        # Audio asks only for an observer's set/match result. This is display
+        # context, not a new field in the durable point or replay format.
+        @game.score_labels(after.state[:options], after.players).fetch(result[:winner]) if after.players.size == 4
+      end
       rally_state.ready_at = point_ready_at(result)
       @ready_deadline_created_at = @clock.call
       point_state.goal_preview = nil
@@ -184,8 +196,7 @@ module GameRoomAudioBall
       tick
       now = @clock.call
       synchronize_epoch
-      receive_packets(now)
-      receive_events
+      receive_frame_messages(now)
       check_connection(now)
       healthy = healthy?(now)
       active = !session_paused? && healthy && local_ready?(now)
@@ -283,6 +294,7 @@ module GameRoomAudioBall
       rally_state.engine = server == nil ? nil : Engine.new(level: @replay.state[:options]['difficulty'], server: server,teams:@teams)
       rally_state.snapshot = rally_state.engine&.snapshot
       presentation_state.observer_synced = false
+      presentation_state.observer_cue_until = nil
       presentation_state.observer_audio_floor = @last_audio_transition = nil
       bot_sides = host? ? @players.each_index.select { |side| bot_seat?(@players[side]) } : []
       @controlled = ([@side].compact + bot_sides).uniq
@@ -351,6 +363,22 @@ module GameRoomAudioBall
       end
     end
 
+    def receive_frame_messages(now)
+      last = rally_state.last_frame
+      if !host? && @side.nil? && presentation_state.observer_synced && !rally_state.paused &&
+          last && (now - last).between?(0, 5 * SEND_INTERVAL)
+        # Already following this rally: a newer position must not swallow a
+        # reliable prepare/defence queued in the same short display interval.
+        receive_events
+        receive_packets(now)
+      else
+        # Joining or catching up: establish the current position first. Do
+        # not play the server's earlier actions as new spectator feedback.
+        receive_packets(now)
+        receive_events
+      end
+    end
+
     def receive_events
       return unless rally_state.engine
       @channel.take_events.each do |sender, packet|
@@ -394,7 +422,7 @@ module GameRoomAudioBall
         end
         if data['action'] == 'point'
           next false if data['turn'] > rally_state.engine.turn
-          preview_goal(data['side']) if !host? && rally_state.engine.turn == data['turn'] && rally_state.engine.goal == data['side']
+          preview_goal(data['side'], reason: data['reason']) if !host? && rally_state.engine.turn == data['turn'] && rally_state.engine.goal == data['side']
           next true
         end
         if data['turn'] <= rally_state.engine.turn
@@ -421,7 +449,12 @@ module GameRoomAudioBall
       case data['action']
       when 'wrong_press','wrong_turn'
         return false unless @players.length==4
-      when 'prepare', 'point'
+      when 'point'
+        if data.key?('reason')
+          return false unless @players.length == 4 && data['reason'] == 'wrong_turn'
+          keys << 'reason'
+        end
+      when 'prepare'
       when 'hit', 'defend'
         return false unless Engine::SHOTS.include?(data['shot'])
         keys << 'shot'
@@ -592,18 +625,21 @@ module GameRoomAudioBall
           peer.body['turn'] == rally_state.engine.turn && peer.body['goal'] == rally_state.engine.goal
       end
       point_state.pending_point = "#{@replay.state[:rally]}:#{rally_state.engine.goal}"
-      point_state.pending_point += ':timeout' if point_state.point_reason == 'timeout'
+      reason = rally_state.engine.fault.nil? ? point_state.point_reason : 'wrong_turn'
+      point_state.pending_point += ":#{reason}" if %w[timeout wrong_turn].include?(reason)
       # Only the owner, after every human agrees, confirms the goal sound.
       # Scores and match results still wait for the accepted LiveSessions event.
-      preview_goal(rally_state.engine.goal)
-      emit_event('action' => 'point', 'side' => rally_state.engine.goal, 'turn' => rally_state.engine.turn)
+      preview_goal(rally_state.engine.goal, reason: reason)
+      packet = {'action' => 'point', 'side' => rally_state.engine.goal, 'turn' => rally_state.engine.turn}
+      packet['reason'] = reason if reason == 'wrong_turn'
+      emit_event(packet)
     end
 
-    def preview_goal(winner)
+    def preview_goal(winner, reason:)
       return if point_state.goal_preview && point_state.goal_preview[:rally] == @replay.state[:rally]
       point_state.goal_preview = {rally: @replay.state[:rally], winner: winner, at: @clock.call}
       options = {viewer: @side && listening_side, winner: winner}
-      options[:reason] = 'wrong_turn' if rally_state.engine.snapshot['fault'] != nil
+      options[:reason] = 'wrong_turn' if reason == 'wrong_turn'
       @audio.goal(**options)
     end
 
@@ -622,6 +658,7 @@ module GameRoomAudioBall
       key = [@replay.state[:rally], data['turn'], data['action']]
       return if @last_audio_transition == key
       @last_audio_transition = key
+      presentation_state.observer_cue_until = @clock.call + SEND_INTERVAL if !host? && @side.nil?
       @audio.prepare(@teams[data['side']], viewer: listening_side) if data['action'] == 'prepare'
       @audio.stop_ball(@teams[data['side']], viewer: listening_side) if data['action'] == 'defend' && @audio.respond_to?(:stop_ball)
     end
@@ -631,6 +668,15 @@ module GameRoomAudioBall
       return false unless data['turn'] == rally_state.engine.turn && data['turn'] > presentation_state.observer_audio_floor.to_i && rally_state.engine.holder == data['side']
       (data['action'] == 'prepare' && rally_state.engine.phase == :prepared) ||
         (data['action'] == 'defend' && rally_state.engine.phase == :waiting)
+    end
+
+    # Service is durable match state. Prepare its identity when that state
+    # arrives; an audio frame must not repeatedly construct a seat rotation.
+    def service_for(replay)
+      server = replay.state[:server]
+      return if server.nil?
+      receiver = Rotation.seat(@teams, server, 1)
+      [replay.state[:set_number], replay.state[:scores].sum / 2, @players[server], @players[receiver]]
     end
 
     def announce_set
@@ -650,15 +696,13 @@ module GameRoomAudioBall
         presentation_state.announced_set = number
         @audio.announce_set(number) unless @single_point
       end
-      server = @replay.state[:server]
-      receiver = Rotation.seat(@teams, server, 1)
-      service = [number, @replay.state[:scores].sum / 2, @players[server], @players[receiver]]
-      return if @announced_service == service
+      service = @current_service
+      return if !service || @announced_service == service
       @announced_service = service
       template = @players.length == 2 ? _('%{player} serves.') : _('%{player} serves to %{receiver}.')
       text = GameRoomContent.utf8(template) % {
-        player: GameRoomContent.utf8(GameRoomParticipants.display_name(@players[server])),
-        receiver: GameRoomContent.utf8(GameRoomParticipants.display_name(@players[receiver]))}
+        player: GameRoomContent.utf8(GameRoomParticipants.display_name(service[2])),
+        receiver: GameRoomContent.utf8(GameRoomParticipants.display_name(service[3]))}
       if @audio.respond_to?(:announce)
         @audio.announce(text)
       else
@@ -669,6 +713,11 @@ module GameRoomAudioBall
     def present
       return unless rally_state.snapshot
       @surface.present(rally_state.snapshot, pause_status) if @surface
+      # When prepare and shot arrived together, give a spectator's one-shot
+      # one network frame before the flight cuts it off. Never delay physics,
+      # scores, a pause, or either player's input or audio.
+      return if !rally_state.paused && rally_state.snapshot['phase'] == 'flying' &&
+        presentation_state.observer_cue_until && @clock.call < presentation_state.observer_cue_until
       @audio.update(rally_state.snapshot, viewer: listening_side, paused: rally_state.paused)
     end
 

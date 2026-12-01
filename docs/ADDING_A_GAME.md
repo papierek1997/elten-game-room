@@ -181,6 +181,21 @@ Set `supports_bots?`, expose the full list of legal actions and register a
 strategy. A bot may use heuristics or search, but the selected action must
 go back through the ordinary `action_for`; the strategy must not append events itself.
 
+If a heuristic repeats an expensive calculation on the unchanged position for
+each legal move, it can supply `bot_decision_scorer(replay, actor, context:)`.
+Return a callable taking one candidate; keep its shared calculation local to
+that one decision (see Go after a pass). Do not carry it to the next turn or
+viewer. Compare choices on identical positions and count repeated work before
+adopting the hook; most games only need `bot_action_score`.
+
+The bot's waiting time is separate from permission to write a move. If its
+delay key is expensive and depends **only** on the confirmed snapshot, opt
+into `cache_bot_delay_revision?` (as in UNO). A new snapshot must recompute
+it, even if the same player still has the turn. Leave this off for a key that
+can change on a quiet table, as in Duck Racing challenges. Test an unchanged
+wait, a real move and the configured delay; never reuse this key to confirm
+that a move was accepted.
+
 Games retain `session_runner? == true`: the shared `GameRoomSessionRunner`
 plans durable actions, checks freshness and writes the decision. Realtime
 clients own their separate physics, input and bot loop, while the shared runner
@@ -215,9 +230,12 @@ contract. Use `tournament_result_from_public_winners` when the game publicly
 names winning people; that helper requires complete confirmed teams. TileGame
 is a current example. Do not guess results from arbitrary private state fields.
 
-New bindings use result policy v8. Existing v1-v7 bindings retain their earlier
-hooks and exact exports, even if unfinished. Do not alter those historical
-hooks or silently upgrade stored match identities to repair a new result.
+New bindings use result policy v9. Its `tournament_shared_leaders_result`
+delegates to the v8 winning-unit hook unless the game distinguishes a tie
+for first from a tie among everyone. In that case explicitly return the
+confirmed leaders; do not reward players who finished behind them.
+Existing v1-v8 bindings retain their original hooks and exact exports, even
+if unfinished. Never silently upgrade a stored match to repair a new result.
 Numeric small points remain a separate opt-in `tournament_small_point_policy`;
 finishing places alone do not enable them. Test actual completed accepted
 histories, shared winners, a full draw, teams, standings and the relevant
@@ -228,6 +246,14 @@ not one per teammate or the sum of repeated team totals. Count all accepted
 sets when the public scoreboard resets between sets; preserve the game's
 ordinary displayed score and personal statistics. The realtime regression in
 `test/tournaments/realtime_small_scores_test.rb` covers both sports and layouts.
+
+In a `DealtCardGame`, call `remember_scored_deal` from the reducer **after**
+all players' points and bonuses are settled. In a private deal this may be the
+accepted disclosure, not the last card played. A passed, unscored deal must not
+replace a checkpoint. Preserve that snapshot while points start changing in
+the next hand. Use the game's own score direction; if it uses exact fractions
+internally, convert only at the tournament boundary and preserve ties.
+See [settled-deal regressions](../test/tournaments/dealt_game_scored_deals_test.rb).
 
 ## Interface and rulebook translations
 

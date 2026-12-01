@@ -658,9 +658,7 @@ module GameRoomGames
         contenders = tournament_remaining_players(state)
         highest = contenders.map { |player| state[:chips].fetch(player) }.max
         winners = contenders.select { |person| state[:chips][person] == highest }
-        record_tournament_winners(state, winners)
-        state.merge!(phase: :finished, current_player: nil, winner: winners.one? ? winners.first : nil, draw: !winners.one?)
-        history << result_history(event_id: event_id, winner: state[:winner], draw: state[:draw])
+        finish_round_match(state, winners, event_id, history)
       else
         if state.key?(:auction)
           prepare_auction(state)

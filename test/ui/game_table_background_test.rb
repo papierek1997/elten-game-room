@@ -103,7 +103,7 @@ begin
     user_items: [], users_header: 'Users', phase: :waiting, own_table: true)
   layout.activity_cursor = next_cursor
   screen.attach_table_layout(layout)
-  screen.send(:process_new_table_activity, current_replay, entries: entries, background: true)
+  screen.send(:process_new_table_activity, entries: entries, background: true)
   assert(spoken.count { |row| row.first.include?('At handover') } == 1, 'Handover repeated last chat')
   count = [spoken.size, sounds.size]
   screen.send(:process_new_events, h.game.replay(session, repo.snapshot_for(session).events, repo))

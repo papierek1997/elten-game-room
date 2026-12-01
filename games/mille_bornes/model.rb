@@ -1,31 +1,20 @@
+require_relative '../public_event_replay'
+
 module GameRoomGames
   using GameRoomLocalization::Translations
 
   class MilleBornes
+    include AccountCardReplay
+
     class SessionReplay < Replay
       attr_accessor :session_identity
     end
 
     def replay(session, events, repository)
-      players = repository.players_for(session)
-      state = initial_state(players, options_from_json(session["options"]))
-      initialize_private_cards(state, session) if GameRoomPrivateCards.enabled?(session)
-      accepted = []
-      history = [starting_history(players)]
-      seen = {}
-      events.each do |event|
-        break if state[:winner] || state[:draw]
-        event_id = repository.event_id(event)
-        next if seen[event_id]
-        actor = repository.actor_of(event, session)
-        next unless apply_event(state, event, actor, event_id, history)
-
-        seen[event_id] = true
-        accepted << event
+      result = super
+      if result.state[:private_cards]
+        finish_private_replay(result.state, result.history, events.empty? ? 0 : repository.event_id(events.last))
       end
-      finish_private_replay(state, history, events.empty? ? 0 : repository.event_id(events.last)) if state[:private_cards]
-      result = SessionReplay.new(players: players, current_player: state[:current_player], winner: state[:winner],
-        draw: state[:draw], accepted_events: accepted, history: history, state: state)
       result.session_identity = session["__id"] || session["id"]
       result
     end
@@ -101,6 +90,22 @@ module GameRoomGames
 
     private
 
+    def reduce_public_events(state, events, repository, session, seen, history)
+      events.each_with_index do |event, index|
+        break if state[:winner] || state[:draw]
+        id = repository.event_id(event)
+        next if seen[id]
+        next unless apply_event(state, event, repository.actor_of(event, session), id, history)
+        seen[id] = true
+        yield(event, index)
+      end
+    end
+
+    def public_replay_result(state, accepted, history)
+      SessionReplay.new(players: state[:players], current_player: state[:current_player], winner: state[:winner],
+        draw: state[:draw], accepted_events: accepted, history: history, state: state)
+    end
+
     def initial_state(players, options)
       assignment = team_assignment(options, players: players)
       seats = assignment ? assignment.seats.dup : players.each_index.to_a
@@ -156,7 +161,8 @@ module GameRoomGames
       when "play"
         apply_card(state, selection, player, event_id, history)
       end
-      finish_round(state, event_id, history) if round_over?(state)
+      reason = round_end_reason(state)
+      finish_round(state, event_id, history, reason) if reason
       true
     end
 
@@ -405,10 +411,11 @@ module GameRoomGames
       end
     end
 
-    def round_over?(state)
-      return false if state[:private_bonus]
-      state[:tracks].any? { |track| track[:miles] == 1000 } || state[:hands].values.any?(&:empty?) ||
-        distance_finish_impossible?(state)
+    def round_end_reason(state)
+      return if state[:private_bonus]
+      return :finish if state[:tracks].any? { |track| track[:miles] == 1000 }
+      return :empty_hand if state[:hands].values.any?(&:empty?)
+      recycled_impasse(state)
     end
 
     # Use only the public initial deck and publicly played cards. Every
@@ -416,49 +423,69 @@ module GameRoomGames
     # in other people's private hands and in future recycled piles. Therefore
     # failure to reach 1000 even in this optimistic model is a certain impasse,
     # not a guess based on the current player's hand or temporary hazards.
-    def distance_finish_impossible?(state)
-      return false unless state[:options]["recycle_discard"]
-      return false unless [:awaiting_draw, :playing].include?(state[:phase])
-      return false if state[:reaction] || state[:private_error]
+    def recycled_impasse(state)
+      return unless state[:options]["recycle_discard"]
+      return unless [:awaiting_draw, :playing].include?(state[:phase])
+      return if state[:reaction] || state[:private_error]
 
-      remaining = deck_counts_for(state[:options]).dup
-      state[:spent].each do |card|
-        type = card_type(card)
-        remaining[type] -= 1 if remaining.key?(type)
+      remaining = public_unspent_counts(state)
+      tracks = state[:tracks]
+      # Played cards are public. A safety can still earn points without a
+      # moving vehicle, and an installed Right of way can restart a vehicle
+      # after a repair. Neither may be ignored when proving a deadlock.
+      if state[:options]["settle_stationary_round"] && START_CARDS.none? { |type| remaining.fetch(type).positive? } &&
+          tracks.none? { |track| track[:moving] || track[:safeties].include?("right_of_way") }
+        can_score = SAFETIES.any? { |type| remaining.fetch(type).positive? && tracks.any? { |t| !t[:safeties].include?(type) } }
+        return can_score ? nil : :stationary
       end
-      mask = (1 << 41) - 1 # Positions 0..1000, in steps of 25 miles.
-      state[:tracks].none? do |track|
+      impossible = tracks.none? do |track|
         reverse = state[:options]["counterflow"] &&
           (track[:counterflow] || remaining.fetch("counterflow", 0) > 0)
-        distances = DISTANCES.map do |type|
-          count = [remaining.fetch(type, 0), 0].max
-          count = [count, [2 - track[:two_hundreds], 0].max].min if type == "200"
-          step = type.to_i / 25
-          count = [count, 40 / step].min unless reverse
-          [step, count]
-        end
-        # With reverse travel, use unrestricted signed sums, not a fixed
-        # card-play order clipped at the start/finish. Also allow a free reset
-        # to zero, overestimating every possible backwards overshoot.
-        padding = reverse ? distances.sum { |step, count| step * count } : 0
-        reachable = 1 << (padding + track[:miles] / 25)
-        reachable |= 1 << padding if reverse
-        distances.each do |step, count|
-          count.times do
-            previous = reachable
-            reachable |= previous << step
-            reverse ? reachable |= previous >> step : reachable &= mask
-          end
-        end
-        (reachable & (1 << (padding + 40))) != 0
+        distance_reachable?(remaining, miles: track[:miles], two_hundreds: track[:two_hundreds], reverse: reverse)
       end
+      :distance if impossible
+    end
+
+    # An accepted deal has already validated and normalized its deck. Only
+    # cards publicly spent (not discarded for recycling) leave this estimate.
+    def public_unspent_counts(state)
+      counts = effective_deck_counts(state.fetch(:options))
+      state.fetch(:spent).each do |card|
+        type = card_type(card)
+        counts[type] -= 1 if counts.key?(type)
+      end
+      counts
+    end
+
+    def distance_reachable?(remaining, miles:, two_hundreds:, reverse:)
+      mask = (1 << 41) - 1 # Positions 0..1000, in steps of 25 miles.
+      distances = DISTANCES.map do |type|
+        count = [remaining.fetch(type, 0), 0].max
+        count = [count, [2 - two_hundreds, 0].max].min if type == "200"
+        step = type.to_i / 25
+        count = [count, 40 / step].min unless reverse
+        [step, count]
+      end
+      # Allow signed sums and a free reset to zero for backwards travel;
+      # only a failure in this optimistic model proves the finish impossible.
+      padding = reverse ? distances.sum { |step, count| step * count } : 0
+      reachable = 1 << (padding + miles / 25)
+      reachable |= 1 << padding if reverse
+      distances.each do |step, count|
+        count.times do
+          previous = reachable
+          reachable |= previous << step
+          reverse ? reachable |= previous >> step : reachable &= mask
+        end
+      end
+      reachable[padding + 40] == 1
     end
 
     def round_points(track)
       track[:miles] + track[:safeties].length * 100 + track[:dirty_tricks] * 300
     end
 
-    def finish_round(state, event_id, history)
+    def finish_round(state, event_id, history, reason)
       winner = state[:tracks].index { |track| track[:miles] == 1000 }
       points = state[:tracks].map { |track| round_points(track) }
       if winner
@@ -475,8 +502,10 @@ module GameRoomGames
       state[:reaction] = nil
       text = if winner
         _("%{player} reached exactly 1000 miles and won the round.") % { player: unit_label(state, winner) }
-      elsif state[:hands].values.any?(&:empty?)
+      elsif reason == :empty_hand
         _("The round is over: a player has no cards left.")
+      elsif reason == :stationary
+        _("The round is over: no one can start moving or earn another bonus.")
       else
         _("The round is over: no player can reach 1000 miles with the remaining distance cards.")
       end

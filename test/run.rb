@@ -12,6 +12,32 @@ module GameRoomTestRunner
   DEFAULT_TIMEOUT = 180
   OUTPUT_DRAIN_TIMEOUT = 0.5
 
+  # One writer owns this report. Between scenarios it is an ordinary JSON
+  # array, including on a failed run. Append at the previous closing bracket
+  # instead of re-encoding and rewriting every preceding scenario.
+  class ProgressReport
+    def initialize(path)
+      @path = path
+    end
+
+    def append(result)
+      row = JSON.pretty_generate(result).gsub(/^/, '  ')
+      unless @io
+        FileUtils.mkdir_p(File.dirname(@path))
+        @io = File.open(@path, 'w')
+      end
+      @io.pos = @tail if @tail
+      @io.write(@tail ? ",\n" : "[\n", row)
+      @tail = @io.pos
+      @io.write("\n]\n")
+      @io.flush
+    end
+
+    def close
+      @io&.close
+    end
+  end
+
   def self.expand(entries, root: ROOT)
     Dir.chdir(root) do
       entries.flat_map do |entry|
@@ -36,8 +62,20 @@ module GameRoomTestRunner
   def self.glob(pattern)
     return [pattern] if File.file?(pattern)
     if File.directory?(pattern)
+      # Only directories in the selected checkout classify a test as
+      # support/fixtures. Its parent directories are not test owners.
+      directory=File.expand_path(pattern)
+      root=Dir.pwd
+      parts=directory.split('/')
+      prefix=if directory==root || directory.start_with?(root+'/')
+        directory.delete_prefix(root).delete_prefix('/')
+      elsif (index=parts.rindex('test'))
+        parts.drop(index).join('/')
+      else
+        File.basename(directory)
+      end
       return Dir.glob('**/*_test.rb', base: pattern).sort.select do |path|
-        GameRoomTestSuites.automatic_path?(File.join(pattern, path))
+        GameRoomTestSuites.automatic_path?(File.join(prefix, path))
       end.map { |path| File.join(pattern, path) }
     end
     return Dir.glob(pattern) unless pattern.match?(%r{\A(?:[A-Za-z]:/|/)})
@@ -55,6 +93,7 @@ module GameRoomTestRunner
     scripts = expand(entries, root: root)
     raise ArgumentError, "No tests found" if scripts.empty?
     results = []
+    writer = ProgressReport.new(report) if report
     scripts.each_with_index do |entry, index|
       scenario_timeout = timeout || GameRoomTestSuites.timeout_for(entry.fetch(:script), fallback: DEFAULT_TIMEOUT)
       started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
@@ -96,15 +135,14 @@ module GameRoomTestRunner
         seconds: (Process.clock_gettime(Process::CLOCK_MONOTONIC) - started).round(3),
         exit_status: status.exitstatus, output: captured}
       results << result
+      writer&.append(result)
       output.puts "[#{index + 1}/#{scripts.length}] #{outcome}: #{result[:test]} (#{result[:seconds]}s)"
       output.puts captured unless outcome == "passed"
       output.flush
-      if report
-        FileUtils.mkdir_p(File.dirname(report))
-        File.write(report, JSON.pretty_generate(results) + "\n")
-      end
     end
     results
+  ensure
+    writer&.close
   end
 
   def self.success?(results, allow_skip: false)

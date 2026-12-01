@@ -121,12 +121,13 @@ F.idle_input
 stale_layout = GameRoomLayout::Screen.new(view_spec: GameRoomLayout::ViewSpec.new,
   history_items: [], phase: :waiting, own_table: true)
 GameRoomParticipantMenu.bind(stale_layout,
-  available: -> { [:edit_options, :edit_teams, :rules] }, game: game,
+  available: -> { [:edit_options, :edit_teams, :add_bot, :observe_next_game, :rules] }, game: game,
   room: -> { provider_room }, control: -> { {session: provider_session} },
   read_options: -> { stale_calls << :read_options }) { |action, _| stale_calls << action }
 old_menu = F.menu(stale_layout)
-old_edits = old_menu.items.select { |label, _| ['Change settings for the next game', 'Choose teams'].include?(label) }
-assert_equal(2, old_edits.length)
+fixed_only = ['Change settings for the next game', 'Choose teams', 'Add a computer', 'I want to observe the next game']
+old_edits = old_menu.items.select { |label, _| fixed_only.include?(label) }
+assert_equal(fixed_only.size, old_edits.length)
 ordinary.fetch(:layout).begin_bindings
 h.as('Alice') { lobbies.fetch('Alice').close_table(h.table) }
 
@@ -163,12 +164,12 @@ Dir.mktmpdir('fixed-tournament-settings-') do |directory|
       players: current.game_participants, options: game.options_from_json(before_options))
     assert(parameters.fetch(:requested_session_id).positive?, 'Original fixed binding is not startable')
     labels = F.menu(bound.fetch(:layout)).items.map(&:first)
-    assert(!labels.include?('Change settings for the next game') && !labels.include?('Choose teams'),
-      'Waiting fixed tournament room exposes settings/team mutation')
+    assert((labels & fixed_only).empty?, 'Fixed tournament room exposes a next-match action')
     assert(labels.include?('Game rules') && labels.include?('Read the table variant and settings'),
       'Fixed tournament filtering removed read-only inspection')
     tips = GameRoomContextHelp.field_tips(bound.fetch(:layout).users)
-    assert(tips.none? { |tip| tip.include?('Ctrl+X') }, 'Fixed tournament help still advertises settings mutation')
+    assert(tips.none? { |tip| tip.match?(/Ctrl\+(?:X|O|Shift\+O|Shift\+P)\b/) },
+      'Fixed tournament help still advertises roster/settings mutation')
     provider_room = current
     old_edits.each { |_, callback| callback.call }
     assert(stale_calls.empty?, 'Old ordinary menu callback dispatched into a fixed tournament context')

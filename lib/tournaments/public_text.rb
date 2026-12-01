@@ -24,13 +24,13 @@ module GameRoomTournaments
       snapshot.fetch('members').select { |member| member.fetch('tournament_id') == publication.fetch('__id') }
     end
 
-    def row_label(publication, snapshot)
+    def row_label(publication, count:, role:)
       label=text(_("%{name}; %{game}; participants: %{count}")) % {
         name: text(publication.fetch('title')), game: text(@registry.name(publication.fetch('game'))),
-        organizer: text(publication.fetch('__insertion_user')), count: members(publication, snapshot).length }
-      if publication['__insertion_user'].downcase==@actor.downcase
+        count: count }
+      if role==:organizer
         label += '; ' + text(_("You organize this tournament"))
-      elsif members(publication,snapshot).any?{|person|person['account'].downcase==@actor.downcase}
+      elsif role==:registered
         label += '; ' + text(_("You are registered"))
       end
       label
@@ -67,11 +67,10 @@ module GameRoomTournaments
         pair(_("Organizer"),publication['__insertion_user']),pair(_("Participants"),accepted.size)]
       lines << text(_("You are registered")) if registered
       lines << text(_("The tournament deadline has passed. New matches cannot be started; games already in progress may finish.")) if state[:overdue] || state[:state]==:ended
-      limit=JSON.parse(publication['settings_json'])['participant_limit']
       if !registered
         lines << text(if state[:state]==:soon then _("Registration has not opened yet.")
           elsif state[:state]!=:registration then _("Registration is closed.")
-          elsif limit && accepted.size>=limit then _("The tournament is full.")
+          elsif TournamentLifecycle.full?(JSON.parse(publication['settings_json']),accepted.size) then _("The tournament is full.")
           else _("Choose Join tournament to take part.")
           end)
       end
@@ -79,9 +78,11 @@ module GameRoomTournaments
     end
 
     def can_join?(publication,snapshot,now:Time.now.to_i)
-      limit=JSON.parse(publication['settings_json'])['participant_limit']
-      TournamentLifecycle.classify(publication,now:now)[:state]==:registration &&
-        (!limit || members(publication,snapshot).size<limit)
+      registration_available?(publication,TournamentLifecycle.classify(publication,now:now)[:state]) { members(publication,snapshot).size }
+    end
+
+    def registration_available?(publication, state)
+      state==:registration && !TournamentLifecycle.full?(JSON.parse(publication['settings_json']),yield)
     end
 
     def action_header(publication,snapshot,now:Time.now.to_i)

@@ -1,5 +1,6 @@
 require "digest"
 require_relative "card_game"
+require_relative "public_event_replay"
 require_relative "../lib/game_bots"
 require_relative "../lib/game_turn_clock"
 require_relative "../lib/poker_opponents"
@@ -11,6 +12,7 @@ GameRoomServerRandom.register('poker', ['deal'])
 module GameRoomGames
   using GameRoomLocalization::Translations
   class Poker < CardGame
+    include AccountCardReplay
     def round_pause_seconds(_replay); GameRoomRoundPause::SECONDS; end
     def round_pause_deadline(replay); replay.state[:hand_resume_at]; end
     CARD_HAND_ORDER = PLAYROOM_HAND_ORDER
@@ -44,7 +46,7 @@ module GameRoomGames
     RANK_NAMES = { "T" => "10", "J" => _("jack"), "Q" => _("queen"), "K" => _("king"), "A" => _("ace") }.freeze
 
     def event_sound_cues(event:, before_replay:, after_replay:, history:, viewer:, random_variant:)
-      return nil unless after_replay.accepted_events.to_a.include?(event)
+      return nil unless GameRoomSnapshot.includes_event?(after_replay.accepted_events, event)
       cue = betting_sound_cue(event, before_replay, after_replay)
       # A private showdown can complete on a disclosure receipt rather than
       # on the bet that requested it. Only the accepted result takes the pot.
@@ -213,13 +215,18 @@ module GameRoomGames
     end
 
     def replay(session, events, repository)
-      players = repository.players_for(session)
-      state = initial_state(players, options_from_json(session["options"]))
-      GameRoomPrivateCardLedger.initialize_state(state, session) if GameRoomPrivateCards.enabled?(session)
-      accepted = []
-      seen = {}
-      history = [starting_history(players)]
-      events.each do |event|
+      result = super
+      # Attach the clock to this view, never to the retained rule checkpoint.
+      if result.state[:hand_resume_at]
+        GameRoomSessionClock.attach(result.state, session)
+      else
+        GameRoomTurnClock.attach_session(result.state, session)
+      end
+      result
+    end
+
+    def reduce_public_events(state, events, repository, session, seen, history)
+      events.each_with_index do |event, index|
         break if state[:winner] != nil
         original_event = event
         event_id = repository.event_id(event)
@@ -235,7 +242,7 @@ module GameRoomGames
         end
         previous_recycle = state[:recycle]
         previous_phase = state[:phase]
-        applied = apply_replay_event(state, event, session, repository, history, time)
+        applied = apply_replay_event(state, event, session, repository, history, time, original_event)
         if applied
           if state[:phase] == :hand_complete && previous_phase != :hand_complete
             completed_at = time
@@ -246,28 +253,23 @@ module GameRoomGames
           end
           record_deck_reshuffle(history, previous_recycle, state[:recycle], event_id)
           GameRoomTurnClock.advance(state, time, running: [:betting, :exchange].include?(state[:phase])) unless state[:private_cards] && private_waiting?(state)
-          accepted << original_event
+          yield original_event, index
           seen[event_id] = true
         end
       end
-      # The between-hand pause also needs the shared clock when turn limits
-      # are disabled. Its boundary comes from the accepted event, never now.
-      if state[:hand_resume_at]
-        GameRoomSessionClock.attach(state, session)
-      else
-        GameRoomTurnClock.attach_session(state, session)
-      end
-      Replay.new(board: nil, players: players, current_player: state[:current_player], winner: state[:winner],
-        draw: false, accepted_events: accepted, history: history, state: state)
     end
+    private :reduce_public_events
 
-    def apply_replay_event(state, event, session, repository, history, time)
-      actor = repository.actor_of(event, session)
+    def apply_replay_event(state, event, session, repository, history, time, original_event)
+      # Timed payloads are normalized for the rules. Authenticate only the
+      # original stored row, including when a timeout synthesizes a fold.
+      actor = repository.actor_of(original_event, session)
+      event_id = repository.event_id(original_event)
       case event['action']
-      when 'deal' then apply_deal(state, event, actor, repository, history)
-      when 'bet' then apply_bet(state, event, actor, repository, history)
-      when 'exchange' then apply_exchange(state, event, actor, repository, history)
-      when 'turn_timeout' then apply_timeout(state, event, actor, repository, history, time)
+      when 'deal' then apply_deal(state, event, actor, event_id, history)
+      when 'bet' then apply_bet(state, event, actor, event_id, history)
+      when 'exchange' then apply_exchange(state, event, actor, event_id, history)
+      when 'turn_timeout' then apply_timeout(state, event, actor, event_id, history, time)
       else false
       end
     end
@@ -302,20 +304,33 @@ module GameRoomGames
       return [] if state[:phase] != :betting
       player = player_key(state, actor)
       return [] if player == nil || state[:all_in][player] || state[:folded][player]
-      call_amount = [[state[:current_bet] - state[:street_bets][player], 0].max, state[:stacks][player]].min
+      betting_choices(state, player)
+    end
+
+    def betting_choices(state, player, recorded: false)
+      call_amount = payable_call(state, player)
       actions = [{ "kind" => "command", "action" => call_amount.zero? ? "check" : "call", "amount" => call_amount }]
       actions << { "kind" => "command", "action" => "fold" }
       if state[:stacks][player] > call_amount && can_open_draw_betting?(state, player)
-        raise_amounts(state, player).each do |amount|
+        amounts = raise_amounts(state, player, recorded: recorded)
+        amounts.each do |amount|
           actions << { "kind" => "command", "action" => "raise", "amount" => amount }
         end
-        if raise_amounts(state, player).include?(state[:stacks][player])
+        if amounts.include?(state[:stacks][player])
           actions << { "kind" => "command", "action" => "all_in", "amount" => state[:stacks][player] }
         end
       end
       actions << { "kind" => "command", "action" => "all_in", "amount" => state[:stacks][player] } if state[:stacks][player] > 0 && state[:stacks][player] <= call_amount
       actions
     end
+    private :betting_choices
+
+    def payable_call(state, player)
+      return 0 unless player && state[:phase] == :betting && !state[:folded][player] && !state[:all_in][player]
+
+      (state[:current_bet] - state[:street_bets][player]).clamp(0, state[:stacks][player])
+    end
+    private :payable_call
 
     def action_for(selection, replay, actor, context: nil)
       state = replay.state
@@ -343,11 +358,10 @@ module GameRoomGames
         return [:ok, timed_poker_plan("turn_timeout", state[:turn_deadline].to_s(36), state, context)]
       end
       return [:invalid, nil] if poker_deadline_reached?(state, context&.now)
-      legal = legal_actions(replay, actor, context: context)
       if selection["action"].to_s == "exchange"
         cards = parse_exchange_cards(selection["cards"])
         return [:invalid_exchange, nil] unless cards
-        candidate = legal.find { |item| item["action"] == "exchange" && JSON.parse(item["cards"]).sort == cards.sort }
+        candidate = legal_actions(replay, actor, context: context).find { |item| item["action"] == "exchange" && JSON.parse(item["cards"]).sort == cards.sort }
         return [:invalid_exchange, nil] if candidate == nil
         return [:ok, timed_poker_plan("exchange", cards.join(","), state, context)]
       end
@@ -355,7 +369,7 @@ module GameRoomGames
       if action == "raise" && selection.key?("raise_by")
         player = player_key(state, actor)
         return [:invalid_bet, nil] if player == nil
-        call = [state[:current_bet] - state[:street_bets][player], 0].max
+        call = payable_call(state, player)
         return [:invalid_bet, nil] if selection["quoted_call"].to_i != call
         increment = Integer(selection["raise_by"].to_s, 10) rescue nil
         return [:invalid_bet, nil] if increment == nil
@@ -441,7 +455,7 @@ module GameRoomGames
       raises = actions.select { |action| action["action"] == "raise" }
       if !raises.empty?
         player = player_key(state, viewer)
-        call = [state[:current_bet] - state[:street_bets][player], 0].max
+        call = payable_call(state, player)
         limits = raise_limits(state, player)
         minimum, maximum = limits.begin - call, limits.end - call
         prompt = _("Raise by:")
@@ -504,11 +518,12 @@ module GameRoomGames
         return _("Select each card only once, from your own hand.")
       end
       return _("You have no chips left to bet.") if state[:stacks][player].to_i <= 0
-      call = [state[:current_bet] - state[:street_bets][player], 0].max
+      call = payable_call(state, player)
       if selection.key?("raise_by") && selection["quoted_call"].to_i != call
         return _("The call amount has changed to %{amount}. Choose your raise again.") % { amount: call }
       end
       if %w[raise all_in].include?(selection["action"].to_s)
+        return _("No opponent has chips left to call a raise.") unless opponent_can_respond?(state, player)
         if state[:options]["raise_cap_enabled"] && state[:raises] >= state[:options]["raise_cap"].to_i
           return _("The raise limit for this betting round has been reached.")
         end
@@ -524,8 +539,7 @@ module GameRoomGames
     def describe_event(event, repository, replay, viewer)
       id = repository.event_id(event).to_i
       values = []
-      replay.history.each do |entry|
-        next if entry.event_id.to_i != id
+      GameRoomSnapshot.history_for_event(replay.history, id).each do |entry|
         if entry.kind == :deal
           values << entry.text
           unless replay.state[:private_cards]
@@ -540,8 +554,8 @@ module GameRoomGames
           values << entry.text
         end
       end
-      if replay.state[:private_cards] && replay.accepted_events.to_a.include?(event) && event['action'] == 'initial_hand' &&
-          same_user?(replay.state[:private_viewer], viewer) && same_user?(repository.actor_of(event), viewer)
+      if event['action'] == 'initial_hand' && replay.state[:private_cards] && same_user?(replay.state[:private_viewer], viewer) &&
+          same_user?(repository.actor_of(event), viewer) && GameRoomSnapshot.includes_event?(replay.accepted_events, event)
         draw = replay.state[:private_draws].to_h[event.fetch('__server_pool', {})['draw_id']]
         if draw && draw[:initial] && same_user?(draw[:player], viewer)
           cards = dealt_cards_for(replay.state, viewer, "deal:#{replay.state[:hand_number]}")
@@ -613,17 +627,17 @@ module GameRoomGames
       [:betting, :exchange].include?(state[:phase]) && GameRoomTurnClock.expired?(state, now)
     end
 
-    def apply_timeout(state, event, actor, repository, history, time)
+    def apply_timeout(state, event, actor, id, history, time)
       return false unless same_user?(actor, state[:players].first) && poker_deadline_reached?(state, time)
       return false unless /\A[0-9a-z]+\z/.match?(event["value"].to_s) && event["value"].to_i(36) == state[:turn_deadline]
       player = state[:current_player]
       if state[:phase] == :betting
-        return apply_bet(state, event.merge("value" => "fold|0"), player, repository, history)
+        return apply_bet(state, event.merge("value" => "fold|0"), player, id, history)
       end
       # All-in still has the right to a showdown: a missed exchange means
       # standing pat, never forfeiting the committed chips or playing cards.
       if state[:all_in][player]
-        return apply_exchange(state, event.merge("value" => ""), player, repository, history)
+        return apply_exchange(state, event.merge("value" => ""), player, id, history)
       end
       # Unlike a betting fold, this happens after betting has already closed.
       # Any unmatched excess belongs to its bettor, not to a forfeited pot.
@@ -633,7 +647,6 @@ module GameRoomGames
       state[:stacks][player] += excess
       state[:street_bets][player] = [state[:street_bets][player] - excess, 0].max
       state[:folded][player] = true
-      id = repository.event_id(event)
       history << HistoryEntry.new(key: "bet:#{id}", text: betting_history(player, "fold", 0, state, state[:current_bet]),
         event_id: id, actor: player, kind: :game)
       if contenders(state).one?
@@ -654,7 +667,7 @@ module GameRoomGames
         raises: 0, hand_started_at: 0, tournament_started_at: 0, winner: nil }
     end
 
-    def apply_deal(state, event, actor, repository, history)
+    def apply_deal(state, event, actor, id, history)
       return false if !same_user?(actor, state[:players].first) || ![:awaiting_deal, :hand_complete].include?(state[:phase])
       hand_text, dealer_text, seed, timestamp_text = event["value"].to_s.split("|", 4)
       hand_number, dealer, timestamp = Integer(hand_text, 10), Integer(dealer_text, 10), Integer(timestamp_text, 10)
@@ -711,7 +724,6 @@ module GameRoomGames
         state[:phase] = :betting
         state[:current_player] = state[:players][next_actionable_index(state, big_index)]
       end
-      id = repository.event_id(event)
       history << HistoryEntry.new(key: "deal:#{hand_number}", text: _("Round %{hand}. Dealer: %{dealer}.") % { hand: hand_number, dealer: participant_name(state[:players][dealer]) }, event_id: id, actor: actor, kind: :deal)
       if (state[:options]["variant"] != "draw" || state[:options]["draw_uses_blinds"]) && previous_blinds != [current_small_blind(state), current_big_blind(state)]
         history << HistoryEntry.new(key: "forced_bets:#{id}", text: _("Blinds increase to %{small} and %{big}.") % { small: current_small_blind(state), big: current_big_blind(state) }, event_id: id, actor: '', kind: :game)
@@ -727,13 +739,15 @@ module GameRoomGames
       false
     end
 
-    def apply_bet(state, event, actor, repository, history)
+    def apply_bet(state, event, actor, id, history)
       return false if state[:phase] != :betting || !same_user?(state[:current_player], actor)
       action, amount_text = event["value"].to_s.split("|", 2)
       amount = Integer(amount_text.to_s, 10) rescue nil
       return false if amount == nil
       player = player_key(state, actor)
-      candidate = bet_candidate(state, actor, action, amount)
+      # Existing tables can contain an overcall recorded as a raise or all-in.
+      # Honour the actual commitment; its uncalled portion cannot win any pot.
+      candidate = bet_candidate(state, actor, action, amount, recorded: true)
       return false if candidate == nil
       paid = 0
       previous_bet = state[:current_bet]
@@ -760,7 +774,6 @@ module GameRoomGames
       state[:all_in][player] = true if state[:stacks][player].zero?
       state[:acted][player] = true
       (state[:acted_at_bet] ||= {})[player] = state[:current_bet]
-      id = repository.event_id(event)
       history << HistoryEntry.new(key: "bet:#{id}", text: betting_history(player, action, paid, state, previous_bet), event_id: id, actor: actor, kind: :game,
         field: 'poker_bet', value: {'action' => action, 'call' => previous_call, 'paid' => paid, 'pot' => previous_pot,
           'raise_by' => [state[:street_bets][player] - previous_bet, 0].max, 'hand' => state[:hand_number], 'street' => state[:street]})
@@ -768,7 +781,7 @@ module GameRoomGames
       true
     end
 
-    def apply_exchange(state, event, actor, repository, history)
+    def apply_exchange(state, event, actor, id, history)
       return false if state[:phase] != :exchange || !same_user?(state[:current_player], actor)
       player = player_key(state, actor)
       cards = event["value"].to_s.split(",").reject(&:empty?)
@@ -788,7 +801,6 @@ module GameRoomGames
       state[:hands][player].concat(replacements)
       state[:draw_discards].concat(cards)
       state[:exchanged][player] = true
-      id = repository.event_id(event)
       text = cards.empty? ? _("%{player} keeps all cards.") % { player: participant_name(player) } : n_("%{player} exchanged %{count} card.", "%{player} exchanged %{count} cards.", cards.length) % { player: participant_name(player), count: cards.length }
       history << HistoryEntry.new(key: "exchange:#{id}", text: text, event_id: id, actor: actor, kind: :game)
       advance_exchange(state, player, id, history)
@@ -885,7 +897,8 @@ module GameRoomGames
     def showdown(state, event_id, history)
       eligible = contenders(state)
       ranks = eligible.to_h { |player| [player, hand_rank(hand_for(state, player) + state[:community])] }
-      pots = side_pots(state, eligible)
+      contributions, refund = settle_uncalled_chips(state)
+      pots = side_pots(contributions, eligible)
       payouts = Hash.new(0)
       eligible.each do |player|
         cards = hand_for(state, player).sort_by { |card| playing_sort_key(card) }.map { |card| poker_card_label(card) }.join(', ')
@@ -918,15 +931,18 @@ module GameRoomGames
           end
         end
       end
+      messages << refund if refund
       payouts.each { |player, amount| state[:stacks][player] += amount }
       history << HistoryEntry.new(key: "showdown:#{event_id}", text: messages.join("\n"), event_id: event_id, actor: "", kind: :round_result)
       complete_hand(state, event_id, history)
     end
 
     def award_uncontested(state, player, event_id, history)
-      amount = state[:contributions].values.sum
+      contributions, refund = settle_uncalled_chips(state)
+      amount = contributions.values.sum
       state[:stacks][player] += amount
-      history << HistoryEntry.new(key: "pot:#{event_id}", text: _("%{player} receives %{amount} from the pot; all other players folded.") % { player: participant_name(player), amount: amount }, event_id: event_id, actor: player, kind: :round_result)
+      won = _("%{player} receives %{amount} from the pot; all other players folded.") % { player: participant_name(player), amount: amount }
+      history << HistoryEntry.new(key: "pot:#{event_id}", text: [won, refund].compact.join("\n"), event_id: event_id, actor: player, kind: :round_result)
       complete_hand(state, event_id, history)
     end
 
@@ -952,26 +968,31 @@ module GameRoomGames
       paid
     end
 
-    def bet_candidate(state, actor, action, amount)
+    def bet_candidate(state, actor, action, amount, recorded: false)
       player = player_key(state, actor)
       return nil if player == nil || state[:phase] != :betting || !same_user?(state[:current_player], actor) || state[:folded][player] || state[:all_in][player]
       if action == "raise"
-        limits = raise_limits(state, player)
+        limits = raise_limits(state, player, recorded: recorded)
         return nil if limits == nil || !limits.cover?(amount) || !can_open_draw_betting?(state, player)
         return { "action" => action, "amount" => amount }
       end
-      legal_actions(Replay.new(state: state, current_player: state[:current_player], winner: state[:winner], draw: false), actor).find do |item|
+      betting_choices(state, player, recorded: recorded).find do |item|
         item["action"] == action && item.fetch("amount", 0).to_i == amount
       end
     end
 
-    # Inclusive bounds, not a list of sample bot bets. Humans may use any
-    # integer in this interval, with exactly the same validation on replay.
-    def raise_limits(state, player)
+    def opponent_can_respond?(state, player)
+      state[:players].any? { |other| other != player && !state[:folded][other] && !state[:all_in][other] &&
+        state[:stacks][other].to_i.positive? && !state[:hands][other].to_a.empty? }
+    end
+
+    # Humans may use any integer in this interval, not just the bot's sample bets.
+    def raise_limits(state, player, recorded: false)
+      return nil unless recorded || opponent_can_respond?(state, player)
       return nil if state[:options]["raise_cap_enabled"] && state[:raises] >= state[:options]["raise_cap"].to_i
       last_bet = (state[:acted_at_bet] || {})[player] || state[:street_bets][player]
       return nil if state[:acted][player] && state[:current_bet] - last_bet < state[:min_raise]
-      call_amount = [state[:current_bet] - state[:street_bets][player], 0].max
+      call_amount = payable_call(state, player)
       available = state[:stacks][player] - call_amount
       return nil if available <= 0
       minimum = [state[:min_raise], available].min
@@ -987,19 +1008,29 @@ module GameRoomGames
       (call_amount + minimum)..(call_amount + maximum)
     end
 
-    def raise_amounts(state, player)
-      limits = raise_limits(state, player)
+    def raise_amounts(state, player, recorded: false)
+      limits = raise_limits(state, player, recorded: recorded)
       return [] if limits == nil
-      call = [state[:current_bet] - state[:street_bets][player], 0].max
+      call = payable_call(state, player)
       pot = state[:contributions].values.sum + call
       [limits.begin, call + pot / 2, call + pot, limits.end].map { |amount| [[amount, limits.begin].max, limits.end].min }.uniq.sort
     end
 
-    def side_pots(state, eligible)
-      levels = state[:contributions].values.select { |value| value > 0 }.uniq.sort
+    def settle_uncalled_chips(state)
+      contributions = state[:contributions]
+      (player, largest), runner_up = contributions.max_by(2) { |_, amount| amount }
+      excess = largest - (runner_up&.last || 0)
+      return [contributions, nil] if excess.zero?
+      state[:stacks][player] += excess
+      message = _("%{player} gets back %{amount} in uncalled chips.") % {player: participant_name(player), amount: excess}
+      [contributions.merge(player => largest - excess), message]
+    end
+
+    def side_pots(contributions, eligible)
+      levels = contributions.values.select(&:positive?).uniq.sort
       previous = 0
       levels.each_with_object([]) do |level, pots|
-        contributors = state[:players].select { |player| state[:contributions][player] >= level }
+        contributors = contributions.keys.select { |player| contributions[player] >= level }
         amount = (level - previous) * contributors.length
         previous = level
         candidates = contributors & eligible
@@ -1480,13 +1511,15 @@ module GameRoomGames
       player = player_key(state, viewer)
       cards = hand_for(state, viewer).sort_by { |card| playing_sort_key(card) }
       board = state[:community]
+      # Investments remain in the last hand for I/history; a paid pot is no longer on the table.
+      pot = [:hand_complete, :finished].include?(state[:phase]) ? 0 : state[:contributions].values.sum
       result = [
         announcement_shortcut(key: "s", label: _("read your stack"), message: _("Your stack: %{chips}.") % { chips: state[:stacks][player].to_i }),
         GameShortcut.new(key: "s", modifiers: [:shift], label: _("read other stacks"), kind: :announcement, message: stack_text(state, viewer)),
-        announcement_shortcut(key: "v", label: _("read the call amount"), message: _("To call: %{amount}.") % { amount: player == nil ? 0 : [state[:current_bet] - state[:street_bets][player], 0].max }),
+        announcement_shortcut(key: "v", label: _("read the call amount"), message: _("To call: %{amount}.") % { amount: payable_call(state, player) }),
         announcement_shortcut(key: "d", label: _("read your cards"), message: cards.empty? ? _("You have no cards.") : cards.map { |card| poker_card_label(card) }.join(", "), hand_id: 'poker_exchange'),
         announcement_shortcut(key: "e", label: _("read visible table cards"), message: board.empty? ? _("No community cards are visible.") : board.map { |card| poker_card_label(card) }.join(", ")),
-        announcement_shortcut(key: "p", label: _("read the pot"), message: _("Pot: %{amount}.") % { amount: state[:contributions].values.sum }),
+        announcement_shortcut(key: "p", label: _("read the pot"), message: _("Pot: %{amount}.") % { amount: pot }),
         announcement_shortcut(key: "i", label: _("read your total investment"), message: _("You have invested %{amount} in this hand.") % { amount: state[:contributions][player].to_i }),
         announcement_shortcut(key: "h", label: _("read active and folded players"), message: active_text(state)),
         announcement_shortcut(key: "g", label: _("read your best combination"), message: cards.empty? ? _("You have no cards.") : best_combination_text(cards + board)),
@@ -1506,7 +1539,7 @@ module GameRoomGames
       when "fold" then _("Fold")
       when "raise"
         player = player_key(state, viewer)
-        call = [state[:current_bet] - state[:street_bets][player], 0].max
+        call = payable_call(state, player)
         _("Raise by %{raise}; total payment %{amount}") % { raise: action["amount"] - call, amount: action["amount"] }
       when "all_in" then _("All in; %{amount}") % { amount: action["amount"] }
       else action["action"]

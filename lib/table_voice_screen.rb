@@ -189,9 +189,14 @@ class GameRoomTableVoiceScreen
       visibility=ListBox.new([text(_("Public channel")),text(_("Hidden channel"))],header:text(_("Visibility")),quiet:true)
       visibility.index=1
       password=EditBox.new(text(_("Password (optional)")),type:EditBox::Flags::Password,text:'',quiet:true,max_length:128)
-      create=button(_("Create voice conversation")) do
-        next if name.text.to_s.strip.empty?
-        finish({name:name.text.to_s.strip,public:visibility.index==0,password:password.text.to_s.empty? ? nil : password.text})
+      create=button(_("Create voice conversation"),restore:false,focus:false) do
+        channel_name = name.text.to_s.strip
+        if channel_name.empty?
+          @form.index = @form.fields.index(name)
+          @program.send(:alert, text(_("Enter a channel name.")))
+          next
+        end
+        finish({name:channel_name,public:visibility.index==0,password:password.text.to_s.empty? ? nil : password.text})
       end
       cancel=button(_("Cancel"))
       make_form([name,visibility,password,create,cancel],cancel:cancel)

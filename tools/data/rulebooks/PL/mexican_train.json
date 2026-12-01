@@ -11,7 +11,7 @@
           "pl": "W Mexican Train może grać od dwóch do ośmiu osób. Dokładacie kostki domina do kilku łańcuchów nazywanych pociągami. Chcesz jak najszybciej pozbyć się swoich kostek, bo za te, które zostaną na koniec rundy, dostaniesz punkty karne."
         },
         {
-          "pl": "Rozgrywacie kolejne rundy. Gracz, który uzbiera co najmniej sto punktów, odpada, a wygrywa ostatnia osoba pozostająca w grze."
+          "pl": "Rozgrywacie kolejne rundy. Odpadasz, gdy osiągniesz ustalony limit punktów (domyślnie 100). Wygrywa ostatnia osoba, która zostanie w grze."
         }
       ]
     },
@@ -163,7 +163,7 @@
           "pl": "- Kostka 0–0 jest zawsze warta dziesięć punktów."
         },
         {
-          "pl": "Po podliczeniu rundy odpadają osoby, które mają co najmniej sto punktów. Wygrywa ostatni gracz, który pozostanie w grze. Jeśli wszyscy pozostali osiągną limit w tej samej rundzie, wygrywa osoba z najmniejszą liczbą punktów. Przy remisie na najniższym wyniku zwycięstwo jest wspólne. Wyniki sprawdzisz klawiszem S."
+          "pl": "Po podliczeniu rundy odpadają osoby, które osiągnęły limit punktów. Wygrywa ostatni gracz, który pozostanie w grze. Jeśli wszyscy pozostali osiągną limit w tej samej rundzie, wygrywa osoba z najmniejszą liczbą punktów. Przy remisie na najniższym wyniku zwycięstwo jest wspólne. Wyniki sprawdzisz klawiszem S."
         }
       ]
     },

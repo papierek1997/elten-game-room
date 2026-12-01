@@ -15,7 +15,7 @@ viewers.each do |user|
   activities[user] = TableActivityRepository.new(server_tables: Object.new, transport: h.transports[user])
   presenters[user] = GameRoomEventPresenter.new(game: game, repository: h.repositories[user], program: -> { Object.new },
     viewer: -> { user }, client: -> {}, surface_state: -> {}, clock: -> { 0 }, covered: -> { false },
-    speech: ->(text) { spoken[user] << text }, trace: ->(*) {}, history_changed: -> {}, session_changed: -> {})
+    speech: ->(text) { spoken[user] << text }, trace: ->(*) {}, session_changed: -> {})
 end
 present = lambda do |user|
   entries = activities[user].entries_for(h.table, viewer: user)

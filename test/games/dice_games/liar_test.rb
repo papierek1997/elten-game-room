@@ -36,6 +36,30 @@ players.each { |player| events << dice_event(events.size+1, player, 'reveal', '1
 finished = game.replay(session, events, repo)
 check(finished.finished? && finished.winner == 'Bob' && finished.state[:counts] == {'Alice'=>0,'Bob'=>1,'Carol'=>0}, "RDR exact call did not penalize every opponent")
 check(finished.accepted_events == events && finished.state[:answer_cleanup][:receipts].values.first.size == 3, "Disclosure receipts missing")
+# An unchanged public prefix may be reused, but the new disclosure still
+# has to match that seat's original commitment before score or cleanup.
+repo.define_singleton_method(:replay_authentication_identity) { :unchanged_test_seats }
+prefix = GameRoomSnapshot::EventLog.from_owned(events[0...-1].map(&:dup))
+whole = GameRoomSnapshot::EventLog.from_owned(prefix.dup << events.last.dup, previous: prefix)
+renderer = GameRoomGames::LiarsDice.new
+before_last = renderer.replay(session, prefix, repo)
+check(before_last.state[:reveals].keys.sort == %w[Alice Bob] && !before_last.finished?, 'Undisclosed cup became visible')
+transitions = checks = 0
+meter = TracePoint.new(:call) do |t|
+  transitions += 1 if t.self.equal?(renderer) && t.method_id == :apply_event
+  checks += 1 if t.self.equal?(HiddenSubmissions::Commitment) && t.method_id == :valid?
+end
+last = meter.enable { renderer.replay(session,whole,repo) }
+check([last.state,last.history,last.accepted_events] == [finished.state,finished.history,finished.accepted_events], 'Cold and warm public results differ')
+check(transitions == 1 && checks == 1, "One new disclosure ran #{transitions} game actions and #{checks} verifications")
+meter.enable { renderer.replay(session,whole,repo) }
+check(transitions == 1 && checks == 1, 'Reading the finished result repeated past disclosures')
+changed = whole.dup
+changed[-2] = changed[-2].merge('value'=>forged.fetch('value'))
+corrected = renderer.replay(session,GameRoomSnapshot::EventLog.from_owned(changed,previous:whole),repo)
+check(!corrected.finished? && corrected.state[:reveals].keys.sort == %w[Alice Carol] &&
+  corrected.state[:answer_cleanup][:receipts].values.all? { |seats| !seats.key?('bob') },
+  'Changing the earlier published disclosure retained an old score, cup or cleanup receipt')
 check(game.round_timing_event_ids(finished, repository: repo) == [4, events.last['id']], "Final Liar's Dice round duration lost its boundaries")
 check(game.eliminated_from_game?(finished, 'Carol'), "Permanent elimination not exposed")
 

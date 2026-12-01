@@ -2,6 +2,16 @@ require_relative '../../support/cash_auction'
 include GameRoomTest::Assertions
 R = GameRoomCashAuction::Rules
 
+game = GameRoomGames::CashAuction.new
+setup = ->(ante) { game.table_creation_options('starting_points'=>10, 'ante'=>ante) }
+[6, 10].each do |ante|
+  invalid = setup.call(ante)
+  assert(game.validation_error(invalid, player_count:3)&.include?('first bid'), 'Creation accepts a game nobody can play')
+  assert_equal(nil, game.validation_error(invalid, player_count:3, recorded:true), 'Reading a bound game retroactively enforces a new creation limit')
+  assert_equal(nil, game.validation_error(invalid.merge('auction_rules_version'=>5), player_count:3), 'Old rules did not require a second ante')
+end
+assert_equal(nil, game.validation_error(setup.call(5), player_count:3), 'Ten points pay an ante of five and a first bid of five')
+
 def opening_match(chest: false, starting_points: 10_000, ante: 300, version: R::CURRENT_VERSION)
   match = CashAuctionFixture::Match.new(players:%w[Alice Bob], rules_version:version,
     options:{'content_language_id'=>'en', 'starting_points'=>starting_points, 'ante'=>ante})
@@ -38,7 +48,8 @@ end
 %w[A 299].each do |text|
   match = opening_match(starting_points:599)
   before = match.replay
-  assert_equal(:invalid_bet, match.plan(match.bid_selection('Alice', text)).first, 'Short all-in bypassed the opening minimum')
+  selection = {'kind'=>'question', 'action'=>'submit', 'question_id'=>'cash-auction:cash-auction-model:bid:1', 'answer'=>text}
+  assert_equal(:invalid_bet, match.plan(selection).first, 'A stale bid from a formerly open editor bypassed the opening minimum')
   state = Marshal.load(Marshal.dump(before.state))
   assert_equal(false, R.bid!(state, 0, 299, now:match.now, revision:999, all_in:true))
   match.append_raw(action:'all_in', value:'1|299')
@@ -67,6 +78,10 @@ choice = match.game.bot_strategy.choose(actions:match.game.legal_actions(view, '
 assert_equal(nil, choice, 'An unwilling bot used a tiny opening to evade its budget')
 match = opening_match(starting_points:599)
 assert_equal([], match.game.legal_actions(match.replay, 'Alice', context:match.context), 'A short balance still exposes a generated opening')
+assert_equal(:information, match.game.surface_spec(match.replay, 'Alice').mode)
+assert_equal(nil, match.game.required_decision_key(match.replay, 'Alice'))
+assert_equal([], match.game.active_actors(match.replay))
+assert(!match.game.custom_game_shortcuts(match.replay, 'Alice').any? { |key| key.key == 'a' }, 'A player without enough points was offered all-in')
 
 # The floor returns for each auction, not each bidder. An accepted all-in
 # still closes bidding even when a different participant has a larger stack.

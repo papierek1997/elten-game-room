@@ -48,6 +48,12 @@ end
     options:{'team_size'=>2,'sets_to_win'=>2},server:2)
   h.wait_ready
   assert(h.clients.values.all?{|c|c.engine.server==2},'Random first server was lost')
+  rotations = 0
+  trace = TracePoint.new(:call) { |ev| rotations += 1 if ev.method_id == :order && ev.self.equal?(GameRoomAudioBall::Rotation) }
+  # Count work for the announcement only: network resync and actual play
+  # also use Rotation and must remain free to validate received positions.
+  trace.enable { 12.times { h.clients.each_value { |client| client.send(:announce_set) } } }
+  assert(rotations.zero?, 'Idle service rebuilt the same seating order on every audio frame')
   h.press('Alice','up')
   assert(h.clients.values.all? { |client| client.engine.goal.nil? }, 'Inactive input before service awarded a point')
   h.press('Carol','prepare','up')
@@ -58,18 +64,26 @@ end
   # produces one agreed point; observers cannot create such a request.
   h.press('Bob','up')
   800.times {h.advance;break if h.clients[owner].context_data['audio_ball_point']}
-  assert(h.clients[owner].context_data['audio_ball_point']=='0:0','Wrong-turn request did not agree')
+  assert(h.clients[owner].context_data['audio_ball_point']=='0:0:wrong_turn','Agreed point lost the reason for the doubles fault')
   assert(h.clients.values.all?{|c|c.engine.goal==0},'Peers disagree on the wrong-turn point')
-  # Agreement queues the reliable presentation event; let recipients receive it
-  # before asserting their cue, without injecting any acknowledgement or sound.
-  800.times do
-    h.advance
-    break if h.audios.values.all? { |audio| audio.calls.any? { |call| call.first == :goal } }
+  # LiveSessions and the low-latency channel can deliver in either order.
+  # Compare an immediate durable confirmation with the usual preview first.
+  if owner == 'Alice'
+    assert(h.audios.values.any? { |audio| audio.calls.none? { |call| call.first == :goal } }, 'Fixture did not exercise a late preview')
+  else
+    800.times do
+      h.advance
+      break if h.audios.values.all? { |audio| audio.calls.any? { |call| call.first == :goal } }
+    end
   end
+  h.commit
+  10.times { h.advance }
   assert(h.audios.values.all?{|audio|audio.calls.select{|call|call.first==:goal}.map{|call|call[1][:reason]}==['wrong_turn']},
     'An agreed wrong-turn goal did not select the replacement sound on every client')
-  h.commit
   assert(h.replay.state[:scores]==[1,0],'One bad press did not score exactly once')
+  assert(!h.replay.state[:last_point][:timeout] && h.replay.state[:last_point][:reason]=='wrong_turn', 'Fault incorrectly recorded as a timeout')
+  totals=h.game.tournament_export_small_scores(h.replay,options:h.replay.state[:options])
+  assert(totals.fetch(:scores).values == [1,0], 'Tournament goals lost the doubles fault')
   assert(h.audios.values.all?{|audio|audio.calls.count{|call|call.first==:goal}==1},'Durable point repeated a goal sound')
   h.wait_ready
   assert(h.clients.values.all?{|c|c.engine.server==2},'Service changed before two points')

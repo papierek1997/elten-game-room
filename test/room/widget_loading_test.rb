@@ -1,13 +1,14 @@
 require_relative "../support/widget"
 
 worker = WidgetManualWorker.new
-active, now, loads, foreground_calls = true, 0.0, 0, 0
+active, now, loads, foreground_calls, manual = true, 0.0, 0, 0, 0
 rows = [WidgetSnapshot.new(table: { "__id" => 91, "owner" => "Bob" })]
 error = nil
 widget = nil
 widget = GameRoomWidget::TableList.new(
   loader: -> { loads += 1; raise error if error; rows }, opener: ->(_) {},
   labeler: ->(row) { row.table["owner"] }, id_for: ->(row) { row.table["__id"] },
+  manual_refresh: -> { manual += 1 },
   active: -> { active }, clock: -> { now }, worker: worker,
   foreground: ->(&operation) do
     foreground_calls += 1
@@ -52,13 +53,20 @@ before = loads
 widget.focus
 widget.update
 assert(loads == before && !worker.busy?, "failed entry bypassed retry backoff")
+before_manual = manual
+$game_room_widget_r = true
+3.times { widget.update }
+$game_room_widget_r = false
+assert(!worker.busy? && loads == before && manual == before_manual, "R retried contacts/discovery during backoff")
 now += 15
 error = nil
 rows = nil
+$spoken_messages.clear
 widget.update
 worker.finish
 widget.update
 assert(widget.empty_label.include?("could not be loaded"), "nil result left loading stuck or claimed no tables")
+assert(manual == before_manual + 1 && $spoken_messages == [widget.empty_label], "Deferred R did not read its result exactly once")
 now += 15
 rows = []
 widget.focus

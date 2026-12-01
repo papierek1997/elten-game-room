@@ -79,18 +79,13 @@ module GameRoomTournaments
       if current_room && current_room['__live_session_id'] != room['__live_session_id']
         raise Blocked, :already_at_another_table
       end
-      unless current_room && current_room['__live_session_id'] == room['__live_session_id']
-        joined = @lobby.join_table(room, @user.call)
+      inspect_entry = -> { authorize_existing_entry(candidate,match,binding,joined:true) } unless entry_authorized
+      if current_room
+        inspect_entry&.call
+      else
+        joined = @lobby.join_table(room, @user.call, &inspect_entry)
         raise Blocked, :table_join_failed unless joined && [:joined,:already_here].include?(joined.status)
         room = joined.table
-      end
-      unless entry_authorized
-        begin
-          authorize_existing_entry(candidate,match,binding,joined:true)
-        rescue Publication::Invalid
-          @lobby.leave_table(room,@user.call) unless current_room
-          raise
-        end
       end
       account!
       remember_binding(binding,candidate,id,match,usernames: usernames)

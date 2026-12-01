@@ -3,37 +3,34 @@ require_relative 'presentation_replay'
 require_relative 'game_background_policy'
 require_relative 'game_sounds'
 require_relative 'game_snapshot'
+require_relative 'game_turn_history'
+require_relative 'table_activity_repository'
 
 # UI-owned presentation state shared by visible and covered sessions. The
 # worker hands over copied replays; this object never touches a form or input.
 class GameRoomEventPresenter
   attr_accessor :event_presentation, :last_seen_event_id, :last_seen_activity_id,
-    :turn_history_entries, :spoken_timer_announcements, :decision_presentation_started
+    :spoken_timer_announcements, :decision_presentation_started
   attr_reader :presentation_session_id
 
   def initialize(game:, repository:, program:, viewer:, client:, surface_state:,
-    clock:, covered:, speech:, trace:, history_changed:, session_changed:)
+    clock:, covered:, speech:, trace:, session_changed:)
     @game, @repository, @program, @viewer = game, repository, program, viewer
     @client, @surface_state, @clock, @covered = client, surface_state, clock, covered
     @speech, @trace = speech, trace
-    @history_changed, @session_changed = history_changed, session_changed
-    @turn_history_entries, @spoken_timer_announcements = {}, {}
+    @session_changed = session_changed
+    @turn_history, @spoken_timer_announcements = GameRoomTurnHistory.new, {}
   end
 
   def process_table_activity(entries, viewer:, text:)
-    newest_id = entries.to_a.map(&:id).max.to_i
-    if @last_seen_activity_id == nil
-      @last_seen_activity_id = newest_id
-      return false
-    end
-    fresh = entries.to_a.select { |entry| entry.id.to_i > @last_seen_activity_id.to_i }
+    newest_id, fresh = TableActivityRepository.after_cursor(entries, @last_seen_activity_id)
     fresh.each do |entry|
       next if entry.kind == 'chat' && GameRoomParticipants.same?(entry.actor, viewer)
       GameRoomSounds.table_activity(@program.call, entry, viewer: viewer)
       message = text.call(entry)
       @speech.call(message) unless message.to_s.empty?
     end
-    @last_seen_activity_id = [@last_seen_activity_id.to_i, newest_id].max
+    @last_seen_activity_id = newest_id
     !fresh.empty?
   end
 
@@ -53,27 +50,50 @@ class GameRoomEventPresenter
       @event_presentation&.close
       @event_presentation = nil
       @last_seen_event_id = background ? 0 : nil
-      @turn_history_entries = {}
+      @turn_history = GameRoomTurnHistory.new
       @spoken_timer_announcements = {}
       @session_changed.call
     end
     @presentation_session_id = id
+    @source_event_id = @source_control_sequence = nil
     @decision_presentation_started = false
     @required_decision_key = @decision_replay = @decision_boundary = nil
     @decision_pending = false
     true
   end
 
-  def process_new_events(replay, signal_received_at: nil, session:, background: false, timer_now: nil)
-    return unless prepare_presentation_session(session, background: background)
+  # UI and worker can read the same native log at different instants. Compare
+  # ordered source IDs, not accepted counts: a rejected action is still durable.
+  # Control has its own durable order, and can advance without a move.
+  def older_game_snapshot?(session, events)
+    id = (session['__id'] || session['id']).to_i
+    return true if @retired_presentation_sessions&.key?(id)
+    return false unless @source_event_id && @presentation_session_id == id
+    source_event_id(events) < @source_event_id || session['__presentation_control_sequence'].to_i < @source_control_sequence
+  end
+
+  private def source_event_id(events)
+    last = events.last
+    last ? @repository.call.event_id(last).to_i : 0
+  end
+
+  private def accept_presentation_source?(session, events, background:)
+    return false unless prepare_presentation_session(session, background: background)
+    return false if older_game_snapshot?(session, events)
+    @source_event_id = source_event_id(events)
+    @source_control_sequence = session['__presentation_control_sequence'].to_i
+    true
+  end
+
+  def process_new_events(replay, signal_received_at: nil, session:, background: false, timer_now: nil, source_events: replay.accepted_events)
+    return unless accept_presentation_source?(session, source_events, background: background)
     update_game_background_music(replay)
     @presentation_session = session
-    newest_id = replay.accepted_events.map { |event| @repository.call.event_id(event) }.max.to_i
-    return present_reconstructed_events(replay, newest_id, session, background, timer_now) if @last_seen_event_id == nil
+    accepted = replay.accepted_events
+    newest_id = source_event_id(accepted)
+    return present_reconstructed_events(replay, newest_id, session, timer_now) if @last_seen_event_id == nil
 
-    new_events = replay.accepted_events.select do |event|
-      @repository.call.event_id(event) > @last_seen_event_id
-    end
+    new_events = unseen_events(accepted, newest_id)
     event_replays = event_replays_for(replay, new_events, session: session)
     # Reconnection can deliver several already completed turns together.
     # Alert only for a decision still pending in the latest state, once per
@@ -137,11 +157,18 @@ class GameRoomEventPresenter
     merge_turn_history!(replay)
     if newest_id > @last_seen_event_id
       present_game_result(replay, signal_received_at) if @event_presentation == nil
-      @history_changed.call(replay, false) unless background
     end
     @last_seen_event_id = [@last_seen_event_id, newest_id].max
     present_decision.call if @event_presentation == nil || new_events.empty? && !event_presentation_busy?
     @event_presentation&.advance
+  end
+
+  # Native projection orders by durable ID; reducers preserve this order even
+  # across rejected actions. Only skip the event scan, never seat changes or timers.
+  private def unseen_events(accepted, newest_id)
+    return [] if newest_id <= @last_seen_event_id
+    first = accepted.bsearch_index { |event| @repository.call.event_id(event) > @last_seen_event_id }
+    accepted[first..]
   end
 
   private def update_game_background_music(replay)
@@ -153,11 +180,10 @@ class GameRoomEventPresenter
     end
   end
 
-  def present_reconstructed_events(replay, newest_id, session, background, timer_now)
+  def present_reconstructed_events(replay, newest_id, session, timer_now)
     @last_seen_event_id = newest_id
     seed_reconstructed_timers(replay, now: timer_now) unless timer_now == nil
     presentation_replay.remember(session, replay)
-    @history_changed.call(replay, true) unless background
     present_initial_decision(replay)
     nil
   end
@@ -275,7 +301,7 @@ class GameRoomEventPresenter
       after_replay,
       event_id: event_id
     )
-    @turn_history_entries[entry.event_id.to_i] = entry if entry != nil
+    @turn_history.record(entry)
     entry
   rescue StandardError => error
     Log.warning("ELTEN Game Room turn transition failed: #{error.class}: #{error.message}") if defined?(Log)
@@ -283,34 +309,7 @@ class GameRoomEventPresenter
   end
 
   def merge_turn_history!(replay)
-    return replay if replay == nil || @turn_history_entries.empty?
-
-    source = replay.history.reject { |entry| entry.kind == :turn }
-    pending = @turn_history_entries.dup
-    pending_ids = pending.keys.sort
-    pending_index = 0
-    merged = []
-    source.each_with_index do |entry, index|
-      event_id = entry.event_id.to_i
-      while pending_index < pending_ids.length && pending_ids[pending_index] < event_id
-        pending_id = pending_ids[pending_index]
-        merged << pending.delete(pending_id) if pending.key?(pending_id)
-        pending_index += 1
-      end
-
-      merged << entry
-      next_event_id = source[index + 1]&.event_id&.to_i
-      if next_event_id != event_id && pending.key?(event_id)
-        merged << pending.delete(event_id)
-        pending_index += 1 if pending_ids[pending_index] == event_id
-      end
-    end
-    while pending_index < pending_ids.length
-      pending_id = pending_ids[pending_index]
-      merged << pending[pending_id] if pending.key?(pending_id)
-      pending_index += 1
-    end
-    replay.history = merged
+    replay.history = @turn_history.render(replay.history) if replay
     replay
   end
 

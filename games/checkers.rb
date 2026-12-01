@@ -3,12 +3,15 @@ require_relative "../lib/colour_board_presentation"
 require_relative "../lib/game_bots"
 require_relative "../lib/game_tree_search"
 require_relative "board_game"
+require_relative 'public_event_replay'
+require_relative '../lib/game_history_view_cache'
 
 require_relative "../lib/game_room_localization"
 
 module GameRoomGames
   using GameRoomLocalization::Translations
   class Checkers < TurnBasedBoardGame
+    include PublicEventReplay
     def player_spatial_audio?; true; end
     include GameRoomColourBoardPresentation
     MEN_CAPTURE_BACKWARD = 1
@@ -128,38 +131,19 @@ module GameRoomGames
       )
     end
 
-    def replay(session, events, repository)
-      players = repository.players_for(session)
-      options = options_from_json(session["options"])
-      state = initial_state(players, options)
-      history = [starting_history(players)]
-      accepted = []
-      apply_events!(state, events, repository, session, accepted, history)
-
-      Replay.new(
-        board: state[:board], players: players, current_player: state[:current_player],
-        winner: state[:winner], draw: state[:draw], accepted_events: accepted,
-        history: history, state: state
-      )
-    end
-
     def incremental_replay(replay, session, events, repository)
       return nil if replay == nil
 
       state = duplicate_state(replay.state)
       history = replay.history.dup
       accepted = replay.accepted_events.dup
-      apply_events!(state, events, repository, session, accepted, history)
-      Replay.new(
-        board: state[:board], players: state[:players], current_player: state[:current_player],
-        winner: state[:winner], draw: state[:draw], accepted_events: accepted,
-        history: history, state: state
-      )
+      reduce_public_events(state, events, repository, session, nil, history) { |row, _| accepted << row }
+      public_replay_result(state, accepted, history)
     end
 
     def available_board_moves(replay, actor)
       cached = replay.instance_variable_get(:@checkers_available_moves)
-      if cached != nil && same_user?(cached[:actor], actor)
+      if cached && cached[:state].equal?(replay.state) && same_user?(cached[:actor], actor)
         return cached[:moves]
       end
 
@@ -173,13 +157,12 @@ module GameRoomGames
     end
 
     def history_entries_for_display(replay, _viewer, surface_state: {})
-      presentation = surface_state.respond_to?(:to_h) ? surface_state.to_h : {}
-      notation = presentation["coordinate_label_set"] || presentation[:coordinate_label_set]
-      return replay.history if notation.to_s != "algebraic"
+      return replay.history unless algebraic_history?(surface_state)
 
-      replay.history.map do |entry|
-        data = entry.kind == :move && entry.value.respond_to?(:to_h) ? entry.value.to_h : nil
-        next entry if data == nil || data["from_x"] == nil || data["to_x"] == nil
+      @board_history_views ||= GameRoomHistoryViewCache.new(slots: 1)
+      @board_history_views.project(replay.history, 0) do |entry|
+        data = checkers_history_move(entry)
+        next entry unless data
 
         displayed = entry.dup
         displayed.text = checkers_move_history_text(data, notation: "algebraic")
@@ -188,16 +171,11 @@ module GameRoomGames
       end
     end
 
-    def describe_event_for_display(event, repository, replay, viewer, surface_state: {})
+    def describe_event_for_display(event, repository, replay, _viewer, surface_state: {})
       event_id = repository.event_id(event).to_i
-      entry = history_entries_for_display(
-        replay,
-        viewer,
-        surface_state: surface_state
-      ).find do |candidate|
-        candidate.kind == :move && candidate.event_id.to_i == event_id
-      end
-      entry&.text
+      entry = GameRoomSnapshot.history_for_event(replay.history, event_id).find { |candidate| candidate.kind == :move }
+      return entry&.text unless entry && algebraic_history?(surface_state) && (data = checkers_history_move(entry))
+      checkers_move_history_text(data, notation: 'algebraic')
     end
 
     def surface_spec(replay, viewer)
@@ -218,7 +196,7 @@ module GameRoomGames
           )
         end
       end
-      moves = !replay.finished? && same_user?(replay.current_player, viewer) ? moves_for_state(state, viewer) : []
+      moves = !replay.finished? && same_user?(replay.current_player, viewer) ? available_board_moves(replay, viewer) : []
       orientation = board_orientation(replay, viewer)
       build_piece_board(
         replay,
@@ -227,6 +205,7 @@ module GameRoomGames
         height: size,
         pieces: pieces,
         moves: moves,
+        cell_labels: capture_blocker_labels(state),
         navigable: nil,
         navigable_by_coordinate_label_set: {
           "numeric" => nil,
@@ -248,6 +227,7 @@ module GameRoomGames
     end
 
     def board_origin_error(replay, actor, position, field:, piece:, labeler:)
+      return board_turn_error(replay, actor) || capture_blocker_text if capture_blocked?(replay.state, *position)
       contextual = board_selection_context_error(replay, actor, field: field, piece: piece)
       return contextual if contextual != nil
 
@@ -306,27 +286,17 @@ module GameRoomGames
     )
       contextual = board_turn_error(replay, actor)
       return contextual if contextual != nil
-      if target != nil
-        if !same_user?(target.owner, actor)
-          return _("To capture %{piece} on %{field}, choose an empty landing field beyond it.") % {
-            piece: target.label.to_s,
-            field: destination_field
-          }
-        end
-        return super(
-          replay,
-          actor,
-          origin,
-          destination,
-          origin_field: origin_field,
-          destination_field: destination_field,
-          piece: piece,
-          target: target,
-          labeler: labeler
-        )
-      end
+      return capture_blocker_text if capture_blocked?(replay.state, *destination)
+      return super if target && same_user?(target.owner, actor)
 
       moves = available_board_moves(replay, actor).select { |move| move.from == origin }
+      if target != nil
+        return super unless moves.any? { |move| move.metadata["capture"] == destination.join(",") }
+        return _("To capture %{piece} on %{field}, choose an empty landing field beyond it.") % {
+          piece: target.label.to_s, field: destination_field
+        }
+      end
+
       destinations = moves.map(&:to).uniq
       if replay.state[:forced_from] != nil
         return _("You must continue the capture from %{from}. Available destinations: %{fields}.") % {
@@ -342,23 +312,13 @@ module GameRoomGames
         }
       end
 
-      super(
-        replay,
-        actor,
-        origin,
-        destination,
-        origin_field: origin_field,
-        destination_field: destination_field,
-        piece: piece,
-        target: target,
-        labeler: labeler
-      )
+      super
     end
 
     def custom_game_shortcuts(replay, viewer)
       own_index = player_index(replay.players, viewer)
-      own_index = 0 if own_index == nil
-      opponent_index = own_index == 0 ? 1 : 0
+      own_side = own_index || 0
+      other_side = 1 - own_side
       [
         announcement_shortcut(
           key: "c",
@@ -370,26 +330,17 @@ module GameRoomGames
           label: _("read the available moves of the current piece"),
           command: "announce_moves"
         ),
-        surface_shortcut(
-          key: "k",
+        piece_navigation_shortcut(
+          key: "k", owner: replay.players[own_side], kind: "king",
+          observer_piece: (piece_label("#{own_side}k") if own_index.nil?),
           label: _("go to your next king"),
-          command: "navigate_piece",
-          payload: {
-            "owner" => replay.players[own_index],
-            "kind" => "king",
-            "empty_message" => _("You have no kings.")
-          }
+          empty_message: _("You have no kings.")
         ),
-        surface_shortcut(
-          key: "k",
-          modifiers: [:shift],
+        piece_navigation_shortcut(
+          key: "k", modifiers: [:shift], owner: replay.players[other_side], kind: "king",
+          observer_piece: (piece_label("#{other_side}k") if own_index.nil?),
           label: _("go to the opponent's next king"),
-          command: "navigate_piece",
-          payload: {
-            "owner" => replay.players[opponent_index],
-            "kind" => "king",
-            "empty_message" => _("The opponent has no kings.")
-          }
+          empty_message: _("The opponent has no kings.")
         ),
         surface_shortcut(
           key: "h",
@@ -558,7 +509,7 @@ module GameRoomGames
     def cache_available_moves(replay, actor, moves)
       replay.instance_variable_set(
         :@checkers_available_moves,
-        { actor: actor.to_s, moves: moves }.freeze
+        { state: replay.state, actor: actor.to_s, moves: moves }.freeze
       )
     end
 
@@ -566,8 +517,13 @@ module GameRoomGames
       moves.map(&:from).uniq.map { |position| labeler.call(position) }.join(", ")
     end
 
-    def apply_events!(state, events, repository, session, accepted, history)
-      events.each do |event|
+    def public_replay_result(state, accepted, history)
+      Replay.new(board: state[:board], players: state[:players], current_player: state[:current_player],
+        winner: state[:winner], draw: state[:draw], accepted_events: accepted, history: history, state: state)
+    end
+
+    def reduce_public_events(state, events, repository, session, _seen, history)
+      events.each_with_index do |event, index|
         break if state[:winner] != nil || state[:draw]
         next if event["action"].to_s != board_event_action
 
@@ -578,7 +534,7 @@ module GameRoomGames
         next if move == nil
 
         captured = apply_move!(state, move, actor)
-        accepted << event
+        yield event, index
         event_id = repository.event_id(event)
         history << move_history(event_id, actor, move, captured)
         finish_turn!(state, actor, event_id, history)
@@ -744,7 +700,10 @@ module GameRoomGames
 
     def capture_length_after(state, move, continuation_cache = nil)
       continuation_cache ||= {}
-      copy = duplicate_state(state)
+      # A possible jump changes only pieces and blockers. The draw history
+      # belongs to completed turns and can be large late in the game.
+      copy = {size: state[:size], rules: state[:rules], board: state[:board].map(&:dup),
+        capture_blockers: state.fetch(:capture_blockers, []).dup}
       marker = piece_owner(copy[:board][move.from[1]][move.from[0]])
       apply_step_to_board!(copy, move)
       key = [marker, move.to, compact_board_key(copy[:board]), copy.fetch(:capture_blockers, []).sort]
@@ -872,6 +831,16 @@ module GameRoomGames
       )
     end
 
+    def algebraic_history?(surface_state)
+      presentation = surface_state.respond_to?(:to_h) ? surface_state.to_h : {}
+      (presentation["coordinate_label_set"] || presentation[:coordinate_label_set]).to_s == 'algebraic'
+    end
+
+    def checkers_history_move(entry)
+      data = entry.value.to_h if entry.kind == :move && entry.value.respond_to?(:to_h)
+      data if data && !data['from_x'].nil? && !data['to_x'].nil?
+    end
+
     def checkers_move_history_text(data, notation:)
       piece = piece_label(data["piece"])
       from = checkers_history_field(data, "from", notation: notation)
@@ -952,6 +921,19 @@ module GameRoomGames
     def duplicate_state(state)
       state.merge(board: state[:board].map(&:dup), positions: state[:positions].dup,
         forced_from: state[:forced_from]&.dup, capture_blockers: state.fetch(:capture_blockers, []).map(&:dup))
+    end
+
+    def capture_blocker_text
+      _("Captured piece. This square stays blocked until the capture ends.")
+    end
+
+    def capture_blocker_labels(state)
+      blockers = state[:capture_blockers]
+      return if !blockers || blockers.empty?
+      labels = Array.new(state[:size]) { Array.new(state[:size]) }
+      text = capture_blocker_text
+      blockers.each { |x, y| labels[y][x] = text }
+      labels
     end
 
     def capture_blocked?(state, x, y)

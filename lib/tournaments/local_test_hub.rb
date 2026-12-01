@@ -114,10 +114,11 @@ module GameRoomTournaments
       intent = 'setup:' + SecureRandom.uuid
       publish = ->(**values) { workspace.publish(intent_id: intent, **values) if @owner.check }
       TournamentSetupEditor.new(program: @program, registry: @registry, configure: drafts.method(:configure),
-        publish: publish, alert: @alert, clock: @clock, publish_label: setup_publish_label).wait
+        publish: publish, alert: @alert, clock: @clock, publish_label: setup_publish_label, server_limits: server_setup_limits?).wait
     end
 
     def setup_publish_label; nil; end
+    def server_setup_limits?; false; end
 
     def browse
       PublicScreen.new(program: @program, registry: @registry, load: @workspace.method(:load),
@@ -155,7 +156,7 @@ module GameRoomTournaments
       intent = 'edit:' + SecureRandom.uuid
       callback = ->(**attributes) { @workspace.edit_tournament(tournament_id: publication['__id'], intent_id: intent, expected_generation: RegistrationProjection.publication_generation(publication), **attributes) if @owner.check }
       TournamentSetupEditor.new(program: @program, registry: @registry, configure: drafts.method(:configure), publish: callback,
-        alert: @alert, clock: @clock, publication: publication).wait
+        alert: @alert, clock: @clock, publication: publication, server_limits: server_setup_limits?).wait
     end
 
     def delete_tournament(publication)

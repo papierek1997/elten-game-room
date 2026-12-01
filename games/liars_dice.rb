@@ -1,5 +1,6 @@
 require_relative "base"
 require_relative "base/round_tournament"
+require_relative "public_event_replay"
 require_relative "../lib/game_bots"
 require_relative "../lib/liars_dice_secrets"
 
@@ -16,6 +17,7 @@ module GameRoomGames
     include PublicHistoryAnnouncements
     include HiddenSubmissions::Cleanup
     include RoundTournament
+    include PublicEventReplay
     GameRoomServerRandom.register("liars_dice", ["deal"])
 
     def id; "liars_dice"; end
@@ -45,8 +47,7 @@ module GameRoomGames
       _("Choose from 1 to 5 starting dice.") unless count.is_a?(Integer) && count.between?(1,5)
     end
 
-    def replay(session, events, repository)
-      players = repository.players_for(session)
+    def initial_public_replay_state(players, session)
       options = options_from_json(session["options"])
       state = {players: players, options: options, session_id: (session["__id"] || session["id"]).to_i,
         round: 1, phase: :committing, counts: players.to_h { |player| [player, options["starting_dice"]] },
@@ -55,23 +56,26 @@ module GameRoomGames
         winner: nil, draw: false}
       enable_round_tournament(state, session)
       HiddenSubmissions::Cleanup.start(state, session)
-      accepted, history, seen = [], [starting_history(players)], {}
-      events.each do |event|
+      state
+    end
+
+    def reduce_public_events(state, events, repository, session, seen, history)
+      events.each_with_index do |event, index|
         break if state[:phase] == :finished
         event_id = repository.event_id(event)
         next if seen[event_id]
-        actor = players.find { |player| same_user?(player, repository.actor_of(event, session)) }
         if event["action"] == "tournament_elimination"
           next unless apply_round_tournament_elimination(state, event, event_id, history) { restart_after_departure(state) }
         else
+          actor = player_key(state, repository.actor_of(event, session))
           next unless actor && apply_event(state, event, actor, event_id, history)
         end
-        accepted << event
         seen[event_id] = true
+        yield event, index
       end
-      Replay.new(players: players, current_player: state[:current_player], state: state, board: nil,
-        winner: state[:winner], draw: state[:draw], history: history, accepted_events: accepted)
     end
+
+    private :initial_public_replay_state, :reduce_public_events
 
     def active_actors(replay)
       return [] if replay.finished?

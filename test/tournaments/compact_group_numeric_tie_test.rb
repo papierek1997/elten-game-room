@@ -2,6 +2,7 @@ require_relative '../support/binary_rules_load' if ARGV.first
 require_relative '../support/assertions'
 require_relative '../../lib/tournaments/group_stage'
 require_relative '../../lib/tournaments/group_standings'
+require_relative '../../lib/tournaments/administrative_result'
 include GameRoomTest::Assertions
 T = GameRoomTournaments
 
@@ -112,4 +113,40 @@ end
 stage, = project(configuration, plan, without_scores)
 assert_equal(wildcards.sort, stage.fetch('cross_seeding').fetch('unresolved').sort)
 assert_equal('awaiting_results', T::GroupStage.calculate(configuration: configuration, results: without_scores.drop(1)).fetch('state'))
+
+# No score exists for an all-zero administrative award. It does not erase the
+# scores actually won on the field. A missing sporting score still prevents a
+# numeric decision. Exercise both the local plan and the wire projection.
+small = configuration.merge(participants: configuration[:participants].first(9))
+small_plan = T::GroupPlan.build(**small)
+%w[higher lower].each do |order|
+  [false, true].each do |missing|
+    candidates = []
+    results = small_plan.fetch('groups').each_with_index.flat_map do |group, index|
+      first, second, = group.fetch('units')
+      candidates << second
+      group.fetch('matches').map do |match|
+        people = match.fetch('participants')
+        award = if people.include?(first)
+          rival = (people - [first]).first
+          value = rival == second ? [1,5,8].fetch(index) : 0
+          scores = order == 'higher' ? {first=>11, rival=>value} : {first=>0, rival=>11-value}
+          {'winners'=>[first],'scores'=>scores,'score_order'=>order}
+        elsif missing
+          {'winners'=>[second]}
+        else
+          T::AdministrativeResult.build(units:people, all_zero:true).slice('winners','scores','resolution')
+        end
+        match.slice('id','participants').merge(award)
+      end
+    end
+    result, = project(small, small_plan, results)
+    if missing
+      assert_equal(candidates.sort, result.fetch('cross_seeding').fetch('unresolved').sort)
+    else
+      assert_equal('knockout_candidate', result.fetch('state'))
+      assert_equal([candidates.last], result.fetch('qualified') & candidates)
+    end
+  end
+end
 puts "PASS compact wildcard numeric ties: #{checks} complete producer/projection cases, mixed Integer/Float, score direction, input order, explicit tiebreaks, large integers and missing scores"

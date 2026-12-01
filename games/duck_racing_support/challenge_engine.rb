@@ -73,9 +73,8 @@ module GameRoomDuckRacing
       engine = engine_for(state[:kind])
       arguments = {seat: seat, action: input, now_ms: now_ms}
       if seed
-        return false unless seed.is_a?(Integer) && seed.between?(0, (1 << 128) - 1) &&
-          %w[dice_duel risky_dice].include?(state[:kind]) && input[:kind] == :roll
-        state[:model][:players].fetch(seat)[:random] = Random.new(seed)
+        return false unless NumericChallenges::ROLL_TYPES.include?(state[:kind])
+        arguments[:roll_seed] = seed
       end
       return false unless engine.submit(state[:model], **arguments)
 
@@ -84,16 +83,13 @@ module GameRoomDuckRacing
       true
     end
 
+    def expiry_due?(state, now_ms:)
+      engine_for(state[:kind]).expiry_due?(state[:model], now_ms: now_ms)
+    end
+
     def expire(state, now_ms:, seed: nil)
-      if seed && %w[dice_duel risky_dice].include?(state[:kind])
-        return false unless seed.is_a?(Integer) && seed.between?(0, (1 << 128) - 1)
-        # An expired turn can roll on behalf of more than one player. Their
-        # independent streams must come from this receipt, not the challenge
-        # seed which every participant has already seen.
-        random = Random.new(seed)
-        state[:participants].each do |seat|
-          state[:model][:players].fetch(seat)[:random] = Random.new(random.rand(1 << 128))
-        end
+      if seed && NumericChallenges::ROLL_TYPES.include?(state[:kind])
+        return NumericChallenges.expire(state[:model], now_ms: now_ms, roll_seed: seed)
       end
       engine_for(state[:kind]).expire(state[:model], now_ms: now_ms)
     end
@@ -118,6 +114,10 @@ module GameRoomDuckRacing
 
     def stimulus(state, seat:)
       AudioChallenges.stimulus(state[:model], seat: seat) if engine_for(state[:kind]) == AudioChallenges
+    end
+
+    def stimulus_id(state, seat:)
+      AudioChallenges.stimulus_id(state[:model], seat: seat) if engine_for(state[:kind]) == AudioChallenges
     end
 
     def current_turn(state)

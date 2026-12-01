@@ -65,8 +65,9 @@ assert_equal(%w[Alice Heidi], match.replay.state[:winners])
 assert_equal({'Alice'=>8,'Bob'=>22,'Carol'=>60,'Dave'=>26,'Eve'=>10,'Frank'=>14,'Grace'=>28,'Heidi'=>8},
   match.game.participant_scores(match.replay))
 before = Marshal.dump([match.replay, match.session, match.events])
-assert_equal('game-owned-result-v8', type::CURRENT_RESULT_POLICY)
+assert_equal('game-owned-result-v9', type::CURRENT_RESULT_POLICY)
 current = match.export(type::CURRENT_RESULT_POLICY)
+assert_equal(current, match.export('game-owned-result-v8'), 'A settled v8 tile match changed')
 assert_equal(%w[alice heidi], current['winners'], 'Current result dropped a public tied winner')
 assert_equal(false, current['draw'])
 assert_equal(match.game.participant_scores(match.replay).transform_keys(&:downcase), current['scores'])
@@ -80,7 +81,7 @@ assert(rows.fetch('alice')['points'] > rows.fetch('eve')['points'], 'Co-winners 
 
 # Historical receipts keep their original exports, even when that older
 # export omitted the co-winner. The new policy is chosen only for new binds.
-[nil, *type::EXPORT_POLICIES.reject { |policy| policy == type::WINNING_UNITS_RESULT_POLICY }].each do |policy|
+[nil, *type::EXPORT_POLICIES.reject { |policy| [type::WINNING_UNITS_RESULT_POLICY, type::SHARED_LEADERS_RESULT_POLICY].include?(policy) }].each do |policy|
   legacy = match.export(policy)
   assert_equal(['alice'], legacy['winners'], "Historical #{policy.inspect} winners changed")
   assert_equal(false, legacy['draw'])

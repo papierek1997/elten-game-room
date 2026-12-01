@@ -41,7 +41,7 @@ class DuckSilentTransitionsNativeTest
       program: -> { @program }, viewer: -> { 'Alice' }, client: -> { nil }, surface_state: -> { {} },
       clock: -> { @program.now_ms / 1000.0 }, covered: -> { false },
       speech: ->(text) { speak(text, stop: false, break_sequence: false) },
-      trace: ->(*_args, **_options) {}, history_changed: ->(*_args) {}, session_changed: -> {})
+      trace: ->(*_args, **_options) {}, session_changed: -> {})
     presenter.process_new_events(h.replay, session: h.session)
     h.open_round
     presenter.process_new_events(h.replay, session: h.session)

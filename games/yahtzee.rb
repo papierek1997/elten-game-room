@@ -1,4 +1,6 @@
 require_relative "base"
+require_relative "score_sheet_results"
+require_relative "public_event_replay"
 require_relative "../lib/game_bots"
 require_relative "../lib/five_dice_planner"
 require_relative "../lib/five_dice_upper_bonus"
@@ -10,6 +12,8 @@ require_relative "../lib/game_room_localization"
 module GameRoomGames
   using GameRoomLocalization::Translations
   class Yahtzee < Base
+    include ScoreSheetResults
+    include PublicEventReplay
     def player_spatial_audio?; true; end
     def round_timing_event_ids(replay, repository:)
       successive_round_timing_event_ids(replay, [:round_result])
@@ -114,16 +118,14 @@ module GameRoomGames
       }
     end
 
-    def replay(session, events, repository)
-      players = repository.players_for(session)
-      state = initial_state(players, options_from_json(session["options"]))
-      accepted = []
-      history = [starting_history(players)]
-      events.each do |event|
+    def public_replay_cache_minimum; 64; end
+
+    def reduce_public_events(state, events, repository, session, _seen, history)
+      events.each_with_index do |event, index|
         break if state[:winner] != nil || state[:draw]
         actor = repository.actor_of(event, session)
         if event['action'] == 'tournament_elimination'
-          accepted << event if apply_tournament_elimination(state, event, repository, history)
+          yield(event, index) if apply_tournament_elimination(state, event, repository, history)
           next
         end
         next if !same_user?(actor, state[:current_player])
@@ -133,13 +135,17 @@ module GameRoomGames
         when "score" then apply_score(state, event, actor, repository, history)
         else false
         end
-        accepted << event if applied
+        yield(event, index) if applied
       end
+    end
+
+    def public_replay_result(state, accepted, history)
       Replay.new(
-        board: nil, players: players, current_player: state[:current_player], winner: state[:winner],
+        board: nil, players: state[:players], current_player: state[:current_player], winner: state[:winner],
         draw: state[:draw], accepted_events: accepted, history: history, state: state
       )
     end
+    private :public_replay_cache_minimum, :reduce_public_events, :public_replay_result
 
     def active_actors(replay)
       replay.current_player == nil ? [] : [replay.current_player]
@@ -251,11 +257,10 @@ module GameRoomGames
       result = super
       active = tournament_active_players(replay, options: options)
       totals = replay.state.fetch(:totals)
-      maximum = active.map { |player| totals.fetch(player) }.max
       # The historical scalar replay calls every shared maximum a draw.
       # New bindings retain the actual winning subset; the shared exporter
       # recognizes a full-roster tie without changing old game/results data.
-      result.merge(winners: active.select { |player| totals.fetch(player) == maximum }, draw: false)
+      result.merge(winners: score_sheet_leaders(active, totals), draw: false)
     end
 
     def tournament_placement_scores(replay, options:)
@@ -271,17 +276,8 @@ module GameRoomGames
     end
 
     def custom_game_shortcuts(replay, viewer)
-      shortcuts = []
-      1.upto(6) do |value|
-        shortcuts << surface_shortcut(
-          key: value.to_s, label: _("select another die showing %{value}") % { value: value },
-          command: "select_die", payload: { "value" => value }
-        )
-        shortcuts << surface_shortcut(
-          key: value.to_s, modifiers: [:shift], label: _("keep another die showing %{value}") % { value: value },
-          command: "unselect_die", payload: { "value" => value }
-        )
-      end
+      selectable = !replay.finished? && same_user?(viewer, replay.current_player) && replay.state[:turn_rolls].between?(1, 2)
+      shortcuts = selectable ? dice_selection_shortcuts : []
       owner = player_key(replay.state, viewer)
       if owner
         shortcuts << browse_shortcut(key: "v", label: _("view your score sheet"), prompt: score_sheet_title(replay.state,owner), choices: score_sheet_choices(replay.state,owner))
@@ -289,15 +285,28 @@ module GameRoomGames
       others = replay.players.reject { |player| same_user?(player,viewer) }
       unless others.empty?
         choices = others.length == 1 ? score_sheet_choices(replay.state,others.first) : others.map do |player|
-          ShortcutChoice.new(label: participant_name(player), value: score_sheet_choices(replay.state,player))
+          page = browse_shortcut(key: "v", modifiers: [:shift], label: participant_name(player),
+            prompt: score_sheet_title(replay.state, player), choices: score_sheet_choices(replay.state, player))
+          ShortcutChoice.new(label: participant_name(player), value: page)
         end
         shortcuts << browse_shortcut(key: "v", modifiers: [:shift], label: _("view another player's score sheet"),
           prompt: others.length == 1 ? score_sheet_title(replay.state,others.first) : _("Choose a player's score sheet"), choices: choices)
       end
-      shortcuts + [
-        surface_shortcut(key: "space", label: _("read the dice and their selection state"), command: "announce_dice"),
-        announcement_shortcut(key: "s", label: _("read the scores"), message: scores_text(replay.state, sorted: true))
-      ]
+      shortcuts << if selectable
+        surface_shortcut(key: "space", label: _("read the dice and their selection state"), command: "announce_dice")
+      else
+        announcement_shortcut(key: "space", label: _("read the dice"), message: dice_text(replay.state))
+      end
+      shortcuts << announcement_shortcut(key: "s", label: _("read the scores"), message: scores_text(replay.state, sorted: true))
+    end
+
+    def dice_selection_shortcuts
+      (1..6).flat_map do |value|
+        [surface_shortcut(key: value.to_s, label: _("select another die showing %{value}") % { value: value },
+           command: "select_die", payload: { "value" => value }),
+         surface_shortcut(key: value.to_s, modifiers: [:shift], label: _("keep another die showing %{value}") % { value: value },
+           command: "unselect_die", payload: { "value" => value })]
+      end
     end
 
     def shortcut_features; super + [:last_roll]; end
@@ -311,13 +320,15 @@ module GameRoomGames
     end
     def score_sheet_choices(state,player)
       sheet = state[:sheets].fetch(player)
-      labels = [score_sheet_title(state,player)] + categories(state).map do |category|
+      labels = categories(state).map do |category|
         value = sheet.key?(category) ? sheet[category].to_s : _("not filled")
         "#{category_label(category)}: #{value}"
       end
-      upper = %w[ones twos threes fours fives sixes].sum { |c| sheet[c].to_i }
-      labels << (_("Ones through Sixes: %{points} of 63.") % { points: upper })
-      labels << (_("Bonus for Ones through Sixes: %{points}.") % { points: upper >= 63 ? 35 : 0 }) if state[:options]["upper_bonus"]
+      if state[:options]["upper_bonus"]
+        upper = %w[ones twos threes fours fives sixes].sum { |c| sheet[c].to_i }
+        labels << (_("Ones through Sixes: %{points} of 63.") % { points: upper })
+        labels << (_("Bonus for Ones through Sixes: %{points}.") % { points: upper >= 63 ? 35 : 0 })
+      end
       labels << (_("This sheet: %{points}.") % { points: sheet_total(state,player) })
       labels << (_("Total across matches: %{points}.") % { points: total_score(state,player) })
       labels.map { |label| ShortcutChoice.new(label: label,value: nil) }
@@ -391,7 +402,7 @@ module GameRoomGames
     def bot_tail_total(position, actor); total_score(position,actor); end
     def bot_tail_target(state, actor)
       return nil unless state[:match].to_i >= state[:options]['matches'].to_i
-      rivals = state[:players]-[actor]
+      rivals = tournament_remaining_players(state) - [actor]
       return nil unless rivals.all? { |p|unused_categories(state,p).empty? }
       rivals.map { |p|total_score(state,p) }.max
     end
@@ -473,11 +484,10 @@ module GameRoomGames
         actor: "", kind: :round_result
       )
       if state[:match].to_i >= state[:options]["matches"].to_i
-        maximum = active.map { |player| state[:totals].fetch(player) }.max
-        winners = active.select { |player| state[:totals][player] == maximum }
+        winners = score_sheet_leaders(active, state[:totals])
         state[:winner] = winners.one? ? winners.first : nil
         state[:draw] = winners.length > 1
-        history << result_history(event_id: event_id, winner: state[:winner], draw: state[:draw])
+        history << finished_result_history(event_id, winners, state[:players])
       else
         state[:match] += 1
         state[:sheets] = new_sheets(state[:players])
@@ -661,7 +671,7 @@ module GameRoomGames
       player = player_key(state, actor)
       return false if state[:match].to_i < state[:options]["matches"].to_i
       return false unless unused_categories(state, player) == [category]
-      others = state[:players] - [player]
+      others = tournament_remaining_players(state) - [player]
       return false unless others.all? { |other| unused_categories(state, other).empty? }
 
       sheet = state[:sheets][player].merge(category => score_category(category, state[:dice], state, player))

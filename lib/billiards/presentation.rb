@@ -132,13 +132,17 @@ module GameRoomBilliards
       when :zone_exit then _('%{ball} leaves corner zone %{number}.') % {ball: ball(event[:a], discipline: discipline), number: event[:zone] + 1}
       end
     end
-    def summary(result, discipline: 'practice', cue_id: nil)
+    def summary(result, discipline: 'practice', cue_id: nil, describe_miss: true)
       cue_id ||= result.events.find { |e| e[:kind] == :cue }&.dig(:a) || 0
       first = result.events.find { |e| e[:kind] == :ball && (e[:a] == cue_id || e[:b] == cue_id) }
       pots = result.events.select { |e| e[:kind] == :pocket }
-      text = first ? _('First contact: %{ball}.') % {ball: ball(first[:a] == cue_id ? first[:b] : first[:a], discipline: discipline)} : _('No object ball was hit.')
-      text += ' ' + (pots.empty? ? _('No balls pocketed.') : pots.map { |e| contact(e, discipline: discipline) }.join(' '))
-      GameRoomContent.utf8(text)
+      first_contact = if first
+        _('First contact: %{ball}.') % {ball: ball(first[:a] == cue_id ? first[:b] : first[:a], discipline: discipline)}
+      elsif describe_miss
+        _('No object ball was hit.')
+      end
+      pocketed = pots.empty? ? _('No balls pocketed.') : pots.map { |e| contact(e, discipline: discipline) }.join(' ')
+      GameRoomContent.utf8([first_contact, pocketed].compact.join(' '))
     end
     def cue(event)
       {cue: 'billiards_cue', ball: 'billiards_collision', rail: 'billiards_cushion', pocket: 'billiards_pocket'}[event[:kind]]

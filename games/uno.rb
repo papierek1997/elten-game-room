@@ -1,6 +1,7 @@
 require "digest"
 require_relative "card_game"
 require_relative "../lib/game_bots"
+require_relative "../lib/game_round_cues"
 
 require_relative "../lib/game_room_localization"
 
@@ -77,7 +78,7 @@ module GameRoomGames
         cues << "interception"
       end
       round_result = event_history.find { |entry| entry.kind == :round_result }
-      if round_result && GameRoomParticipants.includes?(after_replay.players, viewer)
+      if round_result && GameRoomRoundCues.active_listener?(self,before_replay,viewer)
         cues << (GameRoomParticipants.same?(round_result.actor, viewer) ? "win1" : "lose1")
       end
       cues
@@ -87,11 +88,11 @@ module GameRoomGames
       "uno"
     end
 
-    def notification_option_keys(_options); %w[deck interceptions super_interceptions score_limit]; end
+    def notification_option_keys(_options); %w[deck interceptions score_limit]; end
     def notification_variant(options)
-      interception = if options["interceptions"] == true || options["super_interceptions"] == true
+      interception = if options["interceptions"] == true
         _("with interceptions")
-      elsif options["interceptions"] == false && options["super_interceptions"] == false
+      elsif options["interceptions"] == false
         _("without interceptions")
       end
       [notification_choice(options, "deck"), interception, notification_points(options, "score_limit")].compact.join(", ")
@@ -190,6 +191,8 @@ module GameRoomGames
       [ids.length, ids.max.to_i]
     end
 
+    def cache_bot_delay_revision?; true; end
+
     def bot_move_delay(replay, actor, context: nil)
       state = replay.state
       return 0.0 if colour_choice_pending?(state) && same_user?(state[:colour_choice_player], actor)
@@ -202,7 +205,7 @@ module GameRoomGames
       deck = DECKS.find { |choice| choice.value == values["deck"] }&.label
       _("%{deck}; score limit %{score}; draw responses: %{responses}; optional draw limit: %{draws}; thinking time: %{time}; bot delay: %{delay} s") % {
         deck: deck, score: values["score_limit"], responses: values["draw_responses"] ? _("on") : _("off"),
-        draws: values["maximum_optional_draws"], delay: values["bot_delay"],
+        draws: values["allow_optional_draw"] ? values["maximum_optional_draws"] : 0, delay: values["bot_delay"],
         time: values["thinking_time"].to_i.zero? ? _("unlimited") : _("%{seconds} seconds") % { seconds: values["thinking_time"] }
       }
     end
@@ -341,7 +344,8 @@ module GameRoomGames
       state = replay.state
       return nil if state == nil || state[:phase] != :playing || state[:buzzer_active]
       return nil if colour_choice_pending?(state) || !same_user?(state[:current_player], viewer)
-      return nil if %w[straights interceptions super_interceptions buzzers].any? { |key| state[:options][key] }
+      options = state[:options]
+      return nil if options["straights"] || options["interceptions"] || buzzer_cards_active?(options)
 
       actions = legal_actions(replay, viewer).select do |action|
         action["kind"] == "card" && action["action"] == "play" && !action["interception"] && !action["straight"]
@@ -996,9 +1000,13 @@ module GameRoomGames
       when "flip" then flip_deck
       else classic_deck
       end
-      return cards if !options["buzzers"] || options["deck"].to_s == "flip"
+      return cards unless buzzer_cards_active?(options)
 
       cards + buzzer_cards
+    end
+
+    def buzzer_cards_active?(options)
+      options["buzzers"] && options["deck"].to_s != "flip"
     end
 
     def buzzer_cards

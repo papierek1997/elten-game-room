@@ -108,13 +108,9 @@ class GameScreen
     @surface_state = {}
     prepare_board_preferences
     @selected_surface_action = nil
-    @history_index = 0
-    @users_index = 0
-    @form_index = 0
     @focus_location = [:game, 0]
     @surface_identity = nil
     @pending_event_ids = []
-    @history_follows_tail = true
     @new_session_id = nil
     @automatic_recovery_pending = false
     @focus_new_game = false
@@ -263,8 +259,8 @@ class GameScreen
         signal_received_at,
         stage_started_at: replay_started_at
       )
-      process_new_table_activity(replay)
-      process_new_events(replay, signal_received_at: signal_received_at)
+      process_new_table_activity
+      process_new_events(replay, signal_received_at: signal_received_at, source_events: snapshot.events)
       @pending_signal_received_at = nil
       verify_pending_move(replay) unless using_cached_payload
 
@@ -301,7 +297,7 @@ class GameScreen
         status = network_task(_("Pause between rounds"), ui: :none) do
           @session_runner.toggle_round_pause(session: @session, replay: replay)
         end
-        speak(_("You can pause only between rounds.")) if status && status != :ok
+        speak(_("You can pause only between rounds.")) if status == :unavailable
         @suppress_surface_focus = true
       when :save_game
         if GameRoomTournamentMarker.present?(@table, @session)
@@ -481,36 +477,49 @@ class GameScreen
     packet = runner.presentation_snapshot
     if packet && !packet.equal?(@background_presented_snapshot)
       @background_presented_snapshot = packet
-      data = Marshal.load(Marshal.dump(packet))
-      if data[:session]['__aborted'] && @program.respond_to?(:background_music)
-        @program.background_music.leave_game(event_presenter)
-      end
+      data = GameRoomSnapshot.copy(packet)
       @background_timer_data = nil
-      present_session_membership(data[:members])
-      if @game.background_client? && !data[:session]["__aborted"]
-        start_game_client(session: data[:session], owner: data[:session]["__table_owner"] || @table_owner)
-        @game_client.update_table_control(data[:session]) if @game_client&.respond_to?(:update_table_control)
-        @game_client&.before_wait(data[:replay], Session.name) unless @game.paced_event_presentation?
-      end
-      process_new_table_activity(data[:replay], entries: data[:activity], background: true)
-      if !data[:session]["__aborted"] && prepare_presentation_session(data[:session], background: true)
-        @background_timer_data = data
-        process_new_events(data[:replay], session: data[:session], background: true)
-        @game_client&.before_wait(data[:replay], Session.name) if @game.background_client? && @game.paced_event_presentation?
-      elsif data[:session]["__aborted"] && @game.background_client?
-        @game_client&.close
+      # Chat/activity has its own cursor. An older worker packet cannot take
+      # back a played turn, drive the realtime client or start an old timer.
+      if older_background_game_snapshot?(data)
+        process_new_table_activity(entries: data[:activity], background: true)
+      else
+        present_background_packet(data)
       end
     end
     event_presenter.event_presentation&.advance
-    if @background_timer_data
+    if @background_timer_data && !older_background_game_snapshot?(@background_timer_data)
       data = @background_timer_data
       clock = @action_clock ||= GameRoomSessionClock.new
       now = clock.public_send(@game.precise_action_clock? ? :now_f : :now, data[:session])
       announce_due_timers(data[:replay], now: now)
       if @game.background_client?
-        runner.publish_view(session: data[:session], replay: data[:replay], busy: event_presentation_busy?,
-          context: action_context(session: data[:session], table_owner: data[:session]["__table_owner"] || @table_owner))
+        publish_runner_view(runner, data[:session], data[:replay], busy: event_presentation_busy?)
       end
+    end
+  end
+
+  private def older_background_game_snapshot?(data)
+    event_presenter.older_game_snapshot?(data[:session], data[:snapshot].events)
+  end
+
+  private def present_background_packet(data)
+    if data[:session]['__aborted'] && @program.respond_to?(:background_music)
+      @program.background_music.leave_game(event_presenter)
+    end
+    present_session_membership(data[:members])
+    if @game.background_client? && !data[:session]["__aborted"]
+      start_game_client(session: data[:session], owner: data[:session]["__table_owner"] || @table_owner)
+      @game_client.update_table_control(data[:session]) if @game_client&.respond_to?(:update_table_control)
+      @game_client&.before_wait(data[:replay], Session.name) unless @game.paced_event_presentation?
+    end
+    process_new_table_activity(entries: data[:activity], background: true)
+    if !data[:session]["__aborted"] && prepare_presentation_session(data[:session], background: true)
+      @background_timer_data = data
+      process_new_events(data[:replay], session: data[:session], background: true, source_events: data[:snapshot].events)
+      @game_client&.before_wait(data[:replay], Session.name) if @game.background_client? && @game.paced_event_presentation?
+    elsif data[:session]["__aborted"] && @game.background_client?
+      @game_client&.close
     end
   end
 
@@ -532,16 +541,24 @@ class GameScreen
 
   def publish_session_view(replay, surface)
     return unless @session_runner
-    @session_runner.publish_view(session: @session, replay: replay,
-      busy: event_presentation_busy? || connection_recovery_pending?, context: action_context, surface: surface)
+    publish_runner_view(@session_runner, @session, replay,
+      busy: event_presentation_busy? || connection_recovery_pending?, surface: surface)
     status = @session_runner.take_action_error(@session, replay)
     @game_client.automatic_error(status) if status && @game_client&.respond_to?(:automatic_error)
     error = @session_runner.take_error
     if error
+      return announce_full_history if GameRoomNetworkErrors.history_full?(error)
       raise error unless GameRoomNetworkErrors.expected?(error) || GameRoomNetworkErrors.cancelled?(error)
       @automatic_recovery_pending = true
       @synchronizer.request_recovery!(delay: @session_runner.recovery_delay)
     end
+  end
+
+  # A GUI frame publishes only its live draft. Rule options, clock, private
+  # submissions and randomness belong to the independently validated action.
+  private def publish_runner_view(runner, session, replay, busy:, surface: nil)
+    context = GameRoomGames::ActionContext.new(local_data: @game_client&.context_data)
+    runner.publish_view(session: session, replay: replay, busy: busy, context: context, surface: surface)
   end
 
 
@@ -994,15 +1011,10 @@ class GameScreen
     actor = selected_action_actor(selection, replay)
 
     if @session_runner
-      inserted = submit_runner_action(replay, selection, actor, title: title)
-      return nil unless inserted
-      updated = @game.replay(@session, replay.accepted_events + inserted, @repository)
-      accepted_ids = updated.accepted_events.map { |event| @repository.event_id(event) }
-      if inserted.any? { |event| !accepted_ids.include?(@repository.event_id(event)) }
-        alert(_("The game changed before your action was accepted. Please choose again."))
-        return nil
-      end
-      return [updated, inserted]
+      confirmed = nil
+      inserted = submit_runner_action(replay, selection, actor, title: title) { |view| confirmed = view }
+      return [confirmed, inserted] if inserted && confirmed
+      return nil
     end
 
     status, plan = @game.action_for(
@@ -1031,20 +1043,19 @@ class GameScreen
     return nil if inserted == nil || inserted.empty?
 
     updated = @game.replay(@session, replay.accepted_events + inserted, @repository)
-    accepted_ids = updated.accepted_events.map { |event| @repository.event_id(event) }
-    if inserted.any? { |event| !accepted_ids.include?(@repository.event_id(event)) }
+    unless GameRoomSessionContracts::ActionReceipt.accepted?(updated.accepted_events, inserted, @repository)
       alert(_("The game changed before your action was accepted. Please choose again."))
       return nil
     end
     [updated, inserted]
   end
 
-  def submit_runner_action(replay, selection, actor, title:, intent: nil)
+  def submit_runner_action(replay, selection, actor, title:, intent: nil, &on_confirmed)
     surface, surface_session = @layout&.surface, @layout&.session_id
     result = network_task(title) do
       next unless intent == nil || pending_move_current?(intent)
       @session_runner.submit(session: intent ? intent.session : @session, replay: replay, selection: selection,
-        actor: actor, controller: !same_user?(actor, Session.name))
+        actor: actor, controller: !same_user?(actor, Session.name), &on_confirmed)
     end
     return nil unless result
     status, inserted = result
@@ -1120,13 +1131,9 @@ class GameScreen
     @surface_state = {}
     @selected_surface_action = nil
     @pending_move_intent = nil
-    @history_index = 0
-    @users_index = 0
-    @form_index = @layout ? @layout.form.index.to_i : 0
     @focus_location = @layout&.focus_location || [:game, 0]
     @surface_identity = nil
     @pending_event_ids = []
-    @history_follows_tail = true
     @suppress_surface_focus = false
     @latest_wait_replay = nil
     @rules_shortcut_snapshot = nil
@@ -1229,18 +1236,16 @@ class GameScreen
     [:updated, snapshot, activity_entries_for(snapshot)]
   end
 
-  def apply_room_snapshot(users, history, replay, snapshot, activity_entries)
+  def apply_room_snapshot(replay, snapshot, activity_entries)
     present_session_membership(snapshot.members)
     @room_snapshot = snapshot
     @table = snapshot.table
     @table_owner = @table["owner"] || @table["__insertion_user"]
     @layout.voice_button.voice_table = @table
     @activity_entries = activity_entries.to_a
-    process_new_table_activity(replay)
+    process_new_table_activity
     @layout.update_users(room_user_items(replay), header: users_header)
-    @layout.update_history(combined_history_items(replay))
-    @users_index = users.index.to_i
-    @history_index = history.entry_index
+    refresh_history_control(replay)
   end
 
   def remote_game_update(revision, force: false)
@@ -1303,7 +1308,7 @@ class GameScreen
     @activity_repository.entries_for(snapshot.table, viewer: Session.name)
   end
 
-  def combined_history_entries(replay)
+  def combined_history_entries(replay, read_only: false)
     game_entries = @game.history_entries_for_display(
       replay,
       Session.name,
@@ -1322,21 +1327,22 @@ class GameScreen
       end + local_entries
     end
 
-    @activity_repository.merged_history_entries(
+    entries = @activity_repository.merged_history_entries(
       game_entries: game_entries,
       game_events: replay.accepted_events,
       activity_entries: @activity_entries.to_a,
-      game_name: @game_name
-    ) + local_entries
+      game_name: @game_name,
+      read_only: read_only
+    )
+    local_entries.empty? ? entries : entries + local_entries
   end
 
   def combined_history_items(replay)
-    combined_history_entries(replay).map(&:text)
+    combined_history_entries(replay, read_only: true).map(&:text)
   end
 
-  def refresh_history_control(history, replay)
+  def refresh_history_control(replay)
     @layout.update_history(combined_history_items(replay))
-    @history_index = history.entry_index
   end
 
   # Clients publish a cheap revision when private, presentation-only history
@@ -1349,17 +1355,16 @@ class GameScreen
     revision = client.local_history_revision
     return if @history_client.equal?(client) && @history_client_revision == revision
 
-    refresh_history_control(@layout.history, replay)
+    refresh_history_control(replay)
     @history_client, @history_client_revision = client, revision
   end
 
-  def process_new_table_activity(replay, entries: @activity_entries, background: false)
-   event_presenter.last_seen_activity_id = @layout.activity_cursor if !background && event_presenter.last_seen_activity_id == nil && @layout != nil
-   changed = event_presenter.process_table_activity(entries, viewer: Session.name,
-     text: ->(entry) { @activity_repository&.text_for(entry, game_name: @game_name, global: false) })
-   follow_presentation_history(replay) if !background && changed
-   @layout.activity_cursor = event_presenter.last_seen_activity_id if !background && @layout != nil
- end
+  def process_new_table_activity(entries: @activity_entries, background: false)
+    event_presenter.last_seen_activity_id = @layout.activity_cursor if !background && event_presenter.last_seen_activity_id == nil && @layout != nil
+    event_presenter.process_table_activity(entries, viewer: Session.name,
+      text: ->(entry) { @activity_repository&.text_for(entry, game_name: @game_name, global: false) })
+    @layout.activity_cursor = event_presenter.last_seen_activity_id if !background && @layout != nil
+  end
 
   def queue_chat_submission(control, message, session_id:)
     result = @chat_sends.enqueue(control, message: message, session_id: session_id,
@@ -1657,13 +1662,8 @@ class GameScreen
       game: -> { @game }, repository: -> { @repository }, program: -> { @program }, viewer: -> { Session.name },
       client: -> { @game_client }, surface_state: -> { @surface_state }, clock: -> { monotonic_time },
       covered: -> { table_presentation_covered? }, speech: ->(message) { speak_table_automatically(message) },
-      trace: method(:log_signal_timing), session_changed: -> { @background_timer_data = nil },
-      history_changed: ->(replay, initial) { follow_presentation_history(replay, initial: initial) }
+      trace: method(:log_signal_timing), session_changed: -> { @background_timer_data = nil }
     )
-  end
-
-  def follow_presentation_history(replay, initial: false)
-    @history_index = [combined_history_items(replay).length - 1, 0].max if initial || @history_follows_tail
   end
 
   def event_presentation_busy?(*args, **options)
@@ -1726,12 +1726,13 @@ class GameScreen
   def verify_pending_move(replay)
     if @repository.respond_to?(:consume_recovered_events)
       recovered = @repository.consume_recovered_events(@session)
-      @pending_event_ids = (@pending_event_ids.to_a + recovered.map { |event| @repository.event_id(event) }).uniq
+      unless recovered.empty?
+        @pending_event_ids = (@pending_event_ids.to_a + recovered.map { |event| @repository.event_id(event) }).uniq
+      end
     end
-    return if @pending_event_ids.empty?
+    return if @pending_event_ids.to_a.empty?
 
-    accepted_ids = replay.accepted_events.map { |event| @repository.event_id(event) }
-    accepted = @pending_event_ids.all? { |event_id| accepted_ids.include?(event_id) }
+    accepted = GameRoomSessionContracts::ActionReceipt.accepted_ids?(replay.accepted_events, @pending_event_ids, @repository)
     alert(_("The game changed before your action was accepted. Please choose again.")) if !accepted
     @pending_event_ids = []
   end
@@ -1753,6 +1754,10 @@ class GameScreen
     nil
   rescue StandardError => error
     @layout&.computer_changes&.clear
+    if GameRoomNetworkErrors.history_full?(error)
+      announce_full_history unless silent
+      return nil
+    end
     if error.is_a?(GameRoomSessionRunner::StaleView)
       @automatic_recovery_pending = true
       @synchronizer&.request_recovery!
@@ -1776,11 +1781,14 @@ class GameScreen
     task&.close
   end
 
+  def announce_full_history
+    alert(_("This table's history is full. No further moves can be recorded here."))
+  end
+
   def remember_layout_position(layout = @layout)
     snapshot = layout.snapshot
     @surface_state, @surface_identity = snapshot.surface_state, snapshot.surface_identity
-    @history_index, @history_follows_tail = snapshot.history_index, snapshot.history_follows_tail
-    @users_index, @form_index, @focus_location = snapshot.users_index, snapshot.form_index, snapshot.focus_location
+    @focus_location = snapshot.focus_location
     @chat_text, @chat_index, @chat_check = snapshot.chat_text, snapshot.chat_index, snapshot.chat_check
   end
 

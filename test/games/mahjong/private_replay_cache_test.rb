@@ -1,4 +1,5 @@
 require_relative '../../support/mahjong_private_pools'
+require_relative '../../support/snapshot_work'
 require 'timeout'
 
 class MahjongCacheRepository
@@ -34,7 +35,7 @@ def normalized_private_replay(value)
   end
 end
 
-def checked_private_cache(game, session, events, repository, label:, applies: nil, audits: nil)
+def checked_private_cache(game, session, events, repository, label:, applies: nil, audits: nil, native_append: false)
   resource = repository.resource
   begin
     repository.resource = nil
@@ -47,10 +48,13 @@ def checked_private_cache(game, session, events, repository, label:, applies: ni
   trace = TracePoint.new(:call) do |point|
     if point.defined_class == GameRoomGames::MahjongPrivateTableReplay
       counts[point.method_id] += 1
+    elsif point.defined_class == GameRoomReplayCache::Input && %i[event_id index_of].include?(point.method_id)
+      counts[point.method_id] += 1
     end
   end
   actual = nil
-  trace.enable { actual = game.replay(session, events, repository) }
+  build = -> { trace.enable { game.replay(session, events, repository) } }
+  actual = native_append ? GameRoomTest::SnapshotWork.without_prefix_walk(&build) : build.call
   assert(normalized_private_replay(actual) == normalized_private_replay(expected), "#{label}: differs from a complete uncached replay")
   assert(counts[:private_table_apply] == applies, "#{label}: repeated #{counts[:private_table_apply]} rules, expected #{applies}") unless applies.nil?
   assert(counts[:private_table_audit] == audits, "#{label}: repeated #{counts[:private_table_audit]} audits, expected #{audits}") unless audits.nil?
@@ -210,7 +214,8 @@ end
     ready_action = game.legal_actions(harness.replay('Alice'), 'Alice').find { |action| action['action'] == 'ready' }
     PrivateCardGamesTest.submit(harness, runners, 'Alice', ready_action)
     appended = harness.as('Alice') { native.snapshot_for(harness.session, read_only: true) }
-    checked_private_cache(tested, appended.session, appended.events, repository, label: "#{variant}/ready-append", applies: 1, audits: 0)
+    _, work = checked_private_cache(tested, appended.session, appended.events, repository, label: "#{variant}/ready-append", applies: 1, audits: 0, native_append: true)
+    assert(work[:event_id] <= 3 && work[:index_of] <= 4, "One ready vote revisited old row IDs or audit tape positions: #{work.slice(:event_id,:index_of)}")
     puts "PASS private Mahjong #{variant} cache: cold equality, raw/history/sealed ownership, strict winning append, warm0/0 and ready1/0"
   ensure
     runners&.each_value(&:close)

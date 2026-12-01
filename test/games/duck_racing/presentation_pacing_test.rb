@@ -11,7 +11,7 @@ def paced_presenter(h, program, spoken, client_events, covered: false)
     program: -> { program }, viewer: -> { 'Alice' }, client: -> { client }, surface_state: -> { {} },
     clock: -> { program.now_ms / 1000.0 }, covered: -> { covered },
     speech: ->(text) { spoken << [program.now_ms, text] }, trace: ->(*_args, **_options) {},
-    history_changed: ->(*_args) {}, session_changed: -> {})
+    session_changed: -> {})
 end
 
 [false, true].each do |covered|

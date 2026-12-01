@@ -5,11 +5,11 @@ include GameRoomTest::Assertions
 def loop_update(*); end
 
 hand_labels = {
-  "en" => "Your hand, high card points:",
-  "pl" => "Twoja ręka, punkty honorowe:",
-  "cs" => "Vaše karty, figurové body:",
-  "es" => "Tu mano, puntos de honor:",
-  "ru" => "Ваша рука, очки за фигуры:"
+  "en" => "Your hand, starting high card points:",
+  "pl" => "Twoja ręka, punkty honorowe na początku rozdania:",
+  "cs" => "Vaše karty, figurové body na začátku rozdání:",
+  "es" => "Tu mano, puntos de honor al inicio del reparto:",
+  "ru" => "Ваша рука, очки за фигуры в начале сдачи:"
 }
 
 %w[en pl cs es ru].each do |language|

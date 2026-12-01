@@ -36,8 +36,13 @@ delayed=LocalConferenceDevice.new
 delayed.channel=Struct.new(:id).new(0)
 pending=GameRoomTableVoiceMembership.new(conference:delayed)
 pending.remember(table)
+other=voice.merge('head'=>'later','name'=>'Replacement conversation','channel_id'=>556,'creator'=>'Carol')
+published=table.merge('voice'=>other)
+pending.observe(published) # Another invitation is not a successful join.
 delayed.channel=Struct.new(:id,:name).new(555,'Our table')
-assert(pending.depart(table.merge('voice'=>GameRoomTableVoice.empty)),'Asynchronous join lost its table identity')
+assert_equal(voice,pending.context(published)['voice'],'New invitation hid a delayed native join')
+assert_equal(other,pending.context(published.merge('__id'=>21))['voice'],'Connection identity leaked to another table')
+assert(pending.depart(published),'Asynchronous join lost its table identity')
 assert_equal(1,delayed.leaves,'The native update arrived after remember and was not disconnected')
 
 kept=LocalConferenceDevice.new
@@ -48,3 +53,23 @@ assert(retained.depart(table,disconnect:false),'Table-only departure failed')
 assert_equal(0,kept.leaves,'Table-only departure called Conference.leave')
 assert_equal(555,kept.channel.id,'Table-only departure changed the conference')
 assert(!retained.connected?(table.merge('voice'=>GameRoomTableVoice.empty)),'Table-only departure retained an obsolete table tracker')
+
+# Join acknowledged, then the table leaves before the local channel arrives.
+# Only a confirmed ordinary leave may disconnect that exact connection.
+[:leave, :table_only, :wrong_name, :new_join, :expired, :account_changed].each do |mode|
+  local=LocalConferenceDevice.new
+  local.channel=Struct.new(:id,:name).new(0,'')
+  now,account=10.0,'Alice'
+  tracker=GameRoomTableVoiceMembership.new(conference:local,clock:->{now},user:->{account})
+  tracker.remember(table)
+  assert(tracker.connected_or_joining?(published),'Replaced invitation hid pending join from departure choices')
+  assert(tracker.depart(published,disconnect:mode!=:table_only),'Table departure failed before channel delivery')
+  assert(!tracker.departure_due?,'A lookup was treated as a current voice connection')
+  tracker.remember(published) if mode==:new_join
+  now+=120 if mode==:expired
+  account='Carol' if mode==:account_changed
+  local.channel=Struct.new(:id,:name).new(555,mode==:wrong_name ? 'Other' : 'Our table')
+  2.times { tracker.finish_departure if tracker.departure_due? }
+  assert_equal(mode==:leave ? 1 : 0,local.leaves,"#{mode}: deferred leave reached the wrong conference or ran twice")
+  assert_equal(mode==:expired,!!tracker.take_departure_warning,"#{mode}: uncertain cleanup was silent or an unrelated user was notified")
+end

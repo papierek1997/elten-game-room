@@ -76,7 +76,7 @@ class DuckClientNativeControlsTest
     key_frame([[0x0D, :repeat]], held: [0x0D])
     assert_equal(saved, Marshal.dump(request))
     assert_equal(draft, chat.text)
-    assert_equal(1, @game.loads)
+    assert_equal(0, @game.loads, 'Entering a number after a refresh should not read quiz resources')
   ensure
     close
   end
@@ -173,7 +173,7 @@ class DuckClientNativeControlsTest
     assert(trace.finished?, 'A covered native form stopped the deadline')
     assert_equal('submit_trace', request['action'])
     assert_equal(4, request['trace']['actions'].count { |entry| entry['input']['kind'] == 'tone' })
-    assert_equal(1, @game.loads)
+    assert_equal(0, @game.loads, 'Rhythm does not use a question set')
   ensure
     $lastactivecontrols = []
     close
