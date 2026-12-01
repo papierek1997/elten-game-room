@@ -12,12 +12,22 @@ module GameRoomTournaments
       return {'opens'=>nil,'closes'=>0,'starts'=>0,'deadline'=>0,'windows'=>[]} unless publication
       schedule=TournamentTiming.schedule(publication)
       values={'opens'=>publication['registration_opens_at'],'closes'=>publication['registration_closes_at'],
-        'starts'=>TournamentTiming.starts_at(publication) || 0,'deadline'=>TournamentTiming.deadline_at(publication) || 0,
+        'starts'=>TournamentTiming.starts_at(publication,schedule) || 0,'deadline'=>TournamentTiming.deadline_at(publication,schedule) || 0,
         'windows'=>Publication::Data.copy(schedule.fetch('windows'))}
       values['timezone']=publication.fetch('timezone') unless values['windows'].empty?
       hours=schedule['daily_hours']
       values['daily_hours']=Publication::Data.copy(hours) if hours
       values
+    end
+
+    def self.validation_message(code)
+      case code
+      when :registration_opens_after_start then _("Registration cannot open after the tournament starts.")
+      when :registration_after_start then _("Registration must close no later than the tournament starts.")
+      when :invalid_registration_time,:invalid_registration_window then _("Registration cannot close before it opens.")
+      when :deadline_before_start then _("The deadline must be later than the tournament start.")
+      when :invalid_playing_hours then _("Choose different start and end times, or turn off the playing-hours limit.")
+      end
     end
 
     def initialize(program:,values:,alert:,clock:)
@@ -35,13 +45,15 @@ module GameRoomTournaments
       @open_date=TournamentDateTimeField.new(time:@values['opens'].to_i>0 ? Time.at(@values['opens']).getlocal : now,label:text(_("Registration opens")),deferred:true)
       @dates={}
       @scheduled={}
-      start_time=@values['starts']>0 ? Time.at(@values['starts']).getlocal : now+3600
       [['closes',_("Schedule the close of registration"),_("Registration closes")],
         ['starts',_("Schedule the tournament start"),_("Tournament starts")],
         ['deadline',_("Set an optional deadline"),_("Tournament deadline")]].each do |key,label,date_label|
         @scheduled[key]=CheckBox.new(text(label),checked:@values[key]>0)
-        default_time=key=='deadline' ? start_time+86400 : now+3600
-        @dates[key]=TournamentDateTimeField.new(time:@values[key]>0 ? Time.at(@values[key]).getlocal : default_time,label:text(date_label),deferred:true)
+        @dates[key]=TournamentDateTimeField.new(time:@values[key]>0 ? Time.at(@values[key]).getlocal : now+3600,label:text(date_label),deferred:true)
+      end
+      if @values['deadline'].zero?
+        @dates['deadline'].suggest_day_after(@dates['starts'])
+        @dates['starts'].on_change { @dates['deadline'].suggest_day_after(@dates['starts']) }
       end
       hours=@values['daily_hours']
       @limited=CheckBox.new(text(_("Limit playing hours")),checked:!hours.nil?)
@@ -110,13 +122,8 @@ module GameRoomTournaments
       TournamentTiming.validate!(row,schedule)
       finish(values)
     rescue Publication::Invalid=>error
-      message=case error.code
-      when :registration_after_start then _("Registration must close no later than the tournament starts.")
-      when :deadline_before_start then _("The deadline must be later than the tournament start.")
-      when :invalid_playing_hours then _("Choose different start and end times, or turn off the playing-hours limit.")
-      else _("Registration cannot close before it opens.")
-      end
-      @alert.call(text(message))
+      message=self.class.validation_message(error.code) || _("Check tournament settings and dates: %{reason}")
+      @alert.call(text(message)%{reason:error.code})
     rescue LocalRegistrationTime::Invalid=>error
       @alert.call(error.message)
     end

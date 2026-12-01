@@ -64,7 +64,6 @@ class GameRoomStatisticsScreen
 
   def run
     @work = GameRoomBackground::Work.new
-    @generation = 0
     update_periods
     @period_list = ListBox.new(@periods.map(&:label), header: text(_("Period")), quiet: true)
     @summary = EditBox.new(text(_("Statistics")),
@@ -165,15 +164,19 @@ class GameRoomStatisticsScreen
   # queuing every arrow key. Results only touch controls on the UI thread.
   def request_data(refresh_years: false)
     return if @closed
-    previous = @pending_request || @active_request
-    if @period && previous && previous[:period].key == @period.key && previous[:date] == @date &&
-        (!refresh_years || previous[:refresh_years])
+    return if covers_selection?(@pending_request, refresh_years)
+    if covers_selection?(@active_request, refresh_years)
+      @pending_request = nil
       return
     end
-    @generation += 1
-    @pending_request = @period && {generation: @generation, period: @period, date: @date, refresh_years: refresh_years}.freeze
+    @pending_request = @period && {period: @period, date: @date, refresh_years: refresh_years}.freeze
     render_data(nil, loading: !@period.nil?)
     start_pending
+  end
+
+  def covers_selection?(request, refresh_years = false)
+    request && @period && request[:period].key == @period.key && request[:date] == @date &&
+      (!refresh_years || request[:refresh_years])
   end
 
   def start_pending
@@ -205,8 +208,7 @@ class GameRoomStatisticsScreen
       return false
     end
     if (outcome = @work.take)
-      request, @active_request = @active_request, nil
-      @active_token = nil
+      request = @active_request
       result, error = outcome
       log_read_error(error) if error
       result ||= {years: nil, data: nil}
@@ -215,15 +217,18 @@ class GameRoomStatisticsScreen
       if request[:refresh_years] && request[:date] == @date
         @years_unavailable = result[:years].nil?
         @years = result[:years] unless @years_unavailable
+        previous_key = @period&.key
         rebuild_periods
         render_periods
+        request_data if @period&.key != previous_key
       end
-      if request[:generation] == @generation
+      if !@pending_request && covers_selection?(request)
         render_data(result[:data])
         if @form.fields[@form.index].equal?(@summary) && @form.game_room_hotkeys_active? && !@form.game_room_background_help?
           @summary.focus
         end
       end
+      @active_request = @active_token = nil
     end
     start_pending
     !!(@active_request || @pending_request)

@@ -39,4 +39,34 @@ found = false
   raise unless env.step(moves.fetch(rng.rand(moves.length)))==:ok
 end
 raise 'Reference position never occurred' unless found
+# Leave the final hand to an actual bot in each supported team arrangement.
+# Scores in these games belong to teams, even though turns belong to seats.
+[[4, 2, 1], [6, 2, 4], [6, 3, 2]].each do |seats, team, seed|
+  game = GameRoomGames::CribbageTable.new
+  users = %w[Alice Bob] + GameRoomParticipants.bots_for(1, seats - 2)
+  opts = game.with_team_assignment(game.default_options.merge('team_size'=>team),
+    players: users, seats: users.each_index.map { |i| i / team })
+  env = GameRoomTest::PrivateSimulation.new_game(game:game, players:users, options:opts, seed:seed)
+  picker = GameRoomBots::Coordinator.new
+  rng = Random.new(seed * 201 + 17)
+  alone = false
+  85.times do
+    r = env.replay
+    break if r.state[:phase] == :manual_count
+    who = r.current_player
+    moves = env.legal_actions
+    if GameRoomParticipants.bot?(who)
+      if r.state[:phase] == :playing && r.state[:hands].reject { |_, hand| hand.empty? }.keys == [who] &&
+          moves.any? { |m| m['kind']=='card' }
+        raise 'Invalid team fixture' if r.state.fetch(:scores).key?(who)
+        alone = true
+      end
+      action = picker.decide_next(game:game, replay:r, context:env.context).action
+    else
+      action = moves.fetch(rng.rand(moves.size))
+    end
+    raise 'Rejected pegging choice' unless moves.include?(action) && env.step(action)==:ok
+  end
+  raise "Team game #{seats}/#{team} did not reach counting" unless alone && env.replay.state[:phase] == :manual_count
+end
 puts 'PASS six-player Cribbage: last hand plays for four rather than two points'

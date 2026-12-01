@@ -46,3 +46,17 @@ replay.state[:position] = 3
 presenter.announce_due_timers(replay, now: 135)
 assert(sounds.length == 3 && spoken.last == '5 seconds remain.', 'Warning bypassed sound preferences')
 puts 'PASS Quiz: short status, silent reveal, countdown sound once, expiry, next question/game and mute preference'
+
+# The live timer of a returning viewer starts at the reconstructed board.
+# The missed warning is not played retroactively, but expiry is still current.
+program.define_singleton_method(:game_room_sound_enabled?) { |_name| true }
+[115,119].each_with_index do |arrival,index|
+  spoken.clear; sounds.clear
+  presenter.prepare_presentation_session({'id'=>3+index})
+  presenter.seed_reconstructed_timers(replay, now:arrival+20)
+  presenter.announce_due_timers(replay, now:arrival+20)
+  assert(spoken == (index.zero? ? ['5 seconds remain.'] : []), 'Late reconstruction replayed a missed warning')
+  assert(sounds == (index.zero? ? ['buzzer2'] : []), 'Wrong reconstruction cue or timing')
+  presenter.announce_due_timers(replay, now:140)
+  assert(spoken.last == 'Time is up.', 'Actual expiry went unannounced')
+end

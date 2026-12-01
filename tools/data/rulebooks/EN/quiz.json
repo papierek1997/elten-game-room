@@ -25,13 +25,13 @@
           "en": "Each round, one player chooses from three randomly offered categories. When it is your choice, use the arrows and confirm with Enter. The round contains three questions from that category; the next player chooses in the next round."
         },
         {
-          "en": "For each question, you have 20 seconds. Browse the four answers with the arrows and press Enter to submit one. You cannot change it afterwards, and your choice stays secret until everyone answers or time runs out."
+          "en": "By default, you have 20 seconds per question. Browse the four answers with the arrows and press Enter to submit one. You cannot change it afterwards, and your choice stays secret until everyone answers or time runs out."
         },
         {
           "en": "T repeats the question; Ctrl+Alt+T reads the remaining time. A warning sounds with five seconds left. Missing the deadline scores zero."
         },
         {
-          "en": "When everyone has answered or the timer expires, the correct answer and point winners are announced. The third question ends the round, followed by a five-second break before the next one. V reads the round summary and S reads scores."
+          "en": "When everyone has answered or the timer expires, you hear the correct answer and a summary of the results. The third question ends the round, followed by a five-second break before the next one. V reads the round summary and S reads scores."
         }
       ]
     },
@@ -42,7 +42,7 @@
       },
       "paragraphs": [
         {
-          "en": "The target is at least 15 points, but always finish the current three-question round before deciding the winner. The player with the highest total wins."
+          "en": "The default target is 15 points. When someone reaches the target, finish the current three-question round before deciding the winner. The player with the highest total wins."
         },
         {
           "en": "If the lead is tied, play another three-question round. Keep going until one player has the highest score at the end of a round."

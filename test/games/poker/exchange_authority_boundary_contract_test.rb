@@ -74,7 +74,8 @@ ClockEventContract.with_server_time do
         assert(pending.state[:phase] == :private_draw, 'Private replacement did not use the normal pending phase')
         status_surface = game.surface_spec(pending, 'Watcher')
         assert(status_surface.id == 'private_cards_status' &&
-          status_surface.items.first.label == 'Waiting for all players to receive their cards.',
+          status_surface.items.first.label == 'Waiting for the draw to finish.' &&
+          game.current_turn_shortcut_text(pending, 'Watcher') == status_surface.items.first.label,
           'Between-hand label replaced an actual pending private draw')
       end
       16.times { PrivateCardGamesTest.tick(h, runners) }
