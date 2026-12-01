@@ -25,6 +25,32 @@ module GameRoomGames
       end
     end
 
+    # Nobody else has a card left. At most five of our own remain, so try
+    # exact rank orders (not suit permutations or hypothetical opponent hands).
+    def lone_play(legal, sequence, hand:, points_needed:)
+      return legal.first if legal.size < 2
+      ranks = hand.map(&:first)
+      legal.uniq(&:first).max_by do |rank, _suit|
+        score = CribbageScoring.pegging(sequence + [rank])
+        [score >= points_needed ? 1 : 0, lone_card_value(sequence, ranks, rank), score]
+      end
+    end
+
+    def lone_card_value(sequence, ranks, rank)
+      next_sequence = sequence + [rank]
+      points = CribbageScoring.pegging(next_sequence)
+      return unless points
+      rest = ranks.dup
+      rest.delete_at(rest.index(rank))
+      thirty_one = next_sequence.sum { |face| [face, 10].min } == 31
+      return points + (thirty_one ? 0 : 1) if rest.empty?
+      next_sequence = [] if thirty_one
+      later = rest.uniq.filter_map { |face| lone_card_value(next_sequence, rest, face) }.max
+      # No further legal card: our last play scores Go; restart from zero.
+      points + (later || 1 + rest.uniq.map { |face| lone_card_value([], rest, face) }.max)
+    end
+    private_class_method :lone_card_value
+
     def play(legal, sequence, hand: legal, seen: [], opponent_count: 4, points_needed: 121, opponent_points_needed: 121)
       unknown = DECK - (hand + seen).uniq
       # Common hypothetical hands for all candidate plays. An opponent chooses

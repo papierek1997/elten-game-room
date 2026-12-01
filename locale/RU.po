@@ -189,15 +189,15 @@ msgstr "%{card}. Выберите способ розыгрыша"
 msgid "%{card}. Total: %{total}."
 msgstr "%{card}. Сумма: %{total}."
 
-#: games/uno.rb:1389
+#: games/uno.rb:1394
 msgid "%{card}; any card may be played."
 msgstr "%{card}; можно сыграть любую карту."
 
-#: games/uno.rb:1177
+#: games/uno.rb:1181
 msgid "%{card}; colour %{colour}"
 msgstr "%{card}; цвет: %{colour}"
 
-#: games/uno.rb:1391
+#: games/uno.rb:1396
 msgid "%{card}; current colour: %{colour}."
 msgstr "%{card}; текущий цвет: %{colour}."
 
@@ -309,7 +309,7 @@ msgstr "%{cell}; доступный ход"
 msgid "%{cell}; selected"
 msgstr "%{cell}; выбрано"
 
-#: games/uno.rb:811
+#: games/uno.rb:815
 msgid "%{challenger} challenges the +4 played by %{source}. %{outcome} %{payment}"
 msgstr "%{challenger} оспаривает карту «+4» игрока %{source}. %{outcome} %{payment}"
 
@@ -317,7 +317,7 @@ msgstr "%{challenger} оспаривает карту «+4» игрока %{sour
 msgid "%{challenge}: %{players}."
 msgstr "%{challenge}: %{players}."
 
-#: games/uno.rb:1172
+#: games/uno.rb:1176
 msgid "%{colour} %{value}"
 msgstr "%{colour} %{value}"
 
@@ -366,6 +366,13 @@ msgstr "Правильных ответов: %{count}."
 #: games/quiz_party.rb:813
 msgid "%{count} answered incorrectly."
 msgstr "Неправильных ответов: %{count}."
+
+#: games/krowa_support/presentation.rb:9
+msgid "%{count} attempt"
+msgid_plural "%{count} attempts"
+msgstr[0] "%{count} попытка"
+msgstr[1] "%{count} попытки"
+msgstr[2] "%{count} попыток"
 
 #: games/duck_racing_support/challenge_presentation.rb:436
 msgid "%{count} attempt left."
@@ -420,7 +427,7 @@ msgstr[0] "%{count} час"
 msgstr[1] "%{count} часа"
 msgstr[2] "%{count} часов"
 
-#: games/krowa.rb:205 games/krowa.rb:53
+#: games/krowa.rb:211 games/krowa.rb:53
 msgid "%{count} letters"
 msgstr "%{count} букв"
 
@@ -537,7 +544,7 @@ msgstr "%{fan} фань"
 msgid "%{fan} fan; flower points: %{flowers}"
 msgstr "%{fan} фань; очки за цветы: %{flowers}"
 
-#: games/chess.rb:889
+#: games/chess.rb:891
 msgid "%{field} is attacked by %{pieces}."
 msgstr "Поле %{field} под боем: %{pieces}."
 
@@ -640,7 +647,7 @@ msgstr "%{giver} обменялся одной картой с игроком %{
 msgid "%{giver} gave a trump card to %{target}; %{target} chooses the return card."
 msgstr "%{giver} передал козырную карту игроку %{target}; %{target} выбирает карту для возврата."
 
-#: __app.rb:4466
+#: __app.rb:4467
 msgid "%{group}, %{volume}%%"
 msgstr "%{group}, %{volume}%%"
 
@@ -745,7 +752,7 @@ msgstr "%{left} плюс %{right}."
 msgid "%{left} times %{right}."
 msgstr "%{left} умножить на %{right}."
 
-#: games/krowa.rb:493
+#: games/krowa.rb:499
 msgid "%{length} letters."
 msgstr "%{length} букв."
 
@@ -824,7 +831,7 @@ msgstr "%{message} Допустимые значения: %{values}."
 msgid "%{minimum} to %{maximum}"
 msgstr "От %{minimum} до %{maximum}"
 
-#: lib/game_statistics_screen.rb:114
+#: lib/game_statistics_screen.rb:115
 msgid "%{mode}: started %{started}, completed %{completed}"
 msgstr "%{mode}: начато %{started}, завершено %{completed}"
 
@@ -920,7 +927,7 @@ msgstr "%{owner} запросил аренду. %{player} заплатил %{ren
 msgid "%{owner} waived the rent from %{player}."
 msgstr "%{owner} отказался взыскивать арендную плату с игрока %{player}."
 
-#: __app.rb:3877
+#: __app.rb:3878
 msgid "%{owner}, %{count}/%{maximum}, %{status}"
 msgstr "%{owner}, %{count}/%{maximum}, %{status}"
 
@@ -935,15 +942,15 @@ msgstr "%{pawn}: %{position}"
 msgid "%{period}: won %{won}, lost %{lost}, played %{played}"
 msgstr "%{period}: побед %{won}, поражений %{lost}, сыграно матчей %{played}"
 
-#: games/chess.rb:829
+#: games/chess.rb:831
 msgid "%{piece} castles %{side}."
 msgstr "%{piece}: рокировка %{side}."
 
-#: games/chess.rb:884
+#: games/chess.rb:886
 msgid "%{piece} from %{field}"
 msgstr "%{piece} с поля %{field}"
 
-#: games/chess.rb:831
+#: games/chess.rb:833
 msgid "%{piece} from %{from} to %{to}, captures %{captured}."
 msgstr "%{piece}: с %{from} на %{to}, взятие: %{captured}."
 
@@ -951,7 +958,7 @@ msgstr "%{piece}: с %{from} на %{to}, взятие: %{captured}."
 msgid "%{piece} from %{from} to %{to}, captures."
 msgstr "%{piece}: с %{from} на %{to}, со взятием."
 
-#: games/checkers.rb:851 games/chess.rb:836
+#: games/checkers.rb:851 games/chess.rb:838
 msgid "%{piece} from %{from} to %{to}."
 msgstr "%{piece}: с %{from} на %{to}."
 
@@ -1070,7 +1077,7 @@ msgstr "%{player} добавил бота за стол игрока %{owner} в
 msgid "%{player} added a computer."
 msgstr "%{player} добавил бота."
 
-#: games/krowa.rb:487
+#: games/krowa.rb:493
 msgid "%{player} adds a noun: %{word}."
 msgstr "%{player} добавляет существительное: %{word}."
 
@@ -1117,7 +1124,7 @@ msgstr "%{player} отвечает неверно. Правильный отве
 msgid "%{player} answers the question."
 msgstr "%{player} отвечает на вопрос."
 
-#: games/cat_head_tail.rb:361 games/farkle.rb:607
+#: games/cat_head_tail.rb:361 games/farkle.rb:598
 msgid "%{player} banked %{points} points and now has %{total}."
 msgstr "%{player} записал %{points} очков; всего: %{total}."
 
@@ -1256,7 +1263,7 @@ msgstr "%{player} поймал игрока %{target} без объявлени�
 msgid "%{player} caught %{target} without Makao. %{target} draws %{count}."
 msgstr "%{player} поймал игрока %{target} без объявления «Макао». %{target} берёт карт: %{count}."
 
-#: games/uno.rb:793
+#: games/uno.rb:797
 msgid "%{player} caught %{target} without UNO. %{target} draws two cards."
 msgstr "%{player} поймал игрока %{target} без объявления «УНО». %{target} берёт две карты."
 
@@ -1296,7 +1303,7 @@ msgstr "%{player} выбирает козырь: %{suit}. Пара %{team} до�
 msgid "%{player} chooses the deal rules. Press B or Enter on your turn."
 msgstr "%{player} выбирает правила сдачи. В свой ход нажмите B или Enter."
 
-#: games/uno.rb:716
+#: games/uno.rb:720
 msgid "%{player} chose %{colour}."
 msgstr "%{player} выбрал цвет: %{colour}."
 
@@ -1373,19 +1380,19 @@ msgstr "%{player} исправляет %{card}: %{before} → %{after}."
 msgid "%{player} could not pay %{count} tokens for %{reason} and was eliminated."
 msgstr "%{player} не смог заплатить %{count} жетонов за %{reason} и выбыл."
 
-#: games/cribbage_support/cribbage_table.rb:274
+#: games/cribbage_support/cribbage_table.rb:282
 msgid "%{player} counts the crib."
 msgstr "%{player} считает криб."
 
-#: games/cribbage_support/cribbage_table.rb:274
+#: games/cribbage_support/cribbage_table.rb:282
 msgid "%{player} counts the crib. Press Enter to give the score."
 msgstr "%{player} считает криб. Нажмите Enter, чтобы указать очки."
 
-#: games/cribbage_support/cribbage_table.rb:276
+#: games/cribbage_support/cribbage_table.rb:284
 msgid "%{player} counts their hand."
 msgstr "%{player} считает свою руку."
 
-#: games/cribbage_support/cribbage_table.rb:276
+#: games/cribbage_support/cribbage_table.rb:284
 msgid "%{player} counts their hand. Press Enter to give the score."
 msgstr "%{player} считает свою руку. Нажмите Enter, чтобы указать очки."
 
@@ -1528,14 +1535,14 @@ msgstr "%{player} берёт кость домино."
 msgid "%{player} drew %{count} %{cards}."
 msgstr "%{player} взял %{count} %{cards}."
 
-#: games/makao.rb:681 games/uno.rb:747
+#: games/makao.rb:681 games/uno.rb:751
 msgid "%{player} drew %{count} card."
 msgid_plural "%{player} drew %{count} cards."
 msgstr[0] "%{player} взял %{count} карту."
 msgstr[1] "%{player} взял %{count} карты."
 msgstr[2] "%{player} взял %{count} карт."
 
-#: games/makao.rb:681 games/makao.rb:746 games/uno.rb:746 games/uno.rb:810
+#: games/makao.rb:681 games/makao.rb:746 games/uno.rb:750 games/uno.rb:814
 msgid "%{player} drew %{count} penalty card."
 msgid_plural "%{player} drew %{count} penalty cards."
 msgstr[0] "%{player} взял %{count} штрафную карту."
@@ -1576,7 +1583,7 @@ msgstr "%{player} выбыл"
 msgid "%{player} ended the game. The table remains open."
 msgstr "%{player} завершил игру. Стол остаётся открытым."
 
-#: games/makao.rb:708 games/uno.rb:770
+#: games/makao.rb:708 games/uno.rb:774
 msgid "%{player} ended the turn."
 msgstr "%{player} завершил ход."
 
@@ -1669,6 +1676,13 @@ msgstr "%{player} набирает больше 21."
 msgid "%{player} goes to jail."
 msgstr "%{player} отправляется в тюрьму."
 
+#: games/krowa.rb:524
+msgid "%{player} guesses the word in %{count} attempt."
+msgid_plural "%{player} guesses the word in %{count} attempts."
+msgstr[0] "%{player} угадывает слово за %{count} попытку."
+msgstr[1] "%{player} угадывает слово за %{count} попытки."
+msgstr[2] "%{player} угадывает слово за %{count} попыток."
+
 #: games/krowa.rb:517
 msgid "%{player} guesses the word in %{count} attempts."
 msgstr "%{player} угадывает слово за %{count} попыток."
@@ -1752,7 +1766,7 @@ msgstr "%{player} делает заявку."
 msgid "%{player} is choosing a category."
 msgstr "%{player} выбирает категорию."
 
-#: games/uno.rb:1434 games/uno.rb:487
+#: games/uno.rb:1439 games/uno.rb:491
 msgid "%{player} is choosing a colour."
 msgstr "%{player} выбирает цвет."
 
@@ -1879,7 +1893,7 @@ msgstr "%{player} оставляет комбинацию."
 msgid "%{player} keeps the hand: %{hand}."
 msgstr "%{player} оставляет комбинацию: %{hand}."
 
-#: games/farkle.rb:578
+#: games/farkle.rb:569
 msgid "%{player} kept %{dice} for %{score} points; turn total %{total}."
 msgstr "%{player} отложил %{dice} на %{score} очков; за ход: %{total}."
 
@@ -2071,7 +2085,7 @@ msgstr[2] "%{player} продвигается на %{count} клеток впе�
 msgid "%{player} moves to %{square}."
 msgstr "%{player} переходит на поле %{square}."
 
-#: games/makao.rb:1025 games/uno.rb:1427
+#: games/makao.rb:1025 games/uno.rb:1432
 msgid "%{player} must draw %{count} card."
 msgid_plural "%{player} must draw %{count} cards."
 msgstr[0] "%{player} должен взять %{count} карту."
@@ -2086,7 +2100,7 @@ msgstr "%{player} должен взять карту."
 msgid "%{player} must draw a replacement card."
 msgstr "%{player} должен взять карту на замену."
 
-#: games/uno.rb:1424
+#: games/uno.rb:1429
 msgid "%{player} must draw until a %{colour} card appears."
 msgstr "%{player} должен брать карты, пока не выпадет цвет: %{colour}."
 
@@ -2131,7 +2145,7 @@ msgstr "%{player} открывает чёрный сундук: без изме�
 msgid "%{player} owes each other player %{amount}."
 msgstr "%{player} должен заплатить остальным игрокам по %{amount}."
 
-#: games/cribbage_support/cribbage_table.rb:282
+#: games/cribbage_support/cribbage_table.rb:290
 msgid "%{player} owns the crib."
 msgstr "Криб принадлежит %{player}."
 
@@ -2332,7 +2346,7 @@ msgstr "%{player} играет с болвана."
 msgid "%{player} plays the second hand."
 msgstr "%{player} переходит ко второй руке."
 
-#: games/chess.rb:501
+#: games/chess.rb:503
 msgid "%{player} promoted the pawn to %{piece}."
 msgstr "%{player} превратил пешку в фигуру: %{piece}."
 
@@ -2363,7 +2377,7 @@ msgstr "%{player} повышает ставку до %{amount}."
 msgid "%{player} ran out of auction time and passes."
 msgstr "%{player} не успел сделать ставку на аукционе и пасует."
 
-#: games/uno.rb:869
+#: games/uno.rb:873
 msgid "%{player} ran out of time and drew %{count} card."
 msgid_plural "%{player} ran out of time and drew %{count} cards."
 msgstr[0] "%{player} не успел сделать ход и взял %{count} карту."
@@ -2383,11 +2397,11 @@ msgstr "%{player} достигает ровно 1000 миль и выигрыв�
 msgid "%{player} reached the No Mercy card limit and is out of this game."
 msgstr "%{player} достиг предела карт в варианте «Без пощады» и выбывает из игры."
 
-#: games/uno.rb:1284
+#: games/uno.rb:1288
 msgid "%{player} reached the No Mercy card limit, receives 250 points and is out of this round."
 msgstr "%{player} достиг предела карт в варианте «Без пощады», получает 250 очков и выбывает из раунда."
 
-#: games/cat_head_tail.rb:382 games/farkle.rb:628
+#: games/cat_head_tail.rb:382 games/farkle.rb:619
 msgid "%{player} reached the score limit. Finish the current round of turns."
 msgstr "%{player} достиг предела очков. Остальные игроки завершают текущий круг ходов."
 
@@ -2400,7 +2414,7 @@ msgstr "%{player} достиг предела очков. Остальные и�
 msgid "%{player} reaches the finish."
 msgstr "%{player} достигает финиша."
 
-#: games/cribbage_support/cribbage_table.rb:505 games/uno.rb:1254
+#: games/cribbage_support/cribbage_table.rb:513 games/uno.rb:1258
 msgid "%{player} received %{points} point."
 msgid_plural "%{player} received %{points} points."
 msgstr[0] "%{player} получил %{points} очко."
@@ -2655,7 +2669,7 @@ msgstr "%{player} выбросил дубль и вышел из тюрьмы."
 msgid "%{player} rolled three doubles and goes to jail."
 msgstr "%{player} выбросил три дубля и отправляется в тюрьму."
 
-#: games/farkle.rb:515
+#: games/farkle.rb:506
 msgid "%{player} rolled: %{dice}."
 msgstr "%{player} выбросил: %{dice}."
 
@@ -2690,7 +2704,7 @@ msgstr "%{player} бросает кости."
 msgid "%{player} saved %{points} points. Banked score: %{total}."
 msgstr "%{player} сохранил %{points} очков. Счёт в банке: %{total}."
 
-#: games/cribbage_support/cribbage_table.rb:405
+#: games/cribbage_support/cribbage_table.rb:413
 msgid "%{player} says Go."
 msgstr "%{player} пасует."
 
@@ -2698,7 +2712,7 @@ msgstr "%{player} пасует."
 msgid "%{player} says Makao!"
 msgstr "%{player} объявляет «Макао»!"
 
-#: games/uno.rb:780
+#: games/uno.rb:784
 msgid "%{player} says UNO!"
 msgstr "%{player} объявляет «УНО»!"
 
@@ -2845,7 +2859,7 @@ msgstr "%{player} отправил ответы."
 msgid "%{player} surrendered the deal at a contract of %{contract}."
 msgstr "%{player} расписал раздачу при контракте %{contract}."
 
-#: games/krowa.rb:540
+#: games/krowa.rb:548
 msgid "%{player} surrenders."
 msgstr "%{player} сдаётся."
 
@@ -2932,7 +2946,7 @@ msgstr "%{player} устранил %{problem} картой %{card}."
 msgid "%{player} uses a Get out of jail card and leaves jail."
 msgstr "%{player} использует карту выхода из тюрьмы и выходит на свободу."
 
-#: games/uno.rb:1261
+#: games/uno.rb:1265
 msgid "%{player} was eliminated with %{score} point."
 msgid_plural "%{player} was eliminated with %{score} points."
 msgstr[0] "%{player} выбыл с результатом %{score} очко."
@@ -2946,7 +2960,7 @@ msgstr "%{player} выбыл с результатом %{score} очков."
 msgid "%{player} was eliminated."
 msgstr "%{player} выбыл."
 
-#: games/uno.rb:836
+#: games/uno.rb:840
 msgid "%{player} was last at the buzzer and draws two cards."
 msgstr "%{player} последним нажал кнопку и берёт две карты."
 
@@ -3116,7 +3130,7 @@ msgstr "%{player} выиграл раунд, набрав ровно 99."
 msgid "%{player} won the round with %{total}, earning %{points} points."
 msgstr "%{player} выиграл раунд с суммой %{total}, получив %{points} очков."
 
-#: games/rummy.rb:531 games/uno.rb:1248
+#: games/rummy.rb:531 games/uno.rb:1252
 msgid "%{player} won the round."
 msgstr "%{player} выиграл раунд."
 
@@ -3297,7 +3311,15 @@ msgstr "%{player}: %{attempts} попытки, %{seconds} с"
 msgid "%{player}: %{attempts} attempts, playing"
 msgstr "%{player}: попыток — %{attempts}, продолжает игру"
 
-#: games/krowa_support/presentation.rb:150
+#: games/krowa_support/presentation.rb:205
+msgid "%{player}: %{attempts}, %{seconds} s"
+msgstr "%{player}: %{attempts}, %{seconds} с"
+
+#: games/krowa_support/presentation.rb:199
+msgid "%{player}: %{attempts}, playing"
+msgstr "%{player}: %{attempts}, игра продолжается"
+
+#: games/krowa_support/presentation.rb:154
 msgid "%{player}: %{attempt}"
 msgstr "%{player}: %{attempt}"
 
@@ -3451,7 +3473,7 @@ msgstr "%{player}: %{result}."
 msgid "%{player}: %{rounds} rounds won, %{lives} lives left."
 msgstr ""
 
-#: games/biblios.rb:1311 games/cat_head_tail.rb:449 games/darts.rb:481 games/farkle.rb:768 games/three_five_eight.rb:1054 games/tysiac.rb:1660 games/uno.rb:1412 games/yahtzee.rb:598 lib/game_surfaces/darts_surface.rb:115
+#: games/biblios.rb:1311 games/cat_head_tail.rb:449 games/darts.rb:481 games/farkle.rb:759 games/three_five_eight.rb:1054 games/tysiac.rb:1660 games/uno.rb:1417 games/yahtzee.rb:598 lib/game_surfaces/darts_surface.rb:115
 msgid "%{player}: %{score}"
 msgstr "%{player}: %{score}"
 
@@ -3498,7 +3520,7 @@ msgstr "%{player}: %{tricks}/%{target}"
 msgid "%{player}: %{words} words, %{errors} errors, %{wpm} WPM."
 msgstr "%{player}: слов — %{words}, ошибок — %{errors}, %{wpm} слов в минуту."
 
-#: games/krowa.rb:512
+#: games/krowa.rb:518
 msgid "%{player}: %{word}, %{matches} of %{length}."
 msgstr "%{player}: %{word}, совпадений: %{matches} из %{length}."
 
@@ -3517,7 +3539,7 @@ msgstr "%{player}: наличные %{cash}, состояние %{value}"
 msgid "%{player}: cash %{cash}, value %{value}"
 msgstr "%{player}: наличные %{cash}, стоимость %{value}"
 
-#: games/mahjong_support/information_shortcuts.rb:118 games/mahjong_support/table_presentation.rb:184
+#: games/mahjong_support/information_shortcuts.rb:122 games/mahjong_support/table_presentation.rb:184
 msgid "%{player}: double riichi"
 msgstr "%{player}: двойное риичи"
 
@@ -3557,6 +3579,10 @@ msgstr "%{player}: круг %{lap} из %{laps}, клетка %{square}, пер�
 msgid "%{player}: no legal move."
 msgstr "%{player}: нет допустимого хода."
 
+#: games/krowa_support/presentation.rb:201
+msgid "%{player}: not guessed, %{attempts}"
+msgstr "%{player}: слово не угадано, %{attempts}"
+
 #: games/krowa_support/presentation.rb:198
 msgid "%{player}: not guessed, %{attempts} attempts"
 msgstr "%{player}: не угадал, %{attempts} попытки"
@@ -3573,7 +3599,7 @@ msgstr "%{player}: очки за сумму записей: %{points}."
 msgid "%{player}: points: %{points}; black chests: %{chests}"
 msgstr "%{player}: очки: %{points}; чёрные сундуки: %{chests}"
 
-#: games/mahjong_support/information_shortcuts.rb:118 games/mahjong_support/table_presentation.rb:184
+#: games/mahjong_support/information_shortcuts.rb:122 games/mahjong_support/table_presentation.rb:184
 msgid "%{player}: riichi"
 msgstr "%{player}: риичи"
 
@@ -3597,7 +3623,7 @@ msgstr "%{player}: клетка %{square} (%{name}), круг %{lap}."
 msgid "%{player}: square %{square}, lap %{lap}."
 msgstr "%{player}: клетка %{square}, круг %{lap}."
 
-#: games/krowa_support/presentation.rb:200
+#: games/krowa_support/presentation.rb:203
 msgid "%{player}: surrendered"
 msgstr "%{player}: сдался"
 
@@ -3708,6 +3734,10 @@ msgstr "%{replacement} заменяет %{player}."
 #: games/mancala.rb:575
 msgid "%{result} %{stores}"
 msgstr "%{result} %{stores}"
+
+#: games/krowa_support/presentation.rb:190
+msgid "%{round}. %{word}: %{attempts}"
+msgstr "%{round}. %{word}: %{attempts}"
 
 #: games/krowa_support/presentation.rb:186
 msgid "%{round}. %{word}: %{attempts} attempts"
@@ -3975,7 +4005,7 @@ msgstr "%{train}, %{value}"
 msgid "%{train}, end %{value}"
 msgstr "%{train}, конец %{value}"
 
-#: games/uno.rb:501
+#: games/uno.rb:505
 msgid "%{turn} %{seconds} seconds remain."
 msgstr "%{turn} Осталось секунд: %{seconds}."
 
@@ -3998,7 +4028,7 @@ msgstr "%{user} отклонил приглашение игрока %{player}."
 msgid "%{user} declined your invitation to %{table}."
 msgstr "%{user} отклонил ваше приглашение за стол %{table}."
 
-#: __app.rb:4536
+#: __app.rb:4537
 msgid "%{user}'s table"
 msgstr "Стол игрока %{user}"
 
@@ -4050,11 +4080,11 @@ msgstr "%{variant}; камней в каждой лунке: %{seeds}"
 msgid "%{variant}; 3 to 8 letters; %{count} attempts per letter"
 msgstr "%{variant}; 3–8 букв; %{count} попыток на букву"
 
-#: games/krowa.rb:208
+#: games/krowa.rb:214
 msgid "%{variant}; 3 to 8 letters; attempt limit depends on word length"
 msgstr "%{variant}; от 3 до 8 букв; лимит попыток зависит от длины слова"
 
-#: games/krowa.rb:207
+#: games/krowa.rb:213
 msgid "%{variant}; 3 to 9 letters"
 msgstr "%{variant}; 3–9 букв"
 
@@ -4114,13 +4144,17 @@ msgstr[2] "%{word}, %{count} букв"
 msgid "%{word}, %{count} letters"
 msgstr "%{word}, букв: %{count}"
 
-#: games/krowa_support/presentation.rb:147
+#: games/krowa_support/presentation.rb:151
 msgid "%{word}, %{matches} of %{length}"
 msgstr "%{word}, совпадений: %{matches} из %{length}"
 
 #: games/krowa_support/attempt_list_view.rb:28
 msgid "%{word}. %{matches}"
 msgstr "%{word}. %{matches}"
+
+#: games/krowa_support/client.rb:189
+msgid "%{word}: %{attempts}"
+msgstr "%{word}: %{attempts}"
 
 #: games/krowa_support/client.rb:189
 msgid "%{word}: %{attempts} attempts"
@@ -6593,7 +6627,7 @@ msgstr "Заполненный столбец выбрать нельзя. По�
 msgid "A full raise must be at least the big blind, or at least as large as the most recent full raise if that was larger. You may raise more, up to all your chips. The amount field tells you the available range."
 msgstr "Полное повышение должно быть не меньше большого блайнда или последнего полного повышения, если оно было больше. Вы можете повысить на большую сумму, вплоть до всех своих фишек. Поле суммы показывает доступный диапазон."
 
-#: __app.rb:3976 __app.rb:4018
+#: __app.rb:3977 __app.rb:4019
 msgid "A game has already started. Opening the current game."
 msgstr "Партия уже началась. Открывается текущая партия."
 
@@ -7149,7 +7183,7 @@ msgstr "Принять локальный тестовый план"
 msgid "Accept partnership with %{player}"
 msgstr "Принять предложение пары от %{player}"
 
-#: __app.rb:4109
+#: __app.rb:4110
 msgid "Accept teams"
 msgstr "Подтвердить команды"
 
@@ -7257,7 +7291,7 @@ msgstr "Действия"
 msgid "Actions and keys"
 msgstr ""
 
-#: games/cat_head_tail.rb:200 games/farkle.rb:353
+#: games/cat_head_tail.rb:200 games/farkle.rb:352
 msgid "Actions. Use the arrow keys and press Enter"
 msgstr "Действия. Используйте стрелки и нажмите Enter"
 
@@ -7357,7 +7391,7 @@ msgstr "Параметр Добавить карты мгновенного ре
 msgid "Add key"
 msgstr ""
 
-#: games/krowa_support/presentation.rb:26
+#: games/krowa_support/presentation.rb:30
 msgid "Add noun to dictionary and check"
 msgstr "Добавить существительное в словарь и проверить"
 
@@ -7659,11 +7693,11 @@ msgstr "Добавление бота"
 msgid "Additional Yahtzee bonuses: %{points}."
 msgstr "Бонусы за повторные ятзи: %{points}."
 
-#: __app.rb:4416
+#: __app.rb:4417
 msgid "Additional game sound effects disabled."
 msgstr "Дополнительные звуковые эффекты игр выключены."
 
-#: __app.rb:4416
+#: __app.rb:4417
 msgid "Additional game sound effects enabled."
 msgstr "Дополнительные звуковые эффекты игр включены."
 
@@ -8254,7 +8288,7 @@ msgstr "Все приняли приглашение. Открывается с�
 msgid "All possible compositions"
 msgstr "Все возможные составы"
 
-#: games/farkle.rb:584
+#: games/farkle.rb:575
 msgid "All six dice scored; hot dice."
 msgstr "Все шесть кубиков принесли очки; можно бросить все снова."
 
@@ -8490,7 +8524,7 @@ msgstr "У этого пользователя уже есть действую�
 msgid "An object ball had to leave the restricted corner zone."
 msgstr "Прицельный шар должен был покинуть ограниченную угловую зону."
 
-#: games/krowa.rb:328
+#: games/krowa.rb:334
 msgid "An observer does not take part in the game."
 msgstr "Наблюдатель не участвует в игре."
 
@@ -8592,7 +8626,7 @@ msgstr "Объявления о размещении и снятии букв в
 msgid "Announcer volume"
 msgstr "Громкость диктора"
 
-#: games/krowa.rb:327
+#: games/krowa.rb:333
 msgid "Another person is playing now."
 msgstr "Сейчас ходит другой игрок."
 
@@ -8600,7 +8634,7 @@ msgstr "Сейчас ходит другой игрок."
 msgid "Another player is creating this match's table. Accept their invitation or try again shortly."
 msgstr "Другой игрок сейчас создаёт стол для этого матча. Примите его приглашение или попробуйте чуть позже."
 
-#: games/krowa.rb:331
+#: games/krowa.rb:337
 msgid "Another word has already started."
 msgstr "Другое слово уже началось."
 
@@ -8675,7 +8709,7 @@ msgstr[0] "Ответ: %{count} цифра."
 msgstr[1] "Ответ: %{count} цифры."
 msgstr[2] "Ответ: %{count} цифр."
 
-#: games/krowa_support/presentation.rb:31
+#: games/krowa_support/presentation.rb:35
 msgid "Answer: %{length} letters"
 msgstr "Ответ: %{length} букв"
 
@@ -8714,7 +8748,7 @@ msgstr "Анте в пятикарточном дро-покере"
 msgid "Ante paid by each player"
 msgstr "Начальный взнос каждого игрока"
 
-#: games/uno.rb:1402
+#: games/uno.rb:1407
 msgid "Any colour may be played."
 msgstr "Можно сыграть любой цвет."
 
@@ -9169,7 +9203,7 @@ msgstr "Список попыток"
 msgid "Attempt lists are not enabled on the server yet. You can publish the result without the list."
 msgstr "Сервер пока не поддерживает списки попыток. Можно опубликовать результат без списка."
 
-#: games/krowa_support/leaderboards.rb:207 games/krowa_support/leaderboards.rb:308 games/krowa_support/leaderboards.rb:79 games/krowa_support/presentation.rb:40
+#: games/krowa_support/leaderboards.rb:207 games/krowa_support/leaderboards.rb:308 games/krowa_support/leaderboards.rb:79 games/krowa_support/presentation.rb:44
 msgid "Attempts"
 msgstr "Попытки"
 
@@ -9185,7 +9219,7 @@ msgstr "Попытки: %{count} из 2."
 msgid "Attempts: %{count} of 3."
 msgstr "Попытки: %{count} из 3."
 
-#: games/krowa_support/presentation.rb:172
+#: games/krowa_support/presentation.rb:176
 msgid "Attempts: %{count}. %{status}"
 msgstr "Попытки: %{count}. %{status}"
 
@@ -9552,7 +9586,7 @@ msgstr ""
 msgid "B: respond to the buzzer."
 msgstr "B: ответить на сигнальную карту."
 
-#: __app.rb:2036 __app.rb:2080 games/krowa_support/leaderboards.rb:44 lib/darts/rankings/screen.rb:42 lib/game_room_presence_screen.rb:17 lib/game_room_screens.rb:748 lib/game_room_screens.rb:765 lib/game_screen.rb:838 lib/game_screen.rb:880 lib/game_statistics_screen.rb:119 lib/game_statistics_screen.rb:17 lib/game_statistics_screen.rb:78 lib/mania_pisania/survival_rankings_screen.rb:31 lib/recordings/ui.rb:243 lib/sports_rankings/screen.rb:243 lib/sports_rankings/screen.rb:59 lib/sports_rankings/screen.rb:89 lib/table_voice_screen.rb:158 lib/table_voice_screen.rb:176 lib/tournaments/draft_preview.rb:24 lib/tournaments/draft_preview.rb:77 lib/tournaments/draft_screen.rb:26 lib/tournaments/local_fixed_team_execution_details.rb:19 lib/tournaments/local_fixed_team_execution_screen.rb:103 lib/tournaments/local_fixed_team_plan_screen.rb:69 lib/tournaments/local_game_choice_dialog.rb:28 lib/tournaments/local_individual_plan_screen.rb:25 lib/tournaments/local_organizer_decision_screen.rb:28 lib/tournaments/local_participant_manager.rb:16 lib/tournaments/local_realtime_game_dialog.rb:44 lib/tournaments/local_test_hub.rb:58 lib/tournaments/local_tournament_overview.rb:26 lib/tournaments/match_entry_screen.rb:280 lib/tournaments/match_entry_screen.rb:375 lib/tournaments/operations_screen.rb:59 lib/tournaments/participant_manager.rb:20 lib/tournaments/partner_choice.rb:55 lib/tournaments/public_preview.rb:127 lib/tournaments/public_preview.rb:190 lib/tournaments/public_preview.rb:211 lib/tournaments/public_screen.rb:83 lib/tournaments/server_proposal_screen.rb:31 lib/tournaments/server_schedule_overview.rb:324 lib/tournaments/server_schedule_overview.rb:38 lib/tournaments/server_trial_hub.rb:33 lib/tournaments/tournament_invitation_screen.rb:13 lib/tournaments/tournament_invite_picker.rb:24 lib/tournaments/tournament_setup_editor.rb:120
+#: __app.rb:2036 __app.rb:2080 games/krowa_support/leaderboards.rb:44 lib/darts/rankings/screen.rb:42 lib/game_room_presence_screen.rb:17 lib/game_room_screens.rb:748 lib/game_room_screens.rb:765 lib/game_screen.rb:838 lib/game_screen.rb:880 lib/game_statistics_screen.rb:120 lib/game_statistics_screen.rb:18 lib/game_statistics_screen.rb:79 lib/mania_pisania/survival_rankings_screen.rb:31 lib/recordings/ui.rb:243 lib/sports_rankings/screen.rb:243 lib/sports_rankings/screen.rb:59 lib/sports_rankings/screen.rb:89 lib/table_voice_screen.rb:158 lib/table_voice_screen.rb:176 lib/tournaments/draft_preview.rb:24 lib/tournaments/draft_preview.rb:77 lib/tournaments/draft_screen.rb:26 lib/tournaments/local_fixed_team_execution_details.rb:19 lib/tournaments/local_fixed_team_execution_screen.rb:103 lib/tournaments/local_fixed_team_plan_screen.rb:69 lib/tournaments/local_game_choice_dialog.rb:28 lib/tournaments/local_individual_plan_screen.rb:25 lib/tournaments/local_organizer_decision_screen.rb:28 lib/tournaments/local_participant_manager.rb:16 lib/tournaments/local_realtime_game_dialog.rb:44 lib/tournaments/local_test_hub.rb:58 lib/tournaments/local_tournament_overview.rb:26 lib/tournaments/match_entry_screen.rb:280 lib/tournaments/match_entry_screen.rb:375 lib/tournaments/operations_screen.rb:59 lib/tournaments/participant_manager.rb:20 lib/tournaments/partner_choice.rb:55 lib/tournaments/public_preview.rb:127 lib/tournaments/public_preview.rb:190 lib/tournaments/public_preview.rb:211 lib/tournaments/public_screen.rb:83 lib/tournaments/server_proposal_screen.rb:31 lib/tournaments/server_schedule_overview.rb:324 lib/tournaments/server_schedule_overview.rb:38 lib/tournaments/server_trial_hub.rb:33 lib/tournaments/tournament_invitation_screen.rb:13 lib/tournaments/tournament_invite_picker.rb:24 lib/tournaments/tournament_setup_editor.rb:120
 msgid "Back"
 msgstr "Назад"
 
@@ -9760,7 +9794,7 @@ msgstr "Международный аэропорт Сукарно-Хатта"
 msgid "Bandar Udara Internasional Sultan Hasanuddin"
 msgstr "Международный аэропорт Султан Хасануддин"
 
-#: games/cat_head_tail.rb:197 games/farkle.rb:346
+#: games/cat_head_tail.rb:197 games/farkle.rb:345
 msgid "Bank %{points} points"
 msgstr "Записать %{points} очков"
 
@@ -10007,7 +10041,7 @@ msgstr "Лучший средний результат"
 msgid "Best result"
 msgstr "Лучший результат"
 
-#: games/krowa_support/presentation.rb:137
+#: games/krowa_support/presentation.rb:141
 msgid "Best result: %{players}."
 msgstr "Лучший результат: %{players}."
 
@@ -10756,7 +10790,7 @@ msgstr "Кнопка"
 msgid "Buzzer cards"
 msgstr "Карты с кнопкой"
 
-#: games/uno.rb:1422 games/uno.rb:1438
+#: games/uno.rb:1427 games/uno.rb:1443
 msgid "Buzzer: press B."
 msgstr "Сигнал кнопки: нажмите B."
 
@@ -10995,7 +11029,7 @@ msgstr "Спокойный (короткий поиск)"
 msgid "Calza: exact calls can recover a die"
 msgstr "Calza: точное количество может вернуть кость"
 
-#: __app.rb:2697 __app.rb:2795 __app.rb:4110 games/krowa_support/client.rb:220 games/krowa_support/client.rb:386 games/krowa_support/leaderboards.rb:239 games/rummy_ui.rb:26 lib/audio_ball/settings.rb:24 lib/axel_pong/settings.rb:41 lib/darts/settings.rb:44 lib/deathmatch/map_editor/dialogs.rb:27 lib/deathmatch/map_editor/dialogs.rb:39 lib/deathmatch/map_editor/screen.rb:177 lib/deathmatch/preferences.rb:75 lib/deathmatch/settings.rb:267 lib/deathmatch/settings.rb:90 lib/game_option_editor.rb:74 lib/game_room_screens.rb:370 lib/game_room_ui.rb:78 lib/game_screen.rb:749 lib/game_screen.rb:798 lib/game_surfaces/billiards_surface.rb:406 lib/game_surfaces/word_board.rb:208 lib/krowa_word_proposals.rb:119 lib/mania_pisania/client.rb:374 lib/mania_pisania/client.rb:728 lib/mania_pisania/text_import_dialog.rb:18 lib/quiz_contributions/views.rb:145 lib/quiz_contributions/views.rb:166 lib/table_voice_screen.rb:201 lib/tournaments/draft_details_editor.rb:123 lib/tournaments/draft_details_editor.rb:35 lib/tournaments/draft_editor.rb:42 lib/tournaments/local_fixed_team_execution_details.rb:40 lib/tournaments/local_fixed_team_execution_details.rb:68 lib/tournaments/local_test_dialogs.rb:182 lib/tournaments/local_test_dialogs.rb:213 lib/tournaments/match_entry_screen.rb:386 lib/tournaments/public_preview.rb:104 lib/tournaments/publication_editor.rb:82 lib/tournaments/server_forfeit_screen.rb:183 lib/tournaments/server_forfeit_screen.rb:207 lib/tournaments/server_forfeit_screen.rb:217 lib/tournaments/server_forfeit_screen.rb:30 lib/tournaments/server_forfeit_screen.rb:62 lib/tournaments/server_forfeit_screen.rb:86 lib/tournaments/tournament_dates_editor.rb:63 lib/tournaments/tournament_setup_editor.rb:31
+#: __app.rb:2697 __app.rb:2795 __app.rb:4111 games/krowa_support/client.rb:220 games/krowa_support/client.rb:387 games/krowa_support/leaderboards.rb:239 games/rummy_ui.rb:26 lib/audio_ball/settings.rb:24 lib/axel_pong/settings.rb:41 lib/darts/settings.rb:44 lib/deathmatch/map_editor/dialogs.rb:27 lib/deathmatch/map_editor/dialogs.rb:39 lib/deathmatch/map_editor/screen.rb:177 lib/deathmatch/preferences.rb:75 lib/deathmatch/settings.rb:267 lib/deathmatch/settings.rb:90 lib/game_option_editor.rb:74 lib/game_room_screens.rb:370 lib/game_room_ui.rb:78 lib/game_screen.rb:749 lib/game_screen.rb:798 lib/game_surfaces/billiards_surface.rb:406 lib/game_surfaces/word_board.rb:208 lib/krowa_word_proposals.rb:119 lib/mania_pisania/client.rb:374 lib/mania_pisania/client.rb:728 lib/mania_pisania/text_import_dialog.rb:18 lib/quiz_contributions/views.rb:145 lib/quiz_contributions/views.rb:166 lib/table_voice_screen.rb:201 lib/tournaments/draft_details_editor.rb:123 lib/tournaments/draft_details_editor.rb:35 lib/tournaments/draft_editor.rb:42 lib/tournaments/local_fixed_team_execution_details.rb:40 lib/tournaments/local_fixed_team_execution_details.rb:68 lib/tournaments/local_test_dialogs.rb:182 lib/tournaments/local_test_dialogs.rb:213 lib/tournaments/match_entry_screen.rb:386 lib/tournaments/public_preview.rb:104 lib/tournaments/publication_editor.rb:82 lib/tournaments/server_forfeit_screen.rb:183 lib/tournaments/server_forfeit_screen.rb:207 lib/tournaments/server_forfeit_screen.rb:217 lib/tournaments/server_forfeit_screen.rb:30 lib/tournaments/server_forfeit_screen.rb:62 lib/tournaments/server_forfeit_screen.rb:86 lib/tournaments/tournament_dates_editor.rb:63 lib/tournaments/tournament_setup_editor.rb:31
 msgid "Cancel"
 msgstr "Отмена"
 
@@ -11308,7 +11342,7 @@ msgstr "Карты отсортированы по достоинству."
 msgid "Cards still to pass: %{count}."
 msgstr "Осталось передать карт: %{count}."
 
-#: games/cribbage_support/cribbage_table.rb:177
+#: games/cribbage_support/cribbage_table.rb:185
 msgid "Cards to count"
 msgstr "Карты для подсчёта"
 
@@ -11413,15 +11447,15 @@ msgstr "Казино: автоматический крупье и фиксир�
 msgid "Castling and en passant"
 msgstr "Рокировка и взятие на проходе"
 
-#: games/chess.rb:455
+#: games/chess.rb:457
 msgid "Castling is no longer available on this side."
 msgstr "Рокировка в эту сторону больше недоступна."
 
-#: games/chess.rb:464
+#: games/chess.rb:466
 msgid "Castling is not possible because the king would cross an attacked field."
 msgstr "Рокировка невозможна: король пересёк бы поле под боем."
 
-#: games/chess.rb:459
+#: games/chess.rb:461
 msgid "Castling is not possible because the path between the king and rook is blocked."
 msgstr "Рокировка невозможна: путь между королём и ладьёй занят."
 
@@ -11515,7 +11549,7 @@ msgstr "Вызови соперника на случайное испытани
 msgid "Challenge cancelled. Feathers unchanged."
 msgstr "Испытание отменено. Перья без изменений."
 
-#: games/uno.rb:809
+#: games/uno.rb:813
 msgid "Challenge failed."
 msgstr "Оспаривание не удалось."
 
@@ -11527,7 +11561,7 @@ msgstr "Испытание завершено."
 msgid "Challenge for %{players}."
 msgstr "Испытание для: %{players}."
 
-#: games/uno.rb:809
+#: games/uno.rb:813
 msgid "Challenge succeeded."
 msgstr "Оспаривание успешно."
 
@@ -11586,7 +11620,7 @@ msgstr "Изменить партнёра выбранного участник�
 msgid "Change settings for the next game"
 msgstr "Изменить настройки для следующей игры"
 
-#: __app.rb:4107 lib/game_room_screens.rb:21
+#: __app.rb:4108 lib/game_room_screens.rb:21
 msgid "Change team"
 msgstr "Сменить команду"
 
@@ -11807,7 +11841,7 @@ msgstr "Шах, мат и ничья"
 msgid "Check, mate and the end of the game"
 msgstr "Шах, мат и конец игры"
 
-#: games/chess.rb:713
+#: games/chess.rb:715
 msgid "Check."
 msgstr "Шах."
 
@@ -11917,11 +11951,11 @@ msgstr "Проверка текущей партии"
 msgid "Checking the current table"
 msgstr "Проверка текущего стола"
 
-#: __app.rb:3966
+#: __app.rb:3967
 msgid "Checking the table before starting"
 msgstr "Проверка стола перед началом"
 
-#: __app.rb:2742 __app.rb:3126 __app.rb:4012
+#: __app.rb:2742 __app.rb:3126 __app.rb:4013
 msgid "Checking the table members"
 msgstr "Проверка участников стола"
 
@@ -11984,7 +12018,7 @@ msgstr "Фишки со ставками до и после бросков"
 msgid "Chips, blinds and time"
 msgstr "Фишки, блайнды и время"
 
-#: games/krowa_support/client.rb:386
+#: games/krowa_support/client.rb:387
 msgid "Choose"
 msgstr "Выбрать"
 
@@ -12169,11 +12203,11 @@ msgstr[2] "Выберите карту. У вас в руке %{count} карт.
 msgid "Choose a category."
 msgstr "Выберите категорию."
 
-#: games/uno.rb:449 games/uno.rb:460 lib/billiards/match_presentation.rb:124 lib/billiards/match_presentation.rb:99
+#: games/uno.rb:453 games/uno.rb:464 lib/billiards/match_presentation.rb:124 lib/billiards/match_presentation.rb:99
 msgid "Choose a colour"
 msgstr "Выберите цвет"
 
-#: games/uno.rb:1432 games/uno.rb:485 games/uno.rb:622
+#: games/uno.rb:1437 games/uno.rb:489 games/uno.rb:626
 msgid "Choose a colour."
 msgstr "Выберите цвет."
 
@@ -12262,7 +12296,7 @@ msgstr "Выберите партнёра для обмена"
 msgid "Choose a player in the current game."
 msgstr "Выберите игрока в текущей игре."
 
-#: games/uno.rb:460
+#: games/uno.rb:464
 msgid "Choose a player to exchange hands with"
 msgstr "Выберите игрока для обмена картами на руках"
 
@@ -12365,7 +12399,7 @@ msgstr "Выберите прикуп."
 msgid "Choose a target pocket"
 msgstr "Выбрать целевую лузу"
 
-#: __app.rb:4162
+#: __app.rb:4163
 msgid "Choose a team"
 msgstr "Выберите команду"
 
@@ -12618,11 +12652,11 @@ msgstr "Доступны круговой формат и групповой э�
 msgid "Choose rubber or estimated-reference scoring."
 msgstr "Выберите роббер или сравнение с ориентировочным результатом."
 
-#: __app.rb:4093 lib/participant_menu.rb:28
+#: __app.rb:4094 lib/participant_menu.rb:28
 msgid "Choose teams"
 msgstr "Выбрать команды"
 
-#: __app.rb:4108
+#: __app.rb:4109
 msgid "Choose teams randomly"
 msgstr "Распределить команды случайным образом"
 
@@ -12654,7 +12688,7 @@ msgstr "Выберите карту, которую заменяет джоке�
 msgid "Choose the category for round %{round}"
 msgstr "Выберите категорию для раунда %{round}"
 
-#: games/uno.rb:505
+#: games/uno.rb:509
 msgid "Choose the colour before saving the game."
 msgstr "Выберите цвет перед сохранением партии."
 
@@ -12914,7 +12948,7 @@ msgstr "Даты и время в указанном часовом поясе, 
 msgid "Claim bingo"
 msgstr "Заявить бинго"
 
-#: games/cribbage_support/cribbage_table.rb:487
+#: games/cribbage_support/cribbage_table.rb:495
 msgid "Claimed: %{claimed}; correct score: %{actual}. %{player} receives the difference: %{points}."
 msgstr "Указано: %{claimed}; верно: %{actual}. %{player} получает разницу: %{points}."
 
@@ -13102,7 +13136,7 @@ msgstr "Три сыгранные раздачи, в каждой из кото�
 msgid "Collecting the answers."
 msgstr "Сбор ответов."
 
-#: lib/game_statistics_screen.rb:288
+#: lib/game_statistics_screen.rb:291
 msgid "Collection started: %{date}."
 msgstr "Начало сбора: %{date}."
 
@@ -13212,7 +13246,7 @@ msgstr "Завершите текущее решение перед управл
 msgid "Complete the required fields."
 msgstr "Заполните обязательные поля."
 
-#: lib/game_statistics_screen.rb:73 lib/tournaments/local_dispatch_screen.rb:49 lib/tournaments/public_screen.rb:75
+#: lib/game_statistics_screen.rb:74 lib/tournaments/local_dispatch_screen.rb:49 lib/tournaments/public_screen.rb:75
 msgid "Completed"
 msgstr "Завершено"
 
@@ -13224,11 +13258,11 @@ msgstr "Заполненные категории"
 msgid "Completed matches"
 msgstr "Завершённые матчи"
 
-#: games/krowa_support/presentation.rb:178
+#: games/krowa_support/presentation.rb:182
 msgid "Completed rounds: %{count}."
 msgstr "Завершено раундов: %{count}."
 
-#: games/krowa_support/presentation.rb:182
+#: games/krowa_support/presentation.rb:186
 msgid "Completed rounds: %{count}. Attempts this round: %{used} of %{limit}."
 msgstr "Завершённые раунды: %{count}. Попытки в текущем раунде: %{used} из %{limit}."
 
@@ -13582,7 +13616,7 @@ msgstr "Не удалось подключиться к рейтингу дар�
 msgid "Could not connect to the Krowa leaderboard."
 msgstr "Не удалось подключиться к таблице лидеров Krowa."
 
-#: __app.rb:2452 __app.rb:4495
+#: __app.rb:2452 __app.rb:4496
 msgid "Could not disconnect the voice conversation. Open Conferences to leave it."
 msgstr "Не удалось отключиться от комнаты голосового чата. Откройте Голосовой чат в Elten, чтобы выйти."
 
@@ -13638,7 +13672,7 @@ msgstr "Не удалось записать открытие Daily Krowa на �
 msgid "Could not retrieve the definition from SJP."
 msgstr "Не удалось получить определение из SJP."
 
-#: games/krowa.rb:331
+#: games/krowa.rb:337
 msgid "Could not retrieve the server time."
 msgstr "Не удалось получить время сервера."
 
@@ -13701,7 +13735,7 @@ msgstr "Посчитайте кряканья, введите ответ и на
 msgid "Count the tiles left behind"
 msgstr "Посчитайте оставшиеся кости"
 
-#: games/cribbage_support/cribbage_table.rb:161
+#: games/cribbage_support/cribbage_table.rb:169
 msgid "Count these cards"
 msgstr "Подсчитать эти карты"
 
@@ -13789,7 +13823,7 @@ msgstr ""
 msgid "Cover %{double} on %{train}."
 msgstr "Закройте дубль %{double}. Поезд: %{train}."
 
-#: lib/game_statistics_screen.rb:294
+#: lib/game_statistics_screen.rb:297
 msgid "Coverage is partial. Older client versions and uncollected days may be missing."
 msgstr "Статистика неполная: в ней могут отсутствовать данные старых версий клиента и дней, когда сбор не вёлся."
 
@@ -13874,7 +13908,7 @@ msgstr "Создание стола"
 msgid "Creating tournament table"
 msgstr "Создание турнирного стола"
 
-#: games/cribbage_support/cribbage_table.rb:177
+#: games/cribbage_support/cribbage_table.rb:185
 msgid "Crib"
 msgstr "Криб"
 
@@ -14236,7 +14270,7 @@ msgstr "Текущие и недавно завершённые"
 msgid "Current break: %{points}."
 msgstr "Текущая серия: %{points}."
 
-#: games/uno.rb:1407
+#: games/uno.rb:1412
 msgid "Current colour: %{colour}."
 msgstr "Текущий цвет: %{colour}."
 
@@ -14288,7 +14322,7 @@ msgstr "Текущая сумма: %{total}"
 msgid "Current trick: %{cards}."
 msgstr "Текущая взятка: %{cards}."
 
-#: games/cat_head_tail.rb:224 games/farkle.rb:782
+#: games/cat_head_tail.rb:224 games/farkle.rb:773
 msgid "Current turn: %{points} points."
 msgstr "За текущий ход: %{points} очков."
 
@@ -14358,7 +14392,7 @@ msgstr "Собственные правила открывают все опис
 msgid "Custom words can be added only in a single-player Daily Krowa or Random word game."
 msgstr "Собственные слова можно добавлять только в одиночной Daily Krowa или в режиме «Случайное слово»."
 
-#: games/krowa.rb:332
+#: games/krowa.rb:338
 msgid "Custom words can be added only in a single-player Random word game."
 msgstr "Свои слова можно добавлять только в одиночном режиме «Случайное слово»."
 
@@ -14518,7 +14552,7 @@ msgstr "D: непринадлежащая недвижимость. Shift+D: с�
 msgid "D: your cards. E: community cards. G: your best current combination. In Hold'em, 1–2 read private cards and 3–7 the board; in draw poker, 1–5 read your own cards."
 msgstr "D: ваши карты. E: общие карты. G: ваша лучшая текущая комбинация. В Холдеме 1–2 читают приватные карты и 3–7 на доске; в дро-покере 1–5 читают свои карты."
 
-#: games/krowa.rb:142
+#: games/krowa.rb:148
 msgid "Daily Krowa"
 msgstr "Daily Krowa"
 
@@ -14538,7 +14572,7 @@ msgstr "Не удалось проверить на сервере доступ�
 msgid "Daily Krowa can draw a word between three and nine letters long. The word is determined using server time, so if you need a different one, you would have to hack into the server and change the date. You can open Daily Krowa only once. If you guess the word, give up or leave the game, it remains unavailable to your account until the next day."
 msgstr "В Daily Krowa выбирается слово длиной от трёх до девяти букв. Оно определяется по серверному времени, поэтому для замены слова пришлось бы взломать сервер и изменить дату. Daily Krowa можно открыть только один раз. Если вы угадаете слово, сдадитесь или выйдете из игры, она останется недоступной для вашего аккаунта до следующего дня."
 
-#: games/krowa.rb:103
+#: games/krowa.rb:109
 msgid "Daily Krowa cannot be observed or played at another person's table."
 msgstr "Daily Krowa нельзя наблюдать или играть за столом другого человека."
 
@@ -14562,7 +14596,7 @@ msgstr "В Daily Krowa за каждым днём закреплено одно 
 msgid "Daily Krowa leaderboard"
 msgstr "Рейтинг Daily Krowa"
 
-#: __app.rb:4352
+#: __app.rb:4353
 msgid "Daily Krowa requires a private table. Create a new private table for this variant."
 msgstr "Для Daily Krowa требуется закрытый стол. Создайте новый закрытый стол для этого варианта."
 
@@ -14671,7 +14705,7 @@ msgstr "Данные остаются на этом компьютере. Тес
 msgid "Date"
 msgstr "Дата"
 
-#: lib/game_statistics_screen.rb:283
+#: lib/game_statistics_screen.rb:286
 msgid "Date range: %{from} to %{to} (inclusive; Europe/Warsaw)"
 msgstr "Диапазон дат: с %{from} по %{to} (включительно; Europe/Warsaw)"
 
@@ -15026,7 +15060,7 @@ msgstr "Удаление черновика турнира"
 msgid "Depending on the card, raise one die, lower one, raise two different dice, lower two different dice, or choose either direction for one die. Every change is by one point and must stay within 1–6. A two-die card cannot move the same die twice, and cannot be used on just one die. You may decline the whole effect instead. Raising a category you expect to win or lowering a rival's prize can change the final result."
 msgstr "В зависимости от карты поднимите один кубик, опустите один, поднимите два разных кубика, опустите два разных кубика или выберите любое направление для одного кубика. Каждое изменение — на один пункт и должно оставаться в пределах 1–6. Карта для двух кубиков не может изменить один и тот же кубик дважды и не может использоваться только на одном кубике. Вы можете полностью отказаться от эффекта. Повышение категории, в которой вы ожидаете победу, или понижение приза соперника может изменить конечный результат."
 
-#: games/mahjong_support/information_shortcuts.rb:122 games/mahjong_support/table_presentation.rb:188
+#: games/mahjong_support/information_shortcuts.rb:126 games/mahjong_support/table_presentation.rb:188
 msgid "Deposits on the table: %{count}."
 msgstr "Депозитов на столе: %{count}."
 
@@ -15314,7 +15348,7 @@ msgstr "Повторное перемешивание сброса пополн�
 msgid "Discard unsaved changes"
 msgstr "Отменить несохранённые изменения"
 
-#: games/mahjong_support/information_shortcuts.rb:139
+#: games/mahjong_support/information_shortcuts.rb:143
 msgid "Discard-based furiten can be checked after your discard."
 msgstr "Фуритен из-за собственных сбросов можно проверить после сброса кости."
 
@@ -15390,7 +15424,7 @@ msgstr "Не отключать"
 msgid "Do not pay"
 msgstr "Не платить"
 
-#: games/krowa_support/client.rb:384
+#: games/krowa_support/client.rb:385
 msgid "Do not publish"
 msgstr "Не публиковать"
 
@@ -15695,27 +15729,27 @@ msgstr "Взять замещающую кость"
 msgid "Draw a tile"
 msgstr "Взять кость"
 
-#: games/chess.rb:435
+#: games/chess.rb:437
 msgid "Draw after fifty moves without a pawn move or capture."
 msgstr "Ничья после пятидесяти ходов без хода пешкой и взятия."
 
-#: games/krowa_support/presentation.rb:51
+#: games/krowa_support/presentation.rb:55
 msgid "Draw another word"
 msgstr "Выбрать другое слово"
 
-#: games/krowa_support/presentation.rb:51
+#: games/krowa_support/presentation.rb:55
 msgid "Draw another word - reset the race"
 msgstr "Выбрать другое слово — начать гонку заново"
 
-#: games/chess.rb:436
+#: games/chess.rb:438
 msgid "Draw because neither side has sufficient mating material."
 msgstr "Ничья: у обеих сторон недостаточно материала для мата."
 
-#: games/chess.rb:433
+#: games/chess.rb:435
 msgid "Draw by stalemate."
 msgstr "Ничья: пат."
 
-#: games/chess.rb:434
+#: games/chess.rb:436
 msgid "Draw by threefold repetition."
 msgstr "Ничья: троекратное повторение позиции."
 
@@ -15779,7 +15813,7 @@ msgstr "Вытягивание и пропуск"
 msgid "Drawing and responses to penalties"
 msgstr "Добор и ответы на штрафы"
 
-#: games/krowa.rb:547
+#: games/krowa.rb:555
 msgid "Drawing another word. Attempts start over."
 msgstr "Выбирается другое слово. Счётчик попыток сброшен."
 
@@ -16530,7 +16564,7 @@ msgstr "Конец игры"
 msgid "End on the start date"
 msgstr "Закончить в день начала"
 
-#: __app.rb:4380
+#: __app.rb:4381
 msgid "End the current game for everyone? The table and chat will stay open, and no winner will be recorded."
 msgstr "Завершить текущую игру для всех? Стол и чат останутся открыты, а победитель зарегистрирован не будет."
 
@@ -16604,7 +16638,7 @@ msgstr "Завершение игры"
 msgid "Ending and agreeing the score"
 msgstr "Подсчёт"
 
-#: __app.rb:4387
+#: __app.rb:4388
 msgid "Ending game"
 msgstr "Завершение игры"
 
@@ -17163,7 +17197,7 @@ msgstr "Enter: выберите фигуру и её пункт назначен
 msgid "Enter: select your piece, then its destination; choose a promotion if needed."
 msgstr "Enter: выберите свою фигуру, затем её место; выберите промоушен, если нужно."
 
-#: lib/game_statistics_screen.rb:76
+#: lib/game_statistics_screen.rb:77
 msgid "Enter: show the selected game's mode breakdown."
 msgstr "Enter: показать статистику выбранной игры по режимам."
 
@@ -17767,7 +17801,7 @@ msgstr "Известный человек"
 msgid "Famous writer"
 msgstr "Известный писатель"
 
-#: games/farkle.rb:51
+#: games/farkle.rb:53
 msgid "Farkle"
 msgstr "Фаркл"
 
@@ -17793,7 +17827,7 @@ msgstr "В Farkle теперь правильно распознаётся ст�
 msgid "Farkle now finishes the current table circuit after someone reaches the score limit. The highest score wins, with shared wins on a tie. Bots take the leader and remaining turns into account; older saved games keep their original finishing rule. Based on dawidpieper's contribution."
 msgstr "Фаркл теперь завершает текущий круг стола после того, как кто-то достиг лимита очков. Побеждает игрок с наивысшим счётом; при равенстве победа делится. Боты учитывают лидера и оставшиеся ходы; старые сохранённые игры сохраняют свои оригинальные правила окончания. На основе вклада dawidpieper."
 
-#: games/farkle.rb:527
+#: games/farkle.rb:518
 msgid "Farkle. %{player} lost %{points} points from this turn."
 msgstr "Фаркл. %{player} потерял %{points} очков за этот ход."
 
@@ -18911,7 +18945,7 @@ msgstr "Полный: каждый другой игрок берёт карту
 msgid "Function key shortcuts"
 msgstr ""
 
-#: games/mahjong_support/information_shortcuts.rb:134
+#: games/mahjong_support/information_shortcuts.rb:138
 msgid "Furiten is not blocking a discard win; a complete hand with yaku is still required."
 msgstr "Фуритен не блокирует победу на сбросе; всё равно нужна полная рука с яку."
 
@@ -18923,7 +18957,7 @@ msgstr "Фуритен запрещает победу на сбросе, есл
 msgid "Furiten prevents winning on a discard when one of your winning tiles appears among your own discards. Passing a legal winning discard also blocks discard wins temporarily; after declaring Riichi, this block lasts for the rest of the hand. You can still win by drawing the tile yourself. In sanma, characters 2 through 8 are removed; North stays an ordinary honor tile, with no separate North-extraction action."
 msgstr "Фуритен запрещает победу на сбросе, если одна из ваших выигрышных костей есть среди ваших прежних сбросов. Отказ от допустимого выигрышного сброса также временно запрещает такую победу; после риичи запрет сохраняется до конца раздачи. Победить на самостоятельно взятой кости всё ещё можно. В санме убраны символы 2–8; Север остаётся обычной благородной костью без отдельного извлечения."
 
-#: games/mahjong_support/information_shortcuts.rb:128 games/mahjong_support/information_shortcuts.rb:136
+#: games/mahjong_support/information_shortcuts.rb:132 games/mahjong_support/information_shortcuts.rb:140
 msgid "Furiten: winning on a discard is blocked; self-draw is still possible."
 msgstr "Фуритен: победа на сбросе заблокирована; победа со своего взятия по-прежнему возможна."
 
@@ -18962,7 +18996,7 @@ msgstr "G: прочитать свою лучшую текущую комбин�
 msgid "G: read your best current hand."
 msgstr "G — прочитать вашу лучшую текущую комбинацию."
 
-#: games/darts.rb:50 games/mancala.rb:108 lib/game_history_navigation.rb:136 lib/game_statistics_screen.rb:73 lib/tournaments/draft_editor.rb:28 lib/tournaments/draft_preview.rb:169 lib/tournaments/public_text.rb:100 lib/tournaments/tournament_setup_editor.rb:30
+#: games/darts.rb:50 games/mancala.rb:108 lib/game_history_navigation.rb:136 lib/game_statistics_screen.rb:74 lib/tournaments/draft_editor.rb:28 lib/tournaments/draft_preview.rb:169 lib/tournaments/public_text.rb:100 lib/tournaments/tournament_setup_editor.rb:30
 msgid "Game"
 msgstr "Игра"
 
@@ -19041,7 +19075,7 @@ msgstr ""
 msgid "Game description"
 msgstr "Описание игры"
 
-#: lib/game_statistics_screen.rb:117 lib/game_statistics_screen.rb:75
+#: lib/game_statistics_screen.rb:118 lib/game_statistics_screen.rb:76
 msgid "Game details"
 msgstr "Детали игры"
 
@@ -19080,11 +19114,11 @@ msgstr "Режим игры"
 msgid "Game modes and table options"
 msgstr "Режимы игры и параметры стола"
 
-#: games/krowa_support/presentation.rb:16 lib/game_surfaces/deathmatch_surface.rb:305 lib/game_surfaces/deathmatch_surface.rb:356 lib/game_surfaces/deathmatch_surface.rb:361
+#: games/krowa_support/presentation.rb:20 lib/game_surfaces/deathmatch_surface.rb:305 lib/game_surfaces/deathmatch_surface.rb:356 lib/game_surfaces/deathmatch_surface.rb:361
 msgid "Game over."
 msgstr "Игра окончена."
 
-#: games/krowa_support/presentation.rb:134
+#: games/krowa_support/presentation.rb:138
 msgid "Game over. The word was not guessed."
 msgstr "Игра окончена. Слово не было отгадано."
 
@@ -19260,7 +19294,7 @@ msgstr ""
 msgid "Gamepad view"
 msgstr ""
 
-#: lib/game_statistics_screen.rb:74
+#: lib/game_statistics_screen.rb:75
 msgid "Games"
 msgstr "Игры"
 
@@ -19268,7 +19302,7 @@ msgstr "Игры"
 msgid "Games added since version 2.0 are now selected for lobby messages, and future games will be selected automatically. Later manual deselections are remembered. This does not enable main-screen notifications."
 msgstr "Игры, добавленные начиная с версии 2.0, теперь по умолчанию выбраны для сообщений в лобби; будущие игры тоже будут выбираться автоматически. Последующее ручное отключение запоминается. Уведомления на главном экране при этом не включаются."
 
-#: lib/game_statistics_screen.rb:299
+#: lib/game_statistics_screen.rb:302
 msgid "Games completed: %{count}"
 msgstr "Завершено игр: %{count}"
 
@@ -19280,7 +19314,7 @@ msgstr "Игры, для которых объявляются события з
 msgid "Games shown on the main screen"
 msgstr "Игры на главном экране"
 
-#: lib/game_statistics_screen.rb:298
+#: lib/game_statistics_screen.rb:301
 msgid "Games started: %{count}"
 msgstr "Начато игр: %{count}"
 
@@ -19312,7 +19346,7 @@ msgstr "Северный вокзал"
 msgid "Gas"
 msgstr "Топливо"
 
-#: lib/deathmatch/settings.rb:79 lib/game_room_screens.rb:321 lib/game_statistics_screen.rb:15
+#: lib/deathmatch/settings.rb:79 lib/game_room_screens.rb:321 lib/game_statistics_screen.rb:16
 msgid "General"
 msgstr "Общее"
 
@@ -19361,7 +19395,7 @@ msgstr "Главный железнодорожный вокзал — Белг�
 msgid "Go"
 msgstr "Го"
 
-#: games/cribbage_support/cribbage_table.rb:186
+#: games/cribbage_support/cribbage_table.rb:194
 msgctxt "Cribbage"
 msgid "Go"
 msgstr "Пас"
@@ -19538,11 +19572,11 @@ msgstr "Угадайте число."
 msgid "Guessed"
 msgstr "Угадано"
 
-#: games/krowa_support/presentation.rb:171
+#: games/krowa_support/presentation.rb:175
 msgid "Guessed."
 msgstr "Угадал."
 
-#: games/krowa.rb:149
+#: games/krowa.rb:155
 msgid "Guessing time"
 msgstr "Время угадывания"
 
@@ -19854,7 +19888,7 @@ msgstr ""
 msgid "Home made bomb"
 msgstr "Самодельная бомба"
 
-#: games/mahjong_support/information_shortcuts.rb:123
+#: games/mahjong_support/information_shortcuts.rb:127
 msgid "Honba: %{count}."
 msgstr "Хонба: %{count}."
 
@@ -19988,7 +20022,7 @@ msgstr "Сколько карт у игрока %{player}?"
 msgid "How many feathers does %{player} have?"
 msgstr "Сколько перьев у игрока %{player}?"
 
-#: games/cribbage_support/cribbage_table.rb:162
+#: games/cribbage_support/cribbage_table.rb:170
 msgid "How many points do these cards score?"
 msgstr "Сколько очков дают эти карты?"
 
@@ -20019,7 +20053,7 @@ msgstr "Как играть"
 msgid "How would you like to arrange your fleet?"
 msgstr "Как вы хотите расставить свой флот?"
 
-#: lib/game_statistics_screen.rb:112
+#: lib/game_statistics_screen.rb:113
 msgid "Humans only"
 msgstr "Только для людей"
 
@@ -20315,7 +20349,7 @@ msgstr "Если допустимого хода нет, игра объявля
 msgid "If you have no legal move, your turn is passed automatically. The game ends when neither player can move."
 msgstr "Если допустимого хода нет, очередь пропускается автоматически. Игра заканчивается, когда ходов нет у обоих игроков."
 
-#: games/krowa.rb:135
+#: games/krowa.rb:141
 msgid "If you leave the table, today's Daily Krowa will remain unavailable even if you have not guessed the word or surrendered. Are you sure you want to leave?"
 msgstr "Если вы покинете стол, сегодняшняя Daily Krowa останется недоступной, даже если вы не угадали слово или не сдались. Вы уверены, что хотите уйти?"
 
@@ -21341,7 +21375,7 @@ msgstr "Неверная длительность музыки выживани�
 msgid "Invalid survival music frequency."
 msgstr "Неверная частота музыки выживания."
 
-#: games/krowa_support/presentation.rb:129
+#: games/krowa_support/presentation.rb:133
 msgid "Invalid table configuration."
 msgstr "Некорректная конфигурация стола."
 
@@ -21695,7 +21729,7 @@ msgstr "Калах (сеять в своё хранилище и получат�
 msgid "Kalah: use your store and earn another move"
 msgstr "Калах: используй свой магазин и заработай ещё один ход"
 
-#: games/farkle.rb:316
+#: games/farkle.rb:315
 msgid "Keep %{dice}; %{points} points"
 msgstr "Отложить %{dice}; %{points} очков"
 
@@ -21970,7 +22004,7 @@ msgstr "Конг"
 msgid "Kongs and replacement tiles"
 msgstr "Конги и замещающие кости"
 
-#: games/krowa.rb:59 games/krowa_support/presentation.rb:36
+#: games/krowa.rb:59 games/krowa_support/presentation.rb:40
 msgid "Krowa"
 msgstr "Крова"
 
@@ -21978,7 +22012,7 @@ msgstr "Крова"
 msgid "Krowa explanations from SJP now choose the appropriate base noun and meaning more accurately when looking up inflected words."
 msgstr "При поиске изменённых форм слов в Krowa толкования из SJP теперь точнее выбирают начальную форму существительного и его значение."
 
-#: games/krowa.rb:345 games/krowa_support/client.rb:178
+#: games/krowa.rb:351 games/krowa_support/client.rb:178
 msgid "Krowa gallery"
 msgstr "Галерея Krowa"
 
@@ -22010,7 +22044,7 @@ msgstr "В Krowa поле ответа теперь очищается посл�
 msgid "Krowa results can now include the words you tried and the number of letters in the right places. Check them in your gallery or a public result; when publishing, choose whether to share the attempt list. Thank you to Paulina!"
 msgstr "Результаты Кровы теперь могут включать введённые вами слова и количество букв на правильных местах. Их можно посмотреть в своей галерее или в опубликованном результате; при публикации можно выбрать, показывать ли список попыток. Спасибо Paulina!"
 
-#: games/krowa.rb:78
+#: games/krowa.rb:84
 msgid "Krowa settings"
 msgstr "Настройки Krowa"
 
@@ -22026,7 +22060,7 @@ msgstr "Настройки Krowa доступны по Ctrl+P и в меню с�
 msgid "Krowa sound effects are enabled by default. Your saved personal settings are preserved."
 msgstr "Звуковые эффекты Krowa включены по умолчанию. Сохранённые личные настройки не меняются."
 
-#: games/krowa.rb:141
+#: games/krowa.rb:147
 msgid "Krowa variant"
 msgstr "Вариант Krowa"
 
@@ -22213,7 +22247,7 @@ msgstr "Последний бросок"
 msgid "Last roll: %{dice}"
 msgstr "Последний бросок: %{dice}"
 
-#: games/farkle.rb:790
+#: games/farkle.rb:781
 msgid "Last roll: %{dice}."
 msgstr "Последний бросок: %{dice}."
 
@@ -22803,7 +22837,7 @@ msgstr "Загрузка сохранённых игр"
 msgid "Loading server time"
 msgstr "Загрузка времени сервера"
 
-#: __app.rb:1504 lib/game_statistics_screen.rb:155 lib/game_statistics_screen.rb:158 lib/sports_rankings/screen.rb:125 lib/sports_rankings/screen.rb:126 lib/sports_rankings/screen.rb:80 lib/sports_rankings/screen.rb:85
+#: __app.rb:1504 lib/game_statistics_screen.rb:156 lib/game_statistics_screen.rb:159 lib/sports_rankings/screen.rb:125 lib/sports_rankings/screen.rb:126 lib/sports_rankings/screen.rb:80 lib/sports_rankings/screen.rb:85
 msgid "Loading statistics"
 msgstr "Загрузка статистики"
 
@@ -23907,11 +23941,11 @@ msgstr "Расстояние и бонусы за победу"
 msgid "Mine"
 msgstr "Мина"
 
-#: games/farkle.rb:144
+#: games/farkle.rb:146
 msgid "Minimum score to bank a turn"
 msgstr "Минимум очков для записи результата хода"
 
-#: games/farkle.rb:150
+#: games/farkle.rb:152
 msgid "Minimum score to enter the game"
 msgstr "Минимум очков для первой записи"
 
@@ -24725,7 +24759,7 @@ msgstr "Предел карт «Без пощады» относится тол�
 msgid "No Mercy card limit; zero disables it"
 msgstr "Предел карт «Без пощады»; ноль отключает"
 
-#: games/mahjong_support/information_shortcuts.rb:121
+#: games/mahjong_support/information_shortcuts.rb:125
 msgid "No Riichi declarations."
 msgstr "Никто не объявил риичи."
 
@@ -24757,7 +24791,7 @@ msgstr "Для этого группового плана принятые па�
 msgid "No action is available"
 msgstr "Нет доступного действия"
 
-#: games/farkle.rb:355
+#: games/farkle.rb:354
 msgid "No actions are available"
 msgstr "Нет доступных действий"
 
@@ -24789,7 +24823,7 @@ msgstr "Нет ответа"
 msgid "No answers to review"
 msgstr "Нет ответов для проверки"
 
-#: games/krowa_support/presentation.rb:40
+#: games/krowa_support/presentation.rb:44
 msgid "No attempts"
 msgstr "Попыток нет"
 
@@ -24868,7 +24902,7 @@ msgstr "В этой взятке ещё не сыграно ни одной ка
 msgid "No cards on the table"
 msgstr "На столе нет карт"
 
-#: games/cribbage_support/cribbage_table.rb:266
+#: games/cribbage_support/cribbage_table.rb:274
 msgid "No cards on the table."
 msgstr "На столе нет карт."
 
@@ -24884,7 +24918,7 @@ msgstr "Категорий не осталось"
 msgid "No choices are available"
 msgstr "Нет доступных вариантов"
 
-#: lib/game_statistics_screen.rb:290
+#: lib/game_statistics_screen.rb:293
 msgid "No collection start date is available."
 msgstr "Дата начала сбора статистики недоступна."
 
@@ -24939,7 +24973,7 @@ msgstr "Определение не получено."
 msgid "No dice"
 msgstr "Нет кубиков"
 
-#: games/farkle.rb:788
+#: games/farkle.rb:779
 msgid "No dice have been rolled in this turn."
 msgstr "В этом ходу кубики ещё не бросали."
 
@@ -25135,7 +25169,7 @@ msgstr "В испытании никто не победил."
 msgid "No opponent has chips left to call a raise."
 msgstr "Ни у кого из соперников не осталось фишек, чтобы уравнять повышение."
 
-#: games/chess.rb:881
+#: games/chess.rb:883
 msgid "No opposing piece attacks %{field}."
 msgstr "Ни одна фигура соперника не атакует %{field}."
 
@@ -25162,7 +25196,7 @@ msgstr "Нет фишек для отображения"
 msgid "No penalty is active."
 msgstr "Штрафа нет."
 
-#: games/chess.rb:880
+#: games/chess.rb:882
 msgid "No piece attacks %{field}."
 msgstr "Ни одна фигура не атакует %{field}."
 
@@ -25242,7 +25276,7 @@ msgstr "Нет сохранённых историй или повторов. Н
 msgid "No saved rounds"
 msgstr "Нет сохранённых раундов"
 
-#: games/farkle.rb:331
+#: games/farkle.rb:330
 msgid "No scoring combinations"
 msgstr "Нет зачётных комбинаций"
 
@@ -25281,7 +25315,7 @@ msgstr "Выстрелов не производилось."
 msgid "No special effect."
 msgstr "Клетка без особого эффекта."
 
-#: lib/game_statistics_screen.rb:261
+#: lib/game_statistics_screen.rb:262
 msgid "No statistics were collected for this period."
 msgstr "За этот период статистика не собиралась."
 
@@ -25355,7 +25389,7 @@ msgstr[0] "Никто не может продолжить войну. На ст
 msgstr[1] "Никто не может продолжить войну. На столе остаются %{count} карты для следующего сражения."
 msgstr[2] "Никто не может продолжить войну. На столе остаются %{count} карт для следующего сражения."
 
-#: games/krowa_support/presentation.rb:137
+#: games/krowa_support/presentation.rb:141
 msgid "Nobody guessed the word."
 msgstr "Никто не угадал слово."
 
@@ -25372,7 +25406,7 @@ msgctxt "categories"
 msgid "Non-alcoholic drink"
 msgstr "Безалкогольный напиток"
 
-#: __app.rb:4082 lib/game_option_values.rb:105 lib/game_room_screens.rb:528 lib/mania_pisania/client.rb:372
+#: __app.rb:4083 lib/game_option_values.rb:105 lib/game_room_screens.rb:528 lib/mania_pisania/client.rb:372
 msgid "None"
 msgstr "Нет"
 
@@ -25380,7 +25414,7 @@ msgstr "Нет"
 msgid "None of the remaining dice can bear off this checker."
 msgstr "Ни одна из оставшихся костей не позволяет снять эту шашку."
 
-#: games/cribbage_support/cribbage_table.rb:188
+#: games/cribbage_support/cribbage_table.rb:196
 msgid "None of your cards fits within 31"
 msgstr "Ни одна карта не укладывается в предел 31"
 
@@ -25527,7 +25561,7 @@ msgstr "Уведомлять меня об играх за публичными 
 msgid "Notify me about new tables only from contacts"
 msgstr "Уведомлять меня о создании новых столов только пользователями из списка контактов"
 
-#: games/krowa_support/presentation.rb:43
+#: games/krowa_support/presentation.rb:47
 msgid "Now playing"
 msgstr "Идёт игра"
 
@@ -25543,7 +25577,7 @@ msgstr "Число от 1 до 100."
 msgid "Number from 1 to 999."
 msgstr "Число от 1 до 999."
 
-#: games/krowa.rb:149 games/krowa_support/client.rb:196
+#: games/krowa.rb:155 games/krowa_support/client.rb:196
 msgid "Number of attempts"
 msgstr "Количество попыток"
 
@@ -25567,7 +25601,7 @@ msgstr "Количество костей"
 msgid "Number of groups"
 msgstr "Число групп"
 
-#: games/krowa.rb:145 games/krowa_support/client.rb:196
+#: games/krowa.rb:151 games/krowa_support/client.rb:196
 msgid "Number of letters"
 msgstr "Количество букв"
 
@@ -26033,7 +26067,7 @@ msgstr "Лимит от 1 до 500 ударов используется тол�
 msgid "Only the application owner can review submissions."
 msgstr "Рассматривать предложения может только владелец приложения."
 
-#: games/krowa.rb:328
+#: games/krowa.rb:334
 msgid "Only the host can do this."
 msgstr "Только ведущий может это сделать."
 
@@ -26053,7 +26087,7 @@ msgstr "Только одиночный игрок может сохранить
 msgid "Only the table master may change another user's role."
 msgstr "Только хозяин стола может менять роль другого участника."
 
-#: __app.rb:3972
+#: __app.rb:3973
 msgid "Only the table master may start a game."
 msgstr "Только хозяин стола может начать партию."
 
@@ -26073,7 +26107,7 @@ msgstr "Учитываются только взятки сверх первых
 msgid "Only the tricks promised beyond the first six earn contract points. If you make your contract, they are worth:"
 msgstr "Выполненный контракт приносит очки за обещанные взятки сверх первых шести:"
 
-#: __app.rb:2035 games/krowa_support/leaderboards.rb:332 games/krowa_support/leaderboards.rb:43 lib/darts/rankings/screen.rb:42 lib/game_room_screens.rb:111 lib/game_room_screens.rb:747 lib/game_statistics_screen.rb:17 lib/mania_pisania/client.rb:728 lib/mania_pisania/survival_rankings_screen.rb:31 lib/quiz_contributions/views.rb:144 lib/recordings/ui.rb:242 lib/recordings/ui.rb:45 lib/sports_rankings/screen.rb:59
+#: __app.rb:2035 games/krowa_support/leaderboards.rb:332 games/krowa_support/leaderboards.rb:43 lib/darts/rankings/screen.rb:42 lib/game_room_screens.rb:111 lib/game_room_screens.rb:747 lib/game_statistics_screen.rb:18 lib/mania_pisania/client.rb:728 lib/mania_pisania/survival_rankings_screen.rb:31 lib/quiz_contributions/views.rb:144 lib/recordings/ui.rb:242 lib/recordings/ui.rb:45 lib/sports_rankings/screen.rb:59
 msgid "Open"
 msgstr "Открыть"
 
@@ -26192,7 +26226,7 @@ msgstr "Для открытия торговли нужна пара валет�
 msgid "Opening the black chests!"
 msgstr "Открываем чёрные сундуки!"
 
-#: __app.rb:4015
+#: __app.rb:4016
 msgid "Opening the current game"
 msgstr "Открытие текущей партии"
 
@@ -26931,11 +26965,11 @@ msgstr "Люди в комнатах: %{count}"
 msgid "Perfect!"
 msgstr "Точно!"
 
-#: lib/game_statistics_screen.rb:68 lib/sports_rankings/screen.rb:78
+#: lib/game_statistics_screen.rb:69 lib/sports_rankings/screen.rb:78
 msgid "Period"
 msgstr "Период"
 
-#: lib/game_statistics_screen.rb:282
+#: lib/game_statistics_screen.rb:285
 msgid "Period: %{period}"
 msgstr "Период: %{period}"
 
@@ -27413,7 +27447,7 @@ msgstr "Не удалось загрузить статистику игрока
 msgid "Player statistics, like general statistics, are not collected, read or sent while ELTEN runs in developer mode. Previously unsent normal-mode results remain saved."
 msgstr "Статистика игроков, как и общая статистика, не собирается, не запрашивается и не отправляется, пока ELTEN работает в режиме разработчика. Ранее неотправленные результаты обычного режима сохраняются."
 
-#: lib/game_statistics_screen.rb:73
+#: lib/game_statistics_screen.rb:74
 msgid "Players"
 msgstr "Игроки"
 
@@ -27452,11 +27486,11 @@ msgstr "Игроки по очереди накапливают сумму бр�
 msgid "Players take turns rolling once each. Press Enter when it is your turn. You have ten seconds to roll; if time runs out, the game rolls for you. The player with the highest result takes feathers equal to the difference from each opponent."
 msgstr "Игроки по очереди делают по одному броску. В свой ход нажмите Enter. На бросок даётся десять секунд; по истечении времени игра бросает за вас. Наибольший результат получает от каждого соперника разницу в перьях."
 
-#: lib/game_statistics_screen.rb:297
+#: lib/game_statistics_screen.rb:300
 msgid "Players: %{count}"
 msgstr "Игроки: %{count}"
 
-#: __app.rb:4083 lib/table_roster_reader.rb:87
+#: __app.rb:4084 lib/table_roster_reader.rb:87
 msgid "Players: %{players}."
 msgstr "Игроки: %{players}."
 
@@ -27557,7 +27591,7 @@ msgstr "Время игры отображается в вашем местно�
 msgid "Playing, sorting and checking the state"
 msgstr "Розыгрыш, сортировка и проверка состояния"
 
-#: games/krowa_support/presentation.rb:171
+#: games/krowa_support/presentation.rb:175
 msgid "Playing."
 msgstr "Играю."
 
@@ -28092,7 +28126,7 @@ msgstr "Подготовка ставок."
 msgid "Preparing the race."
 msgstr "Подготовка гонки."
 
-#: games/krowa_support/presentation.rb:163 games/krowa_support/presentation.rb:179
+#: games/krowa_support/presentation.rb:167 games/krowa_support/presentation.rb:183
 msgid "Preparing the word."
 msgstr "Готовлю слово."
 
@@ -28625,7 +28659,7 @@ msgstr "Публикации и регистрации используют от
 msgid "Publications, registrations and candidate match plans use the separate server test application. Invitations and results are not shared yet. No virtual players are available here."
 msgstr "Публикации, регистрации и предварительные планы матчей используют отдельное тестовое приложение сервера. Приглашения и результаты пока не общие. Виртуальных игроков здесь нет."
 
-#: games/krowa_support/client.rb:384 lib/tournaments/local_test_dialogs.rb:181
+#: games/krowa_support/client.rb:385 lib/tournaments/local_test_dialogs.rb:181
 msgid "Publish"
 msgstr "Опубликовать"
 
@@ -28653,7 +28687,7 @@ msgstr "Публиковать мои рекорды в дартсе в обще
 msgid "Publish new Darts records in the public rankings"
 msgstr "Публиковать новые рекорды в дартсе в общедоступных рейтингах"
 
-#: games/krowa_support/client.rb:359
+#: games/krowa_support/client.rb:360
 msgid "Publish the Word Tower result: %{rounds} completed rounds?"
 msgstr "Опубликовать результат Word Tower: %{rounds} сыгранных раундов?"
 
@@ -28661,17 +28695,25 @@ msgstr "Опубликовать результат Word Tower: %{rounds} сыг
 msgid "Publish the result for %{word}: %{attempts} attempts?"
 msgstr "Опубликовать результат для %{word}: %{attempts} попыток?"
 
+#: games/krowa_support/client.rb:343
+msgid "Publish the result for %{word}: %{attempts}?"
+msgstr "Опубликовать результат для слова «%{word}»: %{attempts}?"
+
 #: lib/tournaments/shared_hub.rb:37
 msgid "Publish tournament"
 msgstr "Опубликовать турнир"
 
-#: games/krowa_support/client.rb:384
+#: games/krowa_support/client.rb:385
 msgid "Publish without attempt list"
 msgstr "Опубликовать без списка попыток"
 
 #: games/krowa_support/client.rb:341
 msgid "Publish your Daily Krowa result: %{attempts} attempts?"
 msgstr "Опубликовать ваш результат Daily Krowa: %{attempts} попыток?"
+
+#: games/krowa_support/client.rb:342
+msgid "Publish your Daily Krowa result: %{attempts}?"
+msgstr "Опубликовать результат в Daily Krowa: %{attempts}?"
 
 #: lib/darts/settings.rb:23
 msgid "Publish your three saved personal records in each Darts ranking too?"
@@ -29035,7 +29077,7 @@ msgstr "Путеводитель по Power Games"
 msgid "README now includes a detailed tournament guide in all interface languages, covering controls, formats, scoring, partners and organizer options. Thank you to guliwer for the idea and implementation of tournaments!"
 msgstr "В документе \"Путеводитель Power Games\" появилось подробное руководство по турнирам на всех языках интерфейса: управление, сочетания клавиш, форматы, подсчёт очков, выбор партнёра и возможности организатора. Спасибо guliwer за идею и реализацию турниров!"
 
-#: games/krowa.rb:143
+#: games/krowa.rb:149
 msgid "Race"
 msgstr "Гонка"
 
@@ -29111,7 +29153,7 @@ msgstr "Повысь предыдущую ставку по правилам в�
 msgid "Raise; total payment %{amount}"
 msgstr "Повысить; полный платёж %{amount}"
 
-#: games/krowa.rb:146
+#: games/krowa.rb:152
 msgid "Random"
 msgstr "Случайный"
 
@@ -29123,7 +29165,7 @@ msgstr "Случайные слова"
 msgid "Random Words challenges you to type words presented by the game one at a time. You can use a regular keyboard, Braille input or a mixed mode that changes the input method from word to word."
 msgstr "В Случайных словах нужно набирать слова, которые игра предлагает по одному. Можно использовать обычную клавиатуру, ввод по Брайлю или смешанный режим, в котором способ ввода меняется от слова к слову."
 
-#: games/krowa.rb:142
+#: games/krowa.rb:148
 msgid "Random word"
 msgstr "Случайное слово"
 
@@ -29542,7 +29584,7 @@ msgstr "Сократилось ожидание во время испытани
 msgid "Reed path"
 msgstr "Тропа в камышах"
 
-#: lib/game_room_presence_screen.rb:16 lib/game_statistics_screen.rb:77 lib/quiz_contributions/views.rb:46 lib/recordings/ui.rb:43 lib/sports_rankings/screen.rb:89 lib/tournaments/draft_screen.rb:25 lib/tournaments/local_participant_manager.rb:15 lib/tournaments/local_tournament_overview.rb:17 lib/tournaments/operations_screen.rb:58 lib/tournaments/participant_manager.rb:32 lib/tournaments/participant_manager.rb:83 lib/tournaments/public_preview.rb:368 lib/tournaments/public_screen.rb:212 lib/tournaments/public_screen.rb:82 lib/tournaments/server_proposal_screen.rb:30 lib/tournaments/server_schedule_overview.rb:21 lib/tournaments/tournament_invitation_screen.rb:24
+#: lib/game_room_presence_screen.rb:16 lib/game_statistics_screen.rb:78 lib/quiz_contributions/views.rb:46 lib/recordings/ui.rb:43 lib/sports_rankings/screen.rb:89 lib/tournaments/draft_screen.rb:25 lib/tournaments/local_participant_manager.rb:15 lib/tournaments/local_tournament_overview.rb:17 lib/tournaments/operations_screen.rb:58 lib/tournaments/participant_manager.rb:32 lib/tournaments/participant_manager.rb:83 lib/tournaments/public_preview.rb:368 lib/tournaments/public_screen.rb:212 lib/tournaments/public_screen.rb:82 lib/tournaments/server_proposal_screen.rb:30 lib/tournaments/server_schedule_overview.rb:21 lib/tournaments/tournament_invitation_screen.rb:24
 msgid "Refresh"
 msgstr "Обновить"
 
@@ -30180,7 +30222,7 @@ msgstr "Результат сохранён"
 msgid "Result: %{result}"
 msgstr "Результат: %{result}"
 
-#: games/krowa_support/leaderboards.rb:267 games/krowa_support/presentation.rb:41
+#: games/krowa_support/leaderboards.rb:267 games/krowa_support/presentation.rb:45
 msgid "Results"
 msgstr "Результаты"
 
@@ -30188,7 +30230,7 @@ msgstr "Результаты"
 msgid "Results — %{phase}"
 msgstr "Результаты — %{phase}"
 
-#: __app.rb:1754 __app.rb:4087
+#: __app.rb:1754 __app.rb:4088
 msgid "Resume game"
 msgstr "Продолжить партию"
 
@@ -30575,7 +30617,7 @@ msgctxt "cat_head_tail"
 msgid "Roll"
 msgstr "Бросок"
 
-#: games/blackjack_dice.rb:255 games/farkle.rb:340
+#: games/blackjack_dice.rb:255 games/farkle.rb:339
 msgid "Roll %{count} dice"
 msgstr "Бросить кубиков: %{count}"
 
@@ -30646,7 +30688,7 @@ msgstr "Бросьте кубики перед выбором категории
 msgid "Roll the dice first"
 msgstr "Сначала брось кости"
 
-#: games/farkle.rb:55
+#: games/farkle.rb:57
 msgid "Roll the dice, set aside scoring dice and decide whether to bank your points or risk another roll."
 msgstr "Бросай кости, откладывай те, что приносят очки, и решай, записать результат или рискнуть ещё одним броском."
 
@@ -30846,7 +30888,7 @@ msgstr "Карты на раунд %{round} сданы. Сдающий: %{dealer
 msgid "Round %{round}."
 msgstr "Раунд %{round}."
 
-#: games/krowa.rb:493
+#: games/krowa.rb:499
 msgid "Round %{round}. %{length} letters."
 msgstr "Раунд %{round}. %{length} букв."
 
@@ -31320,7 +31362,7 @@ msgstr "Сохраняйте партию Румми в начале хода, �
 msgid "Save Taboo between turns, after the table master approves the review."
 msgstr "Сохраняйте «Табу» между ходами после подтверждения итогов хозяином стола."
 
-#: __app.rb:4324
+#: __app.rb:4325
 msgid "Save changes"
 msgstr "Сохранить изменения"
 
@@ -31457,7 +31499,7 @@ msgstr "Сохранение решения редактора"
 msgid "Saving game"
 msgstr "Сохранение партии"
 
-#: games/krowa.rb:160
+#: games/krowa.rb:166
 msgid "Saving is available only in Race and Word Tower."
 msgstr "Сохранение доступно только в Рейсе и Башне Слов."
 
@@ -31477,7 +31519,7 @@ msgstr "Сохранение вопроса для сообщения об ош�
 msgid "Saving replay"
 msgstr "Сохранение повтора"
 
-#: __app.rb:4411
+#: __app.rb:4412
 msgid "Saving sound settings"
 msgstr "Сохранение настроек звука"
 
@@ -31485,11 +31527,11 @@ msgstr "Сохранение настроек звука"
 msgid "Saving table history"
 msgstr "Сохранение истории стола"
 
-#: __app.rb:4358 developer/entry.rb:40
+#: __app.rb:4359 developer/entry.rb:40
 msgid "Saving table settings"
 msgstr "Сохранение настроек стола"
 
-#: __app.rb:4187
+#: __app.rb:4188
 msgid "Saving teams"
 msgstr "Сохранение команд"
 
@@ -31616,7 +31658,7 @@ msgstr "Получайте очки за комбинации и наберит�
 msgid "Score honours"
 msgstr "Считать онёры"
 
-#: games/blackjack_dice.rb:41 games/cat_head_tail.rb:89 games/domino.rb:63 games/farkle.rb:138 games/hearts_support/hearts_table.rb:24 games/mexican_train.rb:25 games/rummy.rb:78 games/scopa.rb:25 games/spades.rb:274
+#: games/blackjack_dice.rb:41 games/cat_head_tail.rb:89 games/domino.rb:63 games/farkle.rb:140 games/hearts_support/hearts_table.rb:24 games/mexican_train.rb:25 games/rummy.rb:78 games/scopa.rb:25 games/spades.rb:274
 msgid "Score limit"
 msgstr "Предел очков"
 
@@ -31639,7 +31681,7 @@ msgstr[0] "Предел: %{count} очко."
 msgstr[1] "Предел: %{count} очка."
 msgstr[2] "Предел: %{count} очков."
 
-#: games/cat_head_tail.rb:54 games/farkle.rb:47
+#: games/cat_head_tail.rb:54 games/farkle.rb:49
 msgid "Score limit: %{points}"
 msgstr "Лимит очков: %{points}"
 
@@ -31672,7 +31714,7 @@ msgstr "Счёт: %{own} к %{opponent}."
 msgid "Score: %{score}; accuracy factor: %{accuracy} percent."
 msgstr "Оценка: %{score}; коэффициент точности: %{accuracy} процентов."
 
-#: games/cat_head_tail.rb:454 games/categories.rb:1431 games/darts.rb:483 games/farkle.rb:773 games/quiz_party.rb:1240 games/spades.rb:649 games/tysiac.rb:1658
+#: games/cat_head_tail.rb:454 games/categories.rb:1431 games/darts.rb:483 games/farkle.rb:764 games/quiz_party.rb:1240 games/spades.rb:649 games/tysiac.rb:1658
 msgid "Scores: %{scores}."
 msgstr "Счёт: %{scores}."
 
@@ -31703,14 +31745,14 @@ msgstr "Очки и победа"
 msgid "Scoring and winning"
 msgstr "Подсчёт очков и победа"
 
-#: games/farkle.rb:327
+#: games/farkle.rb:326
 msgid "Scoring combinations from the last roll: %{dice}"
 msgstr "Зачётные комбинации последнего броска: %{dice}"
 
 msgid "Scoring combinations in this implementation"
 msgstr "Зачётные комбинации в этой реализации"
 
-#: games/krowa.rb:148
+#: games/krowa.rb:154
 msgid "Scoring criterion"
 msgstr "Критерий подсчёта очков"
 
@@ -33199,7 +33241,7 @@ msgstr "Пасьянс: подходящие и свободные кости"
 msgid "Solitaire: Undo, progress and finishing"
 msgstr "Пасьянс: отмена ходов, счёт и завершение"
 
-#: lib/game_statistics_screen.rb:112
+#: lib/game_statistics_screen.rb:113
 msgid "Solo"
 msgstr "Соло"
 
@@ -33211,7 +33253,7 @@ msgstr "Одиночная тренировка"
 msgid "Solution"
 msgstr "Решение"
 
-#: games/krowa.rb:559 games/krowa_support/client.rb:151
+#: games/krowa.rb:567 games/krowa_support/client.rb:151
 msgid "Solution: %{word}."
 msgstr "Решение: %{word}."
 
@@ -33699,7 +33741,7 @@ msgstr "Начать с нижней стартовой отметки"
 msgid "Start from the upper opening spot"
 msgstr "Начать с верхней стартовой отметки"
 
-#: __app.rb:4096 games/krowa_support/presentation.rb:15 lib/game_layout.rb:183
+#: __app.rb:4097 games/krowa_support/presentation.rb:19 lib/game_layout.rb:183
 msgid "Start game"
 msgstr "Начать партию"
 
@@ -33761,7 +33803,7 @@ msgstr "Начало: месяц"
 msgid "Start: year"
 msgstr "Начало: год"
 
-#: lib/game_statistics_screen.rb:73
+#: lib/game_statistics_screen.rb:74
 msgid "Started"
 msgstr "Начало"
 
@@ -33769,11 +33811,11 @@ msgstr "Начало"
 msgid "Started individual tournament matches pause when a player disconnects. Each player has a total of five minutes to return during the match. After that, they lose a one-on-one match or place last in a multiplayer match; the others continue if the game allows it. The organizer can also eliminate a player with Ctrl+F without ending a game that can continue."
 msgstr "Начавшийся индивидуальный турнирный матч приостанавливается, если игрок теряет соединение. Каждому даётся в общей сложности пять минут на возвращение за весь матч. По истечении лимита он проигрывает матч один на один или занимает последнее место при большем числе участников; остальные продолжают, если игра это позволяет. Организатор также может исключить игрока через Ctrl+F, не завершая партию, которую можно продолжить."
 
-#: games/cribbage_support/cribbage_table.rb:172
+#: games/cribbage_support/cribbage_table.rb:180
 msgid "Starter. %{card}"
 msgstr "Стартовая карта. %{card}"
 
-#: games/cribbage_support/cribbage_table.rb:154 games/cribbage_support/cribbage_table.rb:526
+#: games/cribbage_support/cribbage_table.rb:162 games/cribbage_support/cribbage_table.rb:534
 msgid "Starter: %{card}."
 msgstr "Стартовая карта: %{card}."
 
@@ -33813,7 +33855,7 @@ msgstr "Начальное число фишек должно быть от 100 
 msgid "Starting dice per player (1-5)"
 msgstr "Начальные кости на игрока (1–5)"
 
-#: __app.rb:4052
+#: __app.rb:4053
 msgid "Starting game"
 msgstr "Начало партии"
 
@@ -33854,7 +33896,7 @@ msgstr "Вокзал Гамбир"
 msgid "Stasiun Hall Bandung"
 msgstr "Вокзал Бандунг"
 
-#: __app.rb:538 lib/game_statistics_screen.rb:16 lib/game_statistics_screen.rb:69
+#: __app.rb:538 lib/game_statistics_screen.rb:17 lib/game_statistics_screen.rb:70
 msgid "Statistics"
 msgstr "Статистика"
 
@@ -33870,7 +33912,7 @@ msgstr "Статистика недоступна без доступа к та�
 msgid "Statistics are unavailable. Try Refresh."
 msgstr "Статистика недоступна. Попробуйте обновить."
 
-#: lib/game_statistics_screen.rb:304
+#: lib/game_statistics_screen.rb:307
 msgid "Statistics could not be loaded. Check your connection and try Refresh."
 msgstr "Не удалось загрузить статистику. Проверьте соединение и нажмите «Обновить»."
 
@@ -34108,11 +34150,11 @@ msgstr ""
 msgid "Surname"
 msgstr "Фамилия"
 
-#: games/krowa_support/presentation.rb:48
+#: games/krowa_support/presentation.rb:52
 msgid "Surrender"
 msgstr "Капитуляция"
 
-#: games/krowa_support/presentation.rb:48
+#: games/krowa_support/presentation.rb:52
 msgid "Surrender Word Tower"
 msgstr "Сдаться в «Башне слов»"
 
@@ -34120,7 +34162,7 @@ msgstr "Сдаться в «Башне слов»"
 msgid "Surrender the deal"
 msgstr "Расписать раздачу"
 
-#: games/krowa_support/presentation.rb:171
+#: games/krowa_support/presentation.rb:175
 msgid "Surrendered."
 msgstr "Сдались."
 
@@ -34588,7 +34630,7 @@ msgstr "Матч выигрывает команда: %{players}."
 msgid "Team %{players} wins the set."
 msgstr "Сет выигрывает команда: %{players}."
 
-#: __app.rb:4161 lib/game_surfaces/deathmatch_surface.rb:502
+#: __app.rb:4162 lib/game_surfaces/deathmatch_surface.rb:502
 msgid "Team %{team}"
 msgstr "Команда %{team}"
 
@@ -34825,11 +34867,11 @@ msgstr "Спасибо td-programs за улучшения Krowa, эха при 
 msgid "That betting action is not available now."
 msgstr "Это действие торговли сейчас недоступно."
 
-#: games/uno.rb:609
+#: games/uno.rb:613
 msgid "That card cannot be played now."
 msgstr "Эту карту сейчас нельзя сыграть."
 
-#: games/cribbage_support/cribbage_table.rb:215
+#: games/cribbage_support/cribbage_table.rb:223
 msgid "That card would take the total above 31. Choose a lower card."
 msgstr "Эта карта увеличит сумму выше 31. Выберите карту поменьше."
 
@@ -35105,7 +35147,7 @@ msgstr "Во вложении находятся вопросы в формат�
 msgid "The attachment exceeds 4 MB. Split the proposal into smaller drafts."
 msgstr "Вложение превышает 4 МБ. Разделите предложение на несколько черновиков."
 
-#: games/krowa.rb:326
+#: games/krowa.rb:332
 msgid "The attempt is waiting to be checked."
 msgstr "Попытка ожидает проверки."
 
@@ -35859,7 +35901,7 @@ msgstr "Галерея сохраняет угаданные в одиночно
 msgid "The game announces when someone goes onto the barrel and records it in the history. S reads scores and marks the players currently on the barrel. Shift+S also tells you how many barrel chances they have left."
 msgstr "Игра объявляет переход игрока на бочку и записывает его в историю. Клавиша S читает счёт и отмечает находящихся на бочке игроков. Shift+S также сообщает, сколько попыток у них осталось."
 
-#: __app.rb:4029
+#: __app.rb:4030
 msgid "The game cannot start until these players join the real-time session: %{players}."
 msgstr "Партия не начнётся, пока к сеансу реального времени не присоединятся: %{players}."
 
@@ -35881,7 +35923,7 @@ msgstr "По умолчанию раздаётся пять карт. В про�
 msgid "The game ended in a draw between %{players}."
 msgstr "Игра завершилась ничьей между %{players}."
 
-#: games/base.rb:551 games/base.rb:680 games/chess.rb:437 games/dealt_card_game.rb:189 games/mille_bornes/presentation.rb:125
+#: games/base.rb:551 games/base.rb:680 games/chess.rb:439 games/dealt_card_game.rb:189 games/mille_bornes/presentation.rb:125
 msgid "The game ended in a draw."
 msgstr "Партия завершилась вничью."
 
@@ -35983,7 +36025,7 @@ msgstr "Разрешение больше не действует. Новые с
 msgid "The hand ended in a draw."
 msgstr "Раздача завершилась вничью."
 
-#: games/mahjong_support/information_shortcuts.rb:126
+#: games/mahjong_support/information_shortcuts.rb:130
 msgid "The hand has ended."
 msgstr "Раздача завершена."
 
@@ -36043,7 +36085,7 @@ msgstr "Не удалось открыть или сохранить истор�
 msgid "The host can save Race or Word Tower after the current word is ready and all submitted attempts have been checked. The local save includes the private solution and can be resumed with the same players in a new table. The table closes only after the save is verified. Daily Krowa and Random word cannot be saved for later."
 msgstr "Ведущий может сохранить гонку или Word Tower, когда текущее слово готово и все отправленные попытки проверены. Локальное сохранение включает секретное слово, и игру можно продолжить с теми же игроками за новым столом. Стол закрывается только после подтверждения сохранения. Daily Krowa и вариант «Случайное слово» нельзя сохранить для продолжения позже."
 
-#: games/krowa.rb:547
+#: games/krowa.rb:555
 msgid "The host changes the word. Race attempts and time start over."
 msgstr "Ведущий меняет слово. Попытки и время в «Гонке» отсчитываются заново."
 
@@ -36235,7 +36277,7 @@ msgstr "Превышен лимит карамболей подряд."
 msgid "The limit of consecutive hazard strokes was exceeded."
 msgstr "Превышен лимит ударов подряд с попаданием шара в лузу."
 
-#: lib/game_statistics_screen.rb:285
+#: lib/game_statistics_screen.rb:288
 msgid "The list of years could not be loaded. Try Refresh."
 msgstr "Не удалось загрузить список лет. Нажмите «Обновить»."
 
@@ -36395,11 +36437,11 @@ msgstr "Матч прерван из-за изменения полномочи�
 msgid "The message has been deleted."
 msgstr "Сообщение удалено."
 
-#: games/farkle.rb:177
+#: games/farkle.rb:179
 msgid "The minimum entry score cannot be negative."
 msgstr "Минимум очков для входа в игру не может быть отрицательным."
 
-#: games/farkle.rb:176
+#: games/farkle.rb:178
 msgid "The minimum turn score cannot be negative."
 msgstr "Минимум очков для записи результата хода не может быть отрицательным."
 
@@ -36928,7 +36970,7 @@ msgstr "Сохранение больше недоступно."
 msgid "The saved game storage is damaged or incompatible."
 msgstr "Хранилище сохранённых партий повреждено или несовместимо."
 
-#: games/krowa.rb:329
+#: games/krowa.rb:335
 msgid "The saved secret is unavailable. The game cannot check attempts until it is restored."
 msgstr "Сохранённое загаданное слово недоступно. Игра не сможет проверять попытки, пока оно не будет восстановлено."
 
@@ -36981,7 +37023,7 @@ msgstr "Лимит очков должен быть от 1 до 100."
 msgid "The score limit must be from 50 to 5000."
 msgstr "Предел очков должен быть от 50 до 5000."
 
-#: games/cat_head_tail.rb:97 games/cribbage_support/cribbage_table.rb:36 games/farkle.rb:175 games/hearts_support/hearts_table.rb:28 games/scopa.rb:39 games/spades.rb:355
+#: games/cat_head_tail.rb:97 games/cribbage_support/cribbage_table.rb:36 games/farkle.rb:177 games/hearts_support/hearts_table.rb:28 games/scopa.rb:39 games/spades.rb:355
 msgid "The score limit must be greater than zero."
 msgstr "Предел очков должен быть больше нуля."
 
@@ -37013,7 +37055,7 @@ msgstr "Ветер места зависит от текущего сдающе�
 msgid "The second player's pieces are at the bottom."
 msgstr "Фигуры второго игрока внизу."
 
-#: games/krowa.rb:330
+#: games/krowa.rb:336
 msgid "The secret could not be saved locally. The word has not been started; please try again."
 msgstr "Не удалось сохранить загаданное слово локально. Раунд не начат; повторите попытку."
 
@@ -37047,7 +37089,7 @@ msgstr "Выбранный пакет содержимого несовмест�
 msgid "The selected content set is not compatible with this game."
 msgstr "Выбранный набор содержимого несовместим с этой игрой."
 
-#: games/farkle.rb:405
+#: games/farkle.rb:404
 msgid "The selected dice do not form a scoring combination."
 msgstr "Выбранные кубики не образуют зачётную комбинацию."
 
@@ -37145,7 +37187,7 @@ msgstr "Сервер требует подтверждение официаль�
 msgid "The server tournament test failed. No local fallback was used. Check Operations before repeating a write."
 msgstr "Операция серверного теста не удалась. Локальное хранилище не использовано вместо сервера. Перед повторной записью проверьте Операции."
 
-#: __app.rb:3910 lib/table_roster_reader.rb:97
+#: __app.rb:3911 lib/table_roster_reader.rb:97
 msgid "The settings of this table are not available."
 msgstr "Настройки этого стола недоступны."
 
@@ -37202,11 +37244,11 @@ msgstr "Руки крупье нет. Игроки раздают по очер�
 msgid "The soft nest looks like a good place for a nap."
 msgstr "В мягком гнезде так и хочется вздремнуть."
 
-#: __app.rb:4420
+#: __app.rb:4421
 msgid "The sound setting could not be saved."
 msgstr "Не удалось сохранить настройку звука."
 
-#: __app.rb:4469 __app.rb:4474
+#: __app.rb:4470 __app.rb:4475
 msgid "The sound volume could not be saved."
 msgstr "Не удалось сохранить громкость звука."
 
@@ -37218,7 +37260,7 @@ msgstr "Ставка должна быть положительной и не п
 msgid "The started match was cancelled in the tournament. Its game history is preserved."
 msgstr "Начатый матч отменён в турнире. История игры сохранена."
 
-#: games/cribbage_support/cribbage_table.rb:154
+#: games/cribbage_support/cribbage_table.rb:162
 msgid "The starter has not been turned up yet."
 msgstr "Стартовая карта ещё не открыта."
 
@@ -37272,7 +37314,7 @@ msgstr "Стол и счёт используют обычную сессию И
 msgid "The table and score use Power Games's normal session; movement uses Communications. During a human match, each player calculates their own flight and return locally. Lost or delayed paddle-position updates alone do not stop the ball. Serves, returns and misses travel separately in order. An actual connection failure pauses the rally; a replacement connection restarts the unfinished point with the confirmed score unchanged. Observers may listen but cannot control a paddle. Unfinished matches cannot currently be saved."
 msgstr "Стол и счёт используют обычную сессию Игровой Комнаты; движение использует Связь. Во время матча между людьми каждый игрок рассчитывает свой собственный полёт и возврат локально. Потеря или задержка обновлений позиции ракетки сама по себе не останавливает мяч. Подачи, возвраты и промахи передаются отдельно и по порядку. Фактический сбой соединения ставит розыгрыш на паузу; восстановленное соединение перезапускает незавершённый очко с неизменённым подтверждённым счётом. Наблюдатели могут слушать, но не могут управлять ракеткой. Незавершённые матчи в настоящее время нельзя сохранить."
 
-#: __app.rb:4191 __app.rb:4343 __app.rb:4362 developer/entry.rb:36 developer/entry.rb:44
+#: __app.rb:4192 __app.rb:4344 __app.rb:4363 developer/entry.rb:36 developer/entry.rb:44
 msgid "The table changed while you were editing. Open its settings again."
 msgstr "Стол изменился во время редактирования. Снова откройте его настройки."
 
@@ -37386,7 +37428,7 @@ msgstr "Дисциплина выбирается в настройках сто
 msgid "The table starts open. The break does not assign groups. On a later legal called pot you receive solids 1 to 7 or stripes 9 to 15, and your opponent receives the other group. Continue after pocketing your called ball in the called pocket. Hit your group first; after clearing it, play the 8-ball. On an open table, the 8-ball may be played only if an entire group is already absent and you declare the 8-ball."
 msgstr "Сначала стол открыт. Разбитие не назначает группы. Последующее правильное забитие заказанного шара назначает вам сплошные 1–7 или полосатые 9–15, сопернику — другую группу. После забития заказанного шара в заказанную лузу ход продолжается. Сначала касайтесь своей группы, после её удаления — восьмёрки. На открытом столе восьмёрку можно заказать, только если целая группа уже отсутствует."
 
-#: games/krowa.rb:136
+#: games/krowa.rb:142
 msgid "The table will be closed."
 msgstr "Стол будет закрыт."
 
@@ -37607,7 +37649,7 @@ msgstr "Верхняя секция считает подходящие куби
 msgid "The upper-section bonus adds 35 points if the six upper rows total at least 63. It is enabled by default. You do not need three of each value separately: a strong result in Sixes can compensate for a weak result in Ones. Switching the bonus off leaves the rows themselves unchanged."
 msgstr "Бонус верхней части добавляет 35 очков, если сумма шести верхних рядов составляет не менее 63. Включён по умолчанию. Вам не нужно иметь три карты каждого значения отдельно: хороший результат в шестёрках может компенсировать слабый результат в единицах. Выключение бонуса не изменяет сами ряды."
 
-#: __app.rb:4023 __app.rb:4179
+#: __app.rb:4024 __app.rb:4180
 msgid "The users at the table changed while teams were being selected. Please start again."
 msgstr "Состав стола изменился во время выбора команд. Начните заново."
 
@@ -37721,7 +37763,7 @@ msgstr "Слово слишком длинное для преобразован
 msgid "The word pack has no words of the requested length."
 msgstr "В словаре нет слов указанной длины."
 
-#: games/krowa_support/presentation.rb:133
+#: games/krowa_support/presentation.rb:137
 msgid "The word was guessed. Attempts: %{count}."
 msgstr "Слово было угадано. Попыток: %{count}."
 
@@ -37759,7 +37801,7 @@ msgstr "В текущей взятке пока нет карт."
 msgid "There are no cards on the table."
 msgstr "На столе нет карт."
 
-#: games/uno.rb:450
+#: games/uno.rb:454
 msgid "There are no colours to choose from"
 msgstr "Нет цветов для выбора"
 
@@ -37853,7 +37895,7 @@ msgstr "Между сетами есть пятисекундный переры
 msgid "There is a short break before the next serve after an ordinary point, and a five-second break between sets. The game automatically announces the set number and who is serving. You do not need to request these announcements."
 msgstr "После обычного очка перед следующей подачей есть короткий перерыв, а между сетами — пятисекундный. Игра автоматически объявляет номер сета и того, кто подаёт. Вам не нужно запрашивать эти объявления."
 
-#: __app.rb:4519
+#: __app.rb:4520
 msgid "There is currently %{current} user at the table."
 msgid_plural "There are currently %{current} users at the table."
 msgstr[0] "Сейчас за столом %{current} пользователь."
@@ -37872,7 +37914,7 @@ msgstr "Сейчас аукцион не идёт."
 msgid "There is no bid yet."
 msgstr "Ставки пока нет."
 
-#: games/uno.rb:1387 games/uno.rb:1396
+#: games/uno.rb:1392 games/uno.rb:1401
 msgid "There is no card on the discard pile."
 msgstr "В стопке сброса нет карты."
 
@@ -37883,7 +37925,7 @@ msgstr "Нет бота."
 msgid "There is no contract yet."
 msgstr "Контракта пока нет."
 
-#: games/uno.rb:1405
+#: games/uno.rb:1410
 msgid "There is no current colour."
 msgstr "Текущий цвет не задан."
 
@@ -37898,7 +37940,7 @@ msgstr "Кубика номер %{number} нет."
 msgid "There is no discard pile in this variant."
 msgstr "В этом варианте нет стопки сброса."
 
-#: games/uno.rb:1426
+#: games/uno.rb:1431
 msgid "There is no draw obligation."
 msgstr "Обязательного добора нет."
 
@@ -38144,7 +38186,7 @@ msgstr "Эта сессия ELTEN не будет отправлять стат�
 msgid "This Elten session will not send game statistics or ranking results because server table access has not been confirmed."
 msgstr "Эта сессия ELTEN не будет отправлять статистику игры и результаты в рейтинги, поскольку доступ к таблицам сервера не подтверждён."
 
-#: games/farkle.rb:174
+#: games/farkle.rb:176
 msgid "This Farkle rules version is not supported."
 msgstr "Эта версия правил Фаркла не поддерживается."
 
@@ -38283,7 +38325,7 @@ msgstr "Этого черновика больше нет на сервере. �
 msgid "This draft is too large."
 msgstr "Этот черновик слишком большой."
 
-#: games/reversi.rb:165 games/tic_tac_toe.rb:221
+#: games/reversi.rb:165 games/tic_tac_toe.rb:239
 msgid "This field is already occupied."
 msgstr "Это поле уже занято."
 
@@ -38338,7 +38380,7 @@ msgstr "Эта партия уже завершена."
 msgid "This game is not supported by this version of ELTEN Game Room."
 msgstr "Эта игра не поддерживается данной версией ELTEN Game Room."
 
-#: __app.rb:3988 __app.rb:4257 __app.rb:4509
+#: __app.rb:3989 __app.rb:4258 __app.rb:4510
 msgid "This game is not supported by this version of Power Games."
 msgstr "Эта игра не поддерживается данной версией Power Games."
 
@@ -38350,7 +38392,7 @@ msgstr "Для этой игры нужен клиент реального вр
 msgid "This game requires %{minimum} to %{maximum} players per match."
 msgstr "Для этой игры требуется от %{minimum} до %{maximum} игроков на матч."
 
-#: __app.rb:4515
+#: __app.rb:4516
 msgid "This game requires exactly %{required} players."
 msgstr "Для этой игры требуется ровно %{required} игроков."
 
@@ -38358,7 +38400,7 @@ msgstr "Для этой игры требуется ровно %{required} иг�
 msgid "This game requires exactly %{required} players. There are currently %{current} users at the table."
 msgstr "Для игры нужно ровно %{required} игроков. Сейчас за столом %{current} пользователей."
 
-#: __app.rb:4517
+#: __app.rb:4518
 msgid "This game requires from %{minimum} to %{maximum} players."
 msgstr "Для этой игры требуется от %{minimum} до %{maximum} игроков."
 
@@ -38503,7 +38545,7 @@ msgstr "Для этого хода нужно значение %{die}, а на �
 msgid "This move would leave your king in check."
 msgstr "Этот ход оставит вашего короля под шахом."
 
-#: games/krowa.rb:325
+#: games/krowa.rb:331
 msgid "This noun is not in the dictionary."
 msgstr "Этого существительного нет в словаре."
 
@@ -38722,11 +38764,11 @@ msgstr "Это значение недопустимо."
 msgid "This variant deals five private cards and has no community cards. The first betting round is followed by one exchange phase, a second betting round and showdown. Keep all five or exchange up to three selected cards. Allow exchanging all five cards is off by default; enabling it raises the exchange limit to five, not the number of exchange phases. Folded players do not exchange; all-in players still do."
 msgstr "В этом варианте пять личных карт и нет общих. За первым кругом торговли следуют один обмен, второй круг и вскрытие. Можно оставить все пять или обменять до трёх выбранных. Обмен всех пяти отключён по умолчанию; включение повышает предел карт до пяти, но не число обменов. Спасовавшие не меняют карты, пошедшие ва-банк — меняют."
 
-#: games/krowa.rb:195
+#: games/krowa.rb:201
 msgid "This variant is for exactly one player. Other people may only observe Random word."
 msgstr "Этот вариант предназначен ровно для одного игрока. Другие могут только наблюдать за случайным словом."
 
-#: games/krowa.rb:200
+#: games/krowa.rb:206
 msgid "This variant requires %{minimum} to %{maximum} players."
 msgstr "Для этого варианта требуется от %{minimum} до %{maximum} игроков."
 
@@ -38747,7 +38789,7 @@ msgstr "В этой версии классические шахматы без 
 msgid "This version uses the classic 8 by 8 rules without additional variants."
 msgstr "В этой версии классические правила 8 на 8 без дополнительных вариантов."
 
-#: games/krowa.rb:326
+#: games/krowa.rb:332
 msgid "This word has already been tried."
 msgstr "Это слово уже было опробовано."
 
@@ -39098,7 +39140,7 @@ msgstr "Для обмена двух позиций нажмите Shift с ци
 msgid "To use the new game rules, create a table in Game Room 2.0. All players need version 2.0 or later."
 msgstr "Чтобы использовать новые правила игры, создайте стол в Game Room 2.0. Всем игрокам требуется версия 2.0 или более поздняя версия."
 
-#: __app.rb:3980
+#: __app.rb:3981
 msgid "To use the new game rules, create a table in Power Games. All players need version 2.0 or later."
 msgstr "Чтобы использовать новые правила игры, создайте стол в Power Games. Всем игрокам нужна версия 2.0 или новее."
 
@@ -39200,7 +39242,7 @@ msgstr "Сумма: %{points}"
 msgid "Total: %{scores}."
 msgstr "Всего: %{scores}."
 
-#: games/cribbage_support/cribbage_table.rb:268
+#: games/cribbage_support/cribbage_table.rb:276
 msgid "Total: %{total}. Cards: %{cards}."
 msgstr "Сумма: %{total}. Карты: %{cards}."
 
@@ -39318,7 +39360,7 @@ msgstr "Список турниров"
 msgid "Tournament list scope"
 msgstr "Вид списка турниров"
 
-#: __app.rb:3885 __app.rb:3889 lib/tournaments/server_proposal_screen.rb:27
+#: __app.rb:3886 __app.rb:3890 lib/tournaments/server_proposal_screen.rb:27
 msgid "Tournament match"
 msgstr "Матч турнира"
 
@@ -39462,7 +39504,7 @@ msgstr "Создание стола: турнир %{id}"
 msgid "Tournament table link: %{id}"
 msgstr "Связь стола: турнир %{id}"
 
-#: __app.rb:1294 __app.rb:1357 __app.rb:1374 __app.rb:1711 __app.rb:1838 __app.rb:2002 __app.rb:4040
+#: __app.rb:1294 __app.rb:1357 __app.rb:1374 __app.rb:1711 __app.rb:1838 __app.rb:2002 __app.rb:4041
 msgid "Tournament table operation blocked: %{reason}"
 msgstr "Операция турнирного стола заблокирована: %{reason}"
 
@@ -40211,7 +40253,7 @@ msgstr "В UNO обязательное взятие карт больше не 
 msgid "UNO no longer blocks a required draw when optional drawing is disabled. Fixed round completion in the No Mercy variant."
 msgstr "В UNO отключение добровольного добора больше не мешает взять необходимую карту. Исправлено завершение раундов в варианте No Mercy."
 
-#: games/uno.rb:686
+#: games/uno.rb:690
 msgid "UNO round %{round} started. First card: %{card}."
 msgstr "Начался раунд УНО %{round}. Первая карта: %{card}."
 
@@ -40474,7 +40516,7 @@ msgstr "Обновление отображаемого имени"
 msgid "Updating game"
 msgstr "Обновление партии"
 
-#: __app.rb:1996 __app.rb:2374 __app.rb:2645 __app.rb:2654 __app.rb:2665 __app.rb:2829 __app.rb:2878 __app.rb:4166 __app.rb:4175 __app.rb:4321 __app.rb:4339 __app.rb:4381 developer/entry.rb:26 lib/game_screen.rb:1229 lib/game_screen/input.rb:606
+#: __app.rb:1996 __app.rb:2374 __app.rb:2645 __app.rb:2654 __app.rb:2665 __app.rb:2829 __app.rb:2878 __app.rb:4167 __app.rb:4176 __app.rb:4322 __app.rb:4340 __app.rb:4382 developer/entry.rb:26 lib/game_screen.rb:1229 lib/game_screen/input.rb:606
 msgid "Updating table"
 msgstr "Обновление стола"
 
@@ -40725,7 +40767,7 @@ msgstr "Пользователи за столом (%{count})"
 msgid "Users at the table. %{name}; %{game}; host: %{owner}; %{count}/%{maximum}"
 msgstr "Пользователи за столом. %{name}; %{game}; ведущий: %{owner}; %{count}/%{maximum}"
 
-#: __app.rb:3894
+#: __app.rb:3895
 msgid "Users at the table. %{status}; %{name}; %{game}; host: %{owner}; %{count}/%{maximum}"
 msgstr "Пользователи за столом. %{status}; %{name}; %{game}; хозяин: %{owner}; %{count}/%{maximum}"
 
@@ -40993,7 +41035,7 @@ msgstr "Посетители платят %{amount} владельцу %{owner}.
 msgid "Visitors pay %{multiplier} times their dice total to %{owner}."
 msgstr "Посетители платят владельцу %{owner} сумму своего броска, умноженную на %{multiplier}."
 
-#: lib/game_statistics_screen.rb:296
+#: lib/game_statistics_screen.rb:299
 msgid "Visitors: %{count}"
 msgstr "Посетители: %{count}"
 
@@ -41105,7 +41147,7 @@ msgstr "ВНИМАНИЕ: только локальный тест, а не по
 msgid "WPM counts correctly entered words and their typing time. Listening before the first key of a word is excluded. Solo source-text progress is also remembered locally when you finish or leave; you can reset it in Local texts and progress."
 msgstr "WPM учитывает правильно введённые слова и время их набора. Прослушивание до нажатия первой клавиши слова не учитывается. При завершении или выходе прогресс одиночной печати по исходному тексту также сохраняется локально; сбросить его можно в разделе «Локальные тексты и прогресс»."
 
-#: games/krowa.rb:327
+#: games/krowa.rb:333
 msgid "Wait for the round to start."
 msgstr "Дождитесь начала раунда."
 
@@ -41125,7 +41167,7 @@ msgstr "Дождитесь окончания аукциона перед сох
 msgid "Wait until the current game has finished before changing its controller."
 msgstr "Прежде чем менять управляющего, дождитесь завершения текущей игры."
 
-#: games/krowa.rb:161
+#: games/krowa.rb:167
 msgid "Wait until the current word and all attempts have been checked before saving."
 msgstr "Перед сохранением дождитесь готовности текущего слова и проверки всех отправленных попыток."
 
@@ -41135,7 +41177,7 @@ msgstr "Ожидание начала партии от %{owner}"
 msgid "Waiting for %{owner} to start a game."
 msgstr "Ожидание начала партии от %{owner}."
 
-#: games/makao.rb:355 games/poker.rb:424 games/uno.rb:1439 lib/tournaments/partner_choice.rb:42
+#: games/makao.rb:355 games/poker.rb:424 games/uno.rb:1444 lib/tournaments/partner_choice.rb:42
 msgid "Waiting for %{player}"
 msgstr "Ожидание игрока %{player}"
 
@@ -41298,7 +41340,7 @@ msgstr "Ожидание следующей раздачи."
 msgid "Waiting for the next match"
 msgstr "Ожидание следующего матча"
 
-#: games/krowa_support/presentation.rb:43
+#: games/krowa_support/presentation.rb:47
 msgid "Waiting for the next round"
 msgstr "Ждём следующего раунда"
 
@@ -41913,7 +41955,7 @@ msgstr ""
 msgid "Width in cells"
 msgstr ""
 
-#: games/uno.rb:458
+#: games/uno.rb:462
 msgid "Wild cards"
 msgstr "Дикие карты"
 
@@ -42058,7 +42100,7 @@ msgstr "При ограничении времени три низких сиг�
 msgid "With both the trump king and queen in hand, play either with Shift+Enter to declare belote, then play the other with Shift+Enter to declare rebelote. Completing both announcements gives your partnership twenty points, even if you lose the contract. Playing without the announcement does not earn this bonus."
 msgstr "Имея козырных короля и даму, сыграйте любую из них через Shift+Enter, объявив белот, затем другую так же, объявив ребелот. Оба объявления дают паре двадцать очков даже при проигранном контракте. Игра без объявления бонуса не даёт."
 
-#: lib/game_statistics_screen.rb:112
+#: lib/game_statistics_screen.rb:113
 msgid "With bots"
 msgstr "С ботами"
 
@@ -42188,11 +42230,11 @@ msgstr "Лесной участок"
 msgid "Word"
 msgstr "Слово"
 
-#: games/krowa.rb:143
+#: games/krowa.rb:149
 msgid "Word Tower"
 msgstr "Башня слов"
 
-#: games/krowa_support/presentation.rb:130
+#: games/krowa_support/presentation.rb:134
 msgid "Word Tower ended. Completed rounds: %{count}."
 msgstr "Башня слов завершена. Завершено раундов: %{count}."
 
@@ -42220,7 +42262,7 @@ msgstr "Слово принято."
 msgid "Word board"
 msgstr "Поле для слов"
 
-#: games/krowa_support/client.rb:284 games/krowa_support/leaderboards.rb:343 games/krowa_support/presentation.rb:56 games/krowa_support/presentation.rb:58
+#: games/krowa_support/client.rb:284 games/krowa_support/leaderboards.rb:343 games/krowa_support/presentation.rb:60 games/krowa_support/presentation.rb:62
 msgid "Word definition"
 msgstr "Определение слова"
 
@@ -42324,7 +42366,7 @@ msgstr "Неправильный ответ 3"
 msgid "Wrong ball first."
 msgstr "Первым задет не тот шар."
 
-#: games/krowa.rb:325
+#: games/krowa.rb:331
 msgid "Wrong number of letters."
 msgstr "Неверное количество букв."
 
@@ -42468,7 +42510,7 @@ msgstr "Вы не играете в этом раунде."
 msgid "You are not registered for this tournament."
 msgstr "Вы не зарегистрированы в этом турнире."
 
-#: games/krowa_support/presentation.rb:164 lib/game_screen.rb:940
+#: games/krowa_support/presentation.rb:168 lib/game_screen.rb:940
 msgid "You are observing the game."
 msgstr "Вы наблюдаете за игрой."
 
@@ -42717,7 +42759,7 @@ msgstr "Вы не можете делать ставки"
 msgid "You cannot build now. You need a complete unmortgaged colour group, enough cash and an available building."
 msgstr "Сейчас нельзя строить. Нужны полная незаложенная цветовая группа, достаточно денег и доступная постройка."
 
-#: games/chess.rb:445
+#: games/chess.rb:447
 msgid "You cannot castle while your king is in check."
 msgstr "Нельзя рокироваться под шахом."
 
@@ -42725,7 +42767,7 @@ msgstr "Нельзя рокироваться под шахом."
 msgid "You cannot declare belote with that card."
 msgstr "С этой картой нельзя объявить белот."
 
-#: games/uno.rb:610
+#: games/uno.rb:614
 msgid "You cannot draw another card."
 msgstr "Нельзя взять ещё одну карту."
 
@@ -42985,7 +43027,7 @@ msgstr "В этом разделе у вас нет турниров."
 msgid "You have not fired yet"
 msgstr "Вы ещё не стреляли"
 
-#: games/farkle.rb:407
+#: games/farkle.rb:406
 msgid "You have not reached the minimum score required to bank this turn."
 msgstr "Вы ещё не набрали минимум очков для записи результата этого хода."
 
@@ -43052,7 +43094,7 @@ msgstr "Во время игры вы отметили вопросы. Хоти�
 msgid "You may also enable a cap on raises per betting round. The cap defaults to 3 and can be 1–10. It is shared by the whole table, not a separate allowance for every player, and resets when the next betting round starts. Without this option there is no numerical cap on raises."
 msgstr "Вы также можете включить лимит на повышение ставок за раунд. Лимит по умолчанию — 3 и может быть от 1 до 10. Он общий для всего стола, а не отдельное ограничение для каждого игрока, и сбрасывается при начале следующего раунда ставок. Без этой опции численного лимита на повышение нет."
 
-#: games/farkle.rb:783
+#: games/farkle.rb:774
 msgid "You may bank from %{minimum} points."
 msgstr "Можно записать от %{minimum} очков."
 
@@ -43429,19 +43471,19 @@ msgstr "Ваша карта забирает со стола карту того
 msgid "Your cards"
 msgstr "Ваши карты"
 
-#: games/uno.rb:523
+#: games/uno.rb:527
 msgid "Your cards are now sorted by ascending color."
 msgstr "Карты отсортированы по возрастанию цвета."
 
-#: games/uno.rb:527
+#: games/uno.rb:531
 msgid "Your cards are now sorted by ascending number."
 msgstr "Карты отсортированы по возрастанию значения."
 
-#: games/uno.rb:524
+#: games/uno.rb:528
 msgid "Your cards are now sorted by descending color."
 msgstr "Карты отсортированы по убыванию цвета."
 
-#: games/uno.rb:528
+#: games/uno.rb:532
 msgid "Your cards are now sorted by descending number."
 msgstr "Карты отсортированы по убыванию значения."
 
@@ -43489,7 +43531,7 @@ msgstr "Твои кости: %{dice}. %{hand}."
 msgid "Your dictionary is empty."
 msgstr "Ваш словарь пуст."
 
-#: games/mahjong_support/information_shortcuts.rb:115
+#: games/mahjong_support/information_shortcuts.rb:119
 msgid "Your dora: %{count}."
 msgstr "Ваши дора: %{count}."
 
@@ -43532,7 +43574,7 @@ msgstr "Свой цветок и время года зависят от вет�
 msgid "Your gallery, dictionary and rankings"
 msgstr "Ваша галерея, словарь и рейтинги"
 
-#: games/krowa_support/presentation.rb:165
+#: games/krowa_support/presentation.rb:169
 msgid "Your game is over. Waiting for the other players."
 msgstr "Ваша игра окончена. Ожидание других игроков."
 
@@ -43548,7 +43590,7 @@ msgstr ""
 msgid "Your group: %{group}."
 msgstr "Ваша группа: %{group}."
 
-#: games/bridge/presentation.rb:356 games/card_game.rb:86 games/dealt_card_game.rb:121 games/makao.rb:355 games/mille_bornes/presentation.rb:34 games/ninety_nine.rb:333 games/rummy_ui.rb:60 games/spades.rb:876 games/three_five_eight.rb:1033 games/three_five_eight.rb:1035 games/three_five_eight.rb:1037 games/tysiac.rb:1527 games/uno.rb:467
+#: games/bridge/presentation.rb:356 games/card_game.rb:86 games/dealt_card_game.rb:121 games/makao.rb:355 games/mille_bornes/presentation.rb:34 games/ninety_nine.rb:333 games/rummy_ui.rb:60 games/spades.rb:876 games/three_five_eight.rb:1033 games/three_five_eight.rb:1035 games/three_five_eight.rb:1037 games/tysiac.rb:1527 games/uno.rb:471
 msgid "Your hand"
 msgstr "Ваша рука"
 
@@ -43560,7 +43602,7 @@ msgstr "Твоя рука %{hand} из %{count}: %{total}"
 msgid "Your hand and your partner"
 msgstr "Ваши карты и партнёр"
 
-#: games/blackjack.rb:302 games/card_game.rb:106 games/dealt_card_game.rb:123 games/dealt_card_game.rb:140 games/duck_racing_support/presentation.rb:211 games/makao.rb:357 games/mille_bornes/presentation.rb:35 games/ninety_nine.rb:336 games/rummy_ui.rb:61 games/scientific_war.rb:797 games/spades.rb:879 games/three_five_eight.rb:407 games/tile_game.rb:152 games/tysiac.rb:432 games/uno.rb:468 lib/game_surfaces/packet_cards.rb:55
+#: games/blackjack.rb:302 games/card_game.rb:106 games/dealt_card_game.rb:123 games/dealt_card_game.rb:140 games/duck_racing_support/presentation.rb:211 games/makao.rb:357 games/mille_bornes/presentation.rb:35 games/ninety_nine.rb:336 games/rummy_ui.rb:61 games/scientific_war.rb:797 games/spades.rb:879 games/three_five_eight.rb:407 games/tile_game.rb:152 games/tysiac.rb:432 games/uno.rb:472 lib/game_surfaces/packet_cards.rb:55
 msgid "Your hand is empty"
 msgstr "Ваша рука пуста"
 
@@ -44145,11 +44187,11 @@ msgstr "предлагать сумму"
 msgid "bid: %{amount}"
 msgstr "ставка: %{amount}"
 
-#: games/chess.rb:283 games/chess.rb:898
+#: games/chess.rb:283 games/chess.rb:900
 msgid "bishop"
 msgstr "слон"
 
-#: games/chess.rb:853
+#: games/chess.rb:855
 msgid "black bishop"
 msgstr "чёрный слон"
 
@@ -44157,11 +44199,11 @@ msgstr "чёрный слон"
 msgid "black draughts king"
 msgstr "чёрная дамка"
 
-#: games/chess.rb:856
+#: games/chess.rb:858
 msgid "black king"
 msgstr "чёрный король"
 
-#: games/chess.rb:852
+#: games/chess.rb:854
 msgid "black knight"
 msgstr "чёрный конь"
 
@@ -44169,15 +44211,15 @@ msgstr "чёрный конь"
 msgid "black man"
 msgstr "чёрная простая шашка"
 
-#: games/chess.rb:851
+#: games/chess.rb:853
 msgid "black pawn"
 msgstr "чёрная пешка"
 
-#: games/chess.rb:855
+#: games/chess.rb:857
 msgid "black queen"
 msgstr "чёрный ферзь"
 
-#: games/chess.rb:854
+#: games/chess.rb:856
 msgid "black rook"
 msgstr "чёрная ладья"
 
@@ -44305,11 +44347,11 @@ msgstr "отметить нарушение на этой карточке"
 msgid "buzzer"
 msgstr "кнопка"
 
-#: games/krowa.rb:206
+#: games/krowa.rb:212
 msgid "by number of attempts"
 msgstr "по количеству попыток"
 
-#: games/krowa.rb:206
+#: games/krowa.rb:212
 msgid "by time"
 msgstr "по времени"
 
@@ -44375,7 +44417,7 @@ msgstr "центр"
 msgid "chain ends"
 msgstr "концы цепи"
 
-#: games/uno.rb:519
+#: games/uno.rb:523
 msgid "challenge Wild Draw Four"
 msgstr "оспорить дикую карту «+4»"
 
@@ -44458,7 +44500,7 @@ msgstr "закрывающая квадратная скобка"
 msgid "clubs"
 msgstr "трефы"
 
-#: lib/game_statistics_screen.rb:284
+#: lib/game_statistics_screen.rb:287
 msgid "collection start (unknown)"
 msgstr "начало сбора (неизвестно)"
 
@@ -44536,7 +44578,7 @@ msgstr "раздать следующую дружескую руку"
 msgid "declare bankruptcy"
 msgstr "объявить банкротство"
 
-#: games/uno.rb:518
+#: games/uno.rb:522
 msgid "declare or catch UNO"
 msgstr "объявить УНО или поймать нарушение"
 
@@ -44611,7 +44653,7 @@ msgstr "черновик"
 msgid "draughts numbering"
 msgstr "шашечная нумерация"
 
-#: games/mille_bornes/presentation.rb:98 games/rummy_ui.rb:79 games/uno.rb:513 lib/game_shortcuts.rb:16
+#: games/mille_bornes/presentation.rb:98 games/rummy_ui.rb:79 games/uno.rb:517 lib/game_shortcuts.rb:16
 msgid "draw a card"
 msgstr "взять карту"
 
@@ -44650,7 +44692,7 @@ msgstr "лёгкий набор категорий"
 msgid "edit prepared melds"
 msgstr "редактировать подготовленные комбинации"
 
-#: games/cash_auction/presentation.rb:133 games/quiz_party.rb:322 games/rummy.rb:168 games/tile_game.rb:122 games/uno.rb:478
+#: games/cash_auction/presentation.rb:133 games/quiz_party.rb:322 games/rummy.rb:168 games/tile_game.rb:122 games/uno.rb:482
 msgid "eliminated"
 msgstr "выбыл"
 
@@ -44789,7 +44831,7 @@ msgstr "точка"
 msgid "game finished"
 msgstr "партия завершена"
 
-#: __app.rb:3962
+#: __app.rb:3963
 msgid "game in progress"
 msgstr "партия идёт"
 
@@ -44841,7 +44883,7 @@ msgstr "зелёный"
 msgid "green group"
 msgstr "зелёная группа"
 
-#: games/krowa_support/leaderboards.rb:304 games/krowa_support/presentation.rb:124
+#: games/krowa_support/leaderboards.rb:304 games/krowa_support/presentation.rb:128
 msgid "guessed"
 msgstr "угадал"
 
@@ -44976,11 +45018,11 @@ msgstr "оставить текущую покерную комбинацию"
 msgid "kept"
 msgstr "отложен"
 
-#: games/bridge/presentation.rb:277 games/card_game.rb:59 games/chess.rb:280 games/chess.rb:901 games/makao.rb:31 games/ninety_nine.rb:49 games/poker.rb:46 games/spades.rb:51 games/three_five_eight.rb:56 games/tysiac.rb:40
+#: games/bridge/presentation.rb:277 games/card_game.rb:59 games/chess.rb:280 games/chess.rb:903 games/makao.rb:31 games/ninety_nine.rb:49 games/poker.rb:46 games/spades.rb:51 games/three_five_eight.rb:56 games/tysiac.rb:40
 msgid "king"
 msgstr "король"
 
-#: games/chess.rb:829
+#: games/chess.rb:831
 msgid "king-side"
 msgstr "в короткую сторону"
 
@@ -44988,7 +45030,7 @@ msgstr "в короткую сторону"
 msgid "kings: %{kings}, queens: %{queens}, rooks: %{rooks}, bishops: %{bishops}, knights: %{knights}, pawns: %{pawns}"
 msgstr "королей: %{kings}, ферзей: %{queens}, ладей: %{rooks}, слонов: %{bishops}, коней: %{knights}, пешек: %{pawns}"
 
-#: games/chess.rb:284 games/chess.rb:897 games/french_tarot_support/french_tarot_table.rb:468
+#: games/chess.rb:284 games/chess.rb:899 games/french_tarot_support/french_tarot_table.rb:468
 msgid "knight"
 msgstr "рыцарь"
 
@@ -45196,7 +45238,7 @@ msgstr "заявки ещё нет"
 msgid "not filled"
 msgstr "не заполнено"
 
-#: games/krowa_support/leaderboards.rb:304 games/krowa_support/presentation.rb:124
+#: games/krowa_support/leaderboards.rb:304 games/krowa_support/presentation.rb:128
 msgid "not guessed"
 msgstr "не угадал"
 
@@ -45232,7 +45274,7 @@ msgstr "одна линия"
 msgid "one pair"
 msgstr "одна пара"
 
-#: __app.rb:3962 games/mexican_train.rb:187
+#: __app.rb:3963 games/mexican_train.rb:187
 msgid "open"
 msgstr "открыт"
 
@@ -45260,7 +45302,7 @@ msgstr "оранжевая группа"
 msgid "out"
 msgstr "выбыл"
 
-#: games/uno.rb:479
+#: games/uno.rb:483
 msgid "out of this round"
 msgstr "выбыл из раунда"
 
@@ -45287,7 +45329,7 @@ msgstr "пропустить ход"
 msgid "passed"
 msgstr "спасовал"
 
-#: games/chess.rb:285 games/chess.rb:896
+#: games/chess.rb:285 games/chess.rb:898
 msgid "pawn"
 msgstr "пешка"
 
@@ -45374,7 +45416,7 @@ msgstr "подготовить новую комбинацию"
 msgid "prepared; not confirmed"
 msgstr "подготовлено; не подтверждено"
 
-#: games/uno.rb:531
+#: games/uno.rb:535
 msgid "press the buzzer"
 msgstr "нажать кнопку"
 
@@ -45414,12 +45456,12 @@ msgstr "фиолетовая группа"
 msgid "queen"
 msgstr "дама"
 
-#: games/chess.rb:281 games/chess.rb:900
+#: games/chess.rb:281 games/chess.rb:902
 msgctxt "chess"
 msgid "queen"
 msgstr "ферзь"
 
-#: games/chess.rb:829
+#: games/chess.rb:831
 msgid "queen-side"
 msgstr "в длинную сторону"
 
@@ -45443,7 +45485,7 @@ msgstr "железная дорога"
 msgid "raise"
 msgstr "повысить"
 
-#: games/krowa.rb:205
+#: games/krowa.rb:211
 msgid "random length"
 msgstr "случайная длина"
 
@@ -45479,7 +45521,7 @@ msgstr "узнать число захваченных камней"
 msgid "read card %{number}"
 msgstr "прочитать карту %{number}"
 
-#: games/makao.rb:383 games/uno.rb:516 games/war.rb:198
+#: games/makao.rb:383 games/uno.rb:520 games/war.rb:198
 msgid "read card counts"
 msgstr "прочитать количество карт"
 
@@ -45631,7 +45673,7 @@ msgstr "прочитать текущий счёт го"
 msgid "read the current bids"
 msgstr "прочитать текущие ставки"
 
-#: games/uno.rb:515
+#: games/uno.rb:519
 msgid "read the current colour"
 msgstr "прочитать текущий цвет"
 
@@ -45687,7 +45729,7 @@ msgstr "прочитать значения кубиков и какие из н
 msgid "read the discard pile"
 msgstr "прочитать стопку сброса"
 
-#: games/uno.rb:520
+#: games/uno.rb:524
 msgid "read the draw obligation"
 msgstr "прочитать обязательный добор"
 
@@ -45807,7 +45849,7 @@ msgstr "прочитать сведения о раунде"
 msgid "read the rules for this round"
 msgstr "прочитать правила текущего раунда"
 
-#: games/balut.rb:140 games/cash_auction/presentation.rb:42 games/dice_poker.rb:147 games/mahjong.rb:184 games/uno.rb:517 games/yahtzee.rb:300 lib/game_shortcuts.rb:9
+#: games/balut.rb:140 games/cash_auction/presentation.rb:42 games/dice_poker.rb:147 games/mahjong.rb:184 games/uno.rb:521 games/yahtzee.rb:300 lib/game_shortcuts.rb:9
 msgid "read the scores"
 msgstr "прочитать счёт"
 
@@ -45819,7 +45861,7 @@ msgstr "прочитать подающего"
 msgid "read the server and connection status"
 msgstr "прочитать подающего и состояние соединения"
 
-#: games/cribbage_support/cribbage_table.rb:153
+#: games/cribbage_support/cribbage_table.rb:161
 msgid "read the starter"
 msgstr "прочитать стартовую карту"
 
@@ -45839,7 +45881,7 @@ msgstr "прочитать загаданное слово"
 msgid "read the tile awaiting your response"
 msgstr "прочитать кость, ожидающую вашего ответа"
 
-#: games/uno.rb:514
+#: games/uno.rb:518
 msgid "read the top card"
 msgstr "прочитать верхнюю карту"
 
@@ -45891,7 +45933,7 @@ msgstr "прочитать, кто делает ставки, а кто спас
 msgid "read who leads each category"
 msgstr "прочитать лидеров каждой категории"
 
-#: games/cribbage_support/cribbage_table.rb:156
+#: games/cribbage_support/cribbage_table.rb:164
 msgid "read who owns the crib"
 msgstr "узнать, кому принадлежит криб"
 
@@ -46107,7 +46149,7 @@ msgstr "бросить кости"
 msgid "roll the die"
 msgstr "бросить кубик"
 
-#: games/chess.rb:282 games/chess.rb:899
+#: games/chess.rb:282 games/chess.rb:901
 msgid "rook"
 msgstr "ладья"
 
@@ -46215,7 +46257,7 @@ msgstr "косая черта"
 msgid "solid balls"
 msgstr "сплошные шары"
 
-#: games/uno.rb:521
+#: games/uno.rb:525
 msgid "sort cards by colour"
 msgstr "сортировать карты по цвету"
 
@@ -46227,7 +46269,7 @@ msgstr "сортировать карты по рангу"
 msgid "sort cards by suit"
 msgstr "сортировать карты по масти"
 
-#: games/uno.rb:525
+#: games/uno.rb:529
 msgid "sort cards by value"
 msgstr "сортировать карты по достоинству"
 
@@ -46282,7 +46324,7 @@ msgstr "станция Сукре"
 msgid "sunk"
 msgstr "затоплен"
 
-#: games/krowa_support/presentation.rb:124
+#: games/krowa_support/presentation.rb:128
 msgid "surrendered"
 msgstr "сдался"
 
@@ -46370,7 +46412,7 @@ msgctxt "cat_head_tail"
 msgid "to %{limit} points"
 msgstr "до %{limit} очков"
 
-#: games/farkle.rb:184
+#: games/farkle.rb:186
 msgid "to %{limit} points; bank from %{turn}; first bank from %{entry}"
 msgstr "до %{limit} очков; запись от %{turn}; первая запись от %{entry}"
 
@@ -46550,7 +46592,7 @@ msgstr "ожидание следующего раунда"
 msgid "waiting to reveal"
 msgstr "ожидание раскрытия"
 
-#: games/chess.rb:847
+#: games/chess.rb:849
 msgid "white bishop"
 msgstr "белый слон"
 
@@ -46562,11 +46604,11 @@ msgstr "белая дамка"
 msgid "white group"
 msgstr "белая группа"
 
-#: games/chess.rb:850
+#: games/chess.rb:852
 msgid "white king"
 msgstr "белый король"
 
-#: games/chess.rb:846
+#: games/chess.rb:848
 msgid "white knight"
 msgstr "белый конь"
 
@@ -46574,15 +46616,15 @@ msgstr "белый конь"
 msgid "white man"
 msgstr "белая простая шашка"
 
-#: games/chess.rb:845
+#: games/chess.rb:847
 msgid "white pawn"
 msgstr "белая пешка"
 
-#: games/chess.rb:849
+#: games/chess.rb:851
 msgid "white queen"
 msgstr "белый ферзь"
 
-#: games/chess.rb:848
+#: games/chess.rb:850
 msgid "white rook"
 msgstr "белая ладья"
 
@@ -46594,7 +46636,7 @@ msgstr "дикая карта"
 msgid "wild colour roulette"
 msgstr "дикая цветовая рулетка"
 
-#: games/uno.rb:1112
+#: games/uno.rb:1116
 msgid "wild draw colour"
 msgstr "дикий добор до цвета"
 
@@ -46610,7 +46652,7 @@ msgstr "дикая «+6»"
 msgid "wild draw ten"
 msgstr "дикая «+10»"
 
-#: games/uno.rb:1111
+#: games/uno.rb:1115
 msgid "wild draw two"
 msgstr "дикая «+2»"
 

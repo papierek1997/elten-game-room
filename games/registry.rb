@@ -1,4 +1,7 @@
 # encoding: UTF-8
+require_relative "../lib/game_content"
+require_relative "../lib/game_room_localization"
+
 module GameRoomGames
   class Registry
     def initialize(game_types)
@@ -17,18 +20,34 @@ module GameRoomGames
     end
 
     def ids
-      @game_types.keys.sort_by { |id| [self.class.sort_key(name(id)),id] }
+      language = GameRoomLocalization.primary_language
+      @game_types.keys.sort_by { |id| [self.class.sort_key(name(id), language: language), id] }
     end
 
-    # Polish letters have their own positions, rather than sorting after Z.
-    # The same alphabet also retains the usual order of English names.
-    SORT_ALPHABET = (('0'..'9').to_a + %w[a ą b c ć d e ę f g h i j k l ł m n ń o ó p q r s ś t u v w x y z ź ż]).freeze
-    def self.sort_key(label)
+    # Most accents are secondary (Dáma sorts before Domino). These letters
+    # instead follow their base letter as distinct entries in the alphabet.
+    # Leave room between successive base weights for Polish ź/ż and Czech ch.
+    LETTER_WEIGHTS = {
+      'pl'=>{'ą'=>'a', 'ć'=>'c', 'ę'=>'e', 'ł'=>'l', 'ń'=>'n', 'ó'=>'o', 'ś'=>'s', 'ź'=>'z', 'ż'=>'z'},
+      'cs'=>{'č'=>'c', 'ch'=>'h', 'ř'=>'r', 'š'=>'s', 'ž'=>'z'},
+      'es'=>{'ñ'=>'n'}, 'ru'=>{'ё'=>'е', 'й'=>'и'}
+    }.transform_values { |letters| letters.to_h { |letter, base| [letter, base.ord * 4 + (letter == 'ż' ? 2 : 1)] }.freeze }.freeze
+    NO_WEIGHTS = {}.freeze
+
+    def self.sort_key(label, language: GameRoomLocalization.primary_language)
       text = label.to_s.dup
       text.force_encoding(Encoding::UTF_8) if text.encoding == Encoding::ASCII_8BIT
-      text = text.encode(Encoding::UTF_8, invalid: :replace, undef: :replace).downcase
-      text = UnicodeNormalize.normalize(text,:nfc) if defined?(UnicodeNormalize)
-      text.each_char.map { |char| char == ' ' ? 0 : (SORT_ALPHABET.index(char) || 1000+char.ord)+1 }
+      text = text.encode(Encoding::UTF_8, invalid: :replace, undef: :replace).scrub.downcase
+      text = UnicodeNormalize.normalize(text, :nfc) unless text.ascii_only?
+      weights = LETTER_WEIGHTS.fetch(language, NO_WEIGHTS)
+      letters = language == 'cs' ? text.scan(/ch|./m) : text.each_char
+      primary = letters.map do |letter|
+        weights.fetch(letter) do
+          base = letter.ascii_only? ? letter : UnicodeNormalize.normalize(letter, :nfd)
+          (base == 'ł' ? 'l' : base).ord * 4
+        end
+      end
+      [primary, text]
     end
 
     def build(id)

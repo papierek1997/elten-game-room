@@ -186,8 +186,8 @@ module GameRoomGames
           end
         end
         list.options = words.map do |word|
-          _("%{word}: %{attempts} attempts") % {
-            word: word, attempts: entries[word]["attempts"]
+          _("%{word}: %{attempts}") % {
+            word: word, attempts: @game.attempt_count_text(entries[word]["attempts"])
           }
         end
         list.index = words.index(selected) || 0
@@ -337,9 +337,10 @@ module GameRoomGames
         key = "#{variant}:#{state[:day]}:#{word}:#{result[:attempts]}:#{state[:started_ms]}"
         return if @publication_offered[key]
         @publication_offered[key] = true
+        count = @game.attempt_count_text(result[:attempts])
         title = variant == 'daily' ?
-          _("Publish your Daily Krowa result: %{attempts} attempts?") % {attempts: result[:attempts]} :
-          _("Publish the result for %{word}: %{attempts} attempts?") % {word: word, attempts: result[:attempts]}
+          _("Publish your Daily Krowa result: %{attempts}?") % {attempts: count} :
+          _("Publish the result for %{word}: %{attempts}?") % {word: word, attempts: count}
         return publish_with_choice(title) do |include_attempts|
           words = include_attempts ? KrowaAttemptHistory.rounds(replay).fetch(state[:round], []) : nil
           if variant == "daily"

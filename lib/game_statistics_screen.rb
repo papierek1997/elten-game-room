@@ -1,6 +1,7 @@
 require_relative "game_statistics_periods"
 require_relative "game_room_ui"
 require_relative "game_room_background"
+require_relative "../games/registry"
 
 class GameRoomStatisticsMenu
   using GameRoomLocalization::Translations
@@ -264,6 +265,7 @@ class GameRoomStatisticsScreen
   def game_rows(data)
     return [] if !data || before_collection?(data)
     records = data.fetch("games").to_h { |game| [game.fetch("id"), game] }
+    language = GameRoomLocalization.primary_language
     @registry.ids.map do |id|
       game = records[id] || { "players" => 0, "started" => 0, "completed" => 0, "modes" => {} }
       name = text(@registry.name(id))
@@ -271,7 +273,8 @@ class GameRoomStatisticsScreen
     end.sort_by do |row|
       game = row.fetch(:data)
       empty = %w[players started completed].all? { |key| game.fetch(key).zero? }
-      [empty ? 1 : 0, -game.fetch("completed"), -game.fetch("started"), row.fetch(:cells).first.downcase, row.fetch(:id)]
+      [empty ? 1 : 0, -game.fetch("completed"), -game.fetch("started"),
+       GameRoomGames::Registry.sort_key(row.fetch(:cells).first, language: language), row.fetch(:id)]
     end
   end
 

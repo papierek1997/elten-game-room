@@ -75,6 +75,12 @@ module GameRoomGames
       leaders.empty? ? result : result.merge(winners: leaders.dup, draw: false)
     end
 
+    def tournament_shared_leaders_result(replay, options:)
+      result = super
+      return result unless replay.state[:options]['variant'] == 'race' && !result[:winners].empty?
+      result.merge(places: race_places(replay.state))
+    end
+
     def personal_settings_label; _("Krowa settings"); end
     def personal_settings_action; :show_krowa_settings; end
     def private_table_required?(options); options["variant"] == "daily"; end
@@ -514,7 +520,9 @@ module GameRoomGames
         }, pending[:player], :guess)
         if matches == state[:length]
           state[:results][pending[:player]] = {attempts: attempts_for(state, pending[:player]).length, elapsed: elapsed, solved: true}
-          history << entry(event_id, _("%{player} guesses the word in %{count} attempts.") % {player: participant_name(pending[:player]), count: state[:results][pending[:player]][:attempts]}, pending[:player], :solved)
+          count = state[:results][pending[:player]][:attempts]
+          solved = n_("%{player} guesses the word in %{count} attempt.", "%{player} guesses the word in %{count} attempts.", count)
+          history << entry(event_id, solved % {player: participant_name(pending[:player]), count: count}, pending[:player], :solved)
           state[:phase], state[:reason] = :revealing, :solved if tower?(state)
         end
         if tower?(state)
@@ -576,9 +584,21 @@ module GameRoomGames
 
     def winners(state)
       solved = state[:results].select { |_player, result| result[:solved] }
-      metric = state[:options]["variant"] == "race" && state[:options]["race_scoring"] == "time" ? :elapsed : :attempts
+      metric = race_metric(state)
       best = solved.values.map { |result| result[metric] }.min
       solved.select { |_player, result| result[metric] == best }.keys
+    end
+
+    def race_metric(state)
+      state[:options]['variant'] == 'race' && state[:options]['race_scoring'] == 'time' ? :elapsed : :attempts
+    end
+
+    def race_places(state)
+      metric = race_metric(state)
+      state[:players].group_by do |player|
+        row = state[:results][player]
+        row && row[:solved] ? [0, row.fetch(metric)] : [1, 0]
+      end.sort_by(&:first).map(&:last)
     end
 
     def entry(event_id, text, actor, kind)

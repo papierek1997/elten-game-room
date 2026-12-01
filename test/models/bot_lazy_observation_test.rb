@@ -1,6 +1,7 @@
 require_relative '../support/assertions'
 require_relative '../support/mahjong_table_game'
 require_relative '../../lib/game_random'
+require_relative '../../lib/game_tree_search'
 include GameRoomTest::Assertions
 
 bot = GameRoomParticipants.bot_id(812, 1)
@@ -62,6 +63,19 @@ receiver = Class.new do
 end.new
 GameRoomBots.choose(receiver, {actions:[decision.action], observation:supplied}) { raise 'Existing observation was rebuilt' }
 assert(receiver.received.equal?(supplied), 'Explicit observations must retain the original API/identity')
+
+# Alpha-beta reads the model; a fallback can still request its own view.
+search = GameRoomBots::AlphaBetaStrategy.new(max_depth:2, node_limit:5, fallback:receiver)
+game.define_singleton_method(:perfect_information?) { true }
+before = game.observations
+result = coordinator.decide(game:game, replay:replay, actor:bot, context:context, simulation:Object.new, strategy:search)
+assert_equal(decision.action, result.action)
+assert_equal(before, game.observations)
+game.define_singleton_method(:perfect_information?) { false }
+result = coordinator.decide(game:game, replay:replay, actor:bot, context:context, simulation:Object.new, strategy:search)
+assert_equal(decision.action, result.action)
+assert_equal(before+1, game.observations)
+assert_equal({'private'=>'same safe object'}, receiver.received)
 
 before = game.observations
 game.define_singleton_method(:legal_actions) { |*, **| [] }

@@ -5,6 +5,10 @@ require_relative "../../lib/game_room_localization"
 module GameRoomGames
   using GameRoomLocalization::Translations
   module KrowaPresentation
+    def attempt_count_text(count)
+      n_("%{count} attempt", "%{count} attempts", count) % {count: count}
+    end
+
     def rule_sections
       generated_rule_sections
     end
@@ -183,24 +187,23 @@ module GameRoomGames
             count: state[:completed].length, used: state[:attempts].length, limit: tower_attempt_limit(state[:length])}]
         end
         state[:completed].each_with_index do |round, index|
-          lines << _("%{round}. %{word}: %{attempts} attempts") % {
-            round: index + 1, word: round[:word], attempts: round[:attempts]
+          lines << _("%{round}. %{word}: %{attempts}") % {
+            round: index + 1, word: round[:word], attempts: attempt_count_text(round[:attempts])
           }
         end
         return lines.join("\r\n")
       end
-      metric = state[:options]["race_scoring"] == "time" ? :elapsed : :attempts
-      state[:players].sort_by { |player| result = state[:results][player]; result && result[:solved] ? [0, result[metric]] : [1, 0] }.map do |player|
+      race_places(state).flatten(1).map do |player|
         result = state[:results][player]
         if result.nil?
-          _("%{player}: %{attempts} attempts, playing") % {player: participant_name(player), attempts: attempts_for(state, player).length}
+          _("%{player}: %{attempts}, playing") % {player: participant_name(player), attempts: attempt_count_text(attempts_for(state, player).length)}
         elsif result[:race_closed]
-          _("%{player}: not guessed, %{attempts} attempts") % {player: participant_name(player), attempts: result[:attempts]}
+          _("%{player}: not guessed, %{attempts}") % {player: participant_name(player), attempts: attempt_count_text(result[:attempts])}
         elsif !result[:solved]
           _("%{player}: surrendered") % {player: participant_name(player)}
         else
-          _("%{player}: %{attempts} attempts, %{seconds} s") % {
-            player: participant_name(player), attempts: result[:attempts], seconds: format('%.3f', result[:elapsed] / 1000.0)
+          _("%{player}: %{attempts}, %{seconds} s") % {
+            player: participant_name(player), attempts: attempt_count_text(result[:attempts]), seconds: format('%.3f', result[:elapsed] / 1000.0)
           }
         end
       end.join("\r\n")

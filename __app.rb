@@ -3864,7 +3864,8 @@ class EltenGameRoom < Program
 
   def ordered_game_ids(snapshots)
     available = snapshots.map { |snapshot| snapshot.table["game"].to_s }.uniq
-    available.sort_by { |id| [GameRoomGames::Registry.sort_key(game_name(id)),id] }
+    language = GameRoomLocalization.primary_language
+    available.sort_by { |id| [GameRoomGames::Registry.sort_key(game_name(id), language: language), id] }
   end
 
   def game_lobby_label(game_id)

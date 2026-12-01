@@ -59,6 +59,24 @@ module GameRoomGames
       @bot_strategy ||= GameRoomBots::AlphaBetaStrategy.new(max_depth: 9, node_limit: 80_000)
     end
 
+    def shareable_simulation_snapshot?; true; end
+
+    # In a hypothetical position the board and the player to move contain
+    # everything the search uses. A real move still records its full history.
+    def bot_search_transition(replay, selection, actor, event_id:, context: nil)
+      return nil if replay.state&.[](:opening_pending) # let the ordinary opening draw run
+      status, = action_for(selection, replay, actor, context: context)
+      return [status, nil] unless status == :ok
+      x, y = selection_value(selection, "x"), selection_value(selection, "y")
+      board = replay.board.dup
+      board[y] = board[y].dup
+      outcome = place_mark!(board, y, x, player_index(replay.players, actor))
+      [:ok, Replay.new(board: board, players: replay.players,
+        current_player: outcome ? actor : other_player(replay.players, actor),
+        winner: (actor if outcome == :win), draw: outcome == :draw, history: [], accepted_events: [],
+        state: replay.state&.merge(phase: outcome ? :finished : :playing))]
+    end
+
     def bot_search_key(replay, actor)
       marker = player_index(replay.players, actor)
       board = replay.board.flatten.map { |value| value == nil ? "-" : value.to_i.to_s }.join
@@ -119,7 +137,7 @@ module GameRoomGames
         marker = player_index(players, actor)
         next if marker == nil || marker >= MARKS.length
 
-        board[row][column] = marker
+        outcome = place_mark!(board, row, column, marker)
         accepted << event
         event_id = repository.event_id(event)
         field = field_label(column, row)
@@ -134,10 +152,10 @@ module GameRoomGames
           value: mark
         )
 
-        if winning_move?(board, row, column, marker)
+        if outcome == :win
           winner = actor
           history << result_history(event_id: event_id, winner: actor)
-        elsif board_full?(board)
+        elsif outcome == :draw
           draw = true
           history << result_history(event_id: event_id, draw: true)
         else
@@ -199,7 +217,7 @@ module GameRoomGames
       column = selection_value(selection, "x")
       row = selection_value(selection, "y")
       return [:invalid, nil] if !column.between?(0, SIZE - 1) || !row.between?(0, SIZE - 1)
-      return [:occupied, nil] if !available_fields(replay).include?([column, row])
+      return [:occupied, nil] unless replay.board[row][column].nil?
 
       [:ok, event_plan("place", "#{column + 1},#{row + 1}")]
     end
@@ -224,6 +242,12 @@ module GameRoomGames
     end
 
     private
+
+    def place_mark!(board, row, column, marker)
+      board[row][column] = marker
+      return :win if winning_move?(board, row, column, marker)
+      :draw if board_full?(board)
+    end
 
     def available_fields(replay)
       fields = []
