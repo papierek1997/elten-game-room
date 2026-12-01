@@ -105,12 +105,12 @@ module GameRoomGames
 
 
     def replay(session, events, repository)
-      adapter_for_options(options_from_json(session['options'])).replay(session, events, repository)
+      adapter_for_variant(options_from_json(session['options']).fetch('variant')).replay(session, events, repository)
     end
 
     def incremental_replay(previous, session, events, repository)
       return nil unless previous && previous.state
-      adapter_for_options(options_from_json(session['options'])).incremental_replay(previous, session, events, repository)
+      adapter_for_variant(options_from_json(session['options']).fetch('variant')).incremental_replay(previous, session, events, repository)
     end
 
     def action_for(selection, replay, actor, context: nil)
@@ -252,8 +252,10 @@ module GameRoomGames
       end
     end
 
-    def adapter_for_options(options)
-      variant = normalize_options(options).fetch('variant')
+    # Session options are normalized on input. A replay already carries
+    # its validated profile; dispatch must not construct the settings form.
+    def adapter_for_variant(variant)
+      variant = 'solitaire' unless MahjongOptions::TABLE_VARIANTS.include?(variant)
       @adapters ||= {}
       @adapters[variant] ||= variant == 'solitaire' ? Solitaire.new : Table.new
     end
@@ -261,7 +263,7 @@ module GameRoomGames
     def adapter_for_replay(replay)
       raise ArgumentError, 'Missing Mahjong replay' unless replay && replay.state
       variant = replay.state[:profile]&.fetch('variant') || 'solitaire'
-      adapter_for_options('variant'=>variant)
+      adapter_for_variant(variant)
     end
   end
 end

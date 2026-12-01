@@ -14,8 +14,7 @@ assert_equal(without_hashes.call(reference), without_hashes.call(current),
   'Scientific War cleanup must preserve every reference input, action, event, actor, legal-choice digest and RNG sample')
 random = Random.new(reference.fetch('seed'))
 SecureRandom.define_singleton_method(:hex) { |n = 16| Array.new(n) { random.rand(256).to_s(16).rjust(2, '0') }.join }
-env = GameRoomTest::PrivateSimulation.new_game(game: GameRoomGames::ScientificWar.new,
-  players: reference.fetch('players'), options: reference.fetch('options'), seed: reference.fetch('seed'))
+env = GameRoomTest::PrivateSimulation.from_contract(game: GameRoomGames::ScientificWar.new, item:reference)
 old_stages = [*reference.fetch('steps'), reference.fetch('final')]
 new_stages = [*current.fetch('steps'), current.fetch('final')]
 old_stages.each_with_index do |expected, index|

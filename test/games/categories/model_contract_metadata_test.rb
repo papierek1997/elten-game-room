@@ -10,8 +10,7 @@ item = corpus.fetch('cases').find { |entry| entry.fetch('game') == 'categories' 
 game = GameRoomGames::Categories.new
 random = Random.new(item.fetch('seed'))
 SecureRandom.define_singleton_method(:hex) { |n = 16| Array.new(n) { random.rand(256).to_s(16).rjust(2, '0') }.join }
-env = GameRoomTest::PrivateSimulation.new_game(game: game, players: item.fetch('players'),
-  options: item.fetch('options'), seed: item.fetch('seed'))
+env = GameRoomTest::PrivateSimulation.from_contract(game: game, item: item)
 item.fetch('steps').each { |step| assert_equal(:ok, env.step(step.fetch('action'), actor: step.fetch('actor'))) }
 
 metadata = {

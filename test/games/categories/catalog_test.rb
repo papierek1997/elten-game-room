@@ -14,7 +14,8 @@ pools = sizes.to_h do |tier, count|
   options = game.table_creation_options('category_set'=>tier, 'round_category_count'=>9)
   pool = game.send(:selected_category_pool, options)
   assert(pool.size == count, "Wrong number of categories in #{tier}")
-  drawn = game.send(:draw_categories, options, 8, 2)
+  source = Random.new(8)
+  drawn = game.send(:draw_categories, options, 8, 2) { |size| source.rand(size) }
   assert(drawn.size == 9 && drawn.uniq == drawn && (drawn - pool).empty?, "Wrong draw for #{tier}")
   [tier, pool]
 end

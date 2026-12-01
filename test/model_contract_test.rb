@@ -155,6 +155,17 @@ card_variants.each do |id, hashes|
   hashes.each { |index, hash| checkpoints.fetch(Integer(index,10))['replay'] = hash }
 end
 custom_games = [duck, cash_auction, darts].map { |item| item.fetch('game') }
+reviewed_replays = JSON.parse(File.read(File.join(__dir__, 'fixtures/contracts/v5/stable_audit_replays.json')))
+assert_equal(%w[belote billiards chess cribbage darts hearts jass kosciane mahjong mancala mania_pisania], reviewed_replays.keys.sort)
+(cases + [darts]).each do |item|
+  checkpoints = item.fetch('steps') + (item.key?('final') ? [item.fetch('final')] : [])
+  reviewed_replays.fetch(item.fetch('game'), {}).each do |index, hash|
+    position = Integer(index, 10)
+    assert(position.between?(0, checkpoints.length - 1) && hash.match?(/\A[0-9a-f]{64}\z/) &&
+      hash != checkpoints.fetch(position).fetch('replay'), "Invalid reviewed #{item.fetch('game')} checkpoint #{index}")
+    checkpoints.fetch(position)['replay'] = hash
+  end
+end
 assert_equal(expected_ids, (cases.map { |item| item.fetch('game') } + custom_games).sort, 'corpus must explicitly cover every turn-based game')
 assert((ARGV - expected_ids).empty?, 'unknown game requested for contract verification')
 cases = cases.select { |item| ARGV.include?(item.fetch('game')) } unless ARGV.empty?
@@ -163,7 +174,7 @@ cases.each do |item|
   game.extend(GameRoomTest::HistoricalQuizQuestionProducer) if game.id == 'quiz'
   random = Random.new(item.fetch('seed'))
   SecureRandom.define_singleton_method(:hex) { |n = 16| Array.new(n) { random.rand(256).to_s(16).rjust(2, '0') }.join }
-  env = GameRoomTest::PrivateSimulation.new_game(game: game, players: item.fetch('players'), options: item.fetch('options'), seed: item.fetch('seed'))
+  env = GameRoomTest::PrivateSimulation.from_contract(game: game, item: item)
   item.fetch('steps').each_with_index do |step, index|
     # Simultaneous local-input games have no single active turn. The corpus
     # still verifies that actor field, and separately names each input writer.

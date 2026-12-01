@@ -114,7 +114,7 @@ msgstr "%{ball}; dalej: %{targets}."
 msgid "%{ball}; nothing further."
 msgstr "%{ball}; dalej nic."
 
-#: games/roulette.rb:338
+#: games/roulette.rb:339
 msgid "%{bet}, pays %{odds} to 1"
 msgstr "%{bet}, wypłata %{odds} do 1"
 
@@ -205,7 +205,7 @@ msgstr "%{category} %{value}, litera %{letter}"
 msgid "%{category} down"
 msgstr "%{category}: zmniejsz o 1"
 
-#: games/categories.rb:610 games/categories/round_letters.rb:32
+#: games/categories.rb:612 games/categories/round_letters.rb:32
 msgid "%{category} for letter %{letter}"
 msgstr "%{category} na literę %{letter}"
 
@@ -387,7 +387,7 @@ msgstr[0] "%{count} karta z poprzedniej wojny"
 msgstr[1] "%{count} karty z poprzedniej wojny"
 msgstr[2] "%{count} kart z poprzedniej wojny"
 
-#: games/categories.rb:276
+#: games/categories.rb:278
 msgid "%{count} category per round"
 msgid_plural "%{count} categories per round"
 msgstr[0] "%{count} kategoria na rundę"
@@ -674,7 +674,7 @@ msgstr "Godzina %{hour}"
 msgid "%{judge} is reviewing the answers."
 msgstr "%{judge} ocenia odpowiedzi."
 
-#: games/categories.rb:657
+#: games/categories.rb:659
 msgid "%{judge} is reviewing the answers. Confirmed assessments will appear in the game history."
 msgstr "%{judge} ocenia odpowiedzi. Zatwierdzone oceny będą pojawiać się w historii gry."
 
@@ -682,7 +682,7 @@ msgstr "%{judge} ocenia odpowiedzi. Zatwierdzone oceny będą pojawiać się w h
 msgid "%{judge}; answers in %{language}; %{pool}; %{categories} categories per round; %{time}; target: %{target} points"
 msgstr "%{judge}; odpowiedzi w języku %{language}; %{pool}; %{categories} kategorii na rundę; %{time}; cel: %{target} punktów"
 
-#: games/categories.rb:277
+#: games/categories.rb:279
 msgid "%{judge}; answers in %{language}; %{pool}; %{categories}; %{time}; target: %{target}"
 msgstr "%{judge}; odpowiedzi w języku %{language}; %{pool}; %{categories}; %{time}; cel: %{target}"
 
@@ -728,7 +728,7 @@ msgstr "Okrążenia: %{laps}"
 msgid "%{left} divided by %{right}."
 msgstr "%{left} podzielone przez %{right}."
 
-#: lib/audio_ball/client.rb:689
+#: lib/audio_ball/client.rb:692
 msgid "%{left} is on the left; %{right} is on the right."
 msgstr "Po lewej %{left}, po prawej %{right}."
 
@@ -958,7 +958,7 @@ msgstr "%{piece} z pola %{from} na %{to}."
 msgid "%{piece}; %{cell}"
 msgstr "%{piece}; %{cell}"
 
-#: lib/tournaments/server_schedule_overview.rb:239
+#: lib/tournaments/server_schedule_overview.rb:241
 msgid "%{place}. %{player}; points: %{points}; played: %{played}"
 msgstr "%{place}. %{player}; punkty: %{points}; rozegrane: %{played}"
 
@@ -1008,15 +1008,15 @@ msgstr "Pulę dzielą: %{players}. W puli było %{amount}."
 msgid "%{players} tie at %{total}. No points this round."
 msgstr "Remis z wynikiem %{total}: %{players}. Nikt nie zdobywa punktów."
 
-#: games/categories.rb:1055
+#: games/categories.rb:1059
 msgid "%{players}: %{category}: %{answer}; decision: %{decision}."
 msgstr "%{players}: %{category}: %{answer}; ocena: %{decision}."
 
-#: games/categories.rb:1064
+#: games/categories.rb:1068
 msgid "%{players}: %{category}: %{answer}; the judge changed the decision from %{previous} to %{decision}."
 msgstr "%{players}: %{category}: %{answer}; sędzia zmienia ocenę z %{previous} na %{decision}."
 
-#: games/categories.rb:1074
+#: games/categories.rb:1078
 msgid "%{players}: %{category}: %{answer}; the judge removed the assessment %{previous}."
 msgstr "%{players}: %{category}: %{answer}; sędzia usuwa ocenę %{previous}."
 
@@ -1141,7 +1141,7 @@ msgstr "%{player} rozpoczyna finałowe okrążenie."
 msgid "%{player} bet %{chips} chips."
 msgstr "%{player} postawił %{chips} żetonów."
 
-#: games/roulette.rb:374
+#: games/roulette.rb:375
 msgid "%{player} bets %{amount} on %{bet}."
 msgstr "%{player} stawia %{amount} na %{bet}."
 
@@ -1353,11 +1353,11 @@ msgstr[2] "%{player} kończy grę z wynikiem %{score} punktów."
 msgid "%{player} completed the school."
 msgstr "%{player} ukończył szkołę."
 
-#: games/billiards.rb:499
+#: games/billiards.rb:512
 msgid "%{player} concedes the rack or frame."
 msgstr "%{player} poddaje partię lub frejm."
 
-#: games/billiards.rb:500
+#: games/billiards.rb:513
 msgid "%{player} confirms the decision."
 msgstr "%{player} zatwierdza decyzję."
 
@@ -1620,11 +1620,11 @@ msgstr[2] "%{player} ma przyjąć lub odbić %{count} kolejek postoju."
 msgid "%{player} finished exchanging cards."
 msgstr "%{player} zakończył wymianę kart."
 
-#: games/roulette.rb:381
+#: games/roulette.rb:382
 msgid "%{player} finishes betting."
 msgstr "%{player} kończy obstawianie."
 
-#: games/billiards.rb:538
+#: games/billiards.rb:551
 msgid "%{player} finishes practice."
 msgstr "%{player} kończy trening."
 
@@ -1648,7 +1648,7 @@ msgstr "%{player} przekazuje Ci kartę %{card}."
 msgid "%{player} gets back %{amount} in uncalled chips."
 msgstr "Do gracza %{player} wraca niepokryta część zakładu: %{amount}."
 
-#: games/roulette.rb:440
+#: games/roulette.rb:441
 msgid "%{player} gets their stake back."
 msgstr "%{player} odzyskuje stawkę."
 
@@ -1833,7 +1833,7 @@ msgstr "%{player} ocenia odpowiedzi."
 msgid "%{player} is taking a turn."
 msgstr "Ruch wykonuje %{player}."
 
-#: games/categories.rb:1403 games/categories/reduction.rb:92
+#: games/categories.rb:1419 games/categories/reduction.rb:92
 msgid "%{player} is the judge."
 msgstr "%{player} jest sędzią."
 
@@ -1935,7 +1935,7 @@ msgstr "%{player} opuszcza mecz."
 msgid "%{player} left the room."
 msgstr "%{player} opuścił pokój."
 
-#: games/base/round_tournament.rb:61 games/categories/membership.rb:131 games/quiz_party/reduction.rb:262
+#: games/base/round_tournament.rb:61 games/categories/membership.rb:134 games/quiz_party/reduction.rb:262
 msgid "%{player} left this game."
 msgstr "%{player} opuszcza partię."
 
@@ -1985,7 +1985,7 @@ msgstr "%{player} traci kość; pozostaje %{count}."
 msgid "%{player} loses by forfeit after five minutes of absence."
 msgstr "%{player} przegrywa walkowerem po pięciu minutach nieobecności."
 
-#: lib/tournaments/server_schedule_overview.rb:318
+#: lib/tournaments/server_schedule_overview.rb:343
 msgid "%{player} loses by forfeit. Organizer: %{organizer}."
 msgstr "%{player} przegrywa walkowerem. Organizator: %{organizer}."
 
@@ -2160,7 +2160,7 @@ msgstr "%{player} pasuje w aukcji."
 msgid "%{player} passes on this auction."
 msgstr "%{player} pasuje w tej licytacji."
 
-#: games/billiards.rb:537
+#: games/billiards.rb:550
 msgid "%{player} passes the cue to the next player."
 msgstr "%{player} przekazuje kij następnemu graczowi."
 
@@ -2214,7 +2214,7 @@ msgstr "%{player} kładzie pionek na %{field} i odwraca pionki: %{count}."
 msgid "%{player} placed a piece on %{field}."
 msgstr "%{player} umieszcza pionek na polu %{field}."
 
-#: games/billiards.rb:533
+#: games/billiards.rb:546
 msgid "%{player} places %{ball} at X %{x} cm, Y %{y} cm."
 msgstr "%{player} ustawia bilę: %{ball}; X %{x} cm, Y %{y} cm."
 
@@ -2238,7 +2238,7 @@ msgstr "%{player} kładzie kartę zakrytą i zagrywa: %{card}."
 msgid "%{player} places a stone at %{field}."
 msgstr "%{player} stawia kamień na %{field}."
 
-#: games/billiards.rb:501
+#: games/billiards.rb:514
 msgid "%{player} places the cue ball."
 msgstr "%{player} ustawia białą."
 
@@ -2322,7 +2322,7 @@ msgstr "%{player} zagrywa %{tile} na swój pociąg."
 msgid "%{player} plays %{words}: %{points} points."
 msgstr "%{player} układa %{words}: %{points} punktów."
 
-#: games/billiards.rb:497 games/billiards.rb:532
+#: games/billiards.rb:510 games/billiards.rb:545
 msgid "%{player} plays a shot. %{summary}"
 msgstr "%{player} wykonuje uderzenie. %{summary}"
 
@@ -2350,7 +2350,7 @@ msgstr "%{player} zaproponował kong: %{tile}."
 msgid "%{player} proposed a trade to %{target}: %{offer}."
 msgstr "%{player} proponuje wymianę graczowi %{target}: %{offer}."
 
-#: games/billiards.rb:502
+#: games/billiards.rb:515
 msgid "%{player} proposes reracking without a winner."
 msgstr "%{player} proponuje ponowne ustawienie bez przyznawania wygranej."
 
@@ -2512,7 +2512,7 @@ msgstr "%{player} usuwa komputer."
 msgid "%{player} removes %{letter} from %{field}."
 msgstr "%{player} zabiera %{letter} z %{field}."
 
-#: games/roulette.rb:377
+#: games/roulette.rb:378
 msgid "%{player} removes their bets."
 msgstr "%{player} usuwa swoje zakłady."
 
@@ -2532,7 +2532,7 @@ msgstr "%{player} prosi o ponowne rozdanie z czterema dziewiątkami."
 msgid "%{player} requests a redeal: at least two nines in the talon."
 msgstr "%{player} prosi o ponowne rozdanie: w musiku są co najmniej dwie dziewiątki."
 
-#: games/billiards.rb:503
+#: games/billiards.rb:516
 msgid "%{player} requests spotting the nearest legal object ball."
 msgstr "%{player} prosi o ustawienie najbliższej dozwolonej bili na punkcie."
 
@@ -2551,7 +2551,7 @@ msgstr "%{player} czeka na odrodzenie."
 msgid "%{player} restores territory scoring for the region at %{field}."
 msgstr "%{player} przywraca liczenie terytorium dla obszaru przy %{field}."
 
-#: games/billiards.rb:535
+#: games/billiards.rb:548
 msgid "%{player} restores the position before the last shot."
 msgstr "%{player} przywraca pozycję sprzed ostatniego uderzenia."
 
@@ -2716,7 +2716,7 @@ msgstr "%{player} twierdzi, że liczba kości się zgadza."
 msgid "%{player} scored %{points} in %{category}."
 msgstr "%{player} zapisuje %{points} punktów w kategorii %{category}."
 
-#: games/categories/reduction.rb:298
+#: games/categories/reduction.rb:295
 msgid "%{player} scored %{points} point in this round."
 msgid_plural "%{player} scored %{points} points in this round."
 msgstr[0] "%{player} zdobywa w tej rundzie %{points} punkt."
@@ -2734,7 +2734,7 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-#: games/billiards.rb:517 games/darts.rb:463
+#: games/billiards.rb:530 games/darts.rb:463
 msgid "%{player} scores %{points} point."
 msgid_plural "%{player} scores %{points} points."
 msgstr[0] "%{player} zdobywa %{points} punkt."
@@ -2768,11 +2768,11 @@ msgstr "%{player} odsyła do bazy pionki przeciwników: %{count}."
 msgid "%{player} sent pawn %{pawn} belonging to %{opponent} back to the base."
 msgstr "%{player} odsyła pionek %{pawn} gracza %{opponent} do bazy."
 
-#: lib/audio_ball/client.rb:702 lib/game_surfaces/realtime_information.rb:67
+#: lib/audio_ball/client.rb:705 lib/game_surfaces/realtime_information.rb:67
 msgid "%{player} serves to %{receiver}."
 msgstr "Serwuje %{player}, odbiera %{receiver}."
 
-#: lib/audio_ball/client.rb:702 lib/axel_pong/client.rb:539 lib/game_surfaces/realtime_information.rb:29 lib/game_surfaces/realtime_information.rb:67
+#: lib/audio_ball/client.rb:705 lib/axel_pong/client.rb:539 lib/game_surfaces/realtime_information.rb:29 lib/game_surfaces/realtime_information.rb:67
 msgid "%{player} serves."
 msgstr "Serwuje %{player}."
 
@@ -2787,7 +2787,7 @@ msgstr "%{player} ustala kontrakt na %{contract}."
 msgid "%{player} set the final contract at %{contract} and leads the first trick."
 msgstr "%{player} ustalił ostateczny kontrakt na %{contract} i rozpoczyna pierwszą lewę."
 
-#: games/billiards.rb:536
+#: games/billiards.rb:549
 msgid "%{player} sets up the original practice layout."
 msgstr "%{player} przywraca początkowy układ treningowy."
 
@@ -3024,7 +3024,7 @@ msgstr "%{player} wygrywa grę."
 msgid "%{player} wins the little one at the end bonus: %{points} points."
 msgstr "%{player} otrzymuje %{points} punktów za atut 1 w ostatniej lewie."
 
-#: games/billiards.rb:293
+#: games/billiards.rb:363
 msgid "%{player} wins the match, %{score}."
 msgstr "%{player} wygrywa mecz, %{score}."
 
@@ -3032,7 +3032,7 @@ msgstr "%{player} wygrywa mecz, %{score}."
 msgid "%{player} wins the pot of %{amount}."
 msgstr "%{player} wygrywa pulę %{amount}."
 
-#: games/billiards.rb:525
+#: games/billiards.rb:538
 msgid "%{player} wins the rack or frame. Score: %{score}."
 msgstr "%{player} wygrywa partię lub frejm. Wynik: %{score}."
 
@@ -3103,11 +3103,11 @@ msgstr "%{player} wygrał licytację na %{bid}."
 msgid "%{player} won the auction for %{property} at %{amount}."
 msgstr "%{player} wygrywa aukcję nieruchomości %{property} za %{amount}."
 
-#: games/categories.rb:554 games/quiz_party.rb:483
+#: games/categories.rb:556 games/quiz_party.rb:483
 msgid "%{player} won the game with %{points} points."
 msgstr "%{player} wygrywa grę z wynikiem %{points} punktów."
 
-#: games/audio_ball.rb:230 games/axel_pong.rb:143 games/base.rb:549 games/base.rb:672 games/categories.rb:972 games/dealt_card_game.rb:188 games/ludo.rb:193 games/ludo.rb:400 games/mille_bornes/presentation.rb:127 games/public_event_replay.rb:136 games/quiz_party.rb:847 games/rummy.rb:576
+#: games/audio_ball.rb:230 games/axel_pong.rb:143 games/base.rb:549 games/base.rb:672 games/categories.rb:976 games/dealt_card_game.rb:188 games/ludo.rb:193 games/ludo.rb:400 games/mille_bornes/presentation.rb:127 games/public_event_replay.rb:136 games/quiz_party.rb:847 games/rummy.rb:576
 msgid "%{player} won the game."
 msgstr "%{player} wygrywa grę."
 
@@ -3403,7 +3403,7 @@ msgstr "%{player}: %{period}"
 msgid "%{player}: %{pieces}"
 msgstr "%{player}: %{pieces}"
 
-#: games/categories.rb:1426 games/mahjong.rb:182 games/mahjong_support/table_game.rb:192 games/mahjong_support/table_presentation.rb:60 games/quiz_party.rb:1239
+#: games/categories.rb:1442 games/mahjong.rb:182 games/mahjong_support/table_game.rb:192 games/mahjong_support/table_presentation.rb:60 games/quiz_party.rb:1239
 msgid "%{player}: %{points}"
 msgstr "%{player}: %{points} punktów"
 
@@ -3485,7 +3485,7 @@ msgstr "%{player}: %{seeds}"
 msgid "%{player}: %{square}"
 msgstr "%{player}: %{square}"
 
-#: games/mania_pisania.rb:322
+#: games/mania_pisania.rb:333
 msgid "%{player}: %{status}"
 msgstr "%{player}: %{status}"
 
@@ -3508,7 +3508,7 @@ msgstr "%{player}: %{tricks}/%{bid}"
 msgid "%{player}: %{tricks}/%{target}"
 msgstr "%{player}: %{tricks}/%{target}"
 
-#: games/mania_pisania.rb:400
+#: games/mania_pisania.rb:411
 msgid "%{player}: %{words} words, %{errors} errors, %{wpm} WPM."
 msgstr "%{player}: słów: %{words}, błędów: %{errors}, %{wpm} słów na minutę."
 
@@ -3770,7 +3770,7 @@ msgstr[0] "%{seconds} sekunda"
 msgstr[1] "%{seconds} sekundy"
 msgstr[2] "%{seconds} sekund"
 
-#: games/categories.rb:274 games/darts.rb:61 games/uno.rb:209
+#: games/categories.rb:276 games/darts.rb:61 games/uno.rb:209
 msgid "%{seconds} seconds"
 msgstr "%{seconds} sekund"
 
@@ -3778,11 +3778,11 @@ msgstr "%{seconds} sekund"
 msgid "%{seconds} seconds per answer; target: %{target} points"
 msgstr "%{seconds} sekund na odpowiedź; cel: %{target} punktów"
 
-#: games/categories.rb:1387
+#: games/categories.rb:1403
 msgid "%{seconds} seconds remaining"
 msgstr "Pozostało %{seconds} sekund"
 
-#: games/categories.rb:1416 games/quiz_party.rb:1233 lib/game_surfaces/taboo_surface.rb:52
+#: games/categories.rb:1432 games/quiz_party.rb:1233 lib/game_surfaces/taboo_surface.rb:52
 msgid "%{seconds} seconds remaining."
 msgstr "Pozostało %{seconds} sekund."
 
@@ -4103,7 +4103,7 @@ msgstr "%{winner} wygrywa grę."
 msgid "%{winner} won the match: %{scores}."
 msgstr "Mecz wygrywa para %{winner}: %{scores}."
 
-#: games/mania_pisania.rb:362
+#: games/mania_pisania.rb:373
 msgid "%{words} words, %{errors} errors, %{wpm} WPM."
 msgstr "Słów: %{words}, błędów: %{errors}, %{wpm} słów na minutę."
 
@@ -5976,7 +5976,7 @@ msgstr ""
 msgid "2. Return to the home position. After pressing a key, move your finger back to its starting position. For example, after typing r, return your left index finger to f."
 msgstr ""
 
-#: games/categories.rb:455
+#: games/categories.rb:457
 msgid "20 seconds remain."
 msgstr "Pozostało 20 sekund."
 
@@ -6762,7 +6762,7 @@ msgstr "Pion idzie o jedno puste pole naprzód, w stronę początkowych pozycji 
 msgid "A pawn reaching the farthest row is promoted. Choose a queen, rook, bishop or knight from the list. This choice is not limited to pieces that have already been captured: you can have two queens."
 msgstr "Pion dochodzący do ostatniego rzędu przechodzi przemianę. Z listy wybierasz hetmana, wieżę, gońca albo skoczka. Nie ogranicza cię to, które figury wcześniej straciłeś: możesz mieć na przykład dwa hetmany."
 
-#: games/categories.rb:264
+#: games/categories.rb:266
 msgid "A permanent judge requires at least two participants."
 msgstr "Stały sędzia wymaga co najmniej dwóch uczestników."
 
@@ -7702,11 +7702,11 @@ msgstr "Dodatkowe mecze rozstrzygające awans z grup"
 msgid "Additional qualification games, attempt %{number}"
 msgstr "Dodatkowe mecze o awans, próba %{number}"
 
-#: lib/tournaments/server_schedule_overview.rb:315
+#: lib/tournaments/server_schedule_overview.rb:316 lib/tournaments/server_schedule_overview.rb:340
 msgid "Administrative result. Organizer: %{organizer}."
 msgstr "Rozstrzygnięcie organizatora: %{organizer}."
 
-#: lib/tournaments/server_forfeit_screen.rb:38 lib/tournaments/server_forfeit_screen.rb:83 lib/tournaments/server_schedule_overview.rb:416
+#: lib/tournaments/server_forfeit_screen.rb:38 lib/tournaments/server_forfeit_screen.rb:83 lib/tournaments/server_schedule_overview.rb:441
 msgid "Administrative small points"
 msgstr "Małe punkty"
 
@@ -8319,7 +8319,7 @@ msgstr "Pozwól na ponowne rozdanie z co najmniej dwiema dziewiątkami w musiku"
 msgid "Allow a redeal with four initial nines"
 msgstr "Pozwól na ponowne rozdanie z czterema dziewiątkami w początkowej ręce"
 
-#: games/categories.rb:239
+#: games/categories.rb:241
 msgid "Allow a shared victory"
 msgstr "Zezwól na wspólne zwycięstwo"
 
@@ -8564,7 +8564,7 @@ msgstr "Kąt %{angle} stopni; siła %{power} procent; rotacja górna/dolna %{top
 msgid "Angle in degrees (0 to 359.99)"
 msgstr "Kąt w stopniach (od 0 do 359,99)"
 
-#: games/categories.rb:1355
+#: games/categories.rb:1371
 msgid "Animal"
 msgstr "Zwierzę"
 
@@ -8575,11 +8575,11 @@ msgstr "Zgłoś garść atutów"
 msgid "Announce lobby changes"
 msgstr "Ogłaszaj zmiany w poczekalni"
 
-#: lib/mania_pisania/client.rb:367
+#: lib/mania_pisania/client.rb:363
 msgid "Announce typing errors with sounds"
 msgstr "Informuj o błędach dźwiękiem"
 
-#: lib/mania_pisania/client.rb:366
+#: lib/mania_pisania/client.rb:362
 msgid "Announce typing errors with speech"
 msgstr "Informuj o błędach mową"
 
@@ -8651,7 +8651,7 @@ msgstr ""
 msgid "Answer a question by pressing 1 to 4 for one of the four choices. You can also select with the arrows and confirm with Enter. You have 20 seconds."
 msgstr ""
 
-#: games/categories.rb:199
+#: games/categories.rb:201
 msgid "Answer language"
 msgstr "Język odpowiedzi"
 
@@ -9055,7 +9055,7 @@ msgstr "Każ przeciwnikowi grać z obecnej pozycji"
 msgid "Assess every answer before finishing."
 msgstr "Oceń każdą odpowiedź przed zakończeniem."
 
-#: games/categories.rb:540
+#: games/categories.rb:542
 msgid "Assessed."
 msgstr "Oceniono."
 
@@ -9418,7 +9418,7 @@ msgstr "Unikaj zbierania kart przynoszących kary, a w ostatniej z sześciu rund
 msgid "Awaiting review"
 msgstr "Oczekuje na rozpatrzenie"
 
-#: __app.rb:1339 __app.rb:1344 lib/tournaments/server_schedule_overview.rb:366 lib/tournaments/server_schedule_overview.rb:41
+#: __app.rb:1339 __app.rb:1344 lib/tournaments/server_schedule_overview.rb:385 lib/tournaments/server_schedule_overview.rb:42
 msgid "Award forfeit"
 msgstr "Przyznaj walkower"
 
@@ -9571,7 +9571,7 @@ msgstr "B: odczytaj współrzędne zaokrąglone do pełnych jednostek, a potem s
 msgid "B: respond to the buzzer."
 msgstr "B: zareaguj na brzęczyk."
 
-#: __app.rb:2036 __app.rb:2080 games/krowa_support/leaderboards.rb:44 lib/darts/rankings/screen.rb:42 lib/game_room_presence_screen.rb:17 lib/game_room_screens.rb:748 lib/game_room_screens.rb:765 lib/game_screen.rb:838 lib/game_screen.rb:880 lib/game_statistics_screen.rb:119 lib/game_statistics_screen.rb:18 lib/game_statistics_screen.rb:78 lib/mania_pisania/survival_rankings_screen.rb:31 lib/recordings/ui.rb:243 lib/sports_rankings/screen.rb:243 lib/sports_rankings/screen.rb:59 lib/sports_rankings/screen.rb:89 lib/table_voice_screen.rb:158 lib/table_voice_screen.rb:176 lib/tournaments/draft_preview.rb:24 lib/tournaments/draft_preview.rb:77 lib/tournaments/draft_screen.rb:26 lib/tournaments/local_fixed_team_execution_details.rb:19 lib/tournaments/local_fixed_team_execution_screen.rb:103 lib/tournaments/local_fixed_team_plan_screen.rb:69 lib/tournaments/local_game_choice_dialog.rb:28 lib/tournaments/local_individual_plan_screen.rb:25 lib/tournaments/local_organizer_decision_screen.rb:28 lib/tournaments/local_participant_manager.rb:16 lib/tournaments/local_realtime_game_dialog.rb:44 lib/tournaments/local_test_hub.rb:58 lib/tournaments/local_tournament_overview.rb:26 lib/tournaments/match_entry_screen.rb:280 lib/tournaments/match_entry_screen.rb:375 lib/tournaments/operations_screen.rb:59 lib/tournaments/participant_manager.rb:20 lib/tournaments/partner_choice.rb:55 lib/tournaments/public_preview.rb:127 lib/tournaments/public_preview.rb:190 lib/tournaments/public_preview.rb:211 lib/tournaments/public_screen.rb:83 lib/tournaments/server_proposal_screen.rb:31 lib/tournaments/server_schedule_overview.rb:324 lib/tournaments/server_schedule_overview.rb:38 lib/tournaments/server_trial_hub.rb:33 lib/tournaments/tournament_invitation_screen.rb:13 lib/tournaments/tournament_invite_picker.rb:24 lib/tournaments/tournament_setup_editor.rb:120
+#: __app.rb:2036 __app.rb:2080 games/krowa_support/leaderboards.rb:44 lib/darts/rankings/screen.rb:42 lib/game_room_presence_screen.rb:17 lib/game_room_screens.rb:748 lib/game_room_screens.rb:765 lib/game_screen.rb:838 lib/game_screen.rb:880 lib/game_statistics_screen.rb:119 lib/game_statistics_screen.rb:18 lib/game_statistics_screen.rb:78 lib/mania_pisania/survival_rankings_screen.rb:31 lib/recordings/ui.rb:243 lib/sports_rankings/screen.rb:243 lib/sports_rankings/screen.rb:59 lib/sports_rankings/screen.rb:89 lib/table_voice_screen.rb:158 lib/table_voice_screen.rb:176 lib/tournaments/draft_preview.rb:24 lib/tournaments/draft_preview.rb:77 lib/tournaments/draft_screen.rb:26 lib/tournaments/local_fixed_team_execution_details.rb:19 lib/tournaments/local_fixed_team_execution_screen.rb:103 lib/tournaments/local_fixed_team_plan_screen.rb:69 lib/tournaments/local_game_choice_dialog.rb:28 lib/tournaments/local_individual_plan_screen.rb:25 lib/tournaments/local_organizer_decision_screen.rb:28 lib/tournaments/local_participant_manager.rb:16 lib/tournaments/local_realtime_game_dialog.rb:44 lib/tournaments/local_test_hub.rb:58 lib/tournaments/local_tournament_overview.rb:26 lib/tournaments/match_entry_screen.rb:280 lib/tournaments/match_entry_screen.rb:375 lib/tournaments/operations_screen.rb:59 lib/tournaments/participant_manager.rb:20 lib/tournaments/partner_choice.rb:55 lib/tournaments/public_preview.rb:127 lib/tournaments/public_preview.rb:190 lib/tournaments/public_preview.rb:211 lib/tournaments/public_screen.rb:83 lib/tournaments/server_proposal_screen.rb:31 lib/tournaments/server_schedule_overview.rb:329 lib/tournaments/server_schedule_overview.rb:39 lib/tournaments/server_trial_hub.rb:33 lib/tournaments/tournament_invitation_screen.rb:13 lib/tournaments/tournament_invite_picker.rb:24 lib/tournaments/tournament_setup_editor.rb:120
 msgid "Back"
 msgstr "Wstecz"
 
@@ -9979,7 +9979,7 @@ msgstr "Przed rozgrywką pierwszego rozdania przekaż trzy karty w lewo. W kolej
 msgid "Before your first discard, read your hand with Up and Down. Think of numbered tiles as possible sequences, identical tiles as possible pungs, and one pair as your eventual pair. You do not select all four sets in the interface: sets left in your hand are recognised when you declare a win."
 msgstr ""
 
-#: games/categories.rb:699
+#: games/categories.rb:701
 msgid "Begin review without missing answers"
 msgstr "Rozpocznij ocenianie, pomijając brakujące odpowiedzi"
 
@@ -10430,7 +10430,7 @@ msgstr "Premie i Joker to oddzielne opcje"
 msgid "Bonuses: %{points}"
 msgstr "Premie: %{points}"
 
-#: games/categories.rb:1362
+#: games/categories.rb:1378
 msgid "Book"
 msgstr "Książka"
 
@@ -10455,7 +10455,7 @@ msgstr "Opóźnienie bota jest osobnym ustawieniem: zero nie dodaje celowej pauz
 msgid "Bot move delay"
 msgstr "Opóźnienie bota"
 
-#: games/base/options.rb:267
+#: games/base/options.rb:269
 msgid "Bot move delay cannot exceed thinking time."
 msgstr "Opóźnienie ruchu komputera nie może przekraczać czasu na myślenie."
 
@@ -10477,7 +10477,7 @@ msgstr "Opóźnienie ruchu bota daje krótką pauzę przed jego działaniem, aby
 msgid "Bot move delay lets the table pause briefly before a computer acts, so people can follow the play. Choose 0 to 5 seconds. Zero removes the deliberate pause; it does not disable the bot or change its playing strength. UNO and Makao start at one second, other games at zero."
 msgstr "Opóźnienie ruchu bota daje krótką pauzę przed jego działaniem, aby ludzie mogli śledzić rozgrywkę. Wybierz od 0 do 5 sekund. Zero usuwa celową pauzę, nie wyłącza bota ani nie zmienia jego umiejętności. W UNO i Makao początkowo jest jedna sekunda, w pozostałych grach zero."
 
-#: games/base/options.rb:262
+#: games/base/options.rb:264
 msgid "Bot move delay must be from 0 to 5 seconds."
 msgstr "Opóźnienie bota musi wynosić od 0 do 5 sekund."
 
@@ -10542,11 +10542,11 @@ msgstr ""
 msgid "Braille input"
 msgstr ""
 
-#: lib/mania_pisania/client.rb:400 lib/mania_pisania/client.rb:697
+#: lib/mania_pisania/client.rb:396 lib/mania_pisania/client.rb:720
 msgid "Braille is unavailable: %{reason}"
 msgstr "Brajl jest niedostępny: %{reason}"
 
-#: lib/mania_pisania/client.rb:364
+#: lib/mania_pisania/client.rb:360
 msgid "Braille table"
 msgstr "Tablica brajlowska"
 
@@ -10554,7 +10554,7 @@ msgstr "Tablica brajlowska"
 msgid "Braille typing"
 msgstr "Pisanie brajlem"
 
-#: lib/mania_pisania/practice.rb:334
+#: lib/mania_pisania/practice.rb:340
 msgid "Braille. "
 msgstr "Brajl. "
 
@@ -10562,11 +10562,11 @@ msgstr "Brajl. "
 msgid "Break"
 msgstr "Break"
 
-#: lib/audio_ball/client.rb:730
+#: lib/audio_ball/client.rb:733
 msgid "Break between points."
 msgstr "Przerwa między punktami."
 
-#: lib/audio_ball/client.rb:730
+#: lib/audio_ball/client.rb:733
 msgid "Break between sets."
 msgstr "Przerwa między setami."
 
@@ -10727,7 +10727,7 @@ msgstr "Układaj kostki domina w kilku pociągach, starając się pozbyć swoich
 msgid "Build words on a shared board and make use of bonus squares."
 msgstr "Układaj słowa na wspólnej planszy i wykorzystuj premie."
 
-#: games/categories.rb:1361
+#: games/categories.rb:1377
 msgid "Building"
 msgstr "Budowla"
 
@@ -11014,7 +11014,7 @@ msgstr "Spokojny (krótka analiza)"
 msgid "Calza: exact calls can recover a die"
 msgstr "Calza: trafna dokładna liczba odzyskuje kość"
 
-#: __app.rb:2697 __app.rb:2795 __app.rb:4111 games/krowa_support/client.rb:220 games/krowa_support/client.rb:387 games/krowa_support/leaderboards.rb:239 games/rummy_ui.rb:26 lib/audio_ball/settings.rb:24 lib/axel_pong/settings.rb:41 lib/darts/settings.rb:44 lib/deathmatch/map_editor/dialogs.rb:27 lib/deathmatch/map_editor/dialogs.rb:39 lib/deathmatch/map_editor/screen.rb:177 lib/deathmatch/preferences.rb:75 lib/deathmatch/settings.rb:267 lib/deathmatch/settings.rb:90 lib/game_option_editor.rb:74 lib/game_room_screens.rb:370 lib/game_room_ui.rb:78 lib/game_screen.rb:749 lib/game_screen.rb:798 lib/game_surfaces/billiards_surface.rb:406 lib/game_surfaces/word_board.rb:208 lib/krowa_word_proposals.rb:119 lib/mania_pisania/client.rb:374 lib/mania_pisania/client.rb:728 lib/mania_pisania/text_import_dialog.rb:18 lib/quiz_contributions/views.rb:145 lib/quiz_contributions/views.rb:166 lib/table_voice_screen.rb:201 lib/tournaments/draft_details_editor.rb:123 lib/tournaments/draft_details_editor.rb:35 lib/tournaments/draft_editor.rb:42 lib/tournaments/local_fixed_team_execution_details.rb:40 lib/tournaments/local_fixed_team_execution_details.rb:68 lib/tournaments/local_test_dialogs.rb:182 lib/tournaments/local_test_dialogs.rb:213 lib/tournaments/match_entry_screen.rb:386 lib/tournaments/public_preview.rb:104 lib/tournaments/publication_editor.rb:82 lib/tournaments/server_forfeit_screen.rb:183 lib/tournaments/server_forfeit_screen.rb:207 lib/tournaments/server_forfeit_screen.rb:217 lib/tournaments/server_forfeit_screen.rb:30 lib/tournaments/server_forfeit_screen.rb:62 lib/tournaments/server_forfeit_screen.rb:86 lib/tournaments/tournament_dates_editor.rb:75 lib/tournaments/tournament_setup_editor.rb:31
+#: __app.rb:2697 __app.rb:2795 __app.rb:4111 games/krowa_support/client.rb:220 games/krowa_support/client.rb:387 games/krowa_support/leaderboards.rb:239 games/rummy_ui.rb:26 lib/audio_ball/settings.rb:24 lib/axel_pong/settings.rb:41 lib/darts/settings.rb:44 lib/deathmatch/map_editor/dialogs.rb:27 lib/deathmatch/map_editor/dialogs.rb:39 lib/deathmatch/map_editor/screen.rb:177 lib/deathmatch/preferences.rb:75 lib/deathmatch/settings.rb:267 lib/deathmatch/settings.rb:90 lib/game_option_editor.rb:74 lib/game_room_screens.rb:370 lib/game_room_ui.rb:78 lib/game_screen.rb:749 lib/game_screen.rb:798 lib/game_surfaces/billiards_surface.rb:406 lib/game_surfaces/word_board.rb:208 lib/krowa_word_proposals.rb:119 lib/mania_pisania/client.rb:370 lib/mania_pisania/client.rb:751 lib/mania_pisania/text_import_dialog.rb:18 lib/quiz_contributions/views.rb:145 lib/quiz_contributions/views.rb:166 lib/table_voice_screen.rb:201 lib/tournaments/draft_details_editor.rb:123 lib/tournaments/draft_details_editor.rb:35 lib/tournaments/draft_editor.rb:42 lib/tournaments/local_fixed_team_execution_details.rb:40 lib/tournaments/local_fixed_team_execution_details.rb:68 lib/tournaments/local_test_dialogs.rb:182 lib/tournaments/local_test_dialogs.rb:213 lib/tournaments/match_entry_screen.rb:386 lib/tournaments/public_preview.rb:104 lib/tournaments/publication_editor.rb:82 lib/tournaments/server_forfeit_screen.rb:183 lib/tournaments/server_forfeit_screen.rb:207 lib/tournaments/server_forfeit_screen.rb:217 lib/tournaments/server_forfeit_screen.rb:30 lib/tournaments/server_forfeit_screen.rb:62 lib/tournaments/server_forfeit_screen.rb:86 lib/tournaments/tournament_dates_editor.rb:75 lib/tournaments/tournament_setup_editor.rb:31
 msgid "Cancel"
 msgstr "Anuluj"
 
@@ -11042,7 +11042,7 @@ msgstr "Anulować zaproszenie dla %{old} i zaprosić %{new}?"
 msgid "Cancel the prepared melds before saving the game."
 msgstr "Przed zapisaniem partii anuluj przygotowane układy."
 
-#: games/categories.rb:706 games/categories.rb:719
+#: games/categories.rb:708 games/categories.rb:721
 msgid "Cancel the round"
 msgstr "Anuluj rundę"
 
@@ -11085,11 +11085,11 @@ msgstr "Nie można otworzyć tego pliku tła. Wybierz obsługiwany plik audio lu
 msgid "Cannot play survival music."
 msgstr "Nie można odtworzyć muzyki Przetrwania."
 
-#: lib/tournaments/server_schedule_overview.rb:121 lib/tournaments/server_workspace.rb:797
+#: lib/tournaments/server_schedule_overview.rb:123 lib/tournaments/server_workspace.rb:797
 msgid "Cannot start: %{count} participants registered; at least %{minimum} are required."
 msgstr "Nie można rozpocząć: zapisano %{count} uczestników, a potrzeba co najmniej %{minimum}."
 
-#: lib/tournaments/server_schedule_overview.rb:119 lib/tournaments/server_workspace.rb:803
+#: lib/tournaments/server_schedule_overview.rb:121 lib/tournaments/server_workspace.rb:803
 msgid "Cannot start: unpaired participants: %{count}. An even number is required."
 msgstr "Nie można rozpocząć: bez pary pozostaje %{count} uczestników. Ich liczba musi być parzysta."
 
@@ -11475,7 +11475,7 @@ msgstr "Kategorie (każda w osobnym wierszu)"
 msgid "Categories (one per line, optional)"
 msgstr "Kategorie (po jednej w wierszu, opcjonalnie)"
 
-#: games/categories.rb:211
+#: games/categories.rb:213
 msgid "Categories shown in each round"
 msgstr "Liczba kategorii wyświetlanych w każdej rundzie"
 
@@ -11502,7 +11502,7 @@ msgstr "Nazwa kategorii"
 msgid "Category names in Dice General, Yahtzee and Balut now follow the current interface language, including after changing it without restarting Power Games."
 msgstr "Nazwy kategorii w Kościanym Generale, Yahtzee i Balucie są wyświetlane w aktualnym języku interfejsu, także po jego zmianie bez ponownego uruchamiania Power Games."
 
-#: games/categories.rb:1195
+#: games/categories.rb:1199
 msgid "Category pool"
 msgstr "Pula kategorii"
 
@@ -11679,11 +11679,11 @@ msgstr "Głos postaci: Żołnierz"
 msgid "Character voices"
 msgstr "Głosy postaci"
 
-#: games/mahjong_support/tile_labels.rb:14 lib/mania_pisania/client.rb:372
+#: games/mahjong_support/tile_labels.rb:14 lib/mania_pisania/client.rb:368
 msgid "Characters"
 msgstr "Znaki"
 
-#: lib/mania_pisania/client.rb:372
+#: lib/mania_pisania/client.rb:368
 msgid "Characters and words"
 msgstr "Znaki i słowa"
 
@@ -11948,7 +11948,7 @@ msgstr "Sprawdzanie uczestników stołu"
 msgid "Checking tournament match"
 msgstr "Sprawdzanie meczu turniejowego"
 
-#: lib/mania_pisania/client.rb:441
+#: lib/mania_pisania/client.rb:437
 msgid "Checking your Survival record"
 msgstr "Sprawdzanie rekordu w Przetrwaniu"
 
@@ -11970,7 +11970,7 @@ msgctxt "categories"
 msgid "Cheese or dairy product"
 msgstr "Ser lub produkt mleczny"
 
-#: games/categories.rb:1365
+#: games/categories.rb:1381
 msgid "Chemical element"
 msgstr "Pierwiastek chemiczny"
 
@@ -12130,7 +12130,7 @@ msgstr "Przed utworzeniem planu spotkań wybierz Tak albo Nie dla meczów rewan�
 msgid "Choose a 9 by 9, 13 by 13 or 19 by 19 board. Chinese-style area counts living stones plus surrounded empty points. Territory counts surrounded empty points plus captured and agreed dead opposing stones. White receives the selected komi. Atari Go ends at the first capture; two passes without a capture draw. All variants use positional superko: a placement may not recreate any earlier complete board position. Territory mode uses agreed dead groups and neutral seki regions, not automatic Japanese life-and-death adjudication. No automatic bent-four ruling or referee is implemented."
 msgstr "Wybierz planszę 9 na 9, 13 na 13 lub 19 na 19. Liczenie obszaru w stylu chińskim dodaje żywe kamienie do otoczonych pustych punktów. Liczenie terytorium dodaje do pustych punktów jeńców oraz uzgodnione martwe kamienie przeciwnika. Białe dostają wybrane komi. W Atari Go wygrywa pierwsze zbicie, a dwa pasy bez zbicia dają remis. We wszystkich odmianach obowiązuje pozycyjne superko: nie wolno odtworzyć wcześniejszego układu całej planszy. Tryb terytorialny wymaga uzgodnienia martwych grup i neutralnego seki; nie rozstrzyga automatycznie japońskich wyjątków życia i śmierci, na przykład zgiętej czwórki w rogu."
 
-#: lib/mania_pisania/client.rb:723
+#: lib/mania_pisania/client.rb:746
 msgid "Choose a Liblouis table: .ctb, .utb, .tbl or .uti."
 msgstr "Wybierz tablicę Liblouis: .ctb, .utb, .tbl lub .uti."
 
@@ -12249,7 +12249,7 @@ msgstr ""
 msgid "Choose a local tournament test or the separate server test. The server test shares publications and registrations; match execution is not shared yet."
 msgstr "Wybierz lokalny test turniejów albo osobny test serwerowy. Test serwerowy udostępnia publikacje i zapisy; rozgrywanie meczów nie jest jeszcze współdzielone."
 
-#: lib/tournaments/server_schedule_overview.rb:183
+#: lib/tournaments/server_schedule_overview.rb:185
 msgid "Choose a match and press Enter to play. Results are recorded automatically."
 msgstr "Wybierz mecz i naciśnij Enter, aby zagrać. Wyniki zapisują się automatycznie."
 
@@ -13259,7 +13259,7 @@ msgstr "Przy zakończonym meczu turniejowym widać też wynik samej gry, jeśli 
 msgid "Completed translations of history and replay library labels in Polish, Czech, Spanish and Russian."
 msgstr "Uzupełniono tłumaczenia nazw i poleceń w bibliotece historii i powtórek na język polski, czeski, hiszpański i rosyjski."
 
-#: lib/tournaments/public_text.rb:47 lib/tournaments/server_schedule_overview.rb:179
+#: lib/tournaments/public_text.rb:47 lib/tournaments/server_schedule_overview.rb:181
 msgid "Completed — all required matches have been resolved"
 msgstr "Zakończony — rozstrzygnięto wszystkie wymagane mecze"
 
@@ -13388,7 +13388,7 @@ msgstr "Konflikt: publikacja nie została potwierdzona. Ten formularz nie może 
 msgid "Conflicting local test operations were found. Check the operations list; do not send again."
 msgstr "Znaleziono sprzeczne operacje lokalnego testu. Sprawdź listę operacji; nie wysyłaj ponownie."
 
-#: lib/tournaments/server_schedule_overview.rb:335
+#: lib/tournaments/server_schedule_overview.rb:354
 msgid "Conflicting match results were recorded. The first complete result remains in effect."
 msgstr "Zapisano sprzeczne wyniki meczu. Obowiązuje pierwszy kompletny wynik."
 
@@ -13625,7 +13625,7 @@ msgstr "Nie udało się otworzyć README."
 msgid "Could not prepare braille tables: %{reason}"
 msgstr "Nie można przygotować tablic brajlowskich: %{reason}"
 
-#: lib/mania_pisania/client.rb:343 lib/mania_pisania/client.rb:99
+#: lib/mania_pisania/client.rb:339 lib/mania_pisania/client.rb:94
 msgid "Could not prepare the typing save: %{reason}"
 msgstr "Nie udało się przygotować zapisu pisania: %{reason}"
 
@@ -13637,7 +13637,7 @@ msgstr "Nie udało się opublikować wyniku dziennej krowy."
 msgid "Could not publish the Word Tower result."
 msgstr "Nie udało się opublikować wyniku Wieży."
 
-#: games/krowa_support/leaderboards.rb:108 lib/mania_pisania/client.rb:473
+#: games/krowa_support/leaderboards.rb:108 lib/mania_pisania/client.rb:469
 msgid "Could not publish the result."
 msgstr "Nie udało się opublikować wyniku."
 
@@ -13676,11 +13676,11 @@ msgstr "Nie udało się zapisać zmian we własnym słowniku."
 msgid "Could not save the local gallery or dictionary."
 msgstr "Nie udało się zapisać lokalnej galerii lub słownika."
 
-#: lib/mania_pisania/client.rb:691 lib/mania_pisania/text_library_dialog.rb:50
+#: lib/mania_pisania/client.rb:714 lib/mania_pisania/text_library_dialog.rb:50
 msgid "Could not save typing progress: %{reason}"
 msgstr "Nie udało się zapisać postępu: %{reason}"
 
-#: lib/mania_pisania/client.rb:402 lib/mania_pisania/settings.rb:32
+#: lib/mania_pisania/client.rb:398 lib/mania_pisania/settings.rb:32
 msgid "Could not save typing settings."
 msgstr "Nie udało się zapisać ustawień pisania."
 
@@ -13784,7 +13784,7 @@ msgstr "W Państwach-miastach domyślnie gramy teraz do 50 punktów. Dźwięki s
 msgid "Countries and Cities now offers 86 categories across three difficulty levels. You can also choose your own set of categories. Thanks to Peterman for suggesting a category!"
 msgstr "W Państwach-miastach do wyboru jest teraz 86 kategorii na trzech poziomach trudności. Możesz też ułożyć własny zestaw kategorii. Dziękujemy Petermanowi za propozycję kategorii!"
 
-#: games/categories.rb:111
+#: games/categories.rb:113
 msgid "Countries and cities"
 msgstr "Państwa-miasta"
 
@@ -14320,11 +14320,11 @@ msgstr ""
 msgid "Current value: %{count} %{unit}."
 msgstr "Obecna liczba: %{count} %{unit}."
 
-#: games/categories.rb:1199
+#: games/categories.rb:1203
 msgid "Custom"
 msgstr "Własna"
 
-#: games/categories.rb:1204
+#: games/categories.rb:1208
 msgid "Custom categories"
 msgstr "Własne kategorie"
 
@@ -15448,7 +15448,7 @@ msgstr "Czy chcesz opuścić stół? Stół zostanie zamknięty dla wszystkich."
 msgid "Do you want to leave your current table and join the invited table?"
 msgstr "Czy chcesz opuścić obecny stół i dołączyć do stołu z zaproszenia?"
 
-#: lib/tournaments/server_schedule_overview.rb:31
+#: lib/tournaments/server_schedule_overview.rb:32
 msgid "Do you want to play this match?"
 msgstr "Czy chcesz rozegrać ten mecz?"
 
@@ -15523,7 +15523,7 @@ msgstr "Dora: %{count}, osobno od yaku."
 msgid "Dots"
 msgstr "Kółka"
 
-#: lib/mania_pisania/practice.rb:305
+#: lib/mania_pisania/practice.rb:311
 msgid "Dots: %{dots}."
 msgstr "Punkty: %{dots}."
 
@@ -15669,7 +15669,7 @@ msgstr "Szkic: %{name}; gra: %{game}"
 msgid "Dragon pung or kong: %{tile}"
 msgstr "Pung lub kong smoków — %{tile}"
 
-#: lib/tournaments/local_fixed_team_execution_screen.rb:541 lib/tournaments/local_individual_execution_screen.rb:20 lib/tournaments/local_tournament_overview.rb:109 lib/tournaments/server_schedule_overview.rb:401
+#: lib/tournaments/local_fixed_team_execution_screen.rb:541 lib/tournaments/local_individual_execution_screen.rb:20 lib/tournaments/local_tournament_overview.rb:109 lib/tournaments/server_schedule_overview.rb:426
 msgid "Draw"
 msgstr "Remis"
 
@@ -15817,7 +15817,7 @@ msgstr "Dobieranie za karę i kolejki do odstania"
 msgid "Drawing, ordered melds and the first meld"
 msgstr "Dobieranie, kolejność kart i pierwsze wyłożenie"
 
-#: games/categories.rb:1366
+#: games/categories.rb:1382
 msgid "Drink"
 msgstr "Napój"
 
@@ -16327,11 +16327,11 @@ msgstr "Łatwa pula ma 29 kategorii. Średnia obejmuje wszystkie z łatwej puli 
 msgid "Easy has nine categories, including country, city, first name and animal. Medium expands the pool to eighteen, adding drinks, tools and famous athletes, among others. Hard has twenty-seven categories, including rivers, famous actors and famous writers."
 msgstr "Łatwa pula zawiera dziewięć kategorii, między innymi państwo, miasto, imię i zwierzę. Średnia rozszerza ją do osiemnastu kategorii, dodając na przykład napoje, narzędzia i znanych sportowców. Trudna ma dwadzieścia siedem kategorii, w tym rzeki, znanych aktorów i znanych pisarzy."
 
-#: games/categories.rb:1189
+#: games/categories.rb:1193
 msgid "Easy, 29 categories"
 msgstr "Łatwa, 29 kategorii"
 
-#: games/categories.rb:1189
+#: games/categories.rb:1193
 msgid "Easy, 9 categories"
 msgstr "Łatwa, 9 kategorii"
 
@@ -16517,7 +16517,7 @@ msgstr "Data końca (RRRR-MM-DD; pusta oznacza datę początku)"
 msgid "End each turn by choosing one unused category. The list shows the points you would receive, including zero when the dice do not satisfy that category. Once used, a category cannot be changed or used again in that match. After everyone fills the sheet, the highest total wins, or the selected next match starts. Tied highest totals share the result."
 msgstr "Każdą turę kończysz wyborem jednej niewykorzystanej kategorii. Lista pokazuje punkty możliwe do zapisania, także zero, jeśli kości nie spełniają warunku kategorii. Raz użytej kategorii nie można poprawić ani użyć ponownie w tym meczu. Gdy wszyscy wypełnią tabelę, wygrywa najwyższa suma albo zaczyna się kolejny ustawiony mecz. Równe najwyższe wyniki oznaczają remis."
 
-#: games/mania_pisania.rb:303
+#: games/mania_pisania.rb:314
 msgid "End match"
 msgstr "Zakończ mecz"
 
@@ -16647,7 +16647,7 @@ msgstr "Wody przeciwnika. %{turn}"
 msgid "Enemy waters. Choose a square and press Enter."
 msgstr "Wody przeciwnika. Wybierz pole i naciśnij Enter."
 
-#: content/languages.rb:7 games/categories.rb:204 games/categories.rb:272 games/mania_pisania.rb:73
+#: content/languages.rb:7 games/categories.rb:206 games/categories.rb:274 games/mania_pisania.rb:73
 msgid "English"
 msgstr "Angielski"
 
@@ -16849,7 +16849,7 @@ msgstr "Wpisz kwotę od %{minimum} do %{maximum} lub naciśnij A, aby zagrać va
 msgid "Enter answer %{letter}."
 msgstr "Wpisz odpowiedź %{letter}."
 
-#: games/categories.rb:689
+#: games/categories.rb:691
 msgid "Enter confirms the assessment."
 msgstr "Enter zatwierdza ocenę."
 
@@ -17217,7 +17217,7 @@ msgstr "Erase EOF"
 msgid "Ernakulam Junction"
 msgstr "Węzeł kolejowy Ernakulam"
 
-#: lib/mania_pisania/practice.rb:315
+#: lib/mania_pisania/practice.rb:321
 msgid "Errors: %{count} of 5."
 msgstr "Błędy: %{count} z 5."
 
@@ -17462,7 +17462,7 @@ msgstr "Każdy otrzymuje 13 kart. W każdym kolorze najwyższy jest as, po nim k
 msgid "Everyone receives the same number of cards from one deck. If necessary, a few of the lowest cards are removed so the deal is even. The first dealer is chosen at random; dealing then passes to the next player each round."
 msgstr "Każdy otrzymuje tyle samo kart z jednej talii. Jeżeli nie da się jej rozdać po równo, gra usuwa kilka najniższych kart. Pierwszy rozdający jest losowany, a w kolejnych rundach rozdaje następna osoba."
 
-#: lib/tournaments/server_schedule_overview.rb:400
+#: lib/tournaments/server_schedule_overview.rb:425
 msgid "Everyone receives zero tournament points."
 msgstr "Wszyscy otrzymują 0 punktów turniejowych."
 
@@ -17763,11 +17763,11 @@ msgstr "Średnio!"
 msgid "Falling pieces and lines of four"
 msgstr "Spadające pionki i linie czterech"
 
-#: games/categories.rb:1368
+#: games/categories.rb:1384
 msgid "Famous actor"
 msgstr "Znany aktor"
 
-#: games/categories.rb:1367
+#: games/categories.rb:1383
 msgid "Famous athlete"
 msgstr "Znany sportowiec"
 
@@ -17781,11 +17781,11 @@ msgctxt "categories"
 msgid "Famous male athlete"
 msgstr "Znany sportowiec"
 
-#: games/categories.rb:1359
+#: games/categories.rb:1375
 msgid "Famous person"
 msgstr "Znana osoba"
 
-#: games/categories.rb:1369
+#: games/categories.rb:1385
 msgid "Famous writer"
 msgstr "Znany pisarz"
 
@@ -18013,11 +18013,11 @@ msgstr ""
 msgid "Finding the sides by sound"
 msgstr "Jak usłyszeć krawędzie boiska"
 
-#: lib/tournaments/server_schedule_overview.rb:62
+#: lib/tournaments/server_schedule_overview.rb:63
 msgid "Finish all matches in this phase before preparing the next one."
 msgstr "Zakończ wszystkie mecze tej fazy, zanim przygotujesz następną."
 
-#: games/categories.rb:618
+#: games/categories.rb:620
 msgid "Finish answering"
 msgstr "Zakończ odpowiadanie"
 
@@ -18053,7 +18053,7 @@ msgstr "Najpierw zakończ albo wyczyść przygotowany pakiet."
 msgid "Finish practice"
 msgstr "Zakończ trening"
 
-#: games/categories.rb:688 lib/game_surfaces/review_surface.rb:103
+#: games/categories.rb:690 lib/game_surfaces/review_surface.rb:103
 msgid "Finish review"
 msgstr "Zakończ ocenę"
 
@@ -18650,7 +18650,7 @@ msgstr "Księgi zakazane"
 msgid "Forest edge"
 msgstr "Skraj lasu"
 
-#: lib/tournaments/server_forfeit_screen.rb:119 lib/tournaments/server_forfeit_screen.rb:199 lib/tournaments/server_schedule_overview.rb:393 lib/tournaments/server_schedule_overview.rb:407
+#: lib/tournaments/server_forfeit_screen.rb:119 lib/tournaments/server_forfeit_screen.rb:199 lib/tournaments/server_schedule_overview.rb:417 lib/tournaments/server_schedule_overview.rb:432
 msgid "Forfeit"
 msgstr "Walkower"
 
@@ -19047,11 +19047,11 @@ msgstr "Aktualizacje gry i pokoju są odbierane również podczas naciskania kla
 msgid "Game announcements and sounds also reach you while another window covers the game. This includes the waiting room: participants joining and leaving, the start of a game and the table closing."
 msgstr "Komunikaty i dźwięki z takiej partii docierają także wtedy, gdy jej okno jest przykryte. Dotyczy to również poczekalni: dołączania i wychodzenia uczestników, rozpoczęcia rozgrywki oraz zamknięcia stołu."
 
-#: games/base/options.rb:382
+#: games/base/options.rb:384
 msgid "Game content language"
 msgstr "Język zawartości gry"
 
-#: games/base/options.rb:391
+#: games/base/options.rb:393
 msgid "Game content set"
 msgstr "Zestaw zawartości gry"
 
@@ -19110,7 +19110,7 @@ msgstr "Gra zakończona."
 msgid "Game over. The word was not guessed."
 msgstr "Gra zakończona. Nie odgadnięto słowa."
 
-#: games/duck_racing_support/challenge_presentation.rb:177 games/duck_racing_support/challenge_presentation.rb:319 lib/audio_ball/client.rb:726 lib/axel_pong/client.rb:580 lib/participant_menu.rb:103 lib/participant_menu.rb:105 lib/table_activity_repository.rb:288
+#: games/duck_racing_support/challenge_presentation.rb:177 games/duck_racing_support/challenge_presentation.rb:319 lib/audio_ball/client.rb:729 lib/axel_pong/client.rb:580 lib/participant_menu.rb:103 lib/participant_menu.rb:105 lib/table_activity_repository.rb:288
 msgid "Game paused."
 msgstr "Gra zatrzymana."
 
@@ -19142,7 +19142,7 @@ msgstr "Zasady gry"
 msgid "Game rules now have navigable headings and a table of contents. H and Shift+H move between headings, K and Shift+K between links, and Enter on a contents link opens its chapter."
 msgstr "Zasady gier mają teraz nagłówki i spis treści, po których można się poruszać. H i Shift+H przechodzą między nagłówkami, K i Shift+K między odnośnikami, a Enter na pozycji spisu treści otwiera wybrany rozdział."
 
-#: lib/tournaments/server_schedule_overview.rb:416
+#: lib/tournaments/server_schedule_overview.rb:441
 msgid "Game score: %{score}"
 msgstr "Wynik gry: %{score}"
 
@@ -19449,7 +19449,7 @@ msgstr "Zielony smok"
 msgid "Green light"
 msgstr "Zielone światło"
 
-#: lib/tournaments/local_tournament_overview.rb:102 lib/tournaments/local_tournament_overview.rb:132 lib/tournaments/local_tournament_overview.rb:78 lib/tournaments/server_schedule_overview.rb:238
+#: lib/tournaments/local_tournament_overview.rb:102 lib/tournaments/local_tournament_overview.rb:132 lib/tournaments/local_tournament_overview.rb:78 lib/tournaments/server_schedule_overview.rb:240
 msgid "Group"
 msgstr "Grupa"
 
@@ -19477,7 +19477,7 @@ msgstr "Mecze grupowe w toku"
 msgid "Group placing tie requires resolution before cross-group pairing"
 msgstr "Przed ułożeniem par między grupami trzeba rozstrzygnąć remis miejsc w grupie"
 
-#: lib/tournaments/server_schedule_overview.rb:63
+#: lib/tournaments/server_schedule_overview.rb:64
 msgid "Group qualification is tied. No participants were advanced automatically."
 msgstr "Awans z grup jest nierozstrzygnięty. Żaden uczestnik nie awansował automatycznie."
 
@@ -19709,15 +19709,15 @@ msgstr "Liczba rozdań albo minut między podniesieniami ciemnych"
 msgid "Hard"
 msgstr "Trudny"
 
-#: games/categories.rb:1193
+#: games/categories.rb:1197
 msgid "Hard, 27 categories"
 msgstr "Trudna, 27 kategorii"
 
-#: games/categories.rb:1192
+#: games/categories.rb:1196
 msgid "Hard, 28 categories"
 msgstr "Trudna, 28 kategorii"
 
-#: games/categories.rb:1191
+#: games/categories.rb:1195
 msgid "Hard, 86 categories"
 msgstr "Trudna, 86 kategorii"
 
@@ -20169,7 +20169,7 @@ msgstr "Identyczne odpowiedzi w tej samej kategorii są grupowane. Sędzia decyd
 msgid "Identical answers in the same category are grouped. The judge, not the program, decides whether a single answer is unique, partially correct or incorrect, and whether an identical group is accepted or incorrect."
 msgstr "Identyczne odpowiedzi w tej samej kategorii są grupowane. To sędzia, a nie program, decyduje, czy pojedyncza odpowiedź jest unikalna, częściowo poprawna czy niepoprawna oraz czy grupa identycznych odpowiedzi jest uznana czy niepoprawna."
 
-#: games/categories.rb:684
+#: games/categories.rb:686
 msgid "Identical, 1 point"
 msgstr "Identyczna, 1 punkt"
 
@@ -21131,7 +21131,7 @@ msgstr "Błędna odpowiedź."
 msgid "Incorrect word."
 msgstr "Błędne słowo."
 
-#: games/categories.rb:685
+#: games/categories.rb:687
 msgid "Incorrect, 0 points"
 msgstr "Niepoprawna, 0 punktów"
 
@@ -21223,7 +21223,7 @@ msgstr "Plansza indonezyjska"
 msgid "Inferno"
 msgstr "Inferno"
 
-#: __app.rb:1754 lib/tournaments/server_schedule_overview.rb:20
+#: __app.rb:1754 lib/tournaments/server_schedule_overview.rb:21
 msgid "Information"
 msgstr "Informacje"
 
@@ -21378,7 +21378,7 @@ msgstr "Nieprawidłowy blok słownika."
 msgid "Invalid word offers six policies. Choose whether an invalid submission lets you correct the move or ends your turn, and whether it costs zero, 5 or 10 points. The default is correction without a penalty. One submitted attempt incurs at most one penalty, even if several words are invalid. The draft returns to the rack and does not use any board bonuses."
 msgstr "Ustawienie niepoprawnego słowa daje sześć możliwości. Wybierasz, czy odrzucenie pozwala poprawić ruch, czy kończy turę, oraz czy kosztuje zero, 5 lub 10 punktów. Domyślnie można poprawiać bez kary. Jedna zatwierdzona próba nalicza najwyżej jedną karę, nawet jeśli kilka słów jest błędnych. Szkic wraca na stojak i nie zużywa premii planszy."
 
-#: games/categories.rb:1364
+#: games/categories.rb:1380
 msgid "Invention"
 msgstr "Wynalazek"
 
@@ -21643,7 +21643,7 @@ msgstr "Jokery"
 msgid "Judge"
 msgstr "Sędzia"
 
-#: games/categories.rb:189
+#: games/categories.rb:191
 msgid "Judge mode"
 msgstr "Tryb sędziowania"
 
@@ -21839,7 +21839,7 @@ msgstr "Skróty klawiszowe"
 msgid "Keyboard turning"
 msgstr "Obracanie klawiaturą"
 
-#: lib/mania_pisania/practice.rb:334
+#: lib/mania_pisania/practice.rb:340
 msgid "Keyboard. "
 msgstr "Klawiatura. "
 
@@ -22550,11 +22550,11 @@ msgstr "Lotnisko Koszyce"
 msgid "Letisko Sliač"
 msgstr "Lotnisko Sliač"
 
-#: games/categories.rb:1406
+#: games/categories.rb:1422
 msgid "Letter %{letter}; judge: %{judge}."
 msgstr "Litera %{letter}; sędzia: %{judge}."
 
-#: games/categories.rb:1392
+#: games/categories.rb:1408
 msgid "Letter %{letter}; judge: %{judge}; %{status}."
 msgstr "Litera %{letter}; sędzia: %{judge}; %{status}."
 
@@ -22843,7 +22843,7 @@ msgstr "Komunikaty lobby"
 msgid "Lobby messages"
 msgstr "Komunikaty lobby"
 
-#: lib/mania_pisania/client.rb:361 lib/mania_pisania/client.rb:363
+#: lib/mania_pisania/client.rb:357 lib/mania_pisania/client.rb:359
 msgid "Local Liblouis table"
 msgstr "Lokalna tablica Liblouis"
 
@@ -22940,7 +22940,7 @@ msgstr "Testy lokalne wymagają czasu systemowego tego komputera, a nie strefy c
 msgid "Local text"
 msgstr "Tekst lokalny"
 
-#: lib/mania_pisania/client.rb:356 lib/mania_pisania/option_fields.rb:22
+#: lib/mania_pisania/client.rb:352 lib/mania_pisania/option_fields.rb:22
 msgid "Local texts and progress"
 msgstr "Lokalne teksty i postęp"
 
@@ -23012,7 +23012,7 @@ msgstr "Tracisz %{count} piór."
 msgid "Loses by forfeit"
 msgstr "Przegrywa walkowerem"
 
-#: games/roulette.rb:438
+#: games/roulette.rb:439
 msgid "Loss for %{player}: %{amount}."
 msgstr "Strata gracza %{player}: %{amount}."
 
@@ -23056,7 +23056,7 @@ msgid "Luxury tax"
 msgstr "Podatek od luksusu"
 
 #. Use a familiar adverb, not a possible category answer.
-#: games/categories.rb:1142
+#: games/categories.rb:1146
 msgctxt "drawn letter cue"
 msgid "M as in more"
 msgstr "M jak może"
@@ -23676,11 +23676,11 @@ msgstr "Wygrane mecze: %{count}"
 
 #: lib/tournaments/server_schedule_overview.rb:179
 msgid "Matches — %{phase}"
-msgstr "Spotkania — %{phase}"
+msgstr "Mecze — %{phase}"
 
-#: lib/tournaments/server_schedule_overview.rb:205
+#: lib/tournaments/server_schedule_overview.rb:207
 msgid "Matches — %{phase}; completed: %{done}/%{total}"
-msgstr "Spotkania — %{phase}; zakończone: %{done}/%{total}"
+msgstr "Mecze — %{phase}; zakończone: %{done}/%{total}"
 
 #: lib/tournaments/local_tournament_overview.rb:16
 msgid "Matches, groups and standings"
@@ -23777,15 +23777,15 @@ msgstr "Średniowieczny blef: utrata jednej losowej karty"
 msgid "Medium"
 msgstr "Średni"
 
-#: games/categories.rb:1193
+#: games/categories.rb:1197
 msgid "Medium, 18 categories"
 msgstr "Średnia, 18 kategorii"
 
-#: games/categories.rb:1192
+#: games/categories.rb:1196
 msgid "Medium, 29 categories"
 msgstr "Średnia, 29 kategorii"
 
-#: games/categories.rb:1191
+#: games/categories.rb:1195
 msgid "Medium, 58 categories"
 msgstr "Średnia, 58 kategorii"
 
@@ -24369,7 +24369,7 @@ msgstr "Muzyka i efekty są domyślnie wyłączone, mają osobne suwaki głośno
 msgid "Music group"
 msgstr "Zespół muzyczny"
 
-#: games/krowa_support/client.rb:216 lib/mania_pisania/client.rb:371
+#: games/krowa_support/client.rb:216 lib/mania_pisania/client.rb:367
 msgid "Music volume"
 msgstr "Głośność muzyki"
 
@@ -24442,7 +24442,7 @@ msgctxt "categories"
 msgid "Mythological deity"
 msgstr "Bóstwo mitologiczne"
 
-#: games/categories.rb:1143
+#: games/categories.rb:1147
 msgctxt "drawn letter cue"
 msgid "N as in never"
 msgstr "N jak nigdy"
@@ -24466,7 +24466,7 @@ msgstr "N: zacznij nowy układ w szkicu."
 msgid "Nackgammon"
 msgstr "Nackgammon"
 
-#: games/categories.rb:1354
+#: games/categories.rb:1370
 msgid "Name"
 msgstr "Imię"
 
@@ -24550,7 +24550,7 @@ msgstr "Nowa mapa"
 msgid "New matches can only start during the tournament's playing hours."
 msgstr "Nowe mecze można rozpoczynać tylko w godzinach rozgrywek turnieju."
 
-#: lib/mania_pisania/client.rb:455
+#: lib/mania_pisania/client.rb:451
 msgid "New personal Survival record of %{score} points. Publish it on the leaderboard?"
 msgstr "Nowy rekord w Przetrwaniu to %{score} pkt. Czy opublikować wynik w rankingu?"
 
@@ -24650,7 +24650,7 @@ msgstr "Następna strona"
 msgid "Next point"
 msgstr "Następny punkt"
 
-#: games/mania_pisania.rb:302
+#: games/mania_pisania.rb:313
 msgid "Next round"
 msgstr "Następna runda"
 
@@ -25383,7 +25383,7 @@ msgctxt "categories"
 msgid "Non-alcoholic drink"
 msgstr "Napój bezalkoholowy"
 
-#: __app.rb:4083 lib/game_option_values.rb:105 lib/game_room_screens.rb:528 lib/mania_pisania/client.rb:372
+#: __app.rb:4083 lib/game_option_values.rb:105 lib/game_room_screens.rb:528 lib/mania_pisania/client.rb:368
 msgid "None"
 msgstr "Brak"
 
@@ -25501,6 +25501,10 @@ msgstr "Za mało kontaktów z bandami przed drugą bilą obiektową."
 #: lib/tournaments/local_dispatch_screen.rb:17 lib/tournaments/local_dispatch_screen.rb:19
 msgid "Not now"
 msgstr "Nie teraz"
+
+#: lib/tournaments/server_schedule_overview.rb:311
+msgid "Not played. No points were awarded for this pairing."
+msgstr "Meczu nie rozegrano. W tej rywalizacji nikomu nie przyznano punktów."
 
 #: lib/tournaments/public_text.rb:113
 msgid "Not set"
@@ -26056,7 +26060,7 @@ msgstr "Tę czynność może wykonać tylko koordynator meczu."
 msgid "Only the organizer can do this."
 msgstr "Może to zrobić tylko organizator."
 
-#: lib/mania_pisania/client.rb:317
+#: lib/mania_pisania/client.rb:313
 msgid "Only the solo player can save their private typing progress."
 msgstr "Tylko gracz solo może zapisać swój prywatny postęp pisania."
 
@@ -26084,7 +26088,7 @@ msgstr ""
 msgid "Only the tricks promised beyond the first six earn contract points. If you make your contract, they are worth:"
 msgstr "Punkty za kontrakt otrzymujesz za obiecane lewy ponad pierwszych sześć. Jeśli para wypełni kontrakt, każda z nich daje:"
 
-#: __app.rb:2035 games/krowa_support/leaderboards.rb:332 games/krowa_support/leaderboards.rb:43 lib/darts/rankings/screen.rb:42 lib/game_room_screens.rb:111 lib/game_room_screens.rb:747 lib/game_statistics_screen.rb:18 lib/mania_pisania/client.rb:728 lib/mania_pisania/survival_rankings_screen.rb:31 lib/quiz_contributions/views.rb:144 lib/recordings/ui.rb:242 lib/recordings/ui.rb:45 lib/sports_rankings/screen.rb:59
+#: __app.rb:2035 games/krowa_support/leaderboards.rb:332 games/krowa_support/leaderboards.rb:43 lib/darts/rankings/screen.rb:42 lib/game_room_screens.rb:111 lib/game_room_screens.rb:747 lib/game_statistics_screen.rb:18 lib/mania_pisania/client.rb:751 lib/mania_pisania/survival_rankings_screen.rb:31 lib/quiz_contributions/views.rb:144 lib/recordings/ui.rb:242 lib/recordings/ui.rb:45 lib/sports_rankings/screen.rb:59
 msgid "Open"
 msgstr "Otwórz"
 
@@ -26637,7 +26641,7 @@ msgstr "Palifico. Jedynki nie zastępują innych oczek."
 msgid "Paper"
 msgstr "Papier"
 
-#: games/categories.rb:683
+#: games/categories.rb:685
 msgid "Partially correct, 1 point"
 msgstr "Częściowo poprawna, 1 punkt"
 
@@ -27133,7 +27137,7 @@ msgstr "Plan zaakceptowany. Otwórz Stałe ekipy — wykonanie lokalne, aby spra
 msgid "Plan accepted. Open Individual matches — local execution to check its matches."
 msgstr "Plan zaakceptowany. Otwórz Mecze indywidualne — wykonanie lokalne, aby sprawdzić jego mecze."
 
-#: lib/tournaments/local_fixed_team_plan_screen.rb:190 lib/tournaments/local_organizer_decision_screen.rb:55 lib/tournaments/local_organizer_decision_screen.rb:83 lib/tournaments/local_tournament_overview.rb:49 lib/tournaments/server_schedule_overview.rb:122 lib/tournaments/server_schedule_overview.rb:65
+#: lib/tournaments/local_fixed_team_plan_screen.rb:190 lib/tournaments/local_organizer_decision_screen.rb:55 lib/tournaments/local_organizer_decision_screen.rb:83 lib/tournaments/local_tournament_overview.rb:49 lib/tournaments/server_schedule_overview.rb:124 lib/tournaments/server_schedule_overview.rb:66
 msgid "Plan operation blocked: %{reason}"
 msgstr "Operacja planu zablokowana: %{reason}"
 
@@ -27149,11 +27153,11 @@ msgstr "Zaplanowane rozdanie"
 msgid "Planned player: %{name}; account: %{account}; team: %{team}; seat: %{seat}"
 msgstr "Planowany gracz: %{name}; konto: %{account}; ekipa: %{team}; miejsce: %{seat}"
 
-#: games/categories.rb:1356
+#: games/categories.rb:1372
 msgid "Plant"
 msgstr "Roślina"
 
-#: lib/tournaments/local_dispatch_screen.rb:16 lib/tournaments/server_proposal_screen.rb:28 lib/tournaments/server_schedule_overview.rb:26 lib/tournaments/server_schedule_overview.rb:365
+#: lib/tournaments/local_dispatch_screen.rb:16 lib/tournaments/server_proposal_screen.rb:28 lib/tournaments/server_schedule_overview.rb:27 lib/tournaments/server_schedule_overview.rb:384
 msgid "Play"
 msgstr "Zagraj"
 
@@ -27199,7 +27203,7 @@ msgstr "Sygnalizuj dźwiękiem moją turę poza oknem stołu"
 msgid "Play and declare %{declaration}"
 msgstr "Zagraj i zgłoś %{declaration}"
 
-#: games/categories.rb:238
+#: games/categories.rb:240
 msgid "Play another complete cycle"
 msgstr "Rozegraj kolejny pełny cykl"
 
@@ -27297,7 +27301,7 @@ msgstr "Graj w poola, snookera, bilard angielski lub karambol z głosowym celowa
 msgid "Play replay"
 msgstr "Odtwórz"
 
-#: lib/tournaments/server_schedule_overview.rb:356
+#: lib/tournaments/server_schedule_overview.rb:375
 msgid "Play return match"
 msgstr "Zagraj rewanż"
 
@@ -27760,7 +27764,7 @@ msgstr "Wariant pokera"
 msgid "Poker's timed blind increases count active play, excluding breaks between hands and manual pauses."
 msgstr "Czas do zwiększenia ciemnych w pokerze obejmuje tylko samą grę. Przerwy między rozdaniami i ręczne pauzy nie są do niego wliczane."
 
-#: content/languages.rb:25 games/categories.rb:203 games/categories.rb:272 games/mania_pisania.rb:73
+#: content/languages.rb:25 games/categories.rb:205 games/categories.rb:274 games/mania_pisania.rb:73
 msgid "Polish"
 msgstr "Polski"
 
@@ -27966,7 +27970,7 @@ msgstr "W Power Games gramy na planszy 3 na 3, bez dodatkowych wariantów zasad.
 msgid "Power in percent (0.1 to 100)"
 msgstr "Siła w procentach (od 0,1 do 100)"
 
-#: games/billiards.rb:291
+#: games/billiards.rb:299
 msgid "Practice finished."
 msgstr "Trening zakończony."
 
@@ -28025,11 +28029,11 @@ msgstr "Przygotuj cel lokalny"
 msgid "Prepare local test plan"
 msgstr "Przygotuj lokalny plan testowy"
 
-#: lib/tournaments/server_schedule_overview.rb:55
+#: lib/tournaments/server_schedule_overview.rb:56
 msgid "Prepare the next tournament phase"
 msgstr "Przygotuj następną fazę turnieju"
 
-#: lib/tournaments/server_schedule_overview.rb:55
+#: lib/tournaments/server_schedule_overview.rb:56
 msgid "Prepare the next tournament phase (server test)"
 msgstr "Przygotuj następną fazę turnieju (test serwera)"
 
@@ -28063,7 +28067,7 @@ msgstr "Przygotowanie i zagranie pakietu"
 msgid "Preparing question report"
 msgstr "Przygotowywanie zgłoszenia pytania"
 
-#: games/categories.rb:1448
+#: games/categories.rb:1464
 msgid "Preparing round %{round}."
 msgstr "Przygotowywanie rundy %{round}."
 
@@ -28451,7 +28455,7 @@ msgstr "Poprzedni punkt"
 msgid "Previous set"
 msgstr "Poprzedni set"
 
-#: lib/tournaments/server_schedule_overview.rb:181
+#: lib/tournaments/server_schedule_overview.rb:183
 msgid "Previous tournament phase"
 msgstr "Poprzednia faza turnieju"
 
@@ -28514,7 +28518,7 @@ msgstr "Zawód"
 msgid "Professions"
 msgstr "Profesje"
 
-#: games/roulette.rb:436
+#: games/roulette.rb:437
 msgid "Profit for %{player}: %{amount}."
 msgstr "Zysk gracza %{player}: %{amount}."
 
@@ -28720,7 +28724,7 @@ msgstr "Publikowanie lokalnego turnieju testowego"
 msgid "Publishing also enrolls you as a participant. You can withdraw before the tournament starts."
 msgstr "Po opublikowaniu turnieju także będziesz jego uczestnikiem. Możesz wypisać się przed rozpoczęciem."
 
-#: games/krowa_support/leaderboards.rb:93 lib/mania_pisania/client.rb:465
+#: games/krowa_support/leaderboards.rb:93 lib/mania_pisania/client.rb:461
 msgid "Publishing result"
 msgstr "Publikowanie wyniku"
 
@@ -29461,7 +29465,7 @@ msgstr "Dostajesz 7 piór i zostawiasz kartę na swoim polu. Kaczka, która na n
 msgid "Receiving new-table notifications no longer waits for disk writes, removing one source of temporary interface stalls. The occasional record of a handled table is saved in the background."
 msgstr "Odbiór powiadomień o nowych stołach nie czeka już na zapis na dysku, co usuwa jedną z przyczyn chwilowego przycinania interfejsu. Sporadyczny zapis informacji o obsłużonym stole odbywa się w tle."
 
-#: games/krowa_support/client.rb:144
+#: games/krowa_support/client.rb:145
 msgid "Receiving the private solution"
 msgstr "Odbieranie prywatnego rozwiązania"
 
@@ -29561,7 +29565,7 @@ msgstr "Skrócono oczekiwanie podczas wyzwań w Wyścigach kaczek, szczególnie 
 msgid "Reed path"
 msgstr "Ścieżka w trzcinach"
 
-#: lib/game_room_presence_screen.rb:16 lib/game_statistics_screen.rb:77 lib/quiz_contributions/views.rb:46 lib/recordings/ui.rb:43 lib/sports_rankings/screen.rb:89 lib/tournaments/draft_screen.rb:25 lib/tournaments/local_participant_manager.rb:15 lib/tournaments/local_tournament_overview.rb:17 lib/tournaments/operations_screen.rb:58 lib/tournaments/participant_manager.rb:32 lib/tournaments/participant_manager.rb:83 lib/tournaments/public_preview.rb:368 lib/tournaments/public_screen.rb:213 lib/tournaments/public_screen.rb:82 lib/tournaments/server_proposal_screen.rb:30 lib/tournaments/server_schedule_overview.rb:21 lib/tournaments/tournament_invitation_screen.rb:24
+#: lib/game_room_presence_screen.rb:16 lib/game_statistics_screen.rb:77 lib/quiz_contributions/views.rb:46 lib/recordings/ui.rb:43 lib/sports_rankings/screen.rb:89 lib/tournaments/draft_screen.rb:25 lib/tournaments/local_participant_manager.rb:15 lib/tournaments/local_tournament_overview.rb:17 lib/tournaments/operations_screen.rb:58 lib/tournaments/participant_manager.rb:32 lib/tournaments/participant_manager.rb:83 lib/tournaments/public_preview.rb:368 lib/tournaments/public_screen.rb:213 lib/tournaments/public_screen.rb:82 lib/tournaments/server_proposal_screen.rb:30 lib/tournaments/server_schedule_overview.rb:22 lib/tournaments/tournament_invitation_screen.rb:24
 msgid "Refresh"
 msgstr "Odśwież"
 
@@ -29657,7 +29661,7 @@ msgstr "Zapisy są zamknięte."
 msgid "Registration is still open. A schedule candidate cannot be calculated yet."
 msgstr "Zapisy nadal trwają. Nie można jeszcze wyznaczyć wstępnego planu spotkań."
 
-#: lib/tournaments/local_tournament_overview.rb:45 lib/tournaments/server_schedule_overview.rb:117
+#: lib/tournaments/local_tournament_overview.rb:45 lib/tournaments/server_schedule_overview.rb:119
 msgid "Registration is still open. Matches and groups will be created after it closes."
 msgstr "Zapisy jeszcze trwają. Mecze i grupy powstaną po ich zakończeniu."
 
@@ -30184,11 +30188,11 @@ msgstr "Wynik"
 msgid "Result already recorded. It cannot be overwritten."
 msgstr "Wynik jest już zapisany. Nie można go nadpisać."
 
-#: lib/tournaments/server_schedule_overview.rb:323 lib/tournaments/server_schedule_overview.rb:354
+#: lib/tournaments/server_schedule_overview.rb:328 lib/tournaments/server_schedule_overview.rb:373
 msgid "Result details"
 msgstr "Szczegóły wyniku"
 
-#: games/krowa_support/leaderboards.rb:100 lib/mania_pisania/client.rb:468
+#: games/krowa_support/leaderboards.rb:100 lib/mania_pisania/client.rb:464
 msgid "Result published."
 msgstr "Wynik opublikowany."
 
@@ -30219,7 +30223,7 @@ msgstr "Wznów zapisany turniej"
 msgid "Resume the game"
 msgstr "Wznów grę"
 
-#: games/mania_pisania.rb:299
+#: games/mania_pisania.rb:310
 msgid "Resume typing without saving"
 msgstr "Wznów pisanie bez zapisu"
 
@@ -30242,7 +30246,7 @@ msgstr "Punkt zaopatrzenia"
 msgid "Return control to the player"
 msgstr "Przywróć sterowanie graczowi"
 
-#: lib/tournaments/local_dispatch_screen.rb:18 lib/tournaments/server_schedule_overview.rb:395
+#: lib/tournaments/local_dispatch_screen.rb:18 lib/tournaments/server_schedule_overview.rb:420
 msgid "Return match"
 msgstr "Rewanż"
 
@@ -30292,7 +30296,7 @@ msgstr "Ujawnione odpowiedzi na literę %{letter}; %{judge} ocenia"
 msgid "Revealing dice after a challenge."
 msgstr "Odkrywanie kości po sprawdzeniu."
 
-#: games/categories.rb:637
+#: games/categories.rb:639
 msgid "Revealing your submitted answers."
 msgstr "Ujawnianie wysłanych odpowiedzi."
 
@@ -30308,11 +30312,11 @@ msgstr "W Reversi można zezwolić na pasowanie mimo dostępnego ruchu oraz wył
 msgid "Reversi is played by two people on an 8 by 8 board. Four discs are already in the centre: two black and two white. The first player is black and starts. Unlike in many board games, captured discs stay on the board and change colour. You want more discs of your colour when the game ends, not necessarily after every move."
 msgstr "W Reversi grają dwie osoby na planszy 8 na 8. W środku od początku leżą cztery pionki: dwa czarne i dwa białe. Pierwszy gracz gra czarnymi i rozpoczyna. W odróżnieniu od wielu planszówek przejęte pionki nie znikają, lecz zmieniają kolor. Chodzi o to, żeby mieć ich więcej na końcu partii, niekoniecznie po każdym ruchu."
 
-#: games/categories.rb:666
+#: games/categories.rb:668
 msgid "Review answers"
 msgstr "Oceń odpowiedzi"
 
-#: games/categories.rb:667
+#: games/categories.rb:669
 msgid "Review answers for letter %{letter}"
 msgstr "Oceń odpowiedzi na literę %{letter}"
 
@@ -30775,7 +30779,7 @@ msgstr "Pomieszczenie w domu"
 msgid "Rotating compositions; equal appearances"
 msgstr "Składy rotacyjne; równa liczba występów"
 
-#: games/categories.rb:193
+#: games/categories.rb:195
 msgid "Rotating judge"
 msgstr "Sędzia rotacyjny"
 
@@ -30814,7 +30818,7 @@ msgstr "Rozdanie %{hand}. Rozdaje %{dealer}."
 msgid "Round %{round} ended in a draw."
 msgstr "Runda %{round} kończy się remisem."
 
-#: games/categories/reduction.rb:327
+#: games/categories/reduction.rb:319
 msgid "Round %{round} ended."
 msgstr "Runda %{round} zakończyła się."
 
@@ -30861,7 +30865,7 @@ msgstr "Rozdanie %{round} przygotował %{dealer}. Suma stosu wynosi zero."
 msgid "Round %{round} was dealt. %{dealer} is the dealer."
 msgstr "Rozdano rundę %{round}. Rozdaje %{dealer}."
 
-#: games/mania_pisania.rb:182
+#: games/mania_pisania.rb:183
 msgid "Round %{round}."
 msgstr "Runda %{round}."
 
@@ -30945,7 +30949,7 @@ msgstr "Runda %{round}; kategoria %{category}; pytanie %{position} z %{total}"
 msgid "Round %{round}; category %{category}; question %{position} of %{total}; target: %{target} points."
 msgstr "Runda %{round}; kategoria %{category}; pytanie %{position} z %{total}; cel: %{target} punktów."
 
-#: games/categories.rb:1435
+#: games/categories.rb:1451
 msgid "Round %{round}; completed rounds: %{completed}."
 msgstr "Runda %{round}; ukończone rundy: %{completed}."
 
@@ -30953,11 +30957,11 @@ msgstr "Runda %{round}; ukończone rundy: %{completed}."
 msgid "Round %{round}; current total %{total}"
 msgstr "Runda %{round}; bieżąca suma %{total}"
 
-#: games/categories.rb:337
+#: games/categories.rb:339
 msgid "Round %{round}; judge: %{judge}"
 msgstr "Runda %{round}; sędzia: %{judge}"
 
-#: games/categories.rb:341
+#: games/categories.rb:343
 msgid "Round %{round}; letter %{letter}; judge: %{judge}"
 msgstr "Runda %{round}; litera %{letter}; sędzia: %{judge}"
 
@@ -31327,7 +31331,7 @@ msgstr "Kanapka"
 msgid "Sarajevo Railway Station"
 msgstr "Dworzec w Sarajewie"
 
-#: games/krowa_support/client.rb:220 lib/audio_ball/settings.rb:24 lib/axel_pong/settings.rb:41 lib/darts/settings.rb:44 lib/deathmatch/map_editor/screen.rb:177 lib/deathmatch/settings.rb:90 lib/game_room_screens.rb:369 lib/mania_pisania/client.rb:374 lib/quiz_contributions/controller.rb:186 lib/quiz_contributions/views.rb:165
+#: games/krowa_support/client.rb:220 lib/audio_ball/settings.rb:24 lib/axel_pong/settings.rb:41 lib/darts/settings.rb:44 lib/deathmatch/map_editor/screen.rb:177 lib/deathmatch/settings.rb:90 lib/game_room_screens.rb:369 lib/mania_pisania/client.rb:370 lib/quiz_contributions/controller.rb:186 lib/quiz_contributions/views.rb:165
 msgid "Save"
 msgstr "Zapisz"
 
@@ -31412,7 +31416,7 @@ msgstr "Zapisać tę partię i zamknąć stół dla wszystkich?"
 msgid "Save this question for a report"
 msgstr "Zapisz pytanie do zgłoszenia"
 
-#: lib/mania_pisania/client.rb:322
+#: lib/mania_pisania/client.rb:318
 msgid "Save this solo game on your Elten account? The text \"%{title}\" will be included in a private archive."
 msgstr "Zapisać tę grę solo na Twoim koncie Eltena? Tekst „%{title}” zostanie dołączony do prywatnego archiwum."
 
@@ -31480,7 +31484,7 @@ msgstr "Zapisywanie partii"
 msgid "Saving is available only in Race and Word Tower."
 msgstr "Zapisywanie jest dostępne tylko w Wyścigu i Wieży słów."
 
-#: games/categories.rb:103 games/quiz_party.rb:67
+#: games/categories.rb:105 games/quiz_party.rb:67
 msgid "Saving is not supported for this game."
 msgstr "Tej gry nie można zapisać."
 
@@ -31687,11 +31691,11 @@ msgstr "Przyznaj zero punktów"
 msgid "Score: %{own} to %{opponent}."
 msgstr "Wynik: %{own} do %{opponent}."
 
-#: games/mania_pisania.rb:407
+#: games/mania_pisania.rb:418
 msgid "Score: %{score}; accuracy factor: %{accuracy} percent."
 msgstr "Ocena: %{score}; współczynnik dokładności: %{accuracy} procent."
 
-#: games/cat_head_tail.rb:454 games/categories.rb:1431 games/darts.rb:483 games/farkle.rb:764 games/quiz_party.rb:1244 games/spades.rb:649 games/tysiac.rb:1658
+#: games/cat_head_tail.rb:454 games/categories.rb:1447 games/darts.rb:483 games/farkle.rb:764 games/quiz_party.rb:1244 games/spades.rb:649 games/tysiac.rb:1658
 msgid "Scores: %{scores}."
 msgstr "Wyniki: %{scores}."
 
@@ -31879,7 +31883,7 @@ msgstr "Wybierz bilę i naciśnij A, aby skierować kij na jej środek. Żeby pr
 msgid "Select an object ball with L or Shift+L and hear its position with I. Press A to aim at it, adjust direction and power with the arrows, then strike with Enter or Space on the Cue control. You do not call a ball or pocket in Social billiards. After the shot, listen to the outcome and whose turn comes next. The next chapter explains rounds, fouls and scoring; aiming controls follow."
 msgstr ""
 
-#: games/categories.rb:257
+#: games/categories.rb:259
 msgid "Select at least one category for the custom pool."
 msgstr "Wybierz co najmniej jedną kategorię do własnej puli."
 
@@ -32112,7 +32116,7 @@ msgstr "Wysłano do autora."
 msgid "Sent to the editor."
 msgstr "Wysłano do redakcji."
 
-#: games/categories.rb:218 games/categories.rb:89
+#: games/categories.rb:220 games/categories.rb:91
 msgid "Separate letter for each category"
 msgstr "Osobna litera dla każdej kategorii"
 
@@ -32322,7 +32326,7 @@ msgstr "Wspólna obsługa pokoju: Tab i Shift+Tab przechodzą między polami. F1
 msgid "Shared tournaments"
 msgstr "Turnieje online"
 
-#: games/categories.rb:559 games/quiz_party.rb:488
+#: games/categories.rb:561 games/quiz_party.rb:488
 msgid "Shared victory: %{players}, %{points} points."
 msgstr "Wspólne zwycięstwo: %{players}, %{points} punktów."
 
@@ -33073,7 +33077,7 @@ msgstr "Małe punkty: %{score}"
 msgid "Small points: lower is better."
 msgstr "Małe punkty: niższy wynik jest lepszy."
 
-#: lib/tournaments/local_tournament_overview.rb:137 lib/tournaments/server_schedule_overview.rb:242
+#: lib/tournaments/local_tournament_overview.rb:137 lib/tournaments/server_schedule_overview.rb:244
 msgid "Small points: scored %{scored}, conceded %{conceded}, difference %{difference}"
 msgstr "Małe punkty: zdobyte %{scored}, stracone %{conceded}, różnica %{difference}"
 
@@ -33242,7 +33246,7 @@ msgstr ""
 msgid "Some changes could not be saved on this computer. Discard them and close?"
 msgstr "Nie udało się zapisać części zmian na tym komputerze. Odrzucić je i zamknąć?"
 
-#: lib/tournaments/local_tournament_overview.rb:47 lib/tournaments/server_schedule_overview.rb:127 lib/tournaments/server_workspace.rb:805
+#: lib/tournaments/local_tournament_overview.rb:47 lib/tournaments/server_schedule_overview.rb:129 lib/tournaments/server_workspace.rb:805
 msgid "Some participants still need partners. Complete the pairs before creating matches."
 msgstr "Niektórzy uczestnicy nie mają jeszcze partnerów. Uzupełnij pary, aby utworzyć mecze."
 
@@ -33269,7 +33273,7 @@ msgid ""
 "The summary displays your final score and accuracy percentage."
 msgstr ""
 
-#: games/categories.rb:1363
+#: games/categories.rb:1379
 msgid "Song"
 msgstr "Piosenka"
 
@@ -33602,7 +33606,7 @@ msgid ""
 "The final option is a music volume slider ranging from 0 to 100 percent."
 msgstr ""
 
-#: games/categories.rb:1360
+#: games/categories.rb:1376
 msgid "Sport"
 msgstr "Sport"
 
@@ -33670,7 +33674,7 @@ msgstr "Standardowy"
 msgid "Standing in a doorway or passing through an already open door does not restart its closing timer. Closed doors block the aiming radar; open doors do not. However, ordinary shots stop at original door cells even while the door is open. This unusual distinction follows the inspected RTR shooting logic."
 msgstr "Stanie w przejściu lub przejście przez już otwarte drzwi nie rozpoczyna od nowa odliczania do ich zamknięcia. Zamknięte drzwi blokują radar celowania, a otwarte nie. Zwykłe strzały zatrzymują się jednak na polach oryginalnych drzwi nawet wtedy, gdy drzwi są otwarte. To nietypowe rozróżnienie wynika ze sprawdzonej logiki strzelania RTR."
 
-#: lib/tournaments/public_preview.rb:361 lib/tournaments/public_screen.rb:228 lib/tournaments/server_schedule_overview.rb:23
+#: lib/tournaments/public_preview.rb:361 lib/tournaments/public_screen.rb:228 lib/tournaments/server_schedule_overview.rb:24
 msgid "Standings"
 msgstr "Tabela wyników"
 
@@ -33678,7 +33682,7 @@ msgstr "Tabela wyników"
 msgid "Standings now show game points scored, conceded and their difference when complete scores are available. Participants still tied are listed with fewer matches played first; this does not decide qualification."
 msgstr "Tabela wyników pokazuje teraz małe punkty zdobyte i stracone oraz ich różnicę, jeśli dostępne są kompletne wyniki. Osoby nadal remisujące są wyświetlane od najmniejszej liczby rozegranych meczów; ta kolejność nie rozstrzyga awansu."
 
-#: lib/tournaments/server_schedule_overview.rb:226
+#: lib/tournaments/server_schedule_overview.rb:228
 msgid "Standings — %{phase}"
 msgstr "Tabela wyników — %{phase}"
 
@@ -33737,7 +33741,7 @@ msgstr "Godzina początku (GG:MM)"
 msgid "Start tournament"
 msgstr "Rozpocznij turniej"
 
-#: lib/mania_pisania/client.rb:310
+#: lib/mania_pisania/client.rb:306
 msgid "Start typing before saving the game."
 msgstr "Rozpocznij pisanie przed zapisaniem partii."
 
@@ -34118,7 +34122,7 @@ msgstr "Dworzec w Suracie"
 msgid "Surface %{id}"
 msgstr "Podłoże %{id}"
 
-#: games/categories.rb:1358
+#: games/categories.rb:1374
 msgid "Surname"
 msgstr "Nazwisko"
 
@@ -34173,7 +34177,7 @@ msgstr "Rankingi Przetrwania"
 msgid "Survival mode"
 msgstr "Tryb przetrwania"
 
-#: lib/mania_pisania/client.rb:702
+#: lib/mania_pisania/client.rb:725
 msgid "Survival music is unavailable: %{reason}"
 msgstr "Muzyka przetrwania jest niedostępna: %{reason}"
 
@@ -34372,7 +34376,7 @@ msgstr "Listy stołów i widget pokazują teraz ten sam krótki opis wariantu co
 msgid "Table lists and the widget show more accurate participant counts and whether a table is waiting for players or a game is already in progress."
 msgstr "Listy stołów i widget pokazują dokładniejszą obsadę oraz informację, czy stół oczekuje na graczy, czy trwa już partia."
 
-#: games/categories.rb:194
+#: games/categories.rb:196
 msgid "Table master judges every round"
 msgstr "Założyciel stołu sędziuje każdą rundę"
 
@@ -34392,7 +34396,7 @@ msgstr ""
 msgid "Table shortcuts"
 msgstr "Skróty tworzenia stołów"
 
-#: games/mania_pisania.rb:188
+#: games/mania_pisania.rb:189
 msgid "Table text: %{title}."
 msgstr "Tekst do wspólnej gry: %{title}."
 
@@ -34551,7 +34555,7 @@ msgstr "Granica tarczy"
 msgid "Target pocket"
 msgstr "Łuza docelowa"
 
-#: games/categories.rb:228 games/mille_bornes.rb:84 games/quiz_party.rb:137 games/tysiac.rb:219
+#: games/categories.rb:230 games/mille_bornes.rb:84 games/quiz_party.rb:137 games/tysiac.rb:219
 msgid "Target score"
 msgstr "Docelowy wynik"
 
@@ -34708,7 +34712,7 @@ msgstr "Członkowie drużyny mają wspólny dystans, przeszkody, ochronę i punk
 msgid "Teams"
 msgstr "Drużyny"
 
-#: games/base/options.rb:308
+#: games/base/options.rb:310
 msgid "Teams in seating order: %{teams}"
 msgstr "Drużyny według kolejności miejsc: %{teams}"
 
@@ -35091,11 +35095,11 @@ msgstr "Cel gry"
 msgid "The aiming sound moves left and right in stereo. Its pitch and volume describe distance from the centre: it becomes higher and stronger as you get closer, and lower and softer as you move away. This relationship is the same in every direction."
 msgstr ""
 
-#: games/categories.rb:1414 games/quiz_party.rb:1231
+#: games/categories.rb:1430 games/quiz_party.rb:1231
 msgid "The answer time has ended."
 msgstr "Czas na odpowiedzi minął."
 
-#: games/categories.rb:250
+#: games/categories.rb:252
 msgid "The answer time must be 0, or between %{minimum} and %{maximum} seconds."
 msgstr "Czas na odpowiedzi musi wynosić 0 albo od %{minimum} do %{maximum} sekund."
 
@@ -35150,7 +35154,7 @@ msgstr "Nie udało się uruchomić gry audio. Wyzwanie zostanie anulowane."
 msgid "The ball is invisible."
 msgstr "Piłka jest niewidzialna."
 
-#: games/roulette.rb:431
+#: games/roulette.rb:432
 msgid "The ball lands on %{number}."
 msgstr "Kulka zatrzymuje się na numerze %{number}."
 
@@ -35195,7 +35199,7 @@ msgstr "Pierwszą lewę rozpoczyna licytujący. Każdy zagrywa po jednej karcie,
 msgid "The bidder leads the first trick. Everyone taking part in the deal plays one card, and the trick's winner leads next. A trick contains two cards with two players, three in the individual three- or four-player variants, or four in teams. You must follow the first card's suit if possible. If you have none of that suit, you must use a trump if a trump suit has been established and you hold one. Only otherwise may you discard any card. You do not have to beat a higher card merely because you can. These rules also apply when your partner is winning the trick."
 msgstr "Pierwszą lewę rozpoczyna licytujący. Każdy uczestnik rozdania zagrywa po jednej karcie, a zdobywca lewy wychodzi do następnej. Przy dwóch graczach lewa ma dwie karty, w wariantach indywidualnych dla trzech i czterech osób — trzy, a drużynowo — cztery. Musisz dołożyć do koloru pierwszej karty, jeśli możesz. Jeśli nie masz tego koloru, musisz użyć atutu, o ile został już ustalony i masz go w ręce. Dopiero w przeciwnym razie możesz odrzucić dowolną kartę. Nie musisz przebijać wyższą kartą tylko dlatego, że potrafisz. Te zasady obowiązują również wtedy, gdy lewę wygrywa twój partner."
 
-#: games/billiards.rb:317
+#: games/billiards.rb:324
 msgid "The billiards position or input has changed. Check the current table and try again."
 msgstr "Pozycja bil lub dane uderzenia się zmieniły. Sprawdź stół i spróbuj ponownie."
 
@@ -35415,11 +35419,11 @@ msgstr "Biała dociera do celu %{target} przed bandą."
 msgid "The cue was played into a touching cushion."
 msgstr "Bilę rozgrywającą skierowano w bandę, z którą się stykała."
 
-#: games/battleship.rb:45 games/categories.rb:98 games/krowa.rb:57 games/liars_dice.rb:181 games/quiz_party.rb:62 games/scientific_war.rb:72
+#: games/battleship.rb:45 games/categories.rb:100 games/krowa.rb:57 games/liars_dice.rb:181 games/quiz_party.rb:62 games/scientific_war.rb:72
 msgid "The current game contains private data that cannot be transferred at this stage."
 msgstr "Na tym etapie partii nie można bezpiecznie przekazać jej prywatnych danych. Dokończ bieżącą fazę albo zakończ partię."
 
-#: __app.rb:1355 lib/tournaments/server_schedule_overview.rb:338
+#: __app.rb:1355 lib/tournaments/server_schedule_overview.rb:357
 msgid "The current game history is unavailable. Join the table as an observer and try again. No forfeit was recorded."
 msgstr "Aktualna historia partii jest niedostępna. Dołącz do stołu jako obserwator i spróbuj ponownie. Nie przyznano walkowera."
 
@@ -35650,11 +35654,11 @@ msgstr "Bila końcowa została wbita nieprawidłowo."
 msgid "The final bidder takes the publicly revealed talon, then gives one card to each opponent. The bidder may keep the winning contract or raise it, in steps of 5, up to 400. The bidder leads the first trick; every later trick is led by the winner of the previous one."
 msgstr "Zwycięzca licytacji bierze pokazany wszystkim mus, po czym przekazuje po jednej karcie każdemu przeciwnikowi. Może pozostawić wygrany kontrakt albo podnieść go, co 5, maksymalnie do 400. Zwycięzca licytacji rozpoczyna pierwszą lewę, a każdą następną rozpoczyna zwycięzca poprzedniej."
 
-#: games/categories.rb:1440
+#: games/categories.rb:1456
 msgid "The final cycle ends after round %{round}."
 msgstr "Końcowy cykl zakończy się po rundzie %{round}."
 
-#: lib/tournaments/server_schedule_overview.rb:64
+#: lib/tournaments/server_schedule_overview.rb:65
 msgid "The final has been completed. There is no next round."
 msgstr "Finał został zakończony. Nie ma następnej rundy."
 
@@ -35774,7 +35778,7 @@ msgstr "Figury pierwszego gracza są na dole."
 msgid "The first playing window has a nonexistent, ambiguous or unsupported start in the computer's system time zone. Correct the draft or choose a specific date and time."
 msgstr "Początek pierwszego okna rozgrywek nie istnieje, jest niejednoznaczny lub nieobsługiwany w systemowej strefie czasowej komputera. Popraw szkic albo wybierz konkretną datę i godzinę."
 
-#: games/categories.rb:1385 games/categories.rb:1400 games/quiz_party.rb:1218 games/quiz_party.rb:1248
+#: games/categories.rb:1401 games/categories.rb:1416 games/quiz_party.rb:1218 games/quiz_party.rb:1248
 msgid "The first round is being prepared."
 msgstr "Trwa przygotowywanie pierwszej rundy."
 
@@ -35899,7 +35903,7 @@ msgstr "Gra zakończyła się remisem graczy: %{players}."
 msgid "The game ended in a draw."
 msgstr "Gra zakończyła się remisem."
 
-#: games/categories.rb:980
+#: games/categories.rb:984
 msgid "The game ended with a shared victory: %{players}."
 msgstr "Gra kończy się wspólnym zwycięstwem: %{players}."
 
@@ -35959,7 +35963,7 @@ msgstr "Partia ma dwie fazy. W fazie darów otrzymujecie karty bezpłatnie. W fa
 msgid "The game reads out the words you need to type. Depending on the mode, it may also read entire sentences or ask you to recall words you heard earlier."
 msgstr ""
 
-#: games/base/options.rb:205
+#: games/base/options.rb:207
 msgid "The game settings are invalid."
 msgstr "Ustawienia gry są nieprawidłowe."
 
@@ -36065,7 +36069,7 @@ msgstr "Gospodarz zmienia słowo. Próby i czas wyścigu zaczynają się od nowa
 msgid "The host chooses these settings before the race:"
 msgstr ""
 
-#: games/mania_pisania.rb:186
+#: games/mania_pisania.rb:187
 msgid "The host ended the match."
 msgstr "Gospodarz zakończył mecz."
 
@@ -36092,11 +36096,11 @@ msgstr "Włączone karty muszą wystarczyć na początkowe rozdanie po sześć k
 msgid "The individual descriptions below give the stake for each challenge. Quiz rewards are new feathers from the game, not feathers taken from another player."
 msgstr ""
 
-#: games/base/options.rb:471
+#: games/base/options.rb:473
 msgid "The installed game content pack does not match the table."
 msgstr "Zainstalowany pakiet zawartości gry nie jest zgodny z pakietem stołu."
 
-#: games/base/options.rb:468
+#: games/base/options.rb:470
 msgid "The installed game content pack has a different version."
 msgstr "Zainstalowany pakiet zawartości gry ma inną wersję."
 
@@ -36168,7 +36172,7 @@ msgstr "Jokery znoszą się nawzajem."
 msgid "The judge finished reviewing the answers."
 msgstr "Sędzia zakończył ocenianie odpowiedzi."
 
-#: games/categories/membership.rb:165
+#: games/categories/membership.rb:168
 msgid "The judge left. This round was cancelled; a new round will begin."
 msgstr "Sędzia opuścił partię. Ta runda została anulowana; za chwilę rozpocznie się nowa."
 
@@ -36221,11 +36225,11 @@ msgstr "Cofnięto ostatni statek."
 msgid "The last tiles and the final score"
 msgstr "Ostatnie płytki i końcowe rozliczenie"
 
-#: games/categories.rb:959
+#: games/categories.rb:963
 msgid "The lead is tied. A tie-break will be played only by %{players}; the judge will be selected from the other participants."
 msgstr "Na prowadzeniu jest remis. W dogrywce zagrają tylko: %{players}; sędzia zostanie wybrany spośród pozostałych uczestników."
 
-#: games/categories.rb:957
+#: games/categories.rb:961
 msgid "The lead is tied. Another complete judge cycle will be played."
 msgstr "Na prowadzeniu jest remis. Zostanie rozegrany kolejny pełny cykl sędziów."
 
@@ -36377,7 +36381,7 @@ msgstr "Partia kończy się po rundzie, w której przynajmniej jeden gracz osią
 msgid "The match had not started. The remaining participants share first place."
 msgstr "Mecz się nie rozpoczął. Pozostali uczestnicy zajmują wspólnie pierwsze miejsce."
 
-#: games/billiards.rb:292
+#: games/billiards.rb:362
 msgid "The match is tied, %{score}."
 msgstr "Mecz zakończył się remisem, %{score}."
 
@@ -36385,7 +36389,7 @@ msgstr "Mecz zakończył się remisem, %{score}."
 msgid "The match list shows the current phase, your unfinished matches first, then the other unfinished matches and completed results."
 msgstr "Lista spotkań podaje bieżącą fazę. Na górze znajdziesz swoje nierozegrane mecze, niżej pozostałe nierozegrane spotkania, a na końcu wyniki ukończonych."
 
-#: lib/tournaments/server_schedule_overview.rb:185
+#: lib/tournaments/server_schedule_overview.rb:187
 msgid "The match plan has not been confirmed yet. Refresh before playing."
 msgstr "Plan meczu nie został jeszcze potwierdzony. Odśwież widok przed grą."
 
@@ -36452,11 +36456,11 @@ msgstr "Szukana liczba jest mniejsza."
 msgid "The number of %{card} cards must be an integer from 0 to 100."
 msgstr "Liczba kart typu %{card} musi być liczbą całkowitą od 0 do 100."
 
-#: games/categories.rb:262
+#: games/categories.rb:264
 msgid "The number of categories shown in a round cannot exceed the size of the selected pool."
 msgstr "Liczba kategorii wyświetlanych w rundzie nie może przekraczać rozmiaru wybranej puli."
 
-#: games/categories.rb:259
+#: games/categories.rb:261
 msgid "The number of categories shown in a round must be between 1 and 9."
 msgstr "Liczba kategorii wyświetlanych w rundzie musi wynosić od 1 do 9."
 
@@ -36803,7 +36807,7 @@ msgstr "Wyścig na dokładnie 1000 mil"
 msgid "The rack has the 9-ball on the foot spot and the 1-ball at the front. A break that pots nothing must send four object balls to cushions. The three-ball break rule also requires at least three different balls to be pocketed or cross the head string. If it fails without a foul, the opponent accepts the position or returns the shot; a potted 9-ball is spotted. Only a returned breaker may then push out. After an otherwise legal break, the second shot may be a push-out, declared with P: hitting the lowest ball and reaching a cushion are suspended. After a legal push-out the opponent chooses who plays next."
 msgstr "W rombie dziewiątka stoi na punkcie, a jedynka z przodu. Rozbicie bez wbicia musi posłać cztery bile do band. Reguła trzech bil wymaga ponadto, aby co najmniej trzy różne bile zostały wbite lub przekroczyły linię rozbicia. Jeśli nie spełniono jej bez innego faulu, przeciwnik przyjmuje pozycję albo oddaje zagranie; wbita dziewiątka wraca na punkt. Push-out przysługuje wtedy tylko rozbijającemu, któremu oddano zagranie. Po prawidłowym rozbiciu drugi strzał może być zadeklarowanym pod P push-outem: nie trzeba trafiać najniższego numeru ani dochodzić do bandy. Po prawidłowym push-oucie przeciwnik wybiera, kto gra dalej."
 
-#: games/billiards.rb:523
+#: games/billiards.rb:536
 msgid "The rack or frame is tied. Score: %{score}."
 msgstr "Remis w tej partii lub frejmie. Wynik: %{score}."
 
@@ -36883,7 +36887,7 @@ msgstr "Zgłoszenie wysłano, ale nie udało się usunąć jego kopii z wysłany
 msgid "The required baulk crossing was not completed."
 msgstr "Nie wykonano wymaganego przekroczenia linii baulk."
 
-#: lib/mania_pisania/client.rb:538
+#: lib/mania_pisania/client.rb:557
 msgid "The restored private typing progress is unavailable."
 msgstr "Przywrócony prywatny postęp pisania jest niedostępny."
 
@@ -36911,7 +36915,7 @@ msgstr "Koniec rundy: nikt już nie może ruszyć ani zdobyć kolejnej premii."
 msgid "The round is over: no player can reach 1000 miles with the remaining distance cards."
 msgstr "Runda zakończona: z pozostałych kart milowych nikt nie może dojechać do 1000 mil."
 
-#: games/categories/reduction.rb:354
+#: games/categories/reduction.rb:346
 msgid "The round was cancelled. The judge order did not advance."
 msgstr "Runda została anulowana. Kolejność sędziów nie została przesunięta."
 
@@ -36950,7 +36954,7 @@ msgstr "Zapisane rozwiązanie jest niedostępne. Gra nie może sprawdzać prób,
 msgid "The saved typing progress is not compatible with this word bank."
 msgstr "Zapisany postęp pisania nie jest zgodny z tą bazą słów."
 
-#: lib/mania_pisania/checkpoint.rb:60
+#: lib/mania_pisania/checkpoint.rb:86
 msgid "The saved word bank is no longer compatible."
 msgstr "Zapisana baza słów nie jest już zgodna."
 
@@ -37035,7 +37039,7 @@ msgstr "Nie udało się zapisać rozwiązania na tym komputerze. Nowe słowo nie
 msgid "The selected Taboo deck is missing or damaged."
 msgstr "Wybrany zestaw Taboo jest niedostępny lub uszkodzony."
 
-#: games/categories.rb:255
+#: games/categories.rb:257
 msgid "The selected answer language is not supported."
 msgstr "Wybrany język odpowiedzi nie jest obsługiwany."
 
@@ -37046,18 +37050,18 @@ msgstr "Wybrany czas na odpowiedzi nie jest obsługiwany."
 msgid "The selected cards do not form a legal packet."
 msgstr "Wybrane karty nie tworzą prawidłowej paczki."
 
-#: games/categories.rb:246 games/categories.rb:256
+#: games/categories.rb:248 games/categories.rb:258
 msgid "The selected category pool is not supported."
 msgstr "Wybrana pula kategorii nie jest obsługiwana."
 
-#: games/base/options.rb:465
+#: games/base/options.rb:467
 msgid "The selected content pack does not match the set and language."
 msgstr "Wybrany pakiet zawartości nie odpowiada zestawowi i językowi."
 
 msgid "The selected content pack is not compatible with this game."
 msgstr "Wybrany pakiet zawartości nie jest zgodny z tą grą."
 
-#: games/base/options.rb:452
+#: games/base/options.rb:454
 msgid "The selected content set is not compatible with this game."
 msgstr "Wybrany zestaw zawartości nie jest zgodny z tą grą."
 
@@ -37065,15 +37069,15 @@ msgstr "Wybrany zestaw zawartości nie jest zgodny z tą grą."
 msgid "The selected dice do not form a scoring combination."
 msgstr "Wybrane kości nie tworzą kombinacji punktującej."
 
-#: games/base/options.rb:463
+#: games/base/options.rb:465
 msgid "The selected game content pack is not installed."
 msgstr "Wybrany pakiet zawartości gry nie jest zainstalowany."
 
-#: games/base/options.rb:450
+#: games/base/options.rb:452
 msgid "The selected game content set is not installed."
 msgstr "Wybrany zestaw zawartości gry nie jest zainstalowany."
 
-#: games/base/options.rb:460
+#: games/base/options.rb:462
 msgid "The selected language is not available for this content set."
 msgstr "Wybrany język nie jest dostępny dla tego zestawu zawartości."
 
@@ -37109,7 +37113,7 @@ msgstr "Wybrane pytania lub słownik są niedostępne. Wybierz zainstalowany zes
 msgid "The selected text cannot be used. Check its characters and size before choosing it again."
 msgstr "Nie można użyć wybranego tekstu. Sprawdź jego znaki i rozmiar, a potem wybierz go ponownie."
 
-#: lib/mania_pisania/client.rb:142 lib/mania_pisania/client.rb:618 lib/mania_pisania/table_preparation.rb:42
+#: lib/mania_pisania/client.rb:134 lib/mania_pisania/client.rb:641 lib/mania_pisania/table_preparation.rb:42
 msgid "The selected text is no longer available on this computer. Choose it again in the table settings before starting."
 msgstr "Wybrany tekst nie jest już dostępny na tym komputerze. Przed rozpoczęciem wybierz go ponownie w ustawieniach stołu."
 
@@ -37117,7 +37121,7 @@ msgstr "Wybrany tekst nie jest już dostępny na tym komputerze. Przed rozpoczę
 msgid "The selected word dictionary is missing or damaged."
 msgstr "Wybrany słownik wyrazów jest niedostępny lub uszkodzony."
 
-#: games/base/options.rb:234
+#: games/base/options.rb:236
 msgid "The selection for %{option} contains an unavailable choice."
 msgstr "W ustawieniu „%{option}” wybrano niedostępną opcję."
 
@@ -37445,7 +37449,7 @@ msgstr "Docelowy wynik musi wynosić przynajmniej %{minimum} punktów."
 msgid "The target score must be at least 200 and divisible by 5."
 msgstr "Docelowy wynik musi wynosić co najmniej 200 i być podzielny przez 5."
 
-#: games/categories.rb:247
+#: games/categories.rb:249
 msgid "The target score must be between 10 and 1000 points."
 msgstr "Docelowy wynik musi wynosić od 10 do 1000 punktów."
 
@@ -37457,7 +37461,7 @@ msgstr "Docelowy wynik musi wynosić od 100 do 100000."
 msgid "The target score was reached."
 msgstr "Osiągnięto docelową liczbę punktów."
 
-#: games/categories.rb:944
+#: games/categories.rb:948
 msgid "The target score was reached. The final judge cycle has begun."
 msgstr "Osiągnięto docelowy wynik. Rozpoczął się końcowy cykl sędziów."
 
@@ -37485,7 +37489,7 @@ msgstr "Trzy oudlery to atut 1, atut 21 i Wymówka. Każdy daje 4,5 punktu, tak 
 msgid "The tiles have been dealt."
 msgstr "Rozdano płytki."
 
-#: games/billiards.rb:496
+#: games/billiards.rb:509
 msgid "The time limit has been reached."
 msgstr "Czas gry upłynął."
 
@@ -37496,7 +37500,7 @@ msgstr "Limit czasu musi wynosić od 1 do 180 minut."
 msgid "The time to accept this match has expired."
 msgstr "Upłynął czas na przyjęcie propozycji meczu."
 
-#: games/billiards.rb:495
+#: games/billiards.rb:508
 msgid "The timed frame has started."
 msgstr "Rozpoczęła się partia na czas."
 
@@ -37544,7 +37548,7 @@ msgstr "W turnieju nie ma już wolnych miejsc."
 msgid "The tournament participant limit has been reached."
 msgstr "Osiągnięto limit uczestników turnieju."
 
-#: lib/tournaments/server_schedule_overview.rb:159
+#: lib/tournaments/server_schedule_overview.rb:161
 msgid "The tournament phase changed. Refresh the match list."
 msgstr "Faza turnieju się zmieniła. Odśwież listę meczów."
 
@@ -37600,7 +37604,7 @@ msgstr "Obie wartości rotacji mieszczą się od -100 do 100. Łącznie muszą o
 msgid "The two-player variant uses two separate, face-down talons. Choose two or three cards in each talon in the table settings. With two-card talons, each player is dealt ten cards. With three-card talons, each receives nine. Three cards is the default. The auction works as described above."
 msgstr "W wariancie dwuosobowym na stole leżą dwa osobne, zakryte musiki. W ustawieniach wybierasz po dwie albo po trzy karty w każdym z nich. Przy musikach dwukartowych gracze dostają po dziesięć kart, a przy trzykartowych po dziewięć. Domyślnie musiki mają po trzy karty. Licytacja przebiega tak samo jak wyżej."
 
-#: lib/mania_pisania/client.rb:331 lib/mania_pisania/practice.rb:210 lib/mania_pisania/practice.rb:221
+#: lib/mania_pisania/client.rb:327 lib/mania_pisania/practice.rb:210 lib/mania_pisania/practice.rb:221
 msgid "The typing checkpoint is too large or invalid."
 msgstr "Zapisany postęp pisania jest zbyt duży lub nieprawidłowy."
 
@@ -37787,7 +37791,7 @@ msgstr "Nie ma jeszcze zaproszeń."
 msgid "There are no melds on the table."
 msgstr "Na stole nie ma układów."
 
-#: games/categories.rb:687
+#: games/categories.rb:689
 msgid "There are no non-empty answers to review"
 msgstr "Brak niepustych odpowiedzi do ocenienia"
 
@@ -37827,7 +37831,7 @@ msgstr "Nie masz zapisanych szkiców."
 msgid "There are not enough cards to deal this many cards to every player."
 msgstr "W talii nie ma wystarczająco dużo kart, aby rozdać tyle każdemu graczowi."
 
-#: lib/tournaments/server_schedule_overview.rb:126 lib/tournaments/server_workspace.rb:799
+#: lib/tournaments/server_schedule_overview.rb:128 lib/tournaments/server_workspace.rb:799
 msgid "There are not enough participants to start this tournament."
 msgstr "Jest za mało uczestników, aby rozpocząć turniej."
 
@@ -37949,7 +37953,7 @@ msgstr "Na tym polu nie ma pionka, który można wybrać."
 msgid "There is no separate inactivity timer here, because the music itself sets the time limit for each word."
 msgstr ""
 
-#: games/categories.rb:1413
+#: games/categories.rb:1429
 msgid "There is no time limit in this game."
 msgstr "W tej grze nie ma limitu czasu."
 
@@ -38039,22 +38043,22 @@ msgstr "Ociężała kość"
 msgid "Thick reeds shelter you from the wind."
 msgstr "Gęste trzciny osłaniają Cię od wiatru."
 
-#: games/categories.rb:1357
+#: games/categories.rb:1373
 msgid "Thing"
 msgstr "Rzecz"
 
-#: games/categories.rb:115
+#: games/categories.rb:117
 msgid "Think of answers that fit the chosen letter and categories."
 msgstr "Wymyślaj odpowiedzi pasujące do wylosowanej litery i kategorii."
 
-#: games/base/options.rb:246
+#: games/base/options.rb:248
 msgid "Thinking time"
 msgstr "Czas na ruch"
 
 msgid "Thinking time defaults to zero, meaning unlimited. At its expiry draw one tile and pass, without playing it. If you already drew, drawing is forbidden or the boneyard is empty, only pass. Drawing does not restart the clock. The timer is not automatically read aloud."
 msgstr "Czas na ruch domyślnie wynosi zero, czyli bez limitu. Po jego upływie gracz dobiera jedną kostkę i traci turę, bez możliwości jej zagrania. Jeżeli już dobierał, dobieranie jest zabronione albo stos jest pusty, następuje sam koniec tury. Dobieranie nie odnawia czasu. Odliczanie nie jest samoczynnie odczytywane."
 
-#: games/base/options.rb:245
+#: games/base/options.rb:247
 msgid "Thinking time in seconds; zero means no limit"
 msgstr "Czas na ruch w sekundach; zero oznacza brak limitu"
 
@@ -38111,7 +38115,7 @@ msgstr "Czas na ruch musi wynosić od 0 do 300 sekund."
 msgid "Thinking time must be from 0 to 600 seconds."
 msgstr "Czas na ruch musi wynosić od 0 do 600 sekund."
 
-#: games/base/options.rb:254
+#: games/base/options.rb:256
 msgid "Thinking time must be zero or from %{minimum} to %{maximum} seconds."
 msgstr "Czas na ruch musi wynosić zero lub od %{minimum} do %{maximum} sekund."
 
@@ -38170,7 +38174,7 @@ msgstr "Ten wariant Tysiąca wymaga dokładnie %{count} graczy."
 msgid "This Word Tower result has already been published."
 msgstr "Ten wynik Wieży jest już opublikowany."
 
-#: lib/game_screen.rb:1064 lib/game_screen.rb:1645 lib/mania_pisania/shared_text.rb:30
+#: lib/game_screen.rb:1064 lib/game_screen.rb:1645 lib/mania_pisania/shared_text.rb:30 lib/mania_pisania/shared_text.rb:46
 msgid "This action contains too much data and was not sent."
 msgstr "Ta akcja zawiera zbyt dużo danych i nie została wysłana."
 
@@ -38438,7 +38442,7 @@ msgstr "Ta mapa jest zbyt złożona do gry przez sieć. Jej skompresowane dane m
 msgid "This marriage cannot be declared now."
 msgstr "Nie możesz teraz zgłosić tego meldunku."
 
-#: lib/game_screen/input.rb:92 lib/tournaments/server_schedule_overview.rb:77
+#: lib/game_screen/input.rb:92 lib/tournaments/server_schedule_overview.rb:318
 msgid "This match has already been played."
 msgstr "Ten mecz został już rozegrany."
 
@@ -38468,6 +38472,10 @@ msgstr "Ten plan meczów odczytano z serwera i sprawdzono względem aktualnych z
 #: lib/tournaments/local_dispatch_screen.rb:119
 msgid "This match proposal changed. Refresh before responding; no new opponent was accepted."
 msgstr "Ta propozycja meczu zmieniła się. Odśwież przed odpowiedzią; nie zaakceptowano nowego przeciwnika."
+
+#: lib/tournaments/server_schedule_overview.rb:317
+msgid "This match was decided by forfeit."
+msgstr "Mecz rozstrzygnięto walkowerem."
 
 #: __app.rb:1288
 msgid "This match was started or its state is uncertain, so it cannot be started again. Use 'Check pending changes' in the tournament list to check any unconfirmed operation."
@@ -38627,7 +38635,7 @@ msgstr "Ten test serwerowy ma limit 2048 bajtów na pole. Skróć regulamin lub 
 msgid "This sheet: %{points}."
 msgstr "Ta karta punktacji: %{points}."
 
-#: games/billiards.rb:316 lib/game_surfaces/billiards_surface.rb:211 lib/game_surfaces/billiards_surface.rb:444
+#: games/billiards.rb:323 lib/game_surfaces/billiards_surface.rb:211 lib/game_surfaces/billiards_surface.rb:444
 msgid "This shot could not be simulated. The table has not changed."
 msgstr "Nie udało się obliczyć tego uderzenia. Stół pozostał bez zmian."
 
@@ -38667,7 +38675,7 @@ msgstr "Ten stół jest pełny."
 msgid "This table is no longer available."
 msgstr "Ten stół nie jest już dostępny."
 
-#: games/base/options.rb:310
+#: games/base/options.rb:312
 msgid "This table uses fixed rules with no configurable additions."
 msgstr "Ten stół korzysta ze stałych zasad, bez dodatkowych ustawień."
 
@@ -38904,7 +38912,7 @@ msgstr "Remis. Punkty pary %{team} z lew przechodzą do puli na kolejne rozdanie
 msgid "Tie. Roll again."
 msgstr "Remis. Rzuć ponownie."
 
-#: games/categories.rb:234
+#: games/categories.rb:236
 msgid "Tied lead at the end"
 msgstr "Remis na prowadzeniu przy końcu gry"
 
@@ -38946,7 +38954,7 @@ msgstr ""
 msgid "Time for answers"
 msgstr "Czas na odpowiedzi"
 
-#: games/categories.rb:222
+#: games/categories.rb:224
 msgid "Time for answers in seconds; 0 means no time limit"
 msgstr "Czas na odpowiedzi w sekundach; 0 oznacza brak limitu czasu"
 
@@ -38970,7 +38978,7 @@ msgstr "Czas na odpowiedź w sekundach"
 msgid "Time for one dart"
 msgstr "Czas na jedną lotkę"
 
-#: games/categories.rb:458 games/monopoly/presentation.rb:138 games/quiz_party.rb:327 lib/billiards/match_presentation.rb:75
+#: games/categories.rb:460 games/monopoly/presentation.rb:138 games/quiz_party.rb:327 lib/billiards/match_presentation.rb:75
 msgid "Time is up."
 msgstr "Czas minął."
 
@@ -39023,7 +39031,7 @@ msgstr "Tytuł wklejonego tekstu"
 msgid "To be decided"
 msgstr "Do ustalenia"
 
-#: lib/tournaments/server_schedule_overview.rb:392
+#: lib/tournaments/server_schedule_overview.rb:412
 msgid "To be played"
 msgstr "Do rozegrania"
 
@@ -39222,7 +39230,7 @@ msgstr ""
 msgid "Tournament"
 msgstr "Turniej"
 
-#: lib/tournaments/server_schedule_overview.rb:107
+#: lib/tournaments/server_schedule_overview.rb:109
 msgid "Tournament access failed. Check Operations before repeating a write."
 msgstr "Nie udało się uzyskać dostępu do turniejów. Przed ponownym zapisem sprawdź Operacje."
 
@@ -39340,7 +39348,7 @@ msgstr "Mecz turniejowy: %{players}"
 msgid "Tournament match: %{players}; invited by %{sender}"
 msgstr "Mecz turniejowy: %{players}; zaprasza %{sender}"
 
-#: lib/tournaments/public_preview.rb:360 lib/tournaments/public_screen.rb:227 lib/tournaments/server_schedule_overview.rb:22
+#: lib/tournaments/public_preview.rb:360 lib/tournaments/public_screen.rb:227 lib/tournaments/server_schedule_overview.rb:23
 msgid "Tournament matches"
 msgstr "Mecze turnieju"
 
@@ -39392,7 +39400,7 @@ msgstr "Uczestnikami turnieju i zaproszeniami zarządza się teraz z listy uczes
 msgid "Tournament partnership"
 msgstr "Partnerstwo w turnieju"
 
-#: lib/tournaments/phase_description.rb:37 lib/tournaments/server_schedule_overview.rb:24
+#: lib/tournaments/phase_description.rb:37 lib/tournaments/server_schedule_overview.rb:25
 msgid "Tournament phase"
 msgstr "Faza turnieju"
 
@@ -39488,7 +39496,7 @@ msgstr "Turniej do zaplanowania"
 msgid "Tournament updated."
 msgstr "Zaktualizowano turniej."
 
-#: lib/tournaments/local_fixed_team_execution_screen.rb:157 lib/tournaments/local_tournament_overview.rb:74 lib/tournaments/server_schedule_overview.rb:188 lib/tournaments/server_schedule_overview.rb:230
+#: lib/tournaments/local_fixed_team_execution_screen.rb:157 lib/tournaments/local_tournament_overview.rb:74 lib/tournaments/server_schedule_overview.rb:190 lib/tournaments/server_schedule_overview.rb:232
 msgid "Tournament winner: %{player}"
 msgstr "Zwycięzca turnieju: %{player}"
 
@@ -39979,7 +39987,7 @@ msgstr "Wpisz liczbę od 1 do 100 i naciśnij Enter."
 msgid "Type a number from 1 to 100. The last digit submits your answer."
 msgstr "Wpisz liczbę od 1 do 100. Ostatnia cyfra wysyła odpowiedź."
 
-#: lib/mania_pisania/practice.rb:340
+#: lib/mania_pisania/practice.rb:346
 msgid "Type any text. End every word with Space."
 msgstr "Pisz dowolny tekst. Kończ każde słowo Spacją."
 
@@ -40080,7 +40088,7 @@ msgstr "Ustawienia manii pisania"
 msgid "Typing echo controls what the game reads aloud as you type."
 msgstr ""
 
-#: lib/mania_pisania/client.rb:373
+#: lib/mania_pisania/client.rb:369
 msgid "Typing echo during the game"
 msgstr "Echo pisania podczas gry"
 
@@ -40088,19 +40096,19 @@ msgstr "Echo pisania podczas gry"
 msgid "Typing echo now works with Braille input in Typoholism. An incomplete Braille prefix no longer ends the attempt."
 msgstr "Echo pisania działa również przy wprowadzaniu brajlem w Manii pisania. Niepełny zapis brajlowski nie przerywa już całej próby."
 
-#: games/mania_pisania.rb:361
+#: games/mania_pisania.rb:372
 msgid "Typing finished."
 msgstr "Pisanie zakończone."
 
-#: lib/mania_pisania/client.rb:327
+#: lib/mania_pisania/client.rb:323
 msgid "Typing has not started."
 msgstr "Pisanie jeszcze się nie rozpoczęło."
 
-#: games/mania_pisania.rb:189
+#: games/mania_pisania.rb:190
 msgid "Typing is paused while the game is being saved."
 msgstr "Pisanie zatrzymane na czas zapisywania partii."
 
-#: games/mania_pisania.rb:190
+#: games/mania_pisania.rb:191
 msgid "Typing resumed."
 msgstr "Pisanie wznowione."
 
@@ -40296,7 +40304,7 @@ msgstr "Wprowadzanie Unicode"
 msgid "Unique, 10 points"
 msgstr "Unikalna, 10 punktów"
 
-#: games/categories.rb:682
+#: games/categories.rb:684
 msgid "Unique, 2 points"
 msgstr "Unikalna, 2 punkty"
 
@@ -40518,7 +40526,7 @@ msgstr "Użyj przycisku „Sprawdź stan”, aby odczytać swoje potwierdzone za
 msgid "Use Ctrl+Comma and Ctrl+Period for the previous and next entry in the selected history category; Ctrl+Shift+Comma and Ctrl+Shift+Period change the category. Ctrl+Home and Ctrl+End read its first and last entry. These shortcuts leave normal editing intact in chat. New history entries preserve your reading position and selection."
 msgstr "Ctrl+przecinek i Ctrl+kropka odczytują poprzedni i następny wpis wybranej kategorii historii. Ctrl+Shift+przecinek i Ctrl+Shift+kropka zmieniają kategorię. Ctrl+Home i Ctrl+End odczytują jej pierwszy i ostatni wpis. W polu czatu zachowano zwykłą edycję tekstu. Nowe wpisy historii nie przestawiają miejsca czytania ani zaznaczenia."
 
-#: lib/mania_pisania/client.rb:372
+#: lib/mania_pisania/client.rb:368
 msgid "Use Elten setting"
 msgstr "Ustawienie Eltena"
 
@@ -41189,7 +41197,7 @@ msgstr "Oczekiwanie na zgodę wszystkich uczestników meczu"
 msgid "Waiting for all players to accept."
 msgstr "Oczekiwanie na zgodę wszystkich graczy."
 
-#: games/mania_pisania.rb:309
+#: games/mania_pisania.rb:320
 msgid "Waiting for all players to confirm their progress for the save."
 msgstr "Oczekiwanie na potwierdzenie postępu wszystkich graczy do zapisu."
 
@@ -41201,7 +41209,7 @@ msgstr "Oczekiwanie, aż wszyscy gracze otrzymają karty."
 msgid "Waiting for an invitation"
 msgstr "Oczekiwanie na zaproszenie"
 
-#: games/categories.rb:643
+#: games/categories.rb:645
 msgid "Waiting for answers from: %{players}."
 msgstr "Oczekiwanie na odpowiedzi: %{players}."
 
@@ -41240,7 +41248,7 @@ msgstr "Czekamy, aż gracze zakończą zaznaczanie."
 msgid "Waiting for players to reveal their cards."
 msgstr "Oczekiwanie na odkrycie kart przez graczy."
 
-#: lib/audio_ball/client.rb:732 lib/deathmatch/client.rb:445
+#: lib/audio_ball/client.rb:735 lib/deathmatch/client.rb:445
 msgid "Waiting for players."
 msgstr "Oczekiwanie na graczy."
 
@@ -41248,7 +41256,7 @@ msgstr "Oczekiwanie na graczy."
 msgid "Waiting for responses from: %{players}."
 msgstr "Oczekiwanie na odpowiedzi: %{players}."
 
-#: games/categories.rb:639
+#: games/categories.rb:641
 msgid "Waiting for submitted answers to be revealed."
 msgstr "Oczekiwanie na ujawnienie wysłanych odpowiedzi."
 
@@ -41284,7 +41292,7 @@ msgstr "Czekamy na zakończenie dobierania."
 msgid "Waiting for the game to start"
 msgstr "Oczekiwanie na rozpoczęcie gry"
 
-#: games/mania_pisania.rb:307
+#: games/mania_pisania.rb:318
 msgid "Waiting for the host to share the table text."
 msgstr "Oczekiwanie na udostępnienie tekstu przez gospodarza."
 
@@ -41328,7 +41336,7 @@ msgstr ""
 msgid "Waiting for the other players"
 msgstr "Oczekiwanie na pozostałych graczy"
 
-#: games/mania_pisania.rb:313
+#: games/mania_pisania.rb:324
 msgid "Waiting for the other players or the next round."
 msgstr "Oczekiwanie na pozostałych graczy lub następną rundę."
 
@@ -41340,11 +41348,11 @@ msgstr "Oczekiwanie na pozostałych graczy."
 msgid "Waiting for the players to answer."
 msgstr "Oczekiwanie na odpowiedzi graczy."
 
-#: games/categories.rb:628
+#: games/categories.rb:630
 msgid "Waiting for the players to finish answering."
 msgstr "Oczekiwanie, aż gracze zakończą odpowiadanie."
 
-#: lib/audio_ball/client.rb:727
+#: lib/audio_ball/client.rb:730
 msgid "Waiting for the point to be saved."
 msgstr "Oczekiwanie na zapis punktu."
 
@@ -41961,7 +41969,7 @@ msgstr "Okna rozgrywek: %{windows}"
 msgid "Winner by forfeit"
 msgstr "Zwycięzca walkowerem"
 
-#: lib/tournaments/local_fixed_team_execution_screen.rb:541 lib/tournaments/local_individual_execution_screen.rb:20 lib/tournaments/local_tournament_overview.rb:110 lib/tournaments/server_schedule_overview.rb:401 lib/tournaments/tournament_start_runtime.rb:175
+#: lib/tournaments/local_fixed_team_execution_screen.rb:541 lib/tournaments/local_individual_execution_screen.rb:20 lib/tournaments/local_tournament_overview.rb:110 lib/tournaments/server_schedule_overview.rb:426 lib/tournaments/tournament_start_runtime.rb:175
 msgid "Winner: %{players}"
 msgstr "Zwycięzca: %{players}"
 
@@ -42258,14 +42266,14 @@ msgstr "Słowo: %{word}."
 msgid "Wording or spelling"
 msgstr "Sformułowanie lub pisownia"
 
-#: lib/mania_pisania/client.rb:372
+#: lib/mania_pisania/client.rb:368
 msgid "Words"
 msgstr "Słowa"
 
 msgid "Words for the drawn letter"
 msgstr "Słowa na wylosowaną literę"
 
-#: lib/mania_pisania/client.rb:289
+#: lib/mania_pisania/client.rb:285
 msgid "Words: %{words}. Errors: %{errors}. WPM: %{wpm}."
 msgstr "Słów: %{words}. Błędów: %{errors}. WPM: %{wpm}."
 
@@ -42506,7 +42514,7 @@ msgstr "Uczestniczysz w tym turnieju"
 msgid "You are reviewing the answers."
 msgstr "Oceniasz odpowiedzi."
 
-#: games/categories.rb:624
+#: games/categories.rb:626
 msgid "You are the judge. Wait until all players finish answering."
 msgstr "Jesteś sędzią. Poczekaj, aż wszyscy gracze zakończą odpowiadanie."
 
@@ -42568,7 +42576,7 @@ msgstr ""
 msgid "You can assign ten table presets to Ctrl+1 through Ctrl+0. Open Game Room > Settings > Widget > Quick table creation, select a shortcut and choose Assign or edit. Select the game, its options and whether the table is private, then give the preset a name. Return to Settings and choose Save to keep the assignments; Cancel discards the edits."
 msgstr "Do Ctrl+1–Ctrl+0 możesz przypisać dziesięć zestawów ustawień stołu. Otwórz Game Room > Ustawienia > Widget > Szybkie tworzenie stołów, wybierz skrót i Przypisz lub edytuj. Wybierz grę, jej opcje i prywatność stołu, a następnie nazwij zapisane ustawienia. Po powrocie do głównego okna ustawień wybierz Zapisz, aby zachować przypisania; Anuluj odrzuca zmiany."
 
-#: games/categories.rb:645
+#: games/categories.rb:647
 msgid "You can begin review without the missing answers."
 msgstr "Możesz rozpocząć ocenianie bez brakujących odpowiedzi."
 
@@ -43383,11 +43391,11 @@ msgstr "Wysłano twoją odpowiedź. Oczekiwanie na pozostałych graczy."
 msgid "Your answer."
 msgstr "Teraz twoja odpowiedź."
 
-#: games/categories.rb:635
+#: games/categories.rb:637
 msgid "Your answers have been revealed. Waiting for the other players."
 msgstr "Twoje odpowiedzi zostały ujawnione. Oczekiwanie na pozostałych graczy."
 
-#: games/categories.rb:626
+#: games/categories.rb:628
 msgid "Your answers were submitted. Waiting for the other players."
 msgstr "Twoje odpowiedzi zostały wysłane. Oczekiwanie na pozostałych graczy."
 
@@ -44073,7 +44081,7 @@ msgstr "odpowiedź ujawniona"
 msgid "answered"
 msgstr "odpowiedział"
 
-#: games/categories.rb:1459 games/quiz_party.rb:341
+#: games/categories.rb:1475 games/quiz_party.rb:341
 msgid "answering"
 msgstr "odpowiadanie"
 
@@ -44489,7 +44497,7 @@ msgstr "konflikt"
 msgid "conflict; no further submission"
 msgstr "konflikt; bez ponownego wysyłania"
 
-#: games/base/options.rb:482
+#: games/base/options.rb:484
 msgid "content: %{title}; language: %{language}"
 msgstr "zawartość: %{title}; język: %{language}"
 
@@ -44512,7 +44520,7 @@ msgstr "przekroczenie %{limit}"
 msgid "crowns"
 msgstr "korony"
 
-#: games/categories.rb:1379
+#: games/categories.rb:1395
 msgid "custom category pool"
 msgstr "własna pula kategorii"
 
@@ -44568,7 +44576,7 @@ msgstr "odrzuć wskazaną kartę od razu"
 msgid "discard the selected card"
 msgstr "odrzuć wybraną kartę"
 
-#: games/base.rb:351 games/categories.rb:468 games/mania_pisania.rb:367 games/quiz_party.rb:333
+#: games/base.rb:351 games/categories.rb:470 games/mania_pisania.rb:378 games/quiz_party.rb:333
 msgid "disconnected"
 msgstr "rozłączony"
 
@@ -44642,7 +44650,7 @@ msgstr "dobierz dwie"
 msgid "duplicate, 5 points"
 msgstr "powtórzona, 5 punktów"
 
-#: games/categories.rb:1376
+#: games/categories.rb:1392
 msgid "easy category pool"
 msgstr "łatwa pula kategorii"
 
@@ -44714,15 +44722,15 @@ msgstr "zakończ obstawianie"
 msgid "finish marking this call"
 msgstr "zakończ zaznaczanie tej kulki"
 
-#: games/categories.rb:473 games/quiz_party.rb:336
+#: games/categories.rb:475 games/quiz_party.rb:336
 msgid "finished"
 msgstr "zakończono"
 
-#: games/mania_pisania.rb:368
+#: games/mania_pisania.rb:379
 msgid "finished typing"
 msgstr "pisanie zakończone"
 
-#: games/categories.rb:478
+#: games/categories.rb:480
 msgid "finished writing"
 msgstr "pisanie zakończone"
 
@@ -44785,7 +44793,7 @@ msgstr "ful"
 msgid "full stop"
 msgstr "kropka"
 
-#: games/categories.rb:1458
+#: games/categories.rb:1474
 msgid "game finished"
 msgstr "gra zakończona"
 
@@ -44853,7 +44861,7 @@ msgstr "han"
 msgid "hand %{hand}: %{outcome}"
 msgstr "ręka %{hand}: %{outcome}"
 
-#: games/categories.rb:1378
+#: games/categories.rb:1394
 msgid "hard category pool"
 msgstr "trudna pula kategorii"
 
@@ -44908,11 +44916,11 @@ msgstr "ponaglij przeciwnika przed serwisem"
 msgid "hurry the opponent holding the ball"
 msgstr "ponaglenie przeciwnika, który ma piłkę"
 
-#: games/categories.rb:1051
+#: games/categories.rb:1055
 msgid "identical answer from %{count} players"
 msgstr "identyczna odpowiedź od %{count} graczy"
 
-#: games/categories.rb:1090
+#: games/categories.rb:1094
 msgid "identical, 1 point"
 msgstr "identyczna, 1 punkt"
 
@@ -44923,7 +44931,7 @@ msgstr "identyczna, 5 punktów"
 msgid "in the draft"
 msgstr "w układanym słowie"
 
-#: games/categories.rb:1091
+#: games/categories.rb:1095
 msgid "incorrect, 0 points"
 msgstr "niepoprawna, 0 punktów"
 
@@ -44951,11 +44959,11 @@ msgstr "joker"
 msgid "joker as %{card}"
 msgstr "joker jako %{card}"
 
-#: games/categories.rb:471
+#: games/categories.rb:473
 msgid "judge"
 msgstr "sędzia"
 
-#: games/categories.rb:472
+#: games/categories.rb:474
 msgid "judging"
 msgstr "sędziuje"
 
@@ -45091,7 +45099,7 @@ msgstr "oznaczone jako martwe"
 msgid "matchpoints"
 msgstr "zapis maksymalny"
 
-#: games/categories.rb:1377
+#: games/categories.rb:1393
 msgid "medium category pool"
 msgstr "średnia pula kategorii"
 
@@ -45176,7 +45184,7 @@ msgstr "brak pionków na planszy"
 msgid "no score"
 msgstr "brak zapisu"
 
-#: games/categories.rb:274
+#: games/categories.rb:276
 msgid "no time limit"
 msgstr "bez limitu czasu"
 
@@ -45268,7 +45276,7 @@ msgstr "poza tą rundą"
 msgid "outside the registration window"
 msgstr "poza okresem zapisów"
 
-#: games/categories.rb:1089
+#: games/categories.rb:1093
 msgid "partially correct, 1 point"
 msgstr "częściowo poprawna, 1 punkt"
 
@@ -45667,7 +45675,7 @@ msgstr "odczytaj współrzędne bieżącego kamienia"
 msgid "read the current total"
 msgstr "odczytać bieżącą sumę"
 
-#: games/mania_pisania.rb:337
+#: games/mania_pisania.rb:348
 msgid "read the current word"
 msgstr "odczytaj słowo"
 
@@ -45783,11 +45791,11 @@ msgstr "odczytaj pozostałe statystyki"
 msgid "read the remaining time"
 msgstr "odczytaj pozostały czas"
 
-#: games/mania_pisania.rb:343
+#: games/mania_pisania.rb:354
 msgid "read the rest of the sentence"
 msgstr "odczytaj resztę zdania"
 
-#: games/mania_pisania.rb:340
+#: games/mania_pisania.rb:351
 msgid "read the rest of the word"
 msgstr "odczytaj resztę słowa"
 
@@ -45863,7 +45871,7 @@ msgstr "odczytaj odkrytą kartę"
 msgid "read trumps and the suit led"
 msgstr "odczytaj atut i kolor wyjścia"
 
-#: games/mania_pisania.rb:338
+#: games/mania_pisania.rb:349
 msgid "read typing progress"
 msgstr "odczytaj postęp pisania"
 
@@ -46075,7 +46083,7 @@ msgstr "przywróć kolejność otrzymania kart"
 msgid "resume play"
 msgstr "wznów grę"
 
-#: games/categories.rb:1455
+#: games/categories.rb:1471
 msgid "revealing answers"
 msgstr "ujawnianie odpowiedzi"
 
@@ -46083,7 +46091,7 @@ msgstr "ujawnianie odpowiedzi"
 msgid "reverse"
 msgstr "zmiana kierunku"
 
-#: games/categories.rb:1456
+#: games/categories.rb:1472
 msgid "reviewing answers"
 msgstr "ocenianie odpowiedzi"
 
@@ -46115,11 +46123,11 @@ msgstr "wieża"
 msgid "rotate the board"
 msgstr "obróć planszę"
 
-#: games/categories.rb:271
+#: games/categories.rb:273
 msgid "rotating judge"
 msgstr "sędzia rotacyjny"
 
-#: games/categories.rb:1457
+#: games/categories.rb:1473
 msgid "round completed"
 msgstr "runda zakończona"
 
@@ -46239,7 +46247,7 @@ msgstr "spacja"
 msgid "spades"
 msgstr "pik"
 
-#: games/mania_pisania.rb:336
+#: games/mania_pisania.rb:347
 msgid "spell the current word"
 msgstr "literuj słowo"
 
@@ -46301,7 +46309,7 @@ msgstr "przejdź do warstwy %{layer}"
 msgid "table master"
 msgstr "gospodarz stołu"
 
-#: games/categories.rb:271
+#: games/categories.rb:273
 msgid "table master judge"
 msgstr "stały sędzia będący założycielem stołu"
 
@@ -46444,7 +46452,7 @@ msgstr "dwie linie"
 msgid "two pairs"
 msgstr "dwie pary"
 
-#: games/mania_pisania.rb:322 games/mania_pisania.rb:368
+#: games/mania_pisania.rb:333 games/mania_pisania.rb:379
 msgid "typing"
 msgstr "pisze"
 
@@ -46466,7 +46474,7 @@ msgstr "dublet do zamknięcia"
 msgid "unique, 10 points"
 msgstr "unikalna, 10 punktów"
 
-#: games/categories.rb:1088
+#: games/categories.rb:1092
 msgid "unique, 2 points"
 msgstr "unikalna, 2 punkty"
 
@@ -46534,7 +46542,7 @@ msgstr "podgląd twojej karty punktacji"
 msgid "waiting for a game"
 msgstr "oczekiwanie na grę"
 
-#: games/categories.rb:482
+#: games/categories.rb:484
 msgid "waiting for the judge"
 msgstr "oczekuje na sędziego"
 
@@ -46542,11 +46550,11 @@ msgstr "oczekuje na sędziego"
 msgid "waiting for the next question"
 msgstr "oczekuje na kolejne pytanie"
 
-#: games/categories.rb:484
+#: games/categories.rb:486
 msgid "waiting for the next round"
 msgstr "oczekuje na następną rundę"
 
-#: games/categories.rb:480 games/quiz_party.rb:343
+#: games/categories.rb:482 games/quiz_party.rb:343
 msgid "waiting to reveal"
 msgstr "oczekuje na ujawnienie"
 
@@ -46664,7 +46672,7 @@ msgstr "pisanie poziome"
 msgid "write vertically"
 msgstr "pisanie pionowe"
 
-#: games/categories.rb:478
+#: games/categories.rb:480
 msgid "writing"
 msgstr "pisze"
 

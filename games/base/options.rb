@@ -130,6 +130,8 @@ module GameRoomGames
 
       # Published tournament options already belong to a fixed match identity.
       # New-game defaults must not silently upgrade that accepted document.
+      # Games drawing new setup values can use an optional block (exclusive
+      # upper bound) for offline seeded starts, otherwise their normal source.
       def game_start_options(values, players:, fixed: false)
         options = fixed ? normalize_options(values) : new_game_options(values)
         options_for_team_roster(options, players: players)

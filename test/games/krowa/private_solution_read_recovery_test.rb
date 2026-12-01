@@ -31,5 +31,29 @@ channel.update(run.replay, 'Alice', run.context)
 assert(channel.word == 'kot', 'The private solution did not recover after the file lock')
 assert(!channel.due?, 'A recovered private solution remains scheduled for polling')
 assert(run.replay.state[:solution].nil?, 'Recovering a surrendered solution exposed it to active players')
+reads_after_recovery = storage.reads
+20.times do
+  assert(channel.update(run.replay, 'Alice', run.context) { raise 'Idle display opened a task' } == 'kot', 'The revealed word disappeared')
+end
+assert(storage.reads == reads_after_recovery, 'The same private word was read once per unrelated presentation')
+assert(!channel.update(run.replay, 'Bob', run.context), 'Changing viewers kept the previous private word')
+
+require_relative '../../support/room_interface'
+require_relative '../../../games/krowa_support/client'
+module EltenAPI
+  module Tasks
+    def self.run(**, &worker)
+      # ELTEN calls the task with its progress reporter and cancellation token.
+      Thread.new { worker.call(Object.new, Object.new) }.value
+    end
+  end
+end
+client = run.game.build_client(run.program, transport: transport)
+spoken = []
+client.define_singleton_method(:speak) { |line, **| spoken << line }
+before_client = storage.reads
+20.times { client.after_events(run.replay, 'Alice', context: run.context) }
+assert(spoken == ['Solution: kot.'], 'The native task arguments lost or repeated the private result')
+assert(storage.reads == before_client + 2, 'The client reopened the two private snapshot paths when idle')
 
 puts 'PASS Krowa surrendered owner: bounded private-file retry without a new public game event or self-message'
