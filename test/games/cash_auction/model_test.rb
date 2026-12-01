@@ -183,6 +183,12 @@ module CashAuctionModelTest
     assert_equal([:finished, 8, 'Alice', false], [current.state[:phase], current.state[:completed_rounds], current.winner, current.draw])
     assert_equal([1240, 920, 920, 920], current.state[:cash])
     assert_equal(48, current.accepted_events.length)
+    native = GameRoomSnapshot::EventLog.from_owned(Marshal.load(Marshal.dump(f.events)))
+    assert(f.game.replay(f.session, native, f.repository).accepted_events.equal?(native),
+      'A completed auction recopied its accepted native history')
+    current.accepted_events.clear
+    assert_equal(48, f.replay.accepted_events.size, 'Editing the returned list changed the source')
+    current = f.replay
     cold = GameRoomGames::CashAuction.new.replay(f.session, f.events, f.repository)
     assert_equal(current, cold, 'Full eight-round cold replay differed')
     original = Marshal.dump(f.events)

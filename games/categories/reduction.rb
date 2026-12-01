@@ -282,29 +282,21 @@ module GameRoomGames
         actor = input.actor
         event_id = input.id
         value = input.value
-        accepted_event = false
+        return false unless state[:phase] == :review && owner?(players, actor)
         parsed = parse_score(value)
-        expected = expected_round_scores(state)
-        scored_player = parsed == nil ? nil : state[:active_players][parsed[:player_index]]
-        if state[:phase] == :review && owner?(players, actor) && reviews_complete?(state) &&
-            scored_player != nil && expected[scored_player] == parsed[:points] &&
-            !player_hash_key?(state[:round_scores], scored_player)
-          player = scored_player
-          state[:round_scores][player] = parsed[:points]
-          state[:scores][player] = state[:scores].fetch(player, 0) + parsed[:points]
-          accepted_event = true
-          history << history_entry(
-            event_id,
-            n_("%{player} scored %{points} point in this round.",
-              "%{player} scored %{points} points in this round.", parsed[:points]) % {
-              player: participant_name(player),
-              points: parsed[:points]
-            },
-            player,
-            :score
-          )
-        end
-        accepted_event
+        return false unless parsed && parsed[:player_index].between?(0, state[:active_players].size - 1)
+        player = state[:active_players].fetch(parsed[:player_index])
+        return false if player_hash_key?(state[:round_scores], player) || !reviews_complete?(state)
+        points = parsed[:points]
+        return false unless expected_round_scores(state)[player] == points
+        state[:round_scores][player] = points
+        state[:scores][player] = state[:scores].fetch(player, 0) + points
+        history << history_entry(event_id,
+          n_("%{player} scored %{points} point in this round.",
+            "%{player} scored %{points} points in this round.", points) % {
+            player: participant_name(player), points: points
+          }, player, :score)
+        true
       end
 
       def reduce_round_finished(frame, input)

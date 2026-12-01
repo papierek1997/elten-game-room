@@ -40,7 +40,7 @@ module GameRoomGames
         GameRoomSessionClock.attach(state, session)
         current = state[:phase] == :answering ? input.players[state[:leader]] : nil
         Replay.new(board: nil, players: input.players, current_player: current, winner: state[:winner], draw: state[:draw],
-          state: state, accepted_events: positions.map { |position| input.events.fetch(position) }, history: history)
+          state: state, accepted_events: input.accepted_rows(positions, mutable_raw: true), history: history)
       end
 
       private

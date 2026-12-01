@@ -4,8 +4,7 @@ require_relative '../../support/model_contract'
 include GameRoomTest::Assertions
 reference = JSON.parse(File.read(File.join(__dir__, '../../fixtures/contracts/v2/poker.json')))
 hashes = JSON.parse(File.read(File.join(__dir__, '../../fixtures/contracts/v3/poker_bot_evidence.json')))
-env = GameRoomTest::PrivateSimulation.new_game(game: GameRoomGames::Poker.new,
-  players: reference.fetch('players'), options: reference.fetch('options'), seed: reference.fetch('seed'))
+env = GameRoomTest::PrivateSimulation.from_contract(game: GameRoomGames::Poker.new, item:reference)
 stages = [*reference.fetch('steps'), reference.fetch('final')]
 assert_equal(stages.size.times.map(&:to_s), hashes.keys, 'Unexpected evidence checkpoints')
 stages.each_with_index do |expected, index|

@@ -88,6 +88,21 @@ puts "PASS LearnedStrategy loads only from training and completes six determinis
 require_relative '../../games/poker'
 require_relative '../../games/roulette'
 require_relative '../../games/scopa'
+require_relative '../../games/billiards'
+pool = GameRoomGames::Billiards.new
+[{}, {'layout'=>'single'}].zip([10, 2]).each do |opts, expected_count|
+  env = GameRoomSimulation::Environment.new_game(game:pool, players:first_players, options:opts, seed:10)
+  assert(env.replay.state[:balls].size == expected_count, 'Offline rack differs from a newly created table')
+end
+racks = [11,11,12].zip([first_players,first_players.reverse,first_players]).map do |seed,players|
+  env = GameRoomSimulation::Environment.new_game(game:pool, players:players, options:{'discipline'=>'english'}, seed:seed)
+  opts = JSON.parse(env.session.fetch('options'))
+  assert(opts.fetch('rack_seed').between?(0,2**31-1), 'Invalid competition rack seed')
+  assert(pool.game_start_options(opts,players:players,fixed:true) { raise 'A fixed rack was redrawn' } == opts,
+    'Resuming a fixed match must keep its original rack')
+  opts.fetch('rack_seed')
+end
+assert(racks[0]==racks[1] && racks[0]!=racks[2], 'A seat swap must not change the seeded opening rack')
 openers = (1..32).map do |seed|
   env = GameRoomSimulation::Environment.new_game(game: game, players: first_players, seed: seed)
   assert(env.events.map { |e| e['action'] } == ['tic_tac_toe_start'], 'Training skipped the real random first turn')

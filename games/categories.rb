@@ -38,7 +38,8 @@ module GameRoomGames
     CATEGORY_INDEX = CATEGORY_IDS.each_with_index.to_h.freeze
     CATEGORY_VERSION_KEY = 'category_version'.freeze
     ORIGINAL_CATALOG_VERSION = 3
-    CURRENT_CATEGORY_VERSION = 4
+    CUMULATIVE_CATALOG_VERSION = 4
+    CURRENT_CATEGORY_VERSION = 5
     LEGACY_CATEGORY_SETS = {
       'easy' => LEGACY_EASY_CATEGORY_IDS,
       'medium' => LEGACY_MEDIUM_CATEGORY_IDS,
@@ -49,6 +50,7 @@ module GameRoomGames
       2 => { 'easy' => LEGACY_EASY_CATEGORY_IDS, 'medium' => V2_MEDIUM_CATEGORY_IDS, 'hard' => V2_HARD_CATEGORY_IDS }.freeze,
       # Seeded rounds reconstruct their categories from the pool at creation.
       ORIGINAL_CATALOG_VERSION => CategoriesCatalog::BY_DIFFICULTY,
+      CUMULATIVE_CATALOG_VERSION => CategoriesCatalog::POOLS,
       CURRENT_CATEGORY_VERSION => CategoriesCatalog::POOLS
     }.freeze
     CATEGORY_SET_CUSTOM = "custom".freeze
@@ -844,7 +846,9 @@ module GameRoomGames
         judge = judge_index(state[:options], state[:players], round, state)
         duration = state[:options]["round_time"].to_i
         deadline = duration > 0 ? context.now.to_i + duration : 0
-        categories = draw_categories(state[:options], draw, round)
+        categories = draw_categories(state[:options], draw, round) do |size|
+          context.random_source.roll(count: 1, sides: size).values.first - 1
+        end
         letters = draw_round_letters(state[:options], categories, letter) do |size|
           context.random_source.roll(count: 1, sides: size).values.first - 1
         end
@@ -1188,7 +1192,7 @@ module GameRoomGames
     def category_set_definition(version)
       easy = catalog_version?(version) ? _("Easy, 29 categories") : _("Easy, 9 categories")
       medium, hard = case version
-      when CURRENT_CATEGORY_VERSION then [_("Medium, 58 categories"), _("Hard, 86 categories")]
+      when CUMULATIVE_CATALOG_VERSION, CURRENT_CATEGORY_VERSION then [_("Medium, 58 categories"), _("Hard, 86 categories")]
       when ORIGINAL_CATALOG_VERSION then [_("Medium, 29 categories"), _("Hard, 28 categories")]
       else [_("Medium, 18 categories"), _("Hard, 27 categories")]
       end
@@ -1214,7 +1218,7 @@ module GameRoomGames
     end
 
     def catalog_version?(version)
-      version == ORIGINAL_CATALOG_VERSION || version == CURRENT_CATEGORY_VERSION
+      version.is_a?(Integer) && version.between?(ORIGINAL_CATALOG_VERSION, CURRENT_CATEGORY_VERSION)
     end
 
     def custom_category_ids(version)
@@ -1244,6 +1248,18 @@ module GameRoomGames
     def draw_categories(options, random_value, round)
       pool = selected_category_pool(options)
       count = options["round_category_count"].to_i
+      if category_pool_version(options) == CURRENT_CATEGORY_VERSION
+        return pool.dup if count >= pool.size
+        # Sample without replacement from the remaining entropy of the same
+        # round, independent of the letter. Display in catalogue order.
+        shuffled = pool.dup
+        count.times do |index|
+          selected = index + yield(shuffled.size - index)
+          shuffled[index], shuffled[selected] = shuffled[selected], shuffled[index]
+        end
+        return pool & shuffled.first(count)
+      end
+      # The physical seed in older tables was interpreted through the letter.
       seed = random_value.to_i * 1_000_003 + round.to_i * 97 + pool.length
       shuffled = pool.dup
       (shuffled.length - 1).downto(1) do |index|
@@ -1331,7 +1347,7 @@ module GameRoomGames
       available = available_letters(state[:options],state[:used_letters])
       random = Random.new(seed.to_i(16))
       draw = random.rand(available.size)+1
-      categories = draw_categories(state[:options],draw,round)
+      categories = draw_categories(state[:options],draw,round) { |size| random.rand(size) }
       letters = draw_round_letters(state[:options], categories, available[draw-1]) { |size| random.rand(size) }
       {attempt:attempt, round:round, judge_index:judge_index(state[:options],state[:players],round,state),
         letter:letters.first, letters:letters, deadline:parts.last.to_i, categories:categories}
@@ -1339,7 +1355,7 @@ module GameRoomGames
 
     def parse_score(value)
       parts = value.to_s.split(",", 2)
-      return nil if parts.length != 2
+      return nil unless parts.length == 2 && /\A[0-9]+\z/.match?(parts[0])
 
       { player_index: Integer(parts[0], 10), points: Integer(parts[1], 10) }
     rescue ArgumentError

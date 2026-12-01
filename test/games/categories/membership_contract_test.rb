@@ -6,14 +6,14 @@ require_relative '../../support/sequence_random'
 class CategoriesMembershipFixture
   attr_reader :game, :players, :repository, :session, :context, :events
 
-  def initialize(players: %w[Alice Bob Carol Dave], judge_mode: 'rotating')
+  def initialize(players: %w[Alice Bob Carol Dave], judge_mode: 'rotating', extra_options: {})
     @game = GameRoomGames::Categories.new
     @players = players
     @repository = CategoriesRepository.new(players)
     options = game.normalize_options(game.default_options.merge(
       'category_set' => 'custom', 'custom_categories' => %w[country city],
       'round_category_count' => 2, 'round_time' => 90, 'target_score' => 100,
-      'judge_mode' => judge_mode))
+      'judge_mode' => judge_mode).merge(extra_options))
     @session = {'options' => JSON.generate(options)}
     @context = GameRoomGames::ActionContext.new(session_id: 901, table_id: 902,
       now: 100, table_owner: 'Alice',
@@ -185,3 +185,26 @@ assert(f.game.replay(f.session, f.events[0...-1] + [invalid], f.repository).stat
   'A different insertion account removed a participant')
 
 puts 'PASS Categories membership model: private cleanup, stable review IDs, score rollback, immutable completed history, rotating/permanent judge, interrupted outcome and authenticated removal'
+
+# The next permanent judge was tied for the lead. Once the other leader
+# leaves too, a judge must not win by scoring a round with no answerers.
+categories = %w[country city fruit vegetable music_group]
+f = CategoriesMembershipFixture.new(judge_mode: 'master', extra_options: {
+  'custom_categories'=>categories, 'round_category_count'=>5, 'target_score'=>10, 'tie_mode'=>'extra_cycle'})
+{'Bob'=>%w[Argentina Athens Apple Asparagus ABBA], 'Carol'=>%w[Austria Amsterdam Apricot Artichoke Aerosmith],
+  'Dave'=>Array.new(5,'')}.each do |actor, answers|
+  f.commit(actor, surface_action('answer_sheet','submit','answers'=>categories.zip(answers).to_h))
+end
+f.commit('Alice')
+%w[Bob Carol Dave].each { |actor| f.commit(actor) }
+f.commit('Alice')
+f.grade
+tied = f.commit('Alice')
+assert(tied.state[:tie_break_players] == %w[Bob Carol], 'Did not reach a real tie')
+f.context.now = tied.state[:resume_at]
+f.commit('Alice')
+cancelled = f.remove(%w[Alice Carol], owner:'Bob', judge_left:true)
+f.context.now = cancelled.state[:resume_at]
+continued = f.commit('Alice')
+assert(!continued.finished? && continued.state.values_at(:judge,:active_players) == ['Bob',['Dave']],
+  'The permanent judge was their own only contestant')

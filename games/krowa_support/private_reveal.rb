@@ -21,7 +21,7 @@ module GameRoomGames
 
     def update(replay, viewer, context)
       @context = context
-      key = [context.session_id, replay.state[:round], replay.state[:commitment]]
+      key = [context.table_id, context.session_id, replay.state[:round], replay.state[:commitment], viewer.to_s.downcase]
       if @key != key
         @key, @word, @last_request = key, nil, -Float::INFINITY
       end
@@ -32,7 +32,22 @@ module GameRoomGames
       surrendered = player && state[:surrender_words].key?(player)
       host = context.table_owner.to_s.empty? ? replay.players.first : context.table_owner
       @request_needed = surrendered && !@word && !replay.finished?
-      if surrendered && same?(viewer, host)
+      own_read = surrendered && !@word && same?(viewer, host) && @clock.call - @last_request >= 5
+      return @word unless own_read || due?
+
+      work = -> { deliver(replay, viewer, context, surrendered, host, own_read) }
+      block_given? ? yield(work) : work.call
+    rescue HiddenSubmissions::StorageError
+      # Recover even without a new public move, without retrying every UI tick.
+      @last_request = @clock.call
+      raise
+    end
+
+    private
+
+    def deliver(replay, viewer, context, surrendered, host, own_read)
+      state = replay.state
+      if own_read
         secret = secret_for(replay, context)
         @word = secret.payload["word"] if secret
       end
@@ -62,14 +77,7 @@ module GameRoomGames
         send_packet(host, "request", state) unless same?(viewer, host)
       end
       @word
-    rescue HiddenSubmissions::StorageError
-      # The client reports the read failure. Retain a bounded retry for a
-      # surrendered host too; no further public move may arrive to wake it.
-      @last_request = @clock.call
-      raise
     end
-
-    private
 
     def same?(left, right); left.to_s.casecmp(right.to_s).zero?; end
 

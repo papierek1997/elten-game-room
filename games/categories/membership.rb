@@ -124,8 +124,11 @@ module GameRoomGames
       state[:departed_players].concat(departed)
       state[:roster_revision] += 1
       state[:judge_queue] -= departed
-      state[:tie_break_players]&.reject! { |player| includes_player?(departed, player) }
       state[:permanent_judge] = authority if permanent && judge_departed
+      if state[:tie_break_players]
+        eligible = remaining_contestants(state)
+        state[:tie_break_players].select! { |player| includes_player?(eligible, player) }
+      end
       departed.each do |player|
         frame.history << history_entry(input.id,
           _("%{player} left this game.") % {player: participant_name(player)}, player, :departure)

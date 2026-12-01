@@ -82,6 +82,15 @@ end
   selection = f.game.automatic_action(before, 'Alice', context: f.context)
   status, plan = f.game.action_for(selection, before, 'Alice', context: f.context)
   assert(status == :ok && plan.events.last.action == 'round_finished', 'Missing real scoring batch')
+  last_player = plan.events[-2]
+  points = last_player.value.split(',').last
+  ['-1', '99999999999999999999'].each do |bad_seat|
+    row = {'id'=>f.events.size + 1, 'actor'=>'Alice', 'action'=>last_player.action,
+      'value'=>[bad_seat, points].join(','), 'created_at'=>f.context.now}
+    actual = f.replay(f.events + [row])
+    check.call(actual.accepted_events == before.accepted_events && actual.state[:scores] == before.state[:scores],
+      'An out-of-range scorer was accepted')
+  end
   (1...plan.events.length).each do |prefix_size|
     records = f.events.map(&:dup)
     append_plan(records, GameRoomGames::ActionPlan.new(events: plan.events.take(prefix_size)), 'Alice', now: f.context.now)

@@ -22,12 +22,21 @@ module BilliardsModelTest
     assert_equal(remembered, Marshal.dump(match.replay), 'Mutable physics or replay cache escaped')
     cold = GameRoomGames::Billiards.new.replay(match.session, match.events, match.repository)
     assert_equal(after, cold, 'Cold/incremental replay differs')
+    source = GameRoomSnapshot::EventLog.from_owned(Marshal.load(Marshal.dump(match.events)))
+    assert(match.game.replay(match.session, source, match.repository).accepted_events.equal?(source),
+      'An unchanged native event log was rebuilt')
+    after.accepted_events.pop
+    assert_equal(source.size, match.replay.accepted_events.size, 'Editing a returned raw list changed the game')
+    after = match.replay
     assert_equal(:invalid, match.game.action_for({'kind'=>'billiards', 'action'=>'shot', 'revision'=>0, 'shot'=>match.shot}, after, 'Alice').first)
     assert_equal(:invalid, match.game.action_for(match.selection('finish').merge('revision'=>after.state[:revision].to_f), after, 'Alice').first)
     assert_equal(:invalid, match.game.action_for(match.selection('place', 'ball'=>0, 'x'=>after.state[:balls][1].x * 10_000, 'y'=>6350), after, 'Alice').first)
     forged = match.events + [{'id'=>99, 'actor'=>'Mallory', 'action'=>'finish', 'value'=>JSON.generate('revision'=>after.state[:revision])},
       {'id'=>100, 'actor'=>'Alice', 'action'=>'shot', 'value'=>JSON.generate('revision'=>after.state[:revision], 'shot'=>match.shot.merge('power'=>Float::INFINITY.to_s))}]
     assert_equal(after.accepted_events, match.game.replay(match.session, forged, match.repository).accepted_events)
+    mixed = GameRoomSnapshot::EventLog.from_owned(Marshal.load(Marshal.dump(forged)))
+    assert_equal(source, match.game.replay(match.session, mixed, match.repository).accepted_events,
+      'Reusing a native log bypassed filtering')
     # Authentication and earlier bytes are rechecked even after caching a prefix.
     altered = Marshal.load(Marshal.dump(match.events))
     altered[0]['actor'] = 'Mallory'

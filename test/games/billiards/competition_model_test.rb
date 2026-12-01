@@ -30,6 +30,8 @@ module BilliardsCompetitionModelTest
     assert(ended.finished?)
     assert(!ended.draw)
     assert(match.game.result_text(ended).include?('Alice'))
+    assert_equal([match.game.result_text(ended)], ended.history.select { |line| line.kind == :result }.map(&:text),
+      'A saved text history must contain exactly one complete match result')
     %w[eight nine snooker].each do |discipline|
       game = BilliardsFixture::Match.new(players: %w[Alice Bob], options: {'discipline'=>discipline})
       replay = game.replay
@@ -42,6 +44,7 @@ module BilliardsCompetitionModelTest
     series = BilliardsFixture::Match.new(players: %w[Alice Bob], options: {'discipline'=>'eight', 'race_to'=>2})
     frame = series.submit('concede')
     assert_equal(:rack_end, frame.state[:phase])
+    assert(!frame.history.any? { |line| line.kind == :result }, 'An interim rack was reported as the match result')
     assert_equal([nil,series.repository.event_id(series.events.last)],frame.round_timing,'Completed frame did not stop its clock')
     assert(frame.history.last.text.include?('Bob wins'), 'Interim winner announcement used the wrong seat')
     next_frame = series.submit('choice', {'choice'=>0})
