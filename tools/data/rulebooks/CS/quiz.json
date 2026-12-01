@@ -25,13 +25,13 @@
           "cs": "Na začátku kola jeden hráč vybírá ze tří náhodně nabídnutých kategorií. Jsi-li na řadě ty, vyber šipkami a potvrď Enterem. V tomto kole vás čekají tři otázky z vybrané kategorie; v příštím kole volí další hráč."
         },
         {
-          "cs": "Na každou otázku máš 20 sekund. Projdi odpovědi šipkami a svou volbu potvrď Enterem. Potvrzenou odpověď už nezměníš a ostatní ji neuvidí, dokud neodpovědí všichni nebo nevyprší čas."
+          "cs": "Ve výchozím nastavení máš na odpověď 20 sekund. Projdi odpovědi šipkami a svou volbu potvrď Enterem. Potvrzenou odpověď už nezměníš a ostatní ji neuvidí, dokud neodpovědí všichni nebo nevyprší čas."
         },
         {
           "cs": "Otázku zopakuje T, zbývající čas přečte Ctrl+Alt+T. Pět sekund před koncem zazní varování. Bez včasné odpovědi dostaneš nulu."
         },
         {
-          "cs": "Po vypršení času nebo odeslání všech odpovědí se dozvíte řešení a kdo získal bod. Třetí otázkou kolo končí. Před dalším kolem je pětisekundová přestávka. Souhrn kola připomene V, celkové výsledky přečte S."
+          "cs": "Po vypršení času nebo odeslání všech odpovědí uslyšíte správnou odpověď a shrnutí výsledků. Třetí otázkou kolo končí. Před dalším kolem je pětisekundová přestávka. Souhrn kola připomene V, celkové výsledky přečte S."
         }
       ]
     },
@@ -42,7 +42,7 @@
       },
       "paragraphs": [
         {
-          "cs": "Hraje se alespoň do 15 bodů. I když někdo cíle dosáhne už první otázkou kola, zodpovíte ještě zbývající otázky. Potom vyhrává hráč s nejvyšším součtem."
+          "cs": "Ve výchozím nastavení se hraje do 15 bodů. I když někdo cíle dosáhne už první otázkou kola, zodpovíte ještě zbývající otázky. Potom vyhrává hráč s nejvyšším součtem."
         },
         {
           "cs": "Při shodě na prvním místě přijde další celé kolo tří otázek. Pokračujete, dokud po dokončeném kole nezůstane jediný vedoucí hráč."

@@ -336,11 +336,11 @@ msgstr "%{copies} × %{set}"
 msgid "%{copies} × Double %{maximum}, %{count} tiles, up to %{players} players"
 msgstr "%{copies} × dvojité %{maximum}, %{count} kamenů, až %{players} hráčů"
 
-#: games/quiz_party.rb:812
+#: games/quiz_party.rb:816
 msgid "%{count} answered correctly."
 msgstr "Počet správných odpovědí: %{count}."
 
-#: games/quiz_party.rb:813
+#: games/quiz_party.rb:817
 msgid "%{count} answered incorrectly."
 msgstr "Počet nesprávných odpovědí: %{count}."
 
@@ -429,7 +429,7 @@ msgstr[0] "%{count} bod"
 msgstr[1] "%{count} body"
 msgstr[2] "%{count} bodů"
 
-#: games/quiz_party.rb:952
+#: games/quiz_party.rb:956
 msgid "%{count} question"
 msgid_plural "%{count} questions"
 msgstr[0] "%{count} otázka"
@@ -833,7 +833,7 @@ msgstr "%{number}. %{name}"
 msgid "%{number}. %{question}"
 msgstr "%{number}. %{question}"
 
-#: games/quiz_party.rb:1221
+#: games/quiz_party.rb:1225
 msgid "%{number}: %{answer}"
 msgstr "%{number}: %{answer}"
 
@@ -1017,7 +1017,7 @@ msgstr "%{player} hlásí hrst trumfů: %{cards}."
 msgid "%{player} answered correctly and takes the pool: %{amount}."
 msgstr "%{player} odpovídá správně a získává bank: %{amount}."
 
-#: games/quiz_party.rb:798
+#: games/quiz_party.rb:810
 msgid "%{player} answered correctly."
 msgstr "Hráč %{player} odpověděl správně."
 
@@ -1025,7 +1025,7 @@ msgstr "Hráč %{player} odpověděl správně."
 msgid "%{player} answered correctly: %{answer}. Pool won: %{amount}."
 msgstr "%{player} odpovídá správně: %{answer}. Získává bank: %{amount}."
 
-#: games/quiz_party.rb:800
+#: games/quiz_party.rb:810
 msgid "%{player} answered incorrectly."
 msgstr "Hráč %{player} odpověděl nesprávně."
 
@@ -1675,7 +1675,7 @@ msgstr "Hráč %{player} vybírá kategorii."
 msgid "%{player} is choosing a colour."
 msgstr "Hráč %{player} vybírá barvu."
 
-#: games/quiz_party.rb:573
+#: games/quiz_party.rb:585
 msgid "%{player} is choosing the category for round %{round}."
 msgstr "Hráč %{player} vybírá kategorii pro kolo %{round}."
 
@@ -2964,11 +2964,11 @@ msgstr "Hráč %{player} vyhrál dražbu se závazkem %{bid}."
 msgid "%{player} won the auction for %{property} at %{amount}."
 msgstr "Hráč %{player} vyhrál aukci nemovitosti %{property} za %{amount}."
 
-#: games/categories.rb:554 games/quiz_party.rb:473
+#: games/categories.rb:554 games/quiz_party.rb:483
 msgid "%{player} won the game with %{points} points."
 msgstr "Hráč %{player} vyhrál hru s bodovým ziskem %{points}."
 
-#: games/audio_ball.rb:230 games/axel_pong.rb:143 games/base.rb:544 games/base.rb:667 games/categories.rb:972 games/dealt_card_game.rb:188 games/ludo.rb:193 games/ludo.rb:400 games/mille_bornes/presentation.rb:127 games/public_event_replay.rb:136 games/quiz_party.rb:843 games/rummy.rb:576
+#: games/audio_ball.rb:230 games/axel_pong.rb:143 games/base.rb:544 games/base.rb:667 games/categories.rb:972 games/dealt_card_game.rb:188 games/ludo.rb:193 games/ludo.rb:400 games/mille_bornes/presentation.rb:127 games/public_event_replay.rb:136 games/quiz_party.rb:847 games/rummy.rb:576
 msgid "%{player} won the game."
 msgstr "Hráč %{player} vyhrál hru."
 
@@ -3249,7 +3249,7 @@ msgstr "%{player}: %{period}"
 msgid "%{player}: %{pieces}"
 msgstr "%{player}: %{pieces}"
 
-#: games/categories.rb:1426 games/mahjong.rb:182 games/mahjong_support/table_game.rb:192 games/mahjong_support/table_presentation.rb:60 games/quiz_party.rb:1235
+#: games/categories.rb:1426 games/mahjong.rb:182 games/mahjong_support/table_game.rb:192 games/mahjong_support/table_presentation.rb:60 games/quiz_party.rb:1239
 msgid "%{player}: %{points}"
 msgstr "%{player}: %{points}"
 
@@ -3515,7 +3515,7 @@ msgstr "%{profile}; počet karet: %{cards}; žolíci: %{jokers}"
 msgid "%{profile}; %{cards} cards; jokers: %{jokers}; bot delay: %{delay} s"
 msgstr "%{profile}; počet karet: %{cards}; žolíky: %{jokers}; prodleva bota: %{delay} s"
 
-#: games/quiz_party.rb:1218
+#: games/quiz_party.rb:1222
 msgid "%{prompt} %{answers}"
 msgstr "%{prompt} %{answers}"
 
@@ -3593,7 +3593,7 @@ msgstr "%{seat}: %{card}"
 msgid "%{seat}: %{card}."
 msgstr "%{seat}: %{card}."
 
-#: lib/game_duration.rb:55 lib/game_option_values.rb:107
+#: games/quiz_party.rb:323 lib/game_duration.rb:55 lib/game_option_values.rb:107
 msgid "%{seconds} second"
 msgid_plural "%{seconds} seconds"
 msgstr[0] "%{seconds} s"
@@ -3612,7 +3612,7 @@ msgstr "%{seconds} sekund na odpověď; cílový počet bodů: %{target}"
 msgid "%{seconds} seconds remaining"
 msgstr "Zbývající čas: %{seconds} s"
 
-#: games/categories.rb:1416 games/quiz_party.rb:1229 lib/game_surfaces/taboo_surface.rb:52
+#: games/categories.rb:1416 games/quiz_party.rb:1233 lib/game_surfaces/taboo_surface.rb:52
 msgid "%{seconds} seconds remaining."
 msgstr "Zbývající čas: %{seconds} s."
 
@@ -5892,7 +5892,7 @@ msgstr "4: vyberte jednu ponechanou kostku s hodnotou 4 k novému hodu."
 msgid "5 minutes"
 msgstr "5 minut"
 
-#: games/quiz_party.rb:316
+#: games/quiz_party.rb:319
 msgid "5 seconds remain."
 msgstr "Zbývá 5 sekund."
 
@@ -8225,7 +8225,7 @@ msgstr ""
 msgid "Answer questions correctly to earn points. Speed does not affect the score, provided you answer before the time expires."
 msgstr ""
 
-#: games/duck_racing_support/challenge_presentation.rb:322 games/quiz_party.rb:1261
+#: games/duck_racing_support/challenge_presentation.rb:322 games/quiz_party.rb:1265
 msgid "Answer sent."
 msgstr "Odpověď odeslána."
 
@@ -8631,7 +8631,7 @@ msgctxt "categories"
 msgid "Astronomical object"
 msgstr "Astronomický objekt"
 
-#: lib/tournaments/tournament_dates_editor.rb:33
+#: lib/tournaments/tournament_dates_editor.rb:43
 msgid "At a chosen time"
 msgstr "Ve zvoleném termínu"
 
@@ -10462,7 +10462,7 @@ msgstr "Klidný (krátká analýza)"
 msgid "Calza: exact calls can recover a die"
 msgstr "Calza: přesný počet může vrátit kostku"
 
-#: __app.rb:2411 __app.rb:3766 games/krowa_support/client.rb:220 games/krowa_support/client.rb:387 games/krowa_support/leaderboards.rb:239 games/rummy_ui.rb:26 lib/audio_ball/settings.rb:24 lib/axel_pong/settings.rb:41 lib/darts/settings.rb:44 lib/game_option_editor.rb:73 lib/game_room_screens.rb:370 lib/game_room_ui.rb:78 lib/game_screen.rb:749 lib/game_screen.rb:798 lib/game_surfaces/billiards_surface.rb:406 lib/game_surfaces/word_board.rb:208 lib/krowa_word_proposals.rb:119 lib/mania_pisania/client.rb:374 lib/mania_pisania/client.rb:728 lib/mania_pisania/text_import_dialog.rb:18 lib/quiz_contributions/views.rb:145 lib/quiz_contributions/views.rb:166 lib/table_voice_screen.rb:201 lib/tournaments/draft_details_editor.rb:123 lib/tournaments/draft_details_editor.rb:35 lib/tournaments/draft_editor.rb:42 lib/tournaments/local_fixed_team_execution_details.rb:40 lib/tournaments/local_fixed_team_execution_details.rb:68 lib/tournaments/local_test_dialogs.rb:182 lib/tournaments/local_test_dialogs.rb:213 lib/tournaments/match_entry_screen.rb:386 lib/tournaments/public_preview.rb:104 lib/tournaments/publication_editor.rb:82 lib/tournaments/server_forfeit_screen.rb:183 lib/tournaments/server_forfeit_screen.rb:207 lib/tournaments/server_forfeit_screen.rb:217 lib/tournaments/server_forfeit_screen.rb:30 lib/tournaments/server_forfeit_screen.rb:62 lib/tournaments/server_forfeit_screen.rb:86 lib/tournaments/tournament_dates_editor.rb:63 lib/tournaments/tournament_setup_editor.rb:31
+#: __app.rb:2411 __app.rb:3766 games/krowa_support/client.rb:220 games/krowa_support/client.rb:387 games/krowa_support/leaderboards.rb:239 games/rummy_ui.rb:26 lib/audio_ball/settings.rb:24 lib/axel_pong/settings.rb:41 lib/darts/settings.rb:44 lib/game_option_editor.rb:73 lib/game_room_screens.rb:370 lib/game_room_ui.rb:78 lib/game_screen.rb:749 lib/game_screen.rb:798 lib/game_surfaces/billiards_surface.rb:406 lib/game_surfaces/word_board.rb:208 lib/krowa_word_proposals.rb:119 lib/mania_pisania/client.rb:374 lib/mania_pisania/client.rb:728 lib/mania_pisania/text_import_dialog.rb:18 lib/quiz_contributions/views.rb:145 lib/quiz_contributions/views.rb:166 lib/table_voice_screen.rb:201 lib/tournaments/draft_details_editor.rb:123 lib/tournaments/draft_details_editor.rb:35 lib/tournaments/draft_editor.rb:42 lib/tournaments/local_fixed_team_execution_details.rb:40 lib/tournaments/local_fixed_team_execution_details.rb:68 lib/tournaments/local_test_dialogs.rb:182 lib/tournaments/local_test_dialogs.rb:213 lib/tournaments/match_entry_screen.rb:386 lib/tournaments/public_preview.rb:104 lib/tournaments/publication_editor.rb:82 lib/tournaments/server_forfeit_screen.rb:183 lib/tournaments/server_forfeit_screen.rb:207 lib/tournaments/server_forfeit_screen.rb:217 lib/tournaments/server_forfeit_screen.rb:30 lib/tournaments/server_forfeit_screen.rb:62 lib/tournaments/server_forfeit_screen.rb:86 lib/tournaments/tournament_dates_editor.rb:75 lib/tournaments/tournament_setup_editor.rb:31
 msgid "Cancel"
 msgstr "Zrušit"
 
@@ -11168,7 +11168,7 @@ msgstr ""
 msgid "Check pays nothing and is available only with nothing to call. Call pays the difference to the current bet, or the rest of your stack if that is smaller. Fold abandons this hand and any chance at its pots. A raise first calls, then increases the bet by at least the previous full raise; the opening minimum is based on the big blind."
 msgstr ""
 
-#: lib/tournaments/public_screen.rb:213
+#: lib/tournaments/public_screen.rb:214
 msgid "Check pending changes"
 msgstr "Zkontrolovat nevyřízené změny"
 
@@ -11208,7 +11208,7 @@ msgstr "Zkontroluj pořadí. Pokud se dva hráči dělí o první místo, dalš�
 msgid "Check the result: a winner cannot lose by forfeit, and all small-point values must be valid."
 msgstr "Zkontroluj výsledek. Vítěz nemůže prohrát kontumačně a pomocné body musí být platná čísla."
 
-#: lib/tournaments/tournament_setup_editor.rb:227
+#: lib/tournaments/tournament_dates_editor.rb:125 lib/tournaments/tournament_setup_editor.rb:223
 msgid "Check tournament settings and dates: %{reason}"
 msgstr "Zkontrolujte nastavení a termíny turnaje: %{reason}"
 
@@ -11871,7 +11871,7 @@ msgstr "Vyberte kámen i jeho vláček"
 msgid "Choose cards to exchange"
 msgstr "Vyberte karty k výměně"
 
-#: lib/tournaments/tournament_dates_editor.rb:116 lib/tournaments/tournament_setup_editor.rb:225
+#: lib/tournaments/tournament_dates_editor.rb:29
 msgid "Choose different start and end times, or turn off the playing-hours limit."
 msgstr "Vyber různé časy začátku a konce, nebo omezení herních hodin vypni."
 
@@ -12034,7 +12034,7 @@ msgstr ""
 msgid "Choose the card represented by the joker"
 msgstr "Vyberte kartu, kterou žolík zastupuje"
 
-#: games/quiz_party.rb:561
+#: games/quiz_party.rb:573
 msgid "Choose the category for round %{round}"
 msgstr "Vyberte kategorii pro kolo %{round}"
 
@@ -12847,7 +12847,7 @@ msgstr "Správná odpověď (A)"
 msgid "Correct answer: %{answer}"
 msgstr "Správná odpověď: %{answer}"
 
-#: games/duck_racing_support/presentation.rb:480 games/duck_racing_support/presentation.rb:685 games/quiz_party.rb:767
+#: games/duck_racing_support/presentation.rb:480 games/duck_racing_support/presentation.rb:685 games/quiz_party.rb:779
 msgid "Correct answer: %{answer}."
 msgstr "Správná odpověď: %{answer}."
 
@@ -13176,7 +13176,7 @@ msgstr "Vytvořit stůl nebo se připojit k tomuto zápasu"
 msgid "Create table"
 msgstr "Vytvořit stůl"
 
-#: lib/tournaments/public_screen.rb:211
+#: lib/tournaments/public_screen.rb:212
 msgid "Create tournament"
 msgstr "Vytvořit turnaj"
 
@@ -13892,7 +13892,7 @@ msgstr ""
 msgid "Daily Krowa: a common 3-to-9-letter word selected for the Warsaw date using server time. Random word: 3 to 13 letters or a random length. Race: the same lengths and a choice between time and attempt scoring. Word Tower: random lengths from 3 to 8 without a length setting."
 msgstr ""
 
-#: lib/tournaments/tournament_dates_editor.rb:56
+#: lib/tournaments/tournament_dates_editor.rb:68
 msgid "Daily end time"
 msgstr "Konec herních hodin"
 
@@ -13908,7 +13908,7 @@ msgstr "Začátek hry každý den"
 msgid "Daily playing hours: %{start}–%{end} (%{zone}, fixed offset)."
 msgstr "Zápasy lze každý den zahajovat od %{start} do %{end} (%{zone}, pevný posun vůči UTC)."
 
-#: lib/tournaments/tournament_dates_editor.rb:55
+#: lib/tournaments/tournament_dates_editor.rb:67
 msgid "Daily start time"
 msgstr "Začátek herních hodin"
 
@@ -13985,7 +13985,7 @@ msgstr "Datum"
 msgid "Date range: %{from} to %{to} (inclusive; Europe/Warsaw)"
 msgstr ""
 
-#: lib/tournaments/tournament_dates_editor.rb:32 lib/tournaments/tournament_setup_editor.rb:104
+#: lib/tournaments/tournament_dates_editor.rb:42 lib/tournaments/tournament_setup_editor.rb:104
 msgid "Dates and playing hours"
 msgstr "Termíny a herní časy"
 
@@ -13993,7 +13993,7 @@ msgstr "Termíny a herní časy"
 msgid "Dates are optional. Without a date, you open or close registration and start the tournament yourself. The final deadline is a reminder, not an automatic result."
 msgstr "Termíny jsou volitelné. Bez zadaného termínu otevíráte a uzavíráte přihlašování a zahajujete turnaj sami. Konečný termín je připomínka, neurčuje výsledky."
 
-#: lib/tournaments/tournament_dates_editor.rb:32
+#: lib/tournaments/tournament_dates_editor.rb:42
 msgid "Dates are optional. Without a date, you open or close registration and start the tournament yourself. The final deadline prevents new matches from starting, but does not stop games already in progress or award results."
 msgstr "Termíny jsou nepovinné. Bez nich sami otevíráte a uzavíráte přihlášky a zahajujete turnaj. Konečný termín blokuje zahájení nových zápasů, ale nepřerušuje rozehrané hry ani neurčuje výsledky."
 
@@ -19201,7 +19201,7 @@ msgstr "Nepovolený přímý zásah za čarou rozbití."
 msgid "Illegal play from the D into baulk."
 msgstr "Nedovolený strk z D do pole baulk."
 
-#: lib/tournaments/tournament_dates_editor.rb:33
+#: lib/tournaments/tournament_dates_editor.rb:43
 msgid "Immediately"
 msgstr "Ihned"
 
@@ -20358,7 +20358,7 @@ msgstr "Připojit se k hovoru"
 msgid "Join the Power Games group before proposing a word. The proposal thread must be accessible to your account."
 msgstr "Před navržením slova se přidejte do skupiny Power Games. Vaše konto musí mít přístup k vláknu s návrhy."
 
-#: lib/tournaments/public_preview.rb:103 lib/tournaments/public_preview.rb:358 lib/tournaments/public_screen.rb:225
+#: lib/tournaments/public_preview.rb:103 lib/tournaments/public_preview.rb:358 lib/tournaments/public_screen.rb:226
 msgid "Join tournament"
 msgstr "Přihlásit se do turnaje"
 
@@ -20462,7 +20462,7 @@ msgstr "V tomto rozdání si necháváš všechny karty."
 msgid "Keep changes to this question?"
 msgstr "Zachovat změny této otázky?"
 
-#: lib/tournaments/tournament_dates_editor.rb:49
+#: lib/tournaments/tournament_dates_editor.rb:61
 msgid "Keep existing playing windows"
 msgstr "Zachovat stávající časy hry"
 
@@ -21002,7 +21002,7 @@ msgstr "Opustit stůl"
 msgid "Leave this card on your square. It affects the next duck to stop there."
 msgstr "Nechte kartu na svém políčku. Zapůsobí na další kachnu, která se tam zastaví."
 
-#: lib/tournaments/public_preview.rb:366 lib/tournaments/public_screen.rb:231
+#: lib/tournaments/public_preview.rb:366 lib/tournaments/public_screen.rb:232
 msgid "Leave tournament"
 msgstr "Odhlásit se z turnaje"
 
@@ -21159,7 +21159,7 @@ msgstr "Liblouis nedokázal přeložit toto slovo."
 msgid "Liblouis is not installed."
 msgstr "Liblouis není nainstalován."
 
-#: lib/tournaments/tournament_dates_editor.rb:47
+#: lib/tournaments/tournament_dates_editor.rb:59
 msgid "Limit playing hours"
 msgstr "Omezit herní časy"
 
@@ -21882,7 +21882,7 @@ msgstr "Spravovat účastníky"
 msgid "Manage properties on your own turn before rolling, or when resolving your debt. Build only in a complete colour group without mortgages. Construction must be even: add to a street with the fewest buildings in its group. Four houses can become one hotel, represented as the fifth building level. You cannot pile hotels onto one street while its neighbours remain undeveloped."
 msgstr ""
 
-#: lib/tournaments/public_preview.rb:210 lib/tournaments/public_preview.rb:365 lib/tournaments/public_screen.rb:229
+#: lib/tournaments/public_preview.rb:210 lib/tournaments/public_preview.rb:365 lib/tournaments/public_screen.rb:230
 msgid "Manage tournament"
 msgstr "Spravovat turnaj"
 
@@ -21921,7 +21921,7 @@ msgstr "Ruční označování, hlášení binga a potvrzení připravenosti"
 msgid "Manually"
 msgstr "Ručně"
 
-#: lib/tournaments/tournament_dates_editor.rb:33
+#: lib/tournaments/tournament_dates_editor.rb:43
 msgid "Manually by the organizer"
 msgstr "Ručně pořadatelem"
 
@@ -22773,7 +22773,7 @@ msgstr "Moje návrhy otázek"
 msgid "My statistics"
 msgstr "Moje statistiky"
 
-#: lib/game_room_ui.rb:155 lib/game_room_ui.rb:361 lib/game_room_widget.rb:228 lib/game_room_widget.rb:234 lib/tournaments/match_entry_screen.rb:273 lib/tournaments/public_screen.rb:196
+#: lib/game_room_ui.rb:155 lib/game_room_ui.rb:361 lib/game_room_widget.rb:228 lib/game_room_widget.rb:234 lib/tournaments/match_entry_screen.rb:273 lib/tournaments/public_screen.rb:198
 msgid "My tournaments"
 msgstr "Moje turnaje"
 
@@ -23222,7 +23222,7 @@ msgstr "Nejsou viditelné žádné společné karty."
 msgid "No complete five-card combination yet."
 msgstr "Zatím není k dispozici úplná kombinace pěti karet."
 
-#: lib/tournaments/public_screen.rb:197
+#: lib/tournaments/public_screen.rb:199
 msgid "No completed tournaments."
 msgstr "Žádné dokončené turnaje."
 
@@ -23238,7 +23238,7 @@ msgstr "Závazek ještě nebyl zvolen."
 msgid "No correct answer"
 msgstr "Žádná správná odpověď"
 
-#: lib/tournaments/public_screen.rb:197
+#: lib/tournaments/public_screen.rb:199
 msgid "No current tournaments."
 msgstr "Žádné aktuální turnaje."
 
@@ -24316,7 +24316,7 @@ msgstr "Odkryté kostky, bez sázení"
 msgid "Open match table"
 msgstr "Otevřít stůl zápasu"
 
-#: lib/tournaments/public_preview.rb:205 lib/tournaments/tournament_dates_editor.rb:34
+#: lib/tournaments/public_preview.rb:205 lib/tournaments/tournament_dates_editor.rb:44
 msgid "Open registration"
 msgstr "Otevřít přihlašování"
 
@@ -24324,7 +24324,7 @@ msgstr "Otevřít přihlašování"
 msgid "Open the score sheet"
 msgstr "Otevřít bodovací tabulku"
 
-#: lib/tournaments/public_screen.rb:224 lib/tournaments/public_screen.rb:81
+#: lib/tournaments/public_screen.rb:225 lib/tournaments/public_screen.rb:81
 msgid "Open tournament"
 msgstr "Otevřít turnaj"
 
@@ -24568,7 +24568,7 @@ msgstr ""
 msgid "Out of gas"
 msgstr "Nedostatek paliva"
 
-#: lib/tournaments/public_preview.rb:342 lib/tournaments/public_screen.rb:240
+#: lib/tournaments/public_preview.rb:342 lib/tournaments/public_screen.rb:241
 msgid "Outdated preview — the announcement is missing or conflicting. Joining is unavailable."
 msgstr "Zastaralý přehled — oznámení chybí nebo je v konfliktu. Přihlášení není dostupné."
 
@@ -25651,7 +25651,7 @@ msgstr "Hra o žetony"
 msgid "Playing from your tile hand"
 msgstr "Hraní kamenů z ruky"
 
-#: lib/tournaments/tournament_dates_editor.rb:61
+#: lib/tournaments/tournament_dates_editor.rb:73
 msgid "Playing hours"
 msgstr "Herní hodiny"
 
@@ -25678,11 +25678,11 @@ msgstr "Sehrávka a tichý hráč"
 msgid "Playing tricks"
 msgstr ""
 
-#: lib/tournaments/draft_details_editor.rb:26 lib/tournaments/draft_preview.rb:194 lib/tournaments/tournament_dates_editor.rb:52
+#: lib/tournaments/draft_details_editor.rb:26 lib/tournaments/draft_preview.rb:194 lib/tournaments/tournament_dates_editor.rb:64
 msgid "Playing windows"
 msgstr "Časová okna pro hraní"
 
-#: lib/tournaments/tournament_dates_editor.rb:53
+#: lib/tournaments/tournament_dates_editor.rb:65
 msgid "Playing windows are shown in your local time zone; stored times use UTC."
 msgstr "Časy hraní se zobrazují ve vašem místním časovém pásmu; uložené časy používají UTC."
 
@@ -27567,7 +27567,7 @@ msgstr "Zkrátilo se čekání během výzev v Kachních závodech, zejména u d
 msgid "Reed path"
 msgstr "Stezka v rákosí"
 
-#: lib/game_room_presence_screen.rb:16 lib/game_statistics_screen.rb:78 lib/quiz_contributions/views.rb:46 lib/recordings/ui.rb:43 lib/sports_rankings/screen.rb:89 lib/tournaments/draft_screen.rb:25 lib/tournaments/local_participant_manager.rb:15 lib/tournaments/local_tournament_overview.rb:17 lib/tournaments/operations_screen.rb:58 lib/tournaments/participant_manager.rb:32 lib/tournaments/participant_manager.rb:83 lib/tournaments/public_preview.rb:368 lib/tournaments/public_screen.rb:212 lib/tournaments/public_screen.rb:82 lib/tournaments/server_proposal_screen.rb:30 lib/tournaments/server_schedule_overview.rb:21 lib/tournaments/tournament_invitation_screen.rb:24
+#: lib/game_room_presence_screen.rb:16 lib/game_statistics_screen.rb:78 lib/quiz_contributions/views.rb:46 lib/recordings/ui.rb:43 lib/sports_rankings/screen.rb:89 lib/tournaments/draft_screen.rb:25 lib/tournaments/local_participant_manager.rb:15 lib/tournaments/local_tournament_overview.rb:17 lib/tournaments/operations_screen.rb:58 lib/tournaments/participant_manager.rb:32 lib/tournaments/participant_manager.rb:83 lib/tournaments/public_preview.rb:368 lib/tournaments/public_screen.rb:213 lib/tournaments/public_screen.rb:82 lib/tournaments/server_proposal_screen.rb:30 lib/tournaments/server_schedule_overview.rb:21 lib/tournaments/tournament_invitation_screen.rb:24
 msgid "Refresh"
 msgstr "Obnovit"
 
@@ -27591,11 +27591,15 @@ msgstr "Přihlášení účastníci"
 msgid "Registration"
 msgstr ""
 
-#: lib/tournaments/tournament_dates_editor.rb:117 lib/tournaments/tournament_setup_editor.rb:223
+#: lib/tournaments/tournament_dates_editor.rb:27
 msgid "Registration cannot close before it opens."
 msgstr "Přihlašování nemůže skončit dříve, než začne."
 
-#: lib/tournaments/public_text.rb:107 lib/tournaments/tournament_dates_editor.rb:39
+#: lib/tournaments/tournament_dates_editor.rb:25
+msgid "Registration cannot open after the tournament starts."
+msgstr "Přihlašování nesmí začít až po zahájení turnaje."
+
+#: lib/tournaments/public_text.rb:107 lib/tournaments/tournament_dates_editor.rb:48
 msgid "Registration closes"
 msgstr "Konec přihlašování"
 
@@ -27663,7 +27667,7 @@ msgstr "Přihlašování ještě probíhá. Zápasy a skupiny vzniknou po jeho u
 msgid "Registration must close later than the moment you publish; both UTC times must be nonnegative and within the supported range."
 msgstr ""
 
-#: lib/tournaments/tournament_dates_editor.rb:114 lib/tournaments/tournament_setup_editor.rb:222
+#: lib/tournaments/tournament_dates_editor.rb:26
 msgid "Registration must close no later than the tournament starts."
 msgstr "Přihlašování musí skončit nejpozději při zahájení turnaje."
 
@@ -27683,7 +27687,7 @@ msgstr "Registrace ještě nezačala"
 msgid "Registration open"
 msgstr "Registrace otevřena"
 
-#: lib/tournaments/public_text.rb:106 lib/tournaments/tournament_dates_editor.rb:35
+#: lib/tournaments/public_text.rb:106 lib/tournaments/tournament_dates_editor.rb:45
 msgid "Registration opens"
 msgstr "Začátek přihlašování"
 
@@ -28796,7 +28800,7 @@ msgstr "Kolo %{round}: skryté kostky jsou připraveny. Palifico: %{palifico}."
 msgid "Round %{round}; category %{category}; question %{position} of %{total}"
 msgstr "Kolo %{round}; kategorie %{category}; otázka %{position} z %{total}"
 
-#: games/quiz_party.rb:1246
+#: games/quiz_party.rb:1250
 msgid "Round %{round}; category %{category}; question %{position} of %{total}; target: %{target} points."
 msgstr "Kolo %{round}; kategorie %{category}; otázka %{position} z %{total}; cíl: %{target} bodů."
 
@@ -29363,11 +29367,11 @@ msgstr ""
 msgid "Schedule candidate: %{id}"
 msgstr ""
 
-#: lib/tournaments/tournament_dates_editor.rb:39
+#: lib/tournaments/tournament_dates_editor.rb:48
 msgid "Schedule the close of registration"
 msgstr "Naplánovat uzavření přihlašování"
 
-#: lib/tournaments/tournament_dates_editor.rb:40
+#: lib/tournaments/tournament_dates_editor.rb:49
 msgid "Schedule the tournament start"
 msgstr "Naplánovat zahájení turnaje"
 
@@ -29526,7 +29530,7 @@ msgstr "Skóre: %{own} ku %{opponent}."
 msgid "Score: %{score}; accuracy factor: %{accuracy} percent."
 msgstr "Skóre: %{score}; koeficient přesnosti: %{accuracy} procent."
 
-#: games/cat_head_tail.rb:454 games/categories.rb:1431 games/darts.rb:483 games/farkle.rb:764 games/quiz_party.rb:1240 games/spades.rb:649 games/tysiac.rb:1658
+#: games/cat_head_tail.rb:454 games/categories.rb:1431 games/darts.rb:483 games/farkle.rb:764 games/quiz_party.rb:1244 games/spades.rb:649 games/tysiac.rb:1658
 msgid "Scores: %{scores}."
 msgstr "Výsledky: %{scores}."
 
@@ -29992,7 +29996,7 @@ msgstr ""
 msgid "Set a deal limit or a score limit."
 msgstr "Nastavte počet rozdání nebo bodový limit."
 
-#: lib/tournaments/tournament_dates_editor.rb:41
+#: lib/tournaments/tournament_dates_editor.rb:50
 msgid "Set an optional deadline"
 msgstr "Nastavit konečný termín"
 
@@ -30110,7 +30114,7 @@ msgstr "Společné ovládání místnosti: Tab a Shift+Tab přecházejí mezi po
 msgid "Shared tournaments"
 msgstr "Online turnaje"
 
-#: games/categories.rb:559 games/quiz_party.rb:478
+#: games/categories.rb:559 games/quiz_party.rb:488
 msgid "Shared victory: %{players}, %{points} points."
 msgstr "Společné vítězství: %{players}, %{points} bodů."
 
@@ -30958,7 +30962,7 @@ msgstr "Někteří účastníci ještě nemají partnera. Před vytvořením zá
 msgid "Some questions are missing. The proposal has not been accepted."
 msgstr "Některé otázky chybí. Návrh nebyl přijat."
 
-#: lib/tournaments/public_screen.rb:201
+#: lib/tournaments/public_screen.rb:203
 msgid "Some tournament information could not be read. Refresh before making changes."
 msgstr "Některé údaje o turnajích se nepodařilo načíst. Před provedením změn seznam obnovte."
 
@@ -31342,7 +31346,7 @@ msgstr "Stát"
 msgid "Standard"
 msgstr ""
 
-#: lib/tournaments/public_preview.rb:361 lib/tournaments/public_screen.rb:227 lib/tournaments/server_schedule_overview.rb:23
+#: lib/tournaments/public_preview.rb:361 lib/tournaments/public_screen.rb:228 lib/tournaments/server_schedule_overview.rb:23
 msgid "Standings"
 msgstr "Tabulka výsledků"
 
@@ -32682,7 +32686,7 @@ msgstr ""
 msgid "The aiming sound moves left and right in stereo. Its pitch and volume describe distance from the centre: it becomes higher and stronger as you get closer, and lower and softer as you move away. This relationship is the same in every direction."
 msgstr ""
 
-#: games/categories.rb:1414 games/quiz_party.rb:1227
+#: games/categories.rb:1414 games/quiz_party.rb:1231
 msgid "The answer time has ended."
 msgstr "Čas na odpovědi vypršel."
 
@@ -32874,7 +32878,7 @@ msgstr ""
 msgid "The categories are country, city, name, animal, plant and thing. Their labels follow each player's interface language, while the selected answer language determines the letters used in the match."
 msgstr ""
 
-#: games/quiz_party.rb:1270
+#: games/quiz_party.rb:1274
 msgid "The categories for the next round are being drawn."
 msgstr "Losují se kategorie pro další kolo."
 
@@ -33014,7 +33018,7 @@ msgstr "Aktuální historie hry není dostupná. Připoj se ke stolu jako divák
 msgid "The daily end time must be later than the start time."
 msgstr "Čas konce hry musí být pozdější než čas začátku."
 
-#: lib/tournaments/tournament_dates_editor.rb:115 lib/tournaments/tournament_setup_editor.rb:224
+#: lib/tournaments/tournament_dates_editor.rb:28
 msgid "The deadline must be later than the tournament start."
 msgstr "Konečný termín musí být později než začátek turnaje."
 
@@ -33345,7 +33349,7 @@ msgstr "Figury prvního hráče jsou dole."
 msgid "The first playing window has a nonexistent, ambiguous or unsupported start in the computer's system time zone. Correct the draft or choose a specific date and time."
 msgstr ""
 
-#: games/categories.rb:1385 games/categories.rb:1400 games/quiz_party.rb:1214 games/quiz_party.rb:1244
+#: games/categories.rb:1385 games/categories.rb:1400 games/quiz_party.rb:1218 games/quiz_party.rb:1248
 msgid "The first round is being prepared."
 msgstr "Připravuje se první kolo."
 
@@ -33788,7 +33792,7 @@ msgstr "Na prvním místě je remíza. Rozhodujícího kola se zúčastní pouze
 msgid "The lead is tied. Another complete judge cycle will be played."
 msgstr "Na prvním místě je remíza. Odehraje se další úplný cyklus rozhodčích."
 
-#: games/quiz_party.rb:831
+#: games/quiz_party.rb:835
 msgid "The lead is tied. Another round will be played: %{players}."
 msgstr "Na prvním místě je remíza. Odehraje se další kolo: %{players}."
 
@@ -33976,7 +33980,7 @@ msgstr ""
 msgid "The new General knowledge set has 11 broad categories: Geography, History, Culture, Literature, Science, Nature, Religion, Sport, Language, Society and Everyday life. Each contains several hundred questions or more. Other languages and the Witcher sets are unchanged."
 msgstr ""
 
-#: games/quiz_party.rb:1268
+#: games/quiz_party.rb:1272
 msgid "The next question is being prepared."
 msgstr "Připravuje se další otázka."
 
@@ -34458,7 +34462,7 @@ msgstr ""
 msgid "The running local dispatcher renews your availability. It expires 60 seconds after renewal stops; online presence is not connected yet."
 msgstr ""
 
-#: lib/tournaments/tournament_dates_editor.rb:61
+#: lib/tournaments/tournament_dates_editor.rb:73
 msgid "The same hours apply every day. An end time earlier than the start time means the following day. The selected UTC offset does not change with daylight saving time. Games already started may continue."
 msgstr "Stejné hodiny platí každý den. Pokud konec předchází začátku, jde o následující den. Zvolený posun vůči UTC se při přechodu na letní či zimní čas nemění. Rozehrané partie mohou pokračovat."
 
@@ -34978,7 +34982,7 @@ msgstr "Cílové skóre musí být mezi 10 a 1000 body."
 msgid "The target score must be between 100 and 100000."
 msgstr "Cílové skóre musí být od 100 do 100000."
 
-#: games/quiz_party.rb:822
+#: games/quiz_party.rb:826
 msgid "The target score was reached."
 msgstr "Bylo dosaženo cílového počtu bodů."
 
@@ -35517,7 +35521,7 @@ msgstr ""
 msgid "These counts come from recent reports by updated clients. Reports expire after about two minutes; rooms without an updated client reporting them may be missing."
 msgstr ""
 
-#: lib/tournaments/tournament_setup_editor.rb:226
+#: lib/tournaments/tournament_setup_editor.rb:222
 msgid "These group settings do not fit the participant limit. Change the limit or choose round robin."
 msgstr "Limit účastníků neodpovídá nastavení skupin. Změňte limit nebo vyberte systém každý s každým."
 
@@ -35800,7 +35804,7 @@ msgstr "Tento koncept už na serveru není. Otevřená kopie zůstala beze změn
 msgid "This draft is too large."
 msgstr "Tento koncept je příliš velký."
 
-#: games/reversi.rb:165 games/tic_tac_toe.rb:221
+#: games/reversi.rb:165 games/tic_tac_toe.rb:239
 msgid "This field is already occupied."
 msgstr "Toto pole je již obsazené."
 
@@ -36445,7 +36449,7 @@ msgstr "Čas na jednu odpověď v sekundách"
 msgid "Time for one dart"
 msgstr "Čas na jednu šipku"
 
-#: games/categories.rb:458 games/monopoly/presentation.rb:138 games/quiz_party.rb:317 lib/billiards/match_presentation.rb:75
+#: games/categories.rb:458 games/monopoly/presentation.rb:138 games/quiz_party.rb:327 lib/billiards/match_presentation.rb:75
 msgid "Time is up."
 msgstr "Čas vypršel."
 
@@ -36478,7 +36482,7 @@ msgstr "Čas na sledování tahu bota"
 msgid "Time to make your decision"
 msgstr ""
 
-#: lib/tournaments/tournament_dates_editor.rb:59
+#: lib/tournaments/tournament_dates_editor.rb:71
 msgid "Time zone (fixed UTC offset)"
 msgstr "Časové pásmo (pevný posun vůči UTC)"
 
@@ -36712,7 +36716,7 @@ msgstr "Datum turnaje / první den"
 msgid "Tournament dates are optional. The organizer can manage registration and start the tournament manually or schedule these steps. Unfinished matches are not decided automatically when a deadline passes; the organizer can award a forfeit."
 msgstr "Termíny turnaje jsou volitelné. Pořadatel může přihlášky a zahájení řídit ručně nebo je naplánovat. Po uplynutí termínu se nedohrané zápasy nerozhodnou automaticky; pořadatel může přiznat kontumační výhru."
 
-#: lib/tournaments/public_text.rb:113 lib/tournaments/tournament_dates_editor.rb:41
+#: lib/tournaments/public_text.rb:113 lib/tournaments/tournament_dates_editor.rb:50
 msgid "Tournament deadline"
 msgstr "Konečný termín turnaje"
 
@@ -36803,7 +36807,7 @@ msgstr "Turnajový zápas: %{players}"
 msgid "Tournament match: %{players}; invited by %{sender}"
 msgstr "Turnajový zápas: %{players}; zve %{sender}"
 
-#: lib/tournaments/public_preview.rb:360 lib/tournaments/public_screen.rb:226 lib/tournaments/server_schedule_overview.rb:22
+#: lib/tournaments/public_preview.rb:360 lib/tournaments/public_screen.rb:227 lib/tournaments/server_schedule_overview.rb:22
 msgid "Tournament matches"
 msgstr "Zápasy turnaje"
 
@@ -36911,7 +36915,7 @@ msgstr ""
 msgid "Tournament started"
 msgstr "Turnaj začal"
 
-#: lib/tournaments/public_text.rb:112 lib/tournaments/tournament_dates_editor.rb:40
+#: lib/tournaments/public_text.rb:112 lib/tournaments/tournament_dates_editor.rb:49
 msgid "Tournament starts"
 msgstr "Začátek turnaje"
 
@@ -36951,7 +36955,7 @@ msgstr "Turnaj byl aktualizován."
 msgid "Tournament winner: %{player}"
 msgstr "Vítěz turnaje: %{player}"
 
-#: __app.rb:276 lib/game_room_ui.rb:156 lib/game_room_ui.rb:362 lib/game_room_widget.rb:229 lib/game_room_widget.rb:235 lib/tournaments/public_screen.rb:196 lib/tournaments/public_screen.rb:73 lib/tournaments/server_workspace.rb:770
+#: __app.rb:276 lib/game_room_ui.rb:156 lib/game_room_ui.rb:362 lib/game_room_widget.rb:229 lib/game_room_widget.rb:235 lib/tournaments/public_screen.rb:198 lib/tournaments/public_screen.rb:73 lib/tournaments/server_workspace.rb:770
 msgid "Tournaments"
 msgstr "Turnaje"
 
@@ -38043,7 +38047,7 @@ msgstr ""
 msgid "Use the shared Players and teams screen. Four players can form two teams of two; six can form two teams of three or three teams of two; eight can form two teams of four or four teams of two. The tile set must support the player count. Turns alternate teams even after manual assignment."
 msgstr ""
 
-#: lib/tournaments/draft_details_editor.rb:34 lib/tournaments/tournament_dates_editor.rb:62
+#: lib/tournaments/draft_details_editor.rb:34 lib/tournaments/tournament_dates_editor.rb:74
 msgid "Use these settings"
 msgstr "Použít toto nastavení"
 
@@ -38590,7 +38594,7 @@ msgstr "Čeká se na ostatní hráče nebo další kolo."
 msgid "Waiting for the other players."
 msgstr "Čekání na ostatní hráče."
 
-#: games/quiz_party.rb:1263
+#: games/quiz_party.rb:1267
 msgid "Waiting for the players to answer."
 msgstr "Čeká se na odpovědi hráčů."
 
@@ -39560,11 +39564,11 @@ msgstr "Ano"
 msgid "You already accepted another match. Cancel that invitation or finish the match first."
 msgstr "Už jste přijali jiný zápas. Nejdříve zrušte jeho pozvánku nebo zápas dohrajte."
 
-#: games/quiz_party.rb:792
+#: games/quiz_party.rb:804
 msgid "You answered correctly."
 msgstr "Odpověděli jste správně."
 
-#: games/quiz_party.rb:792
+#: games/quiz_party.rb:804
 msgid "You answered incorrectly."
 msgstr "Odpověděli jste nesprávně."
 
@@ -40109,7 +40113,7 @@ msgstr "Nemáte žádné uložené hry."
 msgid "You have no ship of that length left."
 msgstr "Žádnou loď této délky už nemáte."
 
-#: lib/tournaments/public_screen.rb:197
+#: lib/tournaments/public_screen.rb:199
 msgid "You have no tournaments in this view."
 msgstr "V tomto zobrazení nemáte žádné turnaje."
 
@@ -41143,11 +41147,11 @@ msgstr "nula"
 msgid "answer revealed"
 msgstr "odpověď odhalena"
 
-#: games/quiz_party.rb:331
+#: games/quiz_party.rb:341
 msgid "answered"
 msgstr "odpověděl"
 
-#: games/categories.rb:1459 games/quiz_party.rb:331
+#: games/categories.rb:1459 games/quiz_party.rb:341
 msgid "answering"
 msgstr "odpovídání"
 
@@ -41481,7 +41485,7 @@ msgstr "dáma"
 msgid "choose a card to discard"
 msgstr "vyberte kartu k odhození"
 
-#: games/quiz_party.rb:327
+#: games/quiz_party.rb:337
 msgid "choosing a category"
 msgstr "vybírá kategorii"
 
@@ -41634,7 +41638,7 @@ msgstr "okamžitě odhodit aktuální kartu"
 msgid "discard the selected card"
 msgstr "odhodit vybranou kartu"
 
-#: games/base.rb:346 games/categories.rb:468 games/mania_pisania.rb:367 games/quiz_party.rb:323
+#: games/base.rb:346 games/categories.rb:468 games/mania_pisania.rb:367 games/quiz_party.rb:333
 msgid "disconnected"
 msgstr "odpojen"
 
@@ -41716,7 +41720,7 @@ msgstr "sada lehkých kategorií"
 msgid "edit prepared melds"
 msgstr "upravte připravené kombinace"
 
-#: games/cash_auction/presentation.rb:133 games/quiz_party.rb:322 games/rummy.rb:168 games/tile_game.rb:122 games/uno.rb:482
+#: games/cash_auction/presentation.rb:133 games/quiz_party.rb:332 games/rummy.rb:168 games/tile_game.rb:122 games/uno.rb:482
 msgid "eliminated"
 msgstr "vyřazen"
 
@@ -41780,7 +41784,7 @@ msgstr "ukončit sázení"
 msgid "finish marking this call"
 msgstr "dokončit označování této koule"
 
-#: games/categories.rb:473 games/quiz_party.rb:326
+#: games/categories.rb:473 games/quiz_party.rb:336
 msgid "finished"
 msgstr "dokončeno"
 
@@ -43544,7 +43548,7 @@ msgstr "čekání na hru"
 msgid "waiting for the judge"
 msgstr "čekání na rozhodčího"
 
-#: games/quiz_party.rb:335
+#: games/quiz_party.rb:345
 msgid "waiting for the next question"
 msgstr "čekání na další otázku"
 
@@ -43552,7 +43556,7 @@ msgstr "čekání na další otázku"
 msgid "waiting for the next round"
 msgstr "čeká na další kolo"
 
-#: games/categories.rb:480 games/quiz_party.rb:333
+#: games/categories.rb:480 games/quiz_party.rb:343
 msgid "waiting to reveal"
 msgstr "čeká na odhalení"
 

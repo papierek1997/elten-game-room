@@ -55,4 +55,32 @@ repo = GameRepository.new(nil, transport: Object.new)
   assert(rebuilt == GameRoomGames::Poker.new.replay(session, Array.new(corrected), repo), 'An authority change reused old cards')
   assert(rebuilt.accepted_events != after.accepted_events, 'The fixture did not reject the changed original dealer')
 end
+# Real short-deck exhaustion was missed by plain Array/cold replay checks.
+# Reproduce a full native log and an append to a sealed prefix; both must
+# place one shuffle before the new exchange without touching older speech.
+people = %w[A B C D]
+trial = TimedCardCase.new(GameRoomGames::Poker.new,
+  {'variant'=>'draw', 'deck'=>'nine', 'thinking_time'=>0, 'jacks_or_better'=>false}, people)
+4.times do
+  break if trial.replay.state[:phase] == :exchange
+  trial.act(trial.game.legal_actions(trial.replay, trial.replay.current_player).find { |a| %w[call check].include?(a['action']) })
+end
+2.times do
+  trial.act(trial.game.legal_actions(trial.replay, trial.replay.current_player).find { |a| JSON.parse(a.fetch('cards')).size == 3 })
+end
+rows = trial.events.map { |e| e.merge('__insertion_user'=>e.fetch('actor')) }
+session = trial.session.merge('__players'=>people, 'table_id'=>314, 'player_one'=>'A')
+prefix = GameRoomSnapshot::EventLog.from_owned(rows[0...-1])
+all = GameRoomSnapshot::EventLog.append_owned(prefix, rows.last(1))
+expected = trial.game.replay(session, rows, repo)
+id = repo.event_id(rows.last)
+assert(expected.history.select { |line| line.event_id == id }.map(&:kind).first(2) == [:reshuffle, :game],
+  'Fixture failed to exhaust the stock or produced the wrong order')
+warm = CountedCardPoker.new
+before = warm.replay(session, prefix, repo)
+unchanged = before.history.map(&:key)
+warm.applied_rows = 0
+assert(warm.replay(session, all, repo) == expected && warm.applied_rows == 1, 'Cached reshuffle differs or reread old moves')
+assert(before.history.map(&:key) == unchanged && before.history.none? { |line| line.kind == :reshuffle }, 'Rewrote a prior snapshot')
+assert(CountedCardPoker.new.replay(session, all, repo) == expected, 'Native cold replay cannot reconstruct the same shuffle')
 puts 'PASS Poker ordinary timed/untimed Holdem and draw: original rows, timeout, append, repeated read, changed dealer and rejected sound'

@@ -313,7 +313,17 @@ module GameRoomGames
 
       remaining = state[:deadline].to_i - now.to_i
       announcements = []
-      announcements << ["quiz:#{question_key(state)}:five", _("5 seconds remain."), "buzzer2"] if remaining <= 5 && remaining > 0
+      if remaining.between?(1, 5)
+        key = "quiz:#{question_key(state)}:five"
+        if remaining == 5
+          announcements << [key, _("5 seconds remain."), "buzzer2"]
+        else
+          # A delayed tick may still warn once, but a returning player should
+          # not hear a missed five-second cue when only a second is left.
+          time = n_('%{seconds} second', '%{seconds} seconds', remaining) % {seconds: remaining}
+          announcements << [key, time, "buzzer2", :skip_on_reconstruction]
+        end
+      end
       announcements << ["quiz:#{question_key(state)}:expired", _("Time is up.")] if remaining <= 0
       announcements
     end
@@ -462,7 +472,7 @@ module GameRoomGames
 
       event_id = repository.event_id(event)
       entries = GameRoomSnapshot.history_for_event(replay.history,event_id).reject { |entry| entry.kind == :result }
-      display_quiz_history(entries, replay.state, viewer).map(&:text)
+      display_quiz_history(entries, viewer).map(&:text)
     end
 
     def result_text(replay)
@@ -510,22 +520,24 @@ module GameRoomGames
     end
 
     def history_entries_for_display(replay, viewer, surface_state: {})
-      display_quiz_history(replay.history, replay.state, viewer)
+      display_quiz_history(replay.history, viewer)
     end
 
     private
 
-    def display_quiz_history(source, state, viewer)
-      entries = source.map do |entry|
-        next entry if entry.kind != :answer_result
-
-        displayed = entry.dup
-        displayed.text = answer_result_text(state, entry, viewer).to_s
-        displayed
-      end.reject { |entry| entry.kind == :answer_result && entry.text.to_s.empty? }
-      # Only reorder each result group, never the questions or room history.
-      entries.chunk { |entry| entry.kind == :answer_result ? [:result, entry.event_id] : [:ordinary] }.flat_map do |key, group|
-        key.first == :ordinary ? group : group.sort_by { |entry| same_user?(entry.actor, viewer) ? 0 : 1 }
+    def display_quiz_history(source, viewer)
+      # Use the participants in this question, not today's roster. An earlier
+      # answer and its history position must survive an elimination unchanged.
+      source.chunk { |entry| entry.kind == :answer_result ? [:result, entry.event_id] : :ordinary }.flat_map do |key, group|
+        next group if key == :ordinary
+        own, others = group.partition { |entry| same_user?(entry.actor, viewer) }
+        named = group.size <= 3
+        visible = named ? own + others : [own.first || group.first]
+        visible.map do |entry|
+          displayed = entry.dup
+          displayed.text = answer_result_text(entry, viewer, named)
+          displayed
+        end
       end
     end
 
@@ -786,25 +798,17 @@ module GameRoomGames
       entries
     end
 
-    def answer_result_text(state, entry, viewer)
+    def answer_result_text(entry, viewer, named)
       right, wrong = entry.value.to_s.split("/", 2)
       mine = if same_user?(entry.actor, viewer)
         entry.field.to_s == "right" ? _("You answered correctly.") : _("You answered incorrectly.")
       else
         nil
       end
-      if state[:players].to_a.length <= 3
-        named = if entry.field.to_s == "right"
-          _("%{player} answered correctly.") % { player: participant_name(entry.actor) }
-        else
-          _("%{player} answered incorrectly.") % { player: participant_name(entry.actor) }
-        end
-        return mine == nil ? named : mine
-      end
-      if mine == nil
-        active = tournament_remaining_players(state)
-        return nil if includes_player?(active, viewer)
-        return nil if !same_user?(entry.actor, active.first)
+      if named
+        return mine if mine
+        message = entry.field.to_s == "right" ? _("%{player} answered correctly.") : _("%{player} answered incorrectly.")
+        return message % { player: participant_name(entry.actor) }
       end
 
       [

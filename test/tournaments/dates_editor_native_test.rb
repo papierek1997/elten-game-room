@@ -33,6 +33,34 @@ T=GameRoomTournaments
   driver.finish
   assert_equal({'opens'=>0,'closes'=>0,'starts'=>0,'deadline'=>0,'windows'=>[]},result)
   assert_equal(values,T::TournamentDatesEditor.values(nil),'Editor changed input values')
+  now=Time.local(2026,12,1,12).to_i
+  [false,true].each do |manual_end|
+    stored=manual_end ? values.merge('deadline'=>Time.local(2026,12,26,10).to_i) : values
+    editor=T::TournamentDatesEditor.new(program:fixture[:program],values:stored,alert:->(s){raise s},clock:->{now})
+    driver=TournamentNativeDriver.new
+    driver.step(l.call('Dates and playing hours'),[13]) do |form|
+      checks=editor.instance_variable_get(:@scheduled)
+      dates=editor.instance_variable_get(:@dates)
+      checks['starts'].checked=true;checks['starts'].trigger(:change)
+      field=dates['starts'].fields.first
+      2.times{field.trigger(:key_right)}
+      field.index=19;field.trigger(:move)
+      checks['deadline'].checked=true;checks['deadline'].trigger(:change)
+      assert_equal(manual_end ? '2026-12-26' : '2026-12-21',dates['deadline'].date)
+      unless manual_end
+        deadline=dates['deadline'].fields.first
+        2.times{deadline.trigger(:key_right)}
+        deadline.index=22;deadline.trigger(:move)
+        checks['deadline'].checked=false;checks['deadline'].trigger(:change)
+        field.index=20;field.trigger(:move)
+        checks['deadline'].checked=true;checks['deadline'].trigger(:change)
+        assert_equal('2026-12-23',dates['deadline'].date,'Explicit deadline was replaced by a suggestion')
+      end
+      form.index=form.fields.index(form.accept_button)
+    end
+    result=editor.run;driver.finish
+    assert_equal(manual_end ? 26 : 23,Time.at(result.fetch('deadline')).getlocal.day)
+  end
   editor=T::TournamentDatesEditor.new(program:fixture[:program],values:values,alert:->(s){alerts<<s},clock:-> {Time.utc(2026,10,14,12).to_i})
   driver=TournamentNativeDriver.new
   driver.step(l.call('Dates and playing hours'),[27]) do |form|

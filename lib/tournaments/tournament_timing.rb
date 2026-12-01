@@ -21,16 +21,16 @@ module GameRoomTournaments
       value if value && value > 0
     end
 
-    def starts_at(row)
-      return positive(schedule(row).fetch('starts_at')) if optional?(row)
-      schedule(row).fetch('windows').map do |window|
+    def starts_at(row, parsed = schedule(row))
+      return positive(parsed.fetch('starts_at')) if optional?(row)
+      parsed.fetch('windows').map do |window|
         LocalRegistrationTime.convert_in_zone(window.fetch('date'), window.fetch('start'), timezone: row.fetch('timezone'))
       end.min
     end
 
-    def deadline_at(row)
-      return positive(schedule(row).fetch('deadline_at')) if optional?(row)
-      schedule(row).fetch('windows').map do |window|
+    def deadline_at(row, parsed = schedule(row))
+      return positive(parsed.fetch('deadline_at')) if optional?(row)
+      parsed.fetch('windows').map do |window|
         LocalRegistrationTime.convert_in_zone(window.fetch('end_date'), window.fetch('end'), timezone: row.fetch('timezone'))
       end.max
     end
@@ -40,9 +40,9 @@ module GameRoomTournaments
       start && now >= start
     end
 
-    def closes_at(row)
+    def closes_at(row, start: (starts_at(row) if optional?(row)))
       return row.fetch('registration_closes_at') unless optional?(row)
-      [positive(row.fetch('registration_closes_at')), starts_at(row)].compact.min
+      [positive(row.fetch('registration_closes_at')), start].compact.min
     end
 
     def registration_closed?(row, now)
@@ -70,7 +70,8 @@ module GameRoomTournaments
         raise Publication::Invalid, :deadline_before_start
       end
       raise Publication::Invalid, :invalid_registration_time if opening > 0 && closing > 0 && closing < opening
-      raise Publication::Invalid, :registration_after_start if start > 0 && (opening > start || closing > start)
+      raise Publication::Invalid, :registration_opens_after_start if start > 0 && opening > start
+      raise Publication::Invalid, :registration_after_start if start > 0 && closing > start
       validate_daily_hours!(value['daily_hours']) if value.key?('daily_hours')
       raise Publication::Invalid, :invalid_playing_hours if value['daily_hours'] && !value['windows'].empty?
     end

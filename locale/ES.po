@@ -336,11 +336,11 @@ msgstr "%{copies} × %{set}"
 msgid "%{copies} × Double %{maximum}, %{count} tiles, up to %{players} players"
 msgstr "%{copies} × doble %{maximum}, %{count} fichas, hasta %{players} jugadores"
 
-#: games/quiz_party.rb:812
+#: games/quiz_party.rb:816
 msgid "%{count} answered correctly."
 msgstr "Respuestas correctas: %{count}."
 
-#: games/quiz_party.rb:813
+#: games/quiz_party.rb:817
 msgid "%{count} answered incorrectly."
 msgstr "Respuestas incorrectas: %{count}."
 
@@ -418,7 +418,7 @@ msgid_plural "%{count} points"
 msgstr[0] "%{count} punto"
 msgstr[1] "%{count} puntos"
 
-#: games/quiz_party.rb:952
+#: games/quiz_party.rb:956
 msgid "%{count} question"
 msgid_plural "%{count} questions"
 msgstr[0] "%{count} pregunta"
@@ -812,7 +812,7 @@ msgstr "%{number}. %{name}"
 msgid "%{number}. %{question}"
 msgstr "%{number}. %{question}"
 
-#: games/quiz_party.rb:1221
+#: games/quiz_party.rb:1225
 msgid "%{number}: %{answer}"
 msgstr "%{number}: %{answer}"
 
@@ -991,7 +991,7 @@ msgstr "%{player} anuncia un puñado: %{cards}."
 msgid "%{player} answered correctly and takes the pool: %{amount}."
 msgstr "%{player} acierta y se lleva el bote: %{amount}."
 
-#: games/quiz_party.rb:798
+#: games/quiz_party.rb:810
 msgid "%{player} answered correctly."
 msgstr "%{player} ha respondido correctamente."
 
@@ -999,7 +999,7 @@ msgstr "%{player} ha respondido correctamente."
 msgid "%{player} answered correctly: %{answer}. Pool won: %{amount}."
 msgstr "%{player} responde correctamente: %{answer}. Gana el bote: %{amount}."
 
-#: games/quiz_party.rb:800
+#: games/quiz_party.rb:810
 msgid "%{player} answered incorrectly."
 msgstr "%{player} ha respondido incorrectamente."
 
@@ -1639,7 +1639,7 @@ msgstr "%{player} está eligiendo una categoría."
 msgid "%{player} is choosing a colour."
 msgstr "%{player} está eligiendo un color."
 
-#: games/quiz_party.rb:573
+#: games/quiz_party.rb:585
 msgid "%{player} is choosing the category for round %{round}."
 msgstr "%{player} está eligiendo la categoría de la ronda %{round}."
 
@@ -2902,11 +2902,11 @@ msgstr "%{player} ha ganado la subasta con una puja de %{bid}."
 msgid "%{player} won the auction for %{property} at %{amount}."
 msgstr "%{player} ha ganado la subasta de %{property} por %{amount}."
 
-#: games/categories.rb:554 games/quiz_party.rb:473
+#: games/categories.rb:554 games/quiz_party.rb:483
 msgid "%{player} won the game with %{points} points."
 msgstr "%{player} ha ganado la partida con %{points} puntos."
 
-#: games/audio_ball.rb:230 games/axel_pong.rb:143 games/base.rb:544 games/base.rb:667 games/categories.rb:972 games/dealt_card_game.rb:188 games/ludo.rb:193 games/ludo.rb:400 games/mille_bornes/presentation.rb:127 games/public_event_replay.rb:136 games/quiz_party.rb:843 games/rummy.rb:576
+#: games/audio_ball.rb:230 games/axel_pong.rb:143 games/base.rb:544 games/base.rb:667 games/categories.rb:972 games/dealt_card_game.rb:188 games/ludo.rb:193 games/ludo.rb:400 games/mille_bornes/presentation.rb:127 games/public_event_replay.rb:136 games/quiz_party.rb:847 games/rummy.rb:576
 msgid "%{player} won the game."
 msgstr "%{player} ha ganado la partida."
 
@@ -3186,7 +3186,7 @@ msgstr "%{player}: %{period}"
 msgid "%{player}: %{pieces}"
 msgstr "%{player}: %{pieces}"
 
-#: games/categories.rb:1426 games/mahjong.rb:182 games/mahjong_support/table_game.rb:192 games/mahjong_support/table_presentation.rb:60 games/quiz_party.rb:1235
+#: games/categories.rb:1426 games/mahjong.rb:182 games/mahjong_support/table_game.rb:192 games/mahjong_support/table_presentation.rb:60 games/quiz_party.rb:1239
 msgid "%{player}: %{points}"
 msgstr "%{player}: %{points}"
 
@@ -3451,7 +3451,7 @@ msgstr "%{profile}; %{cards} cartas; comodines: %{jokers}"
 msgid "%{profile}; %{cards} cards; jokers: %{jokers}; bot delay: %{delay} s"
 msgstr "%{profile}; %{cards} cartas; comodines: %{jokers}; demora del bot: %{delay} s"
 
-#: games/quiz_party.rb:1218
+#: games/quiz_party.rb:1222
 msgid "%{prompt} %{answers}"
 msgstr "%{prompt} %{answers}"
 
@@ -3529,7 +3529,7 @@ msgstr "%{seat}: %{card}"
 msgid "%{seat}: %{card}."
 msgstr "%{seat}: %{card}."
 
-#: lib/game_duration.rb:55 lib/game_option_values.rb:107
+#: games/quiz_party.rb:323 lib/game_duration.rb:55 lib/game_option_values.rb:107
 msgid "%{seconds} second"
 msgid_plural "%{seconds} seconds"
 msgstr[0] "%{seconds} segundo"
@@ -3547,7 +3547,7 @@ msgstr "%{seconds} segundos por respuesta; objetivo: %{target} puntos"
 msgid "%{seconds} seconds remaining"
 msgstr "Quedan %{seconds} segundos"
 
-#: games/categories.rb:1416 games/quiz_party.rb:1229 lib/game_surfaces/taboo_surface.rb:52
+#: games/categories.rb:1416 games/quiz_party.rb:1233 lib/game_surfaces/taboo_surface.rb:52
 msgid "%{seconds} seconds remaining."
 msgstr "Quedan %{seconds} segundos."
 
@@ -5825,7 +5825,7 @@ msgstr "4: selecciona un dado conservado con el valor 4 para volver a lanzarlo."
 msgid "5 minutes"
 msgstr "5 minutos"
 
-#: games/quiz_party.rb:316
+#: games/quiz_party.rb:319
 msgid "5 seconds remain."
 msgstr "Quedan 5 segundos."
 
@@ -8160,7 +8160,7 @@ msgstr ""
 msgid "Answer questions correctly to earn points. Speed does not affect the score, provided you answer before the time expires."
 msgstr ""
 
-#: games/duck_racing_support/challenge_presentation.rb:322 games/quiz_party.rb:1261
+#: games/duck_racing_support/challenge_presentation.rb:322 games/quiz_party.rb:1265
 msgid "Answer sent."
 msgstr "Respuesta enviada."
 
@@ -8565,7 +8565,7 @@ msgctxt "categories"
 msgid "Astronomical object"
 msgstr "Objeto astronómico"
 
-#: lib/tournaments/tournament_dates_editor.rb:33
+#: lib/tournaments/tournament_dates_editor.rb:43
 msgid "At a chosen time"
 msgstr "En la fecha elegida"
 
@@ -10395,7 +10395,7 @@ msgstr "Tranquilo (búsqueda breve)"
 msgid "Calza: exact calls can recover a die"
 msgstr "Calza: acertar la cantidad exacta recupera un dado"
 
-#: __app.rb:2411 __app.rb:3766 games/krowa_support/client.rb:220 games/krowa_support/client.rb:387 games/krowa_support/leaderboards.rb:239 games/rummy_ui.rb:26 lib/audio_ball/settings.rb:24 lib/axel_pong/settings.rb:41 lib/darts/settings.rb:44 lib/game_option_editor.rb:73 lib/game_room_screens.rb:370 lib/game_room_ui.rb:78 lib/game_screen.rb:749 lib/game_screen.rb:798 lib/game_surfaces/billiards_surface.rb:406 lib/game_surfaces/word_board.rb:208 lib/krowa_word_proposals.rb:119 lib/mania_pisania/client.rb:374 lib/mania_pisania/client.rb:728 lib/mania_pisania/text_import_dialog.rb:18 lib/quiz_contributions/views.rb:145 lib/quiz_contributions/views.rb:166 lib/table_voice_screen.rb:201 lib/tournaments/draft_details_editor.rb:123 lib/tournaments/draft_details_editor.rb:35 lib/tournaments/draft_editor.rb:42 lib/tournaments/local_fixed_team_execution_details.rb:40 lib/tournaments/local_fixed_team_execution_details.rb:68 lib/tournaments/local_test_dialogs.rb:182 lib/tournaments/local_test_dialogs.rb:213 lib/tournaments/match_entry_screen.rb:386 lib/tournaments/public_preview.rb:104 lib/tournaments/publication_editor.rb:82 lib/tournaments/server_forfeit_screen.rb:183 lib/tournaments/server_forfeit_screen.rb:207 lib/tournaments/server_forfeit_screen.rb:217 lib/tournaments/server_forfeit_screen.rb:30 lib/tournaments/server_forfeit_screen.rb:62 lib/tournaments/server_forfeit_screen.rb:86 lib/tournaments/tournament_dates_editor.rb:63 lib/tournaments/tournament_setup_editor.rb:31
+#: __app.rb:2411 __app.rb:3766 games/krowa_support/client.rb:220 games/krowa_support/client.rb:387 games/krowa_support/leaderboards.rb:239 games/rummy_ui.rb:26 lib/audio_ball/settings.rb:24 lib/axel_pong/settings.rb:41 lib/darts/settings.rb:44 lib/game_option_editor.rb:73 lib/game_room_screens.rb:370 lib/game_room_ui.rb:78 lib/game_screen.rb:749 lib/game_screen.rb:798 lib/game_surfaces/billiards_surface.rb:406 lib/game_surfaces/word_board.rb:208 lib/krowa_word_proposals.rb:119 lib/mania_pisania/client.rb:374 lib/mania_pisania/client.rb:728 lib/mania_pisania/text_import_dialog.rb:18 lib/quiz_contributions/views.rb:145 lib/quiz_contributions/views.rb:166 lib/table_voice_screen.rb:201 lib/tournaments/draft_details_editor.rb:123 lib/tournaments/draft_details_editor.rb:35 lib/tournaments/draft_editor.rb:42 lib/tournaments/local_fixed_team_execution_details.rb:40 lib/tournaments/local_fixed_team_execution_details.rb:68 lib/tournaments/local_test_dialogs.rb:182 lib/tournaments/local_test_dialogs.rb:213 lib/tournaments/match_entry_screen.rb:386 lib/tournaments/public_preview.rb:104 lib/tournaments/publication_editor.rb:82 lib/tournaments/server_forfeit_screen.rb:183 lib/tournaments/server_forfeit_screen.rb:207 lib/tournaments/server_forfeit_screen.rb:217 lib/tournaments/server_forfeit_screen.rb:30 lib/tournaments/server_forfeit_screen.rb:62 lib/tournaments/server_forfeit_screen.rb:86 lib/tournaments/tournament_dates_editor.rb:75 lib/tournaments/tournament_setup_editor.rb:31
 msgid "Cancel"
 msgstr "Cancelar"
 
@@ -11100,7 +11100,7 @@ msgstr ""
 msgid "Check pays nothing and is available only with nothing to call. Call pays the difference to the current bet, or the rest of your stack if that is smaller. Fold abandons this hand and any chance at its pots. A raise first calls, then increases the bet by at least the previous full raise; the opening minimum is based on the big blind."
 msgstr ""
 
-#: lib/tournaments/public_screen.rb:213
+#: lib/tournaments/public_screen.rb:214
 msgid "Check pending changes"
 msgstr "Comprobar cambios pendientes"
 
@@ -11140,7 +11140,7 @@ msgstr "Revisa los puestos. Si dos jugadores comparten el primero, el siguiente 
 msgid "Check the result: a winner cannot lose by forfeit, and all small-point values must be valid."
 msgstr "Revisa el resultado. Un ganador no puede perder por incomparecencia y los puntos de juego deben ser números válidos."
 
-#: lib/tournaments/tournament_setup_editor.rb:227
+#: lib/tournaments/tournament_dates_editor.rb:125 lib/tournaments/tournament_setup_editor.rb:223
 msgid "Check tournament settings and dates: %{reason}"
 msgstr "Revisa los ajustes y las fechas del torneo: %{reason}"
 
@@ -11802,7 +11802,7 @@ msgstr "Elige tanto una ficha como su tren"
 msgid "Choose cards to exchange"
 msgstr "Elige las cartas que quieres cambiar"
 
-#: lib/tournaments/tournament_dates_editor.rb:116 lib/tournaments/tournament_setup_editor.rb:225
+#: lib/tournaments/tournament_dates_editor.rb:29
 msgid "Choose different start and end times, or turn off the playing-hours limit."
 msgstr "Elige horas de inicio y fin distintas, o desactiva el límite de horario."
 
@@ -11965,7 +11965,7 @@ msgstr ""
 msgid "Choose the card represented by the joker"
 msgstr "Elige la carta que representa el comodín"
 
-#: games/quiz_party.rb:561
+#: games/quiz_party.rb:573
 msgid "Choose the category for round %{round}"
 msgstr "Elige la categoría de la ronda %{round}"
 
@@ -12778,7 +12778,7 @@ msgstr "Respuesta correcta (A)"
 msgid "Correct answer: %{answer}"
 msgstr "Respuesta correcta: %{answer}"
 
-#: games/duck_racing_support/presentation.rb:480 games/duck_racing_support/presentation.rb:685 games/quiz_party.rb:767
+#: games/duck_racing_support/presentation.rb:480 games/duck_racing_support/presentation.rb:685 games/quiz_party.rb:779
 msgid "Correct answer: %{answer}."
 msgstr "Respuesta correcta: %{answer}."
 
@@ -13106,7 +13106,7 @@ msgstr "Crear mesa o unirse a este partido"
 msgid "Create table"
 msgstr "Crear mesa"
 
-#: lib/tournaments/public_screen.rb:211
+#: lib/tournaments/public_screen.rb:212
 msgid "Create tournament"
 msgstr "Crear torneo"
 
@@ -13822,7 +13822,7 @@ msgstr ""
 msgid "Daily Krowa: a common 3-to-9-letter word selected for the Warsaw date using server time. Random word: 3 to 13 letters or a random length. Race: the same lengths and a choice between time and attempt scoring. Word Tower: random lengths from 3 to 8 without a length setting."
 msgstr ""
 
-#: lib/tournaments/tournament_dates_editor.rb:56
+#: lib/tournaments/tournament_dates_editor.rb:68
 msgid "Daily end time"
 msgstr "Fin del horario diario"
 
@@ -13838,7 +13838,7 @@ msgstr "Inicio del juego cada día"
 msgid "Daily playing hours: %{start}–%{end} (%{zone}, fixed offset)."
 msgstr "Los partidos pueden iniciarse cada día de %{start} a %{end} (%{zone}, desfase fijo)."
 
-#: lib/tournaments/tournament_dates_editor.rb:55
+#: lib/tournaments/tournament_dates_editor.rb:67
 msgid "Daily start time"
 msgstr "Inicio del horario diario"
 
@@ -13915,7 +13915,7 @@ msgstr "Fecha"
 msgid "Date range: %{from} to %{to} (inclusive; Europe/Warsaw)"
 msgstr ""
 
-#: lib/tournaments/tournament_dates_editor.rb:32 lib/tournaments/tournament_setup_editor.rb:104
+#: lib/tournaments/tournament_dates_editor.rb:42 lib/tournaments/tournament_setup_editor.rb:104
 msgid "Dates and playing hours"
 msgstr "Fechas y horarios de juego"
 
@@ -13923,7 +13923,7 @@ msgstr "Fechas y horarios de juego"
 msgid "Dates are optional. Without a date, you open or close registration and start the tournament yourself. The final deadline is a reminder, not an automatic result."
 msgstr "Las fechas son opcionales. Sin una fecha, tú abres o cierras las inscripciones e inicias el torneo. La fecha límite es un recordatorio, no decide los resultados."
 
-#: lib/tournaments/tournament_dates_editor.rb:32
+#: lib/tournaments/tournament_dates_editor.rb:42
 msgid "Dates are optional. Without a date, you open or close registration and start the tournament yourself. The final deadline prevents new matches from starting, but does not stop games already in progress or award results."
 msgstr "Las fechas son opcionales. Si no las fijas, tú abres y cierras las inscripciones e inicias el torneo. La fecha límite impide iniciar nuevos encuentros, pero no interrumpe las partidas en curso ni determina resultados."
 
@@ -19125,7 +19125,7 @@ msgstr "Contacto directo ilegal detrás de la línea de cabeza."
 msgid "Illegal play from the D into baulk."
 msgstr "Tiro ilegal desde la D hacia baulk."
 
-#: lib/tournaments/tournament_dates_editor.rb:33
+#: lib/tournaments/tournament_dates_editor.rb:43
 msgid "Immediately"
 msgstr "Inmediatamente"
 
@@ -20282,7 +20282,7 @@ msgstr "Unirse a la conversación"
 msgid "Join the Power Games group before proposing a word. The proposal thread must be accessible to your account."
 msgstr "Únete al grupo Power Games antes de proponer una palabra. Tu cuenta debe tener acceso al hilo de propuestas."
 
-#: lib/tournaments/public_preview.rb:103 lib/tournaments/public_preview.rb:358 lib/tournaments/public_screen.rb:225
+#: lib/tournaments/public_preview.rb:103 lib/tournaments/public_preview.rb:358 lib/tournaments/public_screen.rb:226
 msgid "Join tournament"
 msgstr "Inscribirse en el torneo"
 
@@ -20386,7 +20386,7 @@ msgstr "En esta mano conservas todas tus cartas."
 msgid "Keep changes to this question?"
 msgstr "¿Guardar los cambios de esta pregunta?"
 
-#: lib/tournaments/tournament_dates_editor.rb:49
+#: lib/tournaments/tournament_dates_editor.rb:61
 msgid "Keep existing playing windows"
 msgstr "Conservar los horarios de juego existentes"
 
@@ -20926,7 +20926,7 @@ msgstr "Abandonar la mesa"
 msgid "Leave this card on your square. It affects the next duck to stop there."
 msgstr "Deja esta carta en tu casilla. Afectará al siguiente pato que se detenga allí."
 
-#: lib/tournaments/public_preview.rb:366 lib/tournaments/public_screen.rb:231
+#: lib/tournaments/public_preview.rb:366 lib/tournaments/public_screen.rb:232
 msgid "Leave tournament"
 msgstr "Darse de baja del torneo"
 
@@ -21083,7 +21083,7 @@ msgstr "Liblouis no pudo traducir esta palabra."
 msgid "Liblouis is not installed."
 msgstr "Liblouis no está instalado."
 
-#: lib/tournaments/tournament_dates_editor.rb:47
+#: lib/tournaments/tournament_dates_editor.rb:59
 msgid "Limit playing hours"
 msgstr "Limitar el horario de juego"
 
@@ -21805,7 +21805,7 @@ msgstr "Gestionar participantes"
 msgid "Manage properties on your own turn before rolling, or when resolving your debt. Build only in a complete colour group without mortgages. Construction must be even: add to a street with the fewest buildings in its group. Four houses can become one hotel, represented as the fifth building level. You cannot pile hotels onto one street while its neighbours remain undeveloped."
 msgstr ""
 
-#: lib/tournaments/public_preview.rb:210 lib/tournaments/public_preview.rb:365 lib/tournaments/public_screen.rb:229
+#: lib/tournaments/public_preview.rb:210 lib/tournaments/public_preview.rb:365 lib/tournaments/public_screen.rb:230
 msgid "Manage tournament"
 msgstr "Administrar torneo"
 
@@ -21844,7 +21844,7 @@ msgstr "Marcado manual, cantar bingo y confirmar listo"
 msgid "Manually"
 msgstr "Manualmente"
 
-#: lib/tournaments/tournament_dates_editor.rb:33
+#: lib/tournaments/tournament_dates_editor.rb:43
 msgid "Manually by the organizer"
 msgstr "Manualmente por el organizador"
 
@@ -22694,7 +22694,7 @@ msgstr "Mis propuestas de preguntas"
 msgid "My statistics"
 msgstr "Mis estadísticas"
 
-#: lib/game_room_ui.rb:155 lib/game_room_ui.rb:361 lib/game_room_widget.rb:228 lib/game_room_widget.rb:234 lib/tournaments/match_entry_screen.rb:273 lib/tournaments/public_screen.rb:196
+#: lib/game_room_ui.rb:155 lib/game_room_ui.rb:361 lib/game_room_widget.rb:228 lib/game_room_widget.rb:234 lib/tournaments/match_entry_screen.rb:273 lib/tournaments/public_screen.rb:198
 msgid "My tournaments"
 msgstr "Mis torneos"
 
@@ -23143,7 +23143,7 @@ msgstr "No hay cartas comunitarias visibles."
 msgid "No complete five-card combination yet."
 msgstr "Todavía no hay una combinación completa de cinco cartas."
 
-#: lib/tournaments/public_screen.rb:197
+#: lib/tournaments/public_screen.rb:199
 msgid "No completed tournaments."
 msgstr "No hay torneos finalizados."
 
@@ -23159,7 +23159,7 @@ msgstr "Aún no se ha elegido un contrato."
 msgid "No correct answer"
 msgstr "Ninguna respuesta correcta"
 
-#: lib/tournaments/public_screen.rb:197
+#: lib/tournaments/public_screen.rb:199
 msgid "No current tournaments."
 msgstr "No hay torneos actuales."
 
@@ -24236,7 +24236,7 @@ msgstr "Dados visibles, sin apuestas"
 msgid "Open match table"
 msgstr "Abrir mesa del encuentro"
 
-#: lib/tournaments/public_preview.rb:205 lib/tournaments/tournament_dates_editor.rb:34
+#: lib/tournaments/public_preview.rb:205 lib/tournaments/tournament_dates_editor.rb:44
 msgid "Open registration"
 msgstr "Abrir inscripciones"
 
@@ -24244,7 +24244,7 @@ msgstr "Abrir inscripciones"
 msgid "Open the score sheet"
 msgstr "Abrir la tabla de puntuación"
 
-#: lib/tournaments/public_screen.rb:224 lib/tournaments/public_screen.rb:81
+#: lib/tournaments/public_screen.rb:225 lib/tournaments/public_screen.rb:81
 msgid "Open tournament"
 msgstr "Abrir torneo"
 
@@ -24488,7 +24488,7 @@ msgstr ""
 msgid "Out of gas"
 msgstr "Sin combustible"
 
-#: lib/tournaments/public_preview.rb:342 lib/tournaments/public_screen.rb:240
+#: lib/tournaments/public_preview.rb:342 lib/tournaments/public_screen.rb:241
 msgid "Outdated preview — the announcement is missing or conflicting. Joining is unavailable."
 msgstr "Vista desactualizada: el anuncio falta o presenta un conflicto. No se puede solicitar la inscripción."
 
@@ -25571,7 +25571,7 @@ msgstr "Partida con fichas"
 msgid "Playing from your tile hand"
 msgstr "Jugar fichas de tu mano"
 
-#: lib/tournaments/tournament_dates_editor.rb:61
+#: lib/tournaments/tournament_dates_editor.rb:73
 msgid "Playing hours"
 msgstr "Horario de juego"
 
@@ -25598,11 +25598,11 @@ msgstr "El declarante y el muerto"
 msgid "Playing tricks"
 msgstr ""
 
-#: lib/tournaments/draft_details_editor.rb:26 lib/tournaments/draft_preview.rb:194 lib/tournaments/tournament_dates_editor.rb:52
+#: lib/tournaments/draft_details_editor.rb:26 lib/tournaments/draft_preview.rb:194 lib/tournaments/tournament_dates_editor.rb:64
 msgid "Playing windows"
 msgstr "Horarios de juego"
 
-#: lib/tournaments/tournament_dates_editor.rb:53
+#: lib/tournaments/tournament_dates_editor.rb:65
 msgid "Playing windows are shown in your local time zone; stored times use UTC."
 msgstr "Los horarios de juego se muestran en tu zona horaria local; las horas guardadas usan UTC."
 
@@ -27486,7 +27486,7 @@ msgstr "Se ha reducido la espera durante los desafíos de Carreras de patos, esp
 msgid "Reed path"
 msgstr "Sendero entre juncos"
 
-#: lib/game_room_presence_screen.rb:16 lib/game_statistics_screen.rb:78 lib/quiz_contributions/views.rb:46 lib/recordings/ui.rb:43 lib/sports_rankings/screen.rb:89 lib/tournaments/draft_screen.rb:25 lib/tournaments/local_participant_manager.rb:15 lib/tournaments/local_tournament_overview.rb:17 lib/tournaments/operations_screen.rb:58 lib/tournaments/participant_manager.rb:32 lib/tournaments/participant_manager.rb:83 lib/tournaments/public_preview.rb:368 lib/tournaments/public_screen.rb:212 lib/tournaments/public_screen.rb:82 lib/tournaments/server_proposal_screen.rb:30 lib/tournaments/server_schedule_overview.rb:21 lib/tournaments/tournament_invitation_screen.rb:24
+#: lib/game_room_presence_screen.rb:16 lib/game_statistics_screen.rb:78 lib/quiz_contributions/views.rb:46 lib/recordings/ui.rb:43 lib/sports_rankings/screen.rb:89 lib/tournaments/draft_screen.rb:25 lib/tournaments/local_participant_manager.rb:15 lib/tournaments/local_tournament_overview.rb:17 lib/tournaments/operations_screen.rb:58 lib/tournaments/participant_manager.rb:32 lib/tournaments/participant_manager.rb:83 lib/tournaments/public_preview.rb:368 lib/tournaments/public_screen.rb:213 lib/tournaments/public_screen.rb:82 lib/tournaments/server_proposal_screen.rb:30 lib/tournaments/server_schedule_overview.rb:21 lib/tournaments/tournament_invitation_screen.rb:24
 msgid "Refresh"
 msgstr "Actualizar"
 
@@ -27510,11 +27510,15 @@ msgstr "Participantes inscritos"
 msgid "Registration"
 msgstr ""
 
-#: lib/tournaments/tournament_dates_editor.rb:117 lib/tournaments/tournament_setup_editor.rb:223
+#: lib/tournaments/tournament_dates_editor.rb:27
 msgid "Registration cannot close before it opens."
 msgstr "Las inscripciones no pueden cerrarse antes de abrirse."
 
-#: lib/tournaments/public_text.rb:107 lib/tournaments/tournament_dates_editor.rb:39
+#: lib/tournaments/tournament_dates_editor.rb:25
+msgid "Registration cannot open after the tournament starts."
+msgstr "La inscripción no puede abrirse después del inicio del torneo."
+
+#: lib/tournaments/public_text.rb:107 lib/tournaments/tournament_dates_editor.rb:48
 msgid "Registration closes"
 msgstr "Cierre de inscripciones"
 
@@ -27582,7 +27586,7 @@ msgstr "La inscripción sigue abierta. Los encuentros y grupos se crearán cuand
 msgid "Registration must close later than the moment you publish; both UTC times must be nonnegative and within the supported range."
 msgstr ""
 
-#: lib/tournaments/tournament_dates_editor.rb:114 lib/tournaments/tournament_setup_editor.rb:222
+#: lib/tournaments/tournament_dates_editor.rb:26
 msgid "Registration must close no later than the tournament starts."
 msgstr "Las inscripciones deben cerrarse como muy tarde al comenzar el torneo."
 
@@ -27602,7 +27606,7 @@ msgstr "Las inscripciones aún no han comenzado"
 msgid "Registration open"
 msgstr "Inscripciones abiertas"
 
-#: lib/tournaments/public_text.rb:106 lib/tournaments/tournament_dates_editor.rb:35
+#: lib/tournaments/public_text.rb:106 lib/tournaments/tournament_dates_editor.rb:45
 msgid "Registration opens"
 msgstr "Inicio de inscripciones"
 
@@ -28715,7 +28719,7 @@ msgstr "Ronda %{round}: los dados ocultos están listos. Palifico: %{palifico}."
 msgid "Round %{round}; category %{category}; question %{position} of %{total}"
 msgstr "Ronda %{round}; categoría %{category}; pregunta %{position} de %{total}"
 
-#: games/quiz_party.rb:1246
+#: games/quiz_party.rb:1250
 msgid "Round %{round}; category %{category}; question %{position} of %{total}; target: %{target} points."
 msgstr "Ronda %{round}; categoría %{category}; pregunta %{position} de %{total}; objetivo: %{target} puntos."
 
@@ -29282,11 +29286,11 @@ msgstr ""
 msgid "Schedule candidate: %{id}"
 msgstr ""
 
-#: lib/tournaments/tournament_dates_editor.rb:39
+#: lib/tournaments/tournament_dates_editor.rb:48
 msgid "Schedule the close of registration"
 msgstr "Programar el cierre de inscripciones"
 
-#: lib/tournaments/tournament_dates_editor.rb:40
+#: lib/tournaments/tournament_dates_editor.rb:49
 msgid "Schedule the tournament start"
 msgstr "Programar el inicio del torneo"
 
@@ -29444,7 +29448,7 @@ msgstr "Puntuación: %{own} a %{opponent}."
 msgid "Score: %{score}; accuracy factor: %{accuracy} percent."
 msgstr "Puntuación: %{score}; factor de precisión: %{accuracy} por ciento."
 
-#: games/cat_head_tail.rb:454 games/categories.rb:1431 games/darts.rb:483 games/farkle.rb:764 games/quiz_party.rb:1240 games/spades.rb:649 games/tysiac.rb:1658
+#: games/cat_head_tail.rb:454 games/categories.rb:1431 games/darts.rb:483 games/farkle.rb:764 games/quiz_party.rb:1244 games/spades.rb:649 games/tysiac.rb:1658
 msgid "Scores: %{scores}."
 msgstr "Puntuaciones: %{scores}."
 
@@ -29910,7 +29914,7 @@ msgstr ""
 msgid "Set a deal limit or a score limit."
 msgstr "Fija un límite de repartos o de puntos."
 
-#: lib/tournaments/tournament_dates_editor.rb:41
+#: lib/tournaments/tournament_dates_editor.rb:50
 msgid "Set an optional deadline"
 msgstr "Establecer una fecha límite"
 
@@ -30028,7 +30032,7 @@ msgstr "Controles comunes de la sala: Tab y Shift+Tab permiten moverse entre los
 msgid "Shared tournaments"
 msgstr "Torneos en línea"
 
-#: games/categories.rb:559 games/quiz_party.rb:478
+#: games/categories.rb:559 games/quiz_party.rb:488
 msgid "Shared victory: %{players}, %{points} points."
 msgstr "Victoria compartida: %{players}, %{points} puntos."
 
@@ -30874,7 +30878,7 @@ msgstr "Hay participantes sin compañero. Completa las parejas antes de crear lo
 msgid "Some questions are missing. The proposal has not been accepted."
 msgstr "Faltan algunas preguntas. La propuesta no se ha aceptado."
 
-#: lib/tournaments/public_screen.rb:201
+#: lib/tournaments/public_screen.rb:203
 msgid "Some tournament information could not be read. Refresh before making changes."
 msgstr "No se ha podido leer parte de la información de los torneos. Actualiza antes de hacer cambios."
 
@@ -31258,7 +31262,7 @@ msgstr "Plantarse"
 msgid "Standard"
 msgstr ""
 
-#: lib/tournaments/public_preview.rb:361 lib/tournaments/public_screen.rb:227 lib/tournaments/server_schedule_overview.rb:23
+#: lib/tournaments/public_preview.rb:361 lib/tournaments/public_screen.rb:228 lib/tournaments/server_schedule_overview.rb:23
 msgid "Standings"
 msgstr "Clasificación"
 
@@ -32597,7 +32601,7 @@ msgstr ""
 msgid "The aiming sound moves left and right in stereo. Its pitch and volume describe distance from the centre: it becomes higher and stronger as you get closer, and lower and softer as you move away. This relationship is the same in every direction."
 msgstr ""
 
-#: games/categories.rb:1414 games/quiz_party.rb:1227
+#: games/categories.rb:1414 games/quiz_party.rb:1231
 msgid "The answer time has ended."
 msgstr "Se ha agotado el tiempo para responder."
 
@@ -32788,7 +32792,7 @@ msgstr ""
 msgid "The categories are country, city, name, animal, plant and thing. Their labels follow each player's interface language, while the selected answer language determines the letters used in the match."
 msgstr ""
 
-#: games/quiz_party.rb:1270
+#: games/quiz_party.rb:1274
 msgid "The categories for the next round are being drawn."
 msgstr "Se están eligiendo al azar las categorías de la siguiente ronda."
 
@@ -32928,7 +32932,7 @@ msgstr "No está disponible el historial actual de la partida. Entra en la mesa 
 msgid "The daily end time must be later than the start time."
 msgstr "La hora de fin debe ser posterior a la de inicio."
 
-#: lib/tournaments/tournament_dates_editor.rb:115 lib/tournaments/tournament_setup_editor.rb:224
+#: lib/tournaments/tournament_dates_editor.rb:28
 msgid "The deadline must be later than the tournament start."
 msgstr "La fecha límite debe ser posterior al inicio del torneo."
 
@@ -33259,7 +33263,7 @@ msgstr "Las piezas del primer jugador están abajo."
 msgid "The first playing window has a nonexistent, ambiguous or unsupported start in the computer's system time zone. Correct the draft or choose a specific date and time."
 msgstr ""
 
-#: games/categories.rb:1385 games/categories.rb:1400 games/quiz_party.rb:1214 games/quiz_party.rb:1244
+#: games/categories.rb:1385 games/categories.rb:1400 games/quiz_party.rb:1218 games/quiz_party.rb:1248
 msgid "The first round is being prepared."
 msgstr "Se está preparando la primera ronda."
 
@@ -33700,7 +33704,7 @@ msgstr "Hay un empate en cabeza. Solo %{players} jugarán el desempate; se elegi
 msgid "The lead is tied. Another complete judge cycle will be played."
 msgstr "Hay un empate en cabeza. Se jugará otro ciclo completo de jueces."
 
-#: games/quiz_party.rb:831
+#: games/quiz_party.rb:835
 msgid "The lead is tied. Another round will be played: %{players}."
 msgstr "Hay un empate en cabeza. Se jugará otra ronda: %{players}."
 
@@ -33888,7 +33892,7 @@ msgstr ""
 msgid "The new General knowledge set has 11 broad categories: Geography, History, Culture, Literature, Science, Nature, Religion, Sport, Language, Society and Everyday life. Each contains several hundred questions or more. Other languages and the Witcher sets are unchanged."
 msgstr ""
 
-#: games/quiz_party.rb:1268
+#: games/quiz_party.rb:1272
 msgid "The next question is being prepared."
 msgstr "Se está preparando la siguiente pregunta."
 
@@ -34370,7 +34374,7 @@ msgstr ""
 msgid "The running local dispatcher renews your availability. It expires 60 seconds after renewal stops; online presence is not connected yet."
 msgstr ""
 
-#: lib/tournaments/tournament_dates_editor.rb:61
+#: lib/tournaments/tournament_dates_editor.rb:73
 msgid "The same hours apply every day. An end time earlier than the start time means the following day. The selected UTC offset does not change with daylight saving time. Games already started may continue."
 msgstr "El horario se repite cada día. Si la hora de fin es anterior a la de inicio, corresponde al día siguiente. El desfase elegido respecto a UTC no cambia con el horario de verano. Las partidas en curso pueden continuar."
 
@@ -34890,7 +34894,7 @@ msgstr "La puntuación objetivo debe estar entre 10 y 1000 puntos."
 msgid "The target score must be between 100 and 100000."
 msgstr "La puntuación objetivo debe estar entre 100 y 100000."
 
-#: games/quiz_party.rb:822
+#: games/quiz_party.rb:826
 msgid "The target score was reached."
 msgstr "Se ha alcanzado la puntuación objetivo."
 
@@ -35428,7 +35432,7 @@ msgstr ""
 msgid "These counts come from recent reports by updated clients. Reports expire after about two minutes; rooms without an updated client reporting them may be missing."
 msgstr ""
 
-#: lib/tournaments/tournament_setup_editor.rb:226
+#: lib/tournaments/tournament_setup_editor.rb:222
 msgid "These group settings do not fit the participant limit. Change the limit or choose round robin."
 msgstr "El límite de participantes no encaja con la configuración de los grupos. Cambia el límite o elige el formato de todos contra todos."
 
@@ -35711,7 +35715,7 @@ msgstr "Este borrador ya no está en el servidor. La copia abierta no se ha modi
 msgid "This draft is too large."
 msgstr "Este borrador es demasiado grande."
 
-#: games/reversi.rb:165 games/tic_tac_toe.rb:221
+#: games/reversi.rb:165 games/tic_tac_toe.rb:239
 msgid "This field is already occupied."
 msgstr "Esta casilla ya está ocupada."
 
@@ -36356,7 +36360,7 @@ msgstr "Tiempo por respuesta en segundos"
 msgid "Time for one dart"
 msgstr "Tiempo para un dardo"
 
-#: games/categories.rb:458 games/monopoly/presentation.rb:138 games/quiz_party.rb:317 lib/billiards/match_presentation.rb:75
+#: games/categories.rb:458 games/monopoly/presentation.rb:138 games/quiz_party.rb:327 lib/billiards/match_presentation.rb:75
 msgid "Time is up."
 msgstr "Se ha agotado el tiempo."
 
@@ -36389,7 +36393,7 @@ msgstr "Tiempo para seguir el movimiento de un bot"
 msgid "Time to make your decision"
 msgstr ""
 
-#: lib/tournaments/tournament_dates_editor.rb:59
+#: lib/tournaments/tournament_dates_editor.rb:71
 msgid "Time zone (fixed UTC offset)"
 msgstr "Zona horaria (desfase fijo respecto a UTC)"
 
@@ -36623,7 +36627,7 @@ msgstr "Fecha del torneo / primer día"
 msgid "Tournament dates are optional. The organizer can manage registration and start the tournament manually or schedule these steps. Unfinished matches are not decided automatically when a deadline passes; the organizer can award a forfeit."
 msgstr "Las fechas del torneo son opcionales. El organizador puede gestionar las inscripciones y el inicio de forma manual o programarlos. Al vencer un plazo, los encuentros pendientes no se resuelven automáticamente; el organizador puede conceder una victoria por incomparecencia."
 
-#: lib/tournaments/public_text.rb:113 lib/tournaments/tournament_dates_editor.rb:41
+#: lib/tournaments/public_text.rb:113 lib/tournaments/tournament_dates_editor.rb:50
 msgid "Tournament deadline"
 msgstr "Fecha límite del torneo"
 
@@ -36714,7 +36718,7 @@ msgstr "Partida de torneo: %{players}"
 msgid "Tournament match: %{players}; invited by %{sender}"
 msgstr "Partida de torneo: %{players}; invitación de %{sender}"
 
-#: lib/tournaments/public_preview.rb:360 lib/tournaments/public_screen.rb:226 lib/tournaments/server_schedule_overview.rb:22
+#: lib/tournaments/public_preview.rb:360 lib/tournaments/public_screen.rb:227 lib/tournaments/server_schedule_overview.rb:22
 msgid "Tournament matches"
 msgstr "Partidos del torneo"
 
@@ -36822,7 +36826,7 @@ msgstr ""
 msgid "Tournament started"
 msgstr "El torneo ha comenzado"
 
-#: lib/tournaments/public_text.rb:112 lib/tournaments/tournament_dates_editor.rb:40
+#: lib/tournaments/public_text.rb:112 lib/tournaments/tournament_dates_editor.rb:49
 msgid "Tournament starts"
 msgstr "Inicio del torneo"
 
@@ -36862,7 +36866,7 @@ msgstr "Torneo actualizado."
 msgid "Tournament winner: %{player}"
 msgstr "Ganador del torneo: %{player}"
 
-#: __app.rb:276 lib/game_room_ui.rb:156 lib/game_room_ui.rb:362 lib/game_room_widget.rb:229 lib/game_room_widget.rb:235 lib/tournaments/public_screen.rb:196 lib/tournaments/public_screen.rb:73 lib/tournaments/server_workspace.rb:770
+#: __app.rb:276 lib/game_room_ui.rb:156 lib/game_room_ui.rb:362 lib/game_room_widget.rb:229 lib/game_room_widget.rb:235 lib/tournaments/public_screen.rb:198 lib/tournaments/public_screen.rb:73 lib/tournaments/server_workspace.rb:770
 msgid "Tournaments"
 msgstr "Torneos"
 
@@ -37953,7 +37957,7 @@ msgstr ""
 msgid "Use the shared Players and teams screen. Four players can form two teams of two; six can form two teams of three or three teams of two; eight can form two teams of four or four teams of two. The tile set must support the player count. Turns alternate teams even after manual assignment."
 msgstr ""
 
-#: lib/tournaments/draft_details_editor.rb:34 lib/tournaments/tournament_dates_editor.rb:62
+#: lib/tournaments/draft_details_editor.rb:34 lib/tournaments/tournament_dates_editor.rb:74
 msgid "Use these settings"
 msgstr "Usar estos ajustes"
 
@@ -38506,7 +38510,7 @@ msgstr "Esperando a los demás jugadores o a la siguiente ronda."
 msgid "Waiting for the other players."
 msgstr "Esperando a los demás jugadores."
 
-#: games/quiz_party.rb:1263
+#: games/quiz_party.rb:1267
 msgid "Waiting for the players to answer."
 msgstr "Esperando a que los jugadores respondan."
 
@@ -39475,11 +39479,11 @@ msgstr "Sí"
 msgid "You already accepted another match. Cancel that invitation or finish the match first."
 msgstr "Ya has aceptado otra partida. Cancela esa invitación o termina primero aquella partida."
 
-#: games/quiz_party.rb:792
+#: games/quiz_party.rb:804
 msgid "You answered correctly."
 msgstr "Has respondido correctamente."
 
-#: games/quiz_party.rb:792
+#: games/quiz_party.rb:804
 msgid "You answered incorrectly."
 msgstr "Has respondido incorrectamente."
 
@@ -40024,7 +40028,7 @@ msgstr "No tienes partidas guardadas."
 msgid "You have no ship of that length left."
 msgstr "No te queda ningún barco de esa longitud."
 
-#: lib/tournaments/public_screen.rb:197
+#: lib/tournaments/public_screen.rb:199
 msgid "You have no tournaments in this view."
 msgstr "No tienes torneos en esta vista."
 
@@ -41051,11 +41055,11 @@ msgstr "cero"
 msgid "answer revealed"
 msgstr "respuesta revelada"
 
-#: games/quiz_party.rb:331
+#: games/quiz_party.rb:341
 msgid "answered"
 msgstr "ha respondido"
 
-#: games/categories.rb:1459 games/quiz_party.rb:331
+#: games/categories.rb:1459 games/quiz_party.rb:341
 msgid "answering"
 msgstr "respondiendo"
 
@@ -41389,7 +41393,7 @@ msgstr "dama"
 msgid "choose a card to discard"
 msgstr "elige una carta para descartar"
 
-#: games/quiz_party.rb:327
+#: games/quiz_party.rb:337
 msgid "choosing a category"
 msgstr "eligiendo una categoría"
 
@@ -41541,7 +41545,7 @@ msgstr "descartar la carta actual inmediatamente"
 msgid "discard the selected card"
 msgstr "descartar la carta seleccionada"
 
-#: games/base.rb:346 games/categories.rb:468 games/mania_pisania.rb:367 games/quiz_party.rb:323
+#: games/base.rb:346 games/categories.rb:468 games/mania_pisania.rb:367 games/quiz_party.rb:333
 msgid "disconnected"
 msgstr "sin conexión"
 
@@ -41622,7 +41626,7 @@ msgstr "conjunto de categorías fácil"
 msgid "edit prepared melds"
 msgstr "editar las combinaciones preparadas"
 
-#: games/cash_auction/presentation.rb:133 games/quiz_party.rb:322 games/rummy.rb:168 games/tile_game.rb:122 games/uno.rb:482
+#: games/cash_auction/presentation.rb:133 games/quiz_party.rb:332 games/rummy.rb:168 games/tile_game.rb:122 games/uno.rb:482
 msgid "eliminated"
 msgstr "fuera de la partida"
 
@@ -41686,7 +41690,7 @@ msgstr "terminar apuestas"
 msgid "finish marking this call"
 msgstr "terminar de marcar esta llamada"
 
-#: games/categories.rb:473 games/quiz_party.rb:326
+#: games/categories.rb:473 games/quiz_party.rb:336
 msgid "finished"
 msgstr "finalizado"
 
@@ -43448,7 +43452,7 @@ msgstr "esperando una partida"
 msgid "waiting for the judge"
 msgstr "esperando al juez"
 
-#: games/quiz_party.rb:335
+#: games/quiz_party.rb:345
 msgid "waiting for the next question"
 msgstr "esperando la siguiente pregunta"
 
@@ -43456,7 +43460,7 @@ msgstr "esperando la siguiente pregunta"
 msgid "waiting for the next round"
 msgstr "esperando a la siguiente ronda"
 
-#: games/categories.rb:480 games/quiz_party.rb:333
+#: games/categories.rb:480 games/quiz_party.rb:343
 msgid "waiting to reveal"
 msgstr "esperando para revelar"
 

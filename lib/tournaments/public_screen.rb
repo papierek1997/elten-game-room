@@ -171,10 +171,12 @@ module GameRoomTournaments
         registered[id]=true if member.fetch('account').downcase==actor
       end
       groups,labels=[[],[],[]],{}
+      next_change=nil
       completed=@filter.index==1
       @snapshot.fetch('announcements').each do |row|
         id=row.fetch('__id')
-        state=TournamentLifecycle.classify(row,now:now)
+        state,wakeup=TournamentLifecycle.status_and_next_change(row,now:now)
+        next_change=wakeup if wakeup && (!next_change || wakeup<next_change)
         next unless completed==(state[:state]==:completed)
         role = if row.fetch('__insertion_user').downcase==actor then :organizer
                elsif registered[id] then :registered
@@ -186,12 +188,12 @@ module GameRoomTournaments
       end
       rows=groups.flatten(1)
       rows.sort_by!{|row|[-(TournamentLifecycle.ending_at(row) || row['__insertion_time']),-row['__id']]} if completed
-      [rows,labels]
+      [rows,labels,next_change]
     end
 
     def render
       now = @clock.call
-      rows,labels=directory_rows(now)
+      rows,labels,deadline=directory_rows(now)
       @rows_by_list[@current_list]=rows
       @current_list.header=text(@mine ? _("My tournaments") : _("Tournaments"))
       @current_list.empty_label=text(@mine ? _("You have no tournaments in this view.") : @filter.index==1 ? _("No completed tournaments.") : _("No current tournaments."))
@@ -202,7 +204,6 @@ module GameRoomTournaments
       @status.set_text(value) if @status.text != value
       value.empty? ? @form.hide(@status) : @form.show(@status)
       @lifecycle_timer&.close
-      deadline=@snapshot['announcements'].filter_map{|row|TournamentLifecycle.next_change(row,now:now)}.min
       @lifecycle_timer=deadline && @form.schedule_lifecycle(deadline-now){@lifecycle_dirty=true}
     end
 

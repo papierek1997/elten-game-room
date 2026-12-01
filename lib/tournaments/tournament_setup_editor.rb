@@ -215,14 +215,10 @@ module GameRoomTournaments
       end
       result
     rescue Publication::Invalid, LocalRegistrationTime::Invalid => error
-      message=ServerCapacity.rejection_message(error) || case error.code
+      message=ServerCapacity.rejection_message(error) || TournamentDatesEditor.validation_message(error.code) || case error.code
       when :invalid_participant_limit then _("Participant limit: enter a number from 2 to 128.")
       when :invalid_win_target then _("Required wins: enter a number from 1 to 99.")
       when :invalid_name,:invalid_title then _("Tournament name: enter a name.")
-      when :registration_after_start then _("Registration must close no later than the tournament starts.")
-      when :invalid_registration_window,:invalid_registration_time then _("Registration cannot close before it opens.")
-      when :deadline_before_start then _("The deadline must be later than the tournament start.")
-      when :invalid_playing_hours then _("Choose different start and end times, or turn off the playing-hours limit.")
       when :invalid_group_configuration then _("These group settings do not fit the participant limit. Change the limit or choose round robin.")
       else _("Check tournament settings and dates: %{reason}")
       end
