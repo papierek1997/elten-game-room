@@ -320,11 +320,7 @@ module GameRoomGames
             actor,
             :round_end
           )
-          frame.winner, frame.draw = update_match_ending(state, history, event_id)
-          state[:phase] = :finished if frame.winner != nil || frame.draw
-          if state[:phase] == :finished
-            history << history_entry(event_id, scores_text(state, sorted: true), actor, :final_scores)
-          end
+          settle_match_if_due(frame, input)
         end
         accepted_event
       end

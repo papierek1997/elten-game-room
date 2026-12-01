@@ -293,7 +293,8 @@ state[:contract] = 100
 state[:trick_number] = 1
 state[:hands]["Bob"] = %w[KH QH]
 assert(game.send(:marriage_available?, state, "Bob", "KH"), "a valid marriage was not available")
-marriage_card = game.send(:surface_card, state, "Bob", "KH")
+marriage_hand = GameRoomGames::Replay.new(players: players, current_player: "Bob", state: state)
+marriage_card = game.surface_spec(marriage_hand, "Bob").zones.first.cards.find { |card| card.id == "KH" }
 assert(marriage_card.shift_choice == "marriage", "Shift+Enter does not select the marriage play")
 history = []
 applied = game.send(:apply_play, state, event(200, "Bob", "play", "marriage|KH"), "Bob", repository, history)
@@ -317,7 +318,7 @@ unavailable_replay = GameRoomGames::Replay.new(
   history: [],
   state: unavailable_state
 )
-unavailable_card = game.send(:surface_card, unavailable_state, "Bob", "KH")
+unavailable_card = game.surface_spec(unavailable_replay, "Bob").zones.first.cards.find { |card| card.id == "KH" }
 assert(unavailable_card.shift_choice == "marriage", "an unavailable marriage did not retain its Shift action")
 unavailable_status, = game.action_for(
   { "kind" => "card", "action" => "select", "card" => "normal|KH", "choice_id" => "marriage" },

@@ -14,6 +14,12 @@ spec=GameSurfaces::TypingSpec.new(round:1,enabled:true,own_text:true,commands:[]
 surface=GameSurfaces::TypingSurface.new(spec)
 surface.present(buffer:practice.display_buffer,braille:false)
 field=surface.fields.first
+assert(surface.fields.grep(Button).length == 1, 'Free writing exposes help for a word that does not exist')
+handled=[]
+surface.on_command=->(action) { handled << action }
+%w[typing_spell typing_repeat].each { |action| assert(!surface.handle_command(action),'An unavailable word helper was dispatched') }
+surface.fields.grep(Button).first.press
+assert(handled == ['typing_finish'], 'Finishing own text must remain available')
 field.restore_selection(index:0,check:3)
 surface.present(buffer:practice.display_buffer,braille:false)
 assert(field.index==0 && field.check==3,'Refresh prevents reading/selection')

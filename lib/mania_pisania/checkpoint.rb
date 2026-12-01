@@ -20,6 +20,7 @@ module GameRoomTyping
       return false unless data['buffer'].is_a?(String) && data['buffer'].valid_encoding? && data['buffer'].length <= 4096
       return false unless [true, false].include?(data['assisted']) && [true, false].include?(data['finished'])
       return false unless number?(data['elapsed']) && number?(data['partial_seconds'])
+      return false if data.key?('word_started') && (variant != 'free' || data['word_started'] != true)
       if data['finished']
         result = data['result']
         return false unless result.is_a?(Hash) && %w[words errors levels elapsed_ms].all? { |key|
