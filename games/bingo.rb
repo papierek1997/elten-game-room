@@ -20,7 +20,9 @@ module GameRoomGames
     def supports_bots?; true; end
     def bot_strategy; @bot_strategy ||= GameRoomBots::HeuristicStrategy.new; end
     def rule_sections; generated_rule_sections; end
-    def notification_option_keys(_options); %w[variant marking pattern]; end
+    def notification_option_keys(options)
+      %w[75 80].include?(options['variant']) ? %w[variant marking pattern] : %w[variant marking]
+    end
 
     def option_definitions
       [
@@ -47,6 +49,7 @@ module GameRoomGames
 
     def options_error(options, player_count: nil)
       values = normalize_options(options)
+      return nil if values["marking"] == "manual"
       return _("Choose a delay from 3 to 30 seconds.") unless values["ball_interval"].is_a?(Integer) && values["ball_interval"].between?(3, 30)
       nil
     end
@@ -328,7 +331,7 @@ module GameRoomGames
         award(state, state[:claims].dup, event_id, history)
         state.merge!(ready: [], claims: [], current_player: active.first) unless state[:phase] == :finished
       elsif state[:remaining].empty?
-        finish(state, [], event_id, history)
+        finish_round_match(state, [], event_id, history)
       else
         schedule_draw(state, event, session)
       end
@@ -341,7 +344,7 @@ module GameRoomGames
         award(state, winners, event_id, history)
         break if state[:phase] == :finished
       end
-      finish(state, [], event_id, history) if state[:phase] != :finished && state[:remaining].empty?
+      finish_round_match(state, [], event_id, history) if state[:phase] != :finished && state[:remaining].empty?
     end
 
     def award(state, winners, event_id, history)
@@ -352,17 +355,11 @@ module GameRoomGames
         add_history(history, event_id, player, :bingo_award, _("%{player}: bingo for %{goal}!") % {player: participant_name(player), goal: goal_label(target)})
       end
       if state[:stage] + 1 == goals(state).size
-        finish(state, winners, event_id, history)
+        finish_round_match(state, winners, event_id, history)
       else
         state[:stage] += 1
         add_history(history, event_id, "", :bingo_target, _("Next bingo target: %{goal}.") % {goal: goal_label(goal(state))})
       end
-    end
-
-    def finish(state, winners, event_id, history)
-      record_tournament_winners(state, winners)
-      state.merge!(phase: :finished, current_player: nil, winner: winners.one? ? winners.first : nil, draw: !winners.one?)
-      history << result_history(event_id: event_id, winner: state[:winner], draw: state[:draw])
     end
 
     def tournament_round_scores(state)

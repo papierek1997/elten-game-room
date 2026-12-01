@@ -1,4 +1,5 @@
 require_relative '../support/new_games_fixture'
+require_relative '../support/shared_finish_feedback'
 require_relative '../../games/scrabble'
 require_relative '../../lib/tournaments/game_result'
 require_relative '../../lib/tournaments/standings'
@@ -22,7 +23,9 @@ repository = NewGames116Repository.new(players)
 random = ScrabblePlacementRandom.new(fixture.fetch('seed'))
 events = []
 replay = game.replay(session, events, repository)
+previous = nil
 fixture.fetch('moves').each_with_index do |move, index|
+  previous = replay
   context = GameRoomGames::ActionContext.new(random_source: random, now: 1_800_000_000 + index)
   replay = append_action(game, session, repository, events, replay,
     move.fetch('actor'), move.fetch('selection'), context)
@@ -31,6 +34,7 @@ end
 assert(replay.finished? && replay.state[:bag].size <= 7, 'Complete ordinary-bag fixture did not finish')
 assert(game.tiles(replay.state).size == 100, 'Fixture no longer uses the ordinary English tile bag')
 assert(game.participant_scores(replay) == fixture.fetch('scores'), 'Final adjusted scores changed')
+SharedFinishFeedback.check(game, previous, replay, %w[Bob Dorota])
 assert(events.size == fixture.fetch('event_count') && Digest::SHA256.hexdigest(JSON.generate(events)) == fixture.fetch('wire_sha256'),
   'Complete accepted history changed')
 arguments = {game: game, replay: replay, players: players.map { |p| {'username'=>p, 'account'=>p.downcase} },

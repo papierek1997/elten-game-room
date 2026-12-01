@@ -45,7 +45,7 @@ module BilliardsSpatialAudioTest
       presenter = GameRoomEventPresenter.new(game: -> { match.game }, repository: -> { match.repository },
         program: -> { program }, viewer: -> { viewer }, client: -> { nil }, surface_state: -> { {} },
         clock: -> { 1.0 }, covered: -> { perspective == :covered }, speech: ->(_text) {}, trace: ->(*) {},
-        history_changed: ->(*) {}, session_changed: -> {})
+        session_changed: -> {})
       presenter.send(:present_game_event, event, before, after, after, nil, stage: contact_stage)
       asset, options = program.calls.last
       assert_equal('billiards_collision', asset)

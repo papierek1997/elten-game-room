@@ -737,7 +737,7 @@ module MilleBornesUIVerification
           presenter = GameRoomEventPresenter.new(game: -> { harness.game }, repository: -> { harness.fixture.repository },
             program: -> { program }, viewer: -> { "Alice" }, client: -> { nil }, surface_state: -> { {} },
             clock: -> { 0 }, covered: -> { false }, speech: ->(message) { speaker.send(:speak, message) },
-            trace: ->(*_arguments, **_options) {}, history_changed: ->(*_arguments) {}, session_changed: ->(*_arguments) {})
+            trace: ->(*_arguments, **_options) {}, session_changed: ->(*_arguments) {})
           resulting = [75 + (reverse ? -type.to_i : type.to_i), 0].max
           expected = if GameRoomLocalization.primary_language == "pl"
             "Alice zagrywa #{type} mil. Łącznie #{resulting} mil."
@@ -867,7 +867,9 @@ module MilleBornesUIVerification
       check(harness.cursor["epoch"] != epoch, "A new round retained the old hand epoch")
       check(!harness.layout.surface.cancel_pending_action?, "New round retained the old target choice")
       equal(harness.cursor["ids"].first, harness.cursor["selected_id"], "New round retained a stale card cursor")
-      equal(nil, harness.layout.take_cursor_announcement, "New round was announced as a draw")
+      equal(text("The game changed before your action was accepted. Please choose again."), harness.layout.take_cursor_announcement, "The expired target choice was not explained")
+      harness.refresh
+      equal(nil, harness.layout.take_cursor_announcement, "The expired target choice was announced twice")
       epoch = harness.cursor["epoch"]
       harness.viewer = "Bob"
       harness.refresh

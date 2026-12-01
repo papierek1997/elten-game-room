@@ -1,5 +1,6 @@
 require_relative 'private_card_dealing'
 require_relative 'private_card_disclosure'
+require_relative 'game_session_clock'
 
 # Account-owned cards use the existing event applicators and session runner.
 # Games declare their card boundaries, not another transport or scheduler.
@@ -131,6 +132,9 @@ module GameRoomPrivateCardGame
     private_received_cards(state, purpose, cards, event, repository, history)
   end
   def private_dealing_applied(_state, _event, _session, _repository, _history); end
+  # Opening narration belongs to the last delivery, not each player's pool
+  # check or individual receipt. Per-receipt effects retain their own hook.
+  def private_initial_hands_dealt(_state, _event, _session, _repository, _history); end
   def private_disclosure_completed(_state, _purpose, _event, _session, _repository, _history); end
   def private_disclosure_applied(_state, _event, _actor); end
 
@@ -143,6 +147,8 @@ module GameRoomPrivateCardGame
     return _("The private deck has reached the server limit. This game cannot continue.") if state[:private_error] == :pool_limit
     return _("The server deck is inconsistent. This game cannot continue.") if state[:private_error]
     return _("Waiting for players to reveal their cards.") if state[:phase] == :private_show
+    return _("Waiting for the draw to finish.") if state[:phase] == :private_draw
+    return _("Waiting for the move to be confirmed.") if state[:phase] == :private_effect
     _("Waiting for all players to receive their cards.")
   end
 
@@ -170,7 +176,7 @@ module GameRoomPrivateCardGame
       if GameRoomPrivateCardDisclosure.complete?(state)
         pending = state.delete(:private_disclosure)
         state[:phase], state[:current_player] = pending[:resume]
-        private_completed_history(history, event, repository) do
+        private_receipt_applied(state, event, session, repository, history) do
           private_disclosure_completed(state, pending[:purpose], event, session, repository, history)
         end
       end
@@ -179,8 +185,10 @@ module GameRoomPrivateCardGame
     if %w[private_deal private_recycle private_ready initial_hand].include?(action)
       accepted = GameRoomPrivateCardDealing.apply(state, event, actor)
       if accepted
-        private_completed_history(history, event, repository) do
+        initial_done = action == 'initial_hand' && !state[:private_append] && state[:phase] != :private_dealing
+        private_receipt_applied(state, event, session, repository, history) do
           private_dealing_applied(state, event, session, repository, history)
+          private_initial_hands_dealt(state, event, session, repository, history) if initial_done
         end
       end
       return accepted
@@ -194,7 +202,7 @@ module GameRoomPrivateCardGame
       return false unless cards
       state[:phase], state[:current_player] = pending[:resume]
       state[:private_pending_draw] = nil
-      private_completed_history(history, event, repository) do
+      private_receipt_applied(state, event, session, repository, history) do
         private_draw_completed(state, pending[:purpose], cards, event, session, repository, history)
         private_after_event(state, event, session, repository, history, *args)
       end
@@ -213,12 +221,14 @@ module GameRoomPrivateCardGame
       private_reduce(state) { super }
     end
     return false unless accepted
-    if GameRoomPrivateCards.deal_action?(id, action)
+    opening = GameRoomPrivateCards.deal_action?(id, action)
+    if opening
       spec = private_deal_spec(state)
       GameRoomPrivateCardDealing.prepare(state, spec.fetch(:hands), **spec.reject { |key, _| key == :hands })
     else
       private_after_event(state, event, session, repository, history, *args)
     end
+    hold_private_turn_clock(state, session, event, opening: opening)
     true
   end
 
@@ -232,10 +242,43 @@ module GameRoomPrivateCardGame
   # The rule action can finish on a later receipt. Present its new messages
   # with that receipt, not the earlier request whose transition had no result.
   # Stable message keys and every previously presented entry stay unchanged.
-  def private_completed_history(history, event, repository)
+  def private_receipt_applied(state, event, session, repository, history)
     first = history.size
     result = yield
+    resume_private_turn_clock(state, session, event)
     history.drop(first).each { |entry| entry.event_id = repository.event_id(event) }
     result
+  end
+
+  # Only accepted events on the common game clock can account for a server
+  # wait. Never give a fresh turn to someone who has already spent part of it.
+  def hold_private_turn_clock(state, session, event, opening: false)
+    return if state[:private_clock_hold] || !private_waiting?(state) ||
+      state[:options].to_h['thinking_time'].to_i <= 0
+    at = private_receipt_time(session, event)
+    state[:private_clock_hold] = opening ? :opening : at if at
+  end
+
+  def resume_private_turn_clock(state, session, event)
+    hold = state[:private_clock_hold]
+    return unless hold && !private_waiting?(state)
+    state.delete(:private_clock_hold)
+    deadline = state[:turn_deadline].to_i
+    return if state[:private_error] || !state[:current_player] || deadline <= 0
+    at = private_receipt_time(session, event)
+    return unless at
+    duration = state[:options]['thinking_time'].to_i
+    remaining = hold == :opening ? duration : (deadline - hold).clamp(0, duration)
+    # Some games already timestamp the new turn on this receipt.
+    adjusted = [deadline, at + remaining].max
+    state[:turn_started] = [state[:turn_started].to_i, adjusted - duration].max if state.key?(:turn_started)
+    state[:turn_deadline] = adjusted
+  end
+
+  def private_receipt_time(session, event)
+    stamp = event['created_at']
+    if GameRoomSessionClock.valid_event_time?(event['__game_time']) || GameRoomSessionClock.valid_event_time?(stamp)
+      GameRoomSessionClock.from_server(session, stamp, event: event)
+    end
   end
 end

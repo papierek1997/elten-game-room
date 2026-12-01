@@ -53,14 +53,18 @@ module GameRoomGames
           state = initial_private_table_state(state, input.session)
           positions = []
         end
-        accepted = positions.map { |position| input.events.fetch(position) }
+        accepted = input.mutable_accepted_prefix(positions, prefix)
+        previous_hand = state[:hand_number]
         current = private_table_reduce(state, accepted, history.dup, input.events.drop(prefix), input.session, input)
         checkpoint_state = current.state.reject { |key, _| AUDIT_TAPES.include?(key) }
+        old_tapes = saved.last if saved && previous_hand == current.state[:hand_number]
         tapes = AUDIT_TAPES.each_with_object({}) do |key, result|
-          result[key] = current.state[key]&.map { |event| input.index_of(event) } if current.state.key?(key)
+          next unless current.state.key?(key)
+          tape = current.state[key]
+          result[key] = tape && GameRoomMahjong::AcceptedRows.positions(input, tape, old_tapes&.[](key))
         end
-        [checkpoint_state, GameRoomSnapshot::Log.from_owned(current.accepted_events.map { |event| input.index_of(event) }),
-          GameRoomSnapshot::Log.from_owned(current.history, previous: history), tapes]
+        [checkpoint_state, GameRoomMahjong::AcceptedRows.positions(input, current.accepted_events, positions),
+          GameRoomSnapshot::HistoryLog.from_owned(current.history, previous: history), tapes]
       end
       # The two independent budgets are serialized retention limits, not RSS:
       # input + full context <=8MiB, owned checkpoint <=8MiB in the shared cache.

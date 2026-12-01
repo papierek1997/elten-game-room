@@ -625,7 +625,9 @@ module SpadesPlanning
       allow_lookahead: true,
       exact_limit: EXACT_ENDGAME_CARDS
     )
-      context = exact_trick_context(state)
+      # The rollout loop already yields on every move. A forced reply cannot
+      # benefit from scoring, lookahead or a random tie-break.
+      return legal.first if legal.length == 1
       need = @game.send(:bot_contract_remaining, state, actor)
       own_key = player_key(state, actor)
       own_bid = state[:bids].fetch(own_key, -1).to_i
@@ -646,7 +648,7 @@ module SpadesPlanning
       scored = legal.map do |card|
         cooperative_checkpoint
         win_probability = @game.send(
-          :bot_exact_trick_win_probability, state, actor, card, context
+          :bot_exact_trick_win_probability, state, actor, card, exact_control_context
         )
         cost = card_cost(card)
         score = 0.0
@@ -660,7 +662,7 @@ module SpadesPlanning
             state,
             actor,
             card,
-            { known_hands: state[:hands] }
+            exact_control_context
           )
           score -= 120.0 * retention_risk
           score += cost * (1.0 - retention_risk) * 0.8
@@ -723,29 +725,22 @@ module SpadesPlanning
       end
 
       if allow_lookahead && critical_lookahead?(state, actor, legal, need, exact_limit)
-        candidates = critical_candidates(state, scored)
-        evaluated = candidates.map do |card, immediate_score|
-          cooperative_checkpoint
-          values = CRITICAL_CONTINUATION_VARIANTS.times.map do |offset|
-            child = copy_state(state)
-            apply_card(child, actor, card)
-            continuation_variant = (style + offset) % 4
-            play_round(
-              child,
-              actor,
-              continuation_variant,
-              allow_lookahead: false,
-              exact_limit: exact_limit
-            )
-          end
-          [card, aggregate(values, true), immediate_score]
-        end
-        return evaluated.max_by do |_card, continuation, immediate_score|
-          [continuation, immediate_score]
-        end.first
+        return critical_rollout_card(state, actor, scored, style, exact_limit)
       end
 
       scored.max_by { |_card, score| score }.first
+    end
+
+    def critical_rollout_card(state, actor, scored, style, exact_limit)
+      critical_candidates(state, scored).max_by do |card, immediate_score|
+        cooperative_checkpoint
+        values = CRITICAL_CONTINUATION_VARIANTS.times.map do |offset|
+          child = copy_state(state)
+          apply_card(child, actor, card)
+          play_round(child, actor, (style + offset) % 4, allow_lookahead: false, exact_limit: exact_limit)
+        end
+        [aggregate(values, true), immediate_score]
+      end.first
     end
 
     def opponent_nil_forced_lead_risk(state, actor, card, nil_player)
@@ -805,20 +800,6 @@ module SpadesPlanning
         end
       end
       cards.compact.uniq { |card, _score| card }.first(CRITICAL_LOOKAHEAD_CANDIDATES)
-    end
-
-    def exact_trick_context(state)
-      known_hands = state[:players].each_with_object({}) do |player, result|
-        result[player_key(state, player)] = state[:hands].fetch(player, []).dup
-      end
-      {
-        omniscient: true,
-        known_hands: known_hands,
-        unseen_cards: known_hands.values.flatten,
-        void_suits: known_hands.transform_values do |cards|
-          @game.class::SUITS.select { |suit| cards.none? { |card| card_suit(card) == suit } }
-        end
-      }
     end
 
     def opponent_denial_value(state, actor, win_probability)

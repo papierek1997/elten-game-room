@@ -44,6 +44,11 @@ module GameRoomQuizContributions
       RequestClient.new(@client, token, method(:check))
     end
 
+    def self.snapshot_name(draft)
+      return unless Model::UUID.match?(draft['id'].to_s) && Model::UUID.match?(draft['snapshot'].to_s)
+      "#{PREFIX}#{draft['id']}-#{draft['snapshot']}.json.deflate"
+    end
+
     def list(token: nil)
       rows = resources(token).list(timeout: 15, cancellation_token: token)
       check(token)
@@ -72,21 +77,13 @@ module GameRoomQuizContributions
       raise Unavailable, _('This draft is no longer on the server. Your open copy has not been changed.') unless resource
       meta = metadata(resource)
       raise Invalid, _('Invalid proposal.') unless meta['id'] == ref['id'] && resource.resource == ref['resource_name']
-      bytes = store.download(resource, timeout: 15, cancellation_token: token)
-      check(token)
-      raise Invalid, _('The saved draft is damaged.') unless Digest::SHA256.hexdigest(bytes) == meta['sha256']
-      value = Model.draft(JSON.parse(inflate(bytes)))
-      raise Invalid, _('The saved draft is damaged.') unless value['id'] == meta['id']
-      value.merge('resource_id' => resource.id, 'resource_name' => resource.resource)
-    rescue JSON::ParserError, Zlib::Error
-      raise Invalid, _('The saved draft is damaged.')
+      download_draft(store, resource, meta, token).merge('resource_id' => resource.id, 'resource_name' => resource.resource)
     end
 
     def save(value, token: nil)
       content = Model.draft(value)
-      snapshot = value.fetch('snapshot')
-      raise Invalid, _('Invalid proposal.') unless Model::UUID.match?(snapshot)
-      name = "#{PREFIX}#{content['id']}-#{snapshot}.json.deflate"
+      name = self.class.snapshot_name(value)
+      raise Invalid, _('Invalid proposal.') unless name
       bytes = Zlib::Deflate.deflate(JSON.generate(content))
       meta = JSON.generate('format' => 1, 'id' => content['id'], 'title' => Model.title(content),
         'language' => Model.language(content), 'kind' => content['kind'],
@@ -101,31 +98,38 @@ module GameRoomQuizContributions
       result = content.merge('resource_id' => resource.id, 'resource_name' => name)
       confirmed = read(result, token: token)
       raise Invalid, _('The saved draft is damaged.') unless Model.draft(confirmed) == content
-      delete(value, token: token) if value['resource_id'] && value['resource_id'] != resource.id
+      if value['resource_id'] && value['resource_id'] != resource.id
+        delete(value.slice('id', 'resource_id', 'resource_name'), token: token)
+      end
       confirmed
     end
 
     def delete(ref, token: nil)
-      return true unless ref['resource_id']
+      pending_name = self.class.snapshot_name(ref) if ref.key?('items') && !ref['damaged']
+      return true unless ref['resource_id'] || pending_name
       store = resources(token)
-      found = store.list(timeout: 15, cancellation_token: token).find { |r| r.id == ref['resource_id'] }
+      rows = store.list(timeout: 15, cancellation_token: token)
       check(token)
-      return true unless found
-      raise Invalid, _('Invalid proposal.') unless found.resource == ref['resource_name'] && found.uploader.to_s.casecmp?(@user)
-      if ref['damaged']
-        raise Invalid, _('Invalid proposal.') unless found.resource.to_s.start_with?(PREFIX) && fingerprint(found)==ref['fingerprint']
-        damaged=false
-        begin
-          metadata(found)
-        rescue Invalid
-          damaged=true
+      base = rows.find { |r| r.id == ref['resource_id'] } if ref['resource_id']
+      verify_deletion_target!(base, ref) if base
+      # An upload can commit before its reply reaches the editor. Verify the
+      # exact operation and contents first; other edits of the same set stay.
+      targets = [base].compact
+      if pending_name
+        pending = rows.select { |r| r.resource == pending_name && r.uploader.to_s.casecmp?(@user) }
+        unless pending.empty?
+          expected = Model.draft(ref)
+          pending.each do |r|
+            raise Invalid, _('Invalid proposal.') unless download_draft(store, r, metadata(r), token) == expected
+          end
+          targets.concat(pending)
         end
-        raise Invalid, _('Invalid proposal.') unless damaged
-      else
-        raise Invalid, _('Invalid proposal.') unless metadata(found)['id'] == ref['id']
       end
-      store.delete(found, timeout: 15, cancellation_token: token)
-      check(token)
+      targets.uniq(&:id).each do |r|
+        check(token)
+        store.delete(r, timeout: 15, cancellation_token: token)
+        check(token)
+      end
       true
     end
 
@@ -160,6 +164,32 @@ module GameRoomQuizContributions
     end
 
     private
+
+    def download_draft(store, resource, meta, token)
+      bytes = store.download(resource, timeout: 15, cancellation_token: token)
+      check(token)
+      raise Invalid, _('The saved draft is damaged.') unless Digest::SHA256.hexdigest(bytes) == meta['sha256']
+      value = Model.draft(JSON.parse(inflate(bytes)))
+      raise Invalid, _('The saved draft is damaged.') unless value['id'] == meta['id']
+      value
+    rescue JSON::ParserError, Zlib::Error
+      raise Invalid, _('The saved draft is damaged.')
+    end
+
+    def verify_deletion_target!(resource, ref)
+      raise Invalid, _('Invalid proposal.') unless resource.resource == ref['resource_name'] && resource.uploader.to_s.casecmp?(@user)
+      unless ref['damaged']
+        raise Invalid, _('Invalid proposal.') unless metadata(resource)['id'] == ref['id']
+        return
+      end
+      raise Invalid, _('Invalid proposal.') unless resource.resource.to_s.start_with?(PREFIX) && fingerprint(resource) == ref['fingerprint']
+      begin
+        metadata(resource)
+      rescue Invalid
+        return # still the same damaged resource selected in the library
+      end
+      raise Invalid, _('Invalid proposal.')
+    end
 
     def receipt(key)
       raise Invalid, _('Invalid delivery receipt.') unless /\A[0-9a-f]{64}\z/.match?(key.to_s)

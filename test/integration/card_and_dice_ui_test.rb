@@ -215,11 +215,13 @@ Form.on_wait = nil
 %w[holdem draw].each do |variant|
   poker = GameRoomGames::Poker.new
   state = poker.send(:initial_state, %w[Alice Bob], poker.normalize_options("variant" => variant))
+  assert(poker.send(:apply_deal, state, {"value" => "1|0|#{'12' * 16}|1000"}, "Alice", 1, []),
+    "#{variant}: failed to deal two actual hands before testing a contested raise")
   state.update(phase: :betting, current_player: "Alice", current_bet: 20, min_raise: 10,
     street_bets: { "Alice" => 0, "Bob" => 20 }, contributions: { "Alice" => 0, "Bob" => 20 })
   replay = GameRoomGames::Replay.new(players: state[:players], state: state)
   shortcut = poker.custom_game_shortcuts(replay, "Alice").find { |entry| entry.key == "r" }
-  assert(shortcut.kind == :number_input && shortcut.value_key == "raise_by", "#{variant}: R is not custom numeric input")
+  assert(shortcut&.kind == :number_input && shortcut.value_key == "raise_by", "#{variant}: R is not custom numeric input")
   answers = ["9", "37"]
   errors = []
   prompts = []

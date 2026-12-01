@@ -27,6 +27,14 @@ module GameRoomContent
     text.encode(Encoding::UTF_8)
   end
 
+  # A single displayed/saved history entry, not an entire document. The
+  # native host also supplies valid UTF-8 bytes tagged as binary.
+  def self.history_entry_text(value)
+    text = (value.respond_to?(:text) ? value.text : value).to_s.dup
+    text.force_encoding(Encoding::UTF_8) if text.encoding == Encoding::ASCII_8BIT
+    text.encode(Encoding::UTF_8, invalid: :replace, undef: :replace).gsub(/\r\n?/, "\n").sub(/\n+\z/, '')
+  end
+
   class LanguageProfile
     attr_reader :id, :label, :alphabet
 
@@ -101,13 +109,13 @@ module GameRoomContent
       author: nil,
       entry_count: nil
     )
-      @id = GameRoomContent.utf8(id).strip
-      @set_id = GameRoomContent.utf8(set_id == nil ? @id : set_id).strip
-      @kind = GameRoomContent.utf8(kind).strip
-      @language_id = GameRoomContent.utf8(language_id).strip
+      @id = GameRoomContent.utf8(id).strip.freeze
+      @set_id = GameRoomContent.utf8(set_id == nil ? @id : set_id).strip.freeze
+      @kind = GameRoomContent.utf8(kind).strip.freeze
+      @language_id = GameRoomContent.utf8(language_id).strip.freeze
       @version = Integer(version)
-      @title = GameRoomContent.utf8(title).strip
-      @game_ids = game_ids.to_a.map { |game_id| GameRoomContent.utf8(game_id) }.reject(&:empty?).uniq.freeze
+      @title = GameRoomContent.utf8(title).strip.freeze
+      @game_ids = game_ids.to_a.map { |game_id| GameRoomContent.utf8(game_id).freeze }.reject(&:empty?).uniq.freeze
       @license = GameRoomContent.utf8(license).strip
       @author = GameRoomContent.utf8(author).strip
       @entry_count = entry_count == nil ? nil : Integer(entry_count)
@@ -239,10 +247,16 @@ module GameRoomContent
         raise ArgumentError, "content set variants require matching metadata"
       end
       @packs = values.sort_by { |pack| [pack.language_id, pack.version, pack.id] }.freeze
+      @by_language = @packs.to_h { |pack| [pack.language_id, pack] }.freeze
+      freeze
     end
 
     def language_ids
-      @packs.map(&:language_id).uniq
+      @by_language.keys
+    end
+
+    def for_language(id)
+      @by_language[id.to_s]
     end
 
     def supports?(game_id:, kind: nil)
@@ -251,9 +265,14 @@ module GameRoomContent
   end
 
   class Registry
+    # Opaque identity for derived choices; registration is the only mutation.
+    attr_reader :cache_token
+
     def initialize
       @languages = {}
       @packs = {}
+      @sets = {}
+      @cache_token = Object.new.freeze
     end
 
     def register_language(profile)
@@ -261,6 +280,7 @@ module GameRoomContent
       raise ArgumentError, "duplicate language profile: #{profile.id}" if @languages.key?(profile.id)
 
       @languages[profile.id] = profile
+      @cache_token = Object.new.freeze
       profile
     end
 
@@ -268,13 +288,15 @@ module GameRoomContent
       raise ArgumentError, "expected a content pack" if !pack.is_a?(Pack)
       raise ArgumentError, "unknown content language: #{pack.language_id}" if !@languages.key?(pack.language_id)
       raise ArgumentError, "duplicate content pack: #{pack.id}" if @packs.key?(pack.id)
-      if @packs.values.any? { |current| current.set_id == pack.set_id && current.language_id == pack.language_id }
+      previous = @sets[pack.set_id]
+      if previous&.for_language(pack.language_id)
         raise ArgumentError, "duplicate content set language: #{pack.set_id}/#{pack.language_id}"
       end
-      siblings = @packs.values.select { |current| current.set_id == pack.set_id }
-      PackSet.new(siblings + [pack]) if !siblings.empty?
-
+      # Validate all sibling metadata before changing either lookup or token.
+      updated = PackSet.new(previous ? previous.packs + [pack] : [pack])
       @packs[pack.id] = pack
+      @sets[pack.set_id] = updated
+      @cache_token = Object.new.freeze
       pack
     end
 
@@ -300,25 +322,21 @@ module GameRoomContent
     end
 
     def pack_sets
-      @packs.values.group_by(&:set_id).values.map { |packs| PackSet.new(packs) }
-        .sort_by { |pack_set| [pack_set.title.downcase, pack_set.id] }
+      @sets.values.sort_by { |pack_set| [pack_set.title.downcase, pack_set.id] }
     end
 
     def pack_set(id)
-      packs = @packs.values.select { |pack| pack.set_id == id.to_s }
-      packs.empty? ? nil : PackSet.new(packs)
+      @sets[id.to_s]
     end
 
     def pack_sets_for(game_id:, kind: nil)
-      packs_for(game_id: game_id, kind: kind).group_by(&:set_id).values
-        .map { |packs| PackSet.new(packs) }
+      @sets.values.select { |pack_set| pack_set.supports?(game_id: game_id, kind: kind) }
         .sort_by { |pack_set| [pack_set.title.downcase, pack_set.id] }
     end
 
     def pack_for(game_id:, kind:, set_id:, language_id:)
-      packs_for(game_id: game_id, kind: kind).find do |pack|
-        pack.set_id == set_id.to_s && pack.language_id == language_id.to_s
-      end
+      pack = pack_set(set_id)&.for_language(language_id)
+      pack if pack&.supports?(game_id: game_id, kind: kind)
     end
   end
 

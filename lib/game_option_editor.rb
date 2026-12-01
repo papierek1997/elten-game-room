@@ -261,7 +261,7 @@ class GameRoomOptionEditor
     end
     values = game.normalize_options(game_option_values(bindings, base_options))
     bindings.each do |definition, control|
-      if game.option_visible?(definition, values)
+      if game.option_visible?(definition, values, normalize: false)
         form.show(control)
       else
         form.hide(control)

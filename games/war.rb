@@ -1,4 +1,6 @@
 require_relative "card_game"
+require_relative "public_event_replay"
+require_relative "named_leader_draw"
 require_relative "../lib/game_bots"
 
 require_relative "../lib/game_room_localization"
@@ -11,23 +13,17 @@ module GameRoomGames
     CARD_HAND_ORDER = ACQUISITION_HAND_ORDER
     def player_spatial_audio?; true; end
     include PublicHistoryAnnouncements
+    include AccountCardReplay
+    include WarCardStandings
 
     SHORT_RANKS = %w[9 T J Q K A].freeze
     BATTLE_LIMITS = (20..300).freeze
 
-    def tournament_placement_result(replay, options:)
-      result = super
-      counts = tournament_placement_scores(replay, options: options).fetch(:scores)
-      most = counts.values.max
-      result.merge(winners: replay.players.select { |player| counts.fetch(player) == most }, draw: false)
-    end
-
-    def tournament_placement_scores(replay, options:)
-      {scores: replay.players.to_h { |player| [player, replay.state[:piles].fetch(player).size] }, order: 'higher'}
-    end
-
     def event_sound_cues(event:, before_replay:, after_replay:, history:, viewer:, random_variant:)
-      return "shuffle" if event["action"].to_s == "deal"
+      action = event["action"]
+      return "shuffle" if action == "deal"
+      return unless action == "play"
+
       kinds = history.map(&:kind)
       cues = ["play"]
       cues << "war_open" if kinds.include?(:war)
@@ -95,25 +91,23 @@ module GameRoomGames
       _("%{deck}; up to %{count} battles") % { deck: deck, count: values["battle_limit"] }
     end
 
-    def replay(session, events, repository)
-      players = repository.players_for(session)
-      state = initial_state(players, options_from_json(session["options"]))
-      GameRoomPrivateCardLedger.initialize_state(state, session) if GameRoomPrivateCards.enabled?(session)
-      accepted = []
-      seen = {}
-      history = [starting_history(players)]
-      events.each do |event|
+    def reduce_public_events(state, events, repository, session, seen, history)
+      events.each_with_index do |event, index|
         break if state[:phase] == :finished
         event_id = repository.event_id(event)
         next if seen[event_id]
         applied = apply_replay_event(state, event, session, repository, history)
         next unless applied
-        accepted << event
+        yield event, index
         seen[event_id] = true
       end
-      Replay.new(board: nil, players: players, current_player: current_actor(state), winner: state[:winner],
+    end
+
+    def public_replay_result(state, accepted, history)
+      Replay.new(board: nil, players: state[:players], current_player: current_actor(state), winner: state[:winner],
         draw: state[:draw], accepted_events: accepted, history: history, state: state)
     end
+    private :reduce_public_events, :public_replay_result
 
     def automatic_action(replay, actor, context: nil)
       return nil if replay.finished? || replay.state[:phase] != :awaiting_deal
@@ -189,8 +183,10 @@ module GameRoomGames
       when :table_cards
         { message: table_text(replay.state, viewer) }
       when :round_summary
-        last = history_entries_for_display(replay, viewer).reverse.find { |entry| [:take, :carried].include?(entry.kind) }
-        { label: _("read the result of the last battle"), message: last == nil ? _("No battle has been decided yet.") : last.text }
+        # A seat can change after the battle. The history preserves the
+        # original participants; the current model uses today's occupants.
+        last = replay.history.reverse_each.find { |entry| [:take, :carried].include?(entry.kind) }
+        { label: _("read the result of the last battle"), message: last ? displayed_text(last, viewer) : _("No battle has been decided yet.") }
       else
         super
       end
@@ -220,12 +216,7 @@ module GameRoomGames
     end
 
     def describe_event(event, repository, replay, viewer)
-      event_id = repository.event_id(event).to_i
-      history_entries_for_display(replay, viewer).filter_map do |entry|
-        next unless entry.event_id.to_i == event_id
-        next if [:start, :turn, :result].include?(entry.kind)
-        entry.text unless entry.text.to_s.empty?
-      end
+      super { |entry| entry.field.to_s == "war" ? displayed_text(entry, viewer) : entry.text }
     end
 
     def bot_observation(replay, actor)
@@ -316,9 +307,13 @@ module GameRoomGames
         collect(state, able.first, id, history, true)
       elsif able.empty?
         state[:carried] += state[:table].map { |item| item[:card] }
-        text = n_("Nobody can continue the war. %{count} card stays on the table for the next battle.",
-          "Nobody can continue the war. %{count} cards stay on the table for the next battle.",
-          state[:carried].length) % { count: state[:carried].length }
+        text = if battle_ending(state, active_players(state), state[:battle] + 1)
+          _("No one takes the cards.")
+        else
+          n_("Nobody can continue the war. %{count} card stays on the table for the next battle.",
+            "Nobody can continue the war. %{count} cards stay on the table for the next battle.",
+            state[:carried].length) % { count: state[:carried].length }
+        end
         history << entry(id, "", :carried, text)
         state[:last_battle] = history.last
         finish_battle(state, id, history)
@@ -361,9 +356,10 @@ module GameRoomGames
       end
       state[:battle] += 1
       remaining = active_players(state)
-      if remaining.length <= 1
+      case battle_ending(state, remaining, state[:battle])
+      when :elimination
         finish_game(state, remaining, id, history)
-      elsif state[:battle] >= state[:options]["battle_limit"].to_i
+      when :limit
         most = remaining.map { |player| state[:piles][player].length }.max
         state[:limit_reached] = true
         finish_game(state, remaining.select { |player| state[:piles][player].length == most }, id, history)
@@ -372,12 +368,17 @@ module GameRoomGames
       end
     end
 
-    def finish_game(state, leaders, id, history)
-      state.update(phase: :finished, contenders: [], played: [], faces: {})
-      state[:winner] = leaders.first if leaders.length == 1
-      state[:draw] = leaders.length != 1
-      history << result_history(event_id: id, winner: state[:winner], draw: state[:draw])
+    def battle_ending(state, remaining, count)
+      return :elimination if remaining.size <= 1
+      :limit if count >= state[:options].fetch("battle_limit")
     end
+
+    def finish_game(state, leaders, id, history)
+      state.update(phase: :finished, contenders: [], played: [], faces: {}, table: [])
+      record_leader_result(state, leaders, id, history)
+    end
+
+    def total(state, player); state.fetch(:piles).fetch(player).size; end
 
     def start_battle(state)
       state.update(depth: 0, contenders: active_players(state), played: [], faces: {}, table: [])

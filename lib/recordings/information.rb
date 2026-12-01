@@ -1,5 +1,7 @@
 require_relative '../game_surfaces/specifications'
 require_relative '../game_surfaces/realtime_information'
+require_relative '../game_score_targets'
+require_relative '../axel_pong/score_text'
 require_relative 'document'
 
 module GameRoomRecordings
@@ -15,19 +17,14 @@ module GameRoomRecordings
     end
 
     def teams
-      Document.frame_teams(@player.frame,player_count:players.size)
+      Document.frame_teams(@player.frame,player_count:players.size,fallback:@player.metadata.dig('options','team_seats'))
     end
 
     def score_labels
+      return GameRoomPong::ScoreText.labels(players,teams) if @player.metadata['game']=='axel_pong'
       return players if players.size==2
       [0,1].map do |team|
-        names=players.each_index.select { |seat| teams[seat]==team }.map { |seat| players[seat] }
-        if @player.metadata['game']=='axel_pong'
-          _('Team %{team}: %{players}') % {team:%w[A B][team],
-            players:_('%{first} and %{second}') % {first:names[0],second:names[1]}}
-        else
-          names.join(', ')
-        end
+        players.each_index.filter_map { |seat| players[seat] if teams[seat]==team }.join(', ')
       end
     end
 
@@ -49,11 +46,13 @@ module GameRoomRecordings
       snapshot=frame['snapshot']
       if @player.metadata['game']=='axel_pong'
         spec=GameSurfaces::PongSpec.new(players:players,viewer:nil,scores:frame['scores'],
-          score_labels:players.size==4 ? score_labels : nil)
+          score_labels:players.size==4 ? score_labels : nil,
+          score_target_text:GameRoomScoreTargets.pong_text(@player.metadata['options']))
         GameSurfaces::RealtimeInformation.pong(command,spec:spec,snapshot:snapshot,listening_seat:@player.seat)
       else
         spec=GameSurfaces::AudioBallSpec.new(players:players,viewer:nil,scores:frame['scores'],
-          sets:frame['sets'],teams:teams,score_labels:score_labels)
+          sets:frame['sets'],teams:teams,score_labels:score_labels,
+          score_target_text:GameRoomScoreTargets.ball_text(@player.metadata['options']))
         GameSurfaces::RealtimeInformation.audio_ball(command,spec:spec,snapshot:snapshot)
       end
     end

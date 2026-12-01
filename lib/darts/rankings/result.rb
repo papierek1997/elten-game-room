@@ -15,6 +15,11 @@ module GameRoomDartsRankings
       best_round_score best_round_time_ms].freeze
     module_function
 
+    def key_for(identity, player)
+      return unless identity.is_a?(String) && !identity.empty? && player.is_a?(String) && !player.empty?
+      Digest::SHA256.hexdigest("darts\0#{identity}\0#{player.downcase}")
+    end
+
     def from_replay(session:, replay:, viewer:)
       return unless session.is_a?(Hash) && replay&.finished? && !session['__aborted']
       options = replay.state[:options]
@@ -45,7 +50,7 @@ module GameRoomDartsRankings
       best_score, best_time = triples.min_by { |score, time| [-score, time] }
       difficulty = options['progressive'] ? 'progressive' : options['difficulty'].to_s
       row = {
-        'result_key'=>Digest::SHA256.hexdigest("darts\0#{identity}\0#{player.downcase}"),
+        'result_key'=>key_for(identity, player),
         'difficulty'=>difficulty, 'played_at'=>played_at, 'day_key'=>day(played_at), 'rounds'=>rounds,
         'throw_count'=>throws.length, 'total_score'=>throws.sum { |item| item.fetch(:points) },
         'total_time_ms'=>throws.sum { |item| item.fetch(:time_ms) },

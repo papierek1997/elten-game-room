@@ -62,8 +62,7 @@ module GameRoomRealtime
       sample = { relay_udp_ms: milliseconds }
       if session.respond_to?(:p2p) && session.p2p != :off && session.respond_to?(:p2p_status)
         paths = session.p2p_status
-        sample[:peers] = session.participants.filter_map do |participant|
-          next if participant.id == session.self_id || !authorized?(participant.user)
+        sample[:peers] = remote_members(session).map do |participant|
           path = paths[participant.id] || {}
           direct = path[:transport] == :p2p
           rtt = path[:latency]
@@ -193,12 +192,10 @@ module GameRoomRealtime
 
     def send(data, only: nil)
       raise @internal_error if @internal_error
-      return false unless connected? && data.is_a?(String) && data.bytesize <= Protocol::MAX_BYTES
+      return false if @closed || @reconnect_requested || !connected? || !data.is_a?(String) || data.bytesize > Protocol::MAX_BYTES
       return false if !only.nil? && (!only.is_a?(String) || only.empty?)
-      targets = @session.participants.select do |p|
-        p.id != @session.self_id && authorized?(p.user) && (host? || p.user.casecmp?(@owner)) &&
-          (only.nil? || p.user.casecmp?(only))
-      end
+      targets = remote_members(@session, owner_only: !host?)
+      targets = targets.select { |p| p.user.to_s.casecmp?(only) } if only
       return only.nil? if targets.empty?
       # Verified API queues TCP fallback without waiting; UDP is nonblocking.
       @session.send_unreliable(data, to: targets)
@@ -342,7 +339,17 @@ module GameRoomRealtime
     def metadata; { 'gr_realtime' => Protocol::VERSION, 'match' => @match }; end
     def allowed_members; @members.call.to_a.map(&:to_s).reject { |n| n.start_with?('bot:') }.uniq.first(32); end
     def invitation_priority_names; []; end
-    def authorized?(name); allowed_members.any? { |candidate| candidate.casecmp?(name.to_s) }; end
+    def authorized?(name, members = allowed_members); members.any? { |candidate| candidate.casecmp?(name.to_s) }; end
+
+    # Read the room once per operation, not once per native participant. Do not
+    # retain it across packets: a spectator may leave before the next frame.
+    def remote_members(session, owner_only: false)
+      roster = nil
+      session.participants.select do |participant|
+        next false if participant.id == session.self_id || (owner_only && !participant.user.casecmp?(@owner))
+        authorized?(participant.user, roster ||= allowed_members)
+      end
+    end
 
     def prune_invitation_history(members)
       return if @invite_after.empty? && @invite_attempts.empty? && @invite_order.empty?

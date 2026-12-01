@@ -8,12 +8,13 @@ game = GameRoomGames::Poker.new
 h, runners = PrivateCardGamesTest.create(game, users: %w[Alice Bob])
 replay = h.replay('Alice')
 original = Marshal.load(Marshal.dump(replay.state))
-[:private_prepare, :private_wait, :private_dealing, :private_draw, :private_show].each do |phase|
+[:private_prepare, :private_wait, :private_dealing, :private_draw, :private_effect, :private_show].each do |phase|
   replay.state[:phase] = phase
   spec = game.surface_spec(replay, 'Alice')
   assert(spec.is_a?(GameSurfaces::PawnTrackSpec), "#{phase}: no shared waiting surface")
   assert(spec.items.size == 1 && !spec.items.first.action, "#{phase}: waiting surface allows an action")
-  expected = phase == :private_show ? 'Waiting for players to reveal their cards.' : 'Waiting for all players to receive their cards.'
+  expected = {private_show: 'Waiting for players to reveal their cards.', private_draw: 'Waiting for the draw to finish.',
+    private_effect: 'Waiting for the move to be confirmed.'}.fetch(phase, 'Waiting for all players to receive their cards.')
   assert(spec.items.first.label == expected, "#{phase}: wrong status")
   assert(game.current_turn_shortcut_text(replay, 'Alice') == expected, "#{phase}: shortcut disagrees")
   assert(game.legal_actions(replay, 'Alice').empty?, "#{phase}: public hand action while waiting")

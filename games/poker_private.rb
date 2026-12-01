@@ -41,7 +41,7 @@ module GameRoomGames
       end
     end
 
-    def apply_exchange(state, event, actor, repository, history)
+    def apply_exchange(state, event, actor, id, history)
       return super unless state[:private_cards]
       return false unless state[:phase] == :exchange && same_user?(state[:current_player], actor)
       text = event['value'].to_s
@@ -55,7 +55,7 @@ module GameRoomGames
       cards = indices.map { |index| hand[index] }
       indices.sort.reverse_each { |index| hand.delete_at(index) }
       state[:private_exchange] = {actor: player, count: cards.size, remaining: cards.size,
-        cards: cards, event_id: repository.event_id(event)}
+        cards: cards, event_id: id}
       private_exchange_draw(state)
       true
     end

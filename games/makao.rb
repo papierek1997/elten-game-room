@@ -231,6 +231,7 @@ module GameRoomGames
           group = hand.select { |card| joker?(card) || card_rank(card) == rank }
           1.upto(group.length) do |count|
             group.combination(count) do |packet|
+              next unless includes_drawn_card?(state, hand, packet)
               packet_orders(packet, distinguish_king_order: rank == "K" && state[:options]["attacking_kings"]).each do |ordered|
                 choices = packet_choices_for(state, ordered, rank)
                 choices.each do |choice|
@@ -432,6 +433,7 @@ module GameRoomGames
       when :invalid_packet then _("The selected cards do not form a legal packet.")
       when :card_not_in_hand then _("One of these cards is not in your hand.")
       when :wrong_rank then _("All cards in a packet must have the same value.")
+      when :drawn_card_required then _("Play the card you just drew or end your turn.")
       when :illegal_card then _("The first card in the packet cannot begin this move.")
       else super
       end
@@ -606,6 +608,7 @@ module GameRoomGames
       state[:requested_rank] = effective[:request]
       apply_packet_effects(state, cards, effective)
       state[:drawn_this_turn] = false
+      state.delete(:response_card_index)
       (state[:makao_declarations] ||= {}).delete(player)
       (state[:makao_windows] ||= {}).delete(player)
       state[:makao_windows][player] = true if state[:hands][player].length == 1
@@ -679,17 +682,20 @@ module GameRoomGames
       history << HistoryEntry.new(key: "draw:#{id}", text: text % { player: participant_name(player), count: drawn.length }, event_id: id, actor: actor, kind: :draw)
       state[:draw_penalty] = 0
       state[:penalty_kind] = nil
-      state[:drawn_this_turn] = true
       if penalty && state[:skip_turns].to_h[player].to_i > 0
         # Paying a draw attack is this waiting player's entire scheduled turn.
         state[:skip_turns][player] -= 1
       end
       if !timeout && !penalty && state[:options]["draw_responses"] && drawn.length == 1 &&
           private_hand_decision(state, actor, 'playable_draw') { playable_first?(state, drawn.first) }
-        # The drawn card stays available to play in the same turn.
+        # A single private draw has its own receipt. Its place in the hand is
+        # public; its value is not. Revealing a packet replaces tokens in place.
+        state[:drawn_this_turn] = true
+        state[:response_card_index] = state[:hands][player].size - 1
       else
         state[:current_player] = advance_player(state, player, 1)
         state[:drawn_this_turn] = false
+        state.delete(:response_card_index)
       end
       true
     end
@@ -698,6 +704,7 @@ module GameRoomGames
       return false if state[:phase] != :playing || !same_user?(actor, state[:current_player]) || !state[:drawn_this_turn]
       state[:current_player] = advance_player(state, actor, 1)
       state[:drawn_this_turn] = false
+      state.delete(:response_card_index)
       history << HistoryEntry.new(key: "pass:#{repository.event_id(event)}", text: _("%{player} ended the turn.") % { player: participant_name(actor) }, event_id: repository.event_id(event), actor: actor, kind: :pass)
       true
     end
@@ -741,6 +748,12 @@ module GameRoomGames
       true
     end
 
+    def includes_drawn_card?(state, hand, cards)
+      return true unless state[:drawn_this_turn]
+      index = state[:response_card_index]
+      !index.nil? && cards.include?(hand[index])
+    end
+
     def validate_packet(state, actor, cards, choice)
       return :not_your_turn if !same_user?(state[:current_player], actor)
       player = player_key(state, actor)
@@ -750,6 +763,7 @@ module GameRoomGames
       return :invalid_packet if cards.empty? || cards.uniq.length != cards.length
       hand = hand_for(state, actor)
       return :card_not_in_hand if cards.any? { |card| !hand.include?(card) }
+      return :drawn_card_required unless includes_drawn_card?(state, hand, cards)
       ranks = cards.reject { |card| joker?(card) }.map { |card| card_rank(card) }.uniq
       return :wrong_rank if ranks.length > 1
       return :illegal_card if !playable_first?(state, cards.first)

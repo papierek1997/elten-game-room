@@ -26,6 +26,33 @@ Dir.mktmpdir('pg-recording-capture-') do |temporary|
   assert(value['metadata']['duration_ms']>=value['timeline'].last['t']+10_000,'Final score recordings were cut off when saving immediately')
   capture.close
 end
+Dir.mktmpdir('pg-recording-lease-') do |temporary|
+  program=RecordingTest::Program.new(temporary)
+  next_capture=lambda do
+    meta=R::Document.metadata(game:'axel_pong',game_name:'Axel Pong',players:%w[Alice Bob])
+    now=0.0
+    c=R::Capture.new(program:program,metadata:meta,clock:->{now},context:->{context},work:RecordingTest::Work.new)
+    70.times{|i|now+=0.05;c.frame(scene.merge('tick'=>i),paused:false)}
+    [c,File.join(program.cache_path('recordings'),meta['id'])]
+  end
+  first,folder=next_capture.call
+  lease=first.snapshot
+  first.close
+  old=Time.now-7200
+  File.utime(old,old,folder)
+  orphan=File.join(File.dirname(folder),R::Document.metadata(game:'axel_pong',game_name:'Axel Pong',players:%w[Alice Bob])['id'])
+  Dir.mkdir(orphan)
+  File.binwrite(File.join(orphan,'.capture.lock'),'')
+  File.binwrite(File.join(orphan,'chunk-0.jsonl'),'{}')
+  File.utime(old,old,orphan)
+  second,second_folder=next_capture.call
+  assert(!File.exist?(orphan),'An abandoned, unlocked recording was not reaped')
+  assert(File.directory?(second_folder) && !second.error,'Sibling cleanup broke the new capture')
+  assert(File.directory?(folder),'A new capture reaped a still-leased old export')
+  assert(lease.document.fetch('timeline').map{|e|e.dig('data','snapshot','tick')}==(0...70).to_a,'Late export lost its chunks')
+  assert(!File.exist?(folder),'Releasing the last lease did not clean its cache')
+  second.close
+end
 now=0.0
 calls=[]
 player=R::Player.new(document,clock:-> {now},renderer:->(clock) { RecordingTest::Audio.new(calls,clock) })

@@ -3,6 +3,11 @@ require_relative 'local_registration_time'
 module GameRoomTournaments
   module TournamentLifecycle
     module_function
+    def full?(settings, registered)
+      limit = settings['participant_limit']
+      !!(limit && registered >= limit)
+    end
+
     def classify(publication, now:)
       raise Publication::Invalid, :invalid_clock unless Publication::Data.integer?(now)
       return {state: :completed, archived: false}.freeze if publication['sporting_completed']==true

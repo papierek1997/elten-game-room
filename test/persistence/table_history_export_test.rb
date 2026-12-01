@@ -1,6 +1,6 @@
 require "tmpdir"
 require_relative "../../lib/game_history_navigation"
-require_relative "../../lib/table_history_exporter"
+require_relative "../support/recordings"
 
 def assert(condition, message)
   raise message unless condition
@@ -14,29 +14,35 @@ entries = [
 now = Time.new(2026, 10, 2, 14, 5, 6)
 
 Dir.mktmpdir do |directory|
-  exporter = GameRoomTableHistoryExporter.new(clock: -> { now })
-  first = exporter.write(directory, entries)
-  second = exporter.write(directory, entries)
+  library = GameRoomRecordings::Library.new(RecordingTest::Program.new(directory), account: 'Alice', current_account: -> { 'Alice' })
+  options = {game_name: 'Table history', players: %w[Alice Bob], now: now}
+  header = GameRoomRecordings::Document.text_header(**options)
+  save = ->(items) { library.save_text(items, **options) }
+  body = lambda do |name|
+    text = library.read(name).force_encoding(Encoding::UTF_8)
+    assert(text.start_with?(header), 'missing library metadata')
+    text.delete_prefix(header)
+  end
+  first, second = save.call(entries), save.call(entries)
   expected = "Alice created the table.\r\nAlice: Cześć\r\nAlice rolled 6.\r\nScore: 6.\r\n".encode(Encoding::UTF_8)
 
-  assert(File.basename(first) == "Table_history_2026-10-02_14-05.txt", "unexpected history filename")
-  assert(File.basename(second) == "Table_history_2026-10-02_14-05-2.txt", "a repeated export overwrote the first file")
-  assert(File.binread(first).force_encoding(Encoding::UTF_8) == expected, "the complete table history was not exported in order")
+  assert(first.end_with?('.txt') && first != second && library.list.size == 2, 'saving twice overwrote the first library file')
+  assert(body.call(first) == expected, "the complete table history was not exported in order")
 
   # ELTEN loads source strings as ASCII-8BIT, although the bytes are UTF-8.
   # Exporting must not replace each Polish/Czech/Cyrillic byte separately.
   binary_text = "Zażółć — Příliš — Содержание 🎲".b
-  binary = exporter.write(directory, [GameRoomHistory::Entry.new(text: binary_text, category: :chat)])
-  assert(File.binread(binary).force_encoding(Encoding::UTF_8) == "Zażółć — Příliš — Содержание 🎲\r\n",
+  binary = save.call([GameRoomHistory::Entry.new(text: binary_text, category: :chat)])
+  assert(body.call(binary) == "Zażółć — Příliš — Содержание 🎲\r\n",
     "binary UTF-8 history lost its non-ASCII characters")
   assert(binary_text.encoding == Encoding::ASCII_8BIT, "export changed the original entry")
 
-  mixed = exporter.write(directory, ["One\r\nTwo\rThree\n\n", "", "Cześć".encode("ISO-8859-2")])
-  assert(File.binread(mixed).force_encoding(Encoding::UTF_8) == "One\r\nTwo\r\nThree\r\nCześć\r\n",
+  mixed = save.call(["One\r\nTwo\rThree\n\n", "", "Cześć".encode("ISO-8859-2")])
+  assert(body.call(mixed) == "One\r\nTwo\r\nThree\r\nCześć\r\n",
     "line endings or an explicitly encoded entry were damaged")
-  empty = exporter.write(directory, [])
-  assert(File.binread(empty).empty?, "an empty table gained invented history")
-  assert(File.binread(first).force_encoding(Encoding::UTF_8) == expected, "a later export overwrote existing history")
+  empty = save.call([])
+  assert(body.call(empty).empty?, "an empty table gained invented history")
+  assert(body.call(first) == expected, "a later export overwrote existing history")
 end
 
 puts "Table history export: room, chat and game entries, UTF-8 text and unique filenames: OK"

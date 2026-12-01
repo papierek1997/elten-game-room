@@ -41,37 +41,37 @@ reversi_after = append_surface_action(reversi, session, repository, reversi_even
 assert(reversi_after.board.flatten.count(0) == 4, "Reversi did not turn an enclosed disc")
 assert(reversi_after.current_player == "Bob", "Reversi did not advance the turn")
 assert(
-  reversi.describe_event(reversi_events.last, repository, reversi_after, "Bob") == "Alice, changed fields: D3, D4.",
+  reversi.describe_event(reversi_events.last, repository, reversi_after, "Bob") == ["Alice, changed fields: D3, D4."],
   "Reversi did not announce every changed field concisely"
 )
-reversi_pass_found = false
-40.times do |seed|
-  break if reversi_pass_found
+voluntary_session = session.merge("options" => JSON.generate(reversi.default_options))
+voluntary_events = []
+start = reversi.replay(voluntary_session, voluntary_events, repository)
+pass = append_surface_action(reversi, voluntary_session, repository, voluntary_events, start, "Alice",
+  {"kind"=>"command", "action"=>"pass"})
+viewers = players + ["Observer"]
+viewers.each do |viewer|
+  assert(reversi.describe_event(voluntary_events.last, repository, pass, viewer) == ["Alice passes."],
+    "The voluntary pass was not announced to #{viewer}")
+end
 
-  pass_events = []
-  pass_replay = reversi.replay(session, pass_events, repository)
-  random = Random.new(seed)
-  64.times do
-    break if pass_replay.finished?
-
-    actions = reversi.legal_actions(pass_replay, pass_replay.current_player)
-    raise "Reversi exposed an active turn without a legal move" if actions.empty?
-    previous_passes = pass_replay.history.count { |entry| entry.kind == :pass }
-    pass_replay = append_surface_action(
-      reversi,
-      session,
-      repository,
-      pass_events,
-      pass_replay,
-      pass_replay.current_player,
-      actions[random.rand(actions.length)]
-    )
-    if pass_replay.history.count { |entry| entry.kind == :pass } > previous_passes
-      reversi_pass_found = true
-      break
-    end
+# From the ordinary opening, the 59th placement leaves Bob no legal move.
+# Alice moves twice in a row: a generic turn-change notification cannot explain it.
+events = []
+view = reversi.replay(session, events, repository)
+random = Random.new(4)
+60.times do |index|
+  player = view.current_player
+  action = reversi.legal_actions(view, player).sample(random: random)
+  view = append_surface_action(reversi, session, repository, events, view, player, action)
+  next unless index == 58
+  assert(player == "Alice" && view.current_player == player, "Expected Alice to play again after A8")
+  viewers.each do |viewer|
+    lines = reversi.describe_event(events.last, repository, view, viewer)
+    assert(lines.size == 2 && lines.first.start_with?("Alice, changed fields: A8") &&
+      lines.last == "Bob has no legal move; the turn is passed.", "Missing or out-of-order pass for #{viewer}")
   end
 end
-assert(reversi_pass_found, "Reversi no longer passes a turn automatically after announcing that no move is available")
+assert(view.finished? && view.winner == "Alice", "A presentation-only change altered the final Reversi result")
 
 puts 'PASS reversi: model rules and presentation'

@@ -1,5 +1,6 @@
 # encoding: UTF-8
 require_relative 'base'
+require_relative 'shared_wins'
 require_relative '../lib/game_action_payload'
 require_relative '../lib/mania_pisania/text_library'
 require_relative '../lib/mania_pisania/shared_text'
@@ -15,6 +16,7 @@ module GameRoomGames
   # speech and timers belong to the local client and never block on a write.
   class ManiaPisania < Base
     include PublicHistoryAnnouncements
+    include SharedWins
     include ManiaPisaniaSaving
     Scoring = GameRoomTyping::Scoring
 
@@ -187,9 +189,16 @@ module GameRoomGames
         when 'save_begin' then _('Typing is paused while the game is being saved.')
         when 'save_cancel', 'save_resume' then _('Typing resumed.')
         end
-        history << HistoryEntry.new(key: "typing:#{event_id}", event_id: event_id, actor: actor, kind: :move, text: message) if message
-        if state[:phase] == :finished
-          history << result_history(event_id: event_id, winner: state[:winner], draw: state[:draw])
+        # A solo final submission is the result, not a second move to speak
+        # just before the same figures. Earlier rounds and other players'
+        # submissions are public as soon as they arrive.
+        solo_result = data['action'] == 'result' && players.one? && state[:phase] == :finished
+        if message
+          history << HistoryEntry.new(key: "typing:#{event_id}", event_id: event_id, actor: actor,
+            kind: solo_result ? :result : :move, text: message)
+        end
+        if state[:phase] == :finished && !solo_result
+          history << finished_result_history(event_id, state.fetch(:winners), players)
         end
       end
       result = Replay.new(board: nil, players: players, current_player: nil, state: state,
@@ -340,6 +349,11 @@ module GameRoomGames
 
     def participant_scores(replay); replay.state[:scores]; end
     def tournament_scores(replay, options:); participant_scores(replay); end
+    def tournament_shared_leaders_result(replay, options:)
+      outcome = super
+      leaders = partial_winners(replay)
+      leaders ? outcome.merge(winners: leaders.dup, draw: false) : outcome
+    end
     def result_text(replay)
       return nil unless replay.finished?
       return super unless replay.players.length == 1
@@ -365,6 +379,8 @@ module GameRoomGames
     end
 
     private
+
+    def shared_outcome_winners(replay); replay.state.fetch(:winners, []); end
 
     def record_survival_score(state, result, actor, repository, batch)
       return if result['assisted'] || result['words'].zero?
@@ -472,6 +488,7 @@ module GameRoomGames
     def finish_match(state)
       best = state[:scores].values.max
       winners = state[:players].select { |name| state[:scores][name] == best }
+      state[:winners] = winners
       state[:winner] = winners.first if winners.length == 1
       state[:draw] = winners.length != 1
       state[:phase] = :finished

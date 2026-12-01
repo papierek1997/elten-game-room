@@ -68,5 +68,11 @@ tie = game.replay(manual30, last_events, repo)
 check(tie.finished? && tie.draw && tie.state[:awards].last[:players] == repo.players, "Same-call bingo claims did not share the result")
 check(tie.accepted_events.size == last_events.size, "Final-call claim events were rejected")
 check(game.validation_error({"ball_interval" => 0}) != nil, "Zero draw interval accepted")
+check(game.validation_error({"ball_interval" => 2, "marking" => "manual"}).nil?, "An inactive automatic interval refused a manual table")
+%w[30 75 80 90].each do |variant|
+  options = game.normalize_options('variant'=>variant, 'pattern'=>'corners')
+  check(game.notification_option_keys(options).include?('pattern') == %w[75 80].include?(variant),
+    "Wrong winning pattern in the public table description: #{variant}")
+end
 check(game.validation_error({"variant" => "90", "marking" => "manual"}).nil?, "Valid variant rejected")
 puts "Bingo rules: authenticated calls, no replacement, actor validation, pacing, manual barrier and stale inputs passed"

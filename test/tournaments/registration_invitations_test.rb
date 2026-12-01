@@ -57,4 +57,24 @@ sandbox do |c|
   owner = c.service(journal:c.reopen_journal)
   assert_equal(:already_invited, assert_raises(T::PublicService::Error) { owner.invite(tournament_id:id,recipient:'Peterman',intent_id:'after-withdrawal') }.code)
 end
+sandbox do |c|
+  owner = c.service
+  published = owner.publish(**params(draft:draft.merge('windows'=>[], 'starts_at'=>0, 'deadline_at'=>0)))
+  id = published.fetch('evidence').fetch('canonical_id')
+  c.now = 99
+  assert_equal(:not_open, assert_raises(T::PublicService::Error){owner.invite(tournament_id:id,recipient:'Bob',intent_id:'early')}.code)
+  c.now = 100
+  owner.invite(tournament_id:id,recipient:'Alice',intent_id:'at-start')
+  c.now = 199
+  invitation = owner.invite(tournament_id:id,recipient:'Bob',intent_id:'at-end')
+  c.now = 200
+  count = c.inserts.size
+  assert_equal(:closed, assert_raises(T::PublicService::Error){owner.invite(tournament_id:id,recipient:'Carol',intent_id:'late')}.code)
+  c.actor = 'Bob'
+  receiver = c.service(journal:c.reopen_journal)
+  assert_equal(:closed, assert_raises(T::PublicService::Error){
+    receiver.decline_invitation(tournament_id:id,invitation_key:invitation['values']['operation_key'],intent_id:'late-response')
+  }.code)
+  assert_equal(count, c.inserts.size)
+end
 puts 'PASS persistent invitations: authenticated send/decline, no re-invites, case-preserving names, no seven-day limit, join/withdrawal and no membership side effects'

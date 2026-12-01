@@ -1,5 +1,6 @@
 # encoding: UTF-8
 require_relative 'base'
+require_relative 'public_event_replay'
 require_relative '../lib/audio_ball/difficulty'
 require_relative '../lib/audio_ball/sound_pack'
 require_relative '../lib/audio_ball/rotation'
@@ -19,9 +20,10 @@ module GameRoomGames
     end
 
     include PublicHistoryAnnouncements
+    include RealtimePointReplay
     include GameRoomRealtime::P2POptions::GameOptions
 
-    POINTS_TO_WIN = 7
+    POINTS_TO_WIN = GameRoomScoreTargets::BALL_POINTS
     SET_BREAK = 5
 
     def notification_option_keys(_options); %w[team_size difficulty sets_to_win]; end
@@ -54,11 +56,7 @@ module GameRoomGames
     def shortcut_features; []; end
 
     def score_target_text(replay)
-      sets = replay.state[:options]['sets_to_win']
-      points = n_('Score limit: %{count} point.', 'Score limit: %{count} points.', POINTS_TO_WIN) % {count: POINTS_TO_WIN}
-      return points if sets == 1
-
-      (n_('First to %{count} set.', 'First to %{count} sets.', sets) % {count: sets}) + ' ' + points
+      GameRoomScoreTargets.ball_text(replay.state[:options])
     end
 
     def round_timing_event_ids(replay, repository:)
@@ -99,83 +97,82 @@ module GameRoomGames
             OptionChoice.new(value: i + 1, label: _(profile.fetch(:label)))
           end),
         OptionDefinition.new(key: 'sets_to_win', label: _('Sets to win'), kind: :choice, default: 1,
-          choices: [1, 2, 3].map { |count| OptionChoice.new(value: count, label: count.to_s) })
+          choices: GameRoomScoreTargets::BALL_SETS.map { |count| OptionChoice.new(value: count, label: count.to_s) })
       ] + p2p_option_definitions
     end
 
-    def replay(session, events, repository)
-      players = repository.players_for(session)
-      owner = session['__insertion_user'].to_s
-      owner = session['player_one'].to_s if owner.empty?
-      owner = players.first.to_s if owner.empty?
-      state = { options: options_from_json(session['options']), owner: owner,
-        scores: [0, 0], sets: [0, 0], set_number: 1, rally: 0,
-        first_server: nil, server: nil, last_point: nil, set_resume_at: nil }
-      assignment=team_assignment(state[:options],players:players)
-      teams=assignment ? assignment.seats : [0,1]
-      labels=score_labels(state[:options],players)
-      units=assignment ? assignment.team_ids : players
-      accepted = []
-      history = [starting_history(players)]
-      winner = nil
-      events.each do |event|
-        break if winner
-        author = event['__insertion_user'] || repository.actor_of(event, session)
-        next unless valid_roster?(players,state[:options]) && same_user?(author, event['__authority_user'] || owner)
-        value = event['value']
-        next unless value.is_a?(String) && value.length <= 64
-        case event['action']
-        when 'audio_ball_start'
-          recipe_fields=players.length==4 ? {players:4} : {}
-          next unless GameRoomServerRandom.valid_recipe_event?(event, kind: 'first_server',**recipe_fields)
-          next unless state[:first_server] == nil && /\A[0-3]\z/.match?(value) && value.to_i<players.length
-          state[:first_server] = value.to_i
-          accepted << event
-        when 'audio_ball_point'
-          match = point_match(value, state[:rally])
-          next unless state[:first_server] != nil && match && set_ready?(state, event_time(session, event))
-          side = match[1].to_i
-          state[:scores][side] += 1
-          state[:rally] += 1
-          state[:set_resume_at] = nil
-          state[:last_point] = { winner: side, scores: state[:scores].dup,
-            set_number: state[:set_number], set_finished: false, match_finished: false, timeout: match[2] != nil }
-          accepted << event
-          event_id = repository.event_id(event)
-          if match[2]
-            history << HistoryEntry.new(key: "timeout:#{event_id}", event_id: event_id, actor: units[1 - side], kind: :move,
-              text: _('%{player} did not hit the ball in time. The opponent receives a point.') % { player: labels[1 - side] })
-          end
-          history << HistoryEntry.new(key: "point:#{event_id}", event_id: event_id, actor: units[side], kind: :move,
-            text: _('%{player} scores. %{first}: %{one}; %{second}: %{two}.') % {
-              player: labels[side], first: labels[0], one: state[:scores][0],
-              second: labels[1], two: state[:scores][1] })
-          if state[:scores][side] >= POINTS_TO_WIN && state[:scores][side] - state[:scores][1 - side] >= 2
-            state[:sets][side] += 1
-            state[:last_point][:set_finished] = true
-            history << HistoryEntry.new(key: "set:#{event_id}", event_id: event_id, actor: units[side], kind: :set,
-              text: _('%{player} wins set %{set}. Sets: %{first}: %{one}; %{second}: %{two}.') % {
-                player: labels[side], set: state[:set_number], first: labels[0],
-                one: state[:sets][0], second: labels[1], two: state[:sets][1] })
-            if state[:sets][side] >= state[:options]['sets_to_win']
-              winner = units[side]
-              state[:last_point][:match_finished] = true
-              result=result_history(event_id: event_id, winner: winner)
-              result.text=_('%{player} won the game.')%{player:labels[side]} if assignment
-              history << result
-            else
-              state[:set_number] += 1
-              state[:scores] = [0, 0]
-              state[:set_resume_at] = event_time(session, event) + SET_BREAK if event['created_at']
-            end
-          end
-        end
-      end
-      state[:server] = GameRoomAudioBall::Rotation.seat(teams,state[:first_server],state[:set_number]-1+state[:scores].sum/2) unless state[:first_server] == nil
-      state[:owner] = session['__table_owner'] || owner
-      Replay.new(board: nil, players: players, current_player: nil, winner: winner, draw: false,
-        accepted_events: accepted, history: history, state: state)
+    def initial_public_replay_state(players, session)
+      options = options_from_json(session['options'])
+      model = point_replay_model(players, session, options, valid_roster?(players, options))
+      model[:data].merge!(sets: [0, 0], set_number: 1, first_server: nil, server: nil, last_point: nil, set_resume_at: nil)
+      model
     end
+
+    def apply_score_event(model, event, repository, session, history)
+      state, value = model[:data], event['value']
+      return false unless value.is_a?(String) && value.length <= 64
+      case event['action']
+      when 'audio_ball_start'
+        count = model[:players].size
+        fields = count == 4 ? {players: 4} : {}
+        return false unless state[:first_server].nil? && /\A[0-3]\z/.match?(value) && value.to_i < count
+        return false unless GameRoomServerRandom.valid_recipe_event?(event, kind: 'first_server', **fields)
+        state[:first_server] = value.to_i
+      when 'audio_ball_point'
+        match = point_match(value, model[:players].length, rally: state[:rally])
+        return false unless !state[:first_server].nil? && match && set_ready?(state, event_time(session, event))
+        record_ball_point(model, match[2].to_i, match[3], repository.event_id(event), history)
+        if state[:last_point][:set_finished] && !model[:winner]
+          state[:set_resume_at] = event_time(session, event) + SET_BREAK if event['created_at']
+        end
+      else
+        return false
+      end
+      true
+    end
+
+    def record_ball_point(model, side, reason, event_id, history)
+      state, labels = model.values_at(:data, :labels)
+      state[:scores][side] += 1
+      state[:rally] += 1
+      state[:set_resume_at] = nil
+      state[:last_point] = {winner: side, scores: state[:scores].dup, set_number: state[:set_number],
+        set_finished: false, match_finished: false, timeout: reason == 'timeout'}
+      state[:last_point][:reason] = reason if reason == 'wrong_turn'
+      if reason == 'timeout'
+        history << HistoryEntry.new(key: "timeout:#{event_id}", event_id: event_id, actor: model[:units][1 - side], kind: :move,
+          text: _('%{player} did not hit the ball in time. The opponent receives a point.') % {player: labels[1 - side]})
+      end
+      history << point_scored_history(model, side, event_id)
+      if state[:scores][side] >= POINTS_TO_WIN && state[:scores][side] - state[:scores][1 - side] >= 2
+        record_ball_set(model, side, event_id, history)
+      end
+    end
+
+    def record_ball_set(model, side, event_id, history)
+      state, labels = model.values_at(:data, :labels)
+      state[:sets][side] += 1
+      state[:last_point][:set_finished] = true
+      history << HistoryEntry.new(key: "set:#{event_id}", event_id: event_id, actor: model[:units][side], kind: :set,
+        text: _('%{player} wins set %{set}. Sets: %{first}: %{one}; %{second}: %{two}.') % {
+          player: labels[side], set: state[:set_number], first: labels[0], one: state[:sets][0], second: labels[1], two: state[:sets][1]})
+      if state[:sets][side] >= state[:options]['sets_to_win']
+        history << point_winner_history(model, side, event_id)
+        state[:last_point][:match_finished] = true
+      else
+        state[:set_number] += 1
+        state[:scores] = [0, 0]
+      end
+    end
+
+    def public_replay_result(model, accepted, history)
+      state = model[:data]
+      unless state[:first_server].nil?
+        state[:server] = GameRoomAudioBall::Rotation.seat(model[:teams] || [0, 1], state[:first_server], state[:set_number] - 1 + state[:scores].sum / 2)
+      end
+      super
+    end
+    private :initial_public_replay_state, :apply_score_event, :record_ball_point, :record_ball_set, :public_replay_result
 
     def action_for(selection, replay, actor, context: nil)
       return [:finished, nil] if replay.finished?
@@ -193,7 +190,7 @@ module GameRoomGames
         return [:invalid, nil] unless set_ready?(replay.state, context.now)
         point = selection['point']
         expected = context.local_data&.[]('audio_ball_point')
-        return [:ok, event_plan('audio_ball_point', point)] if point == expected && point_match(point, replay.state[:rally])
+        return [:ok, event_plan('audio_ball_point', point)] if point == expected && point_match(point, replay.players.length, rally: replay.state[:rally])
       end
       [:invalid, nil]
     end
@@ -203,7 +200,7 @@ module GameRoomGames
       return { 'kind' => 'command', 'action' => 'audio_ball_start' } if replay.state[:first_server] == nil
       return nil unless set_ready?(replay.state, context.now)
       point = context.local_data&.[]('audio_ball_point')
-      return { 'kind' => 'command', 'action' => 'audio_ball_point', 'point' => point } if point_match(point, replay.state[:rally])
+      return { 'kind' => 'command', 'action' => 'audio_ball_point', 'point' => point } if point_match(point, replay.players.length, rally: replay.state[:rally])
       nil
     end
 
@@ -252,9 +249,9 @@ module GameRoomGames
       scores = [0, 0]
       replay.accepted_events.each do |event|
         next unless event['action'] == 'audio_ball_point'
-        side = /\A\d{1,8}:([01])(:timeout)?\z/.match(event['value'].to_s)
-        raise Base::Tournaments::InvalidResult, 'Invalid accepted rally' unless side
-        scores[side[1].to_i] += 1
+        point = point_match(event['value'], replay.players.length)
+        raise Base::Tournaments::InvalidResult, 'Invalid accepted rally' unless point
+        scores[point[2].to_i] += 1
       end
       assignment=team_assignment(options,players:replay.players)
       units = assignment ? assignment.team_ids : replay.players
@@ -299,8 +296,10 @@ module GameRoomGames
       state[:set_resume_at] == nil || now == nil || now.to_f >= state[:set_resume_at]
     end
 
-    def point_match(value, rally)
-      /\A#{rally}:([01])(:timeout)?\z/.match(value) if value.is_a?(String) && value.length <= 64
+    def point_match(value, player_count, rally: nil)
+      return unless value.is_a?(String) && value.bytesize <= 64
+      point = /\A(0|[1-9]\d*):([01])(?::(timeout|wrong_turn))?\z/.match(value)
+      point if point && (rally.nil? || point[1] == rally.to_s) && (point[3] != 'wrong_turn' || player_count == 4)
     end
 
     def valid_roster?(players, options = default_options)

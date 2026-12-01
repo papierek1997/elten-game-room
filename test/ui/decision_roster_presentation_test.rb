@@ -10,7 +10,7 @@ def roster_presenter(harness, viewer, program, covered, messages)
     program: -> { program }, viewer: -> { viewer }, client: -> {},
     surface_state: -> { {} }, clock: -> { program.now_ms / 1000.0 },
     covered: -> { covered }, speech: ->(message) { messages[program] << message }, trace: ->(*_args, **_options) {},
-    history_changed: ->(*_args) {}, session_changed: -> {}
+    session_changed: -> {}
   )
 end
 

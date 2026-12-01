@@ -48,7 +48,9 @@ the restriction in `AGENTS.md`.
 
 Each script runs in a separate process. The default timeout is 180 s;
 `--timeout` allows it to be changed. The runner continues after a failure and writes
-a JSON report even for failed runs. A timeout, failure or skip produces
+a JSON report even for failed runs. With `--report`, each progress line means
+that scenario is already in the readable JSON array; earlier scenario logs
+are not serialized again. A timeout, failure or skip produces
 a nonzero result; `--allow-skip` explicitly permits skips but does not
 relabel them as successes. Missing host sources or dependencies are not a success.
 Host tests use a single `ELTEN_HOST_SOURCE`; the pin and gem installation
@@ -156,6 +158,14 @@ winners after a strategy improvement. Preserve accepted events from a pinned
 reference commit and replay every prefix through the production reducer; retain
 the original result assertions and test current bot completion separately.
 `tournaments/tile_winning_units_policy_test.rb` demonstrates this separation.
+
+For a human-move performance check publish the actual presentation snapshot
+as the game screen does and measure the complete submit/receipt path. A
+detached mutable history is a useful recovery control but not the normal
+foreground input. Test a competing action on each side of the submitted
+row, including an action stored on the server but rejected by the game.
+For multi-effect card plays also assert the order of sounds: a capture
+and bonus precede the next deal when all three come from the same play.
 
 The `contracts/v1` corpus comes from unchanged `0c86d03` (Ruby 4.0.5, EN).
 It covers 30 turn-based games, up to the first 16 legal moves, synthetic participants,

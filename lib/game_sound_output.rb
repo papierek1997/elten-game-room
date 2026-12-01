@@ -8,6 +8,13 @@ class GameRoomSoundOutput
     program.instance_variable_get(:@game_room_sound_output)
   end
 
+  # A cue's role, not the recording's filename, determines its mixer group.
+  # The same 'notice' asset can also be the essential score cue in a game.
+  def self.apply_game(program, sound, level, **options)
+    gain = program.respond_to?(:game_room_sound_volume, true) ? program.__send__(:game_room_sound_volume, 'game') : 1.0
+    apply(program, sound, level * gain, **options)
+  end
+
   def self.apply(program, sound, volume, continuous: false, restart: false, silent: false)
     return unless sound && sound.respond_to?(:volume=)
     output = current(program)

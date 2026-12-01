@@ -84,6 +84,7 @@ module GameRoomBilliards
     end
     def penalty(state, actor)
       state[:scores][actor] -= 1
+      state[:ruling][:points] = -1
       id = state[:point_scored][actor].pop
       id ? queue(state, id) : state[:point_owed][actor] += 1
       state[:fouls][actor] += 1
@@ -290,10 +291,12 @@ module GameRoomBilliards
           PointPool.queue(state, event[:a])
         end
       end
+      opponent = 1 - actor
+      awarded = state[:scores][opponent] - before[:scores][opponent]
+      state[:ruling][:opponent_award] = [opponent, awarded] if awarded.positive?
       (PointPool.off_ids(result) - [0]).each { |id| PointPool.queue(state, id) }
       if reasons.any?
         PointPool.penalty(state, actor)
-        state[:ruling][:points] = -1
         state[:hand] = :kitchen if PointPool.scratch_hand?(reasons)
         PointPool.spot_pending(state)
         return Rules.finish_rack(state, 1 - actor) if state[:fouls][actor] >= 3
@@ -355,7 +358,6 @@ module GameRoomBilliards
       (pots - (valid ? [data['call']] : [])).each { |id| PointPool.queue(state, id) }
       if reasons.any?
         PointPool.penalty(state, actor)
-        state[:ruling][:points] = -1
         state[:hand] = :kitchen if PointPool.scratch_hand?(reasons)
         PointPool.spot_pending(state)
         return Rules.finish_rack(state, 1 - actor) if state[:fouls][actor] >= 3

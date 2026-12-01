@@ -11,6 +11,7 @@ module GameSurfaces
       cards, pending = @cards.fetch(zone_id), @pending_choices[zone_id]
       index = raw_index - (pending ? 0 : leading_rows(zone).length)
       return activate_leading_row(zone) if index < 0
+      return if !pending && guard_choice_confirmation(zone_id, cards[index])
       return if respond_to?(:intercept_card_selection, true) && intercept_card_selection(zone_id, index)
       return select_card_choice(zone, control, pending, index) if pending
       if index >= cards.length

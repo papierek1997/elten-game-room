@@ -123,8 +123,13 @@ recovered_store = AppPresenceStore.new
 GameRoomPresence::Store.define_singleton_method(:new) do |**options|
   constructor_calls += 1
   raise IOError, "presence backend unavailable" unless backend_available
-  assert(options[:user] == "alice" && options[:reporter_key] == client_state["accounts"]["alice"],
-    "Recovered presence lost its account or persisted reporter identity")
+  identity = options.fetch(:reporter_key)
+  assert(options[:user] == "alice" && identity.respond_to?(:call), "Missing account or lazy reporter identity")
+  recovered_store.define_singleton_method(:publish) do |rows, cancellation_token: nil|
+    @identity ||= identity.call
+    assert(@identity == client_state["accounts"]["alice"], "Recovered identity was not persisted")
+    super(rows, cancellation_token: cancellation_token)
+  end
   recovered_store
 end
 begin
@@ -141,10 +146,12 @@ begin
   assert(storage_calls == 0 && constructor_calls == 0, "Presence registration performed storage or backend I/O")
   recovering_collector = factory.room_presence_collector
   assert(!recovering_collector.heartbeat && recovering_collector.last_error.is_a?(IOError),
-    "Unavailable reporter storage was not isolated in the heartbeat")
-  storage_available = true
-  assert(!recovering_collector.heartbeat && constructor_calls == 1, "A failed backend factory was cached or not attempted")
+    "Unavailable backend was not isolated in the heartbeat")
+  assert(constructor_calls == 1 && storage_calls.zero?, "Opening a store accessed the sender identity")
   backend_available = true
+  assert(!recovering_collector.heartbeat && constructor_calls == 2 && storage_calls == 1,
+    "Failure to persist the identity did not stop publication")
+  storage_available = true
   assert(recovering_collector.heartbeat && recovered_store.writes.last.first["people"] == 2,
     "Presence did not recover its original source without reopening the program")
   calls = [storage_calls, constructor_calls]

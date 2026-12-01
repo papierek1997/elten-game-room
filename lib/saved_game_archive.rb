@@ -105,7 +105,7 @@ class GameRoomSavedGameArchive
       players.include?(seat) && !GameRoomParticipants.bot?(seat) && %w[bot human].include?(kind)
     end
     options = JSON.parse(row.fetch("options"))
-    raise ArgumentError, "Invalid saved rules" unless GameRoomOptionValues.normalizable_options?(options) && game.validation_error(options, player_count: players.length) == nil
+    raise ArgumentError, "Invalid saved rules" unless GameRoomOptionValues.normalizable_options?(options) && game.validation_error(options, player_count: players.length, recorded: true) == nil
     events = row["events"]
     raise ArgumentError, "Invalid saved events" unless events.is_a?(Array)
     replay_session = saved_replay_session(row)
@@ -128,7 +128,7 @@ class GameRoomSavedGameArchive
     end
     raise ArgumentError, 'Overlapping saved replacement' unless (events.map { |event| event['id'] } & changes.map { |change| change['id'] }).empty?
     replay = game.replay(replay_session, events.map { |event| GameRoomSessionClock.archived_event(event) }, ReplayRepository.new)
-    raise ArgumentError, "Incompatible saved game events" unless replay.accepted_events.length == events.length
+    raise ArgumentError, game.incomplete_saved_replay_error(replay) unless replay.accepted_events.length == events.length
     error = game.save_game_error(replay)
     raise ArgumentError, error if error != nil
     game.validate_saved_private_data(replay, row["private_data"])

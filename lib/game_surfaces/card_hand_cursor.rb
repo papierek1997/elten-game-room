@@ -1,4 +1,61 @@
+require_relative '../game_room_localization'
+
 module GameSurfaces
+  # A list position belongs to one rendering. A card and its destination or
+  # mode have separate stable IDs; labels can be translated or identical.
+  module CardChoiceCursor
+    using GameRoomLocalization::Translations
+    private
+
+    def choice_id(choice)
+      return choice.id.to_s if choice.respond_to?(:id)
+      return (choice['id'] || choice[:id]).to_s if choice.respond_to?(:key?)
+      ''
+    end
+
+    def choice_snapshot(pending, index)
+      card = pending.fetch(:card)
+      selected = card_choices(card)[index] if index >= 0
+      {'card_id'=>card_id(card), 'card_index'=>pending.fetch(:card_index), 'choice_id'=>choice_id(selected)}
+    end
+
+    def resolve_choice(saved, cards)
+      return unless saved.is_a?(Hash)
+      id = (saved['choice_id'] || saved[:choice_id]).to_s
+      card_id_value = (saved['card_id'] || saved[:card_id]).to_s
+      return if id.empty? || card_id_value.empty?
+      index = cards.index { |card| card_id(card) == card_id_value }
+      return unless index
+      card = cards[index]
+      target = card_choices(card).index { |choice| choice_id(choice) == id }
+      {card:card, card_index:index, choice_index:target} if target
+    end
+
+    def restore_choice_cursor(zone, state, saved, cards, index, available:)
+      pending = resolve_choice(saved, cards) if available
+      @closed_choices ||= {}
+      @closed_choices.delete(zone)
+      card = cards[index] if index && index >= 0
+      return [pending, nil] if pending || !card
+      id = card_id(card)
+      if saved
+        # If the picker became a direct action, its old confirmation is
+        # not consent to play the card (a late intercept even has a cost).
+        @closed_choices[zone] = id if card_choices(card).empty?
+        return [nil, _('The game changed before your action was accepted. Please choose again.')]
+      end
+      @closed_choices[zone] = id if state.fetch('closed_card_choices', {})[zone] == id
+      [nil, nil]
+    end
+
+    def guard_choice_confirmation(zone, card)
+      id = @closed_choices&.delete(zone)
+      return false unless card && id && card_id(card) == id
+      speak(card_label(card))
+      true
+    end
+  end
+
   # Local presentation only. Raw hand order identifies the last received card;
   # displayed order identifies the predecessor after playing a card/packet.
   module CardHandCursor

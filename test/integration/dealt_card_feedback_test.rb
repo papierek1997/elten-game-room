@@ -22,6 +22,15 @@ observed = Hash.new(0)
       assert_equal(history.any? { |entry| entry.kind == :scopa }, cues.include?('scopa'), 'Scopa cue is missing or plays for another event')
       assert_equal(history.any? { |entry| entry.kind == :take }, cues.include?('scopa_take'), 'Capture cue is missing or plays for another event')
       assert_equal(cues.uniq, cues, 'Independent cues played more than once')
+      if id == 'scopa'
+        expected = ['play']
+        expected << 'scopa_take' if history.any? { |entry| entry.kind == :take }
+        expected << 'scopa' if history.any? { |entry| entry.kind == :scopa }
+        expected << 'scopa_deal' if history.any? { |entry| entry.kind == :redeal }
+        # The shared round/finish cue is tested separately from card actions.
+        assert_equal(expected, cues & %w[play scopa_take scopa scopa_deal], 'A fresh hand must not sound before the capture that caused it')
+        observed[:capture_before_deal] += 1 if expected.include?('scopa_take') && expected.include?('scopa_deal')
+      end
       assert(cues.include?('play'), 'Playing a card became silent')
       history.each { |entry| observed[entry.kind] += 1 }
       if (trick = history.find { |entry| entry.kind == :trick })
@@ -37,7 +46,7 @@ observed = Hash.new(0)
     end
   end
 end
-[:scopa, :take, :trick, :redeal, :score_breakdown].each { |kind| assert(observed[kind].positive?, "Scenario never reached #{kind}") }
+[:scopa, :take, :trick, :redeal, :score_breakdown, :capture_before_deal].each { |kind| assert(observed[kind].positive?, "Scenario never reached #{kind}") }
 
 # Awarding the table's leftovers is not a played capture and must stay silent.
 table = GameRoomTest::DealtCardTable.new('scopa', options: {'score_limit' => 1000})

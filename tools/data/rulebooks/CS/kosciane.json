@@ -8,7 +8,7 @@
       },
       "paragraphs": [
         {
-          "cs": "Dva až osm hráčů se střídá v házení pěti kostkami a vyplňování vlastních tabulek. Každý řádek má tři políčka. V tahu zapíšete výsledek do prvního volného políčka zvoleného řádku. Až budou všechny tabulky plné, vyhrává nejvyšší součet bodů a prémií. Při shodě se hráči o vítězství dělí."
+          "cs": "Dva až osm hráčů se střídá v házení pěti kostkami a vyplňování vlastních tabulek. Ve výchozím nastavení má každý řádek tři políčka. V tahu zapíšete výsledek do prvního volného políčka zvoleného řádku. Až budou všechny tabulky plné, vyhrává nejvyšší součet bodů a prémií. Při shodě se hráči o vítězství dělí."
         }
       ]
     },
@@ -78,7 +78,7 @@
       },
       "paragraphs": [
         {
-          "cs": "Při jednom nebo dvou sloupcích se prémie neudělují. Volitelné řádky pro sudé a liché hodnoty přijímají součet hodu, pokud mají všechny kostky příslušnou paritu. Při pevném bodování je trojice za 20, malá postupka za 25, velká za 30, full house za 35, čtveřice za 40 a pět stejných kostek za 50. Zdvojnásobení za první hod ve škole neplatí. V přísné variantě zápis nuly ve škole vylučuje i budoucí prémie."
+          "cs": "Při vytváření stolu můžete zvolit jeden až šest sloupců pro zápis bodů. Při jednom nebo dvou sloupcích se prémie neudělují. Volitelné řádky pro sudé a liché hodnoty přijímají součet hodu, pokud mají všechny kostky příslušnou paritu. Při pevném bodování je trojice za 20, malá postupka za 25, velká za 30, full house za 35, čtveřice za 40 a pět stejných kostek za 50. Zdvojnásobení za první hod ve škole neplatí. V přísné variantě zápis nuly ve škole vylučuje i budoucí prémie."
         }
       ]
     },

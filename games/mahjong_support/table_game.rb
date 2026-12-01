@@ -3,6 +3,7 @@ require_relative '../base'
 require_relative '../../lib/game_bots'
 require_relative '../../lib/game_replay_cache'
 require_relative 'table_events'
+require_relative 'accepted_rows'
 require_relative 'table_presentation'
 require_relative 'mcr_deal'
 require_relative 'hong_kong_deal'
@@ -47,23 +48,17 @@ module GameRoomGames
         identities: [repository, GameRoomLocalization.cache_token]) do |previous, prefix|
         previous ||= mahjong_table_initial_checkpoint(input.players, profile, session_id)
         state, accepted_positions, history = previous
-        accepted = accepted_positions.map { |position| input.events.fetch(position) }
-        current = reduce_mahjong_table(state, accepted, history.dup, input.events.drop(prefix), input.session, input)
-        positions = current.accepted_events.map { |event| input.index_of(event) }
-        [current.state, GameRoomSnapshot::Log.from_owned(positions, previous: accepted_positions),
-          GameRoomSnapshot::Log.from_owned(current.history, previous: history)]
+        accepted = input.mutable_accepted_prefix(accepted_positions, prefix)
+        current = reduce_mahjong_table(state, accepted, [], input.events.drop(prefix), input.session, input)
+        positions = GameRoomMahjong::AcceptedRows.positions(input, current.accepted_events, accepted_positions)
+        [current.state, positions,
+          GameRoomSnapshot::HistoryLog.append(history, current.history)]
       end
       state, accepted_positions, history = checkpoint
       # Accepted records are the cache's authenticated, deeply sealed copies,
       # not caller-owned Hashes. Repeated snapshot copies share only these logs;
       # the current hand/model remains an isolated mutable copy.
-      unless @mahjong_accepted_input.equal?(input.events) && @mahjong_accepted_positions.equal?(accepted_positions)
-        @mahjong_accepted_input, @mahjong_accepted_positions = input.events, accepted_positions
-        @mahjong_accepted_log = GameRoomSnapshot::Log.from_sealed(accepted_positions.map { |position| input.events.fetch(position) },
-          bytes: input.retained_bytes)
-      end
-      accepted = @mahjong_accepted_log
-      mahjong_table_replay(state, accepted, history)
+      mahjong_table_replay(state, input.accepted_rows(accepted_positions), history)
     end
 
     def incremental_replay(previous, session, events, repository)
@@ -71,7 +66,9 @@ module GameRoomGames
       return nil unless previous.state[:session_id] == repository.session_id(session) && repository.players_for(session) == previous.players
       profile = mahjong_table_profile(session)
       return nil unless profile == previous.state[:profile]
-      reduce_mahjong_table(previous.state, previous.accepted_events.dup, previous.history.dup, events, session, repository)
+      current = reduce_mahjong_table(previous.state, previous.accepted_events.dup, [], events, session, repository)
+      current.history = GameRoomSnapshot::HistoryLog.append(previous.history, current.history)
+      current
     end
 
     def automatic_action(replay, actor, context: nil)
@@ -249,7 +246,7 @@ module GameRoomGames
       match = profile['match_winds'].positive? ? GameRoomMahjong::MatchState.new(
         variant: profile['variant'], seats: profile['seats'], winds: profile['match_winds']) : nil
       state = {session_id: session_id, players: players, profile: profile, phase: :awaiting_deal, round: nil,
-        match: match, hand_number: 0, ready_seats: [].freeze}.freeze
+        match: match, hand_number: 0, ready_seats: [].freeze, mahjong_max_event_id: 0}.freeze
       [state, [], [starting_history(players)]]
     end
 
@@ -320,10 +317,10 @@ module GameRoomGames
     end
 
     def reduce_mahjong_table(state, accepted, history, events, session, repository)
-      seen = accepted.to_h { |event| [repository.event_id(event).to_i, true] }
+      rows = GameRoomMahjong::AcceptedRows.new(state, accepted, repository)
       events.each do |event|
         event_id = repository.event_id(event).to_i
-        next if event_id <= 0 || seen[event_id] || state[:phase] == :finished
+        next if event_id <= 0 || state[:phase] == :finished || rows.seen?(event_id)
         actor = repository.actor_of(event, session)
         seat = state[:players].index { |player| same_user?(player, actor) }
         next unless seat
@@ -374,9 +371,8 @@ module GameRoomGames
         else
           next
         end
-        state = state.merge(round: round, phase: phase, match: match, hand_number: hand_number, ready_seats: ready_seats).freeze
-        accepted << event
-        seen[event_id] = true
+        state = state.merge(round: round, phase: phase, match: match, hand_number: hand_number, ready_seats: ready_seats,
+          mahjong_max_event_id: rows.append(event, event_id), mahjong_last_event_id: event_id).freeze
         # Tile faces from a draw never enter the public history.
         history << HistoryEntry.new(key: "mahjong:#{event_id}", event_id: event_id, actor: actor,
           kind: :move, text: GameRoomContent.utf8(text))

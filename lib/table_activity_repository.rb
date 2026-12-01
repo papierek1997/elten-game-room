@@ -1,5 +1,7 @@
 require_relative "game_participants"
+require_relative "game_event_protocol"
 require_relative "game_history_navigation"
+require_relative "table_history_projection"
 require_relative "game_room_clock"
 require_relative "game_content"
 require_relative "game_snapshot"
@@ -40,6 +42,19 @@ class TableActivityRepository
   def initialize(server_tables:, transport: nil)
     @server_tables = server_tables
     @transport = transport
+  end
+
+  # entries_for and global_entries both return the visible rows in ascending
+  # ID order. A first visit starts silently; an older snapshot cannot rewind it.
+  def self.after_cursor(entries, after_id)
+    rows = entries.to_a
+    newest = rows.last&.id.to_i
+    return [newest, []] if after_id.nil?
+    seen = after_id.to_i
+    return [seen, []] if newest <= seen
+
+    start = rows.bsearch_index { |row| row.id.to_i > seen }
+    [newest, rows[start..]]
   end
 
   def append(table:, kind:, message: nil, actor: Session.name, subject: nil, invitation_id: nil,
@@ -106,6 +121,18 @@ class TableActivityRepository
   rescue StandardError => error
     Log.warning("ELTEN Game Room could not save table activity: #{error.class}: #{error.message}") if defined?(Log)
     nil
+  end
+
+  # A departed client cannot append to the native room. The remaining owner
+  # records its membership callback there; only the leaver writes the public
+  # activity under their own account, after the native operation succeeds.
+  def confirmed_departure(table, actor)
+    return unless GameRoomParticipants.same?(Session.name, actor)
+    if native_live_sessions?
+      persist_global_activity(table, 'left', actor) unless table['private']
+    else
+      append_safely(table: table, kind: 'left', actor: actor)
+    end
   end
 
   def entries_for(table, limit: TABLE_LIMIT, viewer: nil)
@@ -274,17 +301,20 @@ class TableActivityRepository
     ).map(&:text)
   end
 
-  def merged_history_entries(game_entries:, game_events:, activity_entries:, game_name:)
-    games = game_entries.to_a.map { |entry| [entry.event_id.to_i, entry.text.to_s] }
-    events = game_events.to_a.map { |event| [row_id(event), event["__stack_sequence"], event["created_at"], event["move_id"]] }
+  def merged_history_entries(game_entries:, game_events:, activity_entries:, game_name:, read_only: false)
+    games = game_entries.to_a
+    events = game_events.to_a
     activities = activity_entries.to_a
     names = activities.map(&:game).uniq.to_h { |id| [id, game_name.call(id).to_s] }
     formatted = formatted_activities(activities, names)
-    inputs = [games, events]
-    cacheable = games.length + events.length + activities.length <= PROJECTION_CACHE_LIMIT
-    cached_projection(:@merged_history_projection, inputs, context: formatted, cacheable: cacheable) do |owned|
-      build_merged_history(*owned, formatted)
-    end
+    native_order = formatted[:native_order] || events.any? { |event| event["__stack_sequence"] || event["move_id"].to_s.start_with?("archive:") }
+    time_key = native_order ? "__stack_sequence" : "created_at"
+    times = events.each_with_object({}) { |event, index| index[row_id(event)] = event[time_key].to_i }
+    bounded = games.size + events.size + activities.size <= PROJECTION_CACHE_LIMIT
+    projection = GameRoomHistory::TableProjection.new(games, times, formatted[:rows], native_order,
+      previous: bounded ? @merged_history_projection : nil)
+    @merged_history_projection = bounded ? projection : nil
+    read_only ? projection.entries : projection.editable_entries
   end
 
   private
@@ -315,7 +345,7 @@ class TableActivityRepository
     cached = @formatted_activity_projection
     cached = nil unless cached && cached[:context] == context && cached[:names] == names
     known = cached ? cached[:items] : {}
-    own_names = GameRoomSnapshot.copy(names)
+    own_names = cached ? cached[:names] : GameRoomSnapshot.copy(names)
     source = project_values(activities, known, key: ->(entry) { entry.id.to_i }) do |entry|
       [entry.id.to_i, entry.stack_sequence.to_i, entry.created_at.to_i,
         entry.kind == 'chat' ? :chat : :room,
@@ -351,45 +381,6 @@ class TableActivityRepository
 
   def retain_projection_items(source)
     source.last(PROJECTION_CACHE_LIMIT).to_h { |item| [item[:id], item] }.freeze
-  end
-
-  def build_merged_history(games, events, formatted)
-    native_order = events.any? { |_id, sequence, _time, move| sequence || move.to_s.start_with?("archive:") } ||
-      formatted[:native_order]
-    event_times = events.each_with_object({}) do |(id, sequence, time, _move), result|
-      result[id] = native_order ? sequence.to_i : time.to_i
-    end
-    records = games.each_with_index.map do |(id, text), index|
-      item = GameRoomHistory::Entry.new(text: text, category: :game)
-      [event_times.fetch(id, 0), id, 0, index, item]
-    end
-    formatted[:rows].each_with_index do |(id, sequence, time, category, text), index|
-      next if text.empty?
-      item = GameRoomHistory::Entry.new(text: text, category: category)
-      records << [native_order ? sequence : time, id, 1, index, item]
-    end
-    records.sort_by { |record| record[0, 4] }.map(&:last)
-  end
-
-  # Each slot holds one bounded projection. Own both its input and output;
-  # callers may mutate returned entries, source rows, texts or team arrays.
-  # A single assignment publishes a complete cache entry across UI/worker
-  # readers; a concurrent miss can only replace it with another valid entry.
-  def cached_projection(slot, inputs, context: nil, cacheable: true)
-    cached = instance_variable_get(slot)
-    if cacheable && cached && cached[:context].equal?(context) && cached[:inputs] == inputs
-      return Marshal.load(cached[:value])
-    end
-
-    owned_inputs = GameRoomSnapshot.copy(inputs)
-    result = yield(owned_inputs)
-    packed = Marshal.dump(result)
-    if cacheable
-      instance_variable_set(slot, { context: context, inputs: owned_inputs, value: packed }.freeze)
-    else
-      instance_variable_set(slot, nil)
-    end
-    Marshal.load(packed)
   end
 
   def native_live_sessions?
@@ -446,6 +437,11 @@ class TableActivityRepository
     message = row["kind"].to_s == "chat" ? normalize_message(row["message"]) : ""
     return nil if row["kind"].to_s == "chat" && message.empty?
     subject = row["subject"].to_s
+    if row['kind'] == 'left' && row['__confirmed_departure'] == true
+      return nil unless native_live_sessions? && row['__authority_validated'] == true &&
+        GameRoomParticipants.same?(actor, authority) && GameRoomEventProtocol.account_name?(subject)
+      actor = subject
+    end
     if BOT_KINDS.include?(row["kind"].to_s)
       subject = bot_subject(row["message"], row_id(table))
       return nil if !row["message"].to_s.empty? && subject.empty?

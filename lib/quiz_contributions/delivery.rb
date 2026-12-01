@@ -86,9 +86,9 @@ module GameRoomQuizContributions
     def readable(packet)
       lines = [body(packet), '']
       packet['proposal']['items'].each_with_index do |q, index|
-        lines += [(index + 1).to_s, q['prompt'], *q['choices'].each_with_index.map { |answer, i| "#{('A'.ord + i).chr}. #{answer}" },
+        lines.push((index + 1).to_s, q['prompt'], *q['choices'].each_with_index.map { |answer, i| "#{('A'.ord + i).chr}. #{answer}" },
           text(_('Correct answer: %{answer}')) % {answer: ('A'.ord + q['correct_index']).chr},
-          text(_('Category: %{category}')) % {category: q['category']}]
+          text(_('Category: %{category}')) % {category: q['category']})
         lines << text(_('Source: %{source}')) % {source: q['source']} unless q['source'].empty?
         lines << text(_('Editorial note: %{note}')) % {note: q['note']} unless q['note'].empty?
         lines << ''

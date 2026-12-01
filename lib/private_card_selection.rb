@@ -30,6 +30,7 @@ module GameRoomPrivateCardSelection
         return false unless private_selection_preflight?(state, event, actor)
         state[:private_pending_selection] = event
         GameRoomPrivateCardDisclosure.prepare(state, [actor], purpose:'action', cards:{actor=>cards})
+        hold_private_turn_clock(state, session, event)
         return true
       end
     end

@@ -93,6 +93,14 @@ module GameRoomTournaments
       Data.freeze_tree(Data.copy(table, max_bytes: 262_144, max_nodes: 16_384, max_depth: 8))
     end
 
+    # Administrative zero awards count as played, but have no sporting score.
+    # A missing numeric score for a real win/loss/draw must still break a tie
+    # by other criteria, never be treated as zero.
+    def self.complete_scores?(row)
+      sporting = row.fetch('wins') + row.fetch('losses') + row.fetch('draws')
+      sporting.positive? && row.fetch('scored_matches') == sporting
+    end
+
     def self.comparison(result,unit,opponent)
       if result.key?('places')
         own=result['places'].index { |group| group.include?(unit) }

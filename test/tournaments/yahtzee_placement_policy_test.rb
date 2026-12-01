@@ -1,5 +1,6 @@
 require_relative '../support/cat_head_tail'
 require_relative '../../games/yahtzee'
+require_relative '../../lib/game_sounds'
 require_relative '../../lib/tournaments/game_result'
 require_relative '../../lib/tournaments/standings'
 
@@ -75,4 +76,15 @@ groups = result_type.eliminations(eliminated[:replay], players:eliminated[:playe
 final = result_type.with_eliminations(finished, groups)
 assert(final['places'] == [%w[ala bartek], ['celina'], ['dorota']] && final['winners'] == %w[ala bartek],
   'Elimination restored a departed winner or promoted their partial points')
+
+survivors = build.call({'Ala'=>'1,2,3,4,6', 'Bartek'=>'1,2,3,4,6', 'Dorota'=>'6,6,6,6,6'}, eliminated:'Dorota')
+last = survivors[:replay]
+assert(game.participant_scores(last).fetch('Dorota') > game.participant_scores(last).fetch('Ala'),
+  'Fixture must retain the eliminated high score')
+before_last = game.replay(session, survivors[:events][0...-1], CatHeadTailRepository.new(last.players))
+assert(game.result_text(last) == 'Winners: Ala, Bartek' &&
+  last.history.select { |line| line.kind == :result }.map(&:text) == ['Winners: Ala, Bartek'],
+  'Equal surviving scores must not award the former leader a win or report an all-player draw')
+assert(last.players.map { |viewer| GameRoomSounds.result_cue(game, before_last, last, viewer) } ==
+  %w[win_party win_party lose_party], 'Wrong result cues after elimination')
 puts 'PASS complete accepted Yahtzee matches: shared first/lower places, full draw, eliminated partial scores, no small points and exact persisted v1-v6 summaries'

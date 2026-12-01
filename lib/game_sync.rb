@@ -98,7 +98,10 @@ module GameRoomSync
       synchronized! if complete && (recovering || !recovery_pending?)
       result
     rescue StandardError => error
-      failed!(error)
+      # The pending write, if ambiguous, still belongs to the transport.
+      # A definite full-stack response must finish this retry cycle; leaving
+      # @recovering set would retransmit the same rejected write every tick.
+      GameRoomNetworkErrors.history_full?(error) ? synchronized! : failed!(error)
       raise
     ensure
       @reconciled = false

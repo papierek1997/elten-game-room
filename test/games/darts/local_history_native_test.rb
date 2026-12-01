@@ -39,7 +39,7 @@ game, repository, feedback = GameRoomGames::Darts.new, DartsHistoryRepository.ne
 preferences = {'private_records_in_history'=>true, 'mouse_input'=>false}
 program = Object.new
 program.define_singleton_method(:darts_preferences) { preferences }
-session = {'__id'=>7, '__players'=>['Alice'], '__table_owner'=>'Alice',
+session = {'__id'=>7, '__players'=>['Alice'], '__table_owner'=>'Alice', '__statistics'=>{'id'=>'history-match'},
   'options'=>JSON.generate(game.default_options.merge('rounds'=>1))}
 events = [{'__id'=>1, '__insertion_user'=>'Alice', 'actor'=>'Alice', 'action'=>'darts_start', 'value'=>'a' * 32}]
 3.times do |i|
@@ -49,6 +49,8 @@ end
 replay = game.replay(session, events, repository)
 client = GameRoomDarts::Client.new(program, game, audio:DartsHistoryAudio.new, mouse:DartsHistoryMouse.new,
   ranking_service:feedback, clock:-> { 0.0 })
+# This history-only form does not open a realtime channel.
+client.update_table_control(session.merge('__control_ready'=>false))
 client.before_wait(replay, 'Alice')
 client.send(:refresh_preferences)
 screen = GameScreen.allocate
@@ -77,7 +79,7 @@ timer = form.instance_variable_get(:@timers).last
 timer.fire
 baseline = layout.updates
 selection = [history.index, history.check, form.index, chat.text]
-feedback.values = [{'result_key'=>'a' * 64, 'user'=>'Alice', 'difficulty'=>'normal',
+feedback.values = [{'result_key'=>GameRoomDartsRankings::Result.key_for('history-match', 'Alice'), 'user'=>'Alice', 'difficulty'=>'normal',
   'personal_record'=>{'score'=>271, 'time_ms'=>4321}, 'placements'=>[]}]
 SpeechOutput.reset
 client.frame(background:true)
@@ -102,4 +104,16 @@ client.send(:refresh_preferences)
 timer.fire
 assert(history.items.count { |text| text.include?('New personal') } == 1,
   'reenabling private history lost or duplicated the confirmed record')
+remembered = []
+program.define_singleton_method(:remember_darts_unlock) { |level, account:| remembered << [level, account] }
+client.update_table_control(session.merge('__control_ready'=>false, '__statistics'=>{'id'=>'rematch'}))
+feedback.values = [{'result_key'=>GameRoomDartsRankings::Result.key_for('history-match', 'Alice'), 'user'=>'Alice',
+  'difficulty'=>'hard', 'unlocked_difficulty'=>'expert', 'personal_record'=>{'score'=>300, 'time_ms'=>3200},
+  'placements'=>[{'category'=>'triple','place'=>1}]}]
+SpeechOutput.reset
+client.frame(background:true)
+timer.fire
+assert(client.local_history_entries.empty? && history.items.none? { |text| text.include?('New personal') } &&
+  SpeechOutput.calls.empty?, 'late result announced in the rematch')
+assert(remembered == [['expert','Alice']], 'the account lost its genuine unlock after leaving the match')
 puts 'PASS Darts late private history: actual form timer, native text control, quiet refresh and retained focus/draft'

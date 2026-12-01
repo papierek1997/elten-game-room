@@ -1,10 +1,12 @@
 require_relative 'prepared'
+require_relative '../axel_pong/score_text'
 
 module GameRoomRecordings
   # A virtual clock and a passive renderer, never a session, channel, engine,
   # game repository, bot or statistics publisher. Seeking only reads data.
   class Player
     SPEEDS=[0.5,0.75,1.0,1.25,1.5,2.0].freeze
+    REPEATED_JUMP_WINDOW_MS=1_000
     attr_reader :position,:speed,:seat,:playing,:document
 
     def initialize(document,renderer:,clock:-> { Process.clock_gettime(Process::CLOCK_MONOTONIC) })
@@ -29,9 +31,11 @@ module GameRoomRecordings
     def play
       seek(0) if @position>=duration
       @playing=true
-      @anchor=@clock.call
+      @anchor,@anchor_position=@clock.call,@position
       @audio.resume_playback if @audio.respond_to?(:resume_playback)
-      render_frame if @frame
+      # At the beginning @frame is only a preview for the controls. Deliver
+      # opening actions once, in timeline order, on the first playback tick.
+      render_frame if @frame && !(@position.zero? && @cursor.zero?)
       self
     end
 
@@ -66,9 +70,11 @@ module GameRoomRecordings
       @fx_floor=target.zero? ? 0 : @frame&.dig('snapshot','fx')&.last&.first.to_i
       @generation=@frame && @frame['generation']
       @audio.prepare_players(metadata['players'].size) if @audio.respond_to?(:prepare_players)
-      restore_score_queue(target,point)
-      @anchor=@clock.call
-      render_frame(prime:true) if @frame
+      @anchor,@anchor_position=@clock.call,@position
+      unless target.zero?
+        restore_score_queue(target,point)
+        render_frame(prime:true) if @frame
+      end
       self
     end
 
@@ -106,8 +112,8 @@ module GameRoomRecordings
     def tick
       now=@clock.call
       if @playing
-        target=[@position+((now-@anchor)*1000*@speed).round,duration].min
-        @anchor=now
+        # Round elapsed time since play/seek, not each individual UI tick.
+        target=[@anchor_position+((now-@anchor)*1000*@speed).round,duration].min
         while @cursor<@events.length && @events[@cursor]['t']<=target
           event=@events[@cursor]
           @position=event['t']
@@ -136,16 +142,18 @@ module GameRoomRecordings
 
     # A jump lands just before its cue. Playing the cue on the next UI tick
     # must not make Previous/Next select that same marker forever. Keep its
-    # exact boundary for successive backward jumps; forward navigation catches
-    # up with natural playback. An explicit seek starts a fresh navigation walk.
+    # exact boundary for quick repeated keypresses, not after the listener
+    # has played on. Paused time does not consume this playback-time window.
     def navigation_target(kind,direction)
       markers=@markers.fetch(kind)
       return nil if markers.size==1
       origin=@position
       if @navigation_anchor && @navigation_anchor[:kind]==kind
         boundary=@navigation_anchor[:time]
-        following=markers.bsearch { |time| time>boundary }
-        origin=boundary if @position>=boundary-1 && (direction<0 || !following || @position<following)
+        if (@position-boundary).between?(-1,REPEATED_JUMP_WINDOW_MS)
+          following=markers.bsearch { |time| time>boundary } if direction>0
+          origin=boundary if !following || @position<following
+        end
       end
       if direction>0
         markers.bsearch { |time| time>origin }
@@ -170,8 +178,7 @@ module GameRoomRecordings
       return unless index
       event=@events[index]
       return if target-event['t']>60_000
-      keys=Document.copy(event['data']['kwargs']).transform_keys(&:to_sym)
-      keys[:viewer]=team_viewer
+      keys=point_options(event['data'],index)
       keys[:goal_at] ||= event['t']/1000.0
       @position=event['t']
       @audio.point(*Document.copy(event['data']['args']),**keys)
@@ -196,8 +203,13 @@ module GameRoomRecordings
         return if method=='start_match' && @cursor!=@match_start_index
         return unless @audio.respond_to?(method)
         args=Document.copy(data['args'])
-        keys=Document.copy(data['kwargs']).transform_keys(&:to_sym)
-        keys[:viewer]=team_viewer if keys.key?(:viewer)
+        keys=if method=='point'
+          point_options(data,@cursor)
+        else
+          options=Document.copy(data['kwargs']).transform_keys(&:to_sym)
+          options[:viewer]=team_viewer if options.key?(:viewer)
+          options
+        end
         if method=='point' && @frame
           update_scores(data)
         end
@@ -208,9 +220,25 @@ module GameRoomRecordings
       end
     end
 
-    def team_viewer
-      Document.frame_teams(@frame,player_count:metadata['players'].size)[@seat]
+    def point_options(data,index)
+      # Seek may have selected a newer frame (even at the very same millisecond).
+      # Attribute the point to the people and sides at the event itself.
+      boundary=@frames.bsearch_index { |i| i>=index } || @frames.size
+      frame=@events[@frames[boundary-1]]['data'] if boundary.positive?
+      teams=frame_teams(frame)
+      keys=Document.copy(data['kwargs']).transform_keys(&:to_sym)
+      keys[:viewer]=teams[@seat]
+      if metadata['game']=='axel_pong' && !keys[:score_text].to_s.empty?
+        labels=GameRoomPong::ScoreText.labels((frame && frame['players']) || metadata.fetch('players'),teams)
+        keys[:score_text]=GameRoomPong::ScoreText.point(labels,data['args'][0],keys[:viewer])
+      end
+      keys
     end
+
+    def frame_teams(frame)
+      Document.frame_teams(frame,player_count:metadata['players'].size,fallback:metadata.dig('options','team_seats'))
+    end
+    def team_viewer; frame_teams(@frame)[@seat]; end
     def frame_viewer; metadata['game']=='audio_ball' ? team_viewer : @seat; end
 
     def render_frame(prime:false)

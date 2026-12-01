@@ -32,6 +32,18 @@ assert_equal(:seven_pairs, shifted.form.type, 'Choose the highest scoring interp
 assert_equal([6], shifted.patterns.map(&:id))
 assert_equal(92, mcr_score('11223344556677m', '7m', self_draw: true).fan)
 
+# Different valid placements of the same tile can score differently, but
+# the possible winning tiles of the original thirteen tiles never change.
+calls = Hash.new(0)
+watch = TracePoint.new(:call) do |ev|
+  calls[ev.method_id] += 1 if ev.self == GameRoomMahjong::MCRShapes
+end
+ambiguous = watch.enable { mcr_score('11122233344455m', '3m') }
+assert_equal(91, ambiguous.fan)
+assert_equal([15, 22, 33, 62, 73], ambiguous.patterns.map(&:id))
+assert(calls[:winning_locations] > 1, 'This hand must admit competing interpretations')
+assert(calls[:waits] <= 1, 'Waits are shared only within this scoring call, not recomputed per placement')
+
 winds = mcr_score('11122233344455z', '5z')
 assert_equal(217, winds.fan)
 assert_equal([1, 11, 12, 79], winds.patterns.map(&:id))

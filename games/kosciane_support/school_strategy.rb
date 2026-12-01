@@ -6,10 +6,11 @@ module GameRoomGames
   # combination box. Cross-row lucky outcomes are deliberately not assumed.
   class GeneralSchoolStrategy
     def initialize(match, actor)
-      @rows = match.sheet(actor).select { |category, _| category.is_a?(Integer) }.to_h do |category, row|
+      sheet = match.sheet_view(actor)
+      @rows = sheet.select { |category, _| category.is_a?(Integer) }.to_h do |category, row|
         [category, [match.columns - row.size, match.reserve(actor, category)].freeze]
       end.freeze
-      @flexible = match.sheet(actor).reject { |category, _| category.is_a?(Integer) }.sum do |_, row|
+      @flexible = sheet.reject { |category, _| category.is_a?(Integer) }.sum do |_, row|
         match.columns - row.size
       end
       @bonuses = match.bonuses(actor).values.sum

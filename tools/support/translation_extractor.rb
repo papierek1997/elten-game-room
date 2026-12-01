@@ -8,6 +8,7 @@ module GameRoomTranslationExtractor
     Dir.glob(["__app.rb", "{games,lib,content}/**/*.rb"], base: root).sort.reject do |path|
       (!path.start_with?('games/generated/rulebooks/') && path.split("/").any? { |part| %w[vendor generated wordlists worddata].include?(part) }) ||
         path.match?(%r{\Acontent/(?:quiz_.*_data|taboo_cards_.*_data|scrabble_words_.*_data)[.]rb\z}) ||
+        path.match?(%r{\Acontent/mania_pisania_(?:words_(?:cs|en|es|pl|ru)|braille_tables)[.]rb\z}) ||
         path == "games/krowa_support/noun_data.rb"
     end
   end

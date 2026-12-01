@@ -23,6 +23,7 @@ module GameRoomDartsRankings
       @feedback_requested, @on_feedback = feedback_requested, on_feedback
       @on_progression = on_progression
       @monotonic, @lock = monotonic, Mutex.new
+      @pending_unlocks = {}
       @enabled = enabled
     end
 
@@ -38,15 +39,17 @@ module GameRoomDartsRankings
             validate_result_source!(source)
             payload = source.slice(*Result::FIELDS)
             Result.parse(payload)
+            key = payload.fetch('result_key')
             personal_table ||= personal_table_for(cancellation_token)
             personal_record, unlocked = write_personal(personal_table, payload, cancellation_token)
             placements = []
             if source['publish'] == true
               public_table ||= public_table_for(cancellation_token)
               write_public(public_table, payload, cancellation_token)
-              placements = public_placements(public_table, payload, cancellation_token)
+              placements = public_placements(public_table, payload, cancellation_token) if feedback_wanted?(key)
             end
-            deliver_feedback(payload, personal_record, placements, unlocked)
+            deliver_feedback(payload, personal_record, placements, unlocked || @pending_unlocks[key])
+            @pending_unlocks.delete(key)
           when 'darts_publish_saved'
             validate_operation_source!(source)
             personal_table ||= personal_table_for(cancellation_token)
@@ -116,8 +119,12 @@ module GameRoomDartsRankings
       end
     end
 
+    def feedback_wanted?(key)
+      @on_feedback && @feedback_requested.call(key)
+    end
+
     def deliver_feedback(payload, personal_record, placements, unlocked)
-      return unless @on_feedback && @feedback_requested.call(payload.fetch('result_key'))
+      return unless feedback_wanted?(payload.fetch('result_key'))
       @on_feedback.call({'result_key'=>payload.fetch('result_key'), 'user'=>@user,
         'difficulty'=>payload.fetch('difficulty'), 'personal_record'=>personal_record,
         'placements'=>placements, 'unlocked_difficulty'=>unlocked})
@@ -166,6 +173,11 @@ module GameRoomDartsRankings
       # exact snapshots included in it. Concurrent appenders retain separate
       # documents; readers union them and the next write compacts them safely.
       values = {'version'=>RECORDS_VERSION, 'records_json'=>encoded}
+      # An insert may commit even if its acknowledgement is lost. A retry
+      # then reads the new level and can no longer infer which result earned it.
+      if unlocked && feedback_wanted?(progression_result.fetch('result_key'))
+        @pending_unlocks[progression_result.fetch('result_key')] = unlocked
+      end
       row = table.insert(values)
       check!(token)
       written = validate_record_document!(row, public: public, access: false, author: false)
@@ -212,7 +224,7 @@ module GameRoomDartsRankings
           document = validate_record_document!(row, public: public, access: true, author: true)
           raise Unavailable, 'Unordered Darts personal record page' unless row['__id'] > cursor
           cursor = row['__id']
-          records = merge_records(records, document.records)
+          records = rows.empty? ? document.records : merge_records(records, document.records)
           highest = GameRoomDarts::Difficulty.highest(highest, document_unlocked_difficulty(document)) unless public
           rows << row
           raise Unavailable, 'Darts personal records are too large' if rows.length > MAX_PERSONAL_ROWS
@@ -340,6 +352,7 @@ module GameRoomDartsRankings
     def public_rows(table, token)
       cursor, rows = 0, []
       loop do
+        check!(token)
         page = table.select(where: {'__id'=>{'gte'=>cursor + 1}}, columns: %w[version records_json __id __insertion_user],
           order: [['__id', 'asc']], limit: @limit)
         check!(token)
@@ -348,23 +361,24 @@ module GameRoomDartsRankings
         end
         break if page.empty?
         page.each do |row|
-          validate_record_row!(row, public: true, access: false, author: true)
+          records = validate_record_row!(row, public: true, access: false, author: true)
           raise Unavailable, 'Darts public ranking pagination did not advance' unless row['__id'] > cursor
           cursor = row['__id']
+          rows << [row.slice('__id', '__insertion_user'), records]
         end
-        rows.concat(page)
         raise Unavailable, 'Darts public ranking is too large to read safely' if rows.length > MAX_PUBLIC_ROWS
       end
       rows
     end
 
     def public_candidates(rows, difficulty, category)
-      rows.group_by { |row| row.fetch('__insertion_user').downcase }.flat_map do |_user, snapshots|
+      rows.group_by { |row, _| row.fetch('__insertion_user').downcase }.flat_map do |_user, snapshots|
         sources = {}
-        records = snapshots.reduce({}) do |merged, row|
-          value = validate_record_row!(row, public: true, access: false, author: true)
+        records = snapshots.reduce(nil) do |merged, (row, value)|
           value.dig(difficulty, category).to_a.each { |entry| sources[entry['key']] ||= row }
-          merge_records(merged, value)
+          # Each snapshot was validated on read; only concurrent snapshots
+          # from the same player need to be merged and checked for conflicts.
+          merged ? merge_records(merged, value) : value
         end
         Array(records.dig(difficulty, category)).each_with_index.map do |entry, slot|
           public_candidate(entry, difficulty, category, sources.fetch(entry['key']), slot)

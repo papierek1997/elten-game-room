@@ -13,6 +13,12 @@ module GameRoomTournaments
     ADVANCEMENT_SETTINGS = (GROUP_SETTINGS + ['group_advancement'.freeze]).freeze
     ROUND_SETTINGS = %w[knockout_rematch final_rematch].freeze
     WIN_SETTINGS = %w[knockout_wins_to final_wins_to].freeze
+    REGISTRATION_POLICY = 'ordered_seats_v1'.freeze
+    ENROLLMENT_EDIT = 'check_enrollment_v1'.freeze
+
+    def self.amendment_guard?(value)
+      Data.text?(value) && (value == ENROLLMENT_EDIT || value.match?(/\A[0-9a-f]{64}\z/))
+    end
     COLUMNS = %w[publication_key schema_version title game rules settings_json schedule_json
       registration_opens_at registration_closes_at timezone].map(&:freeze).freeze
     MAX_ROWS = 4096
@@ -185,9 +191,10 @@ module GameRoomTournaments
     end
 
     def self.from_draft(draft:, registry:, publication_key:, rules:,
-      registration_opens_at:, registration_closes_at:, timezone:)
+      registration_opens_at:, registration_closes_at:, timezone:, registration_policy: nil)
       raise Invalid, :invalid_draft unless Hash === draft
       settings = Data.copy(SETTINGS.to_h { |key| [key, draft[key]] })
+      settings['registration_policy'] = registration_policy if registration_policy
       settings['participant_limit'] = draft['participant_limit'] if draft.key?('participant_limit')
       ROUND_SETTINGS.each { |key| settings[key] = draft[key] } if ROUND_SETTINGS.any? { |key| draft.key?(key) }
       WIN_SETTINGS.each{|key|settings[key]=draft[key] if draft.key?(key)}
@@ -210,7 +217,7 @@ module GameRoomTournaments
       new(row)
     end
 
-    def self.validate_content(row, settings, schedule, registry)
+    def self.validate_content(row, settings, schedule, registry, recorded: false)
       Data.key!(row['publication_key'])
       raise Invalid, :schema_version unless Integer === row['schema_version'] && [1, 2].include?(row['schema_version'])
       Data.text!(row['title'], bytes: 1024, length: 256)
@@ -220,7 +227,7 @@ module GameRoomTournaments
       raise Invalid, :invalid_game unless row['game'].match?(/\A[a-z0-9_]+\z/)
       opens, closes = row.values_at('registration_opens_at', 'registration_closes_at')
       if TournamentTiming.optional?(row)
-        TournamentTiming.validate!(row, schedule)
+        TournamentTiming.validate!(row, schedule, recorded: recorded)
       elsif !(Data.integer?(opens) && Data.integer?(closes) && closes > opens)
         raise Invalid, :invalid_registration_time
       end
@@ -228,7 +235,8 @@ module GameRoomTournaments
       raise Invalid, :invalid_settings unless Hash === settings
       limit = settings['participant_limit']
       raise Invalid, :invalid_participant_limit if settings.key?('participant_limit') && !(Integer === limit && limit.between?(2, 256))
-      unless Hash === settings && shapes.include?((settings.keys - ['participant_limit'] - ROUND_SETTINGS - WIN_SETTINGS).sort) &&
+      raise Invalid, :invalid_settings if settings.key?('registration_policy') && settings['registration_policy'] != REGISTRATION_POLICY
+      unless shapes.include?((settings.keys - %w[participant_limit registration_policy] - ROUND_SETTINGS - WIN_SETTINGS).sort) &&
           Hash === schedule && (TournamentTiming.optional?(row) || schedule.keys == ['windows'])
         raise Invalid, :invalid_settings
       end
@@ -256,13 +264,15 @@ module GameRoomTournaments
           raise Invalid, :invalid_group_configuration
         end
       end
-      validate_game(row['game'], settings, registry)
+      validate_game(row['game'], settings, registry, recorded: recorded)
     rescue DraftDetails::Invalid => error
       raise Invalid, error.code
     end
     private_class_method :validate_content
 
-    def self.validate_game(id, settings, registry)
+    # A new match always has to be playable with the locally available
+    # options. Only decoding an existing publication opts into recorded data.
+    def self.validate_game(id, settings, registry, recorded: false)
       game = registry.build(id)
       raise Invalid, :invalid_game unless game
       count = settings['players_per_match']
@@ -278,14 +288,19 @@ module GameRoomTournaments
       if game.respond_to?(:content_language_option_key) && (key = game.content_language_option_key)
         definition = game.effective_option_definitions.find { |item| item.key.to_s == key.to_s }
         if options.key?(key.to_s) && definition
-          raise Invalid, :invalid_options unless definition.choices.to_a.any? { |choice| choice.value.eql?(options[key.to_s]) }
+          unless definition.choices.to_a.any? { |choice| choice.value.eql?(options[key.to_s]) } ||
+              (recorded && game.detached_recorded_selection?(key.to_s, options[key.to_s]))
+            raise Invalid, :invalid_options
+          end
         end
       end
       definitions = game.effective_option_definitions(options).to_h { |definition| [definition.key.to_s, definition] }
       # Nie pozwalamy normalizatorom zamieniać obcych typów w pozornie zdrowe opcje.
       options.each do |key, value|
         definition = definitions[key]
-        raise Invalid, :invalid_options if definition && !GameRoomOptionValues.valid?(definition, value)
+        if definition && !GameRoomOptionValues.valid?(definition, value) && !(recorded && game.detached_recorded_selection?(key, value))
+          raise Invalid, :invalid_options
+        end
       end
       metadata = options.reject { |key, _value| definitions.key?(key) }
       prototypes = [defaults]
@@ -315,10 +330,17 @@ module GameRoomTournaments
         end
       end
       raise Invalid, :invalid_options unless unchanged
-      raise Invalid, :game_validation if game.validation_error(normalized, player_count: count)
+      raise Invalid, :game_validation if game.validation_error(normalized, player_count: count, recorded: recorded)
       settings['game_options'] = normalized
     end
     private_class_method :validate_game
+
+    def self.validate_match_options!(id, options, count:, registry:)
+      raise Invalid, :invalid_game unless id.match?(/\A[a-z0-9_]+\z/)
+      settings = {'players_per_match'=>count, 'game_options'=>options}
+      validate_game(id, settings, registry)
+      raise Invalid, :incomplete_game_options unless settings['game_options'].eql?(options)
+    end
 
     def self.parse_document(value)
       unless Data.text?(value) && value.bytesize <= MAX_JSON_BYTES
@@ -338,7 +360,7 @@ module GameRoomTournaments
       settings = parse_document(content['settings_json'])
       schedule = parse_document(content['schedule_json'])
       original_settings = Data.copy(settings)
-      validate_content(content, settings, schedule, registry)
+      validate_content(content, settings, schedule, registry, recorded: true)
       raise Invalid, :incomplete_game_options unless settings == original_settings
       content['settings_json'] = JSON.generate(settings)
       content['schedule_json'] = JSON.generate(schedule)

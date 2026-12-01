@@ -3,6 +3,8 @@
 require "json"
 require "date"
 require_relative 'attempt_archive'
+require_relative 'server_schema'
+require_relative '../../lib/network_errors'
 
 module GameRoomGames
   # Persistent, account-aware Krowa data. Match state still belongs exclusively
@@ -44,15 +46,19 @@ module GameRoomGames
       schema = @schema_reader.call
       data = schema['data']
       data = JSON.parse(data) if data.is_a?(String)
-      tables = schema['tables'] || (data.is_a?(Hash) && data['tables']) || {}
+      server = data['server'] if data.is_a?(Hash)
+      tables = server['tables'] if server.is_a?(Hash)
+      return false unless tables.is_a?(Hash)
       required = {
         KrowaAttemptArchive::TABLE => %w[list_key part parts nonce payload],
         WORD_TABLE => ['history_key'], DAILY_SCORES_TABLE => ['history_key'],
         TOWER_ROUNDS_TABLE => ['history_key'], TOWER_TABLE => ['histories_shared']
       }
       @attempt_schema_ready = required.all? do |name, fields|
-        columns = tables.fetch(name, {}).fetch('columns', {})
-        fields.all? { |field| columns.key?(field) }
+        table = tables[name]
+        columns = table['columns'] if table.is_a?(Hash)
+        expected = KrowaServerSchema::TABLES.fetch(name).fetch('columns')
+        columns.is_a?(Hash) && fields.all? { |field| history_column_fits?(columns[field], expected.fetch(field)) }
       end
     end
 
@@ -62,18 +68,20 @@ module GameRoomGames
       dates = Array(date_ids).map { |date| normalized_date(date) }.compact.uniq
       return true if dates.empty?
 
-      present = {}
+      missing = dates.to_h { |date| [date_key(date), true] }
+      # Use the same bounded IN query as daily_words for a small local profile;
+      # for a large migration, retain the cheaper single ordered traversal.
+      filter = missing.length <= 100 ? {"day_key" => {"in" => missing.keys}} : {}
       offset = 0
       loop do
-        page = daily_table.select(order: [["__id", "asc"]], limit: 500, offset: offset).to_a
-        page.each { |row| present[row["day_key"].to_i] = true }
+        page = daily_table.select(where: filter, columns: ["day_key"], order: [["__id", "asc"]], limit: 500, offset: offset).to_a
+        page.each { |row| missing.delete(row.fetch("day_key").to_i) }
         offset += page.length
-        break if page.empty?
+        break if page.empty? || missing.empty?
       end
-      missing = dates.reject { |date| present.key?(date_key(date)) }
-      missing.each_slice(100) do |batch|
-        inserted = daily_table.insert_many(batch.map do |date|
-          {"day_key" => date_key(date), "status" => DAILY_SOLVED}
+      missing.each_key.each_slice(100) do |batch|
+        inserted = daily_table.insert_many(batch.map do |key|
+          {"day_key" => key, "status" => DAILY_SOLVED}
         end)
         return false unless inserted.to_a.length == batch.length
       end
@@ -101,17 +109,13 @@ module GameRoomGames
       )
       return :unavailable if inserted == nil
 
-      first = daily_table.select(
-        where: {"day_key" => date_key(date)},
-        order: [["__id", "asc"]],
-        limit: 1
-      ).to_a.first
-      return :unavailable if first == nil
-
       inserted_id = (inserted["__id"] || inserted[:__id]).to_i
+      return :unavailable unless inserted_id.positive?
+      first = first_daily_claim(date)
+      return :unavailable unless first
       first_id = (first["__id"] || first[:__id]).to_i
-      same_row = inserted_id.positive? && inserted_id == first_id
-      same_row ? :opened : :already_used
+      return :unavailable unless first_id.positive?
+      inserted_id == first_id ? :opened : :already_used
     end
 
     def record_daily_completion(date_id, solved:)
@@ -152,22 +156,10 @@ module GameRoomGames
       date = normalized_date(date_id)
       return [] if date == nil || !available?
 
-      rows = []
-      offset = 0
-      loop do
-        page_limit = limit ? [500, [limit.to_i, 1].max - rows.length].min : 500
-        page = daily_scores_table.select(
-          where: {"day_key" => date_key(date)},
-          columns: ["__insertion_user"], group_by: ["__insertion_user"],
-          aggregates: {"attempts" => {"function" => "min", "column" => "attempts"}},
-          order: [["attempts", "asc"], ["__insertion_user", "asc"]],
-          limit: page_limit, offset: offset
-        ).to_a
-        rows.concat(page)
-        offset += page.length
-        break if page.empty? || (limit && rows.length >= limit.to_i)
-      end
-      rows
+      select_ranked_rows(daily_scores_table, limit: limit && [limit.to_i, 1].max,
+        where: {"day_key" => date_key(date)}, columns: ["__insertion_user"], group_by: ["__insertion_user"],
+        aggregates: {"attempts" => {"function" => "min", "column" => "attempts"}},
+        order: [["attempts", "asc"], ["__insertion_user", "asc"]])
     end
 
     def daily_days(limit: nil)
@@ -303,7 +295,7 @@ module GameRoomGames
       normalized = normalized_ranked_word(word)
       return [] if normalized == nil || !available?
 
-      word_table.select(
+      select_ranked_rows(word_table,
         where: {"word" => normalized},
         columns: ["__insertion_user"],
         group_by: ["__insertion_user"],
@@ -313,7 +305,7 @@ module GameRoomGames
         },
         order: [["attempts", "asc"], ["__insertion_user", "asc"]],
         limit: [[limit.to_i, 1].max, 100].min
-      ).to_a
+      )
     end
 
     # One row per ranked word. max(__insertion_time) makes both a first result
@@ -321,23 +313,13 @@ module GameRoomGames
     def ranked_words(limit: MAX_WORD_RESULTS)
       return [] unless available?
 
-      limit = [[limit.to_i, 1].max, MAX_WORD_RESULTS].min
-      rows = []
-      loop do
-        page = word_table.select(
-          columns: ["word"],
-          group_by: ["word"],
-          aggregates: {
-            "last_result_at" => {"function" => "max", "column" => "__insertion_time"},
-            "best_attempts" => {"function" => "min", "column" => "attempts"},
-            "result_count" => {"function" => "count", "column" => "__id"}
-          },
-          order: [["last_result_at", "desc"], ["word", "asc"]],
-          limit: [1000, limit - rows.length].min, offset: rows.length
-        ).to_a
-        rows.concat(page)
-        break if page.empty? || rows.length >= limit
-      end
+      rows = select_ranked_rows(word_table, limit: limit.to_i.clamp(1, MAX_WORD_RESULTS), page_size: 1000,
+        columns: ["word"], group_by: ["word"],
+        aggregates: {
+          "last_result_at" => {"function" => "max", "column" => "__insertion_time"},
+          "best_attempts" => {"function" => "min", "column" => "attempts"},
+          "result_count" => {"function" => "count", "column" => "__id"}
+        }, order: [["last_result_at", "desc"], ["word", "asc"]])
       rows.select { |row| normalized_ranked_word(row["word"]) != nil }
     end
 
@@ -416,22 +398,29 @@ module GameRoomGames
         end
         values
       end
-      present = tower_rounds(code, user: @user)
-      return :unavailable unless present.all? do |row|
-        expected = details[row["round"].to_i - 1]
-        row["round"].to_i.positive? && expected && expected.all? { |key, value| row[key] == value }
+      present = tower_rounds(code, user: @user).to_h { |row| [row['round'], row] }
+      return :unavailable unless present.all? do |number, row|
+        next false unless number.is_a?(Integer) && number.between?(1, details.size)
+        details.fetch(number - 1).all? { |key, value| row[key] == value }
       end
-      missing = details.reject { |row| present.any? { |old| old["round"].to_i == row["round"] } }
+      missing = details.reject { |row| present.key?(row['round']) }
       missing.each_slice(100) do |batch|
         begin
           tower_rounds_table.insert_many(batch)
-        rescue StandardError
-          # The server may have committed only part of the batch. Confirm
-          # below; a later attempt writes only genuinely missing rounds.
+        rescue StandardError => error
+          raise unless GameRoomNetworkErrors.read_after_uncertain_write?(error)
+          # Stop writing after an uncertain batch. A retry sends only the
+          # rounds which the server did not commit.
+          break
         end
       end
-      confirmed = tower_rounds(code, user: @user)
-      return :unavailable unless details.all? { |row| confirmed.any? { |old| row.all? { |key, value| old[key] == value } } }
+      unless missing.empty?
+        confirmed = tower_rounds(code, user: @user).to_h { |row| [row['round'], row] }
+        return :unavailable unless confirmed.size == details.size && details.all? do |row|
+          old = confirmed[row['round']]
+          old && row.all? { |key, value| old[key] == value }
+        end
+      end
       completed = details.count { |round| round["solved"] == 1 }
       values = {
         "run_code" => code,
@@ -442,19 +431,20 @@ module GameRoomGames
       begin
         inserted = tower_table.insert(values)
         return :published if inserted
-      rescue StandardError
+      rescue StandardError => error
+        raise unless GameRoomNetworkErrors.read_after_uncertain_write?(error)
         # Lost acknowledgement: resolve by the same run/account identity.
       end
-      tower_table.select(where: identity, limit: 1).to_a.empty? ? :unavailable : :published
+      found = tower_table.select(where: identity, limit: 1).to_a.first
+      found && values.all? { |key, value| found[key] == value } ? :published : :unavailable
     end
 
     def tower_ranking(limit: 100)
       return [] unless available?
 
-      tower_table.select(
-        order: [["rounds", "desc"], ["__insertion_time", "asc"]],
-        limit: [[limit.to_i, 1].max, MAX_TOWER_RESULTS].min
-      ).to_a.uniq { |row| [row["__insertion_user"].to_s.downcase, row["run_code"]] }
+      rows = select_ranked_rows(tower_table, limit: limit.to_i.clamp(1, MAX_TOWER_RESULTS),
+        order: [["rounds", "desc"], ["__insertion_time", "asc"], ["__id", "asc"]])
+      rows.uniq { |row| [row["__insertion_user"].to_s.downcase, row["run_code"]] }
     end
 
     def tower_rounds(run_code, user: nil)
@@ -489,6 +479,41 @@ module GameRoomGames
 
     private
 
+    # A nonempty server page need not fill the request. Limits apply to the
+    # acquired rows, before callers filter or deduplicate historical results.
+    def select_ranked_rows(table, limit:, page_size: 500, **query)
+      rows = []
+      while !limit || rows.length < limit
+        count = limit ? [page_size, limit - rows.length].min : page_size
+        page = table.select(**query, limit: count, offset: rows.length).to_a
+        break if page.empty?
+        rows.concat(page)
+      end
+      rows
+    end
+
+    def history_column_fits?(actual, required)
+      return true if actual == required
+      # A widened text column can still hold every archive written by this client.
+      width = /\Astring:(\d+)\z/.match(actual.to_s) if required.start_with?('string:')
+      width && width[1].to_i >= required.delete_prefix('string:').to_i
+    end
+
+    # Retry only the read after an acknowledged insert. Never repeat the claim
+    # itself or infer ownership from another device on this account.
+    def first_daily_claim(date)
+      retried = false
+      begin
+        daily_table.select(where: {"day_key" => date_key(date)}, order: [["__id", "asc"]], limit: 1).to_a.first
+      rescue StandardError => error
+        raise if retried || GameRoomNetworkErrors.cancelled?(error) ||
+          !(error.is_a?(IOError) || GameRoomNetworkErrors.transient?(error)) ||
+          GameRoomNetworkErrors.retry_delay(error, normal: 0, rate_limit: 1).positive?
+        retried = true
+        retry
+      end
+    end
+
     def attempt_archive; @attempt_archive ||= KrowaAttemptArchive.new(@server_tables, user: @user); end
 
     def score_attempt_list(table, where, scope, word)
@@ -505,7 +530,7 @@ module GameRoomGames
       inserted = table.insert(values)
       inserted == nil ? :unavailable : :published
     rescue StandardError => error
-      raise unless error.is_a?(IOError) || (defined?(EltenLink::Error) && error.is_a?(EltenLink::Error))
+      raise unless GameRoomNetworkErrors.read_after_uncertain_write?(error)
       # Only a read can resolve a lost acknowledgement, not a second insert.
       found = table.select(where: values.merge('__insertion_user' => @user), limit: 1).to_a.first
       found ? :published : :unavailable

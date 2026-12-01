@@ -35,7 +35,7 @@ ClockEventContract.with_server_time do |time|
       screen.instance_variable_set(:@room_snapshot, room.call)
       screen.instance_variable_set(:@activity_entries, activity.entries_for(h.table, viewer: user))
       replay = h.game.replay(snapshot.session, snapshot.events, repository)
-      screen.send(:process_new_table_activity, replay)
+      screen.send(:process_new_table_activity)
       screen.send(:process_new_events, replay)
       spoken[user].clear
       screens[user] = screen
@@ -50,7 +50,7 @@ ClockEventContract.with_server_time do |time|
       screen.instance_variable_set(:@session, snapshot.session)
       screen.instance_variable_set(:@activity_entries, entries)
       wait.replay = h.game.replay(snapshot.session, snapshot.events, h.repositories.fetch(user))
-      3.times { screen.send(:process_new_table_activity, wait.replay) }
+      3.times { screen.send(:process_new_table_activity) }
     end
   end
   paused = fixture.snapshot.session

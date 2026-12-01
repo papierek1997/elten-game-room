@@ -3,8 +3,6 @@ require_relative '../../support/assertions'
 include GameRoomTest::Assertions
 
 game = GameRoomGames::NinetyNine.new
-repository = Object.new
-def repository.event_id(event); event.fetch('id'); end
 fields = %i[players options tokens eliminated hands draw_pile discard total direction phase
   current_player pending_player winner]
 checks = 0
@@ -38,9 +36,9 @@ checks = 0
             actual = NinetyNinePlanning::Transition.play(game, original, actor, action)
             expected = Marshal.load(before)
             event = {'id' => 42, 'actor' => actor, 'value' => action.fetch('card')}
-            assert(game.send(:apply_play, expected, event, actor, repository, []), 'reference refused a legal play')
+            assert(game.send(:apply_play, expected, event, actor, event.fetch('id'), []), 'reference refused a legal play')
             if expected[:phase] == :awaiting_draw
-              assert(game.send(:apply_draw, expected, event, actor, repository, []), 'reference refused replacement draw')
+              assert(game.send(:apply_draw, expected, actor), 'reference refused replacement draw')
             end
             assert_equal(expected.slice(*fields), actual.slice(*fields),
               "planner differs from game: #{[count, total, tokens, direction, action].inspect}")

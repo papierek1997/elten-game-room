@@ -23,7 +23,52 @@ module CashAuctionRevisedRoundsTest
     strict_all_in
     question_limit_and_chests
     extra_question_after_tie
+    phase_and_pool_announcements
     puts 'Cash Auction revised rounds: consecutive inactivity, lost bids, strict all-in, eight questions and deferred chest results passed.'
+  end
+
+  def phase_and_pool_announcements
+    [:ongoing, :final, :chests].each do |ending|
+      f = F.new(players: %w[Alice Bob], options: {'content_language_id'=>'en'},
+        rules_version: GameRoomCashAuction::Rules::CURRENT_VERSION)
+      assert(!f.game.surface_spec(f.replay, 'Bob').value.include?('spinning'))
+      if ending == :chests
+        f.begin_round(chest: true)
+        f.bid('Bob', f.replay.state[:options]['ante'])
+        f.close_auction
+      end
+      f.now = [f.now, f.replay.state[:resume_at]].max
+      f.automatic(seed: (0...100).find { |n| Random.new(n).rand(100) >= f.replay.state[:options]['black_chest_chance'] })
+      assert_equal('The category wheel is spinning.', f.game.surface_spec(f.replay, 'Bob').value)
+      f.now = f.replay.state[:resume_at]
+      f.automatic
+      f.bid('Alice', ending == :ongoing ? f.replay.state[:options]['ante'] : 'A')
+      f.close_auction if ending == :ongoing
+      f.reveal_question
+      q = f.replay.state[:question]
+      f.answer('Alice', (q[:correct_index] + 1) % 4)
+      view = f.replay
+      assert_equal({ongoing: :drawing, final: :finished, chests: :opening_chests}.fetch(ending), view.state[:phase])
+      answer = view.history.find { |entry| entry.kind == :wrong_answer }.text
+      assert(answer.include?(q[:choices][q[:correct_index]]))
+      assert_equal(ending == :ongoing, answer.include?('carries over'))
+      assert(!f.game.surface_spec(view, 'Bob').value.include?('spinning')) unless view.finished?
+    end
+    # Older saved auctions count even an unanswered round towards their limit.
+    f = F.new(players: %w[Alice Bob], options: {'content_language_id'=>'en'})
+    f.begin_round
+    f.bid('Alice', 20)
+    f.close_auction
+    f.reveal_question
+    f.answer_correct('Alice')
+    (f.replay.state[:options]['rounds'] - 1).times do
+      f.begin_round
+      f.close_auction
+      view = f.replay
+      text = view.history.find { |entry| entry.event_id == f.events.last.fetch('id') }.text
+      assert_equal(!view.finished?, text.include?('carries over'))
+    end
+    assert(f.replay.finished?)
   end
 
   def inactive_rounds_and_reset
@@ -48,11 +93,15 @@ module CashAuctionRevisedRoundsTest
     f = match
     question_round(f) { f.bid('Bob', 400) }
     f.begin_round
+    bob_bid_id = f.game.surface_spec(f.replay, 'Bob').id
     f.bid('Alice', 700)
     before = f.replay
     maximum = before.state[:cash][1]
     ['A', maximum.to_s].each do |amount|
-      assert_equal(:invalid_bet, f.plan(f.bid_selection('Bob', amount), actor: 'Bob').first)
+      # The current informational field cannot submit a bid. A still-open
+      # prompt from before Alice's raise must also reject the now-losing bid.
+      assert_equal(:invalid_bet, f.plan({'kind'=>'question', 'action'=>'submit',
+        'question_id'=>bob_bid_id, 'answer'=>amount}, actor: 'Bob').first)
     end
     assert(f.game.legal_actions(before, 'Bob', context: f.context).none? { |action| action['action'] == 'submit' })
     f.append_raw(action: 'all_in', value: "2|#{maximum}", actor: 'Bob')

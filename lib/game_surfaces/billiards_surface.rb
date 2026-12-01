@@ -9,13 +9,22 @@ module GameSurfaces
 
   class BilliardsField < Button
     attr_accessor :adjustment, :readout, :aim_audio
+    attr_reader :adjustment_tips
+
+    def initialize(label)
+      super(label)
+      definitions = GameRoomBilliards::Controls.adjustments
+      @adjustment_tips = definitions.map(&:last)
+      @arrow_bindings = definitions.group_by { |key, *| :"key_#{key}" }
+    end
 
     def update
       super
-      GameRoomBilliards::Controls.adjustments.each do |key, modifiers, parameter, delta, _|
-        next unless key_pressed?("key_#{key}".to_sym, repeat: true)
-        next unless GameRoomUI.modifiers_when_pressed(self, key, include_insert: true) == modifiers
-        @pending_readout = parameter if @adjustment.call(parameter, delta)
+      @arrow_bindings.each do |key, choices|
+        next unless key_pressed?(key, repeat: true)
+        mods = GameRoomUI.modifiers_when_pressed(self, key, include_insert: true)
+        choice = choices.find { |row| row[1] == mods }
+        @pending_readout = choice[2] if choice && @adjustment.call(choice[2], choice[3])
       end
       # Holding an arrow changes the draft, but only its final value is spoken.
       if @pending_readout && [0x25, 0x26, 0x27, 0x28].none? { |code| key_held?(code) }
@@ -73,12 +82,12 @@ module GameSurfaces
         end
         submit('shot', 'shot'=>@shot.dup) unless modified
       end
-      GameRoomContextHelp.replace([@field], B::Controls.adjustments.map(&:last) +
+      GameRoomContextHelp.replace([@field], @field.adjustment_tips +
         [_('Enter or Space: play the current shot.')])
-      @balls = RefreshAwareListBox.new(ball_labels, header: text(_('Balls on the table')), quiet: true)
+      @balls = RefreshAwareListBox.new([], header: text(_('Balls on the table')), quiet: true)
+      refresh_ball_list
       @balls.on(:move) { @selected = @ball_ids[@balls.index] }
       @balls.on(:select) { handle_command('selected') }
-      @balls.index = @ball_ids.index(@selected) || 0
       if @competition
         @match_button = Button.new(text(_('Shot declarations and match decisions')))
         @match_button.on(:press) { match_options }
@@ -108,7 +117,7 @@ module GameSurfaces
         say(nearby.empty? ? _('No object balls within 5 degrees of the shot line.') :
           nearby.map { |b| position(b[:id]) }.join("\n"))
       when 'selected' then say(position(@selected))
-      when 'overview' then show_text(_('Ball positions'), ball_labels.join("\n"))
+      when 'overview' then show_text(_('Ball positions'), @balls.options.join("\n"))
       when 'next', 'previous' then cycle_ball(command == 'next' ? 1 : -1)
       when 'pocket' then choose_pocket
       when 'aim', 'pocket_aim' then aim(command == 'pocket_aim')
@@ -126,6 +135,7 @@ module GameSurfaces
         say(B::Presentation.parameters(@shot))
       when 'clock'
         @clock = !@clock
+        refresh_ball_list
         handle_command('angle')
       when 'predict' then predict
       when 'rebound' then predict(rebound: true)
@@ -212,11 +222,13 @@ module GameSurfaces
       play_aim_tone if %w[angle side].include?(parameter)
       true
     end
-    def ball_labels
+    def refresh_ball_list
       cue = cue_ball
       ordered = @spec.balls.sort_by { |b| [b.on_table? ? 0 : 1, Math.hypot(b.x - cue.x, b.y - cue.y), b.id] }
       @ball_ids = ordered.map(&:id)
-      ordered.map { |b| position(b.id) }
+      @balls.options = @ball_ids.map { |id| position(id) }
+      @balls.index = @ball_ids.index(@selected) || 0
+      @selected = @ball_ids[@balls.index]
     end
     def cycle_ball(delta)
       ids = @spec.balls.select { |b| b.id != @cue_id && b.on_table? }.map(&:id)
@@ -236,6 +248,7 @@ module GameSurfaces
       @pocket = chosen if chosen && current?(epoch)
     end
     def aim(pocket)
+      return say(_('This table has no pockets.')) if pocket && @table.pockets.empty?
       cue, target = [@cue_id, @selected].map { |id| @spec.balls.find { |b| b.id == id && b.on_table? } }
       return say(_('Select an object ball and place the cue ball first.')) unless cue && target && cue != target
       angle = pocket ? B::Geometry.pocket_aim(@table, @spec.balls, @cue_id, @selected, @pocket) :
@@ -272,8 +285,10 @@ module GameSurfaces
         id = ids.fetch(index)
       end
       ball = @spec.balls.find { |b| b.id == id }
-      min = (@table.radius * 100).ceil(2)
-      max_x, max_y = ((@table.width - @table.radius) * 100).floor(2), ((@table.height - @table.radius) * 100).floor(2)
+      # Use the same integer grid as the placement command, then display cm.
+      # Rounding in centimetres first can move a legal boundary by 0.01 cm.
+      min = (@table.radius * 10_000).ceil / 100.0
+      max_x, max_y = [@table.width, @table.height].map { |span| ((span - @table.radius) * 10_000).floor / 100.0 }
       x, y = ball.on_table? ? [ball.x, ball.y] : [%w[snooker english].include?(@table.discipline) ? 0.55 : @table.baulk_line - 0.1, @table.height / 2]
       values = number_form(_('Ball position'), [
         [_('X in centimetres from the left cushion'), (x * 100).round(2).clamp(min, max_x), 100, min..max_x],
@@ -365,6 +380,7 @@ module GameSurfaces
       chosen = choose(_('Choose the cue ball'), ids.map { |id| B::Presentation.ball(id, discipline: @table.discipline) }, index: ids.index(@cue_id) || 0)
       return unless chosen && current?(epoch)
       @cue_id, @call, @rails = ids.fetch(chosen), nil, []
+      refresh_ball_list
       play_aim_tone
       say(_('Cue ball: %{ball}.') % {ball: B::Presentation.ball(@cue_id, discipline: @table.discipline)})
     end

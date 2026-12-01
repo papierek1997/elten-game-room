@@ -62,7 +62,11 @@ format_calls = 0
 format = repo.method(:text_for)
 repo.define_singleton_method(:text_for) { |*args, **options| format_calls += 1; format.call(*args, **options) }
 merge = -> { repo.merged_history_entries(game_entries: games, game_events: events, activity_entries: original, game_name: names) }
+snapshot = -> { repo.merged_history_entries(game_entries: games, game_events: events, activity_entries: original, game_name: names, read_only: true) }
 first = merge.call
+sealed = snapshot.call
+assert(sealed.frozen? && sealed.all? { |entry| entry.frozen? && entry.text.frozen? } && sealed == first,
+  'The display projection must be detached, immutable and equivalent to the editable export')
 format_calls = 0
 returned = merge.call
 assert(returned == first && format_calls.zero?, 'unchanged merge formatted activities again')
@@ -71,6 +75,8 @@ returned.clear
 assert(merge.call == first, 'merged history shared mutable entries')
 games.first.text.replace('corrected game prefix')
 assert(merge.call.any? { |entry| entry.text == 'corrected game prefix' }, 'same-ID game correction reused stale history')
+assert(sealed.any? { |entry| entry.text == 'move one' } && sealed.none? { |entry| entry.text == 'corrected game prefix' },
+  'An input edit rewrote the previously displayed snapshot')
 assert(format_calls.zero?, 'new game history reformatted unchanged chat')
 events.first['__stack_sequence'] = 100
 assert(merge.call.last.text == 'corrected game prefix', 'corrected event order reused stale merge')

@@ -93,9 +93,9 @@ module GameRoomGames
         if state[:phase] == :auction && !state[:passed][seat] && action_time(state, context) < state[:auction_deadline]
           base = {'kind'=>'question', 'question_id'=>auction_id(state)}
           actions = !R.revised?(state) && seat != state[:leader] ? [base.merge('action'=>'pass')] : []
+          return actions unless R.can_bid?(state, seat)
           maximum = state[:cash][seat] + state[:contributions][seat]
           minimum = R.opening_bid_minimum(state)
-          return actions if maximum < minimum
           amount = [state[:highest] + [state[:options]['ante'], 1].max, maximum].min
           if R.revised?(state)
             increment = [state[:options]['ante'], 1, (maximum + 99) / 100].max
@@ -104,8 +104,7 @@ module GameRoomGames
             amount = [state[:highest] + 1, minimum].max if amount > budget && state[:highest] < budget
           end
           actions << base.merge('action'=>'submit', 'answer'=>amount.to_s) if amount > state[:highest] && amount >= minimum
-          can_raise = maximum >= minimum && (!R.revised?(state) || maximum > state[:highest])
-          actions << base.merge('action'=>'submit', 'answer'=>'A') if can_raise && state[:cash][seat].positive? && (maximum > amount || amount <= state[:highest])
+          actions << base.merge('action'=>'submit', 'answer'=>'A') if maximum > amount || amount <= state[:highest]
           return actions
         elsif state[:phase] == :answering && seat == state[:leader]
           return (0..3).reject { |index| state.fetch(:hidden_answers, []).include?(index) }.map { |index| {'kind'=>'question', 'action'=>'submit', 'question_id'=>question_id(state), 'answer'=>index.to_s} }

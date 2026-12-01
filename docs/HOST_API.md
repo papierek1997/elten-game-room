@@ -19,6 +19,14 @@ confirmed closure. The ordinary five-minute invitation deadline and tournament
 registration windows are unchanged. Repeated internal coordination wakes keep
 their separate, unkeyed delivery path because they are not a single event.
 
+A private invitation can be accepted or declined through fresh discovery.
+On confirmed success, retire that precise native invitation in the receiving
+client too: the SDK can leave a previously delivered wrapper marked pending.
+Keep a newer invitation to the same table and any other table's invitation.
+On an uncertain response, leave the original available for retry. Local
+cleanup must not issue another server request. See the transport regressions
+`invitation_discovery_consumption_test.rb` and `invitation_discovery_rejection_test.rb`.
+
 The Program's `notification_lifecycle` hook declares a native lifecycle with
 60-second local-evidence checks. These callbacks do not discover rooms, read
 tournament tables, open forms or send new invitations. A synchronized native

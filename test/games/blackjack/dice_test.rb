@@ -23,6 +23,29 @@ module BlackjackDiceChecks
     won = game.replay(session, events, repo)
     check.call(won.finished? && won.winner == "Alice" && won.state[:scores]["Alice"] == 2, "Exact 21 scoring")
     check.call(game.action_for({"action" => "roll"}, won, "Alice").first == :finished, "Post-finish move accepted")
+    %w[one_die two_dice].each do |variant|
+      [1, 2].each do |leaders|
+        opponents = %w[Alice Carol].take(leaders)
+        contest = Repository.new(opponents + ['Bob'])
+        setup = {'options'=>JSON.generate(game.default_options.merge('variant'=>variant, 'score_limit'=>1))}
+        rolls = []
+        (opponents + ['Bob']).each do |who|
+          last = who == 'Bob' ? 2 : 3
+          (variant == 'one_die' ? ['6','6','6',last.to_s] : ['6,6','3,3',last.to_s]).each do |faces|
+            rolls << event.call(rolls.size + 1, who, 'roll', faces)
+          end
+        end
+        decision = game.replay(setup, rolls, contest)
+        selected = game.legal_actions(decision, 'Bob').max_by { |act| game.bot_action_score(decision, 'Bob', act) }
+        check.call(selected['action'] == (leaders == 1 ? 'roll' : 'stand'), 'The bot must prevent a sole winner, not chase a tie that already exists')
+        (['stand'] + (1..6).to_a).each do |outcome|
+          next_event = outcome == 'stand' ? event.call(rolls.size + 1, 'Bob', 'stand') : event.call(rolls.size + 1, 'Bob', 'roll', outcome.to_s)
+          after = game.replay(setup, rolls + [next_event], contest)
+          no_winner = leaders == 2 || outcome == 1
+          check.call(no_winner ? (!after.finished? && after.state[:scores].values.all?(&:zero?)) : after.winner == 'Alice', 'Roll, stand and scoring disagree')
+        end
+      end
+    end
     tied = [event.call(1, "Alice", "roll", "6,6"), event.call(2, "Alice", "stand"), event.call(3, "Bob", "roll", "6,6"), event.call(4, "Bob", "stand")]
     replay = game.replay(session, tied, repo)
     check.call(replay.state[:scores].values == [0, 0] && replay.current_player == "Bob", "Tie or rotating first seat")

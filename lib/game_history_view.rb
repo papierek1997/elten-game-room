@@ -12,7 +12,7 @@ module GameRoomHistory
     end
 
     def entry_index
-      @offsets.rindex { |offset| offset <= index.to_i } || 0
+      row_at(index.to_i) || 0
     end
 
     def entry_index=(value)
@@ -55,30 +55,52 @@ module GameRoomHistory
       # in place. Already normalized text needs no allocation on a warm view.
       incoming = items.to_a
       return if @items == incoming
-      values = incoming.map { |item| GameRoomContent.utf8(item).delete("\r").sub(/\n+\z/, '') }
+      old_count = @items.length
+      append = incoming.length >= old_count
+      values = incoming.map.with_index do |item, i|
+        previous = @items[i]
+        next previous if previous && previous == item
+        current = GameRoomContent.history_entry_text(item)
+        append = false if i < old_count && current != previous
+        current
+      end
       return if @items == values
       previous_index, previous_check = index.to_i, check.to_i
-      anchors = [previous_index, previous_check].map do |position|
-        row = @offsets.rindex { |offset| offset <= position }
-        next unless row
-        [@items[row], @items[0...row].count(@items[row]), position - @offsets[row]]
-      end
+      anchors = selection_anchors(previous_index, previous_check) unless follow_tail || append
+      offset = append && old_count > 0 ? @offsets.last + @items.last.length + 1 : 0
       @items = values
-      offset = 0
-      @offsets = values.map do |value|
-        start = offset
-        offset += value.length + 1
-        start
+      @offsets = [] unless append
+      (@offsets.size...values.size).each do |i|
+        @offsets << offset
+        offset += values[i].length + 1
       end
       set_text(values.join("\n"), false)
       if follow_tail
         self.entry_index = values.length - 1
+      elsif append
+        restore_selection(index: previous_index, check: previous_check)
       else
         positions = anchors.each_with_index.map do |anchor, i|
           row = anchor && @items.each_index.select { |n| @items[n] == anchor[0] }[anchor[1]]
           row ? @offsets[row] + [anchor[2], @items[row].length].min : [previous_index, previous_check][i]
         end
         restore_selection(index: positions[0], check: positions[1])
+      end
+    end
+
+    private
+
+    def row_at(position)
+      return if @offsets.empty? || position < 0
+      return @offsets.size - 1 if position >= @offsets.last
+      @offsets.bsearch_index { |offset| offset > position } - 1
+    end
+
+    def selection_anchors(*positions)
+      positions.map do |position|
+        row = row_at(position)
+        next unless row
+        [@items[row], @items[0...row].count(@items[row]), position - @offsets[row]]
       end
     end
   end

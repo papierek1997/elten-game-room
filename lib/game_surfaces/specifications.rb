@@ -162,7 +162,7 @@ module GameSurfaces
 
   PacketCardSpec = Struct.new(
     :id, :header, :cards, :action_name, :allow_packet, :empty_label, :hand_order, :hand_epoch, :packet_tip, :activation_tip,
-    :default_sort, :sort_modes,
+    :default_sort, :sort_modes, :standalone_ids,
     keyword_init: true
   )
 

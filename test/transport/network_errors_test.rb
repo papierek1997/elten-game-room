@@ -28,6 +28,16 @@ require_relative "../../__app"
 
 def assert(value, message); raise message unless value; end
 
+[[408, 0, true], [408, 3, false], [403, 0, false], [429, 0, false],
+ [503, 0, true], [503, 2, false]].each do |status, delay, expected|
+  error = EltenLink::Error.new('Request failed')
+  error.define_singleton_method(:status) { status }
+  error.define_singleton_method(:retry_after) { delay }
+  assert(GameRoomNetworkErrors.read_after_uncertain_write?(error) == expected, "Unexpected readback for HTTP #{status}, Retry-After #{delay}")
+end
+assert(!GameRoomNetworkErrors.read_after_uncertain_write?(EltenAPI::Tasks::Cancelled.new), 'cancellation must not trigger a network read')
+assert(!GameRoomNetworkErrors.read_after_uncertain_write?(NoMethodError.new), 'programmer error must not trigger a network read')
+
 [[EltenGameRoom, :run_network_task], [GameScreen, :network_task]].each do |klass, method|
   target = klass.allocate
   target.define_singleton_method(:announce_server_table_access) { nil }

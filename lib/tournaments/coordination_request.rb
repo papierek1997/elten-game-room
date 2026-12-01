@@ -37,43 +37,9 @@ module GameRoomTournaments
       raise Invalid, :invalid_leg unless Data.integer?(data['leg'], 1)
       raise Invalid, :unassigned_roles unless data['roles_status'] == 'confirmed'
       raise Invalid, :invalid_visibility unless data['visibility'] == 'private'
-      people!(data)
-      options!(data, registry)
+      MatchBinding.validate_roster_and_options!(data, registry: registry)
       window!(data['window'])
       new(Data.freeze_tree(data))
-    end
-
-    def self.people!(data)
-      players, observers = data.values_at('players', 'observers')
-      unless players.is_a?(Array) && players.size.between?(1,256) && observers.is_a?(Array) && observers.size <= 256
-        raise Invalid, :invalid_people
-      end
-      (players + observers).each do |p|
-        fields!(p, MatchBinding::PERSON)
-        raise Invalid, :invalid_account unless p['account'].eql?(Data.account(p['username']).downcase)
-      end
-      accounts = (players + observers).map { |p| p['account'] }
-      raise Invalid, :duplicate_account unless accounts.uniq.size == accounts.size
-      players.each do |p|
-        unless p['role'] == 'player' && Data.integer?(p['seat']) && p['seat'] < players.size
-          raise Invalid, :invalid_role
-        end
-        Data.text!(p['team'], bytes: 256) unless p['team'].nil?
-        Data.text!(p['game_role'], bytes: 256)
-        raise Invalid, :unassigned_roles if p.values_at('team','game_role').any? { |v| %w[unassigned NIEUSTALONE].include?(v) }
-      end
-      raise Invalid, :duplicate_seat unless players.map { |p| p['seat'] }.uniq.size == players.size
-      unless observers.all? { |p| p['role'] == 'observer' && p.values_at('seat','team','game_role').all?(&:nil?) }
-        raise Invalid, :invalid_observer
-      end
-    end
-
-    def self.options!(data, registry)
-      raise Invalid, :invalid_game unless data['game_id'].match?(/\A[a-z0-9_]+\z/)
-      settings = {'players_per_match'=>data['players'].size, 'game_options'=>data['options']}
-      # Ten sam walidator co MatchBinding; porównanie eql? zabrania defaults i konwersji.
-      Publication.send(:validate_game, data['game_id'], settings, registry)
-      raise Invalid, :incomplete_game_options unless settings['game_options'].eql?(data['options'])
     end
 
     def self.window!(window)
@@ -88,7 +54,7 @@ module GameRoomTournaments
       @data = data
       freeze
     end
-    private_class_method :new, :people!, :options!
+    private_class_method :new
 
     def to_h
       @data

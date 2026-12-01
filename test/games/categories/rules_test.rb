@@ -249,6 +249,8 @@ assert(winner == nil && !draw, "a tied lead ended without a tie-break")
 assert(tie_state[:tie_break_players] == %w[Alice Bob], "lower-scoring players remained in the tie-break")
 judge = %w[Alice Bob Carol Dave][game.send(:judge_index, tie_state[:options], %w[Alice Bob Carol Dave], 5, tie_state)]
 assert(%w[Carol Dave].include?(judge), "the tie-break judge was not selected from eliminated players")
+assert(tie_history.any? { |entry| entry.kind == :tie_cycle && entry.text.include?("other participants") },
+  "when other participants are available, announce where the tie-break judge comes from")
 assert(game.send(:contestants_for_round, %w[Alice Bob Carol Dave], judge, tie_state) == %w[Alice Bob], "the tie-break includes players below the tied lead")
 
 
@@ -278,6 +280,8 @@ cycle_replay = play_unique_round(
 )
 assert(!cycle_replay.finished?, "the rotating match ended before every player had judged")
 assert(cycle_replay.state[:final_end_round] == 2, "the final judge cycle has the wrong boundary")
+assert(cycle_replay.history.count { |entry| entry.kind == :final_cycle } == 1,
+  "announce the final cycle once when another judge still has to take a turn")
 cycle_replay = play_unique_round(
   cycle_game,
   cycle_session,

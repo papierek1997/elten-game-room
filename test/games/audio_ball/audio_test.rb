@@ -267,6 +267,24 @@ test('announces all five sets using ordinal English source strings') do
   assert(spoken.length == 5, 'An invalid set announced the wrong ordinal')
 end
 
+test('identifies doubles winners to observers without repeating names in the final set') do
+  spoken, now, labels = [], 0.0, 0
+  program = AudioBallAudioProgram.new(missing: GameRoomRealtime::ScoreAnnouncements::ANNOUNCEMENTS)
+  audio = GameRoomAudioBall::Audio.new(program, clock: -> { now }, speaker: ->(text) { spoken << text })
+  [['Set one', false, true], ['Match', true, true], ['Ordinary point', false, false]].each do |_, finished, set_finished|
+    audio.point([0, 7], sets: [0, finished ? 2 : 1], set_finished: set_finished, winner: 1, viewer: nil, finished: finished) do
+      labels += 1
+      'Carol, Dave'
+    end
+    now += 4
+    2.times { audio.tick }
+  end
+  assert(labels == 2, 'An ordinary goal looked up the whole roster')
+  assert(spoken.grep(/Carol, Dave/) == ['Team Carol, Dave wins the set. Sets: 0 to 1.', 'Sets: 0 to 2. Team Carol, Dave wins the match.'],
+    'An observer heard a seat number or both names twice after winning the final set')
+  audio.close
+end
+
 test('speaks the named ten-second warning without a recorded cue') do
   $audio_ball_speech = []
   program = AudioBallAudioProgram.new
@@ -417,6 +435,25 @@ test('pausing or finishing stops an in-progress preparation') do
   audio.prepare(1, viewer: 0)
   audio.update(flight.merge('phase' => 'over'), viewer: 0)
   assert(program.sounds.values.none?(&:playing?), 'The completed game left preparation audible')
+end
+
+test('waiting for the first snapshot does not poll quiet audio handles') do
+  program = AudioBallAudioProgram.new
+  audio = GameRoomAudioBall::Audio.new(program)
+  checks = 0
+  program.managed.each do |sound|
+    original = sound.method(:playing?)
+    sound.define_singleton_method(:playing?) { checks += 1; original.call }
+  end
+  audio.silence
+  before = checks
+  25.times { audio.update(nil, viewer: 1) }
+  assert(checks == before, 'Waiting repeatedly queries stopped native handles')
+  audio.prepare(0, viewer: 1)
+  assert(program.sounds.fetch('audio_ball_prepare').playing?, 'No cue after waiting')
+  audio.silence
+  assert(!program.sounds.fetch('audio_ball_prepare').playing?, 'New prepare cue survived suspension')
+  audio.close
 end
 
 test('documents current default recordings without borrowing historical files attribution') do

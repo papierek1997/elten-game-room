@@ -88,6 +88,39 @@ EltenAPI::NotificationService.reads = 0
 50.times { EltenGameRoom.table_watch_tick }
 assert(loads == 1, "ticks poll notification preferences")
 assert(EltenAPI::NotificationService.reads == 50, "table-notice cleanup cadence changed")
+require_relative '../support/app_notification_models'
+envelope = Struct.new(:id, :cat, :app_uuid, :date, :update_time, :revoked, :payload, :alert, keyword_init: true)
+account_row = {cat: 'app', app_uuid: uuid, date: now, revoked: false}
+rows_for_cleanup = 80.times.map { |i| envelope.new(**account_row, id: i + 1, payload: {'type'=>'game_room.tournament_started'}) }
+# All three native encodings must still reach the exact same expiration decision.
+[{'type'=>GameRoomTableWatch::TYPE}, {type: GameRoomTableWatch::TYPE}, {}].each_with_index do |payload, i|
+  rows_for_cleanup << envelope.new(**account_row, id: 501 + i, payload: payload.merge('metadata'=>notice.metadata),
+    alert: i == 2 ? GameRoomTableWatch::TYPE : '')
+end
+EltenAPI::NotificationService.rows = rows_for_cleanup
+rebuilt = []
+expansions = TracePoint.new(:call) { |event| rebuilt << event.self if event.method_id == :initialize && event.defined_class == Programs::AppNotification }
+expansions.enable(target_thread: Thread.current) { EltenGameRoom.table_watch_tick }
+assert(rebuilt.size == 3 && EltenAPI::NotificationService.revoked == [501,502,503],
+  "Native list cleanup expanded unrelated notices or skipped table notices: #{[rebuilt.size, EltenAPI::NotificationService.revoked]}")
+service = EltenAPI::NotificationService
+original_revoke = service.method(:revoke_active_notifications)
+attempts = []
+outcomes = [false, IOError.new('temporary local failure'), true]
+begin
+  service.define_singleton_method(:revoke_active_notifications) do |ids|
+    attempts << ids.dup
+    result = outcomes.shift
+    raise result if result.is_a?(Exception)
+    result
+  end
+  EltenGameRoom.instance_variable_set(:@table_watch_pruned, {})
+  4.times { EltenGameRoom.table_watch_tick }
+  assert(attempts == [[501,502,503]] * 3, "Lost or repeated a table-notice dismissal: #{attempts.inspect}")
+ensure
+  service.define_singleton_method(:revoke_active_notifications, original_revoke)
+end
+EltenAPI::NotificationService.rows = []
 pruned = (0...2050).to_h { |id| [id, true] }
 EltenGameRoom.instance_variable_set(:@table_watch_pruned, pruned)
 EltenGameRoom.table_watch_tick

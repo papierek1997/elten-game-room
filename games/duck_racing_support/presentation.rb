@@ -215,7 +215,7 @@ module GameRoomGames
     end
 
     def custom_game_shortcuts(replay, viewer)
-      return [] unless replay.state[:race]
+      return [] unless replay.state[:race] && !Logic::Session.unverified_quiz?(replay.state)
       if (round = replay.state[:round]) && Logic::ChallengeEngine::REALTIME.include?(round[:challenge][:kind])
         # The native point adapter supplies its own controls, never the race
         # Space binding that would conflict with a serve or a ball defence.
@@ -225,8 +225,8 @@ module GameRoomGames
       keys = [announcement_shortcut(key: "t", label: _("read the turn or challenge"), message: turn_text(replay)),
         announcement_shortcut(key: "s", label: _("read the race standings"), message: standings_text(replay)),
         browse_shortcut(key: "v", label: _("browse the track"), prompt: _("Peaceful Pond"),
-          default_value: seat && Logic::Board.square(replay.state[:race][:racers].fetch(seat)[:progress]),
-          choices: (1..30).map { |square| ShortcutChoice.new(value: square, label: square_text(replay, square)) })]
+          default_value: seat && displayed_square(replay.state[:race], seat),
+          choices: (1..Logic::Board::LENGTH).map { |square| ShortcutChoice.new(value: square, label: square_text(replay, square)) })]
       keys << announcement_shortcut(key: "c", label: _("read your position and feathers"),
         message: racer_text(replay, seat)) if seat
       if round && (view = local_client&.local_view).is_a?(Hash) && view[:type] == round[:challenge][:kind]
@@ -249,16 +249,24 @@ module GameRoomGames
     end
 
     def history_entries_for_display(replay, viewer, surface_state: {})
-      replay.history.reject { |entry| entry.kind == :scenery && !same_user?(entry.actor, viewer) }
+      replay.history.select { |entry| race_entry_visible?(entry, viewer) }
+    end
+
+    private def race_entry_visible?(entry, viewer)
+      entry.kind != :scenery || same_user?(entry.actor, viewer)
+    end
+
+    # Keep race boundaries and the common turn/result in searchable history;
+    # only scenery belonging to this viewer is automatically narrated.
+    private def narrated_race_entry?(entry, viewer)
+      ![:start, :started, :turn, :result].include?(entry.kind) &&
+        !entry.text.to_s.empty? && race_entry_visible?(entry, viewer)
     end
 
     def describe_event(event, repository, replay, viewer)
       event_id = repository.event_id(event).to_i
-      history_entries_for_display(replay, viewer).filter_map do |entry|
-        next unless entry.event_id.to_i == event_id
-        # Keep the race boundary in history without an extra startup message.
-        next if [:start, :started, :turn, :result].include?(entry.kind)
-        entry.text unless entry.text.to_s.empty?
+      GameRoomSnapshot.history_for_event(replay.history, event_id).filter_map do |entry|
+        entry.text if narrated_race_entry?(entry, viewer)
       end
     end
 
@@ -268,12 +276,11 @@ module GameRoomGames
     # The shared queue blocks moves (not chat/navigation) until the last stage.
     def event_presentation_stages(event, repository, before, after, viewer)
       event_id = repository.event_id(event).to_i
-      history = after.history.select { |entry| entry.event_id.to_i == event_id }
-      shown = history_entries_for_display(after, viewer)
+      history = GameRoomSnapshot.history_for_event(after.history, event_id)
       observation = challenge_observation_result(before, after, viewer) if history.any? { |entry| entry.kind == :challenge_result }
       stage = lambda do |entries, delay, defer = false|
         descriptions = entries.flat_map do |entry|
-          next [] unless shown.include?(entry) && ![:start, :started, :turn, :result].include?(entry.kind) && !entry.text.to_s.empty?
+          next [] unless narrated_race_entry?(entry, viewer)
           entry.kind == :challenge_result ? Array(observation) + [entry.text] : [entry.text]
         end
         {history: entries, descriptions: descriptions, delay: delay, defer_replay: defer}
@@ -353,12 +360,23 @@ module GameRoomGames
         automatic_card_ids: cards.select { |_id, actions| actions.length == 1 }.keys)
     end
 
+    def displayed_square(race, seat)
+      return Logic::Board::LENGTH if race[:winner] == seat
+      Logic::Board.square(race[:racers].fetch(seat)[:progress])
+    end
+
     def racer_text(replay, seat)
       racer, race = replay.state[:race][:racers].fetch(seat), replay.state[:race]
-      square = Logic::Board.square(racer[:progress])
+      player = participant_name(replay.players.fetch(seat))
+      if race[:winner] == seat
+        return _('%{player} is at the finish. Feathers: %{feathers}. Cards: %{cards}.') % {
+          player: player, feathers: racer[:feathers], cards: racer[:hand].length}
+      end
+      square = displayed_square(race, seat)
       parts = [_('%{player}: lap %{lap} of %{laps}, square %{square} (%{name}), feathers: %{feathers}, cards: %{cards}.') % {
-        player: participant_name(replay.players.fetch(seat)), lap: [racer[:progress] / 30 + 1, race[:laps]].min,
+        player: player, lap: [racer[:progress] / Logic::Board::LENGTH + 1, race[:laps]].min,
         laps: race[:laps], square: square, name: square_name(square), feathers: racer[:feathers], cards: racer[:hand].length}]
+      return parts.first if race[:phase] == :finished
       parts << n_("Frozen for %{count} more turn.", "Frozen for %{count} more turns.", racer[:frozen_turns]) % {count: racer[:frozen_turns]} if racer[:frozen_turns].positive?
       parts << n_("Skipping %{count} more turn.", "Skipping %{count} more turns.", racer[:skip_turns]) % {count: racer[:skip_turns]} if racer[:skip_turns].positive?
       parts << n_("Die: 1 to %{sides}, %{count} race roll left.", "Die: 1 to %{sides}, %{count} race rolls left.", racer[:die_rolls]) % {sides: racer[:die_sides], count: racer[:die_rolls]} if racer[:die_rolls].positive?
@@ -396,7 +414,7 @@ module GameRoomGames
       race = replay.state[:race]
       effects = Logic::Board::SQUARES.fetch(square).map { |effect| effect_text(effect) }
       effects << _("No special effect.") if effects.empty?
-      present = race[:racers].filter_map { |seat, racer| participant_name(replay.players.fetch(seat)) if Logic::Board.square(racer[:progress]) == square }
+      present = race[:racers].keys.filter_map { |seat| participant_name(replay.players.fetch(seat)) if displayed_square(race, seat) == square }
       effects << _("Ducks: %{players}.") % {players: present.join(", ")} unless present.empty?
       trap = race[:traps][square]
       effects << _("Placed card: %{card}, by %{player}.") % {card: card_name(trap[:card].type),

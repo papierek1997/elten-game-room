@@ -1,5 +1,6 @@
 # encoding: UTF-8
 require_relative 'base'
+require_relative 'public_event_replay'
 require_relative '../lib/darts/difficulty'
 require_relative '../lib/darts/scoring'
 require_relative '../lib/darts/preferences'
@@ -12,6 +13,7 @@ module GameRoomGames
 
   class Darts < Base
     include PublicHistoryAnnouncements
+    include PublicEventReplay
 
     THROW_PATTERN = /\A(\d{1,5}):(-?\d{1,4}):(-?\d{1,4}):(\d{1,6}):([ma])\z/
     DIFFICULTIES = GameRoomDarts::Difficulty::IDS
@@ -21,15 +23,12 @@ module GameRoomGames
     def round_ended?(before_replay:, after_replay:, **context)
       previous, current = before_replay.state&.[](:round), after_replay.state&.[](:round)
       (previous.is_a?(Integer) && current.is_a?(Integer) && current > previous) ||
+        after_replay.state&.[](:tiebreak_cycle).to_i > before_replay.state&.[](:tiebreak_cycle).to_i ||
         super(before_replay: before_replay, after_replay: after_replay, **context)
     end
 
     def round_timing_event_ids(replay, repository:)
-      previous = (replay.state[:round] - 1) * replay.players.size * 3 - 1
-      event = replay.accepted_events.find do |item|
-        item['action'] == 'darts_throw' && THROW_PATTERN.match(item['value'])[1].to_i == previous
-      end if previous >= 0
-      [event && repository.event_id(event), nil]
+      [replay.state[:round_start_event_id], nil]
     end
     def short_description; _('Guide an unstable audio cursor and throw three darts as close to the centre as possible.'); end
     def minimum_players; 1; end
@@ -125,30 +124,28 @@ module GameRoomGames
         unavailable: -> { program.server_feature_unavailable_message(:rankings) })
     end
 
-    def replay(session, events, repository)
-      players = repository.players_for(session)
+    def initial_public_replay_state(players, session)
       options = options_from_json(session['options'])
       owner = session['__table_owner'] || session['__insertion_user'] || players.first
-      roster_valid = valid_roster?(players, options)
-      state = initial_state(players, options, owner)
-      accepted = []
-      history = [starting_history(players)]
-      winner = nil
+      initial_state(players, options, owner)
+    end
 
-      events.each do |event|
-        break if winner
+    def reduce_public_events(state, events, repository, session, _seen, history)
+      players, options = state.values_at(:players, :options)
+      events.each_with_index do |event, index|
+        break if state[:phase] == :finished
         actor = repository.actor_of(event, session)
         author = event['__insertion_user'] || actor
         case event['action'].to_s
         when 'darts_start'
-          next unless roster_valid && state[:phase] == :opening && same_user?(actor, players.first) &&
-            same_user?(author, event['__authority_user'] || owner)
+          next unless state[:phase] == :opening && valid_roster?(players, options) && same_user?(actor, players.first) &&
+            same_user?(author, event['__authority_user'] || state[:owner])
           next unless seed = GameRoomServerRandom.text_seed_value(event, template: '{seed}')
 
           state[:seed] = seed
           state[:phase] = :playing
           state[:current_player] = players.first
-          accepted << event
+          yield event, index
         when 'darts_throw'
           next unless state[:phase] == :playing || state[:phase] == :tiebreak
           next unless same_user?(actor, state[:current_player])
@@ -157,17 +154,23 @@ module GameRoomGames
 
           throw[:player] = state[:current_player]
           throw[:round] = state[:round]
-          throw[:difficulty] = active_difficulty(state)
+          throw[:difficulty] = GameRoomDarts::Difficulty.for_round(options, state[:round])
           throw[:tiebreak] = state[:phase] == :tiebreak
           throw[:points] = GameRoomDarts::Scoring.points(throw[:x], throw[:y], difficulty: throw[:difficulty])
           state[:throws][state[:current_player]] << throw
           state[:scores][state[:current_player]] += throw[:points] unless throw[:tiebreak]
-          accepted << event
+          yield event, index
           event_id = repository.event_id(event)
           history << throw_history(event_id, throw)
+          round, cycle = state.values_at(:round, :tiebreak_cycle)
           advance_after_throw(state, players)
+          state[:round_start_event_id] = event_id if round != state[:round] || cycle != state[:tiebreak_cycle]
+          if state[:tiebreak_cycle] > cycle
+            text = _('Tie-break %{number}: one dart each for %{players}.') % {
+              number: state[:tiebreak_cycle], players: state[:tiebreakers].map { |name| participant_name(name) }.join(', ')}
+            history << HistoryEntry.new(key: "tie:#{event_id}", text: text, event_id: event_id, actor: "", kind: :tiebreak)
+          end
           if state[:phase] == :finished
-            winner = state[:winner]
             if players.length == 1
               player = players.first
               history << HistoryEntry.new(
@@ -185,15 +188,14 @@ module GameRoomGames
                 actor: "",
                 kind: :final_scores
               )
-              history << result_history(event_id: event_id, winner: winner)
+              history << result_history(event_id: event_id, winner: state[:winner])
             end
           end
         end
       end
 
-      Replay.new(board: nil, players: players, current_player: state[:current_player], winner: winner,
-        draw: false, accepted_events: accepted, history: history, state: state)
     end
+    private :initial_public_replay_state, :reduce_public_events
 
     def action_for(selection, replay, actor, context: nil)
       return [:finished, nil] if replay.finished?
@@ -270,16 +272,22 @@ module GameRoomGames
         players: replay.players.map { |player| participant_name(player) },
         viewer: player_index(replay.players, viewer), current_player: player_index(replay.players, replay.current_player),
         throw_index: replay.state[:throw_index], round: replay.state[:round], dart: replay.state[:dart],
-        difficulty: active_difficulty(replay.state), scores: replay.players.map { |player| replay.state[:scores][player] },
+        difficulty: GameRoomDarts::Difficulty.for_round(replay.state[:options], replay.state[:round]),
+        scores: replay.players.map { |player| replay.state[:scores][player] },
         active: active, finished: false,
         training: replay.state[:options]['mode'] == 'training')
     end
 
     def throw_prompt_text(replay)
+      return _('Your turn.') if replay.state[:phase] == :tiebreak
       _('Round %{round} throw %{dart}') % {round: replay.state[:round], dart: replay.state[:dart]}
     end
 
     def throw_status_text(replay)
+      if replay.state[:phase] == :tiebreak
+        return _('Tie-break %{number}. %{player} to throw.') % {
+          number: replay.state[:tiebreak_cycle], player: participant_name(replay.current_player)}
+      end
       _('Round %{round} throw %{dart} player %{player}') % {
         round: replay.state[:round], dart: replay.state[:dart], player: participant_name(replay.current_player)
       }
@@ -344,7 +352,7 @@ module GameRoomGames
 
     def initial_state(players, options, owner)
       {
-        options: options, owner: owner, phase: :opening, seed: nil,
+        players: players, options: options, owner: owner, phase: :opening, seed: nil,
         round: 1, dart: 1, throw_index: 0, current_player: nil,
         player_index: 0, scores: players.to_h { |player| [player, 0] },
         throws: players.to_h { |player| [player, []] }, tiebreakers: [],
@@ -369,7 +377,7 @@ module GameRoomGames
       maximum_radius = {
         'easy'=>620, 'normal'=>470, 'hard'=>340,
         'expert'=>270, 'master'=>200, 'legendary'=>150
-      }.fetch(active_difficulty(replay.state))
+      }.fetch(GameRoomDarts::Difficulty.for_round(replay.state[:options], replay.state[:round]))
       radius = ((values[0] - 1) / 999.0)**1.7 * maximum_radius
       angle = (values[1] - 1) / 1_000.0 * Math::PI * 2
       limit = replay.state[:options]['time_limit'].to_i
@@ -382,15 +390,6 @@ module GameRoomGames
 
     def encode_throw(index, x, y, time_ms, automatic)
       [index, x, y, time_ms, automatic ? 'a' : 'm'].join(':')
-    end
-
-    def active_difficulty(state)
-      return state[:options]['difficulty'] unless state[:options]['progressive']
-      rounds = state[:options]['rounds'].to_i
-      progress = (state[:round].to_i - 1).to_f / [rounds, 1].max
-      return 'easy' if progress < 1.0 / 3
-      return 'normal' if progress < 2.0 / 3
-      'hard'
     end
 
     def advance_after_throw(state, players)

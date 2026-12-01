@@ -23,7 +23,7 @@ module GameRoomStatistics
       @synchronize_clock, @monotonic = synchronize_clock, monotonic
       @enabled, @closed = enabled, false
       @seen, @staged, @enqueue_mutex, @flush_mutex = {}, {}, Mutex.new, Mutex.new
-      @pending_visits = []
+      @undated_activity = {}
       @queue = queue || Queue.new(storage: storage, user: @user, before_write: -> { check_context!(@flush_token) })
       @store = store || Store.new(app_uuid: program.respond_to?(:server_app_uuid) ? program.server_app_uuid : program.class.server_app_uuid,
         user: @user, current_user: current_user)
@@ -32,15 +32,7 @@ module GameRoomStatistics
     end
 
     def visit
-      return enqueue({"kind" => "visit", "day_key" => day_key(@clock.call)}) if @clock_ready.call
-      check_context!
-      @enqueue_mutex.synchronize do
-        check_context!
-        raise QueueFull, "Statistics visit queue is full" if @pending_visits.length >= Queue::MAX_PENDING
-        @pending_visits << @monotonic.call
-      end
-      @trigger&.call
-      true
+      observe_day({"kind" => "visit"})
     rescue StandardError => error
       failed(error)
     end
@@ -59,20 +51,16 @@ module GameRoomStatistics
       metadata = session["__statistics"]
       finished = replay && replay.finished?
       epoch = completion_epoch(replay) if finished && !session["__aborted"]
-      if replay && !session["__aborted"] && human_viewer?(session, viewer, participants)
-        today = day_key(@clock.call)
-        if !finished || (epoch && day_key(epoch) == today)
-          mode = if Identity.valid?(metadata, require_started_at: true)
-            metadata["mode"]
-          else
-            legacy_mode(session, participants)
-          end
-          added = enqueue({"kind" => "player", "game" => game_id, "day_key" => today,
-            "mode" => mode}) || added
-        end
-      end
-      if Identity.valid?(metadata, require_started_at: true) && epoch
+      tracked = Identity.valid?(metadata, require_started_at: true)
+      # Match receipts already carry server timestamps; a missing clock sample
+      # for the viewer must never discard the last observation of a finish.
+      if tracked && epoch
         added = enqueue(match_payload("completed", metadata, game_id, epoch)) || added
+      end
+      if replay && !session["__aborted"] && (!finished || epoch) && human_viewer?(session, viewer, participants)
+        mode = tracked ? metadata["mode"] : legacy_mode(session, participants)
+        added = observe_day({"kind" => "player", "game" => game_id, "mode" => mode},
+          required_day: epoch && day_key(epoch)) || added
       end
       added
     rescue StandardError => error
@@ -105,7 +93,7 @@ module GameRoomStatistics
       full = false
       begin
         persist_staged(token)
-        if resolve_visits(token, upload: upload)
+        if resolve_activity(token, upload: upload)
           persist_staged(token)
         end
       rescue QueueFull
@@ -155,21 +143,44 @@ module GameRoomStatistics
       raise
     end
 
-    # Cold UI entry records only monotonic instants. Resolve them in the worker
-    # after synchronization; a delayed response across midnight keeps the day
-    # of the visit, not the day of upload. Never perform HTTP during backoff.
-    def resolve_visits(token, upload:)
-      visits = @enqueue_mutex.synchronize { @pending_visits.first(50) }
-      return false if visits.empty? || (!upload && !@clock_ready.call)
+    def observe_day(payload, required_day: nil)
+      if @clock_ready.call
+        day = day_key(@clock.call)
+        return false if required_day && required_day != day
+        return enqueue(payload.merge("day_key" => day))
+      end
+      # At most one local midnight fits in an hour. Its first and last actual
+      # observations suffice, even for thousands of callbacks before sync.
+      fresh = @enqueue_mutex.synchronize do
+        check_context!
+        instant = @monotonic.call
+        key = [(instant / 3600).floor, payload.transform_values { |v| v.dup.freeze }.freeze, required_day]
+        previous = @undated_activity[key]
+        raise QueueFull, "Statistics activity queue is full" if !previous && @undated_activity.size >= Queue::MAX_PENDING
+        @undated_activity[key] = [previous ? previous.first : instant, instant]
+        !previous
+      end
+      @trigger&.call if fresh
+      fresh
+    end
+
+    # Resolve using the synchronized clock at the time of observation, not the
+    # day of upload. Never perform HTTP during backoff or in a UI callback.
+    def resolve_activity(token, upload:)
+      pending = @enqueue_mutex.synchronize { @undated_activity.first(50) }
+      return false if pending.empty? || (!upload && !@clock_ready.call)
       check_context!(token)
       @synchronize_clock.call unless @clock_ready.call
       check_context!(token)
       raise GameRoomNetworkErrors::ClockUnavailable, "Statistics clock is not synchronized" unless @clock_ready.call
       epoch, elapsed = @clock.call, @monotonic.call
-      visits.each do |instant|
+      pending.each do |key, instants|
         check_context!(token)
-        enqueue({"kind" => "visit", "day_key" => day_key(epoch - (elapsed - instant))}, notify: false)
-        @enqueue_mutex.synchronize { @pending_visits.shift }
+        _, payload, required_day = key
+        instants.map { |instant| day_key(epoch - (elapsed - instant)) }.uniq.each do |day|
+          enqueue(payload.merge("day_key" => day), notify: false) if !required_day || required_day == day
+        end
+        @enqueue_mutex.synchronize { @undated_activity.delete(key) if @undated_activity[key].equal?(instants) }
       end
       true
     end
@@ -206,7 +217,7 @@ module GameRoomStatistics
     end
 
     def staged?
-      @enqueue_mutex.synchronize { !@staged.empty? || !@pending_visits.empty? }
+      @enqueue_mutex.synchronize { !@staged.empty? || !@undated_activity.empty? }
     end
 
     def completion_epoch(replay)

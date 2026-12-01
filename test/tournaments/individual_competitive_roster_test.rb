@@ -1,7 +1,7 @@
 require_relative '../support/tournament_local_execution_plan'
 require_relative '../../lib/tournaments/local_execution_plan_backend'
 include TournamentLocalExecutionPlanSupport
-with_fixture(game: 'categories', names: %w[Alpha Beta], game_options: {'judge_mode' => 'master'}) do |fixture|
+with_fixture(game: 'categories', names: %w[Alpha Beta], game_options: {'judge_mode' => 'master'}, historical_publication:true) do |fixture|
   backend = fixture.backend
   error = assert_raises(T::Publication::Invalid) do
     backend.preview(publication_ref: fixture.reference, base_seats: fixture.base, intent_id: 'judge-modern')
@@ -18,7 +18,7 @@ future = Class.new(GameRoomGames::TicTacToe) do
   def id; 'future_with_judge'; end
   def tournament_competitive_roster?(player_count:, options: {}); false; end
 end
-with_fixture(game: 'future_with_judge', registry: GameRoomGames::Registry.new([future]), names: %w[Alpha Beta]) do |fixture|
+with_fixture(game: 'future_with_judge', registry: GameRoomGames::Registry.new([future]), names: %w[Alpha Beta], historical_publication:true) do |fixture|
   error = assert_raises(T::Publication::Invalid) do
     fixture.backend.preview(publication_ref: fixture.reference, base_seats: fixture.base, intent_id: 'future-judge')
   end

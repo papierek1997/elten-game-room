@@ -56,13 +56,13 @@ Dir.mktmpdir('game-selection-preferences-') do |directory|
       assert(result['widget_enabled'] == false && result['announce_player_joined'] == false,
         'normalization reenabled a disabled widget or announcement')
       assert(GameRoomPreferences.widget_enabled?(loaded, ids) == false, 'widget consumer lost disabled setting')
-      assert(!GameRoomPreferences.lobby_announcement_enabled?(loaded, :joined, 'uno', ids),
+      assert(!app.send(:lobby_announcement_enabled?, :joined, 'uno', result),
         'lobby consumer ignored disabled announcement')
       if key == 'widget_games'
         assert(GameRoomPreferences.widget_game_enabled?(loaded, 'uno', ids) == expected.include?('uno'),
           'widget consumer disagreed with normalized selection')
       else
-        assert(GameRoomPreferences.lobby_announcement_enabled?(loaded, :created, 'uno', ids) == expected.include?('uno'),
+        assert(app.send(:lobby_announcement_enabled?, :created, 'uno', result) == expected.include?('uno'),
           'lobby consumer disagreed with normalized selection')
       end
     end

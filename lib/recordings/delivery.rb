@@ -49,7 +49,8 @@ module GameRoomRecordings
     def send_file(name,recipient:,token:nil)
       check=-> { @library.check! }
       client=RequestClient.new(@client,token,check)
-      bytes=@library.read(name)
+      metadata=nil
+      bytes=@library.read(name) { |value| metadata=value }
       digest=Digest::SHA256.hexdigest(bytes)
       raise Invalid,'Invalid recording recipient' unless recipient.is_a?(String) && /\A[^\s\x00\r\n\/\\]{1,64}\z/.match?(recipient)
       key=Digest::SHA256.hexdigest([recipient.downcase,digest].join("\0"))
@@ -81,7 +82,7 @@ module GameRoomRecordings
             Zip::File.open(path,create:true) { |zip| zip.get_output_stream('recording'+File.extname(name)) { |io| io.write(bytes) } }
           end
           raise UserMessage,_('This replay is too large to send as a message attachment. Export the file to share it another way.') if File.size(path)>MAX_ATTACHMENT
-          message=body(state,name)
+          message=body(state,metadata)
           @library.check!
           # Upload/preparation failures are retryable. Only crossing the native
           # message POST makes delivery uncertain and must be journalled first.
@@ -93,7 +94,7 @@ module GameRoomRecordings
           @library.write_delivery(key,state)
         end
       end
-      removed=remove_sender_copy(client,state)
+      removed=remove_sender_copy(client,state,key)
       state['cleanup_pending']=!removed
       @library.write_delivery(key,state)
       {sent:true,removed:removed}
@@ -103,10 +104,19 @@ module GameRoomRecordings
       client=RequestClient.new(@client,token,-> { @library.check! })
       result=@messages.search_messages(client,MARKER)
       raise Unavailable,'Recording message list unavailable' unless result.respond_to?(:messages)
-      result.messages.filter_map do |message|
-        next unless message.receiver.to_s.casecmp?(@library.account) && !message.sender.to_s.casecmp?(@library.account)
-        reference(message)
-      end.sort_by { |row| [-row['date'],row['message_id']] }
+      known, own = [], []
+      result.messages.each do |message|
+        ref=reference(message)
+        next unless ref
+        if message.receiver.to_s.casecmp?(@library.account)
+          known << ref
+        elsif message.receiver.to_s.empty? && message.sender.to_s.casecmp?(@library.account)
+          # Native global search leaves the addressee of ALL outgoing mail
+          # empty. Only accept such a row from our own self-conversation.
+          own << ref
+        end
+      end
+      (known + self_addressed(client, own)).uniq.sort_by { |row| [-row['date'],row['message_id']] }
     end
 
     def receive(ref,token:nil)
@@ -141,15 +151,15 @@ module GameRoomRecordings
       raise Invalid,'Invalid replay delivery journal' unless state['version']==1 && Document::UUID.match?(state['id'].to_s) &&
         state['recipient'].to_s.casecmp?(recipient) && state['sha256']==digest &&
         %w[.json .txt .json.zip .txt.zip].include?(state['extension']) &&
-        %w[prepared attempted sent].include?(state['status']) && [true,false].include?(state['cleanup_pending'])
+        %w[prepared attempted sent].include?(state['status']) && [true,false].include?(state['cleanup_pending']) &&
+        (!state.key?('deleting_copy') || state['deleting_copy'] == true)
     end
 
     def subject(state); "#{SUBJECT} [#{state.fetch('id')}]"; end
     def filename(state); "power-games-recording-#{state.fetch('id')}#{state.fetch('extension')}"; end
 
-    def body(state,name)
-      row=@library.list.find { |entry| entry['filename']==name }
-      [row && row['title'],row && row['players'].join(', '),
+    def body(state,metadata)
+      [metadata.fetch('title'),metadata.fetch('players').join(', '),
         GameRoomContent.utf8(_('Open Power Games, then Saved games, Histories and replays, and Import from messages.')),
         "#{MARKER} #{state['id']}","File-SHA256: #{state['sha256']}"].compact.join("\r\n")
     end
@@ -166,12 +176,37 @@ module GameRoomRecordings
         'date'=>message.date.to_i,'description'=>message.text.to_s.lines.first.to_s.strip[0,512]}
     end
 
-    def fresh_message(client,ref)
-      rows=@messages.messages(client,user:ref.fetch('sender'),subject:ref.fetch('subject'),limit:20)
+    def scoped_messages(client,user:,subject:,limit:)
+      rows=@messages.messages(client,user:user,subject:subject,limit:limit)
       raise Unavailable,'Recording message unavailable' unless rows.respond_to?(:messages)
-      found=rows.messages.find { |message| message.id.to_i==ref['message_id'] && message.receiver.to_s.casecmp?(@library.account) && reference(message)==ref }
-      raise Unavailable,'The recording message has changed or was removed' unless found
-      found
+      rows
+    end
+
+    def received_match(client,ref)
+      scoped_messages(client,user:ref.fetch('sender'),subject:ref.fetch('subject'),limit:20).messages.find do |message|
+        message.id.to_i==ref['message_id'] && message.receiver.to_s.casecmp?(@library.account) && reference(message)==ref
+      end
+    end
+
+    def self_addressed(client,refs)
+      return refs if refs.empty?
+      return refs.select { |ref| received_match(client,ref) } if refs.one?
+      # For a page of self-replays fetch their conversation once, not once per
+      # attachment. An older item outside this page still gets an exact check.
+      page=scoped_messages(client,user:@library.account,subject:nil,limit:50)
+      by_id=page.messages.to_h { |message| [message.id.to_i,message] }
+      oldest=page.messages.map { |m| m.date.to_i }.min
+      refs.select do |ref|
+        if (row=by_id[ref['message_id']])
+          row.receiver.to_s.casecmp?(@library.account) && reference(row)==ref
+        else
+          page.more && (!oldest || ref['date']<=oldest) && received_match(client,ref)
+        end
+      end
+    end
+
+    def fresh_message(client,ref)
+      received_match(client,ref) || raise(Unavailable,'The recording message has changed or was removed')
     end
 
     def matching_messages(client,state)
@@ -185,10 +220,18 @@ module GameRoomRecordings
       end
     end
 
-    def remove_sender_copy(client,state)
+    def remove_sender_copy(client,state,key)
       return true if state['recipient'].casecmp?(@library.account)
-      matching_messages(client,state).each { |message| @messages.delete_message(client,message.id) }
-      true
+      matches=matching_messages(client,state)
+      # A confirmed send need not be visible in the conversation immediately.
+      # Absence only confirms removal when we previously saw our exact copy
+      # and started deleting it. A retry in either interval must not resend.
+      return state['deleting_copy'] == true if matches.empty?
+      unless state['deleting_copy']
+        state['deleting_copy']=true
+        @library.write_delivery(key,state)
+      end
+      matches.all? { |message| @messages.delete_message(client,message.id) == true }
     rescue StandardError=>error
       Log.warning("Power Games sent replay cleanup failed: #{error.class}: #{error.message}") if defined?(Log)
       false

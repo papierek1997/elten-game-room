@@ -11,7 +11,7 @@
           "es": "En Tren mexicano, de dos a ocho jugadores añaden fichas de dominó a varias cadenas llamadas trenes. Intenta vaciar tu mano cuanto antes: las fichas que te queden al terminar la ronda dan puntos de penalización."
         },
         {
-          "es": "La partida continúa por rondas. Quien acumula al menos cien puntos queda eliminado; gana la última persona que siga jugando."
+          "es": "La partida continúa por rondas. Quedas fuera cuando alcanzas el límite de puntos acordado (100 por defecto). Gana la última persona que siga jugando."
         }
       ]
     },
@@ -163,7 +163,7 @@
           "es": "- El 0–0 vale siempre diez puntos."
         },
         {
-          "es": "Tras el recuento quedan eliminados quienes tengan al menos cien puntos. Gana el último jugador que permanezca. Si todos los restantes alcanzan el límite a la vez, gana quien tenga menos puntos; si varias personas comparten esa puntuación, comparten la victoria. S consulta los resultados."
+          "es": "Tras el recuento quedan eliminados quienes hayan alcanzado el límite de puntos. Gana el último jugador que permanezca. Si todos los restantes alcanzan el límite a la vez, gana quien tenga menos puntos; si varias personas comparten esa puntuación, comparten la victoria. S consulta los resultados."
         }
       ]
     },

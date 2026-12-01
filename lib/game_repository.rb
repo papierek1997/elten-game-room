@@ -20,7 +20,6 @@ class GameRepository
   MAX_PLAYERS_JSON_LENGTH = 2_560
 
   def initialize(program, transport: nil, server_tables: nil)
-    @program = program
     @transport = transport || GameRoomTransport.new(program)
     @bot_turn_mutex = Mutex.new
     @bot_turn_controllers = {}
@@ -165,14 +164,22 @@ class GameRepository
   end
 
   def events_revision(events)
+    return [events.size, events.last_id] if native_event_log?(events)
     ids = events.to_a.map { |event| event_id(event) }
     [ids.length, ids.max.to_i]
   end
 
-  def confirmed_event_ids(session)
+  def confirmed_event_ids(session, only: nil, after: nil)
     # Native entries are already persisted; an uncertain write is reconciled
     # by the store before this prefix can confirm a bot's move.
-    events_for(session, read_only: true).map { |event| event_id(event) }.select(&:positive?)
+    rows = events_for(session, read_only: true)
+    if native_event_log?(rows)
+      return only.select { |id| rows.row_for(id) } if only
+      rows = rows.rows_after(after) if after
+    end
+    ids = rows.map { |event| event_id(event) }.select(&:positive?)
+    return only & ids if only
+    after ? ids.select { |id| id > after } : ids
   end
 
   # Only the native repository opts into reuse of a deeply sealed input prefix.
@@ -191,6 +198,7 @@ class GameRepository
   end
 
   def next_sequence(session, accepted_events)
+    return accepted_events.next_sequence.to_i if native_event_log?(accepted_events)
     accepted_events.to_a.map { |event| event["sequence"].to_i + 1 }.max.to_i
   end
 
@@ -267,6 +275,13 @@ class GameRepository
     row_id(row)
   end
 
+  # Third-party/local adapters can override how IDs are read. Only the exact
+  # native interpretation may use the ID index minted by the projection.
+  def native_event_log?(rows)
+    rows.is_a?(GameRoomSnapshot::EventLog) && rows.frozen? && rows.indexed &&
+      method(:event_id).unbind == NATIVE_EVENT_ID && method(:row_id).unbind == NATIVE_ROW_ID
+  end
+
   private
 
   def event_players(session, event)
@@ -337,6 +352,9 @@ class GameRepository
 
     (row["__id"] || row["id"]).to_i
   end
+  NATIVE_EVENT_ID = instance_method(:event_id)
+  NATIVE_ROW_ID = instance_method(:row_id)
+  private_constant :NATIVE_EVENT_ID, :NATIVE_ROW_ID
 
   def insertion_user(row, fallback_key)
     user = row["__insertion_user"].to_s

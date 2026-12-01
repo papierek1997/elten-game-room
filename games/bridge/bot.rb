@@ -18,11 +18,21 @@ module GameRoomGames
         values.find { |action| action["call"] == call }
       else
         legal = values.map { |action| action["card"] }
-        fallback = Play.new(observation).card(legal)
-        card = BridgePlayPlanner.new(observation).choose(legal, fallback)
+        card = self.class.play_card(legal, observation)
         values.find { |action| action["card"] == card }
       end
       choice || values.find { |action| action["call"] == R::PASS } || values.first
+    end
+
+    def self.play_card(legal, view, planner: true)
+      return legal.first if legal.size <= 1
+      contract = view['contract']
+      if contract && view['played'].to_a.empty? && view['trick'].to_a.empty? && view['seat_to_play'] == view['seat']
+        lead = R.setting_grand_lead(legal, contract['level'], contract['strain'], contract['declarer'], view['seat'])
+        return lead if lead
+      end
+      heuristic = Play.new(view).card(legal)
+      planner ? BridgePlayPlanner.new(view).choose(legal, heuristic) : heuristic
     end
 
     class Play

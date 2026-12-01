@@ -30,6 +30,9 @@ module GameRoomTournaments
       @owner=Data.account(user.call).downcase
       @lock=Mutex.new
       @pending,@deadlines={}, {}
+      @due={}
+      @next_deadline=nil
+      @prefer_timed=false
       @view_revisions,@view_values={},{}
       @observed_references={}
       @view_sequence=0
@@ -88,20 +91,7 @@ module GameRoomTournaments
       return if @closed
       if (done=@worker.take)
         value,error=done
-        if !error && value && @active_job && @active_job.first!=:directory
-          visible=value.slice('completed','directory','results','blocked','blocked_details','overview')
-          reference=@active_job.first
-          @lock.synchronize do
-            if !visible.empty? && @view_values[reference]!=visible
-              @view_values[reference]=Data.freeze_tree(Data.copy(visible,max_bytes:2_097_152,max_nodes:131_072,max_depth:18))
-              @view_revisions[reference]=(@view_sequence+=1)
-              while @view_values.size>LIMIT
-                oldest=@view_values.shift.first
-                @view_revisions.delete(oldest)
-              end
-            end
-          end
-        end
+        remember_presentation(@active_job.first,value) if !error && value && @active_job && @active_job.first!=:directory
         missing=error.is_a?(Publication::Invalid) && error.code==:missing_publication
         if @active_job && @active_job.first!=:directory && ((!error && value) || missing)
           @lock.synchronize do
@@ -130,17 +120,23 @@ module GameRoomTournaments
         @active_job=nil
         @lock.synchronize{@bootstrap=true} if error.is_a?(GameRoomNetworkErrors::ClockUnavailable)
         if value && value['deadlines']
-          @lock.synchronize{value['deadlines'].each{|ref,time|@deadlines[ref]=time}}
+          @lock.synchronize{value['deadlines'].each{|ref,time|set_deadline(ref,time)}}
         end
       end
       return if @worker.busy?
       return if @clock.call<@retry_at
       job=@lock.synchronize do
         now=@clock.call
-        @deadlines.delete_if do |reference,time|
-          due=time<=now
-          @pending[reference] ||= {broadcast:false,sender:nil,timed:true} if due
-          due
+        if @next_deadline && @next_deadline<=now
+          @next_deadline=nil
+          @deadlines.delete_if do |reference,time|
+            if time<=now
+              @due[reference]=true
+            elsif !@next_deadline || time<@next_deadline
+              @next_deadline=time
+            end
+            time<=now
+          end
         end
         if @retry_job
           retry_job=@retry_job
@@ -149,8 +145,15 @@ module GameRoomTournaments
         elsif @bootstrap
           @bootstrap=false
           [:directory,nil]
+        elsif !@due.empty? && (@prefer_timed || @pending.empty?)
+          ref=@due.shift.first
+          @prefer_timed=false
+          [ref,@pending.delete(ref) || {broadcast:false,sender:nil,timed:true}]
         elsif !@pending.empty?
-          @pending.shift
+          ref,change=@pending.shift
+          @due.delete(ref)
+          @prefer_timed=true
+          [ref,change]
         end
       end
       return unless job
@@ -166,8 +169,22 @@ module GameRoomTournaments
     end
 
     def close
-      @lock.synchronize{@closed=true;@pending.clear;@deadlines.clear;@view_revisions.clear;@view_values.clear;@observed_references.clear;@active_job=@retry_job=nil;@bootstrap=false}
+      @lock.synchronize{@closed=true;@pending.clear;@due.clear;@deadlines.clear;@view_revisions.clear;@view_values.clear;@observed_references.clear;@active_job=@retry_job=nil;@bootstrap=false}
       @worker.close
+    end
+
+    private def remember_presentation(reference,value)
+      visible=value.slice('completed','directory','results','blocked','blocked_details','overview')
+      return if visible.empty?
+      @lock.synchronize do
+        return if @view_values[reference]==visible
+        @view_values[reference]=Data.freeze_tree(Data.copy(visible,max_bytes:2_097_152,max_nodes:131_072,max_depth:18))
+        @view_revisions[reference]=(@view_sequence+=1)
+        while @view_values.size>LIMIT
+          oldest=@view_values.shift.first
+          @view_revisions.delete(oldest)
+        end
+      end
     end
 
     # Public for deterministic integration tests; runtime calls it only on the
@@ -183,8 +200,9 @@ module GameRoomTournaments
       # Only a successfully authenticated observation supersedes the previous
       # timer. Cancelled, started or no-longer-scheduled publications must not
       # retain a stale future wake; failed/unauthorized reads never reach here.
-      @lock.synchronize{@deadlines.delete(reference)}
+      @lock.synchronize{@deadlines.delete(reference);@due.delete(reference)}
       if !row || !TournamentTiming.started?(row,@clock.call)
+        forget_announcements(reference) unless row
         deadline=row && TournamentLifecycle.next_change(row,now:@clock.call)
         schedule(reference,deadline-@clock.call) if deadline
         return visible
@@ -209,7 +227,6 @@ module GameRoomTournaments
         @lock.synchronize{@deadlines.delete(reference)}
         if reference['author']==@owner && !@finished_references.key?(reference)
           @finished.call(reference)
-          @finished_references.shift if @finished_references.size>=LIMIT
           @finished_references[reference]=true
         end
         return visible.merge('completed'=>true)
@@ -219,13 +236,11 @@ module GameRoomTournaments
           key=[reference,transition['phase_id']]
           next if @announced_phases.key?(key)
           @phase_finished.call(reference,transition['phase_id'])
-          @announced_phases.shift if @announced_phases.size>=LIMIT
           @announced_phases[key]=true
         end
       end
       if reference['author']==@owner && !@started_references.key?(reference)
         @started.call(reference)
-        @started_references.shift if @started_references.size>=LIMIT
         @started_references[reference]=true
       end
       visible
@@ -245,7 +260,6 @@ module GameRoomTournaments
         key=[reference,change['key'],change['index']]
         next if @announced_partners.key?(key)
         @partners_changed.call(reference,change)
-        @announced_partners.shift if @announced_partners.size>=512
         @announced_partners[key]=true
       end
       if broadcast
@@ -263,19 +277,43 @@ module GameRoomTournaments
     def directory
       data=@workspace.directory_on_worker
       now=@clock.call
+      memberships=data.fetch('members').each_with_object({}){|person,ids|ids[person['tournament_id']]=true if person['account']==@owner}
+      present={}
       refs=data.fetch('announcements').filter_map do |row|
-        member=data.fetch('members').any?{|person|person['tournament_id']==row['__id'] && person['account']==@owner}
-        next unless member || row['__insertion_user'].downcase==@owner
+        next unless memberships[row['__id']] || row['__insertion_user'].downcase==@owner
+        reference=self.class.reference({'author'=>row['__insertion_user'],'publication_key'=>row['publication_key']})
+        present[reference]=true
         start=TournamentTiming.starts_at(row)
         next unless start
         next if !TournamentTiming.optional?(row) && TournamentLifecycle.ending_at(row)<=now
-        [self.class.reference({'author'=>row['__insertion_user'],'publication_key'=>row['publication_key']}),[start,now].max]
+        [reference,[start,now].max]
       end
-      {'deadlines'=>refs.first(LIMIT)}
+      # Prune by the authenticated directory, not by an unrelated view-cache
+      # capacity. Rotating 65 active tournaments must not replay all notices.
+      @started_references.keep_if{|ref,_|present[ref]}
+      @finished_references.keep_if{|ref,_|present[ref]}
+      @announced_phases.keep_if{|(ref,_),_|present[ref]}
+      @announced_partners.keep_if{|(ref,*),_|present[ref]}
+      {'deadlines'=>refs}
+    end
+
+    def forget_announcements(reference)
+      @started_references.delete(reference)
+      @finished_references.delete(reference)
+      @announced_phases.delete_if{|(ref,_),_|ref==reference}
+      @announced_partners.delete_if{|(ref,*),_|ref==reference}
     end
 
     def schedule(reference,seconds)
-      @lock.synchronize{@deadlines[reference]=@clock.call+seconds unless @closed}
+      @lock.synchronize{set_deadline(reference,@clock.call+seconds) unless @closed}
+    end
+
+    # Called under @lock. Untrusted peer wakes have a separate, bounded
+    # queue; no admitted tournament loses its scheduled start to that limit.
+    private def set_deadline(reference,time)
+      @due.delete(reference)
+      @deadlines[reference]=time
+      @next_deadline=time if !@next_deadline || time<@next_deadline
     end
 
     def check!

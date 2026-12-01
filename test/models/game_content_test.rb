@@ -112,6 +112,31 @@ lazy = registry.register_pack(
   )
 )
 assert(loader_calls == 0 && !lazy.verified?, "a lazy pack loaded during registration")
+looked_at = []
+work = TracePoint.new(:call) do |call|
+  looked_at << call.self if call.defined_class == GameRoomContent::Pack && call.method_id == :supports?
+end
+work.enable do
+  assert(registry.pack_for(game_id: "words", kind: :words, set_id: lazy.set_id, language_id: "en").equal?(lazy),
+    "direct lookup returned another set or language")
+  assert(registry.pack_for(game_id: "quiz", kind: :words, set_id: lazy.set_id, language_id: "en").nil?, "cross-game pack exposed")
+  assert(registry.pack_for(game_id: "words", kind: :quiz, set_id: lazy.set_id, language_id: "en").nil?, "wrong kind exposed")
+  assert(registry.pack_for(game_id: "words", kind: nil, set_id: lazy.set_id, language_id: "fr").nil?, "missing variant silently fell back")
+end
+assert(looked_at.uniq == [lazy], "exact lookup scanned unrelated packs")
+assert(loader_calls.zero?, "finding metadata unexpectedly loaded the dictionary")
+assert(registry.pack_set(lazy.set_id).equal?(registry.pack_set(lazy.set_id)), "unchanged catalogs rebuilt the set")
+old_token = registry.cache_token
+broken = GameRoomContent::Pack.new(id: 'words.bad.pl', set_id: lazy.set_id, kind: :words, language_id: 'pl-PL',
+  version: 1, title: 'Different title', game_ids: ['words'], data: lazy_data)
+begin
+  registry.register_pack(broken)
+  raise 'an incompatible translation of a set was admitted'
+rescue ArgumentError => error
+  assert(error.message.include?('matching metadata'), 'incorrect validation failure')
+end
+assert(registry.cache_token.equal?(old_token) && registry.pack(broken.id).nil? &&
+  registry.pack_set(lazy.set_id).language_ids == ['en'], "failed registration changed the published catalog")
 assert(lazy.data["words"] == ["cat", "dog"], "a lazy pack returned invalid data")
 assert(loader_calls == 1 && lazy.verified?, "a lazy pack was not cached after verification")
 lazy.data

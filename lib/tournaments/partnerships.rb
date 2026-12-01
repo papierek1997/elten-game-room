@@ -47,6 +47,12 @@ module GameRoomTournaments
       Digest::SHA256.hexdigest(JSON.generate([@active.sort, @links.sort]))
     end
 
+    def active_count; @active.size; end
+    def active?(account); @active.key?(account); end
+    def enrollments(times)
+      @active.map { |account, id| {'account'=>account, 'joined_at'=>times.fetch(id)} }
+    end
+
     def self.choice_generation(state, account, partner)
       people = [account, partner].compact.uniq.sort
       values = people.map do |person|

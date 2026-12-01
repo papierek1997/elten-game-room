@@ -76,9 +76,30 @@ module BilliardsVariantsNativeTest
     replay.state[:breaking], replay.state[:hand] = false, nil
     replay.state[:balls] = [B::Ball.new(id: 0, x: 1.4, y: 0.8), B::Ball.new(id: 1, x: 0.8, y: 0.8)]
     surface, form = attach(pyramid, replay)
+    list = surface.fields.fetch(1)
+    selected = surface.state['selected']
     choices(driver, [2, 1])
     surface.handle_command('match_options')
     assert_equal(1, surface.state['cue'])
+    assert(list.options.first.start_with?('Ball 1,'), 'Ball list kept the old cue and distances')
+    assert_equal(selected, surface.state['selected'], 'Changing the cue changed the selected ball')
+    driver.dialog = ->(dialog) do
+      assert_equal(list.options, dialog.fields.first.text.lines.map(&:chomp), 'Overview disagrees with the playfield')
+      dialog.cancel_button.press
+    end
+    surface.handle_command('overview')
+    list.options.each_with_index do |label, i|
+      list.index = i; list.trigger(:move)
+      SpeechOutput.reset; list.trigger(:select)
+      assert_equal(label, SpeechOutput.calls.last.first, 'A list entry read another ball')
+    end
+    surface.handle_command('clock')
+    driver.dialog = ->(dialog) do
+      assert_equal(list.options, dialog.fields.first.text.lines.map(&:chomp), 'Clock notation left stale list entries')
+      dialog.cancel_button.press
+    end
+    surface.handle_command('overview')
+    surface.handle_command('clock')
     assert_equal(0, form.index)
     surface.on_action { raise 'A prediction wrote a move' }
     SpeechOutput.reset
@@ -87,6 +108,16 @@ module BilliardsVariantsNativeTest
     assert(SpeechOutput.calls.last.first.start_with?('Ball 0, coloured:'), 'Comma ignored the selected Pyramid cue')
     assert_equal(0, form.index)
     assert_equal([], pyramid.events)
+    %w[carom one_cushion three_cushion eight english].each do |discipline|
+      match = BilliardsFixture::Match.new(players: %w[Alice Bob], options: {'discipline'=>discipline})
+      play = match.replay
+      shots = match.game.custom_game_shortcuts(play, play.current_player)
+      keys = shots.map { |s| [s.key.to_s, s.modifiers] }
+      has_pockets = %w[eight english].include?(discipline)
+      assert_equal(has_pockets, keys.include?(['j', []]), "Target pocket offered on #{discipline}")
+      assert_equal(has_pockets, keys.include?(['a', [:shift]]), "Pocket aiming offered on #{discipline}")
+      assert(keys.include?(['a', []]) && keys.include?(['v', []]), 'Basic aiming or cushions were lost')
+    end
     puts 'New billiards native controls: P bank route and cancellation, Space with wire3, ten-ball push-out, M for the second English cue, Pyramid cue selection and spoken comma prediction passed.'
   end
 end

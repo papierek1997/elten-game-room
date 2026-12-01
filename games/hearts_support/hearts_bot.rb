@@ -138,6 +138,10 @@ module GameRoomGames
         penalties = HeartsRules.settle(captured)
         totals = @view[:scores].zip(penalties).map(&:sum)
         value = -penalties[@seat] - 0.15 * (totals[@seat] - (totals.each_with_index.reject { |_, seat| seat == @seat }.map(&:first).min))
+        # A match result outweighs any one deal's 26 penalties and the
+        # corresponding change in the lead. Tied leaders keep playing.
+        winner = HeartsRules.match_winner(totals, @view.fetch(:limit))
+        value += winner == @seat ? 52 : -52 if winner
         @forecasts[key] = value
       end
     end

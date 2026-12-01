@@ -41,27 +41,35 @@ module GameRoomDominoTiles
   # those ends unchanged. Mexican Train allows other trains in a double series.
   def playable_count(tiles, ends, limit: 4_096)
     return reachable(tiles,ends) if tiles.size>12
+    decoded = tiles.map { |id| faces(id) }
     memo, nodes = {}, 0
-    solve = lambda do |mask,exposed|
+    solve = lambda do |mask,exposed,remaining|
+      return 0 if remaining.zero?
       key = [mask,exposed]
       return memo[key] if memo.key?(key)
       nodes += 1
       throw :tile_sequence_budget if nodes>limit
       Thread.pass if (nodes % 128).zero?
       best = 0
-      targets = exposed.each_index.to_a
-      tiles.each_with_index do |id,index|
+      decoded.each_with_index do |(a,b),index|
         next if mask[index].zero?
-        targets.each do |target|
-          next unless fits?(id,exposed[target])
+        exposed.each_with_index do |pip,target|
+          # Only the available pips enter this forecast, not the names of the
+          # trains. Equal pips are interchangeable; their multiplicity is not.
+          next if target.positive? && pip == exposed[target-1]
+          next unless pip == a || pip == b
           after = exposed.dup
-          after[target] = other(id,after[target])
-          best = [best,1+solve.call(mask ^ (1 << index),after)].max
+          after[target] = pip == a ? b : a
+          after.sort!
+          candidate = 1 + solve.call(mask ^ (1 << index), after, remaining-1)
+          best = candidate if candidate > best
+          break if best == remaining
         end
+        break if best == remaining
       end
       memo[key] = best
     end
-    exact = catch(:tile_sequence_budget) { solve.call((1 << tiles.size)-1,ends.dup) }
+    exact = catch(:tile_sequence_budget) { solve.call((1 << tiles.size)-1, ends.sort, tiles.size) }
     exact || reachable(tiles,ends)
   end
 

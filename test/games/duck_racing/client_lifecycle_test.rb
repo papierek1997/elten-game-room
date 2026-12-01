@@ -46,11 +46,19 @@ class DuckClientLifecycleTest
     attach
     assert(@client.instance_variable_get(:@trace))
     assert_equal(30_000, @client.instance_variable_get(:@origin_ms))
-    assert_equal(1, @game.loads, 'Entering playing reloaded dictionaries')
+    assert_equal(0, @game.loads, 'Simon should not read question sets')
     advance(30_100)
     assert(@program.events.length.positive?)
     before = @surface.presents
-    10.times { @client.frame }
+    rebuilds = []
+    probe = TracePoint.new(:call) do |event|
+      if event.defined_class == GameRoomDuckRacing::AudioChallenges.singleton_class && event.method_id == :stimulus ||
+          event.defined_class == GameRoomDuckRacing::ChallengeAudio && event.method_id == :normalize_cue
+        rebuilds << event.method_id
+      end
+    end
+    probe.enable(target_thread: Thread.current) { 10.times { @client.frame } }
+    assert_equal([], rebuilds, 'Unchanged frames must not copy or renormalize an already scheduled Simon sequence')
     assert_equal(before, @surface.presents, 'Unchanged frame rewrote the accessible field')
     close
 
@@ -89,7 +97,7 @@ class DuckClientLifecycleTest
     end
     fresh = @client.instance_variable_get(:@trace)
     assert(!fresh.equal?(trace), 'A different draw reused the old attempt')
-    assert_equal(2, @game.loads)
+    assert_equal(0, @game.loads, 'A new guess-number seed must not read the quiz')
     @client.update_table_control({'__players' => %w[Alice Replacement Charlie], '__table_owner' => 'Bob'})
     assert_equal(nil, @client.instance_variable_get(:@trace))
     assert_equal(nil, request)
@@ -97,7 +105,7 @@ class DuckClientLifecycleTest
     replace { |replay| replay.players[1] = 'Replacement' }
     assert(@client.instance_variable_get(:@trace))
     assert(!fresh.equal?(@client.instance_variable_get(:@trace)))
-    assert_equal(3, @game.loads)
+    assert_equal(0, @game.loads, 'Changing seats must not read a question set for guess-number')
     @client.close
     assert(@progress.closed)
     assert_equal({}, @client.context_data)
@@ -146,7 +154,7 @@ class DuckClientLifecycleTest
     @surface.push(:reveal, value: 3)
     advance(800)
     assert_equal(nil, request, 'A third sound was accepted outside the player turn')
-    assert_equal(1, @game.loads)
+    assert_equal(0, @game.loads, 'Sound Memory should not load the quiz')
   ensure
     close
   end
@@ -215,7 +223,7 @@ class DuckClientLifecycleTest
     @program.missing = false
     advance(120)
     assert_equal(nil, request)
-    assert_equal(2, @game.loads)
+    assert_equal(0, @game.loads, 'Neither the memory tail nor the next number needs the quiz')
     close
 
     setup_client('sound_memory')

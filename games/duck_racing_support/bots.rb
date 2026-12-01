@@ -72,7 +72,7 @@ module GameRoomDuckRacing
   # passes it to build_session_game copies, not into durable replay or saves.
   module Bots
     def active_actors(replay)
-      return [] unless replay && !replay.finished? && replay.state[:race]
+      return [] unless replay && !replay.finished? && replay.state[:race] && !replay.state[:unavailable_quiz]
       race, round = replay.state.values_at(:race, :round)
       unless round
         racer = race[:racers].fetch(race[:turn])
@@ -139,7 +139,7 @@ module GameRoomDuckRacing
       kinds = case view[:type]
       when "dice_duel" then ["roll"]
       when "blackjack" then ["hit", "stand"]
-      when "risky_dice" then view[:own][:rolls].empty? ? ["roll"] : ["roll", "save"]
+      when "risky_dice" then view.fetch(:own).fetch(:roll_choices)
       end
       if kinds
         return kinds.map { |kind| base.merge("action" => "input", "input" => {"kind" => kind, "press_id" => press}) }
@@ -225,7 +225,7 @@ module GameRoomDuckRacing
       if round[:private] || round[:attempts] || round[:results]
         compact = !!(round[:results] || round.dig(:private, :compact))
         planned = ChallengeBot.plan(round[:challenge], seat: seat, seed: seed,
-          resources: resources_for(replay.state[:options]), delay_ms: delay_ms, compact: compact)
+          resources: round[:challenge][:kind] == 'quiz' ? resources_for(replay.state[:options]) : {}, delay_ms: delay_ms, compact: compact)
         trace, elapsed = compact ? planned : [planned, planned.fetch('finished_at')]
         preparation = ChallengeEngine::SPEED_TYPES.include?(round[:challenge][:kind]) ? ChallengeEngine::PREPARATION_MS : 0
         preparation = ChallengeEngine::COUNT_DUCKS_PREPARATION_MS if round[:challenge][:kind] == 'count_ducks'

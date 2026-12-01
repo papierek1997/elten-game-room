@@ -156,10 +156,13 @@ module BilliardsPointsPoolTest
     value = normal(state('one_pocket'))
     apply(value, F.result(value, pots: [[1, 2], [2, 5], [3, 1]]), call: 0)
     assert_equal([1, 1], value[:scores])
+    assert_equal(1, value[:ruling][:points])
+    assert_equal([1, 1], value[:ruling][:opponent_award])
     assert_equal(0, value[:turn])
     assert_equal([3], value[:point_pending], 'Non-scoring pot was spotted before the inning ended')
     assert_equal(false, ball(value, 3).on_table?)
     apply(value, F.result(value, first: 4, rails: [4]), call: 0)
+    assert_equal(nil, value[:ruling][:opponent_award])
     assert_equal([], value[:point_pending])
     assert(ball(value, 3).on_table?)
 
@@ -174,6 +177,7 @@ module BilliardsPointsPoolTest
     value[:turn] = 0
     apply(value, F.result(value, pots: [[0, 0], [5, 5]]), call: 0)
     assert_equal([-1, 1], value[:scores], 'Opponent scored on a scratch-only foul')
+    assert_equal(nil, value[:ruling][:opponent_award])
     assert_equal([1, 0], value[:point_owed])
     assert(ball(value, 5).on_table?)
     assert_equal(:kitchen, value[:hand])
@@ -192,6 +196,7 @@ module BilliardsPointsPoolTest
     result.events << {kind: :off, a: 3, t: 0.4}
     apply(value, result, call: 0)
     assert_equal([-1, 1], value[:scores])
+    assert_equal([1, 1], value[:ruling][:opponent_award])
     assert_equal(false, ball(value, 2).on_table?)
     assert(ball(value, 3).on_table?)
 
@@ -272,11 +277,23 @@ module BilliardsPointsPoolTest
     apply(value, F.result(value, rails: [1, 2, 3]), call: 0)
     assert_equal(%w[accept rack_other], value[:choices])
     assert_equal([0, 0], value[:scores], 'An illegal spread itself cost a point')
+    assert_equal(0, value[:ruling][:points], 'A missed spread without another foul reported a point penalty')
     R.choose(value, 'rack_other')
     apply(value, F.result(value, pots: [[1, 0]]), call: 0)
     assert_equal([0, 0], value[:scores], 'A break pot scored as a bank')
     assert_equal(0, value[:turn])
     assert_equal([1], value[:point_pending])
+    %w[bank_short bank_full].each do |discipline|
+      match = BilliardsFixture::Match.new(players: %w[Alice Bob], options: {'discipline'=>discipline,'rack_seed'=>12})
+      before = match.replay
+      action = match.game.legal_actions(before, 'Alice').find { |a| a['action'] == 'shot' }
+      args = action.reject { |key, _| %w[kind action revision].include?(key) }
+      shot = match.submit('shot', args.merge('shot'=>args.fetch('shot').merge('power'=>30)))
+      assert_equal([[-1,0],[1,0],:bank_break], shot.state.values_at(:scores,:point_owed,:decision))
+      assert(shot.history.last.text.include?('Point penalty: 1.'), 'The opening foul cost a point silently')
+      continued = match.submit('choice', {'choice'=>shot.state[:choices].index('accept')})
+      assert(!continued.history.last.text.include?('Point penalty'), 'The opponent was charged the old foul again')
+    end
     value = normal(state('bank_full'))
     apply(value, F.result(value, pots: [[0, 0]]), call: 0)
     assert_equal([-1, 0], value[:scores])

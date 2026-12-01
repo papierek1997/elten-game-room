@@ -167,4 +167,35 @@ end
   assert(program.show_table_screen({'game' => game_id}) == :left, 'Wrapper changed return value')
   assert(program.instance_variable_get(:@question_reports).nil? && steps.empty?, 'Reports not released on exit')
 end
+destination = {'game' => 'uno', '__id' => 29}
+events = []
+failure = false
+program.define_singleton_method(:run_table_screen) do |_row|
+  reports = instance_variable_get(:@question_reports)
+  reports.observe('last quiz session', second)
+  reports.mark('current')
+  raise IOError, 'could not leave' if failure
+  throw(:game_room_table_switch, destination)
+ensure
+  events << :table_closed
+end
+%w[quiz duck_racing].each do |game_id|
+  events.clear
+  steps << ->(form) {
+    events << :review
+    form.fields.first.index = 0
+    form.accept_button.trigger(:press)
+  }
+  switched = catch(:game_room_table_switch) { program.show_table_screen({'game' => game_id}); :lost_destination }
+  assert(switched.equal?(destination) && events == [:table_closed, :review] && steps.empty?,
+    'Accepting an invitation must offer the old bookmarks once, then open the exact invited table')
+end
+failure = true
+begin
+  program.show_table_screen({'game' => 'quiz'})
+  raise 'Lost table error'
+rescue IOError => error
+  assert(error.message == 'could not leave' && program.instance_variable_get(:@question_reports).nil?,
+    'An unrelated error must not open the report interaction')
+end
 puts "PASS ephemeral Quiz reports, native form and message retry/cleanup: #{$assertions} checks"

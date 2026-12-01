@@ -24,7 +24,9 @@ module GameRoomRealtime
     end
 
     def required_members_present?
-      connected? && missing_required(required_names, event_targets).empty?
+      return false unless connected?
+      targets = event_targets
+      missing_required(required_names(targets), targets).empty?
     end
 
     def tick
@@ -40,11 +42,12 @@ module GameRoomRealtime
     def send_event(data, only: nil)
       raise @internal_error if @internal_error
       return false unless !@closed && !@reconnect_requested && @event_protocol && connected? && data.is_a?(String) && data.bytesize <= Protocol::MAX_BYTES
+      targets = event_targets
       if only.nil?
-        required = required_names
-        return true if event_targets.empty? && required.empty?
+        required = required_names(targets)
+        return true if targets.empty? && required.empty?
       else
-        return false unless only.is_a?(String) && !only.empty? && event_targets.any? { |p| p.user.to_s.casecmp?(only) }
+        return false unless only.is_a?(String) && !only.empty? && targets.any? { |p| p.user.to_s.casecmp?(only) }
         only = only.downcase.freeze
         required = [only].freeze
       end
@@ -154,17 +157,15 @@ module GameRoomRealtime
         end
         return
       end
-      allowed = allowed_members.map(&:downcase)
-      allowed.select! { |name| name == only } if only
-      allowed.freeze
       started = @event_work.start(:reliable) do
         begin
           # A scheduled worker may not run until after close/recovery. Do not
           # begin an obsolete write; an RPC already in flight is never killed.
           next nil if @closed || @reconnect_requested || generation != @event_generation || !session.equal?(@session)
-          # Resolve IDs again in the finite worker: the native membership can
-          # change between enqueuing the action and performing the actual RPC.
-          targets = event_targets(session, allowed: allowed)
+          # A person can leave the table while their native media connection
+          # remains open. Resolve both memberships at the actual send.
+          targets = event_targets(session)
+          targets = targets.select { |target| target.user.to_s.casecmp?(only) } if only
           if missing_required(required, targets).empty?
             required_ids = targets.select { |target| required.include?(target.user.to_s.downcase) }.map { |target| target.id.to_s }
             at = @clock.call
@@ -182,17 +183,13 @@ module GameRoomRealtime
       @event_outbox.shift if started
     end
 
-    def event_targets(session = @session, allowed: nil)
+    def event_targets(session = @session)
       return [] unless session
-      allowed ||= allowed_members.map(&:downcase)
-      session.participants.select do |p|
-        p.id != session.self_id && allowed.include?(p.user.to_s.downcase) &&
-          (@event_routing == :peers || host? || p.user.to_s.casecmp?(@owner))
-      end
+      remote_members(session, owner_only: @event_routing != :peers && !host?)
     end
 
-    def required_names
-      names = @required_members || event_targets.map(&:user)
+    def required_names(targets = nil)
+      names = @required_members || (targets || event_targets).map(&:user)
       names.map { |name| name.to_s.downcase }.reject { |name| name.casecmp?(@viewer) }.uniq.freeze
     end
 

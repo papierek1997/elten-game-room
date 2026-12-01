@@ -12,7 +12,8 @@ add = lambda do |name, bytes|
   raise "Duplicate entry: #{name}" if actual.key?(name)
   actual[name] = {'bytes' => bytes.bytesize, 'sha256' => Digest::SHA256.hexdigest(bytes)}
 end
-Zip::File.open(package) do |zip|
+package_bytes = File.binread(package)
+Zip::File.open_buffer(StringIO.new(package_bytes)) do |zip|
   setup = JSON.parse(zip.read('__manifest.json'))
   entry = setup.fetch('payload').fetch('entry')
   decoded = Programs::ProgramSigning.decode_package(zip.read(entry))
@@ -44,6 +45,6 @@ end
   raise "Test-only runtime module retained: #{name}" if actual.key?("lib/tournaments/#{name}.rb")
 end
 
-report = {state: 'PASS', unsigned: true, files: actual.size, bytes: File.size(package), sha256: Digest::SHA256.file(package).hexdigest}
+report = {state: 'PASS', unsigned: true, files: actual.size, bytes: package_bytes.bytesize, sha256: Digest::SHA256.hexdigest(package_bytes)}
 File.binwrite(report_path, JSON.pretty_generate(report) + "\n")
 puts JSON.generate(report)

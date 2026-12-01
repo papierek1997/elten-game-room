@@ -62,6 +62,14 @@ module GameRoomTournaments
     def show
       @snapshot = @load.call
       return unless @snapshot
+      if @reference
+        row = @snapshot.fetch('announcements').find do |item|
+          item.fetch('__insertion_user').downcase == @reference['author'] &&
+            item.fetch('publication_key') == @reference['publication_key']
+        end
+        return @alert.call(text(_("This tournament is no longer available."))) unless row
+        return open_preview(row, @initial_action)
+      end
       @lists=[ListBox.new([],header:text(_("Tournaments")),quiet:true,
         empty_label:text(_("No tournaments in this view.")))]
       @filter=ListBox.new([_("Current"),_("Completed")].map{|label|text(label)},
@@ -101,15 +109,6 @@ module GameRoomTournaments
       refresh.on(:press) { interaction { refresh_rows } }
       back.on(:press) { interaction { @finished = true; @form.resume } }
       interaction { render }
-      if @reference
-        row=@snapshot['announcements'].find{|item|item['__insertion_user'].downcase==@reference['author'] && item['publication_key']==@reference['publication_key']}
-        if row
-          interaction{preview(row:row,initial_action:@initial_action)}
-        else
-          @alert.call(text(_("This tournament is no longer available.")))
-        end
-        return
-      end
       @form.wait_without_announcement
     end
 
@@ -137,15 +136,20 @@ module GameRoomTournaments
       list=@lists.include?(@form.fields[@form.index]) ? @form.fields[@form.index] : @current_list
       row ||= @rows_by_list[list]&.[](list.index)
       return unless row
+      dialog = open_preview(row, initial_action)
+      unless dialog.snapshot.equal?(@snapshot)
+        @snapshot = dialog.snapshot
+        render
+      end
+    end
+
+    def open_preview(row, initial_action)
       dialog = PublicPreview.new(program: @program, registry: @registry, publication: row,
         snapshot: @snapshot, load: @load, join: @join, alert: @alert, mode_label: @mode_label, actor: @actor,
         join_virtual: @join_virtual, overview: @overview, withdraw: @withdraw, manage_participants: @manage_participants, set_partner: @set_partner, partner_action: @partner_action, edit_tournament: @edit_tournament, delete_tournament: @delete_tournament,initial_action:initial_action,
         results:@results,phase:@phase,invite:@invite,decline_invitation:@decline_invitation,clock:@clock)
       initial_action ? dialog.perform(initial_action) : dialog.wait
-      unless dialog.snapshot.equal?(@snapshot)
-        @snapshot = dialog.snapshot
-        render
-      end
+      dialog
     end
 
     def refresh_rows
@@ -156,34 +160,43 @@ module GameRoomTournaments
       render
     end
 
+    # One index per render, not a second cache. A refresh immediately uses
+    # the new accepted roster; context actions still validate their own view.
+    def directory_rows(now)
+      actor=@actor.downcase
+      counts,registered=Hash.new(0),{}
+      @snapshot.fetch('members').each do |member|
+        id=member.fetch('tournament_id')
+        counts[id]+=1
+        registered[id]=true if member.fetch('account').downcase==actor
+      end
+      groups,labels=[[],[],[]],{}
+      completed=@filter.index==1
+      @snapshot.fetch('announcements').each do |row|
+        id=row.fetch('__id')
+        state=TournamentLifecycle.classify(row,now:now)
+        next unless completed==(state[:state]==:completed)
+        role = if row.fetch('__insertion_user').downcase==actor then :organizer
+               elsif registered[id] then :registered
+               end
+        next if @mine && !role
+        priority=(completed || role) ? 0 : (@text.registration_available?(row,state[:state]) { counts[id] } ? 1 : 2)
+        groups[priority] << row
+        labels[id]=@text.row_label(row,count:counts[id],role:role)+'; '+@text.lifecycle_label(state[:state],overdue:state[:overdue])
+      end
+      rows=groups.flatten(1)
+      rows.sort_by!{|row|[-(TournamentLifecycle.ending_at(row) || row['__insertion_time']),-row['__id']]} if completed
+      [rows,labels]
+    end
+
     def render
       now = @clock.call
-      states = @snapshot.fetch('announcements').to_h { |row| [row['__id'], TournamentLifecycle.classify(row, now: now)] }
-      rows=@snapshot.fetch('announcements').select do |row|
-        completed=states.fetch(row['__id'])[:state]==:completed
-        mine=row['__insertion_user'].downcase==@actor.downcase ||
-          @text.members(row,@snapshot).any?{|person|person['account'].downcase==@actor.downcase}
-        (!@mine || mine) && (@filter.index==1 ? completed : !completed)
-      end
-      if @filter.index==0
-        groups=[[],[],[]]
-        rows.each do |row|
-          joined=row['__insertion_user'].downcase==@actor.downcase ||
-            @text.members(row,@snapshot).any?{|person|person['account'].downcase==@actor.downcase}
-          priority=joined ? 0 : (@text.can_join?(row,@snapshot,now:now) ? 1 : 2)
-          groups[priority] << row
-        end
-        rows=groups.flatten(1)
-      elsif @filter.index==1
-        rows.sort_by!{|row|[-(TournamentLifecycle.ending_at(row) || row['__insertion_time']),-row['__id']]}
-      end
+      rows,labels=directory_rows(now)
       @rows_by_list[@current_list]=rows
       @current_list.header=text(@mine ? _("My tournaments") : _("Tournaments"))
       @current_list.empty_label=text(@mine ? _("You have no tournaments in this view.") : @filter.index==1 ? _("No completed tournaments.") : _("No current tournaments."))
-      @current_list.update_options(rows.map do |row|
-        state=states.fetch(row['__id'])
-        @text.row_label(row,@snapshot)+'; '+@text.lifecycle_label(state[:state],overdue:state[:overdue])
-      end,keys:rows.map{|row|row['__id']})
+      ids=rows.map{|row|row.fetch('__id')}
+      @current_list.update_options(labels.values_at(*ids),keys:ids)
       reports=@snapshot.fetch('diagnostics')
       value=reports.values.any?{|items|!items.empty?} ? text(_("Some tournament information could not be read. Refresh before making changes.")) : ''
       @status.set_text(value) if @status.text != value

@@ -16,31 +16,39 @@ class GameRoomTableDetailsReader
     @generation = 0
   end
 
-  def invalidate; @generation += 1; end
+  def invalidate
+    @generation += 1
+    @pending = nil
+  end
   def close; invalidate; @worker.close; end
 
   def request
-    return false if @worker.busy? || @worker.closed? || !@active.call
+    return false if @worker.closed? || !@active.call
     snapshot = @selected.call
     unless snapshot
       say(_('No table selected.'))
       return false
     end
-    request = [@generation, @id_for.call(snapshot).to_s]
-    if GameRoomBackground.admit(@worker) { @loader.call(snapshot) }
-      @request = request
-      true
-    else
-      say(@unavailable.call)
-      false
+    key = [@generation, @id_for.call(snapshot).to_s]
+    if @worker.busy?
+      return false if key == @request || key == @pending
+      @pending = key
+      return true
     end
+    start_read(snapshot, key)
   end
 
   def update
     result = @worker.take
-    return unless result
-    snapshot = @selected.call
-    return unless @active.call && snapshot && @request == [@generation, @id_for.call(snapshot).to_s]
+    return unless result || @pending
+    return if @worker.closed?
+    snapshot = @selected.call if @active.call
+    key = [@generation, @id_for.call(snapshot).to_s] if snapshot
+    if @pending && !@worker.busy?
+      pending, @pending = @pending, nil
+      return start_read(snapshot, pending) if key == pending
+    end
+    return unless result && key && @request == key
     value, error = result
     if error || !value || value[:status] == :unavailable
       say(@unavailable.call)
@@ -54,6 +62,16 @@ class GameRoomTableDetailsReader
   end
 
   private
+
+  def start_read(snapshot, key)
+    if GameRoomBackground.admit(@worker) { @loader.call(snapshot) }
+      @request = key
+      true
+    else
+      say(@unavailable.call)
+      false
+    end
+  end
 
   def say(text)
     @speaker.call(GameRoomContent.utf8(text))

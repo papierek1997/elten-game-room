@@ -5,6 +5,22 @@ require_relative '../../lib/tournaments/server_match_window'
 include TournamentPublicServiceSupport
 include GameRoomTest::Assertions
 
+# Only new schedules are rejected. Reading a historical publication must not
+# hide it, its results or games started under the previous rules.
+timeline = draft.merge('windows'=>[], 'starts_at'=>200, 'deadline_at'=>201)
+arguments = {registration_opens_at:100, registration_closes_at:0, timezone:'UTC'}
+valid = publication(draft:timeline, **arguments)
+[199, 200].each do |deadline|
+  assert_equal(:deadline_before_start, assert_raises(T::Publication::Invalid) {
+    publication(draft:timeline.merge('deadline_at'=>deadline), **arguments)
+  }.code)
+  history = valid.merge('__id'=>1,'__insertion_time'=>101,'__insertion_user'=>'Alice',
+    'schedule_json'=>JSON.generate(T::TournamentTiming.schedule(valid).merge('deadline_at'=>deadline)))
+  projected = T::Publication.project(rows:[history], registry:GameRoomGames::CATALOG, complete:true)
+  assert_equal([], projected['diagnostics'])
+  assert_equal(deadline, T::TournamentTiming.deadline_at(projected['announcements'].fetch(0)))
+end
+
 sandbox do |c|
   service=c.service
   owner=c.actor

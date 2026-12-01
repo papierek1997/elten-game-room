@@ -1,3 +1,5 @@
+require_relative '../../lib/game_score_targets'
+
 module GameRoomGames
   class Base
     module Information
@@ -15,10 +17,7 @@ module GameRoomGames
       end
 
       def score_target_text(replay)
-        count = score_target(replay)
-        return unless count && count.positive?
-
-        n_('Score limit: %{count} point.', 'Score limit: %{count} points.', count) % {count: count}
+        GameRoomScoreTargets.points(score_target(replay))
       end
 
       def duration_shortcuts?; true; end
@@ -33,12 +32,17 @@ module GameRoomGames
       def round_timing_event_ids(replay, repository:)
         return replay.round_timing if replay.round_timing
 
-        first = replay.history.reverse_each.find { |entry| round_timing_start_kinds.include?(entry.kind) }&.event_id
-        action = replay.accepted_events.reverse_each.find { |event| round_timing_start_actions.include?(event['action']) }
-        first = [first, action && repository.event_id(action)].compact.max
+        start_kinds = round_timing_start_kinds
+        first = replay.history.reverse_each.find { |entry| start_kinds.include?(entry.kind) }&.event_id
+        start_actions = round_timing_start_actions
+        unless start_actions.empty?
+          action = replay.accepted_events.reverse_each.find { |event| start_actions.include?(event['action']) }
+          first = [first, repository.event_id(action)].compact.max if action
+        end
         return [nil, nil] unless first
 
-        last = replay.history.reverse_each.find { |entry| round_timing_end_kinds.include?(entry.kind) && entry.event_id.to_i >= first.to_i }
+        end_kinds = round_timing_end_kinds
+        last = replay.history.reverse_each.find { |entry| end_kinds.include?(entry.kind) && entry.event_id.to_i >= first.to_i }
         ended = last&.event_id
         if !ended && round_timing_end_phases.include?(replay.state&.[](:phase))
           ended = repository.event_id(replay.accepted_events.last) unless replay.accepted_events.empty?

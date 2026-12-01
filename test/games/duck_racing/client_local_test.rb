@@ -20,7 +20,8 @@ class DuckClientLocalTest
     setup_client(kind)
     trace = @client.instance_variable_get(:@trace)
     assert(trace, "No attempt for #{kind}")
-    assert_equal(1, @game.loads)
+    expected_loads = kind == 'quiz' ? 1 : 0
+    assert_equal(expected_loads, @game.loads)
     assert_equal(kind, @client.local_view[:type])
     assert_equal(0, @client.context_data['duck_seat'])
     assert_equal(true, @client.context_data['duck_host'])
@@ -31,7 +32,7 @@ class DuckClientLocalTest
     12.times do |index|
       replace { |replay| replay.state[:round][:last_seen][1] += index + 1 }
       assert_equal(trace, @client.instance_variable_get(:@trace), "Foreign refresh restarted #{kind}")
-      assert_equal(1, @game.loads)
+      assert_equal(expected_loads, @game.loads)
     end
 
     prepared = ENGINE::SPEED_TYPES.include?(kind) && kind != 'count_ducks'
@@ -126,13 +127,13 @@ class DuckClientLocalTest
     @progress.covered = false
     @client.tick
     assert_equal(false, @surface.presentation[:enabled])
-    assert_equal(1, @game.loads)
+    assert_equal(0, @game.loads)
   ensure
     close
   end
 
   def resource_failure
-    setup_client('dice_duel', phase: :preparing)
+    setup_client('quiz', phase: :preparing)
     assert_equal(true, @client.context_data['duck_ready'])
     assert_equal(nil, @client.local_view)
     assert_equal(nil, @client.instance_variable_get(:@trace))
@@ -149,6 +150,28 @@ class DuckClientLocalTest
     assert_equal(spoken, $spoken_messages.length)
     assert_equal(2, @game.loads)
     assert_equal(nil, @client.instance_variable_get(:@trace))
+    close
+    %w[Charlie Watcher].each do |viewer|
+      setup_client('quiz', viewer: viewer, phase: :preparing)
+      @game.resources = resources.merge(fingerprint: 'b' * 64)
+      replace do |replay|
+        replay.state[:round][:challenge][:id] = 2
+        replay.state[:race][:challenge][:id] = 2
+      end
+      assert_equal(nil, request)
+      assert_equal('Your question sets do not match this race. You cannot follow this quiz.',
+        @client.failure_message(@replay, viewer))
+      close
+    end
+    setup_client('dice_duel', phase: :preparing)
+    @game.load_error = GameRoomDuckRacing::QuestionSets::Unavailable.new
+    replace do |replay|
+      replay.state[:round][:challenge][:id] = 2
+      replay.state[:race][:challenge][:id] = 2
+    end
+    assert_equal(true, @client.context_data['duck_ready'])
+    assert_equal(nil, request)
+    assert_equal(0, @game.loads, 'A dice duel attempted to load the quiz')
     close
     setup_client('copy_number')
     finish_preparation

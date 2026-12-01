@@ -3,13 +3,13 @@ module GameRoomGames
     using GameRoomLocalization::Translations
 
     def describe_event(event, repository, replay, viewer)
-      lines = super
-      return lines unless event["action"] == "roll"
-
-      entry = replay.history.find { |item| item.event_id.to_i == repository.event_id(event).to_i && item.kind == :roll }
-      return lines unless entry && same_user?(entry.actor, viewer)
-
-      [poker_roll_text(entry.actor, event.fetch("value").split(",").map(&:to_i), replay.state[:options]["variant"])]
+      super do |entry|
+        if entry.kind == :roll && event["action"] == "roll" && same_user?(entry.actor, viewer)
+          poker_roll_text(entry.actor, event.fetch("value").split(",").map(&:to_i), replay.state[:options]["variant"])
+        else
+          entry.text
+        end
+      end
     end
 
     private

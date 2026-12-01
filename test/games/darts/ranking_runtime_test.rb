@@ -101,4 +101,29 @@ ensure
   DartsRuntimeApp.stop_darts_rankings
   $developer_mode = previous
 end
-puts 'PASS Darts runtime: both launch modes, unchecked/denied/available tables, cached service/store gates, preserved queue, actual uploads and runtime isolation'
+# The original publication decision belongs to that result, not a later
+# refresh of the same finished game after changing the account setting.
+[true, false].each do |original_setting|
+  api, storage = DartsRankingMemoryApi.new, DartsRankingMemoryStorage.new
+  build = -> { GameRoomDartsRankings::Service.new(program: Object.new, user:'Alice',
+    storage:storage, store:store_for(api,'Alice'), current_user:-> { 'Alice' }) }
+  svc = build.call
+  record = ranking_row("setting-#{original_setting}",score:240,time:4000)
+  first = result_operation(record,publish:original_setting)
+  later = result_operation(record,publish:!original_setting)
+  assert(svc.send(:enqueue,first), 'First Darts result was not staged')
+  assert(!svc.send(:enqueue,later), 'Preference toggle replaced an already staged result')
+  assert(svc.flush(nil,upload:false), 'Original result could not be persisted')
+  svc.close; svc=build.call
+  assert(svc.send(:enqueue,later) && svc.flush && !svc.last_error, 'Restarted worker rejected the original pending result')
+  assert(api.personal_table.rows.one? && api.table_object.rows.size==(original_setting ? 1 : 0),
+    'Refresh changed the visibility chosen for this result')
+  svc.close; svc=build.call
+  assert(svc.send(:enqueue,later) && svc.flush && !svc.last_error, 'Restarted worker rejected an already acknowledged result')
+  begin
+    svc.send(:enqueue,later.merge('total_score'=>239))
+    raise 'A real change in score was accepted as a visibility toggle'
+  rescue GameRoomStatistics::ConflictingPayload
+  end
+end
+puts 'PASS Darts runtime: access gates, queue, opt-in at finish, restart and exact outcome comparison'

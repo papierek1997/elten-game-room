@@ -9,7 +9,7 @@
       },
       "paragraphs": [
         {
-          "en": "Two to eight players take turns rolling five dice and filling their own score sheets. Each row has three spaces. On each turn you fill the first empty space in one row. Once every sheet is full, the player with the highest total, including bonuses, wins. Players tied for the highest score share the win.",
+          "en": "Two to eight players take turns rolling five dice and filling their own score sheets. By default, each row has three spaces. On each turn you fill the first empty space in one row. Once every sheet is full, the player with the highest total, including bonuses, wins. Players tied for the highest score share the win.",
           "pl": ""
         }
       ]
@@ -94,8 +94,8 @@
       },
       "paragraphs": [
         {
-          "en": "One or two columns disable bonuses. Optional even and odd rows require every die to have the chosen parity. Fixed scoring replaces points for triple, small straight, large straight, full house, four of a kind and five of a kind with 20, 25, 30, 35, 40 and 50. First-roll doubling never applies to school. In the strict school variant, recording zero also blocks future bonuses.",
-          "pl": "Przy jednej lub dwóch kolumnach nie ma premii. Opcjonalne kategorie parzyste i nieparzyste liczą sumę oczek, jeśli wszystkie kości są odpowiednio parzyste albo nieparzyste. Stała punktacja daje 20 za trójkę, 25 za małego strita, 30 za dużego, 35 za fulla, 40 za karetę i 50 za generała. Opcja podwajania wyniku z pierwszego rzutu nie obejmuje szkoły. W surowym wariancie zapisanie zera w szkole blokuje także przyszłe premie."
+          "en": "When creating the table, choose from one to six score columns. With one or two columns there are no bonuses. Optional even and odd rows require every die to have the chosen parity. Fixed scoring replaces points for triple, small straight, large straight, full house, four of a kind and five of a kind with 20, 25, 30, 35, 40 and 50. First-roll doubling never applies to school. In the strict school variant, recording zero also blocks future bonuses.",
+          "pl": "Przy tworzeniu stołu wybierasz od jednej do sześciu kolumn punktacji. Przy jednej lub dwóch kolumnach nie ma premii. Opcjonalne kategorie parzyste i nieparzyste liczą sumę oczek, jeśli wszystkie kości są odpowiednio parzyste albo nieparzyste. Stała punktacja daje 20 za trójkę, 25 za małego strita, 30 za dużego, 35 za fulla, 40 za karetę i 50 za generała. Opcja podwajania wyniku z pierwszego rzutu nie obejmuje szkoły. W surowym wariancie zapisanie zera w szkole blokuje także przyszłe premie."
         }
       ]
     },

@@ -54,6 +54,20 @@ before = requests
 check(store.write_batch(batch) == 50 && table.rows.length == 50, "Retry inserted duplicate events")
 requests = api.calls.length + table.queries.length + table.bulk_calls.length - before
 check(requests == 5, "Existing batch lookup was not batched: #{requests}")
+# Short nonempty replies do not mean the other identities are absent.
+# A retry must reuse every existing row, including those past the first page.
+[2, 5].each do |already_confirmed|
+  capped_store, _capped_api, capped_table = store_fixture
+  capped_table.server_select_limit = 2
+  five = batch.first(5)
+  capped_store.write_batch(five.take(already_confirmed))
+  original = capped_table.rows.map(&:dup)
+  calls = capped_table.bulk_calls.length
+  check(capped_store.write_batch(five) == 5 && capped_table.rows.length == 5 &&
+    original.all? { |row| capped_table.rows.include?(row) }, "Short lookup duplicated or replaced a previous match")
+  check(capped_table.bulk_calls.drop(calls).flatten.length == 5 - already_confirmed,
+    "Retry reinserted an acknowledged identity instead of just the missing matches")
+end
 check(store.write_batch([payload(1, day: 20260930), payload(1)]) == 2 && table.rows.length == 50,
   "Cross-day retry or repeated payload lost original identity")
 begin

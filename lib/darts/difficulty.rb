@@ -35,6 +35,15 @@ module GameRoomDarts
       PROFILES.fetch(normalize(value))
     end
 
+    def for_round(options, round)
+      return options['difficulty'] unless options['progressive']
+      rounds = [options['rounds'].to_i, 1].max
+      elapsed = 3 * (round.to_i - 1)
+      return 'easy' if elapsed < rounds
+      return 'normal' if elapsed < 2 * rounds
+      'hard'
+    end
+
     def level(value)
       IDS.index(value.to_s)
     end

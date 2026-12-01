@@ -55,8 +55,9 @@ november_29_additions = %w[cudowanie cudowania potomkini potomkinie filament fil
 contributions = new_additions + next_additions + latest_additions + current_additions + followup_additions + november_29_additions
 assert_equal(contributions, words.last(contributions.length))
 assert_equal(words.uniq, words)
-(additions + contributions).each { |word| assert_equal(1, words.count(word)) }
-(removed + %w[cytacik cytaciki owocek owocki]).each { |word| assert_equal(0, words.count(word)) }
+counts = words.tally
+(additions + contributions).each { |word| assert_equal(1, counts.fetch(word, 0)) }
+(removed + %w[cytacik cytaciki owocek owocki]).each { |word| assert_equal(0, counts.fetch(word, 0)) }
 assert(words.all? { |word| word.match?(/\A[[:alpha:]]+\z/u) }, 'Dictionary contains non-word fields')
 assert_equal(GameRoomNounGenerator.render("word\nwords\n"), GameRoomNounGenerator.render("word\nwords\n"))
 assert_raises(RuntimeError) { GameRoomNounGenerator.render("KROWA_NOUNS\n") }

@@ -73,6 +73,24 @@ Dir.mktmpdir('quiz-text-export-') do |dir|
     raise unless error.message.start_with?('Out-of-date quiz lists:')
   end
   File.binwrite(before.keys.first, before.values.first)
+  # A failed second replacement must also roll back the already replaced first one.
+  two = files.keys.first(2).map { |name| File.join(dir, name) }
+  two.each_with_index { |path, i| File.binwrite(path, "old #{i}") }
+  rename = File.method(:rename)
+  File.define_singleton_method(:rename) do |from, to|
+    raise IOError, 'diagnostic second review-list failure' if to == two.last && File.basename(from).start_with?('.game-room-output-stage-')
+    rename.call(from, to)
+  end
+  begin
+    QuizTextExport.export(directory: dir)
+    raise 'A refused export unexpectedly succeeded'
+  rescue IOError => error
+    raise unless error.message == 'diagnostic second review-list failure'
+  ensure
+    File.define_singleton_method(:rename, rename)
+  end
+  assert(two.map { |path| File.binread(path) } == ['old 0', 'old 1'], 'Export left mixed editions on disk')
+  assert(Dir.glob(File.join(dir, '.game-room-output-*')).empty?, 'Export rollback left temporary files')
   File.write(File.join(dir, 'obsolete-set.txt'), 'must be reviewed before removal')
   begin
     QuizTextExport.export(check: true, directory: dir)

@@ -51,7 +51,6 @@ class LobbyRepository
   AVAILABLE_STATUSES = %w[waiting playing].freeze
 
   def initialize(program, transport: nil, server_tables: nil, activity_repository: nil)
-    @program = program
     @transport = transport || GameRoomTransport.new(program)
     @activity_repository = activity_repository
   end
@@ -66,10 +65,11 @@ class LobbyRepository
   end
 
   def open_table_snapshots(game: nil, hide_inactive: false)
-    return open_tables(game: game).reject { |row| hide_inactive && inactive_playing_table?(row) }.map do |row|
-      snapshot = @transport.room_snapshot(row)
-      snapshot == nil ? TableSnapshot.new(table: row, members: [owner_of(row)], bots: bots_for(row)) : native_snapshot(snapshot)
-    end
+    open_tables(game: game).reject { |row| hide_inactive && inactive_playing_table?(row) }.map { |row| discovered_snapshot_for(row) }
+  end
+
+  def discovered_snapshot_for(row)
+    snapshot_for(row) || TableSnapshot.new(table: row, members: [owner_of(row)], bots: bots_for(row))
   end
 
   def inactive_playing_table?(row)
@@ -107,7 +107,7 @@ class LobbyRepository
     }
     room_arguments[:stack_entries] = history_capacity unless history_capacity.nil?
     table = @transport.create_room(**room_arguments)
-    append_activity(table, "created", actor: owner, table_users: [owner])
+    append_activity(table, "created", actor: owner)
     CreateResult.new(table: table, created: true)
   end
 
@@ -129,11 +129,25 @@ class LobbyRepository
       @transport.join_room(row, user)
     end
     return JoinResult.new(table: row, status: status, members: []) unless [:joined, :already_here].include?(status)
+    if block_given?
+      # Some authorization checks require readable native history. No game
+      # screen or joined announcement exists until this inspection succeeds.
+      temporary_visit = @transport.membership_token(row) if status == :joined && !same_room
+      yield
+      if temporary_visit && !@transport.membership_token(row).equal?(temporary_visit)
+        return JoinResult.new(table: row, status: :closed, members: [])
+      end
+    end
     snapshot = snapshot_for(row)
     return JoinResult.new(table: row, status: :closed, members: []) if snapshot == nil
 
-    append_activity(snapshot.table, "joined", actor: user, table_users: snapshot.members) if status == :joined
+    append_activity(snapshot.table, "joined", actor: user) if status == :joined
+    admitted = true
     return JoinResult.new(table: snapshot.table, status: status, members: snapshot.members)
+  ensure
+    if temporary_visit && !admitted
+      @transport.deactivate_table(table_id: row, deferred: true, expected_guest: temporary_visit)
+    end
   end
 
   def leave_table(row, user, control_guard: nil)
@@ -150,8 +164,9 @@ class LobbyRepository
       raise IOError, "The table master transfer was not confirmed" unless snapshot &&
         GameRoomParticipants.same?(owner_of(snapshot.table), successor)
     end
-    append_activity(snapshot.table, "left", actor: user, table_users: snapshot.members)
-    @transport.deactivate_table(table_id: table_id(snapshot.table)) ? :left : nil
+    return unless @transport.deactivate_table(table_id: table_id(snapshot.table))
+    @activity_repository&.confirmed_departure(snapshot.table, user)
+    :left
   end
 
   def successor_for(snapshot, departing)
@@ -313,8 +328,7 @@ class LobbyRepository
       updated,
       difference.to_i > 0 ? "bot_added" : "bot_removed",
       actor: Session.name,
-      subject: activity_subject,
-      table_users: current_snapshot.members
+      subject: activity_subject
     )
     return bot_update_result(:updated, current_snapshot, activity: activity)
   end
@@ -325,7 +339,7 @@ class LobbyRepository
     BotUpdateResult.new(status: status, snapshot: snapshot, activity: activity)
   end
 
-  def append_activity(row, kind, actor:, table_users: [], subject: nil)
+  def append_activity(row, kind, actor:, subject: nil)
     arguments = { table: row, kind: kind, actor: actor }
     arguments[:subject] = subject if subject != nil
     @activity_repository&.append_safely(**arguments)

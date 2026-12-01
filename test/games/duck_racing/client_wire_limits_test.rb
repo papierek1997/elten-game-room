@@ -15,7 +15,7 @@ begin
   assert(transport.seen.all? { |id| id == 18 }, 'The client read capabilities of another native table')
   transport.maximum = nil
   assert_equal(nil, @client.context_data.fetch('duck_stack_entry_bytes'))
-  assert_equal(1, @game.loads, 'Capability refresh reloaded resources')
+  assert_equal(0, @game.loads, 'Capability refresh read unrelated question sets')
   close
   calls = transport.seen.length
   assert_equal({}, @client.context_data)

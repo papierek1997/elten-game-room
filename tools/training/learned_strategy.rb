@@ -5,6 +5,7 @@ require_relative "../../lib/game_bots"
 module GameRoomBots
   class LearnedStrategy
     include ReplayOnlyStrategy
+    USES_BOT_OBSERVATION = false
 
     attr_reader :policy
 
@@ -24,13 +25,12 @@ module GameRoomBots
       action = if explore || !@policy.known_state?(state_key)
         GameRoomBots.choose(@fallback, {
           actions: choices,
-          observation: game.bot_observation(replay, actor),
           actor: actor,
           random_source: random_source,
           game: game,
           replay: replay,
           context: context
-        })
+        }) { game.bot_observation(replay, actor) }
       else
         @policy.best_action(state_key, choices) { |candidate| game.bot_action_key(candidate) }
       end

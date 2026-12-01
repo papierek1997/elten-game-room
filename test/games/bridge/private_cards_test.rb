@@ -20,7 +20,7 @@ users = %w[Alice Bob Carol Dave]
       surface = game.surface_spec(h.replay(user), user)
       surface = surface.parts.find { |part| part.id == 'cards' }.surface if surface.is_a?(GameSurfaces::CompositeSpec)
       own_zone = surface.zones.find { |zone| zone.id == 'hand' }
-      assert(own_zone.header == "Your hand, high card points: #{points}", 'Own private cards did not supply the header')
+      assert(own_zone.header == "Your hand, starting high card points: #{points}", 'Own private cards did not supply the opening strength')
       observer_view = game.game_view_spec(h.replay(user), 'Observer')
       assert(observer_view.surface.is_a?(GameSurfaces::QuestionSpec), 'An observer received more than the auction status')
       users.reject { |other| other == user }.each do |other|

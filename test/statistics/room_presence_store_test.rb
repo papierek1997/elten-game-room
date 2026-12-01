@@ -161,6 +161,26 @@ presence_test("cross-room privacy") do
   assert(policy["indexes"] == [["reporter_key"], ["room_key"], ["seen_slot"]], "Presence omitted a lookup/expiry index")
 end
 
+presence_test("reading public rooms never requires a writable sender identity") do
+  writer, api = presence_fixture
+  writer.publish([presence_room])
+  expected = writer.report
+  calls, full = 0, true
+  identity = lambda do
+    calls += 1
+    raise Errno::ENOSPC if full
+    REPORTER_KEY
+  end
+  reader, = presence_fixture(api: api, reporter_key: identity)
+  api.writes.clear
+  assert(reader.report == expected && calls.zero?, "Public read opened local sender storage")
+  assert_raises(Errno::ENOSPC, "Unidentified publisher was allowed to write") { reader.publish([presence_room]) }
+  assert(reader.report == expected && api.writes.empty? && calls == 1, "Failed publication broke public reads")
+  full = false
+  assert(reader.publish([presence_room]) && reader.publish([]) && calls == 2,
+    "The recovered identity was not lazily retained")
+end
+
 presence_test("multiroom lifecycle and duplicate sources") do
   store, api = presence_fixture
   rooms = [presence_room, presence_room(room_key: Digest::SHA256.hexdigest("second-room"), game: "uno", private_room: true, people: 3)]

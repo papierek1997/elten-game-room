@@ -5,7 +5,7 @@ require_relative '../../support/duck_game_adapter'
 require_relative 'client_helpers'
 require_relative '../../../lib/game_event_presenter'
 require_relative '../../../lib/game_history_view'
-require_relative '../../../lib/table_history_exporter'
+require_relative '../../support/recordings'
 
 # Native speech dispatch, real Client/Engine and verified action_for/replay.
 # Local input uses the existing fixture surface; this is not an acoustic or
@@ -181,7 +181,7 @@ class DuckClientResultNativeTest
       program: -> { program }, viewer: -> { 'Alice' }, client: -> { nil }, surface_state: -> { {} },
       clock: -> { program.now_ms / 1000.0 }, covered: -> { false },
       speech: ->(text) { speak(text, stop: false, break_sequence: false) },
-      trace: ->(*_args) {}, history_changed: ->(*_args) {}, session_changed: -> {})
+      trace: ->(*_args) {}, session_changed: -> {})
   end
 
   def refresh_public
@@ -400,8 +400,14 @@ class DuckClientResultNativeTest
     view.focus
     assert_equal(["History... Text: \n#{items.last}"], utterances,
       'Focusing a multiline history entry duplicated its text or lost the native field role')
-    saved = GameRoomTableHistoryExporter.new.send(:content_for, items)
-    assert_equal(exported + "\r\n", saved, 'Plain-text history export inserted extra paragraphs or mixed line endings')
+    Dir.mktmpdir do |dir|
+      library = GameRoomRecordings::Library.new(RecordingTest::Program.new(dir), account: 'Alice', current_account: -> { 'Alice' })
+      now = Time.at(1_800_000_000)
+      name = library.save_text(items, game_name: 'Duck Racing', players: %w[Alice Bob], now: now)
+      header = GameRoomRecordings::Document.text_header(game_name: 'Duck Racing', players: %w[Alice Bob], now: now)
+      assert_equal(header + exported + "\r\n", library.read(name).force_encoding(Encoding::UTF_8),
+        'The saved Duck Racing history inserted extra paragraphs or mixed line endings')
+    end
   end
 
   def finish_first_answer(harness, challenge)

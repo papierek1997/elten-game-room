@@ -85,7 +85,7 @@ module GameRoomDarts
       pitch = LOCATOR_EDGE_PITCH * 2.0**(semitones / 12.0)
       sound.frequency = @locator_frequency * pitch if @locator_frequency
       level = 0.55 + 0.45 * proximity
-      GameRoomSoundOutput.apply(@program, sound, level, continuous: true)
+      GameRoomSoundOutput.apply_game(@program, sound, level, continuous: true)
       sound.play unless sound.playing?
     end
 
@@ -199,7 +199,7 @@ module GameRoomDarts
       sound = @sounds[asset]
       return unless sound
       sound.position = 0
-      GameRoomSoundOutput.apply(@program, sound, level, restart: true)
+      GameRoomSoundOutput.apply_game(@program, sound, level, restart: true)
       sound.play
     end
 

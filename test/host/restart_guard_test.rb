@@ -105,6 +105,14 @@ results = [0.0, 2.9, 3.1].map do |delay|
   screen.send(:wait_for_action, finished, [0, 0])
 end
 assert(results == [nil, nil, :restart], "Restart after the final move was not delayed for #{game.restart_guard_seconds} s: #{results.inspect}")
+session['__tournament_match'] = {}
+view = screen.send(:prepare_action_view, finished).layout
+assert(!view.form.fields.include?(view.restart_button), 'A finished tournament offered another match on the old table')
+assert(view.waiting_status.options == ['This match has already been played.'], 'A finished tournament told the player to wait for another game')
+stale_wait = GameScreen::WaitState.new(replay: finished)
+screen.send(:bind_wait_restart, stale_wait, view, -> { raise 'A hidden Restart command was accepted' })
+view.restart_button.trigger(:press)
+assert(!stale_wait.action, 'A retained tournament Restart handler ran')
 %w[war scientific_war].each do |id|
   assert(EltenGameRoom::GAME_REGISTRY.build(id).restart_guard_seconds >= 2, "#{id} restarts at once after the final battle")
 end

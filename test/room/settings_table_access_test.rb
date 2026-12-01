@@ -62,9 +62,12 @@ app.define_singleton_method(:run_network_task) do |title, **_options, &operation
   operation.call
 end
 app.define_singleton_method(:alert) { |message| notices << message }
+disk_error = nil
 app.define_singleton_method(:update_json) do |path, default:, &operation|
   raise 'Unexpected local destination' unless path == 'settings.json'
-  stored = operation.call(Marshal.load(Marshal.dump(stored)))
+  candidate = operation.call(Marshal.load(Marshal.dump(stored)))
+  raise disk_error if disk_error
+  stored = candidate
   local_writes << Marshal.load(Marshal.dump(stored))
 end
 
@@ -151,4 +154,28 @@ assert(stored['interface_language'] == 'pl' && notices.last.include?('could not 
   notices.last.include?('Close ELTEN completely and start it again') &&
   notices.last.include?('Restarting with F12 does not reload Power Games.'),
   'Partial server save lost the language choice or its complete restart instructions')
+select_language = 'en'
+disk_error = Errno::ENOSPC
+original = Marshal.dump(stored)
+effects = []
+EltenGameRoom.define_singleton_method(:contacts_settings_changed) { |_| effects << :contacts }
+[
+  [:normal, ['uno'], 'Local settings could not be saved.', nil],
+  [:normal, ['makao'], 'Local settings could not be saved. New-table notification subscriptions were saved.', ['makao']],
+  [:save_failure, ['makao'], 'Local settings could not be saved. New-table notification subscriptions could not be saved.', nil]
+].each do |remote, changed, expected, confirmed|
+  mode, select_games = remote, changed
+  previous = writes.size
+  count = notices.size
+  app.send(:show_settings)
+  assert(notices.drop(count) == [expected] && Marshal.dump(stored) == original && effects.empty?,
+    'Local failure was silent, changed the running preferences or requested a language restart')
+  assert(writes.drop(previous) == (confirmed ? [['Alice', confirmed]] : []), 'Attempted an extra subscription change on local failure')
+  assert(cache_updates.last == (confirmed || loaded), 'Lost the confirmed notification subscription status')
+end
+disk_error = nil
+mode, select_games = :normal, ['uno']
+app.send(:show_settings)
+assert(stored['interface_language'] == 'en' && effects == [:contacts] && notices.last.start_with?('Settings saved.'),
+  'Local settings did not recover once the disk became writable')
 puts 'Settings: restricted/read failure/cancel/recovery, all local categories, no subscription loss and partial save: OK'

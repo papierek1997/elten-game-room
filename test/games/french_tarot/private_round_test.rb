@@ -12,6 +12,10 @@ begin
   300.times do
     replay = h.replay(h.users.first)
     assert(replay.state[:private_cards], 'A later tournament deal silently became public')
+    if replay.state[:completed_deals].to_i.zero?
+      assert(game.tournament_scored_checkpoint(replay, options: replay.state[:options]) == {'status'=>'none'},
+        'An undisclosed first deal was published for a walkover')
+    end
     break if replay.finished?
     phase = replay.state[:phase]
     if phase == :discard && replay.state[:kitty].empty?
@@ -39,6 +43,10 @@ begin
     assert(replay.finished?, "#{viewer} did not finish: #{replay.state[:phase]}")
     assert(replay.state[:play_count] == 72, "Incomplete trick play")
     assert(replay.state[:completed_deals] == (rounds.zero? ? 1 : rounds), "Wrong number of completed deals")
+    proof = replay.accepted_events.last
+    checkpoint = game.tournament_scored_checkpoint(replay, options: replay.state[:options])
+    assert(proof['action'] == 'private_show' && checkpoint['event_id'] == h.repositories.fetch(viewer).event_id(proof),
+      'The checkpoint must identify the verified public disclosure, not the earlier final play')
     replay.state[:scores]
   end
   assert(scores.uniq.one? && scores.first.values.sum.zero?, "Inconsistent settlement")

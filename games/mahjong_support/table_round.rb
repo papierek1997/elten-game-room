@@ -5,10 +5,8 @@ require_relative 'bot_policy'
 require_relative 'riichi_state'
 
 module GameRoomMahjong
-  # Internal round coordinator, not yet a registered session game. Context is
-  # supplied by accepted history, never by client scoring claims. This joins
-  # physical actions, declaration barriers and the per-hand deposit ledger;
-  # whole-match/dealer progression remains the session adapter's next stage.
+  # Handles play, declarations and deposits for one hand, from accepted events.
+  # MahjongTableGame advances the dealer and settles the overall match.
   class TableRound
     attr_reader :flow, :variant, :dealer, :round_wind, :window, :result, :furiten, :blocked_discards, :added_kong_kind,
       :riichi_state, :pending_riichi, :riichi_outcome, :honba

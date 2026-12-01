@@ -80,6 +80,15 @@ assert(game.send(:victory_points, state, "Alice") == game.send(:victory_points, 
 assert(game.send(:gold_total, state, "Alice") == 1, "Gold 1 is not worth one")
 assert(game.send(:gold_total, state, "Bob") == 2, "Gold 2 is not worth two")
 assert((game.send(:final_key, state, "Bob") <=> game.send(:final_key, state, "Alice")) == 1, "more Gold did not break the tie")
+game.send(:conclude_game, state, 7, [])
+assert(state[:winner] == "Bob", "the second seat should win on Gold")
+assert(game.shortcut_feature_data(:scores, replay_of(state), "Watcher")[:message] == "Victory Points: Bob: 0; Alice: 0.",
+  "the final score shortcut did not put the winner on Gold first")
+
+state = blank_state(game, %w[Alice Bob])
+game.send(:conclude_game, state, 8, [])
+assert(state[:tie] && game.shortcut_feature_data(:scores, replay_of(state), "Bob")[:message] == "Victory Points: Alice: 0; Bob: 0.",
+  "fully tied libraries did not retain the seat order")
 
 state = blank_state(game, %w[Alice Bob])
 state[:card] = "mA"
@@ -278,6 +287,7 @@ state[:high] = 3
 payment = game.surface_spec(replay_of(state), "Alice")
 assert(payment.is_a?(GameSurfaces::PacketCardSpec), "the payment is not a single list")
 assert(payment.cards.last.value == "decline", "Do not pay is not the last entry of the payment list")
+assert(payment.standalone_ids == ["decline"], "Declining must never add a card to the payment")
 status, = game.action_for(
   { "kind" => "card_packet", "action" => "pay", "cards" => JSON.generate(["decline"]) },
   replay_of(state), "Alice"

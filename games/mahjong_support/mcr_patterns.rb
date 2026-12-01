@@ -15,13 +15,38 @@ module GameRoomMahjong
 
     def candidates(concealed:, winning_tile:, form:, melds: [], self_draw: false,
         seat_wind: 27, round_wind: 27, flowers: 0, flags: {}, placement: nil, wait: nil)
+      hand = prepare_hand(concealed: concealed, winning_tile: winning_tile, melds: melds,
+        self_draw: self_draw, seat_wind: seat_wind, round_wind: round_wind, flowers: flowers, flags: flags)
+      valid = form.is_a?(Hand::Form) && hand[:forms].any? do |candidate|
+        candidate.type == form.type && candidate.pair == form.pair && candidate.groups == form.groups
+      end
+      raise ArgumentError, 'The supplied MCR decomposition is not a winning hand' unless valid
+      locations = MCRShapes.winning_locations(form, winning_tile, melds.length, concealed: concealed)
+      placement, wait = locations.first if placement.nil? && wait.nil?
+      raise ArgumentError, 'Invalid MCR winning-tile placement' unless locations.include?([placement, wait])
+      placement_candidates(hand, form, placement, wait)
+    end
+
+    # Enumerate only placements proven valid by this exact hand. Hands and their
+    # possible waits are not retained across turns, players or rule contexts.
+    def each_scoring_placement(**options)
+      hand = prepare_hand(**options)
+      hand[:flowers] = 0 # Awarded separately; never establish the eight-fan threshold.
+      hand[:forms].each do |form|
+        MCRShapes.winning_locations(form, hand[:winning_tile], hand[:melds].length, concealed: hand[:concealed]).each do |placement, wait|
+          yield form, placement, wait, placement_candidates(hand, form, placement, wait)
+        end
+      end
+    end
+
+    def prepare_hand(concealed:, winning_tile:, melds:, self_draw:, seat_wind:, round_wind:, flowers:, flags:)
       Tiles.validate_kind(winning_tile, bonuses: false)
       unless concealed.is_a?(Array) && concealed.include?(winning_tile) &&
           [seat_wind, round_wind].all? { |kind| kind.is_a?(Integer) && kind.between?(27, 30) } &&
           flowers.is_a?(Integer) && flowers.between?(0, 8) && [true, false].include?(self_draw) &&
           flags.is_a?(Hash) && (flags.keys - %i[last_draw last_discard replacement robbing_kong last_kind]).empty? &&
           flags.values.all? { |value| value == true || value == false } &&
-          form.is_a?(Hand::Form) && melds.is_a?(Array) && melds.all? { |meld| meld.is_a?(Array) && meld.length == 3 && [true, false].include?(meld[2]) && (meld[2] || meld[0] == :kong) }
+          melds.is_a?(Array) && melds.all? { |meld| meld.is_a?(Array) && meld.length == 3 && [true, false].include?(meld[2]) && (meld[2] || meld[0] == :kong) }
         raise ArgumentError, 'Invalid MCR pattern context'
       end
       if flags[:last_draw] && !self_draw || flags[:last_discard] && self_draw ||
@@ -29,29 +54,27 @@ module GameRoomMahjong
         raise ArgumentError, 'Inconsistent MCR winning context'
       end
       raw_melds = melds.map { |meld| meld.first(2) }
-      valid = MCRShapes.forms(concealed, melds: raw_melds).any? do |candidate|
-        candidate.type == form.type && candidate.pair == form.pair && candidate.groups == form.groups
-      end
-      raise ArgumentError, 'The supplied MCR decomposition is not a winning hand' unless valid
-      locations = MCRShapes.winning_locations(form, winning_tile, melds.length, concealed: concealed)
-      if placement.nil? && wait.nil?
-        placement, wait = locations.first
-      end
-      raise ArgumentError, 'Invalid MCR winning-tile placement' unless locations.include?([placement, wait])
+      forms = MCRShapes.forms(concealed, melds: raw_melds)
+      return {forms: forms} if forms.empty?
+      all = concealed + raw_melds.flat_map { |group| Hand.tiles_for(group) }
+      before = concealed.dup
+      before.delete_at(before.index(winning_tile))
+      waits = nil
+      {forms: forms, concealed: concealed, winning_tile: winning_tile, melds: melds, before: before,
+        all: all, counts: all.tally, closed: melds.none? { |meld| meld[2] }, honors: all.any? { |kind| kind >= 27 },
+        suits: all.select { |kind| kind < 27 }.map { |kind| kind / 9 }.uniq, self_draw: self_draw,
+        flags: flags, round_wind: round_wind, seat_wind: seat_wind, flowers: flowers,
+        single_wait: -> { (waits ||= MCRShapes.waits(before, melds: raw_melds)) == [winning_tile] }}
+    end
+
+    def placement_candidates(hand, form, placement, wait)
       result = []
       add = lambda do |id, sets = nil, points = nil, scope = nil|
         result << Candidate.new(id: id, points: points || POINTS.fetch(id - 1), sets: sets&.dup&.freeze,
           scope: scope&.dup&.freeze).freeze
       end
       groups = form.groups
-      all = concealed + raw_melds.flat_map { |group| Hand.tiles_for(group) }
-      counts = all.tally
-      before = concealed.dup
-      before.delete_at(before.index(winning_tile))
-      suits = all.select { |kind| kind < 27 }.map { |kind| kind / 9 }.uniq
-      honors = all.any? { |kind| kind >= 27 }
-      closed = melds.none? { |meld| meld[2] }
-      standard = form.type == :standard
+      melds, self_draw = hand.values_at(:melds, :self_draw)
       chow_indices = groups.each_index.select { |index| groups[index][0] == :chow }
       pung_indices = groups.each_index.select { |index| groups[index][0] != :chow }
       wind_indices = pung_indices.select { |index| groups[index][1].between?(27, 30) }
@@ -60,15 +83,10 @@ module GameRoomMahjong
       concealed_indices = pung_indices.reject { |index| melds[index]&.[](2) || !self_draw && index == placement }
       concealed_kongs = kong_indices.reject { |index| melds[index]&.[](2) }
       open_kongs = kong_indices - concealed_kongs
-      context = {
-        form: form, melds: melds, before: before, suits: suits,
-        honors: honors, all: all, counts: counts, kong_indices: kong_indices,
+      context = hand.merge(form: form, kong_indices: kong_indices,
         wind_indices: wind_indices, dragon_indices: dragon_indices, concealed_indices: concealed_indices, chow_indices: chow_indices,
-        pung_indices: pung_indices, groups: groups, concealed: concealed, closed: closed,
-        self_draw: self_draw, concealed_kongs: concealed_kongs, open_kongs: open_kongs, flags: flags,
-        round_wind: round_wind, seat_wind: seat_wind, raw_melds: raw_melds, winning_tile: winning_tile,
-        wait: wait, flowers: flowers, standard: standard
-      }
+        pung_indices: pung_indices, groups: groups, concealed_kongs: concealed_kongs, open_kongs: open_kongs,
+        wait: wait, standard: form.type == :standard)
       higher_patterns(context, add)
       basic_patterns(context, add)
       group_patterns(groups, chow_indices, pung_indices, add)
@@ -131,8 +149,8 @@ module GameRoomMahjong
 
     def basic_patterns(context, add)
       standard = context.fetch(:standard)
-      form, melds, before, suits, honors, all, counts, kong_indices, wind_indices, dragon_indices, concealed_indices, chow_indices, pung_indices, groups, closed, self_draw, concealed_kongs, open_kongs, flags, round_wind, seat_wind, raw_melds, winning_tile, wait, flowers = context.values_at(
-        :form, :melds, :before, :suits, :honors, :all, :counts, :kong_indices, :wind_indices, :dragon_indices, :concealed_indices, :chow_indices, :pung_indices, :groups, :closed, :self_draw, :concealed_kongs, :open_kongs, :flags, :round_wind, :seat_wind, :raw_melds, :winning_tile, :wait, :flowers)
+      form, melds, suits, honors, all, counts, kong_indices, wind_indices, dragon_indices, concealed_indices, chow_indices, pung_indices, groups, closed, self_draw, concealed_kongs, open_kongs, flags, round_wind, seat_wind, wait, flowers = context.values_at(
+        :form, :melds, :suits, :honors, :all, :counts, :kong_indices, :wind_indices, :dragon_indices, :concealed_indices, :chow_indices, :pung_indices, :groups, :closed, :self_draw, :concealed_kongs, :open_kongs, :flags, :round_wind, :seat_wind, :wait, :flowers)
       add.call(38, nil, nil, wind_indices) if wind_indices.length >= 3
       reversible = [9, 10, 11, 12, 13, 16, 17, 19, 21, 22, 23, 25, 26, 31]
       add.call(40) if all.all? { |kind| reversible.include?(kind) }
@@ -171,7 +189,7 @@ module GameRoomMahjong
       open_kongs.each { |index| add.call(74, [index]) }
       add.call(75) if suits.length == 2
       add.call(76) unless honors
-      if (standard || form.type == :knitted_straight) && MCRShapes.waits(before, melds: raw_melds) == [winning_tile]
+      if (standard || form.type == :knitted_straight) && %i[edge closed pair].include?(wait) && context[:single_wait].call
         add.call(77) if wait == :edge
         add.call(78) if wait == :closed
         add.call(79) if wait == :pair
@@ -227,6 +245,6 @@ module GameRoomMahjong
       kinds.all? { |kind| kind < 27 && kind / 9 == kinds.first / 9 } &&
         steps.any? { |step| kinds.each_cons(2).all? { |first, second| second - first == step } }
     end
-    private_class_method :higher_patterns, :basic_patterns, :group_patterns, :shifted?
+    private_class_method :prepare_hand, :placement_candidates, :higher_patterns, :basic_patterns, :group_patterns, :shifted?
   end
 end

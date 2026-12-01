@@ -29,8 +29,7 @@ module GameRoomTournaments
         raise Invalid, :invalid_native_uuid
       end
       raise Invalid, :unassigned_roles unless data['roles_status'] == 'confirmed'
-      people!(data)
-      options!(data, registry)
+      validate_roster_and_options!(data, registry: registry)
       reservation!(data)
       fields!(data['create'], %w[operation_id proof_ref])
       data['create'].each_value { |text| Data.text!(text, bytes: 256) }
@@ -72,14 +71,11 @@ module GameRoomTournaments
       end
     end
 
-    def self.options!(data, registry)
-      raise Invalid, :invalid_game unless data['game_id'].match?(/\A[a-z0-9_]+\z/)
-      settings = { 'players_per_match' => data['players'].size, 'game_options' => data['options'] }
-      # Reużycie walidatora typów/choices/gry bez zmiany przyjętego Publication.
-      Publication.send(:validate_game, data['game_id'], settings, registry)
-      unless settings['game_options'].eql?(data['options'])
-        raise Invalid, :incomplete_game_options
-      end
+    # A reservation binds exactly the roster and options that a request could
+    # agree to. The two stages must not drift on roles, seats or game defaults.
+    def self.validate_roster_and_options!(data, registry:)
+      people!(data)
+      Publication.validate_match_options!(data['game_id'], data['options'], count: data['players'].size, registry: registry)
     end
 
     def self.reservation!(data)
@@ -92,7 +88,7 @@ module GameRoomTournaments
       ready.each_value { |revision| Data.text!(revision, bytes: 256) }
     end
 
-    private_class_method :fields!, :people!, :options!, :reservation!
+    private_class_method :fields!, :people!, :reservation!
 
     def initialize(data)
       @data = data

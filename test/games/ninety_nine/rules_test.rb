@@ -133,7 +133,7 @@ history = []
 state = controlled_state(game, players)
 state[:total] = 30
 state[:hands]["Bob"] = ["03C"]
-game.send(:apply_play, state, ninety_event(11, "Bob", "play", "03C|normal"), "Bob", repository, history)
+game.send(:apply_play, state, ninety_event(11, "Bob", "play", "03C|normal"), "Bob", 11, history)
 assert(state[:tokens]["Alice"] == 8 && state[:tokens]["Carol"] == 8, "reaching 33 did not charge every other player")
 assert(state[:tokens]["Bob"] == 9, "the player reaching 33 was charged")
 
@@ -141,7 +141,7 @@ history = []
 state = controlled_state(game, players)
 state[:total] = 43
 state[:hands]["Bob"] = ["0TC"]
-game.send(:apply_play, state, ninety_event(12, "Bob", "play", "0TC|minus"), "Bob", repository, history)
+game.send(:apply_play, state, ninety_event(12, "Bob", "play", "0TC|minus"), "Bob", 12, history)
 assert(state[:total] == 33, "a 10 subtracting from 43 did not reduce to 33")
 assert(state[:tokens]["Alice"] == 9 && state[:tokens]["Bob"] == 9 && state[:tokens]["Carol"] == 9, "reaching 33 by subtraction should not charge anyone")
 
@@ -149,7 +149,7 @@ history = []
 state = controlled_state(game, players)
 state[:total] = 76
 state[:hands]["Bob"] = ["0TC"]
-game.send(:apply_play, state, ninety_event(13, "Bob", "play", "0TC|minus"), "Bob", repository, history)
+game.send(:apply_play, state, ninety_event(13, "Bob", "play", "0TC|minus"), "Bob", 13, history)
 assert(state[:total] == 66, "a 10 subtracting from 76 did not reduce to 66")
 assert(state[:tokens]["Alice"] == 9 && state[:tokens]["Bob"] == 9 && state[:tokens]["Carol"] == 9, "reaching 66 by subtraction should not charge anyone")
 
@@ -157,7 +157,7 @@ history = []
 state = controlled_state(game, players)
 state[:total] = 33
 state[:hands]["Bob"] = ["02C"]
-game.send(:apply_play, state, ninety_event(14, "Bob", "play", "02C|normal"), "Bob", repository, history)
+game.send(:apply_play, state, ninety_event(14, "Bob", "play", "02C|normal"), "Bob", 14, history)
 assert(state[:total] == 66, "doubling 33 did not become 66")
 assert(state[:tokens]["Alice"] == 8 && state[:tokens]["Bob"] == 9 && state[:tokens]["Carol"] == 8, "reaching 66 by doubling did not charge every other player")
 
@@ -165,7 +165,7 @@ history = []
 state = controlled_state(game, players)
 state[:total] = 33
 state[:hands]["Bob"] = ["09C"]
-game.send(:apply_play, state, ninety_event(15, "Bob", "play", "09C|normal"), "Bob", repository, history)
+game.send(:apply_play, state, ninety_event(15, "Bob", "play", "09C|normal"), "Bob", 15, history)
 assert(state[:total] == 33, "a 9 changed the pile total")
 assert(state[:tokens]["Alice"] == 9 && state[:tokens]["Bob"] == 9 && state[:tokens]["Carol"] == 9, "leaving the total at 33 should not charge anyone")
 
@@ -173,28 +173,28 @@ history = []
 state = controlled_state(game, players)
 state[:total] = 66
 state[:hands]["Bob"] = ["02C"]
-game.send(:apply_play, state, ninety_event(16, "Bob", "play", "02C|normal"), "Bob", repository, history)
+game.send(:apply_play, state, ninety_event(16, "Bob", "play", "02C|normal"), "Bob", 16, history)
 assert(state[:total] == 33, "playing a 2 at 66 did not reduce the total to 33")
 assert(state[:tokens]["Alice"] == 9 && state[:tokens]["Bob"] == 9 && state[:tokens]["Carol"] == 9, "reaching 33 by halving should not charge anyone")
 
 history = []
 state = controlled_state(game, players)
 state[:hands]["Bob"] = ["04C"]
-game.send(:apply_play, state, ninety_event(17, "Bob", "play", "04C|normal"), "Bob", repository, history)
+game.send(:apply_play, state, ninety_event(17, "Bob", "play", "04C|normal"), "Bob", 17, history)
 assert(state[:direction] == -1, "four did not reverse the direction")
 assert(state[:pending_player] == "Alice", "reversed play selected the wrong next player")
 
 history = []
 state = controlled_state(game, players)
 state[:hands]["Bob"] = ["0JC"]
-game.send(:apply_play, state, ninety_event(18, "Bob", "play", "0JC|normal"), "Bob", repository, history)
+game.send(:apply_play, state, ninety_event(18, "Bob", "play", "0JC|normal"), "Bob", 18, history)
 assert(state[:pending_player] == "Alice", "jack did not skip the next player")
 
 history = []
 state = controlled_state(game, players)
 state[:tokens]["Bob"] = 3
 state[:hands]["Bob"] = []
-game.send(:apply_no_cards, state, ninety_event(19, "Bob", "no_cards"), "Bob", repository, history)
+game.send(:apply_no_cards, state, "Bob", 19, history)
 assert(state[:tokens]["Bob"] == 0 && !state[:eliminated]["Bob"], "a player paying their last tokens was eliminated too early")
 
 state = controlled_state(game, players)

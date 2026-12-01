@@ -21,7 +21,7 @@ module GameRoomDuckRacing
       # from this read-only, nil-ID projection.
       unless (session_id.nil? || session_id.is_a?(Integer) && session_id.positive?) && player_count.is_a?(Integer) &&
           player_count.between?(2, 8) && laps.is_a?(Integer) && laps.between?(1, 10) &&
-          fingerprint.is_a?(String) && /\A[0-9a-f]{64}\z/.match?(fingerprint)
+          (fingerprint.nil? || fingerprint.is_a?(String) && /\A[0-9a-f]{64}\z/.match?(fingerprint))
         raise ArgumentError, "Invalid race session"
       end
       unless !Challenges.eligible(player_count: 2, enabled: enabled_challenges).empty? &&
@@ -29,7 +29,7 @@ module GameRoomDuckRacing
         raise ArgumentError, "Select a challenge for duels and the whole group"
       end
       {session_id: session_id, player_count: player_count, laps: laps,
-        enabled_challenges: enabled_challenges.dup, fingerprint: fingerprint.dup,
+        enabled_challenges: enabled_challenges.dup, fingerprint: fingerprint&.dup,
         revision: 0, race: nil, round: nil, last_resolution: nil,
         point_receipt: nil, private_closures: [], result_closures: [], notices: []}
     end
@@ -37,6 +37,7 @@ module GameRoomDuckRacing
     # Caller applies to an isolated candidate and publishes it only on success.
     # An invalid action may not mutate the accepted replay or consume its RNG.
     def apply(state, data, seat:, moderator:, now_ms:, resources: {})
+      return false if unverified_quiz?(state)
       return false unless data.is_a?(Hash) && data.keys.all? { |key| key.is_a?(String) } &&
         INPUTS.include?(data["action"]) && valid_time?(now_ms) &&
         seat.is_a?(Integer) && seat.between?(0, state[:player_count] - 1)
@@ -50,7 +51,7 @@ module GameRoomDuckRacing
         return false unless data['seed'].is_a?(Integer) && data['seed'].between?(0, (1 << 128) - 1)
       end
       if action == "start"
-        return false unless moderator && state[:race].nil? && data["seed"].is_a?(Integer) && data["seed"] >= 0
+        return false unless moderator && state[:fingerprint] && state[:race].nil? && data["seed"].is_a?(Integer) && data["seed"] >= 0
         return false unless [nil, 2].include?(data['challenge_flow'])
         # Only new starts opt in. Accepted older begin/advance records must
         # retain their meaning when replaying saved or already running games.
@@ -259,7 +260,7 @@ module GameRoomDuckRacing
       elsif round[:private]&.fetch(:phase) == :collecting
         protocol = round[:private]
         return "advance" if protocol[:seats].all? { |seat| protocol[:commitments].key?(seat) }
-      elsif round[:engine] && ChallengeEngine.expire(copy(round[:engine]), now_ms: now_ms - round[:started_at])
+      elsif round[:engine] && ChallengeEngine.expiry_due?(round[:engine], now_ms: now_ms - round[:started_at])
         return "advance"
       end
       nil
@@ -301,6 +302,14 @@ module GameRoomDuckRacing
         result = ChallengeEngine.settlement(round[:challenge][:kind], balances: round[:balances], results: results)
         complete(state, result, results, now_ms)
       elsif round[:private]&.fetch(:phase) == :finished
+        # A choice is an index into the edition pinned by the authenticated
+        # start. Another local edition must never credit a different racer.
+        # Keep the accepted disclosures so installing the right set restores
+        # the exact position; do not fabricate a cancellation or a result.
+        if round[:challenge][:kind] == 'quiz' && !QuestionSets.matching?(resources, state[:fingerprint])
+          round[:phase] = :unverified_quiz
+          return
+        end
         verifier_class = round[:private][:compact] ? CompactAttempt::Verifier : TraceVerifier
         verifier = verifier_class.new(challenge: round[:challenge], balances: round[:balances], resources: resources)
         resolved = PrivateRound.replay(round[:private], adapter: verifier)
@@ -375,6 +384,7 @@ module GameRoomDuckRacing
     # Called while replaying the accepted roster transition, before processing
     # a new controller's input. A different owner alone is not a seat change.
     def participants_changed(state, seats:, now_ms:)
+      return false if unverified_quiz?(state)
       return false unless state[:round] && (state[:round][:challenge][:participants] & seats).any?
       state[:round][:last_seen].transform_values! { now_ms }
       state[:notices] = []
@@ -388,6 +398,7 @@ module GameRoomDuckRacing
     end
 
     def streamlined?(state); state[:challenge_flow] == 2; end
+    def unverified_quiz?(state); state.dig(:round, :phase) == :unverified_quiz; end
 
     def valid_time?(time)
       time.is_a?(Integer) && time >= 0

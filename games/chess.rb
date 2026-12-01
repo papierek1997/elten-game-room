@@ -252,8 +252,7 @@ module GameRoomGames
 
     def custom_game_shortcuts(replay, viewer)
       own_index = player_index(replay.players, viewer)
-      own_index = 0 if own_index == nil
-      owner = replay.players[own_index]
+      owner = replay.players[own_index || 0]
       shortcuts = [
         announcement_shortcut(
           key: "c",
@@ -285,15 +284,10 @@ module GameRoomGames
         "n" => ["knight", _("knight")],
         "p" => ["pawn", _("pawn")]
       }.each do |key, (kind, piece_name)|
-        shortcuts << surface_shortcut(
-          key: key,
+        shortcuts << piece_navigation_shortcut(
+          key: key, owner: owner, kind: kind, observer_piece: (piece_name if own_index.nil?),
           label: _("go to your next %{piece}") % { piece: piece_name },
-          command: "navigate_piece",
-          payload: {
-            "owner" => owner,
-            "kind" => kind,
-            "empty_message" => _("You have no %{piece}.") % { piece: piece_name }
-          }
+          empty_message: _("You have no %{piece}.") % { piece: piece_name }
         )
       end
       shortcuts
@@ -422,8 +416,8 @@ module GameRoomGames
     end
 
     def describe_event(event, repository, replay, _viewer)
-      replay.history.filter_map do |entry|
-        entry.text if entry.event_id.to_i == repository.event_id(event).to_i && [:move, :promotion, :check].include?(entry.kind)
+      GameRoomSnapshot.history_for_event(replay.history, repository.event_id(event)).filter_map do |entry|
+        entry.text if [:move, :promotion, :check].include?(entry.kind)
       end
     end
 
@@ -447,6 +441,7 @@ module GameRoomGames
     def chess_castling_error(state, colour, origin, destination)
       row = colour == "w" ? 0 : 7
       return nil if origin != [4, row] || destination[1] != row || ![2, 6].include?(destination[0])
+      return nil unless state[:board][row][4] == "#{colour}K"
       return _("You cannot castle while your king is in check.") if in_check?(state, colour)
 
       king_side = destination[0] == 6
@@ -547,7 +542,9 @@ module GameRoomGames
       return [] if colour == nil
 
       @chess_moves_cache[key] = pseudo_moves(state, colour).select do |move|
-        copy = duplicate_state(state)
+        # A king-safety probe only moves pieces on its own board. It never
+        # finishes a turn or checks threefold repetition.
+        copy = state.merge(board: state[:board].map(&:dup), positions: nil)
         apply_chess_move!(copy, move, actor, simulation: true)
         !in_check?(copy, colour)
       end
@@ -700,6 +697,9 @@ module GameRoomGames
         end
         return
       end
+      # After a pawn move or a capture, no earlier board can recur. Keep the
+      # new position as occurrence one, including after a deferred promotion.
+      state[:positions] = Hash.new(0) if state[:halfmove].zero?
       key = position_key(state)
       state[:positions][key] += 1
       if state[:halfmove] >= 100 || state[:positions][key] >= 3 || insufficient_material?(state[:board])
@@ -733,12 +733,12 @@ module GameRoomGames
       ray_attacked?(board, x, y, by_colour, ROOK_STEPS, %w[R Q])
     end
 
-    def attackers_of(state, x, y, colours)
+    def attackers_of(board, x, y, colours)
       result = []
-      state[:board].each_with_index do |row, source_y|
+      board.each_with_index do |row, source_y|
         row.each_with_index do |code, source_x|
           next if code == nil || !colours.include?(code[0])
-          next if !piece_attacks_square?(state[:board], code, source_x, source_y, x, y)
+          next if !piece_attacks_square?(board, code, source_x, source_y, x, y)
 
           result << [code, source_x, source_y]
         end
@@ -863,29 +863,30 @@ module GameRoomGames
 
 
     def square_threat_details(state, viewer)
+      # Describe the displayed position even if a newer event has arrived but
+      # its surface has not replaced this one yet. E queries just one field.
+      board = state[:board].map(&:dup)
       viewer_colour = colour_for(state, viewer)
       colours = if viewer_colour == nil
         %w[w b]
       else
         [viewer_colour == "w" ? "b" : "w"]
       end
-      Array.new(SIZE) do |y|
-        Array.new(SIZE) do |x|
-          field = field_label(x, y)
-          attackers = attackers_of(state, x, y, colours)
-          if attackers.empty?
-            viewer_colour == nil ?
-              _("No piece attacks %{field}.") % { field: field } :
-              _("No opposing piece attacks %{field}.") % { field: field }
-          else
-            descriptions = attackers.map do |code, source_x, source_y|
-              _("%{piece} from %{field}") % {
-                piece: chess_piece_label(code),
-                field: field_label(source_x, source_y)
-              }
-            end
-            _("%{field} is attacked by %{pieces}.") % { field: field, pieces: descriptions.join(", ") }
+      lambda do |x, y|
+        field = field_label(x, y)
+        attackers = attackers_of(board, x, y, colours)
+        if attackers.empty?
+          viewer_colour == nil ?
+            _("No piece attacks %{field}.") % { field: field } :
+            _("No opposing piece attacks %{field}.") % { field: field }
+        else
+          descriptions = attackers.map do |code, source_x, source_y|
+            _("%{piece} from %{field}") % {
+              piece: chess_piece_label(code),
+              field: field_label(source_x, source_y)
+            }
           end
+          _("%{field} is attacked by %{pieces}.") % { field: field, pieces: descriptions.join(", ") }
         end
       end
     end

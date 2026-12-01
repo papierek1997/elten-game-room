@@ -30,10 +30,27 @@ assert_equal(21, engine.public_view(state, viewer: nil)[:completed_totals][hidde
 
 # A public winning target changes the risk decision; hidden deck order does not.
 view = {type: 'risky_dice', participants: [0, 1], finished: false, turn_seat: 0,
-  completed_totals: {1 => 26}, own: {done: false, total: 12, rolls: [[6], [6]], die: {die_sides: 6}}}
+  completed_totals: {1 => 26}, own: {done: false, total: 12, rolls: [[6, 6]], die: {die_sides: 6}}}
 assert_equal(:save, bot.choose(view, seat: 0, random: Random.new(1))[:kind])
 view[:completed_totals] = {1 => 24}
 assert_equal(:roll, bot.choose(view, seat: 0, random: Random.new(1))[:kind])
+[[0, 6, 14, 19], [29, 10, 17, 17]].each do |seed, sides, target, total|
+  dice = [0,1].to_h { |seat| [seat, {die_sides: sides, die_rolls: sides == 6 ? 0 : 2}] }
+  match = engine.start('risky_dice', seats: [0,1], seed: seed, now_ms: 0, dice: dice)
+  first = engine.public_view(match, viewer: nil).fetch(:turn_seat)
+  other = 1 - first
+  press = lambda do |seat, kind|
+    now = engine.public_view(match, viewer: seat).fetch(:turn_started_at_ms) + 1
+    assert(engine.submit(match, seat: seat, action: {kind: kind, press_id: now}, now_ms: now))
+  end
+  press.call(first, :roll) until engine.public_view(match, viewer: first)[:own][:total] >= target
+  press.call(first, :save)
+  press.call(other, :roll) until engine.public_view(match, viewer: other)[:own][:total] >= total
+  observed = engine.public_view(match, viewer: other)
+  assert_equal([target, total], [observed[:completed_totals][first], observed[:own][:total]])
+  assert_equal(dice.transform_values { |die| die[:die_sides] }, observed[:die_sides])
+  assert_equal(:save, bot.choose(observed, seat: other, random: Random.new(1)).fetch(:kind))
+end
 view[:deck], view[:answer] = [1], 24
 assert_equal(:roll, bot.choose(view, seat: 0, random: Random.new(1))[:kind])
 puts 'PASS numeric public target, guaranteed win, fixed-ace settlement and privacy'

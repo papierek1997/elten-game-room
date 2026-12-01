@@ -40,7 +40,7 @@ require_relative '../../../lib/game_event_presenter'
       presenter = GameRoomEventPresenter.new(game: -> { game }, repository: -> { repository },
         program: -> { program }, viewer: -> { user }, client: -> { nil }, surface_state: -> { {} },
         clock: -> { 0.0 }, covered: -> { false }, speech: ->(text) { spoken << text },
-        trace: ->(*) {}, history_changed: ->(*) {}, session_changed: -> {})
+        trace: ->(*) {}, session_changed: -> {})
       presenter.last_seen_event_id = 0
       presenter.process_new_events(rep, session: snapshot.session)
       assert(spoken.grep(/^Cards in hand:/) == own, "#{variant}/#{user}: presenter lost or repeated the own hand")

@@ -28,6 +28,18 @@ game = GameRoomGames::DuckRacing.new
   s = h.replay('Alice').state
   assert(s[:round][:phase] == :playing, 'challenge did not begin')
   seat = logic::ChallengeEngine.current_turn(s[:round][:engine])
+  # A delayed press or early deadline can carry a perfectly valid receipt.
+  # Rejection must leave the entire engine, including every random stream,
+  # exactly as it was for the next legitimate input.
+  engine = logic::Session.copy(s[:round][:engine])
+  pristine = Marshal.dump(engine)
+  input = {kind: :roll, press_id: 1}
+  assert(!logic::ChallengeEngine.submit(engine, seat: 1 - seat, action: input, now_ms: 1, seed: 11), 'wrong seat rolled')
+  assert(Marshal.dump(engine) == pristine, 'rejected turn changed a random stream')
+  assert(!logic::ChallengeEngine.submit(engine, seat: seat, action: input, now_ms: engine[:model][:deadline_ms], seed: 13), 'late roll accepted')
+  assert(Marshal.dump(engine) == pristine, 'late roll changed a random stream')
+  assert(!logic::ChallengeEngine.expire(engine, now_ms: 1, seed: 17), 'expired before deadline')
+  assert(Marshal.dump(engine) == pristine, 'early deadline changed a random stream')
   actor = h.users[seat]
   selected = {'action'=>'input', 'challenge'=>s[:round][:challenge][:id], 'input'=>{'kind'=>'roll','press_id'=>1}}
   h.view(actor).next_random_values = Array.new(16, 72)

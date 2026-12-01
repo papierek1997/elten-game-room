@@ -213,7 +213,8 @@ module GameRoomDuckRacing
       def count_ducks
         count = listen.length
         wrong = @random.rand(100) < 18
-        input({kind: :answer, value: wrong ? count + (@random.rand(2).zero? ? -1 : 1) : count}, at: after(700, 1_200))
+        guess = wrong ? NumericBot.mistyped_answer(count, @random.rand(2).zero? ? -1 : 1) : count
+        input({kind: :answer, value: guess}, at: after(700, 1_200))
         return if @trace.finished?
         input({kind: :replay}, at: after(350, 450))
         count = listen.length

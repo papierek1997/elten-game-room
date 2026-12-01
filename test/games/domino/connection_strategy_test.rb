@@ -12,6 +12,24 @@ assert(tiles.playable_count(%w[120 130 140], [1]) == 1, 'A single end cannot fol
 assert(tiles.playable_count(%w[120 130 140], [1,1]) == 2, 'Two ends cannot follow three branches')
 assert(tiles.playable_count(%w[120 230 340], [1]) == 3, 'A real three-tile trail was missed')
 assert(tiles.playable_count(%w[120 130 140], [1],limit:0) == 3, 'Exhausted analysis must use the old component bound')
+# A real eight-seat Mexican Train position with three indistinguishable
+# ends. The forecast must be exact within a small budget, not just return
+# the component bound by coincidence. Each physical tile is decoded once.
+short_hand = %w[6a0 5c0 470 550 0c0 120 030 3c0]
+decoded = fallbacks = 0
+counter = TracePoint.new(:call) do |ev|
+  next unless ev.self.equal?(tiles)
+  decoded += 1 if ev.method_id == :faces
+  fallbacks += 1 if ev.method_id == :reachable
+end
+counter.enable(target_thread: Thread.current) do
+  [ [7,3,12,12,12], [12,7,12,3,12] ].each do |ends|
+    before_ends = ends.dup
+    assert(tiles.playable_count(short_hand, ends, limit: 110) == 6, 'The same available ends changed the best trail')
+    assert(ends == before_ends, 'A forecast reordered real trains')
+  end
+end
+assert(fallbacks.zero? && decoded == 2 * short_hand.size, 'Repeated identical tiles/ends exhausted the search budget')
 %w[domino mexican_train].each do |id|
   game = id == 'domino' ? GameRoomGames::Domino.new : GameRoomGames::MexicanTrain.new
   state = position(game, {'A'=>own.dup, 'B'=>opponent.dup}, chain: chain(2, 4), stock: [], options: {'forbid_draw'=>true})

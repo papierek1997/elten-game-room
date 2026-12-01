@@ -21,7 +21,7 @@ module GameRoomAudioEncoding
      "-frame_duration", FRAME_MS.to_s, "-ar", SAMPLE_RATE.to_s, "-f", "opus", target]
   end
 
-  def self.encode(source, target, ffmpeg: "ffmpeg", ffprobe: "ffprobe")
+  def self.encode(source, target, ffmpeg: "ffmpeg", ffprobe: "ffprobe", audio_filter: nil)
     source = File.realpath(source)
     target = File.expand_path(target)
     raise "Output must have the .opus extension" unless File.extname(target) == ".opus"
@@ -29,10 +29,12 @@ module GameRoomAudioEncoding
     original = probe(source, ffprobe: ffprobe).fetch("streams").select { |s| s["codec_type"] == "audio" }
     raise "Expected exactly one audio stream" unless original.length == 1
     # A fresh temporary file prevents a failed conversion leaving a partial asset.
-    # No -ac or gain/trim filters: preserve channels, level and the complete recording.
+    # No -ac or implicit filters. Authors can explicitly request a pitch effect.
     Tempfile.create(["gr-opus-", ".opus"], File.dirname(target)) do |temporary|
       temporary.close
-      _output, error, status = Open3.capture3(ffmpeg, *arguments(source, temporary.path))
+      options = arguments(source, temporary.path)
+      options.insert(options.index("-c:a"), "-af", audio_filter) if audio_filter
+      _output, error, status = Open3.capture3(ffmpeg, *options)
       raise "Audio encoding failed: #{error}" unless status.success?
       encoded = probe(temporary.path, ffprobe: ffprobe).fetch("streams")
       valid = encoded.length == 1 && encoded[0]["codec_name"] == "opus" &&

@@ -4,6 +4,7 @@ require_relative "../lib/game_bots"
 require_relative "bridge/rules"
 require_relative "../lib/server_random"
 require_relative "bridge/private_cards"
+require_relative "public_event_replay"
 
 require_relative "../lib/game_room_localization"
 
@@ -16,6 +17,7 @@ module GameRoomGames
   # reference score. Seats are kept as indices 0..3 (North, East, South,
   # West); side 0 (team:0) is North-South and side 1 (team:1) East-West.
   class Bridge < CardGame
+    include AccountCardReplay
     def round_pause_seconds(_replay); GameRoomRoundPause::SECONDS; end
     def player_spatial_audio?; true; end
     prepend BridgePrivateCards
@@ -167,39 +169,35 @@ module GameRoomGames
       values["honors"] ? _("rubber, honours scored") : _("rubber, without honours")
     end
 
-    def replay(session, events, repository)
-      players = repository.players_for(session)
-      options = options_from_json(session["options"])
-      state = initial_state(players, options)
-      GameRoomPrivateCardLedger.initialize_state(state, session) if GameRoomPrivateCards.enabled?(session)
-      accepted = []
-      history = [starting_history_for(state)]
-
-      events.each do |event|
-        break if state[:winner] != nil || state[:draw]
-
-        accepted << event if apply_replay_event(state, event, session, repository, history)
-      end
-
-      build_replay(state, players, accepted, history)
-    end
-
     def incremental_replay(replay, session, events, repository)
       return nil if replay == nil || replay.state == nil
 
       state = replay.state
+      # A UI-owned projection can grow without modifying a retained checkpoint.
+      old_events = replay.accepted_events
+      mapped = GameRoomParticipantDecisionEvents.for(replay)
+      separate_authors = !mapped.equal?(old_events)
+      if old_events.frozen?
+        replay.accepted_events = Array.new(old_events)
+        GameRoomParticipantDecisionEvents.attach(replay, replay.accepted_events) unless separate_authors
+      end
+      if separate_authors && mapped.frozen?
+        GameRoomParticipantDecisionEvents.attach(replay, mapped = Array.new(mapped))
+      end
+      prefix = replay.history if replay.history.is_a?(GameRoomSnapshot::HistoryLog) && replay.history.frozen?
+      history = prefix ? [] : replay.history
       events.each do |event|
         break if state[:winner] != nil || state[:draw]
 
-        if apply_replay_event(state, event, session, repository, replay.history)
-          decision_events = GameRoomParticipantDecisionEvents.for(replay)
-          unless decision_events.equal?(replay.accepted_events)
+        if apply_replay_event(state, event, session, repository, history)
+          if separate_authors
             actor = repository.actor_of(event, session)
-            decision_events << event.merge("__replay_actor" => actor, "actor" => actor)
+            mapped << event.merge("__replay_actor" => actor, "actor" => actor)
           end
           replay.accepted_events << event
         end
       end
+      replay.history = GameRoomSnapshot::HistoryLog.append(prefix, history) if prefix
       replay.current_player = state[:current_player]
       replay.winner = state[:winner]
       replay.draw = state[:draw]
@@ -307,7 +305,7 @@ module GameRoomGames
 
     def describe_event(event, repository, replay, viewer)
       event_id = repository.event_id(event)
-      entries = replay.history.select { |entry| entry.event_id.to_i == event_id && ![:start, :turn, :result].include?(entry.kind) }
+      entries = GameRoomSnapshot.history_for_event(replay.history, event_id).reject { |entry| [:start, :turn, :result].include?(entry.kind) }
       return nil if entries.empty?
 
       entries.map(&:text)
@@ -334,18 +332,7 @@ module GameRoomGames
       state[:winner] != nil || state[:draw]
     end
 
-    def build_replay(state, players, accepted, history)
-      Replay.new(
-        board: nil,
-        players: players,
-        current_player: state[:current_player],
-        winner: state[:winner],
-        draw: state[:draw],
-        accepted_events: accepted,
-        history: history,
-        state: state
-      )
-    end
+    def initial_public_history_entry(_players, state); starting_history_for(state); end
 
     def initial_state(players, options)
       {
@@ -590,7 +577,7 @@ module GameRoomGames
       state[:trick] << [seat, card]
       event_id = repository.event_id(event)
       history << HistoryEntry.new(key: "play:#{event_id}", text: play_text(state, seat, card), event_id: event_id,
-        actor: actor, kind: :play, value: card)
+        actor: actor, kind: :play, field: seat == dummy_seat(state) ? 'dummy' : 'hand', value: card)
       reveal_dummy(state, event_id, history) unless state[:dummy_visible] || state[:private_cards]
 
       if state[:trick].length < R::SEATS

@@ -91,6 +91,17 @@ normal = {
   "partnership" => false,
   "quicksand" => false
 }
+%w[all All Grace].each do |third|
+  names = ['Alice', 'Bob', third]
+  individual = GameRoomGames::Spades::Scoring.new(names, normal)
+  bids, tricks = names.zip([1, 2, 3]).to_h, names.zip([7, 8, 2]).to_h
+  expected = names.zip([16, 26, -30]).to_h
+  assert(individual.members_for(third) == [third], 'A nickname must not select the whole table')
+  result = individual.apply(bids: bids, tricks: tricks, scores: {})
+  assert(result.scores == expected, 'Individual tricks were attributed to another player')
+  replay = GameRoomGames::Replay.new(state: {players: names, options: normal, units: names, scores: result.scores})
+  assert(game.participant_scores(replay) == expected, 'Published individual scores depend on a nickname')
+end
 scoring = GameRoomGames::Spades::Scoring.new(players, normal)
 exact = scoring.apply(
   bids: { "Alice" => 2, "Bob" => 3, "Carol" => 3, "Dave" => 3 },
@@ -208,6 +219,10 @@ end
 before_play = game.replay(session, play_events, repository)
 opening_actions = game.legal_actions(before_play, "Bob")
 assert(opening_actions.none? { |action| action["card"].end_with?("S") }, "spades may be led before they are broken")
+lead_spade = before_play.state[:hands].fetch("Bob").find { |card| card.end_with?("S") }
+rejected = ->(view, user, card) { game.action_for({"kind"=>"card","action"=>"select","card"=>card}, view, user) }
+assert(lead_spade && rejected.call(before_play, "Bob", lead_spade) == [:spades_not_broken, nil],
+  "An illegal opening spade was reported as failing to follow another player")
 
 carol_hand = before_play.state[:hands]["Carol"]
 lead = opening_actions.find do |action|
@@ -217,6 +232,8 @@ assert(lead != nil, "the deterministic deal did not provide a follow-suit test c
 play_events << spades_event(6, "Bob", "play", lead["card"])
 after_lead = game.replay(session, play_events, repository)
 responses = game.legal_actions(after_lead, "Carol").map { |action| action["card"] }
+off_suit = (carol_hand - responses).first
+assert(off_suit && rejected.call(after_lead, "Carol", off_suit) == [:must_follow_suit, nil], "A follower got the opening-lead explanation")
 assert(
   responses.all? { |card| card.end_with?(lead["card"][-1]) },
   "a player was allowed to ignore the led suit"

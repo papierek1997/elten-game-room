@@ -224,11 +224,11 @@ Algunos juegos ofrecen ajustes o interruptores personales con Ctrl+P
 y en el menú de la mesa. Afectan a tu experiencia, no a la variante común
 elegida por el anfitrión.
 
-En los juegos con una pausa tras liquidar la ronda, esta dura cinco segundos.
-Durante esa pausa, el anfitrión puede pulsar Shift+P en el área de juego para
-detener la partida sin límite de tiempo. Al pulsarlo de nuevo, se reanuda
-y termina la parte restante de la pausa breve. El chat y el historial siguen
-disponibles. En Poker, el tiempo entre manos no cuenta para la siguiente subida de ciegas.
+En los juegos con una pausa de cinco segundos entre rondas, el anfitrión
+puede pulsar Shift+P en el área de juego durante la pausa para prolongarla.
+Al volver a pulsar Shift+P, la pausa termina de inmediato. Mientras tanto,
+el chat y el historial siguen disponibles. En Poker, el tiempo entre manos
+no cuenta para la siguiente subida de ciegas.
 
 ### Ordenar cartas y encontrar una jugada
 

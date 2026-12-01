@@ -451,7 +451,7 @@ module GameRoomGames
 
       remaining = state[:deadline].to_i - now.to_i
       announcements = []
-      if remaining <= 20 && remaining > 0
+      if state[:options].fetch('round_time').to_i >= 20 && remaining.between?(1, 20)
         announcements << ["categories:#{round_id(state)}:twenty", _("20 seconds remain."), "buzzer2", :skip_on_reconstruction]
       end
       if remaining <= 0
@@ -541,7 +541,9 @@ module GameRoomGames
         end
         return []
       end
-      entries.map(&:text)
+      # The final standings stay in history. The presenter speaks the
+      # definitive result, including the winning score, after those standings.
+      entries.filter_map { |entry| entry.text unless entry.kind == :result }
     end
 
     def result_text(replay)
@@ -938,12 +940,9 @@ module GameRoomGames
       if state[:final_end_round] == nil && highest >= target
         remaining = state[:options]["judge_mode"] == JUDGE_ROTATING ? state[:judge_queue].length : 0
         state[:final_end_round] = state[:completed_rounds] + remaining
-        history << history_entry(
-          event_id,
-          _("The target score was reached. The final judge cycle has begun."),
-          "",
-          :final_cycle
-        )
+        if remaining.positive?
+          history << history_entry(event_id, _("The target score was reached. The final judge cycle has begun."), "", :final_cycle)
+        end
       end
       return [nil, false] if state[:final_end_round] == nil || state[:completed_rounds] < state[:final_end_round]
 
@@ -954,14 +953,14 @@ module GameRoomGames
           leaders.any? { |leader| same_user?(leader, player) }
         end
         state[:final_end_round] = state[:completed_rounds] + (outside_judges.empty? ? cycle : 1)
-        history << history_entry(
-          event_id,
+        message = if outside_judges.empty?
+          _("The lead is tied. Another complete judge cycle will be played.")
+        else
           _("The lead is tied. A tie-break will be played only by %{players}; the judge will be selected from the other participants.") % {
             players: leaders.map { |player| participant_name(player) }.join(", ")
-          },
-          "",
-          :tie_cycle
-        )
+          }
+        end
+        history << history_entry(event_id, message, "", :tie_cycle)
         return [nil, false]
       end
 
@@ -989,12 +988,23 @@ module GameRoomGames
     end
 
     def review_items(state)
+      review_index(state).values
+    end
+
+    def review_index(state)
+      state[:review_index] || build_review_index(state)
+    end
+
+    # A revealed sheet is fixed once judging begins. Preserve insertion order:
+    # historical review_commit codes refer to positions, individual grades to IDs.
+    def build_review_index(state)
       groups = {}
+      categories = round_category_ids(state)
       state[:active_players].each_with_index do |player, player_index|
         player_index = state[:round_player_order].index(player) || player_index
         answers = player_hash_value(state[:reveals], player)
         next if !answers.respond_to?(:key?)
-        round_category_ids(state).each_with_index do |category, category_index|
+        categories.each_with_index do |category, category_index|
           answer = answers[category].to_s.strip
           next if answer.empty?
           group_key = [category, normalize_answer(answer)]
@@ -1007,7 +1017,7 @@ module GameRoomGames
           group[:players] << player
         end
       end
-      groups.values
+      groups.each_value.to_h { |group| [group[:id], group] }
     end
 
     def parse_review_commit(state, value)
@@ -1029,7 +1039,7 @@ module GameRoomGames
     end
 
     def review_item_by_id(state, id)
-      review_items(state).find { |item| item[:id] == id.to_s }
+      review_index(state)[id.to_s]
     end
 
     def review_item_status(state, item)

@@ -44,6 +44,12 @@ assert($spoken_messages.count('Please wait...') == 2, 'Long operation notice was
 end
 assert(!operation.safe_shortcut?(Struct.new(:kind, :action_name).new(:staged_form, 'offer')), 'A staged write was allowed')
 assert(!operation.safe_shortcut?(Struct.new(:kind, :action_name).new(:surface, 'new_unclassified_action')), 'Unknown surface command allowed')
+%w[taboo_time tile_coordinates tile_layer typing_status].each do |command|
+  assert(operation.safe_shortcut?(Struct.new(:kind, :action_name).new(:surface, command)), "Pending operation blocked #{command}")
+end
+%w[taboo_skipped taboo_buzzed typing_spell typing_repeat typing_finish].each do |command|
+  assert(!operation.safe_shortcut?(Struct.new(:kind, :action_name).new(:surface, command)), "Pending operation admitted a decision: #{command}")
+end
 layout.form.define_singleton_method(:key_pressed?) { |_key| true }
 layout.form.define_singleton_method(:clear_game_room_key) { events << :clear }
 operation.update

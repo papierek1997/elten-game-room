@@ -1,5 +1,6 @@
 require_relative '../support/mille_private'
 require_relative '../../games/catalog'
+require_relative '../../lib/game_sounds'
 require_relative '../../lib/tournaments/ordinary_match_results'
 
 [[2, 0], [4, 2], [8, 4]].each do |count, teams|
@@ -70,6 +71,29 @@ h, runners = MillePrivateTest.create(options: options)
   end
 end
 assert(h.replay('Alice').state[:recycle_count] >= 3, 'custom deck did not recycle repeatedly')
+h.users.each do |viewer|
+  repo = h.repositories.fetch(viewer)
+  snap = repo.snapshot_for(h.session, read_only: true)
+  first = snap.events.index { |event| event['action'] == 'private_recycle' }
+  last = (first...snap.events.size).find { |i| snap.events[i]['action'] == 'draw' }
+  before = h.game.replay(snap.session, snap.events.take(first), repo)
+  sounds = (first..last).map do |i|
+    event = snap.events[i]
+    after = h.game.replay(snap.session, snap.events.take(i + 1), repo)
+    cue = ->(previous, row) { GameRoomSounds.event_cue(game: h.game, event: row, before_replay: previous,
+      after_replay: after, repository: repo, viewer: viewer) }
+    assert(!cue.call(after, event), 'replaying the same private event made a sound')
+    if i == first
+      assert(!cue.call(nil, event) && !cue.call(before, event.merge('value' => '1|not-the-current-pool')),
+        'a reconstructed or unrelated private pool sounded like a new shuffle')
+    end
+    result = [event['action'], cue.call(before, event)]
+    before = after
+    result
+  end
+  assert(sounds == [['private_recycle', 'card-shuffle'], ['private_ready', nil], ['private_ready', nil], ['draw', 'draw']],
+    "private shuffle and draw out of order: #{sounds.inspect}")
+end
 runners.each_value(&:close)
 puts 'PASS private custom deck: repeated recycling and private hands'
 

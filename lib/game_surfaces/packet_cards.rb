@@ -13,6 +13,7 @@ module GameSurfaces
   class PacketCardSurface
     include ActionEmitter
     include CardSorting
+    include CardChoiceCursor
 
     module PacketHelp
       attr_accessor :packet_help_tip
@@ -44,14 +45,17 @@ module GameSurfaces
       else
         []
       end
-      @selected_ids.select! { |id| @cards.any? { |card| card_id(card) == id } }
-      @pending = nil
+      @selected_ids.select! { |id| !standalone?(id) && @cards.any? { |card| card_id(card) == id } }
+      @pending, cancelled = restore_choice_cursor(spec.id.to_s, state, state['card_choice'], @cards, index,
+        available: same_epoch && state['signature'] == @signature)
+      @cursor_announcement = cancelled if cancelled
       @control = CardHandListBox.new(
-        labels, header: spec.header.to_s,
-        index: bounded_index(index), quiet: true,
+        current_labels, header: current_header,
+        index: @pending ? @pending[:choice_index] : bounded_index(index), quiet: true,
         empty_label: (spec.empty_label || _("Your hand is empty")).to_s
       )
       @control.card_navigation_source = -> { @cards if @spec.hand_order != nil && @pending == nil }
+      @control.on(:move) { @closed_choices.delete(@spec.id.to_s) }
       @control.on(:select) { |parameters| activate(parameters.to_a[0].to_i) }
       @control.extend(PacketHelp)
       refresh_packet_help
@@ -73,6 +77,8 @@ module GameSurfaces
         "card_sort_mode" => @card_sort_mode,
         "card_sort_direction" => @card_sort_direction
       }
+      result['card_choice'] = choice_snapshot(@pending, @control.index.to_i) if @pending
+      result['closed_card_choices'] = @closed_choices.dup unless @closed_choices.empty?
       if @spec.hand_order != nil
         result["hand_cursor"] = CardHandCursor.snapshot(@cards, @spec.hand_order, @spec.hand_epoch, result["index"])
       end
@@ -93,19 +99,16 @@ module GameSurfaces
       signature = @cards.map { |card| card_id(card) }.sort.join("|")
       same_hand = signature == @signature && remembered["hand_cursor"]["epoch"] == spec.hand_epoch.to_s
       @selected_ids.clear unless same_hand
+      @selected_ids.reject! { |id| standalone?(id) } if same_hand && spec.standalone_ids
       @signature = signature
-      if @pending != nil && same_hand
-        @pending[:card] = @cards.find { |card| card_id(card) == card_id(@pending[:card]) }
-        @pending[:card_index] = @cards.index(@pending[:card])
-      else
-        @pending = nil
-      end
-      next_labels = @pending ? card_choices(@pending[:card]).map { |choice| choice_label(choice) } : labels
+      @pending, cancelled = restore_choice_cursor(spec.id.to_s, remembered, remembered['card_choice'], @cards, index, available: same_hand)
+      next_labels = current_labels
       @control.options = next_labels if @control.options != next_labels
-      @control.header = @pending ? card_choice_header(@pending[:card]) : spec.header.to_s
+      @control.header = current_header
       @control.empty_label = spec.empty_label.to_s if @control.respond_to?(:empty_label=)
-      @control.index = bounded_index(index) unless @pending
+      @control.index = @pending ? @pending[:choice_index] : bounded_index(index)
       @cursor_announcement = changed && !@pending ? card_label(@cards[index]) : nil
+      @cursor_announcement = cancelled if cancelled
       refresh_packet_help
       self
     end
@@ -156,6 +159,14 @@ module GameSurfaces
     end
 
     private
+
+    def current_labels
+      @pending ? card_choices(@pending[:card]).map { |choice| choice_label(choice) } : labels
+    end
+
+    def current_header
+      @pending ? card_choice_header(@pending[:card]) : @spec.header.to_s
+    end
 
     def refresh_packet_help
       @control.packet_help_tip = if !@pending && @spec.allow_packet != false
@@ -222,8 +233,9 @@ module GameSurfaces
 
       card = @cards[index]
       return if card == nil
+      return if guard_choice_confirmation(@spec.id.to_s, card)
       if @spec.allow_packet != false && GameRoomUI.modifiers_when_pressed(@control, :enter).include?(:shift)
-        toggle_card(card)
+        toggle_card(card) unless standalone?(card_id(card))
         return
       end
 
@@ -254,8 +266,8 @@ module GameSurfaces
 
     def submit_packet(index, choice)
       current = @cards[index]
-      ids = @selected_ids.dup
-      ids << card_id(current) if !ids.include?(card_id(current))
+      current_id = card_id(current)
+      ids = standalone?(current_id) ? [current_id] : (@selected_ids | [current_id])
       cards = ids.filter_map do |id|
         card = @cards.find { |candidate| card_id(candidate) == id }
         card_value(card) if card
@@ -288,6 +300,10 @@ module GameSurfaces
 
     def card_id(card)
       card.respond_to?(:id) ? card.id.to_s : card.to_s
+    end
+
+    def standalone?(id)
+      @spec.standalone_ids&.include?(id)
     end
 
     def card_label(card)
@@ -324,6 +340,10 @@ module GameSurfaces
       raise ArgumentError, "a packet card surface requires an id" if @spec.id.to_s.empty?
       ids = @cards.map { |card| card_id(card) }
       raise ArgumentError, "packet card ids must be unique" if ids.any?(&:empty?) || ids.uniq.length != ids.length
+      @cards.each do |card|
+        targets = card_choices(card).map { |choice| choice_id(choice) }
+        raise ArgumentError, 'packet card choice ids must be nonempty and unique' if targets.any?(&:empty?) || targets.uniq != targets
+      end
     end
 
 

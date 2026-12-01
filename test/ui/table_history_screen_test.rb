@@ -1,6 +1,6 @@
 require 'tmpdir'
 require_relative '../support/background_help_game_screen'
-require_relative '../../lib/table_history_exporter'
+require_relative '../support/recordings'
 
 # Exercise the production GameScreen loop and native menu callback, not a
 # direct call to the exporter. The network and host UI peripherals are local.
@@ -21,9 +21,10 @@ stage = :export
 exported_location = nil
 expected_history = nil
 Dir.mktmpdir do |directory|
+  library = GameRoomRecordings::Library.new(RecordingTest::Program.new(directory), account: 'Alice', current_account: -> { 'Alice' })
   screen.instance_variable_set(:@save_table_history, lambda do |entries|
     assert(entries.map(&:text) == expected_history, 'Export differs from the displayed complete history')
-    exports << GameRoomTableHistoryExporter.new.write(directory, entries)
+    exports << library.save_text(entries, game_name: 'Four in a Row', players: %w[Alice Bob])
     # Both return values must leave the table open. The separate dialog test
     # covers cancellation before writing and a failed file operation.
     exports.length.odd?
@@ -55,7 +56,7 @@ Dir.mktmpdir do |directory|
       assert(layout.chat.text == 'Niewysłany szkic' && layout.chat.index == 4 && layout.chat.check == 9,
         'Export lost the unsent chat draft or selection')
       assert(h.events('Alice').length == 2, 'Export submitted a move, restarted or closed the game')
-      text = File.binread(exports.last).force_encoding(Encoding::UTF_8)
+      text = library.read(exports.last).force_encoding(Encoding::UTF_8)
       assert(text.valid_encoding? && text.include?('Cześć, moja wiadomość') && text.include?('Odpowiedź gracza'),
         'Export lost either side of the chat or Polish characters')
       if locations.empty?

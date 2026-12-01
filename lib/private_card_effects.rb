@@ -47,7 +47,7 @@ module GameRoomPrivateCardEffects
     value = request[:kind] == :boolean ? answer == '1' : answer.to_i
     return false unless private_fact_valid?(request, value)
     return false if request.key?(:answer) && value != request[:answer]
-    private_completed_history(history, event, repository) do
+    private_receipt_applied(state, event, session, repository, history) do
       private_complete_input(state, value, session, repository, history)
       private_after_event(state, event, session, repository, history, *args)
     end

@@ -82,6 +82,31 @@ puts 'PASS single configuration and four virtual joins in tournament details'
 end
 puts 'PASS failed publication retains the form and prevents duplicate writes'
 
+[
+  ['tic_tac_toe', '24', 'Short note', /256 matches/],
+  ['three_five_eight', '2', 'Short note', /at least 3/],
+  ['tic_tac_toe', '12', 'Ż' * 1100, /2048 bytes/]
+].each do |game_id, count, notes, expected|
+  attempts, notices = [], []
+  T.script(choose_game(game_id), lambda do |form|
+    T.field(form, 'Tournament name').text = 'Keep these settings'
+    capacity = T.field(form, 'Participant limit (maximum 128)')
+    description = T.field(form, "Organizer's notes (optional)")
+    capacity.text, description.text = count, notes
+    form.accept_button.trigger(:press)
+    assert(attempts.empty? && notices.size == 1 && notices.first.match?(expected), 'Explain correctable settings without attempting to publish')
+    assert(description.text == notes, 'Refusal must not discard the notes')
+    capacity.text, description.text = '12', 'Corrected note'
+    form.accept_button.trigger(:press)
+  end) do
+    GameRoomTournaments::TournamentSetupEditor.new(program: Object.new, registry: GameRoomGames::CATALOG,
+      configure: ->(_game, options) { options }, publish: ->(**values) { attempts << values; {'status' => 'confirmed'} },
+      alert: ->(message) { notices << message }, clock: -> { 1_798_000_000 }).wait
+  end
+  assert(attempts.one? && attempts.first[:rules] == 'Corrected note', 'Submit the corrected values once in the same form')
+end
+puts 'PASS correctable setup limits keep the form editable and send no premature writes'
+
 saved = []
 %w[farkle tic_tac_toe].each do |game_id|
 T.script(choose_game(game_id), lambda do |form|

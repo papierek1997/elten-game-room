@@ -1,5 +1,6 @@
 require_relative '../support/assertions'
 require_relative '../../lib/tournaments/standings_ranking'
+require_relative '../../lib/tournaments/league_plan'
 include GameRoomTest::Assertions
 T = GameRoomTournaments
 units = %w[a b c]
@@ -47,4 +48,24 @@ assert_equal(%w[c b a d], T::StandingsRanking.calculate(units: %w[a b c d], resu
   points: T::Standings::MATCH_POINTS, criteria: %w[difference scored head_to_head]).map { |row| row['unit'] })
 assert_raises(T::Publication::Invalid) { T::StandingsRanking.calculate(units: units, results: rows,
   points: T::Standings::MATCH_POINTS, criteria: ['unknown']) }
+
+sparse_units = (1..128).map { |i| format('member%03d', i) }
+schedule = T::LeaguePlan.build(participants: sparse_units, players_per_match: 4, pairing: 'balanced_cycle', rematch: true)
+sparse_results = schedule.map do |m|
+  players = m.fetch('players')
+  {'id'=>m.fetch('number').to_s, 'participants'=>players, 'winners'=>[players.first]}
+end
+pair_scans = 0
+meter = TracePoint.new(:c_call) do |call|
+  if call.method_id == :- && call.defined_class == Array && File.basename(call.path) == 'standings_ranking.rb'
+    pair_scans += 1
+    raise 'A sparse rotation rescanned the entire schedule per pair' if pair_scans > 10_000
+  end
+end
+sparse = meter.enable { T::StandingsRanking.calculate(units: sparse_units, results: sparse_results, points: T::Standings::MATCH_POINTS, criteria: criteria) }
+assert_equal(256, sparse_results.size)
+assert_equal([[8, 2, 6, 1]], sparse.map { |r| r.values_at('played', 'wins', 'losses', 'place') }.uniq)
+# Enough encounters numerically, but not a balanced mini-table.
+repeats = rows[0,2].cycle.take(6).each_with_index.map { |r,i| r.merge('id'=>i.to_s) }
+assert_equal(nil, T::StandingsRanking.send(:values, table, repeats, T::Standings::MATCH_POINTS, 'head_to_head'))
 puts 'PASS common ranking: three-way mini-table, small points, absent scores, shared places and policy validation'

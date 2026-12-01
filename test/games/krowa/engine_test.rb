@@ -35,6 +35,32 @@ timed.context.now += 0.111
 timed.guess("Bob", "kot"); timed.automatic; timed.automatic
 assert(timed.replay.state[:winners] == ["Alice"], "time ranking changed")
 
+%w[attempts time].each do |criterion|
+  [:solve, :surrender].each do |resolution|
+    last = KrowaTestGame.new(variant: 'race', players: %w[Alice Bob Carol], scoring: criterion)
+    last.automatic
+    last.surrender('Bob'); last.surrender('Alice')
+    assert(last.game.active_actors(last.replay) == ['Carol'], 'A race without a solved word must remain playable')
+    assert(last.replay.state[:solution].nil? && last.automatic.nil?, 'The word was disclosed before the last person finished')
+    if resolution == :solve
+      last.guess('Carol', 'las'); last.automatic
+      assert(last.guess('Carol', 'kot') == :ok, 'A wrong attempt prematurely ended the race')
+      last.automatic
+    else
+      assert(last.surrender('Carol') == :ok, 'The last player could not give up')
+    end
+    last.automatic
+    assert(last.replay.finished? && last.replay.state[:winners] == (resolution == :solve ? ['Carol'] : []), 'Wrong outcome after the others surrendered')
+  end
+end
+archived = KrowaTestGame.new(variant:'race', players:%w[Alice Bob])
+archived.automatic
+round = archived.events.find { |event| event['action'] == 'krowa_round' }
+round['value'] = JSON.generate(JSON.parse(round['value']).take(4))
+archived.surrender('Alice'); archived.automatic
+assert(archived.replay.finished? && archived.replay.draw && archived.replay.state[:results]['Bob'][:race_closed],
+  'An old, already revealed draw became an unfinished or differently scored race')
+
 tower = KrowaTestGame.new(variant: "tower", players: %w[Alice Bob])
 tower.automatic
 assert(tower.guess("Bob", "las") == :not_your_turn, "tower wrong turn")

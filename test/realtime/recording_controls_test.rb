@@ -5,6 +5,7 @@ require_relative '../../lib/game_surfaces'
 include RecordingTest
 
 value=document
+value['metadata']['options']={'target'=>'custom','custom_target'=>37}
 frame=value['timeline'].first['data']
 value['timeline']= [{'t'=>0,'kind'=>'frame','data'=>frame}]
 [[0,1],[1,1],[2,1]].each_with_index do |scores,index|
@@ -31,6 +32,13 @@ end
   assert(positions==positions.sort.reverse.uniq && positions.last==0,"#{kind}: cannot rewind to the opening")
   assert(player.frame['scores']==[0,0],"#{kind}: opening score was not restored")
   assert(!player.navigable?(kind,-1),'Previous remains available at the start')
+  # Listening after a seek is not an endless sequence of backward keypresses.
+  now+=4.2
+  player.tick
+  assert(player.navigable?(kind,-1),'Previous disappeared after playback moved on from 0:0')
+  latest=GameRoomRecordings::Prepared.copy(value).markers.fetch(kind).last
+  player.navigate(kind,-1)
+  assert(player.position==latest-1,"#{kind}: Previous kept the old 0:0 jump after later goals")
   player.close
 end
 
@@ -50,11 +58,11 @@ controls.perform(:pause)
 controls.perform(:end)
 assert(!player.playing && !actions.call.include?(:forward) && !actions.call.include?(:end) && !actions.call.include?(:next_point),'End menu offers forward actions')
 controls.perform(:scores)
-assert(messages.last=='Alice, 2. Bob, 1','Seeking after the last point lost the final score')
+assert(messages.last=="Alice, 2. Bob, 1\nScore limit: 37 points.",'Final score or recorded winning target is missing')
 player.seek(1250)
 assert(player.frame['scores']==[0,1],'Seeking between a point and its next frame reports the old score')
 controls.perform(:scores)
-spec=GameSurfaces::PongSpec.new(players:%w[Alice Bob],scores:[0,1],viewer:nil)
+spec=GameSurfaces::PongSpec.new(players:%w[Alice Bob],scores:[0,1],viewer:nil,score_target_text:'Score limit: 37 points.')
 surface=GameSurfaces::PongSurface.new(spec)
 surface.present(player.frame['snapshot'],'')
 $spoken_messages.clear;surface.handle_command('scores')
@@ -69,6 +77,7 @@ player.close
 
 ball=document
 ball['metadata']['game']='audio_ball'
+ball['metadata']['options']={'sets_to_win'=>3}
 ball['metadata']['game_name']='Audio Ball'
 ball['timeline'].each do |event|
   if event['kind']=='frame'
@@ -82,7 +91,8 @@ player=GameRoomRecordings::Player.new(ball,renderer:->(clock) {RecordingTest::Au
 controls=GameRoomRecordings::Controls.new(player,position_text:->(_) {''},speaker:->(text) {messages<<text})
 assert(controls.operations.any? { |row| row[0]==:next_set },'A recorded set is missing from the menu')
 controls.perform(:scores)
-spec=GameSurfaces::AudioBallSpec.new(players:%w[Alice Bob],scores:[0,0],sets:[1,0],teams:[0,1])
+spec=GameSurfaces::AudioBallSpec.new(players:%w[Alice Bob],scores:[0,0],sets:[1,0],teams:[0,1],
+  score_target_text:'First to 3 sets. Score limit: 7 points.')
 surface=GameSurfaces::AudioBallSurface.new(spec)
 surface.present(player.frame['snapshot'],'')
 surface.handle_command('scores')
@@ -90,6 +100,15 @@ assert(messages.last==$spoken_messages.last,'Replay omits Audio Ball sets or cha
 controls.perform(:server);surface.handle_command('server')
 assert(messages.last==$spoken_messages.last,'Replay serve readout differs from live Audio Ball')
 player.close
+
+[{}, {'target'=>'unlimited'}, {'target'=>'custom','custom_target'=>1000}, {'target'=>[11]}].each do |options|
+  item=document
+  item['metadata']['options']=options
+  player=GameRoomRecordings::Player.new(item,renderer:->(clock) {RecordingTest::Audio.new([],clock)})
+  assert(GameRoomRecordings::Information.new(player).message('scores')=='Alice, 0. Bob, 0',
+    'An absent, invalid or unlimited recorded target invented a winning score')
+  player.close
+end
 
 %w[axel_pong audio_ball].each do |game|
   data=game=='axel_pong' ? document : GameRoomRecordings::Document.copy(ball)

@@ -28,11 +28,16 @@ class RecordingMailbox
     true
   end
   def messages(_client,user:,subject:,limit:)
-    Page.new(messages:@rows.select { |row| row.owner==@account.call && row.subject==subject &&
-      (row.sender.casecmp?(user) || row.receiver.casecmp?(user)) }.first(limit),more:false)
+    Page.new(messages:@rows.select { |row| row.owner==@account.call && (subject.nil? || row.subject==subject) &&
+      (row.sender.casecmp?(@account.call) ? row.receiver : row.sender).casecmp?(user) }.first(limit),more:false)
   end
   def search_messages(_client,query)
-    Page.new(messages:@rows.select { |row| row.owner==@account.call && row.text.include?(query) },more:false)
+    Page.new(messages:@rows.filter_map do |row|
+      next unless row.owner==@account.call && row.text.include?(query)
+      # On native global search an outgoing message's receiver is the empty
+      # conversation key, not its recipient. A scoped conversation retains it.
+      row.dup.tap { |message| message.receiver='' if row.sender.casecmp?(@account.call) }
+    end,more:false)
   end
   def delete_message(_client,id)
     row=@rows.find { |item| item.owner==@account.call && item.id==id }
@@ -57,7 +62,11 @@ Dir.mktmpdir('pg-recording-messages-') do |temporary|
   alice=R::Library.new(program,account:'Alice',current_account:-> {account})
   source=alice.save_document(document)
   delivery=R::Delivery.new(alice,client:client,messages:mailbox,attachments:mailbox)
+  # Sharing one item must not open even a single unrelated library entry.
+  listing=alice.method(:list)
+  alice.define_singleton_method(:list) { raise 'Sending a recording scanned the whole library' }
   result=delivery.send_file(source,recipient:'Bob')
+  alice.define_singleton_method(:list,listing)
   assert(result=={sent:true,removed:true})
   assert(mailbox.rows.size==1 && mailbox.rows[0].owner=='Bob','Sender cleanup affected the recipient copy')
   assert(alice.list.size==1,'Sending removed the library game')
@@ -104,5 +113,43 @@ Dir.mktmpdir('pg-recording-messages-') do |temporary|
   mailbox.files[ref['attachment']][:bytes]='corrupt'
   refuses {received.receive(ref)}
   assert(mailbox.rows.any? { |row| row.id==ref['message_id'] },'Failed import deleted its source message')
+
+  account='Alice'
+  delivery.send_file(other,recipient:'Alice')
+  # A still-visible sent copy addressed to someone else is not an import.
+  foreign=mailbox.rows.find { |row| row.owner=='Bob' }.dup
+  foreign.owner='Alice'
+  mailbox.rows << foreign
+  refs=delivery.incoming
+  assert(refs.none? { |row| row['message_id']==foreign.id },'A sent copy addressed to Bob appeared in Alice’s imports')
+  self_copy=refs.find { |row| row['description']=='Scopa' }
+  assert(self_copy && self_copy['sender']=='Alice','The sole self-addressed copy was hidden from import')
+  assert(delivery.receive(self_copy)[:bytes]==alice.read(other))
+  delivery.remove_received(self_copy)
+  assert(mailbox.rows.select { |row| row.owner=='Alice' }==[foreign] && alice.read(other))
+
+  delayed = alice.save_text(['Delayed index'],game_name:'Queued',players:%w[Alice Carol])
+  before = mailbox.sent
+  list_messages = mailbox.method(:messages)
+  invisible = true
+  mailbox.define_singleton_method(:messages) do |*args, **keys|
+    invisible ? self.class::Page.new(messages:[],more:false) : list_messages.call(*args,**keys)
+  end
+  first = delivery.send_file(delayed,recipient:'Carol')
+  assert(first == {sent:true,removed:false}, 'An empty index was treated as successful sender cleanup')
+  invisible = false
+  remove = mailbox.method(:delete_message)
+  lose_delete_reply = true
+  mailbox.define_singleton_method(:delete_message) do |*args|
+    ok = remove.call(*args)
+    if lose_delete_reply
+      lose_delete_reply = false
+      raise IOError, 'Lost reply after removing our sent copy'
+    end
+    ok
+  end
+  assert(delivery.send_file(delayed,recipient:'Carol') == {sent:true,removed:false})
+  assert(delivery.send_file(delayed,recipient:'Carol') == {sent:true,removed:true})
+  assert(mailbox.sent == before+1 && mailbox.rows.count { |row| row.owner=='Carol' }==1, 'Rechecking a delayed or uncertain cleanup sent a second copy')
 end
 puts 'PASS recording messages: native-shaped attachments, exact sender cleanup, preview/import separation, optional recipient deletion, deduplication, lost acknowledgements and bounded compressed sharing'

@@ -55,6 +55,10 @@ Dir.mktmpdir('battleship-confirmed-cleanup-') do |directory|
     h.write('Bob', plan.events.first(1))
     partial = h.replay('Bob')
     assert(!partial.finished? && partial.state[:fleets].keys == ['Alice'], 'Nonce-only fixture already finished')
+    reducer = game.build_session_game
+    reader = h.repositories.fetch('Bob')
+    snapshot = h.as('Bob') { reader.snapshot_for(h.session, read_only: true) }
+    reducer.replay(snapshot.session, snapshot.events, reader)
     h.users.each do |user|
       game.cleanup_session_answers(partial, session_id: h.session['__id'], actors: [user], hidden_submissions: vaults.fetch(user))
       assert(stored.call(user), 'An incomplete final audit erased a fleet')
@@ -62,6 +66,13 @@ Dir.mktmpdir('battleship-confirmed-cleanup-') do |directory|
     h.write('Bob', plan.events.drop(1))
     final = h.replay('Alice')
     assert(final.finished? && final.winner == 'Alice' && final.state[:invalid].empty?, 'Honest natural result failed')
+    snapshot = h.as('Bob') { reader.snapshot_for(h.session, read_only: true) }
+    examined = 0
+    trace = TracePoint.new(:call) { |t| examined += 1 if t.self.equal?(reducer) && %i[apply_begin apply_place apply_shoot apply_answer apply_open apply_fleet].include?(t.method_id) }
+    warm = trace.enable { reducer.replay(snapshot.session, snapshot.events, reader) }
+    assert(examined == 1 && warm.state == final.state && warm.history == final.history, 'Last public fleet seal replayed past decisions or lost the verification receipt')
+    trace.enable { reducer.replay(snapshot.session, snapshot.events, reader) }
+    assert(examined == 1, 'Same sealed snapshot repeated decisions')
     assert(final.state[:fleets].keys.sort == h.users.sort, 'Both fleets were not publicly verified')
     before = h.events('Alice')
     h.users.each { |user| step(h, runners.fetch(user), user, count: 3) }

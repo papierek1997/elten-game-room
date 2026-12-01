@@ -34,7 +34,10 @@ module GameRoomRecordings
 
     def copy(value)
       case value
-      when Hash then value.to_h { |key,item| [key.to_s,copy(item)] }
+      when Hash
+        result = {}
+        value.each_pair { |key,item| result[key.to_s] = copy(item) }
+        result
       when Array then value.map { |item| copy(item) }
       when String then value.dup.force_encoding(Encoding::UTF_8)
       when Integer, TrueClass, FalseClass, NilClass then value
@@ -189,7 +192,7 @@ module GameRoomRecordings
     def text_metadata(bytes)
       text=bytes.dup.force_encoding(Encoding::UTF_8)
       raise Invalid,'Invalid text history' unless text.valid_encoding?
-      lines=text.lines.first(5).map(&:strip)
+      lines=text.each_line.first(5).map(&:strip)
       raise Invalid,'Not a Power Games history' unless lines[0]==TEXT_MAGIC && text?(lines[1],512) && text?(lines[2],64)
       at=Time.iso8601(lines[2])
       {'game'=>'text','game_name'=>lines[1],'title'=>lines[1],'recorded_at'=>at.to_i,
@@ -220,8 +223,9 @@ module GameRoomRecordings
 
     # Snapshot mapping is what the spatial renderer uses. Information and
     # recorded audio-event perspectives must resolve that same mapping.
-    def frame_teams(frame,player_count:)
+    def frame_teams(frame,player_count:,fallback:nil)
       value=frame && (frame.dig('snapshot','teams') || frame['teams'])
+      value=fallback unless value
       teams?(value,player_count:player_count) ? value : (player_count==4 ? [0,1,0,1] : [0,1])
     end
   end

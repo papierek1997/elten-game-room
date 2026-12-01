@@ -11,10 +11,13 @@ module GameRoomGames
   using GameRoomLocalization::Translations
   class TileGame < Base
     def round_pause_seconds(_replay); GameRoomRoundPause::SECONDS; end
+    def session_history_capacity(options)
+      32_768 if normalize_options(options).fetch('score_limit') > 100
+    end
     def standard_round_end_sound?; false; end
     def player_spatial_audio?; true; end
     def event_sound_cues(event:, before_replay:, after_replay:, history:, viewer:, random_variant:)
-      GameRoomRoundCues.for_event(history, after_replay, viewer,
+      GameRoomRoundCues.for_event(history, before_replay, viewer, game: self,
         assets: %w[domino_refill domino_take_chip domino_move_tile])
     end
 
@@ -111,7 +114,8 @@ module GameRoomGames
     end
 
     def eliminated_from_game?(replay, viewer)
-      !!replay.state.fetch(:eliminated, {})[unit_for(replay.state, viewer)]
+      eliminated = replay.state.fetch(:eliminated, {})
+      !eliminated.empty? && !!eliminated[unit_for(replay.state, viewer)]
     end
 
     def participant_status(replay, participant, connected: true)

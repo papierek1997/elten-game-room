@@ -23,9 +23,10 @@ assert(presets.label(9, entry).start_with?("Ctrl+0:"), "last slot is not Ctrl+0"
 # create tables or become ListBox character searches.
 events = []
 active = true
+assigned = []
 widget = GameRoomWidget::TableList.new(loader: -> { raise "creation refreshed widget" }, opener: ->(*) {}, labeler: ->(*) {}, id_for: ->(*) {},
   creator: ->(slot) { events << slot; widget.send(:create_table, slot) },
-  worker: WidgetManualWorker.new, active: -> { active }, clock: -> { 0 })
+  worker: WidgetManualWorker.new, active: -> { active }, clock: -> { 0 }, presets: -> { assigned })
 pressed = nil
 widget.define_singleton_method(:main_shortcut_pressed?) do |key, first:|
   assert(first, "shortcut accepts held-key repeats")
@@ -35,7 +36,15 @@ end
 assert(events == [nil] + (0..9).to_a, "shortcut mapping/reentrancy: #{events.inspect}")
 active = false; pressed = "1"; widget.update
 assert(events.length == 11, "off-widget shortcut fired")
-assert(widget.get_tips.count { |tip| tip.start_with?("Ctrl+") } == 11, "widget shortcut help missing")
+slot_tips = -> { widget.get_tips.grep(/\A(?:Ctrl|Alt|Shift)\+\d/) }
+assert(slot_tips.call.empty? && widget.get_tips.include?('Ctrl+N, Create a new table.'), 'F1 advertises unassigned table presets')
+assigned[0] = entry
+assigned[29] = entry.merge('name'=>'Family table')
+assert(slot_tips.call == ['Ctrl+1, Makao prywatne.', 'Shift+0, Family table.'], 'F1 omits the names of assigned tables')
+assigned[0] = nil; assigned[29] = entry.merge('name'=>'Renamed')
+assert(slot_tips.call == ['Shift+0, Renamed.'], 'Renaming or removing a preset leaves stale F1 help')
+assigned.clear
+assert(slot_tips.call.empty?, 'Clearing the last preset left a fictitious shortcut in F1')
 global = FakeMenu.new; widget.context(global)
 assert(global.options.empty?, "widget actions leaked to global context")
 
@@ -97,6 +106,13 @@ calls.clear; app.send(:create_table_from_widget, 0)
 assert(calls.length == 2 && calls.last == :repair, "invalid preset created table without approval")
 fixed = presets.build(game, {game_options: game.default_options, private_table: false})
 app.define_singleton_method(:edit_table_preset) { |_| fixed }
+previous_save = app.method(:update_json)
+previous_state = Marshal.dump(state)
+app.define_singleton_method(:update_json) { |*, **| raise Errno::ENOSPC }
+calls.clear; app.send(:create_table_from_widget, 0)
+assert(calls.size == 2 && calls.last == 'The shortcut could not be saved. Please try again.' &&
+  Marshal.dump(state) == previous_state, 'A failed widget repair opened a room, lost the old shortcut or did not tell the player')
+app.define_singleton_method(:update_json, previous_save)
 calls.clear; app.send(:create_table_from_widget, 0)
 assert(calls[-1] == ["makao", {game_options: fixed["options"], private_table: false}], "repaired preset not used")
 assert(state["unrelated"] == "keep" && state["table_presets"][0] == fixed, "repair persistence overwrites settings")

@@ -18,7 +18,7 @@ class DuckPresentationCacheTest
     GameRoomEventPresenter.new(game: -> { h.game }, repository: -> { h.repository },
       program: -> {}, viewer: -> { h.players.first }, client: -> {}, surface_state: -> { {} },
       clock: -> { 0.0 }, covered: -> { false }, speech: ->(*) {}, trace: ->(*, **) {},
-      history_changed: ->(*) {}, session_changed: -> {})
+      session_changed: -> {})
   end
 
   def cold(h, session, events)
