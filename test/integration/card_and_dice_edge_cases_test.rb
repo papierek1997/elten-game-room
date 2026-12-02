@@ -223,8 +223,20 @@ sound_cases = [
 ]
 sound_cases.each do |game, action, value, expected|
   state = state_for(game)
-  actual = GameRoomSounds.event_cue(game: game, event: event(action, value), before_replay: view(state),
-    after_replay: view(state), repository: REPOSITORY, viewer: "Alice")
+  history = []
+  if action == "draw"
+    cards = game.id == "uno" ? %w[R5a Y4a B1a Y7a G5a] : %w[5H 4S 7C 9D 6H]
+    state.update(phase: :playing, current_player: "Alice", discard: [cards[0]], draw_pile: [cards[4]],
+      hands: PLAYERS.zip(cards[1, 3].map { |card| [card] }).to_h)
+    game.id == "uno" ? state[:colour] = "R" : state[:declared_suit] = "H"
+    before = view(Marshal.load(Marshal.dump(state)))
+    assert(game.send(:apply_draw, state, event(action, value), "Alice", REPOSITORY, history), "#{game.id}: draw rejected")
+    assert(state[:hands]["Alice"] == [cards[1], cards[4]], "#{game.id}: Alice did not receive the drawn card")
+  else
+    before = view(state)
+  end
+  actual = GameRoomSounds.event_cue(game: game, event: event(action, value), before_replay: before,
+    after_replay: view(state, history), repository: REPOSITORY, viewer: "Alice")
   assert(actual == expected, "#{game.id}/#{action}: missing or wrong sound #{actual}")
   assert(File.file?(File.expand_path("../../Audio/#{expected}.opus", __dir__)), "Missing sound asset #{expected}")
   checks += 1

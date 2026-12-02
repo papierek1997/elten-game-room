@@ -1,4 +1,5 @@
 require_relative "specifications"
+require_relative "card_hand_cursor"
 require "json"
 
 require_relative "../game_room_localization"

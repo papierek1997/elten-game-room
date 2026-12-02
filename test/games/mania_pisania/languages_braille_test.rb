@@ -33,7 +33,7 @@ Dir.mktmpdir('mania-languages-') do |cache|
     practice.start
     assert(practice.take_notices.first[1]==GameRoomTyping::WordPrompt.new.announcement(word),'Memory prompt contains extra instructions')
     assert(practice.remaining_word.nil?,'Memory word remainder is exposed')
-    replay=Struct.new(:state,:players).new({phase: :active, options: {'variant'=>'memory'}},['Alice'])
+    replay=GameRoomGames::Replay.new(state: {phase: :active, results: {}, options: {'variant'=>'memory'}}, players: ['Alice'])
     assert(game.custom_game_shortcuts(replay,'Alice').none? { |shortcut| shortcut.key=='semicolon' },'Memory shortcut still exposes the remainder')
     practice.prompt_finished
     text.each_char { |cell| practice.input(cell) }; practice.input(' ')

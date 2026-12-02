@@ -1,6 +1,7 @@
 require_relative '../games/catalog'
 require_relative 'support/private_simulation'
 require_relative 'support/model_contract'
+require_relative 'support/uno_draw_contract'
 require_relative 'support/historical_quiz'
 include GameRoomTest::Assertions
 
@@ -175,14 +176,15 @@ cases.each do |item|
   random = Random.new(item.fetch('seed'))
   SecureRandom.define_singleton_method(:hex) { |n = 16| Array.new(n) { random.rand(256).to_s(16).rjust(2, '0') }.join }
   env = GameRoomTest::PrivateSimulation.from_contract(game: game, item: item)
+  reference = game.id == 'uno' ? GameRoomTest::UnoDrawContract : GameRoomTest::ModelContract
   item.fetch('steps').each_with_index do |step, index|
     # Simultaneous local-input games have no single active turn. The corpus
     # still verifies that actor field, and separately names each input writer.
     expected = step.reject { |key, _| %w[action action_actor].include?(key) }
-    assert_equal(expected, GameRoomTest::ModelContract.checkpoint(env), "#{game.id}, step #{index}: contract changed")
+    assert_equal(expected, reference.checkpoint(env), "#{game.id}, step #{index}: contract changed")
     assert_equal(:ok, env.step(step.fetch('action'), actor: step.fetch('action_actor', step.fetch('actor'))), "#{game.id}: action rejected")
   end
-  assert_equal(item.fetch('final'), GameRoomTest::ModelContract.checkpoint(env), "#{game.id}: final checkpoint changed")
+  assert_equal(item.fetch('final'), reference.checkpoint(env), "#{game.id}: final checkpoint changed")
   assert_equal(item.fetch('events'), env.events, "#{game.id}: serialized history changed")
   puts "#{game.id}: #{item.fetch('steps').length} transitions, full/incremental replay, input ownership, action order and RNG OK"
 end

@@ -7,7 +7,7 @@ Object.const_set(:Menu, EltenAPI::Controls.const_get(:Menu)) unless defined?(Men
 require EltenTestHost.file('src/eapi/mainmenu.rb')
 
 driver = DuckChallengeNativeDriver.new
-snapshot = Struct.new(:members, :observers).new(%w[Alice Bob], [])
+snapshot = Struct.new(:members, :observers, :table).new(%w[Alice Bob], [], {'owner' => 'Alice'})
 def snapshot.observer?(user); observers.include?(user); end
 layout = GameRoomLayout::Screen.new(view_spec: GameRoomLayout::ViewSpec.new,
   user_items: RoomPresentation.user_rows(snapshot.members, owner: 'Alice', players: [], active: false))

@@ -68,7 +68,10 @@ surface.deactivate_input
 # Like the other game surfaces, a pending request blocks activation, not
 # browsing the available commands in a native list.
 model = challenge_state('risky_dice')
-surface = challenge_surface(model, seat: ENGINE.current_turn(model))
+seat = ENGINE.current_turn(model)
+assert(ENGINE.submit(model, seat: seat, action: {kind: :roll, press_id: 1}, now_ms: 1), 'First roll failed')
+surface = challenge_surface(model, seat: seat)
+assert_equal(2, surface.fields.first.options.size, 'Need both Roll and Save before testing navigation')
 form = driver.form(surface)
 form.define_singleton_method(:speak) { |text, *| notices << text }
 layout = Struct.new(:form, :surface, :binding_generation, :session_id).new(form, surface, 1, 43)

@@ -388,7 +388,7 @@ module GameRoomGames
           decision_events = GameRoomParticipantDecisionEvents.for(replay)
           unless decision_events.equal?(replay.accepted_events)
             actor = repository.actor_of(event, session)
-            decision_events << event.merge('__replay_actor' => actor, 'actor' => actor)
+            decision_events << event.merge('__replay_actor' => actor, '__original_replay_actor' => actor, 'actor' => actor)
           end
           replay.accepted_events << event
         end

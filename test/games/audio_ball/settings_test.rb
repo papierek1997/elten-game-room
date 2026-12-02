@@ -132,8 +132,9 @@ check('Local dialog saves only Audio Ball settings and Cancel preserves file and
     initial = {'unrelated' => {'keep' => true}, 'pong' => {'auto_return' => true}, 'widget_games' => ['uno']}
     File.binwrite(file, JSON.generate(initial))
     reads, writes = 0, 0
+    settings_class = Class.new(EltenGameRoom)
     build = lambda do
-      app = EltenGameRoom.allocate
+      app = settings_class.allocate
       app.define_singleton_method(:read_json) do |name, default:|
         assert(name == 'settings.json', 'Personal settings read the wrong file')
         reads += 1

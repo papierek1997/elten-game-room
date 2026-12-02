@@ -24,6 +24,16 @@ T = GameRoomTournaments
     seats = U.field(form, 'Players per match')
     seats.index = seats.options.index(count.to_s)
     assert(seats.index, 'Unsupported test match size')
+    seats.trigger(:move)
+    limit = U.field(form, 'Participant limit (maximum 128)')
+    assert_equal(compatible ? '16' : '12', limit.text)
+    unless compatible
+      limit.set_text('8')
+      [2, count].each do |size|
+        seats.index = seats.options.index(size.to_s); seats.trigger(:move)
+        assert_equal('8', limit.text, 'Changing seats overwrote the custom participant limit')
+      end
+    end
     U.field(form, 'Tournament format').index = 1
     form.accept_button.trigger(:press)
     if compatible

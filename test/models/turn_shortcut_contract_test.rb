@@ -46,7 +46,7 @@ assert_equal(nil, turn.call(game, replay, 'Alice'), 'A no-turn activity acquired
 checked = 0
 GameRoomGames::CATALOG.ids.each do |id|
   subject = GameRoomGames::CATALOG.build(id)
-  options = subject.default_options
+  options = subject.table_creation_options
   count = (subject.minimum_players..subject.maximum_players).find { |n| !subject.validation_error(options, player_count: n) }
   players = %w[Alice Bob Carol Dave Eve Frank Grace Heidi].first(count)
   environment = GameRoomTest::PrivateSimulation.new_game(game: subject, players: players, options: options, seed: 7)
