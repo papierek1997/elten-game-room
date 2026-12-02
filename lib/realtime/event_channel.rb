@@ -108,6 +108,26 @@ module GameRoomRealtime
 
     private
 
+    def reap_event_deliveries
+      @deliveries.delete_if do |delivery, started_at, required_ids|
+        by_id = delivery.results.to_h do |recipient, status|
+          id = recipient.respond_to?(:id) ? recipient.id.to_s : recipient.to_s
+          [id, status]
+        end
+        # A missing status is pending, not success for an empty subset.
+        statuses = required_ids.map { |id| by_id.fetch(id, :pending) }
+        failed = statuses.any? { |status| ![:pending, :delivered].include?(status) }
+        expired = statuses.include?(:pending) && @clock.call - started_at >= Operation::TIMEOUT
+        if failed || expired
+          @last_error = failed ? 'ReliableDeliveryFailed' : 'ReliableDeliveryTimeout'
+          trace('delivery_failed', error: @last_error)
+          reconnect
+          break
+        end
+        !statuses.include?(:pending)
+      end
+    end
+
     def send_express_copy(data, targets)
       @session.send_unreliable(EXPRESS_PREFIX + data, to: targets)
     rescue StandardError => error
@@ -145,23 +165,7 @@ module GameRoomRealtime
         trace('reliable_send_timeout')
         reconnect
       end
-      @deliveries.delete_if do |delivery, started_at, required_ids|
-        by_id = delivery.results.to_h do |recipient, status|
-          id = recipient.respond_to?(:id) ? recipient.id.to_s : recipient.to_s
-          [id, status]
-        end
-        # A missing status is pending, not success for an empty subset.
-        statuses = required_ids.map { |id| by_id.fetch(id, :pending) }
-        failed = statuses.any? { |status| ![:pending, :delivered].include?(status) }
-        expired = statuses.include?(:pending) && @clock.call - started_at >= Operation::TIMEOUT
-        if failed || expired
-          @last_error = failed ? 'ReliableDeliveryFailed' : 'ReliableDeliveryTimeout'
-          trace('delivery_failed', error: @last_error)
-          reconnect
-          break
-        end
-        !statuses.include?(:pending)
-      end
+      reap_event_deliveries
       return if @closed || @reconnect_requested || !connected? || @event_work.busy? || @event_outbox.empty?
       if @deliveries.length >= LIMIT
         reconnect(reason: 'ReliableDeliveryQueueFull')

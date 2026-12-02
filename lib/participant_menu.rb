@@ -76,6 +76,8 @@ module GameRoomParticipantMenu
       actions << :add_bot
     end
     actions << :remove_bot if !room.bots.to_a.empty?
+    actions << :bot_difficulty if !room.bots.to_a.empty? && game.respond_to?(:bot_difficulty_choices) &&
+      !GameRoomTournamentMarker.present?(room.table)
     actions
   end
 
@@ -197,18 +199,7 @@ module GameRoomParticipantMenu
       tips = context_tips(actions, game: game)
       participant = layout.selected_participant
       snapshot = room&.call
-      controls = control_actions(available: actions, room: snapshot, control: control&.call, game: game, participant: participant)
-      if controls.include?(:transfer_master)
-        tips << GameRoomContextHelp.shortcut_tip("Ctrl+M", _("Transfer table master to this person"))
-      end
-      if controls.include?(:replace_player)
-        entry = replacement_entry
-        tips << GameRoomContextHelp.shortcut_tip(entry.help_key, entry.label)
-      end
-      role = participant_role_action(available: actions, room: snapshot, participant: participant)
-      if role
-        tips << GameRoomContextHelp.shortcut_tip("Ctrl+Shift+P", participant_role_label(participant, role == :make_player))
-      end
+      add_participant_tips(tips,actions,participant,snapshot,control&.call,game)
       tips
     end
     GameRoomRules.bind_ctrl_f1(layout.form, []) do
@@ -223,6 +214,11 @@ module GameRoomParticipantMenu
     layout.users.bind_context do |menu|
       actions = available.call
       participant = layout.selected_participant
+      if actions.include?(:bot_difficulty) && GameRoomParticipants.bot?(participant)
+        menu.option(_('Difficulty level'), nil, 'D') do
+          dispatch.call(:bot_difficulty, participant) if available.call.include?(:bot_difficulty)
+        end
+      end
       if actions.include?(:remove_bot) && GameRoomParticipants.bot?(participant)
         menu.option(_("Remove computer"), nil, :del) do
         # Keep the original row for the UI's permission/type check, even if a
@@ -258,6 +254,24 @@ module GameRoomParticipantMenu
           end
         end
       end
+    end
+  end
+
+  def add_participant_tips(tips,actions,participant,snapshot,control,game)
+    if actions.include?(:bot_difficulty) && GameRoomParticipants.bot?(participant)
+      tips << GameRoomContextHelp.shortcut_tip('Ctrl+Shift+D', _('Difficulty level'))
+    end
+    controls = control_actions(available: actions, room: snapshot, control: control, game: game, participant: participant)
+    if controls.include?(:transfer_master)
+      tips << GameRoomContextHelp.shortcut_tip("Ctrl+M", _("Transfer table master to this person"))
+    end
+    if controls.include?(:replace_player)
+      entry = replacement_entry
+      tips << GameRoomContextHelp.shortcut_tip(entry.help_key, entry.label)
+    end
+    role = participant_role_action(available: actions, room: snapshot, participant: participant)
+    if role
+      tips << GameRoomContextHelp.shortcut_tip("Ctrl+Shift+P", participant_role_label(participant, role == :make_player))
     end
   end
 

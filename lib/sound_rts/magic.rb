@@ -26,7 +26,7 @@ module GameRoomRTS
         end
       end
     end
-    def cast(caster,spell,target,detail=nil,object=nil,travelling:false)
+    def cast(caster,spell,target,detail=nil,object=nil,travelling:false,from_transport:nil)
       rule=Development::MAGIC[spell]
       seat=caster.seat
       return :spell unless rule && caster.kind==rule.first && spell_available?(seat,spell)
@@ -41,7 +41,7 @@ module GameRoomRTS
       return :sector unless map.sector?(target)
       return :sector unless spell==:vision || visible?(seat,target)
       d=map.distance(caster.sector,target)
-      return :mana if available_mana(caster)<rule[2]
+      return :mana if available_mana(caster)-(from_transport ? 0 : @mana_reservations.fetch(caster.id,0))<rule[2]
       effect=@tree.list(Development::ABILITY.fetch(spell),'effect')
       friendly=->(u) { allied?(u.seat,seat) }
       victim=nil
@@ -51,20 +51,14 @@ module GameRoomRTS
           (!unit_kind || victim.kind==unit_kind) && visible?(seat,victim.sector) && perceived?(seat,victim)
         target=victim.sector; point=victim.plot; object=victim.id
       end
-      if %i[conversion storm blight exorcism].include?(spell)
-        range=metres(@tree.property(Development::ABILITY.fetch(spell),'effect_range',6))
-        x,y=caster.plot.divmod(101); xx,yy=point.divmod(101)
-        xx+=(target%map.width-caster.sector%map.width)*100; yy+=(target/map.width-caster.sector/map.width)*100
-        if (xx-x)**2+(yy-y)**2>range**2
-          px,py=xx.clamp(0,100),yy.clamp(0,100)
-          edge=(xx-px)**2+(yy-py)**2<=range**2
-          return :route unless edge || map.next_step(caster.sector,target,World::TROOPS.fetch(caster.kind).last,@teams[seat])
-          if travelling
-            edge ? walk_to(caster,px*101+py) : move(caster,target)
-            return :approaching
-          end
-          set_order(caster,[:cast,spell,target,detail,object]); return :ok
-        end
+      if !from_transport && %i[conversion storm blight exorcism].include?(spell)
+        approaching=approach_spell(caster,spell,target,detail,object,point,travelling)
+        return approaching if approaching
+      end
+      if from_transport
+        displaced=transport_spell_attempt(caster,from_transport,spell,target,point,rule)
+        return :ok unless displaced
+        target,point=displaced
       end
       case spell
       when :vision
@@ -75,31 +69,7 @@ module GameRoomRTS
       when :conversion
         convert_entity(victim,seat)
       when :recall
-        return :no_target if caster.sector==target
-        nearby=[]
-        around_point(target,point,radius) do |s,dist|
-          @sites[s].each_value { |u| nearby<<u if dist.call(u.plot)<=radius**2 }
-        end
-        moved=false; landing={}
-        nearby.each do |u|
-          next unless u.seat==seat && !u.equal?(caster) && World::TROOPS.key?(u.kind)
-          med=World::TROOPS[u.kind].last
-          where=caster.sector
-          unless map.occupiable?(where,med)
-            where=map.adjacent(where).find { |s| map.occupiable?(s,med) } if med==:water
-            next unless where && map.occupiable?(where,med)
-          end
-          # Each recalled unit needs a free place in the receiving square.
-          # Build the layer's landing grid once, not once per soldier.
-          spots=landing[[where,med]] ||= free_landings(where,med)
-          at=spots.shift
-          next unless at
-          reposition(u,where)
-          u.plot=at
-          set_order(u,nil)
-          moved=true
-        end
-        return :no_target unless moved
+        return :no_target unless recall_troops(caster, seat, target, point, radius)
       when :raise_dead,:resurrection
         return :sector unless d.zero?
         candidates=[]
@@ -124,20 +94,69 @@ module GameRoomRTS
       else
         return :spell
       end
-      caster.mana,caster.mana_tick=available_mana(caster)-rule[2],@tick
+      caster.mana,caster.mana_tick=available_mana(caster)-rule[2],@tick unless from_transport
       caster.spell_at=@tick+rule[3]
       @cast_at[seat][spell]=@tick
       notice(seat,:spell,target,spell)
       :ok
     end
+    def recall_troops(caster, seat, target, point, radius)
+      return false if caster.sector==target
+      nearby=[]
+      around_point(target,point,radius) do |s,dist|
+        @sites[s].each_value { |u| nearby<<u if dist.call(u.plot)<=radius**2 }
+      end
+      moved=false; landing={}
+      nearby.each do |u|
+        next unless u.seat==seat && !u.equal?(caster) && World::TROOPS.key?(u.kind)
+        med=World::TROOPS[u.kind].last
+        where=caster.sector
+        unless map.occupiable?(where,med)
+          where=map.adjacent(where).find { |s| map.occupiable?(s,med) } if med==:water
+          next unless where && map.occupiable?(where,med)
+        end
+        # Each recalled unit needs a free place in the receiving square.
+        # Build the layer's landing grid once, not once per soldier.
+        spots=landing[[where,med]] ||= free_landings(where,med)
+        at=spots.shift
+        next unless at
+        reposition(u,where)
+        u.plot=at
+        set_order(u,nil)
+        moved=true
+      end
+      moved
+    end
+
+    def approach_spell(caster,spell,target,detail,object,point,travelling)
+      seat=caster.seat
+      range=metres(@tree.property(Development::ABILITY.fetch(spell),'effect_range',6))
+      x,y=caster.plot.divmod(101); xx,yy=point.divmod(101)
+      xx+=(target%map.width-caster.sector%map.width)*100; yy+=(target/map.width-caster.sector/map.width)*100
+      if (xx-x)**2+(yy-y)**2>range**2
+        px,py=xx.clamp(0,100),yy.clamp(0,100)
+        edge=(xx-px)**2+(yy-py)**2<=range**2
+        return :route unless edge || map.next_step(caster.sector,target,World::TROOPS.fetch(caster.kind).last,@teams[seat])
+        if travelling
+          edge ? walk_to(caster,px*101+py) : move(caster,target)
+          return :approaching
+        end
+        set_order(caster,[:cast,spell,target,detail,object]); return :ok
+      end
+      nil
+    end
+
     def convert_entity(u,to)
       from=u.seat
       return if from==to
+      record_neutralization(u,to)
+      cancel_refit(u,refund:false)
+      cancel_deck_cast(u)
       leave_formation(u)
       release_number(u)
       @order_queues.delete(u.id)
       @imperative_orders.delete(u.id)
-      end_progress(u.id,:upgrade) if @upgrades.delete(u.id)
+      forget_upgrade(u.id)
       @owned[from].delete(u.id)
       @owned[to][u.id]=u
       @roster_indexes[from]=@roster_indexes[to]=nil
@@ -189,6 +208,7 @@ module GameRoomRTS
         targets.each do |u|
           next if spell==:exorcism && @tree.property(u.kind,'is_undead','0')!='1'
           next if spell==:blight && (!World::TROOPS.key?(u.kind) || @tree.property(u.kind,'is_healable','1')=='0')
+          record_sector_exchange(owner,s,u.seat,u.sector)
           u.hp-=@field_damage.fetch(spell)
           kill(u,killer:(owner unless allied?(u.seat,owner))) if u.hp<=0
         end

@@ -123,7 +123,7 @@ msgstr ""
 msgid "%{board}; free parking jackpot: %{jackpot}; automatic rent: %{rent}"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:933
+#: lib/sound_rts/playfield.rb:1072
 msgid "%{building} on the way to %{place}"
 msgstr ""
 
@@ -337,6 +337,12 @@ msgstr ""
 msgid "%{copies} × Double %{maximum}, %{count} tiles, up to %{players} players"
 msgstr ""
 
+#: lib/sound_rts/battle_messages.rb:36
+msgid "%{count} air transport"
+msgid_plural "%{count} air transports"
+msgstr[0] ""
+msgstr[1] ""
+
 #: games/quiz_party.rb:789
 msgid "%{count} answered correctly."
 msgstr ""
@@ -344,6 +350,12 @@ msgstr ""
 #: games/quiz_party.rb:790
 msgid "%{count} answered incorrectly."
 msgstr ""
+
+#: lib/sound_rts/battle_messages.rb:33
+msgid "%{count} archer"
+msgid_plural "%{count} archers"
+msgstr[0] ""
+msgstr[1] ""
 
 #: games/krowa_support/presentation.rb:9
 msgid "%{count} attempt"
@@ -354,6 +366,18 @@ msgstr[1] ""
 #: games/duck_racing_support/challenge_presentation.rb:436
 msgid "%{count} attempt left."
 msgid_plural "%{count} attempts left."
+msgstr[0] ""
+msgstr[1] ""
+
+#: lib/sound_rts/battle_messages.rb:44
+msgid "%{count} battleship"
+msgid_plural "%{count} battleships"
+msgstr[0] ""
+msgstr[1] ""
+
+#: lib/sound_rts/battle_messages.rb:14
+msgid "%{count} building"
+msgid_plural "%{count} buildings"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -369,6 +393,12 @@ msgid_plural "%{count} cards left from the previous war"
 msgstr[0] ""
 msgstr[1] ""
 
+#: lib/sound_rts/battle_messages.rb:35
+msgid "%{count} catapult"
+msgid_plural "%{count} catapults"
+msgstr[0] ""
+msgstr[1] ""
+
 #: games/categories.rb:280
 msgid "%{count} category per round"
 msgid_plural "%{count} categories per round"
@@ -379,9 +409,33 @@ msgstr[1] ""
 msgid "%{count} concealed pungs"
 msgstr ""
 
+#: lib/sound_rts/battle_messages.rb:46
+msgid "%{count} dark archer"
+msgid_plural "%{count} dark archers"
+msgstr[0] ""
+msgstr[1] ""
+
 #: games/french_tarot_support/french_tarot_table.rb:28
 msgid "%{count} deal"
 msgid_plural "%{count} deals"
+msgstr[0] ""
+msgstr[1] ""
+
+#: lib/sound_rts/battle_messages.rb:43
+msgid "%{count} destroyer"
+msgid_plural "%{count} destroyers"
+msgstr[0] ""
+msgstr[1] ""
+
+#: lib/sound_rts/battle_messages.rb:38
+msgid "%{count} dragon"
+msgid_plural "%{count} dragons"
+msgstr[0] ""
+msgstr[1] ""
+
+#: lib/sound_rts/battle_messages.rb:37
+msgid "%{count} gunship"
+msgid_plural "%{count} gunships"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -397,13 +451,47 @@ msgid_plural "%{count} hours"
 msgstr[0] ""
 msgstr[1] ""
 
+#: lib/sound_rts/battle_messages.rb:32
+msgid "%{count} infantry soldier"
+msgid_plural "%{count} infantry soldiers"
+msgstr[0] ""
+msgstr[1] ""
+
 #: games/krowa.rb:211 games/krowa.rb:53
 msgid "%{count} letters"
 msgstr ""
 
+#: lib/sound_rts/battle_messages.rb:39
+msgid "%{count} mage"
+msgid_plural "%{count} mages"
+msgstr[0] ""
+msgstr[1] ""
+
 #: lib/game_duration.rb:54
 msgid "%{count} minute"
 msgid_plural "%{count} minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: lib/sound_rts/battle_messages.rb:41
+msgid "%{count} necromancer"
+msgid_plural "%{count} necromancers"
+msgstr[0] ""
+msgstr[1] ""
+
+#: lib/sound_rts/playfield.rb:681
+msgid "%{count} of %{capacity} posts occupied"
+msgstr ""
+
+#: lib/sound_rts/battle_messages.rb:51
+msgid "%{count} orc warrior"
+msgid_plural "%{count} orc warriors"
+msgstr[0] ""
+msgstr[1] ""
+
+#: lib/sound_rts/battle_messages.rb:50
+msgid "%{count} orc worker"
+msgid_plural "%{count} orc workers"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -423,6 +511,12 @@ msgid_plural "%{count} points"
 msgstr[0] ""
 msgstr[1] ""
 
+#: lib/sound_rts/battle_messages.rb:40
+msgid "%{count} priest"
+msgid_plural "%{count} priests"
+msgstr[0] ""
+msgstr[1] ""
+
 #: games/quiz_party.rb:930
 msgid "%{count} question"
 msgid_plural "%{count} questions"
@@ -431,6 +525,12 @@ msgstr[1] ""
 
 msgid "%{count} questions"
 msgstr ""
+
+#: lib/sound_rts/battle_messages.rb:34
+msgid "%{count} rider"
+msgid_plural "%{count} riders"
+msgstr[0] ""
+msgstr[1] ""
 
 #: games/darts.rb:106
 msgid "%{count} round"
@@ -450,6 +550,12 @@ msgid_plural "%{count} seeds"
 msgstr[0] ""
 msgstr[1] ""
 
+#: lib/sound_rts/battle_messages.rb:49
+msgid "%{count} skeleton"
+msgid_plural "%{count} skeletons"
+msgstr[0] ""
+msgstr[1] ""
+
 #: games/duck_racing_support/challenge_presentation.rb:309 games/duck_racing_support/presentation.rb:697
 msgid "%{count} sound"
 msgid_plural "%{count} sounds"
@@ -464,12 +570,48 @@ msgstr ""
 msgid "%{count} starting tokens"
 msgstr ""
 
+#: lib/sound_rts/battle_messages.rb:47
+msgid "%{count} stone golem"
+msgid_plural "%{count} stone golems"
+msgstr[0] ""
+msgstr[1] ""
+
+#: lib/sound_rts/battle_messages.rb:45
+msgid "%{count} submarine"
+msgid_plural "%{count} submarines"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "%{count} tokens"
 msgstr ""
+
+#: lib/sound_rts/battle_messages.rb:42
+msgid "%{count} transport boat"
+msgid_plural "%{count} transport boats"
+msgstr[0] ""
+msgstr[1] ""
+
+#: lib/sound_rts/battle_messages.rb:15
+msgid "%{count} unit"
+msgid_plural "%{count} units"
+msgstr[0] ""
+msgstr[1] ""
+
+#: lib/sound_rts/battle_messages.rb:31
+msgid "%{count} worker"
+msgid_plural "%{count} workers"
+msgstr[0] ""
+msgstr[1] ""
 
 #: games/mahjong_support/information_shortcuts.rb:86 games/mahjong_support/table_presentation.rb:51
 msgid "%{count} yakuman"
 msgstr ""
+
+#: lib/sound_rts/battle_messages.rb:48
+msgid "%{count} zombie"
+msgid_plural "%{count} zombies"
+msgstr[0] ""
+msgstr[1] ""
 
 #: games/monopoly/board_events.rb:188
 msgid "%{deck}: %{effect}"
@@ -577,7 +719,7 @@ msgstr ""
 msgid "%{game}, %{owner}"
 msgstr ""
 
-#: __app.rb:3277
+#: __app.rb:3282
 msgid "%{game}, %{table}"
 msgstr ""
 
@@ -593,7 +735,7 @@ msgstr ""
 msgid "%{game}; %{date}; %{players}"
 msgstr ""
 
-#: __app.rb:2805
+#: __app.rb:2810
 msgid "%{game}; %{table}; invited by %{sender}; %{count}/%{maximum}"
 msgstr ""
 
@@ -609,7 +751,7 @@ msgstr ""
 msgid "%{giver} gave a trump card to %{target}; %{target} chooses the return card."
 msgstr ""
 
-#: __app.rb:4159
+#: __app.rb:4164
 msgid "%{group}, %{volume}%%"
 msgstr ""
 
@@ -768,11 +910,11 @@ msgstr ""
 msgid "%{move}; safe field"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:692
+#: lib/sound_rts/playfield.rb:775
 msgid "%{name} is ready at %{place}."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:689
+#: lib/sound_rts/playfield.rb:770
 msgid "%{name} lost at %{place}."
 msgstr ""
 
@@ -790,6 +932,26 @@ msgstr ""
 
 #: lib/tournaments/tournament_start_runtime.rb:159
 msgid "%{name}: %{phase} has finished. Next: %{next_phase}."
+msgstr ""
+
+#: lib/sound_rts/fleet_presentation.rb:64
+msgid "%{name}: casting failed at %{place}."
+msgstr ""
+
+#: lib/sound_rts/fleet_presentation.rb:61
+msgid "%{name}: fire at %{place}."
+msgstr ""
+
+#: lib/sound_rts/fleet_presentation.rb:62
+msgid "%{name}: panic at %{place}."
+msgstr ""
+
+#: lib/sound_rts/fleet_presentation.rb:63
+msgid "%{name}: retreat at %{place}."
+msgstr ""
+
+#: lib/sound_rts/fleet_presentation.rb:60
+msgid "%{name}: retrofit complete at %{place}."
 msgstr ""
 
 #: lib/tournaments/draft_screen.rb:89
@@ -860,7 +1022,7 @@ msgstr ""
 msgid "%{owner} waived the rent from %{player}."
 msgstr ""
 
-#: __app.rb:3585
+#: __app.rb:3590
 msgid "%{owner}, %{count}/%{maximum}, %{status}"
 msgstr ""
 
@@ -897,6 +1059,18 @@ msgstr ""
 
 #: lib/game_surfaces/piece_board.rb:293
 msgid "%{piece}; %{cell}"
+msgstr ""
+
+#: lib/sound_rts/battle_messages.rb:10
+msgid "%{place} defended. Neutralized: %{buildings} and %{units}."
+msgstr ""
+
+#: lib/sound_rts/battle_messages.rb:11
+msgid "%{place} secured. Neutralized: %{buildings} and %{units}."
+msgstr ""
+
+#: lib/sound_rts/playfield.rb:769
+msgid "%{place} under repeated attack."
 msgstr ""
 
 #: lib/tournaments/server_schedule_overview.rb:243
@@ -1155,6 +1329,14 @@ msgstr ""
 msgid "%{player} cannot move. The turn ends."
 msgstr ""
 
+#: games/sound_rts.rb:151
+msgid "%{player} capitulated."
+msgstr ""
+
+#: lib/sound_rts/playfield.rb:763
+msgid "%{player} capitulates."
+msgstr ""
+
 msgid "%{player} captured a piece, moving from %{from} to %{to}."
 msgstr ""
 
@@ -1373,6 +1555,10 @@ msgstr ""
 
 #: games/backgammon.rb:111
 msgid "%{player} declines the double."
+msgstr ""
+
+#: lib/sound_rts/playfield.rb:763
+msgid "%{player} defeated."
 msgstr ""
 
 #: games/taboo_ui.rb:58
@@ -2983,7 +3169,7 @@ msgstr ""
 msgid "%{player} won the game with %{points} points."
 msgstr ""
 
-#: games/audio_ball.rb:230 games/axel_pong.rb:143 games/base.rb:544 games/base.rb:667 games/categories.rb:955 games/dealt_card_game.rb:188 games/ludo.rb:193 games/ludo.rb:400 games/mille_bornes/presentation.rb:127 games/public_event_replay.rb:211 games/quiz_party.rb:820 games/rummy.rb:578 games/sound_rts.rb:110
+#: games/audio_ball.rb:230 games/axel_pong.rb:143 games/base.rb:544 games/base.rb:667 games/categories.rb:955 games/dealt_card_game.rb:188 games/ludo.rb:193 games/ludo.rb:400 games/mille_bornes/presentation.rb:127 games/public_event_replay.rb:211 games/quiz_party.rb:820 games/rummy.rb:578 games/sound_rts.rb:148
 msgid "%{player} won the game."
 msgstr ""
 
@@ -3722,7 +3908,7 @@ msgstr ""
 msgid "%{side}: %{games} games, %{below} below and %{above} above the line, %{total} in total"
 msgstr ""
 
-#: lib/sound_rts/field_navigation.rb:170 lib/sound_rts/playfield.rb:439
+#: lib/sound_rts/field_navigation.rb:186 lib/sound_rts/playfield.rb:443
 msgid "%{side}: %{unit}, %{count}."
 msgstr ""
 
@@ -3738,7 +3924,7 @@ msgstr ""
 msgid "%{size} masts from %{bow} to %{stern} placed."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:945
+#: lib/sound_rts/playfield.rb:1084
 msgid "%{spell}: %{unit}"
 msgstr ""
 
@@ -3761,7 +3947,7 @@ msgstr ""
 msgid "%{suit}: %{cards}"
 msgstr ""
 
-#: __app.rb:3281
+#: __app.rb:3286
 msgid "%{table}, unavailable"
 msgstr ""
 
@@ -3851,7 +4037,11 @@ msgstr ""
 msgid "%{turn} %{stores}"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:632 lib/sound_rts/playfield.rb:848
+#: lib/sound_rts/playfield.rb:966
+msgid "%{unit} %{count}"
+msgstr ""
+
+#: lib/sound_rts/playfield.rb:1102 lib/sound_rts/playfield.rb:664 lib/sound_rts/playfield.rb:963
 msgid "%{unit} %{number}"
 msgstr ""
 
@@ -3863,7 +4053,7 @@ msgstr ""
 msgid "%{unit}: %{change} points this round, %{score} total."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:435 lib/sound_rts/playfield.rb:661 lib/sound_rts/playfield.rb:812 lib/sound_rts/playfield.rb:850
+#: lib/sound_rts/playfield.rb:439 lib/sound_rts/playfield.rb:710 lib/sound_rts/playfield.rb:926
 msgid "%{unit}: %{count}"
 msgstr ""
 
@@ -3874,7 +4064,7 @@ msgstr ""
 msgid "%{user} declined your invitation to %{table}."
 msgstr ""
 
-#: __app.rb:4229
+#: __app.rb:4234
 msgid "%{user}'s table"
 msgstr ""
 
@@ -3987,6 +4177,10 @@ msgstr ""
 
 #: games/krowa_support/client.rb:163
 msgid "%{word}: %{attempts} attempts, %{length} letters"
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:51
+msgid "': Next idle worker."
 msgstr ""
 
 #: games/biblios.rb:1164
@@ -4309,6 +4503,14 @@ msgstr ""
 msgid "- After a cushion rebound, a ball crosses the centre, drives another across, or contacts a ball on the opposite half or centre line; the corresponding transmitted contacts also count."
 msgstr ""
 
+#: games/generated/rulebooks/sound_rts.rb:35
+msgid "- Alerts: exhausted deposits, lost buildings and capitulations."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:32
+msgid "- All: the events from every channel."
+msgstr ""
+
 #: games/generated/rulebooks/poker.rb:62
 msgid "- Allow exchanging all five cards, instead of at most three."
 msgstr ""
@@ -4419,6 +4621,10 @@ msgstr ""
 
 #: games/generated/rulebooks/mahjong.rb:29
 msgid "- Chow: three consecutive numbers in one suit, such as bamboo 3, 4 and 5."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:34
+msgid "- Combat: attacks on your forces, lost buildings and capitulations."
 msgstr ""
 
 #: games/generated/rulebooks/mania_pisania.rb:122
@@ -4670,6 +4876,10 @@ msgid ""
 "- Easy - approximately 16 seconds at the start.\n"
 "- Medium - approximately 10.67 seconds at the start.\n"
 "- Hard - approximately 6.64 seconds at the start."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:33
+msgid "- Economy: completed buildings, recruits and research, plus queued orders or unit launches that could not be completed."
 msgstr ""
 
 #: games/generated/rulebooks/mahjong.rb:60
@@ -5636,6 +5846,10 @@ msgstr ""
 msgid "0: Keep just one of the selected units."
 msgstr ""
 
+#: games/generated/rulebooks/sound_rts.rb:103
+msgid "0: Keep one unit from the selection."
+msgstr ""
+
 #: games/generated/rulebooks/mahjong.rb:452
 msgid "1 (Solitaire): bottom layer."
 msgstr ""
@@ -5736,6 +5950,10 @@ msgstr ""
 
 #: games/generated/rulebooks/sound_rts.rb:35
 msgid "1–5 / Ctrl+1–5: Select all matching units, half, a third, a quarter or a fifth. Hold Ctrl to group them across the map."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:101
+msgid "1–5: Group matching units here: all, half, a third, a quarter or a fifth."
 msgstr ""
 
 #: games/generated/rulebooks/kosciane.rb:27
@@ -6001,6 +6219,10 @@ msgstr ""
 msgid "6–9: Recall a group. Ctrl with the same number saves it; Shift adds the selection to it."
 msgstr ""
 
+#: games/generated/rulebooks/sound_rts.rb:105
+msgid "6–9: Select a saved group."
+msgstr ""
+
 msgid "7 is the cat's head: neither total changes. 8 is the cat's tail: it has an equal chance of adding eight points to the current turn or subtracting eight. The turn total can fall below zero. Neither the head nor the tail ends the turn."
 msgstr ""
 
@@ -6050,6 +6272,10 @@ msgstr ""
 
 #: games/generated/rulebooks/yahtzee.rb:41
 msgid "@: keep one selected die showing 2."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:65
+msgid "A / Shift+A: Browse orders for the selection."
 msgstr ""
 
 #: games/generated/rulebooks/sound_rts.rb:38
@@ -6201,6 +6427,10 @@ msgstr ""
 msgid "A colour-changing wild is played in two steps. First it leaves your hand and becomes the table card; then you select a colour. Nobody can intercept between those steps. A configured thinking timer is paused during this colour choice. The next player receives their full turn time once the colour is chosen."
 msgstr ""
 
+#: games/generated/rulebooks/sound_rts.rb:14
+msgid "A computer can capitulate when it has no troops left and cannot rebuild its army. When a capitulation ends the battle, the final screen names the player who capitulated as the reason for victory."
+msgstr ""
+
 #: lib/table_activity_repository.rb:281
 msgid "A computer takes over %{player}'s place."
 msgstr ""
@@ -6325,7 +6555,7 @@ msgstr ""
 msgid "A full raise must be at least the big blind, or at least as large as the most recent full raise if that was larger. You may raise more, up to all your chips. The amount field tells you the available range."
 msgstr ""
 
-#: __app.rb:3684 __app.rb:3726
+#: __app.rb:3689 __app.rb:3731
 msgid "A game has already started. Opening the current game."
 msgstr ""
 
@@ -6533,7 +6763,7 @@ msgstr ""
 msgid "A pung completed by the winning discard counts as exposed for fu. Other pungs held in your hand stay concealed. Adding a fourth tile to an exposed pung makes an exposed kong."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:687
+#: lib/sound_rts/playfield.rb:764
 msgid "A queued order at %{place} could not be carried out."
 msgstr ""
 
@@ -6861,7 +7091,7 @@ msgstr ""
 msgid "Accept displayed plan"
 msgstr ""
 
-#: __app.rb:2974 lib/game_room_ui.rb:165 lib/game_room_ui.rb:359 lib/game_room_widget.rb:227 lib/game_room_widget.rb:233
+#: __app.rb:2979 lib/game_room_ui.rb:165 lib/game_room_ui.rb:359 lib/game_room_widget.rb:227 lib/game_room_widget.rb:233
 msgid "Accept invitation"
 msgstr ""
 
@@ -6873,7 +7103,7 @@ msgstr ""
 msgid "Accept partnership with %{player}"
 msgstr ""
 
-#: __app.rb:3817
+#: __app.rb:3822
 msgid "Accept teams"
 msgstr ""
 
@@ -6933,7 +7163,7 @@ msgstr ""
 msgid "Accepted: %{players}"
 msgstr ""
 
-#: __app.rb:2845 __app.rb:2868
+#: __app.rb:2850 __app.rb:2873
 msgid "Accepting invitation"
 msgstr ""
 
@@ -7044,7 +7274,7 @@ msgstr ""
 msgid "Add a new category"
 msgstr ""
 
-#: __app.rb:2627
+#: __app.rb:2632
 msgid "Add a new computer in this place"
 msgstr ""
 
@@ -7104,11 +7334,11 @@ msgstr ""
 msgid "Add the chosen order to the queue"
 msgstr ""
 
-#: lib/sound_rts/map_keys.rb:193 lib/sound_rts/playfield.rb:210
+#: lib/sound_rts/map_keys.rb:193 lib/sound_rts/playfield.rb:219
 msgid "Add the selection to a group"
 msgstr ""
 
-#: lib/sound_rts/map_keys.rb:156 lib/sound_rts/playfield.rb:926
+#: lib/sound_rts/map_keys.rb:156 lib/sound_rts/playfield.rb:1065
 msgid "Add this sector to the route"
 msgstr ""
 
@@ -7386,7 +7616,7 @@ msgstr ""
 msgid "Added statistics by balteam: visits, started and completed games, with game and period filters. Open Statistics in the main menu. Ctrl+W on that menu's options list reads current public and private table counts and human memberships, including observers but not bots. Developer mode does not collect new statistics."
 msgstr ""
 
-#: __app.rb:2520
+#: __app.rb:2525
 msgid "Adding computer"
 msgstr ""
 
@@ -7394,11 +7624,11 @@ msgstr ""
 msgid "Additional Yahtzee bonuses: %{points}."
 msgstr ""
 
-#: __app.rb:4123
+#: __app.rb:4128
 msgid "Additional game sound effects disabled."
 msgstr ""
 
-#: __app.rb:4123
+#: __app.rb:4128
 msgid "Additional game sound effects enabled."
 msgstr ""
 
@@ -7831,9 +8061,17 @@ msgstr ""
 msgid "Aiming sound (only for you)"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:702
+#: lib/sound_rts/playfield.rb:787
 msgctxt "Sound RTS map"
 msgid "Air transport"
+msgstr ""
+
+#: lib/sound_rts/fleet_presentation.rb:16
+msgid "Air transport fire protection"
+msgstr ""
+
+#: lib/sound_rts/fleet_presentation.rb:17
+msgid "Air transport firing positions"
 msgstr ""
 
 #: games/categories/catalog.rb:34
@@ -7841,7 +8079,17 @@ msgctxt "categories"
 msgid "Alcohol brand"
 msgstr ""
 
+#: lib/sound_rts/playfield.rb:736
+msgctxt "Sound RTS event channel"
+msgid "Alerts"
+msgstr ""
+
 #: lib/game_history_navigation.rb:142
+msgid "All"
+msgstr ""
+
+#: lib/sound_rts/playfield.rb:733
+msgctxt "Sound RTS event channel"
 msgid "All"
 msgstr ""
 
@@ -7912,7 +8160,7 @@ msgstr ""
 msgid "All hands are set. Betting begins."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:671
+#: lib/sound_rts/playfield.rb:720
 msgid "All here: %{count}"
 msgstr ""
 
@@ -7927,7 +8175,7 @@ msgstr ""
 msgid "All matches"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:672
+#: lib/sound_rts/playfield.rb:721
 msgid "All on the map: %{count}"
 msgstr ""
 
@@ -7989,6 +8237,10 @@ msgstr ""
 msgid "All your matches in this phase are completed."
 msgstr ""
 
+#: lib/sound_rts/playfield.rb:745
+msgid "All your units have been defeated. You lose this match. You can still watch the remaining commanders fight."
+msgstr ""
+
 #: games/generated/rulebooks/poker.rb:50
 msgid "All-in and side pots"
 msgstr ""
@@ -8000,7 +8252,7 @@ msgstr ""
 msgid "All-in puts in your remaining chips, subject to the betting limits. Other players still have to respond. If you cannot afford a full call, you may call with everything you have. An all-in smaller than a full raise does not normally let players who already acted raise again; several small increases must add up to a full raise before that right returns. If nobody can continue betting, the game completes the board where needed and compares the hands."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:802
+#: lib/sound_rts/playfield.rb:916
 msgid "Allies: %{units}"
 msgstr ""
 
@@ -8101,16 +8353,40 @@ msgstr ""
 msgid "Alt"
 msgstr ""
 
+#: games/generated/rulebooks/sound_rts.rb:74
+msgid "Alt+A: Choose an order by letter."
+msgstr ""
+
 #: games/generated/rulebooks/sound_rts.rb:55
 msgid "Alt+A: Hear the letters of available orders, then press a letter to select an order. Esc cancels the selection without issuing it. Tap Ctrl on its own to hear the indicated object or sector."
 msgstr ""
 
-#: games/generated/rulebooks/sound_rts.rb:39
+#: games/generated/rulebooks/sound_rts.rb:56
+msgid "Alt+D: Select idle workers in this sector."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:49
+msgid "Alt+E: Next idle worker."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:75
+msgid "Alt+G / Alt+Shift+G: Repeat an order, or queue it; targeted orders still need a target."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:100
+msgid "Alt+Page Down / Page Up: Unexplored sectors."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:73
 msgid "Alt+R: Select the last order again."
 msgstr ""
 
 #: games/generated/rulebooks/sound_rts.rb:42
 msgid "Alt+R: Select the previous order. Alt+G repeats it, or Shift+Alt+G queues it. If it needs a target, point to the target and press Enter."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:47
+msgid "Alt+W: Select an idle building."
 msgstr ""
 
 #: games/duck_racing_support/presentation.rb:128
@@ -8154,6 +8430,14 @@ msgstr ""
 
 #: lib/sound_rts/campaign.rb:49
 msgid "An army has crossed the frontier, destroying settlements in its path. Establish a base near the border. Enemy scouts have been seen nearby."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:13
+msgid "An attack warning names the sector: Ranged attack for ranged weapons, Melee for close combat, or Attack when both occur together. Warnings from different sectors are spaced out, with game sounds briefly quieter while a warning is spoken."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:13
+msgid "An attack warning names the sector: Ranged attack for ranged weapons, Melee for close combat, or Attack when both occur together. Warnings from different sectors are spaced out, with game sounds briefly quieter while a warning is spoken. F5 and F6 review alerts and take the cursor to the relevant sector."
 msgstr ""
 
 #: games/generated/rulebooks/cash_auction.rb:24
@@ -8202,7 +8486,7 @@ msgstr ""
 msgid "An extra tank protects against running out of gas, puncture-proof tires protect against flat tires, and the driving ace protects against accidents. Right of way protects against red lights and speed limits and removes the need for green lights. A safety removes the corresponding current problem and protects you until the round ends."
 msgstr ""
 
-#: __app.rb:2693
+#: __app.rb:2698
 msgid "An invitation to this table is already pending for this user."
 msgstr ""
 
@@ -8300,11 +8584,11 @@ msgstr ""
 msgid "Announce when a table is created"
 msgstr ""
 
-#: __app.rb:3118
+#: __app.rb:3123
 msgid "Announcements of placed and removed letters disabled."
 msgstr ""
 
-#: __app.rb:3118
+#: __app.rb:3123
 msgid "Announcements of placed and removed letters enabled."
 msgstr ""
 
@@ -8312,7 +8596,7 @@ msgstr ""
 msgid "Announcer volume"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:968
+#: lib/sound_rts/playfield.rb:1119
 msgid "Another building is required first."
 msgstr ""
 
@@ -8474,14 +8758,18 @@ msgstr ""
 msgid "Arcade: shields and invisible ball"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:699
+#: lib/sound_rts/playfield.rb:784
 msgctxt "Sound RTS map"
 msgid "Archer"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:770
+#: lib/sound_rts/playfield.rb:855
 msgctxt "Sound RTS map"
 msgid "Archer armour"
+msgstr ""
+
+#: lib/sound_rts/fleet_presentation.rb:24
+msgid "Archers only"
 msgstr ""
 
 msgid "Archive"
@@ -8720,7 +9008,7 @@ msgstr ""
 msgid "Arrows: during review, select a grade."
 msgstr ""
 
-#: lib/sound_rts/map_keys.rb:195
+#: games/generated/rulebooks/sound_rts.rb:41 lib/sound_rts/map_keys.rb:195
 msgid "Arrows: explore one sector."
 msgstr ""
 
@@ -8881,6 +9169,10 @@ msgstr ""
 msgid "Ataturk Hava alani"
 msgstr ""
 
+#: lib/sound_rts/playfield.rb:757 lib/sound_rts/playfield.rb:760
+msgid "Attack %{place}"
+msgstr ""
+
 #: games/generated/rulebooks/mille_bornes.rb:28
 msgid "Attack accumulation allows several different problems at once, including attacks on an already stopped car. A red light is an exception: it can only be played on a moving car, even with attack accumulation enabled. Resolve every blocking problem before driving. An identical active problem cannot be added twice."
 msgstr ""
@@ -8893,7 +9185,7 @@ msgstr ""
 msgid "Attacking kings introduces a separate five-card attack. The king of spades starts it; the king of hearts can answer it and add five more. Thus spades followed by hearts makes the next player draw ten, unless they defend again. It does not reverse play. The other kings are ordinary cards, and a king attack is not combined with a two-or-three attack."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:649
+#: lib/sound_rts/playfield.rb:694
 msgid "Attacking: %{name}"
 msgstr ""
 
@@ -9099,6 +9391,10 @@ msgstr ""
 msgid "Available pairs: choose with arrows and press Enter to remove"
 msgstr ""
 
+#: games/generated/rulebooks/sound_rts.rb:25
+msgid "Available recruitment and research orders include their costs. Browsing a building with Tab reads its current training or research without changing the units you control. A group announcement gives the unit types and, for a mixed group, the count of each type."
+msgstr ""
+
 #: lib/game_room_changelog.rb:557
 msgid "Available small-point totals remain visible even if an older match has no recorded small points. Incomplete totals do not decide the order of tied participants."
 msgstr ""
@@ -9208,6 +9504,10 @@ msgstr ""
 msgid "B: Describe objects behind the aimed ball."
 msgstr ""
 
+#: games/generated/rulebooks/sound_rts.rb:78
+msgid "B: Inspect this sector."
+msgstr ""
+
 #: games/generated/rulebooks/taboo.rb:28
 msgid "B: as an opponent, report a violation."
 msgstr ""
@@ -9302,6 +9602,10 @@ msgstr ""
 msgid "Background volume"
 msgstr ""
 
+#: games/generated/rulebooks/sound_rts.rb:54
+msgid "Backslash: Take control of the indicated unit."
+msgstr ""
+
 #: games/generated/rulebooks/battleship.rb:17
 msgid "Backspace cancels a marked first end. If no end is marked, it removes the last ship you placed. An invalid placement leaves the first end selected, so you can choose a different second end or cancel it. After the last ship, confirm that the fleet is ready. Declining takes back that last ship. Once confirmed, the fleet cannot be rearranged."
 msgstr ""
@@ -9315,6 +9619,10 @@ msgstr ""
 
 #: games/generated/rulebooks/sound_rts.rb:43
 msgid "Backspace: Give the default order for the target. A worker gathers at a deposit or repairs a damaged building; a soldier blocks a passage. With no object selected, the units move to the cursor. You can point to a target before selecting the units."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:70
+msgid "Backspace: Use the selected object or move to this sector."
 msgstr ""
 
 #: games/generated/rulebooks/sound_rts.rb:40
@@ -9535,7 +9843,7 @@ msgstr ""
 msgid "Barcelona board"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:716
+#: lib/sound_rts/playfield.rb:801
 msgctxt "Sound RTS map"
 msgid "Barracks"
 msgstr ""
@@ -9572,7 +9880,7 @@ msgstr ""
 msgid "Battle limit (20 to 300)"
 msgstr ""
 
-#: games/sound_rts.rb:38 games/sound_rts.rb:73 lib/sound_rts/client.rb:236 lib/sound_rts/keyboard_commands.rb:104 lib/sound_rts/keyboard_commands.rb:140 lib/sound_rts/playfield.rb:143 lib/sound_rts/playfield.rb:176
+#: games/sound_rts.rb:105 games/sound_rts.rb:46 lib/sound_rts/client.rb:238 lib/sound_rts/keyboard_commands.rb:104 lib/sound_rts/keyboard_commands.rb:140 lib/sound_rts/playfield.rb:152 lib/sound_rts/playfield.rb:185
 msgid "Battle map"
 msgstr ""
 
@@ -9592,7 +9900,7 @@ msgstr ""
 msgid "Battleship"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:710
+#: lib/sound_rts/playfield.rb:795
 msgctxt "Sound RTS map"
 msgid "Battleship"
 msgstr ""
@@ -10045,7 +10353,7 @@ msgstr ""
 msgid "Blank"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:763
+#: lib/sound_rts/playfield.rb:848
 msgctxt "Sound RTS map"
 msgid "Blight"
 msgstr ""
@@ -10073,7 +10381,7 @@ msgstr ""
 msgid "Blinds: %{small} and %{big}."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:923
+#: lib/sound_rts/playfield.rb:1062
 msgid "Block the passage to %{place}"
 msgstr ""
 
@@ -10081,11 +10389,11 @@ msgstr ""
 msgid "Blocked by %{ball}."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:450
+#: lib/sound_rts/playfield.rb:454
 msgid "Blocked: %{place}"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:648
+#: lib/sound_rts/playfield.rb:693
 msgid "Blocking the passage"
 msgstr ""
 
@@ -10120,7 +10428,7 @@ msgstr ""
 msgid "Board to use"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:949
+#: lib/sound_rts/playfield.rb:1092
 msgid "Board: %{name}"
 msgstr ""
 
@@ -10321,7 +10629,7 @@ msgstr ""
 msgid "Bridge"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:749
+#: lib/sound_rts/playfield.rb:834
 msgctxt "Sound RTS map"
 msgid "Bridge"
 msgstr ""
@@ -10350,7 +10658,7 @@ msgstr ""
 msgid "Bridge started: %{seats}."
 msgstr ""
 
-#: lib/sound_rts/field_navigation.rb:175 lib/sound_rts/playfield.rb:451
+#: lib/sound_rts/field_navigation.rb:242 lib/sound_rts/playfield.rb:455
 msgid "Bridge to %{place}"
 msgstr ""
 
@@ -10448,7 +10756,7 @@ msgstr ""
 msgid "Build a second farm."
 msgstr ""
 
-#: games/sound_rts.rb:15
+#: games/sound_rts.rb:23
 msgid "Build a settlement, train an army and command it by sound."
 msgstr ""
 
@@ -10483,7 +10791,7 @@ msgstr ""
 msgid "Build words on a shared board and make use of bonus squares."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:932
+#: lib/sound_rts/playfield.rb:1071
 msgid "Build: %{name}"
 msgstr ""
 
@@ -10491,7 +10799,7 @@ msgstr ""
 msgid "Building"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:644
+#: lib/sound_rts/playfield.rb:689
 msgctxt "Sound RTS unit activity"
 msgid "Building"
 msgstr ""
@@ -10500,6 +10808,10 @@ msgid "Building and selling lists show the property's colour, existing buildings
 msgstr ""
 
 msgid "Building the crossword"
+msgstr ""
+
+#: lib/sound_rts/fleet_presentation.rb:51
+msgid "Building upgrade paused: %{name}"
 msgstr ""
 
 msgid "Building, selling and mortgage lists show costs or proceeds and remain open after an operation while more actions are available. Escape returns to the main game field."
@@ -10604,6 +10916,10 @@ msgid "C reads the table card and declaration, G the pending penalty, T the turn
 msgstr ""
 
 msgid "C reads the table card and declaration, G the pending penalty, T the turn, S card counts and D your hand. U says Makao, Shift+U catches another player. A declaration or catch does not require your ordinary turn."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:83
+msgid "C: Housing."
 msgstr ""
 
 #: games/generated/rulebooks/billiards.rb:131
@@ -10779,7 +11095,7 @@ msgstr ""
 msgid "Calza: exact calls can recover a die"
 msgstr ""
 
-#: games/sound_rts.rb:37
+#: games/sound_rts.rb:45
 msgid "Campaign"
 msgstr ""
 
@@ -10791,11 +11107,11 @@ msgstr ""
 msgid "Campaign progress could not be saved."
 msgstr ""
 
-#: __app.rb:2463 __app.rb:3818 games/krowa_support/client.rb:220 games/krowa_support/client.rb:387 games/krowa_support/leaderboards.rb:239 games/rummy_ui.rb:26 lib/audio_ball/settings.rb:24 lib/axel_pong/settings.rb:41 lib/darts/settings.rb:44 lib/game_option_editor.rb:73 lib/game_room_screens.rb:370 lib/game_room_ui.rb:78 lib/game_screen.rb:754 lib/game_screen.rb:803 lib/game_surfaces/billiards_surface.rb:406 lib/game_surfaces/word_board.rb:208 lib/krowa_word_proposals.rb:119 lib/mania_pisania/client.rb:370 lib/mania_pisania/client.rb:751 lib/mania_pisania/text_import_dialog.rb:18 lib/quiz_contributions/views.rb:145 lib/quiz_contributions/views.rb:166 lib/sound_rts/client.rb:151 lib/table_voice_screen.rb:201 lib/tournaments/draft_details_editor.rb:123 lib/tournaments/draft_details_editor.rb:35 lib/tournaments/draft_editor.rb:42 lib/tournaments/local_fixed_team_execution_details.rb:40 lib/tournaments/local_fixed_team_execution_details.rb:68 lib/tournaments/local_test_dialogs.rb:182 lib/tournaments/local_test_dialogs.rb:213 lib/tournaments/match_entry_screen.rb:386 lib/tournaments/public_preview.rb:104 lib/tournaments/publication_editor.rb:82 lib/tournaments/server_forfeit_screen.rb:183 lib/tournaments/server_forfeit_screen.rb:207 lib/tournaments/server_forfeit_screen.rb:217 lib/tournaments/server_forfeit_screen.rb:30 lib/tournaments/server_forfeit_screen.rb:62 lib/tournaments/server_forfeit_screen.rb:86 lib/tournaments/tournament_dates_editor.rb:75 lib/tournaments/tournament_setup_editor.rb:31
+#: __app.rb:2463 __app.rb:3823 games/krowa_support/client.rb:220 games/krowa_support/client.rb:387 games/krowa_support/leaderboards.rb:239 games/rummy_ui.rb:26 lib/audio_ball/settings.rb:24 lib/axel_pong/settings.rb:41 lib/darts/settings.rb:44 lib/game_option_editor.rb:73 lib/game_room_screens.rb:370 lib/game_room_ui.rb:78 lib/game_screen.rb:754 lib/game_screen.rb:803 lib/game_surfaces/billiards_surface.rb:406 lib/game_surfaces/word_board.rb:208 lib/krowa_word_proposals.rb:119 lib/mania_pisania/client.rb:370 lib/mania_pisania/client.rb:751 lib/mania_pisania/text_import_dialog.rb:18 lib/quiz_contributions/views.rb:145 lib/quiz_contributions/views.rb:166 lib/sound_rts/client.rb:153 lib/table_voice_screen.rb:201 lib/tournaments/draft_details_editor.rb:123 lib/tournaments/draft_details_editor.rb:35 lib/tournaments/draft_editor.rb:42 lib/tournaments/local_fixed_team_execution_details.rb:40 lib/tournaments/local_fixed_team_execution_details.rb:68 lib/tournaments/local_test_dialogs.rb:182 lib/tournaments/local_test_dialogs.rb:213 lib/tournaments/match_entry_screen.rb:386 lib/tournaments/public_preview.rb:104 lib/tournaments/publication_editor.rb:82 lib/tournaments/server_forfeit_screen.rb:183 lib/tournaments/server_forfeit_screen.rb:207 lib/tournaments/server_forfeit_screen.rb:217 lib/tournaments/server_forfeit_screen.rb:30 lib/tournaments/server_forfeit_screen.rb:62 lib/tournaments/server_forfeit_screen.rb:86 lib/tournaments/tournament_dates_editor.rb:75 lib/tournaments/tournament_setup_editor.rb:31
 msgid "Cancel"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:919
+#: lib/sound_rts/playfield.rb:1058
 msgid "Cancel construction"
 msgstr ""
 
@@ -10805,6 +11121,10 @@ msgstr ""
 
 #: lib/tournaments/partner_choice.rb:48
 msgid "Cancel partner invitation"
+msgstr ""
+
+#: lib/sound_rts/fleet_presentation.rb:37
+msgid "Cancel retrofitting"
 msgstr ""
 
 #: lib/sound_rts/map_keys.rb:161
@@ -10823,15 +11143,15 @@ msgstr ""
 msgid "Cancel the invitation to %{old} and invite %{new}?"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:944
+#: lib/sound_rts/playfield.rb:1083
 msgid "Cancel the last recruit"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:476 lib/sound_rts/playfield.rb:529
+#: lib/sound_rts/playfield.rb:480 lib/sound_rts/playfield.rb:556
 msgid "Cancel the last recruit?"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:921
+#: lib/sound_rts/playfield.rb:1060
 msgid "Cancel the last research project"
 msgstr ""
 
@@ -10850,7 +11170,7 @@ msgstr ""
 msgid "Cancel the unjudged round"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:920
+#: lib/sound_rts/playfield.rb:1059
 msgid "Cancel the upgrade"
 msgstr ""
 
@@ -10886,7 +11206,7 @@ msgstr ""
 msgid "Canne’s lands %{number}"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:728
+#: lib/sound_rts/playfield.rb:813
 msgctxt "Sound RTS map"
 msgid "Cannon tower"
 msgstr ""
@@ -11246,7 +11566,11 @@ msgstr ""
 msgid "Casino: automatic croupier and fixed payouts"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:714
+#: lib/sound_rts/fleet_presentation.rb:45
+msgid "Cast from transport: %{spell}"
+msgstr ""
+
+#: lib/sound_rts/playfield.rb:799
 msgctxt "Sound RTS map"
 msgid "Castle"
 msgstr ""
@@ -11286,7 +11610,7 @@ msgstr ""
 msgid "Cat, head, tail is a dice game for two to eight players, created by TD Programs and inspired by Pig from RS Games. You play with one eight-sided die. Try to finish with more points than everyone else, deciding after each roll whether to keep going or save the points from your turn."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:701
+#: lib/sound_rts/playfield.rb:786
 msgctxt "Sound RTS map"
 msgid "Catapult"
 msgstr ""
@@ -11349,7 +11673,7 @@ msgstr ""
 msgid "Central station"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:624
+#: lib/sound_rts/playfield.rb:656
 msgid "Centre"
 msgstr ""
 
@@ -11424,6 +11748,10 @@ msgstr ""
 msgid "Chance and Community Chest use separate shuffled decks. A card may change money, move you, charge for buildings, send you to jail or give a retained jail-exit card. A retained card is unavailable in its deck until returned or used. Supplementary cards is enabled by default; turning it off removes the additional Power Games events, not the normal decks. Payments and destinations are adapted to the board you chose."
 msgstr ""
 
+#: lib/sound_rts/fleet_presentation.rb:42
+msgid "Change crew mode: %{mode}"
+msgstr ""
+
 #: lib/tournaments/local_participant_manager.rb:20
 msgid "Change selected participant's partner"
 msgstr ""
@@ -11432,7 +11760,7 @@ msgstr ""
 msgid "Change settings for the next game"
 msgstr ""
 
-#: __app.rb:3815 lib/game_room_screens.rb:21
+#: __app.rb:3820 lib/game_room_screens.rb:21
 msgid "Change team"
 msgstr ""
 
@@ -11677,7 +12005,7 @@ msgstr ""
 msgid "Checking game before saving"
 msgstr ""
 
-#: __app.rb:2823
+#: __app.rb:2828
 msgid "Checking invitation"
 msgstr ""
 
@@ -11709,7 +12037,7 @@ msgstr ""
 msgid "Checking set details"
 msgstr ""
 
-#: __app.rb:3456
+#: __app.rb:3461
 msgid "Checking table"
 msgstr ""
 
@@ -11720,15 +12048,15 @@ msgstr ""
 msgid "Checking the current table"
 msgstr ""
 
-#: __app.rb:3674
+#: __app.rb:3679
 msgid "Checking the table before starting"
 msgstr ""
 
-#: __app.rb:2508 __app.rb:2858 __app.rb:3720
+#: __app.rb:2508 __app.rb:2863 __app.rb:3725
 msgid "Checking the table members"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:776
+#: lib/sound_rts/playfield.rb:890
 msgid "Checking this sector."
 msgstr ""
 
@@ -11934,7 +12262,7 @@ msgstr ""
 msgid "Choose a UTF-8 text file."
 msgstr ""
 
-#: games/sound_rts.rb:54
+#: games/sound_rts.rb:86
 msgid "Choose a battle map."
 msgstr ""
 
@@ -12018,7 +12346,7 @@ msgstr ""
 msgid "Choose a destination: %{destinations}."
 msgstr ""
 
-#: __app.rb:3364
+#: __app.rb:3369
 msgid "Choose a game for the preset"
 msgstr ""
 
@@ -12068,7 +12396,7 @@ msgstr ""
 msgid "Choose a player for the trade"
 msgstr ""
 
-#: __app.rb:2587
+#: __app.rb:2592
 msgid "Choose a player in the current game."
 msgstr ""
 
@@ -12171,7 +12499,7 @@ msgstr ""
 msgid "Choose a target pocket"
 msgstr ""
 
-#: __app.rb:3870
+#: __app.rb:3875
 msgid "Choose a team"
 msgstr ""
 
@@ -12258,7 +12586,7 @@ msgstr ""
 msgid "Choose an order by letter"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:522
+#: lib/sound_rts/playfield.rb:549
 msgid "Choose an order with A first."
 msgstr ""
 
@@ -12424,11 +12752,11 @@ msgstr ""
 msgid "Choose rubber or estimated-reference scoring."
 msgstr ""
 
-#: __app.rb:3801 lib/participant_menu.rb:28
+#: __app.rb:3806 lib/participant_menu.rb:28
 msgid "Choose teams"
 msgstr ""
 
-#: __app.rb:3816
+#: __app.rb:3821
 msgid "Choose teams randomly"
 msgstr ""
 
@@ -12502,7 +12830,7 @@ msgstr ""
 msgid "Choose the full 52-card deck or 24 cards from nine through ace. Ordinary poker hand ranking stays unchanged; no special short-deck flush or ace-low straight rule is added. Draw poker with 24 cards supports at most four seats, while Texas hold’em still supports eight. Private hands, exchanges and bot estimates use the chosen deck. With the all-five exchange option, the 24-card draw game is limited to three seats so the first exchange always has enough cards without returning that player’s own discards."
 msgstr ""
 
-#: __app.rb:2583
+#: __app.rb:2588
 msgid "Choose the new table master"
 msgstr ""
 
@@ -12533,7 +12861,7 @@ msgstr ""
 msgid "Choose the quiz language, then tick the question sets you want. Initially only the general set in that language is selected. Every checked set has the same chance of being chosen, followed by a random question from that set. The same selection applies to duels, group challenges, question squares and Curiosity."
 msgstr ""
 
-#: __app.rb:2601
+#: __app.rb:2606
 msgid "Choose the replacement"
 msgstr ""
 
@@ -12791,7 +13119,7 @@ msgstr ""
 msgid "Clear assignment"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:201
+#: lib/sound_rts/playfield.rb:210
 msgid "Clear selection"
 msgstr ""
 
@@ -12803,11 +13131,11 @@ msgstr ""
 msgid "Clearing the table with your play earns a scopa worth 1 point, including on the last play of the round. Receiving leftover cards at the end is not a scopa."
 msgstr ""
 
-#: games/krowa_support/client.rb:201 games/krowa_support/client.rb:254 games/krowa_support/client.rb:296 games/krowa_support/leaderboards.rb:332 games/krowa_support/leaderboards.rb:333 lib/darts/rankings/screen.rb:71 lib/game_room_screens.rb:66 lib/game_room_screens.rb:82 lib/game_room_ui.rb:372 lib/game_surfaces/billiards_surface.rb:454 lib/mania_pisania/survival_rankings_screen.rb:51 lib/mania_pisania/text_library_dialog.rb:21 lib/quiz_contributions/views.rb:121 lib/recordings/ui.rb:165 lib/recordings/ui.rb:236 lib/sound_rts/campaign_screen.rb:126 lib/sound_rts/recording_player.rb:89
+#: games/krowa_support/client.rb:201 games/krowa_support/client.rb:254 games/krowa_support/client.rb:296 games/krowa_support/leaderboards.rb:332 games/krowa_support/leaderboards.rb:333 lib/darts/rankings/screen.rb:71 lib/game_room_screens.rb:66 lib/game_room_screens.rb:82 lib/game_room_ui.rb:372 lib/game_surfaces/billiards_surface.rb:454 lib/mania_pisania/survival_rankings_screen.rb:51 lib/mania_pisania/text_library_dialog.rb:21 lib/quiz_contributions/views.rb:121 lib/recordings/ui.rb:165 lib/recordings/ui.rb:236 lib/sound_rts/campaign_screen.rb:125 lib/sound_rts/recording_player.rb:89
 msgid "Close"
 msgstr ""
 
-#: __app.rb:3433
+#: __app.rb:3438
 msgid "Close ELTEN completely and start it again to apply the interface language preferences. Restarting with F12 does not reload Power Games."
 msgstr ""
 
@@ -12826,11 +13154,11 @@ msgstr ""
 msgid "Close the table for everyone"
 msgstr ""
 
-#: __app.rb:2564
+#: __app.rb:2569
 msgid "Close the table for everyone?"
 msgstr ""
 
-#: __app.rb:2565
+#: __app.rb:2570
 msgid "Closing table"
 msgstr ""
 
@@ -12918,6 +13246,11 @@ msgstr ""
 
 #: games/roulette.rb:309
 msgid "Columns"
+msgstr ""
+
+#: lib/sound_rts/playfield.rb:735
+msgctxt "Sound RTS event channel"
+msgid "Combat"
 msgstr ""
 
 msgid "Combination manipulation is off by default. When enabled you may take a whole meld without a joker, or a legal end of a run or card of a set if at least three cards remain in a valid meld. A joker may not change identity as a side effect. Recover its joker before taking a whole meld. Merge joins two melds in their displayed order only when the result is legal."
@@ -13104,7 +13437,7 @@ msgstr ""
 msgid "Concede this rack or frame?"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:925
+#: lib/sound_rts/playfield.rb:1064
 msgid "Concentrate fire on: %{name}"
 msgstr ""
 
@@ -13180,11 +13513,11 @@ msgstr ""
 msgid "Connecting the match."
 msgstr ""
 
-#: __app.rb:3312 __app.rb:583
+#: __app.rb:3317 __app.rb:583
 msgid "Connecting to Elten"
 msgstr ""
 
-#: lib/sound_rts/client.rb:121
+#: lib/sound_rts/client.rb:123
 msgid "Connecting to the battlefield."
 msgstr ""
 
@@ -13258,7 +13591,7 @@ msgstr ""
 msgid "Controls"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:768
+#: lib/sound_rts/playfield.rb:853
 msgctxt "Sound RTS map"
 msgid "Conversion"
 msgstr ""
@@ -13361,7 +13694,7 @@ msgstr[1] ""
 msgid "Cost: %{count} feathers."
 msgstr ""
 
-#: lib/sound_rts/field_navigation.rb:78 lib/sound_rts/map_keys.rb:153 lib/sound_rts/playfield.rb:186
+#: lib/sound_rts/field_navigation.rb:78 lib/sound_rts/map_keys.rb:153 lib/sound_rts/playfield.rb:195
 msgid "Costs and requirements"
 msgstr ""
 
@@ -13381,7 +13714,7 @@ msgstr ""
 msgid "Could not connect to the Krowa leaderboard."
 msgstr ""
 
-#: __app.rb:2210 __app.rb:4188
+#: __app.rb:2210 __app.rb:4193
 msgid "Could not disconnect the voice conversation. Open Conferences to leave it."
 msgstr ""
 
@@ -13421,7 +13754,7 @@ msgstr ""
 msgid "Could not publish the result."
 msgstr ""
 
-#: __app.rb:3201
+#: __app.rb:3206
 msgid "Could not queue publication of your saved personal Darts records."
 msgstr ""
 
@@ -13611,7 +13944,7 @@ msgstr ""
 msgid "Create a new table"
 msgstr ""
 
-#: __app.rb:2534
+#: __app.rb:2539 lib/sound_rts/bot_setup.rb:42
 msgid "Create a new table to add named computers."
 msgstr ""
 
@@ -13706,7 +14039,7 @@ msgstr ""
 msgid "Crowd on."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:724
+#: lib/sound_rts/playfield.rb:809
 msgctxt "Sound RTS map"
 msgid "Crypt"
 msgstr ""
@@ -13715,8 +14048,36 @@ msgstr ""
 msgid "Ctrl"
 msgstr ""
 
+#: games/generated/rulebooks/sound_rts.rb:36
+msgid "Ctrl+- reads the previous event and Ctrl+= the next one. Each channel remembers where you stopped reading. Reading an event moves the map cursor to its sector, except for a capitulation. Important warnings are still announced while you browse another channel. F5 and F6 keep Elten's volume controls."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:109
+msgid "Ctrl+-: Previous event in this channel."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:102
+msgid "Ctrl+1–5: Group that share across the map."
+msgstr ""
+
 #: games/generated/rulebooks/sound_rts.rb:40
 msgid "Ctrl+1–9: save the selection as a group."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:104
+msgid "Ctrl+6–9: Save the selection as a group."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:110
+msgid "Ctrl+=: Next event in this channel."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:66
+msgid "Ctrl+A / Ctrl+Shift+A: Browse unavailable orders."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:50
+msgid "Ctrl+Alt+E / Ctrl+Alt+D / Ctrl+': Select all idle workers."
 msgstr ""
 
 #: games/generated/rulebooks/war.rb:27
@@ -13733,6 +14094,10 @@ msgstr ""
 
 #: games/generated/rulebooks/duck_racing.rb:150 games/generated/rulebooks/quiz.rb:32
 msgid "Ctrl+B: mark the current question for reporting."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:72
+msgid "Ctrl+Backspace / Ctrl+Shift+Backspace: Give or queue the default order with priority."
 msgstr ""
 
 #: lib/game_room_changelog.rb:618
@@ -13775,6 +14140,10 @@ msgstr ""
 msgid "Ctrl+Comma: read the previous entry in the selected history category."
 msgstr ""
 
+#: games/generated/rulebooks/sound_rts.rb:57
+msgid "Ctrl+D / Ctrl+E: Select all workers."
+msgstr ""
+
 msgid "Ctrl+D opens Krowa settings for audio and the custom dictionary. In the dictionary list, Space selects words and the shared button removes them. Up raises volume by 1% and Down lowers it. F1 reads shortcuts and Ctrl+F1 opens these rules. Invitations use the shared Game Room menu, including Ctrl+I and Ctrl+Shift+I."
 msgstr ""
 
@@ -13788,6 +14157,10 @@ msgstr ""
 
 #: lib/game_history_navigation.rb:19
 msgid "Ctrl+End: read the last entry in the selected history category."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:69
+msgid "Ctrl+Enter / Ctrl+Shift+Enter: Give a priority order now or add it to the queue."
 msgstr ""
 
 #: games/generated/rulebooks/sound_rts.rb:41
@@ -13808,6 +14181,10 @@ msgstr ""
 
 #: lib/game_room_ui.rb:37
 msgid "Ctrl+F2: enable or disable additional game sound effects."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:90
+msgid "Ctrl+F3: Toggle the minute bell."
 msgstr ""
 
 #: lib/game_room_changelog.rb:280
@@ -13871,6 +14248,10 @@ msgstr ""
 msgid "Ctrl+Left: turn anticlockwise by 0.01 degree."
 msgstr ""
 
+#: games/generated/rulebooks/sound_rts.rb:28
+msgid "Ctrl+O adds a computer and lets you choose its difficulty. Before the battle, the host can select a computer in Users and press Ctrl+Shift+D to change its level. Each computer keeps its own setting. At normal game speed an easy opponent launches its first expedition after at least four minutes, a normal one after two minutes, and a hard one after 45 seconds. All can defend their settlement from the start."
+msgstr ""
+
 msgid "Ctrl+P and Audio Ball settings in the table menu open your personal settings before or during a match. Right is the default: your attacks travel from right to left and incoming balls from left to right. Choose Left to reverse both flight and preparation sounds only for you. The change is saved locally and does not alter player identities, controls, scores or table rules."
 msgstr ""
 
@@ -13912,12 +14293,24 @@ msgstr ""
 msgid "Ctrl+P: open your personal listening-side settings."
 msgstr ""
 
+#: games/generated/rulebooks/sound_rts.rb:99
+msgid "Ctrl+Page Down / Page Up: Visible enemies."
+msgstr ""
+
 #: lib/game_history_navigation.rb:15
 msgid "Ctrl+Period: read the next entry in the selected history category."
 msgstr ""
 
 #: games/generated/rulebooks/sound_rts.rb:52
 msgid "Ctrl+Q / Ctrl+Shift+Q: Find one unit anywhere. Backslash selects your own unit under the cursor. Alt+W finds a building with no work in progress."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:53
+msgid "Ctrl+Q / Ctrl+Shift+Q: Select one unit anywhere."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:64
+msgid "Ctrl+R T Y U I O P / Ctrl+F G H J K L ;: Select that unit type across the map."
 msgstr ""
 
 #: lib/game_room_changelog.rb:361
@@ -13936,12 +14329,36 @@ msgstr ""
 msgid "Ctrl+Right: turn clockwise by 0.01 degree."
 msgstr ""
 
+#: games/generated/rulebooks/sound_rts.rb:60
+msgid "Ctrl+S: Select all troops."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:31
+msgid "Ctrl+Shift+- and Ctrl+Shift+= switch between All, Economy, Combat and Alerts, in that order. Use the minus and equals keys on the main keyboard. You hear the channel name without changing the map position or the units you control."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:111
+msgid "Ctrl+Shift+-: Previous event channel."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:112
+msgid "Ctrl+Shift+=: Next event channel."
+msgstr ""
+
 #: games/generated/rulebooks/duck_racing.rb:151 games/generated/rulebooks/quiz.rb:33
 msgid "Ctrl+Shift+B: mark the previous question for reporting."
 msgstr ""
 
 #: lib/game_history_navigation.rb:16
 msgid "Ctrl+Shift+Comma: select the previous history category."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:108
+msgid "Ctrl+Shift+D: Change the selected computer's difficulty in Users before the battle; host only."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:91
+msgid "Ctrl+Shift+F3: Toggle audible simulation ticks."
 msgstr ""
 
 #: games/generated/rulebooks/checkers.rb:34 games/generated/rulebooks/chess.rb:30
@@ -13955,8 +14372,16 @@ msgstr ""
 msgid "Ctrl+Shift+Period: select the next history category."
 msgstr ""
 
+#: games/generated/rulebooks/sound_rts.rb:61
+msgid "Ctrl+Shift+S / Ctrl+Alt+S: Select all workers and troops."
+msgstr ""
+
 #: lib/game_room_changelog.rb:382
 msgid "Ctrl+Shift+S or the table menu now lets you save the available game and chat history to a TXT file without closing the table."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:88
+msgid "Ctrl+Space: Listen from the selected unit."
 msgstr ""
 
 #: lib/game_room_changelog.rb:553
@@ -13986,6 +14411,10 @@ msgstr ""
 msgid "Ctrl+Tab / Ctrl+Shift+Tab: Browse useful targets, such as deposits and passages. F4 switches between the map and the table. At the table, Tab moves between fields as usual. F7 opens chat; F11 reads the players’ names without leaving the map."
 msgstr ""
 
+#: games/generated/rulebooks/sound_rts.rb:44
+msgid "Ctrl+Tab / Ctrl+Shift+Tab: Browse useful targets."
+msgstr ""
+
 #: games/generated/rulebooks/sound_rts.rb:25
 msgid "Ctrl+Tab / Ctrl+Shift+Tab: Cycle through useful targets such as deposits, building plots, damaged buildings and passages. F4 or Shift+F4 leaves the map for another table field. F7 goes to chat; F11 goes to the players."
 msgstr ""
@@ -13996,6 +14425,10 @@ msgstr ""
 
 #: lib/game_room_changelog.rb:313
 msgid "Ctrl+W on a selected table in the widget or join window reads its players and observers without joining it."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:46
+msgid "Ctrl+W: Include buildings without orders."
 msgstr ""
 
 msgid "Ctrl+W: give the opponent holding the ball ten seconds to hit."
@@ -14013,8 +14446,16 @@ msgstr ""
 msgid "Ctrl+X lets the table master change settings for the next game without creating another table. Ctrl+Q ends the current game after confirmation, keeping the room, participants, bots and chat, without declaring a winner."
 msgstr ""
 
+#: games/generated/rulebooks/sound_rts.rb:107
+msgid "Ctrl+arrows / Ctrl+Shift+arrows: Explore across blocked passages without moving units."
+msgstr ""
+
 #: games/generated/rulebooks/sound_rts.rb:56
 msgid "Ctrl+arrows: Move the cursor past blocked passages without moving troops. Add Shift to move five sectors. F3 reads battle time; Ctrl+F3 toggles a minute bell and Ctrl+Shift+F3 toggles simulation ticks."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:94
+msgid "Ctrl: Examine the indicated object or sector."
 msgstr ""
 
 #: lib/billiards/match_presentation.rb:128
@@ -14089,7 +14530,7 @@ msgstr ""
 msgid "Current identity: %{actor}"
 msgstr ""
 
-#: lib/sound_rts/map_keys.rb:172 lib/sound_rts/playfield.rb:215
+#: lib/sound_rts/map_keys.rb:172 lib/sound_rts/playfield.rb:224
 msgid "Current objective"
 msgstr ""
 
@@ -14138,11 +14579,15 @@ msgstr ""
 msgid "Current value: %{count} %{unit}."
 msgstr ""
 
+#: lib/sound_rts/battle_messages.rb:25
+msgid "Currently: %{unit}"
+msgstr ""
+
 #: games/categories.rb:1182
 msgid "Custom"
 msgstr ""
 
-#: games/sound_rts.rb:43
+#: games/sound_rts.rb:49
 msgid "Custom alliances"
 msgstr ""
 
@@ -14251,6 +14696,10 @@ msgstr ""
 
 #: games/generated/rulebooks/billiards.rb:129
 msgid "D: Increase right spin."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:55
+msgid "D: Select workers in this sector."
 msgstr ""
 
 #: games/generated/rulebooks/monopoly.rb:53
@@ -14399,7 +14848,7 @@ msgstr ""
 msgid "Daily Krowa leaderboard"
 msgstr ""
 
-#: __app.rb:4059
+#: __app.rb:4064
 msgid "Daily Krowa requires a private table. Create a new private table for this variant."
 msgstr ""
 
@@ -14439,7 +14888,7 @@ msgstr ""
 msgid "Daily start time"
 msgstr ""
 
-#: lib/sound_rts/field_navigation.rb:146
+#: lib/sound_rts/field_navigation.rb:162
 msgid "Damaged"
 msgstr ""
 
@@ -14452,7 +14901,7 @@ msgctxt "categories"
 msgid "Dance"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:733
+#: lib/sound_rts/playfield.rb:818
 msgctxt "Sound RTS map"
 msgid "Dark archer"
 msgstr ""
@@ -14726,12 +15175,20 @@ msgstr ""
 msgid "Default"
 msgstr ""
 
+#: lib/sound_rts/fleet_presentation.rb:23
+msgid "Default crew"
+msgstr ""
+
 #: games/blackjack.rb:29
 msgid "Default stake"
 msgstr ""
 
 #: lib/sound_rts/campaign.rb:29
 msgid "Defeat the army and towers. Your necromancers know deadly fog."
+msgstr ""
+
+#: lib/sound_rts/campaign.rb:29
+msgid "Defeat the army and towers. Your necromancers know deadly fog. Reinforced arrows and Incendiary arrows are already researched."
 msgstr ""
 
 #: lib/sound_rts/campaign.rb:30
@@ -14750,7 +15207,11 @@ msgstr ""
 msgid "Defeat the enemy. Your necromancer can raise the dead."
 msgstr ""
 
-#: lib/sound_rts/client.rb:241
+#: lib/sound_rts/campaign.rb:28
+msgid "Defeat the enemy. Your necromancer can raise the dead. Reinforced arrows and Incendiary arrows are already researched."
+msgstr ""
+
+#: lib/sound_rts/client.rb:243
 msgid "Defeat the other armies and destroy their settlements."
 msgstr ""
 
@@ -14769,7 +15230,7 @@ msgstr ""
 msgid "Defending: %{player}."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:914
+#: lib/sound_rts/playfield.rb:1053
 msgid "Defensive stance"
 msgstr ""
 
@@ -14856,7 +15317,11 @@ msgstr ""
 msgid "Deleting tournament draft"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:743
+#: lib/sound_rts/playfield.rb:1087
+msgid "Deliver and return %{place}"
+msgstr ""
+
+#: lib/sound_rts/playfield.rb:828
 msgctxt "Sound RTS map"
 msgid "Dense forest"
 msgstr ""
@@ -14908,7 +15373,7 @@ msgstr ""
 msgid "Deselect all games"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:709
+#: lib/sound_rts/playfield.rb:794
 msgctxt "Sound RTS map"
 msgid "Destroyer"
 msgstr ""
@@ -15085,6 +15550,10 @@ msgstr ""
 msgid "Difficulty and time to hit"
 msgstr ""
 
+#: lib/participant_menu.rb:218 lib/participant_menu.rb:262 lib/sound_rts/bot_setup.rb:15
+msgid "Difficulty level"
+msgstr ""
+
 #: lib/game_room_changelog.rb:279
 msgid "Direct P2P connections can now be enabled in Axel Pong and Audio Ball table settings. The option is off by default; enabling it reveals a P2P participant limit, defaulting to 8. If a direct connection is unavailable, the game uses the relay server."
 msgstr ""
@@ -15097,11 +15566,11 @@ msgstr ""
 msgid "Dirty tricks"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:915
+#: lib/sound_rts/playfield.rb:1054
 msgid "Disable automatic gathering"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:916
+#: lib/sound_rts/playfield.rb:1055
 msgid "Disable automatic repair"
 msgstr ""
 
@@ -15178,8 +15647,20 @@ msgctxt "categories"
 msgid "Disease"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:946
+#: lib/sound_rts/playfield.rb:1085
+msgid "Disembark at the vehicle"
+msgstr ""
+
+#: lib/sound_rts/playfield.rb:1060
 msgid "Disembark here"
+msgstr ""
+
+#: lib/sound_rts/playfield.rb:1086
+msgid "Disembark upon arrival %{place}"
+msgstr ""
+
+#: lib/sound_rts/playfield.rb:1086
+msgid "Dismiss the guard"
 msgstr ""
 
 #: lib/game_room_screens.rb:365
@@ -15268,7 +15749,7 @@ msgstr ""
 msgid "Do you want to leave the table? The table will be closed for everyone."
 msgstr ""
 
-#: __app.rb:2864
+#: __app.rb:2869
 msgid "Do you want to leave your current table and join the invited table?"
 msgstr ""
 
@@ -15433,7 +15914,7 @@ msgstr ""
 msgid "Down: decrease power by 1 percent."
 msgstr ""
 
-#: __app.rb:3082 lib/game_room_screens.rb:351
+#: __app.rb:3087 lib/game_room_screens.rb:351
 msgid "Download game soundtracks"
 msgstr ""
 
@@ -15461,7 +15942,7 @@ msgstr ""
 msgid "Draft: %{name}; game: %{game}"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:704
+#: lib/sound_rts/playfield.rb:789
 msgctxt "Sound RTS map"
 msgid "Dragon"
 msgstr ""
@@ -15470,7 +15951,7 @@ msgstr ""
 msgid "Dragon battle"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:721
+#: lib/sound_rts/playfield.rb:806
 msgctxt "Sound RTS map"
 msgid "Dragon nest"
 msgstr ""
@@ -15798,6 +16279,10 @@ msgstr ""
 msgid "During your auction turn, use the bid list and press Enter to bid or pass. After taking the talon, use the Arrow keys and Enter to choose one card for each opponent. Press B only if you want to change the final contract; playing the first card accepts the current contract automatically."
 msgstr ""
 
+#: games/generated/rulebooks/sound_rts.rb:48
+msgid "E / Shift+E: Select one worker."
+msgstr ""
+
 #: games/generated/rulebooks/sound_rts.rb:30
 msgid "E / Shift+E: Select the next or previous worker. Alt+E or the apostrophe finds an idle worker."
 msgstr ""
@@ -15805,7 +16290,7 @@ msgstr ""
 msgid "E opens a trade form. Choose a player, any number of available properties on either side, and the amounts offered and requested. Enter sends the proposal; the other player accepts with A or rejects with R. Properties in a built-up group and mortgaged properties cannot be traded."
 msgstr ""
 
-#: games/generated/rulebooks/sound_rts.rb:14
+#: games/generated/rulebooks/sound_rts.rb:17
 msgid "E selects a worker; Alt+E finds an idle one. In a sector with a suitable store, idle workers can gather on their own. To choose a deposit, point to it with Tab and press Backspace. Workers can deliver to an ally’s store without giving away the resources. They can also repair damaged buildings and machines."
 msgstr ""
 
@@ -16092,7 +16577,11 @@ msgstr ""
 msgid "Each word has its own time limit, determined by the length of the recording."
 msgstr ""
 
-#: games/bridge/presentation.rb:240 lib/sound_rts/field_navigation.rb:232 lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:624
+#: lib/sound_rts/fleet_presentation.rb:10
+msgid "Earthwork"
+msgstr ""
+
+#: games/bridge/presentation.rb:240 lib/sound_rts/field_navigation.rb:257 lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:656
 msgid "East"
 msgstr ""
 
@@ -16116,7 +16605,7 @@ msgstr ""
 msgid "East-West vulnerable"
 msgstr ""
 
-#: games/axel_pong.rb:56 games/billiards.rb:98 games/darts.rb:72 games/mania_pisania.rb:79 games/sound_rts.rb:41 lib/mania_pisania/survival_rankings_screen.rb:16
+#: games/axel_pong.rb:56 games/billiards.rb:98 games/darts.rb:72 games/mania_pisania.rb:79 games/sound_rts.rb:54 lib/mania_pisania/survival_rankings_screen.rb:16
 msgid "Easy"
 msgstr ""
 
@@ -16159,6 +16648,11 @@ msgid "Echolocation: noise."
 msgstr ""
 
 msgid "Echolocation: tones."
+msgstr ""
+
+#: lib/sound_rts/playfield.rb:734
+msgctxt "Sound RTS event channel"
+msgid "Economy"
 msgstr ""
 
 #: lib/tournaments/draft_screen.rb:23
@@ -16267,7 +16761,7 @@ msgstr ""
 msgid "Empty"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:486
+#: lib/sound_rts/playfield.rb:490
 msgid "Empty group."
 msgstr ""
 
@@ -16290,11 +16784,11 @@ msgstr ""
 msgid "Enable additional player counts to play with three, five or six players."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:915
+#: lib/sound_rts/playfield.rb:1054
 msgid "Enable automatic gathering"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:916
+#: lib/sound_rts/playfield.rb:1055
 msgid "Enable automatic repair"
 msgstr ""
 
@@ -16304,11 +16798,11 @@ msgstr ""
 msgid "Enable my availability for automatic matches"
 msgstr ""
 
-#: __app.rb:2545
+#: __app.rb:2550
 msgid "Enabling observer mode"
 msgstr ""
 
-#: __app.rb:2545
+#: __app.rb:2550
 msgid "Enabling player mode"
 msgstr ""
 
@@ -16358,7 +16852,7 @@ msgstr ""
 msgid "End on the start date"
 msgstr ""
 
-#: __app.rb:4087
+#: __app.rb:4092
 msgid "End the current game for everyone? The table and chat will stay open, and no winner will be recorded."
 msgstr ""
 
@@ -16432,7 +16926,7 @@ msgstr ""
 msgid "Ending and agreeing the score"
 msgstr ""
 
-#: __app.rb:4094
+#: __app.rb:4099
 msgid "Ending game"
 msgstr ""
 
@@ -16440,11 +16934,11 @@ msgstr ""
 msgid "Ending the game"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:801
+#: lib/sound_rts/playfield.rb:915
 msgid "Enemies: %{units}"
 msgstr ""
 
-#: lib/sound_rts/field_navigation.rb:145 lib/sound_rts/field_navigation.rb:170 lib/sound_rts/playfield.rb:440
+#: lib/sound_rts/field_navigation.rb:161 lib/sound_rts/field_navigation.rb:186 lib/sound_rts/playfield.rb:444
 msgid "Enemy"
 msgstr ""
 
@@ -16818,6 +17312,14 @@ msgstr ""
 msgid "Enter your bid. Allowed values: %{values}."
 msgstr ""
 
+#: lib/sound_rts/playfield.rb:1051
+msgid "Enter: %{name}"
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:67
+msgid "Enter: Give the chosen order or take control of the indicated unit."
+msgstr ""
+
 #: games/generated/rulebooks/sound_rts.rb:36
 msgid "Enter: Give the chosen order. If none is chosen, open the list of orders."
 msgstr ""
@@ -17027,11 +17529,19 @@ msgstr ""
 msgid "Equal rounds and tied scores"
 msgstr ""
 
+#: lib/sound_rts/fleet_presentation.rb:73
+msgid "Equipment: %{names}"
+msgstr ""
+
 msgid "Ernakulam Junction"
 msgstr ""
 
 #: lib/mania_pisania/practice.rb:325
 msgid "Errors: %{count} of 5."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:89
+msgid "Esc: Cancel the current order, view or target."
 msgstr ""
 
 #: games/generated/rulebooks/mahjong.rb:457
@@ -17158,6 +17668,14 @@ msgstr ""
 
 #: games/kosciane.rb:30
 msgid "Even and odd"
+msgstr ""
+
+#: lib/sound_rts/playfield.rb:499
+msgid "Event channels"
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:30
+msgid "Event history"
 msgstr ""
 
 #: games/generated/rulebooks/darts.rb:17
@@ -17372,7 +17890,7 @@ msgstr ""
 msgid "Exit"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:767
+#: lib/sound_rts/playfield.rb:852
 msgctxt "Sound RTS map"
 msgid "Exorcism"
 msgstr ""
@@ -17398,7 +17916,7 @@ msgstr ""
 msgid "Explore across blocked passages without moving units"
 msgstr ""
 
-#: lib/sound_rts/map_keys.rb:171 lib/sound_rts/playfield.rb:184
+#: lib/sound_rts/map_keys.rb:171 lib/sound_rts/playfield.rb:193
 msgid "Explore inside the sector"
 msgstr ""
 
@@ -17462,8 +17980,16 @@ msgstr ""
 msgid "Extra tricks are called overtricks. Without a double each one is worth the same as a contracted trick of that suit. Doubled, each overtrick earns 100, or 200 when vulnerable; redoubled, 200 or 400. Making a doubled contract adds 50 points, and a redoubled one 100."
 msgstr ""
 
+#: games/generated/rulebooks/sound_rts.rb:63
+msgid "F G H J K L ;: Select all local units of the corresponding type."
+msgstr ""
+
 #: games/generated/rulebooks/sound_rts.rb:34
 msgid "F G H J K L ;: Select the local group of the corresponding type in the same order."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:92
+msgid "F1 / Shift+F1 / F2: Keyboard help."
 msgstr ""
 
 #: lib/game_room_changelog.rb:42 lib/game_room_changelog.rb:52
@@ -17472,6 +17998,10 @@ msgstr ""
 
 #: games/generated/rulebooks/sound_rts.rb:57
 msgid "F1 opens field help; F2 or Shift+F1 reads the previous tip. F10 or Ctrl+C opens the map menu. Tapping Shift or Alt stops an alert you are reviewing."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:93
+msgid "F10 / Ctrl+C: Open the battle menu."
 msgstr ""
 
 #: lib/game_rules.rb:90
@@ -17514,8 +18044,24 @@ msgstr ""
 msgid "F5 repeats the sounds."
 msgstr ""
 
+#: games/generated/rulebooks/sound_rts.rb:86
+msgid "F5: Previous alert."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:87
+msgid "F6: Next alert."
+msgstr ""
+
 #: games/generated/rulebooks/sound_rts.rb:49
 msgid "F8 / F9: Explore inside the sector, or hear the objective."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:95
+msgid "F8: Explore inside the sector."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:96
+msgid "F9: Current objective."
 msgstr ""
 
 #: games/generated/rulebooks/billiards.rb:115
@@ -17653,12 +18199,12 @@ msgstr ""
 msgid "Farkle. %{player} lost %{points} points from this turn."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:715
+#: lib/sound_rts/playfield.rb:800
 msgctxt "Sound RTS map"
 msgid "Farm"
 msgstr ""
 
-#: games/sound_rts.rb:40
+#: games/sound_rts.rb:48
 msgid "Fast (2×)"
 msgstr ""
 
@@ -17745,7 +18291,7 @@ msgstr ""
 msgid "Fifth set."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:927
+#: lib/sound_rts/playfield.rb:1066
 msgid "Fight on the way here"
 msgstr ""
 
@@ -17796,11 +18342,11 @@ msgstr ""
 msgid "Find a free tile and press Enter to mark it. Then find another free matching tile and press Enter to remove both. The first selection alone removes nothing. A mismatched second tile leaves the first selected. Press Enter again on the first tile, or Escape, to cancel the selection. The game does not list matching pairs for you."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:181
+#: lib/sound_rts/playfield.rb:190
 msgid "Find a sector"
 msgstr ""
 
-#: lib/sound_rts/map_keys.rb:152 lib/sound_rts/playfield.rb:187 lib/sound_rts/playfield.rb:662
+#: lib/sound_rts/map_keys.rb:152 lib/sound_rts/playfield.rb:196 lib/sound_rts/playfield.rb:711
 msgid "Find a unit or building"
 msgstr ""
 
@@ -17950,6 +18496,10 @@ msgstr ""
 
 #: games/generated/rulebooks/poker.rb:54
 msgid "Finishing the game"
+msgstr ""
+
+#: lib/sound_rts/fleet_menus.rb:19 lib/sound_rts/fleet_menus.rb:28 lib/sound_rts/fleet_presentation.rb:43
+msgid "Firing-position crew"
 msgstr ""
 
 #: games/poker.rb:741
@@ -18328,11 +18878,11 @@ msgstr ""
 msgid "Follow the called balls and complete your ticket in 30-, 75-, 80- or 90-ball bingo."
 msgstr ""
 
-#: lib/sound_rts/map_keys.rb:159 lib/sound_rts/playfield.rb:199
+#: lib/sound_rts/map_keys.rb:159 lib/sound_rts/playfield.rb:208
 msgid "Follow the selected unit"
 msgstr ""
 
-#: lib/sound_rts/field_navigation.rb:115 lib/sound_rts/keyboard_commands.rb:119
+#: lib/sound_rts/field_navigation.rb:131 lib/sound_rts/keyboard_commands.rb:119
 msgid "Following %{unit}."
 msgstr ""
 
@@ -18480,12 +19030,12 @@ msgstr ""
 msgid "Forbidden Tomes"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:750
+#: lib/sound_rts/playfield.rb:835
 msgctxt "Sound RTS map"
 msgid "Ford"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:746
+#: lib/sound_rts/playfield.rb:831
 msgctxt "Sound RTS map"
 msgid "Forest"
 msgstr ""
@@ -18514,17 +19064,17 @@ msgstr ""
 msgid "Forfeits use technical small-point scores based on the game's target and variant. A participant losing by forfeit receives zero tournament points, including when several participants share last place."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:718
+#: lib/sound_rts/playfield.rb:803
 msgctxt "Sound RTS map"
 msgid "Forge"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:732
+#: lib/sound_rts/playfield.rb:817
 msgctxt "Sound RTS map"
 msgid "Fortified gate"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:731
+#: lib/sound_rts/playfield.rb:816
 msgctxt "Sound RTS map"
 msgid "Fortified wall"
 msgstr ""
@@ -18667,7 +19217,7 @@ msgstr ""
 msgid "Free ball available."
 msgstr ""
 
-#: lib/sound_rts/field_navigation.rb:162 lib/sound_rts/playfield.rb:446
+#: lib/sound_rts/field_navigation.rb:178 lib/sound_rts/playfield.rb:450
 msgid "Free building plots: %{count}."
 msgstr ""
 
@@ -18675,7 +19225,7 @@ msgstr ""
 msgid "Free centre"
 msgstr ""
 
-#: games/sound_rts.rb:43
+#: games/sound_rts.rb:49
 msgid "Free for all"
 msgstr ""
 
@@ -18715,7 +19265,7 @@ msgstr ""
 msgid "French: single zero and la partage"
 msgstr ""
 
-#: lib/sound_rts/field_navigation.rb:145 lib/sound_rts/field_navigation.rb:170 lib/sound_rts/playfield.rb:440
+#: lib/sound_rts/field_navigation.rb:161 lib/sound_rts/field_navigation.rb:186 lib/sound_rts/playfield.rb:444
 msgid "Friendly"
 msgstr ""
 
@@ -18964,7 +19514,7 @@ msgstr ""
 msgid "Game lists are sorted alphabetically using names in the interface language. Ninety-nine is now displayed as 99."
 msgstr ""
 
-#: games/audio_ball.rb:93 games/axel_pong.rb:51 games/roulette.rb:32 games/sound_rts.rb:37
+#: games/audio_ball.rb:93 games/axel_pong.rb:51 games/roulette.rb:32 games/sound_rts.rb:45
 msgid "Game mode"
 msgstr ""
 
@@ -18972,7 +19522,7 @@ msgstr ""
 msgid "Game modes and table options"
 msgstr ""
 
-#: games/krowa_support/presentation.rb:20 lib/sound_rts/client.rb:119
+#: games/krowa_support/presentation.rb:20 lib/sound_rts/client.rb:121
 msgid "Game over."
 msgstr ""
 
@@ -18980,7 +19530,7 @@ msgstr ""
 msgid "Game over. The word was not guessed."
 msgstr ""
 
-#: games/duck_racing_support/challenge_presentation.rb:177 games/duck_racing_support/challenge_presentation.rb:319 lib/audio_ball/client.rb:729 lib/axel_pong/client.rb:583 lib/participant_menu.rb:103 lib/participant_menu.rb:105 lib/table_activity_repository.rb:289
+#: games/duck_racing_support/challenge_presentation.rb:177 games/duck_racing_support/challenge_presentation.rb:319 lib/audio_ball/client.rb:729 lib/axel_pong/client.rb:583 lib/participant_menu.rb:105 lib/participant_menu.rb:107 lib/table_activity_repository.rb:289
 msgid "Game paused."
 msgstr ""
 
@@ -19032,15 +19582,15 @@ msgstr ""
 msgid "Game sounds"
 msgstr ""
 
-#: __app.rb:3088
+#: __app.rb:3093
 msgid "Game soundtracks are already installed."
 msgstr ""
 
-#: __app.rb:3088
+#: __app.rb:3093
 msgid "Game soundtracks are ready."
 msgstr ""
 
-#: games/sound_rts.rb:39
+#: games/sound_rts.rb:47
 msgid "Game speed"
 msgstr ""
 
@@ -19108,24 +19658,28 @@ msgstr ""
 msgid "Gara de Nord"
 msgstr ""
 
+#: lib/sound_rts/playfield.rb:1092
+msgid "Garrison %{name}"
+msgstr ""
+
 #: games/mille_bornes/presentation.rb:217
 msgid "Gas"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:730
+#: lib/sound_rts/playfield.rb:815
 msgctxt "Sound RTS map"
 msgid "Gate"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:930 lib/sound_rts/playfield.rb:942
+#: lib/sound_rts/playfield.rb:1069 lib/sound_rts/playfield.rb:1081
 msgid "Gather timber"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:643
+#: lib/sound_rts/playfield.rb:688
 msgid "Gathering resources"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:643
+#: lib/sound_rts/playfield.rb:688
 msgid "Gathering timber"
 msgstr ""
 
@@ -19236,15 +19790,19 @@ msgstr ""
 msgid "Going around the board"
 msgstr ""
 
-#: lib/sound_rts/map_keys.rb:154 lib/sound_rts/playfield.rb:804
+#: lib/sound_rts/map_keys.rb:154 lib/sound_rts/playfield.rb:918
 msgid "Gold"
+msgstr ""
+
+#: lib/sound_rts/field_navigation.rb:97
+msgid "Gold %{count}"
 msgstr ""
 
 #: games/biblios.rb:1235
 msgid "Gold %{value}"
 msgstr ""
 
-#: lib/sound_rts/field_navigation.rb:150 lib/sound_rts/field_navigation.rb:158 lib/sound_rts/playfield.rb:443
+#: lib/sound_rts/field_navigation.rb:166 lib/sound_rts/field_navigation.rb:174 lib/sound_rts/playfield.rb:447
 msgid "Gold deposit: %{count}."
 msgstr ""
 
@@ -19252,15 +19810,15 @@ msgstr ""
 msgid "Gold rush"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:365
+#: lib/sound_rts/playfield.rb:374
 msgid "Gold: %{count}."
 msgstr ""
 
-#: lib/sound_rts/field_navigation.rb:84
+#: lib/sound_rts/field_navigation.rb:103
 msgid "Gold: %{gold}. Timber: %{wood}."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:410
+#: lib/sound_rts/playfield.rb:419
 msgid "Gold: %{gold}. Timber: %{wood}. Housing: %{used} of %{total}."
 msgstr ""
 
@@ -19280,7 +19838,7 @@ msgstr ""
 msgid "Good!"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:739
+#: lib/sound_rts/playfield.rb:824
 msgctxt "Sound RTS map"
 msgid "Great hall"
 msgstr ""
@@ -19305,7 +19863,7 @@ msgstr ""
 msgid "Group %{number}"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:487
+#: lib/sound_rts/playfield.rb:491
 msgid "Group %{number} saved."
 msgstr ""
 
@@ -19345,7 +19903,7 @@ msgstr ""
 msgid "Group that share across the map"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:206 lib/sound_rts/playfield.rb:628
+#: lib/sound_rts/playfield.rb:215 lib/sound_rts/playfield.rb:660
 msgid "Groups"
 msgstr ""
 
@@ -19385,7 +19943,7 @@ msgstr ""
 msgid "Guard against the kitty"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:726
+#: lib/sound_rts/playfield.rb:811
 msgctxt "Sound RTS map"
 msgid "Guard tower"
 msgstr ""
@@ -19441,7 +19999,7 @@ msgstr ""
 msgid "Guided missile"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:703
+#: lib/sound_rts/playfield.rb:788
 msgctxt "Sound RTS map"
 msgid "Gunship"
 msgstr ""
@@ -19567,7 +20125,7 @@ msgstr ""
 msgid "Hands or minutes between blind increases"
 msgstr ""
 
-#: games/axel_pong.rb:56 games/billiards.rb:99 games/darts.rb:72 games/mania_pisania.rb:79 games/sound_rts.rb:42 lib/mania_pisania/survival_rankings_screen.rb:16
+#: games/axel_pong.rb:56 games/billiards.rb:99 games/darts.rb:72 games/mania_pisania.rb:79 games/sound_rts.rb:54 lib/mania_pisania/survival_rankings_screen.rb:16
 msgid "Hard"
 msgstr ""
 
@@ -19604,7 +20162,7 @@ msgstr ""
 msgid "Health of the selection"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:361 lib/sound_rts/playfield.rb:868
+#: lib/sound_rts/fleet_presentation.rb:94 lib/sound_rts/playfield.rb:991
 msgid "Health: %{current} of %{maximum}."
 msgstr ""
 
@@ -19637,7 +20195,7 @@ msgstr ""
 msgid "Helix"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:934
+#: lib/sound_rts/playfield.rb:1073
 msgid "Help build: %{name}"
 msgstr ""
 
@@ -19668,7 +20226,7 @@ msgstr ""
 msgid "High card"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:780 lib/sound_rts/playfield.rb:800
+#: lib/sound_rts/playfield.rb:894 lib/sound_rts/playfield.rb:914
 msgid "High ground"
 msgstr ""
 
@@ -19727,7 +20285,7 @@ msgstr ""
 msgid "Hold Ctrl with R T Y U I O P or F G H J K L ; to select that troop type across the map. Ctrl+S selects the whole army. Shift+S or Alt+S selects everyone in this sector; add Ctrl for the whole map."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:924
+#: lib/sound_rts/playfield.rb:1063
 msgid "Hold position"
 msgstr ""
 
@@ -19743,12 +20301,16 @@ msgstr ""
 msgid "Hold'em uses blinds: forced bets made before seeing the hand develop. The small blind defaults to 5 and the big blind to 10. Both must be positive, and the big blind cannot be smaller. Five-card draw normally uses an ante of 5 from everyone instead. Its amount must be positive and no greater than the starting stack. Use blinds in five-card draw replaces that ante with blinds. Even with ante, the base big-blind value supplies the minimum betting unit."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:647
+#: lib/sound_rts/playfield.rb:692
 msgid "Holding position"
 msgstr ""
 
 #: games/biblios.rb:1229
 msgid "Holy Books"
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:86
+msgid "Home / End / Num+ / Num−: Adjust battlefield sound volume."
 msgstr ""
 
 #: games/generated/rulebooks/sound_rts.rb:48
@@ -19863,7 +20425,7 @@ msgstr ""
 msgid "Honours are also scored above the line, whoever holds them, even a defender. Four of the five top trumps (ace, king, queen, jack, ten) in one hand earn 100 and all five earn 150. In no trump, all four aces in one hand earn 150. The table settings can turn honours off."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:759
+#: lib/sound_rts/playfield.rb:844
 msgctxt "Sound RTS map"
 msgid "Horseshoes"
 msgstr ""
@@ -19883,11 +20445,15 @@ msgstr ""
 msgid "Housing"
 msgstr ""
 
-#: lib/sound_rts/field_navigation.rb:87
+#: lib/sound_rts/field_navigation.rb:100
+msgid "Housing %{count}"
+msgstr ""
+
+#: lib/sound_rts/field_navigation.rb:105
 msgid "Housing needed: %{count}."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:367
+#: lib/sound_rts/playfield.rb:376
 msgid "Housing: %{used} of %{total}."
 msgstr ""
 
@@ -20052,7 +20618,7 @@ msgstr ""
 msgid "Identities, off by default, also permits three or four identical cards: the same rank and suit from different decks. This is different from an ordinary set, whose suits must differ. An identity combination gains an extra 10 points per card when scoring melds; the elimination mode still does not award points for melds."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:640 lib/sound_rts/playfield.rb:873
+#: lib/sound_rts/playfield.rb:685 lib/sound_rts/playfield.rb:996
 msgid "Idle"
 msgstr ""
 
@@ -20728,7 +21294,7 @@ msgstr ""
 msgid "In a straight-rail corner, after both object balls enter, you may make one cannon without either leaving. On the following cannon at least one must leave that triangle; it may return during the same stroke. A ball on the boundary is treated against the player. The programme follows the whole movement, not only where the balls stop."
 msgstr ""
 
-#: games/generated/rulebooks/sound_rts.rb:24
+#: games/generated/rulebooks/sound_rts.rb:29
 msgid "In a team skirmish the host can set unequal sides, for example two against one. After the battle, review each army’s losses and production. To save a replay, switch to the table with F4 and press Ctrl+Shift+S. In a solo campaign you can also save a mission to resume it later. F9 repeats the objective; victory unlocks the next mission."
 msgstr ""
 
@@ -20963,7 +21529,7 @@ msgstr ""
 msgid "In this mode, you transcribe a selected text word by word, either using regular typing or by simulating a Braille keyboard layout. In multiplayer, everyone receives the same text."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:884
+#: lib/sound_rts/playfield.rb:978
 msgid "In training: %{unit}."
 msgstr ""
 
@@ -20989,6 +21555,10 @@ msgstr ""
 
 #: games/generated/rulebooks/mania_pisania.rb:60
 msgid "Inactivity limit"
+msgstr ""
+
+#: lib/sound_rts/fleet_presentation.rb:11
+msgid "Incendiary arrows"
 msgstr ""
 
 #: lib/sound_rts/map_keys.rb:102
@@ -21103,7 +21673,7 @@ msgstr ""
 msgid "Indonesian board"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:698
+#: lib/sound_rts/playfield.rb:783
 msgctxt "Sound RTS map"
 msgid "Infantry"
 msgstr ""
@@ -21137,11 +21707,11 @@ msgstr ""
 msgid "Inspect the board"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:200
+#: lib/sound_rts/playfield.rb:209
 msgid "Inspect the selection"
 msgstr ""
 
-#: lib/sound_rts/map_keys.rb:151 lib/sound_rts/playfield.rb:177
+#: lib/sound_rts/map_keys.rb:151 lib/sound_rts/playfield.rb:186
 msgid "Inspect this sector"
 msgstr ""
 
@@ -21263,7 +21833,7 @@ msgstr ""
 msgid "Investment"
 msgstr ""
 
-#: __app.rb:2975
+#: __app.rb:2980
 msgid "Invitation"
 msgstr ""
 
@@ -21286,7 +21856,7 @@ msgstr ""
 msgid "Invitation sent."
 msgstr ""
 
-#: __app.rb:2798
+#: __app.rb:2803
 msgid "Invitations"
 msgstr ""
 
@@ -21310,11 +21880,11 @@ msgstr ""
 msgid "Invite an online Elten user"
 msgstr ""
 
-#: __app.rb:2670
+#: __app.rb:2675
 msgid "Invite an online user"
 msgstr ""
 
-#: __app.rb:2670
+#: __app.rb:2675
 msgid "Invite from contacts"
 msgstr ""
 
@@ -21541,7 +22111,7 @@ msgstr ""
 msgid "Kalah: use your store and earn another move"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:713
+#: lib/sound_rts/playfield.rb:798
 msgctxt "Sound RTS map"
 msgid "Keep"
 msgstr ""
@@ -21608,7 +22178,7 @@ msgstr ""
 msgid "Keep this hand: %{hand}"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:940
+#: lib/sound_rts/playfield.rb:1079
 msgid "Keep training: %{name}"
 msgstr ""
 
@@ -21665,7 +22235,7 @@ msgstr ""
 msgid "Keyboard reference"
 msgstr ""
 
-#: games/generated/rulebooks/billiards.rb:113 games/generated/rulebooks/bouillabaisse.rb:28 games/generated/rulebooks/bridge.rb:72 games/generated/rulebooks/dice_poker.rb:21 games/generated/rulebooks/mania_pisania.rb:119 games/generated/rulebooks/scopa.rb:33 games/generated/rulebooks/sound_rts.rb:25 lib/game_room_ui.rb:369
+#: games/generated/rulebooks/billiards.rb:113 games/generated/rulebooks/bouillabaisse.rb:28 games/generated/rulebooks/bridge.rb:72 games/generated/rulebooks/dice_poker.rb:21 games/generated/rulebooks/mania_pisania.rb:119 games/generated/rulebooks/scopa.rb:33 games/generated/rulebooks/sound_rts.rb:40 lib/game_room_ui.rb:369
 msgid "Keyboard shortcuts"
 msgstr ""
 
@@ -21906,7 +22476,7 @@ msgstr ""
 msgid "Lack of access to server tables no longer blocks the entire Settings window. Settings that do not need that access remain available."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:752
+#: lib/sound_rts/playfield.rb:837
 msgctxt "Sound RTS map"
 msgid "Lake"
 msgstr ""
@@ -21916,7 +22486,7 @@ msgctxt "categories"
 msgid "Lake, sea or ocean"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:455
+#: lib/sound_rts/playfield.rb:459
 msgid "Land exits: %{places}."
 msgstr ""
 
@@ -22002,7 +22572,7 @@ msgstr ""
 msgid "Last game history"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:783
+#: lib/sound_rts/playfield.rb:897
 msgid "Last known enemies: %{units}"
 msgstr ""
 
@@ -22021,7 +22591,7 @@ msgstr ""
 msgid "Last roll: %{dice}."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:779
+#: lib/sound_rts/playfield.rb:893
 msgid "Last seen: %{terrain}"
 msgstr ""
 
@@ -22041,7 +22611,7 @@ msgstr ""
 msgid "Last update"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:879
+#: lib/sound_rts/playfield.rb:1002
 msgid "Last waypoint: %{place}."
 msgstr ""
 
@@ -22472,7 +23042,7 @@ msgstr ""
 msgid "Loading Game Room tables"
 msgstr ""
 
-#: __app.rb:3229 lib/game_room_widget.rb:164 lib/game_room_widget.rb:168 lib/game_room_widget.rb:67
+#: __app.rb:3234 lib/game_room_widget.rb:164 lib/game_room_widget.rb:168 lib/game_room_widget.rb:67
 msgid "Loading Power Games tables"
 msgstr ""
 
@@ -22508,7 +23078,7 @@ msgstr ""
 msgid "Loading histories and replays"
 msgstr ""
 
-#: __app.rb:2781
+#: __app.rb:2786
 msgid "Loading invitations"
 msgstr ""
 
@@ -22571,7 +23141,7 @@ msgstr ""
 msgid "Loading tournament drafts"
 msgstr ""
 
-#: __app.rb:2638 lib/tournaments/tournament_invite_picker.rb:12
+#: __app.rb:2643 lib/tournaments/tournament_invite_picker.rb:12
 msgid "Loading users"
 msgstr ""
 
@@ -22632,11 +23202,11 @@ msgstr ""
 msgid "Local readiness operation in progress. Back discards its presentation, not its durable intent."
 msgstr ""
 
-#: __app.rb:3111 __app.rb:3420 games/krowa_support/client.rb:235
+#: __app.rb:3116 __app.rb:3425 games/krowa_support/client.rb:235
 msgid "Local settings could not be saved."
 msgstr ""
 
-#: __app.rb:3432
+#: __app.rb:3437
 msgid "Local settings saved. New-table notification subscriptions could not be saved."
 msgstr ""
 
@@ -22721,7 +23291,7 @@ msgstr ""
 msgid "LongGammon"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:758
+#: lib/sound_rts/playfield.rb:843
 msgctxt "Sound RTS map"
 msgid "Longbows"
 msgstr ""
@@ -22750,6 +23320,10 @@ msgstr ""
 
 #: games/roulette.rb:439
 msgid "Loss for %{player}: %{amount}."
+msgstr ""
+
+#: lib/sound_rts/playfield.rb:772
+msgid "Losses %{place}, %{units}."
 msgstr ""
 
 #: lib/sports_rankings/screen.rb:84
@@ -22799,6 +23373,10 @@ msgstr ""
 #: games/categories.rb:1125
 msgctxt "drawn letter cue"
 msgid "M as in more"
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:84
+msgid "M: Move here."
 msgstr ""
 
 #: games/generated/rulebooks/billiards.rb:150
@@ -22943,14 +23521,18 @@ msgstr ""
 msgid "Made Bridge announcements shorter, clarified bidding and improved navigation between your hand and dummy. Trump cards now use the same sound as in Spades."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:705
+#: lib/sound_rts/playfield.rb:790
 msgctxt "Sound RTS map"
 msgid "Mage"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:722
+#: lib/sound_rts/playfield.rb:807
 msgctxt "Sound RTS map"
 msgid "Mage tower"
+msgstr ""
+
+#: lib/sound_rts/fleet_presentation.rb:26
+msgid "Magic only"
 msgstr ""
 
 #: games/mahjong.rb:34 games/mahjong_support/private_table.rb:180 games/mahjong_support/solitaire_presentation.rb:19 games/mahjong_support/solitaire_presentation.rb:45 games/mahjong_support/table_game.rb:204 games/mahjong_support/table_presentation.rb:21 games/mahjong_support/table_presentation.rb:25
@@ -22977,7 +23559,7 @@ msgstr ""
 msgid "Mahjong: aim of the game"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:756
+#: lib/sound_rts/playfield.rb:841
 msgctxt "Sound RTS map"
 msgid "Mail armour"
 msgstr ""
@@ -23024,11 +23606,11 @@ msgstr ""
 msgid "Makao's F1 help now includes Shift+Enter for adding a card to or removing it from a package."
 msgstr ""
 
-#: lib/participant_menu.rb:272
+#: lib/participant_menu.rb:286
 msgid "Make %{player} a player for the next game"
 msgstr ""
 
-#: lib/participant_menu.rb:272
+#: lib/participant_menu.rb:286
 msgid "Make %{player} an observer for the next game"
 msgstr ""
 
@@ -23106,6 +23688,14 @@ msgctxt "categories"
 msgid "Mammal"
 msgstr ""
 
+#: lib/sound_rts/playfield.rb:1089
+msgid "Man the post %{name}"
+msgstr ""
+
+#: lib/sound_rts/playfield.rb:1088
+msgid "Man the posts"
+msgstr ""
+
 #: lib/tournaments/public_preview.rb:190
 msgid "Manage participants"
 msgstr ""
@@ -23172,7 +23762,7 @@ msgstr ""
 msgid "Many thanks to guliwer, postukujący and turekcom for the new games and improvements!"
 msgstr ""
 
-#: games/generated/rulebooks/sound_rts.rb:22
+#: games/generated/rulebooks/sound_rts.rb:26
 msgid "Maps, teams and missions"
 msgstr ""
 
@@ -23216,7 +23806,7 @@ msgstr ""
 msgid "Marking the current bingo call."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:751
+#: lib/sound_rts/playfield.rb:836
 msgctxt "Sound RTS map"
 msgid "Marsh"
 msgstr ""
@@ -23476,7 +24066,7 @@ msgstr ""
 msgid "Maximum tournament participants"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:742
+#: lib/sound_rts/playfield.rb:827
 msgctxt "Sound RTS map"
 msgid "Meadow"
 msgstr ""
@@ -23512,6 +24102,10 @@ msgstr ""
 
 #: lib/game_surfaces/meld_cards.rb:285
 msgid "Melds on the table"
+msgstr ""
+
+#: lib/sound_rts/playfield.rb:756
+msgid "Melee at %{place}"
 msgstr ""
 
 #: games/generated/rulebooks/mania_pisania.rb:65
@@ -23613,7 +24207,7 @@ msgstr ""
 msgid "Mileage and victory bonuses"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:717
+#: lib/sound_rts/playfield.rb:802
 msgctxt "Sound RTS map"
 msgid "Mill"
 msgstr ""
@@ -23622,7 +24216,7 @@ msgstr ""
 msgid "Mine"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:930 lib/sound_rts/playfield.rb:942
+#: lib/sound_rts/playfield.rb:1069 lib/sound_rts/playfield.rb:1081
 msgid "Mine gold"
 msgstr ""
 
@@ -23634,7 +24228,7 @@ msgstr ""
 msgid "Minimum score to enter the game"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:643
+#: lib/sound_rts/playfield.rb:688
 msgid "Mining gold"
 msgstr ""
 
@@ -23687,11 +24281,11 @@ msgstr ""
 msgid "Mission complete."
 msgstr ""
 
-#: lib/sound_rts/campaign_screen.rb:119
+#: lib/sound_rts/campaign_screen.rb:118
 msgid "Mission complete. Campaign progress could not be saved."
 msgstr ""
 
-#: lib/sound_rts/campaign_screen.rb:120
+#: lib/sound_rts/campaign_screen.rb:119
 msgid "Mission lost."
 msgstr ""
 
@@ -23705,6 +24299,10 @@ msgstr ""
 
 #: games/french_tarot_support/french_tarot_bidding.rb:76 games/french_tarot_support/french_tarot_table.rb:302 games/french_tarot_support/french_tarot_variants.rb:200
 msgid "Misère. Avoid taking card points."
+msgstr ""
+
+#: lib/sound_rts/fleet_presentation.rb:25
+msgid "Mixed crew"
 msgstr ""
 
 #: games/mahjong_support/score_breakdown.rb:34
@@ -23815,7 +24413,7 @@ msgstr ""
 msgid "Mountain"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:747
+#: lib/sound_rts/playfield.rb:832
 msgctxt "Sound RTS map"
 msgid "Mountain"
 msgstr ""
@@ -23885,7 +24483,7 @@ msgstr ""
 msgid "Move forward or back by a random distance from %{first} to %{last} squares."
 msgstr ""
 
-#: lib/sound_rts/map_keys.rb:155 lib/sound_rts/playfield.rb:910 lib/sound_rts/playfield.rb:911
+#: lib/sound_rts/map_keys.rb:155 lib/sound_rts/playfield.rb:1049
 msgid "Move here"
 msgstr ""
 
@@ -23903,6 +24501,10 @@ msgstr ""
 
 #: lib/game_room_screens.rb:19
 msgid "Move the selected person up"
+msgstr ""
+
+#: lib/sound_rts/playfield.rb:1050
+msgid "Move to %{place}"
 msgstr ""
 
 msgid "Move to %{square}."
@@ -23954,7 +24556,7 @@ msgstr ""
 msgid "Moving"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:653
+#: lib/sound_rts/playfield.rb:702
 msgctxt "Sound RTS unit activity"
 msgid "Moving"
 msgstr ""
@@ -24144,7 +24746,7 @@ msgstr ""
 msgid "Near the target: the barrel"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:707
+#: lib/sound_rts/playfield.rb:792
 msgctxt "Sound RTS map"
 msgid "Necromancer"
 msgstr ""
@@ -24244,11 +24846,11 @@ msgstr ""
 msgid "New-table notification subscriptions are unavailable without server table access. You can still change other settings."
 msgstr ""
 
-#: __app.rb:3422
+#: __app.rb:3427
 msgid "New-table notification subscriptions could not be saved."
 msgstr ""
 
-#: __app.rb:3421
+#: __app.rb:3426
 msgid "New-table notification subscriptions were saved."
 msgstr ""
 
@@ -24297,11 +24899,19 @@ msgstr ""
 msgid "Next cushion in the called route"
 msgstr ""
 
-#: lib/sound_rts/map_keys.rb:105 lib/sound_rts/map_keys.rb:110 lib/sound_rts/playfield.rb:190
+#: lib/sound_rts/map_keys.rb:202
+msgid "Next event channel"
+msgstr ""
+
+#: lib/sound_rts/map_keys.rb:200 lib/sound_rts/playfield.rb:506
+msgid "Next event in this channel"
+msgstr ""
+
+#: lib/sound_rts/map_keys.rb:105 lib/sound_rts/map_keys.rb:110 lib/sound_rts/playfield.rb:199
 msgid "Next idle worker"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:178
+#: lib/sound_rts/playfield.rb:187
 msgid "Next object here"
 msgstr ""
 
@@ -24321,7 +24931,7 @@ msgstr ""
 msgid "Next set"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:898
+#: lib/sound_rts/playfield.rb:1023
 msgid "Next: %{unit}."
 msgstr ""
 
@@ -24465,6 +25075,10 @@ msgstr ""
 
 #: lib/tournaments/partner_choice.rb:54
 msgid "No available partners."
+msgstr ""
+
+#: lib/sound_rts/fleet_menus.rb:35
+msgid "No available passengers for this position."
 msgstr ""
 
 #: games/bingo.rb:219 games/bingo.rb:220
@@ -24625,6 +25239,10 @@ msgstr ""
 msgid "No dora indicators."
 msgstr ""
 
+#: lib/sound_rts/playfield.rb:517
+msgid "No events in this channel."
+msgstr ""
+
 #: games/mahjong_support/information_shortcuts.rb:47 games/mahjong_support/information_shortcuts.rb:50
 msgid "No exposed sets."
 msgstr ""
@@ -24664,7 +25282,7 @@ msgstr ""
 msgid "No houses in the bank: sell all buildings in %{group} at half price"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:404
+#: lib/sound_rts/playfield.rb:413
 msgid "No idle workers."
 msgstr ""
 
@@ -24738,11 +25356,11 @@ msgstr ""
 msgid "No matching property."
 msgstr ""
 
-#: lib/sound_rts/field_navigation.rb:125
+#: lib/sound_rts/field_navigation.rb:141
 msgid "No matching sector."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:404 lib/sound_rts/playfield.rb:506 lib/sound_rts/playfield.rb:659
+#: lib/sound_rts/playfield.rb:413 lib/sound_rts/playfield.rb:533 lib/sound_rts/playfield.rb:708
 msgid "No matching units."
 msgstr ""
 
@@ -24785,7 +25403,7 @@ msgstr ""
 msgid "No object balls within 5 degrees of the shot line."
 msgstr ""
 
-#: lib/sound_rts/field_navigation.rb:243
+#: lib/sound_rts/field_navigation.rb:271
 msgid "No objects in sight here."
 msgstr ""
 
@@ -24809,7 +25427,7 @@ msgstr ""
 msgid "No opposing piece attacks %{field}."
 msgstr ""
 
-#: lib/sound_rts/field_navigation.rb:77 lib/sound_rts/playfield.rb:471 lib/sound_rts/playfield.rb:528 lib/sound_rts/playfield.rb:538 lib/sound_rts/playfield.rb:548
+#: lib/sound_rts/field_navigation.rb:77 lib/sound_rts/fleet_menus.rb:23 lib/sound_rts/playfield.rb:475 lib/sound_rts/playfield.rb:555 lib/sound_rts/playfield.rb:565 lib/sound_rts/playfield.rb:575
 msgid "No orders of this kind are available here."
 msgstr ""
 
@@ -24904,8 +25522,12 @@ msgstr ""
 msgid "No results"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:688
+#: lib/sound_rts/playfield.rb:765
 msgid "No room for %{unit} at %{place}. The cost has been refunded."
+msgstr ""
+
+#: lib/sound_rts/playfield.rb:766
+msgid "No room to disembark %{place}."
 msgstr ""
 
 #: games/blackjack_dice.rb:312
@@ -24983,7 +25605,7 @@ msgstr ""
 msgid "No suit has been led."
 msgstr ""
 
-#: __app.rb:3331
+#: __app.rb:3336
 msgid "No table preset is assigned to this shortcut."
 msgstr ""
 
@@ -25053,7 +25675,7 @@ msgctxt "categories"
 msgid "Non-alcoholic drink"
 msgstr ""
 
-#: __app.rb:3790 lib/game_option_values.rb:105 lib/game_room_screens.rb:528 lib/mania_pisania/client.rb:368
+#: __app.rb:3795 lib/game_option_values.rb:105 lib/game_room_screens.rb:528 lib/mania_pisania/client.rb:368
 msgid "None"
 msgstr ""
 
@@ -25065,11 +25687,11 @@ msgstr ""
 msgid "None of your cards fits within 31"
 msgstr ""
 
-#: games/axel_pong.rb:56 games/darts.rb:72 games/sound_rts.rb:41
+#: games/axel_pong.rb:56 games/darts.rb:72 games/sound_rts.rb:54
 msgid "Normal"
 msgstr ""
 
-#: games/sound_rts.rb:39
+#: games/sound_rts.rb:47
 msgid "Normal (1×)"
 msgstr ""
 
@@ -25112,7 +25734,7 @@ msgstr ""
 msgid "Normally, Space draws one tile. You may start drawing only once in a turn. If a legal play is available afterwards, you can make it; if none is available, your turn ends. Without any playable tile and with an empty boneyard, the game passes automatically. Having drawn is not permission to keep pressing Space for more tiles."
 msgstr ""
 
-#: games/bridge/presentation.rb:239 lib/sound_rts/field_navigation.rb:231 lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:624
+#: games/bridge/presentation.rb:239 lib/sound_rts/field_navigation.rb:256 lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:656
 msgid "North"
 msgstr ""
 
@@ -25144,11 +25766,11 @@ msgstr ""
 msgid "North-South vulnerable"
 msgstr ""
 
-#: lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:624
+#: lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:656
 msgid "Northeast"
 msgstr ""
 
-#: lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:624
+#: lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:656
 msgid "Northwest"
 msgstr ""
 
@@ -25172,15 +25794,15 @@ msgstr ""
 msgid "Not enough cushion contacts before the second object ball."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:958
+#: lib/sound_rts/playfield.rb:1109
 msgid "Not enough gold or timber."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:959
+#: lib/sound_rts/playfield.rb:1110
 msgid "Not enough housing."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:966
+#: lib/sound_rts/playfield.rb:1117
 msgid "Not enough mana."
 msgstr ""
 
@@ -25212,7 +25834,7 @@ msgstr ""
 msgid "Nothing changes hands until the recipient accepts. Both sides must still afford their payments and own the offered properties. Mortgaged properties and streets in a group with buildings cannot be traded. A bot may decline an apparently fair face-value purchase because the property completes or protects an important group; the printed price is not a promise that the owner will sell."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:351 lib/sound_rts/playfield.rb:359 lib/sound_rts/playfield.rb:384 lib/sound_rts/playfield.rb:845
+#: lib/sound_rts/fleet_presentation.rb:92 lib/sound_rts/playfield.rb:363 lib/sound_rts/playfield.rb:393 lib/sound_rts/playfield.rb:959
 msgid "Nothing selected."
 msgstr ""
 
@@ -25349,7 +25971,7 @@ msgstr ""
 msgid "Observers: %{players}."
 msgstr ""
 
-#: lib/sound_rts/client.rb:106
+#: lib/sound_rts/client.rb:108
 msgid "Observing the battle."
 msgstr ""
 
@@ -25357,7 +25979,7 @@ msgstr ""
 msgid "Occupied seats, including bots"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:744
+#: lib/sound_rts/playfield.rb:829
 msgctxt "Sound RTS map"
 msgid "Ocean"
 msgstr ""
@@ -25374,7 +25996,7 @@ msgstr ""
 msgid "Off the water"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:913
+#: lib/sound_rts/playfield.rb:1052
 msgid "Offensive stance"
 msgstr ""
 
@@ -25691,11 +26313,11 @@ msgstr ""
 msgid "Only the solo player can save their private typing progress."
 msgstr ""
 
-#: __app.rb:2555
+#: __app.rb:2560
 msgid "Only the table master may change another user's role."
 msgstr ""
 
-#: __app.rb:3680
+#: __app.rb:3685
 msgid "Only the table master may start a game."
 msgstr ""
 
@@ -25826,7 +26448,7 @@ msgstr ""
 msgid "Opening the black chests!"
 msgstr ""
 
-#: __app.rb:3723
+#: __app.rb:3728
 msgid "Opening the current game"
 msgstr ""
 
@@ -25925,17 +26547,17 @@ msgstr ""
 msgid "Or Word Tower, a cooperative game. Words are drawn, and everyone takes turns entering guesses while seeing what the other players have entered."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:740
+#: lib/sound_rts/playfield.rb:825
 msgctxt "Sound RTS map"
 msgid "Orc barracks"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:738
+#: lib/sound_rts/playfield.rb:823
 msgctxt "Sound RTS map"
 msgid "Orc warrior"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:737
+#: lib/sound_rts/playfield.rb:822
 msgctxt "Sound RTS map"
 msgid "Orc worker"
 msgstr ""
@@ -25948,11 +26570,15 @@ msgstr ""
 msgid "Order cancelled."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:614
+#: games/generated/rulebooks/sound_rts.rb:38
+msgid "Order confirmations name the action actually accepted, including default orders. Buildings report occupied garrison places when browsed. Garrison sends selected soldiers inside; Man the posts orders the building to take nearby soldiers; Dismiss the guard sends its garrison outside."
+msgstr ""
+
+#: lib/sound_rts/playfield.rb:634
 msgid "Order given."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:614
+#: lib/sound_rts/playfield.rb:634
 msgid "Order queued."
 msgstr ""
 
@@ -25968,20 +26594,24 @@ msgstr ""
 msgid "Order the sounds."
 msgstr ""
 
-#: lib/sound_rts/keyboard_commands.rb:62 lib/sound_rts/playfield.rb:473
+#: lib/sound_rts/keyboard_commands.rb:62 lib/sound_rts/playfield.rb:477
 msgid "Orders"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:470
+#: lib/sound_rts/playfield.rb:474
 msgid "Orders are loading."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:185
+#: lib/sound_rts/playfield.rb:194
 msgid "Orders for the selection"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:900
+#: lib/sound_rts/playfield.rb:996
 msgid "Orders in queue: %{count}."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:37
+msgid "Orders, guards and shores"
 msgstr ""
 
 #: games/generated/rulebooks/mahjong.rb:228
@@ -26232,6 +26862,10 @@ msgstr ""
 msgid "Page Down / Page Up: Browse sectors you can see now. Hold Shift for deposits, Ctrl for visible enemies or Alt for unexplored sectors."
 msgstr ""
 
+#: games/generated/rulebooks/sound_rts.rb:97
+msgid "Page Down / Page Up: Visible sectors."
+msgstr ""
+
 #: games/generated/rulebooks/sound_rts.rb:44
 msgid "Page Up / Page Down: browse recent alerts."
 msgstr ""
@@ -26354,7 +26988,7 @@ msgstr ""
 msgid "Pass"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:748
+#: lib/sound_rts/playfield.rb:833
 msgctxt "Sound RTS map"
 msgid "Pass"
 msgstr ""
@@ -26387,7 +27021,7 @@ msgstr ""
 msgid "Pass three cards to the right. Select each with Enter."
 msgstr ""
 
-#: lib/sound_rts/field_navigation.rb:177
+#: lib/sound_rts/field_navigation.rb:244
 msgid "Passage to %{place}"
 msgstr ""
 
@@ -26437,11 +27071,11 @@ msgstr ""
 msgid "Path to a local Liblouis table"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:928
+#: lib/sound_rts/playfield.rb:1067
 msgid "Patrol to this sector and back"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:652
+#: lib/sound_rts/playfield.rb:699
 msgid "Patrolling"
 msgstr ""
 
@@ -26453,8 +27087,16 @@ msgstr ""
 msgid "Pause between rounds"
 msgstr ""
 
+#: lib/sound_rts/fleet_presentation.rb:35
+msgid "Pause building upgrade"
+msgstr ""
+
 #: lib/recordings/controls.rb:17
 msgid "Pause replay"
+msgstr ""
+
+#: lib/sound_rts/fleet_presentation.rb:33
+msgid "Pause research"
 msgstr ""
 
 #: games/mania_pisania_support/saving.rb:25
@@ -26636,11 +27278,11 @@ msgctxt "categories"
 msgid "Phone brand"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:947
+#: lib/sound_rts/playfield.rb:1088
 msgid "Pick up units here"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:948
+#: lib/sound_rts/playfield.rb:1089
 msgid "Pick up: %{name}"
 msgstr ""
 
@@ -26661,7 +27303,7 @@ msgstr ""
 msgid "Piece selection cancelled."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:741
+#: lib/sound_rts/playfield.rb:826
 msgctxt "Sound RTS map"
 msgid "Pig farm"
 msgstr ""
@@ -26777,7 +27419,7 @@ msgstr ""
 msgid "Placing a disc"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:745
+#: lib/sound_rts/playfield.rb:830
 msgctxt "Sound RTS map"
 msgid "Plain"
 msgstr ""
@@ -27030,7 +27672,7 @@ msgstr ""
 msgid "Player"
 msgstr ""
 
-#: games/duck_racing_support/challenge_presentation.rb:237
+#: games/duck_racing_support/challenge_presentation.rb:237 lib/sound_rts/playfield.rb:762
 msgid "Player %{number}"
 msgstr ""
 
@@ -27101,7 +27743,7 @@ msgstr ""
 msgid "Players first save secret commitments; the server then supplies a new random seed. Together these determine the hidden dice. Secrets are revealed and verified only after a challenge. Bots use their own cup and public bids. Keep the same Elten profile to retain your secrets. Saving or transferring a pending secret is blocked; an unrelated participant can still be replaced."
 msgstr ""
 
-#: games/sound_rts.rb:70
+#: games/sound_rts.rb:102
 msgid "Players keep their armies until the battle ends."
 msgstr ""
 
@@ -27128,7 +27770,7 @@ msgstr ""
 msgid "Players: %{count}"
 msgstr ""
 
-#: __app.rb:3791 lib/table_roster_reader.rb:87
+#: __app.rb:3796 lib/table_roster_reader.rb:87
 msgid "Players: %{players}."
 msgstr ""
 
@@ -27531,8 +28173,20 @@ msgstr ""
 msgid "Poor!"
 msgstr ""
 
-#: lib/sound_rts/field_navigation.rb:176 lib/sound_rts/playfield.rb:452
+#: lib/sound_rts/field_navigation.rb:243 lib/sound_rts/playfield.rb:456
 msgid "Portal to %{place}"
+msgstr ""
+
+#: lib/sound_rts/fleet_menus.rb:36
+msgid "Position %{number}"
+msgstr ""
+
+#: lib/sound_rts/fleet_menus.rb:26 lib/sound_rts/fleet_presentation.rb:44 lib/sound_rts/fleet_presentation.rb:78
+msgid "Position %{number}: %{unit}"
+msgstr ""
+
+#: lib/sound_rts/fleet_menus.rb:26
+msgid "Position %{number}: empty"
 msgstr ""
 
 #: lib/recordings/ui.rb:230
@@ -27740,6 +28394,10 @@ msgstr ""
 msgid "Preparing saved game"
 msgstr ""
 
+#: lib/sound_rts/fleet_presentation.rb:54
+msgid "Preparing spell: %{name}"
+msgstr ""
+
 #: lib/quiz_contributions/controller.rb:134
 msgid "Preparing submission"
 msgstr ""
@@ -27805,7 +28463,7 @@ msgstr ""
 msgid "Press C to check your square, lap, feathers and any effects on your duck. S reads the race standings; T tells you whose turn it is or which challenge is being played."
 msgstr ""
 
-#: games/generated/rulebooks/sound_rts.rb:19
+#: games/generated/rulebooks/sound_rts.rb:22
 msgid "Press Ctrl+6 to save the selected units as a group and 6 to recall them. They march at the pace of the slowest member. If you give one soldier a separate order, they leave the group. You can give a mixed army an order meant for only some of its members: for example, only the archers will upgrade. Troops already fighting finish the fight before moving on, unless you confirm the move with Ctrl+Enter to make it a priority."
 msgstr ""
 
@@ -28096,11 +28754,19 @@ msgstr ""
 msgid "Previous alert"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:193
+#: lib/sound_rts/playfield.rb:202
 msgid "Previous building"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:179
+#: lib/sound_rts/map_keys.rb:201
+msgid "Previous event channel"
+msgstr ""
+
+#: lib/sound_rts/map_keys.rb:199 lib/sound_rts/playfield.rb:505
+msgid "Previous event in this channel"
+msgstr ""
+
+#: lib/sound_rts/playfield.rb:188
 msgid "Previous object here"
 msgstr ""
 
@@ -28128,11 +28794,11 @@ msgstr ""
 msgid "Previous trick: %{cards}. Won by %{seat}."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:195
+#: lib/sound_rts/playfield.rb:204
 msgid "Previous troop group"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:706
+#: lib/sound_rts/playfield.rb:791
 msgctxt "Sound RTS map"
 msgid "Priest"
 msgstr ""
@@ -28160,7 +28826,7 @@ msgstr ""
 msgid "Private tables can be selected when creating any game. They are available by invitation and do not appear in public table lists, the widget or lobby announcements."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:902
+#: lib/sound_rts/playfield.rb:998
 msgid "Production will stop after this unit."
 msgstr ""
 
@@ -28276,7 +28942,7 @@ msgstr ""
 msgid "Publication not confirmed. This form cannot send again. Check the operation in the local test hub."
 msgstr ""
 
-#: __app.rb:3199
+#: __app.rb:3204
 msgid "Publication of your saved personal Darts records has been queued."
 msgstr ""
 
@@ -28425,6 +29091,10 @@ msgstr ""
 msgid "Q / Shift+Q: Select one of your units or buildings in this sector."
 msgstr ""
 
+#: games/generated/rulebooks/sound_rts.rb:52
+msgid "Q / Shift+Q: Select one unit here."
+msgstr ""
+
 #: games/generated/rulebooks/billiards.rb:153
 msgid "Q: Concede the current round, rack or frame after confirmation."
 msgstr ""
@@ -28461,7 +29131,7 @@ msgstr ""
 msgid "Qualifying places per group"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:930 lib/sound_rts/playfield.rb:942
+#: lib/sound_rts/playfield.rb:1069 lib/sound_rts/playfield.rb:1081
 msgid "Quarry stone"
 msgstr ""
 
@@ -28584,6 +29254,10 @@ msgstr ""
 msgid "Queue the default order for the target"
 msgstr ""
 
+#: lib/sound_rts/playfield.rb:646
+msgid "Queued: %{order}"
+msgstr ""
+
 msgid "Quick table creation"
 msgstr ""
 
@@ -28655,6 +29329,10 @@ msgstr ""
 
 #: games/generated/rulebooks/sound_rts.rb:33
 msgid "R T Y U I O P: Select one infantryman, archer, rider, siege unit, dragon, spellcaster or ship. Hold Shift to go backwards."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:62
+msgid "R T Y U I O P: Select one soldier by type; Shift goes back."
 msgstr ""
 
 #: games/generated/rulebooks/poker.rb:20
@@ -28793,7 +29471,7 @@ msgstr ""
 msgid "Raise by:"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:765
+#: lib/sound_rts/playfield.rb:850
 msgctxt "Sound RTS map"
 msgid "Raise the dead"
 msgstr ""
@@ -28805,7 +29483,7 @@ msgstr ""
 msgid "Raise; total payment %{amount}"
 msgstr ""
 
-#: games/generated/rulebooks/sound_rts.rb:16
+#: games/generated/rulebooks/sound_rts.rb:19
 msgid "Raising an army"
 msgstr ""
 
@@ -28847,6 +29525,10 @@ msgstr ""
 
 #: games/battleship.rb:643
 msgid "Randomly"
+msgstr ""
+
+#: lib/sound_rts/playfield.rb:755
+msgid "Ranged attack at %{place}"
 msgstr ""
 
 #: lib/darts/rankings/screen.rb:29
@@ -29077,11 +29759,15 @@ msgstr ""
 msgid "Reason for organizer decision"
 msgstr ""
 
+#: games/sound_rts.rb:152
+msgid "Reason for victory: %{reason}"
+msgstr ""
+
 #: lib/billiards/presentation.rb:110
 msgid "Rebound from the %{cushion}."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:761
+#: lib/sound_rts/playfield.rb:846
 msgctxt "Sound RTS map"
 msgid "Recall"
 msgstr ""
@@ -29158,6 +29844,14 @@ msgstr ""
 
 #: lib/sound_rts/campaign.rb:28
 msgid "Recruit three archers, then hold the settlement through the raid."
+msgstr ""
+
+#: lib/sound_rts/playfield.rb:776
+msgid "Recruited: %{name}, %{place}."
+msgstr ""
+
+#: lib/sound_rts/battle_messages.rb:24
+msgid "Recruitment: %{units}"
 msgstr ""
 
 #: games/roulette.rb:320 lib/billiards/match_presentation.rb:123 lib/billiards/match_presentation.rb:98
@@ -29396,16 +30090,24 @@ msgstr ""
 msgid "Registration outside the allowed window."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:757
+#: lib/sound_rts/fleet_presentation.rb:15
+msgid "Reinforced air transports"
+msgstr ""
+
+#: lib/sound_rts/playfield.rb:842
 msgctxt "Sound RTS map"
 msgid "Reinforced arrows"
+msgstr ""
+
+#: lib/sound_rts/fleet_presentation.rb:12
+msgid "Reinforced hulls"
 msgstr ""
 
 #: __app.rb:2710
 msgid "Reject"
 msgstr ""
 
-#: __app.rb:2974 lib/game_room_screens.rb:140
+#: __app.rb:2979 lib/game_room_screens.rb:140
 msgid "Reject invitation"
 msgstr ""
 
@@ -29421,7 +30123,7 @@ msgstr ""
 msgid "Rejected or conflicting entry reports — announcements: %{announcements}; registrations: %{registrations}. These are not accepted entries."
 msgstr ""
 
-#: __app.rb:2938
+#: __app.rb:2943
 msgid "Rejecting invitation"
 msgstr ""
 
@@ -29467,7 +30169,7 @@ msgstr ""
 msgid "Remove all your results from the public Darts rankings? Your private records will stay saved. If publishing remains enabled, later records can appear again."
 msgstr ""
 
-#: lib/participant_menu.rb:227
+#: lib/participant_menu.rb:223
 msgid "Remove computer"
 msgstr ""
 
@@ -29575,7 +30277,7 @@ msgstr ""
 msgid "Removing a red light or the lack of an initial green light allows driving only if no other problem blocks it. Repairing a fuel, tire or accident problem still requires a green light unless you have Right of way. Other problems remain unchanged. Instant repair is not a safety or an immediate response to an attack: it grants no immunity, extra turn, or 100- or 300-point bonus."
 msgstr ""
 
-#: __app.rb:2520
+#: __app.rb:2525
 msgid "Removing computer"
 msgstr ""
 
@@ -29606,15 +30308,15 @@ msgstr ""
 msgid "Reorganised and edited the README in all five languages. Game rules remain in the separate rulebooks."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:936
+#: lib/sound_rts/playfield.rb:1075
 msgid "Repair all buildings"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:935
+#: lib/sound_rts/playfield.rb:1074
 msgid "Repair: %{name}"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:645
+#: lib/sound_rts/playfield.rb:690
 msgid "Repairing"
 msgstr ""
 
@@ -29752,7 +30454,7 @@ msgstr ""
 msgid "Required wins: enter a number from 1 to 99."
 msgstr ""
 
-#: lib/sound_rts/field_navigation.rb:88
+#: lib/sound_rts/field_navigation.rb:87
 msgid "Requires: %{items}."
 msgstr ""
 
@@ -29764,11 +30466,15 @@ msgstr ""
 msgid "Rerack and let the opponent break"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:691
+#: lib/sound_rts/playfield.rb:774
 msgid "Research complete: %{name}."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:886 lib/sound_rts/playfield.rb:937
+#: lib/sound_rts/fleet_presentation.rb:51
+msgid "Research paused: %{name}"
+msgstr ""
+
+#: lib/sound_rts/playfield.rb:1009 lib/sound_rts/playfield.rb:1076 lib/sound_rts/playfield.rb:697
 msgid "Research: %{name}"
 msgstr ""
 
@@ -29800,7 +30506,7 @@ msgstr ""
 msgid "Resolve what happens on your landing square before the next player takes a turn. If a card or move starts a challenge, finish it before continuing."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:214
+#: lib/sound_rts/playfield.rb:223
 msgid "Resources and housing"
 msgstr ""
 
@@ -29820,7 +30526,7 @@ msgstr ""
 msgid "Restart mission"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:760
+#: lib/sound_rts/playfield.rb:845
 msgctxt "Sound RTS map"
 msgid "Restoration"
 msgstr ""
@@ -29889,8 +30595,16 @@ msgstr ""
 msgid "Results — %{phase}"
 msgstr ""
 
-#: __app.rb:1512 __app.rb:3795
+#: lib/sound_rts/fleet_presentation.rb:36
+msgid "Resume building upgrade"
+msgstr ""
+
+#: __app.rb:1512 __app.rb:3800
 msgid "Resume game"
+msgstr ""
+
+#: lib/sound_rts/fleet_presentation.rb:34
+msgid "Resume research"
 msgstr ""
 
 #: lib/sound_rts/campaign_screen.rb:43
@@ -29924,9 +30638,17 @@ msgstr ""
 msgid "Resupplying area"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:766
+#: lib/sound_rts/playfield.rb:851
 msgctxt "Sound RTS map"
 msgid "Resurrection"
+msgstr ""
+
+#: lib/sound_rts/fleet_presentation.rb:41
+msgid "Retrofit: %{name}. Gold %{gold}, timber %{wood}"
+msgstr ""
+
+#: lib/sound_rts/fleet_presentation.rb:53
+msgid "Retrofitting: %{name}"
 msgstr ""
 
 #: lib/participant_menu.rb:119
@@ -29968,16 +30690,20 @@ msgstr ""
 msgid "Return to the Cue control with Tab. Left and Right turn anticlockwise and clockwise by one degree. Hold Shift for 0.1-degree steps or Ctrl for 0.01 degree. Up and Down change power by one percent, or 0.1 percent with Shift. Releasing an aiming arrow reads a short ball, cushion or pocket description. K reads the exact angle and F the power."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:184
+#: lib/sound_rts/playfield.rb:193
 msgid "Return to the map"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:198
+#: lib/sound_rts/playfield.rb:207
 msgid "Return to the selection"
 msgstr ""
 
 #: games/backgammon.rb:381
 msgid "Return your checkers from the bar before moving another checker."
+msgstr ""
+
+#: lib/sound_rts/playfield.rb:701
+msgid "Returning to %{place}"
 msgstr ""
 
 #: lib/game_room_changelog.rb:264
@@ -29988,7 +30714,7 @@ msgstr ""
 msgid "Returns to lap %{lap}."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:764
+#: lib/sound_rts/playfield.rb:849
 msgctxt "Sound RTS map"
 msgid "Reveal this sector"
 msgstr ""
@@ -30067,7 +30793,7 @@ msgstr ""
 msgid "Rewritten the rules of all 23 games in Polish and English, with clearer explanations, examples and descriptions of the variants and settings available in Game Room."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:700
+#: lib/sound_rts/playfield.rb:785
 msgctxt "Sound RTS map"
 msgid "Rider"
 msgstr ""
@@ -30201,6 +30927,10 @@ msgstr ""
 msgid "Ripples spread across the pond."
 msgstr ""
 
+#: lib/sound_rts/fleet_presentation.rb:80
+msgid "Risk of missing: %{percent} percent"
+msgstr ""
+
 #: games/duck_racing_support/presentation.rb:49 games/generated/rulebooks/duck_racing.rb:59
 msgid "Risky dice"
 msgstr ""
@@ -30209,7 +30939,7 @@ msgstr ""
 msgid "Risky dice."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:754
+#: lib/sound_rts/playfield.rb:839
 msgctxt "Sound RTS map"
 msgid "River"
 msgstr ""
@@ -30827,12 +31557,16 @@ msgstr ""
 msgid "S selects your troops in the current sector. Move the cursor and press M to send them there. For a patrol, an attack on the move or a rally point, choose an order with A and confirm with Enter. You can also open the full list with Enter before choosing an order."
 msgstr ""
 
-#: games/generated/rulebooks/sound_rts.rb:18
+#: games/generated/rulebooks/sound_rts.rb:21
 msgid "S selects your troops in the sector; M sends them to the cursor. Use A to find orders and Enter to confirm. You can block a passage, choose a stance or concentrate fire on one visible enemy. To put new workers straight to work, set a building’s rally point to a deposit. Allies share completed research."
 msgstr ""
 
 #: games/generated/rulebooks/billiards.rb:149
 msgid "S: Read scores aloud, including Social round wins and pot points."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:58
+msgid "S: Select troops in this sector."
 msgstr ""
 
 #: games/generated/rulebooks/audio_ball.rb:48 lib/game_surfaces/audio_ball_surface.rb:151
@@ -30999,11 +31733,11 @@ msgstr ""
 msgid "Save and leave"
 msgstr ""
 
-#: lib/sound_rts/campaign_screen.rb:126 lib/sound_rts/campaign_screen.rb:67
+#: lib/sound_rts/campaign_screen.rb:125 lib/sound_rts/campaign_screen.rb:67
 msgid "Save battle replay"
 msgstr ""
 
-#: __app.rb:4032
+#: __app.rb:4037
 msgid "Save changes"
 msgstr ""
 
@@ -31044,7 +31778,7 @@ msgstr ""
 msgid "Save partner"
 msgstr ""
 
-#: __app.rb:3371
+#: __app.rb:3376
 msgid "Save preset"
 msgstr ""
 
@@ -31064,7 +31798,7 @@ msgstr ""
 msgid "Save the game at the beginning of a trick, before any person has chosen a card."
 msgstr ""
 
-#: lib/sound_rts/map_keys.rb:191 lib/sound_rts/playfield.rb:209
+#: lib/sound_rts/map_keys.rb:191 lib/sound_rts/playfield.rb:218
 msgid "Save the selection as a group"
 msgstr ""
 
@@ -31148,7 +31882,7 @@ msgstr ""
 msgid "Saving is not supported for this game."
 msgstr ""
 
-#: __app.rb:3444
+#: __app.rb:3449
 msgid "Saving notification settings"
 msgstr ""
 
@@ -31160,7 +31894,7 @@ msgstr ""
 msgid "Saving replay"
 msgstr ""
 
-#: __app.rb:4118
+#: __app.rb:4123
 msgid "Saving sound settings"
 msgstr ""
 
@@ -31168,11 +31902,11 @@ msgstr ""
 msgid "Saving table history"
 msgstr ""
 
-#: __app.rb:4065
+#: __app.rb:4070 lib/sound_rts/bot_setup.rb:28
 msgid "Saving table settings"
 msgstr ""
 
-#: __app.rb:3895
+#: __app.rb:3900
 msgid "Saving teams"
 msgstr ""
 
@@ -31411,7 +32145,7 @@ msgstr ""
 msgid "Scout the crossing at H8, then bring a rider back to A1."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:727
+#: lib/sound_rts/playfield.rb:812
 msgctxt "Sound RTS map"
 msgid "Scout tower"
 msgstr ""
@@ -31439,7 +32173,7 @@ msgstr ""
 msgid "Scriptorium: %{values}."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:753
+#: lib/sound_rts/playfield.rb:838
 msgctxt "Sound RTS map"
 msgid "Sea"
 msgstr ""
@@ -31500,7 +32234,7 @@ msgstr ""
 msgid "Seconds between bingo balls (3-30)"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:858
+#: lib/sound_rts/playfield.rb:974
 msgid "Sectors: %{count}"
 msgstr ""
 
@@ -31516,7 +32250,7 @@ msgstr ""
 msgid "Select"
 msgstr ""
 
-#: lib/sound_rts/map_keys.rb:101 lib/sound_rts/playfield.rb:192
+#: lib/sound_rts/map_keys.rb:101 lib/sound_rts/playfield.rb:201
 msgid "Select a building"
 msgstr ""
 
@@ -31528,15 +32262,15 @@ msgstr ""
 msgid "Select a game."
 msgstr ""
 
-#: lib/sound_rts/map_keys.rb:192 lib/sound_rts/playfield.rb:207
+#: lib/sound_rts/map_keys.rb:192 lib/sound_rts/playfield.rb:216
 msgid "Select a saved group"
 msgstr ""
 
-#: games/generated/rulebooks/sound_rts.rb:21
+#: games/generated/rulebooks/sound_rts.rb:24
 msgid "Select a transport to pick up one passenger or everyone in a sector. Ships board and unload only at a low neighbouring shore. An aircraft can fly to its passengers; a tower can only take in units in its own sector."
 msgstr ""
 
-#: lib/sound_rts/field_navigation.rb:111
+#: lib/sound_rts/field_navigation.rb:127
 msgid "Select a unit to follow."
 msgstr ""
 
@@ -31635,7 +32369,7 @@ msgstr ""
 msgid "Select idle workers in this sector"
 msgstr ""
 
-#: games/generated/rulebooks/sound_rts.rb:15
+#: games/generated/rulebooks/sound_rts.rb:18
 msgid "Select one or more workers and choose a building and a free plot. They work on one site together. A shipyard needs a shore; a wall or gate needs a passage. Cancelling construction returns what you paid. A farm supports eight units of food; a town hall supplies one and heals nearby living troops."
 msgstr ""
 
@@ -31647,7 +32381,7 @@ msgstr ""
 msgid "Select one unit anywhere"
 msgstr ""
 
-#: lib/sound_rts/map_keys.rb:111 lib/sound_rts/playfield.rb:196 lib/sound_rts/playfield.rb:397
+#: lib/sound_rts/map_keys.rb:111 lib/sound_rts/playfield.rb:205 lib/sound_rts/playfield.rb:406
 msgid "Select one unit here"
 msgstr ""
 
@@ -31675,7 +32409,7 @@ msgstr ""
 msgid "Select this table shortcut for editing"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:194
+#: lib/sound_rts/playfield.rb:203
 msgid "Select troops"
 msgstr ""
 
@@ -31683,7 +32417,7 @@ msgstr ""
 msgid "Select troops in this sector"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:191
+#: lib/sound_rts/playfield.rb:200
 msgid "Select workers"
 msgstr ""
 
@@ -31695,7 +32429,7 @@ msgstr ""
 msgid "Select workers in this sector"
 msgstr ""
 
-#: lib/sound_rts/field_navigation.rb:261 lib/sound_rts/field_navigation.rb:75 lib/sound_rts/playfield.rb:469 lib/sound_rts/playfield.rb:520 lib/sound_rts/playfield.rb:548
+#: lib/sound_rts/field_navigation.rb:289 lib/sound_rts/field_navigation.rb:75 lib/sound_rts/playfield.rb:473 lib/sound_rts/playfield.rb:547 lib/sound_rts/playfield.rb:575
 msgid "Select workers, troops or a building first."
 msgstr ""
 
@@ -31732,7 +32466,7 @@ msgstr ""
 msgid "Selecting, bidding and paying"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:189
+#: lib/sound_rts/playfield.rb:198
 msgid "Selection"
 msgstr ""
 
@@ -31810,7 +32544,7 @@ msgstr ""
 msgid "Sending has not been confirmed. Try again to check delivery; the file will not be sent twice."
 msgstr ""
 
-#: __app.rb:1039 __app.rb:1696 __app.rb:2674 lib/tournaments/tournament_invite_picker.rb:47
+#: __app.rb:1039 __app.rb:1696 __app.rb:2679 lib/tournaments/tournament_invite_picker.rb:47
 msgid "Sending invitation"
 msgstr ""
 
@@ -31969,7 +32703,7 @@ msgstr ""
 msgid "Set details"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:942
+#: lib/sound_rts/playfield.rb:1081
 msgid "Set the rally point here"
 msgstr ""
 
@@ -32012,11 +32746,11 @@ msgstr ""
 msgid "Settings changed. Preview the plan again before accepting."
 msgstr ""
 
-#: __app.rb:3438 lib/participant_menu.rb:297
+#: __app.rb:3443 lib/participant_menu.rb:311
 msgid "Settings saved."
 msgstr ""
 
-#: __app.rb:3436
+#: __app.rb:3441
 msgid "Settings saved. Close ELTEN completely and start it again to apply the interface language preferences. Restarting with F12 does not reload Power Games."
 msgstr ""
 
@@ -32028,7 +32762,7 @@ msgstr ""
 msgid "Settle disputes before the next turn"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:235
+#: lib/sound_rts/playfield.rb:246
 msgid "Settlement at %{place}. Workers: %{count}."
 msgstr ""
 
@@ -32155,6 +32889,10 @@ msgstr ""
 msgid "Shift+6: place rack tile 6 on the current square; a blank asks for its letter."
 msgstr ""
 
+#: games/generated/rulebooks/sound_rts.rb:106
+msgid "Shift+6–9: Add the selection to a group."
+msgstr ""
+
 #: games/generated/rulebooks/scrabble.rb:57
 msgid "Shift+7: place rack tile 7 on the current square; a blank asks for its letter."
 msgstr ""
@@ -32167,12 +32905,20 @@ msgstr ""
 msgid "Shift+B / Shift+K: Find a unit or building, or check costs and requirements."
 msgstr ""
 
+#: games/generated/rulebooks/sound_rts.rb:79
+msgid "Shift+B: Find a unit or building."
+msgstr ""
+
 #: games/generated/rulebooks/billiards.rb:127
 msgid "Shift+B: Increase draw spin."
 msgstr ""
 
 #: games/generated/rulebooks/chess.rb:39
 msgid "Shift+B: browse the opponent's bishops."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:71
+msgid "Shift+Backspace: Queue the default order for the target."
 msgstr ""
 
 msgid "Shift+C toggles ascending/descending colour order. Shift+H toggles ascending/descending card-value order. Shift+D restores deal order. Sorting changes your local hand view, not anyone's cards or the turn."
@@ -32266,6 +33012,10 @@ msgstr ""
 msgid "Shift+Enter: Add the chosen order after the current one. A new ordinary order replaces the queue."
 msgstr ""
 
+#: games/generated/rulebooks/sound_rts.rb:68
+msgid "Shift+Enter: Add the chosen order to the queue."
+msgstr ""
+
 msgid "Shift+Enter: add or remove the current card from the packet. Selection order is play order. Enter also includes the current card if it was not selected. P reads the packet; Shift+P clears it."
 msgstr ""
 
@@ -32349,8 +33099,16 @@ msgstr ""
 msgid "Shift+H: sort your hand by rank."
 msgstr ""
 
+#: games/generated/rulebooks/sound_rts.rb:87
+msgid "Shift+Home: Follow the selected unit."
+msgstr ""
+
 #: games/generated/rulebooks/mille_bornes.rb:51
 msgid "Shift+I: read every car's mileage, hazards and safeties."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:80
+msgid "Shift+K: Costs and requirements."
 msgstr ""
 
 #: games/generated/rulebooks/checkers.rb:30
@@ -32371,6 +33129,10 @@ msgstr ""
 
 #: games/generated/rulebooks/billiards.rb:136 lib/billiards/controls.rb:52
 msgid "Shift+Left: turn anticlockwise by 0.1 degree."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:85
+msgid "Shift+M: Add this sector to the route."
 msgstr ""
 
 #: games/generated/rulebooks/poker.rb:59
@@ -32425,12 +33187,20 @@ msgstr ""
 msgid "Shift+P: read the opposing pits in their sowing order."
 msgstr ""
 
+#: games/generated/rulebooks/sound_rts.rb:98
+msgid "Shift+Page Down / Page Up: Known deposits."
+msgstr ""
+
 #: games/generated/rulebooks/chess.rb:37
 msgid "Shift+R: browse the opponent's rooks."
 msgstr ""
 
 #: games/generated/rulebooks/billiards.rb:137 lib/billiards/controls.rb:53
 msgid "Shift+Right: turn clockwise by 0.1 degree."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:59
+msgid "Shift+S: Select workers and troops here."
 msgstr ""
 
 #: games/generated/rulebooks/cash_auction.rb:47
@@ -32571,12 +33341,20 @@ msgstr ""
 msgid "Shift+Z: select the previous legally playable tile, without playing it."
 msgstr ""
 
-#: lib/sound_rts/map_keys.rb:195
+#: games/generated/rulebooks/sound_rts.rb:42 lib/sound_rts/map_keys.rb:195
 msgid "Shift+arrows: move the map cursor five sectors."
 msgstr ""
 
 #: lib/sound_rts/map_catalog.rb:37
 msgid "Shifting alliances"
+msgstr ""
+
+#: lib/sound_rts/fleet_presentation.rb:13
+msgid "Ship fire protection"
+msgstr ""
+
+#: lib/sound_rts/fleet_presentation.rb:14
+msgid "Ship firing positions"
 msgstr ""
 
 #: games/battleship.rb:705
@@ -32587,13 +33365,21 @@ msgstr ""
 msgid "Ships may touch"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:725
+#: lib/sound_rts/playfield.rb:810
 msgctxt "Sound RTS map"
 msgid "Shipyard"
 msgstr ""
 
 #: lib/game_room_changelog.rb:451
 msgid "Shooting a duck now plays a shot at the stereo position you chose, followed by a one-word rating. A pause separates the rating from the next duck."
+msgstr ""
+
+#: lib/sound_rts/field_navigation.rb:249
+msgid "Shore: %{direction}, towards %{place}"
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:39
+msgid "Shores appear at the boundary between low land and water, on both sides, with their direction and neighbouring sector. A default order on a shore sends land troops to the land side and ships to the water side without crossing it. Loading takes the nearest eligible troops first, skips those too large for the remaining space and breaks distance ties by unit number."
 msgstr ""
 
 #: lib/game_room_changelog.rb:637
@@ -32763,7 +33549,7 @@ msgstr ""
 msgid "Sixes"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:736
+#: lib/sound_rts/playfield.rb:821
 msgctxt "Sound RTS map"
 msgid "Skeleton"
 msgstr ""
@@ -32807,7 +33593,7 @@ msgstr[1] ""
 msgid "Skipping %{count} more turns."
 msgstr ""
 
-#: games/sound_rts.rb:37
+#: games/sound_rts.rb:45
 msgid "Skirmish"
 msgstr ""
 
@@ -32815,7 +33601,7 @@ msgstr ""
 msgid "Slovak board"
 msgstr ""
 
-#: games/sound_rts.rb:39
+#: games/sound_rts.rb:47
 msgid "Slow (0.5×)"
 msgstr ""
 
@@ -32999,7 +33785,7 @@ msgstr ""
 msgid "Some tournament information could not be read. Refresh before making changes."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:969
+#: lib/sound_rts/playfield.rb:1120
 msgid "Some units could no longer carry out that order."
 msgstr ""
 
@@ -33086,7 +33872,7 @@ msgstr ""
 msgid "Source: %{source}"
 msgstr ""
 
-#: games/bridge/presentation.rb:241 lib/sound_rts/field_navigation.rb:231 lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:625
+#: games/bridge/presentation.rb:241 lib/sound_rts/field_navigation.rb:256 lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:657
 msgid "South"
 msgstr ""
 
@@ -33106,11 +33892,11 @@ msgstr ""
 msgid "South-east Asia board"
 msgstr ""
 
-#: lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:625
+#: lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:657
 msgid "Southeast"
 msgstr ""
 
-#: lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:625
+#: lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:657
 msgid "Southwest"
 msgstr ""
 
@@ -33145,6 +33931,10 @@ msgstr ""
 
 #: lib/tournaments/tournament_invite_picker.rb:30
 msgid "Space selects a person. Enter sends invitations to everyone selected."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:76
+msgid "Space: Locate and inspect the selection."
 msgstr ""
 
 #: games/generated/rulebooks/sound_rts.rb:45
@@ -33387,7 +34177,7 @@ msgstr ""
 msgid "Squares can give you cards or feathers, move your duck, make you miss turns or ask a question. Press V to explore the track and hear each square's description, the ducks there and any card left on it."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:719
+#: lib/sound_rts/playfield.rb:804
 msgctxt "Sound RTS map"
 msgid "Stables"
 msgstr ""
@@ -33455,7 +34245,7 @@ msgstr ""
 msgid "Start from the upper opening spot"
 msgstr ""
 
-#: __app.rb:3804 games/krowa_support/presentation.rb:19 lib/game_layout.rb:183
+#: __app.rb:3809 games/krowa_support/presentation.rb:19 lib/game_layout.rb:183
 msgid "Start game"
 msgstr ""
 
@@ -33565,7 +34355,7 @@ msgstr ""
 msgid "Starting dice per player (1-5)"
 msgstr ""
 
-#: __app.rb:3760
+#: __app.rb:3765
 msgid "Starting game"
 msgstr ""
 
@@ -33666,7 +34456,7 @@ msgstr ""
 msgid "Steady (looks a few moves ahead)"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:755
+#: lib/sound_rts/playfield.rb:840
 msgctxt "Sound RTS map"
 msgid "Steel weapons"
 msgstr ""
@@ -33675,16 +34465,20 @@ msgstr ""
 msgid "Still choosing: %{players}."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:804
+#: lib/sound_rts/playfield.rb:918
 msgid "Stone"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:734
+#: lib/sound_rts/field_navigation.rb:99
+msgid "Stone %{count}"
+msgstr ""
+
+#: lib/sound_rts/playfield.rb:819
 msgctxt "Sound RTS map"
 msgid "Stone golem"
 msgstr ""
 
-#: lib/sound_rts/field_navigation.rb:150 lib/sound_rts/field_navigation.rb:158 lib/sound_rts/field_navigation.rb:86 lib/sound_rts/playfield.rb:412 lib/sound_rts/playfield.rb:445
+#: lib/sound_rts/field_navigation.rb:104 lib/sound_rts/field_navigation.rb:166 lib/sound_rts/field_navigation.rb:174 lib/sound_rts/playfield.rb:421 lib/sound_rts/playfield.rb:449
 msgid "Stone: %{count}."
 msgstr ""
 
@@ -33696,15 +34490,15 @@ msgstr ""
 msgid "Stop after the current unit"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:943
+#: lib/sound_rts/playfield.rb:1082
 msgid "Stop automatic recruitment"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:199
+#: lib/sound_rts/playfield.rb:208
 msgid "Stop following"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:929
+#: lib/sound_rts/playfield.rb:1068
 msgid "Stop here"
 msgstr ""
 
@@ -33712,7 +34506,7 @@ msgstr ""
 msgid "Stopped"
 msgstr ""
 
-#: lib/sound_rts/field_navigation.rb:108
+#: lib/sound_rts/field_navigation.rb:124
 msgid "Stopped following."
 msgstr ""
 
@@ -33728,7 +34522,7 @@ msgstr ""
 msgid "Stores: %{values}."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:762
+#: lib/sound_rts/playfield.rb:847
 msgctxt "Sound RTS map"
 msgid "Storm"
 msgstr ""
@@ -33767,7 +34561,7 @@ msgstr ""
 msgid "Striped balls"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:711
+#: lib/sound_rts/playfield.rb:796
 msgctxt "Sound RTS map"
 msgid "Submarine"
 msgstr ""
@@ -33853,7 +34647,7 @@ msgstr ""
 msgid "Summer"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:769
+#: lib/sound_rts/playfield.rb:854
 msgctxt "Sound RTS map"
 msgid "Summon dragons"
 msgstr ""
@@ -33909,7 +34703,7 @@ msgstr ""
 msgid "Surname"
 msgstr ""
 
-#: games/krowa_support/presentation.rb:52 lib/sound_rts/playfield.rb:220
+#: games/krowa_support/presentation.rb:52 lib/sound_rts/playfield.rb:226
 msgid "Surrender"
 msgstr ""
 
@@ -34070,6 +34864,10 @@ msgstr ""
 
 #: games/generated/rulebooks/sound_rts.rb:27
 msgid "Tab / Shift+Tab: Browse objects in the sector."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:43
+msgid "Tab / Shift+Tab: Browse objects in this sector."
 msgstr ""
 
 #: games/generated/rulebooks/battleship.rb:31
@@ -34401,7 +35199,7 @@ msgstr ""
 msgid "Team %{players} wins the set."
 msgstr ""
 
-#: __app.rb:3869
+#: __app.rb:3874
 msgid "Team %{team}"
 msgstr ""
 
@@ -34487,7 +35285,7 @@ msgstr ""
 msgid "Teammates share mileage, hazards, protection and points. Each player keeps a separate hand and takes a separate turn. Four players may form two pairs. Six may form two teams of three or three pairs. Eight may form two teams of four or four pairs."
 msgstr ""
 
-#: games/mille_bornes.rb:85 games/sound_rts.rb:43
+#: games/mille_bornes.rb:85 games/sound_rts.rb:49
 msgid "Teams"
 msgstr ""
 
@@ -34503,7 +35301,7 @@ msgstr ""
 msgid "Teams of three require exactly six players."
 msgstr ""
 
-#: games/cribbage_support/cribbage_table.rb:26 games/scopa.rb:29 games/sound_rts.rb:43 games/spades.rb:266
+#: games/cribbage_support/cribbage_table.rb:26 games/scopa.rb:29 games/sound_rts.rb:49 games/spades.rb:266
 msgid "Teams of two"
 msgstr ""
 
@@ -34511,7 +35309,7 @@ msgstr ""
 msgid "Teams of two are available with four or six players; teams of three require six. Teammates share points and sit in alternating team order. Keep cards in your hand private."
 msgstr ""
 
-#: games/sound_rts.rb:58
+#: games/sound_rts.rb:90
 msgid "Teams of two need an even number of players and at least two teams."
 msgstr ""
 
@@ -34556,7 +35354,7 @@ msgstr ""
 msgid "Telecomunicaciones"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:723
+#: lib/sound_rts/playfield.rb:808
 msgctxt "Sound RTS map"
 msgid "Temple"
 msgstr ""
@@ -34641,11 +35439,11 @@ msgstr ""
 msgid "That letter is not on the board."
 msgstr ""
 
-#: lib/sound_rts/field_navigation.rb:265 lib/sound_rts/field_navigation.rb:276
+#: lib/sound_rts/field_navigation.rb:293 lib/sound_rts/field_navigation.rb:305
 msgid "That object is no longer here."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:972
+#: lib/sound_rts/playfield.rb:1123
 msgid "That order is no longer available."
 msgstr ""
 
@@ -34661,15 +35459,15 @@ msgstr ""
 msgid "That scoring category has already been used."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:965
+#: lib/sound_rts/playfield.rb:1116
 msgid "That spell is not ready yet."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:399
+#: lib/sound_rts/playfield.rb:408
 msgid "That unit has moved."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:679
+#: lib/sound_rts/playfield.rb:1105 lib/sound_rts/playfield.rb:728
 msgid "That unit is no longer available."
 msgstr ""
 
@@ -34960,7 +35758,7 @@ msgstr ""
 msgid "The base score is then multiplied by that accuracy factor twice."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:971
+#: lib/sound_rts/playfield.rb:1122
 msgid "The battle is paused."
 msgstr ""
 
@@ -34972,7 +35770,7 @@ msgstr ""
 msgid "The battle limit was reached."
 msgstr ""
 
-#: lib/sound_rts/client.rb:119 lib/table_activity_repository.rb:251
+#: lib/sound_rts/client.rb:121 lib/table_activity_repository.rb:251
 msgid "The battle was interrupted. No winner was declared."
 msgstr ""
 
@@ -35369,7 +36167,7 @@ msgstr ""
 msgid "The delivery status could not be checked. Your draft has been kept."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:690
+#: lib/sound_rts/playfield.rb:773
 msgid "The deposit at %{place} is exhausted."
 msgstr ""
 
@@ -35704,7 +36502,7 @@ msgstr ""
 msgid "The game announces when someone goes onto the barrel and records it in the history. S reads scores and marks the players currently on the barrel. Shift+S also tells you how many barrel chances they have left."
 msgstr ""
 
-#: __app.rb:3737
+#: __app.rb:3742
 msgid "The game cannot start until these players join the real-time session: %{players}."
 msgstr ""
 
@@ -35798,7 +36596,7 @@ msgstr ""
 msgid "The game shows the cards to count. Press Enter and give their score. If your count is wrong, you receive no more than the correct score and your opponent receives the difference. The match ends as soon as either player reaches 121, including during play or counting."
 msgstr ""
 
-#: __app.rb:3093
+#: __app.rb:3098
 msgid "The game soundtracks could not be downloaded. You can try again in Sound settings."
 msgstr ""
 
@@ -36352,7 +37150,7 @@ msgstr ""
 msgid "The opening shot uses the coloured ball from behind the home line at the left quarter. After hitting an object ball, either pot a ball, send three different object balls to cushions, or send two to cushions and an object ball across the centre line."
 msgstr ""
 
-#: __app.rb:1712 __app.rb:2691 __app.rb:3506 lib/game_room_widget.rb:285 lib/game_screen.rb:1783
+#: __app.rb:1712 __app.rb:2696 __app.rb:3511 lib/game_room_widget.rb:285 lib/game_screen.rb:1783
 msgid "The operation could not be completed. Please try again."
 msgstr ""
 
@@ -36392,7 +37190,7 @@ msgstr ""
 msgid "The order from strongest to weakest is ace, ten, king, queen, jack, nine. A trump beats every non-trump. With no trump in the trick, the highest card of the led suit wins. At the beginning of the deal there is no trump suit."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:962
+#: lib/sound_rts/playfield.rb:1113
 msgid "The order queue is full."
 msgstr ""
 
@@ -36680,7 +37478,7 @@ msgstr ""
 msgid "The readiness revision changed. Check status before a new declaration."
 msgstr ""
 
-#: __app.rb:1874 __app.rb:2852 __app.rb:2880 __app.rb:3290
+#: __app.rb:1874 __app.rb:2857 __app.rb:2885 __app.rb:3295
 msgid "The real-time connection to this table could not be established. Please try again."
 msgstr ""
 
@@ -36779,7 +37577,7 @@ msgstr ""
 msgid "The round winner gets zero points. Others add the points of cards left in their hands: number cards their value, coloured action cards 20, and wild cards 50. Eliminate a player at this score defaults to 500 (50–5000). Reaching or exceeding it eliminates that player; the remaining players start another round. The last remaining player wins the whole game."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:961
+#: lib/sound_rts/playfield.rb:1112
 msgid "The route already has eight waypoints."
 msgstr ""
 
@@ -37020,7 +37818,7 @@ msgstr ""
 msgid "The server tournament test failed. No local fallback was used. Check Operations before repeating a write."
 msgstr ""
 
-#: __app.rb:3618 lib/table_roster_reader.rb:97
+#: __app.rb:3623 lib/table_roster_reader.rb:97
 msgid "The settings of this table are not available."
 msgstr ""
 
@@ -37049,7 +37847,7 @@ msgstr ""
 msgid "The ship does not fit there."
 msgstr ""
 
-#: __app.rb:3342 lib/game_room_screens.rb:670
+#: __app.rb:3347 lib/game_room_screens.rb:670
 msgid "The shortcut could not be saved. Please try again."
 msgstr ""
 
@@ -37077,11 +37875,11 @@ msgstr ""
 msgid "The soft nest looks like a good place for a nap."
 msgstr ""
 
-#: __app.rb:4127
+#: __app.rb:4132
 msgid "The sound setting could not be saved."
 msgstr ""
 
-#: __app.rb:4162 __app.rb:4167
+#: __app.rb:4167 __app.rb:4172
 msgid "The sound volume could not be saved."
 msgstr ""
 
@@ -37155,7 +37953,7 @@ msgstr ""
 msgid "The table and score use Power Games's normal session; movement uses Communications. During a human match, each player calculates their own flight and return locally. Lost or delayed paddle-position updates alone do not stop the ball. Serves, returns and misses travel separately in order. An actual connection failure pauses the rally; a replacement connection restarts the unfinished point with the confirmed score unchanged. Observers may listen but cannot control a paddle. Unfinished matches cannot currently be saved."
 msgstr ""
 
-#: __app.rb:3899 __app.rb:4050 __app.rb:4069
+#: __app.rb:3904 __app.rb:4055 __app.rb:4074 lib/sound_rts/bot_setup.rb:25 lib/sound_rts/bot_setup.rb:43
 msgid "The table changed while you were editing. Open its settings again."
 msgstr ""
 
@@ -37494,7 +38292,7 @@ msgstr ""
 msgid "The upper-section bonus adds 35 points if the six upper rows total at least 63. It is enabled by default. You do not need three of each value separately: a strong result in Sixes can compensate for a weak result in Ones. Switching the bonus off leaves the rows themselves unchanged."
 msgstr ""
 
-#: __app.rb:3731 __app.rb:3887
+#: __app.rb:3736 __app.rb:3892
 msgid "The users at the table changed while teams were being selected. Please start again."
 msgstr ""
 
@@ -37516,6 +38314,10 @@ msgstr ""
 
 #: lib/table_voice_screen.rb:75
 msgid "The voice invitation was not confirmed. Try again shortly."
+msgstr ""
+
+#: lib/sound_rts/fleet_menus.rb:46
+msgid "The wall will also block passage for your troops."
 msgstr ""
 
 #: lib/sound_rts/campaign.rb:28
@@ -37661,7 +38463,7 @@ msgstr ""
 msgid "There are no contacts available to invite."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:964
+#: lib/sound_rts/playfield.rb:1115
 msgid "There are no damaged buildings within reach."
 msgstr ""
 
@@ -37676,11 +38478,11 @@ msgstr ""
 msgid "There are no non-empty answers to review"
 msgstr ""
 
-#: __app.rb:2663
+#: __app.rb:2668
 msgid "There are no online contacts available to invite."
 msgstr ""
 
-#: __app.rb:2663
+#: __app.rb:2668
 msgid "There are no online users available to invite."
 msgstr ""
 
@@ -37696,7 +38498,7 @@ msgstr ""
 msgid "There are no optional board sizes or alternative placement rules in this game. Either player can be a bot."
 msgstr ""
 
-#: __app.rb:2754
+#: __app.rb:2759
 msgid "There are no pending invitations."
 msgstr ""
 
@@ -37752,7 +38554,7 @@ msgstr ""
 msgid "There is a short break before the next serve after an ordinary point, and a five-second break between sets. The game automatically announces the set number and who is serving. You do not need to request these announcements."
 msgstr ""
 
-#: __app.rb:4212
+#: __app.rb:4217
 msgid "There is currently %{current} user at the table."
 msgid_plural "There are currently %{current} users at the table."
 msgstr[0] ""
@@ -37826,7 +38628,7 @@ msgstr ""
 msgid "There is no rejected word to propose yet."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:960
+#: lib/sound_rts/playfield.rb:1111
 msgid "There is no route to that sector."
 msgstr ""
 
@@ -37837,11 +38639,11 @@ msgstr ""
 msgid "There is no separate inactivity timer here, because the music itself sets the time limit for each word."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:967
+#: lib/sound_rts/playfield.rb:1118
 msgid "There is no space to build here."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:963
+#: lib/sound_rts/playfield.rb:1114
 msgid "There is no suitable target here."
 msgstr ""
 
@@ -37856,7 +38658,7 @@ msgstr ""
 msgid "There is no trump suit."
 msgstr ""
 
-#: __app.rb:2598
+#: __app.rb:2603
 msgid "There is nobody available to replace this player."
 msgstr ""
 
@@ -38066,7 +38868,7 @@ msgstr ""
 msgid "This action contains too much data and was not sent."
 msgstr ""
 
-#: games/rummy_ui.rb:126 games/rummy_ui.rb:135 lib/game_surfaces/meld_cards.rb:388 lib/game_surfaces/word_board.rb:136 lib/participant_menu.rb:245 lib/participant_menu.rb:257
+#: games/rummy_ui.rb:126 games/rummy_ui.rb:135 lib/game_surfaces/meld_cards.rb:388 lib/game_surfaces/word_board.rb:136 lib/participant_menu.rb:241 lib/participant_menu.rb:253
 msgid "This action is not available now."
 msgstr ""
 
@@ -38185,7 +38987,7 @@ msgstr ""
 msgid "This field is not an available destination."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:148
+#: lib/sound_rts/playfield.rb:157
 msgid "This field is not available in this mission."
 msgstr ""
 
@@ -38233,7 +39035,7 @@ msgstr ""
 msgid "This game is not supported by this version of ELTEN Game Room."
 msgstr ""
 
-#: __app.rb:3696 __app.rb:3965 __app.rb:4202
+#: __app.rb:3701 __app.rb:3970 __app.rb:4207
 msgid "This game is not supported by this version of Power Games."
 msgstr ""
 
@@ -38245,7 +39047,7 @@ msgstr ""
 msgid "This game requires %{minimum} to %{maximum} players per match."
 msgstr ""
 
-#: __app.rb:4208
+#: __app.rb:4213
 msgid "This game requires exactly %{required} players."
 msgstr ""
 
@@ -38253,7 +39055,7 @@ msgstr ""
 msgid "This game requires exactly %{required} players. There are currently %{current} users at the table."
 msgstr ""
 
-#: __app.rb:4210
+#: __app.rb:4215
 msgid "This game requires from %{minimum} to %{maximum} players."
 msgstr ""
 
@@ -38283,11 +39085,11 @@ msgstr ""
 msgid "This invitation expired. Choose Play to send a new one."
 msgstr ""
 
-#: __app.rb:2929 __app.rb:594
+#: __app.rb:2934 __app.rb:594
 msgid "This invitation has expired."
 msgstr ""
 
-#: __app.rb:2766 __app.rb:2832 __app.rb:2966
+#: __app.rb:2771 __app.rb:2837 __app.rb:2971
 msgid "This invitation is no longer available."
 msgstr ""
 
@@ -38303,7 +39105,7 @@ msgstr ""
 msgid "This is your home position. From here, you can type other characters by moving your fingers to nearby keys. For example, to type z, move your left pinky down from a. To type q, move the same finger up. To type y, move your right index finger diagonally up and to the left from j."
 msgstr ""
 
-#: games/sound_rts.rb:56
+#: games/sound_rts.rb:88
 msgid "This map is for %{min} to %{max} players."
 msgstr ""
 
@@ -38406,7 +39208,7 @@ msgstr ""
 msgid "This participant already has a partner."
 msgstr ""
 
-#: __app.rb:2605
+#: __app.rb:2610
 msgid "This participant cannot replace the selected player."
 msgstr ""
 
@@ -38418,7 +39220,7 @@ msgstr ""
 msgid "This pawn cannot move after the current roll."
 msgstr ""
 
-#: __app.rb:2556
+#: __app.rb:2561
 msgid "This person is no longer at the table. Their role was not changed."
 msgstr ""
 
@@ -38434,7 +39236,7 @@ msgstr ""
 msgid "This player already has a partner. Refresh the list and choose a free player."
 msgstr ""
 
-#: __app.rb:2591
+#: __app.rb:2596
 msgid "This player is no longer at the table."
 msgstr ""
 
@@ -38442,7 +39244,7 @@ msgstr ""
 msgid "This poker deck and exchange setting support at most %{count} players."
 msgstr ""
 
-#: __app.rb:3336
+#: __app.rb:3341
 msgid "This preset needs updating. Check its game and options before creating a table."
 msgstr ""
 
@@ -38524,7 +39326,7 @@ msgstr ""
 msgid "This table already has a game. A forfeit cannot replace a game in progress or a finished result."
 msgstr ""
 
-#: __app.rb:3467 __app.rb:486
+#: __app.rb:3472 __app.rb:486
 msgid "This table announcement has expired or is no longer available."
 msgstr ""
 
@@ -38532,11 +39334,11 @@ msgstr ""
 msgid "This table has no pockets."
 msgstr ""
 
-#: __app.rb:1888 __app.rb:2532 __app.rb:2840 __app.rb:2884 __app.rb:2893 __app.rb:3302
+#: __app.rb:1888 __app.rb:2537 __app.rb:2845 __app.rb:2889 __app.rb:2898 __app.rb:3307 lib/sound_rts/bot_setup.rb:40
 msgid "This table is full."
 msgstr ""
 
-#: __app.rb:1682 __app.rb:1707 __app.rb:1891 __app.rb:2533 __app.rb:2697 __app.rb:2832 __app.rb:2884 __app.rb:2896 __app.rb:3304 __app.rb:3480 __app.rb:607 lib/game_table_background.rb:116 lib/table_roster_reader.rb:56
+#: __app.rb:1682 __app.rb:1707 __app.rb:1891 __app.rb:2538 __app.rb:2702 __app.rb:2837 __app.rb:2889 __app.rb:2901 __app.rb:3309 __app.rb:3485 __app.rb:607 lib/game_table_background.rb:116 lib/sound_rts/bot_setup.rb:41 lib/table_roster_reader.rb:56
 msgid "This table is no longer available."
 msgstr ""
 
@@ -38592,7 +39394,7 @@ msgstr ""
 msgid "This trade is no longer valid. Check the player, properties and available cash."
 msgstr ""
 
-#: __app.rb:2695
+#: __app.rb:2700
 msgid "This user is already at the table."
 msgstr ""
 
@@ -38801,11 +39603,15 @@ msgstr ""
 msgid "Tiles left: %{count}."
 msgstr ""
 
-#: lib/sound_rts/map_keys.rb:154 lib/sound_rts/playfield.rb:804
+#: lib/sound_rts/map_keys.rb:154 lib/sound_rts/playfield.rb:918
 msgid "Timber"
 msgstr ""
 
-#: lib/sound_rts/field_navigation.rb:150 lib/sound_rts/field_navigation.rb:158 lib/sound_rts/playfield.rb:366 lib/sound_rts/playfield.rb:444
+#: lib/sound_rts/field_navigation.rb:98
+msgid "Timber %{count}"
+msgstr ""
+
+#: lib/sound_rts/field_navigation.rb:166 lib/sound_rts/field_navigation.rb:174 lib/sound_rts/playfield.rb:375 lib/sound_rts/playfield.rb:448
 msgid "Timber: %{count}."
 msgstr ""
 
@@ -38985,7 +39791,7 @@ msgstr ""
 msgid "To use the new game rules, create a table in Game Room 2.0. All players need version 2.0 or later."
 msgstr ""
 
-#: __app.rb:3688
+#: __app.rb:3693
 msgid "To use the new game rules, create a table in Power Games. All players need version 2.0 or later."
 msgstr ""
 
@@ -39209,7 +40015,7 @@ msgstr ""
 msgid "Tournament list scope"
 msgstr ""
 
-#: __app.rb:3593 __app.rb:3597 lib/tournaments/server_proposal_screen.rb:27
+#: __app.rb:3598 __app.rb:3602 lib/tournaments/server_proposal_screen.rb:27
 msgid "Tournament match"
 msgstr ""
 
@@ -39349,7 +40155,7 @@ msgstr ""
 msgid "Tournament table link: %{id}"
 msgstr ""
 
-#: __app.rb:1056 __app.rb:1119 __app.rb:1136 __app.rb:1469 __app.rb:1596 __app.rb:1760 __app.rb:3748
+#: __app.rb:1056 __app.rb:1119 __app.rb:1136 __app.rb:1469 __app.rb:1596 __app.rb:1760 __app.rb:3753
 msgid "Tournament table operation blocked: %{reason}"
 msgstr ""
 
@@ -39389,7 +40195,7 @@ msgstr ""
 msgid "Tournaments whose deadline has passed stay in Current, in the same order, with the status Deadline passed. Only tournaments with all required matches resolved move to Completed."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:712
+#: lib/sound_rts/playfield.rb:797
 msgctxt "Sound RTS map"
 msgid "Town hall"
 msgstr ""
@@ -39422,7 +40228,7 @@ msgstr ""
 msgid "Trade with %{player}: %{details}"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:939
+#: lib/sound_rts/playfield.rb:1078
 msgid "Train: %{name}"
 msgstr ""
 
@@ -39430,7 +40236,7 @@ msgstr ""
 msgid "Training and research"
 msgstr ""
 
-#: games/generated/rulebooks/sound_rts.rb:20
+#: games/generated/rulebooks/sound_rts.rb:23
 msgid "Training and research in the same building take turns. The count from 0 to 10 tells you how far the current job has progressed. If you cancel the last order, you get its cost back."
 msgstr ""
 
@@ -39449,7 +40255,7 @@ msgstr ""
 msgid "Transfer table master"
 msgstr ""
 
-#: lib/participant_menu.rb:202 lib/participant_menu.rb:238
+#: lib/participant_menu.rb:234 lib/participant_menu.rb:266
 msgid "Transfer table master to this person"
 msgstr ""
 
@@ -39457,7 +40263,7 @@ msgstr ""
 msgid "Translation support by balteam (budyn1211): each language now has one editable PO file for interface text, game rules and the changelog, making it easier to add and maintain translations without changing game logic."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:708
+#: lib/sound_rts/playfield.rb:793
 msgctxt "Sound RTS map"
 msgid "Transport boat"
 msgstr ""
@@ -40080,7 +40886,7 @@ msgstr ""
 msgid "Unavailable choice: %{id}"
 msgstr ""
 
-#: lib/sound_rts/field_navigation.rb:89
+#: lib/sound_rts/field_navigation.rb:90
 msgid "Unavailable in this scenario."
 msgstr ""
 
@@ -40096,7 +40902,7 @@ msgstr ""
 msgid "Undenufe: low cards win, no trumps"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:639
+#: lib/sound_rts/playfield.rb:684
 msgid "Under construction"
 msgstr ""
 
@@ -40128,7 +40934,7 @@ msgstr ""
 msgid "Uneasy allies"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:777
+#: lib/sound_rts/playfield.rb:891
 msgid "Unexplored"
 msgstr ""
 
@@ -40311,7 +41117,7 @@ msgstr ""
 msgid "Updating game"
 msgstr ""
 
-#: __app.rb:1754 __app.rb:2132 __app.rb:2403 __app.rb:2412 __app.rb:2423 __app.rb:2431 __app.rb:2561 __app.rb:2610 __app.rb:3874 __app.rb:3883 __app.rb:4029 __app.rb:4046 __app.rb:4088 lib/game_screen.rb:1225 lib/game_screen/input.rb:607 lib/sound_rts/client.rb:152
+#: __app.rb:1754 __app.rb:2132 __app.rb:2403 __app.rb:2412 __app.rb:2423 __app.rb:2431 __app.rb:2566 __app.rb:2615 __app.rb:3879 __app.rb:3888 __app.rb:4034 __app.rb:4051 __app.rb:4093 lib/game_screen.rb:1225 lib/game_screen/input.rb:607 lib/sound_rts/bot_setup.rb:19 lib/sound_rts/client.rb:154
 msgid "Updating table"
 msgstr ""
 
@@ -40319,11 +41125,23 @@ msgstr ""
 msgid "Updating table status"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:938
+#: lib/sound_rts/playfield.rb:1008 lib/sound_rts/playfield.rb:695
+msgid "Upgrade in progress"
+msgstr ""
+
+#: lib/sound_rts/fleet_presentation.rb:52 lib/sound_rts/playfield.rb:696 lib/sound_rts/playfield.rb:697
+msgid "Upgrade paused"
+msgstr ""
+
+#: lib/sound_rts/playfield.rb:1077
 msgid "Upgrade to %{name}"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:650
+#: lib/sound_rts/fleet_presentation.rb:98
+msgid "Upgrade: %{percent}%%."
+msgstr ""
+
+#: lib/sound_rts/playfield.rb:682
 msgid "Upgrading"
 msgstr ""
 
@@ -40523,7 +41341,7 @@ msgstr ""
 msgid "Use the number keys to select dice by face value and Space to hear them. Enter rolls selected dice or opens the score sheet when none are selected. After the third roll, Enter opens the sheet. B also opens it. Use Up and Down to change rows and Left and Right to move between cells. After rolling, move to the scoring cell of a row with space and press Enter. Escape closes the sheet. S reads game points and Shift+S reads the raw total. Both are in the last row."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:180
+#: lib/sound_rts/playfield.rb:189
 msgid "Use the selected object"
 msgstr ""
 
@@ -40565,7 +41383,7 @@ msgstr ""
 msgid "Users at the table. %{name}; %{game}; host: %{owner}; %{count}/%{maximum}"
 msgstr ""
 
-#: __app.rb:3602
+#: __app.rb:3607
 msgid "Users at the table. %{status}; %{name}; %{game}; host: %{owner}; %{count}/%{maximum}"
 msgstr ""
 
@@ -40579,6 +41397,10 @@ msgstr ""
 
 #: games/generated/rulebooks/mania_pisania.rb:28
 msgid "Usually, you confirm a word by pressing Space after typing it. The exception is Survival, where a correctly completed word is confirmed automatically."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:77
+msgid "V: Health of the selection."
 msgstr ""
 
 #: games/generated/rulebooks/billiards.rb:147
@@ -40749,7 +41571,7 @@ msgstr ""
 msgid "Very easy: the first full flight takes 4 seconds. This is a good starting point for learning the three shot sounds and practising their defences."
 msgstr ""
 
-#: games/sound_rts.rb:40
+#: games/sound_rts.rb:48
 msgid "Very fast (4×)"
 msgstr ""
 
@@ -40849,6 +41671,10 @@ msgstr ""
 msgid "W (table games): legal winning hand value and points gained."
 msgstr ""
 
+#: games/generated/rulebooks/sound_rts.rb:45
+msgid "W / Shift+W: Select a building."
+msgstr ""
+
 #: games/generated/rulebooks/sound_rts.rb:29
 msgid "W / Shift+W: Select the next or previous building with orders. Ctrl+W also includes buildings with no orders, such as farms."
 msgstr ""
@@ -40865,7 +41691,7 @@ msgstr ""
 msgid "W reads a legal winning hand value: fan or han and fu, and the points gained. Without a legal win it does not give a final hand value. Before a Riichi win it excludes hidden ura-dora, so the final value may be higher. U reads your exposed sets, Shift+U those of the other players, and R the hand number, winds and current situation. In Riichi, I reads dora indicators and tiles, your dora count, Riichi declarations, deposits, honba and your furiten restriction. These keys only read information."
 msgstr ""
 
-#: games/generated/rulebooks/sound_rts.rb:17
+#: games/generated/rulebooks/sound_rts.rb:20
 msgid "W selects a building without moving the map. At the barracks, find the unit with A, then press Enter to train one. Give the order again to add another recruit. Choose continuous training to keep recruiting until you stop it; if resources or housing run out, it waits and resumes on its own."
 msgstr ""
 
@@ -41019,11 +41845,11 @@ msgstr ""
 msgid "Waiting for every participant to be ready."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:890
+#: lib/sound_rts/playfield.rb:1015
 msgid "Waiting for gold."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:889
+#: lib/sound_rts/playfield.rb:1014
 msgid "Waiting for housing."
 msgstr ""
 
@@ -41055,7 +41881,7 @@ msgstr ""
 msgid "Waiting for responses from: %{players}."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:892
+#: lib/sound_rts/playfield.rb:1017
 msgid "Waiting for stone."
 msgstr ""
 
@@ -41159,7 +41985,7 @@ msgstr ""
 msgid "Waiting for the private solution."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:893
+#: lib/sound_rts/playfield.rb:1018
 msgid "Waiting for the required building."
 msgstr ""
 
@@ -41167,7 +41993,7 @@ msgstr ""
 msgid "Waiting for these players: %{players}."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:891
+#: lib/sound_rts/playfield.rb:1016
 msgid "Waiting for timber."
 msgstr ""
 
@@ -41190,7 +42016,7 @@ msgstr ""
 msgid "Wall"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:729
+#: lib/sound_rts/playfield.rb:814
 msgctxt "Sound RTS map"
 msgid "Wall"
 msgstr ""
@@ -41270,7 +42096,7 @@ msgstr ""
 msgid "Welcome to the audio tutorial. Here you will learn the sounds used in this game. Use the arrow keys to browse. Press Space or Enter to play a sound."
 msgstr ""
 
-#: games/bridge/presentation.rb:242 lib/sound_rts/field_navigation.rb:232 lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:624
+#: games/bridge/presentation.rb:242 lib/sound_rts/field_navigation.rb:257 lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:656
 msgid "West"
 msgstr ""
 
@@ -41424,6 +42250,10 @@ msgstr ""
 
 #: games/generated/rulebooks/sound_rts.rb:23
 msgid "When creating the table, choose the game speed: half, normal, double or quadruple. It applies to everyone. In a skirmish you also choose a map, teams and difficulty. At normal speed an easy opponent waits at least four minutes before launching an expedition, a normal one two minutes, and a hard one 45 seconds. They can defend their settlement from the start."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:27
+msgid "When creating the table, choose the game speed: half, normal, double or quadruple. It applies to everyone. In a skirmish you also choose the map and teams."
 msgstr ""
 
 msgid "When enabled, eight buzzer cards are added to the classic or No Mercy deck. A buzzer can be played on anything and anything can be played on it. After it is played, every active player presses B; the last player draws two cards."
@@ -41588,6 +42418,10 @@ msgstr ""
 
 #: games/generated/rulebooks/duck_racing.rb:42
 msgid "When you thaw, you receive five feathers. If another effect gave you feathers while frozen, you keep those too. Freezing and other missed turns count down together, rather than one after the other."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:15
+msgid "When your army is eliminated, you hear a defeat announcement, also saved in All, Combat and Alerts. Other commanders keep fighting. In an elimination skirmish, once your entire team is out, you can explore the remaining battle without controlling its armies. While an ally is still playing, you retain only your team's view. The final result appears when the whole battle ends."
 msgstr ""
 
 #: games/generated/rulebooks/mahjong.rb:41
@@ -41900,7 +42734,7 @@ msgstr ""
 msgid "Withdraw readiness"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:375
+#: lib/sound_rts/playfield.rb:384
 msgid "Withdraw your army from this battle?"
 msgstr ""
 
@@ -42031,7 +42865,7 @@ msgstr ""
 msgid "Words: %{words}. Errors: %{errors}. WPM: %{wpm}."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:912
+#: lib/sound_rts/playfield.rb:1051
 msgid "Work here: build, repair and gather"
 msgstr ""
 
@@ -42051,25 +42885,25 @@ msgstr ""
 msgid "Work out the given addition, subtraction, multiplication or division. Type the result and press Enter. Divisions have whole-number answers."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:697
+#: lib/sound_rts/playfield.rb:782
 msgctxt "Sound RTS map"
 msgid "Worker"
 msgstr ""
 
-#: games/generated/rulebooks/sound_rts.rb:13
+#: games/generated/rulebooks/sound_rts.rb:16
 msgid "Workers and supplies"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:646
+#: lib/sound_rts/playfield.rb:691
 msgid "Working in this sector"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:720
+#: lib/sound_rts/playfield.rb:805
 msgctxt "Sound RTS map"
 msgid "Workshop"
 msgstr ""
 
-#: __app.rb:3073
+#: __app.rb:3078
 msgid "Would you like to download the optional game soundtracks (about 84 MB)?"
 msgstr ""
 
@@ -42124,6 +42958,10 @@ msgstr ""
 
 #: games/generated/rulebooks/billiards.rb:18
 msgid "X is measured from the left end and Y from the bottom cushion. Zero degrees points right, 90 up, 180 left and 270 down. C switches spoken directions to clock positions: three, twelve, nine and six. Pocket numbers run from 1 to 6: lower left, lower middle, lower right, upper left, upper middle, upper right. Carom tables have no pockets."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:82
+msgid "X: Timber."
 msgstr ""
 
 #: lib/game_surfaces/billiards_surface.rb:295
@@ -42186,11 +43024,11 @@ msgstr ""
 msgid "You are already at a table."
 msgstr ""
 
-#: __app.rb:1572 __app.rb:1586 __app.rb:1884 __app.rb:2899 __app.rb:3299
+#: __app.rb:1572 __app.rb:1586 __app.rb:1884 __app.rb:2904 __app.rb:3304
 msgid "You are already at another table."
 msgstr ""
 
-#: __app.rb:2850
+#: __app.rb:2855
 msgid "You are already at this table."
 msgstr ""
 
@@ -42547,6 +43385,12 @@ msgstr ""
 msgid "You command a settlement in real time. In a skirmish, defeat the other sides by destroying their last units and buildings. You start at your town hall with workers. The map cursor is not your army: use the arrows to explore and press Space to hear what is in a sector. Ground you have not scouted does not reveal the enemy."
 msgstr ""
 
+#: lib/sound_rts/playfield.rb:977
+msgid "You control %{count} unit"
+msgid_plural "You control %{count} units"
+msgstr[0] ""
+msgstr[1] ""
+
 #: lib/sound_rts/playfield.rb:860
 msgid "You control: %{units}"
 msgstr ""
@@ -42739,7 +43583,7 @@ msgstr ""
 msgid "You have no tournaments in this view."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:393
+#: lib/sound_rts/playfield.rb:402
 msgid "You have no units here."
 msgstr ""
 
@@ -42782,7 +43626,7 @@ msgstr ""
 msgid "You hold your cards in your hand and choose which one to play. The cards in your hand are always listed from the lowest to the highest, with the joker last. The cards you win go to a separate pile."
 msgstr ""
 
-#: __app.rb:3009
+#: __app.rb:3014
 msgid "You joined %{player}'s room."
 msgstr ""
 
@@ -43046,11 +43890,11 @@ msgstr ""
 msgid "You will not be able to earn any more bonuses in this game."
 msgstr ""
 
-#: __app.rb:2551
+#: __app.rb:2556
 msgid "You will observe the next game."
 msgstr ""
 
-#: __app.rb:2551
+#: __app.rb:2556
 msgid "You will play in the next game."
 msgstr ""
 
@@ -43269,7 +44113,7 @@ msgstr ""
 msgid "Your flower and season follow your seat wind, not the round wind. Number 1 is East, 2 South, 3 West, 4 North. A complete family replaces its own-tile bonus; the two families score separately."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:237
+#: lib/sound_rts/playfield.rb:248
 msgid "Your force starts at %{place}."
 msgstr ""
 
@@ -43506,7 +44350,7 @@ msgstr ""
 msgid "Your power: you may swap your hand with your pile with C."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:970
+#: lib/sound_rts/playfield.rb:1121
 msgid "Your previous orders are still being sent."
 msgstr ""
 
@@ -43586,6 +44430,18 @@ msgstr ""
 msgid "Your train and the trains you share"
 msgstr ""
 
+#: lib/sound_rts/playfield.rb:750
+msgid "Your troops: attack at %{place}"
+msgstr ""
+
+#: lib/sound_rts/playfield.rb:749
+msgid "Your troops: melee at %{place}"
+msgstr ""
+
+#: lib/sound_rts/playfield.rb:748
+msgid "Your troops: ranged attack at %{place}"
+msgstr ""
+
 #: games/generated/rulebooks/balut.rb:9 games/generated/rulebooks/duck_racing.rb:13 games/generated/rulebooks/kosciane.rb:11 games/generated/rulebooks/scopa.rb:11
 msgid "Your turn"
 msgstr ""
@@ -43597,7 +44453,7 @@ msgstr ""
 msgid "Your turn. Press B to make your bid."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:803
+#: lib/sound_rts/playfield.rb:917
 msgid "Your units: %{units}"
 msgstr ""
 
@@ -43654,6 +44510,10 @@ msgid "Z and Shift+Z visit playable physical tiles. Only a single tile with a si
 msgstr ""
 
 msgid "Z and Shift+Z visit the next or previous card that can legally be played. With only one unambiguous playable card, the shortcut can play it. It follows the hand's display order, not a strategic recommendation."
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:81
+msgid "Z: Gold."
 msgstr ""
 
 #: games/generated/rulebooks/scrabble.rb:32
@@ -43743,7 +44603,7 @@ msgstr ""
 msgid "Zero tokens does not itself eliminate you. You drop out only when a later penalty costs more than you can pay. If you have one token and lose one, you stay; if you must then pay another, you are out. The last active player wins the game."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:735
+#: lib/sound_rts/playfield.rb:820
 msgctxt "Sound RTS map"
 msgid "Zombie"
 msgstr ""
@@ -43762,6 +44622,10 @@ msgid "Zonă Pietonală"
 msgstr ""
 
 msgid "Zürich airport"
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:43
+msgid "\\: Take control of the indicated unit."
 msgstr ""
 
 #: games/generated/rulebooks/yahtzee.rb:49
@@ -43808,6 +44672,11 @@ msgstr ""
 msgid "ace"
 msgstr ""
 
+#: lib/sound_rts/playfield.rb:869
+msgctxt "Sound RTS group"
+msgid "air transports"
+msgstr ""
+
 #: games/poker.rb:443 lib/blackjack_auction.rb:51
 msgid "all in"
 msgstr ""
@@ -43837,6 +44706,11 @@ msgstr ""
 
 #: lib/mania_pisania/word_prompt.rb:29
 msgid "apostrophe"
+msgstr ""
+
+#: lib/sound_rts/playfield.rb:866
+msgctxt "Sound RTS group"
+msgid "archers"
 msgstr ""
 
 #: games/monopoly/presentation.rb:118 games/monopoly/presentation.rb:89
@@ -43889,6 +44763,11 @@ msgstr ""
 
 #: games/ludo.rb:763
 msgid "base"
+msgstr ""
+
+#: lib/sound_rts/playfield.rb:877
+msgctxt "Sound RTS group"
+msgid "battleships"
 msgstr ""
 
 #: games/biblios.rb:314
@@ -44117,6 +44996,11 @@ msgstr ""
 msgid "cash: %{amount}"
 msgstr ""
 
+#: lib/sound_rts/playfield.rb:868
+msgctxt "Sound RTS group"
+msgid "catapults"
+msgstr ""
+
 #: games/makao.rb:373
 msgid "catch missing Makao"
 msgstr ""
@@ -44273,6 +45157,11 @@ msgstr ""
 msgid "custom rules; four pawns per player"
 msgstr ""
 
+#: lib/sound_rts/playfield.rb:879
+msgctxt "Sound RTS group"
+msgid "dark archers"
+msgstr ""
+
 #: games/monopoly/presentation.rb:329
 msgid "dark blue group"
 msgstr ""
@@ -44295,6 +45184,11 @@ msgstr ""
 
 #: games/duck_racing_support/presentation.rb:245
 msgid "describe the selected card"
+msgstr ""
+
+#: lib/sound_rts/playfield.rb:876
+msgctxt "Sound RTS group"
+msgid "destroyers"
 msgstr ""
 
 #: games/base.rb:711 games/bouillabaisse.rb:214 games/bridge/presentation.rb:273 games/card_game.rb:62 games/french_tarot_support/french_tarot_table.rb:126 games/french_tarot_support/french_tarot_table.rb:290 games/french_tarot_support/french_tarot_table.rb:467 games/hearts_support/hearts_table.rb:98
@@ -44357,6 +45251,11 @@ msgstr[1] ""
 
 #: lib/game_surfaces/word_board.rb:198
 msgid "draft"
+msgstr ""
+
+#: lib/sound_rts/playfield.rb:871
+msgctxt "Sound RTS group"
+msgid "dragons"
 msgstr ""
 
 #: games/checkers.rb:220
@@ -44540,7 +45439,7 @@ msgstr ""
 msgid "game finished"
 msgstr ""
 
-#: __app.rb:3670
+#: __app.rb:3675
 msgid "game in progress"
 msgstr ""
 
@@ -44594,6 +45493,11 @@ msgstr ""
 
 #: games/krowa_support/leaderboards.rb:304 games/krowa_support/presentation.rb:128
 msgid "guessed"
+msgstr ""
+
+#: lib/sound_rts/playfield.rb:870
+msgctxt "Sound RTS group"
+msgid "gunships"
 msgstr ""
 
 #: games/mahjong_support/fan_announcements.rb:13 games/mahjong_support/score_breakdown.rb:39
@@ -44680,6 +45584,11 @@ msgstr ""
 
 #: games/spades.rb:361
 msgid "individual play"
+msgstr ""
+
+#: lib/sound_rts/playfield.rb:865
+msgctxt "Sound RTS group"
+msgid "infantry"
 msgstr ""
 
 #: lib/mania_pisania/word_prompt.rb:37
@@ -44817,6 +45726,11 @@ msgstr[1] ""
 msgid "magenta group"
 msgstr ""
 
+#: lib/sound_rts/playfield.rb:872
+msgctxt "Sound RTS group"
+msgid "mages"
+msgstr ""
+
 #: games/poker.rb:927
 msgid "main pot"
 msgstr ""
@@ -44877,6 +45791,11 @@ msgid "mortgaged"
 msgstr ""
 
 msgid "navigate the board"
+msgstr ""
+
+#: lib/sound_rts/playfield.rb:874
+msgctxt "Sound RTS group"
+msgid "necromancers"
 msgstr ""
 
 #: games/bridge/presentation.rb:311
@@ -44982,7 +45901,7 @@ msgstr ""
 msgid "one pair"
 msgstr ""
 
-#: __app.rb:3670 games/mexican_train.rb:187
+#: __app.rb:3675 games/mexican_train.rb:187
 msgid "open"
 msgstr ""
 
@@ -45004,6 +45923,16 @@ msgstr ""
 
 #: games/monopoly/presentation.rb:325
 msgid "orange group"
+msgstr ""
+
+#: lib/sound_rts/playfield.rb:884
+msgctxt "Sound RTS group"
+msgid "orc warriors"
+msgstr ""
+
+#: lib/sound_rts/playfield.rb:883
+msgctxt "Sound RTS group"
+msgid "orc workers"
 msgstr ""
 
 #: games/poker.rb:444 games/scientific_war.rb:369 games/war.rb:152
@@ -45142,6 +46071,11 @@ msgstr ""
 
 #: games/tile_game.rb:168
 msgid "previous playable tile"
+msgstr ""
+
+#: lib/sound_rts/playfield.rb:873
+msgctxt "Sound RTS group"
+msgid "priests"
 msgstr ""
 
 #: games/blackjack.rb:578
@@ -45793,6 +46727,11 @@ msgstr ""
 msgid "reviewing answers"
 msgstr ""
 
+#: lib/sound_rts/playfield.rb:867
+msgctxt "Sound RTS group"
+msgid "riders"
+msgstr ""
+
 #: games/darts.rb:339 lib/billiards/presentation.rb:47
 msgid "right"
 msgstr ""
@@ -45901,6 +46840,11 @@ msgstr ""
 msgid "side pot %{number}"
 msgstr ""
 
+#: lib/sound_rts/playfield.rb:882
+msgctxt "Sound RTS group"
+msgid "skeletons"
+msgstr ""
+
 #: games/uno.rb:47
 msgid "skip"
 msgstr ""
@@ -45957,6 +46901,11 @@ msgstr ""
 msgid "starting a turn without cards"
 msgstr ""
 
+#: lib/sound_rts/playfield.rb:880
+msgctxt "Sound RTS group"
+msgid "stone golems"
+msgstr ""
+
 #: lib/billiards/presentation.rb:165
 msgid "stops on the table"
 msgstr ""
@@ -45971,6 +46920,11 @@ msgstr ""
 
 #: lib/billiards/match_presentation.rb:134
 msgid "striped balls"
+msgstr ""
+
+#: lib/sound_rts/playfield.rb:878
+msgctxt "Sound RTS group"
+msgid "submarines"
 msgstr ""
 
 #: games/rummy_ui.rb:82
@@ -46124,6 +47078,11 @@ msgstr ""
 
 #: games/ludo.rb:772
 msgid "track %{position}"
+msgstr ""
+
+#: lib/sound_rts/playfield.rb:875
+msgctxt "Sound RTS group"
+msgid "transport boats"
 msgstr ""
 
 #: lib/game_surfaces/word_board.rb:189
@@ -46360,6 +47319,11 @@ msgstr ""
 msgid "without interceptions"
 msgstr ""
 
+#: lib/sound_rts/playfield.rb:864
+msgctxt "Sound RTS group"
+msgid "workers"
+msgstr ""
+
 msgid "write horizontally"
 msgstr ""
 
@@ -46388,6 +47352,11 @@ msgstr ""
 
 #: content/monopoly_boards.rb:44
 msgid "zlotys"
+msgstr ""
+
+#: lib/sound_rts/playfield.rb:881
+msgctxt "Sound RTS group"
+msgid "zombies"
 msgstr ""
 
 msgid "Železnička stanica Novi Sad"

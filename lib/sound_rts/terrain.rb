@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+require_relative 'route_tree'
 
 module GameRoomRTS
   # Immutable geography. Joining two adjacent sectors requires a real passage,
@@ -148,14 +149,19 @@ module GameRoomRTS
       end
     end
 
-    # One reverse breadth-first tree serves a whole army marching to the
-    # same target. No path arrays copied per soldier or unbounded pair cache.
+    # Share a reverse tree; diagonal flight/sailing uses physical length,
+    # not a count that makes a zigzag as cheap as a straight route.
     def routes_to(to, medium,team=nil)
       return unless occupiable?(to, medium)
       key = [to,medium,(@barriers.empty? && @guards.empty? || medium!=:land ? nil : team)]
       if (cached = @routes.delete(key))
         @routes[key] = cached
         return cached
+      end
+      if medium!=:land && @incoming
+        hops,distances=RouteTree.weighted(@size,to,@width,@incoming.fetch(medium)) { |s| occupiable?(s,medium) }
+        @routes.shift if @routes.size>=ROUTE_CACHE
+        return @routes[key]=[hops.freeze,distances.freeze].freeze
       end
       next_hop = Array.new(@size)
       distance=Array.new(@size)

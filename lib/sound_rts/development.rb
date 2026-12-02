@@ -6,7 +6,7 @@ module GameRoomRTS
   # [researcher, gold, timber, ticks]. A technology belongs to its seat and
   # is paid once. Lost laboratories lose unfinished research, not known skills.
   module Development
-    TECH=%i[forge mill stables tower temple crypt].flat_map do |lab|
+    TECH=%i[forge mill stables tower temple crypt shipyard workshop].flat_map do |lab|
       TechTree.for.list(lab,'can_research').map do |k|
         cost,ticks=TechTree.price_and_time(k)
         [k,[lab,cost[0].to_i,cost[1].to_i,ticks].freeze]

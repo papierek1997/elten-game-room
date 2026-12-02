@@ -9,7 +9,8 @@ module GameRoomRTS
   # from the packet. No client supplies its own seat, balance or result.
   class Match
     KINDS = [:contextual, :formation, :train, :train_once, :stop_training, :cancel_training, :rally, :build, :upgrade, :work, :gather,
-      :move, :position, :tend, :hold, :focus_fire, :advance, :waypoint, :patrol, :resume_build, :stop, :research, :cast, :repair, :repair_all, :embark, :load, :load_all, :unload, :resign, :modified, :cancel_job, :block, :mode_defensive, :mode_offensive, :auto_gather, :auto_repair].to_h { |a| [a.to_s.freeze, a] }.freeze
+      :move, :position, :tend, :hold, :focus_fire, :advance, :waypoint, :patrol, :resume_build, :stop, :research, :cast, :repair, :repair_all, :embark, :load, :load_all, :unload, :resign, :modified, :cancel_job, :block, :mode_defensive, :mode_offensive, :auto_gather, :auto_repair,
+      :pause_research,:resume_research,:pause_upgrade,:resume_upgrade,:refit,:cancel_refit,:deck_mode,:deck_assign,:deck_cast,:unload_here,:deliver].to_h { |a| [a.to_s.freeze, a] }.freeze
     UNIT_KEYS = Training::UNITS.keys.to_h { |a| [a.to_s.freeze, a] }.freeze
     BUILDING_KEYS = World::BUILDINGS.keys.to_h { |a| [a.to_s.freeze, a] }.freeze
     TECH_KEYS = Development::TECH.keys.to_h { |a| [a.to_s.freeze,a] }.freeze
@@ -45,6 +46,7 @@ module GameRoomRTS
       raise ArgumentError, 'duplicate seat' unless @seat.size == accounts.size
       @world = world
       @last = Array.new(accounts.size)
+      @confirmations=Array.new(accounts.size) { [] }
     end
 
     def receive(sender, body)
@@ -69,8 +71,19 @@ module GameRoomRTS
       end
       result = @world.command(seat, n, kind, ids, target)
       reply = [n, result.to_s]
-      @last[seat] = reply.freeze unless [:duplicate, :gap, :sequence].include?(result)
+      unless [:duplicate, :gap, :sequence].include?(result)
+        @last[seat]=reply.freeze
+        @confirmations[seat]=result==:ok ? @world.order_confirmation(seat) : []
+      end
       reply.dup
+    end
+    def order_confirmation(sender,sequence)
+      seat=@seat[sender.to_s.downcase]
+      seat && @last[seat]&.first==sequence ? @confirmations[seat] : []
+    end
+    def order_receipt(sender,body)
+      result=receive(sender,body)
+      result+[order_confirmation(sender,result.first)]
     end
     def decode_argument(kind,target)
       case kind
@@ -80,8 +93,9 @@ module GameRoomRTS
       when :upgrade then target=UNIT_KEYS[target] || BUILDING_KEYS[target]
       when :focus_fire
         target=[target[0],UNIT_KEYS[target[1]] || BUILDING_KEYS[target[1]],*target.drop(2)] if target.is_a?(Array) && target.size.between?(2,3)
-      when :research then target = TECH_KEYS[target]
-      when :cast
+      when :research,:refit then target = TECH_KEYS[target]
+      when :deck_mode then target=FleetRules::MODES.find { |v| v.to_s==target }
+      when :cast,:deck_cast
         if target.is_a?(Array) && target.one?
           target=[SPELL_KEYS[target.first]]
         elsif target.is_a?(Array) && target.size.between?(2,4)
@@ -111,14 +125,16 @@ module GameRoomRTS
       view={ 'economy' => @world.summary(seat), 'sector' => sector, 'visibility' => data[:visibility],
         'terrain' => data[:terrain], 'ground'=>data[:ground], 'water'=>data[:water], 'air'=>data[:air], 'high'=>data[:high], 'resources' => data[:deposits], 'rows' => rows.slice(page * PER_PAGE, PER_PAGE) || [],
         'objects'=>objects.slice(page*PER_PAGE,PER_PAGE) || [],'memory'=>remembered.slice(page*PER_PAGE,PER_PAGE) || [],
-        'page' => page, 'last' => last,'counts_last'=>[(rows.size-1).div(PER_PAGE),0].max, 'receipt' => @last[seat]&.dup,
+        'page' => page, 'last' => last,'counts_last'=>[(rows.size-1).div(PER_PAGE),0].max, 'receipt' => (@last[seat] && @last[seat]+[@confirmations[seat]]),
         'build' => page==0 ? @world.build_choices(seat,sector) : [] }
       if page.zero?
+        @world.audio_listener(seat,listener || sector)
         view['water_edges']=data[:water_edges] unless Array(data[:water_edges]).empty?
+        view['shores']=data[:shores] unless Array(data[:shores]).empty?
         view['marks']=@world.terrain_marks(seat,sector) if data[:visibility]==:visible
         view['ambient']=@world.ambient_sources(seat,listener || sector,point)
         view['plots']=data[:plots]
-        view['wall_exits']=data[:wall_exits] if Array(view['build']).any? { |k| %i[wall gate].include?(k) }
+        view['wall_exits']=data[:wall_exits] if Array(view['build']).any? { |k| %i[earthwork wall gate].include?(k) }
         view['exits']=data[:exits]&.map { |s,k,open| [s,k.to_s,open ? 1 : 0] }
       end
       view
@@ -158,7 +174,7 @@ module GameRoomRTS
         # never has to reconstruct a sentence from dozens of individual hits.
         notes=world.take_events(seat).select { |_,kind,_,value,_|
           Alerts.report?(kind,value) }
-        {'tick'=>world.tick,'notes'=>notes.last(12)}
+        {'tick'=>world.tick,'notes'=>notes.last(Alerts::ALL_KEEP)}
       end
     end
 

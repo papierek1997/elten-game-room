@@ -112,8 +112,9 @@ module GameRoomRTS
             by=origin_y<y0 ? y0-origin_y : (origin_y>y1 ? origin_y-y1 : 0)
             next if bx*bx+by*by > far*far
           end
-          next if melee && !same && !(map.crossing(s,other) && map.passable?(s,other,@teams[u.seat]))
+          closed=melee && !same && !(map.crossing(s,other) && map.passable?(s,other,@teams[u.seat]))
           positions.each do |xx,yy,height,power,id,v|
+            next if closed && !barrier_facing?(v,s)
             break if power<vp
             dx=xx-origin_x; dy=yy-origin_y; dist=dx*dx+dy*dy
             max=ballistic && h>height ? (reach+@extra_reach[h-height])**2 : flat
@@ -138,7 +139,7 @@ module GameRoomRTS
       walk_to(u,(x+dx).clamp(0,100)*101+(y+dy).clamp(0,100))
     end
 
-    def shot_hits?(platform,weapon,v)
+    def shot_hits?(platform,weapon,v,passenger:false)
       return true if weapon.max<@two_metres
       chance=100
       if World::TROOPS[v.kind]&.last!=:air && map.height_at(platform.sector)<map.height_at(v.sector) &&
@@ -146,6 +147,7 @@ module GameRoomRTS
         chance=50
       end
       chance=chance*(100-map.cover(v.sector,World::TROOPS[v.kind]&.last))/100
+      chance*=platform_accuracy(platform,passenger:passenger)
       chance==100 || @shot_random.rand(100)<chance
     end
     def retreats?(u,weight)
@@ -165,16 +167,18 @@ module GameRoomRTS
       true
     end
     def combat
-      lists={}; solutions={}; harm=Hash.new(0); dealers={}; approaches=[]; splashes={}; weight={}
+      exchanges={}
+      lists={}; solutions={}; harm=Hash.new(0); dealers={}; approaches=[]; splashes={}; weight={}; attacks=Hash.new(0); outgoing=Hash.new(0)
       @entities.each_value do |u|
         weapon=@weapons[u.kind]
-        next unless weapon && !u.unfinished && !@upgrades.key?(u.id) && @tick>=u.attack_at
+        next unless weapon && !u.unfinished && !@upgrades.key?(u.id) && !@refits.dig(u.id,:active) && !@panic.key?(u.id) && @tick>=u.attack_at
         # A forced non-combat assignment takes precedence over opportunistic
         # fighting. Explicit attack and hold orders still need their weapons.
         next if u.order && @imperative_orders[u.id].equal?(u.order) &&
           !%i[advance patrol focus_fire hold].include?(u.order.first)
         platform=u.aboard ? @entities[u.aboard] : u
         next unless platform
+        next if u.aboard && !passenger_can_fire?(u,platform)
         next if u.aboard && weapon.max<@two_metres && World::TROOPS[platform.kind]&.last==:air
         focus=u.order&.first==:focus_fire ? u.order : nil
         near=contacts(@teams[u.seat],u.seat,platform.sector,weapon.air,lists,focus)
@@ -189,6 +193,7 @@ module GameRoomRTS
           end
           next
         end
+        outgoing[[u.seat,victim.sector]] |= weapon.max<@two_metres ? 1 : 2
         if (u.kind==:zombie || u.kind==:skeleton) && (u.attack_at.zero? || @tick>u.attack_at)
           activity(platform.sector,:undead_attack,platform.plot,source:u)
         end
@@ -208,13 +213,18 @@ module GameRoomRTS
           [victim]
         end
         struck.each do |v|
-          defence=@known[v.seat]; bonuses=@bonuses.fetch(v.kind)
-          damage=power-@armor.fetch(v.kind)-(defence[:mail] ? bonuses[2] : 0)-(defence[:leathers] ? bonuses[3] : 0)
-          unless shot_hits?(platform,weapon,v)
+          exchanges[[u.seat,platform.sector,v.seat,v.sector]]=true
+          record_incoming(u,v,weapon)
+          # A shot in range is an attack even when it misses or the hull
+          # absorbs it. Keep the same incident alive through inaccurate fire.
+          attacks[[v.seat,v.sector]] |= weapon.max<@two_metres ? 1 : 2
+          damage=hit_damage(u,v,power)
+          unless shot_hits?(platform,weapon,v,passenger:!!u.aboard)
             activity(v.sector,:miss,v.plot,source:v)
             next
           end
-          harm[v.id]+=[@minimum_hit,damage].max
+          harm[v.id]+=damage
+          ignite(u,v)
           dealers[v.id]=u.seat if harm[v.id]>=v.hp && !dealers.key?(v.id)
           impact=weapon.impact
           impact=:steel_hit if impact==:melee && atk[:steel]
@@ -225,18 +235,33 @@ module GameRoomRTS
         u.engaged_until=u.attack_at=@tick+weapon.period
       end
       approaches.each { |u,p| approach_contact(u,p) }
+      report_combat_activity(exchanges,attacks,outgoing)
       harm.each do |id,damage|
         u=@entities[id]; next unless u # a lost transport can also lose its passengers
         u.hp-=damage
-        if World::TROOPS.key?(u.kind) && @army_alerts[u.seat].fetch(u.sector,-48)<=@tick-48
-          @army_alerts[u.seat][u.sector]=@tick
-          record_sound(u.seat,[u.sector,:attack_alert,u.plot])
-        end
         if u.hp<=0
           kill(u,killer:dealers[id])
-        elsif (stats=World::BUILDINGS[u.kind])
-          notice(u.seat,:under_attack,u.sector,u.kind,u.plot) if u.hp+damage==stats[3] || @tick%80==0
         end
+      end
+    end
+
+    def report_combat_activity(exchanges,attacks,outgoing)
+      exchanges.each_key { |exchange| record_sector_exchange(*exchange) }
+      combat_incidents(attacks,@army_alerts,:attack)
+      @offensive_alerts ||= Array.new(@seats) { {} }
+      combat_incidents(outgoing,@offensive_alerts,:offensive)
+    end
+
+    def combat_incidents(attacks,history,kind)
+      attacks.each do |(seat,sector),mode|
+        previous=history[seat][sector]
+        fresh=!previous || @tick-previous[0]>32
+        combined=fresh ? mode : previous[1] | mode
+        history[seat][sector]=[@tick,combined]
+        # A continuous fight is one incident, not another alarm every eight
+        # seconds. A new weapon class can update it once to a mixed fight.
+        next unless fresh || combined!=previous[1]
+        notice(seat,kind,sector,{1=>:melee,2=>:ranged,3=>:mixed}.fetch(combined))
       end
     end
   end

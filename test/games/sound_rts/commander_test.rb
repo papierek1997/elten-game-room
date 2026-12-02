@@ -1,6 +1,7 @@
 require_relative '../../../lib/sound_rts/commander'
 require_relative '../../../lib/sound_rts/scenarios'
 require_relative '../../support/assertions'
+require_relative '../../support/elten_array_shuffle'
 include GameRoomTest::Assertions
 configs = [[:crossroads, 17], [:riverlands, 61], [:highlands, 104]]
 configs.each do |name, seed|

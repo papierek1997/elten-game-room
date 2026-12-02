@@ -9,7 +9,7 @@ module GameRoomRTS
   module MapTabRouting
     # The native quick action dispatcher runs before Form#update. Let only
     # the map's own handler run its F keys; global bindings return in chat.
-    MAP_FUNCTION_KEYS=[1,-1,2,3,4,-4,5,6,7,8,9,10,11,15,-15].freeze
+    MAP_FUNCTION_KEYS=[1,-1,2,3,4,-4,7,8,9,10,11,15,-15].freeze
     MAP_KEY_HANDLED=GameRoomUI::HotkeyAction.new(-> {}).freeze
     def game_room_hotkey_action(key)
       return MAP_KEY_HANDLED if key==4 && !game_room_background_help? && fields.any? { |f| f.is_a?(MapGrid) }
@@ -94,43 +94,7 @@ module GameRoomRTS
         bind.call(key,action);bind.call([key,:shift],reverse);tip.call(keys,description)
       }
       single=->(key,action,keys,description){bind.call(key,action);tip.call(keys,description)}
-      pair.call(:tab,:next_object,:previous_object,'Tab / Shift+Tab',_('Browse objects in this sector'))
-      bind.call([:tab,:control],:useful_target);bind.call([:tab,:control,:shift],:previous_useful)
-      tip.call('Ctrl+Tab / Ctrl+Shift+Tab',_('Browse useful targets'))
-      tip.call('F4',_('Switch between the battle map and table controls'))
-      pair.call(:w,:buildings,:previous_building,'W / Shift+W',_('Select a building'))
-      single.call([:w,:control],:all_buildings,'Ctrl+W',_('Include buildings without orders'))
-      single.call([:w,:option],:idle_building,'Alt+W',_('Select an idle building'))
-      pair.call(:e,:worker_one,:worker_prev,'E / Shift+E',_('Select one worker'))
-      single.call([:e,:option],:idle,'Alt+E',_('Next idle worker'))
-      bind.call([:e,:option,:shift],:idle_prev)
-      bind.call(0xDE,:idle)
-      bind.call([0xDE,:control],:all_idle);bind.call([:e,:control,:option],:all_idle);bind.call([:d,:control,:option],:all_idle)
-      tip.call("Ctrl+Alt+E / Ctrl+Alt+D / Ctrl+'",_('Select all idle workers'))
-      tip.call("'",_('Next idle worker'))
-      pair.call(:q,:local_one,:local_prev,'Q / Shift+Q',_('Select one unit here'))
-      bind.call([:q,:control],:any_one);bind.call([:q,:control,:shift],:any_prev)
-      tip.call('Ctrl+Q / Ctrl+Shift+Q',_('Select one unit anywhere'))
-      single.call(0xDC,:command_object,'\\',_('Take control of the indicated unit'))
-      single.call(:d,:local_workers,'D',_('Select workers in this sector'))
-      single.call([:d,:option],:local_idle,'Alt+D',_('Select idle workers in this sector'))
-      bind.call([:d,:control],:all_workers);bind.call([:e,:control],:all_workers)
-      tip.call('Ctrl+D / Ctrl+E',_('Select all workers'))
-      single.call(:s,:local_troops,'S',_('Select troops in this sector'))
-      single.call([:s,:shift],:local_all,'Shift+S',_('Select workers and troops here'))
-      bind.call([:s,:option],:local_all);bind.call([:s,:control],:all_troops)
-      bind.call([:s,:control,:shift],:all_mobile);bind.call([:s,:control,:option],:all_mobile)
-      tip.call('Ctrl+S',_('Select all troops'))
-      tip.call('Ctrl+Shift+S / Ctrl+Alt+S',_('Select all workers and troops'))
-      types=%i[r t y u i o p]
-      local=[:f,:g,:h,:j,:k,:l,0xBA]
-      types.each_with_index do |key,i|
-        bind.call(key,:"one_type#{i}");bind.call([key,:shift],:"prev_type#{i}");bind.call(local[i],:"local_type#{i}")
-        bind.call([key,:control],:"global_type#{i}");bind.call([local[i],:control],:"global_type#{i}")
-      end
-      tip.call('R T Y U I O P',_('Select one soldier by type; Shift goes back'))
-      tip.call('F G H J K L ;',_('Select all local units of the corresponding type'))
-      tip.call('Ctrl+R T Y U I O P / Ctrl+F G H J K L ;',_('Select that unit type across the map'))
+      bind_selection_keys(bind, tip, single, pair)
       pair.call(:a,:next_order,:prev_order,'A / Shift+A',_('Browse orders for the selection'))
       bind.call([:a,:control],:next_unavailable);bind.call([:a,:control,:shift],:prev_unavailable)
       tip.call('Ctrl+A / Ctrl+Shift+A',_('Browse unavailable orders'))
@@ -170,7 +134,7 @@ module GameRoomRTS
       tip.call('Ctrl',_('Examine the indicated object or sector'))
       single.call(:f8,:zoom,'F8',_('Explore inside the sector'))
       single.call(:f9,:objective,'F9',_('Current objective'))
-      single.call(:f5,:older_alert,'F5',_('Previous alert'));single.call(:f6,:newer_alert,'F6',_('Next alert'))
+      bind_event_channel_keys(single)
       @landmarks=[
         [:page_down,:page_up,:scouted,'Page Down / Page Up',_('Visible sectors')],
         [[:page_down,:shift],[:page_up,:shift],:resources,'Shift+Page Down / Page Up',_('Known deposits')],
@@ -193,6 +157,53 @@ module GameRoomRTS
       tip.call('Shift+6–9',_('Add the selection to a group'))
       tip.call('Ctrl+arrows / Ctrl+Shift+arrows',_('Explore across blocked passages without moving units'))
       [_('Arrows: explore one sector.'), _('Shift+arrows: move the map cursor five sectors.'), *tips].each { |s| @grid.add_tip(s) }
+    end
+
+    def bind_selection_keys(bind, tip, single, pair)
+      pair.call(:tab,:next_object,:previous_object,'Tab / Shift+Tab',_('Browse objects in this sector'))
+      bind.call([:tab,:control],:useful_target);bind.call([:tab,:control,:shift],:previous_useful)
+      tip.call('Ctrl+Tab / Ctrl+Shift+Tab',_('Browse useful targets'))
+      tip.call('F4',_('Switch between the battle map and table controls'))
+      pair.call(:w,:buildings,:previous_building,'W / Shift+W',_('Select a building'))
+      single.call([:w,:control],:all_buildings,'Ctrl+W',_('Include buildings without orders'))
+      single.call([:w,:option],:idle_building,'Alt+W',_('Select an idle building'))
+      pair.call(:e,:worker_one,:worker_prev,'E / Shift+E',_('Select one worker'))
+      single.call([:e,:option],:idle,'Alt+E',_('Next idle worker'))
+      bind.call([:e,:option,:shift],:idle_prev)
+      bind.call(0xDE,:idle)
+      bind.call([0xDE,:control],:all_idle);bind.call([:e,:control,:option],:all_idle);bind.call([:d,:control,:option],:all_idle)
+      tip.call("Ctrl+Alt+E / Ctrl+Alt+D / Ctrl+'",_('Select all idle workers'))
+      tip.call("'",_('Next idle worker'))
+      pair.call(:q,:local_one,:local_prev,'Q / Shift+Q',_('Select one unit here'))
+      bind.call([:q,:control],:any_one);bind.call([:q,:control,:shift],:any_prev)
+      tip.call('Ctrl+Q / Ctrl+Shift+Q',_('Select one unit anywhere'))
+      single.call(0xDC,:command_object,'\\',_('Take control of the indicated unit'))
+      single.call(:d,:local_workers,'D',_('Select workers in this sector'))
+      single.call([:d,:option],:local_idle,'Alt+D',_('Select idle workers in this sector'))
+      bind.call([:d,:control],:all_workers);bind.call([:e,:control],:all_workers)
+      tip.call('Ctrl+D / Ctrl+E',_('Select all workers'))
+      single.call(:s,:local_troops,'S',_('Select troops in this sector'))
+      single.call([:s,:shift],:local_all,'Shift+S',_('Select workers and troops here'))
+      bind.call([:s,:option],:local_all);bind.call([:s,:control],:all_troops)
+      bind.call([:s,:control,:shift],:all_mobile);bind.call([:s,:control,:option],:all_mobile)
+      tip.call('Ctrl+S',_('Select all troops'))
+      tip.call('Ctrl+Shift+S / Ctrl+Alt+S',_('Select all workers and troops'))
+      types=%i[r t y u i o p]
+      local=[:f,:g,:h,:j,:k,:l,0xBA]
+      types.each_with_index do |key,i|
+        bind.call(key,:"one_type#{i}");bind.call([key,:shift],:"prev_type#{i}");bind.call(local[i],:"local_type#{i}")
+        bind.call([key,:control],:"global_type#{i}");bind.call([local[i],:control],:"global_type#{i}")
+      end
+      tip.call('R T Y U I O P',_('Select one soldier by type; Shift goes back'))
+      tip.call('F G H J K L ;',_('Select all local units of the corresponding type'))
+      tip.call('Ctrl+R T Y U I O P / Ctrl+F G H J K L ;',_('Select that unit type across the map'))
+    end
+
+    def bind_event_channel_keys(single)
+      single.call([0xBD,:control],:older_alert,'Ctrl+-',_('Previous event in this channel'))
+      single.call([0xBB,:control],:newer_alert,'Ctrl+=',_('Next event in this channel'))
+      single.call([0xBD,:control,:shift],:previous_channel,'Ctrl+Shift+-',_('Previous event channel'))
+      single.call([0xBB,:control,:shift],:next_channel,'Ctrl+Shift+=',_('Next event channel'))
     end
   end
 end

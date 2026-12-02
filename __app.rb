@@ -2343,7 +2343,7 @@ class EltenGameRoom < Program
       change_table_game_options(row)
     when :edit_teams
       change_table_teams(row)
-    when :add_bot, :remove_bot
+    when :add_bot, :remove_bot, :bot_difficulty
       change_room_computer(row, action, participant)
     when :observe_next_game, :play_next_game
       change_observer_mode(row, action)
@@ -2515,6 +2515,11 @@ class EltenGameRoom < Program
     )
     return if !available.include?(action)
     return if action == :remove_bot && !GameRoomParticipants.includes?(state.room.bots, participant)
+
+    if state.game.respond_to?(:bot_difficulty_choices) && [:add_bot,:bot_difficulty].include?(action)
+      require_relative 'lib/sound_rts/bot_setup'
+      return GameRoomRTS::BotSetup.change(self,row,state,action,participant)
+    end
 
     previous_bots = state.room.bots.dup
     result = run_network_task(action == :add_bot ? _("Adding computer") : _("Removing computer")) do

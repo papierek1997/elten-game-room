@@ -15,6 +15,15 @@
         },
         {
           "pl": "Aby poddać potyczkę, wybierz „Poddaj się” w menu pola bitwy. Wycofasz tylko własne wojsko; sojusznicy mogą grać dalej."
+        },
+        {
+          "pl": "Alarm wskazuje sektor: „Ostrzał” oznacza atak z broni dystansowej, „Walka” — walkę wręcz, a „Atak” — oba rodzaje jednocześnie. Alarmy z różnych sektorów są odczytywane w odstępach, przy chwilowo przyciszonych dźwiękach gry."
+        },
+        {
+          "pl": "Komputer może skapitulować, gdy nie ma już jednostek i nie może odbudować armii. Jeśli kapitulacja kończy bitwę, ekran końcowy wskazuje ją jako powód zwycięstwa i podaje nazwę gracza, który skapitulował."
+        },
+        {
+          "pl": "Gdy twoja armia odpada, usłyszysz komunikat o porażce, dostępny również w kanałach Wszystko, Walka i Alerty. Pozostali dowódcy walczą dalej. W potyczce na wyniszczenie po odpadnięciu całej twojej drużyny możesz przeglądać pozostałą część bitwy, bez sterowania jej wojskami. Dopóki walczy sojusznik, zachowujesz tylko widok swojej drużyny. Wynik końcowy pojawia się po zakończeniu całej bitwy."
         }
       ]
     },
@@ -28,7 +37,7 @@
           "pl": "E wybiera robotnika, a Alt+E znajduje bezczynnego. Jeśli w sektorze jest odpowiedni magazyn, wolni robotnicy sami zbierają surowce. Aby wybrać konkretne złoże, wskaż je Tabulatorem i naciśnij Backspace. Robotnik może odnieść ładunek do magazynu sojusznika, ale surowce nadal trafiają do ciebie. Może też naprawiać uszkodzone budynki i maszyny."
         },
         {
-          "pl": "Wybierz jednego lub kilku robotników, a następnie budynek i wolne miejsce pod budowę. Robotnicy pracują razem na jednym placu. Stocznia wymaga brzegu, a mur lub brama – przejścia. Gdy anulujesz budowę, odzyskasz wydane surowce. Gospodarstwo zapewnia osiem miejsc dla jednostek, a ratusz jedno. Ratusz leczy też pobliskie żywe jednostki."
+          "pl": "Wybierz jednego lub kilku robotników, a następnie budynek i wolne miejsce pod budowę. Robotnicy pracują razem na jednym placu. Stocznia wymaga brzegu, a wał ziemny lub brama – przejścia. Gdy anulujesz budowę, odzyskasz wydane surowce. Gospodarstwo zapewnia osiem miejsc dla jednostek, a ratusz jedno. Ratusz leczy też pobliskie żywe jednostki."
         }
       ]
     },
@@ -52,6 +61,12 @@
         },
         {
           "pl": "Wybierz transportowiec, żeby zabrać jednego pasażera lub cały oddział z sektora. Statek zabiera i wysadza pasażerów tylko na sąsiednim, niskim brzegu. Sterowiec może przylecieć po oddział, a do wieży wejdą tylko jednostki z jej sektora."
+        },
+        {
+          "pl": "Rozkazy rekrutacji, badań i ulepszania podają koszt. Przeglądanie budynku Tabulatorem nie zmienia jednostek, którymi sterujesz. Odczyt rekrutacji zlicza wszystkie zamówione jednostki, łącznie z obecnie szkoloną. Gdy kolejka zawiera różne typy, na końcu usłyszysz, który jest rekrutowany teraz. Budynek informuje też, czy ulepszanie trwa, czy jest wstrzymane. Procent ukończenia ulepszenia sprawdzisz pod V, razem ze zdrowiem."
+        },
+        {
+          "pl": "Przy zablokowanej budowie, rekrutacji, badaniu lub ulepszeniu opis rozkazu podaje najpierw wymagane budowle i badania, a potem koszt w surowcach."
         }
       ]
     },
@@ -62,10 +77,134 @@
       },
       "paragraphs": [
         {
-          "pl": "Przy tworzeniu stołu wybierasz tempo gry: dwukrotnie wolniejsze, normalne, dwukrotnie lub czterokrotnie szybsze. Jest wspólne dla wszystkich. W potyczce wybierasz też mapę, drużyny i poziom trudności. Przy normalnym tempie łatwy bot wyruszy na pierwszą wyprawę najwcześniej po czterech minutach, normalny po dwóch minutach, a trudny po 45 sekundach. Każdy może od początku bronić swojej osady."
+          "pl": "Przy tworzeniu stołu wybierasz tempo gry: dwukrotnie wolniejsze, normalne, dwukrotnie lub czterokrotnie szybsze. Jest wspólne dla wszystkich. W potyczce wybierasz też mapę i drużyny."
+        },
+        {
+          "pl": "Ctrl+O dodaje komputer i pozwala wybrać jego poziom trudności. Przed bitwą gospodarz może zaznaczyć komputer na liście użytkowników i zmienić jego poziom skrótem Ctrl+Shift+D. Każdy komputer ma własne ustawienie. Przy normalnym tempie łatwy bot wyruszy na pierwszą wyprawę najwcześniej po czterech minutach, normalny po dwóch minutach, a trudny po 45 sekundach. Każdy może od początku bronić swojej osady."
         },
         {
           "pl": "W potyczce drużynowej gospodarz może ustawić nierówne siły, np. dwóch na jednego. Po bitwie sprawdzisz straty i produkcję każdej armii. Żeby zapisać powtórkę, przejdź do stołu klawiszem F4 i naciśnij Ctrl+Shift+S. W kampanii jednoosobowej możesz też zachować misję, żeby później ją dokończyć. F9 przypomina cel; zwycięstwo odblokowuje kolejną misję."
+        }
+      ]
+    },
+    {
+      "id": "events",
+      "title": {
+        "pl": "Historia zdarzeń"
+      },
+      "paragraphs": [
+        {
+          "pl": "Ctrl+Shift+- i Ctrl+Shift+= przełączają kolejno kanały: Wszystko, Gospodarka, Walka, Alerty. Używaj minusa i znaku równości z głównego rzędu klawiatury. Usłyszysz nazwę kanału bez zmiany położenia na mapie ani sterowanych jednostek."
+        },
+        {
+          "pl": "- Wszystko: zdarzenia ze wszystkich kanałów."
+        },
+        {
+          "pl": "- Gospodarka: ukończone budynki, rekrutacja i badania oraz niewykonane rozkazy z kolejki i brak miejsca na nową jednostkę."
+        },
+        {
+          "pl": "- Walka: ataki na twoje wojska, działania twoich wojsk, straty, zdobyte sektory oraz pokonanie lub kapitulacja przeciwnika."
+        },
+        {
+          "pl": "- Alerty: ataki na twoje wojska, straty, wyczerpanie złóż, pożar i odwrót oraz pokonanie lub kapitulacja przeciwnika. Zablokowana produkcja pozostaje w Gospodarce."
+        },
+        {
+          "pl": "Ctrl+- czyta poprzedni wpis, a Ctrl+= następny. Każdy kanał pamięta miejsce czytania. Na końcu ani początku listy wpis się nie powtarza. Czytanie meldunku przesuwa kursor do jego sektora; komunikaty o porażce, pokonaniu gracza i kapitulacji nie przesuwają mapy. Ważne ostrzeżenia nadal są ogłaszane podczas przeglądania innego kanału. F5 i F6 zachowują regulację głośności Eltena."
+        },
+        {
+          "pl": "Straty z tego samego sektora są łączone w krótkie meldunki, np. „Straty B1, 3 łuczników, 1 mag”. Utrata transportu wymienia pojazd, bez listy pasażerów. Ciągły ostrzał jest jednym zdarzeniem także wtedy, gdy strzały chybiają."
+        },
+        {
+          "pl": "Po walce usłyszysz „obronione”, jeśli przed starciem w sektorze były własne lub sojusznicze jednostki albo budynki, a nie było wykrytych przeciwników. Zajęcie sektora należącego do wroga daje meldunek „zdobyte”. Oba meldunki wymagają 15 sekund bez walki dotyczącej tego sektora, także bez ostrzału przez jego granicę. W sektorze nadal muszą być własne lub sojusznicze wojska, musi on być widoczny i nie może zawierać wykrytych wrogów. Liczymy widoczne jednostki i budowle zniszczone lub przejęte przez twoją drużynę, bez uciekinierów i ukrytych pasażerów. Samo wejście na puste pole nie daje meldunku. Utrata widoczności kończy zliczanie tej walki."
+        },
+        {
+          "pl": "Trzy oddzielne ataki na twoją drużynę w jednym sektorze w ciągu minuty dają meldunek „A2 nękane ciągłymi atakami”, z właściwą nazwą pola, w kanałach Walka i Alerty. Nowy atak wymaga przerwy dłuższej niż osiem sekund; ciągły ostrzał i zmiana broni nie naliczają kolejnego ataku. Przy dalszych nawrotach przypomnienie pada najwyżej raz na 30 sekund. Zastępuje powtarzane meldunki „obronione”, dopóki trzy ataki mieszczą się w ostatniej minucie. Zwykłe ostrzeżenia o atakach nadal działają."
+        }
+      ]
+    },
+    {
+      "id": "fleet_research",
+      "title": {
+        "pl": "Badania i doposażanie"
+      },
+      "paragraphs": [
+        {
+          "pl": "Wybierz budynek i użyj A lub Shift+A, a następnie Enter, aby wstrzymać albo wznowić badanie lub przebudowę. Pauza zachowuje opłacone materiały i postęp, pozwalając rekrutować na dotychczasowym poziomie budynku. Wznowienie wymaga rozkazu: rozpoczęta rekrutacja kończy się najpierw, a potem wraca wstrzymana praca. Opłaceni rekruci czekający w kolejce pozostają w niej i ruszają po zakończeniu prac. Niedokończona praca nie daje nowej technologii ani poziomu budowli."
+        },
+        {
+          "pl": "Wyposażenie statków bada się w stoczni, a transportowców powietrznych w warsztacie. Nowo wyprodukowane uprawnione jednostki otrzymują zbadane wyposażenie w zwykłej cenie. Starsze wymagają osobnego doposażenia. Rozkaz grupowy wysyła potrzebujące go pojazdy do własnego zakładu. Zachowują nazwę i numer."
+        },
+        {
+          "pl": "Stocznia ma dwa miejsca pracy. Produkcja lub badanie zajmuje jedno, pozostawiając drugie do doposażania; bez tych prac można doposażać dwa statki równocześnie. Podczas przeróbki pojazd i pasażerowie nie poruszają się ani nie walczą. Anulowanie przywraca ruch i zwraca koszt niewykonanej części opłaconych prac. Wzmocnione kadłuby wodne zatrzymują zwykłe i wzmocnione strzały; transportowce powietrzne nadal można nimi uszkodzić. Ochrona przeciwpożarowa zmniejsza o połowę obrażenia ognia i czas przygasania."
+        }
+      ]
+    },
+    {
+      "id": "fleet_crew",
+      "title": {
+        "pl": "Pasażerowie i czary"
+      },
+      "paragraphs": [
+        {
+          "pl": "Łódź i transportowiec powietrzny zachowują osiem miejsc transportowych. Pasażerowie nie walczą bez wyposażenia w stanowiska strzeleckie. Wyposażenie daje dwa stanowiska dla łuczników, magów lub nekromantów. Piechota i machiny walczą po wyładunku. Obsada jest automatyczna, ale możesz wskazać strzelców. Zmiana jednego trwa trzy sekundy; drugie stanowisko nadal działa."
+        },
+        {
+          "pl": "Jedno miejsce zajmują m.in. robotnik, piechur i łucznik. Jeździec, mag, kapłan i nekromanta zajmują po dwa, a katapulta cztery. Kanonierka, niszczyciel, pancernik i okręt podwodny mają własną broń, ale nie przewożą żołnierzy. Zniszczenie łodzi lub transportowca powietrznego zabija pozostających w nim pasażerów."
+        },
+        {
+          "pl": "Jeden rozkaz przełącza kolejno obsadę domyślną, tylko łuczników, mieszaną, tylko magiczną i znów domyślną. Mieszana dobiera łucznika oraz użytkownika magii; brakujący rodzaj zastępuje dostępnym. Grupa otrzymuje zapowiedziany tryb, wyznaczony od transportowca z najniższym numerem. Rozkazy przeglądasz A lub Shift+A i potwierdzasz Enterem."
+        },
+        {
+          "pl": "Meteory i Zaraza pojawiają się w rozkazach pojazdu, gdy jest w nim odpowiedni pasażer. Rozkaz rezerwuje jego manę i w razie potrzeby obsadza nim stanowisko. Pojazd zbliża się na zasięg czaru z ostrzałem pasażerów, bez pogoni za wrogiem. Odwrót obronny zachowuje zadanie do czasu zmniejszenia znanego zagrożenia. Czar nie zmienia trybu obsady. Zwykłe ataki magiczne nie zużywają many; ożywianie zmarłych wymaga wyładunku."
+        },
+        {
+          "pl": "Aktywny czar z pojazdu udaje się w 80% prób. Niepowodzenie zużywa manę. Osobny test rozstrzyga celność: niecelny udany czar działa 6–12 metrów od wskazanego punktu. Pasażerowie w powietrzu mają połowę celności z ziemi. Zmasowany ostrzał może obniżyć celność względnie o kolejne 30%, także dla własnej broni pojazdu. Szczegóły zaznaczenia podają Ryzyko niecelności; na konkretny strzał wpływa też teren."
+        },
+        {
+          "pl": "Aby ręcznie wybrać strzelca, zaznacz transportowiec, znajdź „Obsada stanowisk” klawiszami A lub Shift+A i naciśnij Enter. Wybierz stanowisko 1 albo 2, a następnie pasażera. Przy zaznaczeniu kilku transportowców najpierw wybierasz jeden z nich. Escape anuluje wybór. Przełącznik trybu obsady i czary pozostają osobnymi rozkazami."
+        }
+      ]
+    },
+    {
+      "id": "fire_and_earthworks",
+      "title": {
+        "pl": "Strzały, ogień i umocnienia"
+      },
+      "paragraphs": [
+        {
+          "pl": "Fizyczne obrażenia strzał przeciw budowlom wynoszą 20% zwykłej wartości przed pancerzem. Mroczni łucznicy zadają też część magiczną. Strzały zapalające bada się w kuźni po Wzmocnionych strzałach z młyna: 12 złota, 15 drewna, 120 sekund. Badanie od razu obejmuje obecnych i przyszłych zwykłych łuczników, mrocznych łuczników i szkielety z łukami, także w dozwolonych garnizonach i na stanowiskach."
+        },
+        {
+          "pl": "Celne strzały zapalają podatne budowle i pojazdy, ale nie żołnierzy. Ogień ma trzy stopnie i ograniczoną maksymalną siłę. Po ostatnim trafieniu przygasa o stopień co trzy sekundy. Drewniane budowle płoną najłatwiej; mieszane są mniej podatne, a zamek, wieża magów, świątynia i smocze gniazdo mają wysoką odporność. Mury i wały nie płoną. Trzeci stopień pożaru może wywołać panikę pojazdu i próbę odwrotu. Komunikaty o ogniu i odwrocie trafiają do Walki i Alertów."
+        },
+        {
+          "pl": "Nowe umocnienia zaczynają się od wału ziemnego: 3 złota, bez drewna, 30 sekund, 200 zdrowia i dwa miejsca garnizonu. Pusty wał przepuszcza wszystkich wąskim przejściem. Gdy wartę pełni choć jedna jednostka, przechodzą tylko swoi i sojusznicy; przeciwnik musi wał zniszczyć albo ominąć. Wał ulepszasz w mur, następnie we wzmocniony mur. Mur blokuje wszystkich i wymaga osobnej bramy. Do końca przebudowy obowiązują zasady przechodzenia poprzedniego umocnienia. Bramy mogą się palić."
+        },
+        {
+          "pl": "Przed rozpoczęciem ulepszania wału do muru potwierdzasz ostrzeżenie, że mur zablokuje przejście także twoim wojskom. Możesz odmówić bez wydawania surowców."
+        },
+        {
+          "pl": "Wał ziemny wymaga ukończonego ratusza. Ulepszenie wału do muru wymaga warowni, a wzmocniony mur wymaga zamku. Zwykła brama nie wymaga innej budowli; wzmocnienie bramy wymaga ratusza. Ukończony wyższy poziom ratusza spełnia też wymagania niższych poziomów."
+        }
+      ]
+    },
+    {
+      "id": "orders_guards_shores",
+      "title": {
+        "pl": "Rozkazy, warta i brzegi"
+      },
+      "paragraphs": [
+        {
+          "pl": "Potwierdzenie podaje nazwę przyjętej czynności, również przy rozkazie domyślnym. Przy przeglądaniu budynków usłyszysz obsadę posterunków. Obejmij wartę wysyła wskazanych żołnierzy do środka. Obsadź posterunki nakazuje budynkowi przyjąć jednostki, a Obsadź posterunek dotyczy jednej wskazanej jednostki. Zwolnij wartę wyprowadza garnizon."
+        },
+        {
+          "pl": "Brzegi pojawiają się na granicy niskiego lądu i wody, po obu stronach, z kierunkiem i nazwą sąsiedniego pola. Rozkaz domyślny na brzegu kieruje wojska lądowe na stronę lądową, a statki na wodną, bez przekraczania granicy. Załadunek wybiera najbliższe pasujące jednostki, pomija niemieszczące się w pozostałych miejscach, a przy równej odległości wybiera niższy numer jednostki."
+        },
+        {
+          "pl": "Wybierz transport i rozkaz przez A lub Shift+A, a następnie naciśnij Enter. „Desant w miejscu pojazdu” wysadza wojska tam, gdzie pojazd jest teraz. „Desant po dotarciu A7” dostarcza je do wskazanego sektora. Statek podpływa do dostępnego niskiego brzegu; żołnierze wysiadają po stronie lądu."
+        },
+        {
+          "pl": "„Dostarcz i wróć A7” wykonuje jedną dostawę i odsyła pojazd do miejsca, w którym zaczął wykonywać ten rozkaz. Gdy nie wszyscy mieszczą się na lądzie, pozostali wracają na pokładzie; usłyszysz „Brak miejsca na desant A7”. Pojazd nie zabiera sam kolejnego oddziału. Nowy rozkaz zastępuje dostawę lub powrót. Zwykła walka nie zatrzymuje dojazdu na całą potyczkę, lecz pożar i panika mogą utrudnić ruch."
         }
       ]
     },
@@ -76,103 +215,220 @@
       },
       "paragraphs": [
         {
-          "pl": "Strzałki: Przejdź o jeden sektor; z Shiftem o pięć."
+          "pl": "Strzałki: przejdź do sąsiedniego sektora."
         },
         {
-          "pl": "Tab / Shift+Tab: Wskaż następny lub poprzedni obiekt w sektorze."
+          "pl": "Shift+strzałki: przesuń kursor o pięć sektorów."
         },
         {
-          "pl": "Ctrl+Tab / Ctrl+Shift+Tab: Przejdź do następnego lub poprzedniego celu, np. złoża albo przejścia. F4 przełącza między mapą a stołem. Przy stole Tab przechodzi między polami jak zwykle. F7 otwiera czat, a F11 odczytuje graczy bez opuszczania mapy."
+          "pl": "Tab / Shift+Tab: Przeglądaj obiekty w tym sektorze."
         },
         {
-          "pl": "W / Shift+W: Wybierz następny lub poprzedni budynek, któremu można wydać rozkaz. Ctrl+W uwzględnia też budynki bez rozkazów, np. farmy."
+          "pl": "Ctrl+Tab / Ctrl+Shift+Tab: Wskazuj obiekty przydatne robotnikom."
         },
         {
-          "pl": "E / Shift+E: Wybierz następnego lub poprzedniego robotnika. Alt+E lub apostrof znajduje bezczynnego."
+          "pl": "W / Shift+W: Wybierz budynek."
         },
         {
-          "pl": "Q / Shift+Q: Wybierz pojedynczą własną jednostkę lub budynek w tym sektorze."
+          "pl": "Ctrl+W: Uwzględnij budynki bez rozkazów."
         },
         {
-          "pl": "D / S / Shift+S: Wybierz robotników, wojsko albo obie grupy w bieżącym sektorze."
+          "pl": "Alt+W: Wybierz budynek, który nie pracuje."
         },
         {
-          "pl": "R T Y U I O P: Wybierz piechura, łucznika, jeźdźca, machinę oblężniczą, smoka, maga lub statek. Z Shiftem przeglądasz wstecz."
+          "pl": "E / Shift+E: Wybierz jednego robotnika."
         },
         {
-          "pl": "F G H J K L ;: Wybierz w sektorze całą grupę danego rodzaju, w tej samej kolejności."
+          "pl": "Alt+E: Następny wolny robotnik."
         },
         {
-          "pl": "1–5 / Ctrl+1–5: Wybierz wszystkie pasujące jednostki, połowę, jedną trzecią, czwartą lub piątą. Z Ctrl wybierasz je z całej mapy."
+          "pl": "Ctrl+Alt+E / Ctrl+Alt+D / Ctrl+': Wybierz wszystkich bezczynnych robotników."
         },
         {
-          "pl": "0: Zostaw zaznaczoną tylko jedną jednostkę."
+          "pl": "': Następny wolny robotnik."
         },
         {
-          "pl": "6–9: Przywołaj grupę. Ctrl z jej numerem zapisuje grupę, a Shift dodaje do niej zaznaczone jednostki."
+          "pl": "Q / Shift+Q: Wybierz jedną jednostkę w tym sektorze."
         },
         {
-          "pl": "A / Shift+A: Przeglądaj rozkazy w obu kierunkach. Przy niedostępnych usłyszysz wymagania. Ctrl+A i Ctrl+Shift+A przeglądają tylko niedostępne."
+          "pl": "Ctrl+Q / Ctrl+Shift+Q: Wybierz jednostkę z całej mapy."
         },
         {
-          "pl": "Enter: Wydaj wybrany rozkaz. Jeśli nie wybierzesz rozkazu, przejmiesz kontrolę nad własną jednostką wskazaną kursorem."
+          "pl": "Ukośnik odwrotny: Wybierz wskazaną własną jednostkę."
         },
         {
-          "pl": "Shift+Enter: Dodaj wybrany rozkaz po obecnym. Nowy zwykły rozkaz zastępuje kolejkę."
+          "pl": "D: Wybierz robotników w tym sektorze."
         },
         {
-          "pl": "Ctrl+Enter / Ctrl+Shift+Enter: Wydaj rozkaz z pierwszeństwem, a z Shiftem dodaj go do kolejki. Te same modyfikatory z Backspace dotyczą domyślnego rozkazu dla wskazanego obiektu."
+          "pl": "Alt+D: Wybierz bezczynnych robotników w tym sektorze."
         },
         {
-          "pl": "Alt+R ponownie wybiera ostatni rozkaz. Alt+G go powtarza, a Shift+Alt+G dodaje do kolejki. Jeśli rozkaz wymaga celu, wskaż go i naciśnij Enter."
+          "pl": "Ctrl+D / Ctrl+E: Wybierz wszystkich robotników."
         },
         {
-          "pl": "Backspace: Wydaj rozkaz odpowiedni dla wskazanego celu. Robotnik zbiera surowce ze złoża lub naprawia uszkodzony budynek, a żołnierz blokuje przejście. Jeśli nie wskażesz obiektu, jednostki ruszą do kursora. Możesz najpierw wskazać cel, a dopiero potem wybrać jednostki."
+          "pl": "S: Wybierz wojsko w tym sektorze."
         },
         {
-          "pl": "M / Shift+M: Wyślij zaznaczone jednostki do sektora; z Shiftem dodaj punkt trasy."
+          "pl": "Shift+S: Wybierz robotników i wojsko w tym sektorze."
         },
         {
-          "pl": "Spacja: Przenieś odsłuch do wybranej jednostki lub grupy. Sam wybór wojska, budynku czy zapisanej grupy nie przesuwa odsłuchu. V odczytuje zdrowie, a B opisuje pole pod kursorem."
+          "pl": "Ctrl+S: Wybierz całe wojsko."
         },
         {
-          "pl": "Z / X / C: Sprawdź złoto, drewno lub miejsca w mieszkaniach."
+          "pl": "Ctrl+Shift+S / Ctrl+Alt+S: Wybierz wszystkich robotników i całe wojsko."
         },
         {
-          "pl": "Shift+B / Shift+K: Znajdź jednostkę lub budynek albo sprawdź koszty i wymagania."
+          "pl": "R T Y U I O P: Wybierz jednego żołnierza danego rodzaju; z Shiftem przeglądaj wstecz."
         },
         {
-          "pl": "Home / End lub plus i minus na klawiaturze numerycznej zmieniają głośność pola bitwy. Spacja odnajduje zaznaczenie. Shift+Home śledzi jednostkę z północą u góry. Ctrl+Spacja pozwala słuchać z jej perspektywy. Strzałkami w lewo i w prawo obracasz się, a Esc wraca na mapę."
+          "pl": "F G H J K L ;: Wybierz wszystkie jednostki danego rodzaju w sektorze."
         },
         {
-          "pl": "F8 / F9: Zwiedź wnętrze sektora albo przypomnij sobie cel gry."
+          "pl": "Ctrl+R T Y U I O P / Ctrl+F G H J K L ;: Wybierz jednostki tego rodzaju na całej mapie."
         },
         {
-          "pl": "F5 / F6: Odczytaj poprzedni lub następny alarm."
+          "pl": "A / Shift+A: Przeglądaj rozkazy dla zaznaczonych jednostek."
         },
         {
-          "pl": "Page Down / Page Up: Przeglądaj sektory, które teraz widzisz. Z Shiftem przeglądasz znane złoża, z Ctrl widocznych przeciwników, a z Altem nierozpoznane sektory."
+          "pl": "Ctrl+A / Ctrl+Shift+A: Przeglądaj niedostępne rozkazy."
         },
         {
-          "pl": "Ctrl+Q / Ctrl+Shift+Q: Znajdź jednostkę na całej mapie. Ukośnik odwrotny wybiera wskazaną własną jednostkę. Alt+W znajduje budynek, który nie pracuje."
+          "pl": "Enter: Wydaj wybrany rozkaz lub przejmij kontrolę nad wskazaną jednostką."
         },
         {
-          "pl": "Ctrl+E lub Ctrl+D wybiera wszystkich robotników. Alt+D wybiera bezczynnych w tym sektorze, a Ctrl+Alt+D, Ctrl+Alt+E lub Ctrl+apostrof – na całej mapie. Sam apostrof wybiera jednego bezczynnego robotnika. Alt+Shift+E wybiera poprzedniego."
+          "pl": "Shift+Enter: Dodaj wybrany rozkaz do kolejki."
         },
         {
-          "pl": "Ctrl z klawiszami R T Y U I O P lub F G H J K L i średnikiem wybiera wszystkie jednostki danego rodzaju na mapie. Ctrl+S wybiera całe wojsko. Shift+S lub Alt+S wybiera wojsko i robotników w sektorze; dodaj Ctrl, żeby wybrać ich na całej mapie."
+          "pl": "Ctrl+Enter / Ctrl+Shift+Enter: Wydaj rozkaz z pierwszeństwem lub dodaj go do kolejki."
         },
         {
-          "pl": "Alt+A podaje litery dostępnych rozkazów. Naciśnij literę, żeby wybrać rozkaz. Esc anuluje wybór bez wydawania rozkazu. Sam Ctrl przypomina, jaki obiekt lub sektor wskazujesz."
+          "pl": "Backspace: Użyj wskazanego obiektu lub idź do tego sektora."
         },
         {
-          "pl": "Ctrl+strzałki przesuwają kursor przez przeszkody bez poruszania wojska. Dodaj Shift, żeby przejść o pięć sektorów. F3 odczytuje czas bitwy, Ctrl+F3 włącza lub wyłącza sygnał co minutę, a Ctrl+Shift+F3 sygnał każdego kroku symulacji."
+          "pl": "Shift+Backspace: Dodaj do kolejki domyślny rozkaz dla wskazanego obiektu."
         },
         {
-          "pl": "F1 otwiera pomoc dla pola bitwy. F2 lub Shift+F1 czyta poprzednią wskazówkę. F10 lub Ctrl+C otwiera menu mapy. Sam Shift lub Alt przerywa odczyt przeglądanego alarmu."
+          "pl": "Ctrl+Backspace / Ctrl+Shift+Backspace: Wydaj domyślny rozkaz z pierwszeństwem lub dodaj go do kolejki."
         },
         {
-          "pl": "Ctrl+F1: Otwórz zasady gry."
+          "pl": "Alt+R: Wybierz ponownie ostatni rozkaz."
+        },
+        {
+          "pl": "Alt+A: Wybierz rozkaz literą."
+        },
+        {
+          "pl": "Alt+G / Alt+Shift+G: Powtórz rozkaz lub dodaj go do kolejki. Jeśli wymaga celu, wskaż go."
+        },
+        {
+          "pl": "Space: Znajdź i opisz zaznaczone jednostki."
+        },
+        {
+          "pl": "V: Sprawdź zdrowie zaznaczonych jednostek i procent ulepszania pojedynczego budynku."
+        },
+        {
+          "pl": "B: Zbadaj ten sektor."
+        },
+        {
+          "pl": "Shift+B: Znajdź jednostkę lub budynek."
+        },
+        {
+          "pl": "Shift+K: Koszty i wymagania."
+        },
+        {
+          "pl": "Z: Złoto."
+        },
+        {
+          "pl": "X: Drewno."
+        },
+        {
+          "pl": "C: Miejsca w mieszkaniach."
+        },
+        {
+          "pl": "M: Rusz tutaj."
+        },
+        {
+          "pl": "Shift+M: Dodaj ten sektor do trasy."
+        },
+        {
+          "pl": "Home / End / Num+ / Num−: Zmień głośność pola bitwy."
+        },
+        {
+          "pl": "Shift+Home: Śledź wybraną jednostkę."
+        },
+        {
+          "pl": "Ctrl+Space: Słuchaj z perspektywy wybranej jednostki."
+        },
+        {
+          "pl": "Esc: Anuluj wybór rozkazu, tryb widoku lub wskazanie celu."
+        },
+        {
+          "pl": "Ctrl+F3: Włącz lub wyłącz sygnał minutowy."
+        },
+        {
+          "pl": "Ctrl+Shift+F3: Włącz lub wyłącz sygnał każdego kroku symulacji."
+        },
+        {
+          "pl": "F1 / Shift+F1 / F2: Pomoc dotycząca klawiszy."
+        },
+        {
+          "pl": "F10 / Ctrl+C: Otwórz menu pola bitwy."
+        },
+        {
+          "pl": "Ctrl: Opisz wskazany obiekt lub sektor."
+        },
+        {
+          "pl": "F8: Przyjrzyj się sektorowi."
+        },
+        {
+          "pl": "F9: Bieżący cel."
+        },
+        {
+          "pl": "Page Down / Page Up: Widoczne sektory."
+        },
+        {
+          "pl": "Shift+Page Down / Page Up: Znane złoża."
+        },
+        {
+          "pl": "Ctrl+Page Down / Page Up: Widoczni przeciwnicy."
+        },
+        {
+          "pl": "Alt+Page Down / Page Up: Nierozpoznane sektory."
+        },
+        {
+          "pl": "1–5: Wybierz pasujące jednostki w sektorze: wszystkie, połowę, jedną trzecią, czwartą lub piątą."
+        },
+        {
+          "pl": "Ctrl+1–5: Wybierz taką część jednostek z całej mapy."
+        },
+        {
+          "pl": "0: Zostaw zaznaczoną jedną jednostkę."
+        },
+        {
+          "pl": "Ctrl+6–9: Zapamiętaj zaznaczenie jako grupę."
+        },
+        {
+          "pl": "6–9: Wybierz zapamiętaną grupę."
+        },
+        {
+          "pl": "Shift+6–9: Dodaj wybrane jednostki do grupy."
+        },
+        {
+          "pl": "Ctrl+arrows / Ctrl+Shift+arrows: Przesuń kursor przez przeszkody, nie ruszając wojsk."
+        },
+        {
+          "pl": "Ctrl+Shift+D: Zmień poziom trudności komputera zaznaczonego na liście użytkowników przed bitwą; tylko gospodarz."
+        },
+        {
+          "pl": "Ctrl+-: Poprzednie zdarzenie w tym kanale."
+        },
+        {
+          "pl": "Ctrl+=: Następne zdarzenie w tym kanale."
+        },
+        {
+          "pl": "Ctrl+Shift+-: Poprzedni kanał zdarzeń."
+        },
+        {
+          "pl": "Ctrl+Shift+=: Następny kanał zdarzeń."
         }
       ]
     }
@@ -180,7 +436,6 @@
   "option_chapters": {
     "mode": "settings",
     "map": "settings",
-    "difficulty": "settings",
     "team_size": "settings",
     "speed": "settings"
   }

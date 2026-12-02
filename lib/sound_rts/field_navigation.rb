@@ -80,14 +80,30 @@ module GameRoomRTS
       @say.call(plan_details(options[i],unavailable:false))
     end
     def plan_details(plan,unavailable:true)
-      _,kind,(gold,wood,food,stone),required=plan
-      words=[label(kind)+'.',_('Gold: %{gold}. Timber: %{wood}.') % {gold:gold,wood:wood}]
+      _,kind,_,required=plan
+      words=[label(kind)+'.',*plan_cost_details(plan)]
       words.insert(1,_('Not available now.')) if unavailable
-      words << (_('Stone: %{count}.') % {count:stone}) if stone.to_i.positive?
-      words << (_('Housing needed: %{count}.') % {count:food}) if food.to_i.positive?
-      words << (_('Requires: %{items}.') % {items:required.map { |k| label(k) }.join(', ')}) unless required.empty?
+      unless required.empty?
+        requirements=_('Requires: %{items}.') % {items:required.map { |k| label(k) }.join(', ')}
+        words.insert(unavailable ? 2 : words.size,requirements)
+      end
       words << _('Unavailable in this scenario.') if Array(@seat.technologies[:forbidden]).include?(kind)
       words.join(' ')
+    end
+    def plan_cost_details(plan,compact:false)
+      gold,wood,food,stone=plan[2]
+      if compact
+        return [
+          (_('Gold %{count}') % {count:gold} if gold.to_i.positive?),
+          (_('Timber %{count}') % {count:wood} if wood.to_i.positive?),
+          (_('Stone %{count}') % {count:stone} if stone.to_i.positive?),
+          (_('Housing %{count}') % {count:food} if food.to_i.positive?)
+        ].compact
+      end
+      words=[_('Gold: %{gold}. Timber: %{wood}.') % {gold:gold,wood:wood}]
+      words << (_('Stone: %{count}.') % {count:stone}) if stone.to_i.positive?
+      words << (_('Housing needed: %{count}.') % {count:food}) if food.to_i.positive?
+      words
     end
     def map_in_focus?
       !defined?($activecontrols) || $activecontrols.to_a.empty? || $activecontrols.to_a.last.equal?(@grid)
@@ -141,8 +157,8 @@ module GameRoomRTS
       objects.each do |row|
         case row[0]
         when 0
-          _,id,side,kind,point,damaged,site=row
-          txt=[@seat.allied?(side) ? _('Friendly') : _('Enemy'),label(kind),id.to_s]
+          _,id,side,kind,point,damaged,site,number=row
+          txt=[@seat.allied?(side) ? _('Friendly') : _('Enemy'),label(kind),number].compact
           txt<<_('Damaged') if damaged==1
           items<<[[:entity,id,side,kind],txt.join(' ')]
         when 1
@@ -169,27 +185,22 @@ module GameRoomRTS
         next if side==@seat.number || represented[[side,type]]
         items << [[:army,side,type],_('%{side}: %{unit}, %{count}.') % {side:@seat.allied?(side) ? _('Friendly') : _('Enemy'),unit:label(type),count:n}]
       end
-      Array(v[:exits]).each do |to,kind,open|
-        next unless open
-        place=@grid.coordinate_label(to%@seat.width,to/@seat.width)
-        text=if kind==:bridge then _('Bridge to %{place}')
-          elsif [:portal,:teleport].include?(kind) then _('Portal to %{place}')
-          else _('Passage to %{place}') end
-        items << [[:exit,to],text % {place:place}]
-      end
+      append_sector_passages(items,s,v)
       damaged=objects.filter_map { |r| r[1] if r[0]==0 && (r[5]==1 || r[6]==1) }.to_h { |id| [id,true] }
       if useful
         items.select! do |(t,id),_|
           case t
-          when :node,:deposit,:plots,:plot,:exit then true
+          when :node,:deposit,:plots,:plot,:exit,:shore then true
           when :entity then damaged.key?(id)
           when :own
             r=own.fetch(id)
-            r[4] || (World::BUILDINGS.key?(r[1]) || @seat.tree.property(r[1],'is_repairable','0')=='1') &&
-              r[3]<(World::BUILDINGS[r[1]]&.[](3) || World::TROOPS.fetch(r[1]).first)
+            r[4] || @view.repair_target?(r)
           end
         end
       end
+      rank_sector_objects(items, objects, s, damaged, own)
+    end
+    def rank_sector_objects(items, objects, s, damaged, own)
       points=objects.filter_map { |r| [r[1],r[4]] if r[0]==0 }.to_h
       selected=@view.selection.to_h { |r| [r[0],true] } if @immersed
       ex,ey=@soundscape&.listener_point ? Terrain.offset(@soundscape.listener_point) : [0,0.375]
@@ -198,7 +209,7 @@ module GameRoomRTS
         t,a=id
         p=case t
         when :entity then points[a]
-        when :exit
+        when :exit,:shore
           dx=a%@seat.width-s%@seat.width;dy=a/@seat.width-s/@seat.width
           Terrain.point((dx<=>0)*48,(dy<=>0)*48)
         else @seat.target_point(s,id)
@@ -219,18 +230,38 @@ module GameRoomRTS
         elsif t==:entity && damaged[a] || t==:own && (r=own[a]) && (r[4] || World::BUILDINGS.key?(r[1]) && r[3]<World::BUILDINGS[r[1]][3])
           2
         else
-          {plot:3,plots:3,exit:4}.fetch(t,10)
+          {plot:3,plots:3,exit:4,shore:4}.fetch(t,10)
         end
         [rank,dx*dx+dy*dy,i,id,words]
       end
       ranked.sort_by! { |rank,d,i,_,_| [rank,d,i] }
       ranked.map! { |_,_,_,id,words| [id,words] }
     end
+
+    def append_sector_passages(items,sector,view)
+      Array(view[:exits]).each do |to,kind,open|
+        next unless open
+        place=@grid.coordinate_label(to%@seat.width,to/@seat.width)
+        text=if kind==:bridge then _('Bridge to %{place}')
+          elsif [:portal,:teleport].include?(kind) then _('Portal to %{place}')
+          else _('Passage to %{place}') end
+        items << [[:exit,to],text % {place:place}]
+      end
+      Array(view[:shores]).each do |to|
+        p=edge_point(sector,to)
+        items<<[[:shore,to],_('Shore: %{direction}, towards %{place}') % {
+          direction:plot_location(p),place:@grid.coordinate_label(to%@seat.width,to/@seat.width)}]
+      end
+    end
+
     def plot_location(p)
       x,y=Terrain.offset(p)
       vertical=y.abs<0.16 ? nil : (y<0 ? _('North') : _('South'))
       horizontal=x.abs<0.16 ? nil : (x<0 ? _('West') : _('East'))
       [vertical,horizontal].compact.join(' ')
+    end
+    def edge_point(s,to)
+      Terrain.point((to%@seat.width-s%@seat.width)*48,(to/@seat.width-s/@seat.width)*48)
     end
     def browse_object(step,useful:false)
       if @view.inspect_sector[:visibility]==:loading
@@ -246,7 +277,7 @@ module GameRoomRTS
       id,words=list[idx ? (idx+step)%list.size : (step.positive? ? 0 : -1)]
       @target=@view.object=[@view.sector,id]
       if @soundscape
-        if id.first==:exit
+        if [:exit,:shore].include?(id.first)
           dx=id[1]%@seat.width-@view.sector%@seat.width
           dy=id[1]/@seat.width-@view.sector/@seat.width
           point=Terrain.point(dx*48,dy*48) if dx.abs+dy.abs==1
@@ -270,6 +301,7 @@ module GameRoomRTS
       when :entity,:own then [2,id[1]]
       when :deposit,:node then [3,*id.drop(1)]
       when :exit then [4,id[1]]
+      when :shore then [6,id[1]]
       when :plot then [5,id[1]]
       when :plots then [5,@seat.target_point(s,id)]
       end
@@ -277,7 +309,7 @@ module GameRoomRTS
       origin=order_origin
       result=@view.default_order([s,flags,*args])
       @chosen_order=nil
-      speak_order_result(result,flags,origin) unless result==:queued
+      speak_order_result(result,flags,origin,@view.confirmed_orders) unless result==:queued
     end
   end
 end

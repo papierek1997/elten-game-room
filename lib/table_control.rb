@@ -10,12 +10,7 @@ require_relative "game_participants"
 class GameRoomTableControl
   KIND = "table_control".freeze
   ANCHOR_KEY = "control_anchor".freeze
-  MAX_SEATS = 16
-  DEFAULT_LIMIT = 8
-
-  def self.seat_limit(game)
-    game.to_s == 'sound_rts' ? MAX_SEATS : DEFAULT_LIMIT
-  end
+  MAX_SEATS = 8
 
   def self.canonical(value)
     case value

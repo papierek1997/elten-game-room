@@ -73,6 +73,19 @@ assert_raises(ArgumentError) { GameRoomRTS::Campaign.open(-1) }
     caster=p.ids(:necromancer).first
     %w[B1 C1 D1 E1].each do |place|
       break if p.world.outcome
+      if place=='E1'
+        # Revisit the cleared battlefield and actually reach each centre.
+        # Raise the remaining fallen soldiers before committing to a siege;
+        # reduced arrow damage makes the melee component essential.
+        %w[C1 B1 D1].each do |cleared|
+          p.order(:position,caster,[p.square(cleared),GameRoomRTS::Terrain::CENTER])
+          p.until_true { p.rows(:necromancer).first[5].nil? }
+          3.times { p.seat.order(:cast,[caster],[:raise_dead,p.square(cleared)]); p.ticks(4) }
+        end
+        regroup=p.ids(:archer)+p.ids(:infantry)+p.ids(:skeleton)+p.ids(:zombie)
+        p.order(:move,regroup,p.square('D1'))
+        p.until_true { regroup.all? { |id| p.seat.roster.find { |r| r[0]==id }&.[](2)==p.square('D1') } }
+      end
       army=p.ids(:infantry)+p.ids(:archer)+p.ids(:zombie)+p.ids(:skeleton)
       p.order(:advance,army,p.square(place)) unless army.empty?
       p.ticks(20) # Keep the valuable caster behind the first wave.
@@ -81,6 +94,12 @@ assert_raises(ArgumentError) { GameRoomRTS::Campaign.open(-1) }
         p.ticks(4); break if p.world.outcome
         current=p.rows(:necromancer).first
         p.seat.order(:cast,[caster],[:raise_dead,current[2]]) if current
+        if place=='E1'
+          # Concentrate the assembled army on one tower before the next.
+          tower=p.seat.objects(p.square(place)).select { |r| r[0]==0 && r[3]==:guard }.min_by { |r| [r[4].div(101),r[1]] }
+          fighters=p.ids(:archer)+p.ids(:infantry)+p.ids(:skeleton)+p.ids(:zombie)+p.ids(:necromancer)
+          p.order(:focus_fire,fighters,[p.square(place),:guard,tower[1]]) if tower && !fighters.empty?
+        end
       end
     end
   when 8
@@ -89,7 +108,7 @@ assert_raises(ArgumentError) { GameRoomRTS::Campaign.open(-1) }
     caster.each { |u| p.spell(:blight,u,'B1') }; p.ticks(92)
     p.order(:move,caster,p.square('B1'))
     p.ticks(585) # Raise the first wave only once the next volley is available.
-    caster.each { |u| p.spell(:blight,u,'C1') }; p.ticks(80)
+    caster.first(4).each { |u| p.spell(:blight,u,'C1') }; p.ticks(80)
     caster.each { |u| p.seat.order(:cast,[u],[:raise_dead,p.square('B1')]) }
     army=-> { p.ids(:zombie)+p.ids(:skeleton) }
     p.order(:advance,army.call,p.square('C1')); p.ticks(24)
@@ -97,7 +116,8 @@ assert_raises(ArgumentError) { GameRoomRTS::Campaign.open(-1) }
     80.times do |j|
       p.ticks(12); break if p.world.outcome
       p.rows(:necromancer).each { |id,_,at,*_| p.seat.order(:cast,[id],[:raise_dead,at]) }
-      next unless j>12
+      next unless j>6
+      p.order(:advance,p.ids(:necromancer),p.square('D1')) if j==10
       army.call.each_slice(64) { |group| p.order(:advance,group,p.square('D1')) } if j%3==0
       # The priests of the dead stay behind the wave and raise replacements.
     end

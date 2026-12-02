@@ -128,6 +128,13 @@ reference.each do |line|
   button=parts.pop
   vk=keys[button] || (/\AF(\d+)\z/.match(button) ? 111+button[1..].to_i : button.ord)
   mods=parts.map { |v| {'CTRL'=>:control,'ALT'=>:option,'SHIFT'=>:shift}.fetch(v) }.sort
+  if mods.empty? && %w[F5 F6].include?(button)
+    # Explicit local adaptation: these original alert keys now keep Elten's
+    # volume action; the history uses Ctrl+- / Ctrl+= instead.
+    assert(sources.fetch(vk,[]).empty?,"Original #{button} still captures volume")
+    vk={'F5'=>189,'F6'=>187}.fetch(button)
+    mods=[:control]
+  end
   assert(sources.fetch(vk,[]).any? { |src,_| Array(src)[1..].sort==mods },"Missing original binding: #{binding}")
 end
 puts "Checked #{reference.size} original keyboard combinations against native routes and the explicit host/developer exceptions."

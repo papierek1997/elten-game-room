@@ -46,7 +46,7 @@ class LobbyRepository
 
   TABLE_NAME_MIN_LENGTH = 3
   TABLE_NAME_MAX_LENGTH = 60
-  DEFAULT_ROOM_CAPACITY = 8
+  DEFAULT_ROOM_CAPACITY = GameRoomLiveSessionStore::MAX_CAPACITY
   MAX_ROOM_CAPACITY = GameRoomLiveSessionStore::MAX_CAPACITY
   AVAILABLE_STATUSES = %w[waiting playing].freeze
 
@@ -100,7 +100,7 @@ class LobbyRepository
       game: game,
       owner: owner,
       game_options: game_options,
-      capacity: GameRoomTableControl.seat_limit(game),
+      capacity: DEFAULT_ROOM_CAPACITY,
       private_table: private_table, resume_save_id: resume_save_id, bot_count: bot_count, bot_names: bot_names,
       **(creation_guard ? {creation_guard: creation_guard} : {}),
       **(tournament_match ? {tournament_match: tournament_match} : {})
@@ -201,7 +201,7 @@ class LobbyRepository
 
   def capacity_of(row)
     requested = [row["max_players"].to_i, DEFAULT_ROOM_CAPACITY].max
-    [requested, GameRoomTableControl.seat_limit(row["game"])].min
+    [requested, MAX_ROOM_CAPACITY].min
   end
 
   def bot_count(row)
@@ -214,8 +214,8 @@ class LobbyRepository
     GameRoomParticipants.bots_for(table_id(row), bot_count(row), names: row["bot_names"])
   end
 
-  def add_bot(row, snapshot: nil)
-    update_bot_count(row, 1, snapshot: snapshot)
+  def add_bot(row, snapshot: nil, &options_for_bot)
+    update_bot_count(row, 1, snapshot: snapshot, &options_for_bot)
   end
 
   def remove_bot(row, snapshot: nil, participant: nil)
@@ -279,7 +279,7 @@ class LobbyRepository
     )
   end
 
-  def update_bot_count(row, difference, snapshot: nil, participant: nil)
+  def update_bot_count(row, difference, snapshot: nil, participant: nil, &options_for_bot)
     id = table_id(row)
     raise ArgumentError, "Invalid table row" if id <= 0
     raise ArgumentError, "Only the table owner may manage computers" if owner_of(row).casecmp(Session.name.to_s) != 0
@@ -308,8 +308,8 @@ class LobbyRepository
       bot_names.delete_at(index)
     end
     changes = { "bot_count" => requested }
-    if current['bot_players'].is_a?(Array)
-      bots = current['bot_players'].dup
+    if current['bot_players'].is_a?(Array) || options_for_bot
+      bots = bots_for(current).dup
       if difference > 0
         number = bots.map { |person| GameRoomParticipants.bot_number(person).to_i }.max.to_i + 1
         activity_subject = GameRoomParticipants.bot_id(id, number, name_token: bot_names.last)
@@ -320,6 +320,7 @@ class LobbyRepository
       changes['bot_players'] = bots
     end
     changes["bot_names"] = bot_names if current["__discovery_protocol"].to_i >= GameRoomLiveSessionStore::CURRENT_DISCOVERY_PROTOCOL
+    changes['game_options']=options_for_bot.call(current,activity_subject,bots) if options_for_bot
     updated = @transport.update_room(current, changes, actor: Session.name)
     row.replace(updated) if row.is_a?(Hash)
     current_snapshot.table.replace(updated)

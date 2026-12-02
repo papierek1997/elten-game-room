@@ -44,6 +44,8 @@ module SpeechOutput
       @queue, @calls = [], []
     end
     def current_output; self; end
+    def configured_voice; Configuration.voice.to_s; end
+    def indexed_supported?; false; end
     def pause_supported?; false; end
     def speak_text(text, method:, interrupt:, **_options)
       stop if interrupt

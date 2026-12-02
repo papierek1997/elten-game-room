@@ -53,7 +53,8 @@ assert_equal('ok',order.call('embark',[w1,w2],ship))
 200.times { battle.step; break if battle.roster(0).count { |u| u[5]==[:aboard,ship] }==2 }
 assert_equal(2,battle.roster(0).count { |u| u[5] == [:aboard,ship] })
 assert_equal('selection',order.call('move',[w1],1))
-assert_equal('shore',order.call('unload',[ship],5))
+assert_equal('ok',order.call('unload',[ship],5))
+assert_equal(2,battle.roster(0).count { |u| u[5]==[:aboard,ship] },'Remote unloading teleported its passengers')
 assert_equal('ok',order.call('move',[ship],10))
 360.times { battle.step; break if battle.roster(0).any? { |u| u[0]==ship && u[2]==10 } }
 assert_equal(10,battle.roster(0).find { |u| u[0] == w1 }[2])

@@ -88,6 +88,7 @@ assert_equal(:ok,s.order(:unload,[copter.id],4))
 400.times { w.step;break unless rider.aboard }
 assert_equal([nil,4,4],[rider.aboard,rider.sector,copter.sector])
 troops=[:infantry,:infantry,:catapult,:rider].map { |k| make.call(k,4) }
+troops[2].plot=copter.plot # The nearest passenger has priority, not the largest.
 assert_equal(:ok,s.order(:load_all,[copter.id],4))
 aboard=troops.select { |u| u.aboard }
 assert(aboard.any? { |u| u.kind==:catapult })

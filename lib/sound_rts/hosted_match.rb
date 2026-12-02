@@ -2,6 +2,7 @@
 require 'json'
 require 'digest'
 require 'base64'
+require_relative '../table_control'
 require_relative 'match'
 require_relative 'scenarios'
 require_relative 'commander'
@@ -31,6 +32,7 @@ module GameRoomRTS
     attr_reader :world,:mode
     def initialize(match_id:,layout:,seed:,accounts:,owner:,teams:nil,bots:{})
       raise Invalid,'invalid match identifier' unless match_id.is_a?(String) && match_id.bytesize.between?(1,96)
+      raise Invalid,'invalid table roster' unless accounts.is_a?(Array) && accounts.size.between?(1,GameRoomTableControl::MAX_SEATS)
       @names=accounts.map { |n| n.dup.freeze }.freeze
       @owner=owner.dup.freeze
       raise Invalid,'invalid computer seats' unless bots.all? { |seat,level| seat.is_a?(Integer) &&
@@ -46,6 +48,10 @@ module GameRoomRTS
     end
     def seat(index); ControlledSeat.new(self,index,@names.fetch(index)); end
     def query(...); @game.query(...); end
+    def order_receipt(sender,body)
+      result=receive(sender,body)
+      result+[@game.order_confirmation(sender,result.first)]
+    end
     def view(...); @game.view(...); end
     def sound_frame(...); @game.sound_frame(...); end
     def step
@@ -101,7 +107,7 @@ module GameRoomRTS
     def transfer(recipient:,confirmed_owner:)
       raise Invalid,'not the confirmed successor' unless @mode==:holding && recipient.is_a?(String) &&
         recipient.casecmp?(@successor) && recipient.casecmp?(confirmed_owner)
-      header=JSON.generate([1,@params,@world.tick])
+      header=JSON.generate([4,@params,@world.tick])
       bytes="["+header+",["+@history.join(',')+"]]"
       raise Invalid,'transfer too large' if bytes.bytesize>LIMIT
       @offered_digest=Digest::SHA256.hexdigest(bytes)
@@ -207,7 +213,7 @@ module GameRoomRTS
       doc=JSON.parse(bytes,max_nesting:12)
       raise Invalid,'invalid journal' unless doc.is_a?(Array) && doc.size==2
       head,rows=doc
-      raise Invalid,'different match' unless head.is_a?(Array) && head.size==3 && head.first==1 && head[1]==@params &&
+      raise Invalid,'different match' unless head.is_a?(Array) && head.size==3 && head.first==4 && head[1]==@params &&
         head[2].is_a?(Integer) && head[2].between?(0,MAX_TICKS) && rows.is_a?(Array) && rows.size<=MAX_ORDERS
       prior=-1
       seq=Array.new(@names.size,0)

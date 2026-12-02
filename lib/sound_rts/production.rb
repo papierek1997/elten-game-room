@@ -2,6 +2,7 @@
 
 require_relative 'tech_tree'
 require_relative 'development'
+require_relative 'research_pause'
 
 module GameRoomRTS
   # Gold, timber, housing and logical ticks. A tick is 250 ms of game time,
@@ -26,6 +27,7 @@ module GameRoomRTS
   # reserve exactly once; shortages are woken by actual resource/cap changes.
   # The presentation and the bot are readers, not alternate producers.
   class Production
+    include ResearchPause
     Factory = Struct.new(:type, :repeat, :paid, :due, :blocked, :rally, :pending)
     Research = Struct.new(:kind)
     RESEARCH=Development::TECH.keys.to_h { |k| [k,Research.new(k).freeze] }.freeze
@@ -43,6 +45,8 @@ module GameRoomRTS
       @capacity=[@provided,limit].min if limit
       @now = @reserved = 0
       @factories, @due, @waiting = {}, {}, {}
+      @paused_research,@resume_research={},{}
+      @upgrade_holds={}
       # Repairs charge thousandths of the authored resource, not one timber
       # for every mouse/clock tick. Ordinary orders and the UI use whole units.
       @change=[0,0,0]
@@ -56,9 +60,19 @@ module GameRoomRTS
 
     def active_order(id)
       f=@factories[id]
+      return paused_order(id) if f && !f.paid && @paused_research.key?(id)
       job=f && (f.paid || f.pending.first || f.repeat)
-      job.is_a?(Research) ? [:research,job.kind] : [:train,job] if job
+      job ? (job.is_a?(Research) ? [:research,job.kind] : [:train,job,recruitment(f),f.paid]) : paused_order(id)
     end
+
+    # This is a count summary, not a reordered production queue. Include
+    # the active recruit once; unbounded automatic repetition has no count.
+    def recruitment(factory)
+      ([factory.paid]+factory.pending).each_with_object({}) do |job,counts|
+        counts[job]=counts.fetch(job,0)+1 if job && !job.is_a?(Research)
+      end.to_a
+    end
+    private :recruitment
 
     def status(id)
       f = @factories[id]
@@ -66,7 +80,11 @@ module GameRoomRTS
       lab=f.paid.is_a?(Research)
       { building: f.type, repeat: f.repeat, training: (f.paid unless lab), research: (f.paid.kind if lab),
         cancel_research: (f.pending.last || f.paid).is_a?(Research),remaining: f.due && f.due - @now,
-        blocked: f.blocked, rally: f.rally, queued: f.pending.size }
+        blocked: f.blocked, rally: f.rally, queued: f.pending.size,
+        queue:f.pending.map { |job| job.is_a?(Research) ? [:research,job.kind] : [:train,job] },
+        recruitment:recruitment(f),
+        paused_research:@paused_research[id]&.first&.kind,paused_remaining:@paused_research[id]&.last,
+        resuming:!!@resume_research[id] }
     end
 
     def rally(id, sector)
@@ -100,7 +118,7 @@ module GameRoomRTS
     end
 
     def enqueue(id,f,type)
-      return :queue_full if f.pending.size + (f.paid ? 1 : 0) >= QUEUE_LIMIT
+      return :queue_full if f.pending.size + (f.paid ? 1 : 0) + (@paused_research.key?(id) ? 1 : 0) >= QUEUE_LIMIT
       gold,wood,food,_,stone=PRICES.fetch(type)
       return :housing if food.positive? && !f.paid && f.pending.empty? && @occupied+@reserved+food>@capacity
       return :resources unless spend(gold,wood,stone || 0)
@@ -124,6 +142,7 @@ module GameRoomRTS
     # the active item; destroying or losing the building never refunds it.
     def cancel(id,research:false)
       return false unless (f = @factories[id])
+      return true if research && !(f.pending.last || f.paid).is_a?(Research) && discard_paused_research(id,refund:true)
       return false unless (f.pending.last || f.paid).is_a?(Research)==research
       if (kind=f.pending.pop)
         @on_job&.call(id,@now,nil,kind,false)
@@ -142,6 +161,8 @@ module GameRoomRTS
 
     def destroy(id)
       return false unless (f = @factories.delete(id))
+      @upgrade_holds.delete(id)
+      discard_paused_research(id,refund:false)
       @waiting.delete(id)
       f.pending.each { |kind| @on_job&.call(id,@now,nil,kind,false) }
       discard_paid(id, f, refund: false)
@@ -207,6 +228,20 @@ module GameRoomRTS
     end
     def prerequisites_changed; wake; end
     def on_job(&block); @on_job=block; end
+    # Keep already paid recruits and the rally point across building upgrades.
+    def retype(id,type)
+      @factories.fetch(id).type=type if @factories.key?(id)
+    end
+    def hold_upgrade(id,hold)
+      return unless (f=@factories[id])
+      if hold
+        @upgrade_holds[id]=true
+      else
+        @upgrade_holds.delete(id)
+        @waiting[id]=true if f.repeat || !f.pending.empty? || @resume_research[id]
+        wake
+      end
+    end
     def advance
       @now += 1
       bucket = @due.delete(@now)
@@ -221,7 +256,7 @@ module GameRoomRTS
         f.paid = f.due = nil
         completed << [id, kind, f.rally]
         # A newly free producer goes behind those already waiting for funds.
-        @waiting[id] = true if f.repeat || !f.pending.empty?
+        @waiting[id] = true if f.repeat || !f.pending.empty? || @resume_research[id]
       end
       wake
       completed
@@ -252,8 +287,12 @@ module GameRoomRTS
     end
 
     def attempt(id, f)
-      prepaid=f.pending.first
+      return if f.paid
+      return if @upgrade_holds[id]
+      return resume_paid_research(id,f) if @resume_research[id]
+      prepaid=@paused_research.key?(id) ? f.pending.find { |job| !job.is_a?(Research) } : f.pending.first
       kind=prepaid || f.repeat
+      return if kind.nil?
       gold, wood, food, time, stone = PRICES.fetch(kind)
       f.blocked = if !prepaid && @available && !@available.call(f.type,kind)
         :prerequisite
@@ -272,7 +311,7 @@ module GameRoomRTS
       end
       @waiting.delete(id)
       if prepaid
-        f.pending.shift
+        f.pending.delete_at(f.pending.index(prepaid))
       else
         spend(gold,wood,stone || 0)
       end

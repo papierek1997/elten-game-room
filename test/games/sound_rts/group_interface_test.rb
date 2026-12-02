@@ -39,7 +39,7 @@ driver.root=form
 press=->(*keys){driver.keys=[keys,[]];2.times { driver.tick(form);form.update }}
 press.call(17,84)
 assert_equal([0,archers.map(&:id),0],[table_hits,view.selection.map(&:first),field.cursor_sector],'Ctrl+T on the battle map')
-assert(said.last.start_with?('You control:') && said.last.include?('3'),said.last)
+assert_equal('You control 3 units: archers. Sectors: 3',said.last)
 press.call(39)
 cell=g.cell_label
 assert(cell.include?('Enemies: Infantry') && cell.include?('Your units:') && cell.include?('Gold'),cell)
@@ -79,7 +79,7 @@ end
 assert_equal([:upgrade,:dark_archer],field.instance_variable_get(:@chosen_order).first(2))
 w.send(:kill,archers.last)
 field.dispatch(:validate)
-assert_equal(2,s.roster.count { |r| r[5]==[:upgrade,:dark_archer] })
+assert_equal(2,s.roster.count { |r| r[5]&.first(2)==[:upgrade,:dark_archer] }) # progress follows the target
 view.directory_select([foot.id]);field.dispatch(:unit_status)
 field.dispatch(:immersion);assert(field.instance_variable_get(:@immersed),'First Ctrl+Space enters immersion')
 before_repeat=said.size

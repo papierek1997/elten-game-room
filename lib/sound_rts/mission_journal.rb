@@ -41,11 +41,11 @@ module GameRoomRTS
     end
     def snapshot
       raise Invalid unless @rows && !@loading && @world.tick<=MAX_TICKS
-      {'format'=>1,'layout'=>@layout,'seed'=>@seed,'tick'=>@world.tick,'orders'=>@rows.dup}
+      {'format'=>4,'layout'=>@layout,'seed'=>@seed,'tick'=>@world.tick,'orders'=>@rows.dup}
     end
     def load(snapshot)
       d=snapshot
-      raise Invalid unless d.is_a?(Hash) && d.values_at('format','layout','seed')==[1,@layout,@seed] &&
+      raise Invalid unless d.is_a?(Hash) && d.values_at('format','layout','seed')==[4,@layout,@seed] &&
         d['tick'].is_a?(Integer) && d['tick'].between?(0,MAX_TICKS) && d['orders'].is_a?(Array) && d['orders'].size<=MAX_ORDERS
       @bytes=JSON.generate(d).bytesize
       raise Invalid if @bytes>MAX_BYTES

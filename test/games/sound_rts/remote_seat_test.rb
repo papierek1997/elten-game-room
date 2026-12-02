@@ -1,6 +1,7 @@
 require_relative '../../../lib/sound_rts/remote_seat'
 require_relative '../../../lib/sound_rts/controls'
 require_relative '../../../lib/sound_rts/scenarios'
+require_relative '../../../lib/sound_rts/hosted_match'
 require_relative '../../support/assertions'
 include GameRoomTest::Assertions
 
@@ -37,6 +38,17 @@ class RtsPrivateTestLane
     end
   end
 end
+names = (1..8).map { |i| "Player#{i}" }
+wide = {match_id: 'eight-seats', layout: :js13, seed: 1, accounts: names, owner: names.first}
+host = GameRoomRTS::HostedMatch.new(**wide)
+eighth_lane = RtsPrivateTestLane.new(host, names.last)
+eighth = GameRoomRTS::RemoteSeat.new(eighth_lane)
+3.times { eighth_lane.tick; eighth.refresh }
+assert_equal(7, eighth.number)
+bad_hello = JSON.parse(JSON.generate(host.query(names.last,'hello'))).merge('seat'=>8)
+eighth.send(:apply,:hello,nil,bad_hello)
+assert_equal(7, eighth.number, 'Invalid ninth seat replaced an admitted player')
+assert_raises(GameRoomRTS::HostedMatch::Invalid) { GameRoomRTS::HostedMatch.new(**wide.merge(accounts: names+['Ninth'])) }
 w=GameRoomRTS::World.new(**GameRoomRTS::Scenarios.skirmish(:crossroads,2))
 game=GameRoomRTS::Match.new(w,%w[Alice Bob])
 lane=RtsPrivateTestLane.new(game,'Bob')

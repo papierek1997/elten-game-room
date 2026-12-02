@@ -24,7 +24,7 @@ module GameRoomRTS
       @peer=@receiving ? previous : owner
       @activity=clock.call
       @next_request=@next_index=@out=0
-      channel.enable_events('pg-rts-handoff-1',membership_sequences:true)
+      channel.enable_events('pg-rts-handoff-4',membership_sequences:true)
       if @receiving
         @receiver=HostedMatch::Receiver.new(old_owner:previous,viewer:viewer)
       elsif source

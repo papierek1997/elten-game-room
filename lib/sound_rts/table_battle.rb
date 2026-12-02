@@ -3,6 +3,7 @@ require_relative 'battle'
 require_relative 'guest_battle'
 require_relative 'hosted_match'
 require_relative 'soundscape'
+require_relative 'frame_diagnostics'
 
 module GameRoomRTS
   # Boundary between an already-confirmed Power Games table and its battle.
@@ -14,6 +15,7 @@ module GameRoomRTS
       on_field:,on_result:,publish_result:,on_spectator: -> {},teams:nil,bots:{},bank:nil,authority:nil,
       clock: -> {Process.clock_gettime(Process::CLOCK_MONOTONIC)},channel:nil,speed:1)
       @program,@match,@viewer,@clock,@bank=program,match_key,viewer,clock,bank
+      @diagnostics=FrameDiagnostics.new
       @host=viewer.casecmp?(owner)
       names=accounts.map(&:downcase)
       raise ArgumentError,'bots outside confirmed seats' unless bots.all? { |s,d| s.is_a?(Integer) &&
@@ -50,13 +52,13 @@ module GameRoomRTS
     end
     def frame(background:false)
       return if @closed
-      @bank&.warm(2)
+      @diagnostics.begin_frame(@authority&.world&.tick || @guest&.seat&.summary&.[](:tick))
+      @diagnostics.measure('audio_loading') { @bank&.warm(2) }
       if @host
-        @field&.introduce unless background
-        @battle.frame(background:background)
-        @radio.tick
+        @diagnostics.measure('simulation_and_presentation') { @battle.frame(background:background) }
+        @diagnostics.measure('network') { @radio.tick }
       else
-        @guest.frame(background:background)
+        @diagnostics.measure('guest_frame') { @guest.frame(background:background) }
       end
     end
     def attach(form)
@@ -76,6 +78,15 @@ module GameRoomRTS
       @battle&.close
       @guest ? @guest.close : @radio.close
       @bank&.close
+      if @program.respond_to?(:write_json)
+        begin
+          report=@diagnostics.report
+          report[:notices]=@field.notice_diagnostics if @field&.respond_to?(:notice_diagnostics)
+          @program.write_json('sound_rts_diagnostics.json',report)
+        rescue IOError,SystemCallError => error
+          Log.warning("Sound RTS diagnostics unavailable: #{error.class}") if defined?(Log)
+        end
+      end
     end
   end
 end

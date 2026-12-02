@@ -38,15 +38,15 @@ assert_equal(1,grid.x)
 assert(SpeechOutput.calls.last.first.include?('B1'),'Arrows must read the destination')
 SpeechOutput.reset
 press.call(69)
-assert_equal('You control: Worker 1. A1. Idle',words.last)
+assert_equal('Worker 1. A1. Idle',words.last)
 assert(SpeechOutput.calls.none? { |line,*| line.include?('A1') },'Native navigation interrupted the selection')
 press.call(69)
-assert_equal('You control: Worker 2. A1. Idle',words.last)
+assert_equal('Worker 2. A1. Idle',words.last)
 press.call(17,54)
 assert_equal('Group 6 saved.',words.last)
 field.dispatch(:clear)
 press.call(54)
-assert_equal('You control: Worker 2. A1. Idle',words.last)
+assert_equal('Worker 2. A1. Idle',words.last)
 assert_equal(1,field.cursor_sector,'Recalling the unit must leave the ear and cursor at B1')
 press.call(32)
 assert_equal(0,field.cursor_sector,'Space deliberately returns to the unit at A1')
@@ -119,7 +119,7 @@ assert_equal(field.cursor_sector,replacement.cursor_sector)
 assert_equal(field.navigation.first,replacement.navigation.first)
 replacement.dispatch(:clear)
 replacement.dispatch(:group6)
-assert_equal('You control: Worker 2. A1. Idle',words.last)
+assert_equal('Worker 2. A1. Idle',words.last)
 
 # A guest pressed R on an uncached building: once data arrives, present one
 # choice, not an unsolicited build and not a demand to press R again.
@@ -152,7 +152,9 @@ require_relative '../../../lib/game_surfaces/specifications'
 require_relative '../../../lib/sound_rts/client'
 result=Struct.new(:state) { def finished?; true; end }
 [false,true].each do |interrupted|
-  client=GameRoomRTS::Client.new(Object.new,nil)
+  game=Object.new
+  game.define_singleton_method(:result_text) { |_| 'Blue won the game. Reason for victory: Red capitulated.' }
+  client=GameRoomRTS::Client.new(Object.new,game)
   spec=GameSurfaces::BattleMapSpec.new
   client.bind_surface_spec(spec)
   assert_equal('Connecting to the battlefield.',spec.control.text)
@@ -161,7 +163,7 @@ result=Struct.new(:state) { def finished?; true; end }
   assert(client.refresh_due?,'Result did not request a first field refresh')
   client.bind_surface_spec(spec)
   final=spec.control
-  assert_equal(interrupted ? 'The battle was interrupted. No winner was declared.' : 'Game over.',final.text)
+  assert_equal(interrupted ? 'The battle was interrupted. No winner was declared.' : 'Blue won the game. Reason for victory: Red capitulated.',final.text)
   client.before_wait(replay,'Blue')
   client.bind_surface_spec(spec)
   assert(final.equal?(spec.control) && !client.refresh_due?,'A settled result replaced the field again')

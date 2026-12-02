@@ -27,14 +27,17 @@ module GameRoomRTS
   class Bank
     attr_reader :missing
     attr_accessor :recorder
-    def initialize(program,ids:nil)
+    def initialize(program,ids:nil,clock: -> { Process.clock_gettime(Process::CLOCK_MONOTONIC) })
       ids||=Cues::BANKS.fetch(GameRoomLocalization.primary_language,Cues::BANKS.fetch('en'))
       @program,@queue,@handles,@missing = program,ids.dup,{},[]
       @ambient,@ambient_ids,@pending={},{},{}
       @extra,@wanted={},{}
       @active_effects={}.compare_by_identity
+      @clock,@duck_until,@duck=clock,0.0,1.0
+      @ambient_gains={}
     end
     def warm(count = 3)
+      refresh_duck unless @closed
       return true if @closed || (@queue.empty? && @pending.empty? && @wanted.empty?)
       unless @pending.empty? || count.zero?
         key,(id,looped)=@pending.shift
@@ -88,12 +91,12 @@ module GameRoomRTS
         h=spare
       end
       @recorder.field('sound',{'id'=>id,'pan'=>pan,'gain'=>recorded_gain,'xy'=>offset}) if @recorder
-      GameRoomSoundOutput.apply(@program,h,gain,restart:true)
+      GameRoomSoundOutput.apply(@program,h,gain*@duck,restart:true)
       place(h,pan,offset)
       h.position = 0
       h.play
       @active_effects.delete_if { |voice,_| voice.respond_to?(:playing?) && !voice.playing? } if @active_effects.size>=16
-      @active_effects[h]=true
+      @active_effects[h]=gain
       true
     end
     def keep_ambient(keys)
@@ -109,6 +112,7 @@ module GameRoomRTS
         next false if keys.include?(key)
         h.close
         @ambient_ids.delete(key)
+        @ambient_gains.delete(key)
         true
       end
     end
@@ -146,7 +150,8 @@ module GameRoomRTS
         end
       end
       gain *= @program.send(:game_room_sound_volume,asset) if @program.respond_to?(:game_room_sound_volume,true)
-      GameRoomSoundOutput.apply(@program,h,gain,continuous:looped,restart:start && !running)
+      @ambient_gains[key]=[gain,looped]
+      GameRoomSoundOutput.apply(@program,h,gain*@duck,continuous:looped,restart:start && !running)
       place(h,Stereo.mix(dx,dy,1,no_distance:true).first,[dx,dy])
       return :busy if running
       if start
@@ -158,6 +163,13 @@ module GameRoomRTS
     def silence
       keep_ambient([])
       silence_effects
+    end
+    # A short notice gets room above effects without blocking input or audio.
+    # The existing frame owner restores the mix; no timer or speech patch.
+    def protect_notice
+      return if @closed
+      @duck_until=@clock.call+2.0
+      refresh_duck
     end
     def silence_effects
       @active_effects.each_key { |h| h.stop if h.respond_to?(:stop) }
@@ -175,6 +187,20 @@ module GameRoomRTS
       @queue.clear
     end
     private
+    def refresh_duck
+      factor=@clock.call<@duck_until ? 0.2 : 1.0
+      return if factor==@duck
+      @duck=factor
+      @active_effects.delete_if do |voice,gain|
+        next true if voice.respond_to?(:playing?) && !voice.playing?
+        GameRoomSoundOutput.apply(@program,voice,gain*@duck)
+        false
+      end
+      @ambient.each do |key,voice|
+        gain,looped=@ambient_gains[key]
+        GameRoomSoundOutput.apply(@program,voice,gain*@duck,continuous:looped) if gain
+      end
+    end
     # Grid row zero is north. ELTEN's FORWARD vector is negative Z, so a
     # source one row above the listener must use negative Z too.
     def place(h,pan,offset)
@@ -215,6 +241,7 @@ module GameRoomRTS
       @ear_x,@ear_y=point ? Terrain.offset(point) : [0.0,0.375]
     end
     def volume=(percent); @gain=percent.clamp(0,100)/100.0; end
+    def protect_notice; @bank.protect_notice if @bank.respond_to?(:protect_notice); end
     def heading=(eighths)
       rad=(eighths%8)*Math::PI/4
       @cos,@sin=Math.cos(rad),Math.sin(rad)
@@ -333,8 +360,14 @@ module GameRoomRTS
         next if importance<8 && ((sector%@width-listener%@width).abs>1 || (sector/@width-listener/@width).abs>1)
         [importance,distance,sector,dx,dy,cue,point || Terrain::CENTER]
       end.sort_by { |importance,distance,sector,_,_,cue| [-importance,distance,sector,cue.to_s] }
+      urgent,ordinary=ranked.partition { |row| row[0]>=8 }
+      moving,other=ordinary.partition { |row| Cues::MOVEMENT.include?(row[5]) }
+      ranked=urgent+moving+other
       selected = []
+      movement_played=false
       ranked.each do |importance,distance,sector,dx,dy,cue,point|
+        movement=Cues::MOVEMENT.include?(cue)
+        next if movement && movement_played
         key=[sector,cue,point.div(101).div(20), (point%101).div(20)]
         next if tick-@recent.fetch(key,-8)<(importance>=8 ? 8 : 2)
         counting=Cues::COUNT_RECORDINGS[cue]
@@ -355,6 +388,7 @@ module GameRoomRTS
         next unless @bank.play(id,pan,@gain*level,offset:[dx,dy])
         @recent[key]=tick
         selected << [importance,sector,cue,id]
+        movement_played=true if movement
         break if selected.size==8
       end
       selected
