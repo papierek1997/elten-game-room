@@ -34,7 +34,7 @@ assert(game.perfect_information?, "Mancala hides nothing and must be a perfect i
 assert(game.default_options["variant"] == "oware", "Oware is not the default game")
 assert(game.default_options["stones"] == 4, "four seeds is not the default")
 assert(game.default_options["capture"], "capturing is not on by default")
-kinds = GameRoomGames::Mancala::VARIANTS
+kinds = game.option_definitions.find { |item| item.key == 'variant' }.choices
 assert(kinds.length == 3, "three games are not offered")
 assert(kinds.map(&:value).sort == %w[ayoayo kalah oware], "the games on offer are not the expected ones")
 assert(kinds.all? { |choice| choice.label.include?("(") && choice.label.include?(")") },
@@ -288,7 +288,7 @@ assert(final[:winner] != nil || replay.draw, "the game has no result")
 assert(game.replay(session, events, repository).winner == replay.winner, "the replay is not deterministic")
 assert(replay.history.any? { |entry| entry.kind == :sow }, "no sowing reached the history")
 
-skills = GameRoomGames::Mancala::SKILLS
+skills = game.option_definitions.find { |item| item.key == 'skill' }.choices
 assert(game.default_options["skill"] == "steady", "the middle strength is not the default")
 assert(skills.map(&:value) == %w[calm steady sharp], "the three strengths are not the expected ones")
 assert(skills.all? { |choice| choice.label.include?("(") }, "a strength is offered without saying what it does")

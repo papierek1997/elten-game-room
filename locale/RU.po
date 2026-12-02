@@ -142,11 +142,11 @@ msgstr "%{building} у прохода в %{place}"
 msgid "%{cards}. Total: %{total}."
 msgstr "%{cards}. Сумма: %{total}."
 
-#: lib/game_surfaces/packet_cards.rb:261
+#: lib/game_surfaces/packet_cards.rb:262
 msgid "%{card} added to the packet."
 msgstr "%{card}: добавлено в пакет."
 
-#: lib/game_surfaces/packet_cards.rb:258
+#: lib/game_surfaces/packet_cards.rb:259
 msgid "%{card} removed from the packet."
 msgstr "%{card}: удалено из пакета."
 
@@ -194,7 +194,7 @@ msgstr "%{card}; цвет: %{colour}"
 msgid "%{card}; current colour: %{colour}."
 msgstr "%{card}; текущий цвет: %{colour}."
 
-#: lib/game_surfaces/meld_cards.rb:233 lib/game_surfaces/packet_cards.rb:297
+#: lib/game_surfaces/meld_cards.rb:233 lib/game_surfaces/packet_cards.rb:298
 msgid "%{card}; selected"
 msgstr "%{card}; выбрано"
 
@@ -2689,7 +2689,7 @@ msgstr[0] "%{player} получает %{points} очко."
 msgstr[1] "%{player} получает %{points} очка."
 msgstr[2] "%{player} получает %{points} очков."
 
-#: games/public_event_replay.rb:200
+#: games/public_event_replay.rb:204
 msgid "%{player} scores. %{first}: %{one}; %{second}: %{two}."
 msgstr "%{player} получает очки. %{first}: %{one}; %{second}: %{two}."
 
@@ -2720,7 +2720,7 @@ msgstr "%{player} отправил фишку %{pawn} игрока %{opponent} �
 msgid "%{player} serves to %{receiver}."
 msgstr "Подаёт %{player}, принимает %{receiver}."
 
-#: lib/audio_ball/client.rb:705 lib/axel_pong/client.rb:539 lib/game_surfaces/realtime_information.rb:29 lib/game_surfaces/realtime_information.rb:67
+#: lib/audio_ball/client.rb:705 lib/axel_pong/client.rb:542 lib/game_surfaces/realtime_information.rb:29 lib/game_surfaces/realtime_information.rb:67
 msgid "%{player} serves."
 msgstr "%{player} подаёт."
 
@@ -3058,7 +3058,7 @@ msgstr "%{player} выиграл аукцион за %{property}, предлож
 msgid "%{player} won the game with %{points} points."
 msgstr "%{player} выиграл партию с результатом %{points} очков."
 
-#: games/audio_ball.rb:230 games/axel_pong.rb:143 games/base.rb:544 games/base.rb:667 games/categories.rb:955 games/dealt_card_game.rb:188 games/ludo.rb:193 games/ludo.rb:400 games/mille_bornes/presentation.rb:127 games/public_event_replay.rb:207 games/quiz_party.rb:820 games/rummy.rb:578 games/sound_rts.rb:110
+#: games/audio_ball.rb:230 games/axel_pong.rb:143 games/base.rb:544 games/base.rb:667 games/categories.rb:955 games/dealt_card_game.rb:188 games/ludo.rb:193 games/ludo.rb:400 games/mille_bornes/presentation.rb:127 games/public_event_replay.rb:211 games/quiz_party.rb:820 games/rummy.rb:578 games/sound_rts.rb:110
 msgid "%{player} won the game."
 msgstr "%{player} выиграл партию."
 
@@ -3738,7 +3738,7 @@ msgstr "%{sender} приглашает вас продолжить матч ту
 msgid "%{sender}; %{name}; %{date}"
 msgstr "%{sender}; %{name}; %{date}"
 
-#: lib/axel_pong/client.rb:532 lib/game_surfaces/realtime_information.rb:26
+#: lib/axel_pong/client.rb:535 lib/game_surfaces/realtime_information.rb:26
 msgid "%{server} will serve against %{receiver}."
 msgstr "%{server} будет подавать, %{receiver} — принимать."
 
@@ -3982,11 +3982,11 @@ msgstr "%{value}, выбрано."
 msgid "%{value}. Points gained: %{points}."
 msgstr "%{value}. Получаемые очки: %{points}."
 
-#: lib/axel_pong/client.rb:517
+#: lib/axel_pong/client.rb:520
 msgid "%{variant}. %{difficulty}. %{points} points to win."
 msgstr "%{variant}. %{difficulty}. %{points} очков для победы."
 
-#: lib/axel_pong/client.rb:517
+#: lib/axel_pong/client.rb:520
 msgid "%{variant}. %{difficulty}. Unlimited match."
 msgstr "%{variant}. %{difficulty}. Матч без ограничения по очкам."
 
@@ -8055,7 +8055,7 @@ msgstr "Все игроки приняли это предложение."
 msgid "All players accepted. Opening the match table."
 msgstr "Все приняли приглашение. Открывается стол матча."
 
-#: lib/tournaments/draft_details_editor.rb:24 lib/tournaments/draft_preview.rb:187 lib/tournaments/public_text.rb:104 lib/tournaments/tournament_setup_editor.rb:96
+#: lib/tournaments/draft_details_editor.rb:24 lib/tournaments/draft_preview.rb:187 lib/tournaments/public_text.rb:104 lib/tournaments/tournament_setup_editor.rb:97
 msgid "All possible compositions"
 msgstr "Все возможные составы"
 
@@ -8561,7 +8561,7 @@ msgstr "Подтвердить этот ход"
 msgid "Apă-Canal"
 msgstr "Водоканал"
 
-#: games/axel_pong.rb:52 lib/axel_pong/client.rb:519
+#: games/axel_pong.rb:52 lib/axel_pong/client.rb:522
 msgid "Arcade"
 msgstr "Аркада"
 
@@ -9375,7 +9375,7 @@ msgstr "B: прочитать текущий аукцион."
 msgid "B: respond to the buzzer."
 msgstr "B: ответить на сигнальную карту."
 
-#: __app.rb:1794 __app.rb:1838 games/krowa_support/leaderboards.rb:44 lib/darts/rankings/screen.rb:42 lib/game_room_presence_screen.rb:17 lib/game_room_screens.rb:748 lib/game_room_screens.rb:765 lib/game_screen.rb:843 lib/game_screen.rb:885 lib/game_statistics_screen.rb:119 lib/game_statistics_screen.rb:18 lib/game_statistics_screen.rb:78 lib/mania_pisania/survival_rankings_screen.rb:31 lib/recordings/ui.rb:247 lib/sports_rankings/screen.rb:243 lib/sports_rankings/screen.rb:59 lib/sports_rankings/screen.rb:89 lib/table_voice_screen.rb:158 lib/table_voice_screen.rb:176 lib/tournaments/draft_preview.rb:24 lib/tournaments/draft_preview.rb:77 lib/tournaments/draft_screen.rb:26 lib/tournaments/local_fixed_team_execution_details.rb:19 lib/tournaments/local_fixed_team_execution_screen.rb:103 lib/tournaments/local_fixed_team_plan_screen.rb:69 lib/tournaments/local_game_choice_dialog.rb:28 lib/tournaments/local_individual_plan_screen.rb:25 lib/tournaments/local_organizer_decision_screen.rb:28 lib/tournaments/local_participant_manager.rb:16 lib/tournaments/local_realtime_game_dialog.rb:44 lib/tournaments/local_test_hub.rb:58 lib/tournaments/local_tournament_overview.rb:26 lib/tournaments/match_entry_screen.rb:280 lib/tournaments/match_entry_screen.rb:375 lib/tournaments/operations_screen.rb:59 lib/tournaments/participant_manager.rb:20 lib/tournaments/partner_choice.rb:55 lib/tournaments/public_preview.rb:127 lib/tournaments/public_preview.rb:190 lib/tournaments/public_preview.rb:211 lib/tournaments/public_screen.rb:83 lib/tournaments/server_proposal_screen.rb:31 lib/tournaments/server_schedule_overview.rb:331 lib/tournaments/server_schedule_overview.rb:39 lib/tournaments/server_trial_hub.rb:33 lib/tournaments/tournament_invitation_screen.rb:13 lib/tournaments/tournament_invite_picker.rb:24 lib/tournaments/tournament_setup_editor.rb:120
+#: __app.rb:1794 __app.rb:1838 games/krowa_support/leaderboards.rb:44 lib/darts/rankings/screen.rb:42 lib/game_room_presence_screen.rb:17 lib/game_room_screens.rb:748 lib/game_room_screens.rb:765 lib/game_screen.rb:843 lib/game_screen.rb:885 lib/game_statistics_screen.rb:119 lib/game_statistics_screen.rb:18 lib/game_statistics_screen.rb:78 lib/mania_pisania/survival_rankings_screen.rb:31 lib/recordings/ui.rb:247 lib/sports_rankings/screen.rb:243 lib/sports_rankings/screen.rb:59 lib/sports_rankings/screen.rb:89 lib/table_voice_screen.rb:158 lib/table_voice_screen.rb:176 lib/tournaments/draft_preview.rb:24 lib/tournaments/draft_preview.rb:77 lib/tournaments/draft_screen.rb:26 lib/tournaments/local_fixed_team_execution_details.rb:19 lib/tournaments/local_fixed_team_execution_screen.rb:103 lib/tournaments/local_fixed_team_plan_screen.rb:69 lib/tournaments/local_game_choice_dialog.rb:28 lib/tournaments/local_individual_plan_screen.rb:25 lib/tournaments/local_organizer_decision_screen.rb:28 lib/tournaments/local_participant_manager.rb:16 lib/tournaments/local_realtime_game_dialog.rb:44 lib/tournaments/local_test_hub.rb:58 lib/tournaments/local_tournament_overview.rb:26 lib/tournaments/match_entry_screen.rb:280 lib/tournaments/match_entry_screen.rb:375 lib/tournaments/operations_screen.rb:59 lib/tournaments/participant_manager.rb:20 lib/tournaments/partner_choice.rb:55 lib/tournaments/public_preview.rb:127 lib/tournaments/public_preview.rb:190 lib/tournaments/public_preview.rb:211 lib/tournaments/public_screen.rb:83 lib/tournaments/server_proposal_screen.rb:31 lib/tournaments/server_schedule_overview.rb:331 lib/tournaments/server_schedule_overview.rb:39 lib/tournaments/server_trial_hub.rb:33 lib/tournaments/tournament_invitation_screen.rb:13 lib/tournaments/tournament_invite_picker.rb:24 lib/tournaments/tournament_setup_editor.rb:121
 msgid "Back"
 msgstr "Назад"
 
@@ -11700,7 +11700,7 @@ msgstr "Проверьте места: после общего места про
 msgid "Check the result: a winner cannot lose by forfeit, and all small-point values must be valid."
 msgstr "Проверьте результат. Победителю нельзя назначить техническое поражение, а малые очки должны быть допустимыми числами."
 
-#: lib/tournaments/tournament_dates_editor.rb:125 lib/tournaments/tournament_setup_editor.rb:223
+#: lib/tournaments/tournament_dates_editor.rb:125 lib/tournaments/tournament_setup_editor.rb:229
 msgid "Check tournament settings and dates: %{reason}"
 msgstr "Проверьте настройки и сроки турнира: %{reason}"
 
@@ -12466,7 +12466,7 @@ msgstr "Выберите, как ходят простые шашки и дам�
 msgid "Choose how the discard pile works"
 msgstr "Выберите, как работает сброс"
 
-#: lib/game_surfaces/packet_cards.rb:331
+#: lib/game_surfaces/packet_cards.rb:332
 msgid "Choose how to play %{card}"
 msgstr "Выберите способ розыгрыша: %{card}"
 
@@ -12834,7 +12834,7 @@ msgstr "Уточнены пункты меню для смены роли игр
 msgid "Clarified three questions in the Polish general-knowledge set following player reports."
 msgstr "По сообщениям игроков уточнены формулировки трёх вопросов в польском наборе общих знаний."
 
-#: games/audio_ball.rb:94 games/axel_pong.rb:52 lib/axel_pong/client.rb:519
+#: games/audio_ball.rb:94 games/axel_pong.rb:52 lib/axel_pong/client.rb:522
 msgid "Classic"
 msgstr "Классика"
 
@@ -13262,7 +13262,7 @@ msgstr "Подтверждённое место: %{seat}; команда: %{team
 msgid "Conflict — registration was not sent again."
 msgstr "Конфликт — регистрация не отправлена повторно."
 
-#: lib/tournaments/publication_editor.rb:218
+#: lib/tournaments/publication_editor.rb:219
 msgid "Conflict: publication was not confirmed. This form cannot send again. Check the operation in the local test hub."
 msgstr "Конфликт: публикация не подтверждена. Эта форма не может отправить её снова. Проверьте операцию в центре локальных тестов."
 
@@ -13801,11 +13801,11 @@ msgstr "Через океан"
 msgid "Crossroads"
 msgstr "Перекрёстки"
 
-#: lib/axel_pong/client.rb:316
+#: lib/axel_pong/client.rb:319
 msgid "Crowd off."
 msgstr "Звуки зрителей выключены."
 
-#: lib/axel_pong/client.rb:316
+#: lib/axel_pong/client.rb:319
 msgid "Crowd on."
 msgstr "Звуки зрителей включены."
 
@@ -14628,7 +14628,7 @@ msgstr "Дата"
 msgid "Date range: %{from} to %{to} (inclusive; Europe/Warsaw)"
 msgstr "Диапазон дат: с %{from} по %{to} (включительно; Europe/Warsaw)"
 
-#: lib/tournaments/tournament_dates_editor.rb:42 lib/tournaments/tournament_setup_editor.rb:104
+#: lib/tournaments/tournament_dates_editor.rb:42 lib/tournaments/tournament_setup_editor.rb:105
 msgid "Dates and playing hours"
 msgstr "Даты и часы игры"
 
@@ -16806,7 +16806,7 @@ msgstr "Enter в тексте правил добавляет новую стр�
 msgid "Enter non-negative limits."
 msgstr "Введите неотрицательные пределы."
 
-#: lib/tournaments/publication_editor.rb:259
+#: lib/tournaments/publication_editor.rb:260
 msgid "Enter nonblank tournament rules (up to 16384 UTF-8 bytes; only line breaks and tabs may be control characters)."
 msgstr "Введите непустые правила турнира: до 16384 байт UTF-8; из управляющих символов допустимы только переводы строк и табуляция."
 
@@ -17995,7 +17995,7 @@ msgstr "Финиш"
 msgid "Finish or cancel the current card choice first."
 msgstr "Сначала завершите или отмените текущий выбор карты."
 
-#: lib/game_surfaces/packet_cards.rb:199
+#: lib/game_surfaces/packet_cards.rb:200
 msgid "Finish or clear the prepared packet first."
 msgstr "Сначала сыграйте или очистите подготовленный пакет."
 
@@ -19089,7 +19089,7 @@ msgstr "Игра окончена."
 msgid "Game over. The word was not guessed."
 msgstr "Игра окончена. Слово не было отгадано."
 
-#: games/duck_racing_support/challenge_presentation.rb:177 games/duck_racing_support/challenge_presentation.rb:319 lib/audio_ball/client.rb:729 lib/axel_pong/client.rb:580 lib/participant_menu.rb:103 lib/participant_menu.rb:105 lib/table_activity_repository.rb:289
+#: games/duck_racing_support/challenge_presentation.rb:177 games/duck_racing_support/challenge_presentation.rb:319 lib/audio_ball/client.rb:729 lib/axel_pong/client.rb:583 lib/participant_menu.rb:103 lib/participant_menu.rb:105 lib/table_activity_repository.rb:289
 msgid "Game paused."
 msgstr "Игра приостановлена."
 
@@ -19462,7 +19462,7 @@ msgstr "Группы"
 msgid "Groups and knockout"
 msgstr "Группы и плей-офф"
 
-#: lib/tournaments/tournament_setup_editor.rb:174
+#: lib/tournaments/tournament_setup_editor.rb:180
 msgid "Groups and knockout currently require two individual players or two fixed pairs per match. Choose round robin for other match sizes."
 msgstr "Группы и плей-офф сейчас доступны для матчей двух отдельных игроков или двух постоянных пар. Для другого числа участников выберите «Каждый с каждым»."
 
@@ -20965,6 +20965,10 @@ msgstr "В обычном режиме вы получаете очки за к�
 #: games/generated/rulebooks/scrabble.rb:11
 msgid "In one move, place your new letters in a single row or column. Existing letters may fill the spaces between them, but the completed line cannot have empty gaps. Words read left to right or top to bottom, never diagonally. You may extend a word, cross it, or place letters beside it to make several shorter words. Every newly created word must be valid, not just the longest one. Accepted letters stay in place for the rest of the game."
 msgstr "За один ход размещайте новые буквы в одной строке или колонке. Существующие буквы могут заполнять пробелы между ними, но завершённая линия не может иметь пустых промежутков. Слова читаются слева направо или сверху вниз, никогда по диагонали. Вы можете продлить слово, пересечь его или разместить буквы рядом, чтобы образовать несколько коротких слов. Каждое вновь созданное слово должно быть действительным, а не только самое длинное. Принятые буквы остаются на месте до конца игры."
+
+#: lib/game_room_changelog.rb:908
+msgid "In online Axel Pong matches, the ball is less likely to freeze briefly after your opponent returns it."
+msgstr "В сетевых матчах Axel Pong мяч теперь реже замирает на мгновение после удара соперника."
 
 #: lib/game_room_changelog.rb:505
 msgid "In ordinary Countries and Cities, a player confirmed to have left the table is removed from the game. Their answers from the unfinished round are excluded from assessment. If the judge leaves, that round is cancelled and play resumes with a new judge. If fewer than two participants remain, the game is interrupted."
@@ -23407,7 +23411,7 @@ msgstr "Матч требует решения организатора"
 msgid "Match in progress"
 msgstr "Матч идёт"
 
-#: lib/axel_pong/client.rb:586
+#: lib/axel_pong/client.rb:589
 msgid "Match in progress."
 msgstr "Игра продолжается."
 
@@ -23423,7 +23427,7 @@ msgstr "Не удалось подтвердить отправку пригла
 msgid "Match options"
 msgstr "Параметры матча"
 
-#: lib/axel_pong/client.rb:503 lib/axel_pong/client.rb:584
+#: lib/axel_pong/client.rb:506 lib/axel_pong/client.rb:587
 msgid "Match paused. Waiting for synchronization."
 msgstr "Матч приостановлен. Ожидание синхронизации."
 
@@ -23453,7 +23457,7 @@ msgstr "Результат матча"
 msgid "Match result is uncertain. Check original local game before retrying."
 msgstr "Результат матча не подтверждён. Перед повторной попыткой проверьте исходную локальную партию."
 
-#: lib/axel_pong/client.rb:505
+#: lib/axel_pong/client.rb:508
 msgid "Match resumed."
 msgstr "Матч возобновлён."
 
@@ -24127,7 +24131,7 @@ msgstr ""
 msgid "Multiplayer pairing"
 msgstr "Подбор участников для матчей на несколько игроков"
 
-#: lib/tournaments/draft_details_editor.rb:25 lib/tournaments/draft_preview.rb:189 lib/tournaments/public_text.rb:104 lib/tournaments/tournament_setup_editor.rb:97
+#: lib/tournaments/draft_details_editor.rb:25 lib/tournaments/draft_preview.rb:189 lib/tournaments/public_text.rb:104 lib/tournaments/tournament_setup_editor.rb:98
 msgid "Multiplayer pairings"
 msgstr "Составы многопользовательских матчей"
 
@@ -24944,7 +24948,7 @@ msgstr "Здесь нет доступных приказов этого тип�
 msgid "No other field notation is available."
 msgstr "Другая нотация полей недоступна."
 
-#: lib/game_surfaces/packet_cards.rb:149
+#: lib/game_surfaces/packet_cards.rb:150
 msgid "No packet prepared."
 msgstr "Пакет не подготовлен."
 
@@ -26119,7 +26123,7 @@ msgstr "Обычный подсчёт начинается с 20 фу. Закр�
 msgid "Ordinary drawing takes one card. If afterwards you still have no playable card, your turn ends automatically. Otherwise you may play. Allow drawing with a playable card is on by default. Maximum cards drawn voluntarily in one turn is 3 by default (1–20); at the limit another draw is refused rather than silently ending the turn. With optional drawing disabled, you cannot draw while already holding a legal card."
 msgstr "Обычный добор берёт одну карту. Если после него подходящих карт всё ещё нет, ход заканчивается автоматически. Иначе можно сыграть. Добор при подходящей карте включён по умолчанию. Максимум добровольно взятых карт за ход — 3, диапазон 1–20; при пределе новый добор отклоняется, а не молча завершает ход. При отключённом добровольном доборе брать при подходящей карте нельзя."
 
-#: lib/tournaments/public_text.rb:152 lib/tournaments/public_text.rb:67 lib/tournaments/tournament_setup_editor.rb:118
+#: lib/tournaments/public_text.rb:152 lib/tournaments/public_text.rb:67 lib/tournaments/tournament_setup_editor.rb:119
 msgid "Organizer"
 msgstr "Организатор"
 
@@ -26422,11 +26426,11 @@ msgstr "Частично правильный, 1 очко"
 msgid "Partially correct, 5 points"
 msgstr "Частично правильный, 5 очков"
 
-#: lib/tournaments/tournament_setup_editor.rb:93
+#: lib/tournaments/tournament_setup_editor.rb:94
 msgid "Participant limit (maximum 128)"
 msgstr "Лимит участников (максимум 128)"
 
-#: lib/tournaments/tournament_setup_editor.rb:219
+#: lib/tournaments/tournament_setup_editor.rb:225
 msgid "Participant limit: enter a number from 2 to 128."
 msgstr "Лимит участников: введите число от 2 до 128."
 
@@ -26733,7 +26737,7 @@ msgstr "Период: %{period}"
 msgid "Permanent protection"
 msgstr "Постоянная защита"
 
-#: lib/axel_pong/client.rb:312 lib/recordings/controls.rb:33 lib/recordings/controls.rb:72
+#: lib/axel_pong/client.rb:315 lib/recordings/controls.rb:33 lib/recordings/controls.rb:72
 msgid "Perspective: %{player}."
 msgstr "Вид от лица игрока %{player}."
 
@@ -27240,7 +27244,7 @@ msgstr "Игроки могут смотреть на карты в своих �
 msgid "Players or teams"
 msgstr "Игроки или команды"
 
-#: lib/tournaments/draft_details_editor.rb:22 lib/tournaments/draft_preview.rb:188 lib/tournaments/public_text.rb:103 lib/tournaments/tournament_setup_editor.rb:95
+#: lib/tournaments/draft_details_editor.rb:22 lib/tournaments/draft_preview.rb:188 lib/tournaments/public_text.rb:103 lib/tournaments/tournament_setup_editor.rb:96
 msgid "Players per match"
 msgstr "Игроков в матче"
 
@@ -27845,7 +27849,7 @@ msgstr "Подготовленные комбинации"
 msgid "Prepared melds: %{points} points."
 msgstr "Подготовленные комбинации: %{points} очков."
 
-#: lib/game_surfaces/packet_cards.rb:136 lib/game_surfaces/packet_cards.rb:157
+#: lib/game_surfaces/packet_cards.rb:137 lib/game_surfaces/packet_cards.rb:158
 msgid "Prepared packet cleared."
 msgstr "Подготовленный пакет очищен."
 
@@ -28108,7 +28112,7 @@ msgstr "L читает все торги, Ctrl+L позволяет просмо
 msgid "Press S to hear the current points of every player. Press M to hear how many tiles remain in the wall for drawing. These are read-only announcements: they do not draw, discard or pass, and do not reveal other hands."
 msgstr "S читает текущие очки всех игроков. M сообщает число костей в стене для добора. Эти сообщения только читают данные: не берут и не сбрасывают кости, не пасуют и не раскрывают чужие руки."
 
-#: lib/game_surfaces/packet_cards.rb:173
+#: lib/game_surfaces/packet_cards.rb:174
 msgid "Press Shift+Enter to add or remove the current card from the prepared packet."
 msgstr "Нажмите Shift+Enter, чтобы добавить или удалить текущую карту из подготовленного пакета."
 
@@ -28392,15 +28396,15 @@ msgstr "Открытая область: %{cards}."
 msgid "Public toilet"
 msgstr "Общественный туалет"
 
-#: lib/tournaments/publication_editor.rb:214
+#: lib/tournaments/publication_editor.rb:215
 msgid "Publication confirmed in local test."
 msgstr "Публикация подтверждена в локальном тесте."
 
-#: lib/tournaments/tournament_setup_editor.rb:160 lib/tournaments/tournament_setup_editor.rb:206
+#: lib/tournaments/tournament_setup_editor.rb:166 lib/tournaments/tournament_setup_editor.rb:212
 msgid "Publication not confirmed. Check Operations before trying again."
 msgstr "Публикация не подтверждена. Перед новой попыткой откройте Операции."
 
-#: lib/tournaments/publication_editor.rb:234
+#: lib/tournaments/publication_editor.rb:235
 msgid "Publication not confirmed. This form cannot send again. Check the operation in the local test hub."
 msgstr "Публикация не подтверждена. Эта форма не может отправить её снова. Проверьте операцию в центре локальных тестов."
 
@@ -28498,7 +28502,7 @@ msgstr "Публикация результата Word Tower"
 msgid "Publishing a local test tournament"
 msgstr "Публикация локального тестового турнира"
 
-#: lib/tournaments/tournament_setup_editor.rb:119
+#: lib/tournaments/tournament_setup_editor.rb:120
 msgid "Publishing also enrolls you as a participant. You can withdraw before the tournament starts."
 msgstr "После публикации турнира вы тоже станете участником. До начала можно отказаться от участия."
 
@@ -29465,7 +29469,7 @@ msgstr "Регистрация ещё открыта. Матчи и группы
 msgid "Registration must close after it opens; both UTC times must be nonnegative and within the supported range."
 msgstr "Регистрация должна закрываться позже открытия; оба значения времени UTC должны быть неотрицательными и входить в поддерживаемый диапазон."
 
-#: lib/tournaments/publication_editor.rb:192
+#: lib/tournaments/publication_editor.rb:193
 msgid "Registration must close later than the moment you publish; both UTC times must be nonnegative and within the supported range."
 msgstr "Регистрация должна закрываться позже момента публикации; оба значения времени UTC должны быть неотрицательными и входить в поддерживаемый диапазон."
 
@@ -29881,7 +29885,7 @@ msgstr "Заказанное достоинство: %{rank}"
 msgid "Require baulk crossing during long English billiards breaks"
 msgstr "Требовать пересечения линии болкера при длинных сериях в английском бильярде"
 
-#: lib/tournaments/tournament_setup_editor.rb:220
+#: lib/tournaments/tournament_setup_editor.rb:226
 msgid "Required wins: enter a number from 1 to 99."
 msgstr "Необходимое число побед: введите число от 1 до 99."
 
@@ -30570,7 +30574,7 @@ msgctxt "categories"
 msgid "Room in a home"
 msgstr "Помещение в доме"
 
-#: lib/tournaments/draft_details_editor.rb:24 lib/tournaments/draft_preview.rb:187 lib/tournaments/public_text.rb:105 lib/tournaments/tournament_setup_editor.rb:96
+#: lib/tournaments/draft_details_editor.rb:24 lib/tournaments/draft_preview.rb:187 lib/tournaments/public_text.rb:105 lib/tournaments/tournament_setup_editor.rb:97
 msgid "Rotating compositions; equal appearances"
 msgstr "Чередование составов; одинаковое число матчей"
 
@@ -32815,15 +32819,15 @@ msgstr "Решающая схватка"
 msgid "Showdown: %{summary}."
 msgstr "Вскрытие: %{summary}."
 
-#: lib/axel_pong/client.rb:300
+#: lib/axel_pong/client.rb:303
 msgid "Side-wall cues: noise."
 msgstr "Сигналы боковых стен: шум."
 
-#: lib/axel_pong/client.rb:300
+#: lib/axel_pong/client.rb:303
 msgid "Side-wall cues: off."
 msgstr "Сигналы боковых стен выключены."
 
-#: lib/axel_pong/client.rb:301
+#: lib/axel_pong/client.rb:304
 msgid "Side-wall cues: tones."
 msgstr "Сигналы боковых стен: тоны."
 
@@ -36507,7 +36511,7 @@ msgstr "Не удалось выполнить операцию. Попробу�
 msgid "The operation could not be confirmed. Your draft has been kept; try again later."
 msgstr "Не удалось подтвердить операцию. Черновик сохранён; попробуйте ещё раз позже."
 
-#: lib/tournaments/publication_editor.rb:220
+#: lib/tournaments/publication_editor.rb:221
 msgid "The operation is outside the allowed window. This form cannot send again. Check the operation in the local test hub."
 msgstr "Операция вне разрешённого временного окна. Эта форма не может отправить её снова. Проверьте операцию в центре локальных тестов."
 
@@ -38047,7 +38051,7 @@ msgstr "Эти показатели поступают из последних �
 msgid "These counts come from recent reports by updated clients. Reports expire after about two minutes; rooms without an updated client reporting them may be missing."
 msgstr "Эти показатели поступают из последних отчётов обновлённых клиентов. Отчёты устаревают примерно через две минуты; комнаты без обновлённого клиента могут отсутствовать в отчётах."
 
-#: lib/tournaments/tournament_setup_editor.rb:222
+#: lib/tournaments/tournament_setup_editor.rb:228
 msgid "These group settings do not fit the participant limit. Change the limit or choose round robin."
 msgstr "Лимит участников не подходит для выбранных групп. Измените лимит или выберите круговой турнир."
 
@@ -38186,7 +38190,7 @@ msgstr "Третий сет."
 msgid "This 1000 card game variant requires exactly %{count} players."
 msgstr "Для этого варианта карточной игры «1000» требуется ровно %{count} игроков."
 
-#: lib/axel_pong/client.rb:71
+#: lib/axel_pong/client.rb:74
 msgid "This ELTEN version does not provide Communications."
 msgstr "В этой версии ELTEN нет поддержки Communications."
 
@@ -38341,27 +38345,27 @@ msgstr "Это поле не является доступным назначе�
 msgid "This field is not available in this mission."
 msgstr "В этой миссии такого поля нет."
 
-#: lib/tournaments/publication_editor.rb:173
+#: lib/tournaments/publication_editor.rb:174
 msgid "This form has not requested publication. Add or correct the playing windows in the saved draft."
 msgstr "Эта форма не запрашивала публикацию. Добавьте или исправьте игровые окна в сохранённом черновике."
 
-#: lib/tournaments/publication_editor.rb:175
+#: lib/tournaments/publication_editor.rb:176
 msgid "This form has not requested publication. Complete the match settings in the saved draft: tournament format, pairing, rematches and players per match."
 msgstr "Эта форма не запрашивала публикацию. Заполните настройки матчей в сохранённом черновике: формат турнира, схему встреч, ответные матчи и число игроков на матч."
 
-#: lib/tournaments/publication_editor.rb:177
+#: lib/tournaments/publication_editor.rb:178
 msgid "This form has not requested publication. Correct the game options in the saved draft."
 msgstr "Эта форма не запрашивала публикацию. Исправьте параметры игры в сохранённом черновике."
 
-#: lib/tournaments/publication_editor.rb:181
+#: lib/tournaments/publication_editor.rb:182
 msgid "This form has not requested publication. Correct the number of groups and qualifying places in the saved draft."
 msgstr "Эта форма не запрашивала публикацию. Исправьте число групп и мест для выхода в сохранённом черновике."
 
-#: lib/tournaments/publication_editor.rb:179
+#: lib/tournaments/publication_editor.rb:180
 msgid "This form has not requested publication. Correct the number of players per match in the saved draft."
 msgstr "Эта форма не запрашивала публикацию. Исправьте число игроков на матч в сохранённом черновике."
 
-#: lib/tournaments/publication_editor.rb:183
+#: lib/tournaments/publication_editor.rb:184
 msgid "This form has not requested publication. The saved draft contains invalid publication data. Correct it in Local tournament drafts."
 msgstr "Эта форма не запрашивала публикацию. Сохранённый черновик содержит недопустимые данные публикации. Исправьте их в локальных черновиках турниров."
 
@@ -38616,15 +38620,15 @@ msgstr "Этот вопрос уже отмечен."
 msgid "This question or note is too long to send."
 msgstr "Вопрос или примечание слишком длинные для отправки."
 
-#: lib/tournaments/publication_editor.rb:244
+#: lib/tournaments/publication_editor.rb:245
 msgid "This registration date or time does not exist. Choose another time."
 msgstr "Такой даты или времени регистрации не существует. Выберите другое время."
 
-#: lib/tournaments/publication_editor.rb:246
+#: lib/tournaments/publication_editor.rb:247
 msgid "This registration time is ambiguous in the computer's system time zone. Choose another time."
 msgstr "Это время регистрации неоднозначно в системном часовом поясе компьютера. Выберите другое время."
 
-#: lib/tournaments/publication_editor.rb:248
+#: lib/tournaments/publication_editor.rb:249
 msgid "This registration time is not supported by the computer's system time zone. Choose another time."
 msgstr "Системный часовой пояс компьютера не поддерживает это время регистрации. Выберите другое время."
 
@@ -39389,7 +39393,7 @@ msgstr "Матчи турнира"
 msgid "Tournament name"
 msgstr "Название турнира"
 
-#: lib/tournaments/tournament_setup_editor.rb:221
+#: lib/tournaments/tournament_setup_editor.rb:227
 msgid "Tournament name: enter a name."
 msgstr "Название турнира: введите название."
 
@@ -39449,11 +39453,11 @@ msgstr "Турнирные очки: победа — 2, ничья — 1, по�
 msgid "Tournament progress: %{completed} of %{total} matches completed"
 msgstr "Ход турнира: завершено %{completed} из %{total} матчей"
 
-#: lib/tournaments/tournament_setup_editor.rb:214
+#: lib/tournaments/tournament_setup_editor.rb:220
 msgid "Tournament published, but organizer enrollment was not confirmed. Check Operations before joining again."
 msgstr "Турнир опубликован, но регистрация организатора не подтверждена. Перед повторной регистрацией откройте Операции."
 
-#: lib/tournaments/tournament_setup_editor.rb:212
+#: lib/tournaments/tournament_setup_editor.rb:218
 msgid "Tournament published. You did not join because it is full."
 msgstr "Турнир опубликован. Вы не вошли в число участников: все места уже заняты."
 
@@ -41276,7 +41280,7 @@ msgstr "Ждём следующего раунда"
 msgid "Waiting for the next round."
 msgstr "Перерыв перед следующим раундом."
 
-#: lib/axel_pong/client.rb:582
+#: lib/axel_pong/client.rb:585
 msgid "Waiting for the next serve."
 msgstr "Ожидание следующей подачи."
 
@@ -41403,7 +41407,7 @@ msgstr "Воины Вселенной"
 msgid "Watch a word being built"
 msgstr "Наблюдение за составлением слова"
 
-#: lib/axel_pong/client.rb:547
+#: lib/axel_pong/client.rb:550
 msgid "Watching %{player}. %{server} serves."
 msgstr "Вы наблюдаете за %{player}. Подаёт %{server}."
 
@@ -41551,6 +41555,10 @@ msgstr "Если используются блайнды, их можно ост
 #: games/generated/rulebooks/battleship.rb:19
 msgid "When both fleets are ready, the first player at the table begins. On your turn, choose a square in Enemy waters and press Enter. A miss means there is no ship there. A hit means you struck part of a ship. Hit and sunk means every square of that particular ship has now been hit."
 msgstr "Когда оба флота готовы, начинает первый игрок за столом. В свой ход выберите клетку в водах врага и нажмите Enter. Промах означает, что там нет корабля. Попадание — значит, вы поразили часть корабля. Попадание и потопление означает, что все клетки конкретного корабля уже были поражены."
+
+#: lib/game_room_changelog.rb:909
+msgid "When creating a round-robin tournament, the suggested participant limit now takes the number of players per match into account. You can still set your own limit."
+msgstr "При создании кругового турнира предлагаемый лимит участников теперь зависит от числа игроков в одном матче. Вы по-прежнему можете задать свой лимит."
 
 #: games/generated/rulebooks/mania_pisania.rb:12
 msgid "When creating a table, choose Free typing and select a text before the table is published. Its title and character count, including spaces, appear in the table description and widget so players can see them before joining. By default, you play until the text ends. An optional time limit ends the round sooner. The other variants are described below. The chosen time limit is also visible in the table description and widget."
@@ -42529,7 +42537,7 @@ msgstr "Обменивать фишки можно, только если в м�
 msgid "You can follow Elten's settings, have characters read aloud, have words read aloud, hear both characters and words, or turn echo off entirely."
 msgstr "Можно следовать настройкам Elten, озвучивать символы, слова, и символы и слова либо полностью отключить эхо ввода."
 
-#: lib/axel_pong/client.rb:320
+#: lib/axel_pong/client.rb:323
 msgid "You can hurry your opponent only while waiting for their serve."
 msgstr "Вы можете торопить соперника только во время ожидания его подачи."
 
@@ -42869,7 +42877,7 @@ msgstr "У тебя нет костей в этой игре."
 msgid "You have no kings."
 msgstr "У вас нет дамок."
 
-#: games/base/shortcuts.rb:176 lib/game_surfaces.rb:1083 lib/game_surfaces/packet_cards.rb:209
+#: games/base/shortcuts.rb:176 lib/game_surfaces.rb:1083 lib/game_surfaces/packet_cards.rb:210
 msgid "You have no playable card."
 msgstr "У вас нет подходящей для розыгрыша карты."
 
@@ -43468,7 +43476,7 @@ msgstr "Твоя рука %{hand} из %{count}: %{total}"
 msgid "Your hand and your partner"
 msgstr "Ваши карты и партнёр"
 
-#: games/blackjack.rb:302 games/card_game.rb:106 games/dealt_card_game.rb:123 games/dealt_card_game.rb:140 games/duck_racing_support/presentation.rb:211 games/makao.rb:344 games/mille_bornes/presentation.rb:35 games/ninety_nine.rb:315 games/rummy_ui.rb:61 games/scientific_war.rb:797 games/spades.rb:840 games/three_five_eight.rb:399 games/tile_game.rb:152 games/tysiac.rb:418 games/uno.rb:475 lib/game_surfaces/packet_cards.rb:55
+#: games/blackjack.rb:302 games/card_game.rb:106 games/dealt_card_game.rb:123 games/dealt_card_game.rb:140 games/duck_racing_support/presentation.rb:211 games/makao.rb:344 games/mille_bornes/presentation.rb:35 games/ninety_nine.rb:315 games/rummy_ui.rb:61 games/scientific_war.rb:797 games/spades.rb:840 games/three_five_eight.rb:399 games/tile_game.rb:152 games/tysiac.rb:418 games/uno.rb:475 lib/game_surfaces/packet_cards.rb:56
 msgid "Your hand is empty"
 msgstr "Ваша рука пуста"
 

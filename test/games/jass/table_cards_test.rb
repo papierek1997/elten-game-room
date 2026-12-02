@@ -19,7 +19,7 @@ puts "PASS Jass table trick settlement"
 
 repo = CatHeadTailRepository.new(%w[A B C D])
 state = {phase: :choosing_trump, seats: %w[A B C D], dealer: 3, current_player: "A"}
-replay = GameRoomGames::Replay.new(state: state, current_player: "A")
+replay = GameRoomGames::Replay.new(state: state, current_player: "A", accepted_events: [], history: [])
 choice = game.legal_actions(replay, "A").find { |action| action["choice"] == "pass" }
 raise unless game.action_for(choice, replay, "A").first == :ok
 raise if game.send(:apply_replay_event, state, cht_event(1, "B", "choose_trump", "pass"), {}, repo, [])
@@ -48,7 +48,7 @@ raise unless game.action_for(decision.action, replay, "A").first == :ok
 puts "PASS Jass bot uses the shared table coordinator"
 
 raise unless game.team_size({}, player_count: 4) == 2
-state.merge!(phase: :playing, players: %w[A B C D], current_player: "D", play_count: 36,
+state.merge!(phase: :playing, round: 1, players: %w[A B C D], current_player: "D", play_count: 36,
   units: %w[team:0 team:1], unit_for: {"A"=>"team:0","B"=>"team:1","C"=>"team:0","D"=>"team:1"},
   scores: {"team:0"=>950,"team:1"=>500}, trick: [["A","AC"],["B","9H"],["C","JH"]])
 history = []

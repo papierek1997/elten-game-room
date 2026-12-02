@@ -78,10 +78,14 @@ begin
   service = AccessFeedbackApp.statistics_service
   assert(service && service.visit, 'Confirmed ordinary statistics could not collect a visit')
   tables.access_state = :unavailable
-  assert(!AccessFeedbackApp.analytics_enabled? && !service.visit && !service.flush,
+  metadata = GameRoomStatistics::Identity.create(players: %w[Alice Bob])
+  session = {'__statistics' => GameRoomStatistics::Identity.copy(metadata, started_at: 1_790_000_000)}
+  assert(!AccessFeedbackApp.analytics_enabled? && !service.visit && !service.started(session: session, game_id: 'darts') && !service.flush,
     'A captured statistics service ignored the known table denial')
   tables.access_state = :available
-  assert(AccessFeedbackApp.statistics_service.equal?(service) && service.visit, 'Recovered access replaced or lost the pending statistics context')
+  assert(AccessFeedbackApp.statistics_service.equal?(service) && !service.visit && service.started(session: session, game_id: 'darts'),
+    'Recovered access lost the pending visit or refused a new match on the same service')
+  assert(!service.started(session: session, game_id: 'darts'), 'Recovered access counted the match twice')
 ensure
   AccessFeedbackApp.stop_analytics
   AccessFeedbackApp.stop_darts_rankings

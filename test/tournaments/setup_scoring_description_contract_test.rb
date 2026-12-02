@@ -29,7 +29,7 @@ expected = 'Each match awards 2 tournament points per opponent beaten and 1 per 
 end
 
 # Editing an existing publication must preserve the organizer's own wording.
-publication = ui.publication(913, game: 'three_five_eight')
+publication = ui.publication(913, game: 'three_five_eight', 'participant_limit' => 12)
 original = Marshal.load(Marshal.dump(publication))
 published = []
 editor = GameRoomTournaments::TournamentSetupEditor.new(program: Object.new, registry: GameRoomGames::CATALOG,

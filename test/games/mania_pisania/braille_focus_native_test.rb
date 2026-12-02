@@ -66,7 +66,7 @@ Dir.mktmpdir('mania-braille-focus-') do |cache|
   game = GameRoomGames::ManiaPisania.new
   client = GameRoomTyping::Client.new(program, game)
   options = game.default_options.merge('variant'=>'free', 'text'=>'own', 'input'=>'braille')
-  view = Struct.new(:state, :players)
+  view = GameRoomGames::Replay
   counts = Hash.new(0)
   trace = TracePoint.new(:call) do |ev|
     counts[:open] += 1 if ev.self.equal?(GameRoomTyping::LibLouis) && ev.method_id == :discover
@@ -74,7 +74,7 @@ Dir.mktmpdir('mania-braille-focus-') do |cache|
   end
   trace.enable do
     [1, 1, 2].each do |round|
-      client.before_wait(view.new({phase: :active, round:round, seed:round, results:{}, options:options}, %w[Alice Bob]), 'Alice')
+      client.before_wait(view.new(state: {phase: :active, round:round, seed:round, results:{}, options:options}, players: %w[Alice Bob]), 'Alice')
     end
     2.times { client.close }
   end

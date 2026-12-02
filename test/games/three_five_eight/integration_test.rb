@@ -119,7 +119,7 @@ exchange = nil
 end
 assert(exchange && exchange["value"].start_with?("bot:"), "fixture never exchanged with a bot")
 assert(game.method(:event_sound_cues).owner == GameRoomGames::ThreeFiveEight, "3-5-8 still relies on a removed central sound switch")
-assert(audio["deal"] == ["shuffle"] && audio["choose_contract"] == [] &&
+assert(audio["deal"] == ["shuffle"] && audio["choose_contract"] == ["draw"] &&
   audio["discard"] == ["draw"] && audio["exchange"] == ["draw"] &&
   audio.key?("trump") && audio.key?("round"), "3-5-8 event audio hooks are incomplete")
 

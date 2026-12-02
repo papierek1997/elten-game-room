@@ -112,6 +112,10 @@ module GameRoomGames
         input.timestamp = GameRoomSessionClock.from_server(session, timestamp, event: row) if timestamp
         yield row, index if apply_replay_event(frame, input)
       end
+      # A cached prefix already has these derived fields. Append them after any
+      # rule-specific fields created by this batch, just as on a full replay.
+      state.delete(:winner)
+      state.delete(:draw)
       state[:winner], state[:draw] = frame.winner, frame.draw
     end
 

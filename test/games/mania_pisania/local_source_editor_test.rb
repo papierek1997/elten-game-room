@@ -31,7 +31,7 @@ resolved = probe.enable { GameRoomTyping::TextSelection.resolve(initial, library
 NativeOptionTest.assert(resolved['text'] == 'An orchard in blossom.' && document_builds == 1, 'Resolving a verified source parsed it more than once')
 
 options = game.table_creation_options({'variant'=>'free','text'=>'local','word_language'=>'en','input'=>'keyboard'}.merge(descriptor))
-replay = Struct.new(:state,:players).new({phase: :active, round: 1, seed: 1, options: options, results:{}}, ['Alice'])
+replay = GameRoomGames::Replay.new(state: {phase: :active, round: 1, seed: 1, options: options, results:{}}, players: ['Alice'])
 [[0,0,'An orchard in blossom.'],[1,1,'orchard in blossom.'],[4,0,'An orchard in blossom.']].each do |saved_position,expected,sentence|
   library.save_progress(source, 'position'=>saved_position)
   client = GameRoomTyping::Client.new(NativeOptionTest::Program.new, game)

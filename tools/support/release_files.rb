@@ -34,6 +34,8 @@ module GameRoomReleaseFiles
         directories.flat_map { |path| Dir.glob("#{path}/**/*", File::FNM_DOTMATCH) }
       candidates.select { |path| File.file?(path) && allowed?(path) }.sort
     end
+    # Identify missing root files before reporting a secondary require_relative failure.
+    require_inventory!(selected)
     ruby = selected.grep(/\.rb\z/).to_h { |path| [path, true] }
     roots = ruby.key?('lib/tournaments/shared_hub.rb') ? ruby.keys.reject { |path| path.start_with?('lib/tournaments/') } : ruby.keys
     retained = roots.to_h { |path| [path, true] }
@@ -50,8 +52,7 @@ module GameRoomReleaseFiles
       end
     end
     selected.reject! { |path| ruby.key?(path) && !retained.key?(path) }
-    missing = REQUIRED_FILES - selected
-    raise "Missing release files: #{missing.join(', ')}" unless missing.empty?
+    require_inventory!(selected)
     folded = selected.map(&:downcase)
     raise "Case-insensitive release path collision" unless folded.uniq == folded
     sounds = Hash.new(0)
@@ -72,6 +73,12 @@ module GameRoomReleaseFiles
     end
     selected.freeze
   end
+
+  def self.require_inventory!(selected)
+    missing = REQUIRED_FILES - selected
+    raise "Missing release files: #{missing.join(', ')}" unless missing.empty?
+  end
+  private_class_method :require_inventory!
 
   def self.contained_file(source, relative)
     actual = File.realpath(File.join(source, relative))

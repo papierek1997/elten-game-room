@@ -34,7 +34,8 @@ assert(GameRoomPong::Preferences.normalize('auto_return'=>'true', 'own_volume'=>
   {'auto_return'=>false, 'own_volume'=>0, 'opponent_volume'=>200, 'announcer_volume'=>100,'doubles_sounds'=>'seats'}, 'malformed preferences')
 state = {'unrelated'=>'keep', 'pong'=>defaults.dup, 'table_watch_games'=>['uno']}
 reads, writes, network = 0, 0, 0
-app = EltenGameRoom.new
+settings_class = Class.new(EltenGameRoom) # An isolated cold snapshot, also shared by the second instance below.
+app = settings_class.new
 app.define_singleton_method(:read_json) { |file, default:| assert(file == 'settings.json', 'wrong local file'); reads += 1; state }
 app.define_singleton_method(:update_json) { |file, default:, &block| assert(file == 'settings.json', 'wrong save file'); writes += 1; state = block.call(state); state }
 app.define_singleton_method(:run_network_task) { |*| network += 1; raise 'Pong settings loaded network preferences' }
@@ -89,7 +90,7 @@ begin
     end
     app.send(:show_pong_settings)
     assert(Marshal.dump(state) == before && app.send(:pong_preferences) == wanted, 'Cancel changed preferences')
-    copy = EltenGameRoom.new
+    copy = settings_class.new
     copy.define_singleton_method(:read_json) { |_, default:| state }
     assert(copy.send(:pong_preferences) == wanted, 'personal settings did not survive a fresh program instance')
   end

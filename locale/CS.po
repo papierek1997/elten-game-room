@@ -134,11 +134,11 @@ msgstr "%{building} u průchodu do %{place}"
 msgid "%{cards}. Total: %{total}."
 msgstr "%{cards}. Součet: %{total}."
 
-#: lib/game_surfaces/packet_cards.rb:261
+#: lib/game_surfaces/packet_cards.rb:262
 msgid "%{card} added to the packet."
 msgstr "Karta %{card} byla přidána do skupiny karet."
 
-#: lib/game_surfaces/packet_cards.rb:258
+#: lib/game_surfaces/packet_cards.rb:259
 msgid "%{card} removed from the packet."
 msgstr "Karta %{card} byla odebrána ze skupiny karet."
 
@@ -186,7 +186,7 @@ msgstr "%{card}; barva %{colour}"
 msgid "%{card}; current colour: %{colour}."
 msgstr "%{card}; aktuální barva: %{colour}."
 
-#: lib/game_surfaces/meld_cards.rb:233 lib/game_surfaces/packet_cards.rb:297
+#: lib/game_surfaces/meld_cards.rb:233 lib/game_surfaces/packet_cards.rb:298
 msgid "%{card}; selected"
 msgstr "%{card}; vybraná"
 
@@ -2649,7 +2649,7 @@ msgstr[0] "%{player} získává %{points} bod."
 msgstr[1] "%{player} získává %{points} body."
 msgstr[2] "%{player} získává %{points} bodů."
 
-#: games/public_event_replay.rb:200
+#: games/public_event_replay.rb:204
 msgid "%{player} scores. %{first}: %{one}; %{second}: %{two}."
 msgstr "Hráč %{player} získává bod. %{first}: %{one}; %{second}: %{two}."
 
@@ -2680,7 +2680,7 @@ msgstr "Hráč %{player} poslal figurku %{pawn} hráče %{opponent} zpět na zá
 msgid "%{player} serves to %{receiver}."
 msgstr "Podává %{player}, přijímá %{receiver}."
 
-#: lib/audio_ball/client.rb:705 lib/axel_pong/client.rb:539 lib/game_surfaces/realtime_information.rb:29 lib/game_surfaces/realtime_information.rb:67
+#: lib/audio_ball/client.rb:705 lib/axel_pong/client.rb:542 lib/game_surfaces/realtime_information.rb:29 lib/game_surfaces/realtime_information.rb:67
 msgid "%{player} serves."
 msgstr "Hráč %{player} podává."
 
@@ -3006,7 +3006,7 @@ msgstr "Hráč %{player} vyhrál aukci nemovitosti %{property} za %{amount}."
 msgid "%{player} won the game with %{points} points."
 msgstr "Hráč %{player} vyhrál hru s bodovým ziskem %{points}."
 
-#: games/audio_ball.rb:230 games/axel_pong.rb:143 games/base.rb:544 games/base.rb:667 games/categories.rb:955 games/dealt_card_game.rb:188 games/ludo.rb:193 games/ludo.rb:400 games/mille_bornes/presentation.rb:127 games/public_event_replay.rb:207 games/quiz_party.rb:820 games/rummy.rb:578 games/sound_rts.rb:110
+#: games/audio_ball.rb:230 games/axel_pong.rb:143 games/base.rb:544 games/base.rb:667 games/categories.rb:955 games/dealt_card_game.rb:188 games/ludo.rb:193 games/ludo.rb:400 games/mille_bornes/presentation.rb:127 games/public_event_replay.rb:211 games/quiz_party.rb:820 games/rummy.rb:578 games/sound_rts.rb:110
 msgid "%{player} won the game."
 msgstr "Hráč %{player} vyhrál hru."
 
@@ -3678,7 +3678,7 @@ msgstr "%{sender} tě zve k pokračování turnajového zápasu (%{game})."
 msgid "%{sender}; %{name}; %{date}"
 msgstr "%{sender}; %{name}; %{date}"
 
-#: lib/axel_pong/client.rb:532 lib/game_surfaces/realtime_information.rb:26
+#: lib/axel_pong/client.rb:535 lib/game_surfaces/realtime_information.rb:26
 msgid "%{server} will serve against %{receiver}."
 msgstr "Hráč %{server} bude podávat proti hráči %{receiver}."
 
@@ -3922,11 +3922,11 @@ msgstr "%{value}, vybráno."
 msgid "%{value}. Points gained: %{points}."
 msgstr "%{value}. Získané body: %{points}."
 
-#: lib/axel_pong/client.rb:517
+#: lib/axel_pong/client.rb:520
 msgid "%{variant}. %{difficulty}. %{points} points to win."
 msgstr "%{variant}. %{difficulty}. Počet bodů k vítězství: %{points}."
 
-#: lib/axel_pong/client.rb:517
+#: lib/axel_pong/client.rb:520
 msgid "%{variant}. %{difficulty}. Unlimited match."
 msgstr ""
 
@@ -7980,7 +7980,7 @@ msgstr "Všichni hráči tento návrh přijali."
 msgid "All players accepted. Opening the match table."
 msgstr "Všichni přijali pozvánku. Otevírá se stůl pro zápas."
 
-#: lib/tournaments/draft_details_editor.rb:24 lib/tournaments/draft_preview.rb:187 lib/tournaments/public_text.rb:104 lib/tournaments/tournament_setup_editor.rb:96
+#: lib/tournaments/draft_details_editor.rb:24 lib/tournaments/draft_preview.rb:187 lib/tournaments/public_text.rb:104 lib/tournaments/tournament_setup_editor.rb:97
 msgid "All possible compositions"
 msgstr "Všechny možné sestavy"
 
@@ -8486,7 +8486,7 @@ msgstr "Schválit vyhodnocení tohoto tahu"
 msgid "Apă-Canal"
 msgstr "Vodovody a kanalizace"
 
-#: games/axel_pong.rb:52 lib/axel_pong/client.rb:519
+#: games/axel_pong.rb:52 lib/axel_pong/client.rb:522
 msgid "Arcade"
 msgstr "Arkádový"
 
@@ -9300,7 +9300,7 @@ msgstr "B: přečtěte aktuální dražbu."
 msgid "B: respond to the buzzer."
 msgstr "B: zareagujte na bzučák."
 
-#: __app.rb:1794 __app.rb:1838 games/krowa_support/leaderboards.rb:44 lib/darts/rankings/screen.rb:42 lib/game_room_presence_screen.rb:17 lib/game_room_screens.rb:748 lib/game_room_screens.rb:765 lib/game_screen.rb:843 lib/game_screen.rb:885 lib/game_statistics_screen.rb:119 lib/game_statistics_screen.rb:18 lib/game_statistics_screen.rb:78 lib/mania_pisania/survival_rankings_screen.rb:31 lib/recordings/ui.rb:247 lib/sports_rankings/screen.rb:243 lib/sports_rankings/screen.rb:59 lib/sports_rankings/screen.rb:89 lib/table_voice_screen.rb:158 lib/table_voice_screen.rb:176 lib/tournaments/draft_preview.rb:24 lib/tournaments/draft_preview.rb:77 lib/tournaments/draft_screen.rb:26 lib/tournaments/local_fixed_team_execution_details.rb:19 lib/tournaments/local_fixed_team_execution_screen.rb:103 lib/tournaments/local_fixed_team_plan_screen.rb:69 lib/tournaments/local_game_choice_dialog.rb:28 lib/tournaments/local_individual_plan_screen.rb:25 lib/tournaments/local_organizer_decision_screen.rb:28 lib/tournaments/local_participant_manager.rb:16 lib/tournaments/local_realtime_game_dialog.rb:44 lib/tournaments/local_test_hub.rb:58 lib/tournaments/local_tournament_overview.rb:26 lib/tournaments/match_entry_screen.rb:280 lib/tournaments/match_entry_screen.rb:375 lib/tournaments/operations_screen.rb:59 lib/tournaments/participant_manager.rb:20 lib/tournaments/partner_choice.rb:55 lib/tournaments/public_preview.rb:127 lib/tournaments/public_preview.rb:190 lib/tournaments/public_preview.rb:211 lib/tournaments/public_screen.rb:83 lib/tournaments/server_proposal_screen.rb:31 lib/tournaments/server_schedule_overview.rb:331 lib/tournaments/server_schedule_overview.rb:39 lib/tournaments/server_trial_hub.rb:33 lib/tournaments/tournament_invitation_screen.rb:13 lib/tournaments/tournament_invite_picker.rb:24 lib/tournaments/tournament_setup_editor.rb:120
+#: __app.rb:1794 __app.rb:1838 games/krowa_support/leaderboards.rb:44 lib/darts/rankings/screen.rb:42 lib/game_room_presence_screen.rb:17 lib/game_room_screens.rb:748 lib/game_room_screens.rb:765 lib/game_screen.rb:843 lib/game_screen.rb:885 lib/game_statistics_screen.rb:119 lib/game_statistics_screen.rb:18 lib/game_statistics_screen.rb:78 lib/mania_pisania/survival_rankings_screen.rb:31 lib/recordings/ui.rb:247 lib/sports_rankings/screen.rb:243 lib/sports_rankings/screen.rb:59 lib/sports_rankings/screen.rb:89 lib/table_voice_screen.rb:158 lib/table_voice_screen.rb:176 lib/tournaments/draft_preview.rb:24 lib/tournaments/draft_preview.rb:77 lib/tournaments/draft_screen.rb:26 lib/tournaments/local_fixed_team_execution_details.rb:19 lib/tournaments/local_fixed_team_execution_screen.rb:103 lib/tournaments/local_fixed_team_plan_screen.rb:69 lib/tournaments/local_game_choice_dialog.rb:28 lib/tournaments/local_individual_plan_screen.rb:25 lib/tournaments/local_organizer_decision_screen.rb:28 lib/tournaments/local_participant_manager.rb:16 lib/tournaments/local_realtime_game_dialog.rb:44 lib/tournaments/local_test_hub.rb:58 lib/tournaments/local_tournament_overview.rb:26 lib/tournaments/match_entry_screen.rb:280 lib/tournaments/match_entry_screen.rb:375 lib/tournaments/operations_screen.rb:59 lib/tournaments/participant_manager.rb:20 lib/tournaments/partner_choice.rb:55 lib/tournaments/public_preview.rb:127 lib/tournaments/public_preview.rb:190 lib/tournaments/public_preview.rb:211 lib/tournaments/public_screen.rb:83 lib/tournaments/server_proposal_screen.rb:31 lib/tournaments/server_schedule_overview.rb:331 lib/tournaments/server_schedule_overview.rb:39 lib/tournaments/server_trial_hub.rb:33 lib/tournaments/tournament_invitation_screen.rb:13 lib/tournaments/tournament_invite_picker.rb:24 lib/tournaments/tournament_setup_editor.rb:121
 msgid "Back"
 msgstr "Zpět"
 
@@ -11621,7 +11621,7 @@ msgstr "Zkontroluj pořadí. Pokud se dva hráči dělí o první místo, dalš�
 msgid "Check the result: a winner cannot lose by forfeit, and all small-point values must be valid."
 msgstr "Zkontroluj výsledek. Vítěz nemůže prohrát kontumačně a pomocné body musí být platná čísla."
 
-#: lib/tournaments/tournament_dates_editor.rb:125 lib/tournaments/tournament_setup_editor.rb:223
+#: lib/tournaments/tournament_dates_editor.rb:125 lib/tournaments/tournament_setup_editor.rb:229
 msgid "Check tournament settings and dates: %{reason}"
 msgstr "Zkontrolujte nastavení a termíny turnaje: %{reason}"
 
@@ -12387,7 +12387,7 @@ msgstr ""
 msgid "Choose how the discard pile works"
 msgstr ""
 
-#: lib/game_surfaces/packet_cards.rb:331
+#: lib/game_surfaces/packet_cards.rb:332
 msgid "Choose how to play %{card}"
 msgstr "Vyberte způsob zahrání karty %{card}"
 
@@ -12747,7 +12747,7 @@ msgstr "Zpřesnili jsme volby pro změnu hráče na pozorovatele a naopak: nabí
 msgid "Clarified three questions in the Polish general-knowledge set following player reports."
 msgstr "Na základě hlášení hráčů bylo upřesněno znění tří otázek v polské sadě všeobecných znalostí."
 
-#: games/audio_ball.rb:94 games/axel_pong.rb:52 lib/axel_pong/client.rb:519
+#: games/audio_ball.rb:94 games/axel_pong.rb:52 lib/axel_pong/client.rb:522
 msgid "Classic"
 msgstr "Klasická"
 
@@ -13175,7 +13175,7 @@ msgstr ""
 msgid "Conflict — registration was not sent again."
 msgstr "Konflikt — přihláška nebyla odeslána znovu."
 
-#: lib/tournaments/publication_editor.rb:218
+#: lib/tournaments/publication_editor.rb:219
 msgid "Conflict: publication was not confirmed. This form cannot send again. Check the operation in the local test hub."
 msgstr ""
 
@@ -13707,11 +13707,11 @@ msgstr "Přes oceán"
 msgid "Crossroads"
 msgstr "Křižovatky"
 
-#: lib/axel_pong/client.rb:316
+#: lib/axel_pong/client.rb:319
 msgid "Crowd off."
 msgstr "Zvuky publika vypnuty."
 
-#: lib/axel_pong/client.rb:316
+#: lib/axel_pong/client.rb:319
 msgid "Crowd on."
 msgstr "Zvuky publika zapnuty."
 
@@ -14534,7 +14534,7 @@ msgstr "Datum"
 msgid "Date range: %{from} to %{to} (inclusive; Europe/Warsaw)"
 msgstr ""
 
-#: lib/tournaments/tournament_dates_editor.rb:42 lib/tournaments/tournament_setup_editor.rb:104
+#: lib/tournaments/tournament_dates_editor.rb:42 lib/tournaments/tournament_setup_editor.rb:105
 msgid "Dates and playing hours"
 msgstr "Termíny a herní časy"
 
@@ -16701,7 +16701,7 @@ msgstr ""
 msgid "Enter non-negative limits."
 msgstr "Zadejte nezáporné limity."
 
-#: lib/tournaments/publication_editor.rb:259
+#: lib/tournaments/publication_editor.rb:260
 msgid "Enter nonblank tournament rules (up to 16384 UTF-8 bytes; only line breaks and tabs may be control characters)."
 msgstr ""
 
@@ -17879,7 +17879,7 @@ msgstr "Cíl"
 msgid "Finish or cancel the current card choice first."
 msgstr "Nejprve dokončete nebo zrušte aktuální výběr karty."
 
-#: lib/game_surfaces/packet_cards.rb:199
+#: lib/game_surfaces/packet_cards.rb:200
 msgid "Finish or clear the prepared packet first."
 msgstr "Nejprve dokončete nebo zrušte připravenou skupinu karet."
 
@@ -18965,7 +18965,7 @@ msgstr "Konec hry."
 msgid "Game over. The word was not guessed."
 msgstr "Konec hry. Slovo nebylo uhodnuto."
 
-#: games/duck_racing_support/challenge_presentation.rb:177 games/duck_racing_support/challenge_presentation.rb:319 lib/audio_ball/client.rb:729 lib/axel_pong/client.rb:580 lib/participant_menu.rb:103 lib/participant_menu.rb:105 lib/table_activity_repository.rb:289
+#: games/duck_racing_support/challenge_presentation.rb:177 games/duck_racing_support/challenge_presentation.rb:319 lib/audio_ball/client.rb:729 lib/axel_pong/client.rb:583 lib/participant_menu.rb:103 lib/participant_menu.rb:105 lib/table_activity_repository.rb:289
 msgid "Game paused."
 msgstr "Hra je pozastavena."
 
@@ -19338,7 +19338,7 @@ msgstr "Skupiny"
 msgid "Groups and knockout"
 msgstr "Skupiny a vyřazovací část"
 
-#: lib/tournaments/tournament_setup_editor.rb:174
+#: lib/tournaments/tournament_setup_editor.rb:180
 msgid "Groups and knockout currently require two individual players or two fixed pairs per match. Choose round robin for other match sizes."
 msgstr "Skupiny a vyřazovací část nyní vyžadují dva jednotlivce nebo dvě stálé dvojice v každém zápase. Pro jiný počet hráčů zvolte každý s každým."
 
@@ -20828,6 +20828,10 @@ msgstr ""
 #: games/generated/rulebooks/scrabble.rb:11
 msgid "In one move, place your new letters in a single row or column. Existing letters may fill the spaces between them, but the completed line cannot have empty gaps. Words read left to right or top to bottom, never diagonally. You may extend a word, cross it, or place letters beside it to make several shorter words. Every newly created word must be valid, not just the longest one. Accepted letters stay in place for the rest of the game."
 msgstr ""
+
+#: lib/game_room_changelog.rb:908
+msgid "In online Axel Pong matches, the ball is less likely to freeze briefly after your opponent returns it."
+msgstr "Při hře Axel Pongu po síti se míček po soupeřově úderu méně často na okamžik zastaví."
 
 #: lib/game_room_changelog.rb:505
 msgid "In ordinary Countries and Cities, a player confirmed to have left the table is removed from the game. Their answers from the unfinished round are excluded from assessment. If the judge leaves, that round is cancelled and play resumes with a new judge. If fewer than two participants remain, the game is interrupted."
@@ -23238,7 +23242,7 @@ msgstr ""
 msgid "Match in progress"
 msgstr ""
 
-#: lib/axel_pong/client.rb:586
+#: lib/axel_pong/client.rb:589
 msgid "Match in progress."
 msgstr "Zápas probíhá."
 
@@ -23254,7 +23258,7 @@ msgstr "Odeslání pozvánky na zápas se nepodařilo potvrdit u těchto hráč�
 msgid "Match options"
 msgstr "Možnosti zápasu"
 
-#: lib/axel_pong/client.rb:503 lib/axel_pong/client.rb:584
+#: lib/axel_pong/client.rb:506 lib/axel_pong/client.rb:587
 msgid "Match paused. Waiting for synchronization."
 msgstr "Zápas je pozastaven. Čeká se na synchronizaci."
 
@@ -23284,7 +23288,7 @@ msgstr "Výsledek zápasu"
 msgid "Match result is uncertain. Check original local game before retrying."
 msgstr ""
 
-#: lib/axel_pong/client.rb:505
+#: lib/axel_pong/client.rb:508
 msgid "Match resumed."
 msgstr "Zápas pokračuje."
 
@@ -23948,7 +23952,7 @@ msgstr ""
 msgid "Multiplayer pairing"
 msgstr "Sestavení zápasů pro více hráčů"
 
-#: lib/tournaments/draft_details_editor.rb:25 lib/tournaments/draft_preview.rb:189 lib/tournaments/public_text.rb:104 lib/tournaments/tournament_setup_editor.rb:97
+#: lib/tournaments/draft_details_editor.rb:25 lib/tournaments/draft_preview.rb:189 lib/tournaments/public_text.rb:104 lib/tournaments/tournament_setup_editor.rb:98
 msgid "Multiplayer pairings"
 msgstr "Sestavy zápasů pro více hráčů"
 
@@ -24765,7 +24769,7 @@ msgstr "Takový rozkaz tu nelze vydat."
 msgid "No other field notation is available."
 msgstr "Jiný způsob označování polí není dostupný."
 
-#: lib/game_surfaces/packet_cards.rb:149
+#: lib/game_surfaces/packet_cards.rb:150
 msgid "No packet prepared."
 msgstr "Není připravena žádná skupina karet."
 
@@ -25940,7 +25944,7 @@ msgstr ""
 msgid "Ordinary drawing takes one card. If afterwards you still have no playable card, your turn ends automatically. Otherwise you may play. Allow drawing with a playable card is on by default. Maximum cards drawn voluntarily in one turn is 3 by default (1–20); at the limit another draw is refused rather than silently ending the turn. With optional drawing disabled, you cannot draw while already holding a legal card."
 msgstr ""
 
-#: lib/tournaments/public_text.rb:152 lib/tournaments/public_text.rb:67 lib/tournaments/tournament_setup_editor.rb:118
+#: lib/tournaments/public_text.rb:152 lib/tournaments/public_text.rb:67 lib/tournaments/tournament_setup_editor.rb:119
 msgid "Organizer"
 msgstr "Pořadatel"
 
@@ -26243,11 +26247,11 @@ msgstr "Částečně správně, 1 bod"
 msgid "Partially correct, 5 points"
 msgstr "Částečně správná, 5 bodů"
 
-#: lib/tournaments/tournament_setup_editor.rb:93
+#: lib/tournaments/tournament_setup_editor.rb:94
 msgid "Participant limit (maximum 128)"
 msgstr "Limit účastníků (nejvýše 128)"
 
-#: lib/tournaments/tournament_setup_editor.rb:219
+#: lib/tournaments/tournament_setup_editor.rb:225
 msgid "Participant limit: enter a number from 2 to 128."
 msgstr "Limit účastníků: zadejte číslo od 2 do 128."
 
@@ -26554,7 +26558,7 @@ msgstr ""
 msgid "Permanent protection"
 msgstr "Trvalá ochrana"
 
-#: lib/axel_pong/client.rb:312 lib/recordings/controls.rb:33 lib/recordings/controls.rb:72
+#: lib/axel_pong/client.rb:315 lib/recordings/controls.rb:33 lib/recordings/controls.rb:72
 msgid "Perspective: %{player}."
 msgstr "Pohled hráče %{player}."
 
@@ -27058,7 +27062,7 @@ msgstr ""
 msgid "Players or teams"
 msgstr "Hráči nebo týmy"
 
-#: lib/tournaments/draft_details_editor.rb:22 lib/tournaments/draft_preview.rb:188 lib/tournaments/public_text.rb:103 lib/tournaments/tournament_setup_editor.rb:95
+#: lib/tournaments/draft_details_editor.rb:22 lib/tournaments/draft_preview.rb:188 lib/tournaments/public_text.rb:103 lib/tournaments/tournament_setup_editor.rb:96
 msgid "Players per match"
 msgstr "Hráčů v zápase"
 
@@ -27663,7 +27667,7 @@ msgstr "Připravené kombinace"
 msgid "Prepared melds: %{points} points."
 msgstr "Připravené kombinace; počet bodů: %{points}."
 
-#: lib/game_surfaces/packet_cards.rb:136 lib/game_surfaces/packet_cards.rb:157
+#: lib/game_surfaces/packet_cards.rb:137 lib/game_surfaces/packet_cards.rb:158
 msgid "Prepared packet cleared."
 msgstr "Připravená skupina karet byla vymazána."
 
@@ -27926,7 +27930,7 @@ msgstr ""
 msgid "Press S to hear the current points of every player. Press M to hear how many tiles remain in the wall for drawing. These are read-only announcements: they do not draw, discard or pass, and do not reveal other hands."
 msgstr ""
 
-#: lib/game_surfaces/packet_cards.rb:173
+#: lib/game_surfaces/packet_cards.rb:174
 msgid "Press Shift+Enter to add or remove the current card from the prepared packet."
 msgstr "Stisknutím Shift+Enter přidáte aktuální kartu do připravené skupiny karet nebo ji z ní odeberete."
 
@@ -28210,15 +28214,15 @@ msgstr "Společná nabídka: %{cards}."
 msgid "Public toilet"
 msgstr "Veřejné toalety"
 
-#: lib/tournaments/publication_editor.rb:214
+#: lib/tournaments/publication_editor.rb:215
 msgid "Publication confirmed in local test."
 msgstr ""
 
-#: lib/tournaments/tournament_setup_editor.rb:160 lib/tournaments/tournament_setup_editor.rb:206
+#: lib/tournaments/tournament_setup_editor.rb:166 lib/tournaments/tournament_setup_editor.rb:212
 msgid "Publication not confirmed. Check Operations before trying again."
 msgstr "Zveřejnění nebylo potvrzeno. Před dalším pokusem zkontrolujte Operace."
 
-#: lib/tournaments/publication_editor.rb:234
+#: lib/tournaments/publication_editor.rb:235
 msgid "Publication not confirmed. This form cannot send again. Check the operation in the local test hub."
 msgstr ""
 
@@ -28316,7 +28320,7 @@ msgstr "Zveřejňování výsledku Věže slov"
 msgid "Publishing a local test tournament"
 msgstr ""
 
-#: lib/tournaments/tournament_setup_editor.rb:119
+#: lib/tournaments/tournament_setup_editor.rb:120
 msgid "Publishing also enrolls you as a participant. You can withdraw before the tournament starts."
 msgstr "Zveřejněním turnaje se do něj také přihlásíte. Před zahájením se můžete odhlásit."
 
@@ -29264,7 +29268,7 @@ msgstr ""
 msgid "Registration is still open. Matches and groups will be created after it closes."
 msgstr "Přihlašování ještě probíhá. Zápasy a skupiny vzniknou po jeho ukončení."
 
-#: lib/tournaments/publication_editor.rb:192
+#: lib/tournaments/publication_editor.rb:193
 msgid "Registration must close later than the moment you publish; both UTC times must be nonnegative and within the supported range."
 msgstr ""
 
@@ -29648,7 +29652,7 @@ msgstr "Požadovaná hodnota: %{rank}"
 msgid "Require baulk crossing during long English billiards breaks"
 msgstr "Vyžadovat překročení čáry baulk při dlouhých nábězích v anglickém kulečníku"
 
-#: lib/tournaments/tournament_setup_editor.rb:220
+#: lib/tournaments/tournament_setup_editor.rb:226
 msgid "Required wins: enter a number from 1 to 99."
 msgstr "Požadovaná vítězství: zadejte číslo od 1 do 99."
 
@@ -30330,7 +30334,7 @@ msgctxt "categories"
 msgid "Room in a home"
 msgstr "Místnost v domě"
 
-#: lib/tournaments/draft_details_editor.rb:24 lib/tournaments/draft_preview.rb:187 lib/tournaments/public_text.rb:105 lib/tournaments/tournament_setup_editor.rb:96
+#: lib/tournaments/draft_details_editor.rb:24 lib/tournaments/draft_preview.rb:187 lib/tournaments/public_text.rb:105 lib/tournaments/tournament_setup_editor.rb:97
 msgid "Rotating compositions; equal appearances"
 msgstr "Střídání sestav; stejný počet zápasů"
 
@@ -32572,15 +32576,15 @@ msgstr "Rozhodující střet"
 msgid "Showdown: %{summary}."
 msgstr "Odkrytí karet: %{summary}."
 
-#: lib/axel_pong/client.rb:300
+#: lib/axel_pong/client.rb:303
 msgid "Side-wall cues: noise."
 msgstr "Zvuky bočních stěn: šum."
 
-#: lib/axel_pong/client.rb:300
+#: lib/axel_pong/client.rb:303
 msgid "Side-wall cues: off."
 msgstr "Zvuky bočních stěn: vypnuté."
 
-#: lib/axel_pong/client.rb:301
+#: lib/axel_pong/client.rb:304
 msgid "Side-wall cues: tones."
 msgstr "Zvuky bočních stěn: tóny."
 
@@ -36238,7 +36242,7 @@ msgstr "Operaci se nepodařilo dokončit. Zkuste to prosím znovu."
 msgid "The operation could not be confirmed. Your draft has been kept; try again later."
 msgstr "Operaci se nepodařilo potvrdit. Koncept zůstal zachován; zkus to později."
 
-#: lib/tournaments/publication_editor.rb:220
+#: lib/tournaments/publication_editor.rb:221
 msgid "The operation is outside the allowed window. This form cannot send again. Check the operation in the local test hub."
 msgstr ""
 
@@ -37764,7 +37768,7 @@ msgstr ""
 msgid "These counts come from recent reports by updated clients. Reports expire after about two minutes; rooms without an updated client reporting them may be missing."
 msgstr ""
 
-#: lib/tournaments/tournament_setup_editor.rb:222
+#: lib/tournaments/tournament_setup_editor.rb:228
 msgid "These group settings do not fit the participant limit. Change the limit or choose round robin."
 msgstr "Limit účastníků neodpovídá nastavení skupin. Změňte limit nebo vyberte systém každý s každým."
 
@@ -37903,7 +37907,7 @@ msgstr "Třetí set."
 msgid "This 1000 card game variant requires exactly %{count} players."
 msgstr "Požadovaný počet hráčů pro tuto variantu hry Tisíc je přesně %{count}."
 
-#: lib/axel_pong/client.rb:71
+#: lib/axel_pong/client.rb:74
 msgid "This ELTEN version does not provide Communications."
 msgstr "Tato verze ELTEN neposkytuje Communications."
 
@@ -38058,27 +38062,27 @@ msgstr "Na toto pole nelze táhnout."
 msgid "This field is not available in this mission."
 msgstr "V této misi takové pole není."
 
-#: lib/tournaments/publication_editor.rb:173
+#: lib/tournaments/publication_editor.rb:174
 msgid "This form has not requested publication. Add or correct the playing windows in the saved draft."
 msgstr ""
 
-#: lib/tournaments/publication_editor.rb:175
+#: lib/tournaments/publication_editor.rb:176
 msgid "This form has not requested publication. Complete the match settings in the saved draft: tournament format, pairing, rematches and players per match."
 msgstr ""
 
-#: lib/tournaments/publication_editor.rb:177
+#: lib/tournaments/publication_editor.rb:178
 msgid "This form has not requested publication. Correct the game options in the saved draft."
 msgstr ""
 
-#: lib/tournaments/publication_editor.rb:181
+#: lib/tournaments/publication_editor.rb:182
 msgid "This form has not requested publication. Correct the number of groups and qualifying places in the saved draft."
 msgstr ""
 
-#: lib/tournaments/publication_editor.rb:179
+#: lib/tournaments/publication_editor.rb:180
 msgid "This form has not requested publication. Correct the number of players per match in the saved draft."
 msgstr ""
 
-#: lib/tournaments/publication_editor.rb:183
+#: lib/tournaments/publication_editor.rb:184
 msgid "This form has not requested publication. The saved draft contains invalid publication data. Correct it in Local tournament drafts."
 msgstr ""
 
@@ -38331,15 +38335,15 @@ msgstr "Tato otázka už je označená."
 msgid "This question or note is too long to send."
 msgstr "Tato otázka nebo poznámka je příliš dlouhá k odeslání."
 
-#: lib/tournaments/publication_editor.rb:244
+#: lib/tournaments/publication_editor.rb:245
 msgid "This registration date or time does not exist. Choose another time."
 msgstr ""
 
-#: lib/tournaments/publication_editor.rb:246
+#: lib/tournaments/publication_editor.rb:247
 msgid "This registration time is ambiguous in the computer's system time zone. Choose another time."
 msgstr ""
 
-#: lib/tournaments/publication_editor.rb:248
+#: lib/tournaments/publication_editor.rb:249
 msgid "This registration time is not supported by the computer's system time zone. Choose another time."
 msgstr ""
 
@@ -39102,7 +39106,7 @@ msgstr "Zápasy turnaje"
 msgid "Tournament name"
 msgstr "Název turnaje"
 
-#: lib/tournaments/tournament_setup_editor.rb:221
+#: lib/tournaments/tournament_setup_editor.rb:227
 msgid "Tournament name: enter a name."
 msgstr "Název turnaje: zadejte název."
 
@@ -39162,11 +39166,11 @@ msgstr ""
 msgid "Tournament progress: %{completed} of %{total} matches completed"
 msgstr ""
 
-#: lib/tournaments/tournament_setup_editor.rb:214
+#: lib/tournaments/tournament_setup_editor.rb:220
 msgid "Tournament published, but organizer enrollment was not confirmed. Check Operations before joining again."
 msgstr "Turnaj byl zveřejněn, ale přihlášení pořadatele není potvrzeno. Před dalším přihlášením zkontrolujte Operace."
 
-#: lib/tournaments/tournament_setup_editor.rb:212
+#: lib/tournaments/tournament_setup_editor.rb:218
 msgid "Tournament published. You did not join because it is full."
 msgstr "Turnaj byl zveřejněn. Do hry se nepřipojíš, protože jsou všechna místa obsazená."
 
@@ -40979,7 +40983,7 @@ msgstr "Čekání na další kolo"
 msgid "Waiting for the next round."
 msgstr "Přestávka před dalším kolem."
 
-#: lib/axel_pong/client.rb:582
+#: lib/axel_pong/client.rb:585
 msgid "Waiting for the next serve."
 msgstr "Čekání na další podání."
 
@@ -41106,7 +41110,7 @@ msgstr "Válečníci vesmíru"
 msgid "Watch a word being built"
 msgstr ""
 
-#: lib/axel_pong/client.rb:547
+#: lib/axel_pong/client.rb:550
 msgid "Watching %{player}. %{server} serves."
 msgstr "Sleduješ hráče %{player}. Podává %{server}."
 
@@ -41254,6 +41258,10 @@ msgstr ""
 #: games/generated/rulebooks/battleship.rb:19
 msgid "When both fleets are ready, the first player at the table begins. On your turn, choose a square in Enemy waters and press Enter. A miss means there is no ship there. A hit means you struck part of a ship. Hit and sunk means every square of that particular ship has now been hit."
 msgstr ""
+
+#: lib/game_room_changelog.rb:909
+msgid "When creating a round-robin tournament, the suggested participant limit now takes the number of players per match into account. You can still set your own limit."
+msgstr "Při vytváření turnaje systémem každý s každým se navrhovaný limit účastníků řídí počtem hráčů v zápase. Stále si můžeš nastavit vlastní limit."
 
 #: games/generated/rulebooks/mania_pisania.rb:12
 msgid "When creating a table, choose Free typing and select a text before the table is published. Its title and character count, including spaces, appear in the table description and widget so players can see them before joining. By default, you play until the text ends. An optional time limit ends the round sooner. The other variants are described below. The chosen time limit is also visible in the table description and widget."
@@ -42228,7 +42236,7 @@ msgstr "Kameny můžete vyměnit, pouze pokud jich v sáčku zbývá alespoň os
 msgid "You can follow Elten's settings, have characters read aloud, have words read aloud, hear both characters and words, or turn echo off entirely."
 msgstr ""
 
-#: lib/axel_pong/client.rb:320
+#: lib/axel_pong/client.rb:323
 msgid "You can hurry your opponent only while waiting for their serve."
 msgstr "Soupeře můžete popohnat pouze tehdy, když čekáte na jeho podání."
 
@@ -42568,7 +42576,7 @@ msgstr "V této hře nemáš kostky."
 msgid "You have no kings."
 msgstr "Nemáte žádné dámy."
 
-#: games/base/shortcuts.rb:176 lib/game_surfaces.rb:1083 lib/game_surfaces/packet_cards.rb:209
+#: games/base/shortcuts.rb:176 lib/game_surfaces.rb:1083 lib/game_surfaces/packet_cards.rb:210
 msgid "You have no playable card."
 msgstr "Nemáte žádnou kartu, kterou lze zahrát."
 
@@ -43157,7 +43165,7 @@ msgstr "Tvoje ruka %{hand} z %{count}: %{total}"
 msgid "Your hand and your partner"
 msgstr "Karty a partner"
 
-#: games/blackjack.rb:302 games/card_game.rb:106 games/dealt_card_game.rb:123 games/dealt_card_game.rb:140 games/duck_racing_support/presentation.rb:211 games/makao.rb:344 games/mille_bornes/presentation.rb:35 games/ninety_nine.rb:315 games/rummy_ui.rb:61 games/scientific_war.rb:797 games/spades.rb:840 games/three_five_eight.rb:399 games/tile_game.rb:152 games/tysiac.rb:418 games/uno.rb:475 lib/game_surfaces/packet_cards.rb:55
+#: games/blackjack.rb:302 games/card_game.rb:106 games/dealt_card_game.rb:123 games/dealt_card_game.rb:140 games/duck_racing_support/presentation.rb:211 games/makao.rb:344 games/mille_bornes/presentation.rb:35 games/ninety_nine.rb:315 games/rummy_ui.rb:61 games/scientific_war.rb:797 games/spades.rb:840 games/three_five_eight.rb:399 games/tile_game.rb:152 games/tysiac.rb:418 games/uno.rb:475 lib/game_surfaces/packet_cards.rb:56
 msgid "Your hand is empty"
 msgstr "Ruka je prázdná"
 

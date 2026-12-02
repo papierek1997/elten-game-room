@@ -1,6 +1,7 @@
 require_relative '../games/catalog'
 require_relative 'support/private_simulation'
 require_relative 'support/model_contract'
+require_relative 'support/uno_draw_contract'
 require_relative 'support/historical_quiz'
 include GameRoomTest::Assertions
 
@@ -143,7 +144,10 @@ cases << JSON.parse(File.read(File.join(__dir__, 'fixtures/contracts/v1/billiard
   end
   cases << item
 end
-expected_ids = GameRoomGames::CATALOG.ids.reject { |id| %w[axel_pong audio_ball].include?(id) }.sort
+# The RTS world advances on its own clock, like Pong. Its lobby, match and
+# referee-handoff contracts exercise that clock rather than scripted turns.
+assert_equal(:realtime, GameRoomGames::CATALOG.build('sound_rts').tournament_execution_kind)
+expected_ids = GameRoomGames::CATALOG.ids.reject { |id| %w[axel_pong audio_ball sound_rts].include?(id) }.sort
 # Classic Cribbage and four-seat Tarot: replay the original inputs and keep
 # every actor, legal-action digest, RNG value and serialized event. The
 # multiplayer state and presentation add fields to the full-replay hash only.
@@ -175,14 +179,15 @@ cases.each do |item|
   random = Random.new(item.fetch('seed'))
   SecureRandom.define_singleton_method(:hex) { |n = 16| Array.new(n) { random.rand(256).to_s(16).rjust(2, '0') }.join }
   env = GameRoomTest::PrivateSimulation.from_contract(game: game, item: item)
+  reference = game.id == 'uno' ? GameRoomTest::UnoDrawContract : GameRoomTest::ModelContract
   item.fetch('steps').each_with_index do |step, index|
     # Simultaneous local-input games have no single active turn. The corpus
     # still verifies that actor field, and separately names each input writer.
     expected = step.reject { |key, _| %w[action action_actor].include?(key) }
-    assert_equal(expected, GameRoomTest::ModelContract.checkpoint(env), "#{game.id}, step #{index}: contract changed")
+    assert_equal(expected, reference.checkpoint(env), "#{game.id}, step #{index}: contract changed")
     assert_equal(:ok, env.step(step.fetch('action'), actor: step.fetch('action_actor', step.fetch('actor'))), "#{game.id}: action rejected")
   end
-  assert_equal(item.fetch('final'), GameRoomTest::ModelContract.checkpoint(env), "#{game.id}: final checkpoint changed")
+  assert_equal(item.fetch('final'), reference.checkpoint(env), "#{game.id}: final checkpoint changed")
   assert_equal(item.fetch('events'), env.events, "#{game.id}: serialized history changed")
   puts "#{game.id}: #{item.fetch('steps').length} transitions, full/incremental replay, input ownership, action order and RNG OK"
 end

@@ -59,6 +59,8 @@ assert(defined?(GameRoomTournaments::ServerWorkspace), 'Missing server workspace
     assert(draft.fetch('game_id') == game_id && draft.fetch('game_options') == configured.last.last,
       'Publication changed selected game options')
     assert(published.first.fetch(:rules) == notes, 'Publication rewrote organizer notes')
+    expected_limit = {'three_five_eight' => 12, 'tic_tac_toe' => 16, 'mahjong' => 10}.fetch(game_id)
+    assert(draft.fetch('participant_limit') == expected_limit, 'New tournament has the wrong starting capacity')
   end
 end
 puts 'PASS packaged tournament editor: current server entry, localized native forms, game choice, Back, options and author notes'

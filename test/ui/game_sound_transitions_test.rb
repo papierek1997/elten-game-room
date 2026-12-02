@@ -27,7 +27,7 @@ game = GameRoomGames::NinetyNine.new
   before = sound_replay(copied(state))
   history = []
   event = { "id" => index + 1, "action" => "play", "actor" => "Alice", "value" => "#{card}|#{mode}" }
-  assert(game.send(:apply_play, state, event, "Alice", repo, history), "99 fixture rejected #{event}")
+  assert(game.send(:apply_play, state, event, "Alice", repo.event_id(event), history), "99 fixture rejected #{event}")
   actual = sound.call(game, event, before, sound_replay(state, history))
   assert(actual == expected, "99 cues #{actual.inspect}, expected #{expected.inspect}")
 end
