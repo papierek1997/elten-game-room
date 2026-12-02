@@ -68,6 +68,19 @@ class GameRoomMusicPack
     end
   end
 
+  def remove
+    @lock.synchronize do
+      @installed = false
+      (GameRoomMusicManifest::FILES.keys + [RECEIPT]).each do |name|
+        File.unlink(File.join(@directory, name))
+      rescue Errno::ENOENT
+        # A previous removal or an external edit may have removed the file.
+      end
+    ensure
+      @installed = nil
+    end
+  end
+
   private
 
   # Read once on first use; timers and paddle movement never hash or stat a music library.

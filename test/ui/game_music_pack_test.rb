@@ -104,6 +104,16 @@ Dir.mktmpdir do |directory|
   raise 'A modified pack was offered by a fresh runtime' if GameRoomMusicPack.new(directory).track('uno')
   raise 'Manual download did not repair just the corrupt track' unless pack.install(progress, token) == :downloaded && http.requests == ['uno.opus']
   raise 'Repair left corrupt bytes' unless Digest::SHA256.file(path).hexdigest == files.fetch('uno.opus').last
+
+  local_music = File.join(directory, 'my-background.opus')
+  File.binwrite(local_music, 'user file')
+  pack.remove
+  raise 'Removed pack remained active' if pack.track('uno') || GameRoomMusicPack.new(directory).installed?
+  raise 'Removal left pack files or deleted unrelated data' unless Dir.children(directory) == [File.basename(local_music)] &&
+    File.binread(local_music) == 'user file'
+  pack.remove
+  http.requests.clear
+  raise 'Removed pack cannot be downloaded again' unless pack.install(progress, token) == :downloaded && http.requests == files.keys
 end
 
-puts 'Game soundtracks: published data, installer exclusion, cancellation, integrity and partial download retry passed.'
+puts 'Game soundtracks: integrity, partial download retry, removal and reinstall passed.'

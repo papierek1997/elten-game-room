@@ -325,11 +325,13 @@ po jej zakończeniu wraca tło menu. To ustawienia tylko Twojego odsłuchu.
 
 Przy pierwszym uruchomieniu Power Games zaproponuje pobranie podkładów do gier
 (około 84 MB). Możesz też wybrać „Pobierz podkłady dźwiękowe do gier” w
-„Ustawieniach” → „Dźwięki”. Podkłady włączysz lub wyłączysz polem „Odtwarzaj
+„Ustawieniach” → „Dźwięki”. Po pobraniu przycisk zmieni nazwę na „Usuń pobrane
+podkłady dźwiękowe do gier”. Podkłady włączysz lub wyłączysz polem „Odtwarzaj
 pobrane podkłady dźwiękowe do gier”. Jeśli włączysz własny plik dla rozgrywki,
-usłyszysz go w pierwszej kolejności. Głośność obu rodzajów podkładu ustawisz
-w sekcji tła rozgrywki. W trybie Przetrwanie w Manii pisania usłyszysz muzykę
-odmierzającą czas rundy.
+usłyszysz go w pierwszej kolejności. Suwak „Głośność podkładów muzycznych do
+gier” steruje oboma rodzajami podkładu. Na obu suwakach muzyki strzałka w górę
+zwiększa głośność, a strzałka w dół ją zmniejsza. W trybie Przetrwanie w Manii
+pisania usłyszysz muzykę odmierzającą czas rundy.
 
 Dźwięk 3D (HRTF) jest domyślnie włączony. W obsługiwanych grach pozwala
 rozpoznawać graczy po kierunku ich ruchów: siebie słyszysz na środku,

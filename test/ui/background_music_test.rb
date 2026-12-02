@@ -113,4 +113,20 @@ values['downloaded_game_music'] = false
 downloaded.update
 raise 'Downloaded soundtrack ignored opt-out' unless opened.size == 4 && requested == ['mania_pisania']
 downloaded.close
+
+values['downloaded_game_music'] = true
+pack_installed = true
+pack_sounds = []
+music = GameRoomBackgroundMusic.new(settings: -> { values },
+  downloaded_track: ->(_id) { __FILE__ if pack_installed },
+  open_sound: ->(_path) { pack_sounds << BackgroundSoundProbe.new; pack_sounds.last })
+music.game(owner, replay, game_id: 'uno')
+music.without_downloaded_tracks do
+  raise 'The downloaded file is still open during removal' unless pack_sounds.first.closed?
+  music.update
+  raise 'The downloaded file was reopened during removal' unless pack_sounds.size == 1
+  pack_installed = false
+end
+raise 'The removed pack started playing again' unless pack_sounds.size == 1
+music.close
 puts 'Background music: local loops, nested forms, game transition, volume, cleanup and unavailable file passed.'

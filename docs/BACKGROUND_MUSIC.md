@@ -10,10 +10,14 @@ track stays silent and never prevents saving other settings.
 The Sounds page also offers **Download game soundtracks**. The first
 interactive launch offers the same optional download once. The decision is
 local, and choosing No or cancelling the download still opens Power Games.
-The Sounds page remains available to retry. Its **Play downloaded game
-soundtracks** checkbox is on by default and can be changed independently of
-the download. A selected and enabled custom in-game file takes priority.
-Both use **Background volume** under **In-game background**.
+The Sounds page remains available to retry. After installation, the button
+becomes **Remove downloaded game soundtracks**. Removing the pack takes effect
+immediately, closes any active downloaded stream and makes the download
+available again. The **Play downloaded game soundtracks** checkbox is on by
+default and can be changed independently of the download. A selected and
+enabled custom in-game file takes priority.
+Both use **Game soundtrack volume**. Up increases and Down decreases either
+background volume.
 
 The native `Sound` decoder handles MP3, WAV, Ogg, Opus, FLAC, AAC/M4A, WMA,
 AIFF, tracker formats and MIDI (MID/MIDI/RMI), subject to the host's installed

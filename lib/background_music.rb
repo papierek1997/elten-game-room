@@ -32,6 +32,15 @@ class GameRoomBackgroundMusic
     update
   end
 
+  def without_downloaded_tracks
+    @downloaded_tracks_suspended = true
+    update
+    yield
+  ensure
+    @downloaded_tracks_suspended = false
+    update(retry_failed: true)
+  end
+
   def update(retry_failed: false)
     values = @settings.call
     tracks = GameRoomPreferences.background_music(values)
@@ -42,7 +51,9 @@ class GameRoomBackgroundMusic
     volume = track['volume'] / 100.0 * master
     if (@depth > 0 || !@games.empty?) && background_allowed != false && volume > 0
       file = track['file'] if track['enabled'] && !track['file'].empty?
-      file ||= @downloaded_track.call(game_id) if game_id && values['downloaded_game_music'] != false
+      if game_id && values['downloaded_game_music'] != false && !@downloaded_tracks_suspended
+        file ||= @downloaded_track.call(game_id)
+      end
       desired = [kind, file, output] if file
     end
     if desired != @desired || (retry_failed && desired && !@sound)
