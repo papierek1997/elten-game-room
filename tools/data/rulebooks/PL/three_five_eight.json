@@ -146,6 +146,122 @@
       ]
     },
     {
+      "id": "variants",
+      "title": {
+        "pl": "Wybór odmiany"
+      },
+      "paragraphs": [
+        {
+          "pl": "W ustawieniach stołu wybierz odmianę gry. Zwykłe 3–5–8 zachowuje opisane wyżej zasady. Mizerka (7–5–1) wymaga trzech graczy, a Sergeant Major (5–4–2–2) czterech. Poniższe rozdziały opisują każdą z nowych odmian w całości."
+        }
+      ]
+    },
+    {
+      "id": "mizerka_deal",
+      "title": {
+        "pl": "Mizerka: rozdanie i wybór kontraktu"
+      },
+      "paragraphs": [
+        {
+          "pl": "Używacie 52 kart bez jokerów. Kolejność od najsłabszej to 2, 3, 4, 5, 6, 7, 8, 9, 10, walet, dama, król, as. Każdy ostatecznie otrzymuje 13 kart; pozostałe 13 tworzy zakryty talon. Rozdający zmienia się zgodnie z ruchem wskazówek zegara. Pierwszy rozdający jest losowany."
+        },
+        {
+          "pl": "Po otrzymaniu sześciu kart osoba po lewej od rozdającego wybiera kontrakt. Przejrzyj rękę strzałkami lub klawiszem H, przejdź Tabem do przycisku kontraktu i zatwierdź Enterem. Wybierasz kiery, piki, kara lub trefle jako atu, grę bez atu albo mizerkę, czyli unikanie lew bez atutu. Po wyborze każdy otrzymuje pozostałe siedem kart. Każda osoba musi wybrać każdy z sześciu kontraktów dokładnie raz. Partia obejmuje więc 18 rozdań."
+        },
+        {
+          "pl": "Po każdej wymianie gra podaje, ile kart wymienił gracz i ile kart może jeszcze odłożyć następna osoba. Po odłożeniu każdej karty słyszysz zmniejszony o jeden pozostały limit. W nagłówku twojej ręki znajdziesz też wynik poprzedniej wymiany i liczbę kart, które możesz jeszcze odłożyć."
+        }
+      ]
+    },
+    {
+      "id": "mizerka_exchange",
+      "title": {
+        "pl": "Mizerka: wymiana z talonem"
+      },
+      "paragraphs": [
+        {
+          "pl": "Pierwsza wymienia osoba wybierająca kontrakt, następnie druga, na końcu rozdający. Wybierz strzałkami niechcianą kartę i odłóż ją Enterem. Możesz odłożyć dowolną liczbę kart, ale nie więcej niż zostało w talonie. Następnie przejdź Tabem do przycisku dobrania kart i naciśnij Enter. Dopiero wtedy dostajesz cały pakiet zastępczy."
+        },
+        {
+          "pl": "Najpierw odrzucasz wszystkie wybrane karty, potem dobierasz tyle samo nowych. Jeśli odrzucisz siedem, dostajesz siedem. Po zobaczeniu nowych kart twoja wymiana jest zakończona: nie możesz odrzucić kolejnych ani wymienić świeżo dobranych. Możesz też od razu wybrać dobranie, nic nie odrzucając; oznacza to rezygnację z wymiany."
+        },
+        {
+          "pl": "Talon jest wspólny i nie uzupełnia się go odrzuconymi kartami. Jeśli pierwszy gracz wymieni siedem kart, drugi ma do dyspozycji sześć. Jeśli drugi wymieni pięć, rozdającemu zostaje jedna. Gdy talon się wyczerpie, pozostali nie wymieniają. Liczby 7–5–1 nie ograniczają wymiany: są normami lew. Wymiana między graczami z opcji zwykłego 3–5–8 nie obowiązuje w mizerce."
+        }
+      ]
+    },
+    {
+      "id": "mizerka_play",
+      "title": {
+        "pl": "Mizerka: lewy, punktacja i koniec"
+      },
+      "paragraphs": [
+        {
+          "pl": "Pierwszą lewę zaczyna wybierający kontrakt. Każdy kolejno zagrywa jedną kartę Enterem. Musisz dołożyć do koloru, jeśli go masz. Gdy nie masz koloru wyjścia, możesz zagrać dowolną kartę; nie ma obowiązku użycia atu ani przebijania. Wygrywa najwyższy atut, a bez atutów najwyższa karta koloru wyjścia. Zwycięzca zaczyna kolejną lewę."
+        },
+        {
+          "pl": "W kontraktach kolorowych i bez atu wybierający ma normę siedmiu lew, następny gracz pięciu, a rozdający jednej. Za każdą lewę powyżej normy dostajesz punkt, za każdą brakującą tracisz punkt. Przykład: przy normie siedmiu zdobycie dziewięciu daje +2, a pięciu daje −2."
+        },
+        {
+          "pl": "W kontrakcie mizerka unikasz lew. Normy wynoszą odpowiednio 1, 5 i 7, a punkty oblicza się jako norma minus zdobyte lewy. Wybierający z normą jednej lewy dostaje +1 za zero lew, 0 za jedną, a −2 za trzy. Po 18 rozdaniach wygrywa najwyższa suma punktów; równy najwyższy wynik oznacza remis. Klawisz V odczytuje lewy i normy, F kontrakt, S wynik, a T osobę na ruchu."
+        }
+      ]
+    },
+    {
+      "id": "four_deal",
+      "title": {
+        "pl": "Cztery osoby: rozdanie i lewy"
+      },
+      "paragraphs": [
+        {
+          "pl": "Sergeant Major 5–4–2–2 używa całej talii 52 kart. Każdy dostaje od razu 13 kart, bez talonu i bez odkładania. Rozdający ma normę pięciu lew, osoba po jego lewej czterech, a dwie następne po dwie. Przy następnym rozdaniu role przesuwają się o jedno miejsce."
+        },
+        {
+          "pl": "Po ewentualnej wymianie rozdający wybiera jeden z czterech kolorów jako atu. Przejdź Tabem do przycisku i zatwierdź Enterem. W tej odmianie nie ma kontraktu bez atu ani bez lew; kolory można wybierać ponownie. Pierwszą lewę zaczyna gracz po lewej od rozdającego. Dokładasz do koloru, jeśli możesz; bez tego koloru wolno zagrać dowolną kartę. Nie musisz przebijać ani używać atu. Wygrywa najwyższy atut lub najwyższa karta koloru wyjścia, jeśli nie zagrano atutu."
+        },
+        {
+          "pl": "W tej odmianie wybierasz atut po obejrzeniu wszystkich 13 kart. Wyłączenie wymiany między graczami nie zmienia rozdawania. Podgląd sześciu kart przed wyborem kontraktu dotyczy trzyosobowej mizerki, a nie wariantu 5–4–2–2."
+        }
+      ]
+    },
+    {
+      "id": "four_exchange",
+      "title": {
+        "pl": "Cztery osoby: wymiana między graczami"
+      },
+      "paragraphs": [
+        {
+          "pl": "Pierwsze rozdanie jest bez wymiany. Od drugiego wynik poprzedniego rozdania określa obowiązki: każda lewa ponad normę daje jedną wymianę, a każda brakująca nakłada obowiązek oddania jednej karty. Wygrywający wybiera kartę strzałkami, naciska Enter i wskazuje dostępnego odbiorcę, gdy gra proponuje taki wybór. Wymiany są obowiązkowe, jeśli opcja wymiany jest włączona."
+        },
+        {
+          "pl": "Najpierw wybierane są wszystkie karty przekazywane, dopiero potem oddawane są karty zwrotne. Odbiorca za każdą otrzymaną kartę musi zwrócić najwyższą posiadaną kartę tego samego koloru, także gdy chodzi o atu. Jeśli nie ma innej karty w tym kolorze, zwraca otrzymaną."
+        },
+        {
+          "pl": "Gdy dwie osoby żądają kart tego samego koloru od jednego gracza, wyższa karta przekazana daje pierwszeństwo do wyższej karty zwrotnej. Przykład: odbiorca ma asa, 9, 8, 7 i 2 kier; jedna osoba daje mu 5 kier, druga 3 kier. Pierwsza otrzymuje asa, druga dziewiątkę. Karta otrzymana od jednego gracza może zostać oddana drugiemu."
+        },
+        {
+          "pl": "Gra przydziela wymiany tak, aby w miarę możliwości różni zwycięzcy wymieniali z tym samym przegranym; przy równorzędnych przydziałach unika przekazywania kart osobie po lewej od dawcy. Ustawienie wymiany można wyłączyć dla całej partii. Nie zmienia to punktacji."
+        }
+      ]
+    },
+    {
+      "id": "four_end",
+      "title": {
+        "pl": "Cztery osoby: punktacja i długość partii"
+      },
+      "paragraphs": [
+        {
+          "pl": "Za każdą lewę ponad normę zdobywasz punkt, a za brakującą tracisz punkt. Przykład: przy normie pięciu lew siedem daje +2; przy normie dwóch jedna daje −1. Suma zmian wszystkich graczy wynosi zero."
+        },
+        {
+          "pl": "W ustawieniach wybierz liczbę rozdań na gracza i limit punktów. Domyślnie każdy rozdaje trzy razy, czyli gracie łącznie 12 rozdań. Sześć rozdań na gracza oznacza 24 rozdania; nie wymaga wybierania sześciu różnych kontraktów. Zero wyłącza dany limit. Musi pozostać co najmniej jeden limit. Gdy oba są dodatnie, koniec następuje po rozdaniu spełniającym pierwszy z nich."
+        },
+        {
+          "pl": "Przy limicie punktowym wystarczy osiągnąć lub przekroczyć wskazany wynik. Zawsze najpierw kończycie całe rozdanie i rozliczacie wszystkich. Wygrywa osoba z najwyższą sumą punktów; równy najwyższy wynik daje remis. Limity partii są ustawieniami Power Games, ponieważ wykorzystany opis internetowy nie ustala końca wariantu czteroosobowego."
+        }
+      ]
+    },
+    {
       "id": "controls",
       "title": {
         "pl": "Skróty klawiszowe"
@@ -194,6 +310,9 @@
     }
   ],
   "option_chapters": {
-    "card_exchange": "exchange"
+    "card_exchange": "exchange",
+    "variant": "variants",
+    "four_deals_per_player": "four_end",
+    "four_score_limit": "four_end"
   }
 }

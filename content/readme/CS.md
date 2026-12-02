@@ -66,7 +66,7 @@ výsledky do žebříčků. Ve vývojářském režimu jsou statistiky vždy vyp
 Power Games obsahuje 57 her: karetní a deskové hry, slovní a vědomostní
 hry, procvičování psaní i hry založené na sluchu a postřehu.
 
-- Karetní hry: 3-5-8, 99, 1000 mil, Biblios, Blackjack, Bouillabaisse,
+- Karetní hry: 3-5-8 (také mizerka 7–5–1 a varianta pro čtyři 5–4–2–2), 99, 1000 mil, Biblios, Blackjack, Bouillabaisse,
   Bridž, Belote, Cribbage, Francouzský tarot, Jass, Srdce, Makao, Piky, Poker,
   Rummy, Scopa, Tisíc, UNO, War a Scientific War.
 - Deskové a strategické hry: Člověče, nezlob se, Čtyři v řadě, Go,

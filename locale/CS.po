@@ -503,7 +503,7 @@ msgstr "%{distance} mil"
 
 #: games/three_five_eight.rb:135
 msgid "%{exchange}; 18 deals"
-msgstr ""
+msgstr "%{exchange}; 18 rozdání"
 
 #: games/mahjong_support/information_shortcuts.rb:82 games/mahjong_support/table_presentation.rb:49
 msgid "%{fan} fan"
@@ -604,17 +604,21 @@ msgstr "%{game}; %{date}; %{players}"
 msgid "%{game}; %{table}; invited by %{sender}; %{count}/%{maximum}"
 msgstr "%{game}; %{table}; zve vás %{sender}; %{count}/%{maximum}"
 
-#: games/three_five_eight.rb:623
+#: games/three_five_eight.rb:623 games/three_five_eight_variants.rb:363
 msgid "%{giver} completed an exchange with %{target}."
-msgstr ""
+msgstr "%{giver} dokončil výměnu s hráčem %{target}."
 
 #: games/three_five_eight.rb:600
 msgid "%{giver} exchanged one card with %{target}."
-msgstr ""
+msgstr "%{giver} vyměnil jednu kartu s hráčem %{target}."
 
 #: games/three_five_eight.rb:591
 msgid "%{giver} gave a trump card to %{target}; %{target} chooses the return card."
-msgstr ""
+msgstr "%{giver} předal trumf hráči %{target}; %{target} vybírá kartu k vrácení."
+
+#: games/three_five_eight_variants.rb:326
+msgid "%{giver} offered a card to %{target}."
+msgstr "%{giver} předává kartu hráči %{target}."
 
 #: __app.rb:4107
 msgid "%{group}, %{volume}%%"
@@ -1144,6 +1148,13 @@ msgstr "%{player} volá kartu %{card}."
 msgid "%{player} calls Calza correctly and recovers a die, up to the starting limit."
 msgstr "%{player} správně vyhlašuje Calzu a získává kostku do počátečního limitu."
 
+#: games/three_five_eight_variants.rb:235
+msgid "%{player} can still set aside %{count} card."
+msgid_plural "%{player} can still set aside %{count} cards."
+msgstr[0] "%{player} může ještě odložit %{count} kartu."
+msgstr[1] "%{player} může ještě odložit %{count} karty."
+msgstr[2] "%{player} může ještě odložit %{count} karet."
+
 #: games/backgammon.rb:474
 msgid "%{player} cannot move. The turn ends."
 msgstr "%{player} nemůže táhnout a jeho tah končí."
@@ -1233,7 +1244,7 @@ msgstr "Hráč %{player} zvolil barvu %{colour}."
 
 #: games/three_five_eight.rb:563
 msgid "%{player} chose %{contract}."
-msgstr ""
+msgstr "%{player} zvolil %{contract}."
 
 #: lib/table_activity_repository.rb:270
 msgid "%{player} chose %{user} as a player for the next game."
@@ -1404,7 +1415,7 @@ msgstr "%{player} odhodil: %{tile}."
 
 #: games/three_five_eight.rb:651
 msgid "%{player} discarded a card to the kitty (%{count} of 4)."
-msgstr ""
+msgstr "%{player} odložil kartu do talonu (%{count} ze 4)."
 
 #: games/rummy.rb:294
 msgid "%{player} discards %{card}."
@@ -1507,12 +1518,12 @@ msgstr "Hráč %{player} ukončil tah."
 msgid "%{player} enters a checker from the bar on point %{point}."
 msgstr "%{player} vrací kámen z baru na bod %{point}."
 
-#: games/poker.rb:810 games/poker_private.rb:119
+#: games/poker.rb:810 games/poker_private.rb:119 games/three_five_eight_variants.rb:229
 msgid "%{player} exchanged %{count} card."
 msgid_plural "%{player} exchanged %{count} cards."
-msgstr[0] "Hráč %{player} vyměnil %{count} kartu."
-msgstr[1] "Hráč %{player} vyměnil %{count} karty."
-msgstr[2] "Hráč %{player} vyměnil %{count} karet."
+msgstr[0] "%{player} vyměnil %{count} kartu."
+msgstr[1] "%{player} vyměnil %{count} karty."
+msgstr[2] "%{player} vyměnil %{count} karet."
 
 msgid "%{player} exchanged %{count} cards."
 msgstr "%{player} vyměnil karty: %{count}."
@@ -1538,7 +1549,7 @@ msgstr[2] "Hráči %{player} hrozí trest: vynechat %{count} tahů."
 
 #: games/three_five_eight.rb:634
 msgid "%{player} finished exchanging cards."
-msgstr ""
+msgstr "%{player} ukončil výměnu karet."
 
 #: games/roulette.rb:382
 msgid "%{player} finishes betting."
@@ -2660,7 +2671,7 @@ msgstr "Podává %{player}, přijímá %{receiver}."
 msgid "%{player} serves."
 msgstr "Hráč %{player} podává."
 
-#: games/tysiac.rb:830
+#: games/three_five_eight_variants.rb:196 games/tysiac.rb:830
 msgid "%{player} set aside a card."
 msgstr "Hráč %{player} odložil kartu stranou."
 
@@ -3352,9 +3363,9 @@ msgstr "%{player}: %{tiles}"
 msgid "%{player}: %{tricks}/%{bid}"
 msgstr "%{player}: %{tricks}/%{bid}"
 
-#: games/three_five_eight.rb:1052
+#: games/three_five_eight.rb:1052 games/three_five_eight_variants.rb:263
 msgid "%{player}: %{tricks}/%{target}"
-msgstr ""
+msgstr "%{player}: %{tricks}/%{target}"
 
 #: games/mania_pisania.rb:424
 msgid "%{player}: %{words} words, %{errors} errors, %{wpm} WPM."
@@ -3481,7 +3492,7 @@ msgstr ""
 
 #: games/three_five_eight.rb:705
 msgid "%{player}: tricks won %{tricks}, target %{target}, points this deal %{points}, total score %{score}."
-msgstr ""
+msgstr "%{player}: získané zdvihy %{tricks}, cíl %{target}, body za rozdání %{points}, celkem %{score}."
 
 #: games/tysiac.rb:1661
 msgid "%{player}: zeros %{zeros}/3, surrenders %{surrenders}/3%{barrel}"
@@ -3551,7 +3562,7 @@ msgstr "%{property}; vlastnictví ve skupině: %{owned} z %{total}."
 msgid "%{quantity} dice showing %{face}"
 msgstr "%{quantity} kostek s hodnotou %{face}"
 
-#: games/card_game.rb:65 games/french_tarot_support/french_tarot_table.rb:468 games/makao.rb:933 games/makao.rb:940 games/ninety_nine.rb:1007 games/poker.rb:1741 games/spades.rb:1091 games/three_five_eight.rb:1129 games/tysiac.rb:1739
+#: games/card_game.rb:65 games/french_tarot_support/french_tarot_table.rb:468 games/makao.rb:933 games/makao.rb:940 games/ninety_nine.rb:1007 games/poker.rb:1741 games/spades.rb:1091 games/three_five_eight.rb:1134 games/tysiac.rb:1739
 msgid "%{rank} of %{suit}"
 msgstr "%{rank}, %{suit}"
 
@@ -3742,7 +3753,7 @@ msgstr "%{status}; %{name}; hostitel stolu: %{owner}; uživatelé: %{users}; %{c
 
 #: games/three_five_eight.rb:1066
 msgid "%{suit} as trump"
-msgstr ""
+msgstr "Trumfy: %{suit}"
 
 #: games/bridge/presentation.rb:321
 msgid "%{suit}: %{cards}"
@@ -5801,9 +5812,9 @@ msgstr "3 minuty"
 msgid "3, 4, 5 and 6 add that many points to the current turn total. These points are not safe until you bank them."
 msgstr ""
 
-#: games/three_five_eight.rb:90
+#: games/three_five_eight.rb:90 games/three_five_eight_variants.rb:12
 msgid "3-5-8"
-msgstr ""
+msgstr "3-5-8"
 
 #: games/generated/rulebooks/three_five_eight.rb:10
 msgid "3-5-8 is an individual game for exactly three players, using all 52 cards. Each player receives 16 cards and four cards form the kitty. The player to the dealer's left chooses the contract after seeing their first six cards, then receives the rest of their hand."
@@ -10635,7 +10646,7 @@ msgstr "Účinky karet, druhy kombinací a další výčty v pravidlech jsou nyn
 
 #: games/three_five_eight.rb:117
 msgid "Card exchange between players"
-msgstr ""
+msgstr "Výměna karet mezi hráči"
 
 #: games/generated/rulebooks/three_five_eight.rb:18
 msgid "Card exchange is available only in a trump contract. A player who scored above zero in the previous deal may exchange up to that many cards with players who scored below zero. A player with the higher target in the current deal exchanges first. You may stop before using the whole allowance."
@@ -12812,7 +12823,7 @@ msgstr "Závazek: %{contract}, hlavní hráč %{declarer}. Vynáší %{leader}."
 
 #: games/three_five_eight.rb:1059
 msgid "Contract: %{contract}."
-msgstr ""
+msgstr "Závazek: %{contract}."
 
 #: games/bridge/presentation.rb:102
 msgid "Contract: %{contract}. %{player} declares, needing %{count} tricks."
@@ -14029,15 +14040,19 @@ msgstr "Rozdání %{round} z %{total}."
 
 #: games/three_five_eight.rb:540
 msgid "Deal %{round} of 18. %{dealer} deals; %{chooser} chooses the contract from the first six cards."
-msgstr ""
+msgstr "Rozdání %{round} z 18. Rozdává %{dealer}; %{chooser} volí závazek podle prvních šesti karet."
 
 #: games/three_five_eight.rb:1054
 msgid "Deal %{round} of 18. %{details}."
-msgstr ""
+msgstr "Rozdání %{round} z 18. %{details}."
 
-#: games/french_tarot_support/french_tarot_table.rb:367 games/scopa.rb:157
+#: games/french_tarot_support/french_tarot_table.rb:367 games/scopa.rb:157 games/three_five_eight_variants.rb:109
 msgid "Deal %{round}."
 msgstr "Rozdání %{round}."
+
+#: games/three_five_eight_variants.rb:264
+msgid "Deal %{round}. %{details}."
+msgstr "Rozdání %{round}. %{details}."
 
 #: games/scopa.rb:296
 msgid "Deal %{round}. Cards left to deal: %{count}."
@@ -14090,6 +14105,10 @@ msgstr ""
 #: games/blackjack.rb:251
 msgid "Dealing player: %{player}; no house hand."
 msgstr "Rozdává %{player}; bez ruky krupiéra."
+
+#: games/three_five_eight_variants.rb:44
+msgid "Deals per player: %{deals}; score limit: %{points}; 0 means no limit"
+msgstr "Rozdání na hráče: %{deals}; bodový limit: %{points}; 0 znamená bez omezení"
 
 #: games/generated/rulebooks/biblios.rb:13
 msgid "Decide where each gift goes before seeing the next"
@@ -14957,6 +14976,10 @@ msgstr "Trest: dobrat karty. Počet: %{count}."
 #: games/rummy_ui.rb:88
 msgid "Draw pile: %{count}."
 msgstr "Dobírací balíček: %{count}."
+
+#: games/three_five_eight_variants.rb:253
+msgid "Draw replacement cards"
+msgstr "Dobrat náhradní karty"
 
 #: games/uno.rb:143
 msgid "Draw responses"
@@ -16050,7 +16073,7 @@ msgstr ""
 msgid "Enter in the rules inserts a new line. Only the Publish in local test button submits. Escape cancels."
 msgstr ""
 
-#: games/french_tarot_support/french_tarot_table.rb:177
+#: games/french_tarot_support/french_tarot_table.rb:177 games/three_five_eight_variants.rb:26
 msgid "Enter non-negative limits."
 msgstr "Zadejte nezáporné limity."
 
@@ -16653,7 +16676,7 @@ msgstr ""
 
 #: games/three_five_eight.rb:376
 msgid "Exchange with %{player}"
-msgstr ""
+msgstr "Vyměnit s hráčem %{player}"
 
 #: games/duck_racing_support/presentation.rb:437
 msgid "Exchange your whole hand with your opponent."
@@ -17112,7 +17135,7 @@ msgstr ""
 
 #: games/three_five_eight.rb:1013
 msgid "Finish exchanging"
-msgstr ""
+msgstr "Ukončit výměnu"
 
 #: games/duck_racing_support/presentation.rb:39
 msgid "Finish line"
@@ -17814,6 +17837,18 @@ msgstr ""
 msgid "Four-letter words: 24 attempts"
 msgstr ""
 
+#: games/three_five_eight_variants.rb:14 games/three_five_eight_variants.rb:43
+msgid "Four-player Sergeant Major (5-4-2-2)"
+msgstr "Sergeant Major pro čtyři (5–4–2–2)"
+
+#: games/three_five_eight_variants.rb:16
+msgid "Four-player deals per player (0 for no limit)"
+msgstr "Čtyři hráči: počet rozdání na hráče (0 bez omezení)"
+
+#: games/three_five_eight_variants.rb:17
+msgid "Four-player score limit (0 for no limit)"
+msgstr "Čtyři hráči: bodový limit (0 bez omezení)"
+
 #: games/yahtzee.rb:39
 msgid "Fours"
 msgstr "Čtyřky"
@@ -18206,6 +18241,10 @@ msgstr "Hra začala: %{first} proti %{second}."
 #: games/base.rb:650 games/ludo.rb:382 lib/game_table_background.rb:129
 msgid "Game started: %{players}."
 msgstr "Hra byla zahájena. Hráči: %{players}."
+
+#: games/three_five_eight_variants.rb:11
+msgid "Game variant"
+msgstr "Varianta hry"
 
 #: games/tile_game.rb:134 games/tile_game.rb:306
 msgid "Game winners: %{players}."
@@ -22466,6 +22505,14 @@ msgstr "Otevřený a skrytý kong"
 #: games/generated/rulebooks/mania_pisania.rb:72
 msgid "Mixed mode here is for incurable nerds, because you have to recall both the word and the way you were supposed to type it."
 msgstr ""
+
+#: games/three_five_eight_variants.rb:13
+msgid "Mizerka (7-5-1)"
+msgstr "Mizerka (7–5–1)"
+
+#: games/three_five_eight_variants.rb:41
+msgid "Mizerka (7-5-1); 18 deals; exchange with the talon"
+msgstr "Mizerka (7–5–1); 18 rozdání; výměna z talonu"
 
 #: games/darts.rb:49
 msgid "Mode"
@@ -30042,7 +30089,7 @@ msgstr ""
 msgid "Serving, scoring and winning"
 msgstr ""
 
-#: games/french_tarot_support/french_tarot_table.rb:178
+#: games/french_tarot_support/french_tarot_table.rb:178 games/three_five_eight_variants.rb:27
 msgid "Set a deal limit or a score limit."
 msgstr "Nastavte počet rozdání nebo bodový limit."
 
@@ -33816,7 +33863,7 @@ msgstr ""
 
 #: games/three_five_eight.rb:783
 msgid "The kitty is %{cards}."
-msgstr ""
+msgstr "Talon: %{cards}."
 
 #: games/generated/rulebooks/chess.rb:14
 msgid "The knight moves in an L: two squares along a row or column, then one square sideways. It can jump over pieces in between. The king normally moves one square in any direction, but never onto a square attacked by the opponent. Two kings therefore cannot stand next to each other."
@@ -35796,7 +35843,7 @@ msgstr "Tato karta nemá požadovanou hodnotu."
 
 #: games/three_five_eight.rb:414
 msgid "This card exchange is not available."
-msgstr ""
+msgstr "Tato výměna karet není dostupná."
 
 #: games/bridge.rb:296
 msgid "This card is not in the hand that is to play."
@@ -35820,7 +35867,7 @@ msgstr "Tento sloupec je plný."
 
 #: games/three_five_eight.rb:413
 msgid "This contract is not available to you."
-msgstr ""
+msgstr "Tento závazek pro vás není dostupný."
 
 #: lib/tournaments/local_registration_time.rb:31
 msgid "This date is before the supported Unix time range. Choose a later date."
@@ -36278,6 +36325,10 @@ msgstr ""
 #: games/krowa.rb:201
 msgid "This variant is for exactly one player. Other people may only observe Random word."
 msgstr "Tato varianta je určena přesně pro jednoho hráče. Ostatní mohou pouze sledovat variantu Náhodné slovo."
+
+#: games/three_five_eight_variants.rb:23
+msgid "This variant requires %{count} players."
+msgstr "Tato varianta vyžaduje %{count} hráče."
 
 #: games/krowa.rb:206
 msgid "This variant requires %{minimum} to %{maximum} players."
@@ -40313,7 +40364,7 @@ msgstr "Musíte přiznat barvu, nebo pokud to pravidla vyžadují, zahrát trumf
 
 #: games/three_five_eight.rb:416
 msgid "You must follow suit when you have a card of the led suit."
-msgstr ""
+msgstr "Musíte přiznat barvu, pokud máte kartu vynesené barvy."
 
 msgid "You must follow the led suit whenever possible. If you cannot follow and a trump suit has been established, you must play a trump if you have one. Otherwise you may discard any card. Cards rank from strongest to weakest: ace, 10, king, queen, jack and 9."
 msgstr ""
@@ -40684,11 +40735,11 @@ msgstr ""
 
 #: games/three_five_eight.rb:1023
 msgid "Your first six cards"
-msgstr ""
+msgstr "Vašich prvních šest karet"
 
 #: games/three_five_eight.rb:1023
 msgid "Your first six cards; waiting for the contract"
-msgstr ""
+msgstr "Vašich prvních šest karet; čeká se na závazek"
 
 #: games/battleship.rb:312
 msgid "Your fleet could not be sealed on this computer. Try again."
@@ -40720,7 +40771,7 @@ msgstr ""
 msgid "Your group: %{group}."
 msgstr "Vaše skupina: %{group}."
 
-#: games/bridge/presentation.rb:356 games/card_game.rb:86 games/dealt_card_game.rb:121 games/makao.rb:342 games/mille_bornes/presentation.rb:34 games/ninety_nine.rb:312 games/rummy_ui.rb:60 games/spades.rb:837 games/three_five_eight.rb:1025 games/three_five_eight.rb:1027 games/three_five_eight.rb:1029 games/tysiac.rb:1513 games/uno.rb:474
+#: games/bridge/presentation.rb:356 games/card_game.rb:86 games/dealt_card_game.rb:121 games/makao.rb:342 games/mille_bornes/presentation.rb:34 games/ninety_nine.rb:312 games/rummy_ui.rb:60 games/spades.rb:837 games/three_five_eight.rb:1025 games/three_five_eight.rb:1027 games/three_five_eight.rb:1029 games/three_five_eight_variants.rb:224 games/tysiac.rb:1513 games/uno.rb:474
 msgid "Your hand"
 msgstr "Vaše karty"
 
@@ -40781,11 +40832,15 @@ msgstr "Tvoje karty: hraje s nimi partner"
 
 #: games/three_five_eight.rb:1027
 msgid "Your hand; choose a return card"
-msgstr ""
+msgstr "Vaše ruka; vyberte kartu k vrácení"
+
+#: games/three_five_eight_variants.rb:221
+msgid "Your hand; choose cards to set aside, then draw replacements"
+msgstr "Vaše ruka; nejprve odložte karty, pak doberte náhradní"
 
 #: games/three_five_eight.rb:1025
 msgid "Your hand; discard %{remaining} cards"
-msgstr ""
+msgstr "Vaše ruka; zbývá odložit %{remaining}"
 
 #: games/blackjack.rb:259
 msgid "Your hand; total %{total}."
@@ -41488,13 +41543,13 @@ msgstr "karta"
 msgid "card counts"
 msgstr "počty karet"
 
-#: games/three_five_eight.rb:134
+#: games/three_five_eight.rb:134 games/three_five_eight_variants.rb:45
 msgid "card exchange disabled"
-msgstr ""
+msgstr "výměna karet vypnuta"
 
-#: games/three_five_eight.rb:134
+#: games/three_five_eight.rb:134 games/three_five_eight_variants.rb:45
 msgid "card exchange enabled"
-msgstr ""
+msgstr "výměna karet zapnuta"
 
 #: games/monopoly/board_events.rb:131
 msgid "card fee"
@@ -42252,7 +42307,7 @@ msgstr "mínus"
 
 #: games/three_five_eight.rb:1065
 msgid "misere; take as few tricks as possible"
-msgstr ""
+msgstr "mizera; získat co nejméně zdvihů"
 
 #: games/battleship.rb:952
 msgid "miss"
@@ -42322,7 +42377,7 @@ msgstr "bez časového limitu"
 
 #: games/three_five_eight.rb:1064
 msgid "no trump"
-msgstr ""
+msgstr "bez trumfů"
 
 #: games/bridge/presentation.rb:320 games/makao.rb:1020 games/mille_bornes/presentation.rb:268 games/monopoly/presentation.rb:280
 msgid "none"
@@ -42749,7 +42804,7 @@ msgstr "přečíst aktuální závazek"
 
 #: games/three_five_eight.rb:477
 msgid "read the current contract and trump suit"
-msgstr ""
+msgstr "přečíst aktuální závazek a trumfovou barvu"
 
 #: games/monopoly/presentation.rb:56
 msgid "read the current deed"
@@ -43724,7 +43779,7 @@ msgstr "náskok dvou bodů"
 
 #: games/three_five_eight.rb:57
 msgid "with card exchange"
-msgstr ""
+msgstr "s výměnou karet"
 
 #: games/rummy.rb:53
 msgid "with combination manipulation"
@@ -43740,7 +43795,7 @@ msgstr ""
 
 #: games/three_five_eight.rb:57
 msgid "without card exchange"
-msgstr ""
+msgstr "bez výměny karet"
 
 #: games/rummy.rb:53
 msgid "without combination manipulation"

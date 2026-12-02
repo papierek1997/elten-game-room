@@ -2,6 +2,40 @@
   "source": "games/french_tarot_support/french_tarot_table.rb",
   "sections": [
     {
+      "id": "introduction",
+      "title": {
+        "cs": "Princip francouzského tarotu"
+      },
+      "paragraphs": [
+        {
+          "cs": "Francouzský tarot se hraje o body v kartách, nikoli jen o počet zdvihů. Zdvih s králem a dámou může mít větší cenu než několik zdvihů nízkých karet. Ve výchozí hře pro čtyři vítěz dražby hraje proti třem obráncům, kteří své body spojují. Každý má přesto vlastní celkový výsledek."
+        },
+        {
+          "cs": "Rozdání má dražbu, případné přibrání talonu a odložení, rozebrání zdvihů a vyúčtování. Před dražbou zvažte trumfy, vysoké figury a tři oudlery. Vyšší závazek zvyšuje možný zisk i ztrátu."
+        }
+      ]
+    },
+    {
+      "id": "deck",
+      "title": {
+        "cs": "Karty a oudlery"
+      },
+      "paragraphs": [
+        {
+          "cs": "Talia má 78 karet. V každé běžné barvě je 14: od krále přes dámu, jezdce, kluka, desítku až po jedničku. Jezdec stojí mezi dámou a klukem, jednička je nejnižší."
+        },
+        {
+          "cs": "Další skupinou je 21 stálých trumfů od jedničky po jednadvacítku. Barva trumfů se nevolí. I trumf jedna porazí běžného krále, ale prohraje s vyšším trumfem."
+        },
+        {
+          "cs": "Poslední karta je Omluva neboli Blázen. V této verzi zdvih nevyhrává, ale smíte ji zahrát bez ohledu na povinnost přiznat či trumfovat."
+        },
+        {
+          "cs": "Trumf jedna, trumf 21 a Omluva jsou oudlery, každý za 4,5 bodu. Jejich počet ve získaných kartách snižuje potřebný bodový práh. Počítá se výsledek na konci, ne jen původní ruka. Celá sada má 91 karetních bodů."
+        }
+      ]
+    },
+    {
       "id": "play",
       "title": {
         "cs": "Rozdání a dražba"
@@ -42,7 +76,7 @@
       },
       "paragraphs": [
         {
-          "cs": "Tři oudlery jsou trumf 1, trumf 21 a Excuse. Každý má hodnotu 4,5 bodu stejně jako král. Dáma má 3,5, jezdec 2,5, kluk 1,5 a ostatní karty půl bodu. Po 18 zdvizích potřebuje hlavní hráč 56 bodů bez oudlerů, 51 s jedním, 41 se dvěma nebo 36 se třemi. Talon se připočte straně určené závazkem."
+          "cs": "Tři oudlery jsou trumf 1, trumf 21 a Excuse. Každý má hodnotu 4,5 bodu stejně jako král."
         },
         {
           "cs": "K absolutnímu rozdílu od potřebného počtu bodů přičtěte 25. Výsledek násobte 1 pro Malá hra, 2 pro Obrana, 4 pro Obrana bez talonu nebo 6 pro Obrana proti talonu. Při splněném závazku každý obránce tuto částku ztratí a hlavní hráč získá trojnásobek. Při nesplnění se znaménka obrátí. Například 44 bodů při hranici 41 v Obrana znamená ztrátu 56 pro každého obránce a zisk 168 pro hlavního hráče."
@@ -71,6 +105,118 @@
       ]
     },
     {
+      "id": "examples",
+      "title": {
+        "cs": "Příklady přiznání a Omluvy"
+      },
+      "paragraphs": [
+        {
+          "cs": "Na osmičku srdcí musíte přidat své srdce, i když máte trumf 21; výjimkou je Omluva. Bez srdcí musíte trumfovat, pokud můžete."
+        },
+        {
+          "cs": "Je-li ve zdvihu trumf 12 a máte trumfy 8 a 15, musíte při trumfování zahrát 15 nebo Omluvu. Máte-li jen 8 a 10, smíte kterýkoli, nikoli běžnou kartu. Platí to i tehdy, když vede váš partner."
+        },
+        {
+          "cs": "Omluva vynesená jako první neurčuje barvu; určí ji další běžná karta nebo trumf. Před posledním zdvihem si ji ponechá původní strana. Získají-li zdvih soupeři, dostanou náhradu půl bodu, kterou hra vyúčtuje automaticky."
+        },
+        {
+          "cs": "Zahraje-li obránce Omluvu a zdvih získá hlavní hráč, obrana si Omluvu ponechá a soupeř získá půl bodu. V posledním zdvihu ji získává vítěz zdvihu; tím se může změnit počet oudlerů."
+        }
+      ]
+    },
+    {
+      "id": "bidding_walkthrough",
+      "title": {
+        "cs": "Dražba a odložení krok za krokem"
+      },
+      "paragraphs": [
+        {
+          "cs": "Každý draží jednou. Pasujte nebo zvolte vyšší závazek než dosavadní. Po pasu nedostanete další příležitost. Stiskněte B, vyberte šipkami a potvrďte Enterem. Escape zavře nabídku bez odzyvky."
+        },
+        {
+          "cs": "U Petite (Little) a Garde (Guard) se talon ukáže a přidá do ruky hlavního hráče. Nechtěné karty vybírejte šipkami a odkládejte Enterem, každou zvlášť. Lze si ponechat karty talonu a odložit jiné. Odložené body náleží vaší straně."
+        },
+        {
+          "cs": "Králové, trumfy 1 a 21 ani Omluva se neodkládají. Ostatní trumfy lze odložit až po vyčerpání dovolených běžných karet. Hra připomíná zbývající počet a po poslední kartě zahájí hru."
+        },
+        {
+          "cs": "U Garde sans připadne neotevřený talon hlavnímu hráči, u Garde contre obraně. Vyšší závazek mění násobek a použití talonu, nikoli prahy 56/51/41/36."
+        }
+      ]
+    },
+    {
+      "id": "result_walkthrough",
+      "title": {
+        "cs": "Porozumění výsledku"
+      },
+      "paragraphs": [
+        {
+          "cs": "Karetní body nejsou totéž co skóre partie. Nejdříve se sečtou získané karty, talon a náhrada za Omluvu, poté se podle oudlerů určí práh. Přesné dosažení stačí. Prémie nepomáhají splnit karetní práh."
+        },
+        {
+          "cs": "Příklad Garde: se dvěma oudlery potřebujete 41 a získáte 44. (25 + 3) × 2 = 56. Každý ze tří obránců ztratí 56, vy získáte 168."
+        },
+        {
+          "cs": "Při 39 chybějí dva: (25 + 2) × 2 = 54. Každý obránce získá 54 a vy ztratíte 162. Přesně 41 znamená výhru 50 od každého."
+        },
+        {
+          "cs": "Shift+S čte body dokončených zdvihů aktuálního rozdání, S uzavřené výsledky. Průběžné body ještě nejsou výsledkem kontraktu. H čte ruku, C stůl, F vynesenou barvu a T tah."
+        }
+      ]
+    },
+    {
+      "id": "edition",
+      "title": {
+        "cs": "Pravidla této verze"
+      },
+      "paragraphs": [
+        {
+          "cs": "Výchozí je hra ve čtyřech. Další počty hráčů, volání partnerů, Push, Misère, hrsti a prémie za jedničku v posledním zdvihu jsou volitelné. Podrobné prahy a dělení bodů jsou v kapitole bodování."
+        },
+        {
+          "cs": "Při volání partnera stiskněte po dražbě Shift+B. Volá se král, v šesti i druhá karta, běžně dáma. Máte-li všechny karty dané hodnoty, rozšíří se výběr. Vlastní karta ani karta talonu partnera nepřidá. Partner se odhalí zahráním zvolené karty."
+        },
+        {
+          "cs": "Hrst může dobrovolně hlásit jen hlavní hráč před svou první kartou klávesami Shift+P. Prémie za jedničku v posledním zdvihu patří jednotlivému vítězi a nenásobí se závazkem."
+        },
+        {
+          "cs": "Tato verze nepřidává prémie za všechny zdvihy a automaticky neruší osamocený trumf 1. Omluvu v posledním zdvihu získá vítěz. Tím se může lišit od turnajových předpisů."
+        }
+      ]
+    },
+    {
+      "id": "misere",
+      "title": {
+        "cs": "Misère: každý se vyhýbá bodům"
+      },
+      "paragraphs": [
+        {
+          "cs": "Před začátkem partie zapni možnost hrát misère bez Guard. Pokud licitace skončí bez Guard nebo vyšší nabídky, hraje se misère. Platí to při samých pasech i po Little nebo po dostupné nabídce Push. Guard a vyšší závazky se hrají obvyklým způsobem."
+        },
+        {
+          "cs": "Každý hraje sám za sebe a snaží se získat co nejméně karetních bodů. Není tu vydražitel, obrana ani spoluhráči. Nikdo před hrou nebere talon ani neodhazuje karty. Hrajete s rozdanými kartami a talon zůstává zakrytý až do konce."
+        },
+        {
+          "cs": "Karty vybírej šipkami a zahraj Enterem. Stále platí povinnost přiznat barvu, bez ní použít trumf a podle možností přebít nejvyšší trumf zdvihu, jak popisuje kapitola o hře. Síla trumfů se nemění. Vítěz zdvihu bere karty a vynáší do dalšího."
+        },
+        {
+          "cs": "Vyhýbej se hodnotným kartám, nejde jen o počet zdvihů. Králové, trumfy 1 a 21 a Blázen mají po 4,5 bodu, dámy 3,5, jezdci 2,5, kluci 1,5 a ostatní karty 0,5. Několik zdvihů s nízkými kartami může stát méně než jediný s figurami a oudlery."
+        },
+        {
+          "cs": "Blázen zahraný před posledním zdvihem obvykle ponechá svému majiteli 4 karetní body a vítěz zdvihu dostane 0,5 bodu. V posledním zdvihu připadne vítězi celých 4,5 bodu. Vyhraje-li zdvih sám majitel Blázna, dostane jeho plnou hodnotu."
+        },
+        {
+          "cs": "Vítěz posledního zdvihu získá také celý talon. Jeho karetní body se přičtou k získaným kartám, takže poslední zdvih může být zvlášť nevýhodný."
+        },
+        {
+          "cs": "Výsledek každého hráče je 4 × (91 − počet hráčů × jeho karetní body). Své karetní body vynásob počtem hráčů, výsledek odečti od 91 a pak vynásob čtyřmi. Ve čtyřech hráčích znamená 10 karetních bodů +204, 20 bodů +44 a 30 bodů −116. Před případnou samostatnou prémií je součet výsledků nulový."
+        },
+        {
+          "cs": "Volitelná prémie za trumf 1 v posledním zdvihu platí i v misère: vítěz dostane od každého soupeře 10 bodů. Misère se počítá do limitu odehraných rozdání i tehdy, když všichni původně pasovali. Po vyhodnocení partie pokračuje nebo končí podle nastavených limitů."
+        }
+      ]
+    },
+    {
       "id": "controls",
       "title": {
         "cs": "Klávesnice"
@@ -80,7 +226,7 @@
           "cs": "Šipky: výběr nabídky nebo karty."
         },
         {
-          "cs": "Enter: potvrzení nabídky, zahrání nebo odložení vybrané karty. Dostupný stupeň můžete vybrat také Enterem na konci seznamu karet."
+          "cs": "Enter: potvrzení nabídky, zahrání nebo odložení vybrané karty."
         },
         {
           "cs": "B: otevření nabídek závazku."
@@ -107,13 +253,13 @@
           "cs": "Shift+S: body z dokončených zdvihů tohoto rozdání; talon se počítá při vyhodnocení."
         },
         {
-          "cs": "Shift+R: přečíst číslo rozdání a počet plánovaných rozdání."
+          "cs": "Shift+R: přečíst číslo rozdání a limit."
         },
         {
-          "cs": "Shift+B: vybrat partnera při výzvě."
+          "cs": "Shift+B: vyvolat partnera ve fázi volání."
         },
         {
-          "cs": "Shift+P: ohlásit hrst před zahráním první karty."
+          "cs": "Shift+P: ohlásit hrst před první kartou hlavního hráče."
         }
       ]
     }
@@ -125,7 +271,7 @@
     "tarot_player_counts": "play",
     "tarot_partners": "play",
     "tarot_push": "scoring",
-    "tarot_misere": "scoring",
+    "tarot_misere": "misere",
     "tarot_handful": "scoring"
   }
 }

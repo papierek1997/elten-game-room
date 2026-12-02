@@ -2,6 +2,40 @@
   "source": "games/french_tarot_support/french_tarot_table.rb",
   "sections": [
     {
+      "id": "introduction",
+      "title": {
+        "pl": "Na czym polega francuski tarot"
+      },
+      "paragraphs": [
+        {
+          "pl": "Francuski tarot jest grą o zdobywanie punktów z kart. Nie wystarczy policzyć wygranych lew: lewa z królem i damą jest cenniejsza od kilku lew z niskimi kartami. W podstawowej grze czteroosobowej zwycięzca licytacji zostaje rozgrywającym i gra przeciwko trzem obrońcom. Obrońcy wspólnie zbierają punkty, aby nie dopuścić do wykonania kontraktu. Po rozdaniu każdemu osobno zmienia się wynik całej partii."
+        },
+        {
+          "pl": "Rozdanie przebiega kolejno przez licytację, ewentualne zabranie talonu i odłożenie kart, rozgrywanie lew oraz rozliczenie. Przed licytacją warto sprawdzić liczbę atutów, silne figury i trzy szczególne karty opisane poniżej. Wysoka licytacja zwiększa zarówno możliwy zysk, jak i stratę."
+        }
+      ]
+    },
+    {
+      "id": "deck",
+      "title": {
+        "pl": "Talia, atuty i trzy karty szczególne"
+      },
+      "paragraphs": [
+        {
+          "pl": "Talia liczy 78 kart. W każdym z czterech zwykłych kolorów jest 14 kart. Od najsilniejszej do najsłabszej są to król, dama, rycerz, walet, 10, 9, 8, 7, 6, 5, 4, 3, 2 i 1. Rycerz jest dodatkową figurą pomiędzy damą a waletem. Jedynka w zwykłym kolorze jest najniższa."
+        },
+        {
+          "pl": "Osobną grupę stanowi 21 atutów numerowanych od 1 do 21. Atuty są stałe: w licytacji nie wybiera się koloru atutowego. Nawet atut 1 bije dowolną zwykłą kartę, ale przegrywa z każdym wyższym atutem. Atut 21 jest najwyższy."
+        },
+        {
+          "pl": "Ostatnią kartą jest Wymówka, zwana również Głupcem lub Fool. Nie jest zwykłym atutem i nie wygrywa lewy w tej wersji gry. Pozwala jednak zachować cenną kartę albo nie dokładać do koloru, ponieważ można zagrać ją niezależnie od obowiązku dokładania."
+        },
+        {
+          "pl": "Trzy oudlery to atut 1, atut 21 i Wymówka. Każdy jest wart 4,5 punktu, a ich liczba w zdobytych kartach obniża próg wykonania kontraktu. Liczy się to, co strona rozgrywającego zachowa przy rozliczeniu, nie tylko to, co miała na początku w ręce. Cała talia jest warta 91 punktów kartowych."
+        }
+      ]
+    },
+    {
       "id": "play",
       "title": {
         "pl": "Rozdanie i licytacja"
@@ -84,7 +118,7 @@
           "pl": "Włącz premię za atut 1 w ostatniej lewie w opcjach stołu. Gdy w ostatniej lewie zagrano atut 1, zdobywca lewy dostaje 30 punktów, a każdy z pozostałych traci 10. Mnożnik kontraktu nie wpływa na premię."
         },
         {
-          "pl": "Push jest odzywką między Little a Guard, dostępną po włączeniu tej opcji przy pięciu lub sześciu osobach. Rozgrywający bierze talon, a wynik kontraktu ma mnożnik 1,5. Przy włączonym Misère rozdanie bez Guard lub wyższej odzywki rozgrywa się indywidualnie, unikając zdobywania punktów. Talon bierze zwycięzca ostatniej lewy. Wynik gracza to czterokrotność różnicy między 91 a jego punktami kartowymi pomnożonymi przez liczbę graczy."
+          "pl": "Push jest odzywką między Little a Guard, dostępną po włączeniu tej opcji przy pięciu lub sześciu osobach. Rozgrywający bierze talon, a wynik kontraktu ma mnożnik 1,5."
         },
         {
           "pl": "Po włączeniu zgłaszania garści użyj Shift+P przed pierwszym zagraniem rozgrywającego. Progi pojedynczej, podwójnej i potrójnej garści to 13/15/18 przy trzech, 10/13/15 przy czterech, 8/10/13 przy pięciu i 7/9/11 przy sześciu osobach. Pokazuje się najniższy i najwyższy atut. Wymówka uzupełnia garść, gdy pokazano wszystkie właściwe atuty. Za udany kontrakt rozgrywający dostaje 20, 30 lub 40 punktów od każdego gracza, a za przegrany oddaje tę samą kwotę. Premia za jedynkę wynosi 10 punktów od każdej osoby poza zwycięzcą lewy."
@@ -101,6 +135,118 @@
       ]
     },
     {
+      "id": "examples",
+      "title": {
+        "pl": "Dokładanie do koloru i Wymówka — przykłady"
+      },
+      "paragraphs": [
+        {
+          "pl": "Gdy na stole leży 8 kier, a masz 2 kier i atut 21, musisz zagrać kiera albo Wymówkę. Nie wolno użyć atutu tylko dlatego, że jest silniejszy. Jeśli nie masz już kierów, musisz użyć atutu, o ile go masz; Wymówka nadal stanowi wyjątek."
+        },
+        {
+          "pl": "Gdy ktoś już przebił lewę atutem 12, a ty musisz dołożyć atu i masz 8 oraz 15, zagraj 15 albo Wymówkę. Jeśli masz tylko atuty 8 i 10, wolno wybrać dowolny z nich. Nie wolno zamiast nich zrzucić zwykłej karty. Ten obowiązek nie znika, gdy lewę chwilowo wygrywa twój partner."
+        },
+        {
+          "pl": "Wyjście Wymówką nie wyznacza koloru. Kolejna zwykła karta albo atut określa, do czego muszą dokładać następni gracze. Sama Wymówka nie wygrywa. Przed ostatnią lewą wraca do strony, która ją zagrała; jeśli lewę zdobyli przeciwnicy, otrzymują wyrównanie pół punktu. Gra rozlicza to automatycznie."
+        },
+        {
+          "pl": "Przykład: obrońca zagrywa Wymówkę, a lewę bierze rozgrywający. Obrona zachowuje Wymówkę, ale rozgrywający otrzymuje pół punktu wyrównania. W ostatniej lewie obowiązuje inna zasada: Wymówka trafia do zwycięzcy tej lewy i może zmienić liczbę oudlerów przy rozliczeniu."
+        }
+      ]
+    },
+    {
+      "id": "bidding_walkthrough",
+      "title": {
+        "pl": "Licytacja, talon i odłożenie kart krok po kroku"
+      },
+      "paragraphs": [
+        {
+          "pl": "Każdy ma jedną kolejkę licytacji. Możesz spasować albo wybrać kontrakt wyższy od aktualnego. Nie wracasz później do licytacji po swoim pasie. Najwyższy zgłoszony kontrakt wyznacza rozgrywającego; pozostali stają się obroną. Naciśnij B, wybierz dostępną odzywkę strzałkami i potwierdź Enterem. Escape zamyka wybór bez zgłoszenia odzywki."
+        },
+        {
+          "pl": "Przy Petite (Little) i Garde (Guard) karty talonu są ujawniane, a rozgrywający dodaje je do ręki. Następnie wybiera strzałkami i odkłada Enterem wymaganą liczbę kart. Każde odłożenie zatwierdza oddzielnie. Odłożone karty zostają punktami jego strony. Jest to wybór z całej powiększonej ręki: możesz zachować karty z talonu i odłożyć inne."
+        },
+        {
+          "pl": "Nie wolno odłożyć króla, atutu 1, atutu 21 ani Wymówki. Zwykłe atuty wolno odkładać dopiero wtedy, gdy brakuje dozwolonych zwykłych kart. Dopóki masz kartę zwykłego koloru inną niż król, odłóż ją przed atutem. Gra podpowiada, ile kart jeszcze trzeba odłożyć. Po ostatnim odłożeniu zaczyna się rozgrywka."
+        },
+        {
+          "pl": "Przy Garde sans (Guard without the kitty) nikt nie zabiera talonu do ręki, a jego punkty trafiają do strony rozgrywającego przy rozliczeniu. Przy Garde contre (Guard against the kitty) talon liczy się dla obrony. Wyższy kontrakt nie zmienia progów 56/51/41/36; zmienia mnożnik wyniku i sposób wykorzystania talonu."
+        }
+      ]
+    },
+    {
+      "id": "result_walkthrough",
+      "title": {
+        "pl": "Jak odczytać wynik rozdania"
+      },
+      "paragraphs": [
+        {
+          "pl": "Punkty kartowe i wynik partii to różne liczby. Najpierw gra zlicza karty strony rozgrywającego, talon według kontraktu i wyrównanie za Wymówkę. Potem ustala próg z liczby zdobytych oudlerów. Dokładne osiągnięcie progu wystarcza do wygrania kontraktu. Premie nie pomagają osiągnąć progu kartowego."
+        },
+        {
+          "pl": "Przykład udanego Garde: z dwoma oudlerami potrzeba 41 punktów, a zdobyto 44. Nadwyżka to 3, więc wartość kontraktu wynosi (25 + 3) × 2 = 56. Przy czterech osobach każdy obrońca traci 56, a rozgrywający dostaje 168."
+        },
+        {
+          "pl": "Przykład nieudanego Garde: przy tym samym progu zdobyto tylko 39. Brakuje 2 punktów, więc (25 + 2) × 2 = 54. Każdy obrońca dostaje 54, a rozgrywający traci 162. Gdy osiągniesz dokładnie 41, wartość wynosi 25 × 2 = 50 od każdego obrońcy."
+        },
+        {
+          "pl": "Klawisz Shift+S odczytuje punkty z zakończonych lew bieżącego rozdania, a S wyniki rozliczonych rozdań. W trakcie gry bieżący odczyt nie jest jeszcze ostatecznym wynikiem kontraktu: pozostają następne lewy i doliczenie talonu. H przypomina rękę, C karty na stole, F kolor wyjścia, a T osobę na ruchu."
+        }
+      ]
+    },
+    {
+      "id": "edition",
+      "title": {
+        "pl": "Zasady tej wersji i dodatkowe ustawienia"
+      },
+      "paragraphs": [
+        {
+          "pl": "Podstawą jest gra czteroosobowa opisana wyżej. Dodatkowe liczby graczy, wołanie partnerów, Push, Misère, garście i premia za Małego w ostatniej lewie są ustawieniami tej wersji; szczegóły i podział punktów opisano w rozdziale punktacji. Zmieniaj je przed rozpoczęciem partii."
+        },
+        {
+          "pl": "Przy wołaniu partnerów użyj Shift+B w przeznaczonej na to fazie po licytacji. Rozgrywający woła króla, a przy sześciu osobach również drugą kartę, domyślnie damę. Gdy ma wszystkie karty wymaganej rangi, dostępny jest szerszy wybór. Własna karta lub karta z talonu nie przydziela partnera. Dopiero zagranie zawołanej karty przez inną osobę ujawnia jej rolę."
+        },
+        {
+          "pl": "Garść jest dobrowolnym zgłoszeniem rozgrywającego przed jego pierwszą kartą; służy do tego Shift+P. W tej wersji obrońcy jej nie zgłaszają. Poziomy i wysokość premii podano w punktacji. Premia za atut 1 w ostatniej lewie trafia indywidualnie do zdobywcy lewy i nie podlega mnożnikowi kontraktu."
+        },
+        {
+          "pl": "Gra nie nalicza premii za szlema i nie unieważnia automatycznie rozdania z samotnym atutem 1. W ostatniej lewie Wymówkę zdobywa zwycięzca lewy. Są to istotne różnice względem niektórych przepisów turniejowych; opis tutaj dotyczy zasad dostępnych w Power Games."
+        }
+      ]
+    },
+    {
+      "id": "misere",
+      "title": {
+        "pl": "Misère: każdy unika punktów"
+      },
+      "paragraphs": [
+        {
+          "pl": "Misère jest opcjonalnym sposobem rozegrania rozdania. Włącz opcję „Graj Misère, gdy nie wylicytowano Obrony” przed rozpoczęciem partii. Jeśli po zakończeniu licytacji nikt nie osiągnął Obrony (Guard) lub wyższej odzywki, gracie misère. Włącza się więc po samych pasach, po Little albo po Push, jeśli ta odzywka jest dostępna. Guard i wyższe kontrakty rozgrywacie normalnie."
+        },
+        {
+          "pl": "Każdy gra dla siebie i próbuje zebrać jak najmniej punktów kartowych. Nie ma rozgrywającego, obrońców ani partnerów. Nikt nie bierze talonu przed grą i nie odkłada z niego kart. Rozgrywacie ręce otrzymane przy rozdaniu; talon pozostaje zakryty do końca."
+        },
+        {
+          "pl": "Zagrywasz karty strzałkami i Enterem tak jak w zwykłym rozdaniu. Nadal trzeba dokładać do koloru, a przy braku koloru użyć atutu i przebić najwyższy atut lewy, jeśli jest to możliwe, zgodnie z opisem rozgrywki. Atuty zachowują swoją siłę. Zwycięzca lewy zbiera jej karty i rozpoczyna następną."
+        },
+        {
+          "pl": "Unikasz wartości kart, a nie samej liczby lew. Króle, atut 1, atut 21 i Wymówka mają po 4,5 punktu, damy 3,5, rycerze 2,5, walety 1,5, a pozostałe karty po 0,5. Kilka lew z niskimi kartami może kosztować mniej niż jedna z figurami i oudlerami."
+        },
+        {
+          "pl": "Wymówka zagrana przed ostatnią lewą zwykle pozostawia 4 punkty kartowe jej właścicielowi, a 0,5 punktu otrzymuje zwycięzca lewy. W ostatniej lewie jej pełne 4,5 punktu liczy się zdobywcy lewy. Jeśli właściciel Wymówki sam wygra lewę, wszystkie jej punkty przypadają jemu."
+        },
+        {
+          "pl": "Zwycięzca ostatniej lewy dostaje również cały talon. Punkty kart z talonu dolicza się do jego zdobyczy, dlatego ostatnia lewa może być szczególnie kosztowna."
+        },
+        {
+          "pl": "Wynik rozdania dla każdego gracza wynosi 4 × (91 − liczba graczy × jego punkty kartowe). Najpierw pomnóż swoje punkty kartowe przez liczbę uczestników, odejmij wynik od 91, a następnie pomnóż przez 4. Przy czterech osobach 10 punktów kartowych daje +204, 20 daje +44, a 30 daje −116. Wyniki wszystkich graczy sumują się do zera przed ewentualną osobną premią."
+        },
+        {
+          "pl": "Jeśli włączono premię za atut 1 w ostatniej lewie, obowiązuje ona także w misère: zdobywca otrzymuje po 10 punktów od każdego pozostałego gracza. Misère zalicza się do limitu rozegranych rozdań, również wtedy, gdy zaczęło się od samych pasów. Po rozliczeniu trwa dalsza partia albo następuje jej koniec zgodnie z ustawionymi limitami."
+        }
+      ]
+    },
+    {
       "id": "controls",
       "title": {
         "pl": "Klawiatura"
@@ -110,7 +256,7 @@
           "pl": "Strzałki: wybierz kontrakt lub kartę."
         },
         {
-          "pl": "Enter: zatwierdź kontrakt lub zagraj kartę; podczas odkładania odłóż wybraną kartę. Dostępne poziomy można też wybrać Enterem na końcu listy kart."
+          "pl": "Enter: zatwierdź kontrakt lub zagraj kartę; podczas odkładania odłóż wybraną kartę."
         },
         {
           "pl": "B: otwórz wybór kontraktu."
@@ -137,13 +283,13 @@
           "pl": "Shift+S: odczytaj punkty z zakończonych lew bieżącego rozdania; talon liczy się przy rozliczeniu."
         },
         {
-          "pl": "Shift+R: odczytaj numer rozdania i limit rozdań."
+          "pl": "Shift+R: odczytaj numer rozdania i limit."
         },
         {
-          "pl": "Shift+B: wywołaj partnera, gdy gra o to poprosi."
+          "pl": "Shift+B: wywołaj partnera w fazie wołania."
         },
         {
-          "pl": "Shift+P: zgłoś garść przed zagraniem pierwszej karty."
+          "pl": "Shift+P: zgłoś garść przed pierwszym zagraniem rozgrywającego."
         }
       ]
     }
@@ -155,7 +301,7 @@
     "tarot_player_counts": "play",
     "tarot_partners": "play",
     "tarot_push": "scoring",
-    "tarot_misere": "scoring",
+    "tarot_misere": "misere",
     "tarot_handful": "scoring"
   }
 }

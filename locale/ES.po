@@ -487,7 +487,7 @@ msgstr "%{distance} millas"
 
 #: games/three_five_eight.rb:135
 msgid "%{exchange}; 18 deals"
-msgstr ""
+msgstr "%{exchange}; 18 repartos"
 
 #: games/mahjong_support/information_shortcuts.rb:82 games/mahjong_support/table_presentation.rb:49
 msgid "%{fan} fan"
@@ -588,17 +588,21 @@ msgstr "%{game}; %{date}; %{players}"
 msgid "%{game}; %{table}; invited by %{sender}; %{count}/%{maximum}"
 msgstr "%{game}; %{table}; invitación de %{sender}; %{count}/%{maximum}"
 
-#: games/three_five_eight.rb:623
+#: games/three_five_eight.rb:623 games/three_five_eight_variants.rb:363
 msgid "%{giver} completed an exchange with %{target}."
-msgstr ""
+msgstr "%{giver} completó un intercambio con %{target}."
 
 #: games/three_five_eight.rb:600
 msgid "%{giver} exchanged one card with %{target}."
-msgstr ""
+msgstr "%{giver} intercambió una carta con %{target}."
 
 #: games/three_five_eight.rb:591
 msgid "%{giver} gave a trump card to %{target}; %{target} chooses the return card."
-msgstr ""
+msgstr "%{giver} entregó un triunfo a %{target}; %{target} elige la carta que devuelve."
+
+#: games/three_five_eight_variants.rb:326
+msgid "%{giver} offered a card to %{target}."
+msgstr "%{giver} ofrece una carta a %{target}."
 
 #: __app.rb:4107
 msgid "%{group}, %{volume}%%"
@@ -1118,6 +1122,12 @@ msgstr "%{player} llama a la carta %{card}."
 msgid "%{player} calls Calza correctly and recovers a die, up to the starting limit."
 msgstr "%{player} acierta Calza y recupera un dado hasta el límite inicial."
 
+#: games/three_five_eight_variants.rb:235
+msgid "%{player} can still set aside %{count} card."
+msgid_plural "%{player} can still set aside %{count} cards."
+msgstr[0] "%{player} puede descartar %{count} carta más."
+msgstr[1] "%{player} puede descartar %{count} cartas más."
+
 #: games/backgammon.rb:474
 msgid "%{player} cannot move. The turn ends."
 msgstr "%{player} no puede mover. Termina su turno."
@@ -1205,7 +1215,7 @@ msgstr "%{player} ha elegido %{colour}."
 
 #: games/three_five_eight.rb:563
 msgid "%{player} chose %{contract}."
-msgstr ""
+msgstr "%{player} eligió %{contract}."
 
 #: lib/table_activity_repository.rb:270
 msgid "%{player} chose %{user} as a player for the next game."
@@ -1375,7 +1385,7 @@ msgstr "%{player} ha descartado: %{tile}."
 
 #: games/three_five_eight.rb:651
 msgid "%{player} discarded a card to the kitty (%{count} of 4)."
-msgstr ""
+msgstr "%{player} descartó una carta al talón (%{count} de 4)."
 
 #: games/rummy.rb:294
 msgid "%{player} discards %{card}."
@@ -1474,7 +1484,7 @@ msgstr "%{player} ha terminado el turno."
 msgid "%{player} enters a checker from the bar on point %{point}."
 msgstr "%{player} vuelve a introducir una ficha de la barra en el punto %{point}."
 
-#: games/poker.rb:810 games/poker_private.rb:119
+#: games/poker.rb:810 games/poker_private.rb:119 games/three_five_eight_variants.rb:229
 msgid "%{player} exchanged %{count} card."
 msgid_plural "%{player} exchanged %{count} cards."
 msgstr[0] "%{player} ha cambiado %{count} carta."
@@ -1503,7 +1513,7 @@ msgstr[1] "%{player} se enfrenta a una penalización de %{count} turnos de esper
 
 #: games/three_five_eight.rb:634
 msgid "%{player} finished exchanging cards."
-msgstr ""
+msgstr "%{player} terminó de cambiar cartas."
 
 #: games/roulette.rb:382
 msgid "%{player} finishes betting."
@@ -2610,7 +2620,7 @@ msgstr "%{player} saca para %{receiver}."
 msgid "%{player} serves."
 msgstr "%{player} saca."
 
-#: games/tysiac.rb:830
+#: games/three_five_eight_variants.rb:196 games/tysiac.rb:830
 msgid "%{player} set aside a card."
 msgstr "%{player} ha apartado una carta."
 
@@ -3286,9 +3296,9 @@ msgstr "%{player}: %{tiles}"
 msgid "%{player}: %{tricks}/%{bid}"
 msgstr "%{player}: %{tricks}/%{bid}"
 
-#: games/three_five_eight.rb:1052
+#: games/three_five_eight.rb:1052 games/three_five_eight_variants.rb:263
 msgid "%{player}: %{tricks}/%{target}"
-msgstr ""
+msgstr "%{player}: %{tricks}/%{target}"
 
 #: games/mania_pisania.rb:424
 msgid "%{player}: %{words} words, %{errors} errors, %{wpm} WPM."
@@ -3415,7 +3425,7 @@ msgstr ""
 
 #: games/three_five_eight.rb:705
 msgid "%{player}: tricks won %{tricks}, target %{target}, points this deal %{points}, total score %{score}."
-msgstr ""
+msgstr "%{player}: bazas ganadas %{tricks}, objetivo %{target}, puntos del reparto %{points}, total %{score}."
 
 #: games/tysiac.rb:1661
 msgid "%{player}: zeros %{zeros}/3, surrenders %{surrenders}/3%{barrel}"
@@ -3485,7 +3495,7 @@ msgstr "%{property}; propiedades del grupo en posesión: %{owned} de %{total}."
 msgid "%{quantity} dice showing %{face}"
 msgstr "%{quantity} dados de %{face}"
 
-#: games/card_game.rb:65 games/french_tarot_support/french_tarot_table.rb:468 games/makao.rb:933 games/makao.rb:940 games/ninety_nine.rb:1007 games/poker.rb:1741 games/spades.rb:1091 games/three_five_eight.rb:1129 games/tysiac.rb:1739
+#: games/card_game.rb:65 games/french_tarot_support/french_tarot_table.rb:468 games/makao.rb:933 games/makao.rb:940 games/ninety_nine.rb:1007 games/poker.rb:1741 games/spades.rb:1091 games/three_five_eight.rb:1134 games/tysiac.rb:1739
 msgid "%{rank} of %{suit}"
 msgstr "%{rank} de %{suit}"
 
@@ -3674,7 +3684,7 @@ msgstr "%{status}; %{name}; anfitrión: %{owner}; usuarios: %{users}; %{count}/%
 
 #: games/three_five_eight.rb:1066
 msgid "%{suit} as trump"
-msgstr ""
+msgstr "Triunfo: %{suit}"
 
 #: games/bridge/presentation.rb:321
 msgid "%{suit}: %{cards}"
@@ -5732,9 +5742,9 @@ msgstr "3 minutos"
 msgid "3, 4, 5 and 6 add that many points to the current turn total. These points are not safe until you bank them."
 msgstr ""
 
-#: games/three_five_eight.rb:90
+#: games/three_five_eight.rb:90 games/three_five_eight_variants.rb:12
 msgid "3-5-8"
-msgstr ""
+msgstr "3-5-8"
 
 #: games/generated/rulebooks/three_five_eight.rb:10
 msgid "3-5-8 is an individual game for exactly three players, using all 52 cards. Each player receives 16 cards and four cards form the kitty. The player to the dealer's left chooses the contract after seeing their first six cards, then receives the rest of their hand."
@@ -10566,7 +10576,7 @@ msgstr "Los efectos de las cartas, las combinaciones y otras enumeraciones de la
 
 #: games/three_five_eight.rb:117
 msgid "Card exchange between players"
-msgstr ""
+msgstr "Intercambio de cartas entre jugadores"
 
 #: games/generated/rulebooks/three_five_eight.rb:18
 msgid "Card exchange is available only in a trump contract. A player who scored above zero in the previous deal may exchange up to that many cards with players who scored below zero. A player with the higher target in the current deal exchanges first. You may stop before using the whole allowance."
@@ -12741,7 +12751,7 @@ msgstr "Contrato: %{contract}, declarante %{declarer}. Sale %{leader}."
 
 #: games/three_five_eight.rb:1059
 msgid "Contract: %{contract}."
-msgstr ""
+msgstr "Contrato: %{contract}."
 
 #: games/bridge/presentation.rb:102
 msgid "Contract: %{contract}. %{player} declares, needing %{count} tricks."
@@ -13957,15 +13967,19 @@ msgstr "Mano %{round} de %{total}."
 
 #: games/three_five_eight.rb:540
 msgid "Deal %{round} of 18. %{dealer} deals; %{chooser} chooses the contract from the first six cards."
-msgstr ""
+msgstr "Reparto %{round} de 18. Reparte %{dealer}; %{chooser} elige contrato con las primeras seis cartas."
 
 #: games/three_five_eight.rb:1054
 msgid "Deal %{round} of 18. %{details}."
-msgstr ""
+msgstr "Reparto %{round} de 18. %{details}."
 
-#: games/french_tarot_support/french_tarot_table.rb:367 games/scopa.rb:157
+#: games/french_tarot_support/french_tarot_table.rb:367 games/scopa.rb:157 games/three_five_eight_variants.rb:109
 msgid "Deal %{round}."
 msgstr "Reparto %{round}."
+
+#: games/three_five_eight_variants.rb:264
+msgid "Deal %{round}. %{details}."
+msgstr "Reparto %{round}. %{details}."
 
 #: games/scopa.rb:296
 msgid "Deal %{round}. Cards left to deal: %{count}."
@@ -14018,6 +14032,10 @@ msgstr ""
 #: games/blackjack.rb:251
 msgid "Dealing player: %{player}; no house hand."
 msgstr "Reparte %{player}; sin mano de la banca."
+
+#: games/three_five_eight_variants.rb:44
+msgid "Deals per player: %{deals}; score limit: %{points}; 0 means no limit"
+msgstr "Repartos por jugador: %{deals}; límite de puntos: %{points}; 0 significa sin límite"
 
 #: games/generated/rulebooks/biblios.rb:13
 msgid "Decide where each gift goes before seeing the next"
@@ -14882,6 +14900,10 @@ msgstr "Penalización de robo: %{count} cartas."
 #: games/rummy_ui.rb:88
 msgid "Draw pile: %{count}."
 msgstr "Mazo de robo: %{count}."
+
+#: games/three_five_eight_variants.rb:253
+msgid "Draw replacement cards"
+msgstr "Robar cartas de reemplazo"
 
 #: games/uno.rb:143
 msgid "Draw responses"
@@ -15975,7 +15997,7 @@ msgstr ""
 msgid "Enter in the rules inserts a new line. Only the Publish in local test button submits. Escape cancels."
 msgstr ""
 
-#: games/french_tarot_support/french_tarot_table.rb:177
+#: games/french_tarot_support/french_tarot_table.rb:177 games/three_five_eight_variants.rb:26
 msgid "Enter non-negative limits."
 msgstr "Introduce límites no negativos."
 
@@ -16577,7 +16599,7 @@ msgstr ""
 
 #: games/three_five_eight.rb:376
 msgid "Exchange with %{player}"
-msgstr ""
+msgstr "Intercambiar con %{player}"
 
 #: games/duck_racing_support/presentation.rb:437
 msgid "Exchange your whole hand with your opponent."
@@ -17036,7 +17058,7 @@ msgstr ""
 
 #: games/three_five_eight.rb:1013
 msgid "Finish exchanging"
-msgstr ""
+msgstr "Terminar intercambio"
 
 #: games/duck_racing_support/presentation.rb:39
 msgid "Finish line"
@@ -17737,6 +17759,18 @@ msgstr ""
 msgid "Four-letter words: 24 attempts"
 msgstr ""
 
+#: games/three_five_eight_variants.rb:14 games/three_five_eight_variants.rb:43
+msgid "Four-player Sergeant Major (5-4-2-2)"
+msgstr "Sergeant Major para cuatro (5–4–2–2)"
+
+#: games/three_five_eight_variants.rb:16
+msgid "Four-player deals per player (0 for no limit)"
+msgstr "Cuatro jugadores: repartos por jugador (0 sin límite)"
+
+#: games/three_five_eight_variants.rb:17
+msgid "Four-player score limit (0 for no limit)"
+msgstr "Cuatro jugadores: límite de puntos (0 sin límite)"
+
 #: games/yahtzee.rb:39
 msgid "Fours"
 msgstr "Cuatros"
@@ -18128,6 +18162,10 @@ msgstr "Ha empezado la partida: %{first} contra %{second}."
 #: games/base.rb:650 games/ludo.rb:382 lib/game_table_background.rb:129
 msgid "Game started: %{players}."
 msgstr "Ha empezado la partida: %{players}."
+
+#: games/three_five_eight_variants.rb:11
+msgid "Game variant"
+msgstr "Variante de juego"
 
 #: games/tile_game.rb:134 games/tile_game.rb:306
 msgid "Game winners: %{players}."
@@ -22387,6 +22425,14 @@ msgstr "Kong expuesto y oculto"
 #: games/generated/rulebooks/mania_pisania.rb:72
 msgid "Mixed mode here is for incurable nerds, because you have to recall both the word and the way you were supposed to type it."
 msgstr ""
+
+#: games/three_five_eight_variants.rb:13
+msgid "Mizerka (7-5-1)"
+msgstr "Mizerka (7–5–1)"
+
+#: games/three_five_eight_variants.rb:41
+msgid "Mizerka (7-5-1); 18 deals; exchange with the talon"
+msgstr "Mizerka (7–5–1); 18 repartos; cambio con el talón"
 
 #: games/darts.rb:49
 msgid "Mode"
@@ -29958,7 +30004,7 @@ msgstr ""
 msgid "Serving, scoring and winning"
 msgstr ""
 
-#: games/french_tarot_support/french_tarot_table.rb:178
+#: games/french_tarot_support/french_tarot_table.rb:178 games/three_five_eight_variants.rb:27
 msgid "Set a deal limit or a score limit."
 msgstr "Fija un límite de repartos o de puntos."
 
@@ -33726,7 +33772,7 @@ msgstr ""
 
 #: games/three_five_eight.rb:783
 msgid "The kitty is %{cards}."
-msgstr ""
+msgstr "El talón contiene %{cards}."
 
 #: games/generated/rulebooks/chess.rb:14
 msgid "The knight moves in an L: two squares along a row or column, then one square sideways. It can jump over pieces in between. The king normally moves one square in any direction, but never onto a square attacked by the opponent. Two kings therefore cannot stand next to each other."
@@ -35705,7 +35751,7 @@ msgstr "Esta carta no tiene el valor solicitado."
 
 #: games/three_five_eight.rb:414
 msgid "This card exchange is not available."
-msgstr ""
+msgstr "Este intercambio de cartas no está disponible."
 
 #: games/bridge.rb:296
 msgid "This card is not in the hand that is to play."
@@ -35729,7 +35775,7 @@ msgstr "Esta columna está llena."
 
 #: games/three_five_eight.rb:413
 msgid "This contract is not available to you."
-msgstr ""
+msgstr "Este contrato no está disponible para ti."
 
 #: lib/tournaments/local_registration_time.rb:31
 msgid "This date is before the supported Unix time range. Choose a later date."
@@ -36187,6 +36233,10 @@ msgstr ""
 #: games/krowa.rb:201
 msgid "This variant is for exactly one player. Other people may only observe Random word."
 msgstr "Esta variante es para un solo jugador. Las demás personas solo pueden observar Palabra aleatoria."
+
+#: games/three_five_eight_variants.rb:23
+msgid "This variant requires %{count} players."
+msgstr "Esta variante requiere %{count} jugadores."
 
 #: games/krowa.rb:206
 msgid "This variant requires %{minimum} to %{maximum} players."
@@ -40226,7 +40276,7 @@ msgstr "Debes seguir el palo o jugar un triunfo cuando sea obligatorio."
 
 #: games/three_five_eight.rb:416
 msgid "You must follow suit when you have a card of the led suit."
-msgstr ""
+msgstr "Debes asistir al palo si tienes alguna carta del palo de salida."
 
 msgid "You must follow the led suit whenever possible. If you cannot follow and a trump suit has been established, you must play a trump if you have one. Otherwise you may discard any card. Cards rank from strongest to weakest: ace, 10, king, queen, jack and 9."
 msgstr ""
@@ -40592,11 +40642,11 @@ msgstr ""
 
 #: games/three_five_eight.rb:1023
 msgid "Your first six cards"
-msgstr ""
+msgstr "Tus primeras seis cartas"
 
 #: games/three_five_eight.rb:1023
 msgid "Your first six cards; waiting for the contract"
-msgstr ""
+msgstr "Tus primeras seis cartas; esperando el contrato"
 
 #: games/battleship.rb:312
 msgid "Your fleet could not be sealed on this computer. Try again."
@@ -40628,7 +40678,7 @@ msgstr ""
 msgid "Your group: %{group}."
 msgstr "Tu grupo: %{group}."
 
-#: games/bridge/presentation.rb:356 games/card_game.rb:86 games/dealt_card_game.rb:121 games/makao.rb:342 games/mille_bornes/presentation.rb:34 games/ninety_nine.rb:312 games/rummy_ui.rb:60 games/spades.rb:837 games/three_five_eight.rb:1025 games/three_five_eight.rb:1027 games/three_five_eight.rb:1029 games/tysiac.rb:1513 games/uno.rb:474
+#: games/bridge/presentation.rb:356 games/card_game.rb:86 games/dealt_card_game.rb:121 games/makao.rb:342 games/mille_bornes/presentation.rb:34 games/ninety_nine.rb:312 games/rummy_ui.rb:60 games/spades.rb:837 games/three_five_eight.rb:1025 games/three_five_eight.rb:1027 games/three_five_eight.rb:1029 games/three_five_eight_variants.rb:224 games/tysiac.rb:1513 games/uno.rb:474
 msgid "Your hand"
 msgstr "Tu mano"
 
@@ -40688,11 +40738,15 @@ msgstr "Tu mano: juega tu pareja"
 
 #: games/three_five_eight.rb:1027
 msgid "Your hand; choose a return card"
-msgstr ""
+msgstr "Tu mano; elige una carta para devolver"
+
+#: games/three_five_eight_variants.rb:221
+msgid "Your hand; choose cards to set aside, then draw replacements"
+msgstr "Tu mano; elige descartes y después roba reemplazos"
 
 #: games/three_five_eight.rb:1025
 msgid "Your hand; discard %{remaining} cards"
-msgstr ""
+msgstr "Tu mano; descarta %{remaining} cartas"
 
 #: games/blackjack.rb:259
 msgid "Your hand; total %{total}."
@@ -41394,13 +41448,13 @@ msgstr "carta"
 msgid "card counts"
 msgstr "número de cartas"
 
-#: games/three_five_eight.rb:134
+#: games/three_five_eight.rb:134 games/three_five_eight_variants.rb:45
 msgid "card exchange disabled"
-msgstr ""
+msgstr "intercambio de cartas desactivado"
 
-#: games/three_five_eight.rb:134
+#: games/three_five_eight.rb:134 games/three_five_eight_variants.rb:45
 msgid "card exchange enabled"
-msgstr ""
+msgstr "intercambio de cartas activado"
 
 #: games/monopoly/board_events.rb:131
 msgid "card fee"
@@ -42154,7 +42208,7 @@ msgstr "menos"
 
 #: games/three_five_eight.rb:1065
 msgid "misere; take as few tricks as possible"
-msgstr ""
+msgstr "misère; ganar el menor número de bazas posible"
 
 #: games/battleship.rb:952
 msgid "miss"
@@ -42224,7 +42278,7 @@ msgstr "sin límite de tiempo"
 
 #: games/three_five_eight.rb:1064
 msgid "no trump"
-msgstr ""
+msgstr "sin triunfo"
 
 #: games/bridge/presentation.rb:320 games/makao.rb:1020 games/mille_bornes/presentation.rb:268 games/monopoly/presentation.rb:280
 msgid "none"
@@ -42651,7 +42705,7 @@ msgstr "leer el contrato actual"
 
 #: games/three_five_eight.rb:477
 msgid "read the current contract and trump suit"
-msgstr ""
+msgstr "leer contrato actual y palo de triunfo"
 
 #: games/monopoly/presentation.rb:56
 msgid "read the current deed"
@@ -43626,7 +43680,7 @@ msgstr "ventaja de dos"
 
 #: games/three_five_eight.rb:57
 msgid "with card exchange"
-msgstr ""
+msgstr "con intercambio de cartas"
 
 #: games/rummy.rb:53
 msgid "with combination manipulation"
@@ -43642,7 +43696,7 @@ msgstr ""
 
 #: games/three_five_eight.rb:57
 msgid "without card exchange"
-msgstr ""
+msgstr "sin intercambio de cartas"
 
 #: games/rummy.rb:53
 msgid "without combination manipulation"

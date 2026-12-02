@@ -103,7 +103,7 @@ module GameRoomGames
     end
 
     def maximum_players
-      3
+      4
     end
 
     def supports_bots?
@@ -197,7 +197,7 @@ module GameRoomGames
       end
       plays.reverse!
       voids = state[:players].to_h { |player| [player, []] }
-      plays.each_slice(3) { |trick| bot_record_voids(trick, voids) }
+      plays.each_slice(state[:players].size) { |trick| bot_record_voids(trick, voids) }
       bot_record_voids(state[:current_trick], voids)
       played = (plays + state[:current_trick]).map { |play| play[:card] }.uniq
       unseen = BOT_DECK - hand - played - own_discards
@@ -255,7 +255,7 @@ module GameRoomGames
 
       seed = random_seed(context.random_source)
       round = state[:round].to_i + 1
-      dealer = state[:dealer_index] == nil ? seed.to_i(16) % 3 : (state[:dealer_index] + 1) % 3
+      dealer = state[:dealer_index] == nil ? seed.to_i(16) % state[:players].size : (state[:dealer_index] + 1) % state[:players].size
       { "kind" => "command", "action" => "deal", "round" => round, "dealer" => dealer, "seed" => seed }
     end
 
@@ -314,8 +314,8 @@ module GameRoomGames
         return [:not_your_turn, nil] if !same_user?(actor, replay.players.first)
         return [:invalid, nil] if ![:awaiting_deal, :round_complete].include?(state[:phase])
         if context&.server_random
-          dealer = state[:dealer_index] == nil ? '{dealer}' : (state[:dealer_index] + 1) % 3
-          return [:ok, server_seed_plan('deal', template: "#{state[:round] + 1}|#{dealer}|{seed}", seats: [0, 1, 2])]
+          dealer = state[:dealer_index] == nil ? '{dealer}' : (state[:dealer_index] + 1) % state[:players].size
+          return [:ok, server_seed_plan('deal', template: "#{state[:round] + 1}|#{dealer}|{seed}", seats: (0...state[:players].size).to_a)]
         end
         if selection["seed"].to_s.empty?
           return [:invalid, nil] if context == nil || context.random_source == nil
@@ -512,16 +512,16 @@ module GameRoomGames
       return false if !same_user?(actor, state[:players].first)
       return false if ![:awaiting_deal, :round_complete].include?(state[:phase])
       round, dealer, seed = parse_deal(event["value"])
-      expected = state[:dealer_index] == nil ? '{dealer}' : (state[:dealer_index] + 1) % 3
+      expected = state[:dealer_index] == nil ? '{dealer}' : (state[:dealer_index] + 1) % state[:players].size
       return false unless GameRoomServerRandom.valid_text_seed_event?(event,
-        template: "#{state[:round] + 1}|#{expected}|{seed}", seats: [0, 1, 2])
-      return false if round != state[:round] + 1 || !dealer.between?(0, 2)
-      return false if state[:dealer_index] != nil && dealer != (state[:dealer_index] + 1) % 3
+        template: "#{state[:round] + 1}|#{expected}|{seed}", seats: (0...state[:players].size).to_a)
+      return false if round != state[:round] + 1 || !dealer.between?(0, state[:players].size - 1)
+      return false if state[:dealer_index] != nil && dealer != (state[:dealer_index] + 1) % state[:players].size
 
-      complete, kitty = deal_cards(state[:players], dealer, seed)
+      complete, kitty = deal_cards(state[:players], dealer, seed, state[:options])
       state[:round] = round
       state[:dealer_index] = dealer
-      state[:chooser] = state[:players][(dealer + 1) % 3]
+      state[:chooser] = state[:players][(dealer + 1) % state[:players].size]
       state[:seed] = seed
       state[:phase] = :choosing_contract
       state[:contract] = nil
@@ -672,7 +672,7 @@ module GameRoomGames
         key: "play:#{event_id}", text: _("%{player} played %{card}.") % { player: participant_name(actor), card: card_label(card) },
         event_id: event_id, actor: actor, kind: :play, value: card
       )
-      if state[:current_trick].length == 3
+      if state[:current_trick].length == state[:players].size
         winner = trick_winner(state[:current_trick], trump_suit(state))
         state[:tricks][winner] += 1
         history << HistoryEntry.new(
@@ -709,7 +709,7 @@ module GameRoomGames
         )
       end
       remember_tournament_checkpoint(state, event_id:event_id, index:state[:round], kind:'deal')
-      if state[:round] >= 18
+      if quota_match_finished?(state)
         best = state[:scores].values.max
         state[:winners] = state[:players].select { |player| state[:scores][player] == best }
         state[:winner] = state[:winners].first if state[:winners].length == 1
@@ -814,7 +814,7 @@ module GameRoomGames
       {
         state[:players][dealer] => 3,
         state[:players][(dealer + 2) % 3] => 5,
-        state[:players][(dealer + 1) % 3] => 8
+        state[:players][(dealer + 1) % state[:players].size] => 8
       }
     end
 
@@ -823,7 +823,7 @@ module GameRoomGames
       {
         state[:players][dealer] => 8,
         state[:players][(dealer + 2) % 3] => 5,
-        state[:players][(dealer + 1) % 3] => 3
+        state[:players][(dealer + 1) % state[:players].size] => 3
       }
     end
 
@@ -971,7 +971,8 @@ module GameRoomGames
       led = state[:current_trick].empty? ? card_suit(card) : card_suit(state[:current_trick].first[:card])
       trump = trump_suit(state)
       index = state[:players].index { |player| same_user?(player, actor) }
-      remaining = state[:players].rotate(index + 1).first(2 - state[:current_trick].length)
+      remaining_count = state[:players].size - 1 - state[:current_trick].length
+      remaining = state[:players].rotate(index + 1).first(remaining_count)
       remaining.reduce(1.0) do |probability, player|
         pool = information[:opponent_pools].fetch(player)
         counts = information[:opponent_suits].fetch(player)
@@ -1075,15 +1076,20 @@ module GameRoomGames
       trump_contract?(state[:contract]) ? state[:contract] : nil
     end
 
-    def deal_cards(players, dealer, seed)
+    def deal_cards(players, dealer, seed, options = {})
       deck = SUITS.product(RANKS).map { |suit, rank| "#{rank}#{suit}" }
       deck = deck.sort_by { |card| Digest::SHA256.hexdigest("#{seed}\0#{card}") }
       hands = players.each_with_object({}) { |player, result| result[player] = [] }
-      48.times do |index|
-        hands[players[(dealer + 1 + index) % 3]] << deck[index]
+      count = quota_hand_size(options) * players.size
+      count.times do |index|
+        hands[players[(dealer + 1 + index) % players.size]] << deck[index]
       end
-      [hands, deck.last(4)]
+      [hands, deck.drop(count)]
     end
+
+    def quota_hand_size(options); options['variant'] == 'classic' || !options.key?('variant') ? 16 : 13; end
+
+    def quota_match_finished?(state); state[:round] >= 18; end
 
     def parse_deal(value)
       GameRoomCardWire.parse_deal(value)
@@ -1138,6 +1144,10 @@ module GameRoomGames
     end
   end
 end
+
+
+require_relative 'three_five_eight_variants'
+GameRoomGames::ThreeFiveEight.prepend(GameRoomGames::QuotaVariants)
 
 require_relative 'three_five_eight_private'
 GameRoomGames::ThreeFiveEight.prepend(GameRoomGames::ThreeFiveEightPrivate)

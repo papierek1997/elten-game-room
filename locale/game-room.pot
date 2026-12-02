@@ -593,7 +593,7 @@ msgstr ""
 msgid "%{game}; %{table}; invited by %{sender}; %{count}/%{maximum}"
 msgstr ""
 
-#: games/three_five_eight.rb:623
+#: games/three_five_eight.rb:623 games/three_five_eight_variants.rb:363
 msgid "%{giver} completed an exchange with %{target}."
 msgstr ""
 
@@ -603,6 +603,10 @@ msgstr ""
 
 #: games/three_five_eight.rb:591
 msgid "%{giver} gave a trump card to %{target}; %{target} chooses the return card."
+msgstr ""
+
+#: games/three_five_eight_variants.rb:326
+msgid "%{giver} offered a card to %{target}."
 msgstr ""
 
 #: __app.rb:4107
@@ -1127,6 +1131,12 @@ msgstr ""
 msgid "%{player} calls Calza correctly and recovers a die, up to the starting limit."
 msgstr ""
 
+#: games/three_five_eight_variants.rb:235
+msgid "%{player} can still set aside %{count} card."
+msgid_plural "%{player} can still set aside %{count} cards."
+msgstr[0] ""
+msgstr[1] ""
+
 #: games/backgammon.rb:474
 msgid "%{player} cannot move. The turn ends."
 msgstr ""
@@ -1487,7 +1497,7 @@ msgstr ""
 msgid "%{player} enters a checker from the bar on point %{point}."
 msgstr ""
 
-#: games/poker.rb:810 games/poker_private.rb:119
+#: games/poker.rb:810 games/poker_private.rb:119 games/three_five_eight_variants.rb:229
 msgid "%{player} exchanged %{count} card."
 msgid_plural "%{player} exchanged %{count} cards."
 msgstr[0] ""
@@ -2639,7 +2649,7 @@ msgstr ""
 msgid "%{player} serves."
 msgstr ""
 
-#: games/tysiac.rb:830
+#: games/three_five_eight_variants.rb:196 games/tysiac.rb:830
 msgid "%{player} set aside a card."
 msgstr ""
 
@@ -3331,7 +3341,7 @@ msgstr ""
 msgid "%{player}: %{tricks}/%{bid}"
 msgstr ""
 
-#: games/three_five_eight.rb:1052
+#: games/three_five_eight.rb:1052 games/three_five_eight_variants.rb:263
 msgid "%{player}: %{tricks}/%{target}"
 msgstr ""
 
@@ -3534,7 +3544,7 @@ msgstr ""
 msgid "%{quantity} dice showing %{face}"
 msgstr ""
 
-#: games/card_game.rb:65 games/french_tarot_support/french_tarot_table.rb:468 games/makao.rb:933 games/makao.rb:940 games/ninety_nine.rb:1007 games/poker.rb:1741 games/spades.rb:1091 games/three_five_eight.rb:1129 games/tysiac.rb:1739
+#: games/card_game.rb:65 games/french_tarot_support/french_tarot_table.rb:468 games/makao.rb:933 games/makao.rb:940 games/ninety_nine.rb:1007 games/poker.rb:1741 games/spades.rb:1091 games/three_five_eight.rb:1134 games/tysiac.rb:1739
 msgid "%{rank} of %{suit}"
 msgstr ""
 
@@ -5780,7 +5790,7 @@ msgstr ""
 msgid "3, 4, 5 and 6 add that many points to the current turn total. These points are not safe until you bank them."
 msgstr ""
 
-#: games/three_five_eight.rb:90
+#: games/three_five_eight.rb:90 games/three_five_eight_variants.rb:12
 msgid "3-5-8"
 msgstr ""
 
@@ -14026,8 +14036,12 @@ msgstr ""
 msgid "Deal %{round} of 18. %{details}."
 msgstr ""
 
-#: games/french_tarot_support/french_tarot_table.rb:367 games/scopa.rb:157
+#: games/french_tarot_support/french_tarot_table.rb:367 games/scopa.rb:157 games/three_five_eight_variants.rb:109
 msgid "Deal %{round}."
+msgstr ""
+
+#: games/three_five_eight_variants.rb:264
+msgid "Deal %{round}. %{details}."
 msgstr ""
 
 #: games/scopa.rb:296
@@ -14080,6 +14094,10 @@ msgstr ""
 
 #: games/blackjack.rb:251
 msgid "Dealing player: %{player}; no house hand."
+msgstr ""
+
+#: games/three_five_eight_variants.rb:44
+msgid "Deals per player: %{deals}; score limit: %{points}; 0 means no limit"
 msgstr ""
 
 #: games/generated/rulebooks/biblios.rb:13
@@ -14952,6 +14970,10 @@ msgstr ""
 
 #: games/rummy_ui.rb:88
 msgid "Draw pile: %{count}."
+msgstr ""
+
+#: games/three_five_eight_variants.rb:253
+msgid "Draw replacement cards"
 msgstr ""
 
 #: games/uno.rb:143
@@ -16049,7 +16071,7 @@ msgstr ""
 msgid "Enter in the rules inserts a new line. Only the Publish in local test button submits. Escape cancels."
 msgstr ""
 
-#: games/french_tarot_support/french_tarot_table.rb:177
+#: games/french_tarot_support/french_tarot_table.rb:177 games/three_five_eight_variants.rb:26
 msgid "Enter non-negative limits."
 msgstr ""
 
@@ -17826,6 +17848,18 @@ msgstr ""
 msgid "Four-letter words: 24 attempts"
 msgstr ""
 
+#: games/three_five_eight_variants.rb:14 games/three_five_eight_variants.rb:43
+msgid "Four-player Sergeant Major (5-4-2-2)"
+msgstr ""
+
+#: games/three_five_eight_variants.rb:16
+msgid "Four-player deals per player (0 for no limit)"
+msgstr ""
+
+#: games/three_five_eight_variants.rb:17
+msgid "Four-player score limit (0 for no limit)"
+msgstr ""
+
 #: games/yahtzee.rb:39
 msgid "Fours"
 msgstr ""
@@ -18220,6 +18254,10 @@ msgstr ""
 
 #: games/base.rb:650 games/ludo.rb:382 lib/game_table_background.rb:129
 msgid "Game started: %{players}."
+msgstr ""
+
+#: games/three_five_eight_variants.rb:11
+msgid "Game variant"
 msgstr ""
 
 #: games/tile_game.rb:134 games/tile_game.rb:306
@@ -22507,6 +22545,14 @@ msgstr ""
 
 #: games/generated/rulebooks/mania_pisania.rb:72
 msgid "Mixed mode here is for incurable nerds, because you have to recall both the word and the way you were supposed to type it."
+msgstr ""
+
+#: games/three_five_eight_variants.rb:13
+msgid "Mizerka (7-5-1)"
+msgstr ""
+
+#: games/three_five_eight_variants.rb:41
+msgid "Mizerka (7-5-1); 18 deals; exchange with the talon"
 msgstr ""
 
 #: games/darts.rb:49
@@ -30145,7 +30191,7 @@ msgstr ""
 msgid "Serving, scoring and winning"
 msgstr ""
 
-#: games/french_tarot_support/french_tarot_table.rb:178
+#: games/french_tarot_support/french_tarot_table.rb:178 games/three_five_eight_variants.rb:27
 msgid "Set a deal limit or a score limit."
 msgstr ""
 
@@ -36406,6 +36452,10 @@ msgstr ""
 msgid "This variant is for exactly one player. Other people may only observe Random word."
 msgstr ""
 
+#: games/three_five_eight_variants.rb:23
+msgid "This variant requires %{count} players."
+msgstr ""
+
 #: games/krowa.rb:206
 msgid "This variant requires %{minimum} to %{maximum} players."
 msgstr ""
@@ -40858,7 +40908,7 @@ msgstr ""
 msgid "Your group: %{group}."
 msgstr ""
 
-#: games/bridge/presentation.rb:356 games/card_game.rb:86 games/dealt_card_game.rb:121 games/makao.rb:342 games/mille_bornes/presentation.rb:34 games/ninety_nine.rb:312 games/rummy_ui.rb:60 games/spades.rb:837 games/three_five_eight.rb:1025 games/three_five_eight.rb:1027 games/three_five_eight.rb:1029 games/tysiac.rb:1513 games/uno.rb:474
+#: games/bridge/presentation.rb:356 games/card_game.rb:86 games/dealt_card_game.rb:121 games/makao.rb:342 games/mille_bornes/presentation.rb:34 games/ninety_nine.rb:312 games/rummy_ui.rb:60 games/spades.rb:837 games/three_five_eight.rb:1025 games/three_five_eight.rb:1027 games/three_five_eight.rb:1029 games/three_five_eight_variants.rb:224 games/tysiac.rb:1513 games/uno.rb:474
 msgid "Your hand"
 msgstr ""
 
@@ -40918,6 +40968,10 @@ msgstr ""
 
 #: games/three_five_eight.rb:1027
 msgid "Your hand; choose a return card"
+msgstr ""
+
+#: games/three_five_eight_variants.rb:221
+msgid "Your hand; choose cards to set aside, then draw replacements"
 msgstr ""
 
 #: games/three_five_eight.rb:1025
@@ -41628,11 +41682,11 @@ msgstr ""
 msgid "card counts"
 msgstr ""
 
-#: games/three_five_eight.rb:134
+#: games/three_five_eight.rb:134 games/three_five_eight_variants.rb:45
 msgid "card exchange disabled"
 msgstr ""
 
-#: games/three_five_eight.rb:134
+#: games/three_five_eight.rb:134 games/three_five_eight_variants.rb:45
 msgid "card exchange enabled"
 msgstr ""
 

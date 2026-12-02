@@ -67,7 +67,7 @@ zawsze wyłączone; rankingi mogą działać, jeśli serwer zezwala na dostęp.
 Power Games zawiera 57 gier: od karcianek i planszówek po zabawy słowne,
 ćwiczenia pisania i gry, w których najważniejsze są słuch i refleks.
 
-- Karcianki: 3-5-8, 99, 1000 mil, Biblios, Blackjack, Bouillabaisse,
+- Karcianki: 3-5-8 (także mizerka 7–5–1 i wariant czteroosobowy 5–4–2–2), 99, 1000 mil, Biblios, Blackjack, Bouillabaisse,
   Brydż, Belote, Cribbage, Francuski tarot, Jass, Kierki, Makao, Piki, Poker,
   Remik, Scopa, Tysiąc, UNO, Wojna i Wojna naukowa.
 - Gry planszowe i strategiczne: Chińczyk, Cztery w rzędzie, Go,

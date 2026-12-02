@@ -620,7 +620,7 @@ msgstr "%{game}; %{date}; %{players}"
 msgid "%{game}; %{table}; invited by %{sender}; %{count}/%{maximum}"
 msgstr "%{game}; %{table}; приглашение от %{sender}; %{count}/%{maximum}"
 
-#: games/three_five_eight.rb:623
+#: games/three_five_eight.rb:623 games/three_five_eight_variants.rb:363
 msgid "%{giver} completed an exchange with %{target}."
 msgstr "%{giver} завершил обмен с игроком %{target}."
 
@@ -631,6 +631,10 @@ msgstr "%{giver} обменялся одной картой с игроком %{
 #: games/three_five_eight.rb:591
 msgid "%{giver} gave a trump card to %{target}; %{target} chooses the return card."
 msgstr "%{giver} передал козырную карту игроку %{target}; %{target} выбирает карту для возврата."
+
+#: games/three_five_eight_variants.rb:326
+msgid "%{giver} offered a card to %{target}."
+msgstr "%{giver} передаёт карту игроку %{target}."
 
 #: __app.rb:4107
 msgid "%{group}, %{volume}%%"
@@ -1164,6 +1168,13 @@ msgstr "%{player} вызывает карту %{card}."
 msgid "%{player} calls Calza correctly and recovers a die, up to the starting limit."
 msgstr "%{player} верно объявляет Calza и возвращает кость до начального лимита."
 
+#: games/three_five_eight_variants.rb:235
+msgid "%{player} can still set aside %{count} card."
+msgid_plural "%{player} can still set aside %{count} cards."
+msgstr[0] "%{player} может отложить ещё %{count} карту."
+msgstr[1] "%{player} может отложить ещё %{count} карты."
+msgstr[2] "%{player} может отложить ещё %{count} карт."
+
 #: games/backgammon.rb:474
 msgid "%{player} cannot move. The turn ends."
 msgstr "%{player} не может сделать ход. Ход завершён."
@@ -1531,7 +1542,7 @@ msgstr "%{player} завершил ход."
 msgid "%{player} enters a checker from the bar on point %{point}."
 msgstr "%{player} вводит шашку с бара на пункт %{point}."
 
-#: games/poker.rb:810 games/poker_private.rb:119
+#: games/poker.rb:810 games/poker_private.rb:119 games/three_five_eight_variants.rb:229
 msgid "%{player} exchanged %{count} card."
 msgid_plural "%{player} exchanged %{count} cards."
 msgstr[0] "%{player} обменял %{count} карту."
@@ -2700,7 +2711,7 @@ msgstr "Подаёт %{player}, принимает %{receiver}."
 msgid "%{player} serves."
 msgstr "%{player} подаёт."
 
-#: games/tysiac.rb:830
+#: games/three_five_eight_variants.rb:196 games/tysiac.rb:830
 msgid "%{player} set aside a card."
 msgstr "%{player} отложил карту."
 
@@ -3408,7 +3419,7 @@ msgstr "%{player}: взяток — %{tricks}, цель — %{target}, изме�
 msgid "%{player}: %{tricks}/%{bid}"
 msgstr "%{player}: %{tricks}/%{bid}"
 
-#: games/three_five_eight.rb:1052
+#: games/three_five_eight.rb:1052 games/three_five_eight_variants.rb:263
 msgid "%{player}: %{tricks}/%{target}"
 msgstr "%{player}: %{tricks}/%{target}"
 
@@ -3611,7 +3622,7 @@ msgstr "%{property}; участков группы во владении: %{owne
 msgid "%{quantity} dice showing %{face}"
 msgstr "%{quantity} костей с гранью %{face}"
 
-#: games/card_game.rb:65 games/french_tarot_support/french_tarot_table.rb:468 games/makao.rb:933 games/makao.rb:940 games/ninety_nine.rb:1007 games/poker.rb:1741 games/spades.rb:1091 games/three_five_eight.rb:1129 games/tysiac.rb:1739
+#: games/card_game.rb:65 games/french_tarot_support/french_tarot_table.rb:468 games/makao.rb:933 games/makao.rb:940 games/ninety_nine.rb:1007 games/poker.rb:1741 games/spades.rb:1091 games/three_five_eight.rb:1134 games/tysiac.rb:1739
 msgid "%{rank} of %{suit}"
 msgstr "%{rank}, %{suit}"
 
@@ -5872,7 +5883,7 @@ msgstr "3 минуты"
 msgid "3, 4, 5 and 6 add that many points to the current turn total. These points are not safe until you bank them."
 msgstr "3, 4, 5 и 6 добавляют соответствующее число очков к сумме текущего хода. Эти очки могут сгореть, пока вы их не заберёте."
 
-#: games/three_five_eight.rb:90
+#: games/three_five_eight.rb:90 games/three_five_eight_variants.rb:12
 msgid "3-5-8"
 msgstr "3-5-8"
 
@@ -14129,9 +14140,13 @@ msgstr "Сдача %{round} из 18. Сдающий: %{dealer}; %{chooser} вы�
 msgid "Deal %{round} of 18. %{details}."
 msgstr "Сдача %{round} из 18. %{details}."
 
-#: games/french_tarot_support/french_tarot_table.rb:367 games/scopa.rb:157
+#: games/french_tarot_support/french_tarot_table.rb:367 games/scopa.rb:157 games/three_five_eight_variants.rb:109
 msgid "Deal %{round}."
 msgstr "Раздача %{round}."
+
+#: games/three_five_eight_variants.rb:264
+msgid "Deal %{round}. %{details}."
+msgstr "Раздача %{round}. %{details}."
 
 #: games/scopa.rb:296
 msgid "Deal %{round}. Cards left to deal: %{count}."
@@ -14184,6 +14199,10 @@ msgstr "Раздача и торговля"
 #: games/blackjack.rb:251
 msgid "Dealing player: %{player}; no house hand."
 msgstr "Раздаёт %{player}; руки крупье нет."
+
+#: games/three_five_eight_variants.rb:44
+msgid "Deals per player: %{deals}; score limit: %{points}; 0 means no limit"
+msgstr "Раздач на игрока: %{deals}; предел очков: %{points}; 0 означает без ограничения"
 
 #: games/generated/rulebooks/biblios.rb:13
 msgid "Decide where each gift goes before seeing the next"
@@ -15059,6 +15078,10 @@ msgstr "Штрафной добор: %{count} карт."
 #: games/rummy_ui.rb:88
 msgid "Draw pile: %{count}."
 msgstr "Карт в колоде: %{count}."
+
+#: games/three_five_eight_variants.rb:253
+msgid "Draw replacement cards"
+msgstr "Получить новые карты"
 
 #: games/uno.rb:143
 msgid "Draw responses"
@@ -16155,7 +16178,7 @@ msgstr "Enter в списке заявок: сделать выбранную з
 msgid "Enter in the rules inserts a new line. Only the Publish in local test button submits. Escape cancels."
 msgstr "Enter в тексте правил добавляет новую строку. Отправляет только кнопка «Опубликовать в локальном тесте». Escape отменяет."
 
-#: games/french_tarot_support/french_tarot_table.rb:177
+#: games/french_tarot_support/french_tarot_table.rb:177 games/three_five_eight_variants.rb:26
 msgid "Enter non-negative limits."
 msgstr "Введите неотрицательные пределы."
 
@@ -17934,6 +17957,18 @@ msgstr "Четыре, шесть или восемь человек формир
 msgid "Four-letter words: 24 attempts"
 msgstr "Слова из четырёх букв: 24 попытки"
 
+#: games/three_five_eight_variants.rb:14 games/three_five_eight_variants.rb:43
+msgid "Four-player Sergeant Major (5-4-2-2)"
+msgstr "Sergeant Major для четверых (5–4–2–2)"
+
+#: games/three_five_eight_variants.rb:16
+msgid "Four-player deals per player (0 for no limit)"
+msgstr "Четыре игрока: раздач на игрока (0 без ограничения)"
+
+#: games/three_five_eight_variants.rb:17
+msgid "Four-player score limit (0 for no limit)"
+msgstr "Четыре игрока: предел очков (0 без ограничения)"
+
 #: games/yahtzee.rb:39
 msgid "Fours"
 msgstr "Четвёрки"
@@ -18330,6 +18365,10 @@ msgstr "Партия началась: %{first} против %{second}."
 #: games/base.rb:650 games/ludo.rb:382 lib/game_table_background.rb:129
 msgid "Game started: %{players}."
 msgstr "Партия началась: %{players}."
+
+#: games/three_five_eight_variants.rb:11
+msgid "Game variant"
+msgstr "Вариант игры"
 
 #: games/tile_game.rb:134 games/tile_game.rb:306
 msgid "Game winners: %{players}."
@@ -22635,6 +22674,14 @@ msgstr "Открытый и закрытый конг"
 #: games/generated/rulebooks/mania_pisania.rb:72
 msgid "Mixed mode here is for incurable nerds, because you have to recall both the word and the way you were supposed to type it."
 msgstr "Смешанный режим здесь — для неисправимых фанатов: приходится вспоминать не только слово, но и то, каким способом его нужно было набрать."
+
+#: games/three_five_eight_variants.rb:13
+msgid "Mizerka (7-5-1)"
+msgstr "Мизерка (7–5–1)"
+
+#: games/three_five_eight_variants.rb:41
+msgid "Mizerka (7-5-1); 18 deals; exchange with the talon"
+msgstr "Мизерка (7–5–1); 18 раздач; обмен с прикупом"
 
 #: games/darts.rb:49
 msgid "Mode"
@@ -30285,7 +30332,7 @@ msgstr "Служба и возвращение"
 msgid "Serving, scoring and winning"
 msgstr "Подача, набирая очки и выигрывая"
 
-#: games/french_tarot_support/french_tarot_table.rb:178
+#: games/french_tarot_support/french_tarot_table.rb:178 games/three_five_eight_variants.rb:27
 msgid "Set a deal limit or a score limit."
 msgstr "Задайте предел раздач или очков."
 
@@ -36564,6 +36611,10 @@ msgstr "В этом варианте пять личных карт и нет о
 msgid "This variant is for exactly one player. Other people may only observe Random word."
 msgstr "Этот вариант предназначен ровно для одного игрока. Другие могут только наблюдать за случайным словом."
 
+#: games/three_five_eight_variants.rb:23
+msgid "This variant requires %{count} players."
+msgstr "Для этого варианта нужно %{count} игрока."
+
 #: games/krowa.rb:206
 msgid "This variant requires %{minimum} to %{maximum} players."
 msgstr "Для этого варианта требуется от %{minimum} до %{maximum} игроков."
@@ -41031,7 +41082,7 @@ msgstr ""
 msgid "Your group: %{group}."
 msgstr "Ваша группа: %{group}."
 
-#: games/bridge/presentation.rb:356 games/card_game.rb:86 games/dealt_card_game.rb:121 games/makao.rb:342 games/mille_bornes/presentation.rb:34 games/ninety_nine.rb:312 games/rummy_ui.rb:60 games/spades.rb:837 games/three_five_eight.rb:1025 games/three_five_eight.rb:1027 games/three_five_eight.rb:1029 games/tysiac.rb:1513 games/uno.rb:474
+#: games/bridge/presentation.rb:356 games/card_game.rb:86 games/dealt_card_game.rb:121 games/makao.rb:342 games/mille_bornes/presentation.rb:34 games/ninety_nine.rb:312 games/rummy_ui.rb:60 games/spades.rb:837 games/three_five_eight.rb:1025 games/three_five_eight.rb:1027 games/three_five_eight.rb:1029 games/three_five_eight_variants.rb:224 games/tysiac.rb:1513 games/uno.rb:474
 msgid "Your hand"
 msgstr "Ваша рука"
 
@@ -41093,6 +41144,10 @@ msgstr "Ваша рука: этими картами играет партнёр
 #: games/three_five_eight.rb:1027
 msgid "Your hand; choose a return card"
 msgstr "Ваши карты; выберите карту для возврата"
+
+#: games/three_five_eight_variants.rb:221
+msgid "Your hand; choose cards to set aside, then draw replacements"
+msgstr "Ваша рука; сначала отложите карты, затем получите новые"
 
 #: games/three_five_eight.rb:1025
 msgid "Your hand; discard %{remaining} cards"
@@ -41803,11 +41858,11 @@ msgstr "карта"
 msgid "card counts"
 msgstr "число карт у игроков"
 
-#: games/three_five_eight.rb:134
+#: games/three_five_eight.rb:134 games/three_five_eight_variants.rb:45
 msgid "card exchange disabled"
 msgstr "обмен картами отключён"
 
-#: games/three_five_eight.rb:134
+#: games/three_five_eight.rb:134 games/three_five_eight_variants.rb:45
 msgid "card exchange enabled"
 msgstr "обмен картами включён"
 

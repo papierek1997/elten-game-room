@@ -146,6 +146,122 @@
       ]
     },
     {
+      "id": "variants",
+      "title": {
+        "cs": "Výběr varianty"
+      },
+      "paragraphs": [
+        {
+          "cs": "V nastavení stolu vyberte variantu. Klasická hra 3–5–8 zachovává pravidla výše. Mizerka 7–5–1 je pro tři hráče, Sergeant Major 5–4–2–2 pro čtyři."
+        }
+      ]
+    },
+    {
+      "id": "mizerka_deal",
+      "title": {
+        "cs": "Mizerka: rozdání a závazek"
+      },
+      "paragraphs": [
+        {
+          "cs": "Hraje se s 52 kartami od dvojky po eso, nad desítkou jsou kluk, dáma a král. Každý dostane 13 karet a dalších 13 tvoří zakrytý talon. První rozdávající se losuje, další se střídají po směru hodinových ručiček."
+        },
+        {
+          "cs": "Po prvních šesti kartách hráč vlevo od rozdávajícího volí trumfovou barvu, hru bez trumfů nebo mizerku, v níž se vyhýbá zdvihům bez trumfů. Ruku čtete klávesou H a šipkami, Tabem přejdete na závazek a Enterem jej potvrdíte. Pak každý dostane sedm dalších karet. Každý volí všech šest závazků jednou; partie má 18 rozdání."
+        },
+        {
+          "cs": "Po každé výměně hra oznámí, kolik karet hráč vyměnil a kolik jich další hráč ještě může odložit. Po odložení každé karty uslyšíš zbývající počet snížený o jednu. Záhlaví tvé ruky obsahuje také výsledek předchozí výměny a počet karet, které ještě můžeš odložit."
+        }
+      ]
+    },
+    {
+      "id": "mizerka_exchange",
+      "title": {
+        "cs": "Mizerka: výměna z talonu"
+      },
+      "paragraphs": [
+        {
+          "cs": "První mění volící hráč, pak další hráč a nakonec rozdávající. Šipkami vyberte nechtěnou kartu a Enterem ji odložte. Smíte odložit libovolný počet, nejvýše však tolik, kolik zbývá v talonu. Potom Tabem přejděte na dobrání náhradních karet a potvrďte Enterem."
+        },
+        {
+          "cs": "Nejprve odložte všechny vybrané karty, teprve pak dostanete stejný počet nových najednou. Po dobrání už nesmíte odkládat další ani měnit právě dobrané. Tlačítko dobrání bez odložených karet znamená, že neměníte."
+        },
+        {
+          "cs": "Odložené karty se do talonu nevracejí. Po výměně sedmi karet zbývá šest; pokud další hráč vymění pět, rozdávajícímu zbude jedna. Při prázdném talonu se další výměny přeskočí. Čísla 7–5–1 jsou cíle zdvihů, nikoli limity výměny. Volba výměny mezi hráči se na mizerku nevztahuje."
+        }
+      ]
+    },
+    {
+      "id": "mizerka_play",
+      "title": {
+        "cs": "Mizerka: zdvihy a body"
+      },
+      "paragraphs": [
+        {
+          "cs": "Začíná hráč, který zvolil závazek. Kartu vyberte šipkami a zahrajte Enterem. Musíte přiznat barvu, pokud ji máte. Jinak smíte zahrát cokoli; trumfovat ani přebíjet nemusíte. Vyhrává nejvyšší trumf, jinak nejvyšší karta vynesené barvy. Vítěz vynáší znovu."
+        },
+        {
+          "cs": "V běžných závazcích jsou cíle volícího, dalšího hráče a rozdávajícího 7, 5 a 1. Za zdvih navíc je +1, za chybějící −1: devět místo sedmi dává +2."
+        },
+        {
+          "cs": "V mizerce se zdvihům vyhýbáte, cíle jsou 1, 5 a 7 a body se počítají jako cíl minus získané zdvihy. Při cíli jedna dávají tři zdvihy −2. Po 18 rozdáních vyhrává nejvyšší součet; shoda na prvním místě je remíza. V čte zdvihy a cíle, F závazek, S výsledky a T hráče na tahu."
+        }
+      ]
+    },
+    {
+      "id": "four_deal",
+      "title": {
+        "cs": "Čtyři hráči: rozdání a hra"
+      },
+      "paragraphs": [
+        {
+          "cs": "Každý dostane 13 karet z celé sady 52, bez talonu a odkládání. Rozdávající potřebuje pět zdvihů, hráč vlevo čtyři a další dva po dvou. Rozdávající se střídá po směru hodinových ručiček."
+        },
+        {
+          "cs": "Po výměně rozdávající zvolí trumfovou barvu Tabem a Enterem. Hra bez trumfů ani mizerka zde není a barvy lze opakovat. Začíná hráč vlevo od rozdávajícího. Přiznejte barvu, máte-li ji; jinak lze hrát cokoli bez povinnosti trumfovat nebo přebíjet. Nejvyšší trumf, jinak nejvyšší karta vynesené barvy získá zdvih a vynáší dál."
+        },
+        {
+          "cs": "V této variantě volíš trumfy až po prohlédnutí všech 13 karet. Vypnutí výměn mezi hráči rozdávání nemění. Volba závazku po šesti kartách patří k mizerce pro tři hráče, nikoli k variantě 5–4–2–2."
+        }
+      ]
+    },
+    {
+      "id": "four_exchange",
+      "title": {
+        "cs": "Čtyři hráči: výměna"
+      },
+      "paragraphs": [
+        {
+          "cs": "První rozdání je bez výměny. Potom každý zdvih nad minulý cíl opravňuje k jedné výměně, každý chybějící zavazuje vrátit jednu kartu. Vyberte kartu šipkami a Enterem, případně zvolte příjemce. Zapnuté výměny jsou povinné."
+        },
+        {
+          "cs": "Nejprve všichni vyberou předávané karty, teprve pak se vracejí nejvyšší karty stejných barev, i trumfy. Bez jiné karty stejné barvy se vrací právě přijatá."
+        },
+        {
+          "cs": "Pokud o jednu barvu žádají dva hráči, vyšší předaná karta má přednost. Z A9872 srdcí za předané 5 a 3 dostane dárce pětky eso a dárce trojky devítku. Kartu přijatou od jednoho lze vrátit druhému."
+        },
+        {
+          "cs": "Přidělení výměn upřednostňuje soutěž více vítězů o karty stejného dlužníka a při stejně vhodných možnostech se vyhýbá předání hráči vlevo. Výměnu mezi hráči můžete vypnout; bodování se nemění."
+        }
+      ]
+    },
+    {
+      "id": "four_end",
+      "title": {
+        "cs": "Čtyři hráči: konec partie"
+      },
+      "paragraphs": [
+        {
+          "cs": "Za zdvih nad cíl získáte bod, za chybějící bod ztratíte. Sedm zdvihů proti cíli pět dává +2, jeden proti dvěma −1. Součet změn je nula."
+        },
+        {
+          "cs": "Nastavte počet rozdání na hráče a bodový limit. Výchozí tři rozdání na hráče znamenají celkem 12, šest znamená 24, nikoli šest různých závazků. Nula limit vypne; alespoň jeden musí zůstat. Při obou limitech rozhoduje první dosažený po dohrání rozdání."
+        },
+        {
+          "cs": "Bodový limit stačí dosáhnout nebo překročit. Po započtení všech hráčů vyhrává nejvyšší součet, případně nastane remíza. Tyto limity jsou nastavením Power Games: internetový popis čtyřčlenné varianty konec partie neurčuje."
+        }
+      ]
+    },
+    {
       "id": "controls",
       "title": {
         "cs": "Klávesové zkratky"
@@ -194,6 +310,9 @@
     }
   ],
   "option_chapters": {
-    "card_exchange": "exchange"
+    "card_exchange": "exchange",
+    "variant": "variants",
+    "four_deals_per_player": "four_end",
+    "four_score_limit": "four_end"
   }
 }

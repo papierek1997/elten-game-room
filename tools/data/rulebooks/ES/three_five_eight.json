@@ -146,6 +146,122 @@
       ]
     },
     {
+      "id": "variants",
+      "title": {
+        "es": "Elegir una variante"
+      },
+      "paragraphs": [
+        {
+          "es": "Elige la variante en los ajustes de la mesa. El 3–5–8 clásico conserva las reglas anteriores. Mizerka 7–5–1 requiere tres jugadores; Sergeant Major 5–4–2–2 requiere cuatro."
+        }
+      ]
+    },
+    {
+      "id": "mizerka_deal",
+      "title": {
+        "es": "Mizerka: reparto y contrato"
+      },
+      "paragraphs": [
+        {
+          "es": "Se usan 52 cartas, del dos al as, con jota, dama y rey por encima del diez. Cada jugador recibe 13 y otras 13 forman un talón boca abajo. Se sortea el primer repartidor y el turno rota en sentido horario."
+        },
+        {
+          "es": "Tras ver seis cartas, quien está a la izquierda del repartidor elige un palo de triunfo, sin triunfo o misère, evitando bazas sin triunfo. Lee la mano con H o las flechas, pasa con Tab al contrato y confirma con Intro. Después se entregan siete cartas más a cada jugador. Cada persona elige los seis contratos una vez; son 18 repartos."
+        },
+        {
+          "es": "Después de cada cambio, el juego anuncia cuántas cartas ha cambiado ese jugador y cuántas puede descartar todavía el siguiente. Al descartar cada carta, la cantidad disponible disminuye en una. El encabezado de tu mano también indica el cambio anterior y cuántas cartas puedes descartar aún."
+        }
+      ]
+    },
+    {
+      "id": "mizerka_exchange",
+      "title": {
+        "es": "Mizerka: cambio con el talón"
+      },
+      "paragraphs": [
+        {
+          "es": "Cambia primero quien eligió el contrato, después el siguiente y al final el repartidor. Selecciona cada descarte con las flechas y pulsa Intro. Puedes descartar cualquier cantidad hasta el número de cartas que queden en el talón. Pasa con Tab al botón para robar reemplazos y confirma con Intro."
+        },
+        {
+          "es": "Primero eliges todos los descartes; después recibes de una vez el mismo número de cartas. Al verlas termina tu cambio: no puedes descartar más ni volver a cambiar las nuevas. Confirma sin descartar para conservar tu mano."
+        },
+        {
+          "es": "Los descartes no vuelven al talón. Si alguien cambia siete, quedan seis; si el siguiente cambia cinco, queda una para el repartidor. Se omite a quienes ya no tengan cartas disponibles. 7–5–1 son objetivos de bazas, no límites de cambio. La opción de intercambio entre jugadores del juego clásico no se aplica."
+        }
+      ]
+    },
+    {
+      "id": "mizerka_play",
+      "title": {
+        "es": "Mizerka: bazas y puntuación"
+      },
+      "paragraphs": [
+        {
+          "es": "Sale quien eligió el contrato. Selecciona una carta con las flechas y juega con Intro. Debes asistir al palo si puedes; en caso contrario puedes jugar cualquier carta, sin obligación de fallar ni superar. Gana el triunfo más alto o, sin triunfos, la carta más alta del palo de salida. El ganador vuelve a salir."
+        },
+        {
+          "es": "Los objetivos normales son siete para quien eligió, cinco para el siguiente y uno para el repartidor. Cada baza de más suma un punto y cada baza que falte resta uno: nueve frente a siete dan +2."
+        },
+        {
+          "es": "En misère evitas bazas: los objetivos son uno, cinco y siete, y los puntos son objetivo menos bazas. Con objetivo uno, tres bazas dan −2. Gana el mayor total tras 18 repartos; hay empate si comparten el máximo. V lee bazas y objetivos; F, contrato; S, resultados; T, turno."
+        }
+      ]
+    },
+    {
+      "id": "four_deal",
+      "title": {
+        "es": "Cuatro jugadores: reparto y juego"
+      },
+      "paragraphs": [
+        {
+          "es": "Se reparten las 52 cartas, 13 por persona, sin talón ni descartes. El repartidor necesita cinco bazas; quien está a su izquierda, cuatro; los otros dos, dos cada uno. El reparto rota en sentido horario."
+        },
+        {
+          "es": "Tras los intercambios, el repartidor elige triunfo con Tab e Intro. Solo se eligen palos, que pueden repetirse: no hay contratos sin triunfo ni misère. Sale quien está a la izquierda del repartidor. Hay que asistir al palo; sin él se puede jugar cualquier carta, sin obligación de fallar o superar. Gana el triunfo más alto o la carta más alta del palo de salida y vuelve a salir."
+        },
+        {
+          "es": "En esta variante eliges el triunfo después de ver las 13 cartas. Desactivar los cambios entre jugadores no modifica el reparto. Elegir un contrato tras ver seis cartas corresponde a Mizerka para tres jugadores, no a 5–4–2–2."
+        }
+      ]
+    },
+    {
+      "id": "four_exchange",
+      "title": {
+        "es": "Cuatro jugadores: intercambio"
+      },
+      "paragraphs": [
+        {
+          "es": "No se intercambia en el primer reparto. Después, cada baza por encima del objetivo anterior da derecho a un cambio; cada baza que faltó obliga a devolver una carta. Elige carta con las flechas e Intro y destinatario cuando se ofrezca esa elección. Los cambios debidos son obligatorios si la opción está activada."
+        },
+        {
+          "es": "Se eligen primero todas las cartas ofrecidas y luego se devuelven las más altas de sus mismos palos, incluidos triunfos. Si no hay otra de ese palo, se devuelve la recibida."
+        },
+        {
+          "es": "Cuando dos personas ofrecen el mismo palo, la oferta más alta recibe la devolución más alta. Con A9872 de corazones, quien entrega el cinco recibe el as y quien entrega el tres recibe el nueve. Una carta recibida de alguien puede devolverse a otra persona."
+        },
+        {
+          "es": "El reparto de cambios favorece que varios ganadores compitan por las cartas de un mismo deudor y, entre repartos equivalentes, evita entregar al jugador de la izquierda. Se puede desactivar el intercambio sin cambiar la puntuación."
+        }
+      ]
+    },
+    {
+      "id": "four_end",
+      "title": {
+        "es": "Cuatro jugadores: final de partida"
+      },
+      "paragraphs": [
+        {
+          "es": "Cada baza por encima del objetivo suma uno; cada baza que falte resta uno. Siete frente a cinco dan +2; una frente a dos da −1. Los cambios de puntuación suman cero."
+        },
+        {
+          "es": "Configura repartos por jugador y límite de puntos. El valor inicial es tres por jugador: 12 repartos. Seis por jugador son 24, no seis contratos distintos. Cero desactiva un límite; al menos uno debe estar activo. Con ambos, termina al alcanzar el primero después de completar el reparto."
+        },
+        {
+          "es": "Basta alcanzar o superar el límite de puntos. Se puntúa a todos antes de decidir: gana el mayor total, con empate si corresponde. Estos límites son ajustes de Power Games; la descripción publicada no fija el final de la variante para cuatro."
+        }
+      ]
+    },
+    {
       "id": "controls",
       "title": {
         "es": "Teclas de referencia"
@@ -194,6 +310,9 @@
     }
   ],
   "option_chapters": {
-    "card_exchange": "exchange"
+    "card_exchange": "exchange",
+    "variant": "variants",
+    "four_deals_per_player": "four_end",
+    "four_score_limit": "four_end"
   }
 }

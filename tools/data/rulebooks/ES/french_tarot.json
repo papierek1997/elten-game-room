@@ -2,6 +2,40 @@
   "source": "games/french_tarot_support/french_tarot_table.rb",
   "sections": [
     {
+      "id": "introduction",
+      "title": {
+        "es": "En qué consiste el tarot francés"
+      },
+      "paragraphs": [
+        {
+          "es": "Importan los puntos de las cartas capturadas, no solo el número de bazas. Una baza con rey y dama puede valer más que varias de cartas bajas. En la partida normal de cuatro, quien gana la subasta declara contra tres defensores que suman sus capturas. Cada persona conserva una puntuación individual de partida."
+        },
+        {
+          "es": "Un reparto pasa por subasta, toma y descarte del talón si corresponde, bazas y puntuación. Antes de pujar revisa triunfos, figuras altas y los tres oudlers. Una puja más alta aumenta tanto la ganancia como la pérdida posible."
+        }
+      ]
+    },
+    {
+      "id": "deck",
+      "title": {
+        "es": "La baraja y los oudlers"
+      },
+      "paragraphs": [
+        {
+          "es": "Hay 78 cartas. Cada palo ordinario contiene 14, de mayor a menor: rey, dama, caballo, jota y del diez al uno. El caballo está entre dama y jota; el uno es bajo."
+        },
+        {
+          "es": "Hay además 21 triunfos permanentes, del uno al 21. No se elige palo de triunfo en la subasta. El triunfo uno supera cualquier carta ordinaria, pero pierde contra un triunfo mayor."
+        },
+        {
+          "es": "La carta restante es la Excusa o Loco. En esta versión no gana bazas, pero puedes jugarla sin obedecer las obligaciones de asistir o fallar."
+        },
+        {
+          "es": "El triunfo uno, el 21 y la Excusa son los tres oudlers. Valen 4,5 puntos cada uno y capturarlos reduce el objetivo del contrato. Cuenta lo que retiene el bando declarante al final, no solo la mano inicial. La baraja suma 91 puntos de cartas."
+        }
+      ]
+    },
+    {
       "id": "play",
       "title": {
         "es": "Reparto y subasta"
@@ -42,7 +76,7 @@
       },
       "paragraphs": [
         {
-          "es": "Los tres oudlers son el triunfo 1, el triunfo 21 y la Excusa. Cada uno vale 4,5 puntos, igual que un rey. Una dama vale 3,5; un caballo, 2,5; una sota, 1,5; y las demás cartas, medio punto. Tras 18 bazas el declarante necesita 56 puntos sin oudlers, 51 con uno, 41 con dos o 36 con los tres. El talón cuenta para el bando indicado por el contrato."
+          "es": "Los tres oudlers son el triunfo 1, el triunfo 21 y la Excusa. Cada uno vale 4,5 puntos, igual que un rey."
         },
         {
           "es": "Suma 25 a la diferencia absoluta respecto al objetivo y multiplica por 1 en Pequeña, 2 en Guardia, 4 en Guardia sin el perro o 6 en Guardia contra el perro. Si el declarante cumple, cada defensor pierde esa cantidad y el declarante gana el triple. Si falla, se invierten las ganancias y pérdidas. Por ejemplo, 44 puntos frente a un objetivo de 41 en Guardia dan una pérdida de 56 a cada defensor y una ganancia de 168 al declarante."
@@ -71,6 +105,118 @@
       ]
     },
     {
+      "id": "examples",
+      "title": {
+        "es": "Ejemplos de juego y Excusa"
+      },
+      "paragraphs": [
+        {
+          "es": "Si sale ocho de corazones y tienes dos de corazones y triunfo 21, juega corazones o la Excusa. No puedes fallar solo para ganar. Sin corazones debes jugar triunfo si tienes, salvo la Excusa."
+        },
+        {
+          "es": "Si ya se jugó triunfo 12 y debes fallar con ocho y 15 disponibles, juega 15 o la Excusa. Con solo ocho y diez puedes elegir cualquiera, pero no descartar una carta ordinaria. También debes hacerlo si gana momentáneamente tu compañero."
+        },
+        {
+          "es": "Salir de Excusa no fija palo: lo hace la siguiente carta ordinaria o triunfo. Antes de la última baza la conserva su bando original. Si gana el contrario, recibe medio punto de compensación, calculado automáticamente."
+        },
+        {
+          "es": "Si un defensor juega la Excusa y gana el declarante, defensa conserva la Excusa y el declarante recibe medio punto. En la última baza la captura quien gana la baza, lo que puede cambiar el número de oudlers."
+        }
+      ]
+    },
+    {
+      "id": "bidding_walkthrough",
+      "title": {
+        "es": "Subasta y descarte paso a paso"
+      },
+      "paragraphs": [
+        {
+          "es": "Cada persona tiene un turno de subasta: pasa o elige un contrato superior al actual. Pasar no permite volver a pujar. Pulsa B, elige con flechas y confirma con Intro; Escape cierra sin pujar. La puja más alta determina al declarante."
+        },
+        {
+          "es": "En Petite (Little) y Garde (Guard), se muestra el talón y se añade a la mano declarante. Selecciona cada descarte con flechas e Intro. Puedes conservar cartas del talón y descartar otras de la mano ampliada. Los descartes cuentan para tu bando."
+        },
+        {
+          "es": "No se descartan reyes, triunfos uno y 21 ni Excusa. Otros triunfos solo se descartan cuando no quedan cartas ordinarias descartables. El juego indica cuántas faltan e inicia las bazas tras la última."
+        },
+        {
+          "es": "En Garde sans el talón sin tocar cuenta para el declarante; en Garde contre, para defensa. Subir contrato cambia multiplicador y talón, no los objetivos 56/51/41/36."
+        }
+      ]
+    },
+    {
+      "id": "result_walkthrough",
+      "title": {
+        "es": "Cómo entender el resultado"
+      },
+      "paragraphs": [
+        {
+          "es": "Los puntos de cartas y la puntuación de partida son cantidades distintas. Se cuentan capturas, talón y compensación por Excusa, y se comparan con el objetivo según los oudlers. Alcanzarlo exactamente cumple el contrato. Las primas no ayudan a alcanzar ese objetivo."
+        },
+        {
+          "es": "Ejemplo de Garde ganado: con dos oudlers necesitas 41 y consigues 44. (25 + 3) × 2 = 56. Cada defensor pierde 56 y el declarante gana 168."
+        },
+        {
+          "es": "Con solo 39 faltan dos: (25 + 2) × 2 = 54. Cada defensor gana 54 y el declarante pierde 162. Exactamente 41 gana 50 de cada defensor."
+        },
+        {
+          "es": "Shift+S lee puntos de bazas completadas del reparto actual; S lee resultados cerrados. Los puntos en curso aún no son el resultado final. H lee mano, C mesa, F palo de salida y T turno."
+        }
+      ]
+    },
+    {
+      "id": "edition",
+      "title": {
+        "es": "Reglas de esta edición"
+      },
+      "paragraphs": [
+        {
+          "es": "La modalidad inicial es para cuatro. Otras cantidades de jugadores, compañeros llamados, Push, Misère, puñados y prima por el uno al final son opciones. Sus umbrales y reparto de puntos se explican en puntuación."
+        },
+        {
+          "es": "Para llamar compañero pulsa Shift+B en la fase posterior a la subasta. Se llama rey y, con seis personas, una segunda carta, normalmente dama. Tener todas las cartas del rango requerido amplía la elección. Tu propia carta o una del talón no da compañero. Otro jugador revela su papel al jugar la carta llamada."
+        },
+        {
+          "es": "Solo el declarante puede anunciar voluntariamente un puñado antes de su primera carta, con Shift+P. La prima del uno final corresponde individualmente al ganador de la baza y no se multiplica por contrato."
+        },
+        {
+          "es": "Esta edición no premia el slam ni anula automáticamente una mano con el triunfo uno solitario. La Excusa final corresponde al ganador de la baza. Son diferencias respecto a ciertos reglamentos de torneo."
+        }
+      ]
+    },
+    {
+      "id": "misere",
+      "title": {
+        "es": "Misère: evitar los puntos de cartas"
+      },
+      "paragraphs": [
+        {
+          "es": "Activa la opción de jugar misère sin Guard antes de comenzar la partida. Si la subasta termina sin Guard ni una apuesta superior, se juega misère. Esto incluye los repartos en los que todos pasan, Little y Push cuando está disponible. Guard y los contratos superiores se juegan normalmente."
+        },
+        {
+          "es": "Cada participante juega por su cuenta e intenta sumar la menor cantidad posible de puntos de cartas. No hay declarante, defensores ni compañeros. Nadie recoge el talón ni descarta antes de jugar. Se conservan las manos repartidas y el talón permanece oculto hasta el final."
+        },
+        {
+          "es": "Elige las cartas con las flechas y juega con Intro. Se mantienen las obligaciones de asistir al palo, cortar cuando no se tiene ese palo y superar el triunfo más alto cuando sea posible, según el capítulo de juego. Los triunfos conservan su fuerza. Quien gana una baza recoge sus cartas y sale en la siguiente."
+        },
+        {
+          "es": "Lo importante es evitar cartas valiosas, no solo ganar pocas bazas. Los reyes, los triunfos 1 y 21 y la Excusa valen 4,5 puntos; las damas 3,5, los caballos 2,5, las sotas 1,5 y las demás cartas 0,5. Varias bazas de cartas bajas pueden costar menos que una con figuras y oudlers."
+        },
+        {
+          "es": "Antes de la última baza, la Excusa suele dejar 4 puntos de cartas a su propietario y 0,5 a quien gana la baza. En la última baza, sus 4,5 puntos corresponden íntegramente al ganador. Si el propietario de la Excusa gana la baza, recibe todo su valor."
+        },
+        {
+          "es": "Quien gana la última baza recibe además todo el talón. Sus puntos de cartas se suman a los de ese jugador, por lo que la última baza puede resultar especialmente costosa."
+        },
+        {
+          "es": "Cada jugador obtiene 4 × (91 − número de jugadores × sus puntos de cartas). Multiplica tus puntos de cartas por el número de participantes, resta el resultado de 91 y multiplícalo por cuatro. Con cuatro jugadores, 10 puntos de cartas dan +204, 20 dan +44 y 30 dan −116. La suma de los resultados es cero antes de cualquier bonificación independiente."
+        },
+        {
+          "es": "La bonificación opcional por el triunfo 1 en la última baza también se aplica en misère: el ganador recibe 10 puntos de cada rival. Misère cuenta para el límite de repartos incluso si todos pasaron al principio. Tras puntuar, la partida continúa o termina según los límites establecidos."
+        }
+      ]
+    },
+    {
       "id": "controls",
       "title": {
         "es": "Teclado"
@@ -80,7 +226,7 @@
           "es": "Flechas: elegir una oferta o carta."
         },
         {
-          "es": "Enter: confirmar la oferta, jugar una carta o descartarla durante el descarte. También puedes elegir el nivel disponible con Enter al final de tu mano."
+          "es": "Enter: confirmar la oferta, jugar una carta o descartarla durante el descarte."
         },
         {
           "es": "B: abrir las opciones de contrato."
@@ -107,13 +253,13 @@
           "es": "Shift+S: leer los puntos de las bazas terminadas de este reparto; el talón se cuenta al final."
         },
         {
-          "es": "Mayús+R: consultar el número de la mano y el límite de manos."
+          "es": "Shift+R: leer número de reparto y límite."
         },
         {
-          "es": "Mayús+B: llamar a un compañero cuando se solicite."
+          "es": "Shift+B: llamar compañero durante la fase de llamada."
         },
         {
-          "es": "Mayús+P: anunciar un puñado antes de jugar tu primera carta."
+          "es": "Shift+P: anunciar puñado antes de la primera carta del declarante."
         }
       ]
     }
@@ -125,7 +271,7 @@
     "tarot_player_counts": "play",
     "tarot_partners": "play",
     "tarot_push": "scoring",
-    "tarot_misere": "scoring",
+    "tarot_misere": "misere",
     "tarot_handful": "scoring"
   }
 }
