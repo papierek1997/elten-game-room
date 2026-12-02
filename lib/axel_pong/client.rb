@@ -5,6 +5,7 @@ require_relative 'engine'
 require_relative 'bot'
 require_relative 'audio'
 require_relative 'mouse'
+require_relative 'rally_work'
 require_relative '../realtime/event_channel'
 require_relative '../realtime/timer'
 require_relative '../realtime/progress'
@@ -32,7 +33,9 @@ module GameRoomPong
     def initialize(program, game, clock: -> { Process.clock_gettime(Process::CLOCK_MONOTONIC) }, channel_factory: nil, audio: nil, mouse: nil, transport: nil)
       @program, @game, @clock = program, game, clock
       @activity_transport = transport
-      @channel_factory = channel_factory || ->(**args) { GameRoomRealtime::EventChannel.new(**args) }
+      @channel_factory = channel_factory || ->(**args) {
+        GameRoomRealtime::EventChannel.new(**args, event_work_factory: -> { RallyWork.new }, express_action: 'hit')
+      }
       @audio = audio || Audio.new(program, clock: clock)
       @mouse = mouse || MouseControl.new
       connection_state.peers = {}

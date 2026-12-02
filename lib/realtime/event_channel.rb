@@ -5,10 +5,13 @@ module GameRoomRealtime
   # position. Reliable RPC is finite background work, never a wait in a frame.
   class EventChannel < Channel
     LIMIT = 128
+    EXPRESS_PREFIX = 'GR1:'.b.freeze
     attr_writer :required_members
 
-    def initialize(event_work: nil, event_work_factory: nil, **args)
+    def initialize(event_work: nil, event_work_factory: nil, express_action: nil, **args)
       super(**args)
+      @express_action = express_action
+      @unconfirmed = {} if express_action
       @event_work = Operation.new(clock: @clock, work: event_work, factory: event_work_factory)
       @event_outbox, @event_inbox = [], []
       @deliveries = []
@@ -28,6 +31,10 @@ module GameRoomRealtime
       missing_required(required_names(targets), targets).empty?
     end
 
+    def prepare_events
+      @event_work.warm unless @closed || @reconnect_requested
+    end
+
     def tick
       super
       dispatch_events
@@ -36,7 +43,7 @@ module GameRoomRealtime
       reconnect(reason: 'EventTickFailed')
     end
 
-    def send_event(data)
+    def send_event(data, express: false)
       raise @internal_error if @internal_error
       return false unless !@closed && !@reconnect_requested && @event_protocol && connected? && data.is_a?(String) && data.bytesize <= Protocol::MAX_BYTES
       targets = event_targets
@@ -51,7 +58,12 @@ module GameRoomRealtime
       # not wait for another form tick; also collect a completed prior send
       # before reusing its worker, preserving deliveries and FIFO ordering.
       dispatch_events
-      !@closed && !@reconnect_requested
+      return false if @closed || @reconnect_requested
+      if express && @express_action && @event_routing == :peers && !targets.empty? &&
+          data.bytesize + EXPRESS_PREFIX.bytesize <= Protocol::MAX_BYTES && missing_required(required, targets).empty?
+        send_express_copy(data, targets)
+      end
+      true
     rescue StandardError => error
       record_error(error, stage: :event_send)
       reconnect(reason: 'EventSendFailed')
@@ -64,6 +76,12 @@ module GameRoomRealtime
         @metrics.observe(:receive_wait, @clock.call - received_at)
         [sender, packet]
       end
+    end
+
+    # Send the real, already accepted action immediately as a best-effort copy.
+    # The ordered write, recipients, timeout and ACKs remain mandatory.
+    def send_express_event(data)
+      send_event(data, express: true)
     end
 
     def reconnect(reason: nil)
@@ -80,6 +98,12 @@ module GameRoomRealtime
     end
 
     private
+
+    def send_express_copy(data, targets)
+      @session.send_unreliable(EXPRESS_PREFIX + data, to: targets)
+    rescue StandardError => error
+      raise unless Errors.expected?(error) # The reliable copy is already queued.
+    end
 
     def dispatch_events
       return if @closed || @reconnect_requested
@@ -191,6 +215,7 @@ module GameRoomRealtime
 
     def invalidate_events
       @event_generation += 1
+      @unconfirmed&.clear
       @event_outbox.clear
       @event_inbox.clear
       @deliveries.clear
@@ -203,6 +228,9 @@ module GameRoomRealtime
     end
 
     def receive_message(session, kind, message)
+      if @express_action && kind == :unreliable && message.data.is_a?(String) && message.data.start_with?(EXPRESS_PREFIX)
+        return receive_express(session, message)
+      end
       return super unless kind == :reliable
       return if @closed || @reconnect_requested || !@session.equal?(session) || !@event_protocol
       sender = message.sender.user.to_s
@@ -217,14 +245,37 @@ module GameRoomRealtime
         reconnect(reason: 'ReliableSequenceGap')
         return
       end
-      if @event_inbox.length >= LIMIT
+      early = @unconfirmed && @unconfirmed.delete(key)
+      confirmed = early && early['n'] == packet['n']
+      if confirmed && early != packet
+        reconnect(reason: 'ConflictingEventCopies')
+        return
+      end
+      if !confirmed && @event_inbox.length >= LIMIT
         reconnect(reason: 'ReliableInboxFull')
         return
       end
       return unless sequence_history_available?(@event_sequences, key)
       @event_sequences[key] = packet['n']
-      @event_inbox << [key, packet, @clock.call]
+      @event_inbox << [key, packet, @clock.call] unless confirmed
       @last_packet_at = @clock.call
+    end
+
+    def receive_express(session, message)
+      return if @closed || @reconnect_requested || !@session.equal?(session) || !@event_protocol || @event_routing != :peers
+      return if message.data.bytesize > Protocol::MAX_BYTES || @event_inbox.length >= LIMIT
+      sender = message.sender.user.to_s
+      return unless authorized?(sender)
+      key = sender.downcase
+      return if @unconfirmed.key?(key) || @unconfirmed.size >= LIMIT
+      return if !@event_sequences.key?(key) && @event_sequences.size + @unconfirmed.size >= SEQUENCE_HISTORY_LIMIT
+      packet = Protocol.decode(message.data.byteslice(EXPRESS_PREFIX.bytesize..), match: @match, epoch: @epoch)
+      # Never step past a missing ordered event. Until confirmed, at most
+      # one action per sender can reach the game's usual seat/turn checks.
+      return unless packet && packet['k'] == 'event' && packet['d']['action'] == @express_action &&
+        packet['n'] == @event_sequences.fetch(key, 0) + 1
+      @unconfirmed[key] = packet
+      @event_inbox << [key, packet, @clock.call]
     end
 
     def attach(session)

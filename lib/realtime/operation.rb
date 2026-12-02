@@ -54,6 +54,10 @@ module GameRoomRealtime
       @started_at && @clock.call - @started_at >= TIMEOUT
     end
 
+    def warm
+      @work.warm if !@closed && !@blocked && @work.respond_to?(:warm)
+    end
+
     def cancel
       @generation += 1
       @kind = @started_at = nil

@@ -89,6 +89,7 @@ module GameRoomPong
     private
 
     def reset_rally
+      prepare_return_sender unless @replay.finished?
       options = @replay.state[:options]
       seed = Digest::SHA256.hexdigest("#{@match}:#{connection_state.epoch}:#{@replay.state[:rally]}")[0, 12].to_i(16)
       bots = @players.each_index.select { |side| bot_seat?(@players[side]) }
@@ -118,6 +119,10 @@ module GameRoomPong
       @peer_disagreements = {}
       connection_state.event_sequence ||= 0
       @hurry_until = point_state.point_reason = nil
+    end
+
+    def prepare_return_sender
+      @channel.prepare_events if (@side || host?) && !@required.empty? && @channel.respond_to?(:prepare_events)
     end
 
     # Invoked on the existing UI frame: while simulating a local event or
@@ -250,6 +255,7 @@ module GameRoomPong
           end
         end
         emit_peer_effects(data) if applied && host? && data['action'] == 'hit'
+        prepare_return_sender if applied && data['action'] == 'serve'
         note_play_activity if applied && %w[serve hit shield_hit].include?(data['action'])
       end
     end
@@ -315,7 +321,12 @@ module GameRoomPong
       connection_state.event_sequence += 1
       packet = GameRoomRealtime::Protocol.encode(match: @match, epoch: connection_state.epoch, sequence: connection_state.event_sequence,
         kind: 'event', body: data.merge('r' => @replay.state[:rally]))
-      @channel.reconnect(reason: 'PeerActionNotQueued') unless @channel.send_event(packet)
+      queued = if data['action'] == 'hit' && @channel.respond_to?(:send_express_event)
+        @channel.send_express_event(packet)
+      else
+        @channel.send_event(packet)
+      end
+      @channel.reconnect(reason: 'PeerActionNotQueued') unless queued
     end
 
     def emit_peer_effects(data)
