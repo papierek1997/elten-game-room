@@ -1,0 +1,80 @@
+# frozen_string_literal: true
+require_relative '../../support/background_help_native'
+require EltenTestHost.file('src/ui/controls/grid_box.rb')
+Object.send(:remove_const,:GridBox) if defined?(GridBox) && GridBox!=EltenAPI::Controls::GridBox
+GridBox=EltenAPI::Controls::GridBox unless defined?(GridBox)
+require_relative '../../../lib/sound_rts/playfield'
+require_relative '../../../lib/sound_rts/commander'
+require_relative '../../../lib/sound_rts/remote_seat'
+require_relative '../../support/assertions'
+include GameRoomTest::Assertions
+r=GameRoomRTS
+w=r::World.new(map:r::Terrain.new(4,1,types:[:plain]*4,passages:[[0,1],[1,2],[2,3]]),starts:[0,3],
+  deposits:{},workers:1,gold:1000,wood:1000)
+seat=r::Seat.new(w,0)
+2.times { w.send(:create,0,:farm,0) }
+said=[]
+field=r::Playfield.new(seat,announce:->(s){said<<s;speak(s)},choose:->(*){},objective:->{'Defend the settlement.'},confirm:->(*){true})
+view=field.instance_variable_get(:@view)
+grid=field.grid
+SpeechOutput.reset
+grid.focus
+assert_equal(1,said.size)
+assert_equal(1,SpeechOutput.calls.size,'Native focus interrupted the opening')
+assert(said.last.include?('Defend the settlement.'),'Opening omitted the objective')
+field.introduce
+assert_equal(1,said.size,'A later frame repeated the opening')
+grid.focus
+assert_equal(2,SpeechOutput.calls.size,'Returning focus lost the native grid readout')
+
+hall=seat.roster.find { |row| row[1]==:hall }
+barracks=w.send(:create,0,:barracks,0)
+w.send(:create,0,:mill,0)
+view.directory_select([hall[0]])
+upgrade=view.actions.find { |row| row.first==:upgrade }
+assert(upgrade,'Fixture must offer an available upgrade')
+cost=r::TechTree.upgrade_cost(:hall,:keep)
+assert(field.send(:order_label,upgrade).include?("Gold #{cost[0]}"),'Available building upgrade has no price')
+assert_equal(:ok,view.execute(upgrade))
+180.times { w.step }
+field.dispatch(:selection)
+assert(said.last.include?('Upgrade in progress'),'Upgrade status was missing')
+field.dispatch(:health)
+assert(said.last.include?('Upgrade: 25%.'),'V omitted upgrade progress')
+assert(!said.last.include?('.0'),'Health contained meaningless decimal zeroes')
+assert_equal(:ok,seat.order(:pause_upgrade,[hall[0]]))
+field.dispatch(:buildings)
+view.directory_select([hall[0]])
+assert(field.send(:describe_selection).include?('Upgrade paused'),'Paused upgrade was missing')
+assert_equal(:ok,seat.order(:train_once,[hall[0]],:worker))
+field.dispatch(:health)
+assert(said.last.include?('Upgrade: 25%.'),'Recruitment hid the paused upgrade progress')
+
+view.directory_select([barracks.id])
+5.times { assert_equal(:ok,seat.order(:train_once,[barracks.id],:archer)) }
+text=field.send(:describe_selection)
+assert(text.include?('Recruitment: 5 archers'),'Recruitment omitted the active or waiting archers')
+assert(!text.include?('Currently:'),'Homogeneous recruitment repeated the active type')
+2.times { assert_equal(:ok,seat.order(:train_once,[barracks.id],:infantry)) }
+text=field.send(:describe_selection)
+assert(text.include?('Recruitment: 5 archers, 2 infantry soldiers. Currently: Archer'),'Mixed recruitment omitted counts or current type')
+wire=r::Match.new(w,%w[A B])
+remote=r::RemoteSeat.new(Object.new)
+remote.send(:apply,:factory,barracks.id,JSON.parse(JSON.generate(wire.query('A','factory',barracks.id))))
+assert_equal(w.factory(0,barracks.id)[:recruitment],remote.instance_variable_get(:@factories)[barracks.id][:recruitment])
+
+wall=w.send(:create,0,:wall,0,exit_to:1)
+soldier=w.send(:lent_unit,0,:archer,0)
+w.send(:board_rider,wall,soldier)
+view.directory_select([wall.id]); view.goto(2)
+release=view.actions.find { |row| row.first==:unload }
+assert_equal([:unload,0,[wall.id]],release,'Remote cursor hid or redirected guard dismissal')
+assert_equal(:ok,view.execute(release))
+assert_equal(nil,soldier.aboard)
+assert_equal(0,soldier.sector)
+
+w.instance_variable_get(:@known)[0][:air_hull]=true
+ship=w.send(:lent_unit,0,:air_transport,0)
+view.directory_select([ship.id]);field.dispatch(:health)
+assert_equal('Health: 45 of 45.',said.last,'V ignored the reinforced hull')
+puts 'Observed native feedback: one opening, upgrade price/status/V, concise mixed recruitment, remote counts and distant guard dismissal passed.'

@@ -322,7 +322,7 @@ class GameScreen
         @invite_online&.call(@table)
       when :invite_contacts
         @invite_contacts&.call(@table)
-      when :add_bot, :remove_bot
+      when :add_bot, :remove_bot, :bot_difficulty
         @manage_computer&.call(@table, action, @selected_participant)
         @room_snapshot = nil
         @activity_entries = nil

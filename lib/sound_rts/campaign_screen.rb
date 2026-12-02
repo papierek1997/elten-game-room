@@ -103,7 +103,6 @@ module GameRoomRTS
             @recording=FieldRecording.start(@program,@game,[@account],@account,!snapshot,clock) if @game
             bank.recorder=@recording
           end
-          field.introduce unless bg
           battle.frame(background:bg)
         end
         progress.attach(form)

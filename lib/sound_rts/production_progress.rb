@@ -4,6 +4,10 @@ module GameRoomRTS
   # is no per-frame scan of all buildings and no durable network message.
   module ProductionProgress
     private
+    def resume_progress(id,kind,total,remaining)
+      end_progress(id,kind)
+      progress_tick([id,kind],@tick-total+remaining,total,@tick)
+    end
     def start_progress(id,kind,start,duration)
       end_progress(id,kind)
       return unless duration.positive?

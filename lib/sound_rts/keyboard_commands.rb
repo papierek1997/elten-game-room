@@ -4,10 +4,10 @@ require_relative '../game_room_localization'
 module GameRoomRTS
   module KeyboardCommands
     using GameRoomLocalization::Translations
-    TARGETLESS=%i[train_once train stop_training cancel_training research upgrade repair_all hold stop cancel_job auto_gather auto_repair mode_offensive mode_defensive].freeze
+    TARGETLESS=%i[train_once train stop_training cancel_training research upgrade repair_all hold stop cancel_job auto_gather auto_repair mode_offensive mode_defensive pause_research resume_research pause_upgrade resume_upgrade refit cancel_refit deck_mode deck_crew deck_assign unload_here].freeze
     # Original style.txt letters after translating upstream unit identifiers.
     ORDER_LETTERS={farm:'f',mill:'l',barracks:'b',hall:'h',forge:'k',stables:'s',workshop:'w',
-      lair:'d',tower:'m',temple:'p',crypt:'n',watchpost:'t',wall:'a',gate:'g',worker:'p',
+      lair:'d',tower:'m',temple:'p',crypt:'n',watchpost:'t',earthwork:'a',wall:'a',gate:'g',worker:'p',
       infantry:'f',archer:'a',dark_archer:'d',rider:'k',catapult:'c',dragon:'d',mage:'m',
       priest:'p',necromancer:'n',air_transport:'f',gunship:'f',teleportation:'t',recall:'r',
       conversion:'c',summon_dragon:'d',blight:'f',raise_dead:'r',resurrection:'r',storm:'m',
@@ -59,11 +59,11 @@ module GameRoomRTS
       signatures=entries && entries[key]
       choices=signatures && @view.actions.select { |c| signatures.any? { |s| picked_order?(c,s) } }
       return @say.call(_('No matching order.')) if !choices || choices.empty?
-      n=choices.size==1 ? 0 : @choose.call(_('Orders'),choices.map { |c| action_label(c) })
+      n=choices.size==1 ? 0 : @choose.call(_('Orders'),choices.map { |c| order_label(c) })
       return unless n.is_a?(Integer) && n.between?(0,choices.size-1)
       @chosen_order=order_signature(choices[n])
       return browse_orders(:validate,true) if targetless_order?(choices[n])
-      @say.call(action_label(choices[n]))
+      @say.call(order_label(choices[n]))
     end
 
     private
@@ -81,7 +81,7 @@ module GameRoomRTS
           letter=ORDER_LETTERS[kind]
           next unless letter
           by[letter]<<order_signature(c)
-          "#{letter.upcase}: #{action_label(c)}"
+          "#{letter.upcase}: #{order_label(c)}"
         end
         @mnemonics=by unless words.empty?
         @say.call(words.empty? ? _('No matching order.') : words.join('. '))

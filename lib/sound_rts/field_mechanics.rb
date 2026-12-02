@@ -15,13 +15,13 @@ module GameRoomRTS
       repairable?(u) && u.hp<maximum_health(u)
     end
     def maximum_health(u)
-      World::TROOPS[u.kind]&.first || World::BUILDINGS.fetch(u.kind)[3]
+      hull_stats(u)&.first || World::TROOPS[u.kind]&.first || World::BUILDINGS.fetch(u.kind)[3]
     end
     def published_objects(seat,s)
       return [] unless visible?(seat,s)
       rows=@sites[s].each_value.filter_map do |u|
         next if u.seat==seat || !perceived?(seat,u)
-        [0,u.id,u.seat,u.kind,u.plot,wounded?(u) ? 1 : 0,u.unfinished ? 1 : 0]
+        [0,u.id,u.seat,u.kind,u.plot,wounded?(u) ? 1 : 0,u.unfinished ? 1 : 0,u.unit_number]
       end
       if @resource_nodes
         @resource_nodes[s].each { |mat,q,point| rows<<[1,point,mat,q] }
@@ -34,6 +34,12 @@ module GameRoomRTS
       [u.auto_gather!=false,u.auto_repair!=false,u.stance || (World::WORKERS.include?(u.kind) ? :defensive : :offensive)] if u
     end
     private
+    def announce_depletion(seat,sector,material)
+      seen=@depleted_announced[seat]
+      return if seen.key?([sector,material]) || material.nil? && seen.keys.any? { |s,_| s==sector }
+      seen[[sector,material]]=true
+      notice(seat,:depleted,sector,material)
+    end
     def site_health(hp,work,duration)
       max=(hp*1000).round
       start=max*5/100
@@ -112,19 +118,27 @@ module GameRoomRTS
       when 5
         return :no_target unless args.one? && @free_plots[square].include?(args[0])
         point=args[0]
+      when 6
+        return :no_target unless args.one? && shores(seat,square).include?(args[0])
+        shore=[square,args[0]]
       else return :invalid
       end
       successes=0
       failure=:unavailable
       units.each do |u|
         id=u.id
-        action,arg=if passage
+        action,arg=if shore
+          destination=shore_destination(u,shore)
+          World::TROOPS.key?(u.kind) ? [:position,destination] : [:rally,destination.first]
+        elsif passage
           [:block,passage]
         elsif flags>=2 && entity && !allied?(seat,entity.seat) && @weapons.key?(u.kind) && World::TROOPS.key?(u.kind)
           [:focus_fire,[square,entity.kind,entity.id]]
+        elsif entity && allied?(seat,entity.seat) && entity.unfinished && World::WORKERS.include?(u.kind)
+          [:resume_build,entity.id]
         elsif entity && entity.seat==seat && World::TRANSPORT.key?(u.kind) && World::TROOPS[entity.kind]&.last==:land && room_in(u)>=World::VOLUME.fetch(entity.kind)
           [:load,entity.id]
-        elsif entity && entity.seat==seat && World::TRANSPORT.key?(entity.kind) && World::TROOPS[u.kind]&.last==:land && room_in(entity)>=World::VOLUME.fetch(u.kind)
+        elsif entity && entity.seat==seat && !entity.unfinished && World::TRANSPORT.key?(entity.kind) && World::TROOPS[u.kind]&.last==:land && room_in(entity)>=World::VOLUME.fetch(u.kind)
           [:embark,entity.id]
         elsif resource && World::WORKERS.include?(u.kind)
           [:work,resource]
@@ -138,6 +152,7 @@ module GameRoomRTS
         next unless action
         result=flags.zero? ? apply_order(seat,action,[id],arg) : dispatch_modified(seat,[id],[action,arg,flags])
         if result==:ok
+          remember_confirmed_order(seat,action,arg,[id])
           successes+=1
           if flags.zero?
             @order_queues.delete(id)
@@ -166,9 +181,11 @@ module GameRoomRTS
       if u.unfinished
         g,w=World::BUILDINGS.fetch(u.kind)
         kill(u,cancelled:true)
-      elsif (job=@upgrades.delete(u.id))
+      elsif (job=@upgrades.delete(u.id) || @paused_upgrades.delete(u.id))
+        @resume_upgrades.delete(u.id)
         end_progress(u.id,:upgrade)
         g,w=TechTree.upgrade_cost(u.kind,job.first)
+        bank.hold_upgrade(u.id,false)
       else
         return bank.cancel(u.id,research:true) ? :ok : :unavailable
       end

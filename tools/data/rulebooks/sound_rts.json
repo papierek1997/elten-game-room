@@ -19,6 +19,18 @@
         {
           "en": "To withdraw from a skirmish, choose Surrender in the battle map menu. Only your own army leaves; your allies can keep playing.",
           "pl": "Aby poddać potyczkę, wybierz „Poddaj się” w menu pola bitwy. Wycofasz tylko własne wojsko; sojusznicy mogą grać dalej."
+        },
+        {
+          "en": "An attack warning names the sector: Ranged attack for ranged weapons, Melee for close combat, or Attack when both occur together. Warnings from different sectors are spaced out, with game sounds briefly quieter while a warning is spoken.",
+          "pl": "Alarm wskazuje sektor: „Ostrzał” oznacza atak z broni dystansowej, „Walka” — walkę wręcz, a „Atak” — oba rodzaje jednocześnie. Alarmy z różnych sektorów są odczytywane w odstępach, przy chwilowo przyciszonych dźwiękach gry."
+        },
+        {
+          "en": "A computer can capitulate when it has no troops left and cannot rebuild its army. When a capitulation ends the battle, the final screen names the player who capitulated as the reason for victory.",
+          "pl": "Komputer może skapitulować, gdy nie ma już jednostek i nie może odbudować armii. Jeśli kapitulacja kończy bitwę, ekran końcowy wskazuje ją jako powód zwycięstwa i podaje nazwę gracza, który skapitulował."
+        },
+        {
+          "en": "When your army is eliminated, you hear a defeat announcement, also saved in All, Combat and Alerts. Other commanders keep fighting. In an elimination skirmish, once your entire team is out, you can explore the remaining battle without controlling its armies. While an ally is still playing, you retain only your team's view. The final result appears when the whole battle ends.",
+          "pl": "Gdy twoja armia odpada, usłyszysz komunikat o porażce, dostępny również w kanałach Wszystko, Walka i Alerty. Pozostali dowódcy walczą dalej. W potyczce na wyniszczenie po odpadnięciu całej twojej drużyny możesz przeglądać pozostałą część bitwy, bez sterowania jej wojskami. Dopóki walczy sojusznik, zachowujesz tylko widok swojej drużyny. Wynik końcowy pojawia się po zakończeniu całej bitwy."
         }
       ]
     },
@@ -65,6 +77,10 @@
         {
           "en": "Select a transport to pick up one passenger or everyone in a sector. Ships board and unload only at a low neighbouring shore. An aircraft can fly to its passengers; a tower can only take in units in its own sector.",
           "pl": "Wybierz transportowiec, żeby zabrać jednego pasażera lub cały oddział z sektora. Statek zabiera i wysadza pasażerów tylko na sąsiednim, niskim brzegu. Sterowiec może przylecieć po oddział, a do wieży wejdą tylko jednostki z jej sektora."
+        },
+        {
+          "en": "Available recruitment and research orders include their costs. Browsing a building with Tab reads its current training or research without changing the units you control. A group announcement gives the unit types and, for a mixed group, the count of each type.",
+          "pl": "Dostępne rozkazy rekrutacji i badań zawierają cenę. Przechodząc Tabulatorem po budynkach, usłyszysz bieżącą rekrutację lub badanie bez zmiany jednostek, którymi sterujesz. Opis grupy podaje rodzaje jednostek, a w grupie mieszanej także liczebność każdego rodzaju."
         }
       ]
     },
@@ -76,12 +92,66 @@
       },
       "paragraphs": [
         {
-          "en": "When creating the table, choose the game speed: half, normal, double or quadruple. It applies to everyone. In a skirmish you also choose a map, teams and difficulty. At normal speed an easy opponent waits at least four minutes before launching an expedition, a normal one two minutes, and a hard one 45 seconds. They can defend their settlement from the start.",
-          "pl": "Przy tworzeniu stołu wybierasz tempo gry: dwukrotnie wolniejsze, normalne, dwukrotnie lub czterokrotnie szybsze. Jest wspólne dla wszystkich. W potyczce wybierasz też mapę, drużyny i poziom trudności. Przy normalnym tempie łatwy bot wyruszy na pierwszą wyprawę najwcześniej po czterech minutach, normalny po dwóch minutach, a trudny po 45 sekundach. Każdy może od początku bronić swojej osady."
+          "en": "When creating the table, choose the game speed: half, normal, double or quadruple. It applies to everyone. In a skirmish you also choose the map and teams.",
+          "pl": "Przy tworzeniu stołu wybierasz tempo gry: dwukrotnie wolniejsze, normalne, dwukrotnie lub czterokrotnie szybsze. Jest wspólne dla wszystkich. W potyczce wybierasz też mapę i drużyny."
+        },
+        {
+          "en": "Ctrl+O adds a computer and lets you choose its difficulty. Before the battle, the host can select a computer in Users and press Ctrl+Shift+D to change its level. Each computer keeps its own setting. At normal game speed an easy opponent launches its first expedition after at least four minutes, a normal one after two minutes, and a hard one after 45 seconds. All can defend their settlement from the start.",
+          "pl": "Ctrl+O dodaje komputer i pozwala wybrać jego poziom trudności. Przed bitwą gospodarz może zaznaczyć komputer na liście użytkowników i zmienić jego poziom skrótem Ctrl+Shift+D. Każdy komputer ma własne ustawienie. Przy normalnym tempie łatwy bot wyruszy na pierwszą wyprawę najwcześniej po czterech minutach, normalny po dwóch minutach, a trudny po 45 sekundach. Każdy może od początku bronić swojej osady."
         },
         {
           "en": "In a team skirmish the host can set unequal sides, for example two against one. After the battle, review each army’s losses and production. To save a replay, switch to the table with F4 and press Ctrl+Shift+S. In a solo campaign you can also save a mission to resume it later. F9 repeats the objective; victory unlocks the next mission.",
           "pl": "W potyczce drużynowej gospodarz może ustawić nierówne siły, np. dwóch na jednego. Po bitwie sprawdzisz straty i produkcję każdej armii. Żeby zapisać powtórkę, przejdź do stołu klawiszem F4 i naciśnij Ctrl+Shift+S. W kampanii jednoosobowej możesz też zachować misję, żeby później ją dokończyć. F9 przypomina cel; zwycięstwo odblokowuje kolejną misję."
+        }
+      ]
+    },
+    {
+      "id": "events",
+      "title": {
+        "en": "Event history",
+        "pl": "Historia zdarzeń"
+      },
+      "paragraphs": [
+        {
+          "en": "Ctrl+Shift+- and Ctrl+Shift+= switch between All, Economy, Combat and Alerts, in that order. Use the minus and equals keys on the main keyboard. You hear the channel name without changing the map position or the units you control.",
+          "pl": "Ctrl+Shift+- i Ctrl+Shift+= przełączają kolejno kanały: Wszystko, Gospodarka, Walka, Alerty. Używaj minusa i znaku równości z głównego rzędu klawiatury. Usłyszysz nazwę kanału bez zmiany położenia na mapie ani sterowanych jednostek."
+        },
+        {
+          "en": "- All: the events from every channel.",
+          "pl": "- Wszystko: zdarzenia ze wszystkich kanałów."
+        },
+        {
+          "en": "- Economy: completed buildings, recruits and research, plus queued orders or unit launches that could not be completed.",
+          "pl": "- Gospodarka: ukończone budynki, rekrutacja i badania oraz niewykonane rozkazy z kolejki i brak miejsca na nową jednostkę."
+        },
+        {
+          "en": "- Combat: attacks on your forces, lost buildings and capitulations.",
+          "pl": "- Walka: ataki na twoje siły, utracone budynki i kapitulacje."
+        },
+        {
+          "en": "- Alerts: exhausted deposits, lost buildings and capitulations.",
+          "pl": "- Alerty: wyczerpane złoża, utracone budynki i kapitulacje."
+        },
+        {
+          "en": "Ctrl+- reads the previous event and Ctrl+= the next one. Each channel remembers where you stopped reading. Reading an event moves the map cursor to its sector, except for a capitulation. Important warnings are still announced while you browse another channel. F5 and F6 keep Elten's volume controls.",
+          "pl": "Ctrl+- czyta poprzednie zdarzenie, a Ctrl+= następne. Każdy kanał pamięta miejsce przeglądania. Odczyt zdarzenia przenosi kursor mapy do jego sektora, z wyjątkiem kapitulacji. Ważne ostrzeżenia nadal są ogłaszane, gdy przeglądasz inny kanał. F5 i F6 zachowują regulację głośności Eltena."
+        }
+      ]
+    },
+    {
+      "id": "orders_guards_shores",
+      "title": {
+        "en": "Orders, guards and shores",
+        "pl": ""
+      },
+      "paragraphs": [
+        {
+          "en": "Order confirmations name the action actually accepted, including default orders. Buildings report occupied garrison places when browsed. Garrison sends selected soldiers inside; Man the posts orders the building to take nearby soldiers; Dismiss the guard sends its garrison outside.",
+          "pl": ""
+        },
+        {
+          "en": "Shores appear at the boundary between low land and water, on both sides, with their direction and neighbouring sector. A default order on a shore sends land troops to the land side and ships to the water side without crossing it. Loading takes the nearest eligible troops first, skips those too large for the remaining space and breaks distance ties by unit number.",
+          "pl": ""
         }
       ]
     },
@@ -93,136 +163,292 @@
       },
       "paragraphs": [
         {
-          "en": "Arrows: Explore one sector; hold Shift to move five.",
-          "pl": "Strzałki: Przejdź o jeden sektor; z Shiftem o pięć."
+          "en": "Arrows: explore one sector.",
+          "pl": "Strzałki: przejdź do sąsiedniego sektora."
         },
         {
-          "en": "Tab / Shift+Tab: Browse objects in the sector.",
-          "pl": "Tab / Shift+Tab: Wskaż następny lub poprzedni obiekt w sektorze."
+          "en": "Shift+arrows: move the map cursor five sectors.",
+          "pl": "Shift+strzałki: przesuń kursor o pięć sektorów."
         },
         {
-          "en": "Ctrl+Tab / Ctrl+Shift+Tab: Browse useful targets, such as deposits and passages. F4 switches between the map and the table. At the table, Tab moves between fields as usual. F7 opens chat; F11 reads the players’ names without leaving the map.",
-          "pl": "Ctrl+Tab / Ctrl+Shift+Tab: Przejdź do następnego lub poprzedniego celu, np. złoża albo przejścia. F4 przełącza między mapą a stołem. Przy stole Tab przechodzi między polami jak zwykle. F7 otwiera czat, a F11 odczytuje graczy bez opuszczania mapy."
+          "en": "Tab / Shift+Tab: Browse objects in this sector.",
+          "pl": "Tab / Shift+Tab: Przeglądaj obiekty w tym sektorze."
         },
         {
-          "en": "W / Shift+W: Select the next or previous building with orders. Ctrl+W also includes buildings with no orders, such as farms.",
-          "pl": "W / Shift+W: Wybierz następny lub poprzedni budynek, któremu można wydać rozkaz. Ctrl+W uwzględnia też budynki bez rozkazów, np. farmy."
+          "en": "Ctrl+Tab / Ctrl+Shift+Tab: Browse useful targets.",
+          "pl": "Ctrl+Tab / Ctrl+Shift+Tab: Wskazuj obiekty przydatne robotnikom."
         },
         {
-          "en": "E / Shift+E: Select the next or previous worker. Alt+E or the apostrophe finds an idle worker.",
-          "pl": "E / Shift+E: Wybierz następnego lub poprzedniego robotnika. Alt+E lub apostrof znajduje bezczynnego."
+          "en": "W / Shift+W: Select a building.",
+          "pl": "W / Shift+W: Wybierz budynek."
         },
         {
-          "en": "Q / Shift+Q: Select one of your units or buildings in this sector.",
-          "pl": "Q / Shift+Q: Wybierz pojedynczą własną jednostkę lub budynek w tym sektorze."
+          "en": "Ctrl+W: Include buildings without orders.",
+          "pl": "Ctrl+W: Uwzględnij budynki bez rozkazów."
         },
         {
-          "en": "D / S / Shift+S: Select local workers, troops, or both.",
-          "pl": "D / S / Shift+S: Wybierz robotników, wojsko albo obie grupy w bieżącym sektorze."
+          "en": "Alt+W: Select an idle building.",
+          "pl": "Alt+W: Wybierz budynek, który nie pracuje."
         },
         {
-          "en": "R T Y U I O P: Select one infantryman, archer, rider, siege unit, dragon, spellcaster or ship. Hold Shift to go backwards.",
-          "pl": "R T Y U I O P: Wybierz piechura, łucznika, jeźdźca, machinę oblężniczą, smoka, maga lub statek. Z Shiftem przeglądasz wstecz."
+          "en": "E / Shift+E: Select one worker.",
+          "pl": "E / Shift+E: Wybierz jednego robotnika."
         },
         {
-          "en": "F G H J K L ;: Select the local group of the corresponding type in the same order.",
-          "pl": "F G H J K L ;: Wybierz w sektorze całą grupę danego rodzaju, w tej samej kolejności."
+          "en": "Alt+E: Next idle worker.",
+          "pl": "Alt+E: Następny wolny robotnik."
         },
         {
-          "en": "1–5 / Ctrl+1–5: Select all matching units, half, a third, a quarter or a fifth. Hold Ctrl to group them across the map.",
-          "pl": "1–5 / Ctrl+1–5: Wybierz wszystkie pasujące jednostki, połowę, jedną trzecią, czwartą lub piątą. Z Ctrl wybierasz je z całej mapy."
+          "en": "Ctrl+Alt+E / Ctrl+Alt+D / Ctrl+': Select all idle workers.",
+          "pl": "Ctrl+Alt+E / Ctrl+Alt+D / Ctrl+': Wybierz wszystkich bezczynnych robotników."
         },
         {
-          "en": "0: Keep just one of the selected units.",
-          "pl": "0: Zostaw zaznaczoną tylko jedną jednostkę."
+          "en": "': Next idle worker.",
+          "pl": "': Następny wolny robotnik."
         },
         {
-          "en": "6–9: Recall a group. Ctrl with the same number saves it; Shift adds the selection to it.",
-          "pl": "6–9: Przywołaj grupę. Ctrl z jej numerem zapisuje grupę, a Shift dodaje do niej zaznaczone jednostki."
+          "en": "Q / Shift+Q: Select one unit here.",
+          "pl": "Q / Shift+Q: Wybierz jedną jednostkę w tym sektorze."
         },
         {
-          "en": "A / Shift+A: Browse orders in either direction. Unavailable orders include their requirements. Ctrl+A and Ctrl+Shift+A browse only those orders.",
-          "pl": "A / Shift+A: Przeglądaj rozkazy w obu kierunkach. Przy niedostępnych usłyszysz wymagania. Ctrl+A i Ctrl+Shift+A przeglądają tylko niedostępne."
+          "en": "Ctrl+Q / Ctrl+Shift+Q: Select one unit anywhere.",
+          "pl": "Ctrl+Q / Ctrl+Shift+Q: Wybierz jednostkę z całej mapy."
         },
         {
-          "en": "Enter: Give the chosen order. With no order chosen, take control of your own unit under the cursor.",
-          "pl": "Enter: Wydaj wybrany rozkaz. Jeśli nie wybierzesz rozkazu, przejmiesz kontrolę nad własną jednostką wskazaną kursorem."
+          "en": "Backslash: Take control of the indicated unit.",
+          "pl": "Ukośnik odwrotny: Wybierz wskazaną własną jednostkę."
         },
         {
-          "en": "Shift+Enter: Add the chosen order after the current one. A new ordinary order replaces the queue.",
-          "pl": "Shift+Enter: Dodaj wybrany rozkaz po obecnym. Nowy zwykły rozkaz zastępuje kolejkę."
+          "en": "D: Select workers in this sector.",
+          "pl": "D: Wybierz robotników w tym sektorze."
         },
         {
-          "en": "Ctrl+Enter / Ctrl+Shift+Enter: Give a priority order now, or add it to the queue with Shift. With Backspace the same modifiers apply to the default order.",
-          "pl": "Ctrl+Enter / Ctrl+Shift+Enter: Wydaj rozkaz z pierwszeństwem, a z Shiftem dodaj go do kolejki. Te same modyfikatory z Backspace dotyczą domyślnego rozkazu dla wskazanego obiektu."
+          "en": "Alt+D: Select idle workers in this sector.",
+          "pl": "Alt+D: Wybierz bezczynnych robotników w tym sektorze."
         },
         {
-          "en": "Alt+R: Select the previous order. Alt+G repeats it, or Shift+Alt+G queues it. If it needs a target, point to the target and press Enter.",
-          "pl": "Alt+R ponownie wybiera ostatni rozkaz. Alt+G go powtarza, a Shift+Alt+G dodaje do kolejki. Jeśli rozkaz wymaga celu, wskaż go i naciśnij Enter."
+          "en": "Ctrl+D / Ctrl+E: Select all workers.",
+          "pl": "Ctrl+D / Ctrl+E: Wybierz wszystkich robotników."
         },
         {
-          "en": "Backspace: Give the default order for the target. A worker gathers at a deposit or repairs a damaged building; a soldier blocks a passage. With no object selected, the units move to the cursor. You can point to a target before selecting the units.",
-          "pl": "Backspace: Wydaj rozkaz odpowiedni dla wskazanego celu. Robotnik zbiera surowce ze złoża lub naprawia uszkodzony budynek, a żołnierz blokuje przejście. Jeśli nie wskażesz obiektu, jednostki ruszą do kursora. Możesz najpierw wskazać cel, a dopiero potem wybrać jednostki."
+          "en": "S: Select troops in this sector.",
+          "pl": "S: Wybierz wojsko w tym sektorze."
         },
         {
-          "en": "M / Shift+M: Move the selection to the sector; hold Shift to add a waypoint.",
-          "pl": "M / Shift+M: Wyślij zaznaczone jednostki do sektora; z Shiftem dodaj punkt trasy."
+          "en": "Shift+S: Select workers and troops here.",
+          "pl": "Shift+S: Wybierz robotników i wojsko w tym sektorze."
         },
         {
-          "en": "Space: Move the listener to the selected unit or group. Selecting troops, buildings or saved groups does not move the listener. V reads health, B describes the sector under the cursor.",
-          "pl": "Spacja: Przenieś odsłuch do wybranej jednostki lub grupy. Sam wybór wojska, budynku czy zapisanej grupy nie przesuwa odsłuchu. V odczytuje zdrowie, a B opisuje pole pod kursorem."
+          "en": "Ctrl+S: Select all troops.",
+          "pl": "Ctrl+S: Wybierz całe wojsko."
         },
         {
-          "en": "Z / X / C: Check gold, timber or housing.",
-          "pl": "Z / X / C: Sprawdź złoto, drewno lub miejsca w mieszkaniach."
+          "en": "Ctrl+Shift+S / Ctrl+Alt+S: Select all workers and troops.",
+          "pl": "Ctrl+Shift+S / Ctrl+Alt+S: Wybierz wszystkich robotników i całe wojsko."
         },
         {
-          "en": "Shift+B / Shift+K: Find a unit or building, or check costs and requirements.",
-          "pl": "Shift+B / Shift+K: Znajdź jednostkę lub budynek albo sprawdź koszty i wymagania."
+          "en": "R T Y U I O P: Select one soldier by type; Shift goes back.",
+          "pl": "R T Y U I O P: Wybierz jednego żołnierza danego rodzaju; z Shiftem przeglądaj wstecz."
         },
         {
-          "en": "Home / End or numpad + / −: Adjust battlefield volume. Space locates your selection. Shift+Home follows it with north fixed. Ctrl+Space listens from the unit; turn with Left or Right and leave this view with Esc.",
-          "pl": "Home / End lub plus i minus na klawiaturze numerycznej zmieniają głośność pola bitwy. Spacja odnajduje zaznaczenie. Shift+Home śledzi jednostkę z północą u góry. Ctrl+Spacja pozwala słuchać z jej perspektywy. Strzałkami w lewo i w prawo obracasz się, a Esc wraca na mapę."
+          "en": "F G H J K L ;: Select all local units of the corresponding type.",
+          "pl": "F G H J K L ;: Wybierz wszystkie jednostki danego rodzaju w sektorze."
         },
         {
-          "en": "F8 / F9: Explore inside the sector, or hear the objective.",
-          "pl": "F8 / F9: Zwiedź wnętrze sektora albo przypomnij sobie cel gry."
+          "en": "Ctrl+R T Y U I O P / Ctrl+F G H J K L ;: Select that unit type across the map.",
+          "pl": "Ctrl+R T Y U I O P / Ctrl+F G H J K L ;: Wybierz jednostki tego rodzaju na całej mapie."
         },
         {
-          "en": "F5 / F6: Hear the previous or next alert.",
-          "pl": "F5 / F6: Odczytaj poprzedni lub następny alarm."
+          "en": "A / Shift+A: Browse orders for the selection.",
+          "pl": "A / Shift+A: Przeglądaj rozkazy dla zaznaczonych jednostek."
         },
         {
-          "en": "Page Down / Page Up: Browse sectors you can see now. Hold Shift for deposits, Ctrl for visible enemies or Alt for unexplored sectors.",
-          "pl": "Page Down / Page Up: Przeglądaj sektory, które teraz widzisz. Z Shiftem przeglądasz znane złoża, z Ctrl widocznych przeciwników, a z Altem nierozpoznane sektory."
+          "en": "Ctrl+A / Ctrl+Shift+A: Browse unavailable orders.",
+          "pl": "Ctrl+A / Ctrl+Shift+A: Przeglądaj niedostępne rozkazy."
         },
         {
-          "en": "Ctrl+Q / Ctrl+Shift+Q: Find one unit anywhere. Backslash selects your own unit under the cursor. Alt+W finds a building with no work in progress.",
-          "pl": "Ctrl+Q / Ctrl+Shift+Q: Znajdź jednostkę na całej mapie. Ukośnik odwrotny wybiera wskazaną własną jednostkę. Alt+W znajduje budynek, który nie pracuje."
+          "en": "Enter: Give the chosen order or take control of the indicated unit.",
+          "pl": "Enter: Wydaj wybrany rozkaz lub przejmij kontrolę nad wskazaną jednostką."
         },
         {
-          "en": "Ctrl+E or Ctrl+D selects all workers. Alt+D selects idle workers here; Ctrl+Alt+D, Ctrl+Alt+E or Ctrl+apostrophe selects all idle workers. Apostrophe selects one; Alt+Shift+E cycles backwards.",
-          "pl": "Ctrl+E lub Ctrl+D wybiera wszystkich robotników. Alt+D wybiera bezczynnych w tym sektorze, a Ctrl+Alt+D, Ctrl+Alt+E lub Ctrl+apostrof – na całej mapie. Sam apostrof wybiera jednego bezczynnego robotnika. Alt+Shift+E wybiera poprzedniego."
+          "en": "Shift+Enter: Add the chosen order to the queue.",
+          "pl": "Shift+Enter: Dodaj wybrany rozkaz do kolejki."
         },
         {
-          "en": "Hold Ctrl with R T Y U I O P or F G H J K L ; to select that troop type across the map. Ctrl+S selects the whole army. Shift+S or Alt+S selects everyone in this sector; add Ctrl for the whole map.",
-          "pl": "Ctrl z klawiszami R T Y U I O P lub F G H J K L i średnikiem wybiera wszystkie jednostki danego rodzaju na mapie. Ctrl+S wybiera całe wojsko. Shift+S lub Alt+S wybiera wojsko i robotników w sektorze; dodaj Ctrl, żeby wybrać ich na całej mapie."
+          "en": "Ctrl+Enter / Ctrl+Shift+Enter: Give a priority order now or add it to the queue.",
+          "pl": "Ctrl+Enter / Ctrl+Shift+Enter: Wydaj rozkaz z pierwszeństwem lub dodaj go do kolejki."
         },
         {
-          "en": "Alt+A: Hear the letters of available orders, then press a letter to select an order. Esc cancels the selection without issuing it. Tap Ctrl on its own to hear the indicated object or sector.",
-          "pl": "Alt+A podaje litery dostępnych rozkazów. Naciśnij literę, żeby wybrać rozkaz. Esc anuluje wybór bez wydawania rozkazu. Sam Ctrl przypomina, jaki obiekt lub sektor wskazujesz."
+          "en": "Backspace: Use the selected object or move to this sector.",
+          "pl": "Backspace: Użyj wskazanego obiektu lub idź do tego sektora."
         },
         {
-          "en": "Ctrl+arrows: Move the cursor past blocked passages without moving troops. Add Shift to move five sectors. F3 reads battle time; Ctrl+F3 toggles a minute bell and Ctrl+Shift+F3 toggles simulation ticks.",
-          "pl": "Ctrl+strzałki przesuwają kursor przez przeszkody bez poruszania wojska. Dodaj Shift, żeby przejść o pięć sektorów. F3 odczytuje czas bitwy, Ctrl+F3 włącza lub wyłącza sygnał co minutę, a Ctrl+Shift+F3 sygnał każdego kroku symulacji."
+          "en": "Shift+Backspace: Queue the default order for the target.",
+          "pl": "Shift+Backspace: Dodaj do kolejki domyślny rozkaz dla wskazanego obiektu."
         },
         {
-          "en": "F1 opens field help; F2 or Shift+F1 reads the previous tip. F10 or Ctrl+C opens the map menu. Tapping Shift or Alt stops an alert you are reviewing.",
-          "pl": "F1 otwiera pomoc dla pola bitwy. F2 lub Shift+F1 czyta poprzednią wskazówkę. F10 lub Ctrl+C otwiera menu mapy. Sam Shift lub Alt przerywa odczyt przeglądanego alarmu."
+          "en": "Ctrl+Backspace / Ctrl+Shift+Backspace: Give or queue the default order with priority.",
+          "pl": "Ctrl+Backspace / Ctrl+Shift+Backspace: Wydaj domyślny rozkaz z pierwszeństwem lub dodaj go do kolejki."
         },
         {
-          "en": "Ctrl+F1: Open the game rules.",
-          "pl": "Ctrl+F1: Otwórz zasady gry."
+          "en": "Alt+R: Select the last order again.",
+          "pl": "Alt+R: Wybierz ponownie ostatni rozkaz."
+        },
+        {
+          "en": "Alt+A: Choose an order by letter.",
+          "pl": "Alt+A: Wybierz rozkaz literą."
+        },
+        {
+          "en": "Alt+G / Alt+Shift+G: Repeat an order, or queue it; targeted orders still need a target.",
+          "pl": "Alt+G / Alt+Shift+G: Powtórz rozkaz lub dodaj go do kolejki. Jeśli wymaga celu, wskaż go."
+        },
+        {
+          "en": "Space: Locate and inspect the selection.",
+          "pl": "Space: Znajdź i opisz zaznaczone jednostki."
+        },
+        {
+          "en": "V: Health of the selection.",
+          "pl": "V: Sprawdź zdrowie zaznaczonych jednostek."
+        },
+        {
+          "en": "B: Inspect this sector.",
+          "pl": "B: Zbadaj ten sektor."
+        },
+        {
+          "en": "Shift+B: Find a unit or building.",
+          "pl": "Shift+B: Znajdź jednostkę lub budynek."
+        },
+        {
+          "en": "Shift+K: Costs and requirements.",
+          "pl": "Shift+K: Koszty i wymagania."
+        },
+        {
+          "en": "Z: Gold.",
+          "pl": "Z: Złoto."
+        },
+        {
+          "en": "X: Timber.",
+          "pl": "X: Drewno."
+        },
+        {
+          "en": "C: Housing.",
+          "pl": "C: Miejsca w mieszkaniach."
+        },
+        {
+          "en": "M: Move here.",
+          "pl": "M: Rusz tutaj."
+        },
+        {
+          "en": "Shift+M: Add this sector to the route.",
+          "pl": "Shift+M: Dodaj ten sektor do trasy."
+        },
+        {
+          "en": "Home / End / Num+ / Num−: Adjust battlefield sound volume.",
+          "pl": "Home / End / Num+ / Num−: Zmień głośność pola bitwy."
+        },
+        {
+          "en": "Shift+Home: Follow the selected unit.",
+          "pl": "Shift+Home: Śledź wybraną jednostkę."
+        },
+        {
+          "en": "Ctrl+Space: Listen from the selected unit.",
+          "pl": "Ctrl+Space: Słuchaj z perspektywy wybranej jednostki."
+        },
+        {
+          "en": "Esc: Cancel the current order, view or target.",
+          "pl": "Esc: Anuluj wybór rozkazu, tryb widoku lub wskazanie celu."
+        },
+        {
+          "en": "Ctrl+F3: Toggle the minute bell.",
+          "pl": "Ctrl+F3: Włącz lub wyłącz sygnał minutowy."
+        },
+        {
+          "en": "Ctrl+Shift+F3: Toggle audible simulation ticks.",
+          "pl": "Ctrl+Shift+F3: Włącz lub wyłącz sygnał każdego kroku symulacji."
+        },
+        {
+          "en": "F1 / Shift+F1 / F2: Keyboard help.",
+          "pl": "F1 / Shift+F1 / F2: Pomoc dotycząca klawiszy."
+        },
+        {
+          "en": "F10 / Ctrl+C: Open the battle menu.",
+          "pl": "F10 / Ctrl+C: Otwórz menu pola bitwy."
+        },
+        {
+          "en": "Ctrl: Examine the indicated object or sector.",
+          "pl": "Ctrl: Opisz wskazany obiekt lub sektor."
+        },
+        {
+          "en": "F8: Explore inside the sector.",
+          "pl": "F8: Przyjrzyj się sektorowi."
+        },
+        {
+          "en": "F9: Current objective.",
+          "pl": "F9: Bieżący cel."
+        },
+        {
+          "en": "Page Down / Page Up: Visible sectors.",
+          "pl": "Page Down / Page Up: Widoczne sektory."
+        },
+        {
+          "en": "Shift+Page Down / Page Up: Known deposits.",
+          "pl": "Shift+Page Down / Page Up: Znane złoża."
+        },
+        {
+          "en": "Ctrl+Page Down / Page Up: Visible enemies.",
+          "pl": "Ctrl+Page Down / Page Up: Widoczni przeciwnicy."
+        },
+        {
+          "en": "Alt+Page Down / Page Up: Unexplored sectors.",
+          "pl": "Alt+Page Down / Page Up: Nierozpoznane sektory."
+        },
+        {
+          "en": "1–5: Group matching units here: all, half, a third, a quarter or a fifth.",
+          "pl": "1–5: Wybierz pasujące jednostki w sektorze: wszystkie, połowę, jedną trzecią, czwartą lub piątą."
+        },
+        {
+          "en": "Ctrl+1–5: Group that share across the map.",
+          "pl": "Ctrl+1–5: Wybierz taką część jednostek z całej mapy."
+        },
+        {
+          "en": "0: Keep one unit from the selection.",
+          "pl": "0: Zostaw zaznaczoną jedną jednostkę."
+        },
+        {
+          "en": "Ctrl+6–9: Save the selection as a group.",
+          "pl": "Ctrl+6–9: Zapamiętaj zaznaczenie jako grupę."
+        },
+        {
+          "en": "6–9: Select a saved group.",
+          "pl": "6–9: Wybierz zapamiętaną grupę."
+        },
+        {
+          "en": "Shift+6–9: Add the selection to a group.",
+          "pl": "Shift+6–9: Dodaj wybrane jednostki do grupy."
+        },
+        {
+          "en": "Ctrl+arrows / Ctrl+Shift+arrows: Explore across blocked passages without moving units.",
+          "pl": "Ctrl+arrows / Ctrl+Shift+arrows: Przesuń kursor przez przeszkody, nie ruszając wojsk."
+        },
+        {
+          "en": "Ctrl+Shift+D: Change the selected computer's difficulty in Users before the battle; host only.",
+          "pl": "Ctrl+Shift+D: Zmień poziom trudności komputera zaznaczonego na liście użytkowników przed bitwą; tylko gospodarz."
+        },
+        {
+          "en": "Ctrl+-: Previous event in this channel.",
+          "pl": "Ctrl+-: Poprzednie zdarzenie w tym kanale."
+        },
+        {
+          "en": "Ctrl+=: Next event in this channel.",
+          "pl": "Ctrl+=: Następne zdarzenie w tym kanale."
+        },
+        {
+          "en": "Ctrl+Shift+-: Previous event channel.",
+          "pl": "Ctrl+Shift+-: Poprzedni kanał zdarzeń."
+        },
+        {
+          "en": "Ctrl+Shift+=: Next event channel.",
+          "pl": "Ctrl+Shift+=: Następny kanał zdarzeń."
         }
       ]
     }
@@ -230,7 +456,6 @@
   "option_chapters": {
     "mode": "settings",
     "map": "settings",
-    "difficulty": "settings",
     "team_size": "settings",
     "speed": "settings"
   }

@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 require_relative 'base'
+require_relative '../lib/game_action_payload'
 
 module GameRoomGames
   class SoundRTS < Base
@@ -8,6 +9,13 @@ module GameRoomGames
     BEGIN_ACTION = 'rts_begin'
     HANDOFF_ACTION = 'rts_referee'
     END_ACTION = 'rts_result'
+    RESULT_DATA_ACTION = 'rts_result_data'
+    ResultEventReader = Struct.new(:repository) do
+      def actor_of(event,session)
+        event['__insertion_user'] || repository.actor_of(event,session)
+      end
+    end
+    private_constant :ResultEventReader
     SKIRMISH = ->(options) { options['mode'] != 'campaign' }
 
     def id; 'sound_rts'; end
@@ -38,12 +46,36 @@ module GameRoomGames
         choice('map', _('Battle map'), GameRoomRTS::MapCatalog.choices(maximum_players), SKIRMISH),
         choice('speed', _('Game speed'), [[0.5,_('Slow (0.5×)')],[1,_('Normal (1×)')],
           [2,_('Fast (2×)')],[4,_('Very fast (4×)')]], nil, default:1),
-        choice('difficulty', _('Computer opponents'), [['easy', _('Easy')], ['normal', _('Normal')],
-          ['hard', _('Hard')]], SKIRMISH),
         choice('team_size', _('Teams'), [[0, _('Free for all')], [2, _('Teams of two')], [1, _('Custom alliances')]], SKIRMISH)
       ]
     end
     def notification_option_keys(_options); %w[map speed team_size]; end
+    def bot_difficulty_choices
+      [['easy',_('Easy')],['normal',_('Normal')],['hard',_('Hard')]]
+    end
+    def normalize_options(values)
+      result=super
+      source=values.is_a?(Hash) ? values : {}
+      legacy=source['difficulty'] || source[:difficulty]
+      result['difficulty']=%w[easy normal hard].include?(legacy) ? legacy : 'easy'
+      levels=source['bot_difficulties'] || source[:bot_difficulties]
+      result['bot_difficulties']=levels.is_a?(Hash) ? levels.first(16).to_h.filter_map do |who,level|
+        [who.downcase,level] if who.is_a?(String) && who.bytesize<=256 && GameRoomParticipants.bot?(who) && %w[easy normal hard].include?(level)
+      end.to_h : {}
+      result
+    end
+    def bot_difficulty(options,participant)
+      values=normalize_options(options)
+      values['bot_difficulties'].fetch(participant.to_s.downcase,values['difficulty'])
+    end
+    def with_bot_difficulty(options,participant,level,players:)
+      raise ArgumentError,'invalid computer difficulty' unless %w[easy normal hard].include?(level)
+      values=normalize_options(options)
+      ids=players.map(&:downcase)
+      levels=values['bot_difficulties'].select { |who,_| ids.include?(who) }
+      levels[participant.downcase]=level if ids.include?(participant.downcase)
+      values.merge('bot_difficulties'=>levels)
+    end
     def notification_variant(options)
       %w[map speed team_size].filter_map { |key| notification_choice(options,key) }.join(', ')
     end
@@ -82,11 +114,16 @@ module GameRoomGames
       teams = team_assignment(opts,players: players)
       units = teams ? teams.team_ids : players
       history, accepted, winner, draw = [starting_history(players)], [], nil, false
-      events.each do |event|
+      GameRoomActionPayload.each(events, RESULT_DATA_ACTION, ResultEventReader.new(repository), session, controls:true) do |data, _actor, batch|
+        event=batch.last
         author = event['__insertion_user'] || repository.actor_of(event,session)
-        next unless same_user?(author,event['__authority_user'] || initial)
-        value = event['value']
-        case event['action']
+        next unless batch.all? do |part|
+          who=part['__insertion_user'] || repository.actor_of(part,session)
+          same_user?(who,author) && same_user?(who,part['__authority_user'] || initial)
+        end
+        next if data && data.keys!=['result']
+        value = data ? data['result'] : event['value']
+        case data ? END_ACTION : event['action']
         when BEGIN_ACTION
           next unless !state[:boot] && boot_token?(value)
           state[:boot], state[:generation], state[:referee] = value, value, author
@@ -95,27 +132,32 @@ module GameRoomGames
           state[:generation],state[:receipt],state[:referee]=value[16,16],value[32,32],author
         when END_ACTION
           next unless state[:boot] && (decoded=result_values(value,units.length,players.size))
-          value,scores=decoded
+          value,scores,capitulations=decoded
           next unless value=='interrupted' || same_user?(author,state[:referee])
           if value == 'interrupted'
             state[:interrupted] = true
-            accepted << event
+            accepted.concat(batch)
             break # The normal room interruption closes this game, not a draw or a ranked result.
           end
           state[:scores]=scores if scores
+          state[:capitulations]=capitulations if capitulations
           draw = value == 'draw'
           winner = units.fetch(value.to_i) unless draw
           entry = result_history(event_id: repository.event_id(event),winner: winner,draw: draw)
           if winner && teams
             entry.text = _('%{player} won the game.') % {player: teams.members_for(winner).map { |p| participant_name(p) }.join(', ')}
           end
+          if winner && capitulations && !capitulations.empty?
+            reason=capitulations.map { |i| _('%{player} capitulated.') % {player:participant_name(players.fetch(i))} }.join(' ')
+            entry.text += ' '+(_('Reason for victory: %{reason}') % {reason:reason})
+          end
           history << entry
-          accepted << event
+          accepted.concat(batch)
           break
         else
           next
         end
-        accepted << event
+        accepted.concat(batch)
       end
       Replay.new(board: nil, players: players, current_player: nil, winner: winner, draw: draw,
         accepted_events: accepted, history: history, state: state)
@@ -149,7 +191,12 @@ module GameRoomGames
       return [:finished,nil] if replay.finished?
       wanted = automatic_action(replay,actor,context: context)
       return [:invalid,nil] unless wanted && %w[kind action value].all? { |k| selection[k]==wanted[k] }
-      [:ok,event_plan(wanted['action'],wanted['value'])]
+      plan=if wanted['action']==END_ACTION && wanted['value'].length>GameRoomEventProtocol::MAX_VALUE_LENGTH
+        ActionPlan.new(events:GameRoomActionPayload.commands(RESULT_DATA_ACTION,{'result'=>wanted['value']}))
+      else
+        event_plan(wanted['action'],wanted['value'])
+      end
+      [:ok,plan]
     end
 
     private
@@ -161,11 +208,15 @@ module GameRoomGames
       return [value,nil] if valid_result?(value,sides)
       return unless value.is_a?(String) && value.start_with?('[') && value.bytesize<=4096
       data=JSON.parse(value,max_nesting:4)
-      return unless data.is_a?(Array) && data.size==2
-      side,rows=data
+      return unless data.is_a?(Array) && [2,3].include?(data.size)
+      side,rows,capitulations=data
+      if data.size==3
+        return unless capitulations.is_a?(Array) && capitulations.size<=count && capitulations.uniq==capitulations &&
+          capitulations.all? { |n| n.is_a?(Integer) && n.between?(0,count-1) }
+      end
       return unless side!='interrupted' && valid_result?(side,sides) && rows.is_a?(Array) && rows.size==count &&
         rows.all? { |r| r.is_a?(Array) && r.size==8 && r.all? { |n| n.is_a?(Integer) && n.between?(0,2**53-1) } }
-      [side,rows]
+      [side,rows,capitulations]
     rescue JSON::ParserError
       nil
     end

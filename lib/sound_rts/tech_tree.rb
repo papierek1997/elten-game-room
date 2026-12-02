@@ -3,6 +3,7 @@ require 'json'
 require 'base64'
 require 'zlib'
 require_relative 'original_layouts'
+require_relative 'fleet_rules'
 
 module GameRoomRTS
   # One catalogue serves the command validator, controls, computer, starting
@@ -52,6 +53,7 @@ module GameRoomRTS
           [attr,(LIST_ATTRS.include?(attr) ? list.map { |v| TechTree.kind(v) } : list).freeze]
         end.freeze
       end
+      FleetRules.augment(@attrs)
       @provides=@attrs.to_h do |kind,attrs|
         p=Array(attrs['is_a']).dup
         p.each { |v| p.concat(Array(@attrs.fetch(v)['is_a']).reject { |t| p.include?(t) }) }

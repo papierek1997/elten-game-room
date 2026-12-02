@@ -6,7 +6,7 @@ module GameRoomRTS
   # and are reconstructed in exactly the same order by a new referee.
   module OrderQueue
     QUEUE_LIMIT=8
-    MOBILE=%i[move advance position patrol work gather tend repair repair_all build resume_build cast embark load load_all unload hold block focus_fire].freeze
+    MOBILE=%i[move advance position patrol work gather tend repair repair_all build resume_build cast embark load load_all unload unload_here deliver hold block focus_fire].freeze
     BUILDING=%i[train train_once research upgrade rally load load_all unload].freeze
     MODIFIABLE=(MOBILE+BUILDING).freeze
     def self.foundation?(kind,arg)

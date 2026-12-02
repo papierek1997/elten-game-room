@@ -397,7 +397,6 @@
   "sound_rts": {
     "mode": "settings",
     "map": "settings",
-    "difficulty": "settings",
     "team_size": "settings",
     "speed": "settings"
   }

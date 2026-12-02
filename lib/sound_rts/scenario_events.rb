@@ -6,6 +6,7 @@ module GameRoomRTS
   class ScenarioEvents
     attr_reader :goals
     def elimination_only?; @elimination_only; end
+    def eliminated?(seat); @playing[seat]==false; end
     def retire(seat)
       @playing[seat]=false
       @wait[seat].clear

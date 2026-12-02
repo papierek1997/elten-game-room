@@ -15,7 +15,8 @@ assert(expected.all? { |id| File.binread(File.join(root,'Audio',id+'.opus'),4)==
 game=GameRoomGames::CATALOG.build('sound_rts')
 assert_equal('SoundRTS',game.name)
 assert(!GameRoomGames::CATALOG.tournament_ids.include?(game.id))
-assert_equal(5,game.option_definitions.size)
+assert_equal(4,game.option_definitions.size)
+assert(game.option_definitions.none? { |d| d.key=='difficulty' })
 assert_equal(1,game.default_options['speed'])
 assert_equal('easy',game.default_options['difficulty'])
 speed=game.option_definitions.find { |o| o.key=='speed' }
@@ -54,6 +55,11 @@ bogus={'id'=>2,'__insertion_user'=>'Bob','__authority_user'=>'Ref','action'=>'rt
 assert(!game.replay(s,events+[bogus],repo).finished?)
 send_action.call('Ref',3)
 out=game.replay(s,events+[events.last],repo)
+scores=Array.new(4) { [0]*8 }
+with_reason=game.replay(s,[events.first,events.last.merge('value'=>JSON.generate(['1',scores,[0]]))],repo)
+assert(game.result_text(with_reason).include?('Reason for victory: Alice capitulated.'))
+forged_reason=game.replay(s,[events.first,events.last.merge('value'=>JSON.generate(['1',scores,[99]]))],repo)
+assert(!forged_reason.finished?,'Malformed surrender cause was accepted')
 assert_equal(2,out.accepted_events.size)
 assert(out.finished? && !out.draw && game.result_text(out).include?('Bob') && game.result_text(out).include?('Dana'))
 assert(!events.to_s.match?(/gold|units|worker|orders/))
@@ -84,7 +90,9 @@ assert_equal(3,game.replay(changed,[first,handoff,ending,ending],repo).accepted_
   book=game.rule_book
   assert_equal('controls',book.sections.last.id.to_s)
   rows=book.documents.find { |entry| entry.id==:controls }.paragraphs
-  ['W / Shift+W:', 'E / Shift+E:', 'A / Shift+A:', 'Shift+Enter:', 'Ctrl+F1:'].each do |key|
+  # Global Ctrl+F1 remains in shared contextual help; the game reference owns
+  # its actual map actions and the new game-specific computer setting.
+  ['W / Shift+W:', 'E / Shift+E:', 'A / Shift+A:', 'Shift+Enter:', 'Ctrl+Shift+D:'].each do |key|
     assert(rows.any? { |r| r.start_with?(key) }, "#{language}: missing #{key} from lobby rules")
   end
   assert(book.sections.any? { |section| section.id.to_s=='economy' })

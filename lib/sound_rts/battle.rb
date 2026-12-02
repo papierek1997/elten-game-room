@@ -34,6 +34,7 @@ module GameRoomRTS
     def listen(seat,field:,mix:nil)
       raise ArgumentError,'unknown seat' unless @world.summary(seat)
       @listener,@field,@mix=seat,field,mix
+      @world.audio_listener(seat,field.listener_sector) if mix
       # Opening a new view is not a request to play the preceding fight.
       @world.take_activity(seat)
       @world.take_events(seat)
@@ -41,6 +42,7 @@ module GameRoomRTS
     def frame(background:false)
       return 0 if @done || @closed
       now=@clock.call
+      @world.audio_listener(@listener,@field.listener_sector) if @mix && @field
       if @last.nil?
         @last=now
         return 0

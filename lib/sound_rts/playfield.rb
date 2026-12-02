@@ -7,6 +7,9 @@ require_relative 'keyboard_commands'
 require_relative 'alerts'
 require_relative '../game_room_localization'
 require_relative '../context_help'
+require_relative 'fleet_presentation'
+require_relative 'fleet_menus'
+require_relative 'battle_messages'
 
 module GameRoomRTS
   # Use ELTEN's actual grid for navigation, braille, focus and context menus.
@@ -96,7 +99,9 @@ module GameRoomRTS
     end
     private :pressed_action_binding
     def focus(index=nil,count=nil,spk=true,include_header:true)
-      super(index,count,@selection_jump && !include_header ? false : spk,include_header:include_header)
+      opening=spk && include_header && @map_owner&.introduction_pending?
+      super(index,count,opening || @selection_jump && !include_header ? false : spk,include_header:include_header)
+      @map_owner.introduce if opening
     end
     def move_by(dx,dy)
       return if @map_owner&.turn_listener(dx,dy)
@@ -114,6 +119,9 @@ module GameRoomRTS
   end
 
   class Playfield
+    include BattleMessages
+    include FleetPresentation
+    include FleetMenus
     include FieldNavigation
     include MapKeys
     include KeyboardCommands
@@ -132,7 +140,8 @@ module GameRoomRTS
       update_detail
       sync_grid
     end
-    def initialize(seat, announce:, choose:, objective:, confirm:, soundscape:nil, opening:nil, skirmish:false)
+    def initialize(seat, announce:, choose:, objective:, confirm:, soundscape:nil, opening:nil, skirmish:false, participant_name:nil)
+      @participant_name=participant_name
       @seat,@say,@choose,@objective,@confirm = seat,announce,choose,objective,confirm
       @skirmish=skirmish
       @opening=opening
@@ -147,7 +156,7 @@ module GameRoomRTS
       @grid.index_map_keys
       @grid.on(:field_unavailable) { @say.call(_('This field is not available in this mission.')) }
       @grid.on(:read_players) { |(names)| @say.call(names) unless names.to_s.empty? }
-      @grid.on(:manual_pan) { @crossing_sound=nil;clear_map_intent;stop_follow }
+      @grid.on(:manual_pan) { @alerts.user_input(@seat.summary[:tick].to_i);@crossing_sound=nil;clear_map_intent;stop_follow }
       @grid.on(:move) do |xy|
         @pending_menu=nil
         @view.goto(xy[1]*@seat.width+xy[0])
@@ -213,10 +222,7 @@ module GameRoomRTS
         end
         menu.option(_('Resources and housing')) { dispatch(:economy) }
         menu.option(_('Current objective')) { dispatch(:objective) }
-        if @alerts.any?
-          menu.option(_('Previous alert')) { dispatch(:older_alert) }
-          menu.option(_('Next alert')) { dispatch(:newer_alert) }
-        end
+        event_channel_menu(menu)
         menu.option(_('Surrender')) { dispatch(:resign) } if @skirmish && !@seat.roster.empty?
       end
       sync_grid
@@ -224,8 +230,13 @@ module GameRoomRTS
 
     def receive_notices(notices,tick:,audible:true)
       item=@alerts.ingest(notices,tick:tick,audible:audible)
-      @say.call(alert_text(item)) if item
+      if item
+        @soundscape.protect_notice if @soundscape.respond_to?(:protect_notice)
+        @say.call(alert_text(item))
+      end
     end
+    def notice_diagnostics; @alerts.diagnostics; end
+    def introduction_pending?; !@introduced; end
 
     def introduce
       return if @introduced
@@ -287,7 +298,7 @@ module GameRoomRTS
         end
       end
       results=@seat.respond_to?(:take_order_results) ? @seat.take_order_results : @seat.take_receipts
-      results.each { |result,origin| speak_order_result(result,0,origin) if audible }
+      results.each { |result,origin,details,flags| speak_order_result(result,flags || 0,origin,details) if audible }
       receive_notices(@seat.take_notices,tick:[@seat.summary[:tick],@seat.notice_tick].max,audible:audible)
       if @pending_menu
         key,sector,ids,until_at=@pending_menu
@@ -303,6 +314,7 @@ module GameRoomRTS
     end
 
     def dispatch(key,delayed:false)
+      @alerts.user_input(@seat.summary[:tick].to_i) unless delayed
       @pending_selection=nil
       return keyboard_command(:escape_map) if key==:escape_map
       if @seat.respond_to?(:roster_complete?) && !@seat.roster_complete? &&
@@ -355,10 +367,7 @@ module GameRoomRTS
         @following=row[0]
         @say.call(describe_selection(details:true))
       when :health
-        rows=@view.selection
-        return @say.call(_('Nothing selected.')) if rows.empty?
-        maximum=rows.sum { |r| World::TROOPS[r[1]]&.first || World::BUILDINGS.fetch(r[1])[3] }
-        @say.call(_('Health: %{current} of %{maximum}.') % {current:rows.sum { |r| r[3] },maximum:maximum})
+        @say.call(health_readout(@view.selection))
       when :gold,:wood,:housing
         e=@view.economy
         @say.call(case key
@@ -412,16 +421,11 @@ module GameRoomRTS
         line+=' '+(_('Stone: %{count}.') % {count:e[:stone]}) if e.key?(:stone)
         @say.call(line)
       when :objective then @say.call(@objective.call)
+      when :previous_channel,:next_channel
+        @alerts.cycle_channel(key==:previous_channel ? -1 : 1)
+        @say.call(event_channel_label(@alerts.channel))
       when :older_alert,:newer_alert
-        item=@alerts.browse(key==:older_alert ? -1 : 1)
-        if item
-          @history_read=true
-          @view.goto(item[2])
-          sync_grid
-          @say.call(alert_text(item))
-        else
-          @say.call(_('No alerts yet.'))
-        end
+        browse_event_history(key==:older_alert ? -1 : 1)
       when :selection then @say.call(describe_selection(details:true))
       when :inspect
         v = @view.inspect_sector
@@ -457,7 +461,7 @@ module GameRoomRTS
         end
         @say.call(text.join(' '))
       when :orders,:gather,:move,:waypoint,:advance,:stop,:patrol,:production
-        options = @view.actions
+        options = order_options
         options.select! { |c| c[0] == :work } if key == :gather
         options.select! { |c| c[0] == (key==:move && @detail ? :position : key) } if [:move,:waypoint,:advance,:stop,:patrol].include?(key)
         options.select! { |c| [:train_once,:train,:stop_training,:cancel_training,:research,:upgrade].include?(c[0]) } if key == :production
@@ -470,7 +474,7 @@ module GameRoomRTS
             elsif @seat.respond_to?(:awaiting?) && @seat.awaiting? then _('Orders are loading.')
             else _('No orders of this kind are available here.') end)
         else
-          index = options.size==1 && key!=:orders && !delayed ? 0 : @choose.call(_('Orders'),options.map { |c| action_label(c) })
+          index = options.size==1 && key!=:orders && !delayed ? 0 : @choose.call(_('Orders'),options.map { |c| order_label(c) })
           return unless index.is_a?(Integer) && index.between?(0,options.size-1)
           choice = options.fetch(index)
           return if choice[0] == :cancel_training && !@confirm.call(_('Cancel the last recruit?'))
@@ -491,6 +495,29 @@ module GameRoomRTS
     end
 
     private
+    def event_channel_menu(menu)
+      menu.submenu(_('Event channels')) do |sub|
+        Alerts::CHANNELS.each_key do |name|
+          sub.option(event_channel_label(name)) { @alerts.select_channel(name);@say.call(event_channel_label(name)) }
+        end
+      end
+      return unless @alerts.any?
+      menu.option(_('Previous event in this channel')) { dispatch(:older_alert) }
+      menu.option(_('Next event in this channel')) { dispatch(:newer_alert) }
+    end
+
+    def browse_event_history(direction)
+      item=@alerts.browse(direction)
+      if item
+        @history_read=true
+        @view.goto(item[2]) unless %i[surrender eliminated defeat].include?(item[1])
+        sync_grid
+        @say.call(alert_text(item))
+      elsif !@alerts.any?
+        @say.call(_('No events in this channel.'))
+      end
+    end
+
     def choose_units(kind,**options)
       filter=->(r){ in_detail?(@seat.owned_point(r[0])) } if @detail && options[:local]
       found=@view.keyboard_selection(kind,**options,&filter)
@@ -509,7 +536,7 @@ module GameRoomRTS
       @say.call(describe_selection)
     end
     def browse_orders(key,delayed)
-      options=@view.actions
+      options=order_options
       if !delayed && !@view.selection.empty? && @seat.respond_to?(:awaiting?) && @seat.awaiting?
         @pending_menu=[key,@view.sector,@view.selection.map(&:first),Process.clock_gettime(Process::CLOCK_MONOTONIC)+8]
         return
@@ -535,7 +562,7 @@ module GameRoomRTS
         if choice && key!=:repeat_order && targetless_order?(choice)
           return browse_orders(key==:repeat_queue ? :queue_order : :validate,true)
         end
-        return @say.call(choice ? action_label(choice) : _('No orders of this kind are available here.'))
+        return @say.call(choice ? order_label(choice) : _('No orders of this kind are available here.'))
       end
       inactive=unavailable_plans(options)
       options=(%i[next_unavailable prev_unavailable].include?(key) ? inactive : options+inactive).
@@ -551,7 +578,7 @@ module GameRoomRTS
       forward=%i[next_order next_unavailable].include?(key)
       choice=options[i ? (i+(forward ? 1 : -1))%options.size : (forward ? 0 : -1)]
       @chosen_order=order_signature(choice)
-      @say.call(choice[0]==:unavailable_plan ? plan_details(choice[1]) : action_label(choice))
+      @say.call(choice[0]==:unavailable_plan ? plan_details(choice[1]) : order_label(choice))
     end
     def unavailable_plans(options)
       rows=@view.selection
@@ -569,11 +596,11 @@ module GameRoomRTS
     def order_signature(choice)
       cmd,arg,ids=choice
       what=case cmd
-        when :move,:position,:advance,:waypoint,:patrol,:tend,:load_all,:unload then nil
+        when :move,:position,:advance,:waypoint,:patrol,:tend,:load_all,:unload,:deliver then nil
         when :rally then arg.is_a?(Array) ? arg.drop(1) : nil
         when :work,:focus_fire then arg.drop(1)
         when :build then [arg.first,arg[2]]
-        when :cast then arg.first==:conversion ? [arg.first,*arg.drop(2)] : [arg.first]
+        when :cast,:deck_cast then arg.first==:conversion ? [arg.first,*arg.drop(2)] : [arg.first]
         else arg end
       [cmd,what,ids]
     end
@@ -595,23 +622,28 @@ module GameRoomRTS
     end
     def issue_order(choice,flags=0)
       @chosen_order=nil
+      return choose_deck_crew(choice) if choice.first==:deck_crew
+      return unless confirm_wall_upgrade(choice)
       origin=order_origin
       result=@view.execute(choice,flags:flags)
-      @previous_order=order_signature(choice).first(2) if [:queued,:ok].include?(result)
-      speak_order_result(result,flags,origin) unless result==:queued
+      @previous_order=(choice.first==:deck_assign ? [:deck_crew,nil] : order_signature(choice).first(2)) if [:queued,:ok].include?(result)
+      speak_order_result(result,flags,origin,@view.confirmed_orders) unless result==:queued
       refresh_cell
     end
     def order_origin
       row=@view.selection.first
       row && [row[2],@seat.owned_point(row[0])]
     end
-    def speak_order_result(result,flags,origin)
-      spoken=@soundscape && @soundscape.respond_to?(:order_reply) &&
+    def speak_order_result(result,flags,origin,details=nil)
+      @soundscape && @soundscape.respond_to?(:order_reply) &&
         @soundscape.order_reply(result==:ok,origin,@view.sector,GameRoomLocalization.primary_language,@seat.height)
       if result!=:ok
         @say.call(problem(result))
-      elsif !spoken || flags.odd?
-        @say.call(flags.odd? ? _('Order queued.') : _('Order given.'))
+      else
+        names=Array(details).filter_map { |choice| action_label(choice) }.uniq
+        return if names.empty?
+        text=names.join('. ')
+        @say.call(flags.odd? ? _('Queued: %{order}') % {order:text} : text)
       end
     end
     def update_detail
@@ -633,7 +665,20 @@ module GameRoomRTS
       place=@grid.coordinate_label(r[2]%@seat.width,r[2]/@seat.width)
       task=r[5]
       state=unit_activity(r,task)
-      [name,place,state].compact.join(', ')
+      [name,place,garrison_line(r),state].compact.join(', ')
+    end
+    def garrison_line(row)
+      capacity=World::TRANSPORT[row[1]] if World::BUILDINGS.key?(row[1])
+      return unless capacity && !row[4]
+      stamp=[@seat.summary[:tick],@seat.summary[:sequence],(@seat.revision if @seat.respond_to?(:revision))]
+      if @garrison_stamp!=stamp
+        @garrison_stamp=stamp
+        @garrison_counts=Hash.new(0)
+        @seat.roster.each do |r|
+          @garrison_counts[r[5][1]]+=World::VOLUME.fetch(r[1]) if r[5]&.first==:aboard
+        end
+      end
+      _('%{count} of %{capacity} posts occupied') % {count:@garrison_counts[row[0]],capacity:capacity}
     end
     def unit_activity(r,task)
       if r[4] then _('Under construction')
@@ -647,9 +692,13 @@ module GameRoomRTS
           when :hold then _('Holding position')
           when :block then _('Blocking the passage')
           when :focus_fire then _('Attacking: %{name}') % {name:label(task[2].to_sym)}
-          when :upgrade then _('Upgrading')
-          when :train then action_label([:train_once,task[1].to_sym,[]])
+          when :upgrade then _('Upgrade in progress')
+          when :train then [recruitment_text(task[2] || [[task[1],1]],task[3]),(_('Upgrade paused') if task[4])].compact.join('. ')
+          when :research then [(_('Research: %{name}') % {name:label(task[1].to_sym)}),(_('Upgrade paused') if task[4])].compact.join('. ')
+          when :paused_research,:paused_upgrade,:refit,:deck_cast then fleet_activity(task)
           when :patrol then _('Patrolling')
+          when :unload,:deliver then action_label([task.first,task[1],[r[0]]])
+          when :return_delivery then _('Returning to %{place}') % {place:@grid.coordinate_label(task[1]%@seat.width,task[1]/@seat.width)}
           when :move,:advance,:position then p_('Sound RTS unit activity','Moving')
           end
         end
@@ -679,20 +728,56 @@ module GameRoomRTS
       return @say.call(_('That unit is no longer available.')) unless @view.directory_select(ids)
       finish_selection(true)
     end
+    def event_channel_label(name)
+      case name
+      when :all then p_('Sound RTS event channel','All')
+      when :economy then p_('Sound RTS event channel','Economy')
+      when :combat then p_('Sound RTS event channel','Combat')
+      when :alerts then p_('Sound RTS event channel','Alerts')
+      end
+    end
     def alert_text(item)
       _,what,sector,kind,_amount=item
       place=@grid.coordinate_label(sector % @seat.width,sector / @seat.width)
+      return fleet_alert(what,kind,place) if %i[retrofitted fire panic retreat spell_failed].include?(what)
       case what
-      when :under_attack then _('Your settlement at %{place} is under attack.') % {place:place}
+      when :defeat
+        _('All your units have been defeated. You lose this match. You can still watch the remaining commanders fight.')
+      when :offensive
+        text=case kind
+        when :ranged then _('Your troops: ranged attack at %{place}')
+        when :melee then _('Your troops: melee at %{place}')
+        else _('Your troops: attack at %{place}')
+        end
+        text % {place:place}
+      when :attack
+        text=case kind
+        when :ranged then _('Ranged attack at %{place}')
+        when :melee then _('Melee at %{place}')
+        else _('Attack %{place}')
+        end
+        text % {place:place}
+      when :under_attack then _('Attack %{place}') % {place:place}
+      when :surrender,:eliminated
+        name=@participant_name&.call(kind) || (_('Player %{number}') % {number:kind.to_i+1})
+        (what==:surrender ? _('%{player} capitulates.') : _('%{player} defeated.')) % {player:name}
       when :queue_failed then _('A queued order at %{place} could not be carried out.') % {place:place}
       when :no_launch_space then _('No room for %{unit} at %{place}. The cost has been refunded.') % {unit:label(kind),place:place}
+      when :unload_blocked then _('No room to disembark %{place}.') % {place:place}
+      when :sector_secured then secured_sector_text(place,kind)
+      when :sector_defended then secured_sector_text(place,kind,defended:true)
+      when :sector_harassed then _('%{place} under repeated attack.') % {place:place}
       when :lost then _('%{name} lost at %{place}.') % {name:label(kind),place:place}
+      when :losses
+        _('Losses %{place}, %{units}.') % {place:place,units:kind.map { |unit,count| unit_count(unit,count) }.join(', ')}
       when :depleted then _('The deposit at %{place} is exhausted.') % {place:place}
       when :researched then _('Research complete: %{name}.') % {name:label(kind)}
       when :built then _('%{name} is ready at %{place}.') % {name:label(kind),place:place}
+      when :trained then _('Recruited: %{name}, %{place}.') % {name:label(kind),place:place}
       end
     end
     def label(kind)
+      return fleet_label(kind) if kind==:earthwork || FleetRules::TECHNOLOGIES.key?(kind)
       case kind
       when :worker then p_('Sound RTS map', 'Worker')
       when :infantry then p_('Sound RTS map', 'Infantry')
@@ -771,6 +856,35 @@ module GameRoomRTS
       else raise KeyError, "unknown Sound RTS label: #{kind.inspect}"
       end
     end
+    # Category names follow the total count, so they do not carry object IDs.
+    # Resolve them at presentation time, including after a language change.
+    def group_label(kind)
+      return label(kind) if kind==:earthwork
+      case kind
+      when :worker then p_('Sound RTS group', 'workers')
+      when :infantry then p_('Sound RTS group', 'infantry')
+      when :archer then p_('Sound RTS group', 'archers')
+      when :rider then p_('Sound RTS group', 'riders')
+      when :catapult then p_('Sound RTS group', 'catapults')
+      when :air_transport then p_('Sound RTS group', 'air transports')
+      when :gunship then p_('Sound RTS group', 'gunships')
+      when :dragon then p_('Sound RTS group', 'dragons')
+      when :mage then p_('Sound RTS group', 'mages')
+      when :priest then p_('Sound RTS group', 'priests')
+      when :necromancer then p_('Sound RTS group', 'necromancers')
+      when :boat then p_('Sound RTS group', 'transport boats')
+      when :destroyer then p_('Sound RTS group', 'destroyers')
+      when :battleship then p_('Sound RTS group', 'battleships')
+      when :submarine then p_('Sound RTS group', 'submarines')
+      when :dark_archer then p_('Sound RTS group', 'dark archers')
+      when :stone_golem then p_('Sound RTS group', 'stone golems')
+      when :zombie then p_('Sound RTS group', 'zombies')
+      when :skeleton then p_('Sound RTS group', 'skeletons')
+      when :peon then p_('Sound RTS group', 'orc workers')
+      when :grunt then p_('Sound RTS group', 'orc warriors')
+      else label(kind)
+      end
+    end
     def coordinate; @grid.coordinate_label; end
     def sector_label(v)
       return _('Checking this sector.') if v[:visibility]==:loading
@@ -843,11 +957,13 @@ module GameRoomRTS
     def describe_selection(details:false)
       rows = @view.selection
       return _('Nothing selected.') if rows.empty?
-      groups = rows.group_by { |r| r[1] }.map do |k,g|
+      by_kind=rows.group_by { |r| r[1] }
+      groups = by_kind.map do |k,g|
         if rows.size==1
           _('%{unit} %{number}') % {unit:label(k),number:@view.number(g.first)}
         else
-          g.size==1 ? label(k) : _('%{unit}: %{count}') % {unit:label(k),count:g.size}
+          name=group_label(k)
+          by_kind.one? ? name : _('%{unit} %{count}') % {unit:name,count:g.size}
         end
       end
       sectors=rows.map { |r| r[2] }.uniq
@@ -857,14 +973,21 @@ module GameRoomRTS
       else
         _('Sectors: %{count}') % {count:sectors.size}
       end
-      words=[details ? groups.join(', ') : _('You control: %{units}') % {units:groups.join(', ')},position]
+      selected = if rows.size>1
+        (n_('You control %{count} unit', 'You control %{count} units', rows.size) % {count:rows.size})+': '+groups.join(', ')
+      else
+        groups.join(', ')
+      end
+      words=[selected]
+      words<<position
+      words<<garrison_line(rows.first) if rows.one? && garrison_line(rows.first)
       if !details && rows.all? { |r| r[5]==rows.first[5] }
         activity=unit_activity(rows.first,rows.first[5])
         words<<activity if activity
       end
       if details && rows.size==1
         r=rows.first
-        maximum=World::TROOPS[r[1]]&.first || World::BUILDINGS.fetch(r[1])[3]
+        maximum=display_maximum_health(r).ceil
         words << (_('Health: %{current} of %{maximum}.') % {current:r[3],maximum:maximum}) if r[3]<maximum
       end
       if details && rows.size==1 && World::TROOPS.key?(rows.first[1])
@@ -880,10 +1003,12 @@ module GameRoomRTS
           end
         end
       elsif details && rows.size==1 && (status=@seat.factory(rows.first[0]))
-        if status[:training]
-          words << (_('In training: %{unit}.') % {unit:label(status[:training])})
-        end
+        recruits=recruitment_text(status[:recruitment],status[:training])
+        words<<recruits if recruits
+        words<<_('Upgrade in progress') if rows.first[5]&.first==:upgrade
         words << (_('Research: %{name}') % {name:label(status[:research])}) if status[:research]
+        words<<fleet_activity([:paused_research,status[:paused_research]]) if status[:paused_research]
+        words<<fleet_activity([:paused_upgrade,status[:paused_upgrade]]) if status[:paused_upgrade]
         if status[:blocked]
           reason = case status[:blocked]
           when :housing then _('Waiting for housing.')
@@ -896,19 +1021,33 @@ module GameRoomRTS
         end
         if status[:repeat] && (status[:blocked] || status[:repeat] != status[:training])
           words << (_('Next: %{unit}.') % {unit:label(status[:repeat])})
-        elsif status[:queued].to_i>0
-          words << (_('Orders in queue: %{count}.') % {count:status[:queued]})
-        elsif status[:training] && !status[:repeat]
-          words << _('Production will stop after this unit.')
         end
       end
+      words.concat(fleet_details(rows)) if details
       words.map { |sentence| sentence.sub(/[.]\z/,'') }.join('. ')
     end
+    # Prices belong to choosing an order, not to repeated activity reports.
+    # Reuse the same map-specific plan as the costs/requirements reference.
+    def order_label(choice)
+      text=action_label(choice)
+      op,kind,ids=choice
+      return text unless %i[train_once train research upgrade].include?(op)
+      recipients=ids.to_h { |id| [id,true] }
+      producers=@view.selection.select { |r| recipients[r[0]] }.map { |r| r[1] }.uniq
+      plan=producers.lazy.flat_map { |producer| @seat.tree.plans(producer) }.
+        find { |entry| entry[0]==(%i[research upgrade].include?(op) ? op : :train) && entry[1]==kind }
+      return text unless plan
+      text=label(kind) if op==:train_once
+      costs=plan_cost_details(plan,compact:true)
+      costs=costs.each_with_index.map { |cost,i| i.zero? ? cost : cost[0].downcase+cost[1..] }
+      costs.empty? ? text : [text,costs.join(', ')].join('. ')
+    end
     def action_label(choice)
+      return fleet_action_label(choice) if %i[pause_research resume_research pause_upgrade resume_upgrade cancel_refit refit deck_mode deck_crew deck_assign deck_cast].include?(choice.first)
       kind,target = choice
       case kind
       when :move then _('Move here')
-      when :position then [_('Move here'),detail_name].join(': ')
+      when :position then [_('Move to %{place}') % {place:@grid.coordinate_label(target[0]%@seat.width,target[0]/@seat.width)},plot_location(target[1])].reject(&:empty?).join(' ')
       when :tend then _('Work here: build, repair and gather')
       when :mode_offensive then _('Offensive stance')
       when :mode_defensive then _('Defensive stance')
@@ -922,14 +1061,14 @@ module GameRoomRTS
         end
       when :block then _('Block the passage to %{place}') % {place:@grid.coordinate_label(target[1]%@seat.width,target[1]/@seat.width)}
       when :hold then _('Hold position')
-      when :focus_fire then _('Concentrate fire on: %{name}') % {name:[label(target[1]),target[2]].compact.join(' ')}
+      when :focus_fire then _('Concentrate fire on: %{name}') % {name:target[2] ? own_label(target[2]) : label(target[1])}
       when :waypoint then _('Add this sector to the route')
       when :advance then _('Fight on the way here')
       when :patrol then _('Patrol to this sector and back')
       when :stop then _('Stop here')
       when :work then [_('Mine gold'),_('Gather timber'),_('Quarry stone')].fetch(target[1])
       when :build
-        return _('Build: %{name}') % {name:label(target[0])} unless target[2] && %i[wall gate massive_wall massive_gate].include?(target[0])
+        return _('Build: %{name}') % {name:label(target[0])} unless target[2] && %i[earthwork wall gate massive_wall massive_gate].include?(target[0])
         _('%{building} on the way to %{place}') % {building:label(target[0]),place:@grid.coordinate_label(target[2]%@seat.width,target[2]/@seat.width)}
       when :resume_build then _('Help build: %{name}') % {name:own_label(target)}
       when :repair then _('Repair: %{name}') % {name:own_label(target)}
@@ -943,15 +1082,27 @@ module GameRoomRTS
       when :stop_training then _('Stop automatic recruitment')
       when :cancel_training then _('Cancel the last recruit')
       when :cast then target[2].is_a?(Symbol) ? _('%{spell}: %{unit}') % {spell:label(target[0]),unit:label(target[2])} : label(target[0])
-      when :unload then _('Disembark here')
-      when :load_all then _('Pick up units here')
-      when :load then _('Pick up: %{name}') % {name:own_label(target)}
-      when :embark then _('Board: %{name}') % {name:own_label(target)}
+      when :unload_here then _('Disembark at the vehicle')
+      when :unload then garrison_order?(choice) ? _('Dismiss the guard') : _('Disembark upon arrival %{place}') % {place:@grid.coordinate_label(target%@seat.width,target/@seat.width)}
+      when :deliver then _('Deliver and return %{place}') % {place:@grid.coordinate_label(target%@seat.width,target/@seat.width)}
+      when :load_all then garrison_order?(choice) ? _('Man the posts') : _('Pick up units here')
+      when :load then (garrison_order?(choice) ? _('Man the post %{name}') : _('Pick up: %{name}')) % {name:own_label(target)}
+      when :embark
+        row=@seat.roster.find { |r| r[0]==target }
+        text=row && World::BUILDINGS.key?(row[1]) ? _('Garrison %{name}') : _('Board: %{name}')
+        text % {name:own_label(target)}
       end
     end
+    def garrison_order?(choice)
+      row=@seat.roster.find { |r| r[0]==choice[2]&.first }
+      row && World::BUILDINGS.key?(row[1])
+    end
     def own_label(id)
-      kind=@seat.roster.find { |r| r[0]==id }&.[](1) || (@seat.objects(@view.sector).find { |r| r[0]==0 && r[1]==id }&.[](3) if @seat.respond_to?(:objects))
-      [kind && label(kind),id].compact.join(' ')
+      if (row=@seat.roster.find { |r| r[0]==id })
+        return _('%{unit} %{number}') % {unit:label(row[1]),number:@view.number(row)}
+      end
+      row=@seat.objects(@view.sector).find { |r| r[0]==0 && r[1]==id } if @seat.respond_to?(:objects)
+      row ? [label(row[3]),row[7]].compact.join(' ') : _('That unit is no longer available.')
     end
     def problem(result)
       case result

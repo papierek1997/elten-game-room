@@ -16,6 +16,12 @@ module GameRoomRTS
       raise ArgumentError,'player count outside map limits' unless seats.is_a?(Integer) && seats.between?(board.min,board.max)
       played=mission ? board.players.first(seats) : board.players.sample(seats,random:rng)
       sides=played+board.neutrals
+      # Fixed-army necromancer lessons: no mill or forge can be constructed.
+      # Grant the agreed arrow research without weakening the authored enemies.
+      if mission && %w[campaign/8 campaign/9].include?(board.id)
+        resources,army,triggers=sides.first
+        sides[0]=[resources,[[nil,'archer_weapon',1],[nil,'incendiary',1]]+army,triggers]
+      end
       starts=sides.map { |_,force,_| board.number(force.find { |sq,_,_| sq }&.first) || 0 }
       {map:board.map,seed:seed,starts:starts,deposits:board.deposits,board:board,sides:sides,public_seats:seats}
     end

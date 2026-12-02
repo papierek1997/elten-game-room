@@ -50,6 +50,7 @@ module GameRoomRTS
       if replay.finished? || replay.state[:interrupted]
         return if @ended
         @ended=true
+        @result_text=@game&.result_text(replay)
         close_handoff
         if (scores=replay.state[:scores])
           @report=replay.players.zip(scores).map { |name,row| "#{GameRoomParticipants.display_name(name)}: #{Results.text(row)}" }.join("\n")
@@ -88,6 +89,7 @@ module GameRoomRTS
       end
       stop_battle if @battle
       @player_number=replay.players.index { |p| p.casecmp?(@viewer) }
+      @participants=replay.players.dup
       config=battle_config(replay)
       lane=Digest::SHA256.hexdigest(@match+generation)[0,24]
       bank=Bank.new(@program)
@@ -104,7 +106,7 @@ module GameRoomRTS
           speed:replay.state.fetch(:options).fetch('speed',1),
           authority:authority,bank:bank,channel:channel,make_field:method(:make_field),on_field:method(:install_field),
           on_spectator:-> { @control=readout(_('Observing the battle.')); @refresh=true },
-          on_result:->(_side){ capture_result },publish_result:->(side){ w=@battle.authority.world; @result=JSON.generate([side.to_s,(0...w.seats).map { |i| w.summary(i)[:score] }]) })
+          on_result:->(_side){ capture_result },publish_result:->(side){ w=@battle.authority.world; @result=JSON.generate([side.to_s,(0...w.seats).map { |i| w.summary(i)[:score] },w.victory_surrenders]) })
         @playing_generation=generation
         @ever_started=true if authority
       rescue StandardError
@@ -116,7 +118,7 @@ module GameRoomRTS
     def bind_surface_spec(spec)
       return unless spec.is_a?(GameSurfaces::BattleMapSpec)
       if @end_status
-        spec.control=@control ||= readout(@end_status==:interrupted ? _('The battle was interrupted. No winner was declared.') : [_('Game over.'),@report].compact.join("\n"))
+        spec.control=@control ||= readout(@end_status==:interrupted ? _('The battle was interrupted. No winner was declared.') : [@result_text || _('Game over.'),@report].compact.join("\n"))
       else
         spec.control=@control || (@connecting ||= readout(_('Connecting to the battlefield.')))
       end
@@ -176,7 +178,7 @@ module GameRoomRTS
     def battle_config(replay)
       options=replay.state.fetch(:options)
       bots={}
-      replay.players.each_with_index { |who,i| bots[i]=options.fetch('difficulty').to_sym if GameRoomParticipants.bot?(who) }
+      replay.players.each_with_index { |who,i| bots[i]=@game.bot_difficulty(options,who).to_sym if GameRoomParticipants.bot?(who) }
       {match_id:@match,layout:options.fetch('map').to_sym,accounts:replay.players,bots:bots,
        teams:@game.team_assignment(options,players:replay.players)&.seats,
        seed:Digest::SHA256.hexdigest(@match+replay.state[:boot])[0,8].to_i(16)&0x7fff_ffff}
@@ -239,7 +241,8 @@ module GameRoomRTS
       Playfield.new(seat,announce:->(line){ @recording&.field('voice','text'=>line); speak(line) },
         choose:->(title,labels){ GameRoomUI.choose_index(title,labels,program:@program,index:0) },
         objective:-> { _('Defeat the other armies and destroy their settlements.') },
-        confirm:->(line){ confirm(line.dup) },soundscape:mix,skirmish:true)
+        confirm:->(line){ confirm(line.dup) },soundscape:mix,skirmish:true,
+        participant_name:->(side){ name=@participants&.[](side) if side.is_a?(Integer) && side>=0; GameRoomParticipants.display_name(name) if name })
     end
     def stop_battle
       @battle&.close

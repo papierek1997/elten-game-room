@@ -5,6 +5,40 @@ the lobby of that branch only. Synchronize shared changes **from** `main`;
 never merge this branch into `main` or `deathmatch` to publish those changes.
 The normal Power Games installer is built from `main`.
 
+## Experimental testing checkpoint, 2 December 2026
+
+This revision is based on Power Games 2.0.6.15, build 278. It adds per-bot
+difficulty, event channels, clearer orders/production feedback, guarded
+earthworks and shores, delivery-and-return orders, paused research/building
+upgrades, and the fleet/fire rules described below. Keep all test participants
+on the same revision; it uses private battle dialect 5 and journal format 4.
+It is a source-branch test build, not a new official Power Games release.
+
+For joint playtesting, cover these paths:
+
+- Add bots with different difficulties and change one before starting.
+- Recruit while research or a building upgrade is paused, then resume it.
+- Garrison an earthwork, cross a shore, deliver troops and return with any
+  passengers who could not disembark. Try crew changes and spells on board.
+- Compare a defended sector with a captured one; wait for 15 seconds of peace.
+  Three separate incoming attacks in a minute should warn about harassment,
+  with reminders no more often than every 30 seconds during further attacks.
+
+Targeted simulation, native-control, five-language, staged-package and replay
+checks accompany these changes. One recorded battle replays all 163 orders to
+the same outcome, replacing 17 immediate secured reports with four grouped
+defended reports for that player. The journal and personal diagnostics are not
+part of this repository. Independent two-player acceptance and competitive
+balance testing of this revision remain outstanding.
+
+Known presentation follow-ups: the opening sector introduction can be missing;
+the final defeat message still suggests observing after the whole battle ends;
+and the homogeneous infantry selection label needs separate wording from a
+mixed foot army. The standard no-settlement-building defeat rule is unchanged.
+The general quality gate has existing findings; do not regenerate its baseline
+to hide them. The changes are also checked against the branch's pre-change
+sources, independently of that older baseline.
+
 For the current feature-by-feature comparison, including player controls and remaining differences, see [SoundRTS parity](SOUND_RTS_PARITY.md). Dated checkpoints below describe the build tested at the time.
 
 This is the design and acceptance contract for the adaptation, not a list
@@ -53,6 +87,62 @@ release, an involuntary loss of the host, or subjective sound balance.
 
 ## A first match
 
+### Local playtest repairs, 30 November 2026
+
+Ctrl+O chooses a difficulty for the newly added computer. Before battle the
+host can select a computer in Users and use Ctrl+Shift+D (Difficulty level).
+Levels are stored in authenticated table options by stable bot identity and
+survive removal of another bot, new matches and referee handover. Historical
+table-wide difficulty remains the fallback for older tables. This changes only
+SoundRTS; other games keep their existing computer controls.
+
+Single selections announce the unit or building directly. Groups announce
+their types; mixed groups also give each type's count. Recruitment and research
+choices show their price, and browsing buildings reports current research.
+Visible objects use the same per-owner/per-type numbers as owned units rather
+than internal entity IDs. A worker resumes construction of an unfinished gate;
+entering a finished building is labelled separately from boarding a vehicle.
+
+Combat notices distinguish ranged weapons, melee and simultaneous mixed hits.
+They coalesce by sector, expire after eight simulation seconds and are spaced
+three simulation seconds apart. Player input defers automatic speech; background
+frames discard the pending speech while retaining alert history. RTS effects
+are reduced to 20% for two wall-clock seconds during a notice, through the
+existing sound-output gate. Input and the simulation continue normally.
+
+Event history has four channels in order: All, Economy, Combat, Alerts.
+Ctrl+- / Ctrl+= browse entries; adding Shift cycles channels without moving
+the map cursor or changing the army selection. These are the main keyboard
+minus/equal keys. F5/F6 retain Elten's volume controls, including on the map.
+Each channel remembers its reading position. Browsing an event still points
+the map cursor to its sector, except for capitulation. Changing the history
+channel does not filter automatic warnings. The battle menu exposes the same
+channels and browsing actions.
+
+Economy includes construction, completed recruits, research and failed queued
+orders/launches. Completed recruits remain browseable without adding speech
+for every recruit. Combat includes attacks, building losses and capitulation;
+Alerts includes depleted deposits, building losses and capitulation. The All
+channel records each event once even if it belongs to two other channels.
+Unit deaths are still excluded from this announcement history.
+
+History retains 128 entries in All and 64 independently in each other channel.
+Speech retains up to 16 pending entries with its existing expiry/priority.
+Duplicate received events are bounded separately. Attack speech throttling
+must not suppress distinct research/build completions in the history: the
+PM4 replay exposed two different researches 13 ticks apart in one sector.
+
+Public capitulation notices identify the participant. If capitulation ends the
+battle, the confirmed result and final map readout include it as the victory
+reason; elimination rules themselves are unchanged.
+
+The reported two-second upgrade stall was not reproduced by replaying the
+complete recorded match or by opening/playing the completion sounds in the
+native host. FrameDiagnostics retains at most 64 slow stage/gap records and
+saves sound_rts_diagnostics.json in the existing program data directory when a
+table battle closes. It records no account names or army contents. This is
+diagnostic coverage, not evidence that the intermittent stall is fixed.
+
 The player starts at their settlement. The first spoken line identifies the
 location, available workers and current goal. Arrows explore neighbouring
 sectors without moving troops. B describes the sector. E selects a worker, Tab points at a deposit,
@@ -99,6 +189,16 @@ New units gather at the building's rally point without another command.
 
 ## Controls and speech
 
+Selecting several units announces how many units the player controls. Space
+and selection inspection add the count of each unit type on request;
+an individual unit retains its serial number. A spoken count must not rely on
+punctuation to distinguish a group from an individual with that number.
+Available single and continuous recruitment orders include the cost per recruit
+and required housing when browsing with A, in the order menu and in mnemonic
+choices. Use the same technology-plan prices as the costs/requirements reference,
+including stone on maps that use it. Omit zero costs and prerequisite buildings
+or research from available recruitment choices. Activity/status reports remain concise.
+
 The [comparison of player controls](SOUND_RTS_PARITY.md#from-intent-to-action) covers selection, groups, orders, movement, sound and navigation. The **Keyboard shortcuts** chapter in the game's rules is the player reference in each interface language; F1 gives help at the map. Map commands never take over text entry in chat.
 
 The same commands must be reachable from the playfield menu. Preview where
@@ -123,15 +223,276 @@ permanently cached. Schedule due work; avoid scanning the whole world per
 unit. Present audible groups, not one mixer voice per soldier.
 
 LiveSessions owns the table, confirmed seats/epochs, start and durable result.
+Final results larger than one 64-character event use the shared atomic action
+payload codec under `rts_result_data`. Replay accepts only complete, verified
+fragments from the current referee; earlier short `rts_result` events remain
+readable. Scores, draws, capitulation reasons and host changes use the same path.
 Communications carries orders, acknowledgements and viewer-specific projections;
 it doesn't run the simulation. Commands must survive retries without a duplicate
 charge. Use authenticated sender/seat, authority generation and per-seat command
 sequence. Never send a complete enemy world to a client and rely on the UI to
-hide it. Observers don't acquire a player's orders or hidden view. Reconnect
+hide it. Observers don't acquire a player's orders. After the whole team loses
+an elimination skirmish, its defeated players can inspect the remaining battle;
+before that they retain ordinary allied vision. The authoritative map loss
+produces one defeat notice in All, Combat and Alerts, without ending other
+players' battle. A campaign's empty roster is not assumed to be a loss. Reconnect
 needs an acknowledged baseline before replaceable deltas; newest-only packets
 must not drop unique fragments. Publishing a new host alone does not transfer
 the world. Use an explicitly acknowledged handover or pause without fabricating
 a winner. Never use the publicly readable table log for a private recovery image.
+
+## Fleet and fire playtest rules (December 2026)
+
+This is the agreed experimental balance revision, not a claim that competitive
+balance has been established. Keep the official PowerGames application identity
+and release 278 when deploying the local Sound RTS integration. The imported
+map and sound assets remain unchanged. Authored technology additions are in
+`fleet_rules.rb`; model state is authoritative and reconstructed from orders.
+
+### Research and equipment
+
+Research can be paused in any research facility. Its paid cost and remaining
+simulation ticks survive the pause. Training can run while research is paused;
+manual resume finishes an active recruit first, then resumes the saved project.
+Incomplete research gives no benefit. Cancellation retains the existing full
+refund rule for research; destruction/capture loses unfinished work.
+
+Water equipment is researched at a shipyard; air equipment at a workshop.
+Completed equipment research applies to newly created eligible vehicles without
+increasing production price. Existing vehicles retain their equipment until
+retrofitted at an owned, completed, reachable facility. A group command skips
+ineligible/already equipped units. Identity and unit number are preserved.
+Two workplaces are available per facility: production/research reserves one;
+otherwise both can retrofit. A working retrofit disables movement, the vehicle's
+weapon and passenger attacks. Waiting or travelling is not working time.
+Payment is taken when work starts. Cancellation refunds the unfinished fraction,
+rounded down, and releases the unit. Destroying/capturing a unit grants no refund.
+
+| Research | Facility | Gold / timber | Seconds | Prerequisite | Decision |
+|---|---|---:|---:|---|---|
+| Incendiary arrows | forge | 12 / 15 | 120 | shafts | agreed |
+| Reinforced hulls | shipyard | 30 / 50 | 150 | forge | agreed |
+| Ship fire protection | shipyard | 20 / 30 | 120 | forge | provisional |
+| Ship firing positions | shipyard | 15 / 20 | 90 | mill | provisional |
+| Reinforced air transports | workshop | 30 / 50 | 150 | forge | provisional |
+| Air transport fire protection | workshop | 20 / 30 | 120 | forge | provisional |
+| Air transport firing positions | workshop | 15 / 20 | 90 | mill | provisional |
+
+Agreed water hull health/armour: boat 45/1, destroyer 60/2, battleship 60/2,
+submarine 55/2. Their old-unit hull refits cost 3/3/10, 6/2/15, 8/5/30, 6/2/15
+(gold/timber/seconds). Air hull 45/1 and 3/3/10 refit are provisional. Fireproofing
+refit 3/5/10 and firing-position refit 3/4/10 are also provisional, not approved
+design decisions. Applying equipment preserves damage and cannot heal twice.
+
+### Crew, accuracy and spells
+
+Boats and air transports retain eight transport places. Without firing-position
+equipment passengers do not fight. Equipment supplies two positions for archers,
+dark archers, skeleton archers, mages and necromancers. Infantry and engines must
+unload. Initial crew uses loading order; manual changes take 12 ticks, during
+which only the changed position is unavailable. Repeated commands do not bypass
+this delay. One mode command cycles default, archers, mixed, magic, default.
+Mixed seeks one of each category and falls back when a category is absent.
+A group receives one announced mode, anchored to its lowest unit number (kind
+and entity ID resolve equal per-kind numbers).
+
+Meteors and Deadly fog appear as vehicle orders. A capable passenger with enough
+unreserved mana is chosen, favouring an already seated caster. The spell reserves
+mana, changes a position if necessary, approaches range without chasing enemies,
+then spends mana on the attempt. Cancellation before attempting releases the
+reservation. Regular magical attacks remain free. Casting leaves the persistent
+mode unchanged; an archer-only mode replaces the caster afterwards. Raising the
+dead requires unloading. Necromancers and mages have equal crew eligibility.
+
+Air passenger accuracy is multiplied by 0.5. Incoming ranged attempts directed
+at the vehicle, including misses and armour-blocked arrows, accumulate in twelve
+250 ms buckets. Arrows weigh 1, ordinary mage/necromancer attacks weigh 4; the
+provisional weight for other ranged weapons is 4. Up to 24 weighted attempts
+in three seconds cause no penalty, and 72 cause the maximum relative 30% penalty.
+This corresponds to 12 and 36 ordinary archers firing every 1.5 seconds. The
+penalty applies to the vehicle's weapon and its active passengers. Terrain and
+height still apply. The selected vehicle reports "Risk of missing" for the
+platform factor; this is not a guarantee about a particular terrain-covered target.
+
+An active offensive transport spell succeeds with 80% probability and then takes
+an independent accuracy test. A successful inaccurate spell scatters 6–12 metres;
+an off-map scatter is spent without an effect. Ground casting keeps its previous
+rules. Defensive spell approach retains the task during retreat and retries only
+after a known reduction in threat, not after a timer. Provisional threat tuning:
+visible compatible weapons in neighbouring sectors, six seconds of net damage
+versus current health; retry when original danger drops to 70% or less. No hidden
+enemy state is consulted. This is scoped to transport spell approach, not a
+general replacement of the game's combat AI.
+
+### Damage, fire and fortifications
+
+Physical arrows against all buildings, including walls, are multiplied by 0.2
+before armour. Dark arrows split into 7 physical and 3 magic; shafts add 1.5 to
+the physical component. Armour is subtracted once after combining surviving
+components, preserving the existing minimum hit except for explicitly blocked
+physical arrows. Upgraded water hulls block ordinary/reinforced physical arrows,
+including guard-tower arrows. Dark magic, ship weapons and other suitable attacks
+remain effective. Air hulls never get this immunity. Existing armour research
+bonuses remain in the damage calculation.
+
+Incendiary research affects current/future ordinary, dark and skeleton archers,
+including eligible garrisons and deck positions; it excludes a tower's own weapon.
+Only successful hits add heat. Soldiers do not receive burning damage. Each
+target has one capped fire state, with thresholds 3/6/12 for highly susceptible
+material. Fire falls one stage every three seconds after the last hit; protection
+halves damage and reduces this interval to 1.5 seconds. Fire does fixed damage,
+not a percentage of maximum health, and bypasses ordinary impact armour.
+
+| Construction | Buildings | Thresholds | Damage per second by stage |
+|---|---|---|---|
+| Wood | hall, farm, mill, barracks, stables, workshop, watchpost, gate; orc equivalents | 3/6/12 | 2/4/8 |
+| Mixed | keep, forge, crypt, shipyard, guard/cannon towers, reinforced gate | 6/12/24 | 1/2/4 |
+| Resistant | castle, mage tower, temple, dragon lair | 12/24/48 | 0.5/1/2 |
+| Nonflammable | earthwork, wall, reinforced wall | none | 0 |
+
+Vehicle fire uses 3/6/12 and 0.5/1/2 damage per second. Assigning this same
+susceptibility to all four water types, air transports, gunships and catapults
+is provisional. Third-stage vehicle fire forces a panic retreat attempt and
+interrupts work/firing until the fire falls below stage three. Vehicle-only panic
+is a provisional scope: no ground soldier burning, involuntary disembarkation
+or panic in occupied buildings has been added. Passengers retain the existing
+loss-on-transport-destruction rule.
+
+Workers build an earthwork first: 3 gold, no timber, 30 seconds, 200 health,
+two garrison places. Empty earthworks admit every team; a completed occupied
+earthwork admits its own team only. Occupancy, capture and completion invalidate
+route caches immediately. Upgrading costs
+4 gold/9 timber/60 seconds to reach the original 500-health/four-place wall;
+the next stage preserves the reinforced wall's existing values. A completed
+barrier retains its current access during upgrades. A finished wall blocks all
+teams and requires a separately built gate. Enemy barriers can be attacked from
+either face without granting passage to units behind them.
+
+### Build 278 stabilization
+
+Building upgrades can be paused separately from research. The cost and remaining
+ticks survive; current-level recruitment runs during the pause. Resume finishes
+the active recruit, holds subsequent paid recruits and completes the upgrade.
+The production ledger and rally point survive changing building kind. Cancel,
+capture and destruction clear paused/resuming jobs without double refunds.
+
+Garrison commands distinguish soldiers taking guard duty from a building
+receiving or dismissing its garrison. Browsing an owned building reports occupied
+capacity. Accepted commands supply private semantic receipts, including the
+resolved default action, so the view uses the same translated order labels.
+Receipts remain valid on duplicate requests and do not enter the replay journal.
+
+Visible low coastlines are selectable boundary landmarks on land and water.
+Their default action chooses the correct side for each selected unit's medium.
+Bulk loading orders eligible passengers by geometric distance, then unit number;
+units that do not fit remaining capacity are skipped.
+
+Sound frames filter distant non-alert events before enforcing their event budget,
+using the listener already carried by the private sector query. Local movement
+cues therefore survive unrelated remote mining traffic. No new audio assets are
+required for this repair; subjective audibility still needs a listening session.
+
+Critical building losses and combat warnings bypass the economy speech spacing
+and keyboard quiet period. Urgent speech is at most one per second of simulation
+time and expires after two seconds; history is ingested immediately. Remote
+alert requests precede map/roster pagination and preserve up to 128 notices,
+instead of discarding all but twelve. Sustained attacks on one sector produce
+one incident and at most one update to mixed combat; more than eight seconds
+without attack attempts starts a new incident. Resource depletion is reported once per
+owner/sector/material, at extraction of the last portion. Diagnostics retain
+maximum delivery/speech tick ages without storing account names or message text.
+
+### Observed-match repairs, 2 December 2026
+
+The focused native grid owns the opening briefing, including the first focus;
+its ordinary cell speech cannot immediately interrupt that briefing. History
+stops at either boundary without repeating the current entry. Incoming ranged
+or melee attempts start one incident even when every shot misses. Incoming
+attacks belong to Combat and Alerts; outgoing combat belongs to Combat only.
+Troop casualties join a one-second sector summary in history immediately and
+wait up to that second for a combined spoken line. A destroyed transport names
+the vehicle without enumerating its passengers. Ordinary player elimination is
+public and distinct from capitulation.
+
+A secured-sector report counts visible enemy units/buildings destroyed or
+converted by the receiving player's team. It requires continued vision, a
+friendly mobile unit in the sector and no perceived enemy there. Escaped units
+and hidden passengers are not counted. Loss of vision discards the pending
+count; empty-sector exploration does not announce a conquest.
+The outcome is defended when allied troops or buildings held the sector without
+detected enemies before combat; otherwise taking an enemy sector is secured.
+Both wait for 60 simulation ticks (15 seconds) without combat touching either
+end of cross-boundary fire. Ongoing hostile spell/ignition damage also postpones
+the report. Dirty-sector presence snapshots avoid a full map scan each tick.
+Three incoming attack starts within 240 ticks produce a harassment notice in
+Combat and Alerts; a new start needs more than 32 ticks without incoming fire.
+Changes in weapon class, misses and simultaneous attacks on allied owners do
+not create additional starts. Further incoming attacks can remind after 120
+ticks, while the three-start condition remains true. Harassment replaces the
+repeated defended conclusion while that condition holds; quiet time alone
+never creates a reminder. Counts and notice timing do not affect simulation
+orders, damage, RNG or the journal format.
+
+Recruitment descriptions include the paid active recruit and all waiting
+recruits; only a mixed queue names the current type separately. Building upgrade
+state is brief in browsing, with percentage on V. Available upgrades show their
+actual price difference. Hull-aware health has an integer maximum. Dismissal of
+a building's guard works independently of the inspected sector.
+
+Locked plan descriptions put building/research prerequisites before resources;
+available order prices remain compact. Forge construction requires a hall,
+stables require a keep, and incendiary research requires shafts. Earthworks
+require a hall, their wall upgrade requires a keep, and reinforced walls require
+a castle. Gates have no prerequisite; reinforced gates require a hall. Completed
+higher tiers satisfy lower-tier requirements. Presentation and authoritative
+validation read the same tree, including the orc and quarry map layers.
+Upgrading an earthwork to a wall asks for confirmation that passage will close
+to friendly troops too, including repeated/group orders, before charging anything.
+Manual firing-position assignment is one entry followed by a position/passenger
+chooser (transport first for a group), with exact-recipient revalidation after
+dialogs. Crew mode and deck spells stay in the primary order list.
+
+Mobile carriers offer immediate disembarkation, disembarkation after travel and
+one delivery followed by a return to the exact starting sector/point. All use
+the existing authoritative command/replay path. Boats approach a reachable low
+shore and land cargo on its landward edge. Partial disembarkation returns the
+remaining cargo with the carrier and reports the space shortage once. Replacement
+orders cancel the journey; queued deliveries remember their origin when they
+start. Normal combat does not block the delivery/return leg. No automatic pickup
+or repeated shuttle cycle is implied.
+
+Air/water routing now uses shared bounded Dijkstra trees with integer axial and
+diagonal lengths instead of treating both steps as equally long. Local movement
+gets one opportunity in the existing sound budget after critical effects;
+ordinary mining/combat noise cannot evict the only movement cue unnecessarily.
+No weapon damage, hull strength, price or spell probability changed in this repair.
+
+Validation records are kept in the workspace audit directory. The general
+quality baseline predates existing build-278/local RTS changes; comparison with
+the saved pre-repair sources shows no new quality findings. Do not mask that
+older baseline debt by regenerating it from the current checkout. Native-control
+and binary-language fixtures are automated checks, not a human listening test.
+
+### Compatibility and validation limits
+
+Campaign lessons 8 and 9 start with shafts and incendiary research, explicitly
+approved after tests exposed their missing access to mills/forges. Their enemy
+counts and parameters remain authored. Both briefings announce the research.
+Campaign tests now conserve spell mana, assemble armies and coordinate assaults;
+they do not spawn troops, edit health or invoke victory triggers.
+
+The private battle dialect is `pg-rts-private-5`, host handoff channel is
+`pg-rts-handoff-4`, and deterministic mission/handoff journals are format 4.
+Old simulation saves are rejected rather than silently replayed under different
+combat rules. Files and campaign unlocks are not deleted. Audio recordings keep
+their existing format. Multiplayer participants need the same revision.
+
+Regression coverage includes model combat/economy, the serialized private
+protocol, native Elten A/Enter control delivery, paused-project and active-spell
+replay, equipment capture, scatter probabilities, fire/panic, manual crew changes,
+and the complete campaign. Fixed random seeds test reproducibility; they do not
+establish competitive balance. Human listening and independent live-client
+multiplayer acceptance must be distinguished from these automated checks.
 
 ## Verification and handoff
 

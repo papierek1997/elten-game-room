@@ -57,6 +57,7 @@ module GameRoomRTS
     end.freeze
     NAMES=ALL_IDS.to_h { |id| [id,"soundrts_#{id}".freeze] }.freeze
     FRAME_LIMIT = 48
+    MOVEMENT=%i[walk walk_wood walk_forest walk_mud walk_water walk_snow walk_gravel hoof siege_move sail fly].freeze
     # Style-defined ambient noises are separate from actions (e.g. crossing a bridge).
     BUILDING_VOICES={hall: :town,keep: :keep,castle: :castle,farm: :farm,mill: :mill,forge: :forge,
       stables: :stable_yard,tower: :mage_tower,lair: :dragon_lair,workshop: :workshop,guard: :watchtower,
@@ -82,9 +83,11 @@ module GameRoomRTS
       def initialize
         @lanes=Array.new(10) { {} }
         @size=0
+        @moving=0
       end
       def add(pair,tick)
         expire(tick)
+        return unless audible?(pair)
         rank=PRIORITY.fetch(pair[1],1)
         lane=@lanes[rank]
         if lane.key?(pair)
@@ -92,14 +95,29 @@ module GameRoomRTS
           lane.delete(pair) # keep oldest first inside each rank
         else
           if @size==FRAME_LIMIT
-            low=@lanes.index { |q| !q.empty? }
-            return if low>rank
-            @lanes[low].shift
-          else
-            @size+=1
+            victim=eviction(pair,rank)
+            return unless victim
+            old_lane,old_pair=victim
+            old_lane.delete(old_pair)
+            @moving-=1 if MOVEMENT.include?(old_pair[1])
+            @size-=1
           end
+          @size+=1
+          @moving+=1 if MOVEMENT.include?(pair[1])
         end
         lane[pair]=tick
+      end
+      def listen(sector,width)
+        return if @listener==sector && @width==width
+        @listener,@width=sector,width
+        @lanes.each do |lane|
+          lane.delete_if do |pair,_|
+            next false if audible?(pair)
+            @size-=1
+            @moving-=1 if MOVEMENT.include?(pair[1])
+            true
+          end
+        end
       end
       def drain(tick)
         expire(tick)
@@ -110,9 +128,31 @@ module GameRoomRTS
           lane.clear
         end
         @size=0
+        @moving=0
         out
       end
       private
+      # Protect one nearby movement source from routine work and combat,
+      # while a frame full of critical alarms still keeps those alarms.
+      def eviction(incoming,rank)
+        moving=MOVEMENT.include?(incoming[1])
+        protected=nil
+        @lanes.each_with_index do |lane,old_rank|
+          lane.each_key do |pair|
+            if @moving==1 && MOVEMENT.include?(pair[1]) && !moving
+              protected=[lane,pair]
+              next
+            end
+            return [lane,pair] if old_rank<=rank || moving && @moving.zero? && old_rank<8
+          end
+        end
+        protected if rank>=8
+      end
+      def audible?(pair)
+        return true unless @listener
+        return true if PRIORITY.fetch(pair[1],1)>=8
+        (pair[0]%@width-@listener%@width).abs<=1 && (pair[0]/@width-@listener/@width).abs<=1
+      end
       def expire(tick)
         return if @tick==tick
         @tick=tick
@@ -121,6 +161,7 @@ module GameRoomRTS
           while (first=lane.first) && tick-first[1]>3
             lane.shift
             @size-=1
+            @moving-=1 if MOVEMENT.include?(first[0][1])
           end
         end
       end

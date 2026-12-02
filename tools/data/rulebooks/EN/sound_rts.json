@@ -15,6 +15,15 @@
         },
         {
           "en": "To withdraw from a skirmish, choose Surrender in the battle map menu. Only your own army leaves; your allies can keep playing."
+        },
+        {
+          "en": "An attack warning names the sector: Ranged attack for ranged weapons, Melee for close combat, or Attack when both occur together. Warnings from different sectors are spaced out, with game sounds briefly quieter while a warning is spoken."
+        },
+        {
+          "en": "A computer can capitulate when it has no troops left and cannot rebuild its army. When a capitulation ends the battle, the final screen names the player who capitulated as the reason for victory."
+        },
+        {
+          "en": "When your army is eliminated, you hear a defeat announcement, also saved in All, Combat and Alerts. Other commanders keep fighting. In an elimination skirmish, once your entire team is out, you can explore the remaining battle without controlling its armies. While an ally is still playing, you retain only your team's view. The final result appears when the whole battle ends."
         }
       ]
     },
@@ -28,7 +37,7 @@
           "en": "E selects a worker; Alt+E finds an idle one. In a sector with a suitable store, idle workers can gather on their own. To choose a deposit, point to it with Tab and press Backspace. Workers can deliver to an ally’s store without giving away the resources. They can also repair damaged buildings and machines."
         },
         {
-          "en": "Select one or more workers and choose a building and a free plot. They work on one site together. A shipyard needs a shore; a wall or gate needs a passage. Cancelling construction returns what you paid. A farm supports eight units of food; a town hall supplies one and heals nearby living troops."
+          "en": "Select one or more workers and choose a building and a free plot. They work on one site together. A shipyard needs a shore; an earthwork or gate needs a passage. Cancelling construction returns what you paid. A farm supports eight units of food; a town hall supplies one and heals nearby living troops."
         }
       ]
     },
@@ -52,6 +61,12 @@
         },
         {
           "en": "Select a transport to pick up one passenger or everyone in a sector. Ships board and unload only at a low neighbouring shore. An aircraft can fly to its passengers; a tower can only take in units in its own sector."
+        },
+        {
+          "en": "Recruitment, research and upgrade orders state their costs. Browsing a building with Tab does not change your selection. Recruitment counts include the unit currently training; a mixed queue also names the current recruit. A building says whether its upgrade is running or paused. Press V to read the upgrade percentage alongside health."
+        },
+        {
+          "en": "For an unavailable construction, recruitment, research or upgrade, the order description gives the required buildings and research before its resource cost."
         }
       ]
     },
@@ -62,10 +77,134 @@
       },
       "paragraphs": [
         {
-          "en": "When creating the table, choose the game speed: half, normal, double or quadruple. It applies to everyone. In a skirmish you also choose a map, teams and difficulty. At normal speed an easy opponent waits at least four minutes before launching an expedition, a normal one two minutes, and a hard one 45 seconds. They can defend their settlement from the start."
+          "en": "When creating the table, choose the game speed: half, normal, double or quadruple. It applies to everyone. In a skirmish you also choose the map and teams."
+        },
+        {
+          "en": "Ctrl+O adds a computer and lets you choose its difficulty. Before the battle, the host can select a computer in Users and press Ctrl+Shift+D to change its level. Each computer keeps its own setting. At normal game speed an easy opponent launches its first expedition after at least four minutes, a normal one after two minutes, and a hard one after 45 seconds. All can defend their settlement from the start."
         },
         {
           "en": "In a team skirmish the host can set unequal sides, for example two against one. After the battle, review each army’s losses and production. To save a replay, switch to the table with F4 and press Ctrl+Shift+S. In a solo campaign you can also save a mission to resume it later. F9 repeats the objective; victory unlocks the next mission."
+        }
+      ]
+    },
+    {
+      "id": "events",
+      "title": {
+        "en": "Event history"
+      },
+      "paragraphs": [
+        {
+          "en": "Ctrl+Shift+- and Ctrl+Shift+= switch between All, Economy, Combat and Alerts, in that order. Use the minus and equals keys on the main keyboard. You hear the channel name without changing the map position or the units you control."
+        },
+        {
+          "en": "- All: the events from every channel."
+        },
+        {
+          "en": "- Economy: completed buildings, recruits and research, plus queued orders or unit launches that could not be completed."
+        },
+        {
+          "en": "- Combat: attacks on your forces, your own attacks, losses, secured sectors, defeated opponents and capitulations."
+        },
+        {
+          "en": "- Alerts: attacks on your forces, losses, exhausted deposits, fire, retreat, defeated opponents and capitulations. Blocked production stays in Economy."
+        },
+        {
+          "en": "Ctrl+- reads the previous event and Ctrl+= the next. Each channel remembers your position. Reaching either end does not repeat an entry. Reading a report moves the map cursor to its sector, except for defeat, player elimination and capitulation. Important warnings still speak while you browse another channel. F5 and F6 retain Elten's volume controls."
+        },
+        {
+          "en": "Losses in one sector are grouped into short reports, such as three archers and one mage lost at B1. Losing a transport names the vehicle without listing its passengers. Continuous fire is one incident even when shots miss."
+        },
+        {
+          "en": "After fighting, a sector is reported as defended if your team held it without detected enemies before the battle, or secured if your team took it from the enemy. Either report waits for 15 seconds without combat involving that sector, including fire across its boundary. Your team must still have troops there, the sector must be visible and no opponents may be detected there. The report counts visible units and buildings destroyed or captured by your team, excluding escaped opponents and hidden passengers. Entering an empty sector does not produce a report. Losing sight of the sector ends that battle’s count."
+        },
+        {
+          "en": "Three separate attacks on your team in one sector within a minute produce a repeated-attack warning in Combat and Alerts. A gap of more than eight seconds separates attacks; continuous fire and a change of weapon do not count as another attack. Further repeated attacks can produce a reminder at most once every 30 seconds. This warning replaces repeated defended reports while three attacks still fall within the last minute. Ordinary attack warnings remain active."
+        }
+      ]
+    },
+    {
+      "id": "fleet_research",
+      "title": {
+        "en": "Research and retrofitting"
+      },
+      "paragraphs": [
+        {
+          "en": "Select a building and use A or Shift+A, then Enter, to pause or resume research or a building upgrade. Pausing keeps the paid resources and progress and allows recruitment at the current building level. Resume is manual: the active recruit finishes first, then the paused project resumes before later recruits. Paid waiting recruits remain queued and continue afterwards. Unfinished work grants no new technology or building level."
+        },
+        {
+          "en": "Research ship equipment at a shipyard and aircraft equipment at a workshop. Newly produced eligible units receive completed equipment research at their normal price. Older vehicles must be retrofitted separately: a group order sends eligible vehicles to your own facility, preserving their names and numbers."
+        },
+        {
+          "en": "A shipyard has two workplaces. Production or research uses one, leaving one for retrofitting; otherwise two vehicles can be retrofitted together. During work the vehicle and its passengers cannot move or attack. Cancelling restores movement and refunds the uncompleted part of paid work. Reinforced water hulls stop ordinary and reinforced arrows; air transports remain vulnerable. Fire protection halves fire damage and halves the time needed to die down."
+        }
+      ]
+    },
+    {
+      "id": "fleet_crew",
+      "title": {
+        "en": "Passengers and spells"
+      },
+      "paragraphs": [
+        {
+          "en": "Boats and air transports retain eight transport places. Passengers cannot fight without firing-position equipment. This provides two positions for archers, mages or necromancers. Infantry and siege engines fight after unloading. Positions fill automatically, but you can choose their occupants; replacing one takes three seconds and leaves the other working."
+        },
+        {
+          "en": "Workers, infantry and archers each occupy one place; riders, mages, priests and necromancers occupy two; a catapult occupies four. Gunships, destroyers, battleships and submarines have their own weapons but carry no troops. Destroying a transport boat or air transport kills the passengers still aboard."
+        },
+        {
+          "en": "One order cycles Default crew, Archers only, Mixed crew, Magic only, then Default crew. Mixed seeks one archer and one magic user, filling a missing kind with the available one. A group receives the announced mode, based on its lowest-numbered transport. Find these orders with A or Shift+A and confirm with Enter."
+        },
+        {
+          "en": "Meteors and Deadly fog appear among transport orders when a capable passenger is aboard. The order reserves that caster's mana and seats them if needed. The vehicle approaches spell range while passengers fire, without pursuing enemies. A defensive retreat keeps the task for when the known threat has decreased. Casting does not change crew mode. Regular magical attacks cost no mana; raising the dead requires unloading."
+        },
+        {
+          "en": "An active transport spell succeeds in 80% of attempts; failure spends mana. A second test decides accuracy. An inaccurate successful spell lands 6–12 metres away. Airborne passengers have half their ground accuracy. Sustained incoming fire can lower accuracy by another 30% relative to its current value, including the vehicle's own weapons. Selection details state Risk of missing; terrain can also affect the shot."
+        },
+        {
+          "en": "To choose a firing-position occupant, select the transport, find Firing-position crew with A or Shift+A and press Enter. Choose position 1 or 2, then a passenger. If several transports are selected, choose one first. Escape cancels the choice. Crew mode and spells remain separate orders."
+        }
+      ]
+    },
+    {
+      "id": "fire_and_earthworks",
+      "title": {
+        "en": "Arrows, fire and fortifications"
+      },
+      "paragraphs": [
+        {
+          "en": "Physical arrow damage against buildings is reduced to 20% before armour. Dark archers also deal a magical component. Research Incendiary arrows at the forge after Reinforced arrows at the mill: 12 gold, 15 timber, 120 seconds. It applies immediately to existing and future ordinary archers, dark archers and skeleton archers, including permitted garrisons and firing positions."
+        },
+        {
+          "en": "Incendiary hits ignite susceptible buildings and vehicles, not soldiers. Fire has three capped levels and dies down one level every three seconds after the last hit. Wooden buildings burn most readily; mixed construction is less vulnerable, while castles, mage towers, temples and dragon lairs resist strongly. Walls and earthworks cannot burn. A vehicle in a third-level fire may panic and attempt to retreat. Fire and retreat notices appear in Combat and Alerts."
+        },
+        {
+          "en": "New fortifications start as earthworks: 3 gold, no timber, 30 seconds, 200 health and two garrison places. An empty earthwork lets everyone through its narrow passage. With at least one guard, only its own team can pass; opponents must destroy it or go around. Upgrade it to a wall, then a reinforced wall. The wall blocks everyone and needs a separate gate. The previous passage rules remain in force until an upgrade finishes. Gates can burn."
+        },
+        {
+          "en": "Before starting the upgrade from an earthwork to a wall, confirm the warning that the wall will block your own troops too. You can decline without spending resources."
+        },
+        {
+          "en": "An earthwork requires a completed town hall. Upgrading it to a wall requires a keep, and a reinforced wall requires a castle. A normal gate has no building prerequisite; reinforcing it requires a town hall. A completed higher tier also satisfies a lower-tier requirement."
+        }
+      ]
+    },
+    {
+      "id": "orders_guards_shores",
+      "title": {
+        "en": "Orders, guards and shores"
+      },
+      "paragraphs": [
+        {
+          "en": "Order confirmations name the action actually accepted, including default orders. Buildings report occupied garrison places when browsed. Garrison sends selected soldiers inside; Man the posts orders the building to take nearby soldiers; Dismiss the guard sends its garrison outside."
+        },
+        {
+          "en": "Shores appear at the boundary between low land and water, on both sides, with their direction and neighbouring sector. A default order on a shore sends land troops to the land side and ships to the water side without crossing it. Loading takes the nearest eligible troops first, skips those too large for the remaining space and breaks distance ties by unit number."
+        },
+        {
+          "en": "Select a transport, choose an order with A or Shift+A and press Enter. Disembark at the vehicle unloads at its current position. Disembark upon arrival A7 takes the passengers to the indicated sector. A boat sails to a reachable low shore and unloads on land."
+        },
+        {
+          "en": "Deliver and return A7 makes one delivery, then returns to the point where the vehicle began that order. Passengers who cannot fit ashore stay aboard and return; a notice explains that there is no room to disembark. The vehicle does not collect another group automatically. A new order replaces the delivery or return. Ordinary combat does not hold up the whole journey, although fire and panic can disrupt movement."
         }
       ]
     },
@@ -76,103 +215,220 @@
       },
       "paragraphs": [
         {
-          "en": "Arrows: Explore one sector; hold Shift to move five."
+          "en": "Arrows: explore one sector."
         },
         {
-          "en": "Tab / Shift+Tab: Browse objects in the sector."
+          "en": "Shift+arrows: move the map cursor five sectors."
         },
         {
-          "en": "Ctrl+Tab / Ctrl+Shift+Tab: Browse useful targets, such as deposits and passages. F4 switches between the map and the table. At the table, Tab moves between fields as usual. F7 opens chat; F11 reads the players’ names without leaving the map."
+          "en": "Tab / Shift+Tab: Browse objects in this sector."
         },
         {
-          "en": "W / Shift+W: Select the next or previous building with orders. Ctrl+W also includes buildings with no orders, such as farms."
+          "en": "Ctrl+Tab / Ctrl+Shift+Tab: Browse useful targets."
         },
         {
-          "en": "E / Shift+E: Select the next or previous worker. Alt+E or the apostrophe finds an idle worker."
+          "en": "W / Shift+W: Select a building."
         },
         {
-          "en": "Q / Shift+Q: Select one of your units or buildings in this sector."
+          "en": "Ctrl+W: Include buildings without orders."
         },
         {
-          "en": "D / S / Shift+S: Select local workers, troops, or both."
+          "en": "Alt+W: Select an idle building."
         },
         {
-          "en": "R T Y U I O P: Select one infantryman, archer, rider, siege unit, dragon, spellcaster or ship. Hold Shift to go backwards."
+          "en": "E / Shift+E: Select one worker."
         },
         {
-          "en": "F G H J K L ;: Select the local group of the corresponding type in the same order."
+          "en": "Alt+E: Next idle worker."
         },
         {
-          "en": "1–5 / Ctrl+1–5: Select all matching units, half, a third, a quarter or a fifth. Hold Ctrl to group them across the map."
+          "en": "Ctrl+Alt+E / Ctrl+Alt+D / Ctrl+': Select all idle workers."
         },
         {
-          "en": "0: Keep just one of the selected units."
+          "en": "': Next idle worker."
         },
         {
-          "en": "6–9: Recall a group. Ctrl with the same number saves it; Shift adds the selection to it."
+          "en": "Q / Shift+Q: Select one unit here."
         },
         {
-          "en": "A / Shift+A: Browse orders in either direction. Unavailable orders include their requirements. Ctrl+A and Ctrl+Shift+A browse only those orders."
+          "en": "Ctrl+Q / Ctrl+Shift+Q: Select one unit anywhere."
         },
         {
-          "en": "Enter: Give the chosen order. With no order chosen, take control of your own unit under the cursor."
+          "en": "Backslash: Take control of the indicated unit."
         },
         {
-          "en": "Shift+Enter: Add the chosen order after the current one. A new ordinary order replaces the queue."
+          "en": "D: Select workers in this sector."
         },
         {
-          "en": "Ctrl+Enter / Ctrl+Shift+Enter: Give a priority order now, or add it to the queue with Shift. With Backspace the same modifiers apply to the default order."
+          "en": "Alt+D: Select idle workers in this sector."
         },
         {
-          "en": "Alt+R: Select the previous order. Alt+G repeats it, or Shift+Alt+G queues it. If it needs a target, point to the target and press Enter."
+          "en": "Ctrl+D / Ctrl+E: Select all workers."
         },
         {
-          "en": "Backspace: Give the default order for the target. A worker gathers at a deposit or repairs a damaged building; a soldier blocks a passage. With no object selected, the units move to the cursor. You can point to a target before selecting the units."
+          "en": "S: Select troops in this sector."
         },
         {
-          "en": "M / Shift+M: Move the selection to the sector; hold Shift to add a waypoint."
+          "en": "Shift+S: Select workers and troops here."
         },
         {
-          "en": "Space: Move the listener to the selected unit or group. Selecting troops, buildings or saved groups does not move the listener. V reads health, B describes the sector under the cursor."
+          "en": "Ctrl+S: Select all troops."
         },
         {
-          "en": "Z / X / C: Check gold, timber or housing."
+          "en": "Ctrl+Shift+S / Ctrl+Alt+S: Select all workers and troops."
         },
         {
-          "en": "Shift+B / Shift+K: Find a unit or building, or check costs and requirements."
+          "en": "R T Y U I O P: Select one soldier by type; Shift goes back."
         },
         {
-          "en": "Home / End or numpad + / −: Adjust battlefield volume. Space locates your selection. Shift+Home follows it with north fixed. Ctrl+Space listens from the unit; turn with Left or Right and leave this view with Esc."
+          "en": "F G H J K L ;: Select all local units of the corresponding type."
         },
         {
-          "en": "F8 / F9: Explore inside the sector, or hear the objective."
+          "en": "Ctrl+R T Y U I O P / Ctrl+F G H J K L ;: Select that unit type across the map."
         },
         {
-          "en": "F5 / F6: Hear the previous or next alert."
+          "en": "A / Shift+A: Browse orders for the selection."
         },
         {
-          "en": "Page Down / Page Up: Browse sectors you can see now. Hold Shift for deposits, Ctrl for visible enemies or Alt for unexplored sectors."
+          "en": "Ctrl+A / Ctrl+Shift+A: Browse unavailable orders."
         },
         {
-          "en": "Ctrl+Q / Ctrl+Shift+Q: Find one unit anywhere. Backslash selects your own unit under the cursor. Alt+W finds a building with no work in progress."
+          "en": "Enter: Give the chosen order or take control of the indicated unit."
         },
         {
-          "en": "Ctrl+E or Ctrl+D selects all workers. Alt+D selects idle workers here; Ctrl+Alt+D, Ctrl+Alt+E or Ctrl+apostrophe selects all idle workers. Apostrophe selects one; Alt+Shift+E cycles backwards."
+          "en": "Shift+Enter: Add the chosen order to the queue."
         },
         {
-          "en": "Hold Ctrl with R T Y U I O P or F G H J K L ; to select that troop type across the map. Ctrl+S selects the whole army. Shift+S or Alt+S selects everyone in this sector; add Ctrl for the whole map."
+          "en": "Ctrl+Enter / Ctrl+Shift+Enter: Give a priority order now or add it to the queue."
         },
         {
-          "en": "Alt+A: Hear the letters of available orders, then press a letter to select an order. Esc cancels the selection without issuing it. Tap Ctrl on its own to hear the indicated object or sector."
+          "en": "Backspace: Use the selected object or move to this sector."
         },
         {
-          "en": "Ctrl+arrows: Move the cursor past blocked passages without moving troops. Add Shift to move five sectors. F3 reads battle time; Ctrl+F3 toggles a minute bell and Ctrl+Shift+F3 toggles simulation ticks."
+          "en": "Shift+Backspace: Queue the default order for the target."
         },
         {
-          "en": "F1 opens field help; F2 or Shift+F1 reads the previous tip. F10 or Ctrl+C opens the map menu. Tapping Shift or Alt stops an alert you are reviewing."
+          "en": "Ctrl+Backspace / Ctrl+Shift+Backspace: Give or queue the default order with priority."
         },
         {
-          "en": "Ctrl+F1: Open the game rules."
+          "en": "Alt+R: Select the last order again."
+        },
+        {
+          "en": "Alt+A: Choose an order by letter."
+        },
+        {
+          "en": "Alt+G / Alt+Shift+G: Repeat an order, or queue it; targeted orders still need a target."
+        },
+        {
+          "en": "Space: Locate and inspect the selection."
+        },
+        {
+          "en": "V: Read selected units' health and the upgrade percentage for one building."
+        },
+        {
+          "en": "B: Inspect this sector."
+        },
+        {
+          "en": "Shift+B: Find a unit or building."
+        },
+        {
+          "en": "Shift+K: Costs and requirements."
+        },
+        {
+          "en": "Z: Gold."
+        },
+        {
+          "en": "X: Timber."
+        },
+        {
+          "en": "C: Housing."
+        },
+        {
+          "en": "M: Move here."
+        },
+        {
+          "en": "Shift+M: Add this sector to the route."
+        },
+        {
+          "en": "Home / End / Num+ / Num−: Adjust battlefield sound volume."
+        },
+        {
+          "en": "Shift+Home: Follow the selected unit."
+        },
+        {
+          "en": "Ctrl+Space: Listen from the selected unit."
+        },
+        {
+          "en": "Esc: Cancel the current order, view or target."
+        },
+        {
+          "en": "Ctrl+F3: Toggle the minute bell."
+        },
+        {
+          "en": "Ctrl+Shift+F3: Toggle audible simulation ticks."
+        },
+        {
+          "en": "F1 / Shift+F1 / F2: Keyboard help."
+        },
+        {
+          "en": "F10 / Ctrl+C: Open the battle menu."
+        },
+        {
+          "en": "Ctrl: Examine the indicated object or sector."
+        },
+        {
+          "en": "F8: Explore inside the sector."
+        },
+        {
+          "en": "F9: Current objective."
+        },
+        {
+          "en": "Page Down / Page Up: Visible sectors."
+        },
+        {
+          "en": "Shift+Page Down / Page Up: Known deposits."
+        },
+        {
+          "en": "Ctrl+Page Down / Page Up: Visible enemies."
+        },
+        {
+          "en": "Alt+Page Down / Page Up: Unexplored sectors."
+        },
+        {
+          "en": "1–5: Group matching units here: all, half, a third, a quarter or a fifth."
+        },
+        {
+          "en": "Ctrl+1–5: Group that share across the map."
+        },
+        {
+          "en": "0: Keep one unit from the selection."
+        },
+        {
+          "en": "Ctrl+6–9: Save the selection as a group."
+        },
+        {
+          "en": "6–9: Select a saved group."
+        },
+        {
+          "en": "Shift+6–9: Add the selection to a group."
+        },
+        {
+          "en": "Ctrl+arrows / Ctrl+Shift+arrows: Explore across blocked passages without moving units."
+        },
+        {
+          "en": "Ctrl+Shift+D: Change the selected computer's difficulty in Users before the battle; host only."
+        },
+        {
+          "en": "Ctrl+-: Previous event in this channel."
+        },
+        {
+          "en": "Ctrl+=: Next event in this channel."
+        },
+        {
+          "en": "Ctrl+Shift+-: Previous event channel."
+        },
+        {
+          "en": "Ctrl+Shift+=: Next event channel."
         }
       ]
     }
@@ -180,7 +436,6 @@
   "option_chapters": {
     "mode": "settings",
     "map": "settings",
-    "difficulty": "settings",
     "team_size": "settings",
     "speed": "settings"
   }

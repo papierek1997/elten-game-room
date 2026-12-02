@@ -27,6 +27,8 @@ module GameRoomRTS
     def target_point(sector,id); @world.target_point(@seat,sector,id); end
     def visible_sectors; @world.visible_sectors(@seat); end
     def factory(id); @world.factory(@seat, id); end
+    def order_confirmation; @world.order_confirmation(@seat); end
+    def fleet_status(id); @world.fleet_status(@seat,id); end
     def technologies; @world.technologies(@seat); end
     def original_board?; @world.original_board?; end
     def sector_metres; @world.map.sector_width; end

@@ -35,7 +35,6 @@ module GameRoomRTS
         @field=@make_field.call(@seat,@mix)
         @ready.call(@field)
       end
-      @field.introduce unless background
       @field.remote_frame(audible:!background)
       at=@field.listener_sector if @mix
       @radio.present_audio(@mix,listener:at,audible:!background) if @mix

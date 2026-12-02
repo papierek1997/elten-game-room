@@ -9,7 +9,7 @@ module GameRoomRTS
   module MapTabRouting
     # The native quick action dispatcher runs before Form#update. Let only
     # the map's own handler run its F keys; global bindings return in chat.
-    MAP_FUNCTION_KEYS=[1,-1,2,3,4,-4,5,6,7,8,9,10,11,15,-15].freeze
+    MAP_FUNCTION_KEYS=[1,-1,2,3,4,-4,7,8,9,10,11,15,-15].freeze
     MAP_KEY_HANDLED=GameRoomUI::HotkeyAction.new(-> {}).freeze
     def game_room_hotkey_action(key)
       return MAP_KEY_HANDLED if key==4 && !game_room_background_help? && fields.any? { |f| f.is_a?(MapGrid) }
@@ -170,7 +170,7 @@ module GameRoomRTS
       tip.call('Ctrl',_('Examine the indicated object or sector'))
       single.call(:f8,:zoom,'F8',_('Explore inside the sector'))
       single.call(:f9,:objective,'F9',_('Current objective'))
-      single.call(:f5,:older_alert,'F5',_('Previous alert'));single.call(:f6,:newer_alert,'F6',_('Next alert'))
+      bind_event_channel_keys(single)
       @landmarks=[
         [:page_down,:page_up,:scouted,'Page Down / Page Up',_('Visible sectors')],
         [[:page_down,:shift],[:page_up,:shift],:resources,'Shift+Page Down / Page Up',_('Known deposits')],
@@ -193,6 +193,13 @@ module GameRoomRTS
       tip.call('Shift+6–9',_('Add the selection to a group'))
       tip.call('Ctrl+arrows / Ctrl+Shift+arrows',_('Explore across blocked passages without moving units'))
       [_('Arrows: explore one sector.'), _('Shift+arrows: move the map cursor five sectors.'), *tips].each { |s| @grid.add_tip(s) }
+    end
+
+    def bind_event_channel_keys(single)
+      single.call([0xBD,:control],:older_alert,'Ctrl+-',_('Previous event in this channel'))
+      single.call([0xBB,:control],:newer_alert,'Ctrl+=',_('Next event in this channel'))
+      single.call([0xBD,:control,:shift],:previous_channel,'Ctrl+Shift+-',_('Previous event channel'))
+      single.call([0xBB,:control,:shift],:next_channel,'Ctrl+Shift+=',_('Next event channel'))
     end
   end
 end

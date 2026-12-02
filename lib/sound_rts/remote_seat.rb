@@ -6,9 +6,10 @@ module GameRoomRTS
   # Its read methods never wait for the network. Only a confirmed receipt
   # from the authority completes an order. At most one order is in flight.
   class RemoteSeat
+    include RemoteFleet
     SYMBOLS=(World::TROOPS.keys+World::BUILDINGS.keys+Development::TECH.keys+Development::MAGIC.keys+
       Match::KINDS.values+Terrain::TYPES+%i[aboard housing wood gold stone prerequisite visible remembered unknown plain lake sea pass
-      mountain river path bridge portal teleport ford forest marsh depleted built lost under_attack researched queue_failed no_launch_space draw]).uniq.to_h { |k| [k.to_s,k] }.freeze
+      mountain river path bridge portal teleport ford forest marsh depleted built lost under_attack attack offensive sector_secured sector_defended sector_harassed melee ranged mixed surrender eliminated defeat researched queue_failed no_launch_space unload_blocked return_delivery draw default archers magic paused_research paused_upgrade fire panic retreat retrofitted spell_failed]).uniq.to_h { |k| [k.to_s,k] }.freeze
     STATUS=%w[ok paused selection invalid route route_full shore no_target cooldown site prerequisite resources housing finished
       duplicate gap sequence unavailable sector spell mana busy transport passengers workers deposit research building known no_repairs queue_full].to_h { |v| [v,v.to_sym] }.freeze
     DEFAULT_TECH={known:[].freeze,researching:{}.freeze,available:[].freeze,upgrades:{}.freeze,spells:[].freeze}.freeze
@@ -38,6 +39,7 @@ module GameRoomRTS
     end
     def can_train?(kind); @train.include?(kind); end
     def order_factory(id); @order_factories[id]; end
+    def fleet_status(id); @fleet[id]; end
     def owned_point(id); @points[id]; end
     def unit_number(id); @unit_numbers[id]; end
     def distance_to_goal(id); @distances[id]; end
@@ -123,7 +125,7 @@ module GameRoomRTS
       end
       return :busy if @orders.size+chunks.size>LIMIT
       unit=@roster.find { |r| r[0]==ids.first }
-      group={accepted:0,origin:unit && [unit[2],owned_point(unit[0])]}
+      group={accepted:0,origin:unit && [unit[2],owned_point(unit[0])],details:[],flags:kind==:contextual ? target[1] : (kind==:modified ? target[2] : 0)}
       chunks.each_with_index { |chunk,i| @orders << [kind,chunk,kind==:formation && i>0 ? [target[0],1] : target,group,nil] }
       :queued
     end
@@ -154,12 +156,13 @@ module GameRoomRTS
         first[4] ||= @sequence+1
         ask(:order,{'cmd'=>first[0].to_s,'ids'=>first[1],'target'=>first[2],'n'=>first[4]},0.0)
       end
+      # Alerts must not wait behind repeated roster pages or rapid cursor moves.
+      ask(:alerts,nil,0.25)
       ask(:landmark,@landmark,0.0) if @landmark
       ask(:sector,sector_query,0.45) if @sector
       ask(:units,[@after,@ceiling],0.04)
       ask(:factory,@factory_focus,0.7) if @factory_focus
       ask(:technology,nil,2.0)
-      ask(:alerts,nil,0.7)
     end
 
     private
@@ -179,6 +182,7 @@ module GameRoomRTS
       @first_scan=@complete_scan=false
       @allies,@train,@roster,@factories=[],[],[],{}
       @order_factories={}
+      @fleet={}
       @unit_numbers={}
       @distances={}
       @saved_groups=@groups_fresh=@group_scan=nil
@@ -199,6 +203,20 @@ module GameRoomRTS
       end
     end
     def enum(v); SYMBOLS[v.to_s]; end
+    def decode_factory(s)
+      {building:enum(s['building']),training:enum(s['training']),repeat:enum(s['repeat']),
+        research:enum(s['research']),cancel_research:s['cancel_research']==true,
+        paused_research:enum(s['paused_research']),paused_remaining:s['paused_remaining'],resuming:s['resuming']==true,
+        paused_upgrade:enum(s['paused_upgrade']),upgrade_remaining:s['upgrade_remaining'],upgrade_resuming:s['upgrade_resuming']==true,
+        blocked:enum(s['blocked']),remaining:s['remaining'],rally:s['rally'],queued:s['queued'].to_i,
+        queue:Array(s['queue']).first(Production::QUEUE_LIMIT).filter_map { |op,kind|
+          action=enum(op);type=enum(kind)
+          [action,type] if %i[train research].include?(action) && type
+        },recruitment:Array(s['recruitment']).first(Production::QUEUE_LIMIT).filter_map { |kind,count|
+          type=enum(kind)
+          [type,count] if World::TROOPS.key?(type) && count.is_a?(Integer) && count.between?(1,Production::QUEUE_LIMIT)
+        }}
+    end
     def numeric_summary(raw)
       keys=%i[gold wood housing in_use reserved sequence tick]
       return unless raw.is_a?(Hash) && keys.all? { |k| raw[k.to_s].is_a?(Integer) && raw[k.to_s]>=0 }
@@ -269,7 +287,7 @@ module GameRoomRTS
           point=Array(data['points'])[i]
           n=Array(data['numbers'])[i]
           d=Array(data['dist'])[i]
-          d.is_a?(Integer) && d>=0 ? @distances[r[0]]=d : @distances.delete(r[0])
+          d.is_a?(Numeric) && d.finite? && d>=0 ? @distances[r[0]]=d : @distances.delete(r[0])
           @unit_numbers[r[0]]=n if n.is_a?(Integer) && n.positive?
           if point.is_a?(Integer) && point.between?(0,10200)
             @sweep_points[r[0]]=point
@@ -282,10 +300,7 @@ module GameRoomRTS
           @sector ||= @roster.first&.[](2) || 0
           @revision+=1
         end
-        Array(data['jobs']).each do |id,repeat,training,queued,cancel|
-          next unless ids.include?(id)
-          @order_factories[id]={repeat:enum(repeat),training:enum(training),queued:queued.to_i,cancel_research:cancel==true}
-        end
+        apply_producer_rows(data,ids)
         if data['done']==true
           @complete_scan=true
           if @group_scan && @orders.none? { |item| item.first==:formation }
@@ -307,6 +322,7 @@ module GameRoomRTS
           @distances.keep_if { |id,_| live.key?(id) }
           @modes&.keep_if { |id,_| live.key?(id) }
           @order_factories.keep_if { |id,_| live.key?(id) }
+          @fleet.keep_if { |id,_| live.key?(id) }
           @factories.delete_if { |id,_| !live.key?(id) }
           @factory_focus=nil unless live.key?(@factory_focus)
         elsif !data['rows'].empty?
@@ -352,6 +368,8 @@ module GameRoomRTS
           @sector_build=Array(data['build']).filter_map { |v| enum(v) }
           @plots=data['plots']
           @water_edges=Array(data['water_edges']).select { |s| s.is_a?(Integer) && s.between?(0,@width*@height-1) }
+          @shores=Array(data['shores']).select { |s| s.is_a?(Integer) && s.between?(0,@width*@height-1) &&
+            (s%@width-@sector%@width).abs+(s/@width-@sector/@width).abs==1 }
           @wall_exits=Array(data['wall_exits']).select { |s| s.is_a?(Integer) && s.between?(0,@width*@height-1) }
           @exits=Array(data['exits']).filter_map do |r|
             next unless r.is_a?(Array) && r.size==3 && r[0].is_a?(Integer) && r[0].between?(0,@width*@height-1)
@@ -360,8 +378,9 @@ module GameRoomRTS
         end
         Array(data['objects']).first(8).each do |r|
           next unless r.is_a?(Array) && r[1].is_a?(Integer)
-          if r[0]==0 && r.size==7 && enum(r[3])
-            @object_rows<<[0,r[1],r[2],enum(r[3]),r[4],r[5],r[6]]
+          if r[0]==0 && [7,8].include?(r.size) && enum(r[3])
+            number=r[7] if r[7].is_a?(Integer) && r[7].positive?
+            @object_rows<<[0,r[1],r[2],enum(r[3]),r[4],r[5],r[6],number]
           elsif (r[0]==1 && r.size==4 || r[0]==2 && r.size==2) && r[1].between?(0,10200)
             @object_rows<<r
           end
@@ -384,15 +403,13 @@ module GameRoomRTS
           @seen={visibility:visibility,terrain:enum(data['terrain']),ground:data['ground']==true,water:data['water']==true,
               air:data['air']==true,high:data['high']==true,counts:@sector_rows.dup,
               deposits:data['resources'],build:@sector_build,plots:@plots,exits:@exits,wall_exits:@wall_exits,water_edges:@water_edges,
-              marks:@marks,points:@sector_points,objects:@object_rows.dup}
+              marks:@marks,points:@sector_points,objects:@object_rows.dup,shores:@shores}
           @revision+=1
         end
       when :factory
         if data.is_a?(Hash) && data['id']==arg && data['status'].is_a?(Hash)
           s=data['status']
-          @factories[arg]={building:enum(s['building']),training:enum(s['training']),repeat:enum(s['repeat']),
-            research:enum(s['research']),cancel_research:s['cancel_research']==true,
-            blocked:enum(s['blocked']),remaining:s['remaining'],rally:s['rally'],queued:s['queued'].to_i}
+          @factories[arg]=decode_factory(s)
           @revision+=1
         end
       when :technology
@@ -404,8 +421,8 @@ module GameRoomRTS
       when :alerts
         return unless data.is_a?(Hash) && data['notes'].is_a?(Array)
         @notice_tick=data['tick'] if data['tick'].is_a?(Integer)
-        @notices.concat(data['notes'].first(12).map { |t,kind,s,v,n| [t,enum(kind),s,enum(v)||v,n] })
-        @notices.shift([@notices.size-24,0].max)
+        @notices.concat(data['notes'].first(Alerts::ALL_KEEP).map { |t,kind,s,v,n| [t,enum(kind),s,enum(v)||v,n] })
+        @notices.shift([@notices.size-Alerts::ALL_KEEP,0].max)
       end
     end
     def finish_chunk(arg,data)
@@ -422,6 +439,14 @@ module GameRoomRTS
       if result==:ok
         @sequence=row[4]
         group[:accepted]+=1
+        if data[2].is_a?(Array)
+          data[2].first(64).each do |op,arg,ids|
+            kind=Match::KINDS[op.to_s]
+            next unless kind && ids.is_a?(Array) && ids.one? && ids.first.is_a?(Integer)
+            decode=->(v) { v.is_a?(Array) ? v.map { |x| x.is_a?(String) ? enum(x) : x } : (v.is_a?(String) ? enum(v) : v) }
+            group[:details]<<[kind,decode.call(arg),ids]
+          end
+        end
         return if @orders.first && @orders.first[3].equal?(group)
       else
         @orders.shift while @orders.first && @orders.first[3].equal?(group)
@@ -430,7 +455,7 @@ module GameRoomRTS
       end
       @next[:sector]=@next[:units]=@next[:hello]=0.0
       @receipts.shift if @receipts.size>=LIMIT
-      @receipts << [result!=:ok && group[:accepted]>0 ? :partial : result || :unavailable,group[:origin]]
+      @receipts << [result!=:ok && group[:accepted]>0 ? :partial : result || :unavailable,group[:origin],group[:details].uniq,group[:flags]]
     end
   end
 end

@@ -1,12 +1,14 @@
 # frozen_string_literal: true
 require_relative 'world'
+require_relative 'fleet_controls'
 
 module GameRoomRTS
   # No client-side authority. Exploring or opening a menu only reads the
   # seat's view. Each action is rebuilt from the current selection before
   # sending; a closed or outdated menu cannot order somebody else's unit.
   class Controls
-    attr_reader :sector
+    include FleetControls
+    attr_reader :sector,:confirmed_orders
     attr_accessor :aim, :object
     # clientgame.units(sort=True) orders by the original short title's
     # message numbers and unit number, not translated/internal identifiers.
@@ -20,9 +22,9 @@ module GameRoomRTS
       boat:[4358],destroyer:[4359],battleship:[4360],submarine:[4361],dark_archer:[4283],zombie:[4295],
       skeleton:[4296],stone_golem:[9000]
     }.transform_values(&:freeze).freeze
-    ORDER_INDEX={move:1,position:1,advance:1,waypoint:1,patrol:2,work:3,embark:3,load:3,load_all:3,unload:3,
-      cast:4,build:5,repair:6,resume_build:6,train_once:7,research:8,upgrade:9,auto_gather:9.4,
-      auto_repair:9.5,mode_offensive:10,mode_defensive:10,cancel_training:10,cancel_job:10,
+    ORDER_INDEX={move:1,position:1,advance:1,waypoint:1,patrol:2,work:3,embark:3,load:3,load_all:3,unload_here:3,unload:3,deliver:3,
+      deck_mode:3.1,deck_crew:3.2,deck_assign:3.2,cast:4,deck_cast:4.1,build:5,repair:6,resume_build:6,train_once:7,research:8,pause_research:8.1,resume_research:8.1,refit:9,upgrade:9,auto_gather:9.4,
+      auto_repair:9.5,pause_upgrade:9.1,resume_upgrade:9.1,mode_offensive:10,mode_defensive:10,cancel_training:10,cancel_job:10,
       rally:11,stop:12,train:13,stop_training:13,repair_all:13}.freeze
     def initialize(seat)
       @seat = seat
@@ -234,15 +236,18 @@ module GameRoomRTS
           (merged[[cmd,arg]] ||= []).concat(recipients)
         end
       end
+      append_deck_mode(merged,rows)
       merged.map { |(cmd,arg),recipients| [cmd,arg,recipients.uniq] }.
         each_with_index.sort_by { |(op,_,_),i| [ORDER_INDEX.fetch(op,9.8),i] }.map!(&:first)
     end
 
     private def unit_actions(rows,tech,place,context)
       ids = rows.map(&:first)
-      options = []
+      options = fleet_orders(rows,tech,context)
       return [[:cancel_job,:construction,ids]] if rows.first[4]
-      return [[:cancel_job,:upgrade,ids]] if rows.first[5]&.first==:upgrade
+      if rows.first[5]&.first==:upgrade
+        return (World::BUILDINGS.key?(rows.first[1]) ? [[:pause_upgrade,nil,ids]] : [])+[[:cancel_job,:upgrade,ids]]
+      end
       obj=@object && @object[0]==@sector ? @object[1] : nil
       flags=[@seat.automation_flags(ids.first)].compact if @seat.respond_to?(:automation_flags)
       if rows.all? { |u| World::TROOPS.key?(u[1]) }
@@ -279,7 +284,7 @@ module GameRoomRTS
             options << [:tend,@sector,ids] unless rows.all? { |r| r[5]==[:tend,@sector] }
             (context[:build] ||= @seat.build_choices(@sector)).each do |kind|
               next unless @seat.tree.list(rows.first[1],'can_build').include?(kind)
-              if %i[wall gate].include?(kind)
+              if %i[earthwork wall gate].include?(kind)
                 Array(place[:wall_exits]).each { |dst| options << [:build,[kind,@sector,dst],ids] }
               else
                 options << [:build,obj && obj[0]==:plot ? [kind,@sector,obj[1]] : [kind,@sector],ids]
@@ -319,7 +324,11 @@ module GameRoomRTS
       elsif rows.size == 1
         id,kind = rows.first
         factory=@seat.respond_to?(:order_factory) ? @seat.order_factory(id) : @seat.factory(id)
-        options<<[:cancel_job,:research,ids] if factory && factory[:cancel_research]
+        if factory && factory[:paused_upgrade]
+          options<<[:resume_upgrade,nil,ids] unless factory[:upgrade_resuming]
+          options<<[:cancel_job,:upgrade,ids]
+        end
+        options.concat(building_research_orders(id,kind,tech,factory))
         if factory && Training::BUILDINGS.key?(kind)
           options << [:rally,@sector,ids]
           Array(place[:deposits]).each_with_index { |q,i| options<<[:rally,obj && obj[0]==:node && obj[1]==i ? [@sector,i,obj[2]] : [@sector,i],ids] if q.positive? && @seat.tree&.list(kind,'can_train')&.any? { |k| World::WORKERS.include?(k) } }
@@ -331,8 +340,17 @@ module GameRoomRTS
           options << [:stop_training,nil,ids] if factory[:repeat]
           options << [:cancel_training,nil,ids] if !factory[:cancel_research] && (factory[:training] || factory[:queued].to_i>0)
         end
-        research_options(id,kind,tech).each { |t| options << [:research,t,ids] }
       end
+      options.concat(transport_orders(rows,place,context,obj))
+      if !rows.first[5] && !tech[:researching].key?(ids.first) && !(factory && (factory[:repeat] || factory[:training] || factory[:queued].to_i>0))
+        (tech[:upgrades][rows.first[1]] || []).each { |k| options << [:upgrade,k,ids] }
+      end
+      options
+    end
+
+    private def transport_orders(rows,place,context,obj)
+      ids=rows.map(&:first)
+      options=[]
       if rows.one? && (capacity=World::TRANSPORT[rows.first[1]])
         cargo=context[:cargo][ids.first]
         free=capacity-context[:occupied].fetch(ids.first,0)
@@ -345,11 +363,17 @@ module GameRoomRTS
           if obj && obj.first==:own && (passenger=context[:local].find { |r| r[0]==obj[1] }) && World::TROOPS[passenger[1]]&.last==:land && World::VOLUME.fetch(passenger[1])<=free
             options<<[:load,passenger.first,ids]
           end
-          options<<[:unload,@sector,ids] if cargo
         end
-      end
-      if !rows.first[5] && !tech[:researching].key?(ids.first) && !(factory && (factory[:repeat] || factory[:training] || factory[:queued].to_i>0))
-        (tech[:upgrades][rows.first[1]] || []).each { |k| options << [:upgrade,k,ids] }
+        if cargo && World::TROOPS.key?(rows.first[1])
+          options<<[:unload_here,nil,ids]
+          if place[:ground] && (World::TROOPS.fetch(rows.first[1]).last!=:water || !place[:high])
+            options<<[:unload,@sector,ids]
+            options<<[:deliver,@sector,ids]
+          end
+        end
+        # A building releases its own guard locally; the inspected square
+        # is only a destination for mobile transports, never for a tower.
+        options<<[:unload,rows.first[2],ids] if cargo && World::BUILDINGS.key?(rows.first[1])
       end
       options
     end
@@ -392,11 +416,17 @@ module GameRoomRTS
       @groups=current.transform_values(&:dup) if current
     end
     def submit_chunks(command,ids,argument)
+      @confirmed_orders=[]
       return @seat.order_group(command,ids,argument) if @seat.respond_to?(:order_group)
-      return @seat.order(command,ids,argument) if OrderQueue.foundation?(command,argument)
+      if OrderQueue.foundation?(command,argument)
+        result=@seat.order(command,ids,argument)
+        @confirmed_orders=@seat.order_confirmation if result==:ok && @seat.respond_to?(:order_confirmation)
+        return result
+      end
       # Independent moves may be divided for the wire, never silently truncate.
       ids.each_slice(64).with_index do |chunk,i|
         result = @seat.order(command,chunk,command==:formation && i>0 ? [argument.first,1] : argument)
+        @confirmed_orders.concat(@seat.order_confirmation) if result==:ok && @seat.respond_to?(:order_confirmation)
         return result unless result == :ok
       end
       :ok

@@ -9,7 +9,7 @@ module GameRoomRTS
   # Wire sequences are per destination: another player's private reply
   # must not look like a sequence gap to somebody who never received it.
   class Radio
-    DIALECT = 'pg-rts-private-2'
+    DIALECT = 'pg-rts-private-5'
     MAX_PENDING = 32
     # A crowded sector or eight active factories can exceed the single-event
     # budget. Small replies still use one message; orders are never split or
@@ -73,7 +73,9 @@ module GameRoomRTS
         if @authority
           op=body['op']
           next unless REQUESTS.include?(op)
-          data=op == 'order' ? @authority.receive(sender,body['arg']) : @authority.query(sender,op,body['arg'])
+          data=if op=='order'
+            @authority.respond_to?(:order_receipt) ? @authority.order_receipt(sender,body['arg']) : @authority.receive(sender,body['arg'])
+          else @authority.query(sender,op,body['arg']) end
           @audio.subscribe(sender,client,@authority) if op=='hello' && data&.key?('seat')
           send_to(sender,{'request'=>n,'client'=>client,'reply'=>op,'data'=>data})
         else

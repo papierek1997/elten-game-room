@@ -50,6 +50,22 @@ assert(mix.render([[0,:melee]],tick:13,listener:0).first.last.between?(1039,1041
 bank.close
 assert(handles.values.all?(&:closed))
 
+# Notices duck already playing and newly started effects, then restore them
+# on the ordinary warm-up tick even when no files need loading.
+now=0.0
+duck=GameRoomRTS::Bank.new(host,ids:[1200,1100],clock:->{now})
+duck.warm(2)
+duck.play(1200,0,0.8)
+duck.protect_notice
+assert_in_delta.call(handles.fetch('soundrts_1200').volume,0.16)
+duck.play(1100,0,0.5)
+assert_in_delta.call(handles.fetch('soundrts_1100').volume,0.1)
+now=2.1
+duck.warm(0)
+assert_in_delta.call(handles.fetch('soundrts_1200').volume,0.8)
+assert_in_delta.call(handles.fetch('soundrts_1100').volume,0.5)
+duck.close
+
 # A real shift at a mine: the distant player and a spectator never hear it.
 land = GameRoomRTS::Terrain.new(7,1,types:[:plain]*7,passages:(0...6).map { |s| [s,s+1] })
 w = GameRoomRTS::World.new(map:land,starts:[0,6],deposits:{0=>[40,0]})
