@@ -46,6 +46,20 @@ client; old tasks, channel closures and repeated invitations must not disrupt
 the new connection. Reconnect restores ping registration and channel settings
 without requiring Enter.
 
+Axel Pong prepares its reliable sender before an exchange with another player.
+Successive returns wake the same native task rather than creating a thread on
+the contact frame. It occupies at most one ordinary task slot in steady play,
+releases it after 12 idle seconds or on close, and obeys the same delivery,
+FIFO and reconnect rules. The sender does not drive physics or audio.
+Regression: `test/games/axel_pong/rally_work_test.rb`.
+
+Only a completed ordinary Pong hit is also sent on the fast position transport,
+directly to the same peers. It is an extra copy, not a predicted bounce. The
+receiver can present the next in-order hit once, with the usual seat and turn
+checks; the matching reliable message must still arrive. A lost, late or
+out-of-order datagram leaves normal delivery intact. Goals, scores and other
+games do not take this shortcut. See `test/realtime/express_return_test.rb`.
+
 Current session capacity is not a bound on historical account names. Invitation
 retry/order metadata follows the current Power Games roster. Sequence watermarks
 must instead survive departure and return within an epoch: a delayed authenticated
