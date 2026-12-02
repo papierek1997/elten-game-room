@@ -531,11 +531,7 @@ class GameRoomLiveSessionStore
     ledger = control_ledger(id)
     return false unless ledger.complete
     return false if same_user?(ledger.current_owner, native.owner.user)
-    latest = latest_game_start_record(id)
-    game_id = latest&.packet&.dig("data", "session_id").to_i
-    initial = latest&.packet&.dig('data', 'players').to_a
-    publish_control(id, game_id, {}, players: initial.empty? ? nil : ledger.players(game_id, initial: initial))
-    true
+    !!publish_control(id, nil, {}, owner_handoff: true)
   end
 
   def set_seat_controller(table_or_id, session_id:, seat:, bot:, control_guard: nil)
@@ -559,13 +555,23 @@ class GameRoomLiveSessionStore
     publish_control(id, session_id, {}, replacement: [player, replacement], control_guard: control_guard) != false
   end
 
-  def publish_control(table_id, session_id, controllers, checkpoint_from: nil, players: nil, replacement: nil, control_guard: nil)
+  def publish_control(table_id, session_id, controllers, checkpoint_from: nil, players: nil, replacement: nil, control_guard: nil, owner_handoff: false)
     begin_room_io(table_id)
     lock = @mutex.synchronize { room_state(table_id).control_lock ||= Mutex.new }
     lock.synchronize do
       native = active_session(table_id)
+      return false if owner_handoff && !native&.owner?
       raise ArgumentError, "Only the table master may update controllers" unless native&.owner?
       ledger = control_ledger(table_id)
+      if owner_handoff
+        # Another reader may have confirmed this owner and installed a
+        # substitute while we waited. Never publish its predecessor's roster.
+        return false unless ledger.complete && !same_user?(ledger.current_owner, native.owner.user)
+        start = latest_game_start_record(table_id)&.packet&.fetch('data')
+        session_id = start&.fetch('session_id')
+        initial = start&.fetch('players').to_a
+        players = ledger.players(session_id, initial: initial) unless initial.empty?
+      end
       raise GameRoomNetworkErrors::GamePaused, "Incomplete control history" unless ledger.complete
       if replacement
         control_guard&.call
