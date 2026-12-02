@@ -12814,6 +12814,10 @@ msgstr "Corregir la jugada; restar 5 puntos"
 msgid "Correct this card's result"
 msgstr "Corregir el resultado de esta carta"
 
+#: lib/mania_pisania/survival_rankings_screen.rb:48
+msgid "Correct words"
+msgstr "Palabras correctas"
+
 #: games/duck_racing_support/challenge_presentation.rb:380
 msgid "Correct!"
 msgstr "¡Bien!"
@@ -40370,6 +40374,12 @@ msgid "You swapped your hand with your pile. You now have %{count} card in hand.
 msgid_plural "You swapped your hand with your pile. You now have %{count} cards in hand."
 msgstr[0] ""
 msgstr[1] ""
+
+#: lib/mania_pisania/client.rb:451
+msgid "You typed %{count} correct word. Publish your new Survival record?"
+msgid_plural "You typed %{count} correct words. Publish your new Survival record?"
+msgstr[0] "Has escrito correctamente %{count} palabra. ¿Quieres publicar tu nuevo récord de Supervivencia?"
+msgstr[1] "Has escrito correctamente %{count} palabras. ¿Quieres publicar tu nuevo récord de Supervivencia?"
 
 #: games/generated/rulebooks/duck_racing.rb:50
 msgid "You use your current race die, including any card affecting it. The highest roll wins. Each opponent pays the winner the difference between their rolls in feathers."

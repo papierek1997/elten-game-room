@@ -45,7 +45,7 @@ module GameRoomTyping
         @store.ranking(difficulty, token: token)
       end
       return unless rows && @store.available_to?
-      table = TableBox.new([_('Place'), _('Player'), _('Score')], rows,
+      table = TableBox.new([_('Place'), _('Player'), _('Correct words')], rows,
         header: _('%{difficulty}: %{ranking}') % {difficulty: label, ranking: _('Survival leaderboards')},
         quiet: true, empty_label: _('No published results'))
       close_button = Button.new(_('Close'))

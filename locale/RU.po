@@ -12972,6 +12972,10 @@ msgstr "Исправьте ход; вычесть 5 очков"
 msgid "Correct this card's result"
 msgstr "Исправить результат этой карточки"
 
+#: lib/mania_pisania/survival_rankings_screen.rb:48
+msgid "Correct words"
+msgstr "Правильные слова"
+
 #: games/duck_racing_support/challenge_presentation.rb:380
 msgid "Correct!"
 msgstr "Верно!"
@@ -40769,6 +40773,13 @@ msgid_plural "You swapped your hand with your pile. You now have %{count} cards 
 msgstr[0] "Вы обменяли карты на руке со своей стопкой. Теперь у вас %{count} карта."
 msgstr[1] "Вы обменяли карты на руке со своей стопкой. Теперь у вас %{count} карты."
 msgstr[2] "Вы обменяли карты на руке со своей стопкой. Теперь у вас %{count} карт."
+
+#: lib/mania_pisania/client.rb:451
+msgid "You typed %{count} correct word. Publish your new Survival record?"
+msgid_plural "You typed %{count} correct words. Publish your new Survival record?"
+msgstr[0] "Вы правильно набрали %{count} слово. Опубликовать новый рекорд в Выживании?"
+msgstr[1] "Вы правильно набрали %{count} слова. Опубликовать новый рекорд в Выживании?"
+msgstr[2] "Вы правильно набрали %{count} слов. Опубликовать новый рекорд в Выживании?"
 
 #: games/generated/rulebooks/duck_racing.rb:50
 msgid "You use your current race die, including any card affecting it. The highest roll wins. Each opponent pays the winner the difference between their rolls in feathers."

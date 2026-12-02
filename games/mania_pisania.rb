@@ -416,8 +416,8 @@ module GameRoomGames
       return unless owner.is_a?(String) && !owner.empty? && GameRoomParticipants.human?(owner)
       key = owner.downcase
       bests = state[:survival_bests] ||= {}
-      score = (100 * Scoring.points(result, 'survival', version: Scoring::ACCURACY_ADJUSTED)).round
-      bests[key] = score if score > bests.fetch(key, 0)
+      words = result.fetch('words')
+      bests[key] = words if words > bests.fetch(key, 0)
     end
 
     def player_result_text(player, result, state)

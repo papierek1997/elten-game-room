@@ -430,15 +430,15 @@ module GameRoomTyping
       return @ranking_done = true unless candidate
       @ranking_store ||= SurvivalRankings::Store.new(@program, server_tables: @server_tables) if @server_tables&.available?
       return unless @ranking_store&.available_to?(viewer)
-      difficulty, score = candidate
+      difficulty, words = candidate
       offers = SurvivalRankings.pending_offers(viewer)
-      unless offers[difficulty] == score
+      unless offers[difficulty] == words
         @ranking_done = true
         improved = EltenAPI::Tasks.run(title: _('Checking your Survival record'), cancellable: true, show_after: 2) do |_progress, token|
-          @ranking_store.record(difficulty, score, token: token)
+          @ranking_store.record(difficulty, words, token: token)
         end
         return unless improved && @ranking_store.available_to?(viewer)
-        offers[difficulty] = score
+        offers[difficulty] = words
       end
       return if @closed
       if covered?
@@ -448,18 +448,18 @@ module GameRoomTyping
       end
       @ranking_done = true
       offers.delete(difficulty)
-      message = _('New personal Survival record of %{score} points. Publish it on the leaderboard?') %
-        {score: SurvivalRankings.score_text(score)}
-      publish_survival_record(difficulty, score) if confirm(message) && !@closed && @ranking_store.available_to?(viewer)
+      message = n_('You typed %{count} correct word. Publish your new Survival record?',
+        'You typed %{count} correct words. Publish your new Survival record?', words) % {count: words}
+      publish_survival_record(difficulty, words) if confirm(message) && !@closed && @ranking_store.available_to?(viewer)
     rescue EltenAPI::Tasks::Cancelled
       nil
     rescue SurvivalRankings::Unavailable, EltenLink::Error => error
       Log.warning("Survival personal record: #{error.class}") if defined?(Log)
     end
 
-    def publish_survival_record(difficulty, score)
+    def publish_survival_record(difficulty, words)
       result = EltenAPI::Tasks.run(title: _('Publishing result'), cancellable: true, show_after: 2) do |_progress, token|
-        @ranking_store.publish(difficulty, score, token: token)
+        @ranking_store.publish(difficulty, words, token: token)
       end
       alert(_('Result published.')) if result == :published
     rescue EltenAPI::Tasks::Cancelled

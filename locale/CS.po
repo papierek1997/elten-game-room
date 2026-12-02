@@ -12885,6 +12885,10 @@ msgstr "Opravit tah; odečíst 5 bodů"
 msgid "Correct this card's result"
 msgstr "Opravte výsledek této karty"
 
+#: lib/mania_pisania/survival_rankings_screen.rb:48
+msgid "Correct words"
+msgstr "Správně napsaná slova"
+
 #: games/duck_racing_support/challenge_presentation.rb:380
 msgid "Correct!"
 msgstr "Správně!"
@@ -40460,6 +40464,13 @@ msgid_plural "You swapped your hand with your pile. You now have %{count} cards 
 msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
+
+#: lib/mania_pisania/client.rb:451
+msgid "You typed %{count} correct word. Publish your new Survival record?"
+msgid_plural "You typed %{count} correct words. Publish your new Survival record?"
+msgstr[0] "Tvůj nový rekord v Přežití je %{count} správně napsané slovo. Chceš ho zveřejnit v žebříčku?"
+msgstr[1] "Tvůj nový rekord v Přežití je %{count} správně napsaná slova. Chceš ho zveřejnit v žebříčku?"
+msgstr[2] "Tvůj nový rekord v Přežití je %{count} správně napsaných slov. Chceš ho zveřejnit v žebříčku?"
 
 #: games/generated/rulebooks/duck_racing.rb:50
 msgid "You use your current race die, including any card affecting it. The highest roll wins. Each opponent pays the winner the difference between their rolls in feathers."
