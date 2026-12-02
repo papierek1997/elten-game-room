@@ -3,7 +3,7 @@ require_relative '../support/realtime_event_channel'
 work,sends = ChannelWork.new,ChannelWork.new
 members = %w[Alice Bob Observer]
 channel = GameRoomRealtime::EventChannel.new(program:ChannelProgram.new('Alice'),match:'private',owner:'Alice',viewer:'Alice',
-  clock: -> { 0.0 },members: -> { members },work:work,event_work:sends)
+  clock: -> { 0.0 },members: -> { members },work:work,event_work:sends,express_action:'hit')
 channel.enable_events('rts-private-1',membership_sequences:true)
 4.times { channel.tick; work.finish if work.busy? }
 session=channel.instance_variable_get(:@session)
@@ -38,5 +38,11 @@ deliver.call(41,1)
 deliver.call(40,9)
 deliver.call(41,2)
 assert_equal([1,2],channel.take_events.map { |_u,p| p['n'] })
+channel.enable_events('rts-private-1',routing: :peers,membership_sequences:false)
+sent_before=session.sent.length
+assert(channel.send_event(pack.call(3),only:'Bob',express:true))
+sends.finish; channel.tick
+assert_equal(['Bob'],session.reliable_sent.last.last)
+assert_equal(sent_before,session.sent.length,'An addressed event must never be broadcast as a fast copy')
 channel.close
 puts 'Realtime: addressed snapshots and events, vanished recipients and independent deliveries passed.'

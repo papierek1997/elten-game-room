@@ -6,7 +6,7 @@ require_relative 'pong_client'
 # server, profiles, UI injection, or swallowed/dropped reliable packets.
 class PongRelayFixture
   attr_reader :h, :sessions, :workers, :transmissions
-  attr_accessor :one_way, :rpc_delay
+  attr_accessor :one_way, :rpc_delay, :express_delay
 
   class Work
     def initialize(rig); @rig = rig; end
@@ -47,7 +47,8 @@ class PongRelayFixture
     end
   end
 
-  def initialize(players: %w[Alice Bob Carol Dave], teams: [0, 0, 1, 1], one_way: 0.04, rpc_delay: 0.12, options: {})
+  def initialize(players: %w[Alice Bob Carol Dave], teams: [0, 0, 1, 1], one_way: 0.04, rpc_delay: 0.12,
+    options: {}, express_players: [])
     @h = PongHarness.new(players: players, viewers: (['Alice'] + players.reject { |name| GameRoomParticipants.bot?(name) }).uniq,
       options: {'team_size' => players.length == 4 ? 2 : 1, 'team_seats' => teams}.merge(options))
     @one_way, @rpc_delay = one_way, rpc_delay
@@ -59,7 +60,8 @@ class PongRelayFixture
       factory = -> { Work.new(self).tap { |worker| @workers << worker } }
       channel = GameRoomRealtime::EventChannel.new(program: ChannelProgram.new(name),
         match: client.instance_variable_get(:@match), owner: 'Alice', viewer: name,
-        clock: -> { h.now }, members: -> { names }, work_factory: factory, event_work_factory: factory)
+        clock: -> { h.now }, members: -> { names }, work_factory: factory, event_work_factory: factory,
+        express_action: express_players.include?(name) ? 'hit' : nil)
       client.instance_variable_set(:@channel, channel)
       client.before_wait(h.replay, name)
       channel.instance_variable_set(:@endpoint, ChannelEndpoint.new(name))
@@ -69,10 +71,13 @@ class PongRelayFixture
   end
 
   def transmit(session, data, targets, delivery)
-    packet = JSON.parse(data)
+    prefix = GameRoomRealtime::EventChannel::EXPRESS_PREFIX
+    express = !delivery && data.start_with?(prefix)
+    packet = JSON.parse(express ? data.delete_prefix(prefix) : data)
     @transmissions << {at: h.now, sender: session.viewer, targets: targets.map(&:user), packet: packet} if delivery
     targets.each do |target|
-      delay = one_way.respond_to?(:call) ? one_way.call(session.viewer, target.user, packet) : one_way
+      path = express && express_delay ? express_delay : one_way
+      delay = path.respond_to?(:call) ? path.call(session.viewer, target.user, packet) : path
       if delay == :drop
         raise 'fixture cannot silently drop a reliable action' if delivery
         next
