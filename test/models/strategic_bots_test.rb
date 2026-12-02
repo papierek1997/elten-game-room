@@ -175,8 +175,8 @@ history = []
 repository = GameRoomSimulation::Repository.new(players)
 play_event = { "id" => 1, "actor" => players[1], "action" => "play", "value" => "04C|normal" }
 draw_event = { "id" => 2, "actor" => players[1], "action" => "draw", "value" => "" }
-assert(ninety.send(:apply_play, production, play_event, players[1], repository, history), "production Ninety-nine rejected the preview play")
-assert(ninety.send(:apply_draw, production, draw_event, players[1], repository, history), "production Ninety-nine rejected the preview draw")
+assert(ninety.send(:apply_rule_event, production, play_event, players[1], repository.event_id(play_event), history, nil), "production Ninety-nine rejected the preview play")
+assert(ninety.send(:apply_rule_event, production, draw_event, players[1], repository.event_id(draw_event), history, nil), "production Ninety-nine rejected the preview draw")
 [:total, :direction, :phase, :current_player, :tokens, :eliminated, :hands, :draw_pile, :discard].each do |field|
   assert(preview[field] == production[field], "Ninety-nine planning drifted from production for #{field}")
 end

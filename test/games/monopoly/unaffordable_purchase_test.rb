@@ -29,7 +29,7 @@ end
     selection = game.automatic_action(replay, "Bob", context: context)
     assert(selection == { "kind" => "command", "action" => "decline" }, "Automatic refusal changes the event format")
     status, plan = game.action_for(selection, replay, "Bob", context: context)
-    assert(status == :ok && plan.events.first.value == "1000", "Automatic refusal is not a normal valid action")
+    assert(status == :ok && plan.events.first.value == (auction ? '1000|timed' : '1000'), 'Automatic refusal lost its timestamp or timed auction marker')
     event = { "id" => 3, "action" => plan.events.first.action, "value" => plan.events.first.value }
     history = []
     assert(!game.send(:apply_decline, state, event, "Alice", repo, history), "Wrong buyer may decline")

@@ -900,6 +900,14 @@ module GameRoomChangelog
         "In Quiz, T names the player choosing the category for the current round. In Categories, if the final judge leaves after the target score has been reached, the game announces the result instead of promising another round.",
         "After changing the interface language, card names, team names and table options now use the new language without restarting Power Games."
       ].freeze
+    ).freeze,
+    Entry.new(
+      version: "2.0.6.15",
+      build: 278,
+      changes: [
+        "In online Axel Pong matches, the ball is less likely to freeze briefly after your opponent returns it.",
+        "When creating a round-robin tournament, the suggested participant limit now takes the number of players per match into account. You can still set your own limit."
+      ].freeze
     ).freeze
   ].freeze
 

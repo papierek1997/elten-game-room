@@ -48,7 +48,7 @@ state.merge!(phase: :playing, current_player: "Alice", total: 30,
   hands: {"Alice"=>%w[03C 04C 05C],"Bob"=>%w[06D 07D 08D]}, tokens: {"Alice"=>9,"Bob"=>0})
 event = {"id"=>20,"actor"=>"Alice","action"=>"play","value"=>"03C|normal"}
 history = []
-assert(game.send(:apply_play, state, event, "Alice", repo, history), "99 move")
+assert(game.send(:apply_play, state, event, "Alice", repo.event_id(event), history), "99 move")
 replay = GameRoomGames::Replay.new(players: players, current_player: state[:current_player], winner: state[:winner],
   draw: false, state: state, accepted_events: [event], history: history)
 assert(replay.finished?, "99 did not finish")

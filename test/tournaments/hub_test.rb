@@ -15,7 +15,7 @@ workspace.define_singleton_method(:mode_label) { 'Shared tournaments' }
 reads = 0
 workspace.define_singleton_method(:load) do
   reads += 1
-  {'announcements' => [], 'diagnostics' => {}}
+  {'announcements' => [], 'members' => [], 'diagnostics' => {}}
 end
 %i[join withdraw set_partner partnership_action edit_tournament delete_tournament].each { |name| workspace.define_singleton_method(name) { |*_| raise 'Unexpected server mutation' } }
 args = T.args(program: program).merge(workspace_factory: -> { workspace })

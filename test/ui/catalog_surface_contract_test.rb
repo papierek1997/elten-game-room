@@ -90,8 +90,7 @@ end
 
 cases.each do |item|
   game = catalog.build(item.fetch('game'))
-  env = GameRoomTest::PrivateSimulation.new_game(game: game, players: item.fetch('players'),
-    options: item.fetch('options'), seed: item.fetch('seed'))
+  env = GameRoomTest::PrivateSimulation.from_contract(game: game, item: item)
   # Every accepted prefix covers deals, choices, ordinary updates and any
   # completion in the corpus, for players and for an unrelated spectator.
   item.fetch('events').length.succ.times do |length|

@@ -82,9 +82,10 @@ check(GameRoomRouletteBets.definitions("european").find { |item| item[:key] == b
   "Roulette bot defaulted to an arbitrary high-risk number")
 replay.state[:round] = 2
 replay.state[:chips]["Bob"] += 400
-bet = choice(game, replay, "Alice")["bet"]
-check(GameRoomRouletteBets.definitions("european").find { |item| item[:key] == bet }[:odds] == 35,
-  "Roulette bot did not take a calculated risk on the last spin")
+last = choice(game, replay, "Alice")
+bet = GameRoomRouletteBets.definitions("european").find { |item| item[:key] == last["bet"] }
+check(last["action"] == "bet" && last["amount"] == 201 && bet && bet[:odds] == 1 && bet[:numbers].size == 18,
+  "Roulette bot did not cover 18 winning pockets with the smallest stake that overtakes Bob")
 replay = game.replay(dice_session(game, round_limit: 1), [], repo)
 replay.state[:chips]["Alice"] += 400
 check(choice(game, replay, "Alice")["action"] == "ready", "Roulette bot risked an unassailable public lead")

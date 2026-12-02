@@ -30,7 +30,7 @@ end
 # Load the actual application accessors, not a copied cache implementation.
 path = File.expand_path('../../../__app.rb', __dir__)
 source = File.read(path, encoding: 'UTF-8')
-%w[darts_preferences remember_darts_unlock show_darts_settings].each do |name|
+%w[darts_preferences remember_darts_unlock show_darts_settings save_personal_game_settings].each do |name|
   fragment = source[/^  def #{name}(?:\([^\n]*\))?\r?\n.*?^  end\b/m]
   raise "Application method boundary missing: #{name}" unless fragment
   DartsAccountPreferencesProgram.class_eval(fragment, path)

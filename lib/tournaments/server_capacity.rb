@@ -62,6 +62,22 @@ module GameRoomTournaments
       raise Publication::Invalid, problem if problem
     end
 
+    # The initial round-robin form uses all combinations, with no return legs.
+    # Suggest a publishable field without changing an organizer's explicit limit.
+    def default_participant_limit(game:, options:, seats:)
+      unit = game.team_size(options, player_count: seats) == 2 ? 2 : 1
+      16.step(seats, -unit) do |people|
+        begin
+          LeaguePlan.match_count(participant_count: people / unit, players_per_match: seats / unit,
+            pairing: 'all_combinations', rematch: false, limit: MAX_MATCHES)
+          return people
+        rescue LeaguePlan::Invalid => error
+          raise unless error.code == :too_many_matches
+        end
+      end
+      seats
+    end
+
     def validate_match_size!(registry:, game_id:, settings:)
       game = registry.build(game_id)
       unless game && supported_player_counts(game: game, options: settings.fetch('game_options')).include?(settings.fetch('players_per_match'))

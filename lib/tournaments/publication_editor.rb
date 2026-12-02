@@ -165,7 +165,8 @@ module GameRoomTournaments
     # do save i nie nadaje uprawnień. Tożsamość nadal przydziela PublicService.
     def preflight(rules, opens, closes)
       Publication.from_draft(draft: @draft, registry: @registry, publication_key: 'preflight-only-not-persisted',
-        rules: rules, registration_opens_at: opens, registration_closes_at: closes, timezone: @timezone)
+        rules: rules, registration_opens_at: opens, registration_closes_at: closes, timezone: @timezone,
+        registration_policy: Publication::REGISTRATION_POLICY)
       true
     rescue Publication::Invalid => error
       message = case error.code

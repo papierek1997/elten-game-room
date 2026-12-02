@@ -46,7 +46,8 @@ cases = []
 %w[holdem draw].each do |variant|
   game = GameRoomGames::Poker.new
   state = game.send(:initial_state, %w[Alice Bob], game.normalize_options('variant' => variant))
-  state.update(phase: :betting, current_player: 'Alice', current_bet: 20, min_raise: 10,
+  hands = variant == 'holdem' ? [%w[AS KS], %w[AD KD]] : [%w[AS KS TS 5H 4H], %w[AD KD 9S 7H 2C]]
+  state.update(phase: :betting, current_player: 'Alice', hands: %w[Alice Bob].zip(hands).to_h, current_bet: 20, min_raise: 10,
     street_bets: {'Alice' => 0, 'Bob' => 20}, contributions: {'Alice' => 0, 'Bob' => 20})
   cases << ["Poker #{variant}", game.custom_game_shortcuts(replay_for(state), 'Alice').find { |item| item.key == 'r' }]
 end

@@ -47,7 +47,7 @@ def assert_projection(game, env)
   expected = replay.accepted_events.map do |event|
     roster = GameRoomParticipantReplay.roster_at(env.session, env.repository.event_id(event))
     mapping = roster.each_with_index.to_h { |player, i| [player.downcase, replay.players[i]] }
-    event.merge('__replay_actor' => mapping.fetch(event['actor'].downcase), 'actor' => mapping.fetch(event['actor'].downcase),
+    event.merge('__original_replay_actor' => event.fetch('actor'), '__replay_actor' => mapping.fetch(event['actor'].downcase), 'actor' => mapping.fetch(event['actor'].downcase),
       'value' => game.restored_event_value(event, mapping))
   end
   assert(analysis == expected, 'analysis does not use each event-time seat roster')

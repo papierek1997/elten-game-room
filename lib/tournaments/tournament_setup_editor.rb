@@ -90,7 +90,8 @@ module GameRoomTournaments
       @knockout_target=EditBox.new(text(_("Wins required in knockout rounds")),text:(settings['knockout_wins_to'] || 2).to_s,quiet:true)
       @final_target=EditBox.new(text(_("Wins required in the final")),text:(settings['final_wins_to'] || 2).to_s,quiet:true)
       [@knockout_rematch,@final_rematch].each{|mode|mode.on(:move){interaction{update_group_fields}}}
-      @count = EditBox.new(text(_("Participant limit (maximum 128)")), text: '16', quiet: true)
+      @suggested_limit = '16'
+      @count = EditBox.new(text(_("Participant limit (maximum 128)")), text: @suggested_limit, quiet: true)
       @seat_counts = (2..8).to_a
       @seats = ListBox.new(@seat_counts.map(&:to_s), header: text(_("Players per match")), index: 0, quiet: true)
       @pairing = ListBox.new([text(_("All possible compositions")), text(_("Rotating compositions; equal appearances"))],
@@ -154,6 +155,11 @@ module GameRoomTournaments
     def update_pairing_field
       count = @seat_counts[@seats.index]
       count && count > 2 ? @form.show(@pairing) : @form.hide(@pairing)
+      return unless count && @server_limits && !@initial_publication && @format.index == 0 && @pairing.index == 0
+      return unless @count.text == @suggested_limit # Preserve an organizer's own limit.
+      game = selected_game
+      suggestion = ServerCapacity.default_participant_limit(game: game, options: options_for(game), seats: count).to_s
+      @count.set_text(@suggested_limit = suggestion) unless suggestion == @suggested_limit
     end
     def publish_configuration(attributes)
       if @submitted
