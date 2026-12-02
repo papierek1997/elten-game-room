@@ -69,31 +69,7 @@ module GameRoomRTS
       when :conversion
         convert_entity(victim,seat)
       when :recall
-        return :no_target if caster.sector==target
-        nearby=[]
-        around_point(target,point,radius) do |s,dist|
-          @sites[s].each_value { |u| nearby<<u if dist.call(u.plot)<=radius**2 }
-        end
-        moved=false; landing={}
-        nearby.each do |u|
-          next unless u.seat==seat && !u.equal?(caster) && World::TROOPS.key?(u.kind)
-          med=World::TROOPS[u.kind].last
-          where=caster.sector
-          unless map.occupiable?(where,med)
-            where=map.adjacent(where).find { |s| map.occupiable?(s,med) } if med==:water
-            next unless where && map.occupiable?(where,med)
-          end
-          # Each recalled unit needs a free place in the receiving square.
-          # Build the layer's landing grid once, not once per soldier.
-          spots=landing[[where,med]] ||= free_landings(where,med)
-          at=spots.shift
-          next unless at
-          reposition(u,where)
-          u.plot=at
-          set_order(u,nil)
-          moved=true
-        end
-        return :no_target unless moved
+        return :no_target unless recall_troops(caster, seat, target, point, radius)
       when :raise_dead,:resurrection
         return :sector unless d.zero?
         candidates=[]
@@ -124,6 +100,34 @@ module GameRoomRTS
       notice(seat,:spell,target,spell)
       :ok
     end
+    def recall_troops(caster, seat, target, point, radius)
+      return false if caster.sector==target
+      nearby=[]
+      around_point(target,point,radius) do |s,dist|
+        @sites[s].each_value { |u| nearby<<u if dist.call(u.plot)<=radius**2 }
+      end
+      moved=false; landing={}
+      nearby.each do |u|
+        next unless u.seat==seat && !u.equal?(caster) && World::TROOPS.key?(u.kind)
+        med=World::TROOPS[u.kind].last
+        where=caster.sector
+        unless map.occupiable?(where,med)
+          where=map.adjacent(where).find { |s| map.occupiable?(s,med) } if med==:water
+          next unless where && map.occupiable?(where,med)
+        end
+        # Each recalled unit needs a free place in the receiving square.
+        # Build the layer's landing grid once, not once per soldier.
+        spots=landing[[where,med]] ||= free_landings(where,med)
+        at=spots.shift
+        next unless at
+        reposition(u,where)
+        u.plot=at
+        set_order(u,nil)
+        moved=true
+      end
+      moved
+    end
+
     def approach_spell(caster,spell,target,detail,object,point,travelling)
       seat=caster.seat
       range=metres(@tree.property(Development::ABILITY.fetch(spell),'effect_range',6))

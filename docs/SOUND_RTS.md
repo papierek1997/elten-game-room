@@ -14,6 +14,10 @@ upgrades, and the fleet/fire rules described below. Keep all test participants
 on the same revision; it uses private battle dialect 5 and journal format 4.
 It is a source-branch test build, not a new official Power Games release.
 
+An online table has at most eight playing seats, humans and bots combined.
+Maps with more starting positions use the same eight-seat limit in the
+creator and on the host. This does not remove neutral factions from a map.
+
 For joint playtesting, cover these paths:
 
 - Add bots with different difficulties and change one before starting.
@@ -35,9 +39,9 @@ Known presentation follow-ups: the opening sector introduction can be missing;
 the final defeat message still suggests observing after the whole battle ends;
 and the homogeneous infantry selection label needs separate wording from a
 mixed foot army. The standard no-settlement-building defeat rule is unchanged.
-The general quality gate has existing findings; do not regenerate its baseline
-to hide them. The changes are also checked against the branch's pre-change
-sources, independently of that older baseline.
+The general quality check uses the unchanged repository baseline. The
+commander's scouting decisions use the same seeded shuffle in Ruby and
+in ELTEN, including after a host handoff.
 
 For the current feature-by-feature comparison, including player controls and remaining differences, see [SoundRTS parity](SOUND_RTS_PARITY.md). Dated checkpoints below describe the build tested at the time.
 

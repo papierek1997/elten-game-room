@@ -120,35 +120,7 @@ module GameRoomRTS
         end
         [s, values.dup]
       end
-      @entities = {}
-      @order_queues={}
-      @imperative_orders={}
-      @owned = Array.new(@seats) { {} }
-      @eliminated = Array.new(@seats,false)
-      @observing = Array.new(@seats,false)
-      @number_pools=Array.new(@seats) { {} }
-      @roster_versions = Array.new(@seats,0)
-      @roster_indexes = Array.new(@seats)
-      @depots = Array.new(@seats) { {} }
-      @standing = Array.new(@seats) { Hash.new(0) }
-      @known = Array.new(@seats) { {} }
-      @labs = Array.new(@seats) { {} }
-      @progress_jobs,@progress_times,@finished_progress={},{},{}
-      @upgrades={}
-      @order_details=Array.new(@seats) { {} }
-      @paused_upgrades,@resume_upgrades={},{}
-      @researching = Array.new(@seats) { {} }
-      @cast_at = Array.new(@seats) { {} }
-      @corpses,@summons,@spell_fields,@healers={},{},[],{}
-      @regenerating={}; @regeneration=TROOPS.keys.to_h { |k| [k,@tree.property(k,'hp_regen',0).to_f] }
-      @field_damage={storm: :meteors,blight: :deadly_fog,exorcism: :exorcism_field}.to_h { |spell,k| [spell,@tree.property(k,'harm_level',1).to_i/7.5] }
-      @landings = Array.new(@seats) { {} } if objective
-      @passengers = {}
-      @vision = @teams.uniq.to_h { |t| [t, Hash.new(0)] }
-      @origins = @teams.uniq.to_h { |t| [t, Hash.new(0)] }
-      @detection=@teams.uniq.to_h { |t| [t,Hash.new(0)] }
-      @explored = @teams.uniq.to_h { |t| [t, {}] }
-      @charted_deposits = @teams.uniq.to_h { |t| [t, {}] }
+      initialize_unit_state(objective)
       @sites = Array.new(map.width * map.height) { {} }
       @free_plots = map.plots.map(&:dup)
       @woods=Array.new(@sites.size,0)
@@ -573,140 +545,12 @@ module GameRoomRTS
       e = @economies[seat]
       return fleet_action(seat,action,list,target) if %i[pause_research resume_research refit cancel_refit deck_mode deck_assign deck_cast].include?(action)
       case action
-      when :train, :train_once, :stop_training, :cancel_training, :rally
-        return :selection unless list.size == 1 && Training::BUILDINGS.key?(list.first.kind) && e.status(list.first.id)
-        id = list[0].id
-        accepted = case action
-        when :train, :train_once
-          return :prerequisite unless trainable?(seat,list[0].kind,target)
-          return e.order_once(id,target) if action==:train_once
-          e.order(id, target)
-        when :stop_training then e.stop(id)
-        when :cancel_training then e.cancel(id)
-        when :rally then (map.sector?(target) || resource_target?(seat,target)) && e.rally(id,target)
-        end
-        return accepted ? :ok : :unavailable
-      when :build
-        return :workers unless list.all? { |u| WORKERS.include?(u.kind) }
-        return :building unless target.is_a?(Array) && target.size.between?(2,3) && BUILDINGS.key?(target[0])
-        kind, square, exit_to = target
-        return :prerequisite unless list.map(&:kind).uniq.all? { |k| @tree.list(k,'can_build').include?(kind) } &&
-          @tree.allows?(seat,kind,@standing,@known,@forbidden)
-        return :sector unless map.sector?(square) && visible?(seat, square) && map.next_step(list[0].sector, square, :land,@teams[seat])
-        return :shore if kind == :shipyard && !map.adjacent(square).any? { |s| map.occupiable?(s, :water) }
-        return :site unless build_site?(square,kind)
-        return :site if target.size==3 && !(exit_structure?(kind) ? free_exits(square).include?(exit_to) : @free_plots[square].include?(exit_to))
-        return :route unless list.all? { |u| map.next_step(u.sector,square,:land,@teams[seat]) }
-        g, w = BUILDINGS.fetch(kind)
-        return :resources unless e.spend(g, w)
-        site=create(seat,kind,square,unfinished:true,exit_to:exit_structure?(kind) ? exit_to : nil,plot:exit_structure?(kind) ? nil : exit_to)
-        list.each { |u| set_order(u,[:build,site.id]) }
-      when :upgrade
-        return :selection unless list.size==1
-        u=list.first
-        return :prerequisite unless upgrade_choices(seat,u.id).include?(target)
-        source=BUILDINGS[u.kind] || Training::UNITS.fetch(u.kind)
-        dest=BUILDINGS[target] || Training::UNITS.fetch(target)
-        return :resources unless e.spend(*TechTree.upgrade_cost(u.kind,target))
-        time=BUILDINGS.key?(target) ? (dest[2]-source[2]) : (dest[3]-source[3])
-        @upgrades[u.id]=[target,@tick+[time,1].max]
-        e.hold_upgrade(u.id,true)
-        start_progress(u.id,:upgrade,@tick,[time,1].max)
-        set_order(u,nil)
-      when :waypoint
-        return :sector unless map.sector?(target)
-        return :selection unless list.all? { |u| TROOPS.key?(u.kind) && (!u.order || %i[move advance].include?(u.order[0])) }
-        changes=list.reject { |u| (u.waypoints&.last || u.order&.[](1) || u.sector)==target }
-        return :sector if changes.empty?
-        return :route_full if changes.any? { |u| u.waypoints && u.waypoints.size>=MAX_WAYPOINTS }
-        return :route unless changes.all? { |u| map.next_step(u.waypoints&.last || u.order&.[](1) || u.sector,target,TROOPS[u.kind][5],@teams[seat]) }
-        changes.each do |u|
-          if u.order
-            (u.waypoints ||= []) << target
-          else
-            set_order(u,[:move,target])
-          end
-        end
-      when :position
-        return :sector unless target.is_a?(Array) && target.length==2 && map.sector?(target[0]) &&
-          target[1].is_a?(Integer) && target[1].between?(0,10200)
-        return :route unless list.all? { |u| (stats=TROOPS[u.kind]) && map.next_step(u.sector,target[0],stats[5],@teams[seat]) }
-        list.each { |u| set_order(u,[:position,target[0],target[1]]) }
-      when :tend
-        return :workers unless list.all? { |u| WORKERS.include?(u.kind) }
-        return :route unless map.sector?(target) && visible?(seat,target) &&
-          list.all? { |u| map.next_step(u.sector,target,:land,@teams[seat]) }
-        list.each { |u| set_order(u,[:tend,target]) }
-      when :auto_gather, :auto_repair
-        return :invalid unless target==true || target==false
-        return :workers unless list.all? { |u| WORKERS.include?(u.kind) }
-        list.each { |u| action==:auto_gather ? u.auto_gather=target : u.auto_repair=target }
-      when :mode_defensive, :mode_offensive
-        return :invalid unless target.nil?
-        return :selection unless list.all? { |u| TROOPS.key?(u.kind) }
-        list.each { |u| u.stance=action==:mode_defensive ? :defensive : :offensive }
-      when :block
-        return :sector unless target.is_a?(Array) && target.size==2 && target.all? { |s| map.sector?(s) } && map.crossing(*target) && visible?(seat,target[0])
-        return :route unless list.all? { |u| TROOPS[u.kind]&.last==:land && @weapons.key?(u.kind) && map.next_step(u.sector,target[0],:land,@teams[seat]) }
-        list.each { |u| set_order(u,[:block,*target]) }
-      when :hold
-        return :selection unless list.all? { |u| @weapons.key?(u.kind) && TROOPS.key?(u.kind) }
-        list.each { |u| set_order(u,[:hold]) }
-      when :focus_fire
-        return :no_target unless target.is_a?(Array) && target.length.between?(2,3) && map.sector?(target[0]) &&
-          visible?(seat,target[0]) && @sites[target[0]].each_value.any? { |v| v.kind==target[1] && (!target[2] || v.id==target[2]) && !allied?(seat,v.seat) && perceived?(seat,v) }
-        return :selection unless list.all? { |u| TROOPS.key?(u.kind) && @weapons.key?(u.kind) &&
-          (TROOPS[target[1]]&.last!=:air || @weapons[u.kind].air) }
-        return :route unless list.all? { |u| attack_destination(u,*target) }
-        list.each { |u| set_order(u,[:focus_fire,*target]) }
-      when :move, :advance, :patrol, :gather
-        return :sector unless map.sector?(target)
-        if action==:patrol
-          return :selection unless list.all? { |u| (stats=TROOPS[u.kind]) && stats[1].positive? }
-          return :sector if list.all? { |u| u.sector==target }
-        end
-        if action == :gather
-          return :workers unless list.all? { |unit| WORKERS.include?(unit.kind) }
-          return :deposit unless visible?(seat, target) && (@stock[target] || []).any?(&:positive?)
-        end
-        return :route unless list.all? { |unit|
-          stats = TROOPS[unit.kind]
-          stats && map.next_step(unit.sector, target, stats[5],@teams[seat])
-        }
-        list.each { |unit| set_order(unit, action==:patrol ? (unit.sector==target ? nil : [action,target,unit.sector]) : [action,target]) }
-      when :work
-        # Choose gold or wood explicitly when both exist in one sector.
-        return :deposit unless resource_target?(seat,target)
-        sq, resource = target
-        return :workers unless list.all? { |u| [:worker,:peon].include?(u.kind) }
-        return :deposit unless visible?(seat, sq) && @stock[sq] && @stock[sq][resource].positive?
-        return :route unless list.all? { |u| map.next_step(u.sector, sq, :land,@teams[seat]) }
-        list.each { |u| set_order(u, [:gather,*target]) }
-      when :resume_build
-        site = @entities[target]
-        return :building unless site&.unfinished && allied?(seat,site.seat) && list.all? { |u| WORKERS.include?(u.kind) && map.next_step(u.sector, site.sector, :land,@teams[seat]) }
-        list.each { |unit| set_order(unit, [:build, site.id]) }
-      when :repair_all
-        return :invalid unless target.nil?
-        return :workers unless list.all? { |u| WORKERS.include?(u.kind) }
-        sites=@owned[seat].each_value.select { |v| damaged_building?(v) }
-        choices=list.map { |u| [u,repair_target(u,sites)] }
-        return :no_repairs if choices.none?(&:last)
-        choices.each { |u,site| set_order(u,[:repair_all,site.id]) if site }
-      when :repair
-        site = @entities[target]
-        return :building unless site && allied?(seat,site.seat) && wounded?(site)
-        return :workers unless list.all? { |u| WORKERS.include?(u.kind) && map.next_step(u.sector,site.sector,:land,@teams[seat]) }
-        list.each { |u| set_order(u,[:repair,site.id]) }
-      when :research
-        job = Development::TECH[target]
-        lab = list.first
-        return :research unless list.size == 1 && job && @tree.list(lab.kind,'can_research').include?(target)
-        return :prerequisite unless @tree.allows?(seat,target,@standing,@known,@forbidden)
-        return :known if @known[seat][target] || @researching[seat].key?(target)
-        accepted=e.research(lab.id,target)
-        return accepted unless accepted==:ok
-        @researching[seat][target] = lab.id
+      when :train, :train_once, :stop_training, :cancel_training, :rally, :build, :upgrade, :research
+        return issue_production_order(seat, action, list, target, e)
+      when :waypoint, :position, :mode_defensive, :mode_offensive, :block, :hold, :focus_fire, :move, :advance, :patrol, :gather
+        return issue_movement_order(seat, action, list, target)
+      when :tend, :auto_gather, :auto_repair, :work, :resume_build, :repair_all, :repair
+        return issue_worker_order(seat, action, list, target)
       when :embark
         ship = @owned[seat][target]
         return :transport unless ship && TRANSPORT.key?(ship.kind) && !ship.unfinished && !ship.aboard
@@ -832,6 +676,342 @@ module GameRoomRTS
     end
 
     private
+
+    def initialize_unit_state(objective)
+      @entities = {}
+      @order_queues={}
+      @imperative_orders={}
+      @owned = Array.new(@seats) { {} }
+      @eliminated = Array.new(@seats,false)
+      @observing = Array.new(@seats,false)
+      @number_pools=Array.new(@seats) { {} }
+      @roster_versions = Array.new(@seats,0)
+      @roster_indexes = Array.new(@seats)
+      @depots = Array.new(@seats) { {} }
+      @standing = Array.new(@seats) { Hash.new(0) }
+      @known = Array.new(@seats) { {} }
+      @labs = Array.new(@seats) { {} }
+      @progress_jobs,@progress_times,@finished_progress={},{},{}
+      @upgrades={}
+      @order_details=Array.new(@seats) { {} }
+      @paused_upgrades,@resume_upgrades={},{}
+      @researching = Array.new(@seats) { {} }
+      @cast_at = Array.new(@seats) { {} }
+      @corpses,@summons,@spell_fields,@healers={},{},[],{}
+      @regenerating={}; @regeneration=TROOPS.keys.to_h { |k| [k,@tree.property(k,'hp_regen',0).to_f] }
+      @field_damage={storm: :meteors,blight: :deadly_fog,exorcism: :exorcism_field}.to_h { |spell,k| [spell,@tree.property(k,'harm_level',1).to_i/7.5] }
+      @landings = Array.new(@seats) { {} } if objective
+      @passengers = {}
+      @vision = @teams.uniq.to_h { |t| [t, Hash.new(0)] }
+      @origins = @teams.uniq.to_h { |t| [t, Hash.new(0)] }
+      @detection=@teams.uniq.to_h { |t| [t,Hash.new(0)] }
+      @explored = @teams.uniq.to_h { |t| [t, {}] }
+      @charted_deposits = @teams.uniq.to_h { |t| [t, {}] }
+    end
+
+    def issue_production_order(seat, action, list, target, e)
+      case action
+      when :train, :train_once, :stop_training, :cancel_training, :rally
+        return :selection unless list.size == 1 && Training::BUILDINGS.key?(list.first.kind) && e.status(list.first.id)
+        id = list[0].id
+        accepted = case action
+        when :train, :train_once
+          return :prerequisite unless trainable?(seat,list[0].kind,target)
+          return e.order_once(id,target) if action==:train_once
+          e.order(id, target)
+        when :stop_training then e.stop(id)
+        when :cancel_training then e.cancel(id)
+        when :rally then (map.sector?(target) || resource_target?(seat,target)) && e.rally(id,target)
+        end
+        return accepted ? :ok : :unavailable
+      when :build
+        return :workers unless list.all? { |u| WORKERS.include?(u.kind) }
+        return :building unless target.is_a?(Array) && target.size.between?(2,3) && BUILDINGS.key?(target[0])
+        kind, square, exit_to = target
+        return :prerequisite unless list.map(&:kind).uniq.all? { |k| @tree.list(k,'can_build').include?(kind) } &&
+          @tree.allows?(seat,kind,@standing,@known,@forbidden)
+        return :sector unless map.sector?(square) && visible?(seat, square) && map.next_step(list[0].sector, square, :land,@teams[seat])
+        return :shore if kind == :shipyard && !map.adjacent(square).any? { |s| map.occupiable?(s, :water) }
+        return :site unless build_site?(square,kind)
+        return :site if target.size==3 && !(exit_structure?(kind) ? free_exits(square).include?(exit_to) : @free_plots[square].include?(exit_to))
+        return :route unless list.all? { |u| map.next_step(u.sector,square,:land,@teams[seat]) }
+        g, w = BUILDINGS.fetch(kind)
+        return :resources unless e.spend(g, w)
+        site=create(seat,kind,square,unfinished:true,exit_to:exit_structure?(kind) ? exit_to : nil,plot:exit_structure?(kind) ? nil : exit_to)
+        list.each { |u| set_order(u,[:build,site.id]) }
+      when :upgrade
+        return :selection unless list.size==1
+        u=list.first
+        return :prerequisite unless upgrade_choices(seat,u.id).include?(target)
+        source=BUILDINGS[u.kind] || Training::UNITS.fetch(u.kind)
+        dest=BUILDINGS[target] || Training::UNITS.fetch(target)
+        return :resources unless e.spend(*TechTree.upgrade_cost(u.kind,target))
+        time=BUILDINGS.key?(target) ? (dest[2]-source[2]) : (dest[3]-source[3])
+        @upgrades[u.id]=[target,@tick+[time,1].max]
+        e.hold_upgrade(u.id,true)
+        start_progress(u.id,:upgrade,@tick,[time,1].max)
+        set_order(u,nil)
+      when :research
+        job = Development::TECH[target]
+        lab = list.first
+        return :research unless list.size == 1 && job && @tree.list(lab.kind,'can_research').include?(target)
+        return :prerequisite unless @tree.allows?(seat,target,@standing,@known,@forbidden)
+        return :known if @known[seat][target] || @researching[seat].key?(target)
+        accepted=e.research(lab.id,target)
+        return accepted unless accepted==:ok
+        @researching[seat][target] = lab.id
+      end
+      :ok
+    end
+
+    def issue_movement_order(seat, action, list, target)
+      case action
+      when :waypoint
+        return :sector unless map.sector?(target)
+        return :selection unless list.all? { |u| TROOPS.key?(u.kind) && (!u.order || %i[move advance].include?(u.order[0])) }
+        changes=list.reject { |u| (u.waypoints&.last || u.order&.[](1) || u.sector)==target }
+        return :sector if changes.empty?
+        return :route_full if changes.any? { |u| u.waypoints && u.waypoints.size>=MAX_WAYPOINTS }
+        return :route unless changes.all? { |u| map.next_step(u.waypoints&.last || u.order&.[](1) || u.sector,target,TROOPS[u.kind][5],@teams[seat]) }
+        changes.each do |u|
+          if u.order
+            (u.waypoints ||= []) << target
+          else
+            set_order(u,[:move,target])
+          end
+        end
+      when :position
+        return :sector unless target.is_a?(Array) && target.length==2 && map.sector?(target[0]) &&
+          target[1].is_a?(Integer) && target[1].between?(0,10200)
+        return :route unless list.all? { |u| (stats=TROOPS[u.kind]) && map.next_step(u.sector,target[0],stats[5],@teams[seat]) }
+        list.each { |u| set_order(u,[:position,target[0],target[1]]) }
+      when :mode_defensive, :mode_offensive
+        return :invalid unless target.nil?
+        return :selection unless list.all? { |u| TROOPS.key?(u.kind) }
+        list.each { |u| u.stance=action==:mode_defensive ? :defensive : :offensive }
+      when :block
+        return :sector unless target.is_a?(Array) && target.size==2 && target.all? { |s| map.sector?(s) } && map.crossing(*target) && visible?(seat,target[0])
+        return :route unless list.all? { |u| TROOPS[u.kind]&.last==:land && @weapons.key?(u.kind) && map.next_step(u.sector,target[0],:land,@teams[seat]) }
+        list.each { |u| set_order(u,[:block,*target]) }
+      when :hold
+        return :selection unless list.all? { |u| @weapons.key?(u.kind) && TROOPS.key?(u.kind) }
+        list.each { |u| set_order(u,[:hold]) }
+      when :focus_fire
+        return :no_target unless target.is_a?(Array) && target.length.between?(2,3) && map.sector?(target[0]) &&
+          visible?(seat,target[0]) && @sites[target[0]].each_value.any? { |v| v.kind==target[1] && (!target[2] || v.id==target[2]) && !allied?(seat,v.seat) && perceived?(seat,v) }
+        return :selection unless list.all? { |u| TROOPS.key?(u.kind) && @weapons.key?(u.kind) &&
+          (TROOPS[target[1]]&.last!=:air || @weapons[u.kind].air) }
+        return :route unless list.all? { |u| attack_destination(u,*target) }
+        list.each { |u| set_order(u,[:focus_fire,*target]) }
+      when :move, :advance, :patrol, :gather
+        return :sector unless map.sector?(target)
+        if action==:patrol
+          return :selection unless list.all? { |u| (stats=TROOPS[u.kind]) && stats[1].positive? }
+          return :sector if list.all? { |u| u.sector==target }
+        end
+        if action == :gather
+          return :workers unless list.all? { |unit| WORKERS.include?(unit.kind) }
+          return :deposit unless visible?(seat, target) && (@stock[target] || []).any?(&:positive?)
+        end
+        return :route unless list.all? { |unit|
+          stats = TROOPS[unit.kind]
+          stats && map.next_step(unit.sector, target, stats[5],@teams[seat])
+        }
+        list.each { |unit| set_order(unit, action==:patrol ? (unit.sector==target ? nil : [action,target,unit.sector]) : [action,target]) }
+      end
+      :ok
+    end
+
+    def issue_worker_order(seat, action, list, target)
+      case action
+      when :tend
+        return :workers unless list.all? { |u| WORKERS.include?(u.kind) }
+        return :route unless map.sector?(target) && visible?(seat,target) &&
+          list.all? { |u| map.next_step(u.sector,target,:land,@teams[seat]) }
+        list.each { |u| set_order(u,[:tend,target]) }
+      when :auto_gather, :auto_repair
+        return :invalid unless target==true || target==false
+        return :workers unless list.all? { |u| WORKERS.include?(u.kind) }
+        list.each { |u| action==:auto_gather ? u.auto_gather=target : u.auto_repair=target }
+      when :work
+        # Choose gold or wood explicitly when both exist in one sector.
+        return :deposit unless resource_target?(seat,target)
+        sq, resource = target
+        return :workers unless list.all? { |u| [:worker,:peon].include?(u.kind) }
+        return :deposit unless visible?(seat, sq) && @stock[sq] && @stock[sq][resource].positive?
+        return :route unless list.all? { |u| map.next_step(u.sector, sq, :land,@teams[seat]) }
+        list.each { |u| set_order(u, [:gather,*target]) }
+      when :resume_build
+        site = @entities[target]
+        return :building unless site&.unfinished && allied?(seat,site.seat) && list.all? { |u| WORKERS.include?(u.kind) && map.next_step(u.sector, site.sector, :land,@teams[seat]) }
+        list.each { |unit| set_order(unit, [:build, site.id]) }
+      when :repair_all
+        return :invalid unless target.nil?
+        return :workers unless list.all? { |u| WORKERS.include?(u.kind) }
+        sites=@owned[seat].each_value.select { |v| damaged_building?(v) }
+        choices=list.map { |u| [u,repair_target(u,sites)] }
+        return :no_repairs if choices.none?(&:last)
+        choices.each { |u,site| set_order(u,[:repair_all,site.id]) if site }
+      when :repair
+        site = @entities[target]
+        return :building unless site && allied?(seat,site.seat) && wounded?(site)
+        return :workers unless list.all? { |u| WORKERS.include?(u.kind) && map.next_step(u.sector,site.sector,:land,@teams[seat]) }
+        list.each { |u| set_order(u,[:repair,site.id]) }
+      end
+      :ok
+    end
+
+    def tend_sector(unit, target, doing)
+      # An explicit standing order. It never commandeers a worker who was
+      # told to do something else. Finish carrying a load before retasking.
+      unless unit.cargo
+        return move(unit,target) unless unit.sector==target
+        @local_jobs||={}
+        jobs=@local_jobs[[unit.seat,target]] ||= begin
+          here=@sites[target].each_value.select { |v| allied?(unit.seat,v.seat) }
+          repair=here.select { |v| wounded?(v) }
+          [here.select(&:unfinished),repair,Array(@stock[target])]
+        end
+        if (site=jobs[0].find(&:unfinished))
+          next_job=[:build,site.id]
+        elsif (site=jobs[1].find { |v| wounded?(v) && @economies[unit.seat].affords_parts?(maintenance(v.kind).first) })
+          next_job=[:repair,site.id]
+        else
+          bank=@economies[unit.seat]
+          allowed=jobs[2].each_index.select { |i| jobs[2][i].positive? && store_for(unit,i) }
+          counts=[bank.gold,bank.wood,bank.stone]
+          material=allowed.min_by { |i| [counts[i],(unit.id+i)%@materials] }
+          next_job=[:gather,target,material] if material
+        end
+      else
+        next_job=[:gather,target,unit.cargo[0]]
+      end
+      if next_job
+        do_work(unit,next_job)
+        unit.order=doing
+      else
+        unit.ready=@tick+12
+      end
+    end
+
+    def gather_resources(unit, target, material, doing)
+      if unit.cargo
+        # A worker may keep a load when re-tasked. Do not invent resources
+        # or unload at a destroyed base.
+        base=store_for(unit,unit.cargo[0])
+        return unless base
+        return move(unit, base.sector) unless unit.sector == base.sector
+        return unless walk_to(unit,base.plot,metres(1))
+        kind, amount = unit.cargo
+        bonus=@depots[unit.seat].each_value.map { |v| @tree.list(v.kind,'storage_bonus')[kind].to_i }.max || 0
+        amount+=bonus
+        @scores[unit.seat][5+kind]+=amount
+        @economies[unit.seat].deposit(kind.zero? ? amount : 0, kind == 1 ? amount : 0, kind==2 ? amount : 0)
+        activity(unit.sector,kind==1 ? :store_wood : :store_gold,base.plot)
+        unit.cargo = nil
+        unit.ready = @tick + 4
+      elsif unit.sector != target
+        move(unit, target)
+      else
+        stock = @stock[target]
+        i = material || (stock && stock.index(&:positive?))
+        unless i && stock[i].positive?
+          announce_depletion(unit.seat,target,material)
+          unit.order = nil
+          return
+        end
+        point=doing[3]
+        if @resource_nodes
+          node=@resource_nodes[target].find { |m,q,p| m==i && q.positive? && (!point || p==point) }
+          return set_order(unit,nil) unless node
+        end
+        return if node && !walk_to(unit,node[2],metres(0.7))
+        key=[target,i,node && node[2]]
+        if unit.work_node!=key
+          activity(unit.sector,i==1 ? :harvest_wood : :mine,node ? node[2] : unit.plot)
+          unit.work_node=key
+          unit.ready=@tick+@extract[i][0]
+          return
+        end
+        unit.work_node=nil
+        amount=[stock[i],@extract[i][1]].min
+        if @resource_nodes
+          nodes=@resource_nodes[target]
+          amount=[amount,node.fetch(1)].min
+          if (node[1]-=amount).zero?
+            nodes.delete(node)
+            @free_plots[target]<<node[2]
+            @woods[target]-=1 if i==1
+            map.flora(target,@woods[target],@free_plots[target].size)
+          end
+        end
+        stock[i] -= amount
+        announce_depletion(unit.seat,target,i) if stock[i].zero?
+        if stock[i].zero? && stock.none?(&:positive?)
+          @vision.each { |team,sectors| @charted_deposits[team].delete(target) if sectors.key?(target) }
+        end
+        unit.cargo = [i, amount]
+        unit.ready = @tick + 1
+      end
+    end
+
+    def work_on_building(unit, target)
+      site = @entities[target]
+      unless site&.unfinished && allied?(unit.seat,site.seat)
+        unit.order = nil
+        return
+      end
+      return move(unit, site.sector) unless unit.sector == site.sector
+      return unless walk_to(unit,site.plot,metres(1))
+      maximum=maximum_health(site)
+      ticks=BUILDINGS.fetch(site.kind)[2]
+      activity(unit.sector,:build,unit.plot,source:unit) if ((@tick+unit.id)%16).zero?
+      before=site_health(maximum,site.work,ticks)
+      site.work += 1
+      # Preserve damage incurred during construction; completion is not a heal.
+      site.hp=(site_health(maximum,site.work,ticks)-(before-site.hp)).round(6)
+      if site.work >= ticks
+        commission(site)
+        @scores[site.seat][1]+=1
+        notice(site.seat, :built, site.sector, site.kind,site.plot)
+        unit.order = nil
+      end
+    end
+
+    def continue_repairs(unit, target)
+      site=@owned[unit.seat][target]
+      unless damaged_building?(site) && map.next_step(unit.sector,site.sector,:land,@teams[unit.seat])
+        @repair_sites||={}
+        sites=@repair_sites[unit.seat] ||= @owned[unit.seat].each_value.select { |v| damaged_building?(v) }
+        site=repair_target(unit,sites)
+        return set_order(unit,nil) unless site
+        previous=unit.order
+        unit.order=[:repair_all,site.id]
+        @imperative_orders[unit.id]=unit.order if @imperative_orders[unit.id].equal?(previous)
+      end
+      do_work(unit,[:repair,site.id])
+    end
+
+    def repair_unit(unit, target)
+      site = @entities[target]
+      unless site && allied?(unit.seat,site.seat) && wounded?(site)
+        unit.order = nil
+        return
+      end
+      return move(unit,site.sector) unless site.sector == unit.sector
+      return unless walk_to(unit,site.plot,metres(1))
+      cost,gain=maintenance(site.kind)
+      # The reference charges and repairs in 300 ms work increments. Keep
+      # their rate independent of the port's 250 ms clock and match speed.
+      calls,unit.work=(unit.work+250).divmod(300)
+      if calls.positive?
+        if @economies[unit.seat].spend_parts(cost)
+          site.hp=[(site.hp+gain).round(6),maximum_health(site)].min
+        else
+          set_order(unit,nil) unless unit.order&.first==:repair_all
+        end
+      end
+    end
 
     # Map losses are authoritative even while other armies keep fighting.
     # Campaigns may have reinforcements: an empty roster alone is not defeat.
@@ -1223,36 +1403,7 @@ module GameRoomRTS
       when :cast
         @arriving_casters<<unit
       when :tend
-        # An explicit standing order. It never commandeers a worker who was
-        # told to do something else. Finish carrying a load before retasking.
-        unless unit.cargo
-          return move(unit,target) unless unit.sector==target
-          @local_jobs||={}
-          jobs=@local_jobs[[unit.seat,target]] ||= begin
-            here=@sites[target].each_value.select { |v| allied?(unit.seat,v.seat) }
-            repair=here.select { |v| wounded?(v) }
-            [here.select(&:unfinished),repair,Array(@stock[target])]
-          end
-          if (site=jobs[0].find(&:unfinished))
-            next_job=[:build,site.id]
-          elsif (site=jobs[1].find { |v| wounded?(v) && @economies[unit.seat].affords_parts?(maintenance(v.kind).first) })
-            next_job=[:repair,site.id]
-          else
-            bank=@economies[unit.seat]
-            allowed=jobs[2].each_index.select { |i| jobs[2][i].positive? && store_for(unit,i) }
-            counts=[bank.gold,bank.wood,bank.stone]
-            material=allowed.min_by { |i| [counts[i],(unit.id+i)%@materials] }
-            next_job=[:gather,target,material] if material
-          end
-        else
-          next_job=[:gather,target,unit.cargo[0]]
-        end
-        if next_job
-          do_work(unit,next_job)
-          unit.order=doing
-        else
-          unit.ready=@tick+12
-        end
+        tend_sector(unit, target, doing)
       when :block
         return move(unit,target) unless unit.sector==target
         unless @guarding[unit.id]
@@ -1299,116 +1450,13 @@ module GameRoomRTS
         arrived=move(unit,target)
         set_order(unit,nil) unless arrived
       when :gather
-        if unit.cargo
-          # A worker may keep a load when re-tasked. Do not invent resources
-          # or unload at a destroyed base.
-          base=store_for(unit,unit.cargo[0])
-          return unless base
-          return move(unit, base.sector) unless unit.sector == base.sector
-          return unless walk_to(unit,base.plot,metres(1))
-          kind, amount = unit.cargo
-          bonus=@depots[unit.seat].each_value.map { |v| @tree.list(v.kind,'storage_bonus')[kind].to_i }.max || 0
-          amount+=bonus
-          @scores[unit.seat][5+kind]+=amount
-          @economies[unit.seat].deposit(kind.zero? ? amount : 0, kind == 1 ? amount : 0, kind==2 ? amount : 0)
-          activity(unit.sector,kind==1 ? :store_wood : :store_gold,base.plot)
-          unit.cargo = nil
-          unit.ready = @tick + 4
-        elsif unit.sector != target
-          move(unit, target)
-        else
-          stock = @stock[target]
-          i = material || (stock && stock.index(&:positive?))
-          unless i && stock[i].positive?
-            announce_depletion(unit.seat,target,material)
-            unit.order = nil
-            return
-          end
-          point=doing[3]
-          if @resource_nodes
-            node=@resource_nodes[target].find { |m,q,p| m==i && q.positive? && (!point || p==point) }
-            return set_order(unit,nil) unless node
-          end
-          return if node && !walk_to(unit,node[2],metres(0.7))
-          key=[target,i,node && node[2]]
-          if unit.work_node!=key
-            activity(unit.sector,i==1 ? :harvest_wood : :mine,node ? node[2] : unit.plot)
-            unit.work_node=key
-            unit.ready=@tick+@extract[i][0]
-            return
-          end
-          unit.work_node=nil
-          amount=[stock[i],@extract[i][1]].min
-          if @resource_nodes
-            nodes=@resource_nodes[target]
-            amount=[amount,node.fetch(1)].min
-            if (node[1]-=amount).zero?
-              nodes.delete(node)
-              @free_plots[target]<<node[2]
-              @woods[target]-=1 if i==1
-              map.flora(target,@woods[target],@free_plots[target].size)
-            end
-          end
-          stock[i] -= amount
-          announce_depletion(unit.seat,target,i) if stock[i].zero?
-          if stock[i].zero? && stock.none?(&:positive?)
-            @vision.each { |team,sectors| @charted_deposits[team].delete(target) if sectors.key?(target) }
-          end
-          unit.cargo = [i, amount]
-          unit.ready = @tick + 1
-        end
+        gather_resources(unit, target, material, doing)
       when :build
-        site = @entities[target]
-        unless site&.unfinished && allied?(unit.seat,site.seat)
-          unit.order = nil
-          return
-        end
-        return move(unit, site.sector) unless unit.sector == site.sector
-        return unless walk_to(unit,site.plot,metres(1))
-        maximum=maximum_health(site)
-        ticks=BUILDINGS.fetch(site.kind)[2]
-        activity(unit.sector,:build,unit.plot,source:unit) if ((@tick+unit.id)%16).zero?
-        before=site_health(maximum,site.work,ticks)
-        site.work += 1
-        # Preserve damage incurred during construction; completion is not a heal.
-        site.hp=(site_health(maximum,site.work,ticks)-(before-site.hp)).round(6)
-        if site.work >= ticks
-          commission(site)
-          @scores[site.seat][1]+=1
-          notice(site.seat, :built, site.sector, site.kind,site.plot)
-          unit.order = nil
-        end
+        work_on_building(unit, target)
       when :repair_all
-        site=@owned[unit.seat][target]
-        unless damaged_building?(site) && map.next_step(unit.sector,site.sector,:land,@teams[unit.seat])
-          @repair_sites||={}
-          sites=@repair_sites[unit.seat] ||= @owned[unit.seat].each_value.select { |v| damaged_building?(v) }
-          site=repair_target(unit,sites)
-          return set_order(unit,nil) unless site
-          previous=unit.order
-          unit.order=[:repair_all,site.id]
-          @imperative_orders[unit.id]=unit.order if @imperative_orders[unit.id].equal?(previous)
-        end
-        do_work(unit,[:repair,site.id])
+        continue_repairs(unit, target)
       when :repair
-        site = @entities[target]
-        unless site && allied?(unit.seat,site.seat) && wounded?(site)
-          unit.order = nil
-          return
-        end
-        return move(unit,site.sector) unless site.sector == unit.sector
-        return unless walk_to(unit,site.plot,metres(1))
-        cost,gain=maintenance(site.kind)
-        # The reference charges and repairs in 300 ms work increments. Keep
-        # their rate independent of the port's 250 ms clock and match speed.
-        calls,unit.work=(unit.work+250).divmod(300)
-        if calls.positive?
-          if @economies[unit.seat].spend_parts(cost)
-            site.hp=[(site.hp+gain).round(6),maximum_health(site)].min
-          else
-            set_order(unit,nil) unless unit.order&.first==:repair_all
-          end
-        end
+        repair_unit(unit, target)
       when :load,:load_all,:unload,:deliver,:return_delivery then transport_work(unit,task,target,material)
       when :embark
         ship = @owned[unit.seat][target]

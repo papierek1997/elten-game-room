@@ -349,12 +349,7 @@ class GameScreen
         # The confirmation is a covered view, not a departure. Keep the
         # runner, realtime client and presentation alive until leaving succeeds.
         if @leave_table
-          left = if @game_client&.respond_to?(:outgoing_referee?) && @game_client.outgoing_referee?
-            @leave_table.call(@table) { |owner, current| @game_client.await_successor(owner, current) }
-          else
-            @leave_table.call(@table)
-          end
-          unless left
+          unless leave_with_handoff
             @suppress_surface_focus = true
             next
           end
@@ -421,6 +416,14 @@ class GameScreen
   end
 
   private
+
+  def leave_with_handoff
+    if @game_client&.respond_to?(:outgoing_referee?) && @game_client.outgoing_referee?
+      @leave_table.call(@table) { |owner, current| @game_client.await_successor(owner, current) }
+    else
+      @leave_table.call(@table)
+    end
+  end
 
   def save_presented_history(replay)
     if @save_recording && @game.recording_audio_kind

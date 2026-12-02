@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+require_relative '../table_control'
 require_relative 'radio'
 
 module GameRoomRTS
@@ -227,6 +228,157 @@ module GameRoomRTS
         row[:outcome]=raw['outcome']=='draw' ? :draw : raw['outcome']
       row
     end
+    def apply_roster_page(arg, data)
+      return unless data.is_a?(Hash) && data['rows'].is_a?(Array) && data['rows'].size<=8 && arg==[@after,@ceiling]
+      ceiling=data['ceiling']
+      return unless ceiling.is_a?(Integer) && ceiling>=@after && (@ceiling.zero? || @ceiling==ceiling)
+      ids=data['rows'].map { |r| r[0] if r.is_a?(Array) && r.size==6 && enum(r[1]) }
+      return unless ids.each_with_index.all? { |id,i| id.is_a?(Integer) && id>(i.zero? ? @after : ids[i-1]) && id<=ceiling } && (data['done']==true || !ids.empty?)
+      stamp,slots,at=data['groups'] || [0,'0'*data['rows'].size,0]
+      if @after.zero?
+        @group_scan={}
+        @group_stamp=stamp
+      end
+      @group_scan=nil unless stamp==@group_stamp && at.is_a?(Integer) && at>=@last_group_ack &&
+        slots.is_a?(String) && slots.size==data['rows'].size && /\A[0-9]*\z/.match?(slots)
+      data['rows'].each_with_index do |r,i|
+        action=r[5].is_a?(Array) ? r[5].dup : nil
+        action[0]=enum(action[0]) if action
+        row=[r[0],enum(r[1]),r[2],r[3],r[4],action]
+        @sweep[r[0]]=row
+        if @group_scan && (slot=slots.getbyte(i)-48)>0
+          (@group_scan[slot]||=[]) << r[0]
+        end
+        mode=Array(data['modes'])[i]
+        if mode.is_a?(Array) && mode.size==3
+          (@modes||={})[r[0]]=[mode[0]==true,mode[1]==true,mode[2]=='defensive' ? :defensive : :offensive]
+        end
+        point=Array(data['points'])[i]
+        n=Array(data['numbers'])[i]
+        d=Array(data['dist'])[i]
+        d.is_a?(Numeric) && d.finite? && d>=0 ? @distances[r[0]]=d : @distances.delete(r[0])
+        @unit_numbers[r[0]]=n if n.is_a?(Integer) && n.positive?
+        if point.is_a?(Integer) && point.between?(0,10200)
+          @sweep_points[r[0]]=point
+          @points[r[0]]=point unless @complete_scan
+        end
+        @roster << row unless @complete_scan
+      end
+      unless @complete_scan
+        @first_scan=true
+        @sector ||= @roster.first&.[](2) || 0
+        @revision+=1
+      end
+      apply_producer_rows(data,ids)
+      if data['done']==true
+        @complete_scan=true
+        if @group_scan && @orders.none? { |item| item.first==:formation }
+          @saved_groups=@group_scan
+          @groups_fresh=true
+        end
+        @roster=@sweep.values
+        # A sector and its local position belong to the same snapshot.
+        # While aboard a transport there is no independent position.
+        @points,@sweep_points=@sweep_points,{}
+        @sweep={}
+        @after=@ceiling=0
+        @next[:units]=@now+1.0
+        @sector ||= @roster.first&.[](2) || 0
+        @first_scan=true
+        @revision+=1
+        live=@roster.to_h { |r| [r.first,true] }
+        @unit_numbers.keep_if { |id,_| live.key?(id) }
+        @distances.keep_if { |id,_| live.key?(id) }
+        @modes&.keep_if { |id,_| live.key?(id) }
+        @order_factories.keep_if { |id,_| live.key?(id) }
+        @fleet.keep_if { |id,_| live.key?(id) }
+        @factories.delete_if { |id,_| !live.key?(id) }
+        @factory_focus=nil unless live.key?(@factory_focus)
+      elsif !data['rows'].empty?
+        @after,@ceiling=data['rows'].last.first,data['ceiling']
+      end
+    end
+
+    def apply_sector_page(arg, data)
+      return unless data.is_a?(Hash) && data['sector']==@sector && arg[0]==@sector && arg[1]==@sector_page
+      visibility=enum(data['visibility'])
+      return unless %i[visible remembered unknown].include?(visibility)
+      if data['page']==0 && (arg[3] || @sector)==(@listening_at || @sector)
+        @ambient_at,@ambient_time=arg[3] || @sector,@clock.call
+        @ambient=Array(data['ambient']).first(Cues::AMBIENT_LIMIT).select do |r|
+          r.is_a?(Array) && r.size==3 && r[0].is_a?(Integer) && r[0].between?(0,@width*@height-1) &&
+            r[1].is_a?(Integer) && r[1].between?(0,Cues::AMBIENT.size-1) &&
+            r[2].is_a?(Integer) && r[2].between?(0,10200)
+        end
+      end
+      if visibility!=:visible
+        @remembered={} if data['page']==0 || !@remembered
+        Array(data['memory']).first(8).each { |side,k,n| type=enum(k); @remembered[[side,type]]=n if type && n.is_a?(Integer) }
+        @seen={visibility:visibility,terrain:enum(data['terrain']),high:data['high']==true,last_contacts:@remembered.dup,counts:{},deposits:nil,build:[]}
+        @entry=nil
+        @sector_page=data['last'].to_i>data['page'].to_i ? data['page'].to_i+1 : 0
+        @next[:sector]=0.0 if @sector_page>0
+        @revision+=1
+        return
+      end
+      page,last=data.values_at('page','last')
+      return unless page.is_a?(Integer) && last.is_a?(Integer) && page.between?(0,last)
+      unless page==@sector_page
+        return unless page==last && page<@sector_page # the authority clamped a now-absent page
+        @sector_page=0
+        @sector_rows,@sector_build,@seen,@entry={},[],nil,nil
+        @revision+=1
+        @next[:sector]=0.0
+        return unless page.zero?
+      end
+      if page.zero?
+        @sector_rows={}
+        @sector_points={}
+        @object_rows=[]
+        @marks=Array(data['marks']).first(4).map { |p| p if p.is_a?(Integer) && p.between?(0,10200) }
+        @sector_build=Array(data['build']).filter_map { |v| enum(v) }
+        @plots=data['plots']
+        @water_edges=Array(data['water_edges']).select { |s| s.is_a?(Integer) && s.between?(0,@width*@height-1) }
+        @shores=Array(data['shores']).select { |s| s.is_a?(Integer) && s.between?(0,@width*@height-1) &&
+          (s%@width-@sector%@width).abs+(s/@width-@sector/@width).abs==1 }
+        @wall_exits=Array(data['wall_exits']).select { |s| s.is_a?(Integer) && s.between?(0,@width*@height-1) }
+        @exits=Array(data['exits']).filter_map do |r|
+          next unless r.is_a?(Array) && r.size==3 && r[0].is_a?(Integer) && r[0].between?(0,@width*@height-1)
+          [r[0],enum(r[1]) || :path,r[2]==1]
+        end
+      end
+      Array(data['objects']).first(8).each do |r|
+        next unless r.is_a?(Array) && r[1].is_a?(Integer)
+        if r[0]==0 && [7,8].include?(r.size) && enum(r[3])
+          number=r[7] if r[7].is_a?(Integer) && r[7].positive?
+          @object_rows<<[0,r[1],r[2],enum(r[3]),r[4],r[5],r[6],number]
+        elsif (r[0]==1 && r.size==4 || r[0]==2 && r.size==2) && r[1].between?(0,10200)
+          @object_rows<<r
+        end
+      end
+      Array(data['rows']).each do |side,kind,n,point|
+        next unless (type=enum(kind))
+        key=[side,type]
+        @sector_rows[key]=n
+        @sector_points[key]=point if point.is_a?(Integer) && point.between?(0,10200)
+      end
+      if !@seen && page==data['counts_last']
+        @entry={visibility:visibility,terrain:enum(data['terrain']),high:data['high']==true,counts:@sector_rows.dup,deposits:data['resources']}
+        @revision+=1
+      end
+      if last>page
+        @sector_page+=1
+        @next[:sector]=0.0
+      else
+        @sector_page=0
+        @seen={visibility:visibility,terrain:enum(data['terrain']),ground:data['ground']==true,water:data['water']==true,
+            air:data['air']==true,high:data['high']==true,counts:@sector_rows.dup,
+            deposits:data['resources'],build:@sector_build,plots:@plots,exits:@exits,wall_exits:@wall_exits,water_edges:@water_edges,
+            marks:@marks,points:@sector_points,objects:@object_rows.dup,shores:@shores}
+        @revision+=1
+      end
+    end
+
     def apply(type,arg,data)
       case type
       when :landmark
@@ -249,7 +401,7 @@ module GameRoomRTS
         size=data['size']
         e=numeric_summary(data['economy'])
         return unless e && size.is_a?(Array) && size.size==2 && size.all? { |v| v.is_a?(Integer)&&v.between?(1,64) } &&
-          data['seat'].is_a?(Integer) && data['seat'].between?(0,15)
+          data['seat'].is_a?(Integer) && data['seat'].between?(0,GameRoomTableControl::MAX_SEATS-1)
         @width,@height=*size
         metres=data['metres']
         @sector_metres=metres.is_a?(Numeric) && metres.between?(1,1000) ? metres : 12
@@ -260,152 +412,9 @@ module GameRoomRTS
         @summary=e if !@summary || e[:tick]>=@summary[:tick]
         @sequence=e[:sequence] if @sequence.nil? || @orders.empty? && e[:sequence]>@sequence
       when :units
-        return unless data.is_a?(Hash) && data['rows'].is_a?(Array) && data['rows'].size<=8 && arg==[@after,@ceiling]
-        ceiling=data['ceiling']
-        return unless ceiling.is_a?(Integer) && ceiling>=@after && (@ceiling.zero? || @ceiling==ceiling)
-        ids=data['rows'].map { |r| r[0] if r.is_a?(Array) && r.size==6 && enum(r[1]) }
-        return unless ids.each_with_index.all? { |id,i| id.is_a?(Integer) && id>(i.zero? ? @after : ids[i-1]) && id<=ceiling } && (data['done']==true || !ids.empty?)
-        stamp,slots,at=data['groups'] || [0,'0'*data['rows'].size,0]
-        if @after.zero?
-          @group_scan={}
-          @group_stamp=stamp
-        end
-        @group_scan=nil unless stamp==@group_stamp && at.is_a?(Integer) && at>=@last_group_ack &&
-          slots.is_a?(String) && slots.size==data['rows'].size && /\A[0-9]*\z/.match?(slots)
-        data['rows'].each_with_index do |r,i|
-          action=r[5].is_a?(Array) ? r[5].dup : nil
-          action[0]=enum(action[0]) if action
-          row=[r[0],enum(r[1]),r[2],r[3],r[4],action]
-          @sweep[r[0]]=row
-          if @group_scan && (slot=slots.getbyte(i)-48)>0
-            (@group_scan[slot]||=[]) << r[0]
-          end
-          mode=Array(data['modes'])[i]
-          if mode.is_a?(Array) && mode.size==3
-            (@modes||={})[r[0]]=[mode[0]==true,mode[1]==true,mode[2]=='defensive' ? :defensive : :offensive]
-          end
-          point=Array(data['points'])[i]
-          n=Array(data['numbers'])[i]
-          d=Array(data['dist'])[i]
-          d.is_a?(Numeric) && d.finite? && d>=0 ? @distances[r[0]]=d : @distances.delete(r[0])
-          @unit_numbers[r[0]]=n if n.is_a?(Integer) && n.positive?
-          if point.is_a?(Integer) && point.between?(0,10200)
-            @sweep_points[r[0]]=point
-            @points[r[0]]=point unless @complete_scan
-          end
-          @roster << row unless @complete_scan
-        end
-        unless @complete_scan
-          @first_scan=true
-          @sector ||= @roster.first&.[](2) || 0
-          @revision+=1
-        end
-        apply_producer_rows(data,ids)
-        if data['done']==true
-          @complete_scan=true
-          if @group_scan && @orders.none? { |item| item.first==:formation }
-            @saved_groups=@group_scan
-            @groups_fresh=true
-          end
-          @roster=@sweep.values
-          # A sector and its local position belong to the same snapshot.
-          # While aboard a transport there is no independent position.
-          @points,@sweep_points=@sweep_points,{}
-          @sweep={}
-          @after=@ceiling=0
-          @next[:units]=@now+1.0
-          @sector ||= @roster.first&.[](2) || 0
-          @first_scan=true
-          @revision+=1
-          live=@roster.to_h { |r| [r.first,true] }
-          @unit_numbers.keep_if { |id,_| live.key?(id) }
-          @distances.keep_if { |id,_| live.key?(id) }
-          @modes&.keep_if { |id,_| live.key?(id) }
-          @order_factories.keep_if { |id,_| live.key?(id) }
-          @fleet.keep_if { |id,_| live.key?(id) }
-          @factories.delete_if { |id,_| !live.key?(id) }
-          @factory_focus=nil unless live.key?(@factory_focus)
-        elsif !data['rows'].empty?
-          @after,@ceiling=data['rows'].last.first,data['ceiling']
-        end
+        apply_roster_page(arg, data)
       when :sector
-        return unless data.is_a?(Hash) && data['sector']==@sector && arg[0]==@sector && arg[1]==@sector_page
-        visibility=enum(data['visibility'])
-        return unless %i[visible remembered unknown].include?(visibility)
-        if data['page']==0 && (arg[3] || @sector)==(@listening_at || @sector)
-          @ambient_at,@ambient_time=arg[3] || @sector,@clock.call
-          @ambient=Array(data['ambient']).first(Cues::AMBIENT_LIMIT).select do |r|
-            r.is_a?(Array) && r.size==3 && r[0].is_a?(Integer) && r[0].between?(0,@width*@height-1) &&
-              r[1].is_a?(Integer) && r[1].between?(0,Cues::AMBIENT.size-1) &&
-              r[2].is_a?(Integer) && r[2].between?(0,10200)
-          end
-        end
-        if visibility!=:visible
-          @remembered={} if data['page']==0 || !@remembered
-          Array(data['memory']).first(8).each { |side,k,n| type=enum(k); @remembered[[side,type]]=n if type && n.is_a?(Integer) }
-          @seen={visibility:visibility,terrain:enum(data['terrain']),high:data['high']==true,last_contacts:@remembered.dup,counts:{},deposits:nil,build:[]}
-          @entry=nil
-          @sector_page=data['last'].to_i>data['page'].to_i ? data['page'].to_i+1 : 0
-          @next[:sector]=0.0 if @sector_page>0
-          @revision+=1
-          return
-        end
-        page,last=data.values_at('page','last')
-        return unless page.is_a?(Integer) && last.is_a?(Integer) && page.between?(0,last)
-        unless page==@sector_page
-          return unless page==last && page<@sector_page # the authority clamped a now-absent page
-          @sector_page=0
-          @sector_rows,@sector_build,@seen,@entry={},[],nil,nil
-          @revision+=1
-          @next[:sector]=0.0
-          return unless page.zero?
-        end
-        if page.zero?
-          @sector_rows={}
-          @sector_points={}
-          @object_rows=[]
-          @marks=Array(data['marks']).first(4).map { |p| p if p.is_a?(Integer) && p.between?(0,10200) }
-          @sector_build=Array(data['build']).filter_map { |v| enum(v) }
-          @plots=data['plots']
-          @water_edges=Array(data['water_edges']).select { |s| s.is_a?(Integer) && s.between?(0,@width*@height-1) }
-          @shores=Array(data['shores']).select { |s| s.is_a?(Integer) && s.between?(0,@width*@height-1) &&
-            (s%@width-@sector%@width).abs+(s/@width-@sector/@width).abs==1 }
-          @wall_exits=Array(data['wall_exits']).select { |s| s.is_a?(Integer) && s.between?(0,@width*@height-1) }
-          @exits=Array(data['exits']).filter_map do |r|
-            next unless r.is_a?(Array) && r.size==3 && r[0].is_a?(Integer) && r[0].between?(0,@width*@height-1)
-            [r[0],enum(r[1]) || :path,r[2]==1]
-          end
-        end
-        Array(data['objects']).first(8).each do |r|
-          next unless r.is_a?(Array) && r[1].is_a?(Integer)
-          if r[0]==0 && [7,8].include?(r.size) && enum(r[3])
-            number=r[7] if r[7].is_a?(Integer) && r[7].positive?
-            @object_rows<<[0,r[1],r[2],enum(r[3]),r[4],r[5],r[6],number]
-          elsif (r[0]==1 && r.size==4 || r[0]==2 && r.size==2) && r[1].between?(0,10200)
-            @object_rows<<r
-          end
-        end
-        Array(data['rows']).each do |side,kind,n,point|
-          next unless (type=enum(kind))
-          key=[side,type]
-          @sector_rows[key]=n
-          @sector_points[key]=point if point.is_a?(Integer) && point.between?(0,10200)
-        end
-        if !@seen && page==data['counts_last']
-          @entry={visibility:visibility,terrain:enum(data['terrain']),high:data['high']==true,counts:@sector_rows.dup,deposits:data['resources']}
-          @revision+=1
-        end
-        if last>page
-          @sector_page+=1
-          @next[:sector]=0.0
-        else
-          @sector_page=0
-          @seen={visibility:visibility,terrain:enum(data['terrain']),ground:data['ground']==true,water:data['water']==true,
-              air:data['air']==true,high:data['high']==true,counts:@sector_rows.dup,
-              deposits:data['resources'],build:@sector_build,plots:@plots,exits:@exits,wall_exits:@wall_exits,water_edges:@water_edges,
-              marks:@marks,points:@sector_points,objects:@object_rows.dup,shores:@shores}
-          @revision+=1
-        end
+        apply_sector_page(arg, data)
       when :factory
         if data.is_a?(Hash) && data['id']==arg && data['status'].is_a?(Hash)
           s=data['status']

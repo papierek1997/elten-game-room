@@ -247,13 +247,7 @@ class TableActivityRepository
       when "invitation_rejected"
         _("%{user} declined %{player}'s invitation.") % { player: player, user: GameRoomParticipants.display_name(entry.subject) }
       when "game_aborted"
-        return _("The game was interrupted because fewer than two participants remain.") if entry.reason == 'not_enough_players'
-        return _('The battle was interrupted. No winner was declared.') if entry.reason == 'rts_authority_lost'
-        if entry.reason == 'tournament_absence'
-          return _("%{player} loses by forfeit after five minutes of absence.") % {
-            player: GameRoomContent.utf8(GameRoomParticipants.display_name(entry.subject)) }
-        end
-        _("%{player} ended the game. The table remains open.") % { player: player }
+        interruption_text(entry, player)
       when 'tournament_elimination'
         _("%{player} is eliminated by forfeit. The remaining participants continue playing.") % {
           player: GameRoomContent.utf8(GameRoomParticipants.display_name(entry.subject)) }
@@ -318,6 +312,16 @@ class TableActivityRepository
   end
 
   private
+
+  def interruption_text(entry, player)
+    return _("The game was interrupted because fewer than two participants remain.") if entry.reason == 'not_enough_players'
+    return _('The battle was interrupted. No winner was declared.') if entry.reason == 'rts_authority_lost'
+    if entry.reason == 'tournament_absence'
+      return _("%{player} loses by forfeit after five minutes of absence.") % {
+        player: GameRoomContent.utf8(GameRoomParticipants.display_name(entry.subject)) }
+    end
+    _("%{player} ended the game. The table remains open.") % { player: player }
+  end
 
   def native_entries(rows, table)
     context = GameRoomSnapshot.copy({ '__id' => row_id(table), 'owner' => table_owner(table), 'game' => table['game'] })

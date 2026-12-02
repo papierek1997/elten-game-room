@@ -2,6 +2,7 @@
 require 'json'
 require 'digest'
 require 'base64'
+require_relative '../table_control'
 require_relative 'match'
 require_relative 'scenarios'
 require_relative 'commander'
@@ -31,6 +32,7 @@ module GameRoomRTS
     attr_reader :world,:mode
     def initialize(match_id:,layout:,seed:,accounts:,owner:,teams:nil,bots:{})
       raise Invalid,'invalid match identifier' unless match_id.is_a?(String) && match_id.bytesize.between?(1,96)
+      raise Invalid,'invalid table roster' unless accounts.is_a?(Array) && accounts.size.between?(1,GameRoomTableControl::MAX_SEATS)
       @names=accounts.map { |n| n.dup.freeze }.freeze
       @owner=owner.dup.freeze
       raise Invalid,'invalid computer seats' unless bots.all? { |seat,level| seat.is_a?(Integer) &&

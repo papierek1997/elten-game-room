@@ -280,36 +280,7 @@ module GameRoomRTS
             options << [:focus_fire,obj && obj[0]==:entity && obj[3]==type && !@seat.allied?(obj[2]) ? [@sector,type,obj[1]] : [@sector,type],ids]
           end
         end
-        if rows.all? { |u| World::WORKERS.include?(u[1]) }
-          options << [:repair_all,nil,ids] unless rows.all? { |r| r[5]&.first==:repair_all }
-          [:auto_gather,:auto_repair].each_with_index do |op,i|
-            unless flags.nil? || flags.empty?
-              options<<[op,true,ids] unless flags.all? { |f| f[i] }
-              options<<[op,false,ids] unless flags.none? { |f| f[i] }
-            end
-          end
-          place[:deposits]&.each_with_index { |stock,i| options << [:work,obj && obj[0]==:node && obj[1]==i ? [@sector,i,obj[2]] : [@sector,i],ids] if stock.positive? }
-          if place[:visibility] == :visible
-            options << [:tend,@sector,ids] unless rows.all? { |r| r[5]==[:tend,@sector] }
-            (context[:build] ||= @seat.build_choices(@sector)).each do |kind|
-              next unless @seat.tree.list(rows.first[1],'can_build').include?(kind)
-              if %i[earthwork wall gate].include?(kind)
-                Array(place[:wall_exits]).each { |dst| options << [:build,[kind,@sector,dst],ids] }
-              else
-                options << [:build,obj && obj[0]==:plot ? [kind,@sector,obj[1]] : [kind,@sector],ids]
-              end
-            end
-          end
-          if obj && obj[0]==:entity && @seat.allied?(obj[2])
-            rec=@seat.objects(@sector).find { |r| r[0]==0 && r[1]==obj[1] }
-            options<<[:resume_build,obj[1],ids] if rec && rec[6]==1
-            options<<[:repair,obj[1],ids] if rec && rec[5]==1
-          end
-          context[:local].each do |r|
-            options << [:resume_build,r[0],ids] if r[4]
-            options << [:repair,r[0],ids] if repair_target?(r)
-          end
-        end
+        add_worker_orders(options, rows, ids, place, context, obj, flags)
         unless tech[:spells].empty?
           kind = rows.first[1]
           tech[:spells].each do |spell|
@@ -406,6 +377,39 @@ module GameRoomRTS
     end
 
     private
+    def add_worker_orders(options, rows, ids, place, context, obj, flags)
+      if rows.all? { |u| World::WORKERS.include?(u[1]) }
+        options << [:repair_all,nil,ids] unless rows.all? { |r| r[5]&.first==:repair_all }
+        [:auto_gather,:auto_repair].each_with_index do |op,i|
+          unless flags.nil? || flags.empty?
+            options<<[op,true,ids] unless flags.all? { |f| f[i] }
+            options<<[op,false,ids] unless flags.none? { |f| f[i] }
+          end
+        end
+        place[:deposits]&.each_with_index { |stock,i| options << [:work,obj && obj[0]==:node && obj[1]==i ? [@sector,i,obj[2]] : [@sector,i],ids] if stock.positive? }
+        if place[:visibility] == :visible
+          options << [:tend,@sector,ids] unless rows.all? { |r| r[5]==[:tend,@sector] }
+          (context[:build] ||= @seat.build_choices(@sector)).each do |kind|
+            next unless @seat.tree.list(rows.first[1],'can_build').include?(kind)
+            if %i[earthwork wall gate].include?(kind)
+              Array(place[:wall_exits]).each { |dst| options << [:build,[kind,@sector,dst],ids] }
+            else
+              options << [:build,obj && obj[0]==:plot ? [kind,@sector,obj[1]] : [kind,@sector],ids]
+            end
+          end
+        end
+        if obj && obj[0]==:entity && @seat.allied?(obj[2])
+          rec=@seat.objects(@sector).find { |r| r[0]==0 && r[1]==obj[1] }
+          options<<[:resume_build,obj[1],ids] if rec && rec[6]==1
+          options<<[:repair,obj[1],ids] if rec && rec[5]==1
+        end
+        context[:local].each do |r|
+          options << [:resume_build,r[0],ids] if r[4]
+          options << [:repair,r[0],ids] if repair_target?(r)
+        end
+      end
+    end
+
     def submit_order(command,ids,argument)
       sync_groups
       # SoundRTS removes individually retasked members from a saved group.

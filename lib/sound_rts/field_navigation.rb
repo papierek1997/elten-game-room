@@ -198,6 +198,9 @@ module GameRoomRTS
           end
         end
       end
+      rank_sector_objects(items, objects, s, damaged, own)
+    end
+    def rank_sector_objects(items, objects, s, damaged, own)
       points=objects.filter_map { |r| [r[1],r[4]] if r[0]==0 }.to_h
       selected=@view.selection.to_h { |r| [r[0],true] } if @immersed
       ex,ey=@soundscape&.listener_point ? Terrain.offset(@soundscape.listener_point) : [0,0.375]
@@ -234,6 +237,7 @@ module GameRoomRTS
       ranked.sort_by! { |rank,d,i,_,_| [rank,d,i] }
       ranked.map! { |_,_,_,id,words| [id,words] }
     end
+
     def append_sector_passages(items,sector,view)
       Array(view[:exits]).each do |to,kind,open|
         next unless open

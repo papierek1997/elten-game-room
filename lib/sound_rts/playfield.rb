@@ -182,49 +182,7 @@ module GameRoomRTS
         speak_location
       end
       @grid.on(:action) { |p| dispatch(p[0]) }
-      @grid.bind_context(_('Battle map')) do |menu|
-        menu.option(_('Inspect this sector')) { dispatch(:inspect) }
-        menu.option(_('Next object here')) { dispatch(:next_object) }
-        menu.option(_('Previous object here')) { dispatch(:previous_object) }
-        menu.option(_('Use the selected object')) { dispatch(:use_target) } if @target
-        menu.submenu(_('Find a sector')) do |sub|
-          @landmarks.each { |_,_,kind,_,name| sub.option(name) { dispatch(:"next_#{kind}") } }
-        end
-        menu.option(@detail ? _('Return to the map') : _('Explore inside the sector')) { dispatch(:zoom) }
-        menu.option(_('Orders for the selection')) { dispatch(:orders) } unless @view.actions.empty?
-        menu.option(_('Costs and requirements')) { dispatch(:plans) } unless @view.selection.empty?
-        menu.option(_('Find a unit or building')) { dispatch(:directory) }
-        selected=!@view.selection.empty?
-        menu.submenu(_('Selection')) do |sub|
-          sub.option(_('Next idle worker')) { dispatch(:idle) }
-          sub.option(_('Select workers')) { dispatch(:worker) }
-          sub.option(_('Select a building')) { dispatch(:buildings) }
-          sub.option(_('Previous building')) { dispatch(:previous_building) }
-          sub.option(_('Select troops')) { dispatch(:forces) }
-          sub.option(_('Previous troop group')) { dispatch(:previous_forces) }
-          sub.option(_('Select one unit here')) { dispatch(:one_unit) } unless @view.local_units.empty?
-          if selected
-            sub.option(_('Return to the selection')) { dispatch(:locate) }
-            sub.option(@following ? _('Stop following') : _('Follow the selected unit')) { dispatch(:follow) } if @view.selection.any? { |r| World::TROOPS.key?(r[1]) }
-            sub.option(_('Inspect the selection')) { dispatch(:selection) }
-            sub.option(_('Clear selection')) { dispatch(:clear) }
-          end
-        end
-        slots=@view.saved_slots
-        if selected || !slots.empty?
-          menu.submenu(_('Groups')) do |sub|
-            sub.option(_('Select a saved group')) { choose_group('group',slots) } unless slots.empty?
-            if selected
-              sub.option(_('Save the selection as a group')) { choose_group('store',(6..9).to_a) }
-              sub.option(_('Add the selection to a group')) { choose_group('extend',slots) } unless slots.empty?
-            end
-          end
-        end
-        menu.option(_('Resources and housing')) { dispatch(:economy) }
-        menu.option(_('Current objective')) { dispatch(:objective) }
-        event_channel_menu(menu)
-        menu.option(_('Surrender')) { dispatch(:resign) } if @skirmish && !@seat.roster.empty?
-      end
+      bind_battle_context
       sync_grid
     end
 
@@ -379,6 +337,12 @@ module GameRoomRTS
       when :use_target,:queue_default,:force_default,:force_queue_default
         use_target({use_target:0,queue_default:1,force_default:2,force_queue_default:3}.fetch(key))
       when :follow then toggle_follow
+      else dispatch_panel_command(key, delayed)
+      end
+    end
+
+    private def dispatch_panel_command(key, delayed)
+      case key
       when :plans then inspect_plans
       when :resign
         return unless @skirmish && !@seat.roster.empty? && @confirm.call(_('Withdraw your army from this battle?'))
@@ -428,58 +392,9 @@ module GameRoomRTS
         browse_event_history(key==:older_alert ? -1 : 1)
       when :selection then @say.call(describe_selection(details:true))
       when :inspect
-        v = @view.inspect_sector
-        if v[:visibility]==:loading
-          @inspect_when_ready=@view.sector
-          return
-        end
-        text = [coordinate,sector_label(v)]
-        text << detail_name if @detail
-        if v[:visibility]==:remembered
-          (v[:last_contacts] || {}).each { |(_,kind),n| text<<(_('%{unit}: %{count}') % {unit:label(kind),count:n}) }
-        end
-        if v[:visibility] == :visible
-          v[:counts].sort_by { |(side,kind),_| [side,kind.to_s] }.each do |(side,kind),amount|
-            text << (_('%{side}: %{unit}, %{count}.') % {
-              side: @seat.allied?(side) ? _('Friendly') : _('Enemy'), unit:label(kind),count:amount })
-          end
-          gold, wood, stone = v[:deposits]
-          text << (_('Gold deposit: %{count}.') % {count:gold}) if gold.positive?
-          text << (_('Timber: %{count}.') % {count:wood}) if wood.positive?
-          text << (_('Stone: %{count}.') % {count:stone}) if stone && stone.positive?
-          text<<(_('Free building plots: %{count}.') % {count:v[:plots]}) if v[:plots].to_i.positive?
-          if v[:exits] && !v[:exits].empty?
-            exits=v[:exits].map do |dest,kind,open|
-              place=@grid.coordinate_label(dest%@seat.width,dest/@seat.width)
-              if !open then _('Blocked: %{place}') % {place:place}
-              elsif kind==:bridge then _('Bridge to %{place}') % {place:place}
-              elsif kind==:portal || kind==:teleport then _('Portal to %{place}') % {place:place}
-              else place end
-            end
-            text<<(_('Land exits: %{places}.') % {places:exits.join(', ')})
-          end
-        end
-        @say.call(text.join(' '))
+        inspect_current_sector
       when :orders,:gather,:move,:waypoint,:advance,:stop,:patrol,:production
-        options = order_options
-        options.select! { |c| c[0] == :work } if key == :gather
-        options.select! { |c| c[0] == (key==:move && @detail ? :position : key) } if [:move,:waypoint,:advance,:stop,:patrol].include?(key)
-        options.select! { |c| [:train_once,:train,:stop_training,:cancel_training,:research,:upgrade].include?(c[0]) } if key == :production
-        if !delayed && [:production,:gather,:orders].include?(key) && !@view.selection.empty? &&
-            @seat.respond_to?(:awaiting?) && @seat.awaiting?
-          @pending_menu=[key,@view.sector,@view.selection.map(&:first),Process.clock_gettime(Process::CLOCK_MONOTONIC)+8]
-          return
-        elsif options.empty?
-          @say.call(if @view.selection.empty? then _('Select workers, troops or a building first.')
-            elsif @seat.respond_to?(:awaiting?) && @seat.awaiting? then _('Orders are loading.')
-            else _('No orders of this kind are available here.') end)
-        else
-          index = options.size==1 && key!=:orders && !delayed ? 0 : @choose.call(_('Orders'),options.map { |c| order_label(c) })
-          return unless index.is_a?(Integer) && index.between?(0,options.size-1)
-          choice = options.fetch(index)
-          return if choice[0] == :cancel_training && !@confirm.call(_('Cancel the last recruit?'))
-          issue_order(choice)
-        end
+        open_order_menu(key, delayed)
       else
         if (m = /\A(group|store|extend)([1-9])\z/.match(key.to_s))
           store = m[1] != 'group'
@@ -495,6 +410,109 @@ module GameRoomRTS
     end
 
     private
+    def bind_battle_context
+      @grid.bind_context(_('Battle map')) do |menu|
+        menu.option(_('Inspect this sector')) { dispatch(:inspect) }
+        menu.option(_('Next object here')) { dispatch(:next_object) }
+        menu.option(_('Previous object here')) { dispatch(:previous_object) }
+        menu.option(_('Use the selected object')) { dispatch(:use_target) } if @target
+        menu.submenu(_('Find a sector')) do |sub|
+          @landmarks.each { |_,_,kind,_,name| sub.option(name) { dispatch(:"next_#{kind}") } }
+        end
+        menu.option(@detail ? _('Return to the map') : _('Explore inside the sector')) { dispatch(:zoom) }
+        menu.option(_('Orders for the selection')) { dispatch(:orders) } unless @view.actions.empty?
+        menu.option(_('Costs and requirements')) { dispatch(:plans) } unless @view.selection.empty?
+        menu.option(_('Find a unit or building')) { dispatch(:directory) }
+        selected=!@view.selection.empty?
+        menu.submenu(_('Selection')) do |sub|
+          sub.option(_('Next idle worker')) { dispatch(:idle) }
+          sub.option(_('Select workers')) { dispatch(:worker) }
+          sub.option(_('Select a building')) { dispatch(:buildings) }
+          sub.option(_('Previous building')) { dispatch(:previous_building) }
+          sub.option(_('Select troops')) { dispatch(:forces) }
+          sub.option(_('Previous troop group')) { dispatch(:previous_forces) }
+          sub.option(_('Select one unit here')) { dispatch(:one_unit) } unless @view.local_units.empty?
+          if selected
+            sub.option(_('Return to the selection')) { dispatch(:locate) }
+            sub.option(@following ? _('Stop following') : _('Follow the selected unit')) { dispatch(:follow) } if @view.selection.any? { |r| World::TROOPS.key?(r[1]) }
+            sub.option(_('Inspect the selection')) { dispatch(:selection) }
+            sub.option(_('Clear selection')) { dispatch(:clear) }
+          end
+        end
+        slots=@view.saved_slots
+        if selected || !slots.empty?
+          menu.submenu(_('Groups')) do |sub|
+            sub.option(_('Select a saved group')) { choose_group('group',slots) } unless slots.empty?
+            if selected
+              sub.option(_('Save the selection as a group')) { choose_group('store',(6..9).to_a) }
+              sub.option(_('Add the selection to a group')) { choose_group('extend',slots) } unless slots.empty?
+            end
+          end
+        end
+        menu.option(_('Resources and housing')) { dispatch(:economy) }
+        menu.option(_('Current objective')) { dispatch(:objective) }
+        event_channel_menu(menu)
+        menu.option(_('Surrender')) { dispatch(:resign) } if @skirmish && !@seat.roster.empty?
+      end
+    end
+
+    def inspect_current_sector
+      v = @view.inspect_sector
+      if v[:visibility]==:loading
+        @inspect_when_ready=@view.sector
+        return
+      end
+      text = [coordinate,sector_label(v)]
+      text << detail_name if @detail
+      if v[:visibility]==:remembered
+        (v[:last_contacts] || {}).each { |(_,kind),n| text<<(_('%{unit}: %{count}') % {unit:label(kind),count:n}) }
+      end
+      if v[:visibility] == :visible
+        v[:counts].sort_by { |(side,kind),_| [side,kind.to_s] }.each do |(side,kind),amount|
+          text << (_('%{side}: %{unit}, %{count}.') % {
+            side: @seat.allied?(side) ? _('Friendly') : _('Enemy'), unit:label(kind),count:amount })
+        end
+        gold, wood, stone = v[:deposits]
+        text << (_('Gold deposit: %{count}.') % {count:gold}) if gold.positive?
+        text << (_('Timber: %{count}.') % {count:wood}) if wood.positive?
+        text << (_('Stone: %{count}.') % {count:stone}) if stone && stone.positive?
+        text<<(_('Free building plots: %{count}.') % {count:v[:plots]}) if v[:plots].to_i.positive?
+        if v[:exits] && !v[:exits].empty?
+          exits=v[:exits].map do |dest,kind,open|
+            place=@grid.coordinate_label(dest%@seat.width,dest/@seat.width)
+            if !open then _('Blocked: %{place}') % {place:place}
+            elsif kind==:bridge then _('Bridge to %{place}') % {place:place}
+            elsif kind==:portal || kind==:teleport then _('Portal to %{place}') % {place:place}
+            else place end
+          end
+          text<<(_('Land exits: %{places}.') % {places:exits.join(', ')})
+        end
+      end
+      @say.call(text.join(' '))
+    end
+
+    def open_order_menu(key, delayed)
+      options = order_options
+      options.select! { |c| c[0] == :work } if key == :gather
+      options.select! { |c| c[0] == (key==:move && @detail ? :position : key) } if [:move,:waypoint,:advance,:stop,:patrol].include?(key)
+      options.select! { |c| [:train_once,:train,:stop_training,:cancel_training,:research,:upgrade].include?(c[0]) } if key == :production
+      if !delayed && [:production,:gather,:orders].include?(key) && !@view.selection.empty? &&
+          @seat.respond_to?(:awaiting?) && @seat.awaiting?
+        @pending_menu=[key,@view.sector,@view.selection.map(&:first),Process.clock_gettime(Process::CLOCK_MONOTONIC)+8]
+        return
+      elsif options.empty?
+        @say.call(if @view.selection.empty? then _('Select workers, troops or a building first.')
+          elsif @seat.respond_to?(:awaiting?) && @seat.awaiting? then _('Orders are loading.')
+          else _('No orders of this kind are available here.') end)
+      else
+        index = options.size==1 && key!=:orders && !delayed ? 0 : @choose.call(_('Orders'),options.map { |c| order_label(c) })
+        return unless index.is_a?(Integer) && index.between?(0,options.size-1)
+        choice = options.fetch(index)
+        return if choice[0] == :cancel_training && !@confirm.call(_('Cancel the last recruit?'))
+        issue_order(choice)
+      end
+    end
+
     def event_channel_menu(menu)
       menu.submenu(_('Event channels')) do |sub|
         Alerts::CHANNELS.each_key do |name|

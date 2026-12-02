@@ -113,6 +113,12 @@ module GameRoomRTS
         bank&.close
         result=@journey.leave(story)
       end
+      present_result(story, result, id)
+      result
+    end
+
+    private
+    def present_result(story, result, id)
       case result
       when :victory then @say.call(story.victory_text)
       when :unsaved_victory then @say.call(_('Mission complete. Campaign progress could not be saved.'))
@@ -126,10 +132,8 @@ module GameRoomRTS
           @program.save_audio_history(self)
         end
       end
-      result
     end
 
-    private
     def stage_title(id)
       stage=id==:outpost ? Campaign::OUTPOST : Campaign::STAGES.fetch(id)
       stage.name
