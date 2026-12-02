@@ -421,7 +421,10 @@ module GameRoomRTS
       when :alerts
         return unless data.is_a?(Hash) && data['notes'].is_a?(Array)
         @notice_tick=data['tick'] if data['tick'].is_a?(Integer)
-        @notices.concat(data['notes'].first(Alerts::ALL_KEEP).map { |t,kind,s,v,n| [t,enum(kind),s,enum(v)||v,n] })
+        @notices.concat(data['notes'].first(Alerts::ALL_KEEP).filter_map do |t,kind,s,v,n|
+          type=Alerts::WIRE_KINDS[kind.to_s]
+          [t,type,s,enum(v)||v,n] if type
+        end)
         @notices.shift([@notices.size-Alerts::ALL_KEEP,0].max)
       end
     end

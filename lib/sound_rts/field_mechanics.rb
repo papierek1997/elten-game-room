@@ -15,7 +15,7 @@ module GameRoomRTS
       repairable?(u) && u.hp<maximum_health(u)
     end
     def maximum_health(u)
-      hull_stats(u)&.first || World::TROOPS[u.kind]&.first || World::BUILDINGS.fetch(u.kind)[3]
+      FleetRules.maximum_health(u.kind,@equipment[u.id])
     end
     def published_objects(seat,s)
       return [] unless visible?(seat,s)

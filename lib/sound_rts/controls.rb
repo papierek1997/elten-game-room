@@ -67,6 +67,15 @@ module GameRoomRTS
     def available
       @seat.roster.reject { |r| r[5]&.first==:aboard }
     end
+    def maximum_health(row)
+      status=@seat.fleet_status(row[0]) if FleetRules::HULL.key?(row[1]) && @seat.respond_to?(:fleet_status)
+      FleetRules.maximum_health(row[1],status && status[:equipment])
+    end
+    def repair_target?(row)
+      !row[4] && row[5]&.first!=:aboard &&
+        (World::BUILDINGS.key?(row[1]) || @seat.tree.property(row[1],'is_repairable','0')=='1') &&
+        row[3]<maximum_health(row)
+    end
     def number(row)
       n=@seat.unit_number(row[0]) if @seat.respond_to?(:unit_number)
       return n if n
@@ -224,7 +233,7 @@ module GameRoomRTS
         id,k,s,_,site,job=r
         if site || job&.first==:upgrade
           [k,site ? :construction : :upgrading]
-        elsif World::BUILDINGS.key?(k) || World::TRANSPORT.key?(k)
+        elsif World::BUILDINGS.key?(k) || World::TRANSPORT.key?(k) || FleetRules::HULL.key?(k)
           id
         else
           [k,s,job,@seat.respond_to?(:automation_flags) && @seat.automation_flags(id)]
@@ -298,7 +307,7 @@ module GameRoomRTS
           end
           context[:local].each do |r|
             options << [:resume_build,r[0],ids] if r[4]
-            options << [:repair,r[0],ids] if !r[4] && (World::BUILDINGS.key?(r[1]) || @seat.tree&.property(r[1],'is_repairable')=='1') && r[3]<(World::TROOPS[r[1]]&.first || World::BUILDINGS.fetch(r[1])[3])
+            options << [:repair,r[0],ids] if repair_target?(r)
           end
         end
         unless tech[:spells].empty?

@@ -27,7 +27,12 @@ speed.choices.each do |choice|
   assert_equal(rate,options['speed'])
   assert(game.notification_variant(options).include?(label))
 end
-assert_equal(16,game.maximum_players)
+assert_equal(8,game.maximum_players)
+wide=game.default_options.merge('map'=>'js13')
+assert_equal(nil,game.validation_error(wide,player_count:8))
+assert_equal('This map is for 4 to 8 players.',game.validation_error(wide,player_count:9))
+map_label=game.option_definitions.find { |o| o.key=='map' }.choices.find { |c| c.value=='js13' }.label
+assert(map_label.end_with?('(4–8)'),"The table offered more seats than the service: #{map_label}")
 assert_equal(nil,game.validation_error(game.default_options,player_count:8))
 assert(game.validation_error(game.default_options.merge('team_size'=>2),player_count:3))
 repo=Object.new

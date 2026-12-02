@@ -109,4 +109,18 @@ end
   text=field.send(:plan_details,plan[1])
   assert(text.index('Requires:')<text.index('Gold:'),text)
 end
-puts 'Native fleet menu: compact list, assignment, cancellation, repeat, group/stale guards; wall confirmation and locked plan order passed.'
+# A reinforced transport is damaged at 44/45 even though its base hull has only 30 HP.
+w.send(:share_tech,0,:air_hull)
+transport=w.send(:lent_unit,0,:air_transport,0)
+worker=seat.roster.find { |row| row[1]==:worker }.first
+view.goto(0);view.directory_select([worker])
+repair=[:repair,transport.id,[worker]]
+target=[:own,transport.id]
+assert_equal(45,w.send(:maximum_health,transport))
+assert(!view.actions.include?(repair),'A fully repaired transport must not offer a repair')
+assert(!field.send(:objects_here,useful:true).any? { |id,_| id==target },'A healthy transport is not a useful repair target')
+transport.hp-=1
+assert(view.actions.include?(repair),'Worker omitted a damaged reinforced transport')
+assert(field.send(:objects_here,useful:true).any? { |id,_| id==target },'Useful targets omitted a damaged reinforced transport')
+assert_equal(:ok,view.execute(repair))
+puts 'Native fleet menu: crew, wall warnings, plans and reinforced repair targets passed.'

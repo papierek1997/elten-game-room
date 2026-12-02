@@ -24,6 +24,11 @@ module GameRoomRTS
       air_positions:[:workshop,15,20,90,[:mill]]
     }.freeze
     module_function
+    def maximum_health(kind,equipment)
+      hull=HULL[kind]
+      return hull.first if hull && equipment && (equipment.include?(:hull) || equipment.include?(:air_hull))
+      World::TROOPS[kind]&.first || World::BUILDINGS.fetch(kind)[3]
+    end
     def equipment(kind)
       return %i[air_hull air_fireproof air_positions] if kind==:air_transport
       return [] unless SHIPS.include?(kind)

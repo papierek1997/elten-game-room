@@ -15,6 +15,8 @@ module GameRoomRTS
       alerts:%i[sector_harassed attack under_attack depleted lost losses eliminated surrender defeat fire panic retreat]
     }.freeze
     PRIORITY = {defeat:7,surrender:6,eliminated:6,losses:6,panic:5,fire:4,retreat:4,spell_failed:3,retrofitted:2,attack:5,under_attack:5,offensive:4,sector_secured:4,sector_defended:4,sector_harassed:5,lost:6,depleted:3,queue_failed:3,no_launch_space:3,unload_blocked:3,researched:2,built:1,trained:1}.freeze
+    # :losses is assembled by each listener from individual :lost notices.
+    WIRE_KINDS=(PRIORITY.keys-[:losses]).to_h { |kind| [kind.to_s,kind] }.freeze
     URGENT=%i[sector_harassed defeat surrender eliminated lost losses attack under_attack panic fire retreat].freeze
     LOSS_WINDOW=4
     TTL=32

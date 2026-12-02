@@ -207,7 +207,7 @@ class GameRoomLiveSessionStore
     @mutex.synchronize { @rooms[table_id]&.take_public_game_previews(session_id.to_i) || [] }
   end
 
-  def create_room(name:, game:, owner:, game_options:, capacity: GameRoomTableControl::DEFAULT_LIMIT, private_table: false, resume_save_id: nil, bot_count: 0, bot_names: nil, tournament_match: nil, stack_entries: STACK_ENTRIES, creation_guard: nil)
+  def create_room(name:, game:, owner:, game_options:, capacity: MAX_CAPACITY, private_table: false, resume_save_id: nil, bot_count: 0, bot_names: nil, tournament_match: nil, stack_entries: STACK_ENTRIES, creation_guard: nil)
     unless stack_entries.is_a?(Integer) && stack_entries.between?(STACK_ENTRIES, 32_768)
       raise ArgumentError, "Invalid session history capacity"
     end
@@ -215,7 +215,7 @@ class GameRoomLiveSessionStore
     account = invitation_account_identity
     raise GameRoomNetworkErrors::GamePaused, 'Room creation account changed' unless same_user?(account.last, owner)
     table_id = unused_identifier
-    maximum = [bounded_capacity(capacity), GameRoomTableControl.seat_limit(game)].min
+    maximum = bounded_capacity(capacity)
     offline = @local_view && endpoint.respond_to?(:offline?) && endpoint.offline?
     metadata = {
       "kind" => KIND,

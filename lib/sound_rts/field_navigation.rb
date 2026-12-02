@@ -194,8 +194,7 @@ module GameRoomRTS
           when :entity then damaged.key?(id)
           when :own
             r=own.fetch(id)
-            r[4] || (World::BUILDINGS.key?(r[1]) || @seat.tree.property(r[1],'is_repairable','0')=='1') &&
-              r[3]<(World::BUILDINGS[r[1]]&.[](3) || World::TROOPS.fetch(r[1]).first)
+            r[4] || @view.repair_target?(r)
           end
         end
       end

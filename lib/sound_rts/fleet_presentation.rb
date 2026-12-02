@@ -83,9 +83,7 @@ module GameRoomRTS
     end
 
     def display_maximum_health(row)
-      status=@seat.fleet_status(row[0]) if @seat.respond_to?(:fleet_status)
-      return FleetRules::HULL.fetch(row[1]).first if status && (status[:equipment]&%i[hull air_hull]).any?
-      World::TROOPS[row[1]]&.first || World::BUILDINGS.fetch(row[1])[3]
+      @view.maximum_health(row)
     end
 
     def health_readout(rows)

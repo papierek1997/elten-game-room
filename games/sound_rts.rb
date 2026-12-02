@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 require_relative 'base'
 require_relative '../lib/game_action_payload'
+require_relative '../lib/table_control'
 
 module GameRoomGames
   class SoundRTS < Base
@@ -21,7 +22,7 @@ module GameRoomGames
     def id; 'sound_rts'; end
     def name; 'SoundRTS'; end
     def short_description; _('Build a settlement, train an army and command it by sound.'); end
-    def maximum_players; 16; end
+    def maximum_players; GameRoomTableControl::MAX_SEATS; end
     def supports_bots?; true; end
     def supports_bot_move_delay?; false; end
     def background_client?; true; end
@@ -59,7 +60,7 @@ module GameRoomGames
       legacy=source['difficulty'] || source[:difficulty]
       result['difficulty']=%w[easy normal hard].include?(legacy) ? legacy : 'easy'
       levels=source['bot_difficulties'] || source[:bot_difficulties]
-      result['bot_difficulties']=levels.is_a?(Hash) ? levels.first(16).to_h.filter_map do |who,level|
+      result['bot_difficulties']=levels.is_a?(Hash) ? levels.first(maximum_players).to_h.filter_map do |who,level|
         [who.downcase,level] if who.is_a?(String) && who.bytesize<=256 && GameRoomParticipants.bot?(who) && %w[easy normal hard].include?(level)
       end.to_h : {}
       result
@@ -85,7 +86,8 @@ module GameRoomGames
       range=GameRoomRTS::OriginalLayouts::SEATS[options['map']]
       return _('Choose a battle map.') unless range
       lo,hi=range
-      return _('This map is for %{min} to %{max} players.') % {min:lo,max:[hi,maximum_players].min} unless player_count.between?(lo,hi)
+      limit=[hi,maximum_players].min
+      return _('This map is for %{min} to %{max} players.') % {min:lo,max:limit} unless player_count.between?(lo,limit)
       if options['team_size']==2 && (player_count<4 || player_count.odd?)
         _('Teams of two need an even number of players and at least two teams.')
       end

@@ -55,6 +55,15 @@ assert_equal([:hull],remote.fleet_status(ship.id)[:equipment])
 assert_equal(nil,remote.fleet_status(ship.id)[:refit])
 assert_equal(nil,remote.fleet_status(enemy.id))
 hall=w.instance_variable_get(:@owned)[0].values.find { |u| u.kind==:hall }
+w.send(:create,0,:farm,0)
+assert_equal(:ok,local.order(:train_once,[hall.id],:worker))
+40.times { w.step }
+drive.call
+history=rts::Alerts.new
+history.ingest(remote.take_notices,tick:remote.notice_tick,audible:false)
+history.select_channel(:economy)
+entry=history.browse(-1)
+assert(entry && entry[1..4]==[:trained,0,:worker,1],'Remote economy history lost the completed recruitment')
 w.send(:create,0,:barracks,0)
 assert_equal(:ok,local.order(:upgrade,[hall.id],:keep))
 assert_equal(:ok,local.order(:pause_upgrade,[hall.id]))
