@@ -26,9 +26,14 @@ module GameRoomRTS
     end
 
     def on_pause(&block); @on_pause=block; end
+    def research_queue(id)
+      f=@factories[id]
+      return [] unless f
+      [f.paid,@paused_research[id]&.first,*f.pending].filter_map { |job| job.kind if job.is_a?(self.class::Research) }
+    end
     def paused_order(id)
       item=@paused_research[id]
-      [:paused_research,item.first.kind] if item
+      [:paused_research,item.first.kind,research_queue(id)] if item
     end
     def busy?(id); !!@factories[id]&.paid; end
     def production_pending?(id)

@@ -2,6 +2,7 @@
 require_relative '../../../lib/sound_rts/controls'
 require_relative '../../../lib/sound_rts/hosted_match'
 require_relative '../../support/assertions'
+require_relative '../../support/sound_rts_orders'
 include GameRoomTest::Assertions
 
 # W and Q select units that accept orders, not passive map scenery.
@@ -88,10 +89,13 @@ assert(hits[0]<hits[1] && hits[1]==133.3,"Forced march did not change the encoun
 # opening is protected. This original map used to send an army on tick zero.
 {easy:960,normal:480,hard:180}.each do |difficulty,limit|
   game=GameRoomRTS::HostedMatch.new(match_id:'grace',layout:'kel6',seed:17,accounts:%w[H Bot],owner:'H',bots:{1=>difficulty})
+  game.extend(SoundRTSAcceptedOrders)
   (limit+360).times { game.step }
-  rows=game.instance_variable_get(:@history).map { |str| JSON.parse(str) }.select { |_,i,_,res| i==1 && res=='ok' }
-  assert_equal(0,rows.find { |_,_,cmd,_| %w[work build train].include?(cmd['cmd']) }.first)
-  first=rows.find { |_,_,cmd,_| cmd['cmd']=='advance' }
+  # Compact journals intentionally retain human orders only. Observe accepted
+  # bot commands at the authority boundary without changing that journal.
+  rows=game.accepted_orders.select { |_,sender,_| sender=='Bot' }
+  assert_equal(0,rows.find { |_,_,cmd| %w[work build train].include?(cmd['cmd']) }.first)
+  first=rows.find { |_,_,cmd| cmd['cmd']=='advance' }
   assert(first && first[0]>=limit)
 end
 puts 'Commandable buildings, remote repair across sectors, idle workers, bounded order queues, priority and skirmish opening verified.'

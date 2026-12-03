@@ -35,6 +35,9 @@ assert_equal(:ok,seat.order(:research,[forge.id],:steel))
 end
 assert_equal([],[:shafts,:steel]-seat.technologies[:known])
 assert(said.empty?,'Background history ingestion spoke over another screen')
+press.call
+assert(said.one? && said.first.include?('Settlement at A1'), 'The first active map frame must introduce the settlement once')
+said.clear
 assert_equal(nil,form.game_room_hotkey_action(5),'Map captured Elten volume down')
 assert_equal(nil,form.game_room_hotkey_action(6),'Map captured Elten volume up')
 press.call(17,16,187)

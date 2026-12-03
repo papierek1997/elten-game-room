@@ -12,7 +12,7 @@ module GameRoomRTS
   class TableBattle
     attr_reader :field,:authority,:radio,:guest
     def initialize(program:,match_key:,owner:,viewer:,accounts:,layout:,seed:,members:,make_field:,
-      on_field:,on_result:,publish_result:,on_spectator: -> {},teams:nil,bots:{},bank:nil,authority:nil,
+      on_field:,on_result:,publish_result:,on_spectator: -> {},teams:nil,bots:{},spectators:false,bank:nil,authority:nil,
       clock: -> {Process.clock_gettime(Process::CLOCK_MONOTONIC)},channel:nil,speed:1)
       @program,@match,@viewer,@clock,@bank=program,match_key,viewer,clock,bank
       @diagnostics=FrameDiagnostics.new
@@ -22,7 +22,7 @@ module GameRoomRTS
         s.between?(0,names.size-1) && Commander::INTERVAL.key?(d) }
       raise ArgumentError,'a non-owner cannot run the world' if !@host && authority
       @authority=@host ? (authority || HostedMatch.new(match_id:match_key,layout:layout,seed:seed,
-        accounts:accounts,owner:owner,teams:teams,bots:bots)) : nil
+        accounts:accounts,owner:owner,teams:teams,bots:bots,spectators:spectators)) : nil
       @radio=Radio.new(channel || GameRoomRealtime::EventChannel.new(program:program,match:match_key,
         owner:owner,viewer:viewer,clock:clock,members:members),match_key:match_key,owner:owner,viewer:viewer,
         authority:@authority,clock:clock)
@@ -43,7 +43,8 @@ module GameRoomRTS
           @battle.listen(number,field:@field,mix:mix)
           on_field.call(@field)
         else
-          on_spectator.call
+          @observer=GuestBattle.new(LocalObservation.new(@authority,viewer),clock:clock,mix:@mix_for,
+            make_field:make_field,ready:->(f){@field=f;on_field.call(f)},finished:->(_){},spectator:on_spectator,speed:speed)
         end
       else
         @guest=GuestBattle.new(@radio,clock:clock,mix:@mix_for,make_field:make_field,speed:speed,
@@ -57,6 +58,7 @@ module GameRoomRTS
       if @host
         @diagnostics.measure('simulation_and_presentation') { @battle.frame(background:background) }
         @diagnostics.measure('network') { @radio.tick }
+        @observer&.frame(background:background)
       else
         @diagnostics.measure('guest_frame') { @guest.frame(background:background) }
       end
@@ -70,6 +72,7 @@ module GameRoomRTS
     def silence
       @battle&.silence
       @guest&.silence
+      @observer&.silence
     end
     def close
       return if @closed
@@ -77,6 +80,7 @@ module GameRoomRTS
       @progress&.close
       @battle&.close
       @guest ? @guest.close : @radio.close
+      @observer&.close
       @bank&.close
       if @program.respond_to?(:write_json)
         begin

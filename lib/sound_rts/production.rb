@@ -62,7 +62,7 @@ module GameRoomRTS
       f=@factories[id]
       return paused_order(id) if f && !f.paid && @paused_research.key?(id)
       job=f && (f.paid || f.pending.first || f.repeat)
-      job ? (job.is_a?(Research) ? [:research,job.kind] : [:train,job,recruitment(f),f.paid]) : paused_order(id)
+      job ? (job.is_a?(Research) ? [:research,job.kind,research_queue(id)] : [:train,job,recruitment(f),f.paid,nil,research_queue(id)]) : paused_order(id)
     end
 
     # This is a count summary, not a reordered production queue. Include

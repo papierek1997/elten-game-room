@@ -31,7 +31,7 @@ assert_equal(:unavailable,seat.order(:resume_upgrade,[hall.id]))
 while seat.factory(hall.id)[:training]; w.step; end
 assert_equal(1,seat.factory(hall.id)[:queued],'Pending recruit was lost or started before upgrade')
 assert_equal(:hall,hall.kind)
-assert_equal(:busy,seat.order(:train_once,[hall.id],:worker))
+assert_equal(:upgrading,seat.order(:train_once,[hall.id],:worker))
 (remaining-1).times { w.step }
 assert_equal(:hall,hall.kind)
 w.step

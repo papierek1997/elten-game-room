@@ -5,13 +5,15 @@ the lobby of that branch only. Synchronize shared changes **from** `main`;
 never merge this branch into `main` or `deathmatch` to publish those changes.
 The normal Power Games installer is built from `main`.
 
-## Experimental testing checkpoint, 2 December 2026
+## Current experimental build
 
-This revision is based on Power Games 2.0.6.15, build 278. It adds per-bot
+This revision is based on Power Games 2.0.6.16, build 279. It adds per-bot
 difficulty, event channels, clearer orders/production feedback, guarded
 earthworks and shores, delivery-and-return orders, paused research/building
 upgrades, and the fleet/fire rules described below. Keep all test participants
-on the same revision; it uses private battle dialect 5 and journal format 4.
+on the same revision; it uses private battle dialect 7, handover journal 6
+and mission format 5. Handover journals 4 and 5 retain their original bot
+strategy when replayed. Campaign commanders also retain the existing strategy.
 It is a source-branch test build, not a new official Power Games release.
 
 An online table has at most eight playing seats, humans and bots combined.
@@ -27,21 +29,39 @@ For joint playtesting, cover these paths:
 - Compare a defended sector with a captured one; wait for 15 seconds of peace.
   Three separate incoming attacks in a minute should warn about harassment,
   with reminders no more often than every 30 seconds during further attacks.
+- Use A/Shift+A to open Building for selected workers, search by name, confirm
+  once or cancel with Escape. F10's Group building orders preference restores
+  the flat list and is shared with the campaign, not other table participants.
+- Check research progress with V, including while paused for recruitment.
+  Available building orders state costs; blocked ones state prerequisites first.
+- Join during a battle with and without spectator viewing enabled. Surrender
+  without leaving the table and switch permitted observer perspectives.
 
 Targeted simulation, native-control, five-language, staged-package and replay
-checks accompany these changes. One recorded battle replays all 163 orders to
-the same outcome, replacing 17 immediate secured reports with four grouped
-defended reports for that player. The journal and personal diagnostics are not
+checks accompany these changes. A version-5 recorded battle replays all 125
+human orders and regenerates the same computer-command digest, final armies
+and resources at tick 14341. The journal and personal diagnostics are not
 part of this repository. Independent two-player acceptance and competitive
 balance testing of this revision remain outstanding.
 
-Known presentation follow-ups: the opening sector introduction can be missing;
-the final defeat message still suggests observing after the whole battle ends;
-and the homogeneous infantry selection label needs separate wording from a
-mixed foot army. The standard no-settlement-building defeat rule is unchanged.
+The opening sector introduction also runs on the first active map update after
+silent table attachment. Garrison occupancy precedes the sector in selection
+speech; partial boarding distinguishes accepted passengers from a full refusal.
+Ordinary economy notices older than three seconds stay in history without
+being spoken automatically. Combat progress reports count new results once a
+minute; the closing sector report counts the whole engagement by unit type.
+The standard no-settlement-building defeat rule is unchanged.
 The general quality check uses the unchanged repository baseline. The
 commander's scouting decisions use the same seeded shuffle in Ruby and
 in ELTEN, including after a host handoff.
+
+New normal and hard skirmish commanders can suspend military autorecruitment
+to fund research or siege equipment without cancelling already paid recruits.
+Visible fortifications encourage forge/workshop development and catapults.
+An investment has a bounded saving period, and threats near home release the
+reserve and the opening recruitment cap for defence. Economic decisions and
+enemy estimates still use only the commander's own observed seat data; unit
+prices, health, weapons and resource income are not increased for the computer.
 
 For the current feature-by-feature comparison, including player controls and remaining differences, see [SoundRTS parity](SOUND_RTS_PARITY.md). Dated checkpoints below describe the build tested at the time.
 

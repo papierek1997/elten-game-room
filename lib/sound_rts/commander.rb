@@ -2,6 +2,7 @@
 require_relative 'world'
 require_relative '../game_random'
 require_relative 'scouting'
+require_relative 'commander_development'
 
 module GameRoomRTS
   # The same seat boundary as a human. Never give the strategy a world
@@ -24,6 +25,7 @@ module GameRoomRTS
     def objects(s); @world.published_objects(@seat,s); end
     def automation_flags(id); @world.automation_flags(@seat,id); end
     def find_sector(from,kind,step); @world.find_sector(@seat,from,kind,step); end
+    def unit_mana(id); @world.unit_mana(@seat,id); end
     def owned_point(id); @world.owned_point(@seat,id); end
     def target_point(sector,id); @world.target_point(@seat,sector,id); end
     def visible_sectors; @world.visible_sectors(@seat); end
@@ -37,7 +39,7 @@ module GameRoomRTS
     def build_choices(sector); @world.build_choices(@seat,sector); end
     def can_train?(kind); @world.can_plan_train?(@seat,kind); end
     def producer_trains?(kind,type); @world.trainable?(@seat,kind,type); end
-    def stranded?; @world.stranded?(@seat); end
+    def stranded?(ignore_sites:false); @world.stranded?(@seat,ignore_sites:ignore_sites); end
     def allied?(seat); @world.allied?(@seat, seat); end
     def order(kind, ids, target = nil)
       @world.command(@seat, summary[:sequence]+1, kind, ids, target)
@@ -45,6 +47,7 @@ module GameRoomRTS
   end
 
   class Commander
+    include CommanderDevelopment
     INTERVAL = {easy: 24, normal: 16, hard: 10}.freeze
     # Simulation ticks, not wall time. Defence and the civilian economy do
     # not stop during the opening. Expedition membership is deterministic
@@ -54,10 +57,12 @@ module GameRoomRTS
     # One planning pass on this commander's own view. Never retained between ticks.
     Turn = Struct.new(:economy, :tick, :units, :orcs, :hall, :fort, :farm, :worker, :foot, :base, :home,
       :visible, :island, :coast, :sea_plan, :isolated, :flight, :kinds, :workers, :tech, :spell_route,
-      :air_port, :forts, :army, :builder, :available, :gatherers, :exhausted, :militia, :boats, keyword_init: true)
+      :air_port, :forts, :army, :builder, :available, :gatherers, :exhausted, :militia, :boats,
+      :saving,:siege_front,:development_build,:development_recruit,:home_threat,keyword_init: true)
     private_constant :Turn
 
-    def initialize(seat, difficulty: :normal, seed: 0, scripted:false)
+    def initialize(seat, difficulty: :normal, seed: 0, scripted:false,strategy:scripted ? 1 : 2)
+      @strategy=strategy
       @seat = seat
       seat.computer_control if seat.respond_to?(:computer_control)
       @interval = INTERVAL.fetch(difficulty)
@@ -83,8 +88,13 @@ module GameRoomRTS
       @next = tick + @interval
       units = @seat.roster
       return if units.empty?
-      if !units.any? { |u| World::TROOPS.key?(u[1]) } && @seat.stranded?
-        return @seat.order(:resign,[])
+      unless units.any? { |u| World::TROOPS.key?(u[1]) }
+        return @seat.order(:resign,[]) if @seat.stranded?
+        # A site cannot finish without a builder. Reclaim one at a time,
+        # only when no other recovery or defence is left, to fund a worker.
+        if @strategy>=2 && (site=units.find { |u| u[4] }) && @seat.stranded?(ignore_sites:true)
+          return @seat.order(:cancel_job,[site[0]],:construction)
+        end
       end
       turn = Turn.new(economy: economy, tick: tick, units: units)
       turn.orcs=turn.units.any? { |u| [:peon,:great_hall].include?(u[1]) }
@@ -93,6 +103,8 @@ module GameRoomRTS
       turn.home = (turn.base || turn.units.first)[2]
       survey_front(turn)
       plan_summons(turn)
+      plan_army_research(turn)
+      plan_fleet_refits(turn)
       plan_construction(turn)
       assign_workers(turn)
       recruit_forces(turn)
@@ -113,10 +125,12 @@ module GameRoomRTS
           @enemy[s] = [turn.tick, hostile.any? { |(_owner,k),_v| World::BUILDINGS.key?(k) },
             hostile.any? { |(_owner,k),_v| World::TROOPS[k]&.last == :air },
             hostile.sum { |(_owner,k),n| World::TROOPS[k] && !World::WORKERS.include?(k) ? n : 0 },
-            hostile.any? { |(_owner,k),_| %i[hall keep castle great_hall tower].include?(k) }]
+            hostile.any? { |(_owner,k),_| %i[hall keep castle great_hall tower].include?(k) },
+            hostile.sum { |(_owner,k),n| FORTIFICATIONS.include?(k) ? n : 0 }]
         end
       end
       @enemy.delete_if { |_s,(last,building,_)| !building && turn.tick-last > 80 }
+      turn.home_threat=@enemy.any? { |s,e| distance(s,turn.home)<=1 && e[3].to_i.positive? }
       @bad_goals.delete_if { |_s, expiry| turn.tick >= expiry }
       @chart.begin_turn(turn.units,turn.tick)
       turn.island=@chart.travelled(:land,turn.home)
@@ -125,16 +139,70 @@ module GameRoomRTS
         (turn.island.size<12 || @chart.frontier(turn.island,:land).empty?)
       # A landlocked plateau may have neither a road nor a harbour. The map
       # is not stuck: develop flight using the same visible choices as a human.
-      turn.isolated=turn.base && !turn.orcs && !turn.sea_plan && @seat.original_board? &&
+      blocked_front=turn.island.keys.any? { |s| !Array(@chart.blocked_exits[s]).empty? }
+      turn.isolated=!blocked_front && turn.base && !turn.orcs && !turn.sea_plan && @seat.original_board? &&
         @chart.frontier(turn.island,:land).empty? && @enemy.keys.none? { |s| turn.island.key?(s) } &&
         turn.island.size<@seat.width*@seat.height
       turn.flight=turn.isolated || (!turn.orcs && turn.units.any? { |u| u[1]==:lair })
       turn.kinds=turn.units.map { |u| u[1] }.tally
       turn.workers = turn.units.select { |u| u[1] == turn.worker }
       mages=(turn.kinds[:mage] || @spell_wave && turn.kinds[:tower]) && !turn.kinds[:lair] && (turn.isolated || turn.kinds[:workshop] || @spell_wave)
-      turn.tech=@seat.technologies if mages
+      turn.tech=@seat.technologies
       turn.spell_route=mages && (turn.tech[:available].include?(:summon_dragon) || turn.tech[:known].include?(:summon_dragon))
       turn.air_port=turn.spell_route && turn.isolated && !turn.kinds[:workshop] && turn.tech[:known].include?(:summon_dragon)
+    end
+
+    def plan_army_research(turn)
+      return develop_army(turn) if @strategy>=2
+      return if !turn.base || turn.tick<(@research_next || 240) || @level==:easy
+      @research_next=turn.tick+120
+      wishes=[]
+      wishes.concat(%i[shafts incendiary longbows leathers]) if turn.kinds.fetch(:archer,0)+turn.kinds.fetch(:dark_archer,0)>=3
+      wishes.concat(%i[steel mail]) if turn.kinds.fetch(:infantry,0)+turn.kinds.fetch(:rider,0)>=3
+      wishes.concat(%i[hull fireproof]) if FleetRules::SHIPS.sum { |k| turn.kinds.fetch(k,0) }>=2
+      wishes.concat(%i[air_hull air_fireproof air_positions]) if turn.kinds.fetch(:air_transport,0)>=2
+      wishes.each do |tech|
+        next unless turn.tech[:available].include?(tech) && !turn.tech[:known].include?(tech)
+        lab,gold,wood=Development::TECH.fetch(tech)
+        next unless turn.economy[:gold]>=gold+12 && turn.economy[:wood]>=wood+10
+        building=turn.units.find { |u| u[1]==lab && !u[4] && !u[5] }
+        next unless building
+        break if @seat.order(:research,[building[0]],tech)==:ok
+      end
+    end
+
+    def plan_fleet_refits(turn)
+      return if @level==:easy || turn.tick<(@refit_next || 240)
+      @refit_next=turn.tick+120
+      turn.units.each do |row|
+        next if row[4] || row[5] || @enemy.keys.any? { |s| distance(s,row[2])<=1 }
+        eligible=FleetRules.equipment(row[1]) & turn.tech[:known]
+        next if eligible.empty?
+        status=@seat.fleet_status(row[0])
+        tech=(eligible-status[:equipment]).first
+        next unless tech
+        g,w=FleetRules.retrofit_price(row[1],tech)
+        next unless turn.economy[:gold]>=g+12 && turn.economy[:wood]>=w+10
+        if @seat.order(:refit,[row[0]],tech)==:ok
+          row[5]=[:refit,tech]
+          break
+        end
+      end
+    end
+
+    def attack_known_barrier(units,reach,turn)
+      blocked=reach.keys.flat_map { |s| Array(@chart.blocked_exits[s]).map { |to| [s,to] } }
+      return false if blocked.empty?
+      candidates=blocked.flatten.uniq.select { |s| turn.visible.include?(s) }.flat_map { |s| @seat.objects(s).map { |r| [s,r] } }
+      victim=candidates.select { |s,r| r[0]==0 && !@seat.allied?(r[2]) && %i[earthwork wall massive_wall gate massive_gate].include?(r[3]) }.
+        min_by { |s,r| [distance(units.first[2],s),r[1]] }
+      return false unless victim
+      s,row=victim; target=[s,row[3],row[1]]
+      changed=units.reject { |u| u[5]==[:focus_fire,*target] }
+      return true if changed.empty?
+      accepted=false
+      changed.each_slice(64) { |group| accepted=true if @seat.order(:focus_fire,group.map(&:first),target)==:ok }
+      accepted
     end
 
     def plan_summons(turn)
@@ -176,6 +244,12 @@ module GameRoomRTS
         turn.farm
       elsif !turn.orcs && !turn.kinds.key?(:mill)
         :mill
+      elsif turn.development_build
+        turn.development_build
+      elsif !turn.orcs && turn.kinds.fetch(:archer,0)>=4 && !turn.kinds.key?(:forge)
+        :forge
+      elsif !turn.orcs && turn.island.keys.any? { |s| !Array(@chart.blocked_exits[s]).empty? } && !turn.kinds.key?(:workshop)
+        :workshop
       elsif turn.sea_plan && turn.units.none? { |u| u[1]==:shipyard }
         :shipyard
       elsif turn.isolated && !turn.spell_route && !turn.kinds.key?(:lair)
@@ -237,6 +311,7 @@ module GameRoomRTS
         else
           i%3==1 || i.zero? && turn.gatherers.size==2 && turn.economy[:wood]<4 ? 1 : 0
         end
+        resource=0 if @strategy>=2 && turn.economy[:wood]>=30 && turn.economy[:wood]>turn.economy[:gold]*3
         next if u[5]&.first==:gather && u[5][2]==resource && mine_danger(u[5][1]).zero?
         reach=@chart.travelled(:land,u[2])
         # A lumber mill can receive timber without a hall. Save the opening
@@ -295,9 +370,10 @@ module GameRoomRTS
             production(u[0],nil)
             next
           end
-          production(u[0],type) if type && @seat.producer_trains?(u[1],type)
+          production(u[0],turn.saving ? nil : type) if type && @seat.producer_trains?(u[1],type)
         end
       end
+      recruit_siege(turn) if @strategy>=2
       turn.forts.each do |fort|
         ranged = turn.army.count { |u| u[1] == :archer }
         type = !turn.orcs && @seat.can_train?(:archer) && (@enemy.any? { |_s,(_,_,air)| air } || ranged*3 < turn.army.size) ? :archer : turn.foot
@@ -306,20 +382,25 @@ module GameRoomRTS
         type=nil if turn.sea_plan && turn.army.size>=5 && turn.units.none? { |u| u[1]==:boat }
         type=nil if (!turn.base && !turn.workers.empty?) || (turn.isolated && turn.army.count { |u| World::TROOPS[u[1]].last==:land }>=3)
         land_count=turn.army.count { |u| World::TROOPS[u[1]].last==:land }
-        type=nil if @pace && ((@level==:easy && land_count>=5) || (turn.tick<@pace.first && land_count>=@pace[2]))
+        type=nil if @pace && !(@strategy>=2 && turn.home_threat) && ((@level==:easy && land_count>=5) || (turn.tick<@pace.first && land_count>=@pace[2]))
         # If only flyers can currently reach the other side, preserve the
         # price of an aircraft instead of spending the last gold on archers.
         type=nil if turn.flight && !turn.coast && @enemy.keys.none? { |s| turn.island.key?(s) } && land_count>=2
+        type=nil if turn.saving
         production(fort[0],type)
       end
+      recruit_siege(turn) if @strategy<2
       yards=turn.units.select { |u| u[1]==:shipyard && !u[4] }
       turn.boats=turn.units.select { |u| u[1]==:boat }
       yards.each do |yard|
-        production(yard[0],turn.boats.empty? ? :boat : (turn.army.count { |u| u[1]==:destroyer }<2 ? :destroyer : nil))
+        type=turn.boats.empty? ? :boat : (turn.army.count { |u| u[1]==:destroyer }<2 ? :destroyer : nil)
+        production(yard[0],turn.saving ? nil : type)
       end
     end
 
     def deploy_forces(turn)
+      turn.army=turn.army.reject { |u| u[5]&.first==:refit }
+      turn.boats=turn.boats.reject { |u| u[5]&.first==:refit }
       field_army=turn.army+turn.militia
       if @pace
         # A visible enemy base or scout is not an invasion. Reinforcements
@@ -339,11 +420,11 @@ module GameRoomRTS
         if turn.exhausted && !turn.boats.empty?
           field_army |= turn.gatherers.drop(1)
         end
-        field_army=expedition(field_army,turn.tick) if @level==:easy || turn.tick<@pace.first+3*@pace[1]
+        field_army=expedition(field_army,turn.tick)
         field_army=field_army.reject { |u| threatened.include?(u[2]) || (u[5]&.first==:advance && threatened.include?(u[5][1])) } unless threatened.empty?
       end
       ferry_ids=ferry(turn.boats,turn.units,field_army,turn.home,turn.island,turn.tick,turn.exhausted)
-      carriers=turn.units.select { |u| u[1]==:air_transport }
+      carriers=turn.units.select { |u| u[1]==:air_transport && u[5]&.first!=:refit }
       ferry_ids.merge!(airlift(carriers,turn.units,field_army,turn.home,turn.island,turn.tick)) unless carriers.empty?
       ready=field_army.reject { |u| ferry_ids[u[0]] || %i[embark aboard].include?(u[5]&.first) }
       direct_groups(turn, ready)
@@ -352,6 +433,9 @@ module GameRoomRTS
     def direct_groups(turn, ready)
       ready.group_by { |u| [World::TROOPS[u[1]].last,u[2]] }.each do |(medium,at),here|
         reach=@chart.travelled(medium,at)
+        if medium==:land && attack_known_barrier(here,reach,turn)
+          next
+        end
         enemy=enemy_goal(reach,at,turn.home)
         if !enemy && medium==:water && (base_goal=@enemy.find { |_,entry| entry[1] }&.first)
           # A destroyer cannot sail onto the competing town hall; escort
@@ -381,16 +465,20 @@ module GameRoomRTS
           # training cycle. Assemble locally; never wait to defend home, or
           # forever when the rest of the army cannot afford to reinforce.
           threat=@enemy.dig(enemy,3).to_i
-          if !turn.flight && medium==:land && at==turn.home && enemy!=turn.home && threat>=3 && reach[enemy].to_i>1 && turn.base && !turn.forts.empty? &&
+          threat+=@enemy.dig(enemy,5).to_i*4 if @strategy>=2
+          assembly=at==turn.home || @strategy>=2 && turn.forts.any? { |u| u[2]==at }
+          if !turn.flight && medium==:land && assembly && enemy!=at && threat>=3 && reach[enemy].to_i>1 && turn.base && !turn.forts.empty? &&
               turn.economy[:gold]>=Training::UNITS.fetch(turn.foot)[0] && turn.available>0 && here.size<[threat,8].min
             started=(@rally_since[medium]||=turn.tick)
             next if turn.tick-started<320
           end
-          @rally_since.delete(medium) if at==turn.home
+          @rally_since.delete(medium) if assembly
           march(here,enemy,turn.tick)
         else
           scout=here.find { |u| u[5]&.first==:advance } || here.first
-          next if scout[5]&.first==:advance && reach.key?(scout[5][1]) && @chart.age(scout[5][1])<0
+          # Seeing or visiting a destination with another unit is not arrival.
+          # Keep the scout's current leg instead of reversing it every planner tick.
+          next if scout[5]&.first==:advance && reach.key?(scout[5][1])
           front=@chart.frontier(reach,medium).reject { |s| s==at || @bad_goals.key?([medium,at,s]) }
           # Fallback only when something could actually have changed: do not
           # shuttle an idle garrison up and down its completely charted beach.
@@ -416,6 +504,13 @@ module GameRoomRTS
         candidates=units.reject { |u| @expedition.key?(u[0]) }
         if @level==:easy && allowance.zero? && candidates.any? { |u| World::TROOPS[u[1]].last==:air } && units.none? { |u| @expedition[u[0]] && World::TROOPS[u[1]].last==:air }
           allowance=1
+        end
+        if @level!=:easy && !candidates.empty?
+          air=candidates.count { |u| World::TROOPS[u[1]].last==:air }
+          need=air.positive? ? [3,size].min : size
+          @reinforce_since ||= tick
+          return units.select { |u| @expedition[u[0]] } if candidates.size<need && tick-@reinforce_since<320
+          @reinforce_since=nil
         end
         chosen=candidates.sort_by { |u| [World::TROOPS[u[1]].last==:land ? 1 : 0,u[0]] }.first(allowance)
         chosen.each { |u| @expedition[u[0]]=true }

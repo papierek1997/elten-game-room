@@ -24,7 +24,9 @@ assert_equal(:ok, world.command(0,6,:move,[c],4))
 assert_equal(:visible, world.survey(0,5)[:visibility])
 assert_equal(:ok, world.command(0,7,:move,[c],0))
 220.times { world.step; break if world.owned(0).any? { |id,_,s| id==c && s==0 } }
-assert_equal({terrain: :plain, visibility: :remembered,last_contacts:{}}, world.survey(0,5))
+assert_equal({terrain: :plain, visibility: :remembered,last_contacts:{},
+  exits:[[4,:path,true],[6,:path,true]],ground:true,water:false,air:true},world.survey(0,5),
+  'Explored terrain keeps its known routes, not current enemy units or their positions')
 assert_equal(:ok, world.command(0,8,:train,[hall],:worker))
 40.times { world.step }
 assert_equal(4, world.owned(0).count { |_, k, _| k == :worker })

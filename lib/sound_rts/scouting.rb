@@ -4,9 +4,10 @@ module GameRoomRTS
   # An exit can lead across the edge of a wraparound map. Conversely, two
   # adjacent squares need not have a road between them.
   class Scouting
-    attr_reader :seen,:exits,:wet
+    attr_reader :seen,:exits,:wet,:blocked_exits
     def initialize(width,height)
       @width,@height=width,height
+      @blocked_exits={}
       @seen,@exits,@wet,@land,@air,@high,@visited={},{},{},{},{},{},{}
       @near=Array.new(width*height) do |s|
         x,y=s%width,s/width
@@ -17,6 +18,7 @@ module GameRoomRTS
       @seen[s]=tick
       @land[s],@wet[s],@air[s]=info.values_at(:ground,:water,:air)
       @high[s]=info[:high]
+      @blocked_exits[s]=info.fetch(:exits).filter_map { |to,_,open| to unless open }
       @exits[s]=info.fetch(:exits).filter_map { |to,_,open| to if open }
     end
     def begin_turn(units,tick)

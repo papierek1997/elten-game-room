@@ -38,13 +38,15 @@ module GameRoomRTS
     end
     attr_reader :world
 
-    def initialize(world, accounts)
+    def initialize(world, accounts,spectators:false,practice:nil)
       unless accounts.size == world.seats && accounts.all? { |name| name.is_a?(String) && !name.empty? }
         raise ArgumentError, 'invalid seat names'
       end
       @seat = accounts.map(&:downcase).each_with_index.to_h
       raise ArgumentError, 'duplicate seat' unless @seat.size == accounts.size
       @world = world
+      @spectators=spectators==true
+      @practice=practice
       @last = Array.new(accounts.size)
       @confirmations=Array.new(accounts.size) { [] }
     end
@@ -108,51 +110,69 @@ module GameRoomRTS
     end
     private :decode_argument
 
-    def view(sender, sector:, page: 0, point:nil,listener:nil)
+    def practice_allowed?(sender)
+      !@practice.nil? && @seat[sender.to_s.downcase]==@practice
+    end
+    def view(sender, sector:, page: 0, point:nil,listener:nil,full:false)
       seat = @seat[sender.to_s.downcase]
       return { 'tick' => @world.tick, 'result' => @world.outcome } unless seat
+      return unless [true,false].include?(full) && (!full || practice_allowed?(sender))
+      data=sector_projection(seat,sector:sector,page:page,point:point,listener:listener,omniscient:full)
+      return data unless data && full
+      data['practice_view']=true
+      data['tick']=world.tick
+      data['fx']=world.observe_audio(sender,nil,0,listener || sector) if page.zero?
+      data
+    end
+
+    def sector_projection(seat,sector:,page:0,point:nil,listener:nil,watching:false,omniscient:false)
       return unless @world.map.sector?(sector) && page.is_a?(Integer) && page >= 0
       return unless listener.nil? || @world.map.sector?(listener)
       return unless point.nil? || point.is_a?(Integer) && point.between?(0,10200)
-      data = @world.survey(seat, sector, positions:true)
+      data = @world.survey(seat, sector, positions:true,omniscient:omniscient)
       # More kinds/players than fit on a network page must not cause a
       # fragmented latest-only packet. Page just that sector on demand.
       rows = (data[:counts] || {}).map { |(owner, type), n| [owner, type.to_s, n,data[:points][[owner,type]]] }.sort
-      objects=data[:visibility]==:visible ? @world.published_objects(seat,sector) : []
+      objects=data[:visibility]==:visible ? @world.published_objects(seat,sector,omniscient:omniscient,include_own:watching) : []
       remembered=(data[:last_contacts] || {}).map { |(side,k),n| [side,k,n] }
       last = [0, ([rows.size,objects.size,remembered.size].max - 1).div(PER_PAGE)].max
       page = [page, last].min
-      view={ 'economy' => @world.summary(seat), 'sector' => sector, 'visibility' => data[:visibility],
+      view={ 'sector' => sector, 'visibility' => data[:visibility],
         'terrain' => data[:terrain], 'ground'=>data[:ground], 'water'=>data[:water], 'air'=>data[:air], 'high'=>data[:high], 'resources' => data[:deposits], 'rows' => rows.slice(page * PER_PAGE, PER_PAGE) || [],
         'objects'=>objects.slice(page*PER_PAGE,PER_PAGE) || [],'memory'=>remembered.slice(page*PER_PAGE,PER_PAGE) || [],
-        'page' => page, 'last' => last,'counts_last'=>[(rows.size-1).div(PER_PAGE),0].max, 'receipt' => (@last[seat] && @last[seat]+[@confirmations[seat]]),
-        'build' => page==0 ? @world.build_choices(seat,sector) : [] }
+        'page' => page, 'last' => last,'counts_last'=>[(rows.size-1).div(PER_PAGE),0].max,
+        'build' => !watching && page==0 ? @world.build_choices(seat,sector) : [] }
+      unless watching
+        view['economy']=@world.summary(seat)
+        view['receipt']=@last[seat] && @last[seat]+[@confirmations[seat]]
+      end
       if page.zero?
-        @world.audio_listener(seat,listener || sector)
+        @world.audio_listener(seat,listener || sector) unless watching
         view['water_edges']=data[:water_edges] unless Array(data[:water_edges]).empty?
         view['shores']=data[:shores] unless Array(data[:shores]).empty?
-        view['marks']=@world.terrain_marks(seat,sector) if data[:visibility]==:visible
-        view['ambient']=@world.ambient_sources(seat,listener || sector,point)
+        view['marks']=@world.terrain_marks(seat,sector,omniscient:omniscient) if data[:visibility]==:visible
+        view['ambient']=@world.ambient_sources(seat,listener || sector,point,omniscient:omniscient)
         view['plots']=data[:plots]
         view['wall_exits']=data[:wall_exits] if Array(view['build']).any? { |k| %i[earthwork wall gate].include?(k) }
         view['exits']=data[:exits]&.map { |s,k,open| [s,k.to_s,open ? 1 : 0] }
       end
       view
     end
+    private :sector_projection
 
     # Queries are not simulation orders and do not consume order numbers.
     # A spectator receives public clock/result, never fabricated empty stock
     # or an implied seat zero. Never echo unrecognised client data.
     def query(sender,type,arg=nil)
       seat=@seat[sender.to_s.downcase]
-      return {'tick'=>world.tick,'result'=>world.outcome} if seat.nil?
+      return observer_query(sender,type,arg) if seat.nil?
       case type
       when 'hello'
-        {'seat'=>seat,'side'=>world.team_for(seat),'rules'=>world.tree.layer,'original'=>world.original_board?,'size'=>[world.map.width,world.map.height],'metres'=>world.map.sector_width,'tick'=>world.tick,
+        {'seat'=>seat,'practice_allowed'=>practice_allowed?(sender),'side'=>world.team_for(seat),'rules'=>world.tree.layer,'original'=>world.original_board?,'size'=>[world.map.width,world.map.height],'metres'=>world.map.sector_width,'tick'=>world.tick,
           'economy'=>world.summary(seat),'allies'=>@seat.values.select { |s| world.allied?(s,seat) },
           'train'=>Training::UNITS.keys.select { |kind| world.can_plan_train?(seat,kind) }}
       when 'sector'
-        view(sender,sector:arg[0],page:arg[1],point:arg[2],listener:arg[3]) if arg.is_a?(Array) && arg.size.between?(2,4)
+        view(sender,sector:arg[0],page:arg[1],point:arg[2],listener:arg[3],full:arg.size==5 ? arg[4] : false) if arg.is_a?(Array) && arg.size.between?(2,5)
       when 'landmark'
         { 'sector'=>world.find_sector(seat,*arg) } if arg.is_a?(Array) && arg.size==3
       when 'roster'
@@ -181,6 +201,25 @@ module GameRoomRTS
     def sound_frame(sender)
       seat=@seat[sender.to_s.downcase]
       @world.take_activity(seat) unless seat.nil?
+    end
+
+    private
+    def observer_query(sender,type,arg)
+      public={'tick'=>world.tick,'result'=>world.outcome}
+      return public unless @spectators
+      if type=='hello'
+        return public.merge('watch'=>true,'size'=>[world.map.width,world.map.height],
+          'rules'=>world.tree.layer,'original'=>world.original_board?,'metres'=>world.map.sector_width,'seats'=>world.seats)
+      end
+      return public unless type=='watch' && arg.is_a?(Array) && arg.size.between?(4,6)
+      perspective,generation,sector,page,point,listener=arg
+      return unless generation.is_a?(Integer) && generation.between?(0,2**53-1)
+      return unless perspective.nil? || perspective.is_a?(Integer) && perspective.between?(0,world.seats-1)
+      view=sector_projection(perspective || 0,sector:sector,page:page,point:point,listener:listener,
+        watching:true,omniscient:perspective.nil?)
+      return unless view
+      view['fx']=world.observe_audio(sender,perspective,generation,listener || sector) if page.zero?
+      view.merge(public).merge('perspective'=>perspective,'generation'=>generation)
     end
   end
 end

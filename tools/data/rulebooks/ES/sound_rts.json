@@ -14,7 +14,7 @@
           "es": "El ayuntamiento, la granja y otros edificios cercanos tienen sonidos propios. Al mover el cursor puedes oír a qué lado está el río. Los sonidos no revelan enemigos que no estén a la vista."
         },
         {
-          "es": "Para rendirte en una escaramuza, elige Rendirse en el menú del campo de batalla. Solo se retira tu ejército; tus aliados pueden seguir jugando."
+          "es": "En el mapa, pulsa Alt+F10 para abrir «Finalizar la batalla», elige «Rendirse» y confirma. Cualquier jugador puede retirar su ejército y permanecer en la mesa para observar el resto de la batalla. «Seguir jugando» o Escape vuelve al mapa sin rendirse."
         },
         {
           "es": "El aviso indica el sector: ataque a distancia para armas de alcance, combate cuerpo a cuerpo para ataques cercanos y ataque cuando coinciden ambos tipos. Los avisos de distintos sectores se anuncian con una pausa entre ellos y el sonido del juego baja brevemente mientras se leen."
@@ -24,6 +24,9 @@
         },
         {
           "es": "Cuando tu ejército queda eliminado, oyes un aviso de derrota, que también se guarda en Todo, Combate y Avisos. Los demás comandantes siguen luchando. En una escaramuza de eliminación, cuando todo tu equipo queda fuera, puedes explorar el resto de la batalla sin controlar sus ejércitos. Mientras siga jugando algún aliado, solo conservas la visión de tu equipo. El resultado final aparece cuando termina toda la batalla."
+        },
+        {
+          "es": "Una misión guardada solo puede reanudarse con una versión compatible de las reglas. Las partidas incompatibles no se cargan; las etapas completadas de la campaña siguen desbloqueadas. Los jugadores de una misma mesa de escaramuza deben utilizar versiones compatibles del juego."
         }
       ]
     },
@@ -38,6 +41,9 @@
         },
         {
           "es": "Selecciona uno o varios trabajadores, elige un edificio y señala un solar libre. Todos trabajarán en la misma obra. Un astillero necesita una orilla; un terraplén o una puerta, un paso. Si cancelas la construcción, recuperas los recursos. Una granja aporta ocho plazas de población y un ayuntamiento aporta una. El ayuntamiento también cura a las unidades vivas cercanas."
+        },
+        {
+          "es": "Con los trabajadores seleccionados, busca «Construcción» con A o Mayús+A y pulsa Intro. Puedes encontrar edificios escribiendo las primeras letras de su nombre. Intro da la orden; Escape vuelve al mapa y anuncia tu selección. La agrupación está activada al principio. Para recuperar las órdenes de cada edificio directamente bajo A/Mayús+A, abre el menú de batalla con F10 y desactiva «Agrupar órdenes de construcción». Esta preferencia personal se guarda y también se aplica a la campaña."
         }
       ]
     },
@@ -67,6 +73,12 @@
         },
         {
           "es": "Si una construcción, un reclutamiento, una investigación o una mejora no está disponible, la descripción de la orden indica primero los edificios e investigaciones necesarios y después el coste en recursos."
+        },
+        {
+          "es": "W recorre los edificios y lee todas las investigaciones encargadas en su orden de ejecución. V indica la salud de la selección y la suma del maná actual y máximo, incluidos los pasajeros de los transportes seleccionados. Al final se anuncia el número de pasajeros. Esa suma no garantiza que cada lanzador tenga maná suficiente para un hechizo. Para un solo edificio en mejora, V redondea el progreso hacia abajo en pasos del 10 %. Cada orden de hechizo indica el maná que cuesta un lanzamiento. Si el lanzador se dirige a ponerse a alcance, su actividad indica el hechizo y el sector de destino."
+        },
+        {
+          "es": "V también anuncia el nombre y el progreso de la investigación actual del edificio seleccionado, redondeado hacia abajo en pasos del 10 %. Una investigación en pausa conserva su porcentaje, incluso mientras el edificio entrena una unidad."
         }
       ]
     },
@@ -84,6 +96,12 @@
         },
         {
           "es": "En una escaramuza por equipos, el anfitrión puede organizar bandos desiguales, por ejemplo dos contra uno. Al terminar puedes consultar las bajas y la producción de cada ejército. Para guardar la repetición, vuelve a la mesa con F4 y pulsa Ctrl+Mayús+S. En la campaña también puedes guardar una misión para continuarla más tarde. F9 recuerda el objetivo; la victoria desbloquea la siguiente misión."
+        },
+        {
+          "es": "El ajuste «Vista de espectadores» determina qué ve quien se une durante una escaramuza. La opción predeterminada, «sin vista del mapa», permite usar el chat y esperar la siguiente batalla. «Con vista del mapa» abre todo el mapa sin asignar un ejército. Como espectador, pulsa Alt+F11 y elige «Mapa completo» o el nombre de un jugador; su perspectiva respeta sus límites de visibilidad. El widget de la mesa indica «con vista del mapa» o «sin vista del mapa» antes de entrar."
+        },
+        {
+          "es": "Si eres el único jugador humano y los demás ejércitos están controlados por ordenadores, Alt+F11 también permite alternar entre «Vista del jugador» y «Mapa completo» mientras diriges tu ejército. Esta ayuda de entrenamiento no cambia lo que saben los ordenadores ni los requisitos normales de las órdenes. No está disponible para los jugadores activos en una partida con otro jugador humano, aunque sea un aliado, independientemente del ajuste para espectadores."
         }
       ]
     },
@@ -109,7 +127,7 @@
           "es": "- Avisos: ataques contra tus tropas, bajas, yacimientos agotados, incendios, retiradas, adversarios derrotados y capitulaciones. Los bloqueos de producción permanecen en Economía."
         },
         {
-          "es": "Ctrl+- lee el evento anterior y Ctrl+= el siguiente. Cada canal recuerda la posición. Al llegar a un extremo no se repite el mensaje. Leer un informe lleva el cursor a su sector, salvo en los anuncios de derrota, eliminación de un jugador o capitulación. Los avisos importantes siguen sonando mientras consultas otro canal. F5 y F6 conservan el control de volumen de Elten."
+          "es": "Ctrl+- lee el evento anterior y Ctrl+= el siguiente, sin mover el cursor del mapa. Cada canal recuerda la posición. Al llegar a un extremo no se repite el mensaje. Los avisos importantes siguen sonando mientras consultas otro canal. F5 y F6 conservan el control de volumen de Elten."
         },
         {
           "es": "Las bajas de un sector se agrupan en informes breves, por ejemplo tres arqueros y un mago en B1. La pérdida de un transporte menciona el vehículo sin enumerar a sus pasajeros. El fuego continuo cuenta como un solo incidente aunque los disparos fallen."
@@ -119,6 +137,12 @@
         },
         {
           "es": "Tres ataques separados contra tu equipo en un sector durante un minuto generan un aviso de ataques repetidos en Combate y Alertas. Los ataques deben estar separados por una pausa de más de ocho segundos; el fuego continuo y un cambio de arma no cuentan como otro ataque. Si los ataques se repiten, habrá como máximo un recordatorio cada 30 segundos. Este aviso sustituye los anuncios repetidos de defensa mientras los tres ataques sigan dentro del último minuto. Los avisos normales de ataque siguen activos."
+        },
+        {
+          "es": "Mientras continúe el combate, oirás como máximo una vez por minuto cuántos enemigos más ha derrotado tu equipo desde el informe anterior. Si no hay resultados nuevos, no se anuncia nada. También se incluyen ataques recurrentes demasiado espaciados para activar el aviso de ataques repetidos. El informe final de defensa o conquista enumera los tipos y cantidades de todo el enfrentamiento, incluidos los resultados anunciados durante la lucha."
+        },
+        {
+          "es": "Los avisos económicos ordinarios de más de tres segundos permanecen en el historial, pero dejan de leerse automáticamente. Los hechizos realizados aparecen en Combate y Todo sin lectura automática. Varios lanzadores que ejecuten juntos el mismo hechizo en un sector generan una sola entrada."
         }
       ]
     },
@@ -185,6 +209,9 @@
         },
         {
           "es": "El terraplén requiere un ayuntamiento terminado. Convertirlo en muralla requiere una fortaleza, y la muralla reforzada requiere un castillo. La puerta normal no exige otro edificio; reforzarla requiere un ayuntamiento. Un nivel superior ya terminado también satisface los requisitos de los niveles inferiores."
+        },
+        {
+          "es": "Una puerta normal tiene dos puestos de guarnición y una reforzada, cuatro. El terraplén tiene dos; el muro, cuatro; el muro reforzado, ocho. Al recorrer una fortificación se anuncia la ocupación de los puestos antes que el sector."
         }
       ]
     },
@@ -205,6 +232,9 @@
         },
         {
           "es": "Transportar y regresar de A7 hace una sola entrega y devuelve el vehículo al punto donde empezó esa orden. Los pasajeros que no quepan en tierra regresan a bordo; un aviso indica que falta espacio para desembarcar. El vehículo no recoge otro grupo automáticamente. Una nueva orden sustituye la entrega o el regreso. El combate ordinario no detiene todo el trayecto, aunque el fuego y el pánico pueden interrumpir el movimiento."
+        },
+        {
+          "es": "Los pasajeros deben llegar al punto de embarque antes de entrar. El transporte espera y los soldados que se acercan permanecen en el mapa, expuestos al enemigo. En la costa se acercan por tierra mientras el barco se aproxima desde el agua. Otra orden al transporte cancela las recogidas pendientes. Durante un desplazamiento normal ordenado con Retroceso, el transporte sigue hacia su destino sin perseguir enemigos ni detenerse a combatir; los pasajeros habilitados pueden seguir disparando si dispone del equipo necesario."
         }
       ]
     },
@@ -323,7 +353,7 @@
           "es": "Space: Localizar y describir la selección."
         },
         {
-          "es": "V: Consulta la salud de la selección y el porcentaje de mejora de un edificio."
+          "es": "V: Salud, maná, pasajeros y progreso de investigaciones y mejoras."
         },
         {
           "es": "B: Examinar este sector."
@@ -372,6 +402,9 @@
         },
         {
           "es": "F10 / Ctrl+C: Abrir el menú del campo de batalla."
+        },
+        {
+          "es": "Alt+F10: Abrir las opciones para finalizar la batalla."
         },
         {
           "es": "Ctrl: Examinar el objeto señalado o el sector."
@@ -437,6 +470,7 @@
     "mode": "settings",
     "map": "settings",
     "team_size": "settings",
-    "speed": "settings"
+    "speed": "settings",
+    "spectator_view": "settings"
   }
 }

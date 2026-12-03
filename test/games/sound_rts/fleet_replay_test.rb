@@ -27,6 +27,7 @@ snapshot=JSON.parse(JSON.generate(j.snapshot))
 copy,replay,*_=fixture.call
 old=snapshot.merge('format'=>1)
 assert_raises(rts::MissionJournal::Invalid) { replay.load(old) }
+assert_raises(rts::MissionJournal::Invalid) { replay.load(snapshot.merge('format'=>4)) }
 replay.load(snapshot)
 1000.times { break if replay.advance(budget:3) }
 assert(!replay.loading?)

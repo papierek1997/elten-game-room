@@ -16,7 +16,7 @@ assert(at.call(59).none? { |row| row[1]==:sector_defended },'Defence reported be
 notes=at.call(60)
 report=notes.find { |row| row[1]==:sector_defended }
 assert(report,'Allied troops present before the enemy arrived were not treated as defenders')
-assert_equal([0,1],report[3])
+assert_equal([[:worker,1]],report[3])
 assert(at.call(61).none? { |row| row[1]==:sector_defended },'Defence repeated without another fight')
 
 # Enemy-controlled territory remains a conquest, even if a friendly soldier
@@ -75,5 +75,5 @@ assert_equal(:sector_harassed,alerts.browse(-1)[1])
 radio=Object.new; def radio.epoch; 'defence'; end
 remote=r::RemoteSeat.new(radio)
 remote.send(:apply,:alerts,nil,JSON.parse(JSON.generate({'tick'=>820,'notes'=>[report,*warning]})))
-assert_equal([report,*warning],remote.take_notices)
+assert_equal(JSON.parse(JSON.generate([report,*warning])).map { |row| row[1]=row[1].to_sym;row },remote.take_notices)
 puts 'Sector defence: pre-battle allies, conquest, 15-second quiet boundary, adjacent misses, distinct raids, reminder limit and remote channels passed.'

@@ -27,6 +27,19 @@ assert_equal(1,said.size,'A later frame repeated the opening')
 grid.focus
 assert_equal(2,SpeechOutput.calls.size,'Returning focus lost the native grid readout')
 
+# The table initially attaches its field with silent focus. The first active
+# native map update must introduce the settlement before the first user key.
+quiet_said=[]
+quiet=r::Playfield.new(seat,announce:->(s){quiet_said<<s;speak(s)},choose:->(*){},objective:->{'Defend the settlement.'},confirm:->(*){true})
+quiet.grid.focus(nil,nil,false)
+assert(quiet_said.empty?,'Silent background attachment spoke before entering the map')
+driver=$native_tutorial_driver=BackgroundHelpNativeDriver.new
+form=GameRoomUI::Form.new([quiet.grid],quiet:true)
+driver.tick(form);form.update
+assert_equal(1,quiet_said.size,'First active update failed to introduce the silently attached map')
+driver.tick(form);form.update
+assert_equal(1,quiet_said.size,'Opening repeated on the next frame')
+
 hall=seat.roster.find { |row| row[1]==:hall }
 barracks=w.send(:create,0,:barracks,0)
 w.send(:create,0,:mill,0)
@@ -40,7 +53,7 @@ assert_equal(:ok,view.execute(upgrade))
 field.dispatch(:selection)
 assert(said.last.include?('Upgrade in progress'),'Upgrade status was missing')
 field.dispatch(:health)
-assert(said.last.include?('Upgrade: 25%.'),'V omitted upgrade progress')
+assert(said.last.include?('Upgrade: 20%.'),'V omitted upgrade progress')
 assert(!said.last.include?('.0'),'Health contained meaningless decimal zeroes')
 assert_equal(:ok,seat.order(:pause_upgrade,[hall[0]]))
 field.dispatch(:buildings)
@@ -48,7 +61,7 @@ view.directory_select([hall[0]])
 assert(field.send(:describe_selection).include?('Upgrade paused'),'Paused upgrade was missing')
 assert_equal(:ok,seat.order(:train_once,[hall[0]],:worker))
 field.dispatch(:health)
-assert(said.last.include?('Upgrade: 25%.'),'Recruitment hid the paused upgrade progress')
+assert(said.last.include?('Upgrade: 20%.'),'Recruitment hid the paused upgrade progress')
 
 view.directory_select([barracks.id])
 5.times { assert_equal(:ok,seat.order(:train_once,[barracks.id],:archer)) }
@@ -76,5 +89,5 @@ assert_equal(0,soldier.sector)
 w.instance_variable_get(:@known)[0][:air_hull]=true
 ship=w.send(:lent_unit,0,:air_transport,0)
 view.directory_select([ship.id]);field.dispatch(:health)
-assert_equal('Health: 45 of 45.',said.last,'V ignored the reinforced hull')
+assert_equal('Health: 45 of 45. Passengers: 0',said.last,'V ignored the reinforced hull')
 puts 'Observed native feedback: one opening, upgrade price/status/V, concise mixed recruitment, remote counts and distant guard dismissal passed.'

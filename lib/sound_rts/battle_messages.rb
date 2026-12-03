@@ -6,13 +6,19 @@ module GameRoomRTS
   module BattleMessages
     using GameRoomLocalization::Translations
     def secured_sector_text(place,counts,defended:false)
-      buildings,units=counts
-      text=defended ? _('%{place} defended. Neutralized: %{buildings} and %{units}.') :
-        _('%{place} secured. Neutralized: %{buildings} and %{units}.')
-      text % {
-        place:place,
-        buildings:n_('%{count} building','%{count} buildings',buildings) % {count:buildings},
-        units:n_('%{count} unit','%{count} units',units) % {count:units}}
+      text=defended ? _('%{place} defended. Total neutralized: %{units}.') : _('%{place} secured. Total neutralized: %{units}.')
+      text % {place:place,units:neutralized_names(counts)}
+    end
+    def neutralized_names(counts)
+      Array(counts).filter_map do |kind,count|
+        type=kind.to_sym if kind.respond_to?(:to_sym)
+        next unless count.is_a?(Integer) && count.positive?
+        if World::TROOPS.key?(type)
+          unit_count(type,count)
+        elsif World::BUILDINGS.key?(type)
+          _('%{building}: %{count}') % {building:label(type),count:count}
+        end
+      end.join(', ')
     end
     private
     def recruitment_text(rows,current)

@@ -80,9 +80,18 @@ module GameRoomRTS
       @say.call(plan_details(options[i],unavailable:false))
     end
     def plan_details(plan,unavailable:true)
-      _,kind,_,required=plan
+      op,kind,_,required=plan
+      if unavailable
+        provided=@seat.roster.reject { |r| r[4] }.flat_map { |r| @seat.tree.classes(r[1]) }+@seat.technologies[:known]
+        required=required.reject { |k| provided.include?(k) }
+      end
       words=[label(kind)+'.',*plan_cost_details(plan)]
       words.insert(1,_('Not available now.')) if unavailable
+      if unavailable && op==:build && required.empty? && @view.inspect_sector[:visibility]==:visible
+        info=@view.inspect_sector
+        edge=@seat.tree.property(kind,'is_buildable_on_exits_only')=='1'
+        words.insert(2,_('There is no space to build here.')) if edge ? Array(info[:wall_exits]).empty? : info[:plots].to_i.zero?
+      end
       unless required.empty?
         requirements=_('Requires: %{items}.') % {items:required.map { |k| label(k) }.join(', ')}
         words.insert(unavailable ? 2 : words.size,requirements)

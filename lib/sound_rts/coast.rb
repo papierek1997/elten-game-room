@@ -1,10 +1,10 @@
 # frozen_string_literal: true
 module GameRoomRTS
   module Coast
-    def shores(seat,s)
-      return [] unless visible?(seat,s)
+    def shores(seat,s,omniscient:false)
+      return [] unless omniscient || visible?(seat,s)
       map.adjacent(s).select do |other|
-        (@observing[seat] || @explored[@teams[seat]].key?(other)) && shore_between?(s,other)
+        (omniscient || @observing[seat] || @explored[@teams[seat]].key?(other)) && shore_between?(s,other)
       end
     end
 

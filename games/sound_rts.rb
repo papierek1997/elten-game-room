@@ -47,10 +47,11 @@ module GameRoomGames
         choice('map', _('Battle map'), GameRoomRTS::MapCatalog.choices(maximum_players), SKIRMISH),
         choice('speed', _('Game speed'), [[0.5,_('Slow (0.5×)')],[1,_('Normal (1×)')],
           [2,_('Fast (2×)')],[4,_('Very fast (4×)')]], nil, default:1),
-        choice('team_size', _('Teams'), [[0, _('Free for all')], [2, _('Teams of two')], [1, _('Custom alliances')]], SKIRMISH)
+        choice('team_size', _('Teams'), [[0, _('Free for all')], [2, _('Teams of two')], [1, _('Custom alliances')]], SKIRMISH),
+        choice('spectator_view', _('Spectator view'), [[false,_('Without viewing')],[true,_('With viewing')]], SKIRMISH)
       ]
     end
-    def notification_option_keys(_options); %w[map speed team_size]; end
+    def notification_option_keys(_options); %w[map speed team_size spectator_view]; end
     def bot_difficulty_choices
       [['easy',_('Easy')],['normal',_('Normal')],['hard',_('Hard')]]
     end
@@ -78,7 +79,7 @@ module GameRoomGames
       values.merge('bot_difficulties'=>levels)
     end
     def notification_variant(options)
-      %w[map speed team_size].filter_map { |key| notification_choice(options,key) }.join(', ')
+      %w[map speed team_size spectator_view].filter_map { |key| notification_choice(options,key) }.join(', ')
     end
     def options_error(options, player_count: nil)
       return if !player_count || options['mode']=='campaign'

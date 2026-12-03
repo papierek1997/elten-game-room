@@ -111,7 +111,7 @@ module GameRoomRTS
       bind.call([:g,:option],:repeat_now);bind.call([:g,:option,:shift],:repeat_queue)
       tip.call('Alt+G / Alt+Shift+G',_('Repeat an order, or queue it; targeted orders still need a target'))
       single.call(:space,:unit_status,'Space',_('Locate and inspect the selection'))
-      single.call(:v,:health,'V',_('Health of the selection'))
+      single.call(:v,:health,'V',_('Health, mana, passengers, research and upgrade progress'))
       single.call(:b,:inspect,'B',_('Inspect this sector'))
       single.call([:b,:shift],:directory,'Shift+B',_('Find a unit or building'))
       single.call([:k,:shift],:plans,'Shift+K',_('Costs and requirements'))
@@ -130,6 +130,10 @@ module GameRoomRTS
       tip.call('F1 / Shift+F1 / F2',_('Keyboard help'))
       bind.call(121,:battle_menu);bind.call([:c,:control],:battle_menu)
       tip.call('F10 / Ctrl+C',_('Open the battle menu'))
+      single.call([121,:option],:end_battle,'Alt+F10',_('Open battle ending options')) if @skirmish
+      if @seat.respond_to?(:practice_allowed?) && @seat.practice_allowed?
+        single.call([122,:option],:practice_view,'Alt+F11',_('Choose the map view'))
+      end
       tip.call('F7 / F11',_('Open chat or hear the names of the players'))
       tip.call('Ctrl',_('Examine the indicated object or sector'))
       single.call(:f8,:zoom,'F8',_('Explore inside the sector'))

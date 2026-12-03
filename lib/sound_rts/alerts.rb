@@ -10,16 +10,17 @@ module GameRoomRTS
     PENDING_KEEP = 16
     CHANNELS = {
       all:nil,
-      economy:%i[built trained researched retrofitted queue_failed no_launch_space unload_blocked],
-      combat:%i[attack under_attack offensive sector_secured sector_defended sector_harassed lost losses eliminated surrender defeat fire panic retreat spell_failed],
+      economy:%i[posts_full transport_full built trained researched retrofitted queue_failed no_launch_space unload_blocked],
+      combat:%i[spell sector_progress attack under_attack offensive sector_secured sector_defended sector_harassed lost losses eliminated surrender defeat fire panic retreat spell_failed],
       alerts:%i[sector_harassed attack under_attack depleted lost losses eliminated surrender defeat fire panic retreat]
     }.freeze
-    PRIORITY = {defeat:7,surrender:6,eliminated:6,losses:6,panic:5,fire:4,retreat:4,spell_failed:3,retrofitted:2,attack:5,under_attack:5,offensive:4,sector_secured:4,sector_defended:4,sector_harassed:5,lost:6,depleted:3,queue_failed:3,no_launch_space:3,unload_blocked:3,researched:2,built:1,trained:1}.freeze
+    PRIORITY = {posts_full:3,transport_full:3,spell:0,sector_progress:4,defeat:7,surrender:6,eliminated:6,losses:6,panic:5,fire:4,retreat:4,spell_failed:3,retrofitted:2,attack:5,under_attack:5,offensive:4,sector_secured:4,sector_defended:4,sector_harassed:5,lost:6,depleted:3,queue_failed:3,no_launch_space:3,unload_blocked:3,researched:2,built:1,trained:1}.freeze
     # :losses is assembled by each listener from individual :lost notices.
     WIRE_KINDS=(PRIORITY.keys-[:losses]).to_h { |kind| [kind.to_s,kind] }.freeze
     URGENT=%i[sector_harassed defeat surrender eliminated lost losses attack under_attack panic fire retreat].freeze
     LOSS_WINDOW=4
     TTL=32
+    ECONOMY_TTL=12
     attr_reader :channel
     def self.report?(kind,value)
       PRIORITY.key?(kind) && (kind!=:lost || World::BUILDINGS.key?(value) || World::TROOPS.key?(value))
@@ -30,6 +31,7 @@ module GameRoomRTS
       @channel=:all
       @cursors,@cooldowns,@seen,@pending={},{},{},{}
       @loss_groups={}
+      @spell_groups={}
       @last_speech=-64
       @last_urgent=-64
       @quiet_until=-1
@@ -40,6 +42,7 @@ module GameRoomRTS
     def ingest(notices,tick:,audible:true)
       @cooldowns.delete_if { |_k,at| tick-at >= 32 }
       @loss_groups.delete_if { |_,row| tick-row[0]>LOSS_WINDOW }
+      @spell_groups.delete_if { |_,row| tick-row[0]>LOSS_WINDOW }
       incoming={}
       notices.each do |at,kind,sector,value,amount|
         next unless Alerts.report?(kind,value)
@@ -57,6 +60,14 @@ module GameRoomRTS
         @latencies[:max_delivery_ticks]=[@latencies[:max_delivery_ticks],tick-entry[0]].max
         @seen[key]=true
         @seen.shift while @seen.size>ALL_KEEP*2
+        if entry[1]==:spell
+          spell_key=entry[2,2]
+          if (group=@spell_groups[spell_key]) && entry[0]-group[0]<=LOSS_WINDOW
+            group[4]+=entry[4]
+            next
+          end
+          @spell_groups[spell_key]=entry
+        end
         if entry[1]==:lost && World::TROOPS.key?(entry[3])
           if (group=@loss_groups[entry[2]]) && entry[0]-group[0]<=LOSS_WINDOW
             group[3][entry[3]]=group[3].fetch(entry[3],0)+entry[4]
@@ -80,9 +91,12 @@ module GameRoomRTS
         @cooldowns[speech_key]=tick if attack
         # Training already has its own sound. Retain the completed recruit
         # for browsing without adding a spoken line for every recruit.
-        @pending[key]=entry if audible && tick-entry[0]<=6 && entry[1]!=:trained
+        @pending[key]=entry if audible && tick-entry[0]<=6 && !%i[trained spell].include?(entry[1])
       end
-      @pending.delete_if { |_,row| tick-row[0]>(URGENT.include?(row[1]) ? 8 : TTL) }
+      @pending.delete_if do |_,row|
+        lifetime=URGENT.include?(row[1]) ? 8 : (CHANNELS[:economy].include?(row[1]) ? ECONOMY_TTL : TTL)
+        tick-row[0]>lifetime
+      end
       @pending.shift while @pending.size>PENDING_KEEP
       unless audible
         @pending.clear

@@ -15,7 +15,7 @@ module GameRoomRTS
       return if @closed || @done
       @radio.tick
       @seat.refresh
-      if @seat.observer?
+      if @seat.observer? && !@seat.spectating?
         silence
         @spectator.call unless @watching
         @watching=true
@@ -37,7 +37,14 @@ module GameRoomRTS
       end
       @field.remote_frame(audible:!background)
       at=@field.listener_sector if @mix
-      @radio.present_audio(@mix,listener:at,audible:!background) if @mix
+      if @mix
+        if @seat.spectating? || @seat.practice_view?
+          @radio.present_audio(@mix,listener:at,audible:false)
+          @seat.present_observation_audio(@mix,listener:at,audible:!background)
+        else
+          @radio.present_audio(@mix,listener:at,audible:!background)
+        end
+      end
       if @mix.respond_to?(:ambience)
         tick=(@clock.call/@ambient_step).floor
         point=@mix.listener_point if @mix.respond_to?(:listener_point)

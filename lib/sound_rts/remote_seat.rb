@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 require_relative '../table_control'
 require_relative 'radio'
+require_relative 'remote_observation'
+require_relative 'practice_view'
 
 module GameRoomRTS
   # Nonblocking adapter for the *same* Controls/Playfield as a local seat.
@@ -8,11 +10,13 @@ module GameRoomRTS
   # from the authority completes an order. At most one order is in flight.
   class RemoteSeat
     include RemoteFleet
+    include RemoteObservation
+    include RemotePracticeView
     SYMBOLS=(World::TROOPS.keys+World::BUILDINGS.keys+Development::TECH.keys+Development::MAGIC.keys+
-      Match::KINDS.values+Terrain::TYPES+%i[aboard housing wood gold stone prerequisite visible remembered unknown plain lake sea pass
-      mountain river path bridge portal teleport ford forest marsh depleted built lost under_attack attack offensive sector_secured sector_defended sector_harassed melee ranged mixed surrender eliminated defeat researched queue_failed no_launch_space unload_blocked return_delivery draw default archers magic paused_research paused_upgrade fire panic retreat retrofitted spell_failed]).uniq.to_h { |k| [k.to_s,k] }.freeze
+      Match::KINDS.values+Terrain::TYPES+%i[aboard board_wait housing wood gold stone prerequisite visible remembered unknown plain lake sea pass
+      mountain river path bridge portal teleport ford forest marsh depleted built lost under_attack attack offensive sector_secured sector_defended sector_harassed sector_progress spell melee ranged mixed surrender eliminated defeat researched queue_failed no_launch_space unload_blocked return_delivery draw default archers magic paused_research paused_upgrade fire panic retreat retrofitted spell_failed]).uniq.to_h { |k| [k.to_s,k] }.freeze
     STATUS=%w[ok paused selection invalid route route_full shore no_target cooldown site prerequisite resources housing finished
-      duplicate gap sequence unavailable sector spell mana busy transport passengers workers deposit research building known no_repairs queue_full].to_h { |v| [v,v.to_sym] }.freeze
+      duplicate gap sequence unavailable sector spell mana busy upgrading transport passengers workers deposit research building known no_repairs queue_full].to_h { |v| [v,v.to_sym] }.freeze
     DEFAULT_TECH={known:[].freeze,researching:{}.freeze,available:[].freeze,upgrades:{}.freeze,spells:[].freeze}.freeze
     LOADING={visibility: :loading}.freeze
     LIMIT=64
@@ -24,7 +28,7 @@ module GameRoomRTS
       @revision=0
       reconnect
     end
-    def ready?; @radio.ready && !@number.nil? && !@summary.nil? && @first_scan; end
+    def ready?; @radio.ready && (!@number.nil? || spectating?) && !@summary.nil? && @first_scan; end
     def roster_complete?; @complete_scan; end
     def observer?; @observer==true; end
     def defeated?; @side && @summary && @summary[:outcome].is_a?(Integer) && @side!=@summary[:outcome]; end
@@ -41,6 +45,7 @@ module GameRoomRTS
     def can_train?(kind); @train.include?(kind); end
     def order_factory(id); @order_factories[id]; end
     def fleet_status(id); @fleet[id]; end
+    def unit_mana(id); @mana[id]; end
     def owned_point(id); @points[id]; end
     def unit_number(id); @unit_numbers[id]; end
     def distance_to_goal(id); @distances[id]; end
@@ -67,7 +72,7 @@ module GameRoomRTS
         moved_sector=@listening_at!=at
         @ear,@listening_at=point,at
         # A moving listener must never restart the map's object pagination.
-        @next[:sector]=0.0 if moved_sector && @sector_page.zero? && !@jobs.key?(:sector)
+        @next[spectating? ? :watch : :sector]=0.0 if moved_sector && @sector_page.zero? && !@jobs.key?(spectating? ? :watch : :sector)
       end
       return [] unless @ambient && @ambient_time && @clock.call-@ambient_time<=1.5
       return @ambient if at==@ambient_at
@@ -83,7 +88,7 @@ module GameRoomRTS
         @sector,@seen,@entry=s,nil,nil
         @sector_page=0
         @sector_rows={}
-        @next[:sector]=0.0
+        @next[spectating? ? :watch : :sector]=0.0
       end
       @seen || LOADING
     end
@@ -115,7 +120,7 @@ module GameRoomRTS
     def take_notices; @notices.shift(@notices.size); end
     def order(kind,ids,target=nil); order_group(kind,ids,target); end
     def order_group(kind,ids,target=nil)
-      return :unavailable unless ready? && @radio.ready && !@summary[:outcome] && Match::KINDS.key?(kind.to_s)
+      return :unavailable unless !observer? && ready? && @radio.ready && !@summary[:outcome] && Match::KINDS.key?(kind.to_s)
       return :unavailable unless kind==:resign ? ids.empty? && target.nil? : !ids.empty?
       if OrderQueue.foundation?(kind,target)
         payload=Match.wire_ids(kind,ids,target)
@@ -152,6 +157,10 @@ module GameRoomRTS
         end
       end
       ask(:hello,nil,1.0)
+      if observer?
+        ask(:watch,[@spectator_perspective,@observation_generation || 0,*sector_query],0.45) if spectating? && @summary
+        return
+      end
       return unless @summary && !observer?
       if (first=@orders.first) && !@sequence.nil?
         first[4] ||= @sequence+1
@@ -160,7 +169,9 @@ module GameRoomRTS
       # Alerts must not wait behind repeated roster pages or rapid cursor moves.
       ask(:alerts,nil,0.25)
       ask(:landmark,@landmark,0.0) if @landmark
-      ask(:sector,sector_query,0.45) if @sector
+      query=sector_query
+      query=[query[0],query[1],query[2],query[3],true] if practice_view?
+      ask(:sector,query,0.45) if @sector
       ask(:units,[@after,@ceiling],0.04)
       ask(:factory,@factory_focus,0.7) if @factory_focus
       ask(:technology,nil,2.0)
@@ -175,6 +186,10 @@ module GameRoomRTS
     def reconnect
       @jobs,@next={},Hash.new(0.0)
       @number=@summary=@sequence=@seen=@entry=@factory_focus=@observer=nil
+      @spectating=@spectator_perspective=@spectator_seats=nil
+      @practice_allowed=@practice_view=false
+      @observation_generation=0
+      @observation_audio=nil
       @side=@public_result=nil
       @tree=nil
       @ambient=nil
@@ -184,6 +199,7 @@ module GameRoomRTS
       @allies,@train,@roster,@factories=[],[],[],{}
       @order_factories={}
       @fleet={}
+      @mana={}
       @unit_numbers={}
       @distances={}
       @saved_groups=@groups_fresh=@group_scan=nil
@@ -198,6 +214,8 @@ module GameRoomRTS
     def ask(type,arg,interval)
       return if @jobs.key?(type) || @budget.zero? || @now<@next[type]
       if (id=@radio.request(type.to_s,arg))
+        @watch_sent=@now if type==:watch
+        @sector_sent=@now if type==:sector
         @jobs[type]=[id,arg]
         @next[type]=@now+interval
         @budget-=1
@@ -253,6 +271,12 @@ module GameRoomRTS
         if mode.is_a?(Array) && mode.size==3
           (@modes||={})[r[0]]=[mode[0]==true,mode[1]==true,mode[2]=='defensive' ? :defensive : :offensive]
         end
+        mana=Array(data['mana'])[i]
+        if mana.is_a?(Array) && mana.size==2 && mana.all? { |n| n.is_a?(Integer) && n.between?(0,1_000_000) } && mana[0]<=mana[1]
+          @mana[r[0]]=mana.dup
+        else
+          @mana.delete(r[0])
+        end
         point=Array(data['points'])[i]
         n=Array(data['numbers'])[i]
         d=Array(data['dist'])[i]
@@ -292,6 +316,7 @@ module GameRoomRTS
         @modes&.keep_if { |id,_| live.key?(id) }
         @order_factories.keep_if { |id,_| live.key?(id) }
         @fleet.keep_if { |id,_| live.key?(id) }
+        @mana.keep_if { |id,_| live.key?(id) }
         @factories.delete_if { |id,_| !live.key?(id) }
         @factory_focus=nil unless live.key?(@factory_focus)
       elsif !data['rows'].empty?
@@ -314,7 +339,8 @@ module GameRoomRTS
       if visibility!=:visible
         @remembered={} if data['page']==0 || !@remembered
         Array(data['memory']).first(8).each { |side,k,n| type=enum(k); @remembered[[side,type]]=n if type && n.is_a?(Integer) }
-        @seen={visibility:visibility,terrain:enum(data['terrain']),high:data['high']==true,last_contacts:@remembered.dup,counts:{},deposits:nil,build:[]}
+        @seen={visibility:visibility,terrain:enum(data['terrain']),high:data['high']==true,last_contacts:@remembered.dup,counts:{},deposits:nil,build:[],
+          exits:Array(data['exits']).filter_map { |r| [r[0],enum(r[1]) || :path,r[2]==1] if r.is_a?(Array) && r.size==3 && r[0].is_a?(Integer) && r[0].between?(0,@width*@height-1) }}
         @entry=nil
         @sector_page=data['last'].to_i>data['page'].to_i ? data['page'].to_i+1 : 0
         @next[:sector]=0.0 if @sector_page>0
@@ -381,6 +407,7 @@ module GameRoomRTS
 
     def apply(type,arg,data)
       case type
+      when :watch then apply_observation(arg,data)
       when :landmark
         return unless arg==@landmark
         @landmark=nil
@@ -396,6 +423,7 @@ module GameRoomRTS
           @public_result=data['result']=='draw' ? :draw : data['result']
           @receipts << [:unavailable,nil] unless @orders.empty?
           @orders.clear
+          observation_hello(data)
           return
         end
         size=data['size']
@@ -408,12 +436,19 @@ module GameRoomRTS
         @original=data['original']==true
         @tree=TechTree.for_layer(data['rules'])
         @number,@side,@observer=data['seat'],data['side'],false
+        @practice_allowed=data['practice_allowed']==true
+        if @practice_view && !@practice_allowed
+          @practice_view=false
+          clear_observation
+        end
         @allies,@train=Array(data['allies']),Array(data['train']).filter_map { |v| enum(v) }
         @summary=e if !@summary || e[:tick]>=@summary[:tick]
         @sequence=e[:sequence] if @sequence.nil? || @orders.empty? && e[:sequence]>@sequence
       when :units
         apply_roster_page(arg, data)
       when :sector
+        return unless data.is_a?(Hash) && (data['practice_view']==true)==practice_view?
+        receive_observation_audio(data,@sector_sent) if practice_view? && data['sector']==@sector
         apply_sector_page(arg, data)
       when :factory
         if data.is_a?(Hash) && data['id']==arg && data['status'].is_a?(Hash)

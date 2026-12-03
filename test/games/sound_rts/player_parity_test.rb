@@ -90,6 +90,7 @@ assert_equal([nil,4,4],[rider.aboard,rider.sector,copter.sector])
 troops=[:infantry,:infantry,:catapult,:rider].map { |k| make.call(k,4) }
 troops[2].plot=copter.plot # The nearest passenger has priority, not the largest.
 assert_equal(:ok,s.order(:load_all,[copter.id],4))
+400.times { w.step;break if copter.order!=[:board_wait] }
 aboard=troops.select { |u| u.aboard }
 assert(aboard.any? { |u| u.kind==:catapult })
 assert(s.roster.count { |r| r[5]==[:aboard,copter.id] }.positive?)
@@ -111,16 +112,20 @@ assert_equal(:shore,nav.order(:embark,[ford.id],ship.id))
 assert_equal(:shore,nav.order(:embark,[far.id],ship.id))
 assert_equal(nil,far.order)
 assert_equal(:ok,nav.order(:embark,[low.id],ship.id))
+400.times { ports.step;break if low.aboard }
 assert_equal(ship.id,low.aboard)
 assert_equal(:shore,nav.order(:unload,[ship.id],2))
 assert_equal(:ok,nav.order(:unload,[ship.id],0))
 assert_equal([nil,0],[low.aboard,low.sector])
 assert_equal(:ok,nav.order(:load_all,[ship.id],0))
+400.times { ports.step;break if low.aboard }
 ports.send(:kill,ship)
 assert(!ports.owned(0).any? { |id,*| id==low.id })
 tower=ports.send(:create,0,:guard,3)
 assert_equal(:shore,nav.order(:load,[tower.id],high.id))
 assert_equal(:ok,nav.order(:load,[tower.id],far.id))
+400.times { ports.step;break if far.aboard }
+assert_equal(tower.id,far.aboard)
 ports.send(:kill,tower)
 assert_equal([nil,3],[far.aboard,far.sector])
 assert(ports.owned(0).any? { |id,*| id==far.id })

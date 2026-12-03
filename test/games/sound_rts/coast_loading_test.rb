@@ -22,6 +22,7 @@ assert_equal(:no_target,seat.order(:contextual,[soldier.id],[4,0,6,3]))
 near=w.send(:lent_unit,0,:archer,0); near.plot=rts::Terrain.point(0,47)
 boat.plot=rts::Terrain.point(0,-48)
 assert_equal(:ok,seat.order(:load_all,[boat.id],0))
+100.times { w.step }
 assert_equal(boat.id,near.aboard,'Nearest archer was left behind')
 assert_equal(boat.id,soldier.aboard,'Soldier waiting at shore was left behind')
 assert_equal(8,w.instance_variable_get(:@passengers)[boat.id].values.sum)

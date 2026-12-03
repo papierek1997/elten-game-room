@@ -9,6 +9,7 @@ require_relative 'magic'
 require_relative 'combat'
 require_relative 'movement'
 require_relative 'transport_orders'
+require_relative 'boarding'
 require_relative 'transport_delivery'
 require_relative 'field_mechanics'
 require_relative 'order_queue'
@@ -24,6 +25,7 @@ require_relative 'fortification_combat'
 require_relative 'building_upgrade_pause'
 require_relative 'coast'
 require_relative 'sector_reports'
+require_relative 'observation_audio'
 
 module GameRoomRTS
   # A single authoritative, integer-timed world. Orders below take a trusted
@@ -35,6 +37,7 @@ module GameRoomRTS
     include Magic
     include Combat
     include Movement
+    include Boarding
     include TransportOrders
     include TransportDelivery
     include FieldMechanics
@@ -48,6 +51,7 @@ module GameRoomRTS
     include BuildingUpgradePause
     include Coast
     include SectorReports
+    include ObservationAudio
     # Life, weapon strength and period come from the same authored tree as
     # buildings and technology. Movement is expressed in logical map steps.
     TROOPS=%i[worker infantry archer rider catapult air_transport gunship dragon mage priest necromancer boat
@@ -110,6 +114,7 @@ module GameRoomRTS
       @teams = (public_teams+Array.new(@seats-@public_seats,16)).freeze
       @friends=(0...@seats).group_by { |n| @teams[n] }
       @intelligence=@friends.keys.to_h { |team| [team,{}] }
+      @passage_memory=@friends.keys.to_h { |team| [team,{}] }
       @computer,@guards,@guarding={},{},{}
       @shot_random=Random.new(seed ^ starts.each_with_index.sum { |v,i| (i+1)*(v+1) })
       @materials=board&.id=='jl4' ? 3 : 2
@@ -163,7 +168,7 @@ module GameRoomRTS
 
     # A bounded, seat-private acoustic neighbourhood. Inspect neither armies nor
     # explored-but-unseen squares. Adjoining river tiles make one river, not a choir.
-    def ambient_sources(seat, at, point=nil)
+    def ambient_sources(seat, at, point=nil,omniscient:false)
       return [] unless valid_seat?(seat) && @map.sector?(at)
       ear_x,ear_y=point ? Terrain.offset(point) : [0.0,0.375]
       w=@map.width
@@ -178,10 +183,10 @@ module GameRoomRTS
           xx=x+dx
           next unless xx.between?(0,w-1)
           s=yy*w+xx
-          next unless visible?(seat,s)
+          next unless omniscient || visible?(seat,s)
           d=(dx-ear_x)**2+(dy-ear_y)**2
           @sites[s].each_value do |source|
-            next if source.unfinished || !perceived?(seat,source)
+            next if source.unfinished || !omniscient && !perceived?(seat,source)
             cue=Cues::BUILDING_VOICES[source.kind] || Cues::MOBILE_VOICES[source.kind]
             cue=:own_zombie if cue==:zombie && source.seat==seat
             if (stats=BUILDINGS[source.kind]) && source.hp*3<stats[3]*2
@@ -236,12 +241,13 @@ module GameRoomRTS
     # A computer can concede an economically dead position, not a losing
     # battle. A human, an ally, a pending recruit, an armed building or a
     # scripted reinforcement must never be taken out by this heuristic.
-    def stranded?(seat)
+    def stranded?(seat,ignore_sites:false)
       return false unless valid_seat?(seat) && seat<@public_seats && @public_seats>1 && @scripts&.elimination_only? &&
         @teams.first(@public_seats).count(@teams[seat])==1 && !@owned[seat].empty?
       e=@economies[seat]
       @owned[seat].each_value.none? do |u|
-        next true if TROOPS.key?(u.kind) || @weapons[u.kind] || u.unfinished || @upgrades.key?(u.id)
+        next !ignore_sites if u.unfinished
+        next true if TROOPS.key?(u.kind) || @weapons[u.kind] || @upgrades.key?(u.id)
         f=e.status(u.id)
         f && (f[:training] || @tree.list(u.kind,'can_train').any? do |k|
           cost=Training::UNITS[k]
@@ -262,6 +268,10 @@ module GameRoomRTS
     def owned_point(seat,id)
       u=@owned[seat][id] if valid_seat?(seat)
       u.plot if u && !u.aboard
+    end
+    def unit_mana(seat,id)
+      u=@owned[seat][id] if valid_seat?(seat)
+      [available_mana(u),@tree.property(u.kind,'mana_max',0).to_i] if u && u.mana
     end
     def unit_number(seat,id); @owned[seat][id]&.unit_number if valid_seat?(seat); end
     def distance_to_goal(seat,id); @remaining_path[id] if valid_seat?(seat) && @owned[seat].key?(id); end
@@ -295,6 +305,7 @@ module GameRoomRTS
       page=kept.first(8)
       result={ 'ceiling'=>ceiling,'done'=>kept.size<=8,'rows'=>page.map { |id| roster_row(@owned[seat].fetch(id)) },
         'points'=>page.map { |id| owned_point(seat,id) },'modes'=>page.map { |id| automation_flags(seat,id) } }
+      result['mana']=page.map { |id| unit_mana(seat,id) }
       result['numbers']=page.map { |id| @owned[seat].fetch(id).unit_number }
       result['dist']=page.map { |id| @remaining_path[id] } if page.any? { |id| @remaining_path.key?(id) }
       if @group_revision[seat].positive?
@@ -405,46 +416,47 @@ module GameRoomRTS
 
     # Knowing a sector from an earlier visit does not provide live enemy
     # counts, an enemy's build order or refreshed remaining resources.
-    def survey(seat, s, positions:false)
+    def survey(seat, s, positions:false,omniscient:false)
       return unless valid_seat?(seat) && map.sector?(s)
       team = @teams[seat]
-      return { visibility: :unknown } unless @observing[seat] || @explored[team].key?(s)
+      return { visibility: :unknown } unless omniscient || @observing[seat] || @explored[team].key?(s)
       base = { terrain: @map.types[s], visibility: :remembered }
       base[:high]=true if map.height_at(s).positive?
-      return base.merge(last_contacts:last_contacts(team,s)) unless visible?(seat,s)
+      return base.merge(last_contacts:last_contacts(team,s),exits:@passage_memory[team][s]&.map(&:dup),
+        ground:map.occupiable?(s,:land),water:map.occupiable?(s,:water),air:map.occupiable?(s,:air)) unless omniscient || visible?(seat,s)
       counts = Hash.new(0)
       points={} if positions
       @sites[s].each_value do |e|
-        next unless perceived?(seat,e)
+        next unless omniscient || perceived?(seat,e)
         key=[e.seat,e.kind]
         counts[key]+=1
         points[key] ||= e.plot if positions
       end
       base[:points]=points if positions
       base.merge(visibility: :visible, counts: counts, deposits: (@stock[s] || Array.new(@materials,0)).dup,
-        shores:shores(seat,s),
-        water_edges:map.adjacent(s).select { |other| (@observing[seat] || @explored[team].key?(other)) && map.height_at(other)==map.height_at(s) &&
+        shores:shores(seat,s,omniscient:omniscient),
+        water_edges:map.adjacent(s).select { |other| (omniscient || @observing[seat] || @explored[team].key?(other)) && map.height_at(other)==map.height_at(s) &&
           (map.occupiable?(s,:water) || map.occupiable?(other,:water)) },
         ground:map.occupiable?(s,:land),water:map.occupiable?(s,:water),air:map.occupiable?(s,:air),high:map.height_at(s).positive?,plots:@free_plots[s].size,
         wall_exits:free_exits(s),
         exits:map.exits(s).map { |dest| [dest,map.crossing(s,dest),map.passable?(s,dest,team)] })
     end
 
-    def terrain_marks(seat,s)
-      return [] unless visible?(seat,s)
+    def terrain_marks(seat,s,omniscient:false)
+      return [] unless omniscient || visible?(seat,s)
       deposits=Array.new(@materials)
       @resource_nodes&.fetch(s)&.each { |kind,_,point| deposits[kind] ||= point }
       deposits+[@free_plots[s].first]
     end
-    def target_point(seat,s,id)
-      return unless visible?(seat,s)
+    def target_point(seat,s,id,omniscient:false)
+      return unless omniscient || visible?(seat,s)
       case id.first
       when :own then owned_point(seat,id[1]) if @owned[seat][id[1]]&.sector==s
-      when :deposit then terrain_marks(seat,s)[id[1]]
+      when :deposit then terrain_marks(seat,s,omniscient:omniscient)[id[1]]
       when :plots then @free_plots[s].first
-      when :entity then @sites[s][id[1]]&.then { |u| u.plot if perceived?(seat,u) }
+      when :entity then @sites[s][id[1]]&.then { |u| u.plot if omniscient || perceived?(seat,u) }
       when :node,:plot then id.last
-      when :army then @sites[s].each_value.find { |u| u.seat==id[1] && u.kind==id[2] && perceived?(seat,u) }&.plot
+      when :army then @sites[s].each_value.find { |u| u.seat==id[1] && u.kind==id[2] && (omniscient || perceived?(seat,u)) }&.plot
       end
     end
 
@@ -489,18 +501,22 @@ module GameRoomRTS
           ids.all? { |id| (u=@owned[seat][id]) && !u.aboard }
         # Use one journal operation. Each participant revalidates *its own*
         # jobs and costs. A busy or unaffordable unit cannot veto the others.
-        first_error=nil
-        accepted=false
-        ids.each do |id|
-          result=command_group(seat,action,[id],target)
-          if result==:ok then accepted=true
-          else first_error||=result end
-        end
-        return accepted ? :ok : first_error
+        return collect_boarding_warnings { command_individually(seat,action,ids,target) } if op==:embark
+        return command_individually(seat,action,ids,target)
       end
       command_group(seat,action,ids,target)
     end
     INDIVIDUAL_ORDERS=%i[upgrade pause_upgrade resume_upgrade cancel_job train train_once stop_training cancel_training research pause_research resume_research refit cancel_refit deck_cast rally cast load load_all unload unload_here deliver embark].freeze
+    private def command_individually(seat,action,ids,target)
+      first_error=nil
+      accepted=false
+      ids.each do |id|
+        result=command_group(seat,action,[id],target)
+        if result==:ok then accepted=true
+        else first_error||=result end
+      end
+      accepted ? :ok : first_error
+    end
     private def command_group(seat,action,ids,target)
       if action==:modified
         result=dispatch_modified(seat,ids,target)
@@ -541,7 +557,7 @@ module GameRoomRTS
       end
       return :selection if list.any?(&:unfinished)
       return upgrade_pause_order(action,list,target) if %i[pause_upgrade resume_upgrade].include?(action)
-      return :busy if list.any? { |u| @upgrades.key?(u.id) }
+      return :upgrading if list.any? { |u| @upgrades.key?(u.id) }
       e = @economies[seat]
       return fleet_action(seat,action,list,target) if %i[pause_research resume_research refit cancel_refit deck_mode deck_assign deck_cast].include?(action)
       case action
@@ -552,26 +568,7 @@ module GameRoomRTS
       when :tend, :auto_gather, :auto_repair, :work, :resume_build, :repair_all, :repair
         return issue_worker_order(seat, action, list, target)
       when :embark
-        ship = @owned[seat][target]
-        return :transport unless ship && TRANSPORT.key?(ship.kind) && !ship.unfinished && !ship.aboard
-        return :passengers unless list.all? { |u| TROOPS[u.kind]&.last == :land } &&
-          list.sum { |u| VOLUME.fetch(u.kind) }<=room_in(ship)
-        if TROOPS[ship.kind]&.last==:water
-          return :shore unless list.all? { |u| loading_ground?(ship,u.sector) }
-          list.each { |u| board_rider(ship,u) }
-          return :ok
-        end
-        if TROOPS[ship.kind]&.last==:air
-          return :shore unless list.all? { |u| loading_ground?(ship,u.sector) }
-          return :queue_full if @order_queues[ship.id].to_a.size+list.size>OrderQueue::QUEUE_LIMIT
-          # The passenger approaches if it can; the aircraft also receives a
-          # pickup order. This still works across water or a missing land exit.
-          q=(@order_queues[ship.id]||=[])
-          list.each { |u| q<<[:pickup,u.id,false,nil] }
-        else
-          return :shore unless list.all? { |u| boarding_place(u,ship) }
-        end
-        list.each { |u| set_order(u,[:embark,ship.id]) }
+        return embark_order(seat,list,target)
       when :pickup
         # Internal half of Enter (never accepted as a remote command). A
         # passenger already on board or subsequently retasked is not an error.
@@ -657,6 +654,7 @@ module GameRoomRTS
       combat
       report_secured_sectors
       @local_activity.each do |(square,_cue,hidden_owner),pair|
+        observation_effect(nil,pair)
         @public_seats.times do |seat|
           next unless visible?(seat,square)
           next if hidden_owner && !allied?(hidden_owner,seat) && !@detection[@teams[seat]][square].positive?
@@ -1092,9 +1090,11 @@ module GameRoomRTS
 
     def record_sound(seat,pair)
       @sound_frames[seat].add(pair,@tick)
+      observation_effect(seat,pair)
     end
 
     def owned_effect(owner,sector,point,mine,theirs,source:nil)
+      observation_effect(nil,[sector,theirs,point])
       @public_seats.times do |viewer|
         next unless viewer==owner || (visible?(viewer,sector) && (!source || perceived?(viewer,source)))
         record_sound(viewer,[sector,viewer==owner ? mine : theirs,point])
@@ -1278,6 +1278,8 @@ module GameRoomRTS
       @observing[seat] || allied?(seat,u.seat) || @tree.property(u.kind,'is_invisible','0')!='1' || @detection[@teams[seat]][u.sector].positive?
     end
     def set_order(unit, order)
+      release_boarding(unit) if unit.order!=order
+      cancel_boarding(unit) if @boarding&.key?(unit.id)
       cancel_refit(unit) if @refits.key?(unit.id) && order&.first!=:refit
       cancel_deck_cast(unit) if @deck_casts.key?(unit.id) && order&.first!=:deck_cast
       if order
@@ -1286,6 +1288,9 @@ module GameRoomRTS
         @remaining_path[unit.id]=0
       end
       stationary_guard(unit) if @guarding.key?(unit.id)
+      # Interrupt extraction, not movement or weapon cooldowns. No resource
+      # was removed until extraction completed, so cancelling earns nothing.
+      unit.ready=@tick if unit.work_node
       unit.work_node=nil
       unit.waypoints = nil
       unit.order = order
@@ -1458,16 +1463,8 @@ module GameRoomRTS
       when :repair
         repair_unit(unit, target)
       when :load,:load_all,:unload,:deliver,:return_delivery then transport_work(unit,task,target,material)
-      when :embark
-        ship = @owned[unit.seat][target]
-        beach=boarding_place(unit,ship) if ship
-        return if ship && !beach && TROOPS[ship.kind]&.last==:air
-        unless beach && VOLUME.fetch(unit.kind)<=room_in(ship)
-          unit.order = nil
-          return
-        end
-        return move(unit,beach) unless beach == unit.sector
-        board_rider(ship,unit)
+      when :board_wait then drive_boarding(unit)
+      when :embark then approach_boarding(unit,target)
       end
     end
 
@@ -1476,6 +1473,8 @@ module GameRoomRTS
     def kill(u,cancelled:false,killer:nil,passenger_loss:false)
       return unless @entities.key?(u.id)
       record_neutralization(u,killer) unless cancelled || passenger_loss
+      release_boarding(u)
+      cancel_boarding(u)
       forget_fleet_unit(u)
       leave_formation(u)
       @remaining_path.delete(u.id)

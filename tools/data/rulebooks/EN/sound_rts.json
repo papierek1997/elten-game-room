@@ -14,7 +14,7 @@
           "en": "The nearby town hall, farm and other working buildings have distinct sounds. The river follows the map cursor in stereo. These sounds never reveal an unseen enemy."
         },
         {
-          "en": "To withdraw from a skirmish, choose Surrender in the battle map menu. Only your own army leaves; your allies can keep playing."
+          "en": "Press Alt+F10 on the map to open End battle, then choose Surrender and confirm. Every player can withdraw their own army and stay at the table to watch the remaining battle. Continue playing or Escape returns to the map without surrendering."
         },
         {
           "en": "An attack warning names the sector: Ranged attack for ranged weapons, Melee for close combat, or Attack when both occur together. Warnings from different sectors are spaced out, with game sounds briefly quieter while a warning is spoken."
@@ -24,6 +24,9 @@
         },
         {
           "en": "When your army is eliminated, you hear a defeat announcement, also saved in All, Combat and Alerts. Other commanders keep fighting. In an elimination skirmish, once your entire team is out, you can explore the remaining battle without controlling its armies. While an ally is still playing, you retain only your team's view. The final result appears when the whole battle ends."
+        },
+        {
+          "en": "A saved mission can be resumed only with a compatible version of the game rules. An incompatible save is refused; your completed campaign stages remain unlocked. Players at the same skirmish table must use compatible game versions."
         }
       ]
     },
@@ -38,6 +41,9 @@
         },
         {
           "en": "Select one or more workers and choose a building and a free plot. They work on one site together. A shipyard needs a shore; an earthwork or gate needs a passage. Cancelling construction returns what you paid. A farm supports eight units of food; a town hall supplies one and heals nearby living troops."
+        },
+        {
+          "en": "With workers selected, use A or Shift+A to find Building and press Enter. The list starts each entry with the building name and supports typing its first letters. Enter gives the order; Escape returns to the map and reads your selection. Buildings are grouped by default. In the battle menu, F10 → Group building orders lets you restore the individual building orders under A/Shift+A. This preference is saved for you and also applies in the campaign."
         }
       ]
     },
@@ -67,6 +73,12 @@
         },
         {
           "en": "For an unavailable construction, recruitment, research or upgrade, the order description gives the required buildings and research before its resource cost."
+        },
+        {
+          "en": "Press W to browse buildings and hear all ordered research in execution order. V reads the selection's health and combined current and maximum mana, including passengers of selected transports. It ends with the number of passengers. This total does not mean every caster can afford a spell. For one upgrading building, V rounds progress down to steps of 10%. Spell orders give the mana cost of one casting. A caster travelling to spell range reports the spell and destination in its activity description."
+        },
+        {
+          "en": "V also reads the name and progress of the selected building’s current research, rounded down to steps of 10%. Paused research keeps its percentage, including while the building trains a unit."
         }
       ]
     },
@@ -84,6 +96,12 @@
         },
         {
           "en": "In a team skirmish the host can set unequal sides, for example two against one. After the battle, review each army’s losses and production. To save a replay, switch to the table with F4 and press Ctrl+Shift+S. In a solo campaign you can also save a mission to resume it later. F9 repeats the objective; victory unlocks the next mission."
+        },
+        {
+          "en": "The Spectator view setting decides what newcomers can see during a skirmish. Without viewing is the default: they can chat and wait for the next battle. With viewing opens the full map without giving them an army. As an observer, press Alt+F11 to choose Full map or a player’s name; that player’s perspective follows their visibility limits. The table widget shows With viewing or Without viewing before you join."
+        },
+        {
+          "en": "When you are the only human player and all other armies are computer-controlled, Alt+F11 also lets you switch your active army’s map between Player view and Full map. This training aid leaves the computers’ knowledge and normal command requirements unchanged. It is unavailable to active players in a match with another human player, including a human ally, regardless of the spectator setting."
         }
       ]
     },
@@ -109,7 +127,7 @@
           "en": "- Alerts: attacks on your forces, losses, exhausted deposits, fire, retreat, defeated opponents and capitulations. Blocked production stays in Economy."
         },
         {
-          "en": "Ctrl+- reads the previous event and Ctrl+= the next. Each channel remembers your position. Reaching either end does not repeat an entry. Reading a report moves the map cursor to its sector, except for defeat, player elimination and capitulation. Important warnings still speak while you browse another channel. F5 and F6 retain Elten's volume controls."
+          "en": "Ctrl+- reads the previous event and Ctrl+= the next, without moving the map cursor. Each channel remembers your position. Reaching either end does not repeat an entry. Important warnings still speak while you browse another channel. F5 and F6 retain Elten's volume controls."
         },
         {
           "en": "Losses in one sector are grouped into short reports, such as three archers and one mage lost at B1. Losing a transport names the vehicle without listing its passengers. Continuous fire is one incident even when shots miss."
@@ -119,6 +137,12 @@
         },
         {
           "en": "Three separate attacks on your team in one sector within a minute produce a repeated-attack warning in Combat and Alerts. A gap of more than eight seconds separates attacks; continuous fire and a change of weapon do not count as another attack. Further repeated attacks can produce a reminder at most once every 30 seconds. This warning replaces repeated defended reports while three attacks still fall within the last minute. Ordinary attack warnings remain active."
+        },
+        {
+          "en": "During ongoing fighting, at most once a minute you hear how many more opponents your team has defeated since the previous report. No new results means no announcement. This also covers repeated attacks that are too far apart to trigger a repeated-attack warning. The final defended or secured report lists types and counts for the whole engagement, including results already announced during it."
+        },
+        {
+          "en": "Ordinary economy announcements more than three seconds old remain in the buffer but are no longer read automatically. Successful spells appear in Combat and All without automatic speech; several casters using the same spell in the same sector together produce one entry."
         }
       ]
     },
@@ -185,6 +209,9 @@
         },
         {
           "en": "An earthwork requires a completed town hall. Upgrading it to a wall requires a keep, and a reinforced wall requires a castle. A normal gate has no building prerequisite; reinforcing it requires a town hall. A completed higher tier also satisfies a lower-tier requirement."
+        },
+        {
+          "en": "A normal gate has two garrison places; a reinforced gate has four. An earthwork has two, a wall four and a reinforced wall eight. Browsing a fortification reads its occupied posts before its sector."
         }
       ]
     },
@@ -205,6 +232,9 @@
         },
         {
           "en": "Deliver and return A7 makes one delivery, then returns to the point where the vehicle began that order. Passengers who cannot fit ashore stay aboard and return; a notice explains that there is no room to disembark. The vehicle does not collect another group automatically. A new order replaces the delivery or return. Ordinary combat does not hold up the whole journey, although fire and panic can disrupt movement."
+        },
+        {
+          "en": "Passengers must reach the loading point before boarding. The transport waits, and approaching soldiers remain on the map where enemies can attack them. At a shore they approach from the land side while the boat comes alongside from the water. Issuing another order to the transport cancels the waiting pickups. During ordinary travel ordered with Backspace, an equipped transport continues to its destination without chasing enemies or stopping to fight; eligible passengers may keep firing."
         }
       ]
     },
@@ -323,7 +353,7 @@
           "en": "Space: Locate and inspect the selection."
         },
         {
-          "en": "V: Read selected units' health and the upgrade percentage for one building."
+          "en": "V: Health, mana, passengers, research and upgrade progress."
         },
         {
           "en": "B: Inspect this sector."
@@ -372,6 +402,9 @@
         },
         {
           "en": "F10 / Ctrl+C: Open the battle menu."
+        },
+        {
+          "en": "Alt+F10: Open battle ending options."
         },
         {
           "en": "Ctrl: Examine the indicated object or sector."
@@ -437,6 +470,7 @@
     "mode": "settings",
     "map": "settings",
     "team_size": "settings",
-    "speed": "settings"
+    "speed": "settings",
+    "spectator_view": "settings"
   }
 }

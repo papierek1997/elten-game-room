@@ -48,7 +48,7 @@ module GameRoomRTS
 
     def sector_battle(seat,sector)
       @sector_battles[seat][sector] ||= {
-        counts:[0,0], defended:!!@sector_held[seat][sector], last:@tick}
+        counts:{}, total:{}, reported:@tick, defended:!!@sector_held[seat][sector], last:@tick}
     end
 
     # Aggregate exchanges before calling this: one wave may hit many allied
@@ -86,7 +86,8 @@ module GameRoomRTS
         next unless visible?(seat,unit.sector) && perceived?(seat,unit)
         battle=sector_battle(seat,unit.sector)
         battle[:last]=@tick
-        battle[:counts][World::BUILDINGS.key?(unit.kind) ? 0 : 1]+=1
+        battle[:counts][unit.kind]=battle[:counts].fetch(unit.kind,0)+1
+        battle[:total][unit.kind]=battle[:total].fetch(unit.kind,0)+1
       end
     end
 
@@ -94,13 +95,28 @@ module GameRoomRTS
       @sector_battles.each_with_index do |sectors,seat|
         sectors.delete_if do |sector,battle|
           next true if @withdrawn[seat] || @eliminated[seat] || !visible?(seat,sector)
-          next false if @tick-battle[:last]<SECTOR_QUIET
+          if @tick-battle[:last]<SECTOR_QUIET
+            if @tick-battle[:reported]>=RAID_WINDOW && !battle[:counts].empty?
+              notice(seat,:sector_progress,sector,battle[:counts].to_a)
+              battle[:counts].clear
+              battle[:reported]=@tick
+            end
+            next false
+          end
           present,enemy=sector_presence(seat,sector,troops:true)
           next false unless present && !enemy
           raid=@sector_raids[seat][sector]
           harassed=battle[:defended] && raid && raid[:warned] && raid[:starts].count { |tick| @tick-tick<=RAID_WINDOW }==3
-          unless harassed || battle[:counts].sum.zero?
-            notice(seat,battle[:defended] ? :sector_defended : :sector_secured,sector,battle[:counts].freeze)
+          unless harassed || battle[:total].empty?
+            notice(seat,battle[:defended] ? :sector_defended : :sector_secured,sector,battle[:total].to_a)
+          end
+          if harassed
+            if @tick-battle[:reported]>=RAID_WINDOW && !battle[:counts].empty?
+              notice(seat,:sector_progress,sector,battle[:counts].to_a)
+              battle[:counts].clear
+              battle[:reported]=@tick
+            end
+            next false
           end
           true
         end

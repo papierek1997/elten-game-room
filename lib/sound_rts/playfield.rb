@@ -10,6 +10,8 @@ require_relative '../context_help'
 require_relative 'fleet_presentation'
 require_relative 'fleet_menus'
 require_relative 'battle_messages'
+require_relative 'practice_view'
+require_relative 'building_menu'
 
 module GameRoomRTS
   # Use ELTEN's actual grid for navigation, braille, focus and context menus.
@@ -26,6 +28,9 @@ module GameRoomRTS
     # with a second spoken terrain/coordinate. Arrow exploration is unchanged.
     def update
       @in_map_update=true
+      # A table can attach the new map with silent focus. Its first active
+      # input update still owns one opening; background progress never does.
+      @map_owner.introduce if @map_owner&.introduction_pending?
       # A modifier used in a chord must never also examine or interrupt.
       # Only inspect frames while a modifier is a candidate for a solo tap.
       if raw_key_first_pressed?(17) || raw_key_first_pressed?(16) || raw_key_first_pressed?(18)
@@ -120,8 +125,10 @@ module GameRoomRTS
 
   class Playfield
     include BattleMessages
+    include PracticeMapMenu
     include FleetPresentation
     include FleetMenus
+    include BuildingMenu
     include FieldNavigation
     include MapKeys
     include KeyboardCommands
@@ -140,7 +147,8 @@ module GameRoomRTS
       update_detail
       sync_grid
     end
-    def initialize(seat, announce:, choose:, objective:, confirm:, soundscape:nil, opening:nil, skirmish:false, participant_name:nil)
+    def initialize(seat, announce:, choose:, objective:, confirm:, soundscape:nil, opening:nil, skirmish:false, participant_name:nil, presentation:nil)
+      @presentation=presentation
       @participant_name=participant_name
       @seat,@say,@choose,@objective,@confirm = seat,announce,choose,objective,confirm
       @skirmish=skirmish
@@ -272,6 +280,7 @@ module GameRoomRTS
     end
 
     def dispatch(key,delayed:false)
+      return choose_practice_view if key==:practice_view
       @alerts.user_input(@seat.summary[:tick].to_i) unless delayed
       @pending_selection=nil
       return keyboard_command(:escape_map) if key==:escape_map
@@ -344,8 +353,14 @@ module GameRoomRTS
     private def dispatch_panel_command(key, delayed)
       case key
       when :plans then inspect_plans
+      when :end_battle
+        return unless @skirmish
+        return @say.call(_('You are already observing this battle.')) unless surrender_available?
+        choice=@choose.call(_('End battle'),[_('Continue playing'),_('Surrender')])
+        dispatch(:resign) if choice==1
       when :resign
-        return unless @skirmish && !@seat.roster.empty? && @confirm.call(_('Withdraw your army from this battle?'))
+        return unless surrender_available? && @confirm.call(_('Withdraw your army from this battle?'))
+        return unless surrender_available?
         result=@seat.order(:resign,[])
         @say.call(problem(result)) unless [:ok,:queued].include?(result)
       when :zoom
@@ -410,6 +425,10 @@ module GameRoomRTS
     end
 
     private
+    def surrender_available?
+      @skirmish && !@seat.summary[:outcome] && !@seat.roster.empty?
+    end
+
     def bind_battle_context
       @grid.bind_context(_('Battle map')) do |menu|
         menu.option(_('Inspect this sector')) { dispatch(:inspect) }
@@ -451,8 +470,12 @@ module GameRoomRTS
         end
         menu.option(_('Resources and housing')) { dispatch(:economy) }
         menu.option(_('Current objective')) { dispatch(:objective) }
+        menu.option(_('Group building orders')) { building_settings } if @presentation
         event_channel_menu(menu)
-        menu.option(_('Surrender')) { dispatch(:resign) } if @skirmish && !@seat.roster.empty?
+        menu.option(_('End battle')) { dispatch(:end_battle) } if surrender_available?
+        if @seat.respond_to?(:practice_allowed?) && @seat.practice_allowed?
+          menu.option(_('Map view')) { dispatch(:practice_view) }
+        end
       end
     end
 
@@ -477,6 +500,8 @@ module GameRoomRTS
         text << (_('Timber: %{count}.') % {count:wood}) if wood.positive?
         text << (_('Stone: %{count}.') % {count:stone}) if stone && stone.positive?
         text<<(_('Free building plots: %{count}.') % {count:v[:plots]}) if v[:plots].to_i.positive?
+      end
+      if %i[visible remembered].include?(v[:visibility])
         if v[:exits] && !v[:exits].empty?
           exits=v[:exits].map do |dest,kind,open|
             place=@grid.coordinate_label(dest%@seat.width,dest/@seat.width)
@@ -493,6 +518,7 @@ module GameRoomRTS
 
     def open_order_menu(key, delayed)
       options = order_options
+      options=grouped_building_orders(options) if key==:orders
       options.select! { |c| c[0] == :work } if key == :gather
       options.select! { |c| c[0] == (key==:move && @detail ? :position : key) } if [:move,:waypoint,:advance,:stop,:patrol].include?(key)
       options.select! { |c| [:train_once,:train,:stop_training,:cancel_training,:research,:upgrade].include?(c[0]) } if key == :production
@@ -528,8 +554,6 @@ module GameRoomRTS
       item=@alerts.browse(direction)
       if item
         @history_read=true
-        @view.goto(item[2]) unless %i[surrender eliminated defeat].include?(item[1])
-        sync_grid
         @say.call(alert_text(item))
       elsif !@alerts.any?
         @say.call(_('No events in this channel.'))
@@ -540,6 +564,7 @@ module GameRoomRTS
       filter=->(r){ in_detail?(@seat.owned_point(r[0])) } if @detail && options[:local]
       found=@view.keyboard_selection(kind,**options,&filter)
       clear_failed_selection unless found
+      return @say.call(_('There are no troops of yours here.')) if !found && kind==:troops && options[:local]
       finish_selection(found)
     end
     def clear_failed_selection
@@ -566,6 +591,10 @@ module GameRoomRTS
           return if flags.zero?
           return @say.call(_('Choose an order with A first.'))
         end
+        if @chosen_order.first==:building_menu
+          @chosen_order=nil
+          return choose_building(flags)
+        end
         choice=options.find { |c| picked_order?(c,@chosen_order) }
         old=@chosen_order
         @chosen_order=nil
@@ -588,6 +617,7 @@ module GameRoomRTS
           type=op==:unavailable_plan ? (arg.first==:train ? :train_once : arg.first) : op
           [Controls::ORDER_INDEX.fetch(type,9.8),i]
         }.map!(&:first)
+      options=grouped_building_orders(options) unless %i[next_unavailable prev_unavailable].include?(key)
       if options.empty?
         @chosen_order=nil
         return @say.call(@view.selection.empty? ? _('Select workers, troops or a building first.') : _('No orders of this kind are available here.'))
@@ -605,7 +635,8 @@ module GameRoomRTS
       tech=@seat.technologies
       rows.map { |r| r[1] }.uniq.flat_map { |kind| @seat.tree&.plans(kind) || [] }.uniq.filter_map do |plan|
         op,kind=plan
-        next if present[[op,kind]] || (op==:research && tech[:known].include?(kind))
+        next if present[[op,kind]] || (op==:research && (tech[:known].include?(kind) || tech[:researching].values.any? { |job| job.first==kind }))
+        next if op==:upgrade && rows.all? { |r| upgrade_target(r[5])==kind }
         [:unavailable_plan,plan,ids]
       end
     end
@@ -640,6 +671,7 @@ module GameRoomRTS
     end
     def issue_order(choice,flags=0)
       @chosen_order=nil
+      return choose_building(flags) if choice.first==:building_menu
       return choose_deck_crew(choice) if choice.first==:deck_crew
       return unless confirm_wall_upgrade(choice)
       origin=order_origin
@@ -683,7 +715,7 @@ module GameRoomRTS
       place=@grid.coordinate_label(r[2]%@seat.width,r[2]/@seat.width)
       task=r[5]
       state=unit_activity(r,task)
-      [name,place,garrison_line(r),state].compact.join(', ')
+      [name,garrison_line(r),place,state].compact.join(', ')
     end
     def garrison_line(row)
       capacity=World::TRANSPORT[row[1]] if World::BUILDINGS.key?(row[1])
@@ -696,7 +728,12 @@ module GameRoomRTS
           @garrison_counts[r[5][1]]+=World::VOLUME.fetch(r[1]) if r[5]&.first==:aboard
         end
       end
-      _('%{count} of %{capacity} posts occupied') % {count:@garrison_counts[row[0]],capacity:capacity}
+      _('Posts: %{count} of %{capacity}') % {count:@garrison_counts[row[0]],capacity:capacity}
+    end
+    def upgrade_target(task)
+      return unless task
+      return task[1].to_sym if %w[upgrade paused_upgrade].include?(task[0].to_s)
+      upgrade_target(task[4]) if task[4].is_a?(Array)
     end
     def unit_activity(r,task)
       if r[4] then _('Under construction')
@@ -711,8 +748,9 @@ module GameRoomRTS
           when :block then _('Blocking the passage')
           when :focus_fire then _('Attacking: %{name}') % {name:label(task[2].to_sym)}
           when :upgrade then _('Upgrade in progress')
-          when :train then [recruitment_text(task[2] || [[task[1],1]],task[3]),(_('Upgrade paused') if task[4])].compact.join('. ')
-          when :research then [(_('Research: %{name}') % {name:label(task[1].to_sym)}),(_('Upgrade paused') if task[4])].compact.join('. ')
+          when :train then [recruitment_text(task[2] || [[task[1],1]],task[3]),(research_activity([nil,nil,task[5]]) if task[5].is_a?(Array) && !task[5].empty?),(_('Upgrade paused') if task[4])].compact.join('. ')
+          when :research then [research_activity(task),(_('Upgrade paused') if task[4])].compact.join('. ')
+          when :cast then _('Going to cast: %{spell}, %{place}.') % {spell:label(task[1].to_sym),place:@grid.coordinate_label(task[2]%@seat.width,task[2]/@seat.width)}
           when :paused_research,:paused_upgrade,:refit,:deck_cast then fleet_activity(task)
           when :patrol then _('Patrolling')
           when :unload,:deliver then action_label([task.first,task[1],[r[0]]])
@@ -755,7 +793,7 @@ module GameRoomRTS
       end
     end
     def alert_text(item)
-      _,what,sector,kind,_amount=item
+      _,what,sector,kind,amount=item
       place=@grid.coordinate_label(sector % @seat.width,sector / @seat.width)
       return fleet_alert(what,kind,place) if %i[retrofitted fire panic retreat spell_failed].include?(what)
       case what
@@ -782,6 +820,20 @@ module GameRoomRTS
       when :queue_failed then _('A queued order at %{place} could not be carried out.') % {place:place}
       when :no_launch_space then _('No room for %{unit} at %{place}. The cost has been refunded.') % {unit:label(kind),place:place}
       when :unload_blocked then _('No room to disembark %{place}.') % {place:place}
+      when :posts_full,:transport_full
+        type,number,partial=kind
+        name=_('%{unit} %{number}') % {unit:label(type.to_sym),number:number}
+        text=(what==:posts_full ? _('%{name}: all posts are already occupied.') : _('%{name} is full.')) % {name:name}
+        partial ? [_('Order partially carried out.'),text].join(' ') : text
+      when :spell
+        if amount>1
+          _('Spell cast: %{spell}, %{place}, %{casters}.') % {spell:label(kind),place:place,casters:unit_count(Development::MAGIC.fetch(kind).first,amount)}
+        else
+          _('Spell cast: %{spell}, %{place}.') % {spell:label(kind),place:place}
+        end
+      when :sector_progress
+        count=Array(kind).sum { |_,n| n.to_i }
+        n_('Fighting at %{place}: %{count} more unit defeated.', 'Fighting at %{place}: %{count} more units defeated.',count) % {place:place,count:count}
       when :sector_secured then secured_sector_text(place,kind)
       when :sector_defended then secured_sector_text(place,kind,defended:true)
       when :sector_harassed then _('%{place} under repeated attack.') % {place:place}
@@ -904,11 +956,14 @@ module GameRoomRTS
       end
     end
     def coordinate; @grid.coordinate_label; end
+    def terrain_label(kind)
+      kind==:meadow ? p_('Sound RTS terrain','Meadows') : label(kind)
+    end
     def sector_label(v)
       return _('Checking this sector.') if v[:visibility]==:loading
       return _('Unexplored') if v[:visibility] == :unknown
       if v[:visibility]==:remembered
-        text=_('Last seen: %{terrain}') % {terrain:label(v[:terrain])}
+        text=_('Last seen: %{terrain}') % {terrain:terrain_label(v[:terrain])}
         text+='. '+_('High ground') if v[:high]
         return text if @detail
         last=count_names(v[:last_contacts] || {})
@@ -928,7 +983,7 @@ module GameRoomRTS
         end
       end
       sides=counts.group_by { |(owner,_),_| owner==@seat.number ? :own : (@seat.allied?(owner) ? :ally : :enemy) }
-      parts=[label(v[:terrain])]
+      parts=[terrain_label(v[:terrain])]
       parts<<_('High ground') if v[:high]
       parts<<(_('Enemies: %{units}') % {units:count_names(sides[:enemy])}) if sides[:enemy]
       parts<<(_('Allies: %{units}') % {units:count_names(sides[:ally])}) if sides[:ally]
@@ -997,8 +1052,8 @@ module GameRoomRTS
         groups.join(', ')
       end
       words=[selected]
-      words<<position
       words<<garrison_line(rows.first) if rows.one? && garrison_line(rows.first)
+      words<<position
       if !details && rows.all? { |r| r[5]==rows.first[5] }
         activity=unit_activity(rows.first,rows.first[5])
         words<<activity if activity
@@ -1049,11 +1104,12 @@ module GameRoomRTS
     def order_label(choice)
       text=action_label(choice)
       op,kind,ids=choice
-      return text unless %i[train_once train research upgrade].include?(op)
+      return text unless %i[build train_once train research upgrade].include?(op)
+      kind=kind.first if op==:build
       recipients=ids.to_h { |id| [id,true] }
       producers=@view.selection.select { |r| recipients[r[0]] }.map { |r| r[1] }.uniq
       plan=producers.lazy.flat_map { |producer| @seat.tree.plans(producer) }.
-        find { |entry| entry[0]==(%i[research upgrade].include?(op) ? op : :train) && entry[1]==kind }
+        find { |entry| entry[0]==(%i[build research upgrade].include?(op) ? op : :train) && entry[1]==kind }
       return text unless plan
       text=label(kind) if op==:train_once
       costs=plan_cost_details(plan,compact:true)
@@ -1064,6 +1120,7 @@ module GameRoomRTS
       return fleet_action_label(choice) if %i[pause_research resume_research pause_upgrade resume_upgrade cancel_refit refit deck_mode deck_crew deck_assign deck_cast].include?(choice.first)
       kind,target = choice
       case kind
+      when :building_menu then p_('Sound RTS orders','Building')
       when :move then _('Move here')
       when :position then [_('Move to %{place}') % {place:@grid.coordinate_label(target[0]%@seat.width,target[0]/@seat.width)},plot_location(target[1])].reject(&:empty?).join(' ')
       when :tend then _('Work here: build, repair and gather')
@@ -1087,7 +1144,7 @@ module GameRoomRTS
       when :work then [_('Mine gold'),_('Gather timber'),_('Quarry stone')].fetch(target[1])
       when :build
         return _('Build: %{name}') % {name:label(target[0])} unless target[2] && %i[earthwork wall gate massive_wall massive_gate].include?(target[0])
-        _('%{building} on the way to %{place}') % {building:label(target[0]),place:@grid.coordinate_label(target[2]%@seat.width,target[2]/@seat.width)}
+        _('%{building}: %{direction}, towards %{place}') % {building:label(target[0]),direction:plot_location(edge_point(target[1],target[2])),place:@grid.coordinate_label(target[2]%@seat.width,target[2]/@seat.width)}
       when :resume_build then _('Help build: %{name}') % {name:own_label(target)}
       when :repair then _('Repair: %{name}') % {name:own_label(target)}
       when :repair_all then _('Repair all buildings')
@@ -1099,7 +1156,7 @@ module GameRoomRTS
         target.is_a?(Array) ? [_('Set the rally point here'),[_('Mine gold'),_('Gather timber'),_('Quarry stone')][target[1]]].join(': ') : _('Set the rally point here')
       when :stop_training then _('Stop automatic recruitment')
       when :cancel_training then _('Cancel the last recruit')
-      when :cast then target[2].is_a?(Symbol) ? _('%{spell}: %{unit}') % {spell:label(target[0]),unit:label(target[2])} : label(target[0])
+      when :cast then spell_order_label(target)
       when :unload_here then _('Disembark at the vehicle')
       when :unload then garrison_order?(choice) ? _('Dismiss the guard') : _('Disembark upon arrival %{place}') % {place:@grid.coordinate_label(target%@seat.width,target/@seat.width)}
       when :deliver then _('Deliver and return %{place}') % {place:@grid.coordinate_label(target%@seat.width,target/@seat.width)}
@@ -1136,6 +1193,8 @@ module GameRoomRTS
       when :site then _('There is no space to build here.')
       when :prerequisite then _('Another building is required first.')
       when :partial then _('Some units could no longer carry out that order.')
+      when :upgrading then _('The selected unit is being upgraded.')
+      when :passengers then _('There is no room for more passengers.')
       when :busy then _('Your previous orders are still being sent.')
       when :paused then _('The battle is paused.')
       else _('That order is no longer available.')
