@@ -2,6 +2,40 @@
   "source": "games/french_tarot_support/french_tarot_table.rb",
   "sections": [
     {
+      "id": "introduction",
+      "title": {
+        "en": "Understanding French Tarot"
+      },
+      "paragraphs": [
+        {
+          "en": "French Tarot is about capturing card points, not merely counting tricks. A trick containing a king and queen can be worth more than several tricks of low cards. In the default four-player game, the highest bidder becomes declarer against three defenders, who pool their captured points to defeat the contract. Each participant still has an individual running score."
+        },
+        {
+          "en": "A deal proceeds through bidding, taking and discarding from the kitty when appropriate, playing tricks, and settlement. Before bidding, examine your trumps, high court cards and the three oudlers. A higher bid increases both potential profit and loss."
+        }
+      ]
+    },
+    {
+      "id": "deck",
+      "title": {
+        "en": "The deck and the three oudlers"
+      },
+      "paragraphs": [
+        {
+          "en": "There are 78 cards. Each ordinary suit has 14, ranked king, queen, knight, jack, ten down to one. The knight is an extra court card between queen and jack. The ordinary one is low."
+        },
+        {
+          "en": "The 21 permanent trumps run from one low to 21 high. Bidding never chooses a trump suit. Even trump one beats every ordinary card, but loses to every higher trump."
+        },
+        {
+          "en": "The remaining card is the Excuse, also called the Fool. In this edition it never wins a trick, but may be played regardless of follow-suit or trump obligations."
+        },
+        {
+          "en": "Trump one, trump 21 and the Excuse are the three oudlers. Each is worth 4.5 card points, and capturing them lowers the contract target. Count oudlers retained by declarer’s side at settlement, not merely those dealt initially. The whole deck contains 91 card points."
+        }
+      ]
+    },
+    {
       "id": "play",
       "title": {
         "en": "Dealing and bidding"
@@ -42,7 +76,7 @@
       },
       "paragraphs": [
         {
-          "en": "The three oudlers are trump 1, trump 21 and the Fool. Each is worth 4.5 points, as is a king. A queen is worth 3.5, a knight 2.5, a jack 1.5, and every other card half a point. After 18 tricks declarer needs 56 points without oudlers, 51 with one, 41 with two, or 36 with all three. The kitty is counted for the side named by the contract."
+          "en": "The three oudlers are trump 1, trump 21 and the Fool. Each is worth 4.5 points, as is a king."
         },
         {
           "en": "Add 25 to the absolute difference from the required score, then multiply by 1 for Little, 2 for Guard, 4 for Guard without the kitty or 6 for Guard against the kitty. If declarer fulfils the contract, each defender loses that amount and declarer gains three times it. If declarer fails, reverse those gains and losses. For example, 44 points against a target of 41 in Guard gives 56 from each defender and 168 to declarer."
@@ -71,6 +105,118 @@
       ]
     },
     {
+      "id": "examples",
+      "title": {
+        "en": "Following suit and the Excuse: examples"
+      },
+      "paragraphs": [
+        {
+          "en": "If eight of hearts is led and you hold two of hearts and trump 21, play the heart or the Excuse. You cannot trump just to win. Without hearts you must trump if able, unless you use the Excuse."
+        },
+        {
+          "en": "If trump 12 already lies in the trick and you must trump with a choice of eight and 15, play 15 or the Excuse. With only eight and ten you may play either, but cannot discard an ordinary card instead. This obligation also applies when your partner is winning."
+        },
+        {
+          "en": "Leading the Excuse does not establish a suit. The next ordinary card or trump determines what later players must follow. Before the last trick, the Excuse remains with its original side; if opponents win that trick, they receive half a card point in compensation. The game accounts for this automatically."
+        },
+        {
+          "en": "For example, a defender plays the Excuse and declarer wins the trick. Defence keeps the Excuse but declarer receives half a point. On the last trick the winner captures the Excuse, which can change the number of oudlers at settlement."
+        }
+      ]
+    },
+    {
+      "id": "bidding_walkthrough",
+      "title": {
+        "en": "Bidding and discarding step by step"
+      },
+      "paragraphs": [
+        {
+          "en": "Each player has one bidding turn. Pass or choose a contract higher than the current one; passing does not give a later turn. The highest bidder becomes declarer. Press B, choose with the arrows and confirm with Enter. Escape closes the choice without bidding."
+        },
+        {
+          "en": "With Petite (Little) or Garde (Guard), the kitty is shown and added to declarer’s hand. Select each unwanted card with the arrows and discard with Enter. You choose from the whole enlarged hand, so may keep kitty cards and discard others. Discards count for declarer."
+        },
+        {
+          "en": "Kings, trump one, trump 21 and the Excuse cannot be discarded. Other trumps may be discarded only when no discardable ordinary cards remain. The game announces how many cards still need discarding and starts play after the last one."
+        },
+        {
+          "en": "Garde sans leaves the kitty untouched for declarer’s side at settlement; Garde contre gives it to defence. A higher bid changes the multiplier and kitty treatment, not the 56/51/41/36 targets."
+        }
+      ]
+    },
+    {
+      "id": "result_walkthrough",
+      "title": {
+        "en": "Reading the result"
+      },
+      "paragraphs": [
+        {
+          "en": "Card points and match scores are different quantities. First combine captured cards, the kitty assigned by contract and Excuse compensation, then compare with the target for captured oudlers. Reaching the target exactly fulfils the contract. Bonuses do not count toward the card-point target."
+        },
+        {
+          "en": "Successful Garde example: two oudlers require 41; declarer has 44, three above target. (25 + 3) × 2 = 56. Each of three defenders loses 56 and declarer gains 168."
+        },
+        {
+          "en": "Failed Garde example: with only 39, the shortfall is two. (25 + 2) × 2 = 54; each defender gains 54 and declarer loses 162. Exactly 41 wins 25 × 2 = 50 from each defender."
+        },
+        {
+          "en": "Shift+S reads points from completed tricks of the current deal; S reads settled deal scores. A running reading is not the final contract result because more tricks and kitty points remain. H reads your hand, C the table, F the led suit and T whose turn it is."
+        }
+      ]
+    },
+    {
+      "id": "edition",
+      "title": {
+        "en": "This edition and its options"
+      },
+      "paragraphs": [
+        {
+          "en": "Four-player play is the default. Extra player counts, called partners, Push, Misère, handfuls and the little-one-at-the-end bonus are optional rules of this edition. Their thresholds and score shares are explained in the scoring chapter. Choose them before the match."
+        },
+        {
+          "en": "For called partners, press Shift+B during the calling phase after bidding. Call a king, and with six players a second card, normally a queen. Holding every card of the required rank opens a wider choice. Calling your own card or a kitty card gives no partner; another player reveals their role by playing the called card."
+        },
+        {
+          "en": "Only declarer may announce a handful, voluntarily, before playing their first card, using Shift+P. The individual little-one-at-the-end bonus goes to the trick winner without a contract multiplier."
+        },
+        {
+          "en": "This edition does not award slam bonuses or automatically cancel a hand containing the lone trump one. On the last trick the winner takes the Excuse. These details differ from some tournament rules; this book describes the Power Games game."
+        }
+      ]
+    },
+    {
+      "id": "misere",
+      "title": {
+        "en": "Misère: everyone avoids card points"
+      },
+      "paragraphs": [
+        {
+          "en": "Enable Play Misère without a Guard before starting the match. If bidding ends without Guard or a higher bid, the deal becomes misère. This includes all-pass deals, Little and Push when available. Guard and higher contracts are played normally."
+        },
+        {
+          "en": "Everyone plays individually and tries to collect as few card points as possible. There is no declarer, defence or partnership. Nobody picks up or discards the kitty before play. Play the hands originally dealt; the kitty stays face down until the end."
+        },
+        {
+          "en": "Use the arrows and Enter to play as usual. The normal obligations to follow suit, trump when void and overtrump when possible still apply, as explained in the play chapter. Trumps retain their strength. The winner collects the trick and leads the next one."
+        },
+        {
+          "en": "Avoid valuable cards rather than simply counting tricks. Kings, trump 1, trump 21 and the Fool are worth 4.5 card points each; queens 3.5, knights 2.5, jacks 1.5 and other cards 0.5. Several low-card tricks can cost less than one containing courts and oudlers."
+        },
+        {
+          "en": "Before the last trick, playing the Fool normally leaves its owner with 4 card points and gives the trick winner 0.5. In the last trick, all its 4.5 points go to the trick winner. If the Fool’s owner wins the trick, that player receives its full value."
+        },
+        {
+          "en": "The winner of the final trick also receives the entire kitty. Its card points are added to that player’s collection, making the last trick especially risky."
+        },
+        {
+          "en": "Each player scores 4 × (91 − number of players × that player’s card points). Multiply your card points by the number of players, subtract from 91, then multiply by four. With four players, 10 card points scores +204, 20 scores +44 and 30 scores −116. Scores sum to zero before any separate bonus."
+        },
+        {
+          "en": "The optional trump 1 in the last trick bonus also applies in misère: the winner receives 10 points from each other player. Misère counts towards the deal limit even when everyone originally passed. After settlement, continue or finish the match according to its configured limits."
+        }
+      ]
+    },
+    {
       "id": "controls",
       "title": {
         "en": "Keyboard"
@@ -86,7 +232,7 @@
           "en": "Arrows: choose a bid or card."
         },
         {
-          "en": "Enter: confirm the selected bid or play a card; during discard, set the selected card aside. You can also choose an available level with Enter at the bottom of your hand."
+          "en": "Enter: confirm the selected bid or play a card; during discard, set the selected card aside."
         },
         {
           "en": "B: open the contract choices."
@@ -113,13 +259,13 @@
           "en": "Shift+S: read points from completed tricks in this deal; the kitty is counted at settlement."
         },
         {
-          "en": "Shift+R: read the deal number and the deal limit."
+          "en": "Shift+R: read the deal number and limit."
         },
         {
-          "en": "Shift+B: call a partner when prompted."
+          "en": "Shift+B: call a partner during the calling phase."
         },
         {
-          "en": "Shift+P: announce a handful before playing your first card."
+          "en": "Shift+P: announce a handful before declarer’s first play."
         }
       ]
     }
@@ -131,7 +277,7 @@
     "tarot_player_counts": "play",
     "tarot_partners": "play",
     "tarot_push": "scoring",
-    "tarot_misere": "scoring",
+    "tarot_misere": "misere",
     "tarot_handful": "scoring"
   }
 }

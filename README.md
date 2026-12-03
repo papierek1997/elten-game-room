@@ -68,7 +68,7 @@ zawsze wyłączone; rankingi mogą działać, jeśli serwer zezwala na dostęp.
 Power Games zawiera 58 gier: od karcianek i planszówek po zabawy słowne,
 ćwiczenia pisania i gry, w których najważniejsze są słuch i refleks.
 
-- Karcianki: 3-5-8, 99, 1000 mil, Biblios, Blackjack, Bouillabaisse,
+- Karcianki: 3-5-8 (także mizerka 7–5–1 i wariant czteroosobowy 5–4–2–2), 99, 1000 mil, Biblios, Blackjack, Bouillabaisse,
   Brydż, Belote, Cribbage, Francuski tarot, Jass, Kierki, Makao, Piki, Poker,
   Remik, Scopa, Tysiąc, UNO, Wojna i Wojna naukowa.
 - Gry planszowe i strategiczne: Chińczyk, Cztery w rzędzie, Go,
@@ -419,11 +419,13 @@ po jej zakończeniu wraca tło menu. To ustawienia tylko Twojego odsłuchu.
 
 Przy pierwszym uruchomieniu Power Games zaproponuje pobranie podkładów do gier
 (około 84 MB). Możesz też wybrać „Pobierz podkłady dźwiękowe do gier” w
-„Ustawieniach” → „Dźwięki”. Podkłady włączysz lub wyłączysz polem „Odtwarzaj
+„Ustawieniach” → „Dźwięki”. Po pobraniu przycisk zmieni nazwę na „Usuń pobrane
+podkłady dźwiękowe do gier”. Podkłady włączysz lub wyłączysz polem „Odtwarzaj
 pobrane podkłady dźwiękowe do gier”. Jeśli włączysz własny plik dla rozgrywki,
-usłyszysz go w pierwszej kolejności. Głośność obu rodzajów podkładu ustawisz
-w sekcji tła rozgrywki. W trybie Przetrwanie w Manii pisania usłyszysz muzykę
-odmierzającą czas rundy.
+usłyszysz go w pierwszej kolejności. Suwak „Głośność podkładów muzycznych do
+gier” steruje oboma rodzajami podkładu. Na obu suwakach muzyki strzałka w górę
+zwiększa głośność, a strzałka w dół ją zmniejsza. W trybie Przetrwanie w Manii
+pisania usłyszysz muzykę odmierzającą czas rundy.
 
 Dźwięk 3D (HRTF) jest domyślnie włączony. W obsługiwanych grach pozwala
 rozpoznawać graczy po kierunku ich ruchów: siebie słyszysz na środku,

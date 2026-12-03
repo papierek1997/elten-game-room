@@ -95,7 +95,7 @@ client_for = lambda do |confirm_publication, store = store_for_account.call|
   client
 end
 
-play = lambda do |difficulty, words_per_round, client, viewer: 'Alice', variant: 'survival'|
+play = lambda do |difficulty, round_results, client, viewer: 'Alice', variant: 'survival'|
   session = {'options'=>JSON.generate(game.normalize_options('variant'=>variant, 'difficulty'=>difficulty, 'rounds'=>0)),
     '__table_owner'=>'Alice'}
   repo = InterfaceGameRepository.new
@@ -107,10 +107,10 @@ play = lambda do |difficulty, words_per_round, client, viewer: 'Alice', variant:
     game.replay(session, events, repo)
   end
   before = database.requests.length
-  words_per_round.each_with_index do |words, index|
+  round_results.each_with_index do |(words, errors), index|
     append.call('Alice', {'action'=>'start', 'round'=>index, 'seed'=>12, 'scoring'=>1})
     %w[Alice Bob].each do |actor|
-      replay = append.call(actor, {'action'=>'result', 'round'=>index + 1, 'result'=>{'words'=>words, 'errors'=>0,
+      replay = append.call(actor, {'action'=>'result', 'round'=>index + 1, 'result'=>{'words'=>words, 'errors'=>errors || 0,
         'wpm'=>40.0, 'elapsed_ms'=>3000, 'levels'=>0, 'assisted'=>false}})
       # After Alice reports, the round is still active. At that point her
       # practice is already finished, as it is on the real client.
@@ -118,24 +118,27 @@ play = lambda do |difficulty, words_per_round, client, viewer: 'Alice', variant:
     end
   end
   assert(database.requests.length == before, 'A ranking operation ran before the match ended')
-  finished = append.call('Alice', {'action'=>'end', 'round'=>words_per_round.length})
+  finished = append.call('Alice', {'action'=>'end', 'round'=>round_results.length})
   assert(finished.finished?, 'Fixture did not finish the match')
   2.times { client.after_events(finished, viewer, context:nil) }
 ensure
   client.close
 end
 
-play.call('easy', [22, 14], client_for.call(false))
-assert(prompts.length == 1 && prompts.last.include?('22.00'), 'Only the best completed round should be offered after the match')
 private_name = GameRoomTyping::SurvivalRankings::PERSONAL
 public_name = GameRoomTyping::SurvivalRankings::PUBLIC
-assert(database.rows[private_name].map { |row| row['score'] } == [2200] && database.rows[public_name].empty?,
-  'Declining publication must leave a private server record')
+database.append(private_name, 'Alice', {'difficulty'=>'easy', 'score'=>5000})
+database.append(public_name, 'Legacy', {'difficulty'=>'easy', 'score'=>4800})
+play.call('easy', [[22, 5], 19], client_for.call(false))
+assert(prompts.length == 1 && prompts.last.include?('22 correct words'), 'The completed round with the most words must be offered')
+assert(database.rows[private_name].map { |row| row.values_at('difficulty', 'score') } == [['easy', 5000], ['w:easy', 22]] &&
+  database.rows[public_name].map { |row| row['__insertion_user'] } == ['Legacy'],
+  'Declining must save the private word count and preserve the legacy rows')
 
 play.call('easy', [22], client_for.call(true))
 play.call('easy', [21], client_for.call(true))
 assert(prompts.length == 1, 'A tie or lower score was offered from a second client')
-play.call('easy', [23], client_for.call(true))
+play.call('easy', [[23, 5]], client_for.call(true))
 play.call('medium', [8], client_for.call(true))
 play.call('hard', [5], client_for.call(true))
 assert(prompts.length == 4 && published.length == 3, 'Separate difficulties must have separate records')
@@ -148,12 +151,12 @@ account.replace(['Bob', 'token:Bob'])
 assert(!original_store.available_to?('Alice'), 'A disconnected account retained the right to publish')
 play.call('easy', [23], client_for.call(true), viewer:'Bob')
 assert(prompts.length == 5 && published.length == 4, 'Another account inherits a record from the first account')
-database.append(public_name, 'Alice', {'difficulty'=>'easy', 'score'=>1000})
-assert(database.rows[public_name].count { |row| row['difficulty'] == 'easy' } == 3, 'Fixture did not include an older public result')
+database.append(public_name, 'Alice', {'difficulty'=>'w:easy', 'score'=>10})
+assert(database.rows[public_name].count { |row| row['difficulty'] == 'w:easy' } == 3, 'Fixture did not include an older public result')
 
 screen = GameRoomTyping::SurvivalRankingsScreen.new(program, server_tables:table_access, store:store_for_account.call)
 expected = [
-  [%w[1 Alice 23.00], %w[1 Bob 23.00]], [%w[1 Alice 8.00]], [%w[1 Alice 5.00]]
+  [%w[1 Alice 23], %w[1 Bob 23]], [%w[1 Alice 8]], [%w[1 Alice 5]]
 ]
 shown = 0
 ui_thread = Thread.current
@@ -198,21 +201,21 @@ interrupted = client_for.call(true, deferred_store)
 interrupted.define_singleton_method(:covered?) { covered }
 play.call('hard', [26], interrupted)
 interrupted_replay = interrupted.instance_variable_get(:@replay)
-assert(prompts.size == 5 && database.rows[public_name].none? { |row| row['score'] == 2600 }, 'Covered game asked for consent or published')
+assert(prompts.size == 5 && database.rows[public_name].none? { |row| row['score'] == 26 }, 'Covered game asked for consent or published')
 covered = false
 resumed = client_for.call(false)
 2.times { resumed.after_events(interrupted_replay, 'Alice', context: nil) }
-assert(prompts.size == 6 && prompts.last.include?('26.00'), 'Lost or repeated the pending publication question after returning')
+assert(prompts.size == 6 && prompts.last.include?('26 correct words'), 'Lost or repeated the pending publication question after returning')
 play.call('hard', [26], client_for.call(true))
-assert(prompts.size == 6 && database.rows[private_name].count { |row| row['score'] == 2600 } == 1 &&
-  database.rows[public_name].none? { |row| row['score'] == 2600 }, 'Declining was not final for that record')
+assert(prompts.size == 6 && database.rows[private_name].count { |row| row['score'] == 26 } == 1 &&
+  database.rows[public_name].none? { |row| row['score'] == 26 }, 'Declining was not final for that record')
 resumed.close
 
 database.after_private_write = true
 play.call('hard', [29], client_for.call(true))
-assert(prompts.size == 6 && database.rows[private_name].count { |row| row['score'] == 2900 } == 1, 'An unverified record asked for consent')
+assert(prompts.size == 6 && database.rows[private_name].count { |row| row['score'] == 29 } == 1, 'An unverified record asked for consent')
 2.times { play.call('hard', [29], client_for.call(true)) }
-assert(prompts.size == 7 && database.rows[public_name].count { |row| row['score'] == 2900 } == 1,
+assert(prompts.size == 7 && database.rows[public_name].count { |row| row['score'] == 29 } == 1,
   'Reopening after a confirmed write must offer that record exactly once')
 
 database.definitions[private_name]['visibility'] = 'public'

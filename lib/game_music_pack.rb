@@ -11,6 +11,7 @@ class GameRoomMusicPack
   REMOTE_PATH = "/papierek1997/elten-game-room/main/optional/game-music/#{VERSION}".freeze
   TOTAL_BYTES = GameRoomMusicManifest::FILES.values.sum(&:first)
   RECEIPT = '.verified-v1.json'.freeze
+  REMOVING = '.removing-v1.json'.freeze
   MANIFEST_ID = Digest::SHA256.hexdigest(GameRoomMusicManifest::FILES.values.map(&:last).join).freeze
 
   def initialize(directory)
@@ -31,6 +32,15 @@ class GameRoomMusicPack
     return unless GameRoomMusicManifest::FILES.key?(name)
     return unless installed?
     File.join(@directory, name)
+  end
+
+  def removable?
+    installed? || File.file?(File.join(@directory, REMOVING))
+  end
+
+  def owns_track?(path)
+    name = File.basename(path).downcase
+    GameRoomMusicManifest::FILES.key?(name) && File.identical?(path, File.join(@directory, name))
   end
 
   def install(progress, token)
@@ -63,12 +73,34 @@ class GameRoomMusicPack
       end
       token.raise_if_cancelled!
       write_receipt
+      unlink_if_present(REMOVING)
       @installed = true
       missing.empty? ? :installed : :downloaded
     end
   end
 
+  def remove
+    @lock.synchronize do
+      @installed = false
+      begin
+        File.rename(File.join(@directory, RECEIPT), File.join(@directory, REMOVING))
+      rescue Errno::ENOENT
+        # A retry starts with the marker from the first attempt.
+      end
+      GameRoomMusicManifest::FILES.each_key { |name| unlink_if_present(name) }
+      unlink_if_present(REMOVING)
+    ensure
+      @installed = nil
+    end
+  end
+
   private
+
+  def unlink_if_present(name)
+    File.unlink(File.join(@directory, name))
+  rescue Errno::ENOENT
+    nil
+  end
 
   # Read once on first use; timers and paddle movement never hash or stat a music library.
   def file_stamps

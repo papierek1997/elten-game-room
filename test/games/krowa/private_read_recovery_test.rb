@@ -3,7 +3,9 @@ require_relative '../../support/hidden_game_read_storage'
 require_relative '../../../games/krowa'
 
 Dir.mktmpdir('krowa-private-read-') do |directory|
-  bank = GameRoomGames::KrowaWordBank.new(GameRoomKrowa::WordRepository.new(%w[kot las dom rak sok]))
+  # "las" is also the prefix of the public field last_contender_plays.
+  # Exercise that collision deterministically instead of occasionally blaming it on a leak.
+  bank = GameRoomGames::KrowaWordBank.new(GameRoomKrowa::WordRepository.new(%w[las]))
   game = GameRoomGames::Krowa.new(bank: bank)
   h = NativeRoomHarness.new(game: game, users: %w[Alice Bob],
     options: game.default_options.merge('variant' => 'race', 'length' => 3, 'race_scoring' => 'time'))
@@ -29,11 +31,15 @@ Dir.mktmpdir('krowa-private-read-') do |directory|
       assert(h.events('Alice').size > before, "#{phase}: valid private word did not recover")
       h.assert_converged("Krowa #{phase} recovery")
       if phase == :setup
-        replay = h.replay('Alice')
         secret = vault.reveal(session_id: h.session['__id'], round_id: 'krowa:1', user: 'Alice')
-        assert(!JSON.generate(h.events('Bob')).include?(secret.payload.fetch('word')), 'Prepared secret leaked before guesses')
+        word = secret.payload.fetch('word')
+        token = /(?<![[:alnum:]_])#{Regexp.escape(word)}(?![[:alnum:]_])/i
+        public_history = JSON.generate(h.events('Bob'))
+        assert(!token.match?(public_history), 'Prepared secret leaked before guesses')
+        assert(token.match?(JSON.generate({'word' => word})) && token.match?("Solution: #{word}."),
+          'Privacy check must catch the secret both as a value and in a spoken message')
         h.submit('Bob', {'kind' => 'question', 'action' => 'submit', 'question_id' => 'krowa-answer-1',
-          'answer' => secret.payload.fetch('word')}, context: runner.send(:context))
+          'answer' => word}, context: runner.send(:context))
       end
     end
     final = h.replay('Bob')

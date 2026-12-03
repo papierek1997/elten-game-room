@@ -580,7 +580,7 @@ msgstr "%{field}: промах."
 msgid "%{field}: the selected day is not available in this month. Choose the day again."
 msgstr "%{field}: выбранного дня нет в этом месяце. Выберите другой день."
 
-#: games/base.rb:712 games/duck_racing_support/presentation.rb:640 games/duck_racing_support/presentation.rb:645 lib/axel_pong/score_text.rb:14 lib/sports_rankings/screen.rb:232
+#: games/base.rb:713 games/duck_racing_support/presentation.rb:640 games/duck_racing_support/presentation.rb:645 lib/axel_pong/score_text.rb:14 lib/sports_rankings/screen.rb:232
 msgid "%{first} and %{second}"
 msgstr "%{first} и %{second}"
 
@@ -611,7 +611,7 @@ msgstr "%{from} → %{to}, кубик %{die}"
 msgid "%{game} (%{waiting}/%{total})"
 msgstr "%{game} (%{waiting}/%{total})"
 
-#: lib/game_room_screens.rb:745
+#: lib/game_room_screens.rb:762
 msgid "%{game} rules"
 msgstr "Правила игры «%{game}»"
 
@@ -619,7 +619,7 @@ msgstr "Правила игры «%{game}»"
 msgid "%{game}, %{owner}"
 msgstr "%{game}, %{owner}"
 
-#: __app.rb:3578
+#: __app.rb:3589
 msgid "%{game}, %{table}"
 msgstr "%{game}, %{table}"
 
@@ -627,7 +627,7 @@ msgstr "%{game}, %{table}"
 msgid "%{game}: %{mode}"
 msgstr "%{game}: %{mode}"
 
-#: lib/game_room_screens.rb:758
+#: lib/game_room_screens.rb:775
 msgid "%{game}: %{section}"
 msgstr "%{game}: %{section}"
 
@@ -639,7 +639,7 @@ msgstr "%{game}; %{date}; %{players}"
 msgid "%{game}; %{table}; invited by %{sender}; %{count}/%{maximum}"
 msgstr "%{game}; %{table}; приглашение от %{sender}; %{count}/%{maximum}"
 
-#: games/three_five_eight.rb:624
+#: games/three_five_eight.rb:624 games/three_five_eight_variants.rb:390
 msgid "%{giver} completed an exchange with %{target}."
 msgstr "%{giver} завершил обмен с игроком %{target}."
 
@@ -651,7 +651,11 @@ msgstr "%{giver} обменялся одной картой с игроком %{
 msgid "%{giver} gave a trump card to %{target}; %{target} chooses the return card."
 msgstr "%{giver} передал козырную карту игроку %{target}; %{target} выбирает карту для возврата."
 
-#: __app.rb:4475
+#: games/three_five_eight_variants.rb:353
+msgid "%{giver} offered a card to %{target}."
+msgstr "%{giver} передаёт карту игроку %{target}."
+
+#: __app.rb:4487
 msgid "%{group}, %{volume}%%"
 msgstr "%{group}, %{volume}%%"
 
@@ -851,7 +855,7 @@ msgstr "%{move}; сбито фишек соперников: %{count}"
 msgid "%{move}; safe field"
 msgstr "%{move}; безопасное поле"
 
-#: lib/tournaments/draft_preview.rb:162
+#: lib/tournaments/draft_preview.rb:164
 msgid "%{name}: %{count}"
 msgstr "%{name}: %{count}"
 
@@ -920,7 +924,7 @@ msgstr "%{number}. %{question}"
 msgid "%{number}: %{answer}"
 msgstr "%{number}: %{answer}"
 
-#: games/base.rb:713
+#: games/base.rb:714
 msgid "%{others}, and %{last}"
 msgstr "%{others} и %{last}"
 
@@ -931,7 +935,7 @@ msgstr "%{owner} запросил аренду. %{player} заплатил %{ren
 msgid "%{owner} waived the rent from %{player}."
 msgstr "%{owner} отказался взыскивать арендную плату с игрока %{player}."
 
-#: __app.rb:3886
+#: __app.rb:3898
 msgid "%{owner}, %{count}/%{maximum}, %{status}"
 msgstr "%{owner}, %{count}/%{maximum}, %{status}"
 
@@ -1230,6 +1234,13 @@ msgstr "%{player} вызывает карту %{card}."
 #: games/liars_dice.rb:289
 msgid "%{player} calls Calza correctly and recovers a die, up to the starting limit."
 msgstr "%{player} верно объявляет Calza и возвращает кость до начального лимита."
+
+#: games/three_five_eight_variants.rb:262
+msgid "%{player} can still set aside %{count} card."
+msgid_plural "%{player} can still set aside %{count} cards."
+msgstr[0] "%{player} может отложить ещё %{count} карту."
+msgstr[1] "%{player} может отложить ещё %{count} карты."
+msgstr[2] "%{player} может отложить ещё %{count} карт."
 
 #: games/backgammon.rb:474
 msgid "%{player} cannot move. The turn ends."
@@ -1606,7 +1617,7 @@ msgstr ""
 msgid "%{player} enters a checker from the bar on point %{point}."
 msgstr "%{player} вводит шашку с бара на пункт %{point}."
 
-#: games/poker.rb:810 games/poker_private.rb:119
+#: games/poker.rb:810 games/poker_private.rb:119 games/three_five_eight_variants.rb:256
 msgid "%{player} exchanged %{count} card."
 msgid_plural "%{player} exchanged %{count} cards."
 msgstr[0] "%{player} обменял %{count} карту."
@@ -1769,11 +1780,11 @@ msgstr "%{player} идёт ва-банк: %{amount}."
 msgid "%{player} is at the finish. Feathers: %{feathers}. Cards: %{cards}."
 msgstr "%{player} на финише. Перья: %{feathers}. Карты: %{cards}."
 
-#: games/base.rb:390 games/base.rb:432 games/bridge/presentation.rb:44 games/spades.rb:895
+#: games/base.rb:391 games/base.rb:433 games/bridge/presentation.rb:44 games/spades.rb:893
 msgid "%{player} is bidding."
 msgstr "%{player} делает заявку."
 
-#: games/base.rb:404 games/base.rb:436
+#: games/base.rb:405 games/base.rb:437
 msgid "%{player} is choosing a category."
 msgstr "%{player} выбирает категорию."
 
@@ -1844,7 +1855,7 @@ msgstr "%{player} готовится объяснять слова."
 msgid "%{player} is ready for the next hand."
 msgstr "%{player} готов к следующей раздаче."
 
-#: games/base.rb:397 games/base.rb:434
+#: games/base.rb:398 games/base.rb:435
 msgid "%{player} is reviewing the answers."
 msgstr "%{player} проверяет ответы."
 
@@ -2795,7 +2806,7 @@ msgstr "Подаёт %{player}, принимает %{receiver}."
 msgid "%{player} serves."
 msgstr "%{player} подаёт."
 
-#: games/tysiac.rb:835
+#: games/three_five_eight_variants.rb:222 games/tysiac.rb:835
 msgid "%{player} set aside a card."
 msgstr "%{player} отложил карту."
 
@@ -3133,7 +3144,7 @@ msgstr "%{player} выиграл аукцион за %{property}, предлож
 msgid "%{player} won the game with %{points} points."
 msgstr "%{player} выиграл партию с результатом %{points} очков."
 
-#: games/audio_ball.rb:230 games/axel_pong.rb:143 games/base.rb:550 games/base.rb:673 games/categories.rb:955 games/dealt_card_game.rb:188 games/ludo.rb:193 games/ludo.rb:400 games/mille_bornes/presentation.rb:127 games/public_event_replay.rb:211 games/quiz_party.rb:820 games/rummy.rb:578
+#: games/audio_ball.rb:230 games/axel_pong.rb:143 games/base.rb:551 games/base.rb:674 games/categories.rb:955 games/dealt_card_game.rb:188 games/ludo.rb:193 games/ludo.rb:400 games/mille_bornes/presentation.rb:127 games/public_event_replay.rb:211 games/quiz_party.rb:820 games/rummy.rb:578
 msgid "%{player} won the game."
 msgstr "%{player} выиграл партию."
 
@@ -3345,7 +3356,7 @@ msgstr "%{player}: %{attempt}"
 msgid "%{player}: %{balance} points after opening the chests."
 msgstr "%{player}: %{balance} очков после открытия сундуков."
 
-#: games/spades.rb:915 games/tysiac.rb:1681 games/tysiac.rb:1690
+#: games/spades.rb:913 games/tysiac.rb:1681 games/tysiac.rb:1690
 msgid "%{player}: %{bid}"
 msgstr "%{player}: %{bid}"
 
@@ -3361,7 +3372,7 @@ msgstr "%{player}: %{call}."
 msgid "%{player}: %{cards} points for opponents' cards and %{bonus} bonus points."
 msgstr "%{player}: очков за карты соперников — %{cards}, бонусных очков — %{bonus}."
 
-#: games/base/shortcuts.rb:50 games/bouillabaisse.rb:68 games/bouillabaisse.rb:98 games/scientific_war.rb:898 games/spades.rb:926 games/three_five_eight.rb:1042 games/tysiac.rb:1639 games/war.rb:417 games/war.rb:476
+#: games/base/shortcuts.rb:50 games/bouillabaisse.rb:68 games/bouillabaisse.rb:98 games/scientific_war.rb:898 games/spades.rb:924 games/three_five_eight.rb:1043 games/tysiac.rb:1639 games/war.rb:417 games/war.rb:476
 msgid "%{player}: %{card}"
 msgstr "%{player}: %{card}"
 
@@ -3491,7 +3502,7 @@ msgstr "%{player}: %{result}."
 msgid "%{player}: %{rounds} rounds won, %{lives} lives left."
 msgstr ""
 
-#: games/biblios.rb:1328 games/cat_head_tail.rb:449 games/darts.rb:481 games/farkle.rb:759 games/three_five_eight.rb:1047 games/tysiac.rb:1651 games/uno.rb:1430 games/yahtzee.rb:598 lib/game_surfaces/darts_surface.rb:115
+#: games/biblios.rb:1328 games/cat_head_tail.rb:449 games/darts.rb:481 games/farkle.rb:759 games/three_five_eight.rb:1048 games/tysiac.rb:1651 games/uno.rb:1430 games/yahtzee.rb:598 lib/game_surfaces/darts_surface.rb:115
 msgid "%{player}: %{score}"
 msgstr "%{player}: %{score}"
 
@@ -3526,11 +3537,11 @@ msgstr "%{player}: %{tiles}"
 msgid "%{player}: %{tricks} tricks, target %{target}, change %{change}, total %{score}."
 msgstr "%{player}: взяток — %{tricks}, цель — %{target}, изменение — %{change}, всего — %{score}."
 
-#: games/spades.rb:1003 games/spades.rb:960
+#: games/spades.rb:999
 msgid "%{player}: %{tricks}/%{bid}"
 msgstr "%{player}: %{tricks}/%{bid}"
 
-#: games/three_five_eight.rb:1053
+#: games/three_five_eight.rb:1054 games/three_five_eight_variants.rb:290
 msgid "%{player}: %{tricks}/%{target}"
 msgstr "%{player}: %{tricks}/%{target}"
 
@@ -3733,7 +3744,7 @@ msgstr "%{property}; участков группы во владении: %{owne
 msgid "%{quantity} dice showing %{face}"
 msgstr "%{quantity} костей с гранью %{face}"
 
-#: games/card_game.rb:65 games/french_tarot_support/french_tarot_table.rb:469 games/makao.rb:933 games/makao.rb:940 games/ninety_nine.rb:1007 games/poker.rb:1741 games/spades.rb:1125 games/three_five_eight.rb:1130 games/tysiac.rb:1749
+#: games/card_game.rb:65 games/french_tarot_support/french_tarot_table.rb:469 games/makao.rb:933 games/makao.rb:940 games/ninety_nine.rb:1007 games/poker.rb:1741 games/spades.rb:1121 games/three_five_eight.rb:1136 games/tysiac.rb:1749
 msgid "%{rank} of %{suit}"
 msgstr "%{rank}, %{suit}"
 
@@ -3915,14 +3926,14 @@ msgstr "Корабль длиной %{size} клеток размещён от %
 msgid "%{stage}: %{cards}."
 msgstr "%{stage}: %{cards}."
 
-#: lib/tournaments/draft_preview.rb:198 lib/tournaments/public_text.rb:142
+#: lib/tournaments/draft_preview.rb:200 lib/tournaments/public_text.rb:142
 msgid "%{start_date} %{start_time} to %{end_date} %{end_time}"
 msgstr "С %{start_date} %{start_time} до %{end_date} %{end_time}"
 
 msgid "%{status}; %{name}; host: %{owner}; users: %{users}; %{count}/%{maximum}"
 msgstr "%{status}; %{name}; ведущий: %{owner}; пользователи: %{users}; %{count}/%{maximum}"
 
-#: games/three_five_eight.rb:1067
+#: games/three_five_eight.rb:1068
 msgid "%{suit} as trump"
 msgstr "%{suit} как козырь"
 
@@ -3930,7 +3941,7 @@ msgstr "%{suit} как козырь"
 msgid "%{suit}: %{cards}"
 msgstr "%{suit}: %{cards}"
 
-#: __app.rb:3582
+#: __app.rb:3593
 msgid "%{table}, unavailable"
 msgstr "%{table}, недоступен"
 
@@ -4039,6 +4050,14 @@ msgstr "%{unit} %{score}"
 msgid "%{unit}: %{change} points this round, %{score} total."
 msgstr "%{unit}: %{change} очков за раунд, всего %{score}."
 
+#: games/spades.rb:962
+msgid "%{unit}: %{taken} of %{bid}."
+msgstr "%{unit}: %{taken} из %{bid}."
+
+#: games/spades.rb:956
+msgid "%{unit}: no bid yet."
+msgstr "%{unit}: пока без заявки."
+
 #: lib/table_activity_repository.rb:248
 msgid "%{user} declined %{player}'s invitation."
 msgstr "%{user} отклонил приглашение игрока %{player}."
@@ -4046,7 +4065,7 @@ msgstr "%{user} отклонил приглашение игрока %{player}."
 msgid "%{user} declined your invitation to %{table}."
 msgstr "%{user} отклонил ваше приглашение за стол %{table}."
 
-#: __app.rb:4545
+#: __app.rb:4557
 msgid "%{user}'s table"
 msgstr "Стол игрока %{user}"
 
@@ -5914,7 +5933,7 @@ msgstr "1. Просмотрите свои карты стрелками. Наж
 msgid "1. Use all your fingers. Each finger is assigned specific keys. Try to follow these assignments while learning."
 msgstr "1. Используйте все пальцы. За каждым пальцем закреплены определённые клавиши. Старайтесь соблюдать это распределение во время обучения."
 
-#: games/base.rb:718 games/card_game.rb:58
+#: games/base.rb:719 games/card_game.rb:58
 msgid "10"
 msgstr "10"
 
@@ -6076,7 +6095,7 @@ msgstr "3 минуты"
 msgid "3, 4, 5 and 6 add that many points to the current turn total. These points are not safe until you bank them."
 msgstr "3, 4, 5 и 6 добавляют соответствующее число очков к сумме текущего хода. Эти очки могут сгореть, пока вы их не заберёте."
 
-#: games/three_five_eight.rb:91
+#: games/three_five_eight.rb:91 games/three_five_eight_variants.rb:12
 msgid "3-5-8"
 msgstr "3-5-8"
 
@@ -6645,11 +6664,11 @@ msgstr "Заполненный столбец выбрать нельзя. По�
 msgid "A full raise must be at least the big blind, or at least as large as the most recent full raise if that was larger. You may raise more, up to all your chips. The amount field tells you the available range."
 msgstr "Полное повышение должно быть не меньше большого блайнда или последнего полного повышения, если оно было больше. Вы можете повысить на большую сумму, вплоть до всех своих фишек. Поле суммы показывает доступный диапазон."
 
-#: __app.rb:3985 __app.rb:4027
+#: __app.rb:3997 __app.rb:4039
 msgid "A game has already started. Opening the current game."
 msgstr "Партия уже началась. Открывается текущая партия."
 
-#: lib/tournaments/draft_preview.rb:110
+#: lib/tournaments/draft_preview.rb:112
 msgid "A group exceeds 256 matches. Add more groups, change multiplayer pairings or disable return matches."
 msgstr "В группе больше 256 матчей. Добавьте группы, измените состав многопользовательских встреч или отключите ответные матчи."
 
@@ -7053,6 +7072,10 @@ msgstr "Поезд — это цепочка костей с совпадающ�
 msgid "A trick is one card played by each player in turn. One player wins those cards and starts the next trick. In Spades, you first promise how many tricks you will win. Taking too few is expensive, but taking far too many can hurt as well. Spades are always trumps: they beat cards of the other suits."
 msgstr "Каждый игрок по очереди кладёт по одной карте; вместе эти карты составляют взятку. Победитель забирает её и начинает следующую. В «Пиках» вы сначала заявляете, сколько взяток возьмёте. Недобор грозит большим штрафом, но слишком много лишних взяток тоже может навредить. Пики всегда козыри: они бьют карты остальных мастей."
 
+#: games/three_five_eight.rb:95
+msgid "A trick-taking game for three or four players. Each seat has its own target for the deal."
+msgstr "Игра на взятки для трёх или четырёх игроков. Сколько взяток нужно взять в раздаче, зависит от места за столом."
+
 msgid "A turn"
 msgstr "Ход"
 
@@ -7201,7 +7224,7 @@ msgstr "Принять локальный тестовый план"
 msgid "Accept partnership with %{player}"
 msgstr "Принять предложение пары от %{player}"
 
-#: __app.rb:4118
+#: __app.rb:4130
 msgid "Accept teams"
 msgstr "Подтвердить команды"
 
@@ -7349,7 +7372,7 @@ msgstr "Прибавить 10"
 msgid "Add 11"
 msgstr "Прибавить 11"
 
-#: lib/tournaments/draft_preview.rb:122
+#: lib/tournaments/draft_preview.rb:124
 msgid "Add 2 to 256 distinct local participants before building a match plan."
 msgstr "Перед составлением плана матчей добавьте от 2 до 256 различных локальных участников."
 
@@ -7711,11 +7734,11 @@ msgstr "Добавление бота"
 msgid "Additional Yahtzee bonuses: %{points}."
 msgstr "Бонусы за повторные ятзи: %{points}."
 
-#: __app.rb:4425
+#: __app.rb:4437
 msgid "Additional game sound effects disabled."
 msgstr "Дополнительные звуковые эффекты игр выключены."
 
-#: __app.rb:4425
+#: __app.rb:4437
 msgid "Additional game sound effects enabled."
 msgstr "Дополнительные звуковые эффекты игр включены."
 
@@ -8306,7 +8329,7 @@ msgstr "Все игроки приняли это предложение."
 msgid "All players accepted. Opening the match table."
 msgstr "Все приняли приглашение. Открывается стол матча."
 
-#: lib/tournaments/draft_details_editor.rb:24 lib/tournaments/draft_preview.rb:187 lib/tournaments/public_text.rb:104 lib/tournaments/tournament_setup_editor.rb:97
+#: lib/tournaments/draft_details_editor.rb:24 lib/tournaments/draft_preview.rb:189 lib/tournaments/public_text.rb:104 lib/tournaments/tournament_setup_editor.rb:97
 msgid "All possible compositions"
 msgstr "Все возможные составы"
 
@@ -8620,27 +8643,27 @@ msgstr "Сообщать об ошибках звуком"
 msgid "Announce typing errors with speech"
 msgstr "Сообщать об ошибках речью"
 
-#: lib/game_room_screens.rb:338
+#: lib/game_room_screens.rb:339
 msgid "Announce when a computer is added to or removed from a table"
 msgstr "Объявлять добавление или удаление бота за столом"
 
-#: lib/game_room_screens.rb:330
+#: lib/game_room_screens.rb:331
 msgid "Announce when a player joins a table"
 msgstr "Объявлять присоединение игрока к столу"
 
-#: lib/game_room_screens.rb:334
+#: lib/game_room_screens.rb:335
 msgid "Announce when a player leaves a table"
 msgstr "Объявлять уход игрока из-за стола"
 
-#: lib/game_room_screens.rb:326
+#: lib/game_room_screens.rb:327
 msgid "Announce when a table is created"
 msgstr "Объявлять создание стола"
 
-#: __app.rb:3386
+#: __app.rb:3397
 msgid "Announcements of placed and removed letters disabled."
 msgstr "Объявления о размещении и снятии букв отключены."
 
-#: __app.rb:3386
+#: __app.rb:3397
 msgid "Announcements of placed and removed letters enabled."
 msgstr "Объявления о размещении и снятии букв включены."
 
@@ -8789,7 +8812,7 @@ msgstr "Сначала выплачивается выигрыш. Если по�
 msgid "Apeadero Paseo de Gracia"
 msgstr "Станция Пасео-де-Грасия"
 
-#: lib/tournaments/draft_preview.rb:161
+#: lib/tournaments/draft_preview.rb:163
 msgid "Appearances per participant"
 msgstr "Число участий каждого игрока"
 
@@ -9104,7 +9127,7 @@ msgstr "Оценено."
 msgid "Assign automatically"
 msgstr "Назначить автоматически"
 
-#: lib/game_room_screens.rb:625 lib/game_room_screens.rb:630
+#: lib/game_room_screens.rb:642 lib/game_room_screens.rb:647
 msgid "Assign or edit"
 msgstr "Назначить или изменить"
 
@@ -9143,6 +9166,10 @@ msgstr "Во время вскрытия ваша комбинация — эт�
 #: games/generated/rulebooks/blackjack_dice.rb:13
 msgid "At table creation, select Virtual chips under Round settlement, then set initial chips, a suggested stake and the round limit. The points mode keeps its original scoring. In chip mode, the player starting each round chooses one common stake before anyone rolls. Select a preset or press B to enter another amount. The stake must be at least one and no more than the smallest active bankroll."
 msgstr "При создании стола выберите «Виртуальные фишки» в настройке расчёта за раунд, затем задайте начальные фишки, предлагаемую ставку и число раундов. Режим очков сохраняет прежний подсчёт. В режиме фишек начинающий раунд игрок выбирает общую ставку до первого броска. Выберите готовую сумму или нажмите B для ввода другой. Ставка должна быть не меньше единицы и не больше наименьшего баланса среди активных игроков."
+
+#: lib/game_room_changelog.rb:916
+msgid "At the 3-5-8 table you can now choose Mizerka (7-5-1) for three players or Sergeant Major (5-4-2-2) for four. The classic game is still the default. Thanks to guliwer for both variants and the additions to the French Tarot rules!"
+msgstr "За столом 3-5-8 теперь можно выбрать Мизерку (7-5-1) для троих или вариант 5-4-2-2 для четверых. По умолчанию по-прежнему выбран классический вариант. Спасибо guliwer за оба варианта и дополнения к правилам французского таро!"
 
 #: games/generated/rulebooks/mania_pisania.rb:16
 msgid "At the beginning of each new round, focus returns to the typing field. Keep focus in the typing field. The game reads a sentence and then its first word. Type the word, including punctuation, and press Space to check it and move on. Backspace can correct your input before Space; after confirmation you cannot change that word. An incorrect word adds one error, but does not end Free typing."
@@ -9341,7 +9368,7 @@ msgstr "Аудио Мяч."
 msgid "Audio games only"
 msgstr "Только аудиоигры"
 
-#: lib/audio_tutorial.rb:53 lib/game_room_screens.rb:743
+#: lib/audio_tutorial.rb:53 lib/game_room_screens.rb:760
 msgid "Audio tutorial"
 msgstr "Аудиоурок"
 
@@ -9381,7 +9408,7 @@ msgstr "Автоматические матчи: %{state}; причина: %{rea
 msgid "Automatic mode marks tickets and detects winning patterns. Calls are paced at 3–30 seconds, default five. Manual mode waits for every player to finish the call. Mark only called numbers on your ticket, then claim bingo or confirm ready. Claims from that call are checked together, so network speed does not select a winner. A wrong claim changes nothing."
 msgstr "В автоматическом режиме числа на билетах отмечаются и выигрышные комбинации определяются автоматически. Интервал между числами — от 3 до 30 секунд, по умолчанию пять. В ручном режиме игра ждёт, пока все закончат действия с текущим числом. Отмечайте на билете только объявленные числа, затем заявляйте бинго или подтверждайте готовность. Заявки по одному числу проверяются вместе, поэтому скорость сети не определяет победителя. Неправильная заявка ничего не меняет."
 
-#: lib/tournaments/draft_preview.rb:181 lib/tournaments/public_text.rb:126
+#: lib/tournaments/draft_preview.rb:183 lib/tournaments/public_text.rb:126
 msgid "Automatic qualification: two groups through 16 participants, four above 16; the largest power of two advances. Cross-pair first with last."
 msgstr "Автоматический отбор: две группы до 16 участников, четыре при большем числе. Число выходящих — наибольшая возможная степень двойки. Первые встречаются с последними из других групп."
 
@@ -9612,7 +9639,7 @@ msgstr ""
 msgid "B: respond to the buzzer."
 msgstr "B: ответить на сигнальную карту."
 
-#: __app.rb:2036 __app.rb:2080 games/krowa_support/leaderboards.rb:44 lib/darts/rankings/screen.rb:42 lib/game_room_presence_screen.rb:17 lib/game_room_screens.rb:748 lib/game_room_screens.rb:765 lib/game_screen.rb:841 lib/game_screen.rb:883 lib/game_statistics_screen.rb:119 lib/game_statistics_screen.rb:18 lib/game_statistics_screen.rb:78 lib/mania_pisania/survival_rankings_screen.rb:31 lib/recordings/ui.rb:243 lib/sports_rankings/screen.rb:243 lib/sports_rankings/screen.rb:59 lib/sports_rankings/screen.rb:89 lib/table_voice_screen.rb:158 lib/table_voice_screen.rb:176 lib/tournaments/draft_preview.rb:24 lib/tournaments/draft_preview.rb:77 lib/tournaments/draft_screen.rb:26 lib/tournaments/local_fixed_team_execution_details.rb:19 lib/tournaments/local_fixed_team_execution_screen.rb:103 lib/tournaments/local_fixed_team_plan_screen.rb:69 lib/tournaments/local_game_choice_dialog.rb:28 lib/tournaments/local_individual_plan_screen.rb:25 lib/tournaments/local_organizer_decision_screen.rb:28 lib/tournaments/local_participant_manager.rb:16 lib/tournaments/local_realtime_game_dialog.rb:44 lib/tournaments/local_test_hub.rb:58 lib/tournaments/local_tournament_overview.rb:26 lib/tournaments/match_entry_screen.rb:280 lib/tournaments/match_entry_screen.rb:375 lib/tournaments/operations_screen.rb:59 lib/tournaments/participant_manager.rb:20 lib/tournaments/partner_choice.rb:55 lib/tournaments/public_preview.rb:127 lib/tournaments/public_preview.rb:190 lib/tournaments/public_preview.rb:211 lib/tournaments/public_screen.rb:83 lib/tournaments/server_proposal_screen.rb:31 lib/tournaments/server_schedule_overview.rb:331 lib/tournaments/server_schedule_overview.rb:39 lib/tournaments/server_trial_hub.rb:33 lib/tournaments/tournament_invitation_screen.rb:13 lib/tournaments/tournament_invite_picker.rb:24 lib/tournaments/tournament_setup_editor.rb:121
+#: __app.rb:2036 __app.rb:2080 games/krowa_support/leaderboards.rb:44 lib/darts/rankings/screen.rb:42 lib/game_room_presence_screen.rb:17 lib/game_room_screens.rb:765 lib/game_room_screens.rb:782 lib/game_screen.rb:841 lib/game_screen.rb:883 lib/game_statistics_screen.rb:119 lib/game_statistics_screen.rb:18 lib/game_statistics_screen.rb:78 lib/mania_pisania/survival_rankings_screen.rb:31 lib/recordings/ui.rb:243 lib/sports_rankings/screen.rb:243 lib/sports_rankings/screen.rb:59 lib/sports_rankings/screen.rb:89 lib/table_voice_screen.rb:158 lib/table_voice_screen.rb:176 lib/tournaments/draft_preview.rb:24 lib/tournaments/draft_preview.rb:77 lib/tournaments/draft_screen.rb:26 lib/tournaments/local_fixed_team_execution_details.rb:19 lib/tournaments/local_fixed_team_execution_screen.rb:103 lib/tournaments/local_fixed_team_plan_screen.rb:69 lib/tournaments/local_game_choice_dialog.rb:28 lib/tournaments/local_individual_plan_screen.rb:25 lib/tournaments/local_organizer_decision_screen.rb:28 lib/tournaments/local_participant_manager.rb:16 lib/tournaments/local_realtime_game_dialog.rb:44 lib/tournaments/local_test_hub.rb:58 lib/tournaments/local_tournament_overview.rb:26 lib/tournaments/match_entry_screen.rb:280 lib/tournaments/match_entry_screen.rb:375 lib/tournaments/operations_screen.rb:59 lib/tournaments/participant_manager.rb:20 lib/tournaments/partner_choice.rb:55 lib/tournaments/public_preview.rb:127 lib/tournaments/public_preview.rb:190 lib/tournaments/public_preview.rb:211 lib/tournaments/public_screen.rb:83 lib/tournaments/server_proposal_screen.rb:31 lib/tournaments/server_schedule_overview.rb:331 lib/tournaments/server_schedule_overview.rb:39 lib/tournaments/server_trial_hub.rb:33 lib/tournaments/tournament_invitation_screen.rb:13 lib/tournaments/tournament_invite_picker.rb:24 lib/tournaments/tournament_setup_editor.rb:121
 msgid "Back"
 msgstr "Назад"
 
@@ -9630,7 +9657,7 @@ msgstr "Вернуться за стол"
 msgid "Backgammon"
 msgstr "Нарды"
 
-#: lib/game_room_screens.rb:505
+#: lib/game_room_screens.rb:520
 msgid "Background volume"
 msgstr "Громкость фона"
 
@@ -10251,7 +10278,7 @@ msgstr "Торги с компьютерным партнёром"
 msgid "Bidding, following suit and trump"
 msgstr "Торги, ход в масть и козырь"
 
-#: games/spades.rb:917
+#: games/spades.rb:915
 msgid "Bids: %{bids}."
 msgstr "Заявки: %{bids}."
 
@@ -11055,7 +11082,7 @@ msgstr "Спокойный (короткий поиск)"
 msgid "Calza: exact calls can recover a die"
 msgstr "Calza: точное количество может вернуть кость"
 
-#: __app.rb:2697 __app.rb:2795 __app.rb:4119 games/krowa_support/client.rb:220 games/krowa_support/client.rb:387 games/krowa_support/leaderboards.rb:239 games/rummy_ui.rb:26 lib/audio_ball/settings.rb:24 lib/axel_pong/settings.rb:41 lib/darts/settings.rb:44 lib/deathmatch/map_editor/dialogs.rb:27 lib/deathmatch/map_editor/dialogs.rb:39 lib/deathmatch/map_editor/screen.rb:177 lib/deathmatch/preferences.rb:75 lib/deathmatch/settings.rb:267 lib/deathmatch/settings.rb:90 lib/game_option_editor.rb:74 lib/game_room_screens.rb:370 lib/game_room_ui.rb:78 lib/game_screen.rb:752 lib/game_screen.rb:801 lib/game_surfaces/billiards_surface.rb:406 lib/game_surfaces/word_board.rb:208 lib/krowa_word_proposals.rb:119 lib/mania_pisania/client.rb:370 lib/mania_pisania/client.rb:751 lib/mania_pisania/text_import_dialog.rb:18 lib/quiz_contributions/views.rb:145 lib/quiz_contributions/views.rb:166 lib/table_voice_screen.rb:201 lib/tournaments/draft_details_editor.rb:123 lib/tournaments/draft_details_editor.rb:35 lib/tournaments/draft_editor.rb:42 lib/tournaments/local_fixed_team_execution_details.rb:40 lib/tournaments/local_fixed_team_execution_details.rb:68 lib/tournaments/local_test_dialogs.rb:182 lib/tournaments/local_test_dialogs.rb:213 lib/tournaments/match_entry_screen.rb:386 lib/tournaments/public_preview.rb:104 lib/tournaments/publication_editor.rb:82 lib/tournaments/server_forfeit_screen.rb:183 lib/tournaments/server_forfeit_screen.rb:207 lib/tournaments/server_forfeit_screen.rb:217 lib/tournaments/server_forfeit_screen.rb:30 lib/tournaments/server_forfeit_screen.rb:62 lib/tournaments/server_forfeit_screen.rb:86 lib/tournaments/tournament_dates_editor.rb:75 lib/tournaments/tournament_setup_editor.rb:31
+#: __app.rb:2697 __app.rb:2795 __app.rb:4131 games/krowa_support/client.rb:220 games/krowa_support/client.rb:387 games/krowa_support/leaderboards.rb:239 games/rummy_ui.rb:26 lib/audio_ball/settings.rb:24 lib/axel_pong/settings.rb:41 lib/darts/settings.rb:44 lib/deathmatch/map_editor/dialogs.rb:27 lib/deathmatch/map_editor/dialogs.rb:39 lib/deathmatch/map_editor/screen.rb:177 lib/deathmatch/preferences.rb:75 lib/deathmatch/settings.rb:267 lib/deathmatch/settings.rb:90 lib/game_option_editor.rb:74 lib/game_room_screens.rb:370 lib/game_room_ui.rb:78 lib/game_screen.rb:752 lib/game_screen.rb:801 lib/game_surfaces/billiards_surface.rb:406 lib/game_surfaces/word_board.rb:208 lib/krowa_word_proposals.rb:119 lib/mania_pisania/client.rb:370 lib/mania_pisania/client.rb:751 lib/mania_pisania/text_import_dialog.rb:18 lib/quiz_contributions/views.rb:145 lib/quiz_contributions/views.rb:166 lib/table_voice_screen.rb:201 lib/tournaments/draft_details_editor.rb:123 lib/tournaments/draft_details_editor.rb:35 lib/tournaments/draft_editor.rb:42 lib/tournaments/local_fixed_team_execution_details.rb:40 lib/tournaments/local_fixed_team_execution_details.rb:68 lib/tournaments/local_test_dialogs.rb:182 lib/tournaments/local_test_dialogs.rb:213 lib/tournaments/match_entry_screen.rb:386 lib/tournaments/public_preview.rb:104 lib/tournaments/publication_editor.rb:82 lib/tournaments/server_forfeit_screen.rb:183 lib/tournaments/server_forfeit_screen.rb:207 lib/tournaments/server_forfeit_screen.rb:217 lib/tournaments/server_forfeit_screen.rb:30 lib/tournaments/server_forfeit_screen.rb:62 lib/tournaments/server_forfeit_screen.rb:86 lib/tournaments/tournament_dates_editor.rb:75 lib/tournaments/tournament_setup_editor.rb:31
 msgid "Cancel"
 msgstr "Отмена"
 
@@ -11118,7 +11145,7 @@ msgstr "Не удалось изменить частоту музыки выж�
 msgid "Cannot open survival music."
 msgstr "Не удалось открыть музыку выживания."
 
-#: lib/game_room_screens.rb:533
+#: lib/game_room_screens.rb:550
 msgid "Cannot open this background file. Choose a supported audio or MIDI file."
 msgstr "Не удалось открыть фон. Выберите поддерживаемый аудио- или MIDI-файл."
 
@@ -11326,7 +11353,7 @@ msgstr "Карты на руках: %{counts}."
 msgid "Cards on the table"
 msgstr "Карты на столе"
 
-#: games/spades.rb:931 games/three_five_eight.rb:1042
+#: games/spades.rb:929 games/three_five_eight.rb:1043
 msgid "Cards on the table: %{cards}."
 msgstr "Карты на столе: %{cards}."
 
@@ -11646,7 +11673,7 @@ msgstr "Изменить партнёра выбранного участник�
 msgid "Change settings for the next game"
 msgstr "Изменить настройки для следующей игры"
 
-#: __app.rb:4116 lib/game_room_screens.rb:21
+#: __app.rb:4128 lib/game_room_screens.rb:21
 msgid "Change team"
 msgstr "Сменить команду"
 
@@ -11966,7 +11993,7 @@ msgstr "Проверка доступа к столу на сервере"
 msgid "Checking set details"
 msgstr "Проверка данных набора"
 
-#: __app.rb:3757
+#: __app.rb:3769
 msgid "Checking table"
 msgstr "Проверка стола"
 
@@ -11977,11 +12004,11 @@ msgstr "Проверка текущей партии"
 msgid "Checking the current table"
 msgstr "Проверка текущего стола"
 
-#: __app.rb:3975
+#: __app.rb:3987
 msgid "Checking the table before starting"
 msgstr "Проверка стола перед началом"
 
-#: __app.rb:2742 __app.rb:3126 __app.rb:4021
+#: __app.rb:2742 __app.rb:3126 __app.rb:4033
 msgid "Checking the table members"
 msgstr "Проверка участников стола"
 
@@ -12163,7 +12190,7 @@ msgstr "Выберите «Одиночки» или «Парные» сразу
 msgid "Choose Single or Doubles immediately after Game mode when creating the table. Doubles requires four players. Before starting, the table master assigns two players to each team in the standard team selection window. Each player has their own paddle and can reposition at any time. Partners must return alternately: if A serves to C, the rally continues C, B, D, A, C. Only the designated player can return, including automatic returns and shield returns. Your teammate uses the same footstep sound as you; both opponents use the other footstep sound. Each step is positioned at the paddle of the player who moved."
 msgstr "Выберите одиночный или парный матч сразу после режима игры при создании стола. В парном разряде требуется четыре игрока. Перед началом мастер стола назначает двух игроков каждой команде в стандартном окне выбора команды. У каждого игрока есть своя ракетка, и он может в любой момент переместиться. Партнёры должны возвращаться поочерёдно: если A подаёт на C, розыгрыш продолжается C, B, D, A, C. Возвращаться может только назначенный игрок, включая автоматические возвраты и возвраты щита. Ваш напарник использует тот же звук шагов, что и вы; оба соперника используют звук другого шага. Каждый шаг расположен у ракетки игрока, который двигался."
 
-#: lib/tournaments/draft_preview.rb:114
+#: lib/tournaments/draft_preview.rb:116
 msgid "Choose Yes or No for return matches before building a match plan."
 msgstr "Перед составлением плана матчей выберите, будут ли ответные матчи."
 
@@ -12225,7 +12252,7 @@ msgstr[0] "Выберите карту. У вас в руке %{count} карт�
 msgstr[1] "Выберите карту. У вас в руке %{count} карты."
 msgstr[2] "Выберите карту. У вас в руке %{count} карт."
 
-#: games/base.rb:402 lib/quiz_contributions/model.rb:114
+#: games/base.rb:403 lib/quiz_contributions/model.rb:114
 msgid "Choose a category."
 msgstr "Выберите категорию."
 
@@ -12268,7 +12295,7 @@ msgstr "Выберите место назначения: %{destinations}."
 msgid "Choose a frag limit for a Deathmatch tournament."
 msgstr "Выберите лимит убийств для турнира по Deathmatch."
 
-#: __app.rb:3665
+#: __app.rb:3676
 msgid "Choose a game for the preset"
 msgstr "Выберите игру для шаблона"
 
@@ -12425,7 +12452,7 @@ msgstr "Выберите прикуп."
 msgid "Choose a target pocket"
 msgstr "Выбрать целевую лузу"
 
-#: __app.rb:4171
+#: __app.rb:4183
 msgid "Choose a team"
 msgstr "Выберите команду"
 
@@ -12626,7 +12653,7 @@ msgstr "Выберите способ розыгрыша: %{card}"
 msgid "Choose match length in the game options before play. The following shorter settings change how many hands the match contains, not the rules for completing a winning hand."
 msgstr "До начала выберите длительность партии в настройках игры. Приведённые далее сокращённые варианты меняют число раздач, сохраняя условия сборки выигрышной руки."
 
-#: lib/tournaments/draft_preview.rb:120
+#: lib/tournaments/draft_preview.rb:122
 msgid "Choose multiplayer pairings before building a match plan."
 msgstr "Перед составлением плана матчей выберите схему многопользовательских встреч."
 
@@ -12678,11 +12705,11 @@ msgstr "Доступны круговой формат и групповой э�
 msgid "Choose rubber or estimated-reference scoring."
 msgstr "Выберите роббер или сравнение с ориентировочным результатом."
 
-#: __app.rb:4102 lib/participant_menu.rb:28
+#: __app.rb:4114 lib/participant_menu.rb:28
 msgid "Choose teams"
 msgstr "Выбрать команды"
 
-#: __app.rb:4117
+#: __app.rb:4129
 msgid "Choose teams randomly"
 msgstr "Распределить команды случайным образом"
 
@@ -12764,11 +12791,11 @@ msgstr "Выберите 52 карты или 24 от девятки до туз
 msgid "Choose the new table master"
 msgstr "Выберите нового хозяина стола"
 
-#: lib/tournaments/draft_preview.rb:108
+#: lib/tournaments/draft_preview.rb:110
 msgid "Choose the number of groups and qualifying places. Each group must have enough players for a match and fewer qualifying places than participants."
 msgstr "Выберите число групп и мест для выхода. В каждой группе должно хватать игроков для матча, а мест для выхода должно быть меньше числа участников."
 
-#: lib/tournaments/draft_preview.rb:124
+#: lib/tournaments/draft_preview.rb:126
 msgid "Choose the number of players per match (2 to 8), not exceeding the participant count."
 msgstr "Выберите число игроков в матче от 2 до 8, не превышающее общего числа участников."
 
@@ -12851,7 +12878,7 @@ msgstr "Выбери два или три броска за ход и от 1 д�
 msgid "Choose valid dates in chronological order, covering at most 256 days."
 msgstr "Выберите корректные даты в хронологическом порядке, не более 256 дней."
 
-#: lib/tournaments/draft_preview.rb:118
+#: lib/tournaments/draft_preview.rb:120
 msgid "Choose valid multiplayer pairings before building a match plan."
 msgstr "Перед составлением плана матчей выберите допустимую схему многопользовательских встреч."
 
@@ -12859,7 +12886,7 @@ msgstr "Перед составлением плана матчей выбери
 msgid "Choose where to play %{tile}"
 msgstr "Выберите, где разыграть %{tile}"
 
-#: lib/tournaments/draft_preview.rb:116
+#: lib/tournaments/draft_preview.rb:118
 msgid "Choose whether to include return matches before building a match plan."
 msgstr "Перед составлением плана матчей выберите, включать ли ответные матчи."
 
@@ -13053,7 +13080,7 @@ msgstr "Компания водоснабжения"
 msgid "Clear"
 msgstr "Чистый"
 
-#: lib/game_room_screens.rb:627
+#: lib/game_room_screens.rb:644
 msgid "Clear assignment"
 msgstr "Отменить назначение"
 
@@ -13073,7 +13100,7 @@ msgstr "Если своим ходом вы забираете все карты
 msgid "Close"
 msgstr "Закрыть"
 
-#: __app.rb:3734
+#: __app.rb:3746
 msgid "Close ELTEN completely and start it again to apply the interface language preferences. Restarting with F12 does not reload Power Games."
 msgstr "Чтобы применить настройки языков интерфейса, полностью закройте ELTEN и запустите его снова. Перезапуск клавишей F12 не перезагружает Power Games."
 
@@ -13100,7 +13127,7 @@ msgstr "Закрытие стола"
 msgid "Clothing item"
 msgstr "Предмет одежды"
 
-#: games/base.rb:600
+#: games/base.rb:601
 msgctxt "Card suit"
 msgid "Clubs"
 msgstr "Трефы"
@@ -13441,7 +13468,7 @@ msgstr "Соедините слово с уже выложенными букв�
 msgid "Connecting the match."
 msgstr "Подключение матча."
 
-#: __app.rb:3613 __app.rb:819
+#: __app.rb:3624 __app.rb:819
 msgid "Connecting to Elten"
 msgstr "Подключение к Elten"
 
@@ -13500,7 +13527,7 @@ msgstr "Контракт: %{contract}, разыгрывает %{declarer}. Ра�
 msgid "Contract: %{contract}, declarer %{declarer}. %{leader} makes the opening lead."
 msgstr "Контракт: %{contract}, разыгрывающий %{declarer}. Первый ход: %{leader}."
 
-#: games/three_five_eight.rb:1060
+#: games/three_five_eight.rb:1061
 msgid "Contract: %{contract}."
 msgstr "Контракт: %{contract}."
 
@@ -13579,6 +13606,10 @@ msgstr "Исправьте ход; вычесть 5 очков"
 msgid "Correct this card's result"
 msgstr "Исправить результат этой карточки"
 
+#: lib/mania_pisania/survival_rankings_screen.rb:48
+msgid "Correct words"
+msgstr "Правильные слова"
+
 #: games/duck_racing_support/challenge_presentation.rb:380
 msgid "Correct!"
 msgstr "Верно!"
@@ -13642,7 +13673,7 @@ msgstr "Не удалось подключиться к рейтингу дар�
 msgid "Could not connect to the Krowa leaderboard."
 msgstr "Не удалось подключиться к таблице лидеров Krowa."
 
-#: __app.rb:2452 __app.rb:4504
+#: __app.rb:2452 __app.rb:4516
 msgid "Could not disconnect the voice conversation. Open Conferences to leave it."
 msgstr "Не удалось отключиться от комнаты голосового чата. Откройте Голосовой чат в Elten, чтобы выйти."
 
@@ -13682,7 +13713,7 @@ msgstr "Не удалось опубликовать результат Word Tow
 msgid "Could not publish the result."
 msgstr "Не удалось опубликовать результат."
 
-#: __app.rb:3502
+#: __app.rb:3513
 msgid "Could not queue publication of your saved personal Darts records."
 msgstr "Не удалось поставить в очередь публикацию сохранённых личных рекордов в дартсе."
 
@@ -14634,7 +14665,7 @@ msgstr "В Daily Krowa за каждым днём закреплено одно 
 msgid "Daily Krowa leaderboard"
 msgstr "Рейтинг Daily Krowa"
 
-#: __app.rb:4361
+#: __app.rb:4373
 msgid "Daily Krowa requires a private table. Create a new private table for this variant."
 msgstr "Для Daily Krowa требуется закрытый стол. Создайте новый закрытый стол для этого варианта."
 
@@ -14775,13 +14806,21 @@ msgstr "Сдача %{round} из %{total}."
 msgid "Deal %{round} of 18. %{dealer} deals; %{chooser} chooses the contract from the first six cards."
 msgstr "Сдача %{round} из 18. Сдающий: %{dealer}; %{chooser} выбирает контракт по первым шести картам."
 
-#: games/three_five_eight.rb:1055
+#: games/three_five_eight.rb:1056
 msgid "Deal %{round} of 18. %{details}."
 msgstr "Сдача %{round} из 18. %{details}."
 
 #: games/french_tarot_support/french_tarot_table.rb:368 games/scopa.rb:157
 msgid "Deal %{round}."
 msgstr "Раздача %{round}."
+
+#: games/three_five_eight_variants.rb:144
+msgid "Deal %{round}. %{dealer} chooses trumps."
+msgstr "Раздача %{round}. %{dealer} выбирает козырь."
+
+#: games/three_five_eight_variants.rb:291
+msgid "Deal %{round}. %{details}."
+msgstr "Раздача %{round}. %{details}."
 
 #: games/scopa.rb:296
 msgid "Deal %{round}. Cards left to deal: %{count}."
@@ -14790,6 +14829,10 @@ msgstr "Раздача %{round}. Осталось раздать карт: %{cou
 #: games/bridge/presentation.rb:405
 msgid "Deal %{round}. Dealer: %{dealer}. %{vulnerability}."
 msgstr "Сдача %{round}. Сдаёт %{dealer}. %{vulnerability}."
+
+#: games/three_five_eight_variants.rb:142
+msgid "Deal %{round}. Exchange cards before %{dealer} chooses trumps."
+msgstr "Раздача %{round}. Сначала обмен картами, затем %{dealer} выбирает козырь."
 
 #: lib/tournaments/local_fixed_team_execution_screen.rb:630
 msgid "Deal cards"
@@ -14834,6 +14877,10 @@ msgstr "Раздача и торговля"
 #: games/blackjack.rb:251
 msgid "Dealing player: %{player}; no house hand."
 msgstr "Раздаёт %{player}; руки крупье нет."
+
+#: games/three_five_eight_variants.rb:67
+msgid "Deals per player: %{deals}; score limit: %{points}; 0 means no limit"
+msgstr "Раздач на игрока: %{deals}; предел очков: %{points}; 0 означает без ограничения"
 
 #: games/deathmatch.rb:20 games/deathmatch.rb:70
 msgid "Deathmatch"
@@ -15171,7 +15218,7 @@ msgstr "Режим разработки без доступа к серверн�
 msgid "Devlet su isleri"
 msgstr "Государственная служба водоснабжения"
 
-#: games/base.rb:599
+#: games/base.rb:600
 msgctxt "Card suit"
 msgid "Diamonds"
 msgstr "Бубны"
@@ -15690,7 +15737,7 @@ msgstr "Стрелка вниз из вопроса: перейти к отве�
 msgid "Down: decrease power by 1 percent."
 msgstr "Вниз: уменьшить силу на 1 процент."
 
-#: __app.rb:3350 lib/game_room_screens.rb:351
+#: __app.rb:3350 lib/game_room_screens.rb:499
 msgid "Download game soundtracks"
 msgstr "Скачать музыку для игр"
 
@@ -15804,6 +15851,10 @@ msgstr "Штрафной добор: %{count} карт."
 #: games/rummy_ui.rb:88
 msgid "Draw pile: %{count}."
 msgstr "Карт в колоде: %{count}."
+
+#: games/three_five_eight_variants.rb:280
+msgid "Draw replacement cards"
+msgstr "Получить новые карты"
 
 #: games/uno.rb:143
 msgid "Draw responses"
@@ -16602,7 +16653,7 @@ msgstr "Конец игры"
 msgid "End on the start date"
 msgstr "Закончить в день начала"
 
-#: __app.rb:4389
+#: __app.rb:4401
 msgid "End the current game for everyone? The table and chat will stay open, and no winner will be recorded."
 msgstr "Завершить текущую игру для всех? Стол и чат останутся открыты, а победитель зарегистрирован не будет."
 
@@ -16676,7 +16727,7 @@ msgstr "Завершение игры"
 msgid "Ending and agreeing the score"
 msgstr "Подсчёт"
 
-#: __app.rb:4396
+#: __app.rb:4408
 msgid "Ending game"
 msgstr "Завершение игры"
 
@@ -16944,7 +16995,7 @@ msgstr "Enter в списке заявок: сделать выбранную з
 msgid "Enter in the rules inserts a new line. Only the Publish in local test button submits. Escape cancels."
 msgstr "Enter в тексте правил добавляет новую строку. Отправляет только кнопка «Опубликовать в локальном тесте». Escape отменяет."
 
-#: games/french_tarot_support/french_tarot_table.rb:178
+#: games/french_tarot_support/french_tarot_table.rb:178 games/three_five_eight_variants.rb:43
 msgid "Enter non-negative limits."
 msgstr "Введите неотрицательные пределы."
 
@@ -18087,7 +18138,7 @@ msgstr "Завершить выбор бортов"
 msgid "Finish every player’s turn before scoring. A unique best total not exceeding 21 earns one point, or two for exactly 21. A tied best total, including tied 21s, and an all-bust round earn no points. This match scoring also applies to the one-die variant; it replaces a playoff. Rotate the first player each round. First to the chosen target (default ten) wins."
 msgstr "Сначала завершите ходы всех игроков. Единственная лучшая сумма не выше 21 даёт одно очко, а ровно 21 — два. При равенстве лучших сумм, включая 21, и при переборе у всех очки не начисляются. Этот подсчёт действует и в варианте с одной костью, заменяя переигровку. Начинающий меняется каждый раунд. Побеждает первый достигший выбранной цели, по умолчанию десяти очков."
 
-#: games/three_five_eight.rb:1014
+#: games/three_five_eight.rb:1015
 msgid "Finish exchanging"
 msgstr "Завершить обмен"
 
@@ -18335,6 +18386,10 @@ msgstr "Исправлена ошибка задержки бота, котор�
 #: lib/game_room_changelog.rb:652
 msgid "Fixed a chat issue where pressing Enter together with another character could leave an already sent message in the input field."
 msgstr "Исправлена ошибка чата, из-за которой при нажатии Enter одновременно с другой клавишей уже отправленное сообщение могло остаться в поле ввода."
+
+#: lib/game_room_changelog.rb:922
+msgid "Fixed a problem when handing a table to another host while its participants were changing."
+msgstr "Исправлена ошибка при передаче стола другому ведущему, если в этот же момент менялся состав участников."
 
 #: lib/game_room_changelog.rb:266
 msgid "Fixed a rare Makao error with jokers enabled that could interrupt the game while checking available plays."
@@ -18819,6 +18874,18 @@ msgstr "Четыре, шесть или восемь человек формир
 msgid "Four-letter words: 24 attempts"
 msgstr "Слова из четырёх букв: 24 попытки"
 
+#: games/three_five_eight_variants.rb:14 games/three_five_eight_variants.rb:66
+msgid "Four-player Sergeant Major (5-4-2-2)"
+msgstr "Sergeant Major для четверых (5–4–2–2)"
+
+#: games/three_five_eight_variants.rb:16
+msgid "Four-player deals per player (0 for no limit)"
+msgstr "Четыре игрока: раздач на игрока (0 без ограничения)"
+
+#: games/three_five_eight_variants.rb:17
+msgid "Four-player score limit (0 for no limit)"
+msgstr "Четыре игрока: предел очков (0 без ограничения)"
+
 #: games/yahtzee.rb:39
 msgid "Fours"
 msgstr "Четвёрки"
@@ -18901,15 +18968,15 @@ msgstr "Французское: один ноль и la partage"
 msgid "From auction to the last trick"
 msgstr "От аукциона до последней взятки"
 
-#: lib/game_room_screens.rb:550
+#: lib/game_room_screens.rb:567
 msgid "From contacts"
 msgstr "От контактов"
 
-#: lib/game_room_screens.rb:550
+#: lib/game_room_screens.rb:567
 msgid "From everyone"
 msgstr "От всех"
 
-#: lib/game_room_screens.rb:550
+#: lib/game_room_screens.rb:567
 msgid "From nobody"
 msgstr "Ни от кого"
 
@@ -19038,7 +19105,7 @@ msgstr "G: прочитать свою лучшую текущую комбин�
 msgid "G: read your best current hand."
 msgstr "G — прочитать вашу лучшую текущую комбинацию."
 
-#: games/darts.rb:50 games/mancala.rb:112 lib/game_history_navigation.rb:136 lib/game_statistics_screen.rb:73 lib/tournaments/draft_editor.rb:28 lib/tournaments/draft_preview.rb:169 lib/tournaments/public_text.rb:100 lib/tournaments/tournament_setup_editor.rb:30
+#: games/darts.rb:50 games/mancala.rb:112 lib/game_history_navigation.rb:136 lib/game_statistics_screen.rb:73 lib/tournaments/draft_editor.rb:28 lib/tournaments/draft_preview.rb:171 lib/tournaments/public_text.rb:100 lib/tournaments/tournament_setup_editor.rb:30
 msgid "Game"
 msgstr "Игра"
 
@@ -19208,13 +19275,17 @@ msgstr "Очки в игре после последнего завершённ�
 msgid "Game selection lists now include a short description of each game. In the tables widget, press Ctrl+O or choose Game description from the context menu to hear it."
 msgstr "В списках выбора игры при создании стола и присоединении к нему появились краткие описания игр. В виджете описание можно прослушать по Ctrl+O или через пункт «Описание игры» в контекстном меню."
 
-#: lib/tournaments/draft_editor.rb:39 lib/tournaments/draft_preview.rb:205 lib/tournaments/public_text.rb:146
+#: lib/tournaments/draft_editor.rb:39 lib/tournaments/draft_preview.rb:207 lib/tournaments/public_text.rb:146
 msgid "Game settings"
 msgstr "Настройки игры"
 
 #: lib/game_room_ui.rb:28
 msgid "Game sounds"
 msgstr "Звуки игры"
+
+#: lib/game_room_screens.rb:520
+msgid "Game soundtrack volume"
+msgstr "Громкость музыки для игр"
 
 #: __app.rb:3356
 msgid "Game soundtracks are already installed."
@@ -19224,13 +19295,17 @@ msgstr "Музыка для игр уже установлена."
 msgid "Game soundtracks are ready."
 msgstr "Музыка для игр готова."
 
-#: games/base.rb:651
+#: games/base.rb:652
 msgid "Game started: %{first} versus %{second}."
 msgstr "Партия началась: %{first} против %{second}."
 
-#: games/base.rb:656 games/ludo.rb:382 lib/game_table_background.rb:129
+#: games/base.rb:657 games/ludo.rb:382 lib/game_table_background.rb:129
 msgid "Game started: %{players}."
 msgstr "Партия началась: %{players}."
+
+#: games/three_five_eight_variants.rb:11
+msgid "Game variant"
+msgstr "Вариант игры"
 
 #: games/tile_game.rb:134 games/tile_game.rb:306
 msgid "Game winners: %{players}."
@@ -19348,7 +19423,7 @@ msgstr "Игры, добавленные начиная с версии 2.0, т�
 msgid "Games completed: %{count}"
 msgstr "Завершено игр: %{count}"
 
-#: lib/game_room_screens.rb:324
+#: lib/game_room_screens.rb:325
 msgid "Games covered by lobby messages"
 msgstr "Игры, для которых объявляются события зала"
 
@@ -19364,7 +19439,7 @@ msgstr "Начато игр: %{count}"
 msgid "Games to resume"
 msgstr "Партии для продолжения"
 
-#: lib/game_room_screens.rb:572
+#: lib/game_room_screens.rb:589
 msgid "Games with 3D sound"
 msgstr "Игры с 3D-звуком"
 
@@ -19388,7 +19463,7 @@ msgstr "Северный вокзал"
 msgid "Gas"
 msgstr "Топливо"
 
-#: lib/deathmatch/settings.rb:79 lib/game_room_screens.rb:321 lib/game_statistics_screen.rb:16
+#: lib/deathmatch/settings.rb:79 lib/game_room_screens.rb:322 lib/game_statistics_screen.rb:16
 msgid "General"
 msgstr "Общее"
 
@@ -19507,11 +19582,11 @@ msgstr "Зелёный свет"
 msgid "Group"
 msgstr "Группа"
 
-#: lib/tournaments/draft_preview.rb:142
+#: lib/tournaments/draft_preview.rb:144
 msgid "Group %{group}; match %{number}; %{players}"
 msgstr "Группа %{group}; матч %{number}; %{players}"
 
-#: lib/tournaments/draft_preview.rb:138 lib/tournaments/local_fixed_team_execution_screen.rb:583
+#: lib/tournaments/draft_preview.rb:140 lib/tournaments/local_fixed_team_execution_screen.rb:583
 msgid "Group %{number}"
 msgstr "Группа %{number}"
 
@@ -19543,7 +19618,7 @@ msgstr "Групповой этап"
 msgid "Group stage: %{state}"
 msgstr "Групповой этап: %{state}"
 
-#: lib/tournaments/draft_editor.rb:64 lib/tournaments/draft_preview.rb:170 lib/tournaments/public_text.rb:101 lib/tournaments/tournament_setup_editor.rb:66
+#: lib/tournaments/draft_editor.rb:64 lib/tournaments/draft_preview.rb:172 lib/tournaments/public_text.rb:101 lib/tournaments/tournament_setup_editor.rb:66
 msgid "Groups and knockout"
 msgstr "Группы и плей-офф"
 
@@ -19551,7 +19626,7 @@ msgstr "Группы и плей-офф"
 msgid "Groups and knockout currently require two individual players or two fixed pairs per match. Choose round robin for other match sizes."
 msgstr "Группы и плей-офф сейчас доступны для матчей двух отдельных игроков или двух постоянных пар. Для другого числа участников выберите «Каждый с каждым»."
 
-#: lib/tournaments/draft_preview.rb:134
+#: lib/tournaments/draft_preview.rb:136
 msgid "Groups follow the participant list in rotation. This is not a draw or ranking-based seeding."
 msgstr "Группы формируются по списку участников по кругу. Это не жеребьёвка и не посев по рейтингу."
 
@@ -19563,7 +19638,7 @@ msgstr "Группы из четырёх чисел"
 msgid "Groups of six numbers"
 msgstr "Группы из шести чисел"
 
-#: lib/tournaments/draft_preview.rb:179 lib/tournaments/public_text.rb:124
+#: lib/tournaments/draft_preview.rb:181 lib/tournaments/public_text.rb:124
 msgid "Groups of three or four; four preferred. Extra qualifying places compare results without matches against the last player of a larger group."
 msgstr "Группы по три или четыре участника, предпочтительно по четыре. При отборе дополнительных участников не учитываются матчи с последним игроком большей группы."
 
@@ -19791,7 +19866,7 @@ msgstr "Атаки и способы устранения"
 msgid "Hearts"
 msgstr "Червы"
 
-#: games/base.rb:597
+#: games/base.rb:598
 msgctxt "Card suit"
 msgid "Hearts"
 msgstr "Червы"
@@ -20632,6 +20707,10 @@ msgstr "В Biblios от двух до четырёх игроков соревн
 msgid "In Blackjack, press Space to draw a card. The new card and dice games announce turns and round results more clearly and use the familiar betting sounds."
 msgstr "В блэкджеке карту можно взять пробелом. В новых карточных играх и играх с костями понятнее объявляются ход игрока и итоги раунда, а при ставках звучат привычные звуки фишек."
 
+#: lib/game_room_changelog.rb:919
+msgid "In Cash Auction you can now report questions. Bots are more willing to bid when they are behind and the pot is worth winning. Elimination no longer waits for the next round. We also corrected questions in the Polish general-knowledge set."
+msgstr "В игре «Аукцион за деньги» теперь можно сообщать об ошибках в вопросах. Боты охотнее повышают ставку, когда отстают и в банке есть за что побороться. Выбывание игрока больше не откладывается до следующего раунда. Исправлены также вопросы в польском наборе по общим знаниям."
+
 #: lib/game_room_changelog.rb:786
 msgid "In Cash Auction, one hint per question removes two wrong answers for 10% of the answerer's remaining points, rounded up to at least one point."
 msgstr "В Денежном аукционе один раз на каждый вопрос можно купить подсказку, убирающую два неверных ответа. Она стоит 10 % оставшихся очков отвечающего с округлением вверх, минимум одно очко."
@@ -20714,6 +20793,10 @@ msgstr "В Game Room F1 открывает список команд с нави
 #: games/generated/rulebooks/monopoly.rb:32
 msgid "In Game Room, a negative balance ends your current turn. The other players take their turns before your next one begins. Then you can sell buildings, mortgage properties or arrange a trade to cover the shortfall. Roll remains the main action, but tells you how much is missing instead of rolling while the balance is negative. A payment charged outside your turn does not interrupt the current player's move."
 msgstr "В игровой комнате отрицательный баланс заканчивает ваш текущий ход. Другие игроки делают свои ходы до начала вашего следующего. Затем вы можете продавать здания, закладывать имущество или организовать обмен, чтобы покрыть нехватку средств. Бросок кубиков остаётся основным действием, но показывает, сколько не хватает, вместо того чтобы бросать кубики при отрицательном балансе. Платёж, списанный вне вашего хода, не прерывает ход текущего игрока."
+
+#: lib/game_room_changelog.rb:918
+msgid "In Hearts everyone can select cards to pass at the same time. In trick-taking games, Ctrl+L reads the last completed trick and its winner; Ctrl+P switches between full and short card announcements. P passes in Belote and Tysiac."
+msgstr "В Червах все могут одновременно выбирать карты для передачи. В играх на взятки Ctrl+L читает последнюю завершённую взятку и называет того, кто её взял, а Ctrl+P переключает полные и краткие объявления сыгранных карт. В Белоте и Тысяче клавишей P можно спасовать."
 
 #: lib/game_room_changelog.rb:813
 msgid "In Hearts, a passed card disappears from your hand immediately, with a short confirmation."
@@ -20840,6 +20923,10 @@ msgstr "В одиночной игре первый подающий выбир�
 msgid "In Solitaire, the layout is the whole arrangement of tiles. A pair is two matching pieces; a layer is a height level; rows run across and columns down. A free tile has nothing above it and at least one open side, left or right. A visible tile can still be blocked on both sides."
 msgstr "В пасьянсе раскладка — всё расположение костей. Пара — две подходящие кости; слой — уровень высоты; ряды идут поперёк, столбцы — вдоль. Свободная кость ничем не накрыта сверху и имеет хотя бы один открытый бок, слева или справа. Видимая кость может быть заблокирована с обоих боков."
 
+#: lib/game_room_changelog.rb:921
+msgid "In Sound settings you can remove downloaded game music, download it again or turn off playback without deleting it. Thanks to paulinux for the music controls and the Survival ranking!"
+msgstr "В настройках звука можно удалить загруженную музыку для игр, скачать её заново или отключить воспроизведение, не удаляя файлы. Спасибо paulinux за настройки музыки и рейтинг режима выживания!"
+
 #: games/generated/rulebooks/mania_pisania.rb:74
 msgid "In Survival, you need to type each new word before the music stops playing."
 msgstr "В Выживании нужно успеть набрать каждое новое слово до того, как закончится музыка."
@@ -20875,6 +20962,10 @@ msgstr "В поле «Кости раскладки» стрелки влево 
 #: lib/game_room_changelog.rb:895
 msgid "In Typoholism Survival, each difficulty has its own personal record and leaderboard. Your record stays private unless you choose to publish it. Thanks to paulinux (paoscripts) for the rankings and music!"
 msgstr "В режиме выживания в Typoholism для каждого уровня сложности ведутся отдельный личный рекорд и таблица лидеров. Рекорд остаётся личным, пока вы не решите его опубликовать. Спасибо paulinux (paoscripts) за рейтинги и музыку!"
+
+#: lib/game_room_changelog.rb:920
+msgid "In Typoholism Survival, personal records and leaderboards now count correctly typed words. Old scores used a different scale and do not appear in the new rankings."
+msgstr "В режиме выживания Клавомании личные рекорды и места в рейтинге теперь определяются числом правильно набранных слов. Старые результаты считались иначе и в новый рейтинг не входят."
 
 #: lib/game_room_changelog.rb:729
 msgid "In Typoholism, your own text remains available for reading, selection and copying during the current session, including after the round ends."
@@ -21098,6 +21189,10 @@ msgstr "В поддерживаемых карточных руках стрел
 msgid "In supported card hands, Left and Right jump between suits or colours, while Up and Down browse the entire hand in its displayed order."
 msgstr "В поддерживаемых руках стрелки влево и вправо переходят между мастями или цветами, а вверх и вниз перебирают всю руку в порядке списка."
 
+#: lib/game_room_changelog.rb:917
+msgid "In team Spades, partners sit opposite each other. V reads the tricks won against the bids already made, then the total number of completed tricks. A nil bid has its own sound."
+msgstr "В командных Пиках партнёры сидят друг напротив друга. V сообщает, сколько взяток уже взято и сколько заказано на данный момент, а затем — сколько взяток завершено всего. У нулевой заявки появился свой звук."
+
 #: lib/game_room_changelog.rb:323
 msgid "In the 1000 card game, an invalid play record no longer prevents subsequent valid moves from being replayed."
 msgstr "В Тысяче некорректная запись хода больше не мешает обработке последующих правильных ходов."
@@ -21166,7 +21261,7 @@ msgstr "В этом режиме вы перепечатываете выбра�
 msgid "In turn-based challenges, the starting player is chosen at random."
 msgstr "В пошаговых испытаниях начинающий игрок выбирается случайно."
 
-#: lib/game_room_screens.rb:501
+#: lib/game_room_screens.rb:517
 msgid "In-game background"
 msgstr "Фон во время игры"
 
@@ -21540,7 +21635,7 @@ msgstr "Остров"
 msgid "It is %{player}'s turn (%{seat})."
 msgstr "Ходит %{player} (%{seat})."
 
-#: games/base.rb:410 games/base.rb:438 games/board_game.rb:244 games/bridge/presentation.rb:53 games/spades.rb:897
+#: games/base.rb:411 games/base.rb:439 games/board_game.rb:244 games/bridge/presentation.rb:53 games/spades.rb:895
 msgid "It is %{player}'s turn."
 msgstr "Ходит %{player}."
 
@@ -21572,14 +21667,14 @@ msgstr "Игра основана на войне, но вы выбираете,
 msgid "It is not the card-exchange stage."
 msgstr "Сейчас не этап обмена карт."
 
-#: games/base.rb:454 games/monopoly/presentation.rb:242 games/rummy_ui.rb:127 games/rummy_ui.rb:136
+#: games/base.rb:455 games/monopoly/presentation.rb:242 games/rummy_ui.rb:127 games/rummy_ui.rb:136
 msgid "It is not your turn."
 msgstr "Сейчас не ваш ход."
 
 msgid "It is your birthday: collect 25 from every other player."
 msgstr "У вас день рождения: получите 25 от каждого игрока."
 
-#: games/base.rb:408 games/bridge/presentation.rb:51 games/ludo.rb:181
+#: games/base.rb:409 games/bridge/presentation.rb:51 games/ludo.rb:181
 msgid "It is your turn."
 msgstr "Ваш ход."
 
@@ -21714,7 +21809,7 @@ msgstr "Общая победа: %{players}"
 msgid "Joker"
 msgstr "Джокер"
 
-#: games/base.rb:603
+#: games/base.rb:604
 msgctxt "Card suit"
 msgid "Jokers"
 msgstr "Джокеры"
@@ -22808,7 +22903,7 @@ msgstr "Загрузка истории Game Room"
 msgid "Loading Game Room tables"
 msgstr "Загрузка столов Game Room"
 
-#: __app.rb:3530 lib/game_room_widget.rb:164 lib/game_room_widget.rb:168 lib/game_room_widget.rb:67
+#: __app.rb:3541 lib/game_room_widget.rb:164 lib/game_room_widget.rb:168 lib/game_room_widget.rb:67
 msgid "Loading Power Games tables"
 msgstr "Загрузка столов Power Games"
 
@@ -22860,7 +22955,7 @@ msgstr "Загрузка локальных тестовых операций"
 msgid "Loading local test tournaments"
 msgstr "Загрузка локальных тестовых турниров"
 
-#: lib/game_room_screens.rb:583
+#: lib/game_room_screens.rb:600
 msgid "Loading notification settings"
 msgstr "Загрузка настроек уведомлений"
 
@@ -22922,7 +23017,7 @@ msgstr "Загрузка таблицы лидеров слов"
 msgid "Lobby announcements"
 msgstr "Объявления общего зала"
 
-#: lib/game_room_screens.rb:321
+#: lib/game_room_screens.rb:322
 msgid "Lobby messages"
 msgstr "Сообщения общего зала"
 
@@ -22956,7 +23051,7 @@ msgstr "Результат локальной партии: %{state}; причи
 msgid "Local market"
 msgstr "Местный рынок"
 
-#: lib/tournaments/draft_preview.rb:191
+#: lib/tournaments/draft_preview.rb:193
 msgid "Local participants: %{count}"
 msgstr "Локальных участников: %{count}"
 
@@ -22964,7 +23059,7 @@ msgstr "Локальных участников: %{count}"
 msgid "Local plan %{plan}: %{match}"
 msgstr "Локальный план %{plan}: %{match}"
 
-#: lib/tournaments/draft_preview.rb:132 lib/tournaments/draft_preview.rb:158
+#: lib/tournaments/draft_preview.rb:134 lib/tournaments/draft_preview.rb:160
 msgid "Local plan only. Nothing is saved or published."
 msgstr "Только локальный план. Ничего не сохраняется и не публикуется."
 
@@ -22972,11 +23067,11 @@ msgstr "Только локальный план. Ничего не сохран
 msgid "Local readiness operation in progress. Back discards its presentation, not its durable intent."
 msgstr "Операция локальной готовности выполняется. «Назад» закрывает её представление, но не удаляет сохранённое намерение."
 
-#: __app.rb:3379 __app.rb:3721 games/krowa_support/client.rb:235
+#: __app.rb:3390 __app.rb:3733 games/krowa_support/client.rb:235
 msgid "Local settings could not be saved."
 msgstr "Не удалось сохранить локальные настройки."
 
-#: __app.rb:3733
+#: __app.rb:3745
 msgid "Local settings saved. New-table notification subscriptions could not be saved."
 msgstr "Локальные настройки сохранены. Не удалось сохранить подписки на уведомления о новых столах."
 
@@ -23599,7 +23694,7 @@ msgstr "Матч %{number}, ответная встреча: %{players}"
 msgid "Match %{number}: %{players}"
 msgstr "Матч %{number}: %{players}"
 
-#: lib/tournaments/draft_preview.rb:155
+#: lib/tournaments/draft_preview.rb:157
 msgid "Match %{number}; leg %{leg}; %{players}"
 msgstr "Матч %{number}; встреча %{leg}; %{players}"
 
@@ -23773,7 +23868,7 @@ msgstr "Матчи — %{phase}; завершено: %{done}/%{total}"
 msgid "Matches, groups and standings"
 msgstr "Матчи, группы и результаты"
 
-#: lib/tournaments/draft_preview.rb:136 lib/tournaments/draft_preview.rb:161
+#: lib/tournaments/draft_preview.rb:138 lib/tournaments/draft_preview.rb:163
 msgid "Matches: %{count}"
 msgstr "Матчей: %{count}"
 
@@ -24067,6 +24162,14 @@ msgstr "Открытый и закрытый конг"
 #: games/generated/rulebooks/mania_pisania.rb:72
 msgid "Mixed mode here is for incurable nerds, because you have to recall both the word and the way you were supposed to type it."
 msgstr "Смешанный режим здесь — для неисправимых фанатов: приходится вспоминать не только слово, но и то, каким способом его нужно было набрать."
+
+#: games/three_five_eight_variants.rb:13
+msgid "Mizerka (7-5-1)"
+msgstr "Мизерка (7–5–1)"
+
+#: games/three_five_eight_variants.rb:64
+msgid "Mizerka (7-5-1); 18 deals; exchange with the talon"
+msgstr "Мизерка (7–5–1); 18 раздач; обмен с прикупом"
 
 #: games/darts.rb:49
 msgid "Mode"
@@ -24435,7 +24538,7 @@ msgstr ""
 msgid "Multiplayer pairing"
 msgstr "Подбор участников для матчей на несколько игроков"
 
-#: lib/tournaments/draft_details_editor.rb:25 lib/tournaments/draft_preview.rb:189 lib/tournaments/public_text.rb:104 lib/tournaments/tournament_setup_editor.rb:98
+#: lib/tournaments/draft_details_editor.rb:25 lib/tournaments/draft_preview.rb:191 lib/tournaments/public_text.rb:104 lib/tournaments/tournament_setup_editor.rb:98
 msgid "Multiplayer pairings"
 msgstr "Составы многопользовательских матчей"
 
@@ -24674,7 +24777,7 @@ msgstr "Новые столы требуют Game Room 2.0 для всех уч�
 msgid "New word: %{word}. Type the whole sequence from the beginning."
 msgstr "Новое слово: %{word}. Наберите всю последовательность с начала."
 
-#: lib/game_room_screens.rb:584
+#: lib/game_room_screens.rb:601
 msgid "New-table notification settings could not be loaded. Reopen Settings to try again. Other settings can still be changed."
 msgstr "Не удалось загрузить настройки уведомлений о новых столах. Снова откройте Настройки, чтобы повторить попытку. Остальные настройки по-прежнему можно менять."
 
@@ -24682,11 +24785,11 @@ msgstr "Не удалось загрузить настройки уведомл
 msgid "New-table notification subscriptions are unavailable without server table access. You can still change other settings."
 msgstr "Подписки на уведомления о новых столах недоступны без доступа к таблицам сервера. Остальные настройки по-прежнему можно менять."
 
-#: __app.rb:3723
+#: __app.rb:3735
 msgid "New-table notification subscriptions could not be saved."
 msgstr "Не удалось сохранить подписки на уведомления о новых столах."
 
-#: __app.rb:3722
+#: __app.rb:3734
 msgid "New-table notification subscriptions were saved."
 msgstr "Подписки на уведомления о новых столах сохранены."
 
@@ -24772,7 +24875,7 @@ msgstr "В «Девяносто девять» играют от 2 до 8 игр
 msgid "Ninoy Aquino International Airport"
 msgstr "Международный аэропорт имени Ниноя Акино"
 
-#: __app.rb:2693 games/mahjong_support/options.rb:27 games/mille_bornes.rb:164 lib/deathmatch/map_editor/dialogs.rb:60 lib/deathmatch/map_editor/screen.rb:216 lib/deathmatch/settings.rb:297 lib/game_option_values.rb:99 lib/game_screen.rb:957 lib/game_surfaces/billiards_surface.rb:152 lib/game_surfaces/billiards_surface.rb:160 lib/game_surfaces/card_actions.rb:97 lib/game_surfaces/taboo_surface.rb:82 lib/game_surfaces/word_board.rb:106 lib/quiz_contributions/views.rb:24 lib/tournaments/draft_editor.rb:66 lib/tournaments/draft_preview.rb:171 lib/tournaments/draft_preview.rb:172 lib/tournaments/public_text.rb:102 lib/tournaments/public_text.rb:133 lib/tournaments/public_text.rb:134 lib/tournaments/tournament_setup_editor.rb:68 lib/tournaments/tournament_setup_editor.rb:87
+#: __app.rb:2693 games/mahjong_support/options.rb:27 games/mille_bornes.rb:164 lib/deathmatch/map_editor/dialogs.rb:60 lib/deathmatch/map_editor/screen.rb:216 lib/deathmatch/settings.rb:297 lib/game_option_values.rb:99 lib/game_screen.rb:957 lib/game_surfaces/billiards_surface.rb:152 lib/game_surfaces/billiards_surface.rb:160 lib/game_surfaces/card_actions.rb:97 lib/game_surfaces/taboo_surface.rb:82 lib/game_surfaces/word_board.rb:106 lib/quiz_contributions/views.rb:24 lib/tournaments/draft_editor.rb:66 lib/tournaments/draft_preview.rb:173 lib/tournaments/draft_preview.rb:174 lib/tournaments/public_text.rb:102 lib/tournaments/public_text.rb:133 lib/tournaments/public_text.rb:134 lib/tournaments/tournament_setup_editor.rb:68 lib/tournaments/tournament_setup_editor.rb:87
 msgid "No"
 msgstr "Нет"
 
@@ -24865,7 +24968,7 @@ msgstr "Нет доступных действий"
 msgid "No active effects."
 msgstr "Нет активных эффектов."
 
-#: games/spades.rb:901
+#: games/spades.rb:899
 msgid "No active turn."
 msgstr "Нет активного хода."
 
@@ -25003,7 +25106,7 @@ msgstr "Нет завершённых турниров."
 msgid "No confirmed registration for this test participant. Viewing does not join a tournament."
 msgstr "Для этого тестового участника нет подтверждённой регистрации. Просмотр не регистрирует в турнире."
 
-#: games/belote_support/belote_table.rb:289 games/three_five_eight.rb:1059
+#: games/belote_support/belote_table.rb:289 games/three_five_eight.rb:1060
 msgid "No contract has been chosen yet."
 msgstr "Контракт ещё не выбран."
 
@@ -25278,7 +25381,7 @@ msgstr "Нет доступных мест"
 msgid "No players at this table."
 msgstr "За этим столом нет игроков."
 
-#: lib/tournaments/draft_preview.rb:196
+#: lib/tournaments/draft_preview.rb:198
 msgid "No playing windows."
 msgstr "Не заданы интервалы для игры."
 
@@ -25365,7 +25468,7 @@ msgstr "Корабль ещё не был размещён."
 msgid "No ship you still own fits from %{field}."
 msgstr "Ни один из оставшихся кораблей нельзя разместить от клетки %{field}."
 
-#: lib/game_room_screens.rb:689 lib/game_room_ui.rb:365
+#: lib/game_room_screens.rb:706 lib/game_room_ui.rb:365
 msgid "No shortcuts are available on this screen."
 msgstr "На этом экране нет сочетаний клавиш."
 
@@ -25397,11 +25500,11 @@ msgstr "Без последовательностей; шестёрки стар
 msgid "No suit has been led yet."
 msgstr "Масть захода ещё не определена."
 
-#: games/bridge/presentation.rb:598 games/spades.rb:944
+#: games/bridge/presentation.rb:598 games/spades.rb:942
 msgid "No suit has been led."
 msgstr "Захода в масть ещё не было."
 
-#: __app.rb:3632
+#: __app.rb:3643
 msgid "No table preset is assigned to this shortcut."
 msgstr "Для этого сочетания клавиш не назначен шаблон стола."
 
@@ -25472,7 +25575,7 @@ msgctxt "categories"
 msgid "Non-alcoholic drink"
 msgstr "Безалкогольный напиток"
 
-#: __app.rb:4091 lib/game_option_values.rb:105 lib/game_room_screens.rb:528 lib/mania_pisania/client.rb:368
+#: __app.rb:4103 lib/game_option_values.rb:105 lib/game_room_screens.rb:545 lib/mania_pisania/client.rb:368
 msgid "None"
 msgstr "Нет"
 
@@ -25615,7 +25718,7 @@ msgstr "Примечание автору"
 msgid "Nothing changes hands until the recipient accepts. Both sides must still afford their payments and own the offered properties. Mortgaged properties and streets in a group with buildings cannot be traded. A bot may decline an apparently fair face-value purchase because the property completes or protects an important group; the printed price is not a promise that the owner will sell."
 msgstr "Имущество и деньги переходят к новым владельцам только после принятия предложения. На этот момент у обеих сторон должны оставаться средства для указанных выплат и право собственности на предложенную недвижимость. Нельзя обменивать заложенную недвижимость и улицы из групп, где есть здания. Бот может отклонить внешне выгодную покупку по номинальной цене, если объект завершает или защищает важную группу; указанная на карточке цена не обязывает владельца продавать."
 
-#: lib/game_room_screens.rb:321
+#: lib/game_room_screens.rb:322
 msgid "Notification settings"
 msgstr "Настройки уведомлений"
 
@@ -25623,11 +25726,11 @@ msgstr "Настройки уведомлений"
 msgid "Notification settings now include a blacklist. Add a user name to hide ordinary invitations from that person, or remove it to see them again. Invitations to tournament matches are not blocked."
 msgstr "В настройках уведомлений появился Чёрный список. Добавьте имя пользователя, чтобы скрыть его обычные приглашения, или удалите имя из списка, чтобы снова их получать. Приглашения на турнирные матчи не блокируются."
 
-#: lib/game_room_screens.rb:341
+#: lib/game_room_screens.rb:342
 msgid "Notify me about games on public tables"
 msgstr "Уведомлять меня об играх за публичными столами"
 
-#: lib/game_room_screens.rb:562
+#: lib/game_room_screens.rb:579
 msgid "Notify me about new tables only from contacts"
 msgstr "Уведомлять меня о создании новых столов только пользователями из списка контактов"
 
@@ -25667,7 +25770,7 @@ msgstr "Число фишек ставки"
 msgid "Number of dice"
 msgstr "Количество костей"
 
-#: lib/tournaments/draft_editor.rb:34 lib/tournaments/draft_preview.rb:184 lib/tournaments/public_text.rb:128
+#: lib/tournaments/draft_editor.rb:34 lib/tournaments/draft_preview.rb:186 lib/tournaments/public_text.rb:128
 msgid "Number of groups"
 msgstr "Число групп"
 
@@ -26125,7 +26228,7 @@ msgstr "Принимаются только нарицательные суще�
 msgid "Only dice from the same roll can form a combination. For example, a one saved from an earlier roll cannot be added to two new ones to make a triple. You may combine several scoring groups from the current roll, but every selected die must belong to a valid group. The program does not let you attach a useless die just to get rid of it."
 msgstr "Комбинацию могут составлять только кубики из одного броска. Например, единицу, отложенную после предыдущего броска, нельзя добавить к двум новым единицам, чтобы получить тройку. Из текущего броска можно одновременно выбрать несколько зачётных групп, но каждый выбранный кубик должен входить в допустимую группу. Программа не позволит добавить ненужный кубик только ради того, чтобы от него избавиться."
 
-#: lib/tournaments/draft_preview.rb:135
+#: lib/tournaments/draft_preview.rb:137
 msgid "Only group matches are planned here. Knockout matches require confirmed group results and resolved qualification ties."
 msgstr "Здесь планируются только групповые матчи. Для плей-офф нужны подтверждённые результаты групп и определившиеся участники, вышедшие из них."
 
@@ -26157,7 +26260,7 @@ msgstr "Только одиночный игрок может сохранить
 msgid "Only the table master may change another user's role."
 msgstr "Только хозяин стола может менять роль другого участника."
 
-#: __app.rb:3981
+#: __app.rb:3993
 msgid "Only the table master may start a game."
 msgstr "Только хозяин стола может начать партию."
 
@@ -26177,7 +26280,7 @@ msgstr "Учитываются только взятки сверх первых
 msgid "Only the tricks promised beyond the first six earn contract points. If you make your contract, they are worth:"
 msgstr "Выполненный контракт приносит очки за обещанные взятки сверх первых шести:"
 
-#: __app.rb:2035 games/krowa_support/leaderboards.rb:332 games/krowa_support/leaderboards.rb:43 lib/darts/rankings/screen.rb:42 lib/game_room_screens.rb:111 lib/game_room_screens.rb:747 lib/game_statistics_screen.rb:18 lib/mania_pisania/client.rb:751 lib/mania_pisania/survival_rankings_screen.rb:31 lib/quiz_contributions/views.rb:144 lib/recordings/ui.rb:242 lib/recordings/ui.rb:45 lib/sports_rankings/screen.rb:59
+#: __app.rb:2035 games/krowa_support/leaderboards.rb:332 games/krowa_support/leaderboards.rb:43 lib/darts/rankings/screen.rb:42 lib/game_room_screens.rb:111 lib/game_room_screens.rb:764 lib/game_statistics_screen.rb:18 lib/mania_pisania/client.rb:751 lib/mania_pisania/survival_rankings_screen.rb:31 lib/quiz_contributions/views.rb:144 lib/recordings/ui.rb:242 lib/recordings/ui.rb:45 lib/sports_rankings/screen.rb:59
 msgid "Open"
 msgstr "Открыть"
 
@@ -26296,7 +26399,7 @@ msgstr "Для открытия торговли нужна пара валет�
 msgid "Opening the black chests!"
 msgstr "Открываем чёрные сундуки!"
 
-#: __app.rb:4024
+#: __app.rb:4036
 msgid "Opening the current game"
 msgstr "Открытие текущей партии"
 
@@ -26422,7 +26525,7 @@ msgstr "Обычный добор берёт одну карту. Если по�
 msgid "Organizer"
 msgstr "Организатор"
 
-#: lib/tournaments/draft_preview.rb:195
+#: lib/tournaments/draft_preview.rb:197
 msgid "Organizer dates and times, without time zone conversion."
 msgstr "Даты и время организатора без преобразования часового пояса."
 
@@ -27552,7 +27655,7 @@ msgstr "Игроки могут смотреть на карты в своих �
 msgid "Players or teams"
 msgstr "Игроки или команды"
 
-#: lib/tournaments/draft_details_editor.rb:22 lib/tournaments/draft_preview.rb:188 lib/tournaments/public_text.rb:103 lib/tournaments/tournament_setup_editor.rb:96
+#: lib/tournaments/draft_details_editor.rb:22 lib/tournaments/draft_preview.rb:190 lib/tournaments/public_text.rb:103 lib/tournaments/tournament_setup_editor.rb:96
 msgid "Players per match"
 msgstr "Игроков в матче"
 
@@ -27568,7 +27671,7 @@ msgstr "Игроки по очереди делают по одному брос
 msgid "Players: %{count}"
 msgstr "Игроки: %{count}"
 
-#: __app.rb:4092 lib/table_roster_reader.rb:87
+#: __app.rb:4104 lib/table_roster_reader.rb:87
 msgid "Players: %{players}."
 msgstr "Игроки: %{players}."
 
@@ -27658,7 +27761,7 @@ msgstr "Розыгрыш и болван"
 msgid "Playing tricks"
 msgstr "Розыгрыш взяток"
 
-#: lib/tournaments/draft_details_editor.rb:26 lib/tournaments/draft_preview.rb:194 lib/tournaments/tournament_dates_editor.rb:64
+#: lib/tournaments/draft_details_editor.rb:26 lib/tournaments/draft_preview.rb:196 lib/tournaments/tournament_dates_editor.rb:64
 msgid "Playing windows"
 msgstr "Игровые интервалы"
 
@@ -28023,7 +28126,7 @@ msgstr "Power Games"
 msgid "Power Games also ends the game automatically on threefold repetition, after 50 moves by each side without a pawn move or capture, and in the insufficient-material positions recognised by the program. You do not have to claim these draws. There is no chess clock or alternative chess variant in the current game."
 msgstr "Игровая комната также автоматически завершает игру при тройном повторении, после 50 ходов каждой стороны без движения пешки или взятия фигуры, и в ситуациях с недостатком материала, распознаваемых программой. Вам не нужно заявлять о таких ничьих. В текущей игре нет шахматных часов или альтернативного шахматного варианта."
 
-#: lib/game_room_screens.rb:501
+#: lib/game_room_screens.rb:517
 msgid "Power Games background"
 msgstr "Фон Power Games"
 
@@ -28319,7 +28422,7 @@ msgstr "Enter в списке фишек бросает кубик или выб
 msgid "Press Enter on the pawn list to roll. If exactly one pawn can move, it moves automatically. If several pawns can move, the list shows only those choices together with their destinations; use the Arrow keys and Enter to choose."
 msgstr "Нажмите Enter в списке фишек для броска. Если ходить может только одна фишка, она переместится автоматически. Если несколько, список покажет только допустимые варианты с полями назначения; выбирайте стрелками и Enter."
 
-#: lib/game_room_screens.rb:661
+#: lib/game_room_screens.rb:678
 msgid "Press Enter to assign."
 msgstr "Нажмите Enter для назначения."
 
@@ -28331,7 +28434,7 @@ msgstr "Нажмите Enter, чтобы начать."
 msgid "Press Enter to bid."
 msgstr "Нажмите Enter, чтобы сделать заявку."
 
-#: lib/game_room_screens.rb:661
+#: lib/game_room_screens.rb:678
 msgid "Press Enter to edit."
 msgstr "Нажмите Enter для редактирования."
 
@@ -28727,7 +28830,7 @@ msgstr "Публикация не подтверждена. Перед ново�
 msgid "Publication not confirmed. This form cannot send again. Check the operation in the local test hub."
 msgstr "Публикация не подтверждена. Эта форма не может отправить её снова. Проверьте операцию в центре локальных тестов."
 
-#: __app.rb:3500
+#: __app.rb:3511
 msgid "Publication of your saved personal Darts records has been queued."
 msgstr "Публикация сохранённых личных рекордов в дартсе поставлена в очередь."
 
@@ -28912,7 +29015,7 @@ msgstr "Прошедшие участники и команды"
 msgid "Qualified: %{players}"
 msgstr "Прошли: %{players}"
 
-#: lib/tournaments/draft_editor.rb:36 lib/tournaments/draft_preview.rb:140 lib/tournaments/draft_preview.rb:185 lib/tournaments/public_text.rb:129
+#: lib/tournaments/draft_editor.rb:36 lib/tournaments/draft_preview.rb:142 lib/tournaments/draft_preview.rb:187 lib/tournaments/public_text.rb:129
 msgid "Qualifying places per group"
 msgstr "Число выходящих из каждой группы"
 
@@ -29912,6 +30015,10 @@ msgstr "Удалить все ваши результаты из общедос�
 msgid "Remove computer"
 msgstr "Удалить бота"
 
+#: __app.rb:3366 lib/game_room_screens.rb:499
+msgid "Remove downloaded game soundtracks"
+msgstr "Удалить скачанную музыку для игр"
+
 #: lib/deathmatch/settings.rb:242
 msgid "Remove key %{key} from %{action}?"
 msgstr ""
@@ -30320,7 +30427,7 @@ msgstr "Результаты"
 msgid "Results — %{phase}"
 msgstr "Результаты — %{phase}"
 
-#: __app.rb:1754 __app.rb:4096
+#: __app.rb:1754 __app.rb:4108
 msgid "Resume game"
 msgstr "Продолжить партию"
 
@@ -30370,7 +30477,7 @@ msgstr "Доступен ответный матч. Нужен согласие 
 msgid "Return match in the final"
 msgstr "Ответный матч в финале"
 
-#: lib/tournaments/draft_editor.rb:32 lib/tournaments/draft_preview.rb:174 lib/tournaments/public_text.rb:102
+#: lib/tournaments/draft_editor.rb:32 lib/tournaments/draft_preview.rb:176 lib/tournaments/public_text.rb:102
 msgid "Return matches"
 msgstr "Ответные матчи"
 
@@ -30884,7 +30991,7 @@ msgctxt "categories"
 msgid "Room in a home"
 msgstr "Помещение в доме"
 
-#: lib/tournaments/draft_details_editor.rb:24 lib/tournaments/draft_preview.rb:187 lib/tournaments/public_text.rb:105 lib/tournaments/tournament_setup_editor.rb:97
+#: lib/tournaments/draft_details_editor.rb:24 lib/tournaments/draft_preview.rb:189 lib/tournaments/public_text.rb:105 lib/tournaments/tournament_setup_editor.rb:97
 msgid "Rotating compositions; equal appearances"
 msgstr "Чередование составов; одинаковое число матчей"
 
@@ -30994,7 +31101,7 @@ msgstr "Раунд %{round}. %{player} выбрал категорию %{categor
 msgid "Round %{round}. %{player} deals the cards."
 msgstr "Раунд %{round}. %{player} раздаёт карты."
 
-#: games/spades.rb:986
+#: games/spades.rb:982
 msgid "Round %{round}. %{progress}. Trick %{current} of %{total}."
 msgstr "Раунд %{round}. %{progress}. Взятка %{current} из %{total}."
 
@@ -31090,7 +31197,7 @@ msgstr "Длительность раунда: %{duration}."
 msgid "Round of 16"
 msgstr "1/8 финала"
 
-#: lib/tournaments/draft_editor.rb:64 lib/tournaments/draft_preview.rb:170 lib/tournaments/local_match_labels.rb:23 lib/tournaments/phase_description.rb:20 lib/tournaments/public_text.rb:101 lib/tournaments/tournament_setup_editor.rb:66
+#: lib/tournaments/draft_editor.rb:64 lib/tournaments/draft_preview.rb:172 lib/tournaments/local_match_labels.rb:23 lib/tournaments/phase_description.rb:20 lib/tournaments/public_text.rb:101 lib/tournaments/tournament_setup_editor.rb:66
 msgid "Round robin"
 msgstr "Каждый с каждым"
 
@@ -31452,7 +31559,7 @@ msgstr "Сохраняйте партию Румми в начале хода, �
 msgid "Save Taboo between turns, after the table master approves the review."
 msgstr "Сохраняйте «Табу» между ходами после подтверждения итогов хозяином стола."
 
-#: __app.rb:4333
+#: __app.rb:4345
 msgid "Save changes"
 msgstr "Сохранить изменения"
 
@@ -31497,7 +31604,7 @@ msgstr ""
 msgid "Save partner"
 msgstr "Сохранить партнёра"
 
-#: __app.rb:3672
+#: __app.rb:3683
 msgid "Save preset"
 msgstr "Сохранить шаблон"
 
@@ -31597,7 +31704,7 @@ msgstr "Сохранение доступно только в Рейсе и Ба
 msgid "Saving is not supported for this game."
 msgstr "Сохранение этой игры не поддерживается."
 
-#: __app.rb:3745
+#: __app.rb:3757
 msgid "Saving notification settings"
 msgstr "Сохранение настроек уведомлений"
 
@@ -31609,7 +31716,7 @@ msgstr "Сохранение вопроса для сообщения об ош�
 msgid "Saving replay"
 msgstr "Сохранение повтора"
 
-#: __app.rb:4420
+#: __app.rb:4432
 msgid "Saving sound settings"
 msgstr "Сохранение настроек звука"
 
@@ -31617,11 +31724,11 @@ msgstr "Сохранение настроек звука"
 msgid "Saving table history"
 msgstr "Сохранение истории стола"
 
-#: __app.rb:4367 developer/entry.rb:40
+#: __app.rb:4379 developer/entry.rb:40
 msgid "Saving table settings"
 msgstr "Сохранение настроек стола"
 
-#: __app.rb:4196
+#: __app.rb:4208
 msgid "Saving teams"
 msgstr "Сохранение команд"
 
@@ -31713,7 +31820,7 @@ msgstr "Scopone"
 msgid "Scopone: an empty table and larger hands instead of three-card deals"
 msgstr "Scopone: пустой стол и большие руки вместо раздач по три карты"
 
-#: lib/darts/rankings/screen.rb:68 lib/mania_pisania/survival_rankings_screen.rb:48
+#: lib/darts/rankings/screen.rb:68
 msgid "Score"
 msgstr "Счёт"
 
@@ -32012,11 +32119,11 @@ msgstr "Отметьте хотя бы одного человека."
 msgid "Select at least one word."
 msgstr "Выберите хотя бы одно слово."
 
-#: lib/game_room_screens.rb:507
+#: lib/game_room_screens.rb:524
 msgid "Select background audio or MIDI file"
 msgstr "Выберите аудио- или MIDI-файл фона"
 
-#: lib/game_room_screens.rb:527
+#: lib/game_room_screens.rb:544
 msgid "Select background file: %{file}"
 msgstr "Выбрать файл фона: %{file}"
 
@@ -32043,7 +32150,7 @@ msgstr "Выбрать следующий прицельный шар"
 msgid "Select the previous object ball"
 msgstr "Выбрать предыдущий прицельный шар"
 
-#: lib/game_room_screens.rb:632
+#: lib/game_room_screens.rb:649
 msgid "Select this table shortcut for editing"
 msgstr "Выбрать это сочетание клавиш для стола и изменить его"
 
@@ -32301,7 +32408,7 @@ msgstr "Служба и возвращение"
 msgid "Serving, scoring and winning"
 msgstr "Подача, набирая очки и выигрывая"
 
-#: games/french_tarot_support/french_tarot_table.rb:179
+#: games/french_tarot_support/french_tarot_table.rb:179 games/three_five_eight_variants.rb:44
 msgid "Set a deal limit or a score limit."
 msgstr "Задайте предел раздач или очков."
 
@@ -32356,7 +32463,7 @@ msgstr "Сеты для победы"
 msgid "Sets: %{own} to %{opponent}."
 msgstr "Сеты: %{own} к %{opponent}."
 
-#: __app.rb:540 lib/game_room_screens.rb:322
+#: __app.rb:540 lib/game_room_screens.rb:323
 msgid "Settings"
 msgstr "Настройки"
 
@@ -32364,11 +32471,11 @@ msgstr "Настройки"
 msgid "Settings changed. Preview the plan again before accepting."
 msgstr "Настройки изменены. Перед принятием просмотрите план ещё раз."
 
-#: __app.rb:3739 lib/participant_menu.rb:297
+#: __app.rb:3751 lib/participant_menu.rb:297
 msgid "Settings saved."
 msgstr "Настройки сохранены."
 
-#: __app.rb:3737
+#: __app.rb:3749
 msgid "Settings saved. Close ELTEN completely and start it again to apply the interface language preferences. Restarting with F12 does not reload Power Games."
 msgstr "Настройки сохранены. Чтобы применить настройки языков интерфейса, полностью закройте ELTEN и запустите его снова. Перезапуск клавишей F12 не перезагружает Power Games."
 
@@ -32955,11 +33062,11 @@ msgstr "При стрельбе по уткам выстрел звучит с �
 msgid "Short Scopa table descriptions now show the selected variants and score limit; Bouillabaisse shows whether All or nothing is enabled."
 msgstr "В кратких описаниях столов «Скопы» теперь указаны выбранные варианты и предел очков; в «Буйабесе» — включена ли настройка «Всё или ничего»."
 
-#: __app.rb:3394
+#: __app.rb:3405
 msgid "Short card announcements off."
 msgstr "Краткое объявление карт выключено."
 
-#: __app.rb:3394
+#: __app.rb:3405
 msgid "Short card announcements on."
 msgstr "Краткое объявление карт включено."
 
@@ -33018,7 +33125,7 @@ msgstr "Показывать Power Games на главном экране ELTEN"
 msgid "Show full or unavailable tables"
 msgstr "Показывать заполненные и недоступные столы"
 
-#: lib/game_room_screens.rb:551
+#: lib/game_room_screens.rb:568
 msgid "Show invitation notifications from"
 msgstr "Показывать уведомления о приглашениях"
 
@@ -33449,7 +33556,7 @@ msgstr "Тренировка звуков доступна за столом д�
 msgid "Sound training is available only at a one-player table."
 msgstr "Звуковая тренировка доступна только за столом для одного игрока."
 
-#: lib/game_room_screens.rb:321
+#: lib/game_room_screens.rb:322
 msgid "Sounds"
 msgstr "Звуки"
 
@@ -33638,7 +33745,7 @@ msgstr "Пробел: начать прицеливание; после сигн
 msgid "Spades"
 msgstr "Пики"
 
-#: games/base.rb:598
+#: games/base.rb:599
 msgctxt "Card suit"
 msgid "Spades"
 msgstr "Пики"
@@ -33843,7 +33950,7 @@ msgstr "Начать с нижней стартовой отметки"
 msgid "Start from the upper opening spot"
 msgstr "Начать с верхней стартовой отметки"
 
-#: __app.rb:4105 games/krowa_support/presentation.rb:19 lib/game_layout.rb:183
+#: __app.rb:4117 games/krowa_support/presentation.rb:19 lib/game_layout.rb:183
 msgid "Start game"
 msgstr "Начать партию"
 
@@ -33957,7 +34064,7 @@ msgstr "Начальное число фишек должно быть от 100 
 msgid "Starting dice per player (1-5)"
 msgstr "Начальные кости на игрока (1–5)"
 
-#: __app.rb:4061
+#: __app.rb:4073
 msgid "Starting game"
 msgstr "Начало партии"
 
@@ -34518,7 +34625,7 @@ msgstr "Настройки стола и завершение"
 msgid "Table settings offer two pairs with four players, or teams of two or three with six. Partners take turns between opposing players and share captured cards, scopas and points. Each team counts as one side for every scoring rule."
 msgstr "В настройках стола можно выбрать две пары при четырёх игроках или команды по два или три человека при шести. Партнёры ходят по очереди с соперниками и совместно собирают карты, скопы и очки. Во всех правилах подсчёта очков каждая команда считается одной стороной."
 
-#: lib/game_room_screens.rb:622
+#: lib/game_room_screens.rb:639
 msgid "Table shortcuts"
 msgstr "Сочетания клавиш для стола"
 
@@ -34732,7 +34839,7 @@ msgstr "Матч выигрывает команда: %{players}."
 msgid "Team %{players} wins the set."
 msgstr "Сет выигрывает команда: %{players}."
 
-#: __app.rb:4170 lib/game_surfaces/deathmatch_surface.rb:502
+#: __app.rb:4182 games/spades.rb:882 lib/game_surfaces/deathmatch_surface.rb:502
 msgid "Team %{team}"
 msgstr "Команда %{team}"
 
@@ -35723,6 +35830,10 @@ msgstr "Обновить отображаемое имя за текущим с�
 msgid "The diving board bends over the water."
 msgstr "Трамплин прогибается над водой."
 
+#: __app.rb:3372
+msgid "The downloaded game soundtracks could not be removed."
+msgstr "Не удалось удалить скачанную музыку для игр."
+
 #: lib/tournaments/local_test_hub.rb:223
 msgid "The draft identity, revision or data is invalid. Reopen local tournament drafts."
 msgstr "Идентификатор, редакция или данные черновика недопустимы. Откройте локальные черновики турниров заново."
@@ -36003,7 +36114,7 @@ msgstr "Галерея сохраняет угаданные в одиночно
 msgid "The game announces when someone goes onto the barrel and records it in the history. S reads scores and marks the players currently on the barrel. Shift+S also tells you how many barrel chances they have left."
 msgstr "Игра объявляет переход игрока на бочку и записывает его в историю. Клавиша S читает счёт и отмечает находящихся на бочке игроков. Shift+S также сообщает, сколько попыток у них осталось."
 
-#: __app.rb:4038
+#: __app.rb:4050
 msgid "The game cannot start until these players join the real-time session: %{players}."
 msgstr "Партия не начнётся, пока к сеансу реального времени не присоединятся: %{players}."
 
@@ -36025,7 +36136,7 @@ msgstr "По умолчанию раздаётся пять карт. В про�
 msgid "The game ended in a draw between %{players}."
 msgstr "Игра завершилась ничьей между %{players}."
 
-#: games/base.rb:552 games/base.rb:681 games/chess.rb:439 games/dealt_card_game.rb:189 games/mille_bornes/presentation.rb:125
+#: games/base.rb:553 games/base.rb:682 games/chess.rb:439 games/dealt_card_game.rb:189 games/mille_bornes/presentation.rb:125
 msgid "The game ended in a draw."
 msgstr "Партия завершилась вничью."
 
@@ -36055,7 +36166,7 @@ msgstr "Игра заканчивается, когда доска заполн�
 msgid "The game field shows the dealer’s visible card above your hand and total. Press Space to draw a card or Enter to keep your total. In the extended variant, D doubles the original two-card hand and draws exactly one further card. P splits a matching-rank pair once into two hands. Each requires an additional stake. Split aces receive one card each and stop; split hands never earn the natural bonus. There is no insurance, surrender, resplitting or double after splitting."
 msgstr "В игровом поле сначала показана открытая карта дилера, а ниже — твоя рука и её сумма. Нажми пробел, чтобы взять карту, или Enter, чтобы остановиться. В расширенном варианте D удваивает ставку на исходную руку из двух карт и добирает ровно одну карту. Клавиша P позволяет один раз разделить пару одинакового достоинства на две руки. Обе возможности требуют дополнительной ставки. Разделённые тузы получают по одной карте, и ход заканчивается; разделённые руки не дают премии за блэкджек. Нет страховки, сдачи, повторного разделения или удвоения после разделения."
 
-#: games/base.rb:452
+#: games/base.rb:453
 msgid "The game has already ended."
 msgstr "Партия уже завершена."
 
@@ -36074,11 +36185,11 @@ msgstr "Партия завершена. Доску по-прежнему мож
 msgid "The game includes the agreed international board list and a Polish board. Every board uses the same rules engine and differs only in names and presentation."
 msgstr "Игра включает согласованный список международных досок и польскую доску. Все используют общий движок правил и отличаются только названиями и представлением."
 
-#: games/base.rb:625 games/ludo.rb:422 games/ninety_nine.rb:914 games/scientific_war.rb:836
+#: games/base.rb:626 games/ludo.rb:422 games/ninety_nine.rb:914 games/scientific_war.rb:836
 msgid "The game is finished."
 msgstr "Партия завершена."
 
-#: games/spades.rb:899
+#: games/spades.rb:897
 msgid "The game is finished. %{winner} won."
 msgstr "Партия завершена. Победил %{winner}."
 
@@ -36371,7 +36482,7 @@ msgstr "Несколько игроков делят первое место. Б
 msgid "The leaders are tied. An extra round will decide the match."
 msgstr "Лидеры набрали поровну. Дополнительный раунд определит исход матча."
 
-#: games/bridge/presentation.rb:600 games/spades.rb:947
+#: games/bridge/presentation.rb:600 games/spades.rb:945
 msgid "The led suit is %{suit}."
 msgstr "Масть захода: %{suit}."
 
@@ -36633,7 +36744,7 @@ msgstr "Первый удар должен попасть прямо в крас
 msgid "The opening shot uses the coloured ball from behind the home line at the left quarter. After hitting an object ball, either pot a ball, send three different object balls to cushions, or send two to cushions and an object ball across the centre line."
 msgstr "Начальный удар выполняется цветным шаром из-за линии дома в левой четверти. После касания прицельного шара нужно забить шар, довести до бортов три разных прицельных шара либо довести два до бортов и отправить прицельный шар через среднюю линию."
 
-#: __app.rb:1954 __app.rb:2959 __app.rb:3807 lib/game_room_widget.rb:285 lib/game_screen.rb:1790
+#: __app.rb:1954 __app.rb:2959 __app.rb:3819 lib/game_room_widget.rb:285 lib/game_screen.rb:1790
 msgid "The operation could not be completed. Please try again."
 msgstr "Не удалось выполнить операцию. Попробуйте снова."
 
@@ -36756,7 +36867,7 @@ msgstr "Число людей — сумма участников всех ко�
 msgid "The pile total is %{total}."
 msgstr "Сумма стопки: %{total}."
 
-#: lib/tournaments/draft_preview.rb:160
+#: lib/tournaments/draft_preview.rb:162
 msgid "The plan specifies compositions and return matches only; no fixed start times, seats or roles are assigned."
 msgstr "План задаёт только составы и ответные матчи; фиксированное время начала, места и роли не назначены."
 
@@ -36953,7 +37064,7 @@ msgstr "Достигнут предел повышений этого круга
 msgid "The readiness revision changed. Check status before a new declaration."
 msgstr "Редакция готовности изменилась. Перед новым объявлением проверьте состояние."
 
-#: __app.rb:2116 __app.rb:3120 __app.rb:3148 __app.rb:3591
+#: __app.rb:2116 __app.rb:3120 __app.rb:3148 __app.rb:3602
 msgid "The real-time connection to this table could not be established. Please try again."
 msgstr "Не удалось установить соединение реального времени с этим столом. Попробуйте снова."
 
@@ -37293,7 +37404,7 @@ msgstr "Сервер требует подтверждение официаль�
 msgid "The server tournament test failed. No local fallback was used. Check Operations before repeating a write."
 msgstr "Операция серверного теста не удалась. Локальное хранилище не использовано вместо сервера. Перед повторной записью проверьте Операции."
 
-#: __app.rb:3919 lib/table_roster_reader.rb:97
+#: __app.rb:3931 lib/table_roster_reader.rb:97
 msgid "The settings of this table are not available."
 msgstr "Настройки этого стола недоступны."
 
@@ -37322,7 +37433,7 @@ msgstr "Общая дорожка состоит из 52 клеток. В пор
 msgid "The ship does not fit there."
 msgstr "Корабль туда не помещается."
 
-#: __app.rb:3643 lib/game_room_screens.rb:670
+#: __app.rb:3654 lib/game_room_screens.rb:687
 msgid "The shortcut could not be saved. Please try again."
 msgstr "Не удалось сохранить сочетание клавиш. Попробуйте ещё раз."
 
@@ -37350,11 +37461,11 @@ msgstr "Руки крупье нет. Игроки раздают по очер�
 msgid "The soft nest looks like a good place for a nap."
 msgstr "В мягком гнезде так и хочется вздремнуть."
 
-#: __app.rb:4429
+#: __app.rb:4441
 msgid "The sound setting could not be saved."
 msgstr "Не удалось сохранить настройку звука."
 
-#: __app.rb:4478 __app.rb:4483
+#: __app.rb:4490 __app.rb:4495
 msgid "The sound volume could not be saved."
 msgstr "Не удалось сохранить громкость звука."
 
@@ -37420,7 +37531,7 @@ msgstr "Стол и счёт используют обычную сессию И
 msgid "The table and score use Power Games's normal session; movement uses Communications. During a human match, each player calculates their own flight and return locally. Lost or delayed paddle-position updates alone do not stop the ball. Serves, returns and misses travel separately in order. An actual connection failure pauses the rally; a replacement connection restarts the unfinished point with the confirmed score unchanged. Observers may listen but cannot control a paddle. Unfinished matches cannot currently be saved."
 msgstr "Стол и счёт используют обычную сессию Игровой Комнаты; движение использует Связь. Во время матча между людьми каждый игрок рассчитывает свой собственный полёт и возврат локально. Потеря или задержка обновлений позиции ракетки сама по себе не останавливает мяч. Подачи, возвраты и промахи передаются отдельно и по порядку. Фактический сбой соединения ставит розыгрыш на паузу; восстановленное соединение перезапускает незавершённый очко с неизменённым подтверждённым счётом. Наблюдатели могут слушать, но не могут управлять ракеткой. Незавершённые матчи в настоящее время нельзя сохранить."
 
-#: __app.rb:4200 __app.rb:4352 __app.rb:4371 developer/entry.rb:36 developer/entry.rb:44
+#: __app.rb:4212 __app.rb:4364 __app.rb:4383 developer/entry.rb:36 developer/entry.rb:44
 msgid "The table changed while you were editing. Open its settings again."
 msgstr "Стол изменился во время редактирования. Снова откройте его настройки."
 
@@ -37759,7 +37870,7 @@ msgstr "Верхняя секция считает подходящие куби
 msgid "The upper-section bonus adds 35 points if the six upper rows total at least 63. It is enabled by default. You do not need three of each value separately: a strong result in Sixes can compensate for a weak result in Ones. Switching the bonus off leaves the rows themselves unchanged."
 msgstr "Бонус верхней части добавляет 35 очков, если сумма шести верхних рядов составляет не менее 63. Включён по умолчанию. Вам не нужно иметь три карты каждого значения отдельно: хороший результат в шестёрках может компенсировать слабый результат в единицах. Выключение бонуса не изменяет сами ряды."
 
-#: __app.rb:4032 __app.rb:4188
+#: __app.rb:4044 __app.rb:4200
 msgid "The users at the table changed while teams were being selected. Please start again."
 msgstr "Состав стола изменился во время выбора команд. Начните заново."
 
@@ -37907,7 +38018,7 @@ msgstr "С поля %{field} нет доступных ходов."
 msgid "There are no cards in the current trick."
 msgstr "В текущей взятке пока нет карт."
 
-#: games/spades.rb:922 games/three_five_eight.rb:1041
+#: games/spades.rb:920 games/three_five_eight.rb:1042
 msgid "There are no cards on the table."
 msgstr "На столе нет карт."
 
@@ -38005,14 +38116,14 @@ msgstr "Между сетами есть пятисекундный переры
 msgid "There is a short break before the next serve after an ordinary point, and a five-second break between sets. The game automatically announces the set number and who is serving. You do not need to request these announcements."
 msgstr "После обычного очка перед следующей подачей есть короткий перерыв, а между сетами — пятисекундный. Игра автоматически объявляет номер сета и того, кто подаёт. Вам не нужно запрашивать эти объявления."
 
-#: __app.rb:4528
+#: __app.rb:4540
 msgid "There is currently %{current} user at the table."
 msgid_plural "There are currently %{current} users at the table."
 msgstr[0] "Сейчас за столом %{current} пользователь."
 msgstr[1] "Сейчас за столом %{current} пользователя."
 msgstr[2] "Сейчас за столом %{current} пользователей."
 
-#: games/base.rb:626 games/board_game.rb:241
+#: games/base.rb:627 games/board_game.rb:241
 msgid "There is no active turn."
 msgstr "Нет активного хода."
 
@@ -38149,7 +38260,7 @@ msgstr "Лимит участников не подходит для выбра�
 msgid "These hours limit starting matches, not finishing games already in progress."
 msgstr "Эти часы ограничивают начало матчей. Уже начатые партии можно закончить."
 
-#: lib/tournaments/draft_preview.rb:133 lib/tournaments/draft_preview.rb:159 lib/tournaments/draft_preview.rb:193
+#: lib/tournaments/draft_preview.rb:135 lib/tournaments/draft_preview.rb:161 lib/tournaments/draft_preview.rb:195
 msgid "These local names are not confirmed registrations. Invitations and matches are not active."
 msgstr "Эти локальные имена не являются подтверждёнными регистрациями. Приглашения и матчи не действуют."
 
@@ -38482,7 +38593,7 @@ msgstr "Эта игра не поддерживает добавление бо�
 msgid "This game does not yet support removing a participant from a tournament match in progress. No result was recorded."
 msgstr "В этой игре пока нельзя удалять участника из начавшегося турнирного матча. Результат не записан."
 
-#: games/base.rb:266
+#: games/base.rb:267
 msgid "This game has already finished."
 msgstr "Эта партия уже завершена."
 
@@ -38490,7 +38601,7 @@ msgstr "Эта партия уже завершена."
 msgid "This game is not supported by this version of ELTEN Game Room."
 msgstr "Эта игра не поддерживается данной версией ELTEN Game Room."
 
-#: __app.rb:3997 __app.rb:4266 __app.rb:4518
+#: __app.rb:4009 __app.rb:4278 __app.rb:4530
 msgid "This game is not supported by this version of Power Games."
 msgstr "Эта игра не поддерживается данной версией Power Games."
 
@@ -38498,11 +38609,11 @@ msgstr "Эта игра не поддерживается данной верс�
 msgid "This game needs its realtime client, which is not connected to local tournament execution yet."
 msgstr "Для этой игры нужен клиент реального времени, пока не подключённый к локальному проведению турниров."
 
-#: lib/tournaments/draft_preview.rb:98
+#: lib/tournaments/draft_preview.rb:101
 msgid "This game requires %{minimum} to %{maximum} players per match."
 msgstr "Для этой игры требуется от %{minimum} до %{maximum} игроков на матч."
 
-#: __app.rb:4524
+#: __app.rb:4536
 msgid "This game requires exactly %{required} players."
 msgstr "Для этой игры требуется ровно %{required} игроков."
 
@@ -38510,7 +38621,7 @@ msgstr "Для этой игры требуется ровно %{required} иг�
 msgid "This game requires exactly %{required} players. There are currently %{current} users at the table."
 msgstr "Для игры нужно ровно %{required} игроков. Сейчас за столом %{current} пользователей."
 
-#: __app.rb:4526
+#: __app.rb:4538
 msgid "This game requires from %{minimum} to %{maximum} players."
 msgstr "Для этой игры требуется от %{minimum} до %{maximum} игроков."
 
@@ -38643,7 +38754,7 @@ msgstr "В этом режиме нужно запоминать всё боле
 msgid "This move does not resolve the check on your king."
 msgstr "Этот ход не устраняет шах вашему королю."
 
-#: games/base.rb:460 games/mexican_train.rb:141 games/mexican_train.rb:159 lib/game_surfaces/tile_hand.rb:218
+#: games/base.rb:461 games/mexican_train.rb:141 games/mexican_train.rb:159 lib/game_surfaces/tile_hand.rb:218
 msgid "This move is not available."
 msgstr "Этот ход недоступен."
 
@@ -38693,7 +38804,7 @@ msgstr "Эта фишка не может пойти по текущему бр�
 msgid "This person is no longer at the table. Their role was not changed."
 msgstr "Этого участника больше нет за столом. Его роль не изменена."
 
-#: lib/tournaments/draft_preview.rb:112
+#: lib/tournaments/draft_preview.rb:114
 msgid "This plan exceeds 5000 matches. Reduce participants, change multiplayer pairings or disable return matches."
 msgstr "В плане больше 5000 матчей. Уменьшите число участников, измените схему многопользовательских встреч или отключите ответные матчи."
 
@@ -38713,7 +38824,7 @@ msgstr "Этого игрока больше нет за столом."
 msgid "This poker deck and exchange setting support at most %{count} players."
 msgstr "Эта колода и настройка обмена допускают не более %{count} игроков."
 
-#: __app.rb:3637
+#: __app.rb:3648
 msgid "This preset needs updating. Check its game and options before creating a table."
 msgstr "Этот шаблон требует обновления. Проверьте игру и настройки перед созданием стола."
 
@@ -38799,7 +38910,7 @@ msgstr "У этого поля нет карточки собственност�
 msgid "This table already has a game. A forfeit cannot replace a game in progress or a finished result."
 msgstr "За этим столом уже началась игра. Техническое поражение не может заменить текущую игру или сохранённый результат."
 
-#: __app.rb:3768 __app.rb:722
+#: __app.rb:3780 __app.rb:722
 msgid "This table announcement has expired or is no longer available."
 msgstr "Срок этого объявления о столе истёк или оно больше недоступно."
 
@@ -38807,11 +38918,11 @@ msgstr "Срок этого объявления о столе истёк или
 msgid "This table has no pockets."
 msgstr "На этом столе нет луз."
 
-#: __app.rb:2130 __app.rb:2768 __app.rb:3108 __app.rb:3152 __app.rb:3161 __app.rb:3603
+#: __app.rb:2130 __app.rb:2768 __app.rb:3108 __app.rb:3152 __app.rb:3161 __app.rb:3614
 msgid "This table is full."
 msgstr "Этот стол заполнен."
 
-#: __app.rb:1924 __app.rb:1949 __app.rb:2133 __app.rb:2769 __app.rb:2965 __app.rb:3100 __app.rb:3152 __app.rb:3164 __app.rb:3605 __app.rb:3781 __app.rb:843 lib/game_table_background.rb:116 lib/table_roster_reader.rb:56
+#: __app.rb:1924 __app.rb:1949 __app.rb:2133 __app.rb:2769 __app.rb:2965 __app.rb:3100 __app.rb:3152 __app.rb:3164 __app.rb:3616 __app.rb:3793 __app.rb:843 lib/game_table_background.rb:116 lib/table_roster_reader.rb:56
 msgid "This table is no longer available."
 msgstr "Этот стол больше недоступен."
 
@@ -38859,7 +38970,7 @@ msgstr "Этот турнир больше недоступен."
 msgid "This tournament notification is no longer available."
 msgstr "Это уведомление о турнире уже неактуально."
 
-#: games/base.rb:265
+#: games/base.rb:266
 msgid "This tournament uses private hands. Return to the same table to continue; saving to another table is unavailable."
 msgstr "В этом турнире карты закрыты. Чтобы продолжить, вернитесь за тот же стол. Сохранение для игры за другим столом недоступно."
 
@@ -38881,6 +38992,10 @@ msgstr "В этом варианте пять личных карт и нет о
 #: games/krowa.rb:201
 msgid "This variant is for exactly one player. Other people may only observe Random word."
 msgstr "Этот вариант предназначен ровно для одного игрока. Другие могут только наблюдать за случайным словом."
+
+#: games/three_five_eight_variants.rb:40
+msgid "This variant requires %{count} players."
+msgstr "Для этого варианта нужно %{count} игрока."
 
 #: games/krowa.rb:206
 msgid "This variant requires %{minimum} to %{maximum} players."
@@ -39167,7 +39282,7 @@ msgstr "Небольшой откат"
 msgid "Title of the pasted text"
 msgstr "Название вставленного текста"
 
-#: lib/tournaments/draft_details_editor.rb:22 lib/tournaments/draft_details_editor.rb:24 lib/tournaments/draft_editor.rb:33 lib/tournaments/draft_editor.rb:35 lib/tournaments/draft_editor.rb:64 lib/tournaments/draft_editor.rb:66 lib/tournaments/draft_preview.rb:170 lib/tournaments/draft_preview.rb:171 lib/tournaments/draft_preview.rb:184 lib/tournaments/draft_preview.rb:185 lib/tournaments/draft_preview.rb:187 lib/tournaments/draft_preview.rb:188 lib/tournaments/window_fields.rb:23 lib/tournaments/window_fields.rb:74
+#: lib/tournaments/draft_details_editor.rb:22 lib/tournaments/draft_details_editor.rb:24 lib/tournaments/draft_editor.rb:33 lib/tournaments/draft_editor.rb:35 lib/tournaments/draft_editor.rb:64 lib/tournaments/draft_editor.rb:66 lib/tournaments/draft_preview.rb:172 lib/tournaments/draft_preview.rb:173 lib/tournaments/draft_preview.rb:186 lib/tournaments/draft_preview.rb:187 lib/tournaments/draft_preview.rb:189 lib/tournaments/draft_preview.rb:190 lib/tournaments/window_fields.rb:23 lib/tournaments/window_fields.rb:74
 msgid "To be decided"
 msgstr "Пока не определено"
 
@@ -39254,7 +39369,7 @@ msgstr "Для обмена двух позиций нажмите Shift с ци
 msgid "To use the new game rules, create a table in Game Room 2.0. All players need version 2.0 or later."
 msgstr "Чтобы использовать новые правила игры, создайте стол в Game Room 2.0. Всем игрокам требуется версия 2.0 или более поздняя версия."
 
-#: __app.rb:3989
+#: __app.rb:4001
 msgid "To use the new game rules, create a table in Power Games. All players need version 2.0 or later."
 msgstr "Чтобы использовать новые правила игры, создайте стол в Power Games. Всем игрокам нужна версия 2.0 или новее."
 
@@ -39352,6 +39467,10 @@ msgstr "Всего за все матчи: %{points}."
 msgid "Total deaths differ from kill events after accounting for seat resets"
 msgstr ""
 
+#: games/spades.rb:966
+msgid "Total: %{completed} of %{total}."
+msgstr "Всего: %{completed} из %{total}."
+
 #: games/balut_support/balut_score_grid.rb:30 games/kosciane.rb:229 games/kosciane.rb:232 games/kosciane.rb:261
 msgid "Total: %{points}"
 msgstr "Сумма: %{points}"
@@ -39447,7 +39566,7 @@ msgstr "Поля турнира ограничены 2048 байтами. Сок
 msgid "Tournament finished"
 msgstr "Турнир завершён"
 
-#: lib/tournaments/draft_editor.rb:30 lib/tournaments/draft_preview.rb:173 lib/tournaments/public_text.rb:101
+#: lib/tournaments/draft_editor.rb:30 lib/tournaments/draft_preview.rb:175 lib/tournaments/public_text.rb:101
 msgid "Tournament format"
 msgstr "Формат турнира"
 
@@ -39478,7 +39597,7 @@ msgstr "Список турниров"
 msgid "Tournament list scope"
 msgstr "Вид списка турниров"
 
-#: __app.rb:3894 __app.rb:3898 lib/tournaments/server_proposal_screen.rb:27
+#: __app.rb:3906 __app.rb:3910 lib/tournaments/server_proposal_screen.rb:27
 msgid "Tournament match"
 msgstr "Матч турнира"
 
@@ -39498,7 +39617,7 @@ msgstr "Турнирный матч: %{players}; приглашает %{sender}"
 msgid "Tournament matches"
 msgstr "Матчи турнира"
 
-#: lib/tournaments/draft_editor.rb:26 lib/tournaments/draft_preview.rb:168 lib/tournaments/public_text.rb:99
+#: lib/tournaments/draft_editor.rb:26 lib/tournaments/draft_preview.rb:170 lib/tournaments/public_text.rb:99
 msgid "Tournament name"
 msgstr "Название турнира"
 
@@ -39622,7 +39741,7 @@ msgstr "Создание стола: турнир %{id}"
 msgid "Tournament table link: %{id}"
 msgstr "Связь стола: турнир %{id}"
 
-#: __app.rb:1294 __app.rb:1357 __app.rb:1374 __app.rb:1711 __app.rb:1838 __app.rb:2002 __app.rb:4049
+#: __app.rb:1294 __app.rb:1357 __app.rb:1374 __app.rb:1711 __app.rb:1838 __app.rb:2002 __app.rb:4061
 msgid "Tournament table operation blocked: %{reason}"
 msgstr "Операция турнирного стола заблокирована: %{reason}"
 
@@ -39938,7 +40057,7 @@ msgstr "Два разных конга — 6 фань: один открытый
 msgid "Two pairs"
 msgstr "Две пары"
 
-#: lib/tournaments/draft_preview.rb:177
+#: lib/tournaments/draft_preview.rb:179
 msgid "Two participants play a direct final, without groups or a return match."
 msgstr "Два участника играют прямой финал без групп и ответного матча."
 
@@ -40634,7 +40753,7 @@ msgstr "Обновление отображаемого имени"
 msgid "Updating game"
 msgstr "Обновление партии"
 
-#: __app.rb:1996 __app.rb:2374 __app.rb:2645 __app.rb:2654 __app.rb:2665 __app.rb:2829 __app.rb:2878 __app.rb:4175 __app.rb:4184 __app.rb:4330 __app.rb:4348 __app.rb:4390 developer/entry.rb:26 lib/game_screen.rb:1232 lib/game_screen/input.rb:606
+#: __app.rb:1996 __app.rb:2374 __app.rb:2645 __app.rb:2654 __app.rb:2665 __app.rb:2829 __app.rb:2878 __app.rb:4187 __app.rb:4196 __app.rb:4342 __app.rb:4360 __app.rb:4402 developer/entry.rb:26 lib/game_screen.rb:1232 lib/game_screen/input.rb:606
 msgid "Updating table"
 msgstr "Обновление стола"
 
@@ -40648,7 +40767,7 @@ msgstr "Верхняя секция: %{points} от 63."
 msgid "Upper-section bonus: %{points}."
 msgstr "Бонус за верхнюю секцию: %{points}."
 
-#: lib/game_room_screens.rb:570
+#: lib/game_room_screens.rb:587
 msgid "Use 3D sound (HRTF) to hear other players around the table"
 msgstr "Использовать 3D-звук (HRTF), чтобы слышать других игроков вокруг стола"
 
@@ -40885,7 +41004,7 @@ msgstr "Пользователи за столом (%{count})"
 msgid "Users at the table. %{name}; %{game}; host: %{owner}; %{count}/%{maximum}"
 msgstr "Пользователи за столом. %{name}; %{game}; ведущий: %{owner}; %{count}/%{maximum}"
 
-#: __app.rb:3903
+#: __app.rb:3915
 msgid "Users at the table. %{status}; %{name}; %{game}; host: %{owner}; %{count}/%{maximum}"
 msgstr "Пользователи за столом. %{status}; %{name}; %{game}; хозяин: %{owner}; %{count}/%{maximum}"
 
@@ -41454,7 +41573,7 @@ msgstr ""
 msgid "Waiting for the move to be confirmed."
 msgstr "Ожидание подтверждения хода."
 
-#: games/mille_bornes/presentation.rb:187 games/ninety_nine.rb:915 games/poker.rb:428 games/spades.rb:893
+#: games/mille_bornes/presentation.rb:187 games/ninety_nine.rb:915 games/poker.rb:428 games/spades.rb:891
 msgid "Waiting for the next deal."
 msgstr "Ожидание следующей раздачи."
 
@@ -41466,7 +41585,7 @@ msgstr "Ожидание следующего матча"
 msgid "Waiting for the next round"
 msgstr "Ждём следующего раунда"
 
-#: games/base.rb:456
+#: games/base.rb:457
 msgid "Waiting for the next round."
 msgstr "Перерыв перед следующим раундом."
 
@@ -42069,7 +42188,7 @@ msgstr "Настройка завершения всей командой мен
 msgid "Wide lily leaves float on the water."
 msgstr "На воде покачиваются широкие листья кувшинок."
 
-#: lib/game_room_screens.rb:321
+#: lib/game_room_screens.rb:322
 msgid "Widget"
 msgstr "Виджет"
 
@@ -42564,7 +42683,7 @@ msgstr "Год"
 msgid "Yellowbelly die"
 msgstr "Трусливый кубик"
 
-#: __app.rb:2693 games/mahjong_support/options.rb:27 lib/deathmatch/map_editor/dialogs.rb:60 lib/deathmatch/map_editor/screen.rb:216 lib/deathmatch/settings.rb:297 lib/game_option_values.rb:99 lib/game_screen.rb:957 lib/game_surfaces/billiards_surface.rb:152 lib/game_surfaces/billiards_surface.rb:160 lib/game_surfaces/card_actions.rb:97 lib/game_surfaces/taboo_surface.rb:82 lib/game_surfaces/word_board.rb:106 lib/quiz_contributions/views.rb:24 lib/tournaments/draft_editor.rb:66 lib/tournaments/draft_preview.rb:171 lib/tournaments/public_text.rb:102 lib/tournaments/public_text.rb:133 lib/tournaments/public_text.rb:134 lib/tournaments/tournament_setup_editor.rb:68 lib/tournaments/tournament_setup_editor.rb:87
+#: __app.rb:2693 games/mahjong_support/options.rb:27 lib/deathmatch/map_editor/dialogs.rb:60 lib/deathmatch/map_editor/screen.rb:216 lib/deathmatch/settings.rb:297 lib/game_option_values.rb:99 lib/game_screen.rb:957 lib/game_surfaces/billiards_surface.rb:152 lib/game_surfaces/billiards_surface.rb:160 lib/game_surfaces/card_actions.rb:97 lib/game_surfaces/taboo_surface.rb:82 lib/game_surfaces/word_board.rb:106 lib/quiz_contributions/views.rb:24 lib/tournaments/draft_editor.rb:66 lib/tournaments/draft_preview.rb:173 lib/tournaments/public_text.rb:102 lib/tournaments/public_text.rb:133 lib/tournaments/public_text.rb:134 lib/tournaments/tournament_setup_editor.rb:68 lib/tournaments/tournament_setup_editor.rb:87
 msgid "Yes"
 msgstr "Да"
 
@@ -42588,7 +42707,7 @@ msgstr "Вы ответили неправильно."
 msgid "You are already at a table."
 msgstr "Вы уже за столом."
 
-#: __app.rb:1814 __app.rb:1828 __app.rb:2126 __app.rb:3167 __app.rb:3600
+#: __app.rb:1814 __app.rb:1828 __app.rb:2126 __app.rb:3167 __app.rb:3611
 msgid "You are already at another table."
 msgstr "Вы уже за другим столом."
 
@@ -42596,7 +42715,7 @@ msgstr "Вы уже за другим столом."
 msgid "You are already at this table."
 msgstr "Вы уже за этим столом."
 
-#: games/base.rb:388 games/bridge/presentation.rb:42
+#: games/base.rb:389 games/bridge/presentation.rb:42
 msgid "You are bidding."
 msgstr "Вы делаете заявку."
 
@@ -42628,7 +42747,7 @@ msgstr "Вы не подключены к голосовой беседе."
 msgid "You are not playing at this table."
 msgstr "Вы не играете за этим столом."
 
-#: games/spades.rb:979
+#: games/spades.rb:975
 msgid "You are not playing in this round."
 msgstr "Вы не играете в этом раунде."
 
@@ -42668,7 +42787,7 @@ msgstr ""
 msgid "You are registered"
 msgstr "Вы зарегистрированы"
 
-#: games/base.rb:395
+#: games/base.rb:396
 msgid "You are reviewing the answers."
 msgstr "Вы проверяете ответы."
 
@@ -43463,6 +43582,13 @@ msgstr[0] "Вы обменяли карты на руке со своей сто
 msgstr[1] "Вы обменяли карты на руке со своей стопкой. Теперь у вас %{count} карты."
 msgstr[2] "Вы обменяли карты на руке со своей стопкой. Теперь у вас %{count} карт."
 
+#: lib/mania_pisania/client.rb:451
+msgid "You typed %{count} correct word. Publish your new Survival record?"
+msgid_plural "You typed %{count} correct words. Publish your new Survival record?"
+msgstr[0] "Вы правильно набрали %{count} слово. Опубликовать новый рекорд в Выживании?"
+msgstr[1] "Вы правильно набрали %{count} слова. Опубликовать новый рекорд в Выживании?"
+msgstr[2] "Вы правильно набрали %{count} слов. Опубликовать новый рекорд в Выживании?"
+
 #: games/generated/rulebooks/duck_racing.rb:50
 msgid "You use your current race die, including any card affecting it. The highest roll wins. Each opponent pays the winner the difference between their rolls in feathers."
 msgstr "Используется текущий кубик гонки с действующей на него картой. Побеждает наибольший бросок. Каждый соперник отдаёт победителю разницу бросков в перьях."
@@ -43549,7 +43675,7 @@ msgstr "Ваша фигура %{piece} на %{field} не имеет допус�
 msgid "Your Pong settings"
 msgstr "Ваши настройки Pong"
 
-#: games/base.rb:458
+#: games/base.rb:459
 msgid "Your answer could not be saved on this device and was not sent. Please try again."
 msgstr "Не удалось сохранить ответ на этом устройстве; он не отправлен. Попробуйте снова."
 
@@ -43688,11 +43814,11 @@ msgstr "Первое выкладывание"
 msgid "Your first roll uses all five dice. You may then reroll any of them, at most twice more. Dice you do not select are kept. After each roll the values are sorted from lowest to highest and all dice begin as kept, so select the ones you want to change. You may stop after the first or second roll; using three rolls is a choice, not a requirement."
 msgstr "В первый раз бросают все пять кубиков. Затем любые из них можно перебросить ещё не более двух раз. Невыбранные кубики остаются как есть. После каждого броска кубики упорядочиваются по возрастанию и сначала все считаются отложенными: выберите те, которые хотите перебросить. Можно остановиться после первого или второго броска; использовать все три необязательно."
 
-#: games/three_five_eight.rb:1024
+#: games/three_five_eight.rb:1025
 msgid "Your first six cards"
 msgstr "Ваши первые шесть карт"
 
-#: games/three_five_eight.rb:1024
+#: games/three_five_eight.rb:1025
 msgid "Your first six cards; waiting for the contract"
 msgstr "Ваши первые шесть карт; ожидание контракта"
 
@@ -43728,7 +43854,7 @@ msgstr ""
 msgid "Your group: %{group}."
 msgstr "Ваша группа: %{group}."
 
-#: games/bridge/presentation.rb:357 games/card_game.rb:86 games/dealt_card_game.rb:121 games/makao.rb:342 games/mille_bornes/presentation.rb:34 games/ninety_nine.rb:312 games/rummy_ui.rb:60 games/spades.rb:860 games/three_five_eight.rb:1026 games/three_five_eight.rb:1028 games/three_five_eight.rb:1030 games/tysiac.rb:1518 games/uno.rb:474
+#: games/bridge/presentation.rb:357 games/card_game.rb:86 games/dealt_card_game.rb:121 games/makao.rb:342 games/mille_bornes/presentation.rb:34 games/ninety_nine.rb:312 games/rummy_ui.rb:60 games/spades.rb:860 games/three_five_eight.rb:1027 games/three_five_eight.rb:1029 games/three_five_eight.rb:1031 games/three_five_eight_variants.rb:246 games/three_five_eight_variants.rb:251 games/tysiac.rb:1518 games/uno.rb:474
 msgid "Your hand"
 msgstr "Ваша рука"
 
@@ -43751,7 +43877,7 @@ msgstr[0] "На руках нет карт, поэтому вы берёте %{c
 msgstr[1] "На руках нет карт, поэтому вы берёте %{count} карты из своей стопки."
 msgstr[2] "На руках нет карт, поэтому вы берёте %{count} карт из своей стопки."
 
-#: games/bridge/presentation.rb:567 games/makao.rb:989 games/mille_bornes/presentation.rb:76 games/ninety_nine.rb:880 games/spades.rb:936 games/three_five_eight.rb:1036 games/tysiac.rb:1632
+#: games/bridge/presentation.rb:567 games/makao.rb:989 games/mille_bornes/presentation.rb:76 games/ninety_nine.rb:880 games/spades.rb:934 games/three_five_eight.rb:1037 games/tysiac.rb:1632
 msgid "Your hand is empty."
 msgstr "Ваша рука пуста."
 
@@ -43775,7 +43901,7 @@ msgstr "Ваша рука, очки за фигуры: %{points}"
 msgid "Your hand, starting high card points: %{points}"
 msgstr "Ваша рука, очки за фигуры в начале сдачи: %{points}"
 
-#: games/base/shortcuts.rb:88 games/dealt_card_game.rb:140 games/mille_bornes/presentation.rb:76 games/ninety_nine.rb:882 games/spades.rb:938 games/three_five_eight.rb:1037 games/tysiac.rb:1633
+#: games/base/shortcuts.rb:88 games/dealt_card_game.rb:140 games/mille_bornes/presentation.rb:76 games/ninety_nine.rb:882 games/spades.rb:936 games/three_five_eight.rb:1038 games/tysiac.rb:1633
 msgid "Your hand: %{cards}."
 msgstr "Ваша рука: %{cards}."
 
@@ -43787,11 +43913,15 @@ msgstr "Твоя рука: %{total}"
 msgid "Your hand: your partner plays these cards"
 msgstr "Ваша рука: этими картами играет партнёр"
 
-#: games/three_five_eight.rb:1028
+#: games/three_five_eight.rb:1029
 msgid "Your hand; choose a return card"
 msgstr "Ваши карты; выберите карту для возврата"
 
-#: games/three_five_eight.rb:1026
+#: games/three_five_eight_variants.rb:248
+msgid "Your hand; choose cards to set aside, then draw replacements"
+msgstr "Ваша рука; сначала отложите карты, затем получите новые"
+
+#: games/three_five_eight.rb:1027
 msgid "Your hand; discard %{remaining} cards"
 msgstr "Ваши карты; сбросьте %{remaining} карт"
 
@@ -44230,7 +44360,7 @@ msgstr "подтвердить предложенный счёт"
 msgid "accept the trade"
 msgstr "принять обмен"
 
-#: games/base.rb:718 games/bridge/presentation.rb:278 games/card_game.rb:59
+#: games/base.rb:719 games/bridge/presentation.rb:278 games/card_game.rb:59
 msgid "ace"
 msgstr "туз"
 
@@ -44516,11 +44646,11 @@ msgstr "карта"
 msgid "card counts"
 msgstr "число карт у игроков"
 
-#: games/three_five_eight.rb:135
+#: games/three_five_eight.rb:135 games/three_five_eight_variants.rb:68
 msgid "card exchange disabled"
 msgstr "обмен картами отключён"
 
-#: games/three_five_eight.rb:135
+#: games/three_five_eight.rb:135 games/three_five_eight_variants.rb:68
 msgid "card exchange enabled"
 msgstr "обмен картами включён"
 
@@ -44634,7 +44764,7 @@ msgstr "закрывающая круглая скобка"
 msgid "closing square bracket"
 msgstr "закрывающая квадратная скобка"
 
-#: games/base.rb:717 games/bouillabaisse.rb:215 games/bridge/presentation.rb:274 games/card_game.rb:62 games/french_tarot_support/french_tarot_table.rb:127 games/french_tarot_support/french_tarot_table.rb:291 games/french_tarot_support/french_tarot_table.rb:468 games/hearts_support/hearts_table.rb:102
+#: games/base.rb:718 games/bouillabaisse.rb:215 games/bridge/presentation.rb:274 games/card_game.rb:62 games/french_tarot_support/french_tarot_table.rb:127 games/french_tarot_support/french_tarot_table.rb:291 games/french_tarot_support/french_tarot_table.rb:468 games/hearts_support/hearts_table.rb:102
 msgid "clubs"
 msgstr "трефы"
 
@@ -44724,7 +44854,7 @@ msgstr "объявить УНО или поймать нарушение"
 msgid "describe the selected card"
 msgstr "описание выбранной карты"
 
-#: games/base.rb:717 games/bouillabaisse.rb:215 games/bridge/presentation.rb:274 games/card_game.rb:62 games/french_tarot_support/french_tarot_table.rb:127 games/french_tarot_support/french_tarot_table.rb:291 games/french_tarot_support/french_tarot_table.rb:468 games/hearts_support/hearts_table.rb:102
+#: games/base.rb:718 games/bouillabaisse.rb:215 games/bridge/presentation.rb:274 games/card_game.rb:62 games/french_tarot_support/french_tarot_table.rb:127 games/french_tarot_support/french_tarot_table.rb:291 games/french_tarot_support/french_tarot_table.rb:468 games/hearts_support/hearts_table.rb:102
 msgid "diamonds"
 msgstr "бубны"
 
@@ -44748,7 +44878,7 @@ msgstr "немедленно сбросить текущую карту"
 msgid "discard the selected card"
 msgstr "сбросить выбранную карту"
 
-#: games/base.rb:352 games/categories.rb:440 games/mania_pisania.rb:384 games/quiz_party.rb:303
+#: games/base.rb:353 games/categories.rb:440 games/mania_pisania.rb:384 games/quiz_party.rb:303
 msgid "disconnected"
 msgstr "отключён"
 
@@ -44969,7 +45099,7 @@ msgstr "точка"
 msgid "game finished"
 msgstr "партия завершена"
 
-#: __app.rb:3971
+#: __app.rb:3983
 msgid "game in progress"
 msgstr "партия идёт"
 
@@ -45041,7 +45171,7 @@ msgstr "сложный набор категорий"
 msgid "hash sign"
 msgstr "решётка"
 
-#: games/base.rb:717 games/bouillabaisse.rb:215 games/bridge/presentation.rb:274 games/card_game.rb:63 games/french_tarot_support/french_tarot_table.rb:127 games/french_tarot_support/french_tarot_table.rb:291 games/french_tarot_support/french_tarot_table.rb:468 games/hearts_support/hearts_table.rb:102
+#: games/base.rb:718 games/bouillabaisse.rb:215 games/bridge/presentation.rb:274 games/card_game.rb:63 games/french_tarot_support/french_tarot_table.rb:127 games/french_tarot_support/french_tarot_table.rb:291 games/french_tarot_support/french_tarot_table.rb:468 games/hearts_support/hearts_table.rb:102
 msgid "hearts"
 msgstr "червы"
 
@@ -45119,7 +45249,7 @@ msgstr "перевёрнутый восклицательный знак"
 msgid "inverted question mark"
 msgstr "перевёрнутый вопросительный знак"
 
-#: games/base.rb:718 games/bridge/presentation.rb:278 games/card_game.rb:58
+#: games/base.rb:719 games/bridge/presentation.rb:278 games/card_game.rb:58
 msgid "jack"
 msgstr "валет"
 
@@ -45156,7 +45286,7 @@ msgstr "оставить текущую покерную комбинацию"
 msgid "kept"
 msgstr "отложен"
 
-#: games/base.rb:718 games/bridge/presentation.rb:278 games/card_game.rb:59 games/chess.rb:280 games/chess.rb:903
+#: games/base.rb:719 games/bridge/presentation.rb:278 games/card_game.rb:59 games/chess.rb:280 games/chess.rb:903
 msgid "king"
 msgstr "король"
 
@@ -45290,7 +45420,7 @@ msgstr "средняя полоса"
 msgid "minus"
 msgstr "минус"
 
-#: games/three_five_eight.rb:1066
+#: games/three_five_eight.rb:1067
 msgid "misere; take as few tricks as possible"
 msgstr "мизер; берите как можно меньше взяток"
 
@@ -45325,7 +45455,7 @@ msgstr "следующая доступная для розыгрыша карт
 msgid "next playable tile"
 msgstr "следующая подходящая кость"
 
-#: games/spades.rb:911 games/spades.rb:959 games/spades.rb:963 games/spades.rb:999
+#: games/spades.rb:909 games/spades.rb:995
 msgid "nil"
 msgstr "ноль взяток"
 
@@ -45360,7 +45490,7 @@ msgstr "без записи"
 msgid "no time limit"
 msgstr "без ограничения времени"
 
-#: games/three_five_eight.rb:1065
+#: games/three_five_eight.rb:1066
 msgid "no trump"
 msgstr "без козыря"
 
@@ -45368,7 +45498,7 @@ msgstr "без козыря"
 msgid "none"
 msgstr "нет"
 
-#: games/spades.rb:909 games/spades.rb:962 games/spades.rb:997 games/tysiac.rb:1688
+#: games/spades.rb:907 games/spades.rb:993 games/tysiac.rb:1688
 msgid "not bid yet"
 msgstr "заявки ещё нет"
 
@@ -45412,7 +45542,7 @@ msgstr "одна линия"
 msgid "one pair"
 msgstr "одна пара"
 
-#: __app.rb:3971 games/mexican_train.rb:187
+#: __app.rb:3983 games/mexican_train.rb:187
 msgid "open"
 msgstr "открыт"
 
@@ -45598,7 +45728,7 @@ msgstr "фиолетовый"
 msgid "purple group"
 msgstr "фиолетовая группа"
 
-#: games/base.rb:718 games/bridge/presentation.rb:278 games/card_game.rb:58
+#: games/base.rb:719 games/bridge/presentation.rb:278 games/card_game.rb:58
 msgid "queen"
 msgstr "дама"
 
@@ -46423,7 +46553,7 @@ msgstr "сортировать карты по достоинству"
 msgid "space"
 msgstr "пробел"
 
-#: games/base.rb:717 games/bouillabaisse.rb:215 games/bridge/presentation.rb:274 games/card_game.rb:63 games/french_tarot_support/french_tarot_table.rb:127 games/french_tarot_support/french_tarot_table.rb:291 games/french_tarot_support/french_tarot_table.rb:468 games/hearts_support/hearts_table.rb:102
+#: games/base.rb:718 games/bouillabaisse.rb:215 games/bridge/presentation.rb:274 games/card_game.rb:63 games/french_tarot_support/french_tarot_table.rb:127 games/french_tarot_support/french_tarot_table.rb:291 games/french_tarot_support/french_tarot_table.rb:468 games/hearts_support/hearts_table.rb:102
 msgid "spades"
 msgstr "пики"
 

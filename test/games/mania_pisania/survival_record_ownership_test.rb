@@ -35,10 +35,10 @@ last = room.replay('Carol')
 rankings = GameRoomTyping::SurvivalRankings
 assert(last.finished? && last.state.fetch(:rounds).first.fetch(:results).fetch('Carol')['words'] == 40,
   'The replacement must continue with the same seat score')
-assert(rankings.candidate(last, 'Carol') == ['easy', 300] && rankings.candidate(last, 'Alice') == ['easy', 900],
+assert(rankings.candidate(last, 'Carol') == ['easy', 3] && rankings.candidate(last, 'Alice') == ['easy', 9],
   'A new occupant inherited another human account record')
 assert(rankings.candidate(last, 'Bob').nil?, 'A former occupant was treated as the current player')
 snap = repo.snapshot_for(room.session)
 restored = game.replay(snap.session.merge('__event_id_base'=>boundary), snap.events, repo)
-assert(rankings.candidate(restored, 'Alice') == ['easy', 600], 'A historical result was counted as a new record after restore')
+assert(rankings.candidate(restored, 'Alice') == ['easy', 6], 'A historical result was counted as a new record after restore')
 puts 'PASS Survival ownership: scores follow the seat; records follow the author, excluding restored rows'

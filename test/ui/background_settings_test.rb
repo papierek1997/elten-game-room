@@ -33,7 +33,7 @@ checks={forms:0,checkbox_states:0,labels:0}
       pick.trigger(:press)
       index=form.fields.index(pick)
       form.fields[index-1].checked=true
-      form.fields[index+1].index=27
+      form.fields[index+1].index=100-27
     end
     GameOptionEncodingFixture.driver(checks).call(form)
   end
