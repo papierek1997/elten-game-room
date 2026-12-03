@@ -10,7 +10,9 @@ track stays silent and never prevents saving other settings.
 The Sounds page also offers **Download game soundtracks**. The first
 interactive launch offers the same optional download once. The decision is
 local, and choosing No or cancelling the download still opens Power Games.
-The Sounds page remains available to retry. After installation, the button
+If nothing has been downloaded, the same button starts a fresh download. Once
+at least one track has been saved, an interrupted download offers both resume
+and removal. After installation, the button
 becomes **Remove downloaded game soundtracks**. Removing the pack takes effect
 immediately, closes any active downloaded stream and makes the download
 available again. The **Play downloaded game soundtracks** checkbox is on by

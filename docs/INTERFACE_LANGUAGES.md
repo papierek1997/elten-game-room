@@ -67,10 +67,12 @@ do not influence this choice. Quiz, Scrabble and Taboo use the shared content-pa
 selector; Categories and Duck Racing declare their own language option keys.
 
 Build dependent set choices from these initial options before opening the form.
-Explicit options, existing presets and remembered selections take precedence;
-Duck Racing remembers its question language together with its set checklist.
-For a checklist stored without a language, its installed set IDs identify the
-language when the match is unique. Unknown IDs remain visible for correction.
+Explicit table or preset options take precedence. At a new Duck Racing table,
+the challenge selection is remembered, but the question sets are not: the
+general set is selected for the interface language (English if unavailable).
+If explicit Duck Racing options supply set IDs without a language, the IDs
+determine it when they match one installed language. Unknown IDs remain
+visible for correction.
 Do not use this creation helper in normalization, replay, rematches or archive
 restoration. `default_options` remains deterministic, and recorded content IDs,
 versions and checksums retain their validation. Selection uses metadata only,

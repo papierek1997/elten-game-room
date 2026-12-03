@@ -169,11 +169,11 @@ msgstr "%{card}, přičíst 11"
 msgid "%{card}, subtract 10"
 msgstr "%{card}, odečíst 10"
 
-#: games/biblios.rb:1133
+#: games/biblios.rb:1130
 msgid "%{card}. %{bid}"
 msgstr "%{card}. %{bid}"
 
-#: games/biblios.rb:1126
+#: games/biblios.rb:1123
 msgid "%{card}. Choose how to change the Scriptorium"
 msgstr "%{card}. Vyberte, jak změnit skriptorium"
 
@@ -185,15 +185,15 @@ msgstr "%{card}. Vyberte způsob zahrání"
 msgid "%{card}. Total: %{total}."
 msgstr "%{card}. Součet: %{total}."
 
-#: games/uno.rb:1407
+#: games/uno.rb:1410
 msgid "%{card}; any card may be played."
 msgstr "%{card}; lze zahrát libovolnou kartu."
 
-#: games/uno.rb:1194
+#: games/uno.rb:1197
 msgid "%{card}; colour %{colour}"
 msgstr "%{card}; barva %{colour}"
 
-#: games/uno.rb:1409
+#: games/uno.rb:1412
 msgid "%{card}; current colour: %{colour}."
 msgstr "%{card}; aktuální barva: %{colour}."
 
@@ -201,11 +201,11 @@ msgstr "%{card}; aktuální barva: %{colour}."
 msgid "%{card}; selected"
 msgstr "%{card}; vybraná"
 
-#: games/biblios.rb:1238
+#: games/biblios.rb:1235
 msgid "%{category} %{value}, letter %{letter}"
 msgstr "%{category} %{value}, písmeno %{letter}"
 
-#: games/biblios.rb:1221
+#: games/biblios.rb:1218
 msgid "%{category} down"
 msgstr "%{category}: snížit"
 
@@ -213,7 +213,7 @@ msgstr "%{category}: snížit"
 msgid "%{category} for letter %{letter}"
 msgstr "%{category} na písmeno %{letter}"
 
-#: games/biblios.rb:1219
+#: games/biblios.rb:1216
 msgid "%{category} up"
 msgstr "%{category}: zvýšit"
 
@@ -253,7 +253,7 @@ msgstr "%{category}: %{entries}. Součet zápisů: %{total}. %{status}"
 msgid "%{category}: %{entries}. Total: %{total}. Row points: %{points}."
 msgstr "%{category}: %{entries}. Součet: %{total}. Body za řádek: %{points}."
 
-#: games/biblios.rb:1266
+#: games/biblios.rb:1263
 msgid "%{category}: %{player} with %{total}"
 msgstr "%{category}: hráč %{player}, součet %{total}"
 
@@ -261,11 +261,11 @@ msgstr "%{category}: hráč %{player}, součet %{total}"
 msgid "%{category}: %{points} points"
 msgstr "%{category}: počet bodů: %{points}"
 
-#: games/biblios.rb:1283
+#: games/biblios.rb:1280
 msgid "%{category}: %{total}"
 msgstr "%{category}: %{total}"
 
-#: games/biblios.rb:1255
+#: games/biblios.rb:1252
 msgid "%{category}: %{value}"
 msgstr "%{category}: %{value}"
 
@@ -273,7 +273,7 @@ msgstr "%{category}: %{value}"
 msgid "%{category}: enter %{points}"
 msgstr "%{category}: zapsat %{points}"
 
-#: games/biblios.rb:1264
+#: games/biblios.rb:1261
 msgid "%{category}: nobody"
 msgstr "%{category}: nikdo"
 
@@ -313,7 +313,7 @@ msgstr "Hráč %{challenger} zpochybňuje kartu +4 zahranou hráčem %{source}. 
 msgid "%{challenge}: %{players}."
 msgstr "%{challenge}: %{players}."
 
-#: games/uno.rb:1189
+#: games/uno.rb:1192
 msgid "%{colour} %{value}"
 msgstr "%{colour} %{value}"
 
@@ -355,11 +355,11 @@ msgstr "%{copies} × %{set}"
 msgid "%{copies} × Double %{maximum}, %{count} tiles, up to %{players} players"
 msgstr "%{copies} × dvojité %{maximum}, %{count} kamenů, až %{players} hráčů"
 
-#: games/quiz_party.rb:789
+#: games/quiz_party.rb:784
 msgid "%{count} answered correctly."
 msgstr "Počet správných odpovědí: %{count}."
 
-#: games/quiz_party.rb:790
+#: games/quiz_party.rb:785
 msgid "%{count} answered incorrectly."
 msgstr "Počet nesprávných odpovědí: %{count}."
 
@@ -448,7 +448,7 @@ msgstr[0] "%{count} bod"
 msgstr[1] "%{count} body"
 msgstr[2] "%{count} bodů"
 
-#: games/quiz_party.rb:930
+#: games/quiz_party.rb:925
 msgid "%{count} question"
 msgid_plural "%{count} questions"
 msgstr[0] "%{count} otázka"
@@ -548,15 +548,15 @@ msgstr "%{field}, %{seeds}"
 msgid "%{field}. Selected."
 msgstr "%{field}. Vybráno."
 
-#: games/battleship.rb:777
+#: games/battleship.rb:778
 msgid "%{field}: hit and sunk."
 msgstr "%{field}: zásah, potopeno."
 
-#: games/battleship.rb:778
+#: games/battleship.rb:779
 msgid "%{field}: hit."
 msgstr "%{field}: zásah."
 
-#: games/battleship.rb:776
+#: games/battleship.rb:777
 msgid "%{field}: miss."
 msgstr "%{field}: vedle."
 
@@ -900,7 +900,7 @@ msgstr "%{number}. %{name}"
 msgid "%{number}. %{question}"
 msgstr "%{number}. %{question}"
 
-#: games/quiz_party.rb:1201
+#: games/quiz_party.rb:1196
 msgid "%{number}: %{answer}"
 msgstr "%{number}: %{answer}"
 
@@ -1004,15 +1004,15 @@ msgstr "Bank %{amount} si dělí: %{players}."
 msgid "%{players} tie at %{total}. No points this round."
 msgstr "Se součtem %{total} remizují: %{players}. Nikdo nezískává body."
 
-#: games/categories.rb:1038
+#: games/categories.rb:1040
 msgid "%{players}: %{category}: %{answer}; decision: %{decision}."
 msgstr "%{players}: %{category}: %{answer}; hodnocení: %{decision}."
 
-#: games/categories.rb:1047
+#: games/categories.rb:1049
 msgid "%{players}: %{category}: %{answer}; the judge changed the decision from %{previous} to %{decision}."
 msgstr "%{players}: %{category}: %{answer}; rozhodčí změnil hodnocení z %{previous} na %{decision}."
 
-#: games/categories.rb:1057
+#: games/categories.rb:1059
 msgid "%{players}: %{category}: %{answer}; the judge removed the assessment %{previous}."
 msgstr "%{players}: %{category}: %{answer}; rozhodčí odstranil hodnocení %{previous}."
 
@@ -1049,7 +1049,7 @@ msgstr "%{player} přijímá zdvojení."
 msgid "%{player} accepts the proposed score."
 msgstr "%{player} schvaluje navržené skóre."
 
-#: games/biblios.rb:660
+#: games/biblios.rb:657
 msgid "%{player} acquires %{card} and plays it at once."
 msgstr "Hráč %{player} získává a ihned hraje kartu: %{card}."
 
@@ -1088,7 +1088,7 @@ msgstr "%{player} hlásí hrst trumfů: %{cards}."
 msgid "%{player} answered correctly and takes the pool: %{amount}."
 msgstr "%{player} odpovídá správně a získává bank: %{amount}."
 
-#: games/quiz_party.rb:783
+#: games/quiz_party.rb:778
 msgid "%{player} answered correctly."
 msgstr "Hráč %{player} odpověděl správně."
 
@@ -1096,7 +1096,7 @@ msgstr "Hráč %{player} odpověděl správně."
 msgid "%{player} answered correctly: %{answer}. Pool won: %{amount}."
 msgstr "%{player} odpovídá správně: %{answer}. Získává bank: %{amount}."
 
-#: games/quiz_party.rb:783
+#: games/quiz_party.rb:778
 msgid "%{player} answered incorrectly."
 msgstr "Hráč %{player} odpověděl nesprávně."
 
@@ -1141,7 +1141,7 @@ msgstr "%{player} vsadil %{chips} žetonů."
 msgid "%{player} bets %{amount} on %{bet}."
 msgstr "%{player} sází %{amount} na %{bet}."
 
-#: games/tysiac.rb:752
+#: games/tysiac.rb:755
 msgid "%{player} bid %{bid}."
 msgstr "Hráč %{player} nabídl %{bid}."
 
@@ -1153,7 +1153,7 @@ msgstr "Hráč %{player} ohlásil %{count}."
 msgid "%{player} bid nil."
 msgstr "Hráč %{player} ohlásil nulu."
 
-#: games/biblios.rb:1170 games/biblios.rb:614 games/cash_auction/presentation.rb:185 games/monopoly/auction.rb:44
+#: games/biblios.rb:1167 games/biblios.rb:611 games/cash_auction/presentation.rb:185 games/monopoly/auction.rb:44
 msgid "%{player} bids %{amount}."
 msgstr "Hráč %{player} nabízí %{amount}."
 
@@ -1199,7 +1199,7 @@ msgstr "Hráč %{player} staví třetí dům na pozemku %{property}."
 msgid "%{player} buys a hint for %{price} points. Two wrong answers are removed."
 msgstr "%{player} kupuje nápovědu za %{price} bodů. Dvě chybné odpovědi mizí."
 
-#: games/poker.rb:1635 lib/blackjack_auction.rb:267
+#: games/poker.rb:1652 lib/blackjack_auction.rb:267
 msgid "%{player} calls %{amount}."
 msgstr "Hráč %{player} dorovnává %{amount}."
 
@@ -1277,7 +1277,7 @@ msgstr "%{player} zpochybňuje nabídku."
 msgid "%{player} changed the settings for the next game."
 msgstr "Hráč %{player} změnil nastavení pro další partii."
 
-#: games/biblios.rb:1210
+#: games/biblios.rb:1207
 msgid "%{player} changes the Scriptorium: %{change}."
 msgstr "Hráč %{player} mění skriptorium: %{change}."
 
@@ -1289,7 +1289,7 @@ msgstr "%{player} mění značky počítání."
 msgid "%{player} changes the suit to %{suit}."
 msgstr "Hráč %{player} mění barvu na %{suit}."
 
-#: games/poker.rb:1634 lib/blackjack_auction.rb:266
+#: games/poker.rb:1651 lib/blackjack_auction.rb:266
 msgid "%{player} checks."
 msgstr "Hráč %{player} čeká."
 
@@ -1325,7 +1325,7 @@ msgstr ""
 msgid "%{player} chose %{user} as an observer for the next game."
 msgstr ""
 
-#: games/tysiac.rb:818
+#: games/tysiac.rb:821
 msgid "%{player} chose talon %{number}."
 msgstr "Hráč %{player} vybral talon %{number}."
 
@@ -1437,7 +1437,7 @@ msgstr "Hráč %{player} vyhlásil bankrot. Zbývající nemovitosti se vracejí
 msgid "%{player} declared riichi, discarding %{tile}."
 msgstr "%{player} ohlásil riichi a odhodil: %{tile}."
 
-#: games/tysiac.rb:938
+#: games/tysiac.rb:941
 msgid "%{player} declared the %{suit} marriage for %{points} points by playing %{card}. %{suit} is now trump."
 msgstr "Hráč %{player} zahrál kartu %{card} a nahlásil hlášku v barvě %{suit} za %{points} bodů. Trumfovou barvou je nyní %{suit}."
 
@@ -1492,11 +1492,11 @@ msgstr "%{player} odložil kartu do talonu (%{count} ze 4)."
 msgid "%{player} discards %{card}."
 msgstr "Hráč %{player} odhazuje kartu %{card}."
 
-#: games/biblios.rb:811
+#: games/biblios.rb:808
 msgid "%{player} does not pay and is penalised."
 msgstr "Hráč %{player} nezaplatil a dostává trest."
 
-#: games/biblios.rb:1208
+#: games/biblios.rb:1205
 msgid "%{player} does not use the Church card."
 msgstr "Hráč %{player} nepoužívá církevní kartu."
 
@@ -1634,7 +1634,7 @@ msgstr "%{player} končí sázení."
 msgid "%{player} finishes practice."
 msgstr "%{player} ukončuje trénink."
 
-#: games/poker.rb:1633 lib/blackjack_auction.rb:265
+#: games/poker.rb:1650 lib/blackjack_auction.rb:265
 msgid "%{player} folds."
 msgstr "Hráč %{player} skládá karty."
 
@@ -1646,7 +1646,7 @@ msgstr "Hráč %{player} získal %{points} bodů."
 msgid "%{player} gained no points."
 msgstr "Hráč %{player} nezískal žádné body."
 
-#: games/tysiac.rb:1529
+#: games/tysiac.rb:1532
 msgid "%{player} gave you %{card}."
 msgstr "Hráč %{player} vám předal kartu: %{card}."
 
@@ -1748,7 +1748,7 @@ msgstr "%{player} tě zve k hlasovému hovoru."
 msgid "%{player} invites you to be partners in %{name}."
 msgstr "%{player} tě zve do dvojice v turnaji %{name}."
 
-#: games/poker.rb:1637 lib/blackjack_auction.rb:273
+#: games/poker.rb:1654 lib/blackjack_auction.rb:273
 msgid "%{player} is all in for %{amount}."
 msgstr "Hráč %{player} vsadil vše, celkem %{amount}."
 
@@ -1764,11 +1764,11 @@ msgstr "Hráč %{player} licituje."
 msgid "%{player} is choosing a category."
 msgstr "Hráč %{player} vybírá kategorii."
 
-#: games/uno.rb:1467 games/uno.rb:494
+#: games/uno.rb:1470 games/uno.rb:494
 msgid "%{player} is choosing a colour."
 msgstr "Hráč %{player} vybírá barvu."
 
-#: games/quiz_party.rb:561
+#: games/quiz_party.rb:557
 msgid "%{player} is choosing the category for round %{round}."
 msgstr "Hráč %{player} vybírá kategorii pro kolo %{round}."
 
@@ -1803,7 +1803,7 @@ msgstr[2] "%{player}: zamrznutí na %{count} tahů."
 msgid "%{player} is looking at the chosen cards."
 msgstr ""
 
-#: games/tysiac.rb:1037
+#: games/tysiac.rb:1040
 msgid "%{player} is now on the barrel."
 msgstr "Hráč %{player} je nyní na sudu."
 
@@ -1835,7 +1835,7 @@ msgstr "Hráč %{player} hodnotí odpovědi."
 msgid "%{player} is taking a turn."
 msgstr "Na tahu je %{player}."
 
-#: games/categories.rb:1398 games/categories/reduction.rb:92
+#: games/categories.rb:1400 games/categories/reduction.rb:92
 msgid "%{player} is the judge."
 msgstr "Hráč %{player} je rozhodčím."
 
@@ -1871,7 +1871,7 @@ msgstr "Hráč %{player} se přidává k vydražiteli."
 msgid "%{player} keeps a Get out of jail card."
 msgstr "Hráč %{player} si ponechává kartu Propustka z vězení."
 
-#: games/biblios.rb:1189
+#: games/biblios.rb:1186
 msgid "%{player} keeps a card."
 msgstr "Hráč %{player} si ponechává kartu."
 
@@ -2071,7 +2071,7 @@ msgstr[2] "%{player} se posouvá o %{count} polí vpřed."
 msgid "%{player} moves to %{square}."
 msgstr "Hráč %{player} se přesouvá na pole %{square}."
 
-#: games/makao.rb:1029 games/uno.rb:1460
+#: games/makao.rb:1029 games/uno.rb:1463
 msgid "%{player} must draw %{count} card."
 msgid_plural "%{player} must draw %{count} cards."
 msgstr[0] "Hráč %{player} si musí dobrat %{count} kartu."
@@ -2086,7 +2086,7 @@ msgstr "%{player} si musí líznout kartu."
 msgid "%{player} must draw a replacement card."
 msgstr "Hráč %{player} si musí dobrat náhradní kartu."
 
-#: games/uno.rb:1457
+#: games/uno.rb:1460
 msgid "%{player} must draw until a %{colour} card appears."
 msgstr "Hráč %{player} musí dobírat, dokud se neobjeví karta barvy: %{colour}."
 
@@ -2142,7 +2142,7 @@ msgstr "Hráč %{player} zaplatil %{amount}; příjemce: %{recipient}; důvod: %
 msgid "%{player} paid %{rent} rent to %{owner}."
 msgstr "Hráč %{player} zaplatil nájemné %{rent} hráči %{owner}."
 
-#: games/mahjong_support/table_game.rb:432 games/tysiac.rb:741
+#: games/mahjong_support/table_game.rb:432 games/tysiac.rb:744
 msgid "%{player} passed."
 msgstr "Hráč %{player} pasoval."
 
@@ -2150,7 +2150,7 @@ msgstr "Hráč %{player} pasoval."
 msgid "%{player} passes in the auction."
 msgstr "Hráč %{player} odstupuje z dražby."
 
-#: games/biblios.rb:603
+#: games/biblios.rb:600
 msgid "%{player} passes on this auction."
 msgstr "Hráč %{player} v této aukci pasuje."
 
@@ -2167,7 +2167,7 @@ msgctxt "Bidding"
 msgid "%{player} passes."
 msgstr "%{player} pasuje."
 
-#: games/biblios.rb:1199
+#: games/biblios.rb:1196
 msgid "%{player} pays %{amount} Gold and takes %{card}."
 msgstr "Hráč %{player} platí %{amount} zlata a získává kartu: %{card}."
 
@@ -2179,7 +2179,7 @@ msgstr "Hráč %{player} platí %{amount} do fondu Bezplatného parkování: %{r
 msgid "%{player} pays %{amount} to each other player."
 msgstr "Hráč %{player} platí každému z ostatních hráčů %{amount}."
 
-#: games/biblios.rb:1195
+#: games/biblios.rb:1192
 msgid "%{player} pays %{count} cards and takes %{card}."
 msgstr "Hráč %{player} platí kartami v počtu %{count} a získává kartu %{card}."
 
@@ -2212,7 +2212,7 @@ msgstr "Hráč %{player} umístil figurku na pole %{field}."
 msgid "%{player} places %{ball} at X %{x} cm, Y %{y} cm."
 msgstr "%{player} umisťuje kouli: %{ball}; X %{x} cm, Y %{y} cm."
 
-#: games/biblios.rb:1185
+#: games/biblios.rb:1182
 msgid "%{player} places %{card} in the public space."
 msgstr "Hráč %{player} vykládá kartu do společné nabídky: %{card}."
 
@@ -2220,7 +2220,7 @@ msgstr "Hráč %{player} vykládá kartu do společné nabídky: %{card}."
 msgid "%{player} places %{letter} on %{field}."
 msgstr ""
 
-#: games/biblios.rb:1187
+#: games/biblios.rb:1184
 msgid "%{player} places a card in the Auction pile."
 msgstr "Hráč %{player} odkládá kartu na aukční hromádku."
 
@@ -2248,7 +2248,7 @@ msgstr "%{player} hraje %{card} proti %{target}."
 msgid "%{player} played %{card}, now at %{miles} miles."
 msgstr "%{player} zahrál kartu %{card} a nyní má ujeto %{miles} mil."
 
-#: games/mille_bornes/model.rb:314 games/spades.rb:775 games/three_five_eight.rb:671 games/tysiac.rb:929 games/uno/play_reduction.rb:106
+#: games/mille_bornes/model.rb:314 games/spades.rb:775 games/three_five_eight.rb:671 games/tysiac.rb:932 games/uno/play_reduction.rb:106
 msgid "%{player} played %{card}."
 msgstr "Hráč %{player} zahrál kartu %{card}."
 
@@ -2352,7 +2352,7 @@ msgstr "%{player} navrhuje nové rozestavení bez vítěze."
 msgid "%{player} raises by %{increase}, to %{amount}."
 msgstr "Hráč %{player} zvyšuje o %{increase} na %{amount}."
 
-#: games/poker.rb:1636
+#: games/poker.rb:1653
 msgid "%{player} raises by %{increase}."
 msgstr "%{player} navyšuje o %{increase}."
 
@@ -2383,7 +2383,7 @@ msgstr "%{player} dosahuje přesně 1000 mil a vyhrává kolo."
 msgid "%{player} reached the No Mercy card limit and is out of this game."
 msgstr "%{player} dosahuje limitu karet No Mercy a vypadává z této hry."
 
-#: games/uno.rb:1301
+#: games/uno.rb:1304
 msgid "%{player} reached the No Mercy card limit, receives 250 points and is out of this round."
 msgstr "Hráč %{player} dosáhl limitu karet No Mercy, dostává 250 bodů a vypadává z tohoto kola."
 
@@ -2400,7 +2400,7 @@ msgstr "Hráč %{player} dosáhl bodového limitu. Dohrajte aktuální kolo tah�
 msgid "%{player} reaches the finish."
 msgstr "%{player} dorazí do cíle."
 
-#: games/cribbage_support/cribbage_table.rb:517 games/uno.rb:1271
+#: games/cribbage_support/cribbage_table.rb:517 games/uno.rb:1274
 msgid "%{player} received %{points} point."
 msgid_plural "%{player} received %{points} points."
 msgstr[0] "Hráč %{player} získal %{points} bod."
@@ -2441,7 +2441,7 @@ msgstr[0] "%{player} získává %{count} pírko."
 msgstr[1] "%{player} získává %{count} pírka."
 msgstr[2] "%{player} získává %{count} pírek."
 
-#: games/tysiac.rb:980
+#: games/tysiac.rb:983
 msgid "%{player} receives %{points} points from the set-aside cards for winning the last trick."
 msgstr "Hráč %{player} získává za vítězství v posledním zdvihu body z odložených karet: %{points}."
 
@@ -2731,7 +2731,7 @@ msgstr[0] "%{player} získává %{points} bod."
 msgstr[1] "%{player} získává %{points} body."
 msgstr[2] "%{player} získává %{points} bodů."
 
-#: games/public_event_replay.rb:204
+#: games/public_event_replay.rb:208
 msgid "%{player} scores. %{first}: %{one}; %{second}: %{two}."
 msgstr "Hráč %{player} získává bod. %{first}: %{one}; %{second}: %{two}."
 
@@ -2766,11 +2766,11 @@ msgstr "Podává %{player}, přijímá %{receiver}."
 msgid "%{player} serves."
 msgstr "Hráč %{player} podává."
 
-#: games/three_five_eight_variants.rb:222 games/tysiac.rb:835
+#: games/three_five_eight_variants.rb:222 games/tysiac.rb:838
 msgid "%{player} set aside a card."
 msgstr "Hráč %{player} odložil kartu stranou."
 
-#: games/tysiac.rb:884
+#: games/tysiac.rb:887
 msgid "%{player} set the contract at %{contract}."
 msgstr "Hráč %{player} stanovil závazek na %{contract}."
 
@@ -2785,7 +2785,7 @@ msgstr "%{player} obnovuje počáteční tréninkové rozestavení."
 msgid "%{player} shoots at %{field}."
 msgstr "Hráč %{player} střílí na pole %{field}."
 
-#: games/tysiac.rb:720
+#: games/tysiac.rb:723
 msgid "%{player} sits out this deal."
 msgstr ""
 
@@ -2837,7 +2837,7 @@ msgstr "%{player} končí se součtem %{total}."
 msgid "%{player} submitted their answers."
 msgstr "Hráč %{player} odeslal své odpovědi."
 
-#: games/tysiac.rb:902
+#: games/tysiac.rb:905
 msgid "%{player} surrendered the deal at a contract of %{contract}."
 msgstr "Hráč %{player} vzdal rozdání při závazku %{contract}."
 
@@ -2856,7 +2856,7 @@ msgstr "Hráč %{player} bere z kombinace %{number} tyto karty: %{cards}."
 msgid "%{player} takes %{cards} from the table."
 msgstr "Hráč %{player} bere ze stolu %{cards}."
 
-#: games/biblios.rb:553
+#: games/biblios.rb:550
 msgid "%{player} takes %{card} from the public space."
 msgstr "Hráč %{player} si bere kartu %{card} ze společné nabídky."
 
@@ -2904,7 +2904,7 @@ msgstr[0] "%{player} hází automaticky a získává %{points} bod."
 msgstr[1] "%{player} hází automaticky a získává %{points} body."
 msgstr[2] "%{player} hází automaticky a získává %{points} bodů."
 
-#: games/biblios.rb:749
+#: games/biblios.rb:746
 msgid "%{player} turns up %{card}."
 msgstr "Hráč %{player} odkrývá kartu %{card}."
 
@@ -2920,7 +2920,7 @@ msgstr "%{player} hraje kartu %{card}. Odstraněný problém: %{problem}."
 msgid "%{player} uses a Get out of jail card and leaves jail."
 msgstr "Hráč %{player} používá kartu Propuštění z vězení a opouští vězení."
 
-#: games/uno.rb:1278
+#: games/uno.rb:1281
 msgid "%{player} was eliminated with %{score} point."
 msgid_plural "%{player} was eliminated with %{score} points."
 msgstr[0] "Hráč %{player} byl vyřazen. Jeho skóre: %{score} bod."
@@ -3080,7 +3080,7 @@ msgstr "Vyhrává %{player}."
 msgid "%{player} won round %{round}. Rounds won: %{score}."
 msgstr ""
 
-#: games/tysiac.rb:784
+#: games/tysiac.rb:787
 msgid "%{player} won the auction at %{bid}."
 msgstr "Hráč %{player} vyhrál dražbu se závazkem %{bid}."
 
@@ -3088,11 +3088,11 @@ msgstr "Hráč %{player} vyhrál dražbu se závazkem %{bid}."
 msgid "%{player} won the auction for %{property} at %{amount}."
 msgstr "Hráč %{player} vyhrál aukci nemovitosti %{property} za %{amount}."
 
-#: games/categories.rb:526 games/quiz_party.rb:453
+#: games/categories.rb:526 games/quiz_party.rb:449
 msgid "%{player} won the game with %{points} points."
 msgstr "Hráč %{player} vyhrál hru s bodovým ziskem %{points}."
 
-#: games/audio_ball.rb:230 games/axel_pong.rb:143 games/base.rb:551 games/base.rb:674 games/categories.rb:955 games/dealt_card_game.rb:189 games/ludo.rb:193 games/ludo.rb:400 games/mille_bornes/presentation.rb:127 games/public_event_replay.rb:211 games/quiz_party.rb:820 games/rummy.rb:578
+#: games/audio_ball.rb:230 games/axel_pong.rb:143 games/base.rb:551 games/base.rb:674 games/categories.rb:957 games/dealt_card_game.rb:189 games/ludo.rb:193 games/ludo.rb:400 games/mille_bornes/presentation.rb:127 games/public_event_replay.rb:215 games/quiz_party.rb:815 games/rummy.rb:578
 msgid "%{player} won the game."
 msgstr "Hráč %{player} vyhrál hru."
 
@@ -3107,14 +3107,14 @@ msgstr "Hráč %{player} vyhrál kolo dosažením přesně 99."
 msgid "%{player} won the round with %{total}, earning %{points} points."
 msgstr "%{player} vyhrál kolo se součtem %{total} a získal %{points} bodů."
 
-#: games/rummy.rb:533 games/uno.rb:1265
+#: games/rummy.rb:533 games/uno.rb:1268
 msgid "%{player} won the round."
 msgstr "Hráč %{player} vyhrál kolo."
 
 msgid "%{player} won the round. The values of the remaining cards were added to their owners' scores."
 msgstr "%{player} vyhrává kolo. Hodnoty zbývajících karet byly přičteny ke skóre jejich vlastníků."
 
-#: games/tysiac.rb:965
+#: games/tysiac.rb:968
 msgid "%{player} won the trick for %{points} card points."
 msgstr "Hráč %{player} získal zdvih s bodovou hodnotou karet %{points}."
 
@@ -3239,11 +3239,11 @@ msgstr ""
 msgid "%{player}, changed fields: %{fields}."
 msgstr "Hráč %{player}, změněná pole: %{fields}."
 
-#: games/tysiac.rb:1776
+#: games/tysiac.rb:1779
 msgid "%{player}, collected %{collected}, awarded %{points}."
 msgstr "Hráč %{player}, nasbíráno %{collected}, přiděleno %{points}."
 
-#: games/tysiac.rb:1774
+#: games/tysiac.rb:1777
 msgid "%{player}, collected %{collected}, lost %{points}."
 msgstr "Hráč %{player}, získáno %{collected}, ztraceno %{points}."
 
@@ -3304,7 +3304,7 @@ msgstr "%{player}: %{attempt}"
 msgid "%{player}: %{balance} points after opening the chests."
 msgstr "%{player}: %{balance} bodů po otevření truhel."
 
-#: games/spades.rb:914 games/tysiac.rb:1681 games/tysiac.rb:1690
+#: games/spades.rb:914 games/tysiac.rb:1684 games/tysiac.rb:1693
 msgid "%{player}: %{bid}"
 msgstr "%{player}: %{bid}"
 
@@ -3320,7 +3320,7 @@ msgstr "%{player}: %{call}."
 msgid "%{player}: %{cards} points for opponents' cards and %{bonus} bonus points."
 msgstr "%{player}: %{cards} bodů za karty soupeřů a %{bonus} bonusových bodů."
 
-#: games/base/shortcuts.rb:50 games/bouillabaisse.rb:68 games/bouillabaisse.rb:98 games/scientific_war.rb:898 games/spades.rb:925 games/three_five_eight.rb:1041 games/tysiac.rb:1639 games/war.rb:417 games/war.rb:476
+#: games/base/shortcuts.rb:50 games/bouillabaisse.rb:68 games/bouillabaisse.rb:98 games/scientific_war.rb:898 games/spades.rb:925 games/three_five_eight.rb:1041 games/tysiac.rb:1642 games/war.rb:417 games/war.rb:476
 msgid "%{player}: %{card}"
 msgstr "%{player}: %{card}"
 
@@ -3331,7 +3331,7 @@ msgstr "%{player}: %{card} Hotovost: %{cash}."
 msgid "%{player}: %{card}."
 msgstr "%{player}: %{card}."
 
-#: games/poker.rb:1747
+#: games/poker.rb:1764
 msgid "%{player}: %{chips}"
 msgstr "Hráč %{player}: %{chips}"
 
@@ -3388,7 +3388,7 @@ msgstr "%{player}: %{period}"
 msgid "%{player}: %{pieces}"
 msgstr "%{player}: %{pieces}"
 
-#: games/categories.rb:1421 games/mahjong.rb:182 games/mahjong_support/table_game.rb:192 games/mahjong_support/table_presentation.rb:60 games/quiz_party.rb:1215
+#: games/categories.rb:1423 games/mahjong.rb:182 games/mahjong_support/table_game.rb:192 games/mahjong_support/table_presentation.rb:60 games/quiz_party.rb:1210
 msgid "%{player}: %{points}"
 msgstr "%{player}: %{points}"
 
@@ -3438,7 +3438,7 @@ msgstr "%{player}: %{position}"
 msgid "%{player}: %{position}."
 msgstr "%{player}: %{position}."
 
-#: games/battleship.rb:974
+#: games/battleship.rb:975
 msgid "%{player}: %{result}"
 msgstr "%{player}: %{result}"
 
@@ -3450,7 +3450,7 @@ msgstr "%{player}: %{result}."
 msgid "%{player}: %{rounds} rounds won, %{lives} lives left."
 msgstr ""
 
-#: games/biblios.rb:1328 games/cat_head_tail.rb:449 games/darts.rb:481 games/farkle.rb:759 games/three_five_eight.rb:1046 games/tysiac.rb:1651 games/uno.rb:1430 games/yahtzee.rb:598 lib/game_surfaces/darts_surface.rb:115
+#: games/biblios.rb:1325 games/cat_head_tail.rb:449 games/darts.rb:481 games/farkle.rb:759 games/three_five_eight.rb:1046 games/tysiac.rb:1654 games/uno.rb:1433 games/yahtzee.rb:598 lib/game_surfaces/darts_surface.rb:115
 msgid "%{player}: %{score}"
 msgstr "%{player}: %{score}"
 
@@ -3520,11 +3520,11 @@ msgstr "%{player}: dvojité riichi"
 msgid "%{player}: field %{number}, %{square}"
 msgstr "%{player}: pole %{number}, %{square}"
 
-#: games/tysiac.rb:1783
+#: games/tysiac.rb:1786
 msgid "%{player}: first surrender."
 msgstr "%{player}: první vzdání."
 
-#: games/tysiac.rb:1788
+#: games/tysiac.rb:1791
 msgid "%{player}: first zero."
 msgstr "%{player}: první nula."
 
@@ -3572,11 +3572,11 @@ msgstr "%{player}: body: %{points}; černé truhly: %{chests}"
 msgid "%{player}: riichi"
 msgstr "%{player}: riichi"
 
-#: games/tysiac.rb:1784
+#: games/tysiac.rb:1787
 msgid "%{player}: second surrender."
 msgstr "%{player}: druhé vzdání hry."
 
-#: games/tysiac.rb:1789
+#: games/tysiac.rb:1792
 msgid "%{player}: second zero."
 msgstr "%{player}: druhá nula."
 
@@ -3596,11 +3596,11 @@ msgstr "%{player}: políčko %{square}, kolo %{lap}."
 msgid "%{player}: surrendered"
 msgstr "Hráč %{player}: vzdal se"
 
-#: games/tysiac.rb:1786
+#: games/tysiac.rb:1789
 msgid "%{player}: third surrender."
 msgstr "%{player}: třetí vzdání."
 
-#: games/tysiac.rb:1791
+#: games/tysiac.rb:1794
 msgid "%{player}: third zero."
 msgstr "Hráč %{player}: třetí nula."
 
@@ -3616,7 +3616,7 @@ msgstr ""
 msgid "%{player}: tricks won %{tricks}, target %{target}, points this deal %{points}, total score %{score}."
 msgstr "%{player}: získané zdvihy %{tricks}, cíl %{target}, body za rozdání %{points}, celkem %{score}."
 
-#: games/tysiac.rb:1666
+#: games/tysiac.rb:1669
 msgid "%{player}: zeros %{zeros}/3, surrenders %{surrenders}/3%{barrel}"
 msgstr "Hráč %{player}: nuly %{zeros}/3, vzdání %{surrenders}/3%{barrel}"
 
@@ -3662,7 +3662,7 @@ msgstr "%{profile}; počet karet: %{cards}; žolíci: %{jokers}"
 msgid "%{profile}; %{cards} cards; jokers: %{jokers}; bot delay: %{delay} s"
 msgstr "%{profile}; počet karet: %{cards}; žolíky: %{jokers}; prodleva bota: %{delay} s"
 
-#: games/quiz_party.rb:1198
+#: games/quiz_party.rb:1193
 msgid "%{prompt} %{answers}"
 msgstr "%{prompt} %{answers}"
 
@@ -3684,7 +3684,7 @@ msgstr "%{property}; vlastnictví ve skupině: %{owned} z %{total}."
 msgid "%{quantity} dice showing %{face}"
 msgstr "%{quantity} kostek s hodnotou %{face}"
 
-#: games/card_game.rb:65 games/french_tarot_support/french_tarot_table.rb:469 games/makao.rb:933 games/makao.rb:940 games/ninety_nine.rb:1007 games/poker.rb:1741 games/spades.rb:1122 games/three_five_eight.rb:1134 games/tysiac.rb:1749
+#: games/card_game.rb:65 games/french_tarot_support/french_tarot_table.rb:469 games/makao.rb:933 games/makao.rb:940 games/ninety_nine.rb:1007 games/poker.rb:1758 games/spades.rb:1122 games/three_five_eight.rb:1134 games/tysiac.rb:1752
 msgid "%{rank} of %{suit}"
 msgstr "%{rank}, %{suit}"
 
@@ -3740,7 +3740,7 @@ msgstr "%{seat}: %{card}"
 msgid "%{seat}: %{card}."
 msgstr "%{seat}: %{card}."
 
-#: games/quiz_party.rb:293 lib/game_duration.rb:55 lib/game_option_values.rb:107
+#: games/categories.rb:426 games/quiz_party.rb:291 lib/game_duration.rb:55 lib/game_option_values.rb:107
 msgid "%{seconds} second"
 msgid_plural "%{seconds} seconds"
 msgstr[0] "%{seconds} s"
@@ -3755,11 +3755,11 @@ msgstr "%{seconds} s"
 msgid "%{seconds} seconds per answer; target: %{target} points"
 msgstr "%{seconds} sekund na odpověď; cílový počet bodů: %{target}"
 
-#: games/categories.rb:1382
+#: games/categories.rb:1384
 msgid "%{seconds} seconds remaining"
 msgstr "Zbývající čas: %{seconds} s"
 
-#: games/categories.rb:1411 games/quiz_party.rb:1209 lib/game_surfaces/taboo_surface.rb:52
+#: games/categories.rb:1413 games/quiz_party.rb:1204 lib/game_surfaces/taboo_surface.rb:52
 msgid "%{seconds} seconds remaining."
 msgstr "Zbývající čas: %{seconds} s."
 
@@ -3888,7 +3888,7 @@ msgstr "%{table}, nedostupný"
 msgid "%{taker} gave %{card} to %{player}."
 msgstr "Hráč %{taker} předal kartu %{card} hráči %{player}."
 
-#: games/tysiac.rb:1535 games/tysiac.rb:855
+#: games/tysiac.rb:1538 games/tysiac.rb:858
 msgid "%{taker} gave a card to %{player}."
 msgstr "Hráč %{taker} předal kartu hráči %{player}."
 
@@ -4080,7 +4080,7 @@ msgstr[2] ""
 msgid "%{weapon}. No ammunition required."
 msgstr ""
 
-#: games/spades.rb:554 games/spades.rb:839 games/three_five_eight.rb:453 games/tysiac.rb:1048 games/tysiac.rb:120
+#: games/spades.rb:554 games/spades.rb:839 games/three_five_eight.rb:453 games/tysiac.rb:1051 games/tysiac.rb:123
 msgid "%{winner} won the game."
 msgstr "Vítěz hry: %{winner}."
 
@@ -4141,7 +4141,7 @@ msgstr "%{word}: počet pokusů %{attempts}, počet písmen %{length}"
 msgid "%{x}, %{y}, your position."
 msgstr ""
 
-#: games/biblios.rb:1164
+#: games/biblios.rb:1161
 msgid "(more than you can pay)"
 msgstr "(více, než můžete zaplatit)"
 
@@ -4153,11 +4153,11 @@ msgstr ""
 msgid "+%{strength} dB (default)"
 msgstr ""
 
-#: games/tysiac.rb:1655
+#: games/tysiac.rb:1658
 msgid ", on the barrel"
 msgstr ", na sudu"
 
-#: games/tysiac.rb:1665
+#: games/tysiac.rb:1668
 msgid ", on the barrel, %{deals} deals left"
 msgstr ", na sudu, zbývající rozdání: %{deals}"
 
@@ -5870,11 +5870,11 @@ msgstr "10"
 msgid "10 minutes"
 msgstr "10 minut"
 
-#: games/tysiac.rb:86
+#: games/tysiac.rb:89
 msgid "1000 card game"
 msgstr "Tisíc"
 
-#: games/tysiac.rb:192
+#: games/tysiac.rb:195
 msgid "1000 card game variant"
 msgstr "Varianta hry Tisíc"
 
@@ -5941,7 +5941,7 @@ msgstr ""
 msgid "2 adds two points directly to your banked score. It leaves the current turn total unchanged and does not end the turn. Those two points remain yours even if you roll a 1 later."
 msgstr ""
 
-#: games/tysiac.rb:199
+#: games/tysiac.rb:202
 msgid "2 cards"
 msgstr "2 karty"
 
@@ -5957,7 +5957,7 @@ msgstr ""
 msgid "2. Return to the home position. After pressing a key, move your finger back to its starting position. For example, after typing r, return your left index finger to f."
 msgstr ""
 
-#: games/categories.rb:427
+#: games/categories.rb:425
 msgid "20 seconds remain."
 msgstr "Zbývá 20 sekund."
 
@@ -6009,7 +6009,7 @@ msgstr "2: vyberte jednu ponechanou kostku s hodnotou 2 k opětovnému hodu."
 msgid "3 (Solitaire): top layer in Terraces."
 msgstr ""
 
-#: games/tysiac.rb:200
+#: games/tysiac.rb:203
 msgid "3 cards"
 msgstr "3 karty"
 
@@ -6157,7 +6157,7 @@ msgstr "4: vyberte jednu ponechanou kostku s hodnotou 4 k novému hodu."
 msgid "5 minutes"
 msgstr "5 minut"
 
-#: games/quiz_party.rb:289
+#: games/quiz_party.rb:287
 msgid "5 seconds remain."
 msgstr "Zbývá 5 sekund."
 
@@ -8211,7 +8211,7 @@ msgstr "Všichni si ponechali svou kombinaci. Začíná sázení."
 msgid "All history"
 msgstr "Celá historie"
 
-#: games/poker.rb:1626 lib/blackjack_auction.rb:301
+#: games/poker.rb:1643 lib/blackjack_auction.rb:301
 msgid "All in; %{amount}"
 msgstr "Vše do hry; %{amount}"
 
@@ -8549,7 +8549,7 @@ msgstr "Úhel %{angle} stupňů; síla %{power} procent; horní/spodní rotace %
 msgid "Angle in degrees (0 to 359.99)"
 msgstr "Úhel ve stupních (0 až 359,99)"
 
-#: games/categories.rb:1350
+#: games/categories.rb:1352
 msgid "Animal"
 msgstr "Zvíře"
 
@@ -8654,7 +8654,7 @@ msgstr ""
 msgid "Answer questions correctly to earn points. Speed does not affect the score, provided you answer before the time expires."
 msgstr ""
 
-#: games/duck_racing_support/challenge_presentation.rb:322 games/quiz_party.rb:1241
+#: games/duck_racing_support/challenge_presentation.rb:322 games/quiz_party.rb:1236
 msgid "Answer sent."
 msgstr "Odpověď odeslána."
 
@@ -8718,7 +8718,7 @@ msgstr "Ante v pětikaretním pokeru s výměnou"
 msgid "Ante paid by each player"
 msgstr "Povinný vklad každého hráče"
 
-#: games/uno.rb:1420
+#: games/uno.rb:1423
 msgid "Any colour may be played."
 msgstr "Lze zahrát libovolnou barvu."
 
@@ -9239,7 +9239,7 @@ msgstr "Aukce skončila bez prodeje: %{property}."
 msgid "Auction, transfer and play keys"
 msgstr "Klávesy pro licitaci, předávání a hraní"
 
-#: games/tysiac.rb:1692
+#: games/tysiac.rb:1695
 msgid "Auction: %{bids}."
 msgstr "Licitace: %{bids}."
 
@@ -9247,7 +9247,7 @@ msgstr "Licitace: %{bids}."
 msgid "Auction: %{calls}."
 msgstr "Dražba: %{calls}."
 
-#: games/biblios.rb:1319
+#: games/biblios.rb:1316
 msgid "Auctioned: %{card}. %{bid}"
 msgstr "V dražbě: %{card}. %{bid}"
 
@@ -9972,7 +9972,7 @@ msgstr "V prvním rozdání předej tři karty doleva. V dalších doprava, napr
 msgid "Before your first discard, read your hand with Up and Down. Think of numbered tiles as possible sequences, identical tiles as possible pungs, and one pair as your eventual pair. You do not select all four sets in the interface: sets left in your hand are recognised when you declare a win."
 msgstr ""
 
-#: games/categories.rb:671
+#: games/categories.rb:673
 msgid "Begin review without missing answers"
 msgstr "Zahájit hodnocení bez chybějících odpovědí"
 
@@ -10096,14 +10096,14 @@ msgstr "Sázení: aktuální sázka %{bet}; tvůj vklad %{paid}; zůstatek %{bal
 msgid "Between hands and match results"
 msgstr ""
 
-#: games/biblios.rb:54
+#: games/biblios.rb:56
 msgid "Biblios"
 msgstr "Biblios"
 
 msgid "Biblios keys"
 msgstr "Klávesové zkratky pro Biblios"
 
-#: games/biblios.rb:315
+#: games/biblios.rb:312
 msgid "Bid"
 msgstr "Nabídka"
 
@@ -10111,11 +10111,11 @@ msgstr "Nabídka"
 msgid "Bid %{amount}"
 msgstr "Nabídnout %{amount}"
 
-#: games/biblios.rb:1160
+#: games/biblios.rb:1157
 msgid "Bid %{amount} Gold"
 msgstr "Nabídnout %{amount} zlata"
 
-#: games/biblios.rb:1158
+#: games/biblios.rb:1155
 msgid "Bid %{amount} cards"
 msgstr "Nabídnout karty v počtu %{amount}"
 
@@ -10139,7 +10139,7 @@ msgstr "Částka nabídky; chceš-li vsadit vše, napiš A a stiskni Enter"
 msgid "Bid for a contract and capture tricks to fulfil it."
 msgstr "Vydražte závazek a získejte ve zdvizích body potřebné k jeho splnění."
 
-#: games/tysiac.rb:90
+#: games/tysiac.rb:93
 msgid "Bid how many points you will score, then collect valuable cards and announce king-and-queen pairs to keep your promise."
 msgstr "Draž počet bodů, které získáš, a pak sbírej cenné karty a hlaš dvojice krále s dámou, abys svůj slib splnil."
 
@@ -10331,7 +10331,7 @@ msgstr "Blindy musí být kladné a velký blind nesmí být menší než malý 
 msgid "Blinds, ante and increasing stakes"
 msgstr ""
 
-#: games/poker.rb:1608
+#: games/poker.rb:1625
 msgid "Blinds: %{small} and %{big}."
 msgstr "Povinné sázky: %{small} a %{big}."
 
@@ -10419,7 +10419,7 @@ msgstr ""
 msgid "Bonuses: %{points}"
 msgstr "Prémie: %{points}"
 
-#: games/categories.rb:1357
+#: games/categories.rb:1359
 msgid "Book"
 msgstr "Kniha"
 
@@ -10716,7 +10716,7 @@ msgstr "Přikládej dominové kameny do několika vlaků a snaž se všech svýc
 msgid "Build words on a shared board and make use of bonus squares."
 msgstr "Skládej slova na společné desce a využívej prémiová pole."
 
-#: games/categories.rb:1356
+#: games/categories.rb:1358
 msgid "Building"
 msgstr "Stavba"
 
@@ -10764,7 +10764,7 @@ msgstr "Bzučák"
 msgid "Buzzer cards"
 msgstr "Karty bzučáku"
 
-#: games/uno.rb:1451
+#: games/uno.rb:1454
 msgid "Buzzer: press B."
 msgstr "Bzučák: stiskněte B."
 
@@ -10959,7 +10959,7 @@ msgstr ""
 msgid "Calendar years are unavailable. Try Refresh."
 msgstr ""
 
-#: games/poker.rb:1620 lib/blackjack_auction.rb:299
+#: games/poker.rb:1637 lib/blackjack_auction.rb:299
 msgid "Call %{amount}"
 msgstr "Dorovnat %{amount}"
 
@@ -11031,7 +11031,7 @@ msgstr "Zrušit pozvání pro %{old} a pozvat %{new}?"
 msgid "Cancel the prepared melds before saving the game."
 msgstr "Před uložením hry zrušte připravené kombinace."
 
-#: games/categories.rb:678 games/categories.rb:691
+#: games/categories.rb:680 games/categories.rb:693
 msgid "Cancel the round"
 msgstr "Zrušit kolo"
 
@@ -11145,7 +11145,7 @@ msgctxt "categories"
 msgid "Car brand"
 msgstr "Značka auta"
 
-#: games/biblios.rb:1113
+#: games/biblios.rb:1110
 msgid "Card %{index} of %{total}: %{card}"
 msgstr "Karta %{index} z %{total}: %{card}"
 
@@ -11258,7 +11258,7 @@ msgstr ""
 msgid "Cards help you race or hinder your opponents. Some cost feathers, and you need enough to pay the full cost before playing them. You can hold as many cards as you collect."
 msgstr ""
 
-#: games/tysiac.rb:198
+#: games/tysiac.rb:201
 msgid "Cards in each talon"
 msgstr "Počet karet v každém talonu"
 
@@ -11487,7 +11487,7 @@ msgstr "Název kategorie"
 msgid "Category names in Dice General, Yahtzee and Balut now follow the current interface language, including after changing it without restarting Power Games."
 msgstr "Názvy kategorií v Kostkovém generálovi, Yahtzee a Balutu nyní odpovídají aktuálnímu jazyku rozhraní, i když jej změníte bez restartování Power Games."
 
-#: games/categories.rb:1178
+#: games/categories.rb:1180
 msgid "Category pool"
 msgstr "Sada kategorií"
 
@@ -11702,7 +11702,7 @@ msgstr "Chat už neodmítne zprávu jen proto, že jiný hráč právě provedl 
 msgid "Chat sounds"
 msgstr "Zvuky chatu"
 
-#: games/poker.rb:1619 lib/blackjack_auction.rb:298
+#: games/poker.rb:1636 lib/blackjack_auction.rb:298
 msgid "Check"
 msgstr "Čekat"
 
@@ -11955,7 +11955,7 @@ msgctxt "categories"
 msgid "Cheese or dairy product"
 msgstr "Sýr nebo mléčný výrobek"
 
-#: games/categories.rb:1360
+#: games/categories.rb:1362
 msgid "Chemical element"
 msgstr "Chemický prvek"
 
@@ -12142,11 +12142,11 @@ msgstr "Vyberte kartu k odhození"
 msgid "Choose a card to give to %{player}"
 msgstr "Vyberte kartu, kterou předáte hráči %{player}"
 
-#: games/tysiac.rb:1550 games/tysiac.rb:545
+#: games/tysiac.rb:1553 games/tysiac.rb:548
 msgid "Choose a card to give to %{player}."
 msgstr "Vyberte kartu pro hráče %{player}."
 
-#: games/tysiac.rb:1543
+#: games/tysiac.rb:1546
 msgid "Choose a card to set aside. Remaining: %{count}."
 msgstr "Vyberte kartu k odložení. Zbývá: %{count}."
 
@@ -12177,7 +12177,7 @@ msgstr "Vyberte kategorii."
 msgid "Choose a colour"
 msgstr "Vyberte barvu"
 
-#: games/uno.rb:1465 games/uno.rb:492 games/uno.rb:631
+#: games/uno.rb:1468 games/uno.rb:492 games/uno.rb:631
 msgid "Choose a colour."
 msgstr "Vyberte barvu."
 
@@ -12357,11 +12357,11 @@ msgstr "Vyber podporovanou variantu blackjacku."
 msgid "Choose a supported number of boards."
 msgstr "Vyber jeden z nabízených počtů rozdání."
 
-#: games/tysiac.rb:397
+#: games/tysiac.rb:400
 msgid "Choose a talon"
 msgstr "Vyberte talon"
 
-#: games/tysiac.rb:559
+#: games/tysiac.rb:562
 msgid "Choose a talon."
 msgstr "Vyberte talon."
 
@@ -12491,7 +12491,7 @@ msgstr "Vyberte karty k výměně"
 msgid "Choose different start and end times, or turn off the playing-hours limit."
 msgstr "Vyber různé časy začátku a konce, nebo omezení herních hodin vypni."
 
-#: games/domino.rb:89 games/domino.rb:93 games/tysiac.rb:223
+#: games/domino.rb:89 games/domino.rb:93 games/tysiac.rb:226
 msgid "Choose equal teams with at least two players each."
 msgstr "Vyberte stejně početné týmy, každý alespoň se dvěma hráči."
 
@@ -12578,7 +12578,7 @@ msgstr ""
 msgid "Choose one of five difficulty levels. The times below describe the first full flight across the 25-step court. At every level, each later hit in the rally increases the current speed by 5%."
 msgstr ""
 
-#: games/tysiac.rb:514
+#: games/tysiac.rb:517
 msgid "Choose one of the available bids."
 msgstr "Vyberte jednu z dostupných nabídek."
 
@@ -12654,7 +12654,7 @@ msgstr ""
 msgid "Choose the card represented by the joker"
 msgstr "Vyberte kartu, kterou žolík zastupuje"
 
-#: games/quiz_party.rb:559
+#: games/quiz_party.rb:555
 msgid "Choose the category for round %{round}"
 msgstr "Vyberte kategorii pro kolo %{round}"
 
@@ -12666,7 +12666,7 @@ msgstr "Před uložením hry vyberte barvu."
 msgid "Choose the content, not the interface language"
 msgstr ""
 
-#: games/tysiac.rb:1621
+#: games/tysiac.rb:1624
 msgid "Choose the contract value"
 msgstr "Vyberte hodnotu závazku"
 
@@ -12807,7 +12807,7 @@ msgstr "Vybírej, které karty zahraješ, a využívej jejich zvláštní schopn
 msgid "Choose with the arrow keys, then press Enter."
 msgstr "Vyberte šipkami a potvrďte Enterem."
 
-#: games/tysiac.rb:1481 games/tysiac.rb:1621
+#: games/tysiac.rb:1484 games/tysiac.rb:1624
 msgid "Choose your bid"
 msgstr "Vyberte svou nabídku"
 
@@ -13083,7 +13083,7 @@ msgstr "Získejte 200."
 msgid "Collect 50."
 msgstr "Získejte 50."
 
-#: games/biblios.rb:58
+#: games/biblios.rb:60
 msgid "Collect cards for your library and bid on those that will put you ahead of your rivals in the categories you choose."
 msgstr "Sbírej karty do své knihovny a draž ty, které ti pomohou předstihnout soupeře ve vybraných kategoriích."
 
@@ -13495,7 +13495,7 @@ msgstr "Správná odpověď (A)"
 msgid "Correct answer: %{answer}"
 msgstr "Správná odpověď: %{answer}"
 
-#: games/duck_racing_support/presentation.rb:480 games/duck_racing_support/presentation.rb:671 games/quiz_party.rb:752
+#: games/duck_racing_support/presentation.rb:480 games/duck_racing_support/presentation.rb:671 games/quiz_party.rb:747
 msgid "Correct answer: %{answer}."
 msgstr "Správná odpověď: %{answer}."
 
@@ -13737,7 +13737,7 @@ msgstr "Jízda proti směru je volitelná a ve výchozím nastavení vypnutá. P
 msgid "Counterflow: %{attacks} attack cards and %{remedies} remedy cards"
 msgstr "Jízda proti směru: karty útoku — %{attacks}, karty nápravy — %{remedies}"
 
-#: games/biblios.rb:1272
+#: games/biblios.rb:1269
 msgid "Counting only the cards taken openly: %{values}."
 msgstr "Pouze podle veřejně získaných karet: %{values}."
 
@@ -14241,11 +14241,11 @@ msgstr "Aktuální a nedávno ukončené"
 msgid "Current break: %{points}."
 msgstr "Aktuální náběh: %{points}."
 
-#: games/uno.rb:1425
+#: games/uno.rb:1428
 msgid "Current colour: %{colour}."
 msgstr "Aktuální barva: %{colour}."
 
-#: games/tysiac.rb:1694
+#: games/tysiac.rb:1697
 msgid "Current contract: %{contract}, bidder: %{player}."
 msgstr "Aktuální závazek: %{contract}, licitující hráč: %{player}."
 
@@ -14306,11 +14306,11 @@ msgstr "Body v aktuálním tahu: %{points}."
 msgid "Current value: %{count} %{unit}."
 msgstr "Aktuální hodnota: %{count} %{unit}."
 
-#: games/categories.rb:1182
+#: games/categories.rb:1184
 msgid "Custom"
 msgstr "Vlastní"
 
-#: games/categories.rb:1187
+#: games/categories.rb:1189
 msgid "Custom categories"
 msgstr "Vlastní kategorie"
 
@@ -14870,7 +14870,7 @@ msgstr ""
 msgid "Declare riichi by choosing a tile to discard"
 msgstr "Ohlas riichi výběrem kamene k odhození"
 
-#: games/tysiac.rb:1493
+#: games/tysiac.rb:1496
 msgid "Declare the marriage"
 msgstr "Nahlásit hlášku"
 
@@ -15403,7 +15403,7 @@ msgstr "Nevybírat nájemné během pobytu ve vězení"
 msgid "Do not mute"
 msgstr ""
 
-#: games/biblios.rb:1140
+#: games/biblios.rb:1137
 msgid "Do not pay"
 msgstr "Neplaťte"
 
@@ -15418,7 +15418,7 @@ msgstr "Nevyžadovat toto nájemné"
 msgid "Do not say the target, forbidden words, their grammatical forms or meaningful parts. Do not spell, translate, rhyme, gesture, imitate sounds or use abbreviations to bypass the restriction. This does not prohibit an unrelated word merely containing the same letters. Incorrect guesses are not penalized. People judge speech and decide whether an inflected or equivalent answer is acceptable."
 msgstr ""
 
-#: games/biblios.rb:1214
+#: games/biblios.rb:1211
 msgid "Do not use the card"
 msgstr "Nepoužít kartu"
 
@@ -15815,7 +15815,7 @@ msgstr ""
 msgid "Drawing, ordered melds and the first meld"
 msgstr ""
 
-#: games/categories.rb:1361
+#: games/categories.rb:1363
 msgid "Drink"
 msgstr "Nápoj"
 
@@ -16325,11 +16325,11 @@ msgstr "Snadný okruh má 29 kategorií. Střední k nim přidává dalších 29
 msgid "Easy has nine categories, including country, city, first name and animal. Medium expands the pool to eighteen, adding drinks, tools and famous athletes, among others. Hard has twenty-seven categories, including rivers, famous actors and famous writers."
 msgstr "Snadný okruh obsahuje devět kategorií, například stát, město, jméno a zvíře. Střední ho rozšiřuje na osmnáct kategorií a přidává třeba nápoje, nástroje a známé sportovce. Těžký obsahuje dvacet sedm kategorií včetně řek, známých herců a známých spisovatelů."
 
-#: games/categories.rb:1172
+#: games/categories.rb:1174
 msgid "Easy, 29 categories"
 msgstr "Snadný, 29 kategorií"
 
-#: games/categories.rb:1172
+#: games/categories.rb:1174
 msgid "Easy, 9 categories"
 msgstr "Lehká, 9 kategorií"
 
@@ -16626,7 +16626,7 @@ msgstr "Ukončování partie"
 msgid "Ending the game"
 msgstr ""
 
-#: games/battleship.rb:967
+#: games/battleship.rb:968
 msgid "Enemy fleet: %{left} of %{total} squares left."
 msgstr "Soupeřova flotila: zbývá %{left} z %{total} polí."
 
@@ -16844,7 +16844,7 @@ msgstr "Zadej částku od %{minimum} do %{maximum}, nebo stiskni A a vsaď vše.
 msgid "Enter answer %{letter}."
 msgstr "Zadejte odpověď %{letter}."
 
-#: games/categories.rb:661
+#: games/categories.rb:663
 msgid "Enter confirms the assessment."
 msgstr "Enter potvrdí hodnocení."
 
@@ -17752,11 +17752,11 @@ msgstr "Průměrně!"
 msgid "Falling pieces and lines of four"
 msgstr ""
 
-#: games/categories.rb:1363
+#: games/categories.rb:1365
 msgid "Famous actor"
 msgstr "Známý herec"
 
-#: games/categories.rb:1362
+#: games/categories.rb:1364
 msgid "Famous athlete"
 msgstr "Známý sportovec"
 
@@ -17770,11 +17770,11 @@ msgctxt "categories"
 msgid "Famous male athlete"
 msgstr "Známý sportovec"
 
-#: games/categories.rb:1354
+#: games/categories.rb:1356
 msgid "Famous person"
 msgstr "Známá osobnost"
 
-#: games/categories.rb:1364
+#: games/categories.rb:1366
 msgid "Famous writer"
 msgstr "Známý spisovatel"
 
@@ -18042,7 +18042,7 @@ msgstr "Nejprve dokončete nebo zrušte připravenou skupinu karet."
 msgid "Finish practice"
 msgstr "Ukončit trénink"
 
-#: games/categories.rb:660 lib/game_surfaces/review_surface.rb:103
+#: games/categories.rb:662 lib/game_surfaces/review_surface.rb:103
 msgid "Finish review"
 msgstr "Ukončit hodnocení"
 
@@ -18134,7 +18134,7 @@ msgstr "První výsledek"
 msgid "First set."
 msgstr "První set."
 
-#: games/tysiac.rb:399
+#: games/tysiac.rb:402
 msgid "First talon"
 msgstr "První talon"
 
@@ -18471,7 +18471,7 @@ msgstr "Květiny: %{count} fan navíc, mimo minimum 8."
 msgid "Focus on accuracy. Try to minimize typing errors before gradually increasing your speed."
 msgstr ""
 
-#: games/poker.rb:1621 lib/blackjack_auction.rb:300 lib/blackjack_auction.rb:50
+#: games/poker.rb:1638 lib/blackjack_auction.rb:300 lib/blackjack_auction.rb:50
 msgid "Fold"
 msgstr "Složit karty"
 
@@ -18631,7 +18631,7 @@ msgstr "Zakázat dobírání ze zásoby"
 msgid "Forbid drawing in the boneyard turns this into a no-draw game. It disables the other drawing options: you must play a legal tile, or pass automatically if you have none. Undealt tiles remain unavailable. This setting is off by default."
 msgstr ""
 
-#: games/biblios.rb:1228
+#: games/biblios.rb:1225
 msgid "Forbidden Tomes"
 msgstr "Zakázané knihy"
 
@@ -18730,7 +18730,7 @@ msgstr "Čtyři hráči tvoří dvě dvojice a spoluhráči sedí naproti sobě.
 msgid "Four players try to finish a winning hand first. The usual shape is four sets and a pair, with at least 8 fan before flower bonuses. Fan are the value of compatible scoring patterns. A hand win earns a payment; the match winner is the player with the highest combined balance."
 msgstr ""
 
-#: games/tysiac.rb:195
+#: games/tysiac.rb:198
 msgid "Four players, one sits out each deal"
 msgstr ""
 
@@ -18922,7 +18922,7 @@ msgstr ""
 msgid "Full registered roster: %{players}"
 msgstr ""
 
-#: games/biblios.rb:37
+#: games/biblios.rb:39
 msgid "Full: every other player takes a card"
 msgstr "Plný trest: každý další hráč si vezme kartu"
 
@@ -19426,11 +19426,11 @@ msgstr ""
 msgid "Going around the board"
 msgstr ""
 
-#: games/biblios.rb:1235
+#: games/biblios.rb:1232
 msgid "Gold %{value}"
 msgstr "Zlato %{value}"
 
-#: games/biblios.rb:1305
+#: games/biblios.rb:1302
 msgid "Gold: %{total} in %{count} cards."
 msgstr "Zlato: %{total}; počet karet: %{count}."
 
@@ -19714,15 +19714,15 @@ msgstr "Počet rozdání nebo minut mezi zvýšeními blindů"
 msgid "Hard"
 msgstr "Těžká"
 
-#: games/categories.rb:1176
+#: games/categories.rb:1178
 msgid "Hard, 27 categories"
 msgstr "Těžká, 27 kategorií"
 
-#: games/categories.rb:1175
+#: games/categories.rb:1177
 msgid "Hard, 28 categories"
 msgstr "Těžký, 28 kategorií"
 
-#: games/categories.rb:1174
+#: games/categories.rb:1176
 msgid "Hard, 86 categories"
 msgstr "Těžký, 86 kategorií"
 
@@ -19869,7 +19869,7 @@ msgstr ""
 msgid "Hold'em uses blinds: forced bets made before seeing the hand develop. The small blind defaults to 5 and the big blind to 10. Both must be positive, and the big blind cannot be smaller. Five-card draw normally uses an ante of 5 from everyone instead. Its amount must be positive and no greater than the starting stack. Use blinds in five-card draw replaces that ante with blinds. Even with ante, the base big-blind value supplies the minimum betting unit."
 msgstr ""
 
-#: games/biblios.rb:1229
+#: games/biblios.rb:1226
 msgid "Holy Books"
 msgstr "Posvátné knihy"
 
@@ -20174,7 +20174,7 @@ msgstr ""
 msgid "Identical answers in the same category are grouped. The judge, not the program, decides whether a single answer is unique, partially correct or incorrect, and whether an identical group is accepted or incorrect."
 msgstr ""
 
-#: games/categories.rb:656
+#: games/categories.rb:658
 msgid "Identical, 1 point"
 msgstr "Shodná, 1 bod"
 
@@ -21136,7 +21136,7 @@ msgstr "Klávesové zkratky ve hře"
 msgid "In-game keyboard shortcuts are now an arrow-key list. During a game, it uses the same current game-field help as F1. Enter or Escape closes the list; rules remain one document with headings."
 msgstr "Klávesové zkratky ve hře mají nyní podobu seznamu ovládaného šipkami. Během hry se v něm používá stejná aktuální nápověda herního pole jako pod F1. Enter nebo Escape seznam zavře; pravidla zůstávají jedním dokumentem s nadpisy."
 
-#: games/poker.rb:1751
+#: games/poker.rb:1768
 msgid "In: %{active}; folded: %{folded}."
 msgstr "Ve hře: %{active}; složili karty: %{folded}."
 
@@ -21168,7 +21168,7 @@ msgstr "Nesprávná odpověď."
 msgid "Incorrect word."
 msgstr "Nesprávné slovo."
 
-#: games/categories.rb:657
+#: games/categories.rb:659
 msgid "Incorrect, 0 points"
 msgstr "Nesprávná, 0 bodů"
 
@@ -21327,11 +21327,11 @@ msgstr ""
 msgid "Interested help"
 msgstr "Vypočítavá pomoc"
 
-#: games/biblios.rb:1110
+#: games/biblios.rb:1107
 msgid "Into the Auction pile"
 msgstr "Na aukční hromádku"
 
-#: games/biblios.rb:1111
+#: games/biblios.rb:1108
 msgid "Into the public space"
 msgstr "Do společné nabídky"
 
@@ -21415,7 +21415,7 @@ msgstr "Neplatný blok slovníku."
 msgid "Invalid word offers six policies. Choose whether an invalid submission lets you correct the move or ends your turn, and whether it costs zero, 5 or 10 points. The default is correction without a penalty. One submitted attempt incurs at most one penalty, even if several words are invalid. The draft returns to the rack and does not use any board bonuses."
 msgstr ""
 
-#: games/categories.rb:1359
+#: games/categories.rb:1361
 msgid "Invention"
 msgstr "Vynález"
 
@@ -21768,7 +21768,7 @@ msgstr ""
 msgid "Keep focus on the Pong playfield. Hold Left or Right to move, and press Up or Space to serve or hit. To serve diagonally, hold a direction while serving. A return is possible only when the ball is approaching your end and your paddle is close enough to it. A centred hit goes straight; an off-centre hit sends the ball diagonally. Hits speed up the ball, while lateral motion gradually weakens and loses more speed at a wall."
 msgstr ""
 
-#: games/biblios.rb:1109
+#: games/biblios.rb:1106
 msgid "Keep for yourself"
 msgstr "Ponechat si"
 
@@ -22577,11 +22577,11 @@ msgstr "Letiště Košice"
 msgid "Letisko Sliač"
 msgstr "Letiště Sliač"
 
-#: games/categories.rb:1401
+#: games/categories.rb:1403
 msgid "Letter %{letter}; judge: %{judge}."
 msgstr "Písmeno %{letter}; rozhodčí: %{judge}."
 
-#: games/categories.rb:1387
+#: games/categories.rb:1389
 msgid "Letter %{letter}; judge: %{judge}; %{status}."
 msgstr "Písmeno %{letter}; rozhodčí: %{judge}; %{status}."
 
@@ -23069,7 +23069,7 @@ msgid "Luxury tax"
 msgstr "Daň z luxusu"
 
 #. Use a familiar adverb, not a possible category answer.
-#: games/categories.rb:1125
+#: games/categories.rb:1127
 msgctxt "drawn letter cue"
 msgid "M as in more"
 msgstr "M jako možná"
@@ -23410,7 +23410,7 @@ msgstr "Ručně"
 msgid "Manually by the organizer"
 msgstr "Ručně pořadatelem"
 
-#: games/biblios.rb:1229
+#: games/biblios.rb:1226
 msgid "Manuscripts"
 msgstr "Rukopisy"
 
@@ -23782,7 +23782,7 @@ msgctxt "categories"
 msgid "Medical equipment"
 msgstr "Zdravotnické vybavení"
 
-#: games/biblios.rb:36
+#: games/biblios.rb:38
 msgid "Medieval bluff: one random card"
 msgstr "Středověký bluf: ztráta jedné náhodné karty"
 
@@ -23790,15 +23790,15 @@ msgstr "Středověký bluf: ztráta jedné náhodné karty"
 msgid "Medium"
 msgstr "Střední"
 
-#: games/categories.rb:1176
+#: games/categories.rb:1178
 msgid "Medium, 18 categories"
 msgstr "Střední, 18 kategorií"
 
-#: games/categories.rb:1175
+#: games/categories.rb:1177
 msgid "Medium, 29 categories"
 msgstr "Střední, 29 kategorií"
 
-#: games/categories.rb:1174
+#: games/categories.rb:1176
 msgid "Medium, 58 categories"
 msgstr "Střední, 58 kategorií"
 
@@ -24018,7 +24018,7 @@ msgstr "Požadovaná částka"
 msgid "Monitor the description. Press B for a violation."
 msgstr "Kontrolujte popisování. Při porušení pravidel stiskněte B."
 
-#: games/biblios.rb:1228
+#: games/biblios.rb:1225
 msgid "Monks"
 msgstr "Mniši"
 
@@ -24455,7 +24455,7 @@ msgctxt "categories"
 msgid "Mythological deity"
 msgstr "Mytologické božstvo"
 
-#: games/categories.rb:1126
+#: games/categories.rb:1128
 msgctxt "drawn letter cue"
 msgid "N as in never"
 msgstr "N jako nikdy"
@@ -24479,7 +24479,7 @@ msgstr "N: začněte v návrhu novou kombinaci."
 msgid "Nackgammon"
 msgstr "Nackgammon"
 
-#: games/categories.rb:1349
+#: games/categories.rb:1351
 msgid "Name"
 msgstr "Jméno"
 
@@ -24797,7 +24797,7 @@ msgstr "Právě nikdo není na tahu."
 msgid "No additional information is available for %{field}."
 msgstr "O poli %{field} nejsou k dispozici další informace."
 
-#: games/biblios.rb:1127
+#: games/biblios.rb:1124
 msgid "No adjustment is possible"
 msgstr "Nelze provést žádnou změnu"
 
@@ -24853,7 +24853,7 @@ msgstr "Nikdo nepřihodil. Bank se převádí do dalšího kola."
 msgid "No bids yet"
 msgstr "Zatím bez nabídek"
 
-#: games/biblios.rb:1168
+#: games/biblios.rb:1165
 msgid "No bids yet."
 msgstr "Zatím nejsou žádné nabídky."
 
@@ -24865,7 +24865,7 @@ msgstr "Zatím nikdo nic nehlásil."
 msgid "No card has been dealt yet."
 msgstr "Zatím nebyla rozdána žádná karta."
 
-#: games/poker.rb:1612
+#: games/poker.rb:1629
 msgid "No card in position %{number}."
 msgstr "Na pozici %{number} není žádná karta."
 
@@ -24884,7 +24884,7 @@ msgstr ""
 msgid "No cards have been played in this trick"
 msgstr "V tomto zdvihu zatím nebyla zahrána žádná karta"
 
-#: games/tysiac.rb:1637
+#: games/tysiac.rb:1640
 msgid "No cards have been played in this trick."
 msgstr "V tomto zdvihu zatím nebyla zahrána žádná karta."
 
@@ -24912,7 +24912,7 @@ msgstr "Žádné dostupné možnosti"
 msgid "No collection start date is available."
 msgstr ""
 
-#: games/poker.rb:1603
+#: games/poker.rb:1620
 msgid "No community cards are visible."
 msgstr "Nejsou viditelné žádné společné karty."
 
@@ -25194,7 +25194,7 @@ msgstr "Na pole %{field} neútočí žádná figura."
 msgid "No pits."
 msgstr "Žádné jamky."
 
-#: games/biblios.rb:1116
+#: games/biblios.rb:1113
 msgid "No places are available"
 msgstr "Žádná dostupná místa"
 
@@ -25285,7 +25285,7 @@ msgstr "Zatím není sdílený návrh tohoto zápasu."
 msgid "No ship has been placed yet."
 msgstr "Zatím nebyla umístěna žádná loď."
 
-#: games/battleship.rb:679
+#: games/battleship.rb:680
 msgid "No ship you still own fits from %{field}."
 msgstr "Od pole %{field} se nevejde žádná z vašich zbývajících lodí."
 
@@ -25297,7 +25297,7 @@ msgstr "Na této obrazovce nejsou dostupné žádné klávesové zkratky."
 msgid "No shot has been played yet."
 msgstr "Zatím nebyl proveden strk."
 
-#: games/battleship.rb:972
+#: games/battleship.rb:973
 msgid "No shots have been fired."
 msgstr "Zatím nepadl žádný výstřel."
 
@@ -25368,7 +25368,7 @@ msgstr "Vítěz nebyl určen."
 msgid "No words have been played."
 msgstr "Zatím nebyla zahrána žádná slova."
 
-#: games/biblios.rb:782
+#: games/biblios.rb:779
 msgid "Nobody bids and %{card} is discarded."
 msgstr "Nikdo nepřihazuje. Karta %{card} se odhazuje."
 
@@ -26658,7 +26658,7 @@ msgstr "Palifico. Jedničky nezastupují ostatní hodnoty."
 msgid "Paper"
 msgstr "Papír"
 
-#: games/categories.rb:655
+#: games/categories.rb:657
 msgid "Partially correct, 1 point"
 msgstr "Částečně správně, 1 bod"
 
@@ -26733,7 +26733,7 @@ msgstr "Dvojice %{team} nesplnila závazek."
 msgid "Partnership %{team} makes the contract."
 msgstr "Dvojice %{team} splnila závazek."
 
-#: games/belote_support/belote_table.rb:137 games/biblios.rb:1131 games/french_tarot_support/french_tarot_bidding.rb:9 games/mahjong_support/table_presentation.rb:201 games/tysiac.rb:1469 games/tysiac.rb:1615 games/tysiac.rb:472
+#: games/belote_support/belote_table.rb:137 games/biblios.rb:1128 games/french_tarot_support/french_tarot_bidding.rb:9 games/mahjong_support/table_presentation.rb:201 games/tysiac.rb:1472 games/tysiac.rb:1618 games/tysiac.rb:475
 msgid "Pass"
 msgstr "Pas"
 
@@ -26765,7 +26765,7 @@ msgstr "Předej tři karty doleva. Každou vyber Enterem."
 msgid "Pass three cards to the right. Select each with Enter."
 msgstr "Předej tři karty doprava. Každou vyber Enterem."
 
-#: games/biblios.rb:1322
+#: games/biblios.rb:1319
 msgid "Passed: %{players}."
 msgstr "Odstoupili: %{players}."
 
@@ -26846,7 +26846,7 @@ msgstr "Figurky v základně: %{pawns}"
 msgid "Pawns. Waiting for %{player}"
 msgstr "Figurky. Čekání na hráče %{player}"
 
-#: games/biblios.rb:1152
+#: games/biblios.rb:1149
 msgid "Pay %{amount} Gold for %{card}"
 msgstr "Zaplaťte %{amount} zlata za kartu %{card}"
 
@@ -26860,7 +26860,7 @@ msgstr "Zaplaťte poplatky ve výši %{amount}."
 msgid "Pay %{amount} to leave jail"
 msgstr "Zaplatit %{amount} za propuštění z vězení"
 
-#: games/biblios.rb:1150
+#: games/biblios.rb:1147
 msgid "Pay %{count} cards for %{card}"
 msgstr "Zaplatit za %{card}; počet karet: %{count}"
 
@@ -26920,7 +26920,7 @@ msgstr ""
 msgid "Penalty after three consecutive auctions without a bid"
 msgstr "Pokuta po třech aukcích za sebou bez nabídky"
 
-#: games/biblios.rb:85
+#: games/biblios.rb:87
 msgid "Penalty for an unpaid bid"
 msgstr "Postih za nezaplacenou nabídku"
 
@@ -27023,7 +27023,7 @@ msgstr "Kámen vybrán. Vyberte cílové pole."
 msgid "Piece selection cancelled."
 msgstr "Výběr figurky byl zrušen."
 
-#: games/biblios.rb:1228
+#: games/biblios.rb:1225
 msgid "Pigments"
 msgstr "Pigmenty"
 
@@ -27170,7 +27170,7 @@ msgstr "Plánované rozdání"
 msgid "Planned player: %{name}; account: %{account}; team: %{team}; seat: %{seat}"
 msgstr ""
 
-#: games/categories.rb:1351
+#: games/categories.rb:1353
 msgid "Plant"
 msgstr "Rostlina"
 
@@ -27354,7 +27354,7 @@ msgstr "Do stanoveného počtu výher"
 msgid "Play without declaring"
 msgstr "Zahrát bez hlášení"
 
-#: games/tysiac.rb:1488
+#: games/tysiac.rb:1491
 msgid "Play without declaring a marriage"
 msgstr "Zahrát bez hlášky"
 
@@ -27928,7 +27928,7 @@ msgstr ""
 msgid "Pot limit"
 msgstr "Limit podle banku"
 
-#: games/poker.rb:1604
+#: games/poker.rb:1621
 msgid "Pot: %{amount}."
 msgstr "Bank: %{amount}."
 
@@ -28089,7 +28089,7 @@ msgstr "Příprava a zahrání balíčku karet"
 msgid "Preparing question report"
 msgstr "Příprava hlášení otázky"
 
-#: games/categories.rb:1443
+#: games/categories.rb:1445
 msgid "Preparing round %{round}."
 msgstr "Příprava kola %{round}."
 
@@ -28629,7 +28629,7 @@ msgstr ""
 msgid "Public rooms: %{count}"
 msgstr ""
 
-#: games/biblios.rb:1311
+#: games/biblios.rb:1308
 msgid "Public space: %{cards}."
 msgstr "Společná nabídka: %{cards}."
 
@@ -29141,7 +29141,7 @@ msgstr "Zvýšit sázku o %{amount}"
 msgid "Raise by %{minimum} to %{maximum} above the call."
 msgstr "Navýšení nad dorovnání musí být v rozmezí %{minimum} až %{maximum}."
 
-#: games/poker.rb:1625 lib/blackjack_auction.rb:303
+#: games/poker.rb:1642 lib/blackjack_auction.rb:303
 msgid "Raise by %{raise}; total payment %{amount}"
 msgstr "Navýšit o %{raise}; celková platba %{amount}"
 
@@ -30292,11 +30292,11 @@ msgstr "V Reversi lze nově povolit vynechání tahu i tehdy, když je tah možn
 msgid "Reversi is played by two people on an 8 by 8 board. Four discs are already in the centre: two black and two white. The first player is black and starts. Unlike in many board games, captured discs stay on the board and change colour. You want more discs of your colour when the game ends, not necessarily after every move."
 msgstr ""
 
-#: games/categories.rb:638
+#: games/categories.rb:640
 msgid "Review answers"
 msgstr "Hodnocení odpovědí"
 
-#: games/categories.rb:639
+#: games/categories.rb:641
 msgid "Review answers for letter %{letter}"
 msgstr "Zhodnotit odpovědi na písmeno %{letter}"
 
@@ -30830,7 +30830,7 @@ msgstr "Kolo %{round} hod %{dart}"
 msgid "Round %{round} throw %{dart} player %{player}"
 msgstr "Kolo %{round} hod %{dart} hráč %{player}"
 
-#: games/tysiac.rb:709
+#: games/tysiac.rb:712
 msgid "Round %{round} was dealt by %{dealer}. %{player} opens the auction."
 msgstr "Kolo %{round} rozdal hráč %{dealer}. Licitaci zahajuje hráč %{player}."
 
@@ -30925,11 +30925,11 @@ msgstr "Kolo %{round}: skryté kostky jsou připraveny. Palifico: %{palifico}."
 msgid "Round %{round}; category %{category}; question %{position} of %{total}"
 msgstr "Kolo %{round}; kategorie %{category}; otázka %{position} z %{total}"
 
-#: games/quiz_party.rb:1226
+#: games/quiz_party.rb:1221
 msgid "Round %{round}; category %{category}; question %{position} of %{total}; target: %{target} points."
 msgstr "Kolo %{round}; kategorie %{category}; otázka %{position} z %{total}; cíl: %{target} bodů."
 
-#: games/categories.rb:1430
+#: games/categories.rb:1432
 msgid "Round %{round}; completed rounds: %{completed}."
 msgstr "Kolo %{round}; dokončená kola: %{completed}."
 
@@ -31675,7 +31675,7 @@ msgstr "Skóre: %{own} ku %{opponent}."
 msgid "Score: %{score}; accuracy factor: %{accuracy} percent."
 msgstr "Skóre: %{score}; koeficient přesnosti: %{accuracy} procent."
 
-#: games/cat_head_tail.rb:454 games/categories.rb:1426 games/darts.rb:483 games/farkle.rb:764 games/quiz_party.rb:1220 games/spades.rb:619 games/tysiac.rb:1649
+#: games/cat_head_tail.rb:454 games/categories.rb:1428 games/darts.rb:483 games/farkle.rb:764 games/quiz_party.rb:1215 games/spades.rb:619 games/tysiac.rb:1652
 msgid "Scores: %{scores}."
 msgstr "Výsledky: %{scores}."
 
@@ -31751,7 +31751,7 @@ msgstr "Scrabble vyžaduje dva až čtyři lidské hráče."
 msgid "Screen reader commands"
 msgstr ""
 
-#: games/biblios.rb:1257
+#: games/biblios.rb:1254
 msgid "Scriptorium: %{values}."
 msgstr "Skriptorium: %{values}."
 
@@ -31807,7 +31807,7 @@ msgstr "Druhý tucet"
 msgid "Second set."
 msgstr "Druhý set."
 
-#: games/tysiac.rb:400
+#: games/tysiac.rb:403
 msgid "Second talon"
 msgstr "Druhý talon"
 
@@ -32204,7 +32204,7 @@ msgstr "Nastavit pravidla turnaje"
 msgid "Set tournament table limit"
 msgstr ""
 
-#: games/tysiac.rb:202
+#: games/tysiac.rb:205
 msgid "Set-aside cards go to the last trick winner"
 msgstr "Odložené karty získá vítěz posledního zdvihu"
 
@@ -32303,7 +32303,7 @@ msgstr "Společné ovládání místnosti: Tab a Shift+Tab přecházejí mezi po
 msgid "Shared tournaments"
 msgstr "Online turnaje"
 
-#: games/categories.rb:531 games/quiz_party.rb:458
+#: games/categories.rb:531 games/quiz_party.rb:454
 msgid "Shared victory: %{players}, %{points} points."
 msgstr "Společné vítězství: %{players}, %{points} bodů."
 
@@ -32807,7 +32807,11 @@ msgstr "Shift+Z: předchozí hratelný kámen; je-li možný pouze jeden jednozn
 msgid "Shift+Z: select the previous legally playable tile, without playing it."
 msgstr "Shift+Z: vyberte předchozí hratelný kámen, aniž byste ho zahráli."
 
-#: games/battleship.rb:705
+#: games/battleship.rb:672
+msgid "Ship placed from %{bow} to %{stern}. Length: %{size}."
+msgstr "Loď je umístěna od %{bow} do %{stern}. Délka: %{size}."
+
+#: games/battleship.rb:706
 msgid "Ships left: %{sizes}"
 msgstr "Zbývající lodě: %{sizes}"
 
@@ -32978,6 +32982,10 @@ msgstr "Jednotlivá čísla"
 #: games/axel_pong.rb:97
 msgid "Single requires exactly two players."
 msgstr "Dvouhra vyžaduje přesně dva hráče."
+
+#: games/battleship.rb:670
+msgid "Single-mast ship placed at %{field}."
+msgstr "Jednostěžňová loď je na poli %{field}."
 
 msgid "Sirkeci Railway Station"
 msgstr "Železniční stanice Sirkeci"
@@ -33254,7 +33262,7 @@ msgid ""
 "The summary displays your final score and accuracy percentage."
 msgstr ""
 
-#: games/categories.rb:1358
+#: games/categories.rb:1360
 msgid "Song"
 msgstr "Píseň"
 
@@ -33587,7 +33595,7 @@ msgid ""
 "The final option is a music volume slider ranging from 0 to 100 percent."
 msgstr ""
 
-#: games/categories.rb:1355
+#: games/categories.rb:1357
 msgid "Sport"
 msgstr "Sport"
 
@@ -33889,7 +33897,7 @@ msgstr ""
 msgid "Statistics unavailable"
 msgstr ""
 
-#: games/tysiac.rb:1662
+#: games/tysiac.rb:1665
 msgid "Statistics: %{statistics}."
 msgstr "Statistiky: %{statistics}."
 
@@ -34103,7 +34111,7 @@ msgstr "Železniční stanice Surat"
 msgid "Surface %{id}"
 msgstr ""
 
-#: games/categories.rb:1353
+#: games/categories.rb:1355
 msgid "Surname"
 msgstr "Příjmení"
 
@@ -34115,7 +34123,7 @@ msgstr "Vzdát se"
 msgid "Surrender Word Tower"
 msgstr "Vzdát hru Věž slov"
 
-#: games/tysiac.rb:1602 games/tysiac.rb:476
+#: games/tysiac.rb:1605 games/tysiac.rb:479
 msgid "Surrender the deal"
 msgstr "Vzdát rozdání"
 
@@ -34438,7 +34446,7 @@ msgstr "Vezmi soupeři jednu náhodnou kartu."
 msgid "Take breaks. If you start losing concentration or feel discomfort in your hands, stop practicing and rest."
 msgstr ""
 
-#: games/biblios.rb:1121
+#: games/biblios.rb:1118
 msgid "Take one card from the public space"
 msgstr "Vzít jednu kartu ze společné nabídky"
 
@@ -34508,7 +34516,7 @@ msgstr ""
 msgid "Talon"
 msgstr "Talón"
 
-#: games/tysiac.rb:82
+#: games/tysiac.rb:85
 msgid "Talons: %{size}"
 msgstr ""
 
@@ -34536,7 +34544,7 @@ msgstr "Okraj terče"
 msgid "Target pocket"
 msgstr "Cílová kapsa"
 
-#: games/categories.rb:232 games/mille_bornes.rb:84 games/quiz_party.rb:139 games/tysiac.rb:206
+#: games/categories.rb:232 games/mille_bornes.rb:84 games/quiz_party.rb:139 games/tysiac.rb:209
 msgid "Target score"
 msgstr "Cílové skóre"
 
@@ -34603,7 +34611,7 @@ msgstr "Tým %{team}: požadovaný počet hráčů je přesně %{count}; aktuál
 msgid "Team %{team} wins Taboo."
 msgstr "Tým %{team} vyhrává Taboo."
 
-#: games/mille_bornes/presentation.rb:259 games/tysiac.rb:1592 lib/axel_pong/score_text.rb:13
+#: games/mille_bornes/presentation.rb:259 games/tysiac.rb:1595 lib/axel_pong/score_text.rb:13
 msgid "Team %{team}: %{players}"
 msgstr "Tým %{team}: %{players}"
 
@@ -34882,7 +34890,7 @@ msgstr "Osmička byla potopena nesprávně."
 msgid "The Auction phase"
 msgstr ""
 
-#: games/biblios.rb:1316
+#: games/biblios.rb:1313
 msgid "The Auction pile holds %{count} cards."
 msgstr "Počet karet v aukčním balíčku: %{count}."
 
@@ -34928,7 +34936,7 @@ msgstr ""
 msgid "The Gift phase"
 msgstr ""
 
-#: games/biblios.rb:727
+#: games/biblios.rb:724
 msgid "The Gift phase is over and the Auction phase begins."
 msgstr "Fáze darů skončila a začíná fáze aukcí."
 
@@ -35070,7 +35078,7 @@ msgstr ""
 msgid "The aiming sound moves left and right in stereo. Its pitch and volume describe distance from the centre: it becomes higher and stronger as you get closer, and lower and softer as you move away. This relationship is the same in every direction."
 msgstr ""
 
-#: games/categories.rb:1409 games/quiz_party.rb:1193 games/quiz_party.rb:1207
+#: games/categories.rb:1411 games/quiz_party.rb:1188 games/quiz_party.rb:1202
 msgid "The answer time has ended."
 msgstr "Čas na odpovědi vypršel."
 
@@ -35113,7 +35121,7 @@ msgstr ""
 msgid "The auction ends when three players pass in a row after a bid. The last bid becomes the contract. If all four players pass at the start, nobody scores and the cards are dealt again by the next dealer."
 msgstr ""
 
-#: games/tysiac.rb:1685
+#: games/tysiac.rb:1688
 msgid "The auction has not started."
 msgstr "Licitace ještě nezačala."
 
@@ -35155,11 +35163,11 @@ msgstr ""
 msgid "The battle limit was reached."
 msgstr ""
 
-#: games/biblios.rb:321
+#: games/biblios.rb:318
 msgid "The bid must be higher than the current one and within your reach."
 msgstr "Nabídka musí být vyšší než aktuální a musíte si ji moci dovolit."
 
-#: games/biblios.rb:330
+#: games/biblios.rb:327
 msgid "The bid must be higher than the current one."
 msgstr "Nabídka musí být vyšší než aktuální nabídka."
 
@@ -35251,7 +35259,7 @@ msgstr[2] "Vlastník karty vezme této kachně %{count} pírek."
 msgid "The cards are allocated one at a time, so you must decide where each card goes before the next is drawn. You must allocate precisely 1 card to the space in front of yourself and precisely 1 card to the Auction pile. The remaining cards go to the public space, which therefore always holds one card fewer than the number of players."
 msgstr ""
 
-#: games/biblios.rb:508
+#: games/biblios.rb:505
 msgid "The cards are dealt and the Gift phase begins."
 msgstr "Karty jsou rozdány a začíná fáze darů."
 
@@ -35262,7 +35270,7 @@ msgstr ""
 msgid "The categories are country, city, name, animal, plant and thing. Their labels follow each player's interface language, while the selected answer language determines the letters used in the match."
 msgstr ""
 
-#: games/quiz_party.rb:1250
+#: games/quiz_party.rb:1245
 msgid "The categories for the next round are being drawn."
 msgstr "Losují se kategorie pro další kolo."
 
@@ -35629,7 +35637,7 @@ msgstr "Závěrečná koule byla potopena nesprávně."
 msgid "The final bidder takes the publicly revealed talon, then gives one card to each opponent. The bidder may keep the winning contract or raise it, in steps of 5, up to 400. The bidder leads the first trick; every later trick is led by the winner of the previous one."
 msgstr ""
 
-#: games/categories.rb:1435
+#: games/categories.rb:1437
 msgid "The final cycle ends after round %{round}."
 msgstr "Závěrečný cyklus skončí po kole %{round}."
 
@@ -35753,7 +35761,7 @@ msgstr "Figury prvního hráče jsou dole."
 msgid "The first playing window has a nonexistent, ambiguous or unsupported start in the computer's system time zone. Correct the draft or choose a specific date and time."
 msgstr ""
 
-#: games/categories.rb:1380 games/categories.rb:1395 games/quiz_party.rb:1224
+#: games/categories.rb:1382 games/categories.rb:1397 games/quiz_party.rb:1219
 msgid "The first round is being prepared."
 msgstr "Připravuje se první kolo."
 
@@ -35800,7 +35808,7 @@ msgstr ""
 msgid "The first word must cover H8."
 msgstr "První slovo musí procházet polem H8."
 
-#: games/battleship.rb:703
+#: games/battleship.rb:704
 msgid "The fleet is ready."
 msgstr "Flotila je připravena."
 
@@ -35878,7 +35886,7 @@ msgstr "O první místo se dělí: %{players}."
 msgid "The game ended in a draw."
 msgstr "Hra skončila remízou."
 
-#: games/categories.rb:963
+#: games/categories.rb:965
 msgid "The game ended with a shared victory: %{players}."
 msgstr "Hra skončila společným vítězstvím: %{players}."
 
@@ -36204,15 +36212,15 @@ msgstr "Umístění poslední lodi bylo vráceno zpět."
 msgid "The last tiles and the final score"
 msgstr ""
 
-#: games/categories.rb:942
+#: games/categories.rb:944
 msgid "The lead is tied. A tie-break will be played only by %{players}; the judge will be selected from the other participants."
 msgstr "Na prvním místě je remíza. Rozhodujícího kola se zúčastní pouze tito hráči: %{players}; rozhodčí bude vybrán z ostatních účastníků."
 
-#: games/categories.rb:940
+#: games/categories.rb:942
 msgid "The lead is tied. Another complete judge cycle will be played."
 msgstr "Na prvním místě je remíza. Odehraje se další úplný cyklus rozhodčích."
 
-#: games/quiz_party.rb:808
+#: games/quiz_party.rb:803
 msgid "The lead is tied. Another round will be played: %{players}."
 msgstr "Na prvním místě je remíza. Odehraje se další kolo: %{players}."
 
@@ -36412,7 +36420,7 @@ msgstr ""
 msgid "The new General knowledge set has 11 broad categories: Geography, History, Culture, Literature, Science, Nature, Religion, Sport, Language, Society and Everyday life. Each contains several hundred questions or more. Other languages and the Witcher sets are unchanged."
 msgstr ""
 
-#: games/quiz_party.rb:1248
+#: games/quiz_party.rb:1243
 msgid "The next question is being prepared."
 msgstr "Připravuje se další otázka."
 
@@ -36739,11 +36747,11 @@ msgstr "Tento návrh již není dostupný."
 msgid "The proposal was declined. The match remains pending."
 msgstr "Návrh byl odmítnut. Zápas stále čeká na odehrání."
 
-#: games/biblios.rb:1121
+#: games/biblios.rb:1118
 msgid "The public space is empty"
 msgstr "Společná nabídka je prázdná"
 
-#: games/biblios.rb:1309
+#: games/biblios.rb:1306
 msgid "The public space is empty."
 msgstr "Společná nabídka je prázdná."
 
@@ -37392,7 +37400,7 @@ msgstr ""
 msgid "The takers must reach their bid and outscore the defenders. On success, each side records its trick points; otherwise, including a tie, the defenders receive 162 and the takers zero. Add any sweep and belote bonuses, then apply the double or redouble multiplier to both sides."
 msgstr "Útočníci musí dosáhnout závazku a překonat obránce. Při úspěchu zapisují obě strany své zdvihové body; jinak, i při remíze, dostanou obránci 162 a útočníci nulu. Přidají se bonusy za všechny zdvihy a belote a poté se oběma stranám použije násobitel kontry či rekontry."
 
-#: games/tysiac.rb:798
+#: games/tysiac.rb:801
 msgid "The talon is %{cards}."
 msgstr "Talon: %{cards}."
 
@@ -37418,7 +37426,7 @@ msgstr ""
 msgid "The target score must be at least %{minimum} points."
 msgstr "Cílový počet bodů musí být alespoň %{minimum}."
 
-#: games/tysiac.rb:216
+#: games/tysiac.rb:219
 msgid "The target score must be at least 200 and divisible by 5."
 msgstr "Cílové skóre musí být alespoň 200 a dělitelné 5."
 
@@ -37430,11 +37438,11 @@ msgstr "Cílové skóre musí být mezi 10 a 1000 body."
 msgid "The target score must be between 100 and 100000."
 msgstr "Cílové skóre musí být od 100 do 100000."
 
-#: games/quiz_party.rb:799
+#: games/quiz_party.rb:794
 msgid "The target score was reached."
 msgstr "Bylo dosaženo cílového počtu bodů."
 
-#: games/categories.rb:927
+#: games/categories.rb:929
 msgid "The target score was reached. The final judge cycle has begun."
 msgstr "Bylo dosaženo cílového skóre. Začal závěrečný cyklus rozhodčích."
 
@@ -37768,7 +37776,7 @@ msgstr "Zatím nejsou žádné pozvánky."
 msgid "There are no melds on the table."
 msgstr "Na stole nejsou žádné kombinace."
 
-#: games/categories.rb:659
+#: games/categories.rb:661
 msgid "There are no non-empty answers to review"
 msgstr "Nejsou žádné neprázdné odpovědi k hodnocení"
 
@@ -37859,7 +37867,7 @@ msgstr[2] "Aktuální počet uživatelů u stolu: %{current}."
 msgid "There is no active turn."
 msgstr "Právě není nikdo na tahu."
 
-#: games/biblios.rb:1315 games/cash_auction/presentation.rb:139
+#: games/biblios.rb:1312 games/cash_auction/presentation.rb:139
 msgid "There is no auction in progress."
 msgstr "Právě neprobíhá žádná aukce."
 
@@ -37867,18 +37875,18 @@ msgstr "Právě neprobíhá žádná aukce."
 msgid "There is no bid yet."
 msgstr "Zatím není nabídka."
 
-#: games/uno.rb:1405 games/uno.rb:1414
+#: games/uno.rb:1408 games/uno.rb:1417
 msgid "There is no card on the discard pile."
 msgstr "V odhazovacím balíčku není žádná karta."
 
 msgid "There is no computer to remove."
 msgstr "Není zde žádný počítačový hráč k odebrání."
 
-#: games/bridge/presentation.rb:629 games/tysiac.rb:1679
+#: games/bridge/presentation.rb:629 games/tysiac.rb:1682
 msgid "There is no contract yet."
 msgstr "Zatím není žádný závazek."
 
-#: games/uno.rb:1423
+#: games/uno.rb:1426
 msgid "There is no current colour."
 msgstr "Není určena aktuální barva."
 
@@ -37893,7 +37901,7 @@ msgstr "Kostka s číslem %{number} neexistuje."
 msgid "There is no discard pile in this variant."
 msgstr "V této variantě není odhazovací balíček."
 
-#: games/uno.rb:1459
+#: games/uno.rb:1462
 msgid "There is no draw obligation."
 msgstr "Není povinnost dobírat karty."
 
@@ -37930,14 +37938,14 @@ msgstr "Na tomto poli není žádná figura, kterou lze vybrat."
 msgid "There is no separate inactivity timer here, because the music itself sets the time limit for each word."
 msgstr ""
 
-#: games/categories.rb:1408
+#: games/categories.rb:1410
 msgid "There is no time limit in this game."
 msgstr "V této hře není časový limit."
 
 msgid "There is no trump at the beginning of a deal. When leading a trick after the first trick, a player who still holds the king and queen of one suit may play either card and declare the marriage. That suit immediately becomes trump and the player receives 100 points for hearts, 80 for diamonds, 60 for clubs or 40 for spades."
 msgstr ""
 
-#: games/tysiac.rb:494
+#: games/tysiac.rb:497
 msgid "There is no trump suit."
 msgstr "Není určena žádná trumfová barva."
 
@@ -38013,7 +38021,7 @@ msgstr "Těžkopádná kostka"
 msgid "Thick reeds shelter you from the wind."
 msgstr "Husté rákosí tě chrání před větrem."
 
-#: games/categories.rb:1352
+#: games/categories.rb:1354
 msgid "Thing"
 msgstr "Věc"
 
@@ -38108,7 +38116,7 @@ msgstr "Třetí Miss z obnovené volné pozice: prohraný frame."
 msgid "Third set."
 msgstr "Třetí set."
 
-#: games/tysiac.rb:219
+#: games/tysiac.rb:222
 msgid "This 1000 card game variant requires exactly %{count} players."
 msgstr "Požadovaný počet hráčů pro tuto variantu hry Tisíc je přesně %{count}."
 
@@ -38204,7 +38212,7 @@ msgstr "Tato výměna karet není dostupná."
 msgid "This card is not in the hand that is to play."
 msgstr "Tato karta není v listu, který je na řadě."
 
-#: games/dealt_card_game.rb:96 games/makao.rb:434 games/ninety_nine.rb:351 games/spades.rb:533 games/three_five_eight.rb:414 games/tysiac.rb:516
+#: games/dealt_card_game.rb:96 games/makao.rb:434 games/ninety_nine.rb:351 games/spades.rb:533 games/three_five_eight.rb:414 games/tysiac.rb:519
 msgid "This card is not in your hand."
 msgstr "Tuto kartu nemáte v ruce."
 
@@ -38408,7 +38416,7 @@ msgstr ""
 msgid "This map is too complex for online play. Its compressed data must not exceed %{bytes} bytes."
 msgstr ""
 
-#: games/tysiac.rb:520
+#: games/tysiac.rb:523
 msgid "This marriage cannot be declared now."
 msgstr "Tuto hlášku nyní nelze ohlásit."
 
@@ -38749,7 +38757,7 @@ msgstr "Toto slovo už ve společném slovníku je."
 msgid "This works horizontally, vertically and diagonally. If your move encloses discs in several directions, all those discs turn at once. You do not choose which lines to capture. An empty square interrupts a line, and the newly turned discs do not trigger a second chain of captures elsewhere."
 msgstr ""
 
-#: games/biblios.rb:332
+#: games/biblios.rb:329
 msgid "Those cards do not pay the bid, or one of them is not needed."
 msgstr "Tyto karty nepokrývají nabídnutou částku nebo je některá z nich nadbytečná."
 
@@ -38810,7 +38818,7 @@ msgstr ""
 msgid "Three of your marks in an unbroken row, column or diagonal win immediately. If all nine fields are filled without a winning line, the result is a draw. There are no optional board sizes or rule variants. Either seat may be occupied by a computer."
 msgstr ""
 
-#: games/tysiac.rb:193
+#: games/tysiac.rb:196
 msgid "Three players"
 msgstr "Tři hráči"
 
@@ -38952,7 +38960,7 @@ msgstr "Čas na jednu odpověď v sekundách"
 msgid "Time for one dart"
 msgstr "Čas na jednu šipku"
 
-#: games/categories.rb:430 games/monopoly/presentation.rb:138 games/quiz_party.rb:297 lib/billiards/match_presentation.rb:75
+#: games/categories.rb:430 games/monopoly/presentation.rb:138 games/quiz_party.rb:295 lib/billiards/match_presentation.rb:75
 msgid "Time is up."
 msgstr "Čas vypršel."
 
@@ -39009,7 +39017,7 @@ msgstr "Zatím neurčeno"
 msgid "To be played"
 msgstr "Čeká na odehrání"
 
-#: games/poker.rb:1601
+#: games/poker.rb:1618
 msgid "To call: %{amount}."
 msgstr "K dorovnání: %{amount}."
 
@@ -39593,7 +39601,7 @@ msgstr "Zdvihy: %{tricks}."
 msgid "Trump %{rank}"
 msgstr "Trumf %{rank}"
 
-#: games/tysiac.rb:494
+#: games/tysiac.rb:497
 msgid "Trump: %{suit}."
 msgstr "Trumf: %{suit}."
 
@@ -39797,7 +39805,7 @@ msgstr ""
 msgid "Two people play. Move all your checkers towards your home, points 1 to 6, then bear them off before your opponent. Each player numbers the board in their own direction: your point 24 is your opponent’s point 1. The opening roll gives each player one die. Reroll a tie; the higher die starts and uses both values. After that, roll two dice each turn. Doubles give four moves of the same value."
 msgstr ""
 
-#: games/tysiac.rb:194
+#: games/tysiac.rb:197
 msgid "Two players"
 msgstr "Dva hráči"
 
@@ -39846,7 +39854,7 @@ msgstr ""
 msgid "Two teams"
 msgstr "Dva týmy"
 
-#: games/tysiac.rb:196
+#: games/tysiac.rb:199
 msgid "Two teams of two"
 msgstr ""
 
@@ -40286,7 +40294,7 @@ msgstr ""
 msgid "Unique, 10 points"
 msgstr "Jedinečná, 10 bodů"
 
-#: games/categories.rb:654
+#: games/categories.rb:656
 msgid "Unique, 2 points"
 msgstr "Jedinečná, 2 body"
 
@@ -40918,7 +40926,7 @@ msgstr ""
 msgid "Victim was already dead"
 msgstr ""
 
-#: games/biblios.rb:1330
+#: games/biblios.rb:1327
 msgid "Victory Points: %{values}."
 msgstr "Vítězné body: %{values}."
 
@@ -41125,7 +41133,7 @@ msgstr "Čeká se, až %{owner} spustí hru"
 msgid "Waiting for %{owner} to start a game."
 msgstr "Čekání, až %{owner} zahájí hru."
 
-#: games/makao.rb:342 games/poker.rb:430 games/uno.rb:1472 lib/tournaments/partner_choice.rb:42
+#: games/makao.rb:342 games/poker.rb:430 games/uno.rb:1475 lib/tournaments/partner_choice.rb:42
 msgid "Waiting for %{player}"
 msgstr "Čekání na hráče %{player}"
 
@@ -41236,7 +41244,7 @@ msgstr "Čeká se na odpovědi: %{players}."
 msgid "Waiting for submitted answers to be revealed."
 msgstr "Čekání na odhalení odeslaných odpovědí."
 
-#: games/biblios.rb:237 games/war.rb:138
+#: games/biblios.rb:234 games/war.rb:138
 msgid "Waiting for the cards to be dealt"
 msgstr "Čekání na rozdání karet"
 
@@ -41304,11 +41312,11 @@ msgstr "Čekání na další podání."
 msgid "Waiting for the other fleet"
 msgstr "Čekání na flotilu soupeře"
 
-#: games/battleship.rb:938
+#: games/battleship.rb:939
 msgid "Waiting for the other player"
 msgstr "Čekání na druhého hráče"
 
-#: games/biblios.rb:1089
+#: games/biblios.rb:1086
 msgid "Waiting for the other players"
 msgstr "Čekání na ostatní hráče"
 
@@ -41316,11 +41324,11 @@ msgstr "Čekání na ostatní hráče"
 msgid "Waiting for the other players or the next round."
 msgstr "Čeká se na ostatní hráče nebo další kolo."
 
-#: games/hearts_support/hearts_table.rb:49 games/uno.rb:1451
+#: games/hearts_support/hearts_table.rb:49 games/uno.rb:1454
 msgid "Waiting for the other players."
 msgstr "Čekání na ostatní hráče."
 
-#: games/quiz_party.rb:1243
+#: games/quiz_party.rb:1238
 msgid "Waiting for the players to answer."
 msgstr "Čeká se na odpovědi hráčů."
 
@@ -42398,11 +42406,11 @@ msgstr ""
 msgid "You already accepted another match. Cancel that invitation or finish the match first."
 msgstr "Už jste přijali jiný zápas. Nejdříve zrušte jeho pozvánku nebo zápas dohrajte."
 
-#: games/quiz_party.rb:777
+#: games/quiz_party.rb:772
 msgid "You answered correctly."
 msgstr "Odpověděli jste správně."
 
-#: games/quiz_party.rb:777
+#: games/quiz_party.rb:772
 msgid "You answered incorrectly."
 msgstr "Odpověděli jste nesprávně."
 
@@ -42703,7 +42711,7 @@ msgstr ""
 msgid "You can use the appropriate shortcut to have the word read aloud or spelled out. The timer pauses while the screen reader is speaking, and once it finishes, you get a full five seconds again."
 msgstr ""
 
-#: games/biblios.rb:1134
+#: games/biblios.rb:1131
 msgid "You cannot bid"
 msgstr "Nemůžete přihazovat"
 
@@ -42771,7 +42779,7 @@ msgstr "V prvním zdvihu nemůžeš zahrát trestnou kartu, pokud máš kartu be
 msgid "You cannot request a redeal now."
 msgstr "Teď nemůžete požádat o nové rozdání."
 
-#: games/tysiac.rb:522
+#: games/tysiac.rb:525
 msgid "You cannot surrender this deal now."
 msgstr "Toto rozdání nyní nemůžete vzdát."
 
@@ -42811,7 +42819,7 @@ msgstr "Na první nabídku nemáš dost bodů (minimum: %{minimum})."
 msgid "You do not have enough points to beat the highest bid."
 msgstr "Nemáš dost bodů na překonání nejvyšší nabídky."
 
-#: games/biblios.rb:1179
+#: games/biblios.rb:1176
 msgid "You draw %{card}."
 msgstr "Dobíráte kartu %{card}."
 
@@ -42819,11 +42827,11 @@ msgstr "Dobíráte kartu %{card}."
 msgid "You earn two points for each of these row totals you reach: 52 in Fours, 65 in Fives, 78 in Sixes and 100 in Chance. Four straights earn four points, four full houses earn three and each Balut earns two. Add up all entries. Below 300, subtract two points. At 300–349, subtract one. At 350–399, make no adjustment. Starting at 400, add one point for each 50 above 350, up to six at 650. The highest final score wins. The maximum is 29 points."
 msgstr ""
 
-#: games/battleship.rb:981
+#: games/battleship.rb:982
 msgid "You fired %{shots} shots, %{hits} of them hits, and sank %{sunk} ships."
 msgstr "Počet vašich výstřelů: %{shots}, z toho zásahů: %{hits}, potopených lodí: %{sunk}."
 
-#: games/tysiac.rb:1523
+#: games/tysiac.rb:1526
 msgid "You gave %{card} to %{player}."
 msgstr "Předali jste kartu %{card} hráči %{player}."
 
@@ -42891,7 +42899,7 @@ msgstr "Již jste využili všechny tři hody."
 msgid "You have chosen your card."
 msgstr ""
 
-#: games/poker.rb:1605
+#: games/poker.rb:1622
 msgid "You have invested %{amount} in this hand."
 msgstr "V tomto rozdání jste vsadili %{amount}."
 
@@ -42899,7 +42907,7 @@ msgstr "V tomto rozdání jste vsadili %{amount}."
 msgid "You have no %{piece}."
 msgstr "Nemáte žádnou figuru typu %{piece}."
 
-#: games/biblios.rb:1303
+#: games/biblios.rb:1300
 msgid "You have no Gold."
 msgstr "Nemáte žádné zlato."
 
@@ -42919,7 +42927,7 @@ msgstr "Momentálně nemáte žádné budovy, které by bylo možné prodat."
 msgid "You have no card power in this trick."
 msgstr ""
 
-#: games/biblios.rb:1277 games/poker.rb:1119 games/poker.rb:1602 games/poker.rb:1607
+#: games/biblios.rb:1274 games/poker.rb:1119 games/poker.rb:1619 games/poker.rb:1624
 msgid "You have no cards."
 msgstr "Nemáte žádné karty."
 
@@ -42975,7 +42983,7 @@ msgstr "Žádnou loď této délky už nemáte."
 msgid "You have no tournaments in this view."
 msgstr "V tomto zobrazení nemáte žádné turnaje."
 
-#: games/battleship.rb:989
+#: games/battleship.rb:990
 msgid "You have not fired yet"
 msgstr "Zatím jste nevystřelili"
 
@@ -42983,7 +42991,7 @@ msgstr "Zatím jste nevystřelili"
 msgid "You have not reached the minimum score required to bank this turn."
 msgstr "Vaše skóre ještě nedosahuje minima potřebného k uložení bodů z tohoto tahu."
 
-#: games/biblios.rb:1143
+#: games/biblios.rb:1140
 msgid "You have nothing to pay with"
 msgstr "Nemáte čím zaplatit"
 
@@ -43022,7 +43030,7 @@ msgstr "Nyní jste v místnosti hráče %{player}."
 msgid "You keep %{kept} and reroll %{rerolled}."
 msgstr "Ponecháváte %{kept} a znovu házíte %{rerolled}."
 
-#: games/biblios.rb:347
+#: games/biblios.rb:344
 msgid "You lose %{cards}."
 msgstr "Ztrácíš: %{cards}."
 
@@ -43111,7 +43119,7 @@ msgstr "Musíte uzavřít dvojitý kámen %{number} na mexickém vlaku."
 msgid "You must follow %{suit}."
 msgstr "Musíte přiznat barvu %{suit}."
 
-#: games/french_tarot_support/french_tarot_table.rb:192 games/tysiac.rb:518
+#: games/french_tarot_support/french_tarot_table.rb:192 games/tysiac.rb:521
 msgid "You must follow suit or play a trump when required."
 msgstr "Musíte přiznat barvu, nebo pokud to pravidla vyžadují, zahrát trumf."
 
@@ -43190,7 +43198,7 @@ msgstr "Platíš velký blind: %{amount}."
 msgid "You pay the small blind: %{amount}."
 msgstr "Platíš malý blind: %{amount}."
 
-#: games/biblios.rb:353
+#: games/biblios.rb:350
 msgid "You pick up %{card}."
 msgstr "Berete si kartu %{card}."
 
@@ -43204,7 +43212,7 @@ msgstr ""
 msgid "You play the part of an abbot at the head of a monastery, seeking to amass the most illustrious library. The goal is to earn the most Victory Points by having a higher score in a category than anyone else."
 msgstr ""
 
-#: games/biblios.rb:349
+#: games/biblios.rb:346
 msgid "You receive %{card}."
 msgstr "Získáváš: %{card}."
 
@@ -43227,7 +43235,7 @@ msgstr ""
 msgid "You rolled %{value}. Choose a pawn to move"
 msgstr "Váš hod: %{value}. Vyberte figurku, kterou chcete posunout"
 
-#: games/tysiac.rb:571
+#: games/tysiac.rb:574
 msgid "You set aside %{card}."
 msgstr "Odložili jste: %{card}."
 
@@ -43235,7 +43243,7 @@ msgstr "Odložili jste: %{card}."
 msgid "You sit %{seat}; your partner is %{partner}."
 msgstr "Tvé místo: %{seat}; partner: %{partner}."
 
-#: games/tysiac.rb:1517 games/tysiac.rb:1630
+#: games/tysiac.rb:1520 games/tysiac.rb:1633
 msgid "You sit out this deal."
 msgstr ""
 
@@ -43521,7 +43529,7 @@ msgstr "Vašich prvních šest karet; čeká se na závazek"
 msgid "Your fleet could not be sealed on this computer. Try again."
 msgstr "Vaši flotilu se nepodařilo závazně uložit na tomto počítači. Zkuste to znovu."
 
-#: games/battleship.rb:961
+#: games/battleship.rb:962
 msgid "Your fleet: %{left} of %{total} squares afloat."
 msgstr "Vaše flotila: nad vodou zbývá %{left} z %{total} polí."
 
@@ -43547,7 +43555,7 @@ msgstr ""
 msgid "Your group: %{group}."
 msgstr "Vaše skupina: %{group}."
 
-#: games/bridge/presentation.rb:357 games/card_game.rb:86 games/dealt_card_game.rb:122 games/makao.rb:342 games/mille_bornes/presentation.rb:34 games/ninety_nine.rb:312 games/rummy_ui.rb:60 games/spades.rb:861 games/three_five_eight.rb:1025 games/three_five_eight.rb:1027 games/three_five_eight.rb:1029 games/three_five_eight_variants.rb:246 games/three_five_eight_variants.rb:251 games/tysiac.rb:1518 games/uno.rb:474
+#: games/bridge/presentation.rb:357 games/card_game.rb:86 games/dealt_card_game.rb:122 games/makao.rb:342 games/mille_bornes/presentation.rb:34 games/ninety_nine.rb:312 games/rummy_ui.rb:60 games/spades.rb:861 games/three_five_eight.rb:1025 games/three_five_eight.rb:1027 games/three_five_eight.rb:1029 games/three_five_eight_variants.rb:246 games/three_five_eight_variants.rb:251 games/tysiac.rb:1521 games/uno.rb:474
 msgid "Your hand"
 msgstr "Vaše karty"
 
@@ -43559,7 +43567,7 @@ msgstr "Tvoje ruka %{hand} z %{count}: %{total}"
 msgid "Your hand and your partner"
 msgstr "Karty a partner"
 
-#: games/blackjack.rb:302 games/card_game.rb:106 games/dealt_card_game.rb:124 games/dealt_card_game.rb:141 games/duck_racing_support/presentation.rb:211 games/makao.rb:344 games/mille_bornes/presentation.rb:35 games/ninety_nine.rb:315 games/rummy_ui.rb:61 games/scientific_war.rb:798 games/spades.rb:864 games/three_five_eight.rb:398 games/tile_game.rb:152 games/tysiac.rb:419 games/uno.rb:475 lib/game_surfaces/packet_cards.rb:56
+#: games/blackjack.rb:302 games/card_game.rb:106 games/dealt_card_game.rb:124 games/dealt_card_game.rb:141 games/duck_racing_support/presentation.rb:211 games/makao.rb:344 games/mille_bornes/presentation.rb:35 games/ninety_nine.rb:315 games/rummy_ui.rb:61 games/scientific_war.rb:798 games/spades.rb:864 games/three_five_eight.rb:398 games/tile_game.rb:152 games/tysiac.rb:422 games/uno.rb:475 lib/game_surfaces/packet_cards.rb:56
 msgid "Your hand is empty"
 msgstr "Ruka je prázdná"
 
@@ -43570,7 +43578,7 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-#: games/bridge/presentation.rb:567 games/makao.rb:989 games/mille_bornes/presentation.rb:76 games/ninety_nine.rb:880 games/spades.rb:935 games/three_five_eight.rb:1035 games/tysiac.rb:1632
+#: games/bridge/presentation.rb:567 games/makao.rb:989 games/mille_bornes/presentation.rb:76 games/ninety_nine.rb:880 games/spades.rb:935 games/three_five_eight.rb:1035 games/tysiac.rb:1635
 msgid "Your hand is empty."
 msgstr "Ruka je prázdná."
 
@@ -43594,7 +43602,7 @@ msgstr "Vaše karty, figurové body: %{points}"
 msgid "Your hand, starting high card points: %{points}"
 msgstr "Vaše karty, figurové body na začátku rozdání: %{points}"
 
-#: games/base/shortcuts.rb:88 games/dealt_card_game.rb:141 games/mille_bornes/presentation.rb:76 games/ninety_nine.rb:882 games/spades.rb:937 games/three_five_eight.rb:1036 games/tysiac.rb:1633
+#: games/base/shortcuts.rb:88 games/dealt_card_game.rb:141 games/mille_bornes/presentation.rb:76 games/ninety_nine.rb:882 games/spades.rb:937 games/three_five_eight.rb:1036 games/tysiac.rb:1636
 msgid "Your hand: %{cards}."
 msgstr "Vaše karty: %{cards}."
 
@@ -43633,19 +43641,19 @@ msgstr "Váš majetek"
 msgid "Your investment matures: collect 150."
 msgstr "Vaše investice dosáhla splatnosti: získejte 150."
 
-#: games/biblios.rb:304
+#: games/biblios.rb:301
 msgid "Your library"
 msgstr "Vaše knihovna"
 
-#: games/biblios.rb:1285
+#: games/biblios.rb:1282
 msgid "Your library holds no category cards."
 msgstr "Ve vaší knihovně nejsou žádné karty kategorií."
 
-#: games/biblios.rb:1293
+#: games/biblios.rb:1290
 msgid "Your library is empty"
 msgstr "Vaše knihovna je prázdná"
 
-#: games/biblios.rb:1287
+#: games/biblios.rb:1284
 msgid "Your library: %{values}."
 msgstr "Vaše knihovna: %{values}."
 
@@ -43812,7 +43820,7 @@ msgstr "Vaše lodě byly rozmístěny automaticky."
 msgid "Your shots"
 msgstr "Vaše výstřely"
 
-#: games/poker.rb:1599
+#: games/poker.rb:1616
 msgid "Your stack: %{chips}."
 msgstr "Vaše žetony: %{chips}."
 
@@ -44013,27 +44021,27 @@ msgstr ""
 msgid "^: keep one selected die showing 6."
 msgstr "^: ponechte jednu vybranou kostku s hodnotou 6."
 
-#: games/biblios.rb:1246
+#: games/biblios.rb:1243
 msgid "a Church card lowering one die"
 msgstr "církevní karta snižující hodnotu jedné kostky"
 
-#: games/biblios.rb:1248
+#: games/biblios.rb:1245
 msgid "a Church card lowering two dice"
 msgstr "církevní karta snižující hodnotu dvou kostek"
 
-#: games/biblios.rb:1249
+#: games/biblios.rb:1246
 msgid "a Church card moving one die either way"
 msgstr "církevní karta zvyšující nebo snižující hodnotu jedné kostky"
 
-#: games/biblios.rb:1245
+#: games/biblios.rb:1242
 msgid "a Church card raising one die"
 msgstr "církevní karta zvyšující hodnotu jedné kostky"
 
-#: games/biblios.rb:1247
+#: games/biblios.rb:1244
 msgid "a Church card raising two dice"
 msgstr "církevní karta zvyšující hodnotu dvou kostek"
 
-#: games/biblios.rb:1234
+#: games/biblios.rb:1231
 msgid "a card"
 msgstr "karta"
 
@@ -44068,11 +44076,11 @@ msgstr "nula"
 msgid "answer revealed"
 msgstr "odpověď odhalena"
 
-#: games/quiz_party.rb:311
+#: games/quiz_party.rb:309
 msgid "answered"
 msgstr "odpověděl"
 
-#: games/categories.rb:1454 games/quiz_party.rb:311
+#: games/categories.rb:1456 games/quiz_party.rb:309
 msgid "answering"
 msgstr "odpovídání"
 
@@ -44136,7 +44144,7 @@ msgstr "bar"
 msgid "base"
 msgstr "základna"
 
-#: games/biblios.rb:314
+#: games/biblios.rb:311
 msgid "bid an amount"
 msgstr "nabídněte částku"
 
@@ -44280,7 +44288,7 @@ msgstr "procházejte nemovitosti bez vlastníka"
 msgid "browse your holdings"
 msgstr "procházet váš majetek"
 
-#: games/biblios.rb:303
+#: games/biblios.rb:300
 msgid "browse your library"
 msgstr "procházet svou knihovnu"
 
@@ -44406,7 +44414,7 @@ msgstr "dáma"
 msgid "choose a card to discard"
 msgstr "vyberte kartu k odhození"
 
-#: games/quiz_party.rb:307
+#: games/quiz_party.rb:305
 msgid "choosing a category"
 msgstr "vybírá kategorii"
 
@@ -44503,7 +44511,7 @@ msgstr "překročení %{limit}"
 msgid "crowns"
 msgstr "koruny"
 
-#: games/categories.rb:1374
+#: games/categories.rb:1376
 msgid "custom category pool"
 msgstr "vlastní sada kategorií"
 
@@ -44559,7 +44567,7 @@ msgstr "okamžitě odhodit aktuální kartu"
 msgid "discard the selected card"
 msgstr "odhodit vybranou kartu"
 
-#: games/base.rb:353 games/categories.rb:440 games/mania_pisania.rb:384 games/quiz_party.rb:303
+#: games/base.rb:353 games/categories.rb:440 games/mania_pisania.rb:384 games/quiz_party.rb:301
 msgid "disconnected"
 msgstr "odpojen"
 
@@ -44633,7 +44641,7 @@ msgstr "dobrat dvě"
 msgid "duplicate, 5 points"
 msgstr "duplicitní odpověď, 5 bodů"
 
-#: games/categories.rb:1371
+#: games/categories.rb:1373
 msgid "easy category pool"
 msgstr "sada lehkých kategorií"
 
@@ -44641,7 +44649,7 @@ msgstr "sada lehkých kategorií"
 msgid "edit prepared melds"
 msgstr "upravte připravené kombinace"
 
-#: games/cash_auction/presentation.rb:143 games/quiz_party.rb:302 games/rummy.rb:170 games/tile_game.rb:122 games/uno.rb:485
+#: games/cash_auction/presentation.rb:143 games/quiz_party.rb:300 games/rummy.rb:170 games/tile_game.rb:122 games/uno.rb:485
 msgid "eliminated"
 msgstr "vyřazen"
 
@@ -44705,7 +44713,7 @@ msgstr "ukončit sázení"
 msgid "finish marking this call"
 msgstr "dokončit označování této koule"
 
-#: games/categories.rb:445 games/quiz_party.rb:306
+#: games/categories.rb:445 games/quiz_party.rb:304
 msgid "finished"
 msgstr "dokončeno"
 
@@ -44772,7 +44780,7 @@ msgstr "full house"
 msgid "full stop"
 msgstr "tečka"
 
-#: games/categories.rb:1453
+#: games/categories.rb:1455
 msgid "game finished"
 msgstr "hra skončila"
 
@@ -44840,7 +44848,7 @@ msgstr "han"
 msgid "hand %{hand}: %{outcome}"
 msgstr "ruka %{hand}: %{outcome}"
 
-#: games/categories.rb:1373
+#: games/categories.rb:1375
 msgid "hard category pool"
 msgstr "sada těžkých kategorií"
 
@@ -44868,7 +44876,7 @@ msgstr "nejvyšší karta"
 msgid "highest bid: %{amount}"
 msgstr "nejvyšší nabídka: %{amount}"
 
-#: games/battleship.rb:954
+#: games/battleship.rb:955
 msgid "hit"
 msgstr "zásah"
 
@@ -44895,11 +44903,11 @@ msgstr "popohnat soupeře před podáním"
 msgid "hurry the opponent holding the ball"
 msgstr "popohnat soupeře, který drží míč"
 
-#: games/categories.rb:1034
+#: games/categories.rb:1036
 msgid "identical answer from %{count} players"
 msgstr "shodná odpověď, počet hráčů: %{count}"
 
-#: games/categories.rb:1073
+#: games/categories.rb:1075
 msgid "identical, 1 point"
 msgstr "shodná, 1 bod"
 
@@ -44910,7 +44918,7 @@ msgstr "shodná, 5 bodů"
 msgid "in the draft"
 msgstr "v návrhu"
 
-#: games/categories.rb:1074
+#: games/categories.rb:1076
 msgid "incorrect, 0 points"
 msgstr "nesprávně, 0 bodů"
 
@@ -45058,7 +45066,7 @@ msgstr "purpurová skupina"
 msgid "main pot"
 msgstr "hlavní bank"
 
-#: games/spades.rb:597 games/tysiac.rb:1620
+#: games/spades.rb:597 games/tysiac.rb:1623
 msgid "make a bid"
 msgstr "učinit nabídku"
 
@@ -45078,7 +45086,7 @@ msgstr "označeno jako mrtvé"
 msgid "matchpoints"
 msgstr "maxima"
 
-#: games/categories.rb:1372
+#: games/categories.rb:1374
 msgid "medium category pool"
 msgstr "střední výběr kategorií"
 
@@ -45101,7 +45109,7 @@ msgstr "mínus"
 msgid "misere; take as few tricks as possible"
 msgstr "mizera; získat co nejméně zdvihů"
 
-#: games/battleship.rb:952
+#: games/battleship.rb:953
 msgid "miss"
 msgstr "vedle"
 
@@ -45175,7 +45183,7 @@ msgstr "bez trumfů"
 msgid "none"
 msgstr "žádné"
 
-#: games/spades.rb:908 games/spades.rb:994 games/tysiac.rb:1688
+#: games/spades.rb:908 games/spades.rb:994 games/tysiac.rb:1691
 msgid "not bid yet"
 msgstr "dosud neohlášeno"
 
@@ -45255,7 +45263,7 @@ msgstr "mimo toto kolo"
 msgid "outside the registration window"
 msgstr "mimo dobu přihlašování"
 
-#: games/categories.rb:1072
+#: games/categories.rb:1074
 msgid "partially correct, 1 point"
 msgstr "částečně správná, 1 bod"
 
@@ -45270,7 +45278,7 @@ msgstr "vynechat tah"
 msgid "pass your turn"
 msgstr "vynechat tah"
 
-#: games/cash_auction/presentation.rb:145 games/tysiac.rb:1689
+#: games/cash_auction/presentation.rb:145 games/tysiac.rb:1692
 msgid "passed"
 msgstr "pas"
 
@@ -45450,7 +45458,7 @@ msgstr ""
 msgid "read %{player}'s pawn positions"
 msgstr "přečtěte pozice figurek hráče %{player}"
 
-#: games/poker.rb:1606
+#: games/poker.rb:1623
 msgid "read active and folded players"
 msgstr "přečtěte aktivní hráče a hráče, kteří složili karty"
 
@@ -45470,7 +45478,7 @@ msgstr ""
 msgid "read captured stones"
 msgstr "přečíst počty zajatých kamenů"
 
-#: games/poker.rb:1612
+#: games/poker.rb:1629
 msgid "read card %{number}"
 msgstr "přečíst kartu %{number}"
 
@@ -45538,7 +45546,7 @@ msgstr ""
 msgid "read other players exposed sets"
 msgstr "přečíst vyložené sestavy ostatních hráčů"
 
-#: games/poker.rb:1600
+#: games/poker.rb:1617
 msgid "read other stacks"
 msgstr "přečíst počty žetonů ostatních hráčů"
 
@@ -45578,7 +45586,7 @@ msgstr "přečíst skóre"
 msgid "read team health"
 msgstr ""
 
-#: games/biblios.rb:305
+#: games/biblios.rb:302
 msgid "read the Scriptorium"
 msgstr "přečíst skriptorium"
 
@@ -45598,11 +45606,11 @@ msgstr ""
 msgid "read the bids"
 msgstr "přečtěte nabídky"
 
-#: games/poker.rb:1608
+#: games/poker.rb:1625
 msgid "read the blinds"
 msgstr "přečíst povinné sázky"
 
-#: games/poker.rb:1601
+#: games/poker.rb:1618
 msgid "read the call amount"
 msgstr "přečtěte částku k dorovnání"
 
@@ -45630,7 +45638,7 @@ msgstr "přečíst aktuální nabídky"
 msgid "read the current colour"
 msgstr "přečíst aktuální barvu"
 
-#: games/tysiac.rb:469
+#: games/tysiac.rb:472
 msgid "read the current contract"
 msgstr "přečíst aktuální závazek"
 
@@ -45746,7 +45754,7 @@ msgstr "přečíst druhou řadu"
 msgid "read the pool"
 msgstr "přečíst bank"
 
-#: games/poker.rb:1604
+#: games/poker.rb:1621
 msgid "read the pot"
 msgstr "přečtěte bank"
 
@@ -45758,7 +45766,7 @@ msgstr "přečtěte připravenou skupinu karet"
 msgid "read the previous trick"
 msgstr "přečíst předchozí zdvih"
 
-#: games/biblios.rb:309
+#: games/biblios.rb:306
 msgid "read the public space"
 msgstr "přečíst společnou nabídku"
 
@@ -45842,7 +45850,7 @@ msgstr "přečíst vrchní kartu"
 msgid "read the training cursor sector"
 msgstr "přečíst sektor tréninkového zaměřovače"
 
-#: games/tysiac.rb:493
+#: games/tysiac.rb:496
 msgid "read the trump suit"
 msgstr "přečtěte trumfovou barvu"
 
@@ -45862,7 +45870,7 @@ msgstr "přečíst trumfy a vynesenou barvu"
 msgid "read typing progress"
 msgstr "přečíst průběh psaní"
 
-#: games/poker.rb:1603
+#: games/poker.rb:1620
 msgid "read visible table cards"
 msgstr "přečíst odkryté karty na stole"
 
@@ -45882,7 +45890,7 @@ msgstr ""
 msgid "read who is bidding and who has passed"
 msgstr "přečíst, kdo přihazuje a kdo odstoupil"
 
-#: games/biblios.rb:306
+#: games/biblios.rb:303
 msgid "read who leads each category"
 msgstr "přečtěte, kdo vede v jednotlivých kategoriích"
 
@@ -45898,15 +45906,15 @@ msgstr "přečíst, kdo hraje kterou barvou"
 msgid "read whose turn it is"
 msgstr "přečíst, kdo je na tahu"
 
-#: games/biblios.rb:308
+#: games/biblios.rb:305
 msgid "read your Gold"
 msgstr "přečtěte množství svého zlata"
 
-#: games/poker.rb:1607
+#: games/poker.rb:1624
 msgid "read your best combination"
 msgstr "přečíst svou nejlepší kombinaci"
 
-#: games/poker.rb:1602
+#: games/poker.rb:1619
 msgid "read your cards"
 msgstr "přečtěte své karty"
 
@@ -45938,7 +45946,7 @@ msgstr "přečíst své skryté kostky"
 msgid "read your hits and misses"
 msgstr "přečíst vlastní zásahy a minuté výstřely"
 
-#: games/biblios.rb:302
+#: games/biblios.rb:299
 msgid "read your library"
 msgstr "přečíst vaši knihovnu"
 
@@ -45978,11 +45986,11 @@ msgstr "přečtěte svůj stojánek"
 msgid "read your roulette bets"
 msgstr "přečíst své sázky rulety"
 
-#: games/poker.rb:1599
+#: games/poker.rb:1616
 msgid "read your stack"
 msgstr "přečíst počet svých žetonů"
 
-#: games/poker.rb:1605
+#: games/poker.rb:1622
 msgid "read your total investment"
 msgstr "přečíst svůj celkový vklad"
 
@@ -46070,7 +46078,7 @@ msgstr "obnovit pořadí získání karet"
 msgid "resume play"
 msgstr "obnovit hru"
 
-#: games/categories.rb:1450
+#: games/categories.rb:1452
 msgid "revealing answers"
 msgstr "odhalování odpovědí"
 
@@ -46078,7 +46086,7 @@ msgstr "odhalování odpovědí"
 msgid "reverse"
 msgstr "změna směru"
 
-#: games/categories.rb:1451
+#: games/categories.rb:1453
 msgid "reviewing answers"
 msgstr "hodnocení odpovědí"
 
@@ -46114,7 +46122,7 @@ msgstr "otočte desku"
 msgid "rotating judge"
 msgstr "střídající se rozhodčí"
 
-#: games/categories.rb:1452
+#: games/categories.rb:1454
 msgid "round completed"
 msgstr "kolo dokončeno"
 
@@ -46170,7 +46178,7 @@ msgstr "prodat budovu"
 msgid "semicolon"
 msgstr "středník"
 
-#: games/tysiac.rb:1620
+#: games/tysiac.rb:1623
 msgid "set the final contract"
 msgstr "stanovte konečný závazek"
 
@@ -46182,7 +46190,7 @@ msgstr "nastavit sázku kola"
 msgid "set your bet before the deal"
 msgstr "nastavit vlastní sázku před rozdáním"
 
-#: games/battleship.rb:415 games/battleship.rb:650 games/battleship.rb:728
+#: games/battleship.rb:415 games/battleship.rb:650 games/battleship.rb:729
 msgid "ship"
 msgstr "loď"
 
@@ -46273,7 +46281,7 @@ msgstr "potvrdit slovo"
 msgid "sucre station"
 msgstr "nádraží Sucre"
 
-#: games/battleship.rb:953
+#: games/battleship.rb:954
 msgid "sunk"
 msgstr "potopena"
 
@@ -46369,7 +46377,7 @@ msgstr "do %{limit} bodů"
 msgid "to %{limit} points; bank from %{turn}; first bank from %{entry}"
 msgstr "do %{limit} bodů; uložení bodů od %{turn}; první uložení bodů od %{entry}"
 
-#: games/tysiac.rb:230
+#: games/tysiac.rb:233
 msgid "to %{score} points"
 msgstr "do %{score} bodů"
 
@@ -46461,7 +46469,7 @@ msgstr "neuzavřený dvojitý kámen"
 msgid "unique, 10 points"
 msgstr "jedinečná, 10 bodů"
 
-#: games/categories.rb:1071
+#: games/categories.rb:1073
 msgid "unique, 2 points"
 msgstr "jedinečná, 2 body"
 
@@ -46533,7 +46541,7 @@ msgstr "čekání na hru"
 msgid "waiting for the judge"
 msgstr "čekání na rozhodčího"
 
-#: games/quiz_party.rb:315
+#: games/quiz_party.rb:313
 msgid "waiting for the next question"
 msgstr "čekání na další otázku"
 
@@ -46541,7 +46549,7 @@ msgstr "čekání na další otázku"
 msgid "waiting for the next round"
 msgstr "čeká na další kolo"
 
-#: games/categories.rb:452 games/quiz_party.rb:313
+#: games/categories.rb:452 games/quiz_party.rb:311
 msgid "waiting to reveal"
 msgstr "čeká na odhalení"
 
@@ -46589,7 +46597,7 @@ msgstr "změna barvy"
 msgid "wild colour roulette"
 msgstr "divoká barevná ruleta"
 
-#: games/uno.rb:1129
+#: games/uno.rb:1132
 msgid "wild draw colour"
 msgstr "divoká karta s dobíráním do zvolené barvy"
 
@@ -46605,7 +46613,7 @@ msgstr "změna barvy a dobrat šest"
 msgid "wild draw ten"
 msgstr "změna barvy a dobrání deseti karet"
 
-#: games/uno.rb:1128
+#: games/uno.rb:1131
 msgid "wild draw two"
 msgstr "změna barvy a dobrání dvou karet"
 

@@ -1,7 +1,7 @@
 require_relative '../lib/private_card_effects'
 
 GameRoomPrivateCards.register('uno', host:%w[private_deal private_recycle],
-  claim:%w[private_ready private_fact draw pass uno catch challenge turn_timeout buzz choose_colour],
+  claim:%w[private_ready private_fact draw pass uno catch challenge turn_timeout buzz choose_colour missed_interception],
   take:%w[initial_hand private_draw], reveal:%w[play], random:%w[deal])
 
 module GameRoomGames
@@ -60,6 +60,12 @@ module GameRoomGames
 
     def private_reduce_effect(state, event, session, repository, history)
       return private_open_uno(state, event, session, repository, history) if event['action'] == 'private_open'
+      if event['action'] == 'missed_interception'
+        player = player_key(state, repository.actor_of(event, session))
+        return false unless player && interception_penalty_window?(state, player) &&
+          event['value'] == private_interception_window(state, player) && !event['__server_pool']
+        return apply_late_play(state, event, player, repository, history)
+      end
       reduce_event(state, event, session, repository, history)
     end
 
@@ -93,12 +99,23 @@ module GameRoomGames
       return plan unless plan.events.one? && plan.events.first.action == 'play'
       event = plan.events.first
       card = event.value.split('|').first
+      player = player_key(state, state[:private_viewer])
+      if too_late_interception?(state, player, card) && !straight_continuation?(state, player, card)
+        # A known miss costs its own sender three points. Nothing leaves the
+        # hand; revealing the selected card (or a discard-all mask) is wrong.
+        return event_plan('missed_interception', private_interception_window(state, player))
+      end
       return plan unless card_type(card) == 'A'
       deck = private_uno_deck(state)
-      hand = state[:hands].fetch(state[:private_viewer])
+      hand = state[:hands].fetch(player)
       mask = hand.select { |candidate| candidate != card && card_color(candidate) == card_color(card) }.
         reduce(0) { |bits, candidate| bits | (1 << deck.index(candidate)) }
       event_plan('play', "#{event.value.split('|',4).first(3).join('|')}|#{mask.to_s(16)}")
+    end
+
+    def private_interception_window(state, player)
+      [state[:round], player_index(state[:players], state[:current_player]), state[:discard].last,
+        state[:scores].fetch(player)].join('|')
     end
 
     def private_colour_cards(state, event)

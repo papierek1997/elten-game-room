@@ -51,6 +51,13 @@ sounds.clear
 speech.clear
 presenter.announce_due_timers(answering, now: 109)
 assert(sounds.empty?, 'The warning played with more than 20 seconds remaining')
+delayed, delayed_audio, delayed_speech = make_presenter.call
+delayed.process_new_events(answering, session: session, timer_now: 100)
+delayed_audio.clear
+delayed_speech.clear
+[109, 123, 124, 129].each { |at| delayed.announce_due_timers(answering, now: at) }
+assert(delayed_audio == ['buzzer2'] && delayed_speech == ['7 seconds'],
+  'When a tick is late, announce the actual remaining time exactly once')
 3.times { presenter.announce_due_timers(answering, now: 110) }
 presenter.announce_due_timers(answering, now: 129)
 assert(sounds == ['buzzer2'] && speech.count('20 seconds remain.') == 1,

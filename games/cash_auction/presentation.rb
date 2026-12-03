@@ -117,7 +117,7 @@ module GameRoomGames
         unless event['action'] == 'open_chests'
           return [{descriptions: describe_event_for_display(event, repository, after, viewer), wait_for_sounds: false}]
         end
-        entries = after.history.select { |entry| entry.event_id == repository.event_id(event) }
+        entries = GameRoomSnapshot.history_for_event(after.history, repository.event_id(event))
         introduction, rewards = entries.partition { |entry| entry.kind == :chests_opening }
         result, rewards = rewards.partition { |entry| entry.key.to_s.end_with?(':tie') }
         [{history: [], descriptions: introduction.map(&:text), delay: 1.0},

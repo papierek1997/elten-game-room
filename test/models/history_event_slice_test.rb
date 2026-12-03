@@ -1,5 +1,7 @@
 require_relative '../../games/base'
 require_relative '../../lib/game_snapshot'
+require_relative '../../games/categories'
+require_relative '../../games/cash_auction'
 require_relative '../support/assertions'
 include GameRoomTest::Assertions
 
@@ -39,4 +41,25 @@ assert(appended.ordered && appended.first.equal?(ordered.first),'Append did not 
 assert(GameRoomSnapshot::HistoryLog.append(appended,[]).equal?(appended),'An unchanged snapshot rebuilt its history')
 assert_equal(['1:0','1:1','later correction'],
   GameRoomSnapshot::HistoryLog.append(appended,[corrected]).for_event(1).map(&:text))
+rewards = [[:chests_opening,'opening','Open'],[:reward,'ruby','Ruby'],[:result,'3:tie','Result']].map do |kind,key,text|
+  CountedEventHistory.new(text:text,event_id:1201,kind:kind,key:key)
+end
+log = GameRoomSnapshot::HistoryLog.append(ordered,rewards)
+projection = Struct.new(:history).new(log)
+repository = Object.new
+calls = 0
+repository.define_singleton_method(:event_id) { |row| calls += 1; row.fetch('id') }
+repository.define_singleton_method(:actor_of) { |_row| 'Bob' }
+CountedEventHistory.reads = 0
+event = {'id'=>1201,'action'=>'open_chests'}
+stages = GameRoomGames::CashAuction.new.event_presentation_stages(event,repository,nil,projection,'Alice')
+assert_equal([['Open'],[],['Ruby'],['Result']],stages.map { |stage| stage[:descriptions] })
+assert_equal([1.0,nil,4.0,nil],stages.map { |stage| stage[:delay] })
+assert_equal(1,calls,'Looking up an event ID once must suffice even with a long history')
+assert(CountedEventHistory.reads < 35,'Opening boxes walked unrelated earlier history')
+CountedEventHistory.reads = 0
+categories = GameRoomGames::Categories.new
+assert_equal(['Open','Ruby'],categories.describe_event({'id'=>1201,'action'=>'end_round'},repository,projection,'Alice'))
+assert_equal([],categories.describe_event({'id'=>1202,'action'=>'answer_nonce'},repository,projection,'Alice'))
+assert(CountedEventHistory.reads < 35,'A private submission or spoken round result walked the entire history')
 puts 'PASS immutable history lookup, equal IDs, unordered corrections, suffix-only certification, roundtrip, mutable copy'

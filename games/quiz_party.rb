@@ -246,8 +246,7 @@ module GameRoomGames
       return true if same_user?(actor, table_owner)
 
       state = replay.state
-      state[:phase] == :revealing && player_hash_key?(state[:commitments], actor) &&
-        !player_hash_key?(state[:reveals], actor)
+      state[:phase] == :revealing && awaiting_answer_reveal?(state, actor)
     end
 
     def automatic_action_due?(replay, actor, context: nil)
@@ -265,8 +264,7 @@ module GameRoomGames
 
     def automatic_actor(replay, viewer, table_owner:)
       state = replay.state
-      return viewer if state[:phase] == :revealing && player_hash_key?(state[:commitments], viewer) &&
-        !player_hash_key?(state[:reveals], viewer)
+      return viewer if state[:phase] == :revealing && awaiting_answer_reveal?(state, viewer)
       super
     end
 
@@ -310,7 +308,7 @@ module GameRoomGames
       when :answering
         player_hash_key?(state[:commitments], participant) ? _("answered") : _("answering")
       when :revealing
-        player_hash_key?(state[:reveals], participant) ? nil : _("waiting to reveal")
+        _("waiting to reveal") if awaiting_answer_reveal?(state, participant)
       else
         _("waiting for the next question")
       end
@@ -350,9 +348,7 @@ module GameRoomGames
       when :answering
         tournament_remaining_players(state).reject { |player| player_hash_key?(state[:commitments], player) }
       when :revealing
-        tournament_remaining_players(state).select do |player|
-          player_hash_key?(state[:commitments], player) && !player_hash_key?(state[:reveals], player)
-        end
+        tournament_remaining_players(state).select { |player| awaiting_answer_reveal?(state, player) }
       else
         []
       end
@@ -671,8 +667,7 @@ module GameRoomGames
     end
 
     def pending_reveal(state, actor, context)
-      return nil if player_hash_key?(state[:reveals], actor)
-      return nil if !player_hash_key?(state[:commitments], actor)
+      return nil unless awaiting_answer_reveal?(state, actor)
       status = reveal_plan(state, actor, context).first
       # Use the runner's bounded retry for a temporarily unreadable file.
       # Once the existing reveal deadline expires, do not let that retry

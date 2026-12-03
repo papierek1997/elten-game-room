@@ -176,7 +176,10 @@ module GameRoomPreferences
   private_class_method :volume_level
 
   def hrtf_game?(values, game_id)
-    values.is_a?(Hash) && values["hrtf_enabled"] == true && values["hrtf_games"].to_a.map(&:to_s).include?(game_id.to_s)
+    return false unless values.is_a?(Hash) && values["hrtf_enabled"] == true
+    games = values["hrtf_games"]
+    id = game_id.to_s
+    games.is_a?(Array) && games.any? { |candidate| candidate.to_s == id }
   end
 
   def widget_enabled?(values, game_ids)

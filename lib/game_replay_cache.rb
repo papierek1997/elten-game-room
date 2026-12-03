@@ -11,6 +11,59 @@ class GameRoomReplayCache
   MAX_BYTES = 8 * 1024 * 1024
   Entry = Data.define(:key, :identities, :count, :signature, :checkpoint, :prepared)
 
+  # For a private reducer that may resume a copied effect from an earlier
+  # receipt. Reuse an exact, closed view only, not a prefix from a different
+  # hand, account or visit. Replays always get their own writable model.
+  class AccountView
+    Entry = Data.define(:source, :repository, :visit, :language, :authority, :key, :capture)
+
+    def initialize
+      @lock = Mutex.new
+    end
+
+    def fetch(session, events, repository, language:)
+      return yield unless events.is_a?(GameRoomSnapshot::EventLog) && events.owned? &&
+        events.retained_bytes <= MAX_BYTES && !session['__private_viewer'].to_s.empty? &&
+        session['table_id'] && repository.respond_to?(:replay_resource_identity) && repository.respond_to?(:replay_authentication_identity)
+      visit = repository.replay_resource_identity(session)
+      authority = repository.replay_authentication_identity if visit
+      return yield unless authority
+      bytes = context_bytes(session, repository.players_for(session))
+      return yield unless bytes && bytes.bytesize + events.retained_bytes <= MAX_BYTES
+      key = Digest::SHA256.digest(bytes)
+      ticket = Object.new
+      hit = @lock.synchronize do
+        entry = @entry
+        if entry && entry.source.equal?(events) && entry.repository.equal?(repository) && entry.visit.equal?(visit) &&
+            entry.language.equal?(language) && entry.authority == authority && entry.key == key
+          entry.capture
+        else
+          @ticket = ticket
+          @entry = nil
+        end
+      end
+      return hit.restore if hit
+
+      result = yield
+      capture = GameRoomSnapshot.capture(result)
+      if events.retained_bytes + bytes.bytesize + capture.bytesize <= MAX_BYTES
+        entry = Entry.new(events, repository, visit, language, authority, key, capture)
+        @lock.synchronize { @entry = entry if @ticket.equal?(ticket) }
+      end
+      result
+    end
+
+    private
+
+    def context_bytes(session, players)
+      # The delivery counter is not a rule. Keep all semantic fields including
+      # own draw values, table owner and participant identities.
+      Marshal.dump([session.reject { |k, _| k == '__game_revision' }, players])
+    rescue TypeError
+      nil
+    end
+  end
+
   class Input
     class UnserializableContext < TypeError; end
     attr_reader :session, :players, :events, :records, :retained_bytes, :retention_bytes, :public_owner

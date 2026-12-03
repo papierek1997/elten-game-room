@@ -83,6 +83,10 @@ module GameRoomGames
 
     private
 
+    def awaiting_answer_reveal?(state, actor)
+      player_hash_key?(state[:commitments], actor) && !player_hash_key?(state[:reveals], actor)
+    end
+
     # A seat replacement needs the complete historical, per-roster projection.
     def incremental_public_seat_replay?; false; end
 
