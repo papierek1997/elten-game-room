@@ -20,8 +20,8 @@ context = GameRoomGames::ActionContext.new(now:101)
     assert(error.include?('300') && error.include?('9700'), 'Opening refusal omitted the inclusive limits')
     assert(!error.include?('%{'), 'Opening refusal contains unexpanded placeholders')
     assert(language == 'en' || !error.start_with?('Enter an amount'), 'Opening refusal is untranslated')
-    assert_equal(false, fixture.surface.action_rejected(refused, status))
-    assert_equal('299', input.text, 'A refused first bid erased the draft')
+    assert(fixture.surface.action_rejected(refused, status), 'The below-minimum opening stayed in the editor')
+    assert_equal(['', 0, 0], [input.text, input.index, input.check])
     assert_equal([:game, 0], fixture.layout.focus_location)
     fixture.type('300')
     fixture.press(13)
@@ -33,6 +33,13 @@ context = GameRoomGames::ActionContext.new(now:101)
     assert(input.equal?(fixture.input), 'Opening replaced the native input control')
     assert_equal('', input.text)
     assert_equal([:game, 0], fixture.layout.focus_location)
+    fixture.type('300')
+    fixture.press(13)
+    equal_bid = fixture.actions.last
+    status, plan = fixture.game.action_for(equal_bid, fixture.replay, 'Alice', context:context)
+    assert_equal([:invalid_bet, nil], [status, plan])
+    assert(fixture.surface.action_rejected(equal_bid, status), 'Matching the highest bid did not clear the amount')
+    assert_equal('', input.text)
     fixture.type('301')
     fixture.press(13)
     assert_equal(:ok, fixture.game.action_for(fixture.actions.last, fixture.replay, 'Alice', context:context).first,
@@ -57,4 +64,4 @@ context = GameRoomGames::ActionContext.new(now:101)
   end
 end
 
-puts 'PASS Cash Auction native opening bids: five interface languages, inclusive minimum, short all-in refusal, retained drafts/focus/control, accepted ACK and unchanged one-point raises (capture-only, no live server)'
+puts 'PASS Cash Auction native opening bids: five interface languages, inclusive minimum, short all-in refusal, cleared amount, retained focus/control, accepted ACK and unchanged one-point raises (capture-only, no live server)'

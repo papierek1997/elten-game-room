@@ -9659,10 +9659,6 @@ msgid "Bidding for a contract"
 msgstr "La subasta"
 
 #: games/generated/rulebooks/cash_auction.rb:14
-msgid "Bidding is simultaneous: you do not wait for a turn. The bid field has focus when the auction starts. Enter an amount and press Enter to make an offer. An accepted offer clears the field; an invalid one leaves your text so you can correct it. The current question round, pool, highest offer and leading player are announced."
-msgstr "Las pujas son simultáneas: no tienes que esperar un turno. Al empezar la subasta, el foco está en el campo del importe. Escribe tu oferta y pulsa Intro. Una oferta aceptada vacía el campo; si es inválida, el texto queda para que lo corrijas. Se anuncian la ronda de preguntas actual, el bote, la mayor oferta y el jugador que va ganando."
-
-#: games/generated/rulebooks/cash_auction.rb:14
 msgid "Bidding is simultaneous: you do not wait for a turn. The bid field has focus when the auction starts. Enter an amount and press Enter to make an offer. The current round, pool, highest offer and leading player are announced."
 msgstr ""
 
@@ -16540,6 +16536,10 @@ msgstr "Todos responden a una pregunta de Quiz. Cada respuesta correcta da 4 plu
 #: games/generated/rulebooks/quiz.rb:9
 msgid "Everyone answers the same question"
 msgstr ""
+
+#: games/generated/rulebooks/cash_auction.rb:14
+msgid "Everyone can bid at the same time. When the auction opens, type an amount and press Enter. An accepted bid clears the field. If the amount is too low or too high, you hear why and can type a new bid straight away. The game announces the round number, the pool, the highest bid and who made it."
+msgstr "Todos podéis pujar a la vez, sin esperar turno. Al empezar la subasta, escribe una cantidad y pulsa Intro. Si se acepta la puja, el campo queda vacío. Si la cantidad es demasiado baja o demasiado alta, oirás el motivo y podrás escribir otra sin borrar la anterior. Se anuncian la ronda, el bote, la puja más alta y quién la hizo."
 
 #: games/generated/rulebooks/hearts.rb:10
 msgid "Everyone chooses their three cards at the same time. You do not have to wait for another player to finish."

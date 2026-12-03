@@ -25,7 +25,7 @@
           "cs": "Kolo štěstí oznámí kategorii otázky i název sady. Otázka bude pocházet z této kategorie v uvedené sadě. Každý hráč, který je dosud ve hře, vloží do společného banku 100 bodů. Kdo na vklad nemá, je trvale vyřazen. Body, které už v banku jsou, v něm zůstávají."
         },
         {
-          "cs": "Nabídky podáváte současně, nečekáte na tah. Při zahájení aukce je kurzor v poli pro částku. Napiš nabídku a potvrď ji Enterem. Přijatá nabídka pole vymaže; po neplatné zůstane text k opravě. Uslyšíš číslo kola s otázkou, výši banku, nejvyšší nabídku a jméno vedoucího hráče."
+          "cs": "Všichni přihazujete současně, takže nemusíš čekat na tah. Na začátku aukce zadej částku a potvrď ji Enterem. Po přijetí nabídky se pole vyprázdní. Pokud je částka příliš nízká nebo příliš vysoká, hra ti řekne proč a můžeš rovnou zadat jinou. Uslyšíš číslo kola, výši banku, nejvyšší nabídku a jméno hráče, který ji podal."
         },
         {
           "cs": "Po nabídce vyvolávač volá poprvé, podruhé a potřetí, běžně po třech sekundách. Po třetím vyvolání zůstává ještě jeden interval na nabídku; až přiklepnutí dražbu uzavře. Každé zvýšení spustí volání znovu. Při výchozím nastavení se dražba uzavře po dvanácti sekundách bez nové nabídky. Bez nabídky se bank převádí dál."

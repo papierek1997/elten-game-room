@@ -9729,10 +9729,6 @@ msgid "Bidding for a contract"
 msgstr "Licitace"
 
 #: games/generated/rulebooks/cash_auction.rb:14
-msgid "Bidding is simultaneous: you do not wait for a turn. The bid field has focus when the auction starts. Enter an amount and press Enter to make an offer. An accepted offer clears the field; an invalid one leaves your text so you can correct it. The current question round, pool, highest offer and leading player are announced."
-msgstr "Nabídky podáváte současně, nečekáte na tah. Při zahájení aukce je kurzor v poli pro částku. Napiš nabídku a potvrď ji Enterem. Přijatá nabídka pole vymaže; po neplatné zůstane text k opravě. Uslyšíš číslo kola s otázkou, výši banku, nejvyšší nabídku a jméno vedoucího hráče."
-
-#: games/generated/rulebooks/cash_auction.rb:14
 msgid "Bidding is simultaneous: you do not wait for a turn. The bid field has focus when the auction starts. Enter an amount and press Enter to make an offer. The current round, pool, highest offer and leading player are announced."
 msgstr ""
 
@@ -16616,6 +16612,10 @@ msgstr "Všichni odpovídají na kvízovou otázku. Každá správná odpověď 
 #: games/generated/rulebooks/quiz.rb:9
 msgid "Everyone answers the same question"
 msgstr ""
+
+#: games/generated/rulebooks/cash_auction.rb:14
+msgid "Everyone can bid at the same time. When the auction opens, type an amount and press Enter. An accepted bid clears the field. If the amount is too low or too high, you hear why and can type a new bid straight away. The game announces the round number, the pool, the highest bid and who made it."
+msgstr "Všichni přihazujete současně, takže nemusíš čekat na tah. Na začátku aukce zadej částku a potvrď ji Enterem. Po přijetí nabídky se pole vyprázdní. Pokud je částka příliš nízká nebo příliš vysoká, hra ti řekne proč a můžeš rovnou zadat jinou. Uslyšíš číslo kola, výši banku, nejvyšší nabídku a jméno hráče, který ji podal."
 
 #: games/generated/rulebooks/hearts.rb:10
 msgid "Everyone chooses their three cards at the same time. You do not have to wait for another player to finish."

@@ -9703,10 +9703,6 @@ msgid "Bidding for a contract"
 msgstr ""
 
 #: games/generated/rulebooks/cash_auction.rb:14
-msgid "Bidding is simultaneous: you do not wait for a turn. The bid field has focus when the auction starts. Enter an amount and press Enter to make an offer. An accepted offer clears the field; an invalid one leaves your text so you can correct it. The current question round, pool, highest offer and leading player are announced."
-msgstr ""
-
-#: games/generated/rulebooks/cash_auction.rb:14
 msgid "Bidding is simultaneous: you do not wait for a turn. The bid field has focus when the auction starts. Enter an amount and press Enter to make an offer. The current round, pool, highest offer and leading player are announced."
 msgstr ""
 
@@ -16617,6 +16613,10 @@ msgstr ""
 
 #: games/generated/rulebooks/quiz.rb:9
 msgid "Everyone answers the same question"
+msgstr ""
+
+#: games/generated/rulebooks/cash_auction.rb:14
+msgid "Everyone can bid at the same time. When the auction opens, type an amount and press Enter. An accepted bid clears the field. If the amount is too low or too high, you hear why and can type a new bid straight away. The game announces the round number, the pool, the highest bid and who made it."
 msgstr ""
 
 #: games/generated/rulebooks/hearts.rb:10

@@ -67,8 +67,12 @@ class CashBidAcknowledgementFixture
   def type(text)
     field.set_text('')
     field.restore_selection(index: 0, check: 0)
-    driver.frame(layout.form, text.chars.flat_map { |character| driver.tap(character.upcase.ord) }, characters: text)
+    type_digits(text)
     raise 'Native bid did not receive the typed text' unless field.text == text
+  end
+
+  def type_digits(text)
+    driver.frame(layout.form, text.chars.flat_map { |character| driver.tap(character.ord) }, characters: text)
   end
 
   def enter
@@ -102,10 +106,15 @@ clock = CashBidAcknowledgementFixture::Clock.new(original_now.call.to_i)
 Time.define_singleton_method(:now) { Time.at(clock.value) }
 begin
   [false, true].each do |inline|
-    [:unchanged, :new_draft, :retyped_same, :different_session, :invalid, :deadline].each do |boundary|
+    [
+      [:unchanged, '125', nil, ''], [:new_draft, '125', '500', '500'],
+      [:retyped_same, '125', '125', '125'], [:different_session, '125', nil, '125'],
+      [:invalid, '99999999', nil, ''], [:invalid, '1', nil, ''],
+      [:invalid, '99999999', '500', '500'], [:invalid, '1', '1', '1'],
+      [:deadline, '125', nil, '125']
+    ].each do |boundary, initial, edit_while_pending, expected|
       f = CashBidAcknowledgementFixture.new(clock)
       begin
-        initial = boundary == :invalid ? '99999999' : '125'
         f.type(initial)
         f.enter
         submitted = f.screen.instance_variable_get(:@selected_surface_action)
@@ -126,7 +135,7 @@ begin
         EltenAPI::Tasks.bid_ack_probe = lambda do |options|
           next unless !captured && options[:ui].is_a?(GameRoomUI::PendingOperation)
           captured = true
-          f.type(boundary == :new_draft ? '500' : initial) if [:new_draft, :retyped_same].include?(boundary)
+          f.type(edit_while_pending) if edit_while_pending
         end
         EltenAPI::Tasks.bid_ack_after_probe = lambda do |options|
           # The native write succeeded for the old session, but the currently
@@ -135,13 +144,23 @@ begin
         end
         f.submit(inline: inline)
         raise 'Bid did not use the actual network-task UI boundary' unless captured
-        expected = boundary == :unchanged ? '' : boundary == :new_draft ? '500' : initial
         raise "#{inline ? 'inline' : 'ordinary'} #{boundary}: ACK cleared or retained the wrong native draft" unless f.field.text == expected
         f.refresh
         raise "#{inline ? 'inline' : 'ordinary'} #{boundary}: refresh restored the submitted bid from stale saved state" unless f.field.text == expected
         inserted = f.h.events('Alice').drop(before)
         if boundary == :invalid
-          raise 'Invalid bid entered native history' unless inserted.empty? && !f.alerts.empty?
+          error = f.h.game.move_error_for(:invalid_bet, replay: f.wait.replay, actor: 'Alice')
+          raise 'Invalid amount should report the limit once without placing a bid' unless inserted.empty? && f.alerts == [error]
+          unless edit_while_pending
+            raise 'Refusal moved the cursor or focus' unless [f.field.index, f.field.check] == [0, 0] && f.layout.focus_location == [:game, 0]
+            f.wait.action = nil
+            f.type_digits('150') # no selection, deletion or replacement before retry
+            f.enter
+            f.submit(inline: inline)
+            retry_bids = f.h.events('Alice').drop(before)
+            raise 'Retry did not place exactly the corrected bid' unless retry_bids.length == 1 && retry_bids.first['action'] == 'bid' &&
+              f.h.replay('Alice').state[:highest] == 150 && f.field.text.empty? && f.alerts == [error]
+          end
         else
           raise 'ACK test did not append exactly the original bid' unless inserted.length == 1 && inserted.first['action'] == 'bid' && inserted.first['value'].split('|').last == initial
           raise 'Local edit receipt leaked into a native packet' if JSON.generate(f.h.core.entries).include?('_text_input')
@@ -158,7 +177,7 @@ begin
       end
     end
   end
-  puts 'PASS native Cash bid Enter through real GameScreen/network-task/runner ACK, saved-state refresh, invalid drafts and concurrent/ABA edits'
+  puts 'PASS native Cash bids: invalid amounts clear for immediate retry; confirmations, refresh and late results preserve newer edits'
 ensure
   EltenAPI::Tasks.bid_ack_probe = nil
   EltenAPI::Tasks.bid_ack_after_probe = nil
