@@ -10376,10 +10376,6 @@ msgid "Bidding for a contract"
 msgstr "Торговля"
 
 #: games/generated/rulebooks/cash_auction.rb:14
-msgid "Bidding is simultaneous: you do not wait for a turn. The bid field has focus when the auction starts. Enter an amount and press Enter to make an offer. An accepted offer clears the field; an invalid one leaves your text so you can correct it. The current question round, pool, highest offer and leading player are announced."
-msgstr "Ставки делаются одновременно, ждать своей очереди не нужно. В начале торгов фокус находится в поле суммы. Введите предложение и нажмите Enter. После принятой ставки поле очищается; после недопустимой текст остаётся для исправления. Объявляются текущий раунд с вопросом, банк, самая высокая ставка и имя лидера торгов."
-
-#: games/generated/rulebooks/cash_auction.rb:14
 msgid "Bidding is simultaneous: you do not wait for a turn. The bid field has focus when the auction starts. Enter an amount and press Enter to make an offer. The current round, pool, highest offer and leading player are announced."
 msgstr "Ставки делаются одновременно, ждать своего хода не нужно. В начале аукциона фокус находится в поле ставки. Введите сумму и нажмите Enter. Объявляются текущий раунд, банк, наибольшая ставка и лидирующий игрок."
 
@@ -17941,6 +17937,10 @@ msgstr "Все отвечают на вопрос викторины. Кажды
 #: games/generated/rulebooks/quiz.rb:9
 msgid "Everyone answers the same question"
 msgstr "Все отвечают на один и тот же вопрос"
+
+#: games/generated/rulebooks/cash_auction.rb:14
+msgid "Everyone can bid at the same time. When the auction opens, type an amount and press Enter. An accepted bid clears the field. If the amount is too low or too high, you hear why and can type a new bid straight away. The game announces the round number, the pool, the highest bid and who made it."
+msgstr "Все могут делать ставки одновременно, ждать своей очереди не нужно. Когда начнутся торги, введите сумму и нажмите Enter. После принятой ставки поле очищается. Если сумма слишком мала или велика, игра объяснит причину, и вы сможете сразу ввести другую. Вы услышите номер раунда, размер банка, самую высокую ставку и имя игрока, который её сделал."
 
 #: games/generated/rulebooks/hearts.rb:10
 msgid "Everyone chooses their three cards at the same time. You do not have to wait for another player to finish."

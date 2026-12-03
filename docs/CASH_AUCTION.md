@@ -209,11 +209,13 @@ over-budget one merely because the former Pass alternative has been removed.
 ## Native controls and concurrent input
 
 The auction uses the existing `QuestionSpec` text control, with no separate
-submit or withdrawal button: type an amount or `A` and press Enter. Accepted
-input clears only its matching `_text_input` edit receipt. Validation errors
-preserve the draft. Another participant's bid keeps the local draft, cursor
-and focus. The auction control identity contains the accepted game ID and
-round, so a new round or game cannot inherit a stale bid or acknowledgement.
+submit or withdrawal button: type an amount and press Enter, or press A to go
+all-in immediately. An accepted bid or an `invalid_bet` refusal clears only
+the submitted text identified by its `_text_input` receipt. After a bad
+amount, focus stays in the empty field so the player can type a new bid.
+A stale or uncertain result, another participant's bid, or a reply to an
+earlier edit must not erase the current draft. The control identity includes
+the game and round, so a late reply cannot affect a different auction.
 
 Questions use the shared read-only prompt and single-choice ABCD list. Down
 enters the list, arrows select and Enter submits for the auction winner.
@@ -286,7 +288,7 @@ The source tests relevant to the shared adapter and native controls are:
   unchanged later raises and accepted v1–v5 histories.
 - `test/games/cash_auction/opening_bid_native_test.rb`: the native bid editor
   in all five interface languages, inclusive limits, short all-in refusal,
-  correction, acknowledgement, retained draft/focus and a one-point raise.
+  correction from an empty field, retained focus and a one-point raise.
 - `test/games/cash_auction/revised_rounds_test.rb`: v2 consecutive non-bidding
   penalties, strict all-in, eight answered questions, deferred chest results
   and an additional answered question after a tie.
@@ -305,7 +307,8 @@ The source tests relevant to the shared adapter and native controls are:
   viewers. Its listener captures actions without writing moves; it is not a
   live-server or listening test.
 - `test/games/cash_auction/bid_ack_native_test.rb`: the actual GameScreen,
-  network-task and runner acknowledgement path, invalid drafts and newer edits.
+  network-task and runner acknowledgement path, invalid amounts, immediate
+  retries and edits made while an earlier offer was being checked.
 - `test/games/cash_auction/bid_shortcuts_native_test.rb`: native information
   keys, editable text, plain S and the absence of move writes from readouts.
 - `test/games/cash_auction/content_options_test.rb`,

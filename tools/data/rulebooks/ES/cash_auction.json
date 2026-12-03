@@ -25,7 +25,7 @@
           "es": "La ruleta anuncia la categoría de la pregunta y el conjunto al que pertenece. La pregunta saldrá de esa categoría en el conjunto anunciado. Todos los jugadores que sigan en la partida aportan entonces 100 puntos al bote común. Quien no pueda pagar queda eliminado definitivamente. Los puntos que ya hubiera en el bote permanecen en él."
         },
         {
-          "es": "Las pujas son simultáneas: no tienes que esperar un turno. Al empezar la subasta, el foco está en el campo del importe. Escribe tu oferta y pulsa Intro. Una oferta aceptada vacía el campo; si es inválida, el texto queda para que lo corrijas. Se anuncian la ronda de preguntas actual, el bote, la mayor oferta y el jugador que va ganando."
+          "es": "Todos podéis pujar a la vez, sin esperar turno. Al empezar la subasta, escribe una cantidad y pulsa Intro. Si se acepta la puja, el campo queda vacío. Si la cantidad es demasiado baja o demasiado alta, oirás el motivo y podrás escribir otra sin borrar la anterior. Se anuncian la ronda, el bote, la puja más alta y quién la hizo."
         },
         {
           "es": "Tras una oferta se anuncia a la de una, a la de dos y a la de tres, normalmente cada tres segundos. Después del tercer aviso queda un intervalo más para pujar; solo la adjudicación cierra la subasta. Cada subida reinicia los avisos. Por defecto se cierra tras doce segundos sin otra oferta. Si nadie puja, el bote se acumula."
