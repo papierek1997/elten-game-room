@@ -39,7 +39,7 @@ outputs = []
           assert_equal(false, data['start_allowed'])
           assert(data.frozen? && data['options'].frozen? && data['players'].all?(&:frozen?))
           assert_equal(native.digest, record['native_payload_digests'][match['match_id']][window['id']])
-          consumed = game.options_for_team_roster(game.new_game_options(game.options_from_json(JSON.generate(exact))), players: expected[index])
+          consumed = game.game_start_options(game.options_from_json(JSON.generate(exact)), players: expected[index], fixed: true)
           assert_equal(exact, consumed)
           session = {'__players' => expected[index], 'options' => JSON.generate(consumed)}
           replay = game.replay(session, [], repo)

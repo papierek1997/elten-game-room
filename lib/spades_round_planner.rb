@@ -632,8 +632,7 @@ module SpadesPlanning
       own_bid = state[:bids].fetch(own_key, -1).to_i
       own_tricks = state[:tricks].fetch(own_key, 0).to_i
       nil_active = own_bid == 0 && own_tricks == 0
-      partner_nil = active_partner_nil(state, actor)
-      opponent_nil = active_opponent_nil(state, actor)
+      _teammates, _opponents, partner_nil, opponent_nil = @game.send(:bot_nil_table, state, actor)
       quicksand = state[:options]["quicksand"] == true
       trick = state[:current_trick]
       leader = trick.empty? ? nil : @game.send(:trick_winner, trick)
@@ -815,21 +814,7 @@ module SpadesPlanning
     end
 
     def active_partner_nil(state, actor)
-      state[:players].find do |player|
-        !same_player?(player, actor) &&
-          @game.send(:bot_state_allied?, state, actor, player) &&
-          state[:bids].fetch(player, -1).to_i == 0 &&
-          state[:tricks].fetch(player, 0).to_i == 0
-      end
-    end
-
-    def active_opponent_nil(state, actor)
-      state[:players].find do |player|
-        !same_player?(player, actor) &&
-          !@game.send(:bot_state_allied?, state, actor, player) &&
-          state[:bids].fetch(player, -1).to_i == 0 &&
-          state[:tricks].fetch(player, 0).to_i == 0
-      end
+      @game.send(:bot_nil_table, state, actor)[2]
     end
 
     def apply_card(state, actor, card)

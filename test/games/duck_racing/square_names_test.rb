@@ -27,7 +27,7 @@ expected.each_with_index do |name, index|
     effects.each { |effect| assert(description.include?(game.effect_text(effect))) }
   end
   history = []
-  move = GameRoomDuckRacing::Board::Move.new(index, square, 1, false)
+  move = GameRoomDuckRacing::Board.advance(0, by: index, laps: 1)
   game.send(:append_notices, history, [[:moved, 0, move], [:placed, 0, 'mine', square]], 100, replay.players)
   assert_equal("Alice lands on square #{square}. #{name}.", history[0].text)
   assert_equal(:scenery, history[1].kind)

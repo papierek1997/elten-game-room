@@ -163,7 +163,7 @@ class GameRoomSessionRunner
 
   # Human input and automatic actions share the same commit boundary. Reject a
   # stale view before action_for can consume a hidden answer or randomness.
-  def submit(session:, replay:, selection:, actor:, controller: false)
+  def submit(session:, replay:, selection:, actor:, controller: false, explain_rejection: false)
     confirmed = nil
     result = synchronize do
       raise @internal_error if @internal_error
@@ -188,6 +188,12 @@ class GameRoomSessionRunner
         else
           return [:stale_view, nil]
         end
+      elsif explain_rejection && result.first != :oversized_session_action
+        # Price limits and legal moves can change while the edit was open.
+        # Format for this viewer against the same locked projection that
+        # rejected the move; do not copy/private-export replay or poll again.
+        message = @game.move_error_for(result.first, selection: selection, replay: @replay, actor: @viewer)
+        next [result.first, nil, message]
       end
       result
     end

@@ -15,6 +15,10 @@ module GameRoomDuckRacing
   class Race
     include RaceEffects
 
+    def self.blocked?(racer)
+      racer[:skip_turns].positive? || racer[:frozen_turns].positive?
+    end
+
     def self.start(player_count:, laps:, seed:, enabled_challenges:)
       unless player_count.is_a?(Integer) && player_count.between?(2, 8) &&
           laps.is_a?(Integer) && laps.positive? && seed.is_a?(Integer) && seed >= 0
@@ -56,7 +60,7 @@ module GameRoomDuckRacing
 
       racer = @state[:racers].fetch(seat)
       kind = action[:kind]
-      if blocked?(racer)
+      if Race.blocked?(racer)
         return false unless kind == :skip
       elsif kind == :play
         return false if @state[:card_played]
@@ -159,10 +163,6 @@ module GameRoomDuckRacing
       supplied if type.target == :opponent && supplied != seat
     end
 
-    def blocked?(racer)
-      racer[:skip_turns].positive? || racer[:frozen_turns].positive?
-    end
-
     def notice(*parts)
       @state[:notices] << parts
     end
@@ -194,8 +194,7 @@ module GameRoomDuckRacing
       end
 
       travelled = movement.progress - racer[:progress]
-      final_lap = !movement.finished && movement.lap == @state[:laps] &&
-        racer[:progress] / Board::LENGTH + 1 < movement.lap
+      final_lap = !movement.finished && movement.lap == @state[:laps] && movement.previous_lap < movement.lap
       racer[:progress] = movement.progress
       racer[:arrival] += 1
       notice(:moved, seat, movement, effect ? travelled : nil, final_lap)

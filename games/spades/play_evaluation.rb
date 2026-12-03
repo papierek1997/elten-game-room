@@ -472,6 +472,31 @@ module GameRoomGames
         score.to_f * weight * confidence_factor
       end
 
+      # All candidate cards in one decision share the same seat order, bids
+      # and players still defending a nil. Do not rebuild teams for each card.
+      def bot_nil_table(state, actor)
+        teammates = bot_team_assignment(state)&.teammates_for(actor).to_a.reject { |p| same_user?(p, actor) }
+        opponents = state[:players].reject { |p| same_user?(p, actor) || teammates.any? { |ally| same_user?(ally, p) } }
+        partner = bot_priority_nil(state, actor, teammates)
+        opponent = bot_priority_nil(state, actor, opponents)
+        played = partner && state[:current_trick].any? { |play| same_user?(play[:player], partner) }
+        seats = state.fetch(:seats, state[:players])
+        next_is_partner = partner && same_user?(next_player(seats, actor), partner)
+        [teammates, opponents, partner, opponent, played, next_is_partner]
+      end
+
+      # When several nils are still alive, the public trick leader is already
+      # in danger. Otherwise look to the next nil in actual playing order.
+      def bot_priority_nil(state, actor, candidates)
+        active = candidates.select { |p| state[:bids].fetch(p, -1).to_i.zero? && state[:tricks].fetch(p, 0).to_i.zero? }
+        return active.first if active.length < 2
+        trick = state[:current_trick]
+        leader = trick_winner(trick) unless trick.empty?
+        return leader if active.include?(leader)
+        seats = state.fetch(:seats, state[:players]); index = seats.index { |p| same_user?(p, actor) }
+        index ? seats.rotate(index + 1).find { |p| active.include?(p) } : active.first
+      end
+
       def playing_bot_features(replay, actor, action, context)
         state = replay.state
         card = action["card"].to_s
@@ -479,34 +504,19 @@ module GameRoomGames
         trick = state[:current_trick]
         last_to_play = trick.length == state[:players].length - 1
         leader = trick.empty? ? nil : trick_winner(trick)
-        winner_after = trick_winner(trick + [{ player: player_key(state, actor), card: card }])
+        actor_key = player_key(state, actor)
+        winner_after = trick_winner(trick + [{ player: actor_key, card: card }])
         wins = same_user?(winner_after, actor)
         partner_winning = leader != nil && !same_user?(leader, actor) && bot_state_allied?(state, actor, leader)
         need = bot_contract_remaining(state, actor)
-        own_bid = state[:bids].fetch(player_key(state, actor), -1).to_i
-        own_tricks = state[:tricks].fetch(player_key(state, actor), 0).to_i
+        own_bid = state[:bids].fetch(actor_key, -1).to_i
+        own_tricks = state[:tricks].fetch(actor_key, 0).to_i
         nil_active = own_bid == 0 && own_tricks == 0
         led_suit = trick.empty? ? nil : card_suit(trick.first[:card])
         sloughing = led_suit != nil && card_suit(card) != led_suit
-        actor_key = player_key(state, actor)
-        assignment = team_assignment(state[:options], players: state[:players])
-        teammates = assignment == nil ? [] : assignment.teammates_for(actor).reject { |player| same_user?(player, actor) }
-        opponents = state[:players].reject do |player|
-          same_user?(player, actor) || teammates.any? { |partner| same_user?(partner, player) }
-        end
-        active_nil = state[:players].select do |player|
-          state[:bids].fetch(player, -1).to_i == 0 && state[:tricks].fetch(player, 0).to_i == 0
-        end
-        partner_nil = active_nil.find { |player| teammates.any? { |partner| same_user?(partner, player) } }
-        opponent_nil = active_nil.find { |player| opponents.any? { |opponent| same_user?(opponent, player) } }
+        teammates, opponents, partner_nil, opponent_nil, partner_nil_has_played, partner_nil_plays_next =
+          context.fetch(:nil_table) { bot_nil_table(state, actor) }
         protecting_partner_nil = partner_nil != nil
-        partner_nil_has_played = partner_nil != nil && trick.any? do |play|
-          same_user?(play[:player], partner_nil)
-        end
-        seats = state.fetch(:seats, state[:players])
-        actor_index = seats.index { |player| same_user?(player, actor) }
-        next_player = actor_index == nil ? nil : seats[(actor_index + 1) % seats.length]
-        partner_nil_plays_next = partner_nil != nil && next_player != nil && same_user?(next_player, partner_nil)
         leader_is_partner_nil = leader != nil && partner_nil != nil && same_user?(leader, partner_nil)
         leader_is_opponent_nil = leader != nil && opponent_nil != nil && same_user?(leader, opponent_nil)
         higher_unseen = bot_higher_unseen_count(card, context[:unseen_cards])
@@ -526,7 +536,7 @@ module GameRoomGames
         # sync with bot_trick_win_probability instead of looking only for a
         # higher card in the led suit.
         known_winner = higher_unseen == 0 && win_probability >= 1.0
-        contract_plan = bot_contract_plan(state, actor, context)
+        contract_plan = context.fetch(:contract_plan) { bot_contract_plan(state, actor, context) }
         contract_pressure = protecting_partner_nil ? 1.0 : contract_plan[:contract_pressure]
         completed_avoidance = protecting_partner_nil ? 0.0 : contract_plan[:completed_avoidance_pressure]
         early_avoidance = protecting_partner_nil ? 0.0 : contract_plan[:early_avoidance_pressure]
@@ -657,7 +667,7 @@ module GameRoomGames
       end
 
       def bot_contract_plan(state, actor, context = nil)
-        assignment = team_assignment(state[:options], players: state[:players])
+        assignment = bot_team_assignment(state)
         actor_key = player_key(state, actor)
         members = assignment == nil ? [actor_key] : assignment.teammates_for(actor)
         regular = members.reject { |player| state[:bids].fetch(player, -1).to_i == 0 }
@@ -736,7 +746,7 @@ module GameRoomGames
       end
 
       def bot_regular_contract(state, actor)
-        assignment = team_assignment(state[:options], players: state[:players])
+        assignment = bot_team_assignment(state)
         members = assignment == nil ? [player_key(state, actor)] : assignment.teammates_for(actor)
         regular = members.reject { |player| state[:bids].fetch(player, -1).to_i == 0 }
         bid = regular.sum { |player| state[:bids].fetch(player, 0).to_i }

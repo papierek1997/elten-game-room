@@ -5,10 +5,10 @@ NativeOptionTest.language = 'pl'
 program = NativeOptionTest::Program.new
 values = GameRoomPreferences.defaults([]).merge('background_music' => {
   'general' => {'volume' => 37}, 'game' => {'volume' => 62}})
-pack = Struct.new(:removable?).new(false)
+pack = Struct.new(:management_state).new(:absent)
 actions = []
 screen = GameRoomScreens::Settings.new(values, games: [], program: program, table_watch_available: false,
-  music_pack: pack, change_music_pack: ->(installed) { actions << installed; pack[:removable?] = !installed })
+  music_pack: pack, change_music_pack: ->(removing) { actions << removing; pack.management_state = removing ? :absent : :installed })
 download = 'Pobierz podkłady dźwiękowe do gier'
 remove = 'Usuń pobrane podkłady dźwiękowe do gier'
 
@@ -59,4 +59,16 @@ remove = 'Usuń pobrane podkłady dźwiękowe do gier'
       'Save used the displayed list index instead of the volume')
   end
 end
-puts 'Game soundtrack settings: download/remove, volume arrows, Polish speech and Save/Cancel passed.'
+pack.management_state = :partial
+driver = NativeTypingFormDriver.new(program: program) { screen.wait }
+primary, discard = ['Wznów pobieranie podkładów dźwiękowych do gier', remove].map { |title| driver.form.fields.find { |f| f.is_a?(Button) && f.label == title } }
+NativeOptionTest.assert(primary && discard, 'A partial pack must explicitly offer resuming and removing the download')
+NativeOptionTest.assert(!driver.visible?(discard), 'Partial download actions leaked outside the Sounds section')
+3.times { driver.press([40]) }
+NativeOptionTest.assert(driver.visible?(primary) && driver.visible?(discard), 'A partial pack must offer both resume and remove')
+driver.focus(discard)
+driver.press([13])
+NativeOptionTest.assert(actions == [false, true, true] && !driver.visible?(discard) && driver.visible?(primary) &&
+  driver.form.fields[driver.form.index].equal?(primary), 'Partial removal must not download again or leave focus on a hidden button')
+driver.press([27])
+puts 'Game soundtrack settings: download/remove, partial cleanup, volume arrows, Polish speech and Save/Cancel passed.'

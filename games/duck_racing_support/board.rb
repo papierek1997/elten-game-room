@@ -3,7 +3,7 @@
 module GameRoomDuckRacing
   module Board
     LENGTH = 30
-    Move = Data.define(:progress, :square, :lap, :finished)
+    Move = Data.define(:progress, :square, :lap, :finished, :previous_lap)
     # Commands are data, not callbacks into UI or networking. The race engine
     # resolves them in this order and stores a continuation for challenges.
     SQUARES = {
@@ -37,7 +37,7 @@ module GameRoomDuckRacing
 
       destination = [progress + by, 0].max
       Move.new(destination, square(destination), destination / LENGTH + 1,
-        destination >= LENGTH * laps)
+        destination >= LENGTH * laps, progress / LENGTH + 1)
     end
 
     def landing(square, random:)

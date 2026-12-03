@@ -75,8 +75,7 @@ module GameRoomDuckRacing
       return [] unless replay && !replay.finished? && replay.state[:race] && !replay.state[:unavailable_quiz]
       race, round = replay.state.values_at(:race, :round)
       unless round
-        racer = race[:racers].fetch(race[:turn])
-        return [] if racer[:frozen_turns].positive? || racer[:skip_turns].positive?
+        return [] if skipped_race_turn?(replay)
         return [replay.players.fetch(race[:turn])]
       end
       return [] unless round[:phase] == :playing

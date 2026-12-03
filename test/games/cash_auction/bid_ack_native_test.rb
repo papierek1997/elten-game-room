@@ -117,6 +117,10 @@ begin
       begin
         f.type(initial)
         f.enter
+        original_replay = f.wait.replay
+        presented = []
+        f.screen.define_singleton_method(:process_new_events) { |view| presented << [:events, view] }
+        f.screen.define_singleton_method(:refresh_history_control) { |view| presented << [:history, view] }
         submitted = f.screen.instance_variable_get(:@selected_surface_action)
         raise 'Native bid lacked its immutable edit receipt' unless submitted['_text_input'].length == 2
         before = f.h.events('Alice').length
@@ -144,6 +148,13 @@ begin
         end
         f.submit(inline: inline)
         raise 'Bid did not use the actual network-task UI boundary' unless captured
+        if boundary == :different_session
+          raise 'An old receipt updated the new game or its history' unless presented.empty? &&
+            f.wait.replay.equal?(original_replay) && f.screen.instance_variable_get(:@pending_event_ids).empty?
+        elsif boundary == :unchanged && inline
+          raise 'Current inline receipt did not present its own events and history once' unless
+            presented == [[:events, f.wait.replay], [:history, f.wait.replay]] && !f.wait.replay.equal?(original_replay)
+        end
         raise "#{inline ? 'inline' : 'ordinary'} #{boundary}: ACK cleared or retained the wrong native draft" unless f.field.text == expected
         f.refresh
         raise "#{inline ? 'inline' : 'ordinary'} #{boundary}: refresh restored the submitted bid from stale saved state" unless f.field.text == expected
@@ -177,7 +188,40 @@ begin
       end
     end
   end
-  puts 'PASS native Cash bids: invalid amounts clear for immediate retry; confirmations, refresh and late results preserve newer edits'
+  [false, true].each do |inline|
+    [false, true].each do |rematch|
+      f = CashBidAcknowledgementFixture.new(clock)
+      guest = nil
+      begin
+        f.type('200')
+        f.enter
+        raise 'Fixture did not capture the opening bid' unless f.wait.replay.state[:highest].zero?
+        guest = runner_for(f.h, 'Bob')
+        guest.instance_variable_set(:@clock, clock)
+        step(f.h, guest, 'Bob')
+        other = f.h.replay('Bob')
+        offer = {'kind'=>'question', 'action'=>'submit', 'question_id'=>f.h.game.surface_spec(other, 'Bob').id, 'answer'=>'300'}
+        status, = f.h.as('Bob') { guest.submit(session: f.h.session, replay: other, selection: offer, actor: 'Bob') }
+        raise 'Concurrent bid was not accepted' unless status == :ok && f.h.replay('Alice').state[:highest] == 300
+        before = f.h.events('Alice').length
+        if rematch
+          EltenAPI::Tasks.bid_ack_after_probe = lambda do |opts|
+            f.layout.session_id += 1 if opts[:ui].is_a?(GameRoomUI::PendingOperation)
+          end
+        end
+        f.submit(inline: inline)
+        expected = rematch ? [] : ['Enter an amount above 300 and at most 9900, or press A to go all-in.']
+        raise "A rejected bid must explain the latest offer exactly once: #{f.alerts.inspect}" unless f.alerts == expected
+        raise 'Late refusal edited a different game or retained the invalid bid' unless f.field.text == (rematch ? '200' : '')
+        raise 'Refusal should not post a second bid' unless before == f.h.events('Alice').length && f.h.replay('Alice').state[:highest] == 300
+      ensure
+        EltenAPI::Tasks.bid_ack_after_probe = nil
+        guest&.close
+        f.close
+      end
+    end
+  end
+  puts 'PASS native Cash bids: current raise limits, silent obsolete rejections, exact-once announcements, retry and draft ownership'
 ensure
   EltenAPI::Tasks.bid_ack_probe = nil
   EltenAPI::Tasks.bid_ack_after_probe = nil
