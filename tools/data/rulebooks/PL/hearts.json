@@ -5,6 +5,9 @@
       "id": "play",
       "paragraphs": [
         {
+          "pl": "Wszyscy wybierają po trzy karty jednocześnie. Nie musisz czekać, aż inni skończą."
+        },
+        {
           "pl": "W Kierki grają cztery osoby, każda na własny wynik. Talia ma 52 karty, więc każdy dostaje trzynaście. Unikaj zabierania kierów i damy pik: każdy kier daje punkt karny, a dama pik trzynaście. Pozostałe karty nie dają punktów. Najsilniejszy jest as, potem król, dama i dalsze karty aż do dwójki. Nie ma atutu."
         },
         {
@@ -32,6 +35,12 @@
     {
       "id": "controls",
       "paragraphs": [
+        {
+          "pl": "Ctrl+L: odczytaj karty z ostatniej lewy i kto ją wziął."
+        },
+        {
+          "pl": "Ctrl+P: przełącz między samymi nazwami kart a pełnymi komunikatami o zagraniach."
+        },
         {
           "pl": "Strzałki: przeglądaj karty lub pozycje menu."
         },

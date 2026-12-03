@@ -311,7 +311,7 @@ class GameScreen
         control: -> { {active: !wait.replay.finished?, players: @repository.players_for(@session),
           controllers: @session.fetch('__controllers', {}), session: @session, replay: wait.replay} },
         control_denied: ->(message) { alert(message) },
-        settings: GameRoomParticipantMenu.settings_callback(@game, client: @game_client),
+        settings: GameRoomParticipantMenu.settings_callback(@game, client: @game_client, program: @program),
         read_options: -> {
         source = wait.replay.finished? ? @room_snapshot&.table.to_h["game_options"] : @session["options"]
         speak(@game.table_options_announcement(@game.options_from_json(source)))

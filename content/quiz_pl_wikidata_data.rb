@@ -3,7 +3,7 @@ require 'json'
 module GameRoomContent
   module Packa0830f585cc4689a1e2a6335
     def self.load
-      JSON.parse(<<'QUIZ_DATA_5afe99a5105e0b49becf0b53e8f396ebca62ecc35b276bd9e2f0962738e5106d')
+      JSON.parse(<<'QUIZ_DATA_0c5387904bf44d23a51e4f37fcb2e94f96479a092bbd1351ddad6c032ac0bc98')
 {
   "questions": [
     {
@@ -15882,12 +15882,12 @@ module GameRoomContent
       "id": "1z10_07fc7bf24e585759",
       "category": "Geografia",
       "level": "medium",
-      "prompt": "W nazwach polskich miast jest słowo wola. Podaj przynajmniej jedną z tych nazw.",
-      "correct": "Stalowa Wola",
+      "prompt": "Nad którą rzeką leży Stalowa Wola?",
+      "correct": "Sanem",
       "wrong": [
-        "Nowa Sól",
-        "Zielona Góra",
-        "Biała Podlaska"
+        "Wisłokiem",
+        "Dunajcem",
+        "Wieprzem"
       ],
       "source": "https://huggingface.co/datasets/ipipan/maupqa",
       "source_dataset": "1z10/MAUPQA",
@@ -21130,7 +21130,7 @@ module GameRoomContent
       "id": "1z10_ead85ddaae6f801f",
       "category": "Geografia",
       "level": "medium",
-      "prompt": "Panie Konradzie, jak miał na imię norweski podróżnik, etnograf i geograf Heyerdahl?",
+      "prompt": "Jak miał na imię norweski podróżnik Heyerdahl, który dowodził wyprawą na tratwie Kon-Tiki?",
       "correct": "Thor",
       "wrong": [
         "Roald",
@@ -108074,7 +108074,7 @@ module GameRoomContent
       "id": "polqa_00653",
       "category": "Literatura",
       "level": "medium",
-      "prompt": "Jak nazywa się pisarz, autora „Dziennika pisanego nocą”?",
+      "prompt": "Kto napisał „Dziennik pisany nocą”?",
       "correct": "Gustaw Herling-Grudziński",
       "wrong": [
         "Witold Gombrowicz",
@@ -161466,12 +161466,12 @@ module GameRoomContent
       "id": "polqa_01986",
       "category": "Przyroda",
       "level": "medium",
-      "prompt": "Co to jest dzięcielina z „Pana Tadeusza”?",
-      "correct": "roślina",
+      "prompt": "Czym jest dzięcielina wspomniana w inwokacji do „Pana Tadeusza”?",
+      "correct": "Rośliną",
       "wrong": [
-        "bielizna",
-        "instrument muzyczny",
-        "ozdoba stroju"
+        "Tkaniną",
+        "Ozdobą stroju",
+        "Instrumentem muzycznym"
       ],
       "source": "https://huggingface.co/datasets/ipipan/polqa",
       "review_required": false,
@@ -216138,12 +216138,12 @@ module GameRoomContent
       "id": "polqa_04323",
       "category": "Społeczeństwo",
       "level": "medium",
-      "prompt": "Jak nazywamy przestępstwo polegające na zabiciu dziecka przez matkę podczas porodu?",
-      "correct": "dzieciobójstwo",
+      "prompt": "Która okoliczność, oprócz tego, że do czynu doszło w okresie porodu, jest warunkiem uznania go za dzieciobójstwo według polskiego Kodeksu karnego?",
+      "correct": "Matka działała pod wpływem przebiegu porodu",
       "wrong": [
-        "ojcobójstwo",
-        "bratobójstwo",
-        "ludobójstwo"
+        "Poród odbył się bez pomocy medycznej",
+        "Dziecko urodziło się przed terminem",
+        "Matka nie była pełnoletnia"
       ],
       "source": "https://huggingface.co/datasets/ipipan/polqa",
       "review_required": false,
@@ -219035,11 +219035,11 @@ module GameRoomContent
       "category": "Społeczeństwo",
       "level": "medium",
       "prompt": "Jak nazywa się waluta Argentyny?",
-      "correct": "Peso argentyńskie",
+      "correct": "Peso",
       "wrong": [
-        "Real brazylijski",
-        "Boliviano boliwijskie",
-        "Sol peruwiański"
+        "Real",
+        "Boliviano",
+        "Sol"
       ],
       "source": "https://huggingface.co/datasets/ipipan/maupqa",
       "source_dataset": "1z10/MAUPQA",
@@ -239904,7 +239904,7 @@ module GameRoomContent
   ],
   "source": "content/QUIZ_PL_GENERAL_SOURCES.txt"
 }
-QUIZ_DATA_5afe99a5105e0b49becf0b53e8f396ebca62ecc35b276bd9e2f0962738e5106d
+QUIZ_DATA_0c5387904bf44d23a51e4f37fcb2e94f96479a092bbd1351ddad6c032ac0bc98
     end
   end
 end

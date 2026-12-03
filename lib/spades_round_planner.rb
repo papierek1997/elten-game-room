@@ -171,8 +171,7 @@ module SpadesPlanning
             child = copy_state(world.state)
             child[:hands][actor].delete(card)
             child[:current_trick] << { player: actor, card: card }
-            index = child[:players].index(actor)
-            child[:current_player] = child[:players][(index + 1) % child[:players].length]
+            child[:current_player] = next_player(child, actor)
             partner_nil_trick_risk(child, actor, partner, budget) * world.weight
           end
           [card, risk / total]
@@ -194,8 +193,7 @@ module SpadesPlanning
         child = copy_state(state)
         child[:hands][actor].delete(card)
         child[:current_trick] << { player: actor, card: card }
-        index = child[:players].index(actor)
-        child[:current_player] = child[:players][(index + 1) % child[:players].length]
+        child[:current_player] = next_player(child, actor)
         next_value = partner_nil_trick_risk(child, root, partner, budget)
         value = allied ? [value, next_value].min : [value, next_value].max
         break if value == (allied ? 0.0 : 1.0)
@@ -526,7 +524,8 @@ module SpadesPlanning
     def begin_play(state)
       state[:phase] = :playing
       dealer = state[:dealer_index].to_i
-      state[:current_player] = state[:players][(dealer + 1) % state[:players].length]
+      seats = state.fetch(:seats, state[:players])
+      state[:current_player] = seats[(dealer + 1) % seats.length]
     end
 
     def play_round(
@@ -1087,7 +1086,7 @@ module SpadesPlanning
     end
 
     def next_player(state, actor)
-      players = state[:players]
+      players = state.fetch(:seats, state[:players])
       index = players.index { |player| same_player?(player, actor) }
       index == nil ? nil : players[(index + 1) % players.length]
     end

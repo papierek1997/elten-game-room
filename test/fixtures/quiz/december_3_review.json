@@ -1,0 +1,104 @@
+{
+  "changes": [
+    {
+      "id": "1z10_07fc7bf24e585759",
+      "before": {
+        "prompt": "W nazwach polskich miast jest słowo wola. Podaj przynajmniej jedną z tych nazw.",
+        "correct": "Stalowa Wola",
+        "wrong": [
+          "Nowa Sól",
+          "Zielona Góra",
+          "Biała Podlaska"
+        ]
+      },
+      "after": {
+        "prompt": "Nad którą rzeką leży Stalowa Wola?",
+        "correct": "Sanem",
+        "wrong": [
+          "Wisłokiem",
+          "Dunajcem",
+          "Wieprzem"
+        ]
+      }
+    },
+    {
+      "id": "1z10_ead85ddaae6f801f",
+      "before": {
+        "prompt": "Panie Konradzie, jak miał na imię norweski podróżnik, etnograf i geograf Heyerdahl?"
+      },
+      "after": {
+        "prompt": "Jak miał na imię norweski podróżnik Heyerdahl, który dowodził wyprawą na tratwie Kon-Tiki?"
+      }
+    },
+    {
+      "id": "polqa_00653",
+      "before": {
+        "prompt": "Jak nazywa się pisarz, autora „Dziennika pisanego nocą”?"
+      },
+      "after": {
+        "prompt": "Kto napisał „Dziennik pisany nocą”?"
+      }
+    },
+    {
+      "id": "polqa_01986",
+      "before": {
+        "prompt": "Co to jest dzięcielina z „Pana Tadeusza”?",
+        "correct": "roślina",
+        "wrong": [
+          "bielizna",
+          "instrument muzyczny",
+          "ozdoba stroju"
+        ]
+      },
+      "after": {
+        "prompt": "Czym jest dzięcielina wspomniana w inwokacji do „Pana Tadeusza”?",
+        "correct": "Rośliną",
+        "wrong": [
+          "Tkaniną",
+          "Ozdobą stroju",
+          "Instrumentem muzycznym"
+        ]
+      }
+    },
+    {
+      "id": "polqa_04323",
+      "before": {
+        "prompt": "Jak nazywamy przestępstwo polegające na zabiciu dziecka przez matkę podczas porodu?",
+        "correct": "dzieciobójstwo",
+        "wrong": [
+          "ojcobójstwo",
+          "bratobójstwo",
+          "ludobójstwo"
+        ]
+      },
+      "after": {
+        "prompt": "Która okoliczność, oprócz tego, że do czynu doszło w okresie porodu, jest warunkiem uznania go za dzieciobójstwo według polskiego Kodeksu karnego?",
+        "correct": "Matka działała pod wpływem przebiegu porodu",
+        "wrong": [
+          "Poród odbył się bez pomocy medycznej",
+          "Dziecko urodziło się przed terminem",
+          "Matka nie była pełnoletnia"
+        ]
+      }
+    },
+    {
+      "id": "1z10_8385220278c959b8",
+      "before": {
+        "correct": "Peso argentyńskie",
+        "wrong": [
+          "Real brazylijski",
+          "Boliviano boliwijskie",
+          "Sol peruwiański"
+        ]
+      },
+      "after": {
+        "correct": "Peso",
+        "wrong": [
+          "Real",
+          "Boliviano",
+          "Sol"
+        ]
+      }
+    }
+  ]
+}

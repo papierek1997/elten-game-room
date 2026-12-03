@@ -9,6 +9,7 @@ GameRoomPrivateCards.register('bouillabaisse', host: %w[private_deal], claim: %w
 
 module GameRoomGames
   class Bouillabaisse < DealtCardGame
+    prepend TrickTaking
     CARD_HAND_ORDER = PLAYROOM_HAND_ORDER
     using GameRoomLocalization::Translations
 

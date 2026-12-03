@@ -894,7 +894,7 @@ Przed opublikowaniem logu usuń z niego dane prywatne.
 
 ### Zgłaszanie pytań w Quizie
 
-W Quizie i przy pytaniach w Wyścigach kaczek Ctrl+B oznacza bieżące pytanie, a Ctrl+Shift+B poprzednie.
+W Quizie, Wyścigach kaczek i Awanturze o kasę Ctrl+B oznacza bieżące pytanie, a Ctrl+Shift+B poprzednie.
 Skróty nie otwierają formularza, więc możesz grać dalej. Dopiero po opuszczeniu
 stołu program zapyta, czy chcesz wysłać zgłoszenia. Wybierz „Tak”, opisz problem
 i naciśnij „Wyślij”. Formularz pokazuje też poprawną odpowiedź według zestawu.

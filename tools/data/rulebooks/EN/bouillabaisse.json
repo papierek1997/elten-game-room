@@ -88,6 +88,12 @@
       },
       "paragraphs": [
         {
+          "en": "Ctrl+L: read the cards from the last trick and who took it."
+        },
+        {
+          "en": "Ctrl+P: switch between card names alone and full play announcements."
+        },
+        {
           "en": "Arrows: browse your cards."
         },
         {

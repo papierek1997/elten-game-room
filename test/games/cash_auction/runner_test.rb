@@ -81,7 +81,8 @@ begin
     end
     room.assert_converged('immediate all-in', expected_count: before_count + 3)
     awarded = room.replay(actor)
-    assert(awarded.state[:phase] == (chest ? :drawing : :question_pending), 'All-in waited for the third call')
+    assert(awarded.state[:phase] == (chest ? :opening_chests : :question_pending), 'All-in did not immediately settle the auction')
+    assert(awarded.state[:eliminated][1], 'A bankrupt chest buyer survived for another round') if chest
     assert(room.events(actor).last['action'] == 'all_in', 'Native all-in lost its terminal identity')
     room.as(opponent) do
       assert_raises(GameRoomSessionRunner::StaleView) do

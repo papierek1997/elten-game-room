@@ -10,6 +10,7 @@ GameRoomPrivateCards.register("belote", host: %w[private_deal], claim: %w[privat
 module GameRoomGames
   using GameRoomLocalization::Translations
   class BeloteTable < DealtCardGame
+    prepend TrickTaking
     CARD_HAND_ORDER = PLAYROOM_HAND_ORDER
     PUBLIC_PLAYS = %w[play belote_play_meld].freeze
     include BeloteBidding
@@ -132,6 +133,10 @@ module GameRoomGames
       end
       if state[:phase] == :bidding && same_user?(state[:current_player], viewer)
         choices = bid_choices(state).map { |choice| ShortcutChoice.new(value: choice.to_s, label: bid_label(choice)) }
+        if choices.any? { |choice| choice.value == "pass" }
+          shortcuts << GameShortcut.new(key: "p", label: _('Pass'), kind: :action,
+            action_kind: "command", action_name: "belote_bid", payload: {"choice" => "pass"})
+        end
         shortcuts << GameShortcut.new(key: "b", kind: :choice, label: _('Choose a contract or pass'),
           prompt: bidding_header(state), choices: choices, action_kind: "command",
           action_name: "belote_bid", value_key: "choice")

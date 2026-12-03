@@ -7937,12 +7937,12 @@ D. Około 40 075 km
 Poprawna odpowiedź: D. Około 40 075 km
 
 993
-W nazwach polskich miast jest słowo wola. Podaj przynajmniej jedną z tych nazw.
-A. Stalowa Wola
-B. Nowa Sól
-C. Zielona Góra
-D. Biała Podlaska
-Poprawna odpowiedź: A. Stalowa Wola
+Nad którą rzeką leży Stalowa Wola?
+A. Sanem
+B. Wieprzem
+C. Wisłokiem
+D. Dunajcem
+Poprawna odpowiedź: A. Sanem
 
 994
 Na którym półwyspie leżą miasta Dubaj i Maskat?
@@ -10561,7 +10561,7 @@ D. Lubelskie
 Poprawna odpowiedź: A. Podlaskie
 
 1321
-Panie Konradzie, jak miał na imię norweski podróżnik, etnograf i geograf Heyerdahl?
+Jak miał na imię norweski podróżnik Heyerdahl, który dowodził wyprawą na tratwie Kon-Tiki?
 A. Fridtjof
 B. Roald
 C. Erik
@@ -54033,7 +54033,7 @@ D. Asparanoix
 Poprawna odpowiedź: B. Obelix
 
 6755
-Jak nazywa się pisarz, autora „Dziennika pisanego nocą”?
+Kto napisał „Dziennik pisany nocą”?
 A. Józef Czapski
 B. Witold Gombrowicz
 C. Andrzej Bobkowski
@@ -80729,12 +80729,12 @@ D. tylko zwierzęcych
 Poprawna odpowiedź: B. zwierzęcych i roślinnych
 
 10092
-Co to jest dzięcielina z „Pana Tadeusza”?
-A. roślina
-B. ozdoba stroju
-C. instrument muzyczny
-D. bielizna
-Poprawna odpowiedź: A. roślina
+Czym jest dzięcielina wspomniana w inwokacji do „Pana Tadeusza”?
+A. Tkaniną
+B. Instrumentem muzycznym
+C. Rośliną
+D. Ozdobą stroju
+Poprawna odpowiedź: C. Rośliną
 
 10093
 Jak nazywa się proces zmiany wysokości głosu u nastoletnich chłopców?
@@ -108065,12 +108065,12 @@ D. glosa
 Poprawna odpowiedź: D. glosa
 
 13509
-Jak nazywamy przestępstwo polegające na zabiciu dziecka przez matkę podczas porodu?
-A. dzieciobójstwo
-B. ojcobójstwo
-C. ludobójstwo
-D. bratobójstwo
-Poprawna odpowiedź: A. dzieciobójstwo
+Która okoliczność, oprócz tego, że do czynu doszło w okresie porodu, jest warunkiem uznania go za dzieciobójstwo według polskiego Kodeksu karnego?
+A. Poród odbył się bez pomocy medycznej
+B. Matka nie była pełnoletnia
+C. Matka działała pod wpływem przebiegu porodu
+D. Dziecko urodziło się przed terminem
+Poprawna odpowiedź: C. Matka działała pod wpływem przebiegu porodu
 
 13510
 Ile lat trwa kadencja Senatu w USA?
@@ -109514,11 +109514,11 @@ Poprawna odpowiedź: D. W 1945 roku
 
 13690
 Jak nazywa się waluta Argentyny?
-A. Peso argentyńskie
-B. Real brazylijski
-C. Sol peruwiański
-D. Boliviano boliwijskie
-Poprawna odpowiedź: A. Peso argentyńskie
+A. Boliviano
+B. Sol
+C. Real
+D. Peso
+Poprawna odpowiedź: D. Peso
 
 13691
 Na ilufuntowym banknocie znajduje się portret Winstona Churchilla?

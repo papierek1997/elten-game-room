@@ -63,7 +63,7 @@
           "cs": "Po nabídce ukončí licitaci tři pasy za sebou. Poslední nabídka určí závazek. Pokud na začátku pasují všichni čtyři hráči, rozdání skončí bez bodů a rozdává další hráč."
         },
         {
-          "cs": "Klávesa L přečte licitaci; pomocí Ctrl+L ji můžete projít po jednotlivých hláškách."
+          "cs": "Klávesa L přečte licitaci; pomocí Shift+L ji můžete projít po jednotlivých hláškách."
         }
       ]
     },
@@ -242,6 +242,12 @@
       },
       "paragraphs": [
         {
+          "cs": "Ctrl+L: přečte karty posledního zdvihu a jméno hráče, který ho získal."
+        },
+        {
+          "cs": "Ctrl+P: přepíná mezi samotnými názvy karet a úplným hlášením o zahrané kartě."
+        },
+        {
           "cs": "Šipky: procházení karet nebo hlášek."
         },
         {
@@ -254,7 +260,7 @@
           "cs": "L: přečtení licitace."
         },
         {
-          "cs": "Ctrl+L: procházení licitace."
+          "cs": "Shift+L: procházení licitace."
         },
         {
           "cs": "H: vlastní karty a figurové body."

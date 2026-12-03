@@ -270,6 +270,12 @@ through their surface specifications to `RealtimeInformation`, so a requested
 score readout in live play or a recording has one owner. Automatic point speech
 does not gain this suffix.
 
+Trick-taking games use `GameRoomGames::TrickTaking`: Ctrl+L reads the last
+completed public trick in play order, with the winner last. Ctrl+P toggles
+compact spoken plays for the local user across these games. Never shorten
+canonical history, expose partial simultaneous reveals or consume native
+editing shortcuts. Bridge's auction browser uses Shift+L.
+
 Ctrl+T reads game duration and Ctrl+Shift+T the current or last round. These
 are ordinary read-only announcement shortcuts carrying `duration_scope`; the
 screen resolves their text at activation, not when the form is built. Grid

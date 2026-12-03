@@ -84,6 +84,11 @@ module GameRoomTeams
       Array.new(@team_count) { |index| "team:#{index}" }
     end
 
+    def playing_order
+      teams = team_ids.map { |unit| members_for(unit) }
+      @team_size.times.flat_map { |index| teams.map { |members| members[index] } }
+    end
+
     def team_index_for(participant)
       index = @players.index { |player| GameRoomParticipants.same?(player, participant) }
       index == nil ? nil : @seats[index]

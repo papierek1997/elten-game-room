@@ -5,17 +5,31 @@ game = GameRoomGames::HeartsTable.new
 h, runners = PrivateCardGamesTest.create(game, users: %w[Alice Bob Carol Dan])
 begin
   PrivateCardGamesTest.assert_private(h)
+  pass_count, pass_views = 0, {}
   65.times do
     replay = h.replay(h.users.first)
     actor = replay.current_player
     action = if replay.state[:phase] == :opening
       actor = h.users.find { |viewer| game.automatic_action(h.replay(viewer), viewer) }
       game.automatic_action(h.replay(actor), actor) if actor
+    elsif replay.state[:phase] == :passing
+      # Four clients read the same stack before any of their selections arrive.
+      pass_views = h.users.to_h { |user| [user, h.replay(user)] } if (pass_count % h.users.size).zero?
+      actor = h.users.reverse.rotate(pass_count / h.users.size)[pass_count % h.users.size]
+      game.legal_actions(pass_views.fetch(actor), actor).first
     elsif actor
       game.legal_actions(h.replay(actor), actor).first
     end
     assert(action, "Missing action in #{replay.state[:phase]}, actor #{actor.inspect}, hands #{replay.state[:hands].transform_values(&:size)}, views #{h.users.map { |viewer| current = h.replay(viewer); [viewer, current.current_player, current.state[:passes], current.accepted_events.last&.fetch("action")] }.inspect}")
-    PrivateCardGamesTest.submit(h, runners, actor, action)
+    if replay.state[:phase] == :passing
+      h.as(actor) do
+        result = runners.fetch(actor).submit(session:h.session, replay:pass_views.fetch(actor), selection:action, actor:actor)
+        assert(result.first == :ok, "The session refused a simultaneous private pass: #{result.first}")
+      end
+      pass_count += 1
+    else
+      PrivateCardGamesTest.submit(h, runners, actor, action)
+    end
     if action['kind'] == 'card' && replay.state[:phase] == :passing
       after = h.replay(actor)
       hand = game.surface_spec(after, actor).zones.first

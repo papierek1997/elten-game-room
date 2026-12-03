@@ -5,6 +5,10 @@
       "id": "play",
       "paragraphs": [
         {
+          "en": "Everyone chooses their three cards at the same time. You do not have to wait for another player to finish.",
+          "pl": "Wszyscy wybierają po trzy karty jednocześnie. Nie musisz czekać, aż inni skończą."
+        },
+        {
           "en": "Four people play individually with a 52-card deck. Everyone receives thirteen cards. Avoid winning hearts and the queen of spades: every heart is one penalty point and that queen is thirteen. Other cards score nothing. Aces are highest, then kings, queens and so on down to twos. There are no trumps.",
           "pl": "W Kierki grają cztery osoby, każda na własny wynik. Talia ma 52 karty, więc każdy dostaje trzynaście. Unikaj zabierania kierów i damy pik: każdy kier daje punkt karny, a dama pik trzynaście. Pozostałe karty nie dają punktów. Najsilniejszy jest as, potem król, dama i dalsze karty aż do dwójki. Nie ma atutu."
         },
@@ -38,6 +42,14 @@
     {
       "id": "controls",
       "paragraphs": [
+        {
+          "en": "Ctrl+L: read the cards from the last trick and who took it.",
+          "pl": "Ctrl+L: odczytaj karty z ostatniej lewy i kto ją wziął."
+        },
+        {
+          "en": "Ctrl+P: switch between card names alone and full play announcements.",
+          "pl": "Ctrl+P: przełącz między samymi nazwami kart a pełnymi komunikatami o zagraniach."
+        },
         {
           "en": "Arrows: browse cards or menu choices.",
           "pl": "Strzałki: przeglądaj karty lub pozycje menu."

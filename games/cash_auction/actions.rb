@@ -148,6 +148,13 @@ module GameRoomGames
         budget = bot_bid_budget(state, seat, maximum)
         return -10.0 if amount > budget
 
+        if action['answer'] == 'A' && !state[:chest] && state[:options]['auction_rules_version'].to_i >= 7 &&
+            state[:question_target] - state[:completed_rounds] == 1
+          rival = R.active_seats(state).reject { |other| other == seat }.map { |other| state[:cash][other] }.max
+          cash = state[:cash][seat]
+          return 3.0 if rival && cash < rival && cash + state[:pot] >= rival
+        end
+
         # Prefer the cheaper legal bid, not an unnecessary all-in. The limit
         # applies to the full stake so repeated small raises cannot evade it.
         1.0 + (budget - amount).to_f / [budget, 1].max
@@ -161,10 +168,12 @@ module GameRoomGames
           # base. This conservative public-data ceiling is fixed per auction.
           return maximum * 36 / 1036
         end
-        rounds_left = [state[:options]['rounds'] - state[:completed_rounds], 1].max
+        rounds_left = [(state[:question_target] || state[:options]['rounds']) - state[:completed_rounds], 1].max
         active = R.active_seats(state)
         # On the last round, passing cannot rescue a player who is behind.
-        trailing = active.any? { |other| state[:cash][other] + state[:contributions][other] > maximum }
+        lead = active.map { |other| state[:cash][other] + state[:contributions][other] }.max || maximum
+        deficit = [lead - maximum, 0].max
+        trailing = deficit.positive?
         return maximum if rounds_left == 1 && trailing
 
         reserve = [state[:options]['ante'] * (rounds_left - 1), maximum / 2].min
@@ -175,6 +184,14 @@ module GameRoomGames
         paid = R.revised?(state) ? state[:contributions].sum : state[:contributions][seat]
         pool = [state[:pot] - paid, 0].max
         budget = [maximum / [rounds_left, 4].max, pool / 3].max
+        if trailing && state[:options]['auction_rules_version'].to_i >= 7
+          # Only use balances at the start of bidding. A valuable carried
+          # pool and fewer remaining chances warrant a bigger, bounded risk.
+          opportunity = [deficit, pool].min
+          pressure = opportunity / [rounds_left, 3].min
+          reserve = [reserve - pressure, 0].max
+          budget += pressure + [pool / 5, deficit / 2].min
+        end
         if (state[:pass_counts][seat] + 1) % 3 == 0 && (!R.revised?(state) || state[:contributions][seat].zero?)
           penalty = R.inactivity_penalty(state, seat)
           budget = [budget, state[:contributions][seat] + penalty].max

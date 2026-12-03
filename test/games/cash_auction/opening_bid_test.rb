@@ -106,13 +106,13 @@ assert_equal(closed, match.game.build_session_game.replay(match.session, match.e
 
 # Already bound histories keep their accepted bids and existing settlement
 # policies; a new-game marker must not silently change v5's percentage rules.
-(1...R::CURRENT_VERSION).each do |version|
+(1...6).each do |version|
   match = opening_match(version:version)
   match.bid('Alice', 1)
   assert_equal(1, match.replay.state[:highest], "Published v#{version} opening was reinterpreted")
   assert_equal(match.replay, match.game.build_session_game.replay(match.session, match.events, match.repository))
 end
-[5, R::CURRENT_VERSION].each do |version|
+[5, 6, R::CURRENT_VERSION].each do |version|
   state = R.initial(%w[Alice Bob], 'auction_rules_version'=>version)
   assert(R.revised?(state) && R.percentage_chests?(state) && R.percentage_penalty?(state[:options]), 'A rules bump dropped an earlier policy')
   assert_equal(50, R.inactivity_penalty(state, 0))

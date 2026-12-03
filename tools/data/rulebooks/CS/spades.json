@@ -135,6 +135,9 @@
       },
       "paragraphs": [
         {
+          "cs": "V dražbě i při hře se družstva pravidelně střídají. Než přijde řada na spoluhráče, hraje po jednom hráči z každého dalšího družstva."
+        },
+        {
           "cs": "V týmu hlásí každý vlastní závazek a hraje vlastní karty, ale při jeho plnění si můžete pomáhat."
         },
         {
@@ -178,6 +181,12 @@
       },
       "paragraphs": [
         {
+          "cs": "Ctrl+L: přečte karty posledního zdvihu a jméno hráče, který ho získal."
+        },
+        {
+          "cs": "Ctrl+P: přepíná mezi samotnými názvy karet a úplným hlášením o zahrané kartě."
+        },
+        {
           "cs": "Šipky: procházet karty."
         },
         {
@@ -202,7 +211,7 @@
           "cs": "I: přečíst vlastní závazek, získané zdvihy a číslo právě hraného zdvihu."
         },
         {
-          "cs": "V: přečíst získané zdvihy a závazky všech hráčů."
+          "cs": "V: přečte zdvihy a závazky družstev, v samostatné hře jednotlivých hráčů."
         },
         {
           "cs": "S: přečíst skóre."

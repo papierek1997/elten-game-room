@@ -919,7 +919,7 @@ Elimina los datos privados del registro antes de publicarlo.
 
 ### Avisar de errores en Quiz
 
-En Quiz y en las preguntas de Carrera de patos, Ctrl+B marca la pregunta actual y Ctrl+Shift+B la anterior. Estos atajos no abren formularios, así que puedes seguir jugando. Al salir de la mesa, elige «Sí» cuando el programa te pregunte si quieres enviar los avisos, describe cada problema y pulsa «Enviar». El formulario también muestra la respuesta que el conjunto considera correcta. La pregunta y sus respuestas se incluyen automáticamente. Si eliges «No», se descartan las marcas; los avisos no se guardan como borradores.
+En Quiz, Carrera de patos y Subasta por el bote, Ctrl+B marca la pregunta actual y Ctrl+Shift+B la anterior. Estos atajos no abren formularios, así que puedes seguir jugando. Al salir de la mesa, elige «Sí» cuando el programa te pregunte si quieres enviar los avisos, describe cada problema y pulsa «Enviar». El formulario también muestra la respuesta que el conjunto considera correcta. La pregunta y sus respuestas se incluyen automáticamente. Si eliges «No», se descartan las marcas; los avisos no se guardan como borradores.
 
 ### Tus propios conjuntos de preguntas
 

@@ -15,6 +15,7 @@ module GameRoomGames
   # The private-hand adapter preserves the same rules and presentation.
   # The interface never announces cards passed to the other defenders.
   class Tysiac < Base
+    prepend TrickTaking
     include SharedWins
     include AccountCardReplay
     def round_pause_seconds(_replay); GameRoomRoundPause::SECONDS; end
@@ -467,6 +468,10 @@ module GameRoomGames
       state = replay.state
       shortcuts = [announcement_shortcut(key: "r", label: _("read the current contract"),
         message: current_contract_text(state))]
+      if state[:phase] == :bidding && same_user?(state[:current_player], viewer) && legal_bid_values(state, viewer).include?("pass")
+        shortcuts << GameShortcut.new(key: "p", label: _("Pass"), kind: :action,
+          action_kind: "command", action_name: "bid", payload: {"bid" => "pass"})
+      end
       if surrender_available?(state, viewer)
         shortcuts << GameShortcut.new(key: "r", modifiers: [:shift], label: _("Surrender the deal"),
           kind: :action, action_kind: "command", action_name: "surrender", payload: {})
@@ -1725,6 +1730,11 @@ module GameRoomGames
       mode, card = value.to_s.split("|", 2)
       raise ArgumentError, "invalid play" if card == nil || !deck.include?(card)
       [mode, card]
+    end
+
+    def card_from_trick_event(event, announcement: false)
+      mode, card = parse_play(event.fetch('value'))
+      card unless announcement && mode == 'marriage'
     end
 
     def card_rank(card)

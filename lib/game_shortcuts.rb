@@ -10,6 +10,7 @@ module GameRoomShortcuts
     material: ["s", -> { _("read the remaining pieces of each player") }],
     hand: ["h", -> { _("read your hand") }],
     table_cards: ["c", -> { _("read the cards on the table") }],
+    last_trick: ["l", -> { _("read the previous trick") }, [:control]],
     table_cards_list: ["c", -> { _("browse the cards on the table") }, [:control]],
     led_suit: ["f", -> { _("read the led suit") }],
     bidding: ["b", -> { _("read the bids") }],
