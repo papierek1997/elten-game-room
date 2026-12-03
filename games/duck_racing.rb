@@ -500,11 +500,8 @@ module GameRoomGames
         if host && (action = Logic::Session.automatic(state, now_ms: (context.now.to_f * 1000).round))
           return base.merge("action" => action)
         end
-      elsif host
-        racer = state[:race][:racers].fetch(state[:race][:turn])
-        if racer[:frozen_turns].positive? || racer[:skip_turns].positive?
-          return {"kind" => "duck", "action" => "race", "input" => {"kind" => "skip"}}
-        end
+      elsif host && skipped_race_turn?(replay)
+        return {"kind" => "duck", "action" => "race", "input" => {"kind" => "skip"}}
       end
       nil
     end
@@ -515,7 +512,7 @@ module GameRoomGames
       round, seat = state[:round], player_index(replay.players, actor)
       return false unless seat
       return local["duck_host"] == true && !state[:fingerprint].nil? unless state[:race]
-      return false unless round
+      return local["duck_host"] == true && skipped_race_turn?(replay) unless round
       challenge = round[:challenge][:id]
       participant = round[:challenge][:participants].include?(seat)
       if participant
@@ -547,6 +544,12 @@ module GameRoomGames
         before.state[:session_id] == after.state[:session_id] &&
         before.state.dig(:round, :challenge, :id) == selection["challenge"] &&
         after.state.dig(:round, :challenge, :id) == selection["challenge"]
+    end
+
+    private def skipped_race_turn?(replay)
+      race = replay&.state&.dig(:race)
+      return false unless race && !replay.state[:round] && !replay.finished?
+      Logic::Race.blocked?(race[:racers].fetch(race[:turn]))
     end
 
     def controller_change_phase_error(_replay); nil; end

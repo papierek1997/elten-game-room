@@ -14,7 +14,7 @@ repository = h.repository
 # that arrived, including in history; an observer hears the public effects.
 (1..30).each do |square|
   history = []
-  movement = LOGIC::Board::Move.new(square - 1, square, 1, false)
+  movement = LOGIC::Board.advance(0, by: square - 1, laps: 1)
   game.send(:append_notices, history, [[:moved, 0, movement], [:feathers, 0, 1]], 77, players)
   assert_equal([:moved, :scenery, :feathers], history.map(&:kind))
   assert_equal('Alice', history[1].actor)

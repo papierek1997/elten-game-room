@@ -9,10 +9,10 @@ assert_equal((1..30).to_a, board::SQUARES.keys)
 [-61, -31, -1, 29, 59, 89].each { |progress| assert_equal(30, board.square(progress)) }
 [-60, -30, 0, 30, 60].each { |progress| assert_equal(1, board.square(progress)) }
 assert_raises(ArgumentError) { board.square(0.1) }
-assert_equal(board::Move.new(29, 30, 1, false), board.advance(30, by: -1, laps: 3))
-assert_equal(board::Move.new(5, 6, 1, false), board.advance(75, by: -70, laps: 3))
-assert_equal(board::Move.new(0, 1, 1, false), board.advance(75, by: -100, laps: 3))
-assert_equal(board::Move.new(89, 30, 3, false), board.advance(88, by: 1, laps: 3))
+assert_equal(board::Move.new(29, 30, 1, false, 2), board.advance(30, by: -1, laps: 3))
+assert_equal(board::Move.new(5, 6, 1, false, 3), board.advance(75, by: -70, laps: 3))
+assert_equal(board::Move.new(0, 1, 1, false, 3), board.advance(75, by: -100, laps: 3))
+assert_equal(board::Move.new(89, 30, 3, false, 3), board.advance(88, by: 1, laps: 3))
 assert_equal(true, board.advance(89, by: 1, laps: 3).finished)
 assert_equal(true, board.advance(89, by: 15, laps: 3).finished)
 assert_raises(ArgumentError) { board.advance(-1, by: 1, laps: 3) }

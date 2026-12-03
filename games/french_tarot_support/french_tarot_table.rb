@@ -86,7 +86,7 @@ module GameRoomGames
         hand: hand, seats: seats.size,
         attackers: known_attackers.uniq.map { |name| player_index(seats, name) },
         unknown_partners: !(called - public_owners.keys - owned).empty?)
-      if seats.size == 4
+      if seats.size == 4 && GameRoomTrickForecast.applicable?(hand, legal)
         taker = seats.index(state[:taker])
         units = seats.each_index.map { |seat| seat == taker ? 0 : 1 }
         known_discard = seats.index(actor) == taker && %i[petite pousse garde].include?(state[:contract])

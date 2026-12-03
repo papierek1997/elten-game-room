@@ -138,6 +138,7 @@ module GameRoomGames
         hand: hand, partner_winning: allied.call(table, who)) }
       hand = hand_for(state, actor).map { |card| JassCards.decode(card) }
       preferred = policy.call(legal, current, seat, hand)
+      return preferred && JassCards.encode(preferred) unless GameRoomTrickForecast.applicable?(hand, legal)
       played = GameRoomTrickForecast.public_plays(GameRoomParticipantDecisionEvents.for(replay), seats, JassCards::DECODED)
       view = {seat: seat, units: units, hand: hand, counts: seats.map { |player| state[:hands][player].size },
         played: played, trick: current, deck: JassRules::DECK}

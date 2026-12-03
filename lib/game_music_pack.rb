@@ -34,8 +34,14 @@ class GameRoomMusicPack
     File.join(@directory, name)
   end
 
-  def removable?
-    installed? || File.file?(File.join(@directory, REMOVING))
+  # Only the management UI calls this. Verified tracks from a cancelled first
+  # download can be resumed OR removed, but must never become playable yet.
+  def management_state
+    return :installed if installed?
+    return :absent unless File.directory?(@directory)
+    return :removing if File.file?(File.join(@directory, REMOVING))
+    return :partial if GameRoomMusicManifest::FILES.any? { |name, _| File.file?(File.join(@directory, name)) }
+    :absent
   end
 
   def owns_track?(path)

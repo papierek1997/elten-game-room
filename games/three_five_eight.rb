@@ -38,14 +38,12 @@ module GameRoomGames
       def choose(game:, replay:, actor:, context: nil, **arguments)
         information = game.bot_decision_context(replay, actor)
         fallback = super(game: game, replay: replay, actor: actor, context: information, **arguments)
-        if replay.state[:phase] == :playing && information[:hand].size <= 4
-          actions = arguments.fetch(:actions)
-          if fallback
-            card = game.bot_endgame_card(replay, actor, information, fallback.fetch('card'))
-            return actions.find { |action| action['card'] == card } || fallback
-          end
-        end
-        fallback
+        return fallback unless replay.state[:phase] == :playing && fallback
+        actions = arguments.fetch(:actions)
+        return fallback unless GameRoomTrickForecast.applicable?(information[:hand], actions)
+
+        card = game.bot_endgame_card(replay, actor, information, fallback.fetch('card'))
+        actions.find { |action| action['card'] == card } || fallback
       end
     end
 

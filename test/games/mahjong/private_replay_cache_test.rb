@@ -136,6 +136,17 @@ end
     assert(!empty.state.key?(:private_audit_sources), 'Cache invented a truthy audit tape before mahjong_begin')
     checked_private_cache(tested, initial.session, [], repository, label: "#{variant}/empty-warm", applies: 0, audits: 0)
 
+    # Keep the deliberately longer, rejected tail out of the separate
+    # longest-prefix/short historical-view sequence tested below.
+    projection = GameRoomGames::Mahjong.new
+    checked_private_cache(projection, initial.session, initial.events, repository, label: "#{variant}/sealed")
+    accepted, = checked_private_cache(projection, initial.session, initial.events, repository, label: "#{variant}/sealed-warm", applies: 0, audits: 0)
+    assert(accepted.accepted_events.equal?(initial.events), 'A fully accepted native log was copied while publishing a private hand')
+    invalid = initial.events.last.merge('__id'=>native.event_id(initial.events.last).to_i + 1, 'action'=>'unknown_tile_action')
+    dirty = GameRoomSnapshot::EventLog.append_owned(initial.events, [invalid])
+    filtered, = checked_private_cache(projection, initial.session, dirty, repository, label: "#{variant}/partially-accepted")
+    assert(filtered.accepted_events == initial.events && !filtered.accepted_events.equal?(dirty), 'A refused private receipt entered the accepted log')
+
     # The raw -> shorter historical -> full hit -> sealed winning append
     # sequence must not retain foreign Hash identities in either audit tape.
     raw = initial.events.map { |event| GameRoomSnapshot.copy(event) }

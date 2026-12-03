@@ -1,5 +1,6 @@
 require_relative "../../games/catalog"
 require_relative "../../lib/game_spatial_sound"
+require_relative "../support/dealt_card_games"
 
 def assert(value, message); raise message unless value; end
 
@@ -30,5 +31,26 @@ end
 end
 %w[bingo/draw liars_dice/deal roulette/spin cash_auction/wheel cash_auction/auction_start cash_auction/question cash_auction/answer].each do |path|
   assert(position.call(*path.split("/")).nil?, "#{path}: shared sound came from the host's seat")
+end
+[
+  ['spades', 2, [0,0,1,1], %w[A C B D]], ['bridge', 2, [0,0,1,1], %w[A C B D]],
+  ['belote', 2, [0,0,1,1], %w[A C B D]], ['jass', 2, [0,0,1,1], %w[A C B D]],
+  ['cribbage', 2, [0,0,1,1], %w[A C B D]],
+  ['spades', 2, [0,0,1,1,2,2], %w[A C E B D F]], ['cribbage', 3, [0,0,0,1,1,1], %w[A D B E C F]],
+  ['spades', 0, [], %w[A B C D]], ['hearts', 0, [], %w[A B C D]]
+].each do |id, size, groups, seats|
+  game = catalog.build(id)
+  players = ('A'..'F').first(seats.length)
+  chosen = size.zero? ? game.default_options : game.with_team_assignment({'team_size' => size}, players: players, seats: groups)
+  session = {'options' => JSON.generate(game.game_start_options(chosen, players: players))}
+  repo = GameRoomTest::DealtCardTable::Repository.new(players)
+  view = game.replay(session, [], repo)
+  assert(view.players == players, "#{id}: presenting a seat must not reorder the stored roster")
+  [seats.first, seats.last, 'spectator'].each do |viewer|
+    seats.each do |actor|
+      direction = GameRoomSpatialSound.event_position(program, game, {'action'=>'play', 'actor'=>actor}, view, view, repo, viewer, session)
+      assert(direction == GameRoomSpatialSound.position(seats, viewer, actor), "#{id}: #{actor} in the wrong seat for #{viewer}")
+    end
+  end
 end
 puts "PASS 3D sound catalogue: #{placed.length} games opt in, audio/realtime/private-client games do not"

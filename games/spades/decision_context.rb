@@ -129,6 +129,8 @@ module GameRoomGames
         }
         result[:known_hands] = known_hands if omniscient
         if state[:phase] == :playing
+          result[:nil_table] = bot_nil_table(state, actor)
+          result[:contract_plan] = bot_contract_plan(state, actor, result)
           result[:expiring_control] = bot_expiring_contract_control(state, actor, result)
         end
         result[:round_plan] = if plan_round

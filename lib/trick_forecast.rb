@@ -9,6 +9,12 @@ class GameRoomTrickForecast
   attr_reader :stats
   ORDINARY_PLAYS = %w[play].freeze
 
+  # Opening play uses the game's own heuristic; a forced play has no
+  # alternatives to compare. Check before constructing the public-history view.
+  def self.applicable?(hand, legal)
+    legal.size > 1 && hand.size <= 4
+  end
+
   def self.public_plays(events, players, decoded, actions: ORDINARY_PLAYS)
     indices = players.each_with_index.to_h { |player, seat| [player.to_s.downcase, seat] }
     events.reverse_each.take_while { |event| !%w[deal private_deal].include?(event['action']) }.reverse_each.filter_map do |event|
@@ -30,7 +36,7 @@ class GameRoomTrickForecast
     # Long-deal greedy continuations are an unreliable substitute for knowing
     # an opponent's policy. Concentrate this inexpensive lookahead on the
     # constrained endgame instead of overriding sound opening heuristics.
-    return fallback if cards.size <= 1 || @view.fetch(:hand).size > 4
+    return fallback unless self.class.applicable?(@view[:hand], cards)
     worlds = possible_hands
     return fallback if worlds.empty?
     candidates = ([fallback] + cards).uniq

@@ -13,6 +13,7 @@ GameRoomServerRandom.register('spades', ['deal'])
 module GameRoomGames
   using GameRoomLocalization::Translations
   class Spades < Base
+    include ClockwiseSoundSeats
     prepend TrickTaking
     include AccountCardReplay
     def round_pause_seconds(_replay); GameRoomRoundPause::SECONDS; end
