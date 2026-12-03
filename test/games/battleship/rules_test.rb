@@ -187,6 +187,10 @@ end
 assert(board.complete.call(laid), "the whole fleet cannot be placed by hand")
 assert(laid.count { |cells| cells.length == 1 } == 4, "the one mast ships were not placed")
 assert(board.place.call([], 55, 55) == [[55], nil], "a one mast ship cannot be marked on a single square")
+assert(board.placed_message.call([55], []) == "Single-mast ship placed at F6.",
+  "A one-square ship should announce one location, not a range or a plural")
+assert(board.placed_message.call([0, 1, 2, 3], []) == "Ship placed from A1 to D1. Length: 4.",
+  "Placement must still identify both ends of a longer ship")
 assert(board.place.call(laid, 55, 55).first == nil, "a ship was placed beyond the fleet")
 
 status, = game.action_for({ "kind" => "command", "action" => "seal" }, replay, "Alice", context: context)

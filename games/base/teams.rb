@@ -2,11 +2,13 @@ require_relative '../../lib/game_room_localization'
 
 module GameRoomGames
   using GameRoomLocalization::Translations
-  # Opt in only if :seats is this game's public clockwise array of names.
+  # Opt in when the public state carries the fixed clockwise array of names.
   # Membership and scoring order remain unchanged, including in old replays.
   module ClockwiseSoundSeats
+    SOUND_SEAT_KEY = :seats
+
     def spatial_sound_seats(replay)
-      replay.state&.[](:seats) || replay.players
+      replay.state&.[](self.class::SOUND_SEAT_KEY) || replay.players
     end
   end
 

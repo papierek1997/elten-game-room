@@ -26,7 +26,8 @@ module GameRoomSpatialSound
   # behind sound odd, so the others share a front arc of this half-width in
   # degrees, by table size: three players about 11 and 1 o'clock, four about
   # 10, 12 and 2, five or more packed within 9:30 to 2:30.
-  FRONT_SPREAD = { 3 => 30.0, 4 => 60.0, 5 => 75.0 }.freeze
+  FRONT_SPREAD = { 3 => 30.0, 4 => 60.0 }.freeze
+  WIDE_FRONT_SPREAD = 75.0
 
   module_function
 
@@ -53,7 +54,7 @@ module GameRoomSpatialSound
     return 0.0 if step == 0
     others = count - 1
     return 180.0 if others == 1
-    spread = FRONT_SPREAD.fetch(count, FRONT_SPREAD.values.last)
+    spread = FRONT_SPREAD.fetch(count, WIDE_FRONT_SPREAD)
     180.0 - spread + 2.0 * spread * (step - 1) / (others - 1)
   end
 

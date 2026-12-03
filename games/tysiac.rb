@@ -18,6 +18,9 @@ module GameRoomGames
     prepend TrickTaking
     include SharedWins
     include AccountCardReplay
+    include ClockwiseSoundSeats
+    # A resting dealer still has a physical seat; round_players may omit it.
+    SOUND_SEAT_KEY = :play_order
     def round_pause_seconds(_replay); GameRoomRoundPause::SECONDS; end
     def standard_round_end_sound?; false; end
     CARD_HAND_ORDER = PLAYROOM_HAND_ORDER

@@ -2,6 +2,7 @@
 require "json"
 require "digest"
 require_relative "card_game"
+require_relative "public_event_replay"
 require_relative "../lib/game_bots"
 require_relative "../lib/biblios_strategy"
 require_relative "../lib/biblios_category_model"
@@ -13,6 +14,7 @@ GameRoomServerRandom.register('biblios', ['start'])
 module GameRoomGames
   using GameRoomLocalization::Translations
   class Biblios < CardGame
+    include AccountCardReplay
     def player_spatial_audio?; true; end
     CATEGORIES = %w[p m f h s].freeze
     CARD_HAND_ORDER = CardHandOrder.new(default_sort: 'none', sort_modes: %w[none], suits: CATEGORIES, ranks: %w[1 2 3 4])
@@ -96,15 +98,9 @@ module GameRoomGames
       choice == nil ? "" : choice.label
     end
 
-    def replay(session, events, repository)
-      players = repository.players_for(session)
-      state = initial_state(players, options_from_json(session["options"]))
-      GameRoomPrivateCardLedger.initialize_state(state, session) if GameRoomPrivateCards.enabled?(session)
-      accepted = []
-      history = [starting_history(players)]
-      seen = {}
-
-      events.each do |event|
+    private def reduce_public_events(state, events, repository, session, seen, history)
+      players = state[:players]
+      events.each_with_index do |event, index|
         break if state[:phase] == :finished
 
         event_id = repository.event_id(event).to_s
@@ -114,13 +110,14 @@ module GameRoomGames
         actor = repository.actor_of(event, session)
         next unless players.any? { |player| same_user?(player, actor) }
         next if event["action"].to_s == "start" && !same_user?(actor, players.first)
-        applied = apply_replay_event(state, event, session, repository, history)
-        accepted << event if applied
+        yield event, index if apply_replay_event(state, event, session, repository, history)
       end
+    end
 
+    private def public_replay_result(state, accepted, history)
       Replay.new(
         board: nil,
-        players: players,
+        players: state[:players],
         current_player: state[:current_player],
         winner: state[:winner],
         draw: state[:tie],

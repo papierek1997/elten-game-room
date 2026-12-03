@@ -956,12 +956,15 @@ module GameRoomGames
       state[:straight_direction] = nil
     end
 
-    def too_late_interception?(state, actor, card)
+    def interception_penalty_window?(state, actor)
       state[:phase] == :playing && !state[:buzzer_active] && !colour_choice_pending?(state) &&
         state[:options]["interceptions"] && state[:current_player] != nil &&
         !same_user?(actor, state[:current_player]) &&
-        active_players(state).any? { |player| same_user?(player, actor) } &&
-        hand_for(state, actor).include?(card) && !interceptable?(state, card)
+        active_players(state).any? { |player| same_user?(player, actor) } && !hand_for(state, actor).empty?
+    end
+
+    def too_late_interception?(state, actor, card)
+      interception_penalty_window?(state, actor) && hand_for(state, actor).include?(card) && !interceptable?(state, card)
     end
 
     def can_draw?(state, actor)

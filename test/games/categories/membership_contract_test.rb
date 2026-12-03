@@ -76,6 +76,31 @@ end
 
 f = CategoriesMembershipFixture.new
 f.answer('Bob')
+f.context.now = f.replay.state.fetch(:deadline) + 3
+revealing = f.commit('Alice')
+assert(f.game.participant_status(revealing, 'bOb') == 'waiting to reveal' && f.game.participant_status(revealing, 'Dave').nil?,
+  'Only submitted, unrevealed answers should mark their owners as pending')
+f.commit('Bob')
+f.commit('Alice')
+f.grade
+f.context.now = f.commit('Alice').state.fetch(:resume_at)
+r2 = f.commit('Alice')
+assert(r2.state[:judge] == 'Bob', 'Second-round judge did not rotate')
+r2.state[:active_players].each do |actor|
+  f.commit(actor, surface_action('answer_sheet', 'submit', 'answers'=>{'country'=>'Belgium','city'=>'Brussels'}))
+end
+f.commit('Alice')
+r2.state[:active_players].each { |actor| f.commit(actor) }
+review = f.commit('Alice')
+assert(review.state[:phase] == :review, 'Could not reach review with a non-host judge')
+f.players.each do |actor|
+  spec = f.game.surface_spec(review, actor)
+  ids = spec.respond_to?(:parts) ? spec.parts.flat_map { |part| part.surface.respond_to?(:commands) ? part.surface.commands.map(&:id) : [] } : []
+  assert(ids.include?('cancel_round') == (actor == 'Alice'), 'The host must be able to cancel even when someone else judges')
+end
+
+f = CategoriesMembershipFixture.new
+f.answer('Bob')
 before = f.replay
 after = f.remove(['Bob'])
 assert(after.state[:active_players] == %w[Carol Dave], 'Departed answerer still participates')

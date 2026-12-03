@@ -36,12 +36,14 @@ end
   ['spades', 2, [0,0,1,1], %w[A C B D]], ['bridge', 2, [0,0,1,1], %w[A C B D]],
   ['belote', 2, [0,0,1,1], %w[A C B D]], ['jass', 2, [0,0,1,1], %w[A C B D]],
   ['cribbage', 2, [0,0,1,1], %w[A C B D]],
+  ['tysiac', 2, [0,0,1,1], %w[A C B D]], ['tysiac', 0, [], %w[A B C D]],
   ['spades', 2, [0,0,1,1,2,2], %w[A C E B D F]], ['cribbage', 3, [0,0,0,1,1,1], %w[A D B E C F]],
   ['spades', 0, [], %w[A B C D]], ['hearts', 0, [], %w[A B C D]]
 ].each do |id, size, groups, seats|
   game = catalog.build(id)
   players = ('A'..'F').first(seats.length)
-  chosen = size.zero? ? game.default_options : game.with_team_assignment({'team_size' => size}, players: players, seats: groups)
+  opts = id == 'tysiac' ? {'variant' => size.zero? ? 'four_players' : 'teams'} : {'team_size' => size}
+  chosen = size.zero? ? game.default_options.merge(opts) : game.with_team_assignment(opts, players: players, seats: groups)
   session = {'options' => JSON.generate(game.game_start_options(chosen, players: players))}
   repo = GameRoomTest::DealtCardTable::Repository.new(players)
   view = game.replay(session, [], repo)

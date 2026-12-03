@@ -162,11 +162,11 @@ msgstr "%{card}, sumar 11"
 msgid "%{card}, subtract 10"
 msgstr "%{card}, restar 10"
 
-#: games/biblios.rb:1133
+#: games/biblios.rb:1130
 msgid "%{card}. %{bid}"
 msgstr "%{card}. %{bid}"
 
-#: games/biblios.rb:1126
+#: games/biblios.rb:1123
 msgid "%{card}. Choose how to change the Scriptorium"
 msgstr "%{card}. Elige cómo modificar el Scriptorium"
 
@@ -178,15 +178,15 @@ msgstr "%{card}. Elige cómo jugarla"
 msgid "%{card}. Total: %{total}."
 msgstr "%{card}. Suma: %{total}."
 
-#: games/uno.rb:1407
+#: games/uno.rb:1410
 msgid "%{card}; any card may be played."
 msgstr "%{card}; se puede jugar cualquier carta."
 
-#: games/uno.rb:1194
+#: games/uno.rb:1197
 msgid "%{card}; colour %{colour}"
 msgstr "%{card}; color %{colour}"
 
-#: games/uno.rb:1409
+#: games/uno.rb:1412
 msgid "%{card}; current colour: %{colour}."
 msgstr "%{card}; color actual: %{colour}."
 
@@ -194,11 +194,11 @@ msgstr "%{card}; color actual: %{colour}."
 msgid "%{card}; selected"
 msgstr "%{card}; seleccionada"
 
-#: games/biblios.rb:1238
+#: games/biblios.rb:1235
 msgid "%{category} %{value}, letter %{letter}"
 msgstr "%{category} %{value}, letra %{letter}"
 
-#: games/biblios.rb:1221
+#: games/biblios.rb:1218
 msgid "%{category} down"
 msgstr "%{category}: reducir"
 
@@ -206,7 +206,7 @@ msgstr "%{category}: reducir"
 msgid "%{category} for letter %{letter}"
 msgstr "%{category} con la letra %{letter}"
 
-#: games/biblios.rb:1219
+#: games/biblios.rb:1216
 msgid "%{category} up"
 msgstr "%{category}: aumentar"
 
@@ -246,7 +246,7 @@ msgstr "%{category}: %{entries}. Suma de anotaciones: %{total}. %{status}"
 msgid "%{category}: %{entries}. Total: %{total}. Row points: %{points}."
 msgstr "%{category}: %{entries}. Suma: %{total}. Puntos de la fila: %{points}."
 
-#: games/biblios.rb:1266
+#: games/biblios.rb:1263
 msgid "%{category}: %{player} with %{total}"
 msgstr "%{category}: %{player} con %{total}"
 
@@ -254,11 +254,11 @@ msgstr "%{category}: %{player} con %{total}"
 msgid "%{category}: %{points} points"
 msgstr "%{category}: %{points} puntos"
 
-#: games/biblios.rb:1283
+#: games/biblios.rb:1280
 msgid "%{category}: %{total}"
 msgstr "%{category}: %{total}"
 
-#: games/biblios.rb:1255
+#: games/biblios.rb:1252
 msgid "%{category}: %{value}"
 msgstr "%{category}: %{value}"
 
@@ -266,7 +266,7 @@ msgstr "%{category}: %{value}"
 msgid "%{category}: enter %{points}"
 msgstr "%{category}: anotar %{points}"
 
-#: games/biblios.rb:1264
+#: games/biblios.rb:1261
 msgid "%{category}: nobody"
 msgstr "%{category}: nadie"
 
@@ -306,7 +306,7 @@ msgstr "%{challenger} desafía el +4 jugado por %{source}. %{outcome} %{payment}
 msgid "%{challenge}: %{players}."
 msgstr "%{challenge}: %{players}."
 
-#: games/uno.rb:1189
+#: games/uno.rb:1192
 msgid "%{colour} %{value}"
 msgstr "%{colour} %{value}"
 
@@ -350,11 +350,11 @@ msgid_plural "%{count} air transports"
 msgstr[0] "%{count} transporte aéreo"
 msgstr[1] "%{count} transportes aéreos"
 
-#: games/quiz_party.rb:789
+#: games/quiz_party.rb:784
 msgid "%{count} answered correctly."
 msgstr "Respuestas correctas: %{count}."
 
-#: games/quiz_party.rb:790
+#: games/quiz_party.rb:785
 msgid "%{count} answered incorrectly."
 msgstr "Respuestas incorrectas: %{count}."
 
@@ -520,7 +520,7 @@ msgid_plural "%{count} priests"
 msgstr[0] "%{count} sacerdote"
 msgstr[1] "%{count} sacerdotes"
 
-#: games/quiz_party.rb:930
+#: games/quiz_party.rb:925
 msgid "%{count} question"
 msgid_plural "%{count} questions"
 msgstr[0] "%{count} pregunta"
@@ -663,15 +663,15 @@ msgstr "%{field}, %{seeds}"
 msgid "%{field}. Selected."
 msgstr "%{field}. Seleccionada."
 
-#: games/battleship.rb:777
+#: games/battleship.rb:778
 msgid "%{field}: hit and sunk."
 msgstr "%{field}: tocado y hundido."
 
-#: games/battleship.rb:778
+#: games/battleship.rb:779
 msgid "%{field}: hit."
 msgstr "%{field}: tocado."
 
-#: games/battleship.rb:776
+#: games/battleship.rb:777
 msgid "%{field}: miss."
 msgstr "%{field}: agua."
 
@@ -1006,7 +1006,7 @@ msgstr "%{number}. %{name}"
 msgid "%{number}. %{question}"
 msgstr "%{number}. %{question}"
 
-#: games/quiz_party.rb:1201
+#: games/quiz_party.rb:1196
 msgid "%{number}: %{answer}"
 msgstr "%{number}: %{answer}"
 
@@ -1118,15 +1118,15 @@ msgstr "Se reparten el bote de %{amount}: %{players}."
 msgid "%{players} tie at %{total}. No points this round."
 msgstr "Empate a %{total}: %{players}. Nadie puntúa."
 
-#: games/categories.rb:1038
+#: games/categories.rb:1040
 msgid "%{players}: %{category}: %{answer}; decision: %{decision}."
 msgstr "%{players}: %{category}: %{answer}; valoración: %{decision}."
 
-#: games/categories.rb:1047
+#: games/categories.rb:1049
 msgid "%{players}: %{category}: %{answer}; the judge changed the decision from %{previous} to %{decision}."
 msgstr "%{players}: %{category}: %{answer}; el juez ha cambiado la valoración de %{previous} a %{decision}."
 
-#: games/categories.rb:1057
+#: games/categories.rb:1059
 msgid "%{players}: %{category}: %{answer}; the judge removed the assessment %{previous}."
 msgstr "%{players}: %{category}: %{answer}; el juez ha eliminado la valoración %{previous}."
 
@@ -1159,7 +1159,7 @@ msgstr "%{player} acepta el doblaje."
 msgid "%{player} accepts the proposed score."
 msgstr "%{player} acepta el resultado propuesto."
 
-#: games/biblios.rb:660
+#: games/biblios.rb:657
 msgid "%{player} acquires %{card} and plays it at once."
 msgstr "%{player} obtiene %{card} y la juega de inmediato."
 
@@ -1197,7 +1197,7 @@ msgstr "%{player} anuncia un puñado: %{cards}."
 msgid "%{player} answered correctly and takes the pool: %{amount}."
 msgstr "%{player} acierta y se lleva el bote: %{amount}."
 
-#: games/quiz_party.rb:783
+#: games/quiz_party.rb:778
 msgid "%{player} answered correctly."
 msgstr "%{player} ha respondido correctamente."
 
@@ -1205,7 +1205,7 @@ msgstr "%{player} ha respondido correctamente."
 msgid "%{player} answered correctly: %{answer}. Pool won: %{amount}."
 msgstr "%{player} responde correctamente: %{answer}. Gana el bote: %{amount}."
 
-#: games/quiz_party.rb:783
+#: games/quiz_party.rb:778
 msgid "%{player} answered incorrectly."
 msgstr "%{player} ha respondido incorrectamente."
 
@@ -1250,7 +1250,7 @@ msgstr "%{player} apostó %{chips} fichas."
 msgid "%{player} bets %{amount} on %{bet}."
 msgstr "%{player} apuesta %{amount} a %{bet}."
 
-#: games/tysiac.rb:752
+#: games/tysiac.rb:755
 msgid "%{player} bid %{bid}."
 msgstr "%{player} ha pujado %{bid}."
 
@@ -1262,7 +1262,7 @@ msgstr "%{player} ha declarado %{count}."
 msgid "%{player} bid nil."
 msgstr "%{player} ha declarado cero bazas."
 
-#: games/biblios.rb:1170 games/biblios.rb:614 games/cash_auction/presentation.rb:185 games/monopoly/auction.rb:44
+#: games/biblios.rb:1167 games/biblios.rb:611 games/cash_auction/presentation.rb:185 games/monopoly/auction.rb:44
 msgid "%{player} bids %{amount}."
 msgstr "%{player} puja %{amount}."
 
@@ -1308,7 +1308,7 @@ msgstr "%{player} construye la tercera casa en %{property}."
 msgid "%{player} buys a hint for %{price} points. Two wrong answers are removed."
 msgstr "%{player} compra una pista por %{price} puntos. Se eliminan dos respuestas incorrectas."
 
-#: games/poker.rb:1635 lib/blackjack_auction.rb:267
+#: games/poker.rb:1652 lib/blackjack_auction.rb:267
 msgid "%{player} calls %{amount}."
 msgstr "%{player} iguala con %{amount}."
 
@@ -1391,7 +1391,7 @@ msgstr "%{player} duda de la apuesta."
 msgid "%{player} changed the settings for the next game."
 msgstr "%{player} ha cambiado los ajustes de la siguiente partida."
 
-#: games/biblios.rb:1210
+#: games/biblios.rb:1207
 msgid "%{player} changes the Scriptorium: %{change}."
 msgstr "%{player} modifica el Scriptorium: %{change}."
 
@@ -1403,7 +1403,7 @@ msgstr "%{player} cambia las marcas de puntuación."
 msgid "%{player} changes the suit to %{suit}."
 msgstr "%{player} cambia el palo a %{suit}."
 
-#: games/poker.rb:1634 lib/blackjack_auction.rb:266
+#: games/poker.rb:1651 lib/blackjack_auction.rb:266
 msgid "%{player} checks."
 msgstr "%{player} pasa."
 
@@ -1435,7 +1435,7 @@ msgstr "%{player} ha elegido a %{user} como jugador para la próxima partida."
 msgid "%{player} chose %{user} as an observer for the next game."
 msgstr "%{player} ha elegido a %{user} como espectador para la próxima partida."
 
-#: games/tysiac.rb:818
+#: games/tysiac.rb:821
 msgid "%{player} chose talon %{number}."
 msgstr "%{player} ha elegido la reserva %{number}."
 
@@ -1546,7 +1546,7 @@ msgstr "%{player} se ha declarado en bancarrota. Las propiedades restantes vuelv
 msgid "%{player} declared riichi, discarding %{tile}."
 msgstr "%{player} ha declarado riichi descartando: %{tile}."
 
-#: games/tysiac.rb:938
+#: games/tysiac.rb:941
 msgid "%{player} declared the %{suit} marriage for %{points} points by playing %{card}. %{suit} is now trump."
 msgstr "%{player} ha realizado el anuncio de %{suit} por %{points} puntos al jugar %{card}. Ahora %{suit} es el palo de triunfo."
 
@@ -1605,11 +1605,11 @@ msgstr "%{player} descartó una carta al talón (%{count} de 4)."
 msgid "%{player} discards %{card}."
 msgstr "%{player} descarta %{card}."
 
-#: games/biblios.rb:811
+#: games/biblios.rb:808
 msgid "%{player} does not pay and is penalised."
 msgstr "%{player} no paga y recibe una penalización."
 
-#: games/biblios.rb:1208
+#: games/biblios.rb:1205
 msgid "%{player} does not use the Church card."
 msgstr "%{player} no usa la carta de Iglesia."
 
@@ -1737,7 +1737,7 @@ msgstr "%{player} termina de apostar."
 msgid "%{player} finishes practice."
 msgstr "%{player} termina la práctica."
 
-#: games/poker.rb:1633 lib/blackjack_auction.rb:265
+#: games/poker.rb:1650 lib/blackjack_auction.rb:265
 msgid "%{player} folds."
 msgstr "%{player} se retira."
 
@@ -1749,7 +1749,7 @@ msgstr "%{player} ha ganado %{points} puntos."
 msgid "%{player} gained no points."
 msgstr "%{player} no ha ganado puntos."
 
-#: games/tysiac.rb:1529
+#: games/tysiac.rb:1532
 msgid "%{player} gave you %{card}."
 msgstr "%{player} te ha dado %{card}."
 
@@ -1849,7 +1849,7 @@ msgstr "%{player} te invita a una conversación de voz."
 msgid "%{player} invites you to be partners in %{name}."
 msgstr "%{player} te invita a formar pareja en %{name}."
 
-#: games/poker.rb:1637 lib/blackjack_auction.rb:273
+#: games/poker.rb:1654 lib/blackjack_auction.rb:273
 msgid "%{player} is all in for %{amount}."
 msgstr "%{player} lo apuesta todo: %{amount}."
 
@@ -1865,11 +1865,11 @@ msgstr "%{player} está haciendo su declaración."
 msgid "%{player} is choosing a category."
 msgstr "%{player} está eligiendo una categoría."
 
-#: games/uno.rb:1467 games/uno.rb:494
+#: games/uno.rb:1470 games/uno.rb:494
 msgid "%{player} is choosing a colour."
 msgstr "%{player} está eligiendo un color."
 
-#: games/quiz_party.rb:561
+#: games/quiz_party.rb:557
 msgid "%{player} is choosing the category for round %{round}."
 msgstr "%{player} está eligiendo la categoría de la ronda %{round}."
 
@@ -1903,7 +1903,7 @@ msgstr[1] "%{player}: congelación durante %{count} turnos."
 msgid "%{player} is looking at the chosen cards."
 msgstr ""
 
-#: games/tysiac.rb:1037
+#: games/tysiac.rb:1040
 msgid "%{player} is now on the barrel."
 msgstr "%{player} está ahora en el barril."
 
@@ -1935,7 +1935,7 @@ msgstr "%{player} está evaluando las respuestas."
 msgid "%{player} is taking a turn."
 msgstr "Es el turno de %{player}."
 
-#: games/categories.rb:1398 games/categories/reduction.rb:92
+#: games/categories.rb:1400 games/categories/reduction.rb:92
 msgid "%{player} is the judge."
 msgstr "%{player} hace de juez."
 
@@ -1963,7 +1963,7 @@ msgstr "%{player} se une al declarante."
 msgid "%{player} keeps a Get out of jail card."
 msgstr "%{player} se queda con una carta de Salir de la cárcel."
 
-#: games/biblios.rb:1189
+#: games/biblios.rb:1186
 msgid "%{player} keeps a card."
 msgstr "%{player} se queda con una carta."
 
@@ -2151,7 +2151,7 @@ msgstr[1] "%{player} avanza %{count} casillas."
 msgid "%{player} moves to %{square}."
 msgstr "%{player} se desplaza a %{square}."
 
-#: games/makao.rb:1029 games/uno.rb:1460
+#: games/makao.rb:1029 games/uno.rb:1463
 msgid "%{player} must draw %{count} card."
 msgid_plural "%{player} must draw %{count} cards."
 msgstr[0] "%{player} debe robar %{count} carta."
@@ -2165,7 +2165,7 @@ msgstr "%{player} debe robar una carta."
 msgid "%{player} must draw a replacement card."
 msgstr "%{player} debe robar una carta de reposición."
 
-#: games/uno.rb:1457
+#: games/uno.rb:1460
 msgid "%{player} must draw until a %{colour} card appears."
 msgstr "%{player} debe robar hasta que aparezca una carta de color %{colour}."
 
@@ -2220,7 +2220,7 @@ msgstr "%{player} ha pagado %{amount} a %{recipient}: %{reason}."
 msgid "%{player} paid %{rent} rent to %{owner}."
 msgstr "%{player} ha pagado %{rent} de alquiler a %{owner}."
 
-#: games/mahjong_support/table_game.rb:432 games/tysiac.rb:741
+#: games/mahjong_support/table_game.rb:432 games/tysiac.rb:744
 msgid "%{player} passed."
 msgstr "%{player} ha pasado."
 
@@ -2228,7 +2228,7 @@ msgstr "%{player} ha pasado."
 msgid "%{player} passes in the auction."
 msgstr "%{player} pasa en la subasta."
 
-#: games/biblios.rb:603
+#: games/biblios.rb:600
 msgid "%{player} passes on this auction."
 msgstr "%{player} pasa en esta subasta."
 
@@ -2245,7 +2245,7 @@ msgctxt "Bidding"
 msgid "%{player} passes."
 msgstr "%{player} pasa."
 
-#: games/biblios.rb:1199
+#: games/biblios.rb:1196
 msgid "%{player} pays %{amount} Gold and takes %{card}."
 msgstr "%{player} paga %{amount} de oro y recibe %{card}."
 
@@ -2257,7 +2257,7 @@ msgstr "%{player} aporta %{amount} al bote de Parking gratuito: %{reason}."
 msgid "%{player} pays %{amount} to each other player."
 msgstr "%{player} paga %{amount} a cada uno de los demás jugadores."
 
-#: games/biblios.rb:1195
+#: games/biblios.rb:1192
 msgid "%{player} pays %{count} cards and takes %{card}."
 msgstr "%{player} paga con %{count} cartas y recibe %{card}."
 
@@ -2290,7 +2290,7 @@ msgstr "%{player} ha colocado una ficha en %{field}."
 msgid "%{player} places %{ball} at X %{x} cm, Y %{y} cm."
 msgstr "%{player} coloca: %{ball}; X %{x} cm, Y %{y} cm."
 
-#: games/biblios.rb:1185
+#: games/biblios.rb:1182
 msgid "%{player} places %{card} in the public space."
 msgstr "%{player} coloca %{card} en la zona común."
 
@@ -2298,7 +2298,7 @@ msgstr "%{player} coloca %{card} en la zona común."
 msgid "%{player} places %{letter} on %{field}."
 msgstr ""
 
-#: games/biblios.rb:1187
+#: games/biblios.rb:1184
 msgid "%{player} places a card in the Auction pile."
 msgstr "%{player} coloca una carta en el mazo de subasta."
 
@@ -2326,7 +2326,7 @@ msgstr "%{player} juega %{card} contra %{target}."
 msgid "%{player} played %{card}, now at %{miles} miles."
 msgstr "%{player} jugó %{card} y ahora lleva %{miles} millas."
 
-#: games/mille_bornes/model.rb:314 games/spades.rb:775 games/three_five_eight.rb:671 games/tysiac.rb:929 games/uno/play_reduction.rb:106
+#: games/mille_bornes/model.rb:314 games/spades.rb:775 games/three_five_eight.rb:671 games/tysiac.rb:932 games/uno/play_reduction.rb:106
 msgid "%{player} played %{card}."
 msgstr "%{player} ha jugado %{card}."
 
@@ -2430,7 +2430,7 @@ msgstr "%{player} propone repetir sin ganador."
 msgid "%{player} raises by %{increase}, to %{amount}."
 msgstr "%{player} sube en %{increase}, hasta %{amount}."
 
-#: games/poker.rb:1636
+#: games/poker.rb:1653
 msgid "%{player} raises by %{increase}."
 msgstr "%{player} sube la apuesta en %{increase}."
 
@@ -2460,7 +2460,7 @@ msgstr "%{player} alcanza exactamente 1000 millas y gana la ronda."
 msgid "%{player} reached the No Mercy card limit and is out of this game."
 msgstr "%{player} ha alcanzado el límite de cartas de No Mercy y queda fuera de esta partida."
 
-#: games/uno.rb:1301
+#: games/uno.rb:1304
 msgid "%{player} reached the No Mercy card limit, receives 250 points and is out of this round."
 msgstr "%{player} ha alcanzado el límite de cartas de No Mercy, recibe 250 puntos y queda fuera de esta ronda."
 
@@ -2477,7 +2477,7 @@ msgstr "%{player} ha alcanzado el límite de puntos. Hay que terminar la ronda d
 msgid "%{player} reaches the finish."
 msgstr "%{player} llega a la meta."
 
-#: games/cribbage_support/cribbage_table.rb:517 games/uno.rb:1271
+#: games/cribbage_support/cribbage_table.rb:517 games/uno.rb:1274
 msgid "%{player} received %{points} point."
 msgid_plural "%{player} received %{points} points."
 msgstr[0] "%{player} ha recibido %{points} punto."
@@ -2516,7 +2516,7 @@ msgid_plural "%{player} receives %{count} feathers."
 msgstr[0] "%{player} recibe %{count} pluma."
 msgstr[1] "%{player} recibe %{count} plumas."
 
-#: games/tysiac.rb:980
+#: games/tysiac.rb:983
 msgid "%{player} receives %{points} points from the set-aside cards for winning the last trick."
 msgstr "%{player} recibe %{points} puntos de las cartas apartadas por ganar la última baza."
 
@@ -2799,7 +2799,7 @@ msgid_plural "%{player} scores %{points} points."
 msgstr[0] "%{player} consigue %{points} punto."
 msgstr[1] "%{player} consigue %{points} puntos."
 
-#: games/public_event_replay.rb:204
+#: games/public_event_replay.rb:208
 msgid "%{player} scores. %{first}: %{one}; %{second}: %{two}."
 msgstr "%{player} marca un punto. %{first}: %{one}; %{second}: %{two}."
 
@@ -2834,11 +2834,11 @@ msgstr "%{player} saca para %{receiver}."
 msgid "%{player} serves."
 msgstr "%{player} saca."
 
-#: games/three_five_eight_variants.rb:222 games/tysiac.rb:835
+#: games/three_five_eight_variants.rb:222 games/tysiac.rb:838
 msgid "%{player} set aside a card."
 msgstr "%{player} ha apartado una carta."
 
-#: games/tysiac.rb:884
+#: games/tysiac.rb:887
 msgid "%{player} set the contract at %{contract}."
 msgstr "%{player} ha fijado el contrato en %{contract}."
 
@@ -2853,7 +2853,7 @@ msgstr "%{player} restaura la disposición inicial de práctica."
 msgid "%{player} shoots at %{field}."
 msgstr "%{player} dispara a %{field}."
 
-#: games/tysiac.rb:720
+#: games/tysiac.rb:723
 msgid "%{player} sits out this deal."
 msgstr ""
 
@@ -2905,7 +2905,7 @@ msgstr "%{player} se planta con %{total}."
 msgid "%{player} submitted their answers."
 msgstr "%{player} ha enviado sus respuestas."
 
-#: games/tysiac.rb:902
+#: games/tysiac.rb:905
 msgid "%{player} surrendered the deal at a contract of %{contract}."
 msgstr "%{player} se ha rendido en el reparto con un contrato de %{contract}."
 
@@ -2924,7 +2924,7 @@ msgstr "%{player} toma %{cards} de la combinación %{number}."
 msgid "%{player} takes %{cards} from the table."
 msgstr "%{player} recoge %{cards} de la mesa."
 
-#: games/biblios.rb:553
+#: games/biblios.rb:550
 msgid "%{player} takes %{card} from the public space."
 msgstr "%{player} recoge %{card} de la zona común."
 
@@ -2968,7 +2968,7 @@ msgid_plural "%{player} throws automatically and scores %{points} points."
 msgstr[0] "%{player} lanza automáticamente y consigue %{points} punto."
 msgstr[1] "%{player} lanza automáticamente y consigue %{points} puntos."
 
-#: games/biblios.rb:749
+#: games/biblios.rb:746
 msgid "%{player} turns up %{card}."
 msgstr "%{player} revela %{card}."
 
@@ -2984,7 +2984,7 @@ msgstr "%{player} juega la carta %{card}. Problema eliminado: %{problem}."
 msgid "%{player} uses a Get out of jail card and leaves jail."
 msgstr "%{player} usa una carta de Salir de la cárcel y sale de la cárcel."
 
-#: games/uno.rb:1278
+#: games/uno.rb:1281
 msgid "%{player} was eliminated with %{score} point."
 msgid_plural "%{player} was eliminated with %{score} points."
 msgstr[0] "%{player} ha quedado fuera con %{score} punto."
@@ -3130,7 +3130,7 @@ msgstr[1] "%{player} gana esta partida por %{points} puntos."
 msgid "%{player} wins."
 msgstr "Gana %{player}."
 
-#: games/tysiac.rb:784
+#: games/tysiac.rb:787
 msgid "%{player} won the auction at %{bid}."
 msgstr "%{player} ha ganado la subasta con una puja de %{bid}."
 
@@ -3138,11 +3138,11 @@ msgstr "%{player} ha ganado la subasta con una puja de %{bid}."
 msgid "%{player} won the auction for %{property} at %{amount}."
 msgstr "%{player} ha ganado la subasta de %{property} por %{amount}."
 
-#: games/categories.rb:526 games/quiz_party.rb:453
+#: games/categories.rb:526 games/quiz_party.rb:449
 msgid "%{player} won the game with %{points} points."
 msgstr "%{player} ha ganado la partida con %{points} puntos."
 
-#: games/audio_ball.rb:230 games/axel_pong.rb:143 games/base.rb:546 games/base.rb:669 games/categories.rb:955 games/dealt_card_game.rb:189 games/ludo.rb:193 games/ludo.rb:400 games/mille_bornes/presentation.rb:127 games/public_event_replay.rb:211 games/quiz_party.rb:820 games/rummy.rb:578 games/sound_rts.rb:150
+#: games/audio_ball.rb:230 games/axel_pong.rb:143 games/base.rb:546 games/base.rb:669 games/categories.rb:957 games/dealt_card_game.rb:189 games/ludo.rb:193 games/ludo.rb:400 games/mille_bornes/presentation.rb:127 games/public_event_replay.rb:215 games/quiz_party.rb:815 games/rummy.rb:578 games/sound_rts.rb:150
 msgid "%{player} won the game."
 msgstr "%{player} ha ganado la partida."
 
@@ -3157,14 +3157,14 @@ msgstr "%{player} ha ganado la ronda al llegar exactamente a 99."
 msgid "%{player} won the round with %{total}, earning %{points} points."
 msgstr "%{player} ganó la ronda con %{total} y sumó %{points} puntos."
 
-#: games/rummy.rb:533 games/uno.rb:1265
+#: games/rummy.rb:533 games/uno.rb:1268
 msgid "%{player} won the round."
 msgstr "%{player} ha ganado la ronda."
 
 msgid "%{player} won the round. The values of the remaining cards were added to their owners' scores."
 msgstr "%{player} ha ganado la ronda. Los valores de las cartas restantes se han sumado a las puntuaciones de sus propietarios."
 
-#: games/tysiac.rb:965
+#: games/tysiac.rb:968
 msgid "%{player} won the trick for %{points} card points."
 msgstr "%{player} ha ganado la baza por un valor de %{points} puntos en cartas."
 
@@ -3285,11 +3285,11 @@ msgstr ""
 msgid "%{player}, changed fields: %{fields}."
 msgstr "%{player}, casillas modificadas: %{fields}."
 
-#: games/tysiac.rb:1776
+#: games/tysiac.rb:1779
 msgid "%{player}, collected %{collected}, awarded %{points}."
 msgstr "%{player}, puntos acumulados: %{collected}, puntos otorgados: %{points}."
 
-#: games/tysiac.rb:1774
+#: games/tysiac.rb:1777
 msgid "%{player}, collected %{collected}, lost %{points}."
 msgstr "%{player}, puntos acumulados: %{collected}, puntos perdidos: %{points}."
 
@@ -3350,7 +3350,7 @@ msgstr "%{player}: %{attempt}"
 msgid "%{player}: %{balance} points after opening the chests."
 msgstr "%{player}: %{balance} puntos tras abrir los cofres."
 
-#: games/spades.rb:914 games/tysiac.rb:1681 games/tysiac.rb:1690
+#: games/spades.rb:914 games/tysiac.rb:1684 games/tysiac.rb:1693
 msgid "%{player}: %{bid}"
 msgstr "%{player}: %{bid}"
 
@@ -3366,7 +3366,7 @@ msgstr "%{player}: %{call}."
 msgid "%{player}: %{cards} points for opponents' cards and %{bonus} bonus points."
 msgstr "%{player}: %{cards} puntos por las cartas de los rivales y %{bonus} puntos de bonificación."
 
-#: games/base/shortcuts.rb:50 games/bouillabaisse.rb:68 games/bouillabaisse.rb:98 games/scientific_war.rb:898 games/spades.rb:925 games/three_five_eight.rb:1041 games/tysiac.rb:1639 games/war.rb:417 games/war.rb:476
+#: games/base/shortcuts.rb:50 games/bouillabaisse.rb:68 games/bouillabaisse.rb:98 games/scientific_war.rb:898 games/spades.rb:925 games/three_five_eight.rb:1041 games/tysiac.rb:1642 games/war.rb:417 games/war.rb:476
 msgid "%{player}: %{card}"
 msgstr "%{player}: %{card}"
 
@@ -3377,7 +3377,7 @@ msgstr "%{player}: %{card} Efectivo: %{cash}."
 msgid "%{player}: %{card}."
 msgstr "%{player}: %{card}."
 
-#: games/poker.rb:1747
+#: games/poker.rb:1764
 msgid "%{player}: %{chips}"
 msgstr "%{player}: %{chips}"
 
@@ -3422,7 +3422,7 @@ msgstr "%{player}: %{period}"
 msgid "%{player}: %{pieces}"
 msgstr "%{player}: %{pieces}"
 
-#: games/categories.rb:1421 games/mahjong.rb:182 games/mahjong_support/table_game.rb:192 games/mahjong_support/table_presentation.rb:60 games/quiz_party.rb:1215
+#: games/categories.rb:1423 games/mahjong.rb:182 games/mahjong_support/table_game.rb:192 games/mahjong_support/table_presentation.rb:60 games/quiz_party.rb:1210
 msgid "%{player}: %{points}"
 msgstr "%{player}: %{points}"
 
@@ -3467,7 +3467,7 @@ msgstr "%{player}: %{position}"
 msgid "%{player}: %{position}."
 msgstr "%{player}: %{position}."
 
-#: games/battleship.rb:974
+#: games/battleship.rb:975
 msgid "%{player}: %{result}"
 msgstr "%{player}: %{result}"
 
@@ -3475,7 +3475,7 @@ msgstr "%{player}: %{result}"
 msgid "%{player}: %{result}."
 msgstr "%{player}: %{result}."
 
-#: games/biblios.rb:1328 games/cat_head_tail.rb:449 games/darts.rb:481 games/farkle.rb:759 games/three_five_eight.rb:1046 games/tysiac.rb:1651 games/uno.rb:1430 games/yahtzee.rb:598 lib/game_surfaces/darts_surface.rb:115
+#: games/biblios.rb:1325 games/cat_head_tail.rb:449 games/darts.rb:481 games/farkle.rb:759 games/three_five_eight.rb:1046 games/tysiac.rb:1654 games/uno.rb:1433 games/yahtzee.rb:598 lib/game_surfaces/darts_surface.rb:115
 msgid "%{player}: %{score}"
 msgstr "%{player}: %{score}"
 
@@ -3545,11 +3545,11 @@ msgstr "%{player}: doble riichi"
 msgid "%{player}: field %{number}, %{square}"
 msgstr "%{player}: casilla %{number}, %{square}"
 
-#: games/tysiac.rb:1783
+#: games/tysiac.rb:1786
 msgid "%{player}: first surrender."
 msgstr "%{player}: primera rendición."
 
-#: games/tysiac.rb:1788
+#: games/tysiac.rb:1791
 msgid "%{player}: first zero."
 msgstr "%{player}: primer cero."
 
@@ -3597,11 +3597,11 @@ msgstr "%{player}: puntos: %{points}; cofres negros: %{chests}"
 msgid "%{player}: riichi"
 msgstr "%{player}: riichi"
 
-#: games/tysiac.rb:1784
+#: games/tysiac.rb:1787
 msgid "%{player}: second surrender."
 msgstr "%{player}: segunda rendición."
 
-#: games/tysiac.rb:1789
+#: games/tysiac.rb:1792
 msgid "%{player}: second zero."
 msgstr "%{player}: segundo cero."
 
@@ -3621,11 +3621,11 @@ msgstr "%{player}: casilla %{square}, vuelta %{lap}."
 msgid "%{player}: surrendered"
 msgstr "%{player}: se ha rendido"
 
-#: games/tysiac.rb:1786
+#: games/tysiac.rb:1789
 msgid "%{player}: third surrender."
 msgstr "%{player}: tercera rendición."
 
-#: games/tysiac.rb:1791
+#: games/tysiac.rb:1794
 msgid "%{player}: third zero."
 msgstr "%{player}: tercer cero."
 
@@ -3641,7 +3641,7 @@ msgstr ""
 msgid "%{player}: tricks won %{tricks}, target %{target}, points this deal %{points}, total score %{score}."
 msgstr "%{player}: bazas ganadas %{tricks}, objetivo %{target}, puntos del reparto %{points}, total %{score}."
 
-#: games/tysiac.rb:1666
+#: games/tysiac.rb:1669
 msgid "%{player}: zeros %{zeros}/3, surrenders %{surrenders}/3%{barrel}"
 msgstr "%{player}: ceros %{zeros}/3, rendiciones %{surrenders}/3%{barrel}"
 
@@ -3687,7 +3687,7 @@ msgstr "%{profile}; %{cards} cartas; comodines: %{jokers}"
 msgid "%{profile}; %{cards} cards; jokers: %{jokers}; bot delay: %{delay} s"
 msgstr "%{profile}; %{cards} cartas; comodines: %{jokers}; demora del bot: %{delay} s"
 
-#: games/quiz_party.rb:1198
+#: games/quiz_party.rb:1193
 msgid "%{prompt} %{answers}"
 msgstr "%{prompt} %{answers}"
 
@@ -3709,7 +3709,7 @@ msgstr "%{property}; propiedades del grupo en posesión: %{owned} de %{total}."
 msgid "%{quantity} dice showing %{face}"
 msgstr "%{quantity} dados de %{face}"
 
-#: games/card_game.rb:65 games/french_tarot_support/french_tarot_table.rb:469 games/makao.rb:933 games/makao.rb:940 games/ninety_nine.rb:1007 games/poker.rb:1741 games/spades.rb:1122 games/three_five_eight.rb:1134 games/tysiac.rb:1749
+#: games/card_game.rb:65 games/french_tarot_support/french_tarot_table.rb:469 games/makao.rb:933 games/makao.rb:940 games/ninety_nine.rb:1007 games/poker.rb:1758 games/spades.rb:1122 games/three_five_eight.rb:1134 games/tysiac.rb:1752
 msgid "%{rank} of %{suit}"
 msgstr "%{rank} de %{suit}"
 
@@ -3765,7 +3765,7 @@ msgstr "%{seat}: %{card}"
 msgid "%{seat}: %{card}."
 msgstr "%{seat}: %{card}."
 
-#: games/quiz_party.rb:293 lib/game_duration.rb:55 lib/game_option_values.rb:107
+#: games/categories.rb:426 games/quiz_party.rb:291 lib/game_duration.rb:55 lib/game_option_values.rb:107
 msgid "%{seconds} second"
 msgid_plural "%{seconds} seconds"
 msgstr[0] "%{seconds} segundo"
@@ -3779,11 +3779,11 @@ msgstr "%{seconds} segundos"
 msgid "%{seconds} seconds per answer; target: %{target} points"
 msgstr "%{seconds} segundos por respuesta; objetivo: %{target} puntos"
 
-#: games/categories.rb:1382
+#: games/categories.rb:1384
 msgid "%{seconds} seconds remaining"
 msgstr "Quedan %{seconds} segundos"
 
-#: games/categories.rb:1411 games/quiz_party.rb:1209 lib/game_surfaces/taboo_surface.rb:52
+#: games/categories.rb:1413 games/quiz_party.rb:1204 lib/game_surfaces/taboo_surface.rb:52
 msgid "%{seconds} seconds remaining."
 msgstr "Quedan %{seconds} segundos."
 
@@ -3919,7 +3919,7 @@ msgstr "%{table}, no disponible"
 msgid "%{taker} gave %{card} to %{player}."
 msgstr "%{taker} ha dado %{card} a %{player}."
 
-#: games/tysiac.rb:1535 games/tysiac.rb:855
+#: games/tysiac.rb:1538 games/tysiac.rb:858
 msgid "%{taker} gave a card to %{player}."
 msgstr "%{taker} ha dado una carta a %{player}."
 
@@ -4097,7 +4097,7 @@ msgstr ""
 msgid "%{variant}; 3 to 9 letters"
 msgstr "%{variant}; de 3 a 9 letras"
 
-#: games/spades.rb:554 games/spades.rb:839 games/three_five_eight.rb:453 games/tysiac.rb:1048 games/tysiac.rb:120
+#: games/spades.rb:554 games/spades.rb:839 games/three_five_eight.rb:453 games/tysiac.rb:1051 games/tysiac.rb:123
 msgid "%{winner} won the game."
 msgstr "%{winner} ha ganado la partida."
 
@@ -4157,15 +4157,15 @@ msgstr "%{word}: %{attempts} intentos, %{length} letras"
 msgid "': Next idle worker."
 msgstr "': Siguiente trabajador libre."
 
-#: games/biblios.rb:1164
+#: games/biblios.rb:1161
 msgid "(more than you can pay)"
 msgstr "(más de lo que puedes pagar)"
 
-#: games/tysiac.rb:1655
+#: games/tysiac.rb:1658
 msgid ", on the barrel"
 msgstr ", en el barril"
 
-#: games/tysiac.rb:1665
+#: games/tysiac.rb:1668
 msgid ", on the barrel, %{deals} deals left"
 msgstr ", en el barril, repartos restantes: %{deals}"
 
@@ -5878,11 +5878,11 @@ msgstr "10"
 msgid "10 minutes"
 msgstr "10 minutos"
 
-#: games/tysiac.rb:86
+#: games/tysiac.rb:89
 msgid "1000 card game"
 msgstr "Mil"
 
-#: games/tysiac.rb:192
+#: games/tysiac.rb:195
 msgid "1000 card game variant"
 msgstr "Variante de Mil"
 
@@ -5953,7 +5953,7 @@ msgstr ""
 msgid "2 adds two points directly to your banked score. It leaves the current turn total unchanged and does not end the turn. Those two points remain yours even if you roll a 1 later."
 msgstr ""
 
-#: games/tysiac.rb:199
+#: games/tysiac.rb:202
 msgid "2 cards"
 msgstr "2 cartas"
 
@@ -5969,7 +5969,7 @@ msgstr ""
 msgid "2. Return to the home position. After pressing a key, move your finger back to its starting position. For example, after typing r, return your left index finger to f."
 msgstr ""
 
-#: games/categories.rb:427
+#: games/categories.rb:425
 msgid "20 seconds remain."
 msgstr "Quedan 20 segundos."
 
@@ -6013,7 +6013,7 @@ msgstr "2: selecciona un dado conservado con el valor 2 para volver a lanzarlo."
 msgid "3 (Solitaire): top layer in Terraces."
 msgstr ""
 
-#: games/tysiac.rb:200
+#: games/tysiac.rb:203
 msgid "3 cards"
 msgstr "3 cartas"
 
@@ -6133,7 +6133,7 @@ msgstr "4: selecciona un dado conservado con el valor 4 para volver a lanzarlo."
 msgid "5 minutes"
 msgstr "5 minutos"
 
-#: games/quiz_party.rb:289
+#: games/quiz_party.rb:287
 msgid "5 seconds remain."
 msgstr "Quedan 5 segundos."
 
@@ -8144,7 +8144,7 @@ msgstr "En este sector: %{count}"
 msgid "All history"
 msgstr "Todo el historial"
 
-#: games/poker.rb:1626 lib/blackjack_auction.rb:301
+#: games/poker.rb:1643 lib/blackjack_auction.rb:301
 msgid "All in; %{amount}"
 msgstr "Todo apostado; %{amount}"
 
@@ -8526,7 +8526,7 @@ msgstr "Ángulo %{angle} grados; fuerza %{power} por ciento; efecto de avance/re
 msgid "Angle in degrees (0 to 359.99)"
 msgstr "Ángulo en grados (de 0 a 359,99)"
 
-#: games/categories.rb:1350
+#: games/categories.rb:1352
 msgid "Animal"
 msgstr "Animal"
 
@@ -8635,7 +8635,7 @@ msgstr ""
 msgid "Answer questions correctly to earn points. Speed does not affect the score, provided you answer before the time expires."
 msgstr ""
 
-#: games/duck_racing_support/challenge_presentation.rb:322 games/quiz_party.rb:1241
+#: games/duck_racing_support/challenge_presentation.rb:322 games/quiz_party.rb:1236
 msgid "Answer sent."
 msgstr "Respuesta enviada."
 
@@ -8698,7 +8698,7 @@ msgstr "Ante en el póquer con descarte de cinco cartas"
 msgid "Ante paid by each player"
 msgstr "Aportación inicial de cada jugador"
 
-#: games/uno.rb:1420
+#: games/uno.rb:1423
 msgid "Any colour may be played."
 msgstr "Se puede jugar cualquier color."
 
@@ -9241,7 +9241,7 @@ msgstr "La subasta ha terminado sin venta: %{property}."
 msgid "Auction, transfer and play keys"
 msgstr "Teclas de subasta, transferencia y juego"
 
-#: games/tysiac.rb:1692
+#: games/tysiac.rb:1695
 msgid "Auction: %{bids}."
 msgstr "Subasta: %{bids}."
 
@@ -9249,7 +9249,7 @@ msgstr "Subasta: %{bids}."
 msgid "Auction: %{calls}."
 msgstr "Subasta: %{calls}."
 
-#: games/biblios.rb:1319
+#: games/biblios.rb:1316
 msgid "Auctioned: %{card}. %{bid}"
 msgstr "En subasta: %{card}. %{bid}"
 
@@ -10004,7 +10004,7 @@ msgstr "En la primera mano pasa tres cartas a la izquierda; en las siguientes, a
 msgid "Before your first discard, read your hand with Up and Down. Think of numbered tiles as possible sequences, identical tiles as possible pungs, and one pair as your eventual pair. You do not select all four sets in the interface: sets left in your hand are recognised when you declare a win."
 msgstr ""
 
-#: games/categories.rb:671
+#: games/categories.rb:673
 msgid "Begin review without missing answers"
 msgstr "Iniciar la evaluación sin las respuestas que faltan"
 
@@ -10119,14 +10119,14 @@ msgstr "Entre dos mares"
 msgid "Beyond the ford"
 msgstr "Al otro lado del vado"
 
-#: games/biblios.rb:54
+#: games/biblios.rb:56
 msgid "Biblios"
 msgstr "Biblios"
 
 msgid "Biblios keys"
 msgstr "Teclas de Biblios"
 
-#: games/biblios.rb:315
+#: games/biblios.rb:312
 msgid "Bid"
 msgstr "Puja"
 
@@ -10134,11 +10134,11 @@ msgstr "Puja"
 msgid "Bid %{amount}"
 msgstr "Pujar %{amount}"
 
-#: games/biblios.rb:1160
+#: games/biblios.rb:1157
 msgid "Bid %{amount} Gold"
 msgstr "Pujar %{amount} de oro"
 
-#: games/biblios.rb:1158
+#: games/biblios.rb:1155
 msgid "Bid %{amount} cards"
 msgstr "Pujar %{amount} cartas"
 
@@ -10162,7 +10162,7 @@ msgstr "Importe de la puja; escribe A para ir con todo y pulsa Intro"
 msgid "Bid for a contract and capture tricks to fulfil it."
 msgstr "Puja por un contrato y reúne en las bazas los puntos necesarios para cumplirlo."
 
-#: games/tysiac.rb:90
+#: games/tysiac.rb:93
 msgid "Bid how many points you will score, then collect valuable cards and announce king-and-queen pairs to keep your promise."
 msgstr "Apuesta cuántos puntos ganarás, recoge cartas valiosas y anuncia parejas de rey y reina para cumplir tu promesa."
 
@@ -10363,7 +10363,7 @@ msgstr "Las ciegas deben ser positivas y la ciega grande no puede ser menor que 
 msgid "Blinds, ante and increasing stakes"
 msgstr ""
 
-#: games/poker.rb:1608
+#: games/poker.rb:1625
 msgid "Blinds: %{small} and %{big}."
 msgstr "Ciegas: %{small} y %{big}."
 
@@ -10467,7 +10467,7 @@ msgstr ""
 msgid "Bonuses: %{points}"
 msgstr "Bonificaciones: %{points}"
 
-#: games/categories.rb:1357
+#: games/categories.rb:1359
 msgid "Book"
 msgstr "Libro"
 
@@ -10781,7 +10781,7 @@ msgstr "Forma palabras en un tablero compartido y aprovecha las casillas de boni
 msgid "Build: %{name}"
 msgstr "Construir: %{name}"
 
-#: games/categories.rb:1356
+#: games/categories.rb:1358
 msgid "Building"
 msgstr "Edificio"
 
@@ -10838,7 +10838,7 @@ msgstr "Pulsador"
 msgid "Buzzer cards"
 msgstr "Cartas de pulsador"
 
-#: games/uno.rb:1451
+#: games/uno.rb:1454
 msgid "Buzzer: press B."
 msgstr "Pulsador: pulsa B."
 
@@ -11037,7 +11037,7 @@ msgstr ""
 msgid "Calendar years are unavailable. Try Refresh."
 msgstr ""
 
-#: games/poker.rb:1620 lib/blackjack_auction.rb:299
+#: games/poker.rb:1637 lib/blackjack_auction.rb:299
 msgid "Call %{amount}"
 msgstr "Igualar con %{amount}"
 
@@ -11145,7 +11145,7 @@ msgstr "Cancelar la última investigación"
 msgid "Cancel the prepared melds before saving the game."
 msgstr "Cancela las combinaciones preparadas antes de guardar la partida."
 
-#: games/categories.rb:678 games/categories.rb:691
+#: games/categories.rb:680 games/categories.rb:693
 msgid "Cancel the round"
 msgstr "Cancelar la ronda"
 
@@ -11280,7 +11280,7 @@ msgctxt "categories"
 msgid "Car brand"
 msgstr "Marca de automóviles"
 
-#: games/biblios.rb:1113
+#: games/biblios.rb:1110
 msgid "Card %{index} of %{total}: %{card}"
 msgstr "Carta %{index} de %{total}: %{card}"
 
@@ -11393,7 +11393,7 @@ msgstr ""
 msgid "Cards help you race or hinder your opponents. Some cost feathers, and you need enough to pay the full cost before playing them. You can hold as many cards as you collect."
 msgstr ""
 
-#: games/tysiac.rb:198
+#: games/tysiac.rb:201
 msgid "Cards in each talon"
 msgstr "Cartas en cada reserva"
 
@@ -11635,7 +11635,7 @@ msgstr "Nombre de la categoría"
 msgid "Category names in Dice General, Yahtzee and Balut now follow the current interface language, including after changing it without restarting Power Games."
 msgstr "Los nombres de las categorías de General de dados, Yahtzee y Balut siguen el idioma actual de la interfaz, incluso si lo cambias sin reiniciar Power Games."
 
-#: games/categories.rb:1178
+#: games/categories.rb:1180
 msgid "Category pool"
 msgstr "Conjunto de categorías"
 
@@ -11815,7 +11815,7 @@ msgstr "El chat ya no rechaza un mensaje solo porque otro jugador actúe al mism
 msgid "Chat sounds"
 msgstr "Sonidos del chat"
 
-#: games/poker.rb:1619 lib/blackjack_auction.rb:298
+#: games/poker.rb:1636 lib/blackjack_auction.rb:298
 msgid "Check"
 msgstr "Pasar"
 
@@ -12068,7 +12068,7 @@ msgctxt "categories"
 msgid "Cheese or dairy product"
 msgstr "Queso o producto lácteo"
 
-#: games/categories.rb:1360
+#: games/categories.rb:1362
 msgid "Chemical element"
 msgstr "Elemento químico"
 
@@ -12263,11 +12263,11 @@ msgstr "Elige una carta para descartar"
 msgid "Choose a card to give to %{player}"
 msgstr "Elige una carta para dársela a %{player}"
 
-#: games/tysiac.rb:1550 games/tysiac.rb:545
+#: games/tysiac.rb:1553 games/tysiac.rb:548
 msgid "Choose a card to give to %{player}."
 msgstr "Elige una carta para dar a %{player}."
 
-#: games/tysiac.rb:1543
+#: games/tysiac.rb:1546
 msgid "Choose a card to set aside. Remaining: %{count}."
 msgstr "Elige una carta para apartarla. Restantes: %{count}."
 
@@ -12297,7 +12297,7 @@ msgstr "Elige una categoría."
 msgid "Choose a colour"
 msgstr "Elige un color"
 
-#: games/uno.rb:1465 games/uno.rb:492 games/uno.rb:631
+#: games/uno.rb:1468 games/uno.rb:492 games/uno.rb:631
 msgid "Choose a colour."
 msgstr "Elige un color."
 
@@ -12469,11 +12469,11 @@ msgstr "Elige una variante de blackjack compatible."
 msgid "Choose a supported number of boards."
 msgstr "Elige uno de los números de manos disponibles."
 
-#: games/tysiac.rb:397
+#: games/tysiac.rb:400
 msgid "Choose a talon"
 msgstr "Elige una reserva"
 
-#: games/tysiac.rb:559
+#: games/tysiac.rb:562
 msgid "Choose a talon."
 msgstr "Elige una reserva."
 
@@ -12603,7 +12603,7 @@ msgstr "Elige las cartas que quieres cambiar"
 msgid "Choose different start and end times, or turn off the playing-hours limit."
 msgstr "Elige horas de inicio y fin distintas, o desactiva el límite de horario."
 
-#: games/domino.rb:89 games/domino.rb:93 games/tysiac.rb:223
+#: games/domino.rb:89 games/domino.rb:93 games/tysiac.rb:226
 msgid "Choose equal teams with at least two players each."
 msgstr "Elige equipos del mismo tamaño, con al menos dos jugadores en cada uno."
 
@@ -12690,7 +12690,7 @@ msgstr ""
 msgid "Choose one of five difficulty levels. The times below describe the first full flight across the 25-step court. At every level, each later hit in the rally increases the current speed by 5%."
 msgstr ""
 
-#: games/tysiac.rb:514
+#: games/tysiac.rb:517
 msgid "Choose one of the available bids."
 msgstr "Elige una de las pujas disponibles."
 
@@ -12762,7 +12762,7 @@ msgstr ""
 msgid "Choose the card represented by the joker"
 msgstr "Elige la carta que representa el comodín"
 
-#: games/quiz_party.rb:559
+#: games/quiz_party.rb:555
 msgid "Choose the category for round %{round}"
 msgstr "Elige la categoría de la ronda %{round}"
 
@@ -12774,7 +12774,7 @@ msgstr "Elige el color antes de guardar la partida."
 msgid "Choose the content, not the interface language"
 msgstr ""
 
-#: games/tysiac.rb:1621
+#: games/tysiac.rb:1624
 msgid "Choose the contract value"
 msgstr "Elige el valor del contrato"
 
@@ -12915,7 +12915,7 @@ msgstr "Elige las cartas que juegas y usa sus habilidades especiales para quitar
 msgid "Choose with the arrow keys, then press Enter."
 msgstr "Elige con las flechas y pulsa Enter."
 
-#: games/tysiac.rb:1481 games/tysiac.rb:1621
+#: games/tysiac.rb:1484 games/tysiac.rb:1624
 msgid "Choose your bid"
 msgstr "Elige tu puja"
 
@@ -13187,7 +13187,7 @@ msgstr "Cobra 200."
 msgid "Collect 50."
 msgstr "Cobra 50."
 
-#: games/biblios.rb:58
+#: games/biblios.rb:60
 msgid "Collect cards for your library and bid on those that will put you ahead of your rivals in the categories you choose."
 msgstr "Reúne cartas para tu biblioteca y puja por las que te ayuden a superar a tus rivales en las categorías que elijas."
 
@@ -13606,7 +13606,7 @@ msgstr "Respuesta correcta (A)"
 msgid "Correct answer: %{answer}"
 msgstr "Respuesta correcta: %{answer}"
 
-#: games/duck_racing_support/presentation.rb:480 games/duck_racing_support/presentation.rb:671 games/quiz_party.rb:752
+#: games/duck_racing_support/presentation.rb:480 games/duck_racing_support/presentation.rb:671 games/quiz_party.rb:747
 msgid "Correct answer: %{answer}."
 msgstr "Respuesta correcta: %{answer}."
 
@@ -13847,7 +13847,7 @@ msgstr "El sentido contrario es opcional y está desactivado de forma predetermi
 msgid "Counterflow: %{attacks} attack cards and %{remedies} remedy cards"
 msgstr "Sentido contrario: cartas de ataque — %{attacks}, cartas de remedio — %{remedies}"
 
-#: games/biblios.rb:1272
+#: games/biblios.rb:1269
 msgid "Counting only the cards taken openly: %{values}."
 msgstr "Contando solo las cartas recogidas a la vista de todos: %{values}."
 
@@ -14493,11 +14493,11 @@ msgstr "Actuales y finalizados recientemente"
 msgid "Current break: %{points}."
 msgstr "Serie actual: %{points}."
 
-#: games/uno.rb:1425
+#: games/uno.rb:1428
 msgid "Current colour: %{colour}."
 msgstr "Color actual: %{colour}."
 
-#: games/tysiac.rb:1694
+#: games/tysiac.rb:1697
 msgid "Current contract: %{contract}, bidder: %{player}."
 msgstr "Contrato actual: %{contract}, pujador: %{player}."
 
@@ -14566,7 +14566,7 @@ msgstr "Valor actual: %{count} %{unit}."
 msgid "Currently: %{unit}"
 msgstr "Ahora: %{unit}"
 
-#: games/categories.rb:1182
+#: games/categories.rb:1184
 msgid "Custom"
 msgstr "Personalizado"
 
@@ -14574,7 +14574,7 @@ msgstr "Personalizado"
 msgid "Custom alliances"
 msgstr "Alianzas personalizadas"
 
-#: games/categories.rb:1187
+#: games/categories.rb:1189
 msgid "Custom categories"
 msgstr "Categorías personalizadas"
 
@@ -15115,7 +15115,7 @@ msgstr ""
 msgid "Declare riichi by choosing a tile to discard"
 msgstr "Declara riichi eligiendo una ficha para descartar"
 
-#: games/tysiac.rb:1493
+#: games/tysiac.rb:1496
 msgid "Declare the marriage"
 msgstr "Anunciar"
 
@@ -15705,7 +15705,7 @@ msgstr "No cobrar alquileres mientras estés en la cárcel"
 msgid "Do not mute"
 msgstr ""
 
-#: games/biblios.rb:1140
+#: games/biblios.rb:1137
 msgid "Do not pay"
 msgstr "No pagar"
 
@@ -15720,7 +15720,7 @@ msgstr "No solicitar este alquiler"
 msgid "Do not say the target, forbidden words, their grammatical forms or meaningful parts. Do not spell, translate, rhyme, gesture, imitate sounds or use abbreviations to bypass the restriction. This does not prohibit an unrelated word merely containing the same letters. Incorrect guesses are not penalized. People judge speech and decide whether an inflected or equivalent answer is acceptable."
 msgstr ""
 
-#: games/biblios.rb:1214
+#: games/biblios.rb:1211
 msgid "Do not use the card"
 msgstr "No usar la carta"
 
@@ -16106,7 +16106,7 @@ msgstr ""
 msgid "Drawing, ordered melds and the first meld"
 msgstr ""
 
-#: games/categories.rb:1361
+#: games/categories.rb:1363
 msgid "Drink"
 msgstr "Bebida"
 
@@ -16616,11 +16616,11 @@ msgstr "El grupo fácil tiene 29 categorías. El medio incluye las del fácil y 
 msgid "Easy has nine categories, including country, city, first name and animal. Medium expands the pool to eighteen, adding drinks, tools and famous athletes, among others. Hard has twenty-seven categories, including rivers, famous actors and famous writers."
 msgstr "Fácil incluye nueve categorías, como país, ciudad, nombre y animal. Medio amplía el grupo a dieciocho y añade, entre otras, bebidas, herramientas y deportistas famosos. Difícil tiene veintisiete categorías, entre ellas ríos, actores famosos y escritores famosos."
 
-#: games/categories.rb:1172
+#: games/categories.rb:1174
 msgid "Easy, 29 categories"
 msgstr "Fácil, 29 categorías"
 
-#: games/categories.rb:1172
+#: games/categories.rb:1174
 msgid "Easy, 9 categories"
 msgstr "Fácil, 9 categorías"
 
@@ -16934,7 +16934,7 @@ msgstr "Enemigos: %{units}"
 msgid "Enemy"
 msgstr "Enemigo"
 
-#: games/battleship.rb:967
+#: games/battleship.rb:968
 msgid "Enemy fleet: %{left} of %{total} squares left."
 msgstr "Flota enemiga: quedan %{left} de %{total} casillas."
 
@@ -17140,7 +17140,7 @@ msgstr "Escribe un importe entre %{minimum} y %{maximum}, o pulsa A para ir con 
 msgid "Enter answer %{letter}."
 msgstr "Escribe la respuesta %{letter}."
 
-#: games/categories.rb:661
+#: games/categories.rb:663
 msgid "Enter confirms the assessment."
 msgstr "Enter confirma la valoración."
 
@@ -18132,11 +18132,11 @@ msgstr "¡Regular!"
 msgid "Falling pieces and lines of four"
 msgstr ""
 
-#: games/categories.rb:1363
+#: games/categories.rb:1365
 msgid "Famous actor"
 msgstr "Actor famoso"
 
-#: games/categories.rb:1362
+#: games/categories.rb:1364
 msgid "Famous athlete"
 msgstr "Deportista famoso"
 
@@ -18150,11 +18150,11 @@ msgctxt "categories"
 msgid "Famous male athlete"
 msgstr "Deportista famoso"
 
-#: games/categories.rb:1354
+#: games/categories.rb:1356
 msgid "Famous person"
 msgstr "Persona famosa"
 
-#: games/categories.rb:1364
+#: games/categories.rb:1366
 msgid "Famous writer"
 msgstr "Escritor famoso"
 
@@ -18431,7 +18431,7 @@ msgstr "Primero termina o vacía el grupo de cartas preparado."
 msgid "Finish practice"
 msgstr "Terminar la práctica"
 
-#: games/categories.rb:660 lib/game_surfaces/review_surface.rb:103
+#: games/categories.rb:662 lib/game_surfaces/review_surface.rb:103
 msgid "Finish review"
 msgstr "Finalizar evaluación"
 
@@ -18523,7 +18523,7 @@ msgstr "Primer resultado"
 msgid "First set."
 msgstr "Primer set."
 
-#: games/tysiac.rb:399
+#: games/tysiac.rb:402
 msgid "First talon"
 msgstr "Primera reserva"
 
@@ -18851,7 +18851,7 @@ msgstr "Flores: %{count} fan extra, fuera del mínimo de 8."
 msgid "Focus on accuracy. Try to minimize typing errors before gradually increasing your speed."
 msgstr ""
 
-#: games/poker.rb:1621 lib/blackjack_auction.rb:300 lib/blackjack_auction.rb:50
+#: games/poker.rb:1638 lib/blackjack_auction.rb:300 lib/blackjack_auction.rb:50
 msgid "Fold"
 msgstr "Retirarse"
 
@@ -19015,7 +19015,7 @@ msgstr "Prohibir robar del pozo"
 msgid "Forbid drawing in the boneyard turns this into a no-draw game. It disables the other drawing options: you must play a legal tile, or pass automatically if you have none. Undealt tiles remain unavailable. This setting is off by default."
 msgstr ""
 
-#: games/biblios.rb:1228
+#: games/biblios.rb:1225
 msgid "Forbidden Tomes"
 msgstr "Tomos prohibidos"
 
@@ -19147,7 +19147,7 @@ msgstr "Cuatro jugadores forman dos parejas, sentadas frente a frente. Se usan 3
 msgid "Four players try to finish a winning hand first. The usual shape is four sets and a pair, with at least 8 fan before flower bonuses. Fan are the value of compatible scoring patterns. A hand win earns a payment; the match winner is the player with the highest combined balance."
 msgstr ""
 
-#: games/tysiac.rb:195
+#: games/tysiac.rb:198
 msgid "Four players, one sits out each deal"
 msgstr ""
 
@@ -19342,7 +19342,7 @@ msgstr ""
 msgid "Full registered roster: %{players}"
 msgstr ""
 
-#: games/biblios.rb:37
+#: games/biblios.rb:39
 msgid "Full: every other player takes a card"
 msgstr "Completa: cada uno de los demás jugadores toma una carta"
 
@@ -19803,7 +19803,7 @@ msgstr "Oro"
 msgid "Gold %{count}"
 msgstr "Oro %{count}"
 
-#: games/biblios.rb:1235
+#: games/biblios.rb:1232
 msgid "Gold %{value}"
 msgstr "Oro %{value}"
 
@@ -19827,7 +19827,7 @@ msgstr "Oro: %{gold}. Madera: %{wood}."
 msgid "Gold: %{gold}. Timber: %{wood}. Housing: %{used} of %{total}."
 msgstr "Oro: %{gold}. Madera: %{wood}. Alojamiento: %{used} de %{total}."
 
-#: games/biblios.rb:1305
+#: games/biblios.rb:1302
 msgid "Gold: %{total} in %{count} cards."
 msgstr "Oro: %{total} en %{count} cartas."
 
@@ -20134,15 +20134,15 @@ msgstr "Repartos o minutos entre subidas de las ciegas"
 msgid "Hard"
 msgstr "Difícil"
 
-#: games/categories.rb:1176
+#: games/categories.rb:1178
 msgid "Hard, 27 categories"
 msgstr "Difícil, 27 categorías"
 
-#: games/categories.rb:1175
+#: games/categories.rb:1177
 msgid "Hard, 28 categories"
 msgstr "Difícil, 28 categorías"
 
-#: games/categories.rb:1174
+#: games/categories.rb:1176
 msgid "Hard, 86 categories"
 msgstr "Difícil, 86 categorías"
 
@@ -20310,7 +20310,7 @@ msgstr ""
 msgid "Holding position"
 msgstr "Mantiene la posición"
 
-#: games/biblios.rb:1229
+#: games/biblios.rb:1226
 msgid "Holy Books"
 msgstr "Libros sagrados"
 
@@ -20608,7 +20608,7 @@ msgstr ""
 msgid "Identical answers in the same category are grouped. The judge, not the program, decides whether a single answer is unique, partially correct or incorrect, and whether an identical group is accepted or incorrect."
 msgstr ""
 
-#: games/categories.rb:656
+#: games/categories.rb:658
 msgid "Identical, 1 point"
 msgstr "Idéntica, 1 punto"
 
@@ -21570,7 +21570,7 @@ msgstr "Atajos de teclado durante la partida"
 msgid "In-game keyboard shortcuts are now an arrow-key list. During a game, it uses the same current game-field help as F1. Enter or Escape closes the list; rules remain one document with headings."
 msgstr "Los atajos de teclado de la partida se muestran ahora en una lista que se recorre con las flechas. Durante una partida, usa la misma ayuda actual del área de juego que F1. Enter o Escape cierran la lista; las reglas siguen siendo un único documento con encabezados."
 
-#: games/poker.rb:1751
+#: games/poker.rb:1768
 msgid "In: %{active}; folded: %{folded}."
 msgstr "En juego: %{active}; se han retirado: %{folded}."
 
@@ -21606,7 +21606,7 @@ msgstr "Respuesta incorrecta."
 msgid "Incorrect word."
 msgstr "Palabra incorrecta."
 
-#: games/categories.rb:657
+#: games/categories.rb:659
 msgid "Incorrect, 0 points"
 msgstr "Incorrecta, 0 puntos"
 
@@ -21770,11 +21770,11 @@ msgstr ""
 msgid "Interested help"
 msgstr "Ayuda interesada"
 
-#: games/biblios.rb:1110
+#: games/biblios.rb:1107
 msgid "Into the Auction pile"
 msgstr "Al mazo de subasta"
 
-#: games/biblios.rb:1111
+#: games/biblios.rb:1108
 msgid "Into the public space"
 msgstr "A la zona común"
 
@@ -21846,7 +21846,7 @@ msgstr "Bloque de diccionario no válido."
 msgid "Invalid word offers six policies. Choose whether an invalid submission lets you correct the move or ends your turn, and whether it costs zero, 5 or 10 points. The default is correction without a penalty. One submitted attempt incurs at most one penalty, even if several words are invalid. The draft returns to the rack and does not use any board bonuses."
 msgstr ""
 
-#: games/categories.rb:1359
+#: games/categories.rb:1361
 msgid "Invention"
 msgstr "Invento"
 
@@ -22168,7 +22168,7 @@ msgstr ""
 msgid "Keep focus on the Pong playfield. Hold Left or Right to move, and press Up or Space to serve or hit. To serve diagonally, hold a direction while serving. A return is possible only when the ball is approaching your end and your paddle is close enough to it. A centred hit goes straight; an off-centre hit sends the ball diagonally. Hits speed up the ball, while lateral motion gradually weakens and loses more speed at a wall."
 msgstr ""
 
-#: games/biblios.rb:1109
+#: games/biblios.rb:1106
 msgid "Keep for yourself"
 msgstr "Quedártela"
 
@@ -22890,11 +22890,11 @@ msgstr "Aeropuerto de Košice"
 msgid "Letisko Sliač"
 msgstr "Aeropuerto de Sliač"
 
-#: games/categories.rb:1401
+#: games/categories.rb:1403
 msgid "Letter %{letter}; judge: %{judge}."
 msgstr "Letra %{letter}; juez: %{judge}."
 
-#: games/categories.rb:1387
+#: games/categories.rb:1389
 msgid "Letter %{letter}; judge: %{judge}; %{status}."
 msgstr "Letra %{letter}; juez: %{judge}; %{status}."
 
@@ -23371,7 +23371,7 @@ msgid "M / Shift+M: Move the selection to the sector; hold Shift to add a waypoi
 msgstr "M / Shift+M: Envía las unidades seleccionadas al sector; con Mayús, añade un punto a la ruta."
 
 #. Use a familiar adverb, not a possible category answer.
-#: games/categories.rb:1125
+#: games/categories.rb:1127
 msgctxt "drawn letter cue"
 msgid "M as in more"
 msgstr "M de muy"
@@ -23747,7 +23747,7 @@ msgstr "Manualmente"
 msgid "Manually by the organizer"
 msgstr "Manualmente por el organizador"
 
-#: games/biblios.rb:1229
+#: games/biblios.rb:1226
 msgid "Manuscripts"
 msgstr "Manuscritos"
 
@@ -24077,7 +24077,7 @@ msgctxt "categories"
 msgid "Medical equipment"
 msgstr "Equipo médico"
 
-#: games/biblios.rb:36
+#: games/biblios.rb:38
 msgid "Medieval bluff: one random card"
 msgstr "Farol medieval: una carta al azar"
 
@@ -24085,15 +24085,15 @@ msgstr "Farol medieval: una carta al azar"
 msgid "Medium"
 msgstr "Medio"
 
-#: games/categories.rb:1176
+#: games/categories.rb:1178
 msgid "Medium, 18 categories"
 msgstr "Medio, 18 categorías"
 
-#: games/categories.rb:1175
+#: games/categories.rb:1177
 msgid "Medium, 29 categories"
 msgstr "Medio, 29 categorías"
 
-#: games/categories.rb:1174
+#: games/categories.rb:1176
 msgid "Medium, 58 categories"
 msgstr "Medio, 58 categorías"
 
@@ -24338,7 +24338,7 @@ msgstr "Dinero que solicitas"
 msgid "Monitor the description. Press B for a violation."
 msgstr "Vigila la descripción. Pulsa B si se infringen las reglas."
 
-#: games/biblios.rb:1228
+#: games/biblios.rb:1225
 msgid "Monks"
 msgstr "Monjes"
 
@@ -24699,7 +24699,7 @@ msgctxt "categories"
 msgid "Mythological deity"
 msgstr "Deidad mitológica"
 
-#: games/categories.rb:1126
+#: games/categories.rb:1128
 msgctxt "drawn letter cue"
 msgid "N as in never"
 msgstr "N de nunca"
@@ -24723,7 +24723,7 @@ msgstr "N: inicia una nueva combinación en el borrador."
 msgid "Nackgammon"
 msgstr "Nackgammon"
 
-#: games/categories.rb:1349
+#: games/categories.rb:1351
 msgid "Name"
 msgstr "Nombre"
 
@@ -25050,7 +25050,7 @@ msgstr "No hay ningún turno activo."
 msgid "No additional information is available for %{field}."
 msgstr "No hay información adicional disponible sobre %{field}."
 
-#: games/biblios.rb:1127
+#: games/biblios.rb:1124
 msgid "No adjustment is possible"
 msgstr "No se puede realizar ningún cambio"
 
@@ -25110,7 +25110,7 @@ msgstr "Nadie ha pujado. El bote pasa a la siguiente ronda."
 msgid "No bids yet"
 msgstr "Aún no hay pujas"
 
-#: games/biblios.rb:1168
+#: games/biblios.rb:1165
 msgid "No bids yet."
 msgstr "Aún no hay pujas."
 
@@ -25122,7 +25122,7 @@ msgstr "Todavía nadie ha hablado."
 msgid "No card has been dealt yet."
 msgstr "Todavía no se ha repartido ninguna carta."
 
-#: games/poker.rb:1612
+#: games/poker.rb:1629
 msgid "No card in position %{number}."
 msgstr "No hay ninguna carta en la posición %{number}."
 
@@ -25141,7 +25141,7 @@ msgstr ""
 msgid "No cards have been played in this trick"
 msgstr "Aún no se ha jugado ninguna carta en esta baza"
 
-#: games/tysiac.rb:1637
+#: games/tysiac.rb:1640
 msgid "No cards have been played in this trick."
 msgstr "Aún no se ha jugado ninguna carta en esta baza."
 
@@ -25169,7 +25169,7 @@ msgstr "No hay opciones disponibles"
 msgid "No collection start date is available."
 msgstr ""
 
-#: games/poker.rb:1603
+#: games/poker.rb:1620
 msgid "No community cards are visible."
 msgstr "No hay cartas comunitarias visibles."
 
@@ -25467,7 +25467,7 @@ msgstr "Ninguna pieza ataca %{field}."
 msgid "No pits."
 msgstr "No hay hoyos."
 
-#: games/biblios.rb:1116
+#: games/biblios.rb:1113
 msgid "No places are available"
 msgstr "No hay destinos disponibles"
 
@@ -25566,7 +25566,7 @@ msgstr "Todavía no hay propuesta compartida para esta partida."
 msgid "No ship has been placed yet."
 msgstr "Todavía no se ha colocado ningún barco."
 
-#: games/battleship.rb:679
+#: games/battleship.rb:680
 msgid "No ship you still own fits from %{field}."
 msgstr "Ninguno de los barcos que te quedan cabe a partir de %{field}."
 
@@ -25578,7 +25578,7 @@ msgstr "No hay atajos disponibles en esta pantalla."
 msgid "No shot has been played yet."
 msgstr "Todavía no se ha realizado ningún tiro."
 
-#: games/battleship.rb:972
+#: games/battleship.rb:973
 msgid "No shots have been fired."
 msgstr "No se ha efectuado ningún disparo."
 
@@ -25649,7 +25649,7 @@ msgstr "No se ha determinado un ganador."
 msgid "No words have been played."
 msgstr "Todavía no se ha jugado ninguna palabra."
 
-#: games/biblios.rb:782
+#: games/biblios.rb:779
 msgid "Nobody bids and %{card} is discarded."
 msgstr "Nadie puja y se descarta %{card}."
 
@@ -26926,7 +26926,7 @@ msgstr "Palifico. Los unos no son comodines."
 msgid "Paper"
 msgstr "Papel"
 
-#: games/categories.rb:655
+#: games/categories.rb:657
 msgid "Partially correct, 1 point"
 msgstr "Parcialmente correcta, 1 punto"
 
@@ -26989,7 +26989,7 @@ msgstr "La pareja %{team} incumple el contrato."
 msgid "Partnership %{team} makes the contract."
 msgstr "La pareja %{team} cumple el contrato."
 
-#: games/belote_support/belote_table.rb:137 games/biblios.rb:1131 games/french_tarot_support/french_tarot_bidding.rb:9 games/mahjong_support/table_presentation.rb:201 games/tysiac.rb:1469 games/tysiac.rb:1615 games/tysiac.rb:472
+#: games/belote_support/belote_table.rb:137 games/biblios.rb:1128 games/french_tarot_support/french_tarot_bidding.rb:9 games/mahjong_support/table_presentation.rb:201 games/tysiac.rb:1472 games/tysiac.rb:1618 games/tysiac.rb:475
 msgid "Pass"
 msgstr "Pasar"
 
@@ -27030,7 +27030,7 @@ msgstr "Pasa tres cartas a la derecha. Selecciona cada una con Intro."
 msgid "Passage to %{place}"
 msgstr "Paso a %{place}"
 
-#: games/biblios.rb:1322
+#: games/biblios.rb:1319
 msgid "Passed: %{players}."
 msgstr "Han pasado: %{players}."
 
@@ -27123,7 +27123,7 @@ msgstr "Fichas en la base: %{pawns}"
 msgid "Pawns. Waiting for %{player}"
 msgstr "Fichas. Esperando a %{player}"
 
-#: games/biblios.rb:1152
+#: games/biblios.rb:1149
 msgid "Pay %{amount} Gold for %{card}"
 msgstr "Pagar %{amount} de oro por %{card}"
 
@@ -27137,7 +27137,7 @@ msgstr "Paga %{amount} en tasas."
 msgid "Pay %{amount} to leave jail"
 msgstr "Pagar %{amount} para salir de la cárcel"
 
-#: games/biblios.rb:1150
+#: games/biblios.rb:1147
 msgid "Pay %{count} cards for %{card}"
 msgstr "Pagar con %{count} cartas por %{card}"
 
@@ -27197,7 +27197,7 @@ msgstr ""
 msgid "Penalty after three consecutive auctions without a bid"
 msgstr "Penalización tras tres subastas seguidas sin pujar"
 
-#: games/biblios.rb:85
+#: games/biblios.rb:87
 msgid "Penalty for an unpaid bid"
 msgstr "Penalización por una puja sin pagar"
 
@@ -27313,7 +27313,7 @@ msgctxt "Sound RTS map"
 msgid "Pig farm"
 msgstr "Pocilga"
 
-#: games/biblios.rb:1228
+#: games/biblios.rb:1225
 msgid "Pigments"
 msgstr "Pigmentos"
 
@@ -27453,7 +27453,7 @@ msgstr "Reparto previsto"
 msgid "Planned player: %{name}; account: %{account}; team: %{team}; seat: %{seat}"
 msgstr ""
 
-#: games/categories.rb:1351
+#: games/categories.rb:1353
 msgid "Plant"
 msgstr "Planta"
 
@@ -27637,7 +27637,7 @@ msgstr "Hasta un número de victorias"
 msgid "Play without declaring"
 msgstr "Jugar sin anunciar"
 
-#: games/tysiac.rb:1488
+#: games/tysiac.rb:1491
 msgid "Play without declaring a marriage"
 msgstr "Jugar sin realizar un anuncio"
 
@@ -28227,7 +28227,7 @@ msgstr ""
 msgid "Pot limit"
 msgstr "Límite del bote"
 
-#: games/poker.rb:1604
+#: games/poker.rb:1621
 msgid "Pot: %{amount}."
 msgstr "Bote: %{amount}."
 
@@ -28392,7 +28392,7 @@ msgstr "Preparar y jugar un grupo de cartas"
 msgid "Preparing question report"
 msgstr "Preparando el informe sobre la pregunta"
 
-#: games/categories.rb:1443
+#: games/categories.rb:1445
 msgid "Preparing round %{round}."
 msgstr "Preparando la ronda %{round}."
 
@@ -28929,7 +28929,7 @@ msgstr ""
 msgid "Public rooms: %{count}"
 msgstr ""
 
-#: games/biblios.rb:1311
+#: games/biblios.rb:1308
 msgid "Public space: %{cards}."
 msgstr "Zona común: %{cards}."
 
@@ -29469,7 +29469,7 @@ msgstr "Subir %{amount}"
 msgid "Raise by %{minimum} to %{maximum} above the call."
 msgstr "Sube entre %{minimum} y %{maximum} por encima de la cantidad necesaria para igualar."
 
-#: games/poker.rb:1625 lib/blackjack_auction.rb:303
+#: games/poker.rb:1642 lib/blackjack_auction.rb:303
 msgid "Raise by %{raise}; total payment %{amount}"
 msgstr "Subir en %{raise}; pago total %{amount}"
 
@@ -30702,11 +30702,11 @@ msgstr "Reversi añade la opción de pasar incluso cuando hay movimientos dispon
 msgid "Reversi is played by two people on an 8 by 8 board. Four discs are already in the centre: two black and two white. The first player is black and starts. Unlike in many board games, captured discs stay on the board and change colour. You want more discs of your colour when the game ends, not necessarily after every move."
 msgstr ""
 
-#: games/categories.rb:638
+#: games/categories.rb:640
 msgid "Review answers"
 msgstr "Evaluar las respuestas"
 
-#: games/categories.rb:639
+#: games/categories.rb:641
 msgid "Review answers for letter %{letter}"
 msgstr "Evaluar las respuestas con la letra %{letter}"
 
@@ -31194,7 +31194,7 @@ msgstr "Ronda %{round} lanzamiento %{dart}"
 msgid "Round %{round} throw %{dart} player %{player}"
 msgstr "Ronda %{round} lanzamiento %{dart} jugador %{player}"
 
-#: games/tysiac.rb:709
+#: games/tysiac.rb:712
 msgid "Round %{round} was dealt by %{dealer}. %{player} opens the auction."
 msgstr "%{dealer} ha repartido las cartas de la ronda %{round}. %{player} abre la subasta."
 
@@ -31289,11 +31289,11 @@ msgstr "Ronda %{round}: los dados ocultos están listos. Palifico: %{palifico}."
 msgid "Round %{round}; category %{category}; question %{position} of %{total}"
 msgstr "Ronda %{round}; categoría %{category}; pregunta %{position} de %{total}"
 
-#: games/quiz_party.rb:1226
+#: games/quiz_party.rb:1221
 msgid "Round %{round}; category %{category}; question %{position} of %{total}; target: %{target} points."
 msgstr "Ronda %{round}; categoría %{category}; pregunta %{position} de %{total}; objetivo: %{target} puntos."
 
-#: games/categories.rb:1430
+#: games/categories.rb:1432
 msgid "Round %{round}; completed rounds: %{completed}."
 msgstr "Ronda %{round}; rondas completadas: %{completed}."
 
@@ -32050,7 +32050,7 @@ msgstr "Puntuación: %{own} a %{opponent}."
 msgid "Score: %{score}; accuracy factor: %{accuracy} percent."
 msgstr "Puntuación: %{score}; factor de precisión: %{accuracy} por ciento."
 
-#: games/cat_head_tail.rb:454 games/categories.rb:1426 games/darts.rb:483 games/farkle.rb:764 games/quiz_party.rb:1220 games/spades.rb:619 games/tysiac.rb:1649
+#: games/cat_head_tail.rb:454 games/categories.rb:1428 games/darts.rb:483 games/farkle.rb:764 games/quiz_party.rb:1215 games/spades.rb:619 games/tysiac.rb:1652
 msgid "Scores: %{scores}."
 msgstr "Puntuaciones: %{scores}."
 
@@ -32131,7 +32131,7 @@ msgstr ""
 msgid "Scrabble requires two to four human players."
 msgstr "Scrabble requiere de dos a cuatro jugadores humanos."
 
-#: games/biblios.rb:1257
+#: games/biblios.rb:1254
 msgid "Scriptorium: %{values}."
 msgstr "Scriptorium: %{values}."
 
@@ -32184,7 +32184,7 @@ msgstr "Segunda docena"
 msgid "Second set."
 msgstr "Segundo set."
 
-#: games/tysiac.rb:400
+#: games/tysiac.rb:403
 msgid "Second talon"
 msgstr "Segunda reserva"
 
@@ -32677,7 +32677,7 @@ msgstr "Configurar reglas del torneo"
 msgid "Set tournament table limit"
 msgstr ""
 
-#: games/tysiac.rb:202
+#: games/tysiac.rb:205
 msgid "Set-aside cards go to the last trick winner"
 msgstr "Las cartas apartadas van a quien gane la última baza"
 
@@ -32788,7 +32788,7 @@ msgstr "Controles comunes de la sala: Tab y Shift+Tab permiten moverse entre los
 msgid "Shared tournaments"
 msgstr "Torneos en línea"
 
-#: games/categories.rb:531 games/quiz_party.rb:458
+#: games/categories.rb:531 games/quiz_party.rb:454
 msgid "Shared victory: %{players}, %{points} points."
 msgstr "Victoria compartida: %{players}, %{points} puntos."
 
@@ -33320,7 +33320,11 @@ msgstr "Protección contra incendios de los barcos"
 msgid "Ship firing positions"
 msgstr "Puestos de tiro en barcos"
 
-#: games/battleship.rb:705
+#: games/battleship.rb:672
+msgid "Ship placed from %{bow} to %{stern}. Length: %{size}."
+msgstr "Barco colocado de %{bow} a %{stern}. Longitud: %{size}."
+
+#: games/battleship.rb:706
 msgid "Ships left: %{sizes}"
 msgstr "Barcos restantes: %{sizes}"
 
@@ -33496,6 +33500,10 @@ msgstr "Números individuales"
 #: games/axel_pong.rb:97
 msgid "Single requires exactly two players."
 msgstr "Individual requiere exactamente dos jugadores."
+
+#: games/battleship.rb:670
+msgid "Single-mast ship placed at %{field}."
+msgstr "Barco de una casilla colocado en %{field}."
 
 msgid "Sirkeci Railway Station"
 msgstr "Estación de tren de Sirkeci"
@@ -33763,7 +33771,7 @@ msgid ""
 "The summary displays your final score and accuracy percentage."
 msgstr ""
 
-#: games/categories.rb:1358
+#: games/categories.rb:1360
 msgid "Song"
 msgstr "Canción"
 
@@ -34092,7 +34100,7 @@ msgid ""
 "The final option is a music volume slider ranging from 0 to 100 percent."
 msgstr ""
 
-#: games/categories.rb:1355
+#: games/categories.rb:1357
 msgid "Sport"
 msgstr "Deporte"
 
@@ -34395,7 +34403,7 @@ msgstr ""
 msgid "Statistics unavailable"
 msgstr ""
 
-#: games/tysiac.rb:1662
+#: games/tysiac.rb:1665
 msgid "Statistics: %{statistics}."
 msgstr "Estadísticas: %{statistics}."
 
@@ -34662,7 +34670,7 @@ msgstr ""
 msgid "Surat Railway Station"
 msgstr "Estación de Surat"
 
-#: games/categories.rb:1353
+#: games/categories.rb:1355
 msgid "Surname"
 msgstr "Apellido"
 
@@ -34674,7 +34682,7 @@ msgstr "Rendirse"
 msgid "Surrender Word Tower"
 msgstr "Rendirse en Torre de palabras"
 
-#: games/tysiac.rb:1602 games/tysiac.rb:476
+#: games/tysiac.rb:1605 games/tysiac.rb:479
 msgid "Surrender the deal"
 msgstr "Rendirse en el reparto"
 
@@ -35013,7 +35021,7 @@ msgstr ""
 msgid "Take control of the indicated unit"
 msgstr "Seleccionar la unidad propia señalada"
 
-#: games/biblios.rb:1121
+#: games/biblios.rb:1118
 msgid "Take one card from the public space"
 msgstr "Recoger una carta de la zona común"
 
@@ -35083,7 +35091,7 @@ msgstr ""
 msgid "Talon"
 msgstr "Reserva"
 
-#: games/tysiac.rb:82
+#: games/tysiac.rb:85
 msgid "Talons: %{size}"
 msgstr ""
 
@@ -35111,7 +35119,7 @@ msgstr "Límite de la diana"
 msgid "Target pocket"
 msgstr "Tronera de destino"
 
-#: games/categories.rb:232 games/mille_bornes.rb:84 games/quiz_party.rb:139 games/tysiac.rb:206
+#: games/categories.rb:232 games/mille_bornes.rb:84 games/quiz_party.rb:139 games/tysiac.rb:209
 msgid "Target score"
 msgstr "Puntuación objetivo"
 
@@ -35174,7 +35182,7 @@ msgstr "El equipo %{team} debe tener exactamente %{count} jugadores; actualmente
 msgid "Team %{team} wins Taboo."
 msgstr "El equipo %{team} gana Tabú."
 
-#: games/mille_bornes/presentation.rb:259 games/tysiac.rb:1592 lib/axel_pong/score_text.rb:13
+#: games/mille_bornes/presentation.rb:259 games/tysiac.rb:1595 lib/axel_pong/score_text.rb:13
 msgid "Team %{team}: %{players}"
 msgstr "Equipo %{team}: %{players}"
 
@@ -35462,7 +35470,7 @@ msgstr "La 8 se embocó incorrectamente."
 msgid "The Auction phase"
 msgstr ""
 
-#: games/biblios.rb:1316
+#: games/biblios.rb:1313
 msgid "The Auction pile holds %{count} cards."
 msgstr "El mazo de subasta contiene %{count} cartas."
 
@@ -35500,7 +35508,7 @@ msgstr ""
 msgid "The Gift phase"
 msgstr ""
 
-#: games/biblios.rb:727
+#: games/biblios.rb:724
 msgid "The Gift phase is over and the Auction phase begins."
 msgstr "La fase de donaciones ha terminado y comienza la fase de subasta."
 
@@ -35630,7 +35638,7 @@ msgstr ""
 msgid "The aiming sound moves left and right in stereo. Its pitch and volume describe distance from the centre: it becomes higher and stronger as you get closer, and lower and softer as you move away. This relationship is the same in every direction."
 msgstr ""
 
-#: games/categories.rb:1409 games/quiz_party.rb:1193 games/quiz_party.rb:1207
+#: games/categories.rb:1411 games/quiz_party.rb:1188 games/quiz_party.rb:1202
 msgid "The answer time has ended."
 msgstr "Se ha agotado el tiempo para responder."
 
@@ -35681,7 +35689,7 @@ msgstr ""
 msgid "The auction ends when three players pass in a row after a bid. The last bid becomes the contract. If all four players pass at the start, nobody scores and the cards are dealt again by the next dealer."
 msgstr ""
 
-#: games/tysiac.rb:1685
+#: games/tysiac.rb:1688
 msgid "The auction has not started."
 msgstr "La subasta no ha comenzado."
 
@@ -35735,11 +35743,11 @@ msgstr "La batalla se ha interrumpido sin que se declare un vencedor."
 msgid "The beacon"
 msgstr "La almenara"
 
-#: games/biblios.rb:321
+#: games/biblios.rb:318
 msgid "The bid must be higher than the current one and within your reach."
 msgstr "La puja debe ser mayor que la actual y estar dentro de tus posibilidades."
 
-#: games/biblios.rb:330
+#: games/biblios.rb:327
 msgid "The bid must be higher than the current one."
 msgstr "La puja debe ser mayor que la actual."
 
@@ -35834,7 +35842,7 @@ msgstr[1] "El dueño de la carta le quita %{count} plumas al pato afectado."
 msgid "The cards are allocated one at a time, so you must decide where each card goes before the next is drawn. You must allocate precisely 1 card to the space in front of yourself and precisely 1 card to the Auction pile. The remaining cards go to the public space, which therefore always holds one card fewer than the number of players."
 msgstr ""
 
-#: games/biblios.rb:508
+#: games/biblios.rb:505
 msgid "The cards are dealt and the Gift phase begins."
 msgstr "Se han repartido las cartas y comienza la fase de donaciones."
 
@@ -35845,7 +35853,7 @@ msgstr ""
 msgid "The categories are country, city, name, animal, plant and thing. Their labels follow each player's interface language, while the selected answer language determines the letters used in the match."
 msgstr ""
 
-#: games/quiz_party.rb:1250
+#: games/quiz_party.rb:1245
 msgid "The categories for the next round are being drawn."
 msgstr "Se están eligiendo al azar las categorías de la siguiente ronda."
 
@@ -36220,7 +36228,7 @@ msgstr "La bola final se embocó de forma incorrecta."
 msgid "The final bidder takes the publicly revealed talon, then gives one card to each opponent. The bidder may keep the winning contract or raise it, in steps of 5, up to 400. The bidder leads the first trick; every later trick is led by the winner of the previous one."
 msgstr ""
 
-#: games/categories.rb:1435
+#: games/categories.rb:1437
 msgid "The final cycle ends after round %{round}."
 msgstr "El último ciclo termina después de la ronda %{round}."
 
@@ -36344,7 +36352,7 @@ msgstr "Las piezas del primer jugador están abajo."
 msgid "The first playing window has a nonexistent, ambiguous or unsupported start in the computer's system time zone. Correct the draft or choose a specific date and time."
 msgstr ""
 
-#: games/categories.rb:1380 games/categories.rb:1395 games/quiz_party.rb:1224
+#: games/categories.rb:1382 games/categories.rb:1397 games/quiz_party.rb:1219
 msgid "The first round is being prepared."
 msgstr "Se está preparando la primera ronda."
 
@@ -36391,7 +36399,7 @@ msgstr ""
 msgid "The first word must cover H8."
 msgstr "La primera palabra debe cubrir H8."
 
-#: games/battleship.rb:703
+#: games/battleship.rb:704
 msgid "The fleet is ready."
 msgstr "La flota está lista."
 
@@ -36485,7 +36493,7 @@ msgstr "Empate en el primer puesto entre %{players}."
 msgid "The game ended in a draw."
 msgstr "La partida ha terminado en empate."
 
-#: games/categories.rb:963
+#: games/categories.rb:965
 msgid "The game ended with a shared victory: %{players}."
 msgstr "La partida ha terminado con una victoria compartida: %{players}."
 
@@ -36813,15 +36821,15 @@ msgstr "Se ha retirado el último barco."
 msgid "The last tiles and the final score"
 msgstr ""
 
-#: games/categories.rb:942
+#: games/categories.rb:944
 msgid "The lead is tied. A tie-break will be played only by %{players}; the judge will be selected from the other participants."
 msgstr "Hay un empate en cabeza. Solo %{players} jugarán el desempate; se elegirá al juez entre los demás participantes."
 
-#: games/categories.rb:940
+#: games/categories.rb:942
 msgid "The lead is tied. Another complete judge cycle will be played."
 msgstr "Hay un empate en cabeza. Se jugará otro ciclo completo de jueces."
 
-#: games/quiz_party.rb:808
+#: games/quiz_party.rb:803
 msgid "The lead is tied. Another round will be played: %{players}."
 msgstr "Hay un empate en cabeza. Se jugará otra ronda: %{players}."
 
@@ -37037,7 +37045,7 @@ msgstr "El ayuntamiento, la granja y otros edificios cercanos tienen sonidos pro
 msgid "The new General knowledge set has 11 broad categories: Geography, History, Culture, Literature, Science, Nature, Religion, Sport, Language, Society and Everyday life. Each contains several hundred questions or more. Other languages and the Witcher sets are unchanged."
 msgstr ""
 
-#: games/quiz_party.rb:1248
+#: games/quiz_party.rb:1243
 msgid "The next question is being prepared."
 msgstr "Se está preparando la siguiente pregunta."
 
@@ -37372,11 +37380,11 @@ msgstr "Esta propuesta ya no está disponible."
 msgid "The proposal was declined. The match remains pending."
 msgstr "La propuesta fue rechazada. La partida sigue pendiente."
 
-#: games/biblios.rb:1121
+#: games/biblios.rb:1118
 msgid "The public space is empty"
 msgstr "La zona común está vacía"
 
-#: games/biblios.rb:1309
+#: games/biblios.rb:1306
 msgid "The public space is empty."
 msgstr "La zona común está vacía."
 
@@ -38033,7 +38041,7 @@ msgstr ""
 msgid "The takers must reach their bid and outscore the defenders. On success, each side records its trick points; otherwise, including a tie, the defenders receive 162 and the takers zero. Add any sweep and belote bonuses, then apply the double or redouble multiplier to both sides."
 msgstr "Los declarantes deben alcanzar su oferta y superar a los defensores. Si cumplen, cada parte anota sus bazas; si no, también en caso de empate, los defensores reciben 162 y los declarantes cero. Se añaden los bonos por todas las bazas y belote, y después se aplica el multiplicador del doble o redoble a ambas parejas."
 
-#: games/tysiac.rb:798
+#: games/tysiac.rb:801
 msgid "The talon is %{cards}."
 msgstr "La reserva es: %{cards}."
 
@@ -38059,7 +38067,7 @@ msgstr ""
 msgid "The target score must be at least %{minimum} points."
 msgstr "La puntuación objetivo debe ser de al menos %{minimum} puntos."
 
-#: games/tysiac.rb:216
+#: games/tysiac.rb:219
 msgid "The target score must be at least 200 and divisible by 5."
 msgstr "La puntuación objetivo debe ser al menos 200 y divisible entre 5."
 
@@ -38071,11 +38079,11 @@ msgstr "La puntuación objetivo debe estar entre 10 y 1000 puntos."
 msgid "The target score must be between 100 and 100000."
 msgstr "La puntuación objetivo debe estar entre 100 y 100000."
 
-#: games/quiz_party.rb:799
+#: games/quiz_party.rb:794
 msgid "The target score was reached."
 msgstr "Se ha alcanzado la puntuación objetivo."
 
-#: games/categories.rb:927
+#: games/categories.rb:929
 msgid "The target score was reached. The final judge cycle has begun."
 msgstr "Se ha alcanzado la puntuación objetivo. Ha empezado el último ciclo de jueces."
 
@@ -38429,7 +38437,7 @@ msgstr "Aún no hay invitaciones."
 msgid "There are no melds on the table."
 msgstr "No hay combinaciones en la mesa."
 
-#: games/categories.rb:659
+#: games/categories.rb:661
 msgid "There are no non-empty answers to review"
 msgstr "No hay respuestas con contenido para evaluar"
 
@@ -38519,7 +38527,7 @@ msgstr[1] "Actualmente hay %{current} usuarios en la mesa."
 msgid "There is no active turn."
 msgstr "No hay ningún turno activo."
 
-#: games/biblios.rb:1315 games/cash_auction/presentation.rb:139
+#: games/biblios.rb:1312 games/cash_auction/presentation.rb:139
 msgid "There is no auction in progress."
 msgstr "No hay ninguna subasta en curso."
 
@@ -38527,18 +38535,18 @@ msgstr "No hay ninguna subasta en curso."
 msgid "There is no bid yet."
 msgstr "Todavía no hay apuesta."
 
-#: games/uno.rb:1405 games/uno.rb:1414
+#: games/uno.rb:1408 games/uno.rb:1417
 msgid "There is no card on the discard pile."
 msgstr "No hay ninguna carta en la pila de descartes."
 
 msgid "There is no computer to remove."
 msgstr "No hay ningún ordenador que eliminar."
 
-#: games/bridge/presentation.rb:629 games/tysiac.rb:1679
+#: games/bridge/presentation.rb:629 games/tysiac.rb:1682
 msgid "There is no contract yet."
 msgstr "Todavía no hay contrato."
 
-#: games/uno.rb:1423
+#: games/uno.rb:1426
 msgid "There is no current colour."
 msgstr "No hay un color actual."
 
@@ -38553,7 +38561,7 @@ msgstr "No hay ningún dado con el número %{number}."
 msgid "There is no discard pile in this variant."
 msgstr "En esta variante no hay pila de descartes."
 
-#: games/uno.rb:1459
+#: games/uno.rb:1462
 msgid "There is no draw obligation."
 msgstr "No hay obligación de robar."
 
@@ -38602,14 +38610,14 @@ msgstr "Aquí no hay sitio para construir."
 msgid "There is no suitable target here."
 msgstr "Aquí no hay ningún objetivo adecuado."
 
-#: games/categories.rb:1408
+#: games/categories.rb:1410
 msgid "There is no time limit in this game."
 msgstr "Esta partida no tiene límite de tiempo."
 
 msgid "There is no trump at the beginning of a deal. When leading a trick after the first trick, a player who still holds the king and queen of one suit may play either card and declare the marriage. That suit immediately becomes trump and the player receives 100 points for hearts, 80 for diamonds, 60 for clubs or 40 for spades."
 msgstr ""
 
-#: games/tysiac.rb:494
+#: games/tysiac.rb:497
 msgid "There is no trump suit."
 msgstr "No hay palo de triunfo."
 
@@ -38685,7 +38693,7 @@ msgstr "Dado pesado"
 msgid "Thick reeds shelter you from the wind."
 msgstr "Los juncos te resguardan del viento."
 
-#: games/categories.rb:1352
+#: games/categories.rb:1354
 msgid "Thing"
 msgstr "Objeto"
 
@@ -38780,7 +38788,7 @@ msgstr "Tercer Miss desde la posición abierta restaurada: frame perdido."
 msgid "Third set."
 msgstr "Tercer set."
 
-#: games/tysiac.rb:219
+#: games/tysiac.rb:222
 msgid "This 1000 card game variant requires exactly %{count} players."
 msgstr "Esta variante de Mil requiere exactamente %{count} jugadores."
 
@@ -38872,7 +38880,7 @@ msgstr "Este intercambio de cartas no está disponible."
 msgid "This card is not in the hand that is to play."
 msgstr "Esa carta no está en la mano a la que le toca."
 
-#: games/dealt_card_game.rb:96 games/makao.rb:434 games/ninety_nine.rb:351 games/spades.rb:533 games/three_five_eight.rb:414 games/tysiac.rb:516
+#: games/dealt_card_game.rb:96 games/makao.rb:434 games/ninety_nine.rb:351 games/spades.rb:533 games/three_five_eight.rb:414 games/tysiac.rb:519
 msgid "This card is not in your hand."
 msgstr "Esta carta no está en tu mano."
 
@@ -39057,7 +39065,7 @@ msgstr ""
 msgid "This map is for %{min} to %{max} players."
 msgstr "Este mapa admite de %{min} a %{max} jugadores."
 
-#: games/tysiac.rb:520
+#: games/tysiac.rb:523
 msgid "This marriage cannot be declared now."
 msgstr "No se puede realizar este anuncio ahora."
 
@@ -39394,7 +39402,7 @@ msgstr "Esta palabra ya está en el diccionario común."
 msgid "This works horizontally, vertically and diagonally. If your move encloses discs in several directions, all those discs turn at once. You do not choose which lines to capture. An empty square interrupts a line, and the newly turned discs do not trigger a second chain of captures elsewhere."
 msgstr ""
 
-#: games/biblios.rb:332
+#: games/biblios.rb:329
 msgid "Those cards do not pay the bid, or one of them is not needed."
 msgstr "Estas cartas no cubren la puja o una de ellas no es necesaria."
 
@@ -39455,7 +39463,7 @@ msgstr ""
 msgid "Three of your marks in an unbroken row, column or diagonal win immediately. If all nine fields are filled without a winning line, the result is a draw. There are no optional board sizes or rule variants. Either seat may be occupied by a computer."
 msgstr ""
 
-#: games/tysiac.rb:193
+#: games/tysiac.rb:196
 msgid "Three players"
 msgstr "Tres jugadores"
 
@@ -39605,7 +39613,7 @@ msgstr "Tiempo por respuesta en segundos"
 msgid "Time for one dart"
 msgstr "Tiempo para un dardo"
 
-#: games/categories.rb:430 games/monopoly/presentation.rb:138 games/quiz_party.rb:297 lib/billiards/match_presentation.rb:75
+#: games/categories.rb:430 games/monopoly/presentation.rb:138 games/quiz_party.rb:295 lib/billiards/match_presentation.rb:75
 msgid "Time is up."
 msgstr "Se ha agotado el tiempo."
 
@@ -39662,7 +39670,7 @@ msgstr "Pendiente"
 msgid "To build, select workers, point to the site and press Enter. Choose a farm to make room for more units, or build barracks to train troops. Other structures unlock research, ships and magic. Enter lists orders for the current selection and sector."
 msgstr "Para construir, selecciona a los trabajadores, sitúa el cursor en el lugar y pulsa Intro. Una granja da cabida a más unidades; con un cuartel puedes entrenar tropas. Otros edificios permiten investigar, construir barcos y usar magia. Las órdenes bajo Intro dependen de tu selección y del sector."
 
-#: games/poker.rb:1601
+#: games/poker.rb:1618
 msgid "To call: %{amount}."
 msgstr "Para igualar: %{amount}."
 
@@ -40268,7 +40276,7 @@ msgstr "Bazas: %{tricks}."
 msgid "Trump %{rank}"
 msgstr "Triunfo %{rank}"
 
-#: games/tysiac.rb:494
+#: games/tysiac.rb:497
 msgid "Trump: %{suit}."
 msgstr "Triunfo: %{suit}."
 
@@ -40420,7 +40428,7 @@ msgstr ""
 msgid "Two people play. Move all your checkers towards your home, points 1 to 6, then bear them off before your opponent. Each player numbers the board in their own direction: your point 24 is your opponent’s point 1. The opening roll gives each player one die. Reroll a tie; the higher die starts and uses both values. After that, roll two dice each turn. Doubles give four moves of the same value."
 msgstr ""
 
-#: games/tysiac.rb:194
+#: games/tysiac.rb:197
 msgid "Two players"
 msgstr "Dos jugadores"
 
@@ -40469,7 +40477,7 @@ msgstr ""
 msgid "Two teams"
 msgstr "Dos equipos"
 
-#: games/tysiac.rb:196
+#: games/tysiac.rb:199
 msgid "Two teams of two"
 msgstr ""
 
@@ -40917,7 +40925,7 @@ msgstr "Por desgracia, las clasificaciones de Axel Pong y Audio Ball no cumplier
 msgid "Unique, 10 points"
 msgstr "Única, 10 puntos"
 
-#: games/categories.rb:654
+#: games/categories.rb:656
 msgid "Unique, 2 points"
 msgstr "Única, 2 puntos"
 
@@ -41542,7 +41550,7 @@ msgstr "Muy difícil"
 msgid "Very hard: the first full flight takes 0.6 seconds."
 msgstr ""
 
-#: games/biblios.rb:1330
+#: games/biblios.rb:1327
 msgid "Victory Points: %{values}."
 msgstr "Puntos de victoria: %{values}."
 
@@ -41726,7 +41734,7 @@ msgstr "Esperando a que %{owner} inicie una partida"
 msgid "Waiting for %{owner} to start a game."
 msgstr "Esperando a que %{owner} inicie una partida."
 
-#: games/makao.rb:342 games/poker.rb:430 games/uno.rb:1472 lib/tournaments/partner_choice.rb:42
+#: games/makao.rb:342 games/poker.rb:430 games/uno.rb:1475 lib/tournaments/partner_choice.rb:42
 msgid "Waiting for %{player}"
 msgstr "Esperando a %{player}"
 
@@ -41849,7 +41857,7 @@ msgstr "Esperando piedra."
 msgid "Waiting for submitted answers to be revealed."
 msgstr "Esperando a que se revelen las respuestas enviadas."
 
-#: games/biblios.rb:237 games/war.rb:138
+#: games/biblios.rb:234 games/war.rb:138
 msgid "Waiting for the cards to be dealt"
 msgstr "Esperando a que se repartan las cartas"
 
@@ -41913,11 +41921,11 @@ msgstr "Esperando el siguiente saque."
 msgid "Waiting for the other fleet"
 msgstr "Esperando la flota rival"
 
-#: games/battleship.rb:938
+#: games/battleship.rb:939
 msgid "Waiting for the other player"
 msgstr "Esperando al otro jugador"
 
-#: games/biblios.rb:1089
+#: games/biblios.rb:1086
 msgid "Waiting for the other players"
 msgstr "Esperando a los demás jugadores"
 
@@ -41925,11 +41933,11 @@ msgstr "Esperando a los demás jugadores"
 msgid "Waiting for the other players or the next round."
 msgstr "Esperando a los demás jugadores o a la siguiente ronda."
 
-#: games/hearts_support/hearts_table.rb:49 games/uno.rb:1451
+#: games/hearts_support/hearts_table.rb:49 games/uno.rb:1454
 msgid "Waiting for the other players."
 msgstr "Esperando a los demás jugadores."
 
-#: games/quiz_party.rb:1243
+#: games/quiz_party.rb:1238
 msgid "Waiting for the players to answer."
 msgstr "Esperando a que los jugadores respondan."
 
@@ -42972,11 +42980,11 @@ msgstr "Ya has aceptado otra partida. Cancela esa invitación o termina primero 
 msgid "You already have one farm. Build a second farm and a barracks."
 msgstr "Ya tienes una granja. Construye otra y un cuartel."
 
-#: games/quiz_party.rb:777
+#: games/quiz_party.rb:772
 msgid "You answered correctly."
 msgstr "Has respondido correctamente."
 
-#: games/quiz_party.rb:777
+#: games/quiz_party.rb:772
 msgid "You answered incorrectly."
 msgstr "Has respondido incorrectamente."
 
@@ -43257,7 +43265,7 @@ msgstr ""
 msgid "You can use the appropriate shortcut to have the word read aloud or spelled out. The timer pauses while the screen reader is speaking, and once it finishes, you get a full five seconds again."
 msgstr ""
 
-#: games/biblios.rb:1134
+#: games/biblios.rb:1131
 msgid "You cannot bid"
 msgstr "No puedes pujar"
 
@@ -43325,7 +43333,7 @@ msgstr "No puedes jugar una carta de penalización en la primera baza si tienes 
 msgid "You cannot request a redeal now."
 msgstr "Ahora no puedes pedir un nuevo reparto."
 
-#: games/tysiac.rb:522
+#: games/tysiac.rb:525
 msgid "You cannot surrender this deal now."
 msgstr "No puedes rendirte en este reparto ahora."
 
@@ -43379,7 +43387,7 @@ msgstr "No tienes suficientes puntos para la primera oferta (mínimo: %{minimum}
 msgid "You do not have enough points to beat the highest bid."
 msgstr "No tienes puntos suficientes para superar la puja más alta."
 
-#: games/biblios.rb:1179
+#: games/biblios.rb:1176
 msgid "You draw %{card}."
 msgstr "Robas %{card}."
 
@@ -43387,11 +43395,11 @@ msgstr "Robas %{card}."
 msgid "You earn two points for each of these row totals you reach: 52 in Fours, 65 in Fives, 78 in Sixes and 100 in Chance. Four straights earn four points, four full houses earn three and each Balut earns two. Add up all entries. Below 300, subtract two points. At 300–349, subtract one. At 350–399, make no adjustment. Starting at 400, add one point for each 50 above 350, up to six at 650. The highest final score wins. The maximum is 29 points."
 msgstr ""
 
-#: games/battleship.rb:981
+#: games/battleship.rb:982
 msgid "You fired %{shots} shots, %{hits} of them hits, and sank %{sunk} ships."
 msgstr "Has efectuado %{shots} disparos, de los cuales %{hits} han dado en el blanco, y has hundido %{sunk} barcos."
 
-#: games/tysiac.rb:1523
+#: games/tysiac.rb:1526
 msgid "You gave %{card} to %{player}."
 msgstr "Has dado %{card} a %{player}."
 
@@ -43459,7 +43467,7 @@ msgstr "Ya has utilizado las tres tiradas."
 msgid "You have chosen your card."
 msgstr ""
 
-#: games/poker.rb:1605
+#: games/poker.rb:1622
 msgid "You have invested %{amount} in this hand."
 msgstr "Has aportado %{amount} en este reparto."
 
@@ -43467,7 +43475,7 @@ msgstr "Has aportado %{amount} en este reparto."
 msgid "You have no %{piece}."
 msgstr "No tienes ninguna pieza de tipo %{piece}."
 
-#: games/biblios.rb:1303
+#: games/biblios.rb:1300
 msgid "You have no Gold."
 msgstr "No tienes oro."
 
@@ -43487,7 +43495,7 @@ msgstr "Ahora no tienes edificios que puedas vender."
 msgid "You have no card power in this trick."
 msgstr ""
 
-#: games/biblios.rb:1277 games/poker.rb:1119 games/poker.rb:1602 games/poker.rb:1607
+#: games/biblios.rb:1274 games/poker.rb:1119 games/poker.rb:1619 games/poker.rb:1624
 msgid "You have no cards."
 msgstr "No tienes cartas."
 
@@ -43547,7 +43555,7 @@ msgstr "No tienes torneos en esta vista."
 msgid "You have no units here."
 msgstr "No tienes unidades en este sector."
 
-#: games/battleship.rb:989
+#: games/battleship.rb:990
 msgid "You have not fired yet"
 msgstr "Todavía no has disparado"
 
@@ -43555,7 +43563,7 @@ msgstr "Todavía no has disparado"
 msgid "You have not reached the minimum score required to bank this turn."
 msgstr "No has alcanzado la puntuación mínima necesaria para guardar los puntos de este turno."
 
-#: games/biblios.rb:1143
+#: games/biblios.rb:1140
 msgid "You have nothing to pay with"
 msgstr "No tienes con qué pagar"
 
@@ -43594,7 +43602,7 @@ msgstr "Te has unido a la sala de %{player}."
 msgid "You keep %{kept} and reroll %{rerolled}."
 msgstr "Conservas %{kept} y vuelves a tirar %{rerolled}."
 
-#: games/biblios.rb:347
+#: games/biblios.rb:344
 msgid "You lose %{cards}."
 msgstr "Pierdes: %{cards}."
 
@@ -43671,7 +43679,7 @@ msgstr "Debes cubrir el doble %{number} en el tren mexicano."
 msgid "You must follow %{suit}."
 msgstr "Debes asistir al palo de %{suit}."
 
-#: games/french_tarot_support/french_tarot_table.rb:192 games/tysiac.rb:518
+#: games/french_tarot_support/french_tarot_table.rb:192 games/tysiac.rb:521
 msgid "You must follow suit or play a trump when required."
 msgstr "Debes seguir el palo o jugar un triunfo cuando sea obligatorio."
 
@@ -43750,7 +43758,7 @@ msgstr "Pagas la ciega grande: %{amount}."
 msgid "You pay the small blind: %{amount}."
 msgstr "Pagas la ciega pequeña: %{amount}."
 
-#: games/biblios.rb:353
+#: games/biblios.rb:350
 msgid "You pick up %{card}."
 msgstr "Recoges %{card}."
 
@@ -43764,7 +43772,7 @@ msgstr ""
 msgid "You play the part of an abbot at the head of a monastery, seeking to amass the most illustrious library. The goal is to earn the most Victory Points by having a higher score in a category than anyone else."
 msgstr ""
 
-#: games/biblios.rb:349
+#: games/biblios.rb:346
 msgid "You receive %{card}."
 msgstr "Recibes: %{card}."
 
@@ -43786,7 +43794,7 @@ msgstr ""
 msgid "You rolled %{value}. Choose a pawn to move"
 msgstr "Has sacado %{value}. Elige una ficha para moverla"
 
-#: games/tysiac.rb:571
+#: games/tysiac.rb:574
 msgid "You set aside %{card}."
 msgstr "Has apartado %{card}."
 
@@ -43794,7 +43802,7 @@ msgstr "Has apartado %{card}."
 msgid "You sit %{seat}; your partner is %{partner}."
 msgstr "Tu puesto: %{seat}; tu compañero: %{partner}."
 
-#: games/tysiac.rb:1517 games/tysiac.rb:1630
+#: games/tysiac.rb:1520 games/tysiac.rb:1633
 msgid "You sit out this deal."
 msgstr ""
 
@@ -44063,7 +44071,7 @@ msgstr "Tus primeras seis cartas; esperando el contrato"
 msgid "Your fleet could not be sealed on this computer. Try again."
 msgstr "No se ha podido confirmar tu flota en este ordenador. Inténtalo de nuevo."
 
-#: games/battleship.rb:961
+#: games/battleship.rb:962
 msgid "Your fleet: %{left} of %{total} squares afloat."
 msgstr "Tu flota: %{left} de %{total} casillas a flote."
 
@@ -44093,7 +44101,7 @@ msgstr ""
 msgid "Your group: %{group}."
 msgstr "Tu grupo: %{group}."
 
-#: games/bridge/presentation.rb:357 games/card_game.rb:86 games/dealt_card_game.rb:122 games/makao.rb:342 games/mille_bornes/presentation.rb:34 games/ninety_nine.rb:312 games/rummy_ui.rb:60 games/spades.rb:861 games/three_five_eight.rb:1025 games/three_five_eight.rb:1027 games/three_five_eight.rb:1029 games/three_five_eight_variants.rb:246 games/three_five_eight_variants.rb:251 games/tysiac.rb:1518 games/uno.rb:474
+#: games/bridge/presentation.rb:357 games/card_game.rb:86 games/dealt_card_game.rb:122 games/makao.rb:342 games/mille_bornes/presentation.rb:34 games/ninety_nine.rb:312 games/rummy_ui.rb:60 games/spades.rb:861 games/three_five_eight.rb:1025 games/three_five_eight.rb:1027 games/three_five_eight.rb:1029 games/three_five_eight_variants.rb:246 games/three_five_eight_variants.rb:251 games/tysiac.rb:1521 games/uno.rb:474
 msgid "Your hand"
 msgstr "Tu mano"
 
@@ -44105,7 +44113,7 @@ msgstr "Tu mano %{hand} de %{count}: %{total}"
 msgid "Your hand and your partner"
 msgstr "Tu mano y tu compañero"
 
-#: games/blackjack.rb:302 games/card_game.rb:106 games/dealt_card_game.rb:124 games/dealt_card_game.rb:141 games/duck_racing_support/presentation.rb:211 games/makao.rb:344 games/mille_bornes/presentation.rb:35 games/ninety_nine.rb:315 games/rummy_ui.rb:61 games/scientific_war.rb:798 games/spades.rb:864 games/three_five_eight.rb:398 games/tile_game.rb:152 games/tysiac.rb:419 games/uno.rb:475 lib/game_surfaces/packet_cards.rb:56
+#: games/blackjack.rb:302 games/card_game.rb:106 games/dealt_card_game.rb:124 games/dealt_card_game.rb:141 games/duck_racing_support/presentation.rb:211 games/makao.rb:344 games/mille_bornes/presentation.rb:35 games/ninety_nine.rb:315 games/rummy_ui.rb:61 games/scientific_war.rb:798 games/spades.rb:864 games/three_five_eight.rb:398 games/tile_game.rb:152 games/tysiac.rb:422 games/uno.rb:475 lib/game_surfaces/packet_cards.rb:56
 msgid "Your hand is empty"
 msgstr "Tu mano está vacía"
 
@@ -44115,7 +44123,7 @@ msgid_plural "Your hand is empty, so you take %{count} cards from your pile into
 msgstr[0] ""
 msgstr[1] ""
 
-#: games/bridge/presentation.rb:567 games/makao.rb:989 games/mille_bornes/presentation.rb:76 games/ninety_nine.rb:880 games/spades.rb:935 games/three_five_eight.rb:1035 games/tysiac.rb:1632
+#: games/bridge/presentation.rb:567 games/makao.rb:989 games/mille_bornes/presentation.rb:76 games/ninety_nine.rb:880 games/spades.rb:935 games/three_five_eight.rb:1035 games/tysiac.rb:1635
 msgid "Your hand is empty."
 msgstr "Tu mano está vacía."
 
@@ -44139,7 +44147,7 @@ msgstr "Tu mano, puntos de honor: %{points}"
 msgid "Your hand, starting high card points: %{points}"
 msgstr "Tu mano, puntos de honor al inicio del reparto: %{points}"
 
-#: games/base/shortcuts.rb:88 games/dealt_card_game.rb:141 games/mille_bornes/presentation.rb:76 games/ninety_nine.rb:882 games/spades.rb:937 games/three_five_eight.rb:1036 games/tysiac.rb:1633
+#: games/base/shortcuts.rb:88 games/dealt_card_game.rb:141 games/mille_bornes/presentation.rb:76 games/ninety_nine.rb:882 games/spades.rb:937 games/three_five_eight.rb:1036 games/tysiac.rb:1636
 msgid "Your hand: %{cards}."
 msgstr "Tu mano: %{cards}."
 
@@ -44178,19 +44186,19 @@ msgstr "Tus propiedades"
 msgid "Your investment matures: collect 150."
 msgstr "Tu inversión vence: cobra 150."
 
-#: games/biblios.rb:304
+#: games/biblios.rb:301
 msgid "Your library"
 msgstr "Tu biblioteca"
 
-#: games/biblios.rb:1285
+#: games/biblios.rb:1282
 msgid "Your library holds no category cards."
 msgstr "Tu biblioteca no contiene cartas de categoría."
 
-#: games/biblios.rb:1293
+#: games/biblios.rb:1290
 msgid "Your library is empty"
 msgstr "Tu biblioteca está vacía"
 
-#: games/biblios.rb:1287
+#: games/biblios.rb:1284
 msgid "Your library: %{values}."
 msgstr "Tu biblioteca: %{values}."
 
@@ -44364,7 +44372,7 @@ msgstr "Tus barcos se han colocado automáticamente."
 msgid "Your shots"
 msgstr "Tus disparos"
 
-#: games/poker.rb:1599
+#: games/poker.rb:1616
 msgid "Your stack: %{chips}."
 msgstr "Tus fichas: %{chips}."
 
@@ -44590,27 +44598,27 @@ msgstr "\\: Seleccionar la unidad propia señalada."
 msgid "^: keep one selected die showing 6."
 msgstr "^: conserva un dado seleccionado con el valor 6."
 
-#: games/biblios.rb:1246
+#: games/biblios.rb:1243
 msgid "a Church card lowering one die"
 msgstr "una carta de Iglesia que reduce el valor de un dado"
 
-#: games/biblios.rb:1248
+#: games/biblios.rb:1245
 msgid "a Church card lowering two dice"
 msgstr "una carta de Iglesia que reduce el valor de dos dados"
 
-#: games/biblios.rb:1249
+#: games/biblios.rb:1246
 msgid "a Church card moving one die either way"
 msgstr "una carta de Iglesia que aumenta o reduce el valor de un dado"
 
-#: games/biblios.rb:1245
+#: games/biblios.rb:1242
 msgid "a Church card raising one die"
 msgstr "una carta de Iglesia que aumenta el valor de un dado"
 
-#: games/biblios.rb:1247
+#: games/biblios.rb:1244
 msgid "a Church card raising two dice"
 msgstr "una carta de Iglesia que aumenta el valor de dos dados"
 
-#: games/biblios.rb:1234
+#: games/biblios.rb:1231
 msgid "a card"
 msgstr "una carta"
 
@@ -44650,11 +44658,11 @@ msgstr "cero"
 msgid "answer revealed"
 msgstr "respuesta revelada"
 
-#: games/quiz_party.rb:311
+#: games/quiz_party.rb:309
 msgid "answered"
 msgstr "ha respondido"
 
-#: games/categories.rb:1454 games/quiz_party.rb:311
+#: games/categories.rb:1456 games/quiz_party.rb:309
 msgid "answering"
 msgstr "respondiendo"
 
@@ -44728,7 +44736,7 @@ msgctxt "Sound RTS group"
 msgid "battleships"
 msgstr "acorazados"
 
-#: games/biblios.rb:314
+#: games/biblios.rb:311
 msgid "bid an amount"
 msgstr "pujar una cantidad"
 
@@ -44872,7 +44880,7 @@ msgstr "explorar las propiedades sin dueño"
 msgid "browse your holdings"
 msgstr "explorar tus propiedades"
 
-#: games/biblios.rb:303
+#: games/biblios.rb:300
 msgid "browse your library"
 msgstr "recorrer tu biblioteca"
 
@@ -45003,7 +45011,7 @@ msgstr "dama"
 msgid "choose a card to discard"
 msgstr "elige una carta para descartar"
 
-#: games/quiz_party.rb:307
+#: games/quiz_party.rb:305
 msgid "choosing a category"
 msgstr "eligiendo una categoría"
 
@@ -45099,7 +45107,7 @@ msgstr "superar %{limit}"
 msgid "crowns"
 msgstr "coronas"
 
-#: games/categories.rb:1374
+#: games/categories.rb:1376
 msgid "custom category pool"
 msgstr "conjunto de categorías personalizado"
 
@@ -45165,7 +45173,7 @@ msgstr "descartar la carta actual inmediatamente"
 msgid "discard the selected card"
 msgstr "descartar la carta seleccionada"
 
-#: games/base.rb:348 games/categories.rb:440 games/mania_pisania.rb:384 games/quiz_party.rb:303
+#: games/base.rb:348 games/categories.rb:440 games/mania_pisania.rb:384 games/quiz_party.rb:301
 msgid "disconnected"
 msgstr "sin conexión"
 
@@ -45243,7 +45251,7 @@ msgstr "roba dos"
 msgid "duplicate, 5 points"
 msgstr "duplicada, 5 puntos"
 
-#: games/categories.rb:1371
+#: games/categories.rb:1373
 msgid "easy category pool"
 msgstr "conjunto de categorías fácil"
 
@@ -45251,7 +45259,7 @@ msgstr "conjunto de categorías fácil"
 msgid "edit prepared melds"
 msgstr "editar las combinaciones preparadas"
 
-#: games/cash_auction/presentation.rb:143 games/quiz_party.rb:302 games/rummy.rb:170 games/tile_game.rb:122 games/uno.rb:485
+#: games/cash_auction/presentation.rb:143 games/quiz_party.rb:300 games/rummy.rb:170 games/tile_game.rb:122 games/uno.rb:485
 msgid "eliminated"
 msgstr "fuera de la partida"
 
@@ -45315,7 +45323,7 @@ msgstr "terminar apuestas"
 msgid "finish marking this call"
 msgstr "terminar de marcar esta llamada"
 
-#: games/categories.rb:445 games/quiz_party.rb:306
+#: games/categories.rb:445 games/quiz_party.rb:304
 msgid "finished"
 msgstr "finalizado"
 
@@ -45381,7 +45389,7 @@ msgstr "full"
 msgid "full stop"
 msgstr "punto"
 
-#: games/categories.rb:1453
+#: games/categories.rb:1455
 msgid "game finished"
 msgstr "partida terminada"
 
@@ -45454,7 +45462,7 @@ msgstr "han"
 msgid "hand %{hand}: %{outcome}"
 msgstr "mano %{hand}: %{outcome}"
 
-#: games/categories.rb:1373
+#: games/categories.rb:1375
 msgid "hard category pool"
 msgstr "conjunto de categorías difícil"
 
@@ -45482,7 +45490,7 @@ msgstr "carta alta"
 msgid "highest bid: %{amount}"
 msgstr "puja más alta: %{amount}"
 
-#: games/battleship.rb:954
+#: games/battleship.rb:955
 msgid "hit"
 msgstr "tocado"
 
@@ -45509,11 +45517,11 @@ msgstr "meter prisa al rival antes del saque"
 msgid "hurry the opponent holding the ball"
 msgstr "apremiar al oponente que tiene la pelota"
 
-#: games/categories.rb:1034
+#: games/categories.rb:1036
 msgid "identical answer from %{count} players"
 msgstr "respuesta idéntica de %{count} jugadores"
 
-#: games/categories.rb:1073
+#: games/categories.rb:1075
 msgid "identical, 1 point"
 msgstr "idéntica, 1 punto"
 
@@ -45524,7 +45532,7 @@ msgstr "idéntica, 5 puntos"
 msgid "in the draft"
 msgstr "en la jugada provisional"
 
-#: games/categories.rb:1074
+#: games/categories.rb:1076
 msgid "incorrect, 0 points"
 msgstr "incorrecta, 0 puntos"
 
@@ -45681,7 +45689,7 @@ msgstr "magos"
 msgid "main pot"
 msgstr "bote principal"
 
-#: games/spades.rb:597 games/tysiac.rb:1620
+#: games/spades.rb:597 games/tysiac.rb:1623
 msgid "make a bid"
 msgstr "hacer una declaración"
 
@@ -45701,7 +45709,7 @@ msgstr "marcado muerto"
 msgid "matchpoints"
 msgstr "por porcentaje"
 
-#: games/categories.rb:1372
+#: games/categories.rb:1374
 msgid "medium category pool"
 msgstr "conjunto de categorías medio"
 
@@ -45724,7 +45732,7 @@ msgstr "menos"
 msgid "misere; take as few tricks as possible"
 msgstr "misère; ganar el menor número de bazas posible"
 
-#: games/battleship.rb:952
+#: games/battleship.rb:953
 msgid "miss"
 msgstr "agua"
 
@@ -45803,7 +45811,7 @@ msgstr "sin triunfo"
 msgid "none"
 msgstr "ninguno"
 
-#: games/spades.rb:908 games/spades.rb:994 games/tysiac.rb:1688
+#: games/spades.rb:908 games/spades.rb:994 games/tysiac.rb:1691
 msgid "not bid yet"
 msgstr "aún sin declarar"
 
@@ -45893,7 +45901,7 @@ msgstr "fuera de esta ronda"
 msgid "outside the registration window"
 msgstr "fuera del plazo de inscripción"
 
-#: games/categories.rb:1072
+#: games/categories.rb:1074
 msgid "partially correct, 1 point"
 msgstr "parcialmente correcta, 1 punto"
 
@@ -45908,7 +45916,7 @@ msgstr "pasar"
 msgid "pass your turn"
 msgstr "pasar tu turno"
 
-#: games/cash_auction/presentation.rb:145 games/tysiac.rb:1689
+#: games/cash_auction/presentation.rb:145 games/tysiac.rb:1692
 msgid "passed"
 msgstr "ha pasado"
 
@@ -46093,7 +46101,7 @@ msgstr ""
 msgid "read %{player}'s pawn positions"
 msgstr "leer las posiciones de las fichas de %{player}"
 
-#: games/poker.rb:1606
+#: games/poker.rb:1623
 msgid "read active and folded players"
 msgstr "leer los jugadores activos y los que se han retirado"
 
@@ -46105,7 +46113,7 @@ msgstr "leer los escudos activos y el estado de invisibilidad de la pelota"
 msgid "read captured stones"
 msgstr "leer las capturas"
 
-#: games/poker.rb:1612
+#: games/poker.rb:1629
 msgid "read card %{number}"
 msgstr "leer la carta %{number}"
 
@@ -46149,7 +46157,7 @@ msgstr ""
 msgid "read other players exposed sets"
 msgstr "leer los grupos expuestos de los demás jugadores"
 
-#: games/poker.rb:1600
+#: games/poker.rb:1617
 msgid "read other stacks"
 msgstr "leer las fichas de los demás"
 
@@ -46181,7 +46189,7 @@ msgstr "leer la posición %{number} del atril"
 msgid "read scores"
 msgstr "leer las puntuaciones"
 
-#: games/biblios.rb:305
+#: games/biblios.rb:302
 msgid "read the Scriptorium"
 msgstr "leer el Scriptorium"
 
@@ -46201,11 +46209,11 @@ msgstr ""
 msgid "read the bids"
 msgstr "leer las declaraciones"
 
-#: games/poker.rb:1608
+#: games/poker.rb:1625
 msgid "read the blinds"
 msgstr "leer las ciegas"
 
-#: games/poker.rb:1601
+#: games/poker.rb:1618
 msgid "read the call amount"
 msgstr "leer la cantidad necesaria para igualar"
 
@@ -46233,7 +46241,7 @@ msgstr "consultar las ofertas actuales"
 msgid "read the current colour"
 msgstr "leer el color actual"
 
-#: games/tysiac.rb:469
+#: games/tysiac.rb:472
 msgid "read the current contract"
 msgstr "leer el contrato actual"
 
@@ -46345,7 +46353,7 @@ msgstr "leer la otra fila"
 msgid "read the pool"
 msgstr "leer el bote"
 
-#: games/poker.rb:1604
+#: games/poker.rb:1621
 msgid "read the pot"
 msgstr "leer el bote"
 
@@ -46357,7 +46365,7 @@ msgstr "leer el grupo de cartas preparado"
 msgid "read the previous trick"
 msgstr "leer la baza anterior"
 
-#: games/biblios.rb:309
+#: games/biblios.rb:306
 msgid "read the public space"
 msgstr "leer la zona común"
 
@@ -46441,7 +46449,7 @@ msgstr "leer la carta superior"
 msgid "read the training cursor sector"
 msgstr "leer el sector del cursor de entrenamiento"
 
-#: games/tysiac.rb:493
+#: games/tysiac.rb:496
 msgid "read the trump suit"
 msgstr "leer el palo de triunfo"
 
@@ -46461,7 +46469,7 @@ msgstr "leer el triunfo y el palo de salida"
 msgid "read typing progress"
 msgstr "leer el progreso de escritura"
 
-#: games/poker.rb:1603
+#: games/poker.rb:1620
 msgid "read visible table cards"
 msgstr "leer las cartas visibles de la mesa"
 
@@ -46477,7 +46485,7 @@ msgstr ""
 msgid "read who is bidding and who has passed"
 msgstr "leer quién puja y quién ha pasado"
 
-#: games/biblios.rb:306
+#: games/biblios.rb:303
 msgid "read who leads each category"
 msgstr "leer quién va en cabeza en cada categoría"
 
@@ -46493,15 +46501,15 @@ msgstr "leer quién juega con cada color"
 msgid "read whose turn it is"
 msgstr "leer de quién es el turno"
 
-#: games/biblios.rb:308
+#: games/biblios.rb:305
 msgid "read your Gold"
 msgstr "leer tu oro"
 
-#: games/poker.rb:1607
+#: games/poker.rb:1624
 msgid "read your best combination"
 msgstr "leer tu mejor combinación"
 
-#: games/poker.rb:1602
+#: games/poker.rb:1619
 msgid "read your cards"
 msgstr "leer tus cartas"
 
@@ -46533,7 +46541,7 @@ msgstr "leer tus dados ocultos"
 msgid "read your hits and misses"
 msgstr "leer tus aciertos y fallos"
 
-#: games/biblios.rb:302
+#: games/biblios.rb:299
 msgid "read your library"
 msgstr "leer tu biblioteca"
 
@@ -46573,11 +46581,11 @@ msgstr "leer tu atril"
 msgid "read your roulette bets"
 msgstr "leer sus apuestas de ruleta"
 
-#: games/poker.rb:1599
+#: games/poker.rb:1616
 msgid "read your stack"
 msgstr "leer tus fichas"
 
-#: games/poker.rb:1605
+#: games/poker.rb:1622
 msgid "read your total investment"
 msgstr "leer tu aportación total"
 
@@ -46661,7 +46669,7 @@ msgstr "restablecer el orden de obtención"
 msgid "resume play"
 msgstr "reanudar juego"
 
-#: games/categories.rb:1450
+#: games/categories.rb:1452
 msgid "revealing answers"
 msgstr "revelando respuestas"
 
@@ -46669,7 +46677,7 @@ msgstr "revelando respuestas"
 msgid "reverse"
 msgstr "cambio de sentido"
 
-#: games/categories.rb:1451
+#: games/categories.rb:1453
 msgid "reviewing answers"
 msgstr "evaluando respuestas"
 
@@ -46710,7 +46718,7 @@ msgstr "girar el tablero"
 msgid "rotating judge"
 msgstr "juez rotatorio"
 
-#: games/categories.rb:1452
+#: games/categories.rb:1454
 msgid "round completed"
 msgstr "ronda completada"
 
@@ -46766,7 +46774,7 @@ msgstr "vender un edificio"
 msgid "semicolon"
 msgstr "punto y coma"
 
-#: games/tysiac.rb:1620
+#: games/tysiac.rb:1623
 msgid "set the final contract"
 msgstr "fijar el contrato definitivo"
 
@@ -46778,7 +46786,7 @@ msgstr "fijar la apuesta de ronda"
 msgid "set your bet before the deal"
 msgstr "fijar tu apuesta antes del reparto"
 
-#: games/battleship.rb:415 games/battleship.rb:650 games/battleship.rb:728
+#: games/battleship.rb:415 games/battleship.rb:650 games/battleship.rb:729
 msgid "ship"
 msgstr "barco"
 
@@ -46884,7 +46892,7 @@ msgstr "confirmar la palabra"
 msgid "sucre station"
 msgstr "estación de Sucre"
 
-#: games/battleship.rb:953
+#: games/battleship.rb:954
 msgid "sunk"
 msgstr "hundido"
 
@@ -46980,7 +46988,7 @@ msgstr "a %{limit} puntos"
 msgid "to %{limit} points; bank from %{turn}; first bank from %{entry}"
 msgstr "hasta %{limit} puntos; guardar puntos a partir de %{turn}; primera vez a partir de %{entry}"
 
-#: games/tysiac.rb:230
+#: games/tysiac.rb:233
 msgid "to %{score} points"
 msgstr "a %{score} puntos"
 
@@ -47073,7 +47081,7 @@ msgstr "doble pendiente"
 msgid "unique, 10 points"
 msgstr "única, 10 puntos"
 
-#: games/categories.rb:1071
+#: games/categories.rb:1073
 msgid "unique, 2 points"
 msgstr "única, 2 puntos"
 
@@ -47145,7 +47153,7 @@ msgstr "esperando una partida"
 msgid "waiting for the judge"
 msgstr "esperando al juez"
 
-#: games/quiz_party.rb:315
+#: games/quiz_party.rb:313
 msgid "waiting for the next question"
 msgstr "esperando la siguiente pregunta"
 
@@ -47153,7 +47161,7 @@ msgstr "esperando la siguiente pregunta"
 msgid "waiting for the next round"
 msgstr "esperando a la siguiente ronda"
 
-#: games/categories.rb:452 games/quiz_party.rb:313
+#: games/categories.rb:452 games/quiz_party.rb:311
 msgid "waiting to reveal"
 msgstr "esperando para revelar"
 
@@ -47201,7 +47209,7 @@ msgstr "comodín"
 msgid "wild colour roulette"
 msgstr "comodín ruleta de colores"
 
-#: games/uno.rb:1129
+#: games/uno.rb:1132
 msgid "wild draw colour"
 msgstr "comodín roba hasta el color"
 
@@ -47217,7 +47225,7 @@ msgstr "comodín roba seis"
 msgid "wild draw ten"
 msgstr "comodín roba diez"
 
-#: games/uno.rb:1128
+#: games/uno.rb:1131
 msgid "wild draw two"
 msgstr "comodín roba dos"
 

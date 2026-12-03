@@ -257,6 +257,19 @@ assert(status == :ok, "Alice could not answer")
 append_plan(events, plan, "Alice", now: 101)
 replay = game.replay(session, events, repository)
 
+# Only Alice has an answer to open if the deadline passes at this point.
+no_answer_context = context.dup
+no_answer_context.now = replay.state.fetch(:deadline) + GameRoomGames::QuizParty::DEADLINE_SUBMISSION_GRACE
+close_missing = game.automatic_action(replay, "Alice", context: no_answer_context)
+closed_status, closed_plan = game.action_for(close_missing, replay, "Alice", context: no_answer_context)
+assert(closed_status == :ok, "Could not close the timed question with one answer")
+partial_events = events.dup
+append_plan(partial_events, closed_plan, "Alice", now: no_answer_context.now)
+partial = game.replay(session, partial_events, repository)
+assert(partial.state[:phase] == :revealing && game.active_actors(partial) == ["Alice"], "Wrong reveal fixture")
+assert(game.participant_status(partial, "aLiCe") == "waiting to reveal" && game.participant_status(partial, "Bob").nil?,
+  "The player list reported a missing answer as waiting for disclosure")
+
 status, plan = game.action_for(
   surface_action("question", "submit", "question_id" => question_surface.id, "answer" => wrong_index.to_s),
   replay,

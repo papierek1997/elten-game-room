@@ -666,9 +666,10 @@ module GameRoomGames
     end
 
     def placed_text(cells)
-      _("%{size} masts from %{bow} to %{stern} placed.") % {
-        size: cells.length, bow: field_of(cells.first), stern: field_of(cells.last)
-      }
+      first = field_of(cells.first)
+      return _("Single-mast ship placed at %{field}.") % {field: first} if cells.one?
+
+      _("Ship placed from %{bow} to %{stern}. Length: %{size}.") % {bow: first, stern: field_of(cells.last), size: cells.size}
     end
 
     def bow_refusal(state, ships, cell)

@@ -38,6 +38,19 @@ repo = GameRepository.new(nil, transport: Object.new)
   assert(probe.applied_rows == 1, "#{variant}/#{limit}: append applied #{probe.applied_rows} old/new rows")
   assert(after.accepted_events == full && after.accepted_events.last.equal?(full.last), 'Clock decoding replaced an accepted row')
   assert(after == GameRoomGames::Poker.new.replay(session, rows, repo), 'Warm projection changed the cards, money, clock or speech')
+  # Old hands still inform the bot's opponent model, but must not be scanned
+  # from the beginning just to recover the price of this hand's bets.
+  raw = after.dup
+  raw.history = Array.new(after.history)
+  fields = GameRoomGames::Poker.new.send(:poker_public_ranges, raw)
+  full_scans = 0
+  meter = TracePoint.new(:c_call) do |ev|
+    full_scans += 1 if ev.self.equal?(after.history) && %i[select each each_with_object].include?(ev.method_id)
+  end
+  bounded = meter.enable { probe.send(:poker_public_ranges, after) }
+  assert(bounded == fields && bounded[:profiles].values.sum { |profile| profile[:observations] } >= 5,
+    'Reading only current bet prices lost public opponent learning')
+  assert(full_scans.zero?, 'One bot decision scanned every older hand for the current bet')
   probe.applied_rows = 0
   assert(after == probe.replay(session, full, repo) && probe.applied_rows.zero?, 'Unchanged projection reapplied a deal')
   different = full.last.merge('value'=>'wrong')

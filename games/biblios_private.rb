@@ -8,6 +8,12 @@ module GameRoomGames
   module BibliosPrivate
     include GameRoomPrivateCardEffects
 
+    def replay(session, events, repository)
+      return super unless GameRoomPrivateCards.enabled?(session)
+      cache = @biblios_account_view ||= GameRoomReplayCache::AccountView.new
+      cache.fetch(session, events, repository, language: GameRoomLocalization.cache_token) { super }
+    end
+
     private
 
     def private_deal_spec(state)

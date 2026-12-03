@@ -56,6 +56,9 @@ same move at more tables.
   allow it. Do not repeat the same cards, instruction or result in multiple
   spoken messages. Use complete, separate history lines for separate actions.
   Ensure refresh, catch-up and switching focus do not replay live cues.
+  When presenting one event, read its lines from the shared event-history
+  lookup. An unpublished answer fragment should stay silent without scanning
+  a whole match for it.
 - Recheck the complete changed interaction after a fix, including the real
   modal control, not a mocked return value. Inspect the ordered speech log:
   one opening prompt, the edited/selected default, confirmation or Escape,
@@ -89,7 +92,8 @@ own cue. Do not use a draw sound for receiving points, capturing a card
 or collecting a pot. Respect mute, spectator and background behavior.
 For games with fixed partners, place seat-based cues in the order of play,
 not the order in which people joined. Check from two seats and as a spectator
-with partners who joined consecutively. A shared table cue stays centred.
+with partners who joined consecutively. A player sitting out one deal still
+occupies the same seat. A shared table cue stays centred.
 If listening is possible, check volume, overlap and the order of speech and
 effects. A selected sound identifier is evidence of routing, not of audible
 playback or intelligibility.
