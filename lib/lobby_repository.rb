@@ -170,7 +170,7 @@ class LobbyRepository
   end
 
   def successor_for(snapshot, departing)
-    session = @transport.game_sessions(snapshot.table).max_by { |row| row["__stack_sequence"].to_i }
+    session = @transport.find_game_session(snapshot.table)
     seats = session && session["__players"]
     preferred = Array(seats) + snapshot.game_participants + snapshot.members
     preferred.find { |name| GameRoomParticipants.human?(name) &&

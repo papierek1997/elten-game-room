@@ -774,7 +774,7 @@ class GameRoomLiveSessionStore
     table_id = table_identifier(table)
     ensure_current(table_id, force: true)
     current = table_for(table_id)
-    latest = game_sessions(table_id).max_by { |row| row["__stack_sequence"].to_i }
+    latest = find_game_session(table_id)
     return false unless current && same_user?(endpoint.user, current["owner"])
     return false if GameRoomTournamentMarker.present?(current, latest)
     return false unless latest.to_h["__id"].to_i == expected_session_id.to_i
@@ -797,7 +797,7 @@ class GameRoomLiveSessionStore
     id = session["__id"].to_i
     ensure_current(table_id, force: true)
     return false unless same_user?(endpoint.user, owner_for(table_id))
-    latest = game_sessions(table_id).max_by { |row| row["__stack_sequence"].to_i }
+    latest = find_game_session(table_id)
     return false unless latest.to_h["__id"].to_i == id
     return true if game_aborted?(table_id, id)
     return false if game_frozen?(table_id, id)
@@ -928,7 +928,7 @@ class GameRoomLiveSessionStore
     table_id = table_identifier(session["table_id"])
     return false if expected_boundary && active_session(table_id) == nil
     ensure_current(table_id, force: true)
-    latest = game_sessions(table_id).max_by { |row| row["__stack_sequence"].to_i }
+    latest = find_game_session(table_id)
     current = latest.to_h["__id"].to_i == session["__id"].to_i && same_user?(endpoint.user, owner_for(table_id))
     if expected_boundary
       boundary = game_timeline(table_id, session["__id"].to_i).first.last

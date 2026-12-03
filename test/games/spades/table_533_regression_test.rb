@@ -10,23 +10,15 @@ end
 
 ReplayForTable533 = Struct.new(:state, :accepted_events, :players)
 
-def scored_choice(game, state, actor, events: [], seed: 903)
+def table_decision(game, state, actor, events: [], seed: 903)
   replay = ReplayForTable533.new(state, events, state[:players])
-  strategy = game.bot_strategy
-  context = game.bot_decision_context(replay, actor)
-  policy = strategy.policy || strategy.policies.for_state(state)
-  scored = game.legal_actions(replay, actor).map do |action|
-    features = game.bot_action_features(replay, actor, action, context: context)
-    shared = game.bot_policy_score_adjustment(state, actor, action, context)
-    planned = game.bot_planning_score_adjustment(state, actor, action, context)
-    [action, policy.score(state[:phase].to_s, features) + shared + planned]
-  end
-  best = scored.map(&:last).max
-  choice = GameRoomBots.random_choice(
-    scored.select { |_action, score| score == best }.map(&:first),
-    GameRoomRandom::SeededSource.new(seed)
+  actions = game.legal_actions(replay, actor)
+  choice = game.bot_strategy.choose(
+    actions: actions, actor: actor, game: game, replay: replay,
+    random_source: GameRoomRandom::SeededSource.new(seed)
   )
-  [[choice, best], context, scored]
+  assert(actions.include?(choice), "table 533: strategy returned an illegal action: #{choice.inspect}")
+  [choice, replay, actions]
 end
 
 game = GameRoomGames::Spades.new
@@ -65,8 +57,8 @@ nil_state = {
 }
 assert(game.send(:estimated_certain_tricks, nil_state, "bot:533:2") >= 1,
   "the exact estimator no longer recognizes the certain trick in round 5")
-nil_result, = scored_choice(game, nil_state, "bot:533:2")
-assert(nil_result.first["bid"].to_i != 0,
+nil_result, = table_decision(game, nil_state, "bot:533:2")
+assert(nil_result.fetch("bid") != 0,
   "the bot still declares nil with a mathematically certain trick")
 
 # Table 533, round 6: Computer 2 intentionally bid one to attack Computer 1's
@@ -92,8 +84,8 @@ sacrifice_state = {
   phase: :bidding,
   winner: nil
 }
-sacrifice_result, = scored_choice(game, sacrifice_state, "bot:533:2")
-sacrifice_bid = sacrifice_result.first["bid"].to_i
+sacrifice_result, = table_decision(game, sacrifice_state, "bot:533:2")
+sacrifice_bid = sacrifice_result.fetch("bid")
 assert(sacrifice_bid.between?(1, 2),
   "the accepted low nil-breaking declaration changed to #{sacrifice_bid}")
 
@@ -134,13 +126,14 @@ defense_events = [
   play_event("bot:533:2", "KC"), play_event("papierek", "9C"), play_event("bot:533:1", "8C"),
   play_event("bot:533:2", "KD"), play_event("papierek", "9D"), play_event("bot:533:1", "4D")
 ]
-defense_result, defense_context, defense_scores = scored_choice(
+defense_result, defense_replay, defense_actions = table_decision(
   game, defense_state, "bot:533:2", events: defense_events
 )
-defense_card = defense_result.first["card"]
+defense_card = defense_result.fetch("card")
+defense_context = game.bot_decision_context(defense_replay, "bot:533:2")
 assert(defense_context[:win_probabilities].fetch(defense_card, 0.0) >= 1.0,
   "match defence still leads #{defense_card}, which does not guarantee the trick")
-assert(defense_scores.any? { |entry| entry.first["card"] == "AD" },
+assert(defense_actions.any? { |action| action["card"] == "AD" },
   "the reconstructed round no longer contains AD as a legal defence")
 
 puts "Spades table 533 regressions passed"

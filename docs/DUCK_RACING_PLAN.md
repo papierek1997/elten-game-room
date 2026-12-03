@@ -1,11 +1,11 @@
 # Duck Racing implementation plan
 
-Status: implemented in the working sources; targeted and live-account
-verification is in progress on 11 October 2026. This document records the
-agreed design and acceptance requirements, not a claim that every trial has
-passed. Evidence and remaining verification gaps are kept under the local,
-Git-ignored `tmp/duck-racing/` directory. Building, signing and publication
-remain outside this request.
+Historical implementation plan, October 2026. It includes earlier proposals
+and the decisions that replaced them; it is not a report of tests passed.
+The [scope](#scope) lists the 18 selectable challenges. For scoring Order the
+sounds, use [challenge 25](#challenge-25-order-the-sounds), not the earlier
+timed proposal. For which players start independently or wait for others,
+use the [14 October update](#compact-challenge-flow-14-october-2026).
 
 Add Duck Racing to Power Games, starting with **Peaceful Pond**. This is a
 separate new-game plan, not a continuation of the completed fixes plans.
@@ -356,7 +356,8 @@ in the agreed freeze rules above.
   transfer per loser. No correct answer means no transfer. Other players'
   unfinished attempts stop when this resolution arrives; late answers and
   retries cannot change it. Local input traces are still validated.
-- Order the sounds keeps the agreed speed reward: 1 feather per started second of a loser's slower
+- Superseded proposal for Order the sounds (this and the following bullet;
+  not used in play): 1 feather per started second of a loser's slower
   correct completion, capped at 5 feathers per loser and subject to the
   available-balance rule. Compare locally elapsed time rounded to 0.1 s,
   excluding delivery delay; equal measured times tie. With integer tenths,
@@ -663,6 +664,9 @@ challenge without a winner or transfers. Previews are local and unscored;
 swaps use the ordinary shared action log, not a private completion trace.
 
 ### Manual sound preparation, agreed 11 October
+
+The [14 October update](#compact-challenge-flow-14-october-2026) supersedes
+the shared readiness requirement below for Simon, Repeat the rhythm and Hit the duck.
 
 Simon, Hit the duck, Repeat the rhythm and the Audio Ball point have an
 unscored preview before their normal start. Enter or Space confirms readiness;
@@ -1091,11 +1095,9 @@ then allow the next ordinary turn without rerolling anything.
    Guess the number uses the target's digit count and the difference between
    the best distances, capped at 5 feathers per opponent (see challenge 6).
    The four first-answer challenges take 4 feathers per loser immediately.
-   Only Order the sounds retains the elapsed-time comparison and 5-feather cap: a slower correct
-   result pays the rounded-up seconds difference, while an incorrect or missing
-   result pays 5 without becoming eligible to win. No unique correct winner
-   means no transfer. Group/tie
-   settlement, balance limits, bust penalties, the dice ceiling of 25, speed
+   In Order the sounds the first correct arrangement wins. Each opponent pays
+   one feather per misplaced note, up to 5; if nobody solves it, there is no
+   transfer. Group/tie settlement, balance limits, bust penalties, the dice ceiling of 25, speed
    conversion, accuracy conversion, binary stake and the listed time/attempt
    limits are specified above. Do not reopen these as undecided defaults.
 6. Question defaults and weighting are settled above. The two word activities
