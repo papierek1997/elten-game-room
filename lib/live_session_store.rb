@@ -1505,11 +1505,17 @@ class GameRoomLiveSessionStore
     starts = unchanged_prefix ? cache.fetch(:game_starts) : lifecycle.select { |record| record.packet['kind'] == 'game_started' }.freeze
     boundaries = unchanged_prefix ? cache.fetch(:game_boundaries) : extend_boundaries(EMPTY_BOUNDARIES, lifecycle)
     added_lifecycle = []
-    retained = accepted.to_h { |record| [record.sequence, true] }
     validator = unchanged_prefix ? cache[:validator].restore : RecordValidator.new(accepted, metadata: metadata)
     pending = unchanged_prefix ? raw.drop(cache[:input].length) : raw
+    # Native input is sorted at ingestion. Retained records from a previous
+    # checkpoint precede its control root, which also belongs to this input.
+    # A strictly newer suffix cannot repeat a previously accepted position.
+    last_sequence = cache[:input].last&.sequence if unchanged_prefix
+    if !accepted.empty? && !pending.empty? && (!last_sequence || pending.any? { |record| record.sequence <= last_sequence })
+      retained = accepted.to_h { |record| [record.sequence, true] }
+    end
     pending.each do |record|
-      next if retained[record.sequence]
+      next if retained&.key?(record.sequence)
       next unless validator.accept(record, owner: ledger.owner_at(record.sequence), ledger: ledger)
       accepted << record
       added_lifecycle << record if lifecycle_record?(record)

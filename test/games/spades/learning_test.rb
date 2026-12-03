@@ -70,8 +70,8 @@ omniscient_state = {
   spades_broken: false,
   phase: :playing
 }
-omniscient_replay_class = Struct.new(:state, :accepted_events, :players)
-omniscient_replay = omniscient_replay_class.new(
+bot_replay_class = Struct.new(:state, :accepted_events, :players)
+omniscient_replay = bot_replay_class.new(
   omniscient_state,
   [],
   omniscient_state[:players]
@@ -88,7 +88,7 @@ omniscient_changed = Marshal.load(Marshal.dump(omniscient_state))
 omniscient_changed[:hands]["B"] = %w[AH]
 omniscient_changed[:hands]["C"] = %w[2H]
 changed_context = game.bot_decision_context(
-  omniscient_replay_class.new(omniscient_changed, [], omniscient_changed[:players]),
+  bot_replay_class.new(omniscient_changed, [], omniscient_changed[:players]),
   "A"
 )
 assert(changed_context[:win_probabilities]["TH"] == 1.0,
@@ -552,7 +552,7 @@ assert(game.bot_policy_score_adjustment(loaded_table_state, "A", { "bid" => 5 })
 assert(game.bot_policy_score_adjustment(loaded_table_state, "A", { "bid" => 6 }) == -0.85,
   "a declaration that allocates every trick has no shared tactical cost")
 
-# Two declarations reconstructed from the user's real match. The private hand
+# Three declarations reconstructed from real matches. The private hand
 # estimates were close to the final trick counts, but bidding every remaining
 # trick let a human deliberately break a bot's contract. The shared rule must
 # change the actual choice, not merely expose another inert feature.
@@ -601,15 +601,12 @@ observed_bid_cases = [
   }, "bot:62:2", 6]
 ]
 observed_bid_cases.each do |observed_state, observed_actor, expected_bid|
-  observed_policy = default_policy_set.for_state(observed_state)
-  ranked = (0..game.send(:cards_per_player, observed_state[:players].length)).map do |bid|
-    action = { "bid" => bid }
-    features = game.send(:bidding_bot_features, observed_state, observed_actor, action)
-    score = observed_policy.score("bidding", features) +
-      game.bot_policy_score_adjustment(observed_state, observed_actor, action)
-    [bid, score]
-  end
-  actual_bid = ranked.max_by { |_bid, score| score }.first
+  state = observed_state.merge(current_trick: [])
+  replay = bot_replay_class.new(state, [], state.fetch(:players))
+  actions = game.legal_actions(replay, observed_actor)
+  choice = game.bot_strategy.choose(actions: actions, actor: observed_actor, game: game, replay: replay,
+    random_source: GameRoomRandom::SeededSource.new(903))
+  actual_bid = choice.fetch("bid")
   assert(actual_bid == expected_bid,
     "the shared table rule still chose #{actual_bid} instead of #{expected_bid} for an observed match hand")
 end
