@@ -22,6 +22,7 @@ end
 Dir.mktmpdir('pg-native-recordings-') do |directory|
   RecordingClientFixture.root=directory
   RecordingClientFixture.captures=[]
+  chunks=-> { Dir.glob('**/chunk-*.jsonl', base: directory) }
   [false,true].each do |doubles|
     players=doubles ? %w[Alice Bob Carol Dave] : %w[Alice Bob]
     pong=PongHarness.new(players:players,options:{'team_size'=>doubles ? 2 : 0})
@@ -32,6 +33,7 @@ Dir.mktmpdir('pg-native-recordings-') do |directory|
       raise "Missing Pong frames for #{name}" if value['timeline'].none? { |event| event['kind']=='frame' }
       raise 'Wrong Pong seat count' unless value['metadata']['players'].size==players.size
     end
+    raise 'The trial never wrote a temporary recording chunk' if chunks.call.empty?
     pong.close
 
     ball=AudioBallHarness.new(players:players,options:{'team_size'=>doubles ? 2 : 0})
@@ -79,6 +81,6 @@ Dir.mktmpdir('pg-native-recordings-') do |directory|
     end
   end
   RecordingClientFixture.captures.each(&:close)
-  raise 'Temporary recording chunks survived cleanup' unless Dir.glob(File.join(directory,'*','chunk-*.jsonl')).empty?
+  raise 'Temporary recording chunks survived cleanup' unless chunks.call.empty?
 end
 puts 'PASS production audio clients: captured Pong/Audio Ball singles/doubles, complete versus late first-rally recordings, schema and leased-cache cleanup'

@@ -31,4 +31,22 @@ begin
   raise "zero quota accepted"
 rescue IOError
 end
+# Each native request uses the currently authenticated client. Do not follow
+# a completed old list with a second request under a new login.
+%i[fetch delete].each do |operation|
+  current=true
+  files=PrivateArchiveDouble.new
+  reader=AccountSavedGames.new(program, owner:'Alice', resources:files, valid:-> {current})
+  reader.persist(row)
+  original=files.method(:list)
+  files.define_singleton_method(:list) { |**options| original.call(**options).tap {current=false} }
+  files.define_singleton_method(:download) { |*a,**k| raise 'New login entered the old download' }
+  files.define_singleton_method(:delete) { |*a,**k| raise 'New login entered the old deletion' }
+  begin
+    reader.public_send(operation,row['id'])
+    raise 'Account change was ignored'
+  rescue AccountSavedGames::AccountChanged
+  end
+  assert(original.call(timeout:0).one?, 'The committed save was lost')
+end
 puts "Private archive: exact compressed roundtrip, lazy list, checksum, owner, lost reply, quota and deletion passed"

@@ -7,8 +7,8 @@ module GameRoomQuizContributions
   class Views
     using GameRoomLocalization::Translations
 
-    def initialize(program)
-      @program = program
+    def initialize(program, valid: nil)
+      @program, @valid = program, valid
     end
 
     def text(value)
@@ -116,10 +116,11 @@ module GameRoomQuizContributions
 
     # A read-only dialog is not interrupted by the next editor's focus.
     def notice(message, title: _('Question creator'))
+      return if @valid && !@valid.call
       field = GameRoomUI::HelpText.new(text(title), type: EditBox::Flags::MultiLine | EditBox::Flags::ReadOnly,
         text: text(message), quiet: true)
       close = Button.new(text(_('Close')))
-      form = GameRoomUI::Form.new([field, close], program: @program, quiet: true)
+      form = private_form([field, close])
       form.accept_button = form.cancel_button = close
       form.hide(close)
       close.on(:press) { form.resume }
@@ -137,13 +138,20 @@ module GameRoomQuizContributions
 
     private
 
+    def private_form(fields)
+      form = GameRoomUI::Form.new(fields, program: @program, quiet: true)
+      form.close_unless(&@valid) if @valid
+      form
+    end
+
     def selection(title, labels, index: 0, empty: nil, actions: [], flags: 0)
+      return [:back, index] if @valid && !@valid.call
       rows = labels.empty? ? [empty || _('No items.')] : labels
       list = ListBox.new(rows.map { |label| text(label) }, header: text(title), index: index.clamp(0, rows.size - 1),
         flags: flags, quiet: true)
       accept = Button.new(text(_('Open')))
       cancel = Button.new(text(_('Cancel')))
-      form = GameRoomUI::Form.new([list, accept, cancel], program: @program, quiet: true)
+      form = private_form([list, accept, cancel])
       form.accept_button, form.cancel_button = accept, cancel
       form.hide(accept)
       form.hide(cancel)
@@ -158,13 +166,13 @@ module GameRoomQuizContributions
         GameRoomContextHelp.shortcut_tip(key == :del ? 'Delete' : "Ctrl+#{key.upcase}", text(label)) if key
       end)
       form.wait
-      [result, list.index.to_i]
+      [@valid && !@valid.call ? :back : result, list.index.to_i]
     end
 
     def edit_form(fields, remove: false)
       save = Button.new(text(_('Save')))
       cancel = Button.new(text(_('Cancel')))
-      form = GameRoomUI::Form.new([*fields, save, cancel], program: @program, quiet: true)
+      form = private_form([*fields, save, cancel])
       form.cancel_button = cancel
       form.hide(cancel)
       result = :back
@@ -172,7 +180,7 @@ module GameRoomQuizContributions
       cancel.on(:press) { form.resume }
       form.bind_context { |menu| menu.option(text(_('Remove question'))) { result = :remove; form.resume } } if remove
       form.wait
-      result
+      @valid && !@valid.call ? :back : result
     end
 
     def edit_box(label, value)
