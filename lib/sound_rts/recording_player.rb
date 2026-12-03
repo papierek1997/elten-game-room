@@ -18,6 +18,7 @@ module GameRoomRTS
       @cursor=@position=0; @active={}; @pending={}; @playing=false; @primed=false
     end
     def toggle
+      return if @valid && !@valid.call
       if @playing
         @playing=false
         @bank.silence
@@ -29,6 +30,7 @@ module GameRoomRTS
       end
     end
     def seek(ms)
+      return if @valid && !@valid.call
       @position=ms.clamp(0,@duration)
       @cursor=@rows.bsearch_index { |r| r['t']>=@position } || @rows.size
       @active.clear; @pending.clear; @bank.silence
@@ -85,9 +87,12 @@ module GameRoomRTS
         @playing=false; @bank.keep_ambient([])
       end
     end
-    def show
+    def show(valid: -> { true })
+      @valid=valid
+      return unless valid.call
       field=Button.new(_('Replay player')); close=Button.new(_('Close'))
       form=GameRoomUI::Form.new([field,close],program:@program,quiet:true)
+      form.close_unless(&valid)
       form.cancel_button=close; close.on(:press) { form.resume }
       field.on(:press) { toggle }
       field.on(:key_left) { seek(@position-5000) }; field.on(:key_right) { seek(@position+5000) }
@@ -97,7 +102,15 @@ module GameRoomRTS
         menu.option(_('Back five seconds')) { seek(@position-5000) } if @position.positive?
         menu.option(_('Forward five seconds')) { seek(@position+5000) } if @position<@duration
       end
-      progress=GameRoomRealtime::Progress.new(program:@program,clock:@clock,key:[:sound_rts_playback,object_id]) { |bg| tick(background:bg) }
+      progress=GameRoomRealtime::Progress.new(program:@program,clock:@clock,key:[:sound_rts_playback,object_id]) do |bg|
+        if valid.call
+          tick(background:bg)
+        else
+          progress.timer.stop
+          @playing=false
+          @bank.silence
+        end
+      end
       progress.attach(form); toggle; form.wait
     ensure
       progress&.close; @bank.close

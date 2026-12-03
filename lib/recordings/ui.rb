@@ -135,7 +135,7 @@ module GameRoomRecordings
       return unless current_visit?
       if value['metadata']['game']=='sound_rts'
         require_relative '../sound_rts/recording_player'
-        return GameRoomRTS::RecordingPlayer.new(@program,value).show
+        return GameRoomRTS::RecordingPlayer.new(@program,value).show(valid: method(:current_visit?))
       end
       progress=nil
       output=GameRoomSoundOutput.new(@program,audio_game:true,covered:-> { progress&.covered? })
