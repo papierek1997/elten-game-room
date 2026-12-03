@@ -43,7 +43,7 @@ GameRoomTest::TemporaryDirectory.create('ordinary-teams-') do |directory|
       # The ordinary start screen remaps stored teams into current join order.
       # All permutations must retain the same pairs and planned native seats.
       users.permutation.each do |arrivals|
-        displayed=game.options_for_team_roster(game.new_game_options(native),players:arrivals)
+        displayed=game.game_start_options(native,players:arrivals,fixed:true)
         assert_equal(parameters,services[creator].start_parameters(table,players:arrivals,options:displayed),
           'Ordinary UI roster order changed or blocked the agreed teams')
       end

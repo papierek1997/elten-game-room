@@ -488,13 +488,6 @@ module GameRoomGames
       lines
     end
 
-    def skipped_race_turn?(replay)
-      race = replay&.state&.dig(:race)
-      return false unless race && !replay.state[:round] && !replay.finished?
-      racer = race[:racers].fetch(race[:turn])
-      racer[:frozen_turns].positive? || racer[:skip_turns].positive?
-    end
-
     def skipped_turn_text(player, frozen)
       template = frozen ? _("%{player} is frozen and skips this turn.") : _("%{player} skips this turn.")
       template % {player: player}
@@ -579,7 +572,7 @@ module GameRoomGames
             history << HistoryEntry.new(event_id: event_id, actor: "", kind: :displacement,
               text: GameRoomContent.utf8(direction % {player: name.call(args[0]), count: distance.abs}))
           end
-          movement_notice(history, args[0], args[1], name.call(args[0]), final_lap: args[3])
+          movement_notice(args[1], name.call(args[0]), final_lap: args[3])
         when :final_lap then _("%{player} begins the final lap.") % {player: name.call(args[0])}
         when :stayed then _("%{player} remains at the start.") % {player: name.call(args[0])}
         when :feathers
@@ -658,21 +651,14 @@ module GameRoomGames
       end
     end
 
-    def movement_notice(history, seat, movement, player, final_lap: false)
+    def movement_notice(movement, player, final_lap: false)
       return _("%{player} reaches the finish.") % {player: player} if movement.finished
 
-      # Compare stable places, not translated text or names that can change
-      # after a replacement. Stop at this place's last move, including one
-      # already appended for another effect of the same action.
-      previous = history.reverse_each.find do |entry|
-        entry.kind == :started || (entry.kind == :moved && entry.field == seat)
-      end
-      previous_lap = previous&.kind == :moved ? previous.value : 1
       landing = _("%{player} lands on square %{square}. %{name}.") % {
         player: player, square: movement.square, name: square_name(movement.square)}
       text = landing
-      if movement.lap != previous_lap && !final_lap
-        transition = movement.lap > previous_lap ? _("Begins lap %{lap}.") : _("Returns to lap %{lap}.")
+      if movement.lap != movement.previous_lap && !final_lap
+        transition = movement.lap > movement.previous_lap ? _("Begins lap %{lap}.") : _("Returns to lap %{lap}.")
         text += " " + (transition % {lap: movement.lap})
       end
       text

@@ -554,6 +554,10 @@ class GameScreen
       @selected_surface_action = nil
       surface, surface_session = layout.surface, layout.session_id
       inline_result = submit_inline_action(wait.replay, selection)
+      unless current_action_view?(layout, surface_session)
+        wait.action = :refresh
+        return true
+      end
       if inline_result != nil
         previous_count = wait.replay.accepted_events.size
         wait.replay, inserted = inline_result

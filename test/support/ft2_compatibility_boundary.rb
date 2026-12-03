@@ -83,8 +83,7 @@ module FT2CompatibilityBoundary
     options = JSON.parse(target['readback']['table']['game_options'])
     players = data['options']['team_players']
     game = REGISTRY.build(target['binding']['game_id'])
-    first = game.new_game_options(options)
-    actual = game.options_for_team_roster(first, players: players)
+    actual = game.game_start_options(options, players: players, fixed: true)
     assignment = game.prepared_team_assignment(actual, players: players)
     assert_equal(data['options'], options)
     assert_equal(options, actual, 'Rzeczywisty consumer zachowuje cały natywny payload')
@@ -94,7 +93,7 @@ module FT2CompatibilityBoundary
     assert_equal(true, target['readback']['table']['private'])
     assert_equal(0, target['readback']['table']['bot_count'])
     assert_equal(record['evidence']['plan']['matches'].first['players'].map { |p| p['username'] }, players)
-    {'input' => options, 'new_game_options' => first, 'actual' => actual,
+    {'input' => options, 'actual' => actual,
       'players' => assignment.players, 'seats' => assignment.seats}
   end
 

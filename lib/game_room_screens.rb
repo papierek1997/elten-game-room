@@ -296,6 +296,47 @@ module GameRoomScreens
     end
   end
 
+  class SoundtrackActions
+    attr_reader :buttons
+
+    def initialize(pack, change)
+      @pack, @change, @state = pack, change, pack.management_state
+      @download = GameRoomContent.utf8(_("Download game soundtracks"))
+      @resume = GameRoomContent.utf8(_("Resume downloading game soundtracks"))
+      @remove = GameRoomContent.utf8(_("Remove downloaded game soundtracks"))
+      @primary = Button.new(primary_label)
+      @discard_partial = Button.new(@remove)
+      @buttons = [@primary, @discard_partial]
+      @primary.on(:press) { perform(removal_only?) }
+      @discard_partial.on(:press) { perform(true) if @state == :partial }
+    end
+
+    def apply_visibility(form)
+      @form = form
+      form.hide(@discard_partial) unless @state == :partial
+    end
+
+    private
+
+    def removal_only?; @state == :installed || @state == :removing; end
+
+    def primary_label
+      return @remove if removal_only?
+      @state == :partial ? @resume : @download
+    end
+
+    def perform(remove)
+      @change.call(remove)
+      current = @pack.management_state
+      return if @state == current
+      @state = current
+      @primary.label = primary_label
+      @state == :partial ? @form.show(@discard_partial) : @form.hide(@discard_partial)
+      @form.index = @primary unless @form.fields[@form.index].equal?(@primary)
+      @form.focus
+    end
+  end
+
   class Settings
     INVITATION_POLICIES = %w[everyone contacts nobody].freeze
     attr_reader :table_watch_baseline
@@ -349,7 +390,7 @@ module GameRoomScreens
       hrtf = hrtf_controls
       backgrounds, background_fields = background_music_controls
       if @music_pack
-        music_pack_button = music_pack_control
+        music_actions = SoundtrackActions.new(@music_pack, @change_music_pack)
         downloaded_music = CheckBox.new(GameRoomContent.utf8(_("Play downloaded game soundtracks")),
           checked: setting_enabled?("downloaded_game_music"))
       end
@@ -397,7 +438,7 @@ module GameRoomScreens
         [primary_language, known_languages, background_speech, background_turn, background_sounds],
         [lobby_games, created, joined, left, computers],
         [invitation_policy, watched_games, watched_contacts, invitation_blacklist],
-        hrtf + volume_fields.values + background_fields.values.flatten + [music_pack_button, downloaded_music].compact,
+        hrtf + volume_fields.values + background_fields.values.flatten + Array(music_actions&.buttons) + [downloaded_music].compact,
         [widget_enabled, widget_games, widget_unavailable, widget_contacts, presets].compact
       ]
       form = PresetSettingsForm.new([sections] + groups.flatten + [save_button, cancel_button], program: @program, quiet: true)
@@ -412,6 +453,7 @@ module GameRoomScreens
       refresh_section = lambda do
         groups.flatten.each { |control| form.hide(control) }
         groups[sections.index.to_i].to_a.each { |control| form.show(control) }
+        music_actions&.apply_visibility(form)
       end
       sections.on(:move) { refresh_section.call }
       refresh_section.call
@@ -493,22 +535,6 @@ module GameRoomScreens
     end
 
     private
-
-    def music_pack_control
-      installed = @music_pack.removable?
-      label = -> { GameRoomContent.utf8(installed ? _("Remove downloaded game soundtracks") : _("Download game soundtracks")) }
-      button = Button.new(label.call)
-      button.on(:press) do
-        @change_music_pack.call(installed)
-        current = @music_pack.removable?
-        if current != installed
-          installed = current
-          button.label = label.call
-          button.focus
-        end
-      end
-      button
-    end
 
     def background_music_controls
       backgrounds = GameRoomPreferences.background_music(@values)

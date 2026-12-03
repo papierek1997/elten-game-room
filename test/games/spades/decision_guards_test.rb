@@ -1,5 +1,7 @@
 def _(text); text; end
 require_relative "../../../games/spades"
+require_relative '../../../lib/game_simulation'
+require_relative '../../support/elten_array_shuffle'
 def assert(condition,message); raise message unless condition; end
 
 game=GameRoomGames::Spades.new
@@ -39,3 +41,19 @@ small_difference={round_plan:{partner_nil_risks:{'3C'=>0.10,'KC'=>0.0}}}
 assert(game.send(:bot_partner_nil_risk_adjustment,{'card'=>'3C'},small_difference)==0,
   'uncertain small differences do not override future control')
 puts 'Audit 212: fair nil protection, hidden information and conservation guards passed'
+
+# Six real seats with two active nils on each side. B discarded safely, but
+# A's other partner C is about to win the first trick with the king of diamonds.
+roster = %w[A B C D E F]
+teams = game.with_team_assignment(game.table_creation_options({'team_size'=>3}), players: roster, seats: [0,0,0,1,1,1])
+session = {'options'=>JSON.generate(game.game_start_options(teams, players: roster))}
+repo = GameRoomSimulation::Repository.new(roster)
+rows = [{'id'=>1,'action'=>'deal','actor'=>'A','value'=>'1|0|%032x' % 272}]
+%w[D B E C F A].zip(%w[1 0 0 0 0 1]).each { |p, bid| rows << {'id'=>rows.size+1,'action'=>'bid','actor'=>p,'value'=>bid} }
+%w[D B E C F].zip(%w[QD 8D 6C KD 6D]).each { |p, card| rows << {'id'=>rows.size+1,'action'=>'play','actor'=>p,'value'=>card} }
+view = game.replay(session, rows, repo)
+assert(view.accepted_events.size == rows.size && view.current_player == 'A', 'the entire double-nil history must be legal')
+options = game.legal_actions(view, 'A')
+assert(options.any? { |a| a['card']=='3D' } && options.any? { |a| a['card']=='AD' }, 'the bot must be free to duck or cover')
+chosen = game.bot_strategy.choose(actions: options, actor: 'A', game: game, replay: view, random_source: GameRoomRandom::SeededSource.new(29))
+assert(chosen['card']=='AD', 'the last player must cover the threatened partner, not the first nil in the signup list')

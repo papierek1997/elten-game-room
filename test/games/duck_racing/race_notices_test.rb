@@ -36,6 +36,9 @@ forward = append.call([[:moved, 0, move.call(4, 32)]])
 assert_equal('Alice lands on square 3. Front pond. Begins lap 2.', forward.first.text)
 same_lap = append.call([[:moved, 0, move.call(32, 35)]])
 assert_equal('Alice lands on square 6. South bank.', same_lap.first.text)
+detached_tail = []
+game.send(:append_notices, detached_tail, [[:moved, 0, move.call(32, 35)]], 81, players)
+assert_equal('Alice lands on square 6. South bank.', detached_tail.first.text, 'Incremental history repeated an old lap crossing')
 backward = append.call([[:moved, 0, move.call(35, 29)]])
 assert_equal('Alice lands on square 30. Finish line. Returns to lap 1.', backward.first.text)
 
@@ -73,21 +76,13 @@ append.call([[:started]])
 assert_equal('Alice lands on square 3. Front pond.', append.call([[:moved, 0, move.call(0, 2)]]).first.text)
 
 class DuckNoticeHistory < Array
-  attr_reader :visits
-
-  def reverse_each
-    return enum_for(__method__) unless block_given?
-
-    @visits = 0
-    super { |entry| @visits += 1; yield entry }
-  end
+  def reverse_each(*); raise 'A landing searched historical moves for its starting lap'; end
 end
 long_history = DuckNoticeHistory.new(Array.new(10_000) do |index|
   GameRoomGames::HistoryEntry.new(kind: :drew_cards, text: 'Old message', event_id: index)
 end)
 long_history << GameRoomGames::HistoryEntry.new(kind: :moved, field: 0, value: 2, text: 'Old position')
 game.send(:append_notices, long_history, [[:moved, 0, move.call(31, 34)]], 10_001, players)
-assert_equal(1, long_history.visits, 'Movement searched past its previous place entry')
 assert_equal('Alice lands on square 5. Diving board.', long_history[-2].text)
 assert_equal(:scenery, long_history.last.kind)
 
@@ -125,4 +120,4 @@ assert(shortcuts.find { |shortcut| shortcut.key == 's' }.message.include?(manual
 assert_equal(before, Marshal.dump(current.state), 'Manual inspection mutated its input')
 assert_equal(saved_state, DuckGameAdapterTest.semantic(h.replay.state), 'Manual inspection mutated the cached replay')
 
-puts 'PASS concise race movement: ordinary rolls, forward/backward laps, chained effects, 8 places, replacement, finish, bounded history lookup, cached/cold/archive replay and full C/S'
+puts 'PASS concise race movement: ordinary rolls, forward/backward laps, chained effects, 8 places, replacement, finish, no history lookup, cached/cold/archive replay and full C/S'

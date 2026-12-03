@@ -65,7 +65,8 @@ module GameRoomSpatialSound
     return nil if game.respond_to?(:table_sound_event?) && game.table_sound_event?(event)
     source = repository.actor_of(event, session).to_s
     source = before_replay&.current_player.to_s if source.empty?
-    position(after_replay.players, viewer, source)
+    seats = game.respond_to?(:spatial_sound_seats) ? game.spatial_sound_seats(after_replay) : after_replay.players
+    position(seats, viewer, source)
   rescue StandardError => error
     Log.warning("ELTEN Game Room 3D sound position failed: #{error.class}: #{error.message}") if defined?(Log)
     nil

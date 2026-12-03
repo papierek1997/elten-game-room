@@ -74,7 +74,7 @@ module GameRoomGames
         clear_private_table_cache
       end
       state, positions, history = restore_private_table_checkpoint(checkpoint, input)
-      accepted = GameRoomSnapshot::Log.from_sealed(positions.map { |position| input.events.fetch(position) }, bytes: input.retained_bytes)
+      accepted = input.accepted_rows(positions)
       private_table_replay(state.freeze, accepted, history)
     end
 

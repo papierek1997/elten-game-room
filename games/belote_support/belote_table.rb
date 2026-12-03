@@ -180,8 +180,10 @@ module GameRoomGames
         current = state[:trick].map { |player, card| [seats.index(player), BeloteCards.decode(card)] }
         partner_winning = !trick.empty? && units[current[BeloteTrick.winner(trick, trump)].first] == unit_for(state, actor)
         preferred = BeloteBot.play(legal, trump, trick: trick, partner_winning: partner_winning)
+        hand = hand_for(state, actor)
+        next preferred unless GameRoomTrickForecast.applicable?(hand, legal)
         allied = ->(table, seat) { !table.empty? && units[table[BeloteTrick.winner(table.map(&:last), trump)].first] == units[seat] }
-        view = {seat: seats.index(actor), units: units, hand: hand_for(state, actor).map { |card| BeloteCards.decode(card) },
+        view = {seat: seats.index(actor), units: units, hand: hand.map { |card| BeloteCards.decode(card) },
           counts: seats.map { |player| state[:hands][player].size }, trick: current, deck: BeloteRules::DECK,
           played: GameRoomTrickForecast.public_plays(GameRoomParticipantDecisionEvents.for(replay), seats, BeloteCards::DECODED, actions: PUBLIC_PLAYS)}
         order = state[:units]

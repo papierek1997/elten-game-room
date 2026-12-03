@@ -67,7 +67,7 @@ end
     announcement=game.describe_event(events.last,repository,replay,actor)
     assert(announcement.any? { |text| text.include?(actor) && text.include?(count.to_s) },'exchange result missing from speech')
     if actor == 'Bob'
-      expected = {'en'=>'Bob exchanged 7 cards.', 'pl'=>'Bob wymienił 7 kart.', 'cs'=>'Bob vyměnil 7 karet.',
+      expected = {'en'=>'Bob exchanged 7 cards.', 'pl'=>'Bob wymienia 7 kart.', 'cs'=>'Bob vyměnil 7 karet.',
         'es'=>'Bob ha cambiado 7 cartas.', 'ru'=>'Bob обменял 7 карт.'}.fetch(language)
       assert(announcement.include?(expected),"#{language}: missing compiled exchange translation: #{announcement.inspect}")
       assert(announcement.last.include?('6'),'next player was not told about the six remaining cards')

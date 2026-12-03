@@ -75,6 +75,7 @@ Dir.mktmpdir do |directory|
   rescue cancelled
     raise 'A partial pack was offered to the player' if pack.track('uno')
     raise 'Cancellation published a partial file' unless Dir.children(directory) == [files.keys.first]
+    raise 'A restarted client cannot manage the verified part of a cancelled download' unless GameRoomMusicPack.new(directory).management_state == :partial
   end
 
   cancel_after = nil
@@ -116,11 +117,11 @@ Dir.mktmpdir do |directory|
     raise 'Partial removal was reported as complete'
   rescue SystemCallError
     retry_pack = GameRoomMusicPack.new(directory)
-    raise 'Incomplete removal cannot be retried after restart' unless retry_pack.removable? && !retry_pack.installed?
+    raise 'Incomplete removal cannot be retried after restart' unless retry_pack.management_state == :removing && !retry_pack.installed?
   end
   Dir.rmdir(blocked)
   pack.remove
-  raise 'Removal action remained after a successful retry' if pack.removable?
+  raise 'Removal action remained after a successful retry' unless pack.management_state == :absent
   raise 'Removed pack remained active' if pack.track('uno') || GameRoomMusicPack.new(directory).installed?
   raise 'Removal left pack files or deleted unrelated data' unless Dir.children(directory) == [File.basename(local_music)] &&
     File.binread(local_music) == 'user file'

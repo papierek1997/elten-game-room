@@ -41,7 +41,7 @@ owner = operation['request']['players'].find { |person| person['account'] == ope
 # exact native target. There is no cosmetic profile projection to strip.
 T::FixedTeamBoundTarget.send(:validate_readback!, changed, owner, capacity: operation['request']['players'].size)
 game = REGISTRY.build('spades')
-assert_equal(options, game.options_for_team_roster(game.new_game_options(options), players: other['native']['players']))
+assert_equal(options, game.game_start_options(options, players: other['native']['players'], fixed: true))
 assert(game.prepared_team_assignment(options, players: other['native']['players']))
 mutations['existing_team_options'] = changed
 mutations.each do |kind, readback|

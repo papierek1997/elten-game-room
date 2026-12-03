@@ -1062,14 +1062,18 @@ class GameScreen
   end
 
   def submit_runner_action(replay, selection, actor, title:, intent: nil, &on_confirmed)
-    surface, surface_session = @layout&.surface, @layout&.session_id
+    layout, runner, session = @layout, @session_runner, intent ? intent.session : @session
+    surface, surface_session = layout&.surface, layout&.session_id
     result = network_task(title) do
+      next unless runner.equal?(@session_runner) && current_action_view?(layout, surface_session)
       next unless intent == nil || pending_move_current?(intent)
-      @session_runner.submit(session: intent ? intent.session : @session, replay: replay, selection: selection,
-        actor: actor, controller: !same_user?(actor, Session.name), &on_confirmed)
+      runner.submit(session: session, replay: replay, selection: selection,
+        actor: actor, controller: !same_user?(actor, Session.name), explain_rejection: true, &on_confirmed)
     end
-    return nil unless result
-    status, inserted = result
+    # A write can be valid in the old game without owning the next game's
+    # draft, verification IDs, announcements or inline history.
+    return nil unless result && current_action_view?(layout, surface_session)
+    status, inserted, reason = result
     if status != :ok
       if status == :oversized_session_action
         alert(_("This action contains too much data and was not sent."))
@@ -1077,10 +1081,14 @@ class GameScreen
       end
       confirm_surface_action(surface, selection, session_id: surface_session, status: status)
       @game_client&.error(status)
-      alert(@game.move_error_for(status, selection: selection, replay: replay, actor: Session.name))
+      alert(reason || @game.move_error_for(status, selection: selection, replay: replay, actor: Session.name))
       return nil
     end
     inserted
+  end
+
+  def current_action_view?(layout, session_id)
+    @layout.equal?(layout) && (!session_id || (layout.session_id == session_id && @repository.session_id(@session) == session_id))
   end
 
   def selected_action_actor(selection, replay)
