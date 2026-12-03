@@ -40,7 +40,7 @@ game = GameRoomGames::ThreeFiveEight.new
 repository = ThreeFiveEightRepository.new(players)
 session = { "options" => JSON.generate(game.default_options) }
 
-assert(game.minimum_players == 3 && game.maximum_players == 3, "3-5-8 must require exactly three players")
+assert(game.minimum_players == 3 && game.maximum_players == 4, "3-5-8 must require exactly three players")
 assert(game.supports_bots?, "3-5-8 does not expose bot support")
 assert(game.name == "3-5-8", "the game has the wrong name")
 exchange_option = game.option_definitions.find { |definition| definition.key == "card_exchange" }

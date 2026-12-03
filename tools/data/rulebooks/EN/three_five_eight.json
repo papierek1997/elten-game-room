@@ -146,6 +146,122 @@
       ]
     },
     {
+      "id": "variants",
+      "title": {
+        "en": "Choosing a variant"
+      },
+      "paragraphs": [
+        {
+          "en": "Choose the game variant in table settings. Classic 3–5–8 retains the rules above. Mizerka (7–5–1) requires three players; four-player Sergeant Major (5–4–2–2) requires four. Each variant is explained below."
+        }
+      ]
+    },
+    {
+      "id": "mizerka_deal",
+      "title": {
+        "en": "Mizerka: deal and contract"
+      },
+      "paragraphs": [
+        {
+          "en": "Use 52 cards, ranked from two low to ace high, with jack, queen and king above ten. Each player receives 13 cards; another 13 form a face-down talon. The first dealer is drawn at random and dealing rotates clockwise."
+        },
+        {
+          "en": "After seeing six cards, the player left of dealer chooses clubs, diamonds, hearts or spades as trumps, no trumps, or misere without trumps. Read your hand with H or the arrows, Tab to the contract button and press Enter. Everyone then receives seven more cards. Each player chooses each of the six contracts once, giving 18 deals."
+        },
+        {
+          "en": "After each exchange, the game announces how many cards that player exchanged and how many the next player may still set aside. Each card you set aside reduces the announced allowance by one. Your hand heading also includes the previous exchange and your remaining allowance."
+        }
+      ]
+    },
+    {
+      "id": "mizerka_exchange",
+      "title": {
+        "en": "Mizerka: exchanging with the talon"
+      },
+      "paragraphs": [
+        {
+          "en": "The contract chooser exchanges first, then the next player, then dealer. Select unwanted cards with the arrows and set each aside with Enter. You may set aside as many as you wish, up to the number left in the talon. Tab to Draw replacement cards and press Enter to receive the same number together."
+        },
+        {
+          "en": "Choose all discards before seeing any replacements. Once you draw, your exchange is over: you cannot discard more or exchange a replacement. Press the draw button without discarding to keep your original hand."
+        },
+        {
+          "en": "The talon is shared and discards never refill it. If the first player exchanges seven, six remain; if the next exchanges five, dealer can exchange one. Players are skipped when the talon is empty. The numbers 7–5–1 are trick targets, not exchange limits. The classic player-to-player exchange setting does not apply."
+        }
+      ]
+    },
+    {
+      "id": "mizerka_play",
+      "title": {
+        "en": "Mizerka: tricks and scoring"
+      },
+      "paragraphs": [
+        {
+          "en": "The contract chooser leads first. Select a card with the arrows and play with Enter. Follow the led suit if possible; otherwise play any card. You need not trump or overtake. Highest trump wins, or highest led-suit card if no trump is played. The winner leads next."
+        },
+        {
+          "en": "In trump and no-trump contracts the targets are seven for the chooser, five for the next player and one for dealer. Score one point per overtrick and lose one per missing trick: nine against seven scores +2; five scores −2."
+        },
+        {
+          "en": "In misere avoid tricks. Targets become one, five and seven in the same order, and score equals target minus tricks taken. Against a target of one, zero tricks scores +1 and three scores −2. Highest total after 18 deals wins; equal best totals tie. V reads tricks and targets, F the contract, S scores and T the current player."
+        }
+      ]
+    },
+    {
+      "id": "four_deal",
+      "title": {
+        "en": "Four players: deal and play"
+      },
+      "paragraphs": [
+        {
+          "en": "Deal all 52 cards, 13 each, without a kitty or discards. Dealer needs five tricks, the player to the left four, and the next two players two each. Dealing rotates clockwise."
+        },
+        {
+          "en": "After any exchanges, dealer chooses a trump suit using Tab and Enter. Only the four suits are available; no-trump and misere contracts are absent, and suits may be reused. The player left of dealer leads. Follow suit when possible; otherwise play any card, without a duty to trump or overtake. Highest trump wins, otherwise highest led-suit card. The winner leads next."
+        },
+        {
+          "en": "Choose trumps after seeing all 13 cards in this variant. Turning off exchanges between players does not change the deal. Choosing a contract after seeing six cards belongs to three-player Mizerka, not to 5–4–2–2."
+        }
+      ]
+    },
+    {
+      "id": "four_exchange",
+      "title": {
+        "en": "Four players: exchanging cards"
+      },
+      "paragraphs": [
+        {
+          "en": "There is no exchange on the first deal. Later, each overtrick in the previous deal entitles its player to one exchange, and each undertrick obliges its player to return one card. Select a card with the arrows and Enter, then a recipient when offered a choice. Owed exchanges are mandatory while the setting is enabled."
+        },
+        {
+          "en": "All offered cards are chosen before returns begin. For each offered card, its recipient returns the highest card of the same suit, including trumps. If there is no other card of that suit, the offered card comes back."
+        },
+        {
+          "en": "Competing offers of one suit are resolved by offer rank: the higher offer gets the higher return. With A9872 hearts, a recipient given the five and three of hearts returns the ace to the five and nine to the three. A card received from one opponent may be returned to another."
+        },
+        {
+          "en": "Allocation favours exchanges in which different winners compete against the same debtor; among equally competitive allocations it avoids passing to the giver’s left. You may disable player-to-player exchange for the match; scoring is unchanged."
+        }
+      ]
+    },
+    {
+      "id": "four_end",
+      "title": {
+        "en": "Four players: scores and match limits"
+      },
+      "paragraphs": [
+        {
+          "en": "Score one point per trick above target and lose one per trick below it. Seven tricks against five score +2; one against two scores −1. Changes sum to zero."
+        },
+        {
+          "en": "Set deals per player and a score limit in table settings. The default is three deals per player, 12 deals in total. Six per player gives 24 deals, not six different contracts. Zero disables a limit; at least one must remain enabled. With both enabled, the first reached ends the match after the current deal."
+        },
+        {
+          "en": "A score target is reached by equalling or exceeding it. Finish the deal and score everyone before deciding the winner: highest total wins, with a tie for equal best totals. These match limits are Power Games settings; the published four-player description does not specify an ending."
+        }
+      ]
+    },
+    {
       "id": "controls",
       "title": {
         "en": "Keyboard shortcuts"
@@ -200,6 +316,9 @@
     }
   ],
   "option_chapters": {
-    "card_exchange": "exchange"
+    "card_exchange": "exchange",
+    "variant": "variants",
+    "four_deals_per_player": "four_end",
+    "four_score_limit": "four_end"
   }
 }

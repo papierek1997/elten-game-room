@@ -228,6 +228,7 @@ module GameRoomGames
       2
     end
 
+    def minimum_players_for_options(_options); minimum_players; end
     def maximum_players_for_options(_options); maximum_players; end
     def supports_bots_for_options?(_options); supports_bots?; end
 

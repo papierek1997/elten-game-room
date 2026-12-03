@@ -94,11 +94,13 @@ module GameRoomTournaments
       game = @registry.build(@draft['game_id'])
       return _("Choose an available game before building a match plan.") unless game
       players = @draft['players_per_match']
-      if players.is_a?(Integer) && !players.between?(game.minimum_players, game.maximum_players)
-        return text(_("This game requires %{minimum} to %{maximum} players per match.")) % {
-          minimum: game.minimum_players, maximum: game.maximum_players }
-      end
       options = game.normalize_options(JSON.parse(JSON.generate(@draft.fetch('game_options'))))
+      maximum = game.maximum_players_for_options(options)
+      minimum = game.minimum_players_for_options(options)
+      if players.is_a?(Integer) && !players.between?(minimum, maximum)
+        return text(_("This game requires %{minimum} to %{maximum} players per match.")) % {
+          minimum: minimum, maximum: maximum }
+      end
       game.validation_error(options, player_count: players)
     end
 
