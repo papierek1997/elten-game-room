@@ -3041,6 +3041,17 @@ class EltenGameRoom < Program
     alert(GameRoomContent.utf8(_("The game soundtracks could not be downloaded. You can try again in Sound settings.")))
   end
 
+  def remove_game_music
+    pack = self.class.game_music_pack
+    title = GameRoomContent.utf8(_("Remove downloaded game soundtracks"))
+    background_music.without_downloaded_tracks(owned_file: pack.method(:owns_track?)) do
+      EltenAPI::Tasks.run(title: title, cancellable: false, show_after: 0.3) { pack.remove }
+    end
+  rescue StandardError => error
+    Log.warning("Game soundtrack removal: #{error.class}: #{error.message}") if defined?(Log)
+    alert(GameRoomContent.utf8(_("The downloaded game soundtracks could not be removed.")))
+  end
+
   def pong_preferences
     @pong_preferences ||= GameRoomPong::Preferences.normalize(game_room_settings['pong']).freeze
   end
@@ -3358,7 +3369,8 @@ class EltenGameRoom < Program
       table_watch_available: false, table_watch_loader: preferences_loader,
       table_watch_unavailable: -> { server_feature_unavailable_message(:subscriptions) },
       preset_editor: ->(entry) { edit_table_preset(entry) },
-      preset_writer: ->(slot, entry) { save_table_preset(slot, entry) }, music_downloader: method(:download_game_music))
+      preset_writer: ->(slot, entry) { save_table_preset(slot, entry) }, music_pack: self.class.game_music_pack,
+      change_music_pack: ->(installed) { installed ? remove_game_music : download_game_music })
     updated = screen.wait
     return if updated == nil
 

@@ -564,7 +564,7 @@ msgstr "%{from} → %{to}, dado %{die}"
 msgid "%{game} (%{waiting}/%{total})"
 msgstr "%{game} (%{waiting}/%{total})"
 
-#: lib/game_room_screens.rb:745
+#: lib/game_room_screens.rb:762
 msgid "%{game} rules"
 msgstr "Reglas de %{game}"
 
@@ -572,7 +572,7 @@ msgstr "Reglas de %{game}"
 msgid "%{game}, %{owner}"
 msgstr "%{game}, %{owner}"
 
-#: __app.rb:3233
+#: __app.rb:3244
 msgid "%{game}, %{table}"
 msgstr "%{game}, %{table}"
 
@@ -580,7 +580,7 @@ msgstr "%{game}, %{table}"
 msgid "%{game}: %{mode}"
 msgstr "%{game}: %{mode}"
 
-#: lib/game_room_screens.rb:758
+#: lib/game_room_screens.rb:775
 msgid "%{game}: %{section}"
 msgstr "%{game}: %{section}"
 
@@ -604,7 +604,7 @@ msgstr ""
 msgid "%{giver} gave a trump card to %{target}; %{target} chooses the return card."
 msgstr ""
 
-#: __app.rb:4115
+#: __app.rb:4127
 msgid "%{group}, %{volume}%%"
 msgstr "%{group}, %{volume}%%"
 
@@ -831,7 +831,7 @@ msgstr "%{owner} ha reclamado el alquiler. %{player} ha pagado %{rent}."
 msgid "%{owner} waived the rent from %{player}."
 msgstr "%{owner} ha renunciado a cobrar el alquiler a %{player}."
 
-#: __app.rb:3541
+#: __app.rb:3553
 msgid "%{owner}, %{count}/%{maximum}, %{status}"
 msgstr "%{owner}, %{count}/%{maximum}, %{status}"
 
@@ -3684,7 +3684,7 @@ msgstr ""
 msgid "%{suit}: %{cards}"
 msgstr "%{suit}: %{cards}"
 
-#: __app.rb:3237
+#: __app.rb:3248
 msgid "%{table}, unavailable"
 msgstr "%{table}, no disponible"
 
@@ -3793,7 +3793,7 @@ msgstr "%{user} ha rechazado la invitación de %{player}."
 msgid "%{user} declined your invitation to %{table}."
 msgstr "%{user} ha rechazado tu invitación a %{table}."
 
-#: __app.rb:4185
+#: __app.rb:4197
 msgid "%{user}'s table"
 msgstr "Mesa de %{user}"
 
@@ -6219,7 +6219,7 @@ msgstr ""
 msgid "A full raise must be at least the big blind, or at least as large as the most recent full raise if that was larger. You may raise more, up to all your chips. The amount field tells you the available range."
 msgstr ""
 
-#: __app.rb:3640 __app.rb:3682
+#: __app.rb:3652 __app.rb:3694
 msgid "A game has already started. Opening the current game."
 msgstr "Ya ha comenzado una partida. Abriendo la partida actual."
 
@@ -6755,7 +6755,7 @@ msgstr ""
 msgid "Accept partnership with %{player}"
 msgstr "Aceptar la pareja con %{player}"
 
-#: __app.rb:3773
+#: __app.rb:3785
 msgid "Accept teams"
 msgstr "Confirmar equipos"
 
@@ -7253,11 +7253,11 @@ msgstr "Añadiendo un ordenador"
 msgid "Additional Yahtzee bonuses: %{points}."
 msgstr "Bonificaciones por Yahtzees adicionales: %{points}."
 
-#: __app.rb:4079
+#: __app.rb:4091
 msgid "Additional game sound effects disabled."
 msgstr "Efectos de sonido adicionales de las partidas desactivados."
 
-#: __app.rb:4079
+#: __app.rb:4091
 msgid "Additional game sound effects enabled."
 msgstr "Efectos de sonido adicionales de las partidas activados."
 
@@ -8102,27 +8102,27 @@ msgstr "Anunciar errores con sonidos"
 msgid "Announce typing errors with speech"
 msgstr "Anunciar errores mediante voz"
 
-#: lib/game_room_screens.rb:338
+#: lib/game_room_screens.rb:339
 msgid "Announce when a computer is added to or removed from a table"
 msgstr "Anunciar cuando se añada un ordenador a una mesa o se elimine de ella"
 
-#: lib/game_room_screens.rb:330
+#: lib/game_room_screens.rb:331
 msgid "Announce when a player joins a table"
 msgstr "Anunciar cuando un jugador se una a una mesa"
 
-#: lib/game_room_screens.rb:334
+#: lib/game_room_screens.rb:335
 msgid "Announce when a player leaves a table"
 msgstr "Anunciar cuando un jugador salga de una mesa"
 
-#: lib/game_room_screens.rb:326
+#: lib/game_room_screens.rb:327
 msgid "Announce when a table is created"
 msgstr "Anunciar cuando se cree una mesa"
 
-#: __app.rb:3066
+#: __app.rb:3077
 msgid "Announcements of placed and removed letters disabled."
 msgstr "Anuncios de letras colocadas y retiradas desactivados."
 
-#: __app.rb:3066
+#: __app.rb:3077
 msgid "Announcements of placed and removed letters enabled."
 msgstr "Anuncios de letras colocadas y retiradas activados."
 
@@ -8581,7 +8581,7 @@ msgstr "Valoración guardada."
 msgid "Assign automatically"
 msgstr "Asignar automáticamente"
 
-#: lib/game_room_screens.rb:625 lib/game_room_screens.rb:630
+#: lib/game_room_screens.rb:642 lib/game_room_screens.rb:647
 msgid "Assign or edit"
 msgstr "Asignar o editar"
 
@@ -8802,7 +8802,7 @@ msgstr ""
 msgid "Audio games only"
 msgstr ""
 
-#: lib/audio_tutorial.rb:53 lib/game_room_screens.rb:743
+#: lib/audio_tutorial.rb:53 lib/game_room_screens.rb:760
 msgid "Audio tutorial"
 msgstr "Tutorial de audio"
 
@@ -9049,7 +9049,7 @@ msgstr "B: leer la subasta actual."
 msgid "B: respond to the buzzer."
 msgstr "B: responde al pulsador."
 
-#: __app.rb:1750 __app.rb:1794 games/krowa_support/leaderboards.rb:44 lib/darts/rankings/screen.rb:42 lib/game_room_presence_screen.rb:17 lib/game_room_screens.rb:748 lib/game_room_screens.rb:765 lib/game_screen.rb:841 lib/game_screen.rb:883 lib/game_statistics_screen.rb:119 lib/game_statistics_screen.rb:18 lib/game_statistics_screen.rb:78 lib/mania_pisania/survival_rankings_screen.rb:31 lib/recordings/ui.rb:243 lib/sports_rankings/screen.rb:243 lib/sports_rankings/screen.rb:59 lib/sports_rankings/screen.rb:89 lib/table_voice_screen.rb:158 lib/table_voice_screen.rb:176 lib/tournaments/draft_preview.rb:24 lib/tournaments/draft_preview.rb:77 lib/tournaments/draft_screen.rb:26 lib/tournaments/local_fixed_team_execution_details.rb:19 lib/tournaments/local_fixed_team_execution_screen.rb:103 lib/tournaments/local_fixed_team_plan_screen.rb:69 lib/tournaments/local_game_choice_dialog.rb:28 lib/tournaments/local_individual_plan_screen.rb:25 lib/tournaments/local_organizer_decision_screen.rb:28 lib/tournaments/local_participant_manager.rb:16 lib/tournaments/local_realtime_game_dialog.rb:44 lib/tournaments/local_test_hub.rb:58 lib/tournaments/local_tournament_overview.rb:26 lib/tournaments/match_entry_screen.rb:280 lib/tournaments/match_entry_screen.rb:375 lib/tournaments/operations_screen.rb:59 lib/tournaments/participant_manager.rb:20 lib/tournaments/partner_choice.rb:55 lib/tournaments/public_preview.rb:127 lib/tournaments/public_preview.rb:190 lib/tournaments/public_preview.rb:211 lib/tournaments/public_screen.rb:83 lib/tournaments/server_proposal_screen.rb:31 lib/tournaments/server_schedule_overview.rb:331 lib/tournaments/server_schedule_overview.rb:39 lib/tournaments/server_trial_hub.rb:33 lib/tournaments/tournament_invitation_screen.rb:13 lib/tournaments/tournament_invite_picker.rb:24 lib/tournaments/tournament_setup_editor.rb:121
+#: __app.rb:1750 __app.rb:1794 games/krowa_support/leaderboards.rb:44 lib/darts/rankings/screen.rb:42 lib/game_room_presence_screen.rb:17 lib/game_room_screens.rb:765 lib/game_room_screens.rb:782 lib/game_screen.rb:841 lib/game_screen.rb:883 lib/game_statistics_screen.rb:119 lib/game_statistics_screen.rb:18 lib/game_statistics_screen.rb:78 lib/mania_pisania/survival_rankings_screen.rb:31 lib/recordings/ui.rb:243 lib/sports_rankings/screen.rb:243 lib/sports_rankings/screen.rb:59 lib/sports_rankings/screen.rb:89 lib/table_voice_screen.rb:158 lib/table_voice_screen.rb:176 lib/tournaments/draft_preview.rb:24 lib/tournaments/draft_preview.rb:77 lib/tournaments/draft_screen.rb:26 lib/tournaments/local_fixed_team_execution_details.rb:19 lib/tournaments/local_fixed_team_execution_screen.rb:103 lib/tournaments/local_fixed_team_plan_screen.rb:69 lib/tournaments/local_game_choice_dialog.rb:28 lib/tournaments/local_individual_plan_screen.rb:25 lib/tournaments/local_organizer_decision_screen.rb:28 lib/tournaments/local_participant_manager.rb:16 lib/tournaments/local_realtime_game_dialog.rb:44 lib/tournaments/local_test_hub.rb:58 lib/tournaments/local_tournament_overview.rb:26 lib/tournaments/match_entry_screen.rb:280 lib/tournaments/match_entry_screen.rb:375 lib/tournaments/operations_screen.rb:59 lib/tournaments/participant_manager.rb:20 lib/tournaments/partner_choice.rb:55 lib/tournaments/public_preview.rb:127 lib/tournaments/public_preview.rb:190 lib/tournaments/public_preview.rb:211 lib/tournaments/public_screen.rb:83 lib/tournaments/server_proposal_screen.rb:31 lib/tournaments/server_schedule_overview.rb:331 lib/tournaments/server_schedule_overview.rb:39 lib/tournaments/server_trial_hub.rb:33 lib/tournaments/tournament_invitation_screen.rb:13 lib/tournaments/tournament_invite_picker.rb:24 lib/tournaments/tournament_setup_editor.rb:121
 msgid "Back"
 msgstr "Volver"
 
@@ -9067,7 +9067,7 @@ msgstr "Volver a la mesa"
 msgid "Backgammon"
 msgstr "Backgammon"
 
-#: lib/game_room_screens.rb:505
+#: lib/game_room_screens.rb:520
 msgid "Background volume"
 msgstr "Volumen del fondo"
 
@@ -10427,7 +10427,7 @@ msgstr "Tranquilo (búsqueda breve)"
 msgid "Calza: exact calls can recover a die"
 msgstr "Calza: acertar la cantidad exacta recupera un dado"
 
-#: __app.rb:2411 __app.rb:3774 games/krowa_support/client.rb:220 games/krowa_support/client.rb:387 games/krowa_support/leaderboards.rb:239 games/rummy_ui.rb:26 lib/audio_ball/settings.rb:24 lib/axel_pong/settings.rb:41 lib/darts/settings.rb:44 lib/game_option_editor.rb:73 lib/game_room_screens.rb:370 lib/game_room_ui.rb:78 lib/game_screen.rb:752 lib/game_screen.rb:801 lib/game_surfaces/billiards_surface.rb:406 lib/game_surfaces/word_board.rb:208 lib/krowa_word_proposals.rb:119 lib/mania_pisania/client.rb:370 lib/mania_pisania/client.rb:751 lib/mania_pisania/text_import_dialog.rb:18 lib/quiz_contributions/views.rb:145 lib/quiz_contributions/views.rb:166 lib/table_voice_screen.rb:201 lib/tournaments/draft_details_editor.rb:123 lib/tournaments/draft_details_editor.rb:35 lib/tournaments/draft_editor.rb:42 lib/tournaments/local_fixed_team_execution_details.rb:40 lib/tournaments/local_fixed_team_execution_details.rb:68 lib/tournaments/local_test_dialogs.rb:182 lib/tournaments/local_test_dialogs.rb:213 lib/tournaments/match_entry_screen.rb:386 lib/tournaments/public_preview.rb:104 lib/tournaments/publication_editor.rb:82 lib/tournaments/server_forfeit_screen.rb:183 lib/tournaments/server_forfeit_screen.rb:207 lib/tournaments/server_forfeit_screen.rb:217 lib/tournaments/server_forfeit_screen.rb:30 lib/tournaments/server_forfeit_screen.rb:62 lib/tournaments/server_forfeit_screen.rb:86 lib/tournaments/tournament_dates_editor.rb:75 lib/tournaments/tournament_setup_editor.rb:31
+#: __app.rb:2411 __app.rb:3786 games/krowa_support/client.rb:220 games/krowa_support/client.rb:387 games/krowa_support/leaderboards.rb:239 games/rummy_ui.rb:26 lib/audio_ball/settings.rb:24 lib/axel_pong/settings.rb:41 lib/darts/settings.rb:44 lib/game_option_editor.rb:73 lib/game_room_screens.rb:370 lib/game_room_ui.rb:78 lib/game_screen.rb:752 lib/game_screen.rb:801 lib/game_surfaces/billiards_surface.rb:406 lib/game_surfaces/word_board.rb:208 lib/krowa_word_proposals.rb:119 lib/mania_pisania/client.rb:370 lib/mania_pisania/client.rb:751 lib/mania_pisania/text_import_dialog.rb:18 lib/quiz_contributions/views.rb:145 lib/quiz_contributions/views.rb:166 lib/table_voice_screen.rb:201 lib/tournaments/draft_details_editor.rb:123 lib/tournaments/draft_details_editor.rb:35 lib/tournaments/draft_editor.rb:42 lib/tournaments/local_fixed_team_execution_details.rb:40 lib/tournaments/local_fixed_team_execution_details.rb:68 lib/tournaments/local_test_dialogs.rb:182 lib/tournaments/local_test_dialogs.rb:213 lib/tournaments/match_entry_screen.rb:386 lib/tournaments/public_preview.rb:104 lib/tournaments/publication_editor.rb:82 lib/tournaments/server_forfeit_screen.rb:183 lib/tournaments/server_forfeit_screen.rb:207 lib/tournaments/server_forfeit_screen.rb:217 lib/tournaments/server_forfeit_screen.rb:30 lib/tournaments/server_forfeit_screen.rb:62 lib/tournaments/server_forfeit_screen.rb:86 lib/tournaments/tournament_dates_editor.rb:75 lib/tournaments/tournament_setup_editor.rb:31
 msgid "Cancel"
 msgstr "Cancelar"
 
@@ -10490,7 +10490,7 @@ msgstr "No se puede cambiar la frecuencia de la música de Supervivencia."
 msgid "Cannot open survival music."
 msgstr "No se puede abrir la música de Supervivencia."
 
-#: lib/game_room_screens.rb:533
+#: lib/game_room_screens.rb:550
 msgid "Cannot open this background file. Choose a supported audio or MIDI file."
 msgstr "No se puede abrir el fondo. Elija audio o MIDI compatible."
 
@@ -11005,7 +11005,7 @@ msgstr "Cambiar el compañero del participante seleccionado"
 msgid "Change settings for the next game"
 msgstr "Cambiar los ajustes de la siguiente partida"
 
-#: __app.rb:3771 lib/game_room_screens.rb:21
+#: __app.rb:3783 lib/game_room_screens.rb:21
 msgid "Change team"
 msgstr "Cambiar de equipo"
 
@@ -11282,7 +11282,7 @@ msgstr "Comprobando el acceso a las tablas del servidor"
 msgid "Checking set details"
 msgstr "Comprobando los datos del conjunto"
 
-#: __app.rb:3412
+#: __app.rb:3424
 msgid "Checking table"
 msgstr "Comprobando la mesa"
 
@@ -11293,11 +11293,11 @@ msgstr "Comprobando la partida actual"
 msgid "Checking the current table"
 msgstr "Comprobando la mesa actual"
 
-#: __app.rb:3630
+#: __app.rb:3642
 msgid "Checking the table before starting"
 msgstr "Comprobando la mesa antes de empezar"
 
-#: __app.rb:2456 __app.rb:2806 __app.rb:3676
+#: __app.rb:2456 __app.rb:2806 __app.rb:3688
 msgid "Checking the table members"
 msgstr "Comprobando los participantes de la mesa"
 
@@ -11579,7 +11579,7 @@ msgstr "Elige un intervalo de 3 a 30 segundos."
 msgid "Choose a destination: %{destinations}."
 msgstr "Elige un destino: %{destinations}."
 
-#: __app.rb:3320
+#: __app.rb:3331
 msgid "Choose a game for the preset"
 msgstr "Elige un juego para la configuración predefinida"
 
@@ -11732,7 +11732,7 @@ msgstr "Elige una reserva."
 msgid "Choose a target pocket"
 msgstr "Elegir la tronera de destino"
 
-#: __app.rb:3826
+#: __app.rb:3838
 msgid "Choose a team"
 msgstr "Elige un equipo"
 
@@ -11969,11 +11969,11 @@ msgstr "Puedes elegir entre una liga de todos contra todos o una fase de grupos 
 msgid "Choose rubber or estimated-reference scoring."
 msgstr "Elige rubber o comparación con una puntuación estimada."
 
-#: __app.rb:3757 lib/participant_menu.rb:28
+#: __app.rb:3769 lib/participant_menu.rb:28
 msgid "Choose teams"
 msgstr "Elegir equipos"
 
-#: __app.rb:3772
+#: __app.rb:3784
 msgid "Choose teams randomly"
 msgstr "Elegir equipos al azar"
 
@@ -12324,7 +12324,7 @@ msgstr "Compañía de agua potable"
 msgid "Clear"
 msgstr "Claro"
 
-#: lib/game_room_screens.rb:627
+#: lib/game_room_screens.rb:644
 msgid "Clear assignment"
 msgstr "Borrar asignación"
 
@@ -12340,7 +12340,7 @@ msgstr ""
 msgid "Close"
 msgstr "Cerrar"
 
-#: __app.rb:3389
+#: __app.rb:3401
 msgid "Close ELTEN completely and start it again to apply the interface language preferences. Restarting with F12 does not reload Power Games."
 msgstr "Cierra ELTEN por completo y vuelve a abrirlo para aplicar los idiomas de la interfaz. El reinicio con F12 no vuelve a cargar Power Games."
 
@@ -12700,7 +12700,7 @@ msgstr "Conecta la palabra con las letras que ya hay en el tablero."
 msgid "Connecting the match."
 msgstr "Conectando la partida."
 
-#: __app.rb:3268 __app.rb:539
+#: __app.rb:3279 __app.rb:539
 msgid "Connecting to Elten"
 msgstr "Conectando con Elten"
 
@@ -12888,7 +12888,7 @@ msgstr "No se pudo conectar a la clasificación de Dardos."
 msgid "Could not connect to the Krowa leaderboard."
 msgstr "No se ha podido conectar con la clasificación de Krowa."
 
-#: __app.rb:2166 __app.rb:4144
+#: __app.rb:2166 __app.rb:4156
 msgid "Could not disconnect the voice conversation. Open Conferences to leave it."
 msgstr "No se pudo desconectar la conversación de voz. Abre Conferencias para salir."
 
@@ -12928,7 +12928,7 @@ msgstr "No se ha podido publicar el resultado de Torre de palabras."
 msgid "Could not publish the result."
 msgstr "No se ha podido publicar el resultado."
 
-#: __app.rb:3157
+#: __app.rb:3168
 msgid "Could not queue publication of your saved personal Darts records."
 msgstr "No se pudo poner en cola la publicación de tus récords personales guardados de Dardos."
 
@@ -13850,7 +13850,7 @@ msgstr ""
 msgid "Daily Krowa leaderboard"
 msgstr ""
 
-#: __app.rb:4015
+#: __app.rb:4027
 msgid "Daily Krowa requires a private table. Create a new private table for this variant."
 msgstr "Krowa diaria requiere una mesa privada. Crea una nueva mesa privada para esta variante."
 
@@ -14805,7 +14805,7 @@ msgstr "Abajo desde la pregunta: ir a las respuestas. Las flechas eligen una opc
 msgid "Down: decrease power by 1 percent."
 msgstr "Abajo: reducir la fuerza un 1 por ciento."
 
-#: __app.rb:3030 lib/game_room_screens.rb:351
+#: __app.rb:3030 lib/game_room_screens.rb:499
 msgid "Download game soundtracks"
 msgstr "Descargar música para las partidas"
 
@@ -15677,7 +15677,7 @@ msgstr ""
 msgid "End on the start date"
 msgstr "Terminar el día de inicio"
 
-#: __app.rb:4043
+#: __app.rb:4055
 msgid "End the current game for everyone? The table and chat will stay open, and no winner will be recorded."
 msgstr "¿Terminar la partida actual para todos? La mesa y el chat seguirán abiertos y no se registrará ningún ganador."
 
@@ -15751,7 +15751,7 @@ msgstr ""
 msgid "Ending and agreeing the score"
 msgstr "Puntuación"
 
-#: __app.rb:4050
+#: __app.rb:4062
 msgid "Ending game"
 msgstr "Terminando la partida"
 
@@ -17851,15 +17851,15 @@ msgstr "Francesa: un cero y la partage"
 msgid "From auction to the last trick"
 msgstr ""
 
-#: lib/game_room_screens.rb:550
+#: lib/game_room_screens.rb:567
 msgid "From contacts"
 msgstr "De los contactos"
 
-#: lib/game_room_screens.rb:550
+#: lib/game_room_screens.rb:567
 msgid "From everyone"
 msgstr "De todos"
 
-#: lib/game_room_screens.rb:550
+#: lib/game_room_screens.rb:567
 msgid "From nobody"
 msgstr "De nadie"
 
@@ -18149,6 +18149,10 @@ msgstr "Ajustes del juego"
 msgid "Game sounds"
 msgstr "Sonidos de los juegos"
 
+#: lib/game_room_screens.rb:520
+msgid "Game soundtrack volume"
+msgstr "Volumen de la música de las partidas"
+
 #: __app.rb:3036
 msgid "Game soundtracks are already installed."
 msgstr "La música para las partidas ya está instalada."
@@ -18185,7 +18189,7 @@ msgstr "Los juegos añadidos desde la versión 2.0 están ahora seleccionados pa
 msgid "Games completed: %{count}"
 msgstr ""
 
-#: lib/game_room_screens.rb:324
+#: lib/game_room_screens.rb:325
 msgid "Games covered by lobby messages"
 msgstr "Juegos incluidos en los mensajes de la sala de espera"
 
@@ -18201,7 +18205,7 @@ msgstr ""
 msgid "Games to resume"
 msgstr "Partidas para reanudar"
 
-#: lib/game_room_screens.rb:572
+#: lib/game_room_screens.rb:589
 msgid "Games with 3D sound"
 msgstr "Juegos con sonido 3D"
 
@@ -18225,7 +18229,7 @@ msgstr "Gara de Nord"
 msgid "Gas"
 msgstr "Combustible"
 
-#: lib/game_room_screens.rb:321 lib/game_statistics_screen.rb:16
+#: lib/game_room_screens.rb:322 lib/game_statistics_screen.rb:16
 msgid "General"
 msgstr "General"
 
@@ -19882,7 +19886,7 @@ msgstr ""
 msgid "In turn-based challenges, the starting player is chosen at random."
 msgstr "En los desafíos por turnos se sortea quién empieza."
 
-#: lib/game_room_screens.rb:501
+#: lib/game_room_screens.rb:517
 msgid "In-game background"
 msgstr "Fondo durante la partida"
 
@@ -21294,7 +21298,7 @@ msgstr "Cargando el historial de Game Room"
 msgid "Loading Game Room tables"
 msgstr "Cargando las mesas de Game Room"
 
-#: __app.rb:3185 lib/game_room_widget.rb:164 lib/game_room_widget.rb:168 lib/game_room_widget.rb:67
+#: __app.rb:3196 lib/game_room_widget.rb:164 lib/game_room_widget.rb:168 lib/game_room_widget.rb:67
 msgid "Loading Power Games tables"
 msgstr "Cargando las mesas de Power Games"
 
@@ -21342,7 +21346,7 @@ msgstr ""
 msgid "Loading local test tournaments"
 msgstr ""
 
-#: lib/game_room_screens.rb:583
+#: lib/game_room_screens.rb:600
 msgid "Loading notification settings"
 msgstr "Cargando los ajustes de notificaciones"
 
@@ -21404,7 +21408,7 @@ msgstr "Cargando la clasificación de la palabra"
 msgid "Lobby announcements"
 msgstr "Avisos de la sala de espera"
 
-#: lib/game_room_screens.rb:321
+#: lib/game_room_screens.rb:322
 msgid "Lobby messages"
 msgstr "Mensajes de la sala de espera"
 
@@ -21451,11 +21455,11 @@ msgstr ""
 msgid "Local readiness operation in progress. Back discards its presentation, not its durable intent."
 msgstr ""
 
-#: __app.rb:3059 __app.rb:3376 games/krowa_support/client.rb:235
+#: __app.rb:3070 __app.rb:3388 games/krowa_support/client.rb:235
 msgid "Local settings could not be saved."
 msgstr "No se han podido guardar los ajustes locales."
 
-#: __app.rb:3388
+#: __app.rb:3400
 msgid "Local settings saved. New-table notification subscriptions could not be saved."
 msgstr "Se han guardado los ajustes locales, pero no las suscripciones a avisos de nuevas mesas."
 
@@ -22914,7 +22918,7 @@ msgstr "Las mesas nuevas requieren que todos los participantes tengan Game Room 
 msgid "New word: %{word}. Type the whole sequence from the beginning."
 msgstr ""
 
-#: lib/game_room_screens.rb:584
+#: lib/game_room_screens.rb:601
 msgid "New-table notification settings could not be loaded. Reopen Settings to try again. Other settings can still be changed."
 msgstr "No se han podido cargar los ajustes de los avisos de nuevas mesas. Vuelve a abrir Ajustes para intentarlo de nuevo. Puedes seguir cambiando los demás ajustes."
 
@@ -22922,11 +22926,11 @@ msgstr "No se han podido cargar los ajustes de los avisos de nuevas mesas. Vuelv
 msgid "New-table notification subscriptions are unavailable without server table access. You can still change other settings."
 msgstr "Las suscripciones a avisos de nuevas mesas no están disponibles sin acceso a las tablas del servidor. Puedes seguir cambiando los demás ajustes."
 
-#: __app.rb:3378
+#: __app.rb:3390
 msgid "New-table notification subscriptions could not be saved."
 msgstr "No se han podido guardar las suscripciones a los avisos de nuevas mesas."
 
-#: __app.rb:3377
+#: __app.rb:3389
 msgid "New-table notification subscriptions were saved."
 msgstr "Se han guardado las suscripciones a los avisos de nuevas mesas."
 
@@ -23573,7 +23577,7 @@ msgstr "Todavía no se ha colocado ningún barco."
 msgid "No ship you still own fits from %{field}."
 msgstr "Ninguno de los barcos que te quedan cabe a partir de %{field}."
 
-#: lib/game_room_screens.rb:689 lib/game_room_ui.rb:365
+#: lib/game_room_screens.rb:706 lib/game_room_ui.rb:365
 msgid "No shortcuts are available on this screen."
 msgstr "No hay atajos disponibles en esta pantalla."
 
@@ -23609,7 +23613,7 @@ msgstr "Aún no se ha salido a ningún palo."
 msgid "No suit has been led."
 msgstr "Todavía no hay palo de salida."
 
-#: __app.rb:3287
+#: __app.rb:3298
 msgid "No table preset is assigned to this shortcut."
 msgstr "No hay ninguna configuración predefinida de mesa asignada a este atajo."
 
@@ -23679,7 +23683,7 @@ msgctxt "categories"
 msgid "Non-alcoholic drink"
 msgstr "Bebida sin alcohol"
 
-#: __app.rb:3746 lib/game_option_values.rb:105 lib/game_room_screens.rb:528 lib/mania_pisania/client.rb:368
+#: __app.rb:3758 lib/game_option_values.rb:105 lib/game_room_screens.rb:545 lib/mania_pisania/client.rb:368
 msgid "None"
 msgstr "Nadie"
 
@@ -23810,7 +23814,7 @@ msgstr "Nota para el autor"
 msgid "Nothing changes hands until the recipient accepts. Both sides must still afford their payments and own the offered properties. Mortgaged properties and streets in a group with buildings cannot be traded. A bot may decline an apparently fair face-value purchase because the property completes or protects an important group; the printed price is not a promise that the owner will sell."
 msgstr ""
 
-#: lib/game_room_screens.rb:321
+#: lib/game_room_screens.rb:322
 msgid "Notification settings"
 msgstr "Ajustes de notificaciones"
 
@@ -23818,11 +23822,11 @@ msgstr "Ajustes de notificaciones"
 msgid "Notification settings now include a blacklist. Add a user name to hide ordinary invitations from that person, or remove it to see them again. Invitations to tournament matches are not blocked."
 msgstr "Los ajustes de notificaciones incluyen ahora una Lista negra. Añade un nombre de usuario para ocultar las invitaciones normales de esa persona o quítalo para volver a verlas. Las invitaciones a partidas de torneo no se bloquean."
 
-#: lib/game_room_screens.rb:341
+#: lib/game_room_screens.rb:342
 msgid "Notify me about games on public tables"
 msgstr "Notificarme las partidas en mesas públicas"
 
-#: lib/game_room_screens.rb:562
+#: lib/game_room_screens.rb:579
 msgid "Notify me about new tables only from contacts"
 msgstr "Notificarme las nuevas mesas solo si las crean mis contactos"
 
@@ -24264,7 +24268,7 @@ msgstr "Solo el jugador individual puede guardar su progreso privado."
 msgid "Only the table master may change another user's role."
 msgstr "Solo el anfitrión puede cambiar el papel de otra persona."
 
-#: __app.rb:3636
+#: __app.rb:3648
 msgid "Only the table master may start a game."
 msgstr "Solo el anfitrión de la mesa puede iniciar una partida."
 
@@ -24284,7 +24288,7 @@ msgstr ""
 msgid "Only the tricks promised beyond the first six earn contract points. If you make your contract, they are worth:"
 msgstr "Si cumples el contrato, recibes puntos por las bazas prometidas por encima de las seis primeras:"
 
-#: __app.rb:1749 games/krowa_support/leaderboards.rb:332 games/krowa_support/leaderboards.rb:43 lib/darts/rankings/screen.rb:42 lib/game_room_screens.rb:111 lib/game_room_screens.rb:747 lib/game_statistics_screen.rb:18 lib/mania_pisania/client.rb:751 lib/mania_pisania/survival_rankings_screen.rb:31 lib/quiz_contributions/views.rb:144 lib/recordings/ui.rb:242 lib/recordings/ui.rb:45 lib/sports_rankings/screen.rb:59
+#: __app.rb:1749 games/krowa_support/leaderboards.rb:332 games/krowa_support/leaderboards.rb:43 lib/darts/rankings/screen.rb:42 lib/game_room_screens.rb:111 lib/game_room_screens.rb:764 lib/game_statistics_screen.rb:18 lib/mania_pisania/client.rb:751 lib/mania_pisania/survival_rankings_screen.rb:31 lib/quiz_contributions/views.rb:144 lib/recordings/ui.rb:242 lib/recordings/ui.rb:45 lib/sports_rankings/screen.rb:59
 msgid "Open"
 msgstr "Abrir"
 
@@ -24387,7 +24391,7 @@ msgstr "Para abrir las apuestas se necesita una pareja de jotas o una combinaci�
 msgid "Opening the black chests!"
 msgstr "¡Abrimos los cofres negros!"
 
-#: __app.rb:3679
+#: __app.rb:3691
 msgid "Opening the current game"
 msgstr "Abriendo la partida actual"
 
@@ -25596,7 +25600,7 @@ msgstr ""
 msgid "Players: %{count}"
 msgstr ""
 
-#: __app.rb:3747 lib/table_roster_reader.rb:87
+#: __app.rb:3759 lib/table_roster_reader.rb:87
 msgid "Players: %{players}."
 msgstr "Jugadores: %{players}."
 
@@ -26047,7 +26051,7 @@ msgstr "Power Games"
 msgid "Power Games also ends the game automatically on threefold repetition, after 50 moves by each side without a pawn move or capture, and in the insufficient-material positions recognised by the program. You do not have to claim these draws. There is no chess clock or alternative chess variant in the current game."
 msgstr ""
 
-#: lib/game_room_screens.rb:501
+#: lib/game_room_screens.rb:517
 msgid "Power Games background"
 msgstr "Fondo de Power Games"
 
@@ -26327,7 +26331,7 @@ msgstr "Pulsa Enter en la lista de fichas para tirar el dado o elegir uno de los
 msgid "Press Enter on the pawn list to roll. If exactly one pawn can move, it moves automatically. If several pawns can move, the list shows only those choices together with their destinations; use the Arrow keys and Enter to choose."
 msgstr "Pulsa Enter en la lista de fichas para tirar el dado. Si solo puede moverse una ficha, se mueve automáticamente. Si pueden moverse varias fichas, la lista muestra únicamente esas opciones con sus destinos; usa las flechas y Enter para elegir."
 
-#: lib/game_room_screens.rb:661
+#: lib/game_room_screens.rb:678
 msgid "Press Enter to assign."
 msgstr "Pulsa Enter para asignar."
 
@@ -26339,7 +26343,7 @@ msgstr "Pulsa Enter para empezar."
 msgid "Press Enter to bid."
 msgstr "Pulsa Enter para pujar."
 
-#: lib/game_room_screens.rb:661
+#: lib/game_room_screens.rb:678
 msgid "Press Enter to edit."
 msgstr "Pulsa Enter para editar."
 
@@ -26699,7 +26703,7 @@ msgstr "La publicación no se ha confirmado. Consulta Operaciones antes de inten
 msgid "Publication not confirmed. This form cannot send again. Check the operation in the local test hub."
 msgstr ""
 
-#: __app.rb:3155
+#: __app.rb:3166
 msgid "Publication of your saved personal Darts records has been queued."
 msgstr "La publicación de tus récords personales guardados de Dardos se ha puesto en cola."
 
@@ -27784,6 +27788,10 @@ msgstr "¿Eliminar todos tus resultados de las clasificaciones públicas de Dard
 msgid "Remove computer"
 msgstr "Quitar ordenador"
 
+#: __app.rb:3046 lib/game_room_screens.rb:499
+msgid "Remove downloaded game soundtracks"
+msgstr "Eliminar la música descargada para las partidas"
+
 #: lib/darts/settings.rb:43
 msgid "Remove my results from the public Darts rankings"
 msgstr "Eliminar mis resultados de las clasificaciones públicas de Dardos"
@@ -28149,7 +28157,7 @@ msgstr "Resultados"
 msgid "Results — %{phase}"
 msgstr "Resultados — %{phase}"
 
-#: __app.rb:1468 __app.rb:3751
+#: __app.rb:1468 __app.rb:3763
 msgid "Resume game"
 msgstr "Reanudar partida"
 
@@ -29201,7 +29209,7 @@ msgstr "Guarda Rummy al principio de un turno, antes de robar o manipular cartas
 msgid "Save Taboo between turns, after the table master approves the review."
 msgstr "Guarda Tabú entre turnos, después de que el anfitrión de la mesa apruebe la revisión."
 
-#: __app.rb:3988
+#: __app.rb:4000
 msgid "Save changes"
 msgstr "Guardar cambios"
 
@@ -29238,7 +29246,7 @@ msgstr "Guardar conserva el lado seleccionado para futuras partidas; Cancelar ma
 msgid "Save partner"
 msgstr "Guardar compañero"
 
-#: __app.rb:3327
+#: __app.rb:3338
 msgid "Save preset"
 msgstr "Guardar configuración predefinida"
 
@@ -29338,7 +29346,7 @@ msgstr "Solo se puede guardar en Carrera y Torre de palabras."
 msgid "Saving is not supported for this game."
 msgstr "Este juego no permite guardar partidas."
 
-#: __app.rb:3400
+#: __app.rb:3412
 msgid "Saving notification settings"
 msgstr "Guardando los ajustes de notificaciones"
 
@@ -29350,7 +29358,7 @@ msgstr "Guardando la pregunta para informar de un error"
 msgid "Saving replay"
 msgstr "Guardando repetición"
 
-#: __app.rb:4074
+#: __app.rb:4086
 msgid "Saving sound settings"
 msgstr "Guardando los ajustes de sonido"
 
@@ -29358,11 +29366,11 @@ msgstr "Guardando los ajustes de sonido"
 msgid "Saving table history"
 msgstr "Guardando el historial de la mesa"
 
-#: __app.rb:4021
+#: __app.rb:4033
 msgid "Saving table settings"
 msgstr "Guardando los ajustes de la mesa"
 
-#: __app.rb:3851
+#: __app.rb:3863
 msgid "Saving teams"
 msgstr "Guardando equipos"
 
@@ -29454,7 +29462,7 @@ msgstr "Scopone"
 msgid "Scopone: an empty table and larger hands instead of three-card deals"
 msgstr "Scopone: mesa vacía y manos mayores en lugar de repartir de tres en tres"
 
-#: lib/darts/rankings/screen.rb:68 lib/mania_pisania/survival_rankings_screen.rb:48
+#: lib/darts/rankings/screen.rb:68
 msgid "Score"
 msgstr "Puntuación"
 
@@ -29732,11 +29740,11 @@ msgstr "Selecciona al menos una persona."
 msgid "Select at least one word."
 msgstr "Selecciona al menos una palabra."
 
-#: lib/game_room_screens.rb:507
+#: lib/game_room_screens.rb:524
 msgid "Select background audio or MIDI file"
 msgstr "Seleccione audio o MIDI de fondo"
 
-#: lib/game_room_screens.rb:527
+#: lib/game_room_screens.rb:544
 msgid "Select background file: %{file}"
 msgstr "Elegir archivo de fondo: %{file}"
 
@@ -29763,7 +29771,7 @@ msgstr "Seleccionar la siguiente bola objetivo"
 msgid "Select the previous object ball"
 msgstr "Seleccionar la bola objetivo anterior"
 
-#: lib/game_room_screens.rb:632
+#: lib/game_room_screens.rb:649
 msgid "Select this table shortcut for editing"
 msgstr "Seleccionar este atajo de mesa para editarlo"
 
@@ -30049,7 +30057,7 @@ msgstr "Sets necesarios para ganar"
 msgid "Sets: %{own} to %{opponent}."
 msgstr "Sets: %{own} a %{opponent}."
 
-#: __app.rb:280 lib/game_room_screens.rb:322
+#: __app.rb:280 lib/game_room_screens.rb:323
 msgid "Settings"
 msgstr "Ajustes"
 
@@ -30057,11 +30065,11 @@ msgstr "Ajustes"
 msgid "Settings changed. Preview the plan again before accepting."
 msgstr ""
 
-#: __app.rb:3394 lib/participant_menu.rb:297
+#: __app.rb:3406 lib/participant_menu.rb:297
 msgid "Settings saved."
 msgstr "Ajustes guardados."
 
-#: __app.rb:3392
+#: __app.rb:3404
 msgid "Settings saved. Close ELTEN completely and start it again to apply the interface language preferences. Restarting with F12 does not reload Power Games."
 msgstr "Ajustes guardados. Cierra ELTEN por completo y vuelve a abrirlo para aplicar los idiomas de la interfaz. El reinicio con F12 no vuelve a cargar Power Games."
 
@@ -30608,11 +30616,11 @@ msgstr "Al disparar a un pato se oye el disparo en la posición estéreo elegida
 msgid "Short Scopa table descriptions now show the selected variants and score limit; Bouillabaisse shows whether All or nothing is enabled."
 msgstr "Las descripciones breves de las mesas de Scopa muestran ahora las variantes seleccionadas y el límite de puntos; las de Bouillabaisse indican si está activado Todo o nada."
 
-#: __app.rb:3074
+#: __app.rb:3085
 msgid "Short card announcements off."
 msgstr "Anuncios breves de cartas desactivados."
 
-#: __app.rb:3074
+#: __app.rb:3085
 msgid "Short card announcements on."
 msgstr "Anuncios breves de cartas activados."
 
@@ -30667,7 +30675,7 @@ msgstr "Mostrar Power Games en la pantalla principal de ELTEN"
 msgid "Show full or unavailable tables"
 msgstr "Mostrar las mesas llenas o no disponibles"
 
-#: lib/game_room_screens.rb:551
+#: lib/game_room_screens.rb:568
 msgid "Show invitation notifications from"
 msgstr "Mostrar notificaciones de invitaciones de"
 
@@ -31049,7 +31057,7 @@ msgstr ""
 msgid "Sound training is available only at a one-player table."
 msgstr "El entrenamiento de sonido solo está disponible en una mesa de un jugador."
 
-#: lib/game_room_screens.rb:321
+#: lib/game_room_screens.rb:322
 msgid "Sounds"
 msgstr "Sonidos"
 
@@ -31413,7 +31421,7 @@ msgstr "Comenzar desde el punto inicial inferior"
 msgid "Start from the upper opening spot"
 msgstr "Comenzar desde el punto inicial superior"
 
-#: __app.rb:3760 games/krowa_support/presentation.rb:19 lib/game_layout.rb:183
+#: __app.rb:3772 games/krowa_support/presentation.rb:19 lib/game_layout.rb:183
 msgid "Start game"
 msgstr "Iniciar partida"
 
@@ -31523,7 +31531,7 @@ msgstr "El número de fichas iniciales debe estar entre 100 y 100000."
 msgid "Starting dice per player (1-5)"
 msgstr "Dados iniciales por jugador (1–5)"
 
-#: __app.rb:3716
+#: __app.rb:3728
 msgid "Starting game"
 msgstr "Iniciando la partida"
 
@@ -32060,7 +32068,7 @@ msgstr ""
 msgid "Table settings offer two pairs with four players, or teams of two or three with six. Partners take turns between opposing players and share captured cards, scopas and points. Each team counts as one side for every scoring rule."
 msgstr ""
 
-#: lib/game_room_screens.rb:622
+#: lib/game_room_screens.rb:639
 msgid "Table shortcuts"
 msgstr "Atajos de mesas"
 
@@ -32274,7 +32282,7 @@ msgstr "El equipo de %{players} gana el partido."
 msgid "Team %{players} wins the set."
 msgstr "El equipo de %{players} gana el set."
 
-#: __app.rb:3825 games/spades.rb:882
+#: __app.rb:3837 games/spades.rb:882
 msgid "Team %{team}"
 msgstr "Equipo %{team}"
 
@@ -33198,6 +33206,10 @@ msgstr "No se ha podido actualizar el nombre para mostrar en la mesa actual."
 msgid "The diving board bends over the water."
 msgstr "El trampolín se dobla sobre el agua."
 
+#: __app.rb:3052
+msgid "The downloaded game soundtracks could not be removed."
+msgstr "No se pudo eliminar la música descargada para las partidas."
+
 #: lib/tournaments/local_test_hub.rb:223
 msgid "The draft identity, revision or data is invalid. Reopen local tournament drafts."
 msgstr ""
@@ -33470,7 +33482,7 @@ msgstr ""
 msgid "The game announces when someone goes onto the barrel and records it in the history. S reads scores and marks the players currently on the barrel. Shift+S also tells you how many barrel chances they have left."
 msgstr ""
 
-#: __app.rb:3693
+#: __app.rb:3705
 msgid "The game cannot start until these players join the real-time session: %{players}."
 msgstr "La partida no puede empezar hasta que estos jugadores se unan a la sesión en tiempo real: %{players}."
 
@@ -34071,7 +34083,7 @@ msgstr "El tiro inicial debe tocar directamente la roja."
 msgid "The opening shot uses the coloured ball from behind the home line at the left quarter. After hitting an object ball, either pot a ball, send three different object balls to cushions, or send two to cushions and an object ball across the centre line."
 msgstr ""
 
-#: __app.rb:1668 __app.rb:2639 __app.rb:3462 lib/game_room_widget.rb:285 lib/game_screen.rb:1781
+#: __app.rb:1668 __app.rb:2639 __app.rb:3474 lib/game_room_widget.rb:285 lib/game_screen.rb:1781
 msgid "The operation could not be completed. Please try again."
 msgstr "No se ha podido completar la operación. Inténtalo de nuevo."
 
@@ -34383,7 +34395,7 @@ msgstr "Se ha alcanzado el límite de subidas de esta ronda de apuestas."
 msgid "The readiness revision changed. Check status before a new declaration."
 msgstr ""
 
-#: __app.rb:1830 __app.rb:2800 __app.rb:2828 __app.rb:3246
+#: __app.rb:1830 __app.rb:2800 __app.rb:2828 __app.rb:3257
 msgid "The real-time connection to this table could not be established. Please try again."
 msgstr "No se ha podido establecer la conexión en tiempo real con esta mesa. Inténtalo de nuevo."
 
@@ -34712,7 +34724,7 @@ msgstr "El servidor exige la verificación del iniciador oficial, que esta sesi�
 msgid "The server tournament test failed. No local fallback was used. Check Operations before repeating a write."
 msgstr "La operación de prueba del servidor ha fallado. No se ha usado el almacén local como alternativa. Revisa Operaciones antes de repetir la escritura."
 
-#: __app.rb:3574 lib/table_roster_reader.rb:97
+#: __app.rb:3586 lib/table_roster_reader.rb:97
 msgid "The settings of this table are not available."
 msgstr "Los ajustes de esta mesa no están disponibles."
 
@@ -34741,7 +34753,7 @@ msgstr ""
 msgid "The ship does not fit there."
 msgstr "El barco no cabe ahí."
 
-#: __app.rb:3298 lib/game_room_screens.rb:670
+#: __app.rb:3309 lib/game_room_screens.rb:687
 msgid "The shortcut could not be saved. Please try again."
 msgstr "No se ha podido guardar el atajo. Inténtalo de nuevo."
 
@@ -34769,11 +34781,11 @@ msgstr "No existe mano de la banca. Los jugadores se turnan para repartir. Tras 
 msgid "The soft nest looks like a good place for a nap."
 msgstr "El nido mullido invita a una siesta."
 
-#: __app.rb:4083
+#: __app.rb:4095
 msgid "The sound setting could not be saved."
 msgstr "No se pudo guardar el ajuste de sonido."
 
-#: __app.rb:4118 __app.rb:4123
+#: __app.rb:4130 __app.rb:4135
 msgid "The sound volume could not be saved."
 msgstr "No se ha podido guardar el volumen de los sonidos."
 
@@ -34839,7 +34851,7 @@ msgstr ""
 msgid "The table and score use Power Games's normal session; movement uses Communications. During a human match, each player calculates their own flight and return locally. Lost or delayed paddle-position updates alone do not stop the ball. Serves, returns and misses travel separately in order. An actual connection failure pauses the rally; a replacement connection restarts the unfinished point with the confirmed score unchanged. Observers may listen but cannot control a paddle. Unfinished matches cannot currently be saved."
 msgstr ""
 
-#: __app.rb:3855 __app.rb:4006 __app.rb:4025
+#: __app.rb:3867 __app.rb:4018 __app.rb:4037
 msgid "The table changed while you were editing. Open its settings again."
 msgstr "La mesa ha cambiado mientras la editabas. Vuelve a abrir sus ajustes."
 
@@ -35178,7 +35190,7 @@ msgstr ""
 msgid "The upper-section bonus adds 35 points if the six upper rows total at least 63. It is enabled by default. You do not need three of each value separately: a strong result in Sixes can compensate for a weak result in Ones. Switching the bonus off leaves the rows themselves unchanged."
 msgstr ""
 
-#: __app.rb:3687 __app.rb:3843
+#: __app.rb:3699 __app.rb:3855
 msgid "The users at the table changed while teams were being selected. Please start again."
 msgstr "Los usuarios de la mesa han cambiado durante la selección de equipos. Vuelve a empezar."
 
@@ -35424,7 +35436,7 @@ msgstr ""
 msgid "There is a short break before the next serve after an ordinary point, and a five-second break between sets. The game automatically announces the set number and who is serving. You do not need to request these announcements."
 msgstr ""
 
-#: __app.rb:4168
+#: __app.rb:4180
 msgid "There is currently %{current} user at the table."
 msgid_plural "There are currently %{current} users at the table."
 msgstr[0] "Actualmente hay %{current} usuario en la mesa."
@@ -35882,7 +35894,7 @@ msgstr "Esta partida ya ha terminado."
 msgid "This game is not supported by this version of ELTEN Game Room."
 msgstr "Esta versión de ELTEN Game Room no admite este juego."
 
-#: __app.rb:3652 __app.rb:3921 __app.rb:4158
+#: __app.rb:3664 __app.rb:3933 __app.rb:4170
 msgid "This game is not supported by this version of Power Games."
 msgstr "Esta versión de Power Games no admite este juego."
 
@@ -35894,7 +35906,7 @@ msgstr ""
 msgid "This game requires %{minimum} to %{maximum} players per match."
 msgstr ""
 
-#: __app.rb:4164
+#: __app.rb:4176
 msgid "This game requires exactly %{required} players."
 msgstr "Este juego requiere exactamente %{required} jugadores."
 
@@ -35902,7 +35914,7 @@ msgstr "Este juego requiere exactamente %{required} jugadores."
 msgid "This game requires exactly %{required} players. There are currently %{current} users at the table."
 msgstr "Este juego requiere exactamente %{required} jugadores. Actualmente hay %{current} usuarios en la mesa."
 
-#: __app.rb:4166
+#: __app.rb:4178
 msgid "This game requires from %{minimum} to %{maximum} players."
 msgstr "Este juego requiere entre %{minimum} y %{maximum} jugadores."
 
@@ -36087,7 +36099,7 @@ msgstr "Este jugador ya no está en la mesa."
 msgid "This poker deck and exchange setting support at most %{count} players."
 msgstr "Esta baraja y ajuste de cambio admiten como máximo %{count} jugadores."
 
-#: __app.rb:3292
+#: __app.rb:3303
 msgid "This preset needs updating. Check its game and options before creating a table."
 msgstr "Esta configuración predefinida necesita actualizarse. Comprueba el juego y sus opciones antes de crear una mesa."
 
@@ -36169,7 +36181,7 @@ msgstr "Esta casilla no tiene título de propiedad."
 msgid "This table already has a game. A forfeit cannot replace a game in progress or a finished result."
 msgstr "Ya se inició una partida en esta mesa. Una victoria por incomparecencia no puede sustituir una partida en curso ni un resultado guardado."
 
-#: __app.rb:3423 __app.rb:442
+#: __app.rb:3435 __app.rb:442
 msgid "This table announcement has expired or is no longer available."
 msgstr "Este anuncio de mesa ha caducado o ya no está disponible."
 
@@ -36177,11 +36189,11 @@ msgstr "Este anuncio de mesa ha caducado o ya no está disponible."
 msgid "This table has no pockets."
 msgstr "Esta mesa no tiene troneras."
 
-#: __app.rb:1844 __app.rb:2480 __app.rb:2788 __app.rb:2832 __app.rb:2841 __app.rb:3258
+#: __app.rb:1844 __app.rb:2480 __app.rb:2788 __app.rb:2832 __app.rb:2841 __app.rb:3269
 msgid "This table is full."
 msgstr "Esta mesa está llena."
 
-#: __app.rb:1638 __app.rb:1663 __app.rb:1847 __app.rb:2481 __app.rb:2645 __app.rb:2780 __app.rb:2832 __app.rb:2844 __app.rb:3260 __app.rb:3436 __app.rb:563 lib/game_table_background.rb:116 lib/table_roster_reader.rb:56
+#: __app.rb:1638 __app.rb:1663 __app.rb:1847 __app.rb:2481 __app.rb:2645 __app.rb:2780 __app.rb:2832 __app.rb:2844 __app.rb:3271 __app.rb:3448 __app.rb:563 lib/game_table_background.rb:116 lib/table_roster_reader.rb:56
 msgid "This table is no longer available."
 msgstr "Esta mesa ya no está disponible."
 
@@ -36610,7 +36622,7 @@ msgstr ""
 msgid "To use the new game rules, create a table in Game Room 2.0. All players need version 2.0 or later."
 msgstr "Para utilizar las nuevas reglas, crea una mesa en Game Room 2.0. Todos los jugadores necesitan la versión 2.0 o posterior."
 
-#: __app.rb:3644
+#: __app.rb:3656
 msgid "To use the new game rules, create a table in Power Games. All players need version 2.0 or later."
 msgstr "Para utilizar las nuevas reglas, crea una mesa en Power Games. Todos los jugadores necesitan la versión 2.0 o posterior."
 
@@ -36830,7 +36842,7 @@ msgstr "Lista de torneos"
 msgid "Tournament list scope"
 msgstr "Vista de la lista de torneos"
 
-#: __app.rb:3549 __app.rb:3553 lib/tournaments/server_proposal_screen.rb:27
+#: __app.rb:3561 __app.rb:3565 lib/tournaments/server_proposal_screen.rb:27
 msgid "Tournament match"
 msgstr "Partido del torneo"
 
@@ -36970,7 +36982,7 @@ msgstr "Creación de mesa: torneo %{id}"
 msgid "Tournament table link: %{id}"
 msgstr "Vinculación de mesa: torneo %{id}"
 
-#: __app.rb:1012 __app.rb:1075 __app.rb:1092 __app.rb:1425 __app.rb:1552 __app.rb:1716 __app.rb:3704
+#: __app.rb:1012 __app.rb:1075 __app.rb:1092 __app.rb:1425 __app.rb:1552 __app.rb:1716 __app.rb:3716
 msgid "Tournament table operation blocked: %{reason}"
 msgstr "Operación de mesa del torneo bloqueada: %{reason}"
 
@@ -37882,7 +37894,7 @@ msgstr "Actualizando el nombre para mostrar"
 msgid "Updating game"
 msgstr "Actualizando la partida"
 
-#: __app.rb:1710 __app.rb:2088 __app.rb:2359 __app.rb:2368 __app.rb:2379 __app.rb:2509 __app.rb:2558 __app.rb:3830 __app.rb:3839 __app.rb:3985 __app.rb:4002 __app.rb:4044 lib/game_screen.rb:1223 lib/game_screen/input.rb:606
+#: __app.rb:1710 __app.rb:2088 __app.rb:2359 __app.rb:2368 __app.rb:2379 __app.rb:2509 __app.rb:2558 __app.rb:3842 __app.rb:3851 __app.rb:3997 __app.rb:4014 __app.rb:4056 lib/game_screen.rb:1223 lib/game_screen/input.rb:606
 msgid "Updating table"
 msgstr "Actualizando la mesa"
 
@@ -37896,7 +37908,7 @@ msgstr "Sección superior: %{points} de 63."
 msgid "Upper-section bonus: %{points}."
 msgstr "Bonificación de la sección superior: %{points}."
 
-#: lib/game_room_screens.rb:570
+#: lib/game_room_screens.rb:587
 msgid "Use 3D sound (HRTF) to hear other players around the table"
 msgstr "Usar sonido 3D (HRTF) para oír a los demás jugadores alrededor de la mesa"
 
@@ -38116,7 +38128,7 @@ msgstr "Usuarios en la mesa (%{count})"
 msgid "Users at the table. %{name}; %{game}; host: %{owner}; %{count}/%{maximum}"
 msgstr "Usuarios en la mesa. %{name}; %{game}; anfitrión de la mesa: %{owner}; %{count}/%{maximum}"
 
-#: __app.rb:3558
+#: __app.rb:3570
 msgid "Users at the table. %{status}; %{name}; %{game}; host: %{owner}; %{count}/%{maximum}"
 msgstr "Usuarios de la mesa. %{status}; %{name}; %{game}; anfitrión: %{owner}; %{count}/%{maximum}"
 
@@ -39156,7 +39168,7 @@ msgstr ""
 msgid "Wide lily leaves float on the water."
 msgstr "Las anchas hojas de los nenúfares flotan en el agua."
 
-#: lib/game_room_screens.rb:321
+#: lib/game_room_screens.rb:322
 msgid "Widget"
 msgstr "Widget"
 
@@ -39627,7 +39639,7 @@ msgstr "Has respondido incorrectamente."
 msgid "You are already at a table."
 msgstr "Ya estás en una mesa."
 
-#: __app.rb:1528 __app.rb:1542 __app.rb:1840 __app.rb:2847 __app.rb:3255
+#: __app.rb:1528 __app.rb:1542 __app.rb:1840 __app.rb:2847 __app.rb:3266
 msgid "You are already at another table."
 msgstr "Ya estás en otra mesa."
 
@@ -41914,7 +41926,7 @@ msgstr "punto"
 msgid "game finished"
 msgstr "partida terminada"
 
-#: __app.rb:3626
+#: __app.rb:3638
 msgid "game in progress"
 msgstr "partida en curso"
 
@@ -42356,7 +42368,7 @@ msgstr "una línea"
 msgid "one pair"
 msgstr "pareja"
 
-#: __app.rb:3626 games/mexican_train.rb:187
+#: __app.rb:3638 games/mexican_train.rb:187
 msgid "open"
 msgstr "abierto"
 
