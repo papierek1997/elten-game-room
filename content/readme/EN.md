@@ -76,7 +76,7 @@ games, typing practice and games built around listening and quick reactions.
 - Words and knowledge: Cash Auction, Krowa, Typoholism, Countries and cities, Quiz Party,
   Scrabble and Taboo.
 - Audio action games: Billiards, Axel Pong, Audio Ball and Darts.
-- Real-time strategy: SoundRTS. Build a settlement and command your army in a solo campaign or a skirmish at the table.
+- Real-time strategy: SoundRTS. Build a settlement and command your army in a solo campaign or a skirmish at the table. Alt+F10 on the skirmish map opens the battle ending options; surrendering keeps you at the table. The table widget shows whether spectators can view the map; Alt+F11 switches between the full map and a player’s perspective. Active players can use the full map only when playing alone against computers. Workers have a Building submenu under A/Shift+A. F10 → Group building orders restores the flat list if you disable it.
 
 Games use virtual chips only.
 

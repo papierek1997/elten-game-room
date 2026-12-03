@@ -23,6 +23,7 @@ module GameRoomRTS
       elsif action==:unload
         return :transport unless @passengers[ship.id]&.any?
       end
+      cancel_boarding(ship)
       s=rider ? rider.sector : target
       if action==:unload && mobile_transport?(ship) && !loading_ground?(ship,s)
         return :shore unless unloading_destination(ship,s)
@@ -94,10 +95,7 @@ module GameRoomRTS
         notice(ship.seat,:disembarked,s,ship.kind) if cargo.size<initial
         notice(ship.seat,:unload_blocked,s,ship.kind) if !cargo.empty? && mobile_transport?(ship)
       else
-        candidates=rider ? [rider] : @sites[s].each_value.select { |u|
-          u.seat==ship.seat && World::TROOPS[u.kind]&.last==:land && !u.aboard
-        }.sort_by { |u| [boarding_distance(ship,u),u.unit_number,u.id] }
-        candidates.each { |u| board_rider(ship,u) if World::VOLUME.fetch(u.kind)<=room_in(ship) }
+        collect_passengers(ship,s,rider)
       end
     end
   end

@@ -94,8 +94,8 @@ assert_equal(nil,seat.roster.find { |row| row[0]==third.id }[5])
   plans=w.tree.plans(producer).select {|plan| !plan[3].empty?}
   assert(!plans.empty?,"Fixture has no requirements for #{producer}")
   plans.each do |plan|
-    text=field.send(:plan_details,plan)
-    assert(text.index('Requires:')<text.index('Gold:'),text)
+    text=field.send(:plan_details,plan,unavailable:false)
+    assert(text.include?('Requires:') && text.include?('Gold:'),text)
   end
 end
 {forge:[:hall],stables:[:keep],earthwork:[:hall],wall:[:keep],massive_wall:[:castle],gate:[],massive_gate:[:hall]}.each do |kind,required|

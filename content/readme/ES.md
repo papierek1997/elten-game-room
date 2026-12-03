@@ -80,7 +80,7 @@ y los reflejos.
 - Palabras y conocimientos: Subasta por el bote, Krowa, Teclamanía, Países y ciudades, Quiz Party,
   Scrabble y Tabú.
 - Acción con audio: Billar, Axel Pong, Audio Ball y Dardos.
-- Estrategia en tiempo real: SoundRTS. Desarrolla un asentamiento y dirige tu ejército en una campaña individual o en una escaramuza en una mesa.
+- Estrategia en tiempo real: SoundRTS. Desarrolla un asentamiento y dirige tu ejército en una campaña individual o en una escaramuza en una mesa. Alt+F10 en el mapa de la escaramuza abre las opciones para finalizar la batalla; al rendirte permaneces en la mesa. El widget de la mesa indica si los espectadores pueden ver el mapa; Alt+F11 permite elegir entre el mapa completo y la perspectiva de un jugador. Los jugadores activos solo pueden ver el mapa completo si juegan solos contra ordenadores. Los trabajadores tienen un submenú «Construcción» bajo A/Mayús+A. Desactiva «Agrupar órdenes de construcción» en F10 para recuperar la lista desplegada.
 
 Las fichas de los juegos son solo virtuales.
 

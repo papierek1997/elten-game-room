@@ -62,10 +62,12 @@ module GameRoomRTS
         @field.receive_notices(@world.take_events(@listener),tick:@world.tick,audible:!background)
         sounds=@world.take_activity(@listener)
         at=@field.listener_sector if @mix
+        full=@field.respond_to?(:practice_view?) && @field.practice_view?
+        sounds=@world.observe_audio("local-practice-#{@listener}",nil,0,at) if @mix && full
         @mix&.render(sounds,tick:@world.tick,listener:at,audible:!background)
         if @mix.respond_to?(:ambience)
           point=@mix.listener_point if @mix.respond_to?(:listener_point)
-          @mix.ambience(background ? [] : @world.ambient_sources(@listener,at,point),tick:@world.tick,listener:at,audible:!background)
+          @mix.ambience(background ? [] : @world.ambient_sources(@listener,at,point,omniscient:full),tick:@world.tick,listener:at,audible:!background)
         end
       end
       unless @world.outcome.nil?

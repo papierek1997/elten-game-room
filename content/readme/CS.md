@@ -78,7 +78,7 @@ hry, procvičování psaní i hry založené na sluchu a postřehu.
 - Slova a vědomosti: Aukce o peníze, Krowa, Psanománie, Státy a města, Quiz Party,
   Scrabble a Taboo.
 - Zvukové akční hry: Kulečník, Axel Pong, Audio Ball a Šipky.
-- Strategie v reálném čase: SoundRTS. Rozvíjej osadu a vel svému vojsku v kampani nebo v bitvě u stolu.
+- Strategie v reálném čase: SoundRTS. Rozvíjej osadu a vel svému vojsku v kampani nebo v bitvě u stolu. Alt+F10 na mapě bitvy otevře možnosti ukončení; po kapitulaci zůstáváš u stolu. Widget stolu uvádí, zda diváci mohou sledovat mapu; Alt+F11 přepíná mezi celou mapou a pohledem hráče. Aktivní hráč může zobrazit celou mapu jen při hře bez dalších lidských hráčů, proti počítačům. Dělníci mají pod A/Shift+A podnabídku „Stavění“. Vypnutím „Seskupit stavební rozkazy“ v nabídce F10 vrátíš jednotlivé stavby do hlavního seznamu.
 
 Žetony ve hrách jsou pouze virtuální.
 

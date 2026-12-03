@@ -9,14 +9,14 @@ module GameRoomRTS
   # Wire sequences are per destination: another player's private reply
   # must not look like a sequence gap to somebody who never received it.
   class Radio
-    DIALECT = 'pg-rts-private-5'
+    DIALECT = 'pg-rts-private-7'
     MAX_PENDING = 32
     # A crowded sector or eight active factories can exceed the single-event
     # budget. Small replies still use one message; orders are never split or
     # replayed here. Parts belong to a pending, privately addressed reply.
     PART_CHARS = 600
     MAX_PARTS = 48
-    REQUESTS = %w[hello sector landmark roster units factory technology alerts order].freeze
+    REQUESTS = %w[hello sector landmark roster units factory technology alerts order watch].freeze
     REPLY_TIMEOUT = GameRoomRealtime::Operation::TIMEOUT * 3
     attr_reader :ready,:responses,:epoch
     def initialize(channel,match_key:,owner:,viewer:,authority:nil,clock:-> {Process.clock_gettime(Process::CLOCK_MONOTONIC)})

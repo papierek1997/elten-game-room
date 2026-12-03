@@ -18,7 +18,7 @@ w.send(:report_secured_sectors)
 notes=w.take_events(0)
 won=notes.find { |row| row[1]==:sector_secured }
 assert(won,'No report after killing the soldier and capturing the building')
-assert_equal([1,1],won[3])
+assert_equal([[:worker,1],[:mill,1]],won[3])
 10.times { w.send(:report_secured_sectors) }
 assert(w.take_events(0).none? { |row| row[1]==:sector_secured },'The same cleared sector was announced again')
 
@@ -29,7 +29,7 @@ w.send(:kill,lost,killer:0)
 w.send(:reposition,escaped,4)
 w.instance_variable_set(:@tick,w.tick+60)
 w.send(:report_secured_sectors)
-assert_equal([0,1],w.take_events(0).find { |row| row[1]==:sector_secured }[3])
+assert_equal([[:worker,1]],w.take_events(0).find { |row| row[1]==:sector_secured }[3])
 
 # No claim while only shooting from outside the sector, or after losing vision.
 w.send(:kill,mill,cancelled:true)
@@ -59,5 +59,5 @@ assert(!alerts.any?,'A victory was presented as an urgent danger')
 radio=Object.new; def radio.epoch; 'report'; end
 remote=r::RemoteSeat.new(radio)
 remote.send(:apply,:alerts,nil,JSON.parse(JSON.generate({'tick'=>w.tick,'notes'=>[won]})))
-assert_equal([won],remote.take_notices)
+assert_equal(JSON.parse(JSON.generate([won])).map { |row| row[1]=row[1].to_sym;row },remote.take_notices)
 puts 'Sector reports: captured/destroyed counts, survivors, escapes, fog, presence, no duplicates and wire round-trip passed.'

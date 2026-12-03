@@ -6,6 +6,7 @@ require_relative '../table_control'
 require_relative 'match'
 require_relative 'scenarios'
 require_relative 'commander'
+require_relative 'practice_view'
 
 module GameRoomRTS
   # Keep semantic orders, never 4 world positions per second per unit. The
@@ -13,11 +14,16 @@ module GameRoomRTS
   # the owner reported by LiveSessions before seeing even its first byte.
   class HostedMatch
     LIMIT=2*1024*1024
+    # Versions 5/6 retain human orders; deterministic computer decisions are
+    # regenerated and checked against a streaming SHA-256 digest. The same
+    # memory, wire and replay-clock limits still apply. Version 6 uses the
+    # revised development planner; version 5 keeps its original decisions.
     MAX_ORDERS=16_384
     MAX_TICKS=345_600
     CHUNK=480
     class Invalid < StandardError; end
     class ControlledSeat < Seat
+      include LocalPracticeView
       def initialize(match,seat,login)
         super(match.world,seat)
         @authority,@login=match,login
@@ -30,7 +36,7 @@ module GameRoomRTS
     end
 
     attr_reader :world,:mode
-    def initialize(match_id:,layout:,seed:,accounts:,owner:,teams:nil,bots:{})
+    def initialize(match_id:,layout:,seed:,accounts:,owner:,teams:nil,bots:{},spectators:false)
       raise Invalid,'invalid match identifier' unless match_id.is_a?(String) && match_id.bytesize.between?(1,96)
       raise Invalid,'invalid table roster' unless accounts.is_a?(Array) && accounts.size.between?(1,GameRoomTableControl::MAX_SEATS)
       @names=accounts.map { |n| n.dup.freeze }.freeze
@@ -38,12 +44,17 @@ module GameRoomRTS
       raise Invalid,'invalid computer seats' unless bots.all? { |seat,level| seat.is_a?(Integer) &&
         seat.between?(0,@names.length-1) && Commander::INTERVAL.key?(level) }
       @params=[match_id.dup.freeze,layout.to_s,seed,@names.map(&:downcase),teams&.dup&.freeze,
-        bots.sort.map { |s,d| [s,d.to_s] }].freeze
+        bots.sort.map { |s,d| [s,d.to_s] }]
+      @params<<true if spectators==true
+      @params.freeze
       @world=World.new(**Scenarios.skirmish(layout,@names.size,seed:seed),teams:teams)
-      @game=Match.new(@world,@names)
+      humans=(0...@names.size).to_a-bots.keys
+      @game=Match.new(@world,@names,spectators:spectators,practice:humans.one? && !bots.empty? ? humans.first : nil)
       @seats=@names.map(&:downcase).each_with_index.to_h
       raise Invalid,'missing authority' if @owner.strip.empty?
       @mode,@history,@bytes=:running,[],0
+      @journal_version=6
+      @computer_digest=Digest::SHA256.new
       @commanders=bots.sort.to_h { |s,level| [s,Commander.new(seat(s),difficulty:level,seed:seed+s)] }
     end
     def seat(index); ControlledSeat.new(self,index,@names.fetch(index)); end
@@ -54,6 +65,7 @@ module GameRoomRTS
     end
     def view(...); @game.view(...); end
     def sound_frame(...); @game.sound_frame(...); end
+    def practice_allowed?(...); @game.practice_allowed?(...); end
     def step
       return unless @mode==:running
       @commanders.each_value(&:update)
@@ -71,13 +83,17 @@ module GameRoomRTS
       before=@world.summary(seat)[:sequence]
       result=@game.receive(sender,body)
       if @history && @world.summary(seat)[:sequence]>before
+        row=JSON.generate([@world.tick,seat,body,result.last])
+        if @journal_version>=5 && @commanders.key?(seat)
+          @computer_digest.update(row).update("\n")
+          return result
+        end
         if @replaying_computers
           unless @rows[@cursor]==[@world.tick,seat,body,result.last]
             raise Invalid,'computer order replay mismatch'
           end
           @cursor+=1
         end
-        row=JSON.generate([@world.tick,seat,body,result.last])
         @bytes+=row.bytesize+1
         if @bytes>LIMIT-2048 || @history.size>=MAX_ORDERS
           @history=nil # never silently migrate a truncated history
@@ -107,7 +123,9 @@ module GameRoomRTS
     def transfer(recipient:,confirmed_owner:)
       raise Invalid,'not the confirmed successor' unless @mode==:holding && recipient.is_a?(String) &&
         recipient.casecmp?(@successor) && recipient.casecmp?(confirmed_owner)
-      header=JSON.generate([4,@params,@world.tick])
+      head=[@journal_version,@params,@world.tick]
+      head<<@computer_digest.hexdigest if @journal_version>=5
+      header=JSON.generate(head)
       bytes="["+header+",["+@history.join(',')+"]]"
       raise Invalid,'transfer too large' if bytes.bytesize>LIMIT
       @offered_digest=Digest::SHA256.hexdigest(bytes)
@@ -195,9 +213,10 @@ module GameRoomRTS
           ensure
             @replaying_computers=false
           end
-          raise Invalid,'missing computer order' if @rows[@cursor]&.first==world.tick
+          raise Invalid,'missing computer order' if @journal_version==4 && @rows[@cursor]&.first==world.tick
           world.step
         elsif !row && world.tick==@end_tick
+          raise Invalid,'computer order replay mismatch' if @journal_version>=5 && @computer_digest.hexdigest!=@expected_computer_digest
           @rows=nil
           @names.each_index { |s| world.take_activity(s);world.take_events(s) }
           @mode=:running
@@ -213,8 +232,12 @@ module GameRoomRTS
       doc=JSON.parse(bytes,max_nesting:12)
       raise Invalid,'invalid journal' unless doc.is_a?(Array) && doc.size==2
       head,rows=doc
-      raise Invalid,'different match' unless head.is_a?(Array) && head.size==3 && head.first==4 && head[1]==@params &&
+      valid_header=head.is_a?(Array) && (head.first==4 && head.size==3 || [5,6].include?(head.first) && head.size==4 && head[3].is_a?(String) && /\A[a-f0-9]{64}\z/.match?(head[3]))
+      raise Invalid,'different match' unless valid_header && head[1]==@params &&
         head[2].is_a?(Integer) && head[2].between?(0,MAX_TICKS) && rows.is_a?(Array) && rows.size<=MAX_ORDERS
+      @journal_version=head.first
+      @commanders=@params[5].to_h { |seat,level| [seat,Commander.new(self.seat(seat),difficulty:level.to_sym,seed:@params[2]+seat,strategy:@journal_version>=6 ? 2 : 1)] }
+      @expected_computer_digest=head[3]
       prior=-1
       seq=Array.new(@names.size,0)
       rows.each do |row|
@@ -223,6 +246,7 @@ module GameRoomRTS
         raise Invalid,'bad row' unless at.is_a?(Integer) && at.between?(prior,head[2]) && at>=0 &&
           seat.is_a?(Integer) && seat.between?(0,@names.size-1) && body.is_a?(Hash) &&
           body['n']==seq[seat]+1 && body['n'].is_a?(Integer) && result.is_a?(String) && result.bytesize<32
+        raise Invalid,'computer row in compact journal' if @journal_version>=5 && @commanders.key?(seat)
         prior=at
         seq[seat]+=1
       end

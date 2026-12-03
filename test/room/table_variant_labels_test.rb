@@ -27,6 +27,7 @@ examples = {
   'spades' => [{'quicksand'=>true,'team_size'=>2,'score_limit'=>300}, 'Quicksand, 300 punktów'],
   'uno' => [{'score_limit'=>500}, '500 punktów']
 }
+examples['sound_rts']=[{'spectator_view'=>true},'z podglądem']
 examples.each_with_index do |(id, (options, expected)), index|
   game = EltenGameRoom::GAME_REGISTRY.build(id)
   row = {'__id'=>index+10,'owner'=>'Bob','game'=>id,'game_options'=>JSON.generate(options)}
@@ -45,6 +46,11 @@ examples.each_with_index do |(id, (options, expected)), index|
     assert([fields[:title],fields[:body]].join(' ').include?(expected), "Notification variant differs: #{fields}")
   end
 end
+game=EltenGameRoom::GAME_REGISTRY.build('sound_rts')
+assert(game.table_creation_options['spectator_view']==false,'New tables unexpectedly expose their map')
+row={'owner'=>'Bob','game'=>'sound_rts','game_options'=>JSON.generate({'spectator_view'=>false})}
+label=app.send(:widget_table_label,WidgetSnapshot.new(table:row,members:['Bob']))
+assert(label.end_with?('bez podglądu'),"Widget omitted disabled view: #{label}")
 technical_name = 'Alice — Bob / 1 [c9ae9b6f4805]'
 invitation_metadata = {
   'game'=>'uno', 'sender'=>'Żaneta', 'table_name'=>technical_name,

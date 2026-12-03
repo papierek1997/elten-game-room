@@ -154,6 +154,7 @@ ship=big.send(:lent_unit,1,:air_transport,224)
 old_point=joining.owned_point(27)
 assert(!old_point.nil?)
 assert_equal(:ok,big.command(1,2,:load,[ship.id],27))
+500.times { big.step; break if big.roster(1).find { |r| r[0]==27 }[5]&.first==:aboard }
 70.times { break if joining.instance_variable_get(:@after)>=33;private_lane.tick;joining.refresh;now+=0.1 }
 assert(joining.instance_variable_get(:@after)>=33)
 assert_equal(old_point,joining.owned_point(27))

@@ -28,6 +28,7 @@ module GameRoomRTS
     # A hidden tile must not become a source of live map intelligence.
     # Peeking ahead never changes the remote seat's network subscription.
     def pan_steps(dx,dy,n)
+      return n if practice_view?
       x,y=@view.sector%@seat.width,@view.sector/@seat.width
       view=@view.inspect_sector
       fly=@view.selection.any? { |r| World::TROOPS[r[1]]&.last==:air }

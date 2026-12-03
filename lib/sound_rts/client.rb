@@ -3,6 +3,7 @@ require 'digest'
 require_relative 'table_battle'
 require_relative 'table_handoff'
 require_relative 'playfield'
+require_relative 'spectator_field'
 require_relative 'results'
 require_relative 'field_recording'
 require_relative '../game_room_ui'
@@ -16,6 +17,7 @@ module GameRoomRTS
     attr_reader :battle,:recording
     def initialize(program,game,clock: -> { Process.clock_gettime(Process::CLOCK_MONOTONIC) },channel_factory:nil)
       @program,@game,@clock,@channel_factory=program,game,clock,channel_factory
+      @presentation=PresentationSettings.new(program)
       @boot=Random.urandom(8).unpack1('H*')
     end
     def bind_screen(session_id:,table_id:,owner:,viewer:,members:)
@@ -102,10 +104,10 @@ module GameRoomRTS
       begin
         authority=restored || (HostedMatch.new(**config,owner:@viewer) if @owner.casecmp?(@viewer))
         @battle=TableBattle.new(program:@program,match_key:lane,owner:@owner,viewer:@viewer,accounts:replay.players,
-          layout:config[:layout],seed:config[:seed],teams:config[:teams],bots:config[:bots],clock:@clock,members:@members,
+          layout:config[:layout],seed:config[:seed],teams:config[:teams],bots:config[:bots],spectators:config[:spectators],clock:@clock,members:@members,
           speed:replay.state.fetch(:options).fetch('speed',1),
           authority:authority,bank:bank,channel:channel,make_field:method(:make_field),on_field:method(:install_field),
-          on_spectator:-> { @control=readout(_('Observing the battle.')); @refresh=true },
+          on_spectator:-> { @control=readout(_('Waiting for the next battle. Map viewing is disabled at this table.')); @refresh=true },
           on_result:->(_side){ capture_result },publish_result:->(side){ w=@battle.authority.world; @result=JSON.generate([side.to_s,(0...w.seats).map { |i| w.summary(i)[:score] },w.victory_surrenders]) })
         @playing_generation=generation
         @ever_started=true if authority
@@ -180,7 +182,7 @@ module GameRoomRTS
       bots={}
       replay.players.each_with_index { |who,i| bots[i]=@game.bot_difficulty(options,who).to_sym if GameRoomParticipants.bot?(who) }
       {match_id:@match,layout:options.fetch('map').to_sym,accounts:replay.players,bots:bots,
-       teams:@game.team_assignment(options,players:replay.players)&.seats,
+       teams:@game.team_assignment(options,players:replay.players)&.seats,spectators:options['spectator_view']==true,
        seed:Digest::SHA256.hexdigest(@match+replay.state[:boot])[0,8].to_i(16)&0x7fff_ffff}
     end
     def channel_for(lane,owner,members)
@@ -238,10 +240,11 @@ module GameRoomRTS
       EditBox.new(_('Battle map'),type:EditBox::Flags::ReadOnly,text:text,quiet:true)
     end
     def make_field(seat,mix)
-      Playfield.new(seat,announce:->(line){ @recording&.field('voice','text'=>line); speak(line) },
+      field=seat.respond_to?(:spectating?) && seat.spectating? ? SpectatorField : Playfield
+      field.new(seat,announce:->(line){ @recording&.field('voice','text'=>line); speak(line) },
         choose:->(title,labels){ GameRoomUI.choose_index(title,labels,program:@program,index:0) },
         objective:-> { _('Defeat the other armies and destroy their settlements.') },
-        confirm:->(line){ confirm(line.dup) },soundscape:mix,skirmish:true,
+        confirm:->(line){ confirm(line.dup) },soundscape:mix,skirmish:true,presentation:@presentation,
         participant_name:->(side){ name=@participants&.[](side) if side.is_a?(Integer) && side>=0; GameRoomParticipants.display_name(name) if name })
     end
     def stop_battle

@@ -6,19 +6,25 @@ include GameRoomTest::Assertions
 GameRoomLanguageRuntime.load_host(EltenTestHost.root)
 catalogs=%w[pl cs es ru].to_h { |code| [code,File.binread(File.join(GameRoomLanguageRuntime::ROOT,"locale/#{code.upcase}.mo"))] }
 expected={
-  'en'=>['1 archer','3 archers','5 archers','Disembark at the vehicle','Deliver and return B2','B2 secured. Neutralized: 2 buildings and 1 unit.'],
-  'pl'=>['1 łucznik','3 łuczników','5 łuczników','Desant w miejscu pojazdu','Dostarcz i wróć B2','B2 zdobyte. Zneutralizowano 2 budynki i 1 jednostkę.'],
-  'cs'=>['1 lučištník','3 lučištníci','5 lučištníků','Vysadit u vozidla','Dopravit a vrátit se B2','B2 dobyto. Zneškodněné cíle: 2 budovy a 1 jednotka.'],
-  'es'=>['1 arquero','3 arqueros','5 arqueros','Desembarcar donde está el vehículo','Transportar y regresar de B2','B2 conquistado. Objetivos neutralizados: 2 edificios y 1 unidad.'],
-  'ru'=>['1 лучник','3 лучника','5 лучников','Высадить у транспорта','Доставить в B2 и вернуться','B2 захвачен. Нейтрализовано: 2 здания и 1 единица.']}
+  'en'=>['1 archer','3 archers','5 archers','Disembark at the vehicle','Deliver and return B2','B2 secured. Total neutralized: 2 archers, 1 mage.'],
+  'pl'=>['1 łucznik','3 łuczników','5 łuczników','Desant w miejscu pojazdu','Dostarcz i wróć B2','B2 zdobyte. Łącznie zneutralizowano: 2 łuczników, 1 mag.'],
+  'cs'=>['1 lučištník','3 lučištníci','5 lučištníků','Vysadit u vozidla','Dopravit a vrátit se B2','B2 dobyto. Celkem zneškodněno: 2 lučištníci, 1 mág.'],
+  'es'=>['1 arquero','3 arqueros','5 arqueros','Desembarcar donde está el vehículo','Transportar y regresar de B2','B2 conquistado. Total de objetivos neutralizados: 2 arqueros, 1 mago.'],
+  'ru'=>['1 лучник','3 лучника','5 лучников','Высадить у транспорта','Доставить в B2 и вернуться','B2 захвачен. Всего нейтрализовано: 2 лучника, 1 маг.']}
 crew_labels={'en'=>'Firing-position crew','pl'=>'Obsada stanowisk','cs'=>'Obsazení střeleckých pozic',
   'es'=>'Ocupantes de los puestos de tiro','ru'=>'Расстановка стрелков'}
 sector_words={
-  'en'=>['B2 defended. Neutralized: 2 buildings and 1 unit.','B2 under repeated attack.'],
-  'pl'=>['B2 obronione. Zneutralizowano 2 budynki i 1 jednostkę.','B2 nękane ciągłymi atakami.'],
-  'cs'=>['B2 ubráněno. Zneškodněné cíle: 2 budovy a 1 jednotka.','B2 pod opakovanými útoky.'],
-  'es'=>['B2 defendido. Objetivos neutralizados: 2 edificios y 1 unidad.','B2 sufre ataques repetidos.'],
-  'ru'=>['B2 отбит. Нейтрализовано: 2 здания и 1 единица.','B2 подвергается повторным атакам.']}
+  'en'=>['B2 defended. Total neutralized: 2 archers, 1 mage.','B2 under repeated attack.'],
+  'pl'=>['B2 obronione. Łącznie zneutralizowano: 2 łuczników, 1 mag.','B2 nękane ciągłymi atakami.'],
+  'cs'=>['B2 ubráněno. Celkem zneškodněno: 2 lučištníci, 1 mág.','B2 pod opakovanými útoky.'],
+  'es'=>['B2 defendido. Total de objetivos neutralizados: 2 arqueros, 1 mago.','B2 sufre ataques repetidos.'],
+  'ru'=>['B2 отбит. Всего нейтрализовано: 2 лучника, 1 маг.','B2 подвергается повторным атакам.']}
+progress_words={
+  'en'=>'Fighting at B2: 11 more units defeated.',
+  'pl'=>'Trwają walki na B2: pokonano 11 kolejnych jednostek.',
+  'cs'=>'Boje na B2 pokračují: poraženo 11 dalších jednotek.',
+  'es'=>'Continúan los combates en B2: 11 unidades más derrotadas.',
+  'ru'=>'Бои на B2 продолжаются: побеждено ещё 11 единиц.'}
 GameRoomLanguageRuntime.protect_host do
   expected.each do |language,words|
     runtime=GameRoomLanguageRuntime::Runtime.new(settings:{'interface_language'=>language},catalogs:catalogs).start
@@ -31,10 +37,16 @@ GameRoomLanguageRuntime.protect_host do
     field.instance_variable_set(:@seat,Struct.new(:width).new(10))
     assert_equal(words[3],field.send(:action_label,[:unload_here,nil,[1]]))
     assert_equal(crew_labels.fetch(language),field.send(:action_label,[:deck_crew,nil,[1]]))
+    building_names={'en'=>'Building','pl'=>'Budowanie','cs'=>'Stavění','es'=>'Construcción','ru'=>'Строительство'}
+    assert_equal(building_names.fetch(language),field.send(:action_label,[:building_menu,nil,[1]]))
+    partial={'en'=>'Order partially carried out.','pl'=>'Rozkaz wykonany częściowo.',
+      'cs'=>'Rozkaz byl splněn částečně.','es'=>'Orden cumplida parcialmente.','ru'=>'Приказ выполнен частично.'}
+    assert(field.send(:alert_text,[0,:posts_full,0,['gate',1,true],1]).start_with?(partial.fetch(language)),language)
     assert_equal(words[4],field.send(:action_label,[:deliver,11,[1]]))
-    secured=field.send(:secured_sector_text,'B2',[2,1])
+    assert_equal(progress_words.fetch(language),field.send(:alert_text,[0,:sector_progress,11,[[:archer,11]],1]))
+    secured=field.send(:secured_sector_text,'B2',[[:archer,2],[:mage,1]])
     assert_equal(words[5],secured)
-    assert_equal(sector_words.fetch(language)[0],field.send(:secured_sector_text,'B2',[2,1],defended:true))
+    assert_equal(sector_words.fetch(language)[0],field.send(:secured_sector_text,'B2',[[:archer,2],[:mage,1]],defended:true))
     assert_equal(sector_words.fetch(language)[1],field.send(:alert_text,[0,:sector_harassed,11,nil,1]))
     assert(secured.encoding==Encoding::UTF_8 && secured.valid_encoding?,'Binary loading damaged speech encoding')
   end

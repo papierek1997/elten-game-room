@@ -78,7 +78,7 @@ Power Games zawiera 58 gier: od karcianek i planszówek po zabawy słowne,
 - Pozostałe gry losowe: Bingo i Ruletka.
 - Słowa i wiedza: Awantura o kasę, Krowa, Mania pisania, Państwa-miasta, Quiz, Scrabble i Taboo.
 - Gry zręcznościowe audio: Bilard, Axel Pong, Audio Ball i Darts.
-- Strategia czasu rzeczywistego: SoundRTS. Rozwijaj osadę i dowódź armią w kampanii lub w potyczce przy stole.
+- Strategia czasu rzeczywistego: SoundRTS. Rozwijaj osadę i dowódź armią w kampanii lub w potyczce przy stole. Alt+F10 na mapie potyczki otwiera opcje zakończenia partii; po kapitulacji pozostajesz przy stole. Widget stołu podaje „z podglądem” albo „bez podglądu”; Alt+F11 przełącza obserwatora między całą mapą a perspektywą gracza. Aktywny gracz może włączyć całą mapę tylko w partii bez innych ludzkich graczy, przeciw komputerom. Robotnik ma pod A/Shift+A submenu „Budowanie”. Wyłączenie „Grupuj rozkazy budowania” w menu F10 przywraca rozwiniętą listę.
 
 Żetony używane w grach są wyłącznie wirtualne.
 

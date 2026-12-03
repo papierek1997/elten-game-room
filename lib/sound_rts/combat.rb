@@ -171,6 +171,7 @@ module GameRoomRTS
       lists={}; solutions={}; harm=Hash.new(0); dealers={}; approaches=[]; splashes={}; weight={}; attacks=Hash.new(0); outgoing=Hash.new(0)
       @entities.each_value do |u|
         weapon=@weapons[u.kind]
+        next if u.order&.first==:board_wait
         next unless weapon && !u.unfinished && !@upgrades.key?(u.id) && !@refits.dig(u.id,:active) && !@panic.key?(u.id) && @tick>=u.attack_at
         # A forced non-combat assignment takes precedence over opportunistic
         # fighting. Explicit attack and hold orders still need their weapons.

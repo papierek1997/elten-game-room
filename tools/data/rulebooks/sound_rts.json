@@ -17,8 +17,8 @@
           "pl": "Ratusz, farma i inne pobliskie budynki mają charakterystyczne odgłosy. Gdy przesuwasz kursor, usłyszysz, po której stronie płynie rzeka. Odgłosy nie zdradzają pozycji niewidocznego przeciwnika."
         },
         {
-          "en": "To withdraw from a skirmish, choose Surrender in the battle map menu. Only your own army leaves; your allies can keep playing.",
-          "pl": "Aby poddać potyczkę, wybierz „Poddaj się” w menu pola bitwy. Wycofasz tylko własne wojsko; sojusznicy mogą grać dalej."
+          "en": "Press Alt+F10 on the map to open End battle, then choose Surrender and confirm. Every player can withdraw their own army and stay at the table to watch the remaining battle. Continue playing or Escape returns to the map without surrendering.",
+          "pl": "Na mapie naciśnij Alt+F10, aby otworzyć „Zakończenie partii”, następnie wybierz „Poddaj się” i potwierdź. Każdy gracz może wycofać własną armię i pozostać przy stole, by obserwować dalszą walkę. „Kontynuuj grę” lub Escape wraca do mapy bez kapitulacji."
         },
         {
           "en": "An attack warning names the sector: Ranged attack for ranged weapons, Melee for close combat, or Attack when both occur together. Warnings from different sectors are spaced out, with game sounds briefly quieter while a warning is spoken.",
@@ -102,6 +102,14 @@
         {
           "en": "In a team skirmish the host can set unequal sides, for example two against one. After the battle, review each army’s losses and production. To save a replay, switch to the table with F4 and press Ctrl+Shift+S. In a solo campaign you can also save a mission to resume it later. F9 repeats the objective; victory unlocks the next mission.",
           "pl": "W potyczce drużynowej gospodarz może ustawić nierówne siły, np. dwóch na jednego. Po bitwie sprawdzisz straty i produkcję każdej armii. Żeby zapisać powtórkę, przejdź do stołu klawiszem F4 i naciśnij Ctrl+Shift+S. W kampanii jednoosobowej możesz też zachować misję, żeby później ją dokończyć. F9 przypomina cel; zwycięstwo odblokowuje kolejną misję."
+        },
+        {
+          "en": "The Spectator view setting decides what newcomers can see during a skirmish. Without viewing is the default: they can chat and wait for the next battle. With viewing opens the full map without giving them an army. As an observer, press Alt+F11 to choose Full map or a player’s name; that player’s perspective follows their visibility limits. The table widget shows With viewing or Without viewing before you join.",
+          "pl": "Ustawienie „Podgląd obserwatora” określa, co zobaczy osoba dołączająca w trakcie potyczki. Domyślne „bez podglądu” pozwala korzystać z czatu i czekać na następną partię. „Z podglądem” otwiera całą mapę bez przydzielania armii. Jako obserwator naciśnij Alt+F11 i wybierz „Cała mapa” albo nazwę gracza; w jego perspektywie obowiązują jego ograniczenia widoczności. Widget stołu podaje „z podglądem” lub „bez podglądu” przed dołączeniem."
+        },
+        {
+          "en": "When you are the only human player and all other armies are computer-controlled, Alt+F11 also lets you switch your active army’s map between Player view and Full map. This training aid leaves the computers’ knowledge and normal command requirements unchanged. It is unavailable to active players in a match with another human player, including a human ally, regardless of the spectator setting.",
+          "pl": "Gdy jesteś jedynym ludzkim graczem, a pozostałymi armiami sterują komputery, Alt+F11 pozwala przełączać mapę między „Widok gracza” a „Cała mapa” także podczas dowodzenia własną armią. Ten podgląd treningowy nie zmienia wiedzy komputerów ani zwykłych wymagań rozkazów. W partii z drugim ludzkim graczem, również sojusznikiem, aktywni gracze nie mają tej opcji, niezależnie od ustawienia podglądu dla obserwatorów."
         }
       ]
     },
@@ -375,6 +383,10 @@
           "pl": "F10 / Ctrl+C: Otwórz menu pola bitwy."
         },
         {
+          "en": "Alt+F10: Open battle ending options.",
+          "pl": "Alt+F10: Otwórz opcje zakończenia partii."
+        },
+        {
           "en": "Ctrl: Examine the indicated object or sector.",
           "pl": "Ctrl: Opisz wskazany obiekt lub sektor."
         },
@@ -457,6 +469,7 @@
     "mode": "settings",
     "map": "settings",
     "team_size": "settings",
-    "speed": "settings"
+    "speed": "settings",
+    "spectator_view": "settings"
   }
 }

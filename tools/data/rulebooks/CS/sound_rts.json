@@ -14,7 +14,7 @@
           "cs": "Radnici, farmu a další blízké budovy poznáš po zvuku. Při přesunu kurzoru uslyšíš, na které straně je řeka. Zvuky neprozradí neviditelného nepřítele."
         },
         {
-          "cs": "Chceš-li se vzdát, vyber v nabídce bojiště možnost Vzdát se. Stáhne se jen tvá armáda, spojenci mohou hrát dál."
+          "cs": "Na mapě stiskni Alt+F10, otevři „Ukončení bitvy“, zvol „Vzdát se“ a potvrď. Každý hráč může stáhnout svou armádu a zůstat u stolu, aby sledoval další boj. Volba „Pokračovat ve hře“ nebo Escape tě vrátí na mapu bez kapitulace."
         },
         {
           "cs": "Varování označí sektor: střelba znamená útok na dálku, boj zblízka kontaktní boj a útok oba druhy současně. Varování z různých sektorů se čtou s odstupem a zvuky hry se během hlášení na chvíli ztlumí."
@@ -24,6 +24,9 @@
         },
         {
           "cs": "Když je tvá armáda vyřazena, uslyšíš oznámení o porážce. Najdeš ho také v kanálech Vše, Boj a Varování. Ostatní velitelé bojují dál. Ve vyřazovací potyčce můžeš po vyřazení celého svého týmu sledovat zbývající bitvu, ale nemůžeš ovládat její vojska. Dokud některý spojenec hraje, zůstává ti pouze výhled tvého týmu. Konečný výsledek se zobrazí po skončení celé bitvy."
+        },
+        {
+          "cs": "Uloženou misi lze obnovit pouze s kompatibilní verzí pravidel hry. Nekompatibilní uložená hra se nenačte; dokončené etapy kampaně zůstávají odemčené. Hráči u stejného stolu musí používat kompatibilní verze hry."
         }
       ]
     },
@@ -38,6 +41,9 @@
         },
         {
           "cs": "Vyber jednoho nebo více dělníků, budovu a volné stavební místo. Dělníci staví společně na jednom místě. Loděnice potřebuje břeh, zemní val nebo brána průchod. Při zrušení stavby dostaneš zpět vynaložené suroviny. Farma poskytuje osm jednotek zásobování, radnice jednu. Radnice také léčí živé jednotky v okolí."
+        },
+        {
+          "cs": "Vyber dělníky, klávesami A nebo Shift+A najdi „Stavění“ a stiskni Enter. V seznamu můžeš hledat budovy podle prvních písmen názvu. Enter vydá rozkaz, Escape se vrátí na mapu a přečte vybrané jednotky. Seskupování je ve výchozím stavu zapnuté. Chceš-li mít jednotlivé stavby znovu přímo pod A/Shift+A, otevři nabídku bitvy klávesou F10 a vypni „Seskupit stavební rozkazy“. Tato osobní volba se uloží a platí i v kampani."
         }
       ]
     },
@@ -67,6 +73,12 @@
         },
         {
           "cs": "U nedostupné stavby, náboru, výzkumu nebo vylepšení popis rozkazu uvádí nejprve požadované budovy a výzkum, potom cenu v surovinách."
+        },
+        {
+          "cs": "Klávesou W procházíš budovy a slyšíš všechny objednané výzkumy v pořadí provedení. V přečte zdraví výběru a součet aktuální a maximální many včetně cestujících ve vybraných transportech. Na konci zazní počet cestujících. Součet neznamená, že každý kouzelník má dost many na kouzlo. U jedné vylepšované budovy V zaokrouhluje postup dolů po 10 %. Rozkaz kouzla uvádí manu potřebnou na jedno seslání. Kouzelník jdoucí na dosah hlásí v popisu činnosti kouzlo a cílové pole."
+        },
+        {
+          "cs": "V také přečte název a postup právě prováděného výzkumu ve vybrané budově, zaokrouhlený dolů po 10 %. Pozastavený výzkum si zachová dosažené procento i během výcviku jednotky."
         }
       ]
     },
@@ -84,6 +96,12 @@
         },
         {
           "cs": "V týmové bitvě může hostitel sestavit různě velké týmy, třeba dva proti jednomu. Po bitvě si můžeš prohlédnout ztráty i výrobu každé armády. Chceš-li uložit záznam, přepni klávesou F4 ke stolu a stiskni Ctrl+Shift+S. V kampani lze uložit i rozehranou misi. F9 připomene cíl; vítězstvím se odemkne další mise."
+        },
+        {
+          "cs": "Nastavení „Pohled diváka“ určuje, co uvidí ten, kdo se připojí během potyčky. Výchozí volba „bez sledování“ umožňuje chatovat a čekat na další bitvu. Volba „se sledováním“ otevře celou mapu, ale nepřidělí armádu. Jako divák stiskni Alt+F11 a vyber „Celá mapa“ nebo jméno hráče; při pohledu hráče uvidíš jen to, co vidí on. Widget stolu uvádí „se sledováním“ nebo „bez sledování“ ještě před připojením."
+        },
+        {
+          "cs": "Pokud jsi jediný lidský hráč a ostatní armády řídí počítače, Alt+F11 umožňuje přepínat mezi „Pohled hráče“ a „Celá mapa“ i při velení vlastní armádě. Tato tréninková pomůcka nemění znalosti počítačů ani běžné podmínky rozkazů. V partii s dalším lidským hráčem, i spojencem, aktivní hráči tuto možnost nemají bez ohledu na nastavení pro diváky."
         }
       ]
     },
@@ -109,7 +127,7 @@
           "cs": "- Varování: útoky na tvé jednotky, ztráty, vyčerpaná naleziště, požáry, ústup, porážky soupeřů a kapitulace. Zablokovaná výroba patří do Hospodářství."
         },
         {
-          "cs": "Ctrl+- přečte předchozí záznam, Ctrl+= následující. Každý kanál si pamatuje pozici. Na začátku ani na konci se záznam neopakuje. Čtení hlášení přesune kurzor do jeho sektoru, kromě oznámení porážky, vyřazení hráče nebo kapitulace. Důležité výstrahy zazní i při procházení jiného kanálu. F5 a F6 dál ovládají hlasitost Eltenu."
+          "cs": "Ctrl+- přečte předchozí záznam, Ctrl+= následující, aniž by se přesunul kurzor mapy. Každý kanál si pamatuje pozici. Na začátku ani na konci se záznam neopakuje. Důležité výstrahy zazní i při procházení jiného kanálu. F5 a F6 dál ovládají hlasitost Eltenu."
         },
         {
           "cs": "Ztráty v jednom sektoru se spojují do krátkých hlášení, například o třech lučištnících a jednom mágovi v B1. Při ztrátě transportu se uvádí vozidlo bez seznamu pasažérů. Souvislé ostřelování zůstává jedinou událostí i když střely míjejí cíl."
@@ -119,6 +137,12 @@
         },
         {
           "cs": "Tři samostatné útoky na tvůj tým v jednom sektoru během minuty vyvolají upozornění na opakované útoky v kanálech Boj a Varování. Útoky odděluje přestávka delší než osm sekund; nepřetržitá palba ani změna zbraně se nepočítá jako další útok. Při dalších útocích zazní připomenutí nejvýše jednou za 30 sekund. Nahrazuje opakovaná hlášení o ubránění, dokud do poslední minuty spadají tři útoky. Běžná varování před útokem zůstávají aktivní."
+        },
+        {
+          "cs": "Během pokračujícího boje uslyšíš nejvýše jednou za minutu, kolik dalších protivníků tvá strana porazila od předchozího hlášení. Bez nových výsledků se nic neoznamuje. Platí to i pro řidší návraty bojů, které nevyvolají výstrahu před opakovanými útoky. Závěrečné hlášení o ubránění nebo dobytí uvádí druhy a počty za celé střetnutí, včetně již oznámených výsledků."
+        },
+        {
+          "cs": "Běžná hospodářská hlášení starší než tři sekundy zůstávají v historii, ale automaticky se již nečtou. Provedená kouzla se zapisují do kanálů Boj a Vše bez automatického hlasového oznámení. Několik kouzelníků sesílajících současně stejné kouzlo v jednom sektoru vytvoří společný záznam."
         }
       ]
     },
@@ -185,6 +209,9 @@
         },
         {
           "cs": "Zemní val vyžaduje dokončenou radnici. Přestavba valu na zeď vyžaduje pevnost a zesílená zeď vyžaduje hrad. Běžná brána nevyžaduje jinou budovu; její zesílení vyžaduje radnici. Dokončený vyšší stupeň radnice splňuje i požadavky na nižší stupně."
+        },
+        {
+          "cs": "Běžná brána má dvě strážní místa, zesílená čtyři. Val má dvě, zeď čtyři a zesílená zeď osm. Při procházení opevnění zazní obsazená místa před názvem sektoru."
         }
       ]
     },
@@ -205,6 +232,9 @@
         },
         {
           "cs": "Dopravit a vrátit se A7 provede jedinou přepravu a vrátí vozidlo na místo, kde rozkaz začalo plnit. Pasažéři, pro které není na souši místo, se vrátí na palubě; nedostatek místa oznámí hlášení. Další oddíl se automaticky nenakládá. Nový rozkaz nahradí přepravu nebo návrat. Běžný boj nezastaví cestu na celou dobu střetu, ale požár a panika mohou pohyb narušit."
+        },
+        {
+          "cs": "Cestující musí dojít k místu nástupu, než se dostanou dovnitř. Transport čeká a přicházející vojáci zůstávají na mapě, kde je nepřítel může napadnout. U břehu přicházejí ze souše, zatímco loď připlouvá z vody. Jiný rozkaz transportu zruší čekající nástupy. Při běžném přesunu zadaném Backspace transport pokračuje k cíli bez pronásledování a zastavování kvůli boji; oprávnění cestující vybaveného transportu mohou dál střílet."
         }
       ]
     },
@@ -323,7 +353,7 @@
           "cs": "Space: Najdi a popiš vybrané jednotky."
         },
         {
-          "cs": "V: Zdraví vybraných jednotek a procento vylepšení jedné budovy."
+          "cs": "V: Zdraví, mana, cestující, postup výzkumu a vylepšování."
         },
         {
           "cs": "B: Prozkoumat tento sektor."
@@ -372,6 +402,9 @@
         },
         {
           "cs": "F10 / Ctrl+C: Otevřít nabídku bojiště."
+        },
+        {
+          "cs": "Alt+F10: Otevřít možnosti ukončení bitvy."
         },
         {
           "cs": "Ctrl: Popsat zaměřený objekt nebo sektor."
@@ -437,6 +470,7 @@
     "mode": "settings",
     "map": "settings",
     "team_size": "settings",
-    "speed": "settings"
+    "speed": "settings",
+    "spectator_view": "settings"
   }
 }

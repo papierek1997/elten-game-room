@@ -17,10 +17,10 @@ module GameRoomRTS
     def maximum_health(u)
       FleetRules.maximum_health(u.kind,@equipment[u.id])
     end
-    def published_objects(seat,s)
-      return [] unless visible?(seat,s)
+    def published_objects(seat,s,omniscient:false,include_own:false)
+      return [] unless omniscient || visible?(seat,s)
       rows=@sites[s].each_value.filter_map do |u|
-        next if u.seat==seat || !perceived?(seat,u)
+        next if !include_own && u.seat==seat || !omniscient && !perceived?(seat,u)
         [0,u.id,u.seat,u.kind,u.plot,wounded?(u) ? 1 : 0,u.unfinished ? 1 : 0,u.unit_number]
       end
       if @resource_nodes
@@ -146,6 +146,8 @@ module GameRoomRTS
           [entity.unfinished ? :resume_build : :repair,entity.id]
         elsif Training::BUILDINGS.key?(u.kind) && @economies[seat].status(id)
           [:rally,resource || square]
+        elsif u.kind==:gunship && u.stance==:offensive && !point
+          [:advance,square]
         elsif World::TROOPS.key?(u.kind)
           point ? [:position,[square,point]] : [:move,square]
         end
@@ -156,7 +158,12 @@ module GameRoomRTS
           successes+=1
           if flags.zero?
             @order_queues.delete(id)
-            @imperative_orders.delete(id)
+            if mobile_transport?(u) && %i[move position].include?(action)
+              set_priority(u,true)
+              u.engaged_until=@tick
+            else
+              @imperative_orders.delete(id)
+            end
           end
         else
           failure=result
@@ -200,6 +207,7 @@ module GameRoomRTS
       end
     end
     def remember_sector(team,s)
+      @passage_memory[team][s]=map.exits(s).map { |dest| [dest,map.crossing(s,dest),map.passable?(s,dest,team)] }
       owner=@friends[team].first
       contacts=Hash.new(0)
       @sites[s].each_value do |u|

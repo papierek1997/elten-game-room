@@ -14,7 +14,7 @@
           "pl": "Ratusz, farma i inne pobliskie budynki mają charakterystyczne odgłosy. Gdy przesuwasz kursor, usłyszysz, po której stronie płynie rzeka. Odgłosy nie zdradzają pozycji niewidocznego przeciwnika."
         },
         {
-          "pl": "Aby poddać potyczkę, wybierz „Poddaj się” w menu pola bitwy. Wycofasz tylko własne wojsko; sojusznicy mogą grać dalej."
+          "pl": "Na mapie naciśnij Alt+F10, aby otworzyć „Zakończenie partii”, następnie wybierz „Poddaj się” i potwierdź. Każdy gracz może wycofać własną armię i pozostać przy stole, by obserwować dalszą walkę. „Kontynuuj grę” lub Escape wraca do mapy bez kapitulacji."
         },
         {
           "pl": "Alarm wskazuje sektor: „Ostrzał” oznacza atak z broni dystansowej, „Walka” — walkę wręcz, a „Atak” — oba rodzaje jednocześnie. Alarmy z różnych sektorów są odczytywane w odstępach, przy chwilowo przyciszonych dźwiękach gry."
@@ -24,6 +24,9 @@
         },
         {
           "pl": "Gdy twoja armia odpada, usłyszysz komunikat o porażce, dostępny również w kanałach Wszystko, Walka i Alerty. Pozostali dowódcy walczą dalej. W potyczce na wyniszczenie po odpadnięciu całej twojej drużyny możesz przeglądać pozostałą część bitwy, bez sterowania jej wojskami. Dopóki walczy sojusznik, zachowujesz tylko widok swojej drużyny. Wynik końcowy pojawia się po zakończeniu całej bitwy."
+        },
+        {
+          "pl": "Zapisaną misję można wznowić tylko w zgodnej wersji zasad gry. Niezgodny zapis nie zostanie wczytany; ukończone etapy kampanii pozostają odblokowane. Gracze przy jednym stole potyczki muszą korzystać ze zgodnych wersji gry."
         }
       ]
     },
@@ -38,6 +41,9 @@
         },
         {
           "pl": "Wybierz jednego lub kilku robotników, a następnie budynek i wolne miejsce pod budowę. Robotnicy pracują razem na jednym placu. Stocznia wymaga brzegu, a wał ziemny lub brama – przejścia. Gdy anulujesz budowę, odzyskasz wydane surowce. Gospodarstwo zapewnia osiem miejsc dla jednostek, a ratusz jedno. Ratusz leczy też pobliskie żywe jednostki."
+        },
+        {
+          "pl": "Zaznacz robotników, znajdź „Budowanie” klawiszami A lub Shift+A i naciśnij Enter. Na liście możesz wyszukiwać budowle po pierwszych literach nazwy, np. R wybiera ratusz, a W wał ziemny. Enter wydaje rozkaz, a Escape wraca do mapy i odczytuje zaznaczenie. Grupowanie jest domyślnie włączone. Aby przywrócić pojedyncze rozkazy budowy pod A/Shift+A, otwórz menu bitwy klawiszem F10 i wyłącz „Grupuj rozkazy budowania”. Gra zapamiętuje twój wybór także dla kampanii."
         }
       ]
     },
@@ -67,6 +73,12 @@
         },
         {
           "pl": "Przy zablokowanej budowie, rekrutacji, badaniu lub ulepszeniu opis rozkazu podaje najpierw wymagane budowle i badania, a potem koszt w surowcach."
+        },
+        {
+          "pl": "Pod W przeglądasz budynki i słyszysz wszystkie zamówione badania w kolejności wykonania. V podaje zdrowie zaznaczenia oraz łączną aktualną i maksymalną manę, także pasażerów zaznaczonych transportów. Na końcu usłyszysz liczbę pasażerów. Suma many nie oznacza, że każdy mag ma dość na czar. Przy pojedynczym ulepszanym budynku V zaokrągla postęp w dół do kroków co 10%. Rozkaz czaru podaje koszt many jednego rzucenia. Mag idący w zasięg czaru informuje w opisie czynności o czarze i docelowym polu."
+        },
+        {
+          "pl": "V podaje również nazwę i postęp bieżącego badania w wybranym budynku, zaokrąglony w dół co 10%. Wstrzymane badanie zachowuje swój procent także podczas rekrutacji."
         }
       ]
     },
@@ -84,6 +96,12 @@
         },
         {
           "pl": "W potyczce drużynowej gospodarz może ustawić nierówne siły, np. dwóch na jednego. Po bitwie sprawdzisz straty i produkcję każdej armii. Żeby zapisać powtórkę, przejdź do stołu klawiszem F4 i naciśnij Ctrl+Shift+S. W kampanii jednoosobowej możesz też zachować misję, żeby później ją dokończyć. F9 przypomina cel; zwycięstwo odblokowuje kolejną misję."
+        },
+        {
+          "pl": "Ustawienie „Podgląd obserwatora” określa, co zobaczy osoba dołączająca w trakcie potyczki. Domyślne „bez podglądu” pozwala korzystać z czatu i czekać na następną partię. „Z podglądem” otwiera całą mapę bez przydzielania armii. Jako obserwator naciśnij Alt+F11 i wybierz „Cała mapa” albo nazwę gracza; w jego perspektywie obowiązują jego ograniczenia widoczności. Widget stołu podaje „z podglądem” lub „bez podglądu” przed dołączeniem."
+        },
+        {
+          "pl": "Gdy jesteś jedynym ludzkim graczem, a pozostałymi armiami sterują komputery, Alt+F11 pozwala przełączać mapę między „Widok gracza” a „Cała mapa” także podczas dowodzenia własną armią. Ten podgląd treningowy nie zmienia wiedzy komputerów ani zwykłych wymagań rozkazów. W partii z drugim ludzkim graczem, również sojusznikiem, aktywni gracze nie mają tej opcji, niezależnie od ustawienia podglądu dla obserwatorów."
         }
       ]
     },
@@ -109,7 +127,7 @@
           "pl": "- Alerty: ataki na twoje wojska, straty, wyczerpanie złóż, pożar i odwrót oraz pokonanie lub kapitulacja przeciwnika. Zablokowana produkcja pozostaje w Gospodarce."
         },
         {
-          "pl": "Ctrl+- czyta poprzedni wpis, a Ctrl+= następny. Każdy kanał pamięta miejsce czytania. Na końcu ani początku listy wpis się nie powtarza. Czytanie meldunku przesuwa kursor do jego sektora; komunikaty o porażce, pokonaniu gracza i kapitulacji nie przesuwają mapy. Ważne ostrzeżenia nadal są ogłaszane podczas przeglądania innego kanału. F5 i F6 zachowują regulację głośności Eltena."
+          "pl": "Ctrl+- czyta poprzedni wpis, a Ctrl+= następny, bez przesuwania widoku mapy. Każdy kanał pamięta miejsce czytania. Na końcu ani początku listy wpis się nie powtarza. Ważne ostrzeżenia nadal są ogłaszane podczas przeglądania innego kanału. F5 i F6 zachowują regulację głośności Eltena."
         },
         {
           "pl": "Straty z tego samego sektora są łączone w krótkie meldunki, np. „Straty B1, 3 łuczników, 1 mag”. Utrata transportu wymienia pojazd, bez listy pasażerów. Ciągły ostrzał jest jednym zdarzeniem także wtedy, gdy strzały chybiają."
@@ -119,6 +137,12 @@
         },
         {
           "pl": "Trzy oddzielne ataki na twoją drużynę w jednym sektorze w ciągu minuty dają meldunek „A2 nękane ciągłymi atakami”, z właściwą nazwą pola, w kanałach Walka i Alerty. Nowy atak wymaga przerwy dłuższej niż osiem sekund; ciągły ostrzał i zmiana broni nie naliczają kolejnego ataku. Przy dalszych nawrotach przypomnienie pada najwyżej raz na 30 sekund. Zastępuje powtarzane meldunki „obronione”, dopóki trzy ataki mieszczą się w ostatniej minucie. Zwykłe ostrzeżenia o atakach nadal działają."
+        },
+        {
+          "pl": "Podczas trwającej walki najwyżej raz na minutę usłyszysz np. „Trwają walki na E5: pokonano 11 kolejnych jednostek”. Liczba obejmuje tylko nowe wyniki od poprzedniego meldunku. Bez nowych wyników gra milczy. Dotyczy to również rzadszych nawrotów walki, które nie wywołują ostrzeżenia o nękaniu. Końcowy meldunek „obronione” lub „zdobyte” wymienia typy i liczby przeciwników z całego starcia, także tych już uwzględnionych w meldunkach minutowych."
+        },
+        {
+          "pl": "Zwykłe meldunki gospodarcze starsze niż trzy sekundy pozostają w buforze, ale nie są już odczytywane automatycznie. Wykonane czary trafiają do Walki i Wszystko bez automatycznego odczytu. Kilku magów wykonujących razem ten sam czar w jednym sektorze tworzy wspólny wpis."
         }
       ]
     },
@@ -185,6 +209,9 @@
         },
         {
           "pl": "Wał ziemny wymaga ukończonego ratusza. Ulepszenie wału do muru wymaga warowni, a wzmocniony mur wymaga zamku. Zwykła brama nie wymaga innej budowli; wzmocnienie bramy wymaga ratusza. Ukończony wyższy poziom ratusza spełnia też wymagania niższych poziomów."
+        },
+        {
+          "pl": "Zwykła brama ma dwa posterunki, a wzmocniona cztery. Wał ma dwa, mur cztery, a wzmocniony mur osiem. Przy przeglądaniu umocnienia usłyszysz obsadę posterunków przed nazwą sektora."
         }
       ]
     },
@@ -205,6 +232,9 @@
         },
         {
           "pl": "„Dostarcz i wróć A7” wykonuje jedną dostawę i odsyła pojazd do miejsca, w którym zaczął wykonywać ten rozkaz. Gdy nie wszyscy mieszczą się na lądzie, pozostali wracają na pokładzie; usłyszysz „Brak miejsca na desant A7”. Pojazd nie zabiera sam kolejnego oddziału. Nowy rozkaz zastępuje dostawę lub powrót. Zwykła walka nie zatrzymuje dojazdu na całą potyczkę, lecz pożar i panika mogą utrudnić ruch."
+        },
+        {
+          "pl": "Pasażerowie muszą podejść do miejsca załadunku, zanim wejdą do środka. Transport czeka, a podchodzący żołnierze nadal są na mapie i mogą zostać zaatakowani. Przy brzegu podchodzą od strony lądu, a łódź podpływa od strony wody. Inny rozkaz dla transportu anuluje oczekujące odbiory. Podczas zwykłego przejazdu zleconego Backspace transport zmierza do celu bez pogoni i zatrzymywania się na walkę. Uprawnieni pasażerowie wyposażonego transportu mogą nadal strzelać."
         }
       ]
     },
@@ -323,7 +353,7 @@
           "pl": "Space: Znajdź i opisz zaznaczone jednostki."
         },
         {
-          "pl": "V: Sprawdź zdrowie zaznaczonych jednostek i procent ulepszania pojedynczego budynku."
+          "pl": "V: Zdrowie, mana, pasażerowie, postęp badań i ulepszania."
         },
         {
           "pl": "B: Zbadaj ten sektor."
@@ -372,6 +402,9 @@
         },
         {
           "pl": "F10 / Ctrl+C: Otwórz menu pola bitwy."
+        },
+        {
+          "pl": "Alt+F10: Otwórz opcje zakończenia partii."
         },
         {
           "pl": "Ctrl: Opisz wskazany obiekt lub sektor."
@@ -437,6 +470,7 @@
     "mode": "settings",
     "map": "settings",
     "team_size": "settings",
-    "speed": "settings"
+    "speed": "settings",
+    "spectator_view": "settings"
   }
 }

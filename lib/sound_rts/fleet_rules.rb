@@ -50,6 +50,9 @@ module GameRoomRTS
       FORTIFICATION_REQUIREMENTS.each do |kind,required|
         attrs[kind]=attrs.fetch(kind).merge('requirements'=>required).freeze
       end
+      {gate:2,massive_gate:4}.each do |kind,capacity|
+        attrs[kind]=attrs.fetch(kind).merge('transport_capacity'=>[capacity.to_s].freeze).freeze
+      end
       %i[worker peon].each do |kind|
         next unless attrs[kind]
         attrs[kind]=attrs[kind].merge('can_build'=>Array(attrs[kind]['can_build']).map { |k| k==:wall ? :earthwork : k }.freeze).freeze

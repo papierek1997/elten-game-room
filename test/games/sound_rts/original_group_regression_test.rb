@@ -70,6 +70,8 @@ enemy=r::Seat.new(w,1)
 carrier=make.call(:air_transport,2,1); rider=make.call(:infantry,2,1)
 carrier.plot=r::Terrain::CENTER
 assert_equal(:ok,enemy.order(:load,[carrier.id],rider.id))
+500.times { w.step; break if rider.aboard }
+assert_equal(carrier.id,rider.aboard,'Passenger did not finish loading before conversion')
 caster=priest.call
 assert_equal(:ok,s.order(:cast,[caster.id],[:conversion,2,:air_transport,carrier.id]))
 assert_equal([0,carrier.id],[rider.seat,rider.aboard])
