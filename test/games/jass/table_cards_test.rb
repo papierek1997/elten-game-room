@@ -1,4 +1,5 @@
 require_relative "../../support/cat_head_tail"
+require_relative "../../support/localization"
 require_relative "../../../games/jass_support/jass_table"
 game = GameRoomGames::JassTable.new
 state = {phase: :playing, current_player: "A", trump: :hearts,
@@ -34,6 +35,17 @@ state.merge!(players: %w[A B C D], units: [0, 1], hands: {"A" => %w[JH 9H]})
 raise unless game.surface_spec(replay, "A").is_a?(GameSurfaces::CardTableSpec)
 menu = game.custom_game_shortcuts(replay, "A").find { |shortcut| shortcut.key == "enter" }
 raise unless menu.choices.map(&:value) == %w[clubs diamonds hearts spades pass]
+GameRoomTestLocalization.use_language("pl")
+begin
+  choices = game.custom_game_shortcuts(replay, "A").select { |shortcut| shortcut.action_name == "choose_trump" }
+  raise "Missing Polish trump chooser" unless choices.map(&:key).sort == %w[b enter]
+  choices.each do |shortcut|
+    expected = ["trefl", "karo", "kier", "pik", "Przekaż wybór partnerowi"]
+    raise "Wrong visible Polish trump choices on #{shortcut.key}" unless shortcut.choices.map(&:label) == expected
+  end
+ensure
+  GameRoomTestLocalization.use_language("en")
+end
 selection = GameSurfaces::Action.new(kind: "command", name: "choose_trump", payload: {"choice" => "hearts"})
 raise unless game.action_for(selection, replay, "A").first == :ok
 puts "PASS Jass Polish trump selector"

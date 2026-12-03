@@ -419,6 +419,17 @@ module GameRoomUI
     end
   end
 
+  # Reports finish on the normal UI tick, never on a worker or in a modal
+  # wait. Closing the owning screen clears its callback.
+  class StatisticsForm < Form
+    attr_writer :statistics_update
+
+    def update
+      super
+      @statistics_update&.call
+    end
+  end
+
   # NotificationPresentation only supports a sound path, not a volume. Its
   # sound getter is read by the host at delivery, AFTER suppression/DND checks.
   # Use the app's SoundPool then and return nil to prevent a second host sound.

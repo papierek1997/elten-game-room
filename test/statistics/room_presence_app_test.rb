@@ -1,5 +1,8 @@
 require_relative "../support/settings_widget"
+require_relative "../support/statistics_screen"
 require_relative "../../lib/game_room_presence_collector"
+
+Session.define_singleton_method(:token) { "activity-test-login" }
 
 assert(EltenGameRoom.room_presence_collector.nil?, "An inactive application runtime created a presence collector")
 
@@ -84,20 +87,19 @@ end
 require_relative "../../lib/game_room_presence_screen"
 constructor = GameRoomPresenceScreen.method(:new)
 viewed = []
-token = Object.new
+token = EltenAPI::Tasks::CancellationToken.new
 store.define_singleton_method(:report) do |cancellation_token:|
   assert(cancellation_token.equal?(token), "Current-room reader lost cancellation")
   {"public_rooms" => 0, "private_rooms" => 1, "people" => 2}
 end
 GameRoomPresenceScreen.define_singleton_method(:new) do |**options|
-  Object.new.tap { |screen| screen.define_singleton_method(:run) { viewed << options[:reader].call } }
+  Object.new.tap { |screen| screen.define_singleton_method(:run) { viewed << options[:reader].call(token) } }
 end
 app3 = klass.new
 available_tables = Struct.new(:access_state) do
   def available?; true; end
 end.new(:available)
 app3.instance_variable_set(:@server_tables, available_tables)
-app3.define_singleton_method(:read_statistics) { |&operation| operation.call(token) }
 begin
   app3.send(:show_room_activity)
   assert(viewed == [{"public_rooms" => 0, "private_rooms" => 1, "people" => 2}], "The current-room screen was not connected to the real reader contract")
@@ -169,31 +171,33 @@ factory.define_singleton_method(:app_runtime) { runtime_available ? :runtime : n
 report_reads = 0
 recovered_store.define_singleton_method(:report) do |cancellation_token:|
   report_reads += 1
-  assert(cancellation_token.equal?(token), "Recovered screen lost cancellation")
+  assert(cancellation_token.is_a?(EltenAPI::Tasks::CancellationToken) && !cancellation_token.cancelled?, "Recovered screen lost cancellation")
   {"public_rooms" => 0, "private_rooms" => 1, "people" => 2}
 end
 screen_app = factory.new
 screen_app.instance_variable_set(:@server_tables, available_tables)
-screen_app.define_singleton_method(:read_statistics) { |&operation| operation.call(token) }
 original_wait, original_name = Form.instance_method(:wait), Session.method(:name)
 account = "Alice"
 Session.define_singleton_method(:name) { account }
 Form.define_method(:wait) do
   summary, refresh = fields
+  settle_statistics(self)
   assert(summary.text.include?("Room activity could not be loaded."), "Unavailable factory was not shown as unavailable")
   runtime_available = true
   refresh.trigger(:press)
+  settle_statistics(self)
   assert(summary.text.include?("People in rooms: 2") && report_reads == 1,
     "Refresh retained the failed factory result instead of recovering in the open screen")
-  account = "Bob"
-  refresh.trigger(:press)
-  assert(summary.text.include?("Room activity could not be loaded.") && report_reads == 1,
-    "An old presence screen read through a new account")
   account = "ALICE"
   refresh.trigger(:press)
+  settle_statistics(self)
   assert(summary.text.include?("People in rooms: 2") && report_reads == 2,
     "Original-account capitalization prevented screen recovery")
-  cancel_button.trigger(:press)
+  account = "Bob"
+  refresh.trigger(:press)
+  settle_statistics(self)
+  assert(instance_variable_get(:@statistics_update).nil? && report_reads == 2,
+    "An old presence screen stayed active under a new account")
 end
 begin
   screen_app.send(:show_room_activity)

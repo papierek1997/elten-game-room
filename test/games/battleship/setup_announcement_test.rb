@@ -1,4 +1,5 @@
 require_relative "../../support/battleship_presentation"
+require_relative "../../support/localization"
 
 # Model native focus speaking with the default stop=true. The older form
 # simulation did not announce focus and therefore could not detect cuts.
@@ -30,7 +31,13 @@ class Form
   end
 end
 
-%w[before after].each do |opponent_ready|
+expected = {
+  "en" => ["How would you like to arrange your fleet? Randomly", "Your ships have been placed automatically.", "It is your turn."],
+  "pl" => ["Jak chcesz ustawić swoją flotę? Losowo", "Twoje statki zostały rozstawione automatycznie.", "Twoja kolej."]
+}
+expected.keys.product(%w[before after]).each do |language, opponent_ready|
+  GameRoomTestLocalization.use_language(language)
+  prompt, confirmation, first_turn = expected.fetch(language)
   h = NativeRoomHarness.new(game: GameRoomGames::Battleship.new, users: %w[Alice Bob])
   h.start
   vault = HiddenSubmissions::Vault.new(HiddenSubmissions::MemoryStorage.new)
@@ -49,9 +56,7 @@ end
     raise "Setup loop did not finish" if stage > 3
     layout = screen.instance_variable_get(:@layout)
     texts = $setup_output.map(&:first)
-    prompt = "How would you like to arrange your fleet? Randomly"
-    confirmation = "Your ships have been placed automatically."
-    assert(texts.count(prompt) == 1, "Setup question was not spoken once at a fresh game start")
+    assert(texts.count(prompt) == 1, "Setup question was not spoken once in #{language} at a fresh game start: #{texts.inspect}")
     if stage == 1
       assert(h.events("Alice").one?, "Actual automatic initialization was not exercised")
       if opponent_ready == "before"
@@ -64,14 +69,14 @@ end
       if opponent_ready == "before"
         layout.surface.fields.first.trigger(:select)
       else
-        assert(texts.count(confirmation) == 1 && !texts.include?("It is your turn."), "Random confirmation did not precede opponent readiness")
+        assert(texts.count(confirmation) == 1 && !texts.include?(first_turn), "Random confirmation did not precede opponent readiness")
         h.submit("Bob", {"action" => "random_fleet"}, context: context)
         form.instance_variable_get(:@timers).each(&:fire)
       end
     else
       assert(texts.count(confirmation) == 1, "Random placement confirmation missing or repeated")
-      assert(texts.count("It is your turn.") == 1, "First shooting turn missing or repeated")
-      assert(texts.index(confirmation) < texts.index("It is your turn."), "Turn precedes placement confirmation")
+      assert(texts.count(first_turn) == 1, "First shooting turn missing or repeated")
+      assert(texts.index(confirmation) < texts.index(first_turn), "Turn precedes placement confirmation")
       assert($setup_output.all? { |_text, options| options[:stop] == false && options[:break_sequence] == false },
         "Automatic setup feedback or form focus interrupts the speech queue")
       assert(layout.surface.is_a?(GameSurfaces::CompositeSurface), "Playing boards not displayed")
@@ -81,4 +86,4 @@ end
   h.as("Alice") { assert(screen.run == :back && stage == 3, "Setup screen failed") }
   h.assert_converged("after setup announcements", expected_count: 3)
 end
-puts "PASS Battleship fresh-screen speech: one question, accepted random confirmation, first turn, quiet refresh in both seal orders"
+puts "PASS English and Polish Battleship fresh-screen speech: one question, accepted random confirmation, first turn, quiet refresh in both seal orders"

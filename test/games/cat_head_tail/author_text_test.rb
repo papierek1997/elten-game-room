@@ -1,5 +1,5 @@
 require_relative "../../support/translation_reference"
-require_relative "../../support/cat_head_tail_dictionary"
+require_relative "../../support/binary_rule_dictionary"
 require "digest"
 
 # Verbatim wording supplied in TD Programs PR #12, head 7930486.
@@ -28,7 +28,7 @@ events = [
 ]
 
 [:pl, :en, :missing_translation].each do |language|
-  $cht_language = language
+  $rules_english = language != :pl
   GameRoomTestLocalization.use_language(language)
   original.each do |source, polish|
     expected = language == :pl ? polish : source

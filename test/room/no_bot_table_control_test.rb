@@ -144,4 +144,4 @@ end
     end
   end
 end
-puts 'All four games without bots covered; occupied-place exchange cannot bypass no-bot/private-phase policy: OK'
+puts 'Scrabble, Taboo, Categories and Krowa: occupied-place exchange respects no-bot and private-phase rules (Typoholism has its own lifecycle test): OK'

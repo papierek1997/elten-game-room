@@ -1,34 +1,74 @@
 require_relative "game_room_ui"
+require_relative "game_room_background"
 
 class GameRoomPresenceScreen
   using GameRoomLocalization::Translations
 
-  def initialize(program:, reader:, unavailable: -> { nil })
-    @program, @reader = program, reader
+  def initialize(program:, reader:, valid: -> { true }, unavailable: -> { nil })
+    @program, @reader, @valid = program, reader, valid
     @unavailable = unavailable
   end
 
   def run
-    data = read_data
-    summary = EditBox.new(GameRoomContent.utf8(_("Current room activity")),
+    @work = GameRoomBackground::Work.new
+    @loading = GameRoomContent.utf8(_("Loading statistics"))
+    @summary = EditBox.new(GameRoomContent.utf8(_("Current room activity")),
       type: EditBox::Flags::ReadOnly | EditBox::Flags::MultiLine,
-      text: summary_text(data), quiet: true)
+      text: @loading, quiet: true)
     refresh = Button.new(GameRoomContent.utf8(_("Refresh")))
     back = Button.new(GameRoomContent.utf8(_("Back")))
-    form = GameRoomUI::Form.new([summary, refresh, back], program: @program, quiet: true)
-    form.cancel_button = back
-    refresh.on(:press) { summary.set_text(summary_text(read_data)) }
-    back.on(:press) { form.resume }
-    form.wait
+    @form = GameRoomUI::StatisticsForm.new([@summary, refresh, back], program: @program, quiet: true)
+    @form.cancel_button = back
+    @form.statistics_update = method(:update)
+    refresh.on(:press) { request_data }
+    back.on(:press) { close; @form.resume }
+    request_data
+    @form.wait
+  ensure
+    close
   end
 
   private
 
-  def read_data
-    @reader.call
-  rescue StandardError => error
-    Log.warning("Room activity read failed: #{error.class}: #{error.message}") if defined?(Log)
-    nil
+  def request_data
+    return if @closed || @token || !@valid.call
+    @summary.set_text(@loading) unless @summary.text == @loading
+    token = @token = EltenAPI::Tasks::CancellationToken.new
+    @work.start do
+      token.raise_if_cancelled!
+      @reader.call(token) if @valid.call
+    end
+  rescue EltenAPI::Tasks::Busy => error
+    display(nil, error)
+  end
+
+  def update
+    return false if @closed
+    unless @valid.call && !@work.closed?
+      close
+      @form.resume
+      return false
+    end
+    return false unless @token
+    outcome = @work.take
+    display(*outcome) if outcome
+    !@token.nil?
+  end
+
+  def display(data, error)
+    @token = nil
+    Log.warning("Room activity read failed: #{error.class}: #{error.message}") if error && defined?(Log)
+    @summary.set_text(summary_text(data))
+    if @form.fields[@form.index].equal?(@summary) && @form.game_room_hotkeys_active? && !@form.game_room_background_help?
+      @summary.focus
+    end
+  end
+
+  def close
+    @closed = true
+    @form.statistics_update = nil if @form
+    @token&.cancel
+    @work&.close
   end
 
   def summary_text(data)

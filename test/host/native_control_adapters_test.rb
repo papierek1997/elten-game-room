@@ -1,7 +1,5 @@
 require_relative '../support/background_help_native'
 require_relative '../support/native_tasks'
-require EltenTestHost.file('src/ui/controls/grid_box.rb')
-GridBox = EltenAPI::Controls::GridBox
 require_relative '../../lib/game_surfaces'
 require_relative '../../lib/game_room_widget'
 require_relative '../../lib/realtime/timer'

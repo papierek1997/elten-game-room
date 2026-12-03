@@ -23,6 +23,19 @@ assert(make.call([checkpoint], GameRoomTableControl.anchor(checkpoint)).owner_at
 invalid = control(15, "B", previous: GameRoomTableControl.anchor(b), from: 1)
 assert(!make.call([a,b,invalid], GameRoomTableControl.anchor(invalid)).complete, "Retroactive authority grant")
 assert(make.call([], nil).current_owner == "A", "Original founder lost authority")
+# A late history can check the same immutable ledger for every move. Inspect
+# the last effective handover; do not copy all handovers for every lookup.
+copies = 0
+ledger.records.define_singleton_method(:reverse) { copies += 1; super() }
+old_epoch, new_epoch = [a, b].map { |r| GameRoomTableControl.anchor(r).fetch("digest") }
+[
+  [3, "A", "initial", {}], [4, "A", "initial", {}],
+  [11, "A", old_epoch, {}], [12, "B", old_epoch, {}], [13, "B", new_epoch, {"A"=>"bot"}]
+].each do |position, owner, epoch, seats|
+  assert(ledger.owner_at(position) == owner && ledger.epoch_at(position) == epoch &&
+    ledger.controllers(7, before: position) == seats, "Wrong authority at move #{position}")
+end
+assert(copies.zero?, "Historical lookups copied the whole handover chain #{copies} times")
 puts "Table control ledger: OK"
 
 eight_players = %w[A B C D E F G H]

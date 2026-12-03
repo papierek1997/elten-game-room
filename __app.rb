@@ -1221,17 +1221,19 @@ class EltenGameRoom < Program
 
   def show_room_activity
     return unless server_feature_available?(:room_activity)
-    user = Session.name.to_s.dup.freeze
-    GameRoomPresenceScreen.new(program: self, reader: -> {
-      read_statistics do |token|
-        next unless !user.empty? && GameRoomParticipants.same?(Session.name, user)
-        collector = self.class.room_presence_collector
-        if collector
-          GameRoomClock.synchronize
-          collector.store.report(cancellation_token: token)
-        end
-      end
-    }, unavailable: -> { server_feature_unavailable_message(:room_activity) }).run
+    valid = statistics_reader_scope
+    GameRoomPresenceScreen.new(program: self, valid: valid,
+      reader: ->(token) { read_room_activity(token, valid) },
+      unavailable: -> { server_feature_unavailable_message(:room_activity) }).run
+  end
+
+  def read_room_activity(token, valid)
+    return unless valid.call && self.class.analytics_enabled?
+    collector = self.class.room_presence_collector
+    return unless collector
+    GameRoomClock.synchronize
+    token.raise_if_cancelled!
+    collector.store.report(cancellation_token: token) if valid.call && self.class.analytics_enabled?
   end
 
   def show_statistics
@@ -1243,27 +1245,21 @@ class EltenGameRoom < Program
   def show_general_statistics
     return unless server_feature_available?(:statistics)
     service = self.class.statistics_service
-    runtime = self.class.app_runtime if self.class.respond_to?(:app_runtime)
-    account = [Session.name.to_s.downcase.freeze, Session.token.to_s.dup.freeze].freeze
-    valid = -> { account == [Session.name.to_s.downcase, Session.token.to_s] &&
-      (!runtime || self.class.app_runtime.equal?(runtime)) }
     GameRoomStatisticsScreen.new(
       program: self,
       registry: GAME_REGISTRY,
-      valid: valid,
+      valid: statistics_reader_scope,
       unavailable: -> { server_feature_unavailable_message(:statistics) },
       reader: ->(period, token) { service&.store&.report(period, cancellation_token: token, reuse_snapshot: true) if self.class.analytics_enabled? },
       years_reader: ->(token) { service&.store&.years(today: GameRoomStatistics::Periods.today, cancellation_token: token) if self.class.analytics_enabled? }
     ).run
   end
 
-  def read_statistics
-    return nil unless self.class.analytics_enabled?
-    EltenAPI::Tasks.run(title: _("Loading statistics"), cancellable: true, show_after: 5.0) do |_progress, token|
-      next unless self.class.analytics_enabled?
-      token.raise_if_cancelled!
-      yield token
-    end
+  def statistics_reader_scope
+    runtime = self.class.app_runtime if self.class.respond_to?(:app_runtime)
+    user, login = Session.name.to_s.downcase.freeze, Session.token.to_s.dup.freeze
+    -> { !user.empty? && user == Session.name.to_s.downcase && login == Session.token.to_s &&
+      (!runtime || self.class.app_runtime.equal?(runtime)) }
   end
 
   def game_join_allowed?(table)
