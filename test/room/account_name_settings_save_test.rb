@@ -27,3 +27,23 @@ app.send(:show_settings)
 assert(!stored.key?('display_name'), 'The real save flow retained the old persisted alias')
 assert(notices == ['Settings saved.'], 'Saving retained profile-specific feedback')
 puts 'PASS real settings Save removes an old persisted alias without any profile RPC'
+
+# The result worker and the widget can commit while the general dialog is open.
+# Exercise the dialog's real Save path, editing one level but not the other.
+stored['darts'] = {'unlocked_account'=>'alice', 'unlocked_difficulty'=>'hard'}
+Form.account_settings_driver = lambda do |form|
+  stored['darts']['unlocked_difficulty'] = 'expert'
+  stored['invitation_notifications'] = 'nobody'
+  stored.fetch('sound_volumes')['chat'] = 30
+  stored.fetch('sound_volumes')['game'] = 0
+  stored['game_sounds'] = false
+  form.game_room_volume_writer.call('game', 70)
+  form.accept_button.trigger(:press)
+end
+app.send(:show_settings)
+assert(stored.dig('darts','unlocked_difficulty')=='expert', 'General Settings rewound a confirmed Darts unlock')
+assert(stored['invitation_notifications']=='nobody', 'General Settings reverted an untouched invitation policy')
+assert(stored.fetch('sound_volumes').values_at('game','chat')==[70,30],
+  'General Settings did not combine the edited game volume with the independent chat volume')
+assert(stored['game_sounds']==true, 'The saved sound switch contradicts the final game volume')
+puts 'PASS general settings commit only the fields edited by this dialog'

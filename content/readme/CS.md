@@ -320,8 +320,8 @@ pokračovat nebo už stažené skladby odstranit.
 Přehrávání zapnete nebo vypnete volbou „Přehrávat staženou hudbu do her“.
 Pokud si zapnete vlastní soubor pro hru, má přednost. Nastavení „Hlasitost
 hudby do her“ platí pro oba druhy hudby. U obou ovladačů hudby hlasitost
-zvýšíte šipkou nahoru a snížíte šipkou dolů. V režimu Přežití ve hře Mánie
-psaní uslyšíte hudbu, která odměřuje čas kola.
+zvýšíte šipkou nahoru a snížíte šipkou dolů. V režimu Přežití ve hře
+Psanománie uslyšíte hudbu, která odměřuje čas kola.
 
 3D zvuk (HRTF) je ve výchozím stavu zapnutý. V podporovaných hrách pomáhá
 rozlišovat hráče podle směru jejich tahů: sebe slyšíte uprostřed,
@@ -442,20 +442,20 @@ V režimu přežití má každá obtížnost vlastní žebříček. Po hře se n
 porovná s vaším osobním rekordem. Nový rekord se uloží na váš účet. Ostatní
 hráči ho uvidí, jen když souhlasíte se zveřejněním.
 
-### Darts
+### Šipky
 
-Vyberte Darts, obtížnost a potom žebříček nejlepšího kola se třemi šipkami nebo
+Vyberte Šipky, obtížnost a potom žebříček nejlepšího kola se třemi šipkami nebo
 nejlepšího průměrného skóre. Každý seznam obsahuje 30 výsledků, nejvýše tři od
 jednoho hráče. Vyšší skóre znamená lepší umístění; při shodě rozhoduje kratší
 čas hodů.
 
 Vaše rekordy se ukládají soukromě. Chcete-li je zveřejňovat, otevřete u stolu
-nastavení Darts pomocí Ctrl+P a zapněte zveřejňování. Můžete zveřejnit i dříve
+nastavení hry pomocí Ctrl+P a zapněte zveřejňování. Můžete zveřejnit i dříve
 uložené rekordy. Samostatná volba odstraní veřejné výsledky, ale soukromé kopie
 zachová. Pouhé vypnutí zveřejňování zastaví jen odesílání nových výsledků.
 
 Ve stejném nastavení lze samostatně zobrazit nové soukromé rekordy ve vaší místní
-historii stolu a vypnout nebo znovu zapnout ovládání Darts myší či touchpadem.
+historii stolu a vypnout nebo znovu zapnout ovládání hry myší či touchpadem.
 Toto ovládání je ve výchozím stavu zapnuté.
 
 ### Krowa

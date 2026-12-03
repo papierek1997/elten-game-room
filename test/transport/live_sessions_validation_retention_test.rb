@@ -43,6 +43,21 @@ store.send(:records_for, 1)
 assert(calls == 1600, 'Unchanged generation uses verified cache')
 assert(expected.size == 1604, 'Long history preserves every accepted action')
 
+# Appending one genuinely new native sequence must not rebuild a set of
+# already accepted sequence IDs. The identity/authority check is separate.
+old_action = store.send(:records_for, 1, read_only: true)[800]
+old_reads = 0
+old_action.define_singleton_method(:sequence) { old_reads += 1; super() }
+add_record(store, 1, 1610, 'game_action', action_data)
+appended = store.send(:records_for, 1, read_only: true)
+assert(old_reads.zero?, "An ordered append reread a previously accepted action's sequence #{old_reads} times")
+assert(appended.length == expected.length + 1 && appended.last.message_id == '1610', 'The new action was not accepted once')
+
+# A different native identity at the already accepted stack position must
+# not sneak through the ordinary-append shortcut.
+add_record(store, 1, 1610, 'game_action', action_data, id: 'overlapping-position')
+assert(store.send(:records_for, 1, read_only: true) == appended, 'A duplicate stack position was accepted')
+
 # Replacing an earlier immutable record invalidates the prefix, even when
 # the count is unchanged. Rejected/future starts must be checked again too.
 room = store.send(:room_state, 1)

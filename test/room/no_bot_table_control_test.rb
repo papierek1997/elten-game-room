@@ -103,6 +103,22 @@ end
     if variant == 'daily'
       assert(game.table_join_error({'variant' => variant}, viewer: 'Bob', owner: 'Alice'), 'Daily Krowa allowed another participant')
       assert(!game.table_invitations_allowed?({'variant' => variant}), 'Daily Krowa allowed invitations')
+      broker = NativeLiveSessionsBroker.new
+      $game_room_test_user = 'Alice'
+      app = LifecycleApp.new(broker)
+      table = app.lobby.create_table(name: 'Solo', game: id, owner: 'Alice',
+        game_options: JSON.generate('variant' => variant)).table
+      daily = Struct.new(:state, :players) { def finished?; false; end }.new({options: {'variant' => variant}}, ['Alice'])
+      state = Struct.new(:replay, :room) { def active?; true; end }.new(daily, app.lobby.snapshot_for(table))
+      reads, questions = 0, []
+      app.define_singleton_method(:load_room_state) { |*, **| reads += 1; state }
+      app.define_singleton_method(:table_departure_choice) { |_row, question| questions << question; nil }
+      before = broker.cores.values.first.last_seq
+      assert(!app.send(:leave_table_from_screen, table), 'Cancelling the daily departure left the table')
+      assert(questions == [game.leave_confirmation(daily, 'Alice', own_table: true)] &&
+        questions.first.include?('Daily Krowa'), 'Daily host lost the warning about losing today’s game')
+      assert(broker.cores.values.first.last_seq == before && !broker.cores.values.first.closed, 'Cancelling changed the table')
+      assert(reads == 1, "The same daily departure confirmation loaded its room #{reads} times")
       next # There cannot be a second live participant to inherit this table.
     end
     broker = NativeLiveSessionsBroker.new

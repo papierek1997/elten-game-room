@@ -97,6 +97,11 @@ paths.each do |language, path|
     name = GameRoomContent.utf8(GameRoomGames::CATALOG.name(id))
     assert(catalogue_text.include?(name.downcase), "#{language}: catalogue omits the interface game name #{name}")
   end
+  %w[darts mania_pisania].each do |id|
+    name = GameRoomContent.utf8(GameRoomGames::CATALOG.name(id))
+    assert(markdown.lines.any? { |line| line.chomp == "### #{name}" },
+      "#{language}: the ranking heading for #{id} does not match the game picker")
+  end
   assert(!catalogue.match?(/Ctrl\+|Shift\+|\b(?:Enter|F1)\b/),
     "#{language}: game instructions returned to the catalogue")
   assert(!markdown.match?(/Liblouis|ura-dora|Palifico|Calza|\bWPM\b|la partage/),

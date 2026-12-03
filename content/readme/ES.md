@@ -338,7 +338,7 @@ si quieres escucharla, usa «Reproducir la música descargada para las partidas�
 Si activas un archivo propio para las partidas, este tiene prioridad. El
 «Volumen de la música de las partidas» se aplica a ambos tipos de música.
 En los dos controles de música de fondo, la flecha arriba sube el volumen y
-la flecha abajo lo baja. En el modo Supervivencia de Typoholism, escucharás
+la flecha abajo lo baja. En el modo Supervivencia de Teclamanía, escucharás
 la música que marca la duración de la ronda.
 
 El sonido 3D (HRTF) está activado por defecto. En los juegos compatibles,
@@ -473,21 +473,21 @@ terminar la partida, se compara tu mejor ronda con tu récord personal. Si lo
 superas, el nuevo récord se guarda en tu cuenta. Solo se muestra a los demás
 si decides publicarlo.
 
-### Darts
+### Dardos
 
-Elige Darts, la dificultad y después la clasificación de la mejor ronda de tres
+Elige Dardos, la dificultad y después la clasificación de la mejor ronda de tres
 dardos o de la mejor puntuación media. Cada lista muestra 30 resultados, con un
 máximo de tres por jugador. Una puntuación mayor da un puesto mejor; en caso de
 empate, se favorece el menor tiempo de lanzamiento.
 
 Tus récords se guardan de forma privada. Para compartirlos, abre los ajustes de
-Darts en la mesa con Ctrl+P y activa la publicación. También puedes publicar los
+Dardos en la mesa con Ctrl+P y activa la publicación. También puedes publicar los
 récords ya guardados. Una opción independiente elimina tus resultados públicos
 sin borrar las copias privadas. Desactivar la publicación solo impide que se
 compartan nuevos resultados.
 
 En los mismos ajustes puedes mostrar por separado los récords privados nuevos en
-tu historial local de la mesa y desactivar o volver a activar el control de Darts
+tu historial local de la mesa y desactivar o volver a activar el control de Dardos
 con ratón o panel táctil. Este control está activado de forma predeterminada.
 
 ### Krowa

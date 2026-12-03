@@ -7,6 +7,7 @@ module GameRoomPreferences
   INVITATION_POLICIES = %w[contacts nobody everyone].freeze
   ROOM_SOUND_NAMES = %w[connect disconnect conference_created].freeze
   SOUND_GROUPS = %w[all game room chat notifications].freeze
+  LOBBY_ANNOUNCEMENTS = %w[announce_table_created announce_player_joined announce_player_left announce_computer_changes].freeze
   LEGACY_SOUND_KEYS = {
     "game" => "game_sounds", "room" => "room_membership_sounds",
     "chat" => "chat_sounds", "notifications" => "invitation_sounds"
@@ -66,21 +67,10 @@ module GameRoomPreferences
     source.each { |key, value| result[key.to_s] = duplicate(value) }
 
     legacy = source["announce_lobby_changes"] != false
-    %w[
-      announce_table_created
-      announce_player_joined
-      announce_player_left
-      announce_computer_changes
-    ].each do |key|
+    LOBBY_ANNOUNCEMENTS.each do |key|
       result[key] = legacy if !source.key?(key)
       result[key] = result[key] != false
     end
-    result["announce_lobby_changes"] = %w[
-      announce_table_created
-      announce_player_joined
-      announce_player_left
-      announce_computer_changes
-    ].any? { |key| result[key] }
 
     allowed_games = normalized_game_ids(game_ids)
     result["lobby_games"], result["lobby_known_games"] = game_selection(
@@ -114,11 +104,42 @@ module GameRoomPreferences
     ].each { |key| result[key] = result[key] != false }
     result["sound_volumes"] = sound_volumes(source)
     result["background_music"] = background_music(source)
-    LEGACY_SOUND_KEYS.each do |group, key|
-      result[key] = result["sound_volumes"][group] > 0
-    end
+    synchronize_group_switches!(result)
     result.merge(GameRoomLocalization.normalize_settings(result))
   end
+
+  # Apply only edits made since this form opened to the newest persisted
+  # settings. Separate controls in the same group (e.g. game/chat volume)
+  # must not overwrite one another. Lists are single selections as a whole.
+  def apply_form_edits!(stored, opened, edited, game_ids)
+    # Migrate the current file first, so unchecking a newly displayed game
+    # works even before its ID was recorded in the older profile on disk.
+    current = normalize(stored, game_ids)
+    merge_form_values!(current, opened, edited)
+    stored.replace(synchronize_group_switches!(current))
+  end
+
+  def merge_form_values!(stored, opened, edited)
+    edited.each do |key, value|
+      before = opened[key]
+      next if value == before
+
+      if before.is_a?(Hash) && value.is_a?(Hash) && stored[key].is_a?(Hash)
+        merge_form_values!(stored[key], before, value)
+      else
+        stored[key] = value
+      end
+    end
+    stored
+  end
+  private_class_method :merge_form_values!
+
+  def synchronize_group_switches!(values)
+    values["announce_lobby_changes"] = LOBBY_ANNOUNCEMENTS.any? { |key| values[key] }
+    LEGACY_SOUND_KEYS.each { |group, key| values[key] = values.fetch("sound_volumes").fetch(group) > 0 }
+    values
+  end
+  private_class_method :synchronize_group_switches!
 
   def background_music(values)
     source = values['background_music'].is_a?(Hash) ? values['background_music'] : {}
