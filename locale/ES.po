@@ -8000,6 +8000,10 @@ msgstr ""
 msgid "After time expires, everyone may inspect the cards used in that turn. Discuss disputed decisions, then the table master can change a result to guessed, skipped, violation or no points. Changes appear in the history. The master must approve the review before play continues; approved turns cannot be edited later."
 msgstr ""
 
+#: lib/game_room_changelog.rb:935
+msgid "After you change accounts, saved games, quiz drafts, replays and statistics from the previous login no longer appear in the new session. An interrupted music download is no longer marked as complete."
+msgstr "Al cambiar de cuenta, las partidas guardadas, los borradores de preguntas, las repeticiones y las estadísticas de la sesión anterior ya no aparecen en la nueva. Una descarga de música interrumpida ya no figura como terminada."
+
 #: games/generated/rulebooks/biblios.rb:15
 msgid "After you finish distributing, the other players each choose one public card, starting with the next seat. In a four-player game, you therefore keep one, reserve one for auction and let the other three players choose from the three public cards. Then the next player distributes gifts. Continue until the gift deck is exhausted."
 msgstr ""
@@ -11396,6 +11400,10 @@ msgstr "Robo de carta"
 msgid "Card sorting disabled."
 msgstr "Ordenación de cartas desactivada."
 
+#: lib/game_room_changelog.rb:932
+msgid "Card sounds now come from the correct seats in team trick-taking games. In Tysiac, they follow the actual order of play even when the fourth player sits out."
+msgstr "En los juegos de bazas por equipos, cada carta suena desde el asiento de quien la juega. En Mil, el sonido respeta el orden de juego aunque el cuarto jugador descanse esa mano."
+
 msgid "Card values and identities"
 msgstr ""
 
@@ -11549,6 +11557,10 @@ msgstr "Los bots de Subasta de dinero pujan con más prudencia por los cofres y 
 #: lib/game_room_changelog.rb:787
 msgid "Cash Auction chests adjust the final balance by 5–35%: a 60% chance of a gain, 30% of a loss and 10% of no change, with larger changes less likely. They open automatically after five seconds, followed by their contents and a four-second pause before the result."
 msgstr "Los cofres de Subasta de dinero modifican el saldo final entre un 5 % y un 35 %: hay un 60 % de probabilidades de ganar puntos, un 30 % de perderlos y un 10 % de que nada cambie. Los cambios grandes son menos frecuentes. Se abren automáticamente a los cinco segundos, se anuncia su contenido y, tras una pausa de cuatro segundos, el resultado."
+
+#: lib/game_room_changelog.rb:929
+msgid "Cash Auction clears a rejected bid without erasing the next amount you have started typing. A bid from an earlier question no longer reappears in a later auction."
+msgstr "En Subasta por el bote se borra la puja rechazada, pero se conserva la nueva cantidad si ya has empezado a escribirla. La confirmación de una puja anterior ya no aparece en la siguiente subasta."
 
 #: games/generated/rulebooks/cash_auction.rb:10
 msgid "Cash Auction combines bidding with quiz questions. Each question has four choices and exactly one correct answer. Two to eight players can take part, including bots. Everyone starts with 1000 points. Your aim is to have the most points among the players still in the match after all black chests have been opened."
@@ -19730,7 +19742,7 @@ msgstr "Juegos que se muestran en la pantalla principal"
 msgid "Games started: %{count}"
 msgstr ""
 
-#: lib/recordings/runtime.rb:105
+#: lib/recordings/runtime.rb:107
 msgid "Games to resume"
 msgstr "Partidas para reanudar"
 
@@ -20355,7 +20367,7 @@ msgctxt "categories"
 msgid "Historical figure"
 msgstr "Figura histórica"
 
-#: lib/recordings/runtime.rb:105 lib/recordings/ui.rb:49
+#: lib/recordings/runtime.rb:107 lib/recordings/ui.rb:49
 msgid "Histories and replays"
 msgstr "Historiales y repeticiones"
 
@@ -21167,6 +21179,10 @@ msgstr "En Carreras de patos, Cuenta los patos espera ahora tres segundos desde 
 msgid "In Duck Racing, V opens the track at your duck's current square instead of the start of the list."
 msgstr "En las Carreras de patos, V abre el mapa en la casilla actual de tu pato, en lugar de hacerlo al principio de la lista."
 
+#: lib/game_room_changelog.rb:930
+msgid "In Duck Racing, a change of host no longer skips or repeats a frozen player's missed turn, and the final lap is announced only once."
+msgstr "En Carrera de patos, aunque cambie el anfitrión, el jugador congelado pierde los turnos que le corresponden. El comienzo de la última vuelta se anuncia una sola vez."
+
 #: lib/game_room_changelog.rb:464
 msgid "In Duck Racing, each player now starts Simon, Repeat the rhythm and Hit the duck independently, without waiting for everyone to confirm readiness. You can try the sounds before starting. Results are compared after everyone finishes."
 msgstr "En Carreras de patos, cada jugador inicia por su cuenta los desafíos Simón, Repite el ritmo y Acierta al pato, sin esperar a que todos confirmen que están listos. Puedes probar los sonidos antes de empezar. Los resultados se comparan cuando todos terminan."
@@ -21254,6 +21270,10 @@ msgstr "En Pong, las flechas izquierda y derecha mueven la pala; la flecha arrib
 #: games/generated/rulebooks/monopoly.rb:32
 msgid "In Power Games, a negative balance ends your current turn. The other players take their turns before your next one begins. Then you can sell buildings, mortgage properties or arrange a trade to cover the shortfall. Roll remains the main action, but tells you how much is missing instead of rolling while the balance is negative. A payment charged outside your turn does not interrupt the current player's move."
 msgstr ""
+
+#: lib/game_room_changelog.rb:933
+msgid "In Quiz Party and Categories it is clearer when to answer and when to wait. If the time warning in Categories arrives late, it reads the time actually left."
+msgstr "En Quiz Party y en Categorías queda más claro cuándo responder y cuándo esperar. Si el aviso de tiempo de Categorías llega tarde, indica los segundos que quedan de verdad."
 
 #: lib/game_room_changelog.rb:468
 msgid "In Quiz, Ctrl+B marks the current question for reporting and Ctrl+Shift+B marks the previous one without interrupting play. After leaving the table, you can describe the problem and send it to the author."
@@ -21588,6 +21608,10 @@ msgstr "En las manos de cartas compatibles, Izquierda y Derecha saltan entre pal
 #: lib/game_room_changelog.rb:779
 msgid "In supported card hands, Left and Right jump between suits or colours, while Up and Down browse the entire hand in its displayed order."
 msgstr "En las manos compatibles, las flechas izquierda y derecha saltan entre palos o colores, mientras que arriba y abajo recorren toda la mano en el orden de la lista."
+
+#: lib/game_room_changelog.rb:931
+msgid "In team Spades, bots protect a partner's nil bid instead of trying to give the other team an extra trick. In UNO, an unsuccessful interception no longer makes a sound that gives it away."
+msgstr "En Picas por equipos, el bot protege la apuesta de cero bazas de su compañero en vez de intentar ceder una baza de más a los rivales. En UNO ya no suena el intento fallido de interceptar una carta."
 
 #: lib/game_room_changelog.rb:917
 msgid "In team Spades, partners sit opposite each other. V reads the tricks won against the bids already made, then the total number of completed tricks. A nil bid has its own sound."
@@ -31956,7 +31980,7 @@ msgstr "Guardar cambios del torneo"
 msgid "Saved drafts"
 msgstr "Borradores guardados"
 
-#: __app.rb:1525 __app.rb:319 lib/recordings/runtime.rb:105
+#: __app.rb:1525 __app.rb:319 lib/recordings/runtime.rb:107
 msgid "Saved games"
 msgstr "Partidas guardadas"
 
@@ -32024,7 +32048,7 @@ msgstr "Guardando los ajustes de notificaciones"
 msgid "Saving question for a report"
 msgstr "Guardando la pregunta para informar de un error"
 
-#: lib/recordings/runtime.rb:95
+#: lib/recordings/runtime.rb:97
 msgid "Saving replay"
 msgstr "Guardando repetición"
 
@@ -36839,7 +36863,7 @@ msgstr ""
 msgid "The history has been added to Histories and replays."
 msgstr "El historial se ha añadido a Historiales y repeticiones."
 
-#: lib/recordings/runtime.rb:129
+#: lib/recordings/runtime.rb:131
 msgid "The history or replay could not be opened or saved. The existing files have not been removed."
 msgstr "No se ha podido abrir o guardar el historial o la repetición. No se han borrado los archivos existentes."
 
@@ -37656,7 +37680,7 @@ msgstr "Se ha exportado el registro."
 msgid "The recording has been sent."
 msgstr "Se ha enviado el registro."
 
-#: lib/recordings/runtime.rb:91
+#: lib/recordings/runtime.rb:93
 msgid "The recording is not available yet."
 msgstr "La repetición aún no está disponible."
 
@@ -37672,7 +37696,7 @@ msgstr "Se ha enviado el registro, pero no se ha podido borrar el mensaje enviad
 msgid "The registration source contains unresolved conflicts. The last valid view is retained."
 msgstr ""
 
-#: lib/recordings/runtime.rb:96
+#: lib/recordings/runtime.rb:98
 msgid "The replay has been added to Histories and replays."
 msgstr "La repetición se ha añadido a Historiales y repeticiones."
 
@@ -43472,6 +43496,10 @@ msgstr ""
 #: games/generated/rulebooks/duck_racing.rb:136
 msgid "You can save the race between turns, once the challenge and any other events from the move have finished."
 msgstr ""
+
+#: lib/game_room_changelog.rb:934
+msgid "You can send a table chat message while waiting for a move to be confirmed. The room activity list loads in the background, and long games do less work when refreshing the table."
+msgstr "Puedes enviar un mensaje al chat de la mesa sin esperar la confirmación de tu jugada. La lista de actividad de las mesas se carga en segundo plano y actualizar una partida larga requiere menos trabajo."
 
 #: lib/game_room_changelog.rb:758
 msgid "You can set a display name in General settings. Player lists and history use the full name, while game announcements use the first name."

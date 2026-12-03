@@ -8166,6 +8166,10 @@ msgstr "После окончания хода другие игроки дол�
 msgid "After time expires, everyone may inspect the cards used in that turn. Discuss disputed decisions, then the table master can change a result to guessed, skipped, violation or no points. Changes appear in the history. The master must approve the review before play continues; approved turns cannot be edited later."
 msgstr "После истечения времени все могут осмотреть карты, использованные в этом ходе. Обсудите спорные решения, затем мастер стола может изменить результат на «угадывание», «пропущено», «нарушение» или «без очков». Изменения отображаются в истории. Мастер должен одобрить проверку до продолжения игры; одобренные ходы позже редактировать нельзя."
 
+#: lib/game_room_changelog.rb:935
+msgid "After you change accounts, saved games, quiz drafts, replays and statistics from the previous login no longer appear in the new session. An interrupted music download is no longer marked as complete."
+msgstr "После смены учётной записи в новой сессии больше не появляются сохранённые игры, черновики вопросов, записи партий и статистика из предыдущей сессии. Прерванная загрузка музыки больше не отмечается как завершённая."
+
 #: games/generated/rulebooks/biblios.rb:15
 msgid "After you finish distributing, the other players each choose one public card, starting with the next seat. In a four-player game, you therefore keep one, reserve one for auction and let the other three players choose from the three public cards. Then the next player distributes gifts. Continue until the gift deck is exhausted."
 msgstr "Закончив распределение, остальные игроки по очереди выбирают по одной открытой карте, начиная с игрока на следующем месте. При игре вчетвером вы тайно оставляете одну карту себе, одну кладёте в стопку аукциона, а трое других игроков выбирают по карте из трёх открытых. Затем подарки распределяет следующий игрок. Так продолжается, пока колода подарков не закончится."
@@ -11564,6 +11568,10 @@ msgstr "Кража карты"
 msgid "Card sorting disabled."
 msgstr "Сортировка карт отключена."
 
+#: lib/game_room_changelog.rb:932
+msgid "Card sounds now come from the correct seats in team trick-taking games. In Tysiac, they follow the actual order of play even when the fourth player sits out."
+msgstr "В командных играх на взятки звук карты слышен с места сыгравшего её игрока. В «Тысяче» направление звука соответствует порядку ходов, даже если четвёртый игрок пропускает раздачу."
+
 msgid "Card values and identities"
 msgstr "Значения и идентификация карт"
 
@@ -11722,6 +11730,10 @@ msgstr "Боты в Денежном аукционе осторожнее то�
 #: lib/game_room_changelog.rb:787
 msgid "Cash Auction chests adjust the final balance by 5–35%: a 60% chance of a gain, 30% of a loss and 10% of no change, with larger changes less likely. They open automatically after five seconds, followed by their contents and a four-second pause before the result."
 msgstr "Сундуки в Денежном аукционе меняют итоговый баланс на 5–35 %: шанс прибавки — 60 %, потери — 30 %, отсутствия изменений — 10 %. Большие изменения выпадают реже. Сундуки автоматически открываются через пять секунд, затем объявляется их содержимое, а после четырёхсекундной паузы — результат."
+
+#: lib/game_room_changelog.rb:929
+msgid "Cash Auction clears a rejected bid without erasing the next amount you have started typing. A bid from an earlier question no longer reappears in a later auction."
+msgstr "В игре «Аукцион за деньги» отклонённая ставка исчезает из поля. Если вы уже вводите новую сумму, она не сотрётся. Подтверждение ставки по предыдущему вопросу больше не появляется на следующих торгах."
 
 #: games/generated/rulebooks/cash_auction.rb:10
 msgid "Cash Auction combines bidding with quiz questions. Each question has four choices and exactly one correct answer. Two to eight players can take part, including bots. Everyone starts with 1000 points. Your aim is to have the most points among the players still in the match after all black chests have been opened."
@@ -19957,7 +19969,7 @@ msgstr "Игры на главном экране"
 msgid "Games started: %{count}"
 msgstr "Начато игр: %{count}"
 
-#: lib/recordings/runtime.rb:105
+#: lib/recordings/runtime.rb:107
 msgid "Games to resume"
 msgstr "Партии для продолжения"
 
@@ -20582,7 +20594,7 @@ msgctxt "categories"
 msgid "Historical figure"
 msgstr "Историческая личность"
 
-#: lib/recordings/runtime.rb:105 lib/recordings/ui.rb:49
+#: lib/recordings/runtime.rb:107 lib/recordings/ui.rb:49
 msgid "Histories and replays"
 msgstr "Истории и повторы"
 
@@ -21407,6 +21419,10 @@ msgstr "В Утиных гонках испытание «Посчитай ут�
 msgid "In Duck Racing, V opens the track at your duck's current square instead of the start of the list."
 msgstr "Клавиша V теперь открывает карту Утиных гонок на клетке вашей утки, а не в начале списка."
 
+#: lib/game_room_changelog.rb:930
+msgid "In Duck Racing, a change of host no longer skips or repeats a frozen player's missed turn, and the final lap is announced only once."
+msgstr "В «Утиных гонках» после смены ведущего замороженный игрок пропускает положенное число ходов. О начале последнего круга сообщается только один раз."
+
 #: lib/game_room_changelog.rb:464
 msgid "In Duck Racing, each player now starts Simon, Repeat the rhythm and Hit the duck independently, without waiting for everyone to confirm readiness. You can try the sounds before starting. Results are compared after everyone finishes."
 msgstr "В Утиных гонках каждый игрок теперь самостоятельно начинает свою попытку в испытаниях «Саймон», «Повторите ритм» и «Попадите в утку», не дожидаясь готовности остальных. Перед началом можно попробовать звуки. Результаты сравниваются, когда все закончат."
@@ -21494,6 +21510,10 @@ msgstr "В Pong клавиши Left и Right перемещают ракетку
 #: games/generated/rulebooks/monopoly.rb:32
 msgid "In Power Games, a negative balance ends your current turn. The other players take their turns before your next one begins. Then you can sell buildings, mortgage properties or arrange a trade to cover the shortfall. Roll remains the main action, but tells you how much is missing instead of rolling while the balance is negative. A payment charged outside your turn does not interrupt the current player's move."
 msgstr "В игровой комнате отрицательный баланс заканчивает ваш текущий ход. Другие игроки делают свои ходы до начала вашего следующего. Затем вы можете продавать здания, закладывать имущество или организовать обмен, чтобы покрыть нехватку средств. Бросок кубиков остаётся основным действием, но показывает, сколько не хватает, вместо того чтобы бросать кубики при отрицательном балансе. Платёж, списанный вне вашего хода, не прерывает ход текущего игрока."
+
+#: lib/game_room_changelog.rb:933
+msgid "In Quiz Party and Categories it is clearer when to answer and when to wait. If the time warning in Categories arrives late, it reads the time actually left."
+msgstr "В «Викторине» и «Категориях» стало понятнее, когда можно отвечать, а когда нужно подождать. Запоздавшее предупреждение в «Категориях» сообщает, сколько секунд действительно осталось."
 
 #: lib/game_room_changelog.rb:468
 msgid "In Quiz, Ctrl+B marks the current question for reporting and Ctrl+Shift+B marks the previous one without interrupting play. After leaving the table, you can describe the problem and send it to the author."
@@ -21828,6 +21848,10 @@ msgstr "В поддерживаемых карточных руках стрел
 #: lib/game_room_changelog.rb:779
 msgid "In supported card hands, Left and Right jump between suits or colours, while Up and Down browse the entire hand in its displayed order."
 msgstr "В поддерживаемых руках стрелки влево и вправо переходят между мастями или цветами, а вверх и вниз перебирают всю руку в порядке списка."
+
+#: lib/game_room_changelog.rb:931
+msgid "In team Spades, bots protect a partner's nil bid instead of trying to give the other team an extra trick. In UNO, an unsuccessful interception no longer makes a sound that gives it away."
+msgstr "В командных «Пиках» бот помогает партнёру выполнить заявку на ноль взяток, а не пытается отдать соперникам лишнюю взятку. В UNO неудачная попытка перехвата больше не выдаёт себя звуком."
 
 #: lib/game_room_changelog.rb:917
 msgid "In team Spades, partners sit opposite each other. V reads the tricks won against the bids already made, then the total number of completed tricks. A nil bid has its own sound."
@@ -32304,7 +32328,7 @@ msgstr "Сохранить изменения турнира"
 msgid "Saved drafts"
 msgstr "Сохранённые черновики"
 
-#: __app.rb:1525 __app.rb:319 lib/recordings/runtime.rb:105
+#: __app.rb:1525 __app.rb:319 lib/recordings/runtime.rb:107
 msgid "Saved games"
 msgstr "Сохранённые партии"
 
@@ -32372,7 +32396,7 @@ msgstr "Сохранение настроек уведомлений"
 msgid "Saving question for a report"
 msgstr "Сохранение вопроса для сообщения об ошибке"
 
-#: lib/recordings/runtime.rb:95
+#: lib/recordings/runtime.rb:97
 msgid "Saving replay"
 msgstr "Сохранение повтора"
 
@@ -37218,7 +37242,7 @@ msgstr "Побеждает наибольшая сумма до 21 включи�
 msgid "The history has been added to Histories and replays."
 msgstr "История добавлена в раздел «Истории и повторы»."
 
-#: lib/recordings/runtime.rb:129
+#: lib/recordings/runtime.rb:131
 msgid "The history or replay could not be opened or saved. The existing files have not been removed."
 msgstr "Не удалось открыть или сохранить историю или повтор. Существующие файлы не удалены."
 
@@ -38040,7 +38064,7 @@ msgstr "Запись экспортирована."
 msgid "The recording has been sent."
 msgstr "Запись отправлена."
 
-#: lib/recordings/runtime.rb:91
+#: lib/recordings/runtime.rb:93
 msgid "The recording is not available yet."
 msgstr "Запись пока недоступна."
 
@@ -38056,7 +38080,7 @@ msgstr "Запись отправлена, но удалить отправле�
 msgid "The registration source contains unresolved conflicts. The last valid view is retained."
 msgstr "Источник регистраций содержит неразрешённые конфликты. Сохранено последнее достоверное представление."
 
-#: lib/recordings/runtime.rb:96
+#: lib/recordings/runtime.rb:98
 msgid "The replay has been added to Histories and replays."
 msgstr "Повтор добавлен в раздел «Истории и повторы»."
 
@@ -43885,6 +43909,10 @@ msgstr "Вы можете сохранить игру только в начал
 #: games/generated/rulebooks/duck_racing.rb:136
 msgid "You can save the race between turns, once the challenge and any other events from the move have finished."
 msgstr "Гонку можно сохранить между ходами после окончания испытания и других событий хода."
+
+#: lib/game_room_changelog.rb:934
+msgid "You can send a table chat message while waiting for a move to be confirmed. The room activity list loads in the background, and long games do less work when refreshing the table."
+msgstr "Сообщение в чат стола можно отправить, не дожидаясь подтверждения хода. Список активности за столами загружается в фоне, а обновление стола в долгих партиях требует меньше ресурсов."
 
 #: lib/game_room_changelog.rb:758
 msgid "You can set a display name in General settings. Player lists and history use the full name, while game announcements use the first name."

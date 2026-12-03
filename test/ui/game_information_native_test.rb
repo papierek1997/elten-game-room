@@ -26,9 +26,11 @@ tick = 0.0
   clock = GameRoomSessionClock.new(sample:->{1100},elapsed:->{tick},wall:->{1100})
   screen.instance_variable_set(:@action_clock,clock)
   actions = []
+  invoked = []
   shortcuts = game.game_shortcuts(replay,viewer)
   GameRoomShortcutBindings.bind(layout.form,layout.shortcut_fields,shortcuts,
     consume:->(*) { EltenAPI::KeyboardState.clear_current_frame }) do |shortcut|
+    invoked << shortcut
     result = screen.send(:activate_game_shortcut,shortcut,layout.surface,replay:replay)
     actions << result if result.is_a?(GameSurfaces::Action)
   end
@@ -66,14 +68,18 @@ tick = 0.0
   assert(layout.surface.fields.first.equal?(layout.form.fields[layout.form.index]), 'Readout changed focus')
   layout.form.index = layout.form.fields.index(layout.chat)
   driver.frame(layout.form)
+  draft = layout.chat.text.dup
+  layout.chat.index = layout.chat.check = draft.length
   SpeechOutput.reset
   driver.frame(layout.form,driver.tap(0x54,modifiers:[0x11]),characters:'t')
   assert(SpeechOutput.calls.map(&:first) == [expected], 'Modified informational keys stopped working while typing')
-  assert(layout.chat.text.include?('Keep this draft.'), 'Readout cleared the chat draft')
+  assert(layout.chat.text == draft, 'Modified shortcut changed the chat draft')
   driver.frame(layout.form)
   SpeechOutput.reset
+  prior = invoked.size
   driver.frame(layout.form,driver.tap(0x54),characters:'t')
-  assert(SpeechOutput.calls.map(&:first).none? { |text| text == expected } && actions.empty?, 'Ordinary typed T invokes duration or submits a move')
+  assert(invoked.size == prior && actions.empty?, 'Plain T in chat invoked a game shortcut')
+  assert(layout.chat.text == draft + 't', 'Plain T must be inserted in the chat draft exactly once')
 end
 
 GameRoomTestLocalization.use_language('en')

@@ -8049,6 +8049,10 @@ msgstr ""
 msgid "After time expires, everyone may inspect the cards used in that turn. Discuss disputed decisions, then the table master can change a result to guessed, skipped, violation or no points. Changes appear in the history. The master must approve the review before play continues; approved turns cannot be edited later."
 msgstr ""
 
+#: lib/game_room_changelog.rb:935
+msgid "After you change accounts, saved games, quiz drafts, replays and statistics from the previous login no longer appear in the new session. An interrupted music download is no longer marked as complete."
+msgstr ""
+
 #: games/generated/rulebooks/biblios.rb:15
 msgid "After you finish distributing, the other players each choose one public card, starting with the next seat. In a four-player game, you therefore keep one, reserve one for auction and let the other three players choose from the three public cards. Then the next player distributes gifts. Continue until the gift deck is exhausted."
 msgstr ""
@@ -11440,6 +11444,10 @@ msgstr ""
 msgid "Card sorting disabled."
 msgstr ""
 
+#: lib/game_room_changelog.rb:932
+msgid "Card sounds now come from the correct seats in team trick-taking games. In Tysiac, they follow the actual order of play even when the fourth player sits out."
+msgstr ""
+
 msgid "Card values and identities"
 msgstr ""
 
@@ -11596,6 +11604,10 @@ msgstr ""
 
 #: lib/game_room_changelog.rb:787
 msgid "Cash Auction chests adjust the final balance by 5–35%: a 60% chance of a gain, 30% of a loss and 10% of no change, with larger changes less likely. They open automatically after five seconds, followed by their contents and a four-second pause before the result."
+msgstr ""
+
+#: lib/game_room_changelog.rb:929
+msgid "Cash Auction clears a rejected bid without erasing the next amount you have started typing. A bid from an earlier question no longer reappears in a later auction."
 msgstr ""
 
 #: games/generated/rulebooks/cash_auction.rb:10
@@ -19823,7 +19835,7 @@ msgstr ""
 msgid "Games started: %{count}"
 msgstr ""
 
-#: lib/recordings/runtime.rb:105
+#: lib/recordings/runtime.rb:107
 msgid "Games to resume"
 msgstr ""
 
@@ -20448,7 +20460,7 @@ msgctxt "categories"
 msgid "Historical figure"
 msgstr ""
 
-#: lib/recordings/runtime.rb:105 lib/recordings/ui.rb:49
+#: lib/recordings/runtime.rb:107 lib/recordings/ui.rb:49
 msgid "Histories and replays"
 msgstr ""
 
@@ -21264,6 +21276,10 @@ msgstr ""
 msgid "In Duck Racing, V opens the track at your duck's current square instead of the start of the list."
 msgstr ""
 
+#: lib/game_room_changelog.rb:930
+msgid "In Duck Racing, a change of host no longer skips or repeats a frozen player's missed turn, and the final lap is announced only once."
+msgstr ""
+
 #: lib/game_room_changelog.rb:464
 msgid "In Duck Racing, each player now starts Simon, Repeat the rhythm and Hit the duck independently, without waiting for everyone to confirm readiness. You can try the sounds before starting. Results are compared after everyone finishes."
 msgstr ""
@@ -21350,6 +21366,10 @@ msgstr ""
 
 #: games/generated/rulebooks/monopoly.rb:32
 msgid "In Power Games, a negative balance ends your current turn. The other players take their turns before your next one begins. Then you can sell buildings, mortgage properties or arrange a trade to cover the shortfall. Roll remains the main action, but tells you how much is missing instead of rolling while the balance is negative. A payment charged outside your turn does not interrupt the current player's move."
+msgstr ""
+
+#: lib/game_room_changelog.rb:933
+msgid "In Quiz Party and Categories it is clearer when to answer and when to wait. If the time warning in Categories arrives late, it reads the time actually left."
 msgstr ""
 
 #: lib/game_room_changelog.rb:468
@@ -21684,6 +21704,10 @@ msgstr ""
 
 #: lib/game_room_changelog.rb:779
 msgid "In supported card hands, Left and Right jump between suits or colours, while Up and Down browse the entire hand in its displayed order."
+msgstr ""
+
+#: lib/game_room_changelog.rb:931
+msgid "In team Spades, bots protect a partner's nil bid instead of trying to give the other team an extra trick. In UNO, an unsuccessful interception no longer makes a sound that gives it away."
 msgstr ""
 
 #: lib/game_room_changelog.rb:917
@@ -32140,7 +32164,7 @@ msgstr ""
 msgid "Saved drafts"
 msgstr ""
 
-#: __app.rb:1525 __app.rb:319 lib/recordings/runtime.rb:105
+#: __app.rb:1525 __app.rb:319 lib/recordings/runtime.rb:107
 msgid "Saved games"
 msgstr ""
 
@@ -32208,7 +32232,7 @@ msgstr ""
 msgid "Saving question for a report"
 msgstr ""
 
-#: lib/recordings/runtime.rb:95
+#: lib/recordings/runtime.rb:97
 msgid "Saving replay"
 msgstr ""
 
@@ -37044,7 +37068,7 @@ msgstr ""
 msgid "The history has been added to Histories and replays."
 msgstr ""
 
-#: lib/recordings/runtime.rb:129
+#: lib/recordings/runtime.rb:131
 msgid "The history or replay could not be opened or saved. The existing files have not been removed."
 msgstr ""
 
@@ -37864,7 +37888,7 @@ msgstr ""
 msgid "The recording has been sent."
 msgstr ""
 
-#: lib/recordings/runtime.rb:91
+#: lib/recordings/runtime.rb:93
 msgid "The recording is not available yet."
 msgstr ""
 
@@ -37880,7 +37904,7 @@ msgstr ""
 msgid "The registration source contains unresolved conflicts. The last valid view is retained."
 msgstr ""
 
-#: lib/recordings/runtime.rb:96
+#: lib/recordings/runtime.rb:98
 msgid "The replay has been added to Histories and replays."
 msgstr ""
 
@@ -43693,6 +43717,10 @@ msgstr ""
 
 #: games/generated/rulebooks/duck_racing.rb:136
 msgid "You can save the race between turns, once the challenge and any other events from the move have finished."
+msgstr ""
+
+#: lib/game_room_changelog.rb:934
+msgid "You can send a table chat message while waiting for a move to be confirmed. The room activity list loads in the background, and long games do less work when refreshing the table."
 msgstr ""
 
 #: lib/game_room_changelog.rb:758
