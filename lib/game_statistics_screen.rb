@@ -46,16 +46,6 @@ end
 class GameRoomStatisticsScreen
   using GameRoomLocalization::Translations
 
-  class Form < GameRoomUI::Form
-    attr_writer :statistics_update
-
-    def update
-      super
-      @statistics_update&.call
-    end
-  end
-  private_constant :Form
-
   def initialize(program:, reader:, years_reader:, registry:, today: -> { GameRoomStatistics::Periods.today }, valid: -> { true }, unavailable: -> { nil })
     @program, @reader, @years_reader, @registry, @today = program, reader, years_reader, registry, today
     @valid = valid
@@ -76,7 +66,7 @@ class GameRoomStatisticsScreen
     @table.add_tip(text(_("Enter: show the selected game's mode breakdown.")))
     refresh = Button.new(text(_("Refresh")))
     back = Button.new(text(_("Back")))
-    @form = Form.new([@summary, @period_list, @table, refresh, details, back], program: @program, quiet: true)
+    @form = GameRoomUI::StatisticsForm.new([@summary, @period_list, @table, refresh, details, back], program: @program, quiet: true)
     @form.statistics_update = method(:update)
     @form.cancel_button = back
     @form.accept_button = details

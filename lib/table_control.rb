@@ -96,16 +96,22 @@ class GameRoomTableControl
 
   def owner_at(sequence)
     return nil unless @complete
-    record = @records.reverse.find { |r| (r.packet["data"]["from"].zero? ? r.sequence : r.packet["data"]["from"]) <= sequence }
-    record ? record.packet["data"]["owner"] : @founder
+    @records.reverse_each do |record|
+      data = record.packet["data"]
+      from = data["from"]
+      return data["owner"] if (from.zero? ? record.sequence : from) <= sequence
+    end
+    @founder
   end
 
   def controllers(session_id, before: Float::INFINITY)
     return {} unless @complete
-    record = @records.reverse.find do |r|
-      r.sequence < before && r.packet["data"]["session_id"] == session_id.to_i
+    @records.reverse_each do |record|
+      next unless record.sequence < before
+      data = record.packet["data"]
+      return data["controllers"].dup if data["session_id"] == session_id.to_i
     end
-    record ? record.packet["data"]["controllers"].dup : {}
+    {}
   end
 
   def epoch
@@ -113,8 +119,11 @@ class GameRoomTableControl
   end
 
   def epoch_at(sequence)
-    record = @records.reverse.find { |r| r.sequence < sequence }
-    record ? (@record_epochs[record.sequence] || self.class.anchor(record)['digest']) : 'initial'
+    @records.reverse_each do |record|
+      next unless record.sequence < sequence
+      return @record_epochs[record.sequence] || self.class.anchor(record)['digest']
+    end
+    'initial'
   end
 
   def current_owner

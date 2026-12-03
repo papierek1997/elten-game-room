@@ -1,7 +1,5 @@
 require_relative '../support/background_help_native'
 require_relative '../support/assertions'
-require EltenTestHost.file('src/ui/controls/grid_box.rb')
-GridBox = EltenAPI::Controls::GridBox
 Session = EltenAPI::Structs::Session unless defined?(Session)
 Session.name = 'Bob'
 require_relative '../../lib/game_surfaces'

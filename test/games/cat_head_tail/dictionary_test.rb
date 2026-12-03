@@ -1,4 +1,4 @@
-require_relative "../../support/cat_head_tail_dictionary"
+require_relative "../../support/binary_rule_dictionary"
 
 repository = Object.new
 def repository.players_for(session); session.fetch("__players"); end
@@ -6,7 +6,7 @@ def repository.actor_of(event, _session); event.fetch("actor"); end
 def repository.event_id(event); event.fetch("id"); end
 
 [:pl, :en, :missing_translation].each do |language|
-  $cht_language = language
+  $rules_english = language != :pl
   GameRoomTestLocalization.use_language(language)
   game = EltenGameRoom::GAME_REGISTRY.build("cat_head_tail")
   expected_summary = language == :pl ? "do 100 punktów" : "to 100 points"

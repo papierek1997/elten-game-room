@@ -1461,8 +1461,8 @@ class GameRoomLiveSessionStore
     [boundaries, revision]
   end
 
-  def records_for(table_id, read_only: false)
-    source, raw, generation, corrections, cache = @mutex.synchronize do
+  def snapshot_validation_inputs(table_id)
+    @mutex.synchronize do
       room = @rooms[table_id]
       source = room&.records
       generation = room&.record_generation || 0
@@ -1476,6 +1476,10 @@ class GameRoomLiveSessionStore
       end
       [source, raw, generation, room&.history_corrections || 0, cached]
     end
+  end
+
+  def records_for(table_id, read_only: false)
+    source, raw, generation, corrections, cache = snapshot_validation_inputs(table_id)
     native = active_session(table_id)
     anchor = control_metadata(native)[GameRoomTableControl::ANCHOR_KEY]
     metadata = native&.metadata.to_h
