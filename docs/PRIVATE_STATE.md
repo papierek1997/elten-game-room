@@ -41,9 +41,10 @@ safeguard as leaving normally.
 
 ## Server-private tournament hands
 
-Tournament Mille Bornes, Spades, Bridge, Bouillabaisse, Scopa, Thousand, 3-5-8, 99, Poker, War, Rummy, Makao,
-Domino, Mexican Train, Scrabble, Biblios, UNO and Taboo tables advertise
-protocol 9 and `private_cards: 1`.
+For tournament games that register a private pool (for example Spades, Biblios,
+UNO or Mahjong), the table advertises protocol 9 and `private_cards: 1`.
+Use `GameRoomPrivateCards.supported?(game_id)` after loading the game registry
+to check support; the registrations are the authoritative list.
 Normal tables use protocol 8 and a public server-generated shuffle seed, retaining
 bots, seat replacement and archives. A protocol-9 start cannot omit private mode,
 restore an archive or include a bot. Games opt in through `GameRoomPrivateCards`.
@@ -133,8 +134,11 @@ receipts at the front of the deck. That dealer knows those reserved cards; when
 another player draws one, it must be technically disclosed. A 0/7 transfer
 discloses the entire transferred hand, but does not add a hand-reveal UI.
 
-A native reveal is irreversible even when its attached game move is rejected,
-for example a late UNO interception. The ledger retains this authenticated
+In UNO, an attempted interception which already fails against the visible
+discard does not reveal the attempted card: the miss and its penalty are public,
+but the card remains in the player's hand. If the card matches when submitted
+but another accepted play changes the discard first, a native reveal already
+sent cannot be undone. The ledger retains this authenticated
 evidence in `private_known` separately from accepted use and `private_public`.
 A later legal move reuses the evidence through the existing claim path, checking
 the receipt owner, card positions and single use. Do not send another native

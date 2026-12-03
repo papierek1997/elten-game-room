@@ -326,7 +326,8 @@ po jej zakończeniu wraca tło menu. To ustawienia tylko Twojego odsłuchu.
 Przy pierwszym uruchomieniu Power Games zaproponuje pobranie podkładów do gier
 (około 84 MB). Możesz też wybrać „Pobierz podkłady dźwiękowe do gier” w
 „Ustawieniach” → „Dźwięki”. Po pobraniu przycisk zmieni nazwę na „Usuń pobrane
-podkłady dźwiękowe do gier”. Podkłady włączysz lub wyłączysz polem „Odtwarzaj
+podkłady dźwiękowe do gier”. Jeśli pobieranie przerwie się po zapisaniu części
+plików, możesz je wznowić albo usunąć już pobrane pliki. Podkłady włączysz lub wyłączysz polem „Odtwarzaj
 pobrane podkłady dźwiękowe do gier”. Jeśli włączysz własny plik dla rozgrywki,
 usłyszysz go w pierwszej kolejności. Suwak „Głośność podkładów muzycznych do
 gier” steruje oboma rodzajami podkładu. Na obu suwakach muzyki strzałka w górę

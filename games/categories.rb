@@ -347,7 +347,7 @@ module GameRoomGames
     def automatic_action(replay, actor, context: nil)
       state = replay.state
       if state[:phase] == :revealing
-        if !player_hash_key?(state[:reveals], actor) && player_hash_key?(state[:commitments], actor)
+        if awaiting_answer_reveal?(state, actor)
           envelope = private_answer_envelope(state, actor, context)
           return surface_action("automatic", "reveal", "envelope" => envelope) if envelope != nil
         end
@@ -378,8 +378,7 @@ module GameRoomGames
       return true if same_user?(actor, table_owner)
 
       state = replay.state
-      state[:phase] == :revealing && player_hash_key?(state[:commitments], actor) &&
-        !player_hash_key?(state[:reveals], actor)
+      state[:phase] == :revealing && awaiting_answer_reveal?(state, actor)
     end
 
     def automatic_action_due?(replay, actor, context: nil)
@@ -401,8 +400,7 @@ module GameRoomGames
 
     def automatic_actor(replay, viewer, table_owner:)
       state = replay.state
-      return viewer if state[:phase] == :revealing && player_hash_key?(state[:commitments], viewer) &&
-        !player_hash_key?(state[:reveals], viewer)
+      return viewer if state[:phase] == :revealing && awaiting_answer_reveal?(state, viewer)
       super
     end
 
@@ -424,7 +422,9 @@ module GameRoomGames
       remaining = state[:deadline].to_i - now.to_i
       announcements = []
       if state[:options].fetch('round_time').to_i >= 20 && remaining.between?(1, 20)
-        announcements << ["categories:#{round_id(state)}:twenty", _("20 seconds remain."), "buzzer2", :skip_on_reconstruction]
+        text = remaining == 20 ? _("20 seconds remain.") :
+          n_('%{seconds} second', '%{seconds} seconds', remaining) % {seconds: remaining}
+        announcements << ["categories:#{round_id(state)}:twenty", text, "buzzer2", :skip_on_reconstruction]
       end
       if remaining <= 0
         announcements << ["categories:#{round_id(state)}:expired", _("Time is up."), "buzzer", :skip_on_reconstruction]
@@ -449,7 +449,7 @@ module GameRoomGames
       when :answering
         player_hash_key?(state[:commitments], participant) ? _("finished writing") : _("writing")
       when :revealing
-        player_hash_key?(state[:reveals], participant) ? nil : _("waiting to reveal")
+        _("waiting to reveal") if awaiting_answer_reveal?(state, participant)
       when :review
         _("waiting for the judge")
       else
@@ -505,7 +505,7 @@ module GameRoomGames
       action = event["action"].to_s
       actor = repository.actor_of(event)
       event_id = repository.event_id(event)
-      entries = replay.history.select { |entry| entry.event_id.to_i == event_id }
+      entries = GameRoomSnapshot.history_for_event(replay.history, event_id)
       if (action.start_with?("review_") || action == "review_commit") && same_user?(actor, viewer)
         if %w[review_unique review_partial review_duplicate review_incorrect review_correct].include?(action) &&
             entries.any? { |entry| entry.kind == :review }
@@ -621,15 +621,17 @@ module GameRoomGames
     end
 
     def review_surface(state, viewer)
-      if same_user?(state[:judge], viewer)
-        return with_cancel_command(review_spec(state), state, viewer)
+      surface = if same_user?(state[:judge], viewer)
+        review_spec(state)
+      else
+        information_surface(
+          "review_waiting",
+          _("%{judge} is reviewing the answers. Confirmed assessments will appear in the game history.") % {
+            judge: participant_name(state[:judge])
+          }
+        )
       end
-      information_surface(
-        "review_waiting",
-        _("%{judge} is reviewing the answers. Confirmed assessments will appear in the game history.") % {
-          judge: participant_name(state[:judge])
-        }
-      )
+      with_cancel_command(surface, state, viewer)
     end
 
     def review_spec(state)

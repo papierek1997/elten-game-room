@@ -1185,15 +1185,15 @@ module GameRoomGames
 
     def poker_public_ranges(replay)
       source = GameRoomParticipantDecisionEvents.for(replay)
-      cache_key = [replay.object_id, source.object_id, source.size, replay.history.size]
+      cache_key = [source.object_id, source.size, replay.history.object_id, replay.history.size, replay.state[:options]['variant']]
       return @poker_public_ranges if @poker_public_ranges_replay.equal?(replay) && @poker_public_ranges_key == cache_key
-      events = source.to_a
+      events = source.is_a?(Array) ? source : source.to_a
       start = events.rindex { |event| event["action"] == "deal" }
       events = events[(start + 1)..] if start
       ranges = Hash.new(0)
       ranges[:pressure] = {}
       ranges[:decisions] = {}
-      bets = replay.history.select { |entry| entry.field == 'poker_bet' }.to_h { |entry| [entry.event_id, entry.value] }
+      bets = poker_current_bets(replay.history, events)
       events.each do |event|
         next unless event["action"] == "bet"
         name = event["value"].to_s.split("|", 2).first
@@ -1224,6 +1224,23 @@ module GameRoomGames
       @poker_public_ranges_key, @poker_public_ranges = cache_key, ranges
       @poker_public_ranges_replay = replay
       ranges
+    end
+
+    def poker_current_bets(history, events)
+      # Only the current hand needs exact bet sizes. The longer, bounded
+      # opponent profile below still learns from earlier hands.
+      if history.is_a?(GameRoomSnapshot::HistoryLog) && history.owned? && history.ordered
+        return events.each_with_object({}) do |event, bets|
+          next unless event['action'] == 'bet'
+          id = event['id'] || event['__id']
+          next unless id
+          entry = history.for_event(id.to_i).reverse_each.find { |row| row.field == 'poker_bet' && row.event_id == id }
+          bets[id] = entry.value if entry
+        end
+      end
+      # Raw recordings and corrections are not necessarily ordered. Walk
+      # them once, preserving the last entry for an ID, never once per bet.
+      history.each_with_object({}) { |row, bets| bets[row.event_id] = row.value if row.field == 'poker_bet' }
     end
 
     def poker_public_exchanges(replay)

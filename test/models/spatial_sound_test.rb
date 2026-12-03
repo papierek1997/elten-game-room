@@ -150,5 +150,9 @@ saved = GameRoomPreferences.normalize({ "hrtf_enabled" => true, "hrtf_games" => 
 assert(saved["hrtf_games"] == ["war"] && saved["hrtf_enabled"], "Opt-outs lost or new game not checked")
 assert(GameRoomPreferences.hrtf_game?(saved, "war") && !GameRoomPreferences.hrtf_game?(saved, "uno") &&
   !GameRoomPreferences.hrtf_game?(defaults.merge("hrtf_enabled" => false), "uno"), "hrtf_game? ignored the switch or list")
+tail = Object.new
+tail.define_singleton_method(:to_s) { raise 'A matched preference read the rest of the catalog' }
+assert(GameRoomPreferences.hrtf_game?(defaults.merge("hrtf_games" => [:war,tail]), "war"), "A matching game did not stop the search")
+assert(!GameRoomPreferences.hrtf_game?(defaults.merge("hrtf_games" => "unknown"), "uno"), "Invalid game selection should be off")
 
 puts "PASS 3D sound: clock seats, spectator, centred cues, spatial playback/fallback, event actor, settings gates, preferences"

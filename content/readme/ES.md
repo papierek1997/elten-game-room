@@ -331,7 +331,8 @@ al terminar vuelve la de los menús. Solo afecta a lo que tú escuchas.
 La primera vez que abras Power Games, podrás descargar música para las
 partidas (unos 84 MB). También puedes hacerlo más tarde con «Descargar música
 para las partidas», en Configuración → Sonidos. Tras la descarga, el botón
-pasa a llamarse «Eliminar la música descargada para las partidas». Para decidir
+pasa a llamarse «Eliminar la música descargada para las partidas». Si la descarga
+se interrumpe cuando ya se han guardado algunas pistas, puedes reanudarla o eliminar esas pistas. Para decidir
 si quieres escucharla, usa «Reproducir la música descargada para las partidas».
 Si activas un archivo propio para las partidas, este tiene prioridad. El
 «Volumen de la música de las partidas» se aplica a ambos tipos de música.

@@ -155,11 +155,11 @@ msgstr ""
 msgid "%{card}, subtract 10"
 msgstr ""
 
-#: games/biblios.rb:1133
+#: games/biblios.rb:1130
 msgid "%{card}. %{bid}"
 msgstr ""
 
-#: games/biblios.rb:1126
+#: games/biblios.rb:1123
 msgid "%{card}. Choose how to change the Scriptorium"
 msgstr ""
 
@@ -171,15 +171,15 @@ msgstr ""
 msgid "%{card}. Total: %{total}."
 msgstr ""
 
-#: games/uno.rb:1407
+#: games/uno.rb:1410
 msgid "%{card}; any card may be played."
 msgstr ""
 
-#: games/uno.rb:1194
+#: games/uno.rb:1197
 msgid "%{card}; colour %{colour}"
 msgstr ""
 
-#: games/uno.rb:1409
+#: games/uno.rb:1412
 msgid "%{card}; current colour: %{colour}."
 msgstr ""
 
@@ -187,11 +187,11 @@ msgstr ""
 msgid "%{card}; selected"
 msgstr ""
 
-#: games/biblios.rb:1238
+#: games/biblios.rb:1235
 msgid "%{category} %{value}, letter %{letter}"
 msgstr ""
 
-#: games/biblios.rb:1221
+#: games/biblios.rb:1218
 msgid "%{category} down"
 msgstr ""
 
@@ -199,7 +199,7 @@ msgstr ""
 msgid "%{category} for letter %{letter}"
 msgstr ""
 
-#: games/biblios.rb:1219
+#: games/biblios.rb:1216
 msgid "%{category} up"
 msgstr ""
 
@@ -239,7 +239,7 @@ msgstr ""
 msgid "%{category}: %{entries}. Total: %{total}. Row points: %{points}."
 msgstr ""
 
-#: games/biblios.rb:1266
+#: games/biblios.rb:1263
 msgid "%{category}: %{player} with %{total}"
 msgstr ""
 
@@ -247,11 +247,11 @@ msgstr ""
 msgid "%{category}: %{points} points"
 msgstr ""
 
-#: games/biblios.rb:1283
+#: games/biblios.rb:1280
 msgid "%{category}: %{total}"
 msgstr ""
 
-#: games/biblios.rb:1255
+#: games/biblios.rb:1252
 msgid "%{category}: %{value}"
 msgstr ""
 
@@ -259,7 +259,7 @@ msgstr ""
 msgid "%{category}: enter %{points}"
 msgstr ""
 
-#: games/biblios.rb:1264
+#: games/biblios.rb:1261
 msgid "%{category}: nobody"
 msgstr ""
 
@@ -299,7 +299,7 @@ msgstr ""
 msgid "%{challenge}: %{players}."
 msgstr ""
 
-#: games/uno.rb:1189
+#: games/uno.rb:1192
 msgid "%{colour} %{value}"
 msgstr ""
 
@@ -337,11 +337,11 @@ msgstr ""
 msgid "%{copies} × Double %{maximum}, %{count} tiles, up to %{players} players"
 msgstr ""
 
-#: games/quiz_party.rb:789
+#: games/quiz_party.rb:784
 msgid "%{count} answered correctly."
 msgstr ""
 
-#: games/quiz_party.rb:790
+#: games/quiz_party.rb:785
 msgid "%{count} answered incorrectly."
 msgstr ""
 
@@ -423,7 +423,7 @@ msgid_plural "%{count} points"
 msgstr[0] ""
 msgstr[1] ""
 
-#: games/quiz_party.rb:930
+#: games/quiz_party.rb:925
 msgid "%{count} question"
 msgid_plural "%{count} questions"
 msgstr[0] ""
@@ -522,15 +522,15 @@ msgstr ""
 msgid "%{field}. Selected."
 msgstr ""
 
-#: games/battleship.rb:777
+#: games/battleship.rb:778
 msgid "%{field}: hit and sunk."
 msgstr ""
 
-#: games/battleship.rb:778
+#: games/battleship.rb:779
 msgid "%{field}: hit."
 msgstr ""
 
-#: games/battleship.rb:776
+#: games/battleship.rb:777
 msgid "%{field}: miss."
 msgstr ""
 
@@ -829,7 +829,7 @@ msgstr ""
 msgid "%{number}. %{question}"
 msgstr ""
 
-#: games/quiz_party.rb:1201
+#: games/quiz_party.rb:1196
 msgid "%{number}: %{answer}"
 msgstr ""
 
@@ -929,15 +929,15 @@ msgstr ""
 msgid "%{players} tie at %{total}. No points this round."
 msgstr ""
 
-#: games/categories.rb:1038
+#: games/categories.rb:1040
 msgid "%{players}: %{category}: %{answer}; decision: %{decision}."
 msgstr ""
 
-#: games/categories.rb:1047
+#: games/categories.rb:1049
 msgid "%{players}: %{category}: %{answer}; the judge changed the decision from %{previous} to %{decision}."
 msgstr ""
 
-#: games/categories.rb:1057
+#: games/categories.rb:1059
 msgid "%{players}: %{category}: %{answer}; the judge removed the assessment %{previous}."
 msgstr ""
 
@@ -970,7 +970,7 @@ msgstr ""
 msgid "%{player} accepts the proposed score."
 msgstr ""
 
-#: games/biblios.rb:660
+#: games/biblios.rb:657
 msgid "%{player} acquires %{card} and plays it at once."
 msgstr ""
 
@@ -1008,7 +1008,7 @@ msgstr ""
 msgid "%{player} answered correctly and takes the pool: %{amount}."
 msgstr ""
 
-#: games/quiz_party.rb:783
+#: games/quiz_party.rb:778
 msgid "%{player} answered correctly."
 msgstr ""
 
@@ -1016,7 +1016,7 @@ msgstr ""
 msgid "%{player} answered correctly: %{answer}. Pool won: %{amount}."
 msgstr ""
 
-#: games/quiz_party.rb:783
+#: games/quiz_party.rb:778
 msgid "%{player} answered incorrectly."
 msgstr ""
 
@@ -1061,7 +1061,7 @@ msgstr ""
 msgid "%{player} bets %{amount} on %{bet}."
 msgstr ""
 
-#: games/tysiac.rb:752
+#: games/tysiac.rb:755
 msgid "%{player} bid %{bid}."
 msgstr ""
 
@@ -1073,7 +1073,7 @@ msgstr ""
 msgid "%{player} bid nil."
 msgstr ""
 
-#: games/biblios.rb:1170 games/biblios.rb:614 games/cash_auction/presentation.rb:185 games/monopoly/auction.rb:44
+#: games/biblios.rb:1167 games/biblios.rb:611 games/cash_auction/presentation.rb:185 games/monopoly/auction.rb:44
 msgid "%{player} bids %{amount}."
 msgstr ""
 
@@ -1119,7 +1119,7 @@ msgstr ""
 msgid "%{player} buys a hint for %{price} points. Two wrong answers are removed."
 msgstr ""
 
-#: games/poker.rb:1635 lib/blackjack_auction.rb:267
+#: games/poker.rb:1652 lib/blackjack_auction.rb:267
 msgid "%{player} calls %{amount}."
 msgstr ""
 
@@ -1194,7 +1194,7 @@ msgstr ""
 msgid "%{player} changed the settings for the next game."
 msgstr ""
 
-#: games/biblios.rb:1210
+#: games/biblios.rb:1207
 msgid "%{player} changes the Scriptorium: %{change}."
 msgstr ""
 
@@ -1206,7 +1206,7 @@ msgstr ""
 msgid "%{player} changes the suit to %{suit}."
 msgstr ""
 
-#: games/poker.rb:1634 lib/blackjack_auction.rb:266
+#: games/poker.rb:1651 lib/blackjack_auction.rb:266
 msgid "%{player} checks."
 msgstr ""
 
@@ -1238,7 +1238,7 @@ msgstr ""
 msgid "%{player} chose %{user} as an observer for the next game."
 msgstr ""
 
-#: games/tysiac.rb:818
+#: games/tysiac.rb:821
 msgid "%{player} chose talon %{number}."
 msgstr ""
 
@@ -1349,7 +1349,7 @@ msgstr ""
 msgid "%{player} declared riichi, discarding %{tile}."
 msgstr ""
 
-#: games/tysiac.rb:938
+#: games/tysiac.rb:941
 msgid "%{player} declared the %{suit} marriage for %{points} points by playing %{card}. %{suit} is now trump."
 msgstr ""
 
@@ -1404,11 +1404,11 @@ msgstr ""
 msgid "%{player} discards %{card}."
 msgstr ""
 
-#: games/biblios.rb:811
+#: games/biblios.rb:808
 msgid "%{player} does not pay and is penalised."
 msgstr ""
 
-#: games/biblios.rb:1208
+#: games/biblios.rb:1205
 msgid "%{player} does not use the Church card."
 msgstr ""
 
@@ -1540,7 +1540,7 @@ msgstr ""
 msgid "%{player} finishes practice."
 msgstr ""
 
-#: games/poker.rb:1633 lib/blackjack_auction.rb:265
+#: games/poker.rb:1650 lib/blackjack_auction.rb:265
 msgid "%{player} folds."
 msgstr ""
 
@@ -1552,7 +1552,7 @@ msgstr ""
 msgid "%{player} gained no points."
 msgstr ""
 
-#: games/tysiac.rb:1529
+#: games/tysiac.rb:1532
 msgid "%{player} gave you %{card}."
 msgstr ""
 
@@ -1652,7 +1652,7 @@ msgstr ""
 msgid "%{player} invites you to be partners in %{name}."
 msgstr ""
 
-#: games/poker.rb:1637 lib/blackjack_auction.rb:273
+#: games/poker.rb:1654 lib/blackjack_auction.rb:273
 msgid "%{player} is all in for %{amount}."
 msgstr ""
 
@@ -1668,11 +1668,11 @@ msgstr ""
 msgid "%{player} is choosing a category."
 msgstr ""
 
-#: games/uno.rb:1467 games/uno.rb:494
+#: games/uno.rb:1470 games/uno.rb:494
 msgid "%{player} is choosing a colour."
 msgstr ""
 
-#: games/quiz_party.rb:561
+#: games/quiz_party.rb:557
 msgid "%{player} is choosing the category for round %{round}."
 msgstr ""
 
@@ -1710,7 +1710,7 @@ msgstr ""
 msgid "%{player} is looking at the chosen cards."
 msgstr ""
 
-#: games/tysiac.rb:1037
+#: games/tysiac.rb:1040
 msgid "%{player} is now on the barrel."
 msgstr ""
 
@@ -1742,7 +1742,7 @@ msgstr ""
 msgid "%{player} is taking a turn."
 msgstr ""
 
-#: games/categories.rb:1398 games/categories/reduction.rb:92
+#: games/categories.rb:1400 games/categories/reduction.rb:92
 msgid "%{player} is the judge."
 msgstr ""
 
@@ -1770,7 +1770,7 @@ msgstr ""
 msgid "%{player} keeps a Get out of jail card."
 msgstr ""
 
-#: games/biblios.rb:1189
+#: games/biblios.rb:1186
 msgid "%{player} keeps a card."
 msgstr ""
 
@@ -1966,7 +1966,7 @@ msgstr[1] ""
 msgid "%{player} moves to %{square}."
 msgstr ""
 
-#: games/makao.rb:1029 games/uno.rb:1460
+#: games/makao.rb:1029 games/uno.rb:1463
 msgid "%{player} must draw %{count} card."
 msgid_plural "%{player} must draw %{count} cards."
 msgstr[0] ""
@@ -1980,7 +1980,7 @@ msgstr ""
 msgid "%{player} must draw a replacement card."
 msgstr ""
 
-#: games/uno.rb:1457
+#: games/uno.rb:1460
 msgid "%{player} must draw until a %{colour} card appears."
 msgstr ""
 
@@ -2035,7 +2035,7 @@ msgstr ""
 msgid "%{player} paid %{rent} rent to %{owner}."
 msgstr ""
 
-#: games/mahjong_support/table_game.rb:432 games/tysiac.rb:741
+#: games/mahjong_support/table_game.rb:432 games/tysiac.rb:744
 msgid "%{player} passed."
 msgstr ""
 
@@ -2043,7 +2043,7 @@ msgstr ""
 msgid "%{player} passes in the auction."
 msgstr ""
 
-#: games/biblios.rb:603
+#: games/biblios.rb:600
 msgid "%{player} passes on this auction."
 msgstr ""
 
@@ -2060,7 +2060,7 @@ msgctxt "Bidding"
 msgid "%{player} passes."
 msgstr ""
 
-#: games/biblios.rb:1199
+#: games/biblios.rb:1196
 msgid "%{player} pays %{amount} Gold and takes %{card}."
 msgstr ""
 
@@ -2072,7 +2072,7 @@ msgstr ""
 msgid "%{player} pays %{amount} to each other player."
 msgstr ""
 
-#: games/biblios.rb:1195
+#: games/biblios.rb:1192
 msgid "%{player} pays %{count} cards and takes %{card}."
 msgstr ""
 
@@ -2105,7 +2105,7 @@ msgstr ""
 msgid "%{player} places %{ball} at X %{x} cm, Y %{y} cm."
 msgstr ""
 
-#: games/biblios.rb:1185
+#: games/biblios.rb:1182
 msgid "%{player} places %{card} in the public space."
 msgstr ""
 
@@ -2113,7 +2113,7 @@ msgstr ""
 msgid "%{player} places %{letter} on %{field}."
 msgstr ""
 
-#: games/biblios.rb:1187
+#: games/biblios.rb:1184
 msgid "%{player} places a card in the Auction pile."
 msgstr ""
 
@@ -2141,7 +2141,7 @@ msgstr ""
 msgid "%{player} played %{card}, now at %{miles} miles."
 msgstr ""
 
-#: games/mille_bornes/model.rb:314 games/spades.rb:775 games/three_five_eight.rb:671 games/tysiac.rb:929 games/uno/play_reduction.rb:106
+#: games/mille_bornes/model.rb:314 games/spades.rb:775 games/three_five_eight.rb:671 games/tysiac.rb:932 games/uno/play_reduction.rb:106
 msgid "%{player} played %{card}."
 msgstr ""
 
@@ -2245,7 +2245,7 @@ msgstr ""
 msgid "%{player} raises by %{increase}, to %{amount}."
 msgstr ""
 
-#: games/poker.rb:1636
+#: games/poker.rb:1653
 msgid "%{player} raises by %{increase}."
 msgstr ""
 
@@ -2275,7 +2275,7 @@ msgstr ""
 msgid "%{player} reached the No Mercy card limit and is out of this game."
 msgstr ""
 
-#: games/uno.rb:1301
+#: games/uno.rb:1304
 msgid "%{player} reached the No Mercy card limit, receives 250 points and is out of this round."
 msgstr ""
 
@@ -2292,7 +2292,7 @@ msgstr ""
 msgid "%{player} reaches the finish."
 msgstr ""
 
-#: games/cribbage_support/cribbage_table.rb:517 games/uno.rb:1271
+#: games/cribbage_support/cribbage_table.rb:517 games/uno.rb:1274
 msgid "%{player} received %{points} point."
 msgid_plural "%{player} received %{points} points."
 msgstr[0] ""
@@ -2335,7 +2335,7 @@ msgstr[1] ""
 msgid "%{player} receives %{count} feathers."
 msgstr ""
 
-#: games/tysiac.rb:980
+#: games/tysiac.rb:983
 msgid "%{player} receives %{points} points from the set-aside cards for winning the last trick."
 msgstr ""
 
@@ -2618,7 +2618,7 @@ msgid_plural "%{player} scores %{points} points."
 msgstr[0] ""
 msgstr[1] ""
 
-#: games/public_event_replay.rb:204
+#: games/public_event_replay.rb:208
 msgid "%{player} scores. %{first}: %{one}; %{second}: %{two}."
 msgstr ""
 
@@ -2653,11 +2653,11 @@ msgstr ""
 msgid "%{player} serves."
 msgstr ""
 
-#: games/three_five_eight_variants.rb:222 games/tysiac.rb:835
+#: games/three_five_eight_variants.rb:222 games/tysiac.rb:838
 msgid "%{player} set aside a card."
 msgstr ""
 
-#: games/tysiac.rb:884
+#: games/tysiac.rb:887
 msgid "%{player} set the contract at %{contract}."
 msgstr ""
 
@@ -2672,7 +2672,7 @@ msgstr ""
 msgid "%{player} shoots at %{field}."
 msgstr ""
 
-#: games/tysiac.rb:720
+#: games/tysiac.rb:723
 msgid "%{player} sits out this deal."
 msgstr ""
 
@@ -2724,7 +2724,7 @@ msgstr ""
 msgid "%{player} submitted their answers."
 msgstr ""
 
-#: games/tysiac.rb:902
+#: games/tysiac.rb:905
 msgid "%{player} surrendered the deal at a contract of %{contract}."
 msgstr ""
 
@@ -2743,7 +2743,7 @@ msgstr ""
 msgid "%{player} takes %{cards} from the table."
 msgstr ""
 
-#: games/biblios.rb:553
+#: games/biblios.rb:550
 msgid "%{player} takes %{card} from the public space."
 msgstr ""
 
@@ -2795,7 +2795,7 @@ msgid_plural "%{player} throws automatically and scores %{points} points."
 msgstr[0] ""
 msgstr[1] ""
 
-#: games/biblios.rb:749
+#: games/biblios.rb:746
 msgid "%{player} turns up %{card}."
 msgstr ""
 
@@ -2811,7 +2811,7 @@ msgstr ""
 msgid "%{player} uses a Get out of jail card and leaves jail."
 msgstr ""
 
-#: games/uno.rb:1278
+#: games/uno.rb:1281
 msgid "%{player} was eliminated with %{score} point."
 msgid_plural "%{player} was eliminated with %{score} points."
 msgstr[0] ""
@@ -2961,7 +2961,7 @@ msgstr[1] ""
 msgid "%{player} wins."
 msgstr ""
 
-#: games/tysiac.rb:784
+#: games/tysiac.rb:787
 msgid "%{player} won the auction at %{bid}."
 msgstr ""
 
@@ -2969,11 +2969,11 @@ msgstr ""
 msgid "%{player} won the auction for %{property} at %{amount}."
 msgstr ""
 
-#: games/categories.rb:526 games/quiz_party.rb:453
+#: games/categories.rb:526 games/quiz_party.rb:449
 msgid "%{player} won the game with %{points} points."
 msgstr ""
 
-#: games/audio_ball.rb:230 games/axel_pong.rb:143 games/base.rb:546 games/base.rb:669 games/categories.rb:955 games/dealt_card_game.rb:189 games/ludo.rb:193 games/ludo.rb:400 games/mille_bornes/presentation.rb:127 games/public_event_replay.rb:211 games/quiz_party.rb:820 games/rummy.rb:578
+#: games/audio_ball.rb:230 games/axel_pong.rb:143 games/base.rb:546 games/base.rb:669 games/categories.rb:957 games/dealt_card_game.rb:189 games/ludo.rb:193 games/ludo.rb:400 games/mille_bornes/presentation.rb:127 games/public_event_replay.rb:215 games/quiz_party.rb:815 games/rummy.rb:578
 msgid "%{player} won the game."
 msgstr ""
 
@@ -2988,14 +2988,14 @@ msgstr ""
 msgid "%{player} won the round with %{total}, earning %{points} points."
 msgstr ""
 
-#: games/rummy.rb:533 games/uno.rb:1265
+#: games/rummy.rb:533 games/uno.rb:1268
 msgid "%{player} won the round."
 msgstr ""
 
 msgid "%{player} won the round. The values of the remaining cards were added to their owners' scores."
 msgstr ""
 
-#: games/tysiac.rb:965
+#: games/tysiac.rb:968
 msgid "%{player} won the trick for %{points} card points."
 msgstr ""
 
@@ -3116,11 +3116,11 @@ msgstr ""
 msgid "%{player}, changed fields: %{fields}."
 msgstr ""
 
-#: games/tysiac.rb:1776
+#: games/tysiac.rb:1779
 msgid "%{player}, collected %{collected}, awarded %{points}."
 msgstr ""
 
-#: games/tysiac.rb:1774
+#: games/tysiac.rb:1777
 msgid "%{player}, collected %{collected}, lost %{points}."
 msgstr ""
 
@@ -3181,7 +3181,7 @@ msgstr ""
 msgid "%{player}: %{balance} points after opening the chests."
 msgstr ""
 
-#: games/spades.rb:914 games/tysiac.rb:1681 games/tysiac.rb:1690
+#: games/spades.rb:914 games/tysiac.rb:1684 games/tysiac.rb:1693
 msgid "%{player}: %{bid}"
 msgstr ""
 
@@ -3197,7 +3197,7 @@ msgstr ""
 msgid "%{player}: %{cards} points for opponents' cards and %{bonus} bonus points."
 msgstr ""
 
-#: games/base/shortcuts.rb:50 games/bouillabaisse.rb:68 games/bouillabaisse.rb:98 games/scientific_war.rb:898 games/spades.rb:925 games/three_five_eight.rb:1041 games/tysiac.rb:1639 games/war.rb:417 games/war.rb:476
+#: games/base/shortcuts.rb:50 games/bouillabaisse.rb:68 games/bouillabaisse.rb:98 games/scientific_war.rb:898 games/spades.rb:925 games/three_five_eight.rb:1041 games/tysiac.rb:1642 games/war.rb:417 games/war.rb:476
 msgid "%{player}: %{card}"
 msgstr ""
 
@@ -3208,7 +3208,7 @@ msgstr ""
 msgid "%{player}: %{card}."
 msgstr ""
 
-#: games/poker.rb:1747
+#: games/poker.rb:1764
 msgid "%{player}: %{chips}"
 msgstr ""
 
@@ -3253,7 +3253,7 @@ msgstr ""
 msgid "%{player}: %{pieces}"
 msgstr ""
 
-#: games/categories.rb:1421 games/mahjong.rb:182 games/mahjong_support/table_game.rb:192 games/mahjong_support/table_presentation.rb:60 games/quiz_party.rb:1215
+#: games/categories.rb:1423 games/mahjong.rb:182 games/mahjong_support/table_game.rb:192 games/mahjong_support/table_presentation.rb:60 games/quiz_party.rb:1210
 msgid "%{player}: %{points}"
 msgstr ""
 
@@ -3298,7 +3298,7 @@ msgstr ""
 msgid "%{player}: %{position}."
 msgstr ""
 
-#: games/battleship.rb:974
+#: games/battleship.rb:975
 msgid "%{player}: %{result}"
 msgstr ""
 
@@ -3306,7 +3306,7 @@ msgstr ""
 msgid "%{player}: %{result}."
 msgstr ""
 
-#: games/biblios.rb:1328 games/cat_head_tail.rb:449 games/darts.rb:481 games/farkle.rb:759 games/three_five_eight.rb:1046 games/tysiac.rb:1651 games/uno.rb:1430 games/yahtzee.rb:598 lib/game_surfaces/darts_surface.rb:115
+#: games/biblios.rb:1325 games/cat_head_tail.rb:449 games/darts.rb:481 games/farkle.rb:759 games/three_five_eight.rb:1046 games/tysiac.rb:1654 games/uno.rb:1433 games/yahtzee.rb:598 lib/game_surfaces/darts_surface.rb:115
 msgid "%{player}: %{score}"
 msgstr ""
 
@@ -3380,11 +3380,11 @@ msgstr ""
 msgid "%{player}: field %{number}, %{square}"
 msgstr ""
 
-#: games/tysiac.rb:1783
+#: games/tysiac.rb:1786
 msgid "%{player}: first surrender."
 msgstr ""
 
-#: games/tysiac.rb:1788
+#: games/tysiac.rb:1791
 msgid "%{player}: first zero."
 msgstr ""
 
@@ -3436,11 +3436,11 @@ msgstr ""
 msgid "%{player}: riichi"
 msgstr ""
 
-#: games/tysiac.rb:1784
+#: games/tysiac.rb:1787
 msgid "%{player}: second surrender."
 msgstr ""
 
-#: games/tysiac.rb:1789
+#: games/tysiac.rb:1792
 msgid "%{player}: second zero."
 msgstr ""
 
@@ -3460,11 +3460,11 @@ msgstr ""
 msgid "%{player}: surrendered"
 msgstr ""
 
-#: games/tysiac.rb:1786
+#: games/tysiac.rb:1789
 msgid "%{player}: third surrender."
 msgstr ""
 
-#: games/tysiac.rb:1791
+#: games/tysiac.rb:1794
 msgid "%{player}: third zero."
 msgstr ""
 
@@ -3480,7 +3480,7 @@ msgstr ""
 msgid "%{player}: tricks won %{tricks}, target %{target}, points this deal %{points}, total score %{score}."
 msgstr ""
 
-#: games/tysiac.rb:1666
+#: games/tysiac.rb:1669
 msgid "%{player}: zeros %{zeros}/3, surrenders %{surrenders}/3%{barrel}"
 msgstr ""
 
@@ -3526,7 +3526,7 @@ msgstr ""
 msgid "%{profile}; %{cards} cards; jokers: %{jokers}; bot delay: %{delay} s"
 msgstr ""
 
-#: games/quiz_party.rb:1198
+#: games/quiz_party.rb:1193
 msgid "%{prompt} %{answers}"
 msgstr ""
 
@@ -3548,7 +3548,7 @@ msgstr ""
 msgid "%{quantity} dice showing %{face}"
 msgstr ""
 
-#: games/card_game.rb:65 games/french_tarot_support/french_tarot_table.rb:469 games/makao.rb:933 games/makao.rb:940 games/ninety_nine.rb:1007 games/poker.rb:1741 games/spades.rb:1122 games/three_five_eight.rb:1134 games/tysiac.rb:1749
+#: games/card_game.rb:65 games/french_tarot_support/french_tarot_table.rb:469 games/makao.rb:933 games/makao.rb:940 games/ninety_nine.rb:1007 games/poker.rb:1758 games/spades.rb:1122 games/three_five_eight.rb:1134 games/tysiac.rb:1752
 msgid "%{rank} of %{suit}"
 msgstr ""
 
@@ -3604,7 +3604,7 @@ msgstr ""
 msgid "%{seat}: %{card}."
 msgstr ""
 
-#: games/quiz_party.rb:293 lib/game_duration.rb:55 lib/game_option_values.rb:107
+#: games/categories.rb:426 games/quiz_party.rb:291 lib/game_duration.rb:55 lib/game_option_values.rb:107
 msgid "%{seconds} second"
 msgid_plural "%{seconds} seconds"
 msgstr[0] ""
@@ -3618,11 +3618,11 @@ msgstr ""
 msgid "%{seconds} seconds per answer; target: %{target} points"
 msgstr ""
 
-#: games/categories.rb:1382
+#: games/categories.rb:1384
 msgid "%{seconds} seconds remaining"
 msgstr ""
 
-#: games/categories.rb:1411 games/quiz_party.rb:1209 lib/game_surfaces/taboo_surface.rb:52
+#: games/categories.rb:1413 games/quiz_party.rb:1204 lib/game_surfaces/taboo_surface.rb:52
 msgid "%{seconds} seconds remaining."
 msgstr ""
 
@@ -3750,7 +3750,7 @@ msgstr ""
 msgid "%{taker} gave %{card} to %{player}."
 msgstr ""
 
-#: games/tysiac.rb:1535 games/tysiac.rb:855
+#: games/tysiac.rb:1538 games/tysiac.rb:858
 msgid "%{taker} gave a card to %{player}."
 msgstr ""
 
@@ -3912,7 +3912,7 @@ msgstr ""
 msgid "%{variant}; 3 to 9 letters"
 msgstr ""
 
-#: games/spades.rb:554 games/spades.rb:839 games/three_five_eight.rb:453 games/tysiac.rb:1048 games/tysiac.rb:120
+#: games/spades.rb:554 games/spades.rb:839 games/three_five_eight.rb:453 games/tysiac.rb:1051 games/tysiac.rb:123
 msgid "%{winner} won the game."
 msgstr ""
 
@@ -3967,15 +3967,15 @@ msgstr ""
 msgid "%{word}: %{attempts} attempts, %{length} letters"
 msgstr ""
 
-#: games/biblios.rb:1164
+#: games/biblios.rb:1161
 msgid "(more than you can pay)"
 msgstr ""
 
-#: games/tysiac.rb:1655
+#: games/tysiac.rb:1658
 msgid ", on the barrel"
 msgstr ""
 
-#: games/tysiac.rb:1665
+#: games/tysiac.rb:1668
 msgid ", on the barrel, %{deals} deals left"
 msgstr ""
 
@@ -5664,11 +5664,11 @@ msgstr ""
 msgid "10 minutes"
 msgstr ""
 
-#: games/tysiac.rb:86
+#: games/tysiac.rb:89
 msgid "1000 card game"
 msgstr ""
 
-#: games/tysiac.rb:192
+#: games/tysiac.rb:195
 msgid "1000 card game variant"
 msgstr ""
 
@@ -5727,7 +5727,7 @@ msgstr ""
 msgid "2 adds two points directly to your banked score. It leaves the current turn total unchanged and does not end the turn. Those two points remain yours even if you roll a 1 later."
 msgstr ""
 
-#: games/tysiac.rb:199
+#: games/tysiac.rb:202
 msgid "2 cards"
 msgstr ""
 
@@ -5743,7 +5743,7 @@ msgstr ""
 msgid "2. Return to the home position. After pressing a key, move your finger back to its starting position. For example, after typing r, return your left index finger to f."
 msgstr ""
 
-#: games/categories.rb:427
+#: games/categories.rb:425
 msgid "20 seconds remain."
 msgstr ""
 
@@ -5787,7 +5787,7 @@ msgstr ""
 msgid "3 (Solitaire): top layer in Terraces."
 msgstr ""
 
-#: games/tysiac.rb:200
+#: games/tysiac.rb:203
 msgid "3 cards"
 msgstr ""
 
@@ -5907,7 +5907,7 @@ msgstr ""
 msgid "5 minutes"
 msgstr ""
 
-#: games/quiz_party.rb:289
+#: games/quiz_party.rb:287
 msgid "5 seconds remain."
 msgstr ""
 
@@ -7828,7 +7828,7 @@ msgstr ""
 msgid "All history"
 msgstr ""
 
-#: games/poker.rb:1626 lib/blackjack_auction.rb:301
+#: games/poker.rb:1643 lib/blackjack_auction.rb:301
 msgid "All in; %{amount}"
 msgstr ""
 
@@ -8146,7 +8146,7 @@ msgstr ""
 msgid "Angle in degrees (0 to 359.99)"
 msgstr ""
 
-#: games/categories.rb:1350
+#: games/categories.rb:1352
 msgid "Animal"
 msgstr ""
 
@@ -8251,7 +8251,7 @@ msgstr ""
 msgid "Answer questions correctly to earn points. Speed does not affect the score, provided you answer before the time expires."
 msgstr ""
 
-#: games/duck_racing_support/challenge_presentation.rb:322 games/quiz_party.rb:1241
+#: games/duck_racing_support/challenge_presentation.rb:322 games/quiz_party.rb:1236
 msgid "Answer sent."
 msgstr ""
 
@@ -8314,7 +8314,7 @@ msgstr ""
 msgid "Ante paid by each player"
 msgstr ""
 
-#: games/uno.rb:1420
+#: games/uno.rb:1423
 msgid "Any colour may be played."
 msgstr ""
 
@@ -8810,7 +8810,7 @@ msgstr ""
 msgid "Auction, transfer and play keys"
 msgstr ""
 
-#: games/tysiac.rb:1692
+#: games/tysiac.rb:1695
 msgid "Auction: %{bids}."
 msgstr ""
 
@@ -8818,7 +8818,7 @@ msgstr ""
 msgid "Auction: %{calls}."
 msgstr ""
 
-#: games/biblios.rb:1319
+#: games/biblios.rb:1316
 msgid "Auctioned: %{card}. %{bid}"
 msgstr ""
 
@@ -9507,7 +9507,7 @@ msgstr ""
 msgid "Before your first discard, read your hand with Up and Down. Think of numbered tiles as possible sequences, identical tiles as possible pungs, and one pair as your eventual pair. You do not select all four sets in the interface: sets left in your hand are recognised when you declare a win."
 msgstr ""
 
-#: games/categories.rb:671
+#: games/categories.rb:673
 msgid "Begin review without missing answers"
 msgstr ""
 
@@ -9614,14 +9614,14 @@ msgstr ""
 msgid "Between hands and match results"
 msgstr ""
 
-#: games/biblios.rb:54
+#: games/biblios.rb:56
 msgid "Biblios"
 msgstr ""
 
 msgid "Biblios keys"
 msgstr ""
 
-#: games/biblios.rb:315
+#: games/biblios.rb:312
 msgid "Bid"
 msgstr ""
 
@@ -9629,11 +9629,11 @@ msgstr ""
 msgid "Bid %{amount}"
 msgstr ""
 
-#: games/biblios.rb:1160
+#: games/biblios.rb:1157
 msgid "Bid %{amount} Gold"
 msgstr ""
 
-#: games/biblios.rb:1158
+#: games/biblios.rb:1155
 msgid "Bid %{amount} cards"
 msgstr ""
 
@@ -9657,7 +9657,7 @@ msgstr ""
 msgid "Bid for a contract and capture tricks to fulfil it."
 msgstr ""
 
-#: games/tysiac.rb:90
+#: games/tysiac.rb:93
 msgid "Bid how many points you will score, then collect valuable cards and announce king-and-queen pairs to keep your promise."
 msgstr ""
 
@@ -9849,7 +9849,7 @@ msgstr ""
 msgid "Blinds, ante and increasing stakes"
 msgstr ""
 
-#: games/poker.rb:1608
+#: games/poker.rb:1625
 msgid "Blinds: %{small} and %{big}."
 msgstr ""
 
@@ -9937,7 +9937,7 @@ msgstr ""
 msgid "Bonuses: %{points}"
 msgstr ""
 
-#: games/categories.rb:1357
+#: games/categories.rb:1359
 msgid "Book"
 msgstr ""
 
@@ -10198,7 +10198,7 @@ msgstr ""
 msgid "Build words on a shared board and make use of bonus squares."
 msgstr ""
 
-#: games/categories.rb:1356
+#: games/categories.rb:1358
 msgid "Building"
 msgstr ""
 
@@ -10246,7 +10246,7 @@ msgstr ""
 msgid "Buzzer cards"
 msgstr ""
 
-#: games/uno.rb:1451
+#: games/uno.rb:1454
 msgid "Buzzer: press B."
 msgstr ""
 
@@ -10441,7 +10441,7 @@ msgstr ""
 msgid "Calendar years are unavailable. Try Refresh."
 msgstr ""
 
-#: games/poker.rb:1620 lib/blackjack_auction.rb:299
+#: games/poker.rb:1637 lib/blackjack_auction.rb:299
 msgid "Call %{amount}"
 msgstr ""
 
@@ -10513,7 +10513,7 @@ msgstr ""
 msgid "Cancel the prepared melds before saving the game."
 msgstr ""
 
-#: games/categories.rb:678 games/categories.rb:691
+#: games/categories.rb:680 games/categories.rb:693
 msgid "Cancel the round"
 msgstr ""
 
@@ -10623,7 +10623,7 @@ msgctxt "categories"
 msgid "Car brand"
 msgstr ""
 
-#: games/biblios.rb:1113
+#: games/biblios.rb:1110
 msgid "Card %{index} of %{total}: %{card}"
 msgstr ""
 
@@ -10736,7 +10736,7 @@ msgstr ""
 msgid "Cards help you race or hinder your opponents. Some cost feathers, and you need enough to pay the full cost before playing them. You can hold as many cards as you collect."
 msgstr ""
 
-#: games/tysiac.rb:198
+#: games/tysiac.rb:201
 msgid "Cards in each talon"
 msgstr ""
 
@@ -10968,7 +10968,7 @@ msgstr ""
 msgid "Category names in Dice General, Yahtzee and Balut now follow the current interface language, including after changing it without restarting Power Games."
 msgstr ""
 
-#: games/categories.rb:1178
+#: games/categories.rb:1180
 msgid "Category pool"
 msgstr ""
 
@@ -11140,7 +11140,7 @@ msgstr ""
 msgid "Chat sounds"
 msgstr ""
 
-#: games/poker.rb:1619 lib/blackjack_auction.rb:298
+#: games/poker.rb:1636 lib/blackjack_auction.rb:298
 msgid "Check"
 msgstr ""
 
@@ -11389,7 +11389,7 @@ msgctxt "categories"
 msgid "Cheese or dairy product"
 msgstr ""
 
-#: games/categories.rb:1360
+#: games/categories.rb:1362
 msgid "Chemical element"
 msgstr ""
 
@@ -11576,11 +11576,11 @@ msgstr ""
 msgid "Choose a card to give to %{player}"
 msgstr ""
 
-#: games/tysiac.rb:1550 games/tysiac.rb:545
+#: games/tysiac.rb:1553 games/tysiac.rb:548
 msgid "Choose a card to give to %{player}."
 msgstr ""
 
-#: games/tysiac.rb:1543
+#: games/tysiac.rb:1546
 msgid "Choose a card to set aside. Remaining: %{count}."
 msgstr ""
 
@@ -11610,7 +11610,7 @@ msgstr ""
 msgid "Choose a colour"
 msgstr ""
 
-#: games/uno.rb:1465 games/uno.rb:492 games/uno.rb:631
+#: games/uno.rb:1468 games/uno.rb:492 games/uno.rb:631
 msgid "Choose a colour."
 msgstr ""
 
@@ -11782,11 +11782,11 @@ msgstr ""
 msgid "Choose a supported number of boards."
 msgstr ""
 
-#: games/tysiac.rb:397
+#: games/tysiac.rb:400
 msgid "Choose a talon"
 msgstr ""
 
-#: games/tysiac.rb:559
+#: games/tysiac.rb:562
 msgid "Choose a talon."
 msgstr ""
 
@@ -11900,7 +11900,7 @@ msgstr ""
 msgid "Choose different start and end times, or turn off the playing-hours limit."
 msgstr ""
 
-#: games/domino.rb:89 games/domino.rb:93 games/tysiac.rb:223
+#: games/domino.rb:89 games/domino.rb:93 games/tysiac.rb:226
 msgid "Choose equal teams with at least two players each."
 msgstr ""
 
@@ -11987,7 +11987,7 @@ msgstr ""
 msgid "Choose one of five difficulty levels. The times below describe the first full flight across the 25-step court. At every level, each later hit in the rally increases the current speed by 5%."
 msgstr ""
 
-#: games/tysiac.rb:514
+#: games/tysiac.rb:517
 msgid "Choose one of the available bids."
 msgstr ""
 
@@ -12059,7 +12059,7 @@ msgstr ""
 msgid "Choose the card represented by the joker"
 msgstr ""
 
-#: games/quiz_party.rb:559
+#: games/quiz_party.rb:555
 msgid "Choose the category for round %{round}"
 msgstr ""
 
@@ -12071,7 +12071,7 @@ msgstr ""
 msgid "Choose the content, not the interface language"
 msgstr ""
 
-#: games/tysiac.rb:1621
+#: games/tysiac.rb:1624
 msgid "Choose the contract value"
 msgstr ""
 
@@ -12220,7 +12220,7 @@ msgstr ""
 msgid "Choose with the arrow keys, then press Enter."
 msgstr ""
 
-#: games/tysiac.rb:1481 games/tysiac.rb:1621
+#: games/tysiac.rb:1484 games/tysiac.rb:1624
 msgid "Choose your bid"
 msgstr ""
 
@@ -12484,7 +12484,7 @@ msgstr ""
 msgid "Collect 50."
 msgstr ""
 
-#: games/biblios.rb:58
+#: games/biblios.rb:60
 msgid "Collect cards for your library and bid on those that will put you ahead of your rivals in the categories you choose."
 msgstr ""
 
@@ -12880,7 +12880,7 @@ msgstr ""
 msgid "Correct answer: %{answer}"
 msgstr ""
 
-#: games/duck_racing_support/presentation.rb:480 games/duck_racing_support/presentation.rb:671 games/quiz_party.rb:752
+#: games/duck_racing_support/presentation.rb:480 games/duck_racing_support/presentation.rb:671 games/quiz_party.rb:747
 msgid "Correct answer: %{answer}."
 msgstr ""
 
@@ -13121,7 +13121,7 @@ msgstr ""
 msgid "Counterflow: %{attacks} attack cards and %{remedies} remedy cards"
 msgstr ""
 
-#: games/biblios.rb:1272
+#: games/biblios.rb:1269
 msgid "Counting only the cards taken openly: %{values}."
 msgstr ""
 
@@ -13609,11 +13609,11 @@ msgstr ""
 msgid "Current break: %{points}."
 msgstr ""
 
-#: games/uno.rb:1425
+#: games/uno.rb:1428
 msgid "Current colour: %{colour}."
 msgstr ""
 
-#: games/tysiac.rb:1694
+#: games/tysiac.rb:1697
 msgid "Current contract: %{contract}, bidder: %{player}."
 msgstr ""
 
@@ -13674,11 +13674,11 @@ msgstr ""
 msgid "Current value: %{count} %{unit}."
 msgstr ""
 
-#: games/categories.rb:1182
+#: games/categories.rb:1184
 msgid "Custom"
 msgstr ""
 
-#: games/categories.rb:1187
+#: games/categories.rb:1189
 msgid "Custom categories"
 msgstr ""
 
@@ -14194,7 +14194,7 @@ msgstr ""
 msgid "Declare riichi by choosing a tile to discard"
 msgstr ""
 
-#: games/tysiac.rb:1493
+#: games/tysiac.rb:1496
 msgid "Declare the marriage"
 msgstr ""
 
@@ -14698,7 +14698,7 @@ msgstr ""
 msgid "Do not mute"
 msgstr ""
 
-#: games/biblios.rb:1140
+#: games/biblios.rb:1137
 msgid "Do not pay"
 msgstr ""
 
@@ -14713,7 +14713,7 @@ msgstr ""
 msgid "Do not say the target, forbidden words, their grammatical forms or meaningful parts. Do not spell, translate, rhyme, gesture, imitate sounds or use abbreviations to bypass the restriction. This does not prohibit an unrelated word merely containing the same letters. Incorrect guesses are not penalized. People judge speech and decide whether an inflected or equivalent answer is acceptable."
 msgstr ""
 
-#: games/biblios.rb:1214
+#: games/biblios.rb:1211
 msgid "Do not use the card"
 msgstr ""
 
@@ -15085,7 +15085,7 @@ msgstr ""
 msgid "Drawing, ordered melds and the first meld"
 msgstr ""
 
-#: games/categories.rb:1361
+#: games/categories.rb:1363
 msgid "Drink"
 msgstr ""
 
@@ -15575,11 +15575,11 @@ msgstr ""
 msgid "Easy has nine categories, including country, city, first name and animal. Medium expands the pool to eighteen, adding drinks, tools and famous athletes, among others. Hard has twenty-seven categories, including rivers, famous actors and famous writers."
 msgstr ""
 
-#: games/categories.rb:1172
+#: games/categories.rb:1174
 msgid "Easy, 29 categories"
 msgstr ""
 
-#: games/categories.rb:1172
+#: games/categories.rb:1174
 msgid "Easy, 9 categories"
 msgstr ""
 
@@ -15867,7 +15867,7 @@ msgstr ""
 msgid "Ending the game"
 msgstr ""
 
-#: games/battleship.rb:967
+#: games/battleship.rb:968
 msgid "Enemy fleet: %{left} of %{total} squares left."
 msgstr ""
 
@@ -16073,7 +16073,7 @@ msgstr ""
 msgid "Enter answer %{letter}."
 msgstr ""
 
-#: games/categories.rb:661
+#: games/categories.rb:663
 msgid "Enter confirms the assessment."
 msgstr ""
 
@@ -16951,11 +16951,11 @@ msgstr ""
 msgid "Falling pieces and lines of four"
 msgstr ""
 
-#: games/categories.rb:1363
+#: games/categories.rb:1365
 msgid "Famous actor"
 msgstr ""
 
-#: games/categories.rb:1362
+#: games/categories.rb:1364
 msgid "Famous athlete"
 msgstr ""
 
@@ -16969,11 +16969,11 @@ msgctxt "categories"
 msgid "Famous male athlete"
 msgstr ""
 
-#: games/categories.rb:1354
+#: games/categories.rb:1356
 msgid "Famous person"
 msgstr ""
 
-#: games/categories.rb:1364
+#: games/categories.rb:1366
 msgid "Famous writer"
 msgstr ""
 
@@ -17213,7 +17213,7 @@ msgstr ""
 msgid "Finish practice"
 msgstr ""
 
-#: games/categories.rb:660 lib/game_surfaces/review_surface.rb:103
+#: games/categories.rb:662 lib/game_surfaces/review_surface.rb:103
 msgid "Finish review"
 msgstr ""
 
@@ -17297,7 +17297,7 @@ msgstr ""
 msgid "First set."
 msgstr ""
 
-#: games/tysiac.rb:399
+#: games/tysiac.rb:402
 msgid "First talon"
 msgstr ""
 
@@ -17621,7 +17621,7 @@ msgstr ""
 msgid "Focus on accuracy. Try to minimize typing errors before gradually increasing your speed."
 msgstr ""
 
-#: games/poker.rb:1621 lib/blackjack_auction.rb:300 lib/blackjack_auction.rb:50
+#: games/poker.rb:1638 lib/blackjack_auction.rb:300 lib/blackjack_auction.rb:50
 msgid "Fold"
 msgstr ""
 
@@ -17781,7 +17781,7 @@ msgstr ""
 msgid "Forbid drawing in the boneyard turns this into a no-draw game. It disables the other drawing options: you must play a legal tile, or pass automatically if you have none. Undealt tiles remain unavailable. This setting is off by default."
 msgstr ""
 
-#: games/biblios.rb:1228
+#: games/biblios.rb:1225
 msgid "Forbidden Tomes"
 msgstr ""
 
@@ -17880,7 +17880,7 @@ msgstr ""
 msgid "Four players try to finish a winning hand first. The usual shape is four sets and a pair, with at least 8 fan before flower bonuses. Fan are the value of compatible scoring patterns. A hand win earns a payment; the match winner is the player with the highest combined balance."
 msgstr ""
 
-#: games/tysiac.rb:195
+#: games/tysiac.rb:198
 msgid "Four players, one sits out each deal"
 msgstr ""
 
@@ -18067,7 +18067,7 @@ msgstr ""
 msgid "Full registered roster: %{players}"
 msgstr ""
 
-#: games/biblios.rb:37
+#: games/biblios.rb:39
 msgid "Full: every other player takes a card"
 msgstr ""
 
@@ -18467,11 +18467,11 @@ msgstr ""
 msgid "Going around the board"
 msgstr ""
 
-#: games/biblios.rb:1235
+#: games/biblios.rb:1232
 msgid "Gold %{value}"
 msgstr ""
 
-#: games/biblios.rb:1305
+#: games/biblios.rb:1302
 msgid "Gold: %{total} in %{count} cards."
 msgstr ""
 
@@ -18743,15 +18743,15 @@ msgstr ""
 msgid "Hard"
 msgstr ""
 
-#: games/categories.rb:1176
+#: games/categories.rb:1178
 msgid "Hard, 27 categories"
 msgstr ""
 
-#: games/categories.rb:1175
+#: games/categories.rb:1177
 msgid "Hard, 28 categories"
 msgstr ""
 
-#: games/categories.rb:1174
+#: games/categories.rb:1176
 msgid "Hard, 86 categories"
 msgstr ""
 
@@ -18874,7 +18874,7 @@ msgstr ""
 msgid "Hold'em uses blinds: forced bets made before seeing the hand develop. The small blind defaults to 5 and the big blind to 10. Both must be positive, and the big blind cannot be smaller. Five-card draw normally uses an ante of 5 from everyone instead. Its amount must be positive and no greater than the starting stack. Use blinds in five-card draw replaces that ante with blinds. Even with ante, the base big-blind value supplies the minimum betting unit."
 msgstr ""
 
-#: games/biblios.rb:1229
+#: games/biblios.rb:1226
 msgid "Holy Books"
 msgstr ""
 
@@ -19127,7 +19127,7 @@ msgstr ""
 msgid "Identical answers in the same category are grouped. The judge, not the program, decides whether a single answer is unique, partially correct or incorrect, and whether an identical group is accepted or incorrect."
 msgstr ""
 
-#: games/categories.rb:656
+#: games/categories.rb:658
 msgid "Identical, 1 point"
 msgstr ""
 
@@ -20073,7 +20073,7 @@ msgstr ""
 msgid "In-game keyboard shortcuts are now an arrow-key list. During a game, it uses the same current game-field help as F1. Enter or Escape closes the list; rules remain one document with headings."
 msgstr ""
 
-#: games/poker.rb:1751
+#: games/poker.rb:1768
 msgid "In: %{active}; folded: %{folded}."
 msgstr ""
 
@@ -20101,7 +20101,7 @@ msgstr ""
 msgid "Incorrect word."
 msgstr ""
 
-#: games/categories.rb:657
+#: games/categories.rb:659
 msgid "Incorrect, 0 points"
 msgstr ""
 
@@ -20252,11 +20252,11 @@ msgstr ""
 msgid "Interested help"
 msgstr ""
 
-#: games/biblios.rb:1110
+#: games/biblios.rb:1107
 msgid "Into the Auction pile"
 msgstr ""
 
-#: games/biblios.rb:1111
+#: games/biblios.rb:1108
 msgid "Into the public space"
 msgstr ""
 
@@ -20328,7 +20328,7 @@ msgstr ""
 msgid "Invalid word offers six policies. Choose whether an invalid submission lets you correct the move or ends your turn, and whether it costs zero, 5 or 10 points. The default is correction without a penalty. One submitted attempt incurs at most one penalty, even if several words are invalid. The draft returns to the rack and does not use any board bonuses."
 msgstr ""
 
-#: games/categories.rb:1359
+#: games/categories.rb:1361
 msgid "Invention"
 msgstr ""
 
@@ -20645,7 +20645,7 @@ msgstr ""
 msgid "Keep focus on the Pong playfield. Hold Left or Right to move, and press Up or Space to serve or hit. To serve diagonally, hold a direction while serving. A return is possible only when the ball is approaching your end and your paddle is close enough to it. A centred hit goes straight; an off-centre hit sends the ball diagonally. Hits speed up the ball, while lateral motion gradually weakens and loses more speed at a wall."
 msgstr ""
 
-#: games/biblios.rb:1109
+#: games/biblios.rb:1106
 msgid "Keep for yourself"
 msgstr ""
 
@@ -21312,11 +21312,11 @@ msgstr ""
 msgid "Letisko Sliač"
 msgstr ""
 
-#: games/categories.rb:1401
+#: games/categories.rb:1403
 msgid "Letter %{letter}; judge: %{judge}."
 msgstr ""
 
-#: games/categories.rb:1387
+#: games/categories.rb:1389
 msgid "Letter %{letter}; judge: %{judge}; %{status}."
 msgstr ""
 
@@ -21790,7 +21790,7 @@ msgid "Luxury tax"
 msgstr ""
 
 #. Use a familiar adverb, not a possible category answer.
-#: games/categories.rb:1125
+#: games/categories.rb:1127
 msgctxt "drawn letter cue"
 msgid "M as in more"
 msgstr ""
@@ -22127,7 +22127,7 @@ msgstr ""
 msgid "Manually by the organizer"
 msgstr ""
 
-#: games/biblios.rb:1229
+#: games/biblios.rb:1226
 msgid "Manuscripts"
 msgstr ""
 
@@ -22439,7 +22439,7 @@ msgctxt "categories"
 msgid "Medical equipment"
 msgstr ""
 
-#: games/biblios.rb:36
+#: games/biblios.rb:38
 msgid "Medieval bluff: one random card"
 msgstr ""
 
@@ -22447,15 +22447,15 @@ msgstr ""
 msgid "Medium"
 msgstr ""
 
-#: games/categories.rb:1176
+#: games/categories.rb:1178
 msgid "Medium, 18 categories"
 msgstr ""
 
-#: games/categories.rb:1175
+#: games/categories.rb:1177
 msgid "Medium, 29 categories"
 msgstr ""
 
-#: games/categories.rb:1174
+#: games/categories.rb:1176
 msgid "Medium, 58 categories"
 msgstr ""
 
@@ -22655,7 +22655,7 @@ msgstr ""
 msgid "Monitor the description. Press B for a violation."
 msgstr ""
 
-#: games/biblios.rb:1228
+#: games/biblios.rb:1225
 msgid "Monks"
 msgstr ""
 
@@ -22998,7 +22998,7 @@ msgctxt "categories"
 msgid "Mythological deity"
 msgstr ""
 
-#: games/categories.rb:1126
+#: games/categories.rb:1128
 msgctxt "drawn letter cue"
 msgid "N as in never"
 msgstr ""
@@ -23022,7 +23022,7 @@ msgstr ""
 msgid "Nackgammon"
 msgstr ""
 
-#: games/categories.rb:1349
+#: games/categories.rb:1351
 msgid "Name"
 msgstr ""
 
@@ -23320,7 +23320,7 @@ msgstr ""
 msgid "No additional information is available for %{field}."
 msgstr ""
 
-#: games/biblios.rb:1127
+#: games/biblios.rb:1124
 msgid "No adjustment is possible"
 msgstr ""
 
@@ -23372,7 +23372,7 @@ msgstr ""
 msgid "No bids yet"
 msgstr ""
 
-#: games/biblios.rb:1168
+#: games/biblios.rb:1165
 msgid "No bids yet."
 msgstr ""
 
@@ -23384,7 +23384,7 @@ msgstr ""
 msgid "No card has been dealt yet."
 msgstr ""
 
-#: games/poker.rb:1612
+#: games/poker.rb:1629
 msgid "No card in position %{number}."
 msgstr ""
 
@@ -23403,7 +23403,7 @@ msgstr ""
 msgid "No cards have been played in this trick"
 msgstr ""
 
-#: games/tysiac.rb:1637
+#: games/tysiac.rb:1640
 msgid "No cards have been played in this trick."
 msgstr ""
 
@@ -23431,7 +23431,7 @@ msgstr ""
 msgid "No collection start date is available."
 msgstr ""
 
-#: games/poker.rb:1603
+#: games/poker.rb:1620
 msgid "No community cards are visible."
 msgstr ""
 
@@ -23697,7 +23697,7 @@ msgstr ""
 msgid "No pits."
 msgstr ""
 
-#: games/biblios.rb:1116
+#: games/biblios.rb:1113
 msgid "No places are available"
 msgstr ""
 
@@ -23788,7 +23788,7 @@ msgstr ""
 msgid "No ship has been placed yet."
 msgstr ""
 
-#: games/battleship.rb:679
+#: games/battleship.rb:680
 msgid "No ship you still own fits from %{field}."
 msgstr ""
 
@@ -23800,7 +23800,7 @@ msgstr ""
 msgid "No shot has been played yet."
 msgstr ""
 
-#: games/battleship.rb:972
+#: games/battleship.rb:973
 msgid "No shots have been fired."
 msgstr ""
 
@@ -23871,7 +23871,7 @@ msgstr ""
 msgid "No words have been played."
 msgstr ""
 
-#: games/biblios.rb:782
+#: games/biblios.rb:779
 msgid "Nobody bids and %{card} is discarded."
 msgstr ""
 
@@ -25016,7 +25016,7 @@ msgstr ""
 msgid "Paper"
 msgstr ""
 
-#: games/categories.rb:655
+#: games/categories.rb:657
 msgid "Partially correct, 1 point"
 msgstr ""
 
@@ -25079,7 +25079,7 @@ msgstr ""
 msgid "Partnership %{team} makes the contract."
 msgstr ""
 
-#: games/belote_support/belote_table.rb:137 games/biblios.rb:1131 games/french_tarot_support/french_tarot_bidding.rb:9 games/mahjong_support/table_presentation.rb:201 games/tysiac.rb:1469 games/tysiac.rb:1615 games/tysiac.rb:472
+#: games/belote_support/belote_table.rb:137 games/biblios.rb:1128 games/french_tarot_support/french_tarot_bidding.rb:9 games/mahjong_support/table_presentation.rb:201 games/tysiac.rb:1472 games/tysiac.rb:1618 games/tysiac.rb:475
 msgid "Pass"
 msgstr ""
 
@@ -25111,7 +25111,7 @@ msgstr ""
 msgid "Pass three cards to the right. Select each with Enter."
 msgstr ""
 
-#: games/biblios.rb:1322
+#: games/biblios.rb:1319
 msgid "Passed: %{players}."
 msgstr ""
 
@@ -25184,7 +25184,7 @@ msgstr ""
 msgid "Pawns. Waiting for %{player}"
 msgstr ""
 
-#: games/biblios.rb:1152
+#: games/biblios.rb:1149
 msgid "Pay %{amount} Gold for %{card}"
 msgstr ""
 
@@ -25198,7 +25198,7 @@ msgstr ""
 msgid "Pay %{amount} to leave jail"
 msgstr ""
 
-#: games/biblios.rb:1150
+#: games/biblios.rb:1147
 msgid "Pay %{count} cards for %{card}"
 msgstr ""
 
@@ -25258,7 +25258,7 @@ msgstr ""
 msgid "Penalty after three consecutive auctions without a bid"
 msgstr ""
 
-#: games/biblios.rb:85
+#: games/biblios.rb:87
 msgid "Penalty for an unpaid bid"
 msgstr ""
 
@@ -25361,7 +25361,7 @@ msgstr ""
 msgid "Piece selection cancelled."
 msgstr ""
 
-#: games/biblios.rb:1228
+#: games/biblios.rb:1225
 msgid "Pigments"
 msgstr ""
 
@@ -25496,7 +25496,7 @@ msgstr ""
 msgid "Planned player: %{name}; account: %{account}; team: %{team}; seat: %{seat}"
 msgstr ""
 
-#: games/categories.rb:1351
+#: games/categories.rb:1353
 msgid "Plant"
 msgstr ""
 
@@ -25680,7 +25680,7 @@ msgstr ""
 msgid "Play without declaring"
 msgstr ""
 
-#: games/tysiac.rb:1488
+#: games/tysiac.rb:1491
 msgid "Play without declaring a marriage"
 msgstr ""
 
@@ -26253,7 +26253,7 @@ msgstr ""
 msgid "Pot limit"
 msgstr ""
 
-#: games/poker.rb:1604
+#: games/poker.rb:1621
 msgid "Pot: %{amount}."
 msgstr ""
 
@@ -26414,7 +26414,7 @@ msgstr ""
 msgid "Preparing question report"
 msgstr ""
 
-#: games/categories.rb:1443
+#: games/categories.rb:1445
 msgid "Preparing round %{round}."
 msgstr ""
 
@@ -26902,7 +26902,7 @@ msgstr ""
 msgid "Public rooms: %{count}"
 msgstr ""
 
-#: games/biblios.rb:1311
+#: games/biblios.rb:1308
 msgid "Public space: %{cards}."
 msgstr ""
 
@@ -27402,7 +27402,7 @@ msgstr ""
 msgid "Raise by %{minimum} to %{maximum} above the call."
 msgstr ""
 
-#: games/poker.rb:1625 lib/blackjack_auction.rb:303
+#: games/poker.rb:1642 lib/blackjack_auction.rb:303
 msgid "Raise by %{raise}; total payment %{amount}"
 msgstr ""
 
@@ -28530,11 +28530,11 @@ msgstr ""
 msgid "Reversi is played by two people on an 8 by 8 board. Four discs are already in the centre: two black and two white. The first player is black and starts. Unlike in many board games, captured discs stay on the board and change colour. You want more discs of your colour when the game ends, not necessarily after every move."
 msgstr ""
 
-#: games/categories.rb:638
+#: games/categories.rb:640
 msgid "Review answers"
 msgstr ""
 
-#: games/categories.rb:639
+#: games/categories.rb:641
 msgid "Review answers for letter %{letter}"
 msgstr ""
 
@@ -29004,7 +29004,7 @@ msgstr ""
 msgid "Round %{round} throw %{dart} player %{player}"
 msgstr ""
 
-#: games/tysiac.rb:709
+#: games/tysiac.rb:712
 msgid "Round %{round} was dealt by %{dealer}. %{player} opens the auction."
 msgstr ""
 
@@ -29099,11 +29099,11 @@ msgstr ""
 msgid "Round %{round}; category %{category}; question %{position} of %{total}"
 msgstr ""
 
-#: games/quiz_party.rb:1226
+#: games/quiz_party.rb:1221
 msgid "Round %{round}; category %{category}; question %{position} of %{total}; target: %{target} points."
 msgstr ""
 
-#: games/categories.rb:1430
+#: games/categories.rb:1432
 msgid "Round %{round}; completed rounds: %{completed}."
 msgstr ""
 
@@ -29826,7 +29826,7 @@ msgstr ""
 msgid "Score: %{score}; accuracy factor: %{accuracy} percent."
 msgstr ""
 
-#: games/cat_head_tail.rb:454 games/categories.rb:1426 games/darts.rb:483 games/farkle.rb:764 games/quiz_party.rb:1220 games/spades.rb:619 games/tysiac.rb:1649
+#: games/cat_head_tail.rb:454 games/categories.rb:1428 games/darts.rb:483 games/farkle.rb:764 games/quiz_party.rb:1215 games/spades.rb:619 games/tysiac.rb:1652
 msgid "Scores: %{scores}."
 msgstr ""
 
@@ -29898,7 +29898,7 @@ msgstr ""
 msgid "Scrabble requires two to four human players."
 msgstr ""
 
-#: games/biblios.rb:1257
+#: games/biblios.rb:1254
 msgid "Scriptorium: %{values}."
 msgstr ""
 
@@ -29946,7 +29946,7 @@ msgstr ""
 msgid "Second set."
 msgstr ""
 
-#: games/tysiac.rb:400
+#: games/tysiac.rb:403
 msgid "Second talon"
 msgstr ""
 
@@ -30314,7 +30314,7 @@ msgstr ""
 msgid "Set tournament table limit"
 msgstr ""
 
-#: games/tysiac.rb:202
+#: games/tysiac.rb:205
 msgid "Set-aside cards go to the last trick winner"
 msgstr ""
 
@@ -30413,7 +30413,7 @@ msgstr ""
 msgid "Shared tournaments"
 msgstr ""
 
-#: games/categories.rb:531 games/quiz_party.rb:458
+#: games/categories.rb:531 games/quiz_party.rb:454
 msgid "Shared victory: %{players}, %{points} points."
 msgstr ""
 
@@ -30877,7 +30877,11 @@ msgstr ""
 msgid "Shift+Z: select the previous legally playable tile, without playing it."
 msgstr ""
 
-#: games/battleship.rb:705
+#: games/battleship.rb:672
+msgid "Ship placed from %{bow} to %{stern}. Length: %{size}."
+msgstr ""
+
+#: games/battleship.rb:706
 msgid "Ships left: %{sizes}"
 msgstr ""
 
@@ -31035,6 +31039,10 @@ msgstr ""
 
 #: games/axel_pong.rb:97
 msgid "Single requires exactly two players."
+msgstr ""
+
+#: games/battleship.rb:670
+msgid "Single-mast ship placed at %{field}."
 msgstr ""
 
 msgid "Sirkeci Railway Station"
@@ -31294,7 +31302,7 @@ msgid ""
 "The summary displays your final score and accuracy percentage."
 msgstr ""
 
-#: games/categories.rb:1358
+#: games/categories.rb:1360
 msgid "Song"
 msgstr ""
 
@@ -31599,7 +31607,7 @@ msgid ""
 "The final option is a music volume slider ranging from 0 to 100 percent."
 msgstr ""
 
-#: games/categories.rb:1355
+#: games/categories.rb:1357
 msgid "Sport"
 msgstr ""
 
@@ -31893,7 +31901,7 @@ msgstr ""
 msgid "Statistics unavailable"
 msgstr ""
 
-#: games/tysiac.rb:1662
+#: games/tysiac.rb:1665
 msgid "Statistics: %{statistics}."
 msgstr ""
 
@@ -32095,7 +32103,7 @@ msgstr ""
 msgid "Surat Railway Station"
 msgstr ""
 
-#: games/categories.rb:1353
+#: games/categories.rb:1355
 msgid "Surname"
 msgstr ""
 
@@ -32107,7 +32115,7 @@ msgstr ""
 msgid "Surrender Word Tower"
 msgstr ""
 
-#: games/tysiac.rb:1602 games/tysiac.rb:476
+#: games/tysiac.rb:1605 games/tysiac.rb:479
 msgid "Surrender the deal"
 msgstr ""
 
@@ -32418,7 +32426,7 @@ msgstr ""
 msgid "Take breaks. If you start losing concentration or feel discomfort in your hands, stop practicing and rest."
 msgstr ""
 
-#: games/biblios.rb:1121
+#: games/biblios.rb:1118
 msgid "Take one card from the public space"
 msgstr ""
 
@@ -32488,7 +32496,7 @@ msgstr ""
 msgid "Talon"
 msgstr ""
 
-#: games/tysiac.rb:82
+#: games/tysiac.rb:85
 msgid "Talons: %{size}"
 msgstr ""
 
@@ -32516,7 +32524,7 @@ msgstr ""
 msgid "Target pocket"
 msgstr ""
 
-#: games/categories.rb:232 games/mille_bornes.rb:84 games/quiz_party.rb:139 games/tysiac.rb:206
+#: games/categories.rb:232 games/mille_bornes.rb:84 games/quiz_party.rb:139 games/tysiac.rb:209
 msgid "Target score"
 msgstr ""
 
@@ -32579,7 +32587,7 @@ msgstr ""
 msgid "Team %{team} wins Taboo."
 msgstr ""
 
-#: games/mille_bornes/presentation.rb:259 games/tysiac.rb:1592 lib/axel_pong/score_text.rb:13
+#: games/mille_bornes/presentation.rb:259 games/tysiac.rb:1595 lib/axel_pong/score_text.rb:13
 msgid "Team %{team}: %{players}"
 msgstr ""
 
@@ -32840,7 +32848,7 @@ msgstr ""
 msgid "The Auction phase"
 msgstr ""
 
-#: games/biblios.rb:1316
+#: games/biblios.rb:1313
 msgid "The Auction pile holds %{count} cards."
 msgstr ""
 
@@ -32878,7 +32886,7 @@ msgstr ""
 msgid "The Gift phase"
 msgstr ""
 
-#: games/biblios.rb:727
+#: games/biblios.rb:724
 msgid "The Gift phase is over and the Auction phase begins."
 msgstr ""
 
@@ -33008,7 +33016,7 @@ msgstr ""
 msgid "The aiming sound moves left and right in stereo. Its pitch and volume describe distance from the centre: it becomes higher and stronger as you get closer, and lower and softer as you move away. This relationship is the same in every direction."
 msgstr ""
 
-#: games/categories.rb:1409 games/quiz_party.rb:1193 games/quiz_party.rb:1207
+#: games/categories.rb:1411 games/quiz_party.rb:1188 games/quiz_party.rb:1202
 msgid "The answer time has ended."
 msgstr ""
 
@@ -33051,7 +33059,7 @@ msgstr ""
 msgid "The auction ends when three players pass in a row after a bid. The last bid becomes the contract. If all four players pass at the start, nobody scores and the cards are dealt again by the next dealer."
 msgstr ""
 
-#: games/tysiac.rb:1685
+#: games/tysiac.rb:1688
 msgid "The auction has not started."
 msgstr ""
 
@@ -33093,11 +33101,11 @@ msgstr ""
 msgid "The battle limit was reached."
 msgstr ""
 
-#: games/biblios.rb:321
+#: games/biblios.rb:318
 msgid "The bid must be higher than the current one and within your reach."
 msgstr ""
 
-#: games/biblios.rb:330
+#: games/biblios.rb:327
 msgid "The bid must be higher than the current one."
 msgstr ""
 
@@ -33192,7 +33200,7 @@ msgstr ""
 msgid "The cards are allocated one at a time, so you must decide where each card goes before the next is drawn. You must allocate precisely 1 card to the space in front of yourself and precisely 1 card to the Auction pile. The remaining cards go to the public space, which therefore always holds one card fewer than the number of players."
 msgstr ""
 
-#: games/biblios.rb:508
+#: games/biblios.rb:505
 msgid "The cards are dealt and the Gift phase begins."
 msgstr ""
 
@@ -33203,7 +33211,7 @@ msgstr ""
 msgid "The categories are country, city, name, animal, plant and thing. Their labels follow each player's interface language, while the selected answer language determines the letters used in the match."
 msgstr ""
 
-#: games/quiz_party.rb:1250
+#: games/quiz_party.rb:1245
 msgid "The categories for the next round are being drawn."
 msgstr ""
 
@@ -33554,7 +33562,7 @@ msgstr ""
 msgid "The final bidder takes the publicly revealed talon, then gives one card to each opponent. The bidder may keep the winning contract or raise it, in steps of 5, up to 400. The bidder leads the first trick; every later trick is led by the winner of the previous one."
 msgstr ""
 
-#: games/categories.rb:1435
+#: games/categories.rb:1437
 msgid "The final cycle ends after round %{round}."
 msgstr ""
 
@@ -33678,7 +33686,7 @@ msgstr ""
 msgid "The first playing window has a nonexistent, ambiguous or unsupported start in the computer's system time zone. Correct the draft or choose a specific date and time."
 msgstr ""
 
-#: games/categories.rb:1380 games/categories.rb:1395 games/quiz_party.rb:1224
+#: games/categories.rb:1382 games/categories.rb:1397 games/quiz_party.rb:1219
 msgid "The first round is being prepared."
 msgstr ""
 
@@ -33725,7 +33733,7 @@ msgstr ""
 msgid "The first word must cover H8."
 msgstr ""
 
-#: games/battleship.rb:703
+#: games/battleship.rb:704
 msgid "The fleet is ready."
 msgstr ""
 
@@ -33803,7 +33811,7 @@ msgstr ""
 msgid "The game ended in a draw."
 msgstr ""
 
-#: games/categories.rb:963
+#: games/categories.rb:965
 msgid "The game ended with a shared victory: %{players}."
 msgstr ""
 
@@ -34115,15 +34123,15 @@ msgstr ""
 msgid "The last tiles and the final score"
 msgstr ""
 
-#: games/categories.rb:942
+#: games/categories.rb:944
 msgid "The lead is tied. A tie-break will be played only by %{players}; the judge will be selected from the other participants."
 msgstr ""
 
-#: games/categories.rb:940
+#: games/categories.rb:942
 msgid "The lead is tied. Another complete judge cycle will be played."
 msgstr ""
 
-#: games/quiz_party.rb:808
+#: games/quiz_party.rb:803
 msgid "The lead is tied. Another round will be played: %{players}."
 msgstr ""
 
@@ -34314,7 +34322,7 @@ msgstr ""
 msgid "The new General knowledge set has 11 broad categories: Geography, History, Culture, Literature, Science, Nature, Religion, Sport, Language, Society and Everyday life. Each contains several hundred questions or more. Other languages and the Witcher sets are unchanged."
 msgstr ""
 
-#: games/quiz_party.rb:1248
+#: games/quiz_party.rb:1243
 msgid "The next question is being prepared."
 msgstr ""
 
@@ -34633,11 +34641,11 @@ msgstr ""
 msgid "The proposal was declined. The match remains pending."
 msgstr ""
 
-#: games/biblios.rb:1121
+#: games/biblios.rb:1118
 msgid "The public space is empty"
 msgstr ""
 
-#: games/biblios.rb:1309
+#: games/biblios.rb:1306
 msgid "The public space is empty."
 msgstr ""
 
@@ -35281,7 +35289,7 @@ msgstr ""
 msgid "The takers must reach their bid and outscore the defenders. On success, each side records its trick points; otherwise, including a tie, the defenders receive 162 and the takers zero. Add any sweep and belote bonuses, then apply the double or redouble multiplier to both sides."
 msgstr ""
 
-#: games/tysiac.rb:798
+#: games/tysiac.rb:801
 msgid "The talon is %{cards}."
 msgstr ""
 
@@ -35307,7 +35315,7 @@ msgstr ""
 msgid "The target score must be at least %{minimum} points."
 msgstr ""
 
-#: games/tysiac.rb:216
+#: games/tysiac.rb:219
 msgid "The target score must be at least 200 and divisible by 5."
 msgstr ""
 
@@ -35319,11 +35327,11 @@ msgstr ""
 msgid "The target score must be between 100 and 100000."
 msgstr ""
 
-#: games/quiz_party.rb:799
+#: games/quiz_party.rb:794
 msgid "The target score was reached."
 msgstr ""
 
-#: games/categories.rb:927
+#: games/categories.rb:929
 msgid "The target score was reached. The final judge cycle has begun."
 msgstr ""
 
@@ -35657,7 +35665,7 @@ msgstr ""
 msgid "There are no melds on the table."
 msgstr ""
 
-#: games/categories.rb:659
+#: games/categories.rb:661
 msgid "There are no non-empty answers to review"
 msgstr ""
 
@@ -35747,7 +35755,7 @@ msgstr[1] ""
 msgid "There is no active turn."
 msgstr ""
 
-#: games/biblios.rb:1315 games/cash_auction/presentation.rb:139
+#: games/biblios.rb:1312 games/cash_auction/presentation.rb:139
 msgid "There is no auction in progress."
 msgstr ""
 
@@ -35755,18 +35763,18 @@ msgstr ""
 msgid "There is no bid yet."
 msgstr ""
 
-#: games/uno.rb:1405 games/uno.rb:1414
+#: games/uno.rb:1408 games/uno.rb:1417
 msgid "There is no card on the discard pile."
 msgstr ""
 
 msgid "There is no computer to remove."
 msgstr ""
 
-#: games/bridge/presentation.rb:629 games/tysiac.rb:1679
+#: games/bridge/presentation.rb:629 games/tysiac.rb:1682
 msgid "There is no contract yet."
 msgstr ""
 
-#: games/uno.rb:1423
+#: games/uno.rb:1426
 msgid "There is no current colour."
 msgstr ""
 
@@ -35781,7 +35789,7 @@ msgstr ""
 msgid "There is no discard pile in this variant."
 msgstr ""
 
-#: games/uno.rb:1459
+#: games/uno.rb:1462
 msgid "There is no draw obligation."
 msgstr ""
 
@@ -35818,14 +35826,14 @@ msgstr ""
 msgid "There is no separate inactivity timer here, because the music itself sets the time limit for each word."
 msgstr ""
 
-#: games/categories.rb:1408
+#: games/categories.rb:1410
 msgid "There is no time limit in this game."
 msgstr ""
 
 msgid "There is no trump at the beginning of a deal. When leading a trick after the first trick, a player who still holds the king and queen of one suit may play either card and declare the marriage. That suit immediately becomes trump and the player receives 100 points for hearts, 80 for diamonds, 60 for clubs or 40 for spades."
 msgstr ""
 
-#: games/tysiac.rb:494
+#: games/tysiac.rb:497
 msgid "There is no trump suit."
 msgstr ""
 
@@ -35908,7 +35916,7 @@ msgstr ""
 msgid "Thick reeds shelter you from the wind."
 msgstr ""
 
-#: games/categories.rb:1352
+#: games/categories.rb:1354
 msgid "Thing"
 msgstr ""
 
@@ -36003,7 +36011,7 @@ msgstr ""
 msgid "Third set."
 msgstr ""
 
-#: games/tysiac.rb:219
+#: games/tysiac.rb:222
 msgid "This 1000 card game variant requires exactly %{count} players."
 msgstr ""
 
@@ -36095,7 +36103,7 @@ msgstr ""
 msgid "This card is not in the hand that is to play."
 msgstr ""
 
-#: games/dealt_card_game.rb:96 games/makao.rb:434 games/ninety_nine.rb:351 games/spades.rb:533 games/three_five_eight.rb:414 games/tysiac.rb:516
+#: games/dealt_card_game.rb:96 games/makao.rb:434 games/ninety_nine.rb:351 games/spades.rb:533 games/three_five_eight.rb:414 games/tysiac.rb:519
 msgid "This card is not in your hand."
 msgstr ""
 
@@ -36272,7 +36280,7 @@ msgstr ""
 msgid "This is your home position. From here, you can type other characters by moving your fingers to nearby keys. For example, to type z, move your left pinky down from a. To type q, move the same finger up. To type y, move your right index finger diagonally up and to the left from j."
 msgstr ""
 
-#: games/tysiac.rb:520
+#: games/tysiac.rb:523
 msgid "This marriage cannot be declared now."
 msgstr ""
 
@@ -36609,7 +36617,7 @@ msgstr ""
 msgid "This works horizontally, vertically and diagonally. If your move encloses discs in several directions, all those discs turn at once. You do not choose which lines to capture. An empty square interrupts a line, and the newly turned discs do not trigger a second chain of captures elsewhere."
 msgstr ""
 
-#: games/biblios.rb:332
+#: games/biblios.rb:329
 msgid "Those cards do not pay the bid, or one of them is not needed."
 msgstr ""
 
@@ -36670,7 +36678,7 @@ msgstr ""
 msgid "Three of your marks in an unbroken row, column or diagonal win immediately. If all nine fields are filled without a winning line, the result is a draw. There are no optional board sizes or rule variants. Either seat may be occupied by a computer."
 msgstr ""
 
-#: games/tysiac.rb:193
+#: games/tysiac.rb:196
 msgid "Three players"
 msgstr ""
 
@@ -36804,7 +36812,7 @@ msgstr ""
 msgid "Time for one dart"
 msgstr ""
 
-#: games/categories.rb:430 games/monopoly/presentation.rb:138 games/quiz_party.rb:297 lib/billiards/match_presentation.rb:75
+#: games/categories.rb:430 games/monopoly/presentation.rb:138 games/quiz_party.rb:295 lib/billiards/match_presentation.rb:75
 msgid "Time is up."
 msgstr ""
 
@@ -36857,7 +36865,7 @@ msgstr ""
 msgid "To be played"
 msgstr ""
 
-#: games/poker.rb:1601
+#: games/poker.rb:1618
 msgid "To call: %{amount}."
 msgstr ""
 
@@ -37425,7 +37433,7 @@ msgstr ""
 msgid "Trump %{rank}"
 msgstr ""
 
-#: games/tysiac.rb:494
+#: games/tysiac.rb:497
 msgid "Trump: %{suit}."
 msgstr ""
 
@@ -37577,7 +37585,7 @@ msgstr ""
 msgid "Two people play. Move all your checkers towards your home, points 1 to 6, then bear them off before your opponent. Each player numbers the board in their own direction: your point 24 is your opponent’s point 1. The opening roll gives each player one die. Reroll a tie; the higher die starts and uses both values. After that, roll two dice each turn. Doubles give four moves of the same value."
 msgstr ""
 
-#: games/tysiac.rb:194
+#: games/tysiac.rb:197
 msgid "Two players"
 msgstr ""
 
@@ -37626,7 +37634,7 @@ msgstr ""
 msgid "Two teams"
 msgstr ""
 
-#: games/tysiac.rb:196
+#: games/tysiac.rb:199
 msgid "Two teams of two"
 msgstr ""
 
@@ -38046,7 +38054,7 @@ msgstr ""
 msgid "Unique, 10 points"
 msgstr ""
 
-#: games/categories.rb:654
+#: games/categories.rb:656
 msgid "Unique, 2 points"
 msgstr ""
 
@@ -38639,7 +38647,7 @@ msgstr ""
 msgid "Very hard: the first full flight takes 0.6 seconds."
 msgstr ""
 
-#: games/biblios.rb:1330
+#: games/biblios.rb:1327
 msgid "Victory Points: %{values}."
 msgstr ""
 
@@ -38779,7 +38787,7 @@ msgstr ""
 msgid "Waiting for %{owner} to start a game."
 msgstr ""
 
-#: games/makao.rb:342 games/poker.rb:430 games/uno.rb:1472 lib/tournaments/partner_choice.rb:42
+#: games/makao.rb:342 games/poker.rb:430 games/uno.rb:1475 lib/tournaments/partner_choice.rb:42
 msgid "Waiting for %{player}"
 msgstr ""
 
@@ -38890,7 +38898,7 @@ msgstr ""
 msgid "Waiting for submitted answers to be revealed."
 msgstr ""
 
-#: games/biblios.rb:237 games/war.rb:138
+#: games/biblios.rb:234 games/war.rb:138
 msgid "Waiting for the cards to be dealt"
 msgstr ""
 
@@ -38954,11 +38962,11 @@ msgstr ""
 msgid "Waiting for the other fleet"
 msgstr ""
 
-#: games/battleship.rb:938
+#: games/battleship.rb:939
 msgid "Waiting for the other player"
 msgstr ""
 
-#: games/biblios.rb:1089
+#: games/biblios.rb:1086
 msgid "Waiting for the other players"
 msgstr ""
 
@@ -38966,11 +38974,11 @@ msgstr ""
 msgid "Waiting for the other players or the next round."
 msgstr ""
 
-#: games/hearts_support/hearts_table.rb:49 games/uno.rb:1451
+#: games/hearts_support/hearts_table.rb:49 games/uno.rb:1454
 msgid "Waiting for the other players."
 msgstr ""
 
-#: games/quiz_party.rb:1243
+#: games/quiz_party.rb:1238
 msgid "Waiting for the players to answer."
 msgstr ""
 
@@ -39943,11 +39951,11 @@ msgstr ""
 msgid "You already accepted another match. Cancel that invitation or finish the match first."
 msgstr ""
 
-#: games/quiz_party.rb:777
+#: games/quiz_party.rb:772
 msgid "You answered correctly."
 msgstr ""
 
-#: games/quiz_party.rb:777
+#: games/quiz_party.rb:772
 msgid "You answered incorrectly."
 msgstr ""
 
@@ -40228,7 +40236,7 @@ msgstr ""
 msgid "You can use the appropriate shortcut to have the word read aloud or spelled out. The timer pauses while the screen reader is speaking, and once it finishes, you get a full five seconds again."
 msgstr ""
 
-#: games/biblios.rb:1134
+#: games/biblios.rb:1131
 msgid "You cannot bid"
 msgstr ""
 
@@ -40296,7 +40304,7 @@ msgstr ""
 msgid "You cannot request a redeal now."
 msgstr ""
 
-#: games/tysiac.rb:522
+#: games/tysiac.rb:525
 msgid "You cannot surrender this deal now."
 msgstr ""
 
@@ -40336,7 +40344,7 @@ msgstr ""
 msgid "You do not have enough points to beat the highest bid."
 msgstr ""
 
-#: games/biblios.rb:1179
+#: games/biblios.rb:1176
 msgid "You draw %{card}."
 msgstr ""
 
@@ -40344,11 +40352,11 @@ msgstr ""
 msgid "You earn two points for each of these row totals you reach: 52 in Fours, 65 in Fives, 78 in Sixes and 100 in Chance. Four straights earn four points, four full houses earn three and each Balut earns two. Add up all entries. Below 300, subtract two points. At 300–349, subtract one. At 350–399, make no adjustment. Starting at 400, add one point for each 50 above 350, up to six at 650. The highest final score wins. The maximum is 29 points."
 msgstr ""
 
-#: games/battleship.rb:981
+#: games/battleship.rb:982
 msgid "You fired %{shots} shots, %{hits} of them hits, and sank %{sunk} ships."
 msgstr ""
 
-#: games/tysiac.rb:1523
+#: games/tysiac.rb:1526
 msgid "You gave %{card} to %{player}."
 msgstr ""
 
@@ -40416,7 +40424,7 @@ msgstr ""
 msgid "You have chosen your card."
 msgstr ""
 
-#: games/poker.rb:1605
+#: games/poker.rb:1622
 msgid "You have invested %{amount} in this hand."
 msgstr ""
 
@@ -40424,7 +40432,7 @@ msgstr ""
 msgid "You have no %{piece}."
 msgstr ""
 
-#: games/biblios.rb:1303
+#: games/biblios.rb:1300
 msgid "You have no Gold."
 msgstr ""
 
@@ -40444,7 +40452,7 @@ msgstr ""
 msgid "You have no card power in this trick."
 msgstr ""
 
-#: games/biblios.rb:1277 games/poker.rb:1119 games/poker.rb:1602 games/poker.rb:1607
+#: games/biblios.rb:1274 games/poker.rb:1119 games/poker.rb:1619 games/poker.rb:1624
 msgid "You have no cards."
 msgstr ""
 
@@ -40500,7 +40508,7 @@ msgstr ""
 msgid "You have no tournaments in this view."
 msgstr ""
 
-#: games/battleship.rb:989
+#: games/battleship.rb:990
 msgid "You have not fired yet"
 msgstr ""
 
@@ -40508,7 +40516,7 @@ msgstr ""
 msgid "You have not reached the minimum score required to bank this turn."
 msgstr ""
 
-#: games/biblios.rb:1143
+#: games/biblios.rb:1140
 msgid "You have nothing to pay with"
 msgstr ""
 
@@ -40547,7 +40555,7 @@ msgstr ""
 msgid "You keep %{kept} and reroll %{rerolled}."
 msgstr ""
 
-#: games/biblios.rb:347
+#: games/biblios.rb:344
 msgid "You lose %{cards}."
 msgstr ""
 
@@ -40624,7 +40632,7 @@ msgstr ""
 msgid "You must follow %{suit}."
 msgstr ""
 
-#: games/french_tarot_support/french_tarot_table.rb:192 games/tysiac.rb:518
+#: games/french_tarot_support/french_tarot_table.rb:192 games/tysiac.rb:521
 msgid "You must follow suit or play a trump when required."
 msgstr ""
 
@@ -40707,7 +40715,7 @@ msgstr ""
 msgid "You pay the small blind: %{amount}."
 msgstr ""
 
-#: games/biblios.rb:353
+#: games/biblios.rb:350
 msgid "You pick up %{card}."
 msgstr ""
 
@@ -40721,7 +40729,7 @@ msgstr ""
 msgid "You play the part of an abbot at the head of a monastery, seeking to amass the most illustrious library. The goal is to earn the most Victory Points by having a higher score in a category than anyone else."
 msgstr ""
 
-#: games/biblios.rb:349
+#: games/biblios.rb:346
 msgid "You receive %{card}."
 msgstr ""
 
@@ -40747,7 +40755,7 @@ msgstr ""
 msgid "You rolled %{value}. Choose a pawn to move"
 msgstr ""
 
-#: games/tysiac.rb:571
+#: games/tysiac.rb:574
 msgid "You set aside %{card}."
 msgstr ""
 
@@ -40755,7 +40763,7 @@ msgstr ""
 msgid "You sit %{seat}; your partner is %{partner}."
 msgstr ""
 
-#: games/tysiac.rb:1517 games/tysiac.rb:1630
+#: games/tysiac.rb:1520 games/tysiac.rb:1633
 msgid "You sit out this deal."
 msgstr ""
 
@@ -41020,7 +41028,7 @@ msgstr ""
 msgid "Your fleet could not be sealed on this computer. Try again."
 msgstr ""
 
-#: games/battleship.rb:961
+#: games/battleship.rb:962
 msgid "Your fleet: %{left} of %{total} squares afloat."
 msgstr ""
 
@@ -41046,7 +41054,7 @@ msgstr ""
 msgid "Your group: %{group}."
 msgstr ""
 
-#: games/bridge/presentation.rb:357 games/card_game.rb:86 games/dealt_card_game.rb:122 games/makao.rb:342 games/mille_bornes/presentation.rb:34 games/ninety_nine.rb:312 games/rummy_ui.rb:60 games/spades.rb:861 games/three_five_eight.rb:1025 games/three_five_eight.rb:1027 games/three_five_eight.rb:1029 games/three_five_eight_variants.rb:246 games/three_five_eight_variants.rb:251 games/tysiac.rb:1518 games/uno.rb:474
+#: games/bridge/presentation.rb:357 games/card_game.rb:86 games/dealt_card_game.rb:122 games/makao.rb:342 games/mille_bornes/presentation.rb:34 games/ninety_nine.rb:312 games/rummy_ui.rb:60 games/spades.rb:861 games/three_five_eight.rb:1025 games/three_five_eight.rb:1027 games/three_five_eight.rb:1029 games/three_five_eight_variants.rb:246 games/three_five_eight_variants.rb:251 games/tysiac.rb:1521 games/uno.rb:474
 msgid "Your hand"
 msgstr ""
 
@@ -41058,7 +41066,7 @@ msgstr ""
 msgid "Your hand and your partner"
 msgstr ""
 
-#: games/blackjack.rb:302 games/card_game.rb:106 games/dealt_card_game.rb:124 games/dealt_card_game.rb:141 games/duck_racing_support/presentation.rb:211 games/makao.rb:344 games/mille_bornes/presentation.rb:35 games/ninety_nine.rb:315 games/rummy_ui.rb:61 games/scientific_war.rb:798 games/spades.rb:864 games/three_five_eight.rb:398 games/tile_game.rb:152 games/tysiac.rb:419 games/uno.rb:475 lib/game_surfaces/packet_cards.rb:56
+#: games/blackjack.rb:302 games/card_game.rb:106 games/dealt_card_game.rb:124 games/dealt_card_game.rb:141 games/duck_racing_support/presentation.rb:211 games/makao.rb:344 games/mille_bornes/presentation.rb:35 games/ninety_nine.rb:315 games/rummy_ui.rb:61 games/scientific_war.rb:798 games/spades.rb:864 games/three_five_eight.rb:398 games/tile_game.rb:152 games/tysiac.rb:422 games/uno.rb:475 lib/game_surfaces/packet_cards.rb:56
 msgid "Your hand is empty"
 msgstr ""
 
@@ -41068,7 +41076,7 @@ msgid_plural "Your hand is empty, so you take %{count} cards from your pile into
 msgstr[0] ""
 msgstr[1] ""
 
-#: games/bridge/presentation.rb:567 games/makao.rb:989 games/mille_bornes/presentation.rb:76 games/ninety_nine.rb:880 games/spades.rb:935 games/three_five_eight.rb:1035 games/tysiac.rb:1632
+#: games/bridge/presentation.rb:567 games/makao.rb:989 games/mille_bornes/presentation.rb:76 games/ninety_nine.rb:880 games/spades.rb:935 games/three_five_eight.rb:1035 games/tysiac.rb:1635
 msgid "Your hand is empty."
 msgstr ""
 
@@ -41092,7 +41100,7 @@ msgstr ""
 msgid "Your hand, starting high card points: %{points}"
 msgstr ""
 
-#: games/base/shortcuts.rb:88 games/dealt_card_game.rb:141 games/mille_bornes/presentation.rb:76 games/ninety_nine.rb:882 games/spades.rb:937 games/three_five_eight.rb:1036 games/tysiac.rb:1633
+#: games/base/shortcuts.rb:88 games/dealt_card_game.rb:141 games/mille_bornes/presentation.rb:76 games/ninety_nine.rb:882 games/spades.rb:937 games/three_five_eight.rb:1036 games/tysiac.rb:1636
 msgid "Your hand: %{cards}."
 msgstr ""
 
@@ -41131,19 +41139,19 @@ msgstr ""
 msgid "Your investment matures: collect 150."
 msgstr ""
 
-#: games/biblios.rb:304
+#: games/biblios.rb:301
 msgid "Your library"
 msgstr ""
 
-#: games/biblios.rb:1285
+#: games/biblios.rb:1282
 msgid "Your library holds no category cards."
 msgstr ""
 
-#: games/biblios.rb:1293
+#: games/biblios.rb:1290
 msgid "Your library is empty"
 msgstr ""
 
-#: games/biblios.rb:1287
+#: games/biblios.rb:1284
 msgid "Your library: %{values}."
 msgstr ""
 
@@ -41313,7 +41321,7 @@ msgstr ""
 msgid "Your shots"
 msgstr ""
 
-#: games/poker.rb:1599
+#: games/poker.rb:1616
 msgid "Your stack: %{chips}."
 msgstr ""
 
@@ -41498,27 +41506,27 @@ msgstr ""
 msgid "^: keep one selected die showing 6."
 msgstr ""
 
-#: games/biblios.rb:1246
+#: games/biblios.rb:1243
 msgid "a Church card lowering one die"
 msgstr ""
 
-#: games/biblios.rb:1248
+#: games/biblios.rb:1245
 msgid "a Church card lowering two dice"
 msgstr ""
 
-#: games/biblios.rb:1249
+#: games/biblios.rb:1246
 msgid "a Church card moving one die either way"
 msgstr ""
 
-#: games/biblios.rb:1245
+#: games/biblios.rb:1242
 msgid "a Church card raising one die"
 msgstr ""
 
-#: games/biblios.rb:1247
+#: games/biblios.rb:1244
 msgid "a Church card raising two dice"
 msgstr ""
 
-#: games/biblios.rb:1234
+#: games/biblios.rb:1231
 msgid "a card"
 msgstr ""
 
@@ -41553,11 +41561,11 @@ msgstr ""
 msgid "answer revealed"
 msgstr ""
 
-#: games/quiz_party.rb:311
+#: games/quiz_party.rb:309
 msgid "answered"
 msgstr ""
 
-#: games/categories.rb:1454 games/quiz_party.rb:311
+#: games/categories.rb:1456 games/quiz_party.rb:309
 msgid "answering"
 msgstr ""
 
@@ -41621,7 +41629,7 @@ msgstr ""
 msgid "base"
 msgstr ""
 
-#: games/biblios.rb:314
+#: games/biblios.rb:311
 msgid "bid an amount"
 msgstr ""
 
@@ -41765,7 +41773,7 @@ msgstr ""
 msgid "browse your holdings"
 msgstr ""
 
-#: games/biblios.rb:303
+#: games/biblios.rb:300
 msgid "browse your library"
 msgstr ""
 
@@ -41891,7 +41899,7 @@ msgstr ""
 msgid "choose a card to discard"
 msgstr ""
 
-#: games/quiz_party.rb:307
+#: games/quiz_party.rb:305
 msgid "choosing a category"
 msgstr ""
 
@@ -41995,7 +42003,7 @@ msgstr ""
 msgid "crowns"
 msgstr ""
 
-#: games/categories.rb:1374
+#: games/categories.rb:1376
 msgid "custom category pool"
 msgstr ""
 
@@ -42051,7 +42059,7 @@ msgstr ""
 msgid "discard the selected card"
 msgstr ""
 
-#: games/base.rb:348 games/categories.rb:440 games/mania_pisania.rb:384 games/quiz_party.rb:303
+#: games/base.rb:348 games/categories.rb:440 games/mania_pisania.rb:384 games/quiz_party.rb:301
 msgid "disconnected"
 msgstr ""
 
@@ -42124,7 +42132,7 @@ msgstr ""
 msgid "duplicate, 5 points"
 msgstr ""
 
-#: games/categories.rb:1371
+#: games/categories.rb:1373
 msgid "easy category pool"
 msgstr ""
 
@@ -42132,7 +42140,7 @@ msgstr ""
 msgid "edit prepared melds"
 msgstr ""
 
-#: games/cash_auction/presentation.rb:143 games/quiz_party.rb:302 games/rummy.rb:170 games/tile_game.rb:122 games/uno.rb:485
+#: games/cash_auction/presentation.rb:143 games/quiz_party.rb:300 games/rummy.rb:170 games/tile_game.rb:122 games/uno.rb:485
 msgid "eliminated"
 msgstr ""
 
@@ -42196,7 +42204,7 @@ msgstr ""
 msgid "finish marking this call"
 msgstr ""
 
-#: games/categories.rb:445 games/quiz_party.rb:306
+#: games/categories.rb:445 games/quiz_party.rb:304
 msgid "finished"
 msgstr ""
 
@@ -42266,7 +42274,7 @@ msgstr ""
 msgid "full stop"
 msgstr ""
 
-#: games/categories.rb:1453
+#: games/categories.rb:1455
 msgid "game finished"
 msgstr ""
 
@@ -42334,7 +42342,7 @@ msgstr ""
 msgid "hand %{hand}: %{outcome}"
 msgstr ""
 
-#: games/categories.rb:1373
+#: games/categories.rb:1375
 msgid "hard category pool"
 msgstr ""
 
@@ -42362,7 +42370,7 @@ msgstr ""
 msgid "highest bid: %{amount}"
 msgstr ""
 
-#: games/battleship.rb:954
+#: games/battleship.rb:955
 msgid "hit"
 msgstr ""
 
@@ -42389,11 +42397,11 @@ msgstr ""
 msgid "hurry the opponent holding the ball"
 msgstr ""
 
-#: games/categories.rb:1034
+#: games/categories.rb:1036
 msgid "identical answer from %{count} players"
 msgstr ""
 
-#: games/categories.rb:1073
+#: games/categories.rb:1075
 msgid "identical, 1 point"
 msgstr ""
 
@@ -42404,7 +42412,7 @@ msgstr ""
 msgid "in the draft"
 msgstr ""
 
-#: games/categories.rb:1074
+#: games/categories.rb:1076
 msgid "incorrect, 0 points"
 msgstr ""
 
@@ -42551,7 +42559,7 @@ msgstr ""
 msgid "main pot"
 msgstr ""
 
-#: games/spades.rb:597 games/tysiac.rb:1620
+#: games/spades.rb:597 games/tysiac.rb:1623
 msgid "make a bid"
 msgstr ""
 
@@ -42571,7 +42579,7 @@ msgstr ""
 msgid "matchpoints"
 msgstr ""
 
-#: games/categories.rb:1372
+#: games/categories.rb:1374
 msgid "medium category pool"
 msgstr ""
 
@@ -42594,7 +42602,7 @@ msgstr ""
 msgid "misere; take as few tricks as possible"
 msgstr ""
 
-#: games/battleship.rb:952
+#: games/battleship.rb:953
 msgid "miss"
 msgstr ""
 
@@ -42668,7 +42676,7 @@ msgstr ""
 msgid "none"
 msgstr ""
 
-#: games/spades.rb:908 games/spades.rb:994 games/tysiac.rb:1688
+#: games/spades.rb:908 games/spades.rb:994 games/tysiac.rb:1691
 msgid "not bid yet"
 msgstr ""
 
@@ -42748,7 +42756,7 @@ msgstr ""
 msgid "outside the registration window"
 msgstr ""
 
-#: games/categories.rb:1072
+#: games/categories.rb:1074
 msgid "partially correct, 1 point"
 msgstr ""
 
@@ -42763,7 +42771,7 @@ msgstr ""
 msgid "pass your turn"
 msgstr ""
 
-#: games/cash_auction/presentation.rb:145 games/tysiac.rb:1689
+#: games/cash_auction/presentation.rb:145 games/tysiac.rb:1692
 msgid "passed"
 msgstr ""
 
@@ -42943,7 +42951,7 @@ msgstr ""
 msgid "read %{player}'s pawn positions"
 msgstr ""
 
-#: games/poker.rb:1606
+#: games/poker.rb:1623
 msgid "read active and folded players"
 msgstr ""
 
@@ -42955,7 +42963,7 @@ msgstr ""
 msgid "read captured stones"
 msgstr ""
 
-#: games/poker.rb:1612
+#: games/poker.rb:1629
 msgid "read card %{number}"
 msgstr ""
 
@@ -42999,7 +43007,7 @@ msgstr ""
 msgid "read other players exposed sets"
 msgstr ""
 
-#: games/poker.rb:1600
+#: games/poker.rb:1617
 msgid "read other stacks"
 msgstr ""
 
@@ -43031,7 +43039,7 @@ msgstr ""
 msgid "read scores"
 msgstr ""
 
-#: games/biblios.rb:305
+#: games/biblios.rb:302
 msgid "read the Scriptorium"
 msgstr ""
 
@@ -43051,11 +43059,11 @@ msgstr ""
 msgid "read the bids"
 msgstr ""
 
-#: games/poker.rb:1608
+#: games/poker.rb:1625
 msgid "read the blinds"
 msgstr ""
 
-#: games/poker.rb:1601
+#: games/poker.rb:1618
 msgid "read the call amount"
 msgstr ""
 
@@ -43083,7 +43091,7 @@ msgstr ""
 msgid "read the current colour"
 msgstr ""
 
-#: games/tysiac.rb:469
+#: games/tysiac.rb:472
 msgid "read the current contract"
 msgstr ""
 
@@ -43195,7 +43203,7 @@ msgstr ""
 msgid "read the pool"
 msgstr ""
 
-#: games/poker.rb:1604
+#: games/poker.rb:1621
 msgid "read the pot"
 msgstr ""
 
@@ -43207,7 +43215,7 @@ msgstr ""
 msgid "read the previous trick"
 msgstr ""
 
-#: games/biblios.rb:309
+#: games/biblios.rb:306
 msgid "read the public space"
 msgstr ""
 
@@ -43291,7 +43299,7 @@ msgstr ""
 msgid "read the training cursor sector"
 msgstr ""
 
-#: games/tysiac.rb:493
+#: games/tysiac.rb:496
 msgid "read the trump suit"
 msgstr ""
 
@@ -43311,7 +43319,7 @@ msgstr ""
 msgid "read typing progress"
 msgstr ""
 
-#: games/poker.rb:1603
+#: games/poker.rb:1620
 msgid "read visible table cards"
 msgstr ""
 
@@ -43327,7 +43335,7 @@ msgstr ""
 msgid "read who is bidding and who has passed"
 msgstr ""
 
-#: games/biblios.rb:306
+#: games/biblios.rb:303
 msgid "read who leads each category"
 msgstr ""
 
@@ -43343,15 +43351,15 @@ msgstr ""
 msgid "read whose turn it is"
 msgstr ""
 
-#: games/biblios.rb:308
+#: games/biblios.rb:305
 msgid "read your Gold"
 msgstr ""
 
-#: games/poker.rb:1607
+#: games/poker.rb:1624
 msgid "read your best combination"
 msgstr ""
 
-#: games/poker.rb:1602
+#: games/poker.rb:1619
 msgid "read your cards"
 msgstr ""
 
@@ -43383,7 +43391,7 @@ msgstr ""
 msgid "read your hits and misses"
 msgstr ""
 
-#: games/biblios.rb:302
+#: games/biblios.rb:299
 msgid "read your library"
 msgstr ""
 
@@ -43423,11 +43431,11 @@ msgstr ""
 msgid "read your roulette bets"
 msgstr ""
 
-#: games/poker.rb:1599
+#: games/poker.rb:1616
 msgid "read your stack"
 msgstr ""
 
-#: games/poker.rb:1605
+#: games/poker.rb:1622
 msgid "read your total investment"
 msgstr ""
 
@@ -43511,7 +43519,7 @@ msgstr ""
 msgid "resume play"
 msgstr ""
 
-#: games/categories.rb:1450
+#: games/categories.rb:1452
 msgid "revealing answers"
 msgstr ""
 
@@ -43519,7 +43527,7 @@ msgstr ""
 msgid "reverse"
 msgstr ""
 
-#: games/categories.rb:1451
+#: games/categories.rb:1453
 msgid "reviewing answers"
 msgstr ""
 
@@ -43555,7 +43563,7 @@ msgstr ""
 msgid "rotating judge"
 msgstr ""
 
-#: games/categories.rb:1452
+#: games/categories.rb:1454
 msgid "round completed"
 msgstr ""
 
@@ -43611,7 +43619,7 @@ msgstr ""
 msgid "semicolon"
 msgstr ""
 
-#: games/tysiac.rb:1620
+#: games/tysiac.rb:1623
 msgid "set the final contract"
 msgstr ""
 
@@ -43623,7 +43631,7 @@ msgstr ""
 msgid "set your bet before the deal"
 msgstr ""
 
-#: games/battleship.rb:415 games/battleship.rb:650 games/battleship.rb:728
+#: games/battleship.rb:415 games/battleship.rb:650 games/battleship.rb:729
 msgid "ship"
 msgstr ""
 
@@ -43714,7 +43722,7 @@ msgstr ""
 msgid "sucre station"
 msgstr ""
 
-#: games/battleship.rb:953
+#: games/battleship.rb:954
 msgid "sunk"
 msgstr ""
 
@@ -43810,7 +43818,7 @@ msgstr ""
 msgid "to %{limit} points; bank from %{turn}; first bank from %{entry}"
 msgstr ""
 
-#: games/tysiac.rb:230
+#: games/tysiac.rb:233
 msgid "to %{score} points"
 msgstr ""
 
@@ -43898,7 +43906,7 @@ msgstr ""
 msgid "unique, 10 points"
 msgstr ""
 
-#: games/categories.rb:1071
+#: games/categories.rb:1073
 msgid "unique, 2 points"
 msgstr ""
 
@@ -43970,7 +43978,7 @@ msgstr ""
 msgid "waiting for the judge"
 msgstr ""
 
-#: games/quiz_party.rb:315
+#: games/quiz_party.rb:313
 msgid "waiting for the next question"
 msgstr ""
 
@@ -43978,7 +43986,7 @@ msgstr ""
 msgid "waiting for the next round"
 msgstr ""
 
-#: games/categories.rb:452 games/quiz_party.rb:313
+#: games/categories.rb:452 games/quiz_party.rb:311
 msgid "waiting to reveal"
 msgstr ""
 
@@ -44026,7 +44034,7 @@ msgstr ""
 msgid "wild colour roulette"
 msgstr ""
 
-#: games/uno.rb:1129
+#: games/uno.rb:1132
 msgid "wild draw colour"
 msgstr ""
 
@@ -44042,7 +44050,7 @@ msgstr ""
 msgid "wild draw ten"
 msgstr ""
 
-#: games/uno.rb:1128
+#: games/uno.rb:1131
 msgid "wild draw two"
 msgstr ""
 
