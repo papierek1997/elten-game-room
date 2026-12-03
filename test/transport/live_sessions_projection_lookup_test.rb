@@ -36,6 +36,27 @@ snapshot = repository.snapshot_for(sessions.last)
 assert(snapshot.session['__id'] == sessions.last['__id'], 'Snapshot selected another match')
 assert(materialized == [sessions.last['__id']] * 2, 'Snapshot must recheck its boundary without rebuilding old matches')
 
+# These table controls ask which match is current, not for every previous
+# match's roster and clock. Keep random IDs and archived gaps meaningful.
+lobby = LobbyRepository.new(ProgramDouble.new(h.broker.endpoint('Alice')), transport: transport, server_tables: Object.new)
+roster = lobby.snapshot_for(h.table)
+materialized.clear
+assert(lobby.successor_for(roster, 'Alice') == 'Bob', 'Wrong successor at a rematched table')
+assert(materialized == [sessions.last['__id']], "Choosing the next host reopened #{materialized.size} matches")
+materialized.clear
+assert(h.as('Alice') { store.change_game_options(table: h.table, options: h.table.fetch('game_options'),
+  expected_options: h.table.fetch('game_options'), expected_session_id: sessions.last['__id']) }, 'Current options were rejected')
+assert(materialized == [sessions.last['__id']], "Checking current options reopened #{materialized.size} matches")
+materialized.clear
+assert(!h.as('Alice') { store.abort_game(sessions.first) }, 'A previous match could abort the current game')
+assert(materialized == [sessions.last['__id']], "Checking an old abort reopened #{materialized.size} matches")
+materialized.clear
+boundary = h.as('Alice') { transport.freeze_game(sessions.last) }
+assert(boundary && materialized == [sessions.last['__id']], "Pausing reopened #{materialized.size} matches")
+materialized.clear
+assert(h.as('Alice') { transport.freeze_game(sessions.last, frozen: false, expected_boundary: boundary) }, 'Could not release the matching pause')
+assert(materialized == [sessions.last['__id']], "Resuming reopened #{materialized.size} matches")
+
 # A boundary arriving during event retrieval must still affect that snapshot.
 events = transport.method(:game_events)
 freeze_during_read = true

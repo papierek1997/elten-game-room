@@ -16,7 +16,12 @@ verify_notices = lambda do |read|
   raise "Farkle bank recording has no attribution" unless notices.include?("Audio/farkle_bank.opus") &&
     notices.include?("heyheytheree") && notices.include?("https://freesound.org/s/873103/")
   manifest = JSON.parse(read.call("manifest.json"))
-  manifest.fetch("required_assets").fetch("sounds").grep(/\Amille_/).each do |name|
+  sounds = manifest.fetch("required_assets").fetch("sounds")
+  audio_paths = sounds.map { |name| "Audio/#{name}.opus" }
+  notices.scan(%r{`((?i:Audio)/[\w.-]+\.opus)`}).flatten.uniq.each do |path|
+    raise "Attribution names a missing or miscapitalized sound: #{path}" unless audio_paths.include?(path)
+  end
+  sounds.grep(/\Amille_/).each do |name|
     raise "New sound has no attribution: #{name}" unless notices.include?("Audio/#{name}.opus")
   end
   %w[CC0-1.0 CC-BY-3.0 CC-BY-4.0].each do |license|
