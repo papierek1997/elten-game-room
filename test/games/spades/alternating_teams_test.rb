@@ -34,8 +34,15 @@ include GameRoomTest::Assertions
   end
   state = view.state.dup
   state[:tricks] = state[:tricks].transform_values { 0 }.merge(seats[1]=>1)
-  v = game.send(:round_information_text, state)
-  assert(v.include?('nil: 1'), 'V hid the failed nil')
-  assert(v.include?("0/#{size-1}, nil: 1"), 'A nil trick was credited towards the regular team contract')
+  nil_player = seats[1]
+  scoring = GameRoomGames::Spades::Scoring.new(roster, opts)
+  unit = scoring.unit_ids.find { |id| scoring.members_for(id).include?(nil_player) }
+  label = game.send(:unit_label, state, unit)
+  summary = game.send(:round_information_text, state).lines.map(&:chomp)
+  assert(summary.include?("#{label}: 0 of #{size-1}."), 'A nil trick was credited towards the regular team contract')
+  assert_equal("Total: 1 of #{roster.size == 4 ? 13 : 8}.", summary.last, 'The total must count the nil trick')
+  scoring.members_for(unit).each { |member| state[:bids] = state[:bids].merge(member => 0) }
+  assert(game.send(:round_information_text, state).lines.map(&:chomp).include?("#{label}: 1 of 0."),
+    'A team bidding only nil must still be able to hear that it took a trick')
 end
 puts 'PASS contiguous and alternating rosters; bids, play, V and exclusive nil audio in 4- and 6-player games'

@@ -66,7 +66,7 @@ výsledky do žebříčků. Ve vývojářském režimu jsou statistiky vždy vyp
 Power Games obsahuje 58 her: karetní a deskové hry, slovní a vědomostní
 hry, procvičování psaní i hry založené na sluchu a postřehu.
 
-- Karetní hry: 3-5-8, 99, 1000 mil, Biblios, Blackjack, Bouillabaisse,
+- Karetní hry: 3-5-8 (také mizerka 7–5–1 a varianta pro čtyři 5–4–2–2), 99, 1000 mil, Biblios, Blackjack, Bouillabaisse,
   Bridž, Belote, Cribbage, Francouzský tarot, Jass, Srdce, Makao, Piky, Poker,
   Rummy, Scopa, Tisíc, UNO, War a Scientific War.
 - Deskové a strategické hry: Člověče, nezlob se, Čtyři v řadě, Go,
@@ -314,10 +314,12 @@ Tato nastavení ovlivňují pouze váš poslech.
 
 Při prvním spuštění vám Power Games nabídne stažení hudby do her (asi 84 MB).
 Stáhnout ji můžete i později v nabídce Nastavení → Zvuky tlačítkem „Stáhnout
-hudbu do her“. Přehrávání zapnete nebo vypnete volbou „Přehrávat staženou hudbu
-do her“. Pokud si zapnete vlastní soubor pro hru, má přednost. Hlasitost
-obou druhů hudby nastavíte u hudby na pozadí hry. V režimu Přežití ve hře
-Mánie psaní uslyšíte hudbu, která odměřuje čas kola.
+hudbu do her“. Po stažení se tlačítko změní na „Odstranit staženou hudbu do her“.
+Přehrávání zapnete nebo vypnete volbou „Přehrávat staženou hudbu do her“.
+Pokud si zapnete vlastní soubor pro hru, má přednost. Nastavení „Hlasitost
+hudby do her“ platí pro oba druhy hudby. U obou ovladačů hudby hlasitost
+zvýšíte šipkou nahoru a snížíte šipkou dolů. V režimu Přežití ve hře Mánie
+psaní uslyšíte hudbu, která odměřuje čas kola.
 
 3D zvuk (HRTF) je ve výchozím stavu zapnutý. V podporovaných hrách pomáhá
 rozlišovat hráče podle směru jejich tahů: sebe slyšíte uprostřed,

@@ -1,4 +1,3 @@
-require_relative 'scoring'
 require_relative 'survival_stream'
 require_relative '../game_participants'
 require_relative '../game_room_analytics_client'
@@ -9,7 +8,7 @@ module GameRoomTyping
     PUBLIC = 'typing_survival_scores'.freeze
     DIFFICULTIES = SurvivalRules::DURATIONS.keys.freeze
     DISPLAY_LIMIT = 100
-    MAX_SCORE = 100_000_000_000
+    MAX_WORDS = 1_000_000_000
     COLUMNS = {'difficulty'=>'string:8', 'score'=>'integer'}.freeze
     TABLES = {PERSONAL=>'shared', PUBLIC=>'public'}.transform_values do |visibility|
       {'visibility'=>visibility, 'unique_per_user'=>false, 'columns'=>COLUMNS,
@@ -57,10 +56,6 @@ module GameRoomTyping
       [difficulty, best] if best&.positive?
     end
 
-    def score_text(score)
-      format('%.2f', score.fdiv(100))
-    end
-
     class Store
       def initialize(program, server_tables:, account: -> { [Session.name, Session.token] }, client: nil)
         @app_uuid = program.server_app_uuid
@@ -77,39 +72,41 @@ module GameRoomTyping
           GameRoomParticipants.same?(@user, viewer)
       end
 
-      def record(difficulty, score, token: nil)
-        validate_candidate!(difficulty, score)
+      def record(difficulty, words, token: nil)
+        validate_word_count!(words)
+        category = word_count_category(difficulty)
         table, = tables(PERSONAL, PUBLIC, token: token)
-        previous = best(table, difficulty, token)
-        return claim_record(previous, difficulty, score) if previous && previous.fetch('score') >= score
+        previous = best(table, category, token)
+        return claim_record(previous, category, words) if previous && previous.fetch('score') >= words
 
-        written = insert(table, difficulty, score, token)
-        SurvivalRankings.update_receipt(@receipt_scope, difficulty) do |receipts, key|
+        written = insert(table, category, words, token)
+        SurvivalRankings.update_receipt(@receipt_scope, category) do |receipts, key|
           prior = receipts[key]
           id = written.fetch('__id')
-          receipts[key] = [score, id] if !prior || score > prior.first || (score == prior.first && id < prior.last)
+          receipts[key] = [words, id] if !prior || words > prior.first || (words == prior.first && id < prior.last)
         end
         # With simultaneous finishes, only the earliest confirmed row at the
         # current maximum can offer publication.
-        claim_record(best(table, difficulty, token), difficulty, score)
+        claim_record(best(table, category, token), category, words)
       end
 
-      def publish(difficulty, score, token: nil)
-        validate_candidate!(difficulty, score)
+      def publish(difficulty, words, token: nil)
+        validate_word_count!(words)
+        category = word_count_category(difficulty)
         personal, public_table = tables(PERSONAL, PUBLIC, token: token)
-        return :unchanged unless best(personal, difficulty, token)&.fetch('score') == score
-        previous = best(public_table, difficulty, token)
-        return :unchanged if previous && previous.fetch('score') >= score
+        return :unchanged unless best(personal, category, token)&.fetch('score') == words
+        previous = best(public_table, category, token)
+        return :unchanged if previous && previous.fetch('score') >= words
 
-        insert(public_table, difficulty, score, token)
+        insert(public_table, category, words, token)
         :published
       end
 
       def ranking(difficulty, token: nil)
-        raise ArgumentError, 'Invalid Survival difficulty' unless DIFFICULTIES.include?(difficulty)
+        category = word_count_category(difficulty)
         table, = tables(PUBLIC, token: token)
         rows = checked(token) do
-          table.select(where: {'difficulty'=>difficulty}, columns: ['__insertion_user'],
+          table.select(where: {'difficulty'=>category}, columns: ['__insertion_user'],
             group_by: ['__insertion_user'], aggregates: {'score'=>{'function'=>'max', 'column'=>'score'}},
             order: [['score', 'desc'], ['__insertion_user', 'asc']], limit: DISPLAY_LIMIT)
         end
@@ -117,25 +114,25 @@ module GameRoomTyping
         previous, place = nil, 0
         rows.each_with_index.map do |row, index|
           raise Unavailable, 'Invalid Survival ranking row' unless row.is_a?(Hash)
-          score, user = row.values_at('score', '__insertion_user')
-          raise Unavailable, 'Invalid Survival ranking row' unless valid_score?(score) &&
+          words, user = row.values_at('score', '__insertion_user')
+          raise Unavailable, 'Invalid Survival ranking row' unless valid_word_count?(words) &&
             user.is_a?(String) && !user.empty? && user.valid_encoding?
-          place = index + 1 if score != previous
-          previous = score
-          [place.to_s, user, SurvivalRankings.score_text(score)]
+          place = index + 1 if words != previous
+          previous = words
+          [place.to_s, user, words.to_s]
         end
       end
 
       private
 
-      def claim_record(best_row, difficulty, score)
+      def claim_record(best_row, category, words)
         return false unless best_row
-        SurvivalRankings.update_receipt(@receipt_scope, difficulty) do |receipts, key|
+        SurvivalRankings.update_receipt(@receipt_scope, category) do |receipts, key|
           receipt = receipts[key]
           next false unless receipt
-          best_score, best_id = best_row.values_at('score', '__id')
-          matches = score == best_score && receipt == [best_score, best_id]
-          superseded = best_score > receipt.first || (best_score == receipt.first && best_id < receipt.last)
+          best_words, best_id = best_row.values_at('score', '__id')
+          matches = words == best_words && receipt == [best_words, best_id]
+          superseded = best_words > receipt.first || (best_words == receipt.first && best_id < receipt.last)
           receipts.delete(key) if matches || superseded
           matches
         end
@@ -160,38 +157,44 @@ module GameRoomTyping
         end
       end
 
-      def best(table, difficulty, token)
+      def best(table, category, token)
         rows = checked(token) do
-          table.select(where: {'__insertion_user'=>@user, 'difficulty'=>difficulty},
+          table.select(where: {'__insertion_user'=>@user, 'difficulty'=>category},
             order: [['score', 'desc'], ['__id', 'asc']], limit: 1)
         end
         raise Unavailable, 'Invalid Survival record response' unless rows.is_a?(Array) && rows.length <= 1
         row = rows.first
-        validate_row!(row, difficulty) if row
+        validate_row!(row, category) if row
         row
       end
 
-      def insert(table, difficulty, score, token)
-        row = checked(token) { table.insert('difficulty'=>difficulty, 'score'=>score) }
-        validate_row!(row, difficulty, author: false)
-        raise Unavailable, 'Survival record write was not confirmed' unless row['score'] == score
+      def insert(table, category, words, token)
+        row = checked(token) { table.insert('difficulty'=>category, 'score'=>words) }
+        validate_row!(row, category, author: false)
+        raise Unavailable, 'Survival record write was not confirmed' unless row['score'] == words
         row
       end
 
-      def validate_row!(row, difficulty, author: true)
+      def validate_row!(row, category, author: true)
         unless row.is_a?(Hash) && row['__id'].is_a?(Integer) && row['__id'].positive? &&
-            row['difficulty'] == difficulty && valid_score?(row['score']) &&
+            row['difficulty'] == category && valid_word_count?(row['score']) &&
             (!(author || row.key?('__insertion_user')) || GameRoomParticipants.same?(row['__insertion_user'], @user))
           raise Unavailable, 'Invalid Survival record'
         end
       end
 
-      def validate_candidate!(difficulty, score)
-        raise ArgumentError, 'Invalid Survival score' unless DIFFICULTIES.include?(difficulty) && valid_score?(score)
+      def word_count_category(difficulty)
+        raise ArgumentError, 'Invalid Survival difficulty' unless DIFFICULTIES.include?(difficulty)
+        # The existing table also holds weighted scores under plain difficulty keys.
+        "w:#{difficulty}"
       end
 
-      def valid_score?(score)
-        score.is_a?(Integer) && score.between?(1, MAX_SCORE)
+      def validate_word_count!(words)
+        raise ArgumentError, 'Invalid Survival word count' unless valid_word_count?(words)
+      end
+
+      def valid_word_count?(words)
+        words.is_a?(Integer) && words.between?(1, MAX_WORDS)
       end
 
       def checked(token)

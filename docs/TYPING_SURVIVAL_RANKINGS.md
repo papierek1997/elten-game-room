@@ -19,8 +19,12 @@ Both tables use the same schema.
   `limits.max_select_limit` to `100`.
 - Keep table protection enabled on the application.
 
-The stored difficulty values are `easy`, `medium` and `hard`. The score is
-an integer in hundredths of a point. Elten supplies the inserting account.
+The leaderboard uses the highest count of correctly typed words in a single
+completed round. The existing `score` column stores the count as a whole
+number under `w:easy`, `w:medium` or `w:hard`. Older point-based rows use
+`easy`, `medium` and `hard`, so the word-count leaderboards start empty.
+Elten supplies the inserting account. Existing deployments with both tables
+can use their current schema.
 
 ## Preview and apply
 

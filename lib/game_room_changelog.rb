@@ -908,6 +908,19 @@ module GameRoomChangelog
         "In online Axel Pong matches, the ball is less likely to freeze briefly after your opponent returns it.",
         "When creating a round-robin tournament, the suggested participant limit now takes the number of players per match into account. You can still set your own limit."
       ].freeze
+    ).freeze,
+    Entry.new(
+      version: "2.0.6.16",
+      build: 279,
+      changes: [
+        "At the 3-5-8 table you can now choose Mizerka (7-5-1) for three players or Sergeant Major (5-4-2-2) for four. The classic game is still the default. Thanks to guliwer for both variants and the additions to the French Tarot rules!",
+        "In team Spades, partners sit opposite each other. V reads the tricks won against the bids already made, then the total number of completed tricks. A nil bid has its own sound.",
+        "In Hearts everyone can select cards to pass at the same time. In trick-taking games, Ctrl+L reads the last completed trick and its winner; Ctrl+P switches between full and short card announcements. P passes in Belote and Tysiac.",
+        "In Cash Auction you can now report questions. Bots are more willing to bid when they are behind and the pot is worth winning. Elimination no longer waits for the next round. We also corrected questions in the Polish general-knowledge set.",
+        "In Typoholism Survival, personal records and leaderboards now count correctly typed words. Old scores used a different scale and do not appear in the new rankings.",
+        "In Sound settings you can remove downloaded game music, download it again or turn off playback without deleting it. Thanks to paulinux for the music controls and the Survival ranking!",
+        "Fixed a problem when handing a table to another host while its participants were changing."
+      ].freeze
     ).freeze
   ].freeze
 

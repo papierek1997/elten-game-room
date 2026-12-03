@@ -180,6 +180,26 @@ Targeted regressions: `test/transport/*private*test.rb` and
 `test/tournaments/ordinary_start_catalog_test.rb`. Live evidence is kept outside
 versioned sources; distinguish real network tests from UI/keyboard/audio tests.
 
+## Quota variants
+
+The `three_five_eight` table also owns Mizerka and four-player Sergeant Major.
+Mizerka appends seven private cards after contract selection and exchanges
+discard selections against private talon draws only after a separate confirmation.
+Every player finishes selecting discards before receiving replacements. The
+four-player variant starts with thirteen private cards each and no stock; all
+offers precede ranked returns. Both variants replay the authenticated round
+through the same ordinary rule applicators before accepting scores. Regressions
+in `test/transport/quota_variants_private_test.rb` cover consecutive deals and
+all views; `quota_variants_audit_test.rb` verifies rejection of authenticated
+illegal-suit plays without publishing a result. The ordinary card-transfer
+technical-disclosure limitation above still applies.
+
+Mizerka exchange notices are emitted only after the replacement draw is
+accepted, or immediately for a zero-card exchange. The public count and next
+allowance contain no card identities. The same completion helper serves ordinary
+and account-owned draws; hand headings retain the previous exchange and current
+allowance.
+
 ## Public server randomness and remaining limits
 
 `GameRoomServerRandom` registers each game's draw commands. The existing writer

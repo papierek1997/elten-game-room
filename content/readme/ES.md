@@ -69,7 +69,7 @@ Power Games incluye 58 juegos: cartas, juegos de tablero, palabras
 y conocimientos, práctica de escritura y juegos basados en el oído
 y los reflejos.
 
-- Cartas: 3-5-8, 99, 1000 millas, Biblios, Blackjack, Bouillabaisse,
+- Cartas: 3-5-8 (también Mizerka 7–5–1 y variante para cuatro 5–4–2–2), 99, 1000 millas, Biblios, Blackjack, Bouillabaisse,
   Bridge, Belote, Cribbage, Tarot francés, Corazones, Jass, Makao, Picas,
   Póker, Rummy, Scopa, Mil, UNO, War y Scientific War.
 - Tablero y estrategia: Ludo, Cuatro en raya, Go, Tres en raya, Mahjong,
@@ -331,12 +331,14 @@ al terminar vuelve la de los menús. Solo afecta a lo que tú escuchas.
 
 La primera vez que abras Power Games, podrás descargar música para las
 partidas (unos 84 MB). También puedes hacerlo más tarde con «Descargar música
-para las partidas», en Configuración → Sonidos. Activa o desactiva «Reproducir
-la música descargada para las partidas» para decidir si quieres escucharla.
+para las partidas», en Configuración → Sonidos. Tras la descarga, el botón
+pasa a llamarse «Eliminar la música descargada para las partidas». Para decidir
+si quieres escucharla, usa «Reproducir la música descargada para las partidas».
 Si activas un archivo propio para las partidas, este tiene prioridad. El
-volumen de fondo de las partidas se aplica a ambos tipos de música. En el
-modo Supervivencia de Typoholism, escucharás la música que marca la duración
-de la ronda.
+«Volumen de la música de las partidas» se aplica a ambos tipos de música.
+En los dos controles de música de fondo, la flecha arriba sube el volumen y
+la flecha abajo lo baja. En el modo Supervivencia de Typoholism, escucharás
+la música que marca la duración de la ronda.
 
 El sonido 3D (HRTF) está activado por defecto. En los juegos compatibles,
 ayuda a distinguir a los jugadores por la dirección de sus jugadas:

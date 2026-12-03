@@ -301,7 +301,8 @@ module GameRoomScreens
     attr_reader :table_watch_baseline
 
     def initialize(values, games:, program: nil, preset_editor: nil, preset_writer: nil,
-      table_watch_available: true, table_watch_loader: nil, table_watch_unavailable: -> { nil }, music_downloader: nil)
+      table_watch_available: true, table_watch_loader: nil, table_watch_unavailable: -> { nil },
+      music_pack: nil, change_music_pack: nil)
       @program = program
       @table_watch_unavailable = table_watch_unavailable
       @values = values.to_h
@@ -309,7 +310,7 @@ module GameRoomScreens
       @hrtf_games = @games.select { |game| game[:spatial_audio] == true }
       @preset_editor = preset_editor
       @preset_writer = preset_writer
-      @music_downloader = music_downloader
+      @music_pack, @change_music_pack = music_pack, change_music_pack
       @table_watch_available = table_watch_available
       @table_watch_loader = table_watch_loader
       @table_watch_baseline = @values["table_watch_games"].to_a.dup if table_watch_available
@@ -347,9 +348,8 @@ module GameRoomScreens
       end
       hrtf = hrtf_controls
       backgrounds, background_fields = background_music_controls
-      if @music_downloader
-        download_music = Button.new(GameRoomContent.utf8(_("Download game soundtracks")))
-        download_music.on(:press) { @music_downloader.call }
+      if @music_pack
+        music_pack_button = music_pack_control
         downloaded_music = CheckBox.new(GameRoomContent.utf8(_("Play downloaded game soundtracks")),
           checked: setting_enabled?("downloaded_game_music"))
       end
@@ -397,7 +397,7 @@ module GameRoomScreens
         [primary_language, known_languages, background_speech, background_turn, background_sounds],
         [lobby_games, created, joined, left, computers],
         [invitation_policy, watched_games, watched_contacts, invitation_blacklist],
-        hrtf + volume_fields.values + background_fields.values.flatten + [download_music, downloaded_music].compact,
+        hrtf + volume_fields.values + background_fields.values.flatten + [music_pack_button, downloaded_music].compact,
         [widget_enabled, widget_games, widget_unavailable, widget_contacts, presets].compact
       ]
       form = PresetSettingsForm.new([sections] + groups.flatten + [save_button, cancel_button], program: @program, quiet: true)
@@ -494,6 +494,22 @@ module GameRoomScreens
 
     private
 
+    def music_pack_control
+      installed = @music_pack.removable?
+      label = -> { GameRoomContent.utf8(installed ? _("Remove downloaded game soundtracks") : _("Download game soundtracks")) }
+      button = Button.new(label.call)
+      button.on(:press) do
+        @change_music_pack.call(installed)
+        current = @music_pack.removable?
+        if current != installed
+          installed = current
+          button.label = label.call
+          button.focus
+        end
+      end
+      button
+    end
+
     def background_music_controls
       backgrounds = GameRoomPreferences.background_music(@values)
       fields = %w[general game].to_h do |kind|
@@ -501,8 +517,9 @@ module GameRoomScreens
         title = kind == 'general' ? _("Power Games background") : _("In-game background")
         enabled = CheckBox.new(GameRoomContent.utf8(title), checked: track['enabled'])
         choose = Button.new(background_file_label(track['file']))
-        volume = ListBox.new((0..100).map { |level| GameRoomContent.utf8("#{level}%") }, quiet: true,
-          header: GameRoomContent.utf8(_("Background volume")), index: track['volume'])
+        volume_label = kind == 'general' ? _("Background volume") : _("Game soundtrack volume")
+        volume = ListBox.new(100.downto(0).map { |level| GameRoomContent.utf8("#{level}%") }, quiet: true,
+          header: GameRoomContent.utf8(volume_label), index: 100 - track['volume'])
         choose.on(:press) do
           path = get_file(GameRoomContent.utf8(_("Select background audio or MIDI file")),
             path: Dirs.documents, save: false,
@@ -519,7 +536,7 @@ module GameRoomScreens
 
     def background_music_values(backgrounds, fields)
       fields.to_h do |kind, (enabled, _choose, volume)|
-        [kind, backgrounds.fetch(kind).merge('enabled' => enabled.checked, 'volume' => volume.index.to_i)]
+        [kind, backgrounds.fetch(kind).merge('enabled' => enabled.checked, 'volume' => 100 - volume.index.to_i)]
       end
     end
 

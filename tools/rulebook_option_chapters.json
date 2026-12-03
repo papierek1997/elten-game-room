@@ -284,7 +284,10 @@
     "race_scoring": "play"
   },
   "three_five_eight": {
-    "card_exchange": "exchange"
+    "card_exchange": "exchange",
+    "variant": "course",
+    "four_deals_per_player": "scoring",
+    "four_score_limit": "scoring"
   },
   "yahtzee": {
     "matches": "sheets",

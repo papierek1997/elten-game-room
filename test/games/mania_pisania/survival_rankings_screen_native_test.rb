@@ -9,7 +9,7 @@ store = Object.new
 store.define_singleton_method(:available_to?) { true }
 store.define_singleton_method(:ranking) do |difficulty, token:|
   NativeOptionTest.assert(difficulty == 'medium' && token, 'Selected difficulty did not reach the rankings')
-  [%w[1 Alice 22.00], %w[2 Bob 21.59]]
+  [%w[1 Alice 22], %w[2 Bob 21]]
 end
 # The companion integration test exercises real Tasks and the server contract.
 # Run this UI fixture synchronously so its driver owns each keyboard frame.
@@ -31,8 +31,8 @@ NativeOptionTest.assert(chosen == 1, 'Enter did not choose the announced difficu
 
 view = NativeTypingFormDriver.new(program: program) { screen.send(:show_ranking, 'medium', 'Medium') }
 table = view.form.fields.first
-NativeOptionTest.assert(table.is_a?(TableBox) && table.columns == %w[Place Player Score], 'The ranking lacks native table columns')
-NativeOptionTest.assert(table.header == 'Medium: Survival leaderboards' && table.rows.first == %w[1 Alice 22.00],
+NativeOptionTest.assert(table.is_a?(TableBox) && table.columns == ['Place', 'Player', 'Correct words'], 'The native table lacks its word-count column')
+NativeOptionTest.assert(table.header == 'Medium: Survival leaderboards' && table.rows.first == %w[1 Alice 22],
   'The ranking opened with the wrong heading or result')
 view.press([40])
 NativeOptionTest.assert(table.index == 1 && NativeOptionUI.spoken.any? { |line| line.include?('Bob') },

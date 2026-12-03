@@ -65,7 +65,7 @@ rankings can still work when the server permits access.
 Power Games includes 58 games, ranging from cards and board games to word
 games, typing practice and games built around listening and quick reactions.
 
-- Card games: 3-5-8, 99, 1000 miles, Biblios, Blackjack, Bouillabaisse,
+- Card games: 3-5-8 (including Mizerka 7–5–1 and four-player 5–4–2–2), 99, 1000 miles, Biblios, Blackjack, Bouillabaisse,
   Bridge, Belote, Cribbage, French Tarot, Hearts, Jass, Makao, Spades, Poker,
   Rummy, Scopa, 1000 card game (Thousand), UNO, War and Scientific War.
 - Board and strategy games: Ludo, Four in a Row, Go, Tic-tac-toe, Mahjong,
@@ -317,10 +317,12 @@ afterwards the menu track returns. These choices affect only what you hear.
 
 On the first launch, Power Games offers to download optional game soundtracks
 (about 84 MB). You can download them later under Settings → Sounds, using
-“Download game soundtracks”. Use “Play downloaded game soundtracks” to turn
-them on or off. If you also enable a custom in-game file, it takes priority.
-The in-game background volume applies to both. In Typoholism's Survival mode,
-you hear the music that times the round.
+“Download game soundtracks”. Once installed, the button becomes “Remove
+downloaded game soundtracks”. Use “Play downloaded game soundtracks” to turn
+them on or off. If you enable a custom in-game file, it takes priority.
+“Game soundtrack volume” applies to both. On either background music control,
+press Up to raise the volume or Down to lower it. In Typoholism's Survival
+mode, you hear the music that times the round.
 
 3D sound (HRTF) is on by default. In supported games, it helps identify
 players by the direction of their moves: you hear yourself in the centre
