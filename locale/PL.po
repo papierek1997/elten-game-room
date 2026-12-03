@@ -1690,7 +1690,7 @@ msgstr "%{player} wchodzi za wszystko za %{amount}."
 msgid "%{player} is at the finish. Feathers: %{feathers}. Cards: %{cards}."
 msgstr "%{player} na mecie. Pióra: %{feathers}. Karty: %{cards}."
 
-#: games/base.rb:385 games/base.rb:427 games/bridge/presentation.rb:44 games/spades.rb:895
+#: games/base.rb:385 games/base.rb:427 games/bridge/presentation.rb:44 games/spades.rb:893
 msgid "%{player} is bidding."
 msgstr "%{player} składa deklarację."
 
@@ -3238,7 +3238,7 @@ msgstr "%{player}: %{attempt}"
 msgid "%{player}: %{balance} points after opening the chests."
 msgstr "%{player}: %{balance} punktów po otwarciu skrzynek."
 
-#: games/spades.rb:915 games/tysiac.rb:1681 games/tysiac.rb:1690
+#: games/spades.rb:913 games/tysiac.rb:1681 games/tysiac.rb:1690
 msgid "%{player}: %{bid}"
 msgstr "%{player}: %{bid}"
 
@@ -3254,7 +3254,7 @@ msgstr "%{player}: %{call}."
 msgid "%{player}: %{cards} points for opponents' cards and %{bonus} bonus points."
 msgstr "%{player}: %{cards} punktów za karty przeciwników i %{bonus} punktów premii."
 
-#: games/base/shortcuts.rb:50 games/bouillabaisse.rb:68 games/bouillabaisse.rb:98 games/scientific_war.rb:898 games/spades.rb:926 games/three_five_eight.rb:1042 games/tysiac.rb:1639 games/war.rb:417 games/war.rb:476
+#: games/base/shortcuts.rb:50 games/bouillabaisse.rb:68 games/bouillabaisse.rb:98 games/scientific_war.rb:898 games/spades.rb:924 games/three_five_eight.rb:1042 games/tysiac.rb:1639 games/war.rb:417 games/war.rb:476
 msgid "%{player}: %{card}"
 msgstr "%{player}: %{card}"
 
@@ -3400,7 +3400,7 @@ msgstr "%{player}: %{tiles}"
 msgid "%{player}: %{tricks} tricks, target %{target}, change %{change}, total %{score}."
 msgstr "%{player}: lewy %{tricks}, cel %{target}, zmiana %{change}, razem %{score}."
 
-#: games/spades.rb:1003 games/spades.rb:960
+#: games/spades.rb:999
 msgid "%{player}: %{tricks}/%{bid}"
 msgstr "%{player}: %{tricks}/%{bid}"
 
@@ -3607,7 +3607,7 @@ msgstr "%{property}; w tej grupie %{owned} z %{total}."
 msgid "%{quantity} dice showing %{face}"
 msgstr "%{quantity} kości z %{face} oczkami"
 
-#: games/card_game.rb:65 games/french_tarot_support/french_tarot_table.rb:469 games/makao.rb:933 games/makao.rb:940 games/ninety_nine.rb:1007 games/poker.rb:1741 games/spades.rb:1125 games/three_five_eight.rb:1130 games/tysiac.rb:1749
+#: games/card_game.rb:65 games/french_tarot_support/french_tarot_table.rb:469 games/makao.rb:933 games/makao.rb:940 games/ninety_nine.rb:1007 games/poker.rb:1741 games/spades.rb:1121 games/three_five_eight.rb:1130 games/tysiac.rb:1749
 msgid "%{rank} of %{suit}"
 msgstr "%{rank} %{suit}"
 
@@ -3897,6 +3897,14 @@ msgstr "%{unit}: %{score}"
 #: games/spades.rb:817
 msgid "%{unit}: %{change} points this round, %{score} total."
 msgstr "%{unit}: zmiana w tej rundzie: %{change}, łącznie: %{score}."
+
+#: games/spades.rb:962
+msgid "%{unit}: %{taken} of %{bid}."
+msgstr "%{unit}: %{taken} z %{bid}."
+
+#: games/spades.rb:956
+msgid "%{unit}: no bid yet."
+msgstr "%{unit}: brak deklaracji."
 
 #: lib/table_activity_repository.rb:248
 msgid "%{user} declined %{player}'s invitation."
@@ -9780,7 +9788,7 @@ msgstr ""
 msgid "Bidding, following suit and trump"
 msgstr "Licytacja, dokładanie do koloru i atut"
 
-#: games/spades.rb:917
+#: games/spades.rb:915
 msgid "Bids: %{bids}."
 msgstr "Deklaracje: %{bids}."
 
@@ -10815,7 +10823,7 @@ msgstr "Karty w rękach: %{counts}."
 msgid "Cards on the table"
 msgstr "Karty na stole"
 
-#: games/spades.rb:931 games/three_five_eight.rb:1042
+#: games/spades.rb:929 games/three_five_eight.rb:1042
 msgid "Cards on the table: %{cards}."
 msgstr "Karty na stole: %{cards}."
 
@@ -20411,7 +20419,7 @@ msgstr "Wyspa"
 msgid "It is %{player}'s turn (%{seat})."
 msgstr "Kolej: %{player} (%{seat})."
 
-#: games/base.rb:405 games/base.rb:433 games/board_game.rb:244 games/bridge/presentation.rb:53 games/spades.rb:897
+#: games/base.rb:405 games/base.rb:433 games/board_game.rb:244 games/bridge/presentation.rb:53 games/spades.rb:895
 msgid "It is %{player}'s turn."
 msgstr "Kolej gracza %{player}."
 
@@ -23315,7 +23323,7 @@ msgstr "Brak dostępnych akcji"
 msgid "No active effects."
 msgstr "Brak aktywnych efektów."
 
-#: games/spades.rb:901
+#: games/spades.rb:899
 msgid "No active turn."
 msgstr "Brak aktywnej tury."
 
@@ -23827,7 +23835,7 @@ msgstr "Bez stritów; szóstki najwyższe"
 msgid "No suit has been led yet."
 msgstr "Nie wyłożono jeszcze pierwszej karty."
 
-#: games/bridge/presentation.rb:598 games/spades.rb:944
+#: games/bridge/presentation.rb:598 games/spades.rb:942
 msgid "No suit has been led."
 msgstr "Nie wyłożono jeszcze koloru."
 
@@ -29036,7 +29044,7 @@ msgstr "Runda %{round}. %{player} wybiera kategorię %{category}."
 msgid "Round %{round}. %{player} deals the cards."
 msgstr "Runda %{round}. %{player} rozdaje karty."
 
-#: games/spades.rb:986
+#: games/spades.rb:982
 msgid "Round %{round}. %{progress}. Trick %{current} of %{total}."
 msgstr "Runda %{round}. %{progress}. Lewa %{current} z %{total}."
 
@@ -32570,7 +32578,7 @@ msgstr "Mecz wygrywają: %{players}."
 msgid "Team %{players} wins the set."
 msgstr "Set wygrywają: %{players}."
 
-#: __app.rb:3825
+#: __app.rb:3825 games/spades.rb:882
 msgid "Team %{team}"
 msgstr "Drużyna %{team}"
 
@@ -33852,7 +33860,7 @@ msgstr "Gra zawiera uzgodnioną listę plansz międzynarodowych oraz planszę po
 msgid "The game is finished."
 msgstr "Gra jest zakończona."
 
-#: games/spades.rb:899
+#: games/spades.rb:897
 msgid "The game is finished. %{winner} won."
 msgstr "Gra jest zakończona. Wygrywa %{winner}."
 
@@ -34133,7 +34141,7 @@ msgstr "Remis na prowadzeniu. Rozegramy kolejną rundę. Prowadzą: %{players}."
 msgid "The leaders are tied. An extra round will decide the match."
 msgstr "Liderzy mają równy wynik. O wyniku meczu zdecyduje dodatkowa runda."
 
-#: games/bridge/presentation.rb:600 games/spades.rb:947
+#: games/bridge/presentation.rb:600 games/spades.rb:945
 msgid "The led suit is %{suit}."
 msgstr "Wyłożony kolor to %{suit}."
 
@@ -35641,7 +35649,7 @@ msgstr "Nie ma dostępnych ruchów z pola %{field}."
 msgid "There are no cards in the current trick."
 msgstr "W bieżącej lewie nie ma jeszcze kart."
 
-#: games/spades.rb:922 games/three_five_eight.rb:1041
+#: games/spades.rb:920 games/three_five_eight.rb:1041
 msgid "There are no cards on the table."
 msgstr "Na stole nie ma kart."
 
@@ -37022,6 +37030,10 @@ msgstr "Rotacja górna/dolna (od -100 do 100)"
 #: games/yahtzee.rb:333
 msgid "Total across matches: %{points}."
 msgstr "Suma wszystkich partii: %{points}."
+
+#: games/spades.rb:966
+msgid "Total: %{completed} of %{total}."
+msgstr "Wszystkich: %{completed} z %{total}."
 
 #: games/balut_support/balut_score_grid.rb:30 games/kosciane.rb:229 games/kosciane.rb:232 games/kosciane.rb:261
 msgid "Total: %{points}"
@@ -38926,7 +38938,7 @@ msgstr "Oczekiwanie na udostępnienie tekstu przez gospodarza."
 msgid "Waiting for the move to be confirmed."
 msgstr "Czekamy na potwierdzenie ruchu."
 
-#: games/mille_bornes/presentation.rb:187 games/ninety_nine.rb:915 games/poker.rb:428 games/spades.rb:893
+#: games/mille_bornes/presentation.rb:187 games/ninety_nine.rb:915 games/poker.rb:428 games/spades.rb:891
 msgid "Waiting for the next deal."
 msgstr "Oczekiwanie na kolejne rozdanie."
 
@@ -39992,7 +40004,7 @@ msgstr "Nie jesteś w rozmowie głosowej."
 msgid "You are not playing at this table."
 msgstr "Nie grasz przy tym stole."
 
-#: games/spades.rb:979
+#: games/spades.rb:975
 msgid "You are not playing in this round."
 msgstr "Nie grasz w tej rundzie."
 
@@ -41065,7 +41077,7 @@ msgstr[0] "Masz pustą rękę, więc bierzesz do niej %{count} kartę ze swojego
 msgstr[1] "Masz pustą rękę, więc bierzesz do niej %{count} karty ze swojego stosu."
 msgstr[2] "Masz pustą rękę, więc bierzesz do niej %{count} kart ze swojego stosu."
 
-#: games/bridge/presentation.rb:567 games/makao.rb:989 games/mille_bornes/presentation.rb:76 games/ninety_nine.rb:880 games/spades.rb:936 games/three_five_eight.rb:1036 games/tysiac.rb:1632
+#: games/bridge/presentation.rb:567 games/makao.rb:989 games/mille_bornes/presentation.rb:76 games/ninety_nine.rb:880 games/spades.rb:934 games/three_five_eight.rb:1036 games/tysiac.rb:1632
 msgid "Your hand is empty."
 msgstr "Twoja ręka jest pusta."
 
@@ -41089,7 +41101,7 @@ msgstr "Twoja ręka, punkty honorowe: %{points}"
 msgid "Your hand, starting high card points: %{points}"
 msgstr "Twoja ręka, punkty honorowe na początku rozdania: %{points}"
 
-#: games/base/shortcuts.rb:88 games/dealt_card_game.rb:140 games/mille_bornes/presentation.rb:76 games/ninety_nine.rb:882 games/spades.rb:938 games/three_five_eight.rb:1037 games/tysiac.rb:1633
+#: games/base/shortcuts.rb:88 games/dealt_card_game.rb:140 games/mille_bornes/presentation.rb:76 games/ninety_nine.rb:882 games/spades.rb:936 games/three_five_eight.rb:1037 games/tysiac.rb:1633
 msgid "Your hand: %{cards}."
 msgstr "Twoja ręka: %{cards}."
 
@@ -42623,7 +42635,7 @@ msgstr "następna grywalna karta"
 msgid "next playable tile"
 msgstr "następna pasująca kostka"
 
-#: games/spades.rb:911 games/spades.rb:959 games/spades.rb:963 games/spades.rb:999
+#: games/spades.rb:909 games/spades.rb:995
 msgid "nil"
 msgstr "nil"
 
@@ -42666,7 +42678,7 @@ msgstr "bez atu"
 msgid "none"
 msgstr "brak"
 
-#: games/spades.rb:909 games/spades.rb:962 games/spades.rb:997 games/tysiac.rb:1688
+#: games/spades.rb:907 games/spades.rb:993 games/tysiac.rb:1688
 msgid "not bid yet"
 msgstr "jeszcze nie zadeklarowano"
 

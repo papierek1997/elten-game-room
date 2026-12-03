@@ -876,12 +876,10 @@ module GameRoomGames
       end.join("; ")
     end
 
-    def unit_label(state, unit)
+    def unit_label(state, unit, members: nil)
       if unit.to_s.start_with?("team:")
-        members = Scoring.new(state[:players], state[:options]).members_for(unit)
-        return _("Team %{players}") % {
-          players: participant_list_text(members)
-        }
+        members ||= Scoring.new(state[:players], state[:options]).members_for(unit)
+        return _("Team %{team}") % { team: participant_list_text(members) }
       end
 
       participant_name(unit)
@@ -949,28 +947,26 @@ module GameRoomGames
 
     def round_information_text(state)
       scoring = Scoring.new(state[:players], state[:options])
-      trick_progress = state[:units].map do |unit|
+      bids = state.fetch(:bids)
+      tricks = state.fetch(:tricks)
+      lines = state[:units].map do |unit|
         members = scoring.members_for(unit)
-        next player_trick_progress_text(state, members.first) if members.size == 1
+        label = unit_label(state, unit, members: members)
+        declared = members.select { |player| bids.key?(player) }
+        next _("%{unit}: no bid yet.") % { unit: label } if declared.empty?
 
-        bids = members.map { |member| state[:bids][member] }
-        nils, regular = members.partition { |member| state[:bids][member] == 0 }
-        nil_progress = nils.map { |member| state[:tricks].fetch(member, 0) }.join(', ')
-        next "#{unit_label(state, unit)}: #{_('nil')}: #{nil_progress}" if regular.empty?
-        progress = _("%{player}: %{tricks}/%{bid}") % {player: unit_label(state, unit),
-          tricks: regular.sum { |member| state[:tricks].fetch(member, 0) },
-          bid: bids.include?(nil) ? _("not bid yet") : bids.sum}
-        nils.empty? ? progress : "#{progress}, #{_('nil')}: #{nil_progress}"
+        target = declared.sum { |player| bids.fetch(player) }
+        # A nil bidder's tricks do not fulfil a partner's positive contract.
+        # When all bids are zero, show actual tricks taken against that zero.
+        counted = target.zero? ? declared : declared.select { |player| bids.fetch(player).positive? }
+        _("%{unit}: %{taken} of %{bid}.") % {
+          unit: label, taken: counted.sum { |player| tricks.fetch(player) }, bid: target
+        }
       end
-      completed = state[:tricks].values.sum
-      total = cards_per_player(state[:players].length)
-      current = [completed + 1, total].min
-      _("Round %{round}. Tricks: %{tricks}. Trick %{current} of %{total}.") % {
-        round: state[:round],
-        tricks: trick_progress.join("; "),
-        current: current,
-        total: total
+      lines << _("Total: %{completed} of %{total}.") % {
+        completed: tricks.values.sum, total: cards_per_player(state[:players].length)
       }
+      lines.join("\n")
     end
 
     def personal_round_information_text(state, viewer)

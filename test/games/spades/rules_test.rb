@@ -303,8 +303,9 @@ assert(table_cards_list.kind == :browse, "Ctrl+C does not open the cards-on-tabl
 assert(table_cards_list.prompt == "Cards on the table", "the Ctrl+C card list has the wrong header")
 assert(table_cards_list.choices.map(&:label).any? { |label| label.include?("Bob:") }, "the Ctrl+C card list is incomplete")
 assert(shortcuts[["f", []]].message.include?("led suit"), "the led-suit shortcut is missing")
-assert(shortcuts[["v", []]].message.scan("0/2").size == 2, "V must report each partnership's tricks and combined bid")
-assert(!shortcuts[["v", []]].message.include?("0/1"), "V still reports individual contracts in partnership play")
+assert(shortcuts[["v", []]].message.lines.count { |line| line.end_with?(": 0 of 2.\n") } == 2,
+  "V must report each partnership's tricks and combined bid")
+assert(shortcuts[["v", []]].message.lines.last == "Total: 0 of 13.", "The opening lead is not a completed trick")
 assert(shortcuts[["i", []]].message.include?("Carol: 0/1"), "I does not report the viewer's tricks against their bid")
 assert(!shortcuts[["i", []]].message.include?("Alice: 0/1"), "I still duplicates the all-player round summary")
 assert(shortcuts[["t", []]].message.include?("Carol"), "the turn shortcut names the wrong player")
