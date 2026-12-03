@@ -13,7 +13,7 @@ for the game-specific counters, not a leaderboard.
 
 The main options context menu also offers Current room activity, available through native Ctrl+W. It shows public rooms, private rooms, and the sum of human room memberships. Observers count; virtual bot seats do not. A person participating in multiple rooms can contribute to several room membership totals. This is not a census of everyone signed into Elten, and it does not list names.
 
-Both screens use native read-only controls and deliberate Refresh. Failed reads display unavailable, not invented zero counts. The historical screen distinguishes dates before collection and partial coverage.
+Both screens use native read-only controls and deliberate Refresh. Room activity opens before the counts arrive. While a read is pending, Refresh does not start another read, and Back closes the screen without waiting. Results from a closed screen or a previous login are discarded. Failed reads display unavailable, not invented zero counts. The historical screen distinguishes dates before collection and partial coverage.
 
 ## Historical metrics
 

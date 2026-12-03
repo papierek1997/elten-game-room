@@ -7,15 +7,6 @@ module GameRoomSportsRankings
   class Screen
     using GameRoomLocalization::Translations
 
-    class Form < GameRoomUI::Form
-      attr_accessor :statistics_update
-      def update
-        super
-        statistics_update&.call
-      end
-    end
-    private_constant :Form
-
     def initialize(program:, game:, service:, today: -> { GameRoomStatistics::Periods.today }, unavailable: -> { nil })
       @program, @game, @service, @today = program, game, service, today
       @user = Session.name.to_s.dup.freeze
@@ -87,7 +78,7 @@ module GameRoomSportsRankings
       head_to_head = Button.new(text(_('Matches against this opponent')))
       choose_player, own = Button.new(text(_('Choose player'))), Button.new(text(_('My statistics')))
       refresh, back = Button.new(text(_('Refresh'))), Button.new(text(_('Back')))
-      @form = Form.new([control, opponents, @period, choose_player, own, refresh, head_to_head, back], program: @program, quiet: true)
+      @form = GameRoomUI::StatisticsForm.new([control, opponents, @period, choose_player, own, refresh, head_to_head, back], program: @program, quiet: true)
       @form.cancel_button, @form.accept_button = back, head_to_head
       @form.hide(head_to_head)
       back.on(:press) { @form.resume }

@@ -130,8 +130,8 @@ begin
     app.send(:register_room_presence)
     schedules.each { |definition| definition.callback.call(context) }
     collector.heartbeat(context.token)
-    assert(app.send(:read_statistics) { calls << :report; service.store.report(nil) }.nil?,
-      "Explicit statistics read did not return unavailable in development mode")
+    assert(app.send(:read_room_activity, context.token, -> { true }).nil?,
+      "Explicit room activity read did not return unavailable in development mode")
     assert(calls.empty?, "Disabled telemetry touched captured callbacks, snapshots, storage or publications: #{calls.inspect}")
     assert(warnings.empty?, "Expected development disable emitted sending-error messages")
     assert(JSON.generate(data) == pending, "Disabling analytics deleted or modified normal-mode pending history")

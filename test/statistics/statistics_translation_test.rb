@@ -149,7 +149,7 @@ Form.statistics_translation_driver = lambda do |form|
   verify_statistics_utf8(form)
   form.cancel_button.press
 end
-GameRoomPresenceScreen.new(program: program, reader: -> { responses.shift }).run
+GameRoomPresenceScreen.new(program: program, reader: ->(_token) { responses.shift }).run
 
 class StatisticsTranslationNativeInput
   def process_quick_action_hotkeys; end

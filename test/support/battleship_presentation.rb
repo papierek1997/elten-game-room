@@ -10,6 +10,7 @@ else
 end
 require_relative "native_room_harness"
 require_relative "log"
+raise "Binary screen was replaced by filesystem code" if binary_screen_run && GameScreen.instance_method(:run) != binary_screen_run
 
 module EltenAPI::Tasks
   class Cancelled < StandardError; end unless const_defined?(:Cancelled)

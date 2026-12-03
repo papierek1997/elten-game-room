@@ -1,7 +1,5 @@
 require "json"
 require_relative "../support/audio_tutorial_native"
-require EltenTestHost.file("src/ui/controls/grid_box.rb")
-GridBox = EltenAPI::Controls::GridBox
 require_relative "../support/localization"
 require_relative "../support/elten_array_shuffle"
 

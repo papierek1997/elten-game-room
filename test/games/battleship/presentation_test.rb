@@ -1,17 +1,3 @@
-binary_screen_run = nil
-if ARGV.first || ENV["BATTLESHIP_BINARY_SOURCE"] == "1"
-  require_relative "../../support/binary_rules_load"
-  binary_screen_run = GameScreen.instance_method(:run)
-else
-  require_relative "../../support/ui"
-  require_relative "../../../lib/game_surfaces"
-  require_relative "../../../lib/game_screen"
-  require_relative "../../../games/battleship"
-end
-require_relative "../../support/native_room_harness"
-require_relative "../../support/log"
-raise "Binary screen was replaced by filesystem code" if binary_screen_run && GameScreen.instance_method(:run) != binary_screen_run
-
 require_relative "../../support/battleship_presentation"
 
 h = NativeRoomHarness.new(game: GameRoomGames::Battleship.new, users: %w[Alice Bob])
