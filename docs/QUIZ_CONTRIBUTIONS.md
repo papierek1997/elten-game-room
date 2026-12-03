@@ -7,6 +7,11 @@ playable question database. Sources are optional.
 
 ## Player workflow
 
+An open draft belongs to the login that opened it. Changing accounts or
+logging in again closes its library, editor and confirmations without showing
+the old contents on the new login. A completed save stays with its original
+account; the new visit reads its own drafts.
+
 The entry opens the set library, including locally recovered changes. An empty
 library announces Ctrl+N. That shortcut (also in its context menu) creates a
 new set or an existing-set proposal. New sets collect title, language and an

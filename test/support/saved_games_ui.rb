@@ -1,4 +1,5 @@
 require_relative "ui"
+require_relative "host_session"
 require_relative "native_live_sessions"
 require_relative "private_archives"
 class Program
@@ -18,7 +19,9 @@ class SaveAppDriver < EltenGameRoom
     @games = GameRepository.new(program, transport: @transport, server_tables: {})
     @invitations = InvitationRepository.new(transport: @transport)
     @save_resources = PrivateArchiveDouble.new
-    @saved_games = AccountSavedGames.new(self, owner: 'Alice', resources: @save_resources)
+  end
+  def build_saved_games(owner, valid)
+    AccountSavedGames.new(self, owner: owner, valid: valid, resources: @save_resources)
   end
   def write_error=(value); @save_resources.write_error = value; end
   def write_error; @save_resources.write_error; end

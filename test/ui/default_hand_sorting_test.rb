@@ -1,20 +1,6 @@
 require_relative '../support/card_hand_cursor'
 require_relative '../support/dealt_card_games'
 
-def own_hand_spec(spec)
-  case spec
-  when GameSurfaces::CompositeSpec
-    spec.parts.each do |part|
-      hand = own_hand_spec(part.surface)
-      return hand if hand
-    end
-    nil
-  when GameSurfaces::PacketCardSpec then spec
-  when GameSurfaces::CardTableSpec
-    spec if spec.zones.any? { |zone| zone.id == 'hand' }
-  end
-end
-
 def displayed_ids(surface)
   cards = surface.instance_variable_get(:@cards)
   (cards.is_a?(Hash) ? cards.fetch('hand') : cards).map(&:id)

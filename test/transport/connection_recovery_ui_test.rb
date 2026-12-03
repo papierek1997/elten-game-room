@@ -54,9 +54,12 @@ assert(full_screen.instance_variable_get(:@test_alerts) == [notice], 'Foreground
 assert(!full_sync.recovery_pending? && h.view('Alice').calls[:read] == reads, 'Definitive full-history refusal attempted to reconnect')
 
 h, screen, sync, clock = ui_fixture
+h.write("Alice", [GameRoomGames::EventCommand.new(action: "drop", value: "2")])
+h.write("Bob", [GameRoomGames::EventCommand.new(action: "drop", value: "6")])
 stage = 0
 reads = nil
 first_replay = nil
+position = ->(v) { [v.board.map(&:dup), v.current_player, v.accepted_events.map { |e| e.fetch('__id') }] }
 chat = EditBox.new("Chat", text: "unfinished text")
 chat.index, chat.check = 8, 3
 screen.instance_variable_set(:@chat_control, chat)
@@ -65,7 +68,9 @@ screen.define_singleton_method(:wait_for_action) do |replay, _revision, **_optio
   stage += 1
   case stage
   when 1
-    first_replay = Marshal.dump(replay.state)
+    first_replay = position.call(replay)
+    assert(replay.board[0].values_at(1,5) == [0,1] && first_replay[1] == "Alice" && first_replay[2].length == 2,
+      "fixture did not present both confirmed pieces before the failed read")
     h.broker.automatic_delivery = false
     h.write("Alice", [GameRoomGames::EventCommand.new(action: "drop", value: "1")])
     id = h.core.last_seq * GameRoomLiveSessionStore::EVENT_ID_MULTIPLIER
@@ -76,7 +81,7 @@ screen.define_singleton_method(:wait_for_action) do |replay, _revision, **_optio
     reads = h.view("Alice").calls[:read]
     :refresh
   when 2
-    assert(Marshal.dump(replay.state) == first_replay, "failed read replaced the last valid game")
+    assert(position.call(replay) == first_replay, "failed read replaced the last valid board, turn or accepted events")
     assert(h.view("Alice").calls[:read] == reads + 1, "cached confirmation made an extra network read")
     assert(!@pending_event_ids.empty?, "cached game falsely rejected an unverified move")
     assert(sync.waiting?, "failed ordinary read did not schedule recovery")
@@ -87,7 +92,9 @@ screen.define_singleton_method(:wait_for_action) do |replay, _revision, **_optio
     assert(sync.next_event.kind == :recovery, "cached screen has no recovery wake-up")
     :refresh
   when 3
-    assert(replay.accepted_events.length == 2, "recovery did not replay both moves")
+    board, turn, ids = position.call(replay)
+    assert(ids.length == 4 && ids.first(2) == first_replay[2] && board[0].values_at(0,1,5,6) == [0,0,1,1] && turn == 'Alice',
+      "recovery did not preserve the position and replay both later moves")
     assert(@pending_event_ids.empty?, "confirmed human move stayed unresolved")
     assert(!@test_alerts.to_a.any? { |text| text.include?("Please choose again") }, "network failure was reported as an invalid move")
     :back

@@ -37,6 +37,7 @@ if ARGV == ['catalog']
       T.equal([Encoding::ASCII_8BIT], runtime.source_encodings.uniq, 'Pominięto binarną granicę runtime')
       T.equal(['settings.json'], runtime.settings_reads, 'Język nie pochodzi z ustawień aplikacji')
     end
+    catalog = pl.namespace::GameRoomLocalization::Catalog.new(File.binread(File.join(T::ROOT, 'locale/PL.mo')))
     messages.each do |message|
       id, context, plural = message.values_at(:msgid, :msgctxt, :msgid_plural)
       entry = po[context, id]
@@ -47,7 +48,6 @@ if ARGV == ['catalog']
       end
       T.equal(entry.msgstr.b, mo[key.b], "MO jest nieaktualne: #{id}")
       counts = plural ? [0, 1, 2, 5, 22] : [nil]
-      catalog = pl.namespace::GameRoomLocalization::Catalog.new(File.binread(File.join(T::ROOT, 'locale/PL.mo')))
       counts.each do |count|
         direct = catalog.translate(id, context: context, count: count)
         T.check(direct && !direct.strip.empty?, "Pusty MO/fallback: #{id}")

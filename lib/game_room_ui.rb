@@ -66,10 +66,21 @@ module GameRoomUI
 
   module_function
 
+  # Capture the login that opened a private view. A later login using the
+  # same account name is a new visit; neither checking nor closing needs I/O.
+  def login_scope(program, user: Session.name)
+    host = program.class
+    runtime = host.app_runtime if host.respond_to?(:app_runtime)
+    name, login = user.to_s.downcase.freeze, Session.token.to_s.dup.freeze
+    -> { !name.empty? && name == Session.name.to_s.downcase && login == Session.token.to_s &&
+      (!runtime || host.app_runtime.equal?(runtime)) }
+  end
+
   # A finite local choice, not a game action. Callers still revalidate their
   # turn/token/authority before using the selected index. One form owns focus;
   # every consumer has the same Escape and key-cleanup behavior.
-  def choose_index(prompt, labels, program: nil, index: 0, flags: 0)
+  def choose_index(prompt, labels, program: nil, index: 0, flags: 0, valid: nil)
+    return nil if valid && !valid.call
     labels = labels.to_a.map { |label| GameRoomContent.utf8(label) }
     return nil if labels.empty?
 
@@ -77,6 +88,7 @@ module GameRoomUI
       index: index.to_i.clamp(0, labels.length - 1), flags: flags, quiet: true)
     accept, cancel = Button.new(_("Select")), Button.new(_("Cancel"))
     form = Form.new([list, accept, cancel], program: program, quiet: true)
+    form.close_unless(&valid) if valid
     form.accept_button, form.cancel_button = accept, cancel
     form.hide(accept)
     form.hide(cancel)
@@ -84,7 +96,7 @@ module GameRoomUI
     accept.on(:press) { result = list.index.to_i; form.resume }
     cancel.on(:press) { form.resume }
     form.wait
-    result
+    result unless valid && !valid.call
   ensure
     EltenAPI::KeyboardState.clear_current_frame if form && defined?(EltenAPI::KeyboardState)
   end
@@ -442,14 +454,6 @@ module GameRoomUI
   # wait. Closing the owning screen clears its callback.
   class StatisticsForm < Form
     attr_writer :statistics_update
-
-    def self.reader_scope(program)
-      host = program.class
-      runtime = host.app_runtime if host.respond_to?(:app_runtime)
-      user, login = Session.name.to_s.downcase.freeze, Session.token.to_s.dup.freeze
-      -> { !user.empty? && user == Session.name.to_s.downcase && login == Session.token.to_s &&
-        (!runtime || host.app_runtime.equal?(runtime)) }
-    end
 
     def update
       super

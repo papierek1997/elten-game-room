@@ -10,6 +10,7 @@ app.define_singleton_method(:remember_multiple_choice_options) { |*| }
 app.define_singleton_method(:alert) { |message| raise message }
 base_driver = Form.option_encoding_driver
 forms, native_states = 0, 0
+mixed = false
 
 Form.option_encoding_driver = lambda do |form|
   label = GameRoomLocalization.translate("Private table")
@@ -26,6 +27,10 @@ Form.option_encoding_driver = lambda do |form|
     message = $spoken_messages.last
     raise "Native privacy speech is not UTF-8" unless message.encoding == Encoding::UTF_8 && message.valid_encoding?
     raise "Native privacy speech lost the label" unless message.start_with?(label)
+    if mixed
+      expected = checked ? 'Private table ... Флажок отмечено' : 'Private table ... Флажок не отмечено'
+      raise 'English fallback lost native Russian role or state' unless message == expected
+    end
     native_states += 1
   end
   field.checked = true
@@ -33,8 +38,9 @@ Form.option_encoding_driver = lambda do |form|
   forms += 1
 end
 
-%w[ru en pl].each do |language|
-  $option_host_language = language
+[%w[ru fallback], %w[ru ru], %w[en en], %w[pl pl]].each do |host, language|
+  $option_host_language = host
+  mixed = language == 'fallback'
   GameRoomTestLocalization.use_language(language)
   EltenGameRoom::GAME_REGISTRY.ids.each do |id|
     game = EltenGameRoom::GAME_REGISTRY.build(id)

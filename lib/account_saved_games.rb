@@ -5,11 +5,13 @@ require_relative "tournaments/strict_json"
 # One complete private resource per archive; the list contains only its small
 # manifest. All calls belong in Tasks.run. No local copy/fallback is written.
 class AccountSavedGames < GameRoomSavedGameArchive
+  class AccountChanged < IOError; end
   PREFIX = "game-save-".freeze
   MAX_BYTES = 16 * 1024 * 1024
 
-  def initialize(program, owner:, resources: nil)
+  def initialize(program, owner:, resources: nil, valid: nil)
     super(program, owner: owner)
+    @valid = valid
     unless resources || (defined?(EltenLink::Apps) && EltenLink::Apps.respond_to?(:private_resources))
       raise ArgumentError, "Account game saves require ELTEN 3.0.4 or newer"
     end
@@ -39,7 +41,9 @@ class AccountSavedGames < GameRoomSavedGameArchive
     encoded = JSON.generate(meta)
     raise IOError, "The saved game manifest is too large" if encoded.bytesize > 1024
     begin
-      stored = @resources.upload(name, data, meta: encoded, timeout: 15)
+      stored = with_account { @resources.upload(name, data, meta: encoded, timeout: 15) }
+    rescue AccountChanged
+      raise
     rescue StandardError => error
       # A lost reply can follow a successful upload. Reconcile the immutable
       # UUID, never blindly create a second archive or close an unverified table.
@@ -88,7 +92,7 @@ class AccountSavedGames < GameRoomSavedGameArchive
     intent.claim(id)
     begin
       intent.guard(owner: @owner) do
-        @resources.upload("#{PREFIX}#{id}.json.deflate", data, meta: encoded, timeout: 15)
+        with_account { @resources.upload("#{PREFIX}#{id}.json.deflate", data, meta: encoded, timeout: 15) }
       end
     rescue StandardError => error
       begin
@@ -140,7 +144,9 @@ class AccountSavedGames < GameRoomSavedGameArchive
     row = list.find { |item| item["id"] == id.to_s }
     return false unless row
     begin
-      @resources.delete(row.fetch("__resource_id"), timeout: 15)
+      with_account { @resources.delete(row.fetch("__resource_id"), timeout: 15) }
+    rescue AccountChanged
+      raise
     rescue StandardError => error
       # A lost acknowledgement is not a reason to delete anything else or to
       # report success without checking that this exact archive disappeared.
@@ -153,8 +159,15 @@ class AccountSavedGames < GameRoomSavedGameArchive
 
   private
 
+  def with_account
+    raise AccountChanged, 'The saved-game login changed' if @valid && !@valid.call
+    result = yield
+    raise AccountChanged, 'The saved-game login changed' if @valid && !@valid.call
+    result
+  end
+
   def resources
-    @resources.list(timeout: 15)
+    with_account { @resources.list(timeout: 15) }
   end
 
   def manifest(resource)
@@ -175,7 +188,7 @@ class AccountSavedGames < GameRoomSavedGameArchive
   end
 
   def read_archive(manifest, intent: nil)
-    download = -> { @resources.download(manifest.fetch("__resource_id"), timeout: 15) }
+    download = -> { with_account { @resources.download(manifest.fetch("__resource_id"), timeout: 15) } }
     compressed = intent ? intent.guard(owner: @owner, &download) : download.call
     raise IOError, "Invalid saved game download" unless compressed.is_a?(String) && compressed.bytesize <= MAX_BYTES
     inflater, json = Zlib::Inflate.new, String.new(encoding: Encoding::BINARY)

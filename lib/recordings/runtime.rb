@@ -100,10 +100,10 @@ module GameRoomRecordings
     end
 
     def show_saved_games
-      library=recording_library
-      while library.current?
-        choice=select_saved_game_item([_("Histories and replays"),_("Games to resume")],_("Saved games"))
-        return if choice.nil? || !library.current?
+      valid=GameRoomUI.login_scope(self)
+      while valid.call
+        choice=select_saved_game_item([_("Histories and replays"),_("Games to resume")],_("Saved games"),valid:valid)
+        return if choice.nil? || !valid.call
         choice.zero? ? show_recording_library : show_resumable_games
       end
     end

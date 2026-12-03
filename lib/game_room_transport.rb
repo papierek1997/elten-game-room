@@ -276,8 +276,11 @@ class GameRoomTransport
     @live_store.wait_for_room(table_id, timeout: timeout)
   end
 
-  def deactivate_table(table_id:, deferred: false, expected_guest: nil)
-    @live_store.deactivate_room(table_id, deferred: deferred, **(expected_guest ? {expected_guest: expected_guest} : {}))
+  def deactivate_table(table_id:, deferred: false, expected_guest: nil, owner_guard: nil)
+    options = {}
+    options[:expected_guest] = expected_guest if expected_guest
+    options[:owner_guard] = owner_guard if owner_guard
+    @live_store.deactivate_room(table_id, deferred: deferred, **options)
   end
 
   def connected_users(table_id)

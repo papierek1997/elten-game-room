@@ -1,4 +1,5 @@
 require_relative '../network_errors'
+require_relative '../invitation_identity'
 require_relative '../saved_game_save_intent'
 require_relative '../tournament_marker'
 
@@ -6,6 +7,26 @@ module GameRoomUseCases
   # A save owns its freeze receipt. Failed persistence or close may release
   # only that boundary; the transport revalidates session and current owner.
   class SaveGame
+    class VisitEnded < StandardError; end
+    # Capture before presenting the save prompt. The login authorizes new
+    # work; the still-attached original owner may undo its exact freeze.
+    class OwnerVisit
+      def initialize(transport, table_id, owner, valid)
+        @transport, @table_id, @valid = transport, table_id, valid
+        @account = GameRoomInvitationIdentity.account_guard(transport: transport, user: -> { owner })
+        @membership, @ownership = transport.membership_token(table_id), transport.ownership_token(table_id)
+      end
+
+      def attached?
+        @membership && @ownership && @account.call && @membership.equal?(@transport.membership_token(@table_id)) &&
+          @ownership.equal?(@transport.ownership_token(@table_id))
+      end
+
+      def current?; @valid.call && attached?; end
+      def check!; raise VisitEnded unless current?; end
+    end
+    private_constant :VisitEnded
+
     def initialize(repository:, transport:, archives:)
       @repository, @transport, @archives = repository, transport, archives
     end
@@ -15,19 +36,21 @@ module GameRoomUseCases
       raise GameRoomSavedGameSaveIntent::ClosePending.new(id)
     end
 
-    def call(table:, table_id:, session:, game:, intent: nil, tournament:nil)
+    def call(table:, table_id:, session:, game:, intent: nil, tournament: nil, visit: nil)
       GameRoomTournamentMarker.ensure_savable!(table, session, tournament: tournament)
       if intent
         return intent.with_save_attempt do
           save(table: table, table_id: table_id, session: session, game: game, intent: intent,tournament:tournament)
         end
       end
-      save(table: table, table_id: table_id, session: session, game: game,tournament:tournament)
+      save(table: table, table_id: table_id, session: session, game: game, tournament: tournament, visit: visit)
+    rescue VisitEnded
+      false
     end
 
     private
 
-    def save(table:, table_id:, session:, game:, intent: nil,tournament:nil)
+    def save(table:, table_id:, session:, game:, intent: nil, tournament: nil, visit: nil)
       boundary, attempt = nil, {}
       round_paused = session['__round_pause'] == true
       if intent
@@ -37,27 +60,40 @@ module GameRoomUseCases
         end
       end
       begin
+        visit&.check!
         boundary = round_paused ? @transport.freeze_game(session, round_pause: true) : @transport.freeze_game(session)
+        visit&.check!
         confirmed = @repository.snapshot_for(session, force_events: true)
         raise ArgumentError, 'The room is no longer active' if confirmed == nil
+        visit&.check!
         options = intent ? {intent: intent, boundary: boundary, attempt: attempt} : {}
         options[:tournament]=tournament if tournament
         row = @archives.call.put(game: game, table: table, snapshot: confirmed, repository: @repository,
           now: (confirmed.session['__frozen_at'] || boundary.created_at).to_i, **options)
       rescue StandardError
-        @transport.freeze_game(session, frozen: false, expected_boundary: boundary) if boundary && !attempt[:hold_freeze] && !round_paused
+        release(session, boundary, visit) if boundary && !attempt[:hold_freeze] && !round_paused
         raise
       end
       # deactivate_table has no session/receipt CAS. Never call it for a durable
       # intent, even after readback: confirmation is not permission to close.
       raise GameRoomSavedGameSaveIntent::ClosePending.new(row.fetch('id')) if intent
       begin
-        @transport.deactivate_table(table_id: table_id)
+        visit&.check!
+        options = visit ? {owner_guard: visit.method(:current?)} : {}
+        closed = @transport.deactivate_table(table_id: table_id, **options)
+        raise GameRoomNetworkErrors::GamePaused, 'The saved table could not be closed' unless closed == true
       rescue StandardError
-        @transport.freeze_game(session, frozen: false, expected_boundary: boundary) unless round_paused
+        release(session, boundary, visit) unless round_paused
         raise
       end
       true
+    end
+
+    def release(session, boundary, visit)
+      # Undo only our confirmed boundary on the original authenticated
+      # membership. A replacement owner must never receive this cleanup.
+      return if visit && !visit.attached?
+      @transport.freeze_game(session, frozen: false, expected_boundary: boundary)
     end
   end
 end

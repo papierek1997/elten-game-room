@@ -10,7 +10,7 @@ module GameRoomSportsRankings
     def initialize(program:, game:, service:, today: -> { GameRoomStatistics::Periods.today }, unavailable: -> { nil })
       @program, @game, @service, @today = program, game, service, today
       @user = Session.name.to_s.dup.freeze
-      @scope = GameRoomUI::StatisticsForm.reader_scope(program)
+      @scope = GameRoomUI.login_scope(program)
       @closed = false
       @unavailable = unavailable
     end

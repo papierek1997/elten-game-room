@@ -31,6 +31,20 @@ def selected(surface)
   surface.fields.first.options[surface.fields.first.index]
 end
 
+def own_hand_spec(spec)
+  case spec
+  when GameSurfaces::CompositeSpec
+    spec.parts.each do |part|
+      hand = own_hand_spec(part.surface)
+      return hand if hand
+    end
+    nil
+  when GameSurfaces::PacketCardSpec then spec
+  when GameSurfaces::CardTableSpec
+    spec if spec.zones.any? { |zone| zone.id == 'hand' }
+  end
+end
+
 def layout_spec(surface)
   GameRoomLayout::ViewSpec.new(surface: surface)
 end

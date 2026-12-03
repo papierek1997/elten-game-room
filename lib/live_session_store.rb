@@ -628,12 +628,13 @@ class GameRoomLiveSessionStore
     end_room_io(table_id)
   end
 
-  def deactivate_room(table_or_id, deferred: false, expected_guest: nil)
+  def deactivate_room(table_or_id, deferred: false, expected_guest: nil, owner_guard: nil)
     table_id = table_identifier(table_or_id)
     return false if table_id == nil
 
     session, attachment, connection = @mutex.synchronize { [@sessions[table_id], @rooms[table_id]&.attachment, @endpoint] }
     return false if session == nil
+    return false if owner_guard && (deferred || expected_guest)
     if expected_guest
       return false unless expected_guest.equal?(attachment) && !session.owner? && native_resource_id(table_or_id) == session.id.to_s &&
         @endpoint_provider.call.equal?(connection) && connection.sessions.any? { |candidate| candidate.equal?(session) }
@@ -646,7 +647,7 @@ class GameRoomLiveSessionStore
       # the SDK's deferred cleanup, without reporting a successful UI exit.
       !expected_guest && session.owner? ? session.close : session.leave
     else
-      confirmed_native_departure(session)
+      return false unless confirmed_native_departure(session, &owner_guard)
     end
     removed = @mutex.synchronize do
       # The native RPC may return after a new endpoint has joined this room.
@@ -1054,6 +1055,7 @@ class GameRoomLiveSessionStore
   def confirmed_native_departure(session)
     connection = @mutex.synchronize { @endpoint }
     operation = session.owner? ? :close : :leave
+    return false if block_given? && (operation != :close || !yield)
     if connection.respond_to?(:leave_session) && connection.respond_to?(:close_session) && session.respond_to?(:close_local)
       unless @endpoint_provider.call.equal?(connection) && connection.sessions.any? { |candidate| candidate.equal?(session) }
         raise GameRoomNetworkErrors::GamePaused, 'The table connection changed while leaving'
