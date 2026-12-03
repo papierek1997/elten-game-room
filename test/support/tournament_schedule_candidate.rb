@@ -46,6 +46,7 @@ module TournamentScheduleCandidateFixture
     game.define_singleton_method(:normalize_options) { |selected| selected }
     game.define_singleton_method(:minimum_players) { 2 }
     game.define_singleton_method(:maximum_players) { 2 }
+    game.define_singleton_method(:tournament_publication_size_valid?) { |count, options:| count == 2 }
     game.define_singleton_method(:validation_error) { |_selected, player_count:, recorded: false| nil }
     registry = Object.new
     registry.define_singleton_method(:build) { |_id| game }
