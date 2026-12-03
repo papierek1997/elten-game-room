@@ -8675,6 +8675,10 @@ msgstr ""
 msgid "At table creation, select Virtual chips under Round settlement, then set initial chips, a suggested stake and the round limit. The points mode keeps its original scoring. In chip mode, the player starting each round chooses one common stake before anyone rolls. Select a preset or press B to enter another amount. The stake must be at least one and no more than the smallest active bankroll."
 msgstr ""
 
+#: lib/game_room_changelog.rb:916
+msgid "At the 3-5-8 table you can now choose Mizerka (7-5-1) for three players or Sergeant Major (5-4-2-2) for four. The classic game is still the default. Thanks to guliwer for both variants and the additions to the French Tarot rules!"
+msgstr ""
+
 #: games/generated/rulebooks/mania_pisania.rb:16
 msgid "At the beginning of each new round, focus returns to the typing field. Keep focus in the typing field. The game reads a sentence and then its first word. Type the word, including punctuation, and press Space to check it and move on. Backspace can correct your input before Space; after confirmation you cannot change that word. An incorrect word adds one error, but does not end Free typing."
 msgstr ""
@@ -17417,6 +17421,10 @@ msgstr ""
 msgid "Fixed a chat issue where pressing Enter together with another character could leave an already sent message in the input field."
 msgstr ""
 
+#: lib/game_room_changelog.rb:922
+msgid "Fixed a problem when handing a table to another host while its participants were changing."
+msgstr ""
+
 #: lib/game_room_changelog.rb:266
 msgid "Fixed a rare Makao error with jokers enabled that could interrupt the game while checking available plays."
 msgstr ""
@@ -19515,6 +19523,10 @@ msgstr ""
 msgid "In Blackjack, press Space to draw a card. The new card and dice games announce turns and round results more clearly and use the familiar betting sounds."
 msgstr ""
 
+#: lib/game_room_changelog.rb:919
+msgid "In Cash Auction you can now report questions. Bots are more willing to bid when they are behind and the pot is worth winning. Elimination no longer waits for the next round. We also corrected questions in the Polish general-knowledge set."
+msgstr ""
+
 #: lib/game_room_changelog.rb:786
 msgid "In Cash Auction, one hint per question removes two wrong answers for 10% of the answerer's remaining points, rounded up to at least one point."
 msgstr ""
@@ -19588,6 +19600,10 @@ msgstr ""
 
 #: games/generated/rulebooks/monopoly.rb:32
 msgid "In Game Room, a negative balance ends your current turn. The other players take their turns before your next one begins. Then you can sell buildings, mortgage properties or arrange a trade to cover the shortfall. Roll remains the main action, but tells you how much is missing instead of rolling while the balance is negative. A payment charged outside your turn does not interrupt the current player's move."
+msgstr ""
+
+#: lib/game_room_changelog.rb:918
+msgid "In Hearts everyone can select cards to pass at the same time. In trick-taking games, Ctrl+L reads the last completed trick and its winner; Ctrl+P switches between full and short card announcements. P passes in Belote and Tysiac."
 msgstr ""
 
 #: lib/game_room_changelog.rb:813
@@ -19715,6 +19731,10 @@ msgstr ""
 msgid "In Solitaire, the layout is the whole arrangement of tiles. A pair is two matching pieces; a layer is a height level; rows run across and columns down. A free tile has nothing above it and at least one open side, left or right. A visible tile can still be blocked on both sides."
 msgstr ""
 
+#: lib/game_room_changelog.rb:921
+msgid "In Sound settings you can remove downloaded game music, download it again or turn off playback without deleting it. Thanks to paulinux for the music controls and the Survival ranking!"
+msgstr ""
+
 #: games/generated/rulebooks/mania_pisania.rb:74
 msgid "In Survival, you need to type each new word before the music stops playing."
 msgstr ""
@@ -19745,6 +19765,10 @@ msgstr ""
 
 #: lib/game_room_changelog.rb:895
 msgid "In Typoholism Survival, each difficulty has its own personal record and leaderboard. Your record stays private unless you choose to publish it. Thanks to paulinux (paoscripts) for the rankings and music!"
+msgstr ""
+
+#: lib/game_room_changelog.rb:920
+msgid "In Typoholism Survival, personal records and leaderboards now count correctly typed words. Old scores used a different scale and do not appear in the new rankings."
 msgstr ""
 
 #: lib/game_room_changelog.rb:729
@@ -19963,6 +19987,10 @@ msgstr ""
 
 #: lib/game_room_changelog.rb:779
 msgid "In supported card hands, Left and Right jump between suits or colours, while Up and Down browse the entire hand in its displayed order."
+msgstr ""
+
+#: lib/game_room_changelog.rb:917
+msgid "In team Spades, partners sit opposite each other. V reads the tricks won against the bids already made, then the total number of completed tricks. A nil bid has its own sound."
 msgstr ""
 
 #: lib/game_room_changelog.rb:323

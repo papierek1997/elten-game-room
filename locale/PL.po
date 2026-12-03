@@ -8760,6 +8760,10 @@ msgstr "Przy porównywaniu kart liczy się najlepszy pięciokartowy układ, jaki
 msgid "At table creation, select Virtual chips under Round settlement, then set initial chips, a suggested stake and the round limit. The points mode keeps its original scoring. In chip mode, the player starting each round chooses one common stake before anyone rolls. Select a preset or press B to enter another amount. The stake must be at least one and no more than the smallest active bankroll."
 msgstr ""
 
+#: lib/game_room_changelog.rb:916
+msgid "At the 3-5-8 table you can now choose Mizerka (7-5-1) for three players or Sergeant Major (5-4-2-2) for four. The classic game is still the default. Thanks to guliwer for both variants and the additions to the French Tarot rules!"
+msgstr "Przy stole 3-5-8 można teraz wybrać Mizerkę (7-5-1) dla trzech graczy lub wariant 5-4-2-2 dla czterech. Domyślne pozostaje klasyczne 3-5-8. Dziękujemy guliwerowi za oba warianty i uzupełnienie zasad tarota francuskiego!"
+
 #: games/generated/rulebooks/mania_pisania.rb:16
 msgid "At the beginning of each new round, focus returns to the typing field. Keep focus in the typing field. The game reads a sentence and then its first word. Type the word, including punctuation, and press Space to check it and move on. Backspace can correct your input before Space; after confirmation you cannot change that word. An incorrect word adds one error, but does not end Free typing."
 msgstr ""
@@ -17511,6 +17515,10 @@ msgstr "Naprawiono błąd opóźnienia bota, który mógł przerywać między in
 msgid "Fixed a chat issue where pressing Enter together with another character could leave an already sent message in the input field."
 msgstr "Poprawiono błąd czatu: naciśnięcie Entera razem z innym znakiem mogło pozostawić w polu wpisywania już wysłaną wiadomość."
 
+#: lib/game_room_changelog.rb:922
+msgid "Fixed a problem when handing a table to another host while its participants were changing."
+msgstr "Naprawiliśmy problem z przekazywaniem stołu innemu gospodarzowi, gdy jednocześnie zmieniał się skład stołu."
+
 #: lib/game_room_changelog.rb:266
 msgid "Fixed a rare Makao error with jokers enabled that could interrupt the game while checking available plays."
 msgstr "Naprawiono rzadki błąd Makao z włączonymi jokerami, który mógł przerwać grę podczas sprawdzania dostępnych zagrań."
@@ -19610,6 +19618,10 @@ msgstr "W Biblios od dwóch do czterech graczy rywalizuje o najcenniejszą klasz
 msgid "In Blackjack, press Space to draw a card. The new card and dice games announce turns and round results more clearly and use the familiar betting sounds."
 msgstr "W Blackjacku dobierasz kartę spacją. W nowych grach karcianych i kościanych łatwiej usłyszeć, czyja jest tura i jak skończyła się runda. Przy licytacji słychać znane już dźwięki żetonów."
 
+#: lib/game_room_changelog.rb:919
+msgid "In Cash Auction you can now report questions. Bots are more willing to bid when they are behind and the pot is worth winning. Elimination no longer waits for the next round. We also corrected questions in the Polish general-knowledge set."
+msgstr "W Awanturze o kasę można teraz zgłaszać pytania. Gdy bot przegrywa, a w puli jest o co walczyć, chętniej licytuje. Na odpadnięcie gracza nie trzeba już czekać do następnej rundy. Poprawiliśmy też pytania w polskim zestawie wiedzy ogólnej."
+
 #: lib/game_room_changelog.rb:786
 msgid "In Cash Auction, one hint per question removes two wrong answers for 10% of the answerer's remaining points, rounded up to at least one point."
 msgstr "W Awanturze o kasę można raz przy każdym pytaniu kupić podpowiedź usuwającą dwie błędne odpowiedzi. Kosztuje 10% pozostałych punktów odpowiadającego, w zaokrągleniu w górę, ale co najmniej jeden punkt."
@@ -19684,6 +19696,10 @@ msgstr "W Game Roomie F1 otwiera listę skrótów przeglądaną strzałkami; Ent
 #: games/generated/rulebooks/monopoly.rb:32
 msgid "In Game Room, a negative balance ends your current turn. The other players take their turns before your next one begins. Then you can sell buildings, mortgage properties or arrange a trade to cover the shortfall. Roll remains the main action, but tells you how much is missing instead of rolling while the balance is negative. A payment charged outside your turn does not interrupt the current player's move."
 msgstr "W Game Roomie ujemne saldo kończy Twój obecny ruch. Pozostali rozgrywają swoje tury, zanim znów przyjdzie Twoja kolej. Wtedy możesz sprzedawać budynki, zastawiać nieruchomości lub umówić wymianę, aby pokryć brak. Rzut pozostaje główną akcją, ale przy ujemnym saldzie zamiast rzucać podaje brakującą kwotę. Należność pobrana poza Twoją turą nie przerywa ruchu aktualnego gracza."
+
+#: lib/game_room_changelog.rb:918
+msgid "In Hearts everyone can select cards to pass at the same time. In trick-taking games, Ctrl+L reads the last completed trick and its winner; Ctrl+P switches between full and short card announcements. P passes in Belote and Tysiac."
+msgstr "W Kierkach wszyscy mogą jednocześnie wybierać karty do przekazania. W grach lewowych Ctrl+L odczytuje ostatnią zakończoną lewę i jej zwycięzcę, a Ctrl+P przełącza między pełnymi i skróconymi komunikatami o zagrywanych kartach. W Belocie i Tysiącu można spasować klawiszem P."
 
 #: lib/game_room_changelog.rb:813
 msgid "In Hearts, a passed card disappears from your hand immediately, with a short confirmation."
@@ -19810,6 +19826,10 @@ msgstr "W singlu pierwszy serwujący w meczu dwóch osób jest wybierany na pocz
 msgid "In Solitaire, the layout is the whole arrangement of tiles. A pair is two matching pieces; a layer is a height level; rows run across and columns down. A free tile has nothing above it and at least one open side, left or right. A visible tile can still be blocked on both sides."
 msgstr ""
 
+#: lib/game_room_changelog.rb:921
+msgid "In Sound settings you can remove downloaded game music, download it again or turn off playback without deleting it. Thanks to paulinux for the music controls and the Survival ranking!"
+msgstr "W ustawieniach dźwięku można usunąć pobraną muzykę do gier, pobrać ją ponownie lub wyłączyć odtwarzanie bez usuwania plików. Dziękujemy paulinux za ustawienia muzyki i ranking trybu przetrwania!"
+
 #: games/generated/rulebooks/mania_pisania.rb:74
 msgid "In Survival, you need to type each new word before the music stops playing."
 msgstr ""
@@ -19841,6 +19861,10 @@ msgstr ""
 #: lib/game_room_changelog.rb:895
 msgid "In Typoholism Survival, each difficulty has its own personal record and leaderboard. Your record stays private unless you choose to publish it. Thanks to paulinux (paoscripts) for the rankings and music!"
 msgstr "W trybie Przetrwanie w Manii pisania każdy poziom trudności ma osobny rekord osobisty i ranking. Twój wynik pozostaje prywatny, chyba że zdecydujesz się go opublikować. Dziękujemy paulinux (paoscripts) za rankingi i muzykę!"
+
+#: lib/game_room_changelog.rb:920
+msgid "In Typoholism Survival, personal records and leaderboards now count correctly typed words. Old scores used a different scale and do not appear in the new rankings."
+msgstr "W trybie przetrwania Manii pisania o rekordzie osobistym i miejscu w rankingu decyduje teraz liczba poprawnie wpisanych słów. Dawne wyniki liczono inaczej, więc nie są wyświetlane w nowym rankingu."
 
 #: lib/game_room_changelog.rb:729
 msgid "In Typoholism, your own text remains available for reading, selection and copying during the current session, including after the round ends."
@@ -20059,6 +20083,10 @@ msgstr "W obsługiwanych rękach strzałki w lewo i w prawo przechodzą między 
 #: lib/game_room_changelog.rb:779
 msgid "In supported card hands, Left and Right jump between suits or colours, while Up and Down browse the entire hand in its displayed order."
 msgstr "W obsługiwanych rękach strzałki w lewo i w prawo przechodzą między kolorami kart, a strzałki w górę i w dół przeglądają całą rękę w kolejności widocznej na liście."
+
+#: lib/game_room_changelog.rb:917
+msgid "In team Spades, partners sit opposite each other. V reads the tricks won against the bids already made, then the total number of completed tricks. A nil bid has its own sound."
+msgstr "W Pikach drużynowych partnerzy siedzą naprzeciwko siebie. Pod V usłyszysz, ile lew drużyna zdobyła i ile dotąd zadeklarowała, a na końcu – ile lew zakończono w całym rozdaniu. Deklaracja zera ma własny dźwięk."
 
 #: lib/game_room_changelog.rb:323
 msgid "In the 1000 card game, an invalid play record no longer prevents subsequent valid moves from being replayed."
@@ -32209,7 +32237,7 @@ msgstr "Otaczaj terytorium, zbijaj kamienie i chroń oddechy swoich grup."
 
 #: games/generated/rulebooks/mania_pisania.rb:73
 msgid "Survival"
-msgstr ""
+msgstr "Przetrwanie"
 
 #: games/generated/rulebooks/mania_pisania.rb:22
 msgid "Survival combines typing random words with a race against the clock. You choose a difficulty level that determines the starting pace."

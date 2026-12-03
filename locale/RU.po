@@ -8775,6 +8775,10 @@ msgstr "Во время вскрытия ваша комбинация — эт�
 msgid "At table creation, select Virtual chips under Round settlement, then set initial chips, a suggested stake and the round limit. The points mode keeps its original scoring. In chip mode, the player starting each round chooses one common stake before anyone rolls. Select a preset or press B to enter another amount. The stake must be at least one and no more than the smallest active bankroll."
 msgstr "При создании стола выберите «Виртуальные фишки» в настройке расчёта за раунд, затем задайте начальные фишки, предлагаемую ставку и число раундов. Режим очков сохраняет прежний подсчёт. В режиме фишек начинающий раунд игрок выбирает общую ставку до первого броска. Выберите готовую сумму или нажмите B для ввода другой. Ставка должна быть не меньше единицы и не больше наименьшего баланса среди активных игроков."
 
+#: lib/game_room_changelog.rb:916
+msgid "At the 3-5-8 table you can now choose Mizerka (7-5-1) for three players or Sergeant Major (5-4-2-2) for four. The classic game is still the default. Thanks to guliwer for both variants and the additions to the French Tarot rules!"
+msgstr "За столом 3-5-8 теперь можно выбрать Мизерку (7-5-1) для троих или вариант 5-4-2-2 для четверых. По умолчанию по-прежнему выбран классический вариант. Спасибо guliwer за оба варианта и дополнения к правилам французского таро!"
+
 #: games/generated/rulebooks/mania_pisania.rb:16
 msgid "At the beginning of each new round, focus returns to the typing field. Keep focus in the typing field. The game reads a sentence and then its first word. Type the word, including punctuation, and press Space to check it and move on. Backspace can correct your input before Space; after confirmation you cannot change that word. An incorrect word adds one error, but does not end Free typing."
 msgstr "В начале каждого нового раунда фокус возвращается в поле ввода. Оставляйте фокус в этом поле. Игра читает предложение, затем его первое слово. Наберите слово со знаками препинания и нажмите Пробел, чтобы проверить его и перейти дальше. До нажатия Пробела ввод можно исправить клавишей Backspace; после подтверждения изменить слово уже нельзя. Неверное слово добавляет одну ошибку, но не завершает Свободную печать."
@@ -17526,6 +17530,10 @@ msgstr "Исправлена ошибка задержки бота, котор�
 msgid "Fixed a chat issue where pressing Enter together with another character could leave an already sent message in the input field."
 msgstr "Исправлена ошибка чата, из-за которой при нажатии Enter одновременно с другой клавишей уже отправленное сообщение могло остаться в поле ввода."
 
+#: lib/game_room_changelog.rb:922
+msgid "Fixed a problem when handing a table to another host while its participants were changing."
+msgstr "Исправлена ошибка при передаче стола другому ведущему, если в этот же момент менялся состав участников."
+
 #: lib/game_room_changelog.rb:266
 msgid "Fixed a rare Makao error with jokers enabled that could interrupt the game while checking available plays."
 msgstr "Исправлена редкая ошибка в Makao с включёнными джокерами, которая могла прерывать игру при проверке доступных ходов."
@@ -19634,6 +19642,10 @@ msgstr "В Biblios от двух до четырёх игроков соревн
 msgid "In Blackjack, press Space to draw a card. The new card and dice games announce turns and round results more clearly and use the familiar betting sounds."
 msgstr "В блэкджеке карту можно взять пробелом. В новых карточных играх и играх с костями понятнее объявляются ход игрока и итоги раунда, а при ставках звучат привычные звуки фишек."
 
+#: lib/game_room_changelog.rb:919
+msgid "In Cash Auction you can now report questions. Bots are more willing to bid when they are behind and the pot is worth winning. Elimination no longer waits for the next round. We also corrected questions in the Polish general-knowledge set."
+msgstr "В игре «Аукцион за деньги» теперь можно сообщать об ошибках в вопросах. Боты охотнее повышают ставку, когда отстают и в банке есть за что побороться. Выбывание игрока больше не откладывается до следующего раунда. Исправлены также вопросы в польском наборе по общим знаниям."
+
 #: lib/game_room_changelog.rb:786
 msgid "In Cash Auction, one hint per question removes two wrong answers for 10% of the answerer's remaining points, rounded up to at least one point."
 msgstr "В Денежном аукционе один раз на каждый вопрос можно купить подсказку, убирающую два неверных ответа. Она стоит 10 % оставшихся очков отвечающего с округлением вверх, минимум одно очко."
@@ -19708,6 +19720,10 @@ msgstr "В Game Room F1 открывает список команд с нави
 #: games/generated/rulebooks/monopoly.rb:32
 msgid "In Game Room, a negative balance ends your current turn. The other players take their turns before your next one begins. Then you can sell buildings, mortgage properties or arrange a trade to cover the shortfall. Roll remains the main action, but tells you how much is missing instead of rolling while the balance is negative. A payment charged outside your turn does not interrupt the current player's move."
 msgstr "В игровой комнате отрицательный баланс заканчивает ваш текущий ход. Другие игроки делают свои ходы до начала вашего следующего. Затем вы можете продавать здания, закладывать имущество или организовать обмен, чтобы покрыть нехватку средств. Бросок кубиков остаётся основным действием, но показывает, сколько не хватает, вместо того чтобы бросать кубики при отрицательном балансе. Платёж, списанный вне вашего хода, не прерывает ход текущего игрока."
+
+#: lib/game_room_changelog.rb:918
+msgid "In Hearts everyone can select cards to pass at the same time. In trick-taking games, Ctrl+L reads the last completed trick and its winner; Ctrl+P switches between full and short card announcements. P passes in Belote and Tysiac."
+msgstr "В Червах все могут одновременно выбирать карты для передачи. В играх на взятки Ctrl+L читает последнюю завершённую взятку и называет того, кто её взял, а Ctrl+P переключает полные и краткие объявления сыгранных карт. В Белоте и Тысяче клавишей P можно спасовать."
 
 #: lib/game_room_changelog.rb:813
 msgid "In Hearts, a passed card disappears from your hand immediately, with a short confirmation."
@@ -19834,6 +19850,10 @@ msgstr "В одиночной игре первый подающий выбир�
 msgid "In Solitaire, the layout is the whole arrangement of tiles. A pair is two matching pieces; a layer is a height level; rows run across and columns down. A free tile has nothing above it and at least one open side, left or right. A visible tile can still be blocked on both sides."
 msgstr "В пасьянсе раскладка — всё расположение костей. Пара — две подходящие кости; слой — уровень высоты; ряды идут поперёк, столбцы — вдоль. Свободная кость ничем не накрыта сверху и имеет хотя бы один открытый бок, слева или справа. Видимая кость может быть заблокирована с обоих боков."
 
+#: lib/game_room_changelog.rb:921
+msgid "In Sound settings you can remove downloaded game music, download it again or turn off playback without deleting it. Thanks to paulinux for the music controls and the Survival ranking!"
+msgstr "В настройках звука можно удалить загруженную музыку для игр, скачать её заново или отключить воспроизведение, не удаляя файлы. Спасибо paulinux за настройки музыки и рейтинг режима выживания!"
+
 #: games/generated/rulebooks/mania_pisania.rb:74
 msgid "In Survival, you need to type each new word before the music stops playing."
 msgstr "В Выживании нужно успеть набрать каждое новое слово до того, как закончится музыка."
@@ -19865,6 +19885,10 @@ msgstr "В поле «Кости раскладки» стрелки влево 
 #: lib/game_room_changelog.rb:895
 msgid "In Typoholism Survival, each difficulty has its own personal record and leaderboard. Your record stays private unless you choose to publish it. Thanks to paulinux (paoscripts) for the rankings and music!"
 msgstr "В режиме выживания в Typoholism для каждого уровня сложности ведутся отдельный личный рекорд и таблица лидеров. Рекорд остаётся личным, пока вы не решите его опубликовать. Спасибо paulinux (paoscripts) за рейтинги и музыку!"
+
+#: lib/game_room_changelog.rb:920
+msgid "In Typoholism Survival, personal records and leaderboards now count correctly typed words. Old scores used a different scale and do not appear in the new rankings."
+msgstr "В режиме выживания Клавомании личные рекорды и места в рейтинге теперь определяются числом правильно набранных слов. Старые результаты считались иначе и в новый рейтинг не входят."
 
 #: lib/game_room_changelog.rb:729
 msgid "In Typoholism, your own text remains available for reading, selection and copying during the current session, including after the round ends."
@@ -20083,6 +20107,10 @@ msgstr "В поддерживаемых карточных руках стрел
 #: lib/game_room_changelog.rb:779
 msgid "In supported card hands, Left and Right jump between suits or colours, while Up and Down browse the entire hand in its displayed order."
 msgstr "В поддерживаемых руках стрелки влево и вправо переходят между мастями или цветами, а вверх и вниз перебирают всю руку в порядке списка."
+
+#: lib/game_room_changelog.rb:917
+msgid "In team Spades, partners sit opposite each other. V reads the tricks won against the bids already made, then the total number of completed tricks. A nil bid has its own sound."
+msgstr "В командных Пиках партнёры сидят друг напротив друга. V сообщает, сколько взяток уже взято и сколько заказано на данный момент, а затем — сколько взяток завершено всего. У нулевой заявки появился свой звук."
 
 #: lib/game_room_changelog.rb:323
 msgid "In the 1000 card game, an invalid play record no longer prevents subsequent valid moves from being replayed."
