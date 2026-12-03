@@ -41,8 +41,8 @@ entered prefix. Presentation never replaces the engine's raw input.
 
 Survival leaderboards use two Elten application tables, one for private account
 records and one for scores published with consent. The foreground completion
-hook submits the best completed round, scored to a hundredth of a point, to
-the server's private records and offers publication only after a confirmed
+hook submits the highest count of correct words from a completed round to the
+server's private records and offers publication only after a confirmed
 improvement. Appends preserve newer scores from concurrent clients, and public
 reads group by account within one difficulty. The [deployment guide](TYPING_SURVIVAL_RANKINGS.md)
 describes the two tables and schema preview for the app owner.
