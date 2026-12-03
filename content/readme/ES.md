@@ -760,7 +760,7 @@ No aceptar una invitación no cuenta como derrota.
 ### Protección de las cartas ocultas
 
 En los torneos de 1000 millas, Picas, Bridge, Mil, 3-5-8, Póker, War, Rummy,
-Makao, Biblios, Bouillabaisse, Scopa, 99, Cribbage, Belote, Jass, Corazones
+Makao, Biblios, Bouillabaisse, Scopa, 99, Cribbage, Belote, Jass, Corazones, Tarot francés
 y UNO, el servidor reparte las cartas a cada jugador
 de forma privada. Lo mismo ocurre con las fichas de Dominó y Tren mexicano,
 las letras de Scrabble y las fichas de Mahjong.

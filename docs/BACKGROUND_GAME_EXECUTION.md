@@ -104,11 +104,12 @@ and selection remain unchanged.
   Handing off execution reconciles state and does not bypass the pause after
   an uncertain write. This mechanism does not transfer the server-side table
   host role.
-- An ordinary choice is tied to the displayed revision. Games with concurrent
-  input allow only explicitly defined exceptions within their own round/phase:
-  Quiz and Categories answers, Battleship fleets, Krowa race attempts, UNO
-  interceptions/declarations and the Makao declaration. Ultimately,
-  `action_for` always validates them against fresh state. The UNO penalty for
+- An ordinary choice is tied to the displayed revision. A game can explicitly
+  allow a particular input across revisions, but only in the same round or
+  phase. For example, Hearts can accept a still-held card in the same pass,
+  Cash Auction a bid for the same auction, and Bingo a claim for the same draw
+  and stage. Check the game's revision hook for the actual exceptions;
+  `action_for` always validates the choice against fresh state. The UNO penalty for
   a late attempt is also preserved; an old card does not carry over into the
   next deal.
 - A save freeze, game interruption and table closure stop actions. A rematch

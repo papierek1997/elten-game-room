@@ -833,7 +833,7 @@ Nieodebrane zaproszenie nie oznacza przegranej.
 ### Ochrona ukrytych kart
 
 W turniejach 1000 mil, Pików, Brydża, Tysiąca, 3-5-8, 99, Pokera, Wojny,
-Remika, Makao, Biblios, Bouillabaisse, Scopy, Cribbage, Belote, Jassa, Kierów
+Remika, Makao, Biblios, Bouillabaisse, Scopy, Cribbage, Belote, Jassa, Kierów, Francuskiego tarota
 i UNO serwer rozdaje karty prywatnie każdemu graczowi.
 Tak samo działa rozdawanie kostek w Domino i Mexican Train, liter
 w Scrabble oraz kamieni w Mahjongu. Inni gracze, obserwatorzy i gospodarz

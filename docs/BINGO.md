@@ -8,7 +8,8 @@ choose a line, four corners or full house before starting. Lines include rows,
 columns and either diagonal. The 90-ball game uses a 3×9 ticket, five numbers
 per row and increasing values down each nonempty column. It plays for a line,
 two horizontal lines and full house on the same ticket. Earlier stages are
-announced; the final stage decides the match. Simultaneous winners share a draw.
+announced; the final stage decides the match. Players who complete it on the
+same draw share the win; the other players do not.
 
 Sources:
 

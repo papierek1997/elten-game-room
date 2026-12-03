@@ -164,9 +164,11 @@ penalty; HK and MCR have zero point transfer. Results are immutable and zero-sum
 
 `TableRound` coordinates draw/discard, all responses, set transfer, temporary
 furiten and scored wins, including an exhaustive round. It exposes immutable
-legal action plans and a conservative bot planner: win when available, pass
-optional calls, otherwise discard using only own tiles and public counts.
-Planning never writes events. Riichi additionally
+legal action plans and a bot planner. The bot takes an available win and weighs
+optional calls against keeping the hand closed. For instance, a scoring dragon
+pung can be worth claiming where a pung that weakens the hand is not.
+Decisions use the bot's own tiles and public information; planning never writes
+events. Riichi additionally
 blocks immediate swap-call discards and final-discard non-winning set calls.
 Concealed kongs preserve closed-hand scoring and require a replacement before
 discarding or claiming self-draw. Added kongs first enter a separate reaction
@@ -313,7 +315,8 @@ public-seed adapter and its existing replay dialect. Solitaire is unchanged.
 ## Native history budget
 
 Table variants request 32,768 native history entries through the shared game's
-`session_history_capacity` hook. Other games retain the default 4,096 entries.
+`session_history_capacity` hook. Games without a different declaration use
+the default of 4,096 entries.
 Both new-table creation and saved-game table creation use this declaration.
 The store rejects a smaller server grant and closes that session before
 attaching the room, rather than accepting a match that cannot retain its log.
