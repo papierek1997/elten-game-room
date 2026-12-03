@@ -25,7 +25,7 @@ end
 class RecordingRosterProgram < RecordingTest::Program
   attr_reader :captures
   def initialize(root); super; @captures=[]; end
-  def recording_library; nil; end
+  def recording_library; @library ||= GameRoomRecordings::Library.new(self,account:'Alice',current_account:-> { 'Alice' }); end
   def create_game_recording(game,players:,options:,viewer:,complete_start:,clock:,context:)
     names=players.map { |name| GameRoomContent.utf8(GameRoomParticipants.display_name(name)) }
     meta=GameRoomRecordings::Document.metadata(game:game.recording_audio_kind,game_name:game.name,

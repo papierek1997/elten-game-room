@@ -116,6 +116,19 @@ module GameRoomUI
     target.instance_variable_set(:@game_room_dispatch_bridge_version, 3)
   end
 
+  # Opt in per open view. Run before the native focus/input and any subclass
+  # timers; ordinary game forms do not need an account check on every frame.
+  module VisitGuard
+    def wait
+      super if @game_room_visit_valid.call
+    end
+
+    def update
+      return resume_for_refresh unless @game_room_visit_valid.call
+      super
+    end
+  end
+
   class Form < HostForm
     include PingControl
     attr_accessor :game_room_program, :game_room_volume_reader, :game_room_volume_writer
@@ -129,6 +142,12 @@ module GameRoomUI
     def initialize(fields, program: nil, **options)
       @game_room_program = program
       super(fields, **options)
+    end
+
+    def close_unless(&valid)
+      @game_room_visit_valid = valid
+      extend(VisitGuard)
+      self
     end
 
     def game_room_invitation_context?
@@ -423,6 +442,14 @@ module GameRoomUI
   # wait. Closing the owning screen clears its callback.
   class StatisticsForm < Form
     attr_writer :statistics_update
+
+    def self.reader_scope(program)
+      host = program.class
+      runtime = host.app_runtime if host.respond_to?(:app_runtime)
+      user, login = Session.name.to_s.downcase.freeze, Session.token.to_s.dup.freeze
+      -> { !user.empty? && user == Session.name.to_s.downcase && login == Session.token.to_s &&
+        (!runtime || host.app_runtime.equal?(runtime)) }
+    end
 
     def update
       super

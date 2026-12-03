@@ -11,6 +11,8 @@ require_relative '../support/catalog_options'
 
 $stdout.sync = true
 checked = []
+advanced = 0
+replay_only = []
 EltenGameRoom::GAME_REGISTRY.ids.each do |id|
   game = EltenGameRoom::GAME_REGISTRY.build(id)
   # Private answer/board protocols are covered by controller_phase_safety;
@@ -37,6 +39,7 @@ EltenGameRoom::GAME_REGISTRY.ids.each do |id|
   swapped[0], swapped[1] = swapped[1], swapped[0]
   variants = [swapped]
   variants << ['bot:1:1:pl20', *players.drop(1)] if game.supports_bots?
+  moved = 0
   variants.each do |roster|
     boundary = env.events.map { |event| event['id'] }.max.to_i + 1
     session = env.session.merge('__players' => roster, '__initial_players' => players,
@@ -50,12 +53,22 @@ EltenGameRoom::GAME_REGISTRY.ids.each do |id|
     assert(after.replay.accepted_events == env.events, "#{id}: previous actions rejected/rewritten")
     actor = after.active_actor
     action = after.legal_actions(actor).first
-    assert(after.step(action, actor: actor) == :ok, "#{id}: next occupant's action rejected") if action
+    # Scrabble is human-only, so its bot-action enumerator intentionally
+    # offers no move. Exercise a real human command on the inherited turn.
+    action ||= {'action' => 'pass'} if id == 'scrabble' && actor
+    if action
+      assert(after.step(action, actor: actor) == :ok, "#{id}: next occupant's action rejected")
+      moved += 1
+    else
+      assert(!actor && !env.active_actor, "#{id}: an actionable turn disappeared after the seat change")
+      replay_only << id
+    end
     again = game.replay(session, after.events, after.repository)
     assert(again.accepted_events == after.events && again.history.first(before.history.length).map(&:to_h) == before.history.map(&:to_h), "#{id}: continuation or historical names diverged")
   end
   checked << id
-  puts "#{id}: mid-game replacement/swap, historical messages and continuation OK"
+  advanced += moved
+  puts "#{id}: replay and historical messages OK; #{moved}/#{variants.size} rosters made a subsequent model move"
 end
 assert(checked.size >= 20, 'Too few actual game models tested')
-puts "Mid-game participant replay contracts: #{checked.size} games OK"
+puts "Mid-game replay: #{checked.size} games; #{advanced} rosters made a move; #{replay_only.size} replay-only (#{replay_only.uniq.join(', ')})"

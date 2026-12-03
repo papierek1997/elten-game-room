@@ -74,6 +74,10 @@ not a finished feature.
    Local navigation should remain usable unless that particular action really
    depends on a pending write. Preserve drafts on refusal and reconcile an
    uncertain write; neither silence nor a timeout proves success or failure.
+   For an account-bound view, check ownership again before presenting a
+   worker's result. Cover lists, open details and background playback even if
+   nobody presses another key. Use `GameRoomUI::Form#close_unless` on those
+   views; stop any separate presenter before it can emit an old account's data.
 4. Define what the player hears and where focus stays. Reuse one action for
    its button, default Enter action, shortcut and context menu; expose it only
    in the appropriate context. Announce a prompt once, a result when known,
