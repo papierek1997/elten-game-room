@@ -718,7 +718,7 @@ Nepřijatá pozvánka neznamená prohru.
 ### Ochrana skrytých karet
 
 V turnajích her 1000 mil, Piky, Bridž, Tisíc, 3-5-8, 99, Poker, War, Rummy,
-Makao, Biblios, Bouillabaisse, Scopa, Cribbage, Belote, Jass, Srdce a UNO
+Makao, Biblios, Bouillabaisse, Scopa, Cribbage, Belote, Jass, Srdce, Francouzský tarot a UNO
 rozdává server karty každému hráči soukromě.
 Totéž platí pro kameny Domina a Mexican Train, písmena Scrabblu a kameny
 Mahjongu. Ostatní hráči, diváci ani hostitel neobdrží vaši neodhalenou ruku

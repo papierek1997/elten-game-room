@@ -715,7 +715,7 @@ An unanswered invitation does not count as a defeat.
 ### Protecting hidden hands
 
 In tournament 1000 miles, Spades, Bridge, 1000 card game, 3-5-8, 99, Poker, War,
-Rummy, Makao, Biblios, Bouillabaisse, Scopa, Cribbage, Belote, Jass, Hearts
+Rummy, Makao, Biblios, Bouillabaisse, Scopa, Cribbage, Belote, Jass, Hearts, French Tarot
 and UNO, the server deals cards privately to each
 player. The same applies to Domino and Mexican Train tiles, Scrabble letters
 and Mahjong tiles. Other players, spectators and the host do not receive

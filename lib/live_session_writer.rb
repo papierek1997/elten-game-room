@@ -116,7 +116,8 @@ class GameRoomLiveSessionStore
       message_id ||= SecureRandom.uuid
       pending = GameRoomSessionContracts::PendingWrite.new(message_id: message_id, packet: packet, sender: endpoint.user.to_s,
         writing: false, random_request: random_request, pool_request: pool_request, write_guard: write_guard)
-      if packet['kind'] == 'room_activity' && packet.dig('data', 'activity_kind') == 'chat'
+      chat = packet['kind'] == 'room_activity' && packet.dig('data', 'activity_kind') == 'chat'
+      if chat
         # Re-entering an unchanged failed draft keeps its authenticated UUID.
         # A callback/recovery read may already have supplied the missing ACK.
         # Do not duplicate either the request or an unrelated packet's receipt.
@@ -128,6 +129,11 @@ class GameRoomLiveSessionStore
       retained = @mutex.synchronize do
         previous = @rooms[table_id]&.pending_move
         if previous
+          # A chat tied to the current visit/game has its own receipt. It may
+          # pass an ordinary in-flight move, but never claim its UUID or slot.
+          # Keep the existing barrier for uncertain writes and game boundaries.
+          next nil if chat && write_guard && !previous[:uncertain] && previous.message_id != message_id &&
+            previous.packet['kind'] == 'game_action'
           if packet['kind'] == 'game_boundary' && packet['data'].key?('tournament_presence') &&
               previous.message_id == message_id && previous.sender == pending.sender && previous.packet == packet
             next previous

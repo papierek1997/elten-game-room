@@ -87,6 +87,80 @@ buffer.complete(late_retry, success: true)
 h.broker.automatic_delivery = true
 h.broker.deliver
 
+# The current player can use table chat while their legal move is still
+# reaching the server. Another game move must not enter that single write slot.
+current = h.replay('Alice')
+actor = current.current_player
+seat_transport = h.transports.fetch(actor)
+seat_activity = TableActivityRepository.new(server_tables: Object.new, transport: seat_transport)
+native = h.view(actor)
+push = native.method(:stack_push)
+entered, release = Queue.new, Queue.new
+native.define_singleton_method(:stack_push) do |packet, **args|
+  if packet['kind'] == 'game_action'
+    entered << args.fetch(:message_id)
+    raise 'A native test move was never released' unless release.pop(timeout: 4)
+  end
+  push.call(packet, **args)
+end
+choice = h.game.legal_actions(current, actor).first
+sending = Thread.new { h.submit(actor, choice) }
+begin
+  move_id = entered.pop(timeout: 4)
+  assert(move_id, 'The native move did not reach the write boundary')
+  begin
+    h.submit(actor, choice)
+    raise 'A second game move displaced the first one'
+  rescue GameRoomNetworkErrors::PendingMove
+  end
+  message = 'chat while my piece is moving'
+  intent = {table: h.table, kind: 'chat', actor: actor, message: message, message_id: SecureRandom.uuid,
+    expected_session_id: h.session['__id'], expected_membership: seat_transport.membership_token(h.table['__id'])}
+  begin
+    h.as(actor) { seat_activity.append(**intent.merge(message_id: move_id)) }
+    raise 'A chat reused the unconfirmed game operation identity'
+  rescue GameRoomNetworkErrors::PendingMove
+  end
+  assert(h.as(actor) { seat_activity.append(**intent) }&.message == message, 'An independent chat was not sent')
+  assert(h.as(actor) { seat_activity.append(**intent) }&.message == message, 'Chat lost its own acknowledged identity')
+  assert(seat_transport.pending_move_error(h.table['__id']).is_a?(GameRoomNetworkErrors::PendingMove),
+    'Acknowledging independent chat cleared the pending game move')
+ensure
+  release << true
+  sending.value
+  native.singleton_class.send(:remove_method, :stack_push)
+end
+assert(h.replay(actor).accepted_events.size == current.accepted_events.size + 1, 'Chat acknowledged, removed or duplicated the pending move')
+assert(remote.entries_for(h.table).count { |row| row.kind == 'chat' && row.message == message } == 1, 'The same chat arrived twice')
+
+# A timeout is not the healthy in-flight case above. Even if the server did
+# accept the move, don't start another operation until its receipt is known.
+next_turn = h.replay(actor)
+next_actor = next_turn.current_player
+next_transport = h.transports.fetch(next_actor)
+next_activity = TableActivityRepository.new(server_tables: Object.new, transport: next_transport)
+h.broker.automatic_delivery = false
+begin
+  h.view(next_actor).fail_next_push = :after
+  begin
+    h.submit(next_actor, h.game.legal_actions(next_turn, next_actor).first)
+    raise 'A dropped move acknowledgement was reported as confirmed'
+  rescue EltenAPI::LiveSessions::TimeoutError
+  end
+  before_chat = h.core.entries.size
+  begin
+    h.as(next_actor) { next_activity.append(**intent.merge(actor: next_actor, message_id: SecureRandom.uuid,
+      expected_membership: next_transport.membership_token(h.table['__id']))) }
+    raise 'Chat was admitted despite an uncertain game move'
+  rescue GameRoomNetworkErrors::PendingMove
+  end
+  assert(h.core.entries.size == before_chat, 'Chat reached the server before the game move was reconciled')
+  assert(h.as(next_actor) { next_transport.reconcile(h.table['__id']) }, 'The uncertain game write could not be reconciled')
+ensure
+  h.broker.automatic_delivery = true
+  h.broker.deliver
+end
+
 # Each context boundary independently invalidates the waiting slot without
 # pretending that its unsubmitted editor contents were sent successfully.
 changes = [

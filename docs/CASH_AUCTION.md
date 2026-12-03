@@ -221,12 +221,10 @@ Questions use the shared read-only prompt and single-choice ABCD list. Down
 enters the list, arrows select and Enter submits for the auction winner.
 Other participants and spectators see the same question without submission
 authority. V3 chest opening needs no control or player action; historical
-manual openings keep their existing `CommandPanelSpec`. S reads scores
-outside the auction, including while answering; Shift+S reads them during
-the auction without taking the letter S from the bid editor. Readouts retain
-full participant names, balances and unopened chest counts. P reads the pool,
-T the pending decision, H each player’s current bid, D the viewer's points
-and Shift+D other players' points. During an auction, the turn readout explains
+manual openings keep their existing `CommandPanelSpec`. S reads each player's
+name, balance and unopened chest count, including from the numeric bid field.
+P reads the pool, T the pending decision and H each player's current bid.
+During an auction, the turn readout explains
 that all eligible participants may bid simultaneously.
 
 The game opts into concurrent session input only within the same game,
