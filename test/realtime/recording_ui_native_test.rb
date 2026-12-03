@@ -39,7 +39,9 @@ class ReplayNativeDriver
 end
 
 program=Object.new
-program.define_singleton_method(:recording_library) {nil}
+account='Alice'
+library=GameRoomRecordings::Library.new(program,account:account,current_account:-> { account })
+program.define_singleton_method(:recording_library) {library}
 ui=GameRoomRecordings::UI.new(program)
 driver=ReplayNativeDriver.new
 $native_tutorial_driver=driver
@@ -97,7 +99,13 @@ assert(!player.playing,'A letter in the perspective list changed playback')
 driver.frame(form)
 driver.frame(form,[0x27])
 assert(player.position==0,'An arrow outside the player field changed playback position')
+form.instance_variable_set(:@wait,true)
+account='Bob'
+driver.frame(form)
+assert(!form.instance_variable_get(:@wait),'An account switch kept the player open without a keypress')
+account='Alice'
 player.close
+ui=GameRoomRecordings::UI.new(program)
 
 # Use the real strict EditBox constructor, not a fixture accepting two
 # positional arguments. All text/history paths use this same dialog.
@@ -122,4 +130,44 @@ begin
 ensure
   GameRoomUI::Form.define_method(:wait,original)
 end
-puts 'PASS native replay UI: playfield, unmodified context shortcuts, focus isolation, dynamic help, score/serve/perspective and strict Unicode history text dialogs'
+
+# The regular form can be covered: its presenter still owns a timer there.
+# Use a silent event sink and a known elapsed interval, not a sleep or audio device.
+events=[]
+program.define_singleton_method(:recording_audio) { |_,clock:| RecordingTest::Audio.new(events,clock) }
+old_thread,old_controls=$currentthread,$lastactivecontrols
+begin
+  $currentthread=Thread.current
+  ['aLIce','Bob'].each do |next_account|
+    account='Alice'
+    replay_ui=GameRoomRecordings::UI.new(program)
+    build_form=replay_ui.method(:player_form)
+    replay_ui.define_singleton_method(:player_form) do |engine|
+      f=build_form.call(engine)
+      f.define_singleton_method(:wait) do
+        driver.sample([])
+        fields.first.press
+        assert(engine.playing,'The real player never started')
+        engine.instance_variable_set(:@anchor,Process.clock_gettime(Process::CLOCK_MONOTONIC)-1.5)
+        events.clear
+        $lastactivecontrols=[Object.new]
+        account=next_account
+        bridge=EltenAPI::UI.instance_variable_get(:@game_room_presenters).last
+        assert(bridge.covered?,'The trial did not cover the player')
+        bridge.tick
+        heard=events.map(&:first)
+        if next_account=='Bob'
+          assert(heard==[:close] && !engine.playing,'A covered player emitted audio from the previous account')
+          assert(instance_variable_get(:@game_room_background_timers).first.starttime.nil?,'The covered stale player kept its timer running')
+        else
+          assert(heard.include?(:goal) && heard.include?(:point) && engine.playing,'Changing only letter case interrupted playback')
+        end
+      end
+      f
+    end
+    replay_ui.play(RecordingTest.document)
+  end
+ensure
+  $currentthread,$lastactivecontrols=old_thread,old_controls
+end
+puts 'PASS native replay UI: playfield, context keys, focus, Unicode text and account-bound foreground/background playback'

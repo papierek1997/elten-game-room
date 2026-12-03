@@ -100,9 +100,10 @@ module GameRoomRecordings
     end
 
     def show_saved_games
-      loop do
+      library=recording_library
+      while library.current?
         choice=select_saved_game_item([_("Histories and replays"),_("Games to resume")],_("Saved games"))
-        return if choice.nil?
+        return if choice.nil? || !library.current?
         choice.zero? ? show_recording_library : show_resumable_games
       end
     end
@@ -111,24 +112,28 @@ module GameRoomRecordings
       UI.new(self).library
     end
 
-    def recording_task(title,&operation)
-      run_network_task(title,ui: :none,&operation)
+    def recording_task(title,library:)
+      return unless library.current?
+      result = run_network_task(title,ui: :none) do
+        library.check!
+        yield
+      end
+      result if library.current?
     rescue Library::AccountChanged
       nil # The former account's operation is not a notification for the new user.
     rescue UserMessage=>error
-      alert(GameRoomContent.utf8(error.message))
+      alert(GameRoomContent.utf8(error.message)) if library.current?
       nil
     rescue Invalid,Unavailable,JSON::ParserError,IOError,SystemCallError,EncodingError => error
       Log.warning("Power Games recording operation failed: #{error.class}: #{error.message}") if defined?(Log)
-      alert(_("The history or replay could not be opened or saved. The existing files have not been removed."))
+      alert(_("The history or replay could not be opened or saved. The existing files have not been removed.")) if library.current?
       nil
     end
 
     def save_to_recording_library(library, title)
       # Bind the directory to the person who pressed Save, before a worker can
       # start under a different login. An already committed file stays theirs.
-      saved = recording_task(title) { library.check!; yield }
-      saved && library.current?
+      recording_task(title, library: library) { yield }
     end
 
     def recording_audio(metadata,clock:)

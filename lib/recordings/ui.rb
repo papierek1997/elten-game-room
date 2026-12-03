@@ -30,9 +30,10 @@ module GameRoomRecordings
       @program=program
       @library=program.recording_library
       @delivery=delivery
+      @visit_active=true
     end
     def text(value); GameRoomContent.utf8(value); end
-    def task(title,&operation); @program.recording_task(text(title),&operation); end
+    def task(title,&operation); @program.recording_task(text(title),library: @library,&operation); end
 
     def library
       selected=nil
@@ -47,7 +48,7 @@ module GameRoomRecordings
         end
         action,index=select(_('Histories and replays'),rows.map { |row| label(row) },actions:actions,index:index,
           empty:_('No saved histories or replays. Use Ctrl+I to import a file.'))
-        return if action==:back
+        return if action==:back || !current_visit?
         row=rows[index]
         selected=row && row['filename']
         case action
@@ -111,10 +112,10 @@ module GameRoomRecordings
       action,index=select(_('Recording messages'),rows.map { |ref|
         text(_('%{sender}; %{name}; %{date}')) % {sender:ref['sender'],name:ref['description'],date:Time.at(ref['date']).strftime('%Y-%m-%d %H:%M')}
       })
-      return unless action==:open
+      return unless action==:open && current_visit?
       ref=rows[index]
       choice,option=select(ref['description'],[_('Play or view'),_('Add to library')])
-      return unless choice==:open
+      return unless choice==:open && current_visit?
       packet=task(_('Downloading recording')) { delivery.receive(ref) }
       return unless packet
       if option.zero?
@@ -131,6 +132,7 @@ module GameRoomRecordings
     end
 
     def play(value)
+      return unless current_visit?
       progress=nil
       output=GameRoomSoundOutput.new(@program,audio_game:true,covered:-> { progress&.covered? })
       player=Player.new(value,renderer:->(clock) {
@@ -140,7 +142,18 @@ module GameRoomRecordings
       })
       form=player_form(player)
       progress=GameRoomRealtime::Progress.new(program:@program,clock:-> { Process.clock_gettime(Process::CLOCK_MONOTONIC) },
-        key:[:recording,value['metadata']['id']]) { |_background| output.tick;player.tick }
+        key:[:recording,value['metadata']['id']]) do |_background|
+        if current_visit?
+          output.tick
+          player.tick
+        else
+          # A covered player still has a presentation clock. Close the renderer
+          # directly; pause would first deliver all of the old account's due cues.
+          progress.timer.stop
+          player.close
+          output.close
+        end
+      end
       progress.attach(form)
       form.wait
     ensure
@@ -151,6 +164,10 @@ module GameRoomRecordings
 
     private
 
+    def current_visit?
+      @visit_active &&= @library.current?
+    end
+
     def player_form(player)
       controls=Controls.new(player,position_text:method(:position_text),speaker:->(message) {speak(text(message))})
       field=Button.new(text(_('Replay player')))
@@ -160,6 +177,7 @@ module GameRoomRecordings
       speed=ListBox.new(Player::SPEEDS.map { |rate| "#{rate}×" },header:text(_('Playback speed')),index:Player::SPEEDS.index(1.0),quiet:true)
       close=Button.new(text(_('Close')))
       form=PlayerForm.new([field,perspective,speed,close],program:@program,quiet:true)
+      form.close_unless { current_visit? }
       form.cancel_button=close
       form.refresh_perspectives=-> do
         current=controls.information.perspectives
@@ -171,6 +189,7 @@ module GameRoomRecordings
         perspective.index=index unless perspective.index==index
       end
       activate=->(action) do
+        next unless current_visit?
         EltenAPI::KeyboardState.clear_current_frame if defined?(EltenAPI::KeyboardState)
         controls.perform(action)
         form.refresh_perspectives.call
@@ -198,8 +217,8 @@ module GameRoomRecordings
       field.game_room_context_help_provider=-> do
         controls.operations.map { |_,label,key| GameRoomContextHelp.shortcut_tip(text(controls.key_label(key)),text(label)) }
       end
-      perspective.on(:move) { player.seat=perspectives[perspective.index][0] }
-      speed.on(:move) { player.speed=Player::SPEEDS[speed.index] }
+      perspective.on(:move) { player.seat=perspectives[perspective.index][0] if current_visit? }
+      speed.on(:move) { player.speed=Player::SPEEDS[speed.index] if current_visit? }
       close.on(:press) { form.resume }
       form
     end
@@ -231,6 +250,7 @@ module GameRoomRecordings
       field=GameRoomUI::HelpText.new(text(title),type:EditBox::Flags::MultiLine|EditBox::Flags::ReadOnly,text:text(value))
       close=Button.new(text(_('Close')))
       form=GameRoomUI::Form.new([field,close],program:@program,quiet:true)
+      form.close_unless { current_visit? }
       form.accept_button=form.cancel_button=close
       close.on(:press) { form.resume }
       form.wait
@@ -242,10 +262,11 @@ module GameRoomRecordings
       open=Button.new(text(_('Open')))
       close=Button.new(text(_('Back')))
       form=GameRoomUI::Form.new([list,open,close],program:@program,quiet:true)
+      form.close_unless { current_visit? }
       form.accept_button,form.cancel_button=open,close
       form.hide(open);form.hide(close)
       result=:back
-      finish=->(action) {result=action;form.resume}
+      finish=->(action) {result=action if current_visit?;form.resume}
       open.on(:press) { finish.call(:open) unless labels.empty? }
       close.on(:press) {form.resume}
       list.bind_context { |menu| actions.each { |action,label,key| menu.option(text(label),nil,key) {finish.call(action)} } }

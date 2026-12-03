@@ -1177,7 +1177,7 @@ class EltenGameRoom < Program
 
   def show_room_activity
     return unless server_feature_available?(:room_activity)
-    valid = statistics_reader_scope
+    valid = GameRoomUI::StatisticsForm.reader_scope(self)
     GameRoomPresenceScreen.new(program: self, valid: valid,
       reader: ->(token) { read_room_activity(token, valid) },
       unavailable: -> { server_feature_unavailable_message(:room_activity) }).run
@@ -1204,18 +1204,11 @@ class EltenGameRoom < Program
     GameRoomStatisticsScreen.new(
       program: self,
       registry: GAME_REGISTRY,
-      valid: statistics_reader_scope,
+      valid: GameRoomUI::StatisticsForm.reader_scope(self),
       unavailable: -> { server_feature_unavailable_message(:statistics) },
       reader: ->(period, token) { service&.store&.report(period, cancellation_token: token, reuse_snapshot: true) if self.class.analytics_enabled? },
       years_reader: ->(token) { service&.store&.years(today: GameRoomStatistics::Periods.today, cancellation_token: token) if self.class.analytics_enabled? }
     ).run
-  end
-
-  def statistics_reader_scope
-    runtime = self.class.app_runtime if self.class.respond_to?(:app_runtime)
-    user, login = Session.name.to_s.downcase.freeze, Session.token.to_s.dup.freeze
-    -> { !user.empty? && user == Session.name.to_s.downcase && login == Session.token.to_s &&
-      (!runtime || self.class.app_runtime.equal?(runtime)) }
   end
 
   def game_join_allowed?(table)

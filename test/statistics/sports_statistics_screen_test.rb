@@ -9,6 +9,8 @@ GameRoomLocalization.boot(host_language: 'en', settings: {'interface_language'=>
 module Session
   def self.name; @sports_user || 'Alice'; end
   def self.sports_user=(value); @sports_user=value; end
+  def self.token; @sports_login || 'initial-test-login'; end
+  def self.sports_login=(value); @sports_login=value; end
 end
 module GameRoomClock
   def self.synchronize; true; end
@@ -211,6 +213,27 @@ begin
   assert(token.cancelled?, 'Closing statistics did not cancel the pending request')
   Session.sports_user = 'Alice'
 
+  # A fresh login with the same spelling is not the previous report's session.
+  # Drive the ordinary Single -> report loop, not just the nested report.
+  screen = build_screen.call
+  mode_menus = 0
+  screen.define_singleton_method(:choose) do |*_, **_options|
+    mode_menus += 1
+    mode_menus == 1 ? 0 : nil
+  end
+  Form.driver = lambda do |form|
+    form.instance_variable_set(:@wait, true)
+    token = Timeout.timeout(5) { entered.pop }
+    Session.sports_login = 'replacement-test-login'
+    sports_frame(form)
+    assert(!form.instance_variable_get(:@wait), 'A report stayed open across a new login to the same account')
+    assert(form.fields.first.text == 'Loading statistics', 'A previous login presented a completed report')
+    gate << true
+  end
+  Programs.with_runtime(runtime) { screen.run }
+  assert(token.cancelled? && mode_menus == 1, 'Closing a stale report reopened the old mode selector')
+  Session.sports_login = nil
+
   # The same host-mode predicate also invalidates a captured player-statistics
   # view. Its pending normal-mode read is cancelled, not shown as a send error.
   screen = build_screen.call
@@ -264,6 +287,7 @@ begin
 ensure
   $developer_mode = original_developer_mode
   Session.sports_user = 'Alice'
+  Session.sports_login = nil
   gate << true if gate
   screen.close
   runtime.close
