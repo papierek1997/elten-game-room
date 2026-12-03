@@ -8,7 +8,7 @@ class GameRoomStatisticsMenu
 
   def initialize(program:, registry:, general:)
     @program, @registry, @general = program, registry, general
-    @user = Session.name.to_s.dup.freeze
+    @valid = GameRoomUI::StatisticsForm.reader_scope(program)
   end
 
   def run
@@ -16,12 +16,13 @@ class GameRoomStatisticsMenu
     labels = [_('General')] + games.map(&:name)
     choices = ListBox.new(labels.map { |label| text(label) }, header: text(_('Statistics')), quiet: true)
     open_button, back = Button.new(text(_('Open'))), Button.new(text(_('Back')))
-    form = GameRoomUI::Form.new([choices, open_button, back], program: @program, quiet: true)
+    form = GameRoomUI::StatisticsForm.new([choices, open_button, back], program: @program, quiet: true)
+    form.close_unless(&@valid)
     form.accept_button, form.cancel_button = open_button, back
     form.hide(open_button)
     form.hide(back)
     open_button.on(:press) do
-      unless GameRoomParticipants.same?(@user, Session.name)
+      unless @valid.call
         form.resume
         next
       end
@@ -95,6 +96,7 @@ class GameRoomStatisticsScreen
   private
 
   def show_details
+    return unless @valid.call
     row = @games[@table.index]
     return unless row
     modes = row.fetch(:data).fetch("modes")
@@ -108,6 +110,7 @@ class GameRoomStatisticsScreen
       type: EditBox::Flags::ReadOnly | EditBox::Flags::MultiLine, text: lines.join("\n"), quiet: true)
     back = Button.new(text(_("Back")))
     form = GameRoomUI::Form.new([content, back], program: @program, quiet: true)
+    form.close_unless(&@valid)
     form.cancel_button = back
     back.on(:press) { form.resume }
     form.wait

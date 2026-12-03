@@ -15,6 +15,10 @@ The main options context menu also offers Current room activity, available throu
 
 Both screens use native read-only controls and deliberate Refresh. Room activity opens before the counts arrive. While a read is pending, Refresh does not start another read, and Back closes the screen without waiting. Results from a closed screen or a previous login are discarded. Failed reads display unavailable, not invented zero counts. The historical screen distinguishes dates before collection and partial coverage.
 
+The Statistics menu and its read-only details belong to the login that opened
+them. Signing in again, even to the same account, closes the old visit instead
+of presenting a late report or reopening the previous selector.
+
 ## Historical metrics
 
 - Visitors are distinct authenticated accounts that deliberately entered Game Room through its main entry, active widget, widget action, or a relevant notification. Background loading and list refresh do not record visits.

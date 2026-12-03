@@ -10,7 +10,7 @@ module GameRoomSportsRankings
     def initialize(program:, game:, service:, today: -> { GameRoomStatistics::Periods.today }, unavailable: -> { nil })
       @program, @game, @service, @today = program, game, service, today
       @user = Session.name.to_s.dup.freeze
-      @runtime = program.class.app_runtime if program.class.respond_to?(:app_runtime)
+      @scope = GameRoomUI::StatisticsForm.reader_scope(program)
       @closed = false
       @unavailable = unavailable
     end
@@ -22,7 +22,7 @@ module GameRoomSportsRankings
       end
       index = 0
       @player = @user
-      loop do
+      while current?
         selected = choose([_('Single'), _('Doubles')], header: @game.name, index: index)
         break if selected.nil?
         index, @mode = selected, selected.zero? ? 'singles' : 'doubles'
@@ -39,8 +39,7 @@ module GameRoomSportsRankings
     private
 
     def current?
-      !@closed && @program.class.analytics_enabled? && GameRoomParticipants.same?(@user, Session.name) &&
-        (!@runtime || @program.class.app_runtime.equal?(@runtime))
+      !@closed && @program.class.analytics_enabled? && @scope.call
     end
 
     def text(value); GameRoomContent.utf8(value); end
@@ -48,7 +47,8 @@ module GameRoomSportsRankings
     def choose(options, header:, index: 0)
       list = ListBox.new(options.map { |option| text(option) }, header: text(header), index: index, quiet: true)
       open_button, back = Button.new(text(_('Open'))), Button.new(text(_('Back')))
-      form = GameRoomUI::Form.new([list, open_button, back], program: @program, quiet: true)
+      form = GameRoomUI::StatisticsForm.new([list, open_button, back], program: @program, quiet: true)
+      form.close_unless { current? }
       form.accept_button, form.cancel_button = open_button, back
       form.hide(open_button)
       form.hide(back)
@@ -83,7 +83,7 @@ module GameRoomSportsRankings
       @form.hide(head_to_head)
       back.on(:press) { @form.resume }
       head_to_head.on(:press) do
-        next unless @form.fields[@form.index].equal?(opponents) && @opponents[opponents.index]
+        next unless current? && @form.fields[@form.index].equal?(opponents) && @opponents[opponents.index]
         show_head_to_head(@opponents.fetch(opponents.index))
       end
       choose_player.on(:press) do
@@ -232,7 +232,8 @@ module GameRoomSportsRankings
       header = text(_('%{player} against %{opponent}')) % {player: text(@player), opponent: entry_name(entry)}
       field = EditBox.new(header, type: EditBox::Flags::ReadOnly | EditBox::Flags::MultiLine, text: lines.join("\n"), quiet: true)
       back = Button.new(text(_('Back')))
-      form = GameRoomUI::Form.new([field, back], program: @program, quiet: true)
+      form = GameRoomUI::StatisticsForm.new([field, back], program: @program, quiet: true)
+      form.close_unless { current? }
       form.cancel_button = back
       back.on(:press) { form.resume }
       form.wait

@@ -73,7 +73,9 @@ Native background tasks keep reads and Refresh off the UI thread. Each read
 rechecks the schema. Snapshots are bounded by a highest server ID; data and
 canonical-group pagination continue after short nonempty pages. Manual Refresh
 and every attempted write invalidate the 15-second/4096-match report cache.
-Closing or changing accounts discards pending UI results without waiting on I/O.
+Closing, changing accounts, signing in again or reloading the application
+discards pending UI results without waiting on I/O. The previous mode selector
+and any open head-to-head view close with that visit.
 While a request is pending, only the latest period/player selection is retained;
 an older response must not replace it or move focus.
 

@@ -39,4 +39,30 @@ game = GameRoomGames::AxelPong.new
     raise 'A different account received a save confirmation or error' unless (change == :unchanged ? result && alerts.one? : !result && alerts.empty?)
   end
 end
-puts 'PASS replay and text history saves preserve account before work and before confirmation'
+
+# The file was read while Alice still owned the view; the native task may
+# pump the host loop before returning those rows to the caller.
+Dir.mktmpdir('recording-list-account') do |dir|
+  [:unchanged, :after_read].each do |change|
+    account = 'Alice'
+    app = EltenGameRoom.allocate
+    library = GameRoomRecordings::Library.new(RecordingTest::Program.new(dir), account: account, current_account: -> { account })
+    library.save_text(['Private history'], game_name: 'Scopa') if library.list.empty?
+    app.define_singleton_method(:recording_library) { library }
+    app.define_singleton_method(:run_network_task) do |*_, **_, &read|
+      result = Thread.new(&read).value
+      account = 'Bob' if change == :after_read
+      result
+    end
+    ui = GameRoomRecordings::UI.new(app)
+    visible = []
+    ui.define_singleton_method(:select) { |_title, rows, **_| visible.concat(rows); [:back, 0] }
+    ui.library
+    if change == :unchanged
+      raise 'The owner could not see their own recording' unless visible.one? && visible.first.include?('Scopa')
+    else
+      raise 'Another account saw the previous library after a completed read' unless visible.empty?
+    end
+  end
+end
+puts 'PASS replay and text history saves and library results stay with the initiating account'
