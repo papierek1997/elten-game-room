@@ -2376,7 +2376,7 @@ class EltenGameRoom < Program
       end
     end
     if game && game.private_table_required?(game.options_from_json(row["game_options"]))
-      state = load_room_state(row, title: _("Updating table"))
+      state ||= load_room_state(row, title: _("Updating table"))
       replay = state.respond_to?(:replay) ? state.replay : nil
       question = game.leave_confirmation(replay, Session.name, own_table: own_table) || question
     end
@@ -3380,9 +3380,7 @@ class EltenGameRoom < Program
     normalized = GameRoomPreferences.normalize(updated, GAME_REGISTRY.ids)
     begin
       update_game_room_settings do |state|
-        state.delete("display_name")
-        normalized.each { |key, value| state[key] = value }
-        state
+        GameRoomPreferences.apply_form_edits!(state, settings, normalized, GAME_REGISTRY.ids)
       end
     rescue IOError, SystemCallError
       message = _("Local settings could not be saved.")
@@ -3393,7 +3391,7 @@ class EltenGameRoom < Program
     @game_room_settings = nil
     @pong_preferences = nil
     background_music.update(retry_failed: true)
-    self.class.contacts_settings_changed(normalized)
+    self.class.contacts_settings_changed(self.class.normalized_settings)
     Programs::Extensions.refresh_ui if defined?(Programs::Extensions) && Programs::Extensions.respond_to?(:refresh_ui)
     language_changed = GameRoomLocalization.normalize_settings(settings) != GameRoomLocalization.normalize_settings(normalized)
     if subscriptions == :failed

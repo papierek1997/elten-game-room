@@ -120,11 +120,10 @@ existing creator-text protection and source restrictions intact.
 - Keep training/experiments outside the runtime, in `tools/`. Tests share
   helpers from `test/support/`, not scenarios from other `*_test.rb` files.
 - Host tests use a single `ELTEN_HOST_SOURCE`. A missing dependency, skip or
-  timeout is not a success. After the first full run, the user requested
-  testing only changed cases from then on (25 September). Do not rerun the
-  entire runner now. For the subsequent fourteen points, the user approved
-  live-client trials and loading code into memory, not installation, a new
-  package or publication. Do not extend that permission to other operations.
+  timeout is not a success. Test the changed behavior and its dependencies;
+  run the full suite only when authorized for that task. The September audit
+  authorized live trials and in-memory loading, not installation, packaging
+  or publication. A historical authorization does not extend to later work.
 - Historical quiz applicators were removed along with the one-off audits.
   Do not restore them as compatibility wrappers. Do not repeat question
   filtering or change audio/databases as part of code cleanup.
@@ -844,8 +843,8 @@ and `docs/PRIVATE_STATE.md`:
   Keep a regression for the reported presentation defect and clearly separate
   captured speech from actual listening or live-account verification.
 - Before a pull request, run the affected tests and their relevant dependencies
-  with `ruby test/run.rb <selected paths>`; follow the current scope restriction
-  above. Do not invoke the full runner without authorization. Include the
+  with `ruby test/run.rb <selected paths>`. Do not invoke the full runner
+  without authorization. Include the
   relevant common checks from [TESTING.md](docs/TESTING.md#select-checks-from-the-change).
 - Transport changes require `live_sessions_*`, `test/transport/transport_test.rb`,
   `test/transport/game_sync_test.rb` and a multi-client scenario.
