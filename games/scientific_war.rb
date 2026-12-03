@@ -11,6 +11,7 @@ require_relative "../lib/game_room_localization"
 module GameRoomGames
   using GameRoomLocalization::Translations
   class ScientificWar < CardGame
+    prepend TrickTaking
     CARD_HAND_ORDER = CardHandOrder.new(default_sort: 'number', sort_modes: %w[number], suits: CARD_SUITS, ranks: CARD_RANKS)
     def player_spatial_audio?; true; end
     include HiddenSubmissions::Cleanup
@@ -895,6 +896,22 @@ module GameRoomGames
 
     def plays_text(plays)
       plays.map { |player, card| _("%{player}: %{card}") % { player: participant_name(player), card: playing_card_label(card) } }.join("; ")
+    end
+
+    def trick_from_public_reveals(replay, result = nil)
+      # Commitments and partial reveals are never a spectator readout.
+      result ||= replay.history.reverse_each.find { |entry| %i[take joker_win war forced_war].include?(entry.kind) }
+      return unless result
+      plays, trick = [], nil
+      replay.accepted_events.reverse_each do |event|
+        next if trick_event_id(event) > result.event_id.to_i
+        next unless %w[reveal spy_play].include?(event['action'])
+        number, *rest = event.fetch('value').split(':')
+        break if trick && number != trick
+        trick = number
+        plays << rest.last
+      end
+      [plays.reverse, result.actor.to_s.empty? ? nil : result.actor]
     end
 
     def names(players)

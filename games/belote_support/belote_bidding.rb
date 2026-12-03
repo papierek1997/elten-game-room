@@ -129,7 +129,8 @@ module GameRoomGames
 
       if coinchee?(state)
         name = GameRoomContent.utf8(participant_name(state[:current_player]))
-        add_history(history, event, repository, :bid, "#{name}: #{bid_label(choice)}.")
+        message = choice == :pass ? _('%{player} passes.') % {player: name} : "#{name}: #{bid_label(choice)}."
+        add_history(history, event, repository, :bid, message, actor: actor)
         apply_coinchee_bid(state, choice)
         add_history(history, event, repository, :contract, round_information_text(state)) if state[:phase] == :playing
         return true

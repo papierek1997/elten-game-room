@@ -115,6 +115,14 @@
       },
       "paragraphs": [
         {
+          "en": "Ctrl+L: read the cards from the last trick and who took it.",
+          "pl": "Ctrl+L: odczytaj karty z ostatniej lewy i kto ją wziął."
+        },
+        {
+          "en": "Ctrl+P: switch between card names alone and full play announcements.",
+          "pl": "Ctrl+P: przełącz między samymi nazwami kart a pełnymi komunikatami o zagraniach."
+        },
+        {
           "en": "Enter: play the selected card.",
           "pl": "Enter: zagraj wybraną kartę."
         },

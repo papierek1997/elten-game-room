@@ -135,6 +135,9 @@
       },
       "paragraphs": [
         {
+          "en": "The teams take turns around the table: one player from each team bids or plays before the next teammate."
+        },
+        {
           "en": "Partners share a target and score, while bidding individually and playing their own hands."
         },
         {
@@ -178,6 +181,12 @@
       },
       "paragraphs": [
         {
+          "en": "Ctrl+L: read the cards from the last trick and who took it."
+        },
+        {
+          "en": "Ctrl+P: switch between card names alone and full play announcements."
+        },
+        {
           "en": "Arrows: browse cards."
         },
         {
@@ -202,7 +211,7 @@
           "en": "I: read your progress."
         },
         {
-          "en": "V: read everyone's tricks and bids."
+          "en": "V: read tricks and bids for each team or, in individual play, each player."
         },
         {
           "en": "S: read scores."

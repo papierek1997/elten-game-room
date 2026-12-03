@@ -135,6 +135,9 @@
       },
       "paragraphs": [
         {
+          "es": "Los equipos se alternan tanto al pujar como al jugar: antes de que le toque a tu compañero, juega una persona de cada uno de los demás equipos."
+        },
+        {
           "es": "Los compañeros trabajan para un resultado común. Cada uno declara y juega sus cartas, pero pueden ayudarse a reunir las bazas prometidas."
         },
         {
@@ -178,6 +181,12 @@
       },
       "paragraphs": [
         {
+          "es": "Ctrl+L: escucha las cartas de la última baza y quién se la llevó."
+        },
+        {
+          "es": "Ctrl+P: alterna entre oír solo los nombres de las cartas y oír la jugada completa."
+        },
+        {
           "es": "Flechas: recorrer las cartas."
         },
         {
@@ -202,7 +211,7 @@
           "es": "I: consultar tu progreso en la mano."
         },
         {
-          "es": "V: consultar bazas y declaraciones de todos."
+          "es": "V: escucha las bazas y las declaraciones de cada equipo o, en una partida individual, de cada jugador."
         },
         {
           "es": "S: consultar los resultados."

@@ -283,6 +283,15 @@
       },
       "paragraphs": [
         {
+          "es": "Ctrl+L: escucha las cartas de la última baza y quién se la llevó."
+        },
+        {
+          "es": "Ctrl+P: alterna entre oír solo los nombres de las cartas y oír la jugada completa."
+        },
+        {
+          "es": "P: pasa en la subasta."
+        },
+        {
           "es": "Flechas: elegir oferta, carta para entregar o carta para jugar."
         },
         {

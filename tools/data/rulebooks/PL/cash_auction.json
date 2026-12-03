@@ -76,6 +76,9 @@
       },
       "paragraphs": [
         {
+          "pl": "Najpierw wypłacana jest wygrana. Jeśli po rozliczeniu nie masz już punktów albo nie stać cię na wpisowe do następnej licytacji, odpadasz od razu."
+        },
+        {
           "pl": "Po licytacji wszyscy mogą przeczytać pytanie i odpowiedzi A–D, ale odpowiedzieć może tylko zwycięzca licytacji. Pytanie jest polem tekstowym do odczytu. Strzałką w dół przejdź do listy odpowiedzi, wybierz strzałkami i zatwierdź Enterem. Nie ma limitu czasu na odpowiedź."
         },
         {
@@ -146,6 +149,9 @@
         "pl": "Sterowanie"
       },
       "paragraphs": [
+        {
+          "pl": "Ctrl+B: oznacz bieżące pytanie do zgłoszenia. Ctrl+Shift+B oznacza poprzednie. Problem opiszesz po wyjściu ze stołu."
+        },
         {
           "pl": "Enter w polu kwoty: wyślij wpisaną ofertę."
         },

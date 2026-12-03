@@ -3388,6 +3388,14 @@ class EltenGameRoom < Program
     :keep_focus # No dialog was opened: refocusing would cut off the state announcement.
   end
 
+  def toggle_compact_trick_speech
+    enabled = !game_room_settings['compact_trick_speech']
+    if save_personal_game_settings { |settings| settings['compact_trick_speech'] = enabled }
+      speak(enabled ? _('Short card announcements on.') : _('Short card announcements off.'))
+    end
+    :keep_focus
+  end
+
   def show_typing_settings
     client = game_definition('mania_pisania').build_client(self, **game_local_services)
     client.show_settings

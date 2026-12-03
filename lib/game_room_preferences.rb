@@ -32,6 +32,7 @@ module GameRoomPreferences
       "background_turn_sound" => true,
       "background_game_sounds" => "never",
       "scrabble_draft_speech" => false,
+      "compact_trick_speech" => false,
       "announce_lobby_changes" => true,
       "announce_table_created" => true,
       "announce_player_joined" => true,
@@ -97,6 +98,7 @@ module GameRoomPreferences
     result["invitation_blacklist"] = invitation_blacklist(result["invitation_blacklist"])
     result["background_game_sounds"] = %w[all audio never].include?(source["background_game_sounds"]) ? source["background_game_sounds"] : "never"
     result["scrabble_draft_speech"] = source["scrabble_draft_speech"] == true
+    result["compact_trick_speech"] = source["compact_trick_speech"] == true
     %w[widget_contacts_only table_watch_contacts_only].each { |key| result[key] = source[key] == true }
     %w[
       background_table_speech

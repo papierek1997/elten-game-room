@@ -63,7 +63,7 @@
           "es": "Tres pasos seguidos después de una apuesta cierran la subasta. La última apuesta es el contrato. Si los cuatro jugadores pasan desde el principio, el reparto termina sin puntos y reparte el siguiente jugador."
         },
         {
-          "es": "L lee toda la subasta; Ctrl+L permite consultar sus declaraciones una a una."
+          "es": "L lee toda la subasta; Shift+L permite consultar sus declaraciones una a una."
         }
       ]
     },
@@ -242,6 +242,12 @@
       },
       "paragraphs": [
         {
+          "es": "Ctrl+L: escucha las cartas de la última baza y quién se la llevó."
+        },
+        {
+          "es": "Ctrl+P: alterna entre oír solo los nombres de las cartas y oír la jugada completa."
+        },
+        {
           "es": "Flechas: recorrer cartas o declaraciones."
         },
         {
@@ -254,7 +260,7 @@
           "es": "L: leer la subasta."
         },
         {
-          "es": "Ctrl+L: consultar la subasta."
+          "es": "Shift+L: consultar la subasta."
         },
         {
           "es": "H: leer tu mano y puntos de honor."

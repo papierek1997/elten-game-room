@@ -5,6 +5,9 @@
       "id": "play",
       "paragraphs": [
         {
+          "en": "Everyone chooses their three cards at the same time. You do not have to wait for another player to finish."
+        },
+        {
           "en": "Four people play individually with a 52-card deck. Everyone receives thirteen cards. Avoid winning hearts and the queen of spades: every heart is one penalty point and that queen is thirteen. Other cards score nothing. Aces are highest, then kings, queens and so on down to twos. There are no trumps."
         },
         {
@@ -32,6 +35,12 @@
     {
       "id": "controls",
       "paragraphs": [
+        {
+          "en": "Ctrl+L: read the cards from the last trick and who took it."
+        },
+        {
+          "en": "Ctrl+P: switch between card names alone and full play announcements."
+        },
         {
           "en": "Arrows: browse cards or menu choices."
         },

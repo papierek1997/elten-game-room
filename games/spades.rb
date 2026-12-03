@@ -13,6 +13,7 @@ GameRoomServerRandom.register('spades', ['deal'])
 module GameRoomGames
   using GameRoomLocalization::Translations
   class Spades < Base
+    prepend TrickTaking
     include AccountCardReplay
     def round_pause_seconds(_replay); GameRoomRoundPause::SECONDS; end
     CARD_HAND_ORDER = PLAYROOM_HAND_ORDER
@@ -85,6 +86,10 @@ module GameRoomGames
         return @assignment.members_for(unit) if @assignment != nil
 
         @players.select { |player| player.to_s.casecmp(unit.to_s) == 0 }
+      end
+
+      def playing_order
+        @assignment ? @assignment.playing_order : @players.dup
       end
 
       def apply(bids:, tricks:, scores:)
@@ -182,6 +187,7 @@ module GameRoomGames
     def event_sound_cues(event:, before_replay:, after_replay:, history:, viewer:, random_variant:)
       action = event["action"].to_s
       return "shuffle" if action == "deal"
+      return "duck_memory_bell" if action == "bid" && history.to_a.any? { |entry| entry.kind == :bid && entry.value == 0 }
       return nil if action != "play"
 
       event["value"].to_s.end_with?("S") ? ["play", "draw2"] : "play"
@@ -307,7 +313,17 @@ module GameRoomGames
         end
         source["team_size"] = legacy == true ? 2 : 0 if legacy != nil
       end
-      super(source)
+      result = super(source)
+      result["alternating_team_order"] = true if source["alternating_team_order"] == true && result["team_size"].positive?
+      result
+    end
+
+    def table_creation_options(values = {})
+      super(values).tap { |options| options["alternating_team_order"] = true if options["team_size"].positive? }
+    end
+
+    def new_game_options(values)
+      table_creation_options(values)
     end
 
     def team_size(options, player_count:)
@@ -639,7 +655,7 @@ module GameRoomGames
 
     def initial_state(players, options, scoring = Scoring.new(players, options))
       units = scoring.unit_ids
-      {
+      state = {
         players: players,
         options: options,
         units: units,
@@ -656,6 +672,11 @@ module GameRoomGames
         current_player: nil,
         winner: nil
       }
+      if options["alternating_team_order"]
+        seats = scoring.playing_order
+        state[:seats] = seats unless seats == players
+      end
+      state
     end
 
     def apply_deal(state, event, actor, repository, history)
@@ -673,7 +694,8 @@ module GameRoomGames
         return false if dealer != expected_dealer
       end
 
-      hands = deal_hands(state[:players], dealer, seed)
+      seats = state.fetch(:seats, state[:players])
+      hands = deal_hands(seats, dealer, seed)
       return false if hands.values.map(&:length).uniq.length != 1
 
       state[:round] = round
@@ -685,13 +707,13 @@ module GameRoomGames
       state[:tricks] = state[:players].each_with_object({}) { |player, result| result[player] = 0 }
       state[:current_trick] = []
       state[:spades_broken] = false
-      state[:current_player] = state[:players][(dealer + 1) % state[:players].length]
+      state[:current_player] = seats[(dealer + 1) % seats.length]
       event_id = repository.event_id(event)
       history << HistoryEntry.new(
         key: "deal:#{round}",
         text: _("Round %{round} was dealt. %{dealer} is the dealer.") % {
           round: round,
-          dealer: participant_name(state[:players][dealer])
+          dealer: participant_name(seats[dealer])
         },
         event_id: event_id,
         actor: actor,
@@ -724,9 +746,10 @@ module GameRoomGames
       )
       if state[:bids].length == state[:players].length
         state[:phase] = :playing
-        state[:current_player] = state[:players][(state[:dealer_index] + 1) % state[:players].length]
+        seats = state.fetch(:seats, state[:players])
+        state[:current_player] = seats[(state[:dealer_index] + 1) % seats.length]
       else
-        state[:current_player] = next_player(state[:players], actor)
+        state[:current_player] = next_player(state.fetch(:seats, state[:players]), actor)
       end
       true
     rescue ArgumentError
@@ -775,7 +798,7 @@ module GameRoomGames
           state[:current_player] = winner
         end
       else
-        state[:current_player] = next_player(state[:players], actor)
+        state[:current_player] = next_player(state.fetch(:seats, state[:players]), actor)
       end
       true
     end
@@ -925,8 +948,19 @@ module GameRoomGames
     end
 
     def round_information_text(state)
-      trick_progress = state[:players].map do |player|
-        player_trick_progress_text(state, player)
+      scoring = Scoring.new(state[:players], state[:options])
+      trick_progress = state[:units].map do |unit|
+        members = scoring.members_for(unit)
+        next player_trick_progress_text(state, members.first) if members.size == 1
+
+        bids = members.map { |member| state[:bids][member] }
+        nils, regular = members.partition { |member| state[:bids][member] == 0 }
+        nil_progress = nils.map { |member| state[:tricks].fetch(member, 0) }.join(', ')
+        next "#{unit_label(state, unit)}: #{_('nil')}: #{nil_progress}" if regular.empty?
+        progress = _("%{player}: %{tricks}/%{bid}") % {player: unit_label(state, unit),
+          tricks: regular.sum { |member| state[:tricks].fetch(member, 0) },
+          bid: bids.include?(nil) ? _("not bid yet") : bids.sum}
+        nils.empty? ? progress : "#{progress}, #{_('nil')}: #{nil_progress}"
       end
       completed = state[:tricks].values.sum
       total = cards_per_player(state[:players].length)

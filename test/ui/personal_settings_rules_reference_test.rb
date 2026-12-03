@@ -6,7 +6,8 @@ languages.each do |language|
 GameRoomTestLocalization.use_language(language)
 players = %w[Alice Bob]
 replay = GameRoomGames::Replay.new(players: players, state: nil, accepted_events: [], history: [])
-expected_games = %w[audio_ball axel_pong darts deathmatch krowa scrabble mania_pisania]
+expected_games = %w[audio_ball axel_pong darts deathmatch krowa scrabble mania_pisania
+  belote bouillabaisse bridge french_tarot hearts jass scientific_war spades three_five_eight tysiac]
 seen = []
 EltenGameRoom::GAME_REGISTRY.ids.each do |id|
   game = EltenGameRoom::GAME_REGISTRY.build(id)

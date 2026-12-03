@@ -79,8 +79,8 @@
           "pl": "Trzy pasy z rzędu po odzywce kończą licytację, a ostatnia odzywka staje się kontraktem. Gdy od początku spasują wszyscy czterej gracze, rozdanie kończy się bez punktów i rozdaje następna osoba."
         },
         {
-          "en": "L reads the auction; Ctrl+L lets you inspect its calls one by one.",
-          "pl": "Klawisz L odczytuje przebieg licytacji. Skrótem Ctrl+L przejrzysz zapowiedzi pojedynczo."
+          "en": "L reads the auction; Shift+L lets you inspect its calls one by one.",
+          "pl": "L odczytuje całą licytację, a Shift+L pozwala przejrzeć poszczególne zapowiedzi."
         }
       ]
     },
@@ -306,6 +306,14 @@
       },
       "paragraphs": [
         {
+          "en": "Ctrl+L: read the cards from the last trick and who took it.",
+          "pl": "Ctrl+L: odczytaj karty z ostatniej lewy i kto ją wziął."
+        },
+        {
+          "en": "Ctrl+P: switch between card names alone and full play announcements.",
+          "pl": "Ctrl+P: przełącz między samymi nazwami kart a pełnymi komunikatami o zagraniach."
+        },
+        {
           "en": "Arrows: browse cards or calls.",
           "pl": "Strzałki: przeglądanie kart lub zapowiedzi."
         },
@@ -322,8 +330,8 @@
           "pl": "L: odczyt licytacji."
         },
         {
-          "en": "Ctrl+L: inspect the auction.",
-          "pl": "Ctrl+L: przeglądanie zapowiedzi."
+          "en": "Shift+L: inspect the auction.",
+          "pl": "Shift+L: przejrzyj zapowiedzi."
         },
         {
           "en": "H: read your hand and high card points.",

@@ -56,6 +56,15 @@
       "id": "controls",
       "paragraphs": [
         {
+          "pl": "Ctrl+L: odczytaj karty z ostatniej lewy i kto ją wziął."
+        },
+        {
+          "pl": "Ctrl+P: przełącz między samymi nazwami kart a pełnymi komunikatami o zagraniach."
+        },
+        {
+          "pl": "P: spasuj w licytacji."
+        },
+        {
           "pl": "Strzałki: przeglądaj karty lub pozycje menu."
         },
         {

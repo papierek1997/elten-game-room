@@ -230,10 +230,7 @@ module GameRoomGames
     def initial_state(players, options)
       assignment = team_assignment(options, players: players)
       units = assignment ? assignment.team_ids : players.dup
-      seats = if assignment
-        assignment.team_size.times.flat_map { |index| units.map { |unit| assignment.members_for(unit)[index] } }
-      else players.dup
-      end
+      seats = assignment ? assignment.playing_order : players.dup
       {players: players, seats: seats, options: options, units: units,
         unit_for: players.to_h { |player| [player, assignment ? "team:#{assignment.team_index_for(player)}" : player] },
         scores: units.to_h { |unit| [unit, 0] }, round: 0, dealer: nil, phase: :awaiting_deal,

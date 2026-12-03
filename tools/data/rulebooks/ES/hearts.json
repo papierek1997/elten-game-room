@@ -5,6 +5,9 @@
       "id": "play",
       "paragraphs": [
         {
+          "es": "Cada participante elige sus tres cartas al mismo tiempo que los demás; no hace falta esperar el turno."
+        },
+        {
           "es": "Cuatro personas juegan individualmente con 52 cartas; cada una recibe trece. Evita llevarte corazones y la dama de picas: cada corazón da un punto de penalización y esa dama trece. Las demás cartas no puntúan. El as es la más alta, seguido del rey, la dama y las demás hasta el dos. No hay triunfos."
         },
         {
@@ -32,6 +35,12 @@
     {
       "id": "controls",
       "paragraphs": [
+        {
+          "es": "Ctrl+L: escucha las cartas de la última baza y quién se la llevó."
+        },
+        {
+          "es": "Ctrl+P: alterna entre oír solo los nombres de las cartas y oír la jugada completa."
+        },
         {
           "es": "Flechas: recorrer cartas u opciones."
         },

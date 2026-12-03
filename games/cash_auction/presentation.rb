@@ -3,6 +3,16 @@ module GameRoomGames
   using GameRoomLocalization::Translations
   class CashAuction
     module Presentation
+      def reportable_question(replay)
+        state = replay.state
+        return unless state[:phase] == :answering && (question = state[:question])
+        { 'id' => question.fetch(:question_id), 'prompt' => question.fetch(:prompt),
+          'category' => state.fetch(:category_label),
+          'answers' => question.fetch(:choices), 'correct' => question.fetch(:choices).fetch(question.fetch(:correct_index)),
+          'language' => question.fetch(:language_id), 'set' => question.fetch(:set_id),
+          'round' => state[:round], 'position' => 1 }
+      end
+
       def surface_spec(replay, viewer)
         state, seat = replay.state, player_index(replay.players, viewer)
         if R.has_auction_action?(state, seat)

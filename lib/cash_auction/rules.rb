@@ -6,7 +6,7 @@ module GameRoomCashAuction
       'rounds'=>8, 'count_interval'=>2, 'black_chest_chance'=>5}.freeze
     CHEST_REWARDS = [100, 2500, 10_000, -100, -500, -1000, 'bankrupt'].freeze
     BONUS_REWARDS = [100, 500, 1000, 2500, 5000, 7500, 10_000].freeze
-    CURRENT_VERSION = 6
+    CURRENT_VERSION = 7
     INACTIVITY_PENALTY_PERCENT = 5
     CHEST_MAGNITUDES = [5, 10, 15, 20, 25, 30, 35].freeze
     CHEST_WEIGHTS = [49, 36, 25, 16, 9, 4, 1].freeze
@@ -179,6 +179,16 @@ module GameRoomCashAuction
       if revised?(state)
         state[:completed_auctions] += 1
         state[:completed_rounds] += 1 if state[:phase] == :answering
+        # Settle the question first: an all-in bidder can still win the pool.
+        # Do not spin another wheel or charge anyone a new ante to discover
+        # that a player already cannot enter the next auction.
+        if state[:options]['auction_rules_version'] >= 7
+          active_seats(state).each do |seat|
+            balance = state[:cash][seat]
+            state[:eliminated][seat] = true if balance.zero? ||
+              (state[:completed_rounds] < state[:question_target] && balance < state[:options]['ante'])
+          end
+        end
       else
         state[:completed_rounds] += 1
       end

@@ -77,6 +77,9 @@ class GameScreen
     @layout.form.game_room_program = program if @layout != nil
     @repository = repository
     @game = game
+    if game.respond_to?(:trick_speech_preferences=) && program.class.respond_to?(:normalized_settings)
+      game.trick_speech_preferences = program.class.method(:normalized_settings)
+    end
     @game_services = game_services
     @session = session
     @table = table

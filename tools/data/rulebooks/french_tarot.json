@@ -31,7 +31,7 @@
         },
         {
           "en": "Within each suit the order, highest first, is king, queen, knight, jack, 10 down to ace. Trump 21 is strongest and trump 1, the Petit, is weakest. The Excuse can be played at any time and does not set the led suit. Before the last trick it stays with its owner’s side; if the other side takes that trick, it receives half a point in exchange. In the last trick the Excuse belongs to the trick winner.",
-          "pl": "W każdym kolorze od najwyższej karty kolejność to król, dama, rycerz, walet, dziesiątka i dalej do asa. Atut 21 jest najsilniejszy, a atut 1, Mały, najsłabszy. Wymówkę można zagrać w dowolnej chwili i nie wyznacza ona koloru wyjścia. Przed ostatnią lewą zostaje po stronie właściciela; jeśli druga strona weźmie tę lewę, dostaje w zamian pół punktu. W ostatniej lewie Wymówkę bierze zwycięzca lewy."
+          "pl": "W każdym kolorze od najwyższej karty kolejność to król, dama, rycerz, walet, dziesiątka i dalej do asa. Atut 21 jest najsilniejszy, a atut 1, Mały, najsłabszy. Głupca można zagrać w dowolnej chwili i nie wyznacza ona koloru wyjścia. Przed ostatnią lewą zostaje po stronie właściciela; jeśli druga strona weźmie tę lewę, dostaje w zamian pół punktu. W ostatniej lewie Głupca bierze zwycięzca lewy."
         }
       ]
     },
@@ -44,7 +44,7 @@
       "paragraphs": [
         {
           "en": "The three oudlers are trump 1, trump 21 and the Excuse. Each is worth 4.5 points, as is a king. A queen is worth 3.5, a knight 2.5, a jack 1.5, and every other card half a point. After 18 tricks declarer needs 56 points without oudlers, 51 with one, 41 with two, or 36 with all three. The kitty is counted for the side named by the contract.",
-          "pl": "Trzy oudlery to atut 1, atut 21 i Wymówka. Każdy daje 4,5 punktu, tak jak król. Dama daje 3,5, rycerz 2,5, walet 1,5, a pozostałe karty po pół punktu. Po 18 lewach rozgrywający potrzebuje 56 punktów bez oudlerów, 51 z jednym, 41 z dwoma lub 36 z trzema. Talon liczy się dla strony wskazanej przez kontrakt."
+          "pl": "Trzy oudlery to atut 1, atut 21 i Głupiec. Każdy daje 4,5 punktu, tak jak król. Dama daje 3,5, rycerz 2,5, walet 1,5, a pozostałe karty po pół punktu. Po 18 lewach rozgrywający potrzebuje 56 punktów bez oudlerów, 51 z jednym, 41 z dwoma lub 36 z trzema. Talon liczy się dla strony wskazanej przez kontrakt."
         },
         {
           "en": "Add 25 to the absolute difference from the required score, then multiply by 1 for Petite, 2 for Garde, 4 for Garde sans or 6 for Garde contre. If declarer fulfils the contract, each defender loses that amount and declarer gains three times it. If declarer fails, reverse those gains and losses. For example, 44 points against a target of 41 in Garde gives 56 from each defender and 168 to declarer.",
@@ -63,6 +63,14 @@
         "pl": "Klawiatura"
       },
       "paragraphs": [
+        {
+          "en": "Ctrl+L: read the cards from the last trick and who took it.",
+          "pl": "Ctrl+L: odczytaj karty z ostatniej lewy i kto ją wziął."
+        },
+        {
+          "en": "Ctrl+P: switch between card names alone and full play announcements.",
+          "pl": "Ctrl+P: przełącz między samymi nazwami kart a pełnymi komunikatami o zagraniach."
+        },
         {
           "en": "Arrows: choose a bid or card.",
           "pl": "Strzałki: wybierz kontrakt lub kartę."
