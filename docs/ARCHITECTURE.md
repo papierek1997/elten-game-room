@@ -601,6 +601,15 @@ write before closing the table. The legacy local adapter is separate, without
 automatic fallback. Safeguards for uncertain writes, game time and secrets
 still apply.
 
+Bind a private archive visit to the login that opened it, not just its player
+name. Check it before scheduling work, when receiving results and between SDK
+requests. A result already committed stays with its original owner. An open
+picker closes when the login or app runtime changes; a new visit creates a
+fresh account-bound adapter. At a live table, bind confirmation to the original
+membership and ownership before opening the prompt. After an upload, close only
+on the still-authorized visit. An obsolete save may release its own confirmed
+freeze on the original attachment, never another owner's or a newer freeze.
+
 The optional `SaveGame` intent journal is not connected to the ordinary menu.
 Its archive IDs remain UUIDs; native LiveSessions IDs are opaque bounded text,
 not UUIDs. Reading an old UUID-based journal remains supported. Supporting an

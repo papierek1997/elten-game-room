@@ -75,8 +75,10 @@ phases = []
   break if h.events('Alice').count { |e| e['action'] == 'question_finished' } >= 3
 end
 actions = h.events('Alice').map { |event| event['action'] }
-assert(actions.count('answer_commit') >= 4, "quiz did not progress through multiple questions: #{actions}, #{phases.uniq}")
-assert(actions.count('answer_nonce') >= 6 && actions.count('answer_pick') >= 6, "quiz did not reveal both players: #{actions}")
+assert(actions.count('answer_commit') == 6 && actions.count('answer_nonce') == 6 && actions.count('answer_pick') == 6,
+  "quiz did not commit and reveal both players for all three questions: #{actions}")
+assert(actions.count('question_finished') == 3 && h.replay('Alice').state[:phase] == :drawing,
+  "quiz did not finish its third question and return to the round draw: #{actions}, #{phases.uniq}")
 assert(h.replay('Alice').accepted_events.size == actions.size, 'quiz emitted rejected events')
 h.assert_converged('quiz multiple rounds behind UI')
 rs.each_value(&:close)

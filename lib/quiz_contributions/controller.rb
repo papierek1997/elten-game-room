@@ -11,26 +11,29 @@ module GameRoomQuizContributions
     def initialize(program, repository: nil, drafts: nil, views: nil, delivery: nil)
       @program = program
       user = Session.name.to_s.dup
-      current = -> { Session.name }
+      @valid = GameRoomUI.login_scope(program, user: user)
+      current = -> { Session.name if @valid.call }
       @drafts = drafts || Drafts.new(program, user: user, current_user: current)
       @repository = repository || Repository.new(app_uuid: program.class.server_app_uuid, user: user, current_user: current)
       @delivery = delivery || Delivery.new(@repository)
-      @views = views || Views.new(program)
+      @views = views || Views.new(program, valid: @valid)
       @unsaved = {}
     end
 
     def creator
       index = 0
-      loop do
+      while @valid.call
         local = task(_('Loading question drafts')) { @drafts.list }
-        return unless local || !@unsaved.empty?
+        return unless @valid.call && (local || !@unsaved.empty?)
         local = @unsaved.values + local.to_a.reject { |draft| @unsaved.key?(Drafts.branch_key(draft)) }
         cloud = task(_('Loading saved drafts')) { |token| @repository.list(token: token) }
+        return unless @valid.call
         rows = local + cloud.to_a.reject do |ref|
           !ref['damaged'] && local.any? { |draft| draft['resource_id'] == ref['resource_id'] ||
             ref['resource_name'] == Repository.snapshot_name(draft) }
         end
         action, index = @views.library(rows, index: index)
+        return unless @valid.call
         case action
         when :back
           next if !@unsaved.empty? && !@views.confirm(_('Some changes could not be saved on this computer. Discard them and close?'))
@@ -40,7 +43,7 @@ module GameRoomQuizContributions
         when :open
           ref = rows.fetch(index)
           value = ref.key?('items') ? Model.copy(ref) : task(_('Loading draft')) { |token| @repository.read(ref, token: token) }
-          edit(value) if value
+          edit(value) if value && @valid.call
         when :delete
           delete_draft(rows.fetch(index))
         end
@@ -49,8 +52,9 @@ module GameRoomQuizContributions
 
     def edit(draft)
       index = 0
-      loop do
+      while @valid.call
         action, index = @views.set_menu(draft, index: index)
+        return unless @valid.call
         case action
         when :back
           return
@@ -78,9 +82,9 @@ module GameRoomQuizContributions
 
     def browse_questions(draft)
       index = 0
-      loop do
+      while @valid.call
         action, index = @views.questions(draft, index: index)
-        return draft if action == :back
+        return draft if !@valid.call || action == :back
         draft = edit_question(draft, index) if action == :open
         draft = remove_question(draft, index) if action == :delete
         if action == :new
@@ -88,6 +92,7 @@ module GameRoomQuizContributions
           draft = add_question(draft)
         end
       end
+      draft
     end
 
     def add_question(draft)
@@ -134,7 +139,7 @@ module GameRoomQuizContributions
     end
 
     def details(value)
-      loop do
+      while @valid.call
         value = @views.edit_details(value)
         return nil unless value
         clean = task(_('Checking set details'), quiet: true) do
@@ -156,7 +161,7 @@ module GameRoomQuizContributions
     end
 
     def category_name
-      loop do
+      while @valid.call
         value = @views.new_category
         return nil if value.nil?
         name = task(_('Checking category'), quiet: true) { Model.text!(value, 120) }
@@ -175,12 +180,13 @@ module GameRoomQuizContributions
       original = Model.correct_first(draft['items'][index] || Model.new_question(Model.categories(draft).first.to_s))
       working = Model.copy(draft)
       working['items'][index] = Model.copy(original)
-      loop do
+      while @valid.call
         action, question = @views.edit_question(working, index: index, remove: existing) do
           name = category_name
           draft = save_category(draft, name) if name
           name
         end
+        return draft unless @valid.call
         if action == :back
           return draft if question == original
           choice = @views.choose(_('Keep changes to this question?'), [_('Save'), _('Continue editing'), _('Discard unsaved changes')])
@@ -197,9 +203,11 @@ module GameRoomQuizContributions
         next unless valid
         return persist(working)
       end
+      draft
     end
 
     def persist(value)
+      return value unless @valid.call
       @unsaved[Drafts.branch_key(value)] = Model.copy(value)
       staged = task(_('Saving draft on this computer'), quiet: true) { @drafts.save(value) }
       return value unless staged
@@ -256,15 +264,17 @@ module GameRoomQuizContributions
     end
 
     def task(title, quiet: false, failure: nil)
-      EltenAPI::Tasks.run(title: GameRoomContent.utf8(title), ui: quiet ? :none : :automatic,
-        cancellable: !quiet, show_after: 0.5) { |_progress, token| yield token }
+      return unless @valid.call
+      value = EltenAPI::Tasks.run(title: GameRoomContent.utf8(title), ui: quiet ? :none : :automatic,
+        cancellable: !quiet, show_after: 0.5) { |_progress, token| yield token if @valid.call }
+      value if @valid.call
     rescue EltenAPI::Tasks::Cancelled
       nil
     rescue EltenAPI::Tasks::TimedOut, EltenLink::Error, IOError, SystemCallError
-      @views.notice(failure || _('The operation could not be confirmed. Your draft has been kept; try again later.'))
+      @views.notice(failure || _('The operation could not be confirmed. Your draft has been kept; try again later.')) if @valid.call
       nil
     rescue Error => error
-      @views.notice(failure || error.message)
+      @views.notice(failure || error.message) if @valid.call
       nil
     end
   end

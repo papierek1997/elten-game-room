@@ -2,7 +2,6 @@ require_relative '../support/quiz_creator_native'
 require_relative '../support/quiz_contributions'
 
 NativeOptionTest.language = 'en'
-Object.const_set(:Session, EltenAPI::Structs::Session)
 Session.name = 'guest'
 Q = GameRoomQuizContributions
 program = EltenGameRoom.allocate

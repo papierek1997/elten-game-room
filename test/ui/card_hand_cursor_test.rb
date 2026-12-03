@@ -137,19 +137,21 @@ old_noncard = noncard_layout.surface
 noncard_layout.update(view_spec: layout_spec(commands), history_items: [], user_items: [], users_header: "")
 assert(!noncard_layout.surface.equal?(old_noncard) && noncard_layout.take_cursor_announcement == nil, "Changed non-card layout speech")
 
-# All real card-game hand specifications provide the raw received order.
+# Packet and table examples retain physical receipt order separately from sorting.
 [GameRoomGames::Uno.new, GameRoomGames::NinetyNine.new, GameRoomGames::Spades.new,
  GameRoomGames::Tysiac.new, GameRoomGames::Makao.new, GameRoomGames::Poker.new].each do |game|
   args = [%w[Alice Bob Carol], game.default_options]
   args << Struct.new(:unit_ids).new(args.first) if game.id == "spades"
   state = game.send(:initial_state, *args)
-  hand = game.id == "uno" ? %w[R5a G1a B3a] : %w[AS JS KH]
+  hand = game.id == "uno" ? %w[R5a G1a B3a] : %w[KH AS JS]
+  hand = hand.map { |card| "0#{card}" } if game.id == 'ninety_nine'
   state[:hands] = { "Alice" => hand.dup, "Bob" => [], "Carol" => [] }
   state[:current_player] = "Alice"
   state[:phase] = game.id == "poker" ? :exchange : :playing
   state[:discard] = ["Y4a"] if game.id == "uno"
   view = GameRoomGames::Replay.new(players: state[:players], current_player: "Alice", history: [], accepted_events: [], state: state)
-  spec = game.surface_spec(view, "Alice")
-  assert(GameSurfaces.hand_surface?(spec), "Missing shared hand metadata in #{game.id}")
+  spec = own_hand_spec(game.surface_spec(view, "Alice"))
+  region = spec.is_a?(GameSurfaces::CardTableSpec) ? spec.zones.find { |zone| zone.id == 'hand' } : spec
+  assert(region && region.hand_order == hand, "Missing or reordered physical receipt IDs in #{game.id}")
 end
 puts "PASS shared card cursor: play, draw, packets, sorting, duplicate cards, choices, in-place UI and non-card isolation"

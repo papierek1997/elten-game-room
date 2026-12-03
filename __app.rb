@@ -1177,7 +1177,7 @@ class EltenGameRoom < Program
 
   def show_room_activity
     return unless server_feature_available?(:room_activity)
-    valid = GameRoomUI::StatisticsForm.reader_scope(self)
+    valid = GameRoomUI.login_scope(self)
     GameRoomPresenceScreen.new(program: self, valid: valid,
       reader: ->(token) { read_room_activity(token, valid) },
       unavailable: -> { server_feature_unavailable_message(:room_activity) }).run
@@ -1204,7 +1204,7 @@ class EltenGameRoom < Program
     GameRoomStatisticsScreen.new(
       program: self,
       registry: GAME_REGISTRY,
-      valid: GameRoomUI::StatisticsForm.reader_scope(self),
+      valid: GameRoomUI.login_scope(self),
       unavailable: -> { server_feature_unavailable_message(:statistics) },
       reader: ->(period, token) { service&.store&.report(period, cancellation_token: token, reuse_snapshot: true) if self.class.analytics_enabled? },
       years_reader: ->(token) { service&.store&.years(today: GameRoomStatistics::Periods.today, cancellation_token: token) if self.class.analytics_enabled? }
@@ -1382,24 +1382,48 @@ class EltenGameRoom < Program
   end
 
   def saved_games
-    @saved_games ||= AccountSavedGames.new(self, owner: Session.name)
+    entry = @saved_game_store
+    return entry.last if entry && entry.first.call
+    owner = Session.name.to_s.dup
+    valid = GameRoomUI.login_scope(self, user: owner)
+    store = build_saved_games(owner, valid)
+    @saved_game_store = [valid, store]
+    store
+  end
+
+  def build_saved_games(owner, valid)
+    AccountSavedGames.new(self, owner: owner, valid: valid)
+  end
+
+  def saved_game_task(valid, title, **options)
+    return unless valid.call
+    result = run_network_task(title, **options) { yield if valid.call }
+    result if valid.call
+  rescue AccountSavedGames::AccountChanged
+    nil
   end
 
   def save_current_game(table, session, game)
     GameRoomTournamentMarker.ensure_savable!(table, session)
-    before = run_network_task(_("Checking game before saving"), ui: :none) { @games.snapshot_for(session) }
+    valid = GameRoomUI.login_scope(self)
+    table_id = @lobby.table_id(table)
+    visit = GameRoomUseCases::SaveGame::OwnerVisit.new(@transport, table_id, table['owner'], valid)
+    before = saved_game_task(visit.method(:current?), _("Checking game before saving"), ui: :none) { @games.snapshot_for(session) }
     return false if before == nil
     error = game.save_game_error(game.replay(before.session, before.events, @games))
     if error != nil
-      alert(error)
+      alert(error) if visit.current?
       return false
     end
-    return false if !confirm(_("Save this game and close the table for everyone?"))
+    return false unless visit.current? && confirm(_("Save this game and close the table for everyone?")) && visit.current?
 
-    result = run_network_task(_("Saving game")) do
+    store = saved_games
+    result = saved_game_task(valid, _("Saving game")) do
+      next unless visit.current?
       tournament=(@ordinary_tournament_services || {}).values.filter_map{|service|service&.saved_match_reference(table,session)}.first
-      GameRoomUseCases::SaveGame.new(repository: @games, transport: @transport, archives: method(:saved_games))
-        .call(table: table, table_id: @lobby.table_id(table), session: session, game: game,tournament:tournament)
+      next unless visit.current?
+      GameRoomUseCases::SaveGame.new(repository: @games, transport: @transport, archives: -> { store })
+        .call(table: table, table_id: table_id, session: session, game: game, visit: visit, tournament: tournament)
     end
     return false if !result
 
@@ -1440,8 +1464,11 @@ class EltenGameRoom < Program
   end
 
   def show_resumable_games
-    loop do
-      rows = run_network_task(_("Loading saved games")) { saved_games.list }
+    valid = GameRoomUI.login_scope(self)
+    return unless valid.call
+    store = saved_games
+    while valid.call
+      rows = saved_game_task(valid, _("Loading saved games")) { store.list }
       return if rows == nil
       if rows.empty?
         alert(_("You have no saved games."))
@@ -1451,39 +1478,41 @@ class EltenGameRoom < Program
         _("%{game}; %{date}; %{players}") % { game: game_name(row["game"]),
           date: Time.at(row["saved_at"]).strftime("%Y-%m-%d %H:%M"),
           players: row["players"].map { |player| GameRoomParticipants.display_name(player) }.join(", ") }
-      }, _("Saved games"))
-      return if selected == nil
+      }, _("Saved games"), valid: valid)
+      return if selected == nil || !valid.call
       row = rows[selected]
-      operation = select_saved_game_item([_("Resume game"), _("Information"), _("Delete saved game")], game_name(row["game"]))
+      operation = select_saved_game_item([_("Resume game"), _("Information"), _("Delete saved game")], game_name(row["game"]), valid: valid)
+      return unless valid.call
       case operation
       when 0
-        row = run_network_task(_("Loading saved game")) { saved_games.fetch(row["id"]) }
+        row = saved_game_task(valid, _("Loading saved game")) { store.fetch(row["id"]) }
         return unless row
         table = create_saved_game_table(row)
-        if table != nil
+        if table != nil && valid.call
           show_table_screen(table)
           return
         end
       when 1
-        row = run_network_task(_("Loading saved game")) { saved_games.fetch(row["id"]) }
+        row = saved_game_task(valid, _("Loading saved game")) { store.fetch(row["id"]) }
         return unless row
         game = game_definition(row["game"])
-        saved_games.validate(row, game: game)
-        speak(game.table_options_announcement(game.options_from_json(row["options"]))) if game != nil
+        store.validate(row, game: game)
+        speak(game.table_options_announcement(game.options_from_json(row["options"]))) if game && valid.call
       when 2
-        run_network_task(_("Deleting saved game")) { saved_games.delete(row["id"]) } if confirm(_("Delete this saved game?"))
+        saved_game_task(valid, _("Deleting saved game")) { store.delete(row["id"]) } if confirm(_("Delete this saved game?"))
       end
     end
   rescue ArgumentError, IOError, SystemCallError
-    alert(_("The saved game storage is damaged or incompatible."))
+    alert(_("The saved game storage is damaged or incompatible.")) if valid.call
   end
 
-  def select_saved_game_item(labels, header)
-    GameRoomUI.choose_index(header, labels, program: self)
+  def select_saved_game_item(labels, header, valid: nil)
+    GameRoomUI.choose_index(header, labels, program: self, valid: valid)
   end
 
   def create_saved_game_table(saved)
-    allowed = invitation_account_guard
+    transport_valid, login_valid = invitation_account_guard, GameRoomUI.login_scope(self)
+    allowed = -> { transport_valid.call && login_valid.call }
     unless allowed.call
       @saved_game_table_preparation = nil
       return nil
@@ -1663,41 +1692,46 @@ class EltenGameRoom < Program
 
   def resume_saved_game_at_table(row, state)
     GameRoomTournamentMarker.ensure_savable!(row)
-    saved = run_network_task(_("Loading saved game")) { saved_games.fetch(row["resume_save_id"]) }
+    valid = GameRoomUI.login_scope(self)
+    return unless valid.call
+    store = saved_games
+    saved = saved_game_task(valid, _("Loading saved game")) { store.fetch(row["resume_save_id"]) }
+    return unless valid.call
     if saved == nil
       alert(_("The saved game is no longer available."))
       return nil
     end
     GameRoomTournamentMarker.ensure_savable!(saved)
     game = state.game
-    saved_games.validate(saved, game: game)
-    restoration = saved_games.restored_data(saved, game: game, table_id: @lobby.table_id(row))
+    store.validate(saved, game: game)
+    restoration = store.restored_data(saved, game: game, table_id: @lobby.table_id(row))
     missing = restoration[:players].reject { |player| restoration.fetch(:controllers, {})[player] == 'bot' || GameRoomParticipants.includes?(state.room.game_participants, player) }
     unless missing.empty?
       alert(_("Waiting for these players: %{players}.") % { players: missing.map { |player| GameRoomParticipants.display_name(player) }.join(", ") })
       return nil
     end
-    started = run_network_task(_("Resuming game")) do
+    started = saved_game_task(valid, _("Resuming game")) do
       @games.restore_session(table: row, game: game.id, players: restoration[:players], options: saved["options"], restore: restoration)
     end
     return nil if started == nil
 
     # The server has accepted the complete archive, including private-state
     # restoration. Consume only this save, not while merely preparing its room.
-    removed = run_network_task(_("Deleting saved game"), silent: true) do
-      saved_games.delete(saved["id"])
+    removed = saved_game_task(valid, _("Deleting saved game"), silent: true) do
+      store.delete(saved["id"])
       true # Already absent is also a successful cleanup.
     rescue IOError, SystemCallError => error
       Log.warning("Power Games resumed save cleanup failed: #{error.class}: #{error.message}") if defined?(Log)
       false
     end
+    return unless valid.call
     unless removed
       alert(_("The game was resumed, but its saved copy could not be deleted. Remove it from Saved games."))
     end
     # A cleanup or table-status error must not report the confirmed restoration
     # as failed or start a second game. The original save is not a rollback point.
-    run_network_task(_("Updating table"), ui: :none) { @lobby.set_game_active(row, true) }
-    started
+    saved_game_task(valid, _("Updating table"), ui: :none) { @lobby.set_game_active(row, true) }
+    started if valid.call
   rescue GameRoomTournamentMarker::SavingDisabled
     alert(_("Tournament games cannot be saved or resumed from a saved game."))
     nil

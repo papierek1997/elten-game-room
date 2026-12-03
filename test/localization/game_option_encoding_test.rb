@@ -10,12 +10,19 @@ Form.option_encoding_driver = GameOptionEncodingFixture.driver(checks)
 # Reversi/Russian first reproduces the real failure before any stricter
 # encoding assertions, with the untranslated em dash in Mandatory capture.
 ids = ["reversi"] + (EltenGameRoom::GAME_REGISTRY.ids - ["reversi"])
-%w[ru en pl].each do |language|
-  $option_host_language = language
+[%w[ru fallback], %w[ru ru], %w[en en], %w[pl pl]].each do |host, language|
+  $option_host_language = host
   GameRoomTestLocalization.use_language(language)
   ids.each do |id|
     game = EltenGameRoom::GAME_REGISTRY.build(id)
+    start = $spoken_messages.length if language == 'fallback' && id == 'reversi'
     actual = app.send(:configure_game_options, game)
+    if start
+      spoken = $spoken_messages.drop(start)
+      ['отмечено', 'не отмечено'].each do |state|
+        raise 'Missing mixed-language option speech' unless spoken.include?("Mandatory capture — a move must turn a disc ... Флажок #{state}")
+      end
+    end
     # New tables use the interface language; replay defaults stay language-neutral.
     # content_language_defaults_test independently checks the expected languages.
     raise "Encoding fix changed creation defaults for #{id}" unless actual == game.table_creation_options

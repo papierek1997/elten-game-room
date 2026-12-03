@@ -8,7 +8,7 @@ class GameRoomStatisticsMenu
 
   def initialize(program:, registry:, general:)
     @program, @registry, @general = program, registry, general
-    @valid = GameRoomUI::StatisticsForm.reader_scope(program)
+    @valid = GameRoomUI.login_scope(program)
   end
 
   def run

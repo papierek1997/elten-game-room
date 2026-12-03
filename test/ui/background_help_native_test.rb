@@ -1,5 +1,4 @@
 # Load the same real ELTEN controls/input/speech adapter used for the tutorial.
-# It also runs the existing standalone tutorial regression before this one.
 require_relative "../support/background_help_native"
 
 driver = BackgroundHelpNativeDriver.new
