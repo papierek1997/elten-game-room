@@ -1,9 +1,12 @@
 # Stable Power Games audit — 30 November 2026
 
-Status: pass 1 resumed on 3 December 2026 on `adead200` (build 279).
-The audit was paused on 1 December, before completing a full pass. Build 277
-includes the fixes confirmed before that pause. Resume from the saved range
-ledgers, counting earlier reads only where the source still matches.
+Status: pass 1 is paused at the user's request as of 4 December 2026.
+It resumed on 3 December at `adead200` after the 1 December pause. The
+identified stable fixes are included in build 280; this is not a completed
+or clean pass. At the pause all 848 production files, 63 documentation files,
+42 tool files and the workflow had been read. Of 250,716 test-source lines,
+96,232 had been reviewed. On a future request to resume, continue from the
+saved range ledgers, counting earlier reads only where the source still matches.
 Baseline: local `main` at
 `3a83a2d11145e213feef182f48f8734720a495a9` (2.0.6.13, build 276).
 Use the [extended audit method](AUDIT_PLAN_2026_11_11.md) for whole-source
