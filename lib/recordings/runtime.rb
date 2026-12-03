@@ -63,21 +63,22 @@ module GameRoomRecordings
     end
 
     def recording_library
+      return @recording_library if @recording_library&.current?
       account=Session.name.to_s.downcase
-      if !@recording_library || @recording_library.account!=account
-        @recording_library=Library.new(self,account:account,current_account:-> { Session.name })
-      end
-      @recording_library
+      valid=GameRoomUI.login_scope(self,user:account)
+      @recording_library=Library.new(self,account:account,current_account:-> { account if valid.call })
     end
 
     def create_game_recording(game,players:,options:,viewer:,complete_start:,clock:,context:)
       return unless game.recording_audio_kind
-      @latest_game_recording&.close
-      @recording_account=Session.name.to_s.downcase
+      @current_audio_recording&.first&.close
+      library=recording_library
       names=players.map { |player| GameRoomContent.utf8(GameRoomParticipants.display_name(player)) }
       meta=Document.metadata(game:game.recording_audio_kind,game_name:GameRoomContent.utf8(game.name),
         players:names,options:options || {},build:self.class.app_runtime&.manifest&.build_id,seat:players.index { |name| name.casecmp?(viewer.to_s) },complete_start:complete_start)
-      @latest_game_recording=Capture.new(program:self,metadata:meta,clock:clock,context:context)
+      capture=Capture.new(program:self,metadata:meta,clock:clock,context:context)
+      @current_audio_recording=[capture,library]
+      capture
     end
 
     def schedule_recording_cache_cleanup(capture)
@@ -86,8 +87,9 @@ module GameRoomRecordings
 
     def save_audio_history(client)
       capture=client&.recording
-      library=recording_library if capture && !capture.awaiting_first_frame?
-      unless library && @recording_account==library.account
+      current,library=@current_audio_recording
+      return false if capture && (!capture.equal?(current) || !library.current?)
+      unless capture && !capture.awaiting_first_frame?
         alert(_("The recording is not available yet."))
         return false
       end

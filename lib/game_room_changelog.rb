@@ -921,6 +921,19 @@ module GameRoomChangelog
         "In Sound settings you can remove downloaded game music, download it again or turn off playback without deleting it. Thanks to paulinux for the music controls and the Survival ranking!",
         "Fixed a problem when handing a table to another host while its participants were changing."
       ].freeze
+    ).freeze,
+    Entry.new(
+      version: "2.0.6.17",
+      build: 280,
+      changes: [
+        "Cash Auction clears a rejected bid without erasing the next amount you have started typing. A bid from an earlier question no longer reappears in a later auction.",
+        "In Duck Racing, a change of host no longer skips or repeats a frozen player's missed turn, and the final lap is announced only once.",
+        "In team Spades, bots protect a partner's nil bid instead of trying to give the other team an extra trick. In UNO, an unsuccessful interception no longer makes a sound that gives it away.",
+        "Card sounds now come from the correct seats in team trick-taking games. In Tysiac, they follow the actual order of play even when the fourth player sits out.",
+        "In Quiz Party and Categories it is clearer when to answer and when to wait. If the time warning in Categories arrives late, it reads the time actually left.",
+        "You can send a table chat message while waiting for a move to be confirmed. The room activity list loads in the background, and long games do less work when refreshing the table.",
+        "After you change accounts, saved games, quiz drafts, replays and statistics from the previous login no longer appear in the new session. An interrupted music download is no longer marked as complete."
+      ].freeze
     ).freeze
   ].freeze
 
