@@ -93,6 +93,10 @@
       },
       "paragraphs": [
         {
+          "en": "Any winnings are paid first. If you have no points left, or cannot afford the ante for another auction, you are out as soon as the auction is settled.",
+          "pl": "Najpierw wypłacana jest wygrana. Jeśli po rozliczeniu nie masz już punktów albo nie stać cię na wpisowe do następnej licytacji, odpadasz od razu."
+        },
+        {
           "en": "After the auction, everyone can read the question and its four answers, A to D, but only the auction winner can answer. The question is a read-only text field. Press Down to reach the answer list, choose with the arrows and press Enter to submit. There is no answer time limit.",
           "pl": "Po licytacji wszyscy mogą przeczytać pytanie i odpowiedzi A–D, ale odpowiedzieć może tylko zwycięzca licytacji. Pytanie jest polem tekstowym do odczytu. Strzałką w dół przejdź do listy odpowiedzi, wybierz strzałkami i zatwierdź Enterem. Nie ma limitu czasu na odpowiedź."
         },
@@ -180,6 +184,10 @@
         "pl": "Sterowanie"
       },
       "paragraphs": [
+        {
+          "en": "Ctrl+B: mark the current question for reporting. Ctrl+Shift+B marks the previous one. Describe the problem after leaving the table.",
+          "pl": "Ctrl+B: oznacz bieżące pytanie do zgłoszenia. Ctrl+Shift+B oznacza poprzednie. Problem opiszesz po wyjściu ze stołu."
+        },
         {
           "en": "Enter in the bid field: submit the amount you typed.",
           "pl": "Enter w polu kwoty: wyślij wpisaną ofertę."

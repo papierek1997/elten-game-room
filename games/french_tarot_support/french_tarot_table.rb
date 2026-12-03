@@ -13,6 +13,7 @@ GameRoomPrivateCards.register("french_tarot", host: %w[private_deal],
 module GameRoomGames
   using GameRoomLocalization::Translations
   class FrenchTarotTable < DealtCardGame
+    prepend TrickTaking
     CARD_HAND_ORDER = CardHandOrder.new(default_sort: 'colour', sort_modes: %w[colour number], suits: PLAYROOM_SUIT_ORDER, ranks: FrenchTarotCards::RANKS)
     include FrenchTarotBidding
     include FrenchTarotVariants

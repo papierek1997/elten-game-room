@@ -259,13 +259,14 @@ module GameRoomGames
         led_suit = card_suit(trick.first[:card])
         return false if card_suit(card) != led_suit
 
-        actor_index = state[:players].index { |player| same_user?(player, actor) }
+        seats = state.fetch(:seats, state[:players])
+        actor_index = seats.index { |player| same_user?(player, actor) }
         return false if actor_index == nil
 
         remaining = state[:players].length - trick.length - 1
         return false if remaining != 1
 
-        last_player = state[:players][(actor_index + 1) % state[:players].length]
+        last_player = seats[(actor_index + 1) % seats.length]
         return false if bot_state_allied?(state, actor, last_player)
 
         last_key = player_key(state, last_player)
@@ -380,7 +381,7 @@ module GameRoomGames
         if known_hands.is_a?(Hash)
           current = actor_key
           remaining.times do
-            current = next_player(state[:players], current)
+            current = next_player(state.fetch(:seats, state[:players]), current)
             current_key = player_key(state, current)
             hand = known_hands.fetch(current_key) { state[:hands].fetch(current_key, []) }
             led_suit = card_suit(trick.first[:card])
@@ -502,8 +503,9 @@ module GameRoomGames
         partner_nil_has_played = partner_nil != nil && trick.any? do |play|
           same_user?(play[:player], partner_nil)
         end
-        actor_index = state[:players].index { |player| same_user?(player, actor) }
-        next_player = actor_index == nil ? nil : state[:players][(actor_index + 1) % state[:players].length]
+        seats = state.fetch(:seats, state[:players])
+        actor_index = seats.index { |player| same_user?(player, actor) }
+        next_player = actor_index == nil ? nil : seats[(actor_index + 1) % seats.length]
         partner_nil_plays_next = partner_nil != nil && next_player != nil && same_user?(next_player, partner_nil)
         leader_is_partner_nil = leader != nil && partner_nil != nil && same_user?(leader, partner_nil)
         leader_is_opponent_nil = leader != nil && opponent_nil != nil && same_user?(leader, opponent_nil)
@@ -831,11 +833,12 @@ module GameRoomGames
         remaining = state[:players].length - trick.length
         return 1.0 if remaining <= 0
 
-        actor_index = state[:players].index { |player| same_user?(player, actor) }
+        seats = state.fetch(:seats, state[:players])
+        actor_index = seats.index { |player| same_user?(player, actor) }
         return 0.0 if actor_index == nil
 
         future_players = (1..remaining).map do |offset|
-          state[:players][(actor_index + offset) % state[:players].length]
+          seats[(actor_index + offset) % seats.length]
         end
         bot_exact_trick_outcome(
           state,

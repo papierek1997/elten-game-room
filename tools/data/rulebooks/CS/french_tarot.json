@@ -77,6 +77,12 @@
       },
       "paragraphs": [
         {
+          "cs": "Ctrl+L: přečte karty posledního zdvihu a jméno hráče, který ho získal."
+        },
+        {
+          "cs": "Ctrl+P: přepíná mezi samotnými názvy karet a úplným hlášením o zahrané kartě."
+        },
+        {
           "cs": "Šipky: výběr nabídky nebo karty."
         },
         {

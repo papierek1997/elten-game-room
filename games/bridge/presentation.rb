@@ -88,6 +88,7 @@ module GameRoomGames
         when :bid
           _("%{player}: %{call}.") % { player: participant_name(entry.actor), call: call_label(entry.value) }
         when :play
+          next card_label(entry.value) if compact_trick_speech?
           if entry.field == 'dummy'
             _("Dummy: %{card}.") % { card: card_label(entry.value) }
           else
@@ -226,7 +227,7 @@ module GameRoomGames
         announcement_shortcut(key: "d", label: _("read dummy's hand"), message: dummy_hand_text(state, viewer), hand_id: 'dummy'),
         announcement_shortcut(key: "k", label: _("read the contract"), message: contract_status_text(state)),
         announcement_shortcut(key: "l", label: _("read the auction"), message: auction_text(state)),
-        browse_shortcut(key: "l", modifiers: [:control], label: _("browse the auction"), prompt: _("Auction"),
+        browse_shortcut(key: "l", modifiers: [:shift], label: _("browse the auction"), prompt: _("Auction"),
           choices: auction_choices(state)),
         announcement_shortcut(key: "p", label: _("read the previous trick"), message: previous_trick_text(state))
       ]

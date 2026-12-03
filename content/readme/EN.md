@@ -870,7 +870,7 @@ Remove private information from logs before posting them.
 
 ### Reporting Quiz questions
 
-In Quiz and Duck Racing questions, Ctrl+B marks the current question and Ctrl+Shift+B marks the previous one. Neither shortcut opens a form, so you can keep playing. After leaving the table, choose Yes when asked whether you want to send reports, describe each problem and press Send. The form also shows the correct answer according to the set. The question and its answers are included automatically. Choosing No discards the marks; reports are not saved as drafts.
+In Quiz, Duck Racing and Cash Auction, Ctrl+B marks the current question and Ctrl+Shift+B marks the previous one. Neither shortcut opens a form, so you can keep playing. After leaving the table, choose Yes when asked whether you want to send reports, describe each problem and press Send. The form also shows the correct answer according to the set. The question and its answers are included automatically. Choosing No discards the marks; reports are not saved as drafts.
 
 ### Your own question sets
 

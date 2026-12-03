@@ -152,6 +152,12 @@
       },
       "paragraphs": [
         {
+          "es": "Ctrl+L: escucha las cartas de la última baza y quién se la llevó."
+        },
+        {
+          "es": "Ctrl+P: alterna entre oír solo los nombres de las cartas y oír la jugada completa."
+        },
+        {
           "es": "Flechas: recorrer cartas o elegir destinatario del intercambio."
         },
         {

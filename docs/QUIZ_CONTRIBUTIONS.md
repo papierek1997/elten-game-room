@@ -124,7 +124,7 @@ SDK has no attachment-deletion operation.
   cancellation and account checks apply at operation boundaries. There is no
   periodic polling, game-time network reporting or custom HTTP transport.
 
-## Ephemeral reports from Quiz and Duck Racing
+## Ephemeral reports from Quiz, Duck Racing and Cash Auction
 
 Ctrl+B marks the displayed question; Ctrl+Shift+B marks the previous one.
 `GameRoomQuizReports::Tracker` keeps only the current/previous snapshots and
@@ -138,6 +138,11 @@ Duck Racing captures the local client's displayed quiz question for both
 field/card questions and challenge questions, without exporting player answers.
 Other challenges do not replace the last question. A closed or mismatched client
 cannot contribute a snapshot.
+
+Cash Auction captures the question when its answers become visible, including
+to spectators. A wheel spin, hint, chest or settlement does not advance the
+current/previous pair. The report retains the original choices and their
+order even after a hint removes two options from the table.
 
 After the table screen returns and releases its layout, Yes opens a simple issue
 description for each marked question; No discards all marks. The form shows

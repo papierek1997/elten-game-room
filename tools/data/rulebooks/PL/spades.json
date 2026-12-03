@@ -135,6 +135,9 @@
       },
       "paragraphs": [
         {
+          "pl": "Drużyny licytują i zagrywają na zmianę. Zanim kolej przejdzie na partnera, ruch wykona po jednej osobie z każdej pozostałej drużyny."
+        },
+        {
           "pl": "W grze drużynowej wspólnie pracujecie na wynik. Każdy deklaruje za siebie i gra swoimi kartami, ale możecie sobie pomóc w zdobyciu zapowiedzianej liczby lew."
         },
         {
@@ -178,6 +181,12 @@
       },
       "paragraphs": [
         {
+          "pl": "Ctrl+L: odczytaj karty z ostatniej lewy i kto ją wziął."
+        },
+        {
+          "pl": "Ctrl+P: przełącz między samymi nazwami kart a pełnymi komunikatami o zagraniach."
+        },
+        {
           "pl": "Strzałki: przeglądaj karty."
         },
         {
@@ -202,7 +211,7 @@
           "pl": "I: odczytaj swój postęp w rozdaniu."
         },
         {
-          "pl": "V: odczytaj lewy i deklaracje wszystkich graczy."
+          "pl": "V: odczytaj lewy i deklaracje drużyn, a w grze indywidualnej — poszczególnych graczy."
         },
         {
           "pl": "S: odczytaj wyniki."

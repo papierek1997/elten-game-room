@@ -63,7 +63,7 @@
           "pl": "Trzy pasy z rzędu po odzywce kończą licytację, a ostatnia odzywka staje się kontraktem. Gdy od początku spasują wszyscy czterej gracze, rozdanie kończy się bez punktów i rozdaje następna osoba."
         },
         {
-          "pl": "Klawisz L odczytuje przebieg licytacji. Skrótem Ctrl+L przejrzysz zapowiedzi pojedynczo."
+          "pl": "Klawisz L odczytuje przebieg licytacji. Skrótem Shift+L przejrzysz zapowiedzi pojedynczo."
         }
       ]
     },
@@ -242,6 +242,12 @@
       },
       "paragraphs": [
         {
+          "pl": "Ctrl+L: odczytaj karty z ostatniej lewy i kto ją wziął."
+        },
+        {
+          "pl": "Ctrl+P: przełącz między samymi nazwami kart a pełnymi komunikatami o zagraniach."
+        },
+        {
           "pl": "Strzałki: przeglądanie kart lub zapowiedzi."
         },
         {
@@ -254,7 +260,7 @@
           "pl": "L: odczyt licytacji."
         },
         {
-          "pl": "Ctrl+L: przeglądanie zapowiedzi."
+          "pl": "Shift+L: przeglądanie zapowiedzi."
         },
         {
           "pl": "H: odczyt ręki i punktów honorowych."

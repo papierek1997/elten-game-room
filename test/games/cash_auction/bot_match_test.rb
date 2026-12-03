@@ -49,7 +49,8 @@ cases.each do |version, count|
           next
         end
       end
-      next if replay.finished? || %i[drawing question_pending].include?(replay.state[:phase])
+      next if replay.finished? || %i[drawing question_pending].include?(replay.state[:phase]) ||
+        (version >= 3 && replay.state[:phase] == :opening_chests)
       context = GameRoomGames::ActionContext.new(now: match.now, server_random: true, random_source: random,
         table_owner: players.first, session_id: match.session['__id'])
       decision = coordinator.decide_next(game: match.game, replay: replay, context: context, controlled_actors: players)

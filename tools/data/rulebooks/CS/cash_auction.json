@@ -76,6 +76,9 @@
       },
       "paragraphs": [
         {
+          "cs": "Nejprve se vyplatí výhra. Pokud vám po vyúčtování nezbudou žádné body nebo nemáte na vklad do další dražby, hned vypadáváte."
+        },
+        {
           "cs": "Po aukci si všichni mohou přečíst otázku a odpovědi A až D, odpovídat však může jen vítěz aukce. Otázka je v textovém poli pouze pro čtení. Šipkou dolů přejdi na seznam odpovědí, šipkami vyber možnost a potvrď Enterem. Na odpověď není časový limit."
         },
         {
@@ -146,6 +149,9 @@
         "cs": "Ovládání"
       },
       "paragraphs": [
+        {
+          "cs": "Ctrl+B: označí aktuální otázku k nahlášení, Ctrl+Shift+B předchozí. Problém popíšete po opuštění stolu."
+        },
         {
           "cs": "Enter v poli částky: odeslat napsanou nabídku."
         },

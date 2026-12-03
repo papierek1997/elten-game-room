@@ -872,7 +872,7 @@ Před zveřejněním logu z něj odstraňte soukromé údaje.
 
 ### Hlášení chyb v kvízu
 
-V kvízu i u otázek v Kachních závodech označíte aktuální otázku pomocí Ctrl+B, předchozí pomocí Ctrl+Shift+B. Zkratky neotevírají formulář, takže můžete hrát dál. Po odchodu od stolu se program zeptá, zda chcete označené otázky nahlásit. Vyberte „Ano“, popište problém a stiskněte „Odeslat“. Formulář ukazuje i správnou odpověď podle sady. Otázka i odpovědi se připojí automaticky. Volba „Ne“ označení zruší; hlášení se neukládají jako koncepty.
+V kvízu, Kachních závodech i Aukci o peníze označíte aktuální otázku pomocí Ctrl+B, předchozí pomocí Ctrl+Shift+B. Zkratky neotevírají formulář, takže můžete hrát dál. Po odchodu od stolu se program zeptá, zda chcete označené otázky nahlásit. Vyberte „Ano“, popište problém a stiskněte „Odeslat“. Formulář ukazuje i správnou odpověď podle sady. Otázka i odpovědi se připojí automaticky. Volba „Ne“ označení zruší; hlášení se neukládají jako koncepty.
 
 ### Vlastní sady otázek
 

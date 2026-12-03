@@ -63,7 +63,7 @@
           "en": "Three consecutive passes after a bid end the auction. The last bid becomes the contract. If all four players pass before anyone bids, the deal ends without a score and the next player deals."
         },
         {
-          "en": "L reads the auction; Ctrl+L lets you inspect its calls one by one."
+          "en": "L reads the auction; Shift+L lets you inspect its calls one by one."
         }
       ]
     },
@@ -242,6 +242,12 @@
       },
       "paragraphs": [
         {
+          "en": "Ctrl+L: read the cards from the last trick and who took it."
+        },
+        {
+          "en": "Ctrl+P: switch between card names alone and full play announcements."
+        },
+        {
           "en": "Arrows: browse cards or calls."
         },
         {
@@ -254,7 +260,7 @@
           "en": "L: read the auction."
         },
         {
-          "en": "Ctrl+L: inspect the auction."
+          "en": "Shift+L: inspect the auction."
         },
         {
           "en": "H: read your hand and high card points."

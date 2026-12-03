@@ -283,6 +283,15 @@
       },
       "paragraphs": [
         {
+          "cs": "Ctrl+L: přečte karty posledního zdvihu a jméno hráče, který ho získal."
+        },
+        {
+          "cs": "Ctrl+P: přepíná mezi samotnými názvy karet a úplným hlášením o zahrané kartě."
+        },
+        {
+          "cs": "P: pasovat v dražbě."
+        },
+        {
           "cs": "Šipky: vybrat nabídku nebo kartu k předání či zahrání."
         },
         {

@@ -11,6 +11,7 @@ GameRoomPrivateCards.register("hearts", host: %w[private_deal], claim: %w[privat
 module GameRoomGames
   using GameRoomLocalization::Translations
   class HeartsTable < DealtCardGame
+    prepend TrickTaking
     CARD_HAND_ORDER = PLAYROOM_HAND_ORDER
     def id; "hearts"; end
     def name; _('Hearts'); end
@@ -41,8 +42,11 @@ module GameRoomGames
 
     def turn_announcement(replay, viewer)
       state = replay&.state
-      if state && state[:phase] == :passing && same_user?(state[:current_player], viewer)
-        remaining = 3 - state[:passes].fetch(state[:current_player], []).size
+      if state && state[:phase] == :passing
+        seat = state[:seats].find { |player| same_user?(player, viewer) }
+        return _('Players are passing cards.') unless seat
+        remaining = 3 - state[:passes].fetch(seat, []).size
+        return _('Waiting for the other players.') if remaining.zero?
         return passing_instruction(state) if remaining == 3
         return _('Cards still to pass: %{count}.') % {count: remaining}
       end
@@ -103,14 +107,10 @@ module GameRoomGames
       end
       return super unless feature == :round_summary && state[:phase] == :passing
 
-      passer = state.fetch(:current_player)
-      unless same_user?(passer, viewer)
-        seats = state.fetch(:seats)
-        target = seats.fetch((seats.index(passer) + state.fetch(:pass_offset)) % seats.size)
-        return {message: _('%{player} is passing three cards to %{recipient}.') % {
-          player: GameRoomContent.utf8(participant_name(passer)), recipient: GameRoomContent.utf8(participant_name(target))}}
-      end
+      passer = state[:seats].find { |player| same_user?(player, viewer) }
+      return {message: turn_announcement(replay, viewer)} unless passer
       count = state[:passes].fetch(passer, []).size
+      return {message: turn_announcement(replay, viewer)} if count == 3
       {message: passing_instruction(state) + ' ' + _('Selected: %{count} of 3 cards.') % {count: count}}
     end
 
@@ -161,11 +161,30 @@ module GameRoomGames
     def legal_actions(replay, actor, context: nil)
       state = replay.state
       return super unless state[:phase] == :passing
-      return [] unless same_user?(state[:current_player], actor)
+      seat = active_actors(replay).find { |player| same_user?(player, actor) }
+      return [] unless seat
 
-      (known_hand(state, actor) - state[:passes].fetch(actor, [])).map do |card|
+      (known_hand(state, seat) - state[:passes].fetch(seat, [])).map do |card|
         {"kind" => "card", "action" => "select", "zone" => "hand", "card" => card, "card_id" => card}
       end
+    end
+
+    def active_actors(replay)
+      state = replay.state
+      return super unless state[:phase] == :passing
+      pending_passers(state)
+    end
+
+    def required_decision_key(replay, viewer)
+      return super unless replay&.state&.fetch(:phase, nil) == :passing
+      [:passing, replay.state[:round], viewer.to_s.downcase] if active_actors(replay).any? { |seat| same_user?(seat, viewer) }
+    end
+
+    def actions_during_bot_turn?; true; end
+
+    def concurrent_session_input?(before, after, selection)
+      selection['kind'] == 'card' && selection['action'] == 'select' && selection['zone'] == 'hand' &&
+        before.state[:phase] == :passing && after.state[:phase] == :passing && before.state[:round] == after.state[:round]
     end
 
     def action_for(selection, replay, actor, context: nil)
@@ -186,6 +205,11 @@ module GameRoomGames
     end
 
     protected
+
+    def pending_passers(state)
+      seats = state[:seats]
+      seats.rotate(seats.index(state[:current_player])).reject { |seat| state[:passes].fetch(seat, []).size >= 3 }
+    end
 
     # Keep original cards for the simultaneous exchange and private audit,
     # but a committed outgoing card is no longer selectable or read by H.
@@ -250,18 +274,20 @@ module GameRoomGames
       end
       return super unless event["action"] == "pass_card"
       actor = repository.actor_of(event, session)
-      return false unless state[:phase] == :passing && same_user?(state[:current_player], actor)
+      return false unless state[:phase] == :passing
+      seat = state[:seats].find { |player| same_user?(player, actor) }
+      return false unless seat
 
       card = event["value"]
-      hand = hand_for(state, actor)
+      hand = hand_for(state, seat)
       return false unless hand.include?(card)
-      selected = (state[:passes][state[:current_player]] ||= [])
-      return false if selected.include?(card)
+      selected = (state[:passes][seat] ||= [])
+      return false if selected.size >= 3 || selected.include?(card)
       selected << card
       return true if selected.size < 3
 
-      following = next_player(state, actor)
-      if state[:passes].key?(following)
+      following = pending_passers(state).first
+      unless following
         seats = state[:seats]
         hands = seats.map { |seat| state[:hands].fetch(seat) }
         passes = seats.map { |seat| state[:passes].fetch(seat) }

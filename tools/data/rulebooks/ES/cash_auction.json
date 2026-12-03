@@ -76,6 +76,9 @@
       },
       "paragraphs": [
         {
+          "es": "Primero se paga el premio. Si después te quedas sin puntos o no puedes cubrir la entrada de la siguiente subasta, quedas fuera en ese momento."
+        },
+        {
           "es": "Tras la subasta, todos pueden leer la pregunta y las respuestas A–D, pero solo responde quien la haya ganado. La pregunta aparece en un campo de texto de solo lectura. Pulsa Abajo para ir a la lista, elige con las flechas y confirma con Intro. No hay límite de tiempo para responder."
         },
         {
@@ -146,6 +149,9 @@
         "es": "Controles"
       },
       "paragraphs": [
+        {
+          "es": "Ctrl+B: marca la pregunta actual para informar de un error. Ctrl+Shift+B marca la anterior. Podrás describir el problema al salir de la mesa."
+        },
         {
           "es": "Intro en el campo del importe: enviar la oferta escrita."
         },
