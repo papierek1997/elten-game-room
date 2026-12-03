@@ -49,8 +49,11 @@ begin
   invalid.type('99999999')
   invalid.press(13)
   refused = invalid.actions.last
-  assert_equal(false, invalid.surface.action_rejected(refused, :invalid_bet))
-  assert_equal('99999999', invalid.input.text, 'Validation refusal erased the draft')
+  assert_equal(false, invalid.surface.action_rejected(refused, :invalid), 'A non-amount refusal consumed the draft')
+  assert_equal('99999999', invalid.input.text)
+  assert(invalid.surface.action_rejected(refused, :invalid_bet), 'The rejected amount was not cleared')
+  assert_equal(['', 0, 0], [invalid.input.text, invalid.input.index, invalid.input.check])
+  assert_equal([:game, 0], invalid.layout.focus_location)
   invalid.type('250')
   invalid.press(13)
   assert_equal('250', invalid.actions.last['answer'], 'Correcting rejected input failed')

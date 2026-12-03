@@ -18,7 +18,7 @@ module GameRoomGames
         if R.has_auction_action?(state, seat)
           GameSurfaces::QuestionSpec.new(id: auction_id(state), mode: :text,
             prompt: _('Bid amount'), digits_only: true,
-            show_submit_button: false, clear_on_submit: true, max_length: 8)
+            show_submit_button: false, clear_on_submit: true, clear_on_rejection: %w[invalid_bet], max_length: 8)
         elsif state[:phase] == :answering
           question = state[:question]
           GameSurfaces::QuestionSpec.new(id: question_id(state), mode: :single_choice,

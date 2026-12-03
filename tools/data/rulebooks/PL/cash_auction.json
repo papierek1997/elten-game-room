@@ -25,7 +25,7 @@
           "pl": "Koło ogłasza kategorię pytania wraz z nazwą zestawu. Pytanie będzie pochodzić z tej kategorii w podanym zestawie. Każdy gracz pozostający w meczu wpłaca wtedy 100 punktów do wspólnej puli. Kto nie ma na tę wpłatę, odpada na stałe. Punkty zgromadzone wcześniej w puli pozostają w niej."
         },
         {
-          "pl": "Licytujecie równocześnie, bez czekania na swoją kolej. Na początku licytacji jesteś w polu kwoty. Wpisz ofertę i zatwierdź ją Enterem. Przyjęta oferta czyści pole; po błędnej wpis zostaje, aby można go było poprawić. Słyszysz numer rundy, pulę, najwyższą ofertę i osobę prowadzącą."
+          "pl": "Licytujecie równocześnie, bez czekania na swoją kolej. Na początku licytacji wpisz kwotę i naciśnij Enter. Po przyjęciu oferty pole jest znów puste. Jeśli kwota jest za niska lub za wysoka, gra poda powód i możesz od razu wpisać inną. Usłyszysz numer rundy, pulę, najwyższą ofertę i nazwę gracza, który ją złożył."
         },
         {
           "pl": "Po ofercie prowadzący odlicza: po raz pierwszy, drugi i trzeci, domyślnie co trzy sekundy. Po trzeciej zapowiedzi licytacja pozostaje otwarta jeszcze przez jeden taki odstęp. Kończy ją dopiero ogłoszenie zwycięzcy. Każde podbicie rozpoczyna odliczanie od nowa. Przy domyślnych ustawieniach licytacja zamyka się po dwunastu sekundach bez nowej oferty. Jeśli nikt nie zalicytuje, pula przechodzi dalej."

@@ -10245,10 +10245,6 @@ msgid "Bidding for a contract"
 msgstr "Licytacja"
 
 #: games/generated/rulebooks/cash_auction.rb:14
-msgid "Bidding is simultaneous: you do not wait for a turn. The bid field has focus when the auction starts. Enter an amount and press Enter to make an offer. An accepted offer clears the field; an invalid one leaves your text so you can correct it. The current question round, pool, highest offer and leading player are announced."
-msgstr "Licytujecie równocześnie, bez czekania na swoją kolej. Na początku licytacji jesteś w polu kwoty. Wpisz ofertę i zatwierdź ją Enterem. Przyjęta oferta czyści pole; po błędnej wpis zostaje, aby można go było poprawić. Słyszysz numer rundy, pulę, najwyższą ofertę i osobę prowadzącą."
-
-#: games/generated/rulebooks/cash_auction.rb:14
 msgid "Bidding is simultaneous: you do not wait for a turn. The bid field has focus when the auction starts. Enter an amount and press Enter to make an offer. The current round, pool, highest offer and leading player are announced."
 msgstr ""
 
@@ -17495,6 +17491,10 @@ msgstr "Wszyscy odpowiadają na pytanie z quizu. Każda poprawna odpowiedź daje
 #: games/generated/rulebooks/quiz.rb:9
 msgid "Everyone answers the same question"
 msgstr "Wszyscy odpowiadają na to samo pytanie"
+
+#: games/generated/rulebooks/cash_auction.rb:14
+msgid "Everyone can bid at the same time. When the auction opens, type an amount and press Enter. An accepted bid clears the field. If the amount is too low or too high, you hear why and can type a new bid straight away. The game announces the round number, the pool, the highest bid and who made it."
+msgstr "Licytujecie równocześnie, bez czekania na swoją kolej. Na początku licytacji wpisz kwotę i naciśnij Enter. Po przyjęciu oferty pole jest znów puste. Jeśli kwota jest za niska lub za wysoka, gra poda powód i możesz od razu wpisać inną. Usłyszysz numer rundy, pulę, najwyższą ofertę i nazwę gracza, który ją złożył."
 
 #: games/generated/rulebooks/hearts.rb:10
 msgid "Everyone chooses their three cards at the same time. You do not have to wait for another player to finish."
