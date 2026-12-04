@@ -44,6 +44,15 @@
         },
         {
           "es": "Con los trabajadores seleccionados, busca «Construcción» con A o Mayús+A y pulsa Intro. Puedes encontrar edificios escribiendo las primeras letras de su nombre. Intro da la orden; Escape vuelve al mapa y anuncia tu selección. La agrupación está activada al principio. Para recuperar las órdenes de cada edificio directamente bajo A/Mayús+A, abre el menú de batalla con F10 y desactiva «Agrupar órdenes de construcción». Esta preferencia personal se guarda y también se aplica a la campaña."
+        },
+        {
+          "es": "La primera lista de Construcción muestra los edificios desbloqueados que se pueden levantar en el lugar indicado, aunque falten recursos. Tab cambia al catálogo completo, que incluye los edificios bloqueados y sus requisitos. Ambas listas siguen el desarrollo del asentamiento y permiten buscar por las primeras letras del nombre."
+        },
+        {
+          "es": "Después de Construcción, A/Mayús+A ofrece la obtención de recursos, la ayuda en obras, las reparaciones y el trabajo automático en el sector. A continuación aparecen el movimiento, los puntos de ruta, la parada y el embarque o la ocupación de puestos. Comportamiento reúne la recolección automática, la reparación automática y la postura. Los trabajadores solo ofrecen avanzar atacando, patrullar, concentrar el ataque, bloquear el paso y mantener la posición cuando adoptan una postura ofensiva."
+        },
+        {
+          "es": "W y Mayús+W recorren tus edificios. Los terraplenes, muros, puertas y torres defensivas se agrupan en Fortificaciones, con el total de puestos ocupados y disponibles. Intro abre el grupo; cada edificio conserva su ocupación y ubicación en la descripción. Escape vuelve al resumen del grupo. La torre de magos sigue siendo un edificio de reclutamiento independiente."
         }
       ]
     },
@@ -131,6 +140,9 @@
         },
         {
           "es": "Las bajas de un sector se agrupan en informes breves, por ejemplo tres arqueros y un mago en B1. La pérdida de un transporte menciona el vehículo sin enumerar a sus pasajeros. El fuego continuo cuenta como un solo incidente aunque los disparos fallen."
+        },
+        {
+          "es": "Las bajas de soldados, vehículos y edificios de un mismo sector se agrupan durante cuatro segundos de juego: ocho segundos reales a media velocidad, cuatro a velocidad normal, dos al doble y uno al cuádruple. Los avisos de bajas se leen con al menos tres segundos reales de separación. El historial se actualiza al instante; la derrota se anuncia sin esperar a que termine la agrupación."
         },
         {
           "es": "Tras el combate se anuncia que un sector ha sido defendido si tu equipo lo ocupaba sin enemigos detectados antes de la batalla, o conquistado si se lo arrebató al enemigo. Ambos avisos esperan 15 segundos sin combates que afecten al sector, incluidos los disparos a través de su límite. Deben quedar tropas de tu equipo allí, el sector debe ser visible y no puede contener enemigos detectados. Se cuentan las unidades y los edificios visibles destruidos o capturados por tu equipo, sin incluir a quienes huyeron ni a los pasajeros ocultos. Entrar en una casilla vacía no genera un aviso. Perder la visibilidad del sector termina el recuento de esa batalla."
@@ -257,7 +269,7 @@
           "es": "Ctrl+Tab / Ctrl+Shift+Tab: Recorrer objetivos útiles para los trabajadores."
         },
         {
-          "es": "W / Shift+W: Seleccionar un edificio."
+          "es": "W / Shift+W: Seleccionar un edificio o Fortificaciones; Intro abre el grupo."
         },
         {
           "es": "Ctrl+W: Incluir edificios sin órdenes."

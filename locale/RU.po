@@ -142,7 +142,7 @@ msgstr "%{building} у прохода в %{place}"
 msgid "%{building}: %{count}"
 msgstr "%{building}: %{count}"
 
-#: lib/sound_rts/playfield.rb:1147
+#: lib/sound_rts/playfield.rb:1172
 msgid "%{building}: %{direction}, towards %{place}"
 msgstr "%{building}: %{direction}, в сторону %{place}"
 
@@ -981,15 +981,15 @@ msgstr "%{move}; сбито фишек соперников: %{count}"
 msgid "%{move}; safe field"
 msgstr "%{move}; безопасное поле"
 
-#: lib/sound_rts/playfield.rb:826
+#: lib/sound_rts/playfield.rb:850
 msgid "%{name} is full."
 msgstr "%{name} заполнен."
 
-#: lib/sound_rts/playfield.rb:845
+#: lib/sound_rts/playfield.rb:869
 msgid "%{name} is ready at %{place}."
 msgstr "Строительство в секторе %{place} завершено: %{name}."
 
-#: lib/sound_rts/playfield.rb:840
+#: lib/sound_rts/playfield.rb:864
 msgid "%{name} lost at %{place}."
 msgstr "Потеря в секторе %{place}: %{name}."
 
@@ -1009,7 +1009,7 @@ msgstr "%{name}: полей: %{fields}; валюта: %{currency}; началь�
 msgid "%{name}: %{phase} has finished. Next: %{next_phase}."
 msgstr "%{name}: завершён этап «%{phase}». Далее: %{next_phase}."
 
-#: lib/sound_rts/playfield.rb:826
+#: lib/sound_rts/playfield.rb:850
 msgid "%{name}: all posts are already occupied."
 msgstr "%{name}: все посты уже заняты."
 
@@ -1156,7 +1156,7 @@ msgstr "%{place} захвачен. Нейтрализовано: %{buildings} и
 msgid "%{place} secured. Total neutralized: %{units}."
 msgstr "%{place} захвачен. Всего нейтрализовано: %{units}."
 
-#: lib/sound_rts/playfield.rb:839
+#: lib/sound_rts/playfield.rb:863
 msgid "%{place} under repeated attack."
 msgstr "%{place} подвергается повторным атакам."
 
@@ -1432,7 +1432,7 @@ msgstr "%{player} не может сделать ход. Ход завершён
 msgid "%{player} capitulated."
 msgstr "%{player} капитулировал."
 
-#: lib/sound_rts/playfield.rb:819
+#: lib/sound_rts/playfield.rb:843
 msgid "%{player} capitulates."
 msgstr "%{player} капитулирует."
 
@@ -1659,7 +1659,7 @@ msgstr "%{player} отклонил ваше приглашение в пару �
 msgid "%{player} declines the double."
 msgstr "%{player} отклоняет удвоение."
 
-#: lib/sound_rts/playfield.rb:819
+#: lib/sound_rts/playfield.rb:843
 msgid "%{player} defeated."
 msgstr "%{player}: поражение."
 
@@ -4053,7 +4053,7 @@ msgstr "%{side} выигрывает роббер: премия %{points} очк
 msgid "%{side}: %{games} games, %{below} below and %{above} above the line, %{total} in total"
 msgstr "%{side}: выиграно геймов %{games}, под чертой %{below}, над чертой %{above}, всего %{total}"
 
-#: lib/sound_rts/field_navigation.rb:195 lib/sound_rts/playfield.rb:495
+#: lib/sound_rts/field_navigation.rb:195 lib/sound_rts/playfield.rb:502
 msgid "%{side}: %{unit}, %{count}."
 msgstr "%{side}. %{unit}: %{count}."
 
@@ -4182,11 +4182,11 @@ msgstr "%{turn} Осталось секунд: %{seconds}."
 msgid "%{turn} %{stores}"
 msgstr "%{turn} %{stores}"
 
-#: lib/sound_rts/playfield.rb:1039
+#: lib/sound_rts/playfield.rb:1063
 msgid "%{unit} %{count}"
 msgstr "%{unit} %{count}"
 
-#: lib/sound_rts/playfield.rb:1036 lib/sound_rts/playfield.rb:1177 lib/sound_rts/playfield.rb:714 lib/sound_rts/playfield.rb:825
+#: lib/sound_rts/playfield.rb:1060 lib/sound_rts/playfield.rb:1202 lib/sound_rts/playfield.rb:735 lib/sound_rts/playfield.rb:849
 msgid "%{unit} %{number}"
 msgstr "%{unit} %{number}"
 
@@ -4198,7 +4198,7 @@ msgstr "%{unit} %{score}"
 msgid "%{unit}: %{change} points this round, %{score} total."
 msgstr "%{unit}: %{change} очков за раунд, всего %{score}."
 
-#: lib/sound_rts/playfield.rb:491 lib/sound_rts/playfield.rb:766 lib/sound_rts/playfield.rb:999
+#: lib/sound_rts/playfield.rb:1023 lib/sound_rts/playfield.rb:498 lib/sound_rts/playfield.rb:790
 msgid "%{unit}: %{count}"
 msgstr "%{unit}: %{count}"
 
@@ -6929,7 +6929,7 @@ msgstr "Операция публикации этой редакции черн
 msgid "A pung completed by the winning discard counts as exposed for fu. Other pungs held in your hand stay concealed. Adding a fourth tile to an exposed pung makes an exposed kong."
 msgstr "При подсчёте фу панг, завершённый выигрышным сбросом, считается открытым. Остальные панги на руке остаются закрытыми. Добавление четвёртой кости к открытому пангу образует открытый конг."
 
-#: lib/sound_rts/playfield.rb:820
+#: lib/sound_rts/playfield.rb:844
 msgid "A queued order at %{place} could not be carried out."
 msgstr "Не удалось выполнить приказ из очереди в секторе %{place}."
 
@@ -7505,11 +7505,11 @@ msgstr "Параметр «Добавить защитные карты» по �
 msgid "Add the chosen order to the queue"
 msgstr "Добавить выбранный приказ в очередь"
 
-#: lib/sound_rts/map_keys.rb:161 lib/sound_rts/playfield.rb:467
+#: lib/sound_rts/map_keys.rb:161 lib/sound_rts/playfield.rb:474
 msgid "Add the selection to a group"
 msgstr "Добавить выбранные отряды в группу"
 
-#: lib/sound_rts/map_keys.rb:120 lib/sound_rts/playfield.rb:1140
+#: lib/sound_rts/map_keys.rb:120 lib/sound_rts/playfield.rb:1165
 msgid "Add this sector to the route"
 msgstr "Добавить сектор в маршрут"
 
@@ -8236,7 +8236,7 @@ msgstr "Прицеливание и удар"
 msgid "Aiming sound (only for you)"
 msgstr "Звук прицела (только для вас)"
 
-#: lib/sound_rts/playfield.rb:857
+#: lib/sound_rts/playfield.rb:881
 msgctxt "Sound RTS map"
 msgid "Air transport"
 msgstr "Воздушный транспорт"
@@ -8254,7 +8254,7 @@ msgctxt "categories"
 msgid "Alcohol brand"
 msgstr "Марка алкогольного напитка"
 
-#: lib/sound_rts/playfield.rb:792
+#: lib/sound_rts/playfield.rb:816
 msgctxt "Sound RTS event channel"
 msgid "Alerts"
 msgstr "Предупреждения"
@@ -8263,7 +8263,7 @@ msgstr "Предупреждения"
 msgid "All"
 msgstr "Все"
 
-#: lib/sound_rts/playfield.rb:789
+#: lib/sound_rts/playfield.rb:813
 msgctxt "Sound RTS event channel"
 msgid "All"
 msgstr "Всё"
@@ -8335,7 +8335,7 @@ msgstr "Все игры"
 msgid "All hands are set. Betting begins."
 msgstr "Все выбрали комбинации. Начинаются ставки."
 
-#: lib/sound_rts/playfield.rb:776
+#: lib/sound_rts/playfield.rb:800
 msgid "All here: %{count}"
 msgstr "В этом секторе: %{count}"
 
@@ -8350,7 +8350,7 @@ msgstr "Ва-банк; %{amount}"
 msgid "All matches"
 msgstr "Все матчи"
 
-#: lib/sound_rts/playfield.rb:777
+#: lib/sound_rts/playfield.rb:801
 msgid "All on the map: %{count}"
 msgstr "Все на карте: %{count}"
 
@@ -8412,7 +8412,7 @@ msgstr "Все незамёрзшие утки участвуют в случа�
 msgid "All your matches in this phase are completed."
 msgstr "Все ваши матчи на этом этапе завершены."
 
-#: lib/sound_rts/playfield.rb:801
+#: lib/sound_rts/playfield.rb:825
 msgid "All your units have been defeated. You lose this match. You can still watch the remaining commanders fight."
 msgstr "Все твои войска разбиты. Ты проигрываешь эту партию. Ты можешь продолжить наблюдать за сражениями остальных командиров."
 
@@ -8427,7 +8427,7 @@ msgstr "Ва-банк означает ставку всех оставшихс�
 msgid "All-in puts in your remaining chips, subject to the betting limits. Other players still have to respond. If you cannot afford a full call, you may call with everything you have. An all-in smaller than a full raise does not normally let players who already acted raise again; several small increases must add up to a full raise before that right returns. If nobody can continue betting, the game completes the board where needed and compares the hands."
 msgstr "При олл-ине вы ставите все оставшиеся фишки с учётом лимитов ставок. Остальные игроки всё равно должны ответить. Если фишек не хватает для полного колла, можно уравнять ставку всеми имеющимися фишками. Олл-ин меньше полного повышения обычно не возвращает право повысить ставку игрокам, которые уже сделали ход; несколько небольших повышений должны в сумме составить полное повышение, чтобы это право вернулось. Если никто больше не может делать ставки, игра при необходимости открывает оставшиеся общие карты и сравнивает комбинации."
 
-#: lib/sound_rts/playfield.rb:989
+#: lib/sound_rts/playfield.rb:1013
 msgid "Allies: %{units}"
 msgstr "Союзники: %{units}"
 
@@ -8779,7 +8779,7 @@ msgstr "Объявления о размещении и снятии букв в
 msgid "Announcer volume"
 msgstr "Громкость диктора"
 
-#: lib/sound_rts/playfield.rb:1194
+#: lib/sound_rts/playfield.rb:1219
 msgid "Another building is required first."
 msgstr "Сначала постройте необходимое здание."
 
@@ -8946,12 +8946,12 @@ msgstr "Аркада"
 msgid "Arcade: shields and invisible ball"
 msgstr "Аркада: щиты и невидимый мяч"
 
-#: lib/sound_rts/playfield.rb:854
+#: lib/sound_rts/playfield.rb:878
 msgctxt "Sound RTS map"
 msgid "Archer"
 msgstr "Лучник"
 
-#: lib/sound_rts/playfield.rb:925
+#: lib/sound_rts/playfield.rb:949
 msgctxt "Sound RTS map"
 msgid "Archer armour"
 msgstr "Доспехи лучников"
@@ -9366,7 +9366,7 @@ msgstr "Атари-го: побеждает первый захват"
 msgid "Ataturk Hava alani"
 msgstr "Аэропорт Ататюрк"
 
-#: lib/sound_rts/playfield.rb:813 lib/sound_rts/playfield.rb:816
+#: lib/sound_rts/playfield.rb:837 lib/sound_rts/playfield.rb:840
 msgid "Attack %{place}"
 msgstr "Атака %{place}"
 
@@ -9382,7 +9382,7 @@ msgstr "Атакующие короли"
 msgid "Attacking kings introduces a separate five-card attack. The king of spades starts it; the king of hearts can answer it and add five more. Thus spades followed by hearts makes the next player draw ten, unless they defend again. It does not reverse play. The other kings are ordinary cards, and a king attack is not combined with a two-or-three attack."
 msgstr "Атака королями вводит отдельную атаку из пяти карт. Король пик начинает её; король червей может ответить и добавить ещё пять карт. Таким образом, пики, за которыми следуют черви, заставляют следующего игрока взять десять карт, если он снова не защитится. Это не меняет порядок игры. Остальные короли — обычные карты, и атака королями не комбинируется с атакой из двоек или троек."
 
-#: lib/sound_rts/playfield.rb:749
+#: lib/sound_rts/playfield.rb:773
 msgid "Attacking: %{name}"
 msgstr "Цель атаки: %{name}"
 
@@ -9460,11 +9460,11 @@ msgstr "Торговля: %{calls}."
 msgid "Auctioned: %{card}. %{bid}"
 msgstr "На аукционе: %{card}. %{bid}"
 
-#: lib/sound_rts/keyboard_commands.rb:129
+#: lib/sound_rts/keyboard_commands.rb:132
 msgid "Audible ticks off."
 msgstr "Звук тактов симуляции выключен."
 
-#: lib/sound_rts/keyboard_commands.rb:129
+#: lib/sound_rts/keyboard_commands.rb:132
 msgid "Audible ticks on."
 msgstr "Звук тактов симуляции включён."
 
@@ -10040,7 +10040,7 @@ msgstr "Бар: %{counts}."
 msgid "Barcelona board"
 msgstr "Поле Барселоны"
 
-#: lib/sound_rts/playfield.rb:871
+#: lib/sound_rts/playfield.rb:895
 msgctxt "Sound RTS map"
 msgid "Barracks"
 msgstr "Казармы"
@@ -10077,15 +10077,15 @@ msgstr "Лимит сражений"
 msgid "Battle limit (20 to 300)"
 msgstr "Лимит сражений (от 20 до 300)"
 
-#: games/sound_rts.rb:108 games/sound_rts.rb:47 lib/sound_rts/client.rb:240 lib/sound_rts/keyboard_commands.rb:105 lib/sound_rts/keyboard_commands.rb:141 lib/sound_rts/playfield.rb:160 lib/sound_rts/playfield.rb:433 lib/sound_rts/spectator_field.rb:36
+#: games/sound_rts.rb:108 games/sound_rts.rb:47 lib/sound_rts/client.rb:240 lib/sound_rts/keyboard_commands.rb:108 lib/sound_rts/keyboard_commands.rb:144 lib/sound_rts/playfield.rb:165 lib/sound_rts/playfield.rb:440 lib/sound_rts/spectator_field.rb:36
 msgid "Battle map"
 msgstr "Карта сражения"
 
-#: lib/sound_rts/keyboard_commands.rb:123
+#: lib/sound_rts/keyboard_commands.rb:126
 msgid "Battle time: %{minutes}:%{seconds}."
 msgstr "Время боя: %{minutes}:%{seconds}."
 
-#: lib/sound_rts/keyboard_commands.rb:133
+#: lib/sound_rts/keyboard_commands.rb:136
 msgid "Battlefield volume: %{value}%%."
 msgstr "Громкость поля боя: %{value}%%."
 
@@ -10097,7 +10097,7 @@ msgstr "Сыграно сражений: %{count} из %{limit}."
 msgid "Battleship"
 msgstr "Морской бой"
 
-#: lib/sound_rts/playfield.rb:865
+#: lib/sound_rts/playfield.rb:889
 msgctxt "Sound RTS map"
 msgid "Battleship"
 msgstr "Линкор"
@@ -10225,6 +10225,10 @@ msgstr "В начало"
 #: games/duck_racing_support/presentation.rb:661
 msgid "Begins lap %{lap}."
 msgstr "Начинает круг %{lap}."
+
+#: lib/sound_rts/playfield.rb:1148 lib/sound_rts/worker_menu.rb:29
+msgid "Behavior"
+msgstr "Поведение"
 
 #: games/generated/rulebooks/bridge.rb:41
 msgid "Being vulnerable raises both the rewards and the penalties. Who is vulnerable is announced at the start of each deal; V repeats it together with the deal number, the dealer, the contract and the tricks."
@@ -10547,7 +10551,7 @@ msgstr "Чёрный список"
 msgid "Blank"
 msgstr "Пустая клетка"
 
-#: lib/sound_rts/playfield.rb:918
+#: lib/sound_rts/playfield.rb:942
 msgctxt "Sound RTS map"
 msgid "Blight"
 msgstr "Мор"
@@ -10575,7 +10579,7 @@ msgstr "Блайнды, анте и рост ставок"
 msgid "Blinds: %{small} and %{big}."
 msgstr "Блайнды: %{small} и %{big}."
 
-#: lib/sound_rts/playfield.rb:1137
+#: lib/sound_rts/playfield.rb:1162
 msgid "Block the passage to %{place}"
 msgstr "Перекрыть проход в %{place}"
 
@@ -10583,11 +10587,11 @@ msgstr "Перекрыть проход в %{place}"
 msgid "Blocked by %{ball}."
 msgstr "Перекрывает шар: %{ball}."
 
-#: lib/sound_rts/playfield.rb:508
+#: lib/sound_rts/playfield.rb:515
 msgid "Blocked: %{place}"
 msgstr "Проход закрыт: %{place}"
 
-#: lib/sound_rts/playfield.rb:748
+#: lib/sound_rts/playfield.rb:772
 msgid "Blocking the passage"
 msgstr "Перекрывает проход"
 
@@ -10622,7 +10626,7 @@ msgstr "Размер доски"
 msgid "Board to use"
 msgstr "Используемая доска"
 
-#: lib/sound_rts/playfield.rb:1167
+#: lib/sound_rts/playfield.rb:1192
 msgid "Board: %{name}"
 msgstr "Погрузиться на транспорт: %{name}"
 
@@ -10823,7 +10827,7 @@ msgstr "Разрешение ничьей"
 msgid "Bridge"
 msgstr "Бридж"
 
-#: lib/sound_rts/playfield.rb:904
+#: lib/sound_rts/playfield.rb:928
 msgctxt "Sound RTS map"
 msgid "Bridge"
 msgstr "Мост"
@@ -10852,7 +10856,7 @@ msgstr "В бридж играют ровно четыре игрока."
 msgid "Bridge started: %{seats}."
 msgstr "Начинается бридж: %{seats}."
 
-#: lib/sound_rts/field_navigation.rb:254 lib/sound_rts/playfield.rb:509
+#: lib/sound_rts/field_navigation.rb:254 lib/sound_rts/playfield.rb:516
 msgid "Bridge to %{place}"
 msgstr "Мост в %{place}"
 
@@ -10985,7 +10989,7 @@ msgstr "Развивай поселение и победи орков."
 msgid "Build words on a shared board and make use of bonus squares."
 msgstr "Составляй слова на общей доске и используй клетки с бонусами."
 
-#: lib/sound_rts/building_menu.rb:52 lib/sound_rts/playfield.rb:1146
+#: lib/sound_rts/building_menu.rb:63 lib/sound_rts/playfield.rb:1171
 msgid "Build: %{name}"
 msgstr "Построить: %{name}"
 
@@ -10993,12 +10997,12 @@ msgstr "Построить: %{name}"
 msgid "Building"
 msgstr "Здание"
 
-#: lib/sound_rts/building_menu.rb:56 lib/sound_rts/playfield.rb:1123
+#: lib/sound_rts/playfield.rb:1147
 msgctxt "Sound RTS orders"
 msgid "Building"
 msgstr "Строительство"
 
-#: lib/sound_rts/playfield.rb:744
+#: lib/sound_rts/playfield.rb:768
 msgctxt "Sound RTS unit activity"
 msgid "Building"
 msgstr "Строит"
@@ -11006,11 +11010,11 @@ msgstr "Строит"
 msgid "Building and selling lists show the property's colour, existing buildings and the cost or proceeds. After an operation the list remains open while another operation is possible. If none is possible, the game explains that rather than offering an invalid building action."
 msgstr "Списки строительства и продажи показывают цвет участка, имеющиеся постройки и цену или выручку. После операции список остаётся открытым, пока доступны следующие операции. Если их нет, игра объясняет причину, а не предлагает недопустимое строительство."
 
-#: lib/sound_rts/building_menu.rb:73
+#: lib/sound_rts/building_menu.rb:99
 msgid "Building orders expanded."
 msgstr "Приказы строительства развёрнуты."
 
-#: lib/sound_rts/building_menu.rb:73
+#: lib/sound_rts/building_menu.rb:99
 msgid "Building orders grouped."
 msgstr "Приказы строительства сгруппированы."
 
@@ -11023,6 +11027,14 @@ msgstr "Перестройка приостановлена: %{name}"
 
 msgid "Building, selling and mortgage lists show costs or proceeds and remain open after an operation while more actions are available. Escape returns to the main game field."
 msgstr "Списки строительства, продажи и залога показывают расходы или выручку и остаются открытыми после операции, пока доступны другие действия. Escape возвращает на основное игровое поле."
+
+#: lib/sound_rts/building_menu.rb:69
+msgid "Building: all. Tab: available buildings."
+msgstr "Строительство: все здания. Tab: доступные здания."
+
+#: lib/sound_rts/building_menu.rb:69
+msgid "Building: available. Tab: all buildings."
+msgstr "Строительство: доступные здания. Tab: все здания."
 
 msgid "Buildings must be added and sold evenly across a complete colour group. A property cannot be mortgaged while any property in its colour group has a building."
 msgstr "Строить и продавать нужно равномерно по всей собранной цветовой группе. Нельзя заложить участок, пока хотя бы на одном участке его группы есть постройка."
@@ -11314,11 +11326,11 @@ msgstr "Миссии кампании"
 msgid "Campaign progress could not be saved."
 msgstr "Не удалось сохранить прохождение кампании."
 
-#: __app.rb:2486 __app.rb:3864 games/krowa_support/client.rb:220 games/krowa_support/client.rb:387 games/krowa_support/leaderboards.rb:239 games/rummy_ui.rb:26 lib/audio_ball/settings.rb:24 lib/axel_pong/settings.rb:41 lib/darts/settings.rb:44 lib/game_option_editor.rb:73 lib/game_room_screens.rb:411 lib/game_room_ui.rb:89 lib/game_screen.rb:760 lib/game_screen.rb:809 lib/game_surfaces/billiards_surface.rb:406 lib/game_surfaces/word_board.rb:208 lib/krowa_word_proposals.rb:119 lib/mania_pisania/client.rb:370 lib/mania_pisania/client.rb:751 lib/mania_pisania/text_import_dialog.rb:18 lib/quiz_contributions/views.rb:153 lib/quiz_contributions/views.rb:174 lib/sound_rts/client.rb:155 lib/table_voice_screen.rb:201 lib/tournaments/draft_details_editor.rb:123 lib/tournaments/draft_details_editor.rb:35 lib/tournaments/draft_editor.rb:42 lib/tournaments/local_fixed_team_execution_details.rb:40 lib/tournaments/local_fixed_team_execution_details.rb:68 lib/tournaments/local_test_dialogs.rb:182 lib/tournaments/local_test_dialogs.rb:213 lib/tournaments/match_entry_screen.rb:386 lib/tournaments/public_preview.rb:104 lib/tournaments/publication_editor.rb:82 lib/tournaments/server_forfeit_screen.rb:183 lib/tournaments/server_forfeit_screen.rb:207 lib/tournaments/server_forfeit_screen.rb:217 lib/tournaments/server_forfeit_screen.rb:30 lib/tournaments/server_forfeit_screen.rb:62 lib/tournaments/server_forfeit_screen.rb:86 lib/tournaments/tournament_dates_editor.rb:75 lib/tournaments/tournament_setup_editor.rb:31
+#: __app.rb:2486 __app.rb:3864 games/krowa_support/client.rb:220 games/krowa_support/client.rb:387 games/krowa_support/leaderboards.rb:239 games/rummy_ui.rb:26 lib/audio_ball/settings.rb:24 lib/axel_pong/settings.rb:41 lib/darts/settings.rb:44 lib/game_option_editor.rb:73 lib/game_room_screens.rb:411 lib/game_room_ui.rb:89 lib/game_screen.rb:760 lib/game_screen.rb:809 lib/game_surfaces/billiards_surface.rb:406 lib/game_surfaces/word_board.rb:208 lib/krowa_word_proposals.rb:119 lib/mania_pisania/client.rb:370 lib/mania_pisania/client.rb:751 lib/mania_pisania/text_import_dialog.rb:18 lib/quiz_contributions/views.rb:153 lib/quiz_contributions/views.rb:174 lib/sound_rts/building_menu.rb:74 lib/sound_rts/client.rb:155 lib/table_voice_screen.rb:201 lib/tournaments/draft_details_editor.rb:123 lib/tournaments/draft_details_editor.rb:35 lib/tournaments/draft_editor.rb:42 lib/tournaments/local_fixed_team_execution_details.rb:40 lib/tournaments/local_fixed_team_execution_details.rb:68 lib/tournaments/local_test_dialogs.rb:182 lib/tournaments/local_test_dialogs.rb:213 lib/tournaments/match_entry_screen.rb:386 lib/tournaments/public_preview.rb:104 lib/tournaments/publication_editor.rb:82 lib/tournaments/server_forfeit_screen.rb:183 lib/tournaments/server_forfeit_screen.rb:207 lib/tournaments/server_forfeit_screen.rb:217 lib/tournaments/server_forfeit_screen.rb:30 lib/tournaments/server_forfeit_screen.rb:62 lib/tournaments/server_forfeit_screen.rb:86 lib/tournaments/tournament_dates_editor.rb:75 lib/tournaments/tournament_setup_editor.rb:31
 msgid "Cancel"
 msgstr "Отмена"
 
-#: lib/sound_rts/playfield.rb:1133
+#: lib/sound_rts/playfield.rb:1158
 msgid "Cancel construction"
 msgstr "Отменить строительство"
 
@@ -11350,15 +11362,15 @@ msgstr "Перед изменением порядка фишек отменит
 msgid "Cancel the invitation to %{old} and invite %{new}?"
 msgstr "Отменить приглашение для %{old} и пригласить %{new}?"
 
-#: lib/sound_rts/playfield.rb:1158
+#: lib/sound_rts/playfield.rb:1183
 msgid "Cancel the last recruit"
 msgstr "Отменить последний приказ о найме"
 
-#: lib/sound_rts/playfield.rb:537 lib/sound_rts/playfield.rb:603
+#: lib/sound_rts/playfield.rb:544 lib/sound_rts/playfield.rb:618
 msgid "Cancel the last recruit?"
 msgstr "Отменить последний приказ о найме?"
 
-#: lib/sound_rts/playfield.rb:1135
+#: lib/sound_rts/playfield.rb:1160
 msgid "Cancel the last research project"
 msgstr "Отменить последнее исследование"
 
@@ -11377,7 +11389,7 @@ msgstr "Отменить подготовку этой единицы и вер�
 msgid "Cancel the unjudged round"
 msgstr "Отменить неоценённый раунд"
 
-#: lib/sound_rts/playfield.rb:1134
+#: lib/sound_rts/playfield.rb:1159
 msgid "Cancel the upgrade"
 msgstr "Отменить улучшение"
 
@@ -11413,7 +11425,7 @@ msgstr "Отмена матча турнира"
 msgid "Canne’s lands %{number}"
 msgstr "Земли Канна %{number}"
 
-#: lib/sound_rts/playfield.rb:883
+#: lib/sound_rts/playfield.rb:907
 msgctxt "Sound RTS map"
 msgid "Cannon tower"
 msgstr "Пушечная башня"
@@ -11786,7 +11798,7 @@ msgstr "Казино: автоматический крупье и фиксир�
 msgid "Cast from transport: %{spell}"
 msgstr "Применить с борта: %{spell}"
 
-#: lib/sound_rts/playfield.rb:869
+#: lib/sound_rts/playfield.rb:893
 msgctxt "Sound RTS map"
 msgid "Castle"
 msgstr "Замок"
@@ -11826,7 +11838,7 @@ msgstr "Кошка, голова, хвост — это игра в кости �
 msgid "Cat, head, tail is a dice game for two to eight players, created by TD Programs and inspired by Pig from RS Games. You play with one eight-sided die. Try to finish with more points than everyone else, deciding after each roll whether to keep going or save the points from your turn."
 msgstr "Кошка, голова, хвост — это игра с кубиками для двух до восьми игроков, созданная TD Programs и вдохновлённая Пигом из RS Games. Вы играете с одним восьмигранным кубиком. Старайтесь закончить с большим количеством очков, чем у остальных, после каждого броска решаете, продолжать ли или сохранять очки с вашего хода."
 
-#: lib/sound_rts/playfield.rb:856
+#: lib/sound_rts/playfield.rb:880
 msgctxt "Sound RTS map"
 msgid "Catapult"
 msgstr "Катапульта"
@@ -11889,7 +11901,7 @@ msgstr "Категория: %{category}. Игроки, которым не хв�
 msgid "Central station"
 msgstr "Центральный вокзал"
 
-#: lib/sound_rts/playfield.rb:706
+#: lib/sound_rts/playfield.rb:727
 msgid "Centre"
 msgstr "Центр"
 
@@ -12272,7 +12284,7 @@ msgstr "Проверка стола перед началом"
 msgid "Checking the table members"
 msgstr "Проверка участников стола"
 
-#: lib/sound_rts/playfield.rb:963
+#: lib/sound_rts/playfield.rb:987
 msgid "Checking this sector."
 msgstr "Получаем сведения о секторе."
 
@@ -12803,7 +12815,7 @@ msgstr "Выберите соперника."
 msgid "Choose an order by letter"
 msgstr "Выбрать приказ по букве"
 
-#: lib/sound_rts/playfield.rb:592
+#: lib/sound_rts/playfield.rb:603
 msgid "Choose an order with A first."
 msgstr "Сначала выберите приказ клавишей A."
 
@@ -13340,7 +13352,7 @@ msgstr "Чистый"
 msgid "Clear assignment"
 msgstr "Отменить назначение"
 
-#: lib/sound_rts/playfield.rb:458
+#: lib/sound_rts/playfield.rb:465
 msgid "Clear selection"
 msgstr "Снять выделение"
 
@@ -13469,7 +13481,7 @@ msgstr "Цвета"
 msgid "Columns"
 msgstr "Столбцы"
 
-#: lib/sound_rts/playfield.rb:791
+#: lib/sound_rts/playfield.rb:815
 msgctxt "Sound RTS event channel"
 msgid "Combat"
 msgstr "Бой"
@@ -13658,7 +13670,7 @@ msgstr "Сдать эту партию или фрейм"
 msgid "Concede this rack or frame?"
 msgstr "Сдать эту партию или фрейм?"
 
-#: lib/sound_rts/playfield.rb:1139
+#: lib/sound_rts/playfield.rb:1164
 msgid "Concentrate fire on: %{name}"
 msgstr "Сосредоточить атаку на: %{name}"
 
@@ -13762,7 +13774,7 @@ msgstr "Продолжить"
 msgid "Continue editing"
 msgstr "Продолжить редактирование"
 
-#: lib/sound_rts/playfield.rb:359
+#: lib/sound_rts/playfield.rb:364
 msgid "Continue playing"
 msgstr "Продолжить игру"
 
@@ -13816,7 +13828,7 @@ msgstr "Контракты, нулевые заявки и лишние взят
 msgid "Controls"
 msgstr "Управление"
 
-#: lib/sound_rts/playfield.rb:923
+#: lib/sound_rts/playfield.rb:947
 msgctxt "Sound RTS map"
 msgid "Conversion"
 msgstr "Обращение"
@@ -13924,7 +13936,7 @@ msgstr[2] "Стоимость: %{count} перьев."
 msgid "Cost: %{count} feathers."
 msgstr "Стоимость в перьях: %{count}."
 
-#: lib/sound_rts/field_navigation.rb:78 lib/sound_rts/map_keys.rb:117 lib/sound_rts/playfield.rb:443
+#: lib/sound_rts/field_navigation.rb:78 lib/sound_rts/map_keys.rb:117 lib/sound_rts/playfield.rb:450
 msgid "Costs and requirements"
 msgstr "Стоимость и требования"
 
@@ -14269,7 +14281,7 @@ msgstr "Звуки зрителей выключены."
 msgid "Crowd on."
 msgstr "Звуки зрителей включены."
 
-#: lib/sound_rts/playfield.rb:879
+#: lib/sound_rts/playfield.rb:903
 msgctxt "Sound RTS map"
 msgid "Crypt"
 msgstr "Склеп"
@@ -14772,7 +14784,7 @@ msgstr "Текущий гейм: Север–Юг %{ns}, Восток–Зап�
 msgid "Current identity: %{actor}"
 msgstr "Текущая учётная запись: %{actor}"
 
-#: lib/sound_rts/map_keys.rb:140 lib/sound_rts/playfield.rb:472
+#: lib/sound_rts/map_keys.rb:140 lib/sound_rts/playfield.rb:479
 msgid "Current objective"
 msgstr "Текущая цель"
 
@@ -15143,7 +15155,7 @@ msgctxt "categories"
 msgid "Dance"
 msgstr "Танец"
 
-#: lib/sound_rts/playfield.rb:888
+#: lib/sound_rts/playfield.rb:912
 msgctxt "Sound RTS map"
 msgid "Dark archer"
 msgstr "Тёмный лучник"
@@ -15488,7 +15500,7 @@ msgstr "Оборона и атака"
 msgid "Defending: %{player}."
 msgstr "Защищается %{player}."
 
-#: lib/sound_rts/playfield.rb:1128
+#: lib/sound_rts/playfield.rb:1153
 msgid "Defensive stance"
 msgstr "Оборонительная тактика"
 
@@ -15575,11 +15587,11 @@ msgstr "Удаление турнира"
 msgid "Deleting tournament draft"
 msgstr "Удаление черновика турнира"
 
-#: lib/sound_rts/playfield.rb:1162
+#: lib/sound_rts/playfield.rb:1187
 msgid "Deliver and return %{place}"
 msgstr "Доставить в %{place} и вернуться"
 
-#: lib/sound_rts/playfield.rb:898
+#: lib/sound_rts/playfield.rb:922
 msgctxt "Sound RTS map"
 msgid "Dense forest"
 msgstr "Густой лес"
@@ -15631,7 +15643,7 @@ msgstr "Описание (необязательно)"
 msgid "Deselect all games"
 msgstr "Снять выбор со всех игр"
 
-#: lib/sound_rts/playfield.rb:864
+#: lib/sound_rts/playfield.rb:888
 msgctxt "Sound RTS map"
 msgid "Destroyer"
 msgstr "Эсминец"
@@ -15825,11 +15837,11 @@ msgstr "Прямой удар возможен."
 msgid "Dirty tricks"
 msgstr "Контратаки"
 
-#: lib/sound_rts/playfield.rb:1129
+#: lib/sound_rts/playfield.rb:1154
 msgid "Disable automatic gathering"
 msgstr "Выключить автоматическую добычу"
 
-#: lib/sound_rts/playfield.rb:1130
+#: lib/sound_rts/playfield.rb:1155
 msgid "Disable automatic repair"
 msgstr "Выключить автоматический ремонт"
 
@@ -15837,7 +15849,7 @@ msgstr "Выключить автоматический ремонт"
 msgid "Disable my availability for automatic matches"
 msgstr "Выключить мою готовность к автоматическим матчам"
 
-#: lib/sound_rts/building_menu.rb:68
+#: lib/sound_rts/building_menu.rb:94
 msgid "Disabled"
 msgstr "Выключено"
 
@@ -15911,7 +15923,7 @@ msgctxt "categories"
 msgid "Disease"
 msgstr "Болезнь"
 
-#: lib/sound_rts/playfield.rb:1160
+#: lib/sound_rts/playfield.rb:1185
 msgid "Disembark at the vehicle"
 msgstr "Высадить у транспорта"
 
@@ -15919,11 +15931,11 @@ msgstr "Высадить у транспорта"
 msgid "Disembark here"
 msgstr "Высадиться здесь"
 
-#: lib/sound_rts/playfield.rb:1161
+#: lib/sound_rts/playfield.rb:1186
 msgid "Disembark upon arrival %{place}"
 msgstr "Высадить по прибытии в %{place}"
 
-#: lib/sound_rts/playfield.rb:1161
+#: lib/sound_rts/playfield.rb:1186
 msgid "Dismiss the guard"
 msgstr "Снять караул"
 
@@ -16206,7 +16218,7 @@ msgstr "Черновик сохранён в аккаунте."
 msgid "Draft: %{name}; game: %{game}"
 msgstr "Черновик: %{name}; игра: %{game}"
 
-#: lib/sound_rts/playfield.rb:859
+#: lib/sound_rts/playfield.rb:883
 msgctxt "Sound RTS map"
 msgid "Dragon"
 msgstr "Дракон"
@@ -16215,7 +16227,7 @@ msgstr "Дракон"
 msgid "Dragon battle"
 msgstr "Битва драконов"
 
-#: lib/sound_rts/playfield.rb:876
+#: lib/sound_rts/playfield.rb:900
 msgctxt "Sound RTS map"
 msgid "Dragon nest"
 msgstr "Гнездо дракона"
@@ -16850,7 +16862,7 @@ msgstr "На каждое слово отводится своё время, о�
 msgid "Earthwork"
 msgstr "Земляной вал"
 
-#: games/bridge/presentation.rb:241 lib/sound_rts/field_navigation.rb:269 lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:706
+#: games/bridge/presentation.rb:241 lib/sound_rts/field_navigation.rb:269 lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:727
 msgid "East"
 msgstr "Восток"
 
@@ -16919,7 +16931,7 @@ msgstr "Эхолокация: шум."
 msgid "Echolocation: tones."
 msgstr "Эхолокация: тоны."
 
-#: lib/sound_rts/playfield.rb:790
+#: lib/sound_rts/playfield.rb:814
 msgctxt "Sound RTS event channel"
 msgid "Economy"
 msgstr "Экономика"
@@ -17030,7 +17042,7 @@ msgstr "Элиминация, штрафы и время"
 msgid "Empty"
 msgstr "Пусто"
 
-#: lib/sound_rts/playfield.rb:420
+#: lib/sound_rts/playfield.rb:427
 msgid "Empty group."
 msgstr "Группа пуста."
 
@@ -17053,11 +17065,11 @@ msgstr "Взятие на проходе возможно только сраз�
 msgid "Enable additional player counts to play with three, five or six players."
 msgstr "Для игры втроём, впятером или вшестером включите дополнительные варианты числа игроков."
 
-#: lib/sound_rts/playfield.rb:1129
+#: lib/sound_rts/playfield.rb:1154
 msgid "Enable automatic gathering"
 msgstr "Включить автоматическую добычу"
 
-#: lib/sound_rts/playfield.rb:1130
+#: lib/sound_rts/playfield.rb:1155
 msgid "Enable automatic repair"
 msgstr "Включить автоматический ремонт"
 
@@ -17067,7 +17079,7 @@ msgstr "Включите готовность, когда захотите иг�
 msgid "Enable my availability for automatic matches"
 msgstr "Включить мою готовность к автоматическим матчам"
 
-#: lib/sound_rts/building_menu.rb:68
+#: lib/sound_rts/building_menu.rb:94
 msgid "Enabled"
 msgstr "Включено"
 
@@ -17086,7 +17098,7 @@ msgstr "Окружение и переворот фишек"
 msgid "End"
 msgstr "В конец"
 
-#: lib/sound_rts/playfield.rb:359 lib/sound_rts/playfield.rb:475
+#: lib/sound_rts/playfield.rb:364 lib/sound_rts/playfield.rb:482
 msgid "End battle"
 msgstr "Завершение битвы"
 
@@ -17211,11 +17223,11 @@ msgstr "Завершение игры"
 msgid "Ending the game"
 msgstr "Завершение игры"
 
-#: lib/sound_rts/playfield.rb:988
+#: lib/sound_rts/playfield.rb:1012
 msgid "Enemies: %{units}"
 msgstr "Противники: %{units}"
 
-#: lib/sound_rts/field_navigation.rb:170 lib/sound_rts/field_navigation.rb:195 lib/sound_rts/playfield.rb:496
+#: lib/sound_rts/field_navigation.rb:170 lib/sound_rts/field_navigation.rb:195 lib/sound_rts/playfield.rb:503
 msgid "Enemy"
 msgstr "Противник"
 
@@ -17947,7 +17959,7 @@ msgstr "Чётное"
 msgid "Even and odd"
 msgstr "Чётные и нечётные"
 
-#: lib/sound_rts/playfield.rb:543
+#: lib/sound_rts/playfield.rb:550
 msgid "Event channels"
 msgstr "Каналы событий"
 
@@ -18176,7 +18188,7 @@ msgstr "Тренажёр или спортивный снаряд"
 msgid "Exit"
 msgstr "Выход"
 
-#: lib/sound_rts/playfield.rb:922
+#: lib/sound_rts/playfield.rb:946
 msgctxt "Sound RTS map"
 msgid "Exorcism"
 msgstr "Изгнание нежити"
@@ -18202,7 +18214,7 @@ msgstr "Экспертный, мастерский и легендарный у�
 msgid "Explore across blocked passages without moving units"
 msgstr "Переместить курсор через препятствия, не двигая войска"
 
-#: lib/sound_rts/map_keys.rb:139 lib/sound_rts/playfield.rb:441
+#: lib/sound_rts/map_keys.rb:139 lib/sound_rts/playfield.rb:448
 msgid "Explore inside the sector"
 msgstr "Осмотреть сектор вблизи"
 
@@ -18497,7 +18509,7 @@ msgstr "Фаркл теперь завершает текущий круг ст�
 msgid "Farkle. %{player} lost %{points} points from this turn."
 msgstr "Фаркл. %{player} потерял %{points} очков за этот ход."
 
-#: lib/sound_rts/playfield.rb:870
+#: lib/sound_rts/playfield.rb:894
 msgctxt "Sound RTS map"
 msgid "Farm"
 msgstr "Ферма"
@@ -18589,11 +18601,11 @@ msgstr "Треугольник из пятнадцати шаров, без со
 msgid "Fifth set."
 msgstr "Пятый сет."
 
-#: lib/sound_rts/playfield.rb:1141
+#: lib/sound_rts/playfield.rb:1166
 msgid "Fight on the way here"
 msgstr "Идти сюда, атакуя по пути"
 
-#: lib/sound_rts/playfield.rb:836
+#: lib/sound_rts/playfield.rb:860
 msgid "Fighting at %{place}: %{count} more unit defeated."
 msgid_plural "Fighting at %{place}: %{count} more units defeated."
 msgstr[0] "Бои на %{place} продолжаются: побеждена ещё %{count} единица."
@@ -18647,11 +18659,11 @@ msgstr "Итоговый счёт после вычитания стоимост
 msgid "Find a free tile and press Enter to mark it. Then find another free matching tile and press Enter to remove both. The first selection alone removes nothing. A mismatched second tile leaves the first selected. Press Enter again on the first tile, or Escape, to cancel the selection. The game does not list matching pairs for you."
 msgstr "Найдите свободную кость и отметьте её Enter. Затем найдите другую свободную подходящую кость и нажмите Enter, чтобы убрать обе. Первое выделение ничего не удаляет. При неподходящей второй кости первая остаётся выбранной. Повторный Enter на первой кости или Escape отменяет выбор. Готового списка пар игра не предлагает."
 
-#: lib/sound_rts/playfield.rb:438
+#: lib/sound_rts/playfield.rb:445
 msgid "Find a sector"
 msgstr "Найти сектор"
 
-#: lib/sound_rts/map_keys.rb:116 lib/sound_rts/playfield.rb:444 lib/sound_rts/playfield.rb:767
+#: lib/sound_rts/map_keys.rb:116 lib/sound_rts/playfield.rb:451 lib/sound_rts/playfield.rb:791
 msgid "Find a unit or building"
 msgstr "Найти отряд или здание"
 
@@ -18858,7 +18870,7 @@ msgstr "Первый день турнира"
 msgid "First, the game gives you one word to type. It then adds another, but reads aloud only the new word."
 msgstr "Сначала игра предлагает набрать одно слово. Затем добавляет ещё одно, но озвучивает только новое слово."
 
-#: lib/sound_rts/keyboard_commands.rb:120
+#: lib/sound_rts/keyboard_commands.rb:123
 msgid "First-person view."
 msgstr "Вид от первого лица."
 
@@ -19188,11 +19200,11 @@ msgstr "Следите за мячом по звуку"
 msgid "Follow the called balls and complete your ticket in 30-, 75-, 80- or 90-ball bingo."
 msgstr "Следи за шарами и заполняй билет в бинго на 30, 75, 80 или 90 шаров."
 
-#: lib/sound_rts/map_keys.rb:123 lib/sound_rts/playfield.rb:456
+#: lib/sound_rts/map_keys.rb:123 lib/sound_rts/playfield.rb:463
 msgid "Follow the selected unit"
 msgstr "Следить за выбранным юнитом"
 
-#: lib/sound_rts/field_navigation.rb:140 lib/sound_rts/keyboard_commands.rb:120
+#: lib/sound_rts/field_navigation.rb:140 lib/sound_rts/keyboard_commands.rb:123
 msgid "Following %{unit}."
 msgstr "Под наблюдением: %{unit}."
 
@@ -19340,12 +19352,12 @@ msgstr "Запрет добора с базара отключает остал�
 msgid "Forbidden Tomes"
 msgstr "Запрещённые тома"
 
-#: lib/sound_rts/playfield.rb:905
+#: lib/sound_rts/playfield.rb:929
 msgctxt "Sound RTS map"
 msgid "Ford"
 msgstr "Брод"
 
-#: lib/sound_rts/playfield.rb:901
+#: lib/sound_rts/playfield.rb:925
 msgctxt "Sound RTS map"
 msgid "Forest"
 msgstr "Лес"
@@ -19374,17 +19386,21 @@ msgstr "Техническое поражение — решение орган�
 msgid "Forfeits use technical small-point scores based on the game's target and variant. A participant losing by forfeit receives zero tournament points, including when several participants share last place."
 msgstr "При техническом поражении малые очки определяются лимитом и вариантом игры. Проигравший получает ноль турнирных очков, в том числе когда несколько участников делят последнее место."
 
-#: lib/sound_rts/playfield.rb:873
+#: lib/sound_rts/playfield.rb:897
 msgctxt "Sound RTS map"
 msgid "Forge"
 msgstr "Кузница"
 
-#: lib/sound_rts/playfield.rb:887
+#: lib/sound_rts/fortification_menu.rb:17 lib/sound_rts/fortification_menu.rb:56
+msgid "Fortifications"
+msgstr "Укрепления"
+
+#: lib/sound_rts/playfield.rb:911
 msgctxt "Sound RTS map"
 msgid "Fortified gate"
 msgstr "Укреплённые ворота"
 
-#: lib/sound_rts/playfield.rb:886
+#: lib/sound_rts/playfield.rb:910
 msgctxt "Sound RTS map"
 msgid "Fortified wall"
 msgstr "Укреплённая стена"
@@ -19539,7 +19555,7 @@ msgstr "В Свободной печати нужно перепечатыват
 msgid "Free ball available."
 msgstr "Доступен свободный шар."
 
-#: lib/sound_rts/field_navigation.rb:187 lib/sound_rts/playfield.rb:502
+#: lib/sound_rts/field_navigation.rb:187 lib/sound_rts/playfield.rb:509
 msgid "Free building plots: %{count}."
 msgstr "Свободные участки: %{count}."
 
@@ -19587,7 +19603,7 @@ msgstr "Во французское таро теперь могут играт�
 msgid "French: single zero and la partage"
 msgstr "Французское: один ноль и la partage"
 
-#: lib/sound_rts/field_navigation.rb:170 lib/sound_rts/field_navigation.rb:195 lib/sound_rts/playfield.rb:496
+#: lib/sound_rts/field_navigation.rb:170 lib/sound_rts/field_navigation.rb:195 lib/sound_rts/playfield.rb:503
 msgid "Friendly"
 msgstr "Союзники"
 
@@ -19993,7 +20009,7 @@ msgstr "Вокзал Констанцы"
 msgid "Gara de Nord"
 msgstr "Северный вокзал"
 
-#: lib/sound_rts/playfield.rb:1167
+#: lib/sound_rts/playfield.rb:1192
 msgid "Garrison %{name}"
 msgstr "Занять пост %{name}"
 
@@ -20001,20 +20017,20 @@ msgstr "Занять пост %{name}"
 msgid "Gas"
 msgstr "Топливо"
 
-#: lib/sound_rts/playfield.rb:885
+#: lib/sound_rts/playfield.rb:909
 msgctxt "Sound RTS map"
 msgid "Gate"
 msgstr "Ворота"
 
-#: lib/sound_rts/playfield.rb:1144 lib/sound_rts/playfield.rb:1156
+#: lib/sound_rts/playfield.rb:1169 lib/sound_rts/playfield.rb:1181
 msgid "Gather timber"
 msgstr "Заготавливать древесину"
 
-#: lib/sound_rts/playfield.rb:743
+#: lib/sound_rts/playfield.rb:767
 msgid "Gathering resources"
 msgstr "Собирает ресурсы"
 
-#: lib/sound_rts/playfield.rb:743
+#: lib/sound_rts/playfield.rb:767
 msgid "Gathering timber"
 msgstr "Заготавливает древесину"
 
@@ -20125,11 +20141,11 @@ msgstr "Голы используют эффекты голов Axel Pong и з�
 msgid "Going around the board"
 msgstr "Движение по доске"
 
-#: lib/sound_rts/playfield.rb:753
+#: lib/sound_rts/playfield.rb:777
 msgid "Going to cast: %{spell}, %{place}."
 msgstr "Идёт применить заклинание: %{spell}, %{place}."
 
-#: lib/sound_rts/map_keys.rb:118 lib/sound_rts/playfield.rb:991 lib/sound_rts/spectator_field.rb:68
+#: lib/sound_rts/map_keys.rb:118 lib/sound_rts/playfield.rb:1015 lib/sound_rts/spectator_field.rb:68
 msgid "Gold"
 msgstr "Золото"
 
@@ -20141,7 +20157,7 @@ msgstr "Золото %{count}"
 msgid "Gold %{value}"
 msgstr "Золото %{value}"
 
-#: lib/sound_rts/field_navigation.rb:175 lib/sound_rts/field_navigation.rb:183 lib/sound_rts/playfield.rb:499 lib/sound_rts/spectator_field.rb:89
+#: lib/sound_rts/field_navigation.rb:175 lib/sound_rts/field_navigation.rb:183 lib/sound_rts/playfield.rb:506 lib/sound_rts/spectator_field.rb:89
 msgid "Gold deposit: %{count}."
 msgstr "Золота в месторождении: %{count}."
 
@@ -20149,7 +20165,7 @@ msgstr "Золота в месторождении: %{count}."
 msgid "Gold rush"
 msgstr "Золотая лихорадка"
 
-#: lib/sound_rts/playfield.rb:341
+#: lib/sound_rts/playfield.rb:346
 msgid "Gold: %{count}."
 msgstr "Золото: %{count}."
 
@@ -20157,7 +20173,7 @@ msgstr "Золото: %{count}."
 msgid "Gold: %{gold}. Timber: %{wood}."
 msgstr "Золото: %{gold}. Древесина: %{wood}."
 
-#: lib/sound_rts/playfield.rb:398
+#: lib/sound_rts/playfield.rb:405
 msgid "Gold: %{gold}. Timber: %{wood}. Housing: %{used} of %{total}."
 msgstr "Золото: %{gold}. Древесина: %{wood}. Занято мест: %{used} из %{total}."
 
@@ -20177,7 +20193,7 @@ msgstr "Удачные карты"
 msgid "Good!"
 msgstr "Хорошо!"
 
-#: lib/sound_rts/playfield.rb:894
+#: lib/sound_rts/playfield.rb:918
 msgctxt "Sound RTS map"
 msgid "Great hall"
 msgstr "Большой зал"
@@ -20202,7 +20218,7 @@ msgstr "Группа %{group}; матч %{number}; %{players}"
 msgid "Group %{number}"
 msgstr "Группа %{number}"
 
-#: lib/sound_rts/playfield.rb:421
+#: lib/sound_rts/playfield.rb:428
 msgid "Group %{number} saved."
 msgstr "Группа %{number} сохранена."
 
@@ -20210,7 +20226,7 @@ msgstr "Группа %{number} сохранена."
 msgid "Group and knockout planning is not available yet."
 msgstr "Планирование групп и плей-офф пока недоступно."
 
-#: lib/sound_rts/building_menu.rb:68 lib/sound_rts/playfield.rb:473
+#: lib/sound_rts/building_menu.rb:94 lib/sound_rts/playfield.rb:480
 msgid "Group building orders"
 msgstr "Группировать приказы строительства"
 
@@ -20246,7 +20262,7 @@ msgstr "Групповой этап: %{state}"
 msgid "Group that share across the map"
 msgstr "Выбрать такую долю единиц по всей карте"
 
-#: lib/sound_rts/playfield.rb:463 lib/sound_rts/playfield.rb:710
+#: lib/sound_rts/playfield.rb:470 lib/sound_rts/playfield.rb:731
 msgid "Groups"
 msgstr "Группы"
 
@@ -20286,7 +20302,7 @@ msgstr "Защита"
 msgid "Guard against the kitty"
 msgstr "Защита против прикупа"
 
-#: lib/sound_rts/playfield.rb:881
+#: lib/sound_rts/playfield.rb:905
 msgctxt "Sound RTS map"
 msgid "Guard tower"
 msgstr "Сторожевая башня"
@@ -20342,7 +20358,7 @@ msgstr "Управляйте нестабильным звуковым приц�
 msgid "Guided missile"
 msgstr "Управляемая ракета"
 
-#: lib/sound_rts/playfield.rb:858
+#: lib/sound_rts/playfield.rb:882
 msgctxt "Sound RTS map"
 msgid "Gunship"
 msgstr "Боевой дирижабль"
@@ -20513,7 +20529,7 @@ msgstr "Здоровье, мана, пассажиры и ход улучшен�
 msgid "Health, mana, passengers, research and upgrade progress"
 msgstr "Здоровье, мана, пассажиры, ход исследований и улучшений"
 
-#: lib/sound_rts/fleet_presentation.rb:103 lib/sound_rts/playfield.rb:1064
+#: lib/sound_rts/fleet_presentation.rb:103 lib/sound_rts/playfield.rb:1088
 msgid "Health: %{current} of %{maximum}."
 msgstr "Здоровье: %{current} из %{maximum}."
 
@@ -20546,7 +20562,7 @@ msgstr "Небесная и земная руки сейчас не дают п�
 msgid "Helix"
 msgstr "Гребной винт"
 
-#: lib/sound_rts/playfield.rb:1148
+#: lib/sound_rts/playfield.rb:1173
 msgid "Help build: %{name}"
 msgstr "Помочь со строительством: %{name}"
 
@@ -20577,7 +20593,7 @@ msgstr "ГЭС Джердап"
 msgid "High card"
 msgstr "Старшая карта"
 
-#: lib/sound_rts/playfield.rb:967 lib/sound_rts/playfield.rb:987 lib/sound_rts/spectator_field.rb:58
+#: lib/sound_rts/playfield.rb:1011 lib/sound_rts/playfield.rb:991 lib/sound_rts/spectator_field.rb:58
 msgid "High ground"
 msgstr "Возвышенность"
 
@@ -20636,7 +20652,7 @@ msgstr "Хобби"
 msgid "Hold Ctrl with R T Y U I O P or F G H J K L ; to select that troop type across the map. Ctrl+S selects the whole army. Shift+S or Alt+S selects everyone in this sector; add Ctrl for the whole map."
 msgstr "Удерживая Ctrl, нажмите R T Y U I O P либо F G H J K L или точку с запятой, чтобы выбрать всех бойцов данного типа на карте. Ctrl+S выбирает всё войско. Shift+S или Alt+S выбирает рабочих и войска в секторе; добавьте Ctrl для выбора на всей карте."
 
-#: lib/sound_rts/playfield.rb:1138
+#: lib/sound_rts/playfield.rb:1163
 msgid "Hold position"
 msgstr "Удерживать позицию"
 
@@ -20652,7 +20668,7 @@ msgstr "Удержите заставу во время набега, затем
 msgid "Hold'em uses blinds: forced bets made before seeing the hand develop. The small blind defaults to 5 and the big blind to 10. Both must be positive, and the big blind cannot be smaller. Five-card draw normally uses an ante of 5 from everyone instead. Its amount must be positive and no greater than the starting stack. Use blinds in five-card draw replaces that ante with blinds. Even with ante, the base big-blind value supplies the minimum betting unit."
 msgstr "В холдеме используются блайнды — обязательные ставки до развития раздачи. По умолчанию малый блайнд равен 5, а большой — 10. Оба должны быть положительными, причём большой блайнд не может быть меньше малого. В пятикарточном дро-покере обычно вместо них каждый игрок вносит анте 5. Анте должно быть положительным и не превышать начальный стек. Параметр использования блайндов в дро-покере заменяет ими анте. Даже при игре с анте базовый размер большого блайнда задаёт минимальную единицу ставки."
 
-#: lib/sound_rts/playfield.rb:747
+#: lib/sound_rts/playfield.rb:771
 msgid "Holding position"
 msgstr "Удерживает позицию"
 
@@ -20776,7 +20792,7 @@ msgstr "Онёры"
 msgid "Honours are also scored above the line, whoever holds them, even a defender. Four of the five top trumps (ace, king, queen, jack, ten) in one hand earn 100 and all five earn 150. In no trump, all four aces in one hand earn 150. The table settings can turn honours off."
 msgstr "Онёры также записываются над чертой независимо от владельца, даже если это защитник. Четыре из пяти старших козырей — туз, король, дама, валет, десятка — на одной руке дают 100 очков, все пять — 150. Без козыря четыре туза на одной руке дают 150. Онёры можно отключить в настройках стола."
 
-#: lib/sound_rts/playfield.rb:914
+#: lib/sound_rts/playfield.rb:938
 msgctxt "Sound RTS map"
 msgid "Horseshoes"
 msgstr "Подковы"
@@ -20804,7 +20820,7 @@ msgstr "Места %{count}"
 msgid "Housing needed: %{count}."
 msgstr "Нужно мест: %{count}."
 
-#: lib/sound_rts/playfield.rb:343
+#: lib/sound_rts/playfield.rb:348
 msgid "Housing: %{used} of %{total}."
 msgstr "Занято мест: %{used} из %{total}."
 
@@ -20969,7 +20985,7 @@ msgstr "Комбинации из одинаковых карт"
 msgid "Identities, off by default, also permits three or four identical cards: the same rank and suit from different decks. This is different from an ordinary set, whose suits must differ. An identity combination gains an extra 10 points per card when scoring melds; the elimination mode still does not award points for melds."
 msgstr "Настройка «Комбинации из одинаковых карт» по умолчанию отключена. Она разрешает комбинации из трёх или четырёх карт одного достоинства и одной масти из разных колод. В обычной группе масти должны различаться. При подсчёте комбинаций каждая карта в комбинации из одинаковых карт приносит ещё 10 очков. В режиме на выбывание очки за комбинации по-прежнему не начисляются."
 
-#: lib/sound_rts/playfield.rb:1069 lib/sound_rts/playfield.rb:740
+#: lib/sound_rts/playfield.rb:1093 lib/sound_rts/playfield.rb:764
 msgid "Idle"
 msgstr "Без задания"
 
@@ -22065,7 +22081,7 @@ msgstr "Индивидуальный вид спорта"
 msgid "Indonesian board"
 msgstr "Индонезийское поле"
 
-#: lib/sound_rts/playfield.rb:853
+#: lib/sound_rts/playfield.rb:877
 msgctxt "Sound RTS map"
 msgid "Infantry"
 msgstr "Пехотинец"
@@ -22099,11 +22115,11 @@ msgstr "Насекомое"
 msgid "Inspect the board"
 msgstr "Просмотреть доску"
 
-#: lib/sound_rts/playfield.rb:457
+#: lib/sound_rts/playfield.rb:464
 msgid "Inspect the selection"
 msgstr "Описать выбранные объекты"
 
-#: lib/sound_rts/map_keys.rb:115 lib/sound_rts/playfield.rb:434 lib/sound_rts/spectator_field.rb:37
+#: lib/sound_rts/map_keys.rb:115 lib/sound_rts/playfield.rb:441 lib/sound_rts/spectator_field.rb:37
 msgid "Inspect this sector"
 msgstr "Осмотреть сектор"
 
@@ -22511,7 +22527,7 @@ msgstr "Калах (сеять в своё хранилище и получат�
 msgid "Kalah: use your store and earn another move"
 msgstr "Калах: используй свой магазин и заработай ещё один ход"
 
-#: lib/sound_rts/playfield.rb:868
+#: lib/sound_rts/playfield.rb:892
 msgctxt "Sound RTS map"
 msgid "Keep"
 msgstr "Крепость"
@@ -22578,7 +22594,7 @@ msgstr "Сохранить этот черновик?"
 msgid "Keep this hand: %{hand}"
 msgstr "Оставить комбинацию: %{hand}"
 
-#: lib/sound_rts/playfield.rb:1154
+#: lib/sound_rts/playfield.rb:1179
 msgid "Keep training: %{name}"
 msgstr "Непрерывная подготовка: %{name}"
 
@@ -22880,7 +22896,7 @@ msgstr "L: ваша библиотека. Ctrl+L: просматривать п�
 msgid "Lack of access to server tables no longer blocks the entire Settings window. Settings that do not need that access remain available."
 msgstr "Отсутствие доступа к столам на сервере больше не блокирует всё окно настроек. Настройки, которые не требуют этого доступа, остаются доступны."
 
-#: lib/sound_rts/playfield.rb:907
+#: lib/sound_rts/playfield.rb:931
 msgctxt "Sound RTS map"
 msgid "Lake"
 msgstr "Озеро"
@@ -22890,7 +22906,7 @@ msgctxt "categories"
 msgid "Lake, sea or ocean"
 msgstr "Озеро, море или океан"
 
-#: lib/sound_rts/playfield.rb:513
+#: lib/sound_rts/playfield.rb:520
 msgid "Land exits: %{places}."
 msgstr "Сухопутные проходы: %{places}."
 
@@ -22976,7 +22992,7 @@ msgstr "Последний подтверждённый собственный �
 msgid "Last game history"
 msgstr "История последней партии"
 
-#: lib/sound_rts/playfield.rb:970
+#: lib/sound_rts/playfield.rb:994
 msgid "Last known enemies: %{units}"
 msgstr "Здесь были замечены противники: %{units}"
 
@@ -22995,7 +23011,7 @@ msgstr "Последний бросок: %{dice}"
 msgid "Last roll: %{dice}."
 msgstr "Последний бросок: %{dice}."
 
-#: lib/sound_rts/playfield.rb:966
+#: lib/sound_rts/playfield.rb:990
 msgid "Last seen: %{terrain}"
 msgstr "По последним сведениям: %{terrain}"
 
@@ -23015,7 +23031,7 @@ msgstr "Последний день турнира"
 msgid "Last update"
 msgstr "Последнее обновление"
 
-#: lib/sound_rts/playfield.rb:1075
+#: lib/sound_rts/playfield.rb:1099
 msgid "Last waypoint: %{place}."
 msgstr "Конечная точка маршрута: %{place}."
 
@@ -23695,7 +23711,7 @@ msgstr "Долгие партии и столы с активным чатом �
 msgid "LongGammon"
 msgstr "LongGammon"
 
-#: lib/sound_rts/playfield.rb:913
+#: lib/sound_rts/playfield.rb:937
 msgctxt "Sound RTS map"
 msgid "Longbows"
 msgstr "Длинные луки"
@@ -23727,7 +23743,7 @@ msgstr "Техническое поражение"
 msgid "Loss for %{player}: %{amount}."
 msgstr "Проигрыш игрока %{player}: %{amount}."
 
-#: lib/sound_rts/playfield.rb:842
+#: lib/sound_rts/playfield.rb:866
 msgid "Losses %{place}, %{units}."
 msgstr "Потери в %{place}: %{units}."
 
@@ -23926,12 +23942,12 @@ msgstr "MCR: 88 фань"
 msgid "Made Bridge announcements shorter, clarified bidding and improved navigation between your hand and dummy. Trump cards now use the same sound as in Spades."
 msgstr "Сокращены объявления в бридже, уточнены подсказки при торговле и улучшены переходы между своей рукой и картами болвана. При розыгрыше козыря теперь звучит тот же сигнал, что и в пиках."
 
-#: lib/sound_rts/playfield.rb:860
+#: lib/sound_rts/playfield.rb:884
 msgctxt "Sound RTS map"
 msgid "Mage"
 msgstr "Маг"
 
-#: lib/sound_rts/playfield.rb:877
+#: lib/sound_rts/playfield.rb:901
 msgctxt "Sound RTS map"
 msgid "Mage tower"
 msgstr "Башня магов"
@@ -23964,7 +23980,7 @@ msgstr "Вариант маджонга"
 msgid "Mahjong: aim of the game"
 msgstr "Маджонг: цель игры"
 
-#: lib/sound_rts/playfield.rb:911
+#: lib/sound_rts/playfield.rb:935
 msgctxt "Sound RTS map"
 msgid "Mail armour"
 msgstr "Кольчуга"
@@ -24093,11 +24109,11 @@ msgctxt "categories"
 msgid "Mammal"
 msgstr "Млекопитающее"
 
-#: lib/sound_rts/playfield.rb:1164
+#: lib/sound_rts/playfield.rb:1189
 msgid "Man the post %{name}"
 msgstr "На пост %{name}"
 
-#: lib/sound_rts/playfield.rb:1163
+#: lib/sound_rts/playfield.rb:1188
 msgid "Man the posts"
 msgstr "Занять посты"
 
@@ -24175,7 +24191,7 @@ msgstr "Большое спасибо guliwer, paulinux, postukujący и turekco
 msgid "Many thanks to guliwer, postukujący and turekcom for the new games and improvements!"
 msgstr "Большое спасибо guliwer, postukujący и turekcom за новые игры и улучшения!"
 
-#: lib/sound_rts/playfield.rb:477 lib/sound_rts/practice_view.rb:37
+#: lib/sound_rts/playfield.rb:484 lib/sound_rts/practice_view.rb:37
 msgid "Map view"
 msgstr "Просмотр карты"
 
@@ -24227,7 +24243,7 @@ msgstr "Отметка чисел"
 msgid "Marking the current bingo call."
 msgstr "Отметка текущего шара бинго."
 
-#: lib/sound_rts/playfield.rb:906
+#: lib/sound_rts/playfield.rb:930
 msgctxt "Sound RTS map"
 msgid "Marsh"
 msgstr "Болото"
@@ -24487,12 +24503,12 @@ msgstr "Максимум бросков за ход"
 msgid "Maximum tournament participants"
 msgstr "Максимум участников турнира"
 
-#: lib/sound_rts/playfield.rb:897
+#: lib/sound_rts/playfield.rb:921
 msgctxt "Sound RTS map"
 msgid "Meadow"
 msgstr "Луг"
 
-#: lib/sound_rts/playfield.rb:960
+#: lib/sound_rts/playfield.rb:984
 msgctxt "Sound RTS terrain"
 msgid "Meadows"
 msgstr "Луга"
@@ -24530,7 +24546,7 @@ msgstr "Комбинация %{number}: %{cards}"
 msgid "Melds on the table"
 msgstr "Комбинации на столе"
 
-#: lib/sound_rts/playfield.rb:812
+#: lib/sound_rts/playfield.rb:836
 msgid "Melee at %{place}"
 msgstr "Ближний бой в %{place}"
 
@@ -24633,7 +24649,7 @@ msgstr "Микрофон включён"
 msgid "Mileage and victory bonuses"
 msgstr "Расстояние и бонусы за победу"
 
-#: lib/sound_rts/playfield.rb:872
+#: lib/sound_rts/playfield.rb:896
 msgctxt "Sound RTS map"
 msgid "Mill"
 msgstr "Мельница"
@@ -24642,7 +24658,7 @@ msgstr "Мельница"
 msgid "Mine"
 msgstr "Мина"
 
-#: lib/sound_rts/playfield.rb:1144 lib/sound_rts/playfield.rb:1156
+#: lib/sound_rts/playfield.rb:1169 lib/sound_rts/playfield.rb:1181
 msgid "Mine gold"
 msgstr "Добывать золото"
 
@@ -24654,7 +24670,7 @@ msgstr "Минимум очков для записи результата хо�
 msgid "Minimum score to enter the game"
 msgstr "Минимум очков для первой записи"
 
-#: lib/sound_rts/playfield.rb:743
+#: lib/sound_rts/playfield.rb:767
 msgid "Mining gold"
 msgstr "Добывает золото"
 
@@ -24662,11 +24678,11 @@ msgstr "Добывает золото"
 msgid "Minute"
 msgstr "Минута"
 
-#: lib/sound_rts/keyboard_commands.rb:126
+#: lib/sound_rts/keyboard_commands.rb:129
 msgid "Minute bell off."
 msgstr "Минутный сигнал выключен."
 
-#: lib/sound_rts/keyboard_commands.rb:126
+#: lib/sound_rts/keyboard_commands.rb:129
 msgid "Minute bell on."
 msgstr "Минутный сигнал включён."
 
@@ -24847,7 +24863,7 @@ msgstr "Побеждает тот, у кого больше всего очко�
 msgid "Mountain"
 msgstr "Гора"
 
-#: lib/sound_rts/playfield.rb:902
+#: lib/sound_rts/playfield.rb:926
 msgctxt "Sound RTS map"
 msgid "Mountain"
 msgstr "Гора"
@@ -24919,7 +24935,7 @@ msgstr "Переместитесь вперёд. Количество клето
 msgid "Move forward or back by a random distance from %{first} to %{last} squares."
 msgstr "Переместитесь вперёд или назад на случайное число клеток от %{first} до %{last}."
 
-#: lib/sound_rts/map_keys.rb:119 lib/sound_rts/playfield.rb:1124
+#: lib/sound_rts/map_keys.rb:119 lib/sound_rts/playfield.rb:1149
 msgid "Move here"
 msgstr "Идти сюда"
 
@@ -24939,7 +24955,7 @@ msgstr "Переместить выбранного участника вниз"
 msgid "Move the selected person up"
 msgstr "Переместить выбранного участника вверх"
 
-#: lib/sound_rts/playfield.rb:1125
+#: lib/sound_rts/playfield.rb:1150
 msgid "Move to %{place}"
 msgstr "Двигаться к %{place}"
 
@@ -24992,7 +25008,7 @@ msgstr "Команды перемещения недоступны в этом �
 msgid "Moving"
 msgstr "В движении"
 
-#: lib/sound_rts/playfield.rb:758
+#: lib/sound_rts/playfield.rb:782
 msgctxt "Sound RTS unit activity"
 msgid "Moving"
 msgstr "В пути"
@@ -25184,7 +25200,7 @@ msgstr "Естественное укрытие"
 msgid "Near the target: the barrel"
 msgstr "Приближение к цели: бочка"
 
-#: lib/sound_rts/playfield.rb:862
+#: lib/sound_rts/playfield.rb:886
 msgctxt "Sound RTS map"
 msgid "Necromancer"
 msgstr "Некромант"
@@ -25345,15 +25361,15 @@ msgstr "Следующий борт в заказанной последоват
 msgid "Next event channel"
 msgstr "Следующий канал событий"
 
-#: lib/sound_rts/map_keys.rb:208 lib/sound_rts/playfield.rb:550
+#: lib/sound_rts/map_keys.rb:208 lib/sound_rts/playfield.rb:557
 msgid "Next event in this channel"
 msgstr "Следующее событие в этом канале"
 
-#: lib/sound_rts/map_keys.rb:175 lib/sound_rts/map_keys.rb:180 lib/sound_rts/playfield.rb:447
+#: lib/sound_rts/map_keys.rb:175 lib/sound_rts/map_keys.rb:180 lib/sound_rts/playfield.rb:454
 msgid "Next idle worker"
 msgstr "Следующий свободный рабочий"
 
-#: lib/sound_rts/playfield.rb:435
+#: lib/sound_rts/playfield.rb:442
 msgid "Next object here"
 msgstr "Следующий объект в секторе"
 
@@ -25373,7 +25389,7 @@ msgstr "Следующий раунд"
 msgid "Next set"
 msgstr "Следующий сет"
 
-#: lib/sound_rts/playfield.rb:1096
+#: lib/sound_rts/playfield.rb:1120
 msgid "Next: %{unit}."
 msgstr "На очереди: %{unit}."
 
@@ -25555,6 +25571,10 @@ msgstr "Ставок пока нет"
 msgid "No bids yet."
 msgstr "Ставок ещё нет."
 
+#: lib/sound_rts/building_menu.rb:72
+msgid "No buildings are available here. Tab: all buildings."
+msgstr "Здесь нет доступных зданий. Tab: все здания."
+
 #: games/bridge/presentation.rb:616 games/bridge/presentation.rb:623
 msgid "No calls have been made yet."
 msgstr "Заявок пока не было."
@@ -25681,7 +25701,7 @@ msgstr "Нет сброса"
 msgid "No dora indicators."
 msgstr "Нет индикаторов дора."
 
-#: lib/sound_rts/playfield.rb:559
+#: lib/sound_rts/playfield.rb:566
 msgid "No events in this channel."
 msgstr "В этом канале нет событий."
 
@@ -25724,7 +25744,7 @@ msgstr "Без ада"
 msgid "No houses in the bank: sell all buildings in %{group} at half price"
 msgstr "В банке нет домов: продать все постройки группы %{group} за полцены"
 
-#: lib/sound_rts/playfield.rb:392
+#: lib/sound_rts/playfield.rb:399
 msgid "No idle workers."
 msgstr "Нет свободных рабочих."
 
@@ -25802,7 +25822,7 @@ msgstr "Нет подходящего участка."
 msgid "No matching sector."
 msgstr "Подходящих секторов нет."
 
-#: lib/sound_rts/playfield.rb:392 lib/sound_rts/playfield.rb:576 lib/sound_rts/playfield.rb:764
+#: lib/sound_rts/fortification_menu.rb:31 lib/sound_rts/fortification_menu.rb:54 lib/sound_rts/playfield.rb:399 lib/sound_rts/playfield.rb:585 lib/sound_rts/playfield.rb:788
 msgid "No matching units."
 msgstr "У вас нет таких отрядов."
 
@@ -25869,7 +25889,7 @@ msgstr "Ни у кого из соперников не осталось фиш�
 msgid "No opposing piece attacks %{field}."
 msgstr "Ни одна фигура соперника не атакует %{field}."
 
-#: lib/sound_rts/building_menu.rb:47 lib/sound_rts/field_navigation.rb:77 lib/sound_rts/playfield.rb:532 lib/sound_rts/playfield.rb:602 lib/sound_rts/playfield.rb:612 lib/sound_rts/playfield.rb:623
+#: lib/sound_rts/building_menu.rb:51 lib/sound_rts/field_navigation.rb:77 lib/sound_rts/playfield.rb:539 lib/sound_rts/playfield.rb:617 lib/sound_rts/playfield.rb:627 lib/sound_rts/playfield.rb:642
 msgid "No orders of this kind are available here."
 msgstr "Здесь нет доступных приказов этого типа."
 
@@ -25964,11 +25984,11 @@ msgstr "Арендная плата не взимается: эта недвиж
 msgid "No results"
 msgstr "Ничего не найдено"
 
-#: lib/sound_rts/playfield.rb:821
+#: lib/sound_rts/playfield.rb:845
 msgid "No room for %{unit} at %{place}. The cost has been refunded."
 msgstr "В секторе %{place} нет места для юнита «%{unit}». Ресурсы возвращены."
 
-#: lib/sound_rts/playfield.rb:822
+#: lib/sound_rts/playfield.rb:846
 msgid "No room to disembark %{place}."
 msgstr "Нет места для высадки в %{place}."
 
@@ -26177,7 +26197,7 @@ msgstr "Обычно один диск размещается на пустой 
 msgid "Normally, Space draws one tile. You may start drawing only once in a turn. If a legal play is available afterwards, you can make it; if none is available, your turn ends. Without any playable tile and with an empty boneyard, the game passes automatically. Having drawn is not permission to keep pressing Space for more tiles."
 msgstr "Обычно Пробел берёт одну кость. Добор разрешён только один раз за ход. Если после него появился допустимый ход, его можно сделать; иначе ход заканчивается. Если подходящей кости нет и базар пуст, ход пропускается автоматически. Повторные нажатия Пробела после добора не позволяют брать новые кости."
 
-#: games/bridge/presentation.rb:240 lib/sound_rts/field_navigation.rb:268 lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:706
+#: games/bridge/presentation.rb:240 lib/sound_rts/field_navigation.rb:268 lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:727
 msgid "North"
 msgstr "Север"
 
@@ -26209,11 +26229,11 @@ msgstr "Север–Юг %{ns}, Восток–Запад %{ew}"
 msgid "North-South vulnerable"
 msgstr "Север–Юг в зоне"
 
-#: lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:706
+#: lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:727
 msgid "Northeast"
 msgstr "Северо-восток"
 
-#: lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:706
+#: lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:727
 msgid "Northwest"
 msgstr "Северо-запад"
 
@@ -26237,15 +26257,15 @@ msgstr "Слишком мало шаров дошло до бортов при �
 msgid "Not enough cushion contacts before the second object ball."
 msgstr "Недостаточно касаний бортов до второго прицельного шара."
 
-#: lib/sound_rts/playfield.rb:1184
+#: lib/sound_rts/playfield.rb:1209
 msgid "Not enough gold or timber."
 msgstr "Не хватает золота или древесины."
 
-#: lib/sound_rts/playfield.rb:1185
+#: lib/sound_rts/playfield.rb:1210
 msgid "Not enough housing."
 msgstr "Не хватает жилья."
 
-#: lib/sound_rts/playfield.rb:1192
+#: lib/sound_rts/playfield.rb:1217
 msgid "Not enough mana."
 msgstr "Недостаточно маны."
 
@@ -26277,7 +26297,7 @@ msgstr "Примечание автору"
 msgid "Nothing changes hands until the recipient accepts. Both sides must still afford their payments and own the offered properties. Mortgaged properties and streets in a group with buildings cannot be traded. A bot may decline an apparently fair face-value purchase because the property completes or protects an important group; the printed price is not a promise that the owner will sell."
 msgstr "Имущество и деньги переходят к новым владельцам только после принятия предложения. На этот момент у обеих сторон должны оставаться средства для указанных выплат и право собственности на предложенную недвижимость. Нельзя обменивать заложенную недвижимость и улицы из групп, где есть здания. Бот может отклонить внешне выгодную покупку по номинальной цене, если объект завершает или защищает важную группу; указанная на карточке цена не обязывает владельца продавать."
 
-#: lib/sound_rts/fleet_presentation.rb:101 lib/sound_rts/playfield.rb:1032 lib/sound_rts/playfield.rb:330 lib/sound_rts/playfield.rb:372
+#: lib/sound_rts/fleet_presentation.rb:101 lib/sound_rts/keyboard_commands.rb:102 lib/sound_rts/playfield.rb:1056 lib/sound_rts/playfield.rb:335 lib/sound_rts/playfield.rb:377
 msgid "Nothing selected."
 msgstr "Ничего не выбрано."
 
@@ -26430,7 +26450,7 @@ msgstr "Ты наблюдаешь за битвой. Alt+F11 меняет пер
 msgid "Occupied seats, including bots"
 msgstr "Количество игроков, включая ботов"
 
-#: lib/sound_rts/playfield.rb:899
+#: lib/sound_rts/playfield.rb:923
 msgctxt "Sound RTS map"
 msgid "Ocean"
 msgstr "Океан"
@@ -26447,7 +26467,7 @@ msgstr "Нечётные или чётные"
 msgid "Off the water"
 msgstr "Вне воды"
 
-#: lib/sound_rts/playfield.rb:1127
+#: lib/sound_rts/playfield.rb:1152
 msgid "Offensive stance"
 msgstr "Наступательная тактика"
 
@@ -27002,17 +27022,17 @@ msgstr "Параметры: %{options}"
 msgid "Or Word Tower, a cooperative game. Words are drawn, and everyone takes turns entering guesses while seeing what the other players have entered."
 msgstr "Другой вариант — совместная «Башня слов». Игра выбирает слова, а участники по очереди вводят попытки и видят ответы друг друга."
 
-#: lib/sound_rts/playfield.rb:895
+#: lib/sound_rts/playfield.rb:919
 msgctxt "Sound RTS map"
 msgid "Orc barracks"
 msgstr "Орочьи казармы"
 
-#: lib/sound_rts/playfield.rb:893
+#: lib/sound_rts/playfield.rb:917
 msgctxt "Sound RTS map"
 msgid "Orc warrior"
 msgstr "Орк-воин"
 
-#: lib/sound_rts/playfield.rb:892
+#: lib/sound_rts/playfield.rb:916
 msgctxt "Sound RTS map"
 msgid "Orc worker"
 msgstr "Орк-рабочий"
@@ -27021,7 +27041,7 @@ msgstr "Орк-рабочий"
 msgid "Orchid flower"
 msgstr "Орхидея"
 
-#: lib/sound_rts/keyboard_commands.rb:102
+#: lib/sound_rts/keyboard_commands.rb:105
 msgid "Order cancelled."
 msgstr "Выбор приказа отменён."
 
@@ -27033,7 +27053,7 @@ msgstr ""
 msgid "Order given."
 msgstr "Приказ отдан."
 
-#: lib/sound_rts/playfield.rb:827
+#: lib/sound_rts/playfield.rb:851
 msgid "Order partially carried out."
 msgstr "Приказ выполнен частично."
 
@@ -27053,15 +27073,15 @@ msgstr "Расположите звуки от низкого к высоком�
 msgid "Order the sounds."
 msgstr "Расположите звуки по высоте."
 
-#: lib/sound_rts/keyboard_commands.rb:63 lib/sound_rts/playfield.rb:534
+#: lib/sound_rts/keyboard_commands.rb:63 lib/sound_rts/playfield.rb:541
 msgid "Orders"
 msgstr "Приказы"
 
-#: lib/sound_rts/playfield.rb:531
+#: lib/sound_rts/playfield.rb:538
 msgid "Orders are loading."
 msgstr "Загружаем доступные приказы."
 
-#: lib/sound_rts/playfield.rb:442
+#: lib/sound_rts/playfield.rb:449
 msgid "Orders for the selection"
 msgstr "Приказы для выбранного отряда или здания"
 
@@ -27451,7 +27471,7 @@ msgstr "Пара %{team} выполняет контракт."
 msgid "Pass"
 msgstr "Пас"
 
-#: lib/sound_rts/playfield.rb:903
+#: lib/sound_rts/playfield.rb:927
 msgctxt "Sound RTS map"
 msgid "Pass"
 msgstr "Перевал"
@@ -27538,11 +27558,11 @@ msgstr "Вставленный текст"
 msgid "Path to a local Liblouis table"
 msgstr "Путь к локальной таблице Liblouis"
 
-#: lib/sound_rts/playfield.rb:1142
+#: lib/sound_rts/playfield.rb:1167
 msgid "Patrol to this sector and back"
 msgstr "Патрулировать маршрут до этого сектора и обратно"
 
-#: lib/sound_rts/playfield.rb:755
+#: lib/sound_rts/playfield.rb:779
 msgid "Patrolling"
 msgstr "Патрулирует"
 
@@ -27749,11 +27769,11 @@ msgctxt "categories"
 msgid "Phone brand"
 msgstr "Марка телефонов"
 
-#: lib/sound_rts/playfield.rb:1163
+#: lib/sound_rts/playfield.rb:1188
 msgid "Pick up units here"
 msgstr "Забрать отсюда отряды"
 
-#: lib/sound_rts/playfield.rb:1164
+#: lib/sound_rts/playfield.rb:1189
 msgid "Pick up: %{name}"
 msgstr "Забрать: %{name}"
 
@@ -27774,7 +27794,7 @@ msgstr "Шашка выбрана. Выберите назначение."
 msgid "Piece selection cancelled."
 msgstr "Выбор фигуры отменён."
 
-#: lib/sound_rts/playfield.rb:896
+#: lib/sound_rts/playfield.rb:920
 msgctxt "Sound RTS map"
 msgid "Pig farm"
 msgstr "Свинарник"
@@ -27890,7 +27910,7 @@ msgstr "Места определяются по очкам после посл�
 msgid "Placing a disc"
 msgstr "Установка фишки"
 
-#: lib/sound_rts/playfield.rb:900
+#: lib/sound_rts/playfield.rb:924
 msgctxt "Sound RTS map"
 msgid "Plain"
 msgstr "Равнина"
@@ -28143,7 +28163,7 @@ msgstr "Сыгранные слова"
 msgid "Player"
 msgstr "Игрок"
 
-#: games/duck_racing_support/challenge_presentation.rb:237 lib/sound_rts/playfield.rb:818
+#: games/duck_racing_support/challenge_presentation.rb:237 lib/sound_rts/playfield.rb:842
 msgid "Player %{number}"
 msgstr "Игрок %{number}"
 
@@ -28652,7 +28672,7 @@ msgstr "Пул: в одну лузу"
 msgid "Poor!"
 msgstr "Слабо!"
 
-#: lib/sound_rts/field_navigation.rb:255 lib/sound_rts/playfield.rb:510
+#: lib/sound_rts/field_navigation.rb:255 lib/sound_rts/playfield.rb:517
 msgid "Portal to %{place}"
 msgstr "Портал в %{place}"
 
@@ -28688,7 +28708,7 @@ msgstr "При чтении позиции сначала называется �
 msgid "Posting the proposal was not confirmed. Retry to check its status."
 msgstr "Публикация предложения не подтверждена. Повторите отправку, чтобы проверить её состояние."
 
-#: lib/sound_rts/playfield.rb:731
+#: lib/sound_rts/fortification_menu.rb:14 lib/sound_rts/playfield.rb:745
 msgid "Posts: %{count} of %{capacity}"
 msgstr "Посты: %{count} из %{capacity}"
 
@@ -29241,7 +29261,7 @@ msgstr "Предыдущее действие"
 msgid "Previous alert"
 msgstr "Предыдущее оповещение"
 
-#: lib/sound_rts/playfield.rb:450
+#: lib/sound_rts/playfield.rb:457
 msgid "Previous building"
 msgstr "Предыдущее здание"
 
@@ -29249,11 +29269,11 @@ msgstr "Предыдущее здание"
 msgid "Previous event channel"
 msgstr "Предыдущий канал событий"
 
-#: lib/sound_rts/map_keys.rb:207 lib/sound_rts/playfield.rb:549
+#: lib/sound_rts/map_keys.rb:207 lib/sound_rts/playfield.rb:556
 msgid "Previous event in this channel"
 msgstr "Предыдущее событие в этом канале"
 
-#: lib/sound_rts/playfield.rb:436
+#: lib/sound_rts/playfield.rb:443
 msgid "Previous object here"
 msgstr "Предыдущий объект в секторе"
 
@@ -29281,11 +29301,11 @@ msgstr "Результаты предыдущего этапа турнира"
 msgid "Previous trick: %{cards}. Won by %{seat}."
 msgstr "Предыдущая взятка: %{cards}. Взятку взял %{seat}."
 
-#: lib/sound_rts/playfield.rb:452
+#: lib/sound_rts/playfield.rb:459
 msgid "Previous troop group"
 msgstr "Предыдущая группа войск"
 
-#: lib/sound_rts/playfield.rb:861
+#: lib/sound_rts/playfield.rb:885
 msgctxt "Sound RTS map"
 msgid "Priest"
 msgstr "Жрец"
@@ -29618,7 +29638,7 @@ msgstr "Прошли: %{players}"
 msgid "Qualifying places per group"
 msgstr "Число выходящих из каждой группы"
 
-#: lib/sound_rts/playfield.rb:1144 lib/sound_rts/playfield.rb:1156
+#: lib/sound_rts/playfield.rb:1169 lib/sound_rts/playfield.rb:1181
 msgid "Quarry stone"
 msgstr "Добывать камень"
 
@@ -29741,7 +29761,7 @@ msgstr "Количество вопросов: %{count}"
 msgid "Queue the default order for the target"
 msgstr "Добавить в очередь приказ по умолчанию для выбранной цели"
 
-#: lib/sound_rts/playfield.rb:696
+#: lib/sound_rts/playfield.rb:717
 msgid "Queued: %{order}"
 msgstr "В очереди: %{order}"
 
@@ -29958,7 +29978,7 @@ msgstr "Повысить на %{raise}; полный платёж %{amount}"
 msgid "Raise by:"
 msgstr "Повысить на:"
 
-#: lib/sound_rts/playfield.rb:920
+#: lib/sound_rts/playfield.rb:944
 msgctxt "Sound RTS map"
 msgid "Raise the dead"
 msgstr "Поднять мертвецов"
@@ -30014,7 +30034,7 @@ msgstr "Случайные слова, выживание"
 msgid "Randomly"
 msgstr "Случайно"
 
-#: lib/sound_rts/playfield.rb:811
+#: lib/sound_rts/playfield.rb:835
 msgid "Ranged attack at %{place}"
 msgstr "Обстрел в %{place}"
 
@@ -30254,7 +30274,7 @@ msgstr "Причина победы: %{reason}"
 msgid "Rebound from the %{cushion}."
 msgstr "Отскок: %{cushion}."
 
-#: lib/sound_rts/playfield.rb:916
+#: lib/sound_rts/playfield.rb:940
 msgctxt "Sound RTS map"
 msgid "Recall"
 msgstr "Заклинание возврата"
@@ -30334,7 +30354,7 @@ msgstr "Замена джокера"
 msgid "Recruit three archers, then hold the settlement through the raid."
 msgstr "Подготовьте трёх лучников и защитите поселение от набега."
 
-#: lib/sound_rts/playfield.rb:846
+#: lib/sound_rts/playfield.rb:870
 msgid "Recruited: %{name}, %{place}."
 msgstr "Подготовлено: %{name}, %{place}."
 
@@ -30582,7 +30602,7 @@ msgstr "Регистрация вне разрешённого срока."
 msgid "Reinforced air transports"
 msgstr "Усиленные воздушные транспорты"
 
-#: lib/sound_rts/playfield.rb:912
+#: lib/sound_rts/playfield.rb:936
 msgctxt "Sound RTS map"
 msgid "Reinforced arrows"
 msgstr "Усиленные стрелы"
@@ -30800,15 +30820,15 @@ msgstr "Арендная плата указана на карточке соб�
 msgid "Reorganised and edited the README in all five languages. Game rules remain in the separate rulebooks."
 msgstr "README упорядочен и отредактирован на всех пяти языках. Правила игр по-прежнему находятся в отдельных документах."
 
-#: lib/sound_rts/playfield.rb:1150
+#: lib/sound_rts/playfield.rb:1175
 msgid "Repair all buildings"
 msgstr "Починить все здания"
 
-#: lib/sound_rts/playfield.rb:1149
+#: lib/sound_rts/playfield.rb:1174
 msgid "Repair: %{name}"
 msgstr "Отремонтировать: %{name}"
 
-#: lib/sound_rts/playfield.rb:745
+#: lib/sound_rts/playfield.rb:769
 msgid "Repairing"
 msgstr "Ремонтирует"
 
@@ -30962,7 +30982,7 @@ msgstr "Выставить заново и разбить самому"
 msgid "Rerack and let the opponent break"
 msgstr "Выставить заново и отдать разбитие сопернику"
 
-#: lib/sound_rts/playfield.rb:844
+#: lib/sound_rts/playfield.rb:868
 msgid "Research complete: %{name}."
 msgstr "Исследование завершено: %{name}."
 
@@ -30970,7 +30990,7 @@ msgstr "Исследование завершено: %{name}."
 msgid "Research paused: %{name}"
 msgstr "Исследование приостановлено: %{name}"
 
-#: lib/sound_rts/fleet_presentation.rb:94 lib/sound_rts/playfield.rb:1082 lib/sound_rts/playfield.rb:1151
+#: lib/sound_rts/fleet_presentation.rb:94 lib/sound_rts/playfield.rb:1106 lib/sound_rts/playfield.rb:1176
 msgid "Research: %{name}"
 msgstr "Исследовать: %{name}"
 
@@ -31006,7 +31026,7 @@ msgstr "Перетасовка исчерпанной колоды во врем
 msgid "Resolve what happens on your landing square before the next player takes a turn. If a card or move starts a challenge, finish it before continuing."
 msgstr "Обработайте события клетки остановки до хода следующего игрока. Если карта или движение запускают испытание, закончите его перед продолжением."
 
-#: lib/sound_rts/playfield.rb:471
+#: lib/sound_rts/playfield.rb:478
 msgid "Resources and housing"
 msgstr "Ресурсы и жильё"
 
@@ -31026,7 +31046,7 @@ msgstr "Начать партию заново"
 msgid "Restart mission"
 msgstr "Начать задание заново"
 
-#: lib/sound_rts/playfield.rb:915
+#: lib/sound_rts/playfield.rb:939
 msgctxt "Sound RTS map"
 msgid "Restoration"
 msgstr "Восстановление"
@@ -31142,7 +31162,7 @@ msgstr "Возобновление сохраняет игру, настройк
 msgid "Resupplying area"
 msgstr "Место пополнения запасов"
 
-#: lib/sound_rts/playfield.rb:921
+#: lib/sound_rts/playfield.rb:945
 msgctxt "Sound RTS map"
 msgid "Resurrection"
 msgstr "Воскрешение"
@@ -31194,11 +31214,11 @@ msgstr "Вернуться к заданию"
 msgid "Return to the Cue control with Tab. Left and Right turn anticlockwise and clockwise by one degree. Hold Shift for 0.1-degree steps or Ctrl for 0.01 degree. Up and Down change power by one percent, or 0.1 percent with Shift. Releasing an aiming arrow reads a short ball, cushion or pocket description. K reads the exact angle and F the power."
 msgstr "Вернитесь к управлению кием клавишей Tab. Стрелки влево и вправо поворачивают против часовой стрелки и по ней на один градус. С Shift шаг составляет 0,1 градуса, с Ctrl — 0,01. Стрелки вверх и вниз меняют силу на один процент, с Shift — на 0,1 процента. После отпускания стрелки прицеливания звучит краткое описание шара, борта или лузы. K читает точный угол, F — силу."
 
-#: lib/sound_rts/playfield.rb:441
+#: lib/sound_rts/playfield.rb:448
 msgid "Return to the map"
 msgstr "Вернуться к карте"
 
-#: lib/sound_rts/playfield.rb:455
+#: lib/sound_rts/playfield.rb:462
 msgid "Return to the selection"
 msgstr "Вернуться к выбранным отрядам"
 
@@ -31206,7 +31226,7 @@ msgstr "Вернуться к выбранным отрядам"
 msgid "Return your checkers from the bar before moving another checker."
 msgstr "Прежде чем ходить другими шашками, верните свои шашки с бара на доску."
 
-#: lib/sound_rts/playfield.rb:757
+#: lib/sound_rts/playfield.rb:781
 msgid "Returning to %{place}"
 msgstr "Возвращение в %{place}"
 
@@ -31218,7 +31238,7 @@ msgstr "Возврат к столу сохраняет ваш черновик 
 msgid "Returns to lap %{lap}."
 msgstr "Возвращается на круг %{lap}."
 
-#: lib/sound_rts/playfield.rb:919
+#: lib/sound_rts/playfield.rb:943
 msgctxt "Sound RTS map"
 msgid "Reveal this sector"
 msgstr "Открыть этот сектор"
@@ -31297,7 +31317,7 @@ msgstr "Заново написаны польские правила всех �
 msgid "Rewritten the rules of all 23 games in Polish and English, with clearer explanations, examples and descriptions of the variants and settings available in Game Room."
 msgstr "Переписаны правила всех 23 игр на польском и английском языках с более чёткими объяснениями, примерами и описаниями вариантов и настроек, доступных в Игровой комнате."
 
-#: lib/sound_rts/playfield.rb:855
+#: lib/sound_rts/playfield.rb:879
 msgctxt "Sound RTS map"
 msgid "Rider"
 msgstr "Всадник"
@@ -31443,7 +31463,7 @@ msgstr "Рискованные кубики"
 msgid "Risky dice."
 msgstr "Рискованные кубики."
 
-#: lib/sound_rts/playfield.rb:909
+#: lib/sound_rts/playfield.rb:933
 msgctxt "Sound RTS map"
 msgid "River"
 msgstr "Река"
@@ -32304,7 +32324,7 @@ msgstr "Сохранить партию и закрыть стол"
 msgid "Save the game at the beginning of a trick, before any person has chosen a card."
 msgstr "Сохраняйте игру в начале взятки, до того как кто-либо выбрал карту."
 
-#: lib/sound_rts/map_keys.rb:159 lib/sound_rts/playfield.rb:466
+#: lib/sound_rts/map_keys.rb:159 lib/sound_rts/playfield.rb:473
 msgid "Save the selection as a group"
 msgstr "Сохранить выбранные объекты как группу"
 
@@ -32400,7 +32420,7 @@ msgstr "Сохранение вопроса для сообщения об ош�
 msgid "Saving replay"
 msgstr "Сохранение повтора"
 
-#: lib/sound_rts/building_menu.rb:71
+#: lib/sound_rts/building_menu.rb:97
 msgid "Saving settings"
 msgstr "Сохранение настроек"
 
@@ -32656,7 +32676,7 @@ msgstr "Подсчёт: отметьте мёртвые группы или не
 msgid "Scout the crossing at H8, then bring a rider back to A1."
 msgstr "Разведайте переправу в H8, затем верните того же всадника в A1."
 
-#: lib/sound_rts/playfield.rb:882
+#: lib/sound_rts/playfield.rb:906
 msgctxt "Sound RTS map"
 msgid "Scout tower"
 msgstr "Дозорная башня"
@@ -32684,7 +32704,7 @@ msgstr "Для скрэббла нужны от двух до четырёх и�
 msgid "Scriptorium: %{values}."
 msgstr "Скрипториум: %{values}."
 
-#: lib/sound_rts/playfield.rb:908
+#: lib/sound_rts/playfield.rb:932
 msgctxt "Sound RTS map"
 msgid "Sea"
 msgstr "Море"
@@ -32745,7 +32765,7 @@ msgstr "Секунды между объявлениями (от 1 до 5)"
 msgid "Seconds between bingo balls (3-30)"
 msgstr "Секунды между шарами бинго (3–30)"
 
-#: lib/sound_rts/playfield.rb:1047
+#: lib/sound_rts/playfield.rb:1071
 msgid "Sectors: %{count}"
 msgstr "Секторов: %{count}"
 
@@ -32757,13 +32777,17 @@ msgstr "Подготовка скрытых костей."
 msgid "Seeds in each pit"
 msgstr "Камней в каждой лунке"
 
-#: lib/game_room_ui.rb:89 lib/game_screen.rb:759 lib/game_surfaces/word_board.rb:208
+#: lib/game_room_ui.rb:89 lib/game_screen.rb:759 lib/game_surfaces/word_board.rb:208 lib/sound_rts/building_menu.rb:74
 msgid "Select"
 msgstr "Выбрать"
 
-#: lib/sound_rts/map_keys.rb:171 lib/sound_rts/playfield.rb:449
+#: lib/sound_rts/playfield.rb:456
 msgid "Select a building"
 msgstr "Выбрать здание"
+
+#: lib/sound_rts/map_keys.rb:171
+msgid "Select a building or Fortifications; Enter opens the group"
+msgstr "Выбрать здание или Укрепления; Enter открывает группу"
 
 #: lib/tournaments/draft_editor.rb:27
 msgid "Select a game"
@@ -32773,7 +32797,7 @@ msgstr "Выберите игру"
 msgid "Select a game."
 msgstr "Выберите игру."
 
-#: lib/sound_rts/map_keys.rb:160 lib/sound_rts/playfield.rb:464
+#: lib/sound_rts/map_keys.rb:160 lib/sound_rts/playfield.rb:471
 msgid "Select a saved group"
 msgstr "Выбрать сохранённую группу"
 
@@ -32892,7 +32916,7 @@ msgstr "Выбрать одного бойца по типу; с Shift — в о
 msgid "Select one unit anywhere"
 msgstr "Выбрать одну единицу на всей карте"
 
-#: lib/sound_rts/map_keys.rb:181 lib/sound_rts/playfield.rb:385 lib/sound_rts/playfield.rb:453
+#: lib/sound_rts/map_keys.rb:181 lib/sound_rts/playfield.rb:390 lib/sound_rts/playfield.rb:460
 msgid "Select one unit here"
 msgstr "Выбрать одну единицу в этом секторе"
 
@@ -32920,7 +32944,7 @@ msgstr "Выбрать предыдущий прицельный шар"
 msgid "Select this table shortcut for editing"
 msgstr "Выбрать это сочетание клавиш для стола и изменить его"
 
-#: lib/sound_rts/playfield.rb:451
+#: lib/sound_rts/playfield.rb:458
 msgid "Select troops"
 msgstr "Выбрать войска"
 
@@ -32928,7 +32952,7 @@ msgstr "Выбрать войска"
 msgid "Select troops in this sector"
 msgstr "Выбрать войска в этом секторе"
 
-#: lib/sound_rts/playfield.rb:448
+#: lib/sound_rts/playfield.rb:455
 msgid "Select workers"
 msgstr "Выбрать рабочих"
 
@@ -32940,7 +32964,7 @@ msgstr "Выбрать рабочих и войска в этом секторе
 msgid "Select workers in this sector"
 msgstr "Выбрать рабочих в этом секторе"
 
-#: lib/sound_rts/field_navigation.rb:301 lib/sound_rts/field_navigation.rb:75 lib/sound_rts/playfield.rb:530 lib/sound_rts/playfield.rb:590 lib/sound_rts/playfield.rb:623
+#: lib/sound_rts/field_navigation.rb:301 lib/sound_rts/field_navigation.rb:75 lib/sound_rts/playfield.rb:537 lib/sound_rts/playfield.rb:601 lib/sound_rts/playfield.rb:642
 msgid "Select workers, troops or a building first."
 msgstr "Сначала выберите рабочих, войска или здание."
 
@@ -32977,7 +33001,7 @@ msgstr "Выбор кубиков и запись счёта"
 msgid "Selecting, bidding and paying"
 msgstr "Выбор, ставки и оплата"
 
-#: lib/sound_rts/playfield.rb:446
+#: lib/sound_rts/playfield.rb:453
 msgid "Selection"
 msgstr "Выбор отрядов"
 
@@ -33214,7 +33238,7 @@ msgstr "Задать срок окончания"
 msgid "Set details"
 msgstr "Сведения о наборе"
 
-#: lib/sound_rts/playfield.rb:1156
+#: lib/sound_rts/playfield.rb:1181
 msgid "Set the rally point here"
 msgstr "Назначить здесь точку сбора"
 
@@ -33273,7 +33297,7 @@ msgstr "Настройки сохранены. Перезапустите ELTEN,
 msgid "Settle disputes before the next turn"
 msgstr "Урегулировать споры до следующего хода"
 
-#: lib/sound_rts/playfield.rb:212
+#: lib/sound_rts/playfield.rb:217
 msgid "Settlement at %{place}. Workers: %{count}."
 msgstr "Поселение в секторе %{place}. Рабочих: %{count}."
 
@@ -33884,7 +33908,7 @@ msgstr "Оставшиеся корабли: %{sizes}"
 msgid "Ships may touch"
 msgstr "Корабли могут соприкасаться"
 
-#: lib/sound_rts/playfield.rb:880
+#: lib/sound_rts/playfield.rb:904
 msgctxt "Sound RTS map"
 msgid "Shipyard"
 msgstr "Верфь"
@@ -34080,7 +34104,7 @@ msgstr "Слова из шести букв: 42 попытки"
 msgid "Sixes"
 msgstr "Шестёрки"
 
-#: lib/sound_rts/playfield.rb:891
+#: lib/sound_rts/playfield.rb:915
 msgctxt "Sound RTS map"
 msgid "Skeleton"
 msgstr "Скелет"
@@ -34318,7 +34342,7 @@ msgstr "Часть вопросов отсутствует. Предложени
 msgid "Some tournament information could not be read. Refresh before making changes."
 msgstr "Не удалось прочитать часть данных турниров. Обновите список перед внесением изменений."
 
-#: lib/sound_rts/playfield.rb:1195
+#: lib/sound_rts/playfield.rb:1220
 msgid "Some units could no longer carry out that order."
 msgstr "Часть отряда уже не могла выполнить приказ."
 
@@ -34408,7 +34432,7 @@ msgstr "Источник (необязательно)"
 msgid "Source: %{source}"
 msgstr "Источник: %{source}"
 
-#: games/bridge/presentation.rb:242 lib/sound_rts/field_navigation.rb:268 lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:707
+#: games/bridge/presentation.rb:242 lib/sound_rts/field_navigation.rb:268 lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:728
 msgid "South"
 msgstr "Юг"
 
@@ -34428,11 +34452,11 @@ msgstr "Южный ветер"
 msgid "South-east Asia board"
 msgstr "Поле Юго-Восточной Азии"
 
-#: lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:707
+#: lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:728
 msgid "Southeast"
 msgstr "Юго-восток"
 
-#: lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:707
+#: lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:728
 msgid "Southwest"
 msgstr "Юго-запад"
 
@@ -34624,11 +34648,11 @@ msgstr "Скорость и соперники"
 msgid "Speed limit"
 msgstr "Ограничение скорости"
 
-#: lib/sound_rts/playfield.rb:830
+#: lib/sound_rts/playfield.rb:854
 msgid "Spell cast: %{spell}, %{place}, %{casters}."
 msgstr "Применено заклинание: %{spell}, %{place}, %{casters}."
 
-#: lib/sound_rts/playfield.rb:832
+#: lib/sound_rts/playfield.rb:856
 msgid "Spell cast: %{spell}, %{place}."
 msgstr "Применено заклинание: %{spell}, %{place}."
 
@@ -34727,7 +34751,7 @@ msgstr "Клетки и встречи"
 msgid "Squares can give you cards or feathers, move your duck, make you miss turns or ask a question. Press V to explore the track and hear each square's description, the ducks there and any card left on it."
 msgstr "Клетки могут давать карты или перья, перемещать утку, заставлять пропускать ходы или задавать вопрос. V позволяет просмотреть трассу: описание каждой клетки, уток на ней и оставленную карту."
 
-#: lib/sound_rts/playfield.rb:874
+#: lib/sound_rts/playfield.rb:898
 msgctxt "Sound RTS map"
 msgid "Stables"
 msgstr "Конюшни"
@@ -35006,7 +35030,7 @@ msgstr "Вокзал Трастевере"
 msgid "Steady (looks a few moves ahead)"
 msgstr "Сбалансированный (расчёт на несколько ходов вперёд)"
 
-#: lib/sound_rts/playfield.rb:910
+#: lib/sound_rts/playfield.rb:934
 msgctxt "Sound RTS map"
 msgid "Steel weapons"
 msgstr "Стальное оружие"
@@ -35015,7 +35039,7 @@ msgstr "Стальное оружие"
 msgid "Still choosing: %{players}."
 msgstr "Всё ещё выбирают: %{players}."
 
-#: lib/sound_rts/playfield.rb:991 lib/sound_rts/spectator_field.rb:68
+#: lib/sound_rts/playfield.rb:1015 lib/sound_rts/spectator_field.rb:68
 msgid "Stone"
 msgstr "Камень"
 
@@ -35023,12 +35047,12 @@ msgstr "Камень"
 msgid "Stone %{count}"
 msgstr "Камень %{count}"
 
-#: lib/sound_rts/playfield.rb:889
+#: lib/sound_rts/playfield.rb:913
 msgctxt "Sound RTS map"
 msgid "Stone golem"
 msgstr "Каменный голем"
 
-#: lib/sound_rts/field_navigation.rb:113 lib/sound_rts/field_navigation.rb:175 lib/sound_rts/field_navigation.rb:183 lib/sound_rts/playfield.rb:400 lib/sound_rts/playfield.rb:501 lib/sound_rts/spectator_field.rb:89
+#: lib/sound_rts/field_navigation.rb:113 lib/sound_rts/field_navigation.rb:175 lib/sound_rts/field_navigation.rb:183 lib/sound_rts/playfield.rb:407 lib/sound_rts/playfield.rb:508 lib/sound_rts/spectator_field.rb:89
 msgid "Stone: %{count}."
 msgstr "Камень: %{count}."
 
@@ -35040,15 +35064,15 @@ msgstr "Захвачено камней: чёрные — %{black}, белые �
 msgid "Stop after the current unit"
 msgstr "Остановить после текущей единицы"
 
-#: lib/sound_rts/playfield.rb:1157
+#: lib/sound_rts/playfield.rb:1182
 msgid "Stop automatic recruitment"
 msgstr "Остановить непрерывный найм"
 
-#: lib/sound_rts/playfield.rb:456
+#: lib/sound_rts/playfield.rb:463
 msgid "Stop following"
 msgstr "Прекратить наблюдение"
 
-#: lib/sound_rts/playfield.rb:1143
+#: lib/sound_rts/playfield.rb:1168
 msgid "Stop here"
 msgstr "Остановиться здесь"
 
@@ -35072,7 +35096,7 @@ msgstr "Накопите 28 единиц древесины, затем отпр
 msgid "Stores: %{values}."
 msgstr "Хранилища: %{values}."
 
-#: lib/sound_rts/playfield.rb:917
+#: lib/sound_rts/playfield.rb:941
 msgctxt "Sound RTS map"
 msgid "Storm"
 msgstr "Буря"
@@ -35111,7 +35135,7 @@ msgstr "Улицы принадлежат цветовым группам. Ка�
 msgid "Striped balls"
 msgstr "Полосатые шары"
 
-#: lib/sound_rts/playfield.rb:866
+#: lib/sound_rts/playfield.rb:890
 msgctxt "Sound RTS map"
 msgid "Submarine"
 msgstr "Подводная лодка"
@@ -35197,7 +35221,7 @@ msgstr "Сумма записей: %{total}"
 msgid "Summer"
 msgstr "Лето"
 
-#: lib/sound_rts/playfield.rb:924
+#: lib/sound_rts/playfield.rb:948
 msgctxt "Sound RTS map"
 msgid "Summon dragons"
 msgstr "Призыв драконов"
@@ -35253,7 +35277,7 @@ msgstr "Вокзал Сурата"
 msgid "Surname"
 msgstr "Фамилия"
 
-#: games/krowa_support/presentation.rb:52 lib/sound_rts/playfield.rb:359
+#: games/krowa_support/presentation.rb:52 lib/sound_rts/playfield.rb:364
 msgid "Surrender"
 msgstr "Капитуляция"
 
@@ -35905,7 +35929,7 @@ msgstr "Телекоммуникационная компания"
 msgid "Telecomunicaciones"
 msgstr "Телекоммуникации"
 
-#: lib/sound_rts/playfield.rb:878
+#: lib/sound_rts/playfield.rb:902
 msgctxt "Sound RTS map"
 msgid "Temple"
 msgstr "Храм"
@@ -35994,7 +36018,7 @@ msgstr "Эта буква отсутствует на доске."
 msgid "That object is no longer here."
 msgstr "Этого объекта здесь уже нет."
 
-#: lib/sound_rts/building_menu.rb:63 lib/sound_rts/fleet_menus.rb:51 lib/sound_rts/playfield.rb:1200
+#: lib/sound_rts/building_menu.rb:57 lib/sound_rts/fleet_menus.rb:51 lib/sound_rts/playfield.rb:1225 lib/sound_rts/worker_menu.rb:27 lib/sound_rts/worker_menu.rb:32
 msgid "That order is no longer available."
 msgstr "Этот приказ больше недоступен."
 
@@ -36010,15 +36034,15 @@ msgstr "С этой стороны нельзя направить шар пря
 msgid "That scoring category has already been used."
 msgstr "Эта категория уже использована."
 
-#: lib/sound_rts/playfield.rb:1191
+#: lib/sound_rts/playfield.rb:1216
 msgid "That spell is not ready yet."
 msgstr "Это заклинание пока нельзя применить снова."
 
-#: lib/sound_rts/playfield.rb:387
+#: lib/sound_rts/playfield.rb:392
 msgid "That unit has moved."
 msgstr "Отряд уже сменил позицию."
 
-#: lib/sound_rts/fleet_menus.rb:28 lib/sound_rts/playfield.rb:1180 lib/sound_rts/playfield.rb:784
+#: lib/sound_rts/fleet_menus.rb:28 lib/sound_rts/fortification_menu.rb:64 lib/sound_rts/playfield.rb:1205 lib/sound_rts/playfield.rb:808
 msgid "That unit is no longer available."
 msgstr "Этот отряд больше недоступен."
 
@@ -36313,7 +36337,7 @@ msgstr "Бочка всегда начинается на 120 очков ниж�
 msgid "The base score is then multiplied by that accuracy factor twice."
 msgstr "Затем базовый результат дважды умножается на этот коэффициент точности."
 
-#: lib/sound_rts/playfield.rb:1199
+#: lib/sound_rts/playfield.rb:1224
 msgid "The battle is paused."
 msgstr "Сражение приостановлено."
 
@@ -36723,7 +36747,7 @@ msgstr "Не удалось сохранить подтверждение отп
 msgid "The delivery status could not be checked. Your draft has been kept."
 msgstr "Не удалось проверить доставку сообщения. Черновик сохранён."
 
-#: lib/sound_rts/playfield.rb:843
+#: lib/sound_rts/playfield.rb:867
 msgid "The deposit at %{place} is exhausted."
 msgstr "Запасы в секторе %{place} исчерпаны."
 
@@ -37752,7 +37776,7 @@ msgstr "Орочий форпост"
 msgid "The order from strongest to weakest is ace, ten, king, queen, jack, nine. A trump beats every non-trump. With no trump in the trick, the highest card of the led suit wins. At the beginning of the deal there is no trump suit."
 msgstr "Карты располагаются от старшей к младшей так: туз, десятка, король, дама, валет, девятка. Любой козырь старше некозырной карты. Если во взятке нет козырей, побеждает старшая карта масти первого хода. В начале раздачи козырной масти нет."
 
-#: lib/sound_rts/playfield.rb:1188
+#: lib/sound_rts/playfield.rb:1213
 msgid "The order queue is full."
 msgstr "Очередь приказов заполнена."
 
@@ -38139,7 +38163,7 @@ msgstr "Победитель раунда получает ещё 500 очков
 msgid "The round winner gets zero points. Others add the points of cards left in their hands: number cards their value, coloured action cards 20, and wild cards 50. Eliminate a player at this score defaults to 500 (50–5000). Reaching or exceeding it eliminates that player; the remaining players start another round. The last remaining player wins the whole game."
 msgstr "Победитель раунда получает ноль. Остальные добавляют стоимость карт на руках: числовые — своё значение, цветные действия — 20, дикие — 50. Порог выбывания по умолчанию 500, диапазон 50–5000. Достижение или превышение выводит игрока; остальные начинают новый раунд. Последний оставшийся побеждает во всей игре."
 
-#: lib/sound_rts/playfield.rb:1187
+#: lib/sound_rts/playfield.rb:1212
 msgid "The route already has eight waypoints."
 msgstr "В маршруте уже восемь дополнительных точек."
 
@@ -38334,7 +38358,7 @@ msgstr "Выбранный текст нельзя использовать. П�
 msgid "The selected text is no longer available on this computer. Choose it again in the table settings before starting."
 msgstr "Выбранный текст больше недоступен на этом компьютере. Перед началом выберите его заново в настройках стола."
 
-#: lib/sound_rts/playfield.rb:1196
+#: lib/sound_rts/playfield.rb:1221
 msgid "The selected unit is being upgraded."
 msgstr "Выбранная единица сейчас улучшается."
 
@@ -38384,7 +38408,7 @@ msgstr "Сервер требует подтверждение официаль�
 msgid "The server tournament test failed. No local fallback was used. Check Operations before repeating a write."
 msgstr "Операция серверного теста не удалась. Локальное хранилище не использовано вместо сервера. Перед повторной записью проверьте Операции."
 
-#: lib/sound_rts/building_menu.rb:75
+#: lib/sound_rts/building_menu.rb:101
 msgid "The setting could not be saved."
 msgstr "Не удалось сохранить настройку."
 
@@ -39037,7 +39061,7 @@ msgstr "Нет цветов для выбора"
 msgid "There are no contacts available to invite."
 msgstr "Нет контактов, которых можно пригласить."
 
-#: lib/sound_rts/playfield.rb:1190
+#: lib/sound_rts/playfield.rb:1215
 msgid "There are no damaged buildings within reach."
 msgstr "В пределах досягаемости рабочих нет повреждённых зданий."
 
@@ -39084,7 +39108,7 @@ msgstr "Нет сообщений с записями для импорта."
 msgid "There are no saved drafts."
 msgstr "Нет сохранённых черновиков."
 
-#: lib/sound_rts/playfield.rb:567
+#: lib/sound_rts/playfield.rb:574
 msgid "There are no troops of yours here."
 msgstr "Здесь нет твоих войск."
 
@@ -39209,11 +39233,11 @@ msgstr "Пока нет вопроса, который можно отметит
 msgid "There is no rejected word to propose yet."
 msgstr "Пока нет отклонённого слова для отправки."
 
-#: lib/sound_rts/playfield.rb:1197
+#: lib/sound_rts/playfield.rb:1222
 msgid "There is no room for more passengers."
 msgstr "Нет мест для новых пассажиров."
 
-#: lib/sound_rts/playfield.rb:1186
+#: lib/sound_rts/playfield.rb:1211
 msgid "There is no route to that sector."
 msgstr "До этого сектора не добраться."
 
@@ -39224,11 +39248,11 @@ msgstr "На этом поле нет фигуры, которую можно в
 msgid "There is no separate inactivity timer here, because the music itself sets the time limit for each word."
 msgstr "Отдельного таймера бездействия здесь нет, поскольку время на каждое слово задаёт сама музыка."
 
-#: lib/sound_rts/field_navigation.rb:93 lib/sound_rts/playfield.rb:1193
+#: lib/sound_rts/field_navigation.rb:93 lib/sound_rts/playfield.rb:1218
 msgid "There is no space to build here."
 msgstr "Здесь нет места для строительства."
 
-#: lib/sound_rts/playfield.rb:1189
+#: lib/sound_rts/playfield.rb:1214
 msgid "There is no suitable target here."
 msgstr "Здесь нет подходящей цели."
 
@@ -39574,7 +39598,7 @@ msgstr "Это поле уже занято."
 msgid "This field is not an available destination."
 msgstr "Это поле не является доступным назначением."
 
-#: lib/sound_rts/playfield.rb:165
+#: lib/sound_rts/playfield.rb:170
 msgid "This field is not available in this mission."
 msgstr "В этой миссии такого поля нет."
 
@@ -40196,7 +40220,7 @@ msgstr "Кости в раскладе"
 msgid "Tiles left: %{count}."
 msgstr "Осталось костей: %{count}."
 
-#: lib/sound_rts/map_keys.rb:118 lib/sound_rts/playfield.rb:991 lib/sound_rts/spectator_field.rb:68
+#: lib/sound_rts/map_keys.rb:118 lib/sound_rts/playfield.rb:1015 lib/sound_rts/spectator_field.rb:68
 msgid "Timber"
 msgstr "Древесина"
 
@@ -40204,7 +40228,7 @@ msgstr "Древесина"
 msgid "Timber %{count}"
 msgstr "Древесина %{count}"
 
-#: lib/sound_rts/field_navigation.rb:175 lib/sound_rts/field_navigation.rb:183 lib/sound_rts/playfield.rb:342 lib/sound_rts/playfield.rb:500 lib/sound_rts/spectator_field.rb:89
+#: lib/sound_rts/field_navigation.rb:175 lib/sound_rts/field_navigation.rb:183 lib/sound_rts/playfield.rb:347 lib/sound_rts/playfield.rb:507 lib/sound_rts/spectator_field.rb:89
 msgid "Timber: %{count}."
 msgstr "Древесина: %{count}."
 
@@ -40798,7 +40822,7 @@ msgstr "Турниры недоступны без доступа к табли�
 msgid "Tournaments whose deadline has passed stay in Current, in the same order, with the status Deadline passed. Only tournaments with all required matches resolved move to Completed."
 msgstr "Турниры с истёкшим сроком остаются среди текущих на прежних местах со статусом «Срок истёк». В завершённые они попадают только после определения результатов всех необходимых матчей."
 
-#: lib/sound_rts/playfield.rb:867
+#: lib/sound_rts/playfield.rb:891
 msgctxt "Sound RTS map"
 msgid "Town hall"
 msgstr "Ратуша"
@@ -40831,7 +40855,7 @@ msgstr "Обмен с"
 msgid "Trade with %{player}: %{details}"
 msgstr "Обмен с игроком %{player}: %{details}"
 
-#: lib/sound_rts/playfield.rb:1153
+#: lib/sound_rts/playfield.rb:1178
 msgid "Train: %{name}"
 msgstr "Обучить: %{name}"
 
@@ -40866,7 +40890,7 @@ msgstr "Передать этому пользователю роль хозяи
 msgid "Translation support by balteam (budyn1211): each language now has one editable PO file for interface text, game rules and the changelog, making it easier to add and maintain translations without changing game logic."
 msgstr "Поддержка перевода от balteam (budyn1211): теперь каждый язык имеет один редактируемый PO-файл для текста интерфейса, правил игры и журнала изменений, что облегчает добавление и поддержание переводов без изменения логики игры."
 
-#: lib/sound_rts/playfield.rb:863
+#: lib/sound_rts/playfield.rb:887
 msgctxt "Sound RTS map"
 msgid "Transport boat"
 msgstr "Транспортная лодка"
@@ -41505,7 +41529,7 @@ msgstr "Неоднозначный вопрос"
 msgid "Undenufe: low cards win, no trumps"
 msgstr "Унденуфе: без козырей, младшие карты сильнее"
 
-#: lib/sound_rts/playfield.rb:739
+#: lib/sound_rts/playfield.rb:763
 msgid "Under construction"
 msgstr "Строится"
 
@@ -41537,7 +41561,7 @@ msgstr "Отмена ходов, счёт и завершение"
 msgid "Uneasy allies"
 msgstr "Ненадёжные союзники"
 
-#: lib/sound_rts/playfield.rb:964
+#: lib/sound_rts/playfield.rb:988
 msgid "Unexplored"
 msgstr "Не разведано"
 
@@ -41728,15 +41752,15 @@ msgstr "Обновление стола"
 msgid "Updating table status"
 msgstr "Обновление состояния стола"
 
-#: lib/sound_rts/playfield.rb:1081 lib/sound_rts/playfield.rb:750
+#: lib/sound_rts/playfield.rb:1105 lib/sound_rts/playfield.rb:774
 msgid "Upgrade in progress"
 msgstr "Улучшение выполняется"
 
-#: lib/sound_rts/fleet_presentation.rb:52 lib/sound_rts/playfield.rb:751 lib/sound_rts/playfield.rb:752
+#: lib/sound_rts/fleet_presentation.rb:52 lib/sound_rts/playfield.rb:775 lib/sound_rts/playfield.rb:776
 msgid "Upgrade paused"
 msgstr "Улучшение приостановлено"
 
-#: lib/sound_rts/playfield.rb:1152
+#: lib/sound_rts/playfield.rb:1177
 msgid "Upgrade to %{name}"
 msgstr "Улучшить до %{name}"
 
@@ -41945,7 +41969,7 @@ msgstr "Составьте слово из предложенных букв и 
 msgid "Use the number keys to select dice by face value and Space to hear them. Enter rolls selected dice or opens the score sheet when none are selected. After the third roll, Enter opens the sheet. B also opens it. Use Up and Down to change rows and Left and Right to move between cells. After rolling, move to the scoring cell of a row with space and press Enter. Escape closes the sheet. S reads game points and Shift+S reads the raw total. Both are in the last row."
 msgstr "Цифровые клавиши выбирают кости по значению, пробел читает их. Enter бросает выбранные кости или открывает таблицу, если ничего не выбрано. После третьего броска Enter открывает таблицу. B также открывает её. Стрелки вверх и вниз меняют строки, влево и вправо перемещаются между ячейками. После броска перейдите к ячейке записи строки, где есть место, и нажмите Enter. Escape закрывает таблицу. S читает игровые очки, Shift+S — сумму записанных результатов. Оба значения находятся в последней строке."
 
-#: lib/sound_rts/playfield.rb:437
+#: lib/sound_rts/playfield.rb:444
 msgid "Use the selected object"
 msgstr "Выполнить действие с выбранным объектом"
 
@@ -42453,11 +42477,11 @@ msgstr "Ожидание заявок на конг: %{tile}."
 msgid "Waiting for every participant to be ready."
 msgstr "Ожидание готовности всех участников."
 
-#: lib/sound_rts/playfield.rb:1088
+#: lib/sound_rts/playfield.rb:1112
 msgid "Waiting for gold."
 msgstr "Подготовка приостановлена: не хватает золота."
 
-#: lib/sound_rts/playfield.rb:1087
+#: lib/sound_rts/playfield.rb:1111
 msgid "Waiting for housing."
 msgstr "Подготовка приостановлена: не хватает жилья."
 
@@ -42489,7 +42513,7 @@ msgstr "Ожидание игроков."
 msgid "Waiting for responses from: %{players}."
 msgstr "Ожидание ответов: %{players}."
 
-#: lib/sound_rts/playfield.rb:1090
+#: lib/sound_rts/playfield.rb:1114
 msgid "Waiting for stone."
 msgstr "Не хватает камня."
 
@@ -42597,7 +42621,7 @@ msgstr "Ожидание сохранения очка."
 msgid "Waiting for the private solution."
 msgstr "Ожидание скрытого загаданного слова."
 
-#: lib/sound_rts/playfield.rb:1091
+#: lib/sound_rts/playfield.rb:1115
 msgid "Waiting for the required building."
 msgstr "Не хватает нужного здания."
 
@@ -42605,7 +42629,7 @@ msgstr "Не хватает нужного здания."
 msgid "Waiting for these players: %{players}."
 msgstr "Ожидание игроков: %{players}."
 
-#: lib/sound_rts/playfield.rb:1089
+#: lib/sound_rts/playfield.rb:1113
 msgid "Waiting for timber."
 msgstr "Подготовка приостановлена: не хватает древесины."
 
@@ -42628,7 +42652,7 @@ msgstr "В очереди на обучение: %{count}."
 msgid "Wall"
 msgstr "Стена"
 
-#: lib/sound_rts/playfield.rb:884
+#: lib/sound_rts/playfield.rb:908
 msgctxt "Sound RTS map"
 msgid "Wall"
 msgstr "Стена"
@@ -42709,7 +42733,7 @@ msgstr "Оружие"
 msgid "Welcome to the audio tutorial. Here you will learn the sounds used in this game. Use the arrow keys to browse. Press Space or Enter to play a sound."
 msgstr "Добро пожаловать в аудиоурок. Здесь вы узнаете звуки, используемые в этой игре. Используйте стрелки для просмотра. Нажмите пробел или Enter, чтобы воспроизвести звук."
 
-#: games/bridge/presentation.rb:243 lib/sound_rts/field_navigation.rb:269 lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:706
+#: games/bridge/presentation.rb:243 lib/sound_rts/field_navigation.rb:269 lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:727
 msgid "West"
 msgstr "Запад"
 
@@ -43359,7 +43383,7 @@ msgstr "Отказаться от этой торговли"
 msgid "Withdraw readiness"
 msgstr "Отозвать готовность"
 
-#: lib/sound_rts/playfield.rb:362
+#: lib/sound_rts/playfield.rb:367
 msgid "Withdraw your army from this battle?"
 msgstr "Вы хотите вывести свою армию из боя и сдаться?"
 
@@ -43494,7 +43518,7 @@ msgstr "Слова на выпавшую букву"
 msgid "Words: %{words}. Errors: %{errors}. WPM: %{wpm}."
 msgstr "Слов: %{words}. Ошибок: %{errors}. Слов в минуту: %{wpm}."
 
-#: lib/sound_rts/playfield.rb:1126
+#: lib/sound_rts/playfield.rb:1151
 msgid "Work here: build, repair and gather"
 msgstr "Работать здесь: строить, ремонтировать и собирать ресурсы"
 
@@ -43514,7 +43538,7 @@ msgstr "Решите пример на сложение, вычитание, у�
 msgid "Work out the given addition, subtraction, multiplication or division. Type the result and press Enter. Divisions have whole-number answers."
 msgstr "Решите пример на сложение, вычитание, умножение или деление. Введите результат и нажмите Enter. Результаты деления целые."
 
-#: lib/sound_rts/playfield.rb:852
+#: lib/sound_rts/playfield.rb:876
 msgctxt "Sound RTS map"
 msgid "Worker"
 msgstr "Рабочий"
@@ -43523,11 +43547,11 @@ msgstr "Рабочий"
 msgid "Workers and supplies"
 msgstr "Рабочие и запасы"
 
-#: lib/sound_rts/playfield.rb:746
+#: lib/sound_rts/playfield.rb:770
 msgid "Working in this sector"
 msgstr "Работает в этом секторе"
 
-#: lib/sound_rts/playfield.rb:875
+#: lib/sound_rts/playfield.rb:899
 msgctxt "Sound RTS map"
 msgid "Workshop"
 msgstr "Мастерская"
@@ -43661,7 +43685,7 @@ msgstr "Вы уже за другим столом."
 msgid "You are already at this table."
 msgstr "Вы уже за этим столом."
 
-#: lib/sound_rts/playfield.rb:358
+#: lib/sound_rts/playfield.rb:363
 msgid "You are already observing this battle."
 msgstr "Ты уже наблюдаешь за этой битвой."
 
@@ -44022,7 +44046,7 @@ msgstr "Вы выбрали %{card}."
 msgid "You command a settlement in real time. In a skirmish, defeat the other sides by destroying their last units and buildings. You start at your town hall with workers. The map cursor is not your army: use the arrows to explore and press Space to hear what is in a sector. Ground you have not scouted does not reveal the enemy."
 msgstr "Ты управляешь поселением в реальном времени. В сражении побеждает сторона, у которой последней останется хотя бы один отряд или здание. В начале игры у ратуши тебя ждут рабочие. Стрелки перемещают курсор по карте, а не войска. Нажми Пробел, чтобы осмотреть сектор. Ты не узнаешь о противнике, пока он не попадёт в поле зрения твоих отрядов."
 
-#: lib/sound_rts/playfield.rb:1050
+#: lib/sound_rts/playfield.rb:1074
 msgid "You control %{count} unit"
 msgid_plural "You control %{count} units"
 msgstr[0] "Под вашим управлением %{count} единица"
@@ -44221,7 +44245,7 @@ msgstr "У вас больше нет корабля такой длины."
 msgid "You have no tournaments in this view."
 msgstr "В этом разделе у вас нет турниров."
 
-#: lib/sound_rts/playfield.rb:381
+#: lib/sound_rts/playfield.rb:386
 msgid "You have no units here."
 msgstr "В этом секторе нет ваших отрядов."
 
@@ -44763,7 +44787,7 @@ msgstr "Ваш флот: %{left} из %{total} клеток на плаву."
 msgid "Your flower and season follow your seat wind, not the round wind. Number 1 is East, 2 South, 3 West, 4 North. A complete family replaces its own-tile bonus; the two families score separately."
 msgstr "Свой цветок и время года зависят от ветра места, а не раунда. Номер 1 — Восток, 2 — Юг, 3 — Запад, 4 — Север. Полное семейство заменяет премию за свою кость; два семейства считаются отдельно."
 
-#: lib/sound_rts/playfield.rb:214
+#: lib/sound_rts/playfield.rb:219
 msgid "Your force starts at %{place}."
 msgstr "Твои войска начинают в %{place}."
 
@@ -45008,7 +45032,7 @@ msgstr "Ваша способность: C сообщает число карт 
 msgid "Your power: you may swap your hand with your pile with C."
 msgstr "Ваша способность: C меняет карты на руке с вашей выигранной стопкой."
 
-#: lib/sound_rts/playfield.rb:1198
+#: lib/sound_rts/playfield.rb:1223
 msgid "Your previous orders are still being sent."
 msgstr "Предыдущие приказы ещё отправляются."
 
@@ -45088,15 +45112,15 @@ msgstr "Ваш результат: %{total}."
 msgid "Your train and the trains you share"
 msgstr "Личные и общие поезда"
 
-#: lib/sound_rts/playfield.rb:806
+#: lib/sound_rts/playfield.rb:830
 msgid "Your troops: attack at %{place}"
 msgstr "Твои войска: атака %{place}"
 
-#: lib/sound_rts/playfield.rb:805
+#: lib/sound_rts/playfield.rb:829
 msgid "Your troops: melee at %{place}"
 msgstr "Твои войска: ближний бой %{place}"
 
-#: lib/sound_rts/playfield.rb:804
+#: lib/sound_rts/playfield.rb:828
 msgid "Your troops: ranged attack at %{place}"
 msgstr "Твои войска: обстрел %{place}"
 
@@ -45111,7 +45135,7 @@ msgstr "Ваш ход."
 msgid "Your turn. Press B to make your bid."
 msgstr "Ваш ход. Нажмите B для заявки."
 
-#: lib/sound_rts/playfield.rb:990
+#: lib/sound_rts/playfield.rb:1014
 msgid "Your units: %{units}"
 msgstr "Ваши войска: %{units}"
 
@@ -45261,7 +45285,7 @@ msgstr "Нули в школе лишают будущих премий"
 msgid "Zero tokens does not itself eliminate you. You drop out only when a later penalty costs more than you can pay. If you have one token and lose one, you stay; if you must then pay another, you are out. The last active player wins the game."
 msgstr "С нулём жетонов можно продолжать игру. Вы выбываете, только когда не можете полностью оплатить очередной штраф. Если у вас был один жетон и вы потеряли один, вы остаётесь; если после этого нужно отдать ещё один, вы выбываете. Побеждает последний невыбывший игрок."
 
-#: lib/sound_rts/playfield.rb:890
+#: lib/sound_rts/playfield.rb:914
 msgctxt "Sound RTS map"
 msgid "Zombie"
 msgstr "Зомби"
@@ -45330,7 +45354,7 @@ msgstr "принять обмен"
 msgid "ace"
 msgstr "туз"
 
-#: lib/sound_rts/playfield.rb:939
+#: lib/sound_rts/playfield.rb:963
 msgctxt "Sound RTS group"
 msgid "air transports"
 msgstr "воздушные транспорты"
@@ -45366,7 +45390,7 @@ msgstr "анте %{ante}"
 msgid "apostrophe"
 msgstr "апостроф"
 
-#: lib/sound_rts/playfield.rb:936
+#: lib/sound_rts/playfield.rb:960
 msgctxt "Sound RTS group"
 msgid "archers"
 msgstr "лучники"
@@ -45423,7 +45447,7 @@ msgstr "бар"
 msgid "base"
 msgstr "база"
 
-#: lib/sound_rts/playfield.rb:947
+#: lib/sound_rts/playfield.rb:971
 msgctxt "Sound RTS group"
 msgid "battleships"
 msgstr "линкоры"
@@ -45654,7 +45678,7 @@ msgstr "крышка"
 msgid "cash: %{amount}"
 msgstr "наличные (%{amount})"
 
-#: lib/sound_rts/playfield.rb:938
+#: lib/sound_rts/playfield.rb:962
 msgctxt "Sound RTS group"
 msgid "catapults"
 msgstr "катапульты"
@@ -45816,7 +45840,7 @@ msgstr "собственный набор категорий"
 msgid "custom rules; four pawns per player"
 msgstr "собственные правила; по четыре фишки"
 
-#: lib/sound_rts/playfield.rb:949
+#: lib/sound_rts/playfield.rb:973
 msgctxt "Sound RTS group"
 msgid "dark archers"
 msgstr "тёмные лучники"
@@ -45845,7 +45869,7 @@ msgstr "объявить УНО или поймать нарушение"
 msgid "describe the selected card"
 msgstr "описание выбранной карты"
 
-#: lib/sound_rts/playfield.rb:946
+#: lib/sound_rts/playfield.rb:970
 msgctxt "Sound RTS group"
 msgid "destroyers"
 msgstr "эсминцы"
@@ -45913,7 +45937,7 @@ msgstr[2] "без %{count} взяток"
 msgid "draft"
 msgstr "черновик"
 
-#: lib/sound_rts/playfield.rb:941
+#: lib/sound_rts/playfield.rb:965
 msgctxt "Sound RTS group"
 msgid "dragons"
 msgstr "драконы"
@@ -46156,7 +46180,7 @@ msgstr "зелёная группа"
 msgid "guessed"
 msgstr "угадал"
 
-#: lib/sound_rts/playfield.rb:940
+#: lib/sound_rts/playfield.rb:964
 msgctxt "Sound RTS group"
 msgid "gunships"
 msgstr "боевые дирижабли"
@@ -46247,7 +46271,7 @@ msgstr "неправильный, 0 очков"
 msgid "individual play"
 msgstr "индивидуальная игра"
 
-#: lib/sound_rts/playfield.rb:935
+#: lib/sound_rts/playfield.rb:959
 msgctxt "Sound RTS group"
 msgid "infantry"
 msgstr "пехотинцы"
@@ -46388,7 +46412,7 @@ msgstr[2] "выполнен с %{count} лишними взятками"
 msgid "magenta group"
 msgstr "пурпурная группа"
 
-#: lib/sound_rts/playfield.rb:942
+#: lib/sound_rts/playfield.rb:966
 msgctxt "Sound RTS group"
 msgid "mages"
 msgstr "маги"
@@ -46455,7 +46479,7 @@ msgstr "в залоге"
 msgid "navigate the board"
 msgstr "навигация по доске"
 
-#: lib/sound_rts/playfield.rb:944
+#: lib/sound_rts/playfield.rb:968
 msgctxt "Sound RTS group"
 msgid "necromancers"
 msgstr "некроманты"
@@ -46587,12 +46611,12 @@ msgstr "оранжевый"
 msgid "orange group"
 msgstr "оранжевая группа"
 
-#: lib/sound_rts/playfield.rb:954
+#: lib/sound_rts/playfield.rb:978
 msgctxt "Sound RTS group"
 msgid "orc warriors"
 msgstr "орки-воины"
 
-#: lib/sound_rts/playfield.rb:953
+#: lib/sound_rts/playfield.rb:977
 msgctxt "Sound RTS group"
 msgid "orc workers"
 msgstr "орки-рабочие"
@@ -46735,7 +46759,7 @@ msgstr "предыдущая доступная для розыгрыша кар
 msgid "previous playable tile"
 msgstr "предыдущая подходящая кость"
 
-#: lib/sound_rts/playfield.rb:943
+#: lib/sound_rts/playfield.rb:967
 msgctxt "Sound RTS group"
 msgid "priests"
 msgstr "жрецы"
@@ -47389,7 +47413,7 @@ msgstr "реверс"
 msgid "reviewing answers"
 msgstr "проверка ответов"
 
-#: lib/sound_rts/playfield.rb:937
+#: lib/sound_rts/playfield.rb:961
 msgctxt "Sound RTS group"
 msgid "riders"
 msgstr "всадники"
@@ -47502,7 +47526,7 @@ msgstr "корабль"
 msgid "side pot %{number}"
 msgstr "побочный банк %{number}"
 
-#: lib/sound_rts/playfield.rb:952
+#: lib/sound_rts/playfield.rb:976
 msgctxt "Sound RTS group"
 msgid "skeletons"
 msgstr "скелеты"
@@ -47563,7 +47587,7 @@ msgstr "вращать колесо"
 msgid "starting a turn without cards"
 msgstr "начало хода без карт"
 
-#: lib/sound_rts/playfield.rb:950
+#: lib/sound_rts/playfield.rb:974
 msgctxt "Sound RTS group"
 msgid "stone golems"
 msgstr "каменные големы"
@@ -47584,7 +47608,7 @@ msgstr "стрит-флеш"
 msgid "striped balls"
 msgstr "полосатые шары"
 
-#: lib/sound_rts/playfield.rb:948
+#: lib/sound_rts/playfield.rb:972
 msgctxt "Sound RTS group"
 msgid "submarines"
 msgstr "подводные лодки"
@@ -47742,7 +47766,7 @@ msgstr "общий путь"
 msgid "track %{position}"
 msgstr "общая дорожка %{position}"
 
-#: lib/sound_rts/playfield.rb:945
+#: lib/sound_rts/playfield.rb:969
 msgctxt "Sound RTS group"
 msgid "transport boats"
 msgstr "транспортные лодки"
@@ -47981,7 +48005,7 @@ msgstr "без изменения комбинаций"
 msgid "without interceptions"
 msgstr "без перехватов"
 
-#: lib/sound_rts/playfield.rb:934
+#: lib/sound_rts/playfield.rb:958
 msgctxt "Sound RTS group"
 msgid "workers"
 msgstr "рабочие"
@@ -48016,7 +48040,7 @@ msgstr "да"
 msgid "zlotys"
 msgstr "злотые"
 
-#: lib/sound_rts/playfield.rb:951
+#: lib/sound_rts/playfield.rb:975
 msgctxt "Sound RTS group"
 msgid "zombies"
 msgstr "зомби"

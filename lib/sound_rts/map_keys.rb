@@ -168,7 +168,7 @@ module GameRoomRTS
       bind.call([:tab,:control],:useful_target);bind.call([:tab,:control,:shift],:previous_useful)
       tip.call('Ctrl+Tab / Ctrl+Shift+Tab',_('Browse useful targets'))
       tip.call('F4',_('Switch between the battle map and table controls'))
-      pair.call(:w,:buildings,:previous_building,'W / Shift+W',_('Select a building'))
+      pair.call(:w,:buildings,:previous_building,'W / Shift+W',_('Select a building or Fortifications; Enter opens the group'))
       single.call([:w,:control],:all_buildings,'Ctrl+W',_('Include buildings without orders'))
       single.call([:w,:option],:idle_building,'Alt+W',_('Select an idle building'))
       pair.call(:e,:worker_one,:worker_prev,'E / Shift+E',_('Select one worker'))

@@ -134,7 +134,7 @@ msgstr "%{building} przy przejściu do %{place}"
 msgid "%{building}: %{count}"
 msgstr "%{building}: %{count}"
 
-#: lib/sound_rts/playfield.rb:1147
+#: lib/sound_rts/playfield.rb:1172
 msgid "%{building}: %{direction}, towards %{place}"
 msgstr "%{building}: %{direction}, w stronę %{place}"
 
@@ -973,15 +973,15 @@ msgstr "%{move}; zbije pionki przeciwników: %{count}"
 msgid "%{move}; safe field"
 msgstr "%{move}; bezpieczne pole"
 
-#: lib/sound_rts/playfield.rb:826
+#: lib/sound_rts/playfield.rb:850
 msgid "%{name} is full."
 msgstr "%{name} jest pełny."
 
-#: lib/sound_rts/playfield.rb:845
+#: lib/sound_rts/playfield.rb:869
 msgid "%{name} is ready at %{place}."
 msgstr "Ukończono budowę na polu %{place}: %{name}."
 
-#: lib/sound_rts/playfield.rb:840
+#: lib/sound_rts/playfield.rb:864
 msgid "%{name} lost at %{place}."
 msgstr "Strata na polu %{place}: %{name}."
 
@@ -1001,7 +1001,7 @@ msgstr "%{name}: %{fields} pól; waluta: %{currency}; kapitał początkowy %{cas
 msgid "%{name}: %{phase} has finished. Next: %{next_phase}."
 msgstr "%{name}: zakończona faza — %{phase}. Następna faza: %{next_phase}."
 
-#: lib/sound_rts/playfield.rb:826
+#: lib/sound_rts/playfield.rb:850
 msgid "%{name}: all posts are already occupied."
 msgstr "%{name}: wszystkie posterunki są już obsadzone."
 
@@ -1148,7 +1148,7 @@ msgstr "%{place} zdobyte. Zneutralizowano %{buildings} i %{units}."
 msgid "%{place} secured. Total neutralized: %{units}."
 msgstr "%{place} zdobyte. Łącznie zneutralizowano: %{units}."
 
-#: lib/sound_rts/playfield.rb:839
+#: lib/sound_rts/playfield.rb:863
 msgid "%{place} under repeated attack."
 msgstr "%{place} nękane ciągłymi atakami."
 
@@ -1424,7 +1424,7 @@ msgstr "%{player} nie ma dozwolonego ruchu i kończy turę."
 msgid "%{player} capitulated."
 msgstr "%{player} skapitulował."
 
-#: lib/sound_rts/playfield.rb:819
+#: lib/sound_rts/playfield.rb:843
 msgid "%{player} capitulates."
 msgstr "%{player} kapituluje."
 
@@ -1651,7 +1651,7 @@ msgstr "%{player} odrzuca Twoje zaproszenie do pary w turnieju %{name}."
 msgid "%{player} declines the double."
 msgstr "%{player} odrzuca podwojenie."
 
-#: lib/sound_rts/playfield.rb:819
+#: lib/sound_rts/playfield.rb:843
 msgid "%{player} defeated."
 msgstr "%{player} pokonany."
 
@@ -4045,7 +4045,7 @@ msgstr "%{side} wygrywa robra: %{points} punktów premii."
 msgid "%{side}: %{games} games, %{below} below and %{above} above the line, %{total} in total"
 msgstr "%{side}: wygrane partie %{games}, pod kreską %{below}, nad kreską %{above}, razem %{total}"
 
-#: lib/sound_rts/field_navigation.rb:195 lib/sound_rts/playfield.rb:495
+#: lib/sound_rts/field_navigation.rb:195 lib/sound_rts/playfield.rb:502
 msgid "%{side}: %{unit}, %{count}."
 msgstr "%{side}. %{unit}: %{count}."
 
@@ -4174,11 +4174,11 @@ msgstr "%{turn} Pozostało %{seconds} sekund."
 msgid "%{turn} %{stores}"
 msgstr "%{turn} %{stores}"
 
-#: lib/sound_rts/playfield.rb:1039
+#: lib/sound_rts/playfield.rb:1063
 msgid "%{unit} %{count}"
 msgstr "%{unit} %{count}"
 
-#: lib/sound_rts/playfield.rb:1036 lib/sound_rts/playfield.rb:1177 lib/sound_rts/playfield.rb:714 lib/sound_rts/playfield.rb:825
+#: lib/sound_rts/playfield.rb:1060 lib/sound_rts/playfield.rb:1202 lib/sound_rts/playfield.rb:735 lib/sound_rts/playfield.rb:849
 msgid "%{unit} %{number}"
 msgstr "%{unit} %{number}"
 
@@ -4190,7 +4190,7 @@ msgstr "%{unit}: %{score}"
 msgid "%{unit}: %{change} points this round, %{score} total."
 msgstr "%{unit}: zmiana w tej rundzie: %{change}, łącznie: %{score}."
 
-#: lib/sound_rts/playfield.rb:491 lib/sound_rts/playfield.rb:766 lib/sound_rts/playfield.rb:999
+#: lib/sound_rts/playfield.rb:1023 lib/sound_rts/playfield.rb:498 lib/sound_rts/playfield.rb:790
 msgid "%{unit}: %{count}"
 msgstr "%{unit}: %{count}"
 
@@ -6914,7 +6914,7 @@ msgstr "Operacja publikacji tej rewizji szkicu już istnieje. Sprawdź ją w okn
 msgid "A pung completed by the winning discard counts as exposed for fu. Other pungs held in your hand stay concealed. Adding a fourth tile to an exposed pung makes an exposed kong."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:820
+#: lib/sound_rts/playfield.rb:844
 msgid "A queued order at %{place} could not be carried out."
 msgstr "Nie udało się wykonać rozkazu z kolejki w sektorze %{place}."
 
@@ -7490,11 +7490,11 @@ msgstr "Opcja Dodaj karty uniewrażliwiające jest domyślnie włączona: standa
 msgid "Add the chosen order to the queue"
 msgstr "Dodaj wybrany rozkaz do kolejki"
 
-#: lib/sound_rts/map_keys.rb:161 lib/sound_rts/playfield.rb:467
+#: lib/sound_rts/map_keys.rb:161 lib/sound_rts/playfield.rb:474
 msgid "Add the selection to a group"
 msgstr "Dodaj wybrane jednostki do grupy"
 
-#: lib/sound_rts/map_keys.rb:120 lib/sound_rts/playfield.rb:1140
+#: lib/sound_rts/map_keys.rb:120 lib/sound_rts/playfield.rb:1165
 msgid "Add this sector to the route"
 msgstr "Dodaj ten sektor do trasy"
 
@@ -8221,7 +8221,7 @@ msgstr "Celowanie i uderzenie"
 msgid "Aiming sound (only for you)"
 msgstr "Dźwięk celownika tylko dla Ciebie"
 
-#: lib/sound_rts/playfield.rb:857
+#: lib/sound_rts/playfield.rb:881
 msgctxt "Sound RTS map"
 msgid "Air transport"
 msgstr "Transportowiec powietrzny"
@@ -8239,7 +8239,7 @@ msgctxt "categories"
 msgid "Alcohol brand"
 msgstr "Marka alkoholu"
 
-#: lib/sound_rts/playfield.rb:792
+#: lib/sound_rts/playfield.rb:816
 msgctxt "Sound RTS event channel"
 msgid "Alerts"
 msgstr "Alerty"
@@ -8248,7 +8248,7 @@ msgstr "Alerty"
 msgid "All"
 msgstr "Wszystko"
 
-#: lib/sound_rts/playfield.rb:789
+#: lib/sound_rts/playfield.rb:813
 msgctxt "Sound RTS event channel"
 msgid "All"
 msgstr "Wszystko"
@@ -8320,7 +8320,7 @@ msgstr "Wszystkich gier"
 msgid "All hands are set. Betting begins."
 msgstr "Wszyscy wybrali układy. Czas na licytację."
 
-#: lib/sound_rts/playfield.rb:776
+#: lib/sound_rts/playfield.rb:800
 msgid "All here: %{count}"
 msgstr "W tym sektorze: %{count}"
 
@@ -8335,7 +8335,7 @@ msgstr "Za wszystko; %{amount}"
 msgid "All matches"
 msgstr "Wszystkie mecze"
 
-#: lib/sound_rts/playfield.rb:777
+#: lib/sound_rts/playfield.rb:801
 msgid "All on the map: %{count}"
 msgstr "Wszystkie na mapie: %{count}"
 
@@ -8397,7 +8397,7 @@ msgstr "Wszystkie niezamrożone kaczki biorą udział w losowym wyzwaniu."
 msgid "All your matches in this phase are completed."
 msgstr "Wszystkie Twoje mecze w tej fazie zostały zakończone."
 
-#: lib/sound_rts/playfield.rb:801
+#: lib/sound_rts/playfield.rb:825
 msgid "All your units have been defeated. You lose this match. You can still watch the remaining commanders fight."
 msgstr "Wszystkie twoje jednostki zostały pokonane. Przegrywasz tą partię. Nadal możesz obserwować zmagania pozostałych dowódców."
 
@@ -8412,7 +8412,7 @@ msgstr "All-in stawia pozostałe żetony, jeśli pozwala na to struktura zakład
 msgid "All-in puts in your remaining chips, subject to the betting limits. Other players still have to respond. If you cannot afford a full call, you may call with everything you have. An all-in smaller than a full raise does not normally let players who already acted raise again; several small increases must add up to a full raise before that right returns. If nobody can continue betting, the game completes the board where needed and compares the hands."
 msgstr "All-in stawia pozostałe żetony, o ile pozwalają na to limity licytacji. Pozostali nadal muszą odpowiedzieć. Jeżeli nie stać Cię na pełne sprawdzenie, możesz sprawdzić za wszystko, co masz. All-in mniejszy od pełnego podbicia zwykle nie pozwala ponownie podbijać osobom, które już wykonały ruch. Kilka małych zwiększeń musi łącznie osiągnąć pełne podbicie, aby odzyskały to prawo. Gdy nikt nie może już licytować, gra w razie potrzeby uzupełnia stół i porównuje ręce."
 
-#: lib/sound_rts/playfield.rb:989
+#: lib/sound_rts/playfield.rb:1013
 msgid "Allies: %{units}"
 msgstr "Sojusznicy: %{units}"
 
@@ -8764,7 +8764,7 @@ msgstr "Komunikaty o kładzeniu i zabieraniu liter włączone."
 msgid "Announcer volume"
 msgstr "Głośność lektora"
 
-#: lib/sound_rts/playfield.rb:1194
+#: lib/sound_rts/playfield.rb:1219
 msgid "Another building is required first."
 msgstr "Najpierw postaw wymagany budynek."
 
@@ -8931,12 +8931,12 @@ msgstr "Arcade"
 msgid "Arcade: shields and invisible ball"
 msgstr "Arcade: tarcze i niewidzialna piłka"
 
-#: lib/sound_rts/playfield.rb:854
+#: lib/sound_rts/playfield.rb:878
 msgctxt "Sound RTS map"
 msgid "Archer"
 msgstr "Łucznik"
 
-#: lib/sound_rts/playfield.rb:925
+#: lib/sound_rts/playfield.rb:949
 msgctxt "Sound RTS map"
 msgid "Archer armour"
 msgstr "Zbroje łuczników"
@@ -9351,7 +9351,7 @@ msgstr "Atari Go: wygrywa pierwsze zbicie"
 msgid "Ataturk Hava alani"
 msgstr "Lotnisko Atatürk"
 
-#: lib/sound_rts/playfield.rb:813 lib/sound_rts/playfield.rb:816
+#: lib/sound_rts/playfield.rb:837 lib/sound_rts/playfield.rb:840
 msgid "Attack %{place}"
 msgstr "Atak %{place}"
 
@@ -9367,7 +9367,7 @@ msgstr "Króle atakujące"
 msgid "Attacking kings introduces a separate five-card attack. The king of spades starts it; the king of hearts can answer it and add five more. Thus spades followed by hearts makes the next player draw ten, unless they defend again. It does not reverse play. The other kings are ordinary cards, and a king attack is not combined with a two-or-three attack."
 msgstr "Króle atakujące wprowadzają osobny atak za pięć kart. Rozpoczyna go król pik, a król kier może na niego odpowiedzieć i dodać kolejne pięć. Pik przykryty kierem daje więc następnej osobie dziesięć kart, chyba że znów się obroni. Nie odwraca to kierunku gry. Pozostałe króle są zwykłymi kartami, a ataku królem nie łączy się z dwójkami i trójkami."
 
-#: lib/sound_rts/playfield.rb:749
+#: lib/sound_rts/playfield.rb:773
 msgid "Attacking: %{name}"
 msgstr "Cel ataku: %{name}"
 
@@ -9445,11 +9445,11 @@ msgstr "Licytacja: %{calls}."
 msgid "Auctioned: %{card}. %{bid}"
 msgstr "Na aukcji: %{card}. %{bid}"
 
-#: lib/sound_rts/keyboard_commands.rb:129
+#: lib/sound_rts/keyboard_commands.rb:132
 msgid "Audible ticks off."
 msgstr "Dźwięk kroków symulacji wyłączony."
 
-#: lib/sound_rts/keyboard_commands.rb:129
+#: lib/sound_rts/keyboard_commands.rb:132
 msgid "Audible ticks on."
 msgstr "Dźwięk kroków symulacji włączony."
 
@@ -10025,7 +10025,7 @@ msgstr "Banda: %{counts}."
 msgid "Barcelona board"
 msgstr "Plansza barcelońska"
 
-#: lib/sound_rts/playfield.rb:871
+#: lib/sound_rts/playfield.rb:895
 msgctxt "Sound RTS map"
 msgid "Barracks"
 msgstr "Koszary"
@@ -10062,15 +10062,15 @@ msgstr "Limit bitew"
 msgid "Battle limit (20 to 300)"
 msgstr "Limit bitew (od 20 do 300)"
 
-#: games/sound_rts.rb:108 games/sound_rts.rb:47 lib/sound_rts/client.rb:240 lib/sound_rts/keyboard_commands.rb:105 lib/sound_rts/keyboard_commands.rb:141 lib/sound_rts/playfield.rb:160 lib/sound_rts/playfield.rb:433 lib/sound_rts/spectator_field.rb:36
+#: games/sound_rts.rb:108 games/sound_rts.rb:47 lib/sound_rts/client.rb:240 lib/sound_rts/keyboard_commands.rb:108 lib/sound_rts/keyboard_commands.rb:144 lib/sound_rts/playfield.rb:165 lib/sound_rts/playfield.rb:440 lib/sound_rts/spectator_field.rb:36
 msgid "Battle map"
 msgstr "Mapa bitwy"
 
-#: lib/sound_rts/keyboard_commands.rb:123
+#: lib/sound_rts/keyboard_commands.rb:126
 msgid "Battle time: %{minutes}:%{seconds}."
 msgstr "Czas bitwy: %{minutes}:%{seconds}."
 
-#: lib/sound_rts/keyboard_commands.rb:133
+#: lib/sound_rts/keyboard_commands.rb:136
 msgid "Battlefield volume: %{value}%%."
 msgstr "Głośność pola bitwy: %{value}%%."
 
@@ -10082,7 +10082,7 @@ msgstr "Rozegrane bitwy: %{count} z %{limit}."
 msgid "Battleship"
 msgstr "Statki"
 
-#: lib/sound_rts/playfield.rb:865
+#: lib/sound_rts/playfield.rb:889
 msgctxt "Sound RTS map"
 msgid "Battleship"
 msgstr "Pancernik"
@@ -10210,6 +10210,10 @@ msgstr "Początek"
 #: games/duck_racing_support/presentation.rb:661
 msgid "Begins lap %{lap}."
 msgstr "Rozpoczyna okrążenie %{lap}."
+
+#: lib/sound_rts/playfield.rb:1148 lib/sound_rts/worker_menu.rb:29
+msgid "Behavior"
+msgstr "Zachowanie"
 
 #: games/generated/rulebooks/bridge.rb:41
 msgid "Being vulnerable raises both the rewards and the penalties. Who is vulnerable is announced at the start of each deal; V repeats it together with the deal number, the dealer, the contract and the tricks."
@@ -10532,7 +10536,7 @@ msgstr "Czarna lista"
 msgid "Blank"
 msgstr "Puste pole"
 
-#: lib/sound_rts/playfield.rb:918
+#: lib/sound_rts/playfield.rb:942
 msgctxt "Sound RTS map"
 msgid "Blight"
 msgstr "Zaraza"
@@ -10560,7 +10564,7 @@ msgstr "Ciemne, ante i wzrost stawek"
 msgid "Blinds: %{small} and %{big}."
 msgstr "Ciemne: %{small} i %{big}."
 
-#: lib/sound_rts/playfield.rb:1137
+#: lib/sound_rts/playfield.rb:1162
 msgid "Block the passage to %{place}"
 msgstr "Zablokuj przejście do %{place}"
 
@@ -10568,11 +10572,11 @@ msgstr "Zablokuj przejście do %{place}"
 msgid "Blocked by %{ball}."
 msgstr "Zasłonięta przez bilę: %{ball}."
 
-#: lib/sound_rts/playfield.rb:508
+#: lib/sound_rts/playfield.rb:515
 msgid "Blocked: %{place}"
 msgstr "Zablokowane: %{place}"
 
-#: lib/sound_rts/playfield.rb:748
+#: lib/sound_rts/playfield.rb:772
 msgid "Blocking the passage"
 msgstr "Blokuje przejście"
 
@@ -10607,7 +10611,7 @@ msgstr "Rozmiar planszy"
 msgid "Board to use"
 msgstr "Używana plansza"
 
-#: lib/sound_rts/playfield.rb:1167
+#: lib/sound_rts/playfield.rb:1192
 msgid "Board: %{name}"
 msgstr "Wejdź na pokład: %{name}"
 
@@ -10808,7 +10812,7 @@ msgstr ""
 msgid "Bridge"
 msgstr "Brydż"
 
-#: lib/sound_rts/playfield.rb:904
+#: lib/sound_rts/playfield.rb:928
 msgctxt "Sound RTS map"
 msgid "Bridge"
 msgstr "Most"
@@ -10837,7 +10841,7 @@ msgstr "Do gry w brydża potrzeba czterech graczy."
 msgid "Bridge started: %{seats}."
 msgstr "Początek gry w brydża: %{seats}."
 
-#: lib/sound_rts/field_navigation.rb:254 lib/sound_rts/playfield.rb:509
+#: lib/sound_rts/field_navigation.rb:254 lib/sound_rts/playfield.rb:516
 msgid "Bridge to %{place}"
 msgstr "Most do %{place}"
 
@@ -10970,7 +10974,7 @@ msgstr "Rozbuduj osadę i pokonaj orków."
 msgid "Build words on a shared board and make use of bonus squares."
 msgstr "Układaj słowa na wspólnej planszy i wykorzystuj premie."
 
-#: lib/sound_rts/building_menu.rb:52 lib/sound_rts/playfield.rb:1146
+#: lib/sound_rts/building_menu.rb:63 lib/sound_rts/playfield.rb:1171
 msgid "Build: %{name}"
 msgstr "Budowa: %{name}"
 
@@ -10978,12 +10982,12 @@ msgstr "Budowa: %{name}"
 msgid "Building"
 msgstr "Budowla"
 
-#: lib/sound_rts/building_menu.rb:56 lib/sound_rts/playfield.rb:1123
+#: lib/sound_rts/playfield.rb:1147
 msgctxt "Sound RTS orders"
 msgid "Building"
 msgstr "Budowanie"
 
-#: lib/sound_rts/playfield.rb:744
+#: lib/sound_rts/playfield.rb:768
 msgctxt "Sound RTS unit activity"
 msgid "Building"
 msgstr "Buduje"
@@ -10991,11 +10995,11 @@ msgstr "Buduje"
 msgid "Building and selling lists show the property's colour, existing buildings and the cost or proceeds. After an operation the list remains open while another operation is possible. If none is possible, the game explains that rather than offering an invalid building action."
 msgstr "Listy budowy i sprzedaży pokazują kolor nieruchomości, istniejącą zabudowę i koszt albo przychód. Po operacji lista pozostaje otwarta, dopóki możliwa jest następna. Jeśli żadna nie jest możliwa, gra informuje o tym zamiast oferować niedozwoloną budowę."
 
-#: lib/sound_rts/building_menu.rb:73
+#: lib/sound_rts/building_menu.rb:99
 msgid "Building orders expanded."
 msgstr "Rozkazy budowania rozwinięte."
 
-#: lib/sound_rts/building_menu.rb:73
+#: lib/sound_rts/building_menu.rb:99
 msgid "Building orders grouped."
 msgstr "Rozkazy budowania zgrupowane."
 
@@ -11008,6 +11012,14 @@ msgstr "Przebudowa wstrzymana: %{name}"
 
 msgid "Building, selling and mortgage lists show costs or proceeds and remain open after an operation while more actions are available. Escape returns to the main game field."
 msgstr "Listy budowania, sprzedaży i zastawów podają koszty lub przychody. Po operacji pozostają otwarte, dopóki dostępne są kolejne działania. Escape wraca do głównego pola gry."
+
+#: lib/sound_rts/building_menu.rb:69
+msgid "Building: all. Tab: available buildings."
+msgstr "Budowanie: wszystkie. Tab: dostępne budowle."
+
+#: lib/sound_rts/building_menu.rb:69
+msgid "Building: available. Tab: all buildings."
+msgstr "Budowanie: dostępne. Tab: wszystkie budowle."
 
 msgid "Buildings must be added and sold evenly across a complete colour group. A property cannot be mortgaged while any property in its colour group has a building."
 msgstr "Budynki należy stawiać i sprzedawać równomiernie w całej posiadanej grupie kolorystycznej. Nie można zastawić nieruchomości, jeśli na którejkolwiek nieruchomości z jej grupy znajduje się budynek."
@@ -11299,11 +11311,11 @@ msgstr "Misje kampanii"
 msgid "Campaign progress could not be saved."
 msgstr "Nie udało się zapisać postępu kampanii."
 
-#: __app.rb:2486 __app.rb:3864 games/krowa_support/client.rb:220 games/krowa_support/client.rb:387 games/krowa_support/leaderboards.rb:239 games/rummy_ui.rb:26 lib/audio_ball/settings.rb:24 lib/axel_pong/settings.rb:41 lib/darts/settings.rb:44 lib/game_option_editor.rb:73 lib/game_room_screens.rb:411 lib/game_room_ui.rb:89 lib/game_screen.rb:760 lib/game_screen.rb:809 lib/game_surfaces/billiards_surface.rb:406 lib/game_surfaces/word_board.rb:208 lib/krowa_word_proposals.rb:119 lib/mania_pisania/client.rb:370 lib/mania_pisania/client.rb:751 lib/mania_pisania/text_import_dialog.rb:18 lib/quiz_contributions/views.rb:153 lib/quiz_contributions/views.rb:174 lib/sound_rts/client.rb:155 lib/table_voice_screen.rb:201 lib/tournaments/draft_details_editor.rb:123 lib/tournaments/draft_details_editor.rb:35 lib/tournaments/draft_editor.rb:42 lib/tournaments/local_fixed_team_execution_details.rb:40 lib/tournaments/local_fixed_team_execution_details.rb:68 lib/tournaments/local_test_dialogs.rb:182 lib/tournaments/local_test_dialogs.rb:213 lib/tournaments/match_entry_screen.rb:386 lib/tournaments/public_preview.rb:104 lib/tournaments/publication_editor.rb:82 lib/tournaments/server_forfeit_screen.rb:183 lib/tournaments/server_forfeit_screen.rb:207 lib/tournaments/server_forfeit_screen.rb:217 lib/tournaments/server_forfeit_screen.rb:30 lib/tournaments/server_forfeit_screen.rb:62 lib/tournaments/server_forfeit_screen.rb:86 lib/tournaments/tournament_dates_editor.rb:75 lib/tournaments/tournament_setup_editor.rb:31
+#: __app.rb:2486 __app.rb:3864 games/krowa_support/client.rb:220 games/krowa_support/client.rb:387 games/krowa_support/leaderboards.rb:239 games/rummy_ui.rb:26 lib/audio_ball/settings.rb:24 lib/axel_pong/settings.rb:41 lib/darts/settings.rb:44 lib/game_option_editor.rb:73 lib/game_room_screens.rb:411 lib/game_room_ui.rb:89 lib/game_screen.rb:760 lib/game_screen.rb:809 lib/game_surfaces/billiards_surface.rb:406 lib/game_surfaces/word_board.rb:208 lib/krowa_word_proposals.rb:119 lib/mania_pisania/client.rb:370 lib/mania_pisania/client.rb:751 lib/mania_pisania/text_import_dialog.rb:18 lib/quiz_contributions/views.rb:153 lib/quiz_contributions/views.rb:174 lib/sound_rts/building_menu.rb:74 lib/sound_rts/client.rb:155 lib/table_voice_screen.rb:201 lib/tournaments/draft_details_editor.rb:123 lib/tournaments/draft_details_editor.rb:35 lib/tournaments/draft_editor.rb:42 lib/tournaments/local_fixed_team_execution_details.rb:40 lib/tournaments/local_fixed_team_execution_details.rb:68 lib/tournaments/local_test_dialogs.rb:182 lib/tournaments/local_test_dialogs.rb:213 lib/tournaments/match_entry_screen.rb:386 lib/tournaments/public_preview.rb:104 lib/tournaments/publication_editor.rb:82 lib/tournaments/server_forfeit_screen.rb:183 lib/tournaments/server_forfeit_screen.rb:207 lib/tournaments/server_forfeit_screen.rb:217 lib/tournaments/server_forfeit_screen.rb:30 lib/tournaments/server_forfeit_screen.rb:62 lib/tournaments/server_forfeit_screen.rb:86 lib/tournaments/tournament_dates_editor.rb:75 lib/tournaments/tournament_setup_editor.rb:31
 msgid "Cancel"
 msgstr "Anuluj"
 
-#: lib/sound_rts/playfield.rb:1133
+#: lib/sound_rts/playfield.rb:1158
 msgid "Cancel construction"
 msgstr "Anuluj budowę"
 
@@ -11335,15 +11347,15 @@ msgstr "Anuluj układane słowo przed zmianą kolejności stojaka."
 msgid "Cancel the invitation to %{old} and invite %{new}?"
 msgstr "Anulować zaproszenie dla %{old} i zaprosić %{new}?"
 
-#: lib/sound_rts/playfield.rb:1158
+#: lib/sound_rts/playfield.rb:1183
 msgid "Cancel the last recruit"
 msgstr "Anuluj ostatni rozkaz rekrutacji"
 
-#: lib/sound_rts/playfield.rb:537 lib/sound_rts/playfield.rb:603
+#: lib/sound_rts/playfield.rb:544 lib/sound_rts/playfield.rb:618
 msgid "Cancel the last recruit?"
 msgstr "Anulować ostatni rozkaz rekrutacji?"
 
-#: lib/sound_rts/playfield.rb:1135
+#: lib/sound_rts/playfield.rb:1160
 msgid "Cancel the last research project"
 msgstr "Anuluj ostatnie badanie"
 
@@ -11362,7 +11374,7 @@ msgstr "Anulować szkolenie tej jednostki i odzyskać surowce?"
 msgid "Cancel the unjudged round"
 msgstr "Anuluj nieocenioną rundę"
 
-#: lib/sound_rts/playfield.rb:1134
+#: lib/sound_rts/playfield.rb:1159
 msgid "Cancel the upgrade"
 msgstr "Anuluj ulepszenie"
 
@@ -11398,7 +11410,7 @@ msgstr "Anulowanie meczu turniejowego"
 msgid "Canne’s lands %{number}"
 msgstr "Ziemie Canne’a %{number}"
 
-#: lib/sound_rts/playfield.rb:883
+#: lib/sound_rts/playfield.rb:907
 msgctxt "Sound RTS map"
 msgid "Cannon tower"
 msgstr "Wieża armatnia"
@@ -11771,7 +11783,7 @@ msgstr "Kasynowy: automatyczny krupier i stałe wypłaty"
 msgid "Cast from transport: %{spell}"
 msgstr "Rzuć z pokładu: %{spell}"
 
-#: lib/sound_rts/playfield.rb:869
+#: lib/sound_rts/playfield.rb:893
 msgctxt "Sound RTS map"
 msgid "Castle"
 msgstr "Zamek"
@@ -11811,7 +11823,7 @@ msgstr "Cat, head, tail, to kościana gra dla dwóch do ośmiu osób stworzona p
 msgid "Cat, head, tail is a dice game for two to eight players, created by TD Programs and inspired by Pig from RS Games. You play with one eight-sided die. Try to finish with more points than everyone else, deciding after each roll whether to keep going or save the points from your turn."
 msgstr "Cat, head, tail to gra kościana dla dwóch do ośmiu osób, stworzona przez TD Programs i inspirowana grą Pig z RS Games. Używacie jednej ośmiościennej kości. Starasz się zakończyć grę z większą liczbą punktów niż pozostali, decydując po rzucie, czy grać dalej, czy zapisać punkty z tej tury."
 
-#: lib/sound_rts/playfield.rb:856
+#: lib/sound_rts/playfield.rb:880
 msgctxt "Sound RTS map"
 msgid "Catapult"
 msgstr "Katapulta"
@@ -11874,7 +11886,7 @@ msgstr "Kategoria: %{category}. Osoby, których nie stać na wpłatę, odpadają
 msgid "Central station"
 msgstr "Dworzec Centralny"
 
-#: lib/sound_rts/playfield.rb:706
+#: lib/sound_rts/playfield.rb:727
 msgid "Centre"
 msgstr "Środek"
 
@@ -12257,7 +12269,7 @@ msgstr "Sprawdzanie stołu przed rozpoczęciem"
 msgid "Checking the table members"
 msgstr "Sprawdzanie uczestników stołu"
 
-#: lib/sound_rts/playfield.rb:963
+#: lib/sound_rts/playfield.rb:987
 msgid "Checking this sector."
 msgstr "Sprawdzanie sektora."
 
@@ -12788,7 +12800,7 @@ msgstr "Wybierz przeciwnika."
 msgid "Choose an order by letter"
 msgstr "Wybierz rozkaz literą"
 
-#: lib/sound_rts/playfield.rb:592
+#: lib/sound_rts/playfield.rb:603
 msgid "Choose an order with A first."
 msgstr "Najpierw wybierz rozkaz literą A."
 
@@ -13325,7 +13337,7 @@ msgstr "Wyraźny"
 msgid "Clear assignment"
 msgstr "Usuń przypisanie"
 
-#: lib/sound_rts/playfield.rb:458
+#: lib/sound_rts/playfield.rb:465
 msgid "Clear selection"
 msgstr "Usuń zaznaczenie"
 
@@ -13454,7 +13466,7 @@ msgstr "Kolory"
 msgid "Columns"
 msgstr "Kolumny"
 
-#: lib/sound_rts/playfield.rb:791
+#: lib/sound_rts/playfield.rb:815
 msgctxt "Sound RTS event channel"
 msgid "Combat"
 msgstr "Walka"
@@ -13643,7 +13655,7 @@ msgstr "Poddaj bieżącą partię lub frejm"
 msgid "Concede this rack or frame?"
 msgstr "Poddać bieżącą partię lub frejm?"
 
-#: lib/sound_rts/playfield.rb:1139
+#: lib/sound_rts/playfield.rb:1164
 msgid "Concentrate fire on: %{name}"
 msgstr "Skup atak na: %{name}"
 
@@ -13747,7 +13759,7 @@ msgstr "Kontynuuj"
 msgid "Continue editing"
 msgstr "Kontynuuj edycję"
 
-#: lib/sound_rts/playfield.rb:359
+#: lib/sound_rts/playfield.rb:364
 msgid "Continue playing"
 msgstr "Kontynuuj grę"
 
@@ -13801,7 +13813,7 @@ msgstr "Kontrakty, zera i nadróbki"
 msgid "Controls"
 msgstr "Sterowanie"
 
-#: lib/sound_rts/playfield.rb:923
+#: lib/sound_rts/playfield.rb:947
 msgctxt "Sound RTS map"
 msgid "Conversion"
 msgstr "Przejęcie jednostki"
@@ -13909,7 +13921,7 @@ msgstr[2] "Koszt: %{count} piór."
 msgid "Cost: %{count} feathers."
 msgstr "Koszt: %{count} piór."
 
-#: lib/sound_rts/field_navigation.rb:78 lib/sound_rts/map_keys.rb:117 lib/sound_rts/playfield.rb:443
+#: lib/sound_rts/field_navigation.rb:78 lib/sound_rts/map_keys.rb:117 lib/sound_rts/playfield.rb:450
 msgid "Costs and requirements"
 msgstr "Koszty i wymagania"
 
@@ -14254,7 +14266,7 @@ msgstr "Publiczność wyłączona."
 msgid "Crowd on."
 msgstr "Publiczność włączona."
 
-#: lib/sound_rts/playfield.rb:879
+#: lib/sound_rts/playfield.rb:903
 msgctxt "Sound RTS map"
 msgid "Crypt"
 msgstr "Krypta"
@@ -14757,7 +14769,7 @@ msgstr "Bieżąca partia: Północ–Południe %{ns}, Wschód–Zachód %{ew}."
 msgid "Current identity: %{actor}"
 msgstr "Bieżąca tożsamość: %{actor}"
 
-#: lib/sound_rts/map_keys.rb:140 lib/sound_rts/playfield.rb:472
+#: lib/sound_rts/map_keys.rb:140 lib/sound_rts/playfield.rb:479
 msgid "Current objective"
 msgstr "Bieżący cel"
 
@@ -15128,7 +15140,7 @@ msgctxt "categories"
 msgid "Dance"
 msgstr "Taniec"
 
-#: lib/sound_rts/playfield.rb:888
+#: lib/sound_rts/playfield.rb:912
 msgctxt "Sound RTS map"
 msgid "Dark archer"
 msgstr "Mroczny łucznik"
@@ -15473,7 +15485,7 @@ msgstr "Obrona i atak"
 msgid "Defending: %{player}."
 msgstr "Broni %{player}."
 
-#: lib/sound_rts/playfield.rb:1128
+#: lib/sound_rts/playfield.rb:1153
 msgid "Defensive stance"
 msgstr "Postawa obronna"
 
@@ -15560,11 +15572,11 @@ msgstr "Usuwanie turnieju"
 msgid "Deleting tournament draft"
 msgstr "Usuwanie szkicu turnieju"
 
-#: lib/sound_rts/playfield.rb:1162
+#: lib/sound_rts/playfield.rb:1187
 msgid "Deliver and return %{place}"
 msgstr "Dostarcz i wróć %{place}"
 
-#: lib/sound_rts/playfield.rb:898
+#: lib/sound_rts/playfield.rb:922
 msgctxt "Sound RTS map"
 msgid "Dense forest"
 msgstr "Gęsty las"
@@ -15616,7 +15628,7 @@ msgstr "Opis (opcjonalnie)"
 msgid "Deselect all games"
 msgstr "Odznacz wszystkie gry"
 
-#: lib/sound_rts/playfield.rb:864
+#: lib/sound_rts/playfield.rb:888
 msgctxt "Sound RTS map"
 msgid "Destroyer"
 msgstr "Niszczyciel"
@@ -15810,11 +15822,11 @@ msgstr "Bezpośrednie trafienie jest możliwe."
 msgid "Dirty tricks"
 msgstr "Nieczyste zagrywki"
 
-#: lib/sound_rts/playfield.rb:1129
+#: lib/sound_rts/playfield.rb:1154
 msgid "Disable automatic gathering"
 msgstr "Wyłącz samodzielne zbieranie surowców"
 
-#: lib/sound_rts/playfield.rb:1130
+#: lib/sound_rts/playfield.rb:1155
 msgid "Disable automatic repair"
 msgstr "Wyłącz samodzielne naprawianie"
 
@@ -15822,7 +15834,7 @@ msgstr "Wyłącz samodzielne naprawianie"
 msgid "Disable my availability for automatic matches"
 msgstr "Wyłącz moją dostępność do automatycznych meczów"
 
-#: lib/sound_rts/building_menu.rb:68
+#: lib/sound_rts/building_menu.rb:94
 msgid "Disabled"
 msgstr "Wyłączone"
 
@@ -15896,7 +15908,7 @@ msgctxt "categories"
 msgid "Disease"
 msgstr "Choroba"
 
-#: lib/sound_rts/playfield.rb:1160
+#: lib/sound_rts/playfield.rb:1185
 msgid "Disembark at the vehicle"
 msgstr "Desant w miejscu pojazdu"
 
@@ -15904,11 +15916,11 @@ msgstr "Desant w miejscu pojazdu"
 msgid "Disembark here"
 msgstr "Wysiądź tutaj"
 
-#: lib/sound_rts/playfield.rb:1161
+#: lib/sound_rts/playfield.rb:1186
 msgid "Disembark upon arrival %{place}"
 msgstr "Desant po dotarciu %{place}"
 
-#: lib/sound_rts/playfield.rb:1161
+#: lib/sound_rts/playfield.rb:1186
 msgid "Dismiss the guard"
 msgstr "Zwolnij wartę"
 
@@ -16191,7 +16203,7 @@ msgstr "Szkic zapisany na koncie."
 msgid "Draft: %{name}; game: %{game}"
 msgstr "Szkic: %{name}; gra: %{game}"
 
-#: lib/sound_rts/playfield.rb:859
+#: lib/sound_rts/playfield.rb:883
 msgctxt "Sound RTS map"
 msgid "Dragon"
 msgstr "Smok"
@@ -16200,7 +16212,7 @@ msgstr "Smok"
 msgid "Dragon battle"
 msgstr "Bitwa smoków"
 
-#: lib/sound_rts/playfield.rb:876
+#: lib/sound_rts/playfield.rb:900
 msgctxt "Sound RTS map"
 msgid "Dragon nest"
 msgstr "Smocze gniazdo"
@@ -16835,7 +16847,7 @@ msgstr ""
 msgid "Earthwork"
 msgstr "Wał ziemny"
 
-#: games/bridge/presentation.rb:241 lib/sound_rts/field_navigation.rb:269 lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:706
+#: games/bridge/presentation.rb:241 lib/sound_rts/field_navigation.rb:269 lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:727
 msgid "East"
 msgstr "Wschód"
 
@@ -16904,7 +16916,7 @@ msgstr "Echolokacja: szum."
 msgid "Echolocation: tones."
 msgstr "Echolokacja: tony."
 
-#: lib/sound_rts/playfield.rb:790
+#: lib/sound_rts/playfield.rb:814
 msgctxt "Sound RTS event channel"
 msgid "Economy"
 msgstr "Gospodarka"
@@ -17015,7 +17027,7 @@ msgstr "Eliminacja, kary i czas"
 msgid "Empty"
 msgstr "Puste"
 
-#: lib/sound_rts/playfield.rb:420
+#: lib/sound_rts/playfield.rb:427
 msgid "Empty group."
 msgstr "Grupa jest pusta."
 
@@ -17038,11 +17050,11 @@ msgstr "Bicie w przelocie jest dostępne wyłącznie bezpośrednio po tym, jak p
 msgid "Enable additional player counts to play with three, five or six players."
 msgstr "Włącz dodatkowe liczby graczy, aby zagrać w trzy, pięć lub sześć osób."
 
-#: lib/sound_rts/playfield.rb:1129
+#: lib/sound_rts/playfield.rb:1154
 msgid "Enable automatic gathering"
 msgstr "Włącz samodzielne zbieranie surowców"
 
-#: lib/sound_rts/playfield.rb:1130
+#: lib/sound_rts/playfield.rb:1155
 msgid "Enable automatic repair"
 msgstr "Włącz samodzielne naprawianie"
 
@@ -17052,7 +17064,7 @@ msgstr "Włącz dostępność, gdy chcesz grać. Każdy gracz musi przyjąć pro
 msgid "Enable my availability for automatic matches"
 msgstr "Włącz moją dostępność do automatycznych meczów"
 
-#: lib/sound_rts/building_menu.rb:68
+#: lib/sound_rts/building_menu.rb:94
 msgid "Enabled"
 msgstr "Włączone"
 
@@ -17071,7 +17083,7 @@ msgstr "Otaczanie i odwracanie pionków"
 msgid "End"
 msgstr "Koniec"
 
-#: lib/sound_rts/playfield.rb:359 lib/sound_rts/playfield.rb:475
+#: lib/sound_rts/playfield.rb:364 lib/sound_rts/playfield.rb:482
 msgid "End battle"
 msgstr "Zakończenie partii"
 
@@ -17196,11 +17208,11 @@ msgstr "Przerywanie partii"
 msgid "Ending the game"
 msgstr "Kończenie gry"
 
-#: lib/sound_rts/playfield.rb:988
+#: lib/sound_rts/playfield.rb:1012
 msgid "Enemies: %{units}"
 msgstr "Przeciwnicy: %{units}"
 
-#: lib/sound_rts/field_navigation.rb:170 lib/sound_rts/field_navigation.rb:195 lib/sound_rts/playfield.rb:496
+#: lib/sound_rts/field_navigation.rb:170 lib/sound_rts/field_navigation.rb:195 lib/sound_rts/playfield.rb:503
 msgid "Enemy"
 msgstr "Wróg"
 
@@ -17932,7 +17944,7 @@ msgstr "Parzyste"
 msgid "Even and odd"
 msgstr "Kategorie parzyste i nieparzyste"
 
-#: lib/sound_rts/playfield.rb:543
+#: lib/sound_rts/playfield.rb:550
 msgid "Event channels"
 msgstr "Kanały zdarzeń"
 
@@ -18161,7 +18173,7 @@ msgstr "Przyrząd do ćwiczeń"
 msgid "Exit"
 msgstr "Wyjdź"
 
-#: lib/sound_rts/playfield.rb:922
+#: lib/sound_rts/playfield.rb:946
 msgctxt "Sound RTS map"
 msgid "Exorcism"
 msgstr "Egzorcyzm"
@@ -18187,7 +18199,7 @@ msgstr ""
 msgid "Explore across blocked passages without moving units"
 msgstr "Przesuń kursor przez przeszkody, nie ruszając wojsk"
 
-#: lib/sound_rts/map_keys.rb:139 lib/sound_rts/playfield.rb:441
+#: lib/sound_rts/map_keys.rb:139 lib/sound_rts/playfield.rb:448
 msgid "Explore inside the sector"
 msgstr "Przyjrzyj się sektorowi"
 
@@ -18482,7 +18494,7 @@ msgstr "Po osiągnięciu limitu w Farkle kończymy bieżący obieg stołu. Wygry
 msgid "Farkle. %{player} lost %{points} points from this turn."
 msgstr "Farkle. %{player} traci %{points} punktów z tej tury."
 
-#: lib/sound_rts/playfield.rb:870
+#: lib/sound_rts/playfield.rb:894
 msgctxt "Sound RTS map"
 msgid "Farm"
 msgstr "Farma"
@@ -18574,11 +18586,11 @@ msgstr "Trójkąt z piętnastu bil, bez zasad turniejowych"
 msgid "Fifth set."
 msgstr "Piąty set."
 
-#: lib/sound_rts/playfield.rb:1141
+#: lib/sound_rts/playfield.rb:1166
 msgid "Fight on the way here"
 msgstr "Rusz tutaj, atakując po drodze"
 
-#: lib/sound_rts/playfield.rb:836
+#: lib/sound_rts/playfield.rb:860
 msgid "Fighting at %{place}: %{count} more unit defeated."
 msgid_plural "Fighting at %{place}: %{count} more units defeated."
 msgstr[0] "Trwają walki na %{place}: pokonano %{count} kolejną jednostkę."
@@ -18632,11 +18644,11 @@ msgstr "Końcowe wyniki po rozliczeniu pozostałych płytek: %{scores}."
 msgid "Find a free tile and press Enter to mark it. Then find another free matching tile and press Enter to remove both. The first selection alone removes nothing. A mismatched second tile leaves the first selected. Press Enter again on the first tile, or Escape, to cancel the selection. The game does not list matching pairs for you."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:438
+#: lib/sound_rts/playfield.rb:445
 msgid "Find a sector"
 msgstr "Znajdź sektor"
 
-#: lib/sound_rts/map_keys.rb:116 lib/sound_rts/playfield.rb:444 lib/sound_rts/playfield.rb:767
+#: lib/sound_rts/map_keys.rb:116 lib/sound_rts/playfield.rb:451 lib/sound_rts/playfield.rb:791
 msgid "Find a unit or building"
 msgstr "Znajdź jednostkę lub budynek"
 
@@ -18843,7 +18855,7 @@ msgstr "Pierwszy dzień turnieju"
 msgid "First, the game gives you one word to type. It then adds another, but reads aloud only the new word."
 msgstr ""
 
-#: lib/sound_rts/keyboard_commands.rb:120
+#: lib/sound_rts/keyboard_commands.rb:123
 msgid "First-person view."
 msgstr "Widok z pierwszej osoby."
 
@@ -19173,11 +19185,11 @@ msgstr "Śledź piłkę po dźwięku"
 msgid "Follow the called balls and complete your ticket in 30-, 75-, 80- or 90-ball bingo."
 msgstr "Śledź losowane kulki i uzupełnij kupon w bingo z 30, 75, 80 albo 90 kulkami."
 
-#: lib/sound_rts/map_keys.rb:123 lib/sound_rts/playfield.rb:456
+#: lib/sound_rts/map_keys.rb:123 lib/sound_rts/playfield.rb:463
 msgid "Follow the selected unit"
 msgstr "Śledź wybraną jednostkę"
 
-#: lib/sound_rts/field_navigation.rb:140 lib/sound_rts/keyboard_commands.rb:120
+#: lib/sound_rts/field_navigation.rb:140 lib/sound_rts/keyboard_commands.rb:123
 msgid "Following %{unit}."
 msgstr "Śledzisz: %{unit}."
 
@@ -19325,12 +19337,12 @@ msgstr "Zakaz dobierania ze stosu zmienia grę w odmianę bez dobierania. Wyłą
 msgid "Forbidden Tomes"
 msgstr "Księgi zakazane"
 
-#: lib/sound_rts/playfield.rb:905
+#: lib/sound_rts/playfield.rb:929
 msgctxt "Sound RTS map"
 msgid "Ford"
 msgstr "Bród"
 
-#: lib/sound_rts/playfield.rb:901
+#: lib/sound_rts/playfield.rb:925
 msgctxt "Sound RTS map"
 msgid "Forest"
 msgstr "Las"
@@ -19359,17 +19371,21 @@ msgstr "Walkower — decyzja organizatora: %{reason}"
 msgid "Forfeits use technical small-point scores based on the game's target and variant. A participant losing by forfeit receives zero tournament points, including when several participants share last place."
 msgstr "Przy walkowerach małe punkty wynikają z limitu i wariantu gry. Osoba przegrywająca walkowerem otrzymuje zero punktów turniejowych, także wtedy, gdy kilka osób zajmuje wspólnie ostatnie miejsce."
 
-#: lib/sound_rts/playfield.rb:873
+#: lib/sound_rts/playfield.rb:897
 msgctxt "Sound RTS map"
 msgid "Forge"
 msgstr "Kuźnia"
 
-#: lib/sound_rts/playfield.rb:887
+#: lib/sound_rts/fortification_menu.rb:17 lib/sound_rts/fortification_menu.rb:56
+msgid "Fortifications"
+msgstr "Umocnienia"
+
+#: lib/sound_rts/playfield.rb:911
 msgctxt "Sound RTS map"
 msgid "Fortified gate"
 msgstr "Wzmocniona brama"
 
-#: lib/sound_rts/playfield.rb:886
+#: lib/sound_rts/playfield.rb:910
 msgctxt "Sound RTS map"
 msgid "Fortified wall"
 msgstr "Wzmocniony mur"
@@ -19524,7 +19540,7 @@ msgstr ""
 msgid "Free ball available."
 msgstr "Dostępna wolna bila."
 
-#: lib/sound_rts/field_navigation.rb:187 lib/sound_rts/playfield.rb:502
+#: lib/sound_rts/field_navigation.rb:187 lib/sound_rts/playfield.rb:509
 msgid "Free building plots: %{count}."
 msgstr "Wolne miejsca pod budowę: %{count}."
 
@@ -19572,7 +19588,7 @@ msgstr "We Francuskim tarocie może teraz grać od trzech do sześciu osób. Do 
 msgid "French: single zero and la partage"
 msgstr "Francuskie: jedno zero i la partage"
 
-#: lib/sound_rts/field_navigation.rb:170 lib/sound_rts/field_navigation.rb:195 lib/sound_rts/playfield.rb:496
+#: lib/sound_rts/field_navigation.rb:170 lib/sound_rts/field_navigation.rb:195 lib/sound_rts/playfield.rb:503
 msgid "Friendly"
 msgstr "Sojusznicy"
 
@@ -19978,7 +19994,7 @@ msgstr "Dworzec w Konstancy"
 msgid "Gara de Nord"
 msgstr "Dworzec Północny"
 
-#: lib/sound_rts/playfield.rb:1167
+#: lib/sound_rts/playfield.rb:1192
 msgid "Garrison %{name}"
 msgstr "Obejmij wartę %{name}"
 
@@ -19986,20 +20002,20 @@ msgstr "Obejmij wartę %{name}"
 msgid "Gas"
 msgstr "Zatankowanie"
 
-#: lib/sound_rts/playfield.rb:885
+#: lib/sound_rts/playfield.rb:909
 msgctxt "Sound RTS map"
 msgid "Gate"
 msgstr "Brama"
 
-#: lib/sound_rts/playfield.rb:1144 lib/sound_rts/playfield.rb:1156
+#: lib/sound_rts/playfield.rb:1169 lib/sound_rts/playfield.rb:1181
 msgid "Gather timber"
 msgstr "Zbieraj drewno"
 
-#: lib/sound_rts/playfield.rb:743
+#: lib/sound_rts/playfield.rb:767
 msgid "Gathering resources"
 msgstr "Zbiera surowce"
 
-#: lib/sound_rts/playfield.rb:743
+#: lib/sound_rts/playfield.rb:767
 msgid "Gathering timber"
 msgstr "Zbiera drewno"
 
@@ -20110,11 +20126,11 @@ msgstr "Gole korzystają z efektów bramki i nagrań komentatora z Axel Ponga. P
 msgid "Going around the board"
 msgstr "Podróż dookoła planszy"
 
-#: lib/sound_rts/playfield.rb:753
+#: lib/sound_rts/playfield.rb:777
 msgid "Going to cast: %{spell}, %{place}."
 msgstr "Idzie rzucić czar: %{spell}, %{place}."
 
-#: lib/sound_rts/map_keys.rb:118 lib/sound_rts/playfield.rb:991 lib/sound_rts/spectator_field.rb:68
+#: lib/sound_rts/map_keys.rb:118 lib/sound_rts/playfield.rb:1015 lib/sound_rts/spectator_field.rb:68
 msgid "Gold"
 msgstr "Złoto"
 
@@ -20126,7 +20142,7 @@ msgstr "Złoto %{count}"
 msgid "Gold %{value}"
 msgstr "Złoto %{value}"
 
-#: lib/sound_rts/field_navigation.rb:175 lib/sound_rts/field_navigation.rb:183 lib/sound_rts/playfield.rb:499 lib/sound_rts/spectator_field.rb:89
+#: lib/sound_rts/field_navigation.rb:175 lib/sound_rts/field_navigation.rb:183 lib/sound_rts/playfield.rb:506 lib/sound_rts/spectator_field.rb:89
 msgid "Gold deposit: %{count}."
 msgstr "Złoże złota: %{count}."
 
@@ -20134,7 +20150,7 @@ msgstr "Złoże złota: %{count}."
 msgid "Gold rush"
 msgstr "Gorączka złota"
 
-#: lib/sound_rts/playfield.rb:341
+#: lib/sound_rts/playfield.rb:346
 msgid "Gold: %{count}."
 msgstr "Złoto: %{count}."
 
@@ -20142,7 +20158,7 @@ msgstr "Złoto: %{count}."
 msgid "Gold: %{gold}. Timber: %{wood}."
 msgstr "Złoto: %{gold}. Drewno: %{wood}."
 
-#: lib/sound_rts/playfield.rb:398
+#: lib/sound_rts/playfield.rb:405
 msgid "Gold: %{gold}. Timber: %{wood}. Housing: %{used} of %{total}."
 msgstr "Złoto: %{gold}. Drewno: %{wood}. Zajęte miejsca: %{used} z %{total}."
 
@@ -20162,7 +20178,7 @@ msgstr "Udane dobranie"
 msgid "Good!"
 msgstr "Dobrze!"
 
-#: lib/sound_rts/playfield.rb:894
+#: lib/sound_rts/playfield.rb:918
 msgctxt "Sound RTS map"
 msgid "Great hall"
 msgstr "Wielka sala"
@@ -20187,7 +20203,7 @@ msgstr "Grupa %{group}; mecz %{number}; %{players}"
 msgid "Group %{number}"
 msgstr "Grupa %{number}"
 
-#: lib/sound_rts/playfield.rb:421
+#: lib/sound_rts/playfield.rb:428
 msgid "Group %{number} saved."
 msgstr "Zapisano grupę %{number}."
 
@@ -20195,7 +20211,7 @@ msgstr "Zapisano grupę %{number}."
 msgid "Group and knockout planning is not available yet."
 msgstr "Planowanie grup i fazy pucharowej nie jest jeszcze dostępne."
 
-#: lib/sound_rts/building_menu.rb:68 lib/sound_rts/playfield.rb:473
+#: lib/sound_rts/building_menu.rb:94 lib/sound_rts/playfield.rb:480
 msgid "Group building orders"
 msgstr "Grupuj rozkazy budowania"
 
@@ -20231,7 +20247,7 @@ msgstr "Faza grupowa: %{state}"
 msgid "Group that share across the map"
 msgstr "Wybierz taką część jednostek z całej mapy"
 
-#: lib/sound_rts/playfield.rb:463 lib/sound_rts/playfield.rb:710
+#: lib/sound_rts/playfield.rb:470 lib/sound_rts/playfield.rb:731
 msgid "Groups"
 msgstr "Grupy"
 
@@ -20271,7 +20287,7 @@ msgstr "Guard"
 msgid "Guard against the kitty"
 msgstr "Guard against the kitty"
 
-#: lib/sound_rts/playfield.rb:881
+#: lib/sound_rts/playfield.rb:905
 msgctxt "Sound RTS map"
 msgid "Guard tower"
 msgstr "Wieża strażnicza"
@@ -20327,7 +20343,7 @@ msgstr "Steruj niestabilnym celownikiem dźwiękowym i rzuć trzema lotkami jak 
 msgid "Guided missile"
 msgstr "Pocisk naprowadzany"
 
-#: lib/sound_rts/playfield.rb:858
+#: lib/sound_rts/playfield.rb:882
 msgctxt "Sound RTS map"
 msgid "Gunship"
 msgstr "Kanonierka powietrzna"
@@ -20498,7 +20514,7 @@ msgstr "Zdrowie, mana, pasażerowie i postęp ulepszania"
 msgid "Health, mana, passengers, research and upgrade progress"
 msgstr "Zdrowie, mana, pasażerowie, postęp badań i ulepszania"
 
-#: lib/sound_rts/fleet_presentation.rb:103 lib/sound_rts/playfield.rb:1064
+#: lib/sound_rts/fleet_presentation.rb:103 lib/sound_rts/playfield.rb:1088
 msgid "Health: %{current} of %{maximum}."
 msgstr "Zdrowie: %{current} z %{maximum}."
 
@@ -20531,7 +20547,7 @@ msgstr ""
 msgid "Helix"
 msgstr "Śruba napędowa"
 
-#: lib/sound_rts/playfield.rb:1148
+#: lib/sound_rts/playfield.rb:1173
 msgid "Help build: %{name}"
 msgstr "Pomóż przy budowie: %{name}"
 
@@ -20562,7 +20578,7 @@ msgstr "Elektrownia wodna Đerdap"
 msgid "High card"
 msgstr "Wysoka karta"
 
-#: lib/sound_rts/playfield.rb:967 lib/sound_rts/playfield.rb:987 lib/sound_rts/spectator_field.rb:58
+#: lib/sound_rts/playfield.rb:1011 lib/sound_rts/playfield.rb:991 lib/sound_rts/spectator_field.rb:58
 msgid "High ground"
 msgstr "Wzniesienie"
 
@@ -20621,7 +20637,7 @@ msgstr "Hobby"
 msgid "Hold Ctrl with R T Y U I O P or F G H J K L ; to select that troop type across the map. Ctrl+S selects the whole army. Shift+S or Alt+S selects everyone in this sector; add Ctrl for the whole map."
 msgstr "Ctrl z klawiszami R T Y U I O P lub F G H J K L i średnikiem wybiera wszystkie jednostki danego rodzaju na mapie. Ctrl+S wybiera całe wojsko. Shift+S lub Alt+S wybiera wojsko i robotników w sektorze; dodaj Ctrl, żeby wybrać ich na całej mapie."
 
-#: lib/sound_rts/playfield.rb:1138
+#: lib/sound_rts/playfield.rb:1163
 msgid "Hold position"
 msgstr "Utrzymaj pozycję"
 
@@ -20637,7 +20653,7 @@ msgstr "Obroń placówkę przed najazdem, a potem pokonaj napastników."
 msgid "Hold'em uses blinds: forced bets made before seeing the hand develop. The small blind defaults to 5 and the big blind to 10. Both must be positive, and the big blind cannot be smaller. Five-card draw normally uses an ante of 5 from everyone instead. Its amount must be positive and no greater than the starting stack. Use blinds in five-card draw replaces that ante with blinds. Even with ante, the base big-blind value supplies the minimum betting unit."
 msgstr "Hold'em korzysta z ciemnych, czyli obowiązkowych zakładów wpłacanych przed właściwą rozgrywką. Mała ciemna wynosi domyślnie 5, a duża 10. Obie muszą być dodatnie; duża nie może być mniejsza od małej. Poker dobierany zwykle pobiera zamiast nich ante po 5 od każdego. Ante musi być dodatnie i nie może przekraczać początkowej liczby żetonów. Włączenie ciemnych w Pokerze dobieranym zastępuje nimi ante. Nawet przy ante podstawowa wartość dużej ciemnej wyznacza minimalną jednostkę licytacji."
 
-#: lib/sound_rts/playfield.rb:747
+#: lib/sound_rts/playfield.rb:771
 msgid "Holding position"
 msgstr "Utrzymuje pozycję"
 
@@ -20761,7 +20777,7 @@ msgstr "Honory"
 msgid "Honours are also scored above the line, whoever holds them, even a defender. Four of the five top trumps (ace, king, queen, jack, ten) in one hand earn 100 and all five earn 150. In no trump, all four aces in one hand earn 150. The table settings can turn honours off."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:914
+#: lib/sound_rts/playfield.rb:938
 msgctxt "Sound RTS map"
 msgid "Horseshoes"
 msgstr "Podkowy"
@@ -20789,7 +20805,7 @@ msgstr "Miejsca %{count}"
 msgid "Housing needed: %{count}."
 msgstr "Potrzebne miejsca: %{count}."
 
-#: lib/sound_rts/playfield.rb:343
+#: lib/sound_rts/playfield.rb:348
 msgid "Housing: %{used} of %{total}."
 msgstr "Zajęte miejsca: %{used} z %{total}."
 
@@ -20954,7 +20970,7 @@ msgstr "Identyczne karty — układy z takich samych kart"
 msgid "Identities, off by default, also permits three or four identical cards: the same rank and suit from different decks. This is different from an ordinary set, whose suits must differ. An identity combination gains an extra 10 points per card when scoring melds; the elimination mode still does not award points for melds."
 msgstr "Domyślnie wyłączone identyczne karty pozwalają również tworzyć układ z trzech lub czterech dokładnie takich samych kart: tej samej wartości i koloru z różnych talii. To inny układ niż zwykły zestaw, w którym kolory muszą się różnić. Przy punktowaniu wyłożeń taki układ daje dodatkowe 10 punktów za kartę. W trybie eliminacyjnym nadal nie przyznaje się punktów za wyłożenia."
 
-#: lib/sound_rts/playfield.rb:1069 lib/sound_rts/playfield.rb:740
+#: lib/sound_rts/playfield.rb:1093 lib/sound_rts/playfield.rb:764
 msgid "Idle"
 msgstr "Bez zajęcia"
 
@@ -22041,7 +22057,7 @@ msgstr "Sport indywidualny"
 msgid "Indonesian board"
 msgstr "Plansza indonezyjska"
 
-#: lib/sound_rts/playfield.rb:853
+#: lib/sound_rts/playfield.rb:877
 msgctxt "Sound RTS map"
 msgid "Infantry"
 msgstr "Piechur"
@@ -22075,11 +22091,11 @@ msgstr "Owad"
 msgid "Inspect the board"
 msgstr "Przejrzyj planszę"
 
-#: lib/sound_rts/playfield.rb:457
+#: lib/sound_rts/playfield.rb:464
 msgid "Inspect the selection"
 msgstr "Sprawdź, co zaznaczono"
 
-#: lib/sound_rts/map_keys.rb:115 lib/sound_rts/playfield.rb:434 lib/sound_rts/spectator_field.rb:37
+#: lib/sound_rts/map_keys.rb:115 lib/sound_rts/playfield.rb:441 lib/sound_rts/spectator_field.rb:37
 msgid "Inspect this sector"
 msgstr "Zbadaj ten sektor"
 
@@ -22487,7 +22503,7 @@ msgstr "Kalah (własny magazyn i dodatkowe ruchy)"
 msgid "Kalah: use your store and earn another move"
 msgstr "Kalah: korzystaj z magazynu i dodatkowych ruchów"
 
-#: lib/sound_rts/playfield.rb:868
+#: lib/sound_rts/playfield.rb:892
 msgctxt "Sound RTS map"
 msgid "Keep"
 msgstr "Warownia"
@@ -22554,7 +22570,7 @@ msgstr "Zachować ten szkic?"
 msgid "Keep this hand: %{hand}"
 msgstr "Zachowaj ten układ: %{hand}"
 
-#: lib/sound_rts/playfield.rb:1154
+#: lib/sound_rts/playfield.rb:1179
 msgid "Keep training: %{name}"
 msgstr "Stała rekrutacja: %{name}"
 
@@ -22856,7 +22872,7 @@ msgstr "L: Twoja biblioteka. Ctrl+L: przegląd kategoriami. C: Skryptorium. Shif
 msgid "Lack of access to server tables no longer blocks the entire Settings window. Settings that do not need that access remain available."
 msgstr "Brak dostępu do tabel serwerowych nie blokuje już całego okna Ustawień. Ustawienia niewymagające tego dostępu pozostają dostępne."
 
-#: lib/sound_rts/playfield.rb:907
+#: lib/sound_rts/playfield.rb:931
 msgctxt "Sound RTS map"
 msgid "Lake"
 msgstr "Jezioro"
@@ -22866,7 +22882,7 @@ msgctxt "categories"
 msgid "Lake, sea or ocean"
 msgstr "Jezioro, morze lub ocean"
 
-#: lib/sound_rts/playfield.rb:513
+#: lib/sound_rts/playfield.rb:520
 msgid "Land exits: %{places}."
 msgstr "Przejścia lądowe: %{places}."
 
@@ -22952,7 +22968,7 @@ msgstr "Ostatni potwierdzony własny ruch: %{id}"
 msgid "Last game history"
 msgstr "Historia ostatniej gry"
 
-#: lib/sound_rts/playfield.rb:970
+#: lib/sound_rts/playfield.rb:994
 msgid "Last known enemies: %{units}"
 msgstr "Ostatnio widziani przeciwnicy: %{units}"
 
@@ -22971,7 +22987,7 @@ msgstr "Ostatni rzut: %{dice}"
 msgid "Last roll: %{dice}."
 msgstr "Ostatni rzut: %{dice}."
 
-#: lib/sound_rts/playfield.rb:966
+#: lib/sound_rts/playfield.rb:990
 msgid "Last seen: %{terrain}"
 msgstr "Ostatnio widziano: %{terrain}"
 
@@ -22991,7 +23007,7 @@ msgstr "Ostatni dzień turnieju"
 msgid "Last update"
 msgstr "Ostatnia aktualizacja"
 
-#: lib/sound_rts/playfield.rb:1075
+#: lib/sound_rts/playfield.rb:1099
 msgid "Last waypoint: %{place}."
 msgstr "Ostatni punkt trasy: %{place}."
 
@@ -23671,7 +23687,7 @@ msgstr "Długie partie i stoły z aktywnym czatem odświeżają się szybciej. W
 msgid "LongGammon"
 msgstr "LongGammon"
 
-#: lib/sound_rts/playfield.rb:913
+#: lib/sound_rts/playfield.rb:937
 msgctxt "Sound RTS map"
 msgid "Longbows"
 msgstr "Długie łuki"
@@ -23703,7 +23719,7 @@ msgstr "Przegrywa walkowerem"
 msgid "Loss for %{player}: %{amount}."
 msgstr "Strata gracza %{player}: %{amount}."
 
-#: lib/sound_rts/playfield.rb:842
+#: lib/sound_rts/playfield.rb:866
 msgid "Losses %{place}, %{units}."
 msgstr "Straty %{place}, %{units}."
 
@@ -23902,12 +23918,12 @@ msgstr ""
 msgid "Made Bridge announcements shorter, clarified bidding and improved navigation between your hand and dummy. Trump cards now use the same sound as in Spades."
 msgstr "Skrócono komunikaty w brydżu, doprecyzowano licytację i usprawniono przechodzenie między własną ręką a kartami dziadka. Zagranie atutu ma teraz taki sam dźwięk jak w pikach."
 
-#: lib/sound_rts/playfield.rb:860
+#: lib/sound_rts/playfield.rb:884
 msgctxt "Sound RTS map"
 msgid "Mage"
 msgstr "Mag"
 
-#: lib/sound_rts/playfield.rb:877
+#: lib/sound_rts/playfield.rb:901
 msgctxt "Sound RTS map"
 msgid "Mage tower"
 msgstr "Wieża magów"
@@ -23940,7 +23956,7 @@ msgstr "Odmiana Mahjonga"
 msgid "Mahjong: aim of the game"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:911
+#: lib/sound_rts/playfield.rb:935
 msgctxt "Sound RTS map"
 msgid "Mail armour"
 msgstr "Kolczuga"
@@ -24069,11 +24085,11 @@ msgctxt "categories"
 msgid "Mammal"
 msgstr "Ssak"
 
-#: lib/sound_rts/playfield.rb:1164
+#: lib/sound_rts/playfield.rb:1189
 msgid "Man the post %{name}"
 msgstr "Obsadź posterunek %{name}"
 
-#: lib/sound_rts/playfield.rb:1163
+#: lib/sound_rts/playfield.rb:1188
 msgid "Man the posts"
 msgstr "Obsadź posterunki"
 
@@ -24151,7 +24167,7 @@ msgstr "Ogromne podziękowania dla guliwera, paulinux, postukującego i Grzegorz
 msgid "Many thanks to guliwer, postukujący and turekcom for the new games and improvements!"
 msgstr "Wielkie podziękowania dla guliwera, postukującego i turekcom za nowe gry i poprawki!"
 
-#: lib/sound_rts/playfield.rb:477 lib/sound_rts/practice_view.rb:37
+#: lib/sound_rts/playfield.rb:484 lib/sound_rts/practice_view.rb:37
 msgid "Map view"
 msgstr "Podgląd mapy"
 
@@ -24203,7 +24219,7 @@ msgstr "Zaznaczanie liczb"
 msgid "Marking the current bingo call."
 msgstr "Zaznaczanie bieżącej kulki bingo."
 
-#: lib/sound_rts/playfield.rb:906
+#: lib/sound_rts/playfield.rb:930
 msgctxt "Sound RTS map"
 msgid "Marsh"
 msgstr "Mokradła"
@@ -24463,12 +24479,12 @@ msgstr "Maksymalna liczba rzutów w turze"
 msgid "Maximum tournament participants"
 msgstr "Limit uczestników turnieju"
 
-#: lib/sound_rts/playfield.rb:897
+#: lib/sound_rts/playfield.rb:921
 msgctxt "Sound RTS map"
 msgid "Meadow"
 msgstr "Łąka"
 
-#: lib/sound_rts/playfield.rb:960
+#: lib/sound_rts/playfield.rb:984
 msgctxt "Sound RTS terrain"
 msgid "Meadows"
 msgstr "Łąki"
@@ -24506,7 +24522,7 @@ msgstr "Układ %{number}: %{cards}"
 msgid "Melds on the table"
 msgstr "Układy na stole"
 
-#: lib/sound_rts/playfield.rb:812
+#: lib/sound_rts/playfield.rb:836
 msgid "Melee at %{place}"
 msgstr "Walka na %{place}"
 
@@ -24609,7 +24625,7 @@ msgstr "Mikrofon włączony"
 msgid "Mileage and victory bonuses"
 msgstr "Dystans i premie za zwycięstwo"
 
-#: lib/sound_rts/playfield.rb:872
+#: lib/sound_rts/playfield.rb:896
 msgctxt "Sound RTS map"
 msgid "Mill"
 msgstr "Młyn"
@@ -24618,7 +24634,7 @@ msgstr "Młyn"
 msgid "Mine"
 msgstr "Mina"
 
-#: lib/sound_rts/playfield.rb:1144 lib/sound_rts/playfield.rb:1156
+#: lib/sound_rts/playfield.rb:1169 lib/sound_rts/playfield.rb:1181
 msgid "Mine gold"
 msgstr "Wydobywaj złoto"
 
@@ -24630,7 +24646,7 @@ msgstr "Minimalny wynik potrzebny do zapisania tury"
 msgid "Minimum score to enter the game"
 msgstr "Minimalny wynik potrzebny do wejścia do gry"
 
-#: lib/sound_rts/playfield.rb:743
+#: lib/sound_rts/playfield.rb:767
 msgid "Mining gold"
 msgstr "Wydobywa złoto"
 
@@ -24638,11 +24654,11 @@ msgstr "Wydobywa złoto"
 msgid "Minute"
 msgstr "Minuta"
 
-#: lib/sound_rts/keyboard_commands.rb:126
+#: lib/sound_rts/keyboard_commands.rb:129
 msgid "Minute bell off."
 msgstr "Sygnał minutowy wyłączony."
 
-#: lib/sound_rts/keyboard_commands.rb:126
+#: lib/sound_rts/keyboard_commands.rb:129
 msgid "Minute bell on."
 msgstr "Sygnał minutowy włączony."
 
@@ -24823,7 +24839,7 @@ msgstr "Wygrywa najwięcej punktów zwycięstwa. Przy remisie porównuje się po
 msgid "Mountain"
 msgstr "Góra"
 
-#: lib/sound_rts/playfield.rb:902
+#: lib/sound_rts/playfield.rb:926
 msgctxt "Sound RTS map"
 msgid "Mountain"
 msgstr "Góra"
@@ -24895,7 +24911,7 @@ msgstr "Przesuń się do przodu o %{count} pól."
 msgid "Move forward or back by a random distance from %{first} to %{last} squares."
 msgstr "Przesuń się do przodu albo cofnij o losową liczbę pól od %{first} do %{last}."
 
-#: lib/sound_rts/map_keys.rb:119 lib/sound_rts/playfield.rb:1124
+#: lib/sound_rts/map_keys.rb:119 lib/sound_rts/playfield.rb:1149
 msgid "Move here"
 msgstr "Rusz tutaj"
 
@@ -24915,7 +24931,7 @@ msgstr "Przesuń wybraną osobę w dół"
 msgid "Move the selected person up"
 msgstr "Przesuń wybraną osobę w górę"
 
-#: lib/sound_rts/playfield.rb:1125
+#: lib/sound_rts/playfield.rb:1150
 msgid "Move to %{place}"
 msgstr "Idź do %{place}"
 
@@ -24968,7 +24984,7 @@ msgstr "W tym widoku gry komendy ruchu nie są dostępne."
 msgid "Moving"
 msgstr "W ruchu"
 
-#: lib/sound_rts/playfield.rb:758
+#: lib/sound_rts/playfield.rb:782
 msgctxt "Sound RTS unit activity"
 msgid "Moving"
 msgstr "W drodze"
@@ -25158,7 +25174,7 @@ msgstr "Naturalne schronienie"
 msgid "Near the target: the barrel"
 msgstr "Blisko celu: beczka"
 
-#: lib/sound_rts/playfield.rb:862
+#: lib/sound_rts/playfield.rb:886
 msgctxt "Sound RTS map"
 msgid "Necromancer"
 msgstr "Nekromanta"
@@ -25319,15 +25335,15 @@ msgstr "Następna banda na deklarowanej trasie"
 msgid "Next event channel"
 msgstr "Następny kanał zdarzeń"
 
-#: lib/sound_rts/map_keys.rb:208 lib/sound_rts/playfield.rb:550
+#: lib/sound_rts/map_keys.rb:208 lib/sound_rts/playfield.rb:557
 msgid "Next event in this channel"
 msgstr "Następne zdarzenie w tym kanale"
 
-#: lib/sound_rts/map_keys.rb:175 lib/sound_rts/map_keys.rb:180 lib/sound_rts/playfield.rb:447
+#: lib/sound_rts/map_keys.rb:175 lib/sound_rts/map_keys.rb:180 lib/sound_rts/playfield.rb:454
 msgid "Next idle worker"
 msgstr "Następny wolny robotnik"
 
-#: lib/sound_rts/playfield.rb:435
+#: lib/sound_rts/playfield.rb:442
 msgid "Next object here"
 msgstr "Następny obiekt w sektorze"
 
@@ -25347,7 +25363,7 @@ msgstr "Następna runda"
 msgid "Next set"
 msgstr "Następny set"
 
-#: lib/sound_rts/playfield.rb:1096
+#: lib/sound_rts/playfield.rb:1120
 msgid "Next: %{unit}."
 msgstr "W następnej kolejności: %{unit}."
 
@@ -25529,6 +25545,10 @@ msgstr "Brak ofert"
 msgid "No bids yet."
 msgstr "Nie ma jeszcze ofert."
 
+#: lib/sound_rts/building_menu.rb:72
+msgid "No buildings are available here. Tab: all buildings."
+msgstr "Brak dostępnych budowli w tym miejscu. Tab: wszystkie budowle."
+
 #: games/bridge/presentation.rb:616 games/bridge/presentation.rb:623
 msgid "No calls have been made yet."
 msgstr "Nikt jeszcze nie zgłosił zapowiedzi."
@@ -25655,7 +25675,7 @@ msgstr "Bez stosu odrzuconych"
 msgid "No dora indicators."
 msgstr "Brak wskaźników dora."
 
-#: lib/sound_rts/playfield.rb:559
+#: lib/sound_rts/playfield.rb:566
 msgid "No events in this channel."
 msgstr "Brak zdarzeń w tym kanale."
 
@@ -25698,7 +25718,7 @@ msgstr "Bez piekła"
 msgid "No houses in the bank: sell all buildings in %{group} at half price"
 msgstr "Brak domów w banku: sprzedaj wszystkie budynki z grupy %{group} za połowę ceny"
 
-#: lib/sound_rts/playfield.rb:392
+#: lib/sound_rts/playfield.rb:399
 msgid "No idle workers."
 msgstr "Nie ma wolnych robotników."
 
@@ -25776,7 +25796,7 @@ msgstr "Brak pasujących nieruchomości."
 msgid "No matching sector."
 msgstr "Nie ma takiego sektora."
 
-#: lib/sound_rts/playfield.rb:392 lib/sound_rts/playfield.rb:576 lib/sound_rts/playfield.rb:764
+#: lib/sound_rts/fortification_menu.rb:31 lib/sound_rts/fortification_menu.rb:54 lib/sound_rts/playfield.rb:399 lib/sound_rts/playfield.rb:585 lib/sound_rts/playfield.rb:788
 msgid "No matching units."
 msgstr "Nie masz takich jednostek."
 
@@ -25843,7 +25863,7 @@ msgstr "Żaden przeciwnik nie ma już żetonów, żeby sprawdzić podbicie."
 msgid "No opposing piece attacks %{field}."
 msgstr "Żadna figura przeciwnika nie atakuje pola %{field}."
 
-#: lib/sound_rts/building_menu.rb:47 lib/sound_rts/field_navigation.rb:77 lib/sound_rts/playfield.rb:532 lib/sound_rts/playfield.rb:602 lib/sound_rts/playfield.rb:612 lib/sound_rts/playfield.rb:623
+#: lib/sound_rts/building_menu.rb:51 lib/sound_rts/field_navigation.rb:77 lib/sound_rts/playfield.rb:539 lib/sound_rts/playfield.rb:617 lib/sound_rts/playfield.rb:627 lib/sound_rts/playfield.rb:642
 msgid "No orders of this kind are available here."
 msgstr "Tutaj nie można wydać takiego rozkazu."
 
@@ -25938,11 +25958,11 @@ msgstr "Brak czynszu: ta nieruchomość jest zastawiona."
 msgid "No results"
 msgstr "Brak wyników"
 
-#: lib/sound_rts/playfield.rb:821
+#: lib/sound_rts/playfield.rb:845
 msgid "No room for %{unit} at %{place}. The cost has been refunded."
 msgstr "%{place}: brak miejsca dla jednostki „%{unit}”. Zwrócono surowce."
 
-#: lib/sound_rts/playfield.rb:822
+#: lib/sound_rts/playfield.rb:846
 msgid "No room to disembark %{place}."
 msgstr "Brak miejsca na desant %{place}."
 
@@ -26151,7 +26171,7 @@ msgstr "Zwykle stawiasz pionek na pustym polu tak, aby między nim a jednym z tw
 msgid "Normally, Space draws one tile. You may start drawing only once in a turn. If a legal play is available afterwards, you can make it; if none is available, your turn ends. Without any playable tile and with an empty boneyard, the game passes automatically. Having drawn is not permission to keep pressing Space for more tiles."
 msgstr "Zwykle Spacja dobiera jedną kostkę. Dobieranie można uruchomić tylko raz w turze. Jeśli potem jest dostępny legalny ruch, możesz go wykonać; gdy żadnego nie ma, tura się kończy. Przy braku pasującej kostki i pustym stosie gra sama pasuje. Dobranie nie pozwala naciskać Spacji w nieskończoność po kolejne kostki."
 
-#: games/bridge/presentation.rb:240 lib/sound_rts/field_navigation.rb:268 lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:706
+#: games/bridge/presentation.rb:240 lib/sound_rts/field_navigation.rb:268 lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:727
 msgid "North"
 msgstr "Północ"
 
@@ -26183,11 +26203,11 @@ msgstr "Północ–Południe %{ns}, Wschód–Zachód %{ew}"
 msgid "North-South vulnerable"
 msgstr "Północ–Południe po partii"
 
-#: lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:706
+#: lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:727
 msgid "Northeast"
 msgstr "Północny wschód"
 
-#: lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:706
+#: lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:727
 msgid "Northwest"
 msgstr "Północny zachód"
 
@@ -26211,15 +26231,15 @@ msgstr "Za mało bil doszło do band przy rozbiciu."
 msgid "Not enough cushion contacts before the second object ball."
 msgstr "Za mało kontaktów z bandami przed drugą bilą obiektową."
 
-#: lib/sound_rts/playfield.rb:1184
+#: lib/sound_rts/playfield.rb:1209
 msgid "Not enough gold or timber."
 msgstr "Brakuje złota lub drewna."
 
-#: lib/sound_rts/playfield.rb:1185
+#: lib/sound_rts/playfield.rb:1210
 msgid "Not enough housing."
 msgstr "Brakuje miejsca dla jednostek."
 
-#: lib/sound_rts/playfield.rb:1192
+#: lib/sound_rts/playfield.rb:1217
 msgid "Not enough mana."
 msgstr "Za mało many."
 
@@ -26251,7 +26271,7 @@ msgstr "Uwagi dla autora"
 msgid "Nothing changes hands until the recipient accepts. Both sides must still afford their payments and own the offered properties. Mortgaged properties and streets in a group with buildings cannot be traded. A bot may decline an apparently fair face-value purchase because the property completes or protects an important group; the printed price is not a promise that the owner will sell."
 msgstr "Nic nie zmienia właściciela, dopóki odbiorca nie zaakceptuje. Obie strony muszą nadal mieć środki na swoje wpłaty oraz posiadać oferowane pola. Nie można wymieniać nieruchomości zastawionych ani ulic z grupy, na której stoją budynki. Bot może odrzucić zakup za cenę z karty, jeśli pole uzupełnia lub chroni ważny komplet. Cena wydrukowana na polu nie zobowiązuje właściciela do sprzedaży."
 
-#: lib/sound_rts/fleet_presentation.rb:101 lib/sound_rts/playfield.rb:1032 lib/sound_rts/playfield.rb:330 lib/sound_rts/playfield.rb:372
+#: lib/sound_rts/fleet_presentation.rb:101 lib/sound_rts/keyboard_commands.rb:102 lib/sound_rts/playfield.rb:1056 lib/sound_rts/playfield.rb:335 lib/sound_rts/playfield.rb:377
 msgid "Nothing selected."
 msgstr "Nic nie zaznaczono."
 
@@ -26404,7 +26424,7 @@ msgstr "Obserwujesz bitwę. Alt+F11 zmienia perspektywę."
 msgid "Occupied seats, including bots"
 msgstr "Liczba graczy, łącznie z botami"
 
-#: lib/sound_rts/playfield.rb:899
+#: lib/sound_rts/playfield.rb:923
 msgctxt "Sound RTS map"
 msgid "Ocean"
 msgstr "Ocean"
@@ -26421,7 +26441,7 @@ msgstr "Nieparzyste lub parzyste"
 msgid "Off the water"
 msgstr "Poza wodą"
 
-#: lib/sound_rts/playfield.rb:1127
+#: lib/sound_rts/playfield.rb:1152
 msgid "Offensive stance"
 msgstr "Postawa ofensywna"
 
@@ -26976,17 +26996,17 @@ msgstr "Ustawienia: %{options}"
 msgid "Or Word Tower, a cooperative game. Words are drawn, and everyone takes turns entering guesses while seeing what the other players have entered."
 msgstr "Albo wierza słów, czyli gra kooperacyjna. Tutaj losują się słowa i zadaniem wszystkich osób jest wpisywać próby po kolei widząc, co wpisali inni gracze."
 
-#: lib/sound_rts/playfield.rb:895
+#: lib/sound_rts/playfield.rb:919
 msgctxt "Sound RTS map"
 msgid "Orc barracks"
 msgstr "Orcze koszary"
 
-#: lib/sound_rts/playfield.rb:893
+#: lib/sound_rts/playfield.rb:917
 msgctxt "Sound RTS map"
 msgid "Orc warrior"
 msgstr "Orczy wojownik"
 
-#: lib/sound_rts/playfield.rb:892
+#: lib/sound_rts/playfield.rb:916
 msgctxt "Sound RTS map"
 msgid "Orc worker"
 msgstr "Orczy robotnik"
@@ -26995,7 +27015,7 @@ msgstr "Orczy robotnik"
 msgid "Orchid flower"
 msgstr "Kwiat orchidei"
 
-#: lib/sound_rts/keyboard_commands.rb:102
+#: lib/sound_rts/keyboard_commands.rb:105
 msgid "Order cancelled."
 msgstr "Anulowano wybór rozkazu."
 
@@ -27007,7 +27027,7 @@ msgstr ""
 msgid "Order given."
 msgstr "Wydano rozkaz."
 
-#: lib/sound_rts/playfield.rb:827
+#: lib/sound_rts/playfield.rb:851
 msgid "Order partially carried out."
 msgstr "Rozkaz wykonany częściowo."
 
@@ -27027,15 +27047,15 @@ msgstr "Ułóż dźwięki od najniższego do najwyższego. Cyfry 1–8 je odtwar
 msgid "Order the sounds."
 msgstr "Uporządkuj dźwięki."
 
-#: lib/sound_rts/keyboard_commands.rb:63 lib/sound_rts/playfield.rb:534
+#: lib/sound_rts/keyboard_commands.rb:63 lib/sound_rts/playfield.rb:541
 msgid "Orders"
 msgstr "Rozkazy"
 
-#: lib/sound_rts/playfield.rb:531
+#: lib/sound_rts/playfield.rb:538
 msgid "Orders are loading."
 msgstr "Pobieranie dostępnych rozkazów."
 
-#: lib/sound_rts/playfield.rb:442
+#: lib/sound_rts/playfield.rb:449
 msgid "Orders for the selection"
 msgstr "Rozkazy dla zaznaczenia"
 
@@ -27425,7 +27445,7 @@ msgstr "Para %{team} wykonuje kontrakt."
 msgid "Pass"
 msgstr "Pas"
 
-#: lib/sound_rts/playfield.rb:903
+#: lib/sound_rts/playfield.rb:927
 msgctxt "Sound RTS map"
 msgid "Pass"
 msgstr "Przełęcz"
@@ -27512,11 +27532,11 @@ msgstr "Wklejony tekst"
 msgid "Path to a local Liblouis table"
 msgstr "Ścieżka do lokalnej tablicy Liblouis"
 
-#: lib/sound_rts/playfield.rb:1142
+#: lib/sound_rts/playfield.rb:1167
 msgid "Patrol to this sector and back"
 msgstr "Patroluj trasę do tego sektora i z powrotem"
 
-#: lib/sound_rts/playfield.rb:755
+#: lib/sound_rts/playfield.rb:779
 msgid "Patrolling"
 msgstr "Patroluje"
 
@@ -27723,11 +27743,11 @@ msgctxt "categories"
 msgid "Phone brand"
 msgstr "Marka telefonów"
 
-#: lib/sound_rts/playfield.rb:1163
+#: lib/sound_rts/playfield.rb:1188
 msgid "Pick up units here"
 msgstr "Zabierz stąd jednostki"
 
-#: lib/sound_rts/playfield.rb:1164
+#: lib/sound_rts/playfield.rb:1189
 msgid "Pick up: %{name}"
 msgstr "Zabierz: %{name}"
 
@@ -27748,7 +27768,7 @@ msgstr "Pionek wybrany. Wybierz pole docelowe."
 msgid "Piece selection cancelled."
 msgstr "Anulowano wybór pionka."
 
-#: lib/sound_rts/playfield.rb:896
+#: lib/sound_rts/playfield.rb:920
 msgctxt "Sound RTS map"
 msgid "Pig farm"
 msgstr "Chlewnia"
@@ -27864,7 +27884,7 @@ msgstr "O miejscach decydują punkty po ostatniej ukończonej rundzie."
 msgid "Placing a disc"
 msgstr "Stawianie pionka"
 
-#: lib/sound_rts/playfield.rb:900
+#: lib/sound_rts/playfield.rb:924
 msgctxt "Sound RTS map"
 msgid "Plain"
 msgstr "Równina"
@@ -28117,7 +28137,7 @@ msgstr "Ułożone słowa"
 msgid "Player"
 msgstr "Gracz"
 
-#: games/duck_racing_support/challenge_presentation.rb:237 lib/sound_rts/playfield.rb:818
+#: games/duck_racing_support/challenge_presentation.rb:237 lib/sound_rts/playfield.rb:842
 msgid "Player %{number}"
 msgstr "Gracz %{number}"
 
@@ -28626,7 +28646,7 @@ msgstr "Pool: One Pocket"
 msgid "Poor!"
 msgstr "Słabo!"
 
-#: lib/sound_rts/field_navigation.rb:255 lib/sound_rts/playfield.rb:510
+#: lib/sound_rts/field_navigation.rb:255 lib/sound_rts/playfield.rb:517
 msgid "Portal to %{place}"
 msgstr "Portal do %{place}"
 
@@ -28662,7 +28682,7 @@ msgstr "Pozycje są odczytywane od gracza, a potem podawane jest pole, bez numer
 msgid "Posting the proposal was not confirmed. Retry to check its status."
 msgstr "Nie potwierdzono publikacji propozycji. Ponów zgłoszenie, aby sprawdzić jego stan."
 
-#: lib/sound_rts/playfield.rb:731
+#: lib/sound_rts/fortification_menu.rb:14 lib/sound_rts/playfield.rb:745
 msgid "Posts: %{count} of %{capacity}"
 msgstr "posterunki %{count} z %{capacity}"
 
@@ -29215,7 +29235,7 @@ msgstr "Poprzednia akcja"
 msgid "Previous alert"
 msgstr "Poprzedni alarm"
 
-#: lib/sound_rts/playfield.rb:450
+#: lib/sound_rts/playfield.rb:457
 msgid "Previous building"
 msgstr "Poprzedni budynek"
 
@@ -29223,11 +29243,11 @@ msgstr "Poprzedni budynek"
 msgid "Previous event channel"
 msgstr "Poprzedni kanał zdarzeń"
 
-#: lib/sound_rts/map_keys.rb:207 lib/sound_rts/playfield.rb:549
+#: lib/sound_rts/map_keys.rb:207 lib/sound_rts/playfield.rb:556
 msgid "Previous event in this channel"
 msgstr "Poprzednie zdarzenie w tym kanale"
 
-#: lib/sound_rts/playfield.rb:436
+#: lib/sound_rts/playfield.rb:443
 msgid "Previous object here"
 msgstr "Poprzedni obiekt w sektorze"
 
@@ -29255,11 +29275,11 @@ msgstr "Wyniki poprzedniej fazy turnieju"
 msgid "Previous trick: %{cards}. Won by %{seat}."
 msgstr "Poprzednia lewa: %{cards}. Lewa dla: %{seat}."
 
-#: lib/sound_rts/playfield.rb:452
+#: lib/sound_rts/playfield.rb:459
 msgid "Previous troop group"
 msgstr "Poprzednie zgrupowanie wojska"
 
-#: lib/sound_rts/playfield.rb:861
+#: lib/sound_rts/playfield.rb:885
 msgctxt "Sound RTS map"
 msgid "Priest"
 msgstr "Kapłan"
@@ -29592,7 +29612,7 @@ msgstr "Awansowali: %{players}"
 msgid "Qualifying places per group"
 msgstr "Liczba miejsc awansu z każdej grupy"
 
-#: lib/sound_rts/playfield.rb:1144 lib/sound_rts/playfield.rb:1156
+#: lib/sound_rts/playfield.rb:1169 lib/sound_rts/playfield.rb:1181
 msgid "Quarry stone"
 msgstr "Wydobywaj kamień"
 
@@ -29715,7 +29735,7 @@ msgstr "Liczba pytań: %{count}"
 msgid "Queue the default order for the target"
 msgstr "Dodaj do kolejki domyślny rozkaz dla wskazanego obiektu"
 
-#: lib/sound_rts/playfield.rb:696
+#: lib/sound_rts/playfield.rb:717
 msgid "Queued: %{order}"
 msgstr "W kolejce: %{order}"
 
@@ -29932,7 +29952,7 @@ msgstr "Podbij o %{raise}; łączny koszt %{amount}"
 msgid "Raise by:"
 msgstr "Podbij o:"
 
-#: lib/sound_rts/playfield.rb:920
+#: lib/sound_rts/playfield.rb:944
 msgctxt "Sound RTS map"
 msgid "Raise the dead"
 msgstr "Ożyw zmarłych"
@@ -29988,7 +30008,7 @@ msgstr "Losowe słowa, tryb przetrwania"
 msgid "Randomly"
 msgstr "Losowo"
 
-#: lib/sound_rts/playfield.rb:811
+#: lib/sound_rts/playfield.rb:835
 msgid "Ranged attack at %{place}"
 msgstr "Ostrzał na %{place}"
 
@@ -30228,7 +30248,7 @@ msgstr "Powód zwycięstwa: %{reason}"
 msgid "Rebound from the %{cushion}."
 msgstr "Odbicie: %{cushion}."
 
-#: lib/sound_rts/playfield.rb:916
+#: lib/sound_rts/playfield.rb:940
 msgctxt "Sound RTS map"
 msgid "Recall"
 msgstr "Przywołanie"
@@ -30308,7 +30328,7 @@ msgstr "Odzyskaj jokera, zastępując go kartą"
 msgid "Recruit three archers, then hold the settlement through the raid."
 msgstr "Wyszkol trzech łuczników i obroń osadę przed najazdem."
 
-#: lib/sound_rts/playfield.rb:846
+#: lib/sound_rts/playfield.rb:870
 msgid "Recruited: %{name}, %{place}."
 msgstr "Zrekrutowano: %{name}, %{place}."
 
@@ -30556,7 +30576,7 @@ msgstr "Zgłoszenie poza okresem zapisów."
 msgid "Reinforced air transports"
 msgstr "Wzmocnione transportowce powietrzne"
 
-#: lib/sound_rts/playfield.rb:912
+#: lib/sound_rts/playfield.rb:936
 msgctxt "Sound RTS map"
 msgid "Reinforced arrows"
 msgstr "Wzmocnione strzały"
@@ -30774,15 +30794,15 @@ msgstr "Czynsz wynika z karty nieruchomości"
 msgid "Reorganised and edited the README in all five languages. Game rules remain in the separate rulebooks."
 msgstr "Uporządkowano i przeredagowano README we wszystkich pięciu językach. Zasady gier pozostają w osobnych dokumentach."
 
-#: lib/sound_rts/playfield.rb:1150
+#: lib/sound_rts/playfield.rb:1175
 msgid "Repair all buildings"
 msgstr "Napraw wszystkie budynki"
 
-#: lib/sound_rts/playfield.rb:1149
+#: lib/sound_rts/playfield.rb:1174
 msgid "Repair: %{name}"
 msgstr "Napraw: %{name}"
 
-#: lib/sound_rts/playfield.rb:745
+#: lib/sound_rts/playfield.rb:769
 msgid "Repairing"
 msgstr "Naprawia"
 
@@ -30932,7 +30952,7 @@ msgstr "Ustaw ponownie i rozbij sam"
 msgid "Rerack and let the opponent break"
 msgstr "Ustaw ponownie i oddaj rozbicie przeciwnikowi"
 
-#: lib/sound_rts/playfield.rb:844
+#: lib/sound_rts/playfield.rb:868
 msgid "Research complete: %{name}."
 msgstr "Ukończono badania: %{name}."
 
@@ -30940,7 +30960,7 @@ msgstr "Ukończono badania: %{name}."
 msgid "Research paused: %{name}"
 msgstr "Wstrzymane badanie: %{name}"
 
-#: lib/sound_rts/fleet_presentation.rb:94 lib/sound_rts/playfield.rb:1082 lib/sound_rts/playfield.rb:1151
+#: lib/sound_rts/fleet_presentation.rb:94 lib/sound_rts/playfield.rb:1106 lib/sound_rts/playfield.rb:1176
 msgid "Research: %{name}"
 msgstr "Badania: %{name}"
 
@@ -30976,7 +30996,7 @@ msgstr "Ponowne przetasowanie wyczerpanej talii w trakcie rozdania ma teraz kró
 msgid "Resolve what happens on your landing square before the next player takes a turn. If a card or move starts a challenge, finish it before continuing."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:471
+#: lib/sound_rts/playfield.rb:478
 msgid "Resources and housing"
 msgstr "Surowce i miejsca w osadzie"
 
@@ -30996,7 +31016,7 @@ msgstr "Rozpocznij nową grę"
 msgid "Restart mission"
 msgstr "Zacznij misję od początku"
 
-#: lib/sound_rts/playfield.rb:915
+#: lib/sound_rts/playfield.rb:939
 msgctxt "Sound RTS map"
 msgid "Restoration"
 msgstr "Odnowienie"
@@ -31112,7 +31132,7 @@ msgstr "Wznowienie zachowuje przebieg gry, ustawienia, boty i pozostały czas na
 msgid "Resupplying area"
 msgstr "Punkt zaopatrzenia"
 
-#: lib/sound_rts/playfield.rb:921
+#: lib/sound_rts/playfield.rb:945
 msgctxt "Sound RTS map"
 msgid "Resurrection"
 msgstr "Wskrzeszenie"
@@ -31164,11 +31184,11 @@ msgstr "Wróć do misji"
 msgid "Return to the Cue control with Tab. Left and Right turn anticlockwise and clockwise by one degree. Hold Shift for 0.1-degree steps or Ctrl for 0.01 degree. Up and Down change power by one percent, or 0.1 percent with Shift. Releasing an aiming arrow reads a short ball, cushion or pocket description. K reads the exact angle and F the power."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:441
+#: lib/sound_rts/playfield.rb:448
 msgid "Return to the map"
 msgstr "Wróć do mapy"
 
-#: lib/sound_rts/playfield.rb:455
+#: lib/sound_rts/playfield.rb:462
 msgid "Return to the selection"
 msgstr "Wróć do wybranej jednostki lub grupy"
 
@@ -31176,7 +31196,7 @@ msgstr "Wróć do wybranej jednostki lub grupy"
 msgid "Return your checkers from the bar before moving another checker."
 msgstr "Najpierw wprowadź na planszę swoje pionki z bandy, zanim ruszysz innym pionkiem."
 
-#: lib/sound_rts/playfield.rb:757
+#: lib/sound_rts/playfield.rb:781
 msgid "Returning to %{place}"
 msgstr "Powrót do %{place}"
 
@@ -31188,7 +31208,7 @@ msgstr "Po powrocie do stołu zachowane są wpisywana wiadomość, pozycja kurso
 msgid "Returns to lap %{lap}."
 msgstr "Wraca na okrążenie %{lap}."
 
-#: lib/sound_rts/playfield.rb:919
+#: lib/sound_rts/playfield.rb:943
 msgctxt "Sound RTS map"
 msgid "Reveal this sector"
 msgstr "Odsłoń ten sektor"
@@ -31267,7 +31287,7 @@ msgstr "Napisano od nowa polskie zasady wszystkich gier. Opisy prowadzą przez r
 msgid "Rewritten the rules of all 23 games in Polish and English, with clearer explanations, examples and descriptions of the variants and settings available in Game Room."
 msgstr "Przepisano zasady wszystkich 23 gier po polsku i angielsku. Dodano pełniejsze wyjaśnienia, przykłady oraz opisy wariantów i ustawień dostępnych w Game Roomie."
 
-#: lib/sound_rts/playfield.rb:855
+#: lib/sound_rts/playfield.rb:879
 msgctxt "Sound RTS map"
 msgid "Rider"
 msgstr "Jeździec"
@@ -31413,7 +31433,7 @@ msgstr "Ryzykowne kości"
 msgid "Risky dice."
 msgstr "Ryzykowne kości."
 
-#: lib/sound_rts/playfield.rb:909
+#: lib/sound_rts/playfield.rb:933
 msgctxt "Sound RTS map"
 msgid "River"
 msgstr "Rzeka"
@@ -32274,7 +32294,7 @@ msgstr "Zapisz partię i zamknij stół"
 msgid "Save the game at the beginning of a trick, before any person has chosen a card."
 msgstr "Zapisz grę na początku lewy, zanim ktokolwiek z ludzi wybierze kartę."
 
-#: lib/sound_rts/map_keys.rb:159 lib/sound_rts/playfield.rb:466
+#: lib/sound_rts/map_keys.rb:159 lib/sound_rts/playfield.rb:473
 msgid "Save the selection as a group"
 msgstr "Zapamiętaj zaznaczenie jako grupę"
 
@@ -32370,7 +32390,7 @@ msgstr "Zapisywanie pytania do zgłoszenia"
 msgid "Saving replay"
 msgstr "Zapisywanie powtórki"
 
-#: lib/sound_rts/building_menu.rb:71
+#: lib/sound_rts/building_menu.rb:97
 msgid "Saving settings"
 msgstr "Zapisywanie ustawień"
 
@@ -32626,7 +32646,7 @@ msgstr "Liczenie: zaznaczaj martwe grupy lub neutralne puste obszary. A zatwierd
 msgid "Scout the crossing at H8, then bring a rider back to A1."
 msgstr "Zbadaj przeprawę na H8 i wróć tym samym jeźdźcem do A1."
 
-#: lib/sound_rts/playfield.rb:882
+#: lib/sound_rts/playfield.rb:906
 msgctxt "Sound RTS map"
 msgid "Scout tower"
 msgstr "Wieża obserwacyjna"
@@ -32654,7 +32674,7 @@ msgstr "Scrabble wymaga od dwóch do czterech graczy, bez komputerów."
 msgid "Scriptorium: %{values}."
 msgstr "Skryptorium: %{values}."
 
-#: lib/sound_rts/playfield.rb:908
+#: lib/sound_rts/playfield.rb:932
 msgctxt "Sound RTS map"
 msgid "Sea"
 msgstr "Morze"
@@ -32715,7 +32735,7 @@ msgstr "Sekundy między wywołaniami (od 1 do 5)"
 msgid "Seconds between bingo balls (3-30)"
 msgstr "Sekundy między kulkami bingo (3–30)"
 
-#: lib/sound_rts/playfield.rb:1047
+#: lib/sound_rts/playfield.rb:1071
 msgid "Sectors: %{count}"
 msgstr "Liczba sektorów: %{count}"
 
@@ -32727,13 +32747,17 @@ msgstr "Przygotowanie ukrytych kości."
 msgid "Seeds in each pit"
 msgstr "Kamienie w każdym dołku"
 
-#: lib/game_room_ui.rb:89 lib/game_screen.rb:759 lib/game_surfaces/word_board.rb:208
+#: lib/game_room_ui.rb:89 lib/game_screen.rb:759 lib/game_surfaces/word_board.rb:208 lib/sound_rts/building_menu.rb:74
 msgid "Select"
 msgstr "Wybierz"
 
-#: lib/sound_rts/map_keys.rb:171 lib/sound_rts/playfield.rb:449
+#: lib/sound_rts/playfield.rb:456
 msgid "Select a building"
 msgstr "Wybierz budynek"
+
+#: lib/sound_rts/map_keys.rb:171
+msgid "Select a building or Fortifications; Enter opens the group"
+msgstr "Wybierz budynek lub Umocnienia; Enter otwiera grupę"
 
 #: lib/tournaments/draft_editor.rb:27
 msgid "Select a game"
@@ -32743,7 +32767,7 @@ msgstr "Wybierz grę"
 msgid "Select a game."
 msgstr "Wybierz grę."
 
-#: lib/sound_rts/map_keys.rb:160 lib/sound_rts/playfield.rb:464
+#: lib/sound_rts/map_keys.rb:160 lib/sound_rts/playfield.rb:471
 msgid "Select a saved group"
 msgstr "Wybierz zapamiętaną grupę"
 
@@ -32862,7 +32886,7 @@ msgstr "Wybierz jednego żołnierza danego rodzaju; z Shiftem przeglądaj wstecz
 msgid "Select one unit anywhere"
 msgstr "Wybierz jednostkę z całej mapy"
 
-#: lib/sound_rts/map_keys.rb:181 lib/sound_rts/playfield.rb:385 lib/sound_rts/playfield.rb:453
+#: lib/sound_rts/map_keys.rb:181 lib/sound_rts/playfield.rb:390 lib/sound_rts/playfield.rb:460
 msgid "Select one unit here"
 msgstr "Wybierz jedną jednostkę w tym sektorze"
 
@@ -32890,7 +32914,7 @@ msgstr "Wybierz poprzednią bilę"
 msgid "Select this table shortcut for editing"
 msgstr "Przejdź do przypisania tego skrótu"
 
-#: lib/sound_rts/playfield.rb:451
+#: lib/sound_rts/playfield.rb:458
 msgid "Select troops"
 msgstr "Wybierz wojsko"
 
@@ -32898,7 +32922,7 @@ msgstr "Wybierz wojsko"
 msgid "Select troops in this sector"
 msgstr "Wybierz wojsko w tym sektorze"
 
-#: lib/sound_rts/playfield.rb:448
+#: lib/sound_rts/playfield.rb:455
 msgid "Select workers"
 msgstr "Wybierz robotników"
 
@@ -32910,7 +32934,7 @@ msgstr "Wybierz robotników i wojsko w tym sektorze"
 msgid "Select workers in this sector"
 msgstr "Wybierz robotników w tym sektorze"
 
-#: lib/sound_rts/field_navigation.rb:301 lib/sound_rts/field_navigation.rb:75 lib/sound_rts/playfield.rb:530 lib/sound_rts/playfield.rb:590 lib/sound_rts/playfield.rb:623
+#: lib/sound_rts/field_navigation.rb:301 lib/sound_rts/field_navigation.rb:75 lib/sound_rts/playfield.rb:537 lib/sound_rts/playfield.rb:601 lib/sound_rts/playfield.rb:642
 msgid "Select workers, troops or a building first."
 msgstr "Najpierw wybierz robotników, wojsko lub budynek."
 
@@ -32947,7 +32971,7 @@ msgstr "Wybór kości i zapis wyniku"
 msgid "Selecting, bidding and paying"
 msgstr "Wybór kart, licytowanie i płatności"
 
-#: lib/sound_rts/playfield.rb:446
+#: lib/sound_rts/playfield.rb:453
 msgid "Selection"
 msgstr "Wybór jednostek"
 
@@ -33184,7 +33208,7 @@ msgstr "Ustal termin końcowy"
 msgid "Set details"
 msgstr "Szczegóły zestawu"
 
-#: lib/sound_rts/playfield.rb:1156
+#: lib/sound_rts/playfield.rb:1181
 msgid "Set the rally point here"
 msgstr "Wyznacz tutaj punkt zbiórki"
 
@@ -33243,7 +33267,7 @@ msgstr "Ustawienia zapisane. Uruchom ponownie ELTEN, aby zastosować ustawienia 
 msgid "Settle disputes before the next turn"
 msgstr "Wyjaśnijcie spory przed następną turą"
 
-#: lib/sound_rts/playfield.rb:212
+#: lib/sound_rts/playfield.rb:217
 msgid "Settlement at %{place}. Workers: %{count}."
 msgstr "Osada na polu %{place}. Robotnicy: %{count}."
 
@@ -33854,7 +33878,7 @@ msgstr "Pozostałe długości statków: %{sizes}"
 msgid "Ships may touch"
 msgstr "Statki mogą się stykać"
 
-#: lib/sound_rts/playfield.rb:880
+#: lib/sound_rts/playfield.rb:904
 msgctxt "Sound RTS map"
 msgid "Shipyard"
 msgstr "Stocznia"
@@ -34050,7 +34074,7 @@ msgstr "dla sześcioliterowych - 42 próby"
 msgid "Sixes"
 msgstr "Szóstki"
 
-#: lib/sound_rts/playfield.rb:891
+#: lib/sound_rts/playfield.rb:915
 msgctxt "Sound RTS map"
 msgid "Skeleton"
 msgstr "Szkielet"
@@ -34288,7 +34312,7 @@ msgstr "Brakuje części pytań. Propozycja nie została przyjęta."
 msgid "Some tournament information could not be read. Refresh before making changes."
 msgstr "Nie udało się odczytać części danych turniejów. Odśwież listę przed wprowadzeniem zmian."
 
-#: lib/sound_rts/playfield.rb:1195
+#: lib/sound_rts/playfield.rb:1220
 msgid "Some units could no longer carry out that order."
 msgstr "Część jednostek nie mogła już wykonać rozkazu."
 
@@ -34375,7 +34399,7 @@ msgstr "Źródło (opcjonalnie)"
 msgid "Source: %{source}"
 msgstr "Źródło: %{source}"
 
-#: games/bridge/presentation.rb:242 lib/sound_rts/field_navigation.rb:268 lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:707
+#: games/bridge/presentation.rb:242 lib/sound_rts/field_navigation.rb:268 lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:728
 msgid "South"
 msgstr "Południe"
 
@@ -34395,11 +34419,11 @@ msgstr "Wiatr południowy"
 msgid "South-east Asia board"
 msgstr "Plansza Azji Południowo-Wschodniej"
 
-#: lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:707
+#: lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:728
 msgid "Southeast"
 msgstr "Południowy wschód"
 
-#: lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:707
+#: lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:728
 msgid "Southwest"
 msgstr "Południowy zachód"
 
@@ -34591,11 +34615,11 @@ msgstr "Szybkość i przeciwnicy"
 msgid "Speed limit"
 msgstr "Ograniczenie prędkości"
 
-#: lib/sound_rts/playfield.rb:830
+#: lib/sound_rts/playfield.rb:854
 msgid "Spell cast: %{spell}, %{place}, %{casters}."
 msgstr "Rzucono czar: %{spell}, %{place}, %{casters}."
 
-#: lib/sound_rts/playfield.rb:832
+#: lib/sound_rts/playfield.rb:856
 msgid "Spell cast: %{spell}, %{place}."
 msgstr "Rzucono czar: %{spell}, %{place}."
 
@@ -34692,7 +34716,7 @@ msgstr ""
 msgid "Squares can give you cards or feathers, move your duck, make you miss turns or ask a question. Press V to explore the track and hear each square's description, the ducks there and any card left on it."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:874
+#: lib/sound_rts/playfield.rb:898
 msgctxt "Sound RTS map"
 msgid "Stables"
 msgstr "Stajnie"
@@ -34971,7 +34995,7 @@ msgstr "Dworzec Trastevere"
 msgid "Steady (looks a few moves ahead)"
 msgstr "Zrównoważony (kilka ruchów naprzód)"
 
-#: lib/sound_rts/playfield.rb:910
+#: lib/sound_rts/playfield.rb:934
 msgctxt "Sound RTS map"
 msgid "Steel weapons"
 msgstr "Stalowa broń"
@@ -34980,7 +35004,7 @@ msgstr "Stalowa broń"
 msgid "Still choosing: %{players}."
 msgstr "Jeszcze wybierają: %{players}."
 
-#: lib/sound_rts/playfield.rb:991 lib/sound_rts/spectator_field.rb:68
+#: lib/sound_rts/playfield.rb:1015 lib/sound_rts/spectator_field.rb:68
 msgid "Stone"
 msgstr "Kamień"
 
@@ -34988,12 +35012,12 @@ msgstr "Kamień"
 msgid "Stone %{count}"
 msgstr "Kamień %{count}"
 
-#: lib/sound_rts/playfield.rb:889
+#: lib/sound_rts/playfield.rb:913
 msgctxt "Sound RTS map"
 msgid "Stone golem"
 msgstr "Kamienny golem"
 
-#: lib/sound_rts/field_navigation.rb:113 lib/sound_rts/field_navigation.rb:175 lib/sound_rts/field_navigation.rb:183 lib/sound_rts/playfield.rb:400 lib/sound_rts/playfield.rb:501 lib/sound_rts/spectator_field.rb:89
+#: lib/sound_rts/field_navigation.rb:113 lib/sound_rts/field_navigation.rb:175 lib/sound_rts/field_navigation.rb:183 lib/sound_rts/playfield.rb:407 lib/sound_rts/playfield.rb:508 lib/sound_rts/spectator_field.rb:89
 msgid "Stone: %{count}."
 msgstr "Kamień: %{count}."
 
@@ -35005,15 +35029,15 @@ msgstr "Zbicia: czarne %{black}, białe %{white}."
 msgid "Stop after the current unit"
 msgstr "Zakończ po wyszkoleniu tej jednostki"
 
-#: lib/sound_rts/playfield.rb:1157
+#: lib/sound_rts/playfield.rb:1182
 msgid "Stop automatic recruitment"
 msgstr "Zatrzymaj ciągłą rekrutację"
 
-#: lib/sound_rts/playfield.rb:456
+#: lib/sound_rts/playfield.rb:463
 msgid "Stop following"
 msgstr "Przestań śledzić"
 
-#: lib/sound_rts/playfield.rb:1143
+#: lib/sound_rts/playfield.rb:1168
 msgid "Stop here"
 msgstr "Zatrzymaj się tutaj"
 
@@ -35037,7 +35061,7 @@ msgstr "Zgromadź 28 jednostek drewna, a potem poślij robotnika na D3."
 msgid "Stores: %{values}."
 msgstr "Magazyny: %{values}."
 
-#: lib/sound_rts/playfield.rb:917
+#: lib/sound_rts/playfield.rb:941
 msgctxt "Sound RTS map"
 msgid "Storm"
 msgstr "Burza"
@@ -35076,7 +35100,7 @@ msgstr "Ulice należą do grup kolorystycznych. Dopiero posiadanie wszystkich ul
 msgid "Striped balls"
 msgstr "Bile z pasem"
 
-#: lib/sound_rts/playfield.rb:866
+#: lib/sound_rts/playfield.rb:890
 msgctxt "Sound RTS map"
 msgid "Submarine"
 msgstr "Okręt podwodny"
@@ -35162,7 +35186,7 @@ msgstr "Suma wpisów: %{total}"
 msgid "Summer"
 msgstr "Lato"
 
-#: lib/sound_rts/playfield.rb:924
+#: lib/sound_rts/playfield.rb:948
 msgctxt "Sound RTS map"
 msgid "Summon dragons"
 msgstr "Przywołanie smoków"
@@ -35218,7 +35242,7 @@ msgstr "Dworzec w Suracie"
 msgid "Surname"
 msgstr "Nazwisko"
 
-#: games/krowa_support/presentation.rb:52 lib/sound_rts/playfield.rb:359
+#: games/krowa_support/presentation.rb:52 lib/sound_rts/playfield.rb:364
 msgid "Surrender"
 msgstr "Poddaj się"
 
@@ -35870,7 +35894,7 @@ msgstr "Telekomunikacja"
 msgid "Telecomunicaciones"
 msgstr "Telekomunikacja"
 
-#: lib/sound_rts/playfield.rb:878
+#: lib/sound_rts/playfield.rb:902
 msgctxt "Sound RTS map"
 msgid "Temple"
 msgstr "Świątynia"
@@ -35959,7 +35983,7 @@ msgstr "Tej litery nie ma na planszy."
 msgid "That object is no longer here."
 msgstr "Tego obiektu już tu nie ma."
 
-#: lib/sound_rts/building_menu.rb:63 lib/sound_rts/fleet_menus.rb:51 lib/sound_rts/playfield.rb:1200
+#: lib/sound_rts/building_menu.rb:57 lib/sound_rts/fleet_menus.rb:51 lib/sound_rts/playfield.rb:1225 lib/sound_rts/worker_menu.rb:27 lib/sound_rts/worker_menu.rb:32
 msgid "That order is no longer available."
 msgstr "Ten rozkaz nie jest już dostępny."
 
@@ -35975,15 +35999,15 @@ msgstr "Z tej strony nie da się skierować bili bezpośrednio do tej łuzy."
 msgid "That scoring category has already been used."
 msgstr "Ta kategoria punktacji została już wykorzystana."
 
-#: lib/sound_rts/playfield.rb:1191
+#: lib/sound_rts/playfield.rb:1216
 msgid "That spell is not ready yet."
 msgstr "Tego zaklęcia nie można jeszcze powtórzyć."
 
-#: lib/sound_rts/playfield.rb:387
+#: lib/sound_rts/playfield.rb:392
 msgid "That unit has moved."
 msgstr "Jednostka zmieniła pozycję."
 
-#: lib/sound_rts/fleet_menus.rb:28 lib/sound_rts/playfield.rb:1180 lib/sound_rts/playfield.rb:784
+#: lib/sound_rts/fleet_menus.rb:28 lib/sound_rts/fortification_menu.rb:64 lib/sound_rts/playfield.rb:1205 lib/sound_rts/playfield.rb:808
 msgid "That unit is no longer available."
 msgstr "Ta jednostka nie jest już dostępna."
 
@@ -36278,7 +36302,7 @@ msgstr "Beczka zawsze zaczyna się 120 punktów poniżej wybranego celu, trwa 3 
 msgid "The base score is then multiplied by that accuracy factor twice."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:1199
+#: lib/sound_rts/playfield.rb:1224
 msgid "The battle is paused."
 msgstr "Bitwa została wstrzymana."
 
@@ -36688,7 +36712,7 @@ msgstr "Nie udało się zapisać potwierdzenia wysyłki."
 msgid "The delivery status could not be checked. Your draft has been kept."
 msgstr "Nie udało się sprawdzić, czy wiadomość dotarła. Szkic został zachowany."
 
-#: lib/sound_rts/playfield.rb:843
+#: lib/sound_rts/playfield.rb:867
 msgid "The deposit at %{place} is exhausted."
 msgstr "Na polu %{place} skończyły się surowce."
 
@@ -37717,7 +37741,7 @@ msgstr "Przyczółek orków"
 msgid "The order from strongest to weakest is ace, ten, king, queen, jack, nine. A trump beats every non-trump. With no trump in the trick, the highest card of the led suit wins. At the beginning of the deal there is no trump suit."
 msgstr "Siła kart od największej to as, dziesiątka, król, dama, walet, dziewiątka. Atut przebija każdy inny kolor. Gdy w lewie nie ma atutu, wygrywa najwyższa karta koloru wyjścia. Na początku rozdania atutu jeszcze nie ma."
 
-#: lib/sound_rts/playfield.rb:1188
+#: lib/sound_rts/playfield.rb:1213
 msgid "The order queue is full."
 msgstr "Kolejka rozkazów jest pełna."
 
@@ -38104,7 +38128,7 @@ msgstr "Zwycięzca rundy otrzymuje dodatkowo 500 punktów, jeśli każdy przeciw
 msgid "The round winner gets zero points. Others add the points of cards left in their hands: number cards their value, coloured action cards 20, and wild cards 50. Eliminate a player at this score defaults to 500 (50–5000). Reaching or exceeding it eliminates that player; the remaining players start another round. The last remaining player wins the whole game."
 msgstr "Zwycięzca rozdania dostaje zero punktów. Pozostali doliczają wartości kart na ręce: karty liczbowe według liczby, kolorowe specjalne po 20, dzikie po 50. Próg eliminacji wynosi domyślnie 500 (zakres 50–5000). Osiągnięcie lub przekroczenie go eliminuje gracza; pozostali zaczynają kolejne rozdanie. Ostatni gracz w grze wygrywa całą partię."
 
-#: lib/sound_rts/playfield.rb:1187
+#: lib/sound_rts/playfield.rb:1212
 msgid "The route already has eight waypoints."
 msgstr "Trasa ma już osiem dodatkowych punktów."
 
@@ -38299,7 +38323,7 @@ msgstr "Nie można użyć wybranego tekstu. Sprawdź jego znaki i rozmiar, a pot
 msgid "The selected text is no longer available on this computer. Choose it again in the table settings before starting."
 msgstr "Wybrany tekst nie jest już dostępny na tym komputerze. Przed rozpoczęciem wybierz go ponownie w ustawieniach stołu."
 
-#: lib/sound_rts/playfield.rb:1196
+#: lib/sound_rts/playfield.rb:1221
 msgid "The selected unit is being upgraded."
 msgstr "Trwa ulepszanie zaznaczonej jednostki."
 
@@ -38349,7 +38373,7 @@ msgstr "Serwer wymaga potwierdzenia z oficjalnego launchera. Uruchom ELTEN-a prz
 msgid "The server tournament test failed. No local fallback was used. Check Operations before repeating a write."
 msgstr "Operacja testu serwerowego nie powiodła się. Nie przełączono na lokalny magazyn. Przed ponownym zapisem sprawdź Operacje."
 
-#: lib/sound_rts/building_menu.rb:75
+#: lib/sound_rts/building_menu.rb:101
 msgid "The setting could not be saved."
 msgstr "Nie udało się zapisać ustawienia."
 
@@ -39002,7 +39026,7 @@ msgstr "Nie ma kolorów do wyboru"
 msgid "There are no contacts available to invite."
 msgstr "Nie ma kontaktów, które można zaprosić."
 
-#: lib/sound_rts/playfield.rb:1190
+#: lib/sound_rts/playfield.rb:1215
 msgid "There are no damaged buildings within reach."
 msgstr "W zasięgu robotników nie ma uszkodzonych budynków."
 
@@ -39049,7 +39073,7 @@ msgstr "Brak wiadomości z nagraniami do zaimportowania."
 msgid "There are no saved drafts."
 msgstr "Nie masz zapisanych szkiców."
 
-#: lib/sound_rts/playfield.rb:567
+#: lib/sound_rts/playfield.rb:574
 msgid "There are no troops of yours here."
 msgstr "Nie ma tu twoich wojsk."
 
@@ -39172,11 +39196,11 @@ msgstr "Nie ma jeszcze pytania do oznaczenia."
 msgid "There is no rejected word to propose yet."
 msgstr "Nie ma jeszcze odrzuconego słowa do zgłoszenia."
 
-#: lib/sound_rts/playfield.rb:1197
+#: lib/sound_rts/playfield.rb:1222
 msgid "There is no room for more passengers."
 msgstr "Brak miejsc dla kolejnych pasażerów."
 
-#: lib/sound_rts/playfield.rb:1186
+#: lib/sound_rts/playfield.rb:1211
 msgid "There is no route to that sector."
 msgstr "Do tego sektora nie prowadzi żadna dostępna droga."
 
@@ -39187,11 +39211,11 @@ msgstr "Na tym polu nie ma pionka, który można wybrać."
 msgid "There is no separate inactivity timer here, because the music itself sets the time limit for each word."
 msgstr ""
 
-#: lib/sound_rts/field_navigation.rb:93 lib/sound_rts/playfield.rb:1193
+#: lib/sound_rts/field_navigation.rb:93 lib/sound_rts/playfield.rb:1218
 msgid "There is no space to build here."
 msgstr "Nie ma tu miejsca na budowę."
 
-#: lib/sound_rts/playfield.rb:1189
+#: lib/sound_rts/playfield.rb:1214
 msgid "There is no suitable target here."
 msgstr "Nie ma tu odpowiedniego celu."
 
@@ -39535,7 +39559,7 @@ msgstr "To pole jest już zajęte."
 msgid "This field is not an available destination."
 msgstr "To pole nie jest dostępnym celem ruchu."
 
-#: lib/sound_rts/playfield.rb:165
+#: lib/sound_rts/playfield.rb:170
 msgid "This field is not available in this mission."
 msgstr "W tej misji nie ma takiego pola."
 
@@ -40155,7 +40179,7 @@ msgstr "Kamienie w układzie"
 msgid "Tiles left: %{count}."
 msgstr "Pozostało kamieni: %{count}."
 
-#: lib/sound_rts/map_keys.rb:118 lib/sound_rts/playfield.rb:991 lib/sound_rts/spectator_field.rb:68
+#: lib/sound_rts/map_keys.rb:118 lib/sound_rts/playfield.rb:1015 lib/sound_rts/spectator_field.rb:68
 msgid "Timber"
 msgstr "Drewno"
 
@@ -40163,7 +40187,7 @@ msgstr "Drewno"
 msgid "Timber %{count}"
 msgstr "Drewno %{count}"
 
-#: lib/sound_rts/field_navigation.rb:175 lib/sound_rts/field_navigation.rb:183 lib/sound_rts/playfield.rb:342 lib/sound_rts/playfield.rb:500 lib/sound_rts/spectator_field.rb:89
+#: lib/sound_rts/field_navigation.rb:175 lib/sound_rts/field_navigation.rb:183 lib/sound_rts/playfield.rb:347 lib/sound_rts/playfield.rb:507 lib/sound_rts/spectator_field.rb:89
 msgid "Timber: %{count}."
 msgstr "Drewno: %{count}."
 
@@ -40755,7 +40779,7 @@ msgstr "Turnieje są niedostępne bez dostępu do tabel serwera."
 msgid "Tournaments whose deadline has passed stay in Current, in the same order, with the status Deadline passed. Only tournaments with all required matches resolved move to Completed."
 msgstr "Turnieje po terminie pozostają w „Bieżących”, w dotychczasowej kolejności, ze statusem „Termin minął”. Do „Zakończonych” trafiają dopiero po rozstrzygnięciu wszystkich wymaganych meczów."
 
-#: lib/sound_rts/playfield.rb:867
+#: lib/sound_rts/playfield.rb:891
 msgctxt "Sound RTS map"
 msgid "Town hall"
 msgstr "Ratusz"
@@ -40788,7 +40812,7 @@ msgstr "Wymiana z"
 msgid "Trade with %{player}: %{details}"
 msgstr "Wymiana z graczem %{player}: %{details}"
 
-#: lib/sound_rts/playfield.rb:1153
+#: lib/sound_rts/playfield.rb:1178
 msgid "Train: %{name}"
 msgstr "Wyszkol: %{name}"
 
@@ -40823,7 +40847,7 @@ msgstr "Przekaż tej osobie gospodarza stołu"
 msgid "Translation support by balteam (budyn1211): each language now has one editable PO file for interface text, game rules and the changelog, making it easier to add and maintain translations without changing game logic."
 msgstr "Dzięki zmianom balteama (budyn1211) tłumaczenia interfejsu, zasad i historii zmian mają teraz jeden edytowalny plik PO na język. Ułatwia to dodawanie i poprawianie tłumaczeń bez zmieniania logiki gier."
 
-#: lib/sound_rts/playfield.rb:863
+#: lib/sound_rts/playfield.rb:887
 msgctxt "Sound RTS map"
 msgid "Transport boat"
 msgstr "Łódź transportowa"
@@ -41462,7 +41486,7 @@ msgstr "Niejednoznaczne pytanie"
 msgid "Undenufe: low cards win, no trumps"
 msgstr "Undenufe: bez atu, wygrywają niskie karty"
 
-#: lib/sound_rts/playfield.rb:739
+#: lib/sound_rts/playfield.rb:763
 msgid "Under construction"
 msgstr "W budowie"
 
@@ -41494,7 +41518,7 @@ msgstr ""
 msgid "Uneasy allies"
 msgstr "Niepewni sojusznicy"
 
-#: lib/sound_rts/playfield.rb:964
+#: lib/sound_rts/playfield.rb:988
 msgid "Unexplored"
 msgstr "Teren niezbadany"
 
@@ -41685,15 +41709,15 @@ msgstr "Aktualizowanie stołu"
 msgid "Updating table status"
 msgstr "Aktualizowanie stanu stołu"
 
-#: lib/sound_rts/playfield.rb:1081 lib/sound_rts/playfield.rb:750
+#: lib/sound_rts/playfield.rb:1105 lib/sound_rts/playfield.rb:774
 msgid "Upgrade in progress"
 msgstr "Ulepszanie trwa"
 
-#: lib/sound_rts/fleet_presentation.rb:52 lib/sound_rts/playfield.rb:751 lib/sound_rts/playfield.rb:752
+#: lib/sound_rts/fleet_presentation.rb:52 lib/sound_rts/playfield.rb:775 lib/sound_rts/playfield.rb:776
 msgid "Upgrade paused"
 msgstr "Ulepszanie wstrzymane"
 
-#: lib/sound_rts/playfield.rb:1152
+#: lib/sound_rts/playfield.rb:1177
 msgid "Upgrade to %{name}"
 msgstr "Ulepsz: %{name}"
 
@@ -41902,7 +41926,7 @@ msgstr "Ułóż słowo z podanych liter i naciśnij Enter. Możesz wysyłać kol
 msgid "Use the number keys to select dice by face value and Space to hear them. Enter rolls selected dice or opens the score sheet when none are selected. After the third roll, Enter opens the sheet. B also opens it. Use Up and Down to change rows and Left and Right to move between cells. After rolling, move to the scoring cell of a row with space and press Enter. Escape closes the sheet. S reads game points and Shift+S reads the raw total. Both are in the last row."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:437
+#: lib/sound_rts/playfield.rb:444
 msgid "Use the selected object"
 msgstr "Wykonaj czynność na wskazanym obiekcie"
 
@@ -42410,11 +42434,11 @@ msgstr "Oczekiwanie na zgłoszenia do konga: %{tile}."
 msgid "Waiting for every participant to be ready."
 msgstr "Oczekiwanie na gotowość wszystkich uczestników."
 
-#: lib/sound_rts/playfield.rb:1088
+#: lib/sound_rts/playfield.rb:1112
 msgid "Waiting for gold."
 msgstr "Rekrutacja czeka na złoto."
 
-#: lib/sound_rts/playfield.rb:1087
+#: lib/sound_rts/playfield.rb:1111
 msgid "Waiting for housing."
 msgstr "Rekrutacja czeka na wolne miejsca."
 
@@ -42446,7 +42470,7 @@ msgstr "Oczekiwanie na graczy."
 msgid "Waiting for responses from: %{players}."
 msgstr "Oczekiwanie na odpowiedzi: %{players}."
 
-#: lib/sound_rts/playfield.rb:1090
+#: lib/sound_rts/playfield.rb:1114
 msgid "Waiting for stone."
 msgstr "Oczekiwanie na kamień."
 
@@ -42554,7 +42578,7 @@ msgstr "Oczekiwanie na zapis punktu."
 msgid "Waiting for the private solution."
 msgstr "Oczekiwanie na prywatne przesłanie rozwiązania."
 
-#: lib/sound_rts/playfield.rb:1091
+#: lib/sound_rts/playfield.rb:1115
 msgid "Waiting for the required building."
 msgstr "Brakuje wymaganego budynku."
 
@@ -42562,7 +42586,7 @@ msgstr "Brakuje wymaganego budynku."
 msgid "Waiting for these players: %{players}."
 msgstr "Oczekiwanie na graczy: %{players}."
 
-#: lib/sound_rts/playfield.rb:1089
+#: lib/sound_rts/playfield.rb:1113
 msgid "Waiting for timber."
 msgstr "Rekrutacja czeka na drewno."
 
@@ -42585,7 +42609,7 @@ msgstr "W kolejce do szkolenia: %{count}."
 msgid "Wall"
 msgstr "Ściana"
 
-#: lib/sound_rts/playfield.rb:884
+#: lib/sound_rts/playfield.rb:908
 msgctxt "Sound RTS map"
 msgid "Wall"
 msgstr "Mur"
@@ -42666,7 +42690,7 @@ msgstr "Broń"
 msgid "Welcome to the audio tutorial. Here you will learn the sounds used in this game. Use the arrow keys to browse. Press Space or Enter to play a sound."
 msgstr "Witaj w tutorialu. Tu poznasz dźwięki używane w tej grze. Poruszaj się strzałkami. Aby odtworzyć dźwięk, wciśnij Spację lub Enter."
 
-#: games/bridge/presentation.rb:243 lib/sound_rts/field_navigation.rb:269 lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:706
+#: games/bridge/presentation.rb:243 lib/sound_rts/field_navigation.rb:269 lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:727
 msgid "West"
 msgstr "Zachód"
 
@@ -43312,7 +43336,7 @@ msgstr "Wycofaj się z tej licytacji"
 msgid "Withdraw readiness"
 msgstr "Wycofaj gotowość"
 
-#: lib/sound_rts/playfield.rb:362
+#: lib/sound_rts/playfield.rb:367
 msgid "Withdraw your army from this battle?"
 msgstr "Czy chcesz wycofać swoje wojsko z tej bitwy?"
 
@@ -43447,7 +43471,7 @@ msgstr "Słowa na wylosowaną literę"
 msgid "Words: %{words}. Errors: %{errors}. WPM: %{wpm}."
 msgstr "Słów: %{words}. Błędów: %{errors}. WPM: %{wpm}."
 
-#: lib/sound_rts/playfield.rb:1126
+#: lib/sound_rts/playfield.rb:1151
 msgid "Work here: build, repair and gather"
 msgstr "Pracuj tutaj: buduj, naprawiaj i zbieraj surowce"
 
@@ -43467,7 +43491,7 @@ msgstr ""
 msgid "Work out the given addition, subtraction, multiplication or division. Type the result and press Enter. Divisions have whole-number answers."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:852
+#: lib/sound_rts/playfield.rb:876
 msgctxt "Sound RTS map"
 msgid "Worker"
 msgstr "Robotnik"
@@ -43476,11 +43500,11 @@ msgstr "Robotnik"
 msgid "Workers and supplies"
 msgstr "Robotnicy i surowce"
 
-#: lib/sound_rts/playfield.rb:746
+#: lib/sound_rts/playfield.rb:770
 msgid "Working in this sector"
 msgstr "Pracuje w tym sektorze"
 
-#: lib/sound_rts/playfield.rb:875
+#: lib/sound_rts/playfield.rb:899
 msgctxt "Sound RTS map"
 msgid "Workshop"
 msgstr "Warsztat"
@@ -43614,7 +43638,7 @@ msgstr "Jesteś już przy innym stole."
 msgid "You are already at this table."
 msgstr "Jesteś już przy tym stole."
 
-#: lib/sound_rts/playfield.rb:358
+#: lib/sound_rts/playfield.rb:363
 msgid "You are already observing this battle."
 msgstr "Już obserwujesz tę bitwę."
 
@@ -43975,7 +43999,7 @@ msgstr "Twój wybór: %{card}."
 msgid "You command a settlement in real time. In a skirmish, defeat the other sides by destroying their last units and buildings. You start at your town hall with workers. The map cursor is not your army: use the arrows to explore and press Space to hear what is in a sector. Ground you have not scouted does not reveal the enemy."
 msgstr "Kierujesz osadą w czasie rzeczywistym. W potyczce wygrywa strona, która jako ostatnia zachowa choć jedną jednostkę lub budynek. Zaczynasz przy ratuszu z grupą robotników. Strzałki przesuwają kursor mapy, a nie wojsko. Spacją sprawdzisz, co jest w danym sektorze. Dopóki go nie rozpoznasz, nie dowiesz się, czy jest tam przeciwnik."
 
-#: lib/sound_rts/playfield.rb:1050
+#: lib/sound_rts/playfield.rb:1074
 msgid "You control %{count} unit"
 msgid_plural "You control %{count} units"
 msgstr[0] "Sterujesz %{count} jednostką"
@@ -44174,7 +44198,7 @@ msgstr "Nie masz już statku o tej długości."
 msgid "You have no tournaments in this view."
 msgstr "Nie masz turniejów w tym widoku."
 
-#: lib/sound_rts/playfield.rb:381
+#: lib/sound_rts/playfield.rb:386
 msgid "You have no units here."
 msgstr "Nie masz jednostek w tym sektorze."
 
@@ -44716,7 +44740,7 @@ msgstr "Twoja flota: pozostało %{left} z %{total} pól."
 msgid "Your flower and season follow your seat wind, not the round wind. Number 1 is East, 2 South, 3 West, 4 North. A complete family replaces its own-tile bonus; the two families score separately."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:214
+#: lib/sound_rts/playfield.rb:219
 msgid "Your force starts at %{place}."
 msgstr "Twoje oddziały zaczynają w %{place}."
 
@@ -44959,7 +44983,7 @@ msgstr "Twoja moc: klawiszem C sprawdzisz, ile kart mają inni w rękach."
 msgid "Your power: you may swap your hand with your pile with C."
 msgstr "Twoja moc: klawiszem C zamienisz rękę ze swoim stosem."
 
-#: lib/sound_rts/playfield.rb:1198
+#: lib/sound_rts/playfield.rb:1223
 msgid "Your previous orders are still being sent."
 msgstr "Trwa wysyłanie poprzednich rozkazów."
 
@@ -45039,15 +45063,15 @@ msgstr "Twój wynik: %{total}."
 msgid "Your train and the trains you share"
 msgstr "Twój pociąg i pociągi dostępne dla innych"
 
-#: lib/sound_rts/playfield.rb:806
+#: lib/sound_rts/playfield.rb:830
 msgid "Your troops: attack at %{place}"
 msgstr "Twoje wojska: atak %{place}"
 
-#: lib/sound_rts/playfield.rb:805
+#: lib/sound_rts/playfield.rb:829
 msgid "Your troops: melee at %{place}"
 msgstr "Twoje wojska: walka %{place}"
 
-#: lib/sound_rts/playfield.rb:804
+#: lib/sound_rts/playfield.rb:828
 msgid "Your troops: ranged attack at %{place}"
 msgstr "Twoje wojska: ostrzał %{place}"
 
@@ -45062,7 +45086,7 @@ msgstr "Twoja kolej."
 msgid "Your turn. Press B to make your bid."
 msgstr "Twoja kolej. Naciśnij B, aby złożyć deklarację."
 
-#: lib/sound_rts/playfield.rb:990
+#: lib/sound_rts/playfield.rb:1014
 msgid "Your units: %{units}"
 msgstr "Twoje jednostki: %{units}"
 
@@ -45212,7 +45236,7 @@ msgstr "Zera w szkole blokują przyszłe premie"
 msgid "Zero tokens does not itself eliminate you. You drop out only when a later penalty costs more than you can pay. If you have one token and lose one, you stay; if you must then pay another, you are out. The last active player wins the game."
 msgstr "Samo zero żetonów jeszcze cię nie eliminuje. Odpadasz dopiero wtedy, gdy późniejsza kara przewyższy to, czym możesz zapłacić. Jeśli masz jeden żeton i tracisz jeden, zostajesz w grze. Jeśli potem musisz oddać następny, odpadasz. Ostatni aktywny gracz wygrywa partię."
 
-#: lib/sound_rts/playfield.rb:890
+#: lib/sound_rts/playfield.rb:914
 msgctxt "Sound RTS map"
 msgid "Zombie"
 msgstr "Żywy trup"
@@ -45281,7 +45305,7 @@ msgstr "zaakceptuj wymianę"
 msgid "ace"
 msgstr "as"
 
-#: lib/sound_rts/playfield.rb:939
+#: lib/sound_rts/playfield.rb:963
 msgctxt "Sound RTS group"
 msgid "air transports"
 msgstr "transportowce powietrzne"
@@ -45317,7 +45341,7 @@ msgstr "wpisowe %{ante}"
 msgid "apostrophe"
 msgstr "apostrof"
 
-#: lib/sound_rts/playfield.rb:936
+#: lib/sound_rts/playfield.rb:960
 msgctxt "Sound RTS group"
 msgid "archers"
 msgstr "łucznicy"
@@ -45374,7 +45398,7 @@ msgstr "banda"
 msgid "base"
 msgstr "baza"
 
-#: lib/sound_rts/playfield.rb:947
+#: lib/sound_rts/playfield.rb:971
 msgctxt "Sound RTS group"
 msgid "battleships"
 msgstr "pancerniki"
@@ -45605,7 +45629,7 @@ msgstr "daszek"
 msgid "cash: %{amount}"
 msgstr "gotówka: %{amount}"
 
-#: lib/sound_rts/playfield.rb:938
+#: lib/sound_rts/playfield.rb:962
 msgctxt "Sound RTS group"
 msgid "catapults"
 msgstr "katapulty"
@@ -45767,7 +45791,7 @@ msgstr "własna pula kategorii"
 msgid "custom rules; four pawns per player"
 msgstr "własne zasady; cztery pionki na gracza"
 
-#: lib/sound_rts/playfield.rb:949
+#: lib/sound_rts/playfield.rb:973
 msgctxt "Sound RTS group"
 msgid "dark archers"
 msgstr "mroczni łucznicy"
@@ -45796,7 +45820,7 @@ msgstr "zgłoś UNO albo wyłap jego brak"
 msgid "describe the selected card"
 msgstr "opis wybranej karty"
 
-#: lib/sound_rts/playfield.rb:946
+#: lib/sound_rts/playfield.rb:970
 msgctxt "Sound RTS group"
 msgid "destroyers"
 msgstr "niszczyciele"
@@ -45864,7 +45888,7 @@ msgstr[2] "%{count} wpadek"
 msgid "draft"
 msgstr "układana płytka"
 
-#: lib/sound_rts/playfield.rb:941
+#: lib/sound_rts/playfield.rb:965
 msgctxt "Sound RTS group"
 msgid "dragons"
 msgstr "smoki"
@@ -46107,7 +46131,7 @@ msgstr "grupa zielona"
 msgid "guessed"
 msgstr "odgadnięto"
 
-#: lib/sound_rts/playfield.rb:940
+#: lib/sound_rts/playfield.rb:964
 msgctxt "Sound RTS group"
 msgid "gunships"
 msgstr "kanonierki"
@@ -46198,7 +46222,7 @@ msgstr "niepoprawna, 0 punktów"
 msgid "individual play"
 msgstr "gra indywidualna"
 
-#: lib/sound_rts/playfield.rb:935
+#: lib/sound_rts/playfield.rb:959
 msgctxt "Sound RTS group"
 msgid "infantry"
 msgstr "piechota"
@@ -46339,7 +46363,7 @@ msgstr[2] "wypełniony z %{count} nadróbkami"
 msgid "magenta group"
 msgstr "grupa purpurowa"
 
-#: lib/sound_rts/playfield.rb:942
+#: lib/sound_rts/playfield.rb:966
 msgctxt "Sound RTS group"
 msgid "mages"
 msgstr "magowie"
@@ -46406,7 +46430,7 @@ msgstr "zastawiona"
 msgid "navigate the board"
 msgstr "przeglądanie planszy"
 
-#: lib/sound_rts/playfield.rb:944
+#: lib/sound_rts/playfield.rb:968
 msgctxt "Sound RTS group"
 msgid "necromancers"
 msgstr "nekromanci"
@@ -46538,12 +46562,12 @@ msgstr "pomarańczowy"
 msgid "orange group"
 msgstr "grupa pomarańczowa"
 
-#: lib/sound_rts/playfield.rb:954
+#: lib/sound_rts/playfield.rb:978
 msgctxt "Sound RTS group"
 msgid "orc warriors"
 msgstr "orkowi wojownicy"
 
-#: lib/sound_rts/playfield.rb:953
+#: lib/sound_rts/playfield.rb:977
 msgctxt "Sound RTS group"
 msgid "orc workers"
 msgstr "orkowi robotnicy"
@@ -46686,7 +46710,7 @@ msgstr "poprzednia grywalna karta"
 msgid "previous playable tile"
 msgstr "poprzednia pasująca kostka"
 
-#: lib/sound_rts/playfield.rb:943
+#: lib/sound_rts/playfield.rb:967
 msgctxt "Sound RTS group"
 msgid "priests"
 msgstr "kapłani"
@@ -47340,7 +47364,7 @@ msgstr "zmiana kierunku"
 msgid "reviewing answers"
 msgstr "ocenianie odpowiedzi"
 
-#: lib/sound_rts/playfield.rb:937
+#: lib/sound_rts/playfield.rb:961
 msgctxt "Sound RTS group"
 msgid "riders"
 msgstr "jeźdźcy"
@@ -47453,7 +47477,7 @@ msgstr "statek"
 msgid "side pot %{number}"
 msgstr "pula boczna %{number}"
 
-#: lib/sound_rts/playfield.rb:952
+#: lib/sound_rts/playfield.rb:976
 msgctxt "Sound RTS group"
 msgid "skeletons"
 msgstr "szkielety"
@@ -47514,7 +47538,7 @@ msgstr "zakręć kołem"
 msgid "starting a turn without cards"
 msgstr "rozpoczęcie tury bez kart"
 
-#: lib/sound_rts/playfield.rb:950
+#: lib/sound_rts/playfield.rb:974
 msgctxt "Sound RTS group"
 msgid "stone golems"
 msgstr "kamienne golemy"
@@ -47535,7 +47559,7 @@ msgstr "poker"
 msgid "striped balls"
 msgstr "bile z paskiem"
 
-#: lib/sound_rts/playfield.rb:948
+#: lib/sound_rts/playfield.rb:972
 msgctxt "Sound RTS group"
 msgid "submarines"
 msgstr "okręty podwodne"
@@ -47693,7 +47717,7 @@ msgstr "tor"
 msgid "track %{position}"
 msgstr "tor %{position}"
 
-#: lib/sound_rts/playfield.rb:945
+#: lib/sound_rts/playfield.rb:969
 msgctxt "Sound RTS group"
 msgid "transport boats"
 msgstr "łodzie transportowe"
@@ -47932,7 +47956,7 @@ msgstr "bez manipulowania układami"
 msgid "without interceptions"
 msgstr "bez przechwytywania"
 
-#: lib/sound_rts/playfield.rb:934
+#: lib/sound_rts/playfield.rb:958
 msgctxt "Sound RTS group"
 msgid "workers"
 msgstr "robotnicy"
@@ -47967,7 +47991,7 @@ msgstr "tak"
 msgid "zlotys"
 msgstr "złote"
 
-#: lib/sound_rts/playfield.rb:951
+#: lib/sound_rts/playfield.rb:975
 msgctxt "Sound RTS group"
 msgid "zombies"
 msgstr "zombie"

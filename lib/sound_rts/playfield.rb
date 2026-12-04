@@ -12,6 +12,8 @@ require_relative 'fleet_menus'
 require_relative 'battle_messages'
 require_relative 'practice_view'
 require_relative 'building_menu'
+require_relative 'worker_menu'
+require_relative 'fortification_menu'
 
 module GameRoomRTS
   # Use ELTEN's actual grid for navigation, braille, focus and context menus.
@@ -129,6 +131,8 @@ module GameRoomRTS
     include FleetPresentation
     include FleetMenus
     include BuildingMenu
+    include WorkerMenu
+    include FortificationMenu
     include FieldNavigation
     include MapKeys
     include KeyboardCommands
@@ -147,7 +151,8 @@ module GameRoomRTS
       update_detail
       sync_grid
     end
-    def initialize(seat, announce:, choose:, objective:, confirm:, soundscape:nil, opening:nil, skirmish:false, participant_name:nil, presentation:nil)
+    def initialize(seat, announce:, choose:, objective:, confirm:, soundscape:nil, opening:nil, skirmish:false, participant_name:nil, presentation:nil, program:nil)
+      @program=program
       @presentation=presentation
       @participant_name=participant_name
       @seat,@say,@choose,@objective,@confirm = seat,announce,choose,objective,confirm
@@ -286,7 +291,7 @@ module GameRoomRTS
       return keyboard_command(:escape_map) if key==:escape_map
       if @seat.respond_to?(:roster_complete?) && !@seat.roster_complete? &&
           (key.to_s.start_with?('global_','local_','all_','one_type','prev_type') ||
-           %i[any_one any_prev directory].include?(key))
+           %i[any_one any_prev directory buildings previous_building].include?(key))
         clear_failed_selection
         @pending_selection=key
         return
@@ -385,8 +390,10 @@ module GameRoomRTS
         index=rows.size==1 ? 0 : @choose.call(_('Select one unit here'),options)
         return unless index.is_a?(Integer) && index.between?(0,rows.size-1)
         @view.select_one(rows[index][0]) ? finish_selection(true) : @say.call(_('That unit has moved.'))
-      when :idle,:worker,:buildings,:all_buildings,:forces,:previous_building,:previous_forces
-        previous={previous_building: :buildings,previous_forces: :forces}
+      when :buildings,:previous_building
+        cycle_buildings(key==:buildings ? 1 : -1)
+      when :idle,:worker,:all_buildings,:forces,:previous_forces
+        previous={previous_forces: :forces}
         if @view.select(previous.fetch(key,key),step:previous.key?(key) ? -1 : 1).empty?
           clear_failed_selection
           @say.call(key==:idle ? _('No idle workers.') : _('No matching units.'))
@@ -568,17 +575,21 @@ module GameRoomRTS
       finish_selection(found)
     end
     def clear_failed_selection
+      @fortifications_pending=false
       @view.clear
       @chosen_order=@mnemonics=nil
       stop_follow
     end
     def finish_selection(ok)
+      @fortifications_pending=false
       return @say.call(_('No matching units.')) unless ok
       @chosen_order=@mnemonics=nil
       stop_follow
       @say.call(describe_selection)
     end
     def browse_orders(key,delayed)
+      return choose_fortification if key==:validate && @fortifications_pending
+      @fortifications_pending=false
       options=order_options
       if !delayed && !@view.selection.empty? && @seat.respond_to?(:awaiting?) && @seat.awaiting?
         @pending_menu=[key,@view.sector,@view.selection.map(&:first),Process.clock_gettime(Process::CLOCK_MONOTONIC)+8]
@@ -594,6 +605,10 @@ module GameRoomRTS
         if @chosen_order.first==:building_menu
           @chosen_order=nil
           return choose_building(flags)
+        end
+        if @chosen_order.first==:behavior_menu
+          @chosen_order=nil
+          return choose_worker_behavior
         end
         choice=options.find { |c| picked_order?(c,@chosen_order) }
         old=@chosen_order
@@ -618,6 +633,10 @@ module GameRoomRTS
           [Controls::ORDER_INDEX.fetch(type,9.8),i]
         }.map!(&:first)
       options=grouped_building_orders(options) unless %i[next_unavailable prev_unavailable].include?(key)
+      options=grouped_worker_behavior(options) unless %i[next_unavailable prev_unavailable].include?(key)
+      if worker_selection?
+        options=options.each_with_index.sort_by { |choice,i| [worker_order_priority(choice),i] }.map!(&:first)
+      end
       if options.empty?
         @chosen_order=nil
         return @say.call(@view.selection.empty? ? _('Select workers, troops or a building first.') : _('No orders of this kind are available here.'))
@@ -664,6 +683,7 @@ module GameRoomRTS
         (current[2]==signature[2] || current[2].intersect?(signature[2]))
     end
     def clear_map_intent
+      @fortifications_pending=false
       @pending_selection=nil
       @view.object=nil
       @target=@pending_object=nil
@@ -672,6 +692,7 @@ module GameRoomRTS
     def issue_order(choice,flags=0)
       @chosen_order=nil
       return choose_building(flags) if choice.first==:building_menu
+      return choose_worker_behavior if choice.first==:behavior_menu
       return choose_deck_crew(choice) if choice.first==:deck_crew
       return unless confirm_wall_upgrade(choice)
       origin=order_origin
@@ -720,6 +741,10 @@ module GameRoomRTS
     def garrison_line(row)
       capacity=World::TRANSPORT[row[1]] if World::BUILDINGS.key?(row[1])
       return unless capacity && !row[4]
+      update_garrison_counts
+      _('Posts: %{count} of %{capacity}') % {count:@garrison_counts[row[0]],capacity:capacity}
+    end
+    def update_garrison_counts
       stamp=[@seat.summary[:tick],@seat.summary[:sequence],(@seat.revision if @seat.respond_to?(:revision))]
       if @garrison_stamp!=stamp
         @garrison_stamp=stamp
@@ -728,7 +753,6 @@ module GameRoomRTS
           @garrison_counts[r[5][1]]+=World::VOLUME.fetch(r[1]) if r[5]&.first==:aboard
         end
       end
-      _('Posts: %{count} of %{capacity}') % {count:@garrison_counts[row[0]],capacity:capacity}
     end
     def upgrade_target(task)
       return unless task
@@ -839,7 +863,7 @@ module GameRoomRTS
       when :sector_harassed then _('%{place} under repeated attack.') % {place:place}
       when :lost then _('%{name} lost at %{place}.') % {name:label(kind),place:place}
       when :losses
-        _('Losses %{place}, %{units}.') % {place:place,units:kind.map { |unit,count| unit_count(unit,count) }.join(', ')}
+        _('Losses %{place}, %{units}.') % {place:place,units:neutralized_names(kind)}
       when :depleted then _('The deposit at %{place} is exhausted.') % {place:place}
       when :researched then _('Research complete: %{name}.') % {name:label(kind)}
       when :built then _('%{name} is ready at %{place}.') % {name:label(kind),place:place}
@@ -1121,6 +1145,7 @@ module GameRoomRTS
       kind,target = choice
       case kind
       when :building_menu then p_('Sound RTS orders','Building')
+      when :behavior_menu then _('Behavior')
       when :move then _('Move here')
       when :position then [_('Move to %{place}') % {place:@grid.coordinate_label(target[0]%@seat.width,target[0]/@seat.width)},plot_location(target[1])].reject(&:empty?).join(' ')
       when :tend then _('Work here: build, repair and gather')

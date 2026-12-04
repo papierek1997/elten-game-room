@@ -41,6 +41,13 @@ press.call(17,16,9)
 assert(said.last.include?('B1'),'Ctrl+Shift+Tab did not select the previous useful target')
 assert_equal(0,n.call)
 press.call(65)
+# This scenario tests modified Enter and queueing. Worker menu traversal has
+# its own native regression; keep this driver's finite input budget unchanged.
+50.times do
+  break if field.instance_variable_get(:@chosen_order)&.first==:move
+  field.dispatch(:next_order)
+end
+assert_equal(:move,field.instance_variable_get(:@chosen_order)&.first,'Worker movement is reachable after construction and work')
 press.call(39)
 press.call(17,13)
 assert_equal(1,n.call,'Ctrl+Enter issued no order, or issued it twice')

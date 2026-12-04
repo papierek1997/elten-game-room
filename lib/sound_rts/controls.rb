@@ -168,6 +168,11 @@ module GameRoomRTS
       directory_select(ids)
     end
 
+    def building_rows
+      tech=@seat.technologies
+      available.select { |r| World::BUILDINGS.key?(r[1]) && !r[4] && offers_building_order?(r,tech) }.
+        sort_by { |r| [TITLE_KEYS.fetch(r[1],[]),r[0]] }
+    end
     def select(group,step:1)
       rows = @seat.roster.reject { |r| r[5]&.first == :aboard }
       tech=@seat.technologies if group==:buildings
@@ -322,6 +327,10 @@ module GameRoomRTS
         end
       end
       options.concat(transport_orders(rows,place,context,obj))
+      if rows.all? { |r| World::WORKERS.include?(r[1]) } &&
+          !(flags && !flags.empty? && flags.all? { |f| f[2]==:offensive })
+        options.reject! { |op,_,_| %i[advance patrol focus_fire block hold].include?(op) }
+      end
       if !rows.first[5] && !tech[:researching].key?(ids.first) && !(factory && (factory[:repeat] || factory[:training] || factory[:queued].to_i>0))
         (tech[:upgrades][rows.first[1]] || []).each { |k| options << [:upgrade,k,ids] }
       end

@@ -44,6 +44,15 @@
         },
         {
           "pl": "Zaznacz robotników, znajdź „Budowanie” klawiszami A lub Shift+A i naciśnij Enter. Na liście możesz wyszukiwać budowle po pierwszych literach nazwy, np. R wybiera ratusz, a W wał ziemny. Enter wydaje rozkaz, a Escape wraca do mapy i odczytuje zaznaczenie. Grupowanie jest domyślnie włączone. Aby przywrócić pojedyncze rozkazy budowy pod A/Shift+A, otwórz menu bitwy klawiszem F10 i wyłącz „Grupuj rozkazy budowania”. Gra zapamiętuje twój wybór także dla kampanii."
+        },
+        {
+          "pl": "Pierwsza lista Budowania zawiera budowle odblokowane i możliwe do postawienia w oglądanym miejscu, także gdy brakuje surowców. Tab przełącza na pełny katalog z wymaganiami zablokowanych budowli. Obie listy są ułożone według rozwoju osady i pozwalają wyszukiwać nazwy po pierwszych literach."
+        },
+        {
+          "pl": "Po Budowaniu pod A/Shift+A znajdziesz zbieranie surowców, pomoc przy budowie, naprawy i „Pracuj tutaj”, a następnie ruch, punkty trasy, zatrzymanie oraz wejście do transportu lub objęcie warty. „Zachowanie” otwiera ustawienia samodzielnego zbierania, naprawiania i postawy. Robotnik oferuje ruch z atakowaniem, patrol, skupienie ataku, blokowanie przejścia i utrzymanie pozycji tylko w Postawie ofensywnej."
+        },
+        {
+          "pl": "Pod W i Shift+W przeglądasz własne budynki. Wały, mury, bramy i wieże obronne mają wspólną pozycję „Umocnienia”, która podaje łączną zajętość posterunków. Enter otwiera grupę; każda budowla zachowuje opis swojej obsady i położenia. Escape wraca do podsumowania grupy. Wieża magów pozostaje osobnym budynkiem rekrutacyjnym."
         }
       ]
     },
@@ -131,6 +140,9 @@
         },
         {
           "pl": "Straty z tego samego sektora są łączone w krótkie meldunki, np. „Straty B1, 3 łuczników, 1 mag”. Utrata transportu wymienia pojazd, bez listy pasażerów. Ciągły ostrzał jest jednym zdarzeniem także wtedy, gdy strzały chybiają."
+        },
+        {
+          "pl": "Straty żołnierzy, pojazdów i budynków w jednym sektorze grupują się przez cztery sekundy gry: osiem rzeczywistych sekund przy połowie tempa, cztery przy normalnym, dwie przy podwójnym i jedną przy poczwórnym. Odczyty strat dzielą co najmniej trzy rzeczywiste sekundy. Bufor aktualizuje się od razu; porażka nie czeka na zakończenie grupowania."
         },
         {
           "pl": "Po walce usłyszysz „obronione”, jeśli przed starciem w sektorze były własne lub sojusznicze jednostki albo budynki, a nie było wykrytych przeciwników. Zajęcie sektora należącego do wroga daje meldunek „zdobyte”. Oba meldunki wymagają 15 sekund bez walki dotyczącej tego sektora, także bez ostrzału przez jego granicę. W sektorze nadal muszą być własne lub sojusznicze wojska, musi on być widoczny i nie może zawierać wykrytych wrogów. Liczymy widoczne jednostki i budowle zniszczone lub przejęte przez twoją drużynę, bez uciekinierów i ukrytych pasażerów. Samo wejście na puste pole nie daje meldunku. Utrata widoczności kończy zliczanie tej walki."
@@ -257,7 +269,7 @@
           "pl": "Ctrl+Tab / Ctrl+Shift+Tab: Wskazuj obiekty przydatne robotnikom."
         },
         {
-          "pl": "W / Shift+W: Wybierz budynek."
+          "pl": "W / Shift+W: Wybierz budynek lub Umocnienia; Enter otwiera grupę."
         },
         {
           "pl": "Ctrl+W: Uwzględnij budynki bez rozkazów."

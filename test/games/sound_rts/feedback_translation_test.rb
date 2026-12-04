@@ -39,6 +39,12 @@ GameRoomLanguageRuntime.protect_host do
     assert_equal(crew_labels.fetch(language),field.send(:action_label,[:deck_crew,nil,[1]]))
     building_names={'en'=>'Building','pl'=>'Budowanie','cs'=>'Stavění','es'=>'Construcción','ru'=>'Строительство'}
     assert_equal(building_names.fetch(language),field.send(:action_label,[:building_menu,nil,[1]]))
+    behavior={'en'=>'Behavior','pl'=>'Zachowanie','cs'=>'Chování','es'=>'Comportamiento','ru'=>'Поведение'}
+    assert_equal(behavior.fetch(language),field.send(:action_label,[:behavior_menu,nil,[1]]))
+    # Building casualties must format through the same five binary catalogs
+    # without entering the troop-only plural formatter.
+    mixed=field.send(:alert_text,[0,:losses,11,{archer:3,mill:1},1])
+    assert(mixed.include?(words[1]) && mixed.include?(field.send(:label,:mill)),language)
     partial={'en'=>'Order partially carried out.','pl'=>'Rozkaz wykonany częściowo.',
       'cs'=>'Rozkaz byl splněn částečně.','es'=>'Orden cumplida parcialmente.','ru'=>'Приказ выполнен частично.'}
     assert(field.send(:alert_text,[0,:posts_full,0,['gate',1,true],1]).start_with?(partial.fetch(language)),language)

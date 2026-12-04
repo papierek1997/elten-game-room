@@ -30,8 +30,17 @@ For joint playtesting, cover these paths:
   Three separate incoming attacks in a minute should warn about harassment,
   with reminders no more often than every 30 seconds during further attacks.
 - Use A/Shift+A to open Building for selected workers, search by name, confirm
-  once or cancel with Escape. F10's Group building orders preference restores
+  once or cancel with Escape. The first list contains unlocked, placeable plans
+  even without resources; native Tab opens the full catalog. Both lists follow
+  development order. F10's Group building orders preference restores
   the flat list and is shared with the campaign, not other table participants.
+- Worker work orders follow Building directly. Behavior groups automatic
+  gathering, automatic repair and stance. Attack-move, patrol, focus fire,
+  block and hold are offered only by offensive workers; soldiers in a mixed
+  selection keep their own eligible orders.
+- W/Shift+W includes one Fortifications entry with total occupied/capacity posts.
+  Enter opens earthworks, walls, gates and defensive towers; individual entries
+  keep their occupancy and location. The mage tower remains outside this group.
 - Check research progress with V, including while paused for recruitment.
   Available building orders state costs; blocked ones state prerequisites first.
 - Join during a battle with and without spectator viewing enabled. Surrender
@@ -416,9 +425,17 @@ using the listener already carried by the private sector query. Local movement
 cues therefore survive unrelated remote mining traffic. No new audio assets are
 required for this repair; subjective audibility still needs a listening session.
 
-Critical building losses and combat warnings bypass the economy speech spacing
-and keyboard quiet period. Urgent speech is at most one per second of simulation
-time and expires after two seconds; history is ingested immediately. Remote
+Combat warnings bypass the economy speech spacing and keyboard quiet period.
+Losses of troops, vehicles and buildings share per-sector four-simulation-second
+history windows (16 ticks): 8/4/2/1 real seconds at speeds 0.5/1/2/4. History is
+updated immediately, including late network batches grouped by their event time.
+Unspoken loss counts are separate from history and coalesce during a minimum
+three-real-second speech interval. The pending queue is bounded to 16 sectors;
+its eight-real-second expiry starts only after the grouping window is ready.
+Background presentation and defeat clear pending speech, preserving history.
+Other urgent speech retains its one-simulation-second spacing and two-second
+expiry. Existing incident/sector windows already scale with simulation speed;
+they must not be divided by speed again. Remote
 alert requests precede map/roster pagination and preserve up to 128 notices,
 instead of discarding all but twelve. Sustained attacks on one sector produce
 one incident and at most one update to mixed combat; more than eight seconds

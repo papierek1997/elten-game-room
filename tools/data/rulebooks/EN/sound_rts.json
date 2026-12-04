@@ -44,6 +44,15 @@
         },
         {
           "en": "With workers selected, use A or Shift+A to find Building and press Enter. The list starts each entry with the building name and supports typing its first letters. Enter gives the order; Escape returns to the map and reads your selection. Buildings are grouped by default. In the battle menu, F10 → Group building orders lets you restore the individual building orders under A/Shift+A. This preference is saved for you and also applies in the campaign."
+        },
+        {
+          "en": "The first Building list contains plans unlocked at the inspected location, even when you lack resources. Tab switches to the complete catalog, including locked plans and their requirements. Both lists follow the development of your settlement and support searching by the first letters of a name."
+        },
+        {
+          "en": "After Building, A/Shift+A offers gathering, help with construction, repairs and Work here, followed by movement, route points, stopping and boarding or garrison duty. Behavior opens the automatic gathering, automatic repair and stance settings. Workers offer attack-move, patrol, focus fire, block passage and hold position only in Offensive stance."
+        },
+        {
+          "en": "W and Shift+W browse your buildings. Earthworks, walls, gates and defensive towers share one Fortifications entry, which reports total occupied and available posts. Enter opens the group; each building keeps its own occupancy and location. Escape returns to the group summary. The mage tower remains a separate production building."
         }
       ]
     },
@@ -131,6 +140,9 @@
         },
         {
           "en": "Losses in one sector are grouped into short reports, such as three archers and one mage lost at B1. Losing a transport names the vehicle without listing its passengers. Continuous fire is one incident even when shots miss."
+        },
+        {
+          "en": "Soldiers, vehicles and buildings lost in the same sector are grouped over four seconds of game time: eight real seconds at half speed, four at normal speed, two at double speed and one at quadruple speed. Loss announcements are at least three real seconds apart. The history updates immediately; defeat does not wait for the grouping window."
         },
         {
           "en": "After fighting, a sector is reported as defended if your team held it without detected enemies before the battle, or secured if your team took it from the enemy. Either report waits for 15 seconds without combat involving that sector, including fire across its boundary. Your team must still have troops there, the sector must be visible and no opponents may be detected there. The report counts visible units and buildings destroyed or captured by your team, excluding escaped opponents and hidden passengers. Entering an empty sector does not produce a report. Losing sight of the sector ends that battle’s count."
@@ -257,7 +269,7 @@
           "en": "Ctrl+Tab / Ctrl+Shift+Tab: Browse useful targets."
         },
         {
-          "en": "W / Shift+W: Select a building."
+          "en": "W / Shift+W: Select a building or Fortifications; Enter opens the group."
         },
         {
           "en": "Ctrl+W: Include buildings without orders."

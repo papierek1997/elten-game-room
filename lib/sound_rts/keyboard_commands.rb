@@ -13,7 +13,7 @@ module GameRoomRTS
       conversion:'c',summon_dragon:'d',blight:'f',raise_dead:'r',resurrection:'r',storm:'m',
       exorcism:'e',vision:'v',patrol:'p',repair_all:'r'}.freeze
 
-    def escape_context?; !!(@chosen_order || @mnemonics || @pending_menu || @immersed || @detail || @target || @pending_object); end
+    def escape_context?; !!(@fortifications_pending || @chosen_order || @mnemonics || @pending_menu || @immersed || @detail || @target || @pending_object); end
     def reviewing_alert?; !!@history_read; end
     def turn_listener(dx,_dy)
       return false unless @immersed
@@ -97,7 +97,10 @@ module GameRoomRTS
         @grid.__send__(:speech_stop) if @history_read
         @history_read=false
       when :escape_map
-        if @mnemonics || @chosen_order || @pending_menu
+        if @fortifications_pending
+          @fortifications_pending=false
+          @say.call(_('Nothing selected.'))
+        elsif @mnemonics || @chosen_order || @pending_menu
           @chosen_order=@mnemonics=@pending_menu=nil
           @say.call(_('Order cancelled.'))
         elsif @immersed
