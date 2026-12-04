@@ -13,6 +13,8 @@ require_relative 'boarding'
 require_relative 'transport_delivery'
 require_relative 'field_mechanics'
 require_relative 'order_queue'
+require_relative 'construction'
+require_relative 'repair_priorities'
 require_relative 'cues'
 require_relative 'fleet'
 require_relative 'fleet_combat'
@@ -33,6 +35,8 @@ module GameRoomRTS
   class World
     include ProductionProgress
     include OrderQueue
+    include Construction
+    include RepairPriorities
     include MapEvents
     include Magic
     include Combat
@@ -526,7 +530,7 @@ module GameRoomRTS
       result=apply_order(seat,action,ids,target)
       remember_confirmed_order(seat,action,target,ids) if result==:ok
       if result==:ok && action!=:waypoint
-        ids.each { |id| @order_queues.delete(id); @imperative_orders.delete(id) } unless %i[train_once auto_gather auto_repair mode_defensive mode_offensive].include?(action)
+        ids.each { |id| clear_order_queue(id); @imperative_orders.delete(id) } unless %i[train_once auto_gather auto_repair mode_defensive mode_offensive].include?(action)
       end
       result
     end
@@ -627,6 +631,7 @@ module GameRoomRTS
       @idle_jobs&.clear
       @storage_paths&.clear
       @arriving_casters=[]
+      @arriving_builders={}
       @entities.each_value do |u|
         if @tick<u.ready
           if (node=u.work_node)
@@ -641,6 +646,7 @@ module GameRoomRTS
         nearby_workers_job(u) if WORKERS.include?(u.kind) && (@tick+u.id)%4==0
         do_work(u) if u.order && !@panic.key?(u.id) && !@refits.key?(u.id)
       end
+      place_arriving_construction
       # A successful spell can add or convert units. Never mutate the main
       # entity collection from inside its work iteration.
       @arriving_casters.each do |u|
@@ -678,6 +684,8 @@ module GameRoomRTS
     def initialize_unit_state(objective)
       @entities = {}
       @order_queues={}
+      @construction_plans={}
+      @automatic_repairs,@repair_crews,@repair_rescues={},{},{}
       @imperative_orders={}
       @owned = Array.new(@seats) { {} }
       @eliminated = Array.new(@seats,false)
@@ -735,8 +743,7 @@ module GameRoomRTS
         return :route unless list.all? { |u| map.next_step(u.sector,square,:land,@teams[seat]) }
         g, w = BUILDINGS.fetch(kind)
         return :resources unless e.spend(g, w)
-        site=create(seat,kind,square,unfinished:true,exit_to:exit_structure?(kind) ? exit_to : nil,plot:exit_structure?(kind) ? nil : exit_to)
-        list.each { |u| set_order(u,[:build,site.id]) }
+        begin_construction(seat,list,kind,square,exit_to)
       when :upgrade
         return :selection unless list.size==1
         u=list.first
@@ -831,6 +838,9 @@ module GameRoomRTS
         return :invalid unless target==true || target==false
         return :workers unless list.all? { |u| WORKERS.include?(u.kind) }
         list.each { |u| action==:auto_gather ? u.auto_gather=target : u.auto_repair=target }
+        if action==:auto_repair && !target
+          list.each { |u| set_order(u,nil) if @automatic_repairs[u.id]&.[](1)==:nearby }
+        end
       when :work
         # Choose gold or wood explicitly when both exist in one sector.
         return :deposit unless resource_target?(seat,target)
@@ -847,9 +857,13 @@ module GameRoomRTS
         return :invalid unless target.nil?
         return :workers unless list.all? { |u| WORKERS.include?(u.kind) }
         sites=@owned[seat].each_value.select { |v| damaged_building?(v) }
-        choices=list.map { |u| [u,repair_target(u,sites)] }
+        choices=list.map { |u| [u,@legacy_worker_rules ? repair_target(u,sites) : automatic_repair_target(u,sites,:all)] }
         return :no_repairs if choices.none?(&:last)
-        choices.each { |u,site| set_order(u,[:repair_all,site.id]) if site }
+        choices.each do |u,site|
+          next unless site
+          set_order(u,[:repair_all,site.id])
+          remember_automatic_repair(u,site,:all) unless @legacy_worker_rules
+        end
       when :repair
         site = @entities[target]
         return :building unless site && allied?(seat,site.seat) && wounded?(site)
@@ -871,8 +885,9 @@ module GameRoomRTS
           [here.select(&:unfinished),repair,Array(@stock[target])]
         end
         if (site=jobs[0].find(&:unfinished))
+          release_automatic_repair(unit.id)
           next_job=[:build,site.id]
-        elsif (site=jobs[1].find { |v| wounded?(v) && @economies[unit.seat].affords_parts?(maintenance(v.kind).first) })
+        elsif (site=@legacy_worker_rules ? jobs[1].find { |v| wounded?(v) && @economies[unit.seat].affords_parts?(maintenance(v.kind).first) } : automatic_repair_target(unit,jobs[1],target))
           next_job=[:repair,site.id]
         else
           bank=@economies[unit.seat]
@@ -954,6 +969,8 @@ module GameRoomRTS
     end
 
     def work_on_building(unit, target)
+      plan=@construction_plans[target]
+      return approach_construction(unit,plan) if plan
       site = @entities[target]
       unless site&.unfinished && allied?(unit.seat,site.seat)
         unit.order = nil
@@ -977,6 +994,18 @@ module GameRoomRTS
     end
 
     def continue_repairs(unit, target)
+      unless @legacy_worker_rules
+        @repair_sites||={}
+        sites=@repair_sites[unit.seat] ||= @owned[unit.seat].each_value.select { |v| damaged_building?(v) }
+        site=automatic_repair_target(unit,sites,:all)
+        return set_order(unit,nil) unless site
+        if unit.order!=[:repair_all,site.id]
+          previous=unit.order
+          unit.order=[:repair_all,site.id]
+          @imperative_orders[unit.id]=unit.order if @imperative_orders[unit.id].equal?(previous)
+        end
+        return repair_unit(unit,site.id)
+      end
       site=@owned[unit.seat][target]
       unless damaged_building?(site) && map.next_step(unit.sector,site.sector,:land,@teams[unit.seat])
         @repair_sites||={}
@@ -1054,6 +1083,9 @@ module GameRoomRTS
     def roster_row(e)
       berth = @entities[e.aboard] if e.aboard
       order=berth ? [:aboard,berth.id] : (@upgrades.key?(e.id) ? upgrade_activity(e) : e.order&.dup)
+      if order&.first==:build && (plan=@construction_plans[order[1]])
+        order.concat([plan[:kind],plan[:sector]])
+      end
       order||=@economies[e.seat].active_order(e.id) if BUILDINGS.key?(e.kind)
       order[4]=upgrade_activity(e,paused:true) if order && @paused_upgrades.key?(e.id)
       order||=upgrade_activity(e,paused:true) if @paused_upgrades.key?(e.id)
@@ -1161,10 +1193,10 @@ module GameRoomRTS
       pool[1]=[u.unit_number,n].min
       @number_pools[u.seat].delete(key) if used.empty?
     end
-    def create(seat, kind, s, unfinished:false, exit_to:nil,plot:nil)
+    def create(seat, kind, s, unfinished:false, exit_to:nil,plot:nil,identity:nil)
       hp = TROOPS[kind]&.first || BUILDINGS.fetch(kind)[3]
       hp=site_health(hp,0,BUILDINGS.fetch(kind)[2]) if unfinished
-      u = Entity.new(@identity += 1, seat, kind, s, hp, unfinished, nil, 0, nil, @tick, @tick)
+      u = Entity.new(identity || (@identity += 1), seat, kind, s, hp, unfinished, nil, 0, nil, @tick, @tick)
       max=@tree.property(kind,'mana_max',0).to_i
       u.mana,u.mana_tick=@tree.property(kind,'mana_start',max).to_i,@tick if max.positive?
       @healers[u.id]=u if !unfinished && @tree.property(kind,'heal_level',0).to_i.positive?
@@ -1278,6 +1310,8 @@ module GameRoomRTS
       @observing[seat] || allied?(seat,u.seat) || @tree.property(u.kind,'is_invisible','0')!='1' || @detection[@teams[seat]][u.sector].positive?
     end
     def set_order(unit, order)
+      release_automatic_repair(unit.id)
+      release_construction_worker(unit.order[1],unit.id) if unit.order&.first==:build && unit.order!=order
       release_boarding(unit) if unit.order!=order
       cancel_boarding(unit) if @boarding&.key?(unit.id)
       cancel_refit(unit) if @refits.key?(unit.id) && order&.first!=:refit
@@ -1472,6 +1506,9 @@ module GameRoomRTS
 
     def kill(u,cancelled:false,killer:nil,passenger_loss:false)
       return unless @entities.key?(u.id)
+      release_automatic_repair(u.id)
+      @repair_rescues.delete(u.id)
+      release_construction_worker(u.order[1],u.id) if u.order&.first==:build
       record_neutralization(u,killer) unless cancelled || passenger_loss
       release_boarding(u)
       cancel_boarding(u)
@@ -1487,7 +1524,7 @@ module GameRoomRTS
         @scores[killer][2]+=1 if killer && !allied?(killer,u.seat) && TROOPS.key?(u.kind)
       end
       stationary_guard(u) if @guarding.key?(u.id)
-      @order_queues.delete(u.id)
+      clear_order_queue(u.id)
       @imperative_orders.delete(u.id)
       if !u.aboard && TROOPS.key?(u.kind) && @tree.property(u.kind,'corpse','1')!='0'
         (@corpses[u.sector] ||= []) << [u.seat,u.kind,@tick+1200,u.plot]

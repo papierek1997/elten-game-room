@@ -24,6 +24,7 @@ module GameRoomRTS
       @match=Match.new(world,['commander'])
       @controller=Controller.new(self,world)
       @rows=[]; @bytes=0
+      @format=6
     end
     def issue(kind,ids,target)
       return :unavailable if @loading
@@ -41,11 +42,11 @@ module GameRoomRTS
     end
     def snapshot
       raise Invalid unless @rows && !@loading && @world.tick<=MAX_TICKS
-      {'format'=>5,'layout'=>@layout,'seed'=>@seed,'tick'=>@world.tick,'orders'=>@rows.dup}
+      {'format'=>@format,'layout'=>@layout,'seed'=>@seed,'tick'=>@world.tick,'orders'=>@rows.dup}
     end
     def load(snapshot)
       d=snapshot
-      raise Invalid unless d.is_a?(Hash) && d.values_at('format','layout','seed')==[5,@layout,@seed] &&
+      raise Invalid unless d.is_a?(Hash) && [5,6].include?(d['format']) && d.values_at('layout','seed')==[@layout,@seed] &&
         d['tick'].is_a?(Integer) && d['tick'].between?(0,MAX_TICKS) && d['orders'].is_a?(Array) && d['orders'].size<=MAX_ORDERS
       @bytes=JSON.generate(d).bytesize
       raise Invalid if @bytes>MAX_BYTES
@@ -57,6 +58,8 @@ module GameRoomRTS
         last=row[0]
       end
       @cursor=0; @loading=true
+      @format=d['format']
+      @world.legacy_worker_rules! if @format==5
       self
     end
     def loading?; !!@loading; end

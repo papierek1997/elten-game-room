@@ -43,6 +43,12 @@
           "pl": "Wybierz jednego lub kilku robotników, a następnie budynek i wolne miejsce pod budowę. Robotnicy pracują razem na jednym placu. Stocznia wymaga brzegu, a wał ziemny lub brama – przejścia. Gdy anulujesz budowę, odzyskasz wydane surowce. Gospodarstwo zapewnia osiem miejsc dla jednostek, a ratusz jedno. Ratusz leczy też pobliskie żywe jednostki."
         },
         {
+          "pl": "Rozkaz budowy rezerwuje złoto i drewno. Jeśli robotnik jest w drodze, fundamenty powstaną dopiero po jego wejściu do docelowego sektora. Bez wskazania konkretnej łąki wybierze najbliższą wolną. Przy rozkazie dla grupy miejsce wybiera pierwszy przybyły robotnik, a pozostali pomagają przy tej samej budowie. Łąka wskazana Tabulatorem pozostaje wiążąca. Jeśli przed powstaniem fundamentów przerwiesz zadanie wszystkim przydzielonym robotnikom, stracisz ich lub zabraknie miejsca, rezerwacja wróci. Rozkaz oczekujący w kolejce rezerwuje materiały dopiero wtedy, gdy robotnik zaczyna go wykonywać."
+        },
+        {
+          "pl": "Samodzielne naprawy, „Pracuj tutaj” oraz naprawa wszystkich budynków dają pierwszeństwo budowlom poniżej 30% zdrowia. Robotnicy rozdzielają się między zagrożone budynki i starają się podnieść ich zdrowie do co najmniej 50%. Nowa pilna naprawa może przerwać ratowanie budynku, który przekroczył już 30%. Gdy zagrożenie minie, kończą rozpoczęte naprawy. Przy wyborze kolejnego obiektu liczy się procent zdrowia, a przy takim samym stanie odległość. Samodzielna praca pozostaje w danym sektorze; rozkaz naprawy konkretnego obiektu nie ustępuje tej automatyce."
+        },
+        {
           "pl": "Zaznacz robotników, znajdź „Budowanie” klawiszami A lub Shift+A i naciśnij Enter. Na liście możesz wyszukiwać budowle po pierwszych literach nazwy, np. R wybiera ratusz, a W wał ziemny. Enter wydaje rozkaz, a Escape wraca do mapy i odczytuje zaznaczenie. Grupowanie jest domyślnie włączone. Aby przywrócić pojedyncze rozkazy budowy pod A/Shift+A, otwórz menu bitwy klawiszem F10 i wyłącz „Grupuj rozkazy budowania”. Gra zapamiętuje twój wybór także dla kampanii."
         },
         {

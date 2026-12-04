@@ -9,7 +9,7 @@ module GameRoomRTS
   # Wire sequences are per destination: another player's private reply
   # must not look like a sequence gap to somebody who never received it.
   class Radio
-    DIALECT = 'pg-rts-private-7'
+    DIALECT = 'pg-rts-private-8'
     MAX_PENDING = 32
     # A crowded sector or eight active factories can exceed the single-event
     # budget. Small replies still use one message; orders are never split or

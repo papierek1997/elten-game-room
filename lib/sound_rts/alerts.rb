@@ -106,6 +106,10 @@ module GameRoomRTS
         # for browsing without adding a spoken line for every recruit.
         @pending[key]=entry if audible && tick-entry[0]<=6 && !%i[trained spell losses].include?(entry[1])
       end
+      select_notice(tick,now,audible)
+    end
+
+    private def select_notice(tick,now,audible)
       @pending.delete_if do |_,row|
         lifetime=URGENT.include?(row[1]) ? 8 : (CHANNELS[:economy].include?(row[1]) ? ECONOMY_TTL : TTL)
         tick-row[0]>lifetime

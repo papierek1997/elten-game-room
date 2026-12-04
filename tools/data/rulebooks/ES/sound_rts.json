@@ -43,6 +43,12 @@
           "es": "Selecciona uno o varios trabajadores, elige un edificio y señala un solar libre. Todos trabajarán en la misma obra. Un astillero necesita una orilla; un terraplén o una puerta, un paso. Si cancelas la construcción, recuperas los recursos. Una granja aporta ocho plazas de población y un ayuntamiento aporta una. El ayuntamiento también cura a las unidades vivas cercanas."
         },
         {
+          "es": "La orden de construcción reserva oro y madera. Si el trabajador está de camino, los cimientos aparecen cuando entra en el sector de destino. Si no has señalado un solar concreto, elige el libre más cercano. En una orden de grupo, el primero en llegar elige el lugar y los demás colaboran en la misma obra. Un solar señalado con Tab sigue siendo el destino. Antes de que aparezcan los cimientos, recuperas la reserva si cancelas la tarea de todos los trabajadores asignados, los pierdes a todos o ya no queda espacio. Una orden en cola reserva los materiales cuando un trabajador empieza a ejecutarla."
+        },
+        {
+          "es": "Las reparaciones automáticas, el trabajo en el sector y la reparación de todos los edificios dan prioridad a los edificios con menos del 30 % de salud. Los trabajadores se reparten entre los edificios en peligro e intentan llevarlos al menos al 50 %. Una nueva emergencia puede interrumpir el rescate de un edificio que ya haya superado el 30 %. Cuando pasa el peligro, terminan las reparaciones en curso. El siguiente objetivo se elige por el porcentaje de salud restante y, en caso de empate, por la distancia. El trabajo automático local se limita a su sector; una orden expresa de reparar un objeto concreto sigue siendo obligatoria."
+        },
+        {
           "es": "Con los trabajadores seleccionados, busca «Construcción» con A o Mayús+A y pulsa Intro. Puedes encontrar edificios escribiendo las primeras letras de su nombre. Intro da la orden; Escape vuelve al mapa y anuncia tu selección. La agrupación está activada al principio. Para recuperar las órdenes de cada edificio directamente bajo A/Mayús+A, abre el menú de batalla con F10 y desactiva «Agrupar órdenes de construcción». Esta preferencia personal se guarda y también se aplica a la campaña."
         },
         {

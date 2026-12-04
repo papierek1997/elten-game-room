@@ -154,7 +154,8 @@ module GameRoomRTS
       cancel_deck_cast(u)
       leave_formation(u)
       release_number(u)
-      @order_queues.delete(u.id)
+      release_construction_worker(u.order[1],u.id) if u.order&.first==:build
+      clear_order_queue(u.id)
       @imperative_orders.delete(u.id)
       forget_upgrade(u.id)
       @owned[from].delete(u.id)

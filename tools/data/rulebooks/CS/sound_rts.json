@@ -43,6 +43,12 @@
           "cs": "Vyber jednoho nebo více dělníků, budovu a volné stavební místo. Dělníci staví společně na jednom místě. Loděnice potřebuje břeh, zemní val nebo brána průchod. Při zrušení stavby dostaneš zpět vynaložené suroviny. Farma poskytuje osm jednotek zásobování, radnice jednu. Radnice také léčí živé jednotky v okolí."
         },
         {
+          "cs": "Rozkaz ke stavbě rezervuje zlato a dřevo. Pokud dělník teprve přichází, základy vzniknou až po jeho vstupu do cílového sektoru. Není-li určena konkrétní louka, vybere nejbližší volnou. U skupinového rozkazu rozhodne první příchozí dělník a ostatní mu pomáhají se stejnou stavbou. Louka vybraná Tabulátorem zůstává cílem. Jestliže před založením stavby odvoláš všechny přidělené dělníky, všechny ztratíš nebo mezitím dojde místo, rezervované suroviny se vrátí. Rozkaz čekající ve frontě rezervuje suroviny až ve chvíli, kdy ho dělník začne plnit."
+        },
+        {
+          "cs": "Automatické opravy, práce v sektoru a oprava všech budov upřednostňují budovy s méně než 30 % zdraví. Dělníci se rozdělí mezi ohrožené stavby a snaží se je opravit alespoň na 50 %. Nově vzniklé nebezpečí může přerušit záchranu budovy, která už překročila 30 %. Jakmile nebezpečí pomine, dokončí rozpracované opravy. Další cíl vybírají podle zbývajícího procenta zdraví; při shodě rozhoduje vzdálenost. Místní automatická práce zůstává v daném sektoru a výslovný rozkaz k opravě jednoho objektu má před automatikou přednost."
+        },
+        {
           "cs": "Vyber dělníky, klávesami A nebo Shift+A najdi „Stavění“ a stiskni Enter. V seznamu můžeš hledat budovy podle prvních písmen názvu. Enter vydá rozkaz, Escape se vrátí na mapu a přečte vybrané jednotky. Seskupování je ve výchozím stavu zapnuté. Chceš-li mít jednotlivé stavby znovu přímo pod A/Shift+A, otevři nabídku bitvy klávesou F10 a vypni „Seskupit stavební rozkazy“. Tato osobní volba se uloží a platí i v kampani."
         },
         {

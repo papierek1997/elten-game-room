@@ -7,13 +7,14 @@ The normal Power Games installer is built from `main`.
 
 ## Current experimental build
 
-This revision is based on Power Games 2.0.6.16, build 279. It adds per-bot
+This revision is based on Power Games 2.0.6.17, build 280. It adds per-bot
 difficulty, event channels, clearer orders/production feedback, guarded
 earthworks and shores, delivery-and-return orders, paused research/building
 upgrades, and the fleet/fire rules described below. Keep all test participants
-on the same revision; it uses private battle dialect 7, handover journal 6
-and mission format 5. Handover journals 4 and 5 retain their original bot
-strategy when replayed. Campaign commanders also retain the existing strategy.
+on the same revision; it uses private battle dialect 8, handover journal 7
+and mission format 6. Handover journals 4–6 and mission format 5 retain the
+previous construction and automatic repair rules when replayed. Journals 4
+and 5 also retain their original bot strategy.
 It is a source-branch test build, not a new official Power Games release.
 
 An online table has at most eight playing seats, humans and bots combined.
@@ -38,6 +39,22 @@ For joint playtesting, cover these paths:
   gathering, automatic repair and stance. Attack-move, patrol, focus fire,
   block and hold are offered only by offensive workers; soldiers in a mixed
   selection keep their own eligible orders.
+- Building reserves materials when the order executes. A remote foundation
+  appears only when the first assigned worker enters its sector. Automatic
+  meadow choice minimizes squared distance from that arrival point, with the
+  packed point as a deterministic tie break; an explicit plot remains binding.
+  Group and queued group orders share one project. Cancelling all assignments,
+  losing the last assigned worker or finding the site occupied refunds once.
+  A queued member retains a paid project while completing an earlier task.
+  Pending projects reserve IDs, not map objects, vision or prerequisites.
+- Automatic repairs rescue buildings below 30% health up to at least 50%,
+  sharing workers across emergencies, then finish ordinary repairs. A new
+  uncovered critical building can interrupt a rescue already above 30%.
+  Explicit single-target repair remains binding. Local automation and Work
+  here stay local; Repair all retains its own reachable-building scope.
+  Per-worker reviews are spaced by four simulation ticks, with shared site
+  candidates and stable assignments between reviews. Death, conversion,
+  retasking and boarding release assignments.
 - W/Shift+W includes one Fortifications entry with total occupied/capacity posts.
   Enter opens earthworks, walls, gates and defensive towers; individual entries
   keep their occupancy and location. The mage tower remains outside this group.

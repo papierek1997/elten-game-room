@@ -327,14 +327,18 @@ module GameRoomRTS
         end
       end
       options.concat(transport_orders(rows,place,context,obj))
-      if rows.all? { |r| World::WORKERS.include?(r[1]) } &&
-          !(flags && !flags.empty? && flags.all? { |f| f[2]==:offensive })
-        options.reject! { |op,_,_| %i[advance patrol focus_fire block hold].include?(op) }
-      end
+      filter_worker_combat_orders(options,rows,flags)
       if !rows.first[5] && !tech[:researching].key?(ids.first) && !(factory && (factory[:repeat] || factory[:training] || factory[:queued].to_i>0))
         (tech[:upgrades][rows.first[1]] || []).each { |k| options << [:upgrade,k,ids] }
       end
       options
+    end
+
+    private def filter_worker_combat_orders(options,rows,flags)
+      if rows.all? { |r| World::WORKERS.include?(r[1]) } &&
+          !(flags && !flags.empty? && flags.all? { |f| f[2]==:offensive })
+        options.reject! { |op,_,_| %i[advance patrol focus_fire block hold].include?(op) }
+      end
     end
 
     private def transport_orders(rows,place,context,obj)

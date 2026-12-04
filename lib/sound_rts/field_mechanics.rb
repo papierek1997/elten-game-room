@@ -57,7 +57,8 @@ module GameRoomRTS
     end
     def nearby_workers_job(unit)
       return if unit.aboard || @computer[unit.seat] || unit.seat>=@public_seats || @order_queues.key?(unit.id)
-      return unless !unit.order || unit.order.first==:gather && !@imperative_orders.key?(unit.id)
+      return unless !unit.order || unit.order.first==:gather && !@imperative_orders.key?(unit.id) ||
+        !@legacy_worker_rules && @automatic_repairs[unit.id]&.[](1)==:nearby
       return if unit.auto_gather==false && unit.auto_repair==false
       s=unit.sector
       jobs=(@idle_jobs||={})[[@teams[unit.seat],s]] ||= begin
@@ -65,7 +66,9 @@ module GameRoomRTS
         stores=here.reject(&:unfinished).flat_map { |u| @tree.list(u.kind,'storable_resource_types') }.uniq
         [here.select { |u| wounded?(u) },stores.filter_map { |n| i=n.to_i; i if @stock[s]&.[](i).to_i.positive? }]
       end
-      if unit.auto_repair!=false && (u=jobs[0].find { |v| wounded?(v) && v!=unit && @economies[unit.seat].affords_parts?(maintenance(v.kind).first) })
+      if !@legacy_worker_rules && nearby_repair(unit,jobs[0])
+        return
+      elsif @legacy_worker_rules && unit.auto_repair!=false && (u=jobs[0].find { |v| wounded?(v) && v!=unit && @economies[unit.seat].affords_parts?(maintenance(v.kind).first) })
         set_order(unit,[:repair,u.id])
       elsif !unit.order && unit.auto_gather!=false && !jobs[1].empty?
         i=jobs[1][(unit.id+s)%jobs[1].length]
@@ -157,7 +160,7 @@ module GameRoomRTS
           remember_confirmed_order(seat,action,arg,[id])
           successes+=1
           if flags.zero?
-            @order_queues.delete(id)
+            clear_order_queue(id)
             if mobile_transport?(u) && %i[move position].include?(action)
               set_priority(u,true)
               u.engaged_until=@tick

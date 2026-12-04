@@ -43,6 +43,12 @@
           "en": "Select one or more workers and choose a building and a free plot. They work on one site together. A shipyard needs a shore; an earthwork or gate needs a passage. Cancelling construction returns what you paid. A farm supports eight units of food; a town hall supplies one and heals nearby living troops."
         },
         {
+          "en": "A building order reserves gold and wood. If the worker is travelling, the foundation appears only after they enter the destination sector. Without a specific meadow selected, they choose the nearest free one. For a group, the first worker to arrive chooses the site and the others help with that same building. A meadow selected with Tab remains the target. Before the foundation appears, cancelling every assigned worker’s task, losing all those workers or running out of space returns the reservation. An order waiting in a queue reserves its materials only when a worker starts carrying it out."
+        },
+        {
+          "en": "Automatic repair, Work here and Repair all give priority to buildings below 30% health. Workers divide between endangered buildings and try to restore them to at least 50%. A new emergency can interrupt a rescue that has already passed 30%. Once the danger has passed, workers finish their current repairs. New targets are chosen by remaining health percentage, then distance when health is equal. Local automation stays within its sector; an explicit order to repair one object remains binding."
+        },
+        {
           "en": "With workers selected, use A or Shift+A to find Building and press Enter. The list starts each entry with the building name and supports typing its first letters. Enter gives the order; Escape returns to the map and reads your selection. Buildings are grouped by default. In the battle menu, F10 → Group building orders lets you restore the individual building orders under A/Shift+A. This preference is saved for you and also applies in the campaign."
         },
         {
