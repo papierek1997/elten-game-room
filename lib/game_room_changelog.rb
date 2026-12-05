@@ -943,6 +943,16 @@ module GameRoomChangelog
         "You no longer have to press Enter again when the table refreshes as you make a move. In Cash Auction, if another player raises the bid before yours is accepted, the game tells you why your bid did not go through.",
         "When you resume a team game or replace a player, people and bots keep their places on the same teams."
       ].freeze
+    ).freeze,
+    Entry.new(
+      version: "2.0.6.19",
+      build: 282,
+      changes: [
+        "When ducks meet on a square, everyone there who is not frozen joins the challenge. Frozen ducks cannot be moved. If several players tie for first, they share the feathers from those who scored less.",
+        "In Guess the number, fewer guesses break a tie between exact answers. In Sound pairs, the winner takes a feather for each pair they found. If time runs out in Sort the sounds, the closest arrangement wins.",
+        "Duck challenges now accept the numeric keypad. Simon speeds up with each tune, and the quacks in Count the ducks come closer together, still at even intervals.",
+        "You can still read the turn and send chat messages while other ducks are playing a challenge and the table refreshes."
+      ].freeze
     ).freeze
   ].freeze
 

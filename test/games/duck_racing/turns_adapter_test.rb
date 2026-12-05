@@ -65,6 +65,7 @@ case_filter = Regexp.new(ENV.fetch('DUCK_TURNS_CASE')) if ENV.key?('DUCK_TURNS_C
         history: history, viewer: other, random_variant: 0)
       expected_cues = [expected.last].compact
       expected_cues << 'draw' if history.any? { |entry| entry.kind == :challenge_hand }
+      expected_cues << 'duck_frozen' if history.any? { |entry| entry.kind == :frozen }
       assert_equal(expected_cues.uniq, cues, "#{kind}: opponent did not receive normal action audio")
       assert_equal(DuckGameAdapterTest.semantic(after), DuckGameAdapterTest.semantic(h.replay))
       if after.state[:round]

@@ -8,6 +8,7 @@ class DuckSoundOrderSharedTest
   def run
     settlement_and_order
     timeout_and_bot
+    partial_at_timeout
     native_keys_and_audio
     report('Duck sound ordering: shared first winner, partial progress, caps, native keys and final swap audio')
   end
@@ -60,7 +61,7 @@ class DuckSoundOrderSharedTest
     assert(@program.events[0][:frequency] < @program.events[1][:frequency])
     assert_equal([], @program.managed)
     balances = {0 => 1, 1 => 1, 2 => 0}
-    settled = GameRoomDuckRacing::Settlement.sound_order(balances: balances, winner: 0, misplaced: {0 => 0, 1 => 8, 2 => 3})
+    settled = GameRoomDuckRacing::Settlement.sound_order(balances: balances, winner: 0, attempted: [0], misplaced: {0 => 0, 1 => 8, 2 => 3})
     assert_equal({0 => 2, 1 => 0, 2 => 0}, settled.balances)
   ensure
     close
@@ -97,6 +98,26 @@ class DuckSoundOrderSharedTest
     close
   end
 
+  def partial_at_timeout
+    setup_client('sound_order', players: %w[Alice Bob Carol], participants: [0, 1, 2])
+    start = ENGINE::ORDER_PREPARATION_MS
+    state = @replay.state
+    players = state[:round][:engine][:model][:private][:players]
+    players[0][:arrangement] = [2, 1, 4, 3, 5, 6, 7, 8]
+    players[1][:arrangement] = [2, 1, 3, 4, 5, 6, 7, 8]
+    players[2][:arrangement] = [2, 1, 3, 4, 5, 6, 7, 8]
+    apply_swap(0, 1, 2, at: start + 500) # Six correct; no one has finished.
+    apply_swap(1, 3, 4, at: start + 600) # Four correct; Carol only listened.
+    deadline = 145_000 + start
+    assert(GameRoomDuckRacing::Session.apply(state, {'action'=>'advance', 'challenge'=>1, 'revision'=>state[:revision]}, seat: 0, moderator: true, now_ms: deadline, resources: resources))
+    result = state.fetch(:last_resolution)
+    assert_equal(0, result[:settlement].winner)
+    assert_equal([2, 5], result[:settlement].transfers.map(&:amount))
+    assert_equal([true, true, false], result[:results].values.map { |r| r[:swapped] })
+  ensure
+    close
+  end
+
   def native_keys_and_audio
     @real_controls = true
     setup_client('sound_order')
@@ -115,13 +136,13 @@ class DuckSoundOrderSharedTest
       driver.frame(@form, events, characters: characters)
       @client.tick
     }
-    frame.call(driver.tap(0x31))
+    frame.call(driver.tap(0x61))
     frame.call
     assert_equal(nil, request, 'A local preview incurred a durable write')
     assert_equal(1, @program.events.length)
     frame.call(driver.tap(0x32, modifiers: [0x10]), '@')
     assert_equal(nil, request)
-    frame.call(driver.tap(0x38, modifiers: [0x10]), '*')
+    frame.call(driver.tap(0x68, modifiers: [0x10]), '*')
     assert_equal([2, 8], request['input'].values_at('value', 'other'))
     assert_equal(1, @client.instance_variable_get(:@inputs).length)
     frame.call(driver.tap(0x0D))

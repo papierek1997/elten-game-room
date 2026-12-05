@@ -18,7 +18,7 @@ module GameRoomDuckRacing
       end
 
       valid = scores.select { |seat, score| eligible.include?(seat) && (ceiling.nil? || score <= ceiling) }
-      winner = unique_best(valid, higher: true, teams: teams)
+      winner = best_finish(valid, balances, higher: true)
       penalties = ceiling ? scores.transform_values { |score| [score - ceiling, 0].max } : {}
       settle(balances, winner, teams: teams, penalties: penalties, draw: winner.nil? && valid.length > 1) do |loser|
         amount = (scores.fetch(Array(winner).first) - scores.fetch(loser)).abs
@@ -34,7 +34,7 @@ module GameRoomDuckRacing
       end
       validate_eligible!(balances, eligible)
       valid = percentages.select { |seat, _| eligible.include?(seat) }
-      winner = unique_best(valid, higher: true, teams: teams)
+      winner = best_finish(valid, balances, higher: true)
       settle(balances, winner, teams: teams, draw: winner.nil? && valid.length > 1) { |loser| ((percentages.fetch(Array(winner).first) - percentages.fetch(loser)).to_r / 10).ceil }
     end
 
@@ -47,19 +47,24 @@ module GameRoomDuckRacing
       settle(balances, winner, teams: teams, draw: draw) { |_loser| amount }
     end
 
-    # Only the best distances matter, including when nobody guessed exactly.
-    # The target's digit count selects the scale; equal distances are a draw.
-    def guess_number(balances:, target:, distances:, eligible: balances.keys, teams: nil)
+    def guess_rank(distance, attempts)
+      [distance, distance.zero? ? attempts : 0]
+    end
+
+    def guess_number(balances:, target:, distances:, attempts:, eligible: balances.keys, teams: nil)
       unless target.is_a?(Integer) && target.between?(1, 999)
         raise ArgumentError, 'Invalid guessing target'
       end
       validate_scores!(balances, distances) { |distance| distance.nil? || distance.is_a?(Integer) && distance.between?(0, 998) }
+      validate_scores!(balances, attempts) { |count| count.is_a?(Integer) && count.between?(0, 10) }
       validate_eligible!(balances, eligible)
       valid = distances.select { |seat, distance| eligible.include?(seat) && !distance.nil? }
-      winner = unique_best(valid, higher: false, teams: teams)
+      ranks = valid.to_h { |seat, distance| [seat, guess_rank(distance, attempts.fetch(seat))] }
+      winner = best_finish(ranks, balances, higher: false)
       settle(balances, winner, teams: teams, draw: winner.nil? && valid.length > 1) do |loser|
         distance = eligible.include?(loser) ? distances.fetch(loser) : nil
         next 5 if distance.nil?
+        next 1 if distance.zero?
 
         advantage = distance - distances.fetch(Array(winner).first)
         amount = if target < 10
@@ -79,10 +84,25 @@ module GameRoomDuckRacing
       Result.new(nil, updated.freeze, [].freeze, {}.freeze, grants.freeze, :quiz)
     end
 
-    def sound_order(balances:, winner:, misplaced:, teams: nil)
+    def sound_memory(balances:, scores:, eligible:, teams: nil)
+      validate_scores!(balances, scores) { |score| score.is_a?(Integer) && score.between?(0, 5) }
+      validate_eligible!(balances, eligible)
+      valid = scores.slice(*eligible)
+      winner = best_finish(valid, balances, higher: true)
+      settle(balances, winner, teams: teams, draw: winner.nil? && valid.size > 1) { valid.values.max }
+    end
+
+    def sound_order(balances:, winner:, misplaced:, attempted:, teams: nil)
       validate_scores!(balances, misplaced) { |count| count.is_a?(Integer) && count.between?(0, 8) }
       raise ArgumentError, 'Invalid sound-order winner' unless winner.nil? || balances.key?(winner) && misplaced[winner].zero?
-      settle(balances, winner, teams: teams) { |loser| [misplaced.fetch(loser), 5].min }
+      validate_eligible!(balances, attempted)
+      return settle(balances, winner, teams: teams) { |loser| [misplaced.fetch(loser), 5].min } if winner
+
+      valid = misplaced.slice(*attempted)
+      winner = best_finish(valid, balances, higher: false)
+      settle(balances, winner, teams: teams, draw: winner.nil? && valid.size > 1) do |loser|
+        [valid.fetch(loser, 8) - valid.values.min, 5].min
+      end
     end
 
     def validate_balances!(balances)
@@ -108,26 +128,28 @@ module GameRoomDuckRacing
     end
     private_class_method :validate_scores!
 
-    def unique_best(scores, higher:, teams:)
+    def best_finish(scores, balances, higher:)
       return nil if scores.empty?
 
       best = higher ? scores.values.max : scores.values.min
-      winners = scores.select { |_seat, score| score == best }.keys
+      winners = balances.each_key.select { |seat| scores[seat] == best }
       return winners.first if winners.length == 1
-      winners.sort.freeze if teams && winners.map { |seat| teams.fetch(seat) }.uniq.one?
+      winners.freeze if winners.size < balances.size
     end
-    private_class_method :unique_best
+    private_class_method :best_finish
 
     def settle(balances, winner, penalties: {}, draw: false, teams: nil)
       updated = balances.dup
       transfers = []
       if winner
-        recipients = Array(winner)
+        leaders = Array(winner)
         offset = 0
         balances.each_key do |loser|
-          next if loser == recipients.first || (teams && teams.fetch(loser) == teams.fetch(recipients.first))
+          next if leaders.include?(loser)
+          recipients = teams ? leaders.reject { |seat| teams.fetch(seat) == teams.fetch(loser) } : leaders
+          next if recipients.empty?
 
-          amount = [yield(loser), updated.fetch(loser)].min
+          amount = yield(loser).clamp(0, updated.fetch(loser))
           next if amount.zero?
 
           updated[loser] -= amount

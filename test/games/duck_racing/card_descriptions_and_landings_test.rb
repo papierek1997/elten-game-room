@@ -124,12 +124,12 @@ assert_equal('Bob moves back 15 squares.', history[4].text)
 assert_equal('Bob lands on square 6. South bank.', history[5].text)
 
 # The duck arriving last initiates the encounter; the first entry in the
-# participant array is its opponent, not the initiator.
+# announcement names all the opponents on the square.
 state = state_at.call([2, 1, 2])
 roll_one.call(state, 1)
-assert_equal([2, 1], state[:challenge][:participants])
+assert_equal([0, 2, 1], state[:challenge][:participants])
 text = render.call(state).find { |entry| entry.kind == :challenge }.text
-assert_equal("Bob starts a challenge with Carol.\nDice duel.", text)
+assert_equal("Bob starts a challenge with Alice, Carol.\nDice duel.", text)
 
 %w[challenge super_challenge curiosity].each do |card|
   state = state_at.call([2, 8, 16])

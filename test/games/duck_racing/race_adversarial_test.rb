@@ -180,7 +180,7 @@ module DuckRaceAdversarial
         targets = [:self, :square].include?(type.target) ? [seat] : state[:racers].keys
         targets.each do |target|
           next if type.target == :opponent && target == seat
-          next if type.id == "challenge" && state[:racers][target][:frozen_turns] > 0
+          next if state[:racers][target][:frozen_turns] > 0 && (type.id == "challenge" || (type.effects.any? && (type.effects.map(&:first) - [:move, :random_move]).empty?))
           choices << {kind: :play, card: card.id, target: target}
         end
       end
@@ -314,10 +314,10 @@ a.check("a moved destination cancels old trap/encounter but resolves the new tra
   a.invariant(state)
 end
 
-a.check("latest arrival pairing is A-B / B-C / C-D regardless of past winners") do
+a.check("each arrival plays everyone already on the square, irrespective of past winners") do
   [[3, 0, 1], [0, 1, 2]].each do |winners|
     state = a.state(count: 4, positions: [1, 31, 61, 2], feathers: 100)
-    [[3, 0], [0, 1], [1, 2]].each_with_index do |pair, index|
+    [[3, 0], [3, 0, 1], [3, 0, 1, 2]].each_with_index do |pair, index|
       a.roll(state)
       a.assert_equal(pair, state[:challenge][:participants])
       a.settle(state, winner: winners[index], amount: 1)
@@ -327,12 +327,12 @@ a.check("latest arrival pairing is A-B / B-C / C-D regardless of past winners") 
   end
 end
 
-a.check("freeze ignores ordinary skip and uses the most recent nonfrozen occupant") do
+a.check("encounters exclude frozen ducks but include every other occupant, even during an ordinary skip") do
   state = a.state(count: 4, positions: [1, 2, 32, 62])
   state[:racers][2][:skip_turns] = 3
   state[:racers][3][:frozen_turns] = 4
   a.roll(state)
-  a.assert_equal([2, 0], state[:challenge][:participants])
+  a.assert_equal([1, 2, 0], state[:challenge][:participants])
   a.settle(state)
   a.assert_equal(4, state[:racers][3][:frozen_turns])
 end
@@ -362,8 +362,8 @@ a.check("losing a question at zero freezes before the remaining trap chain; canc
     else
       a.settle(state, answers: {0 => false, 1 => false})
     end
-    a.assert_equal(0, state[:racers][0][:progress])
-    a.assert_equal(1, state[:racers][0][:feathers])
+    a.assert_equal(cancel ? 0 : 6, state[:racers][0][:progress])
+    a.assert_equal(cancel ? 1 : 0, state[:racers][0][:feathers])
     a.assert_equal(cancel ? 0 : 1, state[:racers][0][:frozen_turns],
       "A later start-square reward must not undo freezing after a lost challenge")
     a.assert_equal(0, state[:turn])
@@ -485,14 +485,14 @@ a.check("independent difference and fixed-stake oracles, including busts, ties a
     ceiling = [nil, 21, 25].fetch(index % 3)
     eligible = scores.select { |_seat, score| ceiling.nil? || score <= ceiling }
     leaders = eligible.select { |_seat, score| score == eligible.values.max }.keys
-    winner = leaders.one? ? leaders.first : nil
+    winner = leaders.one? ? leaders.first : (leaders if !leaders.empty? && leaders.size < count)
     expected = balances.dup
+    recipients = leaders.cycle
     if winner
-      expected.each_key do |loser|
-        next if loser == winner
-        transfer = [(scores[winner] - scores[loser]).abs, balances[loser]].min
+      (balances.keys - leaders).each do |loser|
+        transfer = [(eligible.values.max - scores[loser]).abs, balances[loser]].min
         expected[loser] -= transfer
-        expected[winner] += transfer
+        transfer.times { expected[recipients.next] += 1 }
       end
     end
     expected.each_key { |seat| expected[seat] = [expected[seat] - [scores[seat] - ceiling, 0].max, 0].max } if ceiling

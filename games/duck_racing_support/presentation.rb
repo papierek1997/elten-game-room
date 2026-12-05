@@ -216,12 +216,14 @@ module GameRoomGames
 
     def custom_game_shortcuts(replay, viewer)
       return [] unless replay.state[:race] && !Logic::Session.unverified_quiz?(replay.state)
-      if (round = replay.state[:round]) && Logic::ChallengeEngine::REALTIME.include?(round[:challenge][:kind])
+      seat = player_index(replay.players, viewer)
+      round = replay.state[:round]
+      native_point = round && Logic::ChallengeEngine::REALTIME.include?(round[:challenge][:kind])
+      if native_point && round[:challenge][:participants].include?(seat)
         # The native point adapter supplies its own controls, never the race
         # Space binding that would conflict with a serve or a ball defence.
         return realtime_shortcuts(replay, viewer)
       end
-      seat = player_index(replay.players, viewer)
       keys = [announcement_shortcut(key: "t", label: _("read the turn or challenge"), message: turn_text(replay)),
         announcement_shortcut(key: "s", label: _("read the race standings"), message: standings_text(replay)),
         browse_shortcut(key: "v", label: _("browse the track"), prompt: _("Peaceful Pond"),
@@ -232,6 +234,10 @@ module GameRoomGames
       if round && (view = local_client&.local_view).is_a?(Hash) && view[:type] == round[:challenge][:kind]
         keys << announcement_shortcut(key: "p", label: _("repeat the task"),
           message: Logic::ChallengePresentation.reminder(view[:type], view))
+      end
+      if native_point
+        native = realtime_shortcuts(replay, viewer)
+        return native + keys.reject { |key| native.any? { |existing| existing.key == key.key && existing.modifiers == key.modifiers } }
       end
       return keys if round
       if legal_actions(replay, viewer).any? { |action| action.dig("input", "kind") == "roll" }
@@ -632,19 +638,8 @@ module GameRoomGames
           end
         when :trap then _("%{player} lands on %{card}, left by %{other}.") % {player: name.call(args[0]), card: card_name(args[1]), other: name.call(args[2])}
         when :challenge
-          if args[1] == 'quiz' && [:square_question, :question_card].include?(args[4])
-            kind = :quiz_question
-            _("Question for everyone.")
-          else
-            initiator = args[3]
-            others = args[2].reject { |seat| seat == initiator }.map(&name)
-            announcement = if initiator.nil?
-              _("Challenge for %{players}.") % {players: others.join(', ')}
-            else
-              _("%{player} starts a challenge with %{others}.") % {player: name.call(initiator), others: others.join(', ')}
-            end
-            announcement + "\n" + challenge_name(args[1]) + '.'
-          end
+          kind = :quiz_question if args[1] == 'quiz' && [:square_question, :question_card].include?(args[4])
+          kind == :quiz_question ? _("Question for everyone.") : challenge_announcement(args, name)
         when :challenge_details then challenge_details_text(args[0], args[1], args[2], players)
         when :challenge_result then settlement_text(args[1], players)
         when :challenge_cancelled then _("Challenge cancelled. Feathers unchanged.")
@@ -660,6 +655,17 @@ module GameRoomGames
             actor: players.fetch(args[0]), text: square_scenery(args[1].square))
         end
       end
+    end
+
+    def challenge_announcement(args, name)
+      initiator = args[3]
+      others = args[2].reject { |seat| seat == initiator }.map(&name)
+      announcement = if initiator.nil?
+        _("Challenge for %{players}.") % {players: others.join(', ')}
+      else
+        _("%{player} starts a challenge with %{others}.") % {player: name.call(initiator), others: others.join(', ')}
+      end
+      announcement + "\n" + challenge_name(args[1]) + '.'
     end
 
     def challenge_turn_notice(kind, args, player)
@@ -700,8 +706,10 @@ module GameRoomGames
     end
 
     def challenge_details_text(kind, results, answer, players)
-      return '' if %w[copy_number dice_duel blackjack risky_dice sound_order audio_ball axel_pong].include?(kind)
+      return '' if %w[copy_number dice_duel blackjack risky_dice audio_ball axel_pong].include?(kind)
 
+      return '' if kind == 'sound_order' && (results.values.any? { |r| r[:correct] } || results.values.none? { |r| r[:swapped] })
+      exact_tie = kind == 'guess_number' && results.values.count { |r| r.dig(:best, :distance) == 0 } > 1
       parts = []
       parts << _("Correct answer: %{answer}.") % {answer: GameRoomContent.utf8(answer.to_s)} unless answer.nil?
       return parts.join("\n") if kind == 'quiz' || Logic::ChallengeEngine::FIRST_ANSWER.include?(kind)
@@ -712,7 +720,12 @@ module GameRoomGames
         when "rock_paper_scissors"
           {"rock" => _("Rock"), "paper" => _("Paper"), "scissors" => _("Scissors")}.fetch(result[:choice], _("No answer"))
         when "guess_number"
-          result[:best] ? result[:best][:value].to_s : _("No answer")
+          if exact_tie && result.dig(:best, :distance) == 0
+            _("%{answer} (attempt %{attempt})") % {answer: result[:best][:value], attempt: result.fetch(:attempts)}
+          else
+            result[:best] ? result[:best][:value].to_s : _("No answer")
+          end
+        when "sound_order" then result[:swapped] ? "#{8 - result.fetch(:misplaced)}/8" : _("No answer")
         when "rhythm", "hit_duck"
           _("%{accuracy}%% accuracy") % {accuracy: result[:score].to_f.round(1)}
         when "simon" then n_("%{count} sound", "%{count} sounds", result[:score]) % {count: result[:score]}

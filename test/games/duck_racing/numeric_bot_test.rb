@@ -68,6 +68,8 @@ engine::TYPES.each_key do |type|
       end
       paid = adapter.settlement(type, balances: balances, results: verified, target: state[:answer])
       expected_winner = engine::ANSWER_TYPES.include?(type) ? first_correct : outcome[:winner]
+      tied = outcome[:tied]
+      expected_winner ||= tied if !engine::ANSWER_TYPES.include?(type) && tied.size > 1 && tied.size < balances.size
       assert_equal(expected_winner, paid.winner)
       assert(paid.transfers.all? { |transfer| transfer.amount == 4 }, 'First-answer stake changed') if engine::ANSWER_TYPES.include?(type)
       assert(paid.transfers.all? { |transfer| transfer.amount <= 10 }, 'Ball transfer exceeded its cap') if type == 'numbered_balls'

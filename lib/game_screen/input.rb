@@ -201,7 +201,7 @@ class GameScreen
           next pending.reject_action unless pending.safe_shortcut?(shortcut) ||
             (pending.admits_move? && [:action, :surface].include?(shortcut.kind))
         else
-          next if wait.action && !(input_waits_for_refresh?(wait) && [:action, :surface].include?(shortcut.kind))
+          next if wait.action && !(input_waits_for_refresh?(wait) && [:action, :surface, :announcement, :browse, :grid_preview].include?(shortcut.kind))
         end
         next if event_presentation_busy? && ![:announcement, :browse, :grid_preview, :surface].include?(shortcut.kind)
         next if @session["__frozen"] && ![:announcement, :browse, :grid_preview, :surface].include?(shortcut.kind)
@@ -436,7 +436,7 @@ class GameScreen
 
         remember_position.call
         submission = GameRoomChatCommands.interpret(@chat_text, surface)
-        next if wait.action && !pending && !(submission.kind == :movement && input_waits_for_refresh?(wait))
+        next if wait.action && !pending && !([:movement, :chat].include?(submission.kind) && input_waits_for_refresh?(wait))
         if submission.kind == :empty
           alert(_("Type a chat message first."))
         elsif submission.kind == :error
@@ -446,7 +446,7 @@ class GameScreen
           alert(_("Chat is not available."))
         elsif submission.kind == :chat
           queued = queue_chat_submission(chat, submission.text, session_id: layout.session_id)
-          if queued && pending == nil
+          if queued && pending == nil && !wait.action
             wait.action = :chat
             form.resume
           end

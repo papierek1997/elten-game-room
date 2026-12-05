@@ -65,7 +65,7 @@ end
   8.times do |completed|
     notes = AUDIO.stimulus(sequential, seat: seat)[:events]
     assert_equal(completed + 1, notes.length)
-    assert_equal(Array.new(completed, 500 - completed * 10),
+    assert_equal(Array.new(completed, [500 - completed * 40, 300].max),
       notes.each_cons(2).map { |first, second| second[:offset_ms] - first[:offset_ms] },
       "The other player's longer prefix sped up this player")
     time = audio_simon_level(sequential, seat, time)

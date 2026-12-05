@@ -31,10 +31,10 @@
           "es": "Se suman las vueltas completas de los dos patos. En una carrera a tres vueltas gana la primera pareja que complete seis en total: da igual si cada pato da tres o si uno da cuatro y el otro dos. Retroceder más allá de la salida resta una vuelta. Si una carta tuya hace que tu compañero cruce la meta, ganáis en ese momento."
         },
         {
-          "es": "Caer en la casilla de tu compañero no inicia un duelo. Si hay varios patos, te enfrentas al último rival en llegar que no esté congelado. No puedes usar contra tu compañero una carta destinada a un rival. Tampoco activas sus trampas que roban plumas; las demás trampas funcionan como siempre."
+          "es": "Coincidir solo con tu pareja no inicia ningún desafío. Si también hay un rival en la casilla, participan todos los patos que no estén congelados. Las cartas destinadas a un rival no se pueden usar contra tu pareja. Las trampas que roban plumas no afectan a la pareja de quien las dejó; las demás sí."
         },
         {
-          "es": "En un superdesafío participan todos los patos que no estén congelados, siempre que haya al menos dos parejas representadas. Los compañeros nunca se quitan plumas entre sí. Si los dos empatan en el primer puesto, se reparten las plumas ganadas. Si empatan jugadores de parejas distintas, nadie paga. En las preguntas de una casilla o una carta, cada jugador que acierta sigue recibiendo cuatro plumas de la banca."
+          "es": "En un superdesafío participan todos los patos que no estén congelados, siempre que haya al menos dos parejas representadas. Los compañeros no se quitan plumas entre sí. Por acertar una pregunta de una casilla o una carta, cada jugador recibe cuatro plumas de la banca."
         },
         {
           "es": "Pulsa S para consultar la clasificación por parejas y las vueltas de cada pato. Con C consultas tu propio pato."
@@ -80,7 +80,7 @@
           "es": "Al detenerte, actúa primero la casilla, después la carta y, por último, el encuentro con otro pato. Si la casilla o la carta te desplaza de nuevo, los siguientes efectos se resuelven en el nuevo lugar."
         },
         {
-          "es": "Encontrarte con otro pato inicia un duelo al azar. Si hay varios, te enfrentas al último que haya llegado y no esté congelado. Podéis estar en vueltas distintas."
+          "es": "Si coinciden varios patos en una casilla, todos los que no estén congelados juegan un único desafío adecuado al número de participantes. Pueden encontrarse aunque estén en vueltas distintas. Las cartas no pueden mover a un pato congelado."
         },
         {
           "es": "Retroceder puede llevarte a una vuelta anterior, como máximo hasta el inicio de la carrera. Por ejemplo, un paso atrás desde la casilla 1 de la segunda vuelta te deja en la 30 de la primera."
@@ -158,7 +158,7 @@
           "es": "En las pruebas de rapidez, espera a que termine la cuenta atrás para responder. P repite las instrucciones y también funciona mientras escribes un número."
         },
         {
-          "es": "El ganador recibe plumas de cada perdedor según las reglas del desafío. Si hay empate en el primer puesto, nadie paga. Si debes entregar más plumas de las que tienes, entregas todas las que te quedan."
+          "es": "Cada perdedor paga una sola vez, sin entregar más plumas de las que tiene. Si hay empate en el primer puesto, los ganadores se reparten las plumas. Si empatan todos, nadie paga."
         }
       ]
     },
@@ -249,7 +249,7 @@
           "es": "Adivina un número del 1 al 999. Sabrás cuántas cifras tiene. Escribe tus propuestas y recibirás una pista después de cada una: el número buscado es mayor o menor. Tienes diez intentos y dos minutos."
         },
         {
-          "es": "Cuenta tu respuesta más cercana. Gana quien más se acerque al número; si dos jugadores quedan igual de cerca, el reto termina en empate."
+          "es": "Cuenta tu respuesta más cercana. Si varias personas aciertan el número exacto, gana quien haya necesitado menos intentos. Quien acierte en más intentos entrega una pluma. Si nadie acierta, las respuestas a la misma distancia empatan sin importar los intentos."
         },
         {
           "es": "El ganador recibe hasta cinco plumas de cada rival, según cuánto más se haya acercado. Por ejemplo, si se busca el 47, las respuestas 46 y 35 dan una ventaja de 11."
@@ -365,7 +365,7 @@
           "es": "Para intercambiar dos notas, pulsa Shift con la cifra de la primera posición y después Shift con la de la segunda. Oirás ambas notas después del cambio."
         },
         {
-          "es": "Tienes 45 segundos. Gana quien complete primero la escala. Cada rival le entrega una pluma por nota mal colocada, hasta cinco. Si nadie termina, no hay ganador."
+          "es": "El primero en completar la escala recibe de cada rival una pluma por cada nota que aún tenga fuera de sitio, hasta cinco. Si nadie termina en 45 segundos, gana quien tenga más notas en su sitio. Recibe una pluma por cada nota de ventaja, hasta cinco. Para ganar hay que haber intercambiado al menos dos notas."
         }
       ]
     },
@@ -399,7 +399,7 @@
           "es": "Por turnos, destapáis dos posiciones pulsando sus cifras. Escucha también las elecciones del rival y recuerda dónde está cada sonido. Una pareja desaparece y da un punto; si los sonidos no coinciden, vuelven a ocultarse."
         },
         {
-          "es": "Tienes 15 segundos por turno. El desafío termina al descubrir todas las parejas o después de 90 segundos. El ganador recibe tantas plumas como parejas de ventaja tenga."
+          "es": "Tienes 15 segundos por turno. El desafío termina al encontrar los cinco pares o al cabo de 90 segundos. El ganador recibe una pluma por cada par que haya encontrado: una victoria por 3 a 2 vale tres plumas."
         }
       ]
     },

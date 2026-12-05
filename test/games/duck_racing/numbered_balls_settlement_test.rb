@@ -23,10 +23,15 @@ assert_equal(nil, excluded.winner)
 assert_equal([], excluded.transfers)
 
 # The cap belongs to balls, not all difference-based challenges.
-%w[simon dice_duel sound_memory].each do |kind|
+%w[simon dice_duel].each do |kind|
   outcome = ENGINE.settlement(kind, balances: {0 => 30, 1 => 30},
     results: {0 => {score: 25}, 1 => {score: 3}})
   assert_equal([22], outcome.transfers.map(&:amount), "The balls cap leaked into #{kind}")
+end
+
+[[3, 2], [4, 1], [1, 0], [5, 0]].each do |won, lost|
+  result = ENGINE.settlement('sound_memory', balances: {0 => 10, 1 => 10}, results: {0 => {score: won}, 1 => {score: lost}})
+  assert_equal([won], result.transfers.map(&:amount))
 end
 
 # A complete, naturally dealt challenge through action_for and replay. Find

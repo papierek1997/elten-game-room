@@ -33,7 +33,7 @@ end
   end
 end
 
-check.call('guess number: two minutes and equal distance is a draw regardless of attempts or time') do
+check.call('guess number: two minutes and fewest guesses wins an exact tie, not the earliest clock') do
   model = LOGIC::NumericChallenges.start('guess_number', seats: [0, 1], seed: 7, now_ms: 0)
   assert_equal(120_000, model[:deadline_ms])
   answer = model[:answer]
@@ -41,9 +41,11 @@ check.call('guess number: two minutes and equal distance is a draw regardless of
   assert(LOGIC::NumericChallenges.submit(model, seat: 0, action: {kind: :answer, value: wrong, press_id: 1}, now_ms: 20))
   assert(LOGIC::NumericChallenges.submit(model, seat: 0, action: {kind: :answer, value: answer, press_id: 2}, now_ms: 30))
   assert(LOGIC::NumericChallenges.submit(model, seat: 1, action: {kind: :answer, value: answer, press_id: 1}, now_ms: 119_999))
-  assert_equal(nil, model[:outcome][:winner])
+  assert_equal(1, model[:outcome][:winner])
   results_by_seat = model[:players].transform_values { |p| {best: p[:best], attempts: p[:attempts].length} }
-  assert_equal(nil, LOGIC::ChallengeEngine.settlement('guess_number', balances: {0 => 10, 1 => 10}, results: results_by_seat, target: answer).winner)
+  result = LOGIC::ChallengeEngine.settlement('guess_number', balances: {0 => 10, 1 => 10}, results: results_by_seat, target: answer)
+  assert_equal(1, result.winner)
+  assert_equal({0 => 9, 1 => 11}, result.balances)
 end
 
 check.call('numbered balls: one minute each, public values and next turn') do

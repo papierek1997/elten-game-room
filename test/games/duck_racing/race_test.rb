@@ -153,13 +153,13 @@ s[:racers][1][:feathers] = 0
 assert(f.play(s, "golden_sleep", target: 1))
 assert_equal([6, 2, 0], s[:racers][1].values_at(:feathers, :skip_turns, :frozen_turns))
 
-# Encounter across laps: latest eligible occupant, ignoring frozen ducks.
+# Encounter across laps: all eligible occupants, ignoring frozen ducks.
 s = f.state(count: 4, positions: [30, 31, 1, 1])
 s[:racers][3][:frozen_turns] = 2
 s[:random] = DuckRaceRandom.new(0, 0, 34)
 assert(GameRoomDuckRacing::Race.new(s).apply(seat: 0, revision: 0, action: {kind: :roll}))
 assert_equal(:challenge, s[:phase])
-assert_equal([2, 0], s[:challenge][:participants])
+assert_equal([1, 2, 0], s[:challenge][:participants])
 assert_equal(21, s[:racers][0][:feathers], "square reward must precede encounter")
 challenge_id = s[:challenge][:id]
 assert(f.settle(s, winner: 2, amount: 100))
@@ -209,4 +209,21 @@ assert_equal(Marshal.dump(s), Marshal.dump(restored))
 assert(GameRoomDuckRacing::Race.new(s).apply(seat: 0, revision: s[:revision], action: {kind: :roll}))
 assert(GameRoomDuckRacing::Race.new(restored).apply(seat: 0, revision: restored[:revision], action: {kind: :roll}))
 assert_equal(Marshal.dump(s), Marshal.dump(restored))
+# Pure movements are rejected before paying or discarding; mixed cards keep only nonmovement effects.
+%w[helix withdrawal guided_missile home_made_bomb].each do |kind|
+  state = DuckRaceFixture.state(positions: [3, 10, 20])
+  state[:racers][1][:frozen_turns] = 2
+  card = DuckRaceFixture.card(state, kind)
+  snapshot = Marshal.dump(state)
+  accepted = GameRoomDuckRacing::Race.new(state).apply(seat: 0, revision: state[:revision], action: {kind: :play, card: card.id, target: 1})
+  assert_equal(false, accepted, kind)
+  assert_equal(snapshot, Marshal.dump(state), kind)
+end
+state = DuckRaceFixture.state(positions: [3, 10, 20])
+state[:racers][1][:frozen_turns] = 2
+assert(DuckRaceFixture.play(state, 'paid_service', target: 1))
+assert_equal(10, state[:racers][1][:progress])
+assert(state[:notices].any? { |notice| notice.first == :stole_feathers })
+assert(state[:notices].none? { |notice| notice.first == :moved })
+
 puts "PASS Duck Racing turn reducer, 37 cards, movement, freeze, encounters, effects, settlement and restoration"

@@ -88,7 +88,7 @@ count_case('256 seeds: one tempo per attempt, identical peers and deterministic 
     assert_equal(0, cues.first[:offset_ms])
     gaps = cues.each_cons(2).map { |a, b| b[:offset_ms] - a[:offset_ms] }
     assert_equal(1, gaps.uniq.length, "Seed #{seed} changes tempo inside one count attempt")
-    assert(gaps.first.between?(400, 900))
+    assert(gaps.first.between?(400, 550))
     intervals << gaps.first
     assert(cues.all? { |cue| cue[:sound] == :quack && cue[:duration_ms] == 400 })
     assert(cues.all? { |cue| cue[:duration_ms] >= @count_duration })
@@ -99,7 +99,7 @@ count_case('256 seeds: one tempo per attempt, identical peers and deterministic 
     assert_equal(0, MODEL.stimulus(state, seat: 1)[:events].first[:offset_ms])
   end
   assert(intervals.uniq.length > 1, 'Different attempts never change the tempo')
-  @count_edge_seeds = [400, 900].to_h do |interval|
+  @count_edge_seeds = [400, 550].to_h do |interval|
     seed = (0...10_000).find do |candidate|
       MODEL.stimulus(count_state(seed: candidate), seat: 0)[:events][1][:offset_ms] == interval
     end
