@@ -16457,6 +16457,10 @@ msgstr ""
 msgid "Duck Racing is a race for two to eight players. Move your duck around Peaceful Pond, use cards to help yourself or hinder your opponents, and win feathers in challenges. The first duck to complete the required number of laps wins."
 msgstr ""
 
+#: lib/game_room_changelog.rb:942
+msgid "Duck Racing now has a pairs mode for four, six or eight players. Each duck keeps its own cards and feathers, but both partners' completed laps count towards the finish."
+msgstr "W Wyścigach kaczek można teraz grać w parach w cztery, sześć lub osiem osób. Każda kaczka ma własne karty i pióra, ale do zwycięstwa liczą się pełne okrążenia obojga partnerów."
+
 #: lib/game_room_changelog.rb:466
 msgid "Duck Racing now names the players still being waited for when confirming readiness or finishing a challenge."
 msgstr "W Wyścigach kaczek komunikaty oczekiwania podają teraz, którzy gracze nie potwierdzili jeszcze gotowości lub nie ukończyli wyzwania."
@@ -43130,6 +43134,10 @@ msgstr "Przy podnoszeniu własnej oferty dopłacasz tylko różnicę. Jeśli zao
 msgid "When you raise your own offer, pay only the difference. For example, after offering 100, raising to 250 costs another 150. You may commit at most your remaining balance plus what you have already paid in bids this round."
 msgstr ""
 
+#: lib/game_room_changelog.rb:944
+msgid "When you resume a team game or replace a player, people and bots keep their places on the same teams."
+msgstr "Po wznowieniu gry drużynowej lub zastąpieniu gracza ludzie i boty zachowują miejsca w swoich drużynach."
+
 #: games/generated/rulebooks/yahtzee.rb:12
 msgid "When you stop rolling, choose a category from the scoring list. The list tells you how many points the current dice would give there. A category whose requirement you did not meet is usually worth zero, but you may still sacrifice it to save a more useful row for later."
 msgstr "Kiedy kończysz rzucanie, wybierz kategorię z listy punktacji. Przy każdej usłyszysz, ile dadzą w niej obecne kości. Kategoria, której warunku nie spełniasz, zwykle daje zero. Mimo to możesz ją poświęcić, żeby zachować przydatniejszy wiersz na później."
@@ -44512,6 +44520,10 @@ msgstr "Nie musisz zwracać wszystkich pożyczonych kart, lecz każda niewyłoż
 #: lib/quiz_contributions/controller.rb:104
 msgid "You need to add at least one category before adding questions."
 msgstr "Najpierw musisz dodać przynajmniej jedną kategorię."
+
+#: lib/game_room_changelog.rb:943
+msgid "You no longer have to press Enter again when the table refreshes as you make a move. In Cash Auction, if another player raises the bid before yours is accepted, the game tells you why your bid did not go through."
+msgstr "Jeśli stół odświeży się w chwili wykonywania ruchu, nie musisz ponownie naciskać Entera. W Awanturze o kasę usłyszysz, dlaczego oferta nie została przyjęta, jeśli ktoś w międzyczasie przebił Twoją stawkę."
 
 #: lib/tournaments/public_text.rb:32
 msgid "You organize this tournament"
