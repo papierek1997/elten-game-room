@@ -125,7 +125,7 @@ module GameRoomDuckRacing
         excluded.each { |seat| results[seat] = ChallengeEngine.missing_result(@challenge[:kind]) }
         target = ChallengeEngine.solution(@challenge, resources: @resources) if @challenge[:kind] == 'guess_number'
         settlement = ChallengeEngine.settlement(@challenge[:kind], balances: @balances,
-          results: results, excluded: excluded, target: target)
+          results: results, excluded: excluded, target: target, teams: @challenge[:teams])
         TraceVerifier::Resolution.new(results.freeze, settlement)
       end
     end
@@ -209,7 +209,7 @@ module GameRoomDuckRacing
       # claimed result or trace. It is used only after private verification.
       target = ChallengeEngine.solution(@challenge, resources: @resources) if @challenge[:kind] == 'guess_number'
       settlement = ChallengeEngine.settlement(@challenge[:kind], balances: @balances,
-        results: results, excluded: forfeits, target: target)
+        results: results, excluded: forfeits, target: target, teams: @challenge[:teams])
       Resolution.new(results.freeze, settlement)
     end
 

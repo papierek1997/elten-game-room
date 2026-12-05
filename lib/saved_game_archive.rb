@@ -2,6 +2,7 @@ require "json"
 require "digest"
 require "securerandom"
 require_relative "game_participants"
+require_relative "game_teams"
 require_relative "live_session_store"
 require_relative "game_session_clock"
 require_relative "hidden_submissions"
@@ -160,9 +161,11 @@ class GameRoomSavedGameArchive
       clock_offset: now.to_i - row["game_time"].to_i, game_time: row["game_time"].to_i,
       game_started_at: row.fetch('game_started_at') { GameRoomSessionClock.archived_origin(row['events'], row['game_time']) }
     }
+    options = GameRoomTeams.remap_option_players(row['options']) { |name| mapping.fetch(name.downcase, name) }
+    restored[:team_options] = options unless options == row['options']
     restored[:statistics] = GameRoomStatistics::Identity.copy(row['statistics']) if row.key?('statistics')
     replay = game.replay({ '__players' => restored[:players], '__initial_players' => restored[:initial_players],
-      '__seat_changes' => restored[:seat_changes], 'options' => row['options'] },
+      '__seat_changes' => restored[:seat_changes], 'options' => options },
       restored[:events].map { |event| GameRoomSessionClock.archived_event(event) }, ReplayRepository.new)
     raise ArgumentError, "Incompatible saved game seats" unless replay.accepted_events.length == row["events"].length
     if row.key?("private_data")

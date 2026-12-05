@@ -49,7 +49,7 @@ class GameRepository
     @start_session_mutex.synchronize do
       existing = session_for_table(table, force: true)
       next existing if existing != nil
-      @transport.start_game(table: table, game: game, players: players, options: options, actor: Session.name,
+      @transport.start_game(table: table, game: game, players: players, options: restore.fetch(:team_options, options), actor: Session.name,
         restore: restore, requested_session_id: restore[:requested_session_id])
     end
   end

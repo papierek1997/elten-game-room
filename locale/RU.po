@@ -39,7 +39,7 @@ msgstr "$: отложить один выбранный кубик с четвё
 msgid "%: keep one selected die showing 5."
 msgstr "%: отложить один выбранный кубик с пятёркой."
 
-#: games/duck_racing_support/presentation.rb:682
+#: games/duck_racing_support/presentation.rb:717
 msgid "%{accuracy}%% accuracy"
 msgstr "Точность: %{accuracy}%%"
 
@@ -317,7 +317,7 @@ msgstr "%{cell}; выбрано"
 msgid "%{challenger} challenges the +4 played by %{source}. %{outcome} %{payment}"
 msgstr "%{challenger} оспаривает карту «+4» игрока %{source}. %{outcome} %{payment}"
 
-#: games/duck_racing_support/presentation.rb:404
+#: games/duck_racing_support/presentation.rb:430
 msgid "%{challenge}: %{players}."
 msgstr "%{challenge}: %{players}."
 
@@ -442,7 +442,7 @@ msgstr[0] "%{count} минута"
 msgstr[1] "%{count} минуты"
 msgstr[2] "%{count} минут"
 
-#: games/duck_racing_support/presentation.rb:684
+#: games/duck_racing_support/presentation.rb:719
 msgid "%{count} pair"
 msgid_plural "%{count} pairs"
 msgstr[0] "%{count} пара"
@@ -491,7 +491,7 @@ msgstr[0] "%{count} камень"
 msgstr[1] "%{count} камня"
 msgstr[2] "%{count} камней"
 
-#: games/duck_racing_support/challenge_presentation.rb:309 games/duck_racing_support/presentation.rb:683
+#: games/duck_racing_support/challenge_presentation.rb:309 games/duck_racing_support/presentation.rb:718
 msgid "%{count} sound"
 msgid_plural "%{count} sounds"
 msgstr[0] "%{count} звук"
@@ -580,7 +580,7 @@ msgstr "%{field}: промах."
 msgid "%{field}: the selected day is not available in this month. Choose the day again."
 msgstr "%{field}: выбранного дня нет в этом месяце. Выберите другой день."
 
-#: games/base.rb:715 games/duck_racing_support/presentation.rb:633 games/duck_racing_support/presentation.rb:638 lib/axel_pong/score_text.rb:14 lib/sports_rankings/screen.rb:223
+#: games/base.rb:715 games/duck_racing_support/presentation.rb:668 games/duck_racing_support/presentation.rb:673 lib/axel_pong/score_text.rb:14 lib/sports_rankings/screen.rb:223
 msgid "%{first} and %{second}"
 msgstr "%{first} и %{second}"
 
@@ -729,7 +729,7 @@ msgstr "%{label} после %{boards} из %{total} сдач: %{scores}."
 msgid "%{label}, column %{column} of %{columns}"
 msgstr "%{label}, столбец %{column} из %{columns}"
 
-#: games/duck_racing.rb:171
+#: games/duck_racing.rb:174
 msgid "%{laps} lap"
 msgid_plural "%{laps} laps"
 msgstr[0] "%{laps} круг"
@@ -943,6 +943,22 @@ msgstr "%{owner}, %{count}/%{maximum}, %{status}"
 msgid "%{pairs} pairs removed; %{tiles} tiles remaining."
 msgstr "Убрано пар: %{pairs}; осталось костей: %{tiles}."
 
+#: games/duck_racing_support/presentation.rb:604
+msgid "%{pair} have one lap left."
+msgstr "%{pair}: остался один круг."
+
+#: games/duck_racing_support/presentation.rb:735
+msgid "%{pair} win the challenge."
+msgstr "В испытании побеждают %{pair}."
+
+#: games/duck_racing_support/presentation.rb:410 games/duck_racing_support/presentation.rb:612
+msgid "%{pair} win the race."
+msgstr "В гонке побеждают %{pair}."
+
+#: games/duck_racing_support/presentation.rb:398
+msgid "%{pair}: %{done} of %{goal} laps."
+msgstr "%{pair}: пройдено кругов: %{done} из %{goal}."
+
 msgid "%{pawn}: %{position}"
 msgstr "%{pawn}: %{position}"
 
@@ -982,7 +998,7 @@ msgstr "%{place}. %{player}; очки: %{points}; сыграно: %{played}"
 msgid "%{place}. %{player}; tournament points: %{points}"
 msgstr "%{place}. %{player}; турнирные очки: %{points}"
 
-#: games/duck_racing_support/presentation.rb:718
+#: games/duck_racing_support/presentation.rb:757
 msgid "%{players} each receive %{count} feather."
 msgid_plural "%{players} each receive %{count} feathers."
 msgstr[0] "%{players} получают по %{count} перу."
@@ -1149,7 +1165,7 @@ msgstr "%{player} снимает шашку с пункта %{point}."
 msgid "%{player} becomes the table master."
 msgstr "%{player} становится хозяином стола."
 
-#: games/duck_racing_support/presentation.rb:576
+#: games/duck_racing_support/presentation.rb:606
 msgid "%{player} begins the final lap."
 msgstr "%{player} начинает последний круг."
 
@@ -1524,11 +1540,11 @@ msgstr "%{player} не использует карту Церкви."
 msgid "%{player} doubles the bet and draws %{card}. Total: %{total}."
 msgstr "%{player} удваивает ставку и берёт карту: %{card}. Сумма: %{total}."
 
-#: games/blackjack.rb:533 games/duck_racing_support/presentation.rb:641
+#: games/blackjack.rb:533 games/duck_racing_support/presentation.rb:676
 msgid "%{player} draws %{card}. Total: %{total}."
 msgstr "%{player} берёт карту %{card}. Сумма: %{total}."
 
-#: games/duck_racing_support/presentation.rb:581
+#: games/duck_racing_support/presentation.rb:616
 msgid "%{player} draws %{count} card."
 msgid_plural "%{player} draws %{count} cards."
 msgstr[0] "%{player} берёт %{count} карту."
@@ -1635,7 +1651,7 @@ msgstr "%{player} обменивает %{card} на джокера в комби
 msgid "%{player} exchanges %{count} tiles."
 msgstr "%{player} обменивает фишки: %{count}."
 
-#: games/duck_racing_support/presentation.rb:584
+#: games/duck_racing_support/presentation.rb:619
 msgid "%{player} exchanges hands with %{other}."
 msgstr "%{player} обменивается всеми картами с игроком %{other}."
 
@@ -1690,7 +1706,7 @@ msgstr "%{player} ставит всё и повышает ставку до %{am
 msgid "%{player} goes all-in for %{amount} and wins the auction."
 msgstr "%{player} идёт ва-банк со ставкой %{amount} и выигрывает торги."
 
-#: games/duck_racing_support/presentation.rb:643
+#: games/duck_racing_support/presentation.rb:678
 msgid "%{player} goes over 21."
 msgstr "%{player} набирает больше 21."
 
@@ -1812,11 +1828,11 @@ msgstr "%{player} выбывает из-за технического пораж
 msgid "%{player} is eliminated."
 msgstr "%{player} выбывает."
 
-#: games/duck_racing_support/presentation.rb:492
+#: games/duck_racing_support/presentation.rb:518
 msgid "%{player} is frozen and skips this turn."
 msgstr "%{player} замёрз и пропускает ход."
 
-#: games/duck_racing_support/presentation.rb:589
+#: games/duck_racing_support/presentation.rb:624
 msgid "%{player} is frozen for %{count} turn."
 msgid_plural "%{player} is frozen for %{count} turns."
 msgstr[0] "%{player} замерзает на %{count} ход."
@@ -1919,7 +1935,7 @@ msgstr "%{player} оставляет комбинацию: %{hand}."
 msgid "%{player} kept %{dice} for %{score} points; turn total %{total}."
 msgstr "%{player} отложил %{dice} на %{score} очков; за ход: %{total}."
 
-#: games/duck_racing_support/presentation.rb:598
+#: games/duck_racing_support/presentation.rb:633
 msgid "%{player} lands on %{card}, left by %{other}."
 msgstr "%{player} попадает на карту «%{card}». Её оставил игрок %{other}."
 
@@ -1931,7 +1947,7 @@ msgstr "%{player} останавливается на клетке %{name}."
 msgid "%{player} lands on %{square}."
 msgstr "%{player} попадает на поле %{square}."
 
-#: games/duck_racing_support/presentation.rb:657
+#: games/duck_racing_support/presentation.rb:692
 msgid "%{player} lands on square %{square}. %{name}."
 msgstr "%{player} останавливается на клетке %{square}. %{name}."
 
@@ -1942,7 +1958,7 @@ msgstr "%{player} добавляет %{card} к комбинации %{number}."
 msgid "%{player} lays off %{card}."
 msgstr "%{player} уволяет %{card}."
 
-#: games/duck_racing_support/presentation.rb:565
+#: games/duck_racing_support/presentation.rb:591
 msgid "%{player} leaves %{card} on square %{square} (%{name})."
 msgstr "%{player} оставляет карту %{card} на клетке %{square} (%{name})."
 
@@ -1977,7 +1993,7 @@ msgstr ""
 msgid "%{player} lets their partner choose."
 msgstr "%{player} передаёт выбор партнёру."
 
-#: games/duck_racing_support/presentation.rb:580
+#: games/duck_racing_support/presentation.rb:615
 msgid "%{player} loses %{count} feather."
 msgid_plural "%{player} loses %{count} feathers."
 msgstr[0] "%{player} теряет %{count} перо."
@@ -1988,7 +2004,7 @@ msgstr[2] "%{player} теряет %{count} перьев."
 msgid "%{player} loses %{count} feathers."
 msgstr "%{player} теряет перья: %{count}."
 
-#: games/duck_racing_support/presentation.rb:712
+#: games/duck_racing_support/presentation.rb:751
 msgid "%{player} loses %{count} penalty feather."
 msgid_plural "%{player} loses %{count} penalty feathers."
 msgstr[0] "%{player} теряет %{count} перо в качестве штрафа."
@@ -2089,14 +2105,14 @@ msgstr "%{player} переместил фишку %{pawn} с %{from} на %{to}.
 msgid "%{player} moves a checker from point %{from} to point %{to}."
 msgstr "%{player} передвигает шашку с пункта %{from} на пункт %{to}."
 
-#: games/duck_racing_support/presentation.rb:571
+#: games/duck_racing_support/presentation.rb:597
 msgid "%{player} moves back %{count} square."
 msgid_plural "%{player} moves back %{count} squares."
 msgstr[0] "%{player} отступает на %{count} клетку."
 msgstr[1] "%{player} отступает на %{count} клетки."
 msgstr[2] "%{player} отступает на %{count} клеток."
 
-#: games/duck_racing_support/presentation.rb:570
+#: games/duck_racing_support/presentation.rb:596
 msgid "%{player} moves forward %{count} square."
 msgid_plural "%{player} moves forward %{count} squares."
 msgstr[0] "%{player} продвигается на %{count} клетку вперёд."
@@ -2315,7 +2331,7 @@ msgstr "%{player} сыграл восьмёрку и сможет обменят
 msgid "%{player} played out of turn. The opponents score."
 msgstr "%{player} сыграл вне очереди. Очко соперникам."
 
-#: games/duck_racing_support/presentation.rb:563
+#: games/duck_racing_support/presentation.rb:589
 msgid "%{player} plays %{card} on %{target}."
 msgstr "%{player} применяет «%{card}» к %{target}."
 
@@ -2323,7 +2339,7 @@ msgstr "%{player} применяет «%{card}» к %{target}."
 msgid "%{player} plays %{card}."
 msgstr "%{player} разыгрывает %{card}."
 
-#: games/duck_racing_support/presentation.rb:561
+#: games/duck_racing_support/presentation.rb:587
 msgctxt "duck_racing"
 msgid "%{player} plays %{card}."
 msgstr "%{player} разыгрывает «%{card}»."
@@ -2432,7 +2448,7 @@ msgctxt "cat_head_tail"
 msgid "%{player} reached the score limit. Finish the current round of turns."
 msgstr "%{player} достиг предела очков. Остальные игроки завершают текущий круг ходов."
 
-#: games/duck_racing_support/presentation.rb:655
+#: games/duck_racing_support/presentation.rb:690
 msgid "%{player} reaches the finish."
 msgstr "%{player} достигает финиша."
 
@@ -2466,11 +2482,11 @@ msgstr "%{player} получает %{amount} из банка."
 msgid "%{player} receives %{amount} from the pot; all other players folded."
 msgstr "%{player} получает %{amount} из банка; все остальные игроки спасовали."
 
-#: games/duck_racing_support/presentation.rb:648
+#: games/duck_racing_support/presentation.rb:683
 msgid "%{player} receives %{cards}. Total: %{total}."
 msgstr "%{player} получает: %{cards}. Сумма: %{total}."
 
-#: games/duck_racing_support/presentation.rb:579 games/duck_racing_support/presentation.rb:716
+#: games/duck_racing_support/presentation.rb:614 games/duck_racing_support/presentation.rb:755
 msgid "%{player} receives %{count} feather."
 msgid_plural "%{player} receives %{count} feathers."
 msgstr[0] "%{player} получает %{count} перо."
@@ -2522,7 +2538,7 @@ msgstr "%{player} отклонил предложение игрока %{propose
 msgid "%{player} rejected the trade."
 msgstr "%{player} отклонил обмен."
 
-#: games/duck_racing_support/presentation.rb:577
+#: games/duck_racing_support/presentation.rb:608
 msgid "%{player} remains at the start."
 msgstr "%{player} остаётся на старте."
 
@@ -2589,7 +2605,7 @@ msgstr "%{player} восстанавливает позицию перед по�
 msgid "%{player} resumes play."
 msgstr "%{player} возобновляет игру."
 
-#: games/duck_racing_support/presentation.rb:592
+#: games/duck_racing_support/presentation.rb:627
 msgid "%{player} returns to the ordinary six-sided die."
 msgstr "%{player} снова использует обычный шестигранный кубик."
 
@@ -2711,11 +2727,11 @@ msgstr "%{player} выбрасывает %{dice}: %{hand}."
 msgid "%{player} rolls %{die}."
 msgstr "%{player}: выпало %{die}."
 
-#: games/duck_racing_support/presentation.rb:555 games/duck_racing_support/presentation.rb:634
+#: games/duck_racing_support/presentation.rb:581 games/duck_racing_support/presentation.rb:669
 msgid "%{player} rolls %{number}."
 msgstr "%{player}: выпало %{number}."
 
-#: games/duck_racing_support/presentation.rb:634
+#: games/duck_racing_support/presentation.rb:669
 msgid "%{player} rolls %{number}. Total: %{total}."
 msgstr "%{player}: выпало %{number}. Сумма: %{total}."
 
@@ -2829,7 +2845,7 @@ msgstr "%{player} стреляет по клетке %{field}."
 msgid "%{player} sits out this deal."
 msgstr "%{player} пропускает эту раздачу."
 
-#: games/duck_racing_support/presentation.rb:492
+#: games/duck_racing_support/presentation.rb:518
 msgid "%{player} skips this turn."
 msgstr "%{player} пропускает ход."
 
@@ -2849,7 +2865,7 @@ msgstr "%{player} разделяет пару. Первая рука: %{first} �
 msgid "%{player} stands at %{total}."
 msgstr "%{player} останавливается на %{total}."
 
-#: games/duck_racing_support/presentation.rb:609
+#: games/duck_racing_support/presentation.rb:644
 msgid "%{player} starts a challenge with %{others}."
 msgstr "%{player} начинает испытание с %{others}."
 
@@ -2869,7 +2885,7 @@ msgstr "%{player} всё ещё должен %{amount} получателю %{re
 msgid "%{player} stood on %{total}."
 msgstr "%{player} остановился на %{total}."
 
-#: games/duck_racing_support/presentation.rb:646
+#: games/duck_racing_support/presentation.rb:681
 msgid "%{player} stops at %{total}."
 msgstr "%{player} останавливается на %{total}."
 
@@ -2885,7 +2901,7 @@ msgstr "%{player} расписал раздачу при контракте %{co
 msgid "%{player} surrenders."
 msgstr "%{player} сдаётся."
 
-#: games/duck_racing_support/presentation.rb:639
+#: games/duck_racing_support/presentation.rb:674
 msgid "%{player} takes %{balls}."
 msgstr "%{player} берёт %{balls}."
 
@@ -2907,7 +2923,7 @@ msgstr[0] "%{player} берёт %{count} карту из сброса."
 msgstr[1] "%{player} берёт %{count} карты из сброса."
 msgstr[2] "%{player} берёт %{count} карт из сброса."
 
-#: games/duck_racing_support/presentation.rb:582 games/duck_racing_support/presentation.rb:709
+#: games/duck_racing_support/presentation.rb:617 games/duck_racing_support/presentation.rb:748
 msgid "%{player} takes %{count} feather from %{other}."
 msgid_plural "%{player} takes %{count} feathers from %{other}."
 msgstr[0] "%{player} забирает у игрока %{other} %{count} перо."
@@ -2918,7 +2934,7 @@ msgstr[2] "%{player} забирает у игрока %{other} %{count} перь
 msgid "%{player} takes %{count} feathers from %{other}."
 msgstr "%{player} забирает перья у игрока %{other}: %{count}."
 
-#: games/duck_racing_support/presentation.rb:583
+#: games/duck_racing_support/presentation.rb:618
 msgid "%{player} takes a card from %{other}."
 msgstr "%{player} забирает карту у игрока %{other}."
 
@@ -2934,7 +2950,7 @@ msgstr "%{player} забирает оставшиеся %{seeds}."
 msgid "%{player} takes the trick."
 msgstr "%{player} берёт взятку."
 
-#: games/duck_racing_support/presentation.rb:588
+#: games/duck_racing_support/presentation.rb:623
 msgid "%{player} thaws and receives %{count} feather."
 msgid_plural "%{player} thaws and receives %{count} feathers."
 msgstr[0] "%{player} размораживается и получает %{count} перо."
@@ -3009,14 +3025,14 @@ msgstr "%{player} перебрал 21."
 msgid "%{player} will deal the cards."
 msgstr "Карты раздаст %{player}."
 
-#: games/duck_racing_support/presentation.rb:594
+#: games/duck_racing_support/presentation.rb:629
 msgid "%{player} will roll from 1 to %{sides} for the next %{count} race roll."
 msgid_plural "%{player} will roll from 1 to %{sides} for the next %{count} race rolls."
 msgstr[0] "%{player} в следующий %{count} бросок в гонке будет использовать кубик с результатами от 1 до %{sides}."
 msgstr[1] "%{player} в следующие %{count} броска в гонке будет использовать кубик с результатами от 1 до %{sides}."
 msgstr[2] "%{player} в следующие %{count} бросков в гонке будет использовать кубик с результатами от 1 до %{sides}."
 
-#: games/duck_racing_support/presentation.rb:586
+#: games/duck_racing_support/presentation.rb:621
 msgid "%{player} will skip %{count} turn."
 msgid_plural "%{player} will skip %{count} turns."
 msgstr[0] "%{player} пропустит %{count} ход."
@@ -3124,7 +3140,7 @@ msgstr[0] "%{player} выигрывает партию за %{points} очко."
 msgstr[1] "%{player} выигрывает партию за %{points} очка."
 msgstr[2] "%{player} выигрывает партию за %{points} очков."
 
-#: games/duck_racing_support/presentation.rb:699
+#: games/duck_racing_support/presentation.rb:737
 msgid "%{player} wins."
 msgstr "Побеждает %{player}."
 
@@ -3229,7 +3245,7 @@ msgstr "Поезд игрока %{player} закрыт."
 msgid "%{player}'s train opens; turn passed."
 msgstr "Поезд игрока %{player} открыт; ход передан."
 
-#: games/duck_racing_support/challenge_presentation.rb:98 games/duck_racing_support/presentation.rb:339 games/duck_racing_support/presentation.rb:401 games/duck_racing_support/presentation.rb:410 games/duck_racing_support/presentation.rb:650
+#: games/duck_racing_support/challenge_presentation.rb:98 games/duck_racing_support/presentation.rb:339 games/duck_racing_support/presentation.rb:427 games/duck_racing_support/presentation.rb:436 games/duck_racing_support/presentation.rb:685
 msgid "%{player}'s turn."
 msgstr "Ходит %{player}."
 
@@ -3494,7 +3510,7 @@ msgstr "%{player}: %{position}."
 msgid "%{player}: %{result}"
 msgstr "%{player}: %{result}"
 
-#: games/duck_racing_support/challenge_presentation.rb:105 games/duck_racing_support/presentation.rb:486 games/duck_racing_support/presentation.rb:687
+#: games/duck_racing_support/challenge_presentation.rb:105 games/duck_racing_support/presentation.rb:512 games/duck_racing_support/presentation.rb:722
 msgid "%{player}: %{result}."
 msgstr "%{player}: %{result}."
 
@@ -3568,6 +3584,10 @@ msgstr "%{player}: наличные %{cash}, состояние %{value}"
 msgid "%{player}: cash %{cash}, value %{value}"
 msgstr "%{player}: наличные %{cash}, стоимость %{value}"
 
+#: games/duck_racing_support/presentation.rb:378
+msgid "%{player}: completed laps: %{lap}, square %{square} (%{name}), feathers: %{feathers}, cards: %{cards}."
+msgstr "%{player}: завершено кругов: %{lap}. Клетка %{square}: %{name}. Перья: %{feathers}. Карты: %{cards}."
+
 #: games/mahjong_support/information_shortcuts.rb:122 games/mahjong_support/table_presentation.rb:184
 msgid "%{player}: double riichi"
 msgstr "%{player}: двойное риичи"
@@ -3592,7 +3612,7 @@ msgstr "%{player}: игровые очки: %{points}."
 msgid "%{player}: invalid words: %{words}. Penalty: %{points}."
 msgstr "%{player}: слова вне словаря: %{words}. Штраф: %{points}."
 
-#: games/duck_racing_support/presentation.rb:376
+#: games/duck_racing_support/presentation.rb:381
 msgid "%{player}: lap %{lap} of %{laps}, square %{square} (%{name}), feathers: %{feathers}, cards: %{cards}."
 msgstr "%{player}: круг %{lap} из %{laps}, клетка %{square} (%{name}), перья: %{feathers}, карты: %{cards}."
 
@@ -4373,7 +4393,7 @@ msgstr "- 10 фань — Малые четыре ветра: три панга 
 msgid "- 10–19 squares ahead: miss two turns."
 msgstr "- Отрыв 10–19 клеток: пропустите два хода."
 
-#: games/generated/rulebooks/duck_racing.rb:36
+#: games/generated/rulebooks/duck_racing.rb:42
 msgid "- 10–19 squares ahead: two turns."
 msgstr "- Отрыв 10–19 клеток: два хода."
 
@@ -4417,7 +4437,7 @@ msgstr "- 20 очков в трефах или бубнах;"
 msgid "- 20–29 squares ahead: miss three turns."
 msgstr "- Отрыв 20–29 клеток: пропустите три хода."
 
-#: games/generated/rulebooks/duck_racing.rb:37
+#: games/generated/rulebooks/duck_racing.rb:43
 msgid "- 20–29 squares ahead: three turns."
 msgstr "- Отрыв 20–29 клеток: три хода."
 
@@ -4545,7 +4565,7 @@ msgstr "- Разрешить обмен всех пяти карт, сняв о�
 msgid "- Alt+S: Read progress."
 msgstr "- Alt+S: Озвучить прогресс."
 
-#: games/generated/rulebooks/duck_racing.rb:55
+#: games/generated/rulebooks/duck_racing.rb:61
 msgid "- An ace is worth eleven unless that would take you over 21, in which case it is worth one. Its value then stays fixed."
 msgstr "- Туз стоит одиннадцать очков, если это не приводит к превышению 21; иначе он стоит одно очко. После этого его значение не меняется."
 
@@ -4565,7 +4585,7 @@ msgstr "- Стрелки и Enter: сыграть карту или выбрат
 msgid "- Arrow keys and Enter: select and play a card."
 msgstr "- Стрелки и Enter: выбрать и сыграть карту."
 
-#: games/generated/rulebooks/duck_racing.rb:38
+#: games/generated/rulebooks/duck_racing.rb:44
 msgid "- At least 30 squares ahead: four turns."
 msgstr "- Отрыв не меньше 30 клеток: четыре хода."
 
@@ -4581,7 +4601,7 @@ msgstr "- Байман: 8–10 хан, соответственно 16000 или
 msgid "- Bidding and making 6, a small slam, earns a bonus of 500, or 750 if vulnerable. Bidding and making 7, a grand slam, earns 1000, or 1500 if vulnerable."
 msgstr "- За назначенный и выполненный малый шлем, контракт на уровне 6, даётся 500 очков без уязвимости или 750 при уязвимости. Большой шлем на уровне 7 приносит соответственно 1000 или 1500."
 
-#: games/generated/rulebooks/duck_racing.rb:17
+#: games/generated/rulebooks/duck_racing.rb:23
 msgid "- C checks your position, feathers and active effects."
 msgstr "- C сообщает положение, число перьев и действующие эффекты."
 
@@ -4593,15 +4613,15 @@ msgstr "- C: положение, число перьев и действующи
 msgid "- Cards can also exchange two players' entire hands, pass everyone's hand to the next player, or steal one random card. Read a card's description before choosing an opponent."
 msgstr "- Карты также могут обменивать целиком руки двух игроков, передавать руки всех игроков следующему по кругу или красть одну случайную карту. Перед выбором соперника прочитайте описание карты."
 
-#: games/generated/rulebooks/duck_racing.rb:53
+#: games/generated/rulebooks/duck_racing.rb:59
 msgid "- Cards from 2 to 10 are worth their numbers."
 msgstr "- Карты от 2 до 10 стоят по номиналу."
 
-#: games/generated/rulebooks/duck_racing.rb:28
+#: games/generated/rulebooks/duck_racing.rb:34
 msgid "- Cards left on a square wait for the next duck to land there, then disappear after taking effect. Your own duck can trigger them too. Feather-stealing cards are the exception: they leave their owner alone and keep waiting. Each square holds one card."
 msgstr "- Карта, оставленная на клетке, ждёт следующую попавшую туда утку, действует на неё и исчезает. Она может подействовать и на вашу утку. Исключение — карты кражи перьев: владельца они не трогают и продолжают ждать. На клетке помещается одна карта."
 
-#: games/generated/rulebooks/duck_racing.rb:27
+#: games/generated/rulebooks/duck_racing.rb:33
 msgid "- Cards played on a duck act immediately. They can move it, give or take feathers, make it miss turns or change its die."
 msgstr "- Карты, сыгранные на утку, действуют сразу. Они могут переместить её, дать или отнять перья, заставить пропустить ходы или изменить её кубик."
 
@@ -4613,7 +4633,7 @@ msgstr "- Карты, сыгранные на утку, действуют ср�
 msgid "- Carom: 284 by 142 cm, with no pockets."
 msgstr "- Карамболь — 284 на 142 см, без луз."
 
-#: games/generated/rulebooks/duck_racing.rb:30
+#: games/generated/rulebooks/duck_racing.rb:36
 msgid "- Challenge starts a duel with a chosen opponent. Super challenge involves all unfrozen ducks. Curiosity asks everyone a quiz question."
 msgstr "- «Испытание» начинает дуэль с выбранным соперником. «Супериспытание» включает всех незамороженных уток. «Любопытство» задаёт всем вопрос викторины."
 
@@ -4621,7 +4641,7 @@ msgstr "- «Испытание» начинает дуэль с выбранны
 msgid "- Challenge starts a duel with your chosen opponent. Super challenge involves every unfrozen duck. Curiosity asks everyone a quiz question, including frozen ducks."
 msgstr "- «Испытание» начинает дуэль с выбранным соперником. «Супериспытание» включает всех незамороженных уток. «Любопытство» задаёт вопрос викторины всем, включая замёрзших."
 
-#: games/generated/rulebooks/duck_racing.rb:133
+#: games/generated/rulebooks/duck_racing.rb:139
 msgid "- Challenges: tick the ones you want to include. All are enabled by default. Keep at least one for duels and one for groups."
 msgstr "- Испытания: отметьте те, которые хотите включить. По умолчанию включены все. Оставьте хотя бы одно для дуэлей и одно для групп."
 
@@ -4677,7 +4697,7 @@ msgstr "- Ctrl+S: Сохранить и закрыть стол."
 msgid "- Ctrl+Shift+;: Read the rest of the sentence (Free Typing)."
 msgstr "- Ctrl+Shift+;: Прочитать остаток предложения (Свободная печать)."
 
-#: games/generated/rulebooks/duck_racing.rb:121
+#: games/generated/rulebooks/duck_racing.rb:127
 msgid "- D or Left arrow: the second type."
 msgstr "- D или стрелка влево: второй тип."
 
@@ -4919,7 +4939,7 @@ msgstr "- Escape: Покинуть стол."
 msgid "- Escoba: your played card and the cards it captures must total 15. An eight, for example, can capture a seven or a three and a four."
 msgstr "- Escoba: сыгранная карта и забираемые ею карты должны в сумме давать 15. Например, восьмёркой можно забрать семёрку или тройку и четвёрку."
 
-#: games/generated/rulebooks/duck_racing.rb:107
+#: games/generated/rulebooks/duck_racing.rb:113
 msgid "- Exact hit: 100%."
 msgstr "- Точное попадание: 100%."
 
@@ -5051,7 +5071,7 @@ msgstr "- Иццу: чоу 123, 456 и 789 одной масти. Закрыта
 msgid "- Jacks or better: you need at least a pair of jacks to make the first bet before the draw. Once someone opens, others may call or raise with weaker hands. If everyone checks, play moves to the draw. The requirement no longer applies after the exchange."
 msgstr "- Валеты или старше — для первой ставки до обмена нужна как минимум пара валетов. Когда кто-то откроет торги, остальные могут уравнивать или повышать с более слабыми картами. Если все скажут чек, начинается обмен. После обмена это требование уже не действует."
 
-#: games/generated/rulebooks/duck_racing.rb:54
+#: games/generated/rulebooks/duck_racing.rb:60
 msgid "- Jacks, queens and kings are worth ten."
 msgstr "- Валеты, дамы и короли стоят по десять очков."
 
@@ -5067,7 +5087,7 @@ msgstr "- Конг простых костей: открытый — 8 фу, з�
 msgid "- Kong of terminals or honors: exposed 16 fu, concealed 32 fu."
 msgstr "- Конг терминальных или благородных костей: открытый — 16 фу, закрытый — 32 фу."
 
-#: games/generated/rulebooks/duck_racing.rb:132
+#: games/generated/rulebooks/duck_racing.rb:138
 msgid "- Laps: one to ten, with three as the default."
 msgstr "- Число кругов: от одного до десяти, по умолчанию три."
 
@@ -5455,11 +5475,11 @@ msgstr "- Пара, две пары разных значений, тройка 
 msgid "- One pair: two cards of the same rank, such as two queens."
 msgstr "- Пара — две карты одного достоинства, например две дамы."
 
-#: games/generated/rulebooks/duck_racing.rb:108
+#: games/generated/rulebooks/duck_racing.rb:114
 msgid "- One position away: 75%."
 msgstr "- Отклонение на одну позицию: 75%."
 
-#: games/generated/rulebooks/duck_racing.rb:68
+#: games/generated/rulebooks/duck_racing.rb:74
 msgid "- One-digit target: an advantage of 1 costs one feather; 2–3 costs two; 4 costs three; 5–6 costs four; 7 or more costs five."
 msgstr "- Однозначная цель: преимущество в 1 стоит одного пера; в 2–3 — двух; в 4 — трёх; в 5–6 — четырёх; в 7 и больше — пяти."
 
@@ -5471,11 +5491,11 @@ msgstr "- В строках от единиц до шестёрок учитыв
 msgid "- Order the sounds: the fastest correct arrangement wins. Each whole or partial second of difference costs one feather, up to five paid to the winner. If you do not finish correctly, you pay five feathers. If nobody finishes correctly or the best times tie, no feathers change hands."
 msgstr "- «Порядок звуков»: побеждает самый быстрый правильный порядок. Каждая полная или неполная секунда отставания стоит одного пера, но победителю отдают не больше пяти. Не справившийся правильно отдаёт пять перьев. Если никто не справился или лучшее время совпало, перья не передаются."
 
-#: games/generated/rulebooks/duck_racing.rb:29
+#: games/generated/rulebooks/duck_racing.rb:35
 msgid "- Other cards let you take cards from opponents or exchange whole hands."
 msgstr "- Другие карты позволяют брать карты у соперников или обменивать руки целиком."
 
-#: games/generated/rulebooks/duck_racing.rb:111
+#: games/generated/rulebooks/duck_racing.rb:117
 msgid "- Other shots: zero."
 msgstr "- Остальные выстрелы: ноль."
 
@@ -5535,7 +5555,7 @@ msgstr "- Панг терминальных или благородных кос
 msgid "- Pung: three identical tiles. Kong: four identical tiles, counted as one set. A pair contains two identical tiles."
 msgstr "- Панг — три одинаковые кости. Конг — четыре одинаковые кости, считающиеся одним набором. Пара состоит из двух одинаковых костей."
 
-#: games/generated/rulebooks/duck_racing.rb:134
+#: games/generated/rulebooks/duck_racing.rb:140
 msgid "- Questions: choose the language and question sets. The general set is selected by default. Each selected set has an equal chance of being drawn, for all questions in the race."
 msgstr "- Вопросы: выберите язык и наборы вопросов. По умолчанию выбран общий набор. Для каждого вопроса гонки все выбранные наборы имеют равные шансы."
 
@@ -5603,11 +5623,11 @@ msgstr "- Панг или конг ветра раунда; при совпад�
 msgid "- Ryanpeikou: two pairs of identical chows; replaces iipeikou. Closed only: 3 han."
 msgstr "- Рянпэйко: две пары одинаковых чоу; заменяет иипэйко. Только закрытая рука: 3 хан."
 
-#: games/generated/rulebooks/duck_racing.rb:122
+#: games/generated/rulebooks/duck_racing.rb:128
 msgid "- S or Down arrow: the third type."
 msgstr "- S или стрелка вниз: третий тип."
 
-#: games/generated/rulebooks/duck_racing.rb:18
+#: games/generated/rulebooks/duck_racing.rb:24
 msgid "- S reads everyone's race status."
 msgstr "- S читает положение всех участников гонки."
 
@@ -5715,7 +5735,7 @@ msgstr "- Стрит — пять последовательных достои�
 msgid "- Suits are characters, bamboo and circles, numbered 1–9. Different suits do not mix in one sequence. Terminals are 1 and 9; simples are 2–8."
 msgstr "- Числовые масти — символы, бамбуки и круги, с числами 1–9. В одной последовательности масти не смешиваются. Терминальные кости — 1 и 9; простые — 2–8."
 
-#: games/generated/rulebooks/duck_racing.rb:19
+#: games/generated/rulebooks/duck_racing.rb:25
 msgid "- T tells you whose turn it is."
 msgstr "- T сообщает, чей сейчас ход."
 
@@ -5755,11 +5775,11 @@ msgstr "- Тройка, Каре, Фулл-хаус, Малый стрит, Бо
 msgid "- Three of a kind: three cards of the same rank."
 msgstr "- Тройка — три карты одного достоинства."
 
-#: games/generated/rulebooks/duck_racing.rb:110
+#: games/generated/rulebooks/duck_racing.rb:116
 msgid "- Three positions away: 25%."
 msgstr "- Отклонение на три позиции: 25%."
 
-#: games/generated/rulebooks/duck_racing.rb:70
+#: games/generated/rulebooks/duck_racing.rb:76
 msgid "- Three-digit target: one feather for each started group of 100 in the advantage, up to five feathers."
 msgstr "- Трёхзначная цель: по одному перу за каждую начатую сотню преимущества, не больше пяти перьев."
 
@@ -5771,11 +5791,11 @@ msgstr "- Тойтой: четыре панга или конга и пара. �
 msgid "- Two pair: for example, two queens and two sevens."
 msgstr "- Две пары — например, две дамы и две семёрки."
 
-#: games/generated/rulebooks/duck_racing.rb:109
+#: games/generated/rulebooks/duck_racing.rb:115
 msgid "- Two positions away: 50%."
 msgstr "- Отклонение на две позиции: 50%."
 
-#: games/generated/rulebooks/duck_racing.rb:69
+#: games/generated/rulebooks/duck_racing.rb:75
 msgid "- Two-digit target: one feather for each started group of 10 in the advantage, up to five feathers."
 msgstr "- Двузначная цель: по одному перу за каждый начатый десяток преимущества, не больше пяти перьев."
 
@@ -5783,7 +5803,7 @@ msgstr "- Двузначная цель: по одному перу за каж�
 msgid "- Up / Down: browse tiles, legal responses and declaration choices in the current list."
 msgstr "- Вверх / вниз: просматривать кости, допустимые ответы и объявления в текущем списке."
 
-#: games/generated/rulebooks/duck_racing.rb:35
+#: games/generated/rulebooks/duck_racing.rb:41
 msgid "- Up to 9 squares ahead: one turn."
 msgstr "- Отрыв до 9 клеток: один ход."
 
@@ -5795,7 +5815,7 @@ msgstr "- Использовать малый и большой блайнды �
 msgid "- V: browse squares and their effects."
 msgstr "- V: просмотреть клетки и их эффекты."
 
-#: games/generated/rulebooks/duck_racing.rb:120
+#: games/generated/rulebooks/duck_racing.rb:126
 msgid "- W or Up arrow: the first type."
 msgstr "- W или стрелка вверх: первый тип."
 
@@ -6470,7 +6490,7 @@ msgstr "Сдача, в которой все четверо спасовали, 
 msgid "A bot uses its own cards, the exposed dummy and the public auction and play. Its natural bidding system includes these common openings:"
 msgstr "Бот использует свои карты, открытую руку болвана, публичные заявки и сыгранные карты. Он торгуется в натуральной системе. Основные открытия означают:"
 
-#: games/duck_racing_support/presentation.rb:516
+#: games/duck_racing_support/presentation.rb:542
 msgid "A breeze blows across the north bank."
 msgstr "Над северным берегом дует лёгкий ветерок."
 
@@ -6561,7 +6581,7 @@ msgstr ""
 msgid "A deduction cannot take your balance below zero. Bankruptcy removes all your points and permanently eliminates you. A later reward never brings an eliminated player back."
 msgstr "Штраф не может уменьшить ваш баланс ниже нуля. Банкротство лишает всех очков и окончательно выводит из игры. Последующая награда не возвращает выбывшего игрока."
 
-#: games/generated/rulebooks/duck_racing.rb:31
+#: games/generated/rulebooks/duck_racing.rb:37
 msgid "A die-changing card replaces the previous change and also applies in dice challenges. Only rolls made in the race use up its remaining rolls."
 msgstr "Карта смены кубика заменяет предыдущую смену и действует также в испытаниях с кубиками. Число оставшихся бросков её действия уменьшают только броски в самой гонке."
 
@@ -6619,7 +6639,7 @@ msgstr "Ничья в MCR не приносит очков за руку. Пос
 msgid "A drawn playable card may be played immediately"
 msgstr "Взятую подходящую карту можно сразу сыграть"
 
-#: games/generated/rulebooks/duck_racing.rb:116
+#: games/generated/rulebooks/duck_racing.rb:122
 msgid "A duel question is for its participants. A question from a square or Curiosity is for everyone, including frozen ducks."
 msgstr "Вопрос дуэли предназначен её участникам. На вопрос клетки или карты «Любопытство» отвечают все, включая замёрзших уток."
 
@@ -6714,7 +6734,7 @@ msgstr "Буква, входящая в два новых слова, оцени
 msgid "A line can run across a row, down a column or along either diagonal. For example, owning the top-left, centre and bottom-right squares wins the game. The game ends as soon as a line is completed, even if other squares are still empty. If the board fills up without a winning line, the result is a draw."
 msgstr "Линия может проходить по ряду, по колонке или по любой диагонали. Например, владение верхним левым, центральным и нижним правым квадратами выигрывает игру. Игра заканчивается, как только линия завершена, даже если другие квадраты остаются пустыми. Если доска заполняется без выигрышной линии, результат считается ничьей."
 
-#: games/duck_racing_support/presentation.rb:523
+#: games/duck_racing_support/presentation.rb:549
 msgid "A little puddle splashes under your feet."
 msgstr "Под лапками брызжет маленькая лужа."
 
@@ -6741,7 +6761,7 @@ msgstr "Когда утка начинает последний круг, об �
 msgid "A mortgage pays you the property's mortgage value, while the property remains yours and stops earning rent. Before mortgaging a street, sell every building in its colour group. To remove the mortgage later, pay the mortgage amount plus 10%, rounded up to a whole money unit. For example, a mortgage of 100 costs 110 to clear. The lists display the actual payment before confirmation."
 msgstr "Закладывая недвижимость, вы получаете её залоговую стоимость. Она остаётся вашей, но перестаёт приносить арендную плату. Перед залогом улицы продайте все здания в её цветовой группе. Чтобы впоследствии выкупить недвижимость из залога, уплатите сумму залога плюс 10% с округлением вверх до целой денежной единицы. Например, для погашения залога в 100 потребуется 110. Перед подтверждением в списках показывается фактическая сумма платежа."
 
-#: games/duck_racing_support/presentation.rb:507
+#: games/duck_racing_support/presentation.rb:533
 msgid "A narrow path winds through the reeds."
 msgstr "Узкая тропинка петляет среди камышей."
 
@@ -6932,7 +6952,7 @@ msgstr "Падение битка в лузу, неверный первый ш�
 msgid "A selection must use every chosen die in a scoring group; stray twos, threes, fours or sixes cannot be attached for free. Several scoring groups from the same roll can be combined. When more than one interpretation uses the selected dice, the program awards the highest valid score. Previously kept dice do not help form a group in a later roll."
 msgstr "Каждый выбранный кубик должен входить в зачётную комбинацию; лишние двойки, тройки, четвёрки или шестёрки добавлять нельзя. Можно объединять несколько комбинаций одного броска. Если выбранные кубики допускают несколько вариантов подсчёта, программа начисляет максимальный допустимый результат. Ранее отложенные кубики не участвуют в комбинациях нового броска."
 
-#: games/duck_racing_support/presentation.rb:445
+#: games/duck_racing_support/presentation.rb:471
 msgid "A separate %{chance}%% chance: %{effect}"
 msgstr "Отдельная вероятность %{chance}%%: %{effect}"
 
@@ -7451,6 +7471,10 @@ msgstr "Добавить защитные карты"
 #: games/generated/rulebooks/mille_bornes.rb:30
 msgid "Add safety cards is on by default: the standard deck contains 106 cards, including the four safeties. Turning it off removes those four cards, leaving 102 cards without permanent protection or dirty tricks. Optional counterflow cards are added separately. Existing games without this setting still include safeties."
 msgstr "Параметр «Добавить защитные карты» по умолчанию включён: стандартная колода содержит 106 карт, в том числе четыре защитные. Отключение убирает эти четыре карты, оставляя 102 карты без постоянной защиты и контратак. Необязательные карты встречного движения добавляются отдельно. Прежние партии без этого параметра по-прежнему включают защитные карты."
+
+#: games/generated/rulebooks/duck_racing.rb:15
+msgid "Add the full laps completed by both ducks. In a three-lap race the first pair to complete six laps wins: four laps by one partner and two by the other count just as much as three each. Moving back across the start takes a lap off the total. A card can move your partner across the line and win the race immediately."
+msgstr "Полные круги обеих уток складываются. В гонке на три круга побеждает пара, которая первой пройдёт шесть кругов на двоих: например, четыре круга у одной утки и два у другой. Если утка отступит за линию старта, один круг вычитается. Переместив напарника картой через финиш, вы побеждаете сразу."
 
 #: lib/recordings/ui.rb:117
 msgid "Add to library"
@@ -7982,11 +8006,11 @@ msgstr "После штрафного добора ход также закан�
 msgid "After drawing on your normal turn, play an instant repair on your own car or team and choose exactly one problem to remove: a red light, no initial green light, out of gas, a flat tire, an accident, a speed limit or counterflow. One card resolves only the selected problem, even when several problems have accumulated."
 msgstr "После добора в свой обычный ход сыграйте мгновенный ремонт на свою машину или команду и выберите ровно одну проблему для устранения: красный свет, отсутствие начального зелёного света, нехватку топлива, прокол шины, аварию, ограничение скорости или встречное движение. Одна карта устраняет только выбранную проблему, даже если их накопилось несколько."
 
-#: games/generated/rulebooks/duck_racing.rb:124
+#: games/generated/rulebooks/duck_racing.rb:130
 msgid "After each opponent's shot, recognise the ball sound and press the matching defence key. A successful defence lets you prepare your next shot. Each return makes the ball faster."
 msgstr "После каждого удара соперника определите тип мяча по звуку и нажмите соответствующую клавишу защиты. Успешная защита позволяет подготовить следующий удар. С каждым возвратом мяч ускоряется."
 
-#: games/generated/rulebooks/duck_racing.rb:105
+#: games/generated/rulebooks/duck_racing.rb:111
 msgid "After each shot, you hear a short rating before the next duck appears."
 msgstr "После каждого выстрела звучит короткая оценка, затем появляется следующая утка."
 
@@ -8021,7 +8045,7 @@ msgstr "Раздав карты, взявший прикуп может повы
 msgid "After keeping a combination, choose either Roll N dice or, once the required minimum has been reached, Bank X points. Rolling continues the same turn with the remaining dice; banking makes the turn points permanent and passes play to the next player."
 msgstr "Отложив комбинацию, выберите бросок оставшихся кубиков или, набрав нужный минимум, запись очков. Бросок продолжает ход оставшимися кубиками; запись сохраняет очки за ход и передаёт очередь следующему игроку."
 
-#: games/generated/rulebooks/duck_racing.rb:88
+#: games/generated/rulebooks/duck_racing.rb:94
 msgid "After listening, press Enter and play the pattern. You have 15 seconds to begin, and can hear it once more with F5 before starting. You get one attempt; a three-second gap between key presses ends it."
 msgstr "Прослушав образец, нажмите Enter и повторите его. На начало даётся 15 секунд; перед началом можно ещё раз прослушать образец клавишей F5. Попытка одна; пауза в три секунды между нажатиями завершает её."
 
@@ -8352,7 +8376,7 @@ msgstr "Все матчи турнира завершены."
 msgid "All tournaments"
 msgstr "Все турниры"
 
-#: games/duck_racing_support/presentation.rb:443
+#: games/duck_racing_support/presentation.rb:469
 msgid "All unfrozen ducks play a random challenge."
 msgstr "Все незамёрзшие утки участвуют в случайном испытании."
 
@@ -8711,7 +8735,7 @@ msgstr "Ответьте на вопрос о положении в гонке �
 msgid "Answer a question about the race as it stood when the challenge began: a player's square, lap, feathers or number of cards. You are told how many digits to type; the last digit submits your answer automatically. You may use the race information shortcuts to check."
 msgstr "Ответьте на вопрос о положении в гонке на момент начала испытания: клетке, круге, перьях или количестве карт игрока. Вам сообщат число цифр; последняя цифра автоматически отправляет ответ. Можно пользоваться клавишами чтения сведений о гонке."
 
-#: games/generated/rulebooks/duck_racing.rb:114
+#: games/generated/rulebooks/duck_racing.rb:120
 msgid "Answer a question by pressing 1 to 4 for one of the four choices. You can also select with the arrows and confirm with Enter. You have 20 seconds."
 msgstr "Ответьте на вопрос, нажав 1–4 для одного из четырёх вариантов. Можно выбрать вариант стрелками и подтвердить Enter. Даётся 20 секунд."
 
@@ -8845,7 +8869,7 @@ msgstr "Аркада: щиты и невидимый мяч"
 msgid "Archive"
 msgstr "Архив"
 
-#: games/generated/rulebooks/duck_racing.rb:91
+#: games/generated/rulebooks/duck_racing.rb:97
 msgid "Arrange a scale from the lowest note to the highest. Begin after the countdown. Keys 1 to 8 play the notes at those positions."
 msgstr "Расположите звуки гаммы от низкого к высокому. Начинайте после обратного отсчёта. Клавиши 1–8 воспроизводят ноты на соответствующих позициях."
 
@@ -8898,7 +8922,7 @@ msgstr "Стрелки: перемещение по клеткам. Enter на �
 msgid "Arrow keys: choose a betting action or a card to exchange."
 msgstr "Стрелки — выбрать действие в торговле или карту для обмена."
 
-#: games/generated/rulebooks/duck_racing.rb:141
+#: games/generated/rulebooks/duck_racing.rb:147
 msgid "Arrow keys: choose a card or the roll at the end of the list."
 msgstr "Стрелки: выбрать карту или бросок в конце списка."
 
@@ -10031,7 +10055,7 @@ msgstr "До начала игры выберите язык и набор во�
 msgid "Before starting, the host can choose from one to ten laps. The default is three. More laps also mean more starting feathers: six for each lap."
 msgstr "Перед началом хозяин может выбрать от одного до десяти кругов. По умолчанию их три. Чем больше кругов, тем больше начальных перьев: по шесть на круг."
 
-#: games/generated/rulebooks/duck_racing.rb:119
+#: games/generated/rulebooks/duck_racing.rb:125
 msgid "Before starting, try the three ball sounds:"
 msgstr "Перед началом попробуйте три звука мяча:"
 
@@ -10062,7 +10086,7 @@ msgstr "Начните ход с добора. Затем можно выкла�
 msgid "Beginning"
 msgstr "В начало"
 
-#: games/duck_racing_support/presentation.rb:661
+#: games/duck_racing_support/presentation.rb:696
 msgid "Begins lap %{lap}."
 msgstr "Начинает круг %{lap}."
 
@@ -10570,7 +10594,7 @@ msgstr "Обе расстановки флота совпадают с подт�
 msgid "Both players passed. Review the score."
 msgstr "Оба игрока пропустили ход. Проверь предложенный счёт."
 
-#: games/generated/rulebooks/duck_racing.rb:123
+#: games/generated/rulebooks/duck_racing.rb:129
 msgid "Both players press Enter or Space when ready. When you have the ball, press A or Right arrow to prepare, then one of the three shot keys to send it."
 msgstr "Оба игрока нажимают Enter или Пробел, когда готовы. Владея мячом, нажмите A или стрелку вправо для подготовки, затем одну из трёх клавиш удара."
 
@@ -10713,7 +10737,7 @@ msgstr "Просмотреть вопросы"
 msgid "Browse the balls with the arrow keys. Press 1, 2 or 3 to take that many from the beginning."
 msgstr "Просматривайте шары стрелками. Нажмите 1, 2 или 3, чтобы взять столько шаров с начала ряда."
 
-#: games/generated/rulebooks/duck_racing.rb:81
+#: games/generated/rulebooks/duck_racing.rb:87
 msgid "Browse the row with the arrow keys. Press 1, 2 or 3 to take that many balls from the front. You have one minute to decide; when it runs out, you take one ball."
 msgstr "Просматривайте ряд стрелками. Нажмите 1, 2 или 3, чтобы взять столько шаров с начала ряда. На решение даётся минута; по истечении времени вы берёте один шар."
 
@@ -11034,7 +11058,7 @@ msgstr "C: верхняя карта. V: текущий цвет. E: счёт к
 msgid "C: use your card power: read the chosen cards as the spy, read the hand sizes after a three, or swap your hand with your pile after an eight."
 msgstr "C: используйте силу карт: читайте выбранные карты как шпион, считывайте размеры рук после тройки или меняйте руку с вашей стопкой после восьмёрки."
 
-#: games/generated/rulebooks/duck_racing.rb:145
+#: games/generated/rulebooks/duck_racing.rb:151
 msgid "C: your position, feathers and active effects."
 msgstr "C: положение, число перьев и действующие эффекты."
 
@@ -11341,7 +11365,7 @@ msgstr "Карты от %{player}: %{cards}."
 msgid "Cards from 3 to 8 add their printed value. Queens and kings add 10. A nine leaves the total unchanged, which can be useful when adding points would be dangerous."
 msgstr "Карты от 3 до 8 добавляют напечатанное значение. Дамы и короли добавляют 10. Девятка оставляет сумму без изменений, что может быть полезно, когда добавление очков опасно."
 
-#: games/generated/rulebooks/duck_racing.rb:26
+#: games/generated/rulebooks/duck_racing.rb:32
 msgid "Cards help you race or hinder your opponents. Some cost feathers, and you need enough to pay the full cost before playing them. You can hold as many cards as you collect."
 msgstr "Карты помогают вам в гонке или мешают соперникам. Некоторые стоят перьев; перед розыгрышем их должно хватать на полную оплату. Число карт на руках не ограничено."
 
@@ -11610,7 +11634,7 @@ msgstr "Испытание"
 msgid "Challenge an opponent to a random two-player challenge."
 msgstr "Вызови соперника на случайное испытание для двоих."
 
-#: games/duck_racing_support/presentation.rb:615
+#: games/duck_racing_support/presentation.rb:650
 msgid "Challenge cancelled. Feathers unchanged."
 msgstr "Испытание отменено. Перья без изменений."
 
@@ -11622,7 +11646,7 @@ msgstr "Оспаривание не удалось."
 msgid "Challenge finished."
 msgstr "Испытание завершено."
 
-#: games/duck_racing_support/presentation.rb:607
+#: games/duck_racing_support/presentation.rb:642
 msgid "Challenge for %{players}."
 msgstr "Испытание для: %{players}."
 
@@ -11634,7 +11658,7 @@ msgstr "Оспаривание успешно."
 msgid "Challenge: %{challenge}. Players: %{players}."
 msgstr "Испытание: %{challenge}. Участники: %{players}."
 
-#: games/duck_racing.rb:108 games/generated/rulebooks/duck_racing.rb:41
+#: games/duck_racing.rb:110 games/generated/rulebooks/duck_racing.rb:47
 msgid "Challenges"
 msgstr "Испытания"
 
@@ -12594,7 +12618,7 @@ msgstr "Сформируйте равные команды, не менее дв
 msgid "Choose equal teams: 4 players in 2 teams; 6 in 2 or 3; 8 in 2 or 4."
 msgstr "Выберите равные команды: 4 игрока в 2 командах; 6 — в 2 или 3; 8 — в 2 или 4."
 
-#: games/duck_racing.rb:143
+#: games/duck_racing.rb:145
 msgid "Choose from 1 to 10 laps."
 msgstr "Выберите от 1 до 10 кругов."
 
@@ -12959,7 +12983,7 @@ msgstr "Выбор и поиск фишек"
 msgid "Choosing and revealing"
 msgstr "Выбор и открытие"
 
-#: games/generated/rulebooks/duck_racing.rb:130
+#: games/generated/rulebooks/duck_racing.rb:136
 msgid "Choosing race settings"
 msgstr "Настройки гонки"
 
@@ -13566,7 +13590,7 @@ msgstr ""
 msgid "Coordination: %{state}; reason: %{reason}; original UUID: %{id}"
 msgstr "Согласование: %{state}; причина: %{reason}; исходный UUID: %{id}"
 
-#: games/duck_racing_support/presentation.rb:51 games/generated/rulebooks/duck_racing.rb:72
+#: games/duck_racing_support/presentation.rb:51 games/generated/rulebooks/duck_racing.rb:78
 msgid "Copy the number"
 msgstr "Перепишите число"
 
@@ -13574,7 +13598,7 @@ msgstr "Перепишите число"
 msgid "Copy the number."
 msgstr "Перепишите число."
 
-#: games/generated/rulebooks/duck_racing.rb:73
+#: games/generated/rulebooks/duck_racing.rb:79
 msgid "Copy the three-digit number as quickly as you can. You have three attempts and 15 seconds. The first correct answer wins four feathers from each opponent."
 msgstr "Как можно быстрее повторите трёхзначное число. Даётся три попытки и 15 секунд. Первый правильный ответ приносит по четыре пера от каждого соперника."
 
@@ -13598,7 +13622,7 @@ msgstr "Правильный ответ (A)"
 msgid "Correct answer: %{answer}"
 msgstr "Правильный ответ: %{answer}"
 
-#: games/duck_racing_support/presentation.rb:480 games/duck_racing_support/presentation.rb:671 games/quiz_party.rb:747
+#: games/duck_racing_support/presentation.rb:506 games/duck_racing_support/presentation.rb:706 games/quiz_party.rb:747
 msgid "Correct answer: %{answer}."
 msgstr "Правильный ответ: %{answer}."
 
@@ -13776,7 +13800,7 @@ msgstr "Не удалось сохранить тексты для печати.
 msgid "Count all hands in seating order after the dealer, then the crib. Include the starter. Each combination totalling 15 and each pair score two. Each longest run of at least three scores one per card. A flush scores one per matching card when all hand cards match. In the crib the starter must also match. A jack matching the starter's suit adds one."
 msgstr "Считайте руки по порядку от следующего за сдающим, затем криб. Учитывайте стартовую карту. Каждая комбинация на 15 и каждая пара дают два очка. Каждая самая длинная последовательность из трёх или более карт даёт очко за карту. Для флеша все карты руки должны быть одной масти, а в крибе должна совпасть и стартовая карта. Валет её масти даёт очко."
 
-#: games/duck_racing_support/presentation.rb:55 games/generated/rulebooks/duck_racing.rb:83
+#: games/duck_racing_support/presentation.rb:55 games/generated/rulebooks/duck_racing.rb:89
 msgid "Count the ducks"
 msgstr "Посчитайте уток"
 
@@ -13792,7 +13816,7 @@ msgstr "Сосчитайте кряканья и первым введите п�
 msgid "Count the quacks and type the answer. The last digit submits it. F5 repeats the sounds."
 msgstr "Посчитайте кряканья и введите ответ. Последняя цифра отправляет его. F5 повторяет звуки."
 
-#: games/generated/rulebooks/duck_racing.rb:84
+#: games/generated/rulebooks/duck_racing.rb:90
 msgid "Count the quacks, then type your answer after the countdown. There are between five and fifteen. Press F5 if you want to hear them again."
 msgstr "Посчитайте кряканья и введите ответ после обратного отсчёта. Их от пяти до пятнадцати. F5 позволяет прослушать их снова."
 
@@ -14029,11 +14053,11 @@ msgstr "Ctrl+Alt+T: узнать номер текущего сражения и
 msgid "Ctrl+Alt+T: read the remaining answer time."
 msgstr "Ctrl+Alt+T: узнать оставшееся время на ответ."
 
-#: games/generated/rulebooks/duck_racing.rb:139
+#: games/generated/rulebooks/duck_racing.rb:145
 msgid "Ctrl+B marks the current question for reporting, and Ctrl+Shift+B marks the previous one. This works for questions from squares, cards and challenges. After leaving the table, choose Yes when asked whether you want to report them. Describe the problem and press Send. The form shows the question, its choices and the answer marked as correct in the set."
 msgstr "Ctrl+B отмечает текущий вопрос для сообщения об ошибке, Ctrl+Shift+B — предыдущий. Это работает для вопросов клеток, карт и испытаний. После выхода из-за стола ответьте «Да» на предложение сообщить об отмеченных вопросах. Опишите проблему и нажмите «Отправить». В форме показаны вопрос, варианты и ответ, отмеченный в наборе как правильный."
 
-#: games/generated/rulebooks/duck_racing.rb:150 games/generated/rulebooks/quiz.rb:32
+#: games/generated/rulebooks/duck_racing.rb:156 games/generated/rulebooks/quiz.rb:32
 msgid "Ctrl+B: mark the current question for reporting."
 msgstr "Ctrl+B: отметить текущий вопрос для сообщения об ошибке."
 
@@ -14234,7 +14258,7 @@ msgstr "Ctrl+R читает вариант и действующие настр�
 msgid "Ctrl+Right: turn clockwise by 0.01 degree."
 msgstr "Ctrl+вправо: повернуть по часовой стрелке на 0,01 градуса."
 
-#: games/generated/rulebooks/duck_racing.rb:151 games/generated/rulebooks/quiz.rb:33
+#: games/generated/rulebooks/duck_racing.rb:157 games/generated/rulebooks/quiz.rb:33
 msgid "Ctrl+Shift+B: mark the previous question for reporting."
 msgstr "Ctrl+Shift+B: отметить предыдущий вопрос для сообщения об ошибке."
 
@@ -14539,7 +14563,7 @@ msgstr "D: просмотрите своих дам."
 msgid "D: choose a defence against the second shot type, or play that shot after preparing."
 msgstr "D: выбрать защиту от второго типа удара или сыграть этот удар после подготовки."
 
-#: games/generated/rulebooks/duck_racing.rb:144
+#: games/generated/rulebooks/duck_racing.rb:150
 msgid "D: describe the selected card."
 msgstr "D: прочитать описание выбранной карты."
 
@@ -15270,7 +15294,7 @@ msgstr "Кубики и таблицы очков"
 msgid "Dice bid"
 msgstr "Ставка на кости"
 
-#: games/duck_racing_support/presentation.rb:47 games/generated/rulebooks/duck_racing.rb:48
+#: games/duck_racing_support/presentation.rb:47 games/generated/rulebooks/duck_racing.rb:54
 msgid "Dice duel"
 msgstr "Поединок на кубиках"
 
@@ -15346,7 +15370,7 @@ msgstr "Обычный кубик"
 msgid "Die-changing cards also affect dice challenges. Those challenge rolls do not use up the card's remaining race rolls. A skipped turn does not use one up either."
 msgstr "Карты смены кубика действуют и в испытаниях с кубиками. Такие броски не уменьшают число оставшихся бросков действия карты в гонке. Пропущенный ход тоже его не уменьшает."
 
-#: games/duck_racing_support/presentation.rb:382
+#: games/duck_racing_support/presentation.rb:388
 msgid "Die: 1 to %{sides}, %{count} race roll left."
 msgid_plural "Die: 1 to %{sides}, %{count} race rolls left."
 msgstr[0] "Кубик от 1 до %{sides}, остался %{count} бросок в гонке."
@@ -15785,7 +15809,7 @@ msgstr "Панг или конг драконов: %{tile}"
 msgid "Draw"
 msgstr "Ничья"
 
-#: games/duck_racing_support/presentation.rb:434
+#: games/duck_racing_support/presentation.rb:460
 msgid "Draw %{count} card."
 msgid_plural "Draw %{count} cards."
 msgstr[0] "Возьмите %{count} карту."
@@ -15969,7 +15993,7 @@ msgstr "«Утиные гонки» — гонка для двух–восьм�
 msgid "Duck Racing now names the players still being waited for when confirming readiness or finishing a challenge."
 msgstr "При ожидании готовности или завершения испытания Утиные гонки теперь называют игроков, которых ещё нужно дождаться."
 
-#: games/duck_racing.rb:145
+#: games/duck_racing.rb:147
 msgid "Duck Racing requires two to eight players."
 msgstr "В Утиных гонках могут участвовать от двух до восьми игроков."
 
@@ -15981,15 +16005,15 @@ msgstr "В кратких описаниях столов Утиных гоно�
 msgid "Duck Racing's Audio Ball challenge now announces who is on each side. Axel Pong tells observers whose perspective they are following and who serves. Landing on a mine plays a separate sound."
 msgstr "Испытание Audio Ball теперь объявляет, кто находится с каждой стороны. Axel Pong сообщает наблюдателям, с чьей позиции они следят за игрой и кто подаёт. Попадание на мину в Утиных гонках сопровождается отдельным звуком."
 
-#: games/duck_racing_support/presentation.rb:521
+#: games/duck_racing_support/presentation.rb:547
 msgid "Duck footprints cover the sand."
 msgstr "На песке видны следы утиных лапок."
 
-#: games/duck_racing_support/presentation.rb:505
+#: games/duck_racing_support/presentation.rb:531
 msgid "Ducklings quack from their nest."
 msgstr "Из гнезда доносится кряканье утят."
 
-#: games/duck_racing_support/presentation.rb:517
+#: games/duck_racing_support/presentation.rb:543
 msgid "Ducklings splash in the shallows."
 msgstr "Утята плещутся на мелководье."
 
@@ -15997,7 +16021,7 @@ msgstr "Утята плещутся на мелководье."
 msgid "Ducklings' nest"
 msgstr "Гнездо утят"
 
-#: games/duck_racing_support/presentation.rb:418
+#: games/duck_racing_support/presentation.rb:444
 msgid "Ducks: %{players}."
 msgstr "Утки: %{players}."
 
@@ -16243,7 +16267,7 @@ msgstr "За каждого взятого короля из твоего счё
 msgid "Each language has 100 tiles, including two blanks, but different letter quantities and values. A blank can represent a letter you choose when placing it. It always scores zero and keeps that chosen letter after the move is accepted. It cannot later be changed into another letter or recovered from the board."
 msgstr "В каждом языке 100 фишек, включая две пустые места, но разные количество и значения букв. Пустое поле может обозначать выбранную вами букву при размещении. Оно всегда набирает ноль и сохраняет выбранную букву после принятия хода. Позже её нельзя заменить на другую букву или вернуть с поля."
 
-#: games/generated/rulebooks/duck_racing.rb:63
+#: games/generated/rulebooks/duck_racing.rb:69
 msgid "Each loser pays the winner the difference between their totals in feathers. Every point over 25 costs another feather, paid to the game. With 24 against 28, that means four feathers to the winner and three extra lost. If everyone goes over, only these penalties apply."
 msgstr "Каждый проигравший отдаёт победителю разницу результатов в перьях. За каждое очко сверх 25 теряется ещё одно перо в пользу игры. При 24 против 28 это четыре пера победителю и ещё три потерянных. Если 25 превысили все, применяются только эти штрафы."
 
@@ -17240,7 +17264,7 @@ msgstr "Enter: разыграть выбранную карту или подт�
 msgid "Enter: play the selected card or confirm the chosen opponent. After drawing, an unplayable card opens a discard confirmation; No or Escape leaves it in your hand without making a move."
 msgstr "Enter: сыграть выбранную карту или подтвердить выбранного соперника. После добора выбор карты, которую нельзя сыграть, открывает подтверждение сброса; Нет или Escape оставляет её в руке без выполнения хода."
 
-#: games/generated/rulebooks/duck_racing.rb:142
+#: games/generated/rulebooks/duck_racing.rb:148
 msgid "Enter: play the selected card or roll."
 msgstr "Enter: сыграть выбранную карту или бросить кубик."
 
@@ -17515,7 +17539,7 @@ msgstr "Каждая взятая карта, включая возвращён�
 msgid "Every third pass over the entire match costs 200 points: the penalty applies on your third, sixth, ninth pass and so on. It goes into the pool. If you have fewer than 200 points left, pay only that remaining balance."
 msgstr "Каждый третий пас за весь матч стоит 200 очков. Штраф взимается за третий, шестой, девятый пас и так далее и поступает в банк. Если осталось меньше 200 очков, вы платите только остаток."
 
-#: games/duck_racing_support/presentation.rb:444
+#: games/duck_racing_support/presentation.rb:470
 msgid "Everyone answers a quiz question. Each correct answer earns 4 feathers."
 msgstr "Все отвечают на вопрос викторины. Каждый правильный ответ приносит 4 пера."
 
@@ -17531,7 +17555,7 @@ msgstr "Все могут делать ставки одновременно, ж
 msgid "Everyone chooses their three cards at the same time. You do not have to wait for another player to finish."
 msgstr "Все выбирают по три карты одновременно. Ждать, пока остальные закончат, не нужно."
 
-#: games/duck_racing_support/presentation.rb:435
+#: games/duck_racing_support/presentation.rb:461
 msgid "Everyone draws %{count} card."
 msgid_plural "Everyone draws %{count} cards."
 msgstr[0] "Каждый берёт %{count} карту."
@@ -17562,11 +17586,11 @@ msgstr "Все спасовали. Карты будут сданы заново
 msgid "Everyone passes all their cards to the next player."
 msgstr "Каждый передаёт все свои карты следующему игроку."
 
-#: games/duck_racing_support/presentation.rb:585
+#: games/duck_racing_support/presentation.rb:620
 msgid "Everyone passes their hand to the next player."
 msgstr "Каждый передаёт свои карты следующему игроку."
 
-#: games/duck_racing_support/presentation.rb:438
+#: games/duck_racing_support/presentation.rb:464
 msgid "Everyone passes their whole hand to the next player."
 msgstr "Каждый передаёт все свои карты следующему игроку."
 
@@ -17613,7 +17637,7 @@ msgstr "У всех перебор; все ставки возвращены."
 msgid "Everyone went over 21. No points this round."
 msgstr "Все набрали больше 21. Никто не получает очков."
 
-#: games/generated/rulebooks/duck_racing.rb:115
+#: games/generated/rulebooks/duck_racing.rb:121
 msgid "Everyone who answers correctly receives four feathers from the game. Results are revealed once everyone has answered or time runs out."
 msgstr "Каждый правильно ответивший получает четыре пера от игры. Результаты раскрываются, когда ответят все или закончится время."
 
@@ -17648,7 +17672,7 @@ msgstr "Обменивайте от одной до семи плиток тол
 msgid "Exchange with %{player}"
 msgstr "Обмен с %{player}"
 
-#: games/duck_racing_support/presentation.rb:437
+#: games/duck_racing_support/presentation.rb:463
 msgid "Exchange your whole hand with your opponent."
 msgstr "Обменяйтесь всеми картами с соперником."
 
@@ -17940,7 +17964,7 @@ msgstr "Фаркл теперь завершает текущий круг ст�
 msgid "Farkle. %{player} lost %{points} points from this turn."
 msgstr "Фаркл. %{player} потерял %{points} очков за этот ход."
 
-#: games/generated/rulebooks/duck_racing.rb:32
+#: games/generated/rulebooks/duck_racing.rb:38
 msgid "Feathers and freezing"
 msgstr "Перья и замораживание"
 
@@ -18098,7 +18122,7 @@ msgstr "Открывайте звуки под цифровыми клавиша
 msgid "Find matching sounds with keys 1 to 9 and 0. Choose two per turn."
 msgstr "Ищите пары звуков клавишами от 1 до 9 и 0. За ход выбирайте два звука."
 
-#: games/generated/rulebooks/duck_racing.rb:99
+#: games/generated/rulebooks/duck_racing.rb:105
 msgid "Find more pairs than your opponent. Ten sounds, arranged in five pairs, are hidden under the number keys from 1 through 0. Both players press Enter when ready."
 msgstr "Найдите больше пар, чем соперник. Десять звуков, составляющих пять пар, скрыты под цифровыми клавишами от 1 до 0. Оба игрока нажимают Enter, когда готовы."
 
@@ -18118,7 +18142,7 @@ msgstr "Найдите загаданное число от 1 до 100. Вам �
 msgid "Find the hidden number from 1 to 100. You are told how many digits it has. Typing that many digits submits your guess immediately, without Enter. The game tells you whether the number is higher or lower. You have ten guesses and two minutes."
 msgstr "Найдите загаданное число от 1 до 100. Вам сообщат число цифр. После ввода такого количества цифр предположение сразу отправляется без Enter. Игра сообщает, больше загаданное число или меньше. Даётся десять попыток и две минуты."
 
-#: games/generated/rulebooks/duck_racing.rb:65
+#: games/generated/rulebooks/duck_racing.rb:71
 msgid "Find the hidden number from 1 to 999. You are told how many digits it has. Type your guesses; after each one, you learn whether the answer is higher or lower. You have ten guesses and two minutes."
 msgstr "Найдите загаданное число от 1 до 999. Вам сообщат число цифр. Вводите предположения; после каждого игра подсказывает, больше ответ или меньше. Даётся десять попыток и две минуты."
 
@@ -18182,7 +18206,7 @@ msgstr "Завершить проверку"
 msgid "Finish sending this version"
 msgstr "Завершить отправку этой версии"
 
-#: games/duck_racing.rb:624
+#: games/duck_racing.rb:632
 msgid "Finish the current turn or challenge before saving the race."
 msgstr "Завершите текущий ход или испытание, прежде чем сохранить гонку."
 
@@ -18547,7 +18571,7 @@ msgstr "План постоянных команд"
 msgid "Fixed-team plan preview"
 msgstr "Просмотр плана постоянных команд"
 
-#: games/duck_racing_support/presentation.rb:524
+#: games/duck_racing_support/presentation.rb:550
 msgid "Flags flutter beside the finish line."
 msgstr "У финиша развеваются флажки."
 
@@ -18709,7 +18733,7 @@ msgstr "Например, в невыбранном прикупе находя�
 msgid "For example, with 50 in Yahtzee you roll five threes. An unused Threes row takes 15. If Threes is already filled, the Joker may let you put 40 in Large straight instead. The additional 100 is awarded only if its separate bonus setting is on. There is no joker button or physical joker die to use."
 msgstr "Например, у вас уже записано 50 в категории «Ятзи», и выпали пять троек. Если категория «Тройки» свободна, запишите в неё 15. Если она занята, правило джокера может позволить записать 40 в «Большой стрит». Ещё 100 бонусных очков начисляются, только если включена отдельная настройка этого бонуса. Для джокера нет специальной кнопки или отдельного кубика."
 
-#: games/generated/rulebooks/duck_racing.rb:58
+#: games/generated/rulebooks/duck_racing.rb:64
 msgid "For example, with totals of 20 and 24, the loser gives the winner four feathers and loses three more for going over 21. If everyone goes over, only the extra penalties apply."
 msgstr "Например, при результатах 20 и 24 проигравший отдаёт победителю четыре пера и теряет ещё три за превышение 21. Если превысили все, действуют только дополнительные штрафы."
 
@@ -18717,7 +18741,7 @@ msgstr "Например, при результатах 20 и 24 проигра�
 msgid "For example, you might collect 12 points of Monks and beat an opponent's 10. If the Monk die shows 4 at the end, you receive 4 victory points, not 12. Gold cards pay for purchases, while Church cards change the dice. The game has two distinct halves: first the free distribution of gifts, then auctions."
 msgstr "Например, вы можете собрать 12 очков Монахов и обыграть противника с 10 очками. Если на кости Монаха в конце выпадет 4, вы получите 4 очка победы, а не 12. Золотые карты оплачивают покупки, а карты Церкви меняют кости. Игра имеет две отдельные части: сначала свободное распределение подарков, затем аукционы."
 
-#: games/generated/rulebooks/duck_racing.rb:43
+#: games/generated/rulebooks/duck_racing.rb:49
 msgid "For speed challenges, wait for the countdown to finish before answering. Press P to hear the task again, including while typing a number."
 msgstr "В испытаниях на скорость дождитесь конца обратного отсчёта перед ответом. P повторяет задание, в том числе во время ввода числа."
 
@@ -18886,6 +18910,10 @@ msgstr "Четыре раунда ветров"
 msgid "Four, six or eight people form two equal teams. There are no bots. Teams take turns, and each member gets a turn describing. Only the current describer and the opposing team can see the active card. Guessing teammates and observers cannot inspect it. Opponents listen for a broken rule while your teammates call out guesses; guessers do not need to press a key."
 msgstr "Четыре, шесть или восемь человек формируют две равные команды. Ботов нет. Команды ходят по очереди, и каждый участник по очереди описывает карту. Только текущий описывающий и противоположная команда могут видеть активную карту. Игроки-угадывающие и наблюдатели не могут её осматривать. Противники слушают за нарушением правил, в то время как ваши товарищи называют свои догадки; угадывающие не обязаны нажимать клавишу."
 
+#: games/generated/rulebooks/duck_racing.rb:14
+msgid "Four, six or eight players can race in pairs. Each player controls one duck, with its own cards, feathers and die. Pairs take turns: one duck from each pair plays before any partner gets a turn."
+msgstr "В парной гонке участвуют четыре, шесть или восемь игроков. У каждого своя утка, свои карты, перья и кубик. Сначала ходит по одному игроку от каждой пары, затем в том же порядке ходят их напарники."
+
 #: games/generated/rulebooks/krowa.rb:30
 msgid "Four-letter words: 24 attempts"
 msgstr "Слова из четырёх букв: 24 попытки"
@@ -19011,7 +19039,7 @@ msgstr "От слабейшей к сильнейшей: старшая карт
 msgid "Front pond"
 msgstr "Перед прудом"
 
-#: games/duck_racing_support/presentation.rb:380
+#: games/duck_racing_support/presentation.rb:386
 msgid "Frozen for %{count} more turn."
 msgid_plural "Frozen for %{count} more turns."
 msgstr[0] "Замерзание продлится ещё %{count} ход."
@@ -19495,7 +19523,7 @@ msgstr "Общие знания"
 msgid "General settings now let you mute game sounds after switching to another window: all games, audio games only, or no muting. The default is no muting. Chat and table notifications remain audible, and the turn ding keeps its separate setting."
 msgstr "В общих настройках можно отключать звуки игр при переходе в другое окно: во всех играх, только в аудиоиграх или не отключать вовсе. По умолчанию звуки не отключаются. Звуки чата и уведомлений о столах остаются слышны, а сигнал вашего хода по-прежнему настраивается отдельно."
 
-#: games/duck_racing_support/presentation.rb:510
+#: games/duck_racing_support/presentation.rb:536
 msgid "Gentle waves rock you from side to side."
 msgstr "Лёгкие волны покачивают тебя из стороны в сторону."
 
@@ -19689,7 +19717,7 @@ msgstr "Угадай скрытое польское существительн�
 msgid "Guess the hidden number in up to ten attempts, using higher-or-lower hints. The closest guess wins."
 msgstr "Угадайте число за десять попыток с подсказками «больше» или «меньше». Побеждает тот, чей ответ ближе всего."
 
-#: games/duck_racing_support/presentation.rb:50 games/generated/rulebooks/duck_racing.rb:64
+#: games/duck_racing_support/presentation.rb:50 games/generated/rulebooks/duck_racing.rb:70
 msgid "Guess the number"
 msgstr "Угадайте число"
 
@@ -19797,7 +19825,7 @@ msgstr "HTTP-пинг: %{milliseconds} мс."
 msgid "Half the score comes from using the correct tones in order, and half from their timing. The delay before your first beat is ignored. An interval within 80 milliseconds of the original earns full credit; within 160 milliseconds, half. The more accurate player wins and takes feathers for the difference in percentage scores."
 msgstr "Половина оценки зависит от правильного порядка звуков, половина — от ритма. Пауза перед первым звуком не учитывается. Отклонение интервала до 80 миллисекунд даёт полную оценку, до 160 — половину. Побеждает более точный игрок и получает перья за разницу процентов."
 
-#: games/generated/rulebooks/duck_racing.rb:89
+#: games/generated/rulebooks/duck_racing.rb:95
 msgid "Half your score comes from the order of the sounds, and half from the gaps between them. The most accurate performance wins. Each ten percentage points of advantage, rounded up, earns one feather from that opponent."
 msgstr "Половина оценки зависит от порядка звуков, половина — от пауз между ними. Побеждает наиболее точное исполнение. Каждые десять процентных пунктов преимущества с округлением вверх приносят одно перо от соперника."
 
@@ -19976,7 +20004,7 @@ msgctxt "Darts training"
 msgid "Hit"
 msgstr "Попадание"
 
-#: games/duck_racing_support/presentation.rb:60 games/generated/rulebooks/duck_racing.rb:102
+#: games/duck_racing_support/presentation.rb:60 games/generated/rulebooks/duck_racing.rb:108
 msgid "Hit the duck"
 msgstr "Попадите в утку"
 
@@ -20329,7 +20357,7 @@ msgstr "Комбинации из одинаковых карт"
 msgid "Identities, off by default, also permits three or four identical cards: the same rank and suit from different decks. This is different from an ordinary set, whose suits must differ. An identity combination gains an extra 10 points per card when scoring melds; the elimination mode still does not award points for melds."
 msgstr "Настройка «Комбинации из одинаковых карт» по умолчанию отключена. Она разрешает комбинации из трёх или четырёх карт одного достоинства и одной масти из разных колод. В обычной группе масти должны различаться. При подсчёте комбинаций каждая карта в комбинации из одинаковых карт приносит ещё 10 очков. В режиме на выбывание очки за комбинации по-прежнему не начисляются."
 
-#: games/generated/rulebooks/duck_racing.rb:137
+#: games/generated/rulebooks/duck_racing.rb:143
 msgid "If a challenge participant leaves the table or is replaced, the challenge is cancelled without anyone losing feathers."
 msgstr "Если участник испытания покидает стол или заменяется, испытание отменяется без потери перьев."
 
@@ -20337,7 +20365,7 @@ msgstr "Если участник испытания покидает стол �
 msgid "If a direct path was available but the first required contact was missed, the referee may call Foul and a Miss. The opponent can restore the previous balls and ask the offender to retry; penalty points remain. Two restored full-ball misses cause a warning, and another failure loses the frame. Ordinary Miss is not called when penalty points are already needed or become needed after the stroke. When only black remains, the first pot or foul settles the frame. A tied score respots black, draws a choice of player and gives cue ball in hand in the D; the next pot or foul decides it."
 msgstr "Если прямая траектория была доступна, но нужного первого касания не произошло, судья может объявить Foul and a Miss. Соперник может восстановить прежнюю позицию и потребовать повтор; штрафные очки остаются. После двух восстановленных промахов с доступным полным шаром звучит предупреждение, следующий промах проигрывает фрейм. Обычный Miss не объявляется, если очки от фолов уже нужны или становятся нужны после удара. Когда остаётся чёрный, первое забитие или фол решает фрейм. При равенстве чёрный выставляется, жребий определяет право выбора игрока, биток даётся с руки в D; следующее забитие или фол решает исход."
 
-#: games/generated/rulebooks/duck_racing.rb:40
+#: games/generated/rulebooks/duck_racing.rb:46
 msgid "If a missed-turn effect starts before you roll, the current turn counts. If it starts after your roll, count from your next turn."
 msgstr "Если эффект пропуска ходов начался до броска, текущий ход учитывается. Если после броска — отсчёт начинается со следующего хода."
 
@@ -20368,7 +20396,7 @@ msgstr ""
 msgid "If at least two players remain after the opening bets, the shared cards are dealt. From this point on, the first player still in after the dealer starts each betting round."
 msgstr "Если после начальных ставок осталось хотя бы двое, раздаются общие карты. С этого момента каждый круг торговли начинает первый оставшийся игрок после дилера."
 
-#: games/generated/rulebooks/duck_racing.rb:129
+#: games/generated/rulebooks/duck_racing.rb:135
 msgid "If automatic hitting is enabled in your settings, positioning the paddle is enough to defend. You still serve manually."
 msgstr "Если в ваших настройках включён автоматический удар, для защиты достаточно подставить ракетку. Подавать всё равно нужно вручную."
 
@@ -20456,7 +20484,7 @@ msgstr "Если карт масти захода нет, можно сыгра�
 msgid "If you cannot pay, Roll remains visible but reports how much money is missing. Sell buildings, mortgage property or arrange a trade, then continue. Bankruptcy is a deliberate final action."
 msgstr "Если заплатить нечем, бросок остаётся видимым, но сообщает недостающую сумму. Продайте постройки, заложите имущество или обменяйтесь, затем продолжите. Банкротство — сознательное окончательное действие."
 
-#: games/generated/rulebooks/duck_racing.rb:71
+#: games/generated/rulebooks/duck_racing.rb:77
 msgid "If you do not submit a guess, you give the winner five feathers. You can only lose feathers you have."
 msgstr "Если вы не ввели ни одного предположения, вы отдаёте победителю пять перьев. Потерять можно только имеющиеся перья."
 
@@ -21021,6 +21049,10 @@ msgstr "В Ятзи клавиша D читает только значения 
 #: lib/game_room_changelog.rb:605
 msgid "In Yahtzee, any five-of-a-kind can now fill any unused category, even after scoring zero for Yahtzee. It scores 30 for One pair or Two pairs, 40 for the other lower categories and 50 for Yahtzee. Upper categories still count matching dice. Removed the extra 100-point bonus."
 msgstr "В Ятзи любые пять одинаковых костей теперь можно записать в любую свободную категорию, даже если в категории Ятзи уже стоит ноль. Одна пара и Две пары при этом дают 30 очков, остальные нижние категории — 40, а Ятзи — 50. В верхних категориях по-прежнему считаются только соответствующие кости. Дополнительная премия в 100 очков удалена."
+
+#: games/generated/rulebooks/duck_racing.rb:17
+msgid "In a Super challenge, all unfrozen ducks take part if at least two pairs are represented. Partners never take feathers from each other. If both partners tie for the best result, they share the feathers won; if different pairs tie for first, no feathers change hands. A question from a square or a card still gives each correct player four feathers from the bank."
+msgstr "В супервызове участвуют все незамороженные утки, если они представляют хотя бы две пары. Напарники не забирают друг у друга перья. Если оба покажут лучший результат, они поделят выигранные перья. Если первое место разделят соперники из разных пар, никто никому не платит. За правильный ответ на вопрос с клетки или карты каждый по-прежнему получает четыре пера из банка."
 
 #: games/generated/rulebooks/bridge.rb:59
 msgid "In a club, the same boards are played at many tables and pairs compare their results. Here there is only one table, so your result is compared with a reference score: an estimate of what these cards usually earn, based on the combined high card points of the stronger pair. A pair with 20 points each scores nothing on average. With 23 points the stronger pair is expected to score 110, with 26 points 400, or 600 vulnerable, and with 33 points a slam of 980, or 1430 vulnerable. The estimate ignores the shape of the hands, so a good fit or an unusual distribution can be worth much more."
@@ -21945,7 +21977,7 @@ msgstr "Сосредоточьтесь на поле для игры в Понг
 msgid "Keep for yourself"
 msgstr "Оставьте себе"
 
-#: games/generated/rulebooks/duck_racing.rb:97
+#: games/generated/rulebooks/duck_racing.rb:103
 msgid "Keep going until you make a mistake or go five seconds without a key press while answering. Everyone finishes their own attempt. Your longest complete tune is your score; the winner takes one feather from each opponent for every note of advantage."
 msgstr "Продолжайте до ошибки или паузы в пять секунд между нажатиями при ответе. Каждый заканчивает свою попытку самостоятельно. Ваш результат — самая длинная полностью повторённая мелодия; за каждую ноту преимущества победитель получает одно перо от соперника."
 
@@ -22331,6 +22363,10 @@ msgstr "Озеро, море или океан"
 msgid "Land before using this ability."
 msgstr ""
 
+#: games/generated/rulebooks/duck_racing.rb:16
+msgid "Landing beside your partner does not start a duel. If several ducks share the square, you challenge the last opponent to arrive who is not frozen. Cards that target an opponent cannot target your partner. Neither of you triggers a feather-stealing trap left by the other; other traps still work."
+msgstr "Встреча с напарником не приводит к поединку. Если на клетке несколько уток, вашим соперником станет тот, кто прибыл последним из незамороженных соперников. Карту, предназначенную для соперника, нельзя сыграть на напарника. Его ловушки, отнимающие перья, вас не заденут; остальные ловушки действуют как обычно."
+
 msgid "Landing on an opponent outside a safe starting field sends that pawn back to its base. All four entry fields are safe. With blockades enabled, two opposing pawns on one track field prevent passage or landing while moving along the track. Your own pair does not block your other pawns; entry from the base is handled separately."
 msgstr "Попадание на фишку соперника вне безопасного стартового поля возвращает её на базу. Все четыре стартовых поля безопасны. При включённых блокадах две фишки соперника на одном поле пути запрещают проход и остановку. Ваша пара не блокирует другие ваши фишки; выход с базы обрабатывается отдельно."
 
@@ -22351,7 +22387,7 @@ msgstr "Попадание на чужую платную собственнос
 msgid "Landing on someone else's chargeable property makes you pay its owner. For a street, the amount depends on its rent schedule, colour group and buildings. Stations depend on how many stations the owner has. Utilities also use the dice total. A mortgaged property charges no rent. The deed inspection shows the figures used on your board, which matters especially on larger regional boards."
 msgstr "Попадание на чужую платную собственность заставляет вас заплатить её владельцу. На улице сумма зависит от расписания арендной платы, цветовой группы и зданий. Станции зависят от количества станций у владельца. Коммунальные службы используют также результат кубиков. Заложенная собственность не взимает арендную плату. Осмотр акта показывает данные, используемые на вашей доске, что особенно важно на больших региональных досках."
 
-#: games/generated/rulebooks/duck_racing.rb:23
+#: games/generated/rulebooks/duck_racing.rb:29
 msgid "Landing with another duck starts a random duel. If several are there, you face the most recent arrival who is not frozen. You can meet even when you are on different laps."
 msgstr "Остановка на клетке с другой уткой запускает случайную дуэль. Если уток несколько, соперником становится последняя прибывшая незамороженная. Встреча возможна и на разных кругах."
 
@@ -22381,7 +22417,7 @@ msgstr "Язык: %{language}"
 msgid "Languages, blanks and bonuses"
 msgstr "Языки, бланки и бонусы"
 
-#: games/duck_racing.rb:104
+#: games/duck_racing.rb:105
 msgid "Laps"
 msgstr "Количество кругов"
 
@@ -22829,7 +22865,7 @@ msgstr "Прослушайте звук между левым и правым к
 msgid "Listen for the duck's position and press the matching digit from 1 on the left to 9 on the right."
 msgstr "Определите по звуку, где находится утка, и нажмите нужную цифру: от 1 слева до 9 справа."
 
-#: games/generated/rulebooks/duck_racing.rb:103
+#: games/generated/rulebooks/duck_racing.rb:109
 msgid "Listen for the quack and press its position on keys 1 to 9. Key 1 is far left, 5 is the centre and 9 is far right."
 msgstr "Услышав кряканье, нажмите его позицию клавишами 1–9. Клавиша 1 — крайняя слева, 5 — центр, 9 — крайняя справа."
 
@@ -23207,7 +23243,7 @@ msgstr "Самое длинное слово"
 msgid "Longest word."
 msgstr "Самое длинное слово."
 
-#: games/duck_racing_support/presentation.rb:432
+#: games/duck_racing_support/presentation.rb:458
 msgid "Lose %{count} feather."
 msgid_plural "Lose %{count} feathers."
 msgstr[0] "Потеряйте %{count} перо."
@@ -24041,7 +24077,7 @@ msgstr "Простые шашки могут ходить назад без вз
 msgid "Men move diagonally to an adjacent empty dark field. Captures jump over an opposing piece to an empty field beyond it. Kings move diagonally in both directions."
 msgstr "Простые шашки ходят по диагонали на соседнее свободное тёмное поле. При взятии перепрыгивают шашку соперника на свободное поле за ней. Дамки ходят по диагонали в обе стороны."
 
-#: games/duck_racing_support/presentation.rb:52 games/generated/rulebooks/duck_racing.rb:74
+#: games/duck_racing_support/presentation.rb:52 games/generated/rulebooks/duck_racing.rb:80
 msgid "Mental arithmetic"
 msgstr "Устный счёт"
 
@@ -24356,7 +24392,7 @@ msgstr "Передвинь соперника на случайное число
 msgid "Move around the board, buy property, collect rent and remain solvent after the other players go bankrupt."
 msgstr "Двигайтесь по доске, покупайте имущество, получайте аренду и оставайтесь платёжеспособным, когда остальные обанкротятся."
 
-#: games/duck_racing_support/presentation.rb:429
+#: games/duck_racing_support/presentation.rb:455
 msgid "Move back %{count} square."
 msgid_plural "Move back %{count} squares."
 msgstr[0] "Вернитесь назад на %{count} клетку."
@@ -24387,7 +24423,7 @@ msgstr ""
 msgid "Move forward"
 msgstr ""
 
-#: games/duck_racing_support/presentation.rb:429
+#: games/duck_racing_support/presentation.rb:455
 msgid "Move forward %{count} square."
 msgid_plural "Move forward %{count} squares."
 msgstr[0] "Продвиньтесь вперёд на %{count} клетку."
@@ -24398,7 +24434,7 @@ msgstr[2] "Продвиньтесь вперёд на %{count} клеток."
 msgid "Move forward %{count} squares."
 msgstr "Переместитесь вперёд. Количество клеток: %{count}."
 
-#: games/duck_racing_support/presentation.rb:430
+#: games/duck_racing_support/presentation.rb:456
 msgid "Move forward or back by a random distance from %{first} to %{last} squares."
 msgstr "Переместитесь вперёд или назад на случайное число клеток от %{first} до %{last}."
 
@@ -24477,7 +24513,7 @@ msgstr "Переведите шашки в дом и снимите их ран�
 msgid "Move your paddle with Left and Right arrow. Press Up arrow or Space to serve. Follow the approaching ball, move into its path and press Up or Space again when it is close enough to hit."
 msgstr "Двигайте ракетку стрелками влево и вправо. Для подачи нажмите стрелку вверх или Пробел. Следите за приближающимся мячом, встаньте на его пути и снова нажмите вверх или Пробел, когда он окажется достаточно близко для удара."
 
-#: games/generated/rulebooks/duck_racing.rb:128
+#: games/generated/rulebooks/duck_racing.rb:134
 msgid "Move your paddle with Left and Right arrow. Serve with Up arrow or Space. When the ball returns, move into its path and press the same key when it comes within reach."
 msgstr "Двигайте ракетку стрелками влево и вправо. Подавайте стрелкой вверх или Пробелом. При возврате мяча встаньте на его пути и нажмите ту же клавишу, когда он окажется в пределах досягаемости."
 
@@ -24534,7 +24570,7 @@ msgstr ""
 msgid "Moving and inspecting pieces"
 msgstr "Перемещение и просмотр фигур"
 
-#: games/generated/rulebooks/duck_racing.rb:24
+#: games/generated/rulebooks/duck_racing.rb:30
 msgid "Moving backwards can take you into an earlier lap, but only as far as the start of the race. For example, one step back from square 1 of lap 2 takes you to square 30 of lap 1."
 msgstr "Движение назад может вернуть вас на предыдущий круг, но не дальше начала гонки. Например, шаг назад с клетки 1 круга 2 приводит на клетку 30 круга 1."
 
@@ -24546,7 +24582,7 @@ msgstr "Движение назад может вернуть вас на пре
 msgid "Moving with the mouse"
 msgstr "Движение с мышью"
 
-#: games/duck_racing_support/presentation.rb:518
+#: games/duck_racing_support/presentation.rb:544
 msgid "Mud squelches under your feet."
 msgstr "Под лапками хлюпает грязь."
 
@@ -25016,7 +25052,7 @@ msgstr "Регулировка невозможна"
 msgid "No ammunition required."
 msgstr ""
 
-#: games/duck_racing_support/presentation.rb:485 games/duck_racing_support/presentation.rb:678 games/duck_racing_support/presentation.rb:680
+#: games/duck_racing_support/presentation.rb:511 games/duck_racing_support/presentation.rb:713 games/duck_racing_support/presentation.rb:715
 msgid "No answer"
 msgstr "Нет ответа"
 
@@ -25358,7 +25394,7 @@ msgstr "На столе больше нет прицельных шаров."
 msgid "No object balls within 5 degrees of the shot line."
 msgstr "В пределах 5 градусов от линии удара нет прицельных шаров."
 
-#: games/duck_racing_support/presentation.rb:702
+#: games/duck_racing_support/presentation.rb:741
 msgid "No one answered correctly."
 msgstr "Никто не ответил правильно."
 
@@ -25366,7 +25402,7 @@ msgstr "Никто не ответил правильно."
 msgid "No one takes the cards."
 msgstr "Никто не забирает карты."
 
-#: games/duck_racing_support/presentation.rb:701
+#: games/duck_racing_support/presentation.rb:740
 msgid "No one wins the challenge."
 msgstr "В испытании никто не победил."
 
@@ -25516,7 +25552,7 @@ msgstr "Ударов ещё не было."
 msgid "No shots have been fired."
 msgstr "Выстрелов не производилось."
 
-#: games/duck_racing_support/presentation.rb:416
+#: games/duck_racing_support/presentation.rb:442
 msgid "No special effect."
 msgstr "Клетка без особого эффекта."
 
@@ -25852,7 +25888,7 @@ msgstr "Число для отметки"
 msgid "Number: %{number}."
 msgstr "Число: %{number}."
 
-#: games/duck_racing_support/presentation.rb:54 games/generated/rulebooks/duck_racing.rb:79
+#: games/duck_racing_support/presentation.rb:54 games/generated/rulebooks/duck_racing.rb:85
 msgid "Numbered balls"
 msgstr "Шары с числами"
 
@@ -26077,7 +26113,7 @@ msgstr "В свой ход сыграйте карту той же масти и
 msgid "On your turn, press Space to draw another card or Enter to keep your total. You keep drawing until you choose to stop, reach 21 or go over; only then does the next player begin."
 msgstr "В свой ход нажмите Пробел, чтобы взять ещё карту, или Enter, чтобы остановиться с текущей суммой. Вы берёте карты, пока не остановитесь, не достигнете 21 или не превысите его; только затем начинает следующий игрок."
 
-#: games/generated/rulebooks/duck_racing.rb:56
+#: games/generated/rulebooks/duck_racing.rb:62
 msgid "On your turn, press Space to draw or Enter to stand. Reaching or exceeding 21 also ends your turn, and the next player begins. You have 30 seconds for each decision; running out of time leaves you with your current total."
 msgstr "В свой ход нажмите Пробел для добора или Enter для остановки. Достижение или превышение 21 также заканчивает ход, и начинает следующий игрок. На каждое решение даётся 30 секунд; по истечении времени вы остаётесь с текущей суммой."
 
@@ -26104,7 +26140,7 @@ msgstr "Когда все готовы, звучит одна нота. Кажд
 msgid "Once the cards have been given away or set aside, the bidder can raise the final contract within the limit allowed by the marriages still held. Playing the first card accepts the current contract, so a second bid is not compulsory."
 msgstr "После передачи или откладывания карт заявитель может повысить окончательный контракт в пределах, допускаемых оставшимися на руке марьяжами. Розыгрыш первой карты подтверждает текущий контракт, поэтому повторно менять заявку необязательно."
 
-#: games/generated/rulebooks/duck_racing.rb:82
+#: games/generated/rulebooks/duck_racing.rb:88
 msgid "Once the row is empty, the higher total wins. The winner takes feathers equal to the difference, up to ten."
 msgstr "Когда ряд опустеет, побеждает большая сумма. Победитель получает разницу результатов в перьях, не больше десяти."
 
@@ -26210,11 +26246,11 @@ msgstr "Один участник становится судьёй раунда
 msgid "One person describes while their teammates guess aloud. Opponents monitor the description. Only the describing player and opponents see the target and its five forbidden words. Observers and guessing teammates cannot read the active card. Teams alternate, and every team member takes a turn describing."
 msgstr "Один человек описывает, пока его товарищи по команде угадают вслух. Соперники следят за описанием. Только описывающий игрок и соперники видят цель и пять запрещённых слов. Наблюдатели и угадающие не могут прочитать активную карту. Команды чередуются, и каждый участник команды по очереди описывает."
 
-#: games/generated/rulebooks/duck_racing.rb:117
+#: games/generated/rulebooks/duck_racing.rb:123
 msgid "One point in Audio Ball"
 msgstr "Одно очко в «Аудио Мяче»"
 
-#: games/generated/rulebooks/duck_racing.rb:125
+#: games/generated/rulebooks/duck_racing.rb:131
 msgid "One point in Axel Pong"
 msgstr "Одно очко в Axel Pong"
 
@@ -26538,7 +26574,7 @@ msgstr "Другой вариант — совместная «Башня сло
 msgid "Orchid flower"
 msgstr "Орхидея"
 
-#: games/duck_racing_support/presentation.rb:57 games/generated/rulebooks/duck_racing.rb:90
+#: games/duck_racing_support/presentation.rb:57 games/generated/rulebooks/duck_racing.rb:96
 msgid "Order the sounds"
 msgstr "Расположите звуки по высоте"
 
@@ -26784,7 +26820,7 @@ msgstr "P: читайте свои лунки в порядке посева."
 msgid "P: read your unfinished pawn positions, including the base."
 msgstr "P: прочитать позиции своих незавершивших путь фишек, включая базу."
 
-#: games/generated/rulebooks/duck_racing.rb:149
+#: games/generated/rulebooks/duck_racing.rb:155
 msgid "P: repeat the challenge instructions."
 msgstr "P: повторить инструкции испытания."
 
@@ -26833,6 +26869,10 @@ msgstr "Пара и две пары дают сумму всех пяти куб
 msgid "Pair not confirmed. Check Operations before trying again."
 msgstr "Пара не подтверждена. Перед новой попыткой откройте Операции."
 
+#: games/duck_racing.rb:148
+msgid "Pair races require four, six or eight players."
+msgstr "Для парной гонки нужны четыре, шесть или восемь игроков."
+
 #: lib/tournaments/local_participant_manager.rb:47
 msgid "Pair saved. Refresh to check the current partners."
 msgstr "Пара сохранена. Обновите список, чтобы проверить текущих партнёров."
@@ -26869,7 +26909,7 @@ msgstr "Палифико, кальца и скрытые броски"
 msgid "Palifico: ones are not wild."
 msgstr "Палифико. Единицы не заменяют другие значения."
 
-#: games/duck_racing_support/challenge_presentation.rb:209 games/duck_racing_support/presentation.rb:678
+#: games/duck_racing_support/challenge_presentation.rb:209 games/duck_racing_support/presentation.rb:713
 msgid "Paper"
 msgstr "Бумага"
 
@@ -27338,7 +27378,7 @@ msgstr "Разместите свой флот."
 msgid "Place: %{place}"
 msgstr "Место: %{place}"
 
-#: games/duck_racing_support/presentation.rb:420
+#: games/duck_racing_support/presentation.rb:446
 msgid "Placed card: %{card}, by %{player}."
 msgstr "Карта «%{card}», которую оставил игрок %{player}."
 
@@ -27423,7 +27463,7 @@ msgstr "Сыграйте карту того же цвета или значен
 msgid "Play a green light to start driving. A red light stops an opponent. Out of gas requires fuel, a flat tire requires a spare tire, and an accident requires repairs. After these three remedies, you also need a green light before driving again."
 msgstr "Сыграйте зелёный свет, чтобы начать движение. Красный свет останавливает соперника. Нехватка топлива требует топлива, прокол шины — запасного колеса, а авария — ремонта. После каждого из этих трёх способов устранения вам также нужен зелёный свет, чтобы снова начать движение."
 
-#: games/duck_racing_support/presentation.rb:442
+#: games/duck_racing_support/presentation.rb:468
 msgid "Play a random two-player challenge against your opponent."
 msgstr "Пройдите случайное испытание вдвоём с выбранным соперником."
 
@@ -27477,6 +27517,10 @@ msgstr "Сыграйте до первого очка: распознайте м
 msgid "Play from the current position"
 msgstr "Играть из текущей позиции"
 
+#: games/duck_racing.rb:106 games/duck_racing.rb:175
+msgid "Play in pairs"
+msgstr "Игра в парах"
+
 #: games/belote_support/belote_table.rb:21
 msgid "Play in partnerships, bid for trumps and score for tricks and belote."
 msgstr "Играйте парами, выбирайте козырь на торгах и получайте очки за взятки и белот."
@@ -27510,11 +27554,11 @@ msgstr "Сыграйте одну карту с руки, изменив сум�
 msgid "Play one card or an ordered packet of equal ranks. The first card must match the current suit or rank, or qualify under an active special rule. Later cards in the same packet may have different suits but must have the same rank; a joker can represent that rank. The packet is a single move. Its order matters because the last card determines the resulting table state."
 msgstr "Сыграйте одну карту или упорядоченный пакет одного достоинства. Первая карта должна подходить по масти, достоинству или действующему особому правилу. Остальные могут иметь другую масть, но то же достоинство; джокер может его заменять. Пакет — один ход. Порядок важен: последняя карта определяет состояние стола."
 
-#: games/generated/rulebooks/duck_racing.rb:118
+#: games/generated/rulebooks/duck_racing.rb:124
 msgid "Play one point at Normal difficulty. The first server is chosen at random, and the winner takes five feathers from the opponent."
 msgstr "Сыграйте одно очко на обычной сложности. Первый подающий выбирается случайно, победитель получает пять перьев от соперника."
 
-#: games/generated/rulebooks/duck_racing.rb:126
+#: games/generated/rulebooks/duck_racing.rb:132
 msgid "Play one singles point in Classic mode at Normal speed. The first server is chosen at random. The winner takes five feathers from the opponent."
 msgstr "Сыграйте одно очко одиночной игры в классическом режиме с обычной скоростью. Первый подающий выбирается случайно. Победитель получает пять перьев от соперника."
 
@@ -27759,7 +27803,7 @@ msgstr "Игра против компьютера"
 msgid "Playing alone or with others"
 msgstr "Игра в одиночку или с другими"
 
-#: games/generated/rulebooks/duck_racing.rb:25 lib/tournaments/local_fixed_team_execution_screen.rb:617
+#: games/generated/rulebooks/duck_racing.rb:31 lib/tournaments/local_fixed_team_execution_screen.rb:617
 msgid "Playing cards"
 msgstr "Розыгрыш карт"
 
@@ -28323,7 +28367,7 @@ msgstr "Подготовка отправки"
 msgid "Preparing the ball: Right arrow or A"
 msgstr "Подготовка мяча: стрелка вправо или A"
 
-#: games/duck_racing.rb:52
+#: games/duck_racing.rb:53
 msgid "Preparing the challenge."
 msgstr "Подготовка испытания."
 
@@ -28343,7 +28387,7 @@ msgstr "Подготовка следующего раунда"
 msgid "Preparing the opening bets."
 msgstr "Подготовка ставок."
 
-#: games/duck_racing_support/presentation.rb:388 games/duck_racing_support/presentation.rb:396
+#: games/duck_racing_support/presentation.rb:394 games/duck_racing_support/presentation.rb:422
 msgid "Preparing the race."
 msgstr "Подготовка гонки."
 
@@ -28512,7 +28556,7 @@ msgstr "Enter бросает кубики или открывает катего
 msgid "Press Enter to roll or to choose a displayed move. Press V to browse your pawns, Shift+V to browse all pawns, P for a summary of your pawn positions, Shift+P for a summary of the opponents' pawn positions, T for the turn and Ctrl+F1 for these rules."
 msgstr "Enter бросает кубик или выбирает показанный ход. V открывает ваши фишки, Shift+V — все фишки, P кратко читает ваши позиции, Shift+P — позиции соперников, T — очередь хода, Ctrl+F1 — эти правила."
 
-#: games/generated/rulebooks/duck_racing.rb:61
+#: games/generated/rulebooks/duck_racing.rb:67
 msgid "Press Enter to roll, then Enter again whenever you want another roll. To stop, select Save result with Down arrow and confirm with Enter. The next player then begins. A total of 25 or more ends your attempt automatically."
 msgstr "Нажмите Enter для броска, затем повторяйте Enter, пока хотите бросать ещё. Для остановки выберите стрелкой вниз «Записать результат» и подтвердите Enter. После этого начинает следующий игрок. Сумма 25 и больше автоматически завершает попытку."
 
@@ -28540,7 +28584,7 @@ msgstr "Нажмите Enter, когда все будут готовы."
 msgid "Press Enter when you are ready."
 msgstr "Когда будете готовы, нажмите Enter."
 
-#: games/generated/rulebooks/duck_racing.rb:127
+#: games/generated/rulebooks/duck_racing.rb:133
 msgid "Press Enter when you are ready. The point starts once both players have confirmed."
 msgstr "Нажмите Enter, когда готовы. Розыгрыш очка начнётся после подтверждения обоих игроков."
 
@@ -28562,6 +28606,10 @@ msgstr "L читает все торги, Ctrl+L позволяет просмо
 #: games/generated/rulebooks/mahjong.rb:162 games/generated/rulebooks/mahjong.rb:281 games/generated/rulebooks/mahjong.rb:66
 msgid "Press S to hear the current points of every player. Press M to hear how many tiles remain in the wall for drawing. These are read-only announcements: they do not draw, discard or pass, and do not reveal other hands."
 msgstr "S читает текущие очки всех игроков. M сообщает число костей в стене для добора. Эти сообщения только читают данные: не берут и не сбрасывают кости, не пасуют и не раскрывают чужие руки."
+
+#: games/generated/rulebooks/duck_racing.rb:18
+msgid "Press S to hear the pairs’ standings and each duck’s contribution. Press C for your own duck."
+msgstr "Нажмите S, чтобы узнать положение пар и вклад каждой утки. Клавиша C сообщает сведения о вашей утке."
 
 #: lib/game_surfaces/packet_cards.rb:174
 msgid "Press Shift+Enter to add or remove the current card from the prepared packet."
@@ -28597,7 +28645,7 @@ msgstr "Нажмите Пробел, чтобы взять ещё карту, и
 msgid "Press Space to jump once. While airborne, you can move and turn, but cannot fire and ordinary shots pass beneath you. Walls and pillars still block movement. You hear a jump sound and a footstep on landing. A short recovery follows landing before you can jump again. Release Space and press it again for the next jump; holding it does not repeat jumps."
 msgstr ""
 
-#: games/generated/rulebooks/duck_racing.rb:15
+#: games/generated/rulebooks/duck_racing.rb:21
 msgid "Press Space to roll, then move forward by the number shown. You can also select the roll at the bottom of your card list and press Enter. An ordinary die has results from one to six."
 msgstr "Нажмите Пробел для броска и продвиньтесь на выпавшее число клеток. Можно также выбрать бросок внизу списка карт и нажать Enter. Обычный кубик даёт результат от одного до шести."
 
@@ -29082,7 +29130,7 @@ msgstr "Вопрос"
 msgid "Question %{number}: %{error}"
 msgstr "Вопрос %{number}: %{error}"
 
-#: games/generated/rulebooks/duck_racing.rb:76
+#: games/generated/rulebooks/duck_racing.rb:82
 msgid "Question about the race"
 msgstr "Вопрос о гонке"
 
@@ -29102,11 +29150,11 @@ msgstr "Работу над вопросами можно сохранить к�
 msgid "Question editorial inbox"
 msgstr "Редакция вопросов"
 
-#: games/duck_racing_support/presentation.rb:602
+#: games/duck_racing_support/presentation.rb:637
 msgid "Question for everyone."
 msgstr "Вопрос для всех."
 
-#: games/duck_racing.rb:105
+#: games/duck_racing.rb:107
 msgid "Question language"
 msgstr "Язык вопросов"
 
@@ -29134,7 +29182,7 @@ msgstr "Вопрос сохранён. Дополните сообщение в 
 msgid "Question set"
 msgstr "Набор вопросов"
 
-#: games/duck_racing.rb:117
+#: games/duck_racing.rb:119
 msgid "Question sets"
 msgstr "Наборы вопросов"
 
@@ -29219,7 +29267,7 @@ msgstr "В Викторине ответы теперь перемешивают
 msgid "Quiz proposal: %{title}"
 msgstr "Предложение вопросов: %{title}"
 
-#: games/generated/rulebooks/duck_racing.rb:113
+#: games/generated/rulebooks/duck_racing.rb:119
 msgid "Quiz question"
 msgstr "Вопрос викторины"
 
@@ -29317,7 +29365,7 @@ msgstr "Вопрос о гонке"
 msgid "Race question."
 msgstr "Вопрос о гонке."
 
-#: games/generated/rulebooks/duck_racing.rb:140
+#: games/generated/rulebooks/duck_racing.rb:146
 msgid "Race shortcuts"
 msgstr "Клавиши гонки"
 
@@ -29332,6 +29380,10 @@ msgstr "Доведи свои четыре фишки до финиша рань
 #: games/generated/rulebooks/krowa.rb:16
 msgid "Race, where you compete to guess the same word. Depending on the setting, the winner is the person who uses fewer attempts or guesses faster."
 msgstr "«Гонка»: все соревнуются в угадывании одного слова. В зависимости от настройки побеждает тот, кому понадобилось меньше попыток или меньше времени."
+
+#: games/generated/rulebooks/duck_racing.rb:13
+msgid "Racing in pairs"
+msgstr "Гонка в парах"
 
 msgid "Rack positions exchanged."
 msgstr "Позиции стоек обменяны."
@@ -29670,7 +29722,7 @@ msgstr "Причина решения организатора"
 msgid "Rebound from the %{cushion}."
 msgstr "Отскок: %{cushion}."
 
-#: games/duck_racing_support/presentation.rb:432
+#: games/duck_racing_support/presentation.rb:458
 msgid "Receive %{count} feather."
 msgid_plural "Receive %{count} feathers."
 msgstr[0] "Получите %{count} перо."
@@ -30016,7 +30068,7 @@ msgstr ""
 msgid "Remain in the game after every other player has been eliminated. Players lose tokens for dangerous totals and are eliminated only when they cannot pay a complete penalty."
 msgstr "Останьтесь в игре после выбывания остальных. Игроки теряют жетоны за опасные суммы и выбывают лишь тогда, когда не могут полностью оплатить штраф."
 
-#: games/generated/rulebooks/duck_racing.rb:95
+#: games/generated/rulebooks/duck_racing.rb:101
 msgid "Remember a growing tune and repeat it with keys 1 to 5. Key 1 plays the lowest tone and 5 the highest. Try the tones before starting, then press Enter or Space when ready."
 msgstr "Запоминайте растущую мелодию и повторяйте её клавишами 1–5. Клавиша 1 даёт самый низкий звук, 5 — самый высокий. Перед началом попробуйте звуки, затем нажмите Enter или Пробел, когда готовы."
 
@@ -30214,7 +30266,7 @@ msgstr "Ремонт"
 msgid "Repeat a drum pattern with F and J. Before starting, try both sounds, then press Enter or Space when ready. Once everyone is ready, you hear a pattern of six to ten beats."
 msgstr "Повторите барабанный ритм клавишами F и J. Перед началом попробуйте оба звука и нажмите Enter или Пробел, когда готовы. После готовности всех звучит образец из шести–десяти ударов."
 
-#: games/generated/rulebooks/duck_racing.rb:87
+#: games/generated/rulebooks/duck_racing.rb:93
 msgid "Repeat a drum pattern with F and J. Try both sounds, then press Enter or Space to start your own attempt. You hear a pattern of six to ten beats."
 msgstr "Повторите барабанный ритм клавишами F и J. Попробуйте оба звука, затем нажмите Enter или Пробел для начала собственной попытки. Прозвучит образец из шести–десяти ударов."
 
@@ -30226,7 +30278,7 @@ msgstr "Повторяйте мелодию, которая становится
 msgid "Repeat difficult combinations. If a particular key or word gives you trouble, spend some extra time practicing it."
 msgstr "Повторяйте сложные сочетания. Если определённая клавиша или слово вызывают трудности, уделите им дополнительное время."
 
-#: games/duck_racing_support/presentation.rb:56 games/generated/rulebooks/duck_racing.rb:86
+#: games/duck_racing_support/presentation.rb:56 games/generated/rulebooks/duck_racing.rb:92
 msgid "Repeat the rhythm"
 msgstr "Повторите ритм"
 
@@ -30304,7 +30356,7 @@ msgstr "Вопрос с ошибкой"
 msgid "Reporting a question"
 msgstr "Сообщение об ошибке в вопросе"
 
-#: games/generated/rulebooks/duck_racing.rb:138
+#: games/generated/rulebooks/duck_racing.rb:144
 msgid "Reporting questions"
 msgstr "Сообщения об ошибках в вопросах"
 
@@ -30376,7 +30428,7 @@ msgstr "Повторное перемешивание сброса"
 msgid "Reshuffling an exhausted deck during a deal now has a short announcement and its own sound in UNO, Makao, 99, Rummy and draw Poker."
 msgstr "Перетасовка исчерпанной колоды во время сдачи теперь сопровождается коротким объявлением и своим звуком в UNO, Макао, 99, Рамми и Покере с добором."
 
-#: games/generated/rulebooks/duck_racing.rb:16
+#: games/generated/rulebooks/duck_racing.rb:22
 msgid "Resolve what happens on your landing square before the next player takes a turn. If a card or move starts a challenge, finish it before continuing."
 msgstr "Обработайте события клетки остановки до хода следующего игрока. Если карта или движение запускают испытание, закончите его перед продолжением."
 
@@ -30408,7 +30460,7 @@ msgstr ""
 msgid "Restore the ordinary six-sided die for yourself or another duck."
 msgstr "Верни себе или другой утке обычный кубик с результатами от 1 до 6."
 
-#: games/duck_racing_support/presentation.rb:441
+#: games/duck_racing_support/presentation.rb:467
 msgid "Restore the ordinary six-sided die."
 msgstr "Верните обычный шестигранный кубик."
 
@@ -30541,7 +30593,7 @@ msgstr "Прежде чем ходить другими шашками, верн
 msgid "Returning to the table preserves your chat draft, cursor position and selected field. Events announced while you were in another window are not announced again."
 msgstr "Возврат к столу сохраняет ваш черновик чата, положение курсора и выбранное поле. События, объявленные, пока вы были в другом окне, не объявляются снова."
 
-#: games/duck_racing_support/presentation.rb:661
+#: games/duck_racing_support/presentation.rb:696
 msgid "Returns to lap %{lap}."
 msgstr "Возвращается на круг %{lap}."
 
@@ -30800,11 +30852,11 @@ msgstr "Риичи: перевод хан и фу в очки"
 msgid "Riichi: fu for sets and waits"
 msgstr "Риичи: фу за наборы и ожидания"
 
-#: games/duck_racing_support/presentation.rb:508
+#: games/duck_racing_support/presentation.rb:534
 msgid "Ripples spread across the pond."
 msgstr "По воде расходятся круги."
 
-#: games/duck_racing_support/presentation.rb:49 games/generated/rulebooks/duck_racing.rb:59
+#: games/duck_racing_support/presentation.rb:49 games/generated/rulebooks/duck_racing.rb:65
 msgid "Risky dice"
 msgstr "Рискованные кубики"
 
@@ -30822,7 +30874,7 @@ msgctxt "poker"
 msgid "River"
 msgstr "Ривер"
 
-#: games/duck_racing_support/challenge_presentation.rb:209 games/duck_racing_support/presentation.rb:678
+#: games/duck_racing_support/challenge_presentation.rb:209 games/duck_racing_support/presentation.rb:713
 msgid "Rock"
 msgstr "Камень"
 
@@ -30830,11 +30882,11 @@ msgstr "Камень"
 msgid "Rock beats scissors, scissors beat paper, and paper beats rock. The winner takes three feathers. Matching choices tie without another round. If only one player chooses in time, that player wins; if neither does, there is no winner."
 msgstr "Камень бьёт ножницы, ножницы — бумагу, бумага — камень. Победитель получает три пера. Одинаковые выборы дают ничью без повторного раунда. Если вовремя выбрал только один игрок, он побеждает; если никто — победителя нет."
 
-#: games/generated/rulebooks/duck_racing.rb:47
+#: games/generated/rulebooks/duck_racing.rb:53
 msgid "Rock beats scissors, scissors beat paper, and paper beats rock. The winner takes three feathers. Matching choices tie. If only one player answers, that player wins."
 msgstr "Камень бьёт ножницы, ножницы — бумагу, бумага — камень. Победитель получает три пера. Одинаковые выборы дают ничью. Если ответил только один игрок, он побеждает."
 
-#: games/duck_racing_support/presentation.rb:46 games/generated/rulebooks/duck_racing.rb:45
+#: games/duck_racing_support/presentation.rb:46 games/generated/rulebooks/duck_racing.rb:51
 msgid "Rock, paper, scissors"
 msgstr "Камень, ножницы, бумага"
 
@@ -30961,7 +31013,7 @@ msgstr "Бросайте два кубика и прибавляйте кажд�
 msgid "Roll two dice and add each roll to your total, trying to get close to 25 without exceeding it. Press Enter to roll. You may press Enter again for another roll, or select Save result with Down arrow and press Enter to stop."
 msgstr "Бросайте два кубика и прибавляйте каждый бросок к сумме, стараясь приблизиться к 25, но не превысить. Enter делает бросок. Можно снова нажать Enter для следующего броска или выбрать стрелкой вниз «Записать результат» и подтвердить Enter для остановки."
 
-#: games/generated/rulebooks/duck_racing.rb:60
+#: games/generated/rulebooks/duck_racing.rb:66
 msgid "Roll two dice and keep adding the results. The highest total of 25 or less wins."
 msgstr "Бросайте два кубика и складывайте результаты. Побеждает наибольшая сумма, не превышающая 25."
 
@@ -31443,7 +31495,7 @@ msgstr "S — прочитать счёт, включая победы в рау
 msgid "S: choose a defence against the third shot type, or play that shot after preparing."
 msgstr "S: выбрать защиту от третьего типа удара или выполнить такой удар после подготовки."
 
-#: games/generated/rulebooks/duck_racing.rb:146
+#: games/generated/rulebooks/duck_racing.rb:152
 msgid "S: everyone's race status."
 msgstr "S: положение всех участников гонки."
 
@@ -31708,7 +31760,7 @@ msgstr "Сохранённый матч %{match}, встреча %{leg}; поб�
 msgid "Saving Daily Krowa"
 msgstr "Сохранение Daily Krowa"
 
-#: games/generated/rulebooks/duck_racing.rb:135
+#: games/generated/rulebooks/duck_racing.rb:141
 msgid "Saving and interrupted challenges"
 msgstr "Сохранение и прерванные испытания"
 
@@ -31832,7 +31884,7 @@ msgctxt "categories"
 msgid "Scientist"
 msgstr "Учёный"
 
-#: games/duck_racing_support/challenge_presentation.rb:209 games/duck_racing_support/presentation.rb:678
+#: games/duck_racing_support/challenge_presentation.rb:209 games/duck_racing_support/presentation.rb:713
 msgid "Scissors"
 msgstr "Ножницы"
 
@@ -32143,7 +32195,7 @@ msgstr "Выберите прицельный шар клавишами L или
 msgid "Select at least one category for the custom pool."
 msgstr "Выберите хотя бы одну категорию для собственного набора."
 
-#: games/duck_racing.rb:148
+#: games/duck_racing.rb:151
 msgid "Select at least one challenge for the whole group and for a duel."
 msgstr "Выберите хотя бы одно испытание для всей группы и одно для поединка."
 
@@ -33213,7 +33265,7 @@ msgstr "Сигналы боковых стен выключены."
 msgid "Side-wall cues: tones."
 msgstr "Сигналы боковых стен: тоны."
 
-#: games/duck_racing_support/presentation.rb:58 games/generated/rulebooks/duck_racing.rb:94
+#: games/duck_racing_support/presentation.rb:58 games/generated/rulebooks/duck_racing.rb:100
 msgid "Simon"
 msgstr "Саймон"
 
@@ -33289,7 +33341,7 @@ msgstr "Слова из шести букв: 42 попытки"
 msgid "Sixes"
 msgstr "Шестёрки"
 
-#: games/duck_racing_support/presentation.rb:439
+#: games/duck_racing_support/presentation.rb:465
 msgid "Skip %{count} turn."
 msgid_plural "Skip %{count} turns."
 msgstr[0] "Пропустите %{count} ход."
@@ -33319,7 +33371,7 @@ msgstr "Пропустить этот вопрос"
 msgid "Skipped"
 msgstr "Пропущено"
 
-#: games/duck_racing_support/presentation.rb:381
+#: games/duck_racing_support/presentation.rb:387
 msgid "Skipping %{count} more turn."
 msgid_plural "Skipping %{count} more turns."
 msgstr[0] "Вы пропустите ещё %{count} ход."
@@ -33365,11 +33417,11 @@ msgstr "Малый стрит"
 msgid "Small straight needs four consecutive different values and gives 30; the fifth die may be anything. Large straight needs all five consecutive values and gives 40. Repeated numbers cannot fill a gap: 1, 2, 2, 4, 5 is not a straight."
 msgstr "Малый стрит требует четыре последовательных разных значения и даёт 30; пятая кость может быть любой. Большой стрит требует все пять последовательных значений и даёт 40. Повторяющиеся числа не могут заполнять пропуск: 1, 2, 2, 4, 5 не является стритом."
 
-#: games/duck_racing_support/presentation.rb:502
+#: games/duck_racing_support/presentation.rb:528
 msgid "Small waves lap against the left bank."
 msgstr "Мелкие волны омывают левый берег."
 
-#: games/duck_racing_support/presentation.rb:519
+#: games/duck_racing_support/presentation.rb:545
 msgid "Smooth pebbles line the right bank."
 msgstr "На правом берегу лежат гладкие камешки."
 
@@ -33584,7 +33636,7 @@ msgstr "Звуковые пары."
 msgid "Sound pack (only for you)"
 msgstr "Набор звуков (только для вас)"
 
-#: games/duck_racing_support/presentation.rb:59 games/generated/rulebooks/duck_racing.rb:98
+#: games/duck_racing_support/presentation.rb:59 games/generated/rulebooks/duck_racing.rb:104
 msgid "Sound pairs"
 msgstr "Звуковые пары"
 
@@ -33773,7 +33825,7 @@ msgstr "Пробел: прочитать, какие кубики отложен
 msgid "Space: request rent when manual collection is available."
 msgstr "Пробел: запросить аренду, когда доступен ручной сбор."
 
-#: games/generated/rulebooks/duck_racing.rb:143
+#: games/generated/rulebooks/duck_racing.rb:149
 msgid "Space: roll the die."
 msgstr "Пробел: бросить кубик."
 
@@ -33915,7 +33967,7 @@ msgstr "Весна"
 msgid "Square %{square}. %{description}"
 msgstr "Клетка %{square}. %{description}"
 
-#: games/duck_racing_support/presentation.rb:422
+#: games/duck_racing_support/presentation.rb:448
 msgid "Square %{square}: %{name}. %{description}"
 msgstr "Клетка %{square}: %{name}. %{description}"
 
@@ -33923,11 +33975,11 @@ msgstr "Клетка %{square}: %{name}. %{description}"
 msgid "Square 19 has three separate chances, each 60%: gain a feather, draw a card and miss a turn. Any combination can occur. On square 27, everyone passes their entire hand to the next player."
 msgstr "На клетке 19 три независимых шанса по 60%: получить перо, взять карту и пропустить ход. Может сработать любое сочетание. На клетке 27 все передают свои руки целиком следующему игроку."
 
-#: games/generated/rulebooks/duck_racing.rb:20
+#: games/generated/rulebooks/duck_racing.rb:26
 msgid "Squares and encounters"
 msgstr "Клетки и встречи"
 
-#: games/generated/rulebooks/duck_racing.rb:21
+#: games/generated/rulebooks/duck_racing.rb:27
 msgid "Squares can give you cards or feathers, move your duck, make you miss turns or ask a question. Press V to explore the track and hear each square's description, the ducks there and any card left on it."
 msgstr "Клетки могут давать карты или перья, перемещать утку, заставлять пропускать ходы или задавать вопрос. V позволяет просмотреть трассу: описание каждой клетки, уток на ней и оставленную карту."
 
@@ -34026,7 +34078,7 @@ msgstr "Начать турнир"
 msgid "Start typing before saving the game."
 msgstr "Начните печать перед сохранением."
 
-#: games/generated/rulebooks/duck_racing.rb:52
+#: games/generated/rulebooks/duck_racing.rb:58
 msgid "Start with two cards and try to get as close to 21 as possible without going over. Each player has a separate 52-card deck."
 msgstr "Начните с двух карт и постарайтесь приблизиться к 21, не превысив. У каждого отдельная колода из 52 карт."
 
@@ -34352,7 +34404,7 @@ msgstr "Сумма записей: %{total}"
 msgid "Summer"
 msgstr "Лето"
 
-#: games/duck_racing_support/presentation.rb:504
+#: games/duck_racing_support/presentation.rb:530
 msgid "Sunshine warms the south bank."
 msgstr "Солнце согревает южный берег."
 
@@ -34376,7 +34428,7 @@ msgstr "Суперперехваты по значению"
 msgid "Supplementary Chance and Community Chest cards"
 msgstr "Дополнительные карты «Шанса» и «Общественной казны»"
 
-#: games/duck_racing_support/presentation.rb:520
+#: games/duck_racing_support/presentation.rb:546
 msgid "Supplies wait in baskets by the path."
 msgstr "У тропинки стоят корзины с припасами."
 
@@ -34504,7 +34556,7 @@ msgstr "T — объявить, чей ход."
 msgid "T: check who is serving and the connection status."
 msgstr "T: проверьте, кто обслуживает, и состояние соединения."
 
-#: games/generated/rulebooks/duck_racing.rb:147
+#: games/generated/rulebooks/duck_racing.rb:153
 msgid "T: current turn or challenge."
 msgstr "T: текущий ход или испытание."
 
@@ -34742,7 +34794,7 @@ msgstr "Делайте перерывы. Если вы теряете конце
 msgid "Take one card from the public space"
 msgstr "Взять одну карту из открытой области"
 
-#: games/duck_racing_support/presentation.rb:436
+#: games/duck_racing_support/presentation.rb:462
 msgid "Take one random card from your opponent."
 msgstr "Заберите у соперника одну случайную карту."
 
@@ -34774,11 +34826,11 @@ msgstr "По очереди играйте карты, не превышая с�
 msgid "Take turns playing one card and follow the suit led if possible. Without that suit, discard any card, except that on the first trick you must avoid penalty cards if you have a safe card. The highest card of the suit led wins the trick and leads next. You may lead hearts only after someone has discarded a heart, unless your hand contains only hearts."
 msgstr "Ходите по одной карте в масть первой карты, если можете. Без этой масти можно сбросить любую карту, но в первой взятке нельзя сбрасывать штрафную, если есть другая. Старшая карта масти хода берёт взятку, её владелец ходит следующим. С червей можно ходить после сброса червы на другую масть или если остались только червы."
 
-#: games/generated/rulebooks/duck_racing.rb:49
+#: games/generated/rulebooks/duck_racing.rb:55
 msgid "Take turns rolling once each. Press Enter on your turn; if ten seconds pass, the game rolls for you."
 msgstr "По очереди делайте по одному броску. В свой ход нажмите Enter; через десять секунд игра бросает за вас."
 
-#: games/generated/rulebooks/duck_racing.rb:100
+#: games/generated/rulebooks/duck_racing.rb:106
 msgid "Take turns uncovering two positions by pressing their digits. Listen to your opponent's choices too and remember where the sounds are. A matching pair is removed and scores a point; a mismatch is hidden again."
 msgstr "По очереди открывайте две позиции нажатием их цифр. Слушайте также выборы соперника и запоминайте расположение звуков. Совпавшая пара удаляется и даёт очко; несовпавшая скрывается снова."
 
@@ -34895,7 +34947,7 @@ msgstr "Команда %{team}"
 msgid "Team %{team} (%{players})"
 msgstr ""
 
-#: lib/game_teams.rb:74
+#: lib/game_teams.rb:87
 msgid "Team %{team} must contain exactly %{count} players; it currently contains %{actual}."
 msgstr "В команде %{team} должно быть ровно %{count} игроков; сейчас %{actual}."
 
@@ -35527,7 +35579,7 @@ msgstr "Доска в обычной ориентации."
 msgid "The bonus for additional Yahtzees is enabled by default. First you must have written 50 in the Yahtzee row. Each later five-of-a-kind that you score in another row then adds 100 bonus points. A zero in Yahtzee does not unlock this bonus."
 msgstr "Бонус за повторные ятзи включён по умолчанию. Для него в категории «Ятзи» должно быть записано 50 очков. После этого каждые пять одинаковых кубиков, записанные в другую категорию, приносят ещё 100 бонусных очков. Ноль в «Ятзи» не даёт права на этот бонус."
 
-#: games/duck_racing_support/presentation.rb:514
+#: games/duck_racing_support/presentation.rb:540
 msgid "The bottom disappears into the dark water."
 msgstr "Дно скрывается в тёмной воде."
 
@@ -35547,7 +35599,7 @@ msgstr "Списки зданий и продаж показывают цвет,
 msgid "The call amount has changed to %{amount}. Choose your raise again."
 msgstr "Сумма колла изменилась на %{amount}. Выберите повышение заново."
 
-#: games/duck_racing_support/presentation.rb:433
+#: games/duck_racing_support/presentation.rb:459
 msgid "The card's owner takes %{count} feather from the affected duck."
 msgid_plural "The card's owner takes %{count} feathers from the affected duck."
 msgstr[0] "Владелец карты забирает у этой утки %{count} перо."
@@ -35591,7 +35643,7 @@ msgstr "Список испытаний определяет, какие из н
 msgid "The challenge checklist selects which activities can be drawn. All twenty are initially enabled. Keep at least one suitable for the whole group as well as a duel. Two-player activities are never drawn for a larger group."
 msgstr "Список испытаний определяет, какие из них могут выпасть. Изначально включены все двадцать. Оставьте хотя бы одно для всей группы и одно для дуэлей. Испытания на двоих никогда не выпадают большей группе."
 
-#: games/duck_racing_support/presentation.rb:700
+#: games/duck_racing_support/presentation.rb:739
 msgid "The challenge ends in a draw."
 msgstr "Испытание заканчивается ничьей."
 
@@ -35874,7 +35926,7 @@ msgstr "Стопка сброса пуста."
 msgid "The display name could not be updated at the current table."
 msgstr "Обновить отображаемое имя за текущим столом не удалось."
 
-#: games/duck_racing_support/presentation.rb:503
+#: games/duck_racing_support/presentation.rb:529
 msgid "The diving board bends over the water."
 msgstr "Трамплин прогибается над водой."
 
@@ -36138,7 +36190,7 @@ msgstr "Свободный шар оставил сопернику снукер
 msgid "The full Witcher set combines its two subject collections. Witcher — games contains game-related questions; Witcher — books and adaptations contains books and screen adaptations. Choose the full set for a mixture or the narrower set for that medium. The accepted answer comes from the chosen question data, not a live search or a judge's decision during play."
 msgstr "Полный набор Ведьмака объединяет его две тематические коллекции. Ведьмак — игры содержит вопросы, связанные с играми; Ведьмак — книги и адаптации содержит книги и экранизации. Выбирайте полный набор для смеси или более узкий набор для конкретного медиа. Принятый ответ берётся из выбранных данных вопросов, а не из онлайн-поиска или решения судьи во время игры."
 
-#: games/generated/rulebooks/duck_racing.rb:34
+#: games/generated/rulebooks/duck_racing.rb:40
 msgid "The further ahead of the last duck you are, the longer you stay frozen. The distance includes whole laps:"
 msgstr "Чем больше ваш отрыв от последней утки, тем дольше заморозка. В расстоянии учитываются полные круги:"
 
@@ -36298,7 +36350,7 @@ msgstr "Раздача завершена."
 msgid "The hand size must be from 3 to 15."
 msgstr "Начальная рука должна содержать от 3 до 15 карт."
 
-#: games/generated/rulebooks/duck_racing.rb:112
+#: games/generated/rulebooks/duck_racing.rb:118
 msgid "The highest average across the five shots wins. Each ten percentage points of advantage, rounded up, earns one feather from that opponent."
 msgstr "Побеждает наибольшая средняя оценка пяти выстрелов. Каждые десять процентных пунктов преимущества с округлением вверх приносят одно перо от соперника."
 
@@ -36334,7 +36386,7 @@ msgstr "Взятку забирает старшая пика. Если пик �
 msgid "The highest total no greater than 21 wins. Each loser pays the difference between their total and the winner's, even after going over. Exceeding 21 also costs one additional feather for each point over, paid to the game. With totals of 20 and 24, the loser gives the winner four feathers and loses three more. If everyone goes over, only these additional penalties are paid."
 msgstr "Побеждает наибольшая сумма, не превышающая 21. Каждый проигравший отдаёт разницу своей суммы и результата победителя, даже после перебора. За каждое очко сверх 21 дополнительно теряется одно перо в пользу игры. При суммах 20 и 24 проигравший отдаёт победителю четыре пера и теряет ещё три. Если перебор у всех, платятся только эти дополнительные штрафы."
 
-#: games/generated/rulebooks/duck_racing.rb:57
+#: games/generated/rulebooks/duck_racing.rb:63
 msgid "The highest total of 21 or less wins. Each loser pays the difference between their total and the winner's in feathers. Going over 21 also costs one extra feather for each point over, paid to the game."
 msgstr "Побеждает наибольшая сумма до 21 включительно. Каждый проигравший отдаёт победителю разницу результатов в перьях. За каждое очко сверх 21 также теряется ещё одно перо в пользу игры."
 
@@ -36354,7 +36406,7 @@ msgstr "Ведущий может сохранить гонку или Word Towe
 msgid "The host changes the word. Race attempts and time start over."
 msgstr "Ведущий меняет слово. Попытки и время в «Гонке» отсчитываются заново."
 
-#: games/generated/rulebooks/duck_racing.rb:131
+#: games/generated/rulebooks/duck_racing.rb:137
 msgid "The host chooses these settings before the race:"
 msgstr "Перед гонкой хозяин выбирает следующие настройки:"
 
@@ -37004,7 +37056,7 @@ msgstr "Победитель розыгрыша очка получает пят
 msgid "The poison has ended."
 msgstr ""
 
-#: games/duck_racing_support/presentation.rb:501
+#: games/duck_racing_support/presentation.rb:527
 msgid "The pond stretches out before you."
 msgstr "Перед тобой раскинулся пруд."
 
@@ -37084,11 +37136,11 @@ msgstr "Вопросы отправлены, но не удалось удали
 msgid "The questions were sent, but the server draft could not be removed. You can safely retry or delete it later."
 msgstr "Вопросы отправлены, но удалить черновик с сервера не удалось. Можно безопасно повторить операцию или удалить его позже."
 
-#: games/duck_racing_support/presentation.rb:554
+#: games/duck_racing_support/presentation.rb:580
 msgid "The race has started."
 msgstr "Гонка началась."
 
-#: games/generated/rulebooks/duck_racing.rb:42
+#: games/generated/rulebooks/duck_racing.rb:48
 msgid "The race pauses while you play a challenge. Some challenges are for two players; others can involve a group. In turn-based challenges, the starting player is chosen at random."
 msgstr "На время испытания гонка приостанавливается. Некоторые испытания рассчитаны на двоих, другие — и на группу. В пошаговых испытаниях первый игрок выбирается случайно."
 
@@ -37263,7 +37315,7 @@ msgstr "Запланированное время матча закончило�
 msgid "The scheduled match time has not started yet."
 msgstr "Запланированное время матча ещё не наступило."
 
-#: games/duck_racing.rb:187
+#: games/duck_racing.rb:190
 msgid "The score cannot be verified without the question sets used to start this race."
 msgstr "Для проверки счёта нужны те наборы вопросов, с которыми началась гонка."
 
@@ -37394,7 +37446,7 @@ msgstr "Выбранные пакеты вопросов не совпадают
 msgid "The selected question set contains no questions."
 msgstr "Выбранный набор вопросов пуст."
 
-#: games/duck_racing.rb:151 games/duck_racing.rb:165
+#: games/duck_racing.rb:154 games/duck_racing.rb:168
 msgid "The selected questions are unavailable. Choose an installed set."
 msgstr "Выбранные вопросы недоступны. Выбери установленный набор."
 
@@ -37509,7 +37561,7 @@ msgstr "Шесть раундов"
 msgid "The social variant has no house hand. Players take turns dealing, rotating the dealing seat every round. After the common ante and betting round, the dealing player presses D to deal. Everyone plays against the other players, with ordinary hit/stand decisions. There is no splitting, doubling, house payout or natural bonus. Contribution levels form pots; the highest eligible total up to 21 wins each layer, and exact ties split it. If all eligible hands bust, that layer is refunded. Chips are conserved. The dealer plays last and the next round moves to the next solvent seat. This is the Power Games social format, not the casino bank game."
 msgstr "Руки крупье нет. Игроки раздают по очереди. После общего анте и торговли раздающий нажимает D. Все играют друг против друга, добирая или останавливаясь. Нет сплита, удвоения, выплаты банка и бонуса за натуральный блэкджек. Взносы образуют банки; лучший допущенный итог до 21 выигрывает слой, равные делят его. Если все перебрали, слой возвращается. Сумма фишек сохраняется. Раздающий играет последним, следующий раунд раздаёт следующее платёжеспособное место. Это формат Power Games."
 
-#: games/duck_racing_support/presentation.rb:512
+#: games/duck_racing_support/presentation.rb:538
 msgid "The soft nest looks like a good place for a nap."
 msgstr "В мягком гнезде так и хочется вздремнуть."
 
@@ -37533,7 +37585,7 @@ msgstr "Начатый матч отменён в турнире. История
 msgid "The starter has not been turned up yet."
 msgstr "Стартовая карта ещё не открыта."
 
-#: games/duck_racing_support/presentation.rb:499
+#: games/duck_racing_support/presentation.rb:525
 msgid "The starting line is marked on the bank."
 msgstr "На берегу видна линия старта."
 
@@ -37869,7 +37921,7 @@ msgstr "На трассе 30 клеток. Каждый начинает на к
 msgid "The track has 30 squares. Everyone starts on square 1 with three cards and six feathers for each lap in the race. A three-lap race, the default, therefore gives you 18 feathers at the start. Completing another lap does not grant more."
 msgstr "На трассе 30 клеток. Все начинают на клетке 1 с тремя картами и шестью перьями на каждый круг гонки. В обычной гонке на три круга это 18 начальных перьев. Прохождение нового круга дополнительных перьев не даёт."
 
-#: games/duck_racing_support/presentation.rb:522
+#: games/duck_racing_support/presentation.rb:548
 msgid "The trees open onto a small clearing."
 msgstr "Между деревьями открывается небольшая поляна."
 
@@ -37946,15 +37998,15 @@ msgstr "Комната голосового чата временно недос
 msgid "The voice invitation was not confirmed. Try again shortly."
 msgstr "Приглашение в беседу не подтверждено. Попробуйте чуть позже."
 
-#: games/duck_racing_support/presentation.rb:511
+#: games/duck_racing_support/presentation.rb:537
 msgid "The water here is pleasantly warm."
 msgstr "Здесь вода приятно тёплая."
 
-#: games/duck_racing_support/presentation.rb:506
+#: games/duck_racing_support/presentation.rb:532
 msgid "The water is cool in the shade of the trees."
 msgstr "В тени деревьев вода прохладная."
 
-#: games/duck_racing_support/presentation.rb:513
+#: games/duck_racing_support/presentation.rb:539
 msgid "The water swirls around you."
 msgstr "Вода вокруг тебя закручивается в водоворот."
 
@@ -37994,14 +38046,14 @@ msgstr "Виджет теперь поддерживает 30 предустан
 msgid "The win target has not been reached. Prepare the next game in this knockout series."
 msgstr "Нужное число побед ещё не достигнуто. Подготовьте следующую партию этой серии плей-офф."
 
-#: games/generated/rulebooks/duck_racing.rb:44
+#: games/generated/rulebooks/duck_racing.rb:50
 msgid "The winner takes feathers from each loser at the challenge's stated rate. If players tie for first place, no feathers change hands. If you owe more than you have, you give up your remaining feathers."
 msgstr "Победитель получает перья от каждого проигравшего по ставке испытания. Если первое место делят несколько игроков, перья не передаются. Если вы должны больше, чем имеете, отдайте все оставшиеся перья."
 
 msgid "The winner takes the three revealed talon cards, then gives one card to each opponent in the announced order. Each recipient learns only their own card. After these transfers, the bidder can raise the final contract within the limit allowed by the marriages still held. Playing the first card accepts the current contract, so a second bid is not compulsory."
 msgstr "Победитель берёт три открытые карты из прикупа, затем отдаёт по одной карте каждому противнику в объявленном порядке. Каждый получатель узнает только свою карту. После этих передач заявитель может повысить окончательный контракт в пределах, разрешённых оставшимися марьяжами. Выложенная первая карта подтверждает текущий контракт, поэтому второй ставки не требуется."
 
-#: games/generated/rulebooks/duck_racing.rb:67
+#: games/generated/rulebooks/duck_racing.rb:73
 msgid "The winner takes up to five feathers from each opponent. The amount depends on how much closer the winner was. For example, if the target is 47, guesses of 46 and 35 give an advantage of 11."
 msgstr "Победитель получает до пяти перьев от каждого соперника. Сумма зависит от преимущества в близости к цели. Например, при цели 47 предположения 46 и 35 дают преимущество 11."
 
@@ -38340,7 +38392,7 @@ msgstr "Эти кости не составляют пару."
 msgid "Thick die"
 msgstr "Тяжёлый кубик"
 
-#: games/duck_racing_support/presentation.rb:515
+#: games/duck_racing_support/presentation.rb:541
 msgid "Thick reeds shelter you from the wind."
 msgstr "Густые камыши защищают тебя от ветра."
 
@@ -39413,7 +39465,7 @@ msgstr "Чтобы разместить корабль, нажмите Enter н�
 msgid "To save a solo or multiplayer game, the host presses Ctrl+S or chooses Save the game and close the table from the table's context menu. Typing pauses while each unfinished player confirms their progress. Confirm the save to store the game on your Elten account and close the table for everyone. If saving fails, the table remains open; Resume typing without saving cancels the pause."
 msgstr "Чтобы сохранить одиночную или сетевую игру, ведущий нажимает Ctrl+S или выбирает «Сохранить партию и закрыть стол» в контекстном меню стола. Печать приостанавливается, пока каждый ещё не закончивший игрок подтверждает свой прогресс. Подтвердите сохранение, чтобы записать игру в свою учётную запись Elten и закрыть стол для всех. Если сохранить не удалось, стол остаётся открытым; команда «Продолжить печать без сохранения» отменяет паузу."
 
-#: games/generated/rulebooks/duck_racing.rb:92
+#: games/generated/rulebooks/duck_racing.rb:98
 msgid "To swap two notes, press Shift with the first position's digit, then Shift with the second. You hear both notes after the swap."
 msgstr "Для обмена двух нот нажмите Shift с цифрой первой позиции, затем Shift с цифрой второй. После обмена прозвучат обе ноты."
 
@@ -39905,7 +39957,7 @@ msgctxt "categories"
 msgid "Tree or shrub"
 msgstr "Дерево или кустарник"
 
-#: games/duck_racing_support/presentation.rb:500
+#: games/duck_racing_support/presentation.rb:526
 msgid "Trees rustle above the water."
 msgstr "Над водой шелестят деревья."
 
@@ -39965,7 +40017,7 @@ msgstr "С козырем: выбор одной из четырёх масте�
 msgid "Try all the positions before starting, then press Enter or Space when ready. Once everyone has confirmed, five targets appear in turn, with three seconds to answer each."
 msgstr "Перед началом попробуйте все позиции, затем нажмите Enter или Пробел, когда готовы. После подтверждения всех по очереди появляются пять целей; на каждую даётся три секунды."
 
-#: games/generated/rulebooks/duck_racing.rb:104
+#: games/generated/rulebooks/duck_racing.rb:110
 msgid "Try all the positions, then press Enter or Space to start your own attempt. Five targets appear in turn, with three seconds to answer each."
 msgstr "Попробуйте все позиции, затем нажмите Enter или Пробел для начала собственной попытки. По очереди появляются пять целей; на каждую даётся три секунды."
 
@@ -40081,7 +40133,7 @@ msgstr "Ход: %{player}."
 msgid "Turned-up card: %{card}."
 msgstr "Открытая карта: %{card}."
 
-#: games/duck_racing_support/presentation.rb:48 games/generated/rulebooks/duck_racing.rb:51
+#: games/duck_racing_support/presentation.rb:48 games/generated/rulebooks/duck_racing.rb:57
 msgid "Twenty-one"
 msgstr "Двадцать одно"
 
@@ -40146,14 +40198,14 @@ msgstr "Два игрока ходят по очереди на доске из 
 msgid "Two players begin from the standard chess position on an 8 by 8 board. White moves first. Each side has a king, queen, two rooks, two bishops, two knights and eight pawns. Capture an opposing piece by moving to its field. You cannot capture your own piece or make a move that leaves your king attacked."
 msgstr "Два игрока начинают со стандартной позиции на доске 8 на 8. Белые ходят первыми. У каждой стороны король, ферзь, две ладьи, два слона, два коня и восемь пешек. Для взятия перейдите на поле соперника. Нельзя брать свои фигуры или оставлять короля под боем."
 
-#: games/generated/rulebooks/duck_racing.rb:46
+#: games/generated/rulebooks/duck_racing.rb:52
 msgid "Two players choose rock, paper or scissors with the arrow keys and confirm with Enter. You have 15 seconds."
 msgstr "Два игрока выбирают камень, ножницы или бумагу стрелками и подтверждают Enter. Даётся 15 секунд."
 
 msgid "Two players move on the dark fields of a square board. White starts from the bottom and moves first. A man normally moves one empty field diagonally forward. It captures by jumping over an adjacent opposing piece onto the empty field beyond. On reaching the opposite end it becomes a king."
 msgstr "Два игрока ходят по тёмным полям квадратной доски. Белые начинают снизу и ходят первыми. Простая шашка обычно идёт на одно свободное поле по диагонали вперёд. При взятии перепрыгивает соседнюю шашку соперника на свободное поле за ней. Дойдя до противоположного края, становится дамкой."
 
-#: games/generated/rulebooks/duck_racing.rb:80
+#: games/generated/rulebooks/duck_racing.rb:86
 msgid "Two players take turns collecting balls from a row of twelve. The values can be positive or negative. Aim to finish with a higher total than your opponent."
 msgstr "Два игрока по очереди берут шары из ряда двенадцати. Стоимость шаров может быть положительной или отрицательной. Постарайтесь закончить с большей суммой, чем у соперника."
 
@@ -40341,7 +40393,7 @@ msgstr "Вид косметического средства"
 msgid "Type of problem"
 msgstr "Тип проблемы"
 
-#: games/generated/rulebooks/duck_racing.rb:77
+#: games/generated/rulebooks/duck_racing.rb:83
 msgid "Type the answer to a question about the race: a player's square, lap, feathers or number of cards. You can check these details with C and S."
 msgstr "Введите ответ на вопрос о гонке: клетке, круге, перьях или количестве карт игрока. Эти сведения можно проверить клавишами C и S."
 
@@ -40902,7 +40954,7 @@ msgstr "W или стрелка вверх — первый тип удара, D
 msgid "Use a Get out of jail card"
 msgstr "Использовать карту выхода из тюрьмы"
 
-#: games/duck_racing_support/presentation.rb:441
+#: games/duck_racing_support/presentation.rb:467
 msgid "Use a die from 1 to %{sides} for %{count} race roll."
 msgid_plural "Use a die from 1 to %{sides} for %{count} race rolls."
 msgstr[0] "Используйте кубик от 1 до %{sides} в течение %{count} броска в гонке."
@@ -41099,7 +41151,7 @@ msgstr "V: просматривайте свои объекты."
 msgid "V: browse your score sheet."
 msgstr "V — просмотреть свою таблицу результатов."
 
-#: games/generated/rulebooks/duck_racing.rb:148
+#: games/generated/rulebooks/duck_racing.rb:154
 msgid "V: explore the track, starting at your current square."
 msgstr "V: просмотр трассы, начиная с вашей клетки."
 
@@ -42117,7 +42169,7 @@ msgstr "Владея мячом, нажмите A или стрелку впра
 msgid "When you import your own text, you'll also be notified of any unsupported characters that need changing."
 msgstr "При импорте своего текста вы также получите сообщение о неподдерживаемых символах, которые нужно заменить."
 
-#: games/generated/rulebooks/duck_racing.rb:22
+#: games/generated/rulebooks/duck_racing.rb:28
 msgid "When you land, the square acts first, then its card, then an encounter with another duck. If the square or card moves you again, continue resolving events at the new square."
 msgstr "При остановке сначала действует клетка, затем её карта, затем встреча с другой уткой. Если клетка или карта снова переместила вас, продолжайте обработку событий на новой клетке."
 
@@ -42240,7 +42292,7 @@ msgstr "Кому засчитать техническое поражение?"
 msgid "Whole team finish mode changes this: all teammates must empty their hands before the team ends the round. Players who already finished are skipped and do not draw again. The option is off by default and appears only for team play. Elimination and the final result use team totals."
 msgstr "Настройка завершения всей командой меняет это правило: раунд заканчивается, только когда все игроки команды выложат свои кости. Уже закончившие игроки пропускаются и больше не добирают кости. Настройка по умолчанию отключена и доступна только при командной игре. Выбывание и итоговый результат определяются по командному счёту."
 
-#: games/duck_racing_support/presentation.rb:509
+#: games/duck_racing_support/presentation.rb:535
 msgid "Wide lily leaves float on the water."
 msgstr "На воде покачиваются широкие листья кувшинок."
 
@@ -42610,7 +42662,7 @@ msgstr "Слова на выпавшую букву"
 msgid "Words: %{words}. Errors: %{errors}. WPM: %{wpm}."
 msgstr "Слов: %{words}. Ошибок: %{errors}. Слов в минуту: %{wpm}."
 
-#: games/generated/rulebooks/duck_racing.rb:75
+#: games/generated/rulebooks/duck_racing.rb:81
 msgid "Work out and type the answer to an addition, subtraction, multiplication or division. You have three attempts and 20 seconds. The first correct answer wins four feathers from each opponent."
 msgstr "Решите пример на сложение, вычитание, умножение или деление и введите ответ. Даётся три попытки и 20 секунд. Первый правильный ответ приносит по четыре пера от каждого соперника."
 
@@ -43028,7 +43080,7 @@ msgstr "Вы можете сохранить игру только в начал
 msgid "You can save the game only at the start of a trick, before any person has chosen a card, because until the cards are revealed, nobody else knows your card. Bots use their own cards and public information from earlier tricks to choose a play. A bot that is the spy also takes the revealed cards into account, just like a person; it cannot see other players' secret choices."
 msgstr "Вы можете сохранить игру только в начале взятки, до того, как кто-либо выбрал карту, потому что до раскрытия карт никто другой не знает вашу карту. Боты используют свои собственные карты и публичную информацию из предыдущих взяток для выбора хода. Бот-шпион также учитывает раскрытые карты, как человек; он не видит тайные выборы других игроков."
 
-#: games/generated/rulebooks/duck_racing.rb:136
+#: games/generated/rulebooks/duck_racing.rb:142
 msgid "You can save the race between turns, once the challenge and any other events from the move have finished."
 msgstr "Гонку можно сохранить между ходами после окончания испытания и других событий хода."
 
@@ -43184,7 +43236,7 @@ msgstr "Вы сделали %{shots} выстрелов, %{hits} из них п�
 msgid "You gave %{card} to %{player}."
 msgstr "Вы передали %{card} игроку %{player}."
 
-#: games/generated/rulebooks/duck_racing.rb:101
+#: games/generated/rulebooks/duck_racing.rb:107
 msgid "You have 15 seconds per turn. The challenge ends when all pairs are found or after 90 seconds. The winner takes feathers equal to the difference in pairs found."
 msgstr "На ход даётся 15 секунд. Испытание заканчивается, когда найдены все пары или прошли 90 секунд. Победитель получает разницу найденных пар в перьях."
 
@@ -43216,7 +43268,7 @@ msgstr "Даётся 30 секунд, нужно бросить хотя бы р
 msgid "You have 30 seconds for each decision. Running out of time stops your drawing at the current total. Reaching 21 or going over also ends your play in this challenge immediately."
 msgstr "На каждое решение даётся 30 секунд. По истечении времени добор останавливается с текущей суммой. Достижение или превышение 21 также сразу завершает вашу игру в этом испытании."
 
-#: games/generated/rulebooks/duck_racing.rb:62
+#: games/generated/rulebooks/duck_racing.rb:68
 msgid "You have 30 seconds for each decision. When time runs out, your total is saved; if you have not rolled yet, the game rolls once first. A card changing your race die applies to both dice."
 msgstr "На каждое решение даётся 30 секунд. По истечении времени сумма сохраняется; если вы ещё не бросали, игра сначала бросает один раз. Карта смены кубика гонки действует на оба кубика."
 
@@ -43224,7 +43276,7 @@ msgstr "На каждое решение даётся 30 секунд. По ис
 msgid "You have 45 seconds and may submit as many words as you like. The game keeps your longest accepted word, so a later short or incorrect answer does not erase it. Words are checked against the Scrabble dictionary in the language selected for the table."
 msgstr "Даётся 45 секунд, число отправляемых слов не ограничено. Игра сохраняет самое длинное принятое слово, поэтому поздний короткий или неверный ответ не стирает его. Слова проверяются по словарю скрабла выбранного для стола языка."
 
-#: games/generated/rulebooks/duck_racing.rb:93
+#: games/generated/rulebooks/duck_racing.rb:99
 msgid "You have 45 seconds. The first complete scale wins. Each opponent pays one feather per note still out of place, up to five. If nobody finishes, there is no winner."
 msgstr "Даётся 45 секунд. Побеждает первая полная гамма. Каждый соперник отдаёт по перу за ноту не на своём месте, но не больше пяти. Если никто не закончил, победителя нет."
 
@@ -43352,11 +43404,11 @@ msgstr "На цель даётся три секунды. Первая цифр�
 msgid "You have two attempts and 20 seconds from the end of the first playback. F5 plays the sounds again, but does not restart the clock. The fastest correct count wins; the stake is the time difference."
 msgstr "Даётся две попытки и 20 секунд с конца первого воспроизведения. F5 повторяет звуки, но не перезапускает отсчёт. Побеждает самый быстрый правильный подсчёт; ставка равна разнице времени."
 
-#: games/generated/rulebooks/duck_racing.rb:85
+#: games/generated/rulebooks/duck_racing.rb:91
 msgid "You have two attempts and 20 seconds to answer. The first correct answer wins four feathers from each opponent."
 msgstr "Даётся две попытки и 20 секунд на ответ. Первый правильный ответ приносит по четыре пера от каждого соперника."
 
-#: games/generated/rulebooks/duck_racing.rb:78
+#: games/generated/rulebooks/duck_racing.rb:84
 msgid "You have two attempts and 20 seconds. The first correct answer wins four feathers from each opponent."
 msgstr "Даётся две попытки и 20 секунд. Первый правильный ответ приносит по четыре пера от каждого соперника."
 
@@ -43438,7 +43490,7 @@ msgstr "Вы можете обменять или пропустить ход в
 msgid "You may only sow your own pits."
 msgstr "Можно сеять только из своих лунок."
 
-#: games/generated/rulebooks/duck_racing.rb:14
+#: games/generated/rulebooks/duck_racing.rb:20
 msgid "You may play one card before rolling on your turn. Browse your hand with the arrow keys and press D to hear a card's effect and feather cost. Press Enter to play it. If you need to choose a player, use the arrows and confirm with Enter."
 msgstr "В свой ход можно сыграть одну карту перед броском. Просмотрите карты стрелками и нажмите D для чтения эффекта и стоимости в перьях. Enter играет карту. При необходимости выберите игрока стрелками и подтвердите Enter."
 
@@ -43580,7 +43632,7 @@ msgstr[2] "Вы сразу получаете %{count} перьев."
 msgid "You receive %{count} feathers immediately."
 msgstr "Вы сразу получаете перья: %{count}."
 
-#: games/generated/rulebooks/duck_racing.rb:39
+#: games/generated/rulebooks/duck_racing.rb:45
 msgid "You receive five feathers when you thaw. If another effect also makes you miss turns, both waits count down together."
 msgstr "После разморозки вы получаете пять перьев. Если другой эффект также заставляет пропускать ходы, оба ожидания отсчитываются одновременно."
 
@@ -43604,7 +43656,7 @@ msgstr "Ваше место: %{seat}; партнёр: %{partner}."
 msgid "You sit out this deal."
 msgstr "Вы пропускаете эту раздачу."
 
-#: games/generated/rulebooks/duck_racing.rb:33
+#: games/generated/rulebooks/duck_racing.rb:39
 msgid "You spend feathers on cards and win or lose them in challenges. When you run out, your duck freezes. You keep your cards but miss between one and four of your turns."
 msgstr "Перья тратятся на карты, выигрываются и проигрываются в испытаниях. Когда они заканчиваются, утка замерзает. Карты сохраняются, но вы пропускаете от одного до четырёх собственных ходов."
 
@@ -43649,7 +43701,7 @@ msgstr[0] "Вы правильно набрали %{count} слово. Опуб�
 msgstr[1] "Вы правильно набрали %{count} слова. Опубликовать новый рекорд в Выживании?"
 msgstr[2] "Вы правильно набрали %{count} слов. Опубликовать новый рекорд в Выживании?"
 
-#: games/generated/rulebooks/duck_racing.rb:50
+#: games/generated/rulebooks/duck_racing.rb:56
 msgid "You use your current race die, including any card affecting it. The highest roll wins. Each opponent pays the winner the difference between their rolls in feathers."
 msgstr "Используется текущий кубик гонки с действующей на него картой. Побеждает наибольший бросок. Каждый соперник отдаёт победителю разницу бросков в перьях."
 
@@ -43755,7 +43807,7 @@ msgstr "Ваши ответы раскрыты. Ожидание остальн�
 msgid "Your answers were submitted. Waiting for the other players."
 msgstr "Ваши ответы отправлены. Ожидание остальных игроков."
 
-#: games/generated/rulebooks/duck_racing.rb:96
+#: games/generated/rulebooks/duck_racing.rb:102
 msgid "Your attempt starts with a single note, without waiting for the other players. Each correct repetition adds one note to the tune and makes it a little faster. Wait until playback ends before repeating it."
 msgstr "Ваша попытка начинается с одной ноты без ожидания остальных игроков. Правильное повторение добавляет ноту и немного ускоряет мелодию. Дождитесь конца воспроизведения перед повторением."
 
@@ -43827,7 +43879,7 @@ msgstr "Твои фишки: %{chips}."
 msgid "Your closest guess counts, no matter when you made it or how many attempts you used. The player closest to the hidden number wins; equal distances tie. The winner takes three feathers from each opponent."
 msgstr "Учитывается ближайшее предположение независимо от времени и числа попыток. Побеждает самый близкий к загаданному числу игрок; одинаковые расстояния дают ничью. Победитель получает по три пера от каждого соперника."
 
-#: games/generated/rulebooks/duck_racing.rb:66
+#: games/generated/rulebooks/duck_racing.rb:72
 msgid "Your closest guess counts. Whoever gets closest wins; if two players are equally close to the target, the challenge is a draw."
 msgstr "Учитывается ближайшее предположение. Побеждает самый близкий к цели; если двое одинаково близки, испытание заканчивается ничьей."
 
@@ -44167,7 +44219,7 @@ msgstr "Полученный результат сравнивается с ус
 msgid "Your row is always at the bottom, from A1 to F1. The opposing row is A2 to F2. Pits in the same column face each other: C1 faces C2, for instance. An observer sees the board from the first player's side. Move announcements use the coordinates shown on your screen."
 msgstr "Ваша линия всегда внизу, от A1 до F1. Противоположная линия — A2 до F2. Лунки в одном столбце расположены друг напротив друга: например, C1 напротив C2. Наблюдатель видит доску со стороны первого игрока. Сообщения о ходах используют координаты, показанные на вашем экране."
 
-#: games/generated/rulebooks/duck_racing.rb:106
+#: games/generated/rulebooks/duck_racing.rb:112
 msgid "Your score depends on how close you get:"
 msgstr "Оценка зависит от близости к цели:"
 
@@ -44207,7 +44259,7 @@ msgstr "Ваш результат: %{total}."
 msgid "Your train and the trains you share"
 msgstr "Личные и общие поезда"
 
-#: games/generated/rulebooks/balut.rb:9 games/generated/rulebooks/duck_racing.rb:13 games/generated/rulebooks/kosciane.rb:11 games/generated/rulebooks/scopa.rb:11
+#: games/generated/rulebooks/balut.rb:9 games/generated/rulebooks/duck_racing.rb:19 games/generated/rulebooks/kosciane.rb:11 games/generated/rulebooks/scopa.rb:11
 msgid "Your turn"
 msgstr "Ваш ход"
 

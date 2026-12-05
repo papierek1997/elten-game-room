@@ -1,5 +1,6 @@
 require_relative "game_participants"
 require_relative "game_random"
+require "json"
 
 require_relative "game_room_localization"
 
@@ -7,6 +8,18 @@ module GameRoomTeams
   using GameRoomLocalization::Translations
   OPTION_KEY = "team_seats"
   PLAYERS_KEY = "team_players"
+
+  # Team choices bind people to seats at setup. A projected replacement or
+  # restored bot changes the name for that seat, never the team or its order.
+  def self.remap_option_players(raw)
+    return raw unless raw.is_a?(String) && raw.include?(PLAYERS_KEY)
+    options = JSON.parse(raw)
+    return raw unless options.is_a?(Hash) && (players = options[PLAYERS_KEY]).is_a?(Array) && players.all?(String)
+    mapped = players.map { |name| yield(name) }
+    mapped == players ? raw : JSON.generate(options.merge(PLAYERS_KEY => mapped))
+  rescue JSON::ParserError
+    raw # Option validation remains the game's responsibility.
+  end
 
   class Assignment
     attr_reader :players, :team_size, :team_count, :seats

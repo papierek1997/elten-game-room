@@ -9,7 +9,7 @@ module GameRoomDuckRacing
 
     # A ceiling adds blackjack/risky-dice bust rules. The best valid total
     # wins; busted totals pay the absolute difference, then burn their excess.
-    def difference(balances:, scores:, ceiling: nil, eligible: balances.keys, max_transfer: nil)
+    def difference(balances:, scores:, ceiling: nil, eligible: balances.keys, max_transfer: nil, teams: nil)
       validate_scores!(balances, scores) { |score| score.is_a?(Integer) }
       validate_eligible!(balances, eligible)
       raise ArgumentError, "Invalid score ceiling" unless ceiling.nil? || (ceiling.is_a?(Integer) && ceiling.positive?)
@@ -18,50 +18,50 @@ module GameRoomDuckRacing
       end
 
       valid = scores.select { |seat, score| eligible.include?(seat) && (ceiling.nil? || score <= ceiling) }
-      winner = unique_best(valid, higher: true)
+      winner = unique_best(valid, higher: true, teams: teams)
       penalties = ceiling ? scores.transform_values { |score| [score - ceiling, 0].max } : {}
-      settle(balances, winner, penalties: penalties, draw: winner.nil? && valid.length > 1) do |loser|
-        amount = (scores.fetch(winner) - scores.fetch(loser)).abs
+      settle(balances, winner, teams: teams, penalties: penalties, draw: winner.nil? && valid.length > 1) do |loser|
+        amount = (scores.fetch(Array(winner).first) - scores.fetch(loser)).abs
         max_transfer.nil? ? amount : [amount, max_transfer].min
       end
     end
 
     # Compare exact fractions. Display rounding must not break a tie or turn
     # a small positive advantage into zero feathers.
-    def accuracy(balances:, percentages:, eligible: balances.keys)
+    def accuracy(balances:, percentages:, eligible: balances.keys, teams: nil)
       validate_scores!(balances, percentages) do |score|
         (score.is_a?(Integer) || score.is_a?(Rational)) && score.between?(0, 100)
       end
       validate_eligible!(balances, eligible)
       valid = percentages.select { |seat, _| eligible.include?(seat) }
-      winner = unique_best(valid, higher: true)
-      settle(balances, winner, draw: winner.nil? && valid.length > 1) { |loser| ((percentages.fetch(winner) - percentages.fetch(loser)).to_r / 10).ceil }
+      winner = unique_best(valid, higher: true, teams: teams)
+      settle(balances, winner, teams: teams, draw: winner.nil? && valid.length > 1) { |loser| ((percentages.fetch(Array(winner).first) - percentages.fetch(loser)).to_r / 10).ceil }
     end
 
-    def fixed(balances:, winner:, amount:, draw: false)
+    def fixed(balances:, winner:, amount:, draw: false, teams: nil)
       validate_balances!(balances)
       raise ArgumentError, "Invalid winner" unless winner.nil? || balances.key?(winner)
       raise ArgumentError, "Invalid feather stake" unless amount.is_a?(Integer) && amount >= 0
       raise ArgumentError, "Invalid draw" unless [true, false].include?(draw) && (!draw || winner.nil?)
 
-      settle(balances, winner, draw: draw) { |_loser| amount }
+      settle(balances, winner, teams: teams, draw: draw) { |_loser| amount }
     end
 
     # Only the best distances matter, including when nobody guessed exactly.
     # The target's digit count selects the scale; equal distances are a draw.
-    def guess_number(balances:, target:, distances:, eligible: balances.keys)
+    def guess_number(balances:, target:, distances:, eligible: balances.keys, teams: nil)
       unless target.is_a?(Integer) && target.between?(1, 999)
         raise ArgumentError, 'Invalid guessing target'
       end
       validate_scores!(balances, distances) { |distance| distance.nil? || distance.is_a?(Integer) && distance.between?(0, 998) }
       validate_eligible!(balances, eligible)
       valid = distances.select { |seat, distance| eligible.include?(seat) && !distance.nil? }
-      winner = unique_best(valid, higher: false)
-      settle(balances, winner, draw: winner.nil? && valid.length > 1) do |loser|
+      winner = unique_best(valid, higher: false, teams: teams)
+      settle(balances, winner, teams: teams, draw: winner.nil? && valid.length > 1) do |loser|
         distance = eligible.include?(loser) ? distances.fetch(loser) : nil
         next 5 if distance.nil?
 
-        advantage = distance - distances.fetch(winner)
+        advantage = distance - distances.fetch(Array(winner).first)
         amount = if target < 10
           (advantage * 5 + 7) / 8
         else
@@ -79,10 +79,10 @@ module GameRoomDuckRacing
       Result.new(nil, updated.freeze, [].freeze, {}.freeze, grants.freeze, :quiz)
     end
 
-    def sound_order(balances:, winner:, misplaced:)
+    def sound_order(balances:, winner:, misplaced:, teams: nil)
       validate_scores!(balances, misplaced) { |count| count.is_a?(Integer) && count.between?(0, 8) }
       raise ArgumentError, 'Invalid sound-order winner' unless winner.nil? || balances.key?(winner) && misplaced[winner].zero?
-      settle(balances, winner) { |loser| [misplaced.fetch(loser), 5].min }
+      settle(balances, winner, teams: teams) { |loser| [misplaced.fetch(loser), 5].min }
     end
 
     def validate_balances!(balances)
@@ -108,28 +108,38 @@ module GameRoomDuckRacing
     end
     private_class_method :validate_scores!
 
-    def unique_best(scores, higher:)
+    def unique_best(scores, higher:, teams:)
       return nil if scores.empty?
 
       best = higher ? scores.values.max : scores.values.min
       winners = scores.select { |_seat, score| score == best }.keys
-      winners.length == 1 ? winners.first : nil
+      return winners.first if winners.length == 1
+      winners.sort.freeze if teams && winners.map { |seat| teams.fetch(seat) }.uniq.one?
     end
     private_class_method :unique_best
 
-    def settle(balances, winner, penalties: {}, draw: false)
+    def settle(balances, winner, penalties: {}, draw: false, teams: nil)
       updated = balances.dup
       transfers = []
       if winner
+        recipients = Array(winner)
+        offset = 0
         balances.each_key do |loser|
-          next if loser == winner
+          next if loser == recipients.first || (teams && teams.fetch(loser) == teams.fetch(recipients.first))
 
           amount = [yield(loser), updated.fetch(loser)].min
           next if amount.zero?
 
           updated[loser] -= amount
-          updated[winner] += amount
-          transfers << Transfer.new(loser, winner, amount)
+          share, remainder = amount.divmod(recipients.size)
+          recipients.size.times do |index|
+            part = share + (index < remainder ? 1 : 0)
+            next if part.zero?
+            recipient = recipients.fetch((offset + index) % recipients.size)
+            updated[recipient] += part
+            transfers << Transfer.new(loser, recipient, part)
+          end
+          offset = (offset + remainder) % recipients.size
         end
       end
       burned = {}

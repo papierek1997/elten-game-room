@@ -19,6 +19,29 @@
       ]
     },
     {
+      "id": "pairs",
+      "title": {
+        "en": "Racing in pairs"
+      },
+      "paragraphs": [
+        {
+          "en": "Four, six or eight players can race in pairs. Each player controls one duck, with its own cards, feathers and die. Pairs take turns: one duck from each pair plays before any partner gets a turn."
+        },
+        {
+          "en": "Add the full laps completed by both ducks. In a three-lap race the first pair to complete six laps wins: four laps by one partner and two by the other count just as much as three each. Moving back across the start takes a lap off the total. A card can move your partner across the line and win the race immediately."
+        },
+        {
+          "en": "Landing beside your partner does not start a duel. If several ducks share the square, you challenge the last opponent to arrive who is not frozen. Cards that target an opponent cannot target your partner. Neither of you triggers a feather-stealing trap left by the other; other traps still work."
+        },
+        {
+          "en": "In a Super challenge, all unfrozen ducks take part if at least two pairs are represented. Partners never take feathers from each other. If both partners tie for the best result, they share the feathers won; if different pairs tie for first, no feathers change hands. A question from a square or a card still gives each correct player four feathers from the bank."
+        },
+        {
+          "en": "Press S to hear the pairs’ standings and each duck’s contribution. Press C for your own duck."
+        }
+      ]
+    },
+    {
       "id": "turn",
       "title": {
         "en": "Your turn"
@@ -572,6 +595,7 @@
     }
   ],
   "option_chapters": {
+    "pairs": "pairs",
     "laps": "aim",
     "question_language": "settings",
     "question_sets": "settings",

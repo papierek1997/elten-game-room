@@ -33,6 +33,7 @@ module GameRoomGames
     def short_description; _("Race around the pond, play cards and win challenges to keep your feathers and overtake the other ducks."); end
     def maximum_players; 8; end
     def supports_bots?; true; end
+    def team_size(options, player_count:); options["pairs"] == true ? 2 : 0; end
     def perfect_information?; false; end
     def precise_action_clock?; true; end
     def background_client?; true; end
@@ -102,6 +103,7 @@ module GameRoomGames
     def option_definitions
       languages = Logic::QuestionSets.languages(registry: content_registry)
       [OptionDefinition.new(key: "laps", label: _("Laps"), kind: :integer, default: 3),
+        OptionDefinition.new(key: "pairs", label: _("Play in pairs"), kind: :boolean, default: false),
         OptionDefinition.new(key: "question_language", label: _("Question language"), kind: :choice,
           default: languages.include?("pl-PL") ? "pl-PL" : "en", choices: languages.map { |lang|
             OptionChoice.new(value: lang, label: content_registry.language(lang).label) }),
@@ -143,6 +145,7 @@ module GameRoomGames
       return _("Choose from 1 to 10 laps.") unless options["laps"].is_a?(Integer) && options["laps"].between?(1, 10)
       count = player_count || 2
       return _("Duck Racing requires two to eight players.") unless count.between?(2, 8)
+      return _("Pair races require four, six or eight players.") if options["pairs"] && player_count && ![4, 6, 8].include?(count)
       if Logic::Challenges.eligible(player_count: count, enabled: options["challenges"]).empty? ||
           Logic::Challenges.eligible(player_count: 2, enabled: options["challenges"]).empty?
         return _("Select at least one challenge for the whole group and for a duel.")
@@ -165,11 +168,11 @@ module GameRoomGames
       _("The selected questions are unavailable. Choose an installed set.")
     end
 
-    def notification_option_keys(_options); %w[laps question_language]; end
+    def notification_option_keys(_options); %w[laps pairs question_language]; end
     def notification_variant(options); options_summary(options); end
     def options_summary(options)
       laps = n_("%{laps} lap", "%{laps} laps", options["laps"]) % {laps: options["laps"]} if options["laps"].is_a?(Integer)
-      [laps, notification_choice(options, "question_language")].compact.join(", ")
+      [(_("Play in pairs") if options["pairs"]), laps, notification_choice(options, "question_language")].compact.join(", ")
     end
 
     def resources_for(options)
@@ -201,7 +204,8 @@ module GameRoomGames
         model, history, accepted, transitions, seen, last_time, challenge_events = previous || [
           Logic::Session.initial(session_id: physical_id && physical_id.to_i,
             player_count: players.length, laps: options["laps"], enabled_challenges: options["challenges"],
-            fingerprint: resources.fetch(:fingerprint)),
+            fingerprint: resources.fetch(:fingerprint),
+            pairs: (Logic::PairRace.from(prepared_team_assignment(options, players: players), players) || false if options["pairs"])),
           [starting_history(players)], [], session.fetch("__replay_participant_transitions", []).dup, {}, 0, []]
         previous_history = history if previous && owned_history
         history = [] if previous_history
@@ -266,7 +270,9 @@ module GameRoomGames
         end
       end
       history = GameRoomSnapshot::HistoryLog.append(history, trailing) if history.frozen? && !trailing.empty?
-      state = model.merge(players: players, options: options, owner: session["__table_owner"] || players.first,
+      # An individual race keeps its original replay and archive representation.
+      race_options = options["pairs"] ? options : options.except("pairs")
+      state = model.merge(players: players, options: race_options, owner: session["__table_owner"] || players.first,
         bot_controller_epoch: session["__control_epoch"], controllers: session.fetch("__controllers", {}).dup,
         duck_challenge_events: challenge_events)
       if model.dig(:round, :challenge, :kind) == 'quiz' && !Logic::QuestionSets.matching?(resources, model[:fingerprint])
@@ -289,7 +295,9 @@ module GameRoomGames
       GameRoomSessionClock.attach(state, session)
       players = state[:players]
       race = state[:race]
-      winner = race && race[:winner] && players.fetch(race[:winner])
+      winner = if race && (seat = race[:winner])
+        race[:pairs] ? "team:#{race[:pairs].teams.fetch(seat)}" : players.fetch(seat)
+      end
       current = race && state[:round].nil? && !winner ? players.fetch(race[:turn]) : nil
       Replay.new(board: nil, players: players, current_player: current, winner: winner, draw: false,
         accepted_events: accepted, history: history, state: state)
@@ -442,7 +450,7 @@ module GameRoomGames
       return unless seat
       duck_cleanup_private(replay, actor, context)
       if !state[:race]
-        return {"kind" => "duck", "action" => "start"} if host && state[:fingerprint]
+        return {"kind" => "duck", "action" => "start"} if host && state[:fingerprint] && state[:pairs] != false
         return
       end
       round = state[:round]
@@ -628,6 +636,12 @@ module GameRoomGames
     def participant_scores(replay)
       return unless replay.state[:race] && !Logic::Session.unverified_quiz?(replay.state)
       replay.players.each_with_index.to_h { |name, seat| [name, replay.state[:race][:racers].fetch(seat)[:progress]] }
+    end
+
+    def tournament_scores(replay, options:)
+      race = replay.state[:race]
+      return super unless race && (pairs = race[:pairs])
+      pairs.teams.uniq.to_h { |team| ["team:#{team}", pairs.completed(team, race[:racers])] }
     end
 
     def required_decision_key(replay, viewer)

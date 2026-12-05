@@ -23,6 +23,35 @@
       ]
     },
     {
+      "id": "pairs",
+      "title": {
+        "en": "Racing in pairs",
+        "pl": "Gra w parach"
+      },
+      "paragraphs": [
+        {
+          "en": "Four, six or eight players can race in pairs. Each player controls one duck, with its own cards, feathers and die. Pairs take turns: one duck from each pair plays before any partner gets a turn.",
+          "pl": "W parach mogą ścigać się cztery, sześć lub osiem osób. Każdy ma swoją kaczkę, karty, pióra i kość. Najpierw gra po jednej osobie z każdej pary, potem w tej samej kolejności ich partnerzy."
+        },
+        {
+          "en": "Add the full laps completed by both ducks. In a three-lap race the first pair to complete six laps wins: four laps by one partner and two by the other count just as much as three each. Moving back across the start takes a lap off the total. A card can move your partner across the line and win the race immediately.",
+          "pl": "Liczą się pełne okrążenia obu kaczek. W wyścigu na trzy okrążenia wygrywa pierwsza para, która ukończy łącznie sześć: mogą to być po trzy okrążenia albo cztery jednej kaczki i dwa drugiej. Cofnięcie za linię startu odejmuje okrążenie. Jeśli przesuniesz partnera kartą przez metę, wygrywacie od razu."
+        },
+        {
+          "en": "Landing beside your partner does not start a duel. If several ducks share the square, you challenge the last opponent to arrive who is not frozen. Cards that target an opponent cannot target your partner. Neither of you triggers a feather-stealing trap left by the other; other traps still work.",
+          "pl": "Spotkanie z partnerem nie rozpoczyna pojedynku. Jeśli na polu jest więcej kaczek, zmierzysz się z przeciwnikiem, który przybył ostatni i nie jest zamrożony. Kartą przeznaczoną dla przeciwnika nie zagrasz na partnera. Nie uruchomisz też jego pułapki kradnącej pióra; pozostałe pułapki działają normalnie."
+        },
+        {
+          "en": "In a Super challenge, all unfrozen ducks take part if at least two pairs are represented. Partners never take feathers from each other. If both partners tie for the best result, they share the feathers won; if different pairs tie for first, no feathers change hands. A question from a square or a card still gives each correct player four feathers from the bank.",
+          "pl": "W superwyzwaniu biorą udział wszystkie niezamrożone kaczki, o ile pochodzą z co najmniej dwóch par. Partnerzy nie zabierają sobie piór. Jeśli oboje uzyskają najlepszy wynik, dzielą się wygranymi piórami. Przy remisie na pierwszym miejscu między parami nikt nikomu nie płaci. Za poprawną odpowiedź na pytanie z pola lub karty każdy nadal dostaje cztery pióra z banku."
+        },
+        {
+          "en": "Press S to hear the pairs’ standings and each duck’s contribution. Press C for your own duck.",
+          "pl": "Pod S usłyszysz wyniki par i wkład każdej kaczki. Pod C sprawdzisz własną kaczkę."
+        }
+      ]
+    },
+    {
       "id": "turn",
       "title": {
         "en": "Your turn",
@@ -715,6 +744,7 @@
     }
   ],
   "option_chapters": {
+    "pairs": "pairs",
     "laps": "aim",
     "question_language": "settings",
     "question_sets": "settings",

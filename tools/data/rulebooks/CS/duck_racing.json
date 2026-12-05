@@ -19,6 +19,29 @@
       ]
     },
     {
+      "id": "pairs",
+      "title": {
+        "cs": "Závod ve dvojicích"
+      },
+      "paragraphs": [
+        {
+          "cs": "Ve dvojicích mohou závodit čtyři, šest nebo osm hráčů. Každý ovládá vlastní kachnu a má své karty, peří i kostku. Nejdřív hraje jeden hráč z každé dvojice, potom ve stejném pořadí jejich spoluhráči."
+        },
+        {
+          "cs": "Sčítají se celá kola obou kachen. V závodě na tři kola vyhraje první dvojice, která jich dokončí dohromady šest. Jedna kachna může ujet čtyři a druhá dvě. Když se vrátíš přes start zpět, jedno kolo se odečte. Kartou můžeš poslat spoluhráče přes cílovou čáru a hned vyhrát."
+        },
+        {
+          "cs": "Se spoluhráčem na stejném poli nesoupeříš. Je-li tam víc kachen, vyzveš soupeře, který přistál jako poslední a není zmrazený. Kartu určenou pro soupeře nemůžeš zahrát na spoluhráče. Jeho past, která krade peří, tě nezasáhne; ostatní pasti fungují jako obvykle."
+        },
+        {
+          "cs": "Do supervýzvy se zapojí všechny nezmrazené kachny, pokud jsou alespoň ze dvou dvojic. Spoluhráči si navzájem neberou peří. Shodnou-li se oba na nejlepším výsledku, rozdělí si výhru. Pokud se o první místo dělí různé dvojice, peří si nikdo nepředává. Za správnou odpověď na otázku z pole nebo z karty dál dostane každý čtyři pírka z banku."
+        },
+        {
+          "cs": "Klávesou S zjistíš pořadí dvojic a příspěvek každé kachny. Klávesou C si poslechneš údaje o vlastní kachně."
+        }
+      ]
+    },
+    {
       "id": "turn",
       "title": {
         "cs": "Průběh tahu"
@@ -572,6 +595,7 @@
     }
   ],
   "option_chapters": {
+    "pairs": "pairs",
     "laps": "aim",
     "question_language": "settings",
     "question_sets": "settings",
