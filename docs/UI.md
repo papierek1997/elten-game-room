@@ -397,6 +397,16 @@ capturing the completed move; cancellation emits nothing. Pending operations,
 an inactive wait and frozen/busy presentation prevent opening the dialog.
 The executor still checks the original view revision before any write.
 
+An idle table refresh must not announce “Please wait” or consume a player's
+Enter. Capture the selected card, bid or answer against the displayed game,
+account and table visit; do not reread the control when the request runs.
+Only games declaring concurrent input may queue further distinct moves during a
+write. Repeated Enter is not a second move. Drain accepted input in order through
+the normal executor: a higher intervening bid can invalidate a lower one, and
+the player must hear why. Hold a move through reconnection only if it is known
+not to have been sent. A lost acknowledgement belongs to transport recovery
+with the original request ID, not to a newly submitted move.
+
 Number shortcuts use one native numeric EditBox in a GameRoomUI form. The form
 owns initial focus, after the default value has been selected; constructing
 the field must not speak first. Enter submits the edited value and Escape

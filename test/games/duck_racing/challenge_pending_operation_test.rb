@@ -32,7 +32,7 @@ assert_equal([], notices, 'An unrelated modified key announced a rejected action
 # refusal must not turn into a delayed answer after the request finishes.
 driver.frame(form, driver.tap(0x0D))
 assert_equal([], surface.take_input(form))
-assert_equal(['Please wait...'], notices)
+assert_equal(['This command was not performed. Another operation is in progress.'], notices)
 pending.close
 driver.frame(form)
 assert_equal([], surface.take_input(form), 'A refused answer survived the pending request')
@@ -50,18 +50,17 @@ assert_equal(2, notices.length)
 pending.close
 assert_equal([], surface.take_input(form), 'Rejected queued input was replayed')
 
-# Preserve the shared delayed notice for a genuinely long operation. Empty
-# frames should not speak, but the pending operation itself may after 5 s.
+# A long background reconciliation is still not an attempt to submit.
 pending = GameRoomUI::PendingOperation.new(layout: layout, table_id: 7, session_id: 42,
   token: token, title: 'Refreshing the challenge', clock: -> { clock.first })
 clock[0] += 5.1
 pending.update
-assert_equal(3, notices.length)
+assert_equal(2, notices.length)
 10.times do
   pending.update
   assert_equal([], surface.take_input(form))
 end
-assert_equal(3, notices.length, 'Idle frames repeated the long-operation notice')
+assert_equal(2, notices.length, 'A background refresh spoke without a gesture')
 pending.close
 surface.deactivate_input
 
@@ -89,4 +88,4 @@ assert_equal(before + 1, notices.length, 'Activating a list command bypassed the
 pending.close
 surface.deactivate_input
 $activecontrols = []
-puts 'PASS Duck pending refresh: idle frames, editing, modifiers and navigation stay silent, actual commands remain guarded, no deferred input, long-request notice preserved'
+puts 'PASS Duck pending refresh: idle frames, long reads, editing, modifiers and navigation stay silent; guarded realtime input is not replayed'

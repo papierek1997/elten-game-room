@@ -176,7 +176,8 @@ begin
           raise 'ACK test did not append exactly the original bid' unless inserted.length == 1 && inserted.first['action'] == 'bid' && inserted.first['value'].split('|').last == initial
           raise 'Local edit receipt leaked into a native packet' if JSON.generate(f.h.core.entries).include?('_text_input')
           if boundary == :deadline
-            raise 'A stored but late bid was announced as successful' if f.alerts.empty?
+            raise "A stored but late bid did not explain the deadline: #{f.alerts.inspect}" unless
+              f.alerts == ['Bidding has ended. Your bid was not accepted.']
             raise 'A late bid changed the actual auction' unless f.h.replay('Alice').state[:highest].zero?
             raise 'A late native bid appeared in accepted history' if f.h.replay('Alice').accepted_events.include?(inserted.first)
           end
@@ -221,7 +222,93 @@ begin
       end
     end
   end
-  puts 'PASS native Cash bids: current raise limits, silent obsolete rejections, exact-once announcements, retry and draft ownership'
+  [false, true].each do |inline|
+    f = CashBidAcknowledgementFixture.new(clock)
+    begin
+      f.type('125')
+      f.enter
+      seen = false
+      EltenAPI::Tasks.bid_ack_probe = lambda do |opts|
+        next unless !seen && opts[:ui].is_a?(GameRoomUI::PendingOperation)
+        seen = true
+        # A held Enter must not resubmit the same offer. An explicitly
+        # entered higher offer must survive the preceding acknowledgement.
+        f.driver.frame(f.layout.form, f.driver.tap(13))
+        f.type('400')
+        f.driver.frame(f.layout.form, f.driver.tap(13))
+        f.driver.frame(f.layout.form, f.driver.tap(13))
+      end
+      f.submit(inline: inline)
+      raise 'A valid second bid required another Enter after the previous write' unless
+        seen && f.screen.send(:pending_move_ready?)
+      f.h.as('Alice') { f.screen.send(:submit_pending_move) }
+      bids = f.h.replay('Bob').accepted_events.select { |row| row['action'] == 'bid' }
+      raise 'Lost or duplicated a bid, or cleared the wrong draft' unless
+        bids.map { |row| row['value'].split('|').last } == %w[125 400] &&
+        f.field.text.empty? && f.alerts.empty? && !f.screen.send(:pending_move_ready?)
+    ensure
+      EltenAPI::Tasks.bid_ack_probe = nil
+      f.close
+    end
+  end
+  [:screen_backoff, :runner_backoff, :refresh_frame].each do |boundary|
+    f = CashBidAcknowledgementFixture.new(clock)
+    begin
+      said = []
+      f.screen.define_singleton_method(:speak) { |message| said << message }
+      sync = f.runner.instance_variable_get(:@sync)
+      f.type('225')
+      if boundary == :runner_backoff
+        f.enter
+        sync.request_recovery!(delay: 5)
+        f.submit
+      else
+        f.screen.instance_variable_set(:@automatic_recovery_pending, true) if boundary == :screen_backoff
+        f.wait.action = :room_refresh if boundary == :refresh_frame
+        2.times { f.driver.frame(f.layout.form, f.driver.tap(13)) }
+      end
+      raise "#{boundary}: wrote before synchronization" unless f.h.replay('Bob').state[:highest].zero?
+      raise "#{boundary}: reused a generic wait or repeated the notice: #{said.inspect}" unless
+        said == (boundary == :refresh_frame ? [] : ['Move queued until the connection is restored.'])
+      raise "#{boundary}: gesture was lost" unless f.screen.instance_variable_get(:@pending_move_intent)
+      sync.synchronized!
+      f.screen.instance_variable_set(:@automatic_recovery_pending, false)
+      f.type('450') # not submitted; do not reread or erase it when 225 arrives
+      raise "#{boundary}: no automatic drain" unless f.screen.send(:pending_move_ready?) &&
+        f.h.as('Alice') { f.screen.send(:submit_pending_move) }
+      bids = f.h.replay('Bob').accepted_events.select { |row| row['action'] == 'bid' }
+      raise "#{boundary}: wrong number, duplicate, or lost a newer draft" unless
+        bids.map { |row| row['value'].split('|').last } == ['225'] && f.field.text == '450' && f.alerts.empty?
+    ensure
+      f.close
+    end
+  end
+  [:before, :after].each do |fault|
+    f = CashBidAcknowledgementFixture.new(clock)
+    begin
+      # Keep the HTTP timeout separate from the push notification in this test.
+      f.h.broker.automatic_delivery = false
+      f.type('225')
+      f.enter
+      f.h.view('Alice').fail_next_push = fault
+      f.submit
+      notice = 'No confirmation for this move yet. The game is checking the table; do not send it again.'
+      raise "#{fault}: a lost reply asked for a fresh bid: #{f.alerts.inspect}" unless f.alerts == [notice]
+      2.times { f.driver.frame(f.layout.form, f.driver.tap(13)) }
+      raise "#{fault}: a held Enter queued a second copy of the unresolved bid" if f.screen.instance_variable_get(:@pending_move_intent)
+      f.h.as('Alice') { f.h.transports['Alice'].reconcile(f.h.table['__id']) }
+      f.h.broker.deliver(duplicate: true)
+      f.screen.instance_variable_set(:@automatic_recovery_pending, false)
+      f.h.users.each do |user|
+        bids = f.h.replay(user).accepted_events.select { |row| row['action'] == 'bid' }
+        raise "#{fault}: #{user} saw a lost or repeated bid" unless bids.map { |row| row['value'].split('|').last } == ['225']
+      end
+      raise "#{fault}: an ambiguous write was submitted again by the screen" if f.screen.send(:pending_move_ready?)
+    ensure
+      f.close
+    end
+  end
+  puts 'PASS native Cash bids: latest limits and deadline, one Enter during writes/reads/recovery, lost replies without duplicate bids'
 ensure
   EltenAPI::Tasks.bid_ack_probe = nil
   EltenAPI::Tasks.bid_ack_after_probe = nil

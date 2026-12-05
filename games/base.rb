@@ -453,6 +453,8 @@ module GameRoomGames
         _("The game has already ended.")
       when :not_your_turn
         _("It is not your turn.")
+      when :stale_view
+        _("The game has changed. This move was not played.")
       when :round_pause
         _("Waiting for the next round.")
       when :local_storage_unavailable
