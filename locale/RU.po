@@ -15989,6 +15989,10 @@ msgstr "«Утиные гонки» — игра для двух–восьми 
 msgid "Duck Racing is a race for two to eight players. Move your duck around Peaceful Pond, use cards to help yourself or hinder your opponents, and win feathers in challenges. The first duck to complete the required number of laps wins."
 msgstr "«Утиные гонки» — гонка для двух–восьми участников. Двигайте утку по Тихому пруду, помогайте себе картами, мешайте соперникам и выигрывайте перья в испытаниях. Побеждает первая утка, прошедшая нужное число кругов."
 
+#: lib/game_room_changelog.rb:942
+msgid "Duck Racing now has a pairs mode for four, six or eight players. Each duck keeps its own cards and feathers, but both partners' completed laps count towards the finish."
+msgstr "В «Утиные гонки» теперь можно играть парами вчетвером, вшестером или ввосьмером. У каждой утки свои карты и перья, но для победы считаются полные круги обоих напарников."
+
 #: lib/game_room_changelog.rb:466
 msgid "Duck Racing now names the players still being waited for when confirming readiness or finishing a challenge."
 msgstr "При ожидании готовности или завершения испытания Утиные гонки теперь называют игроков, которых ещё нужно дождаться."
@@ -42189,6 +42193,10 @@ msgstr "При повышении своей ставки вы доплачив�
 msgid "When you raise your own offer, pay only the difference. For example, after offering 100, raising to 250 costs another 150. You may commit at most your remaining balance plus what you have already paid in bids this round."
 msgstr "При повышении собственного предложения оплачивается только разница. Например, после ставки 100 повышение до 250 стоит ещё 150. Максимальное обязательство равно оставшемуся балансу плюс уже уплаченные ставки этого раунда."
 
+#: lib/game_room_changelog.rb:944
+msgid "When you resume a team game or replace a player, people and bots keep their places on the same teams."
+msgstr "После возобновления командной игры или замены игрока люди и боты сохраняют свои места в тех же командах."
+
 #: games/generated/rulebooks/yahtzee.rb:12
 msgid "When you stop rolling, choose a category from the scoring list. The list tells you how many points the current dice would give there. A category whose requirement you did not meet is usually worth zero, but you may still sacrifice it to save a more useful row for later."
 msgstr "Закончив броски, выберите категорию из списка. Для каждой указано, сколько очков дадут в ней выпавшие кубики. Если нужной комбинации нет, обычно будет ноль, но такую категорию всё равно можно использовать, сохранив более полезную на потом."
@@ -43586,6 +43594,10 @@ msgstr "Можно оставить себе взятые со стола кар
 #: lib/quiz_contributions/controller.rb:104
 msgid "You need to add at least one category before adding questions."
 msgstr "Прежде чем добавлять вопросы, нужно создать хотя бы одну категорию."
+
+#: lib/game_room_changelog.rb:943
+msgid "You no longer have to press Enter again when the table refreshes as you make a move. In Cash Auction, if another player raises the bid before yours is accepted, the game tells you why your bid did not go through."
+msgstr "Если стол обновился в момент хода, повторно нажимать Enter не нужно. Если в игре «Аукцион за деньги» другой игрок успел повысить ставку раньше, игра объяснит, почему ваша ставка не принята."
 
 #: lib/tournaments/public_text.rb:32
 msgid "You organize this tournament"

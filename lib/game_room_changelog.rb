@@ -934,6 +934,15 @@ module GameRoomChangelog
         "You can send a table chat message while waiting for a move to be confirmed. The room activity list loads in the background, and long games do less work when refreshing the table.",
         "After you change accounts, saved games, quiz drafts, replays and statistics from the previous login no longer appear in the new session. An interrupted music download is no longer marked as complete."
       ].freeze
+    ).freeze,
+    Entry.new(
+      version: "2.0.6.18",
+      build: 281,
+      changes: [
+        "Duck Racing now has a pairs mode for four, six or eight players. Each duck keeps its own cards and feathers, but both partners' completed laps count towards the finish.",
+        "You no longer have to press Enter again when the table refreshes as you make a move. In Cash Auction, if another player raises the bid before yours is accepted, the game tells you why your bid did not go through.",
+        "When you resume a team game or replace a player, people and bots keep their places on the same teams."
+      ].freeze
     ).freeze
   ].freeze
 
