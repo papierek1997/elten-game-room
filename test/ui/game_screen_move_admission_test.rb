@@ -13,6 +13,8 @@ end
 
 [:chat, :read, :stale].each do |scenario|
   h, screen = screen_fixture(GameRoomGames::FourInARow.new)
+  notices = []
+  screen.define_singleton_method(:alert) { |text| notices << text }
   activity = TableActivityRepository.new(server_tables: {}, transport: h.transports['Alice'])
   other = TableActivityRepository.new(server_tables: {}, transport: h.transports['Bob'])
   screen.instance_variable_set(:@activity_repository, activity)
@@ -56,5 +58,7 @@ end
   end
   h.as('Alice') { assert(screen.run == :back, "#{scenario}: exit failed") }
   assert(captured, "#{scenario}: did not exercise the pending operation")
+  assert(notices == (scenario == :stale ? ['The game has changed. This move was not played.'] : []),
+    "#{scenario}: a lost move was silent or an accepted move announced a refusal: #{notices.inspect}")
 end
 puts 'PASS GameScreen move admission during chat/read: one immutable gesture, duplicate suppression, stale full-turn rejection'

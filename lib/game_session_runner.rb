@@ -167,12 +167,21 @@ class GameRoomSessionRunner
     confirmed = nil
     result = synchronize do
       raise @internal_error if @internal_error
-      raise StaleView if closed? || !activate_executor || @sync.waiting?
+      raise StaleView if closed? || !activate_executor
+      # This boundary is before refresh, action_for and any append. Unlike an
+      # unknown write outcome, this specific request is safe to hold locally.
+      if @sync.waiting?
+        raise StaleView unless explain_rejection
+        next [:not_yet_sent, nil, recovery_delay]
+      end
       refresh(force: @sync.recovery_pending?)
       raise StaleView unless @snapshot && !@session["__frozen"] && !@session["__aborted"] &&
         GameRoomSessionContracts::SessionIdentity.from_row(session) == GameRoomSessionContracts::SessionIdentity.from_row(@session) && @session["__control_ready"] != false &&
-        GameRoomParticipants.includes?(@replay.players, actor) &&
-        (revision(replay) == revision(@replay) || @game.concurrent_session_input?(replay, @replay, selection))
+        GameRoomParticipants.includes?(@replay.players, actor)
+      unless revision(replay) == revision(@replay) || @game.concurrent_session_input?(replay, @replay, selection)
+        raise StaleView unless explain_rejection
+        next [:stale_view, nil, @game.move_error_for(:stale_view, selection: selection, replay: @replay, actor: @viewer)]
+      end
       result = commit(selection, actor, controller: controller)
       # A stack ACK proves storage, not acceptance by the game's reducer. A
       # deadline or another player's action can win while this write is in
@@ -184,7 +193,10 @@ class GameRoomSessionRunner
           receipt = GameRoomSessionContracts::ActionReceipt
           events = receipt.confirmed_input(snapshot.events, result.last, @repository)
           confirmed = @game.replay(snapshot.session, events, @repository)
-          return [:stale_view, nil] unless receipt.accepted?(confirmed.accepted_events, result.last, @repository)
+          unless receipt.accepted?(confirmed.accepted_events, result.last, @repository)
+            return [:stale_view, nil] unless explain_rejection
+            return [:stale_view, nil, @game.move_error_for(:stale_view, selection: selection, replay: confirmed, actor: @viewer)]
+          end
         else
           return [:stale_view, nil]
         end

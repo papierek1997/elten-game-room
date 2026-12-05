@@ -102,7 +102,7 @@ Form.driver = lambda do |_form|
     assert(activity.entries_for(h.table).count { |entry| entry.kind == 'bot_added' } == 7,
       'Computer history is missing or duplicated')
     assert(layout.chat.text == 'Draft survives the batch', 'Computer batch erased the chat draft')
-    assert(!$spoken_messages.include?('Please wait...'), 'Accepted computer keys still announce a blocked action')
+    assert(!$spoken_messages.include?('This command was not performed. Another operation is in progress.'), 'Accepted computer keys still announce a blocked action')
     original_bots = snapshot.bots.dup
     computer_menu(layout, :remove_bot, original_bots[1])
   else

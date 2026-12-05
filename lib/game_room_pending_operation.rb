@@ -33,13 +33,14 @@ module GameRoomUI
       taboo_time typing_status
     ].freeze
 
-    def initialize(layout:, table_id:, session_id:, token:, title:, clock: nil, chat_admission: false, local_input: nil, move_admission: nil)
+    def initialize(layout:, table_id:, session_id:, token:, title:, clock: nil, chat_admission: false, local_input: nil, move_admission: nil, announce_progress: false)
       @layout, @form = layout, layout.form
       raise ArgumentError, "a table operation is already pending" if @form.game_room_pending_operation
       @table_id, @session_id, @token, @title = table_id, session_id, token, title
       @view_generation = layout.binding_generation
       @input_mode = :navigation
       @clock = clock || -> { Process.clock_gettime(Process::CLOCK_MONOTONIC) }
+      @announce_progress = announce_progress
       @started_at = @clock.call
       @previous_background_help = @form.game_room_background_help_enabled
       @form.game_room_background_help_enabled = true
@@ -88,7 +89,7 @@ module GameRoomUI
       now = @clock.call
       if active? && (!@last_notice || now - @last_notice >= 2.0)
         @last_notice = now
-        @form.__send__(:speak, GameRoomContent.utf8(_("Please wait...")))
+        @form.__send__(:speak, GameRoomContent.utf8(_("This command was not performed. Another operation is in progress.")))
       end
       false
     end
@@ -103,9 +104,11 @@ module GameRoomUI
         @form.__send__(:clear_game_room_key)
         return
       end
-      if !@announced && @clock.call - @started_at >= 5.0
+      # Reconciling an idle table is not a user gesture. Only a slow explicit
+      # submission may announce its own title, never a refusal or a generic wait.
+      if @announce_progress && !@announced && @clock.call - @started_at >= 5.0
         @announced = true
-        reject_action
+        @form.__send__(:speak, GameRoomContent.utf8(@title))
       end
       @form.update
     end

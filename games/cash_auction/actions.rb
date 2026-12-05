@@ -52,7 +52,8 @@ module GameRoomGames
         return [:not_your_turn, nil] if state[:eliminated][seat]
         if state[:phase] == :auction
           return [:invalid, nil] unless selection['kind'] == 'question' && selection['question_id'] == auction_id(state)
-          return [:invalid, nil] if state[:passed][seat] || now >= state[:auction_deadline]
+          return [:auction_closed, nil] if now >= state[:auction_deadline]
+          return [:invalid, nil] if state[:passed][seat]
           if selection['action'] == 'pass' && !R.revised?(state)
             return [:invalid, nil] if seat == state[:leader]
             return [:ok, event_plan('pass', state[:round].to_s)]
@@ -122,6 +123,16 @@ module GameRoomGames
       end
 
       def move_error_for(status, selection: nil, replay: nil, actor: nil)
+        return _('Bidding has ended. Your bid was not accepted.') if status == :auction_closed
+        if status == :stale_view && replay && selection && selection['question_id'].to_s.include?(':bid:')
+          state = replay.state
+          if state[:phase] != :auction || selection['question_id'] != auction_id(state) ||
+              action_time(state, nil) >= state[:auction_deadline]
+            return _('Bidding has ended. Your bid was not accepted.')
+          end
+          amount = selection['answer'].to_s
+          status = :invalid_bet if /\A[0-9]+\z/.match?(amount) && amount.to_i <= state[:highest]
+        end
         return super unless status == :invalid_bet && replay
         seat = player_index(replay.players, actor)
         return super unless seat
