@@ -11,6 +11,7 @@ module GameRoomDuckRacing
       when :move
         move(seat, value, effect: true)
       when :random_move
+        return if racer[:frozen_turns].positive?
         distance = @state[:random].rand(extra - value + 1) + value
         distance = -distance if @state[:random].rand(2).zero?
         move(seat, distance, effect: true)

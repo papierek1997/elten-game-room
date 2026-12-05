@@ -499,7 +499,7 @@ T.test("guess number bounds, strict parsing, tenth attempt and best-not-last ran
   T.assert_equal([], state[:outcome][:unresolved])
 end
 
-T.test("exact guesses outrank approximations, but time and attempt count never break a distance tie") do
+T.test("exact guesses rank by attempts, never elapsed time; equal misses stay tied") do
   state = T.start("guess_number", seats: [0, 1, 2])
   secret = state[:answer]
   wrong = secret == 1 ? 2 : secret - 1
@@ -508,8 +508,8 @@ T.test("exact guesses outrank approximations, but time and attempt count never b
   T.assert(T.submit(state, 1, :answer, secret, now: 900))
   T.assert(T.submit(state, 2, :answer, wrong, now: 1))
   T.finish_by_timeout(state)
-  T.assert_equal(nil, state[:outcome][:winner])
-  T.assert_equal([0, 1], state[:outcome][:tied])
+  T.assert_equal(1, state[:outcome][:winner])
+  T.assert_equal([], state[:outcome][:tied])
   tied = T.start("guess_number")
   T.assert(T.submit(tied, 0, :answer, tied[:answer], now: 151))
   T.assert(T.submit(tied, 1, :answer, tied[:answer], now: 249))

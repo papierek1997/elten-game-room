@@ -20,6 +20,12 @@ module GameRoomDuckRacing
       racer[:skip_turns].positive? || racer[:frozen_turns].positive?
     end
 
+    def self.target_available?(state, type, target)
+      return true unless target && state[:racers].fetch(target)[:frozen_turns].positive?
+      return false if type.id == 'challenge'
+      !type.effects.all? { |effect| [:move, :random_move].include?(effect.first) } || type.effects.empty?
+    end
+
     def self.available_card?(state, type)
       return true unless type.id == 'super_challenge' && state[:pairs]
       state[:pairs].opposing_sides?(state[:racers].filter_map { |seat, racer| seat if racer[:frozen_turns].zero? })
@@ -82,7 +88,7 @@ module GameRoomDuckRacing
         target = card_target(type, seat, action[:target])
         return false unless target
         return false if type.target == :square && @state[:traps].key?(Board.square(racer[:progress]))
-        return false if type.id == "challenge" && @state[:racers].fetch(target)[:frozen_turns].positive?
+        return false unless Race.target_available?(@state, type, target)
       else
         return false unless kind == :roll
       end
@@ -202,6 +208,7 @@ module GameRoomDuckRacing
 
     def move(seat, distance, effect: false)
       racer = @state[:racers].fetch(seat)
+      return if racer[:frozen_turns].positive?
       pairs = @state[:pairs]
       goal = pairs&.goal_for(seat, @state[:racers], @state[:laps]) || @state[:laps]
       movement = Board.advance(racer[:progress], by: distance, laps: goal)
@@ -258,10 +265,7 @@ module GameRoomDuckRacing
         when :encounter
           check_freezes
           next if racer[:frozen_turns].positive?
-          opponent = @state[:occupants].fetch(square, []).reverse.find do |other|
-            !allies?(seat, other) && @state[:racers].fetch(other)[:frozen_turns].zero?
-          end
-          start_challenge([opponent, seat], trigger: :encounter, initiator: seat) if opponent
+          start_challenge(@state[:occupants].fetch(square), trigger: :encounter, initiator: seat)
         else
           raise ArgumentError, "Unknown race continuation"
         end
@@ -279,7 +283,7 @@ module GameRoomDuckRacing
       end
       return if participants.length < 2
       pairs = @state[:pairs]
-      return if trigger == :group_card && pairs && !pairs.opposing_sides?(participants)
+      return if [:group_card, :encounter].include?(trigger) && pairs && !pairs.opposing_sides?(participants)
 
       if kind.nil?
         available = Challenges.eligible(player_count: participants.length, enabled: @state[:enabled_challenges])

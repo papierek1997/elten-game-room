@@ -4,7 +4,10 @@ require_relative '../../support/duck_game_adapter'
 require_relative '../../../games/duck_racing_support/numeric_bot'
 
 include DuckGameAdapterTest
-settlement = LOGIC::Settlement
+settle = ->(distances:, **options) do
+  LOGIC::Settlement.guess_number(**options, distances: distances,
+    attempts: distances.transform_values { |distance| distance.nil? ? 0 : 1 })
+end
 engine = LOGIC::NumericChallenges
 balances = {0 => 20, 1 => 20}.freeze
 
@@ -27,7 +30,7 @@ cases = [
 ]
 cases.each do |target, best, other, fee|
   distances = {0 => best, 1 => other}.freeze
-  result = settlement.guess_number(balances: balances, target: target, distances: distances)
+  result = settle.call(balances: balances, target: target, distances: distances)
   assert_equal(0, result.winner)
   assert_equal([[1, 0, fee]], result.transfers.map { |t| [t.from, t.to, t.amount] }, "target #{target}: #{distances}")
   assert_equal({0 => 20 + fee, 1 => 20 - fee}, result.balances)
@@ -36,29 +39,29 @@ cases.each do |target, best, other, fee|
 end
 
 [{0 => 0, 1 => 0}, {0 => 1, 1 => 1}].each do |distances|
-  result = settlement.guess_number(balances: balances, target: 47, distances: distances)
+  result = settle.call(balances: balances, target: 47, distances: distances)
   assert_equal(:draw, result.outcome)
   assert_equal(balances, result.balances)
   assert_equal([], result.transfers)
 end
-none = settlement.guess_number(balances: balances, target: 100, distances: {0 => nil, 1 => nil})
+none = settle.call(balances: balances, target: 100, distances: {0 => nil, 1 => nil})
 assert_equal(:no_winner, none.outcome)
 assert_equal(balances, none.balances)
-missing = settlement.guess_number(balances: balances, target: 100, distances: {0 => 20, 1 => nil})
+missing = settle.call(balances: balances, target: 100, distances: {0 => 20, 1 => nil})
 assert_equal({0 => 25, 1 => 15}, missing.balances)
-excluded = settlement.guess_number(balances: balances, target: 100, distances: {0 => 20, 1 => 0}, eligible: [0])
+excluded = settle.call(balances: balances, target: 100, distances: {0 => 20, 1 => 0}, eligible: [0])
 assert_equal({0 => 25, 1 => 15}, excluded.balances)
-assert_equal(:no_winner, settlement.guess_number(balances: balances, target: 100,
+assert_equal(:no_winner, settle.call(balances: balances, target: 100,
   distances: {0 => 0, 1 => 1}, eligible: []).outcome)
-multi = settlement.guess_number(balances: {0 => 0, 1 => 1, 2 => 20, 3 => 0}, target: 500,
+multi = settle.call(balances: {0 => 0, 1 => 1, 2 => 20, 3 => 0}, target: 500,
   distances: {0 => 10, 1 => 211, 2 => 111, 3 => nil})
 assert_equal({0 => 3, 1 => 0, 2 => 18, 3 => 0}, multi.balances)
 assert_equal([[1, 0, 1], [2, 0, 2]], multi.transfers.map { |t| [t.from, t.to, t.amount] })
 [nil, 0, 1_000, 1.5, '100'].each do |invalid|
-  assert_raises(ArgumentError) { settlement.guess_number(balances: balances, target: invalid, distances: {0 => 0, 1 => 1}) }
+  assert_raises(ArgumentError) { settle.call(balances: balances, target: invalid, distances: {0 => 0, 1 => 1}) }
 end
 [-1, 999, 1.5, '1'].each do |invalid|
-  assert_raises(ArgumentError) { settlement.guess_number(balances: balances, target: 50, distances: {0 => 0, 1 => invalid}) }
+  assert_raises(ArgumentError) { settle.call(balances: balances, target: 50, distances: {0 => 0, 1 => invalid}) }
 end
 
 # Find natural deterministic draws throughout the enlarged range. No model

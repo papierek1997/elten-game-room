@@ -97,12 +97,12 @@ assert(play.call(race, runner, 'withdrawal', 1))
 assert_equal(4, race[:pairs].completed(0, race[:racers]))
 assert(!race[:notices].any? { |notice| notice.first == :final_lap })
 
-# On square 3 the last arrival is an ally. Ignore the allied oil trap too.
+# On square 3 all four unfrozen occupants play, including the last arriving ally. Ignore the allied oil trap too.
 _, race, runner = setup.call([0, 2, 2, 2])
 race[:occupants][3] = [2, 3, 1]
 race[:traps][3] = {owner: 1, card: LOGIC::Cards::Copy.new('trap', 'oil_stain')}
 assert(play.call(race, runner, 'impulsion', 0))
-assert_equal([3, 0], race[:challenge][:participants])
+assert_equal([2, 3, 1, 0], race[:challenge][:participants])
 assert(race[:traps].key?(3))
 _, race, runner = setup.call([15, 17, 7, 9])
 race[:traps][18] = {owner: 1, card: LOGIC::Cards::Copy.new('trap', 'mine')}
@@ -132,7 +132,7 @@ shared = settle.call([6, 6, 3, 1])
 assert_equal([0, 1], shared.winner)
 assert_equal({0 => 12, 1 => 12, 2 => 7, 3 => 0}, shared.balances)
 assert_equal('Alice and Bob win the challenge.', game.send(:settlement_outcome_text, shared, names))
-assert_equal(balances, settle.call([6, 5, 6, 3]).balances)
+assert_equal({0 => 11, 1 => 9, 2 => 11, 3 => 0}, settle.call([6, 5, 6, 3]).balances)
 assert_equal({0 => 14, 1 => 10, 2 => 7, 3 => 0}, settle.call([6, 1, 3, 1]).balances)
 quiz = LOGIC::ChallengeEngine.settlement('quiz', balances: balances,
   results: [true, true, true, false].each_with_index.to_h { |ok, i| [i, {correct: ok}] }, teams: teams)

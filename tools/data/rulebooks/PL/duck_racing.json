@@ -31,10 +31,10 @@
           "pl": "Liczą się pełne okrążenia obu kaczek. W wyścigu na trzy okrążenia wygrywa pierwsza para, która ukończy łącznie sześć: mogą to być po trzy okrążenia albo cztery jednej kaczki i dwa drugiej. Cofnięcie za linię startu odejmuje okrążenie. Jeśli przesuniesz partnera kartą przez metę, wygrywacie od razu."
         },
         {
-          "pl": "Spotkanie z partnerem nie rozpoczyna pojedynku. Jeśli na polu jest więcej kaczek, zmierzysz się z przeciwnikiem, który przybył ostatni i nie jest zamrożony. Kartą przeznaczoną dla przeciwnika nie zagrasz na partnera. Nie uruchomisz też jego pułapki kradnącej pióra; pozostałe pułapki działają normalnie."
+          "pl": "Samo spotkanie z partnerem nie rozpoczyna wyzwania. Jeśli na polu jest też przeciwnik, grają wszystkie niezamrożone kaczki z tego pola. Karty przeznaczonej dla przeciwnika nie zagrasz na partnera. Nie uruchamiacie sobie nawzajem pułapek zabierających pióra; pozostałe pułapki działają normalnie."
         },
         {
-          "pl": "W superwyzwaniu biorą udział wszystkie niezamrożone kaczki, o ile pochodzą z co najmniej dwóch par. Partnerzy nie zabierają sobie piór. Jeśli oboje uzyskają najlepszy wynik, dzielą się wygranymi piórami. Przy remisie na pierwszym miejscu między parami nikt nikomu nie płaci. Za poprawną odpowiedź na pytanie z pola lub karty każdy nadal dostaje cztery pióra z banku."
+          "pl": "W superwyzwaniu grają wszystkie niezamrożone kaczki, o ile pochodzą z co najmniej dwóch par. Partnerzy nie zabierają sobie piór. Za poprawną odpowiedź na pytanie z pola lub karty każdy odpowiadający dostaje cztery pióra z banku."
         },
         {
           "pl": "Pod S usłyszysz wyniki par i wkład każdej kaczki. Pod C sprawdzisz własną kaczkę."
@@ -80,7 +80,7 @@
           "pl": "Po zatrzymaniu najpierw działa pole, potem leżąca na nim karta, a na końcu spotykasz inną kaczkę. Jeżeli pole lub karta przeniesie cię dalej, dalsze zdarzenia rozgrywacie już w nowym miejscu."
         },
         {
-          "pl": "Spotkanie z inną kaczką rozpoczyna losowy pojedynek. Gdy na polu jest ich kilka, zmierzysz się z ostatnią przybyłą, która nie jest zamrożona. Numer okrążenia nie ma znaczenia."
+          "pl": "Jeśli na polu spotka się kilka kaczek, wszystkie niezamrożone biorą udział w jednym wyzwaniu. Gra losuje zadanie odpowiednie dla tej liczby osób. Kaczki mogą być na różnych okrążeniach. Zamrożonej kaczki nie można przesunąć kartą."
         },
         {
           "pl": "Cofnięcie może przenieść cię na poprzednie okrążenie, najwyżej do początku wyścigu. Na przykład jedno pole wstecz z pola 1 drugiego okrążenia prowadzi na pole 30 pierwszego."
@@ -158,7 +158,7 @@
           "pl": "Przed zadaniem na szybkość usłyszysz odliczanie. Odpowiadaj po jego zakończeniu. Klawisz P przypomina treść zadania; działa również podczas wpisywania liczb."
         },
         {
-          "pl": "Zwycięzca zabiera pióra każdemu przegranemu według zasad danego wyzwania. Jeśli kilka osób uzyska najlepszy wynik, nikt nie przekazuje piór. Kto ma ich mniej, niż powinien oddać, traci cały swój zapas."
+          "pl": "Każdy przegrany oddaje stawkę tylko raz i nie więcej piór, niż ma. Jeśli kilka osób zajmie pierwsze miejsce, dzielą między siebie wygrane pióra. Przy remisie wszystkich uczestników nikt nie płaci."
         }
       ]
     },
@@ -249,7 +249,7 @@
           "pl": "Odgadnij liczbę od 1 do 999. Usłyszysz, ile ma cyfr. Wpisuj swoje propozycje, a po każdej otrzymasz wskazówkę: szukana liczba jest większa albo mniejsza. Masz dziesięć prób i dwie minuty."
         },
         {
-          "pl": "Liczy się twoja najbliższa odpowiedź. Wygrywa osoba, która była najbliżej szukanej liczby. Jeśli dwie osoby są równie blisko, wyzwanie kończy się remisem."
+          "pl": "Liczy się twoja najbliższa odpowiedź. Jeśli kilka osób trafi dokładnie, wygrywa ta, która potrzebowała mniej prób. Kto zgadł w większej liczbie prób, oddaje jedno pióro. Jeśli nikt nie trafił, jednakowa odległość oznacza remis bez względu na liczbę prób."
         },
         {
           "pl": "Zwycięzca zabiera każdemu przeciwnikowi do pięciu piór. Ich liczba zależy od tego, o ile bliżej był zwycięzca. Na przykład przy szukanej liczbie 47 odpowiedzi 46 i 35 dają przewagę 11."
@@ -365,7 +365,7 @@
           "pl": "Żeby zamienić dwa dźwięki, naciśnij Shift z cyfrą pierwszego miejsca, a potem Shift z cyfrą drugiego. Po zamianie usłyszysz oba dźwięki."
         },
         {
-          "pl": "Masz 45 sekund. Pierwsza osoba, która ułoży całą gamę, wygrywa. Każdy przeciwnik oddaje jej po jednym piórze za dźwięk na złym miejscu, najwyżej pięć. Jeśli nikt nie ukończy zadania, nie ma zwycięzcy."
+          "pl": "Kto pierwszy ułoży całą gamę, dostaje od każdego przeciwnika po jednym piórze za każdy dźwięk nie na swoim miejscu, najwyżej pięć. Jeśli minie 45 sekund, wygrywa osoba, która ma najwięcej dźwięków na właściwych miejscach. Dostaje po jednym piórze za każdy dźwięk przewagi, najwyżej pięć. Żeby wygrać, trzeba wykonać przynajmniej jedną zamianę."
         }
       ]
     },
@@ -399,7 +399,7 @@
           "pl": "Na zmianę odkrywacie po dwa miejsca, naciskając ich cyfry. Słuchaj również wyborów przeciwnika i zapamiętuj położenie dźwięków. Trafiona para znika i daje punkt, a nietrafione dźwięki ponownie się chowają."
         },
         {
-          "pl": "Na turę masz 15 sekund. Wyzwanie kończy się po odkryciu wszystkich par albo po 90 sekundach. Zwycięzca zabiera tyle piór, o ile więcej par znalazł."
+          "pl": "Na swoją kolej masz 15 sekund. Wyzwanie kończy się po odkryciu pięciu par albo po 90 sekundach. Zwycięzca zabiera tyle piór, ile par znalazł: przy wyniku 3 do 2 są to trzy pióra."
         }
       ]
     },

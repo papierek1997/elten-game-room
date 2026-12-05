@@ -161,7 +161,7 @@ module GameRoomDuckRacing
       elsif kind == "count_ducks"
         {correct: !model[:scores].fetch(seat).nil?}
       elsif kind == "sound_order"
-        model[:results].fetch(seat).slice(:correct, :misplaced)
+        model[:results].fetch(seat).slice(:correct, :misplaced, :swapped)
       else
         {score: model[:scores].fetch(seat)}
       end
@@ -188,7 +188,8 @@ module GameRoomDuckRacing
         Settlement.fixed(balances: balances, teams: teams, winner: winner, amount: 3, draw: valid.length == 2 && winner.nil?)
       when "guess_number"
         Settlement.guess_number(balances: balances, teams: teams, target: target,
-          distances: results.transform_values { |result| result.dig(:best, :distance) }, eligible: eligible)
+          distances: results.transform_values { |result| result.dig(:best, :distance) },
+          attempts: results.transform_values { |result| result.fetch(:attempts) }, eligible: eligible)
       when "blackjack", "risky_dice"
         Settlement.difference(balances: balances, teams: teams, scores: scores, ceiling: kind == "blackjack" ? 21 : 25, eligible: eligible)
       when *FIRST_ANSWER
@@ -201,14 +202,17 @@ module GameRoomDuckRacing
         winners = results.select { |seat, result| result[:correct] == true && eligible.include?(seat) }.keys
         raise ArgumentError, 'Sound ordering has multiple winners' if winners.length > 1
         Settlement.sound_order(balances: balances, teams: teams, winner: winners.first,
-          misplaced: results.transform_values { |result| result[:misplaced] })
+          misplaced: results.transform_values { |result| result[:misplaced] },
+          attempted: eligible.select { |seat| results.fetch(seat)[:swapped] })
       when "rhythm", "hit_duck"
         Settlement.accuracy(balances: balances, teams: teams, percentages: scores, eligible: eligible)
       when "quiz"
         Settlement.quiz(balances: balances, answers: results.to_h { |seat, result| [seat, result[:correct] == true && eligible.include?(seat)] })
       when "numbered_balls"
         Settlement.difference(balances: balances, teams: teams, scores: scores, eligible: eligible, max_transfer: 10)
-      when "dice_duel", "simon", "sound_memory"
+      when "sound_memory"
+        Settlement.sound_memory(balances: balances, teams: teams, scores: scores, eligible: eligible)
+      when "dice_duel", "simon"
         Settlement.difference(balances: balances, teams: teams, scores: scores, eligible: eligible)
       else
         raise ArgumentError, "No settlement adapter for this challenge"
@@ -236,7 +240,7 @@ module GameRoomDuckRacing
       when "guess_number" then {best: nil, attempts: 0}
       when "quiz" then {correct: false, answer: nil}
       when *FIRST_ANSWER then {correct: false, answer: nil}
-      when "sound_order" then {correct: false, misplaced: 8}
+      when "sound_order" then {correct: false, misplaced: 8, swapped: false}
       else {score: 0}
       end
     end

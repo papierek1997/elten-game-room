@@ -31,7 +31,7 @@ msgstr "$: zachowaj jedną zaznaczoną kość o wartości 4."
 msgid "%: keep one selected die showing 5."
 msgstr "%: zachowaj jedną zaznaczoną kość o wartości 5."
 
-#: games/duck_racing_support/presentation.rb:717
+#: games/duck_racing_support/presentation.rb:730
 msgid "%{accuracy}%% accuracy"
 msgstr "Dokładność: %{accuracy}%%"
 
@@ -42,6 +42,10 @@ msgstr "%{action}: %{tiles}"
 #: lib/billiards/presentation.rb:42
 msgid "%{angle} degrees"
 msgstr "%{angle} stopni"
+
+#: games/duck_racing_support/presentation.rb:724
+msgid "%{answer} (attempt %{attempt})"
+msgstr "%{answer} (próba %{attempt})"
 
 #: lib/game_surfaces/review_surface.rb:212
 msgid "%{answer}; status: %{status}"
@@ -310,7 +314,7 @@ msgstr "%{cell}; zaznaczone"
 msgid "%{challenger} challenges the +4 played by %{source}. %{outcome} %{payment}"
 msgstr "%{challenger} kwestionuje +4 gracza %{source}. %{outcome} %{payment}"
 
-#: games/duck_racing_support/presentation.rb:430
+#: games/duck_racing_support/presentation.rb:436
 msgid "%{challenge}: %{players}."
 msgstr "%{challenge}: %{players}."
 
@@ -533,7 +537,7 @@ msgstr[0] "%{count} ork robotnik"
 msgstr[1] "%{count} orków robotników"
 msgstr[2] "%{count} orków robotników"
 
-#: games/duck_racing_support/presentation.rb:719
+#: games/duck_racing_support/presentation.rb:732
 msgid "%{count} pair"
 msgid_plural "%{count} pairs"
 msgstr[0] "%{count} para"
@@ -603,7 +607,7 @@ msgstr[0] "%{count} szkielet"
 msgstr[1] "%{count} szkielety"
 msgstr[2] "%{count} szkieletów"
 
-#: games/duck_racing_support/challenge_presentation.rb:309 games/duck_racing_support/presentation.rb:718
+#: games/duck_racing_support/challenge_presentation.rb:309 games/duck_racing_support/presentation.rb:731
 msgid "%{count} sound"
 msgid_plural "%{count} sounds"
 msgstr[0] "%{count} dźwięk"
@@ -734,7 +738,7 @@ msgstr "%{field}: pudło."
 msgid "%{field}: the selected day is not available in this month. Choose the day again."
 msgstr "%{field}: wybrany dzień nie istnieje w tym miesiącu. Wybierz dzień ponownie."
 
-#: games/base.rb:710 games/duck_racing_support/presentation.rb:668 games/duck_racing_support/presentation.rb:673 lib/axel_pong/score_text.rb:14 lib/sports_rankings/screen.rb:223
+#: games/base.rb:710 games/duck_racing_support/presentation.rb:674 games/duck_racing_support/presentation.rb:679 lib/axel_pong/score_text.rb:14 lib/sports_rankings/screen.rb:223
 msgid "%{first} and %{second}"
 msgstr "%{first} i %{second}"
 
@@ -1101,19 +1105,19 @@ msgstr "%{owner}, %{count}/%{maximum}, %{status}"
 msgid "%{pairs} pairs removed; %{tiles} tiles remaining."
 msgstr "Usunięte pary: %{pairs}; pozostałe kamienie: %{tiles}."
 
-#: games/duck_racing_support/presentation.rb:604
+#: games/duck_racing_support/presentation.rb:610
 msgid "%{pair} have one lap left."
 msgstr "%{pair}: zostało jedno okrążenie."
 
-#: games/duck_racing_support/presentation.rb:735
+#: games/duck_racing_support/presentation.rb:748
 msgid "%{pair} win the challenge."
 msgstr "Wyzwanie wygrywają %{pair}."
 
-#: games/duck_racing_support/presentation.rb:410 games/duck_racing_support/presentation.rb:612
+#: games/duck_racing_support/presentation.rb:416 games/duck_racing_support/presentation.rb:618
 msgid "%{pair} win the race."
 msgstr "Wyścig wygrywają %{pair}."
 
-#: games/duck_racing_support/presentation.rb:398
+#: games/duck_racing_support/presentation.rb:404
 msgid "%{pair}: %{done} of %{goal} laps."
 msgstr "%{pair}: okrążenia %{done} z %{goal}."
 
@@ -1176,7 +1180,7 @@ msgstr "%{place}. %{player}; punkty: %{points}; rozegrane: %{played}"
 msgid "%{place}. %{player}; tournament points: %{points}"
 msgstr "%{place}. %{player}; punkty turniejowe: %{points}"
 
-#: games/duck_racing_support/presentation.rb:757
+#: games/duck_racing_support/presentation.rb:770
 msgid "%{players} each receive %{count} feather."
 msgid_plural "%{players} each receive %{count} feathers."
 msgstr[0] "%{players} otrzymują po %{count} piórze."
@@ -1339,7 +1343,7 @@ msgstr "%{player} zdejmuje pionek z pola %{point}."
 msgid "%{player} becomes the table master."
 msgstr "%{player} zostaje gospodarzem stołu."
 
-#: games/duck_racing_support/presentation.rb:606
+#: games/duck_racing_support/presentation.rb:612
 msgid "%{player} begins the final lap."
 msgstr "%{player} rozpoczyna finałowe okrążenie."
 
@@ -1722,11 +1726,11 @@ msgstr "%{player} nie używa karty kościelnej."
 msgid "%{player} doubles the bet and draws %{card}. Total: %{total}."
 msgstr "%{player} podwaja stawkę i dobiera kartę: %{card}. Suma: %{total}."
 
-#: games/blackjack.rb:533 games/duck_racing_support/presentation.rb:676
+#: games/blackjack.rb:533 games/duck_racing_support/presentation.rb:682
 msgid "%{player} draws %{card}. Total: %{total}."
 msgstr "%{player} dobiera kartę: %{card}. Suma: %{total}."
 
-#: games/duck_racing_support/presentation.rb:616
+#: games/duck_racing_support/presentation.rb:622
 msgid "%{player} draws %{count} card."
 msgid_plural "%{player} draws %{count} cards."
 msgstr[0] "%{player} dobiera %{count} kartę."
@@ -1829,7 +1833,7 @@ msgstr "%{player} wymienia kartę %{card} na jokera w układzie %{number}."
 msgid "%{player} exchanges %{count} tiles."
 msgstr "%{player} wymienia płytki: %{count}."
 
-#: games/duck_racing_support/presentation.rb:619
+#: games/duck_racing_support/presentation.rb:625
 msgid "%{player} exchanges hands with %{other}."
 msgstr "%{player} wymienia wszystkie karty z graczem %{other}."
 
@@ -1884,7 +1888,7 @@ msgstr "%{player} wchodzi za wszystko i podbija stawkę do %{amount}."
 msgid "%{player} goes all-in for %{amount} and wins the auction."
 msgstr "%{player} gra vabank za %{amount} i wygrywa licytację."
 
-#: games/duck_racing_support/presentation.rb:678
+#: games/duck_racing_support/presentation.rb:684
 msgid "%{player} goes over 21."
 msgstr "%{player} przekracza 21."
 
@@ -1970,7 +1974,7 @@ msgstr "%{player} zaprasza Cię do pary w turnieju %{name}."
 msgid "%{player} is all in for %{amount}."
 msgstr "%{player} wchodzi za wszystko za %{amount}."
 
-#: games/duck_racing_support/presentation.rb:372
+#: games/duck_racing_support/presentation.rb:378
 msgid "%{player} is at the finish. Feathers: %{feathers}. Cards: %{cards}."
 msgstr "%{player} na mecie. Pióra: %{feathers}. Karty: %{cards}."
 
@@ -2006,11 +2010,11 @@ msgstr "%{player} odpada przez walkower. Pozostali gracze kontynuują partię."
 msgid "%{player} is eliminated."
 msgstr "%{player} odpada."
 
-#: games/duck_racing_support/presentation.rb:518
+#: games/duck_racing_support/presentation.rb:524
 msgid "%{player} is frozen and skips this turn."
 msgstr "%{player} pomija turę z powodu zamrożenia."
 
-#: games/duck_racing_support/presentation.rb:624
+#: games/duck_racing_support/presentation.rb:630
 msgid "%{player} is frozen for %{count} turn."
 msgid_plural "%{player} is frozen for %{count} turns."
 msgstr[0] "%{player}: zamrożenie na %{count} turę."
@@ -2105,7 +2109,7 @@ msgstr "%{player} zostaje przy układzie: %{hand}."
 msgid "%{player} kept %{dice} for %{score} points; turn total %{total}."
 msgstr "%{player} zachowuje %{dice}, zdobywając %{score} punktów; suma tury: %{total}."
 
-#: games/duck_racing_support/presentation.rb:633
+#: games/duck_racing_support/presentation.rb:639
 msgid "%{player} lands on %{card}, left by %{other}."
 msgstr "%{player} trafia na kartę „%{card}” położoną przez %{other}."
 
@@ -2117,7 +2121,7 @@ msgstr "%{player} zatrzymuje się na polu %{name}."
 msgid "%{player} lands on %{square}."
 msgstr "%{player} zatrzymuje się na polu %{square}."
 
-#: games/duck_racing_support/presentation.rb:692
+#: games/duck_racing_support/presentation.rb:698
 msgid "%{player} lands on square %{square}. %{name}."
 msgstr "%{player} zatrzymuje się na polu %{square}. %{name}."
 
@@ -2128,7 +2132,7 @@ msgstr "%{player} dokłada kartę %{card} do układu %{number}."
 msgid "%{player} lays off %{card}."
 msgstr "%{player} dokłada %{card}."
 
-#: games/duck_racing_support/presentation.rb:591
+#: games/duck_racing_support/presentation.rb:597
 msgid "%{player} leaves %{card} on square %{square} (%{name})."
 msgstr "%{player} zostawia kartę %{card} na polu %{square} (%{name})."
 
@@ -2155,7 +2159,7 @@ msgstr "%{player} opuszcza partię."
 msgid "%{player} lets their partner choose."
 msgstr "%{player} przekazuje wybór partnerowi."
 
-#: games/duck_racing_support/presentation.rb:615
+#: games/duck_racing_support/presentation.rb:621
 msgid "%{player} loses %{count} feather."
 msgid_plural "%{player} loses %{count} feathers."
 msgstr[0] "%{player} traci %{count} pióro."
@@ -2166,7 +2170,7 @@ msgstr[2] "%{player} traci %{count} piór."
 msgid "%{player} loses %{count} feathers."
 msgstr "%{player} traci %{count} piór."
 
-#: games/duck_racing_support/presentation.rb:751
+#: games/duck_racing_support/presentation.rb:764
 msgid "%{player} loses %{count} penalty feather."
 msgid_plural "%{player} loses %{count} penalty feathers."
 msgstr[0] "%{player} traci za karę %{count} pióro."
@@ -2267,14 +2271,14 @@ msgstr "%{player} przesuwa pionek %{pawn} z %{from} na %{to}."
 msgid "%{player} moves a checker from point %{from} to point %{to}."
 msgstr "%{player} przesuwa pionek z pola %{from} na pole %{to}."
 
-#: games/duck_racing_support/presentation.rb:597
+#: games/duck_racing_support/presentation.rb:603
 msgid "%{player} moves back %{count} square."
 msgid_plural "%{player} moves back %{count} squares."
 msgstr[0] "%{player} cofa się o %{count} pole."
 msgstr[1] "%{player} cofa się o %{count} pola."
 msgstr[2] "%{player} cofa się o %{count} pól."
 
-#: games/duck_racing_support/presentation.rb:596
+#: games/duck_racing_support/presentation.rb:602
 msgid "%{player} moves forward %{count} square."
 msgid_plural "%{player} moves forward %{count} squares."
 msgstr[0] "%{player} przesuwa się o %{count} pole do przodu."
@@ -2493,7 +2497,7 @@ msgstr "%{player} zagrywa ósemkę: w następnej lewie może zamienić rękę ze
 msgid "%{player} played out of turn. The opponents score."
 msgstr "%{player} zagrywa poza swoją kolejką. Punkt dla przeciwników."
 
-#: games/duck_racing_support/presentation.rb:589
+#: games/duck_racing_support/presentation.rb:595
 msgid "%{player} plays %{card} on %{target}."
 msgstr "%{player} zagrywa „%{card}” na %{target}."
 
@@ -2501,7 +2505,7 @@ msgstr "%{player} zagrywa „%{card}” na %{target}."
 msgid "%{player} plays %{card}."
 msgstr "%{player} zagrywa: %{card}."
 
-#: games/duck_racing_support/presentation.rb:587
+#: games/duck_racing_support/presentation.rb:593
 msgctxt "duck_racing"
 msgid "%{player} plays %{card}."
 msgstr "%{player} zagrywa „%{card}”."
@@ -2610,7 +2614,7 @@ msgctxt "cat_head_tail"
 msgid "%{player} reached the score limit. Finish the current round of turns."
 msgstr ""
 
-#: games/duck_racing_support/presentation.rb:690
+#: games/duck_racing_support/presentation.rb:696
 msgid "%{player} reaches the finish."
 msgstr "%{player} dociera do mety."
 
@@ -2644,11 +2648,11 @@ msgstr "%{player} otrzymuje z banku %{amount}."
 msgid "%{player} receives %{amount} from the pot; all other players folded."
 msgstr "%{player} otrzymuje z puli %{amount}; pozostali spasowali."
 
-#: games/duck_racing_support/presentation.rb:683
+#: games/duck_racing_support/presentation.rb:689
 msgid "%{player} receives %{cards}. Total: %{total}."
 msgstr "%{player} otrzymuje: %{cards}. Suma: %{total}."
 
-#: games/duck_racing_support/presentation.rb:614 games/duck_racing_support/presentation.rb:755
+#: games/duck_racing_support/presentation.rb:620 games/duck_racing_support/presentation.rb:768
 msgid "%{player} receives %{count} feather."
 msgid_plural "%{player} receives %{count} feathers."
 msgstr[0] "%{player} otrzymuje %{count} pióro."
@@ -2700,7 +2704,7 @@ msgstr "%{player} odrzuca ofertę gracza %{proposer}."
 msgid "%{player} rejected the trade."
 msgstr "%{player} odrzuca wymianę."
 
-#: games/duck_racing_support/presentation.rb:608
+#: games/duck_racing_support/presentation.rb:614
 msgid "%{player} remains at the start."
 msgstr "%{player} pozostaje na starcie."
 
@@ -2763,7 +2767,7 @@ msgstr "%{player} przywraca pozycję sprzed ostatniego uderzenia."
 msgid "%{player} resumes play."
 msgstr "%{player} wznawia grę."
 
-#: games/duck_racing_support/presentation.rb:627
+#: games/duck_racing_support/presentation.rb:633
 msgid "%{player} returns to the ordinary six-sided die."
 msgstr "%{player} znów używa zwykłej kości z wynikami od 1 do 6."
 
@@ -2885,11 +2889,11 @@ msgstr "%{player} wyrzuca %{dice}: %{hand}."
 msgid "%{player} rolls %{die}."
 msgstr "%{player} wyrzuca %{die}."
 
-#: games/duck_racing_support/presentation.rb:581 games/duck_racing_support/presentation.rb:669
+#: games/duck_racing_support/presentation.rb:587 games/duck_racing_support/presentation.rb:675
 msgid "%{player} rolls %{number}."
 msgstr "%{player} wyrzuca %{number}."
 
-#: games/duck_racing_support/presentation.rb:669
+#: games/duck_racing_support/presentation.rb:675
 msgid "%{player} rolls %{number}. Total: %{total}."
 msgstr "%{player} wyrzuca %{number}. Suma: %{total}."
 
@@ -3003,7 +3007,7 @@ msgstr "%{player} strzela w %{field}."
 msgid "%{player} sits out this deal."
 msgstr "%{player} pauzuje w tym rozdaniu."
 
-#: games/duck_racing_support/presentation.rb:518
+#: games/duck_racing_support/presentation.rb:524
 msgid "%{player} skips this turn."
 msgstr "%{player} pomija tę turę."
 
@@ -3023,7 +3027,7 @@ msgstr "%{player} rozdziela parę. Pierwsza ręka: %{first} Druga ręka: %{secon
 msgid "%{player} stands at %{total}."
 msgstr "%{player} zatrzymuje się na %{total}."
 
-#: games/duck_racing_support/presentation.rb:644
+#: games/duck_racing_support/presentation.rb:666
 msgid "%{player} starts a challenge with %{others}."
 msgstr "%{player} rozpoczyna wyzwanie z %{others}."
 
@@ -3043,7 +3047,7 @@ msgstr "Pozostały dług gracza %{player}: %{amount}; wierzyciel: %{recipient}."
 msgid "%{player} stood on %{total}."
 msgstr "%{player} spasował przy %{total}."
 
-#: games/duck_racing_support/presentation.rb:681
+#: games/duck_racing_support/presentation.rb:687
 msgid "%{player} stops at %{total}."
 msgstr "%{player} zatrzymuje się na %{total}."
 
@@ -3059,7 +3063,7 @@ msgstr "%{player} poddał rozdanie przy kontrakcie %{contract}."
 msgid "%{player} surrenders."
 msgstr "%{player} poddaje grę."
 
-#: games/duck_racing_support/presentation.rb:674
+#: games/duck_racing_support/presentation.rb:680
 msgid "%{player} takes %{balls}."
 msgstr "%{player} zabiera %{balls}."
 
@@ -3081,7 +3085,7 @@ msgstr[0] "%{player} bierze %{count} odrzuconą kartę."
 msgstr[1] "%{player} bierze %{count} odrzucone karty."
 msgstr[2] "%{player} bierze %{count} odrzuconych kart."
 
-#: games/duck_racing_support/presentation.rb:617 games/duck_racing_support/presentation.rb:748
+#: games/duck_racing_support/presentation.rb:623 games/duck_racing_support/presentation.rb:761
 msgid "%{player} takes %{count} feather from %{other}."
 msgid_plural "%{player} takes %{count} feathers from %{other}."
 msgstr[0] "%{player} zabiera graczowi %{other} %{count} pióro."
@@ -3092,7 +3096,7 @@ msgstr[2] "%{player} zabiera graczowi %{other} %{count} piór."
 msgid "%{player} takes %{count} feathers from %{other}."
 msgstr "%{player} zabiera graczowi %{other} %{count} piór."
 
-#: games/duck_racing_support/presentation.rb:618
+#: games/duck_racing_support/presentation.rb:624
 msgid "%{player} takes a card from %{other}."
 msgstr "%{player} zabiera kartę graczowi %{other}."
 
@@ -3108,7 +3112,7 @@ msgstr "%{player} otrzymuje pozostałe %{seeds}."
 msgid "%{player} takes the trick."
 msgstr "%{player} zabiera karty."
 
-#: games/duck_racing_support/presentation.rb:623
+#: games/duck_racing_support/presentation.rb:629
 msgid "%{player} thaws and receives %{count} feather."
 msgid_plural "%{player} thaws and receives %{count} feathers."
 msgstr[0] "%{player}: koniec zamrożenia, otrzymuje %{count} pióro."
@@ -3183,14 +3187,14 @@ msgstr "%{player} przekroczył 21."
 msgid "%{player} will deal the cards."
 msgstr "Karty rozda %{player}."
 
-#: games/duck_racing_support/presentation.rb:629
+#: games/duck_racing_support/presentation.rb:635
 msgid "%{player} will roll from 1 to %{sides} for the next %{count} race roll."
 msgid_plural "%{player} will roll from 1 to %{sides} for the next %{count} race rolls."
 msgstr[0] "%{player} przez %{count} rzut używa kości o %{sides} oczkach."
 msgstr[1] "%{player} przez %{count} rzuty używa kości o %{sides} oczkach."
 msgstr[2] "%{player} przez %{count} rzutów używa kości o %{sides} oczkach."
 
-#: games/duck_racing_support/presentation.rb:621
+#: games/duck_racing_support/presentation.rb:627
 msgid "%{player} will skip %{count} turn."
 msgid_plural "%{player} will skip %{count} turns."
 msgstr[0] "%{player} stoi %{count} turę."
@@ -3298,7 +3302,7 @@ msgstr[0] "%{player} wygrywa partię za %{points} punkt."
 msgstr[1] "%{player} wygrywa partię za %{points} punkty."
 msgstr[2] "%{player} wygrywa partię za %{points} punktów."
 
-#: games/duck_racing_support/presentation.rb:737
+#: games/duck_racing_support/presentation.rb:750
 msgid "%{player} wins."
 msgstr "Wygrywa %{player}."
 
@@ -3399,7 +3403,7 @@ msgstr "Pociąg gracza %{player} jest zamknięty."
 msgid "%{player}'s train opens; turn passed."
 msgstr "Pociąg gracza %{player} otwiera się. Koniec tury."
 
-#: games/duck_racing_support/challenge_presentation.rb:98 games/duck_racing_support/presentation.rb:339 games/duck_racing_support/presentation.rb:427 games/duck_racing_support/presentation.rb:436 games/duck_racing_support/presentation.rb:685
+#: games/duck_racing_support/challenge_presentation.rb:98 games/duck_racing_support/presentation.rb:345 games/duck_racing_support/presentation.rb:433 games/duck_racing_support/presentation.rb:442 games/duck_racing_support/presentation.rb:691
 msgid "%{player}'s turn."
 msgstr "Kolej gracza %{player}."
 
@@ -3645,7 +3649,7 @@ msgstr "%{player}: %{position}."
 msgid "%{player}: %{result}"
 msgstr "%{player}: %{result}"
 
-#: games/duck_racing_support/challenge_presentation.rb:105 games/duck_racing_support/presentation.rb:512 games/duck_racing_support/presentation.rb:722
+#: games/duck_racing_support/challenge_presentation.rb:105 games/duck_racing_support/presentation.rb:518 games/duck_racing_support/presentation.rb:735
 msgid "%{player}: %{result}."
 msgstr "%{player}: %{result}."
 
@@ -3719,7 +3723,7 @@ msgstr "%{player}: gotówka %{cash}, wartość majątku %{value}"
 msgid "%{player}: cash %{cash}, value %{value}"
 msgstr "%{player}: gotówka %{cash}, wartość %{value}"
 
-#: games/duck_racing_support/presentation.rb:378
+#: games/duck_racing_support/presentation.rb:384
 msgid "%{player}: completed laps: %{lap}, square %{square} (%{name}), feathers: %{feathers}, cards: %{cards}."
 msgstr "%{player}: ukończone okrążenia: %{lap}. Pole %{square}: %{name}. Pióra: %{feathers}. Karty: %{cards}."
 
@@ -3747,7 +3751,7 @@ msgstr "%{player}: punkty gry: %{points}."
 msgid "%{player}: invalid words: %{words}. Penalty: %{points}."
 msgstr "%{player}: niepoprawne słowa: %{words}. Kara: %{points}."
 
-#: games/duck_racing_support/presentation.rb:381
+#: games/duck_racing_support/presentation.rb:387
 msgid "%{player}: lap %{lap} of %{laps}, square %{square} (%{name}), feathers: %{feathers}, cards: %{cards}."
 msgstr "%{player}: okrążenie %{lap} z %{laps}, pole %{square} (%{name}), pióra: %{feathers}, karty: %{cards}."
 
@@ -6494,6 +6498,10 @@ msgstr "Karta kościelna działa od razu po otrzymaniu: jako własny dar, wybór
 msgid "A Church card lets its owner adjust one or two dice on the Scriptorium by one point each. A card with two dice must be used on two separate categories or not at all, so you may not modify one category by two points. A player may decide not to use the card, in which case it is discarded."
 msgstr "Karta kościelna pozwala zmienić wartość jednej albo dwóch kości skryptorium o jeden punkt. Karta z dwiema kośćmi musi zmienić dwie różne kategorie albo nie zostać użyta; nie można zmienić jednej kategorii o dwa punkty. Możesz zrezygnować z efektu i odrzucić kartę."
 
+#: games/generated/rulebooks/duck_racing.rb:17
+msgid "A Super challenge includes all unfrozen ducks if at least two pairs are represented. Partners never take feathers from each other. A question from a square or a card gives each correct player four feathers from the bank."
+msgstr "W superwyzwaniu grają wszystkie niezamrożone kaczki, o ile pochodzą z co najmniej dwóch par. Partnerzy nie zabierają sobie piór. Za poprawną odpowiedź na pytanie z pola lub karty każdy odpowiadający dostaje cztery pióra z banku."
+
 #: games/jass_support/jass_table.rb:20
 msgid "A Swiss trick-taking game for two partnerships."
 msgstr "Szwajcarska gra w lewy dla dwóch par."
@@ -6552,7 +6560,7 @@ msgstr ""
 msgid "A bot uses its own cards, the exposed dummy and the public auction and play. Its natural bidding system includes these common openings:"
 msgstr "Bot korzysta z własnych kart, odkrytego dziadka oraz publicznych zapowiedzi i zagrań. Licytuje naturalnie. Najczęstsze otwarcia oznaczają:"
 
-#: games/duck_racing_support/presentation.rb:542
+#: games/duck_racing_support/presentation.rb:548
 msgid "A breeze blows across the north bank."
 msgstr "Nad północnym brzegiem wieje lekki wiatr."
 
@@ -6776,7 +6784,7 @@ msgstr "Litera wspólna dla dwóch nowych słów liczy się w obu. Premie dział
 msgid "A line can run across a row, down a column or along either diagonal. For example, owning the top-left, centre and bottom-right squares wins the game. The game ends as soon as a line is completed, even if other squares are still empty. If the board fills up without a winning line, the result is a draw."
 msgstr "Zwycięska linia może biec poziomo, pionowo albo po jednej z dwóch przekątnych. Na przykład zajęcie lewego górnego pola, środka i prawego dolnego pola daje wygraną. Partia kończy się od razu po utworzeniu linii, nawet jeśli zostały wolne pola. Jeśli cała plansza się zapełni i nikt nie ułoży linii, jest remis."
 
-#: games/duck_racing_support/presentation.rb:549
+#: games/duck_racing_support/presentation.rb:555
 msgid "A little puddle splashes under your feet."
 msgstr "Mała kałuża rozpryskuje się pod łapkami."
 
@@ -6799,7 +6807,7 @@ msgstr "Rozpoczęcie finałowego okrążenia przez kaczkę jest ogłaszane komun
 msgid "A mortgage pays you the property's mortgage value, while the property remains yours and stops earning rent. Before mortgaging a street, sell every building in its colour group. To remove the mortgage later, pay the mortgage amount plus 10%, rounded up to a whole money unit. For example, a mortgage of 100 costs 110 to clear. The lists display the actual payment before confirmation."
 msgstr "Zastaw wypłaca wartość hipoteczną nieruchomości. Pole pozostaje Twoje, ale przestaje przynosić czynsz. Przed zastawieniem ulicy trzeba sprzedać wszystkie budynki w jej grupie kolorystycznej. Późniejsze wykupienie kosztuje kwotę zastawu powiększoną o 10%, zaokrągloną w górę do pełnej jednostki pieniężnej. Zastaw na 100 kosztuje więc 110 do wykupienia. Lista podaje rzeczywistą kwotę przed zatwierdzeniem."
 
-#: games/duck_racing_support/presentation.rb:533
+#: games/duck_racing_support/presentation.rb:539
 msgid "A narrow path winds through the reeds."
 msgstr "Wąska ścieżka prowadzi między trzcinami."
 
@@ -6998,7 +7006,7 @@ msgstr ""
 msgid "A selection must use every chosen die in a scoring group; stray twos, threes, fours or sixes cannot be attached for free. Several scoring groups from the same roll can be combined. When more than one interpretation uses the selected dice, the program awards the highest valid score. Previously kept dice do not help form a group in a later roll."
 msgstr "Każda wybrana kość musi należeć do punktującego układu; luźnych dwójek, trójek, czwórek i szóstek nie można dołączyć za darmo. Można łączyć kilka układów z tego samego rzutu. Jeśli wybrane kości dają kilka interpretacji, program przyznaje najwyższy legalny wynik. Kości odłożone wcześniej nie tworzą układu z późniejszym rzutem."
 
-#: games/duck_racing_support/presentation.rb:471
+#: games/duck_racing_support/presentation.rb:477
 msgid "A separate %{chance}%% chance: %{effect}"
 msgstr "Osobne losowanie, szansa %{chance}%%: %{effect}"
 
@@ -8413,7 +8421,7 @@ msgstr "Wszystkie mecze turnieju zostały zakończone."
 msgid "All tournaments"
 msgstr "Wszystkie turnieje"
 
-#: games/duck_racing_support/presentation.rb:469
+#: games/duck_racing_support/presentation.rb:475
 msgid "All unfrozen ducks play a random challenge."
 msgstr "Wszystkie niezamrożone kaczki biorą udział w losowym wyzwaniu."
 
@@ -10243,7 +10251,7 @@ msgstr "Turę zaczynasz jednym dobraniem. Potem możesz wielokrotnie wykładać,
 msgid "Beginning"
 msgstr "Początek"
 
-#: games/duck_racing_support/presentation.rb:696
+#: games/duck_racing_support/presentation.rb:702
 msgid "Begins lap %{lap}."
 msgstr "Rozpoczyna okrążenie %{lap}."
 
@@ -11938,7 +11946,7 @@ msgstr "Wyzwanie"
 msgid "Challenge an opponent to a random two-player challenge."
 msgstr "Wyzwij przeciwnika na losowy pojedynek."
 
-#: games/duck_racing_support/presentation.rb:650
+#: games/duck_racing_support/presentation.rb:645
 msgid "Challenge cancelled. Feathers unchanged."
 msgstr "Wyzwanie anulowane. Pióra bez zmian."
 
@@ -11950,7 +11958,7 @@ msgstr "Kwestionowanie nieudane."
 msgid "Challenge finished."
 msgstr "Wyzwanie zakończone."
 
-#: games/duck_racing_support/presentation.rb:642
+#: games/duck_racing_support/presentation.rb:664
 msgid "Challenge for %{players}."
 msgstr "Wyzwanie dla: %{players}."
 
@@ -13894,7 +13902,7 @@ msgstr "Poprawna odpowiedź (A)"
 msgid "Correct answer: %{answer}"
 msgstr "Poprawna odpowiedź: %{answer}"
 
-#: games/duck_racing_support/presentation.rb:506 games/duck_racing_support/presentation.rb:706 games/quiz_party.rb:747
+#: games/duck_racing_support/presentation.rb:512 games/duck_racing_support/presentation.rb:714 games/quiz_party.rb:747
 msgid "Correct answer: %{answer}."
 msgstr "Poprawna odpowiedź: %{answer}."
 
@@ -15820,7 +15828,7 @@ msgstr "Przywrócenie kości"
 msgid "Die-changing cards also affect dice challenges. Those challenge rolls do not use up the card's remaining race rolls. A skipped turn does not use one up either."
 msgstr ""
 
-#: games/duck_racing_support/presentation.rb:388
+#: games/duck_racing_support/presentation.rb:394
 msgid "Die: 1 to %{sides}, %{count} race roll left."
 msgid_plural "Die: 1 to %{sides}, %{count} race rolls left."
 msgstr[0] "Kość od 1 do %{sides}, pozostał %{count} rzut w wyścigu."
@@ -16277,7 +16285,7 @@ msgstr "Smoki i katapulty"
 msgid "Draw"
 msgstr "Remis"
 
-#: games/duck_racing_support/presentation.rb:460
+#: games/duck_racing_support/presentation.rb:466
 msgid "Draw %{count} card."
 msgid_plural "Draw %{count} cards."
 msgstr[0] "Dobierz %{count} kartę."
@@ -16477,15 +16485,19 @@ msgstr "Krótkie opisy stołów Wyścigów kaczek oraz powiadomienia podają ter
 msgid "Duck Racing's Audio Ball challenge now announces who is on each side. Axel Pong tells observers whose perspective they are following and who serves. Landing on a mine plays a separate sound."
 msgstr "W wyzwaniu Audio Ball słychać teraz, kto jest po której stronie. Axel Pong informuje obserwatorów, kogo obserwują i kto serwuje. Trafienie na minę w Wyścigach kaczek ma osobny dźwięk."
 
-#: games/duck_racing_support/presentation.rb:547
+#: lib/game_room_changelog.rb:953
+msgid "Duck challenges now accept the numeric keypad. Simon speeds up with each tune, and the quacks in Count the ducks come closer together, still at even intervals."
+msgstr "W wyzwaniach kaczek można używać klawiatury numerycznej. W Simonie każda kolejna melodia jest szybsza, a w Policz kaczki odgłosy następują po sobie szybciej, nadal w równych odstępach."
+
+#: games/duck_racing_support/presentation.rb:553
 msgid "Duck footprints cover the sand."
 msgstr "Na piasku widać ślady kaczych łapek."
 
-#: games/duck_racing_support/presentation.rb:531
+#: games/duck_racing_support/presentation.rb:537
 msgid "Ducklings quack from their nest."
 msgstr "Z gniazda dobiega kwakanie kacząt."
 
-#: games/duck_racing_support/presentation.rb:543
+#: games/duck_racing_support/presentation.rb:549
 msgid "Ducklings splash in the shallows."
 msgstr "Kaczątka pluskają się na płyciźnie."
 
@@ -16493,7 +16505,7 @@ msgstr "Kaczątka pluskają się na płyciźnie."
 msgid "Ducklings' nest"
 msgstr "Gniazdo kaczątek"
 
-#: games/duck_racing_support/presentation.rb:444
+#: games/duck_racing_support/presentation.rb:450
 msgid "Ducks: %{players}."
 msgstr "Kaczki: %{players}."
 
@@ -16746,6 +16758,10 @@ msgstr "Każdy zabrany król zmniejsza twój wynik o 50 punktów."
 #: games/generated/rulebooks/scrabble.rb:16
 msgid "Each language has 100 tiles, including two blanks, but different letter quantities and values. A blank can represent a letter you choose when placing it. It always scores zero and keeps that chosen letter after the move is accepted. It cannot later be changed into another letter or recovered from the board."
 msgstr "Każdy język ma 100 płytek, w tym dwa blanki, ale inne liczby i wartości poszczególnych liter. Blank zastępuje literę wybraną podczas układania. Zawsze ma wartość zero i po przyjęciu ruchu zachowuje wybraną literę. Nie można później zmienić go w inną ani zabrać z planszy."
+
+#: games/generated/rulebooks/duck_racing.rb:50
+msgid "Each loser pays the usual stake once, up to the number of feathers they have. Players tied for first split the winnings; if everyone ties, nobody pays."
+msgstr "Każdy przegrany oddaje stawkę tylko raz i nie więcej piór, niż ma. Jeśli kilka osób zajmie pierwsze miejsce, dzielą między siebie wygrane pióra. Przy remisie wszystkich uczestników nikt nie płaci."
 
 #: games/generated/rulebooks/duck_racing.rb:69
 msgid "Each loser pays the winner the difference between their totals in feathers. Every point over 25 costs another feather, paid to the game. With 24 against 28, that means four feathers to the winner and three extra lost. If everyone goes over, only these penalties apply."
@@ -18060,7 +18076,7 @@ msgstr "Za każdą zabraną kartę, także odzyskanego jokera, musisz do końca 
 msgid "Every third pass over the entire match costs 200 points: the penalty applies on your third, sixth, ninth pass and so on. It goes into the pool. If you have fewer than 200 points left, pay only that remaining balance."
 msgstr ""
 
-#: games/duck_racing_support/presentation.rb:470
+#: games/duck_racing_support/presentation.rb:476
 msgid "Everyone answers a quiz question. Each correct answer earns 4 feathers."
 msgstr "Wszyscy odpowiadają na pytanie z quizu. Każda poprawna odpowiedź daje 4 pióra."
 
@@ -18076,7 +18092,7 @@ msgstr "Licytujecie równocześnie, bez czekania na swoją kolej. Na początku l
 msgid "Everyone chooses their three cards at the same time. You do not have to wait for another player to finish."
 msgstr "Wszyscy wybierają po trzy karty jednocześnie. Nie musisz czekać, aż inni skończą."
 
-#: games/duck_racing_support/presentation.rb:461
+#: games/duck_racing_support/presentation.rb:467
 msgid "Everyone draws %{count} card."
 msgid_plural "Everyone draws %{count} cards."
 msgstr[0] "Każdy dobiera %{count} kartę."
@@ -18107,11 +18123,11 @@ msgstr "Wszyscy spasowali. Karty zostaną rozdane ponownie."
 msgid "Everyone passes all their cards to the next player."
 msgstr "Każdy przekazuje wszystkie swoje karty następnemu graczowi."
 
-#: games/duck_racing_support/presentation.rb:620
+#: games/duck_racing_support/presentation.rb:626
 msgid "Everyone passes their hand to the next player."
 msgstr "Każdy przekazuje swoje karty następnemu graczowi."
 
-#: games/duck_racing_support/presentation.rb:464
+#: games/duck_racing_support/presentation.rb:470
 msgid "Everyone passes their whole hand to the next player."
 msgstr "Każdy przekazuje wszystkie swoje karty następnemu graczowi."
 
@@ -18193,7 +18209,7 @@ msgstr "Można wymienić od jednej do siedmiu płytek, jeśli w woreczku pozosta
 msgid "Exchange with %{player}"
 msgstr "Wymień z graczem %{player}"
 
-#: games/duck_racing_support/presentation.rb:463
+#: games/duck_racing_support/presentation.rb:469
 msgid "Exchange your whole hand with your opponent."
 msgstr "Wymień wszystkie swoje karty z przeciwnikiem."
 
@@ -19173,7 +19189,7 @@ msgstr "Plan stałych ekip"
 msgid "Fixed-team plan preview"
 msgstr "Podgląd planu stałych ekip"
 
-#: games/duck_racing_support/presentation.rb:550
+#: games/duck_racing_support/presentation.rb:556
 msgid "Flags flutter beside the finish line."
 msgstr "Przy mecie powiewają chorągiewki."
 
@@ -19694,7 +19710,7 @@ msgstr "Od najsłabszego wyniku do najmocniejszego: wysoka karta, para, dwie par
 msgid "Front pond"
 msgstr "Przed stawem"
 
-#: games/duck_racing_support/presentation.rb:386
+#: games/duck_racing_support/presentation.rb:392
 msgid "Frozen for %{count} more turn."
 msgid_plural "Frozen for %{count} more turns."
 msgstr[0] "Zamrożenie potrwa jeszcze %{count} turę."
@@ -20107,7 +20123,7 @@ msgstr "Wiedza ogólna"
 msgid "General settings now let you mute game sounds after switching to another window: all games, audio games only, or no muting. The default is no muting. Chat and table notifications remain audible, and the turn ding keeps its separate setting."
 msgstr "W ustawieniach ogólnych można wyciszać dźwięki gier po przejściu do innego okna: wszystkich gier, tylko gier audio albo żadnych. Domyślnie dźwięki nie są wyciszane. Nadal słychać czat i powiadomienia o stołach, a sygnał własnej tury zachowuje osobne ustawienie."
 
-#: games/duck_racing_support/presentation.rb:536
+#: games/duck_racing_support/presentation.rb:542
 msgid "Gentle waves rock you from side to side."
 msgstr "Łagodne fale kołyszą Cię na boki."
 
@@ -21093,6 +21109,10 @@ msgstr ""
 msgid "If nobody wins before the available wall is exhausted, the hand ends in a draw. Hong Kong and MCR make no hand payment for this draw. Riichi transfers 3,000 points between ready and not-ready hands in four-player play, or 2,000 in sanma; if everyone or nobody is ready, no such transfer occurs. A ready hand needs one tile to complete a winning shape."
 msgstr ""
 
+#: games/generated/rulebooks/duck_racing.rb:29
+msgid "If other ducks share your square, all unfrozen ducks there take part in one challenge. The game chooses a challenge for that number of players. Ducks can meet on different laps. Cards cannot move a frozen duck."
+msgstr "Jeśli na polu spotka się kilka kaczek, wszystkie niezamrożone biorą udział w jednym wyzwaniu. Gra losuje zadanie odpowiednie dla tej liczby osób. Kaczki mogą być na różnych okrążeniach. Zamrożonej kaczki nie można przesunąć kartą."
+
 #: games/generated/rulebooks/mancala.rb:23
 msgid "If that final empty pit is yours and the opposite pit contains seeds, capture all the seeds opposite together with your own last seed. Both pits become empty. For example, three seeds opposite plus your last seed give you four points. Landing on the opposing side or opposite an empty pit gives no capture."
 msgstr "Jeśli ten ostatni, wcześniej pusty dołek należy do ciebie, a naprzeciwko są kamienie, zdobywasz je razem z własnym ostatnim kamieniem. Oba dołki zostają puste. Na przykład trzy kamienie naprzeciwko i twój ostatni dają cztery punkty. Zakończenie po stronie przeciwnika albo naprzeciwko pustego dołka nie daje bicia."
@@ -21509,6 +21529,10 @@ msgstr "W Game Roomie F1 otwiera listę skrótów przeglądaną strzałkami; Ent
 #: games/generated/rulebooks/monopoly.rb:32
 msgid "In Game Room, a negative balance ends your current turn. The other players take their turns before your next one begins. Then you can sell buildings, mortgage properties or arrange a trade to cover the shortfall. Roll remains the main action, but tells you how much is missing instead of rolling while the balance is negative. A payment charged outside your turn does not interrupt the current player's move."
 msgstr "W Game Roomie ujemne saldo kończy Twój obecny ruch. Pozostali rozgrywają swoje tury, zanim znów przyjdzie Twoja kolej. Wtedy możesz sprzedawać budynki, zastawiać nieruchomości lub umówić wymianę, aby pokryć brak. Rzut pozostaje główną akcją, ale przy ujemnym saldzie zamiast rzucać podaje brakującą kwotę. Należność pobrana poza Twoją turą nie przerywa ruchu aktualnego gracza."
+
+#: lib/game_room_changelog.rb:952
+msgid "In Guess the number, fewer guesses break a tie between exact answers. In Sound pairs, the winner takes a feather for each pair they found. If time runs out in Sort the sounds, the closest arrangement wins."
+msgstr "W Zgadnij liczbę przy kilku trafieniach wygrywa osoba, która potrzebowała mniej prób. W Parach dźwięków zwycięzca dostaje po jednym piórze za każdą znalezioną przez siebie parę. W Uporządkuj dźwięki po upływie czasu liczy się liczba dźwięków na właściwym miejscu."
 
 #: lib/game_room_changelog.rb:918
 msgid "In Hearts everyone can select cards to pass at the same time. In trick-taking games, Ctrl+L reads the last completed trick and its winner; Ctrl+P switches between full and short card announcements. P passes in Belote and Tysiac."
@@ -23784,7 +23808,7 @@ msgstr "Najdłuższe słowo"
 msgid "Longest word."
 msgstr "Najdłuższe słowo."
 
-#: games/duck_racing_support/presentation.rb:458
+#: games/duck_racing_support/presentation.rb:464
 msgid "Lose %{count} feather."
 msgid_plural "Lose %{count} feathers."
 msgstr[0] "Tracisz %{count} pióro."
@@ -24598,6 +24622,10 @@ msgstr "Średnia, 29 kategorii"
 msgid "Medium, 58 categories"
 msgstr "Średnia, 58 kategorii"
 
+#: games/generated/rulebooks/duck_racing.rb:16
+msgid "Meeting only your partner does not start a challenge. If an opposing duck is on the square, all unfrozen ducks there take part. Cards aimed at an opponent cannot target a partner. Neither duck triggers a feather-stealing trap left by its partner; other traps still work."
+msgstr "Samo spotkanie z partnerem nie rozpoczyna wyzwania. Jeśli na polu jest też przeciwnik, grają wszystkie niezamrożone kaczki z tego pola. Karty przeznaczonej dla przeciwnika nie zagrasz na partnera. Nie uruchamiacie sobie nawzajem pułapek zabierających pióra; pozostałe pułapki działają normalnie."
+
 #: games/rummy_ui.rb:144
 msgid "Meld %{number}: %{cards}"
 msgstr "Układ %{number}: %{cards}"
@@ -24961,7 +24989,7 @@ msgstr "Przesuń przeciwnika o losową liczbę pól od 1 do 8, do przodu lub do 
 msgid "Move around the board, buy property, collect rent and remain solvent after the other players go bankrupt."
 msgstr "Poruszaj się po planszy, kupuj nieruchomości, pobieraj czynsz i zachowaj wypłacalność, gdy pozostali gracze zbankrutują."
 
-#: games/duck_racing_support/presentation.rb:455
+#: games/duck_racing_support/presentation.rb:461
 msgid "Move back %{count} square."
 msgid_plural "Move back %{count} squares."
 msgstr[0] "Cofnij się o %{count} pole."
@@ -24980,7 +25008,7 @@ msgstr "Przesuń się o losową liczbę pól od 1 do 10, do przodu lub do tyłu.
 msgid "Move between table fields"
 msgstr "Przejdź do innego pola stołu"
 
-#: games/duck_racing_support/presentation.rb:455
+#: games/duck_racing_support/presentation.rb:461
 msgid "Move forward %{count} square."
 msgid_plural "Move forward %{count} squares."
 msgstr[0] "Przesuń się do przodu o %{count} pole."
@@ -24991,7 +25019,7 @@ msgstr[2] "Przesuń się do przodu o %{count} pól."
 msgid "Move forward %{count} squares."
 msgstr "Przesuń się do przodu o %{count} pól."
 
-#: games/duck_racing_support/presentation.rb:456
+#: games/duck_racing_support/presentation.rb:462
 msgid "Move forward or back by a random distance from %{first} to %{last} squares."
 msgstr "Przesuń się do przodu albo cofnij o losową liczbę pól od %{first} do %{last}."
 
@@ -25096,7 +25124,7 @@ msgstr ""
 msgid "Moving with the mouse"
 msgstr "Przesuwanie rakietki myszą"
 
-#: games/duck_racing_support/presentation.rb:544
+#: games/duck_racing_support/presentation.rb:550
 msgid "Mud squelches under your feet."
 msgstr "Błoto chlupie pod łapkami."
 
@@ -25577,7 +25605,7 @@ msgstr "Brak dostępnej zmiany"
 msgid "No alerts yet."
 msgstr "Nie ma jeszcze alarmów."
 
-#: games/duck_racing_support/presentation.rb:511 games/duck_racing_support/presentation.rb:713 games/duck_racing_support/presentation.rb:715
+#: games/duck_racing_support/presentation.rb:517 games/duck_racing_support/presentation.rb:721 games/duck_racing_support/presentation.rb:726 games/duck_racing_support/presentation.rb:728
 msgid "No answer"
 msgstr "Brak odpowiedzi"
 
@@ -25935,7 +25963,7 @@ msgstr "Brak bil w promieniu 5 stopni od linii uderzenia."
 msgid "No objects in sight here."
 msgstr "Nie widać tu żadnych obiektów."
 
-#: games/duck_racing_support/presentation.rb:741
+#: games/duck_racing_support/presentation.rb:754
 msgid "No one answered correctly."
 msgstr "Nikt nie odpowiedział poprawnie."
 
@@ -25943,7 +25971,7 @@ msgstr "Nikt nie odpowiedział poprawnie."
 msgid "No one takes the cards."
 msgstr "Nikt nie zabiera kart."
 
-#: games/duck_racing_support/presentation.rb:740
+#: games/duck_racing_support/presentation.rb:753
 msgid "No one wins the challenge."
 msgstr "Nikt nie wygrywa wyzwania."
 
@@ -26109,7 +26137,7 @@ msgstr "Nie wykonano jeszcze uderzenia."
 msgid "No shots have been fired."
 msgstr "Nie oddano jeszcze żadnego strzału."
 
-#: games/duck_racing_support/presentation.rb:442
+#: games/duck_racing_support/presentation.rb:448
 msgid "No special effect."
 msgstr "Pole bez dodatkowego działania."
 
@@ -27474,7 +27502,7 @@ msgstr ""
 msgid "Palifico: ones are not wild."
 msgstr "Palifico. Jedynki nie zastępują innych oczek."
 
-#: games/duck_racing_support/challenge_presentation.rb:209 games/duck_racing_support/presentation.rb:713
+#: games/duck_racing_support/challenge_presentation.rb:209 games/duck_racing_support/presentation.rb:721
 msgid "Paper"
 msgstr "Papier"
 
@@ -27737,7 +27765,7 @@ msgstr ""
 msgid "Payments use a table capped at 8 fan. At 3 fan, a self-drawn win takes 16 points from each opponent. On a discarded tile, the discarder pays 16 and each other opponent pays 8. The winner therefore gains 48 or 32 respectively. Dealer wins and drawn hands keep the same dealer."
 msgstr ""
 
-#: games/duck_racing_support/presentation.rb:227
+#: games/duck_racing_support/presentation.rb:229
 msgid "Peaceful Pond"
 msgstr "Spokojny staw"
 
@@ -27965,7 +27993,7 @@ msgstr "Rozstaw swoją flotę."
 msgid "Place: %{place}"
 msgstr "Miejsce: %{place}"
 
-#: games/duck_racing_support/presentation.rb:446
+#: games/duck_racing_support/presentation.rb:452
 msgid "Placed card: %{card}, by %{player}."
 msgstr "Karta %{card}, pozostawiona przez gracza %{player}."
 
@@ -28051,7 +28079,7 @@ msgstr "Zagraj kartę pasującą kolorem albo wartością lub zagraj kartę zmia
 msgid "Play a green light to start driving. A red light stops an opponent. Out of gas requires fuel, a flat tire requires a spare tire, and an accident requires repairs. After these three remedies, you also need a green light before driving again."
 msgstr "Zagraj zielone światło, aby ruszyć. Czerwone światło zatrzymuje przeciwnika. Spuszczenie paliwa wymaga zatankowania, przedziurawienie opon — koła zapasowego, a wypadek — naprawy. Po użyciu każdego z tych trzech środków zaradczych potrzebujesz jeszcze zielonego światła, aby ponownie ruszyć."
 
-#: games/duck_racing_support/presentation.rb:468
+#: games/duck_racing_support/presentation.rb:474
 msgid "Play a random two-player challenge against your opponent."
 msgstr "Rozegraj losowe wyzwanie z wybranym przeciwnikiem."
 
@@ -29007,7 +29035,7 @@ msgstr "Przygotowywanie kolejnej rundy"
 msgid "Preparing the opening bets."
 msgstr "Przygotowanie licytacji."
 
-#: games/duck_racing_support/presentation.rb:394 games/duck_racing_support/presentation.rb:422
+#: games/duck_racing_support/presentation.rb:400 games/duck_racing_support/presentation.rb:428
 msgid "Preparing the race."
 msgstr "Przygotowywanie wyścigu."
 
@@ -29775,7 +29803,7 @@ msgstr "Pracę nad pytaniami możesz zapisać jako szkic i kontynuować późnie
 msgid "Question editorial inbox"
 msgstr "Redakcja pytań"
 
-#: games/duck_racing_support/presentation.rb:637
+#: games/duck_racing_support/presentation.rb:642
 msgid "Question for everyone."
 msgstr "Pytanie dla wszystkich."
 
@@ -30373,7 +30401,7 @@ msgstr "Przywołanie"
 msgid "Recall an expedition to its mage, then bring the mage to H8."
 msgstr "Przywołaj oddział do maga, a potem doprowadź maga do H8."
 
-#: games/duck_racing_support/presentation.rb:458
+#: games/duck_racing_support/presentation.rb:464
 msgid "Receive %{count} feather."
 msgid_plural "Receive %{count} feathers."
 msgstr[0] "Otrzymujesz %{count} pióro."
@@ -31146,7 +31174,7 @@ msgstr "Odnów siły"
 msgid "Restore the ordinary six-sided die for yourself or another duck."
 msgstr "Przywróć sobie lub innej kaczce zwykłą kość z wynikami od 1 do 6."
 
-#: games/duck_racing_support/presentation.rb:467
+#: games/duck_racing_support/presentation.rb:473
 msgid "Restore the ordinary six-sided die."
 msgstr "Przywróć zwykłą sześciościenną kość."
 
@@ -31320,7 +31348,7 @@ msgstr "Powrót do %{place}"
 msgid "Returning to the table preserves your chat draft, cursor position and selected field. Events announced while you were in another window are not announced again."
 msgstr "Po powrocie do stołu zachowane są wpisywana wiadomość, pozycja kursora i wybrane pole. Zdarzenia odczytane podczas pobytu w innym oknie nie są ponownie ogłaszane."
 
-#: games/duck_racing_support/presentation.rb:696
+#: games/duck_racing_support/presentation.rb:702
 msgid "Returns to lap %{lap}."
 msgstr "Wraca na okrążenie %{lap}."
 
@@ -31533,7 +31561,7 @@ msgstr ""
 msgid "Riichi: fu for sets and waits"
 msgstr ""
 
-#: games/duck_racing_support/presentation.rb:534
+#: games/duck_racing_support/presentation.rb:540
 msgid "Ripples spread across the pond."
 msgstr "Wokół rozchodzą się kręgi na wodzie."
 
@@ -31568,7 +31596,7 @@ msgstr "River"
 msgid "Riverlands"
 msgstr "Kraina rzek"
 
-#: games/duck_racing_support/challenge_presentation.rb:209 games/duck_racing_support/presentation.rb:713
+#: games/duck_racing_support/challenge_presentation.rb:209 games/duck_racing_support/presentation.rb:721
 msgid "Rock"
 msgstr "Kamień"
 
@@ -32586,7 +32614,7 @@ msgctxt "categories"
 msgid "Scientist"
 msgstr "Naukowiec"
 
-#: games/duck_racing_support/challenge_presentation.rb:209 games/duck_racing_support/presentation.rb:713
+#: games/duck_racing_support/challenge_presentation.rb:209 games/duck_racing_support/presentation.rb:721
 msgid "Scissors"
 msgstr "Nożyce"
 
@@ -34195,7 +34223,7 @@ msgctxt "Sound RTS map"
 msgid "Skeleton"
 msgstr "Szkielet"
 
-#: games/duck_racing_support/presentation.rb:465
+#: games/duck_racing_support/presentation.rb:471
 msgid "Skip %{count} turn."
 msgid_plural "Skip %{count} turns."
 msgstr[0] "Pomiń %{count} turę."
@@ -34225,7 +34253,7 @@ msgstr "Pomiń to pytanie"
 msgid "Skipped"
 msgstr "Pominięte"
 
-#: games/duck_racing_support/presentation.rb:387
+#: games/duck_racing_support/presentation.rb:393
 msgid "Skipping %{count} more turn."
 msgid_plural "Skipping %{count} more turns."
 msgstr[0] "Pominiesz jeszcze %{count} turę."
@@ -34275,11 +34303,11 @@ msgstr "Mały strit"
 msgid "Small straight needs four consecutive different values and gives 30; the fifth die may be anything. Large straight needs all five consecutive values and gives 40. Repeated numbers cannot fill a gap: 1, 2, 2, 4, 5 is not a straight."
 msgstr "Mały strit potrzebuje czterech kolejnych różnych wartości i daje 30; piąta kość może być dowolna. Duży strit wymaga pięciu kolejnych wartości i daje 40. Powtórzona wartość nie uzupełnia luki: 1, 2, 2, 4, 5 nie jest stritem."
 
-#: games/duck_racing_support/presentation.rb:528
+#: games/duck_racing_support/presentation.rb:534
 msgid "Small waves lap against the left bank."
 msgstr "Małe fale obmywają lewy brzeg."
 
-#: games/duck_racing_support/presentation.rb:545
+#: games/duck_racing_support/presentation.rb:551
 msgid "Smooth pebbles line the right bank."
 msgstr "Na prawym brzegu leżą gładkie kamyki."
 
@@ -34812,7 +34840,7 @@ msgstr "Wiosna"
 msgid "Square %{square}. %{description}"
 msgstr "Pole %{square}. %{description}"
 
-#: games/duck_racing_support/presentation.rb:448
+#: games/duck_racing_support/presentation.rb:454
 msgid "Square %{square}: %{name}. %{description}"
 msgstr "Pole %{square}: %{name}. %{description}"
 
@@ -35307,7 +35335,7 @@ msgctxt "Sound RTS map"
 msgid "Summon dragons"
 msgstr "Przywołanie smoków"
 
-#: games/duck_racing_support/presentation.rb:530
+#: games/duck_racing_support/presentation.rb:536
 msgid "Sunshine warms the south bank."
 msgstr "Słońce ogrzewa południowy brzeg."
 
@@ -35331,7 +35359,7 @@ msgstr "Superprzechwycenia według wartości"
 msgid "Supplementary Chance and Community Chest cards"
 msgstr "Dodatkowe karty Szansy i Kasy społecznej"
 
-#: games/duck_racing_support/presentation.rb:546
+#: games/duck_racing_support/presentation.rb:552
 msgid "Supplies wait in baskets by the path."
 msgstr "Przy ścieżce stoją kosze z zapasami."
 
@@ -35710,7 +35738,7 @@ msgstr "Wybierz wskazaną własną jednostkę"
 msgid "Take one card from the public space"
 msgstr "Weź jedną kartę ze wspólnej puli"
 
-#: games/duck_racing_support/presentation.rb:462
+#: games/duck_racing_support/presentation.rb:468
 msgid "Take one random card from your opponent."
 msgstr "Zabierz przeciwnikowi jedną losową kartę."
 
@@ -36508,7 +36536,7 @@ msgstr "Plansza ma zwykłą orientację."
 msgid "The bonus for additional Yahtzees is enabled by default. First you must have written 50 in the Yahtzee row. Each later five-of-a-kind that you score in another row then adds 100 bonus points. A zero in Yahtzee does not unlock this bonus."
 msgstr "Premia za kolejne Yahtzee jest domyślnie włączona. Najpierw musisz zapisać 50 w kategorii Yahtzee. Każde późniejsze pięć jednakowych kości, zapisane w innej kategorii, daje wtedy dodatkowe 100 punktów. Zero w kategorii Yahtzee nie otwiera tej premii."
 
-#: games/duck_racing_support/presentation.rb:540
+#: games/duck_racing_support/presentation.rb:546
 msgid "The bottom disappears into the dark water."
 msgstr "Dno znika w ciemnej wodzie."
 
@@ -36528,7 +36556,7 @@ msgstr "Listy budowania i sprzedaży podają kolor, istniejącą zabudowę oraz 
 msgid "The call amount has changed to %{amount}. Choose your raise again."
 msgstr "Kwota wyrównania zmieniła się na %{amount}. Wybierz podbicie ponownie."
 
-#: games/duck_racing_support/presentation.rb:459
+#: games/duck_racing_support/presentation.rb:465
 msgid "The card's owner takes %{count} feather from the affected duck."
 msgid_plural "The card's owner takes %{count} feathers from the affected duck."
 msgstr[0] "Właściciel karty zabiera tej kaczce %{count} pióro."
@@ -36576,7 +36604,7 @@ msgstr ""
 msgid "The challenge checklist selects which activities can be drawn. All twenty are initially enabled. Keep at least one suitable for the whole group as well as a duel. Two-player activities are never drawn for a larger group."
 msgstr ""
 
-#: games/duck_racing_support/presentation.rb:739
+#: games/duck_racing_support/presentation.rb:752
 msgid "The challenge ends in a draw."
 msgstr "Wyzwanie kończy się remisem."
 
@@ -36863,7 +36891,7 @@ msgstr "Stos odrzuconych jest pusty."
 msgid "The display name could not be updated at the current table."
 msgstr "Nie udało się zaktualizować nazwy wyświetlanej przy bieżącym stole."
 
-#: games/duck_racing_support/presentation.rb:529
+#: games/duck_racing_support/presentation.rb:535
 msgid "The diving board bends over the water."
 msgstr "Trampolina ugina się nad wodą."
 
@@ -37027,6 +37055,10 @@ msgstr "Pierwszy gracz, który wypełni dany wiersz bez zera, dostaje premię r�
 #: games/generated/rulebooks/kosciane.rb:23
 msgid "The first player to complete a row without a zero gets its last score again as a bonus. The first to complete a column without zeros gets 60 points for that column. The score sheet shows each row bonus. Recording zero in school removes the bonuses you have earned, so the game asks you to confirm."
 msgstr "Pierwszy gracz, który wypełni dany wiersz bez zera, dostaje premię równą wynikowi z ostatniego pola. W tabeli zobaczysz ją obok punktów za ten wiersz. Pierwszy, kto wypełni daną kolumnę dodatnimi wynikami we wszystkich kategoriach, dostaje 60 punktów. Zero w szkole odbiera zdobyte premie, dlatego gra prosi o potwierdzenie przed jego zapisaniem."
+
+#: games/generated/rulebooks/duck_racing.rb:99
+msgid "The first player to finish the scale wins one feather per misplaced note from each opponent, up to five. After 45 seconds, if nobody has finished, the player who placed the most notes correctly wins one feather per note of advantage, up to five. To win you must have swapped at least two notes."
+msgstr "Kto pierwszy ułoży całą gamę, dostaje od każdego przeciwnika po jednym piórze za każdy dźwięk nie na swoim miejscu, najwyżej pięć. Jeśli minie 45 sekund, wygrywa osoba, która ma najwięcej dźwięków na właściwych miejscach. Dostaje po jednym piórze za każdy dźwięk przewagi, najwyżej pięć. Żeby wygrać, trzeba wykonać przynajmniej jedną zamianę."
 
 msgid "The first player to place all four pawns at the finish wins."
 msgstr "Wygrywa pierwszy gracz, który umieści wszystkie cztery pionki na mecie."
@@ -38041,7 +38073,7 @@ msgstr "Docelowa liczba punktów musi wynosić od 1 do 1000."
 msgid "The point winner takes five feathers from the loser and the race resumes. There is no fixed time limit for the point. Your Audio Ball sound preferences are retained."
 msgstr ""
 
-#: games/duck_racing_support/presentation.rb:527
+#: games/duck_racing_support/presentation.rb:533
 msgid "The pond stretches out before you."
 msgstr "Przed Tobą rozciąga się staw."
 
@@ -38117,7 +38149,7 @@ msgstr "Pytania zostały wysłane, ale nie udało się usunąć szkicu lub wiado
 msgid "The questions were sent, but the server draft could not be removed. You can safely retry or delete it later."
 msgstr "Pytania zostały wysłane, ale nie udało się usunąć szkicu z serwera. Możesz bezpiecznie ponowić czynność lub usunąć go później."
 
-#: games/duck_racing_support/presentation.rb:580
+#: games/duck_racing_support/presentation.rb:586
 msgid "The race has started."
 msgstr "Wyścig rozpoczęty."
 
@@ -38550,7 +38582,7 @@ msgstr "Sześć rund"
 msgid "The social variant has no house hand. Players take turns dealing, rotating the dealing seat every round. After the common ante and betting round, the dealing player presses D to deal. Everyone plays against the other players, with ordinary hit/stand decisions. There is no splitting, doubling, house payout or natural bonus. Contribution levels form pots; the highest eligible total up to 21 wins each layer, and exact ties split it. If all eligible hands bust, that layer is refunded. Chips are conserved. The dealer plays last and the next round moves to the next solvent seat. This is the Power Games social format, not the casino bank game."
 msgstr "Ta odmiana nie ma ręki krupiera. Gracze rozdają kolejno, a rozdający zmienia się co rundę. Po wspólnym wpisowym i licytacji rozdający naciska D. Wszyscy grają przeciw sobie, dobierając lub zatrzymując rękę. Nie ma podziału par, podwajania, wypłaty banku ani premii za naturalnego blackjacka. Wpłaty tworzą pule; każdą wygrywa najwyższy uprawniony wynik do 21, a remisy dzielą pulę. Jeśli wszystkie uprawnione ręce przekroczą 21, warstwa wraca do wpłacających. Suma żetonów się nie zmienia. Rozdający gra ostatni; następna runda przechodzi do kolejnego wypłacalnego miejsca. To format towarzyski Power Games."
 
-#: games/duck_racing_support/presentation.rb:538
+#: games/duck_racing_support/presentation.rb:544
 msgid "The soft nest looks like a good place for a nap."
 msgstr "Miękkie gniazdo zachęca do drzemki."
 
@@ -38578,7 +38610,7 @@ msgstr "Rozpoczęty mecz został anulowany w turnieju. Historia gry jest zachowa
 msgid "The starter has not been turned up yet."
 msgstr "Nie odkryto jeszcze karty startowej."
 
-#: games/duck_racing_support/presentation.rb:525
+#: games/duck_racing_support/presentation.rb:531
 msgid "The starting line is marked on the bank."
 msgstr "Na brzegu widać linię startu."
 
@@ -38922,7 +38954,7 @@ msgstr ""
 msgid "The track has 30 squares. Everyone starts on square 1 with three cards and six feathers for each lap in the race. A three-lap race, the default, therefore gives you 18 feathers at the start. Completing another lap does not grant more."
 msgstr ""
 
-#: games/duck_racing_support/presentation.rb:548
+#: games/duck_racing_support/presentation.rb:554
 msgid "The trees open onto a small clearing."
 msgstr "Między drzewami otwiera się mała polana."
 
@@ -39007,15 +39039,15 @@ msgstr "Mur zablokuje przejście także twoim wojskom."
 msgid "The watch at the crossing"
 msgstr "Straż przy przeprawie"
 
-#: games/duck_racing_support/presentation.rb:537
+#: games/duck_racing_support/presentation.rb:543
 msgid "The water here is pleasantly warm."
 msgstr "Tutaj woda jest przyjemnie ciepła."
 
-#: games/duck_racing_support/presentation.rb:532
+#: games/duck_racing_support/presentation.rb:538
 msgid "The water is cool in the shade of the trees."
 msgstr "W cieniu drzew woda jest chłodna."
 
-#: games/duck_racing_support/presentation.rb:539
+#: games/duck_racing_support/presentation.rb:545
 msgid "The water swirls around you."
 msgstr "Woda wokół Ciebie wiruje."
 
@@ -39425,7 +39457,7 @@ msgstr "Te kamienie nie pasują do siebie."
 msgid "Thick die"
 msgstr "Ociężała kość"
 
-#: games/duck_racing_support/presentation.rb:541
+#: games/duck_racing_support/presentation.rb:547
 msgid "Thick reeds shelter you from the wind."
 msgstr "Gęste trzciny osłaniają Cię od wiatru."
 
@@ -40989,7 +41021,7 @@ msgctxt "categories"
 msgid "Tree or shrub"
 msgstr "Drzewo lub krzew"
 
-#: games/duck_racing_support/presentation.rb:526
+#: games/duck_racing_support/presentation.rb:532
 msgid "Trees rustle above the water."
 msgstr "Nad wodą szumią drzewa."
 
@@ -41926,7 +41958,7 @@ msgstr ""
 msgid "Use a Get out of jail card"
 msgstr "Użyj karty wyjścia z więzienia"
 
-#: games/duck_racing_support/presentation.rb:467
+#: games/duck_racing_support/presentation.rb:473
 msgid "Use a die from 1 to %{sides} for %{count} race roll."
 msgid_plural "Use a die from 1 to %{sides} for %{count} race rolls."
 msgstr[0] "Przez %{count} rzut w wyścigu używaj kości od 1 do %{sides}."
@@ -42974,6 +43006,10 @@ msgstr "Przy tworzeniu stołu wybierasz tempo gry: dwukrotnie wolniejsze, normal
 msgid "When creating the table, choose the game speed: half, normal, double or quadruple. It applies to everyone. In a skirmish you also choose the map and teams."
 msgstr "Przy tworzeniu stołu wybierasz tempo gry: dwukrotnie wolniejsze, normalne, dwukrotnie lub czterokrotnie szybsze. Jest wspólne dla wszystkich. W potyczce wybierasz też mapę i drużyny."
 
+#: lib/game_room_changelog.rb:951
+msgid "When ducks meet on a square, everyone there who is not frozen joins the challenge. Frozen ducks cannot be moved. If several players tie for first, they share the feathers from those who scored less."
+msgstr "Gdy kaczki spotkają się na polu, w wyzwaniu biorą udział wszystkie niezamrożone kaczki z tego pola. Zamrożonej kaczki nie można przesunąć. Przy remisie na pierwszym miejscu zwycięzcy dzielą między siebie pióra graczy z gorszym wynikiem."
+
 msgid "When enabled, eight buzzer cards are added to the classic or No Mercy deck. A buzzer can be played on anything and anything can be played on it. After it is played, every active player presses B; the last player draws two cards."
 msgstr "Po włączeniu do talii klasycznej lub No Mercy dodawanych jest osiem kart buzzera. Buzzer można zagrać na dowolną kartę, a na niego można zagrać wszystko. Po jego zagraniu każdy aktywny gracz naciska B; ostatni dobiera dwie karty."
 
@@ -43241,7 +43277,7 @@ msgstr "Kto przegrywa walkowerem?"
 msgid "Whole team finish mode changes this: all teammates must empty their hands before the team ends the round. Players who already finished are skipped and do not draw again. The option is off by default and appears only for team play. Elimination and the final result use team totals."
 msgstr "Opcja kończenia całą drużyną zmienia ten warunek: wszyscy jej członkowie muszą pozbyć się kostek. Osoby, które już skończyły, są pomijane i nie dobierają ponownie. Opcja jest domyślnie wyłączona i dotyczy tylko gry drużynowej. Eliminacja oraz wynik końcowy opierają się na sumach zespołów."
 
-#: games/duck_racing_support/presentation.rb:535
+#: games/duck_racing_support/presentation.rb:541
 msgid "Wide lily leaves float on the water."
 msgstr "Szerokie liście lilii unoszą się na wodzie."
 
@@ -44027,6 +44063,10 @@ msgstr "W ustawieniach ogólnych możesz wybrać wyświetlaną nazwę. Na listac
 msgid "You can still create and join ordinary games."
 msgstr "Możesz nadal tworzyć zwykłe stoły i do nich dołączać."
 
+#: lib/game_room_changelog.rb:954
+msgid "You can still read the turn and send chat messages while other ducks are playing a challenge and the table refreshes."
+msgstr "Podczas wyzwania innych kaczek odświeżenie stołu nie przerywa już odczytu tury ani wysyłania wiadomości na czacie."
+
 #: lib/game_room_changelog.rb:107 lib/game_room_changelog.rb:85
 msgid "You can subscribe to notifications about new public tables for selected games. Notifications are sent to online subscribers; no games are selected by default. Private and resumed tables are not announced this way."
 msgstr "Można włączyć powiadomienia o nowych publicznych stołach wybranych gier. Trafiają do zainteresowanych osób będących online; domyślnie nie jest wybrana żadna gra. Stoły prywatne i wznowione nie są w ten sposób ogłaszane."
@@ -44177,6 +44217,10 @@ msgstr "Twoje strzały: %{shots}, trafienia: %{hits}, zatopienia: %{sunk}."
 #: games/tysiac.rb:1526
 msgid "You gave %{card} to %{player}."
 msgstr "Przekazujesz kartę %{card} graczowi %{player}."
+
+#: games/generated/rulebooks/duck_racing.rb:107
+msgid "You have 15 seconds per turn. The challenge ends when all five pairs are found or after 90 seconds. The winner takes one feather for each pair they found: a 3–2 win is worth three feathers."
+msgstr "Na swoją kolej masz 15 sekund. Wyzwanie kończy się po odkryciu pięciu par albo po 90 sekundach. Zwycięzca zabiera tyle piór, ile par znalazł: przy wyniku 3 do 2 są to trzy pióra."
 
 #: games/generated/rulebooks/duck_racing.rb:107
 msgid "You have 15 seconds per turn. The challenge ends when all pairs are found or after 90 seconds. The winner takes feathers equal to the difference in pairs found."
@@ -44800,6 +44844,10 @@ msgstr "Twoje żetony: %{chips}."
 #: games/generated/rulebooks/duck_racing.rb:71
 msgid "Your closest guess counts, no matter when you made it or how many attempts you used. The player closest to the hidden number wins; equal distances tie. The winner takes three feathers from each opponent."
 msgstr ""
+
+#: games/generated/rulebooks/duck_racing.rb:72
+msgid "Your closest guess counts. If several players hit the number, the one who used fewer guesses wins. A player who hits it in more guesses pays one feather. Equal misses stay tied, no matter how many guesses each player made."
+msgstr "Liczy się twoja najbliższa odpowiedź. Jeśli kilka osób trafi dokładnie, wygrywa ta, która potrzebowała mniej prób. Kto zgadł w większej liczbie prób, oddaje jedno pióro. Jeśli nikt nie trafił, jednakowa odległość oznacza remis bez względu na liczbę prób."
 
 #: games/generated/rulebooks/duck_racing.rb:72
 msgid "Your closest guess counts. Whoever gets closest wins; if two players are equally close to the target, the challenge is a draw."
@@ -45663,7 +45711,7 @@ msgstr "przeglądaj karty na stole"
 msgid "browse the domino chain"
 msgstr "przeglądanie łańcucha domina"
 
-#: games/duck_racing_support/presentation.rb:227
+#: games/duck_racing_support/presentation.rb:229
 msgid "browse the track"
 msgstr "przegląd pól toru"
 
@@ -45948,7 +45996,7 @@ msgstr "ogłoś bankructwo"
 msgid "declare or catch UNO"
 msgstr "zgłoś UNO albo wyłap jego brak"
 
-#: games/duck_racing_support/presentation.rb:245
+#: games/duck_racing_support/presentation.rb:251
 msgid "describe the selected card"
 msgstr "opis wybranej karty"
 
@@ -47184,7 +47232,7 @@ msgstr "odczytaj poprzednią lewę"
 msgid "read the public space"
 msgstr "odczytuje wspólną pulę"
 
-#: games/duck_racing_support/presentation.rb:226
+#: games/duck_racing_support/presentation.rb:228
 msgid "read the race standings"
 msgstr "sytuacja wszystkich graczy"
 
@@ -47268,7 +47316,7 @@ msgstr "odczytaj sektor celownika treningowego"
 msgid "read the trump suit"
 msgstr "odczytaj kolor atutowy"
 
-#: games/duck_racing_support/presentation.rb:225
+#: games/duck_racing_support/presentation.rb:227
 msgid "read the turn or challenge"
 msgstr "bieżąca tura lub wyzwanie"
 
@@ -47384,7 +47432,7 @@ msgstr "odczytaj swoje punkty"
 msgid "read your poker dice hand"
 msgstr "odczytaj swój układ kości"
 
-#: games/duck_racing_support/presentation.rb:230
+#: games/duck_racing_support/presentation.rb:232
 msgid "read your position and feathers"
 msgstr "twoja pozycja i pióra"
 
@@ -47464,7 +47512,7 @@ msgstr "usunięcie układanej płytki z tego pola"
 msgid "rent for %{property}"
 msgstr "czynsz za %{property}"
 
-#: games/duck_racing_support/presentation.rb:233
+#: games/duck_racing_support/presentation.rb:235
 msgid "repeat the task"
 msgstr "powtórz treść zadania"
 
@@ -47517,7 +47565,7 @@ msgstr "prawa krawędź"
 msgid "roll the dice"
 msgstr "rzuć kośćmi"
 
-#: games/duck_racing_support/presentation.rb:238
+#: games/duck_racing_support/presentation.rb:244
 msgid "roll the die"
 msgstr "rzut kością"
 

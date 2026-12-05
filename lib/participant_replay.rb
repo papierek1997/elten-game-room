@@ -49,13 +49,7 @@ module GameRoomParticipantReplay
     participants = repository.players_for(session)
     plain = session.reject { |key, _| %w[__seat_changes __initial_players].include?(key) }
     if replay_participant_transitions?
-      previous = session.fetch('__initial_players')
-      plain['__replay_participant_transitions'] = changes.map do |change|
-        following = change.fetch('players')
-        seats = previous.each_index.select { |seat| !GameRoomParticipants.same?(previous[seat], following[seat]) }
-        previous = following
-        {'id' => change.fetch('id'), 'seats' => seats}
-      end
+      plain['__replay_participant_transitions'] = seat_transitions(session.fetch('__initial_players'), changes)
     end
     # Interpret every original row once for this read. Historical rendering
     # must agree with the same resolved actor that built the current game,
@@ -64,22 +58,12 @@ module GameRoomParticipantReplay
     projection = public_seat_projection(session, events, repository, key)
     facts = projection ? projection.input.records : events.map { |event| [event, repository.event_id(event), repository.actor_of(event, session)] }
     initial = session.fetch('__initial_players')
-    seat_session = lambda do |roster|
-      projected = plain.merge('__players' => roster)
-      unless initial == roster
-        projected['options'] = GameRoomTeams.remap_option_players(plain['options']) do |name|
-          seat = initial.index { |original| GameRoomParticipants.same?(original, name) }
-          seat ? roster.fetch(seat) : name
-        end
-      end
-      projected
-    end
     build = lambda do |roster, prefix|
       adapted = prefix.map { |fact| map_seat_event(session, roster, fact) }
-      super(seat_session.call(roster), adapted, Repository.new(repository, roster))
+      super(project_seat_roster(plain, initial, roster), adapted, Repository.new(repository, roster))
     end
     result = if projection
-      super(seat_session.call(participants), projection.rows, projection.repository)
+      super(project_seat_roster(plain, initial, participants), projection.rows, projection.repository)
     else
       build.call(participants, facts)
     end
@@ -135,6 +119,26 @@ module GameRoomParticipantReplay
   end
 
   private
+
+  def seat_transitions(previous, changes)
+    changes.map do |change|
+      following = change.fetch('players')
+      seats = previous.each_index.select { |seat| !GameRoomParticipants.same?(previous[seat], following[seat]) }
+      previous = following
+      {'id' => change.fetch('id'), 'seats' => seats}
+    end
+  end
+
+  def project_seat_roster(plain, initial, roster)
+    projected = plain.merge('__players' => roster)
+    unless initial == roster
+      projected['options'] = GameRoomTeams.remap_option_players(plain['options']) do |name|
+        seat = initial.index { |original| GameRoomParticipants.same?(original, name) }
+        seat ? roster.fetch(seat) : name
+      end
+    end
+    projected
+  end
 
   def join_seat_history(current, parts, after:, cache:, sealed:)
     unless sealed && current.instance_of?(GameRoomSnapshot::HistoryLog) && current.frozen?

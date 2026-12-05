@@ -190,6 +190,9 @@ module GameSurfaces
     ENTER, SPACE, F5 = 0x0D, 0x20, 0x74
     SYMBOLS = {enter: ENTER, space: SPACE}.freeze
     DIGITS = (0..9).to_h { |digit| [0x30 + digit, digit] }.freeze
+    DIGIT_COMMANDS = (1..9).to_h do |last|
+      [last, ((0x31..(0x30 + last)).to_a + (0x61..(0x60 + last)).to_a).freeze]
+    end.freeze
 
     def initialize(spec, state: {})
       raise ArgumentError, 'A challenge needs an identity' if spec.challenge_id.to_s.empty?
@@ -257,8 +260,8 @@ module GameSurfaces
     def keys
       if @presentation[:practice]
         return [ENTER, SPACE] + case @spec.kind
-        when 'simon' then (0x31..0x35).to_a
-        when 'hit_duck' then (0x31..0x39).to_a
+        when 'simon' then DIGIT_COMMANDS.fetch(5)
+        when 'hit_duck' then DIGIT_COMMANDS.fetch(9)
         when 'rhythm' then [0x46, 0x4A]
         when 'audio_ball' then [0x26, 0x57, 0x25, 0x44, 0x28, 0x53]
         when 'sound_memory', 'axel_pong' then []
@@ -267,12 +270,12 @@ module GameSurfaces
       case @spec.kind
       when 'rock_paper_scissors', 'risky_dice' then [ENTER]
       when 'blackjack' then [SPACE, ENTER]
-      when 'numbered_balls' then [0x31, 0x32, 0x33]
-      when 'quiz' then [ENTER, 0x31, 0x32, 0x33, 0x34]
-      when 'sound_order' then (0x31..0x38).to_a
-      when 'simon' then (0x31..0x35).to_a
-      when 'sound_memory' then DIGITS.keys
-      when 'hit_duck' then (0x31..0x39).to_a
+      when 'numbered_balls' then DIGIT_COMMANDS.fetch(3)
+      when 'quiz' then [ENTER, *DIGIT_COMMANDS.fetch(4)]
+      when 'sound_order' then DIGIT_COMMANDS.fetch(8)
+      when 'simon' then DIGIT_COMMANDS.fetch(5)
+      when 'sound_memory' then [0x30, 0x60, *DIGIT_COMMANDS.fetch(9)]
+      when 'hit_duck' then DIGIT_COMMANDS.fetch(9)
       when 'rhythm' then [ENTER, F5, 0x46, 0x4A]
       when 'count_ducks' then [ENTER, F5]
       else [ENTER]
@@ -292,6 +295,9 @@ module GameSurfaces
       return if @presentation[:auto_submit_length] && code == ENTER && number_submitted?
       return unless action_allowed?
 
+      # Normalize only after recording the physical edge. Numpad navigation
+      # with Num Lock off and digits typed into ordinary edits remain native.
+      code -= 0x30 if code.between?(0x60, 0x69)
       if @presentation[:practice]
         action = [ENTER, SPACE].include?(code) ? {kind: :ready} : {kind: :preview, value: code}
         queue_input(action) if keys.include?(code)

@@ -28,6 +28,7 @@ class KrowaNativeAnswerAcceptance
     @alerts = []
     @screen = GameScreen.allocate
     {game: game, table: native.table, session: native.session, table_owner: 'Alice',
+      game_services: {transport: native.transports.fetch('Alice')},
       repository: native.repositories['Alice'], session_runner: runner, layout: layout}.each do |name, value|
       screen.instance_variable_set("@#{name}", value)
     end

@@ -272,7 +272,7 @@ module GameRoomDuckRacing
 
     def start_count(state, random, now_ms)
       count = random.rand(5..15)
-      interval = random.rand(400..900)
+      interval = random.rand(400..550)
       events = Array.new(count) do |index|
         {sound: :quack, offset_ms: index * interval, duration_ms: 400}
       end
@@ -387,6 +387,7 @@ module GameRoomDuckRacing
 
         values = player[:arrangement]
         values[first - 1], values[second - 1] = values[second - 1], values[first - 1]
+        player[:swapped] = true
         state[:public][:sound_serial] += 1
         state[:public][:sound_event] = {id: state[:public][:sound_serial], sound: :pitch, seat: seat,
           tones: [first, second].sort.map { |position| values[position - 1] }}
@@ -403,7 +404,7 @@ module GameRoomDuckRacing
       players(state).each do |seat, player|
         misplaced = player[:arrangement].each_with_index.count { |tone, index| tone != index + 1 }
         finish_player(state, seat, nil, winner == seat ? :correct : :finished, now_ms,
-          correct: winner == seat, misplaced: misplaced)
+          correct: winner == seat, misplaced: misplaced, swapped: player[:swapped] == true)
       end
     end
     private_class_method :finish_order
@@ -426,7 +427,7 @@ module GameRoomDuckRacing
       end
       # Tempo follows this player's level, not the fastest participant or
       # the shared prefix length. Keep each melody evenly spaced.
-      interval_ms = [500 - (player[:level] - 1) * 10, 300].max
+      interval_ms = [500 - (player[:level] - 1) * 40, 300].max
       events = sequence.first(player[:level]).each_with_index.map do |tone, index|
         {sound: :simon, tone: tone, offset_ms: index * interval_ms, duration_ms: 250}
       end
