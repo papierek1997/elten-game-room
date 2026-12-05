@@ -46,8 +46,22 @@ module GameRoomTest
       rejected = h.game.replay(h.session, h.events + [unknown], h.repository)
       assert_equal(ContractValues.canonical(cached), ContractValues.canonical(rejected), 'Unknown Duck event changed state')
       assert_equal(before, ContractValues.digest([h.session, h.events]), 'Duck replay changed its inputs')
-      comparable = reference_projection(cached, legacy: legacy)
-      {'events' => h.events.length, 'replay' => ContractValues.digest(comparable)}
+      {'events' => h.events.length, 'replay' => reference_digest(cached, legacy: legacy)}
+    end
+
+    def reference_digest(replay, legacy: false)
+      # Both recorded races stay on lap one. The start lap used to announce a
+      # crossing without scanning the history is not part of either reference.
+      # Verify it before comparing *all* original fields. The ordinary digest
+      # above still compares the complete cold and incremental projections.
+      ContractValues.digest(reference_projection(replay, legacy: legacy)) do |data|
+        fields = data.to_h
+        if data.is_a?(GameRoomDuckRacing::Board::Move)
+          assert_equal(1, fields.fetch(:previous_lap), 'Wrong starting lap for a recorded Duck move')
+          fields.delete(:previous_lap)
+        end
+        fields
+      end
     end
 
     # Server-random support annotates public challenge inputs with their seed.

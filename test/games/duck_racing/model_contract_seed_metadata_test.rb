@@ -10,10 +10,25 @@ module DuckSeedMetadataContract
       assert_equal([:action, :seat, :at, :input, :seed], input.keys)
       assert_equal(nil, input.fetch(:seed))
     end
-    projected = reference_projection(replay, legacy: legacy)
     expected = @original_reference.fetch('steps').fetch(@checked_steps)
-    assert_equal(expected.fetch('replay'), GameRoomTest::ContractValues.digest(projected), 'A field other than the approved seed metadata changed')
+    assert_equal(expected.fetch('replay'), reference_digest(replay, legacy: legacy), 'Historical Duck state changed outside the verified metadata')
     assert_equal(before, GameRoomTest::ContractValues.digest(replay), 'Comparing the old reference mutated the current replay')
+    moved = replay.state[:notices].index { |notice| notice.first == :moved }
+    if moved
+      wrong = Marshal.load(Marshal.dump(replay))
+      notice = wrong.state[:notices].fetch(moved)
+      movement = notice.fetch(2)
+      notice[2] = movement.with(previous_lap: 2)
+      begin
+        reference_digest(wrong, legacy: legacy)
+        raise 'Invalid previous lap escaped the historical contract'
+      rescue RuntimeError => error
+        raise unless error.message.include?('Wrong starting lap')
+      end
+      notice[2] = movement.with(square: movement.square + 1)
+      assert(expected.fetch('replay') != reference_digest(wrong, legacy: legacy), 'Changing a historical square must still fail')
+      @checked_moves += 1
+    end
     @observed_trace_counts << inputs.length
     @checked_steps += 1
     if inputs.any?
@@ -40,10 +55,12 @@ contract.singleton_class.prepend(DuckSeedMetadataContract)
   original = JSON.parse(File.binread(File.join(__dir__, "../../fixtures/contracts/v#{version}/duck_racing.json")))
   contract.instance_variable_set(:@original_reference, original)
   contract.instance_variable_set(:@checked_steps, 0)
+  contract.instance_variable_set(:@checked_moves, 0)
   contract.instance_variable_set(:@observed_trace_counts, [])
   actual = contract.capture(legacy: legacy)
   assert_equal(original, actual, 'Original event bytes, ordering or reference checkpoints changed')
   assert_equal(7, contract.instance_variable_get(:@checked_steps))
+  assert_equal(1, contract.instance_variable_get(:@checked_moves))
   assert_equal(trace_counts, contract.instance_variable_get(:@observed_trace_counts))
 end
-puts 'PASS Duck model references: both unchanged corpora, 14 full replay/RNG hashes, only verified nil seed metadata projected without mutating state'
+puts 'PASS Duck model references: both unchanged corpora, 14 replay/RNG checks, verified input seeds and movement metadata'
