@@ -211,7 +211,16 @@ location, available workers and current goal. Arrows explore neighbouring
 sectors without moving troops. B describes the sector. E selects a worker, Tab points at a deposit,
 and Backspace orders that worker to gather. W selects a building. Press A or Shift+A to browse its
 orders and Enter to give the selected order. Space locates your selection; selecting alone does not
-move the listener. F4 switches to the table, where Tab moves through chat, history and people as usual.
+move the listener. Alt+M switches between the map and the last table field, where Tab moves through chat, history and people as usual.
+
+F1 uses the standard Power Games keyboard-help document, including the return
+to the map when reading help from chat. Ctrl+F1 opens the shared rules picker:
+rules with a navigable contents list, in-game shortcuts, and current table
+options. Help retains map focus and lets the game timer continue, including
+in the solo campaign. F2/F3 and Shift+F2/F3 retain Power Games volume and sound
+group controls; F4 remains Elten's feed action. Alt+F3 reads elapsed battle
+time. F7 focuses chat; F11 reads player names without moving focus. Observers
+use the same help, table toggle and clock shortcuts.
 
 Select workers, choose timber or gold and give the order once. They travel
 to a deposit, work, return their load and repeat until interrupted or the

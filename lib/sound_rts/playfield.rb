@@ -321,7 +321,7 @@ module GameRoomRTS
         choose_units({all_idle: :idle,local_idle: :idle,all_workers: :workers,all_troops: :troops,all_mobile: :mobile}.fetch(key),local:key==:local_idle,all:true)
       when :idle_building then choose_units(:idle_building)
       when :any_one,:any_prev then choose_units(:unit,step:key==:any_one ? 1 : -1)
-      when :command_object,:examine,:escape_map,:hush_history,:pick_mnemonic,:immersion,:battle_clock,:toggle_bell,:toggle_tick,:louder,:quieter,:help_next,:help_back,:battle_menu
+      when :command_object,:examine,:escape_map,:hush_history,:pick_mnemonic,:immersion,:battle_clock,:toggle_bell,:toggle_tick,:louder,:quieter,:battle_menu
         keyboard_command(key)
       when :worker_one,:worker_prev then choose_units(:workers,step:key==:worker_one ? 1 : -1)
       when :idle_prev then choose_units(:idle,step:-1)

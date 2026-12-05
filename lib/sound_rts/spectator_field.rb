@@ -6,7 +6,7 @@ module GameRoomRTS
   class SpectatorField < Playfield
     using GameRoomLocalization::Translations
     ALLOWED=%i[inspect next_object previous_object examine escape_map zoom battle_clock
-      help_next help_back battle_menu hush_history louder quieter].freeze
+      battle_menu hush_history louder quieter].freeze
     def dispatch(key,delayed:false)
       return choose_perspective if key==:perspective
       super if ALLOWED.include?(key)
@@ -22,14 +22,16 @@ module GameRoomRTS
     def bind_map_keys
       pairs={:b=>:inspect,:space=>:inspect,:enter=>:examine,:tab=>:next_object,
         [:tab,:shift]=>:previous_object,27=>:escape_map,121=>:battle_menu,
-        [122,:option]=>:perspective,:f3=>:battle_clock,:f8=>:zoom,:f1=>:help_next,
-        [:f1,:shift]=>:help_back,113=>:help_back,:home=>:louder,:end=>:quieter}
+        [122,:option]=>:perspective,[:f3,:option]=>:battle_clock,:f8=>:zoom,
+        :home=>:louder,:end=>:quieter}
       pairs.each { |key,action| @grid.bind_action(action,key:key) }
       [_('Arrows: explore one sector.'),_('B: Inspect this sector.'),
         _('Tab / Shift+Tab: Browse objects in this sector.'),
         _('Alt+F11: Choose the observer perspective.'),
-        _('F4: Switch between the battle map and table controls.'),
-        _('F7 / F11: Open chat or hear the names of the players.'),
+        GameRoomContextHelp.shortcut_tip('Alt+M',_('Switch between the battle map and table controls')),
+        GameRoomContextHelp.shortcut_tip('Alt+F3',_('Elapsed battle time')),
+        GameRoomContextHelp.shortcut_tip('F7',_('Open the table chat')),
+        GameRoomContextHelp.shortcut_tip('F11',_('Read the names of the players')),
         _('F10: Open the battle menu.')].each { |tip| @grid.add_tip(tip) }
     end
     def bind_battle_context

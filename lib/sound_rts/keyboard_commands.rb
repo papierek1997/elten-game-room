@@ -134,12 +134,6 @@ module GameRoomRTS
         @battle_volume=((@battle_volume || 100)+(key==:louder ? 10 : -10)).clamp(0,100)
         @soundscape.volume=@battle_volume if @soundscape
         @say.call(_('Battlefield volume: %{value}%%.') % {value:@battle_volume})
-      when :help_next,:help_back
-        tips=@grid.get_tips
-        return if tips.empty?
-        step=key==:help_next ? 1 : -1
-        @help_position=((@help_position || (step>0 ? -1 : 0))+step)%tips.size
-        @say.call(tips[@help_position])
       when :battle_menu
         menu=Menu.new(_('Battle map'),:menu)
         @grid.context(menu,false)

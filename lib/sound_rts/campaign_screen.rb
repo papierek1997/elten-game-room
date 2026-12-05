@@ -70,6 +70,7 @@ module GameRoomRTS
         fields=[field.grid,save,replay,leave].compact
         form=GameRoomUI::Form.new(fields,program:@program,quiet:true)
         form.extend(MapTabRouting)
+        form.game_room_background_help_enabled=true
         form.cancel_button=leave
         GameRoomRules.bind_ctrl_f1(form,fields,&@rules) if @rules
         leave.on(:press) do

@@ -100,9 +100,12 @@ assert_equal(3,game.replay(changed,[first,handoff,ending,ending],repo).accepted_
   rows=book.documents.find { |entry| entry.id==:controls }.paragraphs
   # Global Ctrl+F1 remains in shared contextual help; the game reference owns
   # its actual map actions and the new game-specific computer setting.
-  ['W / Shift+W:', 'E / Shift+E:', 'A / Shift+A:', 'Shift+Enter:', 'Ctrl+Shift+D:'].each do |key|
+  ['W / Shift+W:', 'E / Shift+E:', 'A / Shift+A:', 'Shift+Enter:', 'Ctrl+Shift+D:',
+    'Alt+M:', 'Alt+F3:', 'F7:', 'F11:', 'Alt+F11:'].each do |key|
     assert(rows.any? { |r| r.start_with?(key) }, "#{language}: missing #{key} from lobby rules")
   end
+  assert(rows.none? { |r| r.start_with?('F1 / Shift+F1 / F2:', 'F3:', 'F4:') },"#{language}: host keys still advertised as game commands")
+  assert(book.documents.find { |entry| entry.id==:rules }.text.include?('Ctrl+F1'),"#{language}: rules omit the shared help entry point")
   assert(book.sections.any? { |section| section.id.to_s=='economy' })
   assert(!game.short_description.empty?)
 end

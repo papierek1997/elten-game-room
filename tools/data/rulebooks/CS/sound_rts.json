@@ -11,6 +11,9 @@
           "cs": "Mapu procházej šipkami. Klávesa B přečte obsah sektoru. Posun kurzoru nepřesune vojáky ani neodhalí nepřátele. V běžné bitvě prohraješ ztrátou poslední budovy osady; zdi, brány ani věže se nepočítají. Některé mapy mají vlastní cíl."
         },
         {
+          "cs": "F1 otevře nápovědu Power Games se zkratkami aktuální obrazovky. Ctrl+F1 otevře pravidla, herní zkratky a aktuální nastavení stolu. V obsahu pravidel vyber kapitolu a stiskni Enter, čímž na ni přejdeš; Escape tě vrátí na předchozí obrazovku. F2 a F3 mění hlasitost Power Games, Shift+F2/F3 vybírá skupinu zvuků. F4 zůstává zkratkou pro zveřejnění příspěvku na feedu Eltenu."
+        },
+        {
           "cs": "Radnici, farmu a další blízké budovy poznáš po zvuku. Při přesunu kurzoru uslyšíš, na které straně je řeka. Zvuky neprozradí neviditelného nepřítele."
         },
         {
@@ -113,7 +116,7 @@
           "cs": "Ctrl+O přidá počítačového hráče a umožní zvolit jeho obtížnost. Před bitvou může hostitel vybrat počítač v seznamu uživatelů a změnit jeho úroveň klávesami Ctrl+Shift+D. Každý počítač má vlastní nastavení. Při normální rychlosti vyšle snadný soupeř první výpravu nejdříve po čtyřech minutách, normální po dvou minutách a těžký po 45 sekundách. Všichni mohou od začátku bránit svou osadu."
         },
         {
-          "cs": "V týmové bitvě může hostitel sestavit různě velké týmy, třeba dva proti jednomu. Po bitvě si můžeš prohlédnout ztráty i výrobu každé armády. Chceš-li uložit záznam, přepni klávesou F4 ke stolu a stiskni Ctrl+Shift+S. V kampani lze uložit i rozehranou misi. F9 připomene cíl; vítězstvím se odemkne další mise."
+          "cs": "V týmové bitvě může hostitel sestavit různě velké týmy, třeba dva proti jednomu. Po bitvě si můžeš prohlédnout ztráty i výrobu každé armády. Chceš-li uložit záznam, přepni klávesou Alt+M ke stolu a stiskni Ctrl+Shift+S. V kampani lze uložit i rozehranou misi. F9 připomene cíl; vítězstvím se odemkne další mise."
         },
         {
           "cs": "Nastavení „Pohled diváka“ určuje, co uvidí ten, kdo se připojí během potyčky. Výchozí volba „bez sledování“ umožňuje chatovat a čekat na další bitvu. Volba „se sledováním“ otevře celou mapu, ale nepřidělí armádu. Jako divák stiskni Alt+F11 a vyber „Celá mapa“ nebo jméno hráče; při pohledu hráče uvidíš jen to, co vidí on. Widget stolu uvádí „se sledováním“ nebo „bez sledování“ ještě před připojením."
@@ -278,6 +281,9 @@
           "cs": "Ctrl+Tab / Ctrl+Shift+Tab: Procházet užitečné cíle pro dělníky."
         },
         {
+          "cs": "Alt+M: Přepnout mezi mapou a stolem."
+        },
+        {
           "cs": "W / Shift+W: Vybrat budovu nebo Opevnění; Enter otevře skupinu."
         },
         {
@@ -413,19 +419,28 @@
           "cs": "Esc: Zrušit vybraný rozkaz, pohled nebo cíl."
         },
         {
+          "cs": "Alt+F3: Zjistit dobu trvání bitvy."
+        },
+        {
           "cs": "Ctrl+F3: Zapnout nebo vypnout minutový signál."
         },
         {
           "cs": "Ctrl+Shift+F3: Zapnout nebo vypnout zvuk kroků simulace."
         },
         {
-          "cs": "F1 / Shift+F1 / F2: Nápověda ke klávesám."
-        },
-        {
           "cs": "F10 / Ctrl+C: Otevřít nabídku bojiště."
         },
         {
+          "cs": "F7: Otevřít chat stolu."
+        },
+        {
+          "cs": "F11: Přečíst jména hráčů."
+        },
+        {
           "cs": "Alt+F10: Otevřít možnosti ukončení bitvy."
+        },
+        {
+          "cs": "Alt+F11: Vybrat pohled na mapu; dostupné divákům s povoleným sledováním a při tréninku proti počítačům."
         },
         {
           "cs": "Ctrl: Popsat zaměřený objekt nebo sektor."
@@ -467,7 +482,7 @@
           "cs": "Shift+6–9: Přidat výběr do skupiny."
         },
         {
-          "cs": "Ctrl+arrows / Ctrl+Shift+arrows: Posunout kurzor přes překážky bez pohybu jednotek."
+          "cs": "Ctrl+šipky / Ctrl+Shift+šipky: Posunout kurzor přes překážky bez pohybu jednotek."
         },
         {
           "cs": "Ctrl+Shift+D: Před bitvou změň obtížnost počítače vybraného v seznamu uživatelů; pouze hostitel."

@@ -11,6 +11,9 @@
           "pl": "Strzałkami zwiedzasz mapę. Naciśnij B, żeby usłyszeć, co znajduje się w danym sektorze. Przesunięcie kursora nie porusza wojska ani nie odkrywa przeciwników. W zwykłej potyczce przegrywasz po utracie ostatniego budynku osady. Mury, bramy i wieże się nie liczą. Niektóre mapy mają własny cel."
         },
         {
+          "pl": "F1 otwiera pomoc PowerGames ze skrótami bieżącego ekranu. Ctrl+F1 otwiera zasady, skróty gry i aktualne ustawienia stołu. W zasadach wybierz rozdział w spisie treści i naciśnij Enter, żeby do niego przejść; Escape wraca do poprzedniego ekranu. F2 i F3 regulują głośność PowerGames, a Shift+F2/F3 wybiera grupę dźwięków. F4 pozostaje skrótem publikowania na feedzie Eltena."
+        },
+        {
           "pl": "Ratusz, farma i inne pobliskie budynki mają charakterystyczne odgłosy. Gdy przesuwasz kursor, usłyszysz, po której stronie płynie rzeka. Odgłosy nie zdradzają pozycji niewidocznego przeciwnika."
         },
         {
@@ -113,7 +116,7 @@
           "pl": "Ctrl+O dodaje komputer i pozwala wybrać jego poziom trudności. Przed bitwą gospodarz może zaznaczyć komputer na liście użytkowników i zmienić jego poziom skrótem Ctrl+Shift+D. Każdy komputer ma własne ustawienie. Przy normalnym tempie łatwy bot wyruszy na pierwszą wyprawę najwcześniej po czterech minutach, normalny po dwóch minutach, a trudny po 45 sekundach. Każdy może od początku bronić swojej osady."
         },
         {
-          "pl": "W potyczce drużynowej gospodarz może ustawić nierówne siły, np. dwóch na jednego. Po bitwie sprawdzisz straty i produkcję każdej armii. Żeby zapisać powtórkę, przejdź do stołu klawiszem F4 i naciśnij Ctrl+Shift+S. W kampanii jednoosobowej możesz też zachować misję, żeby później ją dokończyć. F9 przypomina cel; zwycięstwo odblokowuje kolejną misję."
+          "pl": "W potyczce drużynowej gospodarz może ustawić nierówne siły, np. dwóch na jednego. Po bitwie sprawdzisz straty i produkcję każdej armii. Żeby zapisać powtórkę, przejdź do stołu klawiszem Alt+M i naciśnij Ctrl+Shift+S. W kampanii jednoosobowej możesz też zachować misję, żeby później ją dokończyć. F9 przypomina cel; zwycięstwo odblokowuje kolejną misję."
         },
         {
           "pl": "Ustawienie „Podgląd obserwatora” określa, co zobaczy osoba dołączająca w trakcie potyczki. Domyślne „bez podglądu” pozwala korzystać z czatu i czekać na następną partię. „Z podglądem” otwiera całą mapę bez przydzielania armii. Jako obserwator naciśnij Alt+F11 i wybierz „Cała mapa” albo nazwę gracza; w jego perspektywie obowiązują jego ograniczenia widoczności. Widget stołu podaje „z podglądem” lub „bez podglądu” przed dołączeniem."
@@ -278,6 +281,9 @@
           "pl": "Ctrl+Tab / Ctrl+Shift+Tab: Wskazuj obiekty przydatne robotnikom."
         },
         {
+          "pl": "Alt+M: Przełącz między mapą a stołem."
+        },
+        {
           "pl": "W / Shift+W: Wybierz budynek lub Umocnienia; Enter otwiera grupę."
         },
         {
@@ -413,19 +419,28 @@
           "pl": "Esc: Anuluj wybór rozkazu, tryb widoku lub wskazanie celu."
         },
         {
+          "pl": "Alt+F3: Sprawdź, ile trwa bitwa."
+        },
+        {
           "pl": "Ctrl+F3: Włącz lub wyłącz sygnał minutowy."
         },
         {
           "pl": "Ctrl+Shift+F3: Włącz lub wyłącz sygnał każdego kroku symulacji."
         },
         {
-          "pl": "F1 / Shift+F1 / F2: Pomoc dotycząca klawiszy."
-        },
-        {
           "pl": "F10 / Ctrl+C: Otwórz menu pola bitwy."
         },
         {
+          "pl": "F7: Otwórz czat stołu."
+        },
+        {
+          "pl": "F11: Odczytaj nazwy graczy."
+        },
+        {
           "pl": "Alt+F10: Otwórz opcje zakończenia partii."
+        },
+        {
+          "pl": "Alt+F11: Wybierz widok mapy; dostępne dla obserwatorów z włączonym podglądem oraz podczas treningu z komputerami."
         },
         {
           "pl": "Ctrl: Opisz wskazany obiekt lub sektor."
@@ -467,7 +482,7 @@
           "pl": "Shift+6–9: Dodaj wybrane jednostki do grupy."
         },
         {
-          "pl": "Ctrl+arrows / Ctrl+Shift+arrows: Przesuń kursor przez przeszkody, nie ruszając wojsk."
+          "pl": "Ctrl+strzałki / Ctrl+Shift+strzałki: Przesuń kursor przez przeszkody, nie ruszając wojsk."
         },
         {
           "pl": "Ctrl+Shift+D: Zmień poziom trudności komputera zaznaczonego na liście użytkowników przed bitwą; tylko gospodarz."

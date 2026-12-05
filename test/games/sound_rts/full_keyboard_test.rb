@@ -73,19 +73,19 @@ assert_equal(2,field.cursor_sector,'Plain arrows crossed a known blocked passage
 press.call(17,39)
 assert_equal(3,field.cursor_sector,'Ctrl+Right must bypass the passage without moving troops')
 assert_equal(2,n.call)
-press.call(115)
-assert_equal(1,form.index,'F4 should leave the map')
+press.call(18,77)
+assert_equal(1,form.index,'Alt+M should leave the map')
 chat.set_text('draft') 
 press.call(9)
 assert_equal(2,form.index)
-press.call(115)
-assert_equal(0,form.index,'F4 from any table field should return directly to the map')
+press.call(18,77)
+assert_equal(0,form.index,'Alt+M from any table field should return directly to the map')
 press.call(122)
 assert_equal(0,form.index,'F11 is an information key, not a focus change')
 assert_equal('Alice, Bob',said.last)
-press.call(115)
-assert_equal(2,form.index,'F4 must remember the previous table field')
-press.call(115)
+press.call(18,77)
+assert_equal(2,form.index,'Alt+M must remember the previous table field')
+press.call(18,77)
 press.call(118)
 assert_equal(1,form.index,'F7 should focus the chat')
 assert_equal('draft',chat.text)
@@ -135,6 +135,16 @@ reference.each do |line|
   button=parts.pop
   vk=keys[button] || (/\AF(\d+)\z/.match(button) ? 111+button[1..].to_i : button.ord)
   mods=parts.map { |v| {'CTRL'=>:control,'ALT'=>:option,'SHIFT'=>:shift}.fetch(v) }.sort
+  if %w[F1 F2].include?(button) && (mods.empty? || mods==[:shift])
+    # PG owns F1 help and F2 volume; Shift+F1 belongs to Elten. The native
+    # help/host regression checks their actual shared dispatcher paths.
+    assert(sources.fetch(vk,[]).none? { |src,_| Array(src)[1..].sort==mods },"Original #{binding} still captures help/volume")
+    next
+  end
+  if button=='F3' && mods.empty?
+    assert(sources.fetch(vk,[]).none? { |src,_| Array(src)[1..].empty? },'F3 still captures PG volume')
+    mods=[:option]
+  end
   if mods.empty? && %w[F5 F6].include?(button)
     # Explicit local adaptation: these original alert keys now keep Elten's
     # volume action; the history uses Ctrl+- / Ctrl+= instead.

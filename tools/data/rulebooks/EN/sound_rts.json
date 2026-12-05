@@ -11,6 +11,9 @@
           "en": "Explore the map with the arrows. Press B to hear what is in this sector. Moving the cursor does not move your troops or uncover enemies. In a standard skirmish you lose when your last settlement building falls; walls, gates and towers do not count. Some maps have their own objective."
         },
         {
+          "en": "F1 opens Power Games keyboard help for the current screen. Ctrl+F1 opens the rules, in-game shortcuts and current table options. In the rules, select a chapter in the contents and press Enter to jump to it; Escape returns to the previous screen. F2 and F3 adjust Power Games volume, and Shift+F2/F3 selects the sound group. F4 remains available for publishing to the Elten feed."
+        },
+        {
           "en": "The nearby town hall, farm and other working buildings have distinct sounds. The river follows the map cursor in stereo. These sounds never reveal an unseen enemy."
         },
         {
@@ -113,7 +116,7 @@
           "en": "Ctrl+O adds a computer and lets you choose its difficulty. Before the battle, the host can select a computer in Users and press Ctrl+Shift+D to change its level. Each computer keeps its own setting. At normal game speed an easy opponent launches its first expedition after at least four minutes, a normal one after two minutes, and a hard one after 45 seconds. All can defend their settlement from the start."
         },
         {
-          "en": "In a team skirmish the host can set unequal sides, for example two against one. After the battle, review each army’s losses and production. To save a replay, switch to the table with F4 and press Ctrl+Shift+S. In a solo campaign you can also save a mission to resume it later. F9 repeats the objective; victory unlocks the next mission."
+          "en": "In a team skirmish the host can set unequal sides, for example two against one. After the battle, review each army’s losses and production. To save a replay, switch to the table with Alt+M and press Ctrl+Shift+S. In a solo campaign you can also save a mission to resume it later. F9 repeats the objective; victory unlocks the next mission."
         },
         {
           "en": "The Spectator view setting decides what newcomers can see during a skirmish. Without viewing is the default: they can chat and wait for the next battle. With viewing opens the full map without giving them an army. As an observer, press Alt+F11 to choose Full map or a player’s name; that player’s perspective follows their visibility limits. The table widget shows With viewing or Without viewing before you join."
@@ -278,6 +281,9 @@
           "en": "Ctrl+Tab / Ctrl+Shift+Tab: Browse useful targets."
         },
         {
+          "en": "Alt+M: Switch between the battle map and table controls."
+        },
+        {
           "en": "W / Shift+W: Select a building or Fortifications; Enter opens the group."
         },
         {
@@ -413,19 +419,28 @@
           "en": "Esc: Cancel the current order, view or target."
         },
         {
+          "en": "Alt+F3: Elapsed battle time."
+        },
+        {
           "en": "Ctrl+F3: Toggle the minute bell."
         },
         {
           "en": "Ctrl+Shift+F3: Toggle audible simulation ticks."
         },
         {
-          "en": "F1 / Shift+F1 / F2: Keyboard help."
-        },
-        {
           "en": "F10 / Ctrl+C: Open the battle menu."
         },
         {
+          "en": "F7: Open the table chat."
+        },
+        {
+          "en": "F11: Read the names of the players."
+        },
+        {
           "en": "Alt+F10: Open battle ending options."
+        },
+        {
+          "en": "Alt+F11: Choose the map view; available to observers with viewing enabled and during practice against computers."
         },
         {
           "en": "Ctrl: Examine the indicated object or sector."
