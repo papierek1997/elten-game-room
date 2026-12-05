@@ -1,7 +1,17 @@
 require_relative '../game_room_localization'
 
 class GameScreen
-  WaitState = Struct.new(:replay, :revision, :action, :session, :membership, :actor, keyword_init: true)
+  WaitState = Struct.new(:replay, :revision, :action, :session, :membership, :actor, keyword_init: true) do
+    # Several quick offers from the same form need only one isolated view.
+    # An inline acknowledgement can replace the displayed replay.
+    def snapshot_for_move
+      unless @move_replay.equal?(replay) && @move_session.equal?(session)
+        @snapshot_for_move = GameRoomSnapshot.copy([session, replay])
+        @move_replay, @move_session = replay, session
+      end
+      @snapshot_for_move
+    end
+  end
   WaitView = Struct.new(:layout, :silent_entry, :announce_finished_focus, :defer_finished_focus, keyword_init: true)
   PendingMoveIntent = Struct.new(:session, :replay, :selection, :membership, :actor, :chat_receipt, keyword_init: true)
 
@@ -192,7 +202,7 @@ class GameScreen
           next pending.reject_action unless pending.safe_shortcut?(shortcut) ||
             (pending.admits_move? && [:action, :surface].include?(shortcut.kind))
         else
-          next if wait.action != nil
+          next if wait.action && !(input_waits_for_refresh?(wait) && [:action, :surface].include?(shortcut.kind))
         end
         next if event_presentation_busy? && ![:announcement, :browse, :grid_preview, :surface].include?(shortcut.kind)
         next if @session["__frozen"] && ![:announcement, :browse, :grid_preview, :surface].include?(shortcut.kind)
@@ -229,10 +239,7 @@ class GameScreen
         next if selection == nil || @session["__frozen"] || event_presentation_busy?
 
         remember_position.call
-        if pending
-          capture_pending_move(wait, selection)
-          next
-        end
+        next if queue_waiting_input(wait, layout, selection)
         @selected_surface_action = selection
         wait.action = :game_action
         form.resume
@@ -377,12 +384,10 @@ class GameScreen
             selection = activate_game_shortcut(shortcut, surface, replay: wait.replay)
             next if selection == nil || wait.action != nil
           end
-          if (pending = form.game_room_pending_operation)
-            next pending.reject_action unless pending.admits_move?
+          if form.game_room_pending_operation || input_waits_for_refresh?(wait)
             next if selection['kind'] == 'surface' && selection['action'] == 'refresh'
             remember_position.call
-            capture_pending_move(wait, selection)
-            next
+            next if queue_waiting_input(wait, layout, selection)
           end
           next if wait.action != nil
           next if @session["__frozen"]
@@ -429,10 +434,10 @@ class GameScreen
       chat = layout.chat
       chat.on_submit do
         pending = form.game_room_pending_operation
-        next if wait.action != nil && pending == nil
 
         remember_position.call
         submission = GameRoomChatCommands.interpret(@chat_text, surface)
+        next if wait.action && !pending && !(submission.kind == :movement && input_waits_for_refresh?(wait))
         if submission.kind == :empty
           alert(_("Type a chat message first."))
         elsif submission.kind == :error
@@ -447,20 +452,40 @@ class GameScreen
             form.resume
           end
         elsif submission.kind == :movement
-          if pending
-            next pending.reject_action unless pending.admits_move?
-            capture_pending_move(wait, submission.action,
-              chat_receipt: GameRoomUI::ChatSubmission.capture(chat, session_id: layout.session_id))
-            next
-          end
           next if @session["__frozen"] || event_presentation_busy?
-          @chat_submission = GameRoomUI::ChatSubmission.capture(chat, session_id: layout.session_id)
+          receipt = GameRoomUI::ChatSubmission.capture(chat, session_id: layout.session_id)
+          next if queue_waiting_input(wait, layout, submission.action, chat_receipt: receipt)
+          @chat_submission = receipt
           @selected_surface_action = submission.action
           @clear_chat_after_action = true
           wait.action = :game_action
           form.resume
         end
       end
+    end
+
+    def input_waits_for_refresh?(wait)
+      return false unless @session_runner
+      return true if connection_recovery_pending? && (!wait.action || wait.action == :game_action)
+      [:check_signal, :room_refresh, :refresh, :presentation_refresh, :recovery_refresh].include?(wait.action)
+    end
+
+    def queue_waiting_input(wait, layout, selection, chat_receipt: nil)
+      pending = layout.form.game_room_pending_operation
+      return false unless pending || input_waits_for_refresh?(wait)
+
+      first = !@pending_move_intent
+      if (!pending || pending.admits_move?) && capture_pending_move(wait, selection, chat_receipt: chat_receipt)
+        if first && @pending_move_intent && connection_recovery_pending?
+          @deferred_notice_intent = @pending_move_intent
+          speak(_("Move queued until the connection is restored."))
+        end
+      elsif pending
+        pending.reject_action
+      else
+        speak(_("This command was not performed. Another operation is in progress."))
+      end
+      true
     end
 
     def bind_wait_timer(wait, layout, remember_position)
@@ -470,6 +495,11 @@ class GameScreen
         @sound_output&.tick
         next if form.game_room_pending_operation
         next if wait.action != nil
+        if @pending_move_intent && pending_move_ready?
+          wait.action = :queued_game_action
+          form.resume_for_refresh
+          next
+        end
 
         presentation_changed = event_presenter.event_presentation&.advance
         @game_client&.tick
@@ -524,11 +554,7 @@ class GameScreen
           remember_position.call
           wait.action = :recovery_refresh
           form.resume_for_refresh
-        elsif deferred_finished_presentation_ready?(wait.replay)
-          remember_position.call
-          wait.action = :presentation_refresh
-          form.resume_for_refresh
-        elsif presentation_changed || @game_client&.refresh_due?
+        elsif deferred_finished_presentation_ready?(wait.replay) || presentation_changed || @game_client&.refresh_due?
           remember_position.call
           wait.action = :presentation_refresh
           form.resume_for_refresh
@@ -638,7 +664,7 @@ class GameScreen
 
     def handle_recovery_wait(wait, _layout)
       recovery_started_at = monotonic_time
-      payload = synchronized_network_task(_("Updating game"), ui: refresh_input_ui) do
+      payload = synchronized_network_task(_("Updating game"), ui: refresh_input_ui, admit_move: true) do
         recover_game_update(wait.revision)
       end
       room_status, snapshot, activity_entries, remote_action, remote_session_id = payload || [:failed, nil, [], nil, nil]

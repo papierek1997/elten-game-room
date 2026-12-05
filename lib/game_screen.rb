@@ -383,7 +383,7 @@ class GameScreen
     @program.background_music.leave_game(event_presenter) if @program.respond_to?(:background_music)
     @chat_sends&.clear
     @layout&.computer_changes&.clear
-    @pending_move_intent = nil
+    clear_pending_moves
     stop_session_runner
     @layout&.form&.clear_game_room_background_help
     @layout.form.game_room_background_help_enabled = false if @layout
@@ -955,7 +955,7 @@ class GameScreen
       @selected_surface_action = nil
       return true
     end
-    return false if connection_recovery_pending? || event_presentation_busy?
+    return false if event_presentation_busy? || (connection_recovery_pending? && !@session_runner)
 
     selection = @selected_surface_action
     @selected_surface_action = nil
@@ -1017,7 +1017,7 @@ class GameScreen
   end
 
   def submit_inline_action(replay, selection, title: _("Sending assessment"))
-    return nil if connection_recovery_pending? || event_presentation_busy?
+    return nil if event_presentation_busy? || (connection_recovery_pending? && !@session_runner)
 
     actor = selected_action_actor(selection, replay)
 
@@ -1064,17 +1064,39 @@ class GameScreen
   def submit_runner_action(replay, selection, actor, title:, intent: nil, &on_confirmed)
     layout, runner, session = @layout, @session_runner, intent ? intent.session : @session
     surface, surface_session = layout&.surface, layout&.session_id
-    result = network_task(title) do
-      next unless runner.equal?(@session_runner) && current_action_view?(layout, surface_session)
-      next unless intent == nil || pending_move_current?(intent)
-      runner.submit(session: session, replay: replay, selection: selection,
-        actor: actor, controller: !same_user?(actor, Session.name), explain_rejection: true, &on_confirmed)
+    origin = WaitState.new(session: session, replay: replay, actor: Session.name.to_s.dup.freeze, membership: chat_membership)
+    if connection_recovery_pending?
+      defer_unsent_move(origin, selection, intent)
+      return nil
+    end
+    begin
+      @sending_game_move = [replay, selection]
+      admission = @game.concurrent_session_input?(replay, replay, selection) ? :following : :write
+      result = network_task(title, admit_move: admission) do
+        next unless runner.equal?(@session_runner) && current_action_view?(layout, surface_session)
+        next unless intent == nil || pending_move_current?(intent)
+        runner.submit(session: session, replay: replay, selection: selection,
+          actor: actor, controller: !same_user?(actor, Session.name), explain_rejection: true, &on_confirmed)
+      end
+    ensure
+      @sending_game_move = nil
     end
     # A write can be valid in the old game without owning the next game's
     # draft, verification IDs, announcements or inline history.
     return nil unless result && current_action_view?(layout, surface_session)
     status, inserted, reason = result
     if status != :ok
+      if status == :awaiting_confirmation
+        @unconfirmed_move = intent || build_move_intent(origin, selection, @chat_submission)
+        alert(_("No confirmation for this move yet. The game is checking the table; do not send it again."))
+        return nil
+      end
+      if status == :not_yet_sent
+        @automatic_recovery_pending = true
+        @synchronizer&.request_recovery!(delay: reason)
+        defer_unsent_move(origin, selection, intent)
+        return nil
+      end
       if status == :oversized_session_action
         alert(_("This action contains too much data and was not sent."))
         return nil
@@ -1149,7 +1171,7 @@ class GameScreen
     @synchronizer.update_session(@repository.session_id(session), discard_pending: true).synchronized!
     @surface_state = {}
     @selected_surface_action = nil
-    @pending_move_intent = nil
+    clear_pending_moves
     @focus_location = @layout&.focus_location || [:game, 0]
     @surface_identity = nil
     @pending_event_ids = []
@@ -1413,21 +1435,65 @@ class GameScreen
     @chat_sends.pending?(**chat_context) && !connection_recovery_pending?
   end
 
-  # A single gesture may wait behind an independent read/chat task. It keeps
-  # the displayed model and completed payload, never a control to reread later.
-  # The normal runner still validates its revision before action_for and write.
+  # A normal turn owns one intention. Only moves the game expressly allows
+  # across revisions (e.g. raises or UNO interceptions) may follow another.
+  PENDING_MOVE_LIMIT = 8
+
   def move_admission_available?
-    @session_runner && @pending_move_intent == nil && !@session['__frozen'] &&
-      @new_session_id == nil && !connection_recovery_pending? && !event_presentation_busy?
+    @session_runner && !@session['__frozen'] && !@session['__aborted'] &&
+      @new_session_id == nil && !event_presentation_busy?
   end
 
   def capture_pending_move(wait, selection, chat_receipt: nil)
     return false unless move_admission_available?
-    session, replay, action = GameRoomSnapshot.copy([wait.session, wait.replay, selection])
-    @pending_move_intent = PendingMoveIntent.new(session: session, replay: replay,
-      selection: action, membership: wait.membership, actor: wait.actor,
-      chat_receipt: chat_receipt).freeze
+    pending = [@pending_move_intent, *@following_move_intents].compact
+    unresolved = @unconfirmed_move if connection_recovery_pending? && pending_move_current?(@unconfirmed_move)
+    prior = @sending_game_move || (unresolved && [unresolved.replay, unresolved.selection]) ||
+      (pending.first && [pending.first.replay, pending.first.selection])
+    if prior
+      # Holding Enter on the same displayed control does not represent a new
+      # bid/card. Native edit receipts and the input device are UI metadata.
+      key = move_payload_key(selection)
+      return true if (@sending_game_move && move_payload_key(@sending_game_move.last) == key) ||
+        (unresolved && move_payload_key(unresolved.selection) == key) ||
+        pending.any? { |item| move_payload_key(item.selection) == key }
+      return false if pending.size >= PENDING_MOVE_LIMIT ||
+        !@game.concurrent_session_input?(prior.first, wait.replay, selection)
+    end
+    intent = build_move_intent(wait, selection, chat_receipt)
+    if @pending_move_intent
+      (@following_move_intents ||= []) << intent
+    else
+      @pending_move_intent = intent
+    end
     true
+  end
+
+  def move_payload_key(selection)
+    selection.to_h.reject { |key, _| key == 'source' || key.to_s.start_with?('_') }
+  end
+
+  def build_move_intent(wait, selection, chat_receipt)
+    session, replay = wait.snapshot_for_move
+    PendingMoveIntent.new(session: session, replay: replay, selection: GameRoomSnapshot.copy(selection),
+      membership: wait.membership, actor: wait.actor, chat_receipt: chat_receipt).freeze
+  end
+
+  # Put only a provably unsent move back at the front. A transport exception
+  # after append must be reconciled by the transport, never resubmitted here.
+  def defer_unsent_move(origin, selection, intent)
+    intent ||= build_move_intent(origin, selection, @chat_submission)
+    return unless pending_move_current?(intent)
+    (@following_move_intents ||= []).unshift(@pending_move_intent) if @pending_move_intent
+    @pending_move_intent = intent
+    unless @deferred_notice_intent.equal?(intent)
+      @deferred_notice_intent = intent
+      speak(_("Move queued until the connection is restored."))
+    end
+  end
+
+  def clear_pending_moves
+    @pending_move_intent = @following_move_intents = @deferred_notice_intent = nil
   end
 
   def pending_move_current?(intent)
@@ -1439,12 +1505,13 @@ class GameScreen
   end
 
   def pending_move_ready?
-    @pending_move_intent = nil unless pending_move_current?(@pending_move_intent)
+    @unconfirmed_move = nil unless connection_recovery_pending?
+    clear_pending_moves unless pending_move_current?(@pending_move_intent)
     @pending_move_intent && !connection_recovery_pending? && !event_presentation_busy?
   end
 
   def submit_pending_move
-    intent, @pending_move_intent = @pending_move_intent, nil
+    intent, @pending_move_intent = @pending_move_intent, @following_move_intents&.shift
     return false unless pending_move_current?(intent)
     @selected_surface_action = intent.selection
     accepted = submit_action(intent.replay, intent: intent)
@@ -1764,7 +1831,8 @@ class GameScreen
     task.run(title, layout: @layout, table_id: pending_table_id, ui: ui,
       client: @game_client, runner: @session_runner,
       chat_admission: @send_chat != nil,
-      move_admission: admit_move ? method(:move_admission_available?) : nil,
+      move_admission: (admit_move == true || admit_move == :following) ? method(:move_admission_available?) : nil,
+      announce_progress: admit_move == :write || admit_move == :following,
       before_close: -> { remember_layout_position }, &operation)
   rescue EltenAPI::Tasks::Cancelled
     @layout&.computer_changes&.clear
@@ -1794,6 +1862,11 @@ class GameScreen
     @automatic_recovery_pending = true
     @synchronizer&.failed!(error)
     Log.warning("ELTEN Game Room network operation failed: #{error.class}: #{error.message}")
+    if [:write, :following].include?(admit_move)
+      transport = @game_services[:transport]
+      return [:awaiting_confirmation, nil] if error.is_a?(GameRoomNetworkErrors::UncertainWrite) ||
+        (transport.respond_to?(:pending_move_error) && transport.pending_move_error(table_id).equal?(error))
+    end
     alert(_("The operation could not be completed. Please try again.")) if !silent
     nil
   ensure

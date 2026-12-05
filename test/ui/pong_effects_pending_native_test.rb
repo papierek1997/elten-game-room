@@ -113,7 +113,7 @@ cases = 0
     end
     if viewer == 'Alice'
       heard = f.press(0x57, modifiers: [0x11])
-      assert(heard == ['Please wait...'] && f.commands.empty?, 'Pending Ctrl+W bypassed the existing action guard')
+      assert(heard == ['This command was not performed. Another operation is in progress.'] && f.commands.empty?, 'Pending Ctrl+W bypassed the existing action guard')
       assert(f.wait.action == nil, 'Pending Ctrl+W resumed the form')
     end
     # The same genuine shortcut still works normally after task completion;

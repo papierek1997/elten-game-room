@@ -1,13 +1,13 @@
 # Native task mechanics only. Recovery, messages and access announcements stay
 # with the caller that understands the operation's consequences.
 class GameRoomNetworkTask
-  def run(title, layout: nil, table_id: nil, ui: nil, client: nil, runner: nil, before_close: nil, chat_admission: false, move_admission: nil, with_cancellation: false, &operation)
+  def run(title, layout: nil, table_id: nil, ui: nil, client: nil, runner: nil, before_close: nil, chat_admission: false, move_admission: nil, with_cancellation: false, announce_progress: false, &operation)
     @before_close = before_close
     if layout&.binding_generation.to_i > 0
       token = EltenAPI::Tasks::CancellationToken.new
       @pending = GameRoomUI::PendingOperation.new(layout: layout, table_id: table_id,
         session_id: layout.session_id, token: token, title: title, chat_admission: chat_admission,
-        move_admission: move_admission,
+        move_admission: move_admission, announce_progress: announce_progress,
         local_input: client.respond_to?(:local_input_during_operation?) ? client.method(:local_input_during_operation?) : nil)
       ui = @pending
     end

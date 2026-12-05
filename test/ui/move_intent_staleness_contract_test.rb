@@ -26,7 +26,9 @@ def intent_fixture(game = GameRoomGames::FourInARow.new, users: %w[Alice Bob], v
     })
   runner = runner_for(h, viewer, covered: -> { false })
   screen.instance_variable_set(:@session_runner, runner)
-  screen.define_singleton_method(:alert) { |text| raise "Unexpected alert: #{text}" }
+  notices = []
+  screen.define_singleton_method(:alert) { |text| notices << text }
+  screen.define_singleton_method(:move_notices) { notices }
   $game_room_test_user = viewer
   [h, screen, runner]
 end
@@ -85,6 +87,8 @@ end
     assert(!accepted, "#{boundary}: stale gesture became a new valid move")
     assert(h.core.entries.length == before, "#{boundary}: stale gesture wrote a native packet")
     assert(screen.instance_variable_get(:@pending_move_intent).nil?, "#{boundary}: stale gesture stayed queued")
+    assert(screen.move_notices == (boundary == :changed_turn ? ['The game has changed. This move was not played.'] : []),
+      "#{boundary}: obsolete receipt leaked or a rejected move was silent: #{screen.move_notices.inspect}")
   ensure
     runner.close
   end
@@ -104,6 +108,7 @@ begin
       'Other participant answer setup failed')
   end
   assert(drain_intent(h, screen, 'Bob'), 'Independent participant answer wrongly invalidated the captured sheet')
+  assert(screen.move_notices.empty?, 'Accepted sheet announced a refusal')
   replay = h.replay('Bob')
   envelope = runner.send(:context).hidden_submissions.reveal(session_id: h.session['__id'],
     round_id: h.game.send(:round_id, replay.state), user: 'Bob')
@@ -131,6 +136,7 @@ begin
   assert(h.replay('Bob').state[:attempt] == old_attempt + 1, 'Replacement question fixture failed')
   before = h.core.entries.length
   assert(!drain_intent(h, screen, 'Bob'), 'Old private sheet was accepted into a new attempt')
+  assert(screen.move_notices == ['The game has changed. This move was not played.'], 'Stale sheet was silently lost')
   assert(h.core.entries.length == before && h.replay('Bob').state[:commitments].empty?,
     'New attempt received a stale private commitment')
 ensure
@@ -172,6 +178,7 @@ begin
   h.submit('Alice', {'kind' => 'review', 'action' => 'change', 'item_id' => first_id, 'decision' => 'partial'})
   before = h.core.entries.length
   assert(!drain_intent(h, screen, 'Alice'), 'Stale aggregate review overwrote a newer grade')
+  assert(screen.move_notices == ['The game has changed. This move was not played.'], 'Stale assessment was silently lost')
   assert(h.core.entries.length == before && h.replay('Alice').state[:decisions] == {first_id => 'partial'} &&
     !h.replay('Alice').state[:review_finished], 'Stale aggregate review wrote or finalized unrelated decisions')
 ensure

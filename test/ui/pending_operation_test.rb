@@ -30,7 +30,7 @@ assert(operation.active? && layout.form.game_room_hotkeys_active?, 'Pending oper
   layout.back_button.trigger(:press)
 end
 assert(events.empty?, "Pending table activation escaped its gate: #{events.inspect}")
-assert($spoken_messages.count('Please wait...') == 1, 'Holding an action flooded waiting speech')
+assert($spoken_messages.count('This command was not performed. Another operation is in progress.') == 1, 'Holding a blocked command did not give one unambiguous refusal')
 layout.chat.set_text('Next message')
 layout.form.index = layout.form.fields.index(layout.chat)
 operation.update
@@ -38,7 +38,8 @@ assert(events == [:frame] && layout.chat.text == 'Next message', 'Pending update
 clock[0] = 15.1
 operation.update
 operation.update
-assert($spoken_messages.count('Please wait...') == 2, 'Long operation notice was missing or repeated')
+assert($spoken_messages.count('This command was not performed. Another operation is in progress.') == 1 &&
+  !$spoken_messages.include?('Please wait...'), 'An idle timer announced a rejected gesture or an unexplained wait')
 [:announcement, :browse].each do |kind|
   assert(operation.safe_shortcut?(Struct.new(:kind, :action_name).new(kind, nil)), 'Read-only shortcut blocked')
 end
@@ -60,6 +61,14 @@ assert(layout.form.game_room_pending_operation.nil?, 'Pending form owner leaked'
 layout.surface.fields.first.trigger(:select, [1, 0])
 layout.chat.trigger(:select)
 assert(events.last(2) == [:move, :chat], 'Normal actions stayed blocked after cleanup')
+
+operation = GameRoomUI::PendingOperation.new(layout: layout, table_id: 7, session_id: 42, token: token,
+  title: 'Sending action', clock: -> { clock[0] }, announce_progress: true)
+layout.form.define_singleton_method(:key_pressed?) { |_key| false }
+clock[0] += 5.1
+3.times { operation.update }
+assert($spoken_messages.count('Sending action') == 1, 'A slow explicit submission must announce its own title only once')
+operation.close
 
 operation = GameRoomUI::PendingOperation.new(layout: layout, table_id: 7, session_id: 42, token: token, title: 'Read')
 layout.session_id = 43
