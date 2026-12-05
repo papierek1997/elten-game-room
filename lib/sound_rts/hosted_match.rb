@@ -18,6 +18,8 @@ module GameRoomRTS
     # regenerated and checked against a streaming SHA-256 digest. The same
     # memory, wire and replay-clock limits still apply. Version 6 uses the
     # revised development planner; version 5 keeps its original decisions.
+    # Version 7 adds arrival-based foundations and automatic repair triage.
+    # Version 8 chooses deposits and depots by the available hauling route.
     MAX_ORDERS=16_384
     MAX_TICKS=345_600
     CHUNK=480
@@ -53,7 +55,7 @@ module GameRoomRTS
       @seats=@names.map(&:downcase).each_with_index.to_h
       raise Invalid,'missing authority' if @owner.strip.empty?
       @mode,@history,@bytes=:running,[],0
-      @journal_version=6
+      @journal_version=8
       @computer_digest=Digest::SHA256.new
       @commanders=bots.sort.to_h { |s,level| [s,Commander.new(seat(s),difficulty:level,seed:seed+s)] }
     end
@@ -232,10 +234,12 @@ module GameRoomRTS
       doc=JSON.parse(bytes,max_nesting:12)
       raise Invalid,'invalid journal' unless doc.is_a?(Array) && doc.size==2
       head,rows=doc
-      valid_header=head.is_a?(Array) && (head.first==4 && head.size==3 || [5,6].include?(head.first) && head.size==4 && head[3].is_a?(String) && /\A[a-f0-9]{64}\z/.match?(head[3]))
+      valid_header=head.is_a?(Array) && (head.first==4 && head.size==3 || [5,6,7,8].include?(head.first) && head.size==4 && head[3].is_a?(String) && /\A[a-f0-9]{64}\z/.match?(head[3]))
       raise Invalid,'different match' unless valid_header && head[1]==@params &&
         head[2].is_a?(Integer) && head[2].between?(0,MAX_TICKS) && rows.is_a?(Array) && rows.size<=MAX_ORDERS
       @journal_version=head.first
+      @world.legacy_gathering_rules! if @journal_version<8
+      @world.legacy_worker_rules! if @journal_version<7
       @commanders=@params[5].to_h { |seat,level| [seat,Commander.new(self.seat(seat),difficulty:level.to_sym,seed:@params[2]+seat,strategy:@journal_version>=6 ? 2 : 1)] }
       @expected_computer_digest=head[3]
       prior=-1

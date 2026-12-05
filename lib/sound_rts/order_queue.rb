@@ -29,7 +29,7 @@ module GameRoomRTS
         result=apply_order(seat,action,ids,target)
         if result==:ok
           units.each do |u|
-            @order_queues.delete(u.id) unless append
+            clear_order_queue(u.id) unless append
             set_priority(u,force)
           end
         end
@@ -40,7 +40,7 @@ module GameRoomRTS
       # authoritative action spends resources or looks up a live target.
       return :selection if units.any? { |u| World::TROOPS.key?(u.kind) ? !MOBILE.include?(action) && action!=:upgrade : !BUILDING.include?(action) }
       # A group commissions one site even when workers finish earlier jobs on different ticks.
-      foundation={} if action==:build
+      foundation={workers:ids.dup} if action==:build
       units.each do |u|
         (@order_queues[u.id]||=[]) << [action,target,force,foundation]
         # A producer repeats indefinitely by design. A queued change takes
@@ -67,14 +67,23 @@ module GameRoomRTS
         next unless line
         u=@entities[id]
         unless u && !u.aboard
-          @order_queues.delete(id)
+          clear_order_queue(id)
           next
         end
         next if busy_for_queue?(u)
         kind,target,force,foundation=line.shift
         if foundation && foundation[:attempted]
           site=@entities[foundation[:id]]
-          result=if site && allied?(site.seat,u.seat)
+          plan=@construction_plans[foundation[:id]]
+          result=if plan && plan[:seat]==u.seat
+            if map.next_step(u.sector,plan[:sector],:land,@teams[u.seat])
+              set_order(u,[:build,plan[:id]])
+              :ok
+            else
+              release_construction_worker(plan[:id],id)
+              :route
+            end
+          elsif site && allied?(site.seat,u.seat)
             site.unfinished ? apply_order(u.seat,:resume_build,[id],site.id) : :ok
           else
             :site
@@ -84,6 +93,7 @@ module GameRoomRTS
           if foundation
             foundation[:attempted]=true
             foundation[:id]=u.order[1] if result==:ok
+            retain_queued_builders(foundation,u.seat) if result==:ok
           end
         end
         if result==:ok

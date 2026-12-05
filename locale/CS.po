@@ -134,7 +134,7 @@ msgstr "%{building} u průchodu do %{place}"
 msgid "%{building}: %{count}"
 msgstr "%{building}: %{count}"
 
-#: lib/sound_rts/playfield.rb:1147
+#: lib/sound_rts/playfield.rb:1172
 msgid "%{building}: %{direction}, towards %{place}"
 msgstr "%{building}: %{direction}, směrem k %{place}"
 
@@ -961,15 +961,15 @@ msgstr "%{move}; počet vyhozených soupeřových figurek: %{count}"
 msgid "%{move}; safe field"
 msgstr "%{move}; bezpečné pole"
 
-#: lib/sound_rts/playfield.rb:826
+#: lib/sound_rts/playfield.rb:850
 msgid "%{name} is full."
 msgstr "%{name} je plný."
 
-#: lib/sound_rts/playfield.rb:845
+#: lib/sound_rts/playfield.rb:869
 msgid "%{name} is ready at %{place}."
 msgstr "Stavba na poli %{place} je hotová: %{name}."
 
-#: lib/sound_rts/playfield.rb:840
+#: lib/sound_rts/playfield.rb:864
 msgid "%{name} lost at %{place}."
 msgstr "Ztráta na poli %{place}: %{name}."
 
@@ -989,7 +989,7 @@ msgstr ""
 msgid "%{name}: %{phase} has finished. Next: %{next_phase}."
 msgstr "%{name}: skončila fáze %{phase}. Následuje: %{next_phase}."
 
-#: lib/sound_rts/playfield.rb:826
+#: lib/sound_rts/playfield.rb:850
 msgid "%{name}: all posts are already occupied."
 msgstr "%{name}: všechna strážní místa jsou již obsazena."
 
@@ -1136,7 +1136,7 @@ msgstr "%{place} dobyto. Zneškodněné cíle: %{buildings} a %{units}."
 msgid "%{place} secured. Total neutralized: %{units}."
 msgstr "%{place} dobyto. Celkem zneškodněno: %{units}."
 
-#: lib/sound_rts/playfield.rb:839
+#: lib/sound_rts/playfield.rb:863
 msgid "%{place} under repeated attack."
 msgstr "%{place} pod opakovanými útoky."
 
@@ -1412,7 +1412,7 @@ msgstr "%{player} nemůže táhnout a jeho tah končí."
 msgid "%{player} capitulated."
 msgstr "%{player} kapituloval."
 
-#: lib/sound_rts/playfield.rb:819
+#: lib/sound_rts/playfield.rb:843
 msgid "%{player} capitulates."
 msgstr "%{player} kapituluje."
 
@@ -1639,7 +1639,7 @@ msgstr "%{player} odmítá tvé pozvání do dvojice v turnaji %{name}."
 msgid "%{player} declines the double."
 msgstr "%{player} odmítá zdvojení."
 
-#: lib/sound_rts/playfield.rb:819
+#: lib/sound_rts/playfield.rb:843
 msgid "%{player} defeated."
 msgstr "%{player}: porážka."
 
@@ -3628,7 +3628,7 @@ msgstr "%{player}: %{tricks}/%{bid}"
 msgid "%{player}: %{tricks}/%{target}"
 msgstr "%{player}: %{tricks}/%{target}"
 
-#: lib/sound_rts/spectator_field.rb:65
+#: lib/sound_rts/spectator_field.rb:67
 msgid "%{player}: %{units}"
 msgstr "%{player}: %{units}"
 
@@ -3993,7 +3993,7 @@ msgstr "%{side} vyhrává robr: prémie %{points} bodů."
 msgid "%{side}: %{games} games, %{below} below and %{above} above the line, %{total} in total"
 msgstr "%{side}: vyhrané hry %{games}, pod čarou %{below}, nad čarou %{above}, celkem %{total}"
 
-#: lib/sound_rts/field_navigation.rb:195 lib/sound_rts/playfield.rb:495
+#: lib/sound_rts/field_navigation.rb:195 lib/sound_rts/playfield.rb:502
 msgid "%{side}: %{unit}, %{count}."
 msgstr "%{side}. %{unit}: %{count}."
 
@@ -4122,11 +4122,11 @@ msgstr "%{turn} Zbývající čas v sekundách: %{seconds}."
 msgid "%{turn} %{stores}"
 msgstr "%{turn} %{stores}"
 
-#: lib/sound_rts/playfield.rb:1039
+#: lib/sound_rts/playfield.rb:1063
 msgid "%{unit} %{count}"
 msgstr "%{unit} %{count}"
 
-#: lib/sound_rts/playfield.rb:1036 lib/sound_rts/playfield.rb:1177 lib/sound_rts/playfield.rb:714 lib/sound_rts/playfield.rb:825
+#: lib/sound_rts/playfield.rb:1060 lib/sound_rts/playfield.rb:1202 lib/sound_rts/playfield.rb:735 lib/sound_rts/playfield.rb:849
 msgid "%{unit} %{number}"
 msgstr "%{unit} %{number}"
 
@@ -4138,7 +4138,7 @@ msgstr "%{unit} %{score}"
 msgid "%{unit}: %{change} points this round, %{score} total."
 msgstr "%{unit}: body za toto kolo: %{change}, celkem: %{score}."
 
-#: lib/sound_rts/playfield.rb:491 lib/sound_rts/playfield.rb:766 lib/sound_rts/playfield.rb:999
+#: lib/sound_rts/playfield.rb:1023 lib/sound_rts/playfield.rb:498 lib/sound_rts/playfield.rb:790
 msgid "%{unit}: %{count}"
 msgstr "%{unit}: %{count}"
 
@@ -4274,7 +4274,7 @@ msgstr "%{word}: %{attempts} pokusů"
 msgid "%{word}: %{attempts} attempts, %{length} letters"
 msgstr "%{word}: počet pokusů %{attempts}, počet písmen %{length}"
 
-#: games/generated/rulebooks/sound_rts.rb:53
+#: games/generated/rulebooks/sound_rts.rb:56
 msgid "': Next idle worker."
 msgstr "': Další volný dělník."
 
@@ -4598,11 +4598,11 @@ msgstr ""
 msgid "- After a cushion rebound, a ball crosses the centre, drives another across, or contacts a ball on the opposite half or centre line; the corresponding transmitted contacts also count."
 msgstr ""
 
-#: games/generated/rulebooks/sound_rts.rb:37
+#: games/generated/rulebooks/sound_rts.rb:39
 msgid "- Alerts: exhausted deposits, lost buildings and capitulations."
 msgstr "- Varování: vyčerpaná ložiska, ztracené budovy a kapitulace."
 
-#: games/generated/rulebooks/sound_rts.rb:34
+#: games/generated/rulebooks/sound_rts.rb:36
 msgid "- All: the events from every channel."
 msgstr "- Vše: události ze všech kanálů."
 
@@ -4718,7 +4718,7 @@ msgstr ""
 msgid "- Chow: three consecutive numbers in one suit, such as bamboo 3, 4 and 5."
 msgstr ""
 
-#: games/generated/rulebooks/sound_rts.rb:36
+#: games/generated/rulebooks/sound_rts.rb:38
 msgid "- Combat: attacks on your forces, lost buildings and capitulations."
 msgstr "- Boj: útoky na tvé síly, ztracené budovy a kapitulace."
 
@@ -4973,7 +4973,7 @@ msgid ""
 "- Hard - approximately 6.64 seconds at the start."
 msgstr ""
 
-#: games/generated/rulebooks/sound_rts.rb:35
+#: games/generated/rulebooks/sound_rts.rb:37
 msgid "- Economy: completed buildings, recruits and research, plus queued orders or unit launches that could not be completed."
 msgstr "- Hospodářství: dokončené budovy, výcvik a výzkum, neprovedené příkazy z fronty a nedostatek místa pro novou jednotku."
 
@@ -5941,7 +5941,7 @@ msgstr ""
 msgid "0: Keep just one of the selected units."
 msgstr "0: Ponech vybranou jedinou jednotku."
 
-#: games/generated/rulebooks/sound_rts.rb:106
+#: games/generated/rulebooks/sound_rts.rb:111
 msgid "0: Keep one unit from the selection."
 msgstr "0: Ponech vybranou jedinou jednotku."
 
@@ -6047,7 +6047,7 @@ msgstr "1: vyberte jednu ponechanou kostku s hodnotou 1 k opětovnému hodu."
 msgid "1–5 / Ctrl+1–5: Select all matching units, half, a third, a quarter or a fifth. Hold Ctrl to group them across the map."
 msgstr "1–5 / Ctrl+1–5: Vyber všechny odpovídající jednotky, polovinu, třetinu, čtvrtinu nebo pětinu. S Ctrl platí výběr pro celou mapu."
 
-#: games/generated/rulebooks/sound_rts.rb:104
+#: games/generated/rulebooks/sound_rts.rb:109
 msgid "1–5: Group matching units here: all, half, a third, a quarter or a fifth."
 msgstr "1–5: Vyber odpovídající jednotky v sektoru: všechny, polovinu, třetinu, čtvrtinu nebo pětinu."
 
@@ -6314,7 +6314,7 @@ msgstr "6: vyberte jednu ponechanou kostku s hodnotou 6 k opětovnému hodu."
 msgid "6–9: Recall a group. Ctrl with the same number saves it; Shift adds the selection to it."
 msgstr "6–9: Vyvolej skupinu. Ctrl s jejím číslem skupinu uloží, Shift k ní přidá výběr."
 
-#: games/generated/rulebooks/sound_rts.rb:108
+#: games/generated/rulebooks/sound_rts.rb:113
 msgid "6–9: Select a saved group."
 msgstr "6–9: Vybrat uloženou skupinu."
 
@@ -6369,7 +6369,7 @@ msgstr "; požadovaná hodnota %{rank}"
 msgid "@: keep one selected die showing 2."
 msgstr "@: ponechte jednu vybranou kostku s hodnotou 2."
 
-#: games/generated/rulebooks/sound_rts.rb:67
+#: games/generated/rulebooks/sound_rts.rb:70
 msgid "A / Shift+A: Browse orders for the selection."
 msgstr "A / Shift+A: Procházej příkazy pro vybrané jednotky."
 
@@ -6524,7 +6524,7 @@ msgstr ""
 msgid "A colour-changing wild is played in two steps. First it leaves your hand and becomes the table card; then you select a colour. Nobody can intercept between those steps. A configured thinking timer is paused during this colour choice. The next player receives their full turn time once the colour is chosen."
 msgstr ""
 
-#: games/generated/rulebooks/sound_rts.rb:14
+#: games/generated/rulebooks/sound_rts.rb:15
 msgid "A computer can capitulate when it has no troops left and cannot rebuild its army. When a capitulation ends the battle, the final screen names the player who capitulated as the reason for victory."
 msgstr "Počítač může kapitulovat, když mu nezůstaly žádné jednotky a nemůže obnovit armádu. Pokud kapitulace ukončí bitvu, závěrečná obrazovka ji uvede jako důvod vítězství spolu se jménem hráče, který kapituloval."
 
@@ -6860,7 +6860,7 @@ msgstr ""
 msgid "A pung completed by the winning discard counts as exposed for fu. Other pungs held in your hand stay concealed. Adding a fourth tile to an exposed pung makes an exposed kong."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:820
+#: lib/sound_rts/playfield.rb:844
 msgid "A queued order at %{place} could not be carried out."
 msgstr "Příkaz ve frontě v sektoru %{place} se nepodařilo provést."
 
@@ -7429,15 +7429,15 @@ msgstr "Přidat ochranné karty"
 msgid "Add safety cards is on by default: the standard deck contains 106 cards, including the four safeties. Turning it off removes those four cards, leaving 102 cards without permanent protection or dirty tricks. Optional counterflow cards are added separately. Existing games without this setting still include safeties."
 msgstr "Volba Přidat ochranné karty je ve výchozím nastavení zapnutá: standardní balíček obsahuje 106 karet včetně čtyř ochran. Vypnutí odebere tyto čtyři karty a ponechá 102 karet bez trvalé ochrany a protiútoků. Volitelné karty jízdy proti směru se přidávají zvlášť. Dosavadní partie bez tohoto nastavení nadále obsahují ochranné karty."
 
-#: lib/sound_rts/map_keys.rb:102
+#: lib/sound_rts/map_keys.rb:106
 msgid "Add the chosen order to the queue"
 msgstr "Zařaď vybraný příkaz do fronty"
 
-#: lib/sound_rts/map_keys.rb:161 lib/sound_rts/playfield.rb:467
+#: lib/sound_rts/map_keys.rb:164 lib/sound_rts/playfield.rb:474
 msgid "Add the selection to a group"
 msgstr "Přidat výběr do skupiny"
 
-#: lib/sound_rts/map_keys.rb:120 lib/sound_rts/playfield.rb:1140
+#: lib/sound_rts/map_keys.rb:124 lib/sound_rts/playfield.rb:1165
 msgid "Add this sector to the route"
 msgstr "Přidat tento sektor na trasu"
 
@@ -7744,7 +7744,7 @@ msgstr "Dodatečné zápasy rozhodující o postupu ze skupin"
 msgid "Additional qualification games, attempt %{number}"
 msgstr ""
 
-#: lib/sound_rts/map_keys.rb:122
+#: lib/sound_rts/map_keys.rb:126
 msgid "Adjust battlefield sound volume"
 msgstr "Změnit hlasitost bojiště"
 
@@ -8161,7 +8161,7 @@ msgstr "Míření a strk"
 msgid "Aiming sound (only for you)"
 msgstr "Zvuk zaměřovače (jen pro vás)"
 
-#: lib/sound_rts/playfield.rb:857
+#: lib/sound_rts/playfield.rb:881
 msgctxt "Sound RTS map"
 msgid "Air transport"
 msgstr "Transportní vzducholoď"
@@ -8179,7 +8179,7 @@ msgctxt "categories"
 msgid "Alcohol brand"
 msgstr "Značka alkoholu"
 
-#: lib/sound_rts/playfield.rb:792
+#: lib/sound_rts/playfield.rb:816
 msgctxt "Sound RTS event channel"
 msgid "Alerts"
 msgstr "Varování"
@@ -8188,7 +8188,7 @@ msgstr "Varování"
 msgid "All"
 msgstr "Vše"
 
-#: lib/sound_rts/playfield.rb:789
+#: lib/sound_rts/playfield.rb:813
 msgctxt "Sound RTS event channel"
 msgid "All"
 msgstr "Vše"
@@ -8260,7 +8260,7 @@ msgstr ""
 msgid "All hands are set. Betting begins."
 msgstr "Všichni si ponechali svou kombinaci. Začíná sázení."
 
-#: lib/sound_rts/playfield.rb:776
+#: lib/sound_rts/playfield.rb:800
 msgid "All here: %{count}"
 msgstr "V tomto sektoru: %{count}"
 
@@ -8275,7 +8275,7 @@ msgstr "Vše do hry; %{amount}"
 msgid "All matches"
 msgstr "Všechny zápasy"
 
-#: lib/sound_rts/playfield.rb:777
+#: lib/sound_rts/playfield.rb:801
 msgid "All on the map: %{count}"
 msgstr "Všechny na mapě: %{count}"
 
@@ -8337,7 +8337,7 @@ msgstr "Všechny nezamrzlé kachny se účastní náhodné výzvy."
 msgid "All your matches in this phase are completed."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:801
+#: lib/sound_rts/playfield.rb:825
 msgid "All your units have been defeated. You lose this match. You can still watch the remaining commanders fight."
 msgstr "Všechny tvé jednotky byly poraženy. Tuto partii prohráváš. Stále můžeš sledovat boje ostatních velitelů."
 
@@ -8352,7 +8352,7 @@ msgstr ""
 msgid "All-in puts in your remaining chips, subject to the betting limits. Other players still have to respond. If you cannot afford a full call, you may call with everything you have. An all-in smaller than a full raise does not normally let players who already acted raise again; several small increases must add up to a full raise before that right returns. If nobody can continue betting, the game completes the board where needed and compares the hands."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:989
+#: lib/sound_rts/playfield.rb:1013
 msgid "Allies: %{units}"
 msgstr "Spojenci: %{units}"
 
@@ -8453,7 +8453,7 @@ msgstr "Přidána také hra Biblios od autora dawidpieper (Pajper): karetní hra
 msgid "Alt"
 msgstr "Alt"
 
-#: games/generated/rulebooks/sound_rts.rb:76
+#: games/generated/rulebooks/sound_rts.rb:79
 msgid "Alt+A: Choose an order by letter."
 msgstr "Alt+A: Vybrat rozkaz písmenem."
 
@@ -8461,31 +8461,43 @@ msgstr "Alt+A: Vybrat rozkaz písmenem."
 msgid "Alt+A: Hear the letters of available orders, then press a letter to select an order. Esc cancels the selection without issuing it. Tap Ctrl on its own to hear the indicated object or sector."
 msgstr "Alt+A přečte písmena dostupných rozkazů. Písmenem rozkaz vyber; Esc výběr zruší, aniž by se rozkaz provedl. Samotný Ctrl popíše zaměřený objekt nebo sektor."
 
-#: games/generated/rulebooks/sound_rts.rb:58
+#: games/generated/rulebooks/sound_rts.rb:61
 msgid "Alt+D: Select idle workers in this sector."
 msgstr "Alt+D: Vybrat volné dělníky v tomto sektoru."
 
-#: games/generated/rulebooks/sound_rts.rb:51
+#: games/generated/rulebooks/sound_rts.rb:54
 msgid "Alt+E: Next idle worker."
 msgstr "Alt+E: Další volný dělník."
 
-#: games/generated/rulebooks/sound_rts.rb:96
+#: games/generated/rulebooks/sound_rts.rb:100
 msgid "Alt+F10: Open battle ending options."
 msgstr "Alt+F10: Otevřít možnosti ukončení bitvy."
+
+#: games/generated/rulebooks/sound_rts.rb:101
+msgid "Alt+F11: Choose the map view; available to observers with viewing enabled and during practice against computers."
+msgstr "Alt+F11: Vybrat pohled na mapu; dostupné divákům s povoleným sledováním a při tréninku proti počítačům."
 
 #: lib/sound_rts/spectator_field.rb:30
 msgid "Alt+F11: Choose the observer perspective."
 msgstr "Alt+F11: Zvolit pohled diváka."
 
-#: games/generated/rulebooks/sound_rts.rb:77
+#: games/generated/rulebooks/sound_rts.rb:95
+msgid "Alt+F3: Elapsed battle time."
+msgstr "Alt+F3: Zjistit dobu trvání bitvy."
+
+#: games/generated/rulebooks/sound_rts.rb:80
 msgid "Alt+G / Alt+Shift+G: Repeat an order, or queue it; targeted orders still need a target."
 msgstr "Alt+G / Alt+Shift+G: Zopakovat rozkaz nebo ho zařadit do fronty. Pokud potřebuje cíl, vyber ho."
 
-#: games/generated/rulebooks/sound_rts.rb:103
+#: games/generated/rulebooks/sound_rts.rb:49
+msgid "Alt+M: Switch between the battle map and table controls."
+msgstr "Alt+M: Přepnout mezi mapou a stolem."
+
+#: games/generated/rulebooks/sound_rts.rb:108
 msgid "Alt+Page Down / Page Up: Unexplored sectors."
 msgstr "Alt+Page Down / Page Up: Neprozkoumané sektory."
 
-#: games/generated/rulebooks/sound_rts.rb:75
+#: games/generated/rulebooks/sound_rts.rb:78
 msgid "Alt+R: Select the last order again."
 msgstr "Alt+R: Znovu vyber poslední příkaz."
 
@@ -8493,7 +8505,7 @@ msgstr "Alt+R: Znovu vyber poslední příkaz."
 msgid "Alt+R: Select the previous order. Alt+G repeats it, or Shift+Alt+G queues it. If it needs a target, point to the target and press Enter."
 msgstr "Alt+R znovu vybere předchozí rozkaz. Alt+G ho zopakuje, Shift+Alt+G ho přidá do fronty. Pokud rozkaz vyžaduje cíl, ukaž na něj a stiskni Enter."
 
-#: games/generated/rulebooks/sound_rts.rb:49
+#: games/generated/rulebooks/sound_rts.rb:52
 msgid "Alt+W: Select an idle building."
 msgstr "Alt+W: Vybrat nečinnou budovu."
 
@@ -8540,7 +8552,7 @@ msgstr "Vojsko padlých"
 msgid "An army has crossed the frontier, destroying settlements in its path. Establish a base near the border. Enemy scouts have been seen nearby."
 msgstr "Nepřátelské vojsko překročilo hranici a ničí osady, které mu stojí v cestě. Vybuduj základnu v pohraničí. Nedaleko byli spatřeni nepřátelští zvědové."
 
-#: games/generated/rulebooks/sound_rts.rb:13
+#: games/generated/rulebooks/sound_rts.rb:14
 msgid "An attack warning names the sector: Ranged attack for ranged weapons, Melee for close combat, or Attack when both occur together. Warnings from different sectors are spaced out, with game sounds briefly quieter while a warning is spoken."
 msgstr "Varování označí sektor: střelba znamená útok na dálku, boj zblízka kontaktní boj a útok oba druhy současně. Varování z různých sektorů se čtou s odstupem a zvuky hry se během hlášení na chvíli ztlumí."
 
@@ -8704,7 +8716,7 @@ msgstr "Oznamování položených a odebraných písmen je zapnuté."
 msgid "Announcer volume"
 msgstr "Hlasitost komentátora"
 
-#: lib/sound_rts/playfield.rb:1194
+#: lib/sound_rts/playfield.rb:1219
 msgid "Another building is required first."
 msgstr "Nejdřív postav potřebnou budovu."
 
@@ -8871,12 +8883,12 @@ msgstr "Arkádový"
 msgid "Arcade: shields and invisible ball"
 msgstr "Arcade: štíty a neviditelný míč"
 
-#: lib/sound_rts/playfield.rb:854
+#: lib/sound_rts/playfield.rb:878
 msgctxt "Sound RTS map"
 msgid "Archer"
 msgstr "Lučištník"
 
-#: lib/sound_rts/playfield.rb:925
+#: lib/sound_rts/playfield.rb:949
 msgctxt "Sound RTS map"
 msgid "Archer armour"
 msgstr "Zbroj lučištníků"
@@ -9126,7 +9138,7 @@ msgstr "Šipky: během výměny vyberte kartu."
 msgid "Arrows: during review, select a grade."
 msgstr "Šipky: při hodnocení vyberte známku."
 
-#: games/generated/rulebooks/sound_rts.rb:43 lib/sound_rts/map_keys.rb:163 lib/sound_rts/spectator_field.rb:28
+#: games/generated/rulebooks/sound_rts.rb:45 lib/sound_rts/map_keys.rb:166 lib/sound_rts/spectator_field.rb:28
 msgid "Arrows: explore one sector."
 msgstr "Šipky: sousední sektor."
 
@@ -9291,7 +9303,7 @@ msgstr "Atari Go: první zajetí vyhrává"
 msgid "Ataturk Hava alani"
 msgstr "Atatürkovo letiště"
 
-#: lib/sound_rts/playfield.rb:813 lib/sound_rts/playfield.rb:816
+#: lib/sound_rts/playfield.rb:837 lib/sound_rts/playfield.rb:840
 msgid "Attack %{place}"
 msgstr "Útok %{place}"
 
@@ -9307,7 +9319,7 @@ msgstr "Útoční králové"
 msgid "Attacking kings introduces a separate five-card attack. The king of spades starts it; the king of hearts can answer it and add five more. Thus spades followed by hearts makes the next player draw ten, unless they defend again. It does not reverse play. The other kings are ordinary cards, and a king attack is not combined with a two-or-three attack."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:749
+#: lib/sound_rts/playfield.rb:773
 msgid "Attacking: %{name}"
 msgstr "Cíl útoku: %{name}"
 
@@ -9385,11 +9397,11 @@ msgstr "Dražba: %{calls}."
 msgid "Auctioned: %{card}. %{bid}"
 msgstr "V dražbě: %{card}. %{bid}"
 
-#: lib/sound_rts/keyboard_commands.rb:129
+#: lib/sound_rts/keyboard_commands.rb:132
 msgid "Audible ticks off."
 msgstr "Zvuk kroků simulace vypnut."
 
-#: lib/sound_rts/keyboard_commands.rb:129
+#: lib/sound_rts/keyboard_commands.rb:132
 msgid "Audible ticks on."
 msgstr "Zvuk kroků simulace zapnut."
 
@@ -9513,7 +9525,7 @@ msgstr "Dostupné tahy z pole %{field}: %{moves}."
 msgid "Available pairs: choose with arrows and press Enter to remove"
 msgstr "Dostupné dvojice: vyberte šipkami a odstraňte klávesou Enter"
 
-#: games/generated/rulebooks/sound_rts.rb:25
+#: games/generated/rulebooks/sound_rts.rb:26
 msgid "Available recruitment and research orders include their costs. Browsing a building with Tab reads its current training or research without changing the units you control. A group announcement gives the unit types and, for a mixed group, the count of each type."
 msgstr "Dostupné příkazy pro výcvik a výzkum uvádějí cenu. Při procházení budov Tabulátorem uslyšíte probíhající výcvik nebo výzkum, aniž se změní ovládané jednotky. Popis skupiny uvádí druhy jednotek a u smíšené skupiny také počet každého druhu."
 
@@ -9626,7 +9638,7 @@ msgstr "Železnice B&O"
 msgid "B: Describe objects behind the aimed ball."
 msgstr "B: Popsat objekty za zaměřenou koulí."
 
-#: games/generated/rulebooks/sound_rts.rb:80 lib/sound_rts/spectator_field.rb:28
+#: games/generated/rulebooks/sound_rts.rb:83 lib/sound_rts/spectator_field.rb:28
 msgid "B: Inspect this sector."
 msgstr "B: Prozkoumat tento sektor."
 
@@ -9724,7 +9736,7 @@ msgstr "Vrhcáby"
 msgid "Background volume"
 msgstr "Hlasitost pozadí"
 
-#: games/generated/rulebooks/sound_rts.rb:56
+#: games/generated/rulebooks/sound_rts.rb:59
 msgid "Backslash: Take control of the indicated unit."
 msgstr "Zpětné lomítko: Vybrat zaměřenou vlastní jednotku."
 
@@ -9743,7 +9755,7 @@ msgstr "Backspace odstraní váš dosud neodeslaný kámen pod kurzorem; Z vyma�
 msgid "Backspace: Give the default order for the target. A worker gathers at a deposit or repairs a damaged building; a soldier blocks a passage. With no object selected, the units move to the cursor. You can point to a target before selecting the units."
 msgstr "Backspace: Vydej rozkaz podle vybraného cíle. Dělník těží na nalezišti nebo opraví poškozenou budovu, voják zablokuje průchod. Bez vybraného objektu se jednotky přesunou ke kurzoru. Cíl můžeš vybrat ještě před jednotkami."
 
-#: games/generated/rulebooks/sound_rts.rb:72
+#: games/generated/rulebooks/sound_rts.rb:75
 msgid "Backspace: Use the selected object or move to this sector."
 msgstr "Backspace: Použij označený objekt nebo se přesuň do tohoto sektoru."
 
@@ -9965,7 +9977,7 @@ msgstr "Bar: %{counts}."
 msgid "Barcelona board"
 msgstr "Barcelonská herní deska"
 
-#: lib/sound_rts/playfield.rb:871
+#: lib/sound_rts/playfield.rb:895
 msgctxt "Sound RTS map"
 msgid "Barracks"
 msgstr "Kasárna"
@@ -10002,15 +10014,15 @@ msgstr ""
 msgid "Battle limit (20 to 300)"
 msgstr ""
 
-#: games/sound_rts.rb:108 games/sound_rts.rb:47 lib/sound_rts/client.rb:240 lib/sound_rts/keyboard_commands.rb:105 lib/sound_rts/keyboard_commands.rb:141 lib/sound_rts/playfield.rb:160 lib/sound_rts/playfield.rb:433 lib/sound_rts/spectator_field.rb:36
+#: games/sound_rts.rb:108 games/sound_rts.rb:47 lib/sound_rts/client.rb:240 lib/sound_rts/keyboard_commands.rb:108 lib/sound_rts/keyboard_commands.rb:138 lib/sound_rts/playfield.rb:165 lib/sound_rts/playfield.rb:440 lib/sound_rts/spectator_field.rb:38
 msgid "Battle map"
 msgstr "Mapa bitvy"
 
-#: lib/sound_rts/keyboard_commands.rb:123
+#: lib/sound_rts/keyboard_commands.rb:126
 msgid "Battle time: %{minutes}:%{seconds}."
 msgstr "Čas bitvy: %{minutes}:%{seconds}."
 
-#: lib/sound_rts/keyboard_commands.rb:133
+#: lib/sound_rts/keyboard_commands.rb:136
 msgid "Battlefield volume: %{value}%%."
 msgstr "Hlasitost bojiště: %{value}%%."
 
@@ -10022,7 +10034,7 @@ msgstr ""
 msgid "Battleship"
 msgstr "Lodě"
 
-#: lib/sound_rts/playfield.rb:865
+#: lib/sound_rts/playfield.rb:889
 msgctxt "Sound RTS map"
 msgid "Battleship"
 msgstr "Bitevní loď"
@@ -10150,6 +10162,10 @@ msgstr "Začátek"
 #: games/duck_racing_support/presentation.rb:661
 msgid "Begins lap %{lap}."
 msgstr "Začíná %{lap}. kolo."
+
+#: lib/sound_rts/playfield.rb:1148 lib/sound_rts/worker_menu.rb:29
+msgid "Behavior"
+msgstr "Chování"
 
 #: games/generated/rulebooks/bridge.rb:41
 msgid "Being vulnerable raises both the rewards and the penalties. Who is vulnerable is announced at the start of each deal; V repeats it together with the deal number, the dealer, the contract and the tricks."
@@ -10476,7 +10492,7 @@ msgstr "Černá listina"
 msgid "Blank"
 msgstr "Prázdné pole"
 
-#: lib/sound_rts/playfield.rb:918
+#: lib/sound_rts/playfield.rb:942
 msgctxt "Sound RTS map"
 msgid "Blight"
 msgstr "Nákaza"
@@ -10504,7 +10520,7 @@ msgstr ""
 msgid "Blinds: %{small} and %{big}."
 msgstr "Povinné sázky: %{small} a %{big}."
 
-#: lib/sound_rts/playfield.rb:1137
+#: lib/sound_rts/playfield.rb:1162
 msgid "Block the passage to %{place}"
 msgstr "Zablokovat průchod do %{place}"
 
@@ -10512,11 +10528,11 @@ msgstr "Zablokovat průchod do %{place}"
 msgid "Blocked by %{ball}."
 msgstr "Překáží koule: %{ball}."
 
-#: lib/sound_rts/playfield.rb:508
+#: lib/sound_rts/playfield.rb:515
 msgid "Blocked: %{place}"
 msgstr "Uzavřeno: %{place}"
 
-#: lib/sound_rts/playfield.rb:748
+#: lib/sound_rts/playfield.rb:772
 msgid "Blocking the passage"
 msgstr "Blokuje průchod"
 
@@ -10551,7 +10567,7 @@ msgstr "Velikost herní desky"
 msgid "Board to use"
 msgstr "Hrací deska"
 
-#: lib/sound_rts/playfield.rb:1167
+#: lib/sound_rts/playfield.rb:1192
 msgid "Board: %{name}"
 msgstr "Naloď se: %{name}"
 
@@ -10752,7 +10768,7 @@ msgstr ""
 msgid "Bridge"
 msgstr "Bridž"
 
-#: lib/sound_rts/playfield.rb:904
+#: lib/sound_rts/playfield.rb:928
 msgctxt "Sound RTS map"
 msgid "Bridge"
 msgstr "Most"
@@ -10781,7 +10797,7 @@ msgstr "Bridž hrají přesně čtyři hráči."
 msgid "Bridge started: %{seats}."
 msgstr "Začíná bridž: %{seats}."
 
-#: lib/sound_rts/field_navigation.rb:254 lib/sound_rts/playfield.rb:509
+#: lib/sound_rts/field_navigation.rb:254 lib/sound_rts/playfield.rb:516
 msgid "Bridge to %{place}"
 msgstr "Most do %{place}"
 
@@ -10812,11 +10828,11 @@ msgstr "Brno hlavní nádraží"
 msgid "Browse local test tournaments"
 msgstr ""
 
-#: lib/sound_rts/map_keys.rb:167
+#: lib/sound_rts/map_keys.rb:170
 msgid "Browse objects in this sector"
 msgstr "Procházej objekty v tomto sektoru"
 
-#: lib/sound_rts/map_keys.rb:98
+#: lib/sound_rts/map_keys.rb:102
 msgid "Browse orders for the selection"
 msgstr "Procházej příkazy pro vybrané jednotky"
 
@@ -10840,11 +10856,11 @@ msgstr ""
 msgid "Browse the row with the arrow keys. Press 1, 2 or 3 to take that many balls immediately from the beginning of the row, regardless of which ball you were inspecting. You cannot take more than remain. You have one minute to choose; if time runs out, you take one ball automatically. Everyone hears which values you took and whose turn comes next."
 msgstr ""
 
-#: lib/sound_rts/map_keys.rb:100
+#: lib/sound_rts/map_keys.rb:104
 msgid "Browse unavailable orders"
 msgstr "Procházej nedostupné příkazy"
 
-#: lib/sound_rts/map_keys.rb:169
+#: lib/sound_rts/map_keys.rb:172
 msgid "Browse useful targets"
 msgstr "Procházet užitečné cíle pro dělníky"
 
@@ -10914,7 +10930,7 @@ msgstr "Vybuduj osadu a poraz orky."
 msgid "Build words on a shared board and make use of bonus squares."
 msgstr "Skládej slova na společné desce a využívej prémiová pole."
 
-#: lib/sound_rts/building_menu.rb:52 lib/sound_rts/playfield.rb:1146
+#: lib/sound_rts/building_menu.rb:63 lib/sound_rts/playfield.rb:1171
 msgid "Build: %{name}"
 msgstr "Postavit: %{name}"
 
@@ -10922,12 +10938,12 @@ msgstr "Postavit: %{name}"
 msgid "Building"
 msgstr "Stavba"
 
-#: lib/sound_rts/building_menu.rb:56 lib/sound_rts/playfield.rb:1123
+#: lib/sound_rts/playfield.rb:1147
 msgctxt "Sound RTS orders"
 msgid "Building"
 msgstr "Stavění"
 
-#: lib/sound_rts/playfield.rb:744
+#: lib/sound_rts/playfield.rb:768
 msgctxt "Sound RTS unit activity"
 msgid "Building"
 msgstr "Staví"
@@ -10935,11 +10951,11 @@ msgstr "Staví"
 msgid "Building and selling lists show the property's colour, existing buildings and the cost or proceeds. After an operation the list remains open while another operation is possible. If none is possible, the game explains that rather than offering an invalid building action."
 msgstr "Seznamy pro stavbu a prodej zobrazují barvu nemovitosti, stávající budovy a cenu nebo výnos. Po provedení operace zůstává seznam otevřený, dokud je možná další operace. Pokud žádná možná není, hra to vysvětlí, místo aby nabídla nepovolenou stavební akci."
 
-#: lib/sound_rts/building_menu.rb:73
+#: lib/sound_rts/building_menu.rb:99
 msgid "Building orders expanded."
 msgstr "Stavební rozkazy jsou rozepsané."
 
-#: lib/sound_rts/building_menu.rb:73
+#: lib/sound_rts/building_menu.rb:99
 msgid "Building orders grouped."
 msgstr "Stavební rozkazy jsou seskupené."
 
@@ -10952,6 +10968,14 @@ msgstr "Přestavba pozastavena: %{name}"
 
 msgid "Building, selling and mortgage lists show costs or proceeds and remain open after an operation while more actions are available. Escape returns to the main game field."
 msgstr "Seznamy pro stavění, prodej a zastavování nemovitostí zobrazují náklady nebo výnosy a po provedení operace zůstávají otevřené, dokud jsou dostupné další akce. Escape se vrátí do hlavního herního pole."
+
+#: lib/sound_rts/building_menu.rb:69
+msgid "Building: all. Tab: available buildings."
+msgstr "Stavění: vše. Tab: dostupné budovy."
+
+#: lib/sound_rts/building_menu.rb:69
+msgid "Building: available. Tab: all buildings."
+msgstr "Stavění: dostupné. Tab: všechny budovy."
 
 msgid "Buildings must be added and sold evenly across a complete colour group. A property cannot be mortgaged while any property in its colour group has a building."
 msgstr ""
@@ -11054,7 +11078,7 @@ msgstr "C přečte kartu na stole a ohlášení, G čekající trest, T tah, E p
 msgid "C reads the table card and declaration, G the pending penalty, T the turn, S card counts and D your hand. U says Makao, Shift+U catches another player. A declaration or catch does not require your ordinary turn."
 msgstr "C přečte kartu na stole a oznámení, G čekající trest, T oznámí, kdo je na tahu, S přečte počty karet a D vaše karty v ruce. U ohlásí Makao, Shift+U upozorní na neohlášené Makao jiného hráče. Ohlášení ani upozornění nevyžaduje, abyste byli na řadě v běžném tahu."
 
-#: games/generated/rulebooks/sound_rts.rb:85
+#: games/generated/rulebooks/sound_rts.rb:88
 msgid "C: Housing."
 msgstr "C: Bydlení."
 
@@ -11243,11 +11267,11 @@ msgstr "Mise kampaně"
 msgid "Campaign progress could not be saved."
 msgstr "Postup v kampani se nepodařilo uložit."
 
-#: __app.rb:2486 __app.rb:3864 games/krowa_support/client.rb:220 games/krowa_support/client.rb:387 games/krowa_support/leaderboards.rb:239 games/rummy_ui.rb:26 lib/audio_ball/settings.rb:24 lib/axel_pong/settings.rb:41 lib/darts/settings.rb:44 lib/game_option_editor.rb:73 lib/game_room_screens.rb:411 lib/game_room_ui.rb:89 lib/game_screen.rb:760 lib/game_screen.rb:809 lib/game_surfaces/billiards_surface.rb:406 lib/game_surfaces/word_board.rb:208 lib/krowa_word_proposals.rb:119 lib/mania_pisania/client.rb:370 lib/mania_pisania/client.rb:751 lib/mania_pisania/text_import_dialog.rb:18 lib/quiz_contributions/views.rb:153 lib/quiz_contributions/views.rb:174 lib/sound_rts/client.rb:155 lib/table_voice_screen.rb:201 lib/tournaments/draft_details_editor.rb:123 lib/tournaments/draft_details_editor.rb:35 lib/tournaments/draft_editor.rb:42 lib/tournaments/local_fixed_team_execution_details.rb:40 lib/tournaments/local_fixed_team_execution_details.rb:68 lib/tournaments/local_test_dialogs.rb:182 lib/tournaments/local_test_dialogs.rb:213 lib/tournaments/match_entry_screen.rb:386 lib/tournaments/public_preview.rb:104 lib/tournaments/publication_editor.rb:82 lib/tournaments/server_forfeit_screen.rb:183 lib/tournaments/server_forfeit_screen.rb:207 lib/tournaments/server_forfeit_screen.rb:217 lib/tournaments/server_forfeit_screen.rb:30 lib/tournaments/server_forfeit_screen.rb:62 lib/tournaments/server_forfeit_screen.rb:86 lib/tournaments/tournament_dates_editor.rb:75 lib/tournaments/tournament_setup_editor.rb:31
+#: __app.rb:2486 __app.rb:3864 games/krowa_support/client.rb:220 games/krowa_support/client.rb:387 games/krowa_support/leaderboards.rb:239 games/rummy_ui.rb:26 lib/audio_ball/settings.rb:24 lib/axel_pong/settings.rb:41 lib/darts/settings.rb:44 lib/game_option_editor.rb:73 lib/game_room_screens.rb:411 lib/game_room_ui.rb:89 lib/game_screen.rb:760 lib/game_screen.rb:809 lib/game_surfaces/billiards_surface.rb:406 lib/game_surfaces/word_board.rb:208 lib/krowa_word_proposals.rb:119 lib/mania_pisania/client.rb:370 lib/mania_pisania/client.rb:751 lib/mania_pisania/text_import_dialog.rb:18 lib/quiz_contributions/views.rb:153 lib/quiz_contributions/views.rb:174 lib/sound_rts/building_menu.rb:74 lib/sound_rts/client.rb:155 lib/table_voice_screen.rb:201 lib/tournaments/draft_details_editor.rb:123 lib/tournaments/draft_details_editor.rb:35 lib/tournaments/draft_editor.rb:42 lib/tournaments/local_fixed_team_execution_details.rb:40 lib/tournaments/local_fixed_team_execution_details.rb:68 lib/tournaments/local_test_dialogs.rb:182 lib/tournaments/local_test_dialogs.rb:213 lib/tournaments/match_entry_screen.rb:386 lib/tournaments/public_preview.rb:104 lib/tournaments/publication_editor.rb:82 lib/tournaments/server_forfeit_screen.rb:183 lib/tournaments/server_forfeit_screen.rb:207 lib/tournaments/server_forfeit_screen.rb:217 lib/tournaments/server_forfeit_screen.rb:30 lib/tournaments/server_forfeit_screen.rb:62 lib/tournaments/server_forfeit_screen.rb:86 lib/tournaments/tournament_dates_editor.rb:75 lib/tournaments/tournament_setup_editor.rb:31
 msgid "Cancel"
 msgstr "Zrušit"
 
-#: lib/sound_rts/playfield.rb:1133
+#: lib/sound_rts/playfield.rb:1158
 msgid "Cancel construction"
 msgstr "Zrušit stavbu"
 
@@ -11263,7 +11287,7 @@ msgstr "Zrušit pozvání do dvojice"
 msgid "Cancel retrofitting"
 msgstr "Zrušit dovybavení"
 
-#: lib/sound_rts/map_keys.rb:125
+#: lib/sound_rts/map_keys.rb:129
 msgid "Cancel the current order, view or target"
 msgstr "Zrušit vybraný rozkaz, pohled nebo cíl"
 
@@ -11279,15 +11303,15 @@ msgstr "Před změnou pořadí kamenů ve stojánku zrušte rozpracované slovo.
 msgid "Cancel the invitation to %{old} and invite %{new}?"
 msgstr "Zrušit pozvání pro %{old} a pozvat %{new}?"
 
-#: lib/sound_rts/playfield.rb:1158
+#: lib/sound_rts/playfield.rb:1183
 msgid "Cancel the last recruit"
 msgstr "Zrušit poslední nábor"
 
-#: lib/sound_rts/playfield.rb:537 lib/sound_rts/playfield.rb:603
+#: lib/sound_rts/playfield.rb:544 lib/sound_rts/playfield.rb:618
 msgid "Cancel the last recruit?"
 msgstr "Zrušit poslední nábor?"
 
-#: lib/sound_rts/playfield.rb:1135
+#: lib/sound_rts/playfield.rb:1160
 msgid "Cancel the last research project"
 msgstr "Zrušit poslední výzkum"
 
@@ -11306,7 +11330,7 @@ msgstr "Zrušit výcvik této jednotky a získat zpět suroviny?"
 msgid "Cancel the unjudged round"
 msgstr "Zrušit nevyhodnocené kolo"
 
-#: lib/sound_rts/playfield.rb:1134
+#: lib/sound_rts/playfield.rb:1159
 msgid "Cancel the upgrade"
 msgstr "Zrušit vylepšení"
 
@@ -11342,7 +11366,7 @@ msgstr "Zrušení turnajového zápasu"
 msgid "Canne’s lands %{number}"
 msgstr "Canneho země %{number}"
 
-#: lib/sound_rts/playfield.rb:883
+#: lib/sound_rts/playfield.rb:907
 msgctxt "Sound RTS map"
 msgid "Cannon tower"
 msgstr "Dělová věž"
@@ -11711,7 +11735,7 @@ msgstr "Kasino: automatický krupiér a pevné výplaty"
 msgid "Cast from transport: %{spell}"
 msgstr "Seslat z paluby: %{spell}"
 
-#: lib/sound_rts/playfield.rb:869
+#: lib/sound_rts/playfield.rb:893
 msgctxt "Sound RTS map"
 msgid "Castle"
 msgstr "Hrad"
@@ -11751,7 +11775,7 @@ msgstr ""
 msgid "Cat, head, tail is a dice game for two to eight players, created by TD Programs and inspired by Pig from RS Games. You play with one eight-sided die. Try to finish with more points than everyone else, deciding after each roll whether to keep going or save the points from your turn."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:856
+#: lib/sound_rts/playfield.rb:880
 msgctxt "Sound RTS map"
 msgid "Catapult"
 msgstr "Katapult"
@@ -11814,7 +11838,7 @@ msgstr "Kategorie: %{category}. Hráči, kteří nemají na povinný vklad, jsou
 msgid "Central station"
 msgstr "Hlavní nádraží"
 
-#: lib/sound_rts/playfield.rb:706
+#: lib/sound_rts/playfield.rb:727
 msgid "Centre"
 msgstr "Střed"
 
@@ -12197,7 +12221,7 @@ msgstr "Kontrola stolu před zahájením"
 msgid "Checking the table members"
 msgstr "Kontrola účastníků u stolu"
 
-#: lib/sound_rts/playfield.rb:963
+#: lib/sound_rts/playfield.rb:987
 msgid "Checking this sector."
 msgstr "Načítá se sektor."
 
@@ -12724,11 +12748,11 @@ msgstr "Vyberte soupeře"
 msgid "Choose an opponent."
 msgstr "Vyberte soupeře."
 
-#: lib/sound_rts/map_keys.rb:110
+#: lib/sound_rts/map_keys.rb:114
 msgid "Choose an order by letter"
 msgstr "Vybrat rozkaz písmenem"
 
-#: lib/sound_rts/playfield.rb:592
+#: lib/sound_rts/playfield.rb:603
 msgid "Choose an order with A first."
 msgstr "Nejprve vyber příkaz klávesou A."
 
@@ -12972,7 +12996,7 @@ msgstr "Zvolte 52 karet nebo 24 karet od devítky po eso. Pořadí kombinací se
 msgid "Choose the full 52-card deck or 24 cards from nine through ace. Ordinary poker hand ranking stays unchanged; no special short-deck flush or ace-low straight rule is added. Draw poker with 24 cards supports at most four seats, while Texas hold’em still supports eight. Private hands, exchanges and bot estimates use the chosen deck. With the all-five exchange option, the 24-card draw game is limited to three seats so the first exchange always has enough cards without returning that player’s own discards."
 msgstr "Zvolte 52 karet nebo 24 karet od devítky po eso. Pořadí kombinací se nemění a nevznikají zvláštní pravidla pro barvu ani nízkou postupku s esem. Dobírací poker s 24 kartami má nejvýše čtyři místa, Texas hold’em osm. Soukromé ruce, výměny i bot používají zvolený balíček. Při výměně všech pěti karet je limit tří míst, aby první výměna měla dostatek karet bez vrácení vlastních odhozů."
 
-#: lib/sound_rts/map_keys.rb:135
+#: lib/sound_rts/map_keys.rb:137
 msgid "Choose the map view"
 msgstr "Zvolit zobrazení mapy"
 
@@ -13257,7 +13281,7 @@ msgstr "Čistý"
 msgid "Clear assignment"
 msgstr "Zrušit přiřazení"
 
-#: lib/sound_rts/playfield.rb:458
+#: lib/sound_rts/playfield.rb:465
 msgid "Clear selection"
 msgstr "Zrušit výběr"
 
@@ -13269,7 +13293,7 @@ msgstr ""
 msgid "Clearing the table with your play earns a scopa worth 1 point, including on the last play of the round. Receiving leftover cards at the end is not a scopa."
 msgstr ""
 
-#: games/krowa_support/client.rb:201 games/krowa_support/client.rb:254 games/krowa_support/client.rb:296 games/krowa_support/leaderboards.rb:332 games/krowa_support/leaderboards.rb:333 lib/darts/rankings/screen.rb:71 lib/game_room_screens.rb:66 lib/game_room_screens.rb:82 lib/game_room_ui.rb:403 lib/game_surfaces/billiards_surface.rb:454 lib/mania_pisania/survival_rankings_screen.rb:51 lib/mania_pisania/text_library_dialog.rb:21 lib/quiz_contributions/views.rb:122 lib/recordings/ui.rb:182 lib/recordings/ui.rb:255 lib/sound_rts/campaign_screen.rb:132 lib/sound_rts/recording_player.rb:93
+#: games/krowa_support/client.rb:201 games/krowa_support/client.rb:254 games/krowa_support/client.rb:296 games/krowa_support/leaderboards.rb:332 games/krowa_support/leaderboards.rb:333 lib/darts/rankings/screen.rb:71 lib/game_room_screens.rb:66 lib/game_room_screens.rb:82 lib/game_room_ui.rb:403 lib/game_surfaces/billiards_surface.rb:454 lib/mania_pisania/survival_rankings_screen.rb:51 lib/mania_pisania/text_library_dialog.rb:21 lib/quiz_contributions/views.rb:122 lib/recordings/ui.rb:182 lib/recordings/ui.rb:255 lib/sound_rts/campaign_screen.rb:133 lib/sound_rts/recording_player.rb:93
 msgid "Close"
 msgstr "Zavřít"
 
@@ -13386,7 +13410,7 @@ msgstr "Barvy"
 msgid "Columns"
 msgstr "Sloupce"
 
-#: lib/sound_rts/playfield.rb:791
+#: lib/sound_rts/playfield.rb:815
 msgctxt "Sound RTS event channel"
 msgid "Combat"
 msgstr "Boj"
@@ -13575,7 +13599,7 @@ msgstr "Vzdát aktuální partii nebo frame"
 msgid "Concede this rack or frame?"
 msgstr "Vzdát aktuální partii nebo frame?"
 
-#: lib/sound_rts/playfield.rb:1139
+#: lib/sound_rts/playfield.rb:1164
 msgid "Concentrate fire on: %{name}"
 msgstr "Soustředit útok na: %{name}"
 
@@ -13679,7 +13703,7 @@ msgstr "Pokračovat"
 msgid "Continue editing"
 msgstr "Pokračovat v úpravách"
 
-#: lib/sound_rts/playfield.rb:359
+#: lib/sound_rts/playfield.rb:364
 msgid "Continue playing"
 msgstr "Pokračovat ve hře"
 
@@ -13733,7 +13757,7 @@ msgstr ""
 msgid "Controls"
 msgstr "Ovládání"
 
-#: lib/sound_rts/playfield.rb:923
+#: lib/sound_rts/playfield.rb:947
 msgctxt "Sound RTS map"
 msgid "Conversion"
 msgstr "Obrácení jednotky"
@@ -13837,7 +13861,7 @@ msgstr[0] "Cena: %{count} pírko."
 msgstr[1] "Cena: %{count} pírka."
 msgstr[2] "Cena: %{count} pírek."
 
-#: lib/sound_rts/field_navigation.rb:78 lib/sound_rts/map_keys.rb:117 lib/sound_rts/playfield.rb:443
+#: lib/sound_rts/field_navigation.rb:78 lib/sound_rts/map_keys.rb:121 lib/sound_rts/playfield.rb:450
 msgid "Costs and requirements"
 msgstr "Cena a požadavky"
 
@@ -14179,7 +14203,7 @@ msgstr "Zvuky publika vypnuty."
 msgid "Crowd on."
 msgstr "Zvuky publika zapnuty."
 
-#: lib/sound_rts/playfield.rb:879
+#: lib/sound_rts/playfield.rb:903
 msgctxt "Sound RTS map"
 msgid "Crypt"
 msgstr "Krypta"
@@ -14192,11 +14216,15 @@ msgstr "Ctrl"
 msgid "Ctrl+- reads the previous event and Ctrl+= the next one. Each channel remembers where you stopped reading. Reading an event moves the map cursor to its sector, except for a capitulation. Important warnings are still announced while you browse another channel. F5 and F6 keep Elten's volume controls."
 msgstr "Ctrl+- přečte předchozí událost a Ctrl+= další. Každý kanál si pamatuje, kde jsi skončil. Přečtení události přesune kurzor mapy do jejího sektoru, kromě kapitulace. Důležitá varování se stále ozývají, i když procházíš jiný kanál. F5 a F6 nadále ovládají hlasitost Eltenu."
 
-#: games/generated/rulebooks/sound_rts.rb:112
+#: games/generated/rulebooks/sound_rts.rb:40
+msgid "Ctrl+- reads the previous event and Ctrl+= the next, without moving the map cursor. Each channel remembers your position. Reaching either end does not repeat an entry. Important warnings still speak while you browse another channel. F5 and F6 retain Elten's volume controls."
+msgstr "Ctrl+- přečte předchozí záznam, Ctrl+= následující, aniž by se přesunul kurzor mapy. Každý kanál si pamatuje pozici. Na začátku ani na konci se záznam neopakuje. Důležité výstrahy zazní i při procházení jiného kanálu. F5 a F6 dál ovládají hlasitost Eltenu."
+
+#: games/generated/rulebooks/sound_rts.rb:117
 msgid "Ctrl+-: Previous event in this channel."
 msgstr "Ctrl+-: Předchozí událost v tomto kanálu."
 
-#: games/generated/rulebooks/sound_rts.rb:105
+#: games/generated/rulebooks/sound_rts.rb:110
 msgid "Ctrl+1–5: Group that share across the map."
 msgstr "Ctrl+1–5: Vyber stejný podíl jednotek z celé mapy."
 
@@ -14204,19 +14232,19 @@ msgstr "Ctrl+1–5: Vyber stejný podíl jednotek z celé mapy."
 msgid "Ctrl+1–9: save the selection as a group."
 msgstr "Ctrl+1–9: uložit výběr jako skupinu."
 
-#: games/generated/rulebooks/sound_rts.rb:107
+#: games/generated/rulebooks/sound_rts.rb:112
 msgid "Ctrl+6–9: Save the selection as a group."
 msgstr "Ctrl+6–9: Uložit výběr jako skupinu."
 
-#: games/generated/rulebooks/sound_rts.rb:113
+#: games/generated/rulebooks/sound_rts.rb:118
 msgid "Ctrl+=: Next event in this channel."
 msgstr "Ctrl+=: Další událost v tomto kanálu."
 
-#: games/generated/rulebooks/sound_rts.rb:68
+#: games/generated/rulebooks/sound_rts.rb:71
 msgid "Ctrl+A / Ctrl+Shift+A: Browse unavailable orders."
 msgstr "Ctrl+A / Ctrl+Shift+A: Procházej nedostupné příkazy."
 
-#: games/generated/rulebooks/sound_rts.rb:52
+#: games/generated/rulebooks/sound_rts.rb:55
 msgid "Ctrl+Alt+E / Ctrl+Alt+D / Ctrl+': Select all idle workers."
 msgstr "Ctrl+Alt+E / Ctrl+Alt+D / Ctrl+': Vybrat všechny volné dělníky."
 
@@ -14240,7 +14268,7 @@ msgstr ""
 msgid "Ctrl+B: mark the current question for reporting. Ctrl+Shift+B marks the previous one. Describe the problem after leaving the table."
 msgstr "Ctrl+B: označí aktuální otázku k nahlášení, Ctrl+Shift+B předchozí. Problém popíšete po opuštění stolu."
 
-#: games/generated/rulebooks/sound_rts.rb:74
+#: games/generated/rulebooks/sound_rts.rb:77
 msgid "Ctrl+Backspace / Ctrl+Shift+Backspace: Give or queue the default order with priority."
 msgstr "Ctrl+Backspace / Ctrl+Shift+Backspace: Vydej výchozí příkaz s předností nebo ho zařaď do fronty."
 
@@ -14284,7 +14312,7 @@ msgstr "Ctrl+čárka a Ctrl+tečka, včetně variant se Shiftem, nyní umožňuj
 msgid "Ctrl+Comma: read the previous entry in the selected history category."
 msgstr "Ctrl+čárka: přečtěte předchozí záznam ve vybrané kategorii historie."
 
-#: games/generated/rulebooks/sound_rts.rb:59
+#: games/generated/rulebooks/sound_rts.rb:62
 msgid "Ctrl+D / Ctrl+E: Select all workers."
 msgstr "Ctrl+D / Ctrl+E: Vybrat všechny dělníky."
 
@@ -14303,7 +14331,7 @@ msgstr "Ctrl+E nebo Ctrl+D vybere všechny dělníky. Alt+D vybere volné děln�
 msgid "Ctrl+End: read the last entry in the selected history category."
 msgstr "Ctrl+End: přečtěte poslední záznam ve vybrané kategorii historie."
 
-#: games/generated/rulebooks/sound_rts.rb:71
+#: games/generated/rulebooks/sound_rts.rb:74
 msgid "Ctrl+Enter / Ctrl+Shift+Enter: Give a priority order now or add it to the queue."
 msgstr "Ctrl+Enter / Ctrl+Shift+Enter: Vydej přednostní příkaz nebo ho zařaď do fronty."
 
@@ -14327,7 +14355,7 @@ msgstr "Ctrl+F2 zapíná a vypíná doplňkové herní zvukové efekty. Neztlum�
 msgid "Ctrl+F2: enable or disable additional game sound effects."
 msgstr "Ctrl+F2: zapnout nebo vypnout doplňkové zvukové efekty her."
 
-#: games/generated/rulebooks/sound_rts.rb:92
+#: games/generated/rulebooks/sound_rts.rb:96
 msgid "Ctrl+F3: Toggle the minute bell."
 msgstr "Ctrl+F3: Zapnout nebo vypnout minutový signál."
 
@@ -14396,7 +14424,7 @@ msgstr "Ctrl+L: přečte karty posledního zdvihu a jméno hráče, který ho z�
 msgid "Ctrl+Left: turn anticlockwise by 0.01 degree."
 msgstr "Ctrl+vlevo: otočit proti směru hodinových ručiček o 0,01 stupně."
 
-#: games/generated/rulebooks/sound_rts.rb:28
+#: games/generated/rulebooks/sound_rts.rb:29
 msgid "Ctrl+O adds a computer and lets you choose its difficulty. Before the battle, the host can select a computer in Users and press Ctrl+Shift+D to change its level. Each computer keeps its own setting. At normal game speed an easy opponent launches its first expedition after at least four minutes, a normal one after two minutes, and a hard one after 45 seconds. All can defend their settlement from the start."
 msgstr "Ctrl+O přidá počítačového hráče a umožní zvolit jeho obtížnost. Před bitvou může hostitel vybrat počítač v seznamu uživatelů a změnit jeho úroveň klávesami Ctrl+Shift+D. Každý počítač má vlastní nastavení. Při normální rychlosti vyšle snadný soupeř první výpravu nejdříve po čtyřech minutách, normální po dvou minutách a těžký po 45 sekundách. Všichni mohou od začátku bránit svou osadu."
 
@@ -14445,7 +14473,7 @@ msgstr "Ctrl+P: otevřete své nastavení strany poslechu."
 msgid "Ctrl+P: switch between card names alone and full play announcements."
 msgstr "Ctrl+P: přepíná mezi samotnými názvy karet a úplným hlášením o zahrané kartě."
 
-#: games/generated/rulebooks/sound_rts.rb:102
+#: games/generated/rulebooks/sound_rts.rb:107
 msgid "Ctrl+Page Down / Page Up: Visible enemies."
 msgstr "Ctrl+Page Down / Page Up: Viditelní nepřátelé."
 
@@ -14457,11 +14485,11 @@ msgstr "Ctrl+tečka: přečtěte další záznam ve vybrané kategorii historie.
 msgid "Ctrl+Q / Ctrl+Shift+Q: Find one unit anywhere. Backslash selects your own unit under the cursor. Alt+W finds a building with no work in progress."
 msgstr "Ctrl+Q / Ctrl+Shift+Q vybere jednotku z celé mapy. Zpětné lomítko vybere vlastní zaměřenou jednotku. Alt+W najde nečinnou budovu."
 
-#: games/generated/rulebooks/sound_rts.rb:55
+#: games/generated/rulebooks/sound_rts.rb:58
 msgid "Ctrl+Q / Ctrl+Shift+Q: Select one unit anywhere."
 msgstr "Ctrl+Q / Ctrl+Shift+Q: Vybrat jednotku z celé mapy."
 
-#: games/generated/rulebooks/sound_rts.rb:66
+#: games/generated/rulebooks/sound_rts.rb:69
 msgid "Ctrl+R T Y U I O P / Ctrl+F G H J K L ;: Select that unit type across the map."
 msgstr "Ctrl+R T Y U I O P / Ctrl+F G H J K L ;: Vybrat jednotky tohoto druhu na celé mapě."
 
@@ -14481,19 +14509,19 @@ msgstr "Ctrl+R přečte variantu a aktivní nastavení vybraného nebo aktuáln�
 msgid "Ctrl+Right: turn clockwise by 0.01 degree."
 msgstr "Ctrl+vpravo: otočit po směru hodinových ručiček o 0,01 stupně."
 
-#: games/generated/rulebooks/sound_rts.rb:62
+#: games/generated/rulebooks/sound_rts.rb:65
 msgid "Ctrl+S: Select all troops."
 msgstr "Ctrl+S: Vybrat celé vojsko."
 
-#: games/generated/rulebooks/sound_rts.rb:33
+#: games/generated/rulebooks/sound_rts.rb:35
 msgid "Ctrl+Shift+- and Ctrl+Shift+= switch between All, Economy, Combat and Alerts, in that order. Use the minus and equals keys on the main keyboard. You hear the channel name without changing the map position or the units you control."
 msgstr "Ctrl+Shift+- a Ctrl+Shift+= přepínají kanály v pořadí Vše, Hospodářství, Boj a Varování. Použij minus a rovnítko na hlavní klávesnici. Uslyšíš název kanálu, aniž se změní poloha na mapě nebo ovládané jednotky."
 
-#: games/generated/rulebooks/sound_rts.rb:114
+#: games/generated/rulebooks/sound_rts.rb:119
 msgid "Ctrl+Shift+-: Previous event channel."
 msgstr "Ctrl+Shift+-: Předchozí kanál událostí."
 
-#: games/generated/rulebooks/sound_rts.rb:115
+#: games/generated/rulebooks/sound_rts.rb:120
 msgid "Ctrl+Shift+=: Next event channel."
 msgstr "Ctrl+Shift+=: Další kanál událostí."
 
@@ -14505,11 +14533,11 @@ msgstr ""
 msgid "Ctrl+Shift+Comma: select the previous history category."
 msgstr "Ctrl+Shift+čárka: vyberte předchozí kategorii historie."
 
-#: games/generated/rulebooks/sound_rts.rb:111
+#: games/generated/rulebooks/sound_rts.rb:116
 msgid "Ctrl+Shift+D: Change the selected computer's difficulty in Users before the battle; host only."
 msgstr "Ctrl+Shift+D: Před bitvou změňte obtížnost počítače vybraného v seznamu uživatelů; pouze hostitel."
 
-#: games/generated/rulebooks/sound_rts.rb:93
+#: games/generated/rulebooks/sound_rts.rb:97
 msgid "Ctrl+Shift+F3: Toggle audible simulation ticks."
 msgstr "Ctrl+Shift+F3: Zapnout nebo vypnout zvuk kroků simulace."
 
@@ -14524,7 +14552,7 @@ msgstr "Ctrl+Shift+H: otočení pohledu. Příkaz v chatu, například /e2 e4, p
 msgid "Ctrl+Shift+Period: select the next history category."
 msgstr "Ctrl+Shift+tečka: vyberte další kategorii historie."
 
-#: games/generated/rulebooks/sound_rts.rb:63
+#: games/generated/rulebooks/sound_rts.rb:66
 msgid "Ctrl+Shift+S / Ctrl+Alt+S: Select all workers and troops."
 msgstr "Ctrl+Shift+S / Ctrl+Alt+S: Vybrat všechny dělníky i vojsko."
 
@@ -14532,7 +14560,7 @@ msgstr "Ctrl+Shift+S / Ctrl+Alt+S: Vybrat všechny dělníky i vojsko."
 msgid "Ctrl+Shift+S or the table menu now lets you save the available game and chat history to a TXT file without closing the table."
 msgstr "Ctrl+Shift+S nebo menu stolu nyní umožňuje uložit dostupnou historii hry a chatu do souboru TXT bez zavření stolu."
 
-#: games/generated/rulebooks/sound_rts.rb:90
+#: games/generated/rulebooks/sound_rts.rb:93
 msgid "Ctrl+Space: Listen from the selected unit."
 msgstr "Ctrl+Space: Poslouchat z pohledu vybrané jednotky."
 
@@ -14563,7 +14591,7 @@ msgstr "Ctrl+T: zbývající čas na odpověď, i během psaní. Mimo editační
 msgid "Ctrl+Tab / Ctrl+Shift+Tab: Browse useful targets, such as deposits and passages. F4 switches between the map and the table. At the table, Tab moves between fields as usual. F7 opens chat; F11 reads the players’ names without leaving the map."
 msgstr "Ctrl+Tab / Ctrl+Shift+Tab: Procházej užitečné cíle, například naleziště a průchody. F4 přepíná mezi mapou a stolem. U stolu přecházíš tabulátorem mezi poli jako obvykle. F7 otevře chat, F11 přečte jména hráčů, aniž bys opustil mapu."
 
-#: games/generated/rulebooks/sound_rts.rb:46
+#: games/generated/rulebooks/sound_rts.rb:48
 msgid "Ctrl+Tab / Ctrl+Shift+Tab: Browse useful targets."
 msgstr "Ctrl+Tab / Ctrl+Shift+Tab: Procházet užitečné cíle pro dělníky."
 
@@ -14579,7 +14607,7 @@ msgstr "Ctrl+Tab / Ctrl+Shift+Tab: Přejdi z mapy do chatu a dalších polí sto
 msgid "Ctrl+W on a selected table in the widget or join window reads its players and observers without joining it."
 msgstr ""
 
-#: games/generated/rulebooks/sound_rts.rb:48
+#: games/generated/rulebooks/sound_rts.rb:51
 msgid "Ctrl+W: Include buildings without orders."
 msgstr "Ctrl+W: Zahrň i budovy bez příkazů."
 
@@ -14598,15 +14626,19 @@ msgstr "Ctrl+W: upozorněte soupeře, který drží míč; má deset sekund na �
 msgid "Ctrl+X lets the table master change settings for the next game without creating another table. Ctrl+Q ends the current game after confirmation, keeping the room, participants, bots and chat, without declaring a winner."
 msgstr "Ctrl+X umožňuje hostiteli stolu změnit nastavení další hry bez vytváření nového stolu. Ctrl+Q po potvrzení ukončí aktuální hru bez vyhlášení vítěze. Místnost, účastníci, boti i chat zůstanou zachovány."
 
-#: games/generated/rulebooks/sound_rts.rb:110
+#: lib/sound_rts/map_keys.rb:165
+msgid "Ctrl+arrows / Ctrl+Shift+arrows"
+msgstr "Ctrl+šipky / Ctrl+Shift+šipky"
+
+#: games/generated/rulebooks/sound_rts.rb:115
 msgid "Ctrl+arrows / Ctrl+Shift+arrows: Explore across blocked passages without moving units."
-msgstr "Ctrl+arrows / Ctrl+Shift+arrows: Posunout kurzor přes překážky bez pohybu jednotek."
+msgstr "Ctrl+šipky / Ctrl+Shift+šipky: Posunout kurzor přes překážky bez pohybu jednotek."
 
 #: games/generated/rulebooks/sound_rts.rb:56
 msgid "Ctrl+arrows: Move the cursor past blocked passages without moving troops. Add Shift to move five sectors. F3 reads battle time; Ctrl+F3 toggles a minute bell and Ctrl+Shift+F3 toggles simulation ticks."
 msgstr "Ctrl+šipky posunou kurzor přes překážku, ale jednotky se nepohnou. Přidej Shift pro posun o pět sektorů. F3 přečte čas bitvy, Ctrl+F3 přepne minutový signál a Ctrl+Shift+F3 zvuk kroků simulace."
 
-#: games/generated/rulebooks/sound_rts.rb:97
+#: games/generated/rulebooks/sound_rts.rb:102
 msgid "Ctrl: Examine the indicated object or sector."
 msgstr "Ctrl: Popsat zaměřený objekt nebo sektor."
 
@@ -14682,7 +14714,7 @@ msgstr "Rozehraná hra: Sever–Jih %{ns}, Východ–Západ %{ew}."
 msgid "Current identity: %{actor}"
 msgstr "Aktuální účet: %{actor}"
 
-#: lib/sound_rts/map_keys.rb:140 lib/sound_rts/playfield.rb:472
+#: lib/sound_rts/map_keys.rb:143 lib/sound_rts/playfield.rb:479
 msgid "Current objective"
 msgstr "Aktuální cíl"
 
@@ -14850,7 +14882,7 @@ msgstr "D přečte hozené hodnoty, aniž by změnilo výběr. V otevře vaši b
 msgid "D: Increase right spin."
 msgstr "D: Zvýšit pravou rotaci."
 
-#: games/generated/rulebooks/sound_rts.rb:57
+#: games/generated/rulebooks/sound_rts.rb:60
 msgid "D: Select workers in this sector."
 msgstr "D: Vyber dělníky v tomto sektoru."
 
@@ -15053,7 +15085,7 @@ msgctxt "categories"
 msgid "Dance"
 msgstr "Tanec"
 
-#: lib/sound_rts/playfield.rb:888
+#: lib/sound_rts/playfield.rb:912
 msgctxt "Sound RTS map"
 msgid "Dark archer"
 msgstr "Temný lučištník"
@@ -15398,7 +15430,7 @@ msgstr ""
 msgid "Defending: %{player}."
 msgstr "Brání %{player}."
 
-#: lib/sound_rts/playfield.rb:1128
+#: lib/sound_rts/playfield.rb:1153
 msgid "Defensive stance"
 msgstr "Obranný postoj"
 
@@ -15485,11 +15517,11 @@ msgstr ""
 msgid "Deleting tournament draft"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:1162
+#: lib/sound_rts/playfield.rb:1187
 msgid "Deliver and return %{place}"
 msgstr "Dopravit a vrátit se %{place}"
 
-#: lib/sound_rts/playfield.rb:898
+#: lib/sound_rts/playfield.rb:922
 msgctxt "Sound RTS map"
 msgid "Dense forest"
 msgstr "Hustý les"
@@ -15541,7 +15573,7 @@ msgstr "Popis (nepovinný)"
 msgid "Deselect all games"
 msgstr "Zrušit výběr všech her"
 
-#: lib/sound_rts/playfield.rb:864
+#: lib/sound_rts/playfield.rb:888
 msgctxt "Sound RTS map"
 msgid "Destroyer"
 msgstr "Torpédoborec"
@@ -15731,11 +15763,11 @@ msgstr "Přímý zásah je možný."
 msgid "Dirty tricks"
 msgstr "Protiútoky"
 
-#: lib/sound_rts/playfield.rb:1129
+#: lib/sound_rts/playfield.rb:1154
 msgid "Disable automatic gathering"
 msgstr "Vypnout automatickou těžbu"
 
-#: lib/sound_rts/playfield.rb:1130
+#: lib/sound_rts/playfield.rb:1155
 msgid "Disable automatic repair"
 msgstr "Vypnout automatické opravy"
 
@@ -15743,7 +15775,7 @@ msgstr "Vypnout automatické opravy"
 msgid "Disable my availability for automatic matches"
 msgstr "Vypnout mou dostupnost pro automatické zápasy"
 
-#: lib/sound_rts/building_menu.rb:68
+#: lib/sound_rts/building_menu.rb:94
 msgid "Disabled"
 msgstr "Vypnuto"
 
@@ -15817,7 +15849,7 @@ msgctxt "categories"
 msgid "Disease"
 msgstr "Nemoc"
 
-#: lib/sound_rts/playfield.rb:1160
+#: lib/sound_rts/playfield.rb:1185
 msgid "Disembark at the vehicle"
 msgstr "Vysadit u vozidla"
 
@@ -15825,11 +15857,11 @@ msgstr "Vysadit u vozidla"
 msgid "Disembark here"
 msgstr "Vylodit se zde"
 
-#: lib/sound_rts/playfield.rb:1161
+#: lib/sound_rts/playfield.rb:1186
 msgid "Disembark upon arrival %{place}"
 msgstr "Vysadit po příjezdu %{place}"
 
-#: lib/sound_rts/playfield.rb:1161
+#: lib/sound_rts/playfield.rb:1186
 msgid "Dismiss the guard"
 msgstr "Odvolejte stráž"
 
@@ -16112,7 +16144,7 @@ msgstr "Koncept byl uložen na účet."
 msgid "Draft: %{name}; game: %{game}"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:859
+#: lib/sound_rts/playfield.rb:883
 msgctxt "Sound RTS map"
 msgid "Dragon"
 msgstr "Drak"
@@ -16121,7 +16153,7 @@ msgstr "Drak"
 msgid "Dragon battle"
 msgstr "Bitva draků"
 
-#: lib/sound_rts/playfield.rb:876
+#: lib/sound_rts/playfield.rb:900
 msgctxt "Sound RTS map"
 msgid "Dragon nest"
 msgstr "Dračí hnízdo"
@@ -16450,7 +16482,7 @@ msgstr "Během svého tahu v licitaci stiskněte Enter na kartách v ruce, čím
 msgid "During your auction turn, use the bid list and press Enter to bid or pass. After taking the talon, use the Arrow keys and Enter to choose one card for each opponent. Press B only if you want to change the final contract; playing the first card accepts the current contract automatically."
 msgstr "Když jste na řadě v dražbě, použijte seznam nabídek a stiskněte Enter pro nabídnutí částky nebo pasování. Po převzetí talonu vyberte šipkami a klávesou Enter jednu kartu pro každého soupeře. B stiskněte pouze tehdy, chcete-li změnit konečný závazek; zahrání první karty automaticky přijme aktuální závazek."
 
-#: games/generated/rulebooks/sound_rts.rb:50
+#: games/generated/rulebooks/sound_rts.rb:53
 msgid "E / Shift+E: Select one worker."
 msgstr "E / Shift+E: Vyber jednoho dělníka."
 
@@ -16461,7 +16493,7 @@ msgstr "E / Shift+E: Vyber dalšího nebo předchozího dělníka. Alt+E nebo ap
 msgid "E opens a trade form. Choose a player, any number of available properties on either side, and the amounts offered and requested. Enter sends the proposal; the other player accepts with A or rejects with R. Properties in a built-up group and mortgaged properties cannot be traded."
 msgstr ""
 
-#: games/generated/rulebooks/sound_rts.rb:17
+#: games/generated/rulebooks/sound_rts.rb:18
 msgid "E selects a worker; Alt+E finds an idle one. In a sector with a suitable store, idle workers can gather on their own. To choose a deposit, point to it with Tab and press Backspace. Workers can deliver to an ally’s store without giving away the resources. They can also repair damaged buildings and machines."
 msgstr "E vybere dělníka, Alt+E vyhledá nečinného. Je-li v sektoru vhodný sklad, nečinní dělníci sami těží. Chceš-li určit ložisko, vyber ho Tabulátorem a stiskni Backspace. Dělník může náklad odevzdat ve skladu spojence, suroviny ale získáš ty. Dělníci také opravují poškozené budovy a stroje."
 
@@ -16752,7 +16784,7 @@ msgstr ""
 msgid "Earthwork"
 msgstr "Zemní val"
 
-#: games/bridge/presentation.rb:241 lib/sound_rts/field_navigation.rb:269 lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:706
+#: games/bridge/presentation.rb:241 lib/sound_rts/field_navigation.rb:269 lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:727
 msgid "East"
 msgstr "Východ"
 
@@ -16821,7 +16853,7 @@ msgstr "Echolokace: šum."
 msgid "Echolocation: tones."
 msgstr "Echolokace: tóny."
 
-#: lib/sound_rts/playfield.rb:790
+#: lib/sound_rts/playfield.rb:814
 msgctxt "Sound RTS event channel"
 msgid "Economy"
 msgstr "Hospodářství"
@@ -16886,7 +16918,7 @@ msgstr ""
 msgid "Ejectable seat"
 msgstr "Katapult"
 
-#: lib/sound_rts/map_keys.rb:126
+#: lib/sound_rts/map_keys.rb:130 lib/sound_rts/spectator_field.rb:32
 msgid "Elapsed battle time"
 msgstr "Zjistit dobu trvání bitvy"
 
@@ -16932,7 +16964,7 @@ msgstr ""
 msgid "Empty"
 msgstr "Prázdné"
 
-#: lib/sound_rts/playfield.rb:420
+#: lib/sound_rts/playfield.rb:427
 msgid "Empty group."
 msgstr "Skupina je prázdná."
 
@@ -16955,18 +16987,18 @@ msgstr ""
 msgid "Enable additional player counts to play with three, five or six players."
 msgstr "Pro hru ve třech, pěti nebo šesti povolte další počty hráčů."
 
-#: lib/sound_rts/playfield.rb:1129
+#: lib/sound_rts/playfield.rb:1154
 msgid "Enable automatic gathering"
 msgstr "Zapnout automatickou těžbu"
 
-#: lib/sound_rts/playfield.rb:1130
+#: lib/sound_rts/playfield.rb:1155
 msgid "Enable automatic repair"
 msgstr "Zapnout automatické opravy"
 
 msgid "Enable availability when you want to play. Each player must accept the proposed match. Results are recorded automatically."
 msgstr "Až budete chtít hrát, zapněte dostupnost. Každý hráč musí navržený zápas přijmout. Výsledky se zapisují automaticky."
 
-#: lib/sound_rts/building_menu.rb:68
+#: lib/sound_rts/building_menu.rb:94
 msgid "Enabled"
 msgstr "Zapnuto"
 
@@ -16985,7 +17017,7 @@ msgstr ""
 msgid "End"
 msgstr "Konec"
 
-#: lib/sound_rts/playfield.rb:359 lib/sound_rts/playfield.rb:475
+#: lib/sound_rts/playfield.rb:364 lib/sound_rts/playfield.rb:482
 msgid "End battle"
 msgstr "Ukončení bitvy"
 
@@ -17110,11 +17142,11 @@ msgstr "Ukončování partie"
 msgid "Ending the game"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:988
+#: lib/sound_rts/playfield.rb:1012
 msgid "Enemies: %{units}"
 msgstr "Nepřátelé: %{units}"
 
-#: lib/sound_rts/field_navigation.rb:170 lib/sound_rts/field_navigation.rb:195 lib/sound_rts/playfield.rb:496
+#: lib/sound_rts/field_navigation.rb:170 lib/sound_rts/field_navigation.rb:195 lib/sound_rts/playfield.rb:503
 msgid "Enemy"
 msgstr "Nepřítel"
 
@@ -17492,7 +17524,7 @@ msgstr "Zadejte svůj závazek. Povolené hodnoty: %{values}."
 msgid "Enter: %{name}"
 msgstr "Vstoupit dovnitř: %{name}"
 
-#: games/generated/rulebooks/sound_rts.rb:69
+#: games/generated/rulebooks/sound_rts.rb:72
 msgid "Enter: Give the chosen order or take control of the indicated unit."
 msgstr "Enter: Vydat vybraný rozkaz nebo převzít velení označené jednotky."
 
@@ -17712,7 +17744,7 @@ msgstr "Železniční uzel Ernakulam"
 msgid "Errors: %{count} of 5."
 msgstr "Chyby: %{count} z 5."
 
-#: games/generated/rulebooks/sound_rts.rb:91
+#: games/generated/rulebooks/sound_rts.rb:94
 msgid "Esc: Cancel the current order, view or target."
 msgstr "Esc: Zrušit vybraný rozkaz, pohled nebo cíl."
 
@@ -17842,11 +17874,11 @@ msgstr "Sudá"
 msgid "Even and odd"
 msgstr "Sudé a liché"
 
-#: lib/sound_rts/playfield.rb:543
+#: lib/sound_rts/playfield.rb:550
 msgid "Event channels"
 msgstr "Kanály událostí"
 
-#: games/generated/rulebooks/sound_rts.rb:32
+#: games/generated/rulebooks/sound_rts.rb:34
 msgid "Event history"
 msgstr "Historie událostí"
 
@@ -18004,7 +18036,7 @@ msgstr "Všichni překročili 21. Nikdo nezískává body."
 msgid "Everyone who answers correctly receives four feathers from the game. Results are revealed once everyone has answered or time runs out."
 msgstr ""
 
-#: lib/sound_rts/map_keys.rb:138
+#: lib/sound_rts/map_keys.rb:141
 msgid "Examine the indicated object or sector"
 msgstr "Popsat zaměřený objekt nebo sektor"
 
@@ -18064,7 +18096,7 @@ msgstr "Cvičební pomůcka"
 msgid "Exit"
 msgstr "Ukončit"
 
-#: lib/sound_rts/playfield.rb:922
+#: lib/sound_rts/playfield.rb:946
 msgctxt "Sound RTS map"
 msgid "Exorcism"
 msgstr "Vymítání"
@@ -18086,11 +18118,11 @@ msgstr "Expert"
 msgid "Expert, master and legendary continue the scale with less predictable corrections, faster drift near the centre and progressively narrower high-value scoring zones. After a correction, the cursor remains steadier for 0.07 seconds on expert, 0.05 seconds on master and 0.03 seconds on legendary."
 msgstr ""
 
-#: lib/sound_rts/map_keys.rb:162
+#: lib/sound_rts/map_keys.rb:165
 msgid "Explore across blocked passages without moving units"
 msgstr "Posunout kurzor přes překážky bez pohybu jednotek"
 
-#: lib/sound_rts/map_keys.rb:139 lib/sound_rts/playfield.rb:441
+#: lib/sound_rts/map_keys.rb:142 lib/sound_rts/playfield.rb:448
 msgid "Explore inside the sector"
 msgstr "Prozkoumat sektor zblízka"
 
@@ -18154,7 +18186,7 @@ msgstr ""
 msgid "Extra tricks are called overtricks. Without a double each one is worth the same as a contracted trick of that suit. Doubled, each overtrick earns 100, or 200 when vulnerable; redoubled, 200 or 400. Making a doubled contract adds 50 points, and a redoubled one 100."
 msgstr ""
 
-#: games/generated/rulebooks/sound_rts.rb:65
+#: games/generated/rulebooks/sound_rts.rb:68
 msgid "F G H J K L ;: Select all local units of the corresponding type."
 msgstr "F G H J K L ;: Vyber všechny jednotky daného druhu v sektoru."
 
@@ -18166,6 +18198,10 @@ msgstr "F G H J K L ;: Vyber v sektoru celou skupinu příslušného druhu ve st
 msgid "F1 / Shift+F1 / F2: Keyboard help."
 msgstr "F1 / Shift+F1 / F2: Nápověda ke klávesám."
 
+#: games/generated/rulebooks/sound_rts.rb:11
+msgid "F1 opens Power Games keyboard help for the current screen. Ctrl+F1 opens the rules, in-game shortcuts and current table options. In the rules, select a chapter in the contents and press Enter to jump to it; Escape returns to the previous screen. F2 and F3 adjust Power Games volume, and Shift+F2/F3 selects the sound group. F4 remains available for publishing to the Elten feed."
+msgstr "F1 otevře nápovědu Power Games se zkratkami aktuální obrazovky. Ctrl+F1 otevře pravidla, herní zkratky a aktuální nastavení stolu. V obsahu pravidel vyber kapitolu a stiskni Enter, čímž na ni přejdeš; Escape tě vrátí na předchozí obrazovku. F2 a F3 mění hlasitost Power Games, Shift+F2/F3 vybírá skupinu zvuků. F4 zůstává zkratkou pro zveřejnění příspěvku na feedu Eltenu."
+
 #: lib/game_room_changelog.rb:42 lib/game_room_changelog.rb:52
 msgid "F1 opens an arrow-key shortcuts list: current game actions first, room and screen actions next, and general controls last. Enter or Escape closes the list. Native ELTEN help remains unchanged outside Game Room."
 msgstr "F1 otevře seznam klávesových zkratek, který lze procházet šipkami: nejprve akce aktuální hry, pak akce místnosti a obrazovky a nakonec obecné ovládání. Enter nebo Escape seznam zavře. Původní nápověda ELTEN zůstává mimo Game Room beze změny."
@@ -18174,13 +18210,17 @@ msgstr "F1 otevře seznam klávesových zkratek, který lze procházet šipkami:
 msgid "F1 opens field help; F2 or Shift+F1 reads the previous tip. F10 or Ctrl+C opens the map menu. Tapping Shift or Alt stops an alert you are reviewing."
 msgstr "F1 otevře nápovědu k bojišti; F2 nebo Shift+F1 přečte předchozí radu. F10 nebo Ctrl+C otevře nabídku mapy. Samotný Shift nebo Alt přeruší čtení procházeného hlášení."
 
-#: games/generated/rulebooks/sound_rts.rb:95
+#: games/generated/rulebooks/sound_rts.rb:98
 msgid "F10 / Ctrl+C: Open the battle menu."
 msgstr "F10 / Ctrl+C: Otevřít nabídku bojiště."
 
-#: lib/sound_rts/spectator_field.rb:33
+#: lib/sound_rts/spectator_field.rb:35
 msgid "F10: Open the battle menu."
 msgstr "F10: Otevřít nabídku bojiště."
+
+#: games/generated/rulebooks/sound_rts.rb:99
+msgid "F11: Read the names of the players."
+msgstr "F11: Přečíst jména hráčů."
 
 #: lib/game_rules.rb:90
 msgid "F1: open the current field's help list. Arrows browse it; Enter or Escape closes it. Ctrl+F1: open rules, game shortcuts and, at a table, its current settings. During a game the shortcuts list reflects the current game fields; outside a game it is a reference for all phases."
@@ -18238,15 +18278,19 @@ msgstr "F6: Další hlášení."
 msgid "F7 / F11: Open chat or hear the names of the players."
 msgstr "F7 otevře chat. F11 přečte jména hráčů."
 
+#: games/generated/rulebooks/sound_rts.rb:98
+msgid "F7: Open the table chat."
+msgstr "F7: Otevřít chat stolu."
+
 #: games/generated/rulebooks/sound_rts.rb:49
 msgid "F8 / F9: Explore inside the sector, or hear the objective."
 msgstr "F8 / F9: Prozkoumej vnitřek sektoru nebo si připomeň cíl."
 
-#: games/generated/rulebooks/sound_rts.rb:98
+#: games/generated/rulebooks/sound_rts.rb:103
 msgid "F8: Explore inside the sector."
 msgstr "F8: Prozkoumat sektor zblízka."
 
-#: games/generated/rulebooks/sound_rts.rb:99
+#: games/generated/rulebooks/sound_rts.rb:104
 msgid "F9: Current objective."
 msgstr "F9: Aktuální cíl."
 
@@ -18385,7 +18429,7 @@ msgstr "Když někdo dosáhne bodového limitu ve Farkle, dohraje se nyní aktu�
 msgid "Farkle. %{player} lost %{points} points from this turn."
 msgstr "Farkle. Hráč %{player} ztratil %{points} bodů z tohoto tahu."
 
-#: lib/sound_rts/playfield.rb:870
+#: lib/sound_rts/playfield.rb:894
 msgctxt "Sound RTS map"
 msgid "Farm"
 msgstr "Farma"
@@ -18477,11 +18521,11 @@ msgstr "Trojúhelník z patnácti koulí, bez soutěžních pravidel"
 msgid "Fifth set."
 msgstr "Pátý set."
 
-#: lib/sound_rts/playfield.rb:1141
+#: lib/sound_rts/playfield.rb:1166
 msgid "Fight on the way here"
 msgstr "Vyraz sem a cestou útoč"
 
-#: lib/sound_rts/playfield.rb:836
+#: lib/sound_rts/playfield.rb:860
 msgid "Fighting at %{place}: %{count} more unit defeated."
 msgid_plural "Fighting at %{place}: %{count} more units defeated."
 msgstr[0] "Boje na %{place} pokračují: poražena %{count} další jednotka."
@@ -18535,11 +18579,11 @@ msgstr "Konečné skóre po odečtení nepoužitých kamenů: %{scores}."
 msgid "Find a free tile and press Enter to mark it. Then find another free matching tile and press Enter to remove both. The first selection alone removes nothing. A mismatched second tile leaves the first selected. Press Enter again on the first tile, or Escape, to cancel the selection. The game does not list matching pairs for you."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:438
+#: lib/sound_rts/playfield.rb:445
 msgid "Find a sector"
 msgstr "Najít sektor"
 
-#: lib/sound_rts/map_keys.rb:116 lib/sound_rts/playfield.rb:444 lib/sound_rts/playfield.rb:767
+#: lib/sound_rts/map_keys.rb:120 lib/sound_rts/playfield.rb:451 lib/sound_rts/playfield.rb:791
 msgid "Find a unit or building"
 msgstr "Najít jednotku nebo budovu"
 
@@ -18746,7 +18790,7 @@ msgstr "První den turnaje"
 msgid "First, the game gives you one word to type. It then adds another, but reads aloud only the new word."
 msgstr ""
 
-#: lib/sound_rts/keyboard_commands.rb:120
+#: lib/sound_rts/keyboard_commands.rb:123
 msgid "First-person view."
 msgstr "Pohled z první osoby."
 
@@ -19076,11 +19120,11 @@ msgstr ""
 msgid "Follow the called balls and complete your ticket in 30-, 75-, 80- or 90-ball bingo."
 msgstr "Sleduj losované koule a dokonči tiket v bingu s 30, 75, 80 nebo 90 koulemi."
 
-#: lib/sound_rts/map_keys.rb:123 lib/sound_rts/playfield.rb:456
+#: lib/sound_rts/map_keys.rb:127 lib/sound_rts/playfield.rb:463
 msgid "Follow the selected unit"
 msgstr "Sledovat vybranou jednotku"
 
-#: lib/sound_rts/field_navigation.rb:140 lib/sound_rts/keyboard_commands.rb:120
+#: lib/sound_rts/field_navigation.rb:140 lib/sound_rts/keyboard_commands.rb:123
 msgid "Following %{unit}."
 msgstr "Sleduješ: %{unit}."
 
@@ -19224,12 +19268,12 @@ msgstr ""
 msgid "Forbidden Tomes"
 msgstr "Zakázané knihy"
 
-#: lib/sound_rts/playfield.rb:905
+#: lib/sound_rts/playfield.rb:929
 msgctxt "Sound RTS map"
 msgid "Ford"
 msgstr "Brod"
 
-#: lib/sound_rts/playfield.rb:901
+#: lib/sound_rts/playfield.rb:925
 msgctxt "Sound RTS map"
 msgid "Forest"
 msgstr "Les"
@@ -19258,17 +19302,21 @@ msgstr ""
 msgid "Forfeits use technical small-point scores based on the game's target and variant. A participant losing by forfeit receives zero tournament points, including when several participants share last place."
 msgstr "Při kontumaci se malé body odvozují od cílového skóre a varianty hry. Účastník, který prohraje kontumačně, dostane nula turnajových bodů, i když poslední místo sdílí více účastníků."
 
-#: lib/sound_rts/playfield.rb:873
+#: lib/sound_rts/playfield.rb:897
 msgctxt "Sound RTS map"
 msgid "Forge"
 msgstr "Kovárna"
 
-#: lib/sound_rts/playfield.rb:887
+#: lib/sound_rts/fortification_menu.rb:17 lib/sound_rts/fortification_menu.rb:56
+msgid "Fortifications"
+msgstr "Opevnění"
+
+#: lib/sound_rts/playfield.rb:911
 msgctxt "Sound RTS map"
 msgid "Fortified gate"
 msgstr "Zpevněná brána"
 
-#: lib/sound_rts/playfield.rb:886
+#: lib/sound_rts/playfield.rb:910
 msgctxt "Sound RTS map"
 msgid "Fortified wall"
 msgstr "Zpevněná hradba"
@@ -19423,7 +19471,7 @@ msgstr ""
 msgid "Free ball available."
 msgstr "Volná koule je dostupná."
 
-#: lib/sound_rts/field_navigation.rb:187 lib/sound_rts/playfield.rb:502
+#: lib/sound_rts/field_navigation.rb:187 lib/sound_rts/playfield.rb:509
 msgid "Free building plots: %{count}."
 msgstr "Volné stavební pozemky: %{count}."
 
@@ -19471,7 +19519,7 @@ msgstr "Francouzský tarot teď mohou hrát tři až šest hráčů. Můžete si
 msgid "French: single zero and la partage"
 msgstr "Francouzské: jedna nula a la partage"
 
-#: lib/sound_rts/field_navigation.rb:170 lib/sound_rts/field_navigation.rb:195 lib/sound_rts/playfield.rb:496
+#: lib/sound_rts/field_navigation.rb:170 lib/sound_rts/field_navigation.rb:195 lib/sound_rts/playfield.rb:503
 msgid "Friendly"
 msgstr "Spojenci"
 
@@ -19495,6 +19543,10 @@ msgid "From strongest to weakest: five of a kind, four of a kind, full house, st
 msgstr "Od nejsilnější: pět stejných, čtveřice, full house, postupka, trojice, dva páry, pár a nejvyšší kostka. Postupka je 1–5 nebo 2–6, z nichž vyhrává 2–6. U stejné kombinace porovnej nejprve hodnoty, které ji tvoří, potom zbývající kostky."
 
 msgid "From the base to the finish"
+msgstr ""
+
+#: games/generated/rulebooks/sound_rts.rb:30
+msgid "From the battle map, F7 takes you to the table chat. Press Alt+M to return to the map."
 msgstr ""
 
 #: games/generated/rulebooks/poker.rb:23
@@ -19544,7 +19596,7 @@ msgstr ""
 msgid "Full house needs three equal dice and two of another value. It gives the larger of 25 and the sum of all dice. Thus 6, 6, 6, 4, 4 gives 26, while a lower full house still gives 25. Five equal dice are Yahtzee and give 50 in that row; they are not an ordinary full house."
 msgstr ""
 
-#: lib/sound_rts/practice_view.rb:36 lib/sound_rts/spectator_field.rb:42
+#: lib/sound_rts/practice_view.rb:36 lib/sound_rts/spectator_field.rb:44
 msgid "Full map"
 msgstr "Celá mapa"
 
@@ -19873,7 +19925,7 @@ msgstr "Nádraží v Konstanci"
 msgid "Gara de Nord"
 msgstr "Severní nádraží"
 
-#: lib/sound_rts/playfield.rb:1167
+#: lib/sound_rts/playfield.rb:1192
 msgid "Garrison %{name}"
 msgstr "Obsaďte %{name}"
 
@@ -19881,20 +19933,20 @@ msgstr "Obsaďte %{name}"
 msgid "Gas"
 msgstr "Palivo"
 
-#: lib/sound_rts/playfield.rb:885
+#: lib/sound_rts/playfield.rb:909
 msgctxt "Sound RTS map"
 msgid "Gate"
 msgstr "Brána"
 
-#: lib/sound_rts/playfield.rb:1144 lib/sound_rts/playfield.rb:1156
+#: lib/sound_rts/playfield.rb:1169 lib/sound_rts/playfield.rb:1181
 msgid "Gather timber"
 msgstr "Těžit dřevo"
 
-#: lib/sound_rts/playfield.rb:743
+#: lib/sound_rts/playfield.rb:767
 msgid "Gathering resources"
 msgstr "Sbírá suroviny"
 
-#: lib/sound_rts/playfield.rb:743
+#: lib/sound_rts/playfield.rb:767
 msgid "Gathering timber"
 msgstr "Těží dřevo"
 
@@ -19933,7 +19985,7 @@ msgstr ""
 msgid "Getting to know the pieces"
 msgstr ""
 
-#: lib/sound_rts/map_keys.rb:104
+#: lib/sound_rts/map_keys.rb:108
 msgid "Give a priority order now or add it to the queue"
 msgstr "Vydej přednostní příkaz nebo ho zařaď do fronty"
 
@@ -19944,7 +19996,7 @@ msgstr ""
 msgid "Give everyone the same chance before deciding the winner"
 msgstr ""
 
-#: lib/sound_rts/map_keys.rb:108
+#: lib/sound_rts/map_keys.rb:112
 msgid "Give or queue the default order with priority"
 msgstr "Vydej výchozí příkaz s předností nebo ho zařaď do fronty"
 
@@ -19952,7 +20004,7 @@ msgstr "Vydej výchozí příkaz s předností nebo ho zařaď do fronty"
 msgid "Give the chosen order or open the order list"
 msgstr "Vydej vybraný příkaz nebo otevři seznam příkazů"
 
-#: lib/sound_rts/map_keys.rb:101
+#: lib/sound_rts/map_keys.rb:105
 msgid "Give the chosen order or take control of the indicated unit"
 msgstr "Vydat vybraný rozkaz nebo převzít velení označené jednotky"
 
@@ -20005,11 +20057,11 @@ msgstr ""
 msgid "Going around the board"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:753
+#: lib/sound_rts/playfield.rb:777
 msgid "Going to cast: %{spell}, %{place}."
 msgstr "Jde seslat kouzlo: %{spell}, %{place}."
 
-#: lib/sound_rts/map_keys.rb:118 lib/sound_rts/playfield.rb:991 lib/sound_rts/spectator_field.rb:68
+#: lib/sound_rts/map_keys.rb:122 lib/sound_rts/playfield.rb:1015 lib/sound_rts/spectator_field.rb:70
 msgid "Gold"
 msgstr "Zlato"
 
@@ -20021,7 +20073,7 @@ msgstr "Zlato %{count}"
 msgid "Gold %{value}"
 msgstr "Zlato %{value}"
 
-#: lib/sound_rts/field_navigation.rb:175 lib/sound_rts/field_navigation.rb:183 lib/sound_rts/playfield.rb:499 lib/sound_rts/spectator_field.rb:89
+#: lib/sound_rts/field_navigation.rb:175 lib/sound_rts/field_navigation.rb:183 lib/sound_rts/playfield.rb:506 lib/sound_rts/spectator_field.rb:91
 msgid "Gold deposit: %{count}."
 msgstr "Zásoba zlata: %{count}."
 
@@ -20029,7 +20081,7 @@ msgstr "Zásoba zlata: %{count}."
 msgid "Gold rush"
 msgstr "Zlatá horečka"
 
-#: lib/sound_rts/playfield.rb:341
+#: lib/sound_rts/playfield.rb:346
 msgid "Gold: %{count}."
 msgstr "Zlato: %{count}."
 
@@ -20037,7 +20089,7 @@ msgstr "Zlato: %{count}."
 msgid "Gold: %{gold}. Timber: %{wood}."
 msgstr "Zlato: %{gold}. Dřevo: %{wood}."
 
-#: lib/sound_rts/playfield.rb:398
+#: lib/sound_rts/playfield.rb:405
 msgid "Gold: %{gold}. Timber: %{wood}. Housing: %{used} of %{total}."
 msgstr "Zlato: %{gold}. Dřevo: %{wood}. Obsazená místa: %{used} z %{total}."
 
@@ -20057,7 +20109,7 @@ msgstr "Šťastné dobrání"
 msgid "Good!"
 msgstr "Dobře!"
 
-#: lib/sound_rts/playfield.rb:894
+#: lib/sound_rts/playfield.rb:918
 msgctxt "Sound RTS map"
 msgid "Great hall"
 msgstr "Velká síň"
@@ -20082,7 +20134,7 @@ msgstr ""
 msgid "Group %{number}"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:421
+#: lib/sound_rts/playfield.rb:428
 msgid "Group %{number} saved."
 msgstr "Skupina %{number} uložena."
 
@@ -20090,7 +20142,7 @@ msgstr "Skupina %{number} uložena."
 msgid "Group and knockout planning is not available yet."
 msgstr ""
 
-#: lib/sound_rts/building_menu.rb:68 lib/sound_rts/playfield.rb:473
+#: lib/sound_rts/building_menu.rb:94 lib/sound_rts/playfield.rb:480
 msgid "Group building orders"
 msgstr "Seskupit stavební rozkazy"
 
@@ -20102,7 +20154,7 @@ msgstr ""
 msgid "Group matches in progress"
 msgstr ""
 
-#: lib/sound_rts/map_keys.rb:153
+#: lib/sound_rts/map_keys.rb:156
 msgid "Group matching units here: all, half, a third, a quarter or a fifth"
 msgstr "Vyber odpovídající jednotky v sektoru: všechny, polovinu, třetinu, čtvrtinu nebo pětinu"
 
@@ -20122,11 +20174,11 @@ msgstr "Skupinová fáze"
 msgid "Group stage: %{state}"
 msgstr ""
 
-#: lib/sound_rts/map_keys.rb:154
+#: lib/sound_rts/map_keys.rb:157
 msgid "Group that share across the map"
 msgstr "Vyber stejný podíl jednotek z celé mapy"
 
-#: lib/sound_rts/playfield.rb:463 lib/sound_rts/playfield.rb:710
+#: lib/sound_rts/playfield.rb:470 lib/sound_rts/playfield.rb:731
 msgid "Groups"
 msgstr "Skupiny"
 
@@ -20166,7 +20218,7 @@ msgstr "Obrana"
 msgid "Guard against the kitty"
 msgstr "Obrana proti talonu"
 
-#: lib/sound_rts/playfield.rb:881
+#: lib/sound_rts/playfield.rb:905
 msgctxt "Sound RTS map"
 msgid "Guard tower"
 msgstr "Strážní věž"
@@ -20222,7 +20274,7 @@ msgstr "Veďte nestabilní zvukový zaměřovač a hoďte třemi šipkami co nej
 msgid "Guided missile"
 msgstr "Naváděná střela"
 
-#: lib/sound_rts/playfield.rb:858
+#: lib/sound_rts/playfield.rb:882
 msgctxt "Sound RTS map"
 msgid "Gunship"
 msgstr "Bojová vzducholoď"
@@ -20389,11 +20441,11 @@ msgstr "Zjisti zdraví vybraných jednotek"
 msgid "Health, mana, passengers and upgrade progress"
 msgstr "Zdraví, mana, cestující a průběh vylepšování"
 
-#: lib/sound_rts/map_keys.rb:114
+#: lib/sound_rts/map_keys.rb:118
 msgid "Health, mana, passengers, research and upgrade progress"
 msgstr "Zdraví, mana, cestující, postup výzkumu a vylepšování"
 
-#: lib/sound_rts/fleet_presentation.rb:103 lib/sound_rts/playfield.rb:1064
+#: lib/sound_rts/fleet_presentation.rb:103 lib/sound_rts/playfield.rb:1088
 msgid "Health: %{current} of %{maximum}."
 msgstr "Zdraví: %{current} z %{maximum}."
 
@@ -20426,7 +20478,7 @@ msgstr ""
 msgid "Helix"
 msgstr "Lodní šroub"
 
-#: lib/sound_rts/playfield.rb:1148
+#: lib/sound_rts/playfield.rb:1173
 msgid "Help build: %{name}"
 msgstr "Pomoci se stavbou: %{name}"
 
@@ -20457,7 +20509,7 @@ msgstr "Vodní elektrárna Đerdap"
 msgid "High card"
 msgstr "Vysoká karta"
 
-#: lib/sound_rts/playfield.rb:967 lib/sound_rts/playfield.rb:987 lib/sound_rts/spectator_field.rb:58
+#: lib/sound_rts/playfield.rb:1011 lib/sound_rts/playfield.rb:991 lib/sound_rts/spectator_field.rb:60
 msgid "High ground"
 msgstr "Vyvýšené místo"
 
@@ -20516,7 +20568,7 @@ msgstr "Koníček"
 msgid "Hold Ctrl with R T Y U I O P or F G H J K L ; to select that troop type across the map. Ctrl+S selects the whole army. Shift+S or Alt+S selects everyone in this sector; add Ctrl for the whole map."
 msgstr "Podrž Ctrl a stiskni R T Y U I O P nebo F G H J K L a středník pro výběr všech jednotek daného druhu na mapě. Ctrl+S vybere celé vojsko. Shift+S nebo Alt+S vybere vojsko i dělníky v sektoru; přidej Ctrl pro celou mapu."
 
-#: lib/sound_rts/playfield.rb:1138
+#: lib/sound_rts/playfield.rb:1163
 msgid "Hold position"
 msgstr "Držet pozici"
 
@@ -20532,7 +20584,7 @@ msgstr "Ubraň předsunutou základnu a potom poraz útočníky."
 msgid "Hold'em uses blinds: forced bets made before seeing the hand develop. The small blind defaults to 5 and the big blind to 10. Both must be positive, and the big blind cannot be smaller. Five-card draw normally uses an ante of 5 from everyone instead. Its amount must be positive and no greater than the starting stack. Use blinds in five-card draw replaces that ante with blinds. Even with ante, the base big-blind value supplies the minimum betting unit."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:747
+#: lib/sound_rts/playfield.rb:771
 msgid "Holding position"
 msgstr "Drží pozici"
 
@@ -20540,7 +20592,7 @@ msgstr "Drží pozici"
 msgid "Holy Books"
 msgstr "Posvátné knihy"
 
-#: games/generated/rulebooks/sound_rts.rb:88
+#: games/generated/rulebooks/sound_rts.rb:91
 msgid "Home / End / Num+ / Num−: Adjust battlefield sound volume."
 msgstr "Home / End / Num+ / Num−: Změnit hlasitost bojiště."
 
@@ -20656,7 +20708,7 @@ msgstr "Honéry"
 msgid "Honours are also scored above the line, whoever holds them, even a defender. Four of the five top trumps (ace, king, queen, jack, ten) in one hand earn 100 and all five earn 150. In no trump, all four aces in one hand earn 150. The table settings can turn honours off."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:914
+#: lib/sound_rts/playfield.rb:938
 msgctxt "Sound RTS map"
 msgid "Horseshoes"
 msgstr "Podkovy"
@@ -20672,7 +20724,7 @@ msgstr "Hodina"
 msgid "Houses, hotels and selling evenly"
 msgstr ""
 
-#: lib/sound_rts/map_keys.rb:118
+#: lib/sound_rts/map_keys.rb:122
 msgid "Housing"
 msgstr "Bydlení"
 
@@ -20684,7 +20736,7 @@ msgstr "Místa %{count}"
 msgid "Housing needed: %{count}."
 msgstr "Potřeba míst: %{count}."
 
-#: lib/sound_rts/playfield.rb:343
+#: lib/sound_rts/playfield.rb:348
 msgid "Housing: %{used} of %{total}."
 msgstr "Obsazená místa: %{used} z %{total}."
 
@@ -20849,7 +20901,7 @@ msgstr "Totožné karty – shodné karty mohou tvořit kombinaci"
 msgid "Identities, off by default, also permits three or four identical cards: the same rank and suit from different decks. This is different from an ordinary set, whose suits must differ. An identity combination gains an extra 10 points per card when scoring melds; the elimination mode still does not award points for melds."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:1069 lib/sound_rts/playfield.rb:740
+#: lib/sound_rts/playfield.rb:1093 lib/sound_rts/playfield.rb:764
 msgid "Idle"
 msgstr "Bez práce"
 
@@ -21545,6 +21597,10 @@ msgstr "V běžné bitvě prohráváš, když přijdeš o poslední budovu osady
 msgid "In a straight-rail corner, after both object balls enter, you may make one cannon without either leaving. On the following cannon at least one must leave that triangle; it may return during the same stroke. A ball on the boundary is treated against the player. The programme follows the whole movement, not only where the balls stop."
 msgstr ""
 
+#: games/generated/rulebooks/sound_rts.rb:31
+msgid "In a team skirmish the host can set unequal sides, for example two against one. After the battle, review each army’s losses and production. To save a replay, switch to the table with Alt+M and press Ctrl+Shift+S. In a solo campaign you can also save a mission to resume it later. F9 repeats the objective; victory unlocks the next mission."
+msgstr "V týmové bitvě může hostitel sestavit různě velké týmy, třeba dva proti jednomu. Po bitvě si můžeš prohlédnout ztráty i výrobu každé armády. Chceš-li uložit záznam, přepni klávesou Alt+M ke stolu a stiskni Ctrl+Shift+S. V kampani lze uložit i rozehranou misi. F9 připomene cíl; vítězstvím se odemkne další mise."
+
 #: games/generated/rulebooks/sound_rts.rb:29
 msgid "In a team skirmish the host can set unequal sides, for example two against one. After the battle, review each army’s losses and production. To save a replay, switch to the table with F4 and press Ctrl+Shift+S. In a solo campaign you can also save a mission to resume it later. F9 repeats the objective; victory unlocks the next mission."
 msgstr "V týmové bitvě může hostitel sestavit různě velké týmy, třeba dva proti jednomu. Po bitvě si můžeš prohlédnout ztráty i výrobu každé armády. Chceš-li uložit záznam, přepni klávesou F4 ke stolu a stiskni Ctrl+Shift+S. V kampani lze uložit i rozehranou misi. F9 připomene cíl; vítězstvím se odemkne další mise."
@@ -21820,7 +21876,7 @@ msgstr ""
 msgid "Incendiary arrows"
 msgstr "Zápalné šípy"
 
-#: lib/sound_rts/map_keys.rb:172
+#: lib/sound_rts/map_keys.rb:175
 msgid "Include buildings without orders"
 msgstr "Zahrň i budovy bez příkazů"
 
@@ -21932,7 +21988,7 @@ msgstr "Individuální sport"
 msgid "Indonesian board"
 msgstr "Indonéská hrací deska"
 
-#: lib/sound_rts/playfield.rb:853
+#: lib/sound_rts/playfield.rb:877
 msgctxt "Sound RTS map"
 msgid "Infantry"
 msgstr "Pěšák"
@@ -21966,11 +22022,11 @@ msgstr "Hmyz"
 msgid "Inspect the board"
 msgstr "Prohlédnout desku"
 
-#: lib/sound_rts/playfield.rb:457
+#: lib/sound_rts/playfield.rb:464
 msgid "Inspect the selection"
 msgstr "Popsat výběr"
 
-#: lib/sound_rts/map_keys.rb:115 lib/sound_rts/playfield.rb:434 lib/sound_rts/spectator_field.rb:37
+#: lib/sound_rts/map_keys.rb:119 lib/sound_rts/playfield.rb:441 lib/sound_rts/spectator_field.rb:39
 msgid "Inspect this sector"
 msgstr "Prozkoumat tento sektor"
 
@@ -22370,7 +22426,7 @@ msgstr "Kalah (rozsévání do vlastního zásobníku a další tah při zakonč
 msgid "Kalah: use your store and earn another move"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:868
+#: lib/sound_rts/playfield.rb:892
 msgctxt "Sound RTS map"
 msgid "Keep"
 msgstr "Pevnost"
@@ -22414,7 +22470,7 @@ msgstr "Ponechat si"
 msgid "Keep going until you make a mistake or go five seconds without a key press while answering. Everyone finishes their own attempt. Your longest complete tune is your score; the winner takes one feather from each opponent for every note of advantage."
 msgstr ""
 
-#: lib/sound_rts/map_keys.rb:155
+#: lib/sound_rts/map_keys.rb:158
 msgid "Keep one unit from the selection"
 msgstr "Ponech vybranou jedinou jednotku"
 
@@ -22437,7 +22493,7 @@ msgstr "Zachovat tento koncept?"
 msgid "Keep this hand: %{hand}"
 msgstr "Ponechat kombinaci: %{hand}"
 
-#: lib/sound_rts/playfield.rb:1154
+#: lib/sound_rts/playfield.rb:1179
 msgid "Keep training: %{name}"
 msgstr "Nepřetržitý výcvik: %{name}"
 
@@ -22494,7 +22550,7 @@ msgstr "Nápověda ke klávesnici v pravidlech uvádí každou zkratku herního 
 msgid "Keyboard reference"
 msgstr ""
 
-#: games/generated/rulebooks/billiards.rb:113 games/generated/rulebooks/bouillabaisse.rb:28 games/generated/rulebooks/bridge.rb:72 games/generated/rulebooks/dice_poker.rb:21 games/generated/rulebooks/mania_pisania.rb:119 games/generated/rulebooks/scopa.rb:33 games/generated/rulebooks/sound_rts.rb:42 lib/game_room_ui.rb:400
+#: games/generated/rulebooks/billiards.rb:113 games/generated/rulebooks/bouillabaisse.rb:28 games/generated/rulebooks/bridge.rb:72 games/generated/rulebooks/dice_poker.rb:21 games/generated/rulebooks/mania_pisania.rb:119 games/generated/rulebooks/scopa.rb:33 games/generated/rulebooks/sound_rts.rb:44 lib/game_room_ui.rb:400
 msgid "Keyboard shortcuts"
 msgstr "Klávesové zkratky"
 
@@ -22596,7 +22652,7 @@ msgstr ""
 msgid "Knockout seeding"
 msgstr ""
 
-#: lib/sound_rts/map_keys.rb:144
+#: lib/sound_rts/map_keys.rb:147
 msgid "Known deposits"
 msgstr "Známá naleziště"
 
@@ -22733,7 +22789,7 @@ msgstr "L: vaše knihovna. Ctrl+L: procházení knihovny podle kategorií. C: Sk
 msgid "Lack of access to server tables no longer blocks the entire Settings window. Settings that do not need that access remain available."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:907
+#: lib/sound_rts/playfield.rb:931
 msgctxt "Sound RTS map"
 msgid "Lake"
 msgstr "Jezero"
@@ -22743,7 +22799,7 @@ msgctxt "categories"
 msgid "Lake, sea or ocean"
 msgstr "Jezero, moře nebo oceán"
 
-#: lib/sound_rts/playfield.rb:513
+#: lib/sound_rts/playfield.rb:520
 msgid "Land exits: %{places}."
 msgstr "Pozemní průchody: %{places}."
 
@@ -22829,7 +22885,7 @@ msgstr ""
 msgid "Last game history"
 msgstr "Historie poslední hry"
 
-#: lib/sound_rts/playfield.rb:970
+#: lib/sound_rts/playfield.rb:994
 msgid "Last known enemies: %{units}"
 msgstr "Naposledy spatření nepřátelé: %{units}"
 
@@ -22848,7 +22904,7 @@ msgstr "Poslední hod: %{dice}"
 msgid "Last roll: %{dice}."
 msgstr "Poslední hod: %{dice}."
 
-#: lib/sound_rts/playfield.rb:966
+#: lib/sound_rts/playfield.rb:990
 msgid "Last seen: %{terrain}"
 msgstr "Poslední známý terén: %{terrain}"
 
@@ -22868,7 +22924,7 @@ msgstr "Poslední den turnaje"
 msgid "Last update"
 msgstr "Poslední aktualizace"
 
-#: lib/sound_rts/playfield.rb:1075
+#: lib/sound_rts/playfield.rb:1099
 msgid "Last waypoint: %{place}."
 msgstr "Poslední bod trasy: %{place}."
 
@@ -22975,7 +23031,7 @@ msgstr "Polož ji na své pole. Kachna, která na něj příště vstoupí, bude
 msgid "Leave it on your square. When a duck lands there, everyone draws a card."
 msgstr "Polož ji na své pole. Až na něj vstoupí kachna, každý hráč si dobere kartu."
 
-#: lib/sound_rts/campaign_screen.rb:65 lib/sound_rts/campaign_screen.rb:79
+#: lib/sound_rts/campaign_screen.rb:65 lib/sound_rts/campaign_screen.rb:80
 msgid "Leave mission"
 msgstr "Opustit misi"
 
@@ -22999,7 +23055,7 @@ msgstr "Opustit misi? Příště ji začneš od začátku."
 msgid "Leave tournament"
 msgstr "Odhlásit se z turnaje"
 
-#: lib/sound_rts/campaign_screen.rb:79
+#: lib/sound_rts/campaign_screen.rb:80
 msgid "Leave without saving"
 msgstr "Odejít bez uložení"
 
@@ -23201,7 +23257,7 @@ msgstr "Podle zvuku určete, kde je kachna, a stiskněte odpovídající čísli
 msgid "Listen for the quack and press its position on keys 1 to 9. Key 1 is far left, 5 is the centre and 9 is far right."
 msgstr ""
 
-#: lib/sound_rts/map_keys.rb:124
+#: lib/sound_rts/map_keys.rb:128
 msgid "Listen from the selected unit"
 msgstr "Poslouchat z pohledu vybrané jednotky"
 
@@ -23512,7 +23568,7 @@ msgstr "Místní texty a průběh"
 msgid "Local tournament tests"
 msgstr ""
 
-#: lib/sound_rts/map_keys.rb:113
+#: lib/sound_rts/map_keys.rb:117
 msgid "Locate and inspect the selection"
 msgstr "Najdi a popiš vybrané jednotky"
 
@@ -23534,7 +23590,7 @@ msgstr "Dlouhé partie i stoly s živým chatem se obnovují rychleji. V Pikách
 msgid "LongGammon"
 msgstr "LongGammon"
 
-#: lib/sound_rts/playfield.rb:913
+#: lib/sound_rts/playfield.rb:937
 msgctxt "Sound RTS map"
 msgid "Longbows"
 msgstr "Dlouhé luky"
@@ -23562,7 +23618,7 @@ msgstr "Prohrává kontumačně"
 msgid "Loss for %{player}: %{amount}."
 msgstr "Ztráta hráče %{player}: %{amount}."
 
-#: lib/sound_rts/playfield.rb:842
+#: lib/sound_rts/playfield.rb:866
 msgid "Losses %{place}, %{units}."
 msgstr "Ztráty %{place}, %{units}."
 
@@ -23615,7 +23671,7 @@ msgctxt "drawn letter cue"
 msgid "M as in more"
 msgstr "M jako možná"
 
-#: games/generated/rulebooks/sound_rts.rb:86
+#: games/generated/rulebooks/sound_rts.rb:89
 msgid "M: Move here."
 msgstr "M: Přejít sem."
 
@@ -23761,12 +23817,12 @@ msgstr ""
 msgid "Made Bridge announcements shorter, clarified bidding and improved navigation between your hand and dummy. Trump cards now use the same sound as in Spades."
 msgstr "Zkrácena hlášení v bridži, zpřesněna dražba a usnadněno přecházení mezi vlastními kartami a kartami tichého hráče. Trumfy nyní doprovází stejný zvuk jako ve hře Piky."
 
-#: lib/sound_rts/playfield.rb:860
+#: lib/sound_rts/playfield.rb:884
 msgctxt "Sound RTS map"
 msgid "Mage"
 msgstr "Mág"
 
-#: lib/sound_rts/playfield.rb:877
+#: lib/sound_rts/playfield.rb:901
 msgctxt "Sound RTS map"
 msgid "Mage tower"
 msgstr "Věž mágů"
@@ -23799,7 +23855,7 @@ msgstr "Varianta mahjongu"
 msgid "Mahjong: aim of the game"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:911
+#: lib/sound_rts/playfield.rb:935
 msgctxt "Sound RTS map"
 msgid "Mail armour"
 msgstr "Kroužková zbroj"
@@ -23928,11 +23984,11 @@ msgctxt "categories"
 msgid "Mammal"
 msgstr "Savec"
 
-#: lib/sound_rts/playfield.rb:1164
+#: lib/sound_rts/playfield.rb:1189
 msgid "Man the post %{name}"
 msgstr "Obsadit stanoviště %{name}"
 
-#: lib/sound_rts/playfield.rb:1163
+#: lib/sound_rts/playfield.rb:1188
 msgid "Man the posts"
 msgstr "Obsaďte stanoviště"
 
@@ -24010,7 +24066,7 @@ msgstr "Velké poděkování uživatelům guliwer, paulinux, postukujący a ture
 msgid "Many thanks to guliwer, postukujący and turekcom for the new games and improvements!"
 msgstr "Za nové hry a vylepšení děkujeme přispěvatelům guliwer, postukujący a turekcom!"
 
-#: lib/sound_rts/playfield.rb:477 lib/sound_rts/practice_view.rb:37
+#: lib/sound_rts/playfield.rb:484 lib/sound_rts/practice_view.rb:37
 msgid "Map view"
 msgstr "Zobrazení mapy"
 
@@ -24018,7 +24074,7 @@ msgstr "Zobrazení mapy"
 msgid "Map view: %{name}"
 msgstr "Zobrazení mapy: %{name}"
 
-#: games/generated/rulebooks/sound_rts.rb:26
+#: games/generated/rulebooks/sound_rts.rb:27
 msgid "Maps, teams and missions"
 msgstr "Mapy, týmy a kampaň"
 
@@ -24062,7 +24118,7 @@ msgstr "Označování čísel"
 msgid "Marking the current bingo call."
 msgstr "Označování aktuální koule binga."
 
-#: lib/sound_rts/playfield.rb:906
+#: lib/sound_rts/playfield.rb:930
 msgctxt "Sound RTS map"
 msgid "Marsh"
 msgstr "Mokřad"
@@ -24322,12 +24378,12 @@ msgstr "Maximální počet hodů za tah"
 msgid "Maximum tournament participants"
 msgstr "Nejvyšší počet účastníků turnaje"
 
-#: lib/sound_rts/playfield.rb:897
+#: lib/sound_rts/playfield.rb:921
 msgctxt "Sound RTS map"
 msgid "Meadow"
 msgstr "Louka"
 
-#: lib/sound_rts/playfield.rb:960
+#: lib/sound_rts/playfield.rb:984
 msgctxt "Sound RTS terrain"
 msgid "Meadows"
 msgstr "Louky"
@@ -24365,7 +24421,7 @@ msgstr "Kombinace %{number}: %{cards}"
 msgid "Melds on the table"
 msgstr "Kombinace na stole"
 
-#: lib/sound_rts/playfield.rb:812
+#: lib/sound_rts/playfield.rb:836
 msgid "Melee at %{place}"
 msgstr "Boj zblízka v %{place}"
 
@@ -24468,7 +24524,7 @@ msgstr "Mikrofon zapnut"
 msgid "Mileage and victory bonuses"
 msgstr "Ujetá vzdálenost a bonusy za vítězství"
 
-#: lib/sound_rts/playfield.rb:872
+#: lib/sound_rts/playfield.rb:896
 msgctxt "Sound RTS map"
 msgid "Mill"
 msgstr "Mlýn"
@@ -24477,7 +24533,7 @@ msgstr "Mlýn"
 msgid "Mine"
 msgstr "Mina"
 
-#: lib/sound_rts/playfield.rb:1144 lib/sound_rts/playfield.rb:1156
+#: lib/sound_rts/playfield.rb:1169 lib/sound_rts/playfield.rb:1181
 msgid "Mine gold"
 msgstr "Těžit zlato"
 
@@ -24489,7 +24545,7 @@ msgstr "Minimální počet bodů za tah potřebný k uložení"
 msgid "Minimum score to enter the game"
 msgstr "Minimální počet bodů pro vstup do hry"
 
-#: lib/sound_rts/playfield.rb:743
+#: lib/sound_rts/playfield.rb:767
 msgid "Mining gold"
 msgstr "Těží zlato"
 
@@ -24497,11 +24553,11 @@ msgstr "Těží zlato"
 msgid "Minute"
 msgstr "Minuta"
 
-#: lib/sound_rts/keyboard_commands.rb:126
+#: lib/sound_rts/keyboard_commands.rb:129
 msgid "Minute bell off."
 msgstr "Minutový signál vypnut."
 
-#: lib/sound_rts/keyboard_commands.rb:126
+#: lib/sound_rts/keyboard_commands.rb:129
 msgid "Minute bell on."
 msgstr "Minutový signál zapnut."
 
@@ -24542,11 +24598,11 @@ msgstr "Chybějící překlady se nahrazují jinými známými jazyky a nakonec 
 msgid "Mission complete."
 msgstr "Mise splněna."
 
-#: lib/sound_rts/campaign_screen.rb:125
+#: lib/sound_rts/campaign_screen.rb:126
 msgid "Mission complete. Campaign progress could not be saved."
 msgstr "Mise splněna. Postup v kampani se nepodařilo uložit."
 
-#: lib/sound_rts/campaign_screen.rb:126
+#: lib/sound_rts/campaign_screen.rb:127
 msgid "Mission lost."
 msgstr "Mise se nezdařila."
 
@@ -24682,7 +24738,7 @@ msgstr ""
 msgid "Mountain"
 msgstr "Hora"
 
-#: lib/sound_rts/playfield.rb:902
+#: lib/sound_rts/playfield.rb:926
 msgctxt "Sound RTS map"
 msgid "Mountain"
 msgstr "Hora"
@@ -24746,7 +24802,7 @@ msgstr[2] "Posuňte se vpřed o %{count} políček."
 msgid "Move forward or back by a random distance from %{first} to %{last} squares."
 msgstr "Posuňte se vpřed nebo zpět o náhodný počet políček od %{first} do %{last}."
 
-#: lib/sound_rts/map_keys.rb:119 lib/sound_rts/playfield.rb:1124
+#: lib/sound_rts/map_keys.rb:123 lib/sound_rts/playfield.rb:1149
 msgid "Move here"
 msgstr "Přejít sem"
 
@@ -24770,7 +24826,7 @@ msgstr "Posuňte vybranou osobu dolů"
 msgid "Move the selected person up"
 msgstr "Posunout vybranou osobu nahoru"
 
-#: lib/sound_rts/playfield.rb:1125
+#: lib/sound_rts/playfield.rb:1150
 msgid "Move to %{place}"
 msgstr "Přesun do %{place}"
 
@@ -24823,7 +24879,7 @@ msgstr "V tomto zobrazení hry nejsou příkazy pro pohyb dostupné."
 msgid "Moving"
 msgstr "V pohybu"
 
-#: lib/sound_rts/playfield.rb:758
+#: lib/sound_rts/playfield.rb:782
 msgctxt "Sound RTS unit activity"
 msgid "Moving"
 msgstr "Na cestě"
@@ -25013,7 +25069,7 @@ msgstr "Přírodní úkryt"
 msgid "Near the target: the barrel"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:862
+#: lib/sound_rts/playfield.rb:886
 msgctxt "Sound RTS map"
 msgid "Necromancer"
 msgstr "Nekromant"
@@ -25026,7 +25082,7 @@ msgstr "K prémii zbývá: %{count}"
 msgid "Needs changes"
 msgstr "Vyžaduje úpravy"
 
-#: lib/sound_rts/spectator_field.rb:53
+#: lib/sound_rts/spectator_field.rb:55
 msgid "Neutral forces"
 msgstr "Neutrální jednotky"
 
@@ -25170,19 +25226,19 @@ msgstr "Další cíl binga: %{goal}."
 msgid "Next cushion in the called route"
 msgstr "Další banda v hlášené trase"
 
-#: lib/sound_rts/map_keys.rb:210
+#: lib/sound_rts/map_keys.rb:213
 msgid "Next event channel"
 msgstr "Další kanál událostí"
 
-#: lib/sound_rts/map_keys.rb:208 lib/sound_rts/playfield.rb:550
+#: lib/sound_rts/map_keys.rb:211 lib/sound_rts/playfield.rb:557
 msgid "Next event in this channel"
 msgstr "Další událost v tomto kanálu"
 
-#: lib/sound_rts/map_keys.rb:175 lib/sound_rts/map_keys.rb:180 lib/sound_rts/playfield.rb:447
+#: lib/sound_rts/map_keys.rb:178 lib/sound_rts/map_keys.rb:183 lib/sound_rts/playfield.rb:454
 msgid "Next idle worker"
 msgstr "Další volný dělník"
 
-#: lib/sound_rts/playfield.rb:435
+#: lib/sound_rts/playfield.rb:442
 msgid "Next object here"
 msgstr "Další objekt v sektoru"
 
@@ -25202,7 +25258,7 @@ msgstr "Další kolo"
 msgid "Next set"
 msgstr "Následující set"
 
-#: lib/sound_rts/playfield.rb:1096
+#: lib/sound_rts/playfield.rb:1120
 msgid "Next: %{unit}."
 msgstr "Na řadě je %{unit}."
 
@@ -25384,6 +25440,10 @@ msgstr "Zatím bez nabídek"
 msgid "No bids yet."
 msgstr "Zatím nejsou žádné nabídky."
 
+#: lib/sound_rts/building_menu.rb:72
+msgid "No buildings are available here. Tab: all buildings."
+msgstr "Zde nelze stavět žádnou budovu. Tab: všechny budovy."
+
 #: games/bridge/presentation.rb:616 games/bridge/presentation.rb:623
 msgid "No calls have been made yet."
 msgstr "Zatím nikdo nic nehlásil."
@@ -25514,7 +25574,7 @@ msgstr "Bez odhazovacího balíčku"
 msgid "No dora indicators."
 msgstr "Žádné ukazatele dora."
 
-#: lib/sound_rts/playfield.rb:559
+#: lib/sound_rts/playfield.rb:566
 msgid "No events in this channel."
 msgstr "V tomto kanálu nejsou žádné události."
 
@@ -25557,7 +25617,7 @@ msgstr "Bez pekla"
 msgid "No houses in the bank: sell all buildings in %{group} at half price"
 msgstr "V bance nejsou domy: prodejte všechny budovy ve skupině %{group} za polovinu ceny"
 
-#: lib/sound_rts/playfield.rb:392
+#: lib/sound_rts/playfield.rb:399
 msgid "No idle workers."
 msgstr "Žádný dělník není volný."
 
@@ -25635,7 +25695,7 @@ msgstr "Žádná odpovídající nemovitost."
 msgid "No matching sector."
 msgstr "Žádný takový sektor."
 
-#: lib/sound_rts/playfield.rb:392 lib/sound_rts/playfield.rb:576 lib/sound_rts/playfield.rb:764
+#: lib/sound_rts/fortification_menu.rb:31 lib/sound_rts/fortification_menu.rb:54 lib/sound_rts/playfield.rb:399 lib/sound_rts/playfield.rb:585 lib/sound_rts/playfield.rb:788
 msgid "No matching units."
 msgstr "Takové jednotky nemáš."
 
@@ -25702,7 +25762,7 @@ msgstr "Žádný soupeř už nemá žetony na dorovnání navýšení."
 msgid "No opposing piece attacks %{field}."
 msgstr "Žádná soupeřova figura nenapadá pole %{field}."
 
-#: lib/sound_rts/building_menu.rb:47 lib/sound_rts/field_navigation.rb:77 lib/sound_rts/playfield.rb:532 lib/sound_rts/playfield.rb:602 lib/sound_rts/playfield.rb:612 lib/sound_rts/playfield.rb:623
+#: lib/sound_rts/building_menu.rb:51 lib/sound_rts/field_navigation.rb:77 lib/sound_rts/playfield.rb:539 lib/sound_rts/playfield.rb:617 lib/sound_rts/playfield.rb:627 lib/sound_rts/playfield.rb:642
 msgid "No orders of this kind are available here."
 msgstr "Takový rozkaz tu nelze vydat."
 
@@ -25797,11 +25857,11 @@ msgstr "Bez nájemného: tato nemovitost je zastavená."
 msgid "No results"
 msgstr "Žádné výsledky"
 
-#: lib/sound_rts/playfield.rb:821
+#: lib/sound_rts/playfield.rb:845
 msgid "No room for %{unit} at %{place}. The cost has been refunded."
 msgstr "Na poli %{place} není místo pro jednotku %{unit}. Suroviny se vrátily."
 
-#: lib/sound_rts/playfield.rb:822
+#: lib/sound_rts/playfield.rb:846
 msgid "No room to disembark %{place}."
 msgstr "Není místo pro výsadek %{place}."
 
@@ -26010,7 +26070,7 @@ msgstr ""
 msgid "Normally, Space draws one tile. You may start drawing only once in a turn. If a legal play is available afterwards, you can make it; if none is available, your turn ends. Without any playable tile and with an empty boneyard, the game passes automatically. Having drawn is not permission to keep pressing Space for more tiles."
 msgstr ""
 
-#: games/bridge/presentation.rb:240 lib/sound_rts/field_navigation.rb:268 lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:706
+#: games/bridge/presentation.rb:240 lib/sound_rts/field_navigation.rb:268 lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:727
 msgid "North"
 msgstr "Sever"
 
@@ -26042,11 +26102,11 @@ msgstr "Sever–Jih %{ns}, Východ–Západ %{ew}"
 msgid "North-South vulnerable"
 msgstr "Sever–Jih ve druhé hře"
 
-#: lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:706
+#: lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:727
 msgid "Northeast"
 msgstr "Severovýchod"
 
-#: lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:706
+#: lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:727
 msgid "Northwest"
 msgstr "Severozápad"
 
@@ -26070,15 +26130,15 @@ msgstr "Při rozbití dorazilo k mantinelům příliš málo koulí."
 msgid "Not enough cushion contacts before the second object ball."
 msgstr "Před druhou cílovou koulí nebylo dost kontaktů s bandami."
 
-#: lib/sound_rts/playfield.rb:1184
+#: lib/sound_rts/playfield.rb:1209
 msgid "Not enough gold or timber."
 msgstr "Není dost zlata nebo dřeva."
 
-#: lib/sound_rts/playfield.rb:1185
+#: lib/sound_rts/playfield.rb:1210
 msgid "Not enough housing."
 msgstr "Pro jednotky není dost místa."
 
-#: lib/sound_rts/playfield.rb:1192
+#: lib/sound_rts/playfield.rb:1217
 msgid "Not enough mana."
 msgstr "Nedostatek many."
 
@@ -26110,7 +26170,7 @@ msgstr "Poznámka pro autora"
 msgid "Nothing changes hands until the recipient accepts. Both sides must still afford their payments and own the offered properties. Mortgaged properties and streets in a group with buildings cannot be traded. A bot may decline an apparently fair face-value purchase because the property completes or protects an important group; the printed price is not a promise that the owner will sell."
 msgstr ""
 
-#: lib/sound_rts/fleet_presentation.rb:101 lib/sound_rts/playfield.rb:1032 lib/sound_rts/playfield.rb:330 lib/sound_rts/playfield.rb:372
+#: lib/sound_rts/fleet_presentation.rb:101 lib/sound_rts/keyboard_commands.rb:102 lib/sound_rts/playfield.rb:1056 lib/sound_rts/playfield.rb:335 lib/sound_rts/playfield.rb:377
 msgid "Nothing selected."
 msgstr "Není nic vybráno."
 
@@ -26243,7 +26303,7 @@ msgstr "Sledovat aktuální hru"
 msgid "Observe the next game"
 msgstr "Sledovat příští hru jako divák"
 
-#: lib/sound_rts/spectator_field.rb:38 lib/sound_rts/spectator_field.rb:43
+#: lib/sound_rts/spectator_field.rb:40 lib/sound_rts/spectator_field.rb:45
 msgid "Observer perspective"
 msgstr "Pohled diváka"
 
@@ -26263,7 +26323,7 @@ msgstr "Sleduješ bitvu. Alt+F11 mění pohled."
 msgid "Occupied seats, including bots"
 msgstr "Počet hráčů včetně botů"
 
-#: lib/sound_rts/playfield.rb:899
+#: lib/sound_rts/playfield.rb:923
 msgctxt "Sound RTS map"
 msgid "Ocean"
 msgstr "Oceán"
@@ -26280,7 +26340,7 @@ msgstr "Lichá nebo sudá čísla"
 msgid "Off the water"
 msgstr "Mimo vodu"
 
-#: lib/sound_rts/playfield.rb:1127
+#: lib/sound_rts/playfield.rb:1152
 msgid "Offensive stance"
 msgstr "Útočný postoj"
 
@@ -26645,7 +26705,7 @@ msgstr "Šipkami a Enterem otevři druh sázky. Enter na sázce otevře pole pro
 msgid "Open a black chest"
 msgstr "Otevřít černou truhlu"
 
-#: lib/sound_rts/map_keys.rb:133
+#: lib/sound_rts/map_keys.rb:135
 msgid "Open battle ending options"
 msgstr "Otevřít možnosti ukončení bitvy"
 
@@ -26665,13 +26725,17 @@ msgstr "Otevřít stůl zápasu"
 msgid "Open registration"
 msgstr "Otevřít přihlašování"
 
-#: lib/sound_rts/map_keys.rb:132
+#: lib/sound_rts/map_keys.rb:134
 msgid "Open the battle menu"
 msgstr "Otevřít nabídku bojiště"
 
 #: games/balut.rb:137 games/kosciane.rb:184
 msgid "Open the score sheet"
 msgstr "Otevřít bodovací tabulku"
+
+#: lib/sound_rts/map_keys.rb:139 lib/sound_rts/spectator_field.rb:33
+msgid "Open the table chat"
+msgstr "Otevřít chat stolu"
 
 #: lib/tournaments/public_screen.rb:225 lib/tournaments/public_screen.rb:81
 msgid "Open tournament"
@@ -26835,17 +26899,17 @@ msgstr ""
 msgid "Or Word Tower, a cooperative game. Words are drawn, and everyone takes turns entering guesses while seeing what the other players have entered."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:895
+#: lib/sound_rts/playfield.rb:919
 msgctxt "Sound RTS map"
 msgid "Orc barracks"
 msgstr "Orčí kasárna"
 
-#: lib/sound_rts/playfield.rb:893
+#: lib/sound_rts/playfield.rb:917
 msgctxt "Sound RTS map"
 msgid "Orc warrior"
 msgstr "Orčí válečník"
 
-#: lib/sound_rts/playfield.rb:892
+#: lib/sound_rts/playfield.rb:916
 msgctxt "Sound RTS map"
 msgid "Orc worker"
 msgstr "Orčí dělník"
@@ -26854,11 +26918,11 @@ msgstr "Orčí dělník"
 msgid "Orchid flower"
 msgstr "Květ orchideje"
 
-#: lib/sound_rts/keyboard_commands.rb:102
+#: lib/sound_rts/keyboard_commands.rb:105
 msgid "Order cancelled."
 msgstr "Výběr rozkazu zrušen."
 
-#: games/generated/rulebooks/sound_rts.rb:40
+#: games/generated/rulebooks/sound_rts.rb:42
 msgid "Order confirmations name the action actually accepted, including default orders. Buildings report occupied garrison places when browsed. Garrison sends selected soldiers inside; Man the posts orders the building to take nearby soldiers; Dismiss the guard sends its garrison outside."
 msgstr ""
 
@@ -26866,7 +26930,7 @@ msgstr ""
 msgid "Order given."
 msgstr "Rozkaz vydán."
 
-#: lib/sound_rts/playfield.rb:827
+#: lib/sound_rts/playfield.rb:851
 msgid "Order partially carried out."
 msgstr "Rozkaz byl splněn částečně."
 
@@ -26886,15 +26950,15 @@ msgstr "Seřaďte zvuky od nejhlubšího po nejvyšší. Klávesy 1–8 je přeh
 msgid "Order the sounds."
 msgstr "Seřaď zvuky."
 
-#: lib/sound_rts/keyboard_commands.rb:63 lib/sound_rts/playfield.rb:534
+#: lib/sound_rts/keyboard_commands.rb:63 lib/sound_rts/playfield.rb:541
 msgid "Orders"
 msgstr "Rozkazy"
 
-#: lib/sound_rts/playfield.rb:531
+#: lib/sound_rts/playfield.rb:538
 msgid "Orders are loading."
 msgstr "Načítají se dostupné rozkazy."
 
-#: lib/sound_rts/playfield.rb:442
+#: lib/sound_rts/playfield.rb:449
 msgid "Orders for the selection"
 msgstr "Rozkazy pro výběr"
 
@@ -26902,7 +26966,7 @@ msgstr "Rozkazy pro výběr"
 msgid "Orders in queue: %{count}."
 msgstr "Počet rozkazů ve frontě: %{count}."
 
-#: games/generated/rulebooks/sound_rts.rb:39
+#: games/generated/rulebooks/sound_rts.rb:41
 msgid "Orders, guards and shores"
 msgstr ""
 
@@ -27158,7 +27222,7 @@ msgstr "Page Down / Page Up: Procházej prozkoumané sektory. Se Shiftem hledej 
 msgid "Page Down / Page Up: Browse sectors you can see now. Hold Shift for deposits, Ctrl for visible enemies or Alt for unexplored sectors."
 msgstr "Page Down / Page Up: Procházej sektory, které právě vidíš. Se Shiftem hledej známá ložiska, s Ctrl viditelné nepřátele a s Altem neprozkoumané sektory."
 
-#: games/generated/rulebooks/sound_rts.rb:100
+#: games/generated/rulebooks/sound_rts.rb:105
 msgid "Page Down / Page Up: Visible sectors."
 msgstr "Page Down / Page Up: Viditelné sektory."
 
@@ -27284,7 +27348,7 @@ msgstr "Dvojice %{team} splnila závazek."
 msgid "Pass"
 msgstr "Pas"
 
-#: lib/sound_rts/playfield.rb:903
+#: lib/sound_rts/playfield.rb:927
 msgctxt "Sound RTS map"
 msgid "Pass"
 msgstr "Průsmyk"
@@ -27371,11 +27435,11 @@ msgstr "Vložený text"
 msgid "Path to a local Liblouis table"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:1142
+#: lib/sound_rts/playfield.rb:1167
 msgid "Patrol to this sector and back"
 msgstr "Hlídkovat do tohoto sektoru a zpět"
 
-#: lib/sound_rts/playfield.rb:755
+#: lib/sound_rts/playfield.rb:779
 msgid "Patrolling"
 msgstr "Hlídkuje"
 
@@ -27547,7 +27611,7 @@ msgstr ""
 msgid "Permanent protection"
 msgstr "Trvalá ochrana"
 
-#: lib/sound_rts/spectator_field.rb:50
+#: lib/sound_rts/spectator_field.rb:52
 msgid "Perspective: %{name}"
 msgstr "Pohled: %{name}"
 
@@ -27582,11 +27646,11 @@ msgctxt "categories"
 msgid "Phone brand"
 msgstr "Značka telefonů"
 
-#: lib/sound_rts/playfield.rb:1163
+#: lib/sound_rts/playfield.rb:1188
 msgid "Pick up units here"
 msgstr "Naložit zdejší jednotky"
 
-#: lib/sound_rts/playfield.rb:1164
+#: lib/sound_rts/playfield.rb:1189
 msgid "Pick up: %{name}"
 msgstr "Naložit: %{name}"
 
@@ -27607,7 +27671,7 @@ msgstr "Kámen vybrán. Vyberte cílové pole."
 msgid "Piece selection cancelled."
 msgstr "Výběr figurky byl zrušen."
 
-#: lib/sound_rts/playfield.rb:896
+#: lib/sound_rts/playfield.rb:920
 msgctxt "Sound RTS map"
 msgid "Pig farm"
 msgstr "Vepřín"
@@ -27723,7 +27787,7 @@ msgstr "Pořadí určuje skóre po posledním dokončeném kole."
 msgid "Placing a disc"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:900
+#: lib/sound_rts/playfield.rb:924
 msgctxt "Sound RTS map"
 msgid "Plain"
 msgstr "Rovina"
@@ -27976,7 +28040,7 @@ msgstr "Zahraná slova"
 msgid "Player"
 msgstr "Hráč"
 
-#: games/duck_racing_support/challenge_presentation.rb:237 lib/sound_rts/playfield.rb:818
+#: games/duck_racing_support/challenge_presentation.rb:237 lib/sound_rts/playfield.rb:842
 msgid "Player %{number}"
 msgstr "Hráč %{number}"
 
@@ -28482,7 +28546,7 @@ msgstr "Pool: One Pocket"
 msgid "Poor!"
 msgstr "Slabě!"
 
-#: lib/sound_rts/field_navigation.rb:255 lib/sound_rts/playfield.rb:510
+#: lib/sound_rts/field_navigation.rb:255 lib/sound_rts/playfield.rb:517
 msgid "Portal to %{place}"
 msgstr "Portál do %{place}"
 
@@ -28518,7 +28582,7 @@ msgstr ""
 msgid "Posting the proposal was not confirmed. Retry to check its status."
 msgstr "Zveřejnění návrhu nebylo potvrzeno. Zopakujte odeslání, aby se ověřil jeho stav."
 
-#: lib/sound_rts/playfield.rb:731
+#: lib/sound_rts/fortification_menu.rb:14 lib/sound_rts/playfield.rb:745
 msgid "Posts: %{count} of %{capacity}"
 msgstr "Strážní místa: %{count} z %{capacity}"
 
@@ -28765,7 +28829,7 @@ msgstr "Stiskněte 1 až 9 podle toho, odkud slyšíte kachnu: 1 vlevo, 5 uprost
 msgid "Press 1, 2, 3 or 4 to answer. You can also choose with the arrow keys and press Enter."
 msgstr "Odpovězte číslicí 1, 2, 3 nebo 4. Odpověď můžete také vybrat šipkami a potvrdit Enterem."
 
-#: games/generated/rulebooks/sound_rts.rb:12
+#: games/generated/rulebooks/sound_rts.rb:13
 msgid "Press Alt+F10 on the map to open End battle, then choose Surrender and confirm. Every player can withdraw their own army and stay at the table to watch the remaining battle. Continue playing or Escape returns to the map without surrendering."
 msgstr "Na mapě stiskni Alt+F10, otevři „Ukončení bitvy“, zvol „Vzdát se“ a potvrď. Každý hráč může stáhnout svou armádu a zůstat u stolu, aby sledoval další boj. Volba „Pokračovat ve hře“ nebo Escape tě vrátí na mapu bez kapitulace."
 
@@ -28780,7 +28844,7 @@ msgstr "Klávesou B vyber kasárna a pod R zvol druh vojska. Stačí jednou: kas
 msgid "Press C to check your square, lap, feathers and any effects on your duck. S reads the race standings; T tells you whose turn it is or which challenge is being played."
 msgstr ""
 
-#: games/generated/rulebooks/sound_rts.rb:22
+#: games/generated/rulebooks/sound_rts.rb:23
 msgid "Press Ctrl+6 to save the selected units as a group and 6 to recall them. They march at the pace of the slowest member. If you give one soldier a separate order, they leave the group. You can give a mixed army an order meant for only some of its members: for example, only the archers will upgrade. Troops already fighting finish the fight before moving on, unless you confirm the move with Ctrl+Enter to make it a priority."
 msgstr "Stisknutím Ctrl+6 ulož vybrané jednotky jako oddíl. Klávesou 6 ho pak znovu vybereš. Oddíl pochoduje rychlostí nejpomalejší jednotky. Když jednomu vojákovi vydáš samostatný rozkaz, z oddílu se odpojí. Chceš-li vylepšit lučištníky, nemusíš je vybírat zvlášť: ostatní jednotky tento rozkaz neprovedou. Vojáci v boji vyrazí až po skončení střetu. Chceš-li je stáhnout hned, potvrď rozkaz k přesunu klávesami Ctrl+Enter."
 
@@ -29071,19 +29135,19 @@ msgstr "Předchozí akce"
 msgid "Previous alert"
 msgstr "Předchozí hlášení"
 
-#: lib/sound_rts/playfield.rb:450
+#: lib/sound_rts/playfield.rb:457
 msgid "Previous building"
 msgstr "Předchozí budova"
 
-#: lib/sound_rts/map_keys.rb:209
+#: lib/sound_rts/map_keys.rb:212
 msgid "Previous event channel"
 msgstr "Předchozí kanál událostí"
 
-#: lib/sound_rts/map_keys.rb:207 lib/sound_rts/playfield.rb:549
+#: lib/sound_rts/map_keys.rb:210 lib/sound_rts/playfield.rb:556
 msgid "Previous event in this channel"
 msgstr "Předchozí událost v tomto kanálu"
 
-#: lib/sound_rts/playfield.rb:436
+#: lib/sound_rts/playfield.rb:443
 msgid "Previous object here"
 msgstr "Předchozí objekt v sektoru"
 
@@ -29111,11 +29175,11 @@ msgstr "Výsledky předchozí fáze turnaje"
 msgid "Previous trick: %{cards}. Won by %{seat}."
 msgstr "Předchozí zdvih: %{cards}. Zdvih vzal %{seat}."
 
-#: lib/sound_rts/playfield.rb:452
+#: lib/sound_rts/playfield.rb:459
 msgid "Previous troop group"
 msgstr "Předchozí oddíl"
 
-#: lib/sound_rts/playfield.rb:861
+#: lib/sound_rts/playfield.rb:885
 msgctxt "Sound RTS map"
 msgid "Priest"
 msgstr "Kněz"
@@ -29408,7 +29472,7 @@ msgstr ""
 msgid "Q / Shift+Q: Select one of your units or buildings in this sector."
 msgstr "Q / Shift+Q: Vyber jednu vlastní jednotku nebo budovu v tomto sektoru."
 
-#: games/generated/rulebooks/sound_rts.rb:54
+#: games/generated/rulebooks/sound_rts.rb:57
 msgid "Q / Shift+Q: Select one unit here."
 msgstr "Q / Shift+Q: Vybrat jednu jednotku v tomto sektoru."
 
@@ -29448,7 +29512,7 @@ msgstr ""
 msgid "Qualifying places per group"
 msgstr "Postupujících z každé skupiny"
 
-#: lib/sound_rts/playfield.rb:1144 lib/sound_rts/playfield.rb:1156
+#: lib/sound_rts/playfield.rb:1169 lib/sound_rts/playfield.rb:1181
 msgid "Quarry stone"
 msgstr "Těžit kámen"
 
@@ -29567,11 +29631,11 @@ msgstr "Otázky v konceptu"
 msgid "Questions: %{count}"
 msgstr "Počet otázek: %{count}"
 
-#: lib/sound_rts/map_keys.rb:107
+#: lib/sound_rts/map_keys.rb:111
 msgid "Queue the default order for the target"
 msgstr "Zařaď do fronty výchozí příkaz pro označený objekt"
 
-#: lib/sound_rts/playfield.rb:696
+#: lib/sound_rts/playfield.rb:717
 msgid "Queued: %{order}"
 msgstr "Ve frontě: %{order}"
 
@@ -29648,7 +29712,7 @@ msgstr ""
 msgid "R T Y U I O P: Select one infantryman, archer, rider, siege unit, dragon, spellcaster or ship. Hold Shift to go backwards."
 msgstr "R T Y U I O P: Vyber pěšáka, lučištníka, jezdce, obléhací stroj, draka, kouzelníka nebo loď. Se Shiftem procházej opačným směrem."
 
-#: games/generated/rulebooks/sound_rts.rb:64
+#: games/generated/rulebooks/sound_rts.rb:67
 msgid "R T Y U I O P: Select one soldier by type; Shift goes back."
 msgstr "R T Y U I O P: Vyber jednoho vojáka podle druhu; se Shiftem přejdi zpět."
 
@@ -29788,7 +29852,7 @@ msgstr "Navýšit o %{raise}; celková platba %{amount}"
 msgid "Raise by:"
 msgstr "Navýšit o:"
 
-#: lib/sound_rts/playfield.rb:920
+#: lib/sound_rts/playfield.rb:944
 msgctxt "Sound RTS map"
 msgid "Raise the dead"
 msgstr "Probudit mrtvé"
@@ -29800,7 +29864,7 @@ msgstr "Zvyš předchozí nabídku podle varianty a celkového počtu kostek ve 
 msgid "Raise; total payment %{amount}"
 msgstr "Navýšit sázku; celková platba %{amount}"
 
-#: games/generated/rulebooks/sound_rts.rb:19
+#: games/generated/rulebooks/sound_rts.rb:20
 msgid "Raising an army"
 msgstr "Výcvik a velení"
 
@@ -29844,7 +29908,7 @@ msgstr "Náhodná slova, přežití"
 msgid "Randomly"
 msgstr "Náhodně"
 
-#: lib/sound_rts/playfield.rb:811
+#: lib/sound_rts/playfield.rb:835
 msgid "Ranged attack at %{place}"
 msgstr "Ostřelování v %{place}"
 
@@ -29962,6 +30026,10 @@ msgstr "Přečíst disciplínu, povolené koule a stav zápasu"
 msgid "Read the first contact on the shot line"
 msgstr "Přečíst první kontakt na záměrné přímce"
 
+#: lib/sound_rts/map_keys.rb:140 lib/sound_rts/spectator_field.rb:34
+msgid "Read the names of the players"
+msgstr "Přečíst jména hráčů"
+
 #: lib/game_surfaces/typing_surface.rb:124
 msgid "Read the rest of the sentence (Ctrl+Shift+;)"
 msgstr "Přečíst zbytek věty (Ctrl+Shift+;)"
@@ -30077,7 +30145,7 @@ msgstr "Důvod vítězství: %{reason}"
 msgid "Rebound from the %{cushion}."
 msgstr "Odraz: %{cushion}."
 
-#: lib/sound_rts/playfield.rb:916
+#: lib/sound_rts/playfield.rb:940
 msgctxt "Sound RTS map"
 msgid "Recall"
 msgstr "Přivolání"
@@ -30153,7 +30221,7 @@ msgstr ""
 msgid "Recruit three archers, then hold the settlement through the raid."
 msgstr "Vycvič tři lučištníky a ubraň osadu před nájezdem."
 
-#: lib/sound_rts/playfield.rb:846
+#: lib/sound_rts/playfield.rb:870
 msgid "Recruited: %{name}, %{place}."
 msgstr "Vytrénováno: %{name}, %{place}."
 
@@ -30369,7 +30437,7 @@ msgstr "Přihlášení je mimo povolený termín."
 msgid "Reinforced air transports"
 msgstr "Zesílené vzdušné transportéry"
 
-#: lib/sound_rts/playfield.rb:912
+#: lib/sound_rts/playfield.rb:936
 msgctxt "Sound RTS map"
 msgid "Reinforced arrows"
 msgstr "Zesílené šípy"
@@ -30587,15 +30655,15 @@ msgstr ""
 msgid "Reorganised and edited the README in all five languages. Game rules remain in the separate rulebooks."
 msgstr "README bylo uspořádáno a jazykově upraveno ve všech pěti jazycích. Pravidla her zůstávají v samostatných dokumentech."
 
-#: lib/sound_rts/playfield.rb:1150
+#: lib/sound_rts/playfield.rb:1175
 msgid "Repair all buildings"
 msgstr "Opravit všechny budovy"
 
-#: lib/sound_rts/playfield.rb:1149
+#: lib/sound_rts/playfield.rb:1174
 msgid "Repair: %{name}"
 msgstr "Opravit: %{name}"
 
-#: lib/sound_rts/playfield.rb:745
+#: lib/sound_rts/playfield.rb:769
 msgid "Repairing"
 msgstr "Opravuje"
 
@@ -30619,7 +30687,7 @@ msgstr ""
 msgid "Repeat a melody that gets longer each round. The player who remembers the longest sequence wins."
 msgstr "Opakujte melodii, která se každé kolo prodlužuje. Vyhrává ten, kdo si zapamatuje nejdelší řadu tónů."
 
-#: lib/sound_rts/map_keys.rb:112
+#: lib/sound_rts/map_keys.rb:116
 msgid "Repeat an order, or queue it; targeted orders still need a target"
 msgstr "Zopakovat rozkaz nebo ho zařadit do fronty. Pokud potřebuje cíl, vyber ho."
 
@@ -30741,7 +30809,7 @@ msgstr "Znovu rozestavit a sám rozbít"
 msgid "Rerack and let the opponent break"
 msgstr "Znovu rozestavit a nechat rozbít soupeře"
 
-#: lib/sound_rts/playfield.rb:844
+#: lib/sound_rts/playfield.rb:868
 msgid "Research complete: %{name}."
 msgstr "Výzkum dokončen: %{name}."
 
@@ -30749,7 +30817,7 @@ msgstr "Výzkum dokončen: %{name}."
 msgid "Research paused: %{name}"
 msgstr "Pozastavený výzkum: %{name}"
 
-#: lib/sound_rts/fleet_presentation.rb:94 lib/sound_rts/playfield.rb:1082 lib/sound_rts/playfield.rb:1151
+#: lib/sound_rts/fleet_presentation.rb:94 lib/sound_rts/playfield.rb:1106 lib/sound_rts/playfield.rb:1176
 msgid "Research: %{name}"
 msgstr "Vyzkoumat: %{name}"
 
@@ -30785,7 +30853,7 @@ msgstr "Opětovné zamíchání vyčerpaného balíčku během rozdání nyní d
 msgid "Resolve what happens on your landing square before the next player takes a turn. If a card or move starts a challenge, finish it before continuing."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:471
+#: lib/sound_rts/playfield.rb:478
 msgid "Resources and housing"
 msgstr "Suroviny a ubytování"
 
@@ -30805,7 +30873,7 @@ msgstr "Spustit hru znovu"
 msgid "Restart mission"
 msgstr "Začít misi od začátku"
 
-#: lib/sound_rts/playfield.rb:915
+#: lib/sound_rts/playfield.rb:939
 msgctxt "Sound RTS map"
 msgid "Restoration"
 msgstr "Obnova"
@@ -30918,7 +30986,7 @@ msgstr "Při obnovení se zachová průběh hry, nastavení, boti i zbývající
 msgid "Resupplying area"
 msgstr "Zásobovací místo"
 
-#: lib/sound_rts/playfield.rb:921
+#: lib/sound_rts/playfield.rb:945
 msgctxt "Sound RTS map"
 msgid "Resurrection"
 msgstr "Vzkříšení"
@@ -30958,7 +31026,7 @@ msgstr "Odvety ve vyřazovací části"
 msgid "Return to game rules"
 msgstr "Vraťte se k pravidlům hry"
 
-#: lib/sound_rts/campaign_screen.rb:79
+#: lib/sound_rts/campaign_screen.rb:80
 msgid "Return to mission"
 msgstr "Zpět do mise"
 
@@ -30966,11 +31034,11 @@ msgstr "Zpět do mise"
 msgid "Return to the Cue control with Tab. Left and Right turn anticlockwise and clockwise by one degree. Hold Shift for 0.1-degree steps or Ctrl for 0.01 degree. Up and Down change power by one percent, or 0.1 percent with Shift. Releasing an aiming arrow reads a short ball, cushion or pocket description. K reads the exact angle and F the power."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:441
+#: lib/sound_rts/playfield.rb:448
 msgid "Return to the map"
 msgstr "Zpět na mapu"
 
-#: lib/sound_rts/playfield.rb:455
+#: lib/sound_rts/playfield.rb:462
 msgid "Return to the selection"
 msgstr "Vrátit se k výběru"
 
@@ -30978,7 +31046,7 @@ msgstr "Vrátit se k výběru"
 msgid "Return your checkers from the bar before moving another checker."
 msgstr "Než potáhnete jiným kamenem, vraťte své kameny z baru na desku."
 
-#: lib/sound_rts/playfield.rb:757
+#: lib/sound_rts/playfield.rb:781
 msgid "Returning to %{place}"
 msgstr "Návrat do %{place}"
 
@@ -30990,7 +31058,7 @@ msgstr ""
 msgid "Returns to lap %{lap}."
 msgstr "Vrací se do %{lap}. kola."
 
-#: lib/sound_rts/playfield.rb:919
+#: lib/sound_rts/playfield.rb:943
 msgctxt "Sound RTS map"
 msgid "Reveal this sector"
 msgstr "Odhalit tento sektor"
@@ -31069,7 +31137,7 @@ msgstr "Polská pravidla všech her byla napsána znovu. Provedou vás hrou a u 
 msgid "Rewritten the rules of all 23 games in Polish and English, with clearer explanations, examples and descriptions of the variants and settings available in Game Room."
 msgstr "Pravidla všech 23 her byla přepracována v polštině a angličtině s jasnějším vysvětlením, příklady a popisy variant i nastavení dostupných v Game Room."
 
-#: lib/sound_rts/playfield.rb:855
+#: lib/sound_rts/playfield.rb:879
 msgctxt "Sound RTS map"
 msgid "Rider"
 msgstr "Jezdec"
@@ -31215,7 +31283,7 @@ msgstr "Riskantní kostky"
 msgid "Risky dice."
 msgstr "Riskantní kostky."
 
-#: lib/sound_rts/playfield.rb:909
+#: lib/sound_rts/playfield.rb:933
 msgctxt "Sound RTS map"
 msgid "River"
 msgstr "Řeka"
@@ -31835,7 +31903,7 @@ msgstr "S přečte váš počet žetonů, Shift+S počty ostatních, V částku 
 msgid "S selects your troops in the current sector. Move the cursor and press M to send them there. For a patrol, an attack on the move or a rally point, choose an order with A and confirm with Enter. You can also open the full list with Enter before choosing an order."
 msgstr "S vybere tvé vojáky v tomto sektoru. Posuň kurzor a klávesou M je tam pošli. Pro hlídku, postup s útokem nebo shromaždiště vyber příkaz pomocí A a potvrď Enterem. Pokud ještě žádný příkaz nevybereš, Enter otevře jejich seznam."
 
-#: games/generated/rulebooks/sound_rts.rb:21
+#: games/generated/rulebooks/sound_rts.rb:22
 msgid "S selects your troops in the sector; M sends them to the cursor. Use A to find orders and Enter to confirm. You can block a passage, choose a stance or concentrate fire on one visible enemy. To put new workers straight to work, set a building’s rally point to a deposit. Allies share completed research."
 msgstr "S vybere tvé vojsko v sektoru, M ho pošle na místo pod kurzorem. Příkazy procházej klávesou A a potvrď Enterem. Můžeš zablokovat průchod, změnit postoj nebo soustředit palbu na konkrétního viditelného nepřítele. Nastavíš-li shromaždiště budovy na ložisko, noví dělníci začnou rovnou těžit. Dokončený výzkum platí i pro spojence."
 
@@ -31843,7 +31911,7 @@ msgstr "S vybere tvé vojsko v sektoru, M ho pošle na místo pod kurzorem. Př�
 msgid "S: Read scores aloud, including Social round wins and pot points."
 msgstr ""
 
-#: games/generated/rulebooks/sound_rts.rb:60
+#: games/generated/rulebooks/sound_rts.rb:63
 msgid "S: Select troops in this sector."
 msgstr "S: Vyber vojáky v tomto sektoru."
 
@@ -32007,11 +32075,11 @@ msgstr "Hru Rummy ukládejte na začátku tahu, před dobráním karty nebo mani
 msgid "Save Taboo between turns, after the table master approves the review."
 msgstr "Taboo ukládejte mezi tahy, až hostitel stolu schválí hodnocení."
 
-#: lib/sound_rts/campaign_screen.rb:79
+#: lib/sound_rts/campaign_screen.rb:80
 msgid "Save and leave"
 msgstr "Uložit a odejít"
 
-#: lib/sound_rts/campaign_screen.rb:132 lib/sound_rts/campaign_screen.rb:68
+#: lib/sound_rts/campaign_screen.rb:133 lib/sound_rts/campaign_screen.rb:68
 msgid "Save battle replay"
 msgstr "Uložit záznam bitvy"
 
@@ -32076,7 +32144,7 @@ msgstr "Uložit partii a zavřít stůl"
 msgid "Save the game at the beginning of a trick, before any person has chosen a card."
 msgstr ""
 
-#: lib/sound_rts/map_keys.rb:159 lib/sound_rts/playfield.rb:466
+#: lib/sound_rts/map_keys.rb:162 lib/sound_rts/playfield.rb:473
 msgid "Save the selection as a group"
 msgstr "Uložit výběr jako skupinu"
 
@@ -32172,7 +32240,7 @@ msgstr "Ukládání otázky k nahlášení"
 msgid "Saving replay"
 msgstr "Ukládání záznamu"
 
-#: lib/sound_rts/building_menu.rb:71
+#: lib/sound_rts/building_menu.rb:97
 msgid "Saving settings"
 msgstr "Ukládání nastavení"
 
@@ -32428,7 +32496,7 @@ msgstr "Počítání: označte mrtvé skupiny nebo neutrální prázdné oblasti
 msgid "Scout the crossing at H8, then bring a rider back to A1."
 msgstr "Prozkoumej přechod na H8 a vrať se se stejným jezdcem na A1."
 
-#: lib/sound_rts/playfield.rb:882
+#: lib/sound_rts/playfield.rb:906
 msgctxt "Sound RTS map"
 msgid "Scout tower"
 msgstr "Hláska"
@@ -32456,7 +32524,7 @@ msgstr "Scrabble vyžaduje dva až čtyři lidské hráče."
 msgid "Scriptorium: %{values}."
 msgstr "Skriptorium: %{values}."
 
-#: lib/sound_rts/playfield.rb:908
+#: lib/sound_rts/playfield.rb:932
 msgctxt "Sound RTS map"
 msgid "Sea"
 msgstr "Moře"
@@ -32517,7 +32585,7 @@ msgstr "Sekundy mezi vyvoláními (1 až 5)"
 msgid "Seconds between bingo balls (3-30)"
 msgstr "Sekundy mezi koulemi binga (3–30)"
 
-#: lib/sound_rts/playfield.rb:1047
+#: lib/sound_rts/playfield.rb:1071
 msgid "Sectors: %{count}"
 msgstr "Počet sektorů: %{count}"
 
@@ -32529,13 +32597,17 @@ msgstr "Příprava skrytých kostek."
 msgid "Seeds in each pit"
 msgstr "Semínka v každé jamce"
 
-#: lib/game_room_ui.rb:89 lib/game_screen.rb:759 lib/game_surfaces/word_board.rb:208
+#: lib/game_room_ui.rb:89 lib/game_screen.rb:759 lib/game_surfaces/word_board.rb:208 lib/sound_rts/building_menu.rb:74
 msgid "Select"
 msgstr "Vybrat"
 
-#: lib/sound_rts/map_keys.rb:171 lib/sound_rts/playfield.rb:449
+#: lib/sound_rts/playfield.rb:456
 msgid "Select a building"
 msgstr "Vybrat budovu"
+
+#: lib/sound_rts/map_keys.rb:174
+msgid "Select a building or Fortifications; Enter opens the group"
+msgstr "Vybrat budovu nebo Opevnění; Enter otevře skupinu"
 
 #: lib/tournaments/draft_editor.rb:27
 msgid "Select a game"
@@ -32545,11 +32617,11 @@ msgstr "Vyberte hru"
 msgid "Select a game."
 msgstr "Vyberte hru."
 
-#: lib/sound_rts/map_keys.rb:160 lib/sound_rts/playfield.rb:464
+#: lib/sound_rts/map_keys.rb:163 lib/sound_rts/playfield.rb:471
 msgid "Select a saved group"
 msgstr "Vybrat uloženou skupinu"
 
-#: games/generated/rulebooks/sound_rts.rb:24
+#: games/generated/rulebooks/sound_rts.rb:25
 msgid "Select a transport to pick up one passenger or everyone in a sector. Ships board and unload only at a low neighbouring shore. An aircraft can fly to its passengers; a tower can only take in units in its own sector."
 msgstr "Vyber přepravní jednotku a přikaž jí naložit jednoho cestujícího nebo všechny jednotky v sektoru. Loď může nakládat i vykládat jen u sousedního nízkého břehu. Vzducholoď si pro jednotky doletí, zatímco do věže mohou vstoupit jen jednotky v jejím sektoru."
 
@@ -32565,27 +32637,27 @@ msgstr "Vyber dělníka, najeď na sektor a stiskni Enter pro stavbu. Většina 
 msgid "Select all games"
 msgstr "Vybrat všechny hry"
 
-#: lib/sound_rts/map_keys.rb:179
+#: lib/sound_rts/map_keys.rb:182
 msgid "Select all idle workers"
 msgstr "Vybrat všechny volné dělníky"
 
-#: lib/sound_rts/map_keys.rb:202
+#: lib/sound_rts/map_keys.rb:205
 msgid "Select all local units of the corresponding type"
 msgstr "Vyber všechny jednotky daného druhu v sektoru"
 
-#: lib/sound_rts/map_keys.rb:193
+#: lib/sound_rts/map_keys.rb:196
 msgid "Select all troops"
 msgstr "Vybrat celé vojsko"
 
-#: lib/sound_rts/map_keys.rb:188
+#: lib/sound_rts/map_keys.rb:191
 msgid "Select all workers"
 msgstr "Vybrat všechny dělníky"
 
-#: lib/sound_rts/map_keys.rb:194
+#: lib/sound_rts/map_keys.rb:197
 msgid "Select all workers and troops"
 msgstr "Vybrat všechny dělníky i vojsko"
 
-#: lib/sound_rts/map_keys.rb:173
+#: lib/sound_rts/map_keys.rb:176
 msgid "Select an idle building"
 msgstr "Vybrat nečinnou budovu"
 
@@ -32648,35 +32720,35 @@ msgstr ""
 msgid "Select idle workers"
 msgstr "Vybrat nečinné dělníky"
 
-#: lib/sound_rts/map_keys.rb:186
+#: lib/sound_rts/map_keys.rb:189
 msgid "Select idle workers in this sector"
 msgstr "Vybrat volné dělníky v tomto sektoru"
 
-#: games/generated/rulebooks/sound_rts.rb:18
+#: games/generated/rulebooks/sound_rts.rb:19
 msgid "Select one or more workers and choose a building and a free plot. They work on one site together. A shipyard needs a shore; a wall or gate needs a passage. Cancelling construction returns what you paid. A farm supports eight units of food; a town hall supplies one and heals nearby living troops."
 msgstr "Vyber jednoho nebo více dělníků, budovu a volné stavební místo. Dělníci staví společně na jednom místě. Loděnice potřebuje břeh, hradba nebo brána průchod. Při zrušení stavby dostaneš zpět vynaložené suroviny. Farma poskytuje osm jednotek zásobování, radnice jednu. Radnice také léčí živé jednotky v okolí."
 
-#: lib/sound_rts/map_keys.rb:201
+#: lib/sound_rts/map_keys.rb:204
 msgid "Select one soldier by type; Shift goes back"
 msgstr "Vyber jednoho vojáka podle druhu; se Shiftem přejdi zpět"
 
-#: lib/sound_rts/map_keys.rb:183
+#: lib/sound_rts/map_keys.rb:186
 msgid "Select one unit anywhere"
 msgstr "Vybrat jednotku z celé mapy"
 
-#: lib/sound_rts/map_keys.rb:181 lib/sound_rts/playfield.rb:385 lib/sound_rts/playfield.rb:453
+#: lib/sound_rts/map_keys.rb:184 lib/sound_rts/playfield.rb:390 lib/sound_rts/playfield.rb:460
 msgid "Select one unit here"
 msgstr "Vybrat jednu jednotku v tomto sektoru"
 
-#: lib/sound_rts/map_keys.rb:174
+#: lib/sound_rts/map_keys.rb:177
 msgid "Select one worker"
 msgstr "Vyber jednoho dělníka"
 
-#: lib/sound_rts/map_keys.rb:203
+#: lib/sound_rts/map_keys.rb:206
 msgid "Select that unit type across the map"
 msgstr "Vybrat jednotky tohoto druhu na celé mapě"
 
-#: lib/sound_rts/map_keys.rb:109
+#: lib/sound_rts/map_keys.rb:113
 msgid "Select the last order again"
 msgstr "Znovu vyber poslední příkaz"
 
@@ -32692,27 +32764,27 @@ msgstr "Vybrat předchozí cílovou kouli"
 msgid "Select this table shortcut for editing"
 msgstr "Vybrat tuto zkratku stolu k úpravě"
 
-#: lib/sound_rts/playfield.rb:451
+#: lib/sound_rts/playfield.rb:458
 msgid "Select troops"
 msgstr "Vybrat vojsko"
 
-#: lib/sound_rts/map_keys.rb:189
+#: lib/sound_rts/map_keys.rb:192
 msgid "Select troops in this sector"
 msgstr "Vyber vojáky v tomto sektoru"
 
-#: lib/sound_rts/playfield.rb:448
+#: lib/sound_rts/playfield.rb:455
 msgid "Select workers"
 msgstr "Vybrat dělníky"
 
-#: lib/sound_rts/map_keys.rb:190
+#: lib/sound_rts/map_keys.rb:193
 msgid "Select workers and troops here"
 msgstr "Vyber dělníky a vojáky v tomto sektoru"
 
-#: lib/sound_rts/map_keys.rb:185
+#: lib/sound_rts/map_keys.rb:188
 msgid "Select workers in this sector"
 msgstr "Vyber dělníky v tomto sektoru"
 
-#: lib/sound_rts/field_navigation.rb:301 lib/sound_rts/field_navigation.rb:75 lib/sound_rts/playfield.rb:530 lib/sound_rts/playfield.rb:590 lib/sound_rts/playfield.rb:623
+#: lib/sound_rts/field_navigation.rb:301 lib/sound_rts/field_navigation.rb:75 lib/sound_rts/playfield.rb:537 lib/sound_rts/playfield.rb:601 lib/sound_rts/playfield.rb:642
 msgid "Select workers, troops or a building first."
 msgstr "Nejdřív vyber dělníky, vojsko nebo budovu."
 
@@ -32749,7 +32821,7 @@ msgstr "Výběr kostek a zápis skóre"
 msgid "Selecting, bidding and paying"
 msgstr "Výběr, licitace a placení"
 
-#: lib/sound_rts/playfield.rb:446
+#: lib/sound_rts/playfield.rb:453
 msgid "Selection"
 msgstr "Výběr jednotek"
 
@@ -32983,7 +33055,7 @@ msgstr "Nastavit konečný termín"
 msgid "Set details"
 msgstr "Podrobnosti sady"
 
-#: lib/sound_rts/playfield.rb:1156
+#: lib/sound_rts/playfield.rb:1181
 msgid "Set the rally point here"
 msgstr "Nastavit zde shromaždiště"
 
@@ -33042,7 +33114,7 @@ msgstr "Nastavení bylo uloženo. Aby se projevilo nastavení jazyků rozhraní,
 msgid "Settle disputes before the next turn"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:212
+#: lib/sound_rts/playfield.rb:217
 msgid "Settlement at %{place}. Workers: %{count}."
 msgstr "Osada na poli %{place}. Počet dělníků: %{count}."
 
@@ -33169,7 +33241,7 @@ msgstr ""
 msgid "Shift+6: place rack tile 6 on the current square; a blank asks for its letter."
 msgstr ""
 
-#: games/generated/rulebooks/sound_rts.rb:109
+#: games/generated/rulebooks/sound_rts.rb:114
 msgid "Shift+6–9: Add the selection to a group."
 msgstr "Shift+6–9: Přidat výběr do skupiny."
 
@@ -33185,7 +33257,7 @@ msgstr "Shift+A: Zamířit vybranou kouli do zvolené kapsy."
 msgid "Shift+B / Shift+K: Find a unit or building, or check costs and requirements."
 msgstr "Shift+B / Shift+K: Najdi jednotku či budovu nebo zjisti cenu a požadavky."
 
-#: games/generated/rulebooks/sound_rts.rb:81
+#: games/generated/rulebooks/sound_rts.rb:84
 msgid "Shift+B: Find a unit or building."
 msgstr "Shift+B: Najít jednotku nebo budovu."
 
@@ -33197,7 +33269,7 @@ msgstr "Shift+B: Zvýšit spodní rotaci."
 msgid "Shift+B: browse the opponent's bishops."
 msgstr "Shift+B: procházejte soupeřovy střelce."
 
-#: games/generated/rulebooks/sound_rts.rb:73
+#: games/generated/rulebooks/sound_rts.rb:76
 msgid "Shift+Backspace: Queue the default order for the target."
 msgstr "Shift+Backspace: Zařaď do fronty výchozí příkaz pro označený objekt."
 
@@ -33292,7 +33364,7 @@ msgstr "Shift+E: přepínání echolokace: vypnuto, šum, tóny."
 msgid "Shift+Enter: Add the chosen order after the current one. A new ordinary order replaces the queue."
 msgstr "Shift+Enter: Zařaď vybraný příkaz za stávající. Nový běžný příkaz nahradí celou frontu."
 
-#: games/generated/rulebooks/sound_rts.rb:70
+#: games/generated/rulebooks/sound_rts.rb:73
 msgid "Shift+Enter: Add the chosen order to the queue."
 msgstr "Shift+Enter: Zařaď vybraný příkaz do fronty."
 
@@ -33379,7 +33451,7 @@ msgstr ""
 msgid "Shift+H: sort your hand by rank."
 msgstr "Shift+H: seřaď ruku podle hodnot."
 
-#: games/generated/rulebooks/sound_rts.rb:89
+#: games/generated/rulebooks/sound_rts.rb:92
 msgid "Shift+Home: Follow the selected unit."
 msgstr "Shift+Home: Sledovat vybranou jednotku."
 
@@ -33387,7 +33459,7 @@ msgstr "Shift+Home: Sledovat vybranou jednotku."
 msgid "Shift+I: read every car's mileage, hazards and safeties."
 msgstr "Shift+I: přečtěte ujetou vzdálenost, překážky a ochrany všech aut."
 
-#: games/generated/rulebooks/sound_rts.rb:82
+#: games/generated/rulebooks/sound_rts.rb:85
 msgid "Shift+K: Costs and requirements."
 msgstr "Shift+K: Cena a požadavky."
 
@@ -33415,7 +33487,7 @@ msgstr "Shift+L: procházet hlášky."
 msgid "Shift+Left: turn anticlockwise by 0.1 degree."
 msgstr "Shift+vlevo: otočit proti směru hodinových ručiček o 0,1 stupně."
 
-#: games/generated/rulebooks/sound_rts.rb:87
+#: games/generated/rulebooks/sound_rts.rb:90
 msgid "Shift+M: Add this sector to the route."
 msgstr "Shift+M: Přidat tento sektor na trasu."
 
@@ -33471,7 +33543,7 @@ msgstr "Shift+P: přečtěte pozice soupeřových figurek, které ještě nedoš
 msgid "Shift+P: read the opposing pits in their sowing order."
 msgstr "Shift+P: přečtěte soupeřovy jamky v jeho pořadí rozsévání."
 
-#: games/generated/rulebooks/sound_rts.rb:101
+#: games/generated/rulebooks/sound_rts.rb:106
 msgid "Shift+Page Down / Page Up: Known deposits."
 msgstr "Shift+Page Down / Page Up: Známá naleziště."
 
@@ -33483,7 +33555,7 @@ msgstr "Shift+R: procházejte soupeřovy věže."
 msgid "Shift+Right: turn clockwise by 0.1 degree."
 msgstr "Shift+vpravo: otočit po směru hodinových ručiček o 0,1 stupně."
 
-#: games/generated/rulebooks/sound_rts.rb:61
+#: games/generated/rulebooks/sound_rts.rb:64
 msgid "Shift+S: Select workers and troops here."
 msgstr "Shift+S: Vyber dělníky a vojáky v tomto sektoru."
 
@@ -33625,7 +33697,7 @@ msgstr "Shift+Z: předchozí hratelný kámen; je-li možný pouze jeden jednozn
 msgid "Shift+Z: select the previous legally playable tile, without playing it."
 msgstr "Shift+Z: vyberte předchozí hratelný kámen, aniž byste ho zahráli."
 
-#: games/generated/rulebooks/sound_rts.rb:44 lib/sound_rts/map_keys.rb:163
+#: games/generated/rulebooks/sound_rts.rb:46 lib/sound_rts/map_keys.rb:166
 msgid "Shift+arrows: move the map cursor five sectors."
 msgstr "Shift+šipky: posun o pět sektorů."
 
@@ -33653,7 +33725,7 @@ msgstr "Zbývající lodě: %{sizes}"
 msgid "Ships may touch"
 msgstr "Lodě se mohou dotýkat"
 
-#: lib/sound_rts/playfield.rb:880
+#: lib/sound_rts/playfield.rb:904
 msgctxt "Sound RTS map"
 msgid "Shipyard"
 msgstr "Loděnice"
@@ -33666,7 +33738,7 @@ msgstr "Při střelbě na kachny zazní výstřel ze zvoleného směru a po něm
 msgid "Shore: %{direction}, towards %{place}"
 msgstr "Břeh %{direction}, směrem k %{place}"
 
-#: games/generated/rulebooks/sound_rts.rb:41
+#: games/generated/rulebooks/sound_rts.rb:43
 msgid "Shores appear at the boundary between low land and water, on both sides, with their direction and neighbouring sector. A default order on a shore sends land troops to the land side and ships to the water side without crossing it. Loading takes the nearest eligible troops first, skips those too large for the remaining space and breaks distance ties by unit number."
 msgstr ""
 
@@ -33849,7 +33921,7 @@ msgstr ""
 msgid "Sixes"
 msgstr "Šestky"
 
-#: lib/sound_rts/playfield.rb:891
+#: lib/sound_rts/playfield.rb:915
 msgctxt "Sound RTS map"
 msgid "Skeleton"
 msgstr "Kostlivec"
@@ -34079,7 +34151,7 @@ msgstr "Některé otázky chybí. Návrh nebyl přijat."
 msgid "Some tournament information could not be read. Refresh before making changes."
 msgstr "Některé údaje o turnajích se nepodařilo načíst. Před provedením změn seznam obnovte."
 
-#: lib/sound_rts/playfield.rb:1195
+#: lib/sound_rts/playfield.rb:1220
 msgid "Some units could no longer carry out that order."
 msgstr "Některé jednotky už rozkaz nemohly splnit."
 
@@ -34166,7 +34238,7 @@ msgstr "Zdroj (nepovinné)"
 msgid "Source: %{source}"
 msgstr "Zdroj: %{source}"
 
-#: games/bridge/presentation.rb:242 lib/sound_rts/field_navigation.rb:268 lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:707
+#: games/bridge/presentation.rb:242 lib/sound_rts/field_navigation.rb:268 lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:728
 msgid "South"
 msgstr "Jih"
 
@@ -34186,11 +34258,11 @@ msgstr "Jižní vítr"
 msgid "South-east Asia board"
 msgstr "Herní deska jihovýchodní Asie"
 
-#: lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:707
+#: lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:728
 msgid "Southeast"
 msgstr "Jihovýchod"
 
-#: lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:707
+#: lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:728
 msgid "Southwest"
 msgstr "Jihozápad"
 
@@ -34227,7 +34299,7 @@ msgstr ""
 msgid "Space selects a person. Enter sends invitations to everyone selected."
 msgstr "Mezerník označí osobu. Enter odešle pozvánky všem označeným."
 
-#: games/generated/rulebooks/sound_rts.rb:78
+#: games/generated/rulebooks/sound_rts.rb:81
 msgid "Space: Locate and inspect the selection."
 msgstr "Space: Najdi a popiš vybrané jednotky."
 
@@ -34382,11 +34454,11 @@ msgstr ""
 msgid "Speed limit"
 msgstr "Omezení rychlosti"
 
-#: lib/sound_rts/playfield.rb:830
+#: lib/sound_rts/playfield.rb:854
 msgid "Spell cast: %{spell}, %{place}, %{casters}."
 msgstr "Sesláno kouzlo: %{spell}, %{place}, %{casters}."
 
-#: lib/sound_rts/playfield.rb:832
+#: lib/sound_rts/playfield.rb:856
 msgid "Spell cast: %{spell}, %{place}."
 msgstr "Sesláno kouzlo: %{spell}, %{place}."
 
@@ -34483,7 +34555,7 @@ msgstr ""
 msgid "Squares can give you cards or feathers, move your duck, make you miss turns or ask a question. Press V to explore the track and hear each square's description, the ducks there and any card left on it."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:874
+#: lib/sound_rts/playfield.rb:898
 msgctxt "Sound RTS map"
 msgid "Stables"
 msgstr "Stáje"
@@ -34762,7 +34834,7 @@ msgstr "Nádraží Trastevere"
 msgid "Steady (looks a few moves ahead)"
 msgstr "Vyrovnaný (uvažuje několik tahů dopředu)"
 
-#: lib/sound_rts/playfield.rb:910
+#: lib/sound_rts/playfield.rb:934
 msgctxt "Sound RTS map"
 msgid "Steel weapons"
 msgstr "Ocelové zbraně"
@@ -34771,7 +34843,7 @@ msgstr "Ocelové zbraně"
 msgid "Still choosing: %{players}."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:991 lib/sound_rts/spectator_field.rb:68
+#: lib/sound_rts/playfield.rb:1015 lib/sound_rts/spectator_field.rb:70
 msgid "Stone"
 msgstr "Kámen"
 
@@ -34779,12 +34851,12 @@ msgstr "Kámen"
 msgid "Stone %{count}"
 msgstr "Kámen %{count}"
 
-#: lib/sound_rts/playfield.rb:889
+#: lib/sound_rts/playfield.rb:913
 msgctxt "Sound RTS map"
 msgid "Stone golem"
 msgstr "Kamenný golem"
 
-#: lib/sound_rts/field_navigation.rb:113 lib/sound_rts/field_navigation.rb:175 lib/sound_rts/field_navigation.rb:183 lib/sound_rts/playfield.rb:400 lib/sound_rts/playfield.rb:501 lib/sound_rts/spectator_field.rb:89
+#: lib/sound_rts/field_navigation.rb:113 lib/sound_rts/field_navigation.rb:175 lib/sound_rts/field_navigation.rb:183 lib/sound_rts/playfield.rb:407 lib/sound_rts/playfield.rb:508 lib/sound_rts/spectator_field.rb:91
 msgid "Stone: %{count}."
 msgstr "Kámen: %{count}."
 
@@ -34796,15 +34868,15 @@ msgstr "Zajaté kameny: černý %{black}, bílý %{white}."
 msgid "Stop after the current unit"
 msgstr "Ukončit po dokončení této jednotky"
 
-#: lib/sound_rts/playfield.rb:1157
+#: lib/sound_rts/playfield.rb:1182
 msgid "Stop automatic recruitment"
 msgstr "Zastavit průběžný nábor"
 
-#: lib/sound_rts/playfield.rb:456
+#: lib/sound_rts/playfield.rb:463
 msgid "Stop following"
 msgstr "Přestat sledovat"
 
-#: lib/sound_rts/playfield.rb:1143
+#: lib/sound_rts/playfield.rb:1168
 msgid "Stop here"
 msgstr "Zastavit se zde"
 
@@ -34828,7 +34900,7 @@ msgstr "Nashromáždi 28 jednotek dřeva a potom pošli dělníka na D3."
 msgid "Stores: %{values}."
 msgstr "Zásobníky: %{values}."
 
-#: lib/sound_rts/playfield.rb:917
+#: lib/sound_rts/playfield.rb:941
 msgctxt "Sound RTS map"
 msgid "Storm"
 msgstr "Bouře"
@@ -34867,7 +34939,7 @@ msgstr ""
 msgid "Striped balls"
 msgstr "Půlené koule"
 
-#: lib/sound_rts/playfield.rb:866
+#: lib/sound_rts/playfield.rb:890
 msgctxt "Sound RTS map"
 msgid "Submarine"
 msgstr "Ponorka"
@@ -34953,7 +35025,7 @@ msgstr "Součet zápisů: %{total}"
 msgid "Summer"
 msgstr "Léto"
 
-#: lib/sound_rts/playfield.rb:924
+#: lib/sound_rts/playfield.rb:948
 msgctxt "Sound RTS map"
 msgid "Summon dragons"
 msgstr "Přivolání draků"
@@ -35009,7 +35081,7 @@ msgstr "Železniční stanice Surat"
 msgid "Surname"
 msgstr "Příjmení"
 
-#: games/krowa_support/presentation.rb:52 lib/sound_rts/playfield.rb:359
+#: games/krowa_support/presentation.rb:52 lib/sound_rts/playfield.rb:364
 msgid "Surrender"
 msgstr "Vzdát se"
 
@@ -35078,7 +35150,7 @@ msgstr[2] ""
 msgid "Switch between degrees and clock directions"
 msgstr "Přepnout směry mezi stupni a ciferníkem"
 
-#: lib/sound_rts/map_keys.rb:170
+#: lib/sound_rts/map_keys.rb:16 lib/sound_rts/map_keys.rb:173 lib/sound_rts/spectator_field.rb:31
 msgid "Switch between the battle map and table controls"
 msgstr "Přepnout mezi mapou a stolem"
 
@@ -35173,7 +35245,7 @@ msgstr "Televizní moderátor"
 msgid "Tab / Shift+Tab: Browse objects in the sector."
 msgstr "Tab / Shift+Tab: Procházej objekty v sektoru oběma směry."
 
-#: games/generated/rulebooks/sound_rts.rb:45 lib/sound_rts/spectator_field.rb:29
+#: games/generated/rulebooks/sound_rts.rb:47 lib/sound_rts/spectator_field.rb:29
 msgid "Tab / Shift+Tab: Browse objects in this sector."
 msgstr "Tab / Shift+Tab: Procházej objekty v tomto sektoru."
 
@@ -35353,7 +35425,7 @@ msgstr "Dostaň jednu jednotku do C1. Tví kněží umějí vymítat nemrtvé."
 msgid "Take breaks. If you start losing concentration or feel discomfort in your hands, stop practicing and rest."
 msgstr ""
 
-#: lib/sound_rts/map_keys.rb:184
+#: lib/sound_rts/map_keys.rb:187
 msgid "Take control of the indicated unit"
 msgstr "Vybrat zaměřenou vlastní jednotku"
 
@@ -35655,7 +35727,7 @@ msgstr "Telekomunikační společnost"
 msgid "Telecomunicaciones"
 msgstr "Telekomunikace"
 
-#: lib/sound_rts/playfield.rb:878
+#: lib/sound_rts/playfield.rb:902
 msgctxt "Sound RTS map"
 msgid "Temple"
 msgstr "Chrám"
@@ -35744,7 +35816,7 @@ msgstr "Toto písmeno není na herním plánu."
 msgid "That object is no longer here."
 msgstr "Tento objekt už tu není."
 
-#: lib/sound_rts/building_menu.rb:63 lib/sound_rts/fleet_menus.rb:51 lib/sound_rts/playfield.rb:1200
+#: lib/sound_rts/building_menu.rb:57 lib/sound_rts/fleet_menus.rb:51 lib/sound_rts/playfield.rb:1225 lib/sound_rts/worker_menu.rb:27 lib/sound_rts/worker_menu.rb:32
 msgid "That order is no longer available."
 msgstr "Tento rozkaz už není k dispozici."
 
@@ -35760,15 +35832,15 @@ msgstr "Z této strany nelze kouli přímo nasměrovat do této kapsy."
 msgid "That scoring category has already been used."
 msgstr "Tato bodovací kategorie již byla použita."
 
-#: lib/sound_rts/playfield.rb:1191
+#: lib/sound_rts/playfield.rb:1216
 msgid "That spell is not ready yet."
 msgstr "Toto kouzlo zatím nelze seslat znovu."
 
-#: lib/sound_rts/playfield.rb:387
+#: lib/sound_rts/playfield.rb:392
 msgid "That unit has moved."
 msgstr "Jednotka už změnila polohu."
 
-#: lib/sound_rts/fleet_menus.rb:28 lib/sound_rts/playfield.rb:1180 lib/sound_rts/playfield.rb:784
+#: lib/sound_rts/fleet_menus.rb:28 lib/sound_rts/fortification_menu.rb:64 lib/sound_rts/playfield.rb:1205 lib/sound_rts/playfield.rb:808
 msgid "That unit is no longer available."
 msgstr "Tato jednotka už není k dispozici."
 
@@ -35909,7 +35981,7 @@ msgstr ""
 msgid "The School section has a row for each value from one to six. To record a result, you need three dice of that value, counting any reserve you have built up. You must have at least one in the current roll. Score only the dice actually rolled. For example, four sixes score 24 and add one six to your reserve. Later, two sixes can use that reserve six to qualify, but still score only 12."
 msgstr ""
 
-#: games/generated/rulebooks/sound_rts.rb:30
+#: games/generated/rulebooks/sound_rts.rb:32
 msgid "The Spectator view setting decides what newcomers can see during a skirmish. Without viewing is the default: they can chat and wait for the next battle. With viewing opens the full map without giving them an army. As an observer, press Alt+F11 to choose Full map or a player’s name; that player’s perspective follows their visibility limits. The table widget shows With viewing or Without viewing before you join."
 msgstr "Nastavení „Pohled diváka“ určuje, co uvidí ten, kdo se připojí během potyčky. Výchozí volba „bez sledování“ umožňuje chatovat a čekat na další bitvu. Volba „se sledováním“ otevře celou mapu, ale nepřidělí armádu. Jako divák stiskni Alt+F11 a vyber „Celá mapa“ nebo jméno hráče; při pohledu hráče uvidíš jen to, co vidí on. Widget stolu uvádí „se sledováním“ nebo „bez sledování“ ještě před připojením."
 
@@ -36063,7 +36135,7 @@ msgstr ""
 msgid "The base score is then multiplied by that accuracy factor twice."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:1199
+#: lib/sound_rts/playfield.rb:1224
 msgid "The battle is paused."
 msgstr "Bitva je pozastavena."
 
@@ -36469,7 +36541,7 @@ msgstr "Potvrzení o odeslání se nepodařilo uložit."
 msgid "The delivery status could not be checked. Your draft has been kept."
 msgstr "Nepodařilo se ověřit doručení zprávy. Koncept zůstal zachován."
 
-#: lib/sound_rts/playfield.rb:843
+#: lib/sound_rts/playfield.rb:867
 msgid "The deposit at %{place} is exhausted."
 msgstr "Zásoby na poli %{place} jsou vyčerpané."
 
@@ -37365,7 +37437,7 @@ msgstr "Minimální počet bodů pro vstup do hry nesmí být záporný."
 msgid "The minimum turn score cannot be negative."
 msgstr "Minimální počet bodů za tah nesmí být záporný."
 
-#: lib/sound_rts/campaign_screen.rb:67 lib/sound_rts/campaign_screen.rb:83
+#: lib/sound_rts/campaign_screen.rb:67 lib/sound_rts/campaign_screen.rb:84
 msgid "The mission could not be saved."
 msgstr "Misi se nepodařilo uložit."
 
@@ -37384,7 +37456,7 @@ msgstr ""
 msgid "The narrow frontier"
 msgstr "Úzké pohraničí"
 
-#: games/generated/rulebooks/sound_rts.rb:11
+#: games/generated/rulebooks/sound_rts.rb:12
 msgid "The nearby town hall, farm and other working buildings have distinct sounds. The river follows the map cursor in stereo. These sounds never reveal an unseen enemy."
 msgstr "Radnici, farmu a další blízké budovy poznáš po zvuku. Při přesunu kurzoru uslyšíš, na které straně je řeka. Zvuky neprozradí neviditelného nepřítele."
 
@@ -37499,7 +37571,7 @@ msgstr "Orčí výspa"
 msgid "The order from strongest to weakest is ace, ten, king, queen, jack, nine. A trump beats every non-trump. With no trump in the trick, the highest card of the led suit wins. At the beginning of the deal there is no trump suit."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:1188
+#: lib/sound_rts/playfield.rb:1213
 msgid "The order queue is full."
 msgstr "Fronta příkazů je plná."
 
@@ -37886,7 +37958,7 @@ msgstr "Vítěz kola získá dalších 500 bodů, pokud každý soupeř nebo sou
 msgid "The round winner gets zero points. Others add the points of cards left in their hands: number cards their value, coloured action cards 20, and wild cards 50. Eliminate a player at this score defaults to 500 (50–5000). Reaching or exceeding it eliminates that player; the remaining players start another round. The last remaining player wins the whole game."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:1187
+#: lib/sound_rts/playfield.rb:1212
 msgid "The route already has eight waypoints."
 msgstr "Trasa už má osm dalších bodů."
 
@@ -37910,7 +37982,7 @@ msgstr "Uložená hra již není dostupná."
 msgid "The saved game storage is damaged or incompatible."
 msgstr "Úložiště uložených her je poškozené nebo nekompatibilní."
 
-#: lib/sound_rts/campaign_screen.rb:51 lib/sound_rts/campaign_screen.rb:97
+#: lib/sound_rts/campaign_screen.rb:51 lib/sound_rts/campaign_screen.rb:98
 msgid "The saved mission could not be read. Choose Restart mission to play from the beginning."
 msgstr "Uloženou misi se nepodařilo načíst. Můžeš zvolit „Začít misi od začátku“."
 
@@ -38081,7 +38153,7 @@ msgstr "Vybraný text nelze použít. Zkontroluj jeho znaky a velikost a vyber h
 msgid "The selected text is no longer available on this computer. Choose it again in the table settings before starting."
 msgstr "Vybraný text už není v tomto počítači dostupný. Před začátkem ho znovu vyber v nastavení stolu."
 
-#: lib/sound_rts/playfield.rb:1196
+#: lib/sound_rts/playfield.rb:1221
 msgid "The selected unit is being upgraded."
 msgstr "Vybraná jednotka se právě vylepšuje."
 
@@ -38128,7 +38200,7 @@ msgstr "Server vyžaduje ověření oficiálním spouštěčem, které tato rela
 msgid "The server tournament test failed. No local fallback was used. Check Operations before repeating a write."
 msgstr "Serverový test turnaje selhal. Nebylo použito místní úložiště jako náhrada. Před opakováním zápisu zkontrolujte Operace."
 
-#: lib/sound_rts/building_menu.rb:75
+#: lib/sound_rts/building_menu.rb:101
 msgid "The setting could not be saved."
 msgstr "Nastavení se nepodařilo uložit."
 
@@ -38781,7 +38853,7 @@ msgstr "Nejsou k dispozici žádné barvy na výběr"
 msgid "There are no contacts available to invite."
 msgstr "Nejsou k dispozici žádné kontakty, které by bylo možné pozvat."
 
-#: lib/sound_rts/playfield.rb:1190
+#: lib/sound_rts/playfield.rb:1215
 msgid "There are no damaged buildings within reach."
 msgstr "V dosahu dělníků nejsou poškozené budovy."
 
@@ -38828,7 +38900,7 @@ msgstr "Nejsou zde žádné zprávy se záznamy k importu."
 msgid "There are no saved drafts."
 msgstr "Nemáš žádné uložené koncepty."
 
-#: lib/sound_rts/playfield.rb:567
+#: lib/sound_rts/playfield.rb:574
 msgid "There are no troops of yours here."
 msgstr "Nemáš zde žádné vojsko."
 
@@ -38951,11 +39023,11 @@ msgstr "Zatím není žádná otázka k označení."
 msgid "There is no rejected word to propose yet."
 msgstr "Zatím nebylo odmítnuto žádné slovo, které by šlo navrhnout."
 
-#: lib/sound_rts/playfield.rb:1197
+#: lib/sound_rts/playfield.rb:1222
 msgid "There is no room for more passengers."
 msgstr "Pro další cestující není místo."
 
-#: lib/sound_rts/playfield.rb:1186
+#: lib/sound_rts/playfield.rb:1211
 msgid "There is no route to that sector."
 msgstr "Do tohoto sektoru nevede žádná schůdná cesta."
 
@@ -38966,11 +39038,11 @@ msgstr "Na tomto poli není žádná figura, kterou lze vybrat."
 msgid "There is no separate inactivity timer here, because the music itself sets the time limit for each word."
 msgstr ""
 
-#: lib/sound_rts/field_navigation.rb:93 lib/sound_rts/playfield.rb:1193
+#: lib/sound_rts/field_navigation.rb:93 lib/sound_rts/playfield.rb:1218
 msgid "There is no space to build here."
 msgstr "Na stavbu tu není místo."
 
-#: lib/sound_rts/playfield.rb:1189
+#: lib/sound_rts/playfield.rb:1214
 msgid "There is no suitable target here."
 msgstr "Není tu vhodný cíl."
 
@@ -39311,7 +39383,7 @@ msgstr "Toto pole je již obsazené."
 msgid "This field is not an available destination."
 msgstr "Na toto pole nelze táhnout."
 
-#: lib/sound_rts/playfield.rb:165
+#: lib/sound_rts/playfield.rb:170
 msgid "This field is not available in this mission."
 msgstr "V této misi takové pole není."
 
@@ -39931,7 +40003,7 @@ msgstr "Kameny v rozkladu"
 msgid "Tiles left: %{count}."
 msgstr "Zbývající kameny: %{count}."
 
-#: lib/sound_rts/map_keys.rb:118 lib/sound_rts/playfield.rb:991 lib/sound_rts/spectator_field.rb:68
+#: lib/sound_rts/map_keys.rb:122 lib/sound_rts/playfield.rb:1015 lib/sound_rts/spectator_field.rb:70
 msgid "Timber"
 msgstr "Dřevo"
 
@@ -39939,7 +40011,7 @@ msgstr "Dřevo"
 msgid "Timber %{count}"
 msgstr "Dřevo %{count}"
 
-#: lib/sound_rts/field_navigation.rb:175 lib/sound_rts/field_navigation.rb:183 lib/sound_rts/playfield.rb:342 lib/sound_rts/playfield.rb:500 lib/sound_rts/spectator_field.rb:89
+#: lib/sound_rts/field_navigation.rb:175 lib/sound_rts/field_navigation.rb:183 lib/sound_rts/playfield.rb:347 lib/sound_rts/playfield.rb:507 lib/sound_rts/spectator_field.rb:91
 msgid "Timber: %{count}."
 msgstr "Dřevo: %{count}."
 
@@ -40154,7 +40226,7 @@ msgstr "Dnešní Denní Krowa už není dostupná. Pro nové slovo se vraťte z�
 msgid "Toggle announcements of placed and removed letters"
 msgstr ""
 
-#: lib/sound_rts/map_keys.rb:128
+#: lib/sound_rts/map_keys.rb:132
 msgid "Toggle audible simulation ticks"
 msgstr "Zapnout nebo vypnout zvuk kroků simulace"
 
@@ -40162,7 +40234,7 @@ msgstr "Zapnout nebo vypnout zvuk kroků simulace"
 msgid "Toggle short card announcements"
 msgstr "Přepnout stručné hlášení karet"
 
-#: lib/sound_rts/map_keys.rb:127
+#: lib/sound_rts/map_keys.rb:131
 msgid "Toggle the minute bell"
 msgstr "Zapnout nebo vypnout minutový signál"
 
@@ -40531,7 +40603,7 @@ msgstr "Bez přístupu k tabulkám serveru nejsou turnaje dostupné."
 msgid "Tournaments whose deadline has passed stay in Current, in the same order, with the status Deadline passed. Only tournaments with all required matches resolved move to Completed."
 msgstr "Turnaje po termínu zůstávají mezi aktuálními ve stejném pořadí se stavem „Termín uplynul“. Mezi ukončené se přesunou až po rozhodnutí všech požadovaných zápasů."
 
-#: lib/sound_rts/playfield.rb:867
+#: lib/sound_rts/playfield.rb:891
 msgctxt "Sound RTS map"
 msgid "Town hall"
 msgstr "Radnice"
@@ -40564,7 +40636,7 @@ msgstr "Obchodovat s"
 msgid "Trade with %{player}: %{details}"
 msgstr "Výměna s hráčem %{player}: %{details}"
 
-#: lib/sound_rts/playfield.rb:1153
+#: lib/sound_rts/playfield.rb:1178
 msgid "Train: %{name}"
 msgstr "Vycvičit: %{name}"
 
@@ -40572,7 +40644,7 @@ msgstr "Vycvičit: %{name}"
 msgid "Training and research"
 msgstr "Výcvik a výzkum"
 
-#: games/generated/rulebooks/sound_rts.rb:23
+#: games/generated/rulebooks/sound_rts.rb:24
 msgid "Training and research in the same building take turns. The count from 0 to 10 tells you how far the current job has progressed. If you cancel the last order, you get its cost back."
 msgstr "V jedné budově probíhá výcvik a výzkum postupně. Počítání od 0 do 10 ti napoví, jak daleko práce pokročila. Když zrušíš poslední objednávku, získáš vynaložené suroviny zpět."
 
@@ -40599,7 +40671,7 @@ msgstr ""
 msgid "Translation support by balteam (budyn1211): each language now has one editable PO file for interface text, game rules and the changelog, making it easier to add and maintain translations without changing game logic."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:863
+#: lib/sound_rts/playfield.rb:887
 msgctxt "Sound RTS map"
 msgid "Transport boat"
 msgstr "Přepravní člun"
@@ -41238,7 +41310,7 @@ msgstr "Nejednoznačná otázka"
 msgid "Undenufe: low cards win, no trumps"
 msgstr "Undenufe: bez trumfů, vyhrávají nízké karty"
 
-#: lib/sound_rts/playfield.rb:739
+#: lib/sound_rts/playfield.rb:763
 msgid "Under construction"
 msgstr "Ve výstavbě"
 
@@ -41270,11 +41342,11 @@ msgstr ""
 msgid "Uneasy allies"
 msgstr "Nejistí spojenci"
 
-#: lib/sound_rts/playfield.rb:964
+#: lib/sound_rts/playfield.rb:988
 msgid "Unexplored"
 msgstr "Neprozkoumáno"
 
-#: lib/sound_rts/map_keys.rb:146
+#: lib/sound_rts/map_keys.rb:149
 msgid "Unexplored sectors"
 msgstr "Neprozkoumané sektory"
 
@@ -41461,15 +41533,15 @@ msgstr "Aktualizace stolu"
 msgid "Updating table status"
 msgstr "Aktualizace stavu stolu"
 
-#: lib/sound_rts/playfield.rb:1081 lib/sound_rts/playfield.rb:750
+#: lib/sound_rts/playfield.rb:1105 lib/sound_rts/playfield.rb:774
 msgid "Upgrade in progress"
 msgstr "Vylepšování probíhá"
 
-#: lib/sound_rts/fleet_presentation.rb:52 lib/sound_rts/playfield.rb:751 lib/sound_rts/playfield.rb:752
+#: lib/sound_rts/fleet_presentation.rb:52 lib/sound_rts/playfield.rb:775 lib/sound_rts/playfield.rb:776
 msgid "Upgrade paused"
 msgstr "Vylepšování pozastaveno"
 
-#: lib/sound_rts/playfield.rb:1152
+#: lib/sound_rts/playfield.rb:1177
 msgid "Upgrade to %{name}"
 msgstr "Vylepšit na %{name}"
 
@@ -41674,11 +41746,11 @@ msgstr "Sestavte slovo z daných písmen a stiskněte Enter. Můžete zadat dal�
 msgid "Use the number keys to select dice by face value and Space to hear them. Enter rolls selected dice or opens the score sheet when none are selected. After the third roll, Enter opens the sheet. B also opens it. Use Up and Down to change rows and Left and Right to move between cells. After rolling, move to the scoring cell of a row with space and press Enter. Escape closes the sheet. S reads game points and Shift+S reads the raw total. Both are in the last row."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:437
+#: lib/sound_rts/playfield.rb:444
 msgid "Use the selected object"
 msgstr "Provést akci s vybraným objektem"
 
-#: lib/sound_rts/map_keys.rb:105
+#: lib/sound_rts/map_keys.rb:109
 msgid "Use the selected object or move to this sector"
 msgstr "Použij označený objekt nebo se přesuň do tohoto sektoru"
 
@@ -41732,7 +41804,7 @@ msgstr ""
 msgid "Usually, you confirm a word by pressing Space after typing it. The exception is Survival, where a correctly completed word is confirmed automatically."
 msgstr ""
 
-#: games/generated/rulebooks/sound_rts.rb:79
+#: games/generated/rulebooks/sound_rts.rb:82
 msgid "V: Health of the selection."
 msgstr "V: Zjisti zdraví vybraných jednotek."
 
@@ -41966,11 +42038,11 @@ msgstr "Viditelnost"
 msgid "Visible dora in your hand: %{count}; not included above. Dora require a winning hand with yaku."
 msgstr "Viditelné dora v tvé ruce: %{count}; nejsou zahrnuty výše. Dora vyžadují vítěznou ruku s jaku."
 
-#: lib/sound_rts/map_keys.rb:145
+#: lib/sound_rts/map_keys.rb:148
 msgid "Visible enemies"
 msgstr "Viditelní nepřátelé"
 
-#: lib/sound_rts/map_keys.rb:143
+#: lib/sound_rts/map_keys.rb:146
 msgid "Visible sectors"
 msgstr "Viditelné sektory"
 
@@ -42002,7 +42074,7 @@ msgstr "Samohlásky na začátku."
 msgid "W (table games): legal winning hand value and points gained."
 msgstr ""
 
-#: games/generated/rulebooks/sound_rts.rb:47
+#: games/generated/rulebooks/sound_rts.rb:50
 msgid "W / Shift+W: Select a building."
 msgstr "W / Shift+W: Vybrat budovu."
 
@@ -42022,7 +42094,7 @@ msgstr "W přidává horní rotaci, Shift+B spodní. N přidává levou boční 
 msgid "W reads a legal winning hand value: fan or han and fu, and the points gained. Without a legal win it does not give a final hand value. Before a Riichi win it excludes hidden ura-dora, so the final value may be higher. U reads your exposed sets, Shift+U those of the other players, and R the hand number, winds and current situation. In Riichi, I reads dora indicators and tiles, your dora count, Riichi declarations, deposits, honba and your furiten restriction. These keys only read information."
 msgstr ""
 
-#: games/generated/rulebooks/sound_rts.rb:20
+#: games/generated/rulebooks/sound_rts.rb:21
 msgid "W selects a building without moving the map. At the barracks, find the unit with A, then press Enter to train one. Give the order again to add another recruit. Choose continuous training to keep recruiting until you stop it; if resources or housing run out, it waits and resumes on its own."
 msgstr "Klávesa W vybere budovu, ale neposune mapu. V kasárnách vyhledej jednotku klávesou A a stisknutím Enteru ji vycvič. Opakováním rozkazu přidáš do fronty další. Můžeš také zvolit nepřetržitý výcvik. Když dojdou suroviny nebo místo, výcvik počká a pak sám pokračuje, dokud ho nezastavíš."
 
@@ -42176,11 +42248,11 @@ msgstr "Čeká se na reakce na kong: %{tile}."
 msgid "Waiting for every participant to be ready."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:1088
+#: lib/sound_rts/playfield.rb:1112
 msgid "Waiting for gold."
 msgstr "Výcvik čeká na zlato."
 
-#: lib/sound_rts/playfield.rb:1087
+#: lib/sound_rts/playfield.rb:1111
 msgid "Waiting for housing."
 msgstr "Výcvik čeká na volné místo."
 
@@ -42212,7 +42284,7 @@ msgstr "Čeká se na hráče."
 msgid "Waiting for responses from: %{players}."
 msgstr "Čeká se na odpovědi: %{players}."
 
-#: lib/sound_rts/playfield.rb:1090
+#: lib/sound_rts/playfield.rb:1114
 msgid "Waiting for stone."
 msgstr "Čeká se na kámen."
 
@@ -42320,7 +42392,7 @@ msgstr ""
 msgid "Waiting for the private solution."
 msgstr "Čekání na soukromé předání řešení."
 
-#: lib/sound_rts/playfield.rb:1091
+#: lib/sound_rts/playfield.rb:1115
 msgid "Waiting for the required building."
 msgstr "Chybí potřebná budova."
 
@@ -42328,7 +42400,7 @@ msgstr "Chybí potřebná budova."
 msgid "Waiting for these players: %{players}."
 msgstr "Čeká se na tyto hráče: %{players}."
 
-#: lib/sound_rts/playfield.rb:1089
+#: lib/sound_rts/playfield.rb:1113
 msgid "Waiting for timber."
 msgstr "Výcvik čeká na dřevo."
 
@@ -42351,7 +42423,7 @@ msgstr "Ve frontě na výcvik: %{count}."
 msgid "Wall"
 msgstr "Zeď"
 
-#: lib/sound_rts/playfield.rb:884
+#: lib/sound_rts/playfield.rb:908
 msgctxt "Sound RTS map"
 msgid "Wall"
 msgstr "Hradba"
@@ -42432,7 +42504,7 @@ msgstr "Zbraň"
 msgid "Welcome to the audio tutorial. Here you will learn the sounds used in this game. Use the arrow keys to browse. Press Space or Enter to play a sound."
 msgstr "Vítejte ve zvukovém průvodci. Zde se seznámíte se zvuky používanými v této hře. K procházení použijte šipky. Zvuk přehrajete stisknutím mezerníku nebo Enter."
 
-#: games/bridge/presentation.rb:243 lib/sound_rts/field_navigation.rb:269 lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:706
+#: games/bridge/presentation.rb:243 lib/sound_rts/field_navigation.rb:269 lib/sound_rts/keyboard_commands.rb:23 lib/sound_rts/playfield.rb:727
 msgid "West"
 msgstr "Západ"
 
@@ -42588,7 +42660,7 @@ msgstr "Při vytváření stolu můžete zvolit jeden až šest sloupců pro zá
 msgid "When creating the table, choose the game speed: half, normal, double or quadruple. It applies to everyone. In a skirmish you also choose a map, teams and difficulty. At normal speed an easy opponent waits at least four minutes before launching an expedition, a normal one two minutes, and a hard one 45 seconds. They can defend their settlement from the start."
 msgstr "Při zakládání stolu nastavíš rychlost pro všechny: poloviční, běžnou, dvojnásobnou nebo čtyřnásobnou. V bitvě vybereš také mapu, týmy a obtížnost. Při běžné rychlosti lehký soupeř nevyrazí na výpravu dříve než za čtyři minuty, běžný za dvě minuty a těžký za 45 sekund. Svou osadu může každý bránit hned od začátku."
 
-#: games/generated/rulebooks/sound_rts.rb:27
+#: games/generated/rulebooks/sound_rts.rb:28
 msgid "When creating the table, choose the game speed: half, normal, double or quadruple. It applies to everyone. In a skirmish you also choose the map and teams."
 msgstr "Při vytváření stolu zvolíte rychlost hry: poloviční, normální, dvojnásobnou nebo čtyřnásobnou. Platí pro všechny. V potyčce vybíráte také mapu a týmy."
 
@@ -42705,7 +42777,7 @@ msgstr ""
 msgid "When you are allowed to see the card, arrows browse it, C reads it all, 1 reads the target and 2–6 the forbidden words. R reads remaining time, S team scores and T the describer and team. Guessers and observers have no active-card reading shortcuts."
 msgstr "Pokud smíte vidět kartu, šipkami ji procházíte, C ji přečte celou, 1 přečte hledané slovo a 2–6 zakázaná slova. R přečte zbývající čas, S skóre týmů a T popisujícího hráče a tým. Hádající hráči a pozorovatelé nemají zkratky pro čtení aktivní karty."
 
-#: games/generated/rulebooks/sound_rts.rb:31
+#: games/generated/rulebooks/sound_rts.rb:33
 msgid "When you are the only human player and all other armies are computer-controlled, Alt+F11 also lets you switch your active army’s map between Player view and Full map. This training aid leaves the computers’ knowledge and normal command requirements unchanged. It is unavailable to active players in a match with another human player, including a human ally, regardless of the spectator setting."
 msgstr "Pokud jsi jediný lidský hráč a ostatní armády řídí počítače, Alt+F11 umožňuje přepínat mezi „Pohled hráče“ a „Celá mapa“ i při velení vlastní armádě. Tato tréninková pomůcka nemění znalosti počítačů ani běžné podmínky rozkazů. V partii s dalším lidským hráčem, i spojencem, aktivní hráči tuto možnost nemají bez ohledu na nastavení pro diváky."
 
@@ -42760,7 +42832,7 @@ msgstr ""
 msgid "When you thaw, you receive five feathers. If another effect gave you feathers while frozen, you keep those too. Freezing and other missed turns count down together, rather than one after the other."
 msgstr ""
 
-#: games/generated/rulebooks/sound_rts.rb:15
+#: games/generated/rulebooks/sound_rts.rb:16
 msgid "When your army is eliminated, you hear a defeat announcement, also saved in All, Combat and Alerts. Other commanders keep fighting. In an elimination skirmish, once your entire team is out, you can explore the remaining battle without controlling its armies. While an ally is still playing, you retain only your team's view. The final result appears when the whole battle ends."
 msgstr "Když je tvá armáda vyřazena, uslyšíš oznámení o porážce. Najdeš ho také v kanálech Vše, Boj a Varování. Ostatní velitelé bojují dál. Ve vyřazovací potyčce můžeš po vyřazení celého svého týmu sledovat zbývající bitvu, ale nemůžeš ovládat její vojska. Dokud některý spojenec hraje, zůstává ti pouze výhled tvého týmu. Konečný výsledek se zobrazí po skončení celé bitvy."
 
@@ -43078,7 +43150,7 @@ msgstr "Odstoupit z této dražby"
 msgid "Withdraw readiness"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:362
+#: lib/sound_rts/playfield.rb:367
 msgid "Withdraw your army from this battle?"
 msgstr "Chceš stáhnout svou armádu z této bitvy?"
 
@@ -43213,7 +43285,7 @@ msgstr ""
 msgid "Words: %{words}. Errors: %{errors}. WPM: %{wpm}."
 msgstr "Slova: %{words}. Chyby: %{errors}. Slov za minutu: %{wpm}."
 
-#: lib/sound_rts/playfield.rb:1126
+#: lib/sound_rts/playfield.rb:1151
 msgid "Work here: build, repair and gather"
 msgstr "Pracovat zde: stavět, opravovat a sbírat suroviny"
 
@@ -43233,20 +43305,20 @@ msgstr ""
 msgid "Work out the given addition, subtraction, multiplication or division. Type the result and press Enter. Divisions have whole-number answers."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:852
+#: lib/sound_rts/playfield.rb:876
 msgctxt "Sound RTS map"
 msgid "Worker"
 msgstr "Dělník"
 
-#: games/generated/rulebooks/sound_rts.rb:16
+#: games/generated/rulebooks/sound_rts.rb:17
 msgid "Workers and supplies"
 msgstr "Dělníci a zásoby"
 
-#: lib/sound_rts/playfield.rb:746
+#: lib/sound_rts/playfield.rb:770
 msgid "Working in this sector"
 msgstr "Pracuje v tomto sektoru"
 
-#: lib/sound_rts/playfield.rb:875
+#: lib/sound_rts/playfield.rb:899
 msgctxt "Sound RTS map"
 msgid "Workshop"
 msgstr "Dílna"
@@ -43308,7 +43380,7 @@ msgstr "X v centimetrech od levého mantinelu"
 msgid "X is measured from the left end and Y from the bottom cushion. Zero degrees points right, 90 up, 180 left and 270 down. C switches spoken directions to clock positions: three, twelve, nine and six. Pocket numbers run from 1 to 6: lower left, lower middle, lower right, upper left, upper middle, upper right. Carom tables have no pockets."
 msgstr ""
 
-#: games/generated/rulebooks/sound_rts.rb:84
+#: games/generated/rulebooks/sound_rts.rb:87
 msgid "X: Timber."
 msgstr "X: Dřevo."
 
@@ -43380,7 +43452,7 @@ msgstr "Už jste u jiného stolu."
 msgid "You are already at this table."
 msgstr "U tohoto stolu již jste."
 
-#: lib/sound_rts/playfield.rb:358
+#: lib/sound_rts/playfield.rb:363
 msgid "You are already observing this battle."
 msgstr "Tuto bitvu už sleduješ jako divák."
 
@@ -43741,7 +43813,7 @@ msgstr ""
 msgid "You command a settlement in real time. In a skirmish, defeat the other sides by destroying their last units and buildings. You start at your town hall with workers. The map cursor is not your army: use the arrows to explore and press Space to hear what is in a sector. Ground you have not scouted does not reveal the enemy."
 msgstr "Osadu řídíš v reálném čase. V bitvě vítězí strana, které jako poslední zbude alespoň jedna jednotka nebo budova. Začínáš u radnice se skupinou dělníků. Šipky pohybují kurzorem po mapě, ne vojskem. Mezerníkem zjistíš, co je v daném sektoru. Nepřítele uvidíš teprve na prozkoumaném území, pokud na něj právě dohlédneš."
 
-#: lib/sound_rts/playfield.rb:1050
+#: lib/sound_rts/playfield.rb:1074
 msgid "You control %{count} unit"
 msgid_plural "You control %{count} units"
 msgstr[0] "Ovládáte %{count} jednotku"
@@ -43940,7 +44012,7 @@ msgstr "Žádnou loď této délky už nemáte."
 msgid "You have no tournaments in this view."
 msgstr "V tomto zobrazení nemáte žádné turnaje."
 
-#: lib/sound_rts/playfield.rb:381
+#: lib/sound_rts/playfield.rb:386
 msgid "You have no units here."
 msgstr "V tomto sektoru nemáš žádné jednotky."
 
@@ -44474,7 +44546,7 @@ msgstr "Vaše flotila: nad vodou zbývá %{left} z %{total} polí."
 msgid "Your flower and season follow your seat wind, not the round wind. Number 1 is East, 2 South, 3 West, 4 North. A complete family replaces its own-tile bonus; the two families score separately."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:214
+#: lib/sound_rts/playfield.rb:219
 msgid "Your force starts at %{place}."
 msgstr "Tvé jednotky začínají v %{place}."
 
@@ -44713,7 +44785,7 @@ msgstr ""
 msgid "Your power: you may swap your hand with your pile with C."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:1198
+#: lib/sound_rts/playfield.rb:1223
 msgid "Your previous orders are still being sent."
 msgstr "Předchozí rozkazy se ještě odesílají."
 
@@ -44793,15 +44865,15 @@ msgstr "Vaše skóre: %{total}."
 msgid "Your train and the trains you share"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:806
+#: lib/sound_rts/playfield.rb:830
 msgid "Your troops: attack at %{place}"
 msgstr "Tvé jednotky: útok %{place}"
 
-#: lib/sound_rts/playfield.rb:805
+#: lib/sound_rts/playfield.rb:829
 msgid "Your troops: melee at %{place}"
 msgstr "Tvé jednotky: boj zblízka %{place}"
 
-#: lib/sound_rts/playfield.rb:804
+#: lib/sound_rts/playfield.rb:828
 msgid "Your troops: ranged attack at %{place}"
 msgstr "Tvé jednotky: ostřelování %{place}"
 
@@ -44816,7 +44888,7 @@ msgstr "Jste na tahu."
 msgid "Your turn. Press B to make your bid."
 msgstr "Jste na tahu. Stisknutím B zadejte svou nabídku."
 
-#: lib/sound_rts/playfield.rb:990
+#: lib/sound_rts/playfield.rb:1014
 msgid "Your units: %{units}"
 msgstr "Tvé jednotky: %{units}"
 
@@ -44875,7 +44947,7 @@ msgstr "Z a Shift+Z procházejí konkrétní kameny, které lze zahrát. Automat
 msgid "Z and Shift+Z visit the next or previous card that can legally be played. With only one unambiguous playable card, the shortcut can play it. It follows the hand's display order, not a strategic recommendation."
 msgstr "Z a Shift+Z přecházejí na následující nebo předchozí kartu, kterou lze podle pravidel zahrát. Pokud existuje pouze jedna jednoznačně hratelná karta, může ji zkratka zahrát. Řídí se pořadím zobrazení karet v ruce, nikoli strategickým doporučením."
 
-#: games/generated/rulebooks/sound_rts.rb:83
+#: games/generated/rulebooks/sound_rts.rb:86
 msgid "Z: Gold."
 msgstr "Z: Zlato."
 
@@ -44966,7 +45038,7 @@ msgstr "Nuly ve škole znemožňují získat další prémie"
 msgid "Zero tokens does not itself eliminate you. You drop out only when a later penalty costs more than you can pay. If you have one token and lose one, you stay; if you must then pay another, you are out. The last active player wins the game."
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:890
+#: lib/sound_rts/playfield.rb:914
 msgctxt "Sound RTS map"
 msgid "Zombie"
 msgstr "Zombie"
@@ -45035,7 +45107,7 @@ msgstr "přijmout výměnu"
 msgid "ace"
 msgstr "eso"
 
-#: lib/sound_rts/playfield.rb:939
+#: lib/sound_rts/playfield.rb:963
 msgctxt "Sound RTS group"
 msgid "air transports"
 msgstr "vzdušné transportéry"
@@ -45071,7 +45143,7 @@ msgstr "ante %{ante}"
 msgid "apostrophe"
 msgstr "apostrof"
 
-#: lib/sound_rts/playfield.rb:936
+#: lib/sound_rts/playfield.rb:960
 msgctxt "Sound RTS group"
 msgid "archers"
 msgstr "lučištníci"
@@ -45128,7 +45200,7 @@ msgstr "bar"
 msgid "base"
 msgstr "základna"
 
-#: lib/sound_rts/playfield.rb:947
+#: lib/sound_rts/playfield.rb:971
 msgctxt "Sound RTS group"
 msgid "battleships"
 msgstr "bitevní lodě"
@@ -45359,7 +45431,7 @@ msgstr "stříška"
 msgid "cash: %{amount}"
 msgstr "hotovost: %{amount}"
 
-#: lib/sound_rts/playfield.rb:938
+#: lib/sound_rts/playfield.rb:962
 msgctxt "Sound RTS group"
 msgid "catapults"
 msgstr "katapulty"
@@ -45513,7 +45585,7 @@ msgstr "vlastní sada kategorií"
 msgid "custom rules; four pawns per player"
 msgstr "vlastní pravidla; čtyři figurky na hráče"
 
-#: lib/sound_rts/playfield.rb:949
+#: lib/sound_rts/playfield.rb:973
 msgctxt "Sound RTS group"
 msgid "dark archers"
 msgstr "temní lučištníci"
@@ -45542,7 +45614,7 @@ msgstr "ohlásit UNO nebo přistihnout hráče, který ho neohlásil"
 msgid "describe the selected card"
 msgstr "popsat vybranou kartu"
 
-#: lib/sound_rts/playfield.rb:946
+#: lib/sound_rts/playfield.rb:970
 msgctxt "Sound RTS group"
 msgid "destroyers"
 msgstr "torpédoborce"
@@ -45610,7 +45682,7 @@ msgstr[2] "%{count} pádů"
 msgid "draft"
 msgstr "návrh tahu"
 
-#: lib/sound_rts/playfield.rb:941
+#: lib/sound_rts/playfield.rb:965
 msgctxt "Sound RTS group"
 msgid "dragons"
 msgstr "draci"
@@ -45849,7 +45921,7 @@ msgstr "zelená skupina"
 msgid "guessed"
 msgstr "uhodnuto"
 
-#: lib/sound_rts/playfield.rb:940
+#: lib/sound_rts/playfield.rb:964
 msgctxt "Sound RTS group"
 msgid "gunships"
 msgstr "bitevní vzducholodě"
@@ -45940,7 +46012,7 @@ msgstr "nesprávně, 0 bodů"
 msgid "individual play"
 msgstr "hra jednotlivců"
 
-#: lib/sound_rts/playfield.rb:935
+#: lib/sound_rts/playfield.rb:959
 msgctxt "Sound RTS group"
 msgid "infantry"
 msgstr "pěchota"
@@ -46081,7 +46153,7 @@ msgstr[2] "splněno s %{count} přezdvihy"
 msgid "magenta group"
 msgstr "purpurová skupina"
 
-#: lib/sound_rts/playfield.rb:942
+#: lib/sound_rts/playfield.rb:966
 msgctxt "Sound RTS group"
 msgid "mages"
 msgstr "mágové"
@@ -46148,7 +46220,7 @@ msgstr "zastavená"
 msgid "navigate the board"
 msgstr "procházet herní plán"
 
-#: lib/sound_rts/playfield.rb:944
+#: lib/sound_rts/playfield.rb:968
 msgctxt "Sound RTS group"
 msgid "necromancers"
 msgstr "nekromanti"
@@ -46280,12 +46352,12 @@ msgstr "oranžová"
 msgid "orange group"
 msgstr "oranžová skupina"
 
-#: lib/sound_rts/playfield.rb:954
+#: lib/sound_rts/playfield.rb:978
 msgctxt "Sound RTS group"
 msgid "orc warriors"
 msgstr "orčí bojovníci"
 
-#: lib/sound_rts/playfield.rb:953
+#: lib/sound_rts/playfield.rb:977
 msgctxt "Sound RTS group"
 msgid "orc workers"
 msgstr "orčí dělníci"
@@ -46428,7 +46500,7 @@ msgstr "předchozí hratelná karta"
 msgid "previous playable tile"
 msgstr "předchozí hratelný kámen"
 
-#: lib/sound_rts/playfield.rb:943
+#: lib/sound_rts/playfield.rb:967
 msgctxt "Sound RTS group"
 msgid "priests"
 msgstr "kněží"
@@ -47082,7 +47154,7 @@ msgstr "změna směru"
 msgid "reviewing answers"
 msgstr "hodnocení odpovědí"
 
-#: lib/sound_rts/playfield.rb:937
+#: lib/sound_rts/playfield.rb:961
 msgctxt "Sound RTS group"
 msgid "riders"
 msgstr "jezdci"
@@ -47195,7 +47267,7 @@ msgstr "loď"
 msgid "side pot %{number}"
 msgstr "vedlejší bank %{number}"
 
-#: lib/sound_rts/playfield.rb:952
+#: lib/sound_rts/playfield.rb:976
 msgctxt "Sound RTS group"
 msgid "skeletons"
 msgstr "kostlivci"
@@ -47256,7 +47328,7 @@ msgstr "roztočit kolo"
 msgid "starting a turn without cards"
 msgstr "zahájení tahu bez karet"
 
-#: lib/sound_rts/playfield.rb:950
+#: lib/sound_rts/playfield.rb:974
 msgctxt "Sound RTS group"
 msgid "stone golems"
 msgstr "kamenní golemové"
@@ -47277,7 +47349,7 @@ msgstr "postupka v barvě"
 msgid "striped balls"
 msgstr "pruhované koule"
 
-#: lib/sound_rts/playfield.rb:948
+#: lib/sound_rts/playfield.rb:972
 msgctxt "Sound RTS group"
 msgid "submarines"
 msgstr "ponorky"
@@ -47435,7 +47507,7 @@ msgstr "dráha"
 msgid "track %{position}"
 msgstr "dráha %{position}"
 
-#: lib/sound_rts/playfield.rb:945
+#: lib/sound_rts/playfield.rb:969
 msgctxt "Sound RTS group"
 msgid "transport boats"
 msgstr "transportní čluny"
@@ -47674,7 +47746,7 @@ msgstr ""
 msgid "without interceptions"
 msgstr ""
 
-#: lib/sound_rts/playfield.rb:934
+#: lib/sound_rts/playfield.rb:958
 msgctxt "Sound RTS group"
 msgid "workers"
 msgstr "dělníci"
@@ -47709,7 +47781,7 @@ msgstr "ano"
 msgid "zlotys"
 msgstr "zloté"
 
-#: lib/sound_rts/playfield.rb:951
+#: lib/sound_rts/playfield.rb:975
 msgctxt "Sound RTS group"
 msgid "zombies"
 msgstr "zombie"

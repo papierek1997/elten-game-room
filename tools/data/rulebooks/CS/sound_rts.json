@@ -11,6 +11,9 @@
           "cs": "Mapu procházej šipkami. Klávesa B přečte obsah sektoru. Posun kurzoru nepřesune vojáky ani neodhalí nepřátele. V běžné bitvě prohraješ ztrátou poslední budovy osady; zdi, brány ani věže se nepočítají. Některé mapy mají vlastní cíl."
         },
         {
+          "cs": "F1 otevře nápovědu Power Games se zkratkami aktuální obrazovky. Ctrl+F1 otevře pravidla, herní zkratky a aktuální nastavení stolu. V obsahu pravidel vyber kapitolu a stiskni Enter, čímž na ni přejdeš; Escape tě vrátí na předchozí obrazovku. F2 a F3 mění hlasitost Power Games, Shift+F2/F3 vybírá skupinu zvuků. F4 zůstává zkratkou pro zveřejnění příspěvku na feedu Eltenu."
+        },
+        {
           "cs": "Radnici, farmu a další blízké budovy poznáš po zvuku. Při přesunu kurzoru uslyšíš, na které straně je řeka. Zvuky neprozradí neviditelného nepřítele."
         },
         {
@@ -40,10 +43,28 @@
           "cs": "E vybere dělníka, Alt+E vyhledá nečinného. Je-li v sektoru vhodný sklad, nečinní dělníci sami těží. Chceš-li určit ložisko, vyber ho Tabulátorem a stiskni Backspace. Dělník může náklad odevzdat ve skladu spojence, suroviny ale získáš ty. Dělníci také opravují poškozené budovy a stroje."
         },
         {
+          "cs": "Pokud zadáš těžbu bez výběru konkrétního ložiska, dělník v cílovém sektoru vybere ložisko s nejkratší dostupnou cestou do vhodného skladu. Zohlední polohu objektů uvnitř sektoru i průchodné cesty. Při stejné vzdálenosti rozhodne číslo objektu. Po vyčerpání ložiska vybere další stejným způsobem. Výslovně určené ložisko má před automatickým výběrem přednost."
+        },
+        {
           "cs": "Vyber jednoho nebo více dělníků, budovu a volné stavební místo. Dělníci staví společně na jednom místě. Loděnice potřebuje břeh, zemní val nebo brána průchod. Při zrušení stavby dostaneš zpět vynaložené suroviny. Farma poskytuje osm jednotek zásobování, radnice jednu. Radnice také léčí živé jednotky v okolí."
         },
         {
+          "cs": "Rozkaz ke stavbě rezervuje zlato a dřevo. Pokud dělník teprve přichází, základy vzniknou až po jeho vstupu do cílového sektoru. Není-li určena konkrétní louka, vybere nejbližší volnou. U skupinového rozkazu rozhodne první příchozí dělník a ostatní mu pomáhají se stejnou stavbou. Louka vybraná Tabulátorem zůstává cílem. Jestliže před založením stavby odvoláš všechny přidělené dělníky, všechny ztratíš nebo mezitím dojde místo, rezervované suroviny se vrátí. Rozkaz čekající ve frontě rezervuje suroviny až ve chvíli, kdy ho dělník začne plnit."
+        },
+        {
+          "cs": "Automatické opravy, práce v sektoru a oprava všech budov upřednostňují budovy s méně než 30 % zdraví. Dělníci se rozdělí mezi ohrožené stavby a snaží se je opravit alespoň na 50 %. Nově vzniklé nebezpečí může přerušit záchranu budovy, která už překročila 30 %. Jakmile nebezpečí pomine, dokončí rozpracované opravy. Další cíl vybírají podle zbývajícího procenta zdraví; při shodě rozhoduje vzdálenost. Místní automatická práce zůstává v daném sektoru a výslovný rozkaz k opravě jednoho objektu má před automatikou přednost."
+        },
+        {
           "cs": "Vyber dělníky, klávesami A nebo Shift+A najdi „Stavění“ a stiskni Enter. V seznamu můžeš hledat budovy podle prvních písmen názvu. Enter vydá rozkaz, Escape se vrátí na mapu a přečte vybrané jednotky. Seskupování je ve výchozím stavu zapnuté. Chceš-li mít jednotlivé stavby znovu přímo pod A/Shift+A, otevři nabídku bitvy klávesou F10 a vypni „Seskupit stavební rozkazy“. Tato osobní volba se uloží a platí i v kampani."
+        },
+        {
+          "cs": "První seznam Stavění obsahuje odemčené budovy, které lze postavit na prohlíženém místě, i když nemáš dost surovin. Tab přepne na úplný seznam včetně zamčených staveb a jejich požadavků. Oba seznamy sledují rozvoj osady a umožňují hledání podle prvních písmen názvu."
+        },
+        {
+          "cs": "Za Stavěním následuje pod A/Shift+A získávání surovin, pomoc při stavbě, opravy a práce v sektoru. Pak najdeš pohyb, body trasy, zastavení a nastupování nebo obsazení stráže. V nabídce Chování nastavíš automatický sběr, automatické opravy a postoj. Dělníci nabízejí postup s útokem, hlídkování, soustředění útoku, blokování průchodu a držení pozice pouze v útočném postoji."
+        },
+        {
+          "cs": "Klávesami W a Shift+W procházíš své budovy. Valy, zdi, brány a obranné věže jsou pod společnou položkou Opevnění, která hlásí celkové obsazení stanovišť. Enter otevře skupinu; u každé stavby uslyšíš její obsazení a polohu. Escape se vrátí k souhrnu skupiny. Věž mágů zůstává samostatnou budovou pro nábor."
         }
       ]
     },
@@ -95,7 +116,10 @@
           "cs": "Ctrl+O přidá počítačového hráče a umožní zvolit jeho obtížnost. Před bitvou může hostitel vybrat počítač v seznamu uživatelů a změnit jeho úroveň klávesami Ctrl+Shift+D. Každý počítač má vlastní nastavení. Při normální rychlosti vyšle snadný soupeř první výpravu nejdříve po čtyřech minutách, normální po dvou minutách a těžký po 45 sekundách. Všichni mohou od začátku bránit svou osadu."
         },
         {
-          "cs": "V týmové bitvě může hostitel sestavit různě velké týmy, třeba dva proti jednomu. Po bitvě si můžeš prohlédnout ztráty i výrobu každé armády. Chceš-li uložit záznam, přepni klávesou F4 ke stolu a stiskni Ctrl+Shift+S. V kampani lze uložit i rozehranou misi. F9 připomene cíl; vítězstvím se odemkne další mise."
+          "cs": "Z mapy bitvy přejdeš klávesou F7 do chatu u stolu. Na mapu se vrátíš klávesami Alt+M."
+        },
+        {
+          "cs": "V týmové bitvě může hostitel sestavit různě velké týmy, třeba dva proti jednomu. Po bitvě si můžeš prohlédnout ztráty i výrobu každé armády. Chceš-li uložit záznam, přepni klávesou Alt+M ke stolu a stiskni Ctrl+Shift+S. V kampani lze uložit i rozehranou misi. F9 připomene cíl; vítězstvím se odemkne další mise."
         },
         {
           "cs": "Nastavení „Pohled diváka“ určuje, co uvidí ten, kdo se připojí během potyčky. Výchozí volba „bez sledování“ umožňuje chatovat a čekat na další bitvu. Volba „se sledováním“ otevře celou mapu, ale nepřidělí armádu. Jako divák stiskni Alt+F11 a vyber „Celá mapa“ nebo jméno hráče; při pohledu hráče uvidíš jen to, co vidí on. Widget stolu uvádí „se sledováním“ nebo „bez sledování“ ještě před připojením."
@@ -131,6 +155,9 @@
         },
         {
           "cs": "Ztráty v jednom sektoru se spojují do krátkých hlášení, například o třech lučištnících a jednom mágovi v B1. Při ztrátě transportu se uvádí vozidlo bez seznamu pasažérů. Souvislé ostřelování zůstává jedinou událostí i když střely míjejí cíl."
+        },
+        {
+          "cs": "Ztráty vojáků, vozidel a budov v jednom sektoru se seskupují po dobu čtyř herních sekund: osm skutečných sekund při poloviční rychlosti, čtyři při běžné, dvě při dvojnásobné a jednu při čtyřnásobné. Mezi hlasovými hlášeními ztrát uplynou nejméně tři skutečné sekundy. Historie se aktualizuje ihned; porážka na seskupení nečeká."
         },
         {
           "cs": "Po boji zazní hlášení „ubráněno“, pokud tvůj tým před střetem držel sektor bez zjištěných nepřátel, nebo „dobyto“, pokud jej získal od nepřítele. Obě hlášení čekají na 15 sekund bez boje týkajícího se daného sektoru, včetně palby přes jeho hranici. V sektoru musí zůstat vojáci tvého týmu, sektor musí být viditelný a nesmějí v něm být zjištění nepřátelé. Počítají se viditelné jednotky a budovy zničené nebo převzaté tvým týmem, nikoli uprchlíci a skrytí cestující. Vstup na prázdné pole hlášení nevyvolá. Ztráta viditelnosti ukončí počítání daného boje."
@@ -257,7 +284,10 @@
           "cs": "Ctrl+Tab / Ctrl+Shift+Tab: Procházet užitečné cíle pro dělníky."
         },
         {
-          "cs": "W / Shift+W: Vybrat budovu."
+          "cs": "Alt+M: Přepnout mezi mapou a stolem."
+        },
+        {
+          "cs": "W / Shift+W: Vybrat budovu nebo Opevnění; Enter otevře skupinu."
         },
         {
           "cs": "Ctrl+W: Zahrň i budovy bez příkazů."
@@ -392,19 +422,25 @@
           "cs": "Esc: Zrušit vybraný rozkaz, pohled nebo cíl."
         },
         {
+          "cs": "Alt+F3: Zjistit dobu trvání bitvy."
+        },
+        {
           "cs": "Ctrl+F3: Zapnout nebo vypnout minutový signál."
         },
         {
           "cs": "Ctrl+Shift+F3: Zapnout nebo vypnout zvuk kroků simulace."
         },
         {
-          "cs": "F1 / Shift+F1 / F2: Nápověda ke klávesám."
-        },
-        {
           "cs": "F10 / Ctrl+C: Otevřít nabídku bojiště."
         },
         {
+          "cs": "F11: Přečíst jména hráčů."
+        },
+        {
           "cs": "Alt+F10: Otevřít možnosti ukončení bitvy."
+        },
+        {
+          "cs": "Alt+F11: Vybrat pohled na mapu; dostupné divákům s povoleným sledováním a při tréninku proti počítačům."
         },
         {
           "cs": "Ctrl: Popsat zaměřený objekt nebo sektor."
@@ -446,7 +482,7 @@
           "cs": "Shift+6–9: Přidat výběr do skupiny."
         },
         {
-          "cs": "Ctrl+arrows / Ctrl+Shift+arrows: Posunout kurzor přes překážky bez pohybu jednotek."
+          "cs": "Ctrl+šipky / Ctrl+Shift+šipky: Posunout kurzor přes překážky bez pohybu jednotek."
         },
         {
           "cs": "Ctrl+Shift+D: Před bitvou změň obtížnost počítače vybraného v seznamu uživatelů; pouze hostitel."

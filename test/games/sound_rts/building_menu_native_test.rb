@@ -15,7 +15,7 @@ class BuildingPreferencesFixture
   end
 end
 class BuildingChoiceDriver < DuckChallengeNativeDriver
-  attr_accessor :steps, :on_open
+  attr_accessor :steps, :on_open, :on_frame
   attr_reader :modal, :selected
   def initialize(steps)
     super()
@@ -32,6 +32,7 @@ class BuildingChoiceDriver < DuckChallengeNativeDriver
     end
     key,characters=@steps.shift
     raise 'Building menu needed an extra key' unless key
+    @on_frame&.call(form,key)
     @selected=form.fields.first.index
     EltenWindow.duck_characters=characters.to_s
     snapshot(tap(key),[])
@@ -50,6 +51,26 @@ field=r::Playfield.new(seat,announce:->(s){said<<s},objective:->{''},presentatio
 view=field.instance_variable_get(:@view)
 workers=seat.roster.select { |row| row[1]==:worker }.map(&:first)
 view.directory_select(workers)
+# Native Tab enters the full catalog; locked entries remain read-only.
+bank=w.instance_variable_get(:@economies)[0]
+saved_bank=bank.gold,bank.wood
+bank.instance_variable_set(:@gold,0); bank.instance_variable_set(:@wood,0)
+driver=BuildingChoiceDriver.new([[0x09,nil],[0x53,'s'],[0x0d,nil]])
+driver.on_open=->(list) do
+  assert(list.options.first.start_with?('Ratusz'),'Development order must start with the settlement')
+  assert(list.options.any? { |s| s.start_with?('Farma') },'Unlocked plans disappeared without resources')
+  assert(list.options.none? { |s| s.start_with?('Stajnie') },'Locked plans leaked into the first list')
+end
+driver.on_frame=->(form,key) do
+  if key==0x53
+    assert_equal(1,form.index,'Tab did not enter the full native catalog')
+    assert(form.fields[1].options.any? { |s| s.start_with?('Stajnie') },'Full catalog omitted the stables')
+  end
+end
+before=seat.summary[:sequence]
+field.send(:choose_building)
+assert_equal(before,seat.summary[:sequence],'Selecting a locked building issued a command')
+bank.instance_variable_set(:@gold,saved_bank[0]); bank.instance_variable_set(:@wood,saved_bank[1])
 driver=BuildingChoiceDriver.new([[0x52,'r'],[0x0d,nil]])
 driver.on_open=->(list){assert(list.options.any? { |s| s.start_with?('Ratusz') && s.include?('Złoto') },'Building name and price missing')}
 before=seat.summary[:sequence]
@@ -66,6 +87,17 @@ assert_equal(before,seat.summary[:sequence])
 assert_equal(workers,view.selection.map(&:first))
 assert(said.last.start_with?('Sterujesz 2 jednostkami: robotnicy.'),said.last)
 assert(!EltenAPI::KeyboardState.current.pressed[0x1b],'Menu leaked Escape')
+
+# An unknown location has no available plans, but Tab still opens the useful
+# full catalog; Escape returns to the same worker selection.
+view.goto(2)
+driver=BuildingChoiceDriver.new([[0x0d,nil],[0x09,nil],[0x1b,nil]])
+driver.on_open=->(list){assert(list.options.empty?,'Unknown ground exposed available buildings')}
+driver.on_frame=->(form,key){assert_equal(1,form.index) if key==0x1b}
+field.send(:choose_building)
+assert(driver.steps.empty?,'Enter on an empty list closed the catalog before Tab could switch lists')
+assert_equal(workers,view.selection.map(&:first))
+view.goto(0)
 
 # The first W is the earthwork, not Workshop; a fortification retains its exit.
 driver=BuildingChoiceDriver.new([[0x57,'w'],[0x0d,nil]])

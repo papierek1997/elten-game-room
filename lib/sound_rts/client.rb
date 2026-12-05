@@ -244,7 +244,7 @@ module GameRoomRTS
       field.new(seat,announce:->(line){ @recording&.field('voice','text'=>line); speak(line) },
         choose:->(title,labels){ GameRoomUI.choose_index(title,labels,program:@program,index:0) },
         objective:-> { _('Defeat the other armies and destroy their settlements.') },
-        confirm:->(line){ confirm(line.dup) },soundscape:mix,skirmish:true,presentation:@presentation,
+        confirm:->(line){ confirm(line.dup) },soundscape:mix,skirmish:true,presentation:@presentation,program:@program,
         participant_name:->(side){ name=@participants&.[](side) if side.is_a?(Integer) && side>=0; GameRoomParticipants.display_name(name) if name })
     end
     def stop_battle

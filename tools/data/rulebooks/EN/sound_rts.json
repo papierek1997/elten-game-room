@@ -11,6 +11,9 @@
           "en": "Explore the map with the arrows. Press B to hear what is in this sector. Moving the cursor does not move your troops or uncover enemies. In a standard skirmish you lose when your last settlement building falls; walls, gates and towers do not count. Some maps have their own objective."
         },
         {
+          "en": "F1 opens Power Games keyboard help for the current screen. Ctrl+F1 opens the rules, in-game shortcuts and current table options. In the rules, select a chapter in the contents and press Enter to jump to it; Escape returns to the previous screen. F2 and F3 adjust Power Games volume, and Shift+F2/F3 selects the sound group. F4 remains available for publishing to the Elten feed."
+        },
+        {
           "en": "The nearby town hall, farm and other working buildings have distinct sounds. The river follows the map cursor in stereo. These sounds never reveal an unseen enemy."
         },
         {
@@ -40,10 +43,28 @@
           "en": "E selects a worker; Alt+E finds an idle one. In a sector with a suitable store, idle workers can gather on their own. To choose a deposit, point to it with Tab and press Backspace. Workers can deliver to an ally’s store without giving away the resources. They can also repair damaged buildings and machines."
         },
         {
+          "en": "When you order gathering without selecting a particular deposit, the worker chooses one in the destination sector with the shortest available route to a suitable store. The choice accounts for positions within the sector and usable passages; equal distances are settled by object number. When that deposit runs out, the worker chooses another in the same way. An explicitly selected deposit remains binding."
+        },
+        {
           "en": "Select one or more workers and choose a building and a free plot. They work on one site together. A shipyard needs a shore; an earthwork or gate needs a passage. Cancelling construction returns what you paid. A farm supports eight units of food; a town hall supplies one and heals nearby living troops."
         },
         {
+          "en": "A building order reserves gold and wood. If the worker is travelling, the foundation appears only after they enter the destination sector. Without a specific meadow selected, they choose the nearest free one. For a group, the first worker to arrive chooses the site and the others help with that same building. A meadow selected with Tab remains the target. Before the foundation appears, cancelling every assigned worker’s task, losing all those workers or running out of space returns the reservation. An order waiting in a queue reserves its materials only when a worker starts carrying it out."
+        },
+        {
+          "en": "Automatic repair, Work here and Repair all give priority to buildings below 30% health. Workers divide between endangered buildings and try to restore them to at least 50%. A new emergency can interrupt a rescue that has already passed 30%. Once the danger has passed, workers finish their current repairs. New targets are chosen by remaining health percentage, then distance when health is equal. Local automation stays within its sector; an explicit order to repair one object remains binding."
+        },
+        {
           "en": "With workers selected, use A or Shift+A to find Building and press Enter. The list starts each entry with the building name and supports typing its first letters. Enter gives the order; Escape returns to the map and reads your selection. Buildings are grouped by default. In the battle menu, F10 → Group building orders lets you restore the individual building orders under A/Shift+A. This preference is saved for you and also applies in the campaign."
+        },
+        {
+          "en": "The first Building list contains plans unlocked at the inspected location, even when you lack resources. Tab switches to the complete catalog, including locked plans and their requirements. Both lists follow the development of your settlement and support searching by the first letters of a name."
+        },
+        {
+          "en": "After Building, A/Shift+A offers gathering, help with construction, repairs and Work here, followed by movement, route points, stopping and boarding or garrison duty. Behavior opens the automatic gathering, automatic repair and stance settings. Workers offer attack-move, patrol, focus fire, block passage and hold position only in Offensive stance."
+        },
+        {
+          "en": "W and Shift+W browse your buildings. Earthworks, walls, gates and defensive towers share one Fortifications entry, which reports total occupied and available posts. Enter opens the group; each building keeps its own occupancy and location. Escape returns to the group summary. The mage tower remains a separate production building."
         }
       ]
     },
@@ -95,7 +116,10 @@
           "en": "Ctrl+O adds a computer and lets you choose its difficulty. Before the battle, the host can select a computer in Users and press Ctrl+Shift+D to change its level. Each computer keeps its own setting. At normal game speed an easy opponent launches its first expedition after at least four minutes, a normal one after two minutes, and a hard one after 45 seconds. All can defend their settlement from the start."
         },
         {
-          "en": "In a team skirmish the host can set unequal sides, for example two against one. After the battle, review each army’s losses and production. To save a replay, switch to the table with F4 and press Ctrl+Shift+S. In a solo campaign you can also save a mission to resume it later. F9 repeats the objective; victory unlocks the next mission."
+          "en": "From the battle map, F7 takes you to the table chat. Press Alt+M to return to the map."
+        },
+        {
+          "en": "In a team skirmish the host can set unequal sides, for example two against one. After the battle, review each army’s losses and production. To save a replay, switch to the table with Alt+M and press Ctrl+Shift+S. In a solo campaign you can also save a mission to resume it later. F9 repeats the objective; victory unlocks the next mission."
         },
         {
           "en": "The Spectator view setting decides what newcomers can see during a skirmish. Without viewing is the default: they can chat and wait for the next battle. With viewing opens the full map without giving them an army. As an observer, press Alt+F11 to choose Full map or a player’s name; that player’s perspective follows their visibility limits. The table widget shows With viewing or Without viewing before you join."
@@ -131,6 +155,9 @@
         },
         {
           "en": "Losses in one sector are grouped into short reports, such as three archers and one mage lost at B1. Losing a transport names the vehicle without listing its passengers. Continuous fire is one incident even when shots miss."
+        },
+        {
+          "en": "Soldiers, vehicles and buildings lost in the same sector are grouped over four seconds of game time: eight real seconds at half speed, four at normal speed, two at double speed and one at quadruple speed. Loss announcements are at least three real seconds apart. The history updates immediately; defeat does not wait for the grouping window."
         },
         {
           "en": "After fighting, a sector is reported as defended if your team held it without detected enemies before the battle, or secured if your team took it from the enemy. Either report waits for 15 seconds without combat involving that sector, including fire across its boundary. Your team must still have troops there, the sector must be visible and no opponents may be detected there. The report counts visible units and buildings destroyed or captured by your team, excluding escaped opponents and hidden passengers. Entering an empty sector does not produce a report. Losing sight of the sector ends that battle’s count."
@@ -257,7 +284,10 @@
           "en": "Ctrl+Tab / Ctrl+Shift+Tab: Browse useful targets."
         },
         {
-          "en": "W / Shift+W: Select a building."
+          "en": "Alt+M: Switch between the battle map and table controls."
+        },
+        {
+          "en": "W / Shift+W: Select a building or Fortifications; Enter opens the group."
         },
         {
           "en": "Ctrl+W: Include buildings without orders."
@@ -392,19 +422,25 @@
           "en": "Esc: Cancel the current order, view or target."
         },
         {
+          "en": "Alt+F3: Elapsed battle time."
+        },
+        {
           "en": "Ctrl+F3: Toggle the minute bell."
         },
         {
           "en": "Ctrl+Shift+F3: Toggle audible simulation ticks."
         },
         {
-          "en": "F1 / Shift+F1 / F2: Keyboard help."
-        },
-        {
           "en": "F10 / Ctrl+C: Open the battle menu."
         },
         {
+          "en": "F11: Read the names of the players."
+        },
+        {
           "en": "Alt+F10: Open battle ending options."
+        },
+        {
+          "en": "Alt+F11: Choose the map view; available to observers with viewing enabled and during practice against computers."
         },
         {
           "en": "Ctrl: Examine the indicated object or sector."

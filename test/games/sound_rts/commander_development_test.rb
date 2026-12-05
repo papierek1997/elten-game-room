@@ -45,7 +45,7 @@ assert(!bot.instance_variable_get(:@enemy).key?(5),'AI knew a fortification in t
 w.step;bot.update
 assert(bot.instance_variable_get(:@enemy).dig(5,5).to_i>0,'Seen fortification did not enter the bot view')
 goal=bot.instance_variable_get(:@development_goal)
-assert(goal&.first==[:build,:forge] || seat.roster.any? { |u| u[1]==:forge },'Fortification did not trigger a siege route')
+assert(goal&.first==[:build,:forge] || seat.roster.any? { |u| u[1]==:forge || u[5]&.first==:build && u[5][2]==:forge },'Fortification did not trigger a siege route')
 
 # An enemy in the home sector releases the reserve for emergency recruitment.
 16.times { w.step }

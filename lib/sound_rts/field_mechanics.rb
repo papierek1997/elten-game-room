@@ -33,6 +33,10 @@ module GameRoomRTS
       u=@owned[seat][id]
       [u.auto_gather!=false,u.auto_repair!=false,u.stance || (World::WORKERS.include?(u.kind) ? :defensive : :offensive)] if u
     end
+    def legacy_gathering_rules!
+      raise ArgumentError, 'gathering rules already in use' unless @tick.zero?
+      @legacy_gathering_rules=true
+    end
     private
     def announce_depletion(seat,sector,material)
       seen=@depleted_announced[seat]
@@ -57,7 +61,8 @@ module GameRoomRTS
     end
     def nearby_workers_job(unit)
       return if unit.aboard || @computer[unit.seat] || unit.seat>=@public_seats || @order_queues.key?(unit.id)
-      return unless !unit.order || unit.order.first==:gather && !@imperative_orders.key?(unit.id)
+      return unless !unit.order || unit.order.first==:gather && !@imperative_orders.key?(unit.id) ||
+        !@legacy_worker_rules && @automatic_repairs[unit.id]&.[](1)==:nearby
       return if unit.auto_gather==false && unit.auto_repair==false
       s=unit.sector
       jobs=(@idle_jobs||={})[[@teams[unit.seat],s]] ||= begin
@@ -65,7 +70,9 @@ module GameRoomRTS
         stores=here.reject(&:unfinished).flat_map { |u| @tree.list(u.kind,'storable_resource_types') }.uniq
         [here.select { |u| wounded?(u) },stores.filter_map { |n| i=n.to_i; i if @stock[s]&.[](i).to_i.positive? }]
       end
-      if unit.auto_repair!=false && (u=jobs[0].find { |v| wounded?(v) && v!=unit && @economies[unit.seat].affords_parts?(maintenance(v.kind).first) })
+      if !@legacy_worker_rules && nearby_repair(unit,jobs[0])
+        return
+      elsif @legacy_worker_rules && unit.auto_repair!=false && (u=jobs[0].find { |v| wounded?(v) && v!=unit && @economies[unit.seat].affords_parts?(maintenance(v.kind).first) })
         set_order(unit,[:repair,u.id])
       elsif !unit.order && unit.auto_gather!=false && !jobs[1].empty?
         i=jobs[1][(unit.id+s)%jobs[1].length]
@@ -74,12 +81,74 @@ module GameRoomRTS
     end
     def store_for(u,material)
       ally=@teams[u.seat]
-      key=[ally,u.sector,material]
+      key=[ally,u.sector,material,(@legacy_gathering_rules ? nil : u.plot)]
       @storage_paths ||= {}
       return @storage_paths[key] if @storage_paths.key?(key)
-      @storage_paths[key]=@friends[ally].flat_map { |n| @depots[n].values }.select { |v|
-        @tree.list(v.kind,'storable_resource_types').include?(material.to_s) && map.next_step(u.sector,v.sector,:land,ally)
-      }.min_by { |v| [map.distance(u.sector,v.sector),v.id] }
+      @storage_paths[key]=if @legacy_gathering_rules
+        @friends[ally].flat_map { |n| @depots[n].values }.select { |v|
+          @tree.list(v.kind,'storable_resource_types').include?(material.to_s) && map.next_step(u.sector,v.sector,:land,ally)
+        }.min_by { |v| [map.distance(u.sector,v.sector),v.id] }
+      else
+        delivery_routes(ally,u.sector,material).min_by { |v,entry,tail| [haul_distance(u.plot,entry)+tail,v.id] }&.first
+      end
+    end
+
+    # Resource points are stable map identifiers; array indices change when
+    # another deposit runs out. An explicit point always overrides automation.
+    def resource_node_for(unit,sector,material,point)
+      nodes=@resource_nodes[sector]
+      return nodes.find { |m,q,p| m==material && q.positive? && (!point || p==point) } if point || @legacy_gathering_rules
+      if unit.work_node && unit.work_node.first(2)==[sector,material]
+        working=nodes.find { |m,q,p| m==material && q.positive? && p==unit.work_node[2] }
+        return working if working
+      end
+      key=[@teams[unit.seat],sector,material]
+      @gathering_nodes||={}
+      cached=@gathering_nodes[key]
+      return cached if cached && cached[1].positive?
+      routes=delivery_routes(*key)
+      @gathering_nodes[key]=nodes.select { |m,q,_| m==material && q.positive? }.min_by do |_,_,p|
+        distance=routes.map { |_,entry,tail| haul_distance(p,entry)+tail }.min
+        [distance || 0,p]
+      end
+    end
+
+    # Share depot routes across workers and deposits for this simulation step.
+    # Follow the same land flow as movement, including detours and wraparound
+    # exits. Local legs use the middle of the passage, independent of lane ID.
+    def delivery_routes(team,sector,material)
+      @delivery_routes||={}
+      @delivery_routes[[team,sector,material]] ||= @friends[team].flat_map { |n| @depots[n].values }.filter_map do |v|
+        next unless @tree.list(v.kind,'storable_resource_types').include?(material.to_s)
+        flow=map.flow(v.sector,:land,team)
+        next unless flow && flow[sector]
+        if sector==v.sector
+          [v,v.plot,0]
+        else
+          s=sector; tail=0; arrival=nil; first=nil
+          until s==v.sector
+            to=flow[s]
+            dx,dy=unit_crossing(s,to)
+            exit=Terrain.point(dx*50,dy*50)
+            first ||= exit
+            tail+=haul_distance(arrival,exit) if arrival
+            arrival=Terrain.point(-dx*50,-dy*50)
+            s=to
+          end
+          [v,first,tail+haul_distance(arrival,v.plot)]
+        end
+      end
+    end
+
+    def haul_distance(a,b)
+      ax,ay=a.divmod(101); bx,by=b.divmod(101)
+      Integer.sqrt(((ax-bx)**2+(ay-by)**2)*1_000_000)
+    end
+
+    def clear_resource_routes
+      @storage_paths&.clear
+      @delivery_routes&.clear
+      @gathering_nodes&.clear
     end
     def resource_target?(seat,arg)
       return false unless arg.is_a?(Array) && arg.size.between?(2,3)
@@ -157,7 +226,7 @@ module GameRoomRTS
           remember_confirmed_order(seat,action,arg,[id])
           successes+=1
           if flags.zero?
-            @order_queues.delete(id)
+            clear_order_queue(id)
             if mobile_transport?(u) && %i[move position].include?(action)
               set_priority(u,true)
               u.engaged_until=@tick

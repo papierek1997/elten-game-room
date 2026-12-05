@@ -13,6 +13,10 @@
           "pl": "Strzałkami zwiedzasz mapę. Naciśnij B, żeby usłyszeć, co znajduje się w danym sektorze. Przesunięcie kursora nie porusza wojska ani nie odkrywa przeciwników. W zwykłej potyczce przegrywasz po utracie ostatniego budynku osady. Mury, bramy i wieże się nie liczą. Niektóre mapy mają własny cel."
         },
         {
+          "en": "F1 opens Power Games keyboard help for the current screen. Ctrl+F1 opens the rules, in-game shortcuts and current table options. In the rules, select a chapter in the contents and press Enter to jump to it; Escape returns to the previous screen. F2 and F3 adjust Power Games volume, and Shift+F2/F3 selects the sound group. F4 remains available for publishing to the Elten feed.",
+          "pl": "F1 otwiera pomoc PowerGames ze skrótami bieżącego ekranu. Ctrl+F1 otwiera zasady, skróty gry i aktualne ustawienia stołu. W zasadach wybierz rozdział w spisie treści i naciśnij Enter, żeby do niego przejść; Escape wraca do poprzedniego ekranu. F2 i F3 regulują głośność PowerGames, a Shift+F2/F3 wybiera grupę dźwięków. F4 pozostaje skrótem publikowania na feedzie Eltena."
+        },
+        {
           "en": "The nearby town hall, farm and other working buildings have distinct sounds. The river follows the map cursor in stereo. These sounds never reveal an unseen enemy.",
           "pl": "Ratusz, farma i inne pobliskie budynki mają charakterystyczne odgłosy. Gdy przesuwasz kursor, usłyszysz, po której stronie płynie rzeka. Odgłosy nie zdradzają pozycji niewidocznego przeciwnika."
         },
@@ -100,8 +104,12 @@
           "pl": "Ctrl+O dodaje komputer i pozwala wybrać jego poziom trudności. Przed bitwą gospodarz może zaznaczyć komputer na liście użytkowników i zmienić jego poziom skrótem Ctrl+Shift+D. Każdy komputer ma własne ustawienie. Przy normalnym tempie łatwy bot wyruszy na pierwszą wyprawę najwcześniej po czterech minutach, normalny po dwóch minutach, a trudny po 45 sekundach. Każdy może od początku bronić swojej osady."
         },
         {
-          "en": "In a team skirmish the host can set unequal sides, for example two against one. After the battle, review each army’s losses and production. To save a replay, switch to the table with F4 and press Ctrl+Shift+S. In a solo campaign you can also save a mission to resume it later. F9 repeats the objective; victory unlocks the next mission.",
-          "pl": "W potyczce drużynowej gospodarz może ustawić nierówne siły, np. dwóch na jednego. Po bitwie sprawdzisz straty i produkcję każdej armii. Żeby zapisać powtórkę, przejdź do stołu klawiszem F4 i naciśnij Ctrl+Shift+S. W kampanii jednoosobowej możesz też zachować misję, żeby później ją dokończyć. F9 przypomina cel; zwycięstwo odblokowuje kolejną misję."
+          "en": "From the battle map, F7 takes you to the table chat. Press Alt+M to return to the map.",
+          "pl": ""
+        },
+        {
+          "en": "In a team skirmish the host can set unequal sides, for example two against one. After the battle, review each army’s losses and production. To save a replay, switch to the table with Alt+M and press Ctrl+Shift+S. In a solo campaign you can also save a mission to resume it later. F9 repeats the objective; victory unlocks the next mission.",
+          "pl": "W potyczce drużynowej gospodarz może ustawić nierówne siły, np. dwóch na jednego. Po bitwie sprawdzisz straty i produkcję każdej armii. Żeby zapisać powtórkę, przejdź do stołu klawiszem Alt+M i naciśnij Ctrl+Shift+S. W kampanii jednoosobowej możesz też zachować misję, żeby później ją dokończyć. F9 przypomina cel; zwycięstwo odblokowuje kolejną misję."
         },
         {
           "en": "The Spectator view setting decides what newcomers can see during a skirmish. Without viewing is the default: they can chat and wait for the next battle. With viewing opens the full map without giving them an army. As an observer, press Alt+F11 to choose Full map or a player’s name; that player’s perspective follows their visibility limits. The table widget shows With viewing or Without viewing before you join.",
@@ -141,8 +149,8 @@
           "pl": "- Alerty: wyczerpane złoża, utracone budynki i kapitulacje."
         },
         {
-          "en": "Ctrl+- reads the previous event and Ctrl+= the next one. Each channel remembers where you stopped reading. Reading an event moves the map cursor to its sector, except for a capitulation. Important warnings are still announced while you browse another channel. F5 and F6 keep Elten's volume controls.",
-          "pl": "Ctrl+- czyta poprzednie zdarzenie, a Ctrl+= następne. Każdy kanał pamięta miejsce przeglądania. Odczyt zdarzenia przenosi kursor mapy do jego sektora, z wyjątkiem kapitulacji. Ważne ostrzeżenia nadal są ogłaszane, gdy przeglądasz inny kanał. F5 i F6 zachowują regulację głośności Eltena."
+          "en": "Ctrl+- reads the previous event and Ctrl+= the next, without moving the map cursor. Each channel remembers your position. Reaching either end does not repeat an entry. Important warnings still speak while you browse another channel. F5 and F6 retain Elten's volume controls.",
+          "pl": "Ctrl+- czyta poprzedni wpis, a Ctrl+= następny, bez przesuwania widoku mapy. Każdy kanał pamięta miejsce czytania. Na końcu ani początku listy wpis się nie powtarza. Ważne ostrzeżenia nadal są ogłaszane podczas przeglądania innego kanału. F5 i F6 zachowują regulację głośności Eltena."
         }
       ]
     },
@@ -185,6 +193,10 @@
         {
           "en": "Ctrl+Tab / Ctrl+Shift+Tab: Browse useful targets.",
           "pl": "Ctrl+Tab / Ctrl+Shift+Tab: Wskazuj obiekty przydatne robotnikom."
+        },
+        {
+          "en": "Alt+M: Switch between the battle map and table controls.",
+          "pl": "Alt+M: Przełącz między mapą a stołem."
         },
         {
           "en": "W / Shift+W: Select a building.",
@@ -367,6 +379,10 @@
           "pl": "Esc: Anuluj wybór rozkazu, tryb widoku lub wskazanie celu."
         },
         {
+          "en": "Alt+F3: Elapsed battle time.",
+          "pl": "Alt+F3: Sprawdź, ile trwa bitwa."
+        },
+        {
           "en": "Ctrl+F3: Toggle the minute bell.",
           "pl": "Ctrl+F3: Włącz lub wyłącz sygnał minutowy."
         },
@@ -375,16 +391,20 @@
           "pl": "Ctrl+Shift+F3: Włącz lub wyłącz sygnał każdego kroku symulacji."
         },
         {
-          "en": "F1 / Shift+F1 / F2: Keyboard help.",
-          "pl": "F1 / Shift+F1 / F2: Pomoc dotycząca klawiszy."
-        },
-        {
           "en": "F10 / Ctrl+C: Open the battle menu.",
           "pl": "F10 / Ctrl+C: Otwórz menu pola bitwy."
         },
         {
+          "en": "F11: Read the names of the players.",
+          "pl": "F11: Odczytaj nazwy graczy."
+        },
+        {
           "en": "Alt+F10: Open battle ending options.",
           "pl": "Alt+F10: Otwórz opcje zakończenia partii."
+        },
+        {
+          "en": "Alt+F11: Choose the map view; available to observers with viewing enabled and during practice against computers.",
+          "pl": "Alt+F11: Wybierz widok mapy; dostępne dla obserwatorów z włączonym podglądem oraz podczas treningu z komputerami."
         },
         {
           "en": "Ctrl: Examine the indicated object or sector.",
@@ -440,7 +460,7 @@
         },
         {
           "en": "Ctrl+arrows / Ctrl+Shift+arrows: Explore across blocked passages without moving units.",
-          "pl": "Ctrl+arrows / Ctrl+Shift+arrows: Przesuń kursor przez przeszkody, nie ruszając wojsk."
+          "pl": "Ctrl+strzałki / Ctrl+Shift+strzałki: Przesuń kursor przez przeszkody, nie ruszając wojsk."
         },
         {
           "en": "Ctrl+Shift+D: Change the selected computer's difficulty in Users before the battle; host only.",

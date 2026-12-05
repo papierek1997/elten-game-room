@@ -57,7 +57,7 @@ module GameRoomRTS
     end
 
     def board_rider(ship,u)
-      @order_queues.delete(u.id)
+      clear_order_queue(u.id)
       @imperative_orders.delete(u.id)
       set_order(u,nil)
       @sites[u.sector].delete(u.id)

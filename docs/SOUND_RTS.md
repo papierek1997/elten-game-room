@@ -7,13 +7,15 @@ The normal Power Games installer is built from `main`.
 
 ## Current experimental build
 
-This revision is based on Power Games 2.0.6.16, build 279. It adds per-bot
+This revision is based on Power Games 2.0.6.17, build 280. It adds per-bot
 difficulty, event channels, clearer orders/production feedback, guarded
 earthworks and shores, delivery-and-return orders, paused research/building
 upgrades, and the fleet/fire rules described below. Keep all test participants
-on the same revision; it uses private battle dialect 7, handover journal 6
-and mission format 5. Handover journals 4 and 5 retain their original bot
-strategy when replayed. Campaign commanders also retain the existing strategy.
+on the same revision; it uses private battle dialect 9, handover journal 8
+and mission format 7. Handover journals 4–7 and mission formats 5–6 retain
+their previous deposit/depot choices. Handover journals 4–6 and mission format
+5 also retain the previous construction and automatic repair rules. Journals 4
+and 5 also retain their original bot strategy.
 It is a source-branch test build, not a new official Power Games release.
 
 An online table has at most eight playing seats, humans and bots combined.
@@ -30,8 +32,45 @@ For joint playtesting, cover these paths:
   Three separate incoming attacks in a minute should warn about harassment,
   with reminders no more often than every 30 seconds during further attacks.
 - Use A/Shift+A to open Building for selected workers, search by name, confirm
-  once or cancel with Escape. F10's Group building orders preference restores
+  once or cancel with Escape. The first list contains unlocked, placeable plans
+  even without resources; native Tab opens the full catalog. Both lists follow
+  development order. F10's Group building orders preference restores
   the flat list and is shared with the campaign, not other table participants.
+- Worker work orders follow Building directly. Behavior groups automatic
+  gathering, automatic repair and stance. Attack-move, patrol, focus fire,
+  block and hold are offered only by offensive workers; soldiers in a mixed
+  selection keep their own eligible orders.
+- Building reserves materials when the order executes. A remote foundation
+  appears only when the first assigned worker enters its sector. Automatic
+  meadow choice minimizes squared distance from that arrival point, with the
+  packed point as a deterministic tie break; an explicit plot remains binding.
+  Group and queued group orders share one project. Cancelling all assignments,
+  losing the last assigned worker or finding the site occupied refunds once.
+  A queued member retains a paid project while completing an earlier task.
+  Pending projects reserve IDs, not map objects, vision or prerequisites.
+- Automatic repairs rescue buildings below 30% health up to at least 50%,
+  sharing workers across emergencies, then finish ordinary repairs. A new
+  uncovered critical building can interrupt a rescue already above 30%.
+  Explicit single-target repair remains binding. Local automation and Work
+  here stay local; Repair all retains its own reachable-building scope.
+  Per-worker reviews are spaced by four simulation ticks, with shared site
+  candidates and stable assignments between reviews. Death, conversion,
+  retasking and boarding release assignments.
+- General gathering orders choose a live deposit of the requested material
+  in the target sector by its shortest available hauling route to a suitable
+  completed allied depot. Distance follows the land flow, including blocked
+  passages and wraparound exits, with local legs through passage centres;
+  lane offsets and movement speed do not affect the ranking. Equal distances
+  use the deposit's stable packed point ID, not its changing array index.
+  Delivery chooses a depot using the same distance, then its entity ID.
+  Explicit resource points remain binding and an extraction already underway
+  finishes before reconsideration. Without any depot, gathering retains its
+  existing collect-and-wait behavior. Cached route geometry and deposit choices
+  are shared within a simulation step; an exhausted cached node is reconsidered
+  immediately for subsequent workers. These choices do not use match RNG.
+- W/Shift+W includes one Fortifications entry with total occupied/capacity posts.
+  Enter opens earthworks, walls, gates and defensive towers; individual entries
+  keep their occupancy and location. The mage tower remains outside this group.
 - Check research progress with V, including while paused for recruitment.
   Available building orders state costs; blocked ones state prerequisites first.
 - Join during a battle with and without spectator viewing enabled. Surrender
@@ -172,7 +211,16 @@ location, available workers and current goal. Arrows explore neighbouring
 sectors without moving troops. B describes the sector. E selects a worker, Tab points at a deposit,
 and Backspace orders that worker to gather. W selects a building. Press A or Shift+A to browse its
 orders and Enter to give the selected order. Space locates your selection; selecting alone does not
-move the listener. F4 switches to the table, where Tab moves through chat, history and people as usual.
+move the listener. Alt+M switches between the map and the last table field, where Tab moves through chat, history and people as usual.
+
+F1 uses the standard Power Games keyboard-help document, including the return
+to the map when reading help from chat. Ctrl+F1 opens the shared rules picker:
+rules with a navigable contents list, in-game shortcuts, and current table
+options. Help retains map focus and lets the game timer continue, including
+in the solo campaign. F2/F3 and Shift+F2/F3 retain Power Games volume and sound
+group controls; F4 remains Elten's feed action. Alt+F3 reads elapsed battle
+time. F7 focuses chat; F11 reads player names without moving focus. Observers
+use the same help, table toggle and clock shortcuts.
 
 Select workers, choose timber or gold and give the order once. They travel
 to a deposit, work, return their load and repeat until interrupted or the
@@ -416,9 +464,17 @@ using the listener already carried by the private sector query. Local movement
 cues therefore survive unrelated remote mining traffic. No new audio assets are
 required for this repair; subjective audibility still needs a listening session.
 
-Critical building losses and combat warnings bypass the economy speech spacing
-and keyboard quiet period. Urgent speech is at most one per second of simulation
-time and expires after two seconds; history is ingested immediately. Remote
+Combat warnings bypass the economy speech spacing and keyboard quiet period.
+Losses of troops, vehicles and buildings share per-sector four-simulation-second
+history windows (16 ticks): 8/4/2/1 real seconds at speeds 0.5/1/2/4. History is
+updated immediately, including late network batches grouped by their event time.
+Unspoken loss counts are separate from history and coalesce during a minimum
+three-real-second speech interval. The pending queue is bounded to 16 sectors;
+its eight-real-second expiry starts only after the grouping window is ready.
+Background presentation and defeat clear pending speech, preserving history.
+Other urgent speech retains its one-simulation-second spacing and two-second
+expiry. Existing incident/sector windows already scale with simulation speed;
+they must not be divided by speed again. Remote
 alert requests precede map/roster pagination and preserve up to 128 notices,
 instead of discarding all but twelve. Sustained attacks on one sector produce
 one incident and at most one update to mixed combat; more than eight seconds
@@ -505,11 +561,11 @@ counts and parameters remain authored. Both briefings announce the research.
 Campaign tests now conserve spell mana, assemble armies and coordinate assaults;
 they do not spawn troops, edit health or invoke victory triggers.
 
-The private battle dialect is `pg-rts-private-5`, host handoff channel is
-`pg-rts-handoff-4`, and deterministic mission/handoff journals are format 4.
-Old simulation saves are rejected rather than silently replayed under different
-combat rules. Files and campaign unlocks are not deleted. Audio recordings keep
-their existing format. Multiplayer participants need the same revision.
+The original fleet and fire playtest used `pg-rts-private-5` and format 4
+journals. For the current revision and the older journals it can replay, see
+[Current experimental build](#current-experimental-build). Multiplayer players
+need the same revision; these changes do not delete saves, campaign unlocks or
+audio recordings.
 
 Regression coverage includes model combat/economy, the serialized private
 protocol, native Elten A/Enter control delivery, paused-project and active-spell

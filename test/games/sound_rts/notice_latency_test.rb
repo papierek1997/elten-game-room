@@ -7,11 +7,11 @@ a=rts::Alerts.new
 a.ingest([[0,:built,0,:farm,1]],tick:0)
 a.user_input(1)
 loss=[1,:lost,0,:mill,1]
-assert_equal(loss,a.ingest([loss],tick:1),'Building loss waited behind economic speech or keyboard use')
+assert_equal(nil,a.ingest([loss],tick:1),'Building losses must join the sector window')
 a.select_channel(:alerts)
-assert_equal(loss,a.browse(-1),'History waited for automatic speech')
-a.ingest([[2,:attack,1,:ranged,1]],tick:2)
-assert_equal(:attack,a.ingest([],tick:5)&.[](1),'Combat warning waited more than one second')
+assert_equal([1,:losses,0,{mill:1},1],a.browse(-1),'History waited for automatic speech')
+assert_equal(:attack,a.ingest([[2,:attack,1,:ranged,1]],tick:2)&.[](1),'Combat warning waited for the loss window')
+assert_equal(:losses,a.ingest([],tick:17)&.[](1))
 
 w=rts::World.new(map:rts::Terrain.new(4,1,types:[:plain]*4,passages:[[0,1],[1,2],[2,3]]),starts:[0,3],deposits:{0=>[1,0]},workers:12)
 seat=rts::Seat.new(w,0)

@@ -61,7 +61,7 @@ module GameRoomRTS
         mix=Soundscape.new(bank,story.world.map.width)
         field=Playfield.new(story.journal.controller,announce:announce,
           choose:->(title,options){ @choose.call(title,options,0) },
-          objective:story.method(:goal),opening:(story.opening unless snapshot),confirm:@confirm,soundscape:mix,presentation:@presentation)
+          objective:story.method(:goal),opening:(story.opening unless snapshot),confirm:@confirm,soundscape:mix,presentation:@presentation,program:@program)
         leave=Button.new(_('Leave mission'))
         save=Button.new(_('Save mission'))
         save.on(:press) { @say.call(@journey.save_mission ? _('Mission saved.') : _('The mission could not be saved.')) }
@@ -70,6 +70,7 @@ module GameRoomRTS
         fields=[field.grid,save,replay,leave].compact
         form=GameRoomUI::Form.new(fields,program:@program,quiet:true)
         form.extend(MapTabRouting)
+        form.game_room_background_help_enabled=true
         form.cancel_button=leave
         GameRoomRules.bind_ctrl_f1(form,fields,&@rules) if @rules
         leave.on(:press) do

@@ -16,8 +16,8 @@ assert_equal(nil,alerts.ingest(notes,tick:0))
   alerts.select_channel(channel)
   assert_equal({air_transport:1},alerts.browse(-1)[3],'Loss waited for speech before entering history')
 end
-assert_equal(:losses,alerts.ingest([],tick:4)[1])
-assert_equal(nil,alerts.ingest(notes,tick:5),'Retransmission duplicated the loss')
+assert_equal(:losses,alerts.ingest([],tick:16)[1])
+assert_equal(nil,alerts.ingest(notes,tick:17),'Retransmission duplicated the loss')
 
 # Interleaved same-tick kinds coalesce before the bounded wire queue, too.
 200.times { |i| w.send(:notice,0,:lost,0,i.even? ? :archer : :mage) }

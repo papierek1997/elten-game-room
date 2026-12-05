@@ -12,7 +12,7 @@ source.hold_for('Bob')
 transfer=source.transfer(recipient:'Bob',confirmed_owner:'Bob')
 bytes=(0...transfer.parts).map { |i| Base64.strict_decode64(transfer.part(i)['body']) }.join
 head,rows=JSON.parse(bytes)
-assert_equal(6,head[0])
+assert_equal(8,head[0])
 assert_equal(1,rows.length,'Bot movement filled the human command journal')
 assert_equal(0,rows.first[1])
 
@@ -30,14 +30,18 @@ head[3]='0'*64
 tampered=recover.call([head,rows])
 assert_raises(k::Invalid) { until tampered.restore_step(budget:16);end }
 # Old compact journals must retain their planner, not merely their JSON shape.
-legacy=k.new(**config,owner:'Alice')
-legacy.instance_variable_set(:@journal_version,5)
-legacy.instance_variable_set(:@commanders,{2=>GameRoomRTS::Commander.new(legacy.seat(2),difficulty: :normal,seed:44,strategy:1)})
-1000.times { legacy.step }
-legacy.hold_for('Bob')
-tx=legacy.transfer(recipient:'Bob',confirmed_owner:'Bob')
-document=JSON.parse((0...tx.parts).map { |i| Base64.strict_decode64(tx.part(i)['body']) }.join)
-old_copy=recover.call(document)
-until old_copy.restore_step(budget:32);end
-3.times { |seat| assert_equal(legacy.world.roster(seat),old_copy.world.roster(seat),'Old planner replay diverged') }
+[5,6,7].each do |version|
+  legacy=k.new(**config,owner:'Alice')
+  legacy.instance_variable_set(:@journal_version,version)
+  legacy.world.legacy_worker_rules! if version<7
+  legacy.world.legacy_gathering_rules!
+  legacy.instance_variable_set(:@commanders,{2=>GameRoomRTS::Commander.new(legacy.seat(2),difficulty: :normal,seed:44,strategy:version==5 ? 1 : 2)})
+  1000.times { legacy.step }
+  legacy.hold_for('Bob')
+  tx=legacy.transfer(recipient:'Bob',confirmed_owner:'Bob')
+  document=JSON.parse((0...tx.parts).map { |i| Base64.strict_decode64(tx.part(i)['body']) }.join)
+  old_copy=recover.call(document)
+  until old_copy.restore_step(budget:32);end
+  3.times { |seat| assert_equal(legacy.world.roster(seat),old_copy.world.roster(seat),'Old worker/planner replay diverged') }
+end
 puts 'Compact handover: bounded human history, regenerated bots and rejected computer-digest mismatch passed.'

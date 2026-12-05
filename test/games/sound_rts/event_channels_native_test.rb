@@ -58,12 +58,12 @@ press.call(17,16,187)
 assert_equal('All',said.last)
 press.call(17,16,189)
 assert_equal('Alerts',said.last)
-press.call(115)
+press.call(18,77)
 assert_equal(1,form.index)
 before=said.dup
 press.call(17,16,187)
 assert_equal(before,said)
-press.call(115)
+press.call(18,77)
 assert_equal(0,form.index)
 
 # Labels resolve at presentation time on the same field.

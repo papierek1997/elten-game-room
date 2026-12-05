@@ -268,6 +268,12 @@ module GameRoomRTS
         end
       end
       if construct && turn.builder && affordable?(turn.economy,World::BUILDINGS.fetch(construct))
+        # A paid foundation may still be travelling with its workers. Its
+        # own roster order describes the plan without exposing unseen sites.
+        if turn.workers.any? { |u| u[5]&.first==:build && u[5][2]==construct }
+          turn.builder=nil
+          return
+        end
         land=@chart.travelled(:land,turn.builder[2])
         target = mine_site || turn.visible.sort_by { |s| [land.fetch(s,10000),distance(turn.home,s),s] }.find do |s|
           land.key?(s) && !@enemy.key?(s) && @seat.can_build?(construct,s)

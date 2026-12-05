@@ -4,22 +4,26 @@ require_relative '../context_help'
 
 module GameRoomRTS
   # The native Form handles Tab before giving the focused grid an update.
-  # Tab (including Ctrl+Tab) belongs to the map. F4 traverses table
-  # switches between map and ordinary table controls without rebuilding either.
+  # Tab (including Ctrl+Tab) belongs to the map. Alt+M switches between
+  # map and ordinary table controls without rebuilding either.
   module MapTabRouting
+    using GameRoomLocalization::Translations
     # The native quick action dispatcher runs before Form#update. Let only
     # the map's own handler run its F keys; global bindings return in chat.
-    MAP_FUNCTION_KEYS=[1,-1,2,3,4,-4,7,8,9,10,11,15,-15].freeze
+    MAP_FUNCTION_KEYS=[7,8,9,10,11,15,-15].freeze
     MAP_KEY_HANDLED=GameRoomUI::HotkeyAction.new(-> {}).freeze
+    def get_tips
+      super.to_a+[GameRoomContextHelp.shortcut_tip('Alt+M',_('Switch between the battle map and table controls'))]
+    end
     def game_room_hotkey_action(key)
-      return MAP_KEY_HANDLED if key==4 && !game_room_background_help? && fields.any? { |f| f.is_a?(MapGrid) }
       return MAP_KEY_HANDLED if fields[index].is_a?(MapGrid) && !game_room_background_help? && MAP_FUNCTION_KEYS.include?(key)
       super
     end
     def update
       g=fields[index]
       active=!game_room_background_help?
-      toggle=active && (keyboard_binding_pressed?([115],first:true) || keyboard_binding_pressed?([115,:shift],first:true))
+      toggle=active && keyboard_binding_pressed?([:m,:option],first:true)
+      cancel_pending_alt_menu if toggle
       if g.is_a?(MapGrid) && active
         @rts_escape_owned=g.escape_context? && keyboard_binding_pressed?([27])
         g.table_field_request=:chat if keyboard_binding_pressed?([118],first:true)
@@ -60,7 +64,7 @@ module GameRoomRTS
     end
     private :rts_chat_field
     # ShortcutFormBehavior normally gives the table first refusal on every
-    # key it registered. On this field the map owns its exact chords; F4
+    # key it registered. On this field the map owns its exact chords; Alt+M
     # restores normal table shortcuts, including Ctrl+T, in the other fields.
     def key_processed(key)
       field=fields[index]
@@ -123,18 +127,17 @@ module GameRoomRTS
       single.call([:home,:shift],:follow,'Shift+Home',_('Follow the selected unit'))
       single.call([:space,:control],:immersion,'Ctrl+Space',_('Listen from the selected unit'))
       single.call(27,:escape_map,'Esc',_('Cancel the current order, view or target'))
-      single.call(:f3,:battle_clock,'F3',_('Elapsed battle time'))
+      single.call([:f3,:option],:battle_clock,'Alt+F3',_('Elapsed battle time'))
       single.call([:f3,:control],:toggle_bell,'Ctrl+F3',_('Toggle the minute bell'))
       single.call([:f3,:control,:shift],:toggle_tick,'Ctrl+Shift+F3',_('Toggle audible simulation ticks'))
-      bind.call(:f1,:help_next);bind.call(113,:help_back);bind.call([:f1,:shift],:help_back)
-      tip.call('F1 / Shift+F1 / F2',_('Keyboard help'))
       bind.call(121,:battle_menu);bind.call([:c,:control],:battle_menu)
       tip.call('F10 / Ctrl+C',_('Open the battle menu'))
       single.call([121,:option],:end_battle,'Alt+F10',_('Open battle ending options')) if @skirmish
       if @seat.respond_to?(:practice_allowed?) && @seat.practice_allowed?
         single.call([122,:option],:practice_view,'Alt+F11',_('Choose the map view'))
       end
-      tip.call('F7 / F11',_('Open chat or hear the names of the players'))
+      tip.call('F7',_('Open the table chat'))
+      tip.call('F11',_('Read the names of the players'))
       tip.call('Ctrl',_('Examine the indicated object or sector'))
       single.call(:f8,:zoom,'F8',_('Explore inside the sector'))
       single.call(:f9,:objective,'F9',_('Current objective'))
@@ -159,7 +162,7 @@ module GameRoomRTS
       tip.call('Ctrl+6–9',_('Save the selection as a group'))
       tip.call('6–9',_('Select a saved group'))
       tip.call('Shift+6–9',_('Add the selection to a group'))
-      tip.call('Ctrl+arrows / Ctrl+Shift+arrows',_('Explore across blocked passages without moving units'))
+      tip.call(_('Ctrl+arrows / Ctrl+Shift+arrows'),_('Explore across blocked passages without moving units'))
       [_('Arrows: explore one sector.'), _('Shift+arrows: move the map cursor five sectors.'), *tips].each { |s| @grid.add_tip(s) }
     end
 
@@ -167,8 +170,8 @@ module GameRoomRTS
       pair.call(:tab,:next_object,:previous_object,'Tab / Shift+Tab',_('Browse objects in this sector'))
       bind.call([:tab,:control],:useful_target);bind.call([:tab,:control,:shift],:previous_useful)
       tip.call('Ctrl+Tab / Ctrl+Shift+Tab',_('Browse useful targets'))
-      tip.call('F4',_('Switch between the battle map and table controls'))
-      pair.call(:w,:buildings,:previous_building,'W / Shift+W',_('Select a building'))
+      tip.call('Alt+M',_('Switch between the battle map and table controls'))
+      pair.call(:w,:buildings,:previous_building,'W / Shift+W',_('Select a building or Fortifications; Enter opens the group'))
       single.call([:w,:control],:all_buildings,'Ctrl+W',_('Include buildings without orders'))
       single.call([:w,:option],:idle_building,'Alt+W',_('Select an idle building'))
       pair.call(:e,:worker_one,:worker_prev,'E / Shift+E',_('Select one worker'))

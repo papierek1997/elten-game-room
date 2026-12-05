@@ -11,6 +11,9 @@
           "es": "Explora el mapa con las flechas. Pulsa B para saber qué hay en el sector. Mover el cursor no desplaza a las tropas ni descubre enemigos. En una escaramuza normal pierdes al quedarte sin edificios en tu asentamiento. Las murallas, puertas y torres no cuentan. Algunos mapas tienen un objetivo propio."
         },
         {
+          "es": "F1 abre la ayuda de Power Games con los atajos de la pantalla actual. Ctrl+F1 abre las reglas, los atajos del juego y las opciones actuales de la mesa. En el índice de las reglas, selecciona un capítulo y pulsa Intro para ir a él; Escape vuelve a la pantalla anterior. F2 y F3 ajustan el volumen de Power Games; Mayús+F2/F3 selecciona el grupo de sonidos. F4 sigue sirviendo para publicar en el feed de Elten."
+        },
+        {
           "es": "El ayuntamiento, la granja y otros edificios cercanos tienen sonidos propios. Al mover el cursor puedes oír a qué lado está el río. Los sonidos no revelan enemigos que no estén a la vista."
         },
         {
@@ -40,10 +43,28 @@
           "es": "E selecciona un trabajador y Alt+E busca uno libre. Si en el sector hay un almacén adecuado, los trabajadores libres recogen recursos por su cuenta. Para elegir un yacimiento, señálalo con Tab y pulsa Retroceso. Pueden descargar en un almacén aliado sin ceder los recursos. También reparan edificios y máquinas."
         },
         {
+          "es": "Si ordenas recoger un recurso sin señalar un yacimiento concreto, el trabajador elige en el sector de destino el que tenga el camino transitable más corto hasta un almacén adecuado. Tiene en cuenta las posiciones dentro del sector y los pasos disponibles. Si las distancias son iguales, decide el número del objeto. Cuando se agota el yacimiento, elige otro del mismo modo. Un yacimiento elegido expresamente sigue teniendo prioridad sobre la selección automática."
+        },
+        {
           "es": "Selecciona uno o varios trabajadores, elige un edificio y señala un solar libre. Todos trabajarán en la misma obra. Un astillero necesita una orilla; un terraplén o una puerta, un paso. Si cancelas la construcción, recuperas los recursos. Una granja aporta ocho plazas de población y un ayuntamiento aporta una. El ayuntamiento también cura a las unidades vivas cercanas."
         },
         {
+          "es": "La orden de construcción reserva oro y madera. Si el trabajador está de camino, los cimientos aparecen cuando entra en el sector de destino. Si no has señalado un solar concreto, elige el libre más cercano. En una orden de grupo, el primero en llegar elige el lugar y los demás colaboran en la misma obra. Un solar señalado con Tab sigue siendo el destino. Antes de que aparezcan los cimientos, recuperas la reserva si cancelas la tarea de todos los trabajadores asignados, los pierdes a todos o ya no queda espacio. Una orden en cola reserva los materiales cuando un trabajador empieza a ejecutarla."
+        },
+        {
+          "es": "Las reparaciones automáticas, el trabajo en el sector y la reparación de todos los edificios dan prioridad a los edificios con menos del 30 % de salud. Los trabajadores se reparten entre los edificios en peligro e intentan llevarlos al menos al 50 %. Una nueva emergencia puede interrumpir el rescate de un edificio que ya haya superado el 30 %. Cuando pasa el peligro, terminan las reparaciones en curso. El siguiente objetivo se elige por el porcentaje de salud restante y, en caso de empate, por la distancia. El trabajo automático local se limita a su sector; una orden expresa de reparar un objeto concreto sigue siendo obligatoria."
+        },
+        {
           "es": "Con los trabajadores seleccionados, busca «Construcción» con A o Mayús+A y pulsa Intro. Puedes encontrar edificios escribiendo las primeras letras de su nombre. Intro da la orden; Escape vuelve al mapa y anuncia tu selección. La agrupación está activada al principio. Para recuperar las órdenes de cada edificio directamente bajo A/Mayús+A, abre el menú de batalla con F10 y desactiva «Agrupar órdenes de construcción». Esta preferencia personal se guarda y también se aplica a la campaña."
+        },
+        {
+          "es": "La primera lista de Construcción muestra los edificios desbloqueados que se pueden levantar en el lugar indicado, aunque falten recursos. Tab cambia al catálogo completo, que incluye los edificios bloqueados y sus requisitos. Ambas listas siguen el desarrollo del asentamiento y permiten buscar por las primeras letras del nombre."
+        },
+        {
+          "es": "Después de Construcción, A/Mayús+A ofrece la obtención de recursos, la ayuda en obras, las reparaciones y el trabajo automático en el sector. A continuación aparecen el movimiento, los puntos de ruta, la parada y el embarque o la ocupación de puestos. Comportamiento reúne la recolección automática, la reparación automática y la postura. Los trabajadores solo ofrecen avanzar atacando, patrullar, concentrar el ataque, bloquear el paso y mantener la posición cuando adoptan una postura ofensiva."
+        },
+        {
+          "es": "W y Mayús+W recorren tus edificios. Los terraplenes, muros, puertas y torres defensivas se agrupan en Fortificaciones, con el total de puestos ocupados y disponibles. Intro abre el grupo; cada edificio conserva su ocupación y ubicación en la descripción. Escape vuelve al resumen del grupo. La torre de magos sigue siendo un edificio de reclutamiento independiente."
         }
       ]
     },
@@ -95,7 +116,10 @@
           "es": "Ctrl+O añade un jugador controlado por el ordenador y permite elegir su dificultad. Antes de la batalla, el anfitrión puede seleccionarlo en la lista de usuarios y cambiar su nivel con Ctrl+Shift+D. Cada ordenador conserva su propio ajuste. A velocidad normal, un rival fácil envía su primera expedición como mínimo a los cuatro minutos; uno normal, a los dos minutos; y uno difícil, a los 45 segundos. Todos pueden defender su asentamiento desde el principio."
         },
         {
-          "es": "En una escaramuza por equipos, el anfitrión puede organizar bandos desiguales, por ejemplo dos contra uno. Al terminar puedes consultar las bajas y la producción de cada ejército. Para guardar la repetición, vuelve a la mesa con F4 y pulsa Ctrl+Mayús+S. En la campaña también puedes guardar una misión para continuarla más tarde. F9 recuerda el objetivo; la victoria desbloquea la siguiente misión."
+          "es": "Desde el mapa de la batalla, pulsa F7 para ir al chat de la mesa. Para volver al mapa, pulsa Alt+M."
+        },
+        {
+          "es": "En una escaramuza por equipos, el anfitrión puede organizar bandos desiguales, por ejemplo dos contra uno. Al terminar puedes consultar las bajas y la producción de cada ejército. Para guardar la repetición, vuelve a la mesa con Alt+M y pulsa Ctrl+Mayús+S. En la campaña también puedes guardar una misión para continuarla más tarde. F9 recuerda el objetivo; la victoria desbloquea la siguiente misión."
         },
         {
           "es": "El ajuste «Vista de espectadores» determina qué ve quien se une durante una escaramuza. La opción predeterminada, «sin vista del mapa», permite usar el chat y esperar la siguiente batalla. «Con vista del mapa» abre todo el mapa sin asignar un ejército. Como espectador, pulsa Alt+F11 y elige «Mapa completo» o el nombre de un jugador; su perspectiva respeta sus límites de visibilidad. El widget de la mesa indica «con vista del mapa» o «sin vista del mapa» antes de entrar."
@@ -131,6 +155,9 @@
         },
         {
           "es": "Las bajas de un sector se agrupan en informes breves, por ejemplo tres arqueros y un mago en B1. La pérdida de un transporte menciona el vehículo sin enumerar a sus pasajeros. El fuego continuo cuenta como un solo incidente aunque los disparos fallen."
+        },
+        {
+          "es": "Las bajas de soldados, vehículos y edificios de un mismo sector se agrupan durante cuatro segundos de juego: ocho segundos reales a media velocidad, cuatro a velocidad normal, dos al doble y uno al cuádruple. Los avisos de bajas se leen con al menos tres segundos reales de separación. El historial se actualiza al instante; la derrota se anuncia sin esperar a que termine la agrupación."
         },
         {
           "es": "Tras el combate se anuncia que un sector ha sido defendido si tu equipo lo ocupaba sin enemigos detectados antes de la batalla, o conquistado si se lo arrebató al enemigo. Ambos avisos esperan 15 segundos sin combates que afecten al sector, incluidos los disparos a través de su límite. Deben quedar tropas de tu equipo allí, el sector debe ser visible y no puede contener enemigos detectados. Se cuentan las unidades y los edificios visibles destruidos o capturados por tu equipo, sin incluir a quienes huyeron ni a los pasajeros ocultos. Entrar en una casilla vacía no genera un aviso. Perder la visibilidad del sector termina el recuento de esa batalla."
@@ -257,7 +284,10 @@
           "es": "Ctrl+Tab / Ctrl+Shift+Tab: Recorrer objetivos útiles para los trabajadores."
         },
         {
-          "es": "W / Shift+W: Seleccionar un edificio."
+          "es": "Alt+M: Alternar entre el mapa y la mesa."
+        },
+        {
+          "es": "W / Shift+W: Seleccionar un edificio o Fortificaciones; Intro abre el grupo."
         },
         {
           "es": "Ctrl+W: Incluir edificios sin órdenes."
@@ -392,19 +422,25 @@
           "es": "Esc: Cancelar la orden seleccionada, la vista o el objetivo."
         },
         {
+          "es": "Alt+F3: Consultar el tiempo de batalla."
+        },
+        {
           "es": "Ctrl+F3: Activar o desactivar la señal de cada minuto."
         },
         {
           "es": "Ctrl+Shift+F3: Activar o desactivar el sonido de los pasos de simulación."
         },
         {
-          "es": "F1 / Shift+F1 / F2: Ayuda de teclado."
-        },
-        {
           "es": "F10 / Ctrl+C: Abrir el menú del campo de batalla."
         },
         {
+          "es": "F11: Leer los nombres de los jugadores."
+        },
+        {
           "es": "Alt+F10: Abrir las opciones para finalizar la batalla."
+        },
+        {
+          "es": "Alt+F11: Elegir la vista del mapa; disponible para espectadores con acceso al mapa y al practicar contra ordenadores."
         },
         {
           "es": "Ctrl: Examinar el objeto señalado o el sector."
@@ -446,7 +482,7 @@
           "es": "Shift+6–9: Añadir la selección a un grupo."
         },
         {
-          "es": "Ctrl+arrows / Ctrl+Shift+arrows: Mover el cursor a través de obstáculos sin desplazar tropas."
+          "es": "Ctrl+flechas / Ctrl+Shift+flechas: Mover el cursor a través de obstáculos sin desplazar tropas."
         },
         {
           "es": "Ctrl+Shift+D: Cambia la dificultad del ordenador seleccionado en Usuarios antes de la batalla; solo el anfitrión."
