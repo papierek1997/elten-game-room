@@ -40,6 +40,9 @@
           "en": "E selects a worker; Alt+E finds an idle one. In a sector with a suitable store, idle workers can gather on their own. To choose a deposit, point to it with Tab and press Backspace. Workers can deliver to an ally’s store without giving away the resources. They can also repair damaged buildings and machines."
         },
         {
+          "en": "When you order gathering without selecting a particular deposit, the worker chooses one in the destination sector with the shortest available route to a suitable store. The choice accounts for positions within the sector and usable passages; equal distances are settled by object number. When that deposit runs out, the worker chooses another in the same way. An explicitly selected deposit remains binding."
+        },
+        {
           "en": "Select one or more workers and choose a building and a free plot. They work on one site together. A shipyard needs a shore; an earthwork or gate needs a passage. Cancelling construction returns what you paid. A farm supports eight units of food; a town hall supplies one and heals nearby living troops."
         },
         {

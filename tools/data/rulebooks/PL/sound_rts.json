@@ -40,6 +40,9 @@
           "pl": "E wybiera robotnika, a Alt+E znajduje bezczynnego. Jeśli w sektorze jest odpowiedni magazyn, wolni robotnicy sami zbierają surowce. Aby wybrać konkretne złoże, wskaż je Tabulatorem i naciśnij Backspace. Robotnik może odnieść ładunek do magazynu sojusznika, ale surowce nadal trafiają do ciebie. Może też naprawiać uszkodzone budynki i maszyny."
         },
         {
+          "pl": "Gdy zlecisz zbieranie surowca bez wskazania konkretnego złoża, robotnik wybierze w docelowym sektorze to, z którego ma najkrótszą dostępną drogę do odpowiedniego magazynu. Uwzględnia położenie obiektów w sektorze i dostępne przejścia. Przy równych odległościach rozstrzyga numer obiektu. Po wyczerpaniu złoża wybierze kolejne na tej samej zasadzie. Ręczne wskazanie złoża pozostaje wiążące."
+        },
+        {
           "pl": "Wybierz jednego lub kilku robotników, a następnie budynek i wolne miejsce pod budowę. Robotnicy pracują razem na jednym placu. Stocznia wymaga brzegu, a wał ziemny lub brama – przejścia. Gdy anulujesz budowę, odzyskasz wydane surowce. Gospodarstwo zapewnia osiem miejsc dla jednostek, a ratusz jedno. Ratusz leczy też pobliskie żywe jednostki."
         },
         {

@@ -40,6 +40,9 @@
           "es": "E selecciona un trabajador y Alt+E busca uno libre. Si en el sector hay un almacén adecuado, los trabajadores libres recogen recursos por su cuenta. Para elegir un yacimiento, señálalo con Tab y pulsa Retroceso. Pueden descargar en un almacén aliado sin ceder los recursos. También reparan edificios y máquinas."
         },
         {
+          "es": "Si ordenas recoger un recurso sin señalar un yacimiento concreto, el trabajador elige en el sector de destino el que tenga el camino transitable más corto hasta un almacén adecuado. Tiene en cuenta las posiciones dentro del sector y los pasos disponibles. Si las distancias son iguales, decide el número del objeto. Cuando se agota el yacimiento, elige otro del mismo modo. Un yacimiento elegido expresamente sigue teniendo prioridad sobre la selección automática."
+        },
+        {
           "es": "Selecciona uno o varios trabajadores, elige un edificio y señala un solar libre. Todos trabajarán en la misma obra. Un astillero necesita una orilla; un terraplén o una puerta, un paso. Si cancelas la construcción, recuperas los recursos. Una granja aporta ocho plazas de población y un ayuntamiento aporta una. El ayuntamiento también cura a las unidades vivas cercanas."
         },
         {

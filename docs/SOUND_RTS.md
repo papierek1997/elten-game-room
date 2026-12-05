@@ -11,9 +11,10 @@ This revision is based on Power Games 2.0.6.17, build 280. It adds per-bot
 difficulty, event channels, clearer orders/production feedback, guarded
 earthworks and shores, delivery-and-return orders, paused research/building
 upgrades, and the fleet/fire rules described below. Keep all test participants
-on the same revision; it uses private battle dialect 8, handover journal 7
-and mission format 6. Handover journals 4–6 and mission format 5 retain the
-previous construction and automatic repair rules when replayed. Journals 4
+on the same revision; it uses private battle dialect 9, handover journal 8
+and mission format 7. Handover journals 4–7 and mission formats 5–6 retain
+their previous deposit/depot choices. Handover journals 4–6 and mission format
+5 also retain the previous construction and automatic repair rules. Journals 4
 and 5 also retain their original bot strategy.
 It is a source-branch test build, not a new official Power Games release.
 
@@ -55,6 +56,18 @@ For joint playtesting, cover these paths:
   Per-worker reviews are spaced by four simulation ticks, with shared site
   candidates and stable assignments between reviews. Death, conversion,
   retasking and boarding release assignments.
+- General gathering orders choose a live deposit of the requested material
+  in the target sector by its shortest available hauling route to a suitable
+  completed allied depot. Distance follows the land flow, including blocked
+  passages and wraparound exits, with local legs through passage centres;
+  lane offsets and movement speed do not affect the ranking. Equal distances
+  use the deposit's stable packed point ID, not its changing array index.
+  Delivery chooses a depot using the same distance, then its entity ID.
+  Explicit resource points remain binding and an extraction already underway
+  finishes before reconsideration. Without any depot, gathering retains its
+  existing collect-and-wait behavior. Cached route geometry and deposit choices
+  are shared within a simulation step; an exhausted cached node is reconsidered
+  immediately for subsequent workers. These choices do not use match RNG.
 - W/Shift+W includes one Fortifications entry with total occupied/capacity posts.
   Enter opens earthworks, walls, gates and defensive towers; individual entries
   keep their occupancy and location. The mage tower remains outside this group.

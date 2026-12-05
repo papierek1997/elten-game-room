@@ -629,7 +629,7 @@ module GameRoomRTS
       @repair_sites&.clear
       @targets_here&.clear
       @idle_jobs&.clear
-      @storage_paths&.clear
+      clear_resource_routes
       @arriving_casters=[]
       @arriving_builders={}
       @entities.each_value do |u|
@@ -935,7 +935,7 @@ module GameRoomRTS
         end
         point=doing[3]
         if @resource_nodes
-          node=@resource_nodes[target].find { |m,q,p| m==i && q.positive? && (!point || p==point) }
+          node=resource_node_for(unit,target,i,point)
           return set_order(unit,nil) unless node
         end
         return if node && !walk_to(unit,node[2],metres(0.7))

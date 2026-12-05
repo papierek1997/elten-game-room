@@ -24,7 +24,7 @@ module GameRoomRTS
       @match=Match.new(world,['commander'])
       @controller=Controller.new(self,world)
       @rows=[]; @bytes=0
-      @format=6
+      @format=7
     end
     def issue(kind,ids,target)
       return :unavailable if @loading
@@ -46,7 +46,7 @@ module GameRoomRTS
     end
     def load(snapshot)
       d=snapshot
-      raise Invalid unless d.is_a?(Hash) && [5,6].include?(d['format']) && d.values_at('layout','seed')==[@layout,@seed] &&
+      raise Invalid unless d.is_a?(Hash) && [5,6,7].include?(d['format']) && d.values_at('layout','seed')==[@layout,@seed] &&
         d['tick'].is_a?(Integer) && d['tick'].between?(0,MAX_TICKS) && d['orders'].is_a?(Array) && d['orders'].size<=MAX_ORDERS
       @bytes=JSON.generate(d).bytesize
       raise Invalid if @bytes>MAX_BYTES
@@ -59,6 +59,7 @@ module GameRoomRTS
       end
       @cursor=0; @loading=true
       @format=d['format']
+      @world.legacy_gathering_rules! if @format<7
       @world.legacy_worker_rules! if @format==5
       self
     end

@@ -40,6 +40,9 @@
           "cs": "E vybere dělníka, Alt+E vyhledá nečinného. Je-li v sektoru vhodný sklad, nečinní dělníci sami těží. Chceš-li určit ložisko, vyber ho Tabulátorem a stiskni Backspace. Dělník může náklad odevzdat ve skladu spojence, suroviny ale získáš ty. Dělníci také opravují poškozené budovy a stroje."
         },
         {
+          "cs": "Pokud zadáš těžbu bez výběru konkrétního ložiska, dělník v cílovém sektoru vybere ložisko s nejkratší dostupnou cestou do vhodného skladu. Zohlední polohu objektů uvnitř sektoru i průchodné cesty. Při stejné vzdálenosti rozhodne číslo objektu. Po vyčerpání ložiska vybere další stejným způsobem. Výslovně určené ložisko má před automatickým výběrem přednost."
+        },
+        {
           "cs": "Vyber jednoho nebo více dělníků, budovu a volné stavební místo. Dělníci staví společně na jednom místě. Loděnice potřebuje břeh, zemní val nebo brána průchod. Při zrušení stavby dostaneš zpět vynaložené suroviny. Farma poskytuje osm jednotek zásobování, radnice jednu. Radnice také léčí živé jednotky v okolí."
         },
         {
