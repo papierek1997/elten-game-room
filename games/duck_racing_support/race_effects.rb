@@ -43,7 +43,7 @@ module GameRoomDuckRacing
         racer[:hand_epoch] += 1
         notice(:swapped_hands, source, seat)
       when :pass_hands
-        racers = @state[:racers].values
+        racers = @state[:pairs] ? @state[:racers].values_at(*@state[:pairs].order) : @state[:racers].values
         hands = racers.map { |recipient| recipient[:hand] }
         racers.each_with_index do |recipient, index|
           recipient[:hand] = hands.fetch((index - 1) % hands.length)

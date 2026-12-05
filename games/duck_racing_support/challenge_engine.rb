@@ -168,7 +168,7 @@ module GameRoomDuckRacing
       Marshal.load(Marshal.dump(result))
     end
 
-    def settlement(kind, balances:, results:, excluded: [], target: nil)
+    def settlement(kind, balances:, results:, excluded: [], target: nil, teams: nil)
       unless results.is_a?(Hash) && results.keys.sort == balances.keys.sort &&
           excluded.is_a?(Array) && (excluded - balances.keys).empty?
         raise ArgumentError, "Incomplete challenge results"
@@ -185,31 +185,31 @@ module GameRoomDuckRacing
           difference = (NumericChallenges::CHOICES.index(valid[first]) - NumericChallenges::CHOICES.index(valid[second])) % 3
           winner = difference.zero? ? nil : (difference == 1 ? first : second)
         end
-        Settlement.fixed(balances: balances, winner: winner, amount: 3, draw: valid.length == 2 && winner.nil?)
+        Settlement.fixed(balances: balances, teams: teams, winner: winner, amount: 3, draw: valid.length == 2 && winner.nil?)
       when "guess_number"
-        Settlement.guess_number(balances: balances, target: target,
+        Settlement.guess_number(balances: balances, teams: teams, target: target,
           distances: results.transform_values { |result| result.dig(:best, :distance) }, eligible: eligible)
       when "blackjack", "risky_dice"
-        Settlement.difference(balances: balances, scores: scores, ceiling: kind == "blackjack" ? 21 : 25, eligible: eligible)
+        Settlement.difference(balances: balances, teams: teams, scores: scores, ceiling: kind == "blackjack" ? 21 : 25, eligible: eligible)
       when *FIRST_ANSWER
         # Session settles as soon as the first verified correct attempt is
         # accepted in the server's ordered history. No client clock comparison.
         winners = results.select { |seat, result| result[:correct] == true && eligible.include?(seat) }.keys
         raise ArgumentError, "First-answer challenge has multiple winners" if winners.length > 1
-        Settlement.fixed(balances: balances, winner: winners.first, amount: 4)
+        Settlement.fixed(balances: balances, teams: teams, winner: winners.first, amount: 4)
       when "sound_order"
         winners = results.select { |seat, result| result[:correct] == true && eligible.include?(seat) }.keys
         raise ArgumentError, 'Sound ordering has multiple winners' if winners.length > 1
-        Settlement.sound_order(balances: balances, winner: winners.first,
+        Settlement.sound_order(balances: balances, teams: teams, winner: winners.first,
           misplaced: results.transform_values { |result| result[:misplaced] })
       when "rhythm", "hit_duck"
-        Settlement.accuracy(balances: balances, percentages: scores, eligible: eligible)
+        Settlement.accuracy(balances: balances, teams: teams, percentages: scores, eligible: eligible)
       when "quiz"
         Settlement.quiz(balances: balances, answers: results.to_h { |seat, result| [seat, result[:correct] == true && eligible.include?(seat)] })
       when "numbered_balls"
-        Settlement.difference(balances: balances, scores: scores, eligible: eligible, max_transfer: 10)
+        Settlement.difference(balances: balances, teams: teams, scores: scores, eligible: eligible, max_transfer: 10)
       when "dice_duel", "simon", "sound_memory"
-        Settlement.difference(balances: balances, scores: scores, eligible: eligible)
+        Settlement.difference(balances: balances, teams: teams, scores: scores, eligible: eligible)
       else
         raise ArgumentError, "No settlement adapter for this challenge"
       end

@@ -108,12 +108,13 @@ module GameRoomDuckRacing
         return actions if race[:card_played]
         racer[:hand].each do |card|
           type = Cards::BY_ID.fetch(card.type)
+          next unless Race.available_card?(race, type)
           next if racer[:feathers] < type.cost
           next if type.target == :square && race[:traps].key?(Board.square(racer[:progress]))
           targets = case type.target
           when :self, :square then [nil]
           when :any then race[:racers].keys
-          when :opponent then race[:racers].keys - [seat]
+          when :opponent then race[:racers].keys.reject { |other| other == seat || race[:pairs]&.allies?(seat, other) }
           end
           targets.each do |target|
             next if type.id == "challenge" && race[:racers].fetch(target)[:frozen_turns].positive?
@@ -192,6 +193,7 @@ module GameRoomDuckRacing
         hand: race[:racers].fetch(seat)[:hand].map { |card| {id: card.id, type: card.type} },
         traps: race[:traps].transform_values { |trap| {owner: trap[:owner], type: trap[:card].type} }
       }
+      observation[:pairs] = race[:pairs] if race[:pairs]
       if (round = state[:round])
         observation[:challenge] = round[:challenge].slice(:id, :kind, :participants, :trigger)
         observation[:challenge_phase] = round[:phase]
@@ -333,7 +335,7 @@ module GameRoomDuckRacing
     def initialize(view)
       @view, @seat = view, view.fetch(:seat)
       @racers, @me = view.fetch(:racers), view.fetch(:racers).fetch(@seat)
-      @goal = view.fetch(:laps) * Board::LENGTH
+      @pairs, @laps = view.values_at(:pairs, :laps)
     end
 
     def score(action)
@@ -352,7 +354,9 @@ module GameRoomDuckRacing
         chance = @racers.reject { |seat, _| seat == @seat }.sum do |seat, racer|
           distance = (square - Board.square(racer[:progress])) % Board::LENGTH
           next 0.0 unless distance.positive? && distance <= racer[:die_sides]
-          [type.effects.sum { |effect| effect_value(effect, seat) }, 0].max / racer[:die_sides]
+          next 0.0 if @pairs&.allies?(seat, @seat) && type.effects.any? { |effect| effect.first == :steal_feathers }
+          impact = type.effects.sum { |effect| effect_value(effect, seat) }
+          (@pairs ? impact : [impact, 0].max) / racer[:die_sides]
         end
         value += chance
       else
@@ -371,15 +375,19 @@ module GameRoomDuckRacing
 
     private
 
+    def goal_for(seat)
+      (@pairs ? @pairs.goal_for(seat, @racers, @laps) : @laps) * Board::LENGTH
+    end
+
     def threat(seat)
-      return 1.0 if seat == @seat
+      return 1.0 if seat == @seat || @pairs&.allies?(seat, @seat)
       racer = @racers.fetch(seat)
-      gap = racer[:progress] - @me[:progress]
-      [[0.65 + gap / 18.0, 0.3].max, 1.6].min + (racer[:progress] >= @goal - 12 ? 0.8 : 0)
+      gap = racer[:progress] - @me[:progress] + goal_for(@seat) - goal_for(seat)
+      [[0.65 + gap / 18.0, 0.3].max, 1.6].min + (racer[:progress] >= goal_for(seat) - 12 ? 0.8 : 0)
     end
 
     def signed(seat, value)
-      seat == @seat ? value : -value * threat(seat)
+      (seat == @seat || @pairs&.allies?(seat, @seat)) ? value : -value * threat(seat)
     end
 
     def feather_value(seat, amount)
@@ -408,7 +416,7 @@ module GameRoomDuckRacing
       when :steal_cards then racer[:card_count].zero? ? -1 : 1.8
       when :swap_hands then (racer[:card_count] - (@me[:card_count] - 1)) * 0.75
       when :pass_hands
-        previous = (@seat - 1) % @racers.length
+        previous = @pairs&.next_seat(@seat, -1) || (@seat - 1) % @racers.length
         (@racers.fetch(previous)[:card_count] - (@me[:card_count] - 1)) * 0.75
       when :quiz then 0.9
       when :duel then @me[:feathers] >= 8 && racer[:feathers] >= 5 ? 0.5 : -1.0
@@ -420,7 +428,7 @@ module GameRoomDuckRacing
     def movement(seat, amount)
       racer = @racers.fetch(seat)
       destination = [racer[:progress] + amount, 0].max
-      return signed(seat, 1_000_000) if destination >= @goal
+      return signed(seat, 1_000_000) if destination >= goal_for(seat)
       value = destination - racer[:progress]
       return 0.0 if value.zero?
       square = Board.square(destination)
@@ -444,7 +452,7 @@ module GameRoomDuckRacing
       end
       if (trap = @view[:traps][square])
         trap_effects = Cards::BY_ID.fetch(trap[:type]).effects
-        ignored = trap[:owner]==seat && trap_effects.any? { |effect|effect.first==:steal_feathers }
+        ignored = (trap[:owner] == seat || @pairs&.allies?(seat, trap[:owner])) && trap_effects.any? { |effect| effect.first == :steal_feathers }
         # A known harmful trap changes the desirability of this destination;
         # do not recursively follow an unbounded or random effect chain.
         impact = ignored ? 0.0 : trap_effects.sum do |kind, quantity, _|

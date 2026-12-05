@@ -1,4 +1,5 @@
 require_relative 'game_participants'
+require_relative 'game_teams'
 require_relative 'participant_decision_events'
 require_relative 'game_snapshot'
 require_relative 'game_replay_cache'
@@ -62,12 +63,23 @@ module GameRoomParticipantReplay
     key = historical_session_key(session)
     projection = public_seat_projection(session, events, repository, key)
     facts = projection ? projection.input.records : events.map { |event| [event, repository.event_id(event), repository.actor_of(event, session)] }
+    initial = session.fetch('__initial_players')
+    seat_session = lambda do |roster|
+      projected = plain.merge('__players' => roster)
+      unless initial == roster
+        projected['options'] = GameRoomTeams.remap_option_players(plain['options']) do |name|
+          seat = initial.index { |original| GameRoomParticipants.same?(original, name) }
+          seat ? roster.fetch(seat) : name
+        end
+      end
+      projected
+    end
     build = lambda do |roster, prefix|
       adapted = prefix.map { |fact| map_seat_event(session, roster, fact) }
-      super(plain.merge('__players' => roster), adapted, Repository.new(repository, roster))
+      super(seat_session.call(roster), adapted, Repository.new(repository, roster))
     end
     result = if projection
-      super(plain.merge('__players' => participants), projection.rows, projection.repository)
+      super(seat_session.call(participants), projection.rows, projection.repository)
     else
       build.call(participants, facts)
     end
