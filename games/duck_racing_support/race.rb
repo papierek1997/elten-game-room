@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative "board"
+require_relative "pairs"
 require_relative "cards"
 require_relative "dice"
 require_relative "feathers"
@@ -19,7 +20,12 @@ module GameRoomDuckRacing
       racer[:skip_turns].positive? || racer[:frozen_turns].positive?
     end
 
-    def self.start(player_count:, laps:, seed:, enabled_challenges:)
+    def self.available_card?(state, type)
+      return true unless type.id == 'super_challenge' && state[:pairs]
+      state[:pairs].opposing_sides?(state[:racers].filter_map { |seat, racer| seat if racer[:frozen_turns].zero? })
+    end
+
+    def self.start(player_count:, laps:, seed:, enabled_challenges:, pairs: nil)
       unless player_count.is_a?(Integer) && player_count.between?(2, 8) &&
           laps.is_a?(Integer) && laps.positive? && seed.is_a?(Integer) && seed >= 0
         raise ArgumentError, "Invalid Duck Racing setup"
@@ -37,6 +43,10 @@ module GameRoomDuckRacing
         next_challenge: 1, challenge: nil, pending: [], continuation: nil,
         notices: [], winner: nil
       }
+      if pairs
+        state[:pairs] = pairs
+        state[:turn] = pairs.order.first
+      end
       player_count.times do |seat|
         state[:racers][seat] = {
           progress: 0, arrival: 0, feathers: Feathers.starting(laps),
@@ -67,6 +77,7 @@ module GameRoomDuckRacing
         card = racer[:hand].find { |copy| copy.id == action[:card] }
         return false unless card
         type = Cards::BY_ID.fetch(card.type)
+        return false unless Race.available_card?(@state, type)
         return false if racer[:feathers] < type.cost
         target = card_target(type, seat, action[:target])
         return false unless target
@@ -160,7 +171,11 @@ module GameRoomDuckRacing
       return seat if [:self, :square].include?(type.target) && (supplied.nil? || supplied == seat)
       return nil unless supplied.is_a?(Integer) && @state[:racers].key?(supplied)
       return supplied if type.target == :any
-      supplied if type.target == :opponent && supplied != seat
+      supplied if type.target == :opponent && !allies?(seat, supplied)
+    end
+
+    def allies?(seat, other)
+      seat == other || @state[:pairs]&.allies?(seat, other)
     end
 
     def notice(*parts)
@@ -168,7 +183,7 @@ module GameRoomDuckRacing
     end
 
     def next_turn
-      @state[:turn] = (@state[:turn] + 1) % @state[:racers].length
+      @state[:turn] = @state[:pairs]&.next_seat(@state[:turn]) || (@state[:turn] + 1) % @state[:racers].length
       @state[:turn_number] += 1
       @state[:card_played] = false
       @state[:rolled] = false
@@ -187,24 +202,26 @@ module GameRoomDuckRacing
 
     def move(seat, distance, effect: false)
       racer = @state[:racers].fetch(seat)
-      movement = Board.advance(racer[:progress], by: distance, laps: @state[:laps])
+      pairs = @state[:pairs]
+      goal = pairs&.goal_for(seat, @state[:racers], @state[:laps]) || @state[:laps]
+      movement = Board.advance(racer[:progress], by: distance, laps: goal)
       if movement.progress == racer[:progress]
         notice(:stayed, seat) if effect && distance.negative?
         return
       end
 
       travelled = movement.progress - racer[:progress]
-      final_lap = !movement.finished && movement.lap == @state[:laps] && movement.previous_lap < movement.lap
+      final_lap = !movement.finished && movement.lap == goal && movement.previous_lap < movement.lap
       racer[:progress] = movement.progress
       racer[:arrival] += 1
       notice(:moved, seat, movement, effect ? travelled : nil, final_lap)
-      notice(:final_lap, seat) if final_lap
+      notice(:final_lap, pairs ? pairs.members(pairs.teams.fetch(seat)) : seat) if final_lap
       if movement.finished
         @state[:phase] = :finished
         @state[:winner] = seat
         @state[:pending].clear
         @state[:continuation] = nil
-        notice(:won, seat)
+        notice(:won, pairs ? pairs.members(pairs.teams.fetch(seat)) : seat)
         return
       end
 
@@ -232,7 +249,7 @@ module GameRoomDuckRacing
           trap = @state[:traps][square]
           if trap
             effects = Cards::BY_ID.fetch(trap[:card].type).effects
-            next if trap[:owner] == seat && effects.any? { |effect| effect.first == :steal_feathers }
+            next if allies?(seat, trap[:owner]) && effects.any? { |effect| effect.first == :steal_feathers }
 
             @state[:traps].delete(square)
             notice(:trap, seat, trap[:card].type, trap[:owner])
@@ -242,7 +259,7 @@ module GameRoomDuckRacing
           check_freezes
           next if racer[:frozen_turns].positive?
           opponent = @state[:occupants].fetch(square, []).reverse.find do |other|
-            other != seat && @state[:racers].fetch(other)[:frozen_turns].zero?
+            !allies?(seat, other) && @state[:racers].fetch(other)[:frozen_turns].zero?
           end
           start_challenge([opponent, seat], trigger: :encounter, initiator: seat) if opponent
         else
@@ -261,6 +278,8 @@ module GameRoomDuckRacing
         participants.reject! { |seat| @state[:racers].fetch(seat)[:frozen_turns].positive? }
       end
       return if participants.length < 2
+      pairs = @state[:pairs]
+      return if trigger == :group_card && pairs && !pairs.opposing_sides?(participants)
 
       if kind.nil?
         available = Challenges.eligible(player_count: participants.length, enabled: @state[:enabled_challenges])
@@ -275,6 +294,7 @@ module GameRoomDuckRacing
         id: @state[:next_challenge], kind: kind, participants: participants,
         trigger: trigger, seed: @state[:random].rand(2**128), race_snapshot: snapshot
       }
+      @state[:challenge][:teams] = pairs.teams if pairs
       @state[:next_challenge] += 1
       @state[:phase] = :challenge
       notice(:challenge, @state[:challenge][:id], kind, participants.dup, initiator, trigger)

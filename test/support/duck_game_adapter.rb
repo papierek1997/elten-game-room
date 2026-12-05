@@ -215,6 +215,7 @@ module DuckGameAdapterTest
           answer = state[:model][:answer]
           {kind: :answer, value: seat.zero? ? answer : (answer == 1 ? 2 : answer - 1), press_id: 1}
         when 'copy_number' then {kind: :answer, value: state[:model][:question][:number].to_s, press_id: 1}
+        when 'quiz' then {kind: :answer, value: seat % 4, press_id: 1}
         when 'rock_paper_scissors' then {kind: :choose, value: seat.zero? ? 'rock' : 'scissors', press_id: 1}
         else raise "Unsupported fixture private kind: #{challenge[:kind]}"
         end
@@ -226,6 +227,7 @@ module DuckGameAdapterTest
 
     def finish_private
       round = replay.state[:round]
+      previous_result = replay.state[:last_resolution]
       id, private_state = round[:challenge][:id], round[:private]
       private_traces.each do |seat, trace|
         actor = players.fetch(seat)
@@ -238,7 +240,7 @@ module DuckGameAdapterTest
         assert_equal('commit', data['action'])
         assert(!data.key?('trace') && !data.key?('page') && !data.key?('score'), 'Commit exposed a private attempt')
       end
-      assert_equal(nil, replay.state[:last_resolution])
+      assert_equal(previous_result, replay.state[:last_resolution])
       accept({'action' => 'advance', 'challenge' => id}, author: owner) unless replay.state[:round][:private][:phase] == :revealing
       round[:challenge][:participants].each do |seat|
         actor = players.fetch(seat)
@@ -293,6 +295,11 @@ module DuckGameAdapterTest
         options: @game.options_from_json(@session['options']))
       restored = saves.restored_data(row, game: @game, table_id: native.table.fetch('__id'), now: 3_000)
       session = native.as(owner) do
+        bots = restored.fetch(:players).select { |id| GameRoomParticipants.bot?(id) }
+        unless bots.empty?
+          native.transports.fetch(owner).update_room(native.table,
+            {'bot_count' => bots.size, 'bot_names' => bots.map { |id| GameRoomParticipants.bot_name_token(id) }}, actor: owner)
+        end
         native.repositories.fetch(owner).restore_session(table: native.table, game: @game.id,
           players: restored.fetch(:players), options: row.fetch('options'), restore: restored)
       end

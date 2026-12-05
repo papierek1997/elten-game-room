@@ -19,6 +19,29 @@
       ]
     },
     {
+      "id": "pairs",
+      "title": {
+        "es": "Carrera por parejas"
+      },
+      "paragraphs": [
+        {
+          "es": "Pueden correr por parejas cuatro, seis u ocho personas. Cada jugador controla su propio pato y conserva sus cartas, sus plumas y su dado. Primero juega una persona de cada pareja y después sus compañeros, en el mismo orden."
+        },
+        {
+          "es": "Se suman las vueltas completas de los dos patos. En una carrera a tres vueltas gana la primera pareja que complete seis en total: da igual si cada pato da tres o si uno da cuatro y el otro dos. Retroceder más allá de la salida resta una vuelta. Si una carta tuya hace que tu compañero cruce la meta, ganáis en ese momento."
+        },
+        {
+          "es": "Caer en la casilla de tu compañero no inicia un duelo. Si hay varios patos, te enfrentas al último rival en llegar que no esté congelado. No puedes usar contra tu compañero una carta destinada a un rival. Tampoco activas sus trampas que roban plumas; las demás trampas funcionan como siempre."
+        },
+        {
+          "es": "En un superdesafío participan todos los patos que no estén congelados, siempre que haya al menos dos parejas representadas. Los compañeros nunca se quitan plumas entre sí. Si los dos empatan en el primer puesto, se reparten las plumas ganadas. Si empatan jugadores de parejas distintas, nadie paga. En las preguntas de una casilla o una carta, cada jugador que acierta sigue recibiendo cuatro plumas de la banca."
+        },
+        {
+          "es": "Pulsa S para consultar la clasificación por parejas y las vueltas de cada pato. Con C consultas tu propio pato."
+        }
+      ]
+    },
+    {
       "id": "turn",
       "title": {
         "es": "Tu turno"
@@ -572,6 +595,7 @@
     }
   ],
   "option_chapters": {
+    "pairs": "pairs",
     "laps": "aim",
     "question_language": "settings",
     "question_sets": "settings",

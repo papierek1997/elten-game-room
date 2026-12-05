@@ -15,7 +15,7 @@ module GameRoomDuckRacing
     INPUTS = %w[start race ready begin alive commit reveal attempt result input advance point cancel].freeze
     module_function
 
-    def initial(session_id:, player_count:, laps:, enabled_challenges:, fingerprint:)
+    def initial(session_id:, player_count:, laps:, enabled_challenges:, fingerprint:, pairs: nil)
       # A saved-game validation has no active native session. Historical begin
       # events carry their original commitment scope; no action can be sent
       # from this read-only, nil-ID projection.
@@ -28,10 +28,12 @@ module GameRoomDuckRacing
           !Challenges.eligible(player_count: player_count, enabled: enabled_challenges).empty?
         raise ArgumentError, "Select a challenge for duels and the whole group"
       end
-      {session_id: session_id, player_count: player_count, laps: laps,
+      state = {session_id: session_id, player_count: player_count, laps: laps,
         enabled_challenges: enabled_challenges.dup, fingerprint: fingerprint&.dup,
         revision: 0, race: nil, round: nil, last_resolution: nil,
         point_receipt: nil, private_closures: [], result_closures: [], notices: []}
+      state[:pairs] = pairs unless pairs.nil?
+      state
     end
 
     # Caller applies to an isolated candidate and publishes it only on success.
@@ -51,6 +53,7 @@ module GameRoomDuckRacing
         return false unless data['seed'].is_a?(Integer) && data['seed'].between?(0, (1 << 128) - 1)
       end
       if action == "start"
+        return false if state[:pairs] == false # Pair mode selected without a confirmed roster.
         return false unless moderator && state[:fingerprint] && state[:race].nil? && data["seed"].is_a?(Integer) && data["seed"] >= 0
         return false unless [nil, 2].include?(data['challenge_flow'])
         # Only new starts opt in. Accepted older begin/advance records must
@@ -58,7 +61,7 @@ module GameRoomDuckRacing
         state[:challenge_flow] = data['challenge_flow']
         state[:protocol_session] = data.fetch('session', state[:session_id])
         state[:race] = Race.start(player_count: state[:player_count], laps: state[:laps],
-          enabled_challenges: state[:enabled_challenges], seed: data["seed"])
+          enabled_challenges: state[:enabled_challenges], seed: data["seed"], pairs: state[:pairs])
         state[:notices] << [:started]
       elsif action == "race"
         return false unless state[:race] && state[:round].nil?
@@ -287,7 +290,7 @@ module GameRoomDuckRacing
       return unless round
       if round[:results] && round[:results].length == round[:challenge][:participants].length
         results = round[:results]
-        result = ChallengeEngine.settlement(round[:challenge][:kind], balances: round[:balances], results: results)
+        result = ChallengeEngine.settlement(round[:challenge][:kind], balances: round[:balances], teams: round[:challenge][:teams], results: results)
         complete(state, result, results, now_ms)
       elsif round[:attempts] && (round[:attempts].values.any? { |result| result[:correct] } ||
           round[:attempts].length == round[:challenge][:participants].length)
@@ -295,11 +298,11 @@ module GameRoomDuckRacing
         results = round[:challenge][:participants].to_h do |seat|
           [seat, round[:attempts].fetch(seat) { ChallengeEngine.missing_result(kind) }]
         end
-        result = ChallengeEngine.settlement(kind, balances: round[:balances], results: results)
+        result = ChallengeEngine.settlement(kind, balances: round[:balances], teams: round[:challenge][:teams], results: results)
         complete(state, result, results, now_ms, answer: ChallengeEngine.solution(round[:challenge], resources: resources))
       elsif round[:engine] && ChallengeEngine.finished?(round[:engine])
         results = round[:challenge][:participants].to_h { |seat| [seat, ChallengeEngine.result_for(round[:engine], seat)] }
-        result = ChallengeEngine.settlement(round[:challenge][:kind], balances: round[:balances], results: results)
+        result = ChallengeEngine.settlement(round[:challenge][:kind], balances: round[:balances], teams: round[:challenge][:teams], results: results)
         complete(state, result, results, now_ms)
       elsif round[:private]&.fetch(:phase) == :finished
         # A choice is an index into the edition pinned by the authenticated
@@ -333,7 +336,7 @@ module GameRoomDuckRacing
         receipt["winner"] == challenge[:participants].fetch(match[1].to_i)
       # The outer action boundary additionally verifies the current native
       # control epoch. A historical result is replayed in its original epoch.
-      result = Settlement.fixed(balances: round[:balances], winner: receipt["winner"], amount: 5)
+      result = Settlement.fixed(balances: round[:balances], teams: round[:challenge][:teams], winner: receipt["winner"], amount: 5)
       state[:point_receipt] = copy(receipt)
       complete(state, result, {receipt["winner"] => {point: true}}, now_ms)
       true

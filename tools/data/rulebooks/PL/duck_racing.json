@@ -19,6 +19,29 @@
       ]
     },
     {
+      "id": "pairs",
+      "title": {
+        "pl": "Gra w parach"
+      },
+      "paragraphs": [
+        {
+          "pl": "W parach mogą ścigać się cztery, sześć lub osiem osób. Każdy ma swoją kaczkę, karty, pióra i kość. Najpierw gra po jednej osobie z każdej pary, potem w tej samej kolejności ich partnerzy."
+        },
+        {
+          "pl": "Liczą się pełne okrążenia obu kaczek. W wyścigu na trzy okrążenia wygrywa pierwsza para, która ukończy łącznie sześć: mogą to być po trzy okrążenia albo cztery jednej kaczki i dwa drugiej. Cofnięcie za linię startu odejmuje okrążenie. Jeśli przesuniesz partnera kartą przez metę, wygrywacie od razu."
+        },
+        {
+          "pl": "Spotkanie z partnerem nie rozpoczyna pojedynku. Jeśli na polu jest więcej kaczek, zmierzysz się z przeciwnikiem, który przybył ostatni i nie jest zamrożony. Kartą przeznaczoną dla przeciwnika nie zagrasz na partnera. Nie uruchomisz też jego pułapki kradnącej pióra; pozostałe pułapki działają normalnie."
+        },
+        {
+          "pl": "W superwyzwaniu biorą udział wszystkie niezamrożone kaczki, o ile pochodzą z co najmniej dwóch par. Partnerzy nie zabierają sobie piór. Jeśli oboje uzyskają najlepszy wynik, dzielą się wygranymi piórami. Przy remisie na pierwszym miejscu między parami nikt nikomu nie płaci. Za poprawną odpowiedź na pytanie z pola lub karty każdy nadal dostaje cztery pióra z banku."
+        },
+        {
+          "pl": "Pod S usłyszysz wyniki par i wkład każdej kaczki. Pod C sprawdzisz własną kaczkę."
+        }
+      ]
+    },
+    {
       "id": "turn",
       "title": {
         "pl": "Przebieg tury"
@@ -572,6 +595,7 @@
     }
   ],
   "option_chapters": {
+    "pairs": "pairs",
     "laps": "aim",
     "question_language": "settings",
     "question_sets": "settings",

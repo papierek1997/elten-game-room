@@ -361,21 +361,27 @@ module GameRoomGames
     end
 
     def displayed_square(race, seat)
-      return Logic::Board::LENGTH if race[:winner] == seat
+      return Logic::Board::LENGTH if race[:winner] == seat && !race[:pairs]
       Logic::Board.square(race[:racers].fetch(seat)[:progress])
     end
 
     def racer_text(replay, seat)
       racer, race = replay.state[:race][:racers].fetch(seat), replay.state[:race]
       player = participant_name(replay.players.fetch(seat))
-      if race[:winner] == seat
+      if race[:winner] == seat && !race[:pairs]
         return _('%{player} is at the finish. Feathers: %{feathers}. Cards: %{cards}.') % {
           player: player, feathers: racer[:feathers], cards: racer[:hand].length}
       end
       square = displayed_square(race, seat)
-      parts = [_('%{player}: lap %{lap} of %{laps}, square %{square} (%{name}), feathers: %{feathers}, cards: %{cards}.') % {
-        player: player, lap: [racer[:progress] / Logic::Board::LENGTH + 1, race[:laps]].min,
-        laps: race[:laps], square: square, name: square_name(square), feathers: racer[:feathers], cards: racer[:hand].length}]
+      lap = racer[:progress].div(Logic::Board::LENGTH)
+      line = if race[:pairs]
+        _('%{player}: completed laps: %{lap}, square %{square} (%{name}), feathers: %{feathers}, cards: %{cards}.')
+      else
+        lap = [lap + 1, race[:laps]].min
+        _('%{player}: lap %{lap} of %{laps}, square %{square} (%{name}), feathers: %{feathers}, cards: %{cards}.')
+      end
+      parts = [line % {player: player, lap: lap, laps: race[:laps], square: square, name: square_name(square),
+        feathers: racer[:feathers], cards: racer[:hand].length}]
       return parts.first if race[:phase] == :finished
       parts << n_("Frozen for %{count} more turn.", "Frozen for %{count} more turns.", racer[:frozen_turns]) % {count: racer[:frozen_turns]} if racer[:frozen_turns].positive?
       parts << n_("Skipping %{count} more turn.", "Skipping %{count} more turns.", racer[:skip_turns]) % {count: racer[:skip_turns]} if racer[:skip_turns].positive?
@@ -386,8 +392,28 @@ module GameRoomGames
     def standings_text(replay)
       race = replay.state[:race]
       return _("Preparing the race.") unless race
+      if (pairs = race[:pairs])
+        return pairs.teams.uniq.sort_by { |team| [-pairs.completed(team, race[:racers]), team] }.flat_map do |team|
+          members = pairs.members(team)
+          header = _("%{pair}: %{done} of %{goal} laps.") % {pair: pair_names(members, replay.players),
+            done: pairs.completed(team, race[:racers]), goal: 2 * race[:laps]}
+          [header, *members.map { |seat| racer_text(replay, seat) }]
+        end.join("\n")
+      end
       race[:racers].keys.sort_by { |seat| [-race[:racers][seat][:progress], seat] }
         .map { |seat| racer_text(replay, seat) }.join("\n")
+    end
+
+    def result_text(replay)
+      race = replay.state&.dig(:race)
+      if race && race[:pairs] && (seat = race[:winner])
+        return _("%{pair} win the race.") % {pair: pair_names(race[:pairs].members(race[:pairs].teams.fetch(seat)), replay.players)}
+      end
+      super
+    end
+
+    private def pair_names(seats, players)
+      participant_list_text(players.values_at(*seats))
     end
 
     def turn_text(replay)
@@ -573,8 +599,17 @@ module GameRoomGames
               text: GameRoomContent.utf8(direction % {player: name.call(args[0]), count: distance.abs}))
           end
           movement_notice(args[1], name.call(args[0]), final_lap: args[3])
-        when :final_lap then _("%{player} begins the final lap.") % {player: name.call(args[0])}
+        when :final_lap
+          if args[0].is_a?(Array)
+            _("%{pair} have one lap left.") % {pair: pair_names(args[0], players)}
+          else
+            _("%{player} begins the final lap.") % {player: name.call(args[0])}
+          end
         when :stayed then _("%{player} remains at the start.") % {player: name.call(args[0])}
+        when :won
+          next unless args[0].is_a?(Array)
+          kind = :result # The shared presenter speaks result_text just once.
+          _("%{pair} win the race.") % {pair: pair_names(args[0], players)}
         when :feathers
           args[1].positive? ? n_("%{player} receives %{count} feather.", "%{player} receives %{count} feathers.", args[1]) % {player: name.call(args[0]), count: args[1]} :
             n_("%{player} loses %{count} feather.", "%{player} loses %{count} feathers.", -args[1]) % {player: name.call(args[0]), count: -args[1]}
@@ -696,7 +731,11 @@ module GameRoomGames
 
     def settlement_outcome_text(result, players)
       lines = []
-      lines << _("%{player} wins.") % {player: participant_name(players.fetch(result.winner))} if result.winner
+      if result.winner.is_a?(Array)
+        lines << _("%{pair} win the challenge.") % {pair: pair_names(result.winner, players)}
+      elsif result.winner
+        lines << _("%{player} wins.") % {player: participant_name(players.fetch(result.winner))}
+      end
       lines << _("The challenge ends in a draw.") if result.outcome == :draw
       lines << _("No one wins the challenge.") if result.outcome == :no_winner
       lines << _("No one answered correctly.") if result.outcome == :quiz && result.grants.empty?
