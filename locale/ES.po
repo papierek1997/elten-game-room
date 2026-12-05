@@ -15086,6 +15086,10 @@ msgstr ""
 msgid "Duck Racing is a race for two to eight players. Move your duck around Peaceful Pond, use cards to help yourself or hinder your opponents, and win feathers in challenges. The first duck to complete the required number of laps wins."
 msgstr ""
 
+#: lib/game_room_changelog.rb:942
+msgid "Duck Racing now has a pairs mode for four, six or eight players. Each duck keeps its own cards and feathers, but both partners' completed laps count towards the finish."
+msgstr "En Carrera de patos ya se puede jugar por parejas con cuatro, seis u ocho jugadores. Cada pato conserva sus cartas y plumas, pero para llegar a la meta se suman las vueltas completas de los dos compañeros."
+
 #: lib/game_room_changelog.rb:466
 msgid "Duck Racing now names the players still being waited for when confirming readiness or finishing a challenge."
 msgstr "Carreras de patos indica ahora los nombres de quienes aún no han confirmado que están listos o no han terminado el desafío."
@@ -39263,6 +39267,10 @@ msgstr "Al subir tu propia oferta solo pagas la diferencia. Si ofreciste 100, su
 msgid "When you raise your own offer, pay only the difference. For example, after offering 100, raising to 250 costs another 150. You may commit at most your remaining balance plus what you have already paid in bids this round."
 msgstr ""
 
+#: lib/game_room_changelog.rb:944
+msgid "When you resume a team game or replace a player, people and bots keep their places on the same teams."
+msgstr "Al reanudar una partida por equipos o sustituir a un jugador, tanto las personas como los bots conservan su puesto en el mismo equipo."
+
 #: games/generated/rulebooks/yahtzee.rb:12
 msgid "When you stop rolling, choose a category from the scoring list. The list tells you how many points the current dice would give there. A category whose requirement you did not meet is usually worth zero, but you may still sacrifice it to save a more useful row for later."
 msgstr ""
@@ -40572,6 +40580,10 @@ msgstr ""
 #: lib/quiz_contributions/controller.rb:104
 msgid "You need to add at least one category before adding questions."
 msgstr "Antes de añadir preguntas, debes crear al menos una categoría."
+
+#: lib/game_room_changelog.rb:943
+msgid "You no longer have to press Enter again when the table refreshes as you make a move. In Cash Auction, if another player raises the bid before yours is accepted, the game tells you why your bid did not go through."
+msgstr "Si la mesa se actualiza justo cuando haces una jugada, ya no hace falta volver a pulsar Intro. En Subasta por el bote, si alguien sube la puja antes de que se acepte la tuya, el juego te explica por qué no se aceptó."
 
 #: lib/tournaments/public_text.rb:32
 msgid "You organize this tournament"
