@@ -31,10 +31,10 @@
           "en": "Add the full laps completed by both ducks. In a three-lap race the first pair to complete six laps wins: four laps by one partner and two by the other count just as much as three each. Moving back across the start takes a lap off the total. A card can move your partner across the line and win the race immediately."
         },
         {
-          "en": "Landing beside your partner does not start a duel. If several ducks share the square, you challenge the last opponent to arrive who is not frozen. Cards that target an opponent cannot target your partner. Neither of you triggers a feather-stealing trap left by the other; other traps still work."
+          "en": "Meeting only your partner does not start a challenge. If an opposing duck is on the square, all unfrozen ducks there take part. Cards aimed at an opponent cannot target a partner. Neither duck triggers a feather-stealing trap left by its partner; other traps still work."
         },
         {
-          "en": "In a Super challenge, all unfrozen ducks take part if at least two pairs are represented. Partners never take feathers from each other. If both partners tie for the best result, they share the feathers won; if different pairs tie for first, no feathers change hands. A question from a square or a card still gives each correct player four feathers from the bank."
+          "en": "A Super challenge includes all unfrozen ducks if at least two pairs are represented. Partners never take feathers from each other. A question from a square or a card gives each correct player four feathers from the bank."
         },
         {
           "en": "Press S to hear the pairs’ standings and each duck’s contribution. Press C for your own duck."
@@ -80,7 +80,7 @@
           "en": "When you land, the square acts first, then its card, then an encounter with another duck. If the square or card moves you again, continue resolving events at the new square."
         },
         {
-          "en": "Landing with another duck starts a random duel. If several are there, you face the most recent arrival who is not frozen. You can meet even when you are on different laps."
+          "en": "If other ducks share your square, all unfrozen ducks there take part in one challenge. The game chooses a challenge for that number of players. Ducks can meet on different laps. Cards cannot move a frozen duck."
         },
         {
           "en": "Moving backwards can take you into an earlier lap, but only as far as the start of the race. For example, one step back from square 1 of lap 2 takes you to square 30 of lap 1."
@@ -158,7 +158,7 @@
           "en": "For speed challenges, wait for the countdown to finish before answering. Press P to hear the task again, including while typing a number."
         },
         {
-          "en": "The winner takes feathers from each loser at the challenge's stated rate. If players tie for first place, no feathers change hands. If you owe more than you have, you give up your remaining feathers."
+          "en": "Each loser pays the usual stake once, up to the number of feathers they have. Players tied for first split the winnings; if everyone ties, nobody pays."
         }
       ]
     },
@@ -249,7 +249,7 @@
           "en": "Find the hidden number from 1 to 999. You are told how many digits it has. Type your guesses; after each one, you learn whether the answer is higher or lower. You have ten guesses and two minutes."
         },
         {
-          "en": "Your closest guess counts. Whoever gets closest wins; if two players are equally close to the target, the challenge is a draw."
+          "en": "Your closest guess counts. If several players hit the number, the one who used fewer guesses wins. A player who hits it in more guesses pays one feather. Equal misses stay tied, no matter how many guesses each player made."
         },
         {
           "en": "The winner takes up to five feathers from each opponent. The amount depends on how much closer the winner was. For example, if the target is 47, guesses of 46 and 35 give an advantage of 11."
@@ -365,7 +365,7 @@
           "en": "To swap two notes, press Shift with the first position's digit, then Shift with the second. You hear both notes after the swap."
         },
         {
-          "en": "You have 45 seconds. The first complete scale wins. Each opponent pays one feather per note still out of place, up to five. If nobody finishes, there is no winner."
+          "en": "The first player to finish the scale wins one feather per misplaced note from each opponent, up to five. After 45 seconds, if nobody has finished, the player who placed the most notes correctly wins one feather per note of advantage, up to five. To win you must have swapped at least two notes."
         }
       ]
     },
@@ -399,7 +399,7 @@
           "en": "Take turns uncovering two positions by pressing their digits. Listen to your opponent's choices too and remember where the sounds are. A matching pair is removed and scores a point; a mismatch is hidden again."
         },
         {
-          "en": "You have 15 seconds per turn. The challenge ends when all pairs are found or after 90 seconds. The winner takes feathers equal to the difference in pairs found."
+          "en": "You have 15 seconds per turn. The challenge ends when all five pairs are found or after 90 seconds. The winner takes one feather for each pair they found: a 3–2 win is worth three feathers."
         }
       ]
     },

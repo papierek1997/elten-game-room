@@ -38,12 +38,12 @@
           "pl": "Liczą się pełne okrążenia obu kaczek. W wyścigu na trzy okrążenia wygrywa pierwsza para, która ukończy łącznie sześć: mogą to być po trzy okrążenia albo cztery jednej kaczki i dwa drugiej. Cofnięcie za linię startu odejmuje okrążenie. Jeśli przesuniesz partnera kartą przez metę, wygrywacie od razu."
         },
         {
-          "en": "Landing beside your partner does not start a duel. If several ducks share the square, you challenge the last opponent to arrive who is not frozen. Cards that target an opponent cannot target your partner. Neither of you triggers a feather-stealing trap left by the other; other traps still work.",
-          "pl": "Spotkanie z partnerem nie rozpoczyna pojedynku. Jeśli na polu jest więcej kaczek, zmierzysz się z przeciwnikiem, który przybył ostatni i nie jest zamrożony. Kartą przeznaczoną dla przeciwnika nie zagrasz na partnera. Nie uruchomisz też jego pułapki kradnącej pióra; pozostałe pułapki działają normalnie."
+          "en": "Meeting only your partner does not start a challenge. If an opposing duck is on the square, all unfrozen ducks there take part. Cards aimed at an opponent cannot target a partner. Neither duck triggers a feather-stealing trap left by its partner; other traps still work.",
+          "pl": "Samo spotkanie z partnerem nie rozpoczyna wyzwania. Jeśli na polu jest też przeciwnik, grają wszystkie niezamrożone kaczki z tego pola. Karty przeznaczonej dla przeciwnika nie zagrasz na partnera. Nie uruchamiacie sobie nawzajem pułapek zabierających pióra; pozostałe pułapki działają normalnie."
         },
         {
-          "en": "In a Super challenge, all unfrozen ducks take part if at least two pairs are represented. Partners never take feathers from each other. If both partners tie for the best result, they share the feathers won; if different pairs tie for first, no feathers change hands. A question from a square or a card still gives each correct player four feathers from the bank.",
-          "pl": "W superwyzwaniu biorą udział wszystkie niezamrożone kaczki, o ile pochodzą z co najmniej dwóch par. Partnerzy nie zabierają sobie piór. Jeśli oboje uzyskają najlepszy wynik, dzielą się wygranymi piórami. Przy remisie na pierwszym miejscu między parami nikt nikomu nie płaci. Za poprawną odpowiedź na pytanie z pola lub karty każdy nadal dostaje cztery pióra z banku."
+          "en": "A Super challenge includes all unfrozen ducks if at least two pairs are represented. Partners never take feathers from each other. A question from a square or a card gives each correct player four feathers from the bank.",
+          "pl": "W superwyzwaniu grają wszystkie niezamrożone kaczki, o ile pochodzą z co najmniej dwóch par. Partnerzy nie zabierają sobie piór. Za poprawną odpowiedź na pytanie z pola lub karty każdy odpowiadający dostaje cztery pióra z banku."
         },
         {
           "en": "Press S to hear the pairs’ standings and each duck’s contribution. Press C for your own duck.",
@@ -100,8 +100,8 @@
           "pl": ""
         },
         {
-          "en": "Landing with another duck starts a random duel. If several are there, you face the most recent arrival who is not frozen. You can meet even when you are on different laps.",
-          "pl": ""
+          "en": "If other ducks share your square, all unfrozen ducks there take part in one challenge. The game chooses a challenge for that number of players. Ducks can meet on different laps. Cards cannot move a frozen duck.",
+          "pl": "Jeśli na polu spotka się kilka kaczek, wszystkie niezamrożone biorą udział w jednym wyzwaniu. Gra losuje zadanie odpowiednie dla tej liczby osób. Kaczki mogą być na różnych okrążeniach. Zamrożonej kaczki nie można przesunąć kartą."
         },
         {
           "en": "Moving backwards can take you into an earlier lap, but only as far as the start of the race. For example, one step back from square 1 of lap 2 takes you to square 30 of lap 1.",
@@ -199,8 +199,8 @@
           "pl": ""
         },
         {
-          "en": "The winner takes feathers from each loser at the challenge's stated rate. If players tie for first place, no feathers change hands. If you owe more than you have, you give up your remaining feathers.",
-          "pl": ""
+          "en": "Each loser pays the usual stake once, up to the number of feathers they have. Players tied for first split the winnings; if everyone ties, nobody pays.",
+          "pl": "Każdy przegrany oddaje stawkę tylko raz i nie więcej piór, niż ma. Jeśli kilka osób zajmie pierwsze miejsce, dzielą między siebie wygrane pióra. Przy remisie wszystkich uczestników nikt nie płaci."
         }
       ]
     },
@@ -312,8 +312,8 @@
           "pl": ""
         },
         {
-          "en": "Your closest guess counts. Whoever gets closest wins; if two players are equally close to the target, the challenge is a draw.",
-          "pl": ""
+          "en": "Your closest guess counts. If several players hit the number, the one who used fewer guesses wins. A player who hits it in more guesses pays one feather. Equal misses stay tied, no matter how many guesses each player made.",
+          "pl": "Liczy się twoja najbliższa odpowiedź. Jeśli kilka osób trafi dokładnie, wygrywa ta, która potrzebowała mniej prób. Kto zgadł w większej liczbie prób, oddaje jedno pióro. Jeśli nikt nie trafił, jednakowa odległość oznacza remis bez względu na liczbę prób."
         },
         {
           "en": "The winner takes up to five feathers from each opponent. The amount depends on how much closer the winner was. For example, if the target is 47, guesses of 46 and 35 give an advantage of 11.",
@@ -455,8 +455,8 @@
           "pl": ""
         },
         {
-          "en": "You have 45 seconds. The first complete scale wins. Each opponent pays one feather per note still out of place, up to five. If nobody finishes, there is no winner.",
-          "pl": ""
+          "en": "The first player to finish the scale wins one feather per misplaced note from each opponent, up to five. After 45 seconds, if nobody has finished, the player who placed the most notes correctly wins one feather per note of advantage, up to five. To win you must have swapped at least two notes.",
+          "pl": "Kto pierwszy ułoży całą gamę, dostaje od każdego przeciwnika po jednym piórze za każdy dźwięk nie na swoim miejscu, najwyżej pięć. Jeśli minie 45 sekund, wygrywa osoba, która ma najwięcej dźwięków na właściwych miejscach. Dostaje po jednym piórze za każdy dźwięk przewagi, najwyżej pięć. Żeby wygrać, trzeba wykonać przynajmniej jedną zamianę."
         }
       ]
     },
@@ -497,8 +497,8 @@
           "pl": ""
         },
         {
-          "en": "You have 15 seconds per turn. The challenge ends when all pairs are found or after 90 seconds. The winner takes feathers equal to the difference in pairs found.",
-          "pl": ""
+          "en": "You have 15 seconds per turn. The challenge ends when all five pairs are found or after 90 seconds. The winner takes one feather for each pair they found: a 3–2 win is worth three feathers.",
+          "pl": "Na swoją kolej masz 15 sekund. Wyzwanie kończy się po odkryciu pięciu par albo po 90 sekundach. Zwycięzca zabiera tyle piór, ile par znalazł: przy wyniku 3 do 2 są to trzy pióra."
         }
       ]
     },

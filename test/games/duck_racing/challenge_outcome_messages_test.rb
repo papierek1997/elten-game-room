@@ -9,8 +9,8 @@ cases = [
   ['rock_paper_scissors', {0 => {choice: 'rock'}, 1 => {choice: 'rock'}}, :draw],
   ['rock_paper_scissors', {0 => {choice: nil}, 1 => {choice: nil}}, :no_winner],
   ['rock_paper_scissors', {0 => {choice: nil}, 1 => {choice: 'rock'}}, :won],
-  ['guess_number', {0 => {best: {distance: 1}}, 1 => {best: {distance: 1}}}, :draw],
-  ['guess_number', {0 => {best: nil}, 1 => {best: nil}}, :no_winner],
+  ['guess_number', {0 => {best: {distance: 1}, attempts: 10}, 1 => {best: {distance: 1}, attempts: 10}}, :draw],
+  ['guess_number', {0 => {best: nil, attempts: 0}, 1 => {best: nil, attempts: 0}}, :no_winner],
   ['blackjack', {0 => {score: 21}, 1 => {score: 21}}, :draw],
   ['blackjack', {0 => {score: 22}, 1 => {score: 22}}, :no_winner],
   ['risky_dice', {0 => {score: 26}, 1 => {score: 30}}, :no_winner],
@@ -44,8 +44,8 @@ history = []
 game.send(:append_notices, history, [[:challenge_details, 'blackjack',
   {0 => {score: 20}, 1 => {score: 20}, 2 => {score: 24}}, nil],
   [:challenge_result, 1, result]], 70, players)
-assert_equal(["The challenge ends in a draw.\nCarol loses 3 penalty feathers."], history.map(&:text))
-assert_equal({0 => 10, 1 => 10, 2 => 7}, result.balances)
+assert_equal(["Alice and Bob win the challenge.\nAlice takes 2 feathers from Carol.\nBob takes 2 feathers from Carol.\nCarol loses 3 penalty feathers."], history.map(&:text))
+assert_equal({0 => 12, 1 => 12, 2 => 3}, result.balances)
 
 # A missing private trace is excluded; its placeholder zero is not a rival's
 # tied, legitimately played zero, and cannot manufacture a draw.

@@ -31,10 +31,10 @@
           "cs": "Sčítají se celá kola obou kachen. V závodě na tři kola vyhraje první dvojice, která jich dokončí dohromady šest. Jedna kachna může ujet čtyři a druhá dvě. Když se vrátíš přes start zpět, jedno kolo se odečte. Kartou můžeš poslat spoluhráče přes cílovou čáru a hned vyhrát."
         },
         {
-          "cs": "Se spoluhráčem na stejném poli nesoupeříš. Je-li tam víc kachen, vyzveš soupeře, který přistál jako poslední a není zmrazený. Kartu určenou pro soupeře nemůžeš zahrát na spoluhráče. Jeho past, která krade peří, tě nezasáhne; ostatní pasti fungují jako obvykle."
+          "cs": "Samotné setkání se spoluhráčem výzvu nespustí. Je-li na poli i soupeř, hrají všechny nezamrzlé kachny na tomto poli. Kartu určenou soupeři nelze zahrát na spoluhráče. Pasti, které berou peří, členové jedné dvojice jeden druhému nespustí; ostatní pasti fungují jako obvykle."
         },
         {
-          "cs": "Do supervýzvy se zapojí všechny nezmrazené kachny, pokud jsou alespoň ze dvou dvojic. Spoluhráči si navzájem neberou peří. Shodnou-li se oba na nejlepším výsledku, rozdělí si výhru. Pokud se o první místo dělí různé dvojice, peří si nikdo nepředává. Za správnou odpověď na otázku z pole nebo z karty dál dostane každý čtyři pírka z banku."
+          "cs": "Do supervýzvy se zapojí všechny nezamrzlé kachny, pokud zastupují alespoň dvě dvojice. Spoluhráči si navzájem peří neberou. Za správnou odpověď na otázku z pole nebo z karty dostane každý čtyři pírka z banku."
         },
         {
           "cs": "Klávesou S zjistíš pořadí dvojic a příspěvek každé kachny. Klávesou C si poslechneš údaje o vlastní kachně."
@@ -80,7 +80,7 @@
           "cs": "Po zastavení nejprve působí pole, pak karta a nakonec setkání s jinou kachnou. Pokud tě pole nebo karta přesune jinam, další události se odehrají na novém místě."
         },
         {
-          "cs": "Setkání s jinou kachnou vyvolá náhodný souboj. Je-li jich na poli víc, utkáš se s poslední příchozí kachnou, která není zmrzlá. Nezáleží na tom, ve kterém kole závodu právě jste."
+          "cs": "Sejde-li se na poli víc kachen, všechny nezamrzlé kachny na něm dostanou společnou výzvu pro příslušný počet hráčů. Mohou být každá v jiném kole. Zamrzlou kachnu nelze kartou posunout."
         },
         {
           "cs": "Pohyb zpět tě může vrátit do dřívějšího kola, nejdál však na začátek závodu. Například z pole 1 druhého kola vede jeden krok zpět na pole 30 prvního kola."
@@ -158,7 +158,7 @@
           "cs": "V rychlostních úkolech počkej s odpovědí na konec odpočítávání. Klávesa P zopakuje zadání a funguje i při psaní čísla."
         },
         {
-          "cs": "Vítěz bere peří od každého poraženého podle pravidel dané výzvy. Při shodě na prvním místě si peří nikdo nepředává. Nemáš-li dost na zaplacení, odevzdáš všechno, co ti zbývá."
+          "cs": "Každý poražený zaplatí sázku jen jednou, nejvýš však tolik pírek, kolik má. Hráči se stejným nejlepším výsledkem si výhru rozdělí. Pokud se shodnou výsledky všech, neplatí nikdo."
         }
       ]
     },
@@ -249,7 +249,7 @@
           "cs": "Uhodni číslo od 1 do 999. Dozvíš se, kolik má číslic. Piš své odhady; po každém dostaneš nápovědu, zda je hledané číslo vyšší, nebo nižší. Máš deset pokusů a dvě minuty."
         },
         {
-          "cs": "Počítá se tvůj nejbližší odhad. Vyhrává ten, kdo se přiblíží nejvíc. Pokud jsou dva hráči stejně blízko hledanému číslu, výzva končí remízou."
+          "cs": "Počítá se tvůj nejbližší tip. Trefí-li se přesně víc hráčů, vyhrává ten s menším počtem pokusů. Kdo se trefil na víc pokusů, odevzdá jedno pírko. Pokud se nikdo netrefí, stejně vzdálené tipy mají stejnou hodnotu bez ohledu na počet pokusů."
         },
         {
           "cs": "Vítěz bere od každého soupeře nejvýše pět pírek podle toho, o kolik byl blíž. Například u hledaného čísla 47 dávají odhady 46 a 35 rozdíl vzdáleností 11."
@@ -365,7 +365,7 @@
           "cs": "Pro výměnu dvou tónů stiskni Shift s číslicí prvního místa a pak Shift s číslicí druhého. Po výměně zazní oba tóny."
         },
         {
-          "cs": "Máš 45 sekund. Vyhraje první hráč, který sestaví celou stupnici. Každý soupeř mu odevzdá pírko za tón na nesprávném místě, nejvýše pět. Pokud úkol nikdo nedokončí, vítěz není."
+          "cs": "Kdo první sestaví celou stupnici, získá od každého soupeře jedno pírko za každý tón na nesprávném místě, nejvýš pět. Po 45 sekundách vyhrává hráč s nejvíce správně umístěnými tóny a získá jedno pírko za každý tón náskoku, nejvýš pět. Vyhrát může jen ten, kdo provedl alespoň jednu výměnu."
         }
       ]
     },
@@ -399,7 +399,7 @@
           "cs": "Střídavě odkrývejte po dvou místech stiskem jejich číslic. Poslouchej i soupeřovy volby a pamatuj si, kde zvuky jsou. Shodný pár zmizí a přinese bod, neshodné zvuky se znovu skryjí."
         },
         {
-          "cs": "Na tah máš 15 sekund. Výzva skončí nalezením všech párů nebo po 90 sekundách. Vítěz bere tolik pírek, o kolik párů našel více."
+          "cs": "Na tah máš 15 sekund. Výzva končí po nalezení všech pěti dvojic nebo po 90 sekundách. Vítěz získá tolik pírek, kolik našel dvojic: za výhru 3:2 dostane tři."
         }
       ]
     },

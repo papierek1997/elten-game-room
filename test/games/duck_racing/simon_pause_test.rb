@@ -27,7 +27,7 @@ drain(audio, program)
   completed_at = program.now_ms
   source = MODEL.stimulus(state, seat: 0)
   assert_equal(round + 2, source[:events].length)
-  interval = [500 - (round + 1) * 10, 300].max
+  interval = [500 - (round + 1) * 40, 300].max
   assert_equal(Array.new(round + 1, interval),
     source[:events].each_cons(2).map { |first, second| second[:offset_ms] - first[:offset_ms] })
   assert_equal(completed_at + 1_000, source[:requested_ms])

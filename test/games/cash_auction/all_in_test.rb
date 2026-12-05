@@ -88,7 +88,7 @@ module CashAuctionAllInTest
     f.pass('Bob')
     assert_equal(:invalid, f.plan(f.bid_selection('Bob', 'A'), actor: 'Bob').first)
     f.now = f.replay.state[:auction_deadline]
-    assert_equal(:invalid, f.plan(f.bid_selection('Alice', 'A'), actor: 'Alice').first)
+    assert_equal(:auction_closed, f.plan(f.bid_selection('Alice', 'A'), actor: 'Alice').first)
   end
 
   def historical_all_in_bid

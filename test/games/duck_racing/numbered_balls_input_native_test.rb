@@ -4,7 +4,7 @@ require_relative '../../support/duck_challenge_native'
 include DuckChallengeTest
 driver = DuckChallengeNativeDriver.new
 
-(0..9).each do |digit|
+[0x30, 0x60].product((0..9).to_a).each do |base, digit|
   [true, false].each do |own_turn|
     model = challenge_state('numbered_balls')
     turn = ENGINE.current_turn(model)
@@ -20,7 +20,7 @@ driver = DuckChallengeNativeDriver.new
     selected.times { driver.frame(form, driver.tap(0x28)) }
     assert_equal(selected, field.index)
     driver.frame(form)
-    driver.frame(form, driver.tap(0x30 + digit), characters: digit.to_s)
+    driver.frame(form, driver.tap(base + digit), characters: digit.to_s)
     assert_equal(selected, field.index, "Digit #{digit} moved the ball cursor (own turn: #{own_turn})")
     expected = own_turn && digit.between?(1, 3) ? [{kind: :take, value: digit, press_id: 1}] : []
     assert_equal(expected, surface.take_input(form))
@@ -37,7 +37,7 @@ driver = DuckChallengeNativeDriver.new
     chat = form.fields.last
     assert_equal(chat, form.fields[form.index])
     chat.set_text('')
-    driver.frame(form, driver.tap(0x30 + digit), characters: digit.to_s)
+    driver.frame(form, driver.tap(base + digit), characters: digit.to_s)
     assert_equal(digit.to_s, chat.text)
     assert_equal([], surface.take_input(form), 'A chat digit took balls')
     surface.deactivate_input

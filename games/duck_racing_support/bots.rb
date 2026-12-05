@@ -117,7 +117,7 @@ module GameRoomDuckRacing
           when :opponent then race[:racers].keys.reject { |other| other == seat || race[:pairs]&.allies?(seat, other) }
           end
           targets.each do |target|
-            next if type.id == "challenge" && race[:racers].fetch(target)[:frozen_turns].positive?
+            next unless Race.target_available?(race, type, target)
             actions << {"kind" => "duck", "action" => "race", "input" =>
               {"kind" => "play", "card" => card.id, "target" => target}}
           end

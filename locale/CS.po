@@ -31,7 +31,7 @@ msgstr "$: ponechte jednu vybranou kostku s hodnotou 4."
 msgid "%: keep one selected die showing 5."
 msgstr "%: ponechte jednu vybranou kostku s hodnotou 5."
 
-#: games/duck_racing_support/presentation.rb:717
+#: games/duck_racing_support/presentation.rb:730
 msgid "%{accuracy}%% accuracy"
 msgstr "Přesnost: %{accuracy}%%"
 
@@ -53,6 +53,10 @@ msgstr[2] ""
 #: lib/billiards/presentation.rb:42
 msgid "%{angle} degrees"
 msgstr "%{angle} stupňů"
+
+#: games/duck_racing_support/presentation.rb:724
+msgid "%{answer} (attempt %{attempt})"
+msgstr "%{answer} (pokus č. %{attempt})"
 
 #: lib/game_surfaces/review_surface.rb:212
 msgid "%{answer}; status: %{status}"
@@ -309,7 +313,7 @@ msgstr "%{cell}; vybráno"
 msgid "%{challenger} challenges the +4 played by %{source}. %{outcome} %{payment}"
 msgstr "Hráč %{challenger} zpochybňuje kartu +4 zahranou hráčem %{source}. %{outcome} %{payment}"
 
-#: games/duck_racing_support/presentation.rb:430
+#: games/duck_racing_support/presentation.rb:436
 msgid "%{challenge}: %{players}."
 msgstr "%{challenge}: %{players}."
 
@@ -434,7 +438,7 @@ msgstr[0] "%{count} minuta"
 msgstr[1] "%{count} minuty"
 msgstr[2] "%{count} minut"
 
-#: games/duck_racing_support/presentation.rb:719
+#: games/duck_racing_support/presentation.rb:732
 msgid "%{count} pair"
 msgid_plural "%{count} pairs"
 msgstr[0] "%{count} pár"
@@ -479,7 +483,7 @@ msgstr[0] "%{count} semínko"
 msgstr[1] "%{count} semínka"
 msgstr[2] "%{count} semínek"
 
-#: games/duck_racing_support/challenge_presentation.rb:309 games/duck_racing_support/presentation.rb:718
+#: games/duck_racing_support/challenge_presentation.rb:309 games/duck_racing_support/presentation.rb:731
 msgid "%{count} sound"
 msgid_plural "%{count} sounds"
 msgstr[0] "%{count} zvuk"
@@ -564,7 +568,7 @@ msgstr "%{field}: vedle."
 msgid "%{field}: the selected day is not available in this month. Choose the day again."
 msgstr "%{field}: zvolený den v tomto měsíci neexistuje. Vyberte den znovu."
 
-#: games/base.rb:715 games/duck_racing_support/presentation.rb:668 games/duck_racing_support/presentation.rb:673 lib/axel_pong/score_text.rb:14 lib/sports_rankings/screen.rb:223
+#: games/base.rb:715 games/duck_racing_support/presentation.rb:674 games/duck_racing_support/presentation.rb:679 lib/axel_pong/score_text.rb:14 lib/sports_rankings/screen.rb:223
 msgid "%{first} and %{second}"
 msgstr "%{first} a %{second}"
 
@@ -923,19 +927,19 @@ msgstr "%{owner}, %{count}/%{maximum}, %{status}"
 msgid "%{pairs} pairs removed; %{tiles} tiles remaining."
 msgstr "Odebrané dvojice: %{pairs}; zbývající kameny: %{tiles}."
 
-#: games/duck_racing_support/presentation.rb:604
+#: games/duck_racing_support/presentation.rb:610
 msgid "%{pair} have one lap left."
 msgstr "%{pair}: zbývá jedno kolo."
 
-#: games/duck_racing_support/presentation.rb:735
+#: games/duck_racing_support/presentation.rb:748
 msgid "%{pair} win the challenge."
 msgstr "Výzvu vyhrávají %{pair}."
 
-#: games/duck_racing_support/presentation.rb:410 games/duck_racing_support/presentation.rb:612
+#: games/duck_racing_support/presentation.rb:416 games/duck_racing_support/presentation.rb:618
 msgid "%{pair} win the race."
 msgstr "Závod vyhrávají %{pair}."
 
-#: games/duck_racing_support/presentation.rb:398
+#: games/duck_racing_support/presentation.rb:404
 msgid "%{pair}: %{done} of %{goal} laps."
 msgstr "%{pair}: dokončená kola: %{done} z %{goal}."
 
@@ -978,7 +982,7 @@ msgstr "%{place}. %{player}; body: %{points}; odehráno: %{played}"
 msgid "%{place}. %{player}; tournament points: %{points}"
 msgstr "%{place}. %{player}; turnajové body: %{points}"
 
-#: games/duck_racing_support/presentation.rb:757
+#: games/duck_racing_support/presentation.rb:770
 msgid "%{players} each receive %{count} feather."
 msgid_plural "%{players} each receive %{count} feathers."
 msgstr[0] "%{players} dostávají každý %{count} pírko."
@@ -1145,7 +1149,7 @@ msgstr "%{player} vyvádí kámen z bodu %{point}."
 msgid "%{player} becomes the table master."
 msgstr ""
 
-#: games/duck_racing_support/presentation.rb:606
+#: games/duck_racing_support/presentation.rb:612
 msgid "%{player} begins the final lap."
 msgstr "%{player} začíná poslední kolo."
 
@@ -1520,11 +1524,11 @@ msgstr "Hráč %{player} nepoužívá církevní kartu."
 msgid "%{player} doubles the bet and draws %{card}. Total: %{total}."
 msgstr "%{player} zdvojnásobí sázku a dobírá: %{card}. Součet: %{total}."
 
-#: games/blackjack.rb:533 games/duck_racing_support/presentation.rb:676
+#: games/blackjack.rb:533 games/duck_racing_support/presentation.rb:682
 msgid "%{player} draws %{card}. Total: %{total}."
 msgstr "%{player} si dobírá kartu: %{card}. Součet: %{total}."
 
-#: games/duck_racing_support/presentation.rb:616
+#: games/duck_racing_support/presentation.rb:622
 msgid "%{player} draws %{count} card."
 msgid_plural "%{player} draws %{count} cards."
 msgstr[0] "%{player} si bere %{count} kartu."
@@ -1627,7 +1631,7 @@ msgstr "Hráč %{player} mění kartu %{card} za žolíka v kombinaci %{number}.
 msgid "%{player} exchanges %{count} tiles."
 msgstr "Hráč %{player} vyměňuje kameny. Počet: %{count}."
 
-#: games/duck_racing_support/presentation.rb:619
+#: games/duck_racing_support/presentation.rb:625
 msgid "%{player} exchanges hands with %{other}."
 msgstr "%{player} si vyměňuje všechny karty s hráčem %{other}."
 
@@ -1682,7 +1686,7 @@ msgstr "%{player} sází vše a zvyšuje na %{amount}."
 msgid "%{player} goes all-in for %{amount} and wins the auction."
 msgstr "%{player} sází vše za %{amount} a vyhrává aukci."
 
-#: games/duck_racing_support/presentation.rb:678
+#: games/duck_racing_support/presentation.rb:684
 msgid "%{player} goes over 21."
 msgstr "%{player} překračuje 21."
 
@@ -1768,7 +1772,7 @@ msgstr "%{player} tě zve do dvojice v turnaji %{name}."
 msgid "%{player} is all in for %{amount}."
 msgstr "Hráč %{player} vsadil vše, celkem %{amount}."
 
-#: games/duck_racing_support/presentation.rb:372
+#: games/duck_racing_support/presentation.rb:378
 msgid "%{player} is at the finish. Feathers: %{feathers}. Cards: %{cards}."
 msgstr "%{player} je v cíli. Peří: %{feathers}. Karty: %{cards}."
 
@@ -1804,11 +1808,11 @@ msgstr "%{player} je vyřazen kontumačně. Ostatní hráči pokračují ve hře
 msgid "%{player} is eliminated."
 msgstr "Hráč %{player} vypadává."
 
-#: games/duck_racing_support/presentation.rb:518
+#: games/duck_racing_support/presentation.rb:524
 msgid "%{player} is frozen and skips this turn."
 msgstr "%{player} je zamrzlý a vynechává tah."
 
-#: games/duck_racing_support/presentation.rb:624
+#: games/duck_racing_support/presentation.rb:630
 msgid "%{player} is frozen for %{count} turn."
 msgid_plural "%{player} is frozen for %{count} turns."
 msgstr[0] "%{player}: zamrznutí na %{count} tah."
@@ -1907,7 +1911,7 @@ msgstr "%{player} si nechává kombinaci: %{hand}."
 msgid "%{player} kept %{dice} for %{score} points; turn total %{total}."
 msgstr "Hráč %{player} si ponechal %{dice} za %{score} bodů; skóre tahu: %{total}."
 
-#: games/duck_racing_support/presentation.rb:633
+#: games/duck_racing_support/presentation.rb:639
 msgid "%{player} lands on %{card}, left by %{other}."
 msgstr "%{player} narazil na kartu „%{card}“. Nechal ji tu hráč %{other}."
 
@@ -1919,7 +1923,7 @@ msgstr "%{player} zastavuje na poli %{name}."
 msgid "%{player} lands on %{square}."
 msgstr "Hráč %{player} se zastavuje na poli %{square}."
 
-#: games/duck_racing_support/presentation.rb:692
+#: games/duck_racing_support/presentation.rb:698
 msgid "%{player} lands on square %{square}. %{name}."
 msgstr "%{player} končí na poli %{square}. %{name}."
 
@@ -1930,7 +1934,7 @@ msgstr "Hráč %{player} přikládá ke kombinaci %{number} kartu: %{card}."
 msgid "%{player} lays off %{card}."
 msgstr "%{player} přikládá %{card}."
 
-#: games/duck_racing_support/presentation.rb:591
+#: games/duck_racing_support/presentation.rb:597
 msgid "%{player} leaves %{card} on square %{square} (%{name})."
 msgstr "%{player} nechává kartu %{card} na políčku %{square} (%{name})."
 
@@ -1965,14 +1969,14 @@ msgstr ""
 msgid "%{player} lets their partner choose."
 msgstr "%{player} přenechává volbu spoluhráči."
 
-#: games/duck_racing_support/presentation.rb:615
+#: games/duck_racing_support/presentation.rb:621
 msgid "%{player} loses %{count} feather."
 msgid_plural "%{player} loses %{count} feathers."
 msgstr[0] "%{player} ztrácí %{count} pírko."
 msgstr[1] "%{player} ztrácí %{count} pírka."
 msgstr[2] "%{player} ztrácí %{count} pírek."
 
-#: games/duck_racing_support/presentation.rb:751
+#: games/duck_racing_support/presentation.rb:764
 msgid "%{player} loses %{count} penalty feather."
 msgid_plural "%{player} loses %{count} penalty feathers."
 msgstr[0] "%{player} za trest ztrácí %{count} pírko."
@@ -2069,14 +2073,14 @@ msgstr "Hráč %{player} přesunul figurku %{pawn} z %{from} na %{to}."
 msgid "%{player} moves a checker from point %{from} to point %{to}."
 msgstr "%{player} přesouvá kámen z bodu %{from} na bod %{to}."
 
-#: games/duck_racing_support/presentation.rb:597
+#: games/duck_racing_support/presentation.rb:603
 msgid "%{player} moves back %{count} square."
 msgid_plural "%{player} moves back %{count} squares."
 msgstr[0] "%{player} se vrací o %{count} pole."
 msgstr[1] "%{player} se vrací o %{count} pole."
 msgstr[2] "%{player} se vrací o %{count} polí."
 
-#: games/duck_racing_support/presentation.rb:596
+#: games/duck_racing_support/presentation.rb:602
 msgid "%{player} moves forward %{count} square."
 msgid_plural "%{player} moves forward %{count} squares."
 msgstr[0] "%{player} se posouvá o %{count} pole vpřed."
@@ -2295,7 +2299,7 @@ msgstr ""
 msgid "%{player} played out of turn. The opponents score."
 msgstr "%{player} zahrál mimo pořadí. Bod pro soupeře."
 
-#: games/duck_racing_support/presentation.rb:589
+#: games/duck_racing_support/presentation.rb:595
 msgid "%{player} plays %{card} on %{target}."
 msgstr "%{player} hraje „%{card}“ na %{target}."
 
@@ -2303,7 +2307,7 @@ msgstr "%{player} hraje „%{card}“ na %{target}."
 msgid "%{player} plays %{card}."
 msgstr ""
 
-#: games/duck_racing_support/presentation.rb:587
+#: games/duck_racing_support/presentation.rb:593
 msgctxt "duck_racing"
 msgid "%{player} plays %{card}."
 msgstr "%{player} hraje „%{card}“."
@@ -2412,7 +2416,7 @@ msgctxt "cat_head_tail"
 msgid "%{player} reached the score limit. Finish the current round of turns."
 msgstr "Hráč %{player} dosáhl bodového limitu. Dohrajte aktuální kolo tahů."
 
-#: games/duck_racing_support/presentation.rb:690
+#: games/duck_racing_support/presentation.rb:696
 msgid "%{player} reaches the finish."
 msgstr "%{player} dorazí do cíle."
 
@@ -2446,11 +2450,11 @@ msgstr "Hráč %{player} získává z banky %{amount}."
 msgid "%{player} receives %{amount} from the pot; all other players folded."
 msgstr "Hráč %{player} získává z banku %{amount}; všichni ostatní hráči složili karty."
 
-#: games/duck_racing_support/presentation.rb:683
+#: games/duck_racing_support/presentation.rb:689
 msgid "%{player} receives %{cards}. Total: %{total}."
 msgstr "%{player} dostává: %{cards}. Součet: %{total}."
 
-#: games/duck_racing_support/presentation.rb:614 games/duck_racing_support/presentation.rb:755
+#: games/duck_racing_support/presentation.rb:620 games/duck_racing_support/presentation.rb:768
 msgid "%{player} receives %{count} feather."
 msgid_plural "%{player} receives %{count} feathers."
 msgstr[0] "%{player} získává %{count} pírko."
@@ -2498,7 +2502,7 @@ msgstr "Hráč %{player} odmítl nabídku hráče %{proposer}."
 msgid "%{player} rejected the trade."
 msgstr "Hráč %{player} odmítl výměnu."
 
-#: games/duck_racing_support/presentation.rb:608
+#: games/duck_racing_support/presentation.rb:614
 msgid "%{player} remains at the start."
 msgstr "%{player} zůstává na startu."
 
@@ -2565,7 +2569,7 @@ msgstr "%{player} obnovuje pozici před posledním strkem."
 msgid "%{player} resumes play."
 msgstr "%{player} obnovuje hru."
 
-#: games/duck_racing_support/presentation.rb:627
+#: games/duck_racing_support/presentation.rb:633
 msgid "%{player} returns to the ordinary six-sided die."
 msgstr "%{player} opět používá běžnou šestistěnnou kostku."
 
@@ -2687,11 +2691,11 @@ msgstr "%{player} hází %{dice}: %{hand}."
 msgid "%{player} rolls %{die}."
 msgstr "%{player} hází %{die}."
 
-#: games/duck_racing_support/presentation.rb:581 games/duck_racing_support/presentation.rb:669
+#: games/duck_racing_support/presentation.rb:587 games/duck_racing_support/presentation.rb:675
 msgid "%{player} rolls %{number}."
 msgstr "%{player} hází %{number}."
 
-#: games/duck_racing_support/presentation.rb:669
+#: games/duck_racing_support/presentation.rb:675
 msgid "%{player} rolls %{number}. Total: %{total}."
 msgstr "%{player} hází %{number}. Součet: %{total}."
 
@@ -2805,7 +2809,7 @@ msgstr "Hráč %{player} střílí na pole %{field}."
 msgid "%{player} sits out this deal."
 msgstr ""
 
-#: games/duck_racing_support/presentation.rb:518
+#: games/duck_racing_support/presentation.rb:524
 msgid "%{player} skips this turn."
 msgstr "%{player} vynechává tento tah."
 
@@ -2825,7 +2829,7 @@ msgstr "%{player} rozdělí pár. První ruka: %{first} Druhá ruka: %{second}"
 msgid "%{player} stands at %{total}."
 msgstr "%{player} končí se součtem %{total}."
 
-#: games/duck_racing_support/presentation.rb:644
+#: games/duck_racing_support/presentation.rb:666
 msgid "%{player} starts a challenge with %{others}."
 msgstr "%{player} zahajuje výzvu s %{others}."
 
@@ -2845,7 +2849,7 @@ msgstr "Hráč %{player} stále dluží %{amount}; věřitel: %{recipient}."
 msgid "%{player} stood on %{total}."
 msgstr "%{player} stojí na %{total}."
 
-#: games/duck_racing_support/presentation.rb:681
+#: games/duck_racing_support/presentation.rb:687
 msgid "%{player} stops at %{total}."
 msgstr "%{player} končí se součtem %{total}."
 
@@ -2861,7 +2865,7 @@ msgstr "Hráč %{player} vzdal rozdání při závazku %{contract}."
 msgid "%{player} surrenders."
 msgstr "Hráč %{player} se vzdává."
 
-#: games/duck_racing_support/presentation.rb:674
+#: games/duck_racing_support/presentation.rb:680
 msgid "%{player} takes %{balls}."
 msgstr "%{player} bere %{balls}."
 
@@ -2883,14 +2887,14 @@ msgstr[0] "Hráč %{player} si bere %{count} odhozenou kartu."
 msgstr[1] "Hráč %{player} si bere %{count} odhozené karty."
 msgstr[2] "Hráč %{player} si bere %{count} odhozených karet."
 
-#: games/duck_racing_support/presentation.rb:617 games/duck_racing_support/presentation.rb:748
+#: games/duck_racing_support/presentation.rb:623 games/duck_racing_support/presentation.rb:761
 msgid "%{player} takes %{count} feather from %{other}."
 msgid_plural "%{player} takes %{count} feathers from %{other}."
 msgstr[0] "%{player} bere hráči %{other} %{count} pírko."
 msgstr[1] "%{player} bere hráči %{other} %{count} pírka."
 msgstr[2] "%{player} bere hráči %{other} %{count} pírek."
 
-#: games/duck_racing_support/presentation.rb:618
+#: games/duck_racing_support/presentation.rb:624
 msgid "%{player} takes a card from %{other}."
 msgstr "%{player} bere kartu hráči %{other}."
 
@@ -2906,7 +2910,7 @@ msgstr "Hráč %{player} získává zbytek: %{seeds}."
 msgid "%{player} takes the trick."
 msgstr "%{player} bere zdvih."
 
-#: games/duck_racing_support/presentation.rb:623
+#: games/duck_racing_support/presentation.rb:629
 msgid "%{player} thaws and receives %{count} feather."
 msgid_plural "%{player} thaws and receives %{count} feathers."
 msgstr[0] "%{player} rozmrzá a získává %{count} pírko."
@@ -2977,14 +2981,14 @@ msgstr "%{player} překročil 21."
 msgid "%{player} will deal the cards."
 msgstr "Karty rozdá %{player}."
 
-#: games/duck_racing_support/presentation.rb:629
+#: games/duck_racing_support/presentation.rb:635
 msgid "%{player} will roll from 1 to %{sides} for the next %{count} race roll."
 msgid_plural "%{player} will roll from 1 to %{sides} for the next %{count} race rolls."
 msgstr[0] "%{player} bude při příštím %{count} hodu v závodě používat kostku s čísly od 1 do %{sides}."
 msgstr[1] "%{player} bude při příštích %{count} hodech v závodě používat kostku s čísly od 1 do %{sides}."
 msgstr[2] "%{player} bude při příštích %{count} hodech v závodě používat kostku s čísly od 1 do %{sides}."
 
-#: games/duck_racing_support/presentation.rb:621
+#: games/duck_racing_support/presentation.rb:627
 msgid "%{player} will skip %{count} turn."
 msgid_plural "%{player} will skip %{count} turns."
 msgstr[0] "%{player} vynechá %{count} tah."
@@ -3088,7 +3092,7 @@ msgstr[0] "%{player} vyhrává hru za %{points} bod."
 msgstr[1] "%{player} vyhrává hru za %{points} body."
 msgstr[2] "%{player} vyhrává hru za %{points} bodů."
 
-#: games/duck_racing_support/presentation.rb:737
+#: games/duck_racing_support/presentation.rb:750
 msgid "%{player} wins."
 msgstr "Vyhrává %{player}."
 
@@ -3193,7 +3197,7 @@ msgstr "Vlak hráče %{player} je uzavřený."
 msgid "%{player}'s train opens; turn passed."
 msgstr "Vlak hráče %{player} se otevírá; tah přechází na dalšího hráče."
 
-#: games/duck_racing_support/challenge_presentation.rb:98 games/duck_racing_support/presentation.rb:339 games/duck_racing_support/presentation.rb:427 games/duck_racing_support/presentation.rb:436 games/duck_racing_support/presentation.rb:685
+#: games/duck_racing_support/challenge_presentation.rb:98 games/duck_racing_support/presentation.rb:345 games/duck_racing_support/presentation.rb:433 games/duck_racing_support/presentation.rb:442 games/duck_racing_support/presentation.rb:691
 msgid "%{player}'s turn."
 msgstr "Na tahu je %{player}."
 
@@ -3458,7 +3462,7 @@ msgstr "%{player}: %{position}."
 msgid "%{player}: %{result}"
 msgstr "%{player}: %{result}"
 
-#: games/duck_racing_support/challenge_presentation.rb:105 games/duck_racing_support/presentation.rb:512 games/duck_racing_support/presentation.rb:722
+#: games/duck_racing_support/challenge_presentation.rb:105 games/duck_racing_support/presentation.rb:518 games/duck_racing_support/presentation.rb:735
 msgid "%{player}: %{result}."
 msgstr "%{player}: %{result}."
 
@@ -3528,7 +3532,7 @@ msgstr "%{player}: hotovost %{cash}, čistá hodnota majetku %{value}"
 msgid "%{player}: cash %{cash}, value %{value}"
 msgstr "%{player}: hotovost %{cash}, hodnota %{value}"
 
-#: games/duck_racing_support/presentation.rb:378
+#: games/duck_racing_support/presentation.rb:384
 msgid "%{player}: completed laps: %{lap}, square %{square} (%{name}), feathers: %{feathers}, cards: %{cards}."
 msgstr "%{player}: dokončená kola: %{lap}. Pole %{square}: %{name}. Peří: %{feathers}. Karty: %{cards}."
 
@@ -3556,7 +3560,7 @@ msgstr "%{player}: herní body: %{points}."
 msgid "%{player}: invalid words: %{words}. Penalty: %{points}."
 msgstr "%{player}: neplatná slova: %{words}. Trest: %{points}."
 
-#: games/duck_racing_support/presentation.rb:381
+#: games/duck_racing_support/presentation.rb:387
 msgid "%{player}: lap %{lap} of %{laps}, square %{square} (%{name}), feathers: %{feathers}, cards: %{cards}."
 msgstr "%{player}: okruh %{lap} z %{laps}, políčko %{square} (%{name}), pírka: %{feathers}, karty: %{cards}."
 
@@ -6363,6 +6367,10 @@ msgstr ""
 msgid "A Church card lets its owner adjust one or two dice on the Scriptorium by one point each. A card with two dice must be used on two separate categories or not at all, so you may not modify one category by two points. A player may decide not to use the card, in which case it is discarded."
 msgstr ""
 
+#: games/generated/rulebooks/duck_racing.rb:17
+msgid "A Super challenge includes all unfrozen ducks if at least two pairs are represented. Partners never take feathers from each other. A question from a square or a card gives each correct player four feathers from the bank."
+msgstr "Do supervýzvy se zapojí všechny nezamrzlé kachny, pokud zastupují alespoň dvě dvojice. Spoluhráči si navzájem peří neberou. Za správnou odpověď na otázku z pole nebo z karty dostane každý čtyři pírka z banku."
+
 #: games/jass_support/jass_table.rb:20
 msgid "A Swiss trick-taking game for two partnerships."
 msgstr "Švýcarská zdvihová hra pro dvě dvojice."
@@ -6421,7 +6429,7 @@ msgstr ""
 msgid "A bot uses its own cards, the exposed dummy and the public auction and play. Its natural bidding system includes these common openings:"
 msgstr "Bot zná vlastní karty, odkrytou ruku tichého hráče a veřejnou licitaci i zahrané karty. Používá přirozenou licitaci. Běžná zahájení znamenají:"
 
-#: games/duck_racing_support/presentation.rb:542
+#: games/duck_racing_support/presentation.rb:548
 msgid "A breeze blows across the north bank."
 msgstr "Na severním břehu vane lehký vítr."
 
@@ -6665,7 +6673,7 @@ msgstr ""
 msgid "A line can run across a row, down a column or along either diagonal. For example, owning the top-left, centre and bottom-right squares wins the game. The game ends as soon as a line is completed, even if other squares are still empty. If the board fills up without a winning line, the result is a draw."
 msgstr ""
 
-#: games/duck_racing_support/presentation.rb:549
+#: games/duck_racing_support/presentation.rb:555
 msgid "A little puddle splashes under your feet."
 msgstr "Pod nohama ti šplouchá malá louže."
 
@@ -6692,7 +6700,7 @@ msgstr "Začátek posledního kola každé kachny oznamuje hlášení a nový zv
 msgid "A mortgage pays you the property's mortgage value, while the property remains yours and stops earning rent. Before mortgaging a street, sell every building in its colour group. To remove the mortgage later, pay the mortgage amount plus 10%, rounded up to a whole money unit. For example, a mortgage of 100 costs 110 to clear. The lists display the actual payment before confirmation."
 msgstr ""
 
-#: games/duck_racing_support/presentation.rb:533
+#: games/duck_racing_support/presentation.rb:539
 msgid "A narrow path winds through the reeds."
 msgstr "Mezi rákosím se vine úzká pěšina."
 
@@ -6883,7 +6891,7 @@ msgstr ""
 msgid "A selection must use every chosen die in a scoring group; stray twos, threes, fours or sixes cannot be attached for free. Several scoring groups from the same roll can be combined. When more than one interpretation uses the selected dice, the program awards the highest valid score. Previously kept dice do not help form a group in a later roll."
 msgstr ""
 
-#: games/duck_racing_support/presentation.rb:471
+#: games/duck_racing_support/presentation.rb:477
 msgid "A separate %{chance}%% chance: %{effect}"
 msgstr "Samostatná %{chance}%% šance: %{effect}"
 
@@ -8301,7 +8309,7 @@ msgstr ""
 msgid "All tournaments"
 msgstr "Všechny turnaje"
 
-#: games/duck_racing_support/presentation.rb:469
+#: games/duck_racing_support/presentation.rb:475
 msgid "All unfrozen ducks play a random challenge."
 msgstr "Všechny nezamrzlé kachny se účastní náhodné výzvy."
 
@@ -10011,7 +10019,7 @@ msgstr ""
 msgid "Beginning"
 msgstr "Začátek"
 
-#: games/duck_racing_support/presentation.rb:696
+#: games/duck_racing_support/presentation.rb:702
 msgid "Begins lap %{lap}."
 msgstr "Začíná %{lap}. kolo."
 
@@ -11555,7 +11563,7 @@ msgstr "Výzva"
 msgid "Challenge an opponent to a random two-player challenge."
 msgstr "Vyzvi soupeře k náhodnému souboji."
 
-#: games/duck_racing_support/presentation.rb:650
+#: games/duck_racing_support/presentation.rb:645
 msgid "Challenge cancelled. Feathers unchanged."
 msgstr "Výzva zrušena. Pírka beze změny."
 
@@ -11567,7 +11575,7 @@ msgstr "Zpochybnění neuspělo."
 msgid "Challenge finished."
 msgstr "Výzva skončila."
 
-#: games/duck_racing_support/presentation.rb:642
+#: games/duck_racing_support/presentation.rb:664
 msgid "Challenge for %{players}."
 msgstr "Výzva pro: %{players}."
 
@@ -13535,7 +13543,7 @@ msgstr "Správná odpověď (A)"
 msgid "Correct answer: %{answer}"
 msgstr "Správná odpověď: %{answer}"
 
-#: games/duck_racing_support/presentation.rb:506 games/duck_racing_support/presentation.rb:706 games/quiz_party.rb:747
+#: games/duck_racing_support/presentation.rb:512 games/duck_racing_support/presentation.rb:714 games/quiz_party.rb:747
 msgid "Correct answer: %{answer}."
 msgstr "Správná odpověď: %{answer}."
 
@@ -15276,7 +15284,7 @@ msgstr "Obnovení kostky"
 msgid "Die-changing cards also affect dice challenges. Those challenge rolls do not use up the card's remaining race rolls. A skipped turn does not use one up either."
 msgstr ""
 
-#: games/duck_racing_support/presentation.rb:388
+#: games/duck_racing_support/presentation.rb:394
 msgid "Die: 1 to %{sides}, %{count} race roll left."
 msgid_plural "Die: 1 to %{sides}, %{count} race rolls left."
 msgstr[0] "Kostka od 1 do %{sides}, zbývá %{count} hod v závodu."
@@ -15711,7 +15719,7 @@ msgstr "Pung nebo kong draků: %{tile}"
 msgid "Draw"
 msgstr "Remíza"
 
-#: games/duck_racing_support/presentation.rb:460
+#: games/duck_racing_support/presentation.rb:466
 msgid "Draw %{count} card."
 msgid_plural "Draw %{count} cards."
 msgstr[0] "Vezměte si %{count} kartu."
@@ -15907,15 +15915,19 @@ msgstr "Stručné popisy stolů Kachních závodů a oznámení nyní uvádějí
 msgid "Duck Racing's Audio Ball challenge now announces who is on each side. Axel Pong tells observers whose perspective they are following and who serves. Landing on a mine plays a separate sound."
 msgstr "Výzva Audio Ball nyní oznamuje, kdo je na které straně. Axel Pong říká divákům, z čího pohledu sledují hru a kdo podává. Šlápnutí na minu v Kachních závodech má vlastní zvuk."
 
-#: games/duck_racing_support/presentation.rb:547
+#: lib/game_room_changelog.rb:953
+msgid "Duck challenges now accept the numeric keypad. Simon speeds up with each tune, and the quacks in Count the ducks come closer together, still at even intervals."
+msgstr "Ve výzvách lze používat numerickou klávesnici. Simon s každou melodií zrychluje a při počítání kachen uslyšíš kvákání rychleji za sebou, stále v pravidelných rozestupech."
+
+#: games/duck_racing_support/presentation.rb:553
 msgid "Duck footprints cover the sand."
 msgstr "V písku jsou vidět stopy kachních nohou."
 
-#: games/duck_racing_support/presentation.rb:531
+#: games/duck_racing_support/presentation.rb:537
 msgid "Ducklings quack from their nest."
 msgstr "Z hnízda se ozývá kvákání kachňat."
 
-#: games/duck_racing_support/presentation.rb:543
+#: games/duck_racing_support/presentation.rb:549
 msgid "Ducklings splash in the shallows."
 msgstr "Kachňata se cákají na mělčině."
 
@@ -15923,7 +15935,7 @@ msgstr "Kachňata se cákají na mělčině."
 msgid "Ducklings' nest"
 msgstr "Hnízdo kachňat"
 
-#: games/duck_racing_support/presentation.rb:444
+#: games/duck_racing_support/presentation.rb:450
 msgid "Ducks: %{players}."
 msgstr "Kachny: %{players}."
 
@@ -16168,6 +16180,10 @@ msgstr "Za každého získaného krále se ti odečte 50 bodů."
 #: games/generated/rulebooks/scrabble.rb:16
 msgid "Each language has 100 tiles, including two blanks, but different letter quantities and values. A blank can represent a letter you choose when placing it. It always scores zero and keeps that chosen letter after the move is accepted. It cannot later be changed into another letter or recovered from the board."
 msgstr ""
+
+#: games/generated/rulebooks/duck_racing.rb:50
+msgid "Each loser pays the usual stake once, up to the number of feathers they have. Players tied for first split the winnings; if everyone ties, nobody pays."
+msgstr "Každý poražený zaplatí sázku jen jednou, nejvýš však tolik pírek, kolik má. Hráči se stejným nejlepším výsledkem si výhru rozdělí. Pokud se shodnou výsledky všech, neplatí nikdo."
 
 #: games/generated/rulebooks/duck_racing.rb:69
 msgid "Each loser pays the winner the difference between their totals in feathers. Every point over 25 costs another feather, paid to the game. With 24 against 28, that means four feathers to the winner and three extra lost. If everyone goes over, only these penalties apply."
@@ -17434,7 +17450,7 @@ msgstr ""
 msgid "Every third pass over the entire match costs 200 points: the penalty applies on your third, sixth, ninth pass and so on. It goes into the pool. If you have fewer than 200 points left, pay only that remaining balance."
 msgstr ""
 
-#: games/duck_racing_support/presentation.rb:470
+#: games/duck_racing_support/presentation.rb:476
 msgid "Everyone answers a quiz question. Each correct answer earns 4 feathers."
 msgstr "Všichni odpovídají na kvízovou otázku. Každá správná odpověď přinese 4 pírka."
 
@@ -17450,7 +17466,7 @@ msgstr "Všichni přihazujete současně, takže nemusíš čekat na tah. Na za�
 msgid "Everyone chooses their three cards at the same time. You do not have to wait for another player to finish."
 msgstr "Všichni vybírají své tři karty současně. Nemusíte čekat, až ostatní skončí."
 
-#: games/duck_racing_support/presentation.rb:461
+#: games/duck_racing_support/presentation.rb:467
 msgid "Everyone draws %{count} card."
 msgid_plural "Everyone draws %{count} cards."
 msgstr[0] "Každý si vezme %{count} kartu."
@@ -17477,11 +17493,11 @@ msgstr "Všichni pasovali. Rozdává se znovu."
 msgid "Everyone passes all their cards to the next player."
 msgstr "Každý předá všechny své karty následujícímu hráči."
 
-#: games/duck_racing_support/presentation.rb:620
+#: games/duck_racing_support/presentation.rb:626
 msgid "Everyone passes their hand to the next player."
 msgstr "Každý předává své karty dalšímu hráči."
 
-#: games/duck_racing_support/presentation.rb:464
+#: games/duck_racing_support/presentation.rb:470
 msgid "Everyone passes their whole hand to the next player."
 msgstr "Každý předává všechny své karty dalšímu hráči."
 
@@ -17563,7 +17579,7 @@ msgstr ""
 msgid "Exchange with %{player}"
 msgstr "Vyměnit s hráčem %{player}"
 
-#: games/duck_racing_support/presentation.rb:463
+#: games/duck_racing_support/presentation.rb:469
 msgid "Exchange your whole hand with your opponent."
 msgstr "Vyměňte si všechny karty se soupeřem."
 
@@ -18459,7 +18475,7 @@ msgstr ""
 msgid "Fixed-team plan preview"
 msgstr ""
 
-#: games/duck_racing_support/presentation.rb:550
+#: games/duck_racing_support/presentation.rb:556
 msgid "Flags flutter beside the finish line."
 msgstr "U cíle vlají praporky."
 
@@ -18923,7 +18939,7 @@ msgstr ""
 msgid "Front pond"
 msgstr "Před rybníkem"
 
-#: games/duck_racing_support/presentation.rb:386
+#: games/duck_racing_support/presentation.rb:392
 msgid "Frozen for %{count} more turn."
 msgid_plural "Frozen for %{count} more turns."
 msgstr[0] "Zamrznutí potrvá ještě %{count} tah."
@@ -19403,7 +19419,7 @@ msgstr "Všeobecné znalosti"
 msgid "General settings now let you mute game sounds after switching to another window: all games, audio games only, or no muting. The default is no muting. Chat and table notifications remain audible, and the turn ding keeps its separate setting."
 msgstr ""
 
-#: games/duck_racing_support/presentation.rb:536
+#: games/duck_racing_support/presentation.rb:542
 msgid "Gentle waves rock you from side to side."
 msgstr "Mírné vlny tě houpají ze strany na stranu."
 
@@ -20288,6 +20304,10 @@ msgstr ""
 msgid "If nobody wins before the available wall is exhausted, the hand ends in a draw. Hong Kong and MCR make no hand payment for this draw. Riichi transfers 3,000 points between ready and not-ready hands in four-player play, or 2,000 in sanma; if everyone or nobody is ready, no such transfer occurs. A ready hand needs one tile to complete a winning shape."
 msgstr ""
 
+#: games/generated/rulebooks/duck_racing.rb:29
+msgid "If other ducks share your square, all unfrozen ducks there take part in one challenge. The game chooses a challenge for that number of players. Ducks can meet on different laps. Cards cannot move a frozen duck."
+msgstr "Sejde-li se na poli víc kachen, všechny nezamrzlé kachny na něm dostanou společnou výzvu pro příslušný počet hráčů. Mohou být každá v jiném kole. Zamrzlou kachnu nelze kartou posunout."
+
 #: games/generated/rulebooks/mancala.rb:23
 msgid "If that final empty pit is yours and the opposite pit contains seeds, capture all the seeds opposite together with your own last seed. Both pits become empty. For example, three seeds opposite plus your last seed give you four points. Landing on the opposing side or opposite an empty pit gives no capture."
 msgstr ""
@@ -20708,6 +20728,10 @@ msgstr "V Game Roomu F1 otevře seznam zkratek, který lze procházet šipkami; 
 #: games/generated/rulebooks/monopoly.rb:32
 msgid "In Game Room, a negative balance ends your current turn. The other players take their turns before your next one begins. Then you can sell buildings, mortgage properties or arrange a trade to cover the shortfall. Roll remains the main action, but tells you how much is missing instead of rolling while the balance is negative. A payment charged outside your turn does not interrupt the current player's move."
 msgstr ""
+
+#: lib/game_room_changelog.rb:952
+msgid "In Guess the number, fewer guesses break a tie between exact answers. In Sound pairs, the winner takes a feather for each pair they found. If time runs out in Sort the sounds, the closest arrangement wins."
+msgstr "Při hádání čísla rozhoduje mezi přesnými odpověďmi menší počet pokusů. Při hledání zvukových dvojic získá vítěz pírko za každou dvojici, kterou našel. Při řazení tónů po vypršení času rozhoduje počet tónů na správném místě."
 
 #: lib/game_room_changelog.rb:918
 msgid "In Hearts everyone can select cards to pass at the same time. In trick-taking games, Ctrl+L reads the last completed trick and its winner; Ctrl+P switches between full and short card announcements. P passes in Belote and Tysiac."
@@ -23082,7 +23106,7 @@ msgstr "Nejdelší slovo"
 msgid "Longest word."
 msgstr "Nejdelší slovo."
 
-#: games/duck_racing_support/presentation.rb:458
+#: games/duck_racing_support/presentation.rb:464
 msgid "Lose %{count} feather."
 msgid_plural "Lose %{count} feathers."
 msgstr[0] "Ztratíte %{count} pírko."
@@ -23870,6 +23894,10 @@ msgstr "Střední, 29 kategorií"
 msgid "Medium, 58 categories"
 msgstr "Střední, 58 kategorií"
 
+#: games/generated/rulebooks/duck_racing.rb:16
+msgid "Meeting only your partner does not start a challenge. If an opposing duck is on the square, all unfrozen ducks there take part. Cards aimed at an opponent cannot target a partner. Neither duck triggers a feather-stealing trap left by its partner; other traps still work."
+msgstr "Samotné setkání se spoluhráčem výzvu nespustí. Je-li na poli i soupeř, hrají všechny nezamrzlé kachny na tomto poli. Kartu určenou soupeři nelze zahrát na spoluhráče. Pasti, které berou peří, členové jedné dvojice jeden druhému nespustí; ostatní pasti fungují jako obvykle."
+
 #: games/rummy_ui.rb:144
 msgid "Meld %{number}: %{cards}"
 msgstr "Kombinace %{number}: %{cards}"
@@ -24227,7 +24255,7 @@ msgstr "Posuň soupeře o náhodný počet polí od 1 do 8 vpřed nebo vzad."
 msgid "Move around the board, buy property, collect rent and remain solvent after the other players go bankrupt."
 msgstr ""
 
-#: games/duck_racing_support/presentation.rb:455
+#: games/duck_racing_support/presentation.rb:461
 msgid "Move back %{count} square."
 msgid_plural "Move back %{count} squares."
 msgstr[0] "Vraťte se o %{count} políčko."
@@ -24254,14 +24282,14 @@ msgstr ""
 msgid "Move forward"
 msgstr ""
 
-#: games/duck_racing_support/presentation.rb:455
+#: games/duck_racing_support/presentation.rb:461
 msgid "Move forward %{count} square."
 msgid_plural "Move forward %{count} squares."
 msgstr[0] "Posuňte se vpřed o %{count} políčko."
 msgstr[1] "Posuňte se vpřed o %{count} políčka."
 msgstr[2] "Posuňte se vpřed o %{count} políček."
 
-#: games/duck_racing_support/presentation.rb:456
+#: games/duck_racing_support/presentation.rb:462
 msgid "Move forward or back by a random distance from %{first} to %{last} squares."
 msgstr "Posuňte se vpřed nebo zpět o náhodný počet políček od %{first} do %{last}."
 
@@ -24409,7 +24437,7 @@ msgstr ""
 msgid "Moving with the mouse"
 msgstr ""
 
-#: games/duck_racing_support/presentation.rb:544
+#: games/duck_racing_support/presentation.rb:550
 msgid "Mud squelches under your feet."
 msgstr "Pod nohama ti čvachtá bláto."
 
@@ -24877,7 +24905,7 @@ msgstr "Nelze provést žádnou změnu"
 msgid "No ammunition required."
 msgstr ""
 
-#: games/duck_racing_support/presentation.rb:511 games/duck_racing_support/presentation.rb:713 games/duck_racing_support/presentation.rb:715
+#: games/duck_racing_support/presentation.rb:517 games/duck_racing_support/presentation.rb:721 games/duck_racing_support/presentation.rb:726 games/duck_racing_support/presentation.rb:728
 msgid "No answer"
 msgstr "Bez odpovědi"
 
@@ -25219,7 +25247,7 @@ msgstr "Na stole už nejsou cílové koule."
 msgid "No object balls within 5 degrees of the shot line."
 msgstr "Do 5 stupňů od záměrné přímky nejsou cílové koule."
 
-#: games/duck_racing_support/presentation.rb:741
+#: games/duck_racing_support/presentation.rb:754
 msgid "No one answered correctly."
 msgstr "Nikdo neodpověděl správně."
 
@@ -25227,7 +25255,7 @@ msgstr "Nikdo neodpověděl správně."
 msgid "No one takes the cards."
 msgstr "Karty nezískává nikdo."
 
-#: games/duck_racing_support/presentation.rb:740
+#: games/duck_racing_support/presentation.rb:753
 msgid "No one wins the challenge."
 msgstr "Výzvu nikdo nevyhrál."
 
@@ -25377,7 +25405,7 @@ msgstr "Zatím nebyl proveden strk."
 msgid "No shots have been fired."
 msgstr "Zatím nepadl žádný výstřel."
 
-#: games/duck_racing_support/presentation.rb:442
+#: games/duck_racing_support/presentation.rb:448
 msgid "No special effect."
 msgstr "Políčko nemá zvláštní účinek."
 
@@ -26734,7 +26762,7 @@ msgstr ""
 msgid "Palifico: ones are not wild."
 msgstr "Palifico. Jedničky nezastupují ostatní hodnoty."
 
-#: games/duck_racing_support/challenge_presentation.rb:209 games/duck_racing_support/presentation.rb:713
+#: games/duck_racing_support/challenge_presentation.rb:209 games/duck_racing_support/presentation.rb:721
 msgid "Paper"
 msgstr "Papír"
 
@@ -26984,7 +27012,7 @@ msgstr ""
 msgid "Payments use a table capped at 8 fan. At 3 fan, a self-drawn win takes 16 points from each opponent. On a discarded tile, the discarder pays 16 and each other opponent pays 8. The winner therefore gains 48 or 32 respectively. Dealer wins and drawn hands keep the same dealer."
 msgstr ""
 
-#: games/duck_racing_support/presentation.rb:227
+#: games/duck_racing_support/presentation.rb:229
 msgid "Peaceful Pond"
 msgstr "Klidný rybník"
 
@@ -27203,7 +27231,7 @@ msgstr "Rozmístěte svou flotilu."
 msgid "Place: %{place}"
 msgstr ""
 
-#: games/duck_racing_support/presentation.rb:446
+#: games/duck_racing_support/presentation.rb:452
 msgid "Placed card: %{card}, by %{player}."
 msgstr "Karta %{card}, kterou tu nechal hráč %{player}."
 
@@ -27288,7 +27316,7 @@ msgstr ""
 msgid "Play a green light to start driving. A red light stops an opponent. Out of gas requires fuel, a flat tire requires a spare tire, and an accident requires repairs. After these three remedies, you also need a green light before driving again."
 msgstr "Abyste se rozjeli, zahrajte zelenou. Červená zastaví soupeře. Na nedostatek paliva potřebujete palivo, na defekt rezervní kolo a na nehodu opravy. Po každé z těchto tří náprav potřebujete ještě zelenou, abyste mohli znovu jet."
 
-#: games/duck_racing_support/presentation.rb:468
+#: games/duck_racing_support/presentation.rb:474
 msgid "Play a random two-player challenge against your opponent."
 msgstr "Zahrajte si náhodnou výzvu ve dvou s vybraným soupeřem."
 
@@ -28209,7 +28237,7 @@ msgstr "Příprava dalšího kola"
 msgid "Preparing the opening bets."
 msgstr "Příprava sázek."
 
-#: games/duck_racing_support/presentation.rb:394 games/duck_racing_support/presentation.rb:422
+#: games/duck_racing_support/presentation.rb:400 games/duck_racing_support/presentation.rb:428
 msgid "Preparing the race."
 msgstr "Příprava závodu."
 
@@ -28972,7 +29000,7 @@ msgstr "Rozepsané otázky můžete uložit jako koncept a pokračovat později,
 msgid "Question editorial inbox"
 msgstr "Redakce otázek"
 
-#: games/duck_racing_support/presentation.rb:637
+#: games/duck_racing_support/presentation.rb:642
 msgid "Question for everyone."
 msgstr "Otázka pro všechny."
 
@@ -29537,7 +29565,7 @@ msgstr ""
 msgid "Rebound from the %{cushion}."
 msgstr "Odraz: %{cushion}."
 
-#: games/duck_racing_support/presentation.rb:458
+#: games/duck_racing_support/presentation.rb:464
 msgid "Receive %{count} feather."
 msgid_plural "Receive %{count} feathers."
 msgstr[0] "Získáte %{count} pírko."
@@ -30231,7 +30259,7 @@ msgstr ""
 msgid "Restore the ordinary six-sided die for yourself or another duck."
 msgstr "Vrať sobě nebo jiné kachně běžnou kostku s čísly od 1 do 6."
 
-#: games/duck_racing_support/presentation.rb:467
+#: games/duck_racing_support/presentation.rb:473
 msgid "Restore the ordinary six-sided die."
 msgstr "Obnovte obyčejnou šestistěnnou kostku."
 
@@ -30357,7 +30385,7 @@ msgstr "Než potáhnete jiným kamenem, vraťte své kameny z baru na desku."
 msgid "Returning to the table preserves your chat draft, cursor position and selected field. Events announced while you were in another window are not announced again."
 msgstr ""
 
-#: games/duck_racing_support/presentation.rb:696
+#: games/duck_racing_support/presentation.rb:702
 msgid "Returns to lap %{lap}."
 msgstr "Vrací se do %{lap}. kola."
 
@@ -30616,7 +30644,7 @@ msgstr ""
 msgid "Riichi: fu for sets and waits"
 msgstr ""
 
-#: games/duck_racing_support/presentation.rb:534
+#: games/duck_racing_support/presentation.rb:540
 msgid "Ripples spread across the pond."
 msgstr "Po hladině se rozbíhají kruhy."
 
@@ -30638,7 +30666,7 @@ msgctxt "poker"
 msgid "River"
 msgstr "River"
 
-#: games/duck_racing_support/challenge_presentation.rb:209 games/duck_racing_support/presentation.rb:713
+#: games/duck_racing_support/challenge_presentation.rb:209 games/duck_racing_support/presentation.rb:721
 msgid "Rock"
 msgstr "Kámen"
 
@@ -31648,7 +31676,7 @@ msgctxt "categories"
 msgid "Scientist"
 msgstr "Vědec"
 
-#: games/duck_racing_support/challenge_presentation.rb:209 games/duck_racing_support/presentation.rb:713
+#: games/duck_racing_support/challenge_presentation.rb:209 games/duck_racing_support/presentation.rb:721
 msgid "Scissors"
 msgstr "Nůžky"
 
@@ -33102,7 +33130,7 @@ msgstr ""
 msgid "Sixes"
 msgstr "Šestky"
 
-#: games/duck_racing_support/presentation.rb:465
+#: games/duck_racing_support/presentation.rb:471
 msgid "Skip %{count} turn."
 msgid_plural "Skip %{count} turns."
 msgstr[0] "Vynechte %{count} tah."
@@ -33128,7 +33156,7 @@ msgstr "Přeskočit tuto otázku"
 msgid "Skipped"
 msgstr "Přeskočeno"
 
-#: games/duck_racing_support/presentation.rb:387
+#: games/duck_racing_support/presentation.rb:393
 msgid "Skipping %{count} more turn."
 msgid_plural "Skipping %{count} more turns."
 msgstr[0] "Vynecháte ještě %{count} tah."
@@ -33170,11 +33198,11 @@ msgstr "Malá postupka"
 msgid "Small straight needs four consecutive different values and gives 30; the fifth die may be anything. Large straight needs all five consecutive values and gives 40. Repeated numbers cannot fill a gap: 1, 2, 2, 4, 5 is not a straight."
 msgstr ""
 
-#: games/duck_racing_support/presentation.rb:528
+#: games/duck_racing_support/presentation.rb:534
 msgid "Small waves lap against the left bank."
 msgstr "Drobné vlnky omývají levý břeh."
 
-#: games/duck_racing_support/presentation.rb:545
+#: games/duck_racing_support/presentation.rb:551
 msgid "Smooth pebbles line the right bank."
 msgstr "Pravý břeh lemují hladké oblázky."
 
@@ -33715,7 +33743,7 @@ msgstr "Jaro"
 msgid "Square %{square}. %{description}"
 msgstr "Políčko %{square}. %{description}"
 
-#: games/duck_racing_support/presentation.rb:448
+#: games/duck_racing_support/presentation.rb:454
 msgid "Square %{square}: %{name}. %{description}"
 msgstr "Políčko %{square}: %{name}. %{description}"
 
@@ -34152,7 +34180,7 @@ msgstr "Součet zápisů: %{total}"
 msgid "Summer"
 msgstr "Léto"
 
-#: games/duck_racing_support/presentation.rb:530
+#: games/duck_racing_support/presentation.rb:536
 msgid "Sunshine warms the south bank."
 msgstr "Slunce zahřívá jižní břeh."
 
@@ -34176,7 +34204,7 @@ msgstr "Superpřebírání tahu podle hodnoty"
 msgid "Supplementary Chance and Community Chest cards"
 msgstr "Doplňkové karty Šance a Pokladny"
 
-#: games/duck_racing_support/presentation.rb:546
+#: games/duck_racing_support/presentation.rb:552
 msgid "Supplies wait in baskets by the path."
 msgstr "U pěšiny stojí koše se zásobami."
 
@@ -34542,7 +34570,7 @@ msgstr ""
 msgid "Take one card from the public space"
 msgstr "Vzít jednu kartu ze společné nabídky"
 
-#: games/duck_racing_support/presentation.rb:462
+#: games/duck_racing_support/presentation.rb:468
 msgid "Take one random card from your opponent."
 msgstr "Vezměte soupeři jednu náhodnou kartu."
 
@@ -35321,7 +35349,7 @@ msgstr "Deska je v obvyklé orientaci."
 msgid "The bonus for additional Yahtzees is enabled by default. First you must have written 50 in the Yahtzee row. Each later five-of-a-kind that you score in another row then adds 100 bonus points. A zero in Yahtzee does not unlock this bonus."
 msgstr ""
 
-#: games/duck_racing_support/presentation.rb:540
+#: games/duck_racing_support/presentation.rb:546
 msgid "The bottom disappears into the dark water."
 msgstr "Dno mizí v tmavé vodě."
 
@@ -35341,7 +35369,7 @@ msgstr ""
 msgid "The call amount has changed to %{amount}. Choose your raise again."
 msgstr "Částka k dorovnání se změnila na %{amount}. Vyberte navýšení znovu."
 
-#: games/duck_racing_support/presentation.rb:459
+#: games/duck_racing_support/presentation.rb:465
 msgid "The card's owner takes %{count} feather from the affected duck."
 msgid_plural "The card's owner takes %{count} feathers from the affected duck."
 msgstr[0] "Vlastník karty vezme této kachně %{count} pírko."
@@ -35381,7 +35409,7 @@ msgstr ""
 msgid "The challenge checklist selects which activities can be drawn. All twenty are initially enabled. Keep at least one suitable for the whole group as well as a duel. Two-player activities are never drawn for a larger group."
 msgstr ""
 
-#: games/duck_racing_support/presentation.rb:739
+#: games/duck_racing_support/presentation.rb:752
 msgid "The challenge ends in a draw."
 msgstr "Výzva končí remízou."
 
@@ -35664,7 +35692,7 @@ msgstr "Odhazovací balíček je prázdný."
 msgid "The display name could not be updated at the current table."
 msgstr "Zobrazované jméno se u aktuálního stolu nepodařilo aktualizovat."
 
-#: games/duck_racing_support/presentation.rb:529
+#: games/duck_racing_support/presentation.rb:535
 msgid "The diving board bends over the water."
 msgstr "Skokanské prkno se prohýbá nad vodou."
 
@@ -35828,6 +35856,10 @@ msgstr "Kdo první vyplní daný řádek bez nuly, získá prémii ve výši pos
 #: games/generated/rulebooks/kosciane.rb:23
 msgid "The first player to complete a row without a zero gets its last score again as a bonus. The first to complete a column without zeros gets 60 points for that column. The score sheet shows each row bonus. Recording zero in school removes the bonuses you have earned, so the game asks you to confirm."
 msgstr "Kdo první vyplní daný řádek bez nuly, získá prémii ve výši posledního zápisu. Prémie za řádek je v tabulce vedle bodů za daný řádek. Kdo jako první dokončí daný sloupec bez nuly, získá 60 bodů. Nulou ve škole přijdete o získané prémie, a proto hra před jejím zápisem požádá o potvrzení."
+
+#: games/generated/rulebooks/duck_racing.rb:99
+msgid "The first player to finish the scale wins one feather per misplaced note from each opponent, up to five. After 45 seconds, if nobody has finished, the player who placed the most notes correctly wins one feather per note of advantage, up to five. To win you must have swapped at least two notes."
+msgstr "Kdo první sestaví celou stupnici, získá od každého soupeře jedno pírko za každý tón na nesprávném místě, nejvýš pět. Po 45 sekundách vyhrává hráč s nejvíce správně umístěnými tóny a získá jedno pírko za každý tón náskoku, nejvýš pět. Vyhrát může jen ten, kdo provedl alespoň jednu výměnu."
 
 msgid "The first player to place all four pawns at the finish wins."
 msgstr ""
@@ -36791,7 +36823,7 @@ msgstr ""
 msgid "The poison has ended."
 msgstr ""
 
-#: games/duck_racing_support/presentation.rb:527
+#: games/duck_racing_support/presentation.rb:533
 msgid "The pond stretches out before you."
 msgstr "Před tebou se rozprostírá rybník."
 
@@ -36871,7 +36903,7 @@ msgstr "Otázky byly odeslány, ale koncept nebo zprávu se nepodařilo z vašeh
 msgid "The questions were sent, but the server draft could not be removed. You can safely retry or delete it later."
 msgstr "Otázky byly odeslány, ale koncept se nepodařilo smazat ze serveru. Můžeš akci bezpečně zopakovat nebo ho smazat později."
 
-#: games/duck_racing_support/presentation.rb:580
+#: games/duck_racing_support/presentation.rb:586
 msgid "The race has started."
 msgstr "Závod začal."
 
@@ -37293,7 +37325,7 @@ msgstr "Šest kol"
 msgid "The social variant has no house hand. Players take turns dealing, rotating the dealing seat every round. After the common ante and betting round, the dealing player presses D to deal. Everyone plays against the other players, with ordinary hit/stand decisions. There is no splitting, doubling, house payout or natural bonus. Contribution levels form pots; the highest eligible total up to 21 wins each layer, and exact ties split it. If all eligible hands bust, that layer is refunded. Chips are conserved. The dealer plays last and the next round moves to the next solvent seat. This is the Power Games social format, not the casino bank game."
 msgstr "Není zde ruka krupiéra. Hráči se střídají v rozdávání. Po společném ante a sázení rozdávající stiskne D. Všichni hrají proti sobě pomocí dobrání a stání. Bez dělení, zdvojení a bonusu za přirozený blackjack. Vklady tvoří banky; nejvyšší oprávněný součet do 21 vyhrává vrstvu, shody ji dělí. Pokud všichni přesáhnou 21, vrstva se vrací. Žetony se zachovávají. Rozdávající hraje poslední a další kolo rozdává další solventní místo. Jde o formát Power Games."
 
-#: games/duck_racing_support/presentation.rb:538
+#: games/duck_racing_support/presentation.rb:544
 msgid "The soft nest looks like a good place for a nap."
 msgstr "Měkké hnízdo přímo láká ke zdřímnutí."
 
@@ -37317,7 +37349,7 @@ msgstr "Zahájený zápas byl v turnaji zrušen. Historie hry je zachována."
 msgid "The starter has not been turned up yet."
 msgstr "Startovní karta ještě nebyla otočena."
 
-#: games/duck_racing_support/presentation.rb:525
+#: games/duck_racing_support/presentation.rb:531
 msgid "The starting line is marked on the bank."
 msgstr "Na břehu je vyznačená startovní čára."
 
@@ -37653,7 +37685,7 @@ msgstr ""
 msgid "The track has 30 squares. Everyone starts on square 1 with three cards and six feathers for each lap in the race. A three-lap race, the default, therefore gives you 18 feathers at the start. Completing another lap does not grant more."
 msgstr ""
 
-#: games/duck_racing_support/presentation.rb:548
+#: games/duck_racing_support/presentation.rb:554
 msgid "The trees open onto a small clearing."
 msgstr "Mezi stromy se otevírá malá mýtina."
 
@@ -37730,15 +37762,15 @@ msgstr "Hlasový hovor je dočasně nedostupný."
 msgid "The voice invitation was not confirmed. Try again shortly."
 msgstr "Pozvánka k hovoru nebyla potvrzena. Zkus to za chvíli."
 
-#: games/duck_racing_support/presentation.rb:537
+#: games/duck_racing_support/presentation.rb:543
 msgid "The water here is pleasantly warm."
 msgstr "Voda je tu příjemně teplá."
 
-#: games/duck_racing_support/presentation.rb:532
+#: games/duck_racing_support/presentation.rb:538
 msgid "The water is cool in the shade of the trees."
 msgstr "Ve stínu stromů je voda chladná."
 
-#: games/duck_racing_support/presentation.rb:539
+#: games/duck_racing_support/presentation.rb:545
 msgid "The water swirls around you."
 msgstr "Voda kolem tebe víří."
 
@@ -38113,7 +38145,7 @@ msgstr "Tyto kameny k sobě nepatří."
 msgid "Thick die"
 msgstr "Těžkopádná kostka"
 
-#: games/duck_racing_support/presentation.rb:541
+#: games/duck_racing_support/presentation.rb:547
 msgid "Thick reeds shelter you from the wind."
 msgstr "Husté rákosí tě chrání před větrem."
 
@@ -39674,7 +39706,7 @@ msgctxt "categories"
 msgid "Tree or shrub"
 msgstr "Strom nebo keř"
 
-#: games/duck_racing_support/presentation.rb:526
+#: games/duck_racing_support/presentation.rb:532
 msgid "Trees rustle above the water."
 msgstr "Nad vodou šumí stromy."
 
@@ -40671,7 +40703,7 @@ msgstr ""
 msgid "Use a Get out of jail card"
 msgstr "Použít kartu pro propuštění z vězení"
 
-#: games/duck_racing_support/presentation.rb:467
+#: games/duck_racing_support/presentation.rb:473
 msgid "Use a die from 1 to %{sides} for %{count} race roll."
 msgid_plural "Use a die from 1 to %{sides} for %{count} race rolls."
 msgstr[0] "Kostka od 1 do %{sides} na %{count} hod v závodu."
@@ -41736,6 +41768,10 @@ msgstr ""
 msgid "When creating the table, choose the mode and its limit. Deathmatch offers 10, 20, 50 or 100 frags, or No limit, anyone can join a match in progress. Team deathmatch offers 5, 10 or 20 team frags; Last Man Standing offers 5, 10 or 20 rounds to win. Each mode defaults to 10. Only the selected mode's limit is shown. At least two players are needed to start; observers do not count. The owner can use End game to end an unlimited match; there is no automatic time or inactivity winner."
 msgstr ""
 
+#: lib/game_room_changelog.rb:951
+msgid "When ducks meet on a square, everyone there who is not frozen joins the challenge. Frozen ducks cannot be moved. If several players tie for first, they share the feathers from those who scored less."
+msgstr "Když se kachny sejdou na jednom poli, do výzvy se zapojí všechny nezamrzlé kachny na něm. Zamrzlou kachnu nelze posunout. Při shodě na prvním místě si vítězové rozdělí peří od hráčů s horším výsledkem."
+
 msgid "When enabled, eight buzzer cards are added to the classic or No Mercy deck. A buzzer can be played on anything and anything can be played on it. After it is played, every active player presses B; the last player draws two cards."
 msgstr ""
 
@@ -41999,7 +42035,7 @@ msgstr "Kdo prohrává kontumačně?"
 msgid "Whole team finish mode changes this: all teammates must empty their hands before the team ends the round. Players who already finished are skipped and do not draw again. The option is off by default and appears only for team play. Elimination and the final result use team totals."
 msgstr ""
 
-#: games/duck_racing_support/presentation.rb:535
+#: games/duck_racing_support/presentation.rb:541
 msgid "Wide lily leaves float on the water."
 msgstr "Na vodě plavou široké listy leknínů."
 
@@ -42803,6 +42839,10 @@ msgstr "V obecném nastavení si můžete zvolit zobrazované jméno. Seznamy hr
 msgid "You can still create and join ordinary games."
 msgstr "Běžné stoly můžeš nadále vytvářet a připojovat se k nim."
 
+#: lib/game_room_changelog.rb:954
+msgid "You can still read the turn and send chat messages while other ducks are playing a challenge and the table refreshes."
+msgstr "Když ostatní kachny hrají výzvu, obnovení stolu už nebrání přečtení tahu ani odeslání zprávy do chatu."
+
 #: lib/game_room_changelog.rb:107 lib/game_room_changelog.rb:85
 msgid "You can subscribe to notifications about new public tables for selected games. Notifications are sent to online subscribers; no games are selected by default. Private and resumed tables are not announced this way."
 msgstr "Můžete se přihlásit k odběru oznámení o nových veřejných stolech pro vybrané hry. Oznámení dostávají přihlášení odběratelé, kteří jsou online; ve výchozím nastavení není vybrána žádná hra. Soukromé a obnovené stoly se tímto způsobem neoznamují."
@@ -42942,6 +42982,10 @@ msgstr "Počet vašich výstřelů: %{shots}, z toho zásahů: %{hits}, potopen�
 #: games/tysiac.rb:1526
 msgid "You gave %{card} to %{player}."
 msgstr "Předali jste kartu %{card} hráči %{player}."
+
+#: games/generated/rulebooks/duck_racing.rb:107
+msgid "You have 15 seconds per turn. The challenge ends when all five pairs are found or after 90 seconds. The winner takes one feather for each pair they found: a 3–2 win is worth three feathers."
+msgstr "Na tah máš 15 sekund. Výzva končí po nalezení všech pěti dvojic nebo po 90 sekundách. Vítěz získá tolik pírek, kolik našel dvojic: za výhru 3:2 dostane tři."
 
 #: games/generated/rulebooks/duck_racing.rb:107
 msgid "You have 15 seconds per turn. The challenge ends when all pairs are found or after 90 seconds. The winner takes feathers equal to the difference in pairs found."
@@ -43581,6 +43625,10 @@ msgstr "Tvoje žetony: %{chips}."
 #: games/generated/rulebooks/duck_racing.rb:71
 msgid "Your closest guess counts, no matter when you made it or how many attempts you used. The player closest to the hidden number wins; equal distances tie. The winner takes three feathers from each opponent."
 msgstr ""
+
+#: games/generated/rulebooks/duck_racing.rb:72
+msgid "Your closest guess counts. If several players hit the number, the one who used fewer guesses wins. A player who hits it in more guesses pays one feather. Equal misses stay tied, no matter how many guesses each player made."
+msgstr "Počítá se tvůj nejbližší tip. Trefí-li se přesně víc hráčů, vyhrává ten s menším počtem pokusů. Kdo se trefil na víc pokusů, odevzdá jedno pírko. Pokud se nikdo netrefí, stejně vzdálené tipy mají stejnou hodnotu bez ohledu na počet pokusů."
 
 #: games/generated/rulebooks/duck_racing.rb:72
 msgid "Your closest guess counts. Whoever gets closest wins; if two players are equally close to the target, the challenge is a draw."
@@ -44384,7 +44432,7 @@ msgstr "procházet karty na stole"
 msgid "browse the domino chain"
 msgstr "procházejte řetězec domina"
 
-#: games/duck_racing_support/presentation.rb:227
+#: games/duck_racing_support/presentation.rb:229
 msgid "browse the track"
 msgstr "procházet trať"
 
@@ -44651,7 +44699,7 @@ msgstr "vyhlaste bankrot"
 msgid "declare or catch UNO"
 msgstr "ohlásit UNO nebo přistihnout hráče, který ho neohlásil"
 
-#: games/duck_racing_support/presentation.rb:245
+#: games/duck_racing_support/presentation.rb:251
 msgid "describe the selected card"
 msgstr "popsat vybranou kartu"
 
@@ -45882,7 +45930,7 @@ msgstr "přečíst předchozí zdvih"
 msgid "read the public space"
 msgstr "přečíst společnou nabídku"
 
-#: games/duck_racing_support/presentation.rb:226
+#: games/duck_racing_support/presentation.rb:228
 msgid "read the race standings"
 msgstr "přečíst pořadí závodu"
 
@@ -45966,7 +46014,7 @@ msgstr "přečíst sektor tréninkového zaměřovače"
 msgid "read the trump suit"
 msgstr "přečtěte trumfovou barvu"
 
-#: games/duck_racing_support/presentation.rb:225
+#: games/duck_racing_support/presentation.rb:227
 msgid "read the turn or challenge"
 msgstr "přečíst aktuální tah nebo výzvu"
 
@@ -46086,7 +46134,7 @@ msgstr "přečíst vlastní body"
 msgid "read your poker dice hand"
 msgstr "přečíst vlastní kombinaci kostek"
 
-#: games/duck_racing_support/presentation.rb:230
+#: games/duck_racing_support/presentation.rb:232
 msgid "read your position and feathers"
 msgstr "přečíst vaši pozici a pírka"
 
@@ -46170,7 +46218,7 @@ msgstr "odeberte z tohoto pole dosud nepotvrzený kámen"
 msgid "rent for %{property}"
 msgstr "nájemné za %{property}"
 
-#: games/duck_racing_support/presentation.rb:233
+#: games/duck_racing_support/presentation.rb:235
 msgid "repeat the task"
 msgstr "zopakovat zadání"
 
@@ -46218,7 +46266,7 @@ msgstr "pravý okraj"
 msgid "roll the dice"
 msgstr "hodit kostkami"
 
-#: games/duck_racing_support/presentation.rb:238
+#: games/duck_racing_support/presentation.rb:244
 msgid "roll the die"
 msgstr "hodit kostkou"
 

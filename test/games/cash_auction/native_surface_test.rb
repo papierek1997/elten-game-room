@@ -31,7 +31,7 @@ begin
   assert_equal('250', f.input.text, 'All-in changed the amount draft')
   assert_equal(2, f.actions.size, 'A emitted duplicate actions')
   assert_equal(:ok, f.game.action_for(f.actions.last, f.replay, 'Alice', context: GameRoomGames::ActionContext.new(now: 101)).first)
-  assert_equal(:invalid, f.game.action_for(f.actions.last, f.replay, 'Alice', context: GameRoomGames::ActionContext.new(now: f.state[:auction_deadline])).first,
+  assert_equal(:auction_closed, f.game.action_for(f.actions.last, f.replay, 'Alice', context: GameRoomGames::ActionContext.new(now: f.state[:auction_deadline])).first,
     'Immediate all-in bypassed the auction deadline')
   f.press(9)
   assert(!f.form.fields[f.form.index].equal?(f.input), 'Tab did not leave the bid field')

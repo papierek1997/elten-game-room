@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "settlement"
+
 require_relative "../../lib/game_random"
 require_relative "dice"
 
@@ -582,7 +584,9 @@ module GameRoomDuckRacing
 
     def finish_guesses!(state)
       state[:scores] = state[:players].transform_values { |player| player[:best] && player[:best][:distance] }
-      ranks = state[:scores].compact
+      ranks = state[:scores].compact.to_h do |seat, distance|
+        [seat, Settlement.guess_rank(distance, state[:players].fetch(seat)[:attempts].size)]
+      end
       best = lowest(ranks)
       state[:outcome] = outcome(:guess_number, best)
     end
