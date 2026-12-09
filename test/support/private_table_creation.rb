@@ -16,6 +16,8 @@ class CreationLobbyDouble
     @creations = []
   end
 
+  def current_table_for(_user); nil; end
+
   def create_table(**values)
     @creations << values
     Result.new({ "__id" => "created-table", "private" => values.fetch(:private_table) })
