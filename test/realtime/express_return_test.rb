@@ -3,10 +3,10 @@ require_relative '../support/realtime_event_channel'
 module ExpressReturnTest
   module_function
 
-  def run(early: true, mode: :peers)
+  def run(early: true, mode: :peers, clock: -> { 1.0 })
     work = ChannelWork.new
     channel = GameRoomRealtime::EventChannel.new(program: ChannelProgram.new('Bob'), match: 'court',
-      viewer: 'Bob', owner: 'Alice', clock: -> { 1.0 }, members: -> { %w[Alice Bob Carol] },
+      viewer: 'Bob', owner: 'Alice', clock: clock, members: -> { %w[Alice Bob Carol] },
       event_work: work, work: ChannelWork.new, express_action: early ? 'hit' : nil)
     channel.enable_events('court-1', routing: mode)
     session = ChannelSession.new('court-session', 'Bob', %w[Alice Bob Carol])
@@ -23,7 +23,7 @@ module ExpressReturnTest
 end
 
 ExpressReturnTest.run do |channel, session, work, pack, prefix|
-  one, two, three = (1..3).map { |n| pack.call(n) }
+  one, two, three, four = (1..4).map { |n| pack.call(n) }
   channel.required_members = %w[Alice Carol]
   assert(channel.send_express_event(one))
   assert_equal([[prefix + one, %w[Alice Carol]]], session.sent, 'fast return did not reach all current peers immediately')
@@ -41,16 +41,106 @@ ExpressReturnTest.run do |channel, session, work, pack, prefix|
   assert_equal(['carol'], channel.take_events.map(&:first))
   session.deliver('Carol', prefix + two)
   assert(channel.take_events.empty?, 'a sender got ahead of an unconfirmed action')
-  2.times { session.deliver_event('Carol', one) }
+  session.deliver_event('Carol', one)
+  assert_equal([2], channel.take_events.map { |_, packet| packet['n'] }, 'the next hit lost its earlier real copy after ordered confirmation')
+  session.deliver_event('Carol', two)
+  session.deliver_event('Carol', one)
   session.deliver('Carol', prefix + one)
   assert(channel.take_events.empty?, 'the second copy replayed a contact')
-  session.deliver_event('Carol', two) # Entirely lost fast datagram.
-  session.deliver('Carol', prefix + two)
-  assert_equal([2], channel.take_events.map { |_, packet| packet['n'] })
+  session.deliver_event('Carol', three) # Both fast datagrams lost.
   session.deliver('Carol', prefix + three)
-  session.deliver_event('Carol', pack.call(3, 'goal'))
+  assert_equal([3], channel.take_events.map { |_, packet| packet['n'] })
+  session.deliver('Carol', prefix + four)
+  session.deliver_event('Carol', pack.call(4, 'goal'))
   assert(channel.instance_variable_get(:@reconnect_requested) && channel.take_events.empty?,
     'contradictory copies must trigger existing rally recovery')
+end
+
+ExpressReturnTest.run do |channel, session, _, pack, prefix|
+  # Wall/effect events can both precede the real return in the reliable lane.
+  session.deliver('Alice', prefix + pack.call(18))
+  session.deliver('Alice', prefix + pack.call(4))
+  2.times { |i| session.deliver_event('Alice', pack.call(i + 1, 'wall')) }
+  assert_equal([1, 2], channel.take_events.map { |_, packet| packet['n'] }, 'the hit skipped a missing effect')
+  session.deliver_event('Alice', pack.call(3, 'effects'))
+  assert_equal([3, 4], channel.take_events.map { |_, packet| packet['n'] }, 'an earlier wall and effect made the genuine hit wait for its reliable copy')
+  session.deliver_event('Alice', pack.call(4))
+  assert(channel.take_events.empty?, 'a held hit was played twice')
+end
+
+now = 1.0
+ExpressReturnTest.run(clock: -> { now }) do |channel, session, work, pack, _|
+  assert(channel.send_express_event(pack.call(1)))
+  now += 0.14
+  channel.tick
+  assert_equal(1, session.sent.size, 'a stalled frame sent an obsolete optional copy')
+  work.finish
+  channel.tick
+  assert(channel.send_express_event(pack.call(2)))
+  replacement = ChannelSession.new('fresh-court', 'Bob', %w[Alice Bob Carol])
+  channel.__send__(:attach, replacement)
+  now += 0.045
+  channel.tick
+  assert(replacement.sent.empty?, 'an old court retried a hit on its replacement')
+end
+
+now = 1.0
+ExpressReturnTest.run(clock: -> { now }) do |channel, session, work, pack, prefix|
+  one, two = [1,2].map { |n| pack.call(n) }
+  channel.required_members = ['Alice']
+  assert(channel.send_express_event(one))
+  now += 0.04
+  channel.tick
+  assert_equal([[prefix + one, %w[Alice Carol]], [prefix + one, ['Alice']]], session.sent,
+    'a spectator got an unnecessary retry')
+  work.finish
+  channel.tick
+  assert(channel.send_express_event(two))
+  session.participants[0] = ChannelParticipant.new(7, 'Alice')
+  now += 0.04
+  channel.tick
+  assert_equal([[prefix + two, %w[Alice Carol]]], session.sent.drop(2),
+    'old optional retry went to a replacement native identity')
+  work.finish
+  channel.tick
+  assert_equal(2, session.reliable_sent.length, 'retry restrictions affected the authoritative lane')
+end
+
+now = 1.0
+ExpressReturnTest.run(clock: -> { now }) do |channel, session, work, pack, prefix|
+  one = pack.call(1)
+  channel.required_members = %w[Alice Carol]
+  assert(channel.send_express_event(one))
+  assert_equal(1, session.sent.length)
+  now += 0.016
+  channel.tick
+  assert_equal(1, session.sent.length, 'retry went out within the initial send window')
+  now += 0.024
+  channel.tick
+  assert_equal([[prefix + one, %w[Alice Carol]]] * 2, session.sent, 'missing the first datagram leaves one extra attempt')
+  now += 0.035
+  channel.tick
+  assert_equal(2, session.sent.length, 'optional retransmission was not bounded')
+  work.finish
+  channel.tick
+  assert_equal(1, session.reliable_sent.length, 'a retry suppressed or repeated the reliable send')
+end
+
+now = 1.0
+ExpressReturnTest.run(clock: -> { now }) do |channel, session, work, pack, prefix|
+  one, two = [1,2].map { |n| pack.call(n) }
+  assert(channel.send_express_event(one))
+  work.finish
+  now += 0.05
+  channel.tick
+  assert_equal(1, session.sent.length, 'known reliable delivery was retried')
+  session.deliver('Carol', prefix + two)
+  now += 0.6
+  channel.tick
+  session.deliver_event('Carol', one)
+  assert_equal([1], channel.take_events.map { |_, packet| packet['n'] }, 'a held fast copy outlived its budget')
+  session.deliver_event('Carol', two)
+  assert_equal([2], channel.take_events.map { |_, packet| packet['n'] })
 end
 
 ExpressReturnTest.run do |channel, session, _work, pack, prefix|

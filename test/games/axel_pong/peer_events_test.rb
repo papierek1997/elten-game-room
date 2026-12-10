@@ -95,6 +95,29 @@ assert(h.network['bob'].event_sent.none? { |p| JSON.parse(p)['d']['action'] == '
   'guest generated Arcade effects')
 h.close
 
+# The host still rolls twice for every real Arcade hit. Only meaningful
+# changes enter the ordered lane; otherwise a no-op can delay the next return.
+h = PongHarness.new(options: {'arcade' => true})
+h.advance(220)
+host = h.clients.fetch('Alice')
+engine = host.engine
+random = PongEffectsRandom.new
+random.define_singleton_method(:rand) { |*| @calls += 1; 0.99 }
+engine.instance_variable_set(:@rng, random)
+server = h.players[engine.server]
+h.press(server)
+h.advance(5)
+target = 1 - engine.server
+actor = h.clients.fetch(h.players.fetch(target))
+actor.engine.ball.merge!('x' => actor.engine.paddles[target], 'y' => target.zero? ? 3.0 : 17.0)
+h.press(h.players.fetch(target))
+h.advance(5)
+assert(h.players.all? { |position| h.clients[position].engine.turn == 2 }, 'no-op effects changed the accepted return')
+assert(random.calls > 1, 'no-op filter bypassed the host draws altogether')
+assert(h.network['alice'].event_sent.none? { |packet| JSON.parse(packet).dig('d', 'action') == 'effects' },
+  'an empty Arcade effect unnecessarily occupies the reliable sequence')
+h.close
+
 engine = GameRoomPong::PeerEngine.new(side: 0, authority: false, arcade: true)
 engine.strike(0)
 engine.take_transition

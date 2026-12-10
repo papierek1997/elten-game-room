@@ -6,9 +6,21 @@ class GameRoomLiveSessionStore
       return false unless GameRoomClock.synchronized?
       native = active_session(table_id)
       return false unless native
-      latest = latest_game_start_record(table_id)
-      return false unless latest&.packet&.dig('data', 'session_id') == session_id
-      @mutex.synchronize { @realtime_activity[table_id] = [native, session_id, GameRoomClock.now.to_i] }
+      metadata = native.metadata.to_h
+      anchor = control_metadata(native)[GameRoomTableControl::ANCHOR_KEY]
+      at = GameRoomClock.now.to_i
+      @mutex.synchronize do
+        room = @rooms[table_id]
+        cache = room&.validated_records
+        # This is an optional presence hint inside a realtime frame. A new
+        # stack entry can invalidate the projection. Skip this hint until the
+        # normal reader catches up; never authenticate the whole log here.
+        return false unless @sessions[table_id].equal?(native) && cache && cache[:source].equal?(room.records) &&
+          cache[:key] == [room.record_generation, native, anchor] && cache[:metadata] == metadata
+        latest = cache.fetch(:game_starts).last
+        return false unless latest&.packet&.dig('data', 'session_id') == session_id
+        @realtime_activity[table_id] = [native, session_id, at]
+      end
       queue_discovery_publication(table_id, activity_only: true)
       true
     end

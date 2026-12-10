@@ -502,7 +502,7 @@ class GameScreen
         end
 
         presentation_changed = event_presenter.event_presentation&.advance
-        @game_client&.tick
+        tick_wait_client(form)
         refresh_local_client_history(wait.replay)
         announce_due_timers(wait.replay)
         publish_session_view(wait.replay, surface)
@@ -564,6 +564,14 @@ class GameScreen
           form.resume_for_refresh
         end
       end)
+    end
+
+    def tick_wait_client(form)
+      # Pong and Audio Ball already advance physics, networking and audio on
+      # this form's dedicated timer. Keep the fallback for detached/finished
+      # views, other games, and a client awaiting a new control projection.
+      return if @game_client.respond_to?(:view_drives_tick?) && @game_client.view_drives_tick?(form)
+      @game_client&.tick
     end
 
     def finished_presentation_pending?(replay)

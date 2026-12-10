@@ -10,6 +10,10 @@ class ContactSound < PongSound
     @trace << [@name, :seek, value, @volume, @pan]
     super
   end
+  def pan=(value)
+    @trace << [@name, :pan, value]
+    super
+  end
   def play
     @trace << [@name, :play, @position, @volume, @pan]
     super
@@ -49,6 +53,11 @@ engine = GameRoomPong::PeerEngine.new(side: 0, authority: true, bots: [1], rng: 
   })
 engine.register_bot(1, ContactBot.new)
 engine.strike(0)
+roller = program.sounds.fetch('pong_ball')
+assert(rolling_restarts(program) == 1, 'serve did not start a fresh rolling voice')
+assert(program.trace.find { |name, action, *_| name == 'pong_ball' && action == :seek }[3].zero?,
+  'serve restarted with stale audible pan/gain')
+roller.position = 0.3
 engine.ball.merge!('x' => 26.75, 'y' => 20.0, 'dy' => 1, 'speed' => 0.25)
 engine.move_to(1, 23.0, silent: true)
 trace = program.trace
@@ -61,16 +70,15 @@ trace.clear
 contact = contacts.last
 assert(contact['b']['x'] == 26.75 && contact['b']['y'] == 20.0, 'callback missed contact coordinates')
 impact_at = trace.index { |name, action, *_| name == 'pong_op_hit' && action == :play }
-rolling_at = trace.index { |name, action, *_| name == 'pong_ball' && action == :seek }
+rolling_at = trace.index { |name, action, *_| name == 'pong_ball' && action == :pan }
 physics_at = trace.index { |name, action, *_| name == :physics && action == :advance }
 assert(impact_at && rolling_at && physics_at && impact_at < rolling_at && rolling_at < physics_at,
   "impact/rolling/physics order changed: #{trace.inspect}")
-assert(trace[rolling_at][3].zero?, 'recording restarted with stale audible pan/gain')
-assert(program.sounds['pong_ball'].playing?, 'rolling recording did not start at contact')
+assert(roller.playing? && roller.plays == 1 && roller.position == 0.3, 'contact interrupted the active rolling voice')
 assert(engine.ball['x'] > contact['b']['x'] && engine.ball['y'] < contact['b']['y'], 'fixture did not advance')
-assert(rolling_restarts(program) == 1, 'contact restarted the recording more than once')
+assert(rolling_restarts(program).zero?, 'contact sought the rolling recording')
 3.times { audio.update(engine.snapshot, viewer: 0, paused: false) }
-assert(rolling_restarts(program) == 1 && program.sounds['pong_op_hit'].plays == 1,
+assert(rolling_restarts(program).zero? && program.sounds['pong_op_hit'].plays == 1,
   'end-of-frame presentation replayed contact audio')
 expected_pan, expected_gain = audio.send(:spatial, engine.paddles[0], engine.snapshot['b']['x'], engine.snapshot['b']['y'], 0)
 assert(audio.instance_variable_get(:@pans)['pong_ball'] == expected_pan &&
@@ -85,6 +93,7 @@ packet = {'action' => 'hit', 'side' => 0, 'turn' => engine.turn + 1,
 assert(engine.apply_return(packet), 'legal remote return rejected')
 assert(contacts.length == 1 && contacts[0]['b']['x'] == 2.25 && contacts[0]['b']['y'] == 0.0,
   'remote callback did not use the accepted far-baseline position')
+assert(rolling_restarts(program).zero? && roller.playing? && roller.position == 0.3, 'remote contact interrupted flight audio')
 assert(!engine.apply_return(packet) && contacts.length == 1, 'duplicate return sounded')
 assert(!engine.apply_return(packet.merge('turn' => engine.turn + 2)) && contacts.length == 1, 'future return sounded')
 audio.close
@@ -113,13 +122,14 @@ assert(variants[0] == variants[1], 'contact feedback changed physics, effects, t
       side = teams.length - 1
       state = {'p' => Array.new(teams.length, 15.0), 'b' => {'x' => 4.5, 'y' => 20.0, 'dy' => -1},
         'teams' => teams, 'invisible' => false, 'fx' => [[1, kind, side, 4.5, 20.0]]}
+      expected_seeks = kind == 'serve' ? 1 : 0
       a.feedback(state, viewer: viewer, paused: false)
-      assert(rolling_restarts(p) == 1 && p.sounds['pong_ball'].playing?, "#{kind}/#{viewer}: contact inaudible")
+      assert(rolling_restarts(p) == expected_seeks && p.sounds['pong_ball'].playing?, "#{kind}/#{viewer}: contact inaudible")
       expected = a.send(:spatial, 15.0, 4.5, 20.0, teams[viewer])
       assert([a.instance_variable_get(:@pans)['pong_ball'], a.instance_variable_get(:@levels)['pong_ball']] == expected,
         "#{kind}/#{viewer}: wrong contact panorama/depth")
       a.update(state, viewer: viewer, paused: false)
-      assert(rolling_restarts(p) == 1, "#{kind}/#{viewer}: duplicate restart")
+      assert(rolling_restarts(p) == expected_seeks && p.sounds['pong_ball'].plays == 1, "#{kind}/#{viewer}: duplicate restart")
       a.reset
       p.trace.clear
       a.feedback(state, viewer: viewer, paused: true)
@@ -129,7 +139,7 @@ assert(variants[0] == variants[1], 'contact feedback changed physics, effects, t
       assert(rolling_restarts(p).zero?, 'unpause replayed old contact')
       a.reset
       a.update(state, viewer: viewer, paused: false)
-      assert(rolling_restarts(p) == 1, 'snapshot-only listener lost contact or rally reset')
+      assert(rolling_restarts(p) == expected_seeks && p.sounds['pong_ball'].playing?, 'snapshot-only listener lost contact')
       a.reset
       state['invisible'] = true
       a.feedback(state, viewer: viewer, paused: false)
@@ -144,4 +154,4 @@ assert(variants[0] == variants[1], 'contact feedback changed physics, effects, t
   end
 end
 
-puts 'PASS Pong contact audio: before physics, one restart, unchanged physics/RNG, remote validation, singles/doubles, pause, mute, shields and spectator fallback'
+puts 'PASS Pong contact audio: immediate mix, uninterrupted rolling loop, serve reset, unchanged physics/RNG, singles/doubles, pause, mute, shields and spectator fallback'

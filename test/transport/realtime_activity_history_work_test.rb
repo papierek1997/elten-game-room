@@ -53,6 +53,17 @@ begin
     counts[size] = counter[:reads]
     copies[size] = originals_copied
   end
+  # A single incoming line invalidates even a warm viewport of the accepted
+  # log. An optional hint is not allowed to perform the pending validation.
+  guest.stack_push(chat, message_id: SecureRandom.uuid)
+  h.broker.deliver
+  counter[:reads] = 0
+  counter[:active] = true
+  assert(!owner.note_realtime_activity(room, current), 'Realtime activity authenticated a dirty history in the play frame')
+  counter[:active] = false
+  assert_equal(0, counter[:reads], 'Activity inspected log entries after a new chat line')
+  store.send(:records_for, room, read_only: true)
+  assert(owner.note_realtime_activity(room, current), 'Realtime activity did not resume when its usual reader caught up')
   puts "Authenticated payload reads for 12 warm rallies by chat length: #{counts.inspect}"
   puts "Raw history references copied for 12 warm rallies: #{copies.inspect}"
   assert(copies.values.all?(&:zero?), 'Warm realtime activity duplicated the complete raw log')
@@ -62,4 +73,4 @@ ensure
   counter[:active] = false
   GameRoomClock.instance_variable_set(:@clock, original_clock)
 end
-puts 'PASS realtime activity: waiting room, rematch and constant work after long authenticated chat'
+puts 'PASS realtime activity: waiting room, rematch, constant warm work and no validation of a dirty history'

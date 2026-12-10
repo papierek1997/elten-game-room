@@ -47,6 +47,7 @@ module GameRoomRealtime
       !@form || GameRoomBackgroundPolicy.covered?(@ui_thread, program: @program, form: @form)
     end
 
+    def attached_to?(form); form && !@closed && @form.equal?(form); end
     def closed?; @closed == true; end
     def presentation_snapshot; nil; end
     def present_background_session(_runner); update(background: true); end
@@ -78,6 +79,10 @@ module GameRoomRealtime
 
     def progress_frame(background: true)
       @progress ? @progress.update(background: background) : frame
+    end
+
+    def view_drives_tick?(form)
+      @replay && @control_ready != false && @progress&.attached_to?(form)
     end
 
     def announce_progress(text, interrupt: true)
