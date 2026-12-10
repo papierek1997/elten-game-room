@@ -106,6 +106,15 @@ assert(table && table["private"] && table["max_players"] == 8,
 assert_equal(8, broker.cores.fetch(table.fetch("__live_session_id")).capacity, "Application sent unsupported native capacity")
 assert(!app.lobby.creation_requests.last.key?(:capacity), "Application must use the fixed lobby capacity")
 assert(app.lobby.capacity_of(table) == 8, "Lobby changed the actual eight-seat capacity")
+app.send(:create_configured_table, game, { game_options: options, private_table: true })
+assert_equal([], app.notices, "Offering to return should not show a second alert")
+assert_equal(1, app.lobby.creation_requests.length, "The existing visit did not protect the native creation boundary")
+assert_equal(table["__id"], app.lobby.current_table_for("Alice")&.fetch("__id"), "The refused request changed the current visit")
+assert(app.lobby.set_observer(table, "Alice", true).observer?("Alice"), "The host did not become an observer")
+app.send(:create_configured_table, game, { game_options: options, private_table: true })
+assert_equal([], app.notices, "Offering to return as an observer should not show a second alert")
+assert_equal(1, broker.cores.length, "The observer's request opened a second native session")
+assert(!app.lobby.set_observer(table, "Alice", false).observer?("Alice"), "The host could not return to play")
 7.times { assert(app.lobby.add_bot(table).updated?, "Lobby refused one of the seven bot places") }
 room = app.lobby.snapshot_for(table)
 players = room.game_participants
