@@ -1356,10 +1356,13 @@ class EltenGameRoom < Program
     privacy = configuration.fetch(:private_table) || game.private_table_required?(game_options)
 
     result = run_network_task(_("Creating table")) do
+      actor = Session.name.to_s
+      next :already_at_another_table if @lobby.current_table_for(actor)
+
       created = @lobby.create_table(
         name: default_table_name,
         game: game_id,
-        owner: Session.name,
+        owner: actor,
         game_options: JSON.generate(game_options),
         private_table: privacy,
         history_capacity: game.session_history_capacity(game_options)
@@ -1368,6 +1371,7 @@ class EltenGameRoom < Program
       created
     end
     return if result == nil
+    return alert(_("You are already at another table.")) if result == :already_at_another_table
 
     if result.created?
       self.class.announce_new_public_table(result.table) unless privacy
@@ -3309,6 +3313,8 @@ class EltenGameRoom < Program
   end
 
   def create_table_from_widget(slot = nil)
+    return alert(_("You are already at another table.")) if @table_network_view
+
     if slot == nil
       prepare_widget_program
       show_create_table

@@ -17,8 +17,21 @@ begin
     assert(app.lobby.creations.first[:private_table] == private_table, "preset privacy lost")
     assert(JSON.parse(app.lobby.creations.first[:game_options]) == preset["options"], "preset options changed")
     assert(announcements.length - before == (private_table ? 0 : 1), "preset publication scope wrong")
-    # A second explicit create requests the preset again, without a warning
-    # or redirect to an earlier membership.
+    # The widget hands its request to the open table window. It must not
+    # open an options form or create another native table inside that window.
+    view = {table_id: 17}
+    app.instance_variable_set(:@table_network_view, view)
+    tasks = app.network_calls.dup
+    app.send(:create_table_from_widget, nil)
+    app.send(:create_table_from_widget, 0)
+    assert(app.notices == ['You are already at another table.'] * 2, 'The open table did not block both widget actions')
+    assert(app.network_calls == tasks, 'A refused widget action started another network task')
+    assert(app.instance_variable_get(:@table_network_view).equal?(view), 'Widget action replaced the current table view')
+    assert(app.lobby.creations.length == 1 && app.opened_tables.length == 1, 'Widget opened a second table')
+    app.instance_variable_set(:@table_network_view, nil)
+    app.notices.clear
+
+    # A fresh explicit request after departure still creates a new table.
     before = announcements.length
     app.send(:create_table_from_widget, 0)
     assert(app.lobby.creations.length == 2 && app.opened_tables.length == 2, 'Repeated preset request did not create another table')

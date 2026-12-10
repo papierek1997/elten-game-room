@@ -110,6 +110,7 @@ begin
         app.define_singleton_method(:show_table_screen) { |row| opened << row }
         created = []
         lobby = Object.new
+        lobby.define_singleton_method(:current_table_for) { |_| nil }
         lobby.define_singleton_method(:create_table) do |**values|
           created << values
           result = Struct.new(:table).new({"__id" => "test-table"})
