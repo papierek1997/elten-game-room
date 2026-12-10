@@ -56,9 +56,21 @@ Regression: `test/games/axel_pong/rally_work_test.rb`.
 Only a completed ordinary Pong hit is also sent on the fast position transport,
 directly to the same peers. It is an extra copy, not a predicted bounce. The
 receiver can present the next in-order hit once, with the usual seat and turn
-checks; the matching reliable message must still arrive. A lost, late or
-out-of-order datagram leaves normal delivery intact. Goals, scores and other
-games do not take this shortcut. See `test/realtime/express_return_test.rb`.
+checks; the matching reliable message must still arrive. If required delivery
+is still unconfirmed after 32 ms, the existing channel tick may repeat the
+datagram once to the same still-present required recipients. One early copy
+within four positions of the next expected sequence may be held for 500 ms,
+then offered only after every ordered predecessor is admitted. Losing every
+fast copy leaves normal delivery intact. Arcade
+rolls which change neither shield nor visibility do not occupy that ordered
+lane. Goals, scores and other games do not take the fast path. See
+`test/realtime/express_return_test.rb`.
+
+The rolling voice starts from the beginning on serve. A confirmed return
+still plays the contact cue and sets the new pan/gain immediately, but does
+not mute or seek an already rolling Opus stream. This removes a synchronous
+audio operation from every return without changing physics or announcing a
+contact before it exists. See `test/games/axel_pong/contact_audio_test.rb`.
 
 Current session capacity is not a bound on historical account names. Invitation
 retry/order metadata follows the current Power Games roster. Sequence watermarks
@@ -83,6 +95,12 @@ physics profiles. Custom and unlimited point targets keep their independent
 The timer uses the native `FormTimer` lifecycle with the match-cadence gate
 described in [HOST_API.md](HOST_API.md). It does not catch up on missed frames.
 A ready important action does not wait for the next periodic packet or frame.
+While that timer drives Pong or Audio Ball on the active game form, the
+common form timer must not pump the same channel, recorder and audio again.
+Detached or not-yet-ready clients still get the ordinary fallback tick.
+An optional room-activity hint uses only the current authenticated projection.
+If a new chat line invalidates it, wait for the usual room reader; a contact
+must not validate even a locally available stack on the playback frame.
 
 Pong's serving-pair announcement is ordinary speech. The end of speech
 synthesis is not a readiness barrier. After a point, the score schedule and
@@ -117,8 +135,10 @@ separate descriptions. Reading the status does not send probes or start
 connections or callbacks.
 
 Measure HTTP, relay RTT, queues/UI, action application and durable writes
-separately. Do not subtract raw clocks from different computers. Scenarios
-should cover humans, bots, an observing table host, replacements, rematches,
+separately. Periodic diagnostics take a local snapshot and use one finite,
+best-effort background write: the host logger can block on disk, so the frame
+never waits for the report. Do not subtract raw clocks from different computers.
+Scenarios should cover humans, bots, an observing table host, replacements, rematches,
 background operation, reconnect, loss, duplication and reordering. Four
 processes on one computer are not a substitute for different network links.
 Regression tests are in `test/realtime/`, `test/games/axel_pong/` and

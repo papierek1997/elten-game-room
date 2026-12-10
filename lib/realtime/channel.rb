@@ -229,6 +229,7 @@ module GameRoomRealtime
       # Closing a dedicated endpoint releases its sessions and callbacks. An
       # already-running finite setup operation checks @closed before returning.
       @work.close
+      @metrics.close
       @session = @endpoint = nil
       dispose_endpoint(endpoint)
     end
