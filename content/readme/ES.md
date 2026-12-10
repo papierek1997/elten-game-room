@@ -269,6 +269,10 @@ mientras usas el widget.
 En Ajustes → Widget puedes activarlo, elegir los juegos visibles
 y limitar la lista a las mesas de tus contactos.
 
+Los atajos del widget no crean otra mesa mientras tengas abierta la
+ventana de tu mesa. Si sigues en la mesa pero su ventana está cerrada,
+puedes elegir «Volver a la mesa» al intentar crear otra.
+
 ### Tus propios atajos para crear mesas
 
 Guarda una configuración frecuente en uno de los 30 atajos:

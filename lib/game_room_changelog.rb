@@ -953,6 +953,14 @@ module GameRoomChangelog
         "Duck challenges now accept the numeric keypad. Simon speeds up with each tune, and the quacks in Count the ducks come closer together, still at even intervals.",
         "You can still read the turn and send chat messages while other ducks are playing a challenge and the table refreshes."
       ].freeze
+    ).freeze,
+    Entry.new(
+      version: "2.0.6.20",
+      build: 283,
+      changes: [
+        "Reduced brief freezes after an opponent returns the ball in online Axel Pong. Paddle speed and ball physics are unchanged.",
+        "Widget shortcuts no longer create another table while your current table is open. If you are still at a table but its window is closed, you can choose to return to it instead of creating a new one. Thanks to postukujący for the widget fix!"
+      ].freeze
     ).freeze
   ].freeze
 
