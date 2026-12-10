@@ -256,6 +256,10 @@ seconds while you use the widget.
 In Settings → Widget, enable the widget, choose the games shown and,
 if you prefer, restrict the list to tables created by your contacts.
 
+Widget shortcuts cannot create another table while your table window is
+open. If you are still at a table but its window is closed, you can choose
+“Return to the table” when you try to create a new one.
+
 ### Your own table creation shortcuts
 
 Save a frequently used configuration under one of 30 shortcuts:

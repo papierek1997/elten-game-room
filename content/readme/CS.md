@@ -256,6 +256,10 @@ dokud widget používáte.
 V Nastavení → Widget můžete widget zapnout, vybrat zobrazované hry
 a případně omezit seznam na stoly svých kontaktů.
 
+Pokud máte otevřené okno stolu, zkratkami widgetu další stůl nevytvoříte.
+Jestliže jste stále u stolu, ale jeho okno je zavřené, můžete při pokusu
+o vytvoření dalšího stolu zvolit „Vrátit se ke stolu“.
+
 ### Vlastní zkratky pro vytváření stolů
 
 Často používané nastavení můžete přiřadit k jedné ze 30 zkratek:

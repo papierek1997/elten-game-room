@@ -3,8 +3,8 @@
   "id": "c24d98cc-9ccd-4d50-b801-459da324ff60",
   "name": "Power Games",
   "description": "Accessible multiplayer games for ELTEN users.",
-  "version": "2.0.6.19",
-  "build_id": "282",
+  "version": "2.0.6.20",
+  "build_id": "283",
   "EltenAPIVersion": "3.0.5",
   "main_language": "en",
   "supported_languages": ["en", "pl", "cs", "es", "ru"],
@@ -276,8 +276,8 @@ class EltenGameRoom < Program
   extend GameRoomAnalyticsRuntime
   extend GameRoomSportsRankings::Runtime
   extend GameRoomDartsRankings::Runtime
-  GAME_ROOM_VERSION = "2.0.6.19".freeze
-  GAME_ROOM_BUILD_ID = 282
+  GAME_ROOM_VERSION = "2.0.6.20".freeze
+  GAME_ROOM_BUILD_ID = 283
   GAME_ROOM_CAPABILITIES = ["invitations", "live_sessions", "live_session_stack"].freeze
   LOBBY_ACTIVITY_POLL_INTERVAL = 5.0
 
@@ -1391,6 +1391,8 @@ class EltenGameRoom < Program
   end
 
   def create_configured_table(game, configuration)
+    actor = Session.name.to_s
+    allowed = GameRoomUI.login_scope(self, user: actor)
     game_id = game.id
     game_options = configuration.fetch(:game_options)
     if (preparation = game.build_table_preparation(self))
@@ -1400,10 +1402,16 @@ class EltenGameRoom < Program
     privacy = configuration.fetch(:private_table) || game.private_table_required?(game_options)
 
     result = run_network_task(_("Creating table")) do
+      next unless allowed.call
+      if (current = @lobby.current_table_for(actor))
+        next [current, @transport.membership_token(current)]
+      end
+      next unless allowed.call
+
       created = @lobby.create_table(
         name: default_table_name,
         game: game_id,
-        owner: Session.name,
+        owner: actor,
         game_options: JSON.generate(game_options),
         private_table: privacy,
         history_capacity: game.session_history_capacity(game_options)
@@ -1411,7 +1419,8 @@ class EltenGameRoom < Program
       activate_table_transport(created&.table)
       created
     end
-    return if result == nil
+    return unless result && allowed.call
+    return offer_existing_table(*result, allowed: allowed) if result.is_a?(Array)
 
     if result.created?
       self.class.announce_new_public_table(result.table) unless privacy
@@ -1423,6 +1432,19 @@ class EltenGameRoom < Program
       speech_wait
     end
     show_table_screen(result.table)
+  end
+
+  def offer_existing_table(table, membership, allowed:)
+    # This is a return to the same visit, never a new join. A table ID alone
+    # does not identify a visit after leaving and rejoining.
+    attached = -> { membership && @transport.membership_token(table).equal?(membership) }
+    return alert(_("This table is no longer available.")) unless attached.call
+    choice = GameRoomUI.choose_index(_("You are already at another table."),
+      [_("Return to the table"), _("Cancel")], program: self, index: 1, valid: allowed)
+    return unless choice == 0 && allowed.call
+    return alert(_("This table is no longer available.")) unless attached.call
+
+    show_table_screen(table)
   end
 
   def saved_games
@@ -3366,6 +3388,8 @@ class EltenGameRoom < Program
   end
 
   def create_table_from_widget(slot = nil)
+    return alert(_("You are already at another table.")) if @table_network_view
+
     if slot == nil
       prepare_widget_program
       show_create_table

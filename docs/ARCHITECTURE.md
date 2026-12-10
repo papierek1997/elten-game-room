@@ -493,9 +493,17 @@ replace that request with a return to an existing visit. The account-wide
 catalogue admission, pending-create fence and original-membership recovery
 were removed at the maintainer's request on 23 October 2026. A failed request
 does not trigger an automatic second create or a background search for a room.
-The single-program-window guard remains separate. Saved-game continuation and
-tournament entry still check their own retained identities, without adopting an
-unrelated room. Tournament creation claims run after local payload validation,
+The single-program-window guard remains separate. If the widget hands a
+creation request to an open table window, that window refuses the request
+without changing the focused control. Before requesting a new table the
+ordinary creation action checks only its own endpoint. If that endpoint
+still has a visit without an open table window, the player can explicitly
+return to that table, including a private one. Cancel is the default.
+The return revalidates the login and exact visit; it never joins a different
+table or recreates one that closed while the prompt was open.
+Saved-game continuation and tournament
+entry still check their own retained identities, without adopting an unrelated
+room. Tournament creation claims run after local payload validation,
 immediately before the native request; this is a per-match journal safeguard,
 not a limit on how many ordinary tables an account can create.
 

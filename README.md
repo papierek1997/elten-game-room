@@ -265,6 +265,10 @@ gdy z niego korzystasz.
 W Ustawienia → Widget włączysz widget, wybierzesz pokazywane gry
 i ewentualnie ograniczysz listę do stołów osób z kontaktów.
 
+Gdy okno Twojego stołu jest otwarte, skróty widgetu nie tworzą kolejnego
+stołu. Jeśli nadal jesteś przy stole, ale jego okno nie jest otwarte,
+przy próbie utworzenia kolejnego możesz wybrać „Wróć do stołu”.
+
 ### Własne skróty tworzenia stołów
 
 Często używaną konfigurację możesz zapisać pod jednym z 30 skrótów:
