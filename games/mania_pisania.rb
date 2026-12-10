@@ -159,7 +159,7 @@ module GameRoomGames
       state = {options: options_from_json(session['options']), players: players,
         phase: :setup, round: 0, seed: nil, results: {}, rounds: [],
         scores: players.to_h { |player| [player, 0] }, owner: session['__table_owner'] || session['__insertion_user'] || players.first,
-        winner: nil, draw: false, public_table: session['__table_public'] == true}
+        winner: nil, draw: false}
       history, accepted = [starting_history(players)], []
       round_timing = nil
       GameRoomActionPayload.each(events, id, repository, session) do |data, actor, batch|
@@ -205,7 +205,7 @@ module GameRoomGames
       end
       result = Replay.new(board: nil, players: players, current_player: nil, state: state,
         accepted_events: accepted, history: history, winner: state[:winner], draw: state[:draw])
-      result.round_timing = round_timing
+      result.round_timing, result.table_public = round_timing, session['__table_public'] == true
       result
     end
 

@@ -239,9 +239,9 @@ module GameRoomGames
     :state,
     keyword_init: true
   ) do
-    # Optional presentation-only round boundaries, reconstructed from accepted
-    # events. Not another rule-state member or a saved-game wire field.
-    attr_accessor :round_timing
+    # Optional presentation metadata from accepted events or the live table,
+    # kept outside rule state and saved-game fields.
+    attr_accessor :round_timing, :table_public
 
     def finished?
       winner != nil || draw == true

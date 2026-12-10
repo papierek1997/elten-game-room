@@ -21,7 +21,7 @@ begin
   step(h,runners['Watcher'],'Watcher',count:3)
   replay = h.replay('Watcher')
   assert(replay.state[:phase] == :active && replay.players == %w[Alice Bob], 'An observing host could not start without becoming a player')
-  assert(replay.state[:public_table], 'The native public table did not expose its visibility to Typoholism')
+  assert(GameRoomSnapshot.copy(replay).table_public, 'The presentation snapshot lost the public table’s visibility')
   assert(game.room_background_music?(replay), 'Random Words suppressed the room background')
   save_id = 'abc123' * 5 + '00'
   request = {'action'=>'save_begin','save_id'=>save_id,'round'=>replay.state[:round],'owner'=>'Watcher'}

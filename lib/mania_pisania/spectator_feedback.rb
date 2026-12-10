@@ -49,7 +49,7 @@ module GameRoomTyping
     def self.available?(replay)
       options = replay.state[:options] || {}
       return true unless options['variant'] == 'free' && PRIVATE_TEXTS.include?(options['text'])
-      return true if options['text'] == 'pasted' && replay.state[:public_table]
+      return true if options['text'] == 'pasted' && replay.table_public
       options['text'] != 'own' && replay.players.length > 1 && !!replay.state[:shared_text]
     end
 

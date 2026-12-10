@@ -235,7 +235,8 @@ begin
   watcher.command('typing_sentence')
   public_paste.advance(12)
   assert(public_paste.spoken['Watcher'].last == source['text'].delete_prefix('First '), 'Sentence help lost part of the pasted text')
-  private_paste = Struct.new(:state, :players).new(public_paste.replay.state.merge(public_table: false), ['Alice'])
+  private_paste = public_paste.replay.dup
+  private_paste.table_public = false
   assert(public_paste.game.custom_game_shortcuts(private_paste, 'Watcher').empty?, 'Private pasted text offered live observation')
 ensure
   public_paste.close
