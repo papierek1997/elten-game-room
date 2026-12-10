@@ -241,7 +241,7 @@ assert(games.fetch("tic_tac_toe").values_at("players", "started", "completed") =
 assert(games.fetch("tic_tac_toe").fetch("modes").fetch("bots") == {"started" => 1, "completed" => 0}, "Bot mode is not separated")
 assert(games.fetch("krowa").values_at("started", "completed") == [0, 1], "A completion inherited its start date")
 assert(report["first_day"] == 20260924 && report["partial"] == false, "Collection boundaries are wrong")
-assert(events.queries.any? { |query| query[:offset] > 0 && query[:limit] == 2 }, "Statistics did not read every page")
+assert(events.queries.any? { |query| StatisticsMemoryTable.history_page?(query) && query[:where].dig("__id", "gte") > 1 && query[:limit] == 2 }, "Statistics did not read every page")
 assert(store.report(Struct.new(:from_day, :to_day).new(20260923, 20260926))["partial"], "Partial coverage was not marked")
 assert(store.report(Struct.new(:from_day, :to_day).new(nil, 20260926))["started"] == 3, "All-time omitted earlier starts")
 assert(store.report(Struct.new(:from_day, :to_day).new(20250101, 20251231))["visitors"] == 0, "An empty range included another year")
@@ -273,7 +273,7 @@ read_interruptions = []
       public_table.after_select = lambda do |query, _rows|
         reached = if query[:columns] == ["__id"] then :snapshot
         elsif query[:aggregates] then :collection
-        elsif query[:distinct] then :page
+        elsif StatisticsMemoryTable.history_page?(query) then :page
         end
         interrupt.call if reached == stage
       end
@@ -304,7 +304,7 @@ snapshot_row = {"event_key" => "c" * 64, "kind" => "visit", "game" => "", "mode"
 snapshot_events.insert(snapshot_row)
 snapshot_events.insert(snapshot_row.merge("event_key" => "e" * 64, "person" => 8))
 snapshot_events.after_select = lambda do |query, _rows|
-  if query[:distinct] && query[:offset] == 0
+  if StatisticsMemoryTable.history_page?(query) && query[:where].dig("__id", "gte") == 1
     snapshot_events.after_select = nil
     snapshot_events.insert(snapshot_row.merge("event_key" => "f" * 64, "person" => 9, "day_key" => 20260924))
   end
@@ -313,7 +313,7 @@ snapshot_period = Struct.new(:from_day, :to_day).new(20260923, 20260926)
 first_snapshot = snapshot_store.report(snapshot_period)
 assert(first_snapshot["visitors"] == 2, "A row inserted during pagination leaked into the current snapshot")
 assert(first_snapshot["first_day"] == 20260925, "A concurrent row changed the collection boundary of an existing snapshot")
-assert(snapshot_events.queries.select { |query| query[:distinct] }.all? { |query| query[:where]["__id"] == {"lte" => 2} },
+assert(snapshot_events.queries.select { |query| StatisticsMemoryTable.history_page?(query) }.map { |q| q[:where].dig("__id", "gte") } == [1],
   "Report pages did not share one snapshot bound")
 next_snapshot = snapshot_store.report(snapshot_period)
 assert(next_snapshot["visitors"] == 3 && next_snapshot["first_day"] == 20260924,
@@ -391,7 +391,7 @@ bad_records.concat([
 bad_records.each do |record|
   invalid_store, _invalid_api, _private_table, public_table = statistics_fixture
   public_table.insert(snapshot_row)
-  public_table.after_select = ->(query, rows) { rows.replace([record]) if query[:distinct] }
+  public_table.after_select = ->(query, rows) { rows.replace([record]) if StatisticsMemoryTable.history_page?(query) }
   assert_raises(GameRoomStatistics::Unavailable, "A malformed public row became report data: #{record.inspect}") do
     invalid_store.report(snapshot_period)
   end
@@ -403,9 +403,11 @@ large_store, _large_api, _private_table, large_events = statistics_fixture
 end
 large_report = large_store.report(snapshot_period)
 assert(large_report["visitors"] == 4001, "The report silently truncated activity beyond the first two pages")
-assert(large_events.queries.select { |query| query[:distinct] }.map { |query| query[:offset] } == [0, 1000, 2000, 3000, 4000, 4001],
+assert(large_events.queries.select { |query| StatisticsMemoryTable.history_page?(query) }.map { |query| query[:where].dig("__id", "gte") } == [1, 1001, 2001, 3001, 4001],
   "The report did not exhaust the default-size pages")
-large_events.after_select = ->(query, _rows) { raise IOError, "later page unavailable" if query[:distinct] && query[:offset] > 0 }
+large_events.after_select = lambda do |query, _rows|
+  raise IOError, "later page unavailable" if StatisticsMemoryTable.history_page?(query) && query[:where].dig("__id", "gte") > 1
+end
 assert_raises(IOError, "A later-page failure returned a partial report as success") { large_store.report(snapshot_period) }
 
 repeated_store, repeated_api, _private_table, repeated_events = statistics_fixture
@@ -413,7 +415,7 @@ repeated_api.schema_value["data"]["server"]["tables"]["statistics_events"]["limi
 repeated_events.rows.concat(large_events.rows.first(3).map(&:dup))
 first_page, page_calls = nil, 0
 repeated_events.after_select = lambda do |query, rows|
-  if query[:distinct]
+  if StatisticsMemoryTable.history_page?(query)
     page_calls += 1
     raise "The store kept reading repeated pages" if page_calls > 2
     first_page ||= rows.map(&:dup)
@@ -552,19 +554,22 @@ records = queries.select { |query| query[:where].dig("__id", "in") }
 assert(records.length == 3 && records.all? { |query| query[:where]["__id"]["in"].length <= 100 &&
   query[:where]["__id"]["in"].all? { |id| id <= snapshot } && query[:limit] <= 100 },
   "Canonical row reads escaped their bounded snapshot IDs")
-assert(records.flat_map { |query| query[:where]["__id"]["in"] }.sort == canonical_rows.map { |row| row["__id"] }.sort,
-  "The canonical reader downloaded history other than the first candidate match rows")
+older_ids = canonical_rows.reject { |row| row["day_key"] == today.to_day }.map { |row| row["__id"] }.sort
+assert(records.flat_map { |query| query[:where]["__id"]["in"] }.sort == older_ids,
+  "The canonical reader re-downloaded rows it already had or omitted older first rows")
 assert(queries.all? { |query| query[:columns] == ["__id"] || query[:aggregates] ||
-  query[:where].dig("__id", "in") || query[:where]["day_key"] == {"in" => [today.to_day]} },
+  query[:where].dig("__id", "in") || query[:where]["day_key"] == today.to_day },
   "Today downloaded unrelated historical events")
-assert(queries.length == 10, "Today made unbounded/per-match historical reads")
+assert(queries.length == 9, "Today made unbounded/per-match historical reads")
 assert(bounded_store.report(today)["completed"] == expected + 1, "The next snapshot did not include the concurrent new match")
 
 [:cancel, :account_change].each do |interruption|
   [:first, :records].each do |stage|
     user, token = "Alice", StatisticsCancellation.new
     reading_store, _api, _accounts, reading_events = statistics_fixture(current_user: -> { user })
-    reading_events.insert("event_key" => "e" * 64, "kind" => "completed", "game" => "war", "mode" => "humans", "person" => 0, "day_key" => 20260926)
+    original = {"event_key" => "e" * 64, "kind" => "completed", "game" => "war", "mode" => "humans", "person" => 0, "day_key" => 20260925}
+    reading_events.insert(original)
+    reading_events.insert(original.merge("day_key" => 20260926))
     reading_events.after_select = lambda do |query, _rows|
       reached = query[:group_by] ? :first : (query[:where].dig("__id", "in") ? :records : nil)
       interruption == :cancel ? token.cancelled = true : user = "Bob" if reached == stage

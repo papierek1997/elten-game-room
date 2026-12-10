@@ -12650,7 +12650,7 @@ msgstr "Три сыгранные раздачи, в каждой из кото�
 msgid "Collecting the answers."
 msgstr "Сбор ответов."
 
-#: lib/game_statistics_screen.rb:289
+#: lib/game_statistics_screen.rb:299
 msgid "Collection started: %{date}."
 msgstr "Начало сбора: %{date}."
 
@@ -13317,7 +13317,7 @@ msgstr "Страна"
 msgid "Cover %{double} on %{train}."
 msgstr "Закройте дубль %{double}. Поезд: %{train}."
 
-#: lib/game_statistics_screen.rb:295
+#: lib/game_statistics_screen.rb:305
 msgid "Coverage is partial. Older client versions and uncollected days may be missing."
 msgstr "Статистика неполная: в ней могут отсутствовать данные старых версий клиента и дней, когда сбор не вёлся."
 
@@ -14188,7 +14188,7 @@ msgstr "Данные остаются на этом компьютере. Тес
 msgid "Date"
 msgstr "Дата"
 
-#: lib/game_statistics_screen.rb:284
+#: lib/game_statistics_screen.rb:294
 msgid "Date range: %{from} to %{to} (inclusive; Europe/Warsaw)"
 msgstr "Диапазон дат: с %{from} по %{to} (включительно; Europe/Warsaw)"
 
@@ -18510,7 +18510,7 @@ msgstr "Игры"
 msgid "Games added since version 2.0 are now selected for lobby messages, and future games will be selected automatically. Later manual deselections are remembered. This does not enable main-screen notifications."
 msgstr "Игры, добавленные начиная с версии 2.0, теперь по умолчанию выбраны для сообщений в лобби; будущие игры тоже будут выбираться автоматически. Последующее ручное отключение запоминается. Уведомления на главном экране при этом не включаются."
 
-#: lib/game_statistics_screen.rb:300
+#: lib/game_statistics_screen.rb:310
 msgid "Games completed: %{count}"
 msgstr "Завершено игр: %{count}"
 
@@ -18522,7 +18522,7 @@ msgstr "Игры, для которых объявляются события з
 msgid "Games shown on the main screen"
 msgstr "Игры на главном экране"
 
-#: lib/game_statistics_screen.rb:299
+#: lib/game_statistics_screen.rb:309
 msgid "Games started: %{count}"
 msgstr "Начато игр: %{count}"
 
@@ -18569,6 +18569,10 @@ msgstr "Общие знания"
 #: lib/game_room_changelog.rb:378
 msgid "General settings now let you mute game sounds after switching to another window: all games, audio games only, or no muting. The default is no muting. Chat and table notifications remain audible, and the turn ding keeps its separate setting."
 msgstr "В общих настройках можно отключать звуки игр при переходе в другое окно: во всех играх, только в аудиоиграх или не отключать вовсе. По умолчанию звуки не отключаются. Звуки чата и уведомлений о столах остаются слышны, а сигнал вашего хода по-прежнему настраивается отдельно."
+
+#: lib/game_room_changelog.rb:963
+msgid "General statistics for longer periods, such as the last 30 days or a calendar year, are faster to load. Changing the period cancels the previous read."
+msgstr "Общая статистика за длительные периоды, например за последние 30 дней или за календарный год, загружается быстрее. При смене периода предыдущая загрузка отменяется."
 
 #: games/duck_racing_support/presentation.rb:542
 msgid "Gentle waves rock you from side to side."
@@ -23659,7 +23663,7 @@ msgstr "Категорий не осталось"
 msgid "No choices are available"
 msgstr "Нет доступных вариантов"
 
-#: lib/game_statistics_screen.rb:291
+#: lib/game_statistics_screen.rb:301
 msgid "No collection start date is available."
 msgstr "Дата начала сбора статистики недоступна."
 
@@ -24044,7 +24048,7 @@ msgstr "Выстрелов не производилось."
 msgid "No special effect."
 msgstr "Клетка без особого эффекта."
 
-#: lib/game_statistics_screen.rb:260
+#: lib/game_statistics_screen.rb:270
 msgid "No statistics were collected for this period."
 msgstr "За этот период статистика не собиралась."
 
@@ -25546,7 +25550,7 @@ msgstr "Точно!"
 msgid "Period"
 msgstr "Период"
 
-#: lib/game_statistics_screen.rb:283
+#: lib/game_statistics_screen.rb:293
 msgid "Period: %{period}"
 msgstr "Период: %{period}"
 
@@ -26059,7 +26063,7 @@ msgstr "Игроки по очереди накапливают сумму бр�
 msgid "Players take turns rolling once each. Press Enter when it is your turn. You have ten seconds to roll; if time runs out, the game rolls for you. The player with the highest result takes feathers equal to the difference from each opponent."
 msgstr "Игроки по очереди делают по одному броску. В свой ход нажмите Enter. На бросок даётся десять секунд; по истечении времени игра бросает за вас. Наибольший результат получает от каждого соперника разницу в перьях."
 
-#: lib/game_statistics_screen.rb:298
+#: lib/game_statistics_screen.rb:308
 msgid "Players: %{count}"
 msgstr "Игроки: %{count}"
 
@@ -32157,7 +32161,7 @@ msgstr "Статистика недоступна без доступа к та�
 msgid "Statistics are unavailable. Try Refresh."
 msgstr "Статистика недоступна. Попробуйте обновить."
 
-#: lib/game_statistics_screen.rb:305
+#: lib/game_statistics_screen.rb:315
 msgid "Statistics could not be loaded. Check your connection and try Refresh."
 msgstr "Не удалось загрузить статистику. Проверьте соединение и нажмите «Обновить»."
 
@@ -34439,7 +34443,7 @@ msgstr "Превышен лимит карамболей подряд."
 msgid "The limit of consecutive hazard strokes was exceeded."
 msgstr "Превышен лимит ударов подряд с попаданием шара в лузу."
 
-#: lib/game_statistics_screen.rb:286
+#: lib/game_statistics_screen.rb:296
 msgid "The list of years could not be loaded. Try Refresh."
 msgstr "Не удалось загрузить список лет. Нажмите «Обновить»."
 
@@ -39014,7 +39018,7 @@ msgstr "Посетители платят %{amount} владельцу %{owner}.
 msgid "Visitors pay %{multiplier} times their dice total to %{owner}."
 msgstr "Посетители платят владельцу %{owner} сумму своего броска, умноженную на %{multiplier}."
 
-#: lib/game_statistics_screen.rb:297
+#: lib/game_statistics_screen.rb:307
 msgid "Visitors: %{count}"
 msgstr "Посетители: %{count}"
 
@@ -42299,7 +42303,7 @@ msgstr "закрывающая квадратная скобка"
 msgid "clubs"
 msgstr "трефы"
 
-#: lib/game_statistics_screen.rb:285
+#: lib/game_statistics_screen.rb:295
 msgid "collection start (unknown)"
 msgstr "начало сбора (неизвестно)"
 
