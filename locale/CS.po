@@ -3372,7 +3372,7 @@ msgstr "%{player}: %{seeds}"
 msgid "%{player}: %{square}"
 msgstr "%{player}: %{square}"
 
-#: games/mania_pisania.rb:331
+#: games/mania_pisania.rb:332
 msgid "%{player}: %{status}"
 msgstr "%{player}: %{status}"
 
@@ -3391,7 +3391,7 @@ msgstr "%{player}: %{tricks}/%{bid}"
 msgid "%{player}: %{tricks}/%{target}"
 msgstr "%{player}: %{tricks}/%{target}"
 
-#: games/mania_pisania.rb:424
+#: games/mania_pisania.rb:435
 msgid "%{player}: %{words} words, %{errors} errors, %{wpm} WPM."
 msgstr "%{player}: %{words} slov, %{errors} chyb, %{wpm} slov za minutu."
 
@@ -3964,7 +3964,7 @@ msgstr "Vítěz hry: %{winner}."
 msgid "%{winner} won the match: %{scores}."
 msgstr "Zápas vyhrává dvojice %{winner}: %{scores}."
 
-#: games/mania_pisania.rb:379
+#: games/mania_pisania.rb:390
 msgid "%{words} words, %{errors} errors, %{wpm} WPM."
 msgstr "%{words} slov, %{errors} chyb, %{wpm} slov za minutu."
 
@@ -5671,7 +5671,7 @@ msgstr "1 hotel"
 msgid "1 hour before the start"
 msgstr ""
 
-#: games/mania_pisania.rb:77
+#: games/mania_pisania.rb:78
 msgid "1 minute"
 msgstr "1 minuta"
 
@@ -5706,7 +5706,7 @@ msgstr ""
 msgid "10"
 msgstr "10"
 
-#: games/mania_pisania.rb:77
+#: games/mania_pisania.rb:78
 msgid "10 minutes"
 msgstr "10 minut"
 
@@ -5841,7 +5841,7 @@ msgstr "3 karty"
 msgid "3 hours before the start"
 msgstr ""
 
-#: games/mania_pisania.rb:77
+#: games/mania_pisania.rb:78
 msgid "3 minutes"
 msgstr "3 minuty"
 
@@ -5949,7 +5949,7 @@ msgstr ""
 msgid "4: select one kept die showing 4 for rerolling."
 msgstr "4: vyberte jednu ponechanou kostku s hodnotou 4 k novému hodu."
 
-#: games/mania_pisania.rb:77
+#: games/mania_pisania.rb:78
 msgid "5 minutes"
 msgstr "5 minut"
 
@@ -8212,11 +8212,11 @@ msgstr "Ohlásit hrst trumfů"
 msgid "Announce lobby changes"
 msgstr "Oznamovat změny v čekárně"
 
-#: lib/mania_pisania/client.rb:363
+#: lib/mania_pisania/client.rb:383
 msgid "Announce typing errors with sounds"
 msgstr "Oznamovat chyby zvukem"
 
-#: lib/mania_pisania/client.rb:362
+#: lib/mania_pisania/client.rb:382
 msgid "Announce typing errors with speech"
 msgstr "Oznamovat chyby řečí"
 
@@ -10111,15 +10111,15 @@ msgstr ""
 msgid "Braille input"
 msgstr ""
 
-#: lib/mania_pisania/client.rb:396 lib/mania_pisania/client.rb:720
+#: lib/mania_pisania/client.rb:416 lib/mania_pisania/client.rb:817
 msgid "Braille is unavailable: %{reason}"
 msgstr "Braillovo písmo není dostupné: %{reason}"
 
-#: lib/mania_pisania/client.rb:360
+#: lib/mania_pisania/client.rb:380
 msgid "Braille table"
 msgstr "Brajlovská tabulka"
 
-#: games/mania_pisania.rb:78
+#: games/mania_pisania.rb:79
 msgid "Braille typing"
 msgstr "Psaní brajlem"
 
@@ -10551,7 +10551,7 @@ msgstr "Klidný (krátká analýza)"
 msgid "Calza: exact calls can recover a die"
 msgstr "Calza: přesný počet může vrátit kostku"
 
-#: __app.rb:1399 __app.rb:2456 __app.rb:3831 games/krowa_support/client.rb:220 games/krowa_support/client.rb:387 games/krowa_support/leaderboards.rb:239 games/rummy_ui.rb:26 lib/audio_ball/settings.rb:24 lib/axel_pong/settings.rb:41 lib/darts/settings.rb:44 lib/game_option_editor.rb:73 lib/game_room_screens.rb:411 lib/game_room_ui.rb:89 lib/game_screen.rb:752 lib/game_screen.rb:801 lib/game_surfaces/billiards_surface.rb:406 lib/game_surfaces/word_board.rb:208 lib/krowa_word_proposals.rb:119 lib/mania_pisania/client.rb:370 lib/mania_pisania/client.rb:751 lib/mania_pisania/text_import_dialog.rb:18 lib/quiz_contributions/views.rb:153 lib/quiz_contributions/views.rb:174 lib/table_voice_screen.rb:201 lib/tournaments/draft_details_editor.rb:123 lib/tournaments/draft_details_editor.rb:35 lib/tournaments/draft_editor.rb:42 lib/tournaments/local_fixed_team_execution_details.rb:40 lib/tournaments/local_fixed_team_execution_details.rb:68 lib/tournaments/local_test_dialogs.rb:182 lib/tournaments/local_test_dialogs.rb:213 lib/tournaments/match_entry_screen.rb:386 lib/tournaments/public_preview.rb:104 lib/tournaments/publication_editor.rb:82 lib/tournaments/server_forfeit_screen.rb:183 lib/tournaments/server_forfeit_screen.rb:207 lib/tournaments/server_forfeit_screen.rb:217 lib/tournaments/server_forfeit_screen.rb:30 lib/tournaments/server_forfeit_screen.rb:62 lib/tournaments/server_forfeit_screen.rb:86 lib/tournaments/tournament_dates_editor.rb:75 lib/tournaments/tournament_setup_editor.rb:31
+#: __app.rb:1399 __app.rb:2456 __app.rb:3831 games/krowa_support/client.rb:220 games/krowa_support/client.rb:387 games/krowa_support/leaderboards.rb:239 games/rummy_ui.rb:26 lib/audio_ball/settings.rb:24 lib/axel_pong/settings.rb:41 lib/darts/settings.rb:44 lib/game_option_editor.rb:73 lib/game_room_screens.rb:411 lib/game_room_ui.rb:89 lib/game_screen.rb:752 lib/game_screen.rb:801 lib/game_surfaces/billiards_surface.rb:406 lib/game_surfaces/word_board.rb:208 lib/krowa_word_proposals.rb:119 lib/mania_pisania/client.rb:390 lib/mania_pisania/client.rb:848 lib/mania_pisania/text_import_dialog.rb:18 lib/quiz_contributions/views.rb:153 lib/quiz_contributions/views.rb:174 lib/table_voice_screen.rb:201 lib/tournaments/draft_details_editor.rb:123 lib/tournaments/draft_details_editor.rb:35 lib/tournaments/draft_editor.rb:42 lib/tournaments/local_fixed_team_execution_details.rb:40 lib/tournaments/local_fixed_team_execution_details.rb:68 lib/tournaments/local_test_dialogs.rb:182 lib/tournaments/local_test_dialogs.rb:213 lib/tournaments/match_entry_screen.rb:386 lib/tournaments/public_preview.rb:104 lib/tournaments/publication_editor.rb:82 lib/tournaments/server_forfeit_screen.rb:183 lib/tournaments/server_forfeit_screen.rb:207 lib/tournaments/server_forfeit_screen.rb:217 lib/tournaments/server_forfeit_screen.rb:30 lib/tournaments/server_forfeit_screen.rb:62 lib/tournaments/server_forfeit_screen.rb:86 lib/tournaments/tournament_dates_editor.rb:75 lib/tournaments/tournament_setup_editor.rb:31
 msgid "Cancel"
 msgstr "Zrušit"
 
@@ -11181,11 +11181,11 @@ msgstr "Název kanálu"
 msgid "Channel space"
 msgstr "Prostor kanálu"
 
-#: games/mahjong_support/tile_labels.rb:14 lib/mania_pisania/client.rb:368
+#: games/mahjong_support/tile_labels.rb:14 lib/mania_pisania/client.rb:388
 msgid "Characters"
 msgstr "Znaky"
 
-#: lib/mania_pisania/client.rb:368
+#: lib/mania_pisania/client.rb:388
 msgid "Characters and words"
 msgstr "Znaky a slova"
 
@@ -11438,7 +11438,7 @@ msgstr "Kontrola účastníků u stolu"
 msgid "Checking tournament match"
 msgstr "Kontrola turnajového zápasu"
 
-#: lib/mania_pisania/client.rb:437
+#: lib/mania_pisania/client.rb:460
 msgid "Checking your Survival record"
 msgstr "Kontrola rekordu v Přežití"
 
@@ -11620,7 +11620,7 @@ msgstr ""
 msgid "Choose a 9 by 9, 13 by 13 or 19 by 19 board. Chinese-style area counts living stones plus surrounded empty points. Territory counts surrounded empty points plus captured and agreed dead opposing stones. White receives the selected komi. Atari Go ends at the first capture; two passes without a capture draw. All variants use positional superko: a placement may not recreate any earlier complete board position. Territory mode uses agreed dead groups and neutral seki regions, not automatic Japanese life-and-death adjudication. No automatic bent-four ruling or referee is implemented."
 msgstr "Deska má 9, 13 nebo 19 bodů na straně. Čínské počítání oblasti sčítá živé kameny a obklopené prázdné body. Územní počítání sčítá území a zajatce včetně dohodnutých mrtvých kamenů. Bílý získá zvolené komi. Atari Go vyhrává první zajetí; dva pasy znamenají remízu. Vždy platí poziční superko. Územní varianta používá dohodu o mrtvých skupinách a neutrálním seki, nikoli úplné japonské rozhodování života a smrti."
 
-#: lib/mania_pisania/client.rb:746
+#: lib/mania_pisania/client.rb:843
 msgid "Choose a Liblouis table: .ctb, .utb, .tbl or .uti."
 msgstr "Vyberte tabulku Liblouis: .ctb, .utb, .tbl nebo .uti."
 
@@ -11724,7 +11724,7 @@ msgstr ""
 msgid "Choose a local draft"
 msgstr ""
 
-#: games/mania_pisania.rb:76
+#: games/mania_pisania.rb:77
 msgid "Choose a local text"
 msgstr "Vybrat místní text"
 
@@ -13047,7 +13047,7 @@ msgstr "README se nepodařilo otevřít."
 msgid "Could not prepare braille tables: %{reason}"
 msgstr "Nepodařilo se připravit brajlovské tabulky: %{reason}"
 
-#: lib/mania_pisania/client.rb:339 lib/mania_pisania/client.rb:94
+#: lib/mania_pisania/client.rb:359 lib/mania_pisania/client.rb:99
 msgid "Could not prepare the typing save: %{reason}"
 msgstr "Nepodařilo se připravit uložení psaní: %{reason}"
 
@@ -13059,7 +13059,7 @@ msgstr ""
 msgid "Could not publish the Word Tower result."
 msgstr "Výsledek Věže slov se nepodařilo zveřejnit."
 
-#: games/krowa_support/leaderboards.rb:108 lib/mania_pisania/client.rb:469
+#: games/krowa_support/leaderboards.rb:108 lib/mania_pisania/client.rb:492
 msgid "Could not publish the result."
 msgstr "Výsledek se nepodařilo zveřejnit."
 
@@ -13098,11 +13098,11 @@ msgstr "Změny ve vašem slovníku se nepodařilo uložit."
 msgid "Could not save the local gallery or dictionary."
 msgstr "Nepodařilo se uložit místní galerii nebo slovník."
 
-#: lib/mania_pisania/client.rb:714 lib/mania_pisania/text_library_dialog.rb:50
+#: lib/mania_pisania/client.rb:811 lib/mania_pisania/text_library_dialog.rb:50
 msgid "Could not save typing progress: %{reason}"
 msgstr "Nepodařilo se uložit průběh psaní: %{reason}"
 
-#: lib/mania_pisania/client.rb:398 lib/mania_pisania/settings.rb:32
+#: lib/mania_pisania/client.rb:418 lib/mania_pisania/settings.rb:32
 msgid "Could not save typing settings."
 msgstr "Nepodařilo se uložit nastavení psaní."
 
@@ -13801,7 +13801,7 @@ msgstr "Cutthroat vyžaduje přesně tři hráče."
 msgid "Cutthroat: three players"
 msgstr "Cutthroat: tři hráči"
 
-#: games/mania_pisania.rb:73
+#: games/mania_pisania.rb:74
 msgid "Czech"
 msgstr "Čeština"
 
@@ -15624,7 +15624,7 @@ msgstr "Východ–Západ"
 msgid "East-West vulnerable"
 msgstr "Východ–Západ ve druhé hře"
 
-#: games/axel_pong.rb:56 games/billiards.rb:98 games/darts.rb:72 games/mania_pisania.rb:79 lib/mania_pisania/survival_rankings_screen.rb:16
+#: games/axel_pong.rb:56 games/billiards.rb:98 games/darts.rb:72 games/mania_pisania.rb:80 lib/mania_pisania/survival_rankings_screen.rb:16
 msgid "Easy"
 msgstr "Snadná"
 
@@ -15815,7 +15815,7 @@ msgstr ""
 msgid "End each turn by choosing one unused category. The list shows the points you would receive, including zero when the dice do not satisfy that category. Once used, a category cannot be changed or used again in that match. After everyone fills the sheet, the highest total wins, or the selected next match starts. Tied highest totals share the result."
 msgstr ""
 
-#: games/mania_pisania.rb:314
+#: games/mania_pisania.rb:315
 msgid "End match"
 msgstr "Ukončit zápas"
 
@@ -15945,7 +15945,7 @@ msgstr "Vody soupeře. %{turn}"
 msgid "Enemy waters. Choose a square and press Enter."
 msgstr "Soupeřovy vody. Vyberte pole a stiskněte Enter."
 
-#: content/languages.rb:7 games/categories.rb:208 games/categories.rb:276 games/mania_pisania.rb:73
+#: content/languages.rb:7 games/categories.rb:208 games/categories.rb:276 games/mania_pisania.rb:74
 msgid "English"
 msgstr "Angličtina"
 
@@ -16495,7 +16495,7 @@ msgstr ""
 msgid "Ernakulam Junction"
 msgstr "Železniční uzel Ernakulam"
 
-#: lib/mania_pisania/practice.rb:325
+#: lib/mania_pisania/client.rb:569 lib/mania_pisania/practice.rb:325
 msgid "Errors: %{count} of 5."
 msgstr "Chyby: %{count} z 5."
 
@@ -18024,7 +18024,7 @@ msgstr "Volné pořadí kamenů ve stojánku."
 msgid "Free shot available; M optionally moves the cue ball into baulk."
 msgstr "Volný strk. Klávesou M můžete přesunout hrací kouli do pole baulk."
 
-#: games/mania_pisania.rb:71
+#: games/mania_pisania.rb:72
 msgid "Free typing"
 msgstr "Volné psaní"
 
@@ -18793,7 +18793,7 @@ msgstr ""
 msgid "Hands or minutes between blind increases"
 msgstr "Počet rozdání nebo minut mezi zvýšeními blindů"
 
-#: games/axel_pong.rb:56 games/billiards.rb:99 games/darts.rb:72 games/mania_pisania.rb:79 lib/mania_pisania/survival_rankings_screen.rb:16
+#: games/axel_pong.rb:56 games/billiards.rb:99 games/darts.rb:72 games/mania_pisania.rb:80 lib/mania_pisania/survival_rankings_screen.rb:16
 msgid "Hard"
 msgstr "Těžká"
 
@@ -20171,7 +20171,7 @@ msgstr "Nesprávná odpověď"
 msgid "Incorrect answer."
 msgstr "Nesprávná odpověď."
 
-#: lib/mania_pisania/practice.rb:131
+#: lib/mania_pisania/client.rb:569 lib/mania_pisania/practice.rb:131
 msgid "Incorrect word."
 msgstr "Nesprávné slovo."
 
@@ -20275,7 +20275,7 @@ msgstr "Informace"
 msgid "Information and rules"
 msgstr "Informace a pravidla"
 
-#: games/mania_pisania.rb:78
+#: games/mania_pisania.rb:79
 msgid "Input method"
 msgstr "Způsob zadávání"
 
@@ -20767,11 +20767,11 @@ msgstr "Kennedyho letiště"
 msgid "Kept dice from separate rolls cannot be combined into a new scoring set. If all six dice score, you have hot dice and may roll all six again while keeping the accumulated turn points. A roll with no scoring combination is a Farkle: the entire unbanked turn score is lost and the turn ends."
 msgstr ""
 
-#: games/generated/rulebooks/backgammon.rb:18 games/generated/rulebooks/balut.rb:18 games/generated/rulebooks/french_tarot.rb:19 games/generated/rulebooks/kosciane.rb:26 games/mania_pisania.rb:78
+#: games/generated/rulebooks/backgammon.rb:18 games/generated/rulebooks/balut.rb:18 games/generated/rulebooks/french_tarot.rb:19 games/generated/rulebooks/kosciane.rb:26 games/mania_pisania.rb:79
 msgid "Keyboard"
 msgstr "Klávesnice"
 
-#: games/mania_pisania.rb:78
+#: games/mania_pisania.rb:79
 msgid "Keyboard and braille, randomly mixed"
 msgstr "Klávesnice a brajl, náhodné střídání"
 
@@ -21665,7 +21665,7 @@ msgstr "Oznámení v lobby"
 msgid "Lobby messages"
 msgstr "Zprávy v lobby"
 
-#: lib/mania_pisania/client.rb:357 lib/mania_pisania/client.rb:359
+#: lib/mania_pisania/client.rb:377 lib/mania_pisania/client.rb:379
 msgid "Local Liblouis table"
 msgstr "Místní tabulka Liblouis"
 
@@ -21756,7 +21756,7 @@ msgstr ""
 msgid "Local text"
 msgstr "Místní text"
 
-#: lib/mania_pisania/client.rb:352 lib/mania_pisania/option_fields.rb:22
+#: lib/mania_pisania/client.rb:372 lib/mania_pisania/option_fields.rb:22
 msgid "Local texts and progress"
 msgstr "Místní texty a průběh"
 
@@ -22498,7 +22498,7 @@ msgstr "Zdravotnické vybavení"
 msgid "Medieval bluff: one random card"
 msgstr "Středověký bluf: ztráta jedné náhodné karty"
 
-#: games/billiards.rb:98 games/mania_pisania.rb:79 lib/mania_pisania/survival_rankings_screen.rb:16
+#: games/billiards.rb:98 games/mania_pisania.rb:80 lib/mania_pisania/survival_rankings_screen.rb:16
 msgid "Medium"
 msgstr "Střední"
 
@@ -22534,7 +22534,7 @@ msgstr ""
 msgid "Memory Chain tests how well you can remember a growing sequence of words. With each attempt, you must reproduce all the words presented so far in the correct order."
 msgstr ""
 
-#: games/mania_pisania.rb:71
+#: games/mania_pisania.rb:72
 msgid "Memory chain"
 msgstr "Paměťový řetězec"
 
@@ -22982,7 +22982,7 @@ msgstr "Hudba a zvukové efekty jsou ve výchozím nastavení vypnuté, mají sa
 msgid "Music group"
 msgstr "Hudební skupina"
 
-#: games/krowa_support/client.rb:216 lib/mania_pisania/client.rb:367
+#: games/krowa_support/client.rb:216 lib/mania_pisania/client.rb:387
 msgid "Music volume"
 msgstr "Hlasitost hudby"
 
@@ -23255,7 +23255,7 @@ msgstr "Další stránka"
 msgid "Next point"
 msgstr "Následující bod"
 
-#: games/mania_pisania.rb:313
+#: games/mania_pisania.rb:314
 msgid "Next round"
 msgstr "Další kolo"
 
@@ -23960,7 +23960,7 @@ msgctxt "categories"
 msgid "Non-alcoholic drink"
 msgstr "Nealkoholický nápoj"
 
-#: __app.rb:3803 lib/game_option_values.rb:105 lib/game_room_screens.rb:571 lib/mania_pisania/client.rb:368
+#: __app.rb:3803 lib/game_option_values.rb:105 lib/game_room_screens.rb:571 lib/mania_pisania/client.rb:388
 msgid "None"
 msgstr "Nikdo"
 
@@ -24161,7 +24161,7 @@ msgstr ""
 msgid "Number of question rounds (8 to 32)"
 msgstr "Počet kol s otázkou (8 až 32)"
 
-#: games/blackjack.rb:41 games/blackjack_dice.rb:48 games/darts.rb:56 games/dice_poker.rb:46 games/mania_pisania.rb:80
+#: games/blackjack.rb:41 games/blackjack_dice.rb:48 games/darts.rb:56 games/dice_poker.rb:46 games/mania_pisania.rb:81
 msgid "Number of rounds"
 msgstr "Počet kol"
 
@@ -24537,7 +24537,7 @@ msgstr ""
 msgid "Only the organizer can do this."
 msgstr "Tuto akci může provést pouze pořadatel."
 
-#: lib/mania_pisania/client.rb:313
+#: lib/mania_pisania/client.rb:333
 msgid "Only the solo player can save their private typing progress."
 msgstr "Soukromý postup může uložit jen samotný hráč sólo."
 
@@ -24565,7 +24565,7 @@ msgstr ""
 msgid "Only the tricks promised beyond the first six earn contract points. If you make your contract, they are worth:"
 msgstr "Splněný závazek přináší body za slíbené zdvihy nad prvních šest:"
 
-#: __app.rb:1794 games/krowa_support/leaderboards.rb:332 games/krowa_support/leaderboards.rb:43 lib/darts/rankings/screen.rb:42 lib/game_room_screens.rb:111 lib/game_room_screens.rb:790 lib/game_statistics_screen.rb:18 lib/mania_pisania/client.rb:751 lib/mania_pisania/survival_rankings_screen.rb:31 lib/quiz_contributions/views.rb:152 lib/recordings/ui.rb:262 lib/recordings/ui.rb:46 lib/sports_rankings/screen.rb:49
+#: __app.rb:1794 games/krowa_support/leaderboards.rb:332 games/krowa_support/leaderboards.rb:43 lib/darts/rankings/screen.rb:42 lib/game_room_screens.rb:111 lib/game_room_screens.rb:790 lib/game_statistics_screen.rb:18 lib/mania_pisania/client.rb:848 lib/mania_pisania/survival_rankings_screen.rb:31 lib/quiz_contributions/views.rb:152 lib/recordings/ui.rb:262 lib/recordings/ui.rb:46 lib/sports_rankings/screen.rb:49
 msgid "Open"
 msgstr "Otevřít"
 
@@ -25207,7 +25207,7 @@ msgstr ""
 msgid "Password (optional)"
 msgstr "Heslo (nepovinné)"
 
-#: games/mania_pisania.rb:76
+#: games/mania_pisania.rb:77
 msgid "Paste a text"
 msgstr "Vložit text"
 
@@ -25379,7 +25379,7 @@ msgstr ""
 msgid "Permanent protection"
 msgstr "Trvalá ochrana"
 
-#: lib/axel_pong/client.rb:315 lib/recordings/controls.rb:33 lib/recordings/controls.rb:72
+#: games/mania_pisania.rb:353 lib/axel_pong/client.rb:315 lib/mania_pisania/client.rb:290 lib/recordings/controls.rb:33 lib/recordings/controls.rb:72
 msgid "Perspective: %{player}."
 msgstr "Pohled hráče %{player}."
 
@@ -26178,7 +26178,7 @@ msgstr "Varianta pokeru"
 msgid "Poker's timed blind increases count active play, excluding breaks between hands and manual pauses."
 msgstr "Čas pro zvyšování blindů v Pokeru zahrnuje pouze samotnou hru. Přestávky mezi rozdáními ani ruční pozastavení se nezapočítávají."
 
-#: content/languages.rb:25 games/categories.rb:207 games/categories.rb:276 games/mania_pisania.rb:73
+#: content/languages.rb:25 games/categories.rb:207 games/categories.rb:276 games/mania_pisania.rb:74
 msgid "Polish"
 msgstr "Polština"
 
@@ -26396,7 +26396,7 @@ msgstr ""
 msgid "Practice shot limit (1 to 500)"
 msgstr "Limit tréninkových strků (1 až 500)"
 
-#: games/mania_pisania.rb:25
+#: games/mania_pisania.rb:26
 msgid "Practise typing, braille and memory alone or with friends."
 msgstr "Procvičuj psaní, braille a paměť sám nebo s přáteli."
 
@@ -27090,7 +27090,7 @@ msgstr ""
 msgid "Publishing also enrolls you as a participant. You can withdraw before the tournament starts."
 msgstr "Zveřejněním turnaje se do něj také přihlásíte. Před zahájením se můžete odhlásit."
 
-#: games/krowa_support/leaderboards.rb:93 lib/mania_pisania/client.rb:461
+#: games/krowa_support/leaderboards.rb:93 lib/mania_pisania/client.rb:484
 msgid "Publishing result"
 msgstr "Zveřejňování výsledku"
 
@@ -27508,7 +27508,7 @@ msgstr ""
 msgid "Random word"
 msgstr "Náhodné slovo"
 
-#: games/mania_pisania.rb:71
+#: games/mania_pisania.rb:72
 msgid "Random words"
 msgstr "Náhodná slova"
 
@@ -28439,7 +28439,7 @@ msgstr ""
 msgid "Result details"
 msgstr "Podrobnosti výsledku"
 
-#: games/krowa_support/leaderboards.rb:100 lib/mania_pisania/client.rb:464
+#: games/krowa_support/leaderboards.rb:100 lib/mania_pisania/client.rb:487
 msgid "Result published."
 msgstr "Výsledek zveřejněn."
 
@@ -28471,7 +28471,7 @@ msgstr ""
 msgid "Resume the game"
 msgstr "Obnovit hru"
 
-#: games/mania_pisania.rb:310
+#: games/mania_pisania.rb:311
 msgid "Resume typing without saving"
 msgstr "Pokračovat v psaní bez uložení"
 
@@ -29049,7 +29049,7 @@ msgstr "Karty pro kolo %{round} rozdal %{dealer}. Součet hromádky je nula."
 msgid "Round %{round} was dealt. %{dealer} is the dealer."
 msgstr "Byly rozdány karty pro kolo %{round}. Rozdává hráč %{dealer}."
 
-#: games/mania_pisania.rb:183
+#: games/mania_pisania.rb:184
 msgid "Round %{round}."
 msgstr "Kolo %{round}."
 
@@ -29288,7 +29288,7 @@ msgstr "V Rummy se nyní po neplatné kombinaci automaticky zruší označení k
 msgid "Runs, sets and the position of a joker"
 msgstr ""
 
-#: content/languages.rb:16 games/mania_pisania.rb:73
+#: content/languages.rb:16 games/mania_pisania.rb:74
 msgid "Russian"
 msgstr "ruština"
 
@@ -29503,7 +29503,7 @@ msgstr "Sendvič"
 msgid "Sarajevo Railway Station"
 msgstr "Železniční stanice Sarajevo"
 
-#: games/krowa_support/client.rb:220 lib/audio_ball/settings.rb:24 lib/axel_pong/settings.rb:41 lib/darts/settings.rb:44 lib/game_room_screens.rb:410 lib/mania_pisania/client.rb:370 lib/quiz_contributions/controller.rb:192 lib/quiz_contributions/views.rb:173
+#: games/krowa_support/client.rb:220 lib/audio_ball/settings.rb:24 lib/axel_pong/settings.rb:41 lib/darts/settings.rb:44 lib/game_room_screens.rb:410 lib/mania_pisania/client.rb:390 lib/quiz_contributions/controller.rb:192 lib/quiz_contributions/views.rb:173
 msgid "Save"
 msgstr "Uložit"
 
@@ -29580,7 +29580,7 @@ msgstr "Uložit tuto partii a zavřít stůl pro všechny?"
 msgid "Save this question for a report"
 msgstr "Uložit otázku k nahlášení"
 
-#: lib/mania_pisania/client.rb:318
+#: lib/mania_pisania/client.rb:338
 msgid "Save this solo game on your Elten account? The text \"%{title}\" will be included in a private archive."
 msgstr "Uložit tuto hru sólo na účet Eltenu? Text „%{title}“ bude součástí soukromého archivu."
 
@@ -29855,7 +29855,7 @@ msgstr "Přidělit nula bodů"
 msgid "Score: %{own} to %{opponent}."
 msgstr "Skóre: %{own} ku %{opponent}."
 
-#: games/mania_pisania.rb:431
+#: games/mania_pisania.rb:442
 msgid "Score: %{score}; accuracy factor: %{accuracy} percent."
 msgstr "Skóre: %{score}; koeficient přesnosti: %{accuracy} procent."
 
@@ -31550,7 +31550,7 @@ msgstr ""
 msgid "Spades is played by 3 to 6 players. Individual play is the default. Four players may form two teams of two. Six players may form three teams of two or two teams of three. At 3 and 5 players the game is individual."
 msgstr ""
 
-#: games/mania_pisania.rb:73
+#: games/mania_pisania.rb:74
 msgid "Spanish"
 msgstr "Španělština"
 
@@ -31762,7 +31762,7 @@ msgstr ""
 msgid "Start tournament"
 msgstr "Zahájit turnaj"
 
-#: lib/mania_pisania/client.rb:306
+#: lib/mania_pisania/client.rb:326
 msgid "Start typing before saving the game."
 msgstr "Před uložením začni psát."
 
@@ -32170,7 +32170,7 @@ msgstr ""
 msgid "Survival confirms a word automatically after its last correct character or braille cell: no Space is needed. Finish before the music ends. Easy, medium and hard recordings initially last about 16, 10.67 and 6.64 seconds. Each correct word speeds playback up by 2.5 percent and raises its pitch. Music expiry adds an error and moves to a new word without speeding up. A wrong key adds an error but keeps the current prefix. Space is ignored. Reading, spelling and muting do not pause this musical deadline; there is no additional inactivity timer."
 msgstr ""
 
-#: games/mania_pisania.rb:79
+#: games/mania_pisania.rb:80
 msgid "Survival difficulty"
 msgstr "Obtížnost přežití"
 
@@ -32178,11 +32178,11 @@ msgstr "Obtížnost přežití"
 msgid "Survival leaderboards"
 msgstr "Žebříčky Přežití"
 
-#: games/generated/rulebooks/mania_pisania.rb:73 games/mania_pisania.rb:71
+#: games/generated/rulebooks/mania_pisania.rb:73 games/mania_pisania.rb:72
 msgid "Survival mode"
 msgstr "Režim přežití"
 
-#: lib/mania_pisania/client.rb:725
+#: lib/mania_pisania/client.rb:822
 msgid "Survival music is unavailable: %{reason}"
 msgstr "Hudba pro přežití není dostupná: %{reason}"
 
@@ -32390,7 +32390,7 @@ msgstr ""
 msgid "Table shortcuts"
 msgstr "Zkratky pro vytváření stolů"
 
-#: games/mania_pisania.rb:189
+#: games/mania_pisania.rb:190
 msgid "Table text: %{title}."
 msgstr "Text stolu: %{title}."
 
@@ -32779,11 +32779,11 @@ msgstr ""
 msgid "Texas Hold'em: two cards and a shared board"
 msgstr ""
 
-#: games/mania_pisania.rb:75
+#: games/mania_pisania.rb:76
 msgid "Text"
 msgstr "Text"
 
-#: games/mania_pisania.rb:122 games/mania_pisania.rb:132
+#: games/mania_pisania.rb:123 games/mania_pisania.rb:133
 msgid "Text: %{title}; character count: %{count}"
 msgstr "Text: %{title}; počet znaků: %{count}"
 
@@ -34001,7 +34001,7 @@ msgstr "Hostitel stolu mění slovo. Pokusy i čas závodu se počítají znovu 
 msgid "The host chooses these settings before the race:"
 msgstr ""
 
-#: games/mania_pisania.rb:187
+#: games/mania_pisania.rb:188
 msgid "The host ended the match."
 msgstr "Hostitel ukončil zápas."
 
@@ -34788,7 +34788,7 @@ msgstr "Hlášení bylo odesláno, ale jeho kopii se nepodařilo odstranit z ode
 msgid "The required baulk crossing was not completed."
 msgstr "Nebylo provedeno požadované překročení čáry baulk."
 
-#: lib/mania_pisania/client.rb:557
+#: lib/mania_pisania/client.rb:651
 msgid "The restored private typing progress is unavailable."
 msgstr "Obnovený soukromý průběh psaní není dostupný."
 
@@ -35006,7 +35006,7 @@ msgstr "Vybrané otázky nebo slovník nejsou dostupné. Vyberte nainstalovanou 
 msgid "The selected text cannot be used. Check its characters and size before choosing it again."
 msgstr "Vybraný text nelze použít. Zkontroluj jeho znaky a velikost a vyber ho znovu."
 
-#: lib/mania_pisania/client.rb:134 lib/mania_pisania/client.rb:641 lib/mania_pisania/table_preparation.rb:42
+#: lib/mania_pisania/client.rb:140 lib/mania_pisania/client.rb:735 lib/mania_pisania/table_preparation.rb:42
 msgid "The selected text is no longer available on this computer. Choose it again in the table settings before starting."
 msgstr "Vybraný text už není v tomto počítači dostupný. Před začátkem ho znovu vyber v nastavení stolu."
 
@@ -35498,7 +35498,7 @@ msgstr "Obě hodnoty rotace jsou od -100 do 100. Společně musí odpovídat bod
 msgid "The two-player variant uses two separate, face-down talons. Choose two or three cards in each talon in the table settings. With two-card talons, each player is dealt ten cards. With three-card talons, each receives nine. Three cards is the default. The auction works as described above."
 msgstr ""
 
-#: lib/mania_pisania/client.rb:327 lib/mania_pisania/practice.rb:210 lib/mania_pisania/practice.rb:224
+#: lib/mania_pisania/client.rb:347 lib/mania_pisania/practice.rb:210 lib/mania_pisania/practice.rb:224
 msgid "The typing checkpoint is too large or invalid."
 msgstr "Uložený průběh psaní je příliš velký nebo neplatný."
 
@@ -36838,7 +36838,7 @@ msgstr "Čas vypršel."
 msgid "Time is up. The table master reviews this turn."
 msgstr "Čas vypršel. Hostitel stolu hodnotí tento tah."
 
-#: games/mania_pisania.rb:77
+#: games/mania_pisania.rb:78
 msgid "Time limit"
 msgstr "Časový limit"
 
@@ -37864,7 +37864,7 @@ msgstr "Mánie psaní"
 msgid "Typing Mania helps you practise speed and accuracy. Play alone or with up to seven other people. In the default Free typing game, everyone copies the same text and competes on typing speed adjusted for errors."
 msgstr ""
 
-#: games/mania_pisania.rb:147
+#: games/mania_pisania.rb:148
 msgid "Typing Mania settings"
 msgstr "Nastavení Mánie psaní"
 
@@ -37872,7 +37872,7 @@ msgstr "Nastavení Mánie psaní"
 msgid "Typing echo controls what the game reads aloud as you type."
 msgstr ""
 
-#: lib/mania_pisania/client.rb:369
+#: lib/mania_pisania/client.rb:389
 msgid "Typing echo during the game"
 msgstr "Odezva psaní ve hře"
 
@@ -37880,19 +37880,19 @@ msgstr "Odezva psaní ve hře"
 msgid "Typing echo now works with Braille input in Typoholism. An incomplete Braille prefix no longer ends the attempt."
 msgstr "Odezva psaní v Psanománii nyní funguje i při zadávání braillem. Neúplný braillský zápis už neukončí celý pokus."
 
-#: games/mania_pisania.rb:378
+#: games/mania_pisania.rb:389
 msgid "Typing finished."
 msgstr "Psaní dokončeno."
 
-#: lib/mania_pisania/client.rb:323
+#: lib/mania_pisania/client.rb:343
 msgid "Typing has not started."
 msgstr "Psaní ještě nezačalo."
 
-#: games/mania_pisania.rb:190
+#: games/mania_pisania.rb:191
 msgid "Typing is paused while the game is being saved."
 msgstr "Psaní je během ukládání pozastaveno."
 
-#: games/mania_pisania.rb:191
+#: games/mania_pisania.rb:192
 msgid "Typing resumed."
 msgstr "Psaní pokračuje."
 
@@ -37900,11 +37900,11 @@ msgstr "Psaní pokračuje."
 msgid "Typing status"
 msgstr "Stav psaní"
 
-#: games/mania_pisania.rb:70
+#: games/mania_pisania.rb:71
 msgid "Typing variant"
 msgstr "Varianta psaní"
 
-#: games/generated/rulebooks/mania_pisania.rb:9 games/mania_pisania.rb:24
+#: games/generated/rulebooks/mania_pisania.rb:9 games/mania_pisania.rb:25
 msgid "Typoholism"
 msgstr "Psanománie"
 
@@ -38132,11 +38132,11 @@ msgstr ""
 msgid "Until that first meld is accepted, you cannot draw from the discard pile, add to existing combinations, recover jokers or take and merge combinations. Once you have opened, you may use other players' combinations as well as your own. This permission resets with the next round."
 msgstr ""
 
-#: games/mania_pisania.rb:80
+#: games/mania_pisania.rb:81
 msgid "Until the host ends the match"
 msgstr "Dokud hostitel neukončí zápas"
 
-#: games/mania_pisania.rb:77
+#: games/mania_pisania.rb:78
 msgid "Until the text ends"
 msgstr "Do konce textu"
 
@@ -38270,7 +38270,7 @@ msgstr ""
 msgid "Use Ctrl+Comma and Ctrl+Period for the previous and next entry in the selected history category; Ctrl+Shift+Comma and Ctrl+Shift+Period change the category. Ctrl+Home and Ctrl+End read its first and last entry. These shortcuts leave normal editing intact in chat. New history entries preserve your reading position and selection."
 msgstr "Ctrl+čárka a Ctrl+tečka přečtou předchozí a následující záznam ve vybrané kategorii historie; Ctrl+Shift+čárka a Ctrl+Shift+tečka mění kategorii. Ctrl+Home a Ctrl+End přečtou její první a poslední záznam. Tyto zkratky nenarušují běžné úpravy textu v chatu. Nové záznamy historie zachovávají pozici čtení i výběr."
 
-#: lib/mania_pisania/client.rb:368
+#: lib/mania_pisania/client.rb:388
 msgid "Use Elten setting"
 msgstr "Použít nastavení Eltenu"
 
@@ -38782,7 +38782,7 @@ msgstr "Počkejte na svůj tah."
 msgid "Wait until the auction ends before saving the game."
 msgstr "Před uložením partie počkejte na konec dražby."
 
-#: games/base.rb:106 games/mania_pisania.rb:62
+#: games/base.rb:106 games/mania_pisania.rb:63
 msgid "Wait until the current game has finished before changing its controller."
 msgstr "Před změnou správce počkejte na dokončení aktuální hry."
 
@@ -38844,7 +38844,7 @@ msgstr "Čekání na souhlas všech účastníků zápasu"
 msgid "Waiting for all players to accept."
 msgstr "Čekání na souhlas všech hráčů."
 
-#: games/mania_pisania.rb:320
+#: games/mania_pisania.rb:321
 msgid "Waiting for all players to confirm their progress for the save."
 msgstr "Čekání na potvrzení postupu všech hráčů k uložení."
 
@@ -38939,7 +38939,7 @@ msgstr "Čeká se na dokončení dobírání."
 msgid "Waiting for the game to start"
 msgstr "Čekání na zahájení hry"
 
-#: games/mania_pisania.rb:318
+#: games/mania_pisania.rb:319
 msgid "Waiting for the host to share the table text."
 msgstr "Čekání, až hostitel nasdílí text stolu."
 
@@ -38979,7 +38979,7 @@ msgstr "Čekání na druhého hráče"
 msgid "Waiting for the other players"
 msgstr "Čekání na ostatní hráče"
 
-#: games/mania_pisania.rb:324
+#: games/mania_pisania.rb:325
 msgid "Waiting for the other players or the next round."
 msgstr "Čeká se na ostatní hráče nebo další kolo."
 
@@ -39813,7 +39813,7 @@ msgstr "Slovní herní deska"
 msgid "Word definition"
 msgstr "Definice slova"
 
-#: games/mania_pisania.rb:72
+#: games/mania_pisania.rb:73
 msgid "Word language"
 msgstr "Jazyk slov"
 
@@ -39845,14 +39845,14 @@ msgstr "Slovo: %{word}."
 msgid "Wording or spelling"
 msgstr "Formulace nebo pravopis"
 
-#: lib/mania_pisania/client.rb:368
+#: lib/mania_pisania/client.rb:388
 msgid "Words"
 msgstr "Slova"
 
 msgid "Words for the drawn letter"
 msgstr ""
 
-#: lib/mania_pisania/client.rb:285
+#: lib/mania_pisania/client.rb:305
 msgid "Words: %{words}. Errors: %{errors}. WPM: %{wpm}."
 msgstr "Slova: %{words}. Chyby: %{errors}. Slov za minutu: %{wpm}."
 
@@ -39876,7 +39876,7 @@ msgstr ""
 msgid "Would you like to download the optional game soundtracks (about 84 MB)?"
 msgstr "Chcete stáhnout volitelnou hudbu do her (asi 84 MB)?"
 
-#: games/mania_pisania.rb:76
+#: games/mania_pisania.rb:77
 msgid "Write your own text (solo only)"
 msgstr "Psát vlastní text (pouze samostatně)"
 
@@ -39890,7 +39890,7 @@ msgstr "Psaní svisle."
 msgid "Writing without a source text is available only in solo Free typing. Finish typing ends an unlimited session. Word variants offer a fixed number of rounds or a match the host ends between rounds. Joining, invitations, observers, chat and history use the shared PowerGames table."
 msgstr ""
 
-#: games/mania_pisania.rb:152
+#: games/mania_pisania.rb:153
 msgid "Writing without a source text is available only when playing alone. Choose a shared text for multiplayer."
 msgstr "Psaní bez předlohy je dostupné pouze sólo. Pro více hráčů vyber sdílený text."
 
@@ -40824,7 +40824,7 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-#: lib/mania_pisania/client.rb:451
+#: lib/mania_pisania/client.rb:474
 msgid "You typed %{count} correct word. Publish your new Survival record?"
 msgid_plural "You typed %{count} correct words. Publish your new Survival record?"
 msgstr[0] "Tvůj nový rekord v Přežití je %{count} správně napsané slovo. Chceš ho zveřejnit v žebříčku?"
@@ -42090,7 +42090,7 @@ msgstr "okamžitě odhodit aktuální kartu"
 msgid "discard the selected card"
 msgstr "odhodit vybranou kartu"
 
-#: games/base.rb:348 games/categories.rb:440 games/mania_pisania.rb:384 games/quiz_party.rb:301
+#: games/base.rb:348 games/categories.rb:440 games/mania_pisania.rb:395 games/quiz_party.rb:301
 msgid "disconnected"
 msgstr "odpojen"
 
@@ -42240,7 +42240,7 @@ msgstr "dokončit označování této koule"
 msgid "finished"
 msgstr "dokončeno"
 
-#: games/mania_pisania.rb:388
+#: games/mania_pisania.rb:399
 msgid "finished typing"
 msgstr "dokončil psaní"
 
@@ -42805,7 +42805,7 @@ msgstr "vynechat tah"
 msgid "passed"
 msgstr "pas"
 
-#: games/mania_pisania.rb:390
+#: games/mania_pisania.rb:401
 msgid "paused for saving"
 msgstr "psaní pozastaveno kvůli uložení"
 
@@ -42916,7 +42916,7 @@ msgstr "předchozí hratelný kámen"
 msgid "profit %{amount}"
 msgstr "zisk: %{amount}"
 
-#: games/mania_pisania.rb:390
+#: games/mania_pisania.rb:401
 msgid "progress confirmed"
 msgstr "postup potvrzen"
 
@@ -43153,7 +43153,7 @@ msgstr "přečíst souřadnice aktuálního kamene"
 msgid "read the current total"
 msgstr "přečíst aktuální součet"
 
-#: games/mania_pisania.rb:353
+#: games/mania_pisania.rb:350 games/mania_pisania.rb:364
 msgid "read the current word"
 msgstr "přečíst aktuální slovo"
 
@@ -43265,11 +43265,11 @@ msgstr "přečíst zbývající statistiky"
 msgid "read the remaining time"
 msgstr "přečíst zbývající čas"
 
-#: games/mania_pisania.rb:360
+#: games/mania_pisania.rb:371
 msgid "read the rest of the sentence"
 msgstr "přečíst zbytek věty"
 
-#: games/mania_pisania.rb:357
+#: games/mania_pisania.rb:368
 msgid "read the rest of the word"
 msgstr "přečíst zbytek slova"
 
@@ -43345,7 +43345,7 @@ msgstr "přečíst otočenou kartu"
 msgid "read trumps and the suit led"
 msgstr "přečíst trumfy a vynesenou barvu"
 
-#: games/mania_pisania.rb:348
+#: games/mania_pisania.rb:359
 msgid "read typing progress"
 msgstr "přečíst průběh psaní"
 
@@ -43713,7 +43713,7 @@ msgstr "mezera"
 msgid "spades"
 msgstr "piky"
 
-#: games/mania_pisania.rb:352
+#: games/mania_pisania.rb:363
 msgid "spell the current word"
 msgstr "hláskovat aktuální slovo"
 
@@ -43914,7 +43914,7 @@ msgstr "dva řádky"
 msgid "two pairs"
 msgstr "dva páry"
 
-#: games/mania_pisania.rb:392
+#: games/mania_pisania.rb:403
 msgid "typing"
 msgstr "psaní"
 

@@ -6,6 +6,7 @@ require_relative '../lib/mania_pisania/text_library'
 require_relative '../lib/mania_pisania/shared_text'
 require_relative '../lib/mania_pisania/text_selection'
 require_relative '../lib/mania_pisania/scoring'
+require_relative '../lib/mania_pisania/spectator_feedback'
 require_relative 'mania_pisania_support/saving'
 require_relative '../lib/mania_pisania/rules'
 
@@ -343,7 +344,17 @@ module GameRoomGames
 
     def custom_game_shortcuts(replay, viewer)
       state = replay.state
-      return [] if state[:saving] || state[:phase] != :active || !replay.players.any? { |name| same_user?(name, viewer) }
+      return [] if state[:saving] || state[:phase] != :active
+      unless replay.players.any? { |name| same_user?(name, viewer) }
+        return [] unless GameRoomTyping::SpectatorFeedback.available?(replay)
+        shortcuts = [surface_shortcut(key: 'o', modifiers: [:control], label: _('read the current word'), command: 'typing_observe_repeat')]
+        replay.players.each_with_index do |player, index|
+          seat = index + 1
+          label = _('Perspective: %{player}.') % {player: participant_name(player)}
+          shortcuts << surface_shortcut(key: seat.to_s, label: label, command: "typing_watch_#{seat}")
+        end
+        return shortcuts
+      end
       options = state[:options]
       progress = surface_shortcut(key: 's', modifiers: [:alt], label: _('read typing progress'), command: 'typing_status')
       return [progress] if state[:results].keys.any? { |name| same_user?(name, viewer) }

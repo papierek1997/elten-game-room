@@ -86,6 +86,9 @@
           "pl": "W trakcie gry możesz korzystać z odczytywania słów (ctrl+o) oraz ich literowania (ctrl+l), a także innych skrótów do powtarzania fragmentów tekstu. Zajrzyj na listę skrótów, aby zapoznać się ze wszystkimi możliwościami."
         },
         {
+          "pl": "Podczas obserwacji słyszysz słowa do wpisania, pisanie i błędy wybranego gracza zgodnie z własnymi ustawieniami Manii pisania. Klawisze 1–8 wybierają gracza według kolejności miejsc, a Ctrl+O powtarza bieżące słowo. Samodzielne pisanie i ćwiczenia z własnym tekstem pozostają prywatne."
+        },
+        {
           "pl": "Podczas przepisywania tekstów nie musisz odtwarzać wielkości liter ani wszystkich ozdobnych znaków typograficznych. Gra akceptuje ich prostsze odpowiedniki dostępne na klawiaturze. Dotyczy to wszystkich odmian cudzysłowów, spacji, myślników oraz wielokropka.\nJeśli w tekście występują liczby, gra poinformuje Cię, że należy wpisać je cyframi."
         },
         {
@@ -315,7 +318,7 @@
           "pl": "Możesz pozostawić zachowanie zgodne z ustawieniami Eltena albo osobno wybrać odczytywanie znaków, słów, znaków i słów lub całkowicie wyłączyć echo."
         },
         {
-          "pl": "Zmiany te dotyczą wyłącznie pola pisania podczas rozgrywki.\nKolejna rzecz do ustawienia to sposób, w jaki gra będzie informować Cię o popełnionych błędach."
+          "pl": "Echo działa podczas gry i obserwacji.\nKolejna opcja pozwala wybrać sposób sygnalizowania błędów."
         },
         {
           "pl": "Powiadomienia głosowe i dźwiękowe są niezależne. Możesz korzystać z obu metod jednocześnie, wybrać tylko jedną albo całkowicie wyłączyć powiadomienia.\nOstatnia opcja to suwak głośności muzyki regulowany od 0 do 100 procent."
@@ -433,6 +436,30 @@
         },
         {
           "pl": "- Ctrl+Shift+;: Odczytaj resztę zdania (Swobodne pisanie)."
+        },
+        {
+          "pl": "- 1: Podczas obserwacji wybierz gracza z miejsca 1."
+        },
+        {
+          "pl": "- 2: Podczas obserwacji wybierz gracza z miejsca 2."
+        },
+        {
+          "pl": "- 3: Podczas obserwacji wybierz gracza z miejsca 3."
+        },
+        {
+          "pl": "- 4: Podczas obserwacji wybierz gracza z miejsca 4."
+        },
+        {
+          "pl": "- 5: Podczas obserwacji wybierz gracza z miejsca 5."
+        },
+        {
+          "pl": "- 6: Podczas obserwacji wybierz gracza z miejsca 6."
+        },
+        {
+          "pl": "- 7: Podczas obserwacji wybierz gracza z miejsca 7."
+        },
+        {
+          "pl": "- 8: Podczas obserwacji wybierz gracza z miejsca 8."
         },
         {
           "pl": "- Alt+S: Odczytaj postęp."

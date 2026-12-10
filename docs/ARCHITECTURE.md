@@ -39,6 +39,12 @@ The practice buffer retains raw braille cells for validation; the editing field
 receives their back-translation so native focus and navigation can read the
 entered prefix. Presentation never replaces the engine's raw input.
 
+For live observation, Typoholism batches prompts, translated keystrokes and
+audio cues on its own private Communications event lane. Authenticated room
+observers select a human seat and use their local speech and sound settings.
+Late observers receive the current prompt. The lane closes on a save or a
+control change and excludes private solo writing and personal solo texts.
+
 Survival leaderboards use two Elten application tables, one for private account
 records and one for scores published with consent. The foreground completion
 hook submits the highest count of correct words from a completed round to the

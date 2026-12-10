@@ -86,6 +86,9 @@
           "es": "Durante la partida puedes hacer que el juego lea las palabras (Ctrl+O) o las deletree (Ctrl+L), además de usar otros atajos para repetir fragmentos del texto. Consulta la lista de atajos para conocer todas las opciones."
         },
         {
+          "es": "Al observar una partida, oyes las indicaciones, lo que teclea y los errores de la persona seleccionada según tus propios ajustes de Teclamanía. Usa las teclas del 1 al 8 para elegir a una persona según su posición en la mesa. Ctrl+O repite la indicación actual. La escritura libre y la práctica en solitario con un texto propio se mantienen privadas."
+        },
+        {
           "es": "Al transcribir textos no tienes que respetar las mayúsculas y minúsculas ni reproducir todos los signos tipográficos especiales. El juego admite equivalentes más sencillos que puedes escribir con el teclado. Esto se aplica a los distintos tipos de comillas, espacios, guiones y puntos suspensivos.\nSi el texto contiene números, el juego te indicará que debes introducirlos con cifras."
         },
         {
@@ -315,7 +318,7 @@
           "es": "Puedes utilizar la configuración de Elten o elegir que se lean los caracteres, las palabras, ambos o desactivar el eco por completo."
         },
         {
-          "es": "Estos cambios solo afectan al campo de escritura durante la partida.\nOtro ajuste permite decidir cómo te informa el juego de los errores."
+          "es": "El eco se aplica al jugar y al observar una partida.\nOtro ajuste permite decidir cómo te informa el juego de los errores."
         },
         {
           "es": "Los avisos hablados y los sonidos son independientes. Puedes activar ambos, usar solo uno o desactivar todas las notificaciones.\nLa última opción es un control deslizante para ajustar el volumen de la música entre el 0 y el 100 por ciento."
@@ -433,6 +436,30 @@
         },
         {
           "es": "- Ctrl+Shift+;: Leer el resto de la frase (Escritura libre)."
+        },
+        {
+          "es": "- 1: Al observar, escucha a la persona del asiento 1."
+        },
+        {
+          "es": "- 2: Al observar, escucha a la persona del asiento 2."
+        },
+        {
+          "es": "- 3: Al observar, escucha a la persona del asiento 3."
+        },
+        {
+          "es": "- 4: Al observar, escucha a la persona del asiento 4."
+        },
+        {
+          "es": "- 5: Al observar, escucha a la persona del asiento 5."
+        },
+        {
+          "es": "- 6: Al observar, escucha a la persona del asiento 6."
+        },
+        {
+          "es": "- 7: Al observar, escucha a la persona del asiento 7."
+        },
+        {
+          "es": "- 8: Al observar, escucha a la persona del asiento 8."
         },
         {
           "es": "- Alt+S: Leer el progreso."
