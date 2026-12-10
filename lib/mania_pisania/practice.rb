@@ -169,9 +169,9 @@ module GameRoomTyping
       end
     end
 
-    def spell
+    def spell(assisted: true)
       return nil unless help_word
-      @spelling_help = true if memory?
+      @spelling_help = true if memory? && assisted
       @prompt.spelling(help_word)
     end
 
@@ -181,8 +181,8 @@ module GameRoomTyping
       input_announcement + @prompt.announcement(help_word)
     end
 
-    def remaining_sentence
-      @engine.remaining_sentence if free? && !@own_text && !finished?
+    def remaining_sentence(byte_limit: nil)
+      @engine.remaining_sentence(byte_limit: byte_limit) if free? && !@own_text && !finished?
     end
 
     def remaining_word

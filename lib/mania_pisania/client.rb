@@ -10,6 +10,7 @@ require_relative 'text_library_dialog'
 require_relative 'survival_music'
 require_relative 'survival_rankings'
 require_relative 'shared_text'
+require_relative 'spectator_feedback'
 require_relative '../game_sounds'
 require_relative '../game_room_ui'
 require_relative '../hidden_submissions'
@@ -22,7 +23,7 @@ module GameRoomTyping
     using GameRoomLocalization::Translations
 
     def initialize(program, game, clock: -> { Process.clock_gettime(Process::CLOCK_MONOTONIC) }, checkpoint_vault: nil,
-      progress_factory: nil, transport: nil, server_tables: nil, ranking_store: nil, **_services)
+      progress_factory: nil, transport: nil, server_tables: nil, ranking_store: nil, spectator_channel_factory: nil, **_services)
       @program, @game, @clock = program, game, clock
       @transport = transport
       @server_tables, @ranking_store = server_tables, ranking_store
@@ -31,6 +32,7 @@ module GameRoomTyping
       @library = TextLibrary.new(program)
       @settings = Settings.new(program)
       @feedback = ErrorFeedback.new(program, @settings, speech: ->(text) { announce(text, stop: !@input_echo) })
+      @spectator_channel_factory = spectator_channel_factory
       @round = nil
       @checkpoint_vault = checkpoint_vault
     end
@@ -41,6 +43,8 @@ module GameRoomTyping
       @viewer = viewer
       @session_id = session_id
       @table_id = table_id
+      @spectator = SpectatorFeedback.new(program: @program, table_id: table_id, session_id: session_id,
+        owner: owner, viewer: viewer, members: members, clock: @clock, channel_factory: @spectator_channel_factory)
     end
 
     def start
@@ -52,6 +56,7 @@ module GameRoomTyping
     def background_progress?; true; end
     def update_table_control(session)
       @restored_through = session['__event_id_base'].to_i
+      @spectator&.update_control(session)
     end
     def refresh_due?; @ranking_waiting == true && !covered?; end
     def action(_selection, _replay, _viewer); false; end
@@ -98,6 +103,7 @@ module GameRoomTyping
     def before_wait(replay, viewer)
       @viewer ||= viewer
       @replay = replay
+      @spectator&.update(replay)
       saving = replay.state[:saving]
       if saving && archived_event?(saving[:event_id]) && @viewer.to_s.casecmp?(replay.state[:owner].to_s) && !@restore_resume_requested
         @restore_resume_requested = true
@@ -234,6 +240,9 @@ module GameRoomTyping
 
     def frame(background: false)
       return if @presenting || @closed
+      @background_frame = background
+      @spectator&.tick { |kind, value| present_spectator_feedback(kind, value) }
+      update_spectator_music
       if @shared_limits_retry_at && @clock.call >= @shared_limits_retry_at && shared_text_pending?(@replay)
         prepare_shared_text(@replay)
       end
@@ -245,7 +254,6 @@ module GameRoomTyping
         alert(message)
       end
       return unless @practice
-      @background_frame = background
       complete_prompt unless speech_pending?
       @practice.tick
       present(background: background)
@@ -275,6 +283,21 @@ module GameRoomTyping
     end
 
     def command(command)
+      if (seat = /\Atyping_watch_([1-8])\z/.match(command))
+        player = @spectator&.observe_player(seat[1].to_i - 1)
+        if player
+          @spectator_music&.stop
+          announce(_('Perspective: %{player}.') % {player: GameRoomContent.utf8(player)})
+          repeat_observed_prompt(stop: false)
+          soundtrack = @spectator.current_music
+          start_spectator_music(*soundtrack) if soundtrack
+        end
+        return
+      end
+      if @spectator&.observing?
+        return repeat_observed_prompt if command == 'typing_repeat'
+        return @spectator.request_help(command)
+      end
       return unless @practice && !@practice.paused?
       case command
       when 'typing_spell' then present_help { @practice.spell }
@@ -282,8 +305,7 @@ module GameRoomTyping
       when 'typing_word_rest' then present_help { @practice.remaining_word }
       when 'typing_sentence' then present_help { @practice.remaining_sentence }
       when 'typing_status'
-        speak(_('Words: %{words}. Errors: %{errors}. WPM: %{wpm}.') % {
-          words: @practice.engine.correct_words, errors: @practice.errors, wpm: @practice.engine.wpm})
+        speak(typing_progress_text)
       when 'typing_finish'
         @practice.finish
         save_progress
@@ -409,6 +431,9 @@ module GameRoomTyping
       @closed = true
       @progress&.close
       @progress = nil
+      @spectator&.close
+      @spectator_music&.close
+      @spectator_music = nil
       detach_view
       @music&.close
       @music = nil
@@ -487,22 +512,112 @@ module GameRoomTyping
 
     def echo_input(character)
       mode = @settings.typing_echo
+      text = echo_text_for(character, mode)
+      if @spectator&.publishing?
+        word = character == ' '
+        same_echo = mode == 'characters_and_words' || mode == (word ? 'words' : 'characters')
+        combined = same_echo ? text : echo_text_for(character, 'characters_and_words')
+        @spectator.record(word ? 'word' : 'character', combined) unless combined.to_s.empty?
+        if !word && @practice.braille?
+          dots = mode == 'words' ? text : spectator_dots(character)
+          @spectator.record('dots', dots) unless dots.to_s.empty?
+        end
+      end
+      return false if text.to_s.empty?
+      # Speak now, before input can generate a new word prompt. Queue behind
+      # an outstanding prompt, without blocking typing or the active UI clock.
+      announce(GameRoomContent.utf8(text), stop: !prompt_speech_pending?)
+    end
+
+    def echo_text_for(character, mode)
       text = if character == ' '
         @practice.buffer if %w[words characters_and_words].include?(mode)
       elsif %w[characters characters_and_words].include?(mode)
         character == "\b" ? (@practice.buffer[-1] if @practice.free?) : character
       end
-      text = if text.to_s.empty?
+      if text.to_s.empty?
         # A rejected cell never enters the word stream's buffer. Even word-only
         # echo must identify its points at the failed key, before it is lost.
         @practice.undefined_braille_echo(character) if mode == 'words'
       else
         @practice.echo_text(text, character: character)
       end
-      return false if text.to_s.empty?
-      # Speak now, before input can generate a new word prompt. Queue behind
-      # an outstanding prompt, without blocking typing or the active UI clock.
-      announce(GameRoomContent.utf8(text), stop: !prompt_speech_pending?)
+    end
+
+    def spectator_dots(character)
+      @practice.undefined_braille_echo(character)
+    rescue BrailleUnavailable
+      nil
+    end
+
+    def repeat_observed_prompt(stop: true)
+      text = @spectator&.current_prompt
+      announce(text, stop: stop) if text
+    end
+
+    def typing_progress_text
+      _('Words: %{words}. Errors: %{errors}. WPM: %{wpm}.') % {
+        words: @practice.engine.correct_words, errors: @practice.errors, wpm: @practice.engine.wpm}
+    end
+
+    def answer_spectator_help(recipient, id, command)
+      return if !@practice || @practice.paused? || @round != @replay.state[:round]
+      text = case command
+      when 'typing_spell' then @practice.spell(assisted: false)
+      when 'typing_word_rest' then @practice.remaining_word
+      when 'typing_sentence' then @practice.remaining_sentence(byte_limit: SpectatorFeedback::HELP_TEXT_BYTES)
+      when 'typing_status' then typing_progress_text
+      end
+      @spectator.reply_help(recipient, id, text)
+    rescue BrailleUnavailable, Fiddle::DLError
+      # Spectator help must not interrupt the player's round.
+      nil
+    end
+
+    def present_spectator_feedback(kind, value)
+      case kind
+      when 'prompt'
+        @spectator_music&.stop
+        announce(value, stop: false)
+      when 'character'
+        announce(value, stop: false) if %w[characters characters_and_words].include?(@settings.typing_echo)
+      when 'word'
+        announce(value, stop: false) if %w[words characters_and_words].include?(@settings.typing_echo)
+      when 'dots'
+        announce(value, stop: false) if @settings.typing_echo == 'words'
+      when 'error'
+        free = @replay.state[:options]['variant'] == 'free'
+        message = free ? _('Incorrect word.') : _('Errors: %{count} of 5.') % {count: value}
+        @spectator_errors ||= ErrorFeedback.new(@program, @settings, speech: ->(text) { announce(text, stop: false) })
+        @spectator_errors.present(message, count: value, free: free)
+      when 'finish'
+        @spectator_music&.stop
+        GameRoomSounds.play(@program, 'typing_endgame')
+      when 'music'
+        start_spectator_music(*value)
+      when 'question'
+        answer_spectator_help(*value)
+      when 'help'
+        announce(value)
+      end
+    end
+
+    def start_spectator_music(rate, position)
+      state = @replay.state
+      return if state[:options]['variant'] != 'survival' || @spectator_music_failed == state[:round]
+      @spectator_music ||= SurvivalMusic.new(@program, difficulty: state[:options]['difficulty'], settings: @settings)
+      @spectator_music.start(rate: rate, position: position) if position < @spectator_music.duration
+    rescue IOError => error
+      @spectator_music&.close
+      @spectator_music = nil
+      @spectator_music_failed = state[:round]
+      Log.warning("Typoholism spectator music: #{error.message}") if defined?(Log)
+    end
+
+    def update_spectator_music
+      return unless @spectator_music
+      @spectator_music.stop unless @spectator.listening?
+      @spectator_music.update_volume
     end
 
     def prompt_speech_pending?
@@ -518,7 +633,11 @@ module GameRoomTyping
     def complete_prompt
       pending, @pending_prompt = @pending_prompt, nil
       return unless pending && pending[:practice].equal?(@practice) && !@practice.paused? && !@practice.finished?
-      @music&.start(rate: @practice.engine.playback_rate, position: @practice.engine.playback_position)
+      if @music
+        rate, position = @practice.engine.playback_rate, @practice.engine.playback_position
+        @music.start(rate: rate, position: position)
+        @spectator&.record('music', [rate, position])
+      end
       @practice.prompt_finished
     end
 
@@ -662,6 +781,7 @@ module GameRoomTyping
       error_spoken = false
       notices.each do |kind, text, count|
         if kind == :error
+          @spectator&.record('error', count)
           @feedback.present(GameRoomContent.utf8(text), count: count, free: @practice.free?)
           error_spoken = @settings['error_speech']
         else
@@ -671,6 +791,7 @@ module GameRoomTyping
           error_spoken = false
         end
         if kind == :prompt
+          @spectator&.record('prompt', text)
           # Observe speech completion on the existing active-UI clock. Never
           # enter speech_wait from a timer/background bridge or per-word input.
           @pending_prompt = {practice: @practice, deadline: @clock.call + 30.0}
@@ -681,6 +802,7 @@ module GameRoomTyping
       @music&.update_volume
       if @practice.finished? && !@completed_practice.equal?(@practice)
         @completed_practice = @practice
+        @spectator&.record('finish')
         @music&.close
         @music = nil
         GameRoomSounds.play(@program, 'typing_endgame')

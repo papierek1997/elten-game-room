@@ -6,6 +6,7 @@ require_relative '../lib/mania_pisania/text_library'
 require_relative '../lib/mania_pisania/shared_text'
 require_relative '../lib/mania_pisania/text_selection'
 require_relative '../lib/mania_pisania/scoring'
+require_relative '../lib/mania_pisania/spectator_feedback'
 require_relative 'mania_pisania_support/saving'
 require_relative '../lib/mania_pisania/rules'
 
@@ -204,7 +205,7 @@ module GameRoomGames
       end
       result = Replay.new(board: nil, players: players, current_player: nil, state: state,
         accepted_events: accepted, history: history, winner: state[:winner], draw: state[:draw])
-      result.round_timing = round_timing
+      result.round_timing, result.table_public = round_timing, session['__table_public'] == true
       result
     end
 
@@ -303,7 +304,8 @@ module GameRoomGames
 
     def surface_spec(replay, viewer)
       state = replay.state
-      playing = state[:phase] == :active && !state[:saving] && replay.players.any? { |name| same_user?(name, viewer) } &&
+      seated = replay.players.any? { |name| same_user?(name, viewer) }
+      playing = state[:phase] == :active && !state[:saving] && seated &&
         state[:results].keys.none? { |name| same_user?(name, viewer) }
       commands = []
       if state[:saving] && same_user?(viewer, state[:owner])
@@ -335,7 +337,8 @@ module GameRoomGames
         end
         status = [status, *players].compact.join("\n")
       end
-      GameSurfaces::TypingSpec.new(round: state[:round], enabled: playing, status: status, commands: commands,
+      watching = state[:phase] == :active && !state[:saving] && !seated && GameRoomTyping::SpectatorFeedback.available?(replay)
+      GameSurfaces::TypingSpec.new(round: state[:round], enabled: playing, watching: watching, status: status, commands: commands,
         remaining_sentence: sentence_help?(state[:options]), remaining_word: remaining_word_help?(state[:options]),
         auto_commit: state[:options] && state[:options]['variant'] == 'survival',
         own_text: state[:phase] != :setup && replay.players.length == 1 && same_user?(viewer, replay.players.first) && free_writing?(state[:options]))
@@ -343,7 +346,10 @@ module GameRoomGames
 
     def custom_game_shortcuts(replay, viewer)
       state = replay.state
-      return [] if state[:saving] || state[:phase] != :active || !replay.players.any? { |name| same_user?(name, viewer) }
+      return [] if state[:saving] || state[:phase] != :active
+      watching = replay.players.none? { |name| same_user?(name, viewer) }
+      return [] if watching && !GameRoomTyping::SpectatorFeedback.available?(replay)
+
       options = state[:options]
       progress = surface_shortcut(key: 's', modifiers: [:alt], label: _('read typing progress'), command: 'typing_status')
       return [progress] if state[:results].keys.any? { |name| same_user?(name, viewer) }
@@ -358,6 +364,13 @@ module GameRoomGames
       end
       if sentence_help?(options)
         shortcuts << surface_shortcut(key: 'semicolon', modifiers: [:control, :shift], label: _('read the rest of the sentence'), command: 'typing_sentence')
+      end
+      if watching
+        replay.players.each_with_index do |player, index|
+          seat = index + 1
+          label = _('Perspective: %{player}.') % {player: participant_name(player)}
+          shortcuts << surface_shortcut(key: seat.to_s, label: label, command: "typing_watch_#{seat}")
+        end
       end
       shortcuts
     end

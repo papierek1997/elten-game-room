@@ -86,6 +86,9 @@
           "cs": "Během hry si můžeš nechat slova přečíst (Ctrl+O) nebo vyhláskovat (Ctrl+L) a dalšími zkratkami opakovat části textu. Všechny dostupné možnosti najdeš v seznamu klávesových zkratek."
         },
         {
+          "cs": "Při sledování slyšíš zadání, psaní a chyby vybraného hráče podle svého nastavení Psanománie. Klávesy 1–8 vybírají hráče podle pořadí míst. Podle režimu můžeš stejnými zkratkami jako hráč zopakovat nebo vyhláskovat aktuální slovo, přečíst zbytek slova či věty a zjistit průběh. U veřejného stolu můžeš sledovat i hru jednoho hráče s vloženým textem."
+        },
+        {
           "cs": "Při přepisování nemusíš dodržovat velikost písmen ani přesně zadávat všechny ozdobné typografické znaky. Hra přijímá jejich jednodušší klávesnicové varianty. Platí to pro různé druhy uvozovek, mezer, pomlček i výpustku.\nPokud jsou v textu čísla, hra tě upozorní, že je máš napsat číslicemi."
         },
         {
@@ -315,7 +318,7 @@
           "cs": "Můžeš ponechat nastavení Eltenu, zvolit předčítání znaků, slov, znaků i slov nebo odezvu úplně vypnout."
         },
         {
-          "cs": "Tyto změny se vztahují pouze na pole pro psaní během hry.\nDalší nastavení určuje, jak tě hra upozorní na chyby."
+          "cs": "Odezva funguje při hraní i při sledování.\nDalší nastavení určuje, jak tě hra upozorní na chyby."
         },
         {
           "cs": "Hlasová a zvuková upozornění jsou nezávislá. Můžeš zapnout obě, vybrat jen jednu možnost nebo upozornění zcela vypnout.\nPoslední možností je posuvník hlasitosti hudby v rozsahu od 0 do 100 procent."
@@ -433,6 +436,30 @@
         },
         {
           "cs": "- Ctrl+Shift+;: Přečíst zbytek věty (volné psaní)."
+        },
+        {
+          "cs": "- 1: Při sledování poslouchej hráče na místě 1."
+        },
+        {
+          "cs": "- 2: Při sledování poslouchej hráče na místě 2."
+        },
+        {
+          "cs": "- 3: Při sledování poslouchej hráče na místě 3."
+        },
+        {
+          "cs": "- 4: Při sledování poslouchej hráče na místě 4."
+        },
+        {
+          "cs": "- 5: Při sledování poslouchej hráče na místě 5."
+        },
+        {
+          "cs": "- 6: Při sledování poslouchej hráče na místě 6."
+        },
+        {
+          "cs": "- 7: Při sledování poslouchej hráče na místě 7."
+        },
+        {
+          "cs": "- 8: Při sledování poslouchej hráče na místě 8."
         },
         {
           "cs": "- Alt+S: Přečíst průběh."
