@@ -2,7 +2,7 @@ require 'thread'
 require_relative 'game_room_preferences'
 
 # One application-owned writer, shared by the widget and every game form.
-# Only the five volume keys are optimistic; privacy and other settings still
+# Only the volume keys are optimistic; privacy and other settings still
 # enter the cache only after a successful, atomic host update_json.
 class GameRoomVolumeSettings
   QUIET_PERIOD = 0.15

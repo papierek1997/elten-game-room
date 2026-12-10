@@ -27,7 +27,8 @@ module GameRoomUI
   VOLUME_LABELS = {
     "all" => "All Power Games sounds", "game" => "Game sounds",
     "room" => "Sounds when someone enters or leaves a room",
-    "chat" => "Chat sounds", "notifications" => "Invitation and Power Games notification sounds"
+    "chat" => "Chat sounds", "music" => "All game background music",
+    "notifications" => "Invitation and Power Games notification sounds"
   }.freeze
   GLOBAL_TIPS = [
     "F2: lower the selected Power Games sound volume.",
@@ -38,8 +39,63 @@ module GameRoomUI
     "Ctrl+F4: read HTTP ping and available Communications relay or P2P ping."
   ].freeze
   HotkeyAction = Struct.new(:callback) do
+    def action; :game_room_hotkey; end
+
     def call
       callback.call
+    end
+  end
+  # ELTEN QuickActions adds 12 for Ctrl and negates keys with Shift.
+  DIRECT_VOLUME_KEYS = {
+    17 => [0x74, :main_modifier, "all", 2].freeze,
+    18 => [0x75, :main_modifier, "all", 3].freeze,
+    -5 => [0x74, :shift, "music", 2].freeze,
+    -6 => [0x75, :shift, "music", 3].freeze
+  }.freeze
+  VolumeHold = Struct.new(:key, :modifier, :group, :direction, :first_level, :level)
+
+  module DirectVolumeControl
+    attr_accessor :game_room_volume_reader, :game_room_volume_writer
+
+    private
+
+    def direct_game_room_volume_action(key)
+      binding = DIRECT_VOLUME_KEYS[key]
+      return unless binding && game_room_program&.respond_to?(:adjust_game_room_volume, true)
+
+      HotkeyAction.new(lambda do
+        hold = VolumeHold.new(*binding)
+        hold.first_level = hold.level = apply_game_room_volume_step(hold, announce: true)
+        @game_room_volume_hold = hold
+      end)
+    end
+
+    def update_game_room_volume_hold
+      hold = @game_room_volume_hold
+      return unless hold
+      owner = $lastactivecontrols.to_a.reverse.find do |control|
+        control.respond_to?(:game_room_hotkeys_active?) && control.game_room_hotkeys_active?
+      end
+      unless owner.equal?(self) && $windowminimized != true
+        @game_room_volume_hold = nil
+        return
+      end
+
+      required = hold.modifier == :main_modifier ? EltenAPI::KeyboardScheme.main_modifier : hold.modifier
+      if !raw_key_held?(hold.key) || [:control, :command, :option, :shift].any? { |key| modifier_held?(key) != (key == required) }
+        @game_room_volume_hold = nil
+        if hold.level && hold.level != hold.first_level
+          game_room_program.__send__(:announce_game_room_volume, hold.group, hold.level)
+        end
+      elsif raw_key_pressed?(hold.key, repeat: true)
+        hold.level = apply_game_room_volume_step(hold, announce: false)
+      end
+    end
+
+    def apply_game_room_volume_step(hold, announce:)
+      EltenAPI::KeyboardState.clear_current_frame
+      game_room_program.__send__(:adjust_game_room_volume, hold.direction,
+        group: hold.group, reader: game_room_volume_reader, writer: game_room_volume_writer, announce: announce)
     end
   end
 
@@ -65,6 +121,11 @@ module GameRoomUI
   end
 
   module_function
+
+  def direct_volume_tips
+    [GameRoomContextHelp.shortcut_tip('Ctrl+F5 / Ctrl+F6', _("Lower or raise all Power Games sounds")),
+      GameRoomContextHelp.shortcut_tip('Shift+F5 / Shift+F6', _("Lower or raise game background music"))]
+  end
 
   # Capture the login that opened a private view. A later login using the
   # same account name is a new visit; neither checking nor closing needs I/O.
@@ -143,7 +204,8 @@ module GameRoomUI
 
   class Form < HostForm
     include PingControl
-    attr_accessor :game_room_program, :game_room_volume_reader, :game_room_volume_writer
+    include DirectVolumeControl
+    attr_accessor :game_room_program
     attr_accessor :game_room_general_help_tips, :game_room_text_help_tips
     attr_accessor :game_room_background_help_enabled
     attr_accessor :game_room_entry_boundary
@@ -243,10 +305,12 @@ module GameRoomUI
       super
     ensure
       @game_room_waiting = false
+      @game_room_volume_hold = nil
       music&.leave
     end
 
     def update
+      update_game_room_volume_hold
       @game_room_program.send(:announce_volume_save_error) if @game_room_program&.respond_to?(:announce_volume_save_error, true)
       game_room_conference_refresh&.call
       if game_room_table_controls && game_room_hotkeys_active? && @game_room_program&.respond_to?(:toggle_conference_microphone,true) &&
@@ -361,6 +425,9 @@ module GameRoomUI
       if key == 16 && @game_room_program
         return HotkeyAction.new(-> { request_game_room_ping })
       end
+      direct = direct_game_room_volume_action(key)
+      return direct if direct
+
       return nil unless [2, 3, -2, -3].include?(key) &&
         @game_room_program&.respond_to?(:adjust_game_room_volume, true)
 
@@ -385,7 +452,7 @@ module GameRoomUI
       else
         game_room_general_help_tips.to_a
       end
-      global_tips = GLOBAL_TIPS.map { |tip| _(tip) }
+      global_tips = GLOBAL_TIPS.map { |tip| _(tip) } + GameRoomUI.direct_volume_tips
       if @game_room_program&.respond_to?(:switch_to_invited_table, true)
         global_tips.unshift(GameRoomContextHelp.shortcut_tip('Ctrl+J', _("Accept invitation")))
       end

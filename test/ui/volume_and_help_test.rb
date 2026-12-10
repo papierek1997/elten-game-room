@@ -14,7 +14,8 @@ GameRoomUI::VOLUME_LABELS.each_value { |label| assert(catalog[label] && !catalog
 assert(catalog.fetch("%{group}, %{volume}%%") % { group: "Czat", volume: 40 } == "Czat, 40%", "translated percentage interpolation")
 
 legacy = GameRoomPreferences.normalize({ "game_sounds" => false, "chat_sounds" => false }, [])
-assert(legacy["sound_volumes"] == { "all" => 100, "game" => 0, "room" => 100, "chat" => 0, "notifications" => 100 }, "legacy migration")
+assert(legacy["sound_volumes"] == { "all" => 100, "game" => 0, "room" => 100, "chat" => 0, "music" => 100,
+  "notifications" => 100 }, "legacy migration")
 invalid = GameRoomPreferences.sound_volumes("sound_volumes" => { "all" => 500, "room" => -1, "game" => "bad" })
 assert(invalid["all"] == 100 && invalid["room"] == 0 && invalid["game"] == 100, "clamping/invalid input")
 
@@ -129,6 +130,17 @@ before = state["sound_volumes"]["chat"]
 EltenAPI::QuickActions.hotkey_actions(2).each(&:call)
 await_volume(app)
 assert(state["sound_volumes"]["chat"] == before - 10, "real F2 dispatch did not adjust")
+[17, 18, -5, -6].each do |key|
+  action = EltenAPI::QuickActions.hotkey_actions(key)
+  assert(action.one?, "Volume shortcut did not dispatch exactly once")
+  action.first.call
+  levels = EltenGameRoom.normalized_settings.fetch('sound_volumes')
+  assert(levels.values_at('all', 'music') == {17 => [9, 100], 18 => [10, 100], -5 => [10, 99], -6 => [10, 100]}.fetch(key),
+    "Direct shortcut changed the wrong sound group")
+end
+await_volume(app)
+assert(state["sound_volumes"].values_at('all', 'music', 'chat') == [10, 100, before - 10] &&
+  app.instance_variable_get(:@game_room_volume_group) == 3, "The direct shortcuts changed the selected group or another mix")
 bridge_count = EltenAPI::QuickActions.singleton_class.ancestors.length
 3.times { GameRoomUI.install_hotkeys }
 assert(EltenAPI::QuickActions.singleton_class.ancestors.length == bridge_count, "dispatch bridge installed repeatedly")
@@ -157,7 +169,7 @@ driver = lambda do |current|
   sound_fields = GameRoomPreferences::SOUND_GROUPS.map do |group|
     current.fields.find { |control| control.header == GameRoomUI::VOLUME_LABELS.fetch(group) }
   end
-  assert(sound_fields.all? { |control| control.is_a?(ListBox) && !current.hidden_controls.include?(control) }, "sound levels are not five lists")
+  assert(sound_fields.all? { |control| control.is_a?(ListBox) && !current.hidden_controls.include?(control) }, "sound levels are not visible lists")
   EltenAPI::QuickActions.hotkey_actions(3).each(&:call)
   assert(sound_fields.first.index == settings_before["sound_volumes"]["all"] + 10, "settings keys/list disagree")
   current.cancel_button.trigger(:press)

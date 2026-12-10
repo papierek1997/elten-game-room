@@ -21,6 +21,7 @@ module GameRoomGames
     include PublicHistoryAnnouncements
     include GameRoomDuckRacing::Bots
     Logic = GameRoomDuckRacing
+    CHALLENGES_WITHOUT_BACKGROUND_MUSIC = %w[simon audio_ball axel_pong].freeze
     CARD_HAND_ORDER = CardHandOrder.new(default_sort: 'none', sort_modes: %w[none], suits: [], ranks: Logic::Cards::POOL.map(&:to_s))
 
     def initialize(resources: nil, bot_cache: nil)
@@ -37,6 +38,9 @@ module GameRoomGames
     def perfect_information?; false; end
     def precise_action_clock?; true; end
     def background_client?; true; end
+    def room_background_music?(replay)
+      !CHALLENGES_WITHOUT_BACKGROUND_MUSIC.include?(replay.state.dig(:round, :challenge, :kind))
+    end
     def replay_participant_transitions?; true; end
     def actions_during_bot_turn?; true; end
 

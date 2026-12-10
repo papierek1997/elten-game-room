@@ -4145,34 +4145,48 @@ class EltenGameRoom < Program
     GameRoomPreferences.sound_volume(game_room_settings, name)
   end
 
+  def game_room_music_gain
+    game_room_settings.fetch('sound_volumes').fetch('music') / 100.0
+  end
+
   def game_room_hrtf?(game_id)
     GameRoomPreferences.hrtf_game?(game_room_settings, game_id)
   end
 
-  def adjust_game_room_volume(key, reader: nil, writer: nil)
+  def adjust_game_room_volume(key, group: nil, reader: nil, writer: nil, announce: true)
     groups = GameRoomPreferences::SOUND_GROUPS
+    step = group ? 1 : 10
     @game_room_volume_group ||= 0
     levels = reader == nil ? GameRoomPreferences.sound_volumes(game_room_settings) : reader.call
     if key < 0
       @game_room_volume_group = (@game_room_volume_group + (key == -2 ? -1 : 1)) % groups.length
     else
-      group = groups.fetch(@game_room_volume_group)
-      level = [[levels.fetch(group) + (key == 2 ? -10 : 10), 0].max, 100].min
-      if level != levels[group]
+      group ||= groups.fetch(@game_room_volume_group)
+      previous = levels.fetch(group)
+      level = (previous + (key == 2 ? -step : step)).clamp(0, 100)
+      if level != previous
         if writer != nil
           writer.call(group, level)
         else
-          self.class.volume_settings(self).set(group, level)
+          return unless self.class.volume_settings(self).set(group, level)
+          GameRoomSoundOutput.current(self)&.master_changed(previous, level) if group == 'all'
           background_music.update
         end
         levels[group] = level
       end
     end
-    group = groups.fetch(@game_room_volume_group)
-    speak(_("%{group}, %{volume}%%") % { group: _(GameRoomUI::VOLUME_LABELS.fetch(group)), volume: levels.fetch(group) })
+    group ||= groups.fetch(@game_room_volume_group)
+    level = levels.fetch(group)
+    announce_game_room_volume(group, level) if announce
+    level
   rescue StandardError => error
     Log.warning("ELTEN Game Room volume update failed: #{error.class}: #{error.message}") if defined?(Log)
     speak(_("The sound volume could not be saved."))
+    nil
+  end
+
+  def announce_game_room_volume(group, level)
+    speak(_("%{group}, %{volume}%%") % { group: _(GameRoomUI::VOLUME_LABELS.fetch(group)), volume: level })
   end
 
   def announce_volume_save_error

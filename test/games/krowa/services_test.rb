@@ -100,15 +100,23 @@ held_stream = program.sounds.last
 25.times { audio.update("krowa-single") }
 assert(mix_reads == 25 && program.sounds.last.equal?(held_stream) && held_stream.plays == 1,
   "An unchanged music tick must sample the current gain once without restarting the stream")
+music_gain = 0.5
+program.define_singleton_method(:game_room_music_gain) { music_gain }
+audio.update("krowa-single"); audio.play("krowa-success")
+assert((held_stream.volume - 0.04).abs < 0.00001 && (program.effects.last[1][:volume] - 0.14).abs < 0.00001,
+  "The soundtrack gain changed Krowa's effects or missed the running music")
+music_gain = 0
+audio.update("krowa-single")
+assert(held_stream.volume.zero? && !held_stream.closed && held_stream.plays == 1, "Music-only mute restarted Krowa's stream")
 program.enabled = false
 audio.update("krowa-single"); audio.play("krowa-success")
-assert(program.sounds.last.closed && program.effects.length == 2, "shared mute ignored")
+assert(program.sounds.last.closed && program.effects.length == 3, "shared mute ignored")
 program.enabled = true; program.level = 0
 audio.update("krowa-single"); audio.play("krowa-success")
-assert(program.effects.length == 2, "zero volume still plays")
+assert(program.effects.length == 3, "zero volume still plays")
 program.level = 1.0
 audio.save("effects" => false)
 audio.play("krowa-success")
-assert(program.effects.length == 2, "explicitly disabled Krowa effects still play")
+assert(program.effects.length == 3, "explicitly disabled Krowa effects still play")
 audio.close
 puts "Krowa: daily account claim/date, partial ranking/retry/pagination, dictionary removal, shared audio controls OK"

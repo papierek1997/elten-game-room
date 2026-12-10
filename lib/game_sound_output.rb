@@ -8,6 +8,10 @@ class GameRoomSoundOutput
     program.instance_variable_get(:@game_room_sound_output)
   end
 
+  def self.music_gain(program)
+    program.respond_to?(:game_room_music_gain, true) ? program.__send__(:game_room_music_gain) : 1.0
+  end
+
   # A cue's role, not the recording's filename, determines its mixer group.
   # The same 'notice' asset can also be the essential score cue in a game.
   def self.apply_game(program, sound, level, **options)
@@ -44,11 +48,20 @@ class GameRoomSoundOutput
 
   def apply(sound, volume, continuous:, restart:, silent:)
     voice = @voices[sound] ||= {volume: volume, continuous: continuous, suppressed: false}
+    voice.delete(:full_master_volume) if restart || voice[:volume] != volume
     voice[:volume], voice[:continuous] = volume, continuous
     voice[:suppressed] = silent if restart
     muted = muted?
     voice[:suppressed] ||= silent || (!continuous && muted)
     sound.volume = muted || voice[:suppressed] ? 0.0 : volume
+  end
+
+  def master_changed(previous, current)
+    @voices.each_value do |voice|
+      voice[:full_master_volume] = voice[:volume] * 100.0 / previous if previous.positive?
+      voice[:volume] = voice.fetch(:full_master_volume, 0.0) * current / 100.0
+    end
+    tick
   end
 
   def tick
