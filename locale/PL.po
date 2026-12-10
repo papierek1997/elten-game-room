@@ -13494,7 +13494,7 @@ msgstr "Zdobycie dokładnie zera punktów przed zaokrągleniem w trzech rozegran
 msgid "Collecting the answers."
 msgstr "Zbieranie odpowiedzi."
 
-#: lib/game_statistics_screen.rb:289
+#: lib/game_statistics_screen.rb:299
 msgid "Collection started: %{date}."
 msgstr "Początek zbierania danych: %{date}."
 
@@ -14192,7 +14192,7 @@ msgstr "Państwo"
 msgid "Cover %{double} on %{train}."
 msgstr "Do zamknięcia: %{double}; pociąg: %{train}."
 
-#: lib/game_statistics_screen.rb:295
+#: lib/game_statistics_screen.rb:305
 msgid "Coverage is partial. Older client versions and uncollected days may be missing."
 msgstr "Dane są niepełne. Mogą nie obejmować aktywności ze starszych wersji klienta ani dni, w których nie zbierano statystyk."
 
@@ -15265,7 +15265,7 @@ msgstr "Dane pozostają na tym komputerze. Testowe nazwy nie uwierzytelniają ko
 msgid "Date"
 msgstr "Data"
 
-#: lib/game_statistics_screen.rb:284
+#: lib/game_statistics_screen.rb:294
 msgid "Date range: %{from} to %{to} (inclusive; Europe/Warsaw)"
 msgstr "Zakres dat: od %{from} do %{to} (włącznie; strefa czasowa Europe/Warsaw)"
 
@@ -20042,7 +20042,7 @@ msgstr "Gry"
 msgid "Games added since version 2.0 are now selected for lobby messages, and future games will be selected automatically. Later manual deselections are remembered. This does not enable main-screen notifications."
 msgstr "W komunikatach lobby zaznaczono gry dodane od wersji 2.0; każda kolejna nowa gra także będzie zaznaczana domyślnie. Późniejsze ręczne odznaczenia są zapamiętywane. Nie włącza to powiadomień na ekranie głównym."
 
-#: lib/game_statistics_screen.rb:300
+#: lib/game_statistics_screen.rb:310
 msgid "Games completed: %{count}"
 msgstr "Ukończone partie: %{count}"
 
@@ -20054,7 +20054,7 @@ msgstr "Gry objęte komunikatami lobby"
 msgid "Games shown on the main screen"
 msgstr "Gry pokazywane na ekranie głównym"
 
-#: lib/game_statistics_screen.rb:299
+#: lib/game_statistics_screen.rb:309
 msgid "Games started: %{count}"
 msgstr "Rozpoczęte partie: %{count}"
 
@@ -20122,6 +20122,10 @@ msgstr "Wiedza ogólna"
 #: lib/game_room_changelog.rb:378
 msgid "General settings now let you mute game sounds after switching to another window: all games, audio games only, or no muting. The default is no muting. Chat and table notifications remain audible, and the turn ding keeps its separate setting."
 msgstr "W ustawieniach ogólnych można wyciszać dźwięki gier po przejściu do innego okna: wszystkich gier, tylko gier audio albo żadnych. Domyślnie dźwięki nie są wyciszane. Nadal słychać czat i powiadomienia o stołach, a sygnał własnej tury zachowuje osobne ustawienie."
+
+#: lib/game_room_changelog.rb:963
+msgid "General statistics for longer periods, such as the last 30 days or a calendar year, are faster to load. Changing the period cancels the previous read."
+msgstr "Ogólne statystyki za dłuższe okresy, na przykład za ostatnie 30 dni lub za cały rok kalendarzowy, wczytują się szybciej. Zmiana okresu przerywa poprzedni odczyt."
 
 #: games/duck_racing_support/presentation.rb:542
 msgid "Gentle waves rock you from side to side."
@@ -25716,7 +25720,7 @@ msgstr "Nie pozostała żadna kategoria"
 msgid "No choices are available"
 msgstr "Brak dostępnych opcji"
 
-#: lib/game_statistics_screen.rb:291
+#: lib/game_statistics_screen.rb:301
 msgid "No collection start date is available."
 msgstr "Data rozpoczęcia zbierania danych jest nieznana."
 
@@ -26141,7 +26145,7 @@ msgstr "Nie oddano jeszcze żadnego strzału."
 msgid "No special effect."
 msgstr "Pole bez dodatkowego działania."
 
-#: lib/game_statistics_screen.rb:260
+#: lib/game_statistics_screen.rb:270
 msgid "No statistics were collected for this period."
 msgstr "W tym okresie nie zbierano statystyk."
 
@@ -27828,7 +27832,7 @@ msgstr "Idealnie!"
 msgid "Period"
 msgstr "Okres"
 
-#: lib/game_statistics_screen.rb:283
+#: lib/game_statistics_screen.rb:293
 msgid "Period: %{period}"
 msgstr "Okres: %{period}"
 
@@ -28371,7 +28375,7 @@ msgstr ""
 msgid "Players take turns rolling once each. Press Enter when it is your turn. You have ten seconds to roll; if time runs out, the game rolls for you. The player with the highest result takes feathers equal to the difference from each opponent."
 msgstr ""
 
-#: lib/game_statistics_screen.rb:298
+#: lib/game_statistics_screen.rb:308
 msgid "Players: %{count}"
 msgstr "Gracze: %{count}"
 
@@ -35103,7 +35107,7 @@ msgstr "Statystyki są niedostępne bez dostępu do tabel serwera."
 msgid "Statistics are unavailable. Try Refresh."
 msgstr "Statystyki są niedostępne. Spróbuj użyć przycisku Odśwież."
 
-#: lib/game_statistics_screen.rb:305
+#: lib/game_statistics_screen.rb:315
 msgid "Statistics could not be loaded. Check your connection and try Refresh."
 msgstr "Nie udało się wczytać statystyk. Sprawdź połączenie i użyj przycisku Odśwież."
 
@@ -37595,7 +37599,7 @@ msgstr "Przekroczono limit kolejnych karamboli."
 msgid "The limit of consecutive hazard strokes was exceeded."
 msgstr "Przekroczono limit kolejnych uderzeń z wbiciem."
 
-#: lib/game_statistics_screen.rb:286
+#: lib/game_statistics_screen.rb:296
 msgid "The list of years could not be loaded. Try Refresh."
 msgstr "Nie udało się wczytać listy lat. Użyj przycisku Odśwież."
 
@@ -42408,7 +42412,7 @@ msgstr "Odwiedzający płaci %{amount} graczowi %{owner}."
 msgid "Visitors pay %{multiplier} times their dice total to %{owner}."
 msgstr "Odwiedzający płaci graczowi %{owner} %{multiplier} razy sumę wyrzuconych oczek."
 
-#: lib/game_statistics_screen.rb:297
+#: lib/game_statistics_screen.rb:307
 msgid "Visitors: %{count}"
 msgstr "Odwiedzający: %{count}"
 
@@ -45921,7 +45925,7 @@ msgstr "zamknięcie nawiasu kwadratowego"
 msgid "clubs"
 msgstr "trefl"
 
-#: lib/game_statistics_screen.rb:285
+#: lib/game_statistics_screen.rb:295
 msgid "collection start (unknown)"
 msgstr "początek zbierania danych (data nieznana)"
 

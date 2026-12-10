@@ -247,17 +247,17 @@ period = GameRoomStatistics::Periods.options(today: Date.new(2026, 9, 29), years
 first = store.report(period, reuse_snapshot: true)
 before = table.queries.length
 second = store.report(period, reuse_snapshot: true)
-check(first == second && table.queries.length - before == 2, "Report repeated metadata/canonical queries")
+check(first == second && table.queries.length - before == 1, "Report repeated metadata/canonical queries")
 before = table.queries.length
 store.years(today: Date.new(2026, 9, 29))
 check(table.queries.length - before == 2, "Explicit refresh did not refresh metadata")
 before = table.queries.length
 store.report(period, reuse_snapshot: true)
-check(table.queries.length - before == 4, "Fresh metadata was not shared with report")
+check(table.queries.length - before == 1, "Fresh metadata was not shared with report")
 now = 16
 before = table.queries.length
 store.report(period, reuse_snapshot: true)
-check(table.queries.length - before == 6, "Expired snapshot was reused")
+check(table.queries.length - before == 3, "Expired snapshot was reused")
 store.write_batch([payload(99)])
 check(store.report(period, reuse_snapshot: true)["started"] == 51, "Write did not invalidate the read snapshot")
 api.schema_value["data"]["server"]["tables"][GameRoomStatistics::Schema::EVENTS]["filter_for"] = "creator"
@@ -277,12 +277,23 @@ store, api, table = store_fixture
 end
 check(store.report(period, reuse_snapshot: true)["started"] == 2050, "Large report count changed")
 first_requests = api.calls.length + table.queries.length
-check(first_requests == 49, "First large canonical read has unexpected cost: #{first_requests}")
+check(first_requests == 6, "Whole-history read has unexpected cost: #{first_requests}")
 check(store.report(period, reuse_snapshot: true)["started"] == 2050, "Repeated large report changed")
 repeated_requests = api.calls.length + table.queries.length - first_requests
-check(repeated_requests == 5, "Repeated large report did not reuse canonical metadata: #{repeated_requests}")
+check(repeated_requests == 4, "Repeated large report did not reuse metadata: #{repeated_requests}")
+
+# A date filter that does not cover the collection still needs to confirm
+# canonical IDs. A repeated read reuses them without unbounded growth.
+table.rows << {"__id" => 2051, "event_key" => Digest::SHA256.hexdigest("old visit"),
+  "kind" => "visit", "game" => "", "day_key" => 20260928, "mode" => "", "person" => 7}
+day = GameRoomStatistics::Periods.options(today: Date.new(2026, 9, 29), years: []).first
+check(store.report(day)["started"] == 2050, "Bounded report changed the total")
+before = table.queries.count { |q| q[:group_by] }
+check(before == 21, "Canonical IDs were not batched")
+check(store.report(day, reuse_snapshot: true)["started"] == 2050 && table.queries.count { |q| q[:group_by] } == before,
+  "Bounded reports did not reuse confirmed canonical records")
 store.instance_variable_get(:@read_snapshot)[:canonical].replace((1..4096).to_h { |i| ["old:#{i}", {}.freeze] })
-check(store.report(period, reuse_snapshot: true)["started"] == 2050 &&
+check(store.report(day, reuse_snapshot: true)["started"] == 2050 &&
   store.instance_variable_get(:@read_snapshot)[:canonical].length == 4096, "Canonical cache is unbounded or changed results")
 
 puts "PASS statistics audit regressions: #{$checks} assertions; bulk 50 new=5 requests, repeated=5; partial commits, yielding, context, clock, backoff, presence, read cache"
