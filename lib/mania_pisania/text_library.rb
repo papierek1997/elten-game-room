@@ -12,7 +12,7 @@ require_relative '../../content/mania_pisania_texts_ru'
 
 module GameRoomTyping
   # Imported texts and reading progress remain in the local program data folder.
-  # Importing is local; only an explicit multiplayer selection shares prose.
+  # Importing is local; the game controls when others can hear or use a text.
   class TextLibrary
     using GameRoomLocalization::Translations
     STORE = 'mania_pisania/texts.json'.freeze

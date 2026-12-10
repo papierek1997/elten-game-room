@@ -159,7 +159,7 @@ module GameRoomGames
       state = {options: options_from_json(session['options']), players: players,
         phase: :setup, round: 0, seed: nil, results: {}, rounds: [],
         scores: players.to_h { |player| [player, 0] }, owner: session['__table_owner'] || session['__insertion_user'] || players.first,
-        winner: nil, draw: false}
+        winner: nil, draw: false, public_table: session['__table_public'] == true}
       history, accepted = [starting_history(players)], []
       round_timing = nil
       GameRoomActionPayload.each(events, id, repository, session) do |data, actor, batch|
@@ -304,7 +304,8 @@ module GameRoomGames
 
     def surface_spec(replay, viewer)
       state = replay.state
-      playing = state[:phase] == :active && !state[:saving] && replay.players.any? { |name| same_user?(name, viewer) } &&
+      seated = replay.players.any? { |name| same_user?(name, viewer) }
+      playing = state[:phase] == :active && !state[:saving] && seated &&
         state[:results].keys.none? { |name| same_user?(name, viewer) }
       commands = []
       if state[:saving] && same_user?(viewer, state[:owner])
@@ -336,7 +337,8 @@ module GameRoomGames
         end
         status = [status, *players].compact.join("\n")
       end
-      GameSurfaces::TypingSpec.new(round: state[:round], enabled: playing, status: status, commands: commands,
+      watching = state[:phase] == :active && !state[:saving] && !seated && GameRoomTyping::SpectatorFeedback.available?(replay)
+      GameSurfaces::TypingSpec.new(round: state[:round], enabled: playing, watching: watching, status: status, commands: commands,
         remaining_sentence: sentence_help?(state[:options]), remaining_word: remaining_word_help?(state[:options]),
         auto_commit: state[:options] && state[:options]['variant'] == 'survival',
         own_text: state[:phase] != :setup && replay.players.length == 1 && same_user?(viewer, replay.players.first) && free_writing?(state[:options]))
@@ -345,16 +347,9 @@ module GameRoomGames
     def custom_game_shortcuts(replay, viewer)
       state = replay.state
       return [] if state[:saving] || state[:phase] != :active
-      unless replay.players.any? { |name| same_user?(name, viewer) }
-        return [] unless GameRoomTyping::SpectatorFeedback.available?(replay)
-        shortcuts = [surface_shortcut(key: 'o', modifiers: [:control], label: _('read the current word'), command: 'typing_observe_repeat')]
-        replay.players.each_with_index do |player, index|
-          seat = index + 1
-          label = _('Perspective: %{player}.') % {player: participant_name(player)}
-          shortcuts << surface_shortcut(key: seat.to_s, label: label, command: "typing_watch_#{seat}")
-        end
-        return shortcuts
-      end
+      watching = replay.players.none? { |name| same_user?(name, viewer) }
+      return [] if watching && !GameRoomTyping::SpectatorFeedback.available?(replay)
+
       options = state[:options]
       progress = surface_shortcut(key: 's', modifiers: [:alt], label: _('read typing progress'), command: 'typing_status')
       return [progress] if state[:results].keys.any? { |name| same_user?(name, viewer) }
@@ -369,6 +364,13 @@ module GameRoomGames
       end
       if sentence_help?(options)
         shortcuts << surface_shortcut(key: 'semicolon', modifiers: [:control, :shift], label: _('read the rest of the sentence'), command: 'typing_sentence')
+      end
+      if watching
+        replay.players.each_with_index do |player, index|
+          seat = index + 1
+          label = _('Perspective: %{player}.') % {player: participant_name(player)}
+          shortcuts << surface_shortcut(key: seat.to_s, label: label, command: "typing_watch_#{seat}")
+        end
       end
       shortcuts
     end

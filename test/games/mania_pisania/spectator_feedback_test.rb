@@ -22,12 +22,16 @@ end
 class TypingSpectatorProgram < ChannelProgram
   attr_reader :effects, :tracks
 
-  def initialize(name, settings)
+  def initialize(name, settings, texts: {})
     super(name)
-    @settings, @effects, @tracks = settings, [], []
+    @settings, @texts, @effects, @tracks = settings, texts, [], []
   end
 
-  def read_json(path, default:); path == GameRoomTyping::Settings::STORE ? @settings : default; end
+  def read_json(path, default:)
+    return @settings if path == GameRoomTyping::Settings::STORE
+    return {'texts' => @texts} if path == GameRoomTyping::TextLibrary::STORE
+    default
+  end
   def write_json(_path, _value); true; end
   def play_sound_from_asset(asset, **); @effects << asset; nil; end
   def create_sound_from_asset(_asset, **); TypingSpectatorSound.new.tap { |sound| @tracks << sound }; end
@@ -38,21 +42,29 @@ end
 class TypingSpectatorTable
   attr_reader :game, :replay, :members, :clients, :programs, :spoken, :sessions
 
-  def initialize(variant)
+  def initialize(variant, players: %w[Alice Bob], public_table: false, pasted: nil)
     @now = 0.0
     @game = GameRoomGames::ManiaPisania.new
     @repository = InterfaceGameRepository.new
-    @members = %w[Alice Bob Watcher]
-    @row = {'options' => JSON.generate(game.normalize_options('variant' => variant, 'word_language' => 'en')),
-      '__table_owner' => 'Alice', '__control_epoch' => 1}
+    @repository.define_singleton_method(:players_for) { |_session| players }
+    @members = players + ['Watcher']
+    options = {'variant' => variant, 'word_language' => 'en'}
+    @texts = {}
+    if pasted
+      id = "local:#{Digest::SHA256.hexdigest(pasted.fetch('text'))}"
+      @texts[id] = pasted
+      options = options.merge('text' => 'pasted').merge(GameRoomTyping::TextSelection.describe(id, pasted))
+    end
+    @row = {'options' => JSON.generate(game.normalize_options(options)),
+      '__table_owner' => 'Alice', '__control_epoch' => 1, '__table_public' => public_table}
     @commands = []
     @work, @event_work, @channels, @sessions = {}, {}, {}, {}
     @programs, @clients, @spoken, @relayed = {}, {}, {}, Hash.new(0)
     @replay = game.replay(@row, [], @repository)
     connect('Alice', 'none', error_speech: false, error_sounds: false)
-    connect('Bob', 'none')
+    players.drop(1).each { |player| connect(player, 'none') }
     connect('Watcher', 'characters_and_words', music_volume: 25)
-    append('Alice', 'action' => 'start', 'round' => 0, 'seed' => 12)
+    append('Alice', 'action' => 'start', 'round' => 0, 'seed' => 12, 'scoring' => 1)
   end
 
   def append(actor, action)
@@ -65,7 +77,8 @@ class TypingSpectatorTable
 
   def connect(name, echo, **settings)
     @members << name unless @members.include?(name)
-    program = @programs[name] = TypingSpectatorProgram.new(name, {'typing_echo' => echo}.merge(settings.transform_keys(&:to_s)))
+    program = @programs[name] = TypingSpectatorProgram.new(name, {'typing_echo' => echo}.merge(settings.transform_keys(&:to_s)),
+      texts: name == 'Alice' ? @texts : {})
     @spoken[name] = []
     @work[name], @event_work[name] = ChannelWork.new, ChannelWork.new
     factory = lambda do |**options|
@@ -133,10 +146,11 @@ begin
   word = table.practice('Alice').current_word
   assert(spoken['Watcher'] == [word], 'Observer did not hear the current word')
   assert(table.practice('Watcher').nil? && !game.surface_spec(replay, 'Watcher').enabled, 'Observing enabled the typing field')
-  assert(game.custom_game_shortcuts(replay, 'Watcher').map(&:key) == %w[o 1 2], 'Seat shortcuts do not match player order')
+  shortcuts = game.custom_game_shortcuts(replay, 'Watcher')
+  assert(shortcuts.map(&:key) == %w[l o s semicolon 1 2], 'Observer shortcuts do not expose the active mode’s reading commands')
   assert(game.custom_game_shortcuts(replay, 'Alice').none? { |shortcut| shortcut.key.match?(/\d/) }, 'Spectator keys captured player typing')
   eight = Struct.new(:state, :players).new(replay.state, %w[Alice Bob Carol Dan Eve Frank Greg Hana])
-  assert(game.custom_game_shortcuts(eight, 'Watcher').map(&:key) == ['o', *('1'..'8')], 'Missing shortcuts for a full table')
+  assert(game.custom_game_shortcuts(eight, 'Watcher').map(&:key).last(8) == ('1'..'8').to_a, 'Missing shortcuts for a full table')
 
   clients['Alice'].input('!')
   clients['Bob'].input('?')
@@ -162,7 +176,7 @@ begin
 
   clients['Watcher'].command('typing_watch_2')
   assert(spoken['Watcher'].last(2) == ['Perspective: Bob.', word], 'Seat 2 did not change listening perspective')
-  clients['Watcher'].command('typing_observe_repeat')
+  clients['Watcher'].command('typing_repeat')
   assert(spoken['Watcher'].last == word, 'Could not repeat the observed prompt')
   clients['Watcher'].command('typing_watch_8')
   assert(spoken['Watcher'].last == word, 'A vacant seat changed the listening perspective')
@@ -171,14 +185,60 @@ begin
   table.advance
   assert(spoken['Watcher'].length == before && table.programs['Watcher'].effects == ['typing_error_1'], 'Disabled error feedback was spoken or played')
 
+  surface = GameSurfaces::TypingSurface.new(game.surface_spec(replay, 'Watcher'))
+  surface.on_command = clients['Watcher'].method(:command)
+  late_speech = spoken['Late'].length
+  assert(surface.handle_command('typing_spell') && !surface.handle_command('typing_finish'), 'Read-only surface did not route spectator help')
+  table.advance(6)
+  assert(spoken['Watcher'].last == GameRoomTyping::WordPrompt.new.spelling(word), 'Observer heard the wrong player’s spelling')
+  assert(spoken['Late'].length == late_speech, 'Another observer heard the requested help')
+  clients['Bob'].input(word[0])
+  assert(surface.handle_command('typing_word_rest'), 'Read-only surface did not route the remainder shortcut')
+  table.advance(6)
+  assert(spoken['Watcher'].last == GameRoomTyping::WordPrompt.new.announcement(word[1..]), 'Observer heard the full word instead of the player’s remainder')
+  assert(surface.handle_command('typing_status'), 'Read-only surface did not route the progress shortcut')
+  table.advance(6)
+  assert(spoken['Watcher'].last.start_with?('Words: 0. Errors: 2. WPM:'), 'Observer progress did not come from the selected player')
+
   private_replay = Struct.new(:state, :players).new({phase: :active, round: 1, results: {},
     options: {'variant' => 'free', 'text' => 'own'}}, ['Alice'])
   assert(game.custom_game_shortcuts(private_replay, 'Watcher').empty?, 'Private writing offered live observation')
   clients['Watcher'].before_wait(private_replay, 'Watcher')
+  before = spoken['Watcher'].length
   table.advance
   assert(spoken['Watcher'].length == before, 'A private round kept the previous feed active')
 ensure
   table.close
+end
+
+memory = TypingSpectatorTable.new('memory')
+begin
+  memory.advance
+  memory.clients['Watcher'].command('typing_spell')
+  memory.advance(6)
+  assert(memory.spoken['Watcher'].last.include?(', '), 'Observer could not spell the new memory-chain word')
+  assert(!memory.practice('Alice').instance_variable_get(:@spelling_help), 'Observer spelling marked the player as assisted')
+  assert(memory.game.custom_game_shortcuts(memory.replay, 'Watcher').none? { |shortcut| shortcut.key == 'semicolon' },
+    'Memory Chain exposed the remainder shortcut')
+ensure
+  memory.close
+end
+
+source = {'title' => 'Public paste', 'text' => "First #{'piñata über ' * 70}last."}
+public_paste = TypingSpectatorTable.new('free', players: ['Alice'], public_table: true, pasted: source)
+begin
+  public_paste.advance
+  watcher = public_paste.clients['Watcher']
+  assert(public_paste.spoken['Watcher'].last.end_with?('First'), 'The public pasted text was silent')
+  'First '.each_char { |character| public_paste.clients['Alice'].input(character) }
+  public_paste.advance
+  watcher.command('typing_sentence')
+  public_paste.advance(12)
+  assert(public_paste.spoken['Watcher'].last == source['text'].delete_prefix('First '), 'Sentence help lost part of the pasted text')
+  private_paste = Struct.new(:state, :players).new(public_paste.replay.state.merge(public_table: false), ['Alice'])
+  assert(public_paste.game.custom_game_shortcuts(private_paste, 'Watcher').empty?, 'Private pasted text offered live observation')
+ensure
+  public_paste.close
 end
 
 survival = TypingSpectatorTable.new('survival')
@@ -192,4 +252,4 @@ begin
 ensure
   survival.close
 end
-puts 'PASS Typoholism spectator feedback: authenticated peer stream, separate settings, seating shortcuts, late join, private text, Survival audio'
+puts 'PASS Typoholism spectator feedback: separate settings, read-only shortcuts, late join, public pasted text, private texts, Survival audio'

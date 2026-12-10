@@ -16,6 +16,11 @@ module GameRoomTyping
     BATCH_BYTES = 900
     BATCH_SIZE = 12
     QUEUE_LIMIT = 48
+    HELP_TIMEOUT = 4.0
+    HELP_INTERVAL = 0.18
+    HELP_PARTS = 24
+    HELP_TEXT_BYTES = HELP_PARTS * TEXT_BYTES
+    HELP_COMMANDS = %w[typing_spell typing_word_rest typing_sentence typing_status].freeze
     ECHO_KINDS = %w[character word dots].freeze
     PRIVATE_TEXTS = %w[own local pasted].freeze
 
@@ -44,6 +49,7 @@ module GameRoomTyping
     def self.available?(replay)
       options = replay.state[:options] || {}
       return true unless options['variant'] == 'free' && PRIVATE_TEXTS.include?(options['text'])
+      return true if options['text'] == 'pasted' && replay.state[:public_table]
       options['text'] != 'own' && replay.players.length > 1 && !!replay.state[:shared_text]
     end
 
@@ -54,6 +60,7 @@ module GameRoomTyping
       @members, @clock = members, clock
       @channel_factory = channel_factory || Channel.method(:new)
       @players, @audience, @pending, @listeners = [], [], [], []
+      @answers, @question_after = [], {}
       @prompts, @soundtracks = {}, {}
       @prompt_id = @last_prompt_id = @last_music_id = 0
     end
@@ -78,6 +85,7 @@ module GameRoomTyping
         @soundtrack = nil
         @active = @tail_until = @next_snapshot = nil
         @pending.clear
+        clear_help
         clear_observed_prompts
       end
       @players = GameRoomParticipants.humans(replay.players)
@@ -120,6 +128,7 @@ module GameRoomTyping
 
     def observe_player(index)
       return unless observing? && @players[index]
+      @help = nil
       @perspective = @players[index]
       key = @perspective.downcase
       @last_prompt_id = @prompts[key]&.first.to_i
@@ -142,11 +151,33 @@ module GameRoomTyping
       observing? && @channel&.connected?
     end
 
+    def observing?
+      @active && !@player && @audience.include?(@viewer.downcase)
+    end
+
+    def request_help(command)
+      return false unless observing? && @perspective && HELP_COMMANDS.include?(command)
+      now = @clock.call
+      @help_id = [@help_id.to_i + 1, (now * 1_000_000).to_i].max
+      @help = {id: @help_id, player: @perspective, expires: now + HELP_TIMEOUT, parts: [],
+        question: ['ask', @perspective, @help_id, command]}
+      true
+    end
+
+    def reply_help(recipient, id, value)
+      return unless @active && @player && @audience.include?(recipient) && value
+      parts = help_parts(value)
+      parts.each_with_index do |part, index|
+        @answers << ['answer', recipient, id, index, index == parts.length - 1, part]
+      end
+    end
+
     def tick
       now = @clock.call
       return if @next_tick && now < @next_tick
       @next_tick = now + CHANNEL_INTERVAL
       @tail_until = nil if @tail_until && now >= @tail_until
+      @help = nil if @help && now >= @help[:expires]
       return close unless @live || @tail_until
       refresh_audience
       return close if @audience.empty?
@@ -157,10 +188,15 @@ module GameRoomTyping
         clear_observed_prompts
         @connection = connection
       end
-      publish(now) if @player && (@active || @tail_until)
+      publish(now) if @active || (@player && @tail_until)
       @channel.take_events.each do |sender, packet|
-        if !@player && (@active || @tail_until)
-          receive(sender, packet.fetch('d')) { |kind, value| yield kind, value }
+        next unless @active || @tail_until
+        body = packet.fetch('d')
+        next unless body['round'] == @round
+        if @player
+          receive_question(sender, body, now) { |question| yield 'question', question }
+        else
+          receive(sender, body) { |kind, value| yield kind, value }
         end
       end
     end
@@ -169,6 +205,7 @@ module GameRoomTyping
       @channel&.close
       @channel = nil
       @pending.clear
+      clear_help
       @listeners = []
       clear_observed_prompts
       @next_send = @next_snapshot = @epoch = @connection = nil
@@ -176,14 +213,16 @@ module GameRoomTyping
 
     private
 
+    def clear_help
+      @help = nil
+      @answers.clear
+      @question_after.clear
+    end
+
     def clear_observed_prompts
       @prompts.clear
       @soundtracks.clear
       @last_prompt_id = @last_music_id = 0
-    end
-
-    def observing?
-      @active && !@player && @audience.include?(@viewer.downcase)
     end
 
     def select_player
@@ -196,12 +235,13 @@ module GameRoomTyping
       @audience = GameRoomParticipants.excluding(members, @players).map(&:downcase).freeze
       @prompts.delete_if { |sender, _| !GameRoomParticipants.includes?(@players, sender) }
       @soundtracks.delete_if { |sender, _| !@prompts.key?(sender) }
+      @question_after.delete_if { |sender, _| !@audience.include?(sender) }
     end
 
     def open_channel
       @match = Digest::SHA256.hexdigest(JSON.generate(['typing-observer', *@identity, @control_epoch]))[0, 24]
       @channel_factory.call(program: @program, match: @match, owner: @owner, viewer: @viewer,
-        members: @members, clock: @clock, audience: -> { @audience })
+        members: @members, clock: @clock, audience: -> { @player ? @audience : @players.map(&:downcase) })
     end
 
     def publish(now)
@@ -214,7 +254,7 @@ module GameRoomTyping
         @pending.clear
         @listeners = []
       end
-      if @active && @latest_prompt && !listeners.empty?
+      if @active && @player && @latest_prompt && !listeners.empty?
         if !@next_snapshot || now >= @next_snapshot || !(listeners - @listeners).empty?
           @pending << @latest_prompt unless @pending.include?(@latest_prompt)
           @pending << music_event(@soundtrack) if @soundtrack
@@ -222,20 +262,26 @@ module GameRoomTyping
         end
       end
       @listeners = listeners
-      return if listeners.empty? || @pending.empty? || (@next_send && now < @next_send)
-      events = next_batch
+      return if listeners.empty? || (@next_send && now < @next_send)
+      events = @player ? next_batch : [@help&.[](:question)].compact
+      return if events.empty?
       data = GameRoomRealtime::Protocol.encode(match: @match, epoch: @epoch, sequence: @sequence,
         kind: 'event', body: {'round' => @round, 'feedback' => events})
       if @channel.send_event(data)
         @sequence += 1
-        @pending.shift(events.length)
+        if @player
+          remaining = events.length - @pending.shift(events.length).length
+          @answers.shift(remaining)
+        else
+          @help.delete(:question)
+        end
       end
       @next_send = now + INTERVAL
     end
 
     def next_batch
       size = 0
-      @pending.first(BATCH_SIZE).take_while do |event|
+      (@pending + @answers).first(BATCH_SIZE).take_while do |event|
         size += JSON.generate(event).bytesize + 1
         size <= BATCH_BYTES
       end
@@ -243,7 +289,7 @@ module GameRoomTyping
 
     def receive(sender, body)
       return unless @audience.include?(@viewer.downcase) &&
-        GameRoomParticipants.includes?(@players, sender) && body['round'] == @round
+        GameRoomParticipants.includes?(@players, sender)
       events = body['feedback']
       return unless events.is_a?(Array) && events.length <= BATCH_SIZE
       selected = GameRoomParticipants.same?(sender, @perspective)
@@ -274,10 +320,49 @@ module GameRoomTyping
           yield kind, [rate, position]
         when 'error'
           yield kind, value if selected && value.is_a?(Integer) && value > 0
+        when 'answer'
+          reply = receive_answer(sender, event)
+          yield 'help', reply if reply
         when *ECHO_KINDS
           yield kind, value if selected && valid_text?(value)
         end
       end
+    end
+
+    def receive_question(sender, body, now)
+      return unless @active && @audience.include?(sender) && @answers.length < QUEUE_LIMIT &&
+        now >= @question_after.fetch(sender, 0)
+      events = body['feedback']
+      return unless events.is_a?(Array) && events.one? && events.first.is_a?(Array)
+      kind, target, id, command = events.first
+      return unless kind == 'ask' && target.is_a?(String) && target.casecmp?(@viewer) &&
+        id.is_a?(Integer) && id.between?(1, GameRoomRealtime::Protocol::MAX_SEQUENCE) && HELP_COMMANDS.include?(command)
+      @question_after[sender] = now + HELP_INTERVAL
+      yield [sender, id, command]
+    end
+
+    def receive_answer(sender, event)
+      return unless @active && @help && GameRoomParticipants.same?(@help[:player], sender)
+      _kind, recipient, id, index, final, part = event
+      return unless recipient == @viewer.downcase && id == @help[:id] && valid_text?(part)
+      parts = @help[:parts]
+      return unless index.is_a?(Integer) && index == parts.length && index < HELP_PARTS
+      parts << part
+      return unless final == true
+      @help = nil
+      parts.join
+    end
+
+    def help_parts(value)
+      text = GameRoomContent.utf8(value).gsub(/[[:cntrl:]]/, ' ')
+      parts = []
+      while !text.empty? && parts.length < HELP_PARTS
+        part = text.byteslice(0, TEXT_BYTES).scrub('')
+        parts << part
+        text = text.byteslice(part.bytesize..)
+      end
+      parts[-1] = parts[-1].byteslice(0, TEXT_BYTES - 3).scrub('') + '…' unless text.empty?
+      parts
     end
 
     def music_event(soundtrack)

@@ -3305,7 +3305,7 @@ msgstr "%{player}: %{seeds}"
 msgid "%{player}: %{square}"
 msgstr "%{player}: %{square}"
 
-#: games/mania_pisania.rb:332
+#: games/mania_pisania.rb:333
 msgid "%{player}: %{status}"
 msgstr "%{player}: %{status}"
 
@@ -3324,7 +3324,7 @@ msgstr "%{player}: %{tricks}/%{bid}"
 msgid "%{player}: %{tricks}/%{target}"
 msgstr "%{player}: %{tricks}/%{target}"
 
-#: games/mania_pisania.rb:435
+#: games/mania_pisania.rb:437
 msgid "%{player}: %{words} words, %{errors} errors, %{wpm} WPM."
 msgstr "%{player}: %{words} palabras, %{errors} errores, %{wpm} palabras por minuto."
 
@@ -3895,7 +3895,7 @@ msgstr "%{winner} ha ganado la partida."
 msgid "%{winner} won the match: %{scores}."
 msgstr "Gana el encuentro la pareja %{winner}: %{scores}."
 
-#: games/mania_pisania.rb:390
+#: games/mania_pisania.rb:392
 msgid "%{words} words, %{errors} errors, %{wpm} WPM."
 msgstr "%{words} palabras, %{errors} errores, %{wpm} palabras por minuto."
 
@@ -8144,11 +8144,11 @@ msgstr "Anunciar un puñado"
 msgid "Announce lobby changes"
 msgstr "Anunciar los cambios en la sala de espera"
 
-#: lib/mania_pisania/client.rb:383
+#: lib/mania_pisania/client.rb:385
 msgid "Announce typing errors with sounds"
 msgstr "Anunciar errores con sonidos"
 
-#: lib/mania_pisania/client.rb:382
+#: lib/mania_pisania/client.rb:384
 msgid "Announce typing errors with speech"
 msgstr "Anunciar errores mediante voz"
 
@@ -10041,11 +10041,11 @@ msgstr ""
 msgid "Braille input"
 msgstr ""
 
-#: lib/mania_pisania/client.rb:416 lib/mania_pisania/client.rb:817
+#: lib/mania_pisania/client.rb:418 lib/mania_pisania/client.rb:842
 msgid "Braille is unavailable: %{reason}"
 msgstr "El braille no está disponible: %{reason}"
 
-#: lib/mania_pisania/client.rb:380
+#: lib/mania_pisania/client.rb:382
 msgid "Braille table"
 msgstr "Tabla braille"
 
@@ -10481,7 +10481,7 @@ msgstr "Tranquilo (búsqueda breve)"
 msgid "Calza: exact calls can recover a die"
 msgstr "Calza: acertar la cantidad exacta recupera un dado"
 
-#: __app.rb:1399 __app.rb:2456 __app.rb:3831 games/krowa_support/client.rb:220 games/krowa_support/client.rb:387 games/krowa_support/leaderboards.rb:239 games/rummy_ui.rb:26 lib/audio_ball/settings.rb:24 lib/axel_pong/settings.rb:41 lib/darts/settings.rb:44 lib/game_option_editor.rb:73 lib/game_room_screens.rb:411 lib/game_room_ui.rb:89 lib/game_screen.rb:752 lib/game_screen.rb:801 lib/game_surfaces/billiards_surface.rb:406 lib/game_surfaces/word_board.rb:208 lib/krowa_word_proposals.rb:119 lib/mania_pisania/client.rb:390 lib/mania_pisania/client.rb:848 lib/mania_pisania/text_import_dialog.rb:18 lib/quiz_contributions/views.rb:153 lib/quiz_contributions/views.rb:174 lib/table_voice_screen.rb:201 lib/tournaments/draft_details_editor.rb:123 lib/tournaments/draft_details_editor.rb:35 lib/tournaments/draft_editor.rb:42 lib/tournaments/local_fixed_team_execution_details.rb:40 lib/tournaments/local_fixed_team_execution_details.rb:68 lib/tournaments/local_test_dialogs.rb:182 lib/tournaments/local_test_dialogs.rb:213 lib/tournaments/match_entry_screen.rb:386 lib/tournaments/public_preview.rb:104 lib/tournaments/publication_editor.rb:82 lib/tournaments/server_forfeit_screen.rb:183 lib/tournaments/server_forfeit_screen.rb:207 lib/tournaments/server_forfeit_screen.rb:217 lib/tournaments/server_forfeit_screen.rb:30 lib/tournaments/server_forfeit_screen.rb:62 lib/tournaments/server_forfeit_screen.rb:86 lib/tournaments/tournament_dates_editor.rb:75 lib/tournaments/tournament_setup_editor.rb:31
+#: __app.rb:1399 __app.rb:2456 __app.rb:3831 games/krowa_support/client.rb:220 games/krowa_support/client.rb:387 games/krowa_support/leaderboards.rb:239 games/rummy_ui.rb:26 lib/audio_ball/settings.rb:24 lib/axel_pong/settings.rb:41 lib/darts/settings.rb:44 lib/game_option_editor.rb:73 lib/game_room_screens.rb:411 lib/game_room_ui.rb:89 lib/game_screen.rb:752 lib/game_screen.rb:801 lib/game_surfaces/billiards_surface.rb:406 lib/game_surfaces/word_board.rb:208 lib/krowa_word_proposals.rb:119 lib/mania_pisania/client.rb:392 lib/mania_pisania/client.rb:873 lib/mania_pisania/text_import_dialog.rb:18 lib/quiz_contributions/views.rb:153 lib/quiz_contributions/views.rb:174 lib/table_voice_screen.rb:201 lib/tournaments/draft_details_editor.rb:123 lib/tournaments/draft_details_editor.rb:35 lib/tournaments/draft_editor.rb:42 lib/tournaments/local_fixed_team_execution_details.rb:40 lib/tournaments/local_fixed_team_execution_details.rb:68 lib/tournaments/local_test_dialogs.rb:182 lib/tournaments/local_test_dialogs.rb:213 lib/tournaments/match_entry_screen.rb:386 lib/tournaments/public_preview.rb:104 lib/tournaments/publication_editor.rb:82 lib/tournaments/server_forfeit_screen.rb:183 lib/tournaments/server_forfeit_screen.rb:207 lib/tournaments/server_forfeit_screen.rb:217 lib/tournaments/server_forfeit_screen.rb:30 lib/tournaments/server_forfeit_screen.rb:62 lib/tournaments/server_forfeit_screen.rb:86 lib/tournaments/tournament_dates_editor.rb:75 lib/tournaments/tournament_setup_editor.rb:31
 msgid "Cancel"
 msgstr "Cancelar"
 
@@ -11110,11 +11110,11 @@ msgstr "Nombre del canal"
 msgid "Channel space"
 msgstr "Espacio del canal"
 
-#: games/mahjong_support/tile_labels.rb:14 lib/mania_pisania/client.rb:388
+#: games/mahjong_support/tile_labels.rb:14 lib/mania_pisania/client.rb:390
 msgid "Characters"
 msgstr "Caracteres"
 
-#: lib/mania_pisania/client.rb:388
+#: lib/mania_pisania/client.rb:390
 msgid "Characters and words"
 msgstr "Caracteres y palabras"
 
@@ -11367,7 +11367,7 @@ msgstr "Comprobando los participantes de la mesa"
 msgid "Checking tournament match"
 msgstr "Comprobando el encuentro del torneo"
 
-#: lib/mania_pisania/client.rb:460
+#: lib/mania_pisania/client.rb:462
 msgid "Checking your Survival record"
 msgstr "Consultando tu récord de Supervivencia"
 
@@ -11549,7 +11549,7 @@ msgstr ""
 msgid "Choose a 9 by 9, 13 by 13 or 19 by 19 board. Chinese-style area counts living stones plus surrounded empty points. Territory counts surrounded empty points plus captured and agreed dead opposing stones. White receives the selected komi. Atari Go ends at the first capture; two passes without a capture draw. All variants use positional superko: a placement may not recreate any earlier complete board position. Territory mode uses agreed dead groups and neutral seki regions, not automatic Japanese life-and-death adjudication. No automatic bent-four ruling or referee is implemented."
 msgstr "Tableros de 9, 13 o 19 intersecciones por lado. El área de estilo chino suma piedras vivas y puntos vacíos rodeados. El territorio suma puntos rodeados, prisioneros y piedras enemigas muertas acordadas. Las blancas reciben el komi elegido. En Atari Go gana la primera captura; dos pases empatan. Todas las variantes usan superko posicional. El modo territorial requiere acordar grupos muertos y regiones seki neutrales; no implementa toda la adjudicación japonesa de vida y muerte."
 
-#: lib/mania_pisania/client.rb:843
+#: lib/mania_pisania/client.rb:868
 msgid "Choose a Liblouis table: .ctb, .utb, .tbl or .uti."
 msgstr "Elige una tabla Liblouis: .ctb, .utb, .tbl o .uti."
 
@@ -12974,7 +12974,7 @@ msgstr "No se pudo abrir el README."
 msgid "Could not prepare braille tables: %{reason}"
 msgstr "No se pudieron preparar las tablas braille: %{reason}"
 
-#: lib/mania_pisania/client.rb:359 lib/mania_pisania/client.rb:99
+#: lib/mania_pisania/client.rb:361 lib/mania_pisania/client.rb:99
 msgid "Could not prepare the typing save: %{reason}"
 msgstr "No se pudo preparar el guardado: %{reason}"
 
@@ -12986,7 +12986,7 @@ msgstr ""
 msgid "Could not publish the Word Tower result."
 msgstr "No se ha podido publicar el resultado de Torre de palabras."
 
-#: games/krowa_support/leaderboards.rb:108 lib/mania_pisania/client.rb:492
+#: games/krowa_support/leaderboards.rb:108 lib/mania_pisania/client.rb:494
 msgid "Could not publish the result."
 msgstr "No se ha podido publicar el resultado."
 
@@ -13025,11 +13025,11 @@ msgstr "No se han podido guardar los cambios en tu diccionario."
 msgid "Could not save the local gallery or dictionary."
 msgstr "No se ha podido guardar la galería local o el diccionario."
 
-#: lib/mania_pisania/client.rb:811 lib/mania_pisania/text_library_dialog.rb:50
+#: lib/mania_pisania/client.rb:836 lib/mania_pisania/text_library_dialog.rb:50
 msgid "Could not save typing progress: %{reason}"
 msgstr "No se pudo guardar el progreso: %{reason}"
 
-#: lib/mania_pisania/client.rb:418 lib/mania_pisania/settings.rb:32
+#: lib/mania_pisania/client.rb:420 lib/mania_pisania/settings.rb:32
 msgid "Could not save typing settings."
 msgstr "No se pudieron guardar los ajustes de escritura."
 
@@ -15739,7 +15739,7 @@ msgstr ""
 msgid "End each turn by choosing one unused category. The list shows the points you would receive, including zero when the dice do not satisfy that category. Once used, a category cannot be changed or used again in that match. After everyone fills the sheet, the highest total wins, or the selected next match starts. Tied highest totals share the result."
 msgstr ""
 
-#: games/mania_pisania.rb:315
+#: games/mania_pisania.rb:316
 msgid "End match"
 msgstr "Terminar la partida"
 
@@ -16419,7 +16419,7 @@ msgstr ""
 msgid "Ernakulam Junction"
 msgstr "Estación de Ernakulam Junction"
 
-#: lib/mania_pisania/client.rb:569 lib/mania_pisania/practice.rb:325
+#: lib/mania_pisania/client.rb:590 lib/mania_pisania/practice.rb:325
 msgid "Errors: %{count} of 5."
 msgstr "Errores: %{count} de 5."
 
@@ -20092,7 +20092,7 @@ msgstr "Respuesta incorrecta"
 msgid "Incorrect answer."
 msgstr "Respuesta incorrecta."
 
-#: lib/mania_pisania/client.rb:569 lib/mania_pisania/practice.rb:131
+#: lib/mania_pisania/client.rb:590 lib/mania_pisania/practice.rb:131
 msgid "Incorrect word."
 msgstr "Palabra incorrecta."
 
@@ -20279,7 +20279,7 @@ msgstr "La pregunta no es válida."
 msgid "Invalid review status."
 msgstr "Estado de revisión no válido."
 
-#: lib/mania_pisania/typing_engine.rb:298
+#: lib/mania_pisania/typing_engine.rb:301
 msgid "Invalid saved text position"
 msgstr "Posición guardada en el texto no válida"
 
@@ -21586,7 +21586,7 @@ msgstr "Avisos de la sala de espera"
 msgid "Lobby messages"
 msgstr "Mensajes de la sala de espera"
 
-#: lib/mania_pisania/client.rb:377 lib/mania_pisania/client.rb:379
+#: lib/mania_pisania/client.rb:379 lib/mania_pisania/client.rb:381
 msgid "Local Liblouis table"
 msgstr "Tabla Liblouis local"
 
@@ -21677,7 +21677,7 @@ msgstr ""
 msgid "Local text"
 msgstr "Texto local"
 
-#: lib/mania_pisania/client.rb:372 lib/mania_pisania/option_fields.rb:22
+#: lib/mania_pisania/client.rb:374 lib/mania_pisania/option_fields.rb:22
 msgid "Local texts and progress"
 msgstr "Textos locales y progreso"
 
@@ -22900,7 +22900,7 @@ msgstr "La música y los efectos de sonido están desactivados por defecto, tien
 msgid "Music group"
 msgstr "Grupo musical"
 
-#: games/krowa_support/client.rb:216 lib/mania_pisania/client.rb:387
+#: games/krowa_support/client.rb:216 lib/mania_pisania/client.rb:389
 msgid "Music volume"
 msgstr "Volumen de la música"
 
@@ -23173,7 +23173,7 @@ msgstr "Página siguiente"
 msgid "Next point"
 msgstr "Punto siguiente"
 
-#: games/mania_pisania.rb:314
+#: games/mania_pisania.rb:315
 msgid "Next round"
 msgstr "Siguiente ronda"
 
@@ -23877,7 +23877,7 @@ msgctxt "categories"
 msgid "Non-alcoholic drink"
 msgstr "Bebida sin alcohol"
 
-#: __app.rb:3803 lib/game_option_values.rb:105 lib/game_room_screens.rb:571 lib/mania_pisania/client.rb:388
+#: __app.rb:3803 lib/game_option_values.rb:105 lib/game_room_screens.rb:571 lib/mania_pisania/client.rb:390
 msgid "None"
 msgstr "Nadie"
 
@@ -24454,7 +24454,7 @@ msgstr ""
 msgid "Only the organizer can do this."
 msgstr "Solo el organizador puede hacerlo."
 
-#: lib/mania_pisania/client.rb:333
+#: lib/mania_pisania/client.rb:335
 msgid "Only the solo player can save their private typing progress."
 msgstr "Solo el jugador individual puede guardar su progreso privado."
 
@@ -24482,7 +24482,7 @@ msgstr ""
 msgid "Only the tricks promised beyond the first six earn contract points. If you make your contract, they are worth:"
 msgstr "Si cumples el contrato, recibes puntos por las bazas prometidas por encima de las seis primeras:"
 
-#: __app.rb:1794 games/krowa_support/leaderboards.rb:332 games/krowa_support/leaderboards.rb:43 lib/darts/rankings/screen.rb:42 lib/game_room_screens.rb:111 lib/game_room_screens.rb:790 lib/game_statistics_screen.rb:18 lib/mania_pisania/client.rb:848 lib/mania_pisania/survival_rankings_screen.rb:31 lib/quiz_contributions/views.rb:152 lib/recordings/ui.rb:262 lib/recordings/ui.rb:46 lib/sports_rankings/screen.rb:49
+#: __app.rb:1794 games/krowa_support/leaderboards.rb:332 games/krowa_support/leaderboards.rb:43 lib/darts/rankings/screen.rb:42 lib/game_room_screens.rb:111 lib/game_room_screens.rb:790 lib/game_statistics_screen.rb:18 lib/mania_pisania/client.rb:873 lib/mania_pisania/survival_rankings_screen.rb:31 lib/quiz_contributions/views.rb:152 lib/recordings/ui.rb:262 lib/recordings/ui.rb:46 lib/sports_rankings/screen.rb:49
 msgid "Open"
 msgstr "Abrir"
 
@@ -25296,7 +25296,7 @@ msgstr ""
 msgid "Permanent protection"
 msgstr "Protección permanente"
 
-#: games/mania_pisania.rb:353 lib/axel_pong/client.rb:315 lib/mania_pisania/client.rb:290 lib/recordings/controls.rb:33 lib/recordings/controls.rb:72
+#: games/mania_pisania.rb:371 lib/axel_pong/client.rb:315 lib/mania_pisania/client.rb:290 lib/recordings/controls.rb:33 lib/recordings/controls.rb:72
 msgid "Perspective: %{player}."
 msgstr "Perspectiva: %{player}."
 
@@ -27007,7 +27007,7 @@ msgstr ""
 msgid "Publishing also enrolls you as a participant. You can withdraw before the tournament starts."
 msgstr "Al publicar el torneo también te inscribes como participante. Puedes darte de baja antes de que empiece."
 
-#: games/krowa_support/leaderboards.rb:93 lib/mania_pisania/client.rb:484
+#: games/krowa_support/leaderboards.rb:93 lib/mania_pisania/client.rb:486
 msgid "Publishing result"
 msgstr "Publicando el resultado"
 
@@ -28355,7 +28355,7 @@ msgstr ""
 msgid "Result details"
 msgstr "Detalles del resultado"
 
-#: games/krowa_support/leaderboards.rb:100 lib/mania_pisania/client.rb:487
+#: games/krowa_support/leaderboards.rb:100 lib/mania_pisania/client.rb:489
 msgid "Result published."
 msgstr "Resultado publicado."
 
@@ -28387,7 +28387,7 @@ msgstr ""
 msgid "Resume the game"
 msgstr "Reanudar la partida"
 
-#: games/mania_pisania.rb:311
+#: games/mania_pisania.rb:312
 msgid "Resume typing without saving"
 msgstr "Reanudar la escritura sin guardar"
 
@@ -29419,7 +29419,7 @@ msgstr "Sándwich"
 msgid "Sarajevo Railway Station"
 msgstr "Estación de tren de Sarajevo"
 
-#: games/krowa_support/client.rb:220 lib/audio_ball/settings.rb:24 lib/axel_pong/settings.rb:41 lib/darts/settings.rb:44 lib/game_room_screens.rb:410 lib/mania_pisania/client.rb:390 lib/quiz_contributions/controller.rb:192 lib/quiz_contributions/views.rb:173
+#: games/krowa_support/client.rb:220 lib/audio_ball/settings.rb:24 lib/axel_pong/settings.rb:41 lib/darts/settings.rb:44 lib/game_room_screens.rb:410 lib/mania_pisania/client.rb:392 lib/quiz_contributions/controller.rb:192 lib/quiz_contributions/views.rb:173
 msgid "Save"
 msgstr "Guardar"
 
@@ -29496,7 +29496,7 @@ msgstr "¿Guardar esta partida y cerrar la mesa para todos?"
 msgid "Save this question for a report"
 msgstr "Guardar la pregunta para informar de un error"
 
-#: lib/mania_pisania/client.rb:338
+#: lib/mania_pisania/client.rb:340
 msgid "Save this solo game on your Elten account? The text \"%{title}\" will be included in a private archive."
 msgstr "¿Guardar esta partida individual en tu cuenta de Elten? El texto «%{title}» se incluirá en un archivo privado."
 
@@ -29770,7 +29770,7 @@ msgstr "Otorgar cero puntos"
 msgid "Score: %{own} to %{opponent}."
 msgstr "Puntuación: %{own} a %{opponent}."
 
-#: games/mania_pisania.rb:442
+#: games/mania_pisania.rb:444
 msgid "Score: %{score}; accuracy factor: %{accuracy} percent."
 msgstr "Puntuación: %{score}; factor de precisión: %{accuracy} por ciento."
 
@@ -31675,7 +31675,7 @@ msgstr ""
 msgid "Start tournament"
 msgstr "Iniciar torneo"
 
-#: lib/mania_pisania/client.rb:326
+#: lib/mania_pisania/client.rb:328
 msgid "Start typing before saving the game."
 msgstr "Empieza a escribir antes de guardar."
 
@@ -32095,7 +32095,7 @@ msgstr "Clasificaciones de Supervivencia"
 msgid "Survival mode"
 msgstr "Modo supervivencia"
 
-#: lib/mania_pisania/client.rb:822
+#: lib/mania_pisania/client.rb:847
 msgid "Survival music is unavailable: %{reason}"
 msgstr "La música de Supervivencia no está disponible: %{reason}"
 
@@ -34697,7 +34697,7 @@ msgstr "El informe se ha enviado, pero no se pudo borrar la copia de tus mensaje
 msgid "The required baulk crossing was not completed."
 msgstr "No se realizó el cruce obligatorio de la línea de baulk."
 
-#: lib/mania_pisania/client.rb:651
+#: lib/mania_pisania/client.rb:676
 msgid "The restored private typing progress is unavailable."
 msgstr "El progreso privado restaurado no está disponible."
 
@@ -34915,7 +34915,7 @@ msgstr "Las preguntas o el diccionario elegidos no están disponibles. Seleccion
 msgid "The selected text cannot be used. Check its characters and size before choosing it again."
 msgstr "No se puede usar el texto seleccionado. Comprueba sus caracteres y tamaño antes de volver a elegirlo."
 
-#: lib/mania_pisania/client.rb:140 lib/mania_pisania/client.rb:735 lib/mania_pisania/table_preparation.rb:42
+#: lib/mania_pisania/client.rb:140 lib/mania_pisania/client.rb:760 lib/mania_pisania/table_preparation.rb:42
 msgid "The selected text is no longer available on this computer. Choose it again in the table settings before starting."
 msgstr "El texto seleccionado ya no está disponible en este ordenador. Vuelve a elegirlo en los ajustes de la mesa antes de empezar."
 
@@ -35407,7 +35407,7 @@ msgstr "Los dos valores van de -100 a 100. Juntos deben representar un punto den
 msgid "The two-player variant uses two separate, face-down talons. Choose two or three cards in each talon in the table settings. With two-card talons, each player is dealt ten cards. With three-card talons, each receives nine. Three cards is the default. The auction works as described above."
 msgstr ""
 
-#: lib/mania_pisania/client.rb:347 lib/mania_pisania/practice.rb:210 lib/mania_pisania/practice.rb:224
+#: lib/mania_pisania/client.rb:349 lib/mania_pisania/practice.rb:210 lib/mania_pisania/practice.rb:224
 msgid "The typing checkpoint is too large or invalid."
 msgstr "El progreso guardado es demasiado grande o no es válido."
 
@@ -37780,7 +37780,7 @@ msgstr "Ajustes de Manía de escritura"
 msgid "Typing echo controls what the game reads aloud as you type."
 msgstr ""
 
-#: lib/mania_pisania/client.rb:389
+#: lib/mania_pisania/client.rb:391
 msgid "Typing echo during the game"
 msgstr "Eco de escritura durante el juego"
 
@@ -37788,11 +37788,11 @@ msgstr "Eco de escritura durante el juego"
 msgid "Typing echo now works with Braille input in Typoholism. An incomplete Braille prefix no longer ends the attempt."
 msgstr "El eco de escritura de Teclamanía también funciona con la entrada braille. Un prefijo braille incompleto ya no interrumpe el intento."
 
-#: games/mania_pisania.rb:389
+#: games/mania_pisania.rb:391
 msgid "Typing finished."
 msgstr "Escritura finalizada."
 
-#: lib/mania_pisania/client.rb:343
+#: lib/mania_pisania/client.rb:345
 msgid "Typing has not started."
 msgstr "La escritura no ha comenzado."
 
@@ -38178,7 +38178,7 @@ msgstr ""
 msgid "Use Ctrl+Comma and Ctrl+Period for the previous and next entry in the selected history category; Ctrl+Shift+Comma and Ctrl+Shift+Period change the category. Ctrl+Home and Ctrl+End read its first and last entry. These shortcuts leave normal editing intact in chat. New history entries preserve your reading position and selection."
 msgstr "Usa Ctrl+coma y Ctrl+punto para leer la entrada anterior y la siguiente de la categoría del historial seleccionada; Ctrl+Shift+coma y Ctrl+Shift+punto cambian la categoría. Ctrl+Home y Ctrl+End leen su primera y última entrada. Estos atajos mantienen intacta la edición normal del chat. Las entradas nuevas del historial conservan tu posición de lectura y tu selección."
 
-#: lib/mania_pisania/client.rb:388
+#: lib/mania_pisania/client.rb:390
 msgid "Use Elten setting"
 msgstr "Usar el ajuste de Elten"
 
@@ -38757,7 +38757,7 @@ msgstr "Esperando la aceptación de todos los participantes"
 msgid "Waiting for all players to accept."
 msgstr "Esperando la aceptación de todos los jugadores."
 
-#: games/mania_pisania.rb:321
+#: games/mania_pisania.rb:322
 msgid "Waiting for all players to confirm their progress for the save."
 msgstr "Esperando la confirmación del progreso de todos para guardar."
 
@@ -38852,7 +38852,7 @@ msgstr "Esperando a que termine el robo."
 msgid "Waiting for the game to start"
 msgstr "Esperando a que comience la partida"
 
-#: games/mania_pisania.rb:319
+#: games/mania_pisania.rb:320
 msgid "Waiting for the host to share the table text."
 msgstr "Esperando que el anfitrión comparta el texto de la mesa."
 
@@ -38892,7 +38892,7 @@ msgstr "Esperando al otro jugador"
 msgid "Waiting for the other players"
 msgstr "Esperando a los demás jugadores"
 
-#: games/mania_pisania.rb:325
+#: games/mania_pisania.rb:326
 msgid "Waiting for the other players or the next round."
 msgstr "Esperando a los demás jugadores o a la siguiente ronda."
 
@@ -39757,14 +39757,14 @@ msgstr "Palabra: %{word}."
 msgid "Wording or spelling"
 msgstr "Redacción u ortografía"
 
-#: lib/mania_pisania/client.rb:388
+#: lib/mania_pisania/client.rb:390
 msgid "Words"
 msgstr "Palabras"
 
 msgid "Words for the drawn letter"
 msgstr ""
 
-#: lib/mania_pisania/client.rb:305
+#: lib/mania_pisania/client.rb:559
 msgid "Words: %{words}. Errors: %{errors}. WPM: %{wpm}."
 msgstr "Palabras: %{words}. Errores: %{errors}. Palabras por minuto: %{wpm}."
 
@@ -40733,7 +40733,7 @@ msgid_plural "You swapped your hand with your pile. You now have %{count} cards 
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/mania_pisania/client.rb:474
+#: lib/mania_pisania/client.rb:476
 msgid "You typed %{count} correct word. Publish your new Survival record?"
 msgid_plural "You typed %{count} correct words. Publish your new Survival record?"
 msgstr[0] "Has escrito correctamente %{count} palabra. ¿Quieres publicar tu nuevo récord de Supervivencia?"
@@ -41993,7 +41993,7 @@ msgstr "descartar la carta actual inmediatamente"
 msgid "discard the selected card"
 msgstr "descartar la carta seleccionada"
 
-#: games/base.rb:348 games/categories.rb:440 games/mania_pisania.rb:395 games/quiz_party.rb:301
+#: games/base.rb:348 games/categories.rb:440 games/mania_pisania.rb:397 games/quiz_party.rb:301
 msgid "disconnected"
 msgstr "sin conexión"
 
@@ -42142,7 +42142,7 @@ msgstr "terminar de marcar esta llamada"
 msgid "finished"
 msgstr "finalizado"
 
-#: games/mania_pisania.rb:399
+#: games/mania_pisania.rb:401
 msgid "finished typing"
 msgstr "terminó de escribir"
 
@@ -42705,7 +42705,7 @@ msgstr "pasar tu turno"
 msgid "passed"
 msgstr "ha pasado"
 
-#: games/mania_pisania.rb:401
+#: games/mania_pisania.rb:403
 msgid "paused for saving"
 msgstr "escritura en pausa para guardar"
 
@@ -42816,7 +42816,7 @@ msgstr "ficha anterior que puedes jugar"
 msgid "profit %{amount}"
 msgstr "ganancia: %{amount}"
 
-#: games/mania_pisania.rb:401
+#: games/mania_pisania.rb:403
 msgid "progress confirmed"
 msgstr "progreso confirmado"
 
@@ -43053,7 +43053,7 @@ msgstr "leer las coordenadas de la ficha actual"
 msgid "read the current total"
 msgstr "leer el total actual"
 
-#: games/mania_pisania.rb:350 games/mania_pisania.rb:364
+#: games/mania_pisania.rb:359
 msgid "read the current word"
 msgstr "leer la palabra actual"
 
@@ -43165,11 +43165,11 @@ msgstr "leer las estadísticas restantes"
 msgid "read the remaining time"
 msgstr "leer el tiempo restante"
 
-#: games/mania_pisania.rb:371
+#: games/mania_pisania.rb:366
 msgid "read the rest of the sentence"
 msgstr "leer el resto de la frase"
 
-#: games/mania_pisania.rb:368
+#: games/mania_pisania.rb:363
 msgid "read the rest of the word"
 msgstr "leer el resto de la palabra"
 
@@ -43245,7 +43245,7 @@ msgstr "leer la carta descubierta"
 msgid "read trumps and the suit led"
 msgstr "leer el triunfo y el palo de salida"
 
-#: games/mania_pisania.rb:359
+#: games/mania_pisania.rb:354
 msgid "read typing progress"
 msgstr "leer el progreso de escritura"
 
@@ -43613,7 +43613,7 @@ msgstr "espacio"
 msgid "spades"
 msgstr "picas"
 
-#: games/mania_pisania.rb:363
+#: games/mania_pisania.rb:358
 msgid "spell the current word"
 msgstr "deletrear la palabra actual"
 
@@ -43814,7 +43814,7 @@ msgstr "dos líneas"
 msgid "two pairs"
 msgstr "doble pareja"
 
-#: games/mania_pisania.rb:403
+#: games/mania_pisania.rb:405
 msgid "typing"
 msgstr "escribiendo"
 

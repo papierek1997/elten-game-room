@@ -457,6 +457,7 @@ class GameRoomLiveSessionStore
         "__insertion_user" => record.sender.to_s,
         "__authority_validated" => true,
         "__table_owner" => owner_for(record.table_id),
+        "__table_public" => active_session(record.table_id)&.visibility&.to_sym == :public,
         "__control_epoch" => ledger.epoch,
         "__controllers" => {},
         "__initial_players" => initial,

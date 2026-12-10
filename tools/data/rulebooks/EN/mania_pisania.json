@@ -86,7 +86,7 @@
           "en": "During play, you can have words read aloud (Ctrl+O) or spelled out (Ctrl+L), and use other shortcuts to repeat parts of the text. Check the shortcuts list to discover all the available commands."
         },
         {
-          "en": "As an observer, you hear the selected player's prompts, typing and mistakes using your own Typoholism settings. Use the number keys 1–8 to select a player in seating order. Ctrl+O repeats the current prompt. Solo writing and solo practice with a personal text stay private."
+          "en": "As an observer, you hear the selected player's prompts, typing and mistakes using your own Typoholism settings. Use number keys 1–8 to select a player in seating order. Depending on the mode, you can use the same shortcuts as the player to repeat or spell the current word, read what remains of the word or sentence, and check progress. You can listen to a solo game with pasted text when its table is public."
         },
         {
           "en": "When transcribing texts, you don't have to match letter case or reproduce every decorative typographic character. The game accepts simpler keyboard equivalents for all types of quotation marks, spaces, dashes and ellipses.\nIf the text contains numbers, the game will tell you to enter them as digits."

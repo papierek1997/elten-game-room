@@ -294,7 +294,10 @@ module GameRoomTyping
         end
         return
       end
-      return repeat_observed_prompt if command == 'typing_observe_repeat'
+      if @spectator&.observing?
+        return repeat_observed_prompt if command == 'typing_repeat'
+        return @spectator.request_help(command)
+      end
       return unless @practice && !@practice.paused?
       case command
       when 'typing_spell' then present_help { @practice.spell }
@@ -302,8 +305,7 @@ module GameRoomTyping
       when 'typing_word_rest' then present_help { @practice.remaining_word }
       when 'typing_sentence' then present_help { @practice.remaining_sentence }
       when 'typing_status'
-        speak(_('Words: %{words}. Errors: %{errors}. WPM: %{wpm}.') % {
-          words: @practice.engine.correct_words, errors: @practice.errors, wpm: @practice.engine.wpm})
+        speak(typing_progress_text)
       when 'typing_finish'
         @practice.finish
         save_progress
@@ -553,6 +555,25 @@ module GameRoomTyping
       announce(text, stop: stop) if text
     end
 
+    def typing_progress_text
+      _('Words: %{words}. Errors: %{errors}. WPM: %{wpm}.') % {
+        words: @practice.engine.correct_words, errors: @practice.errors, wpm: @practice.engine.wpm}
+    end
+
+    def answer_spectator_help(recipient, id, command)
+      return if !@practice || @practice.paused? || @round != @replay.state[:round]
+      text = case command
+      when 'typing_spell' then @practice.spell(assisted: false)
+      when 'typing_word_rest' then @practice.remaining_word
+      when 'typing_sentence' then @practice.remaining_sentence(byte_limit: SpectatorFeedback::HELP_TEXT_BYTES)
+      when 'typing_status' then typing_progress_text
+      end
+      @spectator.reply_help(recipient, id, text)
+    rescue BrailleUnavailable, Fiddle::DLError
+      # Spectator help must not interrupt the player's round.
+      nil
+    end
+
     def present_spectator_feedback(kind, value)
       case kind
       when 'prompt'
@@ -574,6 +595,10 @@ module GameRoomTyping
         GameRoomSounds.play(@program, 'typing_endgame')
       when 'music'
         start_spectator_music(*value)
+      when 'question'
+        answer_spectator_help(*value)
+      when 'help'
+        announce(value)
       end
     end
 

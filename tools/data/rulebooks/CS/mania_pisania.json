@@ -86,7 +86,7 @@
           "cs": "Během hry si můžeš nechat slova přečíst (Ctrl+O) nebo vyhláskovat (Ctrl+L) a dalšími zkratkami opakovat části textu. Všechny dostupné možnosti najdeš v seznamu klávesových zkratek."
         },
         {
-          "cs": "Při sledování slyšíš zadání, psaní a chyby vybraného hráče podle svého nastavení Psanománie. Klávesy 1–8 vybírají hráče podle pořadí míst a Ctrl+O zopakuje aktuální zadání. Psaní vlastního textu a procvičování s vlastním textem o samotě zůstávají soukromé."
+          "cs": "Při sledování slyšíš zadání, psaní a chyby vybraného hráče podle svého nastavení Psanománie. Klávesy 1–8 vybírají hráče podle pořadí míst. Podle režimu můžeš stejnými zkratkami jako hráč zopakovat nebo vyhláskovat aktuální slovo, přečíst zbytek slova či věty a zjistit průběh. U veřejného stolu můžeš sledovat i hru jednoho hráče s vloženým textem."
         },
         {
           "cs": "Při přepisování nemusíš dodržovat velikost písmen ani přesně zadávat všechny ozdobné typografické znaky. Hra přijímá jejich jednodušší klávesnicové varianty. Platí to pro různé druhy uvozovek, mezer, pomlček i výpustku.\nPokud jsou v textu čísla, hra tě upozorní, že je máš napsat číslicemi."

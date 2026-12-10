@@ -86,7 +86,7 @@
           "es": "Durante la partida puedes hacer que el juego lea las palabras (Ctrl+O) o las deletree (Ctrl+L), además de usar otros atajos para repetir fragmentos del texto. Consulta la lista de atajos para conocer todas las opciones."
         },
         {
-          "es": "Al observar una partida, oyes las indicaciones, lo que teclea y los errores de la persona seleccionada según tus propios ajustes de Teclamanía. Usa las teclas del 1 al 8 para elegir a una persona según su posición en la mesa. Ctrl+O repite la indicación actual. La escritura libre y la práctica en solitario con un texto propio se mantienen privadas."
+          "es": "Al observar una partida, oyes las indicaciones, lo que teclea y los errores de la persona seleccionada según tus propios ajustes de Teclamanía. Usa las teclas del 1 al 8 para elegir a una persona según su posición en la mesa. Según el modo, puedes usar los mismos atajos que esa persona para repetir o deletrear la palabra, escuchar lo que queda de la palabra o de la frase y consultar el progreso. Si la mesa es pública, también puedes observar una partida individual con texto pegado."
         },
         {
           "es": "Al transcribir textos no tienes que respetar las mayúsculas y minúsculas ni reproducir todos los signos tipográficos especiales. El juego admite equivalentes más sencillos que puedes escribir con el teclado. Esto se aplica a los distintos tipos de comillas, espacios, guiones y puntos suspensivos.\nSi el texto contiene números, el juego te indicará que debes introducirlos con cifras."

@@ -261,14 +261,17 @@ module GameRoomTyping
 
     def sentence_start?; !!@document.tokens[@position]&.sentence_start; end
 
-    def remaining_sentence
+    def remaining_sentence(byte_limit: nil)
       token = @document.tokens[@position]
       return nil unless token
       return @sentences[token.sentence] if token.sentence_start
       words = [token.text]
+      bytes = token.text.bytesize
       index = @position + 1
       while (part = @document.tokens[index]) && part.sentence == token.sentence
         words << part.text
+        bytes += part.text.bytesize + 1
+        break if byte_limit && bytes > byte_limit
         index += 1
       end
       words.join(' ')

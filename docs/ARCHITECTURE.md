@@ -42,8 +42,11 @@ entered prefix. Presentation never replaces the engine's raw input.
 For live observation, Typoholism batches prompts, translated keystrokes and
 audio cues on its own private Communications event lane. Authenticated room
 observers select a human seat and use their local speech and sound settings.
-Late observers receive the current prompt. The lane closes on a save or a
-control change and excludes private solo writing and personal solo texts.
+Late observers receive the current prompt. The reading shortcuts request
+read-only help from the selected player without changing their timers or
+assistance flags. The lane closes on a save or a control change. A public
+LiveSessions table allows observation of solo transcription of pasted text.
+Unrestricted solo writing and unshared personal text on private tables stay local.
 
 Survival leaderboards use two Elten application tables, one for private account
 records and one for scores published with consent. The foreground completion

@@ -169,10 +169,9 @@ module GameSurfaces
     end
 
     def handle_command(command, _payload = {})
-      observation = command == 'typing_observe_repeat' || /\Atyping_watch_[1-8]\z/.match?(command)
-      return false unless %w[typing_spell typing_repeat typing_finish typing_status typing_sentence typing_word_rest].include?(command) ||
-        observation
-      return false unless @spec.enabled || command == 'typing_status' || observation
+      watch = @spec.watching && /\Atyping_watch_[1-8]\z/.match?(command)
+      return false unless watch || %w[typing_spell typing_repeat typing_finish typing_status typing_sentence typing_word_rest].include?(command)
+      return false unless @spec.enabled || command == 'typing_status' || (@spec.watching && command != 'typing_finish')
       return false if @spec.own_text && %w[typing_spell typing_repeat].include?(command)
       return false if command == 'typing_sentence' && !@spec.remaining_sentence
       return false if command == 'typing_word_rest' && !@spec.remaining_word

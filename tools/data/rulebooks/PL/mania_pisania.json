@@ -86,7 +86,7 @@
           "pl": "W trakcie gry możesz korzystać z odczytywania słów (ctrl+o) oraz ich literowania (ctrl+l), a także innych skrótów do powtarzania fragmentów tekstu. Zajrzyj na listę skrótów, aby zapoznać się ze wszystkimi możliwościami."
         },
         {
-          "pl": "Podczas obserwacji słyszysz słowa do wpisania, pisanie i błędy wybranego gracza zgodnie z własnymi ustawieniami Manii pisania. Klawisze 1–8 wybierają gracza według kolejności miejsc, a Ctrl+O powtarza bieżące słowo. Samodzielne pisanie i ćwiczenia z własnym tekstem pozostają prywatne."
+          "pl": "Podczas obserwacji słyszysz słowa do wpisania, pisanie i błędy wybranego gracza zgodnie z własnymi ustawieniami Manii pisania. Klawisze 1–8 wybierają gracza według kolejności miejsc. W zależności od trybu możesz tymi samymi skrótami co gracz powtórzyć lub przeliterować słowo, odczytać resztę słowa albo zdania i sprawdzić postęp. Możesz też obserwować rozgrywkę jednoosobową z wklejonym tekstem, jeśli stół jest publiczny."
         },
         {
           "pl": "Podczas przepisywania tekstów nie musisz odtwarzać wielkości liter ani wszystkich ozdobnych znaków typograficznych. Gra akceptuje ich prostsze odpowiedniki dostępne na klawiaturze. Dotyczy to wszystkich odmian cudzysłowów, spacji, myślników oraz wielokropka.\nJeśli w tekście występują liczby, gra poinformuje Cię, że należy wpisać je cyframi."
