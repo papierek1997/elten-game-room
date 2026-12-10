@@ -306,8 +306,14 @@ Adjust volume without leaving the game:
 - Shift+F2 — previous sound group.
 - Shift+F3 — next sound group.
 - Ctrl+F2 — enable or disable additional game sound effects.
+- Ctrl+F5 / Ctrl+F6 — lower or raise all Power Games sounds.
+- Shift+F5 / Shift+F6 — lower or raise background music in all games.
 
-Select a group, then adjust its volume. Control all sounds together or
+The F5 and F6 shortcuts change the volume by one percentage point. Hold
+a shortcut to adjust the level faster. When you release it after holding,
+you hear the final level.
+
+F2 and F3 adjust the selected group. Control all sounds together or
 separate groups for gameplay, chat, people joining and leaving, and invitations
 and notifications. The same levels are in Settings → Sounds.
 Ctrl+F2 does not silence sounds essential to play, such as the ball
@@ -317,6 +323,10 @@ In the same category, choose your own background music: select a local audio
 or MIDI file and a volume separately for menus and gameplay. Both are off
 by default. During a game, the gameplay track replaces the menu track;
 afterwards the menu track returns. These choices affect only what you hear.
+
+Use “All game background music” to adjust gameplay music together, including
+the music enabled in Krowa's settings. The menu background has its own level.
+In Duck Racing, the background goes quiet during Simon, Audio Ball and Axel Pong.
 
 On the first launch, Power Games offers to download optional game soundtracks
 (about 84 MB). You can download them later under Settings → Sounds, using
@@ -539,6 +549,8 @@ This list covers the program's common controls. Use F1 for a specific game's com
 - Shift+F2 — select the previous sound group.
 - Shift+F3 — select the next sound group.
 - Ctrl+F2 — enable or disable additional game sound effects.
+- Ctrl+F5 / Ctrl+F6 — lower or raise all Power Games sounds.
+- Shift+F5 / Shift+F6 — lower or raise background music in all games.
 - Ctrl+F4 — read connection latency.
 
 ### At a table

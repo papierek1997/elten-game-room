@@ -70,6 +70,17 @@ GameRoomSoundOutput.apply(program, rounded, 0.2, continuous: true)
 assert(rounded.instance_variable_get(:@writes) == 1, 'Float rounding caused repeated native volume writes')
 rounding_output.close
 
+live = GameRoomSoundOutput.new(program, audio_game: false, covered: -> { false })
+playing = OutputTestSound.new(0.0)
+live.apply(playing, 0.4, continuous: true, restart: true, silent: false)
+live.master_changed(50, 49)
+assert((playing.volume - 0.392).abs < 0.000001, 'Master change did not reach an already playing sound immediately')
+live.master_changed(49, 0)
+assert(playing.volume.zero?, 'Master mute did not reach an already playing sound')
+live.master_changed(0, 1)
+assert((playing.volume - 0.008).abs < 0.000001, 'Master unmute lost the gain of a still-playing sound')
+live.close
+
 old = GameRoomSoundOutput.new(program, audio_game: true, covered: -> { false })
 replacement = GameRoomSoundOutput.new(program, audio_game: false, covered: -> { true })
 old.close

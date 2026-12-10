@@ -319,8 +319,14 @@ Puedes regular el volumen sin salir del juego:
 - Shift+F2 — grupo de sonidos anterior.
 - Shift+F3 — grupo de sonidos siguiente.
 - Ctrl+F2 — activar o desactivar los efectos adicionales de las partidas.
+- Ctrl+F5 / Ctrl+F6 — bajar o subir el volumen de todos los sonidos de Power Games.
+- Shift+F5 / Shift+F6 — bajar o subir el volumen de la música de fondo de todas las partidas.
 
-Elige primero un grupo y después ajusta su volumen. Puedes controlar todos
+Los atajos con F5 y F6 cambian el volumen en un punto porcentual. Mantén
+pulsado el atajo para ajustar el nivel más rápido. Al soltarlo, oirás
+el nivel final.
+
+F2 y F3 ajustan el volumen del grupo seleccionado. Puedes controlar todos
 los sonidos juntos o separar juego, chat, entradas y salidas e invitaciones
 y notificaciones. Los mismos niveles están en Ajustes → Sonidos.
 Ctrl+F2 no silencia los sonidos imprescindibles para jugar, como la pelota
@@ -331,6 +337,11 @@ un archivo local de audio o MIDI y un volumen por separado para los menús
 y para las partidas. Ambas opciones están desactivadas inicialmente.
 Al comenzar una partida, la música de juego sustituye a la de los menús;
 al terminar vuelve la de los menús. Solo afecta a lo que tú escuchas.
+
+Usa «Toda la música de fondo de las partidas» para ajustar en conjunto la
+música durante el juego, incluida la que se activa en la configuración de
+Krowa. La música de los menús tiene su propio volumen. En las carreras de
+patos, la música de fondo se silencia durante Simon, Audio Ball y Axel Pong.
 
 La primera vez que abras Power Games, podrás descargar música para las
 partidas (unos 84 MB). También puedes hacerlo más tarde con «Descargar música
@@ -576,6 +587,8 @@ Esta lista cubre los controles comunes del programa. Para las órdenes de un jue
 - Shift+F2 — seleccionar el grupo de sonidos anterior.
 - Shift+F3 — seleccionar el grupo de sonidos siguiente.
 - Ctrl+F2 — activar o desactivar los efectos de sonido adicionales de las partidas.
+- Ctrl+F5 / Ctrl+F6 — bajar o subir el volumen de todos los sonidos de Power Games.
+- Shift+F5 / Shift+F6 — bajar o subir el volumen de la música de fondo de todas las partidas.
 - Ctrl+F4 — leer la latencia de conexión.
 
 ### En una mesa

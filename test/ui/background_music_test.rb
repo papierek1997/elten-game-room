@@ -1,5 +1,6 @@
 require_relative '../../lib/background_music'
 require_relative '../../lib/game_sound_output'
+require_relative '../../lib/mania_pisania/survival_music'
 
 class BackgroundSoundProbe
   attr_accessor :volume
@@ -137,4 +138,38 @@ music.without_downloaded_tracks(owned_file: ->(path) { File.identical?(path, __F
   raise 'A pack file selected as custom background was still open' unless custom.closed? && pack_sounds.last.equal?(custom)
 end
 music.close
+
+values['sound_volumes']['music'] = 50
+music.enter
+raise 'Game music gain altered the menu background' unless pack_sounds.last.volume == 0.4
+values['background_music']['game']['enabled'] = true
+music.game(owner, replay, game_id: 'uno')
+raise 'Game music gain did not scale the custom soundtrack' unless pack_sounds.last.volume == 0.15
+values['background_music']['game']['enabled'] = false
+pack_installed = true
+music.update
+raise 'Game music gain did not scale the downloaded soundtrack' unless pack_sounds.last.volume == 0.15
+music.close
+
+timed_sound = Class.new(BackgroundSoundProbe) do
+  attr_accessor :position
+  def length; 8.0; end
+  def frequency; 44_100; end
+  def frequency_attribute; @frequency_attribute ||= Struct.new(:value).new; end
+  def playing?; played; end
+end.new
+timed_program = Object.new
+music_gain = 0.5
+timed_program.define_singleton_method(:create_sound_from_asset) { |*, **| timed_sound }
+timed_program.define_singleton_method(:manage) { |_| }
+timed_program.define_singleton_method(:release) { |sound, close:| sound.close if close }
+timed_program.define_singleton_method(:game_room_music_gain) { music_gain }
+timed = GameRoomTyping::SurvivalMusic.new(timed_program, difficulty: 'easy', settings: {'music_volume' => 80})
+timed.start(rate: 1.25, position: 2.0)
+raise 'Survival music ignored the common volume' unless timed_sound.volume == 0.4
+music_gain = 0
+timed.update_volume
+raise 'Muting Survival music altered round timing' unless timed_sound.volume.zero? && timed_sound.playing? &&
+  timed_sound.position == 2.0 && timed_sound.frequency_attribute.value == 55_125.0
+timed.close
 puts 'Background music: local loops, nested forms, game transition, volume, cleanup and unavailable file passed.'

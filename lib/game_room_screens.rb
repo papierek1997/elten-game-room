@@ -384,8 +384,10 @@ module GameRoomScreens
       invitation_policy, watched_games, watched_contacts, invitation_blacklist = notification_controls(watched_header)
       levels = GameRoomPreferences.sound_volumes(@values)
       volume_fields = GameRoomPreferences::SOUND_GROUPS.to_h do |group|
-        [group, ListBox.new((0..100).map { |level| GameRoomContent.utf8("#{level}%") },
-          header: GameRoomContent.utf8(_(GameRoomUI::VOLUME_LABELS.fetch(group))), index: levels.fetch(group), quiet: true)]
+        steps = group == 'music' ? 100.downto(0) : 0.upto(100)
+        [group, ListBox.new(steps.map { |level| GameRoomContent.utf8("#{level}%") },
+          header: GameRoomContent.utf8(_(GameRoomUI::VOLUME_LABELS.fetch(group))),
+          index: sound_volume_index(group, levels.fetch(group)), quiet: true)]
       end
       hrtf = hrtf_controls
       backgrounds, background_fields = background_music_controls
@@ -446,8 +448,8 @@ module GameRoomScreens
       # Function-key edits in Settings affect the same staged values as the
       # lists. Cancel discards both; Save persists them together, without I/O
       # on every arrow movement.
-      form.game_room_volume_reader = -> { volume_fields.to_h { |group, field| [group, field.index.to_i] } }
-      form.game_room_volume_writer = ->(group, level) { volume_fields.fetch(group).index = level }
+      form.game_room_volume_reader = -> { volume_fields.to_h { |group, field| [group, sound_volume_index(group, field.index.to_i)] } }
+      form.game_room_volume_writer = ->(group, level) { volume_fields.fetch(group).index = sound_volume_index(group, level) }
       form.accept_button = save_button
       form.cancel_button = cancel_button
       refresh_section = lambda do
@@ -535,6 +537,10 @@ module GameRoomScreens
     end
 
     private
+
+    def sound_volume_index(group, value)
+      group == 'music' ? 100 - value : value
+    end
 
     def background_music_controls
       backgrounds = GameRoomPreferences.background_music(@values)

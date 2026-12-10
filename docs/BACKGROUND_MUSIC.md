@@ -21,6 +21,15 @@ enabled custom in-game file takes priority.
 Both use **Game soundtrack volume**. Up increases and Down decreases either
 background volume.
 
+Ctrl+F5 and Ctrl+F6 lower and raise **All Power Games sounds**. Shift+F5 and
+Shift+F6 adjust **All game background music**. Each press changes its group
+by one percentage point. Hold the shortcut to repeat the adjustment. The
+live mix updates as the level changes, and releasing the shortcut announces
+the final level. The music group defaults to 100% and applies to
+downloaded and custom in-game backgrounds, Krowa's music and Typoholism's
+timed Survival music. The menu background uses its own level and the master
+volume. In Settings, shortcut edits follow the form's Save and Cancel actions.
+
 The native `Sound` decoder handles MP3, WAV, Ogg, Opus, FLAC, AAC/M4A, WMA,
 AIFF, tracker formats and MIDI (MID/MIDI/RMI), subject to the host's installed
 decoders. The picker filters these common formats. Native MIDI decoding was
@@ -52,7 +61,9 @@ effects. During a game the loop uses the same output gate as the other game
 sounds, including muting when the table is covered. It does not restart when
 the window is uncovered. A game can suppress the room background for a
 particular replay. Typoholism uses this during Survival to let its timed
-music play on its own. Existing per-game music retains its own controls.
+music play on its own. Duck Racing suspends the background from the
+preparation of a Simon, Audio Ball or Axel Pong challenge until it ends.
+Existing per-game music retains its own controls.
 If a selected track is disabled, its context is silent rather than playing the
 other background. No timer or polling was added for switching.
 

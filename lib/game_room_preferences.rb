@@ -6,7 +6,7 @@ module GameRoomPreferences
 
   INVITATION_POLICIES = %w[contacts nobody everyone].freeze
   ROOM_SOUND_NAMES = %w[connect disconnect conference_created].freeze
-  SOUND_GROUPS = %w[all game room chat notifications].freeze
+  SOUND_GROUPS = %w[all game room chat music notifications].freeze
   LOBBY_ANNOUNCEMENTS = %w[announce_table_created announce_player_joined announce_player_left announce_computer_changes].freeze
   LEGACY_SOUND_KEYS = {
     "game" => "game_sounds", "room" => "room_membership_sounds",
