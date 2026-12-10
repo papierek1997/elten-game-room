@@ -331,7 +331,9 @@ module GameRoomPong
 
     def emit_peer_effects(data)
       effects = rally_state.engine.host_effects(data['side'])
-      emit_peer_event(effects) if effects
+      # Keep the host's two draws and real Arcade effects. A no-op has no
+      # presentation or state change, but still queues ahead of the next hit.
+      emit_peer_event(effects) if effects && (effects['renew'] || effects['invisible'])
     end
 
     def emit_peer_walls

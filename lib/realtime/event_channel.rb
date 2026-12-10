@@ -6,12 +6,15 @@ module GameRoomRealtime
   class EventChannel < Channel
     LIMIT = 128
     EXPRESS_PREFIX = 'GR1:'.b.freeze
+    EXPRESS_REPEAT = 0.032
+    EXPRESS_HOLD = 0.5
+    EXPRESS_LOOKAHEAD = 4
     attr_writer :required_members
 
     def initialize(event_work: nil, event_work_factory: nil, express_action: nil, **args)
       super(**args)
       @express_action = express_action
-      @unconfirmed = {} if express_action
+      @unconfirmed, @express_waiting, @express_repeats = {}, {}, {} if express_action
       @event_work = Operation.new(clock: @clock, work: event_work, factory: event_work_factory)
       @event_outbox, @event_inbox = [], []
       @deliveries = []
@@ -38,6 +41,7 @@ module GameRoomRealtime
     def tick
       super
       dispatch_events
+      service_express
     rescue StandardError => error
       record_error(error, stage: :event_tick)
       reconnect(reason: 'EventTickFailed')
@@ -53,7 +57,8 @@ module GameRoomRealtime
         reconnect(reason: 'ReliableOutboxFull')
         return false
       end
-      @event_outbox << [@session, @event_generation, data.dup.freeze, required, @clock.call]
+      payload = data.dup.freeze
+      @event_outbox << [@session, @event_generation, payload, required, @clock.call, express]
       # Starting a finite worker does not run its RPC on this UI thread. Do
       # not wait for another form tick; also collect a completed prior send
       # before reusing its worker, preserving deliveries and FIFO ordering.
@@ -61,7 +66,7 @@ module GameRoomRealtime
       return false if @closed || @reconnect_requested
       if express && @express_action && @event_routing == :peers && !targets.empty? &&
           data.bytesize + EXPRESS_PREFIX.bytesize <= Protocol::MAX_BYTES && missing_required(required, targets).empty?
-        send_express_copy(data, targets)
+        start_express(payload, targets, required)
       end
       true
     rescue StandardError => error
@@ -99,10 +104,34 @@ module GameRoomRealtime
 
     private
 
+    def start_express(data, targets, required)
+      send_express_copy(data, targets)
+      return if required.empty? || @express_repeats.size >= LIMIT
+      # Spectators still get the normal send, but need no retry of a real
+      # player's low-latency input. Pin the original native recipient IDs.
+      ids = targets.filter_map { |target| target.id.to_s if required.include?(target.user.to_s.downcase) }.freeze
+      @express_repeats[data] ||= [@clock.call + EXPRESS_REPEAT, required, ids]
+    end
+
     def send_express_copy(data, targets)
       @session.send_unreliable(EXPRESS_PREFIX + data, to: targets)
     rescue StandardError => error
       raise unless Errors.expected?(error) # The reliable copy is already queued.
+    end
+
+    def service_express
+      return if !@express_action || @closed || @reconnect_requested
+      now = @clock.call
+      @express_waiting.delete_if { |_key, (_packet, at)| now - at >= EXPRESS_HOLD }
+      return if @express_repeats.empty? || !connected?
+      @express_repeats.delete_if do |data, (at, required, ids)|
+        next false if now < at
+        if now - at < EXPRESS_REPEAT * 3
+          targets = event_targets.select { |target| ids.include?(target.id.to_s) }
+          send_express_copy(data, targets) unless targets.empty? || !missing_required(required, targets).empty?
+        end
+        true
+      end
     end
 
     def dispatch_events
@@ -121,7 +150,7 @@ module GameRoomRealtime
           @metrics.observe(:queue_wait, value[4])
           @metrics.observe(:send_rpc, value[5])
           if value[2].respond_to?(:results)
-            @deliveries << [value[2], @clock.call, value[3]]
+            @deliveries << [value[2], @clock.call, value[3], value[6]]
           elsif value[2] != :no_recipients
             reconnect(reason: 'MissingReliableDeliveryResult')
           end
@@ -132,7 +161,12 @@ module GameRoomRealtime
         trace('reliable_send_timeout')
         reconnect
       end
-      @deliveries.delete_if do |delivery, started_at, required_ids|
+      check_event_deliveries
+      start_next_event
+    end
+
+    def check_event_deliveries
+      @deliveries.delete_if do |delivery, started_at, required_ids, data|
         by_id = delivery.results.to_h do |recipient, status|
           id = recipient.respond_to?(:id) ? recipient.id.to_s : recipient.to_s
           [id, status]
@@ -147,15 +181,20 @@ module GameRoomRealtime
           reconnect
           break
         end
-        !statuses.include?(:pending)
+        complete = !statuses.include?(:pending)
+        @express_repeats&.delete(data) if complete && data
+        complete
       end
+    end
+
+    def start_next_event
       return if @closed || @reconnect_requested || !connected? || @event_work.busy? || @event_outbox.empty?
       if @deliveries.length >= LIMIT
         reconnect(reason: 'ReliableDeliveryQueueFull')
         return
       end
       entry = @event_outbox.first
-      session, generation, data, required, queued_at = entry
+      session, generation, data, required, queued_at, express = entry
       unless session.equal?(@session) && generation == @event_generation
         @event_outbox.shift
         return
@@ -178,7 +217,7 @@ module GameRoomRealtime
             required_ids = targets.select { |target| required.include?(target.user.to_s.downcase) }.map { |target| target.id.to_s }
             at = @clock.call
             delivery = targets.empty? ? :no_recipients : session.send_reliable(data, to: targets)
-            [generation, nil, delivery, required_ids, at - queued_at, @clock.call - at]
+            [generation, nil, delivery, required_ids, at - queued_at, @clock.call - at, (data if express && @express_action)]
           else
             [generation, :recipients_missing, entry]
           end
@@ -216,6 +255,8 @@ module GameRoomRealtime
     def invalidate_events
       @event_generation += 1
       @unconfirmed&.clear
+      @express_waiting&.clear
+      @express_repeats&.clear
       @event_outbox.clear
       @event_inbox.clear
       @deliveries.clear
@@ -257,8 +298,10 @@ module GameRoomRealtime
       end
       return unless sequence_history_available?(@event_sequences, key)
       @event_sequences[key] = packet['n']
-      @event_inbox << [key, packet, @clock.call] unless confirmed
-      @last_packet_at = @clock.call
+      now = @clock.call
+      @event_inbox << [key, packet, now] unless confirmed
+      promote_express(key, now)
+      @last_packet_at = now
     end
 
     def receive_express(session, message)
@@ -267,15 +310,38 @@ module GameRoomRealtime
       sender = message.sender.user.to_s
       return unless authorized?(sender)
       key = sender.downcase
-      return if @unconfirmed.key?(key) || @unconfirmed.size >= LIMIT
-      return if !@event_sequences.key?(key) && @event_sequences.size + @unconfirmed.size >= SEQUENCE_HISTORY_LIMIT
+      return if !@event_sequences.key?(key) &&
+        @event_sequences.size + @unconfirmed.size + @express_waiting.size >= SEQUENCE_HISTORY_LIMIT
       packet = Protocol.decode(message.data.byteslice(EXPRESS_PREFIX.bytesize..), match: @match, epoch: @epoch)
-      # Never step past a missing ordered event. Until confirmed, at most
-      # one action per sender can reach the game's usual seat/turn checks.
-      return unless packet && packet['k'] == 'event' && packet['d']['action'] == @express_action &&
-        packet['n'] == @event_sequences.fetch(key, 0) + 1
+      return unless packet && packet['k'] == 'event' && packet['d']['action'] == @express_action
+      next_sequence = @event_sequences.fetch(key, 0) + 1
+      now = @clock.call
+      if packet['n'] == next_sequence
+        admit_express(key, packet, now)
+      elsif packet['n'].between?(next_sequence + 1, next_sequence + EXPRESS_LOOKAHEAD)
+        # A hit can arrive before an earlier wall cue or Arcade effect.
+        # Keep just the nearest future copy, without advancing the ordered lane.
+        held = @express_waiting[key]
+        if held ? packet['n'] < held[0]['n'] : @express_waiting.size < LIMIT
+          @express_waiting[key] = [packet, now]
+        end
+      end
+    end
+
+    def promote_express(key, now)
+      held = @express_waiting&.[](key)
+      return unless held
+      packet, received_at = held
+      following = @event_sequences.fetch(key) + 1
+      return if packet['n'] > following && now - received_at < EXPRESS_HOLD
+      @express_waiting.delete(key)
+      admit_express(key, packet, received_at) if packet['n'] == following && now - received_at < EXPRESS_HOLD && authorized?(key)
+    end
+
+    def admit_express(key, packet, received_at)
+      return if @unconfirmed.key?(key) || @unconfirmed.size >= LIMIT || @event_inbox.length >= LIMIT
       @unconfirmed[key] = packet
-      @event_inbox << [key, packet, @clock.call]
+      @event_inbox << [key, packet, received_at]
     end
 
     def attach(session)

@@ -285,17 +285,19 @@ module GameRoomPong
         return
       end
       result = play_sound(name, pan: pan, level: volume, pitch: pitch)
-      restart_ball(x, y, snapshot, viewer) if %w[serve hit shield_hit].include?(kind)
+      mix_ball_contact(x, y, snapshot, viewer, opening: kind == 'serve') if %w[serve hit shield_hit].include?(kind)
       result
     end
 
-    def restart_ball(x, y, snapshot, viewer)
+    def mix_ball_contact(x, y, snapshot, viewer, opening:)
       sound = @sounds['pong_ball']
       return unless sound
-      # Pygame Channel.play starts from the beginning at zero volume, then
-      # applies contact pan/gain. BASS play alone resumes the old position.
-      sound.volume = 0
-      sound.position = 0
+      # Start a new flight on serve. In a rally, preserve the rolling voice:
+      # muting and seeking the Opus decoder after the impact can interrupt it.
+      if opening
+        sound.volume = 0
+        sound.position = 0
+      end
       pan, volume = spatial(snapshot['p'][viewer], x, y, court_side(snapshot, viewer))
       level = snapshot['invisible'] || snapshot['b']['dy'] == 0 ? 0 : volume
       loop_sound('pong_ball', pan: pan, level: level)

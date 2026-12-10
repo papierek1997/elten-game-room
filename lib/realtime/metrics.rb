@@ -1,3 +1,5 @@
+require_relative '../game_room_background'
+
 module GameRoomRealtime
   # Local durations only. No payloads, user names, wall clocks, extra network
   # probes or per-frame disk writes. Endpoint latency is a cached UDP relay RTT,
@@ -6,8 +8,9 @@ module GameRoomRealtime
     INTERVAL = 10.0
     KEYS = %i[tick_gap queue_wait send_rpc receive_wait].freeze
 
-    def initialize(clock:)
+    def initialize(clock:, report_work: nil)
       @clock = clock
+      @report_work = report_work
       @next_report = clock.call + INTERVAL
       @maxima = {}
     end
@@ -29,7 +32,16 @@ module GameRoomRealtime
       latency = endpoint.latency if fast && endpoint.respond_to?(:latency)
       rtt = latency.is_a?(Numeric) && latency.finite? && latency >= 0 ? (latency * 1000).round : 'unavailable'
       fields = KEYS.map { |key| "#{key}_max_ms=#{values.key?(key) ? (values[key] * 1000).round : 'unavailable'}" }
-      Log.debug("Game Room Communications metrics role=#{role} generation=#{generation} relay_udp_rtt_ms=#{rtt} position_path=#{fast ? 'udp' : 'tcp_or_unknown'} #{fields.join(' ')}")
+      message = "Game Room Communications metrics role=#{role} generation=#{generation} relay_udp_rtt_ms=#{rtt} position_path=#{fast ? 'udp' : 'tcp_or_unknown'} #{fields.join(' ')}"
+      # The host logger writes to its synchronous file. A slow or saturated
+      # diagnostics worker may skip a window, never delay the game's frame.
+      @report_work ||= GameRoomBackground::Work.new
+      @report_work.take
+      GameRoomBackground.admit(@report_work) { Log.debug(message) }
+    end
+
+    def close
+      @report_work&.close
     end
   end
 end
