@@ -44,7 +44,21 @@ substitutes the OS date or performs clock HTTP in a UI callback or during backof
 
 While navigating periods, a statistics dialog may reuse its read boundary, collection start and canonical match records for up to 15 seconds; canonical records are capped at 4096. The schema is still verified on every operation. Explicit Refresh renews the metadata through year discovery, expiry refreshes it automatically on the next read, and any attempted write (including an uncertain one) invalidates it. This is a short consistent snapshot, not automatic background polling or permanent report caching.
 
-Historical and presence readers request at most 1000 rows, or the lower schema limit. The endpoint can return fewer rows than requested even while more data remains (the production schema permits 2000, but replies are capped at 1000). A nonempty short page is never proof of end-of-data. History advances by the actual distinct row count until an empty page; presence advances by the actual last ID until an empty page or its fixed upper ID boundary. Cancellation, account checks, canonical deduplication and snapshot bounds apply on every page. A malformed, repeated or failed later page raises an error instead of returning plausible partial totals. History therefore makes one final empty-page request on a nonempty snapshot; uploads and presence heartbeats are unaffected. No server records need rewriting to correct the formerly truncated reports.
+Historical and presence readers request at most 1000 rows, or the lower schema
+limit. Nonempty short pages are not end-of-data. History advances by the last
+actual row ID to its fixed upper boundary or an empty page. The native API
+accepts one comparison per column: use the more selective date bound on the
+server for a partial range and check both requested dates locally. Range
+metadata (minimum and maximum collected dates) comes from the same boundary.
+When the interval covers the entire snapshot, the first row for a match in
+ID order is already canonical. For a partial interval, check the batch of
+canonical IDs and only download individual first rows missing from the page.
+
+Cancellation, account checks and the immutable snapshot boundary apply on
+every page. A malformed, repeated or failed later page never yields a partial
+report. Changing the period cancels the obsolete read at the next UI update;
+the same worker takes the most recent selection. Neither report queries nor
+period changes modify historical records, uploads or presence heartbeats.
 
 ## Current room presence
 

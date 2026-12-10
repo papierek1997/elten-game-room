@@ -13126,7 +13126,7 @@ msgstr ""
 msgid "Collecting the answers."
 msgstr ""
 
-#: lib/game_statistics_screen.rb:289
+#: lib/game_statistics_screen.rb:299
 msgid "Collection started: %{date}."
 msgstr ""
 
@@ -13816,7 +13816,7 @@ msgstr ""
 msgid "Cover %{double} on %{train}."
 msgstr ""
 
-#: lib/game_statistics_screen.rb:295
+#: lib/game_statistics_screen.rb:305
 msgid "Coverage is partial. Older client versions and uncollected days may be missing."
 msgstr ""
 
@@ -14710,7 +14710,7 @@ msgstr ""
 msgid "Date"
 msgstr ""
 
-#: lib/game_statistics_screen.rb:284
+#: lib/game_statistics_screen.rb:294
 msgid "Date range: %{from} to %{to} (inclusive; Europe/Warsaw)"
 msgstr ""
 
@@ -19372,7 +19372,7 @@ msgstr ""
 msgid "Games added since version 2.0 are now selected for lobby messages, and future games will be selected automatically. Later manual deselections are remembered. This does not enable main-screen notifications."
 msgstr ""
 
-#: lib/game_statistics_screen.rb:300
+#: lib/game_statistics_screen.rb:310
 msgid "Games completed: %{count}"
 msgstr ""
 
@@ -19384,7 +19384,7 @@ msgstr ""
 msgid "Games shown on the main screen"
 msgstr ""
 
-#: lib/game_statistics_screen.rb:299
+#: lib/game_statistics_screen.rb:309
 msgid "Games started: %{count}"
 msgstr ""
 
@@ -19430,6 +19430,10 @@ msgstr ""
 
 #: lib/game_room_changelog.rb:378
 msgid "General settings now let you mute game sounds after switching to another window: all games, audio games only, or no muting. The default is no muting. Chat and table notifications remain audible, and the turn ding keeps its separate setting."
+msgstr ""
+
+#: lib/game_room_changelog.rb:963
+msgid "General statistics for longer periods, such as the last 30 days or a calendar year, are faster to load. Changing the period cancels the previous read."
 msgstr ""
 
 #: games/duck_racing_support/presentation.rb:542
@@ -25053,7 +25057,7 @@ msgstr ""
 msgid "No choices are available"
 msgstr ""
 
-#: lib/game_statistics_screen.rb:291
+#: lib/game_statistics_screen.rb:301
 msgid "No collection start date is available."
 msgstr ""
 
@@ -25454,7 +25458,7 @@ msgstr ""
 msgid "No special effect."
 msgstr ""
 
-#: lib/game_statistics_screen.rb:260
+#: lib/game_statistics_screen.rb:270
 msgid "No statistics were collected for this period."
 msgstr ""
 
@@ -27119,7 +27123,7 @@ msgstr ""
 msgid "Period"
 msgstr ""
 
-#: lib/game_statistics_screen.rb:283
+#: lib/game_statistics_screen.rb:293
 msgid "Period: %{period}"
 msgstr ""
 
@@ -27644,7 +27648,7 @@ msgstr ""
 msgid "Players take turns rolling once each. Press Enter when it is your turn. You have ten seconds to roll; if time runs out, the game rolls for you. The player with the highest result takes feathers equal to the difference from each opponent."
 msgstr ""
 
-#: lib/game_statistics_screen.rb:298
+#: lib/game_statistics_screen.rb:308
 msgid "Players: %{count}"
 msgstr ""
 
@@ -34111,7 +34115,7 @@ msgstr ""
 msgid "Statistics are unavailable. Try Refresh."
 msgstr ""
 
-#: lib/game_statistics_screen.rb:305
+#: lib/game_statistics_screen.rb:315
 msgid "Statistics could not be loaded. Check your connection and try Refresh."
 msgstr ""
 
@@ -36488,7 +36492,7 @@ msgstr ""
 msgid "The limit of consecutive hazard strokes was exceeded."
 msgstr ""
 
-#: lib/game_statistics_screen.rb:286
+#: lib/game_statistics_screen.rb:296
 msgid "The list of years could not be loaded. Try Refresh."
 msgstr ""
 
@@ -41264,7 +41268,7 @@ msgstr ""
 msgid "Visitors pay %{multiplier} times their dice total to %{owner}."
 msgstr ""
 
-#: lib/game_statistics_screen.rb:297
+#: lib/game_statistics_screen.rb:307
 msgid "Visitors: %{count}"
 msgstr ""
 
@@ -44771,7 +44775,7 @@ msgstr ""
 msgid "clubs"
 msgstr ""
 
-#: lib/game_statistics_screen.rb:285
+#: lib/game_statistics_screen.rb:295
 msgid "collection start (unknown)"
 msgstr ""
 

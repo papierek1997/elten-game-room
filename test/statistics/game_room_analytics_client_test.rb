@@ -93,6 +93,7 @@ class AnalyticsHttp
     if (method == "GET" && !suffix) || (method == "POST" && suffix == "query")
       selected = rows.select do |row|
         query.fetch("where", {}).all? do |key, value|
+          raise "Ambiguous where operator" if value.is_a?(Hash) && value.size != 1
           !value.is_a?(Hash) ? row[key] == value : value.all? do |operator, bound|
             case operator
             when "in" then bound.include?(row[key])
@@ -109,8 +110,9 @@ class AnalyticsHttp
         groups = columns.empty? ? {[] => selected} : selected.group_by { |row| row.values_at(*columns) }
         selected = groups.map do |keys, group|
           columns.zip(keys).to_h.merge(aggregates.to_h do |name, spec|
-            raise "Unexpected aggregate" unless spec["function"] == "min"
-            [name, group.map { |row| row[spec["column"]] }.min]
+            function = spec.fetch("function")
+            raise "Unexpected aggregate" unless %w[min max].include?(function)
+            [name, group.map { |row| row[spec["column"]] }.public_send(function)]
           end)
         end
       end
@@ -204,6 +206,39 @@ analytics_test("real SDK reads all server-shortened pages for history and presen
       assert(http.requests.all? { |q| q[:method] == "GET" && q[:path].end_with?("/schema") ||
         q[:method] == "POST" && q[:path].end_with?("/query") }, "Report issued a write through the SDK")
     end
+  end
+end
+
+analytics_test("the native SDK loads a leap year and a recent month within a bounded request budget") do
+  {year: [20240101, 20241231], month: [20261201, 20261230]}.each do |window, (from, to)|
+    store, http, = analytics_fixture(:history)
+    rows = http.rows.fetch("statistics_events")
+    rows.clear
+    row = lambda do |id, day, key = id|
+      EVENT.merge("__id" => id, "event_key" => format("%064x", key), "day_key" => day,
+        "kind" => id.even? ? "started" : "completed", "mode" => %w[humans bots solo][id % 3])
+    end
+    if window == :year
+      rows.concat((1..4601).map { |id| row.call(id, [from, 20240229, 20240731, to][id % 4]) })
+    else
+      rows.concat((1..400).map { |id| row.call(id, 20261130) })
+      rows.concat((401..1600).map { |id| row.call(id, [from, 20261215, to][id % 3]) })
+      rows.concat((1..100).map { |id| rows.fetch(id - 1).merge("__id" => 1600 + id, "day_key" => to) })
+    end
+    expected = rows.sort_by { |item| item.fetch("__id") }.uniq { |item| item.fetch("event_key") }
+      .select { |item| item.fetch("day_key").between?(from, to) }
+    bound = window == :year ? 8 : 24
+    http.override = ->(*) { raise IOError, "Long report exceeded #{bound} native requests" if http.requests.size > bound }
+    report = store.report(PERIOD.class.new(from, to))
+    %w[started completed].each do |kind|
+      assert(report.fetch(kind) == expected.count { |item| item.fetch("kind") == kind }, "#{window} report counted the wrong rows")
+      modes = report.fetch("games").first.fetch("modes")
+      modes.each do |mode, values|
+        assert(values.fetch(kind) == expected.count { |item| item.values_at("kind", "mode") == [kind, mode] },
+          "#{window} report got #{mode} #{kind} wrong")
+      end
+    end
+    puts "#{window}: #{rows.size} raw rows, #{http.requests.size} native requests, nonempty verified report"
   end
 end
 

@@ -959,7 +959,8 @@ module GameRoomChangelog
       build: 283,
       changes: [
         "Reduced brief freezes after an opponent returns the ball in online Axel Pong. Paddle speed and ball physics are unchanged.",
-        "Widget shortcuts no longer create another table while your current table is open. If you are still at a table but its window is closed, you can choose to return to it instead of creating a new one. Thanks to postukujący for the widget fix!"
+        "Widget shortcuts no longer create another table while your current table is open. If you are still at a table but its window is closed, you can choose to return to it instead of creating a new one. Thanks to postukujący for the widget fix!",
+        "General statistics for longer periods, such as the last 30 days or a calendar year, are faster to load. Changing the period cancels the previous read."
       ].freeze
     ).freeze
   ].freeze

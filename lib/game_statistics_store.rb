@@ -32,6 +32,8 @@ module GameRoomStatistics
 
   class Store
     KINDS = %w[visit player started completed].freeze
+    MATCH_KINDS = %w[started completed].freeze
+    READ_FIELDS = (Schema::FIELDS + ["__id"]).freeze
     MODES = %w[humans bots solo].freeze
     PAYLOAD_FIELDS = %w[kind game day_key mode match].freeze
     UPLOAD_CHUNK = 25
@@ -148,11 +150,10 @@ module GameRoomStatistics
         table = @api.table(client, @app_uuid, Schema::EVENTS)
         check_context!(cancellation_token)
         metadata = read_metadata(table, cancellation_token, reuse: reuse_snapshot)
-        snapshot, first_day = metadata.values_at(:id, :first_day)
+        first_day = metadata[:first_day]
         people, visitors, game_people, games, seen = {}, {}, {}, {}, {}
         totals = {"started" => 0, "completed" => 0}
-        each_record(table, period, snapshot, cancellation_token) do |row|
-          raise Unavailable, "Invalid statistics record" unless valid_record?(row)
+        each_record(table, period, metadata, cancellation_token) do |row|
           next if seen[row["event_key"]]
           seen[row["event_key"]] = true
           kind = row["kind"]
@@ -208,9 +209,9 @@ module GameRoomStatistics
       @read_snapshot = nil
       id = snapshot_id(table)
       check_context!(token)
-      first_day = collection_start(table, id)
+      first_day, last_day = collection_bounds(table, id)
       check_context!(token)
-      @read_snapshot = {id: id, first_day: first_day, at: @monotonic.call, canonical: {}}
+      @read_snapshot = {id: id, first_day: first_day, last_day: last_day, at: @monotonic.call, canonical: {}}
     end
 
     def snapshot_id(table)
@@ -223,55 +224,109 @@ module GameRoomStatistics
       row["__id"]
     end
 
-    def collection_start(table, snapshot)
-      return nil if snapshot <= 0
-      value = table.select(where: {"__id" => {"lte" => snapshot}},
-        aggregates: {"first_day" => {"function" => "min", "column" => "day_key"}}, limit: 1).first.to_h["first_day"]
-      raise Unavailable, "Invalid statistics collection date" unless valid_day?(value)
-      value
+    def collection_bounds(table, snapshot)
+      return if snapshot <= 0
+      rows = table.select(where: {"__id" => {"lte" => snapshot}},
+        aggregates: {"first_day" => {"function" => "min", "column" => "day_key"},
+          "last_day" => {"function" => "max", "column" => "day_key"}}, limit: 1)
+      first, last = rows.first.values_at("first_day", "last_day") if rows.is_a?(Array) && rows.one? && rows.first.is_a?(Hash)
+      unless valid_day?(first) && valid_day?(last) && first <= last
+        raise Unavailable, "Invalid statistics collection date"
+      end
+      [first, last]
     end
 
-    def each_record(table, period, snapshot, token)
-      where = period_scope(period).merge("__id" => {"lte" => snapshot})
-      return if snapshot <= 0
-      offset, previous = 0, nil
+    def each_record(table, period, metadata, token)
+      from, to = period.from_day, period.to_day
+      dates = period_dates(from, to)
+      upper, first, last = metadata.values_at(:id, :first_day, :last_day)
+      return if upper.zero? || to < first || (from && from > last)
+
+      whole_snapshot = (!from || from <= first) && to >= last
+      scope = whole_snapshot ? {} : period_scope(dates, first, last)
+      cursor = 0
+      seen_matches, cache = {}, metadata.fetch(:canonical)
       loop do
         check_context!(token)
-        rows = table.select(where: where, columns: Schema::FIELDS, distinct: true,
-          order: [["event_key", "asc"], ["day_key", "asc"]], limit: @page_limit, offset: offset)
+        # ELTEN accepts only one comparison per column. Read forward and
+        # discard the suffix beyond the confirmed append-only boundary.
+        rows = table.select(where: scope.merge("__id" => {"gte" => cursor + 1}),
+          columns: READ_FIELDS, order: [["__id", "asc"]], limit: @page_limit)
         check_context!(token)
         raise Unavailable, "Invalid statistics page" unless rows.is_a?(Array) && rows.length <= @page_limit
         break if rows.empty?
-        raise Unavailable, "Statistics pagination did not advance" if rows == previous
-        rows.each { |row| raise Unavailable, "Invalid statistics record" unless valid_record?(row) }
-        keys = rows.select { |row| %w[started completed].include?(row["kind"]) }.map { |row| row["event_key"] }.uniq
-        canonical = canonical_records(table, keys, snapshot, token)
+        candidates, selected = {}, []
         rows.each do |row|
-          row = canonical.fetch(row["event_key"], row)
-          yield row if row["day_key"] <= period.to_day && (!period.from_day || row["day_key"] >= period.from_day)
+          unless row.is_a?(Hash) && row["__id"].is_a?(Integer) && row["__id"] > cursor
+            raise Unavailable, "Invalid or out-of-order statistics record"
+          end
+          cursor = row["__id"]
+          next if cursor > upper
+          unless valid_record?(row) && row["day_key"].between?(first, last) && matches_scope?(row, scope)
+            raise Unavailable, "Invalid statistics record"
+          end
+          next unless in_period?(row, from, to)
+
+          selected << row
+          key = row["event_key"]
+          if MATCH_KINDS.include?(row["kind"]) && !seen_matches.key?(key)
+            candidates[key] = row
+            seen_matches[key] = true
+          end
         end
-        # The endpoint may shorten a nonempty page below the schema/request
-        # limit. Only an empty response proves that this snapshot is exhausted.
-        offset += rows.length
-        previous = rows
+        # If every date is included, the first row in this ID scan is already
+        # the canonical row. A bounded period copies only older missing rows.
+        canonical = whole_snapshot ? candidates : canonical_records(table, candidates, upper, token, cache)
+        selected.each do |row|
+          if MATCH_KINDS.include?(row["kind"])
+            key = row["event_key"]
+            next unless candidates[key].equal?(row)
+            row = canonical.fetch(key)
+          end
+          yield row if in_period?(row, from, to)
+        end
+        break if cursor >= upper
       end
     end
 
-    def canonical_records(table, keys, snapshot, token)
-      cache = @read_snapshot && @read_snapshot[:id] == snapshot ? @read_snapshot[:canonical] : {}
-      records = keys.each_with_object({}) { |key, found| found[key] = cache[key] if cache.key?(key) }
-      (keys - records.keys).each_slice([@page_limit, 100].min) do |chunk|
-        found = first_records(table, chunk, token: token, snapshot: snapshot, require_all: true)
-        raise Unavailable, "Invalid canonical match kind" unless found.values.all? { |row| %w[started completed].include?(row["kind"]) }
-        records.merge!(found)
-        found.each { |key, row| cache[key] = row.freeze }
+    def in_period?(row, from, to)
+      row["day_key"] <= to && (!from || row["day_key"] >= from)
+    end
+
+    def matches_scope?(row, scope)
+      filter = scope["day_key"]
+      case filter
+      when Integer then row["day_key"] == filter
+      when Hash then filter["gte"] ? row["day_key"] >= filter["gte"] : row["day_key"] <= filter.fetch("lte")
+      else true
+      end
+    end
+
+    def canonical_records(table, candidates, snapshot, token, cache)
+      records = candidates.keys.to_h { |key| [key, cache[key]] }.compact
+      (candidates.keys - records.keys).each_slice([@page_limit, 100].min) do |chunk|
+        first = first_record_ids(table, chunk, token, snapshot: snapshot)
+        older = {}
+        first.each do |key, id|
+          row = candidates.fetch(key)
+          raise Unavailable, "Invalid canonical statistics identity" if id > row["__id"]
+          id == row["__id"] ? records[key] = row : older[key] = id
+        end
+        records.merge!(records_by_id(table, older, token))
+        raise Unavailable, "Invalid canonical match kind" unless chunk.all? { |key| MATCH_KINDS.include?(records.fetch(key)["kind"]) }
+        chunk.each { |key| cache[key] = records.fetch(key).freeze }
         cache.shift while cache.length > CANONICAL_CACHE_LIMIT
       end
       records
     end
 
     def first_records(table, keys, token:, require_all:, snapshot: nil)
-      first = lookup_pages(keys, "event_key", token, optional: !require_all) do |pending|
+      expected = first_record_ids(table, keys, token, snapshot: snapshot, optional: !require_all)
+      records_by_id(table, expected, token)
+    end
+
+    def first_record_ids(table, keys, token, snapshot: nil, optional: false)
+      first = lookup_pages(keys, "event_key", token, optional: optional) do |pending|
         scope = {"event_key" => {"in" => pending}}
         scope["__id"] = {"lte" => snapshot} if snapshot
         table.select(where: scope, columns: ["event_key"], group_by: ["event_key"],
@@ -280,9 +335,12 @@ module GameRoomStatistics
       raise Unavailable, "Invalid canonical statistics identities" unless first.all? { |row|
         row["first_id"].is_a?(Integer) && row["first_id"] > 0 && (!snapshot || row["first_id"] <= snapshot)
       }
-      expected = first.to_h { |row| [row["event_key"], row["first_id"]] }
+      first.to_h { |row| [row["event_key"], row["first_id"]] }
+    end
+
+    def records_by_id(table, expected, token)
       rows = lookup_pages(expected.values, "__id", token) do |pending|
-        table.select(where: {"__id" => {"in" => pending}}, columns: Schema::FIELDS + ["__id"], limit: pending.length)
+        table.select(where: {"__id" => {"in" => pending}}, columns: READ_FIELDS, limit: pending.length)
       end
       unless rows.length == expected.size && rows.all? { |row| valid_record?(row) && expected[row["event_key"]] == row["__id"] }
         raise Unavailable, "Invalid canonical statistics records"
@@ -312,14 +370,25 @@ module GameRoomStatistics
       result
     end
 
-    def period_scope(period)
-      raise ArgumentError, "Invalid statistics period" unless valid_day?(period.to_day)
-      return {"day_key" => {"lte" => period.to_day}} if period.from_day == nil
-      raise ArgumentError, "Invalid statistics period" unless valid_day?(period.from_day)
-      first = Date.strptime(period.from_day.to_s, "%Y%m%d")
-      last = Date.strptime(period.to_day.to_s, "%Y%m%d")
+    def period_dates(from, to)
+      raise ArgumentError, "Invalid statistics period" unless valid_day?(to)
+      last = Date.strptime(to.to_s, "%Y%m%d")
+      return [nil, last] unless from
+      raise ArgumentError, "Invalid statistics period" unless valid_day?(from)
+      first = Date.strptime(from.to_s, "%Y%m%d")
       raise ArgumentError, "Invalid statistics period length" unless (last - first).between?(0, 365)
-      {"day_key" => {"in" => (first..last).map { |day| day.strftime("%Y%m%d").to_i }}}
+      [first, last]
+    end
+
+    def period_scope(dates, first_day, last_day)
+      first, last = dates
+      return {"day_key" => last.strftime("%Y%m%d").to_i} if first == last
+      before = first ? first - Date.strptime(first_day.to_s, "%Y%m%d") : 0
+      after = Date.strptime(last_day.to_s, "%Y%m%d") - last
+      # Use the more selective date bound on the server without an IN list
+      # for every day. Recheck both requested bounds before counting locally.
+      filter = before > after ? {"gte" => first.strftime("%Y%m%d").to_i} : {"lte" => last.strftime("%Y%m%d").to_i}
+      {"day_key" => filter}
     end
 
     def valid_record?(row)

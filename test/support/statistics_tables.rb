@@ -50,6 +50,7 @@ class StatisticsMemoryTable
     selected = @rows.map { |row| masked(row) }.select do |row|
       where.all? do |key, value|
         if value.is_a?(Hash)
+          raise "Ambiguous where operator" unless value.size == 1
           value.all? do |operator, expected|
             case operator
             when "in" then expected.include?(row[key])
@@ -67,8 +68,9 @@ class StatisticsMemoryTable
       groups = group_by ? selected.group_by { |row| group_by.map { |key| row[key] } } : {[] => selected}
       selected = groups.map do |keys, rows|
         values = aggregates.to_h do |name, spec|
-          raise "Unsupported aggregate #{spec.inspect}" unless spec["function"] == "min"
-          [name, rows.map { |row| row[spec["column"]] }.compact.min]
+          function = spec.fetch("function")
+          raise "Unsupported aggregate #{spec.inspect}" unless %w[min max].include?(function)
+          [name, rows.map { |row| row[spec["column"]] }.compact.public_send(function)]
         end
         (group_by || []).zip(keys).to_h.merge(values)
       end
@@ -88,6 +90,10 @@ class StatisticsMemoryTable
   def masked(row)
     return row.dup unless @identity
     row.merge(GameRoomStatistics::Schema::HIDDEN.to_h { |key| [key, nil] })
+  end
+
+  def self.history_page?(query)
+    query[:order] == [["__id", "asc"]] && query[:where].dig("__id", "gte")
   end
 end
 

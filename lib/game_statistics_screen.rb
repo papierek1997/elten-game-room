@@ -158,7 +158,7 @@ class GameRoomStatisticsScreen
   def request_data(refresh_years: false)
     return if @closed
     return if covers_selection?(@pending_request, refresh_years)
-    if covers_selection?(@active_request, refresh_years)
+    if covers_selection?(@active_request, refresh_years) && !@active_token&.cancelled?
       @pending_request = nil
       return
     end
@@ -207,7 +207,12 @@ class GameRoomStatisticsScreen
       result ||= {years: nil, data: nil}
       # Year discovery is useful even if the user has already selected a
       # different period. It must still belong to the same confirmed date.
-      if request[:refresh_years] && request[:date] == @date
+      superseded = @active_token.equal?(@superseded_token)
+      if request[:refresh_years] && request[:date] == @date && superseded && result[:years].nil?
+        # Year discovery was interrupted with the obsolete report. Transfer
+        # that refresh to the replacement without announcing a failed read.
+        @pending_request = @pending_request.merge(refresh_years: true).freeze if @pending_request
+      elsif request[:refresh_years] && request[:date] == @date
         @years_unavailable = result[:years].nil?
         @years = result[:years] unless @years_unavailable
         previous_key = @period&.key
@@ -215,13 +220,18 @@ class GameRoomStatisticsScreen
         render_periods
         request_data if @period&.key != previous_key
       end
-      if !@pending_request && covers_selection?(request)
+      if !superseded && !@pending_request && covers_selection?(request)
         render_data(result[:data])
         if @form.fields[@form.index].equal?(@summary) && @form.game_room_hotkeys_active? && !@form.game_room_background_help?
           @summary.focus
         end
       end
-      @active_request = @active_token = nil
+      @active_request = @active_token = @superseded_token = nil
+    elsif @active_token && !@active_token.cancelled? && (@pending_request || !@period)
+      # Coalesce movements before the next UI update. Cancellation stops a
+      # long obsolete read, but its replacement still uses the same worker.
+      @superseded_token = @active_token
+      @active_token.cancel
     end
     start_pending
     !!(@active_request || @pending_request)
@@ -244,7 +254,7 @@ class GameRoomStatisticsScreen
   rescue EltenAPI::Tasks::Cancelled
     nil
   rescue StandardError => error
-    log_read_error(error)
+    log_read_error(error) unless token.cancelled?
     nil
   end
 

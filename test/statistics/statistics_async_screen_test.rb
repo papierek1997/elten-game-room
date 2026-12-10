@@ -12,7 +12,6 @@ data = {'visitors' => 12, 'players' => 8, 'started' => 6, 'completed' => 4,
   'first_day' => 20261001, 'partial' => false, 'games' => []}
 ui = Thread.current
 reads = []
-gate = Queue.new
 entered = Queue.new
 runtime = TestTaskRuntime.new('statistics-responsive')
 screen = nil
@@ -26,13 +25,18 @@ def statistics_frame(form, keys: [])
   $activecontrols = []
   form.update
 end
-reader = lambda do |period, *_tokens|
+first_token = nil
+reader = lambda do |period, token|
   reads << [period.key, Thread.current]
   # The old path calls the reader before constructing its form. Do not hang
   # that negative control: its UI-thread read is the regression assertion.
   if Thread.current != ui
+    first_token = token if period.key == 'today'
     entered << period.key
-    gate.pop if period.key == 'today'
+    if period.key == 'today'
+      raise 'Obsolete HTTP read was not cancelled' unless token.wait(3)
+      token.raise_if_cancelled!
+    end
   end
   data.merge('visitors' => period.key == 'today' ? 12 : 99)
 end
@@ -51,7 +55,6 @@ Form.driver = lambda do |form|
   end
   assert(form.index == 1 && reads.map(&:first) == ['today'], 'Period changes blocked or started concurrent reads')
   assert(table.rows.empty? && summary.text == 'Loading statistics', 'Old counts survived a pending period change')
-  gate << true
   Timeout.timeout(5) do
     loop do
       statistics_frame(form)
@@ -59,6 +62,7 @@ Form.driver = lambda do |form|
       Thread.pass
     end
   end
+  assert(first_token.cancelled?, 'Moving to a new period did not cancel the old network read')
   assert(reads.map(&:first) == %w[today last_365], 'Rapid navigation did not coalesce to the latest period')
   assert(summary.text.include?('Last 365') && form.index == 1, 'Stale report replaced the selected period or focus')
   assert(periods.options.include?('2025'), 'Initial year discovery was lost when the period changed')
@@ -74,7 +78,7 @@ begin
     screen.run
   end
 ensure
-  gate << true
+  first_token&.cancel
   runtime.close
 end
 

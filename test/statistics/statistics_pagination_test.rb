@@ -35,7 +35,11 @@ module StatisticsPaginationTest
   end
 
   def self.pages(table)
-    table.queries.select { |query| query[:distinct] }
+    table.queries.select { |query| StatisticsMemoryTable.history_page?(query) }
+  end
+
+  def self.cursors(table)
+    pages(table).map { |q| q[:where].dig("__id", "gte") }
   end
 
   def self.run(name)
@@ -55,10 +59,9 @@ module StatisticsPaginationTest
       report = store.report(Period.new(nil, 20260930))
       check(report.values_at("started", "completed") == [1002, 1001], "Truncated match totals")
       check(report["games"].first["modes"]["bots"] == {"started" => 1002, "completed" => 1001}, "Truncated game/mode totals")
-      offsets = (0..2003).step(cap).to_a
-      offsets << 2003 unless offsets.last == 2003
-      check(pages(table).map { |q| q[:offset] } == offsets, "Did not advance by actual distinct rows through empty tail")
-      check(pages(table).all? { |q| q[:limit] == 1000 && q[:where]["__id"] == {"lte" => 2004} }, "Unbounded page or changing snapshot")
+      check(cursors(table) == (1..2004).step(cap).to_a, "Did not follow actual IDs across short pages")
+      check(pages(table).all? { |q| q[:limit] == 1000 && q[:offset].zero? }, "Unbounded page or offset scans")
+      check(table.queries.none? { |q| q[:group_by] }, "Whole snapshot looked up canonical matches again")
       check(table.rows.length == 2004 && table.bulk_calls.empty?, "Reading changed history")
     end
   end
@@ -69,11 +72,11 @@ module StatisticsPaginationTest
       table.rows.concat((1..count).map { |id| row(id) })
       check(store.report(Period.new(nil, 20260930))["visitors"] == count, "Exact-sized pages lost visitors")
       size = [cap, declared, 1000].min
-      check(pages(table).map { |q| q[:offset] } == (0..count).step(size).to_a, "Exact multiple has no empty tail")
+      check(cursors(table) == (1..count).step(size).to_a, "Exact multiple scanned past its fixed boundary")
       check(table.queries.all? { |q| q[:limit] <= [declared, 1000].min }, "Ignored the lower schema limit")
       table.queries.clear
       check(store.report(Period.new(20260101, 20260101))["visitors"] == 0, "Empty interval was not empty")
-      check(pages(table).map { |q| q[:offset] } == [0], "Empty interval kept polling")
+      check(pages(table).empty?, "Interval outside collection bounds queried the table")
     end
     store, table = fixture
     check(store.report(Period.new(nil, 20260930))["visitors"] == 0 && pages(table).empty?, "Empty table kept polling")
@@ -84,11 +87,11 @@ module StatisticsPaginationTest
     table.rows.concat([row(1, kind: "started", day: 20260929), row(2, kind: "started", key: 1),
       row(3, kind: "completed"), row(4, kind: "completed", key: 3), row(5)])
     table.after_select = lambda do |query, _rows|
-      table.rows << row(6) if query[:distinct] && query[:offset] == 0 && table.rows.length == 5
+      table.rows << row(6) if StatisticsMemoryTable.history_page?(query) && query[:where].dig("__id", "gte") == 1 && table.rows.length == 5
     end
     today = store.report(Period.new(20260930, 20260930), reuse_snapshot: true)
     check(today.values_at("started", "completed", "visitors") == [0, 1, 1], "Canonical day, deduplication or snapshot changed")
-    check(pages(table).all? { |q| q[:where]["__id"] == {"lte" => 5} }, "A page escaped the snapshot")
+    check(cursors(table).all? { |id| id <= 5 }, "Pagination continued after its fixed boundary")
     check(store.report(Period.new(nil, 20260930), reuse_snapshot: true).values_at("started", "completed", "visitors") == [1, 1, 1],
       "Cached canonical rows changed cross-period totals")
     check(store.report(Period.new(nil, 20260930))["visitors"] == 2, "Fresh report did not see the new insert")
@@ -101,11 +104,12 @@ module StatisticsPaginationTest
       token.define_singleton_method(:raise_if_cancelled!) { raise Cancelled if cancelled }
       store, table = fixture(cap: 2, current_user: -> { user })
       table.rows.concat((1..3).map { |id| row(id) })
+      table.rows << row(4, day: 20261001) if mode == :empty_tail_failure
       reached = []
       table.after_select = lambda do |query, _rows|
-        next unless query[:distinct]
-        reached << query[:offset]
-        next unless query[:offset] == (mode == :empty_tail_failure ? 3 : 2)
+        next unless StatisticsMemoryTable.history_page?(query)
+        reached << query[:where].dig("__id", "gte")
+        next unless reached.last == (mode == :empty_tail_failure ? 4 : 3)
         case mode
         when :failure, :empty_tail_failure then raise IOError, "later page unavailable"
         when :cancel then cancelled = true
@@ -114,7 +118,7 @@ module StatisticsPaginationTest
       end
       error = mode == :cancel ? Cancelled : mode == :account ? GameRoomStatistics::Unavailable : IOError
       rejects(error) { store.report(Period.new(nil, 20260930), cancellation_token: token, reuse_snapshot: true) }
-      check(reached == (mode == :empty_tail_failure ? [0, 2, 3] : [0, 2]), "Requests continued after interruption")
+      check(reached == (mode == :empty_tail_failure ? [1, 3, 4] : [1, 3]), "Requests continued after interruption")
       user, cancelled, table.after_select = "Alice", false, nil
       check(store.report(Period.new(nil, 20260930), reuse_snapshot: true)["visitors"] == 3, "Retry cached a partial report")
     end
@@ -125,7 +129,7 @@ module StatisticsPaginationTest
     table.rows.concat((1..3).map { |id| row(id) })
     previous = nil
     table.after_select = lambda do |query, rows|
-      next unless query[:distinct]
+      next unless StatisticsMemoryTable.history_page?(query)
       previous ? rows.replace(previous) : previous = rows.map(&:dup)
     end
     rejects(GameRoomStatistics::Unavailable) { store.report(Period.new(nil, 20260930)) }
@@ -134,7 +138,7 @@ module StatisticsPaginationTest
       store, table = fixture
       table.rows << row(1)
       original = table.method(:select)
-      table.define_singleton_method(:select) { |**query| result = original.call(**query); query[:distinct] ? bad : result }
+      table.define_singleton_method(:select) { |**query| result = original.call(**query); StatisticsMemoryTable.history_page?(query) ? bad : result }
       rejects(GameRoomStatistics::Unavailable) { store.report(Period.new(nil, 20260930)) }
     end
   end
