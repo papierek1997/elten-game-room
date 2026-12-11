@@ -3,9 +3,9 @@ require_relative '../../../tools/generate-krowa-nouns'
 include GameRoomTest::Assertions
 
 result = GameRoomNounGenerator.run(check: true)
-assert_equal(85_158, result[:entries])
+assert_equal(85_172, result[:entries])
 retired = File.read(File.join(GameRoomNounGenerator::ROOT, 'tools/data/krowa_retired_nouns.txt'), encoding: 'UTF-8')
-assert_equal(90, retired.lines.length)
+assert_equal(92, retired.lines.length)
 assert_raises(RuntimeError) { GameRoomNounGenerator.render("kot\n", retired: "kot\n") }
 assert_raises(RuntimeError) { GameRoomNounGenerator.render("kot\n", retired: "pies\npies\n") }
 source = File.read(File.join(GameRoomNounGenerator::ROOT, 'tools/data/krowa_nouns.txt'), encoding: 'UTF-8')
@@ -52,12 +52,15 @@ november_29_additions = %w[cudowanie cudowania potomkini potomkinie filament fil
   spaghetti penne łazanka lazania lazanie leczo strogonow steki eskalopek eskalopki strips stripsy
   pastrami tofu tiramisu sorbet sorbety dip dipy dressing dressingi pesto jaglanka jaglanki musli
   cukinia cukinie awokado basmati]
-contributions = new_additions + next_additions + latest_additions + current_additions + followup_additions + november_29_additions
+december_10_additions = %w[zdatność zdatności celebryta celebryci celebrytka celebrytki kapralka kapralki
+  uważność uważności giwera giwery mem memy zamiennik zamienniki]
+contributions = new_additions + next_additions + latest_additions + current_additions + followup_additions +
+  november_29_additions + december_10_additions
 assert_equal(contributions, words.last(contributions.length))
 assert_equal(words.uniq, words)
 counts = words.tally
 (additions + contributions).each { |word| assert_equal(1, counts.fetch(word, 0)) }
-(removed + %w[cytacik cytaciki owocek owocki]).each { |word| assert_equal(0, counts.fetch(word, 0)) }
+(removed + %w[cytacik cytaciki owocek owocki skoda skody]).each { |word| assert_equal(0, counts.fetch(word, 0)) }
 assert(words.all? { |word| word.match?(/\A[[:alpha:]]+\z/u) }, 'Dictionary contains non-word fields')
 assert_equal(GameRoomNounGenerator.render("word\nwords\n"), GameRoomNounGenerator.render("word\nwords\n"))
 assert_raises(RuntimeError) { GameRoomNounGenerator.render("KROWA_NOUNS\n") }

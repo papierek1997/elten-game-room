@@ -27,8 +27,11 @@ module GameRoomGames
     include KrowaSavedSecret
     include HiddenSubmissions::Cleanup
 
-    TOWER_ATTEMPT_LIMITS = {3 => 15, 4 => 24, 5 => 30,
+    LEGACY_TOWER_ATTEMPT_LIMITS = {3 => 15, 4 => 24, 5 => 30,
       6 => 42, 7 => 49, 8 => 64}.freeze
+    TOWER_ATTEMPT_LIMITS = {3 => 10, 4 => 14, 5 => 19,
+      6 => 25, 7 => 32, 8 => 40}.freeze
+    TOWER_BALANCE_RULE = 'tower_balance_v2'.freeze
 
     def initialize(bank: KrowaWordBank.default)
       @bank = bank
@@ -46,12 +49,17 @@ module GameRoomGames
     def id; "krowa"; end
     def attempt_matches(word, solution); @bank.matches(word, solution); end
     def notification_option_keys(options)
-      %w[variant] + (%w[random race].include?(options["variant"]) ? ["length"] : [])
+      case options["variant"]
+      when "random", "race" then %w[variant length]
+      when "tower", "tower_solo" then %w[variant tower_mode]
+      else %w[variant]
+      end
     end
     def notification_variant(options)
+      options = normalize_options(options) if %w[tower tower_solo].include?(options["variant"])
       length = notification_choice(options, "length") if notification_option_keys(options).include?("length")
       length = options["length"].to_i.zero? ? _("random word length") : (_("%{count} letters") % {count: options["length"]}) if length
-      [notification_choice(options, "variant"), length].compact.join(", ")
+      [notification_choice(options, "variant"), notification_choice(options, "tower_mode"), length].compact.join(", ")
     end
     def controller_change_phase_error(_replay)
       _("The current game contains private data that cannot be transferred at this stage.")
@@ -112,11 +120,11 @@ module GameRoomGames
     end
 
     def join_as_observer?(options, viewer:, owner:)
-      !same_user?(viewer, owner) && options["variant"] == "random"
+      !same_user?(viewer, owner) && (options["variant"] == "random" || solo_tower?(options))
     end
 
     def role_selection_allowed?(options)
-      !%w[daily random].include?(options["variant"])
+      !%w[daily random].include?(options["variant"]) && !solo_tower?(options)
     end
 
     def table_invitations_allowed?(options)
@@ -142,12 +150,23 @@ module GameRoomGames
       own_table ? "#{warning} #{_("The table will be closed.")}" : warning
     end
 
+    def action_confirmation(selection, replay, actor)
+      return unless selection["kind"] == "command" && selection["action"] == "surrender"
+      state = replay.state
+      return unless tower?(state) && state[:phase] == :active && owner?(state, actor)
+
+      _("Surrender Word Tower and end the game?")
+    end
+
     def option_definitions
       [
         choice("variant", _("Krowa variant"), "daily", [
           ["daily", _("Daily Krowa")], ["random", _("Random word")],
           ["race", _("Race")], ["tower", _("Word Tower")]
         ]),
+        choice("tower_mode", _("Word Tower mode"), "team", [
+          ["team", _("Play as a team")], ["solo", _("Play solo")]
+        ], visible_if: {"variant" => "tower"}),
         choice("length", _("Number of letters"), 0,
           [[0, _("Random")]] + (3..13).map { |size| [size, size.to_s] },
           visible_if: ->(options) { %w[random race].include?(options["variant"]) }),
@@ -157,8 +176,9 @@ module GameRoomGames
       ]
     end
 
-    def tower_attempt_limit(length)
-      TOWER_ATTEMPT_LIMITS.fetch(length.to_i)
+    def tower_attempt_limit(length, legacy: false)
+      limits = legacy ? LEGACY_TOWER_ATTEMPT_LIMITS : TOWER_ATTEMPT_LIMITS
+      limits.fetch(length.to_i)
     end
 
     def save_game_error(replay)
@@ -174,7 +194,9 @@ module GameRoomGames
     end
 
     def normalize_options(values)
-      super.tap do |options|
+      values = values.merge("variant" => "tower", "tower_mode" => "solo") if option_source_value(values, "variant") == "tower_solo"
+      super(values).tap do |options|
+        options.delete("tower_mode") unless options["variant"] == "tower"
         day = values.to_h["__daily_day"]
         options["__daily_day"] = day if options["variant"] == "daily" && /\A\d{4}-\d{2}-\d{2}\z/.match?(day.to_s)
         assignment = values.to_h["__daily_assignment"]
@@ -182,6 +204,12 @@ module GameRoomGames
           options["__daily_assignment"] = assignment
         end
       end
+    end
+
+    def remembered_table_creation_options(values)
+      return super unless option_source_value(values, "variant") == "tower_solo"
+
+      super(values.merge("variant" => "tower", "tower_mode" => "solo"))
     end
 
     def new_game_options(values)
@@ -196,8 +224,9 @@ module GameRoomGames
 
     def options_error(options, player_count: nil)
       return nil if player_count.nil?
-      if %w[daily random].include?(options["variant"])
+      if %w[daily random].include?(options["variant"]) || solo_tower?(options)
         return nil if player_count == 1
+        return _("Solo Word Tower is for exactly one player. Other people may observe.") if solo_tower?(options)
         return _("This variant is for exactly one player. Other people may only observe Random word.")
       end
 
@@ -207,12 +236,13 @@ module GameRoomGames
     end
 
     def options_summary(options)
-      label = option_definitions.first.choices.find { |item| item.value == options["variant"] }.label
+      options = normalize_options(options)
+      label = notification_choice(options, "variant")
       length = options["length"].to_i.zero? ? _("random length") : _("%{count} letters") % {count: options["length"]}
       score = options["race_scoring"] == "time" ? _("by time") : _("by number of attempts")
       return _("%{variant}; 3 to 9 letters") % {variant: label} if options["variant"] == "daily"
       return _("%{variant}; 3 to 8 letters; attempt limit depends on word length") % {
-        variant: label
+        variant: notification_variant(options)
       } if options["variant"] == "tower"
       options["variant"] == "race" ? "#{label}; #{length}; #{score}" : "#{label}; #{length}"
     end
@@ -287,6 +317,7 @@ module GameRoomGames
       end
       if kind == "command" && action == "surrender"
         return [:not_host, nil] if tower?(state) && !owner?(state, player)
+        return [:stale, nil] if selection.key?("round") && selection["round"] != state[:round]
         return [:finished, nil] if !tower?(state) && state[:results].key?(player)
         return [:pending, nil] unless state[:pending].empty? || (!tower?(state) && !state[:pending].key?(player))
         return [:ok, event_plan("krowa_surrender", state[:round].to_s)]
@@ -352,6 +383,9 @@ module GameRoomGames
     end
 
     def tower?(state); state[:options]["variant"] == "tower"; end
+    def solo_tower?(options)
+      options["variant"] == "tower_solo" || (options["variant"] == "tower" && options["tower_mode"] == "solo")
+    end
     def owner?(state, actor); same_user?(state[:players].first, actor); end
     def user_vocabulary_allowed?(state)
       state[:players].length == 1 && state[:options]["variant"] == "random"
@@ -442,6 +476,7 @@ module GameRoomGames
         # The round event pins the end condition; already-revealed historical
         # draws must not become unfinished matches when the log is replayed.
         meta << "last_contender_plays" if state[:options]["variant"] == "race"
+        meta << TOWER_BALANCE_RULE if tower?(state)
         commands = [EventCommand.new(action: "krowa_round", value: JSON.generate(meta)),
           EventCommand.new(action: "krowa_commit", value: stored.commitment)]
         [:ok, ActionPlan.new(events: commands)]
@@ -468,15 +503,15 @@ module GameRoomGames
 
     def apply_round_start(state, actor, value)
       return false unless owner?(state, actor) && state[:phase] == :setup
-      round, length, started, day, race_end_rule = JSON.parse(value)
+      round, length, started, day, round_rule = JSON.parse(value)
       return false unless round.is_a?(Integer) && round == state[:round] + 1 && length.is_a?(Integer) && (3..13).cover?(length)
       return false unless started.is_a?(Integer) && started.positive?
-      return false if tower?(state) && length > 8
+      return false if tower?(state) && (length > 8 || ![nil, TOWER_BALANCE_RULE].include?(round_rule))
       return false if state[:options]["variant"] == "daily" && (length > 9 || !/\A\d{4}-\d{2}-\d{2}\z/.match?(day.to_s))
       configured = state[:options]["length"].to_i
       return false if %w[random race].include?(state[:options]["variant"]) && configured.positive? && length != configured
       state.merge!(round: round, length: length, started_ms: started, day: day, phase: :preparing,
-        last_contender_plays: race_end_rule == "last_contender_plays",
+        last_contender_plays: round_rule == "last_contender_plays", legacy_tower_limit: tower?(state) && round_rule.nil?,
         pending: {}, attempts: [], results: {}, commitment: nil, nonce: nil, solution: nil, reason: nil,
         turn: tower?(state) ? state[:turn] : 0, surrender_words: {})
       true
@@ -515,19 +550,18 @@ module GameRoomGames
         state[:pending].delete(pending[:player])
         trial = pending.merge(matches: matches, elapsed: elapsed, event_id: event_id)
         state[:attempts] << trial
-        history << entry(event_id, _("%{player}: %{word}, %{matches} of %{length}.") % {
-          player: participant_name(pending[:player]), word: pending[:word], matches: matches, length: state[:length]
-        }, pending[:player], :guess)
+        solo_tower = solo_tower?(state[:options])
+        history << entry(event_id, trial_label(trial, state[:length], show_player: !solo_tower) + ".", pending[:player], :guess)
         if matches == state[:length]
           state[:results][pending[:player]] = {attempts: attempts_for(state, pending[:player]).length, elapsed: elapsed, solved: true}
           count = state[:results][pending[:player]][:attempts]
-          solved = n_("%{player} guesses the word in %{count} attempt.", "%{player} guesses the word in %{count} attempts.", count)
-          history << entry(event_id, solved % {player: participant_name(pending[:player]), count: count}, pending[:player], :solved)
+          solved = solved_announcement(pending[:player], count, show_player: !solo_tower)
+          history << entry(event_id, solved, pending[:player], :solved)
           state[:phase], state[:reason] = :revealing, :solved if tower?(state)
         end
         if tower?(state)
           state[:turn] = (state[:turn] + 1) % state[:players].length
-          if state[:phase] == :active && state[:attempts].length >= tower_attempt_limit(state[:length])
+          if state[:phase] == :active && state[:attempts].length >= tower_attempt_limit(state[:length], legacy: state[:legacy_tower_limit])
             state[:phase], state[:reason] = :revealing, :limit
           end
         else

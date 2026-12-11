@@ -231,6 +231,29 @@ download today's or future payloads. The local solo gallery retains its
 own best-result attempts independently of public sharing. Match state and
 saved games remain based exclusively on the existing accepted event log.
 
+Word Tower has a single variant with a solo or team mode. Replay normalizes
+the former standalone solo variant. Both modes share a reducer. The round event pins its attempt
+limit revision so imported or resumed historical rounds keep their original
+limits. A confirmed save delivers its frozen, validated public replay to the
+client only after persistence and table closure. The first accepted word
+commitment identifies the run across saves, restores and seat remapping.
+
+The surrender confirmation is bound to the displayed round. On a solved
+reveal, the local presenter queues an SJP lookup ahead of the next round
+announcement. The lookup and its timeout affect local speech and leave
+the authoritative round progression independent of dictionary requests.
+
+On a save or at the finish, Word Tower asks for a publication choice if the
+run exceeds the publisher's best published score in the same mode. The choice is stored in the account's
+private resources and used on later saves and at the finish. An explicit
+refusal persists, while cancelling the choice keeps it undecided. Progress
+shares only completed rounds. Round details are confirmed before each score
+is appended. The existing score tables store progress and completion under
+versioned codes for the same run and require no schema change. Each ranking
+keeps the highest score per publishing account. On a tie within the same
+run, the finished snapshot replaces the in-progress snapshot. Older score
+rows remain readable in their original mode.
+
 Withdrawn Krowa nouns have a separate authored list, compiled with the active
 dictionary. They remain recognizable for historical scores, but never enter
 new draws or ordinary guesses. A canonical saved daily assignment may still

@@ -187,8 +187,12 @@ class GameScreen
   private def save_current_game(replay)
     return false if @game_client&.respond_to?(:prepare_save) && !@game_client.prepare_save(replay, context: action_context)
 
-    saved = @save_game&.call(@table, @session, @game)
+    confirmed_replay = nil
+    saved = @save_game&.call(@table, @session, @game) { |saved_replay| confirmed_replay = saved_replay }
     @game_client.save_finished(saved == true) if @game_client&.respond_to?(:save_finished)
+    if saved == true && confirmed_replay && @game_client&.respond_to?(:game_saved)
+      @game_client.game_saved(confirmed_replay, Session.name)
+    end
     saved
   end
 

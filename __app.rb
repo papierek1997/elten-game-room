@@ -1425,7 +1425,7 @@ class EltenGameRoom < Program
     nil
   end
 
-  def save_current_game(table, session, game)
+  def save_current_game(table, session, game, &after_save)
     GameRoomTournamentMarker.ensure_savable!(table, session)
     valid = GameRoomUI.login_scope(self)
     table_id = @lobby.table_id(table)
@@ -1440,18 +1440,22 @@ class EltenGameRoom < Program
     return false unless visit.current? && confirm(_("Save this game and close the table for everyone?")) && visit.current?
 
     store = saved_games
+    saved_replay = nil
     result = saved_game_task(valid, _("Saving game")) do
       next unless visit.current?
       tournament=(@ordinary_tournament_services || {}).values.filter_map{|service|service&.saved_match_reference(table,session)}.first
       next unless visit.current?
       GameRoomUseCases::SaveGame.new(repository: @games, transport: @transport, archives: -> { store })
-        .call(table: table, table_id: table_id, session: session, game: game, visit: visit, tournament: tournament)
+        .call(table: table, table_id: table_id, session: session, game: game, visit: visit, tournament: tournament) do |replay|
+          saved_replay = replay
+        end
     end
     return false if !result
 
     forget_room_membership(table)
     play_game_sound("disconnect")
     alert(_("The game has been saved."))
+    after_save.call(saved_replay) if after_save && saved_replay && valid.call
     true
   rescue GameRoomTournamentMarker::SavingDisabled
     alert(_("Tournament games cannot be saved or resumed from a saved game."))
@@ -4034,7 +4038,7 @@ class EltenGameRoom < Program
       abort_game: ->(current_table, current_session) { abort_current_game(current_table, current_session) },
       leave_table: ->(current_table) { leave_table_from_screen(current_table) },
       save_game: game.supports_saved_games? && !GameRoomTournamentMarker.present?(table, session) ?
-        ->(current_table, current_session, current_game) { save_current_game(current_table, current_session, current_game) } : nil
+        method(:save_current_game) : nil
     )
   end
 

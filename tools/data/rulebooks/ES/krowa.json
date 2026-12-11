@@ -22,7 +22,7 @@
       },
       "paragraphs": [
         {
-          "es": "Si eres el anfitrión de la mesa, eliges la modalidad. Para jugar a solas tienes dos opciones:"
+          "es": "Si eres el anfitrión de la mesa, eliges la modalidad. Para jugar a solas tienes tres opciones:"
         },
         {
           "es": "- Krowa diaria: una palabra nueva cada día, igual para todos los jugadores."
@@ -31,13 +31,16 @@
           "es": "- Palabra aleatoria: partidas con palabras cuya longitud puedes configurar."
         },
         {
+          "es": "- Torre de palabras en solitario. Adivinas una palabra tras otra por tu cuenta."
+        },
+        {
           "es": "Con otras personas también hay dos formas de jugar:"
         },
         {
           "es": "- Carrera: compites con los demás por adivinar la misma palabra. Según el ajuste elegido, gana quien necesite menos intentos o quien la adivine antes."
         },
         {
-          "es": "- Torre de palabras: una partida cooperativa. Se sortean palabras y todos vais escribiendo intentos por turnos, viendo lo que han escrito los demás."
+          "es": "- Torre de palabras en equipo. Os turnáis para adivinar y veis los intentos de los demás."
         },
         {
           "es": "Krowa diaria es privada: no se puede entrar en ella ni observarla. ¡Luego sería demasiado fácil adivinarla!"
@@ -128,28 +131,37 @@
       },
       "paragraphs": [
         {
-          "es": "En la Torre jugáis por turnos y, al adivinar una palabra entre todos, empieza otra ronda. Las palabras tienen entre 3 y 8 letras; el límite de intentos es compartido y depende de su longitud:"
+          "es": "Al crear la mesa, elige «Torre de palabras» y pulsa Tab para ir a «Modalidad de la Torre de palabras». Selecciona «Jugar en solitario» para adivinar por tu cuenta o «Jugar en equipo» para turnarte con los demás. Cada palabra acertada da paso a otra ronda. En ambas modalidades las palabras tienen entre 3 y 8 letras y el límite de intentos depende de su longitud:"
         },
         {
-          "es": "- 3 letras: 15 intentos."
+          "es": "- 3 letras: 10 intentos."
         },
         {
-          "es": "- 4 letras: 24 intentos."
+          "es": "- 4 letras: 14 intentos."
         },
         {
-          "es": "- 5 letras: 30 intentos."
+          "es": "- 5 letras: 19 intentos."
         },
         {
-          "es": "- 6 letras: 42 intentos."
+          "es": "- 6 letras: 25 intentos."
         },
         {
-          "es": "- 7 letras: 49 intentos."
+          "es": "- 7 letras: 32 intentos."
         },
         {
-          "es": "- 8 letras: 64 intentos."
+          "es": "- 8 letras: 40 intentos."
         },
         {
-          "es": "La Torre termina al agotarse el límite o cuando el anfitrión se rinde. La puntuación es el número de rondas completadas. La lista de rondas de la clasificación incluye las palabras y sus cantidades de intentos."
+          "es": "La Torre termina cuando se agotan los intentos o se rinde el anfitrión. La puntuación es el número de palabras acertadas. Hay clasificaciones separadas para las partidas en solitario y en equipo."
+        },
+        {
+          "es": "El juego te pide que confirmes si quieres rendirte. Al acertar una palabra, oirás la definición del diccionario SJP, si está disponible, antes de que se anuncie la siguiente ronda."
+        },
+        {
+          "es": "Si guardas o terminas una partida en solitario con más rondas completadas que tu mejor resultado publicado, el juego te pregunta si quieres publicarla en la clasificación. Puedes publicarla con o sin la lista de intentos, o rechazar la publicación. Si la rechazas, el resultado de esa partida no se podrá publicar más adelante, ni siquiera al terminarla. Una partida que publiques antes de terminar figurará como «En curso»."
+        },
+        {
+          "es": "La idea de la Torre de palabras en solitario fue de Peterman."
         }
       ]
     },
@@ -188,7 +200,7 @@
       },
       "paragraphs": [
         {
-          "es": "El anfitrión puede guardar una Carrera o una Torre de palabras mientras se está adivinando, cuando ya se hayan comprobado todos los intentos enviados. Guardarla en la cuenta permite continuar con los mismos jugadores en una mesa nueva. Las partidas en solitario no se pueden guardar para más tarde."
+          "es": "El anfitrión puede guardar una Carrera o cualquiera de las dos modalidades de la Torre mientras se está adivinando, una vez comprobados todos los intentos enviados. Pulsa Ctrl+S y confirma el cierre de la mesa. La partida se guarda en tu cuenta y puedes retomarla con los mismos jugadores en otra mesa."
         }
       ]
     },
@@ -226,6 +238,7 @@
   ],
   "option_chapters": {
     "variant": "variants",
+    "tower_mode": "tower",
     "length": "variants",
     "race_scoring": "race"
   }

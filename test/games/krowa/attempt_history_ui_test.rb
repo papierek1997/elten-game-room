@@ -196,10 +196,12 @@ tower_client.start
 histories = GameRoomGames::KrowaAttemptHistory.rounds(completed)
 rounds = tower_client.send(:tower_publication_rounds, completed.state, histories: histories)
 assert(rounds.first[:words] == [secret] && rounds.last[:words].empty?, 'tower rounds mixed their lists')
-without_lists = rounds.map { |round| round.reject { |key, _| key == :words } }
-assert(tower_client.send(:tower_run_code, completed, rounds) == tower_client.send(:tower_run_code, completed, without_lists), 'history changed existing tower run identity')
+assert(GameRoomGames::KrowaTowerScore.run_id(completed) ==
+  GameRoomGames::KrowaTowerScore.run_id(tower.game.replay(tower.session, tower.events.first(2), tower.repository)),
+  'Completing and publishing rounds changed the Tower run identity')
 tower_client.instance_variable_get(:@profile).observe(completed)
 assert(tower_client.instance_variable_get(:@profile).data['gallery'].empty?, 'tower words entered solo gallery')
+
 Form.driver = nil
 client.close; leaderboard_client.close; tower_client.close
 puts 'PASS Krowa attempt UI: publication choices/escape, lazy Tab lists, exact selections, legacy entries, server midnight and tower identity'

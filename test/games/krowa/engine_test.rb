@@ -65,6 +65,8 @@ tower = KrowaTestGame.new(variant: "tower", players: %w[Alice Bob])
 tower.automatic
 assert(tower.guess("Bob", "las") == :not_your_turn, "tower wrong turn")
 tower.guess("Alice", "las"); tower.automatic
+assert(tower.game.describe_event(tower.events.last, tower.repository, tower.replay, "Bob").any? { |text| text.include?("Alice: las") },
+  "Team Tower did not announce the guessing player")
 assert(tower.replay.current_player == "Bob", "tower turn did not advance")
 tower.guess("Bob", "kot"); tower.automatic; tower.automatic
 assert(tower.replay.state[:completed] == [{word: "kot", attempts: 2}], "tower completion")
@@ -76,6 +78,53 @@ assert(tower.game.round_timing_event_ids(tower.replay, repository: tower.reposit
 assert(tower.surrender("Bob") == :not_host, "non-host ended tower")
 tower.surrender("Alice"); tower.automatic
 assert(tower.replay.finished?, "tower surrender")
+
+solo = KrowaTestGame.new(variant: 'tower', tower_mode: 'solo')
+solo.automatic
+assert(solo.replay.current_player == 'Alice' && solo.game.save_game_error(solo.replay).nil?, 'Solo Tower cannot play and save')
+assert(solo.guess('Alice', 'las') == :ok && solo.automatic == :ok && solo.replay.current_player == 'Alice', 'Solo Tower changed turns')
+%w[Alice Carol].each do |viewer|
+  assert(solo.game.describe_event(solo.events.last, solo.repository, solo.replay, viewer) == ['las, 0 of 3.'],
+    "Solo Tower included the player's nickname in the guess announcement")
+end
+before = solo.replay
+assert(solo.guess('Alice', 'kot') == :ok && solo.automatic == :ok && solo.automatic == :ok, 'Solo Tower cannot complete a round')
+assert(GameRoomSounds.result_cue(solo.game, before, solo.replay, 'Alice').nil?, 'Solving a Tower word played a loss cue')
+assert(solo.replay.state[:completed].size == 1 && solo.automatic == :ok && solo.replay.state[:round] == 2, 'Solo Tower did not continue')
+invalid_solo = KrowaTestGame.new(variant: 'tower', tower_mode: 'solo', players: %w[Alice Bob])
+assert(invalid_solo.replay.state[:phase] == :invalid, 'Solo Tower admits a second player')
+assert(solo.game.join_as_observer?(solo.replay.state[:options], viewer: "Carol", owner: "Alice") &&
+  !solo.game.role_selection_allowed?(solo.replay.state[:options]), 'Solo Tower lets visitors join as players')
+assert(!invalid_solo.game.result_sound_cue(before_replay: before, after_replay: invalid_solo.replay,
+  viewer: 'Alice', default_cue: nil), 'Invalid Tower setup played a loss cue')
+
+%w[team solo].each do |mode|
+  players = mode == 'team' ? %w[Alice Bob] : ['Alice']
+  [false, true].each do |legacy|
+    variant = legacy && mode == 'solo' ? 'tower_solo' : 'tower'
+    run = KrowaTestGame.new(variant: variant, tower_mode: legacy ? nil : mode, players: players)
+    misses = %w[las dom rak sok mat bor tur lis sen pas wir ryt mur nic bak]
+    bank = GameRoomGames::KrowaWordBank.new(GameRoomKrowa::WordRepository.new(['kot'] + misses))
+    run.instance_variable_set(:@game, GameRoomGames::Krowa.new(bank: bank))
+    run.automatic
+    if legacy
+      round = run.events.first
+      round['value'] = JSON.generate(JSON.parse(round['value']).first(4))
+    end
+    limit = legacy ? 15 : 10
+    misses.first(limit).each_with_index do |word, index|
+      assert(run.replay.state[:phase] == :active, "Tower ended before attempt #{index + 1}")
+      assert(run.guess(run.replay.current_player, word) == :ok && run.automatic == :ok, 'Tower did not score guess')
+    end
+    before = run.replay
+    assert(before.state[:phase] == :revealing && run.automatic == :ok && run.replay.finished?, 'Tower did not finish and reveal')
+    players.each do |player|
+      assert(GameRoomSounds.result_cue(run.game, before, run.replay, player) == 'lose_party', "#{mode} Tower omitted the loss cue")
+    end
+    assert(GameRoomSounds.result_cue(run.game, before, run.replay, 'Carol').nil?, 'Observer heard the loss cue')
+    assert(GameRoomSounds.result_cue(run.game, nil, run.replay, 'Alice').nil?, 'Replaying a finished Tower repeated the loss cue')
+  end
+end
 
 daily = KrowaTestGame.new(variant: "daily")
 daily.context.now += 172_800 # Game epoch cannot choose the real calendar day.
@@ -96,10 +145,16 @@ first = retrying.game.action_for(selection, retrying.replay, "Alice", context: r
 again = retrying.game.action_for(selection, retrying.replay, "Alice", context: retrying.context)
 assert(first.last.events.map(&:value) == again.last.events.map(&:value), "retry changed committed word")
 
-expected = {"daily" => %w[variant], "random" => %w[variant length], "race" => %w[variant length race_scoring], "tower" => %w[variant]}
+expected = {"daily" => %w[variant], "random" => %w[variant length], "race" => %w[variant length race_scoring],
+  "tower" => %w[variant tower_mode], "tower_solo" => %w[variant tower_mode]}
 expected.each do |variant, keys|
   options = daily.game.normalize_options("variant" => variant)
   visible = daily.game.effective_option_definitions(options).select { |definition| daily.game.option_visible?(definition, options) }.map(&:key)
   assert(visible == keys, "irrelevant options for #{variant}: #{visible}")
 end
-puts "Krowa: four variants, milliseconds, co-winners/audio, membership, storage and options OK"
+assert(daily.game.normalize_options(variant: "tower_solo").values_at("variant", "tower_mode") == %w[tower solo],
+  "Legacy Solo Tower was not loaded")
+assert(daily.game.remembered_table_creation_options("variant" => "tower_solo").values_at("variant", "tower_mode") == %w[tower solo],
+  "Legacy solo preference was not migrated in the editor")
+assert(daily.game.normalize_options("variant" => "tower")["tower_mode"] == "team", "Legacy team Tower was not loaded")
+puts "Krowa: Tower modes, announcements, versioned limits, loss cue, milliseconds, membership, storage and options OK"

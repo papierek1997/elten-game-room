@@ -22,7 +22,7 @@
       },
       "paragraphs": [
         {
-          "en": "As the table host, you choose the game mode. There are two options for solo play:"
+          "en": "As the table host, you choose the game mode. There are three options for solo play:"
         },
         {
           "en": "- Daily Krowa: a new word every day, the same for everyone."
@@ -31,13 +31,16 @@
           "en": "- Random word: words with a configurable number of letters."
         },
         {
+          "en": "- Word Tower in solo mode. Guess a series of words on your own."
+        },
+        {
           "en": "Playing with others also offers two options:"
         },
         {
           "en": "- Race: compete to guess the same word. Depending on the setting, the winner is whoever uses fewer attempts or guesses faster."
         },
         {
-          "en": "- Word Tower: a cooperative game. Words are drawn and everyone takes turns entering guesses, seeing what the others have tried."
+          "en": "- Word Tower in team mode. Take turns guessing and see what the others have tried."
         },
         {
           "en": "Daily Krowa is private: nobody can join or watch it. That would make guessing it later far too easy!"
@@ -128,28 +131,37 @@
       },
       "paragraphs": [
         {
-          "en": "In the Tower, you take turns. Solving a word starts the next round. Words have 3 to 8 letters, and the shared attempt limit depends on their length:"
+          "en": "When creating a table, choose Word Tower and press Tab to reach Word Tower mode. Select Play solo to guess on your own or Play as a team to take turns with others. Solving a word starts the next round. In both modes, words have 3 to 8 letters, and the number of attempts depends on the word length:"
         },
         {
-          "en": "- 3 letters: 15 attempts."
+          "en": "- 3 letters: 10 attempts."
         },
         {
-          "en": "- 4 letters: 24 attempts."
+          "en": "- 4 letters: 14 attempts."
         },
         {
-          "en": "- 5 letters: 30 attempts."
+          "en": "- 5 letters: 19 attempts."
         },
         {
-          "en": "- 6 letters: 42 attempts."
+          "en": "- 6 letters: 25 attempts."
         },
         {
-          "en": "- 7 letters: 49 attempts."
+          "en": "- 7 letters: 32 attempts."
         },
         {
-          "en": "- 8 letters: 64 attempts."
+          "en": "- 8 letters: 40 attempts."
         },
         {
-          "en": "The Tower ends when the attempts run out or the host gives up. Your score is the number of completed rounds. The round list in the leaderboard shows the words and attempt counts."
+          "en": "The Tower ends when the attempts run out or the host gives up. Your score is the number of words you solved. Solo and team play have separate leaderboards."
+        },
+        {
+          "en": "The game asks you to confirm before surrendering. After you solve a word, you hear its SJP definition, when available, before the next round is announced."
+        },
+        {
+          "en": "When you save or finish a solo game with more completed rounds than your best published score, the game asks whether to publish it on the leaderboard. You can publish it with or without the attempt list, or decline. If you decline, that game stays unpublished even after you finish it. If you publish a game before it ends, it appears as “In progress”."
+        },
+        {
+          "en": "Peterman came up with the idea for Solo Word Tower."
         }
       ]
     },
@@ -188,7 +200,7 @@
       },
       "paragraphs": [
         {
-          "en": "The host can save a Race or Word Tower while a word is being guessed, once all submitted guesses have been checked. An account save lets you resume with the same players at a new table. Solo games cannot be saved for later."
+          "en": "The host can save a Race or either mode of Word Tower while a word is being guessed, once all submitted guesses have been checked. Press Ctrl+S and confirm that you want to close the table. The game is saved to your account, so you can resume with the same players at a new table."
         }
       ]
     },
@@ -226,6 +238,7 @@
   ],
   "option_chapters": {
     "variant": "variants",
+    "tower_mode": "tower",
     "length": "variants",
     "race_scoring": "race"
   }
