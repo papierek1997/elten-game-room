@@ -315,8 +315,16 @@ Głośność możesz zmieniać bez opuszczania gry:
 - Shift+F2 — poprzednia grupa dźwięków.
 - Shift+F3 — następna grupa dźwięków.
 - Ctrl+F2 — włączenie lub wyłączenie dodatkowych efektów dźwiękowych gier.
+- Ctrl+F5 / Ctrl+F6 — ściszanie lub zgłaśnianie wszystkich dźwięków Power Games.
+- Shift+F5 / Shift+F6 — ściszanie lub zgłaśnianie muzyki we wszystkich grach.
+- Shift+F7 — włączenie lub wyłączenie muzyki.
+- Ctrl+F7 — wyciszenie lub przywrócenie dźwięków Power Games.
 
-Najpierw wybierz grupę, potem zmień jej głośność. Możesz regulować wszystkie
+Skróty z F5 i F6 zmieniają głośność o jeden punkt procentowy. Przytrzymaj
+skrót, aby szybciej dojść do wybranego poziomu. Po puszczeniu klawiszy
+usłyszysz końcowy poziom.
+
+F2 i F3 zmieniają głośność wybranej grupy. Możesz regulować wszystkie
 dźwięki razem lub osobno dźwięki gry, czatu, wejść i wyjść oraz zaproszeń
 i powiadomień. Te same poziomy znajdziesz w Ustawienia → Dźwięki.
 Ctrl+F2 nie wycisza dźwięków niezbędnych do gry, takich jak piłka
@@ -327,16 +335,23 @@ audio lub MIDI i głośność osobno dla menu oraz rozgrywki. Obie opcje są
 domyślnie wyłączone. Po rozpoczęciu partii tło rozgrywki zastępuje tło menu;
 po jej zakończeniu wraca tło menu. To ustawienia tylko Twojego odsłuchu.
 
+W grupie „Wszystkie podkłady muzyczne do gier” ustawisz wspólną głośność muzyki
+w rozgrywce, w tym muzyki włączanej w ustawieniach Krowy. Głośność tła menu
+ustawisz osobno. W Wyścigach kaczek podkład cichnie na czas wyzwań Simon,
+Audio Ball i Axel Pong.
+
 Przy pierwszym uruchomieniu Power Games zaproponuje pobranie podkładów do gier
 (około 84 MB). Możesz też wybrać „Pobierz podkłady dźwiękowe do gier” w
 „Ustawieniach” → „Dźwięki”. Po pobraniu przycisk zmieni nazwę na „Usuń pobrane
 podkłady dźwiękowe do gier”. Jeśli pobieranie przerwie się po zapisaniu części
-plików, możesz je wznowić albo usunąć już pobrane pliki. Podkłady włączysz lub wyłączysz polem „Odtwarzaj
-pobrane podkłady dźwiękowe do gier”. Jeśli włączysz własny plik dla rozgrywki,
+plików, możesz je wznowić albo usunąć już pobrane pliki. Muzyka jest domyślnie
+wyłączona. Włączysz ją skrótem Shift+F7 lub polem „Odtwarzaj muzykę w Power
+Games” w ustawieniach dźwięków. Shift+F7 i Ctrl+F7 zachowują ustawioną głośność.
+Jeśli włączysz własny plik dla rozgrywki,
 usłyszysz go w pierwszej kolejności. Suwak „Głośność podkładów muzycznych do
 gier” steruje oboma rodzajami podkładu. Na obu suwakach muzyki strzałka w górę
 zwiększa głośność, a strzałka w dół ją zmniejsza. W trybie Przetrwanie w Manii
-pisania usłyszysz muzykę odmierzającą czas rundy.
+pisania muzyka odmierza czas rundy.
 
 Dźwięk 3D (HRTF) jest domyślnie włączony. W obsługiwanych grach pozwala
 rozpoznawać graczy po kierunku ich ruchów: siebie słyszysz na środku,
@@ -561,6 +576,10 @@ do wskazanej listy lub pola gry, nie do wpisywania wiadomości.
 - Shift+F2 — wybór poprzedniej grupy dźwięków.
 - Shift+F3 — wybór następnej grupy dźwięków.
 - Ctrl+F2 — włączenie lub wyłączenie dodatkowych efektów dźwiękowych gier.
+- Ctrl+F5 / Ctrl+F6 — ściszanie lub zgłaśnianie wszystkich dźwięków Power Games.
+- Shift+F5 / Shift+F6 — ściszanie lub zgłaśnianie muzyki we wszystkich grach.
+- Shift+F7 — włączenie lub wyłączenie muzyki.
+- Ctrl+F7 — wyciszenie lub przywrócenie dźwięków Power Games.
 - Ctrl+F4 — odczyt opóźnienia połączenia.
 
 ### Przy stole

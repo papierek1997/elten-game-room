@@ -1,5 +1,6 @@
 require_relative '../../lib/background_music'
 require_relative '../../lib/game_sound_output'
+require_relative '../../lib/mania_pisania/survival_music'
 
 class BackgroundSoundProbe
   attr_accessor :volume
@@ -20,6 +21,9 @@ music = GameRoomBackgroundMusic.new(settings: -> { values }, register: ->(resour
 music.update
 raise 'Silent runtime registered a native resource' unless registrations.empty?
 music.enter
+raise 'Music played by default' unless sounds.empty?
+values['music_enabled'] = true
+music.update
 raise 'general not playing' unless sounds.last.played && sounds.last.volume == 0.1
 music.enter
 music.leave
@@ -89,7 +93,7 @@ raise 'Music ignores later changes to window focus' unless probe.volume.zero?
 muted.close
 output.close
 
-values = {'sound_volumes' => {'all' => 50}, 'background_music' => tracks}
+values = {'sound_volumes' => {'all' => 50}, 'background_music' => tracks, 'music_enabled' => true}
 values['background_music']['game']['enabled'] = false
 requested = []
 opened = []
@@ -109,12 +113,12 @@ raise 'Menu background did not resume after Survival' unless opened.size == 3
 downloaded.game(owner, replay, game_id: 'mania_pisania')
 raise 'Custom file did not take priority' unless opened.size == 4 && requested == ['mania_pisania']
 values['background_music']['game']['enabled'] = false
-values['downloaded_game_music'] = false
+values['music_enabled'] = false
 downloaded.update
 raise 'Downloaded soundtrack ignored opt-out' unless opened.size == 4 && requested == ['mania_pisania']
 downloaded.close
 
-values['downloaded_game_music'] = true
+values['music_enabled'] = true
 pack_installed = true
 pack_sounds = []
 music = GameRoomBackgroundMusic.new(settings: -> { values },
@@ -137,4 +141,44 @@ music.without_downloaded_tracks(owned_file: ->(path) { File.identical?(path, __F
   raise 'A pack file selected as custom background was still open' unless custom.closed? && pack_sounds.last.equal?(custom)
 end
 music.close
+
+values['sound_volumes']['music'] = 50
+music.enter
+raise 'Game music gain altered the menu background' unless pack_sounds.last.volume == 0.4
+values['background_music']['game']['enabled'] = true
+music.game(owner, replay, game_id: 'uno')
+raise 'Game music gain did not scale the custom soundtrack' unless pack_sounds.last.volume == 0.15
+values['background_music']['game']['enabled'] = false
+pack_installed = true
+music.update
+raise 'Game music gain did not scale the downloaded soundtrack' unless pack_sounds.last.volume == 0.15
+values['sounds_muted'] = true
+music.update
+raise 'Master mute left the soundtrack playing' unless pack_sounds.last.closed?
+values['sounds_muted'] = false
+music.update
+raise 'Resuming sound did not restore both configured levels' unless pack_sounds.last.volume == 0.15 && !pack_sounds.last.closed?
+music.close
+
+timed_sound = Class.new(BackgroundSoundProbe) do
+  attr_accessor :position
+  def length; 8.0; end
+  def frequency; 44_100; end
+  def frequency_attribute; @frequency_attribute ||= Struct.new(:value).new; end
+  def playing?; played; end
+end.new
+timed_program = Object.new
+music_gain = 0.5
+timed_program.define_singleton_method(:create_sound_from_asset) { |*, **| timed_sound }
+timed_program.define_singleton_method(:manage) { |_| }
+timed_program.define_singleton_method(:release) { |sound, close:| sound.close if close }
+timed_program.define_singleton_method(:game_room_music_gain) { music_gain }
+timed = GameRoomTyping::SurvivalMusic.new(timed_program, difficulty: 'easy', settings: {'music_volume' => 80})
+timed.start(rate: 1.25, position: 2.0)
+raise 'Survival music ignored the common volume' unless timed_sound.volume == 0.4
+music_gain = 0
+timed.update_volume
+raise 'Muting Survival music altered round timing' unless timed_sound.volume.zero? && timed_sound.playing? &&
+  timed_sound.position == 2.0 && timed_sound.frequency_attribute.value == 55_125.0
+timed.close
 puts 'Background music: local loops, nested forms, game transition, volume, cleanup and unavailable file passed.'

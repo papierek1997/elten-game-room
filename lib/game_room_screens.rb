@@ -384,16 +384,16 @@ module GameRoomScreens
       invitation_policy, watched_games, watched_contacts, invitation_blacklist = notification_controls(watched_header)
       levels = GameRoomPreferences.sound_volumes(@values)
       volume_fields = GameRoomPreferences::SOUND_GROUPS.to_h do |group|
-        [group, ListBox.new((0..100).map { |level| GameRoomContent.utf8("#{level}%") },
-          header: GameRoomContent.utf8(_(GameRoomUI::VOLUME_LABELS.fetch(group))), index: levels.fetch(group), quiet: true)]
+        steps = group == 'music' ? 100.downto(0) : 0.upto(100)
+        [group, ListBox.new(steps.map { |level| GameRoomContent.utf8("#{level}%") },
+          header: GameRoomContent.utf8(_(GameRoomUI::VOLUME_LABELS.fetch(group))),
+          index: sound_volume_index(group, levels.fetch(group)), quiet: true)]
       end
       hrtf = hrtf_controls
       backgrounds, background_fields = background_music_controls
-      if @music_pack
-        music_actions = SoundtrackActions.new(@music_pack, @change_music_pack)
-        downloaded_music = CheckBox.new(GameRoomContent.utf8(_("Play downloaded game soundtracks")),
-          checked: setting_enabled?("downloaded_game_music"))
-      end
+      music_actions = SoundtrackActions.new(@music_pack, @change_music_pack) if @music_pack
+      music_enabled = CheckBox.new(GameRoomContent.utf8(_("Play music in Power Games")),
+        checked: GameRoomPreferences.music_enabled?(@values))
       widget_enabled = CheckBox.new(
         _("Show Power Games on the ELTEN main screen"),
         checked: setting_enabled?("widget_enabled")
@@ -438,7 +438,7 @@ module GameRoomScreens
         [primary_language, known_languages, background_speech, background_turn, background_sounds],
         [lobby_games, created, joined, left, computers],
         [invitation_policy, watched_games, watched_contacts, invitation_blacklist],
-        hrtf + volume_fields.values + background_fields.values.flatten + Array(music_actions&.buttons) + [downloaded_music].compact,
+        hrtf + volume_fields.values + background_fields.values.flatten + Array(music_actions&.buttons) + [music_enabled],
         [widget_enabled, widget_games, widget_unavailable, widget_contacts, presets].compact
       ]
       form = PresetSettingsForm.new([sections] + groups.flatten + [save_button, cancel_button], program: @program, quiet: true)
@@ -446,8 +446,9 @@ module GameRoomScreens
       # Function-key edits in Settings affect the same staged values as the
       # lists. Cancel discards both; Save persists them together, without I/O
       # on every arrow movement.
-      form.game_room_volume_reader = -> { volume_fields.to_h { |group, field| [group, field.index.to_i] } }
-      form.game_room_volume_writer = ->(group, level) { volume_fields.fetch(group).index = level }
+      form.game_room_volume_reader = -> { volume_fields.to_h { |group, field| [group, sound_volume_index(group, field.index.to_i)] } }
+      form.game_room_volume_writer = ->(group, level) { volume_fields.fetch(group).index = sound_volume_index(group, level) }
+      form.game_room_music_toggle = -> { music_enabled.checked = !music_enabled.checked }
       form.accept_button = save_button
       form.cancel_button = cancel_button
       refresh_section = lambda do
@@ -530,11 +531,15 @@ module GameRoomScreens
         "widget_show_unavailable" => widget_unavailable.checked
       })
       result["table_watch_games"] = selected_game_ids(watched_games) if @table_watch_available
-      result["downloaded_game_music"] = downloaded_music.checked if downloaded_music
+      result["music_enabled"] = music_enabled.checked
       result
     end
 
     private
+
+    def sound_volume_index(group, value)
+      group == 'music' ? 100 - value : value
+    end
 
     def background_music_controls
       backgrounds = GameRoomPreferences.background_music(@values)

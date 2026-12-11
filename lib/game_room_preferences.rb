@@ -6,7 +6,7 @@ module GameRoomPreferences
 
   INVITATION_POLICIES = %w[contacts nobody everyone].freeze
   ROOM_SOUND_NAMES = %w[connect disconnect conference_created].freeze
-  SOUND_GROUPS = %w[all game room chat notifications].freeze
+  SOUND_GROUPS = %w[all game room chat music notifications].freeze
   LOBBY_ANNOUNCEMENTS = %w[announce_table_created announce_player_joined announce_player_left announce_computer_changes].freeze
   LEGACY_SOUND_KEYS = {
     "game" => "game_sounds", "room" => "room_membership_sounds",
@@ -46,7 +46,8 @@ module GameRoomPreferences
       "table_watch_contacts_only" => false,
       "game_sounds" => true,
       "optional_game_sounds" => true,
-      "downloaded_game_music" => true,
+      "music_enabled" => false,
+      "sounds_muted" => false,
       "room_membership_sounds" => true,
       "chat_sounds" => true,
       "invitation_sounds" => true,
@@ -95,13 +96,14 @@ module GameRoomPreferences
       background_turn_sound
       game_sounds
       optional_game_sounds
-      downloaded_game_music
       room_membership_sounds
       chat_sounds
       invitation_sounds
       widget_enabled
       widget_show_unavailable
     ].each { |key| result[key] = result[key] != false }
+    result["music_enabled"] = music_enabled?(source)
+    result["sounds_muted"] = source["sounds_muted"] == true
     result["sound_volumes"] = sound_volumes(source)
     result["background_music"] = background_music(source)
     synchronize_group_switches!(result)
@@ -182,10 +184,21 @@ module GameRoomPreferences
     SOUND_GROUPS.to_h { |group| [group, volume_level(source, stored, group)] }
   end
 
+  def music_enabled?(values)
+    values["music_enabled"] == true
+  end
+
+  def master_sound_level(values)
+    return 0 if values["sounds_muted"] == true
+
+    levels = values["sound_volumes"]
+    volume_level(values, levels.is_a?(Hash) ? levels : {}, "all")
+  end
+
   def sound_volume(values, name)
     source = values.is_a?(Hash) ? values : {}
     stored = source["sound_volumes"].is_a?(Hash) ? source["sound_volumes"] : {}
-    volume_level(source, stored, "all") * volume_level(source, stored, sound_group(name)) / 10_000.0
+    master_sound_level(source) * volume_level(source, stored, sound_group(name)) / 10_000.0
   end
 
   def volume_level(source, stored, group)

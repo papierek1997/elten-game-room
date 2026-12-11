@@ -302,8 +302,15 @@ Hlasitost můžete měnit bez opuštění hry:
 - Shift+F2 — předchozí skupina zvuků.
 - Shift+F3 — další skupina zvuků.
 - Ctrl+F2 — zapnutí nebo vypnutí doplňkových herních efektů.
+- Ctrl+F5 / Ctrl+F6 — snížení nebo zvýšení hlasitosti všech zvuků Power Games.
+- Shift+F5 / Shift+F6 — snížení nebo zvýšení hlasitosti hudby ve všech hrách.
+- Shift+F7 — zapnutí nebo vypnutí hudby.
+- Ctrl+F7 — ztlumení nebo obnovení zvuků Power Games.
 
-Nejprve vyberte skupinu a pak upravte její hlasitost. Lze ovládat všechny
+Zkratky s F5 a F6 mění hlasitost o jeden procentní bod. Podržením zkratky
+změníte hlasitost rychleji. Po uvolnění uslyšíte nastavenou úroveň.
+
+F2 a F3 mění hlasitost vybrané skupiny. Lze ovládat všechny
 zvuky společně nebo zvlášť hru, chat, příchody a odchody a pozvánky
 s oznámeními. Stejné úrovně najdete v Nastavení → Zvuky.
 Ctrl+F2 nevypíná zvuky nezbytné pro hraní, například míč nebo signály
@@ -315,16 +322,23 @@ Obě možnosti jsou ve výchozím stavu vypnuté. Při zahájení partie herní
 hudba nahradí hudbu nabídek a po skončení se opět vrátí hudba nabídek.
 Tato nastavení ovlivňují pouze váš poslech.
 
+Volbou „Veškerá hudba na pozadí her“ nastavíte společnou hlasitost hudby při
+hraní, včetně hudby zapnuté v nastavení hry Krowa. Hudba v nabídkách má vlastní
+hlasitost. V Kachních závodech hudba na pozadí ztichne během výzev Simon,
+Audio Ball a Axel Pong.
+
 Při prvním spuštění vám Power Games nabídne stažení hudby do her (asi 84 MB).
 Stáhnout ji můžete i později v nabídce Nastavení → Zvuky tlačítkem „Stáhnout
 hudbu do her“. Po stažení se tlačítko změní na „Odstranit staženou hudbu do her“.
 Pokud se stahování přeruší až po uložení některých skladeb, můžete ve stahování
 pokračovat nebo už stažené skladby odstranit.
-Přehrávání zapnete nebo vypnete volbou „Přehrávat staženou hudbu do her“.
+Hudba je ve výchozím nastavení vypnutá. Zapnete ji zkratkou Shift+F7 nebo
+volbou „Přehrávat hudbu v Power Games“ v nastavení zvuků. Zkratky Shift+F7
+a Ctrl+F7 zachovají nastavenou hlasitost.
 Pokud si zapnete vlastní soubor pro hru, má přednost. Nastavení „Hlasitost
 hudby do her“ platí pro oba druhy hudby. U obou ovladačů hudby hlasitost
 zvýšíte šipkou nahoru a snížíte šipkou dolů. V režimu Přežití ve hře
-Psanománie uslyšíte hudbu, která odměřuje čas kola.
+Psanománie odměřuje čas kola hudba.
 
 3D zvuk (HRTF) je ve výchozím stavu zapnutý. V podporovaných hrách pomáhá
 rozlišovat hráče podle směru jejich tahů: sebe slyšíte uprostřed,
@@ -538,6 +552,10 @@ Následující přehled se týká společného ovládání programu. Příkazy k
 - Shift+F2 — předchozí skupina zvuků.
 - Shift+F3 — další skupina zvuků.
 - Ctrl+F2 — zapnutí nebo vypnutí doplňkových zvukových efektů her.
+- Ctrl+F5 / Ctrl+F6 — snížení nebo zvýšení hlasitosti všech zvuků Power Games.
+- Shift+F5 / Shift+F6 — snížení nebo zvýšení hlasitosti hudby ve všech hrách.
+- Shift+F7 — zapnutí nebo vypnutí hudby.
+- Ctrl+F7 — ztlumení nebo obnovení zvuků Power Games.
 - Ctrl+F4 — přečtení odezvy spojení.
 
 ### U stolu

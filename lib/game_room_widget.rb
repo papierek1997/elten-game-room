@@ -30,6 +30,7 @@ module GameRoomWidget
 
   class TableList < ListBox
     include GameRoomUI::PingControl
+    include GameRoomUI::DirectVolumeControl
     attr_reader :snapshots
 
     def initialize(loader:, opener:, labeler:, id_for:, active: -> { true }, clock: -> { Process.clock_gettime(Process::CLOCK_MONOTONIC) }, worker: nil, foreground: nil, manual_refresh: -> {}, creator: nil, invitations: nil, program: nil, on_visit: nil, roster: nil, table_options: nil, game_for: nil, description: nil, presets: -> { [] },tournaments:nil,tournament_browser:nil)
@@ -80,6 +81,7 @@ module GameRoomWidget
         on(:blur) { @options_reader.invalidate }
       end
       bind_widget_actions if @creator || @invitations || @roster_reader || @options_reader || @description || @tournaments || @tournament_browser
+      on(:blur) { @game_room_volume_hold = nil }
     end
 
     def focus(*arguments)
@@ -99,6 +101,7 @@ module GameRoomWidget
     end
 
     def update
+      update_game_room_volume_hold
       return if @entry_refresh || @creating
       if active?
         update_game_room_ping
@@ -185,7 +188,10 @@ module GameRoomWidget
     end
 
     def game_room_hotkey_action(key)
-      GameRoomUI::HotkeyAction.new(-> { request_game_room_ping }) if key == 16 && game_room_hotkeys_active?
+      return unless game_room_hotkeys_active?
+      return GameRoomUI::HotkeyAction.new(-> { request_game_room_ping }) if key == 16
+
+      direct_game_room_volume_action(key)
     end
 
     private
@@ -236,6 +242,7 @@ module GameRoomWidget
       tips.unshift(GameRoomContextHelp.shortcut_tip('Ctrl+W', _("Read the table participants"))) if @roster_reader
       tips.unshift(GameRoomContextHelp.shortcut_tip('Ctrl+R', _("Read the table variant and settings"))) if @options_reader
       tips << GameRoomContent.utf8(_("Ctrl+F4: read HTTP ping and available Communications relay or P2P ping.")) if @game_room_program
+      tips.concat(GameRoomUI.direct_volume_tips) if @game_room_program&.respond_to?(:adjust_game_room_volume, true)
       GameRoomContextHelp.replace([self], tips)
       self.game_room_context_help_provider = lambda do
         current = tips.dup

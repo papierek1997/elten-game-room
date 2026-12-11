@@ -584,7 +584,7 @@ msgstr "%{from} → %{to}, kostka %{die}"
 msgid "%{game} (%{waiting}/%{total})"
 msgstr "%{game} (%{waiting}/%{total})"
 
-#: lib/game_room_screens.rb:788
+#: lib/game_room_screens.rb:793
 msgid "%{game} rules"
 msgstr "Pravidla hry %{game}"
 
@@ -592,7 +592,7 @@ msgstr "Pravidla hry %{game}"
 msgid "%{game}, %{owner}"
 msgstr "%{game}, %{owner}"
 
-#: __app.rb:3289
+#: __app.rb:3321
 msgid "%{game}, %{table}"
 msgstr "%{game}, %{table}"
 
@@ -600,7 +600,7 @@ msgstr "%{game}, %{table}"
 msgid "%{game}: %{mode}"
 msgstr "%{game}: %{mode}"
 
-#: lib/game_room_screens.rb:801
+#: lib/game_room_screens.rb:806
 msgid "%{game}: %{section}"
 msgstr "%{game}: %{section}"
 
@@ -628,7 +628,7 @@ msgstr "%{giver} předal trumf hráči %{target}; %{target} vybírá kartu k vr�
 msgid "%{giver} offered a card to %{target}."
 msgstr "%{giver} předává kartu hráči %{target}."
 
-#: __app.rb:4172
+#: __app.rb:4250
 msgid "%{group}, %{volume}%%"
 msgstr "%{group}, %{volume}%%"
 
@@ -674,7 +674,7 @@ msgstr "%{label} po %{boards} z %{total} rozdání: %{scores}."
 msgid "%{label}, column %{column} of %{columns}"
 msgstr "%{label}, sloupec %{column} z %{columns}"
 
-#: games/duck_racing.rb:174
+#: games/duck_racing.rb:178
 msgid "%{laps} lap"
 msgid_plural "%{laps} laps"
 msgstr[0] "%{laps} kolo"
@@ -860,7 +860,7 @@ msgstr "%{owner} požaduje nájemné. %{player} platí %{rent}."
 msgid "%{owner} waived the rent from %{player}."
 msgstr "Hráč %{owner} odpustil hráči %{player} nájemné."
 
-#: __app.rb:3598
+#: __app.rb:3630
 msgid "%{owner}, %{count}/%{maximum}, %{status}"
 msgstr "%{owner}, %{count}/%{maximum}, %{status}"
 
@@ -3787,7 +3787,7 @@ msgstr "Trumfy: %{suit}"
 msgid "%{suit}: %{cards}"
 msgstr "%{suit}: %{cards}"
 
-#: __app.rb:3293
+#: __app.rb:3325
 msgid "%{table}, unavailable"
 msgstr "%{table}, nedostupný"
 
@@ -3896,7 +3896,7 @@ msgstr "Uživatel %{user} odmítl pozvánku hráče %{player}."
 msgid "%{user} declined your invitation to %{table}."
 msgstr "Uživatel %{user} odmítl vaše pozvání ke stolu %{table}."
 
-#: __app.rb:4242
+#: __app.rb:4317
 msgid "%{user}'s table"
 msgstr "Stůl uživatele %{user}"
 
@@ -6327,7 +6327,7 @@ msgstr ""
 msgid "A full raise must be at least the big blind, or at least as large as the most recent full raise if that was larger. You may raise more, up to all your chips. The amount field tells you the available range."
 msgstr ""
 
-#: __app.rb:3697 __app.rb:3739
+#: __app.rb:3729 __app.rb:3771
 msgid "A game has already started. Opening the current game."
 msgstr "Hra již začala. Otevírání probíhající hry."
 
@@ -6855,7 +6855,7 @@ msgstr ""
 msgid "Accept displayed plan"
 msgstr ""
 
-#: __app.rb:2967 lib/game_room_ui.rb:196 lib/game_room_ui.rb:390 lib/game_room_widget.rb:227 lib/game_room_widget.rb:233
+#: __app.rb:2967 lib/game_room_ui.rb:267 lib/game_room_ui.rb:466 lib/game_room_widget.rb:233 lib/game_room_widget.rb:239
 msgid "Accept invitation"
 msgstr "Přijmout pozvání"
 
@@ -6867,7 +6867,7 @@ msgstr ""
 msgid "Accept partnership with %{player}"
 msgstr "Přijmout dvojici s %{player}"
 
-#: __app.rb:3830
+#: __app.rb:3862
 msgid "Accept teams"
 msgstr "Potvrdit týmy"
 
@@ -7367,11 +7367,11 @@ msgstr "Přidávání počítačového hráče"
 msgid "Additional Yahtzee bonuses: %{points}."
 msgstr "Bonusy za další Yahtzee: %{points}."
 
-#: __app.rb:4136
+#: __app.rb:4168
 msgid "Additional game sound effects disabled."
 msgstr "Doplňkové zvukové efekty her jsou vypnuté."
 
-#: __app.rb:4136
+#: __app.rb:4168
 msgid "Additional game sound effects enabled."
 msgstr "Doplňkové zvukové efekty her jsou zapnuté."
 
@@ -7872,6 +7872,10 @@ msgstr "Všichni čtyři hráči pasovali. Rozdání se nehraje."
 msgid "All four seasons"
 msgstr "Všechna čtyři roční období"
 
+#: lib/game_room_ui.rb:30
+msgid "All game background music"
+msgstr "Veškerá hudba na pozadí her"
+
 #: lib/game_room_screens.rb:417
 msgid "All games"
 msgstr ""
@@ -8236,11 +8240,11 @@ msgstr "Oznamovat odchod hráče od stolu"
 msgid "Announce when a table is created"
 msgstr "Oznamovat vytvoření stolu"
 
-#: __app.rb:3122
+#: __app.rb:3154
 msgid "Announcements of placed and removed letters disabled."
 msgstr "Oznamování položených a odebraných písmen je vypnuté."
 
-#: __app.rb:3122
+#: __app.rb:3154
 msgid "Announcements of placed and removed letters enabled."
 msgstr "Oznamování položených a odebraných písmen je zapnuté."
 
@@ -8700,7 +8704,7 @@ msgstr "Ohodnoceno."
 msgid "Assign automatically"
 msgstr "Přiřadit automaticky"
 
-#: lib/game_room_screens.rb:668 lib/game_room_screens.rb:673
+#: lib/game_room_screens.rb:673 lib/game_room_screens.rb:678
 msgid "Assign or edit"
 msgstr "Přiřadit nebo upravit"
 
@@ -8925,7 +8929,7 @@ msgstr ""
 msgid "Audio games only"
 msgstr ""
 
-#: lib/audio_tutorial.rb:53 lib/game_room_screens.rb:786
+#: lib/audio_tutorial.rb:53 lib/game_room_screens.rb:791
 msgid "Audio tutorial"
 msgstr "Zvukový průvodce"
 
@@ -9172,7 +9176,7 @@ msgstr "B: přečtěte aktuální dražbu."
 msgid "B: respond to the buzzer."
 msgstr "B: zareagujte na bzučák."
 
-#: __app.rb:1795 __app.rb:1839 games/krowa_support/leaderboards.rb:44 lib/darts/rankings/screen.rb:42 lib/game_room_presence_screen.rb:19 lib/game_room_screens.rb:791 lib/game_room_screens.rb:808 lib/game_screen.rb:841 lib/game_screen.rb:883 lib/game_statistics_screen.rb:111 lib/game_statistics_screen.rb:18 lib/game_statistics_screen.rb:69 lib/mania_pisania/survival_rankings_screen.rb:31 lib/recordings/ui.rb:263 lib/sports_rankings/screen.rb:234 lib/sports_rankings/screen.rb:49 lib/sports_rankings/screen.rb:80 lib/table_voice_screen.rb:158 lib/table_voice_screen.rb:176 lib/tournaments/draft_preview.rb:24 lib/tournaments/draft_preview.rb:77 lib/tournaments/draft_screen.rb:26 lib/tournaments/local_fixed_team_execution_details.rb:19 lib/tournaments/local_fixed_team_execution_screen.rb:103 lib/tournaments/local_fixed_team_plan_screen.rb:69 lib/tournaments/local_game_choice_dialog.rb:28 lib/tournaments/local_individual_plan_screen.rb:25 lib/tournaments/local_organizer_decision_screen.rb:28 lib/tournaments/local_participant_manager.rb:16 lib/tournaments/local_realtime_game_dialog.rb:44 lib/tournaments/local_test_hub.rb:58 lib/tournaments/local_tournament_overview.rb:26 lib/tournaments/match_entry_screen.rb:280 lib/tournaments/match_entry_screen.rb:375 lib/tournaments/operations_screen.rb:59 lib/tournaments/participant_manager.rb:20 lib/tournaments/partner_choice.rb:55 lib/tournaments/public_preview.rb:127 lib/tournaments/public_preview.rb:190 lib/tournaments/public_preview.rb:211 lib/tournaments/public_screen.rb:83 lib/tournaments/server_proposal_screen.rb:31 lib/tournaments/server_schedule_overview.rb:331 lib/tournaments/server_schedule_overview.rb:39 lib/tournaments/server_trial_hub.rb:33 lib/tournaments/tournament_invitation_screen.rb:13 lib/tournaments/tournament_invite_picker.rb:24 lib/tournaments/tournament_setup_editor.rb:121
+#: __app.rb:1795 __app.rb:1839 games/krowa_support/leaderboards.rb:44 lib/darts/rankings/screen.rb:42 lib/game_room_presence_screen.rb:19 lib/game_room_screens.rb:796 lib/game_room_screens.rb:813 lib/game_screen.rb:841 lib/game_screen.rb:883 lib/game_statistics_screen.rb:111 lib/game_statistics_screen.rb:18 lib/game_statistics_screen.rb:69 lib/mania_pisania/survival_rankings_screen.rb:31 lib/recordings/ui.rb:263 lib/sports_rankings/screen.rb:234 lib/sports_rankings/screen.rb:49 lib/sports_rankings/screen.rb:80 lib/table_voice_screen.rb:158 lib/table_voice_screen.rb:176 lib/tournaments/draft_preview.rb:24 lib/tournaments/draft_preview.rb:77 lib/tournaments/draft_screen.rb:26 lib/tournaments/local_fixed_team_execution_details.rb:19 lib/tournaments/local_fixed_team_execution_screen.rb:103 lib/tournaments/local_fixed_team_plan_screen.rb:69 lib/tournaments/local_game_choice_dialog.rb:28 lib/tournaments/local_individual_plan_screen.rb:25 lib/tournaments/local_organizer_decision_screen.rb:28 lib/tournaments/local_participant_manager.rb:16 lib/tournaments/local_realtime_game_dialog.rb:44 lib/tournaments/local_test_hub.rb:58 lib/tournaments/local_tournament_overview.rb:26 lib/tournaments/match_entry_screen.rb:280 lib/tournaments/match_entry_screen.rb:375 lib/tournaments/operations_screen.rb:59 lib/tournaments/participant_manager.rb:20 lib/tournaments/partner_choice.rb:55 lib/tournaments/public_preview.rb:127 lib/tournaments/public_preview.rb:190 lib/tournaments/public_preview.rb:211 lib/tournaments/public_screen.rb:83 lib/tournaments/server_proposal_screen.rb:31 lib/tournaments/server_schedule_overview.rb:331 lib/tournaments/server_schedule_overview.rb:39 lib/tournaments/server_trial_hub.rb:33 lib/tournaments/tournament_invitation_screen.rb:13 lib/tournaments/tournament_invite_picker.rb:24 lib/tournaments/tournament_setup_editor.rb:121
 msgid "Back"
 msgstr "Zpět"
 
@@ -9190,7 +9194,7 @@ msgstr "Zpět ke stolu"
 msgid "Backgammon"
 msgstr "Vrhcáby"
 
-#: lib/game_room_screens.rb:546
+#: lib/game_room_screens.rb:551
 msgid "Background volume"
 msgstr "Hlasitost pozadí"
 
@@ -10551,7 +10555,7 @@ msgstr "Klidný (krátká analýza)"
 msgid "Calza: exact calls can recover a die"
 msgstr "Calza: přesný počet může vrátit kostku"
 
-#: __app.rb:1399 __app.rb:2456 __app.rb:3831 games/krowa_support/client.rb:220 games/krowa_support/client.rb:387 games/krowa_support/leaderboards.rb:239 games/rummy_ui.rb:26 lib/audio_ball/settings.rb:24 lib/axel_pong/settings.rb:41 lib/darts/settings.rb:44 lib/game_option_editor.rb:73 lib/game_room_screens.rb:411 lib/game_room_ui.rb:89 lib/game_screen.rb:752 lib/game_screen.rb:801 lib/game_surfaces/billiards_surface.rb:406 lib/game_surfaces/word_board.rb:208 lib/krowa_word_proposals.rb:119 lib/mania_pisania/client.rb:370 lib/mania_pisania/client.rb:751 lib/mania_pisania/text_import_dialog.rb:18 lib/quiz_contributions/views.rb:153 lib/quiz_contributions/views.rb:174 lib/table_voice_screen.rb:201 lib/tournaments/draft_details_editor.rb:123 lib/tournaments/draft_details_editor.rb:35 lib/tournaments/draft_editor.rb:42 lib/tournaments/local_fixed_team_execution_details.rb:40 lib/tournaments/local_fixed_team_execution_details.rb:68 lib/tournaments/local_test_dialogs.rb:182 lib/tournaments/local_test_dialogs.rb:213 lib/tournaments/match_entry_screen.rb:386 lib/tournaments/public_preview.rb:104 lib/tournaments/publication_editor.rb:82 lib/tournaments/server_forfeit_screen.rb:183 lib/tournaments/server_forfeit_screen.rb:207 lib/tournaments/server_forfeit_screen.rb:217 lib/tournaments/server_forfeit_screen.rb:30 lib/tournaments/server_forfeit_screen.rb:62 lib/tournaments/server_forfeit_screen.rb:86 lib/tournaments/tournament_dates_editor.rb:75 lib/tournaments/tournament_setup_editor.rb:31
+#: __app.rb:1399 __app.rb:2456 __app.rb:3863 games/krowa_support/client.rb:220 games/krowa_support/client.rb:387 games/krowa_support/leaderboards.rb:239 games/rummy_ui.rb:26 lib/audio_ball/settings.rb:24 lib/axel_pong/settings.rb:41 lib/darts/settings.rb:44 lib/game_option_editor.rb:73 lib/game_room_screens.rb:411 lib/game_room_ui.rb:159 lib/game_screen.rb:752 lib/game_screen.rb:801 lib/game_surfaces/billiards_surface.rb:406 lib/game_surfaces/word_board.rb:208 lib/krowa_word_proposals.rb:119 lib/mania_pisania/client.rb:370 lib/mania_pisania/client.rb:751 lib/mania_pisania/text_import_dialog.rb:18 lib/quiz_contributions/views.rb:153 lib/quiz_contributions/views.rb:174 lib/table_voice_screen.rb:201 lib/tournaments/draft_details_editor.rb:123 lib/tournaments/draft_details_editor.rb:35 lib/tournaments/draft_editor.rb:42 lib/tournaments/local_fixed_team_execution_details.rb:40 lib/tournaments/local_fixed_team_execution_details.rb:68 lib/tournaments/local_test_dialogs.rb:182 lib/tournaments/local_test_dialogs.rb:213 lib/tournaments/match_entry_screen.rb:386 lib/tournaments/public_preview.rb:104 lib/tournaments/publication_editor.rb:82 lib/tournaments/server_forfeit_screen.rb:183 lib/tournaments/server_forfeit_screen.rb:207 lib/tournaments/server_forfeit_screen.rb:217 lib/tournaments/server_forfeit_screen.rb:30 lib/tournaments/server_forfeit_screen.rb:62 lib/tournaments/server_forfeit_screen.rb:86 lib/tournaments/tournament_dates_editor.rb:75 lib/tournaments/tournament_setup_editor.rb:31
 msgid "Cancel"
 msgstr "Zrušit"
 
@@ -10614,7 +10618,7 @@ msgstr "Nelze změnit frekvenci hudby pro přežití."
 msgid "Cannot open survival music."
 msgstr "Nelze otevřít hudbu pro přežití."
 
-#: lib/game_room_screens.rb:576
+#: lib/game_room_screens.rb:581
 msgid "Cannot open this background file. Choose a supported audio or MIDI file."
 msgstr "Soubor pozadí nelze otevřít. Zvolte podporované audio nebo MIDI."
 
@@ -11091,7 +11095,7 @@ msgstr "Zpochybnění bylo úspěšné."
 msgid "Challenge: %{challenge}. Players: %{players}."
 msgstr "Výzva: %{challenge}. Hráči: %{players}."
 
-#: games/duck_racing.rb:110 games/generated/rulebooks/duck_racing.rb:47
+#: games/duck_racing.rb:114 games/generated/rulebooks/duck_racing.rb:47
 msgid "Challenges"
 msgstr "Výzvy"
 
@@ -11138,7 +11142,7 @@ msgstr "Změnit partnera vybraného účastníka"
 msgid "Change settings for the next game"
 msgstr "Změnit nastavení příští partie"
 
-#: __app.rb:3828 lib/game_room_screens.rb:21
+#: __app.rb:3860 lib/game_room_screens.rb:21
 msgid "Change team"
 msgstr "Změnit tým"
 
@@ -11415,7 +11419,7 @@ msgstr "Kontrola přístupu k serverovým tabulkám"
 msgid "Checking set details"
 msgstr "Kontrola údajů sady"
 
-#: __app.rb:3469
+#: __app.rb:3501
 msgid "Checking table"
 msgstr "Kontrola stolu"
 
@@ -11426,11 +11430,11 @@ msgstr "Kontrola aktuální hry"
 msgid "Checking the current table"
 msgstr "Kontrola aktuálního stolu"
 
-#: __app.rb:3687
+#: __app.rb:3719
 msgid "Checking the table before starting"
 msgstr "Kontrola stolu před zahájením"
 
-#: __app.rb:2501 __app.rb:2851 __app.rb:3733
+#: __app.rb:2501 __app.rb:2851 __app.rb:3765
 msgid "Checking the table members"
 msgstr "Kontrola účastníků u stolu"
 
@@ -11713,7 +11717,7 @@ msgstr "Vyber interval od 3 do 30 sekund."
 msgid "Choose a destination: %{destinations}."
 msgstr "Vyberte cíl: %{destinations}."
 
-#: __app.rb:3378
+#: __app.rb:3410
 msgid "Choose a game for the preset"
 msgstr "Vyberte hru pro předvolbu"
 
@@ -11866,7 +11870,7 @@ msgstr "Vyberte talon."
 msgid "Choose a target pocket"
 msgstr "Vybrat cílovou kapsu"
 
-#: __app.rb:3883
+#: __app.rb:3915
 msgid "Choose a team"
 msgstr "Vyberte tým"
 
@@ -11980,7 +11984,7 @@ msgstr "Vyberte stejně početné týmy, každý alespoň se dvěma hráči."
 msgid "Choose equal teams: 4 players in 2 teams; 6 in 2 or 3; 8 in 2 or 4."
 msgstr "Vyberte stejně velké týmy: 4 hráči ve 2 týmech; 6 ve 2 nebo 3; 8 ve 2 nebo 4."
 
-#: games/duck_racing.rb:145
+#: games/duck_racing.rb:149
 msgid "Choose from 1 to 10 laps."
 msgstr "Vyberte 1 až 10 kol."
 
@@ -12103,11 +12107,11 @@ msgstr "Na výběr je hra každý s každým nebo skupinová fáze následovaná
 msgid "Choose rubber or estimated-reference scoring."
 msgstr "Vyber robra nebo srovnání s orientačním výsledkem."
 
-#: __app.rb:3814 lib/participant_menu.rb:28
+#: __app.rb:3846 lib/participant_menu.rb:28
 msgid "Choose teams"
 msgstr "Vybrat týmy"
 
-#: __app.rb:3829
+#: __app.rb:3861
 msgid "Choose teams randomly"
 msgstr "Náhodně rozdělit týmy"
 
@@ -12458,7 +12462,7 @@ msgstr "Úpravna vody"
 msgid "Clear"
 msgstr "Čistý"
 
-#: lib/game_room_screens.rb:670
+#: lib/game_room_screens.rb:675
 msgid "Clear assignment"
 msgstr "Zrušit přiřazení"
 
@@ -12470,11 +12474,11 @@ msgstr ""
 msgid "Clearing the table with your play earns a scopa worth 1 point, including on the last play of the round. Receiving leftover cards at the end is not a scopa."
 msgstr ""
 
-#: games/krowa_support/client.rb:201 games/krowa_support/client.rb:254 games/krowa_support/client.rb:296 games/krowa_support/leaderboards.rb:332 games/krowa_support/leaderboards.rb:333 lib/darts/rankings/screen.rb:71 lib/game_room_screens.rb:66 lib/game_room_screens.rb:82 lib/game_room_ui.rb:403 lib/game_surfaces/billiards_surface.rb:454 lib/mania_pisania/survival_rankings_screen.rb:51 lib/mania_pisania/text_library_dialog.rb:21 lib/quiz_contributions/views.rb:122 lib/recordings/ui.rb:178 lib/recordings/ui.rb:251
+#: games/krowa_support/client.rb:201 games/krowa_support/client.rb:254 games/krowa_support/client.rb:296 games/krowa_support/leaderboards.rb:332 games/krowa_support/leaderboards.rb:333 lib/darts/rankings/screen.rb:71 lib/game_room_screens.rb:66 lib/game_room_screens.rb:82 lib/game_room_ui.rb:479 lib/game_surfaces/billiards_surface.rb:454 lib/mania_pisania/survival_rankings_screen.rb:51 lib/mania_pisania/text_library_dialog.rb:21 lib/quiz_contributions/views.rb:122 lib/recordings/ui.rb:178 lib/recordings/ui.rb:251
 msgid "Close"
 msgstr "Zavřít"
 
-#: __app.rb:3446
+#: __app.rb:3478
 msgid "Close ELTEN completely and start it again to apply the interface language preferences. Restarting with F12 does not reload Power Games."
 msgstr "Chcete-li použít nastavení jazyků rozhraní, ELTEN úplně ukončete a znovu spusťte. Restart klávesou F12 Power Games znovu nenačte."
 
@@ -12834,7 +12838,7 @@ msgstr "Napojte slovo na písmena, která už leží na herní desce."
 msgid "Connecting the match."
 msgstr "Navazování spojení pro zápas."
 
-#: __app.rb:3324 __app.rb:539
+#: __app.rb:3356 __app.rb:539
 msgid "Connecting to Elten"
 msgstr "Připojování k Eltenu"
 
@@ -13023,7 +13027,7 @@ msgstr "K žebříčku šipek se nepodařilo připojit."
 msgid "Could not connect to the Krowa leaderboard."
 msgstr "Nepodařilo se připojit k žebříčku hry Krowa."
 
-#: __app.rb:2211 __app.rb:4201
+#: __app.rb:2211 __app.rb:4276
 msgid "Could not disconnect the voice conversation. Open Conferences to leave it."
 msgstr "Hlasový hovor se nepodařilo odpojit. Otevři Konference a opusť ho tam."
 
@@ -13063,7 +13067,7 @@ msgstr "Výsledek Věže slov se nepodařilo zveřejnit."
 msgid "Could not publish the result."
 msgstr "Výsledek se nepodařilo zveřejnit."
 
-#: __app.rb:3213
+#: __app.rb:3245
 msgid "Could not queue publication of your saved personal Darts records."
 msgstr "Zveřejnění uložených osobních rekordů v Dartsu se nepodařilo zařadit do fronty."
 
@@ -13246,7 +13250,7 @@ msgstr ""
 msgid "Create a new set"
 msgstr "Vytvořit novou sadu"
 
-#: __app.rb:1339 __app.rb:273 lib/game_room_widget.rb:205
+#: __app.rb:1339 __app.rb:273 lib/game_room_widget.rb:211
 msgid "Create a new table"
 msgstr "Vytvořit nový stůl"
 
@@ -13416,7 +13420,7 @@ msgstr "Ctrl+End: přečtěte poslední záznam ve vybrané kategorii historie."
 msgid "Ctrl+F2 switches additional game sound effects on or off. Chat, notifications and the sounds needed for audio games and listening challenges are not muted."
 msgstr "Ctrl+F2 zapíná a vypíná doplňkové herní zvukové efekty. Neztlumí chat, oznámení ani zvuky potřebné ke hraní zvukových her a poslechových výzev."
 
-#: lib/game_room_ui.rb:37
+#: lib/game_room_ui.rb:38
 msgid "Ctrl+F2: enable or disable additional game sound effects."
 msgstr "Ctrl+F2: zapnout nebo vypnout doplňkové zvukové efekty her."
 
@@ -13432,12 +13436,16 @@ msgstr "Ctrl+F4 přečte dobu odezvy serveru ELTEN. Funguje na obrazovkách Game
 msgid "Ctrl+F4: read HTTP and available Communications ping."
 msgstr "Ctrl+F4: přečtěte ping HTTP a také ping Communications, pokud je k dispozici."
 
-#: lib/game_room_ui.rb:38 lib/game_room_widget.rb:238
+#: lib/game_room_ui.rb:39 lib/game_room_widget.rb:244
 msgid "Ctrl+F4: read HTTP ping and available Communications relay or P2P ping."
 msgstr ""
 
 msgid "Ctrl+F4: read the server ping."
 msgstr "Ctrl+F4: přečíst odezvu serveru."
+
+#: lib/game_room_ui.rb:85
+msgid "Ctrl+F5 / Ctrl+F6: lower or raise all Power Games sounds."
+msgstr ""
 
 msgid "Ctrl+H switches numbered and chess notation, including movement announcements and displayed history. Ctrl+Shift+H rotates the board without renaming fields. In chat use /21 17 or /a3 b4 as appropriate for the chosen fields. A multiple capture is entered one jump at a time, just like Enter on the board."
 msgstr "Ctrl+H přepíná číselnou a šachovou notaci, a to i v oznámeních tahů a zobrazené historii. Ctrl+Shift+H otočí hrací desku, aniž by se změnily názvy polí. V chatu použijte /21 17 nebo /a3 b4 podle zvoleného označení polí. Vícenásobné braní zadávejte po jednotlivých skocích, stejně jako pomocí klávesy Enter na hrací desce."
@@ -13985,7 +13993,7 @@ msgstr ""
 msgid "Daily Krowa leaderboard"
 msgstr ""
 
-#: __app.rb:4072
+#: __app.rb:4104
 msgid "Daily Krowa requires a private table. Create a new private table for this variant."
 msgstr "Denní Krowa vyžaduje soukromý stůl. Pro tuto variantu vytvořte nový soukromý stůl."
 
@@ -14958,7 +14966,7 @@ msgstr "Šipka dolů z otázky: přejít k odpovědím. Šipky vybírají možno
 msgid "Down: decrease power by 1 percent."
 msgstr "Dolů: snížit sílu o 1 procento."
 
-#: __app.rb:3075 lib/game_room_screens.rb:304
+#: __app.rb:3106 lib/game_room_screens.rb:304
 msgid "Download game soundtracks"
 msgstr "Stáhnout hudbu do her"
 
@@ -15150,7 +15158,7 @@ msgstr "Řidičské eso"
 msgid "Drop pieces into columns and be the first to line up four."
 msgstr "Pouštěj kameny do sloupců a jako první spoj čtyři do jedné řady."
 
-#: games/duck_racing.rb:32
+#: games/duck_racing.rb:33
 msgid "Duck Racing"
 msgstr "Závody kachen"
 
@@ -15178,7 +15186,7 @@ msgstr "V Závodech kachen teď mohou hrát čtyři, šest nebo osm hráčů ve 
 msgid "Duck Racing now names the players still being waited for when confirming readiness or finishing a challenge."
 msgstr "Při čekání na připravenost nebo dokončení výzvy Kachní závody nyní uvádějí jména hráčů, na které se ještě čeká."
 
-#: games/duck_racing.rb:147
+#: games/duck_racing.rb:151
 msgid "Duck Racing requires two to eight players."
 msgstr "Závodů kachen se mohou účastnit dva až osm hráčů."
 
@@ -15847,7 +15855,7 @@ msgstr ""
 msgid "End on the start date"
 msgstr "Skončit ve stejný den"
 
-#: __app.rb:4100
+#: __app.rb:4132
 msgid "End the current game for everyone? The table and chat will stay open, and no winner will be recorded."
 msgstr "Ukončit aktuální hru pro všechny? Stůl a chat zůstanou otevřené a vítěz nebude zaznamenán."
 
@@ -15921,7 +15929,7 @@ msgstr ""
 msgid "Ending and agreeing the score"
 msgstr "Počítání"
 
-#: __app.rb:4107
+#: __app.rb:4139
 msgid "Ending game"
 msgstr "Ukončování partie"
 
@@ -16912,7 +16920,7 @@ msgstr "F2 a F3: snižte nebo zvyšte hlasitost vybrané skupiny zvuků o 10 pro
 msgid "F2: lower the selected Game Room sound volume."
 msgstr "F2: snižte hlasitost vybrané skupiny zvuků Game Room."
 
-#: lib/game_room_ui.rb:33
+#: lib/game_room_ui.rb:34
 msgid "F2: lower the selected Power Games sound volume."
 msgstr "F2: snižte hlasitost vybrané skupiny zvuků Power Games."
 
@@ -16920,7 +16928,7 @@ msgstr "F2: snižte hlasitost vybrané skupiny zvuků Power Games."
 msgid "F3: raise the selected Game Room sound volume."
 msgstr "F3: zvyšte hlasitost vybrané skupiny zvuků Game Room."
 
-#: lib/game_room_ui.rb:34
+#: lib/game_room_ui.rb:35
 msgid "F3: raise the selected Power Games sound volume."
 msgstr "F3: zvyšte hlasitost vybrané skupiny zvuků Power Games."
 
@@ -17273,7 +17281,7 @@ msgstr "Ukončit hodnocení"
 msgid "Finish sending this version"
 msgstr "Dokončit odesílání této verze"
 
-#: games/duck_racing.rb:632
+#: games/duck_racing.rb:636
 msgid "Finish the current turn or challenge before saving the race."
 msgstr "Před uložením závodu dokončete aktuální tah nebo výzvu."
 
@@ -18047,15 +18055,15 @@ msgstr "Francouzské: jedna nula a la partage"
 msgid "From auction to the last trick"
 msgstr ""
 
-#: lib/game_room_screens.rb:593
+#: lib/game_room_screens.rb:598
 msgid "From contacts"
 msgstr "Od kontaktů"
 
-#: lib/game_room_screens.rb:593
+#: lib/game_room_screens.rb:598
 msgid "From everyone"
 msgstr "Od všech"
 
-#: lib/game_room_screens.rb:593
+#: lib/game_room_screens.rb:598
 msgid "From nobody"
 msgstr "Od nikoho"
 
@@ -18243,7 +18251,7 @@ msgstr "Jazyk herního obsahu"
 msgid "Game content set"
 msgstr "Sada herního obsahu"
 
-#: lib/game_room_widget.rb:221 lib/game_room_widget.rb:232
+#: lib/game_room_widget.rb:227 lib/game_room_widget.rb:238
 msgid "Game description"
 msgstr "Popis hry"
 
@@ -18346,7 +18354,7 @@ msgstr "Nastavení hry"
 msgid "Game sounds"
 msgstr "Herní zvuky"
 
-#: lib/game_room_screens.rb:546
+#: lib/game_room_screens.rb:551
 msgid "Game soundtrack volume"
 msgstr "Hlasitost hudby do her"
 
@@ -18357,6 +18365,10 @@ msgstr "Hudba do her už je nainstalovaná."
 #: __app.rb:3081
 msgid "Game soundtracks are ready."
 msgstr "Hudba do her je připravená."
+
+#: __app.rb:3112
+msgid "Game soundtracks are ready. You can turn on music in Settings, under Sounds, or with Shift+F7."
+msgstr "Hudba do her je připravená. Hudbu můžete zapnout v nastavení zvuků nebo zkratkou Shift+F7."
 
 #: games/base.rb:649
 msgid "Game started: %{first} versus %{second}."
@@ -18406,7 +18418,7 @@ msgstr ""
 msgid "Games to resume"
 msgstr "Hry k pokračování"
 
-#: lib/game_room_screens.rb:615
+#: lib/game_room_screens.rb:620
 msgid "Games with 3D sound"
 msgstr "Hry s 3D zvukem"
 
@@ -20135,7 +20147,7 @@ msgstr ""
 msgid "In turn-based challenges, the starting player is chosen at random."
 msgstr "Ve výzvách na tahy se začínající hráč losuje."
 
-#: lib/game_room_screens.rb:543
+#: lib/game_room_screens.rb:548
 msgid "In-game background"
 msgstr "Pozadí při hře"
 
@@ -20418,7 +20430,7 @@ msgstr "Pozvánka"
 msgid "Invitation and Game Room notification sounds"
 msgstr "Zvuky pozvánek a oznámení Game Room"
 
-#: lib/game_room_ui.rb:30
+#: lib/game_room_ui.rb:31
 msgid "Invitation and Power Games notification sounds"
 msgstr "Zvuky pozvánek a oznámení Power Games"
 
@@ -20791,7 +20803,7 @@ msgstr "Nápověda ke klávesnici v pravidlech uvádí každou zkratku herního 
 msgid "Keyboard reference"
 msgstr ""
 
-#: games/generated/rulebooks/billiards.rb:113 games/generated/rulebooks/bouillabaisse.rb:28 games/generated/rulebooks/bridge.rb:72 games/generated/rulebooks/dice_poker.rb:21 games/generated/rulebooks/mania_pisania.rb:119 games/generated/rulebooks/scopa.rb:33 lib/game_room_ui.rb:400
+#: games/generated/rulebooks/billiards.rb:113 games/generated/rulebooks/bouillabaisse.rb:28 games/generated/rulebooks/bridge.rb:72 games/generated/rulebooks/dice_poker.rb:21 games/generated/rulebooks/mania_pisania.rb:119 games/generated/rulebooks/scopa.rb:33 lib/game_room_ui.rb:476
 msgid "Keyboard shortcuts"
 msgstr "Klávesové zkratky"
 
@@ -21081,7 +21093,7 @@ msgstr "Jazyk: %{language}"
 msgid "Languages, blanks and bonuses"
 msgstr ""
 
-#: games/duck_racing.rb:105
+#: games/duck_racing.rb:109
 msgid "Laps"
 msgstr "Počet kol"
 
@@ -21551,7 +21563,7 @@ msgstr "Načítání historie Game Room"
 msgid "Loading Game Room tables"
 msgstr "Načítání stolů Game Room"
 
-#: __app.rb:3241 lib/game_room_widget.rb:164 lib/game_room_widget.rb:168 lib/game_room_widget.rb:67
+#: __app.rb:3273 lib/game_room_widget.rb:167 lib/game_room_widget.rb:171 lib/game_room_widget.rb:68
 msgid "Loading Power Games tables"
 msgstr "Načítání stolů Power Games"
 
@@ -21599,7 +21611,7 @@ msgstr ""
 msgid "Loading local test tournaments"
 msgstr ""
 
-#: lib/game_room_screens.rb:626
+#: lib/game_room_screens.rb:631
 msgid "Loading notification settings"
 msgstr "Načítání nastavení oznámení"
 
@@ -21708,11 +21720,11 @@ msgstr ""
 msgid "Local readiness operation in progress. Back discards its presentation, not its durable intent."
 msgstr ""
 
-#: __app.rb:3115 __app.rb:3433 games/krowa_support/client.rb:235
+#: __app.rb:3147 __app.rb:3465 games/krowa_support/client.rb:235
 msgid "Local settings could not be saved."
 msgstr "Místní nastavení se nepodařilo uložit."
 
-#: __app.rb:3445
+#: __app.rb:3477
 msgid "Local settings saved. New-table notification subscriptions could not be saved."
 msgstr "Místní nastavení bylo uloženo. Odběr upozornění na nové stoly se nepodařilo uložit."
 
@@ -21816,6 +21828,14 @@ msgstr "Nízká nebo vysoká čísla"
 #: games/roulette.rb:324
 msgid "Low: 1-18"
 msgstr "Nízká: 1–18"
+
+#: lib/game_room_ui.rb:133
+msgid "Lower or raise all Power Games sounds"
+msgstr "Snížit nebo zvýšit hlasitost všech zvuků Power Games"
+
+#: lib/game_room_ui.rb:134
+msgid "Lower or raise game background music"
+msgstr "Snížit nebo zvýšit hlasitost hudby na pozadí her"
 
 #: lib/game_room_changelog.rb:454
 msgid "Lowered the challenge announcement sound and clarified the Polish messages about cards that make a duck wait for several turns."
@@ -22982,6 +23002,10 @@ msgstr "Hudba a zvukové efekty jsou ve výchozím nastavení vypnuté, mají sa
 msgid "Music group"
 msgstr "Hudební skupina"
 
+#: __app.rb:3085
+msgid "Music in Power Games is now off by default. To turn it back on, press Shift+F7 or use Settings, under Sounds."
+msgstr "Hudba v Power Games je nyní ve výchozím nastavení vypnutá. Znovu ji zapnete zkratkou Shift+F7 nebo v nastavení zvuků."
+
 #: games/krowa_support/client.rb:216 lib/mania_pisania/client.rb:367
 msgid "Music volume"
 msgstr "Hlasitost hudby"
@@ -22998,7 +23022,7 @@ msgstr ""
 msgid "Mute microphone"
 msgstr "Ztlumit mikrofon"
 
-#: lib/game_room_ui.rb:394
+#: lib/game_room_ui.rb:470
 msgid "Mute or unmute the conference microphone"
 msgstr "Ztlumit nebo zapnout mikrofon konference"
 
@@ -23046,7 +23070,7 @@ msgstr "Moje návrhy otázek"
 msgid "My statistics"
 msgstr "Moje statistiky"
 
-#: lib/game_room_ui.rb:186 lib/game_room_ui.rb:392 lib/game_room_widget.rb:228 lib/game_room_widget.rb:234 lib/tournaments/match_entry_screen.rb:273 lib/tournaments/public_screen.rb:198
+#: lib/game_room_ui.rb:257 lib/game_room_ui.rb:468 lib/game_room_widget.rb:234 lib/game_room_widget.rb:240 lib/tournaments/match_entry_screen.rb:273 lib/tournaments/public_screen.rb:198
 msgid "My tournaments"
 msgstr "Moje turnaje"
 
@@ -23190,7 +23214,7 @@ msgstr "Nové stoly vyžadují Game Room 2.0 u všech účastníků, aby všichn
 msgid "New word: %{word}. Type the whole sequence from the beginning."
 msgstr ""
 
-#: lib/game_room_screens.rb:627
+#: lib/game_room_screens.rb:632
 msgid "New-table notification settings could not be loaded. Reopen Settings to try again. Other settings can still be changed."
 msgstr "Nastavení oznámení o nových stolech se nepodařilo načíst. Zavři a znovu otevři Nastavení. Ostatní nastavení můžeš nadále měnit."
 
@@ -23198,11 +23222,11 @@ msgstr "Nastavení oznámení o nových stolech se nepodařilo načíst. Zavři 
 msgid "New-table notification subscriptions are unavailable without server table access. You can still change other settings."
 msgstr "Bez přístupu k tabulkám serveru nejsou odběry oznámení o nových stolech dostupné. Ostatní nastavení můžeš nadále měnit."
 
-#: __app.rb:3435
+#: __app.rb:3467
 msgid "New-table notification subscriptions could not be saved."
 msgstr "Odběr upozornění na nové stoly se nepodařilo uložit."
 
-#: __app.rb:3434
+#: __app.rb:3466
 msgid "New-table notification subscriptions were saved."
 msgstr "Odběr upozornění na nové stoly byl uložen."
 
@@ -23648,7 +23672,7 @@ msgstr "Žádné zápasy s jinými hráči"
 msgid "No matching Game Room tables"
 msgstr "Žádné odpovídající stoly Game Room"
 
-#: lib/game_room_widget.rb:391
+#: lib/game_room_widget.rb:398
 msgid "No matching Power Games tables"
 msgstr "Žádné odpovídající stoly Power Games"
 
@@ -23853,7 +23877,7 @@ msgstr "Zatím nebyla umístěna žádná loď."
 msgid "No ship you still own fits from %{field}."
 msgstr "Od pole %{field} se nevejde žádná z vašich zbývajících lodí."
 
-#: lib/game_room_screens.rb:732 lib/game_room_ui.rb:396
+#: lib/game_room_screens.rb:737 lib/game_room_ui.rb:472
 msgid "No shortcuts are available on this screen."
 msgstr "Na této obrazovce nejsou dostupné žádné klávesové zkratky."
 
@@ -23889,7 +23913,7 @@ msgstr "Dosud nebyla vynesena žádná barva."
 msgid "No suit has been led."
 msgstr "Zatím nebyla vynesena žádná barva."
 
-#: __app.rb:3345
+#: __app.rb:3377
 msgid "No table preset is assigned to this shortcut."
 msgstr "K této zkratce není přiřazeno žádné přednastavení stolu."
 
@@ -23960,7 +23984,7 @@ msgctxt "categories"
 msgid "Non-alcoholic drink"
 msgstr "Nealkoholický nápoj"
 
-#: __app.rb:3803 lib/game_option_values.rb:105 lib/game_room_screens.rb:571 lib/mania_pisania/client.rb:368
+#: __app.rb:3835 lib/game_option_values.rb:105 lib/game_room_screens.rb:576 lib/mania_pisania/client.rb:368
 msgid "None"
 msgstr "Nikdo"
 
@@ -24103,7 +24127,7 @@ msgstr "V nastavení oznámení je nově Černá listina. Přidejte uživatelsk�
 msgid "Notify me about games on public tables"
 msgstr "Upozorňovat mě na hry u veřejných stolů"
 
-#: lib/game_room_screens.rb:605
+#: lib/game_room_screens.rb:610
 msgid "Notify me about new tables only from contacts"
 msgstr "Upozorňovat na nové stoly pouze od kontaktů"
 
@@ -24545,7 +24569,7 @@ msgstr "Soukromý postup může uložit jen samotný hráč sólo."
 msgid "Only the table master may change another user's role."
 msgstr "Roli jiné osoby může změnit pouze hostitel stolu."
 
-#: __app.rb:3693
+#: __app.rb:3725
 msgid "Only the table master may start a game."
 msgstr "Hru může zahájit pouze hostitel stolu."
 
@@ -24565,7 +24589,7 @@ msgstr ""
 msgid "Only the tricks promised beyond the first six earn contract points. If you make your contract, they are worth:"
 msgstr "Splněný závazek přináší body za slíbené zdvihy nad prvních šest:"
 
-#: __app.rb:1794 games/krowa_support/leaderboards.rb:332 games/krowa_support/leaderboards.rb:43 lib/darts/rankings/screen.rb:42 lib/game_room_screens.rb:111 lib/game_room_screens.rb:790 lib/game_statistics_screen.rb:18 lib/mania_pisania/client.rb:751 lib/mania_pisania/survival_rankings_screen.rb:31 lib/quiz_contributions/views.rb:152 lib/recordings/ui.rb:262 lib/recordings/ui.rb:46 lib/sports_rankings/screen.rb:49
+#: __app.rb:1794 games/krowa_support/leaderboards.rb:332 games/krowa_support/leaderboards.rb:43 lib/darts/rankings/screen.rb:42 lib/game_room_screens.rb:111 lib/game_room_screens.rb:795 lib/game_statistics_screen.rb:18 lib/mania_pisania/client.rb:751 lib/mania_pisania/survival_rankings_screen.rb:31 lib/quiz_contributions/views.rb:152 lib/recordings/ui.rb:262 lib/recordings/ui.rb:46 lib/sports_rankings/screen.rb:49
 msgid "Open"
 msgstr "Otevřít"
 
@@ -24668,7 +24692,7 @@ msgstr "K otevření sázení je potřeba alespoň pár kluků."
 msgid "Opening the black chests!"
 msgstr "Otevíráme černé truhly!"
 
-#: __app.rb:3736
+#: __app.rb:3768
 msgid "Opening the current game"
 msgstr "Otevírání aktuální hry"
 
@@ -25038,7 +25062,7 @@ msgstr ""
 msgid "Pair not confirmed. Check Operations before trying again."
 msgstr "Dvojice nebyla potvrzena. Před dalším pokusem zkontrolujte Operace."
 
-#: games/duck_racing.rb:148
+#: games/duck_racing.rb:152
 msgid "Pair races require four, six or eight players."
 msgstr "Ve dvojicích mohou závodit čtyři, šest nebo osm hráčů."
 
@@ -25635,7 +25659,7 @@ msgstr "Hraj karty, které mění společný součet, a snaž se udržet si žet
 msgid "Play continues only through the last seat in the current circuit. Anyone who has already played in that circuit does not get an extra turn. If the last player is the first to reach the limit, the game ends at the end of that very turn. The highest banked score wins. If two or more players share the highest score, the game ends in a draw."
 msgstr ""
 
-#: lib/game_room_screens.rb:394
+#: lib/game_room_screens.rb:396
 msgid "Play downloaded game soundtracks"
 msgstr "Přehrávat staženou hudbu do her"
 
@@ -25654,7 +25678,7 @@ msgstr "Zahrajte si o jeden bod: podle zvuku rozpoznejte míč, zvolte správnou
 msgid "Play from the current position"
 msgstr "Hrát ze současné pozice"
 
-#: games/duck_racing.rb:106 games/duck_racing.rb:175
+#: games/duck_racing.rb:110 games/duck_racing.rb:179
 msgid "Play in pairs"
 msgstr "Hra ve dvojicích"
 
@@ -25677,6 +25701,10 @@ msgstr "Hrát v příští hře"
 #: games/generated/rulebooks/jass.rb:10
 msgid "Play in two partnerships. The opening player chooses trumps or passes the choice to their partner. The winner of each trick leads the next."
 msgstr ""
+
+#: lib/game_room_screens.rb:395
+msgid "Play music in Power Games"
+msgstr "Přehrávat hudbu v Power Games"
 
 #: games/generated/rulebooks/krowa.rb:12
 msgid "Play on your own or with others"
@@ -25885,7 +25913,7 @@ msgstr ""
 msgid "Players: %{count}"
 msgstr ""
 
-#: __app.rb:3804 lib/table_roster_reader.rb:87
+#: __app.rb:3836 lib/table_roster_reader.rb:87
 msgid "Players: %{players}."
 msgstr "Hráči: %{players}."
 
@@ -26336,7 +26364,7 @@ msgstr "Power Games"
 msgid "Power Games also ends the game automatically on threefold repetition, after 50 moves by each side without a pawn move or capture, and in the insufficient-material positions recognised by the program. You do not have to claim these draws. There is no chess clock or alternative chess variant in the current game."
 msgstr ""
 
-#: lib/game_room_screens.rb:543
+#: lib/game_room_screens.rb:548
 msgid "Power Games background"
 msgstr "Pozadí Power Games"
 
@@ -26348,6 +26376,14 @@ msgstr ""
 msgid "Power Games history"
 msgstr "Historie Power Games"
 
+#: __app.rb:4198
+msgid "Power Games music disabled."
+msgstr "Hudba v Power Games je vypnutá."
+
+#: __app.rb:4198
+msgid "Power Games music enabled."
+msgstr "Hudba v Power Games je zapnutá."
+
 #: lib/game_room_changelog.rb:859
 msgid "Power Games now explains missing server access at startup, when opening restricted features and when entering a table, including which statistics or ranking results will not be sent. Unavailable rankings, tournaments and statistics are blocked before their lists open; ordinary games and local settings remain usable."
 msgstr "Power Games nyní při spuštění, při otevření omezené funkce i při vstupu ke stolu vysvětlí chybějící přístup k serveru a uvede, které statistiky nebo výsledky do žebříčků se neodešlou. Nedostupné žebříčky, turnaje a statistiky se zastaví před otevřením svých seznamů. Běžné hry a místní nastavení nadále fungují."
@@ -26355,6 +26391,14 @@ msgstr "Power Games nyní při spuštění, při otevření omezené funkce i p�
 #: lib/game_room_changelog.rb:644
 msgid "Power Games now requires ELTEN 3.0.5 or later."
 msgstr "Power Games nyní vyžaduje ELTEN 3.0.5 nebo novější."
+
+#: __app.rb:4200
+msgid "Power Games sounds enabled."
+msgstr "Zvuky Power Games jsou opět zapnuté."
+
+#: __app.rb:4200
+msgid "Power Games sounds muted."
+msgstr "Zvuky Power Games jsou ztlumené."
 
 #: lib/game_room_changelog.rb:873
 msgid "Power Games stops checking tournament tables in the background once the server confirms they are not accessible in developer mode."
@@ -26364,11 +26408,11 @@ msgstr "Když server potvrdí, že tabulky turnajů nejsou ve vývojářském re
 msgid "Power Games supports three to six players. Three players receive 17 cards each after removing one two; four receive 13 from the full deck; five receive 10 after removing two twos; six receive eight after removing all twos. Cards rank from two up to ace. The dealer rotates, and the next player starts both bidding and the first trick."
 msgstr ""
 
-#: lib/game_room_widget.rb:64
+#: lib/game_room_widget.rb:65
 msgid "Power Games tables"
 msgstr "Stoly Power Games"
 
-#: lib/game_room_widget.rb:344 lib/game_room_widget.rb:376
+#: lib/game_room_widget.rb:351 lib/game_room_widget.rb:383
 msgid "Power Games tables could not be loaded. Press R to retry."
 msgstr "Stoly Power Games se nepodařilo načíst. Stisknutím R to zkuste znovu."
 
@@ -26497,7 +26541,7 @@ msgstr "Příprava odeslání"
 msgid "Preparing the ball: Right arrow or A"
 msgstr "Příprava míče: šipka doprava nebo A"
 
-#: games/duck_racing.rb:53
+#: games/duck_racing.rb:57
 msgid "Preparing the challenge."
 msgstr "Příprava výzvy."
 
@@ -26616,7 +26660,7 @@ msgstr "Na seznamu figurek stiskněte Enter, chcete-li hodit kostkou nebo vybrat
 msgid "Press Enter on the pawn list to roll. If exactly one pawn can move, it moves automatically. If several pawns can move, the list shows only those choices together with their destinations; use the Arrow keys and Enter to choose."
 msgstr "Stiskněte Enter v seznamu figurek a hoďte kostkou. Pokud se může pohnout právě jedna figurka, pohne se automaticky. Pokud se může pohnout více figurek, seznam zobrazí pouze tyto možnosti spolu s cílovými poli; vyberte šipkami a klávesou Enter."
 
-#: lib/game_room_screens.rb:704
+#: lib/game_room_screens.rb:709
 msgid "Press Enter to assign."
 msgstr "Pro přiřazení stiskněte Enter."
 
@@ -26628,7 +26672,7 @@ msgstr "Začněte stisknutím Enteru."
 msgid "Press Enter to bid."
 msgstr "Stiskněte Enter pro podání nabídky."
 
-#: lib/game_room_screens.rb:704
+#: lib/game_room_screens.rb:709
 msgid "Press Enter to edit."
 msgstr "Pro úpravu stiskněte Enter."
 
@@ -26992,7 +27036,7 @@ msgstr "Zveřejnění nebylo potvrzeno. Před dalším pokusem zkontrolujte Oper
 msgid "Publication not confirmed. This form cannot send again. Check the operation in the local test hub."
 msgstr ""
 
-#: __app.rb:3211
+#: __app.rb:3243
 msgid "Publication of your saved personal Darts records has been queued."
 msgstr "Zveřejnění uložených osobních rekordů v Dartsu bylo zařazeno do fronty."
 
@@ -27224,7 +27268,7 @@ msgstr "Redakce otázek"
 msgid "Question for everyone."
 msgstr "Otázka pro všechny."
 
-#: games/duck_racing.rb:107
+#: games/duck_racing.rb:111
 msgid "Question language"
 msgstr "Jazyk otázek"
 
@@ -27252,7 +27296,7 @@ msgstr "Otázka uložena. Hlášení doplň v nabídce Moje návrhy otázek v hl
 msgid "Question set"
 msgstr "Sada otázek"
 
-#: games/duck_racing.rb:119
+#: games/duck_racing.rb:123
 msgid "Question sets"
 msgstr "Sady otázek"
 
@@ -27419,7 +27463,7 @@ msgstr "Závod"
 msgid "Race - scoring criterion"
 msgstr "Závod – kritérium skóre"
 
-#: games/duck_racing.rb:33
+#: games/duck_racing.rb:34
 msgid "Race around the pond, play cards and win challenges to keep your feathers and overtake the other ducks."
 msgstr "Závoďte kolem rybníka, hrajte karty a vyhrávejte výzvy, abyste si udrželi pírka a předběhli ostatní kachny."
 
@@ -27650,11 +27694,11 @@ msgstr "Nejprve si přečtěte pravidla a termíny. Tabem přejděte na Přihlá
 msgid "Read the selected current match first. Historical readback does not authorize a new declaration."
 msgstr ""
 
-#: __app.rb:1904 __app.rb:1909 lib/game_room_widget.rb:223 lib/game_room_widget.rb:236
+#: __app.rb:1904 __app.rb:1909 lib/game_room_widget.rb:229 lib/game_room_widget.rb:242
 msgid "Read the table participants"
 msgstr "Přečíst účastníky u stolu"
 
-#: __app.rb:1905 __app.rb:1908 lib/game_room_widget.rb:222 lib/game_room_widget.rb:237 lib/participant_menu.rb:25
+#: __app.rb:1905 __app.rb:1908 lib/game_room_widget.rb:228 lib/game_room_widget.rb:243 lib/participant_menu.rb:25
 msgid "Read the table variant and settings"
 msgstr "Přečíst variantu a nastavení stolu"
 
@@ -28086,7 +28130,7 @@ msgstr "Odstranit všechny vaše výsledky z veřejných žebříčků Dartsu? S
 msgid "Remove computer"
 msgstr "Odebrat počítačového hráče"
 
-#: __app.rb:3091 lib/game_room_screens.rb:306
+#: __app.rb:3123 lib/game_room_screens.rb:306
 msgid "Remove downloaded game soundtracks"
 msgstr "Odstranit staženou hudbu do her"
 
@@ -28459,7 +28503,7 @@ msgstr "Výsledky — %{phase}"
 msgid "Resume downloading game soundtracks"
 msgstr "Pokračovat ve stahování hudby do her"
 
-#: __app.rb:1506 __app.rb:3808
+#: __app.rb:1506 __app.rb:3840
 msgid "Resume game"
 msgstr "Pokračovat ve hře"
 
@@ -29515,7 +29559,7 @@ msgstr "Hru Rummy ukládejte na začátku tahu, před dobráním karty nebo mani
 msgid "Save Taboo between turns, after the table master approves the review."
 msgstr "Taboo ukládejte mezi tahy, až hostitel stolu schválí hodnocení."
 
-#: __app.rb:4045
+#: __app.rb:4077
 msgid "Save changes"
 msgstr "Uložit změny"
 
@@ -29552,7 +29596,7 @@ msgstr "Uložit zachová vybranou stranu pro budoucí zápasy; Zrušit ponechá 
 msgid "Save partner"
 msgstr "Uložit partnera"
 
-#: __app.rb:3385
+#: __app.rb:3417
 msgid "Save preset"
 msgstr "Uložit předvolbu"
 
@@ -29652,7 +29696,7 @@ msgstr "Ukládání je dostupné pouze ve variantách Závod a Věž slov."
 msgid "Saving is not supported for this game."
 msgstr "Tuto hru nelze uložit."
 
-#: __app.rb:3457
+#: __app.rb:3489
 msgid "Saving notification settings"
 msgstr "Ukládání nastavení oznámení"
 
@@ -29664,7 +29708,7 @@ msgstr "Ukládání otázky k nahlášení"
 msgid "Saving replay"
 msgstr "Ukládání záznamu"
 
-#: __app.rb:4131
+#: __app.rb:4163
 msgid "Saving sound settings"
 msgstr "Ukládání nastavení zvuku"
 
@@ -29672,11 +29716,11 @@ msgstr "Ukládání nastavení zvuku"
 msgid "Saving table history"
 msgstr "Ukládání historie stolu"
 
-#: __app.rb:4078
+#: __app.rb:4110
 msgid "Saving table settings"
 msgstr "Ukládání nastavení stolu"
 
-#: __app.rb:3908
+#: __app.rb:3940
 msgid "Saving teams"
 msgstr "Ukládání týmů"
 
@@ -29999,7 +30043,7 @@ msgstr "Příprava skrytých kostek."
 msgid "Seeds in each pit"
 msgstr "Semínka v každé jamce"
 
-#: lib/game_room_ui.rb:89 lib/game_screen.rb:751 lib/game_surfaces/word_board.rb:208
+#: lib/game_room_ui.rb:159 lib/game_screen.rb:751 lib/game_surfaces/word_board.rb:208
 msgid "Select"
 msgstr "Vybrat"
 
@@ -30031,7 +30075,7 @@ msgstr ""
 msgid "Select at least one category for the custom pool."
 msgstr "Vyberte alespoň jednu kategorii do vlastní sady."
 
-#: games/duck_racing.rb:151
+#: games/duck_racing.rb:155
 msgid "Select at least one challenge for the whole group and for a duel."
 msgstr "Vyberte alespoň jednu výzvu pro celou skupinu a jednu pro souboj ve dvou."
 
@@ -30047,11 +30091,11 @@ msgstr "Označte alespoň jednu osobu."
 msgid "Select at least one word."
 msgstr "Označte alespoň jedno slovo."
 
-#: lib/game_room_screens.rb:550
+#: lib/game_room_screens.rb:555
 msgid "Select background audio or MIDI file"
 msgstr "Vyberte zvukový soubor pozadí nebo MIDI"
 
-#: lib/game_room_screens.rb:570
+#: lib/game_room_screens.rb:575
 msgid "Select background file: %{file}"
 msgstr "Vybrat soubor pozadí: %{file}"
 
@@ -30078,7 +30122,7 @@ msgstr "Vybrat další cílovou kouli"
 msgid "Select the previous object ball"
 msgstr "Vybrat předchozí cílovou kouli"
 
-#: lib/game_room_screens.rb:675
+#: lib/game_room_screens.rb:680
 msgid "Select this table shortcut for editing"
 msgstr "Vybrat tuto zkratku stolu k úpravě"
 
@@ -30372,11 +30416,11 @@ msgstr "Nastavení"
 msgid "Settings changed. Preview the plan again before accepting."
 msgstr ""
 
-#: __app.rb:3451 lib/participant_menu.rb:297
+#: __app.rb:3483 lib/participant_menu.rb:297
 msgid "Settings saved."
 msgstr "Nastavení uloženo."
 
-#: __app.rb:3449
+#: __app.rb:3481
 msgid "Settings saved. Close ELTEN completely and start it again to apply the interface language preferences. Restarting with F12 does not reload Power Games."
 msgstr "Nastavení uloženo. Chcete-li použít nastavení jazyků rozhraní, ELTEN úplně ukončete a znovu spusťte. Restart klávesou F12 Power Games znovu nenačte."
 
@@ -30625,13 +30669,17 @@ msgstr "Shift+Enter: zahraj trumfového krále či dámu a ohlas belote nebo reb
 msgid "Shift+Enter: select or unselect a card for payment."
 msgstr "Shift+Enter: označte kartu k zaplacení nebo její označení zrušte."
 
-#: lib/game_room_ui.rb:35
+#: lib/game_room_ui.rb:36
 msgid "Shift+F2: select the previous sound group."
 msgstr "Shift+F2: vyberte předchozí skupinu zvuků."
 
-#: lib/game_room_ui.rb:36
+#: lib/game_room_ui.rb:37
 msgid "Shift+F3: select the next sound group."
 msgstr "Shift+F3: vyberte další skupinu zvuků."
+
+#: lib/game_room_ui.rb:86
+msgid "Shift+F5 / Shift+F6: lower or raise game background music."
+msgstr ""
 
 #: games/generated/rulebooks/kosciane.rb:38
 msgid "Shift+F: browse another player's rows. Spectators can choose any player."
@@ -30927,11 +30975,11 @@ msgstr "Při střelbě na kachny zazní výstřel ze zvoleného směru a po něm
 msgid "Short Scopa table descriptions now show the selected variants and score limit; Bouillabaisse shows whether All or nothing is enabled."
 msgstr "Krátké popisy stolů Scopy nyní uvádějí vybrané varianty a bodový limit. U Bouillabaisse se dozvíš, zda je zapnuto Všechno, nebo nic."
 
-#: __app.rb:3130
+#: __app.rb:3162
 msgid "Short card announcements off."
 msgstr "Stručné hlášení karet vypnuto."
 
-#: __app.rb:3130
+#: __app.rb:3162
 msgid "Short card announcements on."
 msgstr "Stručné hlášení karet zapnuto."
 
@@ -30986,7 +31034,7 @@ msgstr "Zobrazovat Power Games na hlavní obrazovce ELTEN"
 msgid "Show full or unavailable tables"
 msgstr "Zobrazovat plné nebo nedostupné stoly"
 
-#: lib/game_room_screens.rb:594
+#: lib/game_room_screens.rb:599
 msgid "Show invitation notifications from"
 msgstr "Zobrazovat oznámení o pozvánkách od"
 
@@ -31738,7 +31786,7 @@ msgstr "Začít z dolního počátečního bodu"
 msgid "Start from the upper opening spot"
 msgstr "Začít z horního počátečního bodu"
 
-#: __app.rb:3817 games/krowa_support/presentation.rb:19 lib/game_layout.rb:183
+#: __app.rb:3849 games/krowa_support/presentation.rb:19 lib/game_layout.rb:183
 msgid "Start game"
 msgstr "Spusťte hru"
 
@@ -31848,7 +31896,7 @@ msgstr "Počáteční počet žetonů musí být od 100 do 100000."
 msgid "Starting dice per player (1-5)"
 msgstr "Počáteční kostky na hráče (1–5)"
 
-#: __app.rb:3773
+#: __app.rb:3805
 msgid "Starting game"
 msgstr "Zahajování hry"
 
@@ -32386,7 +32434,7 @@ msgstr ""
 msgid "Table settings offer two pairs with four players, or teams of two or three with six. Partners take turns between opposing players and share captured cards, scopas and points. Each team counts as one side for every scoring rule."
 msgstr ""
 
-#: lib/game_room_screens.rb:665
+#: lib/game_room_screens.rb:670
 msgid "Table shortcuts"
 msgstr "Zkratky pro vytváření stolů"
 
@@ -32600,7 +32648,7 @@ msgstr "Zápas vyhrává dvojice: %{players}."
 msgid "Team %{players} wins the set."
 msgstr "Set vyhrává dvojice: %{players}."
 
-#: __app.rb:3882 games/spades.rb:883
+#: __app.rb:3914 games/spades.rb:883
 msgid "Team %{team}"
 msgstr "Tým %{team}"
 
@@ -33525,7 +33573,7 @@ msgstr "Zobrazované jméno se u aktuálního stolu nepodařilo aktualizovat."
 msgid "The diving board bends over the water."
 msgstr "Skokanské prkno se prohýbá nad vodou."
 
-#: __app.rb:3097
+#: __app.rb:3129
 msgid "The downloaded game soundtracks could not be removed."
 msgstr "Staženou hudbu do her se nepodařilo odstranit."
 
@@ -33805,7 +33853,7 @@ msgstr ""
 msgid "The game announces when someone goes onto the barrel and records it in the history. S reads scores and marks the players currently on the barrel. Shift+S also tells you how many barrel chances they have left."
 msgstr ""
 
-#: __app.rb:3750
+#: __app.rb:3782
 msgid "The game cannot start until these players join the real-time session: %{players}."
 msgstr "Hru nelze zahájit, dokud se tito hráči nepřipojí k relaci v reálném čase: %{players}."
 
@@ -33903,7 +33951,7 @@ msgstr "Nastavení hry je neplatné."
 msgid "The game shows the cards to count. Press Enter and give their score. If your count is wrong, you receive no more than the correct score and your opponent receives the difference. The match ends as soon as either player reaches 121, including during play or counting."
 msgstr "Hra ukáže karty k počítání. Stiskni Enter a zadej skóre. Při chybě dostaneš nejvýše správné skóre a rozdíl získá soupeř. Hra končí ihned po dosažení 121 bodů, i během vykládání nebo počítání."
 
-#: __app.rb:3086
+#: __app.rb:3118
 msgid "The game soundtracks could not be downloaded. You can try again in Sound settings."
 msgstr "Hudbu do her se nepodařilo stáhnout. Můžete to zkusit znovu v nastavení zvuku."
 
@@ -34412,7 +34460,7 @@ msgstr "Úvodní strk musí zasáhnout červenou přímo."
 msgid "The opening shot uses the coloured ball from behind the home line at the left quarter. After hitting an object ball, either pot a ball, send three different object balls to cushions, or send two to cushions and an object ball across the centre line."
 msgstr ""
 
-#: __app.rb:1708 __app.rb:2684 __app.rb:3519 lib/game_room_widget.rb:285 lib/game_screen.rb:1862
+#: __app.rb:1708 __app.rb:2684 __app.rb:3551 lib/game_room_widget.rb:292 lib/game_screen.rb:1862
 msgid "The operation could not be completed. Please try again."
 msgstr "Operaci se nepodařilo dokončit. Zkuste to prosím znovu."
 
@@ -34724,7 +34772,7 @@ msgstr "Byl dosažen limit zvýšení pro toto sázkové kolo."
 msgid "The readiness revision changed. Check status before a new declaration."
 msgstr ""
 
-#: __app.rb:1875 __app.rb:2845 __app.rb:2873 __app.rb:3302
+#: __app.rb:1875 __app.rb:2845 __app.rb:2873 __app.rb:3334
 msgid "The real-time connection to this table could not be established. Please try again."
 msgstr "Nepodařilo se navázat spojení s tímto stolem v reálném čase. Zkuste to prosím znovu."
 
@@ -34867,7 +34915,7 @@ msgstr ""
 msgid "The scheduled match time has not started yet."
 msgstr ""
 
-#: games/duck_racing.rb:190
+#: games/duck_racing.rb:194
 msgid "The score cannot be verified without the question sets used to start this race."
 msgstr "K ověření výsledku jsou potřeba sady otázek, se kterými závod začal."
 
@@ -34994,7 +35042,7 @@ msgstr "Vybrané balíčky otázek neodpovídají nastavení stolu."
 msgid "The selected question set contains no questions."
 msgstr "Vybraná sada otázek neobsahuje žádné otázky."
 
-#: games/duck_racing.rb:154 games/duck_racing.rb:168
+#: games/duck_racing.rb:158 games/duck_racing.rb:172
 msgid "The selected questions are unavailable. Choose an installed set."
 msgstr "Vybrané otázky nejsou dostupné. Vyber nainstalovanou sadu."
 
@@ -35053,7 +35101,7 @@ msgstr "Server vyžaduje ověření oficiálním spouštěčem, které tato rela
 msgid "The server tournament test failed. No local fallback was used. Check Operations before repeating a write."
 msgstr "Serverový test turnaje selhal. Nebylo použito místní úložiště jako náhrada. Před opakováním zápisu zkontrolujte Operace."
 
-#: __app.rb:3631 lib/table_roster_reader.rb:97
+#: __app.rb:3663 lib/table_roster_reader.rb:97
 msgid "The settings of this table are not available."
 msgstr "Nastavení tohoto stolu není dostupné."
 
@@ -35082,7 +35130,7 @@ msgstr ""
 msgid "The ship does not fit there."
 msgstr "Loď se sem nevejde."
 
-#: __app.rb:3356 lib/game_room_screens.rb:713
+#: __app.rb:3388 lib/game_room_screens.rb:718
 msgid "The shortcut could not be saved. Please try again."
 msgstr "Klávesovou zkratku se nepodařilo uložit. Zkuste to prosím znovu."
 
@@ -35110,11 +35158,11 @@ msgstr "Není zde ruka krupiéra. Hráči se střídají v rozdávání. Po spol
 msgid "The soft nest looks like a good place for a nap."
 msgstr "Měkké hnízdo přímo láká ke zdřímnutí."
 
-#: __app.rb:4140
+#: __app.rb:4172 __app.rb:4204
 msgid "The sound setting could not be saved."
 msgstr "Nastavení zvuku se nepodařilo uložit."
 
-#: __app.rb:4175 __app.rb:4180
+#: __app.rb:4245 __app.rb:4255
 msgid "The sound volume could not be saved."
 msgstr "Hlasitost zvuků se nepodařilo uložit."
 
@@ -35180,15 +35228,15 @@ msgstr ""
 msgid "The table and score use Power Games's normal session; movement uses Communications. During a human match, each player calculates their own flight and return locally. Lost or delayed paddle-position updates alone do not stop the ball. Serves, returns and misses travel separately in order. An actual connection failure pauses the rally; a replacement connection restarts the unfinished point with the confirmed score unchanged. Observers may listen but cannot control a paddle. Unfinished matches cannot currently be saved."
 msgstr ""
 
-#: __app.rb:3912 __app.rb:4063 __app.rb:4082
+#: __app.rb:3944 __app.rb:4095 __app.rb:4114
 msgid "The table changed while you were editing. Open its settings again."
 msgstr "Během úprav se stůl změnil. Otevřete jeho nastavení znovu."
 
-#: lib/game_room_widget.rb:298
+#: lib/game_room_widget.rb:305
 msgid "The table could not be created. Please try again."
 msgstr "Stůl se nepodařilo vytvořit. Zkuste to znovu."
 
-#: lib/game_room_widget.rb:408
+#: lib/game_room_widget.rb:415
 msgid "The table could not be opened. Please try again."
 msgstr "Stůl se nepodařilo otevřít. Zkuste to znovu."
 
@@ -35519,7 +35567,7 @@ msgstr ""
 msgid "The upper-section bonus adds 35 points if the six upper rows total at least 63. It is enabled by default. You do not need three of each value separately: a strong result in Sixes can compensate for a weak result in Ones. Switching the bonus off leaves the rows themselves unchanged."
 msgstr ""
 
-#: __app.rb:3744 __app.rb:3900
+#: __app.rb:3776 __app.rb:3932
 msgid "The users at the table changed while teams were being selected. Please start again."
 msgstr "Během výběru týmů se změnilo složení uživatelů u stolu. Začněte prosím znovu."
 
@@ -35765,7 +35813,7 @@ msgstr ""
 msgid "There is a short break before the next serve after an ordinary point, and a five-second break between sets. The game automatically announces the set number and who is serving. You do not need to request these announcements."
 msgstr ""
 
-#: __app.rb:4225
+#: __app.rb:4300
 msgid "There is currently %{current} user at the table."
 msgid_plural "There are currently %{current} users at the table."
 msgstr[0] "Aktuální počet uživatelů u stolu: %{current}."
@@ -36228,7 +36276,7 @@ msgstr "Tato partie již skončila."
 msgid "This game is not supported by this version of ELTEN Game Room."
 msgstr "Tato verze ELTEN Game Room tuto hru nepodporuje."
 
-#: __app.rb:3709 __app.rb:3978 __app.rb:4215
+#: __app.rb:3741 __app.rb:4010 __app.rb:4290
 msgid "This game is not supported by this version of Power Games."
 msgstr "Tato verze Power Games tuto hru nepodporuje."
 
@@ -36240,7 +36288,7 @@ msgstr ""
 msgid "This game requires %{minimum} to %{maximum} players per match."
 msgstr ""
 
-#: __app.rb:4221
+#: __app.rb:4296
 msgid "This game requires exactly %{required} players."
 msgstr "Tato hra vyžaduje přesný počet hráčů: %{required}."
 
@@ -36248,7 +36296,7 @@ msgstr "Tato hra vyžaduje přesný počet hráčů: %{required}."
 msgid "This game requires exactly %{required} players. There are currently %{current} users at the table."
 msgstr "Tato hra vyžaduje přesný počet hráčů: %{required}. Aktuální počet uživatelů u stolu: %{current}."
 
-#: __app.rb:4223
+#: __app.rb:4298
 msgid "This game requires from %{minimum} to %{maximum} players."
 msgstr "Počet hráčů pro tuto hru musí být v rozmezí %{minimum} až %{maximum}."
 
@@ -36433,7 +36481,7 @@ msgstr "Tento hráč již není u stolu."
 msgid "This poker deck and exchange setting support at most %{count} players."
 msgstr "Tento balíček a nastavení výměny podporují nejvýše %{count} hráčů."
 
-#: __app.rb:3350
+#: __app.rb:3382
 msgid "This preset needs updating. Check its game and options before creating a table."
 msgstr "Tuto předvolbu je třeba aktualizovat. Před vytvořením stolu zkontrolujte zvolenou hru a její nastavení."
 
@@ -36515,7 +36563,7 @@ msgstr "Toto pole nemá list vlastnictví."
 msgid "This table already has a game. A forfeit cannot replace a game in progress or a finished result."
 msgstr "Na tomto stole již začala hra. Kontumační výhra nemůže nahradit probíhající hru ani uložený výsledek."
 
-#: __app.rb:3480 __app.rb:442
+#: __app.rb:3512 __app.rb:442
 msgid "This table announcement has expired or is no longer available."
 msgstr "Toto oznámení o stole vypršelo nebo již není dostupné."
 
@@ -36523,11 +36571,11 @@ msgstr "Toto oznámení o stole vypršelo nebo již není dostupné."
 msgid "This table has no pockets."
 msgstr "Tento stůl nemá kapsy."
 
-#: __app.rb:1889 __app.rb:2525 __app.rb:2833 __app.rb:2877 __app.rb:2886 __app.rb:3314
+#: __app.rb:1889 __app.rb:2525 __app.rb:2833 __app.rb:2877 __app.rb:2886 __app.rb:3346
 msgid "This table is full."
 msgstr "Tento stůl je plný."
 
-#: __app.rb:1397 __app.rb:1401 __app.rb:1678 __app.rb:1703 __app.rb:1892 __app.rb:2526 __app.rb:2690 __app.rb:2825 __app.rb:2877 __app.rb:2889 __app.rb:3316 __app.rb:3493 __app.rb:563 lib/game_table_background.rb:116 lib/table_roster_reader.rb:56
+#: __app.rb:1397 __app.rb:1401 __app.rb:1678 __app.rb:1703 __app.rb:1892 __app.rb:2526 __app.rb:2690 __app.rb:2825 __app.rb:2877 __app.rb:2889 __app.rb:3348 __app.rb:3525 __app.rb:563 lib/game_table_background.rb:116 lib/table_roster_reader.rb:56
 msgid "This table is no longer available."
 msgstr "Tento stůl již není k dispozici."
 
@@ -36960,7 +37008,7 @@ msgstr ""
 msgid "To use the new game rules, create a table in Game Room 2.0. All players need version 2.0 or later."
 msgstr "Chcete-li používat nová pravidla hry, vytvořte stůl v Game Room 2.0. Všichni hráči potřebují verzi 2.0 nebo novější."
 
-#: __app.rb:3701
+#: __app.rb:3733
 msgid "To use the new game rules, create a table in Power Games. All players need version 2.0 or later."
 msgstr "Chcete-li používat nová pravidla hry, vytvořte stůl v Power Games. Všichni hráči potřebují verzi 2.0 nebo novější."
 
@@ -36986,6 +37034,14 @@ msgstr "Pokusy dnešní denní Krowy budou dostupné až následující den."
 #: games/krowa_support/daily_access.rb:131
 msgid "Today's Daily Krowa is no longer available. Come back tomorrow for a new word."
 msgstr "Dnešní Denní Krowa už není dostupná. Pro nové slovo se vraťte zítra."
+
+#: lib/game_room_ui.rb:136
+msgid "Toggle Power Games music"
+msgstr "Zapnout nebo vypnout hudbu v Power Games"
+
+#: lib/game_room_ui.rb:135
+msgid "Toggle Power Games sounds"
+msgstr "Ztlumit nebo obnovit zvuky Power Games"
 
 #: games/scrabble.rb:42
 msgid "Toggle announcements of placed and removed letters"
@@ -37180,7 +37236,7 @@ msgstr "Seznam turnajů"
 msgid "Tournament list scope"
 msgstr "Zobrazení seznamu turnajů"
 
-#: __app.rb:3606 __app.rb:3610 lib/tournaments/server_proposal_screen.rb:27
+#: __app.rb:3638 __app.rb:3642 lib/tournaments/server_proposal_screen.rb:27
 msgid "Tournament match"
 msgstr "Turnajový zápas"
 
@@ -37320,7 +37376,7 @@ msgstr "Vytvoření stolu: turnaj %{id}"
 msgid "Tournament table link: %{id}"
 msgstr "Propojení stolu: turnaj %{id}"
 
-#: __app.rb:1012 __app.rb:1075 __app.rb:1092 __app.rb:1460 __app.rb:1592 __app.rb:1761 __app.rb:3761
+#: __app.rb:1012 __app.rb:1075 __app.rb:1092 __app.rb:1460 __app.rb:1592 __app.rb:1761 __app.rb:3793
 msgid "Tournament table operation blocked: %{reason}"
 msgstr "Operace turnajového stolu zablokována: %{reason}"
 
@@ -37344,7 +37400,7 @@ msgstr "Turnaj byl aktualizován."
 msgid "Tournament winner: %{player}"
 msgstr "Vítěz turnaje: %{player}"
 
-#: __app.rb:276 lib/game_room_ui.rb:187 lib/game_room_ui.rb:393 lib/game_room_widget.rb:229 lib/game_room_widget.rb:235 lib/tournaments/public_screen.rb:198 lib/tournaments/public_screen.rb:73 lib/tournaments/server_workspace.rb:770
+#: __app.rb:276 lib/game_room_ui.rb:258 lib/game_room_ui.rb:469 lib/game_room_widget.rb:235 lib/game_room_widget.rb:241 lib/tournaments/public_screen.rb:198 lib/tournaments/public_screen.rb:73 lib/tournaments/server_workspace.rb:770
 msgid "Tournaments"
 msgstr "Turnaje"
 
@@ -38232,7 +38288,7 @@ msgstr "Aktualizace zobrazovaného jména"
 msgid "Updating game"
 msgstr "Aktualizace hry"
 
-#: __app.rb:1755 __app.rb:2133 __app.rb:2404 __app.rb:2413 __app.rb:2424 __app.rb:2554 __app.rb:2603 __app.rb:3887 __app.rb:3896 __app.rb:4042 __app.rb:4059 __app.rb:4101 lib/game_screen.rb:1253 lib/game_screen/input.rb:644
+#: __app.rb:1755 __app.rb:2133 __app.rb:2404 __app.rb:2413 __app.rb:2424 __app.rb:2554 __app.rb:2603 __app.rb:3919 __app.rb:3928 __app.rb:4074 __app.rb:4091 __app.rb:4133 lib/game_screen.rb:1253 lib/game_screen/input.rb:644
 msgid "Updating table"
 msgstr "Aktualizace stolu"
 
@@ -38246,7 +38302,7 @@ msgstr "Horní část: %{points} z 63."
 msgid "Upper-section bonus: %{points}."
 msgstr "Bonus za horní část: %{points}."
 
-#: lib/game_room_screens.rb:613
+#: lib/game_room_screens.rb:618
 msgid "Use 3D sound (HRTF) to hear other players around the table"
 msgstr "Používat 3D zvuk (HRTF) a slyšet ostatní hráče kolem stolu"
 
@@ -38467,7 +38523,7 @@ msgstr "Uživatelé u stolu (%{count})"
 msgid "Users at the table. %{name}; %{game}; host: %{owner}; %{count}/%{maximum}"
 msgstr "Uživatelé u stolu. %{name}; %{game}; hostitel stolu: %{owner}; %{count}/%{maximum}"
 
-#: __app.rb:3615
+#: __app.rb:3647
 msgid "Users at the table. %{status}; %{name}; %{game}; host: %{owner}; %{count}/%{maximum}"
 msgstr "Uživatelé u stolu. %{status}; %{name}; %{game}; hostitel stolu: %{owner}; %{count}/%{maximum}"
 
@@ -39872,7 +39928,7 @@ msgstr ""
 msgid "Work out the given addition, subtraction, multiplication or division. Type the result and press Enter. Divisions have whole-number answers."
 msgstr ""
 
-#: __app.rb:3066
+#: __app.rb:3070
 msgid "Would you like to download the optional game soundtracks (about 84 MB)?"
 msgstr "Chcete stáhnout volitelnou hudbu do her (asi 84 MB)?"
 
@@ -39985,7 +40041,7 @@ msgstr "Odpověděli jste nesprávně."
 msgid "You are already at a table."
 msgstr "Již jste u stolu."
 
-#: __app.rb:1398 __app.rb:1568 __app.rb:1582 __app.rb:1885 __app.rb:2892 __app.rb:3311 __app.rb:3334
+#: __app.rb:1398 __app.rb:1568 __app.rb:1582 __app.rb:1885 __app.rb:2892 __app.rb:3343 __app.rb:3366
 msgid "You are already at another table."
 msgstr "Už jste u jiného stolu."
 
@@ -42307,7 +42363,7 @@ msgstr "tečka"
 msgid "game finished"
 msgstr "hra skončila"
 
-#: __app.rb:3683
+#: __app.rb:3715
 msgid "game in progress"
 msgstr "hra probíhá"
 
@@ -42750,7 +42806,7 @@ msgstr "jeden řádek"
 msgid "one pair"
 msgstr "jeden pár"
 
-#: __app.rb:3683 games/mexican_train.rb:187
+#: __app.rb:3715 games/mexican_train.rb:187
 msgid "open"
 msgstr "otevřený"
 
