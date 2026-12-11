@@ -55,11 +55,18 @@ module GameRoomUI
   VolumeHold = Struct.new(:key, :modifier, :group, :direction, :first_level, :level)
 
   module DirectVolumeControl
-    attr_accessor :game_room_volume_reader, :game_room_volume_writer
+    attr_accessor :game_room_volume_reader, :game_room_volume_writer, :game_room_music_toggle
 
     private
 
     def direct_game_room_volume_action(key)
+      if [19, -7].include?(key) && game_room_program&.respond_to?(:toggle_game_room_audio, true)
+        return HotkeyAction.new(lambda do
+          EltenAPI::KeyboardState.clear_current_frame
+          @game_room_volume_hold = nil
+          game_room_program.__send__(:toggle_game_room_audio, music: key == -7, music_toggle: game_room_music_toggle)
+        end)
+      end
       binding = DIRECT_VOLUME_KEYS[key]
       return unless binding && game_room_program&.respond_to?(:adjust_game_room_volume, true)
 
@@ -124,7 +131,9 @@ module GameRoomUI
 
   def direct_volume_tips
     [GameRoomContextHelp.shortcut_tip('Ctrl+F5 / Ctrl+F6', _("Lower or raise all Power Games sounds")),
-      GameRoomContextHelp.shortcut_tip('Shift+F5 / Shift+F6', _("Lower or raise game background music"))]
+      GameRoomContextHelp.shortcut_tip('Shift+F5 / Shift+F6', _("Lower or raise game background music")),
+      GameRoomContextHelp.shortcut_tip('Ctrl+F7', _("Toggle Power Games sounds")),
+      GameRoomContextHelp.shortcut_tip('Shift+F7', _("Toggle Power Games music"))]
   end
 
   # Capture the login that opened a private view. A later login using the
@@ -472,6 +481,7 @@ module GameRoomUI
       dialog.instance_variable_set(:@game_room_help_open, true)
       dialog.game_room_volume_reader = game_room_volume_reader
       dialog.game_room_volume_writer = game_room_volume_writer
+      dialog.game_room_music_toggle = game_room_music_toggle
       dialog.accept_button = close
       dialog.cancel_button = close
       dialog.hide(close)

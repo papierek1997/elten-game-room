@@ -308,6 +308,8 @@ Adjust volume without leaving the game:
 - Ctrl+F2 — enable or disable additional game sound effects.
 - Ctrl+F5 / Ctrl+F6 — lower or raise all Power Games sounds.
 - Shift+F5 / Shift+F6 — lower or raise background music in all games.
+- Shift+F7 — toggle music.
+- Ctrl+F7 — mute or restore Power Games sounds.
 
 The F5 and F6 shortcuts change the volume by one percentage point. Hold
 a shortcut to adjust the level faster. When you release it after holding,
@@ -332,11 +334,13 @@ On the first launch, Power Games offers to download optional game soundtracks
 (about 84 MB). You can download them later under Settings → Sounds, using
 “Download game soundtracks”. Once installed, the button becomes “Remove
 downloaded game soundtracks”. If the download stops after some tracks have
-been saved, you can resume it or remove those tracks. Use “Play downloaded game soundtracks” to turn
-them on or off. If you enable a custom in-game file, it takes priority.
+been saved, you can resume it or remove those tracks. Music is off by default.
+Turn it on with Shift+F7 or select “Play music in Power Games” under Sounds.
+Shift+F7 and Ctrl+F7 keep your volume levels. If you enable a custom in-game
+file, it takes priority.
 “Game soundtrack volume” applies to both. On either background music control,
 press Up to raise the volume or Down to lower it. In Typoholism's Survival
-mode, you hear the music that times the round.
+mode, the music times the round.
 
 3D sound (HRTF) is on by default. In supported games, it helps identify
 players by the direction of their moves: you hear yourself in the centre
@@ -551,6 +555,8 @@ This list covers the program's common controls. Use F1 for a specific game's com
 - Ctrl+F2 — enable or disable additional game sound effects.
 - Ctrl+F5 / Ctrl+F6 — lower or raise all Power Games sounds.
 - Shift+F5 / Shift+F6 — lower or raise background music in all games.
+- Shift+F7 — toggle music.
+- Ctrl+F7 — mute or restore Power Games sounds.
 - Ctrl+F4 — read connection latency.
 
 ### At a table

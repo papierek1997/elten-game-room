@@ -141,6 +141,28 @@ end
 await_volume(app)
 assert(state["sound_volumes"].values_at('all', 'music', 'chat') == [10, 100, before - 10] &&
   app.instance_variable_get(:@game_room_volume_group) == 3, "The direct shortcuts changed the selected group or another mix")
+assert(GameRoomPreferences.normalize({'downloaded_game_music' => true}, [])['music_enabled'],
+  'Upgrade lost a saved playback preference')
+assert(!GameRoomPreferences.music_enabled?(GameRoomPreferences.normalize({}, [])), 'Music is on by default')
+
+EltenAPI::QuickActions.hotkey_actions(-7).each(&:call)
+assert(app.send(:game_room_music_gain) == 1.0, 'Shift+F7 did not enable music')
+EltenAPI::QuickActions.hotkey_actions(-5).each(&:call)
+EltenAPI::QuickActions.hotkey_actions(-7).each(&:call)
+assert(app.send(:game_room_music_gain).zero? && app.send(:game_room_sound_volume, 'roll') == 0.1,
+  'Music mute affected other game sounds')
+EltenAPI::QuickActions.hotkey_actions(-7).each(&:call)
+assert(app.send(:game_room_music_gain) == 0.99, 'Music unmute lost the configured level')
+
+EltenAPI::QuickActions.hotkey_actions(19).each(&:call)
+EltenAPI::QuickActions.hotkey_actions(18).each(&:call)
+assert(app.send(:game_room_sound_volume, 'roll').zero?, 'Changing the master level unmuted the sounds')
+EltenAPI::QuickActions.hotkey_actions(19).each(&:call)
+assert(app.send(:game_room_sound_volume, 'roll') == 0.11, 'Sound unmute lost the configured master level')
+EltenAPI::QuickActions.hotkey_actions(17).each(&:call)
+await_volume(app)
+assert(state['music_enabled'] == true && state['sounds_muted'] == false &&
+  state['sound_volumes'].values_at('all', 'music') == [10, 99], 'Mixer switches and levels did not save together')
 bridge_count = EltenAPI::QuickActions.singleton_class.ancestors.length
 3.times { GameRoomUI.install_hotkeys }
 assert(EltenAPI::QuickActions.singleton_class.ancestors.length == bridge_count, "dispatch bridge installed repeatedly")

@@ -21,6 +21,9 @@ music = GameRoomBackgroundMusic.new(settings: -> { values }, register: ->(resour
 music.update
 raise 'Silent runtime registered a native resource' unless registrations.empty?
 music.enter
+raise 'Music played by default' unless sounds.empty?
+values['music_enabled'] = true
+music.update
 raise 'general not playing' unless sounds.last.played && sounds.last.volume == 0.1
 music.enter
 music.leave
@@ -90,7 +93,7 @@ raise 'Music ignores later changes to window focus' unless probe.volume.zero?
 muted.close
 output.close
 
-values = {'sound_volumes' => {'all' => 50}, 'background_music' => tracks}
+values = {'sound_volumes' => {'all' => 50}, 'background_music' => tracks, 'music_enabled' => true}
 values['background_music']['game']['enabled'] = false
 requested = []
 opened = []
@@ -110,12 +113,12 @@ raise 'Menu background did not resume after Survival' unless opened.size == 3
 downloaded.game(owner, replay, game_id: 'mania_pisania')
 raise 'Custom file did not take priority' unless opened.size == 4 && requested == ['mania_pisania']
 values['background_music']['game']['enabled'] = false
-values['downloaded_game_music'] = false
+values['music_enabled'] = false
 downloaded.update
 raise 'Downloaded soundtrack ignored opt-out' unless opened.size == 4 && requested == ['mania_pisania']
 downloaded.close
 
-values['downloaded_game_music'] = true
+values['music_enabled'] = true
 pack_installed = true
 pack_sounds = []
 music = GameRoomBackgroundMusic.new(settings: -> { values },
@@ -149,6 +152,12 @@ values['background_music']['game']['enabled'] = false
 pack_installed = true
 music.update
 raise 'Game music gain did not scale the downloaded soundtrack' unless pack_sounds.last.volume == 0.15
+values['sounds_muted'] = true
+music.update
+raise 'Master mute left the soundtrack playing' unless pack_sounds.last.closed?
+values['sounds_muted'] = false
+music.update
+raise 'Resuming sound did not restore both configured levels' unless pack_sounds.last.volume == 0.15 && !pack_sounds.last.closed?
 music.close
 
 timed_sound = Class.new(BackgroundSoundProbe) do

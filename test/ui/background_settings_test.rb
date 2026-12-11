@@ -92,4 +92,55 @@ end
   expected.concat(%i[open invitation widget open])
   raise 'First-launch offer did not respect or remember the answer' unless events == expected
 end
+
+class MusicNoticeFixture < EltenGameRoom
+  Pack = Struct.new(:installed?) do
+    def install(_progress, _token)
+      self[:installed?] = true
+      :downloaded
+    end
+  end
+  class << self
+    attr_accessor :game_music_pack
+  end
+  attr_accessor :saved, :messages
+
+  def prepare_game_room_update(*); false; end
+  def game_room_settings; saved; end
+  def update_game_room_settings; yield saved; end
+  def background_music; Object.new.tap { |music| music.define_singleton_method(:update) { |**| } }; end
+  def alert(message); messages << message; end
+end
+
+module EltenAPI::Tasks
+  def self.run(**); yield; end
+end
+
+expected_notice = "Game soundtracks are ready. You can turn on music in Settings, under Sounds, or with Shift+F7."
+MusicNoticeFixture.game_music_pack = MusicNoticeFixture::Pack.new(false)
+fresh = MusicNoticeFixture.allocate
+fresh.saved, fresh.messages = {'music_enabled' => false}, []
+fresh.send(:show_installed_game_music_notice)
+raise 'Notice was shown before the music was installed' unless fresh.messages.empty?
+fresh.send(:download_game_music)
+raise 'Download did not announce how to enable music' unless fresh.messages == [expected_notice] && !fresh.saved['music_enabled']
+
+reopened = MusicNoticeFixture.allocate
+reopened.saved, reopened.messages = fresh.saved, []
+reopened.send(:show_installed_game_music_notice)
+raise 'The completed download repeated the startup notice' unless reopened.messages.empty?
+
+[true, false].each do |enabled|
+  updated = MusicNoticeFixture.allocate
+  updated.saved, updated.messages = {'game_music_offered' => true, 'downloaded_game_music' => enabled}, []
+  GameRoomSingleInstance.enter(updated, :open_widget_table, []) do
+    raise 'A direct table entry missed the updated soundtrack notice' unless updated.messages == [expected_notice]
+  end
+  updated.send(:offer_game_music)
+  raise 'Existing installed music did not receive exactly one notice' unless updated.messages == [expected_notice]
+  raise 'Notice changed the previous music preference' unless updated.saved['downloaded_game_music'] == enabled
+  reopened.saved = updated.saved
+  reopened.send(:show_installed_game_music_notice)
+  raise 'Notice repeated on a later launch' unless reopened.messages.empty?
+end
 puts "Background settings: two independent native file selectors, MIDI filters, Save/Cancel, encoding and #{checks[:forms]} EN/PL/RU focus checks passed."

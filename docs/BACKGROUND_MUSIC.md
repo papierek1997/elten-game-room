@@ -15,9 +15,11 @@ at least one track has been saved, an interrupted download offers both resume
 and removal. After installation, the button
 becomes **Remove downloaded game soundtracks**. Removing the pack takes effect
 immediately, closes any active downloaded stream and makes the download
-available again. The **Play downloaded game soundtracks** checkbox is on by
-default and can be changed independently of the download. A selected and
-enabled custom in-game file takes priority.
+available again. **Play music in Power Games** defaults to off and controls
+music independently of the download. Existing stored playback choices
+carry over. The download completion message gives the Settings path and
+Shift+F7, and installations that already have the pack get the same message
+once after updating. A selected and enabled custom in-game file takes priority.
 Both use **Game soundtrack volume**. Up increases and Down decreases either
 background volume.
 
@@ -29,6 +31,11 @@ the final level. The music group defaults to 100% and applies to
 downloaded and custom in-game backgrounds, Krowa's music and Typoholism's
 timed Survival music. The menu background uses its own level and the master
 volume. In Settings, shortcut edits follow the form's Save and Cancel actions.
+
+Shift+F7 switches music on or off. Ctrl+F7 mutes or restores all Power
+Games sounds, including music. Both switches keep the configured volume levels.
+The Survival music's playback gain follows the music switch while the
+round timer continues. In Settings, Shift+F7 edits the playback checkbox.
 
 The native `Sound` decoder handles MP3, WAV, Ogg, Opus, FLAC, AAC/M4A, WMA,
 AIFF, tracker formats and MIDI (MID/MIDI/RMI), subject to the host's installed

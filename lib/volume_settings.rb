@@ -2,10 +2,16 @@ require 'thread'
 require_relative 'game_room_preferences'
 
 # One application-owned writer, shared by the widget and every game form.
-# Only the volume keys are optimistic; privacy and other settings still
+# Only the mixer keys are optimistic; privacy and other settings still
 # enter the cache only after a successful, atomic host update_json.
 class GameRoomVolumeSettings
   QUIET_PERIOD = 0.15
+  SWITCHES = %w[music_enabled sounds_muted].freeze
+
+  def self.apply_changes!(values, patch)
+    levels = GameRoomPreferences.sound_volumes(values).merge(patch.slice(*GameRoomPreferences::SOUND_GROUPS))
+    values.merge!(patch.slice(*SWITCHES), "sound_volumes" => levels)
+  end
 
   def initialize(values:, runtime: nil, publish:, write:)
     @runtime, @publish, @write = runtime, publish, write
@@ -25,6 +31,16 @@ class GameRoomVolumeSettings
   def set(group, value)
     raise ArgumentError, 'Unknown sound group' unless GameRoomPreferences::SOUND_GROUPS.include?(group)
     raise ArgumentError, 'Invalid sound volume' unless value.is_a?(Integer) && value.between?(0, 100)
+    enqueue(group, value)
+  end
+
+  def set_switch(key, value)
+    raise ArgumentError, 'Unknown mixer switch' unless SWITCHES.include?(key)
+    raise ArgumentError, 'Invalid mixer switch value' unless value == true || value == false
+    enqueue(key, value)
+  end
+
+  private def enqueue(group, value)
     @lock.synchronize do
       return false if @closed
       @serial += 1
@@ -83,9 +99,9 @@ class GameRoomVolumeSettings
   def monotonic_time; Process.clock_gettime(Process::CLOCK_MONOTONIC); end
 
   def rebuild_snapshot
-    levels = GameRoomPreferences.sound_volumes(@base)
-    @pending.each { |group, item| levels[group] = item.last }
-    @snapshot = @base.merge('sound_volumes' => levels.freeze).freeze
+    snapshot = self.class.apply_changes!(@base.dup, @pending.transform_values(&:last))
+    snapshot.fetch('sound_volumes').freeze
+    @snapshot = snapshot.freeze
   end
 
   def start_worker

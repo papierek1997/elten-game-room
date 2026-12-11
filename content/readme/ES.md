@@ -321,6 +321,8 @@ Puedes regular el volumen sin salir del juego:
 - Ctrl+F2 — activar o desactivar los efectos adicionales de las partidas.
 - Ctrl+F5 / Ctrl+F6 — bajar o subir el volumen de todos los sonidos de Power Games.
 - Shift+F5 / Shift+F6 — bajar o subir el volumen de la música de fondo de todas las partidas.
+- Shift+F7 — activar o desactivar la música.
+- Ctrl+F7 — silenciar o restaurar los sonidos de Power Games.
 
 Los atajos con F5 y F6 cambian el volumen en un punto porcentual. Mantén
 pulsado el atajo para ajustar el nivel más rápido. Al soltarlo, oirás
@@ -347,13 +349,15 @@ La primera vez que abras Power Games, podrás descargar música para las
 partidas (unos 84 MB). También puedes hacerlo más tarde con «Descargar música
 para las partidas», en Configuración → Sonidos. Tras la descarga, el botón
 pasa a llamarse «Eliminar la música descargada para las partidas». Si la descarga
-se interrumpe cuando ya se han guardado algunas pistas, puedes reanudarla o eliminar esas pistas. Para decidir
-si quieres escucharla, usa «Reproducir la música descargada para las partidas».
+se interrumpe cuando ya se han guardado algunas pistas, puedes reanudarla o
+eliminar esas pistas. La música está desactivada de forma predeterminada.
+Actívala con Shift+F7 o con «Reproducir música en Power Games», en Sonidos.
+Shift+F7 y Ctrl+F7 conservan los niveles de volumen.
 Si activas un archivo propio para las partidas, este tiene prioridad. El
 «Volumen de la música de las partidas» se aplica a ambos tipos de música.
 En los dos controles de música de fondo, la flecha arriba sube el volumen y
-la flecha abajo lo baja. En el modo Supervivencia de Teclamanía, escucharás
-la música que marca la duración de la ronda.
+la flecha abajo lo baja. En el modo Supervivencia de Teclamanía, la música
+marca la duración de la ronda.
 
 El sonido 3D (HRTF) está activado por defecto. En los juegos compatibles,
 ayuda a distinguir a los jugadores por la dirección de sus jugadas:
@@ -589,6 +593,8 @@ Esta lista cubre los controles comunes del programa. Para las órdenes de un jue
 - Ctrl+F2 — activar o desactivar los efectos de sonido adicionales de las partidas.
 - Ctrl+F5 / Ctrl+F6 — bajar o subir el volumen de todos los sonidos de Power Games.
 - Shift+F5 / Shift+F6 — bajar o subir el volumen de la música de fondo de todas las partidas.
+- Shift+F7 — activar o desactivar la música.
+- Ctrl+F7 — silenciar o restaurar los sonidos de Power Games.
 - Ctrl+F4 — leer la latencia de conexión.
 
 ### En una mesa

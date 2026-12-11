@@ -72,11 +72,18 @@ values = {'sound_volumes' => {'all' => 80, 'music' => 70, 'game' => 60}}
     driver.frame([])
   end
   master_level, music_level = levels.call
+  playback = driver.form.fields.find { |field| field.is_a?(CheckBox) && field.label == 'Odtwarzaj muzykę w Power Games' }
+  driver.frame([16, 118]) # Shift+F7
+  6.times { driver.frame([16, 118]) }
+  driver.frame([])
+  NativeOptionTest.assert(playback.checked && NativeOptionUI.spoken.last == 'Włączono muzykę w Power Games.',
+    'Holding Shift+F7 did not toggle music exactly once')
   if save
     driver.focus(driver.form.accept_button)
     driver.press([13])
-    saved = driver.finished.fetch('sound_volumes')
-    NativeOptionTest.assert(saved.values_at('all', 'music', 'game') == [master_level, music_level, 60], 'Save did not keep the volume edits')
+    saved = driver.finished
+    NativeOptionTest.assert(saved.fetch('sound_volumes').values_at('all', 'music', 'game') == [master_level, music_level, 60] &&
+      saved.fetch('music_enabled'), 'Save did not keep the mixer edits')
   else
     driver.press([27])
     NativeOptionTest.assert(driver.finished.nil?, 'Escape did not discard the staged music edit')

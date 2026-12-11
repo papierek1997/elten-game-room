@@ -19,7 +19,7 @@ writer = GameRoomVolumeSettings.new(values: GameRoomPreferences.normalize(state,
       end
       raise IOError, 'test disk unavailable' if fail_write
       changed = Marshal.load(Marshal.dump(state))
-      changed['sound_volumes'] = GameRoomPreferences.sound_volumes(changed).merge(patch)
+      GameRoomVolumeSettings.apply_changes!(changed, patch)
       edit.call(changed)
       writes << patch.dup
       state.replace(changed)
@@ -69,8 +69,12 @@ begin
   assert(writer.take_error.is_a?(IOError) && writer.take_error.nil?, 'failure not delivered once')
   fail_write = false
   writer.set('all', 30)
+  writer.set_switch('sounds_muted', true)
+  writer.set_switch('music_enabled', true)
+  assert(GameRoomPreferences.master_sound_level(writer.snapshot).zero? && writer.snapshot['music_enabled'], 'Switches waited for disk')
   writer.close
-  assert(state['sound_volumes']['all'] == 30, 'unload lost last pending value')
+  assert(state['sound_volumes']['all'] == 30 && state['sounds_muted'] && state['music_enabled'],
+    'unload lost pending volume or mute state')
   assert(!writer.set('all', 0), 'closed writer accepted a late key')
 ensure
   release << true

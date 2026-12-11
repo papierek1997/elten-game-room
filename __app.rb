@@ -369,7 +369,7 @@ class EltenGameRoom < Program
         runtime: (app_runtime if respond_to?(:app_runtime)), publish: method(:remember_settings),
         write: ->(patch, &edit) {
           program.update_json("settings.json", default: DEFAULT_SETTINGS.dup) do |state|
-            state["sound_volumes"] = GameRoomPreferences.sound_volumes(state).merge(patch)
+            GameRoomVolumeSettings.apply_changes!(state, patch)
             edit.call(state)
           end
         })
@@ -3061,13 +3061,36 @@ class EltenGameRoom < Program
     pack = self.class.game_music_pack
     return unless pack
     @game_music_offered = true
-    return if game_room_settings["game_music_offered"] == true || pack.installed?
+    if pack.installed?
+      show_installed_game_music_notice
+      return
+    end
+    return if game_room_settings["game_music_offered"] == true
     download = false
     confirm(GameRoomContent.utf8(_("Would you like to download the optional game soundtracks (about 84 MB)?"))) { download = true }
     update_game_room_settings { |state| state["game_music_offered"] = true }
     download_game_music if download
   rescue IOError, SystemCallError => error
     Log.warning("Game soundtrack offer: #{error.class}: #{error.message}") if defined?(Log)
+  end
+
+  def show_installed_game_music_notice
+    return if @game_music_notice_shown || !self.class.game_music_pack&.installed?
+    return if game_room_settings["game_music_enable_notice_seen"] == true
+
+    announce_game_music_ready
+  rescue IOError, SystemCallError => error
+    Log.warning("Game soundtrack notice: #{error.class}: #{error.message}") if defined?(Log)
+  end
+
+  def announce_game_music_ready
+    alert(GameRoomContent.utf8(_("Game soundtracks are ready. You can turn on music in Settings, under Sounds, or with Shift+F7.")))
+    return if @game_music_notice_shown || game_room_settings["game_music_enable_notice_seen"] == true
+
+    @game_music_notice_shown = true
+    update_game_room_settings { |state| state["game_music_enable_notice_seen"] = true }
+  rescue IOError, SystemCallError => error
+    Log.warning("Game soundtrack notice: #{error.class}: #{error.message}") if defined?(Log)
   end
 
   def download_game_music
@@ -3078,7 +3101,7 @@ class EltenGameRoom < Program
     end
     return unless result
     background_music.update(retry_failed: true)
-    alert(GameRoomContent.utf8(result == :installed ? _("Game soundtracks are already installed.") : _("Game soundtracks are ready.")))
+    announce_game_music_ready
   rescue EltenAPI::Tasks::Cancelled
     nil
   rescue StandardError, LoadError => error
@@ -4146,7 +4169,36 @@ class EltenGameRoom < Program
   end
 
   def game_room_music_gain
-    game_room_settings.fetch('sound_volumes').fetch('music') / 100.0
+    values = game_room_settings
+    GameRoomPreferences.music_enabled?(values) ? values.fetch('sound_volumes').fetch('music') / 100.0 : 0.0
+  end
+
+  def toggle_game_room_audio(music:, music_toggle: nil)
+    if music && music_toggle
+      enabled = music_toggle.call
+    else
+      settings = game_room_settings
+      previous_master = GameRoomPreferences.master_sound_level(settings)
+      enabled = music ? !GameRoomPreferences.music_enabled?(settings) : settings["sounds_muted"] == true
+      key = music ? "music_enabled" : "sounds_muted"
+      return unless self.class.volume_settings(self).set_switch(key, music ? enabled : !enabled)
+
+      refresh_game_room_mixer(previous_master)
+    end
+    if music
+      speak(enabled ? _("Power Games music enabled.") : _("Power Games music disabled."))
+    else
+      speak(enabled ? _("Power Games sounds enabled.") : _("Power Games sounds muted."))
+    end
+  rescue StandardError => error
+    Log.warning("ELTEN Game Room mixer switch failed: #{error.class}: #{error.message}") if defined?(Log)
+    speak(_("The sound setting could not be saved."))
+  end
+
+  def refresh_game_room_mixer(previous_master)
+    master = GameRoomPreferences.master_sound_level(game_room_settings)
+    GameRoomSoundOutput.current(self)&.master_changed(previous_master, master) if master != previous_master
+    background_music.update
   end
 
   def game_room_hrtf?(game_id)
@@ -4168,9 +4220,9 @@ class EltenGameRoom < Program
         if writer != nil
           writer.call(group, level)
         else
+          previous_master = GameRoomPreferences.master_sound_level(game_room_settings)
           return unless self.class.volume_settings(self).set(group, level)
-          GameRoomSoundOutput.current(self)&.master_changed(previous, level) if group == 'all'
-          background_music.update
+          refresh_game_room_mixer(previous_master)
         end
         levels[group] = level
       end

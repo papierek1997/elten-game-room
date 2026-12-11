@@ -49,12 +49,13 @@ class GameRoomBackgroundMusic
     output, game_id, background_allowed = @games.values.last
     track = tracks.fetch(kind)
     levels = GameRoomPreferences.sound_volumes(values)
-    volume = track['volume'] * levels.fetch('all') / 10_000.0
+    volume = track['volume'] * GameRoomPreferences.master_sound_level(values) / 10_000.0
     volume *= levels.fetch('music') / 100.0 if kind == 'game'
-    if (@depth > 0 || !@games.empty?) && background_allowed != false && volume > 0
+    if GameRoomPreferences.music_enabled?(values) && (@depth > 0 || !@games.empty?) &&
+        background_allowed != false && volume > 0
       file = track['file'] if track['enabled'] && !track['file'].empty?
       file = nil if file && @downloaded_tracks_suspended&.call(file)
-      if game_id && values['downloaded_game_music'] != false && !@downloaded_tracks_suspended
+      if game_id && !@downloaded_tracks_suspended
         file ||= @downloaded_track.call(game_id)
       end
       desired = [kind, file, output] if file
