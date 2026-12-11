@@ -467,8 +467,9 @@ Toto ovládání je ve výchozím stavu zapnuté.
   Vyhledávat lze celé slovo i jeho část.
 - Denní Krowa má žebříček na každý den, také podle počtu pokusů.
   Dnešní slovo zůstává skryté; dřívější řešení jsou dostupná po skončení dne.
-- Ve Slovní věži rozhoduje počet dokončených kol: více kol znamená
-  vyšší místo. Enter na výsledku ukáže slova a pokusy jednotlivých kol.
+- Slovní věž má samostatné žebříčky pro hru jednoho hráče a společnou hru.
+  Zahrnují i rozehrané hry a zobrazují nejlepší výsledek od každého, kdo ho zveřejnil.
+  Stisknutím Enteru na výsledku zobrazíte jeho kola.
 
 Po uhodnutí náhodného slova nebo slova denní Krowy můžete vybrat „Zveřejnit“,
 „Zveřejnit bez seznamu pokusů“ nebo „Nezveřejňovat“. Stejné volby jsou

@@ -154,6 +154,8 @@ requested nouns and removed 90 existing entries from the exclusion list;
 the other 25 distinct excluded headwords were already absent. A further 10
 requested nouns brought the total to 85 069. On 29 November 2026, 89 new
 entries were appended from a list of 191, bringing the total to 85 158.
+On 10 December 2026, 16 nouns were added and `skoda` and `skody` moved to
+the historical list, leaving 85 172 active entries.
 Daily assignments do not depend on the dictionary index.
 Adding a noun does not create a local
 definition: explanations are retrieved from SJP on demand through the existing path.

@@ -4,6 +4,7 @@ require "json"
 require "date"
 require_relative 'attempt_archive'
 require_relative 'server_schema'
+require_relative 'tower_score'
 require_relative '../../lib/network_errors'
 
 module GameRoomGames
@@ -21,6 +22,7 @@ module GameRoomGames
     DAILY_OPENED = 3
     MAX_WORD_RESULTS = 2_000
     MAX_TOWER_RESULTS = 500
+    MAX_TOWER_SCORE_PAGES = 100
 
     def initialize(server_tables:, bank:, user:, program: nil, schema_reader: nil)
       @server_tables = server_tables
@@ -372,39 +374,35 @@ module GameRoomGames
 
     # Details are inserted first. A ranking row therefore never points at a
     # half-written run when a bulk operation fails.
-    def publish_tower(run_code:, participants:, rounds:)
+    def publish_tower(run_code:, participants:, rounds:, valid: nil)
+      return :unavailable if valid && !valid.call
       code = normalized_run_code(run_code)
       return :unavailable if code == nil || !available?
       sharing = Array(rounds).any? { |round| round[:words] || round['words'] }
       return :history_unavailable if sharing && !attempt_histories_available?
-      identity = {"run_code" => code, "__insertion_user" => @user}
-      return :unchanged unless tower_table.select(where: identity, limit: 1).to_a.empty?
-
       names = Array(participants).map(&:to_s).map(&:strip).reject(&:empty?).uniq
-      return :unavailable unless names.length.between?(2, 8) && names.all? { |name| name.bytesize <= 64 } &&
+      return :unavailable unless names.length.between?(1, 8) && names.all? { |name| name.bytesize <= 64 } &&
         JSON.generate(names).bytesize <= 1024
-      details = Array(rounds).each_with_index.map do |round, index|
-        word = normalized_ranked_word(round[:word] || round["word"])
-        attempts = (round[:attempts] || round["attempts"]).to_i
-        solved = round.key?(:solved) ? round[:solved] : round["solved"]
-        return :unavailable if word == nil || attempts.negative?
-        values = {"run_code" => code, "round" => index + 1, "word" => word,
-          "attempts" => attempts, "solved" => solved == false ? 0 : 1}
-        words = round[:words] || round['words']
-        if words
-          list = KrowaAttemptHistory.words(words, count: attempts, solution: word, solved: solved != false)
-          values['history_key'] = attempt_archive.publish("tower:#{code}:#{index + 1}", list)
-          return :unavailable unless values['history_key']
-        end
+      rounds = Array(rounds)
+      progress = KrowaTowerScore.in_progress?(code)
+      return :unavailable if progress && rounds.any? { |round| round[:solved] == false || round['solved'] == false }
+      identity = {"run_code" => code, "__insertion_user" => @user}
+      scope = tower_table.select(where: identity, order: [['rounds', 'desc'], ['__id', 'asc']], limit: 1).to_a.first
+      return :unchanged if scope && (!progress || scope['rounds'].to_i >= rounds.length)
+
+      present = tower_rounds(code, user: @user).to_h { |row| [row['round'], row] }
+      details = rounds.each_with_index.map do |round, index|
+        values = tower_detail(code, index + 1, round, present[index + 1], valid: valid)
+        return :unavailable unless values
         values
       end
-      present = tower_rounds(code, user: @user).to_h { |row| [row['round'], row] }
       return :unavailable unless present.all? do |number, row|
         next false unless number.is_a?(Integer) && number.between?(1, details.size)
         details.fetch(number - 1).all? { |key, value| row[key] == value }
       end
       missing = details.reject { |row| present.key?(row['round']) }
       missing.each_slice(100) do |batch|
+        return :unavailable if valid && !valid.call
         begin
           tower_rounds_table.insert_many(batch)
         rescue StandardError => error
@@ -428,6 +426,7 @@ module GameRoomGames
         "participants" => JSON.generate(names)
       }
       values['histories_shared'] = sharing ? 1 : 0 if attempt_histories_available?
+      return :unavailable if valid && !valid.call
       begin
         inserted = tower_table.insert(values)
         return :published if inserted
@@ -435,16 +434,42 @@ module GameRoomGames
         raise unless GameRoomNetworkErrors.read_after_uncertain_write?(error)
         # Lost acknowledgement: resolve by the same run/account identity.
       end
-      found = tower_table.select(where: identity, limit: 1).to_a.first
+      found = tower_table.select(where: identity.merge('rounds' => completed), limit: 1).to_a.first
       found && values.all? { |key, value| found[key] == value } ? :published : :unavailable
     end
 
-    def tower_ranking(limit: 100)
+    def tower_ranking(limit: 100, mode: nil)
       return [] unless available?
+      limit = limit.to_i.clamp(1, MAX_TOWER_RESULTS)
+      selected = {}
+      last_score = nil
+      each_tower_score do |row|
+        score = row['rounds'].to_i
+        break if selected.size >= limit && score < last_score
+        row_mode = tower_mode(row)
+        next if mode && row_mode != mode
 
-      rows = select_ranked_rows(tower_table, limit: limit.to_i.clamp(1, MAX_TOWER_RESULTS),
-        order: [["rounds", "desc"], ["__insertion_time", "asc"], ["__id", "asc"]])
-      rows.uniq { |row| [row["__insertion_user"].to_s.downcase, row["run_code"]] }
+        identity = [row_mode, row['__insertion_user'].to_s.downcase]
+        previous = selected[identity]
+        if previous.nil?
+          next if selected.size >= limit
+          selected[identity] = row
+          last_score = score
+        elsif score == previous['rounds'].to_i && KrowaTowerScore.in_progress?(previous['run_code']) &&
+            !KrowaTowerScore.in_progress?(row['run_code']) &&
+            KrowaTowerScore.identity(previous['run_code']) == KrowaTowerScore.identity(row['run_code'])
+          selected[identity] = row
+        end
+      end
+      selected.values
+    end
+
+    def best_tower_score(mode)
+      raise IOError, 'Word Tower ranking unavailable' unless available?
+      each_tower_score(where: {'__insertion_user' => @user}) do |row|
+        return [row['rounds'].to_i, 0].max if tower_mode(row) == mode
+      end
+      0
     end
 
     def tower_rounds(run_code, user: nil)
@@ -471,6 +496,9 @@ module GameRoomGames
 
     def published_tower_rounds(result)
       rows = tower_rounds(result.fetch('run_code'), user: result.fetch('__insertion_user'))
+      # A newer progress upload may already have written details. A selected
+      # snapshot exposes only the prefix confirmed by its own score row.
+      rows = rows.take(result.fetch('rounds').to_i) if KrowaTowerScore.in_progress?(result.fetch('run_code'))
       return rows if result['histories_shared'] == 1
       # A failed earlier upload may have written some optional details.
       # The final publication choice controls what the ordinary UI exposes.
@@ -478,6 +506,46 @@ module GameRoomGames
     end
 
     private
+
+    def tower_detail(code, number, round, previous, valid:)
+      word = normalized_ranked_word(round[:word] || round['word'])
+      attempts = (round[:attempts] || round['attempts']).to_i
+      solved = (round.key?(:solved) ? round[:solved] : round['solved']) != false
+      return if word.nil? || attempts.negative?
+
+      values = {'run_code' => code, 'round' => number, 'word' => word,
+        'attempts' => attempts, 'solved' => solved ? 1 : 0}
+      words = round[:words] || round['words']
+      return values unless words
+
+      list = KrowaAttemptHistory.words(words, count: attempts, solution: word, solved: solved)
+      scope = "tower:#{code}:#{number}"
+      key = KrowaAttemptHistory.identity(scope, list)
+      if previous
+        return unless previous['history_key'] == key
+      else
+        return if valid && !valid.call
+        return unless attempt_archive.publish(scope, list) == key
+      end
+      values.merge('history_key' => key)
+    end
+
+    def tower_mode(row)
+      participants_from(row).one? ? :solo : :team
+    end
+
+    def each_tower_score(where: {})
+      offset = 0
+      MAX_TOWER_SCORE_PAGES.times do
+        page = tower_table.select(where: where, limit: 100, offset: offset,
+          order: [['rounds', 'desc'], ['__insertion_time', 'asc'], ['__id', 'asc']]).to_a
+        raise IOError, 'Word Tower ranking unavailable' unless available?
+        return if page.empty?
+        page.each { |row| yield row }
+        offset += page.length
+      end
+      raise IOError, 'Word Tower ranking scan limit reached'
+    end
 
     # A nonempty server page need not fill the request. Limits apply to the
     # acquired rows, before callers filter or deduplicate historical results.

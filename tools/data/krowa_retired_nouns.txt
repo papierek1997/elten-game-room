@@ -88,3 +88,5 @@ volt
 volty
 volta
 volvo
+skoda
+skody

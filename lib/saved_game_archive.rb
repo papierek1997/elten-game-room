@@ -75,6 +75,7 @@ class GameRoomSavedGameArchive
     else
       persist(row)
     end
+    yield replay if block_given?
     row
   end
 

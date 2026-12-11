@@ -117,7 +117,9 @@ class GameRoomEventPresenter
         present_required_decision(nil, @decision_replay)
       end
     end
-    if !new_events.empty? && @game.call.respond_to?(:serial_event_presentation?) && @game.call.serial_event_presentation?
+    game = @game.call
+    serial = game.respond_to?(:serial_event_presentation?) && game.serial_event_presentation?
+    if !new_events.empty? && serial
       first_before = event_replays[@repository.call.event_id(new_events.first)]&.first
       @event_presentation ||= GameRoomEventPresentation.new(clock: -> { @clock.call }, initial_replay: first_before)
     end
@@ -126,6 +128,8 @@ class GameRoomEventPresenter
 
       before_replay, after_replay = event_replays.fetch(event_id, [nil, replay])
       turn_entry = remember_turn_transition(before_replay, after_replay, event_id)
+      stages = game.event_presentation_stages(event, @repository.call, before_replay, after_replay, @viewer.call) if game.respond_to?(:event_presentation_stages)
+      @event_presentation ||= GameRoomEventPresentation.new(clock: -> { @clock.call }, initial_replay: before_replay) if stages
       if @event_presentation != nil
         finish = -> do
           present_decision.call if event_id == newest_id
@@ -135,7 +139,6 @@ class GameRoomEventPresenter
           present_turn_transition(turn_entry, turn_replay)
           present_game_result(after_replay, signal_received_at) if event_id == newest_id
         end
-        stages = @game.call.event_presentation_stages(event, @repository.call, before_replay, after_replay, @viewer.call)
         if stages
           stages.each_with_index do |stage, index|
             last = index == stages.length - 1
@@ -146,7 +149,7 @@ class GameRoomEventPresenter
                 stage: stage, notify_client: index.zero?, include_result: last) }, finish: last ? finish : nil)
           end
         else
-          @event_presentation.enqueue(replay: after_replay, defer_replay: after_replay.finished?,
+          @event_presentation.enqueue(replay: after_replay, defer_replay: after_replay.finished?, wait_for_sounds: serial,
             start: -> { present_game_event(event, before_replay, after_replay, after_replay, signal_received_at) }, finish: finish)
         end
       else
@@ -190,7 +193,10 @@ class GameRoomEventPresenter
 
   def present_game_event(event, before_replay, after_replay, description_replay, signal_received_at,
     stage: nil, notify_client: true, include_result: true)
-    client_playback = @client.call&.event(event, before_replay, after_replay, @viewer.call, @repository.call) if notify_client
+    if notify_client
+      announce = @speech if stage&.[](:wait_for_client)
+      client_playback = @client.call&.event(event, before_replay, after_replay, @viewer.call, @repository.call, &announce)
+    end
     sounds = begin
       cues = GameRoomSounds.event_cue(
         game: @game.call, event: event, before_replay: before_replay, after_replay: after_replay,
