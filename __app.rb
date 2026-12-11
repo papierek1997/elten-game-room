@@ -3076,19 +3076,27 @@ class EltenGameRoom < Program
 
   def show_installed_game_music_notice
     return if @game_music_notice_shown || !self.class.game_music_pack&.installed?
-    return if game_room_settings["game_music_enable_notice_seen"] == true
 
-    announce_game_music_ready
+    settings = game_room_settings
+    return if settings["game_music_enable_notice_seen"] == true
+
+    # Installed soundtracks used to play by default, even without a saved checkbox value.
+    if settings["downloaded_game_music"] != false && !GameRoomPreferences.music_enabled?(settings)
+      alert(GameRoomContent.utf8(_("Music in Power Games is now off by default. To turn it back on, press Shift+F7 or use Settings, under Sounds.")))
+    end
+    remember_game_music_notice
   rescue IOError, SystemCallError => error
     Log.warning("Game soundtrack notice: #{error.class}: #{error.message}") if defined?(Log)
   end
 
-  def announce_game_music_ready
-    alert(GameRoomContent.utf8(_("Game soundtracks are ready. You can turn on music in Settings, under Sounds, or with Shift+F7.")))
+  def remember_game_music_notice
     return if @game_music_notice_shown || game_room_settings["game_music_enable_notice_seen"] == true
 
     @game_music_notice_shown = true
-    update_game_room_settings { |state| state["game_music_enable_notice_seen"] = true }
+    update_game_room_settings do |state|
+      state.delete("downloaded_game_music")
+      state["game_music_enable_notice_seen"] = true
+    end
   rescue IOError, SystemCallError => error
     Log.warning("Game soundtrack notice: #{error.class}: #{error.message}") if defined?(Log)
   end
@@ -3101,7 +3109,8 @@ class EltenGameRoom < Program
     end
     return unless result
     background_music.update(retry_failed: true)
-    announce_game_music_ready
+    alert(GameRoomContent.utf8(_("Game soundtracks are ready. You can turn on music in Settings, under Sounds, or with Shift+F7.")))
+    remember_game_music_notice
   rescue EltenAPI::Tasks::Cancelled
     nil
   rescue StandardError, LoadError => error

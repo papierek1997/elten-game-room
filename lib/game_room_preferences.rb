@@ -103,7 +103,6 @@ module GameRoomPreferences
       widget_show_unavailable
     ].each { |key| result[key] = result[key] != false }
     result["music_enabled"] = music_enabled?(source)
-    result.delete("downloaded_game_music")
     result["sounds_muted"] = source["sounds_muted"] == true
     result["sound_volumes"] = sound_volumes(source)
     result["background_music"] = background_music(source)
@@ -186,7 +185,7 @@ module GameRoomPreferences
   end
 
   def music_enabled?(values)
-    values.fetch("music_enabled") { values["downloaded_game_music"] } == true
+    values["music_enabled"] == true
   end
 
   def master_sound_level(values)

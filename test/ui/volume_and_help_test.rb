@@ -141,8 +141,8 @@ end
 await_volume(app)
 assert(state["sound_volumes"].values_at('all', 'music', 'chat') == [10, 100, before - 10] &&
   app.instance_variable_get(:@game_room_volume_group) == 3, "The direct shortcuts changed the selected group or another mix")
-assert(GameRoomPreferences.normalize({'downloaded_game_music' => true}, [])['music_enabled'],
-  'Upgrade lost a saved playback preference')
+assert(!GameRoomPreferences.normalize({'downloaded_game_music' => true}, [])['music_enabled'],
+  'The legacy soundtrack switch overrode the new off default')
 assert(!GameRoomPreferences.music_enabled?(GameRoomPreferences.normalize({}, [])), 'Music is on by default')
 
 EltenAPI::QuickActions.hotkey_actions(-7).each(&:call)

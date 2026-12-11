@@ -106,7 +106,7 @@ class MusicNoticeFixture < EltenGameRoom
   attr_accessor :saved, :messages
 
   def prepare_game_room_update(*); false; end
-  def game_room_settings; saved; end
+  def game_room_settings; GameRoomPreferences.normalize(saved, []); end
   def update_game_room_settings; yield saved; end
   def background_music; Object.new.tap { |music| music.define_singleton_method(:update) { |**| } }; end
   def alert(message); messages << message; end
@@ -130,17 +130,31 @@ reopened.saved, reopened.messages = fresh.saved, []
 reopened.send(:show_installed_game_music_notice)
 raise 'The completed download repeated the startup notice' unless reopened.messages.empty?
 
-[true, false].each do |enabled|
+upgrade_notice = "Music in Power Games is now off by default. To turn it back on, press Shift+F7 or use Settings, under Sounds."
+polish_upgrade_notice = "Muzyka w Power Games jest teraz domyślnie wyłączona. Aby ją ponownie włączyć, naciśnij Shift+F7 lub przejdź do sekcji Dźwięki w ustawieniach."
+[
+  [{}, 'en', [upgrade_notice]],
+  [{'downloaded_game_music' => true}, 'pl', [polish_upgrade_notice]],
+  [{'downloaded_game_music' => false}, 'en', []]
+].each do |legacy_settings, language, expected_messages|
+  GameRoomTestLocalization.use_language(language)
   updated = MusicNoticeFixture.allocate
-  updated.saved, updated.messages = {'game_music_offered' => true, 'downloaded_game_music' => enabled}, []
+  updated.saved = legacy_settings.merge('game_music_offered' => true, 'sound_volumes' => {'music' => 46})
+  updated.messages = []
   GameRoomSingleInstance.enter(updated, :open_widget_table, []) do
-    raise 'A direct table entry missed the updated soundtrack notice' unless updated.messages == [expected_notice]
+    raise 'Upgrade notice did not match the previous soundtrack choice' unless updated.messages == expected_messages
+    raise 'Music still plays after the update' if GameRoomPreferences.music_enabled?(updated.game_room_settings)
   end
   updated.send(:offer_game_music)
-  raise 'Existing installed music did not receive exactly one notice' unless updated.messages == [expected_notice]
-  raise 'Notice changed the previous music preference' unless updated.saved['downloaded_game_music'] == enabled
-  reopened.saved = updated.saved
+  raise 'The startup notice repeated in the lobby' unless updated.messages == expected_messages
+  raise 'The update changed soundtrack volume' unless updated.game_room_settings.dig('sound_volumes', 'music') == 46
+  raise 'Legacy soundtrack choice was retained after migration' if updated.saved.key?('downloaded_game_music')
+
+  updated.saved['music_enabled'] = true
+  reopened = MusicNoticeFixture.allocate
+  reopened.saved, reopened.messages = updated.saved, []
   reopened.send(:show_installed_game_music_notice)
   raise 'Notice repeated on a later launch' unless reopened.messages.empty?
+  raise 'A later launch turned off music again' unless GameRoomPreferences.music_enabled?(reopened.game_room_settings)
 end
 puts "Background settings: two independent native file selectors, MIDI filters, Save/Cancel, encoding and #{checks[:forms]} EN/PL/RU focus checks passed."

@@ -16,10 +16,11 @@ and removal. After installation, the button
 becomes **Remove downloaded game soundtracks**. Removing the pack takes effect
 immediately, closes any active downloaded stream and makes the download
 available again. **Play music in Power Games** defaults to off and controls
-music independently of the download. Existing stored playback choices
-carry over. The download completion message gives the Settings path and
-Shift+F7, and installations that already have the pack get the same message
-once after updating. A selected and enabled custom in-game file takes priority.
+music independently of the download. After updating, users with an installed
+pack that used to play by default or was explicitly enabled get a one-time
+message explaining the change and how to turn music back on. The download
+completion message also gives the Settings path and Shift+F7. A selected and
+enabled custom in-game file takes priority.
 Both use **Game soundtrack volume**. Up increases and Down decreases either
 background volume.
 
