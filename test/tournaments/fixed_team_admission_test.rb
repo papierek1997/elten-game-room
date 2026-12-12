@@ -97,7 +97,6 @@ begin
   end
   assert_equal(0, fixture[:program].class.app_runtime.managed_resources.size)
   state_path = File.join(fixture[:plans], 'fixed-teams-v1', 'execution-ft2-v1', 'state.json')
-  File.write(File.expand_path('../../tmp/admission-live-fixture-path.txt', __dir__), state_path)
   cold_script = File.expand_path('../support/tournament_admission_cold_probe.rb', __dir__)
   output = IO.popen([RbConfig.ruby, '-EUTF-8', cold_script, directory, fixture[:now].to_s], err: [:child, :out], &:read)
   assert($?.success?, "Cold admission failed: #{output}")

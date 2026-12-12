@@ -10,6 +10,7 @@ module GameRoomUseCases
   InvitationJoin = Struct.new(:result, :left_current, keyword_init: true)
 
   class AcceptInvitation
+    class NoLongerPending < StandardError; end
     CleanupFailure = Struct.new(:receipt, :primary_error, :cleanup_error, keyword_init: true)
     # Historia błędów tej instancji, nie „ostatni wynik”. Każdy wpis ma własny
     # attempt_id w receipt; odczytany snapshot nie zmienia się przy kolejnej próbie.
@@ -48,6 +49,7 @@ module GameRoomUseCases
       pending = @membership.pending.call(invitation.table)
       return false unless current.call
       return nil if admission && !admission.call
+      verify_pending!(invitation, pending)
       accepted = @membership.reconnect.call(invitation.table)
       return false unless current.call
       if accepted
@@ -71,9 +73,16 @@ module GameRoomUseCases
       pending = @membership.pending.call(invitation.table)
       return refused.call unless allowed.call
       return nil if admission && !admission.call
+      verify_pending!(invitation, pending)
       # Local visibility gates admission, not completion of an accepted RPC.
       # Account/endpoint guards still apply throughout the entire operation.
-      status = @membership.establish.call(invitation.table)
+      guest_visit = nil
+      status = @membership.establish.call(invitation.table) { |token| guest_visit = token }
+      rollback = lambda do
+        if guest_visit && allowed.call
+          @transport.deactivate_table(table_id: invitation.table, deferred: true, expected_guest: guest_visit)
+        end
+      end
       return refused.call unless allowed.call
       if status == :full
         return InvitationJoin.new(result: :table_full, left_current: false)
@@ -90,7 +99,7 @@ module GameRoomUseCases
           raise GameRoomNetworkErrors::GamePaused, 'The current table could not be left' if left == nil
           left_current = true
         rescue StandardError
-          @transport.deactivate_table(table_id: invitation.table_id, deferred: true) if allowed.call
+          rollback.call
           raise
         end
       end
@@ -103,19 +112,24 @@ module GameRoomUseCases
       if joined.entered?
         @membership.complete.call(joined.table, pending)
       elsif joined.status == :closed
-        @transport.deactivate_table(table_id: invitation.table_id, deferred: true)
+        rollback.call
         return refused.call unless allowed.call
         @invitations.respond(invitation, recipient: user, response: 'expired')
         return refused.call unless allowed.call
         @membership.revoke.call(invitation, notification_id: notification_id)
       else
-        @transport.deactivate_table(table_id: invitation.table_id, deferred: true)
+        rollback.call
       end
       return refused.call unless allowed.call
       InvitationJoin.new(result: joined, left_current: left_current)
     end
 
     private
+
+    def verify_pending!(invitation, pending)
+      current = GameRoomInvitationIdentity.unique(pending, invitation)
+      raise NoLongerPending unless current && [current.expires_at, invitation.expires_at].min > GameRoomClock.now.to_i
+    end
 
     def account_guard(invitation)
       recipient = GameRoomInvitationIdentity.row(invitation)["recipient"].to_s

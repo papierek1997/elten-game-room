@@ -49,8 +49,9 @@ module RoomPresentation
     active = replay != nil && !replay.finished?
     # Finished results annotate people still at the table. Departed players
     # remain in the game's replay, but are not manageable room members.
-    listed_players = active ? players : []
-    statuses = listed_players.each_with_object({}) do |participant, result|
+    listed_players = active ? game.current_room_players(replay, players) : []
+    reported = active && !players.equal?(listed_players) ? (players | listed_players) : listed_players
+    statuses = reported.each_with_object({}) do |participant, result|
       result[participant] = game.participant_status(
         replay, participant,
         connected: GameRoomParticipants.bot?(participant) || includes_user?(room.members, participant)

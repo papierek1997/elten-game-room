@@ -21,6 +21,50 @@ state[:stock] = []
 state[:options]["first_meld"] = 15
 assert(apply_edge(game, state, "meld", groups: [%w[2S0 3S0 4S0]]).first == :ok, "no source permits meld")
 
+%w[single multiple].each do |mode|
+  state = game.send(:copy_state, replay.state)
+  state.update(stock: [], discard: %w[8S0], hands: {"Alice" => %w[TC0 JC0 QC0 5H0 2D0], "Bob" => %w[2H0]})
+  state[:options].merge!("discard_mode" => mode, "first_meld" => 30)
+  assert(apply_edge(game, state, "meld", groups: [%w[TC0 JC0 QC0]]).first == :ok, "opening without stock failed")
+  assert(apply_edge(game, state, "draw", depth: 1).first == :invalid, "opening granted an extra draw")
+  view = replay.dup
+  view.state = state
+  assert(game.legal_actions(view, "Alice").any? { |a| a["action"] == "discard" }, "no discard after first meld (#{mode})")
+  assert(apply_edge(game, state, "discard", card: "5H0").first == :ok && state[:current_player] == "Bob",
+    "first meld without a stock locked the turn")
+end
+
+%w[single multiple].each do |mode|
+  state = game.send(:copy_state, replay.state)
+  state.update(stock: [], discard: %w[AS0], first_meld: {"Alice" => true, "Bob" => true},
+    hands: {"Alice" => %w[5D0], "Bob" => %w[9H0]}, turn_initial_hand: %w[5D0])
+  state[:options] = game.new_game_options({"discard_mode" => mode})
+  view = replay.dup
+  view.state = state
+  4.times do |turn|
+    player = state[:current_player]
+    2.times do
+      actions = game.legal_actions(view, player)
+      move = GameRoomBots.choose(game.bot_strategy, actions: actions, actor: player, game: game, replay: view,
+        random_source: context_for.random_source)
+      assert(move && apply_edge(game, state, move["action"], **move).first == :ok, "bot lost the last discard")
+    end
+    assert(state[:discard] == %w[AS0], "expected unchanged last discard")
+    assert(state[:phase] == (turn == 3 ? :round_complete : :playing), "repeated last discard: #{mode} turn #{turn + 1}")
+  end
+
+  [false, true].each do |current|
+    state = game.send(:copy_state, replay.state)
+    state.update(stock: [], discard: %w[AS0], first_meld: {"Alice" => true, "Bob" => true},
+      hands: {"Alice" => %w[5D0], "Bob" => %w[9H0]}, turn_initial_hand: %w[5D0], blocked_turns: 3)
+    opts = {"discard_mode" => mode}
+    state[:options] = current ? game.new_game_options(opts) : game.normalize_options(opts)
+    assert(apply_edge(game, state, "draw", depth: 1).first == :ok, "pick last discard")
+    assert(apply_edge(game, state, "discard", card: current ? "5D0" : "AS0").first == :ok, "return a discard")
+    assert(state[:phase] == :playing && state[:blocked_turns].zero?, "actual exchange or archived rules must reset the deadlock clock")
+  end
+end
+
 state = game.send(:copy_state, replay.state)
 state[:hands] = { "Alice" => %w[2S0], "Bob" => %w[2H0] }
 state[:stock] = []

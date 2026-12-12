@@ -75,6 +75,14 @@ assert(
 vertical = game.replay(session, events_for([1, 2, 1, 2, 1, 2, 1]), repository)
 assert(vertical.winner == "Alice", "vertical win was not detected")
 
+diagonal = [1, 2, 2, 3, 7, 3, 3, 4, 7, 4, 6, 4, 4]
+[diagonal, diagonal.map { |column| 8 - column }].each do |columns|
+  before = game.replay(session, events_for(columns.first(12)), repository)
+  after = game.replay(session, events_for(columns), repository)
+  assert(!before.finished? && before.current_player == "Alice", "diagonal ended before D4")
+  assert(after.winner == "Alice" && after.accepted_events.size == 13, "diagonal was not completed at D4")
+end
+
 invalid_double_move = [
   { "id" => 1, "actor" => "Alice", "action" => "drop", "value" => "1" },
   { "id" => 2, "actor" => "Alice", "action" => "drop", "value" => "2" },

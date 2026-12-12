@@ -5,6 +5,9 @@ module BilliardsFeedbackTest
   B = GameRoomBilliards
   def self.run
     table = B::Table.new
+    rails = [0, 1, 0].map { |id| {kind: :rail, rail: :right, a: id} }
+    hint = B::Presentation.rebound(B::ShotResult.new(events: rails))
+    assert(hint.include?('2 cushion contacts'), 'A miss omitted cue rebounds or counted another ball')
     table.pockets.each_with_index do |(x,y), id|
       cue = B::Ball.new(id: 0, x: table.width / 2, y: table.height / 2)
       hit = B::Geometry.trace(table, [cue], 0, B::Geometry.angle(x-cue.x, y-cue.y))

@@ -132,7 +132,11 @@ module GameRoomGames
         message = choice == :pass ? _('%{player} passes.') % {player: name} : "#{name}: #{bid_label(choice)}."
         add_history(history, event, repository, :bid, message, actor: actor)
         apply_coinchee_bid(state, choice)
-        add_history(history, event, repository, :contract, round_information_text(state)) if state[:phase] == :playing
+        # A two-stage private deal still has cards to distribute, but
+        # the third pass already fixes the contract and multiplier.
+        if state[:taker] && state[:passes] == 3
+          add_history(history, event, repository, :contract, round_information_text(state))
+        end
         return true
       end
 

@@ -39,6 +39,29 @@ module TournamentIndividualUI
   def args(state)
     F.args(state).merge(registry: GameRoomGames::CATALOG)
   end
+  def lose_next_plan_reply(workspace)
+    lost = false
+    fault = Module.new do
+      define_method(:write) do |document|
+        result = super(document)
+        next result if lost
+        lost = true
+        raise IOError, 'Acceptance reply lost after durable replacement'
+      end
+    end
+    armed = true
+    workspace.singleton_class.prepend(Module.new do
+      define_method(:execution_connection) do |**options|
+        connection = super(**options)
+        if armed
+          armed = false
+          storage = connection.instance_variable_get(:@backend).instance_variable_get(:@storage)
+          storage.singleton_class.prepend(fault)
+        end
+        connection
+      end
+    end)
+  end
   def record(state)
     T::LocalExecutionPlanBackend.new(directory: state[:plans], tables: state[:tables], journal: state[:journal].call,
       actor: state[:actor], registry: GameRoomGames::CATALOG, clock: -> { state[:now] }).accepted_records.first

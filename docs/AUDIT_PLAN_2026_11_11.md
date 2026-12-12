@@ -1,5 +1,9 @@
 # Power Games extended audit — 11 November 2026
 
+For a new audit, [start with the current procedure](AUDIT_PLAN_2026_11_30.md#start-or-resume).
+It extends the review tracks below and determines the order, roles and
+completion checks. The readers, evidence and counts of this run are historical.
+
 Status: completed on 12 November 2026 after full fresh source pass 11 found no
 new confirmed defect or necessary improvement; independent final evidence gate
 accepted 749 current logic files / 150,063 lines plus 2 separately validated payloads.
@@ -142,6 +146,10 @@ product defect; a passing fixture is not proof of the real interaction.
     compulsory. A future author using AI should be able to follow the guide
     from implementation through verification without the maintainer supplying
     missing integration requirements by trial and error.
+12. Player documentation: [audit the guide and every rulebook](AUDIT_PLAN_2026_11_30.md#audit-the-player-guide-and-every-rulebook)
+    in every supported language, including unchanged text. Check that players
+    can find, understand and follow the instructions in the actual interface.
+    Track this separately from contributor guidance and automated checks.
 
 ## Repair, measurement and verification
 

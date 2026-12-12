@@ -176,6 +176,7 @@ module DuckRaceAdversarial
       racer[:hand].each do |card|
         type = Cards::BY_ID.fetch(card.type)
         next if racer[:feathers] < type.cost
+        next if type.id == 'super_challenge' && state[:racers].values.none? { |peer| !peer.equal?(racer) && peer[:frozen_turns].zero? }
         next if type.target == :square && state[:traps].key?(Board.square(racer[:progress]))
         targets = [:self, :square].include?(type.target) ? [seat] : state[:racers].keys
         targets.each do |target|

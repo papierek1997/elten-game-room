@@ -14,8 +14,9 @@ module GameRoomDarts
     def _(text); GameRoomContent.utf8(super(text)); end
 
     def initialize(values, program:, tick: nil, withdraw: nil, confirm_publish: nil, confirm_withdraw: nil, notify: nil,
-      clock: -> { Process.clock_gettime(Process::CLOCK_MONOTONIC) }, unavailable: -> { nil })
+      clock: -> { Process.clock_gettime(Process::CLOCK_MONOTONIC) }, unavailable: -> { nil }, valid: -> { true })
       @values, @program = Preferences.normalize(values), program
+      @valid = valid
       @tick, @clock = tick, clock
       @withdraw = withdraw
       @unavailable = unavailable
@@ -45,11 +46,12 @@ module GameRoomDarts
       fields = [public_rankings, private_history, locator, preview, mouse_input]
       fields << withdraw if withdraw
       form = GameRoomUI::Form.new(fields + [save, cancel], program: @program, quiet: true)
+      form.close_unless(&@valid)
       form.accept_button, form.cancel_button = save, cancel
       accepted = false
       preview.on(:press) { play_preview(Preferences::LOCATOR_ASSETS.fetch(choices.fetch(locator.index.to_i))) }
       withdraw&.on(:press) do
-        next unless @confirm_withdraw.call
+        next unless @valid.call && @confirm_withdraw.call && @valid.call
         if @withdraw.call
           @notify.call(_('Removal of your public Darts results has been queued.'))
         else
@@ -61,7 +63,7 @@ module GameRoomDarts
       timer = GameRoomRealtime::Timer.new(clock: @clock, &@tick) if @tick
       form.add_timer(timer) if timer
       form.wait
-      return unless accepted
+      return unless accepted && @valid.call
       # Only the fields the player can edit belong to this dialog. The ranking
       # worker can confirm a new difficulty while the form is open.
       values = {'locator_sound' => choices.fetch(locator.index.to_i),
@@ -69,7 +71,7 @@ module GameRoomDarts
         'private_records_in_history' => private_history.checked == true,
         'mouse_input' => mouse_input.checked == true}
       publish_saved = !@values['public_rankings'] && values['public_rankings'] && @confirm_publish.call
-      Outcome.new(values: values, publish_saved: publish_saved)
+      Outcome.new(values: values, publish_saved: publish_saved) if @valid.call
     ensure
       close_preview
       timer&.stop

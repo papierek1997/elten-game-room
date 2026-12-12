@@ -1,7 +1,14 @@
 require 'json'
 require_relative '../support/host_source'
+require EltenTestHost.file('src/eltenlink/error.rb')
 require EltenTestHost.file('src/eltenlink/apps.rb')
 require_relative '../../lib/table_watch'
+require_relative '../../lib/game_room_login'
+
+module Session
+  def self.name; 'Bob'; end
+  class << self; attr_accessor :token; end
+end
 
 module TableWatchPaginationContract
   COLUMNS = GameRoomTableWatch::Preferences::COLUMNS
@@ -128,6 +135,45 @@ module TableWatchPaginationContract
       assert(client.writes.map { |method, path, _| [method, path] } == [['PATCH', "#{PATH}/6"], ['POST', "#{PATH}/bulk"]],
         'Save did not update only the canonical row and remove only its owned duplicate')
       assert(recipients(repository) == %w[ALICE Carol], 'Save did not invalidate the complete recipients snapshot')
+    end
+  end
+
+  # Use AppTable rather than stubbing its public methods: the SDK converts
+  # absent rows to [] and a single save can issue multiple writes.
+  [:valid, :read, :insert, :update, :delete, :absent, :expired].each do |phase|
+    check("login and query boundary #{phase}") do
+      source = Client.new(1000, [])
+      unless phase == :insert
+        102.times { |id| source.rows << source.row(id + 1, 'Bob', 'Bob', 'uno') }
+      end
+      calls = []
+      Session.token = phase == :expired ? '' : 'first'
+      login = GameRoomLogin.capture(self)
+      sdk = Object.new
+      sdk.define_singleton_method(:api_data) do |method, path, params, headers:|
+        raise 'Wrong login' unless headers == {'X-Elten-Name'=>'Bob', 'X-Elten-Token'=>'first'}
+        calls << (path.end_with?('/query') ? :read : path.end_with?('/bulk') ? :delete :
+          method == 'POST' ? :insert : :update)
+        next {} if phase == :absent && calls.length == 1
+        result = source.api_data(method, path, params)
+        Session.token = 'second' if calls.last == phase
+        result
+      end
+      caught = begin
+        preferences(GameRoomLogin::Client.new(sdk, self, login)).save('Bob', ['rummy'])
+        nil
+      rescue GameRoomLogin::Changed, EltenLink::Error => error
+        error
+      end
+      if phase == :valid
+        assert(!caught && calls == %i[read read update delete delete] && source.rows.size == 1, 'Normal save failed')
+      elsif phase == :absent
+        assert(caught.is_a?(EltenLink::Error) && calls == [:read], 'Missing page incorrectly allowed registration')
+      else
+        assert(caught.is_a?(GameRoomLogin::Changed), 'Login change ignored')
+        assert(phase == :expired ? calls.empty? : (calls.last == phase && calls.count(phase) == 1),
+          'Sent another request after a login change')
+      end
     end
   end
 

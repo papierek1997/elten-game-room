@@ -149,7 +149,7 @@ module GameRoomGames
     end
 
     def participant_status(replay, participant, connected: true)
-      return _("out") if eliminated_from_game?(replay, participant)
+      return super { _("out") } if eliminated_from_game?(replay, participant)
 
       super
     end

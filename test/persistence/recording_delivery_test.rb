@@ -4,6 +4,16 @@ require_relative '../../lib/recordings/delivery'
 include RecordingTest
 R=GameRoomRecordings
 
+module EltenLink
+  class Error < StandardError
+    attr_reader :code,:response
+    def initialize(code,response)
+      @code,@response=code,response
+      super(code)
+    end
+  end
+end
+
 class RecordingMailbox
   Message=Struct.new(:id,:sender,:receiver,:subject,:text,:attachments,:attachments_names,:date,:owner,keyword_init:true)
   Page=Struct.new(:messages,:more,keyword_init:true)
@@ -104,6 +114,19 @@ Dir.mktmpdir('pg-recording-messages-') do |temporary|
   assert(mailbox.sent==sent_before+1,'Failure before message POST incorrectly prevented retry')
 
   large=alice.save_text(['x'*(R::Delivery::MAX_ATTACHMENT+100)],game_name:'Long match',players:%w[Alice Bob])
+  # Windows users can add an uppercase extension manually. ZIP entries
+  # must still use the canonical name verified by the receiving client.
+  File.rename(File.join(alice.root,large),File.join(alice.root,'LARGE.TXT'))
+  large='LARGE.TXT'
+  failures=%w[messages.receiver_not_found rate_limits.exceeded]
+  client.define_singleton_method(:api_data) do |*args,**|
+    if (failure=failures.shift)
+      raise EltenLink::Error.new(failure,{'success'=>false,'error'=>{'code'=>failure}})
+    end
+    true
+  end
+  2.times { refuses(EltenLink::Error) { delivery.send_file(large,recipient:'Bob') } }
+  assert(mailbox.sent==sent_before+1,'Rejected messages must never reach the mailbox')
   delivery.send_file(large,recipient:'Bob')
   assert(mailbox.files.values.last[:name].end_with?('.txt.zip'),'Large compressible history was not packaged')
   account='Bob'
@@ -151,5 +174,19 @@ Dir.mktmpdir('pg-recording-messages-') do |temporary|
   assert(delivery.send_file(delayed,recipient:'Carol') == {sent:true,removed:false})
   assert(delivery.send_file(delayed,recipient:'Carol') == {sent:true,removed:true})
   assert(mailbox.sent == before+1 && mailbox.rows.count { |row| row.owner=='Carol' }==1, 'Rechecking a delayed or uncertain cleanup sent a second copy')
+
+  %w[timeout api_error messages.receiver_not_found].each do |code|
+    attempts=0
+    client.define_singleton_method(:api_data) do |*args,**|
+      attempts+=1
+      raise EltenLink::Error.new(code,nil)
+    end
+    other=alice.save_text([code],game_name:'Unknown',players:%w[Alice Carol])
+    refuses(EltenLink::Error) {delivery.send_file(other,recipient:'Carol')}
+    refuses(R::UserMessage) {delivery.send_file(other,recipient:'Carol')}
+    assert(attempts==1,'A failed POST without a definite rejection was repeated')
+  end
+  mailbox.define_singleton_method(:search_messages) { |*| self.class::Page.new(messages:[],more:true) }
+  refuses(R::UserMessage) {delivery.incoming}
 end
 puts 'PASS recording messages: native-shaped attachments, exact sender cleanup, preview/import separation, optional recipient deletion, deduplication, lost acknowledgements and bounded compressed sharing'

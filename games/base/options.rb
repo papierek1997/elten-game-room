@@ -4,6 +4,27 @@ require_relative '../../lib/game_option_values'
 module GameRoomGames
   using GameRoomLocalization::Translations
   class Base
+    # Opt in per game. Rule fixes that change replay must not silently
+    # reinterpret older hands, saved histories or fixed tournament settings.
+    # These are recorded flags, not additional switches in the table editor.
+    module RecordedRules
+      def normalize_options(values)
+        result = super
+        if values.is_a?(Hash)
+          self.class::RECORDED_RULES.each do |key|
+            result[key] = true if values.fetch(key, values[key.to_sym]) == true
+          end
+        end
+        result
+      end
+
+      def new_game_options(values)
+        result = super
+        self.class::RECORDED_RULES.each { |key| result[key] = true }
+        result
+      end
+    end
+
     module Options
       public
 
@@ -117,7 +138,25 @@ module GameRoomGames
       # A default profile may hide a remembered control. Keep its saved
       # value until shown unless the game migrates the preference itself.
       def remembered_table_creation_options(values)
-        table_creation_options(values).merge(values)
+        preferences = {}
+        effective_option_definitions.each do |definition|
+          key = definition.key.to_s
+          next unless values.key?(key)
+          value = values[key]
+          # A retired ID is still an intentional selection. The editor shows
+          # it as unavailable and requires the player to clear it explicitly.
+          if definition.kind.to_s == "multiple_values" && value.is_a?(Array) && value.all?(String)
+            preferences[key] = value
+            next
+          end
+          if definition.kind.to_s == "multiple_choice" && value.is_a?(Array)
+            choices = definition.choices.map { |choice| choice.value.to_s }
+            next unless value.all? { |choice| choices.include?(choice.to_s) }
+            value = normalize_option_value(definition, value)
+          end
+          preferences[key] = value if GameRoomOptionValues.valid?(definition, value)
+        end
+        table_creation_options(preferences).merge(preferences)
       end
 
       def content_language_option_key

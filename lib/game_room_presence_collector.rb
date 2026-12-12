@@ -19,8 +19,8 @@ module GameRoomPresence
       result = storage.update_json("room-presence-client.json", default: {"version" => 1, "accounts" => {}}) do |data|
         raise GameRoomAnalyticsJob::Cancelled, "Room presence context ended" unless valid.call
         raise InvalidClientState, "Invalid room presence client state" unless data.is_a?(Hash) && data["version"] == 1 && data["accounts"].is_a?(Hash)
-        data["accounts"][name] ||= SecureRandom.hex(32)
-        key = data["accounts"][name]
+        accounts = data["accounts"]
+        key = accounts.fetch(name) { accounts[name] = SecureRandom.hex(32) }
         raise InvalidClientState, "Invalid room presence reporter key" unless key.is_a?(String) && /\A[0-9a-f]{64}\z/.match?(key)
         raise GameRoomAnalyticsJob::Cancelled, "Room presence context ended" unless valid.call
       end

@@ -41,6 +41,14 @@ players = %w[Alice Bob Carol]
   assert(finished.finished? && finished.accepted_events == events, 'Shared-win match did not finish')
   assert(game.score_sheet_winners(finished) == %w[Alice Bob], 'Lower scorer incorrectly shares the win')
   assert(game.result_text(finished) == 'Winners: Alice, Bob', 'Partial tie hides its actual winners')
+  original = finished.history.dup
+  ['Observer', 'Alice', 'Carol'].each do |viewer|
+    displayed = game.history_entries_for_display(finished, viewer)
+    assert(displayed.last.kind == :result && displayed.count { |h| h.text == 'Winners: Alice, Bob' } == 1,
+      "#{game.id}: history lacks a single final result")
+    assert(displayed.last.event_id == events.last['id'], 'Result detached from final event')
+  end
+  assert(finished.history == original, 'Displaying results mutated the canonical replay')
   if game.id == 'yahtzee'
     assert(finished.history.select { |line| line.kind == :result }.map(&:text) == ['Winners: Alice, Bob'],
       'Saved history must name both winners exactly once')

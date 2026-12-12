@@ -26,8 +26,8 @@
           "pl": ""
         },
         {
-          "en": "Use the arrow keys to correct the cursor, then press Space again to throw. The release sound is followed by the dart striking the target and a separate cue whose pitch represents the points scored. The next dart waits for another press of Space, so its aiming sound does not begin while the previous result is still being announced.",
-          "pl": ""
+          "en": "Use the arrow keys to correct the cursor, then press Space again to throw. The release sound is followed by the dart striking the target and a separate cue whose pitch represents the points scored. Press Space when you are ready to aim the next dart. To hear the whole score first, wait for the announcement to finish.",
+          "pl": "Naprowadzaj celownik strzałkami, a po sygnale ponownie naciśnij spację, żeby rzucić. Po dźwięku wypuszczenia lotki usłyszysz jej uderzenie w tarczę, a potem osobny sygnał, którego wysokość odpowiada zdobytym punktom. Gdy chcesz celować następną lotką, naciśnij spację. Jeśli chcesz usłyszeć cały wynik, poczekaj do końca komunikatu."
         }
       ]
     },

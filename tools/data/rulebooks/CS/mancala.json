@@ -121,7 +121,7 @@
           "cs": "Vyber vlastní jamku šipkami a potvrď Enterem jako v Oware. Přeskakují se obě zásobárny i jamka, z níž se právě rozsévá."
         },
         {
-          "cs": "Pokud poslední kamínek dopadne do jamky, která už byla obsazená, vezme se celý její obsah a rozsévání pokračuje. Platí to i na soupeřově straně. Tah se zastaví teprve posledním kamínkem v původně prázdné jamce."
+          "cs": "Pokud poslední kamínek dopadne do jamky, která už byla obsazená, vezme se celý její obsah a rozsévání pokračuje. Platí to i na soupeřově straně. Rozsévání obvykle končí v prázdné jamce. Pokud by kamínky obíhaly donekonečna, po 201. rozsetí přichází na řadu soupeř."
         },
         {
           "cs": "Jestliže tím skončíš ve své původně prázdné jamce a naproti jsou soupeřovy kamínky, získáš je i s posledním vlastním kamínkem do zásobárny. Prázdná protější jamka ani konec na soupeřově straně nic nepřinesou."

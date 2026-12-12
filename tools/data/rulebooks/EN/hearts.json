@@ -5,38 +5,66 @@
       "id": "play",
       "paragraphs": [
         {
-          "en": "Everyone chooses their three cards at the same time. You do not have to wait for another player to finish."
+          "en": "In Hearts, the player with the fewest penalty points wins. Avoid taking hearts and the queen of spades. Each heart is worth 1 penalty point and the queen of spades is worth 13. No other cards carry a penalty."
         },
         {
-          "en": "Four people play individually with a 52-card deck. Everyone receives thirteen cards. Avoid winning hearts and the queen of spades: every heart is one penalty point and that queen is thirteen. Other cards score nothing. Aces are highest, then kings, queens and so on down to twos. There are no trumps."
-        },
-        {
-          "en": "Before the first deal, pass three cards to the left. In the next deals, pass right, then across, then keep all cards. This four-deal cycle repeats. Press Enter on each card you want to pass. Once the pass is confirmed, that card disappears from your hand. When everyone has passed three, the exchange is completed and you hear the cards you received. The player holding the two of clubs leads it to the first trick."
-        },
-        {
-          "en": "Take turns playing one card and follow the suit led if possible. Without that suit, discard any card, except that on the first trick you must avoid penalty cards if you have a safe card. The highest card of the suit led wins the trick and leads next. You may lead hearts only after someone has discarded a heart, unless your hand contains only hearts."
+          "en": "Four players play for themselves. Each gets 13 cards from a standard deck of 52. Aces rank high, twos low. There are no trumps."
         }
       ],
       "title": {
-        "en": "Playing Hearts"
+        "en": "Aim of the game"
+      }
+    },
+    {
+      "id": "passing",
+      "paragraphs": [
+        {
+          "en": "Pass three cards to the left on the first deal, to the right on the second and across the table on the third. Keep all your cards on the fourth deal. Then repeat this cycle."
+        },
+        {
+          "en": "Everyone chooses cards at the same time. Use the arrow keys to select a card and press Enter to pass it. It disappears from your hand. Press V to check how many cards you have passed. Once everyone has passed three cards, you hear which cards you received."
+        }
+      ],
+      "title": {
+        "en": "Passing cards"
+      }
+    },
+    {
+      "id": "tricks",
+      "paragraphs": [
+        {
+          "en": "Whoever holds the two of clubs must lead it. Each of the other players then plays one card in turn. These four cards make up a trick. Use the arrow keys to choose a card and press Enter to play it."
+        },
+        {
+          "en": "Follow the suit of the first card if you can. Otherwise, you may discard any card. On the first trick, you may discard a heart or the queen of spades only if you have nothing but penalty cards."
+        },
+        {
+          "en": "The highest card of the suit led wins the trick. The winner leads the next trick. You may lead a heart only after someone has discarded a heart on a different suit, unless you have nothing but hearts left."
+        }
+      ],
+      "title": {
+        "en": "Playing a trick"
       }
     },
     {
       "id": "scoring",
       "paragraphs": [
         {
-          "en": "After all thirteen tricks, add the penalties to each player’s total. If one player takes all thirteen hearts and the queen of spades, that player scores zero and every opponent scores 26 instead. The score limit is 100 by default and can be changed in the table settings before play. Once anyone reaches that limit, the player with the lowest total wins. If the lowest total is tied, play another deal."
+          "en": "After 13 tricks, the penalty points from your tricks are added to your score. If you take all 13 hearts and the queen of spades, you score 0 and each opponent scores 26 instead."
+        },
+        {
+          "en": "The game ends when someone reaches or exceeds the penalty limit. The default is 100 points, but the host can change it when creating the table. If two or more players tie for the lowest score, play another deal. Repeat until there is a single winner."
         }
       ],
       "title": {
-        "en": "Scoring and the winner"
+        "en": "Scoring and winning"
       }
     },
     {
       "id": "controls",
       "paragraphs": [
         {
-          "en": "Ctrl+L: read the cards from the last trick and who took it."
+          "en": "Ctrl+L: hear which cards were played in the last trick and who won it."
         },
         {
           "en": "Ctrl+P: switch between card names alone and full play announcements."

@@ -6,6 +6,11 @@ def _(text); text; end
 require_relative '../../../games/darts'
 require_relative '../../../lib/darts/client'
 
+module Session
+  def self.name; 'Alice'; end
+  def self.token; 'darts-cursor-visit'; end
+end
+
 def assert(value, message)
   raise message unless value
 end
@@ -269,7 +274,7 @@ assert(alice_ranking_client.local_history_entries.empty?,
   'private records appeared in table history without the player opting in')
 ranking_program = alice_ranking_client.instance_variable_get(:@program)
 ranking_program.define_singleton_method(:darts_preferences) do
-  {'private_records_in_history'=>true, 'mouse_input'=>true}
+  {'private_records_in_history'=>true, 'sharing_account'=>'alice', 'mouse_input'=>true}
 end
 ranking_program.singleton_class.send(:private, :darts_preferences)
 assert(alice_ranking_client.local_history_entries.one? { |text| text.include?('271 points') },

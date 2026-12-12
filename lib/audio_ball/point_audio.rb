@@ -41,9 +41,13 @@ module GameRoomAudioBall
     end
 
     def announce(text)
+      queue_announcement(text)
+      tick
+    end
+
+    def queue_announcement(text)
       at = [@clock.call, @score_queue.last ? @score_queue.last[0] : 0].max
       @score_queue << [at, {speech: text}]
-      tick
     end
 
     def presentation_enabled?

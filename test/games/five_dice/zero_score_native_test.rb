@@ -60,4 +60,29 @@ early = game.replay(session, events.first(1), repository)
 grid = game.send(:score_grid, early.state, 'Alice', writable: true)
 assert(grid.row_actions.none? { |action| action['category'].start_with?('cross:') }, 'Zero was offered before the third roll')
 assert(grid.row_actions.count { |action| action['category'] == '5' } == 1, 'Early fives are absent or duplicated')
+# With Chance used, this first roll cannot fill any remaining row.
+session = {'options'=>JSON.generate(game.default_options.merge('columns'=>1))}
+events = []
+players.each do |actor|
+  events << cht_event(events.size+1, actor, 'roll', '1,2,3,5,6')
+  events << cht_event(events.size+1, actor, 'score', 'chance')
+end
+events << cht_event(5, 'Alice', 'roll', '1,2,3,5,6')
+blocked = game.replay(session, events, repository)
+assert(blocked.accepted_events == events, 'Invalid no-score fixture')
+surface = GameSurfaces.build(game.surface_spec(blocked, 'Alice'))
+hint = 'No scoring combination. Select dice to reroll.'
+assert(surface.fields.first.options == [hint], 'Offered a score despite no valid row')
+actions = []
+surface.on_action { |action| actions << action.to_h }
+form = driver.form(surface)
+SpeechOutput.reset
+driver.frame(form, driver.tap(0x0d))
+assert(actions.empty? && SpeechOutput.calls.map(&:first).include?(hint), 'Enter must explain why there is no score')
+b = game.custom_game_shortcuts(blocked, 'Alice').find { |item| item.key == 'b' }
+assert(b.kind == :announcement && b.message == hint, 'B opened a noninteractive score sheet')
+surface.handle_command('select_die', 'value'=>6)
+driver.frame(form)
+driver.frame(form, driver.tap(0x0d))
+assert(actions.one? && actions.first['action'] == 'roll' && actions.first['die_ids'] == 'd4', 'No reroll after hint')
 puts 'PASS General zero entries: one native row per category, normal points or zero, actual Enter/replay, numeric stored view and no premature zero'

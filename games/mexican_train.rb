@@ -193,7 +193,7 @@ module GameRoomGames
     end
     def public_table(state); { station: state[:station], trains: state[:trains], pending: state[:pending], series: state[:series] }; end
     def required_text(state)
-      return "" if state[:pending].empty? || state[:series]
+      return "" if state[:phase] != :playing || state[:pending].empty? || state[:series]
       key = state[:pending].last
       _("Cover %{double} on %{train}.") % { double: "#{state[:trains][key][:end]}–#{state[:trains][key][:end]}", train: train_name(state, key) }
     end

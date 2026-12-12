@@ -218,6 +218,9 @@ module GameRoomAudioBall
           wrong_turn_press
           commands=[]
         end
+        # A sample taken in flight belongs to the defence. The same
+        # prepare/direction pair cannot also attack after step() catches it.
+        commands = [] if flight || input_flight
         advance_engine(elapsed)
         commands.each do |command|
           next unless allowed_input && rally_state.engine.phase != :flying
@@ -266,6 +269,8 @@ module GameRoomAudioBall
       detach_view
       @channel&.close
       @audio.close
+    ensure
+      close_recording
     end
 
     private

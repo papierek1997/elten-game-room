@@ -9,7 +9,7 @@ module GameRoomSportsRankings
 
     def initialize(program:, user:, storage: program, store: nil, queue: nil, **options)
       store ||= Store.new(app_uuid: program.respond_to?(:server_app_uuid) ? program.server_app_uuid : program.class.server_app_uuid,
-        user: user, current_user: options.fetch(:current_user, -> { Session.name }))
+        user: user, login: options[:login], current_user: method(:active_store_user))
       queue ||= GameRoomStatistics::Queue.new(storage: storage, user: user, path: PATH,
         before_write: -> { check_context!(@flush_token) })
       super(program: program, user: user, storage: storage, store: store, queue: queue, **options)

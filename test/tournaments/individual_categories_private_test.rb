@@ -17,6 +17,7 @@ with_fixture(game: 'categories', names: %w[Alpha Beta]) do |fixture|
   move.call('Alpha', 'categories-alpha', {'kind' => 'answer_sheet', 'action' => 'submit', 'answers' => {}})
   move.call('Beta', 'categories-close')
   first = move.call('Alpha', 'categories-alpha-reveal')
+  assert_equal('1', first[:effect]['record']['packet']['data']['prompt_key'])
   assert(first[:effect]['record']['packet']['data']['events'].size > 1, 'Answer sheet opens as one multi-event action')
   path = File.join(fixture.directory, 'k02', 'individual-v1', 'execution-v1', 'state.json')
   bytes = File.binread(path)

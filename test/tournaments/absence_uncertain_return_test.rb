@@ -55,7 +55,7 @@ P = TournamentPresenceNative
   end
 end
 
-[:before, :after].each do |correction_failure|
+[:before, :after].product([false, true]).each do |correction_failure, left_again|
   TournamentForfeitNative.with_fixture do |f|
     f.start
     h, clock = f.h, [0.0]
@@ -76,10 +76,26 @@ end
     pending = store.instance_variable_get(:@rooms).fetch(h.table['__id']).pending_move
     assert(pending && pending.resolution && pending.resolution.uncertain)
     correction_id = pending.resolution.message_id
+    h.as('Bob') { h.view('Bob').leave } if left_again
     h.broker.deliver(duplicate: true)
     clock[0] += 31
     step(h, runner)
     assert(h.transports['Alice'].pending_move_error(h.table['__id']).nil?)
+    if left_again
+      # The first correction may have reached the server before Bob left,
+      # but it must never be resubmitted once Bob is absent again.
+      receipts = h.core.entries.count { |entry| entry['message_id'] == correction_id }
+      assert_equal(correction_failure == :after ? 1 : 0, receipts, 'Retried stale unfreeze after a second departure')
+      step(h, runner)
+      assert(P.snapshot(h).session['__frozen'])
+      assert_equal(['Bob'], P.presence(h)['absent'])
+      assert(h.join('Bob'))
+      h.broker.deliver
+      step(h, runner)
+      assert(!P.snapshot(h).session['__frozen'])
+      assert_equal(:ok, submit(h, runner).first)
+      next
+    end
     assert(!P.snapshot(h).session['__frozen'])
     assert_equal(correction_id, pending.resolution.message_id, 'Correction retry changed its identity')
     assert_equal(1, h.core.entries.count { |entry| entry['message_id'] == correction_id }, 'Correction was written twice')

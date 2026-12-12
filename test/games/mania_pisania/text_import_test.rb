@@ -19,11 +19,13 @@ end
 store = {}
 writes = []
 app = EltenGameRoom.allocate
-app.define_singleton_method(:read_json) { |path, default:| store.fetch(path, default) }
-app.define_singleton_method(:write_json) do |path,value|
+app.define_singleton_method(:read_json) { |path, default:| Marshal.load(Marshal.dump(store.fetch(path, default))) }
+app.define_singleton_method(:update_json) do |path, default:, &block|
+  value = read_json(path, default:default)
+  block.call(value)
   store[path] = Marshal.load(Marshal.dump(value))
   writes << path
-  true
+  value
 end
 library = GameRoomTyping::TextLibrary.new(app)
 max = GameRoomTyping::TextLibrary::MAX_BYTES

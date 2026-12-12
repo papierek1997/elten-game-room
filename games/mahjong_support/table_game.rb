@@ -208,7 +208,9 @@ module GameRoomGames
       round = replay.state[:round]
       if replay.state[:match]
         scores = replay.state[:match].scores.dup
-        if replay.state[:phase] == :playing && round&.riichi_state
+        # A private draw may take several events. The deposit remains paid
+        # until the completed hand's ledger is incorporated into the match.
+        if round&.riichi_state && !round.finished?
           scores.each_index { |seat| scores[seat] += round.riichi_state.points[seat] - round.riichi_state.starting_points[seat] }
         end
         return replay.players.each_with_index.to_h { |player, seat| [player, scores[seat]] }

@@ -61,6 +61,150 @@ class SavedGameConsumptionScenario
   end
 end
 
+# A raw stack receipt is not a validated game; a lost receipt can still
+# describe a published start. Account for both directions of the race.
+%i[after before throttled displaced handed_over].each do |edge|
+  fixture = SavedGameConsumptionScenario.new
+  begin
+    fixture.join_bob
+    app, table = fixture.app, fixture.table
+    core = fixture.broker.cores.fetch(table.fetch('__live_session_id'))
+    host = core.views.find { |view| view.user == 'Alice' }
+    guest = fixture.instance_variable_get(:@bob)
+    transfer = lambda do
+      host.transfer_ownership(core.participants.fetch('bob'))
+      guest.room_snapshot(table, force: true)
+    end
+    original = host.method(:stack_push)
+    fixture.broker.automatic_delivery = false if %i[after before].include?(edge)
+    attempts = 0
+    reads = nil
+    host.define_singleton_method(:stack_push) do |packet, **args|
+      next original.call(packet, **args) unless packet['kind'] == 'game_started'
+      attempts += 1
+      if edge == :throttled
+        reads = self.calls[:read]
+        throttle = EltenAPI::LiveSessions::Error.new('rate limit')
+        throttle.define_singleton_method(:retry_after) { 95 }
+        raise throttle
+      end
+      transfer.call if edge == :displaced
+      self.fail_next_push = edge if %i[after before].include?(edge)
+      original.call(packet, **args).tap { transfer.call if edge == :handed_over }
+    end
+    result = fixture.resume
+    assert(reads && reads == host.calls[:read], 'Ignored backoff during recovery') if edge == :throttled
+    published = app.games.session_for_table(table, force: true)
+    accepted = %i[after handed_over].include?(edge)
+    assert(attempts == 1 && !!published == accepted, "#{edge}: wrong ledger or retried start")
+    assert(!!result == accepted && fixture.saves.list.empty? == accepted,
+      "#{edge}: private save consumption did not match the confirmed activation")
+    assert(!accepted || fixture.replay.accepted_events.size == 6, 'Missing moves after confirmation')
+  ensure
+    fixture.close
+  end
+end
+
+# A roster validated by the UI can change before the task, or between two
+# acknowledged archive chunks. Never publish or consume a save in that gap.
+[:delayed_observer, :archive, :before_start, :owner].each do |when_changed|
+  fixture = SavedGameConsumptionScenario.new
+  begin
+    fixture.join_bob
+    app, table = fixture.app, fixture.table
+    stale = app.room_state(table)
+    core = fixture.broker.cores.fetch(table.fetch('__live_session_id'))
+    host = core.views.find { |view| view.user == 'Alice' }
+    guest = core.views.find { |view| view.user == 'Bob' }
+    original = host.method(:stack_push)
+    changed = false
+    observer = fixture.instance_variable_get(:@bob)
+    fixture.broker.automatic_delivery = false if when_changed == :delayed_observer
+    host.define_singleton_method(:stack_push) do |packet, **args|
+      result = original.call(packet, **args)
+      if !changed && packet['kind'] == 'game_archive'
+        changed = true
+        case when_changed
+        when :owner then host.transfer_ownership(core.participants.fetch('bob'))
+        when :delayed_observer then observer.set_observer(table, true, actor: 'Bob')
+        else guest.leave
+        end
+      end
+      result
+    end
+    guest.leave if when_changed == :before_start
+    resumed = app.send(:resume_saved_game_at_table, table, stale)
+    assert(changed || when_changed == :before_start, 'Did not reach the import boundary')
+    assert(!resumed && core.entries.none? { |e| e.dig('packet', 'kind') == 'game_started' },
+      "Restore published after a roster change: #{when_changed}")
+    assert(fixture.saves.fetch(fixture.saved['id']) == fixture.saved, 'Failed import consumed the saved game')
+    expected = when_changed == :owner ? 'Only the table master may start a game.' : 'Waiting for these players: Bob.'
+    assert(app.notices.last == expected, "Wrong roster error: #{app.notices.last}")
+    unless when_changed == :owner
+      fixture.broker.automatic_delivery = true
+      when_changed == :delayed_observer ? observer.set_observer(table, false, actor: 'Bob') : fixture.join_bob
+      assert(fixture.resume && fixture.saves.list.empty?, 'Return did not allow a clean retry')
+      assert(fixture.replay.accepted_events.size == 6, 'Retry lost or duplicated game actions')
+    end
+  ensure
+    fixture.close
+  end
+end
+
+# Older files could mark a human slot as bot-controlled. Only actual named
+# bots survive the modern projection. Never start or consume it without Bob.
+legacy = SavedGameConsumptionScenario.new
+begin
+  app, store = legacy.app, legacy.saves
+  row = legacy.saved.merge('controllers'=>{'Bob'=>'bot'})
+  row['checksum'] = store.send(:checksum,row)
+  store.define_singleton_method(:fetch) { |id| row if id == row['id'] }
+  app.define_singleton_method(:saved_games) { store }
+  legacy.close
+  invited = []
+  app.define_singleton_method(:deliver_table_invitation) { |_, person, **| invited << person; true }
+  table = app.send(:create_saved_game_table,row)
+  legacy.instance_variable_set(:@table,table)
+  resumed = legacy.resume
+  assert(!resumed && invited == ['Bob'] && store.list.any?, 'A stored controller bypassed the absent player and consumed the save')
+  data = store.restored_data(row,game:legacy.game,table_id:table['__id'])
+  rejected = false
+  begin
+    app.games.restore_session(table:table,game:legacy.game.id,players:data[:players],options:row['options'],
+      restore:data.merge(controllers:row['controllers']))
+  rescue ArgumentError => error
+    rejected = error.message.include?('roles changed')
+  end
+  assert(rejected, 'The native start admitted a missing human')
+  legacy.join_bob
+  assert(legacy.resume && store.list.empty?, 'Cannot resume with the original human present')
+ensure
+  legacy.close
+end
+
+race = SavedGameConsumptionScenario.new
+begin
+  race.join_bob
+  stale = race.app.room_state(race.table)
+  race.app.games.start_session(table: race.table, game: race.game.id, players: %w[Alice Bob],
+    options: race.table['game_options'])
+  started = race.app.send(:resume_saved_game_at_table, race.table, stale)
+  assert(race.saves.fetch(race.saved['id']) == race.saved, 'A different game consumed the unused save')
+  assert(!started, 'An unrelated session was reported as restored')
+ensure
+  race.close
+end
+
+small = SavedGameConsumptionScenario.new
+begin
+  small.join_bob
+  small.broker.cores.fetch(small.table['__live_session_id']).stack_entries = 8
+  assert(!small.resume && small.saves.fetch(small.saved['id']) == small.saved, 'Failed import used up the save')
+  assert(small.app.notices.last.to_s.include?('too large for this table'), 'Small stack reported as bad archive')
+ensure
+  small.close
+end
+
 scenario = SavedGameConsumptionScenario.new
 app, saves = scenario.app, scenario.saves
 assert(scenario.resume.nil? && saves.fetch(scenario.saved["id"]), "missing player consumed the save")

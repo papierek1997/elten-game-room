@@ -80,6 +80,7 @@ class DuckClientPromptNativeTest
     end
     scenario('RPS native arrows, submitted choice and verified final result') { rps_navigation }
     scenario('Dice duel native roll and verified final result') { dice_result }
+    scenario('Sound order, rebuild after a confirmed swap') { rebuild_after_swap }
     raise 'No native prompt scenarios matched DUCK_NATIVE_CASE' if @results.empty?
     puts JSON.pretty_generate({checks: @checks, scenarios: @results})
     $stdout.flush
@@ -550,6 +551,43 @@ class DuckClientPromptNativeTest
     spoken = SpeechOutput.calls.map(&:dup)
     3.times { render }
     assert_equal(spoken, SpeechOutput.calls, "#{kind}: unchanged answer refresh repeated speech")
+  end
+
+  def rebuild_after_swap
+    setup_screen('sound_order', from: :playing)
+    400.times do
+      break unless @client.local_view[:preparing]
+      frame
+    end
+    (1..8).each { |digit| key(0x30 + digit) }
+    key(0x31, modifiers: [0x10])
+    key(0x32, modifiers: [0x10])
+    first = @client.context_data.fetch('duck_action')
+    assert_equal(9, first.dig('input', 'press_id'))
+    pending = GameSurfaces.build(@client.surface_spec(@h.replay, @viewer))
+    assert_equal(9, pending.state.fetch('press_id'), 'Rebuilt field reused the number of an in-flight swap')
+    @h.accept(first, actor: 'Alice', at: @h.now_ms + @program.now_ms)
+    copies = 0
+    @client.define_singleton_method(:copy) do |value|
+      copies += 1 if value.is_a?(Hash) && value.key?(:last_press) && value.key?(:model)
+      super(value)
+    end
+    render
+    assert_equal(nil, @client.context_data['duck_action'])
+    assert_equal(0, copies, 'An empty queue still copied the confirmed engine')
+    spec = @client.surface_spec(@h.replay, @viewer)
+    @surface = GameSurfaces.build(spec)
+    assert_equal(9, @surface.state.fetch('press_id'), 'Rebuilt field ignored the last acknowledged input')
+    @form = @driver.form(@surface)
+    $lastactivecontrols = [@form]
+    @client.attach_view(@form, @surface)
+    frame
+    key(0x33, modifiers: [0x10])
+    key(0x34, modifiers: [0x10])
+    assert_equal(10, @surface.state.fetch('press_id'), 'The new field missed the next pair of keypresses')
+    second = @client.context_data['duck_action']
+    assert_equal(10, second&.dig('input', 'press_id'), 'Rebuilt field lost the first new swap')
+    @h.accept(second, actor: 'Alice', at: @h.now_ms + @program.now_ms)
   end
 
   def autoplay_stimulus(kind)

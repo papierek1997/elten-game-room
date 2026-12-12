@@ -12,7 +12,7 @@ module GameRoomDartsRankings
       @highest_unlocked_difficulty = GameRoomDarts::Difficulty::BASE_HIGHEST
       @progression_synced = false
       store ||= Store.new(app_uuid: program.respond_to?(:server_app_uuid) ? program.server_app_uuid : program.class.server_app_uuid,
-        user: user, current_user: options.fetch(:current_user, -> { Session.name }),
+        user: user, login: options[:login], current_user: options.fetch(:current_user, -> { Session.name }),
         enabled: options.fetch(:enabled, -> { true }),
         feedback_requested: ->(key) { feedback_requested?(key) }, on_feedback: ->(value) { confirm_feedback(value) },
         on_progression: ->(value) { update_progression(value) })
@@ -26,8 +26,13 @@ module GameRoomDartsRankings
 
     def flush(token = nil, upload: true)
       result = super
-      if result && upload && !progression_synced? && @store.respond_to?(:highest_unlocked_difficulty)
-        update_progression(@store.highest_unlocked_difficulty(cancellation_token: token))
+      if result && upload && work_status != :more && !progression_synced? && @store.respond_to?(:highest_unlocked_difficulty)
+        level = @store.highest_unlocked_difficulty(cancellation_token: token)
+        if level == :busy
+          @work_status = :more
+        else
+          update_progression(level)
+        end
       end
       result
     rescue StandardError => error
@@ -43,6 +48,7 @@ module GameRoomDartsRankings
     end
 
     def observe(session:, replay:, viewer:, publish: false)
+      return false unless GameRoomParticipants.same?(viewer, @user)
       marked = false
       check_context!
       result = Result.from_replay(session: session, replay: replay, viewer: viewer)
@@ -68,23 +74,22 @@ module GameRoomDartsRankings
       values
     end
 
-    def publish_saved_records
-      enqueue_account_operation('darts_publish_saved')
+    def publish_saved_records(token = nil)
+      check_context!(token)
+      snapshot = @store.saved_records(cancellation_token:token)
+      check_context!(token)
+      enqueue({'kind'=>'darts_publish_saved', 'match'=>SecureRandom.hex(16), 'records_json'=>snapshot.freeze})
     rescue StandardError => error
       failed(error)
     end
 
     def withdraw_public_records
-      enqueue_account_operation('darts_withdraw')
+      enqueue({'kind'=>'darts_withdraw', 'match'=>SecureRandom.hex(16)})
     rescue StandardError => error
       failed(error)
     end
 
     private
-
-    def enqueue_account_operation(kind)
-      enqueue({'kind'=>kind, 'match'=>SecureRandom.hex(16)})
-    end
 
     def feedback_requested?(key)
       @feedback_lock.synchronize { @feedback_keys.key?(key) }

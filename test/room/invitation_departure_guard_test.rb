@@ -40,8 +40,8 @@ require_relative "../support/invitation_fresh_endpoint"
   # End the protected game normally; a new protected game starts during the
   # join request, after preflight. It must be rechecked under the runner lock.
   assert(alice.transport.abort_game(session), 'Could not release first private phase')
-  alice.define_singleton_method(:establish_invited_table_transport) do |row|
-    result = super(row)
+  alice.define_singleton_method(:establish_invited_table_transport) do |row, &admission|
+    result = super(row, &admission)
     session = repository.start_session(table: table, game: game.id, players: %w[Alice Carol],
       options: JSON.generate(game.default_options), expected_previous_session_id: session['__id'])
     initialize_game.call

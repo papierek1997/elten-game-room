@@ -84,6 +84,12 @@ module GameRoomGames
       8
     end
 
+    def session_history_capacity(options)
+      # 8 seats x 8 sheets x 16 categories x (3 rolls + a score) fills
+      # all 4096 entries even before the initial game event.
+      32_768 if normalize_options(options).fetch("matches", 1).to_i >= 8
+    end
+
     def supports_bots?
       true
     end
@@ -205,6 +211,16 @@ module GameRoomGames
       else
         [:invalid, nil]
       end
+    end
+
+    # Some score sheets finish on the last recorded row without a separate
+    # result event. Include that outcome in the history and its text export
+    # without changing the saved log or announcing it a second time.
+    def history_entries_for_display(replay, viewer, surface_state: {})
+      entries = super
+      return entries unless replay.finished? && entries.last && entries.last.kind != :result
+
+      entries + [finished_result_history(entries.last.event_id, score_sheet_winners(replay), replay.players)]
     end
 
     def surface_spec(replay, viewer)

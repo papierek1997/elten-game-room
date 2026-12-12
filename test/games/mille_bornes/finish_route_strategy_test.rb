@@ -20,6 +20,51 @@ test('finite deck prefers an available finish over an unreachable extra distance
   equal(before, Marshal.dump(state), 'No mutation while planning')
 end
 
+test('a discarded 25 is available only in a recycled deck') do
+  [false,true].each do |recycle|
+    fixture = Fixture.new(players:%w[Alice Bob], options:{'recycle_discard'=>recycle})
+    game, state = fixture.game, fixture.scenario
+    state[:tracks][0].merge!(miles:775, moving:true)
+    state[:tracks][1].merge!(miles:225, moving:true)
+    state[:spent] = (1..9).map { |i| "25:#{i}" } + (1..7).map { |i| "100:#{i}" } + %w[75:1 go:1 go:2]
+    state[:hands] = {'Alice'=>%w[200:1 100:8 75:2 50:1], 'Bob'=>%w[fuel:1 fuel:2 repairs:1 repairs:2]}
+    state[:discard] = ['25:10']
+    state[:draw_pile] = game.send(:deck_for, state[:options]) - state[:spent] - state[:discard] - state[:hands].values.flatten
+    view = fixture.snapshot(state)
+    equal(recycle, game.send(:bot_finish_possible?, view, state[:tracks].first, '200'), 'Discard availability')
+    next if recycle
+    action = game.bot_strategy.choose(actions:game.legal_actions(view,'Alice'), actor:'Alice',
+      game:game, replay:view, random_source:GameRoomRandom::SeededSource.new(31))
+    assert(%w[100:8 75:2 50:1].include?(action['card']) && action['action']=='play', 'Leave a route to 1000')
+  end
+end
+
+test('a permanently blocked right of way cannot keep a recycled round running') do
+  game = GameRoomGames::MilleBornes.new
+  cards = game.class::CARD_ORDER.to_h { |type| ["#{type}_cards", 0] }
+  rules = game.new_game_options(cards.merge('custom_deck'=>true, 'recycle_discard'=>true,
+    '100_cards'=>11, 'right_of_way_cards'=>1, 'accident_cards'=>1))
+  equal(nil, game.validation_error(rules, player_count:2), 'Legal 13-card deck')
+  fixture = Fixture.new(players:%w[Alice Bob], options:rules)
+  fixture.events << MilleBornesTest.event(1,'Alice','deal',"1|#{'1'.rjust(32,'0')}")
+  take = lambda do |actor, action, card=nil|
+    replay = fixture.replay
+    selection = game.legal_actions(replay, actor).find { |a| a['action']==action && a['card']==card }
+    assert(selection, "No #{action} #{card} for #{actor}")
+    fixture.act(actor, selection)
+  end
+  take.call('Alice','draw')
+  take.call('Alice','play','right_of_way:1')
+  take.call('Alice','discard','100:1')
+  take.call('Bob','draw')
+  before = take.call('Bob','play','accident:1')
+  assert(before.state[:reaction], 'Still allow a safety response')
+  updated = take.call('Alice','discard','100:2')
+  equal(:round_complete, updated.state[:phase], 'Permanently broken vehicle did not end the round')
+  fixture.session['options'] = JSON.generate(rules.reject { |key,_| key=='check_remaining_repairs' })
+  equal(:awaiting_draw, fixture.replay.state[:phase], 'Existing deals must replay as recorded')
+end
+
 test('all forward routes use validated public deck counts and ignore other hands') do
   setup = {'custom_deck'=>true, '25_cards'=>1, '50_cards'=>0, '75_cards'=>1, '100_cards'=>2, '200_cards'=>100}
   fixture = Fixture.new(options:setup)

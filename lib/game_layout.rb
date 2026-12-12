@@ -45,6 +45,7 @@ module GameRoomLayout
 
   module ShortcutFormBehavior
     attr_accessor :game_shortcut_fields
+    attr_writer :game_room_chat
 
     def game_shortcut_keys=(keys)
       @game_shortcut_keys = keys.to_a.map do |key|
@@ -57,6 +58,12 @@ module GameRoomLayout
         [key.to_s.sub(/\Akey_/, "").downcase, modifiers.to_a.map(&:to_sym).uniq.sort]
       end
       self.game_shortcut_keys = @game_shortcut_signatures.map(&:first)
+      # The host dispatches EditBox menu shortcuts before form handlers.
+      # Only the duration keys override translation in chat, never clipboard
+      # actions or read-only history. Rebinding also clears stale overrides.
+      if @game_room_chat.respond_to?(:game_shortcut_signatures=)
+        @game_room_chat.game_shortcut_signatures = @game_shortcut_signatures.select { |key, _| key == 't' }
+      end
     end
 
     def history_navigation_signatures=(signatures)
@@ -171,7 +178,6 @@ module GameRoomLayout
       chat_control: nil, phase: :active, own_table: false, final_status: nil
     )
       @surface_identity = previous_surface_identity
-      @history_items = []
       @user_items = []
       require_relative 'game_history_view'
       @history = GameRoomHistory::View.new
@@ -192,6 +198,7 @@ module GameRoomLayout
       @form.game_room_conference_refresh = -> { refresh_conference_controls }
       @preserved_hand_surface_state = nil
       @form.extend(ShortcutFormBehavior)
+      @form.game_room_chat = @chat
       binding_controls.each { |control| control.extend(Bindings) }
       update(
         view_spec: view_spec, surface_state: surface_state,
@@ -239,8 +246,7 @@ module GameRoomLayout
     end
 
     def update_history(items, header: @history.header, follow_tail: @history.following_tail?)
-      @history_items = items.to_a.map(&:to_s)
-      @history.replace_entries(@history_items, follow_tail: follow_tail)
+      @history.replace_entries(items, follow_tail: follow_tail)
       @history.header = GameRoomContent.utf8(header)
     end
 
@@ -263,14 +269,14 @@ module GameRoomLayout
       previous_hand = GameSurfaces.hand_surface?(@view_spec&.surface)
       if new_game || reset_surface
         @preserved_hand_surface_state = nil
-      elsif previous_hand && @surface != nil
+      elsif previous_hand && !hand_update && @surface != nil
         # A staged action may temporarily replace the hand with another
         # control, such as UNO's colour selector. Keep the hand cursor until
         # the hand returns instead of replacing it with the transient list's
         # position.
         @preserved_hand_surface_state = @surface.state
       end
-      state = surface_state || @surface&.state || {}
+      state = surface_state || (previous_hand && !hand_update && @preserved_hand_surface_state) || @surface&.state || {}
       if hand_update && !previous_hand && @preserved_hand_surface_state != nil
         state = @preserved_hand_surface_state
       end
@@ -280,13 +286,14 @@ module GameRoomLayout
           nil
         elsif hand_update || view_spec.surface.is_a?(GameSurfaces::WordBoardSpec) ||
             view_spec.surface.is_a?(GameSurfaces::TabooSpec) || view_spec.surface.is_a?(GameSurfaces::DuckChallengeSpec) ||
-            view_spec.surface.is_a?(GameSurfaces::TypingSpec)
+            view_spec.surface.is_a?(GameSurfaces::TypingSpec) ||
+            (view_spec.surface.is_a?(GameSurfaces::QuestionSpec) && view_spec.surface.select_default)
           GameSurfaces.reconcile(view_spec.surface, previous: previous, state: state)
         else
           GameSurfaces.build(view_spec.surface, state: state)
         end
       end
-      @preserved_hand_surface_state = @surface.state if hand_update && @surface != nil
+      @preserved_hand_surface_state = nil if hand_update
       @view_spec = view_spec
       @surface_identity = surface_identity_for(view_spec.surface)
       location = [:game, 0] if location[0] == :game && old_identity != @surface_identity
@@ -297,7 +304,7 @@ module GameRoomLayout
       follow_history_tail = !(phase_transition && location.first == :history) && @history.following_tail?
       update_history(history_items, header: text_or_default(view_spec.history_header, _("Game history")), follow_tail: follow_history_tail)
       @history.empty_label = text_or_default(view_spec.history_empty_label, _("No moves yet")) if @history.respond_to?(:empty_label=)
-      @history.entry_index = bounded_index(history_index, @history_items) if history_index != nil
+      @history.entry_index = bounded_index(history_index, @history.items) if history_index != nil
       @users.index = bounded_index(users_index, @user_items) if users_index != nil
       @phase = phase
       @restart_button.label = text_or_default(view_spec.restart_label, _("Restart game"))
@@ -457,7 +464,7 @@ module GameRoomLayout
       follows_tail = @history.following_tail?
       Snapshot.new(
         surface_state: @surface&.state || {},
-        history_index: follows_tail ? [@history_items.length - 1, 0].max : @history.entry_index,
+        history_index: follows_tail ? [@history.items.length - 1, 0].max : @history.entry_index,
         users_index: @users.index.to_i, form_index: @form.index.to_i,
         focus_location: location, surface_identity: @surface_identity,
         history_follows_tail: follows_tail, chat_text: @chat.text,

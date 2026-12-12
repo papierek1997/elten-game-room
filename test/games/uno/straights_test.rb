@@ -81,6 +81,20 @@ assert(state[:current_player] == "Bob" && state[:straight_direction] == -1 && st
 assert(uno_play(game, state, "R33", "Alice", 3).first, "The descending straight could not continue")
 assert(!uno_play(game, state, "R64", "Alice", 4).first, "The straight changed direction after it was established")
 
+state = uno_state(game, "interceptions" => true, "zero_seven" => true)
+state[:hands]["Alice"] = %w[R6a R7a B4a]
+assert(uno_play(game, state, "R6a", "Alice", 1).first, "Cannot start the red straight")
+view = uno_replay(state)
+seven = game.surface_spec(view, "Alice").zones.first.cards.find { |card| card.id == "R7a" }
+assert(seven.choices.map(&:id) == %w[p1 p2], "A legal straight seven lost the target selector")
+select_card = { "kind" => "card", "action" => "select", "card" => "R7a" }
+assert(game.action_for(select_card, view, "Alice").first == :illegal_card, "Missing target accepted as late interception")
+status, plan = game.action_for(select_card.merge("card" => seven.choices.last.value), view, "Alice")
+assert(status == :ok && plan.events.first.value == "R7a|p2|130", "Selected target lost before play")
+event = { "id" => 2, "actor" => "Alice", "action" => "play", "value" => plan.events.first.value }
+assert(game.send(:apply_play, state, event, "Alice", UnoStraightRepository.new(state[:players]), []), "Seven rejected")
+assert(state[:hands]["Carol"] == ["B4a"] && state[:current_player] == "Bob", "Wrong exchange or next player")
+
 bot_state = uno_state(game)
 bot_state[:players][0] = "bot:1:1"
 bot_state[:hands]["bot:1:1"] = bot_state[:hands].delete("Alice")
@@ -139,5 +153,11 @@ timer_state[:turn_deadline] = Time.now.to_i + 30
 timer_replay = uno_replay(timer_state)
 assert(!game.turn_announcement(timer_replay, "Alice").include?("seconds"), "Automatic turn speech still announces the clock")
 assert(game.send(:current_turn_shortcut_text, timer_replay, "Alice").include?("seconds"), "T no longer reports the remaining time")
+timer_state[:hands]["Alice"] = ["R51"]
+assert(uno_play(game, timer_state, "R51", "Alice", 42, Time.now.to_i + 30).first, "Last card rejected")
+assert(timer_state[:phase] == :round_complete, "Expected a break before the next deal")
+between = uno_replay(timer_state)
+assert(!game.send(:current_turn_shortcut_text, between, "Alice").include?("seconds"), "T read the previous turn's deadline")
+assert(game.surface_spec(between, "Bob").zones.first.header == "Waiting for the next round.", "Empty player in hand header")
 
 puts "UNO straight, interception penalty, timer speech and sound regressions passed"

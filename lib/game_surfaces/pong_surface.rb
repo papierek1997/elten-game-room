@@ -21,17 +21,18 @@ module GameSurfaces
 
     def update
       super
+      @blocked&.delete_if { |code| !key_held?(code) }
       modified = modifier_held_for_game?
       @press += 1 if unmodified_press?(:key_up, 0x26) || unmodified_press?(:key_space, 0x20)
       @left_press += 1 if !@left_held && unmodified_press?(:key_left, 0x25)
       @right_press += 1 if !@right_held && unmodified_press?(:key_right, 0x27)
-      @left_held, @right_held = key_held?(0x25), key_held?(0x27)
+      @left_held, @right_held = game_key_held?(0x25), game_key_held?(0x27)
       @input = if modified
         { 'move' => 0, 'aim' => 0, 'hit' => false }
       else
         { 'move' => @left_held ? -1 : (@right_held ? 1 : 0),
           'aim' => (@right_held ? 1 : 0) - (@left_held ? 1 : 0),
-          'hit' => key_held?(0x26) || key_held?(0x20) }
+          'hit' => game_key_held?(0x26) || game_key_held?(0x20) }
       end
       @input.merge!('press' => @press, 'left_press' => @left_press, 'right_press' => @right_press)
     end
@@ -42,6 +43,9 @@ module GameSurfaces
     end
 
     def focus(*args, **options)
+      # Focus is not a new press. A key held in chat must not start
+      # paddle repeat (or a return) when Shift+Tab is released.
+      @blocked = [0x25, 0x27, 0x26, 0x20].select { |code| key_held?(code) }
       @on_input_reset&.call
       super
     end
@@ -53,11 +57,16 @@ module GameSurfaces
 
     private
 
+    def game_key_held?(code)
+      !@blocked&.include?(code) && key_held?(code)
+    end
+
     def modifier_held_for_game?
       [0x10, 0x11, 0x12, 0x5B, 0x5C].any? { |code| key_held?(code) }
     end
 
     def unmodified_press?(key, code)
+      return false if @blocked&.include?(code)
       return false unless key_pressed?(key)
       # A shortcut can be pressed and released between UI frames. Use the
       # host's press-time modifiers, not only the final held-key snapshot.

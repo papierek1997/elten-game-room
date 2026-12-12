@@ -165,7 +165,7 @@ module GameRoomTournaments
       @storage=storage
       @current_schedule_id=result['schedule_id']
       @result_phases=history+[{'candidate'=>result,'view'=>view || {'standings'=>[],'results'=>[]}}]
-      @phases.update_options(@result_phases.map{|phase|phase_label(phase['candidate'])},
+      @phases.update_options(phase_labels,
         keys:@result_phases.map{|phase|phase['candidate']['schedule_id']})
       @phases.index=@result_phases.size-1 if was_current
       if @initial_phase_id
@@ -205,7 +205,7 @@ module GameRoomTournaments
       # The first row describes the phase, not a fixture. Keep its nil mapping so
       # Enter and context actions cannot accidentally target the first match.
       @matches=[nil,*visible]
-      summary=text(_("Matches — %{phase}; completed: %{done}/%{total}"))%{phase:phase_label(@candidate),done:completed_matches.size,total:matches.size}
+      summary=text(_("Matches — %{phase}; completed: %{done}/%{total}"))%{phase:@phases.options.fetch(@phases.index),done:completed_matches.size,total:matches.size}
       keys=[:phase_summary]
       labels=[summary]
       visible.each do |match|
@@ -227,7 +227,7 @@ module GameRoomTournaments
       return unless phase
       teams=team_names
       rows=phase['view']['standings'] || []
-      @standings_list.header=text(_("Standings — %{phase}"))%{phase:phase_label(phase['candidate'])}
+      @standings_list.header=text(_("Standings — %{phase}"))%{phase:@phases.options.fetch(@phases.index)}
       @standings_list.update_options(rows.map{|row|standings_row_label(row,teams)},keys:rows.map{|row|[row['group'],row['unit']]})
       lines=[]
       if (winner=phase['view']['champion'])
@@ -409,6 +409,13 @@ module GameRoomTournaments
       PhaseDescription.label(candidate)
     end
 
+    def phase_labels
+      names = @result_phases.map { |phase| phase_label(phase['candidate']) }
+      totals = names.tally
+      seen = Hash.new(0)
+      names.map { |name| totals[name] == 1 ? name : "#{name} (#{seen[name] += 1})" }
+    end
+
     def match_label(match,names,result,teams)
       status=if !result
         text(_("To be played"))
@@ -416,7 +423,10 @@ module GameRoomTournaments
         unplayed_pairing_notice
       else
         summary=result_label(result['summary'],teams).lines.map(&:strip).join('; ')
-        FORFEIT_KINDS.include?(result['kind']) ? text(_("Forfeit"))+"; "+summary : summary
+        # Administrative results list any forfeits next to the affected names.
+        # They may also award places, or zero to everyone, without a forfeit.
+        legacy_forfeit = FORFEIT_KINDS.include?(result['kind']) && result['kind'] != 'ordinary-match-forfeit-v3'
+        legacy_forfeit ? text(_("Forfeit"))+"; "+summary : summary
       end
       label=names.join(' — ')
       label+="; "+text(_("Return match")) if match['leg']==2

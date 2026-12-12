@@ -29,6 +29,10 @@ class GameRoomLiveSessionStore
       end
       packet = GameRoomEventProtocol.game_action_packet(session_id: session_id, sequence: sequence,
         control_epoch: ledger.epoch, events: commands, actor: actor, controller: controller)
+      # Optional correlation metadata stays with the original UUID on retry.
+      # Keep the action dialect intact for clients which ignore this field.
+      first = events.to_a.first
+      packet['data']['prompt_key'] = first.prompt_key if first.respond_to?(:prompt_key)
       current = game_session(session_id, table: table_id)
       if pool_request && %w[take reveal].include?(pool_request['operation']) && current['__tournament_match']
         # Retained with the PendingWrite/UUID across retries; this identifies

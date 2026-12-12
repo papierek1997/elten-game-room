@@ -2,9 +2,13 @@
 
 Historical implementation plan, October 2026. It includes earlier proposals
 and the decisions that replaced them; it is not a report of tests passed.
-The [scope](#scope) lists the 18 selectable challenges. For scoring Order the
-sounds, use [challenge 25](#challenge-25-order-the-sounds), not the earlier
-timed proposal. For which players start independently or wait for others,
+The [scope](#scope) lists the 18 selectable challenges. The timeout rule in
+[challenge 25](#challenge-25-order-the-sounds) and the original checklist below
+is historical. After a timeout, compare the arrangements of players who
+made at least one swap. The best arrangement wins; transfers depend on the
+difference in misplaced notes, capped at five feathers. See
+`test/games/duck_racing/sound_order_shared_test.rb`.
+For which players start independently or wait for others,
 use the [14 October update](#compact-challenge-flow-14-october-2026).
 
 Add Duck Racing to Power Games, starting with **Peaceful Pond**. This is a
@@ -607,7 +611,7 @@ The deadline and attempt count are agreed. Use the common speed conversion.
 ### Challenge 22 Count the ducks
 
 Agreed: two to eight players hear the same sequence of 5–15 non-overlapping
-quacks. Draw one steady pace for the whole challenge: 400–900 ms from the
+quacks. Draw one steady pace for the whole challenge: 400–550 ms from the
 start of one sound to the next, using the current approximately 385 ms clip.
 Do not vary the gaps within that sequence; F5 repeats the same pace.
 After the full first playback and a fixed 3-second pause, play the recorded countdown. Only after that
@@ -1190,7 +1194,7 @@ answer allowance. Verify the fixed 5-second pause (3 seconds for Count the ducks
 state, and the first native digit/key in the playback-completion frame.
 For Count the ducks, the pause and countdown follow the complete quack sequence; F5 must preserve both the
 deadline and the original steady pace without another countdown.
-Test onset spacing at 400 and 900 ms and confirm that Guess the number, Simon
+Test onset spacing at 400 and 550 ms and confirm that Guess the number, Simon
 and score/accuracy challenges keep their existing timing.
 For rhythm, test exact playback, wrong tones, missing intervals, 80/160 ms
 boundaries and no penalty for the first reaction delay. For targets, test

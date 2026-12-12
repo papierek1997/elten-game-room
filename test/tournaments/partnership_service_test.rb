@@ -54,6 +54,13 @@ sandbox do |context|
   error = assert_raises(T::PublicService::Error) { service.call.complete_partnerships(tournament_id: id, starting: true) }
   assert_equal(:incomplete_pairs, error.code)
   assert_equal(1, error.details.fetch(:count))
+  publication = service.call.list.fetch('announcements').find { |item| item['__id'] == id }
+  error = assert_raises(T::PublicService::Error) do
+    service.call.change_phase(tournament_id: id, action: 'start', intent_id: 'start-five',
+      expected_generation: T::RegistrationProjection.publication_generation(publication))
+  end
+  assert_equal(:incomplete_pairs, error.code)
+  assert_equal(1, error.details.fetch(:count))
   assert_equal(writes, context.inserts.length)
 end
 sandbox do |context|
@@ -82,5 +89,32 @@ sandbox do |context|
   service.call.complete_partnerships(tournament_id:id)
   assert_equal(writes,context.inserts.size,'A second scheduled-start coordinator rerolled the teams')
   assert_equal(pairs,service.call.list['pairs'])
+end
+%w[accept decline cancel].each do |action|
+  sandbox do |context|
+    context.actor = 'Organizer'
+    service = -> { context.service(journal: context.reopen_journal) }
+    values = params('spades', timezone: 'UTC')
+    values[:draft] = values[:draft].merge('players_per_match'=>4,
+      'game_options'=>GameRoomGames::CATALOG.build('spades').normalize_options('team_size'=>2))
+    id = service.call.publish(**values).dig('evidence', 'canonical_id')
+    %w[Alpha Beta].each do |person|
+      context.actor = person
+      service.call.join(tournament_id: id)
+    end
+    context.actor = 'Alpha'
+    context.provider.insert_row('tournament_registrations', {
+      'kind'=>'pairing', 'tournament_id'=>id, 'account'=>'alpha', 'partner'=>'beta',
+      'operation_key'=>'old-pair', 'pairing_generation'=>T::RegistrationProjection.pairing_generation(%w[alpha beta], {})
+    })
+    context.actor = 'Beta' unless action == 'cancel'
+    request = service.call.list.fetch('pair_requests').fetch(0)
+    result = service.call.partnership_action(tournament_id: id, action: action, partner: action == 'cancel' ? nil : 'alpha',
+      request_key: request['key'], intent_id: "handle-#{action}")
+    assert_equal('confirmed', result['status'])
+    data = service.call.list
+    assert_equal([], data.fetch('pair_requests'))
+    assert_equal(action == 'accept' ? [%w[alpha beta]] : [], data.fetch('pairs').map { |pair| pair['accounts'] })
+  end
 end
 puts 'PASS partnership service/gateway/journal: exact consent, races, manual/scheduled completion, zero/two/four free entrants, blocked counts and no reroll'

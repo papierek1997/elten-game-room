@@ -126,7 +126,7 @@
           "pl": "Kiedy ktoś zapisze tyle punktów, że jego suma osiągnie lub przekroczy 1000, dokańczacie obecną kolejkę. Grają jeszcze osoby siedzące po nim w ustalonej kolejności, aż do ostatniej osoby. Ci, którzy w tej kolejce już zagrali, nie dostają dodatkowej tury."
         },
         {
-          "pl": "Na przykład w grze czteroosobowej drugi gracz osiąga 1000. Swoje tury rozgrywają jeszcze trzeci i czwarty, a potem porównujecie wyniki. Wygrywa osoba z najwyższą zapisaną sumą, niekoniecznie osoba, która pierwsza osiągnęła cel. Równe najwyższe wyniki dają remis."
+          "pl": "Na przykład w grze czteroosobowej drugi gracz osiąga 1000. Swoje tury rozgrywają jeszcze trzeci i czwarty, a potem porównujecie wyniki. Wygrywa osoba z najwyższą zapisaną sumą, niekoniecznie osoba, która pierwsza osiągnęła cel. Jeśli kilka osób dzieli pierwsze miejsce, wygrywają razem. Remis jest wtedy, gdy wszyscy mają taki sam wynik."
         }
       ]
     },

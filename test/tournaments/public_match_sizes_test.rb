@@ -1,4 +1,6 @@
-require_relative '../support/tournament_public_service'
+require_relative '../support/tournament_local_workspace'
+require_relative '../support/host_source'
+require EltenTestHost.file('src/eltenlink/error.rb')
 require_relative '../../lib/tournaments/public_service'
 require_relative '../../lib/tournaments/server_workspace'
 include TournamentPublicServiceSupport
@@ -21,15 +23,16 @@ assert_equal([4], T::ServerCapacity.supported_player_counts(game: game, options:
       registration_closes_at:0, timezone:'UTC'))
     # The official workspace preflights public requests before delegating to
     # the generic service, which is also used by local large-team planners.
-    workspace = T::ServerWorkspace.allocate
-    workspace.instance_variable_set(:@registry, GameRoomGames::CATALOG)
-    error = assert_raises(T::Publication::Invalid) do
-      workspace.send(:publication_content!, {'draft'=>value, 'rules'=>'Public teams',
-        'registration_opens_at'=>100, 'registration_closes_at'=>0, 'timezone'=>'UTC'})
-    end
-    assert_equal(:invalid_players_per_match, error.code)
+    program = Object.new
+    program.define_singleton_method(:data_path) { context.directory }
+    workspace = T::ServerWorkspace.new(program: program, registry: GameRoomGames::CATALOG,
+      provider_factory: -> { context.provider }, user: -> { context.actor },
+      clock: -> { context.now }, alert: ->(_message) {})
+    assert_equal(nil, workspace.publish(draft: value, intent_id: 'oversized', rules: 'Public teams',
+      registration_opens_at: 100, registration_closes_at: 0, timezone: 'UTC'))
+    assert_equal(:invalid_players_per_match, workspace.last_error.code)
     assert_equal([], context.inserts, 'An unsupported configuration wrote public data')
-    assert_equal([], context.journal.list, 'An unsupported configuration stranded a journal intent')
+    assert_equal([], workspace.operations, 'An unsupported configuration stranded a journal intent')
     error = assert_raises(T::Publication::Invalid) do
       T::ServerCapacity.validate!(registry:GameRoomGames::CATALOG, game_id:'taboo', settings:value)
     end

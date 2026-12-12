@@ -147,17 +147,20 @@ class InvitationRepository
 
     rows = (@notification_source == nil ? [] : @notification_source.call(recipient, now)) + @transport.pending_invitations
     return [] unless @current_user.call.to_s.casecmp?(user)
-    return rows.filter_map do |row|
+    candidates = rows.filter_map do |row|
       next unless row_id(row).positive? && !row["sender"].to_s.empty?
       next if !same_user?(row["recipient"], recipient)
       next if row["expires_at"].to_i.positive? && row["expires_at"].to_i <= now.to_i
-      next if @responses.key?(GameRoomInvitationIdentity.key(row))
+      key = GameRoomInvitationIdentity.key(row)
+      next if @responses.key?(key) || (@response_sender && response_outbox.decided?(key))
 
       table = table_by_id[row["table_id"].to_i]
+      next if table && !GameRoomInvitationIdentity.current_grant?(row, table)
       next if table != nil && !row["live_session_id"].to_s.empty? && row["live_session_id"].to_s != table["__live_session_id"].to_s
       next if table && @sender_allowed && !@sender_allowed.call(row["sender"], table)
       table == nil ? nil : PendingInvitation.new(invitation: row, table: table)
-    end.uniq { |pending| GameRoomInvitationIdentity.key(pending) }
+    end
+    GameRoomInvitationIdentity.distinct_pending(candidates)
   end
 
   def pending_by_id(reference, recipient, tables:, now: GameRoomClock.now.to_i)
@@ -188,8 +191,7 @@ class InvitationRepository
       "created_at" => now.to_i
     }
     if @response_sender
-      outbox = @response_outbox ||= InvitationResponseOutbox.default
-      decision["response"] = outbox.submit(row, clean_response, &@response_sender)
+      decision["response"] = response_outbox.submit(row, clean_response, &@response_sender)
     end
     if row["expires_at"].to_i.positive?
       @response_expirations[key] = [row["expires_at"].to_i, now.to_i + InvitationResponseOutbox::TTL].max
@@ -198,6 +200,10 @@ class InvitationRepository
   end
 
   private
+
+  def response_outbox
+    @response_outbox ||= InvitationResponseOutbox.default
+  end
 
   # Keep the immutable choice while the invitation can still appear, and at
   # least through the independent outbox's delivery horizon. Legacy invitations

@@ -97,7 +97,6 @@ begin
   end
   assert_equal(0, fixture[:program].class.app_runtime.managed_resources.size)
   state_path = File.join(fixture[:plans], 'fixed-teams-v1', 'execution-ft2-v1', 'state.json')
-  File.write(File.expand_path('../../tmp/moves-live-fixture-path.txt', __dir__), state_path)
   bytes = File.binread(state_path)
   document = JSON.parse(bytes)
   core = document['native']['cores'].first

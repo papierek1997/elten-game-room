@@ -186,9 +186,11 @@ assert(alerts.length == 1, "Maintenance repeated the development notice")
 
 [:contacts, :online].each { |source| app.send(:show_invite_users, Object.new, source: source) }
 assert(alerts.last(2).all? { |message| message == GameRoomAvailability.unavailable(:invitations, tables: tables) }, "Invitation sending did not explain the restriction")
-menu_actions.replace([:invite_contacts, :exit])
-app.send(:show_main_menu)
-assert(alerts.last == GameRoomAvailability.unavailable(:invitations, tables: tables), "The main menu did not explain the invitation restriction")
+notice_count = alerts.length
+assert(app.send(:execute_waiting_table_action, {action: :invite_contacts}, nil, Object.new, nil, nil, nil, nil) == :normal,
+  "The invitation shortcut closed the waiting table")
+assert(alerts.length == notice_count + 1 && alerts.last == GameRoomAvailability.unavailable(:invitations, tables: tables),
+  "The table shortcut did not explain the invitation restriction")
 assert(client.calls.length == 1, "An invitation shortcut queried a protected table")
 
 # Reusing the same instance must probe again and recover cached repository handles.
@@ -197,7 +199,10 @@ Session.name = "Alice"
 endpoint = EmptyLiveEndpoint.new(Session.name)
 app.program_main
 assert(entries.length == 2 && tables.available?, "The second main invocation did not recover access")
-assert(client.calls.count { |table, operation, options| table == "game_room_users" && operation == :select && options[:limit] == 1 } == 2, "Main did not probe on every invocation")
+probes = client.calls.select do |table, operation, options|
+  table == "game_room_users" && operation == :select && options[:limit] == 1 && options[:where].keys == ["username"]
+end
+assert(probes.map { |_, _, options| options[:where]["username"] } == ["papierek", "Alice"], "Main did not probe on every invocation")
 assert(client.calls.any? { |table, operation, values| table == "game_room_users" && operation == :insert && values["username"] == "Alice" }, "Registration did not resume after recovery")
 assert(app.send(:invitation_sending_available?), "Invitation sending remained disabled after recovery")
 app.send(:show_main_menu)

@@ -180,6 +180,9 @@ module GameRoomRecordings
       return if target-event['t']>60_000
       keys=point_options(event['data'],index)
       keys[:goal_at] ||= event['t']/1000.0
+      # On a late set confirmation Audio Ball would otherwise start the
+      # oldest queued score before recording_seek can discard past cues.
+      keys[:restoring]=true if metadata['game']=='audio_ball'
       @position=event['t']
       @audio.point(*Document.copy(event['data']['args']),**keys)
       @position=target

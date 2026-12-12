@@ -39,6 +39,10 @@ join = T::RegistrationProjection.join_values(tournament_id: 1, operation_key: 'n
   '__id' => 1, '__insertion_user' => 'Player', '__insertion_time' => 150)
 client = TournamentReadClient.new(ANN => [announcement], REG => [join])
 provider = GameRoomServerTables.new(program, client: client)
+incomplete = Object.new
+incomplete.define_singleton_method(:api_data) { |*| {} }
+broken = GameRoomServerTables.new(program, client: incomplete)
+assert(!broken.check_access(username: 'Player') && !broken.available?, 'Missing rows marked tables as accessible')
 assert(provider.check_access(username: 'Player'))
 actor = 'Player'
 gateway = T::TablesGateway.new(server_tables: provider, user: -> { actor }, operation_error_classes: [EltenLink::Error])

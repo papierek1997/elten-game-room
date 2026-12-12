@@ -31,6 +31,7 @@ outputs = []
           request = T::CoordinationRequest.from_execution_plan(evidence: evidence, expected_source: record['expected_source'],
             match_id: match['match_id'], leg: match['leg'], window_id: window['id'], registry: REGISTRY)
           assert_equal(request.digest, data['request_digest'])
+          assert_equal(request.digest, record['request_digests'][match['match_id']][window['id']])
           assert_equal(expected[index], data['players'])
           exact = request.to_h['options'].merge('team_players' => expected[index])
           assert_equal(exact, data['options'])

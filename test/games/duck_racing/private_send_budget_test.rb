@@ -42,6 +42,19 @@ assert(LOGIC::PrivateRound.reveal_page_size(original_page) > 200)
 # one unsent page, without mutating the queued selection or its committed hash.
 h.session['__control_epoch'] = 'e' * 64
 limit = {'duck_stack_entry_bytes' => 1536}
+# All trial packets for a single snapshot have the same next sequence.
+# A fresh attempt must recompute it; out-of-order records are allowed.
+snapshot = h.replay
+reads = 0
+snapshot.accepted_events = [999_999, 3].map do |seq|
+  Object.new.tap { |event| event.define_singleton_method(:[]) { |key| reads += 1 if key == 'sequence'; seq } }
+end
+builder = h.game.duck_page_builder(snapshot, 'Alice', h.context('Alice'))
+2.times { builder.call(original_page) }
+assert_equal(2, reads, 'Page sizing repeatedly scanned the same event log')
+retry_plan = h.game.duck_private_plan(pending.dup, snapshot, 'Alice', h.context('Alice', local: limit))
+assert(retry_plan.events.any?)
+assert_equal(4, reads, 'Shrinking one unsent page must use exactly one fresh scan')
 plan = h.accept(pending, actor: 'Alice', local: limit)
 data = h.decode(h.events.last(plan.events.length)).first.fetch(0)
 assert(data['page'].is_a?(Array), 'The native packet must use the compact wire page')

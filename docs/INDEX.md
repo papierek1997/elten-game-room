@@ -45,12 +45,13 @@ update. They are not a competing current API specification or instructions to
 restart old work. For new contributions, use the maintained contracts below and
 the current code; confirm any unresolved decision before changing behavior.
 
-- [Stable Power Games audit — 30 November 2026](AUDIT_PLAN_2026_11_30.md):
-  build 276, one primary auditor and one independent reviewer. Extends the
-  November method with player-promise tracing, intersecting events, tests of
-  plausible wrong outcomes and work-count guards for confirmed slowdowns.
+- [Stable Power Games audit: start or resume](AUDIT_PLAN_2026_11_30.md#start-or-resume).
+  Start here for the current procedure. Review each feature with its tests,
+  compare related games, measure actual output and latency, and track progress
+  through one clean full pass. The 30 November run paused during pass 1.
 - [Extended Power Games audit — 11 November 2026](AUDIT_PLAN_2026_11_11.md):
-  correctness, cumulative costs, complete native interactions and speech,
+  underlying review tracks for the same plan: correctness, cumulative costs,
+  complete native interactions and speech,
   menu/shortcut consistency, concurrency/recovery and proven dead-code cleanup.
   Includes an independent precision/consistency review of contributor and AI
   guidance, not limited to documentation of newly extracted shared code.

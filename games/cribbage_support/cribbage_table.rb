@@ -15,6 +15,9 @@ module GameRoomGames
     def id; "cribbage"; end
     def name; _('Cribbage'); end
     def score_target(replay); cribbage_score_limit(replay.state); end
+    def session_history_capacity(options)
+      32_768 if normalize_options(options)["score_limit"].to_i >= 1000
+    end
     def minimum_players; 2; end
     def maximum_players; 6; end
     def short_description; _('Score for card combinations and be the first to reach the target.'); end

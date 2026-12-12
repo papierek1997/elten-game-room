@@ -267,7 +267,7 @@
           "en": "Custom deck lets the host set the number of each card. Safeties, counterflow and instant repairs must still be enabled separately; entering card counts alone does not enable them."
         },
         {
-          "en": "Include enough cards to deal six to everyone and keep the game moving. You need ways to start and remove hazards as well as distance cards. Counterflow and End of counterflow counts can also be adjusted without creating a whole custom deck."
+          "en": "Include enough cards to deal six to everyone and keep the game moving. You need ways to start and remove hazards as well as distance cards. Adding counterflow cards gives you four attacks and six end of counterflow cards. To change either number, choose Custom deck."
         }
       ]
     },

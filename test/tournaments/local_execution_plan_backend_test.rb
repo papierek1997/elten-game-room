@@ -370,7 +370,7 @@ with_fixture do |f|
   end
   backend = f.backend(registry: registry)
   shown = backend.preview(publication_ref: f.reference, base_seats: f.base, intent_id: 'zmiana-podczas-readback')
-  trace = TracePoint.new(:call) { |event| armed = true if event.defined_class == T::LocalExecutionPlanBackend && event.method_id == :readback }
+  trace = TracePoint.new(:call) { |event| armed = true if event.method_id == :readback && event.self.equal?(backend) }
   begin
     trace.enable(target_thread: nil)
     error = assert_raises(T::Publication::Invalid) { backend.accept(preview: shown) }

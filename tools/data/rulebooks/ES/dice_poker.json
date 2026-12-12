@@ -53,7 +53,7 @@
           "es": "Las apuestas empiezan cuando todos han confirmado su jugada. C pasa o iguala, R o B sube, F te retira y A apuesta todo. Al retirarte renuncias al bote. Al terminar las apuestas se muestran las jugadas de quienes siguen compitiendo; las de quienes se retiraron quedan ocultas. Si solo queda una persona, gana el bote sin mostrar los dados."
         },
         {
-          "es": "La mejor jugada se lleva el bote; los empatados lo reparten y las fichas sobrantes se asignan por orden de turno. De otro jugador solo puedes ganar hasta lo que hayas aportado. Se devuelve la parte que nadie igualó. Tras la última ronda, o cuando solo una persona conserva fichas, gana el saldo más alto. Si nadie puede ganar un bote, se devuelven sus apuestas. Si coinciden los mejores saldos, hay empate."
+          "es": "La mejor jugada se lleva el bote; los empatados lo reparten y las fichas sobrantes se asignan por orden de turno. De otro jugador solo puedes ganar hasta lo que hayas aportado. Se devuelve la parte que nadie igualó. Tras la última ronda, o cuando solo una persona conserva fichas, gana el saldo más alto. Si nadie puede ganar un bote, se devuelven sus apuestas. Quienes compartan el primer puesto ganan juntos. Solo hay empate si todos terminan con el mismo resultado."
         }
       ]
     },

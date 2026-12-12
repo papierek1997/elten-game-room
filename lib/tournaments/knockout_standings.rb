@@ -38,8 +38,9 @@ module GameRoomTournaments
       if metadata['qualification']
         progress = GroupTiebreak.progress(plan: plan, results: normalized)
         view = progress['projection'] || {}
+        previous = plan.dig('qualification','snapshot','wildcard_history')
         return view.merge('qualification_progress' => progress, 'knockout_state' => 'qualification_tiebreak',
-          'standings' => StandingsRanking.calculate(units: units, results: results, points: Standings::MATCH_POINTS, criteria: StandingsRanking::CRITERIA))
+          'standings' => GroupTiebreak.standings(units, results, previous))
       end
       if metadata['rematch']
         normalized = normalized.group_by { |result| result['id'] }.filter_map do |id, rows|

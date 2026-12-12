@@ -231,7 +231,7 @@
           "pl": "- 2 kara, 2 kiery lub 2 piki: sześć kart koloru i 6–10 punktów."
         },
         {
-          "pl": "Podniesienie twojego koloru oznacza, że bot ma w nim wsparcie. Podniesienie na poziom 2 jest słabe, a na 3 zachęca do końcówki. Boty nie kontrują."
+          "pl": "Podnosząc twój kolor, bot pokazuje, że ma w nim wsparcie. Podniesienie do dwóch oznacza słabą rękę, a przeskok do trzech zaprasza do końcówki. Po odzywce przeciwnika trzy może być jednak najniższym możliwym podniesieniem. Bot może skontrować 7 bez atu, jeśli ma pewną lewę na wiście."
         }
       ]
     },
@@ -242,7 +242,7 @@
       },
       "paragraphs": [
         {
-          "pl": "Ctrl+L: odczytaj karty z ostatniej lewy i kto ją wziął."
+          "pl": "Ctrl+L: sprawdź, jakie karty zagrano w ostatniej lewie i kto ją wziął."
         },
         {
           "pl": "Ctrl+P: przełącz między samymi nazwami kart a pełnymi komunikatami o zagraniach."

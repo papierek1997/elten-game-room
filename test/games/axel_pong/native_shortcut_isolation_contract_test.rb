@@ -80,6 +80,25 @@ end
 driver = PongShortcutIsolationInput.new
 $native_tutorial_driver = driver
 cases = 0
+
+# Keydown happened in chat. Returning while the key remains down must
+# not start autorepeat seven frames later or count as a held return.
+[0x25, 0x27, 0x20, 0x26].each do |code|
+  fixture = PongShortcutIsolationFixture.new(driver)
+  fixture.frame(driver.tap(0x09))
+  fixture.frame([[code, true, driver.bits([code])]], [code])
+  keys = [0x10, 0x09, code]
+  fixture.frame([[0x10, true], [0x09, true, driver.bits(keys)]], keys)
+  assert(fixture.form.index.zero?, 'return from chat failed')
+  fixture.frame([[0x09, false], [0x10, false]], [code])
+  9.times { fixture.frame([], [code]) }
+  fixture.assert_idle("held chat key #{code} moved the paddle")
+  assert(!fixture.field.input['hit'] && fixture.field.input['aim'].zero?, 'held chat key reached the playfield')
+  fixture.frame([[code, false]])
+  fixture.frame(driver.tap(code))
+  expected = [0x25, 0x27].include?(code) ? fixture.engine.paddles.first != 15 : fixture.engine.turn == 1
+  assert(expected, 'lost the next gameplay press')
+end
 # Left/right physical Ctrl are distinct native keys. The host helper accepts
 # them even when only the side-specific code is present in the press snapshot.
 [[0xA2], [0xA3], [0xA3, 0x10], [0x11, 0x12], [0x5B, 0x10], [0x5C]].each do |mods|

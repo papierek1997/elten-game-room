@@ -34,7 +34,16 @@ Dir.mktmpdir('pg-native-recordings-') do |directory|
       raise 'Wrong Pong seat count' unless value['metadata']['players'].size==players.size
     end
     raise 'The trial never wrote a temporary recording chunk' if chunks.call.empty?
-    pong.close
+    active=pong.clients.fetch('Alice')
+    lease=active.recording.snapshot
+    begin
+      pong.close
+      raise 'A closed Pong client retained a capture' if active.recording
+      raise 'Closing Pong discarded an ongoing export' if lease.document['timeline'].empty?
+    ensure
+      lease.close
+    end
+    raise 'Pong chunks survived client close and export' unless chunks.call.empty?
 
     ball=AudioBallHarness.new(players:players,options:{'team_size'=>doubles ? 2 : 0})
     ball.advance_for(1)
@@ -44,7 +53,9 @@ Dir.mktmpdir('pg-native-recordings-') do |directory|
       value=client.recording.snapshot.document
       raise "Missing Audio Ball frames for #{name}" if value['timeline'].none? { |event| event['kind']=='frame' }
     end
+    active=ball.clients.fetch('Alice')
     ball.close
+    raise 'A closed Audio Ball client retained a capture' if active.recording || !chunks.call.empty?
   end
   # A passive observer hasn't witnessed the opening just because the durable
   # score is 0:0. Hold their first receive frame until after the real serve.
@@ -80,7 +91,9 @@ Dir.mktmpdir('pg-native-recordings-') do |directory|
       match.close
     end
   end
-  RecordingClientFixture.captures.each(&:close)
+  raise 'A capture was not closed' unless RecordingClientFixture.captures.all? { |c| c.instance_variable_get(:@closed) }
   raise 'Temporary recording chunks survived cleanup' unless chunks.call.empty?
+ensure
+  RecordingClientFixture.captures.each(&:close)
 end
 puts 'PASS production audio clients: captured Pong/Audio Ball singles/doubles, complete versus late first-rally recordings, schema and leased-cache cleanup'

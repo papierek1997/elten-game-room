@@ -39,5 +39,20 @@ Dir.mktmpdir('question-delete-') do |directory|
   before = views.confirmations
   assert(controller.send(:remove_question, result.merge('items' => []), 0)['items'].empty? && views.confirmations == before,
     'Empty placeholder can be deleted')
+  edits = []
+  views.define_singleton_method(:edit_question) do |working, index:, remove:|
+    item = working['items'].fetch(index)
+    edits << [index, remove, item['prompt']]
+    edits.size == 1 ? [:remove, item.merge('prompt' => 'New wording')] : [:save, item]
+  end
+  updated = controller.send(:edit_question, result, 1)
+  assert(edits == [[1, true, 'Last'], [1, true, 'New wording']], 'Declining deletion lost the open edit')
+  assert(updated['items'].last['prompt'] == 'New wording' && views.confirmations == before + 1,
+    'Declining deletion did not allow the edited question to be saved')
+  views.accept = true
+  edits.clear
+  reduced = controller.send(:edit_question, updated, 1)
+  assert(reduced['items'] == updated['items'].first(1) && edits.size == 1 && views.confirmations == before + 2,
+    'Confirmed deletion reopened the editor or asked twice')
 end
 puts 'PASS question deletion: direct list action, confirmation, exact item, next selection and ordinary draft persistence'

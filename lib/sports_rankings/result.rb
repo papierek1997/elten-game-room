@@ -29,7 +29,8 @@ module GameRoomSportsRankings
     def parse(row)
       unless row.is_a?(Hash) && /\A[0-9a-f]{64}\z/.match?(row['match_key'].to_s) &&
           GAMES.include?(row['game']) && %w[singles doubles].include?(row['mode']) &&
-          row['finished_at'].is_a?(Integer) && row['finished_at'].between?(1, 253402214399) && row['day_key'] == day(row['finished_at']) &&
+          row['finished_at'].is_a?(Integer) && row['finished_at'].between?(1, 253402214399) &&
+          row['day_key'].is_a?(Integer) && row['day_key'] == day(row['finished_at']) &&
           row['result_json'].is_a?(String) && row['result_json'].bytesize <= 4096
         raise InvalidResult, 'Invalid match report'
       end

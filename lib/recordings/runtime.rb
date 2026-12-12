@@ -81,6 +81,10 @@ module GameRoomRecordings
       capture
     end
 
+    def release_game_recording(capture)
+      @current_audio_recording=nil if @current_audio_recording&.first.equal?(capture)
+    end
+
     def schedule_recording_cache_cleanup(capture)
       self.class.recording_cache_cleanup.enqueue(capture)
     end

@@ -279,6 +279,7 @@ module GameRoomTournaments
       @join_requested, @join_confirmed = true, false
       record = @virtual_name ? @join_virtual.call(@publication.fetch('__id'), text(@virtual_name.text).strip) : @join.call(@publication.fetch('__id'))
       @join_confirmed = record && record['status'] == 'confirmed'
+      @join_rejected = record && record['status'] == 'outside_window'
       # A rejected seat is a final, known outcome. A later manual join may
       # claim a newly available place; refreshing alone never sends one.
       @join_requested = false if record && record['status'] == 'full'
@@ -321,10 +322,10 @@ module GameRoomTournaments
       if current
         @publication = current
         update_pair_game
-        # A successful read retires only confirmed local attempts. The service
+        # A successful read retires only settled local attempts. The service
         # owns idempotence and registration epochs; uncertainty still requires
         # explicit reconciliation, not another click on a stale view.
-        @join_requested = @join_confirmed = false if @join_confirmed
+        @join_requested = @join_confirmed = @join_rejected = false if @join_confirmed || @join_rejected
         @withdrawal_requested = @withdrawal_confirmed = false if @withdrawal_confirmed
       end
       render_status

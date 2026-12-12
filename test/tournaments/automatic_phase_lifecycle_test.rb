@@ -49,6 +49,19 @@ with_fixture(game: 'tic_tac_toe', names: %w[Alpha Beta Gamma Delta], rematch: fa
       with_dispatch(fixture, record, row['coordinator']) { |d| assert_equal(:confirmed, d.advance(intent_id: intent)[:state]) }
     end
     assert_equal({}, dispatch_state(fixture)['busy'])
+    if round.zero?
+      before = fixture.now
+      fixture.actor = 'Organizator'
+      fixture.now = 150
+      assert_equal('confirmed', fixture.author_service.publish(**params('chess',
+        draft: draft.merge('rematch' => true), intent_id: 'apart', timezone: 'local_test:system'))['status'])
+      fixture.now = before
+      with_phase_connection(fixture, 'Organizator') do |connection|
+        proposal = connection.plan_preview(publication_ref: fixture.reference, base_seats: fixture.base, intent_id: 'group-reviewed')
+        assert_equal(root, connection.plan_accept(preview: proposal))
+        assert_equal(:source_changed, assert_raises(T::Publication::Invalid) { connection.plan_readback(intent_id: intent) }.code)
+      end
+    end
     with_phase_connection(fixture, 'Observer') do |connection|
       assert_equal([], connection.advance_tournament(publication_ref: fixture.reference, root_intents: roots)[:transitions])
     end

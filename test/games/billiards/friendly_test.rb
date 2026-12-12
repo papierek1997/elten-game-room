@@ -72,11 +72,23 @@ module BilliardsFriendlyTest
     assert_equal(0, GameRoomBilliards::Cutthroat.remaining(cutthroat, 0), 'A foul revived a conceded player')
     live = BilliardsFixture::Match.new(players: %w[Alice Bob Carol], options: {'discipline'=>'cutthroat'})
     live.submit('concede')
+    assert_equal(:kitchen, live.replay.state[:hand], 'The replacement breaker lost the right to place the cue ball')
     live.submit('stalemate')
     live.submit('choice', {'choice'=>0})
     assert_equal([true, false, false], live.replay.state[:cutthroat_conceded], 'A stalemate revived a conceded Cutthroat player')
     assert_equal(0, GameRoomBilliards::Cutthroat.remaining(live.replay.state, 0))
     assert_equal(1, live.replay.state[:breaker], 'A conceded player became breaker again')
+
+    scratch = BilliardsFixture::Match.new(players: %w[Alice Bob Carol], options: {'discipline'=>'cutthroat'})
+    scratch.submit('place', {'ball'=>0, 'x'=>300, 'y'=>300})
+    stroke = {'shot'=>scratch.shot.merge('angle'=>22500), 'call'=>0, 'pocket'=>0, 'mode'=>0, 'cue'=>0, 'rails'=>[]}
+    foul = scratch.submit('shot', stroke)
+    assert(!foul.state[:balls].first.on_table? && foul.state[:hand] == :any)
+    next_up = scratch.submit('concede', actor: 'Bob')
+    assert_equal('Carol', next_up.current_player)
+    assert_equal(:any, next_up.state[:hand])
+    scratch.submit('place', {'ball'=>0, 'x'=>7000, 'y'=>5500}, actor: 'Carol')
+    scratch.submit('shot', stroke.merge('shot'=>scratch.shot), actor: 'Carol')
     puts 'Social billiards: final-numbered-ball win/early/scratch loss, fixed rounds/tie, limits1–30, seat counts, normal actions and legacy replay passed.'
   end
 end

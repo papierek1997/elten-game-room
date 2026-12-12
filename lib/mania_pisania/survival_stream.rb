@@ -34,9 +34,9 @@ module GameRoomTyping
 
     def prompt_finished(at: @clock.call)
       return if finished? || @ready
+      remaining = @resume_remaining
       super
-      @word_deadline = at.to_f + (@resume_word_seconds || @recording_seconds / playback_rate)
-      @resume_word_seconds = nil
+      @word_deadline = at.to_f + (remaining || @recording_seconds / playback_rate)
     end
 
     def restore_snapshot(data, **arguments)
@@ -45,11 +45,10 @@ module GameRoomTyping
       end
       super
       @word_deadline = nil
-      @resume_word_seconds = data['remaining']
     end
 
     def playback_position
-      @resume_word_seconds ? [@recording_seconds - @resume_word_seconds * playback_rate, 0].max : 0.0
+      @resume_remaining ? [@recording_seconds - @resume_remaining * playback_rate, 0].max : 0.0
     end
 
     def snapshot(**arguments)

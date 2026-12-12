@@ -96,6 +96,25 @@ retry_client.after_events(retry_run.replay, 'Alice', context: retry_run.context)
 assert(retry_prompts == 2 && score_table.rows.length == 1, 'failed publication could not be retried explicitly')
 assert(!score_table.rows.first.key?('history_key'), 'retry ignored the changed sharing choice')
 assert(retry_tables.fetch('krowa_attempt_lists').rows.length == 1, 'explicit retry duplicated history')
+prompts = []
+Form.driver = lambda do |form|
+  list = form.fields.first
+  prompts << [list.options.length, list.index]
+  case prompts.length
+  when 1 then list.index = 1
+  when 2 then list.index = 0
+  when 3, 4 then assert(list.options == ['Publish without attempt list', 'Do not publish'], 'Impossible consent offered')
+  else raise 'Publication loop did not exit'
+  end
+  form.accept_button.trigger(:press)
+end
+choices = []
+retry_client.send(:publish_with_choice, 'Result') do |include_attempts|
+  choices << include_attempts
+  [false, :history_conflict, false, true].fetch(choices.size - 1)
+end
+assert(prompts == [[3, 0], [3, 1], [2, 0], [2, 0]], 'Retry silently reverted to publication with lists')
+assert(choices == [false, true, false, false], 'Selection changed on retry')
 retry_client.close
 
 game = KrowaTestGame.new.game

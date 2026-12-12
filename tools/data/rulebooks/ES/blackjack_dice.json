@@ -31,7 +31,7 @@
           "es": "El mejor total hasta 21 se lleva el bote. Los empatados lo reparten y las fichas sobrantes se asignan por orden de turno de la ronda. No puedes ganar de un rival más de lo que tú has puesto. Se devuelve lo que nadie igualó y las apuestas de un bote sin ningún resultado válido."
         },
         {
-          "es": "Si después de resolver el bote no te quedan fichas, quedas fuera. La partida termina tras la última ronda o si quedan menos de dos jugadores con fichas. Gana el saldo más alto; los saldos iguales en cabeza empatan."
+          "es": "Si después de resolver el bote no te quedan fichas, quedas fuera. La partida termina tras la última ronda o si quedan menos de dos jugadores con fichas. Gana quien tenga más fichas. Quienes compartan el primer puesto ganan juntos. Solo hay empate si todos terminan con el mismo resultado."
         }
       ]
     },

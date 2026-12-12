@@ -105,7 +105,7 @@ Capacity = GameRoomTest::NativeBackgroundCapacity
       repository = Object.new
       repository.define_singleton_method(:load) { |user| reads << user; expected_games }
       program.define_singleton_method(:table_watch_receiver) { receiver }
-      program.define_singleton_method(:table_watch_repository) { repository }
+      program.define_singleton_method(:table_watch_repository) { |_login| repository }
       Programs.with_runtime(runtime) { program.table_watch_start(refresh: cached_games != nil) }
       assert(reads.empty?, 'Cold preference read bypassed native capacity')
       assert_equal({state: :loading, games: nil}, program.table_watch_preferences_snapshot,

@@ -8,7 +8,7 @@ module TournamentIndividualExecutionSupport
     end
     GameRoomGames::Registry.new([future])
   end
-  def with_individual_execution(fixture, record, actor, registry: fixture.registry, clock: nil, execution_class: T::LocalIndividualExecution)
+  def with_individual_execution(fixture, record, actor, registry: fixture.registry, clock: nil, execution_class: T::LocalIndividualExecution, intent_id: record['preview']['intent_id'])
     plans = File.join(fixture.directory, 'k02')
     identity = T::LocalExecutionPlanBackend.identity(directory: plans, source_identity: fixture.tables.backend_identity)
     program = TournamentEntryContextTest::Program.new(plans)
@@ -28,7 +28,7 @@ module TournamentIndividualExecutionSupport
       source_identity: fixture.tables.backend_identity, context: authority, registry: registry,
       clock: clock || -> { window['opens'] + 1 }, policy_ref: 'individual-technical-test-v1', expires_at: window['closes'] - 1)
     execution.native_provider = T::IndividualNativeProvider.new(capacity: match['players'].size)
-    execution.select(intent_id: record['preview']['intent_id'], match_id: match['match_id'], leg: match['leg'], window_id: window['id'])
+    execution.select(intent_id: intent_id, match_id: match['match_id'], leg: match['leg'], window_id: window['id'])
     yield execution, authority, session
   ensure
     authority&.close

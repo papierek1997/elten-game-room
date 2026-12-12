@@ -105,6 +105,17 @@ initial=T.snapshot([T.publication.merge('timezone'=>'UTC')])
   }
 end
 member=T.snapshot([T.publication],[T.registration(51,user:'ŻANETA')])
+# A failed refresh above is not enough. Once the service has rejected the
+# action and a fresh open snapshot is available, expose manual Join again.
+writes=[]
+T.script(->(form){
+  choose(form,'Join tournament')
+  assert_equal([11],writes)
+  assert(actions(form).options.include?('Join tournament'), 'Reopened registration hid a manual retry')
+  form.cancel_button.trigger(:press)
+}) {
+  preview(initial,join:->(id){writes<<id;T.record('outside_window')},load:->{initial},alert:->(_m){}).wait
+}
 [T::ACTOR,'ŻANETA'.b.freeze].each do |actor|
   T.script(->(form){
     assert(!actions(form).options.include?('Join tournament'))

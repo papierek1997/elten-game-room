@@ -183,7 +183,7 @@
           "cs": "Když balíček dojde, odhozené karty se zamíchají k novému dobírání. Poslední odhozená zůstane dostupná pomocí Shift+D. Není-li už odkud vzít kartu, smíš vykládat a přikládat bez dobrání."
         },
         {
-          "cs": "Pokud není odkud dobírat a dvě celá kola tahů nikdo nevyloží ani nepřiloží kartu z ruky, kolo skončí. Každý si ponechá body za své vyložení, ale není vítěz kola ani závěrečné prémie."
+          "cs": "Kolo končí po dvou obězích stolu, pokud si nikdo nedobere ani nezahraje kartu z ruky. Je-li k dispozici už jen poslední odhozená karta, její zvednutí a opětovné odhození beze změny karet v ruce se nepočítá jako dobrání. Každý si ponechá body za své vyložení, ale není vítěz kola ani závěrečné prémie."
         }
       ]
     },

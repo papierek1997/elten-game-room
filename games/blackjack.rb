@@ -1,4 +1,5 @@
 require_relative "card_game"
+require_relative "public_event_replay"
 require_relative "base/round_tournament"
 require_relative "../lib/game_bots"
 require_relative "../lib/blackjack_auction"
@@ -10,6 +11,7 @@ module GameRoomGames
   using GameRoomLocalization::Translations
 
   class Blackjack < CardGame
+    include PublicEventReplay
     def round_pause_seconds(replay); social?(replay.state) ? 0 : GameRoomRoundPause::SECONDS; end
     CARD_HAND_ORDER = CardHandOrder.new(default_sort: 'none', sort_modes: %w[none], suits: PLAYROOM_SUIT_ORDER, ranks: CARD_RANKS)
     include PublicHistoryAnnouncements
@@ -26,6 +28,10 @@ module GameRoomGames
     def short_description; _("Beat the automatic dealer without exceeding 21; play with virtual table chips."); end
     def minimum_players; 2; end
     def maximum_players; 6; end
+    def session_history_capacity(options)
+      # Six people can make 41 betting decisions before even seeing a card.
+      32_768 if normalize_options(options)["round_limit"].to_i >= 20
+    end
     def supports_bots?; true; end
     def bot_strategy; @bot_strategy ||= GameRoomBots::HeuristicStrategy.new; end
     def rule_sections; generated_rule_sections; end
@@ -68,7 +74,11 @@ module GameRoomGames
       result
     end
 
-    def new_game_options(values); normalize_options(values).merge("blackjack_betting_version" => 2); end
+    def new_game_options(values)
+      result = super
+      result.delete("combined_pots") unless result["variant"] == "social"
+      result.merge("blackjack_betting_version" => 2)
+    end
 
     def notification_option_keys(_options); %w[variant round_limit starting_chips stake]; end
     # Half-chip units retain exact 3:2 payouts, even for an odd stake.
@@ -149,8 +159,7 @@ module GameRoomGames
       [:ok, event_plan(action, "")]
     end
 
-    def replay(session, events, repository)
-      players = repository.players_for(session)
+    private def initial_public_replay_state(players, session)
       options = options_from_json(session["options"])
       if GameRoomTournamentMarker.present?(session) && !options.key?("blackjack_betting_version")
         options = new_game_options(options)
@@ -161,18 +170,19 @@ module GameRoomGames
       enable_round_tournament(state, session)
       prepare_betting(state) if options["blackjack_betting_version"] == 1
       prepare_auction(state) if auction_rules?(options)
-      history, accepted, seen = [starting_history(players)], [], {}
-      events.each do |event|
+      state
+    end
+
+    private def reduce_public_events(state, events, repository, session, seen, history)
+      events.each_with_index do |event, index|
         break if state[:phase] == :finished
         event_id = repository.event_id(event)
         next if seen[event_id]
         actor = repository.actor_of(event, session)
         next unless apply_event(state, event, actor, event_id, history)
-        accepted << event
+        yield event, index
         seen[event_id] = true
       end
-      Replay.new(board: nil, players: players, current_player: state[:current_player], winner: state[:winner], draw: state[:draw],
-        accepted_events: accepted, history: history, state: state)
     end
 
     def bot_observation(replay, actor)
@@ -223,8 +233,7 @@ module GameRoomGames
       return super unless event["action"] == "deal"
 
       event_id = repository.event_id(event).to_i
-      replay.history.filter_map do |entry|
-        next unless entry.event_id.to_i == event_id
+      GameRoomSnapshot.history_for_event(replay.history, event_id).filter_map do |entry|
         entry.text if %i[deal initial_twenty_one].include?(entry.kind) ||
           (entry.kind == :dealt_hand && same_user?(entry.actor, viewer))
       end

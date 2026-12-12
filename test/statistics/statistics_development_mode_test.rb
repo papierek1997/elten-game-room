@@ -1,5 +1,6 @@
 require_relative "../support/settings_widget"
 require_relative "../support/host_source"
+require_relative "../support/statistics_tables"
 module Programs
   class ProgramError < StandardError; end
 end
@@ -8,6 +9,9 @@ end
 end
 
 original_name = Session.method(:name)
+original_token = Session.method(:token)
+login = 'initial'
+Session.define_singleton_method(:token) { login }
 original_client = EltenLink::Client.method(:new)
 original_queue = GameRoomStatistics::Queue.method(:new)
 original_storage = GameRoomAnalyticsStorage.method(:new)
@@ -72,6 +76,28 @@ begin
     collector = factory.room_presence_collector
     sports = factory.sports_rankings_service
     assert(service && collector && sports && factory.analytics_enabled?, "Normal mode no longer initializes analytics")
+    # A report already being paged uses the native UI token, not a job token.
+    # Revocation must also stop that captured store before another request.
+    api = StatisticsMemoryApi.new
+    table = api.tables.fetch(GameRoomStatistics::Schema::EVENTS)
+    service.store.instance_variable_set(:@api, api)
+    table.server_select_limit = 1
+    2.times do |i|
+      table.insert("event_key" => (i + 1).to_s * 64, "kind" => "visit", "game" => "",
+        "day_key" => 20260929, "mode" => "", "person" => i + 1)
+    end
+    all = GameRoomStatistics::Periods.options(today: Date.new(2026, 9, 29), years: []).last
+    table.after_select = ->(query, _) { $developer_mode = true if StatisticsMemoryTable.history_page?(query) }
+    begin
+      service.store.report(all)
+      raise "An in-flight report continued after disabling statistics"
+    rescue GameRoomStatistics::Unavailable
+      assert(table.queries.count { |q| StatisticsMemoryTable.history_page?(q) } == 1, "Wrong page at disable")
+    ensure
+      $developer_mode = false
+      table.after_select = nil
+    end
+    assert(service.store.report(all).fetch("visitors") == 2, "Re-enabled report did not recover")
     game = GameRoomGames::TicTacToe.new
     session = {"__id" => 7, "__players" => [user, "Bob"], "__statistics" => {
       "id" => "22222222-2222-4222-8222-222222222222", "mode" => "humans", "started_at" => 1_790_294_400}}
@@ -101,7 +127,8 @@ begin
 
     definitions = []
     extension = Object.new
-    extension.define_singleton_method(:trigger) { |_key| calls << :trigger }
+    triggered = []
+    extension.define_singleton_method(:trigger) { |key| calls << :trigger; triggered << key; true }
     factory.define_singleton_method(:extension) do |name, &registration|
       definition = Programs::Extensions::Definition.new(name)
       registration.call(definition)
@@ -112,11 +139,23 @@ begin
     schedules = definitions.first.schedules.select { |definition| %w[statistics_upload room_presence sports_rankings_upload].include?(definition.key) }
     assert(schedules.length == 3, "Telemetry lifecycle schedules are missing")
     context = Struct.new(:token).new(EltenAPI::Tasks::CancellationToken.new)
+    presence_job = factory.instance_variable_get(:@presence_job)
+    presence_job.instance_variable_set(:@clock, -> { Process.clock_gettime(Process::CLOCK_MONOTONIC) + 2 })
+    factory.analytics_tick
+    factory.sports_rankings_tick
+    assert(triggered.sort == schedules.map(&:key).sort, "Not all three tasks were queued before disable: #{triggered}")
+    triggered.clear
     $developer_mode = true
     calls.clear
     warnings.clear
     assert(factory.statistics_service.nil? && factory.room_presence_collector.nil? && factory.sports_rankings_service.nil?,
       'Development mode returned cached telemetry')
+    begin
+      sports.store.report(game: 'axel_pong', mode: 'singles', to_day: 20260929)
+      raise "A captured sports store read a report in development mode"
+    rescue GameRoomSportsRankings::Unavailable
+      assert(!calls.include?(:raw_sdk), "Disabled sports report reached the SDK")
+    end
     observer.call(session, replay)
     sports_observer.call(session, replay)
     app.send(:record_tournament_ranking, {}, {}, {}, [], 0)
@@ -143,12 +182,9 @@ begin
     start.call
     assert(warnings.empty?, "Normal-mode observers failed: #{warnings.inspect}")
     assert(!calls.include?(:write_storage), "Captured observers wrote storage on the calling thread")
-    # Presence intentionally coalesces for one second; advance its injected
-    # monotonic clock without sleeping. Worker callbacks do not bypass deadlines.
-    presence_job = factory.instance_variable_get(:@presence_job)
-    presence_job.instance_variable_set(:@clock, -> { Process.clock_gettime(Process::CLOCK_MONOTONIC) + 2 })
     factory.analytics_tick
     factory.sports_rankings_tick
+    assert(triggered.sort == schedules.map(&:key).sort, "Disabled callbacks stranded pending jobs: #{triggered}")
     schedules.each { |definition| definition.callback.call(context) }
     assert(calls.include?(:write_storage), "The managed worker did not persist staged statistics")
     assert(calls.include?(:source_snapshot) && calls.include?(:presence_publish) && calls.include?(:statistics_publish) && calls.include?(:sports_publish),
@@ -158,6 +194,10 @@ begin
     assert(warnings.empty?, "Normal-mode recovery emitted telemetry failures: #{warnings.inspect}")
     assert(data.fetch(GameRoomSportsRankings::Service::PATH).fetch('accounts').fetch(user.downcase).fetch('pending').empty?,
       'Normal-mode upload did not acknowledge preserved sports results')
+    login = login + '-next'
+    assert(!service.visit && !sports.send(:active_store_user), 'A captured callback ran after a same-account login change')
+    assert(!factory.statistics_service.equal?(service) && !factory.sports_rankings_service.equal?(sports) &&
+      !factory.room_presence_collector.equal?(collector), 'A new login reused an earlier analytics context')
     factory.stop_sports_rankings
     factory.stop_analytics
   end
@@ -165,6 +205,7 @@ ensure
   GameRoomClock.define_singleton_method(:synchronized?, original_clock_ready)
   $developer_mode = original_developer_mode
   Session.define_singleton_method(:name, original_name)
+  Session.define_singleton_method(:token, original_token)
   EltenLink::Client.define_singleton_method(:new, original_client)
   GameRoomStatistics::Queue.define_singleton_method(:new, original_queue)
   GameRoomAnalyticsStorage.define_singleton_method(:new, original_storage)

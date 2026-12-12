@@ -16,6 +16,15 @@ require_relative "../support/binary_rule_dictionary"
   layout = Struct.new(:form, :back_button).new(form, nil)
   GameRoomParticipantMenu.add_context_help(layout, [:table_options])
   raise "Incorrect short table help: #{field.get_tips.inspect}" unless field.get_tips == [expected]
+  lookups = 0
+  actions = [:table_options]
+  GameRoomParticipantMenu.add_context_help(layout, -> { lookups += 1; actions })
+  raise "Binding help rebuilt the context menu" unless lookups.zero?
+  raise "F1 missed the current options" unless GameRoomContextHelp.field_tips(field) == [expected]
+  raise "F1 resolved actions #{lookups} times" unless lookups == 1
+  actions.clear
+  raise "F1 retained an unavailable action" unless GameRoomContextHelp.field_tips(field).empty? && lookups == 2
+  actions << :table_options
   raise "Double punctuation" unless GameRoomContextHelp.shortcut_tip(entry.help_key, entry.label + ".") == expected
   raise "Binary shortcut label" unless (field.get_tips.first + " — skrót").valid_encoding?
 

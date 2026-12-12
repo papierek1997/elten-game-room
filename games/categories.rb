@@ -317,9 +317,33 @@ module GameRoomGames
       }
     end
 
+    # One native request can contain several commands, e.g. a full reveal.
+    # The envelope (not each answer) carries the identity of the prompt.
+    PromptCommand = Struct.new(:action, :value, :prompt_key, keyword_init: true)
+
     def action_for(selection, replay, actor, context: nil)
       return [:finished, nil] if replay.finished?
       state = replay.state
+      status, plan = plan_selection(selection, state, actor, context)
+      if status == :ok && (key = prompt_key(state, plan.events.first.action))
+        first = plan.events.first
+        plan.events[0] = PromptCommand.new(action: first.action, value: first.value, prompt_key: key)
+      end
+      [status, plan]
+    end
+
+    private def prompt_key(state, action)
+      # Starting a round already has an authenticated attempt and draw.
+      return if action == "category_round"
+      if action.start_with?("review_", "round_score", "round_finished") || action == "participants_departed"
+        "#{state[:attempt]}:#{state[:roster_revision]}"
+      else
+        # A concurrent answer is unaffected by another contestant leaving.
+        state[:attempt].to_s
+      end
+    end
+
+    private def plan_selection(selection, state, actor, context)
       kind = selection["kind"].to_s
       action = selection["action"].to_s
 
@@ -408,6 +432,11 @@ module GameRoomGames
       [round_id(replay.state), replay.state[:phase]]
     end
 
+    def automatic_storage_error(replay)
+      return super unless replay.state[:phase] == :answering
+      _("Your answers could not be saved on this device. They were not sent.")
+    end
+
     def concurrent_session_input?(before, after, selection)
       selection["kind"].to_s == "answer_sheet" && selection["action"].to_s == "submit" &&
         before.state[:phase] == :answering && after.state[:phase] == :answering &&
@@ -437,11 +466,14 @@ module GameRoomGames
     end
 
     def participant_status(replay, participant, connected: true)
-      return _("disconnected") if !connected
-
       state = replay.state
-      return _("judge") if same_user?(state[:judge], participant) && state[:phase] != :review
-      return _("judging") if same_user?(state[:judge], participant) && state[:phase] == :review
+      permanent = state.dig(:options, 'judge_mode') == JUDGE_MASTER
+      judge = permanent ? state[:permanent_judge] : state[:judge]
+      if connected && same_user?(judge, participant) && (permanent || !eliminated_from_game?(replay, participant))
+        return state[:phase] == :review ? _("judging") : _("judge")
+      end
+      return super { _("eliminated") } if eliminated_from_game?(replay, participant)
+      return super unless connected
       return _("finished") if state[:phase] == :finished
       return nil if !includes_player?(state[:active_players], participant)
 
@@ -613,7 +645,7 @@ module GameRoomGames
       missing = state[:commitments].keys.reject { |player| player_hash_key?(state[:reveals], player) }
       unless missing.empty?
         message += " " + _("Waiting for answers from: %{players}.") % { players: missing.map { |player| participant_name(player) }.join(", ") }
-        if owner?(state[:players], viewer) || same_user?(state[:judge], viewer)
+        if room_owner?(state, viewer) || same_user?(state[:judge], viewer)
           message += " " + _("You can begin review without the missing answers.")
         end
       end
@@ -667,14 +699,14 @@ module GameRoomGames
 
     def with_review_commands(surface, state, viewer)
       commands = []
-      if owner?(state[:players], viewer) || same_user?(state[:judge], viewer)
+      if room_owner?(state, viewer) || same_user?(state[:judge], viewer)
         commands << GameSurfaces::Command.new(
           id: "start_review",
           label: _("Begin review without missing answers"),
           enabled: true
         )
       end
-      if owner?(state[:players], viewer)
+      if room_owner?(state, viewer)
         commands << GameSurfaces::Command.new(
           id: "cancel_round",
           label: _("Cancel the round"),
@@ -685,7 +717,7 @@ module GameRoomGames
     end
 
     def with_cancel_command(surface, state, viewer)
-      return surface if !owner?(state[:players], viewer)
+      return surface unless room_owner?(state, viewer)
 
       composite(
         surface,

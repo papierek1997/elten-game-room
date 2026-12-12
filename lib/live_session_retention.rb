@@ -41,8 +41,10 @@ class GameRoomLiveSessionStore
       ids.to_h { |id| [id, true] }
     end
 
-    def replace_discovered_cache(found)
+    def replace_discovered_cache(found, source)
+      verify_discovery_source!(source)
       @mutex.synchronize do
+        raise GameRoomNetworkErrors::GamePaused unless @endpoint.equal?(source)
         retained = retained_room_ids
         protected = @discovered.select { |id, _| retained[id] }
         current = protected.merge(found)

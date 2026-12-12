@@ -66,7 +66,7 @@
           "en": "The usual target is 11 points, with a two-point lead needed to win. Play continues at 11–10, but 12–10 wins the match. Press S for the current score."
         },
         {
-          "en": "In a match without bots, Ctrl+W hurries an opponent who is delaying their serve. They have ten seconds to serve or you get a point. You can hurry them again after fifteen seconds."
+          "en": "In a match without bots, Ctrl+W hurries an opponent who is delaying their serve. They have ten seconds to serve or you get a point. You must wait fifteen seconds between your own warnings. Your partner in doubles has a separate timer."
         }
       ]
     },
@@ -98,7 +98,7 @@
           "en": "Repeat that order until the point ends. You cannot take your partner's ball, even if you are closer to it."
         },
         {
-          "en": "The opening serving team is chosen at random. The server and receiver change every two points. Their names are announced, and T repeats them. S reads the teams and score."
+          "en": "The opening serving team is chosen at random. The server and receiver change every two points. Their names are announced, and T repeats them. S reads the teams and score. You can serve as soon as the match starts. After a point, the 2.7-second delay runs from the scheduled score announcement. Announcing the server and receiver does not restart it."
         },
         {
           "en": "The two partners have different movement sounds. The first player on each team also has a lower-pitched serve and hit sound than the second."

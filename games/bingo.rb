@@ -173,7 +173,8 @@ module GameRoomGames
     def participant_status(replay, participant, connected: true)
       player = player_key(replay.state, participant)
       return super unless player && replay.state[:tickets][player]
-      _("Marked %{count} of %{total}") % {count: replay.state[:marks][player].size, total: replay.state[:tickets][player].compact.count(&:positive?)}
+      progress = _("Marked %{count} of %{total}") % {count: replay.state[:marks][player].size, total: replay.state[:tickets][player].compact.count(&:positive?)}
+      super { progress }
     end
 
     def surface_spec(replay, viewer)

@@ -114,6 +114,8 @@ module GameRoomBilliards
         _('After %{count} cushion contacts, the cue ball hits %{ball}.') % {count: count, ball: ball(target[:a] == cue_id ? target[:b] : target[:a], discipline: discipline)}
       elsif target
         _('After %{count} cushion contacts, the cue ball enters %{pocket}.') % {count: count, pocket: pocket(target[:pocket])}
+      elsif count > 1
+        _('After %{count} cushion contacts, the cue ball stops without hitting an object ball.') % {count: count}
       else
         _('No object ball is reached after the rebound.')
       end

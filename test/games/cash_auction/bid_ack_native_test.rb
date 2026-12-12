@@ -107,9 +107,9 @@ Time.define_singleton_method(:now) { Time.at(clock.value) }
 begin
   [false, true].each do |inline|
     [
-      [:unchanged, '125', nil, ''], [:new_draft, '125', '500', '500'],
+      [:unchanged, '125', nil, '150'], [:new_draft, '125', '500', '500'],
       [:retyped_same, '125', '125', '125'], [:different_session, '125', nil, '125'],
-      [:invalid, '99999999', nil, ''], [:invalid, '1', nil, ''],
+      [:invalid, '99999999', nil, '100'], [:invalid, '1', nil, '100'],
       [:invalid, '99999999', '500', '500'], [:invalid, '1', '1', '1'],
       [:deadline, '125', nil, '125']
     ].each do |boundary, initial, edit_while_pending, expected|
@@ -155,22 +155,25 @@ begin
           raise 'Current inline receipt did not present its own events and history once' unless
             presented == [[:events, f.wait.replay], [:history, f.wait.replay]] && !f.wait.replay.equal?(original_replay)
         end
-        raise "#{inline ? 'inline' : 'ordinary'} #{boundary}: ACK cleared or retained the wrong native draft" unless f.field.text == expected
+        if edit_while_pending
+          raise 'ACK overwrote newer input' unless f.field.text == edit_while_pending
+        end
         f.refresh
         raise "#{inline ? 'inline' : 'ordinary'} #{boundary}: refresh restored the submitted bid from stale saved state" unless f.field.text == expected
         inserted = f.h.events('Alice').drop(before)
         if boundary == :invalid
-          error = f.h.game.move_error_for(:invalid_bet, replay: f.wait.replay, actor: 'Alice')
+          error = f.h.game.move_error_for(:invalid_bet, selection: submitted, replay: f.wait.replay, actor: 'Alice')
           raise 'Invalid amount should report the limit once without placing a bid' unless inserted.empty? && f.alerts == [error]
           unless edit_while_pending
-            raise 'Refusal moved the cursor or focus' unless [f.field.index, f.field.check] == [0, 0] && f.layout.focus_location == [:game, 0]
+            raise 'Refusal lost the selected minimum or focus' unless [f.field.index, f.field.check] == [0, 3] && f.layout.focus_location == [:game, 0]
             f.wait.action = nil
             f.type_digits('150') # no selection, deletion or replacement before retry
             f.enter
             f.submit(inline: inline)
+            f.refresh
             retry_bids = f.h.events('Alice').drop(before)
             raise 'Retry did not place exactly the corrected bid' unless retry_bids.length == 1 && retry_bids.first['action'] == 'bid' &&
-              f.h.replay('Alice').state[:highest] == 150 && f.field.text.empty? && f.alerts == [error]
+              f.h.replay('Alice').state[:highest] == 150 && f.field.text == '175' && f.alerts == [error]
           end
         else
           raise 'ACK test did not append exactly the original bid' unless inserted.length == 1 && inserted.first['action'] == 'bid' && inserted.first['value'].split('|').last == initial
@@ -194,7 +197,7 @@ begin
       f = CashBidAcknowledgementFixture.new(clock)
       guest = nil
       begin
-        f.type('200')
+        f.type('301') # Beats 300 but not the new 330 minimum.
         f.enter
         raise 'Fixture did not capture the opening bid' unless f.wait.replay.state[:highest].zero?
         guest = runner_for(f.h, 'Bob')
@@ -211,9 +214,10 @@ begin
           end
         end
         f.submit(inline: inline)
-        expected = rematch ? [] : ['Enter an amount above 300 and at most 9900, or press A to go all-in.']
+        expected = rematch ? [] : ['Minimum bid: 330.']
         raise "A rejected bid must explain the latest offer exactly once: #{f.alerts.inspect}" unless f.alerts == expected
-        raise 'Late refusal edited a different game or retained the invalid bid' unless f.field.text == (rematch ? '200' : '')
+        f.refresh unless rematch
+        raise 'Late refusal edited a different game or retained the invalid bid' unless f.field.text == (rematch ? '301' : '330')
         raise 'Refusal should not post a second bid' unless before == f.h.events('Alice').length && f.h.replay('Alice').state[:highest] == 300
       ensure
         EltenAPI::Tasks.bid_ack_after_probe = nil
@@ -242,10 +246,11 @@ begin
       raise 'A valid second bid required another Enter after the previous write' unless
         seen && f.screen.send(:pending_move_ready?)
       f.h.as('Alice') { f.screen.send(:submit_pending_move) }
+      f.refresh
       bids = f.h.replay('Bob').accepted_events.select { |row| row['action'] == 'bid' }
       raise 'Lost or duplicated a bid, or cleared the wrong draft' unless
         bids.map { |row| row['value'].split('|').last } == %w[125 400] &&
-        f.field.text.empty? && f.alerts.empty? && !f.screen.send(:pending_move_ready?)
+        f.field.text == '440' && f.alerts.empty? && !f.screen.send(:pending_move_ready?)
     ensure
       EltenAPI::Tasks.bid_ack_probe = nil
       f.close

@@ -66,6 +66,7 @@ assert(move(game, s, "play", tile: "460", target: "p0").first == :ok && !s[:trai
 s = trains(game, { "A" => %w[660], "B" => %w[000 120] })
 assert(move(game, s, "play", tile: "660", target: "p0").first == :ok && s[:phase] == :round_complete, "last double wins immediately")
 assert(s[:scores] == { "A" => 0, "B" => 13 }, "blank always ten, with other tile")
+assert(!game.send(:current_turn_shortcut_text, replay_of(s), "B").include?("Cover"), "T requested cover after last double won the round")
 assert(game.send(:hand_points, ["000"]) == 10, "sole blank ten")
 
 # Both initially cannot play. Opening B's train enables A's 9, so no block.

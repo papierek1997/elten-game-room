@@ -75,6 +75,20 @@ app.ordinary_tournament_overview(publication,workspace:workspace,context: :conte
 app.ordinary_tournament_overview(publication.merge('__insertion_user'=>'Bob'),workspace:workspace,context: :context,lease: :lease,match_controls:true)
 assert_equal([true,false,false],overview_calls.map{|value|value[:include_match_status]})
 assert(overview_calls.all?{|value|value[:context]==:context && value[:lease]==:lease},'Read-only overview lost its UI lease')
+notices.clear
+key=JSON.generate('author'=>'alice','publication_key'=>'fixture-publication')
+app.instance_variable_set(:@ordinary_tournament_services,{key=>service})
+errors=[GameRoomTournaments::OrdinaryMatchService::Blocked.new(:source_changed), IOError.new('lost reply')]
+service.define_singleton_method(:take_error){errors.shift}
+read=-> {app.ordinary_tournament_overview(publication,workspace:workspace,context: :context,lease: :lease,match_controls:true)}
+assert(read.call.nil? && notices.size==1 && notices.first.include?('source_changed'), 'Lost tournament failure reason')
+assert(read.call.nil? && notices.size==2 && !notices.last.include?('lost reply'), 'Missing publication failure notice')
+assert_equal(3,overview_calls.size,'Attempted to show a stale result after an error')
+assert_equal(:overview,read.call,'Cannot open matches after handling the failure')
+assert_equal(2,notices.size,'Repeated an already consumed failure')
+bug=NoMethodError.new('unexpected failure')
+errors << bug
+assert_equal(bug,assert_raises(NoMethodError){read.call},'A programming failure must retain its identity')
 entry=EltenGameRoom.new
 checked=0
 attached=false

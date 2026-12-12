@@ -3,6 +3,7 @@ require_relative '../support/dealt_card_games'
 require_relative '../support/bridge'
 require_relative '../support/blackjack'
 require_relative '../../lib/game_screen'
+require_relative '../../games/poker'
 
 GameRoomLocalization.boot(settings: {'interface_language'=>'en'}, host_language:'en')
 Session.name = 'Alice'
@@ -21,6 +22,25 @@ def assert_label_order(text, cards)
     position = text.index(card.label, offset)
     assert(position, "Readout lost displayed card #{card.label}: #{text}")
     offset = position + card.label.length
+  end
+end
+
+game = GameRoomGames::Poker.new
+players = %w[Alice Bob]
+state = game.send(:initial_state, players, game.new_game_options({'variant'=>'draw'}))
+state.update(hands: {'Alice'=>%w[JS 4D 9C KS 5H], 'Bob'=>[]}, phase: :exchange, current_player: 'Alice')
+view = GameRoomGames::Replay.new(players: players, state: state, current_player: 'Alice', history: [], accepted_events: [])
+surface = GameSurfaces.build(game.surface_spec(view, 'Alice'))
+keys = game.game_shortcuts(view, 'Alice').to_h { |key| [key.key, key] }
+%w[colour number number].each do |mode|
+  surface.handle_command('sort_cards', 'mode'=>mode, 'toggle'=>true)
+  cards = surface.displayed_hand_cards('poker_exchange')
+  assert(cards.size == 5, 'five-card exchange did not expose a hand')
+  assert_label_order(hand_readout(game, view, surface, keys.fetch('d')), cards)
+  cards.each_with_index do |card, i|
+    key = keys.fetch((i+1).to_s)
+    assert(hand_readout(game, view, surface, key) == card.label, "Poker: position #{i+1} ignored #{mode} order")
+    assert(hand_readout(game, view, nil, key) == key.message, 'Poker lost fallback outside the sortable hand')
   end
 end
 

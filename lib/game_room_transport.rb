@@ -180,8 +180,8 @@ class GameRoomTransport
     @live_store.append_activity(**arguments)
   end
 
-  def activity_records(table_or_id)
-    @live_store.activity_records(table_or_id)
+  def activity_records(table_or_id, **options)
+    @live_store.activity_records(table_or_id, **options)
   end
 
   def start_game(**arguments)
@@ -257,8 +257,7 @@ class GameRoomTransport
         table_id: table_id,
         invitation_id: invitation_id,
         participant_metadata: { "table_id" => table_id.to_i }
-      )
-      @mutex.synchronize { @newly_joined[[table_id.to_i, current_user.downcase]] = true } if accepted
+      ) { |token| remember_admission(table_id, current_user, token) }
       return accepted
     end
     status = establish_membership_status(table_id: table_id, owner: owner, capacity: capacity, user: current_user, table: table)
@@ -267,9 +266,10 @@ class GameRoomTransport
 
   def establish_membership_status(table_id:, owner:, capacity:, user:, table: nil)
     candidate = table || { "__id" => table_id, "owner" => owner, "max_players" => capacity }
-    status = @live_store.join_room(candidate, user.to_s)
-    @mutex.synchronize { @newly_joined[[table_id.to_i, user.to_s.downcase]] = true } if status == :joined
-    status
+    @live_store.join_room(candidate, user.to_s) do |token, joined_table|
+      yield token, joined_table if block_given?
+      remember_admission(table_id, user, token)
+    end
   end
 
   def wait_for_membership(table_id:, timeout: 10.0)
@@ -300,7 +300,8 @@ class GameRoomTransport
   end
 
   def consume_new_join(table_id, user)
-    @mutex.synchronize { @newly_joined.delete([table_id.to_i, user.to_s.downcase]) == true }
+    token = @mutex.synchronize { @newly_joined.delete([table_id.to_i, user.to_s.downcase]) }
+    !token.nil? && membership_token(table_id).equal?(token)
   end
 
   def invite_user(table_id:, user:, metadata:)
@@ -384,6 +385,10 @@ class GameRoomTransport
       end
       (@session_feeds || {}).fetch(table_id.to_i, []).each { |feed| feed.notify(kind, value) }
     end
+  end
+
+  def remember_admission(table_id, user, token)
+    @mutex.synchronize { @newly_joined[[table_id.to_i, user.to_s.downcase]] = token }
   end
 
   def prune_pending_rooms(retained)

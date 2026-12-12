@@ -25,6 +25,7 @@ languages.each do |language, (range, repeat, hints)|
     expected_instruction = {'guess_number' => range, 'count_ducks' => repeat}.fetch(kind, '')
     assert_equal(expected_instruction, instruction, "#{language}: no repeated auto-submit explanation for #{kind}")
     hint = presentation.digit_hint(kind, view)
+    assert_equal('', hint, 'Early answer length during playback') if kind == 'count_ducks'
     assert_equal([expected_instruction, hint].reject(&:empty?).join(' '), output[:instruction])
     assert_equal(presentation.answer_digits(kind, view), output[:auto_submit_length])
 
@@ -40,7 +41,9 @@ languages.each do |language, (range, repeat, hints)|
 
     acknowledge_challenge(model)
     responding = ENGINE.view(model, seat: 0)
-    assert_equal(hint, presentation.project(kind: kind, view: responding, viewer: 0, previous_view: view)[:announcement])
+    response_hint = presentation.digit_hint(kind, responding)
+    assert(!response_hint.empty?, 'Missing hint when counting finishes')
+    assert_equal(response_hint, presentation.project(kind: kind, view: responding, viewer: 0, previous_view: view)[:announcement])
     assert_equal('', presentation.project(kind: kind, view: responding, viewer: 0, previous_view: responding)[:announcement])
   end
 end

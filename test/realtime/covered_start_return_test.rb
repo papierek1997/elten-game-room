@@ -16,6 +16,16 @@ class CoveredStartHostScene
   prepend EltenAPI::UI
 end
 
+# Returning from another thread makes native Form#focus request a fresh
+# window snapshot before the first sampled game frame.
+module EltenWindow
+  def self.activation_input_blocked?; false; end
+  def self.keyboard_flags_driven?; false; end
+  def self.keyboard_event_driven?; true; end
+  def self.keyboard_pressed_implies_held?; false; end
+  def self.consume_keyboard_snapshot; ["\0" * 256, []]; end
+end
+
 class CoveredStartKeyboard
   attr_reader :now
   def initialize

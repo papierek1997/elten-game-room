@@ -18,7 +18,10 @@ module GameSurfaces
       queue(:down) if unmodified_press?(:key_down, 0x28)
       queue(:left) if unmodified_press?(:key_left, 0x25)
       queue(:right) if unmodified_press?(:key_right, 0x27)
-      queue(:throw) if unmodified_press?(:key_space, 0x20)
+      # The initial Space starts aiming. Native repeat is useful for arrows
+      # but is not a second, deliberate press to release the dart.
+      queue(:throw) if unmodified_press?(:key_space, 0x20) &&
+        (!respond_to?(:key_first_pressed?, true) || key_first_pressed?(0x20))
     end
 
     def take_input

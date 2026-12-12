@@ -160,6 +160,7 @@ module GameRoomGames
         return
       end
       state.merge!(audit)
+      state.fetch(:tournament_checkpoint)['event_id'] = repository.event_id(event)
       audit_history.select { |entry| [:score, :result].include?(entry.kind) }.each do |entry|
         entry.event_id = repository.event_id(event)
         history << entry

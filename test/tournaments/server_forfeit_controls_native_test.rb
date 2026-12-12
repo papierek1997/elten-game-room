@@ -54,8 +54,17 @@ driver.step('Tournament matches') do |form|
   F.button(form,'Back').press
 end
 control=GameRoomTournaments::LocalTestDialogs::Owner.new(-> {F::OWNER},->(message){raise message})
-GameRoomTournaments::ServerScheduleOverview.new(program:fixture[:program],workspace:workspace,owner:control,
-  publication:{'title'=>'Forfeit controls','__insertion_user'=>F::OWNER,'publication_key'=>'fixture'}).run
+screen=GameRoomTournaments::ServerScheduleOverview.new(program:fixture[:program],workspace:workspace,owner:control,
+  publication:{'title'=>'Forfeit controls','__insertion_user'=>F::OWNER,'publication_key'=>'fixture'})
+summary={'resolution'=>'administrative','winners'=>[owner],'places'=>[[owner],['second'],['third']],'forfeits'=>[]}
+label=->(changes) do
+  receipt=match.slice('match_id','leg').merge('kind'=>'ordinary-match-forfeit-v3','summary'=>summary.merge(changes))
+  screen.send(:match_label,match,[owner,'second','third'],receipt,{})
+end
+assert(!label.call({}).include?('Forfeit'),'A manually entered placement is not a forfeit')
+assert(!label.call('resolution'=>'all_zero').include?('Forfeit'),'Zero for all is not a forfeit')
+assert_equal(1,label.call('forfeits'=>['third']).scan('Forfeit').size)
+screen.run
 driver.finish
 assert_equal(1,calls.size)
 assert_equal(nil,calls.first[2],'Overview must open the shared editor, not preselect a losing player')

@@ -119,6 +119,21 @@ module GameSurfaces
       [@prompt, @answer, @submit].compact + @extra_buttons
     end
 
+    # A changing suggestion must not replace the field (or break a pending
+    # submission's receipt). Rebuild normally for a new question or controls.
+    def reusable_for?(spec)
+      @mode == :text && @spec.select_default && spec.is_a?(QuestionSpec) &&
+        @spec.to_h.except(:value, :prompt) == spec.to_h.except(:value, :prompt)
+    end
+
+    def update_spec(spec)
+      replace = showing_default? && @spec.value != spec.value
+      @spec = spec
+      @answer.header = spec.prompt.to_s
+      reset_text_answer if replace
+      self
+    end
+
     def attach_form(form)
       return unless @prompt
 
@@ -129,8 +144,10 @@ module GameSurfaces
     def state
       case @mode
       when :text
-        { "text" => @answer.text.to_s, "index" => @answer.index,
+        result = { "text" => @answer.text.to_s, "index" => @answer.index,
           "check" => @answer.check, "question_id" => @spec.id }
+        result["showing_default"] = true if showing_default?
+        result
       when :single_choice, :multiple_choice
         index = @answer.index.to_i - (prompt_in_choices? ? 1 : 0)
         result = {"question_id" => @spec.id.to_s}
@@ -167,7 +184,7 @@ module GameSurfaces
       return false unless selection['action'] == 'submit' ||
         @spec.extra_commands.to_a.any? { |command| command.id.to_s == selection['action'] }
 
-      clear_text_answer
+      reset_text_answer
       true
     end
 
@@ -193,6 +210,9 @@ module GameSurfaces
     def build_answer_control(state)
       case @mode
       when :text
+        use_default = @spec.select_default &&
+          (state_value(state, "text", nil).nil? || state_value(state, "showing_default", false))
+        state = {} if use_default
         text = state_value(state, "text", @spec.value.to_s)
         flags = @spec.read_only == true ? EditBox::Flags::ReadOnly : 0
         control = AnswerText.new(
@@ -208,9 +228,10 @@ module GameSurfaces
         # to an Integer or dropping typed leading zeroes.
         control.permitted_characters.concat(('0'..'9').to_a) if @spec.digits_only == true
         control.restore_selection(
-          index: state_value(state, "index", text.length),
+          index: state_value(state, "index", use_default ? 0 : text.length),
           check: state_value(state, "check", text.length)
         )
+        @default_generation = control.game_room_edit_generation if use_default
         control
       when :information
         RefreshAwareEditBox.new(
@@ -276,13 +297,20 @@ module GameSurfaces
       [@answer.object_id, @answer.game_room_edit_generation]
     end
 
-    def clear_text_answer
+    def showing_default?
+      @spec.select_default && @default_generation == @answer.game_room_edit_generation &&
+        @answer.index == 0 && @answer.check == @answer.text.to_s.length
+    end
+
+    def reset_text_answer
+      text = @spec.select_default ? @spec.value.to_s : ""
       if @answer.respond_to?(:set_text)
-        @answer.set_text("")
+        @answer.set_text(text)
       else
-        @answer.text = ""
+        @answer.text = text
       end
-      @answer.restore_selection(index: 0, check: 0)
+      @answer.restore_selection(index: 0, check: text.length)
+      @default_generation = @answer.game_room_edit_generation if @spec.select_default
     end
 
     def answer_value

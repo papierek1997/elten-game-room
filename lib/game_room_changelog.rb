@@ -962,6 +962,33 @@ module GameRoomChangelog
         "Widget shortcuts no longer create another table while your current table is open. If you are still at a table but its window is closed, you can choose to return to it instead of creating a new one. Thanks to postukujący for the widget fix!",
         "General statistics for longer periods, such as the last 30 days or a calendar year, are faster to load. Changing the period cancels the previous read."
       ].freeze
+    ).freeze,
+    Entry.new(
+      version: "2.0.6.21",
+      build: 284,
+      changes: [
+        "In Cash Auction, the minimum raise is 10% of the highest bid or 25% of the opening payment, whichever is greater. You can still go all in for less.",
+        "The bidding field in Cash Auction now shows the lowest valid bid, with the amount selected. Press Enter to accept it or type your own bid.",
+        "Fixed scoring in the final round and tie-breaks in Cash Auction.",
+        "Fixed buzzer behavior in UNO. In No Mercy, the game now distinguishes regular sixes from Draw Six cards.",
+        "Fixed how pots are distributed in Poker, Blackjack, Blackjack Dice and Dice poker.",
+        "In Blackjack Dice, the correct player now starts the next round after an elimination.",
+        "Fixed a bug in Monopoly that could prevent a property auction from starting after a player paid to leave jail.",
+        "Fixed issues that could bring games of Reversi, Rummy and Poker to a halt.",
+        "In Mahjong, fixed some missing moves and improved how points and deposits are announced in Riichi.",
+        "In Duck Racing, fixed super challenges and the challenge timer after a player is replaced.",
+        "In Axel Pong, the paddle no longer moves unintentionally when you return from chat. Audio Ball now detects short key presses more reliably.",
+        "In Darts, holding down Space as you start aiming no longer throws the dart by accident.",
+        "Improved bot play in several games, including Spades and Dice poker.",
+        "In Typoholism, improved how the game saves your place in books, resumes exercises and transfers texts when the host changes.",
+        "Fixed issues with tournament notifications, partner matching, forfeits, tie-breaks and the order of players in the standings.",
+        "Improved invitations, returning to a table, replacing players and transferring the host role.",
+        "Improved game saving and resuming, as well as browsing, seeking through and sharing replays.",
+        "Statistics load faster and rankings work more reliably, especially after switching accounts or briefly losing your connection.",
+        "Improved performance during long games and reduced the risk of very long games ending unexpectedly.",
+        "Revised the README and the rules of 24 games. Added missing information and clarified the controls and scoring.",
+        "Made many other improvements to stability, keyboard navigation, announcements and accessibility."
+      ].freeze
     ).freeze
   ].freeze
 

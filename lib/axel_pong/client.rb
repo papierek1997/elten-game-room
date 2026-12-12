@@ -242,6 +242,8 @@ module GameRoomPong
       detach_view
       @channel&.close
       @audio.close
+    ensure
+      close_recording
     end
 
     def show_settings

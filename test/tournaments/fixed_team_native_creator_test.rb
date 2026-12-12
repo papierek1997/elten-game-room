@@ -7,8 +7,9 @@ alice=broker.endpoint('Alice').create(metadata:{'owner'=>'Alice'},participant_me
 broker.endpoint('Bob').discover_sessions(sources:[:public]).items.first.join
 alice.transfer_ownership(alice.participants.find { |person|person.user=='Bob' })
 archive=broker.dump
-assert(!archive.fetch('cores').first.key?('creator'), 'The SDK fixture field entered the exact archive schema')
+assert((archive.fetch('cores').first.keys & %w[creator grants]).empty?, 'SDK fixture fields entered the exact archive schema')
 restored=TournamentFixedTeamNativeService::Broker.new(archive)
+assert_equal({},restored.cores.fetch(alice.id).grants)
 assert_equal('Bob',restored.cores.fetch(alice.id).owner)
 assert_equal([alice.id],restored.endpoint('Alice').discover_sessions(sources:[:created]).items.map(&:id),
   'Cold restore confused the original creator with the current native owner')

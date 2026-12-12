@@ -1,4 +1,5 @@
 class GameRoomLiveSessionStore
+  class ArchiveTooLarge < ArgumentError; end
   module Archive
     private
 
@@ -17,11 +18,11 @@ class GameRoomLiveSessionStore
           chunks << current unless current.empty?
           current = []
         end
-        raise ArgumentError, 'The saved game is too large to restore safely' unless fits.call(current + [event], chunks.length)
+        raise ArchiveTooLarge, 'The saved game is too large to restore safely' unless fits.call(current + [event], chunks.length)
         current << event
       end
       chunks << current unless current.empty?
-      raise ArgumentError, 'The saved game is too large to restore safely' if chunks.length > entry_limit - 8
+      raise ArchiveTooLarge, 'The saved game is too large to restore safely' if chunks.length > entry_limit - 8
       chunks
     end
 

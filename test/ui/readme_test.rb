@@ -46,7 +46,7 @@ assert(paths.keys.sort == manifest.fetch("supported_languages").sort, "Every int
 assert(paths.values.sort == (["README.md"] + GameRoomReleaseFiles::README_TRANSLATIONS).sort, "README runtime and installer lists differ")
 assert(GameRoomReadmeView.path("future") == paths.fetch("en"), "Future unknown language has no English fallback")
 source = File.read(File.join(root, "README.md"), encoding: "UTF-8")
-taboo_intro = "W grze taboo potrzebujesz komunikacji z innymi graczami. Możesz użyć do tego konferencji w eltenie, innego komunikatora lub grać na żywo."
+taboo_intro = "W grze Taboo potrzebujesz komunikacji z innymi graczami. Możesz użyć do tego konferencji w ELTEN-ie, innego komunikatora lub grać na żywo."
 assert(source.gsub(/\s+/, " ").include?(taboo_intro), "Polish Taboo introduction differs from the requested text")
 levels = source.lines.filter_map { |line| line[/\A(#+) /, 1]&.length }
 bullets = source.lines.count { |line| line.start_with?("- ") }
@@ -102,7 +102,7 @@ paths.each do |language, path|
     assert(markdown.lines.any? { |line| line.chomp == "### #{name}" },
       "#{language}: the ranking heading for #{id} does not match the game picker")
   end
-  assert(!catalogue.match?(/Ctrl\+|Shift\+|\b(?:Enter|F1)\b/),
+  assert(!catalogue.match?(/Ctrl\+|Shift\+|\b(?:Enter|F1)\b|\b7–5–1\b|\b5–4–2–2\b/),
     "#{language}: game instructions returned to the catalogue")
   assert(!markdown.match?(/Liblouis|ura-dora|Palifico|Calza|\bWPM\b|la partage/),
     "#{language}: game-specific implementation or scoring instructions returned to README")
@@ -126,6 +126,19 @@ paths.each do |language, path|
   contents_titles = markdown.lines.filter_map { |line| line[/\A- \[([^\]]+)\]\(#/, 1] }
   assert(contents_titles.select { |title| chapters.include?(title) } == chapters.drop(1),
     "#{language}: contents omit, duplicate or reorder an application chapter")
+  # Direct links let a reader reach a replay or a match without traversing
+  # all the instructions for saves or tournaments. Each target is opened below.
+  shortcuts = {
+    'pl' => ['Historie i powtórki', 'Jak rozpocząć mecz'],
+    'en' => ['Histories and replays', 'Starting a match'],
+    'cs' => ['Historie a záznamy', 'Jak zahájit zápas'],
+    'es' => ['Historiales y repeticiones', 'Iniciar un partido'],
+    'ru' => ['Истории и повторы', 'Как начать матч']
+  }.fetch(language)
+  nested_titles = markdown.lines.filter_map { |line| line[/\A  - \[([^\]]+)\]\(#/, 1] }
+  shortcuts.each do |title|
+    assert(nested_titles.count(title) == 1, "#{language}: expected a single contents link to #{title}")
+  end
   contents_index = contents_titles.index(tournament_title)
   assert(contents_index && contents_titles[contents_index + 1] == help_title,
     "#{language}: contents order differs from the tournament chapter order")
@@ -137,7 +150,7 @@ paths.each do |language, path|
   assert(!markdown.include?(cancel_forfeit_key), "#{language}: obsolete separate started-match forfeit shortcut")
   assert(markdown.lines.filter_map { |line| line[/\A(#+) /, 1]&.length } == levels, "#{language}: section structure differs from the user's README")
   assert(markdown.lines.count { |line| line.start_with?("- ") } == bullets, "#{language}: missing list entries")
-  %w[Ctrl+R Ctrl+W Ctrl+I Ctrl+Shift+I Ctrl+J Ctrl+T Ctrl+Shift+T Ctrl+O Ctrl+M Ctrl+Shift+M Ctrl+Shift+R Ctrl+Shift+P Ctrl+Q Ctrl+X Ctrl+F1 Ctrl+F4 Ctrl+P Ctrl+N Ctrl+S Ctrl+Shift+S Ctrl+Home Ctrl+End Shift+C Shift+H Shift+M].each do |key|
+  %w[Ctrl+R Ctrl+W Ctrl+I Ctrl+Shift+I Ctrl+J Ctrl+Shift+J Ctrl+T Ctrl+Shift+T Ctrl+O Ctrl+M Ctrl+Shift+M Ctrl+Shift+R Ctrl+Shift+P Ctrl+Q Ctrl+X Ctrl+F1 Ctrl+F4 Ctrl+P Ctrl+N Ctrl+S Ctrl+Shift+S Ctrl+Home Ctrl+End Shift+C Shift+H Shift+M].each do |key|
     assert(markdown.include?(key), "#{language}: missing shortcut #{key}")
   end
   visited = false

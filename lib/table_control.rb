@@ -1,6 +1,7 @@
 require "json"
 require "digest"
 require_relative "game_participants"
+require_relative "game_session_clock"
 
 # A control record is not authoritative merely because it says "owner".
 # Its digest must be anchored in the native session's owner-only discovery
@@ -52,9 +53,17 @@ class GameRoomTableControl
       GameRoomParticipants.unique(players).size == players.size
   end
 
+  def self.valid_archived_change?(event)
+    event.is_a?(Hash) && (event.keys - %w[id players game_time]).empty? &&
+      event['id'].is_a?(Integer) && event['id'].positive? && valid_players?(event['players']) &&
+      (!event.key?('game_time') || GameRoomSessionClock.valid_event_time?(event['game_time']))
+  end
+
   def players(session_id, initial:, before: Float::INFINITY)
-    changes = replacements(session_id, initial: initial, before: before)
-    changes.empty? ? initial.dup : changes.last.packet['data']['players'].dup
+    records = @rosters&.dig(session_id.to_i, initial.length)
+    return initial.dup unless records
+    record = last_before(records, before)
+    record ? record.packet['data']['players'].dup : initial.dup
   end
 
   def replacements(session_id, initial:, before: Float::INFINITY)
@@ -89,19 +98,39 @@ class GameRoomTableControl
       cursor = data["previous"]
       if cursor == nil
         @complete = true
+        index_rosters
         return
       end
     end
   end
 
+  # Only the authenticated chain, in server order. A roster of another
+  # length is ignored by replacements too. Unconfirmed prefixes have no index.
+  private def index_rosters
+    @records.each do |record|
+      data = record.packet['data']
+      next unless data['players']
+      @rosters ||= {}
+      by_size = (@rosters[data['session_id']] ||= {})
+      (by_size[data['players'].length] ||= []) << record
+    end
+  end
+
+  private def last_before(records, position)
+    return records.last if records.empty? || records.last.sequence < position
+    index = records.bsearch_index { |record| record.sequence >= position }
+    records[index - 1] if index.positive?
+  end
+
   def owner_at(sequence)
     return nil unless @complete
-    @records.reverse_each do |record|
-      data = record.packet["data"]
-      from = data["from"]
-      return data["owner"] if (from.zero? ? record.sequence : from) <= sequence
-    end
-    @founder
+    return @founder if @records.empty?
+    # Ownership starts at the entry itself. Only a root checkpoint can
+    # additionally cover the prefix before that entry (see valid_data?).
+    record = last_before(@records, sequence + 1)
+    return record.packet['data']['owner'] if record
+    root = @records.first.packet['data']
+    root['from'].positive? && root['from'] <= sequence ? root['owner'] : @founder
   end
 
   def controllers(session_id, before: Float::INFINITY)
@@ -119,11 +148,9 @@ class GameRoomTableControl
   end
 
   def epoch_at(sequence)
-    @records.reverse_each do |record|
-      next unless record.sequence < sequence
-      return @record_epochs[record.sequence] || self.class.anchor(record)['digest']
-    end
-    'initial'
+    record = last_before(@records, sequence)
+    return 'initial' unless record
+    @record_epochs[record.sequence] || self.class.anchor(record)['digest']
   end
 
   def current_owner
@@ -131,6 +158,6 @@ class GameRoomTableControl
   end
 
   def authoritative_record?(record)
-    @complete && @records.include?(record)
+    @complete && @records.bsearch { |entry| entry.sequence >= record.sequence } == record
   end
 end

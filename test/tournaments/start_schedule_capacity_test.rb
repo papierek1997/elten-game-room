@@ -3,6 +3,27 @@ require_relative '../../lib/tournaments/public_service'
 include TournamentPublicServiceSupport
 include GameRoomTest::Assertions
 
+# Eight units play one group phase, two knockout series and the final.
+# Each pair plays once per phase. A four-player team match has two units.
+[['chess', 2, 8], ['audio_ball', 4, 16]].each do |game_id, seats, people|
+  game = GameRoomGames::CATALOG.build(game_id)
+  opts = game.default_options
+  opts = opts.merge('team_size'=>2) if seats == 4
+  setup = {'format'=>'groups_knockout', 'group_advancement'=>T::GroupAdvancement::COMPACT,
+    'players_per_match'=>seats, 'participant_limit'=>people, 'game_options'=>opts,
+    'pairing'=>'all_combinations', 'rematch'=>false, 'knockout_rematch'=>false,
+    'final_rematch'=>false, 'knockout_wins_to'=>85, 'final_wins_to'=>85}
+  validate = ->(changes) { T::ServerCapacity.validate!(registry: GameRoomGames::CATALOG,
+    game_id: game_id, settings: setup.merge(changes)) }
+  assert(validate.call({}), 'Exactly 256 phases must fit')
+  assert(validate.call('participant_limit'=>seats, 'final_wins_to'=>99), 'Direct final does not have earlier rounds')
+  [ {'final_wins_to'=>86}, {'knockout_wins_to'=>99, 'final_wins_to'=>99} ].each do |changes|
+    error = assert_raises(T::Publication::Invalid) { validate.call(changes) }
+    assert_equal(:server_phase_capacity, error.code)
+    assert(T::ServerCapacity.rejection_message(error).include?('256'), 'Missing actionable capacity feedback')
+  end
+end
+
 # These are complete PublicService/RegistrationProjection/planner paths with
 # isolated tables and journals, not fabricated closed-publication projections.
 [

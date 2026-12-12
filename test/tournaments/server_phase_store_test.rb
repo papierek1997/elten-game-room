@@ -31,16 +31,38 @@ GameRoomTest::TemporaryDirectory.create('phase-store-') do |directory|
   source=-> {{'candidate'=>root,'tournament_id'=>9}}
   reader=->(phase,_original){{'results'=>results.fetch(phase['schedule_id'],[]),'progress_times'=>[100]}}
   make=-> {T::ServerPhaseStore.new(table:docs,journal:journal.call,user:-> {user},source:source,results:reader)}
+  normal_reader=reader
+  reader=->(phase,source){normal_reader.call(phase,source).merge('standings'=>['ą'*524288])}
+  error=assert_raises(T::Publication::Invalid) { make.call.advance(expected_schedule_id:root['schedule_id']) }
+  assert_equal(:phase_read_limit,error.code)
+  assert_equal(0,docs.insert_count,'An unreadable history must be rejected before the first part')
+  assert_equal([],journal.call.list)
+  assert_equal(root,make.call.current['candidate'])
+  reader=normal_reader
   docs.on_insert=->(row){raise IOError,'Phase saved but reply lost' if row['part_index']==row['part_count']}
   assert_raises(IOError){make.call.advance(expected_schedule_id:root['schedule_id'])}
   pending=journal.call.list.first
   assert_equal('attempted',pending['status'])
   before=docs.insert_count
   docs.on_insert=nil
+  reader=->(phase,source){normal_reader.call(phase,source).merge('standings'=>['ą'*524288])}
+  assert_equal(:phase_read_limit,assert_raises(T::Publication::Invalid){make.call.reconcile(pending['id'])}.code)
+  assert_equal(before,docs.insert_count)
+  reader=normal_reader
   assert_equal('confirmed',make.call.reconcile(pending['id'])['status'])
   assert_equal(before,docs.insert_count,'Uncertain phase was resent')
   replay=make.call.current['candidate']
   assert_equal([100],make.call.current['phase_history'].first['view']['progress_times'],'Previous phase lost retention evidence')
+  item=make.call.current.fetch('phase_history').first
+  history=[item,{'label'=>"Ó\n\t\""},item]
+  bytes=2
+  history.each_with_index do |record,index|
+    bytes=make.call.send(:check_history,index,bytes,record)
+  end
+  assert_equal(JSON.generate(history).bytesize,bytes)
+  assert_equal(1_048_576,make.call.send(:check_history,254,1_048_573,{}))
+  assert_raises(T::Publication::Invalid){make.call.send(:check_history,254,1_048_574,{})}
+  assert_raises(T::Publication::Invalid){make.call.send(:check_history,255,bytes,{})}
   assert_equal(1,replay['knockout']['replay']['attempt'])
   assert_equal(false,replay['dispatch_allowed'])
   assert_equal(false,replay['start_allowed'])

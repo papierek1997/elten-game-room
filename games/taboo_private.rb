@@ -12,7 +12,7 @@ module GameRoomGames
 
     def initialize_private_taboo(state, session)
       GameRoomPrivateCardLedger.initialize_state(state, session)
-      state.merge!(taboo_slots: {}, taboo_shared: session.fetch('__shared_draws', {}))
+      state.merge!(taboo_slots: {}, taboo_pending: {}, taboo_shared: session.fetch('__shared_draws', {}))
     end
 
     def private_draw_audiences(state)
@@ -41,11 +41,13 @@ module GameRoomGames
       hosting = same_user?(state[:private_viewer], owner) &&
         (same_user?(actor, owner) || (!replay.players.include?(owner) && actor == replay.players.first))
       if same_user?(actor, state[:private_viewer])
-        show = state[:taboo_slots].values.find do |slot|
-          slot[:draw] && same_user?(slot[:owner], actor) && !private_taboo_value(state, slot, public_only: true) &&
-            (slot[:turn] != state[:turn] || ![:preparing, :describing].include?(state[:phase]))
+        # A turn has one giver. Late receipts from a past turn may already
+        # need publication while the current turn is still private.
+        state[:taboo_pending].each do |turn, pending|
+          next if turn == state[:turn] && [:preparing, :describing].include?(state[:phase])
+          show = pending.first.last
+          return {'action'=>'taboo_show', 'slot'=>show[:id]} if same_user?(show[:owner], actor)
         end
-        return {'action'=>'taboo_show', 'slot'=>show[:id]} if show
         pool = state[:private_pool]
         if !pool || state[:private_pools][pool][:remaining].zero?
           return {'action'=>'private_deal'} if hosting
@@ -131,26 +133,29 @@ module GameRoomGames
         return false unless GameRoomPrivateCardLedger.record_take(state, event, actor, count: 1)
         slot[:draw], slot[:pool] = event['__server_pool'].values_at('draw_id', 'pool_id')
         slot[:first] = event['__server_pool']['remaining'] == cards(state).size - 1
+        (state[:taboo_pending][slot[:turn]] ||= {})[value] = slot
       when 'taboo_show'
         slot = state[:taboo_slots][value]
         proof = event['__server_pool']
-        return false unless slot && same_user?(slot[:owner], actor) && proof && proof['operation'] == 'reveal' &&
+        return false unless slot && state[:taboo_pending].dig(slot[:turn], value) &&
+          same_user?(slot[:owner], actor) && proof && proof['operation'] == 'reveal' &&
           proof['draw_id'] == slot[:draw] && proof['pool_id'] == slot[:pool] &&
           (slot[:turn] != state[:turn] || ![:preparing, :describing].include?(state[:phase]))
         GameRoomPrivateCardLedger.observe_reveal(state, event, actor)
         return false unless private_taboo_value(state, slot, public_only: true)
         state[:private_draws][slot[:draw]][:used] = proof['values'].dup
-        state[:taboo_slots].each_value do |entry|
-          next unless entry[:repeat]
-          left = private_taboo_value(state, entry, public_only: true)
-          right = private_taboo_value(state, state[:taboo_slots][entry[:previous]], public_only: true)
-          state[:private_error] = :invalid_repeat if left && right && left != right
-        end
+        pending = state[:taboo_pending][slot[:turn]]
+        pending.delete(value)
+        state[:taboo_pending].delete(slot[:turn]) if pending.empty?
+        # Either of the neighbouring draws can be revealed first.
+        verify_taboo_repeat(state, slot) if slot[:repeat]
+        verify_taboo_repeat(state, state[:taboo_slots].fetch(slot[:repeated_by])) if slot[:repeated_by]
       when 'taboo_repeat'
         slot = state[:taboo_slots][value]
         return false unless slot && slot[:first] && slot[:previous] && !slot[:repeat] &&
           state[:card] == value && state[:phase] == :describing && same_user?(slot[:owner], actor)
         slot[:repeat] = true
+        state[:taboo_slots].fetch(slot[:previous])[:repeated_by] = value
         next_card(state)
       else
         return false
@@ -177,8 +182,11 @@ module GameRoomGames
           items: [GameSurfaces::PawnTrackItem.new(id: 'status', label: text)])
       end
       # The ordinary review UI receives only already authenticated public values.
-      copy = clone_state(state)
-      copy[:review].each { |entry| entry[:card] = private_taboo_value(state, state[:taboo_slots][entry[:card]], public_only: true) - 1 } if state[:phase] == :review
+      return super unless state[:phase] == :review
+      copy = state.dup
+      copy[:review] = state[:review].map do |entry|
+        entry.merge(card: private_taboo_value(state, state[:taboo_slots][entry[:card]], public_only: true) - 1)
+      end
       super(replay.dup.tap { |value| value.state = copy }, viewer)
     end
 
@@ -191,10 +199,14 @@ module GameRoomGames
       values&.first
     end
 
+    def verify_taboo_repeat(state, slot)
+      left = private_taboo_value(state, slot, public_only: true)
+      right = private_taboo_value(state, state[:taboo_slots][slot[:previous]], public_only: true)
+      state[:private_error] = :invalid_repeat if left && right && left != right
+    end
+
     def private_review_ready?(state)
-      state[:taboo_slots].values.all? do |slot|
-        !slot[:draw] || private_taboo_value(state, slot, public_only: true)
-      end
+      state[:taboo_pending].empty?
     end
 
     def next_card(state)
@@ -207,7 +219,7 @@ module GameRoomGames
       state[:used] << slot
     end
 
-    def apply(state, data, actor, event_id, history)
+    def apply(state, data, actor, event_id, history, moderator: nil)
       return super unless state[:private_cards]
       action = data['action']
       return :invalid if state[:private_error]

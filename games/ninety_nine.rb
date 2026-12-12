@@ -17,6 +17,8 @@ module GameRoomGames
   using GameRoomLocalization::Translations
   class NinetyNine < Base
     include AccountCardReplay
+    include RecordedRules
+    RECORDED_RULES = %w[eliminating_jack_skips].freeze
     def round_pause_seconds(_replay); GameRoomRoundPause::SECONDS; end
     def standard_round_end_sound?; false; end
     CARD_HAND_ORDER = PLAYROOM_HAND_ORDER
@@ -60,6 +62,9 @@ module GameRoomGames
     end
 
     def notification_option_keys(_options); %w[starting_tokens]; end
+    def session_history_capacity(options)
+      32_768 if normalize_options(options)["starting_tokens"].to_i >= 100
+    end
     def notification_variant(options)
       value = options["starting_tokens"]
       value.is_a?(Integer) && value.positive? ? (_("Starting tokens: %{count}") % {count: value}) : ""
@@ -595,11 +600,10 @@ module GameRoomGames
         finish_game(state, event_id, history)
       elsif state[:eliminated][player]
         state[:phase] = :playing
-        state[:current_player] = next_active_player(state, player, 1)
+        state[:current_player] = next_after_play(state, player, card)
         state[:pending_player] = nil
       else
-        steps = card_rank(card) == "J" ? 2 : 1
-        state[:pending_player] = next_active_player(state, player, steps)
+        state[:pending_player] = next_after_play(state, player, card)
         state[:phase] = :awaiting_draw
         state[:current_player] = player
       end
@@ -930,6 +934,11 @@ module GameRoomGames
 
     def active_players(state)
       state[:players].reject { |player| state[:eliminated][player] }
+    end
+
+    def next_after_play(state, player, card)
+      skip = card_rank(card) == "J" && (!state[:eliminated][player] || state[:options]["eliminating_jack_skips"])
+      next_active_player(state, player, skip ? 2 : 1)
     end
 
     def next_active_player(state, actor, steps)

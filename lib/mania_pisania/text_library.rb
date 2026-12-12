@@ -1,6 +1,7 @@
 # encoding: UTF-8
 require 'digest'
 require 'json'
+require 'securerandom'
 require_relative 'text'
 require_relative 'languages'
 require_relative '../game_room_localization'
@@ -92,51 +93,61 @@ module GameRoomTyping
       id = "local:#{Digest::SHA256.hexdigest(text)}"
       label = GameRoomContent.utf8(title.to_s).strip
       label = _('Pasted text') if label.empty?
-      return id if @records.key?(id) && (!update_title || @records[id]['title'] == label.each_char.take(150).join)
-      records = @records.merge(id => { 'title' => label.each_char.take(150).join, 'text' => text,
-        'language' => @records.dig(id, 'language') || self.class.language })
-      persist!(records: records)
-      @records = records
+      label = label.each_char.take(150).join
+      update_book(id) do |records, progress|
+        unless records.key?(id)
+          records[id] = { 'title' => label, 'text' => text, 'language' => self.class.language }
+          progress[id] = new_progress
+        end
+        records[id]['title'] = label if update_title
+      end
       @word_counts[id] = document.tokens.length
       id
     end
 
     def save_progress(id, snapshot)
       key = id.to_s
-      return false if fetch(key) == nil
-
-      progress = @progress.merge(key => snapshot.to_h.slice('position', 'correct_words', 'mistakes', 'active_seconds'))
-      persist!(progress: progress)
-      @progress = progress
-      true
+      return false unless fetch(key)
+      update_book(key) do |records, progress|
+        # A newer session or a manual reset takes precedence over a stale save.
+        return false unless (key.start_with?('builtin:') || records.key?(key)) && progress[key] == @progress[key]
+        progress[key] = new_progress.merge(snapshot.to_h.slice('position', 'correct_words', 'mistakes', 'active_seconds'))
+      end
     end
 
     def progress_for(id)
-      @progress.fetch(id.to_s, {})
+      @progress.fetch(id.to_s, {}).except('revision')
     end
 
     def reset_progress(id)
       key = id.to_s
       return false unless fetch(key)
 
-      progress = @progress.reject { |item, _| item == key }
-      persist!(progress: progress)
-      @progress = progress
-      true
+      update_book(key) do |records, progress|
+        return false unless key.start_with?('builtin:') || records.key?(key)
+        progress[key] = new_progress
+      end
     end
 
     def remove(id)
       key = id.to_s
       return false unless @records.key?(key)
 
-      records, progress = @records.reject { |id, _| id == key }, @progress.reject { |id, _| id == key }
-      persist!(records: records, progress: progress)
-      @records, @progress = records, progress
+      update_book(key) do |records, progress|
+        records.delete(key)
+        progress.delete(key)
+      end
       @word_counts.delete(key)
       true
     end
 
     private
+
+    # Equal positions do not imply the same reading session. A reset or a
+    # delete and reimport may have brought the same book back to page zero.
+    def new_progress
+      {'revision' => SecureRandom.hex(12)}
+    end
 
     def size_limit_message
       _('Maximum text size: %{bytes} UTF-8 bytes (1000 kB).') % {bytes: MAX_BYTES}
@@ -155,8 +166,24 @@ module GameRoomTyping
       row
     end
 
-    def persist!(records: @records, progress: @progress)
-      raise IOError, _('Could not save typing texts.') if @program.write_json(STORE, { 'texts' => records, 'progress' => progress }) == false
+    # Forms and games can outlive each other. Merge under ELTEN's per-file
+    # lock and update our snapshot of this book only after a successful write.
+    def update_book(key)
+      entry = position = nil
+      saved = @program.update_json(STORE, default: {}) do |state|
+        unless state.is_a?(Hash) && %w[texts progress].all? { |part| state.fetch(part, {}).is_a?(Hash) }
+          raise IOError, _('Could not save typing texts.')
+        end
+        texts = state['texts'] ||= {}
+        progress = state['progress'] ||= {}
+        yield texts, progress
+        entry, position = texts[key], progress[key]
+        state
+      end
+      raise IOError, _('Could not save typing texts.') unless saved
+      entry ? @records[key] = entry : @records.delete(key)
+      position ? @progress[key] = position : @progress.delete(key)
+      true
     end
   end
 end

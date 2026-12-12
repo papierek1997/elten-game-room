@@ -87,13 +87,13 @@ Klej nadal był w tej samej szufladzie, choć szuflada od tamtego czasu trzy raz
 Wrócił do pudełka i wyjął kopertę.
 Była zaadresowana do cioci Hani. W środku znalazł rozpoczęty list.
 Napisał tylko jedno zdanie.
-„Wycieczka nad rzekę była fajna, a kamieni mam już 12.”
+„Wycieczka nad rzekę była fajna, a kamieni mam już 12”.
 Dalej kartka była pusta.
-Janek się roześmiał. Ciocia Hania od lat mieszkała w innym mieście, więc pisała głównie SMSy i czasem dzwoniła.
+Janek się roześmiał. Ciocia Hania od lat mieszkała w innym mieście, więc pisała głównie SMS-y i czasem dzwoniła.
 Wyjął telefon, zrobił zdjęcie niedokończonego listu i wysłał jej z dopiskiem:
-„Odpowiadam z lekkim opóźnieniem. Kamieni już nie zbieram.”
+„Odpowiadam z lekkim opóźnieniem. Kamieni już nie zbieram”.
 Wiadomość brzęknęła po minucie.
-„Szkoda. Miałam dla ciebie bardzo ładny kamyk na wymianę.”
+„Szkoda. Miałam dla ciebie bardzo ładny kamyk na wymianę”.
 Pod listem leżał pasek od granatowej torby. Janek pamiętał również ją. Przez kilka tygodni nosił książki pod pachą, bo pasek się urwał, a naprawienie go wydawało mu się wtedy zadaniem wymagającym specjalistycznej wiedzy i prawdopodobnie narzędzi z NASA.
 Teraz obejrzał sprzączkę.
 Wystarczyło przewlec pasek przez metalową klamrę.
@@ -123,10 +123,10 @@ Postawił dzwonek na stole.
 Po kilku godzinach pokój wyglądał inaczej. Część rzeczy trafiła do pudeł, które miały być zawiezione do domu, część do kartonów z rzeczami do oddania, a część do kosza.
 Szare pudełko zostało puste.
 Janek usiadł na podłodze i spojrzał na starą kartkę.
-„Jutro.”
+„Jutro”.
 Odkleił ją ostrożnie.
 Przez chwilę zastanawiał się, czy napisać na jej miejscu „Gotowe”.
-A może "Wreszcie"?
+A może „Wreszcie”?
 - Ale to byłoby tak, jakbym miał do siebie pretensje.
 W końcu nie napisał nic.
 Drewnianego psa zabrał ze sobą do domu. Postawił go później na półce nad biurkiem. Trochę się chwiał, ale stał na czterech nogach.
@@ -200,9 +200,9 @@ Zaprezentowany w całej okazałości szalik był czerwony, bardzo długi i miał
 
 - Siostra też tak mówi.
 
-Wyjęła z plecaka bułkę. Kupiły je rano w piekarni pod domem siostry, sześć sztuk, choć obie wiedziały, że Marta nie potrzebuje sześciu bułek na drogę.
+Wyjęła z plecaka bułkę. Rano w piekarni pod domem siostry kupiły ich aż sześć, choć obie wiedziały, że Marta nie potrzebuje sześciu bułek na drogę.
 
-- Ma pani zapasy jak na ewakuację - zauważył pan Andrzej spoglądając na wypieki.
+- Ma pani zapasy jak na ewakuację - zauważył pan Andrzej, spoglądając na wypieki.
 
 - Moja siostra uważa, że człowiek w pociągu natychmiast robi się głodny.
 
@@ -223,14 +223,14 @@ Pies nadal patrzył.
 - Proszę nie patrzeć, bo on widzi, że ma poparcie społeczne.
 
 Marta odwróciła głowę do okna.
-Pies tymczasem próbował wszystkich sztuczek, które umiał aby skupić na sobie uwagę starszego pana.
-- No niech już mu będzie - powiedział wzdychając i wyjął z kieszeni mały psi przysmak.
+Pies tymczasem próbował wszystkich sztuczek, które umiał, aby skupić na sobie uwagę starszego pana.
+- No niech już mu będzie - powiedział, wzdychając, i wyjął z kieszeni mały psi przysmak.
 
 - I właśnie tak upadają autorytety.
 
 Przez kilka minut jedli w ciszy.
 
-Potem rozmowa wróciła sama. O wnuczce, o siostrze Marty, o tym, że krzesło w jej kuchni skrzypi od dwóch lat i cały czas odkłada ten problem na później.
+Potem rozmowa wróciła sama. O wnuczce, o siostrze Marty, o tym, że krzesło w jej kuchni skrzypi od dwóch lat, a Marta wciąż odkłada tę naprawę na później.
 
 - Trzeba dokręcić.
 

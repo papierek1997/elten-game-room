@@ -79,6 +79,7 @@ module GameRoomSportsRankings
       choose_player, own = Button.new(text(_('Choose player'))), Button.new(text(_('My statistics')))
       refresh, back = Button.new(text(_('Refresh'))), Button.new(text(_('Back')))
       @form = GameRoomUI::StatisticsForm.new([control, opponents, @period, choose_player, own, refresh, head_to_head, back], program: @program, quiet: true)
+      @form.close_unless { current? }
       @form.cancel_button, @form.accept_button = back, head_to_head
       @form.hide(head_to_head)
       back.on(:press) { @form.resume }
@@ -108,6 +109,7 @@ module GameRoomSportsRankings
 
     def request_results(control, fresh: false)
       return unless current?
+      fresh = true if @pending_request&.fetch(:fresh)
       @generation += 1
       @report = nil
       @pending_request = {generation: @generation, player: @player.dup.freeze,

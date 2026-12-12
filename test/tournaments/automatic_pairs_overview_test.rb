@@ -25,12 +25,16 @@ choose.call('Delta','Gamma','second-accept')
 entry = T::EntryContext.new(program: state[:program], runtime: state[:program].class.app_runtime, owner_reader: owner,
   actor: 'Organizator', account_events: session.actor_events)
 args = {publication_ref: state[:reference], context: entry, lease: entry.capture, session: session}
+I.lose_next_plan_reply(workspace)
+uncertain = workspace.tournament_overview(**args)
+assert_equal(:uncertain, uncertain[:state])
 result = workspace.tournament_overview(**args)
 assert_equal(:confirmed, result[:state])
 assert_equal(2, result[:rows].first['record']['evidence']['plan']['matches'].size)
 dispatch_path = File.join(state[:plans], 'fixed-teams-v1/execution-ft2-v1/state.json')
 dispatch_state = JSON.parse(File.read(dispatch_path))
 intent = result[:rows].first['record']['preview']['intent_id']
+assert_equal(uncertain[:intent_id], intent)
 assert_equal(3, dispatch_state['dispatch']['policies'].fetch(intent)['max_tables'])
 connection = workspace.fixed_team_connection(context: entry, lease: entry.capture, session: session)
 begin

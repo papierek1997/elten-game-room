@@ -7,7 +7,7 @@ require_relative '../../lib/tournaments/server_match_window'
 include GameRoomTest::Assertions
 T = GameRoomTournaments
 
-def edit_windows(version:, mode:, language: 'en', timezone: 'UTC')
+def edit_windows(version:, mode:, language: 'en', timezone: 'UTC', groups: nil)
   fixture = TournamentIndividualUI.fixture
   program = fixture.fetch(:program)
   GameRoomLocalization.boot(settings: {'interface_language' => language, 'known_languages' => [language]})
@@ -18,6 +18,10 @@ def edit_windows(version:, mode:, language: 'en', timezone: 'UTC')
   draft = {'name' => 'Existing windows', 'game_id' => 'tic_tac_toe', 'game_options' => {},
     'format' => 'round_robin', 'rematch' => false, 'players_per_match' => 2, 'pairing' => 'all_combinations',
     'participant_limit' => 16, 'participants' => [], 'windows' => windows}
+  if groups
+    draft.merge!('format'=>'groups_knockout', 'participant_limit'=>9, 'knockout_rematch'=>false, 'final_rematch'=>false)
+    draft.merge!(groups)
+  end
   if version == 2
     draft.merge!('starts_at' => T::LocalRegistrationTime.convert_in_zone('2026-10-15', '12:00', timezone: timezone),
       'deadline_at' => T::LocalRegistrationTime.convert_in_zone('2026-10-16', '16:00', timezone: timezone))
@@ -79,6 +83,10 @@ def edit_windows(version:, mode:, language: 'en', timezone: 'UTC')
   assert_equal(original, JSON.generate(row), 'The editor mutated its input publication')
   changed = T::Publication.from_draft(**captured.merge(registry: GameRoomGames::CATALOG, publication_key: 'retained-windows')).to_row
   schedule = T::TournamentTiming.schedule(changed)
+  if groups
+    assert_equal(JSON.parse(row['settings_json']), JSON.parse(changed['settings_json']),
+      'Renaming an existing tournament changed the hidden qualification policy')
+  end
   if [:daily, :remove].include?(mode)
     assert_equal([], schedule['windows'], 'An explicit schedule replacement was ignored')
     assert_equal('UTC', changed['timezone'])
@@ -100,6 +108,10 @@ ensure
   program&.class&.app_runtime&.close
 end
 
+[{'group_advancement'=>T::GroupAdvancement::AUTOMATIC}, {'group_count'=>2, 'places_per_group'=>2},
+ {'group_advancement'=>T::GroupAdvancement::COMPACT}, {}].each do |groups|
+  edit_windows(version: 2, mode: :untouched, groups: groups)
+end
 [1, 2].each do |version|
   %i[untouched cancel save registration remove daily].each { |mode| edit_windows(version: version, mode: mode) }
   %w[pl cs es ru].each { |language| edit_windows(version: version, mode: :save, language: language) }

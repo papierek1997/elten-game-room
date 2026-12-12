@@ -45,8 +45,10 @@ puts "PASS Balut: frozen table prevents grid submission"
 
 screen.instance_variable_set(:@session, {})
 parent_form = Object.new
-def parent_form.game_room_pending_operation; true; end
-def parent_form.open_game_room_background_help(form); form.wait; end
+calls = []
+parent_form.define_singleton_method(:game_room_pending_operation) { self }
+parent_form.define_singleton_method(:reject_action) { calls << :rejected; false }
+parent_form.define_singleton_method(:open_game_room_background_help) { |form| calls << :opened }
 screen.instance_variable_set(:@layout, Struct.new(:form).new(parent_form))
 shortcut = game.surface_action_shortcut(intent, replay, "Alice")
 raise "Expected writable row before pending guard" unless shortcut.default_value.row_actions.any? { |action| action['category'] == 'fours' }
@@ -54,4 +56,10 @@ chat_surface = GameSurfaces.build(shortcut.default_value)
 chat_action = chat_surface.movement_command(['G1']).action
 raise 'Chat coordinates did not use the same declared row action' unless chat_action['kind']=='dice' && chat_action['category']=='fours' && chat_action.source=='chat_command'
 raise "Pending write allowed another score" if screen.send(:activate_game_shortcut, shortcut)
+raise 'Writable grid detached from its caller' unless calls == [:rejected]
+screen.send(:activate_game_shortcut, GameRoomGames::GameShortcut.new(
+  key: 'b', label: 'Inspect', kind: :grid_preview, default_value: readonly))
+raise 'Pending write blocked inspection' unless calls == [:rejected, :opened]
+screen.instance_variable_set(:@layout, nil)
+raise 'Submission did not recover after the operation' unless screen.send(:activate_game_shortcut, shortcut)['category'] == 'fours'
 puts "PASS Balut: pending write prevents grid submission"

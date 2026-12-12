@@ -98,6 +98,7 @@ end
   registry.define_singleton_method(:registered) { |users| users }
   transport = Object.new
   transport.define_singleton_method(:live_store?) { true }
+  transport.define_singleton_method(:invitation_account_identity) { [self, "Bob"] }
   outcome = false
   transport.define_singleton_method(:invite_user) do |**_arguments|
     raise outcome if outcome.is_a?(Exception)
@@ -120,13 +121,15 @@ end
     app.send(:show_invite_users, table, source: source)
     assert(notifications.empty? && !alerts.include?("Invitation sent."), "#{source} announced an unsent invitation")
   end
-  outcome = { "expires_at" => GameRoomClock.now.to_i + 300 }
+  outcome = { "invitation" => { "id" => "private-grant", "generation" => 2, "expires_at" => GameRoomClock.now.to_i + 300 } }
   before = alerts.length
   result = app.send(:show_invite_users, table, source: source)
   assert(result == true && notifications.length == 1 && alerts.length == before, "#{source} did not recover after delivery failure")
   notification_options = notifications.last.last
   metadata = notification_options.fetch(:metadata)
   assert(metadata.values_at('table_id', 'live_session_id') == [7, 'network-errors-session'], "#{source} lost invitation identity")
+  assert(metadata.values_at('native_invitation_id', 'native_invitation_generation') == ['private-grant', 2],
+    "#{source} lost the private grant after a failed attempt")
   assert(notification_options.fetch(:key) == GameRoomNotifications.key(type: 'game_room.invitation',
     metadata: metadata, sender: Session.name, recipient: 'Carol'), "#{source} used the wrong native notification key")
   assert(history.length == 1 && history.first[:kind] == "invited", "#{source} did not record the successful invitation once")

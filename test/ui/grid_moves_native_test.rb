@@ -9,6 +9,12 @@ moves = [
 ]
 spec = GameSurfaces::GridSpec.new(width: 4, height: 2, cells: [%w[A B C D], %w[E F G H]], move_actions: moves)
 surface = GameSurfaces::GridBoard.new(spec)
+surface.action_guard = -> { false }
+raise 'Refusal would cause a blank alert and erase the draft' unless GameRoomChatCommands.interpret('/A1', surface).kind == :blocked
+surface.action_guard = nil
+notice = GameRoomChatCommands.interpret('/A1', surface)
+raise 'Selection lost the destination prompt' if notice.message.to_s.empty? || !surface.cancel_pending_action?
+raise 'Legal chat move ignored' unless GameRoomChatCommands.interpret('/B1', surface).kind == :movement
 received = []
 surface.on_action { |value| received << value }
 driver = NativeTypingFormDriver.new do

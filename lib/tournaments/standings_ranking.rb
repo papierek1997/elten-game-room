@@ -4,18 +4,18 @@ module GameRoomTournaments
     CRITERIA = %w[head_to_head difference scored].freeze
     # Recompute from verified results; never persist a second result or infer
     # numeric scores for a game that does not provide them.
-    def self.calculate(units:, results:, points:, criteria:)
+    def self.calculate(units:, results:, points:, criteria:, max_results: 256)
       unless [%w[head_to_head difference scored], %w[difference scored head_to_head]].include?(criteria)
         raise Publication::Invalid, :invalid_ranking_policy
       end
-      table = Standings.calculate(units: units, results: results, points: points)
+      table = Standings.calculate(units: units, results: results, points: points, max_results: max_results)
       ranked = []
       numeric_groups(table) { |row| row['points'] }.each do |tied|
         groups = [tied]
         criteria.each do |criterion|
           groups = groups.flat_map do |group|
             next [group] if group.size == 1
-            keys = values(group, results, points, criterion)
+            keys = values(group, results, points, criterion, max_results)
             next [group] unless keys
             numeric_groups(group) { |row| keys.fetch(row['unit']) }
           end
@@ -30,7 +30,7 @@ module GameRoomTournaments
       Publication::Data.freeze_tree(Publication::Data.copy(ranked, max_bytes: 262_144, max_nodes: 16_384, max_depth: 8))
     end
 
-    def self.values(group, results, points, criterion)
+    def self.values(group, results, points, criterion, max_results = 256)
       if criterion == 'head_to_head'
         units = group.map { |row| row['unit'] }
         index = units.each_with_index.to_h
@@ -47,7 +47,7 @@ module GameRoomTournaments
           end
         end
         return nil unless counts.size == pairs && counts.values.all? { |count| count == encounters / pairs }
-        Standings.calculate(units: units, results: direct, points: points).to_h { |row| [row['unit'], row['points']] }
+        Standings.calculate(units: units, results: direct, points: points, max_results: max_results).to_h { |row| [row['unit'], row['points']] }
       else
         # Compare small points only if every tied unit has numeric scores for
         # every played match. Missing scores are not treated as zero.

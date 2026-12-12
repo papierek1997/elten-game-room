@@ -114,10 +114,9 @@ module GameRoomGames
 
     def participant_status(replay, participant, connected: true)
       unit = unit_for(replay.state, participant)
-      connection = super
-      return connection if unit == nil
+      return super if unit == nil
 
-      [connection, unit_status(replay.state, unit)].compact.join("; ")
+      super { unit_status(replay.state, unit) }
     end
 
     def result_text(replay)

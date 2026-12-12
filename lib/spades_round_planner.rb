@@ -889,7 +889,9 @@ module SpadesPlanning
     end
 
     def score_progress(score, limit)
-      ratio = score.to_f / limit.to_f
+      # On short tables a previous loss can be many times the target.
+      # Catching up to a tie must never outweigh winning the match.
+      ratio = (score.to_f / limit.to_f).clamp(-1.0, 1.0)
       ratio >= 0.0 ? ratio * ratio : -((-ratio) ** 1.5)
     end
 

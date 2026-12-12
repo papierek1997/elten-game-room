@@ -233,11 +233,12 @@ class DuckCopyNumberNativeTest
         if kind == 'count_ducks'
           frame(@number)
           assert_equal([], take, 'Count submitted during playback')
+          assert_equal('', @field.text, 'A digit typed during playback filled the answer field')
           acknowledge_challenge(@model)
           @surface.present(ENGINE.view(@model, seat: 0))
           frame
           assert_equal([], take, 'Playback completion submitted an old draft')
-          @field.restore_selection(index: 0, check: @field.text.length)
+          assert_equal('', @field.text, 'The first real answer must fit without selecting stale digits')
         end
         view = ENGINE.view(@model, seat: 0)
         assert_equal(@number.length, view[:answer_digits])

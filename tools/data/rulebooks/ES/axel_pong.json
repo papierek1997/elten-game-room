@@ -66,7 +66,7 @@
           "es": "Gana quien alcance al menos 11 puntos con dos de ventaja. El partido continúa con 11:10, pero termina con 12:10. Consulta el marcador con S."
         },
         {
-          "es": "En un partido sin bots, si el rival tarda en sacar puedes apremiarlo con Ctrl+W. Dispondrá de diez segundos para iniciar el intercambio; si no lo hace, ganas el punto. Deben pasar quince segundos antes de volver a apremiarlo."
+          "es": "En un partido sin bots, si el rival tarda en sacar puedes apremiarlo con Ctrl+W. Dispondrá de diez segundos para iniciar el intercambio; si no lo hace, ganas el punto. Debes esperar quince segundos entre tus avisos. En dobles, el tiempo se cuenta por separado para cada jugador."
         }
       ]
     },
@@ -98,7 +98,7 @@
           "es": "El orden se repite hasta que alguien gana el punto. No puedes devolver una pelota que le corresponde a tu compañero, aunque la tengas más cerca."
         },
         {
-          "es": "Se sortea el equipo que empieza sacando. Cada dos puntos cambian tanto quien saca como quien recibe. El juego anuncia la pareja de saque y recepción, que también puedes consultar con T. S lee los equipos y el marcador."
+          "es": "Se sortea el equipo que empieza sacando. Cada dos puntos cambian tanto quien saca como quien recibe. El juego anuncia la pareja de saque y recepción, que también puedes consultar con T. S lee los equipos y el marcador. Al empezar el partido se puede sacar de inmediato. Tras cada punto, la pausa de 2,7 segundos se cuenta desde el momento previsto para anunciar el marcador. El aviso de quién saca y quién recibe no la alarga."
         },
         {
           "es": "Las dos paletas de un equipo tienen sonidos de movimiento diferentes. Además, el primer jugador de cada equipo tiene un sonido de saque y de golpe más grave que el segundo."

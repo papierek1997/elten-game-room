@@ -99,14 +99,19 @@ module GameRoomTyping
       @viewer ||= viewer
       @replay = replay
       saving = replay.state[:saving]
-      if saving && archived_event?(saving[:event_id]) && @viewer.to_s.casecmp?(replay.state[:owner].to_s) && !@restore_resume_requested
-        @restore_resume_requested = true
-        queue_save_action('save_resume', saving[:id])
+      if saving && archived_event?(saving[:event_id]) && @viewer.to_s.casecmp?(replay.state[:owner].to_s)
+        if @restore_resume_requested != saving[:id]
+          @restore_resume_requested = saving[:id]
+          queue_save_action('save_resume', saving[:id])
+        end
+      else
+        @restore_resume_requested = nil
       end
-      if replay.state[:phase] == :setup && SharedText.required?(replay.state[:options], replay.players, owner: replay.state[:owner]) && !replay.state[:shared_text]
-        prepare_shared_text(replay) if shared_text_pending?(replay)
+      if shared_text_pending?(replay)
+        prepare_shared_text(replay)
         return
       end
+      @shared_text_prepared = nil
       @shared_text_parts = nil
       @shared_text_preparation_error = nil
       @deferred_shared_text = false
@@ -114,10 +119,7 @@ module GameRoomTyping
       @result_confirmed = replay.state[:results].keys.any? { |name| name.casecmp?(viewer) }
       synchronize_save_pause
       return unless replay.state[:phase] == :active && !@result_confirmed && replay.players.any? { |name| name.casecmp?(viewer) }
-      if @round == replay.state[:round]
-        synchronize_save_pause
-        return
-      end
+      return if @round == replay.state[:round]
 
       # Picking/pasting a private text belongs to the visible game, never to
       # the active UI bridge while the player is reading Messages or the forum.
@@ -294,10 +296,15 @@ module GameRoomTyping
     end
 
     def pending_screen_action(replay)
-      if @save_requested && !@save_dialog_running && @game.save_ready?(replay)
+      if !@save_dialog_running && requested_save_ready?(replay)
         @save_dialog_running = true
         :save_game
       end
+    end
+
+    private def requested_save_ready?(replay)
+      @save_requested && @save_requested == replay.state.dig(:saving, :id) &&
+        @viewer.to_s.casecmp?(replay.state[:owner].to_s) && @game.save_ready?(replay)
     end
 
     def prepare_save(replay, context:)
@@ -306,8 +313,8 @@ module GameRoomTyping
         alert(_('Start typing before saving the game.'))
         return false
       end
-      return true if @save_requested && @game.save_ready?(replay)
-      return false if @save_requested
+      return true if requested_save_ready?(replay)
+      return false if @save_requested || replay.state[:saving]
       return false unless @viewer.to_s.casecmp?(replay.state[:owner].to_s)
       if replay.players.length == 1 && !@viewer.to_s.casecmp?(replay.players.first)
         alert(_('Only the solo player can save their private typing progress.'))
@@ -330,9 +337,9 @@ module GameRoomTyping
         @checkpoint_vault.prepare(session_id: context.session_id, round_id: "mania-save:#{replay.state[:round]}",
           user: @viewer, payload: payload)
       end
-      @save_requested = true
+      @save_requested = SecureRandom.hex(16)
       @checkpoint_error = false
-      queue_save_action('save_begin', SecureRandom.hex(16))
+      queue_save_action('save_begin', @save_requested)
       false
     rescue ArgumentError, HiddenSubmissions::StorageError => exception
       @practice&.resume
@@ -343,9 +350,11 @@ module GameRoomTyping
     def save_finished(success)
       @save_dialog_running = false
       return if success
+      requested = @save_requested
       @save_requested = false
       saving = @replay&.state&.[](:saving)
-      queue_save_action('save_cancel', saving[:id]) if saving
+      queue_save_action('save_cancel', requested) if requested && saving && saving[:id] == requested &&
+        @viewer.to_s.casecmp?(@replay.state[:owner].to_s)
     end
 
     def show_settings
@@ -428,7 +437,7 @@ module GameRoomTyping
       @ranking_waiting = false
       candidate = SurvivalRankings.candidate(replay, viewer)
       return @ranking_done = true unless candidate
-      @ranking_store ||= SurvivalRankings::Store.new(@program, server_tables: @server_tables) if @server_tables&.available?
+      @ranking_store ||= SurvivalRankings::Store.new(@program, server_tables: @server_tables) if @server_tables
       return unless @ranking_store&.available_to?(viewer)
       difficulty, words = candidate
       offers = SurvivalRankings.pending_offers(viewer)
@@ -567,40 +576,45 @@ module GameRoomTyping
 
     def synchronize_save_pause
       return unless @replay
-      saving = @replay.state[:saving]
+      state = @replay.state
+      saving = state[:saving]
       @checkpoint_scope = @checkpoint_delivery = nil unless saving
-      @save_action = nil if saving && @save_action && @save_action['action'] == 'save_begin' && @save_action['save_id'] == saving[:id]
-      if !saving && @save_action && %w[save_cancel save_resume].include?(@save_action['action'])
-        @save_action = nil
+      owner = @viewer.to_s.casecmp?(state[:owner].to_s)
+      if @save_action
+        key = @save_action['save_id']
+        pending = if @save_action['action'] == 'save_begin'
+          !saving && state[:resume_id] != key
+        else
+          saving && saving[:id] == key
+        end
+        @save_action = nil unless pending && owner && state[:phase] == :active && @save_action['round'] == state[:round]
       end
-      @save_requested = false unless saving || (@save_action && @save_action['action'] == 'save_begin')
+      @save_requested = false unless owner && @save_requested &&
+        (saving ? saving[:id] == @save_requested : @save_action&.[]('save_id') == @save_requested)
       @checkpoint_error = false unless saving
       return unless @practice
       if saving
         @practice.pause
         @music&.stop
-      elsif @save_action && @save_action['action'] == 'save_begin'
-        # Keep the requesting player paused until the request is acknowledged.
-      else
-        if @save_action && %w[save_cancel save_resume].include?(@save_action['action'])
-          @save_action = nil
-        end
-        @save_requested = false
-        @practice.resume if @practice.paused?
+      elsif !@save_action && @practice.paused?
+        @practice.resume
       end
     end
 
     def shared_text_pending?(replay)
       state = replay.state
       state[:phase] == :setup && !state[:shared_text] && @viewer.to_s.casecmp?(state[:owner].to_s) &&
-        SharedText.required?(state[:options], replay.players, owner: state[:owner])
+        SharedText.required?(state[:options], replay.players, owner: state[:owner], transfer: state[:text_transfer])
     end
 
     def prepare_shared_text(replay)
       state = replay.state
       options = state[:options]
       descriptor = TextSelection.descriptor(options)
-      identity = [state[:round], state[:owner], options['text'], descriptor]
+      # Importing the selected book from this client's settings can resolve
+      # an earlier failure. No disk reads or hashing on idle UI frames.
+      source = @library.fetch(descriptor['text_id']) if descriptor
+      identity = [state[:round], state[:owner], options['text'], descriptor, source&.object_id]
       return if @shared_text_prepared == identity
       return if @shared_limits_retry_at && @clock.call < @shared_limits_retry_at
       limits = @transport&.game_action_limits(@table_id) || {}
@@ -634,7 +648,8 @@ module GameRoomTyping
       current = @replay.state
       if item && shared_text_pending?(@replay) && current.values_at(:round, :owner, :options) == state.values_at(:round, :owner, :options)
         packet = {session_id: @session_id, actor: replay.players.first}
-        @shared_text_parts = SharedText.parts(item, game_id: @game.id, round: state[:round], packet: packet, limits: limits)
+        @shared_text_parts = SharedText.parts(item, game_id: @game.id, round: state[:round], packet: packet,
+          limits: limits, normalized: !descriptor.nil?)
       end
     rescue ArgumentError => error
       @shared_text_preparation_error = if error.is_a?(TextSelection::Unavailable)

@@ -23,6 +23,15 @@ assert(score.call("full_house", [6, 6, 6, 6, 6]) == 40, "manual: Yahtzee in Full
 assert(score.call("two_pairs", state[:dice]) == 30, "manual: Yahtzee in Two pairs scores 30")
 assert(score.call("sixes", state[:dice]) == 0, "manual: a Yahtzee does not change the upper dice values")
 
+balut = GameRoomGames::BalutScoring
+fours = [[4, 4, 4, 4, 6], [1, 4, 4, 4, 4], [4, 4, 4, 5, 6], [2, 3, 4, 4, 5]]
+entries = fours.map { |dice| balut.score(:fours, dice) }
+assert(entries == [16, 16, 12, 8], "manual: count only fours in Balut")
+assert(balut.row_points(:fours, entries.first(3)) == 0, "manual: entries are not game points")
+assert(balut.row_points(:fours, entries) == 2, "manual: 52 in Fours earns two points")
+assert(balut.score(:balut, [6] * 5) == 50 && balut.score(:choice, [6] * 5) == 30,
+  "manual: five sixes can go in Balut or Chance")
+
 ninety_nine = GameRoomGames::NinetyNine.new
 assert(ninety_nine.send(:total_after_card, 25, "0JS", "normal") == 35, "manual: jack adds ten, not zero")
 assert(ninety_nine.send(:total_after_card, 60, "0JH", "normal") == 70, "manual: jack can cross 66")
@@ -51,4 +60,4 @@ assert(domino.send(:hand_points, [zero]) == 10, "manual: lone double zero costs 
 assert(domino.send(:hand_points, [zero, eight]) == 8, "manual: double zero with another tile costs zero in Domino")
 assert(mexican.send(:hand_points, [zero, eight]) == 18, "manual: double zero always costs ten in Mexican Train")
 
-puts "PASS manual examples: Yahtzee scoring, 99 arithmetic, ordered Rummy jokers and recovery, distinct Domino/Mexican Train double-zero scoring"
+puts "PASS manual examples: Balut entries, Yahtzee scoring, 99 arithmetic, ordered Rummy jokers and recovery, distinct Domino/Mexican Train double-zero scoring"

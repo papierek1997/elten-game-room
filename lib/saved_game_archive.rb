@@ -61,7 +61,11 @@ class GameRoomSavedGameArchive
     row['controllers'] = controllers.dup unless controllers.empty?
     unless snapshot.session.fetch('__seat_changes', []).empty?
       row['initial_players'] = snapshot.session.fetch('__initial_players').dup
-      row['seat_changes'] = snapshot.session['__seat_changes'].map { |change| {'id' => change['id'], 'players' => change['players'].dup} }
+      row['seat_changes'] = snapshot.session['__seat_changes'].map do |change|
+        saved = {'id' => change['id'], 'players' => change['players'].dup}
+        saved['game_time'] = change['game_time'] if change.key?('game_time') && game.replay_participant_transitions?
+        saved
+      end
     end
     private_data = if game.saved_game_requires_private_data?
       game.saved_private_data(replay, context: private_context(repository.session_id(snapshot.session)))
@@ -153,10 +157,11 @@ class GameRoomSavedGameArchive
       [player.downcase, replacement]
     end
     restored = {
+      # Correlate retries of this import without exposing the private save ID.
+      archive_id: SecureRandom.uuid,
       players: row["players"].map { |player| mapping.fetch(player.downcase) },
       initial_players: row.fetch('initial_players', row['players']).map { |player| mapping.fetch(player.downcase) },
       seat_changes: row.fetch('seat_changes', []).map { |change| change.merge('players' => change['players'].map { |player| mapping.fetch(player.downcase) }) },
-      controllers: row.fetch('controllers', {}).dup,
       events: row["events"].map { |event| event.merge("actor" => mapping.fetch(event["actor"].downcase), "value" => game.restored_event_value(event, mapping)) },
       clock_offset: now.to_i - row["game_time"].to_i, game_time: row["game_time"].to_i,
       game_started_at: row.fetch('game_started_at') { GameRoomSessionClock.archived_origin(row['events'], row['game_time']) }
@@ -191,8 +196,8 @@ class GameRoomSavedGameArchive
     return false unless GameRoomTableControl.valid_players?(initial) && initial.length == row['players'].length && changes.is_a?(Array)
     previous = 0
     return false unless changes.all? do |change|
-      valid = change.is_a?(Hash) && change.keys.sort == %w[id players] && change['id'].is_a?(Integer) && change['id'] > previous &&
-        GameRoomTableControl.valid_players?(change['players']) && change['players'].length == initial.length
+      valid = GameRoomTableControl.valid_archived_change?(change) && change['id'] > previous &&
+        change['players'].length == initial.length
       previous = change['id'] if valid
       valid
     end

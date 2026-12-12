@@ -43,6 +43,26 @@ repo = GameRoomSavedGameArchive::ReplayRepository.new
     assert(clients.values.all? { |c| c.instance_variable_get(:@practice)&.errors == 0 })
     host = clients.fetch('Alice')
     host.prepare_save(new_round, context:context)
+    if players.length > 1
+      pending_id = host.context_data.fetch('typing_save_action')['save_id']
+      practice = host.instance_variable_get(:@practice)
+      assert(practice.paused?, 'The requesting player was not paused')
+      host.before_wait(new_round, 'Alice')
+      assert_equal(pending_id, host.context_data.fetch('typing_save_action')['save_id'])
+      session['__table_owner'] = 'Bob'
+      host.before_wait(read.call, 'Alice')
+      assert(!practice.paused? && host.context_data.empty?, 'The old host was left paused by an unsent save')
+      session['__table_owner'] = 'Alice'
+      host.before_wait(new_round,'Alice')
+      host.prepare_save(new_round, context:context)
+      assert(host.context_data.fetch('typing_save_action')['save_id'] != pending_id, 'Reused an obsolete save')
+      begin_save = host.context_data.fetch('typing_save_action')
+      post.call('Alice', begin_save)
+      cancelled = post.call('Alice', begin_save.merge('action'=>'save_cancel'))
+      host.before_wait(cancelled, 'Alice')
+      assert(!practice.paused? && host.context_data.empty?, 'Save cancellation between snapshots left the UI paused')
+      host.prepare_save(cancelled, context:context)
+    end
     current = post.call('Alice', host.context_data.fetch('typing_save_action'))
     clients.each do |who,c|
       c.before_wait(current, who)
@@ -55,8 +75,27 @@ repo = GameRoomSavedGameArchive::ReplayRepository.new
         current = post.call(who, selected)
       end
     end
+    changed = current.dup
+    changed.state = current.state.merge(saving: current.state[:saving].merge(id:'a'*32))
+    assert(!host.pending_screen_action(changed), 'A different save opened the stale request dialog')
+    assert(!host.prepare_save(changed, context:context), 'A different save was accepted by an older request')
     assert_equal(:save_game, host.pending_screen_action(current))
     assert(game.save_ready?(current))
+    host.before_wait(changed, 'Alice')
+    host.save_finished(false)
+    assert(!host.context_data.key?('typing_save_action'), 'A failed save cancelled someone else’s save')
+    if players.length > 1
+      # On restore both players already provided their checkpoints. Transfer
+      # ownership twice before the automatic resume can leave the UI.
+      host.update_table_control(session.merge('__event_id_base'=>events.last.fetch('id')))
+      host.before_wait(current, 'Alice')
+      assert_equal('save_resume', host.context_data.dig('typing_save_action','action'))
+      changed.state = current.state.merge(owner:'Bob')
+      host.before_wait(changed, 'Alice')
+      assert(!host.context_data.key?('typing_save_action'))
+      host.before_wait(current, 'Alice')
+      assert_equal('save_resume', host.context_data.dig('typing_save_action','action'))
+    end
   ensure
     clients.each_value(&:close)
   end

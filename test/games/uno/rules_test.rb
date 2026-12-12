@@ -88,6 +88,24 @@ assert(uno.send(:apply_play, seven_state,
 assert(seven_state[:hands]["Alice"] == ["G2a"] && seven_state[:hands]["Carol"] == ["R9a"],
   "UNO seven swapped with a different player than the selected target")
 
+# A coloured 6 and the No Mercy wild +6 share an internal code, not a face.
+opts = uno.new_game_options("deck" => "no_mercy", "interceptions" => true, "super_interceptions" => true,
+  "buzzers" => true, "draw_responses" => false)
+position = uno.send(:initial_state, players, uno.options_from_json(JSON.generate(opts)))
+position.update(phase: :playing, current_player: "Alice", colour: "R", discard: ["N60"],
+  hands: { "Alice" => %w[G6a R6a NB0], "Bob" => %w[G6b B2a], "Carol" => %w[B1a] })
+plays = ->(who) {
+  view = GameRoomGames::Replay.new(players: players, current_player: "Alice", state: position, history: [], accepted_events: [])
+  uno.legal_actions(view, who).filter_map { |action| action["card"] }.sort
+}
+assert(plays.call("Alice") == %w[NB0 R6a] && plays.call("Bob").empty?, "Wild +6 treated as a coloured 6")
+position[:discard] = ["R6b"]
+assert(plays.call("Bob") == ["G6b"], "Regular six no longer intercepts another six")
+position.update(discard: ["RDa"], pending_type: "D", pending_draw: 2)
+assert(plays.call("Alice").empty?, "Buzzer passed a mandatory draw to the next player")
+position.update(discard: ["NC0"], pending_type: "C", pending_draw: 0, pending_colour: "R")
+assert(plays.call("Alice").empty?, "Buzzer bypassed colour roulette")
+
 mercy_state = uno.send(:initial_state, players, mercy_options.merge("no_mercy_limit" => 3))
 mercy_state.update(phase: :playing, current_player: "Alice",
   hands: { "Alice" => %w[R1a R2a R3a], "Bob" => ["B1a"], "Carol" => ["G1a"] })

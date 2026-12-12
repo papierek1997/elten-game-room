@@ -30,8 +30,8 @@
           "pl": "Koło ogłasza kategorię pytania wraz z nazwą zestawu. Pytanie będzie pochodzić z tej kategorii w podanym zestawie. Każdy gracz pozostający w meczu wpłaca wtedy 100 punktów do wspólnej puli. Kto nie ma na tę wpłatę, odpada na stałe. Punkty zgromadzone wcześniej w puli pozostają w niej."
         },
         {
-          "en": "Everyone can bid at the same time. When the auction opens, type an amount and press Enter. An accepted bid clears the field. If the amount is too low or too high, you hear why and can type a new bid straight away. The game announces the round number, the pool, the highest bid and who made it.",
-          "pl": "Licytujecie równocześnie, bez czekania na swoją kolej. Na początku licytacji wpisz kwotę i naciśnij Enter. Po przyjęciu oferty pole jest znów puste. Jeśli kwota jest za niska lub za wysoka, gra poda powód i możesz od razu wpisać inną. Usłyszysz numer rundy, pulę, najwyższą ofertę i nazwę gracza, który ją złożył."
+          "en": "Everyone can bid at once. The lowest amount you can offer is already selected. Press Enter to bid that amount or type a higher total and press Enter. If someone raises while you’re typing, your entry stays in the field. If your bid is too low or too high, the game tells you why and selects the current minimum.",
+          "pl": "Licytujecie jednocześnie, bez czekania na swoją kolej. W polu kwoty jest już zaznaczona najniższa oferta, jaką możesz złożyć. Zatwierdź ją Enterem albo wpisz wyższą kwotę i naciśnij Enter. Jeśli ktoś w tym czasie podbije stawkę, wpisana przez ciebie liczba się nie zmieni. Gdy podasz za mało lub za dużo, gra wyjaśni dlaczego i zaznaczy aktualne minimum."
         },
         {
           "en": "After a bid, the auctioneer calls once, twice and three times, normally three seconds apart. Bidding stays open for one more interval after the third call; only Sold ends it. Every higher offer starts the calls afresh. With the default interval, an auction closes after twelve seconds without a new bid. If nobody bids, the pool carries over.",
@@ -51,16 +51,20 @@
       },
       "paragraphs": [
         {
-          "en": "Your offer is the total amount you commit to this auction, in addition to the opening payment. The first offer must be at least as much as that payment, even if you go all-in. Every offer must beat the current highest offer. Every bidder pays immediately, even if they later lose the auction; those payments are not refunded.",
-          "pl": "Oferta oznacza łączną kwotę, którą przeznaczasz na tę licytację, poza wpłatą na początku. Pierwsza oferta musi wynosić co najmniej tyle, co początkowa wpłata, także przy grze vabank. Każda oferta musi być wyższa od dotychczasowej najwyższej oferty. Każdy licytujący płaci od razu. Punkty nie wracają, nawet jeśli później przegrasz licytację."
+          "en": "Your bid is the total you offer in this auction, not counting the opening payment. The first bid must at least match that payment, even if you go all-in.",
+          "pl": "Oferta to łączna kwota, którą stawiasz w tej licytacji, bez wpisowego. Pierwsza oferta musi wynosić co najmniej tyle, ile wpisowe, nawet jeśli grasz vabank."
         },
         {
-          "en": "When you raise your own offer, pay only the difference. For example, after offering 100, raising to 250 costs another 150. You may commit at most your remaining balance plus what you have already paid in bids this auction.",
-          "pl": "Przy podnoszeniu własnej oferty dopłacasz tylko różnicę. Jeśli zaoferowałeś 100, podniesienie do 250 kosztuje jeszcze 150. Najwyżej możesz przeznaczyć pozostałe punkty oraz to, co już wpłaciłeś w ofertach w tej licytacji."
+          "en": "To raise, add at least 10% of the highest bid or 25% of the opening payment, whichever is greater. Round up to the next whole point. With an opening payment of 100, you can raise a bid of 100 to 125, but you need at least 550 to beat 500.",
+          "pl": "Minimalne podbicie to 10% najwyższej oferty lub 25% wpisowego, zależnie od tego, która kwota jest większa. Wynik zaokrąglamy w górę do pełnego punktu. Przy wpisowym 100 punktów ofertę 100 możesz przebić kwotą 125, ale żeby przebić 500, trzeba już zaoferować co najmniej 550."
         },
         {
-          "en": "To go all-in while you still have points, press A in the bid field. You commit every remaining point, with earlier bid payments this auction counted in the total offer. Alternatively, type that total amount and press Enter. If this total beats the highest offer, all-in immediately closes the auction and wins the question or black chest. Nobody can raise after it. If your available total is no higher than the leading offer, you cannot bid or go all-in.",
-          "pl": "Gdy masz jeszcze punkty, możesz zagrać vabank, naciskając A w polu kwoty. Przeznaczasz wszystkie pozostałe punkty, a wcześniejsze wpłaty za oferty w tej licytacji doliczają się do łącznej kwoty. Możesz też wpisać tę łączną kwotę i zatwierdzić Enterem. Jeśli przebija ona najwyższą ofertę, vabank natychmiast kończy licytację i daje ci pytanie albo czarną skrzynię. Nikt nie może już podbić stawki. Gdy twoja dostępna łączna kwota nie przewyższa prowadzącej oferty, nie możesz zalicytować ani zagrać vabank."
+          "en": "You pay as soon as your bid is accepted and get nothing back if you lose the auction. When you raise your own bid, you pay only the difference. For instance, raising from 100 to 250 costs another 150.",
+          "pl": "Płacisz od razu i nie odzyskasz punktów, jeśli przegrasz licytację. Gdy podbijasz własną ofertę, dopłacasz tylko różnicę. Na przykład podbicie ze 100 do 250 kosztuje cię dodatkowo 150 punktów."
+        },
+        {
+          "en": "Press A in the bid field to go all-in. Your total bid is what you’ve already bid in this auction plus all your remaining points. Entering that total and pressing Enter has the same effect. An all-in can fall short of the usual raise, but it must still beat the highest bid. It closes the auction immediately and wins you the question or black chest.",
+          "pl": "Żeby zagrać vabank, naciśnij A w polu kwoty. Do twojej dotychczasowej oferty gra doliczy wszystkie pozostałe punkty. Możesz też wpisać tę sumę i zatwierdzić ją Enterem. Przy grze vabank wolno podbić o mniej, ale trzeba przebić najwyższą ofertę. Od razu wygrywasz licytację i zdobywasz prawo do odpowiedzi lub czarną skrzynkę."
         },
         {
           "en": "You can raise your own offer until the auction closes. The last accepted highest offer wins when the auction is closed. A bid reaching the game after the deadline is refused, even if the closing announcement has not finished speaking.",
@@ -93,20 +97,20 @@
       },
       "paragraphs": [
         {
-          "en": "Any winnings are paid first. If you have no points left, or cannot afford the ante for another auction, you are out as soon as the auction is settled.",
-          "pl": "Najpierw wypłacana jest wygrana. Jeśli po rozliczeniu nie masz już punktów albo nie stać cię na wpisowe do następnej licytacji, odpadasz od razu."
-        },
-        {
           "en": "After the auction, everyone can read the question and its four answers, A to D, but only the auction winner can answer. The question is a read-only text field. Press Down to reach the answer list, choose with the arrows and press Enter to submit. There is no answer time limit.",
           "pl": "Po licytacji wszyscy mogą przeczytać pytanie i odpowiedzi A–D, ale odpowiedzieć może tylko zwycięzca licytacji. Pytanie jest polem tekstowym do odczytu. Strzałką w dół przejdź do listy odpowiedzi, wybierz strzałkami i zatwierdź Enterem. Nie ma limitu czasu na odpowiedź."
+        },
+        {
+          "en": "Before answering, the auction winner may buy one hint to remove two wrong choices. The price is 10% of their remaining points, rounded up, with a minimum of one point; the button shows the exact cost. The payment leaves the game rather than entering the pool. With no points left, a hint cannot be bought.",
+          "pl": "Przed odpowiedzią zwycięzca licytacji może raz kupić podpowiedź usuwającą dwie błędne odpowiedzi. Kosztuje ona 10% pozostałych mu punktów, w zaokrągleniu w górę, ale co najmniej punkt. Przycisk podaje dokładną cenę. Zapłata znika z gry, zamiast trafiać do puli. Bez punktów nie można kupić podpowiedzi."
         },
         {
           "en": "A correct answer transfers the entire pool to the winner of the auction and starts a new pool at zero. A wrong answer leaves the whole pool for the next auction. If you went all-in and answer wrongly with nothing left, you are permanently eliminated.",
           "pl": "Za poprawną odpowiedź zwycięzca licytacji otrzymuje całą pulę, a nowa pula zaczyna się od zera. Po błędnej odpowiedzi wszystko zostaje na następną licytację. Jeśli zagrałeś za wszystko i po błędnej odpowiedzi nie masz już punktów, odpadasz na stałe."
         },
         {
-          "en": "Before answering, the auction winner may buy one hint to remove two wrong choices. The price is 10% of their remaining points, rounded up, with a minimum of one point; the button shows the exact cost. The payment leaves the game rather than entering the pool. With no points left, a hint cannot be bought.",
-          "pl": "Przed odpowiedzią zwycięzca licytacji może raz kupić podpowiedź usuwającą dwie błędne odpowiedzi. Kosztuje ona 10% pozostałych mu punktów, w zaokrągleniu w górę, ale co najmniej punkt. Przycisk podaje dokładną cenę. Zapłata znika z gry, zamiast trafiać do puli. Bez punktów nie można kupić podpowiedzi."
+          "en": "You collect any winnings before the game checks who is out. You are eliminated if you have no points left, or if another auction is needed and you cannot pay its opening fee.",
+          "pl": "Po wypłacie wygranej odpadają gracze, którym nie zostały już żadne punkty. Jeśli będzie kolejna licytacja, odpadają też ci, których nie stać na wpisowe."
         }
       ]
     },
@@ -143,12 +147,12 @@
       },
       "paragraphs": [
         {
-          "en": "A normal match lasts eight answered questions, right or wrong. Chest auctions and auctions without bids do not count. The match also ends when at most one player remains. Everyone opens their chests and their effects are applied before the final result is announced.",
-          "pl": "Zwykły mecz obejmuje osiem pytań z udzieloną odpowiedzią, dobrą albo złą. Skrzynki i licytacje bez ofert się nie liczą. Mecz kończy się też, gdy pozostanie najwyżej jedna osoba. Przed ogłoszeniem wyniku wszyscy otwierają skrzynki, a ich zawartość zmienia końcową punktację."
+          "en": "The match normally ends after eight questions have been answered, correctly or not. Auctions for chests and auctions with no bids don’t count. The match can also end early if only one player remains or everyone is eliminated. The game opens all chests automatically before announcing the result.",
+          "pl": "Mecz zwykle kończy się po ośmiu pytaniach, na które padła odpowiedź, dobra lub zła. Licytacje skrzynek i licytacje bez ofert nie wliczają się do tej liczby. Mecz może skończyć się wcześniej, jeśli w grze zostanie jedna osoba albo wszyscy odpadną. Przed ogłoszeniem wyniku gra automatycznie otwiera wszystkie skrzynki."
         },
         {
-          "en": "After all chests are open, the remaining player with the most points wins. If several remaining players share the highest balance, play on until another question has been answered, with every player still in the match taking part, not just the tied leaders. Chest auctions and auctions with no bids do not finish this extra question round. Open any new chests before comparing balances again, and repeat if necessary. If no players remain, the match is a draw.",
-          "pl": "Po otwarciu wszystkich skrzyń wygrywa gracz z największą liczbą punktów spośród osób nadal w meczu. Jeśli kilka z nich ma równy najwyższy wynik, gracie do odpowiedzi na kolejne pytanie z udziałem wszystkich pozostających graczy, nie tylko liderów. Licytacje skrzyń i licytacje bez ofert nie kończą tej dogrywki. Przed kolejnym porównaniem otwieracie nowe skrzynie; w razie potrzeby powtarzacie dogrywkę. Gdy nikt nie pozostaje w grze, mecz kończy się remisem."
+          "en": "After the chests are opened, whoever has the most points among the players still in the game wins. If the leaders are tied, everyone still in play who can pay the next ante takes part in a tiebreaker. If no one can pay, the match ends in a draw. Otherwise, play until someone answers another question. Auctions for chests and auctions with no bids don’t count. The game opens any new chests before comparing scores again. If the leaders are still tied, repeat the tiebreaker.",
+          "pl": "Po otwarciu skrzynek wygrywa ten, kto ma najwięcej punktów spośród graczy, którzy nie odpadli. Jeśli na pierwszym miejscu jest remis, w dogrywce biorą udział wszyscy pozostali gracze, których stać na wpisowe, nie tylko liderzy. Jeśli nikt nie może go wpłacić, mecz kończy się remisem. W dogrywce gracie do odpowiedzi na kolejne pytanie. Licytacje skrzynek i licytacje bez ofert się nie liczą. Przed porównaniem wyników nowe skrzynki otwierają się automatycznie. Jeśli nadal jest remis na pierwszym miejscu, gracie kolejną dogrywkę."
         },
         {
           "en": "S reads everyone’s balances and unopened chest counts, including during bidding and while a question is on screen.",
@@ -168,8 +172,8 @@
           "pl": "Przed rozpoczęciem wybierz w ustawieniach stołu język pytań i od jednego do trzech zestawów Quizu. Domyślnie zaznaczony jest tylko zestaw wiedzy ogólnej w wybranym języku. Spacją zaznaczasz i odznaczasz zestawy, a Enterem zatwierdzasz wybór. Koło losuje kategorie z wybranych zestawów. Każda pozostaje przypisana do swojego zestawu, więc kategorie o takich samych nazwach nie są łączone. Język pytań może być inny niż język interfejsu."
         },
         {
-          "en": "You can change the starting balance from 10000 to any whole number from 10 to 1000000. The opening payment can be from 1 point up to that starting balance.",
-          "pl": "Zamiast 10000 punktów początkowych możesz ustawić dowolną liczbę całkowitą od 10 do 1000000. Wpłata na początku licytacji może wynosić od 1 punktu do całego początkowego salda."
+          "en": "Each player starts with 10000 points unless you choose another amount from 10 to 1000000. The opening payment must be at least 1 point and no more than half the starting balance.",
+          "pl": "Domyślnie każdy zaczyna z 10000 punktów. Możesz ustawić inną liczbę punktów na start, od 10 do 1000000. Wpisowe wynosi co najmniej 1 punkt i nie może przekraczać połowy tej kwoty."
         },
         {
           "en": "Choose 8–32 answered questions and 1–5 seconds between calls. By default there are eight questions and three seconds between calls. Without all-in, the auction closes after four intervals without a higher offer, leaving one interval after the third call. The black-chest chance is adjustable from 5% to 15%, with 10% as the default.",
@@ -189,8 +193,8 @@
           "pl": "Ctrl+B: oznacz bieżące pytanie do zgłoszenia. Ctrl+Shift+B oznacza poprzednie. Problem opiszesz po wyjściu ze stołu."
         },
         {
-          "en": "Enter in the bid field: submit the amount you typed.",
-          "pl": "Enter w polu kwoty: wyślij wpisaną ofertę."
+          "en": "Enter in the bid field: submit the suggested amount or the amount you typed.",
+          "pl": "Enter w polu kwoty: zatwierdź proponowaną lub wpisaną kwotę."
         },
         {
           "en": "A in the bid field: go all-in. If your total beats the highest offer, you win the auction immediately.",

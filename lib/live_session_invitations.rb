@@ -46,7 +46,7 @@ class GameRoomLiveSessionStore
       end
     end
 
-    def accept_invitation(table_id:, invitation_id:, participant_metadata: {})
+    def accept_invitation(table_id:, invitation_id:, participant_metadata: {}, &admission)
       stored = take_invitation(table_id, invitation_id)
       return false if stored == nil
 
@@ -55,7 +55,7 @@ class GameRoomLiveSessionStore
       account = [stored[:endpoint], stored[:recipient]]
       return false unless invitation_account_current?(account)
 
-      status = admit_joined_session(stored[:table_id], session, account: account)
+      status = admit_joined_session(stored[:table_id], session, account: account, &admission)
       return false unless invitation_account_current?(account)
 
       resolve_invitation(stored)
@@ -83,16 +83,15 @@ class GameRoomLiveSessionStore
     # invitation in fresh discovery, not another endpoint's queue, grants access.
     def reject_discovered_invitation(table)
       item = table["__discovered_session"]
-      data = item.respond_to?(:invitation) ? item.invitation : nil
-      raise GameRoomNetworkErrors::UnsupportedInvitation, "The server did not provide the private invitation identity" unless data.is_a?(Hash)
-      native_id = data["invitation_id"] || data["id"]
-      raise GameRoomNetworkErrors::UnsupportedInvitation, "The server did not provide the private invitation identity" if native_id.to_s.empty?
+      grant = GameRoomInvitationIdentity.grant(item)
+      raise GameRoomNetworkErrors::UnsupportedInvitation, "The server did not provide the private invitation identity" unless grant
+      native_id, generation = grant
 
       current = endpoint
       account = [current, current.user.to_s.dup]
-      identity = NativeReference.new(item.id, native_id, data["generation"].to_i)
+      identity = NativeReference.new(item.id, native_id, generation)
       current.reject_invitation(identity)
-      key = native_invitation_resolution_key(item.id, native_id, data["generation"])
+      key = native_invitation_resolution_key(item.id, native_id, generation)
       retire_discovered_invitation(table_identifier(table), key, account)
       true
     end

@@ -719,7 +719,7 @@ module GameRoomGames
         kind: :deal
       )
       if state[:resting_player]
-        history << HistoryEntry.new(key: "rest:#{round}",
+        history << HistoryEntry.new(key: ["rest", round, state[:redeal_count]].compact.join(":"),
           text: _("%{player} sits out this deal.") % {player: participant_name(state[:resting_player])},
           event_id: event_id, actor: state[:resting_player], kind: :rest)
       end
@@ -1655,7 +1655,7 @@ module GameRoomGames
             player: unit_label(state, player),
             score: state[:scores][player]
           }
-          text += _(", on the barrel") if state[:barrels][player][:active]
+          text += _(", on the barrel") if state[:phase] != :finished && state[:barrels][player][:active]
           text
         end.join("; ")
       }
@@ -1665,7 +1665,9 @@ module GameRoomGames
       _("Statistics: %{statistics}.") % {
         statistics: state[:scores].keys.map do |player|
           barrel = state[:barrels][player]
-          suffix = barrel[:active] ? _(", on the barrel, %{deals} deals left") % { deals: barrel[:deals_left] } : ""
+          suffix = if state[:phase] != :finished && barrel[:active]
+            _(", on the barrel, %{deals} deals left") % { deals: barrel[:deals_left] }
+          end
           _("%{player}: zeros %{zeros}/3, surrenders %{surrenders}/3%{barrel}") % {
             player: unit_label(state, player),
             zeros: state[:zero_rounds][player],
@@ -1736,8 +1738,10 @@ module GameRoomGames
     end
 
     def card_from_trick_event(event, announcement: false)
-      mode, card = parse_play(event.fetch('value'))
-      card unless announcement && mode == 'marriage'
+      play = TysiacPlanning.public_play(event)
+      return if !play || (announcement && play[:mode] == 'marriage')
+
+      play[:card]
     end
 
     def card_rank(card)

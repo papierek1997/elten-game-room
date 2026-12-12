@@ -24,12 +24,27 @@ module GameRoomGames
       options = replay.state[:options]
       options['point_target'] if B::Rules.uses_point_target?(options)
     end
+
+    def session_history_capacity(options)
+      settings = normalize_options(options)
+      return unless B::Rules.uses_point_target?(settings)
+
+      # Allow for both scores, misses and the deciding rack in a close race.
+      32_768 if settings['point_target'] * (2 * settings['race_to'] - 1) >= 1_000
+    end
     def short_description; _('Play pool, snooker, English billiards or carom with spoken aiming and simulated ball contacts.'); end
     def notification_option_keys(options)
       options['discipline'] == 'friendly' ? %w[discipline layout] : ['discipline']
     end
     def minimum_players; 1; end
     def maximum_players; 8; end
+    def minimum_players_for_options(options)
+      case normalize_options(options)['discipline']
+      when 'practice' then 1
+      when 'cutthroat' then 3
+      else 2
+      end
+    end
     def supports_bots?; true; end
     def player_spatial_audio?; true; end
     def bot_strategy; @bot_strategy ||= B::Strategy.new; end
@@ -173,10 +188,14 @@ module GameRoomGames
       @replay_cache ||= GameRoomReplayCache.new
       input = @replay_cache.public_input(session, events, repository)
       options = options_from_json(session['options'])
-      state, indices, history, timing = @replay_cache.reduce(input, context: options,
+      native = !input.public_owner.nil?
+      state, indices, history, timing = @replay_cache.reduce(input, context: [options, native],
         identities: [repository, GameRoomLocalization.cache_token]) do |checkpoint, prefix|
-        state, indices, history, timing = checkpoint ||
-          [initial_billiards_state(options, input), [], [starting_history(input.players)], [nil, nil]]
+        state, old_indices, old_history, timing = checkpoint ||
+          [initial_billiards_state(options, input), nil, nil, [nil, nil]]
+        indices = native ? GameRoomSnapshot::Log.appending(old_indices) : (old_indices || [])
+        history = native ? GameRoomSnapshot::HistoryLog.appending(old_history) : (old_history || [])
+        history << starting_history(input.players) unless checkpoint
         input.events.drop(prefix).each_with_index do |event, offset|
           break if state[:phase] == :finished
           actor, event_id = input.actor_of(event), input.event_id(event)
@@ -209,7 +228,7 @@ module GameRoomGames
             history << entry
           end
         end
-        [state, indices, history, timing]
+        native ? [state, indices.finish, history.finish, timing] : [state, indices, history, timing]
       end
       result = Replay.new(players: input.players, current_player: state[:phase] == :finished ? nil : input.players[state[:turn]],
         winner: state[:winner] && input.players[state[:winner]], draw: state[:phase] == :finished && state[:winner].nil?, board: nil, state: state, history: history,
@@ -306,7 +325,7 @@ module GameRoomGames
         last: replay.state[:last], last_shot: replay.state[:last_shot]&.dup,
         undo: !!replay.state[:undo] && replay.players.one?, shots: replay.state[:shots],
         rules: B::Rules.competition?(replay.state[:options]) ? Marshal.load(Marshal.dump(replay.state.slice(:phase, :on, :hand, :groups, :turn, :breaking,
-          :choices, :decision, :push_available, :free_ball, :ruling, :scores, :racks, :miss_chain, :break_points, :final_ball,
+          :choices, :decision, :push_available, :free_ball, :ruling, :scores, :racks, :fouls, :miss_chain, :break_points, :final_ball,
           :blackball_free, :point_pockets, :pyramid_cue, :pyramid_foul_break))) : nil)
     end
 
@@ -456,9 +475,12 @@ module GameRoomGames
         when 'shot'
           before = state.merge(balls: state[:balls].map(&:dup), scores: state[:scores].dup, fouls: state[:fouls].dup, groups: state[:groups]&.dup)
           result = B::Physics.simulate(B::Rules.table(state[:options]), state[:balls], data['shot'], accurate: state[:options]['accurate'], cue_id: data.fetch('cue', B::Rules.cue_id(state)))
-          state[:last], state[:last_shot], state[:balls] = result, data['shot'].dup, result.balls.map(&:dup)
+          state[:balls] = result.balls.map(&:dup)
           state[:shots] += 1
           B::Rules.resolve_shot(state, before, result, data)
+          # A Blackball break can rerack within this event. Present the
+          # actual stroke even when the new rack has reset the table.
+          state[:last], state[:last_shot] = result, data['shot'].dup
         when 'place'
           ball = state[:balls].find { |b| b.id == data['ball'] }
           ball.x, ball.y, ball.status = data['x'] / 10_000.0, data['y'] / 10_000.0, :table
@@ -524,7 +546,8 @@ module GameRoomGames
         else
           {}
         end
-        parts = [text, B::MatchPresentation.ruling(state, decision: decision, warnings: action == 'shot')]
+        parts = [text, B::MatchPresentation.ruling(state, decision: decision, warnings: action == 'shot',
+          foul_seat: players.index { |name| same_user?(name, actor) })]
         if (award = decision[:opponent_award])
           seat, points = award
           parts << n_('%{player} scores %{points} point.', '%{player} scores %{points} points.', points) %

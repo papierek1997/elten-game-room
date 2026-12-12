@@ -85,6 +85,8 @@ puts 'PASS failed publication retains the form and prevents duplicate writes'
 [
   ['tic_tac_toe', '24', 'Short note', /256 matches/],
   ['three_five_eight', '2', 'Short note', /at least 3/],
+  ['tic_tac_toe', '12', 'x' * 2000, /2048 bytes/],
+  ['tic_tac_toe', '12', '"' * 920, /2048 bytes/],
   ['tic_tac_toe', '12', 'Ż' * 1100, /2048 bytes/]
 ].each do |game_id, count, notes, expected|
   attempts, notices = [], []

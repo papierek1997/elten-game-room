@@ -105,6 +105,25 @@ module BilliardsAdditionalPoolTest
     assert_equal(true, s[:breaking])
     assert_equal(0, s[:turn])
     assert_equal(16, s[:balls].count(&:on_table?))
+    # Keep the shot deterministic: move the black onto a clear line to
+    # the corner on the initial rack only. The rerack uses normal geometry.
+    match = BilliardsFixture::Match.new(players: %w[Alice Bob], options: {'discipline'=>'blackball'})
+    game = match.game
+    def game.initial_billiards_state(options, input)
+      super.tap do |state|
+        cue, black = state[:balls].values_at(0, 8)
+        cue.x = cue.y = 0.30
+        black.x = black.y = 0.15
+      end
+    end
+    shot = data.merge('rails'=>[], 'shot'=>match.shot.merge('angle'=>22500))
+    after_break = match.submit('shot', shot)
+    assert_equal(:black_break, after_break.state[:ruling][:notice])
+    assert_equal(shot['shot'], after_break.state[:last_shot])
+    assert(R.pot_ids(after_break.state[:last]).include?(8))
+    assert_equal(16, after_break.state[:balls].count(&:on_table?))
+    stages = match.game.event_presentation_stages(match.events.last, match.repository, nil, after_break, 'Alice')
+    assert(stages.last[:descriptions].any? && stages.size > 1)
     s = state('blackball')
     s[:balls].first.x = 1.0
     apply(s, [])

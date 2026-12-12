@@ -27,12 +27,13 @@ module GameRoomPresence
     LIVE_PREVIOUS_SLOTS = 5
     CLEANUP_INTERVAL = 900
 
-    def initialize(app_uuid:, user:, reporter_key:, client: nil, api: nil, current_user: -> { Session.name }, clock: -> { GameRoomClock.now },
+    def initialize(app_uuid:, user:, reporter_key:, login: nil, client: nil, api: nil, current_user: -> { Session.name }, clock: -> { GameRoomClock.now },
       monotonic: -> { Process.clock_gettime(Process::CLOCK_MONOTONIC) })
       # Only sending a report needs the installation's persistent identity.
       # Opening the public report must also work on a read-only or full disk.
       @reporter_key_source = reporter_key if reporter_key.respond_to?(:call)
       @installation_key = checked_reporter_key(reporter_key) unless @reporter_key_source
+      @login = login
       @app_uuid, @user = app_uuid.to_s.dup.freeze, user.to_s.dup.freeze
       @client, @api = client || EltenLink::Client.new, api || EltenLink::Apps
       @current_user, @clock = current_user, clock
@@ -47,7 +48,7 @@ module GameRoomPresence
       slot = current_slot
       values = write_values(data, slot)
       client = operation_client(cancellation_token)
-      verify_schema!(cancellation_token, client)
+      page_limit = verify_schema!(cancellation_token, client)
       table = @api.table(client, @app_uuid, Schema::TABLE)
       (@published_keys.keys - values.map { |row| row["reporter_key"] }).each do |key|
         write_row(table, {"reporter_key" => key, "room_key" => "", "game" => "",
@@ -59,8 +60,8 @@ module GameRoomPresence
         write_row(table, row, cancellation_token)
       end
       if !@cleanup_at || @monotonic.call >= @cleanup_at
-        prune_expired(table, slot, cancellation_token)
-        @cleanup_at = @monotonic.call + CLEANUP_INTERVAL
+        complete = prune_expired(table, slot, page_limit, cancellation_token)
+        @cleanup_at = complete ? @monotonic.call + CLEANUP_INTERVAL : nil
       end
       check_context!(cancellation_token)
       true
@@ -99,16 +100,18 @@ module GameRoomPresence
       key.dup.freeze
     end
 
-    # At most one bounded page per 15 minutes of publishing, not a separate job.
+    # One bounded page per interval, split across heartbeats on slow links.
     # Keep a full slot of grace beyond the reader's six-slot window. Access flags
     # are supplied by ELTEN, not by public payloads. Never remove others' rows
     # (the developer account may have broader server-side rights).
-    def prune_expired(table, slot, token)
+    def prune_expired(table, slot, page_limit, token)
       expired = slot - LIVE_PREVIOUS_SLOTS - 2
       rows = select_rows(table, token, where: {"seen_slot" => {"lte" => expired},
         "__id" => {"gte" => @cleanup_cursor + 1}}, order: [["__id", "asc"]],
-        include_access: true, limit: CLEANUP_PAGE)
+        include_access: true, limit: [CLEANUP_PAGE, page_limit].min)
+      deadline = @monotonic.call + 1.0
       rows.each do |row|
+        return false if @monotonic.call >= deadline
         @cleanup_cursor = row["__id"]
         next unless row.dig("__access", "owner") == true && row["seen_slot"].is_a?(Integer) && row["seen_slot"] <= expired
         fresh = select_rows(table, token, where: {"__id" => row["__id"]}, include_access: true, limit: 1).first
@@ -118,6 +121,7 @@ module GameRoomPresence
       end
       # The server may shorten a page; only an empty tail completes the scan.
       @cleanup_cursor = 0 if rows.empty?
+      true
     end
 
     def write_row(table, values, cancellation_token)
@@ -198,21 +202,22 @@ module GameRoomPresence
 
     def canonical_records(table, keys, upper, page_limit, token)
       keys.each_slice([page_limit, 100].min).flat_map do |chunk|
-        first = network(token) do
-          table.select(where: {"reporter_key" => {"in" => chunk}, "__id" => {"lte" => upper}},
-            columns: ["reporter_key"], group_by: ["reporter_key"],
-            aggregates: {"first_id" => {"function" => "min", "column" => "__id"}}, limit: chunk.length)
+        first = GameRoomAnalyticsClient.lookup_pages(chunk, "reporter_key", error: Unavailable) do |pending|
+          network(token) do
+            table.select(where: {"reporter_key" => {"in" => pending}, "__id" => {"lte" => upper}},
+              columns: ["reporter_key"], group_by: ["reporter_key"],
+              aggregates: {"first_id" => {"function" => "min", "column" => "__id"}}, limit: pending.length)
+          end
         end
-        unless first.is_a?(Array) && first.length == chunk.length && first.all? { |row|
-            row.is_a?(Hash) && chunk.include?(row["reporter_key"]) && row["first_id"].is_a?(Integer) && row["first_id"].between?(1, upper)
-          } && first.map { |row| row["reporter_key"] }.sort == chunk.sort
+        unless first.all? { |row| row["first_id"].is_a?(Integer) && row["first_id"].between?(1, upper) }
           raise Unavailable, "Invalid canonical room presence identities"
         end
         expected = first.to_h { |row| [row["reporter_key"], row["first_id"]] }
-        rows = select_rows(table, token, where: {"__id" => {"in" => expected.values}},
-          columns: Schema::FIELDS + ["__id"], limit: chunk.length)
-        unless rows.length == chunk.length && rows.all? { |row| expected[row["reporter_key"]] == row["__id"] } &&
-            rows.map { |row| row["reporter_key"] }.sort == chunk.sort
+        rows = GameRoomAnalyticsClient.lookup_pages(expected.values, "__id", error: Unavailable) do |pending|
+          select_rows(table, token, where: {"__id" => {"in" => pending}},
+            columns: Schema::FIELDS + ["__id"], limit: pending.length)
+        end
+        unless rows.all? { |row| expected[row["reporter_key"]] == row["__id"] }
           raise Unavailable, "Invalid canonical room presence records"
         end
         rows.each { |row| read_room(row) }
@@ -313,7 +318,7 @@ module GameRoomPresence
     end
 
     def operation_client(token)
-      GameRoomAnalyticsClient.new(@client, app_uuid: @app_uuid, tables: [Schema::TABLE],
+      GameRoomAnalyticsClient.new(@client, login: @login, app_uuid: @app_uuid, tables: [Schema::TABLE],
         error: Unavailable, cancellation_token: token)
     end
 

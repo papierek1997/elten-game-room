@@ -12,6 +12,7 @@ module GameRoomBots
       :actor,
       :revision,
       :plan,
+      :receipt_count,
       :event_ids,
       :attempted_at,
       keyword_init: true
@@ -45,9 +46,18 @@ module GameRoomBots
 
     # Eviction and lease acquisition share this mutex. A stale reference may
     # remain in a closed screen, but can never start a second coordinator.
-    def retire_if_idle
+    def retire_if_idle(detached: false)
       @mutex.synchronize do
         advance_cooldown
+        # A detached room has neither readers nor pending native writes.
+        # A full append receipt can outlive the last worker tick. Do not
+        # release a live decision, a partial receipt or an uncertain UUID.
+        if detached && @state == :waiting_for_confirmation && @attempt && !@attempt.plan.empty?
+          ids = @attempt.event_ids
+          return false unless ids.length == @attempt.receipt_count && ids.uniq.length == ids.length
+          return false unless ids.all? { |id| id > @attempt.revision.last }
+          reset_to_idle
+        end
         return false unless @state == :idle && @lease == nil
         @retired = true
       end
@@ -113,16 +123,24 @@ module GameRoomBots
         return false if !owned_lease?(lease) || @state != :thinking
 
         @attempt.plan = normalize_plan(events)
+        # A seed recipe is one request, but the server renders it into a
+        # variable number of rows. IDs alone cannot prove it was complete.
+        request = GameRoomEventProtocol.command_value(events.first, 'random_request') if events.size == 1
+        expanded = request.is_a?(Hash) && request['recipe'].is_a?(Hash) && request['recipe']['kind'] == 'payload_seed'
+        @attempt.receipt_count = @attempt.plan.size unless expanded
         @state = :submitting
         true
       end
     end
 
-    def submitted(lease, event_ids:)
+    def submitted(lease, event_ids:, rows: nil)
       @mutex.synchronize do
         return false if !owned_lease?(lease) || @state != :submitting
 
         @attempt.event_ids = event_ids.to_a.map(&:to_i).select { |id| id > 0 }
+        if @attempt.receipt_count.nil? && complete_seed_receipt?(rows)
+          @attempt.receipt_count = rows.length
+        end
         begin_confirmation_wait
         true
       end
@@ -272,6 +290,13 @@ module GameRoomBots
       events.to_a.map do |event|
         GameRoomServerRandom.confirmation_key(event)
       end
+    end
+
+    def complete_seed_receipt?(rows)
+      return false unless rows && !rows.empty? && rows.length == @attempt.event_ids.length
+      expected = @attempt.plan.first
+      return false unless rows.all? { |row| GameRoomServerRandom.confirmation_key(row) == expected }
+      GameRoomActionPayload.data_from_commands(rows, expected.first) != nil
     end
 
     def persisted_plan_prefix(events, confirmed_ids)

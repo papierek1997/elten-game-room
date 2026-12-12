@@ -11,7 +11,14 @@ module GameRoomDuckRacing
     UUID = '00000000-0000-0000-0000-000000000000'.freeze
     module_function
 
-    def plan(game_id, data, replay:, actor:, limit:)
+    def next_sequence(replay)
+      replay.accepted_events.to_a.reduce(0) do |highest, event|
+        candidate = event['sequence'].to_i + 1
+        candidate > highest ? candidate : highest
+      end
+    end
+
+    def plan(game_id, data, replay:, actor:, limit:, sequence: next_sequence(replay))
       unless limit.is_a?(Integer) && limit.positive?
         raise ArgumentError, 'The native stack-entry byte limit is unavailable'
       end
@@ -21,7 +28,7 @@ module GameRoomDuckRacing
       end
       events = GameRoomActionPayload.commands(game_id, wire)
       packet = GameRoomEventProtocol.game_action_packet(session_id: replay.state.fetch(:session_id),
-        sequence: replay.accepted_events.to_a.map { |event| event['sequence'].to_i + 1 }.max.to_i,
+        sequence: sequence,
         control_epoch: replay.state[:bot_controller_epoch], actor: actor,
         # false is one byte longer than true; this also safely budgets bot and
         # spectator-host actions without guessing their executor's authority.

@@ -123,7 +123,7 @@ module GameRoomGames
         text % {player: participant_name(replay.players.fetch(seat))}
       end
       lines << (declarations.empty? ? _('No Riichi declarations.') : declarations.join('; '))
-      lines << _('Deposits on the table: %{count}.') % {count: ledger.sticks}
+      lines << _('Deposits on the table: %{count}.') % {count: round.riichi_sticks}
       lines << _('Honba: %{count}.') % {count: round.honba}
       temporary = round.furiten.fetch(own) || ledger.furiten.fetch(own)
       if round.finished?

@@ -25,7 +25,13 @@
           "cs": "Na začátku kola jeden hráč vybírá ze tří náhodně nabídnutých kategorií. Jsi-li na řadě ty, vyber šipkami a potvrď Enterem. V tomto kole vás čekají tři otázky z vybrané kategorie; v příštím kole volí další hráč."
         },
         {
-          "cs": "Ve výchozím nastavení máš na odpověď 20 sekund. Projdi odpovědi šipkami a svou volbu potvrď Enterem. Potvrzenou odpověď už nezměníš a ostatní ji neuvidí, dokud neodpovědí všichni nebo nevyprší čas."
+          "cs": "Na odpověď máš ve výchozím nastavení 20 sekund. Otázka je v textovém poli. Podrž Ctrl a šipkou doleva nebo doprava ji čti po slovech."
+        },
+        {
+          "cs": "Šipkou dolů přejdeš na první odpověď. Když na ní stiskneš šipku nahoru, vrátíš se v otázce na místo, kde jsi přestal číst."
+        },
+        {
+          "cs": "Šipkami vyber odpověď a potvrď ji Enterem. Potvrzenou odpověď už nezměníš. Ostatní ji neuvidí, dokud neodpoví všichni nebo nevyprší čas."
         },
         {
           "cs": "Otázku zopakuje T, zbývající čas přečte Ctrl+Alt+T. Pět sekund před koncem zazní varování. Bez včasné odpovědi dostaneš nulu."
@@ -99,6 +105,12 @@
       "paragraphs": [
         {
           "cs": "Šipky: vybrat kategorii nebo odpověď."
+        },
+        {
+          "cs": "Ctrl+šipka doleva: přejít v otázce na předchozí slovo."
+        },
+        {
+          "cs": "Ctrl+šipka doprava: přejít v otázce na další slovo."
         },
         {
           "cs": "Enter: potvrdit volbu."

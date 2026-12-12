@@ -76,4 +76,28 @@ query_count = table.queries.length
 assert(registry.registered([]).empty? && registry.registered(['Carol']) == ['Carol'] && table.queries.length == query_count,
   'Empty list or cached candidates issued another request')
 
+table = FakeGameRoomUsersTable.new([
+  {"__id"=>1, "username"=>"Alice", "__insertion_user"=>"Other", "registered_at"=>1},
+  {"__id"=>2, "username"=>"Alice", "__insertion_user"=>"Alice", "registered_at"=>2, "build_id"=>125}
+])
+def table.select(**options)
+  super.first(1)
+end
+registry = GameRoomUserRegistry.new(server_tables: {"game_room_users"=>table})
+2.times { registry.register(username: "Alice", version: "0.2.0", build_id: 126) }
+assert(table.rows.size == 2 && !table.rows.first.key?("build_id") && table.rows.last["build_id"] == 126,
+  "A short page of unrelated claims hid the actual registration")
+assert(table.queries.size == 2, "Registration scanned unrelated users or repeated an exact lookup")
+[nil, {}, [{"__id"=>-1}], [table.rows.first], [table.rows.last.merge("username"=>"Other")]].each do |bad|
+  table.define_singleton_method(:select) { |**| bad }
+  failed = begin
+    registry.register(username: "Alice", version: "0.3.0", build_id: 127)
+    false
+  rescue IOError
+    true
+  end
+  assert(failed && table.rows.size == 2 && table.rows.last["build_id"] == 126,
+    "Invalid registration response was used for a write")
+end
+
 puts "Game Room user registry tests passed"

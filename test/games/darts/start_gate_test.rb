@@ -107,6 +107,16 @@ assert(audio.edge_calls == edge_calls_before + 2, 'board edge repeated while out
 assert(darts_training_speech.map(&:first).count('Target boundary') == edge_speech_before + 2,
   'training did not speak each circular target crossing once')
 
+# Decide the boundary on the same integer coordinates that are scored.
+[[800.3, 600.3], [999.6, 1.0]].each do |x, y|
+  engine.instance_variable_set(:@x, x)
+  engine.instance_variable_set(:@y, y)
+  client.send(:present_board_edge)
+  outside = GameRoomDarts::Scoring.points(x.round, y.round).zero?
+  assert(client.instance_variable_get(:@outside_board) == outside, "Wrong edge at #{x},#{y}")
+end
+assert(audio.edge_calls == edge_calls_before + 3, 'Rounded edge did not rearm and play once')
+
 engine.instance_variable_set(:@x, GameRoomDarts::Scoring::BOARD_LIMIT.to_f)
 engine.instance_variable_set(:@y, 0.0)
 assert(client.send(:move, :right, now) && audio.limit_calls == 1,
@@ -152,6 +162,32 @@ automatic_client.frame
 assert(darts_training_speech.map(&:first).include?('Automatic throw'),
   'training did not announce the timeout throw')
 automatic_client.close
+
+[:throw, :click].product([5.999, 6.0, 6.01]).each do |method, elapsed|
+  now = 0.0
+  mouse = DartsStartMouse.new
+  mouse.define_singleton_method(:sample) { |**| [[], method == :click] }
+  trial = GameRoomDarts::Client.new(Object.new, game, clock: clock, audio: DartsStartAudio.new, mouse: mouse)
+  capture_training_speech.call(trial)
+  settings = state[:options].merge('time_limit'=>5, 'timeout_result'=>'zero')
+  trial.before_wait(DartsStartReplay.new('Alice', state.merge(options: settings)), 'Alice')
+  assert(trial.send(:start_aim, now), 'late input trial did not start')
+  field = Object.new
+  field.define_singleton_method(:focused?) { |_| true }
+  field.define_singleton_method(:input_active?) { |_| true }
+  field.define_singleton_method(:input) { |_| method == :throw ? [:left, :throw] : [] }
+  trial.instance_variable_set(:@form, Object.new)
+  trial.instance_variable_set(:@surface, field)
+  trial.instance_variable_set(:@mouse_enabled, true)
+  now = elapsed
+  trial.frame
+  value = trial.instance_variable_get(:@pending)
+  expected = elapsed < 6.0 ? value&.end_with?(':4999:m') : value == '0:1000:1000:5000:a'
+  assert(expected, "deadline #{method} #{elapsed}: #{value}")
+  trial.instance_variable_set(:@surface, nil)
+  trial.instance_variable_set(:@form, nil)
+  trial.close
+end
 
 state = state.merge(throw_index: 1, dart: 2)
 client.before_wait(DartsStartReplay.new('Alice', state), 'Alice')

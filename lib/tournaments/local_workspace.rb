@@ -213,65 +213,60 @@ module GameRoomTournaments
         begin
           snapshot = @service.list
           publication = snapshot['announcements'].find { |row| row['__insertion_user'].downcase == reference['author'].downcase && row['publication_key'] == reference['publication_key'] }
-          starts = publication && RegistrationProjection.local_start(publication)
-          if publication && !starts
-            raise Publication::Invalid, TournamentTiming.registration_closed?(publication, @clock.call) ? :tournament_not_started : :registration_open
-          end
-          settings = publication && JSON.parse(publication['settings_json'])
-          team_game = publication && @registry.build(publication['game']).team_size(settings['game_options'], player_count: settings['players_per_match']) == 2
+          raise Publication::Invalid, :missing_publication unless publication
+          raise Publication::Invalid, :registration_open unless TournamentTiming.registration_closed?(publication, @clock.call)
+          raise Publication::Invalid, :tournament_not_started unless RegistrationProjection.local_start(publication)
+          settings = JSON.parse(publication['settings_json'])
+          team_game = @registry.build(publication['game']).team_size(settings['game_options'], player_count: settings['players_per_match']) == 2
+          organizer = reference['author'].downcase == @actor.downcase
           if team_game
-            raise Publication::Invalid, :registration_open if @clock.call < publication['registration_closes_at']
             pairs = (snapshot['pairs'] || []).select { |row| row['tournament_id'] == publication['__id'] }.map { |row| row['accounts'] }.sort
             roster = snapshot['members'].select { |row| row['tournament_id'] == publication['__id'] }.map { |row| row['account'] }.sort
             raise Publication::Invalid, :incomplete_pairs unless pairs.size >= 2 && pairs.flatten.sort == roster
             connection = fixed_team_connection(context: context, lease: lease, session: session)
-            rows = connection.tournament_catalog(publication_ref: reference)
-            rows = rows.select { |item| item['record']['preview']['membership']['units'].map { |unit| unit['accounts'].sort }.sort == pairs && item['record']['preview']['source']['candidate']['publication_digest'] == RegistrationProjection.publication_generation(publication) }
-            if rows.empty? && reference['author'].downcase == @actor.downcase
-              intent = 'automatic-pairs-v1:' + Digest::SHA256.hexdigest(JSON.generate([reference, RegistrationProjection.publication_generation(publication), pairs]))
-              unless connection.plan_readback(intent_id: intent)
-                template = settings['game_options']['team_seats'] || [0, 1, 0, 1]
-                preview = connection.plan_preview(publication_ref: reference, pairs: pairs, team_template: template, intent_id: intent)
-                connection.plan_accept(preview: preview)
-              end
-              rows = connection.tournament_catalog(publication_ref: reference).select { |item| item['record']['preview']['intent_id'] == intent }
-            end
-            if reference['author'].downcase == @actor.downcase
-              rows.each do |item|
-                connection.plan_dispatch_ensure_configured(intent_id: item['record']['preview']['intent_id'], max_tables: 3)
-              end
-            end
-            roots = rows.map { |item| item['record']['preview']['intent_id'] }
-            phase = connection.advance_tournament(publication_ref: reference, root_intents: roots)
-            rows = connection.tournament_branch_catalog(publication_ref: reference, root_intents: roots)
-            next({state: :confirmed, rows: rows, observed_at: @clock.call, phase_transition: phase}.freeze)
-          end
-          connection = individual_connection(context: context, lease: lease, session: session)
-          rows = connection.tournament_catalog(publication_ref: reference)
-          if publication && @clock.call < starts && @clock.call >= publication['registration_closes_at']
+          else
             candidate = @service.schedule_candidate(publication_ref: reference).to_h
-            # Keep old records for reconciliation, but do not present stale fixtures
-            # as the current schedule after a pre-start withdrawal or removal.
-            rows = rows.select { |item| item['record']['preview']['source']['candidate']['roster'] == candidate['roster'] && item['record']['preview']['source']['candidate']['publication_digest'] == candidate['publication_digest'] }
+            connection = individual_connection(context: context, lease: lease, session: session)
           end
-          if rows.empty? && reference['author'].downcase == @actor.downcase
-            candidate ||= @service.schedule_candidate(publication_ref: reference).to_h
-            intent = 'automatic-individual-v2:' + Digest::SHA256.hexdigest(JSON.generate([reference, candidate['roster_generation']]))
-            saved = connection.plan_readback(intent_id: intent)
-            unless saved
+
+          # Retain earlier plans for reconciliation, but follow only the current
+          # root and its descendants, including on the first visit after start.
+          generation = ScheduleSource.publication_digest(publication)
+          lookups = {}
+          records = connection.tournament_records(publication_ref: reference) { |ids| lookups = ids }
+          roots = records.filter_map do |record|
+            preview = record['preview']
+            next if preview['source']['knockout_parent_intent']
+            source = preview['source']['candidate']
+            next unless source['publication_digest'] == generation
+            if team_game
+              next unless preview['membership']['units'].map { |unit| unit['accounts'].sort }.sort == pairs
+            else
+              next unless source['roster'] == candidate['roster']
+            end
+            preview['intent_id']
+          end
+          if organizer && roots.empty?
+            if team_game
+              version = RegistrationProjection.publication_generation(publication)
+              intent = 'automatic-pairs-v1:' + Digest::SHA256.hexdigest(JSON.generate([reference, version, pairs]))
+              template = settings['game_options']['team_seats'] || [0, 1, 0, 1]
+              preview = connection.plan_preview(publication_ref: reference, pairs: pairs, team_template: template, intent_id: intent)
+            else
+              intent = 'automatic-individual-v2:' + Digest::SHA256.hexdigest(JSON.generate([reference, candidate['roster_generation']]))
               seats = candidate['matches'].select { |match| match['leg'] == 1 }.to_h { |match| [match['match_id'], match['players']] }
               preview = connection.plan_preview(publication_ref: reference, base_seats: seats, intent_id: intent)
-              connection.plan_accept(preview: preview)
             end
-            connection.plan_dispatch_configure(intent_id: intent, max_tables: 3)
-            rows = connection.tournament_catalog(publication_ref: reference)
-            rows = rows.select { |item| item['record']['preview']['source']['candidate']['roster'] == candidate['roster'] && item['record']['preview']['source']['candidate']['publication_digest'] == candidate['publication_digest'] }
+            record = connection.plan_accept(preview: preview)
+            roots << record['preview']['intent_id']
           end
-          roots = rows.map { |item| item['record']['preview']['intent_id'] }
+          if organizer
+            roots.each { |id| connection.plan_dispatch_ensure_configured(intent_id: lookups.fetch(id, id), max_tables: 3) }
+          end
           phase = connection.advance_tournament(publication_ref: reference, root_intents: roots)
           rows = connection.tournament_branch_catalog(publication_ref: reference, root_intents: roots)
           {state: :confirmed, rows: rows, observed_at: @clock.call, phase_transition: phase}.freeze
-        rescue LocalExecutionPlanBackend::Unconfirmed => error
+        rescue LocalFixedTeamPlanBackend::Unconfirmed, LocalExecutionPlanBackend::Unconfirmed => error
           {state: :uncertain, intent_id: error.intent_id}.freeze
         rescue Publication::Invalid => error
           {state: :blocked, reason: error.code}.freeze

@@ -231,7 +231,7 @@
           "en": "- 2 diamonds, 2 hearts or 2 spades shows a six-card suit and 6–10 points."
         },
         {
-          "en": "A raise of your suit shows support. Raising to two is weak; raising to three invites game. Bots do not double."
+          "en": "A raise shows support for your suit. Raising to two is weak. A jump to three invites game, but after an opponent's bid three may be the lowest possible raise. A bot can double 7NT if it can defeat the contract on the opening lead."
         }
       ]
     },
@@ -242,7 +242,7 @@
       },
       "paragraphs": [
         {
-          "en": "Ctrl+L: read the cards from the last trick and who took it."
+          "en": "Ctrl+L: hear which cards were played in the last trick and who won it."
         },
         {
           "en": "Ctrl+P: switch between card names alone and full play announcements."

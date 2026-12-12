@@ -192,7 +192,17 @@ module GameRoomDuckRacing
     # These projections contain neither a model nor resources. The UI game
     # may keep a WeakRef to this client; its session-worker copy must not.
     def local_view
-      copy(@view)
+      view = copy(@view)
+      # A new field may have no saved cursor/input state. Resume after both
+      # confirmed inputs and those still queued for this participant.
+      if view && participant?
+        engine = shared? ? @replay.state.dig(:round, :engine) : @trace&.state
+        if engine
+          accepted = engine[:last_press].fetch(@seat)
+          view[:last_press] = [accepted, @inputs.last&.dig('input', 'press_id').to_i].max
+        end
+      end
+      view
     end
 
     # Capture the displayed question, not another draw or a participant's
@@ -701,11 +711,12 @@ module GameRoomDuckRacing
     def acknowledge_requests
       round = @replay.state[:round]
       @trace_request = nil if committed?
-      if shared? && (engine = round[:engine]) && participant?
+      if !@inputs.empty? && shared? && (engine = round[:engine]) && participant?
         accepted = engine[:last_press].fetch(@seat)
         @inputs.reject! { |action| action['input']['press_id'] <= accepted }
-        candidate = copy(engine)
+        candidate = nil
         @inputs.select! do |action|
+          candidate ||= copy(engine)
           ChallengeEngine.submit(candidate, seat: @seat, action: action['input'], now_ms: sequential_ms, resources: @resources)
         end
       end

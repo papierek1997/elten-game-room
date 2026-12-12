@@ -25,7 +25,13 @@
           "en": "Each round, one player chooses from three randomly offered categories. When it is your choice, use the arrows and confirm with Enter. The round contains three questions from that category; the next player chooses in the next round."
         },
         {
-          "en": "By default, you have 20 seconds per question. Browse the four answers with the arrows and press Enter to submit one. You cannot change it afterwards, and your choice stays secret until everyone answers or time runs out."
+          "en": "By default, you have 20 seconds to answer. The question appears in a text field. Hold Ctrl and press the Left or Right Arrow to read it one word at a time."
+        },
+        {
+          "en": "Press Down Arrow to reach the first answer. From there, press Up Arrow to return to the place where you stopped reading the question."
+        },
+        {
+          "en": "Choose an answer with the arrow keys and press Enter to submit it. You cannot change it afterwards. Your choice stays hidden until everyone answers or time runs out."
         },
         {
           "en": "T repeats the question; Ctrl+Alt+T reads the remaining time. A warning sounds with five seconds left. Missing the deadline scores zero."
@@ -99,6 +105,12 @@
       "paragraphs": [
         {
           "en": "Arrows: choose a category or answer."
+        },
+        {
+          "en": "Ctrl+Left: move back one word in the question."
+        },
+        {
+          "en": "Ctrl+Right: move forward one word in the question."
         },
         {
           "en": "Enter: confirm your choice."

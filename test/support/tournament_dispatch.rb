@@ -2,8 +2,8 @@ require_relative 'tournament_individual_execution'
 require_relative '../../lib/tournaments/local_tournament_dispatcher'
 module TournamentDispatchSupport
   include TournamentIndividualExecutionSupport
-  def with_dispatch(fixture, record, actor)
-    with_individual_execution(fixture, record, actor) do |_execution, authority, session|
+  def with_dispatch(fixture, record, actor, intent_id: record['preview']['intent_id'])
+    with_individual_execution(fixture, record, actor, intent_id: intent_id) do |_execution, authority, session|
       options = {plan_backend: fixture.backend(context: authority), plan_directory: File.join(fixture.directory, 'k02'),
         source_identity: fixture.tables.backend_identity, context: authority, registry: fixture.registry,
         clock: -> { fixture.now }, policy_ref: 'individual-technical-test-v1', expires_at: nil}

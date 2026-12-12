@@ -41,7 +41,7 @@ module GameRoomGames
 
       def participant_status(replay, participant, connected: true)
         player = player_key(replay.state, participant)
-        return _("bankrupt") if player != nil && replay.state[:bankrupt][player]
+        return super { _("bankrupt") } if player != nil && replay.state[:bankrupt][player]
         super
       end
 
@@ -163,7 +163,7 @@ module GameRoomGames
           property: property_name_and_group(property), count: building_count_text(state, property), amount: property[:house_cost] }
         when "sell"
           if hotel_liquidation?(state, property)
-            _("Sell all buildings in %{group}; receive %{amount}; no houses in the bank") % {
+            _("Sell all buildings in %{group}; receive %{amount}; not enough houses in the bank") % {
               group: property_group_label(property), amount: colour_group_squares(state, property[:group]).sum { |s| state[:houses][s[:index]].to_i * s[:house_cost] / 2 } }
           else
             _("Sell a building on %{property}; buildings: %{count}; receive %{amount}") % {
@@ -300,7 +300,12 @@ module GameRoomGames
 
       def waiting_text(state)
         template = case state[:phase]
-        when :property_decision then _("Waiting for %{player} to decide whether to buy.")
+        when :property_decision
+          if unaffordable_purchase?(state)
+            return _("%{player} cannot afford %{property}.") % {
+              player: participant_name(state[:current_player]), property: current_square(state, state[:current_player])[:name] }
+          end
+          _("Waiting for %{player} to decide whether to buy.")
         when :rent_decision then _("Waiting for %{player} to collect or waive rent.")
         when :trade_response then _("Waiting for %{player} to accept or reject the trade.")
         when :auction then _("Waiting for %{player} to bid or pass.")

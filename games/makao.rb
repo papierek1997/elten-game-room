@@ -1024,6 +1024,8 @@ module GameRoomGames
     end
 
     def penalty_text(state, viewer = nil)
+      return _("No penalty is active.") if state[:phase] == :finished
+
       messages = []
       if state[:draw_penalty] > 0
         messages << n_("%{player} must draw %{count} card.", "%{player} must draw %{count} cards.", state[:draw_penalty]) % { player: participant_name(state[:current_player]), count: state[:draw_penalty] }

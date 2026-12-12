@@ -12,7 +12,7 @@ module GameRoomTournaments
       notice=proof['metadata']
       key=delivery_key(sender,notice)
       descriptor={'sender'=>sender,'metadata'=>notice}
-      claimed=false
+      claimed=nil
       full=false
       previous=nil
       @transaction.call do |state|
@@ -30,15 +30,25 @@ module GameRoomTournaments
           if state['operations'].size>=LIMIT
             full=true
           else
-            state['operations'][key]={'descriptor'=>descriptor,'state'=>'attempted','expires_at'=>proof['expires_at']}
-            claimed=true
+            claimed={'descriptor'=>descriptor,'state'=>'attempted','expires_at'=>proof['expires_at']}
+            state['operations'][key]=claimed
           end
         end
       end
       raise ProposalNotice::Unavailable,'Start journal limit reached' if full
       return previous=='sent' ? :sent : :confirmation_pending unless claimed
-      unless @service.inspect(metadata:notice,sender:sender,delivery:true)==proof && Publication::Data.account(@sender.call).downcase==sender
-        raise ProposalNotice::Stale,'Start source changed before delivery'
+      begin
+        unless @service.inspect(metadata:notice,sender:sender,delivery:true)==proof && Publication::Data.account(@sender.call).downcase==sender
+          raise ProposalNotice::Stale,'Start source changed before delivery'
+        end
+      rescue StandardError
+        # Only this final read failed. Never release an attempt once the
+        # delivery callback below may have run, even if its reply was lost.
+        @transaction.call do |state|
+          validate!(state)
+          state['operations'].delete(key) if state['operations'][key] == claimed
+        end
+        raise
       end
       raise ProposalNotice::Unavailable,'Start delivery not confirmed' unless @send.call(notice,proof['expires_at'])==true
       @service.assert_context!

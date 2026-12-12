@@ -10,6 +10,7 @@ module GameRoomDartsRankings
     def initialize(program:, game:, service:, unavailable: -> { nil })
       @program, @game, @service = program, game, service
       @closed = false
+      @scope = GameRoomUI.login_scope(program)
       @unavailable = unavailable
     end
 
@@ -19,12 +20,12 @@ module GameRoomDartsRankings
         return
       end
       difficulty_index = 0
-      loop do
+      while current?
         difficulties = difficulty_choices
         difficulty_index = choose(difficulties.map(&:last), header: _('Darts difficulty'), index: difficulty_index)
         break if difficulty_index == nil
         category_index = 0
-        loop do
+        while current?
           categories = category_choices
           category_index = choose(categories.map(&:last), header: _('Ranking type'), index: category_index)
           break if category_index == nil
@@ -37,25 +38,19 @@ module GameRoomDartsRankings
 
     private
 
+    def current?
+      !@closed && @scope.call && !@unavailable.call
+    end
+
     def choose(options, header:, index: 0)
-      list = ListBox.new(options.map { |label| text(label) }, header: text(header), index: index, quiet: true)
-      open_button, back = Button.new(text(_('Open'))), Button.new(text(_('Back')))
-      form = GameRoomUI::Form.new([list, open_button, back], program: @program, quiet: true)
-      form.accept_button, form.cancel_button = open_button, back
-      form.hide(open_button)
-      form.hide(back)
-      selected = nil
-      open_button.on(:press) { selected = list.index; form.resume }
-      back.on(:press) { form.resume }
-      form.wait
-      selected unless @closed
+      GameRoomUI.choose_index(header, options, program: @program, index: index, valid: method(:current?))
     end
 
     def show_ranking(difficulty, category)
       values = EltenAPI::Tasks.run(title: text(_('Loading Darts ranking')), cancellable: true, show_after: 2) do |_progress, token|
         @service.store.ranking(difficulty: difficulty, category: category, limit: DISPLAY_LIMIT, cancellation_token: token)
       end
-      return unless values
+      return unless values && current?
       rows = values.map do |row|
         score = if category == 'triple'
           row.fetch('best_round_score').to_s
@@ -70,6 +65,7 @@ module GameRoomDartsRankings
         empty_label: text(_('No results')), quiet: true)
       close_button = Button.new(text(_('Close')))
       form = GameRoomUI::Form.new([table, close_button], program: @program, quiet: true)
+      form.close_unless { current? }
       form.accept_button = form.cancel_button = close_button
       form.hide(close_button)
       close_button.on(:press) { form.resume }
@@ -78,7 +74,7 @@ module GameRoomDartsRankings
       nil
     rescue StandardError => error
       Log.warning("Darts ranking: #{error.class}: #{error.message}") if defined?(Log)
-      alert(text(unavailable_message))
+      alert(text(unavailable_message)) if current?
     end
 
     def unavailable_message

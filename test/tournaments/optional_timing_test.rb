@@ -5,6 +5,76 @@ require_relative '../../lib/tournaments/server_match_window'
 include TournamentPublicServiceSupport
 include GameRoomTest::Assertions
 
+sandbox do |c|
+  owner = c.actor
+  service = c.service
+  params_for_game = params(draft: draft.merge('windows'=>[], 'starts_at'=>0, 'deadline_at'=>0),
+    registration_opens_at: 100, registration_closes_at: 0, timezone: 'UTC')
+  id = service.publish(**params_for_game).dig('evidence', 'canonical_id')
+  phase = ->(action) {
+    row = service.list['announcements'].first
+    service.change_phase(tournament_id: id, action: action, intent_id: 'edge-' + action,
+      expected_generation: T::RegistrationProjection.publication_generation(row))
+  }
+  c.actor = 'Guest'
+  guest = c.service(journal: c.reopen_journal)
+  c.before_insert = lambda do |name, values|
+    next unless name == REG && values['kind'] == 'join'
+    c.before_insert = nil
+    c.actor = owner
+    assert_equal('confirmed', phase.call('close')['status'])
+    c.actor = 'Guest'
+  end
+  rejected = guest.join(tournament_id: id)
+  assert_equal('outside_window', rejected['status'])
+  assert_equal(rejected, guest.join(tournament_id: id))
+  c.actor = owner
+  assert_equal('confirmed', phase.call('open')['status'])
+  c.actor = 'Guest'
+  count = c.inserts.size
+  assert_equal([], guest.list['members'])
+  assert_equal(rejected, guest.reconcile(operation_id: rejected['id']))
+  assert_equal(count, c.inserts.size, 'Reopening registration is not permission to automatically join')
+  accepted = guest.join(tournament_id: id)
+  assert_equal('confirmed', accepted['status'])
+  assert(accepted['id'] != rejected['id'])
+  assert_equal(accepted, guest.join(tournament_id: id))
+  assert_equal('confirmed', c.service(journal: c.reopen_journal).join(tournament_id: id)['status'])
+  assert_equal(count + 1, c.inserts.size)
+end
+
+sandbox do |c|
+  owner = c.actor
+  service = c.service
+  params_for_game = params(draft: draft.merge('windows'=>[], 'starts_at'=>0, 'deadline_at'=>0),
+    registration_opens_at: 100, registration_closes_at: 0, timezone: 'UTC')
+  id = service.publish(**params_for_game).dig('evidence', 'canonical_id')
+  c.now = 150
+  c.actor = 'Guest'
+  guest = c.service(journal: c.reopen_journal)
+  c.before_insert = lambda do |name, values|
+    next unless name == REG && values['kind'] == 'join'
+    c.before_insert = nil
+    c.actor = owner
+    assert_equal('confirmed', service.edit_tournament(**params_for_game.merge(tournament_id: id, intent_id: 'delay', registration_opens_at: 180))['status'])
+    c.actor = 'Guest'
+  end
+  rejected = guest.join(tournament_id: id)
+  assert_equal('outside_window', rejected['status'])
+  assert_equal(:not_open, assert_raises(T::PublicService::Error) { guest.join(tournament_id: id) }.code)
+  c.now = 180
+  count = c.inserts.size
+  assert_equal([], guest.list['members'])
+  assert_equal(rejected, guest.reconcile(operation_id: rejected['id']))
+  assert_equal(count, c.inserts.size, 'Reopening registration is not permission to automatically join')
+  accepted = guest.join(tournament_id: id)
+  assert_equal('confirmed', accepted['status'])
+  assert(accepted['id'] != rejected['id'])
+  assert_equal(accepted, guest.join(tournament_id: id))
+  assert_equal('confirmed', c.service(journal: c.reopen_journal).join(tournament_id: id)['status'])
+  assert_equal(count + 1, c.inserts.size)
+end
+
 # Only new schedules are rejected. Reading a historical publication must not
 # hide it, its results or games started under the previous rules.
 timeline = draft.merge('windows'=>[], 'starts_at'=>200, 'deadline_at'=>201)

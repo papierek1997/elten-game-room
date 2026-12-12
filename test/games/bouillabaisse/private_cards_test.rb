@@ -56,6 +56,9 @@ begin
     assert(!state[:private_error], "audit error: #{state[:private_error]}")
     assert(state[:phase] == (round == 5 ? :finished : :round_complete), "round failed: #{state[:phase]}")
     assert(state[:tournament_checkpoint]['index'] == round+1, 'unaudited score checkpoint')
+    score = h.replay('Alice').history.reverse.find { |entry| entry.kind == :score }
+    assert(score && state[:tournament_checkpoint]['event_id'] == score.event_id,
+      'checkpoint points to a play before the final disclosure')
   end
   assert(shortened.include?(4), 'no shortened special-card round exercised')
   assert(h.events('Alice').size == h.replay('Alice').accepted_events.size, 'private event rejected')

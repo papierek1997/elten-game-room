@@ -1,5 +1,6 @@
 require "json"
 require "monitor"
+require "timeout"
 require_relative "../support/statistics_tables"
 require_relative "../../lib/game_statistics_service"
 require_relative "../../lib/game_room_presence_collector"
@@ -92,6 +93,32 @@ check(storage.reads == before_reads + 1, "Flush reread the entire queue after ac
 check(queue.size == 25 && table.rows.length == 25, "Unconfirmed suffix was acknowledged")
 check(service.flush && service.work_status == :idle && queue.size == 0 && table.rows.length == 50,
   "Yielded suffix did not finish")
+
+# A report blocked in the SDK must not occupy the shared scheduler worker.
+store, _, table = store_fixture
+storage = AuditStorage.new
+queue = GameRoomStatistics::Queue.new(storage: storage, user: "Alice")
+service = GameRoomStatistics::Service.new(program: storage, queue: queue, store: store,
+  user: "Alice", current_user: -> { "Alice" })
+queue.push_many([["entry:1", payload(1)]])
+entered, release = Queue.new, Queue.new
+table.after_select = lambda do |query, _|
+  if query[:columns] == ["__id"]
+    entered << true
+    release.pop
+  end
+end
+reader = Thread.new { store.years(today: Date.new(2026, 9, 29)) }
+begin
+  Timeout.timeout(3) { entered.pop }
+  Timeout.timeout(1) { service.flush }
+  check(service.work_status == :more && queue.size == 1 && table.rows.empty? && !service.last_error,
+    "A busy report must yield the extension worker without acknowledging, dropping or blocking uploads")
+ensure
+  release << true
+  reader.value
+end
+check(service.flush && queue.size == 0 && table.rows.length == 1, "Deferred upload did not resume")
 
 # Prefix committed before a broken reply remains queued and retries idempotently.
 [1, 25, 30, 50].each do |fail_after|
@@ -219,7 +246,8 @@ lose_reply = false
 check(collector.heartbeat && server_rows.first["people"] == 2, "Rejoin after uncertain deletion was skipped")
 
 # Valid JSON with invalid structure is permanent; ordinary I/O is retryable.
-[[], {"version" => 2, "accounts" => {}}, {"version" => 1, "accounts" => {"alice" => "broken"}}].each do |bad|
+corrupt_accounts = ["broken", nil, false].map { |value| {"version" => 1, "accounts" => {"alice" => value}} }
+[[], {"version" => 2, "accounts" => {}}, *corrupt_accounts].each do |bad|
   storage = AuditStorage.new
   storage.data["room-presence-client.json"] = bad
   factory = -> { GameRoomPresence::Collector.reporter_key(storage: storage, user: "Alice"); target }
@@ -244,6 +272,20 @@ now = 0.0
 store, api, table = store_fixture(monotonic: -> { now })
 store.write_batch(batch)
 period = GameRoomStatistics::Periods.options(today: Date.new(2026, 9, 29), years: []).last
+[:high, :dates].each do |fault|
+  bad_store, _, dates = store_fixture
+  bad_store.write_batch([payload(1)])
+  dates.after_select = lambda do |query, rows|
+    rows << nil if fault == :high && query[:columns] == ["__id"] ||
+      fault == :dates && query[:aggregates]&.key?("first_day")
+  end
+  begin
+    bad_store.report(period)
+    raise "Accepted extra metadata for #{fault}"
+  rescue GameRoomStatistics::Unavailable
+    check(true, "Rejected extra #{fault} row")
+  end
+end
 first = store.report(period, reuse_snapshot: true)
 before = table.queries.length
 second = store.report(period, reuse_snapshot: true)
@@ -260,6 +302,17 @@ store.report(period, reuse_snapshot: true)
 check(table.queries.length - before == 3, "Expired snapshot was reused")
 store.write_batch([payload(99)])
 check(store.report(period, reuse_snapshot: true)["started"] == 51, "Write did not invalidate the read snapshot")
+# Explicit refresh asks for years before the report. An error in that first
+# request must not silently restore the old boundary for the second request.
+table.insert(table.rows.first.merge("event_key" => "e" * 64))
+api.after_schema = -> { raise IOError, "Temporary failure reading years" }
+begin
+  store.years(today: Date.new(2026, 9, 29))
+  raise "Expected the years lookup to fail"
+rescue IOError
+  api.after_schema = nil
+end
+check(store.report(period, reuse_snapshot: true)["started"] == 52, "Refresh reused stale data after the years lookup failed")
 api.schema_value["data"]["server"]["tables"][GameRoomStatistics::Schema::EVENTS]["filter_for"] = "creator"
 begin
   store.report(period, reuse_snapshot: true)

@@ -121,7 +121,7 @@
           "en": "Choose one of your pits and press Enter, just as in Oware. Sowing skips both stores and the pit whose stones are currently being spread."
         },
         {
-          "en": "If the last stone lands in a pit that already had stones, pick up its entire contents and keep sowing. This can happen on either side. The move ends only when the last stone reaches a previously empty pit."
+          "en": "If the last stone lands in a pit that already had stones, pick up its entire contents and keep sowing. This can happen on either side. Sowing normally ends in an empty pit. If the stones would keep circulating forever, your turn ends after the 201st sowing."
         },
         {
           "en": "If that final pit is on your side and the opposite pit contains enemy stones, collect those stones and your final stone into your store. Ending on the enemy side, or opposite an empty pit, captures nothing."

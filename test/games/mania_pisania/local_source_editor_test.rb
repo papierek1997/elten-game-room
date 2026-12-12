@@ -3,8 +3,12 @@ require_relative '../../../lib/mania_pisania/client'
 
 saved = {}
 NativeOptionTest::Program.prepend(Module.new do
-  define_method(:read_json) { |path, default:| saved.fetch(path, default) }
-  define_method(:write_json) { |path, value| saved[path] = value; true }
+  define_method(:read_json) { |path, default:| Marshal.load(Marshal.dump(saved.fetch(path, default))) }
+  define_method(:update_json) do |path, default:, &block|
+    data = read_json(path, default: default)
+    block.call(data)
+    saved[path] = data
+  end
 end)
 game = GameRoomGames::ManiaPisania.new
 NativeOptionTest.language = 'en'
@@ -28,7 +32,7 @@ end
 NativeOptionTest.assert(document_builds <= 1, 'Unchanged library progress reparsed the books')
 document_builds = 0
 resolved = probe.enable { GameRoomTyping::TextSelection.resolve(initial, library) }
-NativeOptionTest.assert(resolved['text'] == 'An orchard in blossom.' && document_builds == 1, 'Resolving a verified source parsed it more than once')
+NativeOptionTest.assert(resolved['text'] == 'An orchard in blossom.' && document_builds.zero?, 'Checking a source constructed a full practice document')
 
 options = game.table_creation_options({'variant'=>'free','text'=>'local','word_language'=>'en','input'=>'keyboard'}.merge(descriptor))
 replay = GameRoomGames::Replay.new(state: {phase: :active, round: 1, seed: 1, options: options, results:{}}, players: ['Alice'])

@@ -6,10 +6,6 @@ require_relative '../../support/game_option_editor_native'
   game = GameRoomGames::ManiaPisania.new
   options = game.default_options.merge('variant' => 'free', 'text' => 'pasted')
   driver = NativeOptionTest::Driver.new(game, initial_options: options)
-  driver.program.define_singleton_method(:write_json) do |path, value|
-    writes << [path, value]
-    true
-  end
   extension = driver.form.fields.select { |field| field.instance_of?(EditBox) }
   title, input = extension.last(2)
   NativeOptionTest.assert(extension.length == 2, 'Pasted text has a redundant information field')

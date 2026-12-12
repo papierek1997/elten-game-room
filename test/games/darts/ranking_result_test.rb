@@ -71,6 +71,36 @@ inherited.accepted_events += [events.last.merge('__id'=>99)]
 assert(GameRoomDartsRankings::Result.from_replay(session:session, replay:inherited, viewer:'Alice').nil?,
   'An extra tie-break throw concealed an inherited bot throw')
 
+# Alice played every round but changed seats after the first triple. Her
+# current seat includes darts thrown by a different player.
+switched_events = [events.first]
+3.times do |round|
+  (round.zero? ? %w[Alice Bob] : %w[Carol Alice]).each do |actor|
+    3.times do
+      id = switched_events.length + (round.zero? ? 1 : 3)
+      x = actor == 'Alice' ? 0 : 1000
+      switched_events << ranking_throw(switched_events.length-1, round+1, x, 0, 500, id).merge('actor'=>actor, '__insertion_user'=>actor)
+    end
+  end
+end
+switched_session = session.merge('__players'=>%w[Carol Alice], '__initial_players'=>%w[Alice Bob],
+  '__seat_changes'=>[{'id'=>8, 'players'=>%w[Carol Bob]}, {'id'=>9, 'players'=>%w[Carol Alice]}])
+switched = game.replay(switched_session, switched_events, DartsRankingRepository.new)
+assert(switched.finished? && switched.state.fetch(:throws).fetch('Alice').length == 9, 'Seat change did not reach a full result')
+assert(!GameRoomDartsRankings::Result.from_replay(session:switched_session, replay:switched, viewer:'Alice'),
+  'Throws on a different seat hid an inherited result')
+stable_events = switched_events.map.with_index do |event, index|
+  next event if index.zero?
+  actor = ((index-1)/3).even? ? 'Alice' : 'Bob'
+  event.merge('actor'=>actor, '__insertion_user'=>actor)
+end
+stable_session = session.merge('__players'=>%w[Alice Bob])
+stable = game.replay(stable_session, stable_events, DartsRankingRepository.new)
+%w[Alice Bob].each do |player|
+  own = GameRoomDartsRankings::Result.from_replay(session:stable_session, replay:stable, viewer:player)
+  assert(own && own['throw_count']==9, 'A complete stable seat lost its own regular throws')
+end
+
 [
   row.merge('result_key'=>Integer('1' * 64)),
   row.merge('total_score'=>901),

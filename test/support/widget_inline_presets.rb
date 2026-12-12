@@ -27,7 +27,7 @@ class InlinePresetApp < CreationFormApp
     cancel_game ? nil : super
   end
 
-  def self.table_watch_repository
+  def self.table_watch_repository(_login)
     @watch_repository ||= Object.new.tap do |repo|
       def repo.load(_); []; end
       def repo.save(*); raise "unexpected server write"; end

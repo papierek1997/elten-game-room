@@ -6,6 +6,10 @@ state = {phase: :playing, current_player: "A", trump: :hearts,
          players: %w[A B C D], hands: {"A" => %w[AC 6H JH 7S], "B" => [nil]},
          trick: [["C", "8C"], ["D", "9H"]]}
 raise unless game.legal_actions(GameRoomGames::Replay.new(state: state, current_player: "A"), "A").map { |a| a["card"] } == %w[AC JH]
+on_trump = state.merge(trick: [["D", "9H"]])
+legal = game.legal_actions(GameRoomGames::Replay.new(state: on_trump, current_player: "A"), "A")
+raise unless legal.map { |a| a["card"] } == %w[6H JH]
+raise unless game.move_error(:must_follow_suit).include?("If a trump was led, any trump is valid.")
 puts "PASS Jass table card actions"
 
 state.merge!(seats: %w[A B C D], unit_for: {"A"=>0,"B"=>1,"C"=>0,"D"=>1}, scores: [0,0],

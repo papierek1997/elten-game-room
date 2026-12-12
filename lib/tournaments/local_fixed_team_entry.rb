@@ -35,6 +35,7 @@ module GameRoomTournaments
       if value.key?(:catalog)
         rows = value[:catalog].map do |record|
           {'__id' => record['preview']['intent_id'], 'title' => record['preview']['intent_id'], 'record' => record,
+            'acceptance_id' => value.dig(:acceptances, record['preview']['intent_id']) || record['preview']['intent_id'],
             'progress' => value.dig(:progress, record['preview']['intent_id'])}.freeze
         end.freeze
         row = rows.find { |r| r['__id'] == selected_id } || rows.first

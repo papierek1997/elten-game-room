@@ -41,14 +41,60 @@ assert_equal('This question is already marked.', t.mark('current'))
 end
 f = make.call
 f.begin_round
-f.bid('Bob', 850)
-f.bid('Alice', 851)
+f.bid('Bob', 810)
+f.bid('Alice', 891)
 f.close_auction
 f.reveal_question
 f.answer_correct('Alice')
 assert_equal([false, true], f.replay.state[:eliminated], 'A player with less than the next ante got an extra auction')
 assert_equal(1, f.replay.state[:round])
 assert_equal(:finished, f.replay.state[:phase])
+
+# In the final two auctions both bidders miss. There is still a pool,
+# but neither of the tied leaders can afford another ante.
+[[7, true], [rules::CURRENT_VERSION, false]].each do |version, legacy|
+  tied = CashAuctionFixture::Match.new(players: %w[Alice Bob], rules_version: version,
+    options: {'content_language_id'=>'en', 'starting_points'=>350, 'ante'=>100})
+  8.times do |index|
+    actor = tied.players[index % 2]
+    tied.begin_round
+    tied.bid(actor, 100)
+    tied.close_auction
+    tied.reveal_question(seed: index + 1)
+    correct = tied.replay.state[:question][:correct_index]
+    tied.answer(actor, index < 6 ? correct : (correct + 1) % 4)
+  end
+  final = tied.replay
+  assert_equal([50, 50], final.state[:cash])
+  if legacy
+    assert_equal([:drawing, 9], final.state.values_at(:phase, :question_target))
+    tied.begin_round
+    assert(tied.replay.draw, 'The recorded v7 tie no longer draws after the final wheel')
+  else
+    assert_equal([:finished, true, 8, 8], final.state.values_at(:phase, :draw, :question_target, :round))
+    assert(final.history.none? { |entry| entry.key.to_s.end_with?(':tie') }, 'Unplayable extra auction announced')
+    assert_equal(nil, tied.game.automatic_action(final, 'Alice', context: tied.context))
+  end
+end
+
+# Settlement can also happen after opening chests. Check eligibility
+# on the adjusted balances; never disqualify an outright winner for a
+# hypothetical next ante.
+[[50, 50, 20], [200, 200, 50], [60, 50, 20]].each do |balances|
+  state = rules.initial(%w[Alice Bob Carol], 'auction_rules_version'=>rules::CURRENT_VERSION, 'ante'=>100)
+  state.merge!(cash: balances, completed_rounds: 8, chest_base_cash: balances, chest_percentages: [0, 0, 0],
+    phase: :opening_chests, open_chests_at: 5, chests: [1, 0, 0])
+  zero_reward = Object.new
+  zero_reward.define_singleton_method(:rand) { |_limit| 9 }
+  assert(rules.open_chests!(state, random_source: zero_reward, now: 5), 'Missing chest settlement')
+  if balances.first == 200
+    assert_equal([:drawing, 9, [false, false, true]], state.values_at(:phase, :question_target, :eliminated))
+  elsif balances.first == 60
+    assert_equal([:finished, 'Alice'], state.values_at(:phase, :winner))
+  else
+    assert_equal([:finished, true], state.values_at(:phase, :draw))
+  end
+end
 
 f = make.call
 f.begin_round

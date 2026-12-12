@@ -2,63 +2,82 @@
   "source": "games/balut.rb",
   "sections": [
     {
-      "paragraphs": [
-        {
-          "pl": "W grze może uczestniczyć od dwóch do ośmiu osób. Każdy ma własną tabelę z siedmioma kategoriami po cztery pola. W każdej z 28 tur wpisujesz jeden wynik. Enterem rzucasz wszystkimi pięcioma kośćmi. Potem możesz zapisać wynik albo dwa razy przerzucić wybrane kości. Po zapełnieniu tabel wygrywa osoba z największą liczbą punktów za układy i premie."
-        },
-        {
-          "pl": "Cyfrą od 1 do 6 zaznaczasz do przerzutu jedną kość o tej wartości. Shift z tą samą cyfrą odznacza jedną kość. Enter przerzuca zaznaczone kości, a gdy żadna nie jest zaznaczona, otwiera tabelę zapisu. Strzałkami w górę i w dół wybierz wiersz, a Enterem zapisz proponowaną wartość w jego pierwszym wolnym polu. Po trzecim rzucie tabela pojawia się automatycznie."
-        },
-        {
-          "pl": "Tabelę otworzysz także literą B. Strzałki w lewo i w prawo pozwalają sprawdzić wcześniejsze wpisy w wierszu, ich sumę i punkty za kategorię. Tabela podaje, ile brakuje do zdobycia tych punktów lub że nie można ich już uzyskać. Wpisy do tabeli to nie punkty końcowe decydujące o wygranej."
-        }
-      ],
       "id": "play",
+      "paragraphs": [
+        {
+          "pl": "W Baluta gra od 2 do 8 osób. Każdy ma własną tabelę z siedmioma kategoriami. W każdej są cztery pola. W swojej turze wypełniasz jedno pole. Gdy każdy rozegra 28 tur, wygrywa gracz z największą liczbą punktów."
+        },
+        {
+          "pl": "Naciśnij Enter, żeby rzucić pięcioma kośćmi. Możesz od razu zapisać wynik albo jeszcze dwa razy przerzucić wybrane kości."
+        },
+        {
+          "pl": "Naciśnij cyfrę od 1 do 6, żeby zaznaczyć do przerzutu jedną kość o tej wartości. Jeśli masz dwie piątki i chcesz przerzucić obie, naciśnij 5 dwa razy. Shift z tą samą cyfrą odznacza jedną kość. Enter przerzuca zaznaczone kości."
+        }
+      ],
       "title": {
-        "pl": "Balut"
+        "pl": "Cel gry i przebieg tury"
       }
     },
     {
-      "paragraphs": [
-        {
-          "pl": "Pięć jednakowych kości daje wpis 50 i dwa punkty końcowe. Po czterech Balutach wykorzystaj kolejne takie rzuty w innych wierszach. Najwyższy wynik końcowy to 29."
-        },
-        {
-          "pl": "W Czwórkach, Piątkach i Szóstkach sumujesz tylko kości o nazwanej wartości. W Szansie sumujesz wszystkie pięć kości. Możesz wpisać zero w wolnym polu, gdy rzut nie daje punktów w wybranej kategorii."
-        }
-      ],
       "id": "points",
-      "title": {
-        "pl": "Punktacja"
-      }
-    },
-    {
       "paragraphs": [
         {
-          "pl": "Za co najmniej 52 w Czwórkach, 65 w Piątkach, 78 w Szóstkach i 100 w Szansie otrzymujesz po dwa punkty końcowe."
+          "pl": "Gdy żadna kość nie jest zaznaczona, Enter otwiera tabelę zapisu. Po trzecim rzucie tabela otwiera się sama. Strzałkami w górę i w dół wybierz kategorię. Enter zapisze podaną wartość w pierwszym wolnym polu tego wiersza. Jeśli rzut nie pasuje do kategorii, wpiszesz zero."
         },
         {
-          "pl": "Cztery strity dają cztery punkty, a cztery fulle dają trzy. Strit to pięć kolejnych wartości, a full to trójka i para. W obu wierszach wpisujesz sumę oczek."
-        },
-        {
-          "pl": "Po wypełnieniu wiersza Balut pięć szóstek nadal możesz wpisać jako 30 w Szóstkach lub Szansie, jeśli masz tam wolne pole."
-        },
-        {
-          "pl": "Przykład. Cztery czwórki w jednym rzucie dają wpis 16. Jeśli powtórzysz ten wynik, suma Czwórek wzrośnie do 32, a punkty za kategorię pozostaną na zerze. Dopiero po osiągnięciu 52 oczek w tym wierszu dostaniesz dwa punkty do wyniku gry."
-        },
-        {
-          "pl": "Zero w wierszu stritów lub fulli wyklucza punkty za ten wiersz: potrzebujesz czterech udanych wpisów."
+          "pl": "Klawiszem B otworzysz tabelę w osobnym oknie. Strzałkami w lewo i w prawo sprawdzisz wpisy, ich sumę i punkty za kategorię. Dowiesz się też, ile brakuje do zdobycia punktów lub czy można je jeszcze zdobyć. Escape zamyka okno bez zapisu."
         }
       ],
-      "id": "thresholds",
       "title": {
-        "pl": "Premie za kategorie"
+        "pl": "Jak zapisać wynik"
       }
     },
     {
+      "id": "thresholds",
       "paragraphs": [
         {
-          "pl": "Do wyniku gry doliczasz punkty zależne od sumy wszystkich wpisów."
+          "pl": "Liczba wpisana do tabeli to nie to samo co punkty za kategorię. W czterech wierszach dostajesz po 2 punkty, gdy suma wpisów w danym wierszu osiągnie podany próg:"
+        },
+        {
+          "pl": "- Czwórki: liczysz tylko czwórki. Próg to 52."
+        },
+        {
+          "pl": "- Piątki: liczysz tylko piątki. Próg to 65."
+        },
+        {
+          "pl": "- Szóstki: liczysz tylko szóstki. Próg to 78."
+        },
+        {
+          "pl": "- Szansa: dodajesz oczka ze wszystkich kości. Próg to 100."
+        },
+        {
+          "pl": "Przykład. Cztery czwórki w jednym rzucie dają wpis 16. Jeśli w Czwórkach zapiszesz kolejno 16, 16, 12 i 8, suma wyniesie 52. Za ten wiersz dostaniesz 2 punkty."
+        },
+        {
+          "pl": "W pozostałych trzech wierszach liczy się liczba udanych układów:"
+        },
+        {
+          "pl": "- Strit to pięć kolejnych wartości. Wpisujesz sumę oczek. Za cztery strity dostajesz 4 punkty."
+        },
+        {
+          "pl": "- Full to trzy jednakowe kości i para o innej wartości. Wpisujesz sumę oczek. Za cztery fulle dostajesz 3 punkty."
+        },
+        {
+          "pl": "- Balut to pięć jednakowych kości. Każdy Balut zapisany w tym wierszu daje wpis 50 i 2 punkty."
+        },
+        {
+          "pl": "Jedno zero w Stricie lub Fullu oznacza, że nie zdobędziesz punktów za ten wiersz. Jeśli wiersz Balut jest już pełny, pięć szóstek nadal możesz zapisać jako 30 w Szóstkach lub Szansie."
+        }
+      ],
+      "title": {
+        "pl": "Za co dostajesz punkty"
+      }
+    },
+    {
+      "id": "total",
+      "paragraphs": [
+        {
+          "pl": "S odczytuje punkty, a Shift+S sumę wszystkich wpisów. Od tej sumy zależy, ile punktów gra doda do wyniku za kategorie lub od niego odejmie:"
         },
         {
           "pl": "- 0–299 — minus 2 punkty"
@@ -86,11 +105,13 @@
         },
         {
           "pl": "- 650 i więcej — 6 punktów"
+        },
+        {
+          "pl": "Najwyższy możliwy wynik to 29 punktów."
         }
       ],
-      "id": "total",
       "title": {
-        "pl": "Suma punktów"
+        "pl": "Jak suma wpisów wpływa na wynik"
       }
     },
     {
@@ -129,15 +150,15 @@
           "pl": "F: przejrzyj własne niewypełnione wiersze."
         },
         {
-          "pl": "S: odczytaj punkty do wyniku gry."
+          "pl": "S: odczytaj punkty graczy."
         },
         {
-          "pl": "Shift+S: odczytaj sumę zapisanych punktów."
+          "pl": "Shift+S: odczytaj sumę wpisów każdego gracza."
         }
       ],
       "id": "controls",
       "title": {
-        "pl": "Klawiatura"
+        "pl": "Skróty klawiszowe"
       }
     }
   ],

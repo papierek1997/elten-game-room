@@ -28,6 +28,28 @@ assert_equal(2,notice['version'])
 assert_equal(row['title'],notice['title'])
 assert_raises(T::ProposalNotice::Stale){service.inspect(metadata:notice.merge('title'=>'Forged title'),sender:'Alice',delivery:true)}
 assert_equal(row['title'],service.inspect(metadata:notice,sender:'Alice',delivery:true)['title'])
+GameRoomTest::TemporaryDirectory.create('start-preflight-') do |directory|
+  program = ProposalNoticeStorageSupport::Program.new(directory)
+  journal = -> { T::ProposalNoticeJournal.new(program: program, path: 'preflight.json') }
+  sent = []
+  sender = -> { scope['account'] }
+  publish = ->(check) {
+    T::TournamentStartPublisher.new(service: check, sender: sender,
+      transaction: journal.call.method(:update), send: ->(metadata, _) { sent << metadata; true })
+  }
+  failing = make.call
+  original = failing.method(:inspect)
+  inspections = 0
+  failing.define_singleton_method(:inspect) do |**options|
+    inspections += 1
+    raise IOError, 'Source unavailable before sending' if inspections == 2
+    original.call(**options)
+  end
+  assert_raises(IOError) { publish.call(failing).deliver(metadata: notice) }
+  assert_equal([], sent)
+  2.times { assert_equal(:sent, publish.call(make.call).deliver(metadata: notice)) }
+  assert_equal([notice], sent, 'Retry only when the delivery callback was never entered')
+end
 GameRoomTest::TemporaryDirectory.create('start-notice-') do |directory|
   program=ProposalNoticeStorageSupport::Program.new(directory)
   journal=-> {T::ProposalNoticeJournal.new(program:program,path:'starts.json')}

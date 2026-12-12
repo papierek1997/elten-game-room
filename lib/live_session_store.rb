@@ -24,6 +24,15 @@ require_relative 'tournament_marker'
 
 class GameRoomLiveSessionStore
   ResourceConflict = Class.new(GameRoomNetworkErrors::GamePaused)
+  class StartRosterChanged < ArgumentError
+    attr_reader :missing
+
+    def initialize(missing)
+      @missing = missing
+      super("The table roles changed before the game started")
+    end
+  end
+  StartOwnerChanged = Class.new(ArgumentError)
   KIND = "elten_game_room_table".freeze
   PROTOCOL = GameRoomEventProtocol::NATIVE_PACKET_VERSION
   FEATURE_DISCOVERY_PROTOCOL = 3
@@ -44,6 +53,13 @@ class GameRoomLiveSessionStore
   EVENT_ID_MULTIPLIER = 100
   DISCOVERY_LIMIT = 100
   INVITATION_TTL = 5 * 60
+
+  # A widget and a screen can attach separate readers to the same native
+  # membership. Remember only its integer cursor, never the history or a
+  # strong reference to the SDK session. A later visit gets a different key.
+  VISIT_CURSORS = ObjectSpace::WeakMap.new
+  VISIT_CURSORS_LOCK = Mutex.new
+  private_constant :VISIT_CURSORS, :VISIT_CURSORS_LOCK
 
   Record = Struct.new(
     :table_id,
@@ -283,9 +299,10 @@ class GameRoomLiveSessionStore
 
   def discover_rooms(game: nil, include_private: false)
     start
+    source = endpoint
     found = {}
     discovered = {}
-    discover_pages(sources: include_private ? [:created, :invited, :public] : [:public]).each do |item|
+    discover_pages(source: source, sources: include_private ? [:created, :invited, :public] : [:public]).each do |item|
       metadata = item.discovery_metadata
       next if !supported_metadata?(metadata)
 
@@ -304,7 +321,7 @@ class GameRoomLiveSessionStore
 
       found[table_id] = row
     end
-    replace_discovered_cache(discovered)
+    replace_discovered_cache(discovered, source)
     active_table_ids.each do |table_id|
       row = table_for(table_id)
       next if row == nil || (game != nil && row["game"].to_s != game.to_s)
@@ -314,6 +331,7 @@ class GameRoomLiveSessionStore
     end
     # Membership can enrich a local row with the voice join secret. Discovery
     # consumers never need that member-scoped data, even for our current room.
+    verify_discovery_source!(source)
     found.values.map { |row|row.reject { |key,_|key=='voice' } }
       .select { |row| %w[waiting playing].include?(row["status"].to_s) }
       .sort_by { |row| [row["status"].to_s == "waiting" ? 0 : 1, -row["updated_at"].to_i, -row["__id"].to_i] }
@@ -390,7 +408,7 @@ class GameRoomLiveSessionStore
     observer_users(table_id, members: members)
   end
 
-  def join_room(table, user)
+  def join_room(table, user, &admission)
     table_id = table_identifier(table)
     return :closed if table_id == nil
     account = invitation_account_identity
@@ -408,23 +426,25 @@ class GameRoomLiveSessionStore
     # DiscoveredSession#join creates membership on the endpoint that found it.
     # A widget/notification may pass a row discovered by another program
     # instance. Resolve through this store, whose callback queue the game owns.
-    endpoint
-    discovered = @mutex.synchronize { @discovered[table_id] }
+    return :closed unless endpoint.equal?(account.first)
+    discovered = @mutex.synchronize { @discovered[table_id] if @endpoint.equal?(account.first) }
     discovered = nil if discovered && expected && discovered.id.to_s != expected
-    discovered ||= discover_item(table_id, native_id: expected)
+    discovered ||= discover_item(table_id, native_id: expected, source: account.first)
     return :closed if discovered == nil
     verify_room_resource!(table_id, discovered.id.to_s)
+    grant = GameRoomInvitationIdentity.grant(table["__discovered_session"]) if table.is_a?(Hash) && table["private"] == true
     # Refresh only at the explicit join boundary, not while navigating a list.
     # A cached full table may have gained a free place since it was displayed.
     if discovered.respond_to?(:refresh) && discovered.respond_to?(:limits) && discovered.limits.to_h["discovery_refresh"] == true
       discovered.refresh(timeout: 10)
     end
+    return :closed if grant && grant != GameRoomInvitationIdentity.grant(discovered)
     return :closed if discovered.respond_to?(:state) && discovered.state.to_s == "closed"
     return :full if discovered.respond_to?(:can_join?) && !discovered.can_join? && discovered.join_reason.to_s == "full"
     return :closed unless invitation_account_current?(account)
 
     session = discovered.join(participant_metadata: participant_metadata(table_id))
-    status = admit_joined_session(table_id, session, account: account)
+    status = admit_joined_session(table_id, session, account: account, &admission)
     resolve_discovered_invitation(table_id, session, account: account) if [:joined, :full].include?(status)
     status
   end
@@ -644,7 +664,7 @@ class GameRoomLiveSessionStore
       # the SDK's deferred cleanup, without reporting a successful UI exit.
       !expected_guest && session.owner? ? session.close : session.leave
     else
-      return false unless confirmed_native_departure(session, &owner_guard)
+      return false unless confirmed_native_departure(session, guest_only: !!expected_guest, &owner_guard)
     end
     removed = @mutex.synchronize do
       # The native RPC may return after a new endpoint has joined this room.
@@ -759,7 +779,8 @@ class GameRoomLiveSessionStore
     if %w[invited invitation_rejected].include?(kind.to_s)
       data.merge!("subject" => subject.to_s, "invitation_id" => invitation_id.to_i)
       # A lost HTTP reply must not duplicate a confirmed invitation activity.
-      hex = Digest::SHA256.hexdigest([table["__live_session_id"], actor.to_s.downcase, invitation_id, kind].join(":"))[0, 32]
+      identity = [table["__live_session_id"], actor.to_s.downcase, subject.to_s.downcase, invitation_id, kind]
+      hex = Digest::SHA256.hexdigest(JSON.generate(identity))[0, 32]
       hex[12] = "5"
       hex[16] = "8"
       message_id = [hex[0, 8], hex[8, 4], hex[12, 4], hex[16, 4], hex[20, 12]].join("-")
@@ -815,35 +836,13 @@ class GameRoomLiveSessionStore
   def start_game(table:, game:, players:, options:, actor:, restore: nil, requested_session_id: nil)
     table_id = table_identifier(table)
     raise ArgumentError, "Invalid room" if table_id == nil
-    if restore && restore.key?(:statistics)
-      unless GameRoomStatistics::Identity.valid?(restore[:statistics], require_started_at: true)
-        raise ArgumentError, 'Invalid restored statistics identity'
-      end
-      statistics = GameRoomStatistics::Identity.copy(restore[:statistics])
-    end
-    archive = restore && (restore.fetch(:events) + restore.fetch(:seat_changes, [])).sort_by { |item| item['id'] }
-    if archive && archive.length > MAX_ARCHIVE_EVENTS
-      raise ArgumentError, "The saved game is too large to restore safely"
-    end
-    archive_id = restore ? restore.fetch(:archive_id) { SecureRandom.uuid } : nil
-    if restore && (!archive_id.is_a?(String) || archive_id.empty? || archive_id.length>64)
-      raise ArgumentError, 'Invalid restored archive identity'
-    end
-    ensure_current(table_id, force: true)
-    # Requested capacities are not a grant: use this session's server limits.
-    # Preflight the entire import before writing its checkpoint or chunks.
-    chunks = if archive
-      limits = active_session(table_id).limits
-      archive_chunks(archive, archive_id: archive_id, actor: actor,
-        byte_limit: limits.fetch('max_stack_entry_bytes'), entry_limit: limits.fetch('max_stack_entries'))
-    else
-      []
-    end
+    statistics, archive, archive_id, chunks = preflight_game_start(table_id, actor, restore)
     state = table_for(table_id)
     requested_players = unique_users(players.to_a)
+    membership = active_session(table_id)
+    validate_start_owner!(table_id, membership, actor)
     private_cards = validate_private_start!(table_id, requested_players, restore)
-    restored_controllers = restore ? restore.fetch(:controllers, {}) : {}
-    validate_start_roster!(table_id, state, requested_players, restored_controllers)
+    validate_start_roster!(table_id, state, requested_players)
 
     if requested_session_id
       unless requested_session_id.is_a?(Integer) && requested_session_id.between?(1,2_000_000_000) && game_sessions(table_id).empty?
@@ -857,13 +856,17 @@ class GameRoomLiveSessionStore
     # Keep one complete room-state record before the new game. The immutable
     # room identity remains in native session metadata. No current-game replay
     # is truncated, and chat already received by this client stays local.
+    through = @mutex.synchronize { @rooms[table_id]&.stack_cursor.to_i }
     checkpoint_state = state.slice("status", "bot_count", "bot_names", "bot_players", "game_options", "updated_at", "voice")
     checkpoint_state["observers"] = observer_users(table_id)
     checkpoint = append_record(table_id, "room_state", checkpoint_state, actor: actor)
+    # A role or another update can land just before this checkpoint. It is
+    # not part of our snapshot: keep that prefix until a later clean start.
+    compact = checkpoint && checkpoint.sequence == through + 1
     if restore != nil
       # A retried import may leave orphan archive chunks, but no published
       # game. Retain this complete room checkpoint before uploading again.
-      trim_previous_games(table_id, checkpoint.sequence - 1) if game_sessions(table_id).empty?
+      trim_previous_games(table_id, through) if compact && game_sessions(table_id).empty?
       chunks.each_with_index do |events, index|
         append_record(table_id, "game_archive", { "archive_id" => archive_id, "index" => index, "events" => events }, actor: actor)
       end
@@ -882,15 +885,84 @@ class GameRoomLiveSessionStore
     end
     if restore != nil
       payload['statistics'] = statistics if statistics
-      payload['controllers'] = restored_controllers unless restored_controllers.empty?
       payload['initial_players'] = restore.fetch(:initial_players, requested_players)
       payload.merge!(restored_clock_metadata(restore, payload.fetch('created_at')))
       payload.merge!("archive_id" => archive_id, "archive_events" => archive.length,
         "event_id_base" => archive.map { |event| event["id"] }.max.to_i)
     end
-    record = append_record(table_id, "game_started", payload, actor: actor)
-    trim_previous_games(table_id, checkpoint.sequence - 1) if record != nil && checkpoint != nil
+    # Preparing local state, publishing the checkpoint and uploading the
+    # archive can all outlive a seat. Acknowledged starts remain authoritative.
+    # Only the final push uses this last local check; no extra per-chunk reads.
+    guard = lambda do |current|
+      raise StartOwnerChanged unless current.equal?(membership)
+      validate_start_owner!(table_id, current, actor)
+      validate_start_roster!(table_id, table_for(table_id), requested_players)
+      true
+    end
+    # Checkpoint/archives can span several round trips. Read remote role
+    # changes once, even when the SDK has not delivered their notifications.
+    if restore || requested_players.any? { |player| GameRoomParticipants.human?(player) && !same_user?(player, actor) }
+      raise StartOwnerChanged unless ensure_current(table_id, force: true)
+    end
+    record = publish_game_start(table_id, payload, actor, guard)
+    trim_previous_games(table_id, through) if compact && record
     game_session_from(record)
+  end
+
+  private def preflight_game_start(table_id, actor, restore)
+    if restore && restore.key?(:statistics)
+      unless GameRoomStatistics::Identity.valid?(restore[:statistics], require_started_at: true)
+        raise ArgumentError, 'Invalid restored statistics identity'
+      end
+      statistics = GameRoomStatistics::Identity.copy(restore[:statistics])
+    end
+    archive = restore && (restore.fetch(:events) + restore.fetch(:seat_changes, [])).sort_by { |item| item['id'] }
+    if archive && archive.length > MAX_ARCHIVE_EVENTS
+      raise ArchiveTooLarge, "The saved game is too large to restore safely"
+    end
+    archive_id = restore ? restore.fetch(:archive_id) { SecureRandom.uuid } : nil
+    if restore && (!archive_id.is_a?(String) || archive_id.empty? || archive_id.length>64)
+      raise ArgumentError, 'Invalid restored archive identity'
+    end
+    ensure_current(table_id, force: true)
+    # Requested capacities are not a grant: use this session's server limits.
+    # Preflight the entire import before writing its checkpoint or chunks.
+    chunks = if archive
+      limits = active_session(table_id).limits
+      archive_chunks(archive, archive_id: archive_id, actor: actor,
+        byte_limit: limits.fetch('max_stack_entry_bytes'), entry_limit: limits.fetch('max_stack_entries'))
+    else
+      []
+    end
+    [statistics, archive, archive_id, chunks]
+  end
+
+  # A stack ACK alone does not grant authority. E.g. a different owner may
+  # have established an epoch in the gap before the returned sequence.
+  # Conversely the reply may have been lost after the start was accepted.
+  private def publish_game_start(table_id, payload, actor, guard)
+    id = SecureRandom.uuid
+    packet = GameRoomEventProtocol.record_packet(kind: "game_started", actor: actor, data: payload)
+    begin
+      receipt = append_packet(table_id, packet, message_id: id, write_guard: guard)
+    rescue StandardError => error
+      # Only a restore consumes a private resource. An ordinary unacknowledged
+      # start must leave the preceding game intact for the normal sync path.
+      raise unless payload.key?("archive_id") && !error.is_a?(GameRoomNetworkErrors::PendingMove) &&
+        GameRoomNetworkErrors.read_after_uncertain_write?(error)
+      failure = error
+    end
+    cursor = @mutex.synchronize { @rooms[table_id]&.stack_cursor.to_i }
+    if !receipt || cursor < receipt.sequence
+      raise StartOwnerChanged unless ensure_current(table_id, force: true)
+    end
+    record = room_game_starts(table_id).reverse_each.find do |candidate|
+      candidate.message_id == id && same_user?(candidate.sender, actor) && candidate.packet == packet
+    end
+    return record if record
+    raise failure if failure
+    raise StartOwnerChanged unless same_user?(owner_for(table_id), actor)
+    raise GameRoomNetworkErrors::UncertainWrite, "Game activation was not confirmed"
   end
 
   private def restored_clock_metadata(restore, created_at)
@@ -900,21 +972,24 @@ class GameRoomLiveSessionStore
     values
   end
 
-  private def validate_start_roster!(table_id, state, requested_players, restored_controllers)
+  private def validate_start_owner!(table_id, membership, actor)
+    raise StartOwnerChanged unless membership && membership.owner? && same_user?(owner_for(table_id), actor)
+  end
+
+  private def validate_start_roster!(table_id, state, requested_players)
     members = connected_users(table_id)
     observers = observer_users(table_id, members: members)
     bots = room_bots(table_id, state)
-    invalid_player = requested_players.any? do |player|
+    missing = requested_players.select do |player|
       if GameRoomParticipants.bot?(player)
         !bots.any? { |bot| same_user?(bot, player) }
       else
-        restored_controllers[player] != 'bot' && (observers.any? { |observer| same_user?(observer, player) } ||
-          !members.any? { |member| same_user?(member, player) })
+        # A legacy controller flag does not create a named bot in this room.
+        observers.any? { |observer| same_user?(observer, player) } ||
+          !members.any? { |member| same_user?(member, player) }
       end
     end
-    if invalid_player
-      raise ArgumentError, "The table roles changed before the game started"
-    end
+    raise StartRosterChanged.new(missing) unless missing.empty?
   end
 
   private def validate_private_start!(table_id, players, restore)
@@ -988,6 +1063,7 @@ class GameRoomLiveSessionStore
   # The native capacity alone only counts connected humans.
   def admit_joined_session(table_id, session, account:)
     return :closed unless invitation_account_current?(account)
+    return :closed unless account.first.sessions.to_a.any? { |native| native.equal?(session) }
     attach_session(table_id, session)
     snapshot = room_snapshot(table_id)
     unless invitation_account_current?(account)
@@ -1001,13 +1077,26 @@ class GameRoomLiveSessionStore
     else
       :joined
     end
-    release_joined_session(table_id, session) if status != :joined
+    if status == :joined
+      # Only the native visit created by this request belongs to its caller.
+      # A late completion must not borrow a newer attachment for rollback.
+      token, cursor = @mutex.synchronize do
+        room = @rooms[table_id]
+        [room.attachment, room.stack_cursor] if room && @sessions[table_id].equal?(session)
+      end
+      return :closed unless token
+      # The best-effort public 'joined' message is not a privacy boundary.
+      VISIT_CURSORS_LOCK.synchronize { VISIT_CURSORS[session] ||= cursor }
+      yield token, snapshot[:table] if block_given?
+    else
+      release_joined_session(table_id, session)
+    end
     status
   rescue ResourceConflict => conflict
     # A concurrent admission may win after the join preflight. Release only
     # this just-joined membership, never the retained resource or its owner.
     begin
-      session.leave if invitation_account_current?(account) && !session.closed?
+      session.leave if invitation_account_current?(account) && !session.closed? && !session.owner?
     rescue StandardError => error
       log_warning('conflicting membership cleanup', table_id, error)
     end
@@ -1027,7 +1116,10 @@ class GameRoomLiveSessionStore
 
   def release_joined_session(table_id, session)
     return unless @mutex.synchronize { @sessions[table_id].equal?(session) }
-    session.owner? ? session.close : session.leave unless session.closed?
+    # A rejected provisional guest may now be the owner. Its new role was
+    # never part of the admission, so it cannot be rolled back here.
+    return if !session.closed? && session.owner?
+    session.leave unless session.closed?
     forget_joined_session(table_id, session)
   end
 
@@ -1035,9 +1127,10 @@ class GameRoomLiveSessionStore
   # Keep the exact native membership alive until the endpoint acknowledges
   # departure (or confirms it is already absent). Never patch the host or
   # infer acknowledgement from a local closed flag/background retry count.
-  def confirmed_native_departure(session)
+  def confirmed_native_departure(session, guest_only: false)
     connection = @mutex.synchronize { @endpoint }
     operation = session.owner? ? :close : :leave
+    return false if guest_only && operation != :leave
     return false if block_given? && (operation != :close || !yield)
     if connection.respond_to?(:leave_session) && connection.respond_to?(:close_session) && session.respond_to?(:close_local)
       unless @endpoint_provider.call.equal?(connection) && connection.sessions.any? { |candidate| candidate.equal?(session) }
@@ -1103,26 +1196,35 @@ class GameRoomLiveSessionStore
     current
   end
 
-  def discover_pages(sources: [:created, :invited, :public])
-    return [] if !endpoint.respond_to?(:discover_sessions)
+  def verify_discovery_source!(source)
+    raise GameRoomNetworkErrors::GamePaused unless @endpoint_provider.call.equal?(source)
+  end
+
+  def discover_pages(sources: [:created, :invited, :public], source: endpoint)
+    return [] unless source.respond_to?(:discover_sessions)
 
     result = []
+    seen = {}
     cursor = nil
     loop do
-      page = endpoint.discover_sessions(
+      verify_discovery_source!(source)
+      page = source.discover_sessions(
         sources: sources,
         limit: DISCOVERY_LIMIT,
         cursor: cursor
       )
+      verify_discovery_source!(source)
       result.concat(page.to_a)
       cursor = page.respond_to?(:next_cursor) ? page.next_cursor : nil
       break if cursor.to_s.empty?
+      raise GameRoomNetworkErrors::GamePaused if seen[cursor]
+      seen[cursor] = true
     end
     result
   end
 
-  def discover_item(table_id, native_id: nil)
-    discover_pages.find do |item|
+  def discover_item(table_id, native_id: nil, source: endpoint)
+    discover_pages(source: source).find do |item|
       metadata = item.discovery_metadata
       supported_metadata?(metadata) && metadata["table_id"].to_i == table_id.to_i &&
         (!native_id || item.id.to_s == native_id)

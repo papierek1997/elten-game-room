@@ -6,10 +6,11 @@ require_relative '../support/suites'
 include GameRoomTest::Assertions
 
 ROOT = File.expand_path('../..', __dir__)
-# Dated plans retain their historical paths and status; the index explicitly
-# distinguishes them from maintained contracts. All current guides participate.
+# The two dated audit guides form the current procedure. Older plans are
+# historical and may still refer to retired paths.
 DOCUMENTS = (%w[AGENTS.md CONTRIBUTING.md .github/pull_request_template.md] +
   Dir.glob('docs/*.md', base: ROOT).reject do |path|
+    next false if %w[docs/AUDIT_PLAN_2026_11_11.md docs/AUDIT_PLAN_2026_11_30.md].include?(path)
     File.basename(path).match?(/\A(?:AUDIT_PLAN_|FIXES_PLAN_|NEXT_FIXES_PLAN\.|DUCK_RACING_PLAN\.)/)
   end).sort.freeze
 

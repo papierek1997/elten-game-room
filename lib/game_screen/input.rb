@@ -1,7 +1,7 @@
 require_relative '../game_room_localization'
 
 class GameScreen
-  WaitState = Struct.new(:replay, :revision, :action, :session, :membership, :actor, keyword_init: true) do
+  WaitState = Struct.new(:replay, :revision, :action, :session, :membership, :actor, :local_refresh, keyword_init: true) do
     # Several quick offers from the same form need only one isolated view.
     # An inline acknowledgement can replace the displayed replay.
     def snapshot_for_move
@@ -61,6 +61,10 @@ class GameScreen
       end
       loop do
         break if handle_wait_result(wait, layout)
+        if wait.local_refresh
+          wait.action = :presentation_refresh
+          break
+        end
         wait.action = nil
         if pending_move_ready?
           wait.action = :queued_game_action
@@ -383,19 +387,25 @@ class GameScreen
             selection = activate_game_shortcut(shortcut, surface, replay: wait.replay)
             next if selection == nil || wait.action != nil
           end
+          if selection['kind'] == 'surface' && selection['action'] == 'refresh'
+            next if @session["__frozen"]
+            remember_position.call
+            # A local control change has already happened. Apply it after
+            # the pending read unless a newer session or move takes priority.
+            if form.game_room_pending_operation || wait.action
+              wait.local_refresh = true
+            else
+              wait.action = :presentation_refresh
+              form.resume_for_refresh
+            end
+            next
+          end
           if form.game_room_pending_operation || input_waits_for_refresh?(wait)
-            next if selection['kind'] == 'surface' && selection['action'] == 'refresh'
             remember_position.call
             next if queue_waiting_input(wait, layout, selection)
           end
           next if wait.action != nil
           next if @session["__frozen"]
-          if selection["kind"] == "surface" && selection["action"] == "refresh"
-            remember_position.call
-            wait.action = :presentation_refresh
-            form.resume_for_refresh
-            next
-          end
           next if event_presentation_busy?
 
 

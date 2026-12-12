@@ -277,6 +277,14 @@ assert(game.send(:legal_bids, state, "Alice").include?(3), "the rules allow bidd
 bids = game.surface_spec(replay_of(state), "Alice").zones.first.cards
 assert(bids.first.value == "pass", "Pass is not the first choice in an auction")
 assert(bids.length > 1, "an auction offers nothing but Pass")
+assert(game.game_shortcuts(replay_of(state), "Alice").any? { |shortcut| shortcut.key == "r" },
+  "the amount shortcut is missing when a raise is possible")
+state[:high] = 6
+assert(game.surface_spec(replay_of(state), "Alice").zones.first.cards.map(&:value) == ["pass"],
+  "a player at the bid ceiling must still be able to pass")
+assert(game.game_shortcuts(replay_of(state), "Alice").none? { |shortcut| shortcut.key == "r" },
+  "the amount shortcut is offered without a legal amount")
+state[:high] = 0
 assert(bids.any? { |card| card.label.include?("more than you can pay") }, "a bid beyond your Gold is not marked")
 assert(bids.none? { |card| card.value == "0" }, "a bid may repeat the current one")
 status, plan = game.action_for({ "kind" => "command", "action" => "bid", "amount" => 3 }, replay_of(state), "Alice")

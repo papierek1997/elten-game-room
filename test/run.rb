@@ -54,7 +54,7 @@ module GameRoomTestRunner
   # compare the actual scenario independently of path/hash spelling. Arguments,
   # environment and Ruby preloads remain distinct execution variants.
   def self.entry_identity(entry, root: ROOT)
-    entry.merge(script: File.expand_path(entry.fetch(:script), root),
+    entry.except(:variant).merge(script: File.expand_path(entry.fetch(:script), root),
       args: entry.fetch(:args, []), ruby_args: entry.fetch(:ruby_args, []),
       env: entry.fetch(:env, {}).sort.to_h).sort_by { |key, _| key.to_s }
   end
@@ -134,9 +134,12 @@ module GameRoomTestRunner
       result = {test: entry.fetch(:script), outcome: outcome,
         seconds: (Process.clock_gettime(Process::CLOCK_MONOTONIC) - started).round(3),
         exit_status: status.exitstatus, output: captured}
+      # Only a caller-declared public label, never dump the command or env.
+      result[:variant] = entry[:variant] if entry[:variant]
       results << result
       writer&.append(result)
-      output.puts "[#{index + 1}/#{scripts.length}] #{outcome}: #{result[:test]} (#{result[:seconds]}s)"
+      label = result[:variant] ? " [#{result[:variant]}]" : ""
+      output.puts "[#{index + 1}/#{scripts.length}] #{outcome}: #{result[:test]}#{label} (#{result[:seconds]}s)"
       output.puts captured unless outcome == "passed"
       output.flush
     end

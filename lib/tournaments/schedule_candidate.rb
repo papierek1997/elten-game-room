@@ -51,8 +51,7 @@ module GameRoomTournaments
       matches = compositions.map do |match|
         match.merge('players' => match.fetch('players').map { |username| accounts.fetch(username) })
       end
-      content = Publication::COLUMNS.to_h { |key| [key, row.fetch(key)] }
-      content_digest = digest(content)
+      content_digest = ScheduleSource.publication_digest(row)
       generation = digest(['tournament-roster-v1', backend_identity, publication_ref, content_digest, roster])
       schedule_id = digest(['tournament-schedule-v1', generation,
         matches.map { |match| match.values_at('players', 'leg') }])

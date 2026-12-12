@@ -7,6 +7,7 @@ require_relative 'realtime/progress'
 class GameRoomScrabblePreview
   using GameRoomLocalization::Translations
   INTERVAL = 0.12
+  SNAPSHOT_ATTEMPTS = 4
 
   def initialize(program, game, transport:, clock: -> { Process.clock_gettime(Process::CLOCK_MONOTONIC) }, work: nil)
     @program, @game, @transport, @clock = program, game, transport, clock
@@ -36,8 +37,12 @@ class GameRoomScrabblePreview
     state = replay.state
     scope = [state[:revision], state[:current_player], @control]
     return if @scope == scope
+    # A host transfer alone does not clear a draft on the retained board.
+    # Never carry a previous revision or another player's sketch forward.
+    retain = @scope && @scope.first(2) == scope.first(2) && author?
     @scope = scope
-    @remote, @local, @replies, @pending = [], [], [], nil
+    @remote, @replies, @pending = [], [], nil
+    @local = [] unless retain
     @remote_stream, @remote_sequence = nil, 0
     @awaiting_snapshot = true
     @request_nonce, @request_attempts, @request_at = SecureRandom.hex(8), 0, 0.0
@@ -72,7 +77,7 @@ class GameRoomScrabblePreview
     @transport.take_game_previews(@table_id, @session_id).each { |item| receive(item) }
     # The first snapshot is requested, not polled from the server. Retry only
     # an unanswered request, bounded and backed off, or after a changed scope.
-    if playing? && !author? && @awaiting_snapshot && @request_attempts < 4 && now >= @request_at
+    if playing? && !author? && @awaiting_snapshot && @request_attempts < SNAPSHOT_ATTEMPTS && now >= @request_at
       @pending = envelope.merge('request' => @request_nonce)
       @request_at = now + 2.0 ** (@request_attempts + 1)
       @request_attempts += 1
@@ -134,7 +139,9 @@ class GameRoomScrabblePreview
       # A delayed old stream cannot replace a new client's snapshot. A new
       # stream must first echo THIS receiver's fresh request nonce.
       unless data['replies'].include?(@request_nonce)
-        if @remote_stream && !@awaiting_snapshot
+        # A returning author may have missed every initial request. Only
+        # a validated sketch wakes a new bounded burst; silence never does.
+        if !@awaiting_snapshot || @request_attempts >= SNAPSHOT_ATTEMPTS
           @request_nonce, @request_attempts, @request_at = SecureRandom.hex(8), 0, @clock.call
           @awaiting_snapshot = true
         end

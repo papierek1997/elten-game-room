@@ -151,20 +151,24 @@ class LobbyRepository
   end
 
   def leave_table(row, user, control_guard: nil)
+    id = table_id(row)
+    visit = @transport.membership_token(id)
     snapshot = snapshot_for(row)
     return :closed if snapshot == nil
+    return unless visit && visit.equal?(@transport.membership_token(id))
 
     if owner_of(snapshot.table).casecmp(user.to_s) == 0
       successor = successor_for(snapshot, user)
       unless successor
-        return @transport.deactivate_table(table_id: table_id(snapshot.table)) ? :closed : nil
+        # A late join changes an exit into a handover, not a close.
+        return close_current_visit(id, visit, last_user: user) ? :closed : nil
       end
       @transport.transfer_room_owner(snapshot.table, successor, **(control_guard ? {control_guard: control_guard} : {}))
       snapshot = snapshot_for(snapshot.table)
       raise IOError, "The table master transfer was not confirmed" unless snapshot &&
         GameRoomParticipants.same?(owner_of(snapshot.table), successor)
     end
-    return unless @transport.deactivate_table(table_id: table_id(snapshot.table))
+    return unless @transport.deactivate_table(table_id: snapshot.table, expected_guest: visit)
     @activity_repository&.confirmed_departure(snapshot.table, user)
     :left
   end
@@ -182,11 +186,22 @@ class LobbyRepository
   end
 
   def close_table(row)
+    id = table_id(row)
+    visit = @transport.membership_token(id)
     current = snapshot_for(row)&.table
     return false if current == nil
     raise ArgumentError, "Only the table owner may close it" if owner_of(current).casecmp(Session.name.to_s) != 0
 
-    return @transport.deactivate_table(table_id: table_id(current))
+    close_current_visit(id, visit)
+  end
+
+  private def close_current_visit(id, visit, last_user: nil)
+    return false unless visit
+    guard = lambda do
+      visit.equal?(@transport.membership_token(id)) &&
+        (!last_user || @transport.connected_users(id).all? { |name| GameRoomParticipants.same?(name, last_user) })
+    end
+    @transport.deactivate_table(table_id: id, owner_guard: guard)
   end
 
   def owner_of(row)
@@ -257,7 +272,9 @@ class LobbyRepository
     current_snapshot = snapshot.is_a?(TableSnapshot) ? snapshot : snapshot_for(row)
     return nil if current_snapshot == nil
     current = current_snapshot.table
-    raise ArgumentError, "Only the table owner may update it" if owner_of(current).casecmp(Session.name.to_s) != 0
+    # The start may be confirmed just before a handover. Only its new owner
+    # can update discovery now; the already restored game is still valid.
+    return nil unless GameRoomParticipants.same?(owner_of(current), Session.name)
 
     status = active ? "playing" : "waiting"
     return current if current["status"].to_s == status
@@ -282,15 +299,21 @@ class LobbyRepository
   def update_bot_count(row, difference, snapshot: nil, participant: nil)
     id = table_id(row)
     raise ArgumentError, "Invalid table row" if id <= 0
-    raise ArgumentError, "Only the table owner may manage computers" if owner_of(row).casecmp(Session.name.to_s) != 0
-
     current_snapshot = snapshot.is_a?(TableSnapshot) ? snapshot : snapshot_for(row)
     return bot_update_result(:closed, snapshot) if current_snapshot == nil
     current = current_snapshot.table
+    # The displayed row can predate an ownership handoff. Only a snapshot
+    # of this visit can authorize a change, in either direction.
+    unless table_id(current) == id && current['__live_session_id'] == row['__live_session_id'] &&
+        GameRoomParticipants.same?(owner_of(current), Session.name)
+      return bot_update_result(:stale, current_snapshot)
+    end
     current_count = bot_count(current)
     requested = current_count + difference.to_i
     return bot_update_result(:none, current_snapshot) if requested < 0
-    return bot_update_result(:full, current_snapshot) if current_snapshot.members.length + requested > capacity_of(current)
+    if difference > 0 && current_snapshot.members.length + requested > capacity_of(current)
+      return bot_update_result(:full, current_snapshot)
+    end
 
     if difference > 0 && current["__discovery_protocol"].to_i < GameRoomLiveSessionStore::CURRENT_DISCOVERY_PROTOCOL
       return bot_update_result(:old_room, current_snapshot)

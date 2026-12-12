@@ -24,6 +24,15 @@ bots and tie-break darts, and verifies score/time bounds against the number of
 throws. A returning human must not publish an inherited bot's throws. Private
 records retain the best three per difficulty and metric. Public publication is
 opt-in; withdrawal removes public snapshots without changing private records.
+The settings owner for sharing and private history is separate from the
+progression owner. Never infer consent from an unlock or an unowned flag.
+The optional publication of **saved** records reads the account's private
+snapshot once on a managed task. The durable operation contains exactly those
+records, without progression. Retries must not reread private records to expand
+consent. A pending operation with no snapshot grants no publication rights.
+New completions keep their own opt-in decision. In a game with seat changes,
+check the actor of each regular throw in the final seat, not just how many
+throws the person made across the table.
 The fixed scopes are easy, normal, hard, expert, master and legendary; the
 legacy easy-to-normal-to-hard progressive game remains a separate scope.
 
@@ -52,6 +61,12 @@ The top three for each metric remain bounded inside every document. Duplicate
 result keys must have identical payloads, and lost insert acknowledgements are
 reconciled by reading the retained snapshots before retrying. Withdrawal can
 remove multiple snapshots; later opt-in publications can appear again.
+Before carrying old public records into a replacement snapshot, the writer
+rechecks the IDs on the same account. If any were retired it appends only the
+newly approved input and does not compact stale rows. This detects a withdrawal
+completed during the read; it is not an atomic barrier against a concurrent
+withdrawal between that final check and the insert. The API has no such
+transaction. Never copy a private record to compensate for a missing public row.
 
 Personal version-two documents also carry their highest unlocked level in the
 same `records_json` field. Version-one snapshots grant the default through hard.
@@ -84,7 +99,10 @@ validation. All parsed documents remain bounded by the original column limit.
 The leaderboard is an application module; its navigation is described in every
 README. The Darts rulebooks explain scoring and personal publication settings.
 Public placement notices use the existing ordered realtime event channel,
-not the replaceable cursor lane. Personal-record notices are private and wait
+not the replaceable cursor lane. Only a result retained in a public top three
+needs a placement lookup. A failed optional lookup after a confirmed write
+must not delay withdrawal or suppress a personal best. Respect the separate
+page limits of the two tables. Personal-record notices are private and wait
 until the throw presentation completes. Opted-in private record history remains
 local. The client increments `local_history_revision` after new feedback or a
 history-visibility change; the owning GameScreen form consumes it and updates

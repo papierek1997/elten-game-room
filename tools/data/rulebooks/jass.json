@@ -9,8 +9,8 @@
           "pl": "Cztery osoby grają w dwóch parach, z partnerami naprzeciw siebie. Każdy dostaje dziewięć kart z talii 36 kart, od szóstki do asa. Osoba po rozdającym wybiera atut albo przekazuje wybór partnerowi, który musi zdecydować. Do pierwszej lewy zawsze wychodzi osoba po rozdającym. Po każdym rozdaniu rozdaje następny gracz."
         },
         {
-          "en": "The first card sets the suit led. On a trump lead, follow with a trump if possible. On another suit, follow suit or play a trump; without that suit you may discard. You may play a lower trump than one already down only if no other legal card remains. The highest trump wins, or the highest card of the suit led if there are no trumps. The trick winner leads next.",
-          "pl": "Pierwsza karta ustala kolor lewy. Do wyjścia w atucie trzeba dołożyć atut, jeśli go masz. Do innego koloru możesz dołożyć albo zagrać atut. Gdy nie masz koloru wyjścia, możesz też zrzucić inną kartę. Niższy atut od już położonego wolno zagrać tylko przy braku innego legalnego ruchu. Wygrywa najwyższy atut, a bez atutu najwyższa karta koloru wyjścia. Zwycięzca wychodzi do następnej lewy."
+          "en": "The first card sets the suit led. If a trump is led, play any trump you have. You do not have to beat it. On another suit, follow suit or play a trump; without that suit you may discard. If a non-trump suit is led, you may play a lower trump than one already played only if no other legal card remains. The highest trump wins, or the highest card of the suit led if there are no trumps. The trick winner leads next.",
+          "pl": "Pierwsza karta ustala kolor lewy. Jeśli pierwszą kartą jest atut, dołóż dowolny atut, o ile go masz. Nie musisz przebijać. Do innego koloru możesz dołożyć albo zagrać atut. Gdy nie masz koloru wyjścia, możesz też zrzucić inną kartę. Jeśli lewę rozpoczęto w innym kolorze i ktoś już zagrał atut, niższy atut możesz dołożyć tylko wtedy, gdy nie masz innego dozwolonego ruchu. Wygrywa najwyższy atut, a bez atutu najwyższa karta koloru wyjścia. Zwycięzca wychodzi do następnej lewy."
         }
       ],
       "title": {

@@ -1,6 +1,8 @@
 module GameRoomGames
   module BlackjackAuction
     using GameRoomLocalization::Translations
+    include Base::RecordedRules
+    RECORDED_RULES = %w[combined_pots].freeze
 
     BETTING_VERSION = OptionDefinition.new(key: "blackjack_betting_version", label: "Betting rules version",
       kind: :integer, default: 2, visible_if: ->(_options) { false }).freeze
@@ -47,8 +49,8 @@ module GameRoomGames
       if replay && !replay.finished? && replay.state[:auction]
         player = replay.players.find { |person| same_user?(person, participant) }
         if player
-          return _("Fold") if replay.state[:auction][:folded][player]
-          return _("all in") if replay.state[:chips][player].zero? && replay.state[:auction][:contributions].fetch(player, 0) > 0
+          return super { _("Fold") } if replay.state[:auction][:folded][player]
+          return super { _("all in") } if replay.state[:chips][player].zero? && replay.state[:auction][:contributions].fetch(player, 0) > 0
         end
       end
       super
@@ -353,6 +355,22 @@ module GameRoomGames
         slice = level - previous
         previous = level
         {amount: amount, slice: slice, contributors: contributors, eligible: contributors & auction_contenders(state)}
+      end
+    end
+
+    # A fold changes who paid, not who contests a pot. Split only once per
+    # group of contenders, retaining the exact payments for all-bust refunds.
+    # The strategy still uses the original slices for individual risk estimates.
+    def settlement_pots(state)
+      combine = state[:options]["combined_pots"]
+      auction_pots(state).chunk_while do |left, right|
+        combine && left[:eligible].size > 1 && left[:eligible] == right[:eligible]
+      end.map do |layers|
+        payments = Hash.new(0)
+        layers.each do |layer|
+          layer[:contributors].each { |player| payments[player] += layer[:slice] }
+        end
+        {eligible: layers.first[:eligible], amount: payments.values.sum, payments: payments}
       end
     end
 

@@ -24,5 +24,14 @@ tests with clients using those connections.
 Compare the same Ruby version, platform, corpus and iteration count, across several
 runs without a concurrent runner. The absence of a timing threshold in CI is intentional:
 shared-host variability must not masquerade as a regression in game rules.
-The report contains the last iteration's result; expected decisions and replays are
+The report contains a digest of the final iteration's value, including the actual
+view specification. A callback is represented by its signature and source
+file or method name; the digest does not check the callback's behavior.
+The snapshot phase calls `GameRoomSnapshot.copy`; do not
+compare it with older runs that only timed a Marshal round trip. The lock
+probe intentionally returns nil. Expected decisions and replays are
 checked separately by `model_contract_test.rb` and `test/games/spades/decision_contract_test.rb`.
+
+The separate paired poker comparison (`tools/benchmark-poker.rb`) uses the
+same deal and seat with blinds in both Hold'em and draw. Gains are measured
+in the big blind for that hand. Ante-only draw is not part of this comparison.

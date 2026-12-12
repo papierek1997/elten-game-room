@@ -28,7 +28,8 @@ module GameRoomDartsRankings
       return unless player && !GameRoomParticipants.bot?(player) && !bot_controller?(session, player)
       identity = session.dig('__statistics', 'id')
       return unless identity.is_a?(String) && !identity.empty?
-      terminal = replay.accepted_events.to_a.reverse.find { |event| event['action'].to_s == 'darts_throw' }
+      events = replay.accepted_events.select { |event| event['action'] == 'darts_throw' }
+      terminal = events.last
       played_at = terminal && terminal['created_at']
       return unless played_at.is_a?(Integer) && played_at.positive?
 
@@ -37,11 +38,18 @@ module GameRoomDartsRankings
       return unless rounds.positive? && throws.length == rounds * 3
       # A final human occupant can inherit a bot's earlier throws through the
       # shared seat replay. Only the account's own accepted darts may count.
-      regular_events = replay.accepted_events.select { |event| event['action'] == 'darts_throw' }.first(replay.players.length * rounds * 3)
-      own_events = regular_events.count do |event|
-        GameRoomParticipants.same?(event['actor'], player) && event['__controller'] != true
+      # Each seat gets exactly three consecutive darts per regular round.
+      # Counting a player's throws on other seats can conceal a replacement.
+      seats = replay.players.length
+      seat = replay.players.index(player)
+      return if events.length < seats * rounds * 3
+      rounds.times do |round|
+        start = (round * seats + seat) * 3
+        3.times do |offset|
+          event = events[start + offset]
+          return unless GameRoomParticipants.same?(event['actor'], player) && event['__controller'] != true
+        end
       end
-      return unless own_events >= throws.length
       grouped = throws.group_by { |item| item.fetch(:round) }
       return unless grouped.length == rounds && grouped.values.all? { |items| items.length == 3 }
       triples = grouped.values.map do |items|

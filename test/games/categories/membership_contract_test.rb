@@ -75,6 +75,22 @@ class CategoriesMembershipFixture
 end
 
 f = CategoriesMembershipFixture.new
+# All seven respondents can give a distinct answer in each of nine fields.
+# The final sheet must still be a single bounded move and keep leading codes.
+max_answers = (f.game.maximum_players - 1) * GameRoomGames::Categories::ROUND_CATEGORY_COUNTS.max
+large = f.replay.state.merge(phase: :review, judge: 'Alice', attempt: 1234, roster_revision: 10,
+  review_index: max_answers.times.to_h { |i| [i.to_s, {id: i.to_s, players: ['Bob']}] })
+decisions = large[:review_index].keys.to_h { |key| [key, %w[unique partial incorrect][key.to_i % 3]] }
+sample = f.replay.dup
+sample.state = large
+status, plan = f.game.action_for({'kind'=>'review', 'action'=>'finish', 'decisions'=>decisions}, sample, 'Alice')
+assert(status == :ok && plan.events.one? && plan.events.first.value.length <= 64, 'Oversized review commit')
+wire = plan.events.first.value
+assert(f.game.send(:parse_review_commit, large, wire) == decisions, 'Large sheet changed a decision')
+assert(wire == 'upi' * 21, 'Existing clients must still read the complete positional grade list')
+assert(plan.events.first.prompt_key == '1234:10', 'Attempt and roster must be separate from grade codes')
+assert(!f.game.send(:parse_review_commit, large, wire + '!'), 'Malformed review commit was accepted')
+
 f.answer('Bob')
 f.context.now = f.replay.state.fetch(:deadline) + 3
 revealing = f.commit('Alice')

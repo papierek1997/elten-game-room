@@ -2,6 +2,7 @@
 require_relative 'base'
 require_relative 'shared_wins'
 require_relative '../lib/game_action_payload'
+require_relative '../lib/game_replay_cache'
 require_relative '../lib/mania_pisania/text_library'
 require_relative '../lib/mania_pisania/shared_text'
 require_relative '../lib/mania_pisania/text_selection'
@@ -106,9 +107,8 @@ module GameRoomGames
       GameRoomTyping::OptionFields.new(program, options)
     end
 
-    def build_start_guard(program, user:, **_services)
-      require_relative '../lib/mania_pisania/table_preparation'
-      GameRoomTyping::TextStartGuard.new(program)
+    def start_preflight_error(program, table:, players:, options:, user:, transport:, **)
+      build_table_preparation(program).start_error(options, players, user, transport, table)
     end
 
     def notification_option_keys(_options); %w[variant word_language text text_title text_characters minutes]; end
@@ -154,19 +154,60 @@ module GameRoomGames
     end
 
     def replay(session, events, repository)
-      players = repository.players_for(session)
-      state = {options: options_from_json(session['options']), players: players,
+      options = options_from_json(session['options'])
+      input = transfer_input(session, events, repository) if GameRoomTyping::SharedText.shareable?(options)
+      if input
+        state, history, indices, timing = @transfer_cache.reduce(input, context: id,
+          identities: [repository, GameRoomLocalization.cache_token]) do |old, prefix|
+          reduce_typing(input.session, input.players, options, input, old: old, indexed: true) do |accept|
+            GameRoomActionPayload.each_appended(input, id, prefix, &accept)
+          end
+        end
+        accepted = input.accepted_rows(indices)
+      else
+        state, history, accepted, timing = reduce_typing(session, repository.players_for(session), options, repository) do |accept|
+          GameRoomActionPayload.each(events, id, repository, session, &accept)
+        end
+      end
+      result = Replay.new(board: nil, players: state[:players], current_player: nil, state: state,
+        accepted_events: accepted, history: history, winner: state[:winner], draw: state[:draw])
+      result.round_timing = timing
+      result
+    end
+
+    # Only the sealed public transfer log benefits from a prefix checkpoint.
+    # Keep mutable callers, archive validation and short games on full replay.
+    private def transfer_input(session, events, repository)
+      return unless events.is_a?(GameRoomSnapshot::Log) && events.size >= 32 && events.owned? &&
+        repository.respond_to?(:replay_authentication_identity)
+      @transfer_cache ||= GameRoomReplayCache.new
+      @transfer_cache.public_input(session, events, repository)
+    rescue GameRoomReplayCache::Input::UnserializableContext
+      nil
+    end
+
+    private def reduce_typing(session, players, options, repository, old: nil, indexed: false)
+      state, history, accepted, round_timing = old
+      state ||= {options: options, players: players,
         phase: :setup, round: 0, seed: nil, results: {}, rounds: [],
         scores: players.to_h { |player| [player, 0] }, owner: session['__table_owner'] || session['__insertion_user'] || players.first,
         winner: nil, draw: false}
-      history, accepted = [starting_history(players)], []
-      round_timing = nil
-      GameRoomActionPayload.each(events, id, repository, session) do |data, actor, batch|
-        if %w[text_part save_begin save_cancel save_resume].include?(data['action'])
-          next unless batch.all? { |event| same_user?(event['__insertion_user'] || actor, event['__authority_user'] || state[:owner]) }
+      history ||= [starting_history(players)]
+      accepted ||= []
+      accept = lambda do |data, actor, batch|
+        # A later handover must not change who hosted a past command. The
+        # archive has validated seat actors, but no original observer roster.
+        archived = batch.first['__archive_replay'] == true
+        authority = archived ? nil : batch.first['__authority_user'] || state[:owner]
+        next unless batch.all? do |event|
+          archived ? event['__archive_replay'] == true :
+            !event['__archive_replay'] && same_user?(event['__authority_user'] || state[:owner], authority)
         end
-        next unless apply(state, data, actor)
-        accepted.concat(batch)
+        if %w[text_part save_begin save_cancel save_resume].include?(data['action'])
+          next unless archived || batch.all? { |event| same_user?(event['__insertion_user'] || actor, authority) }
+        end
+        next unless apply(state, data, actor, authority: authority)
+        accepted.concat(indexed ? batch.map { |row| repository.index_of(row) } : batch)
         event_id = repository.event_id(batch.last)
         state[:saving][:event_id] = event_id if data['action'] == 'save_begin'
         if data['action'] == 'result' && state[:options]['variant'] == 'survival' &&
@@ -202,10 +243,8 @@ module GameRoomGames
           history << finished_result_history(event_id, state.fetch(:winners), players)
         end
       end
-      result = Replay.new(board: nil, players: players, current_player: nil, state: state,
-        accepted_events: accepted, history: history, winner: state[:winner], draw: state[:draw])
-      result.round_timing = round_timing
-      result
+      yield accept
+      [state, history, accepted, round_timing]
     end
 
     def action_for(selection, replay, actor, context: nil)
@@ -226,7 +265,9 @@ module GameRoomGames
         data['checkpoint'] = selection['checkpoint'] if action == 'checkpoint'
         data['part'] = selection['part'] if action == 'checkpoint_part'
       end
-      candidate = Marshal.load(Marshal.dump(replay.state))
+      # Text fragments replace top-level fields using immutable chunks; they
+      # never edit a previously accepted fragment or the options in place.
+      candidate = action == 'text_part' ? replay.state.dup : Marshal.load(Marshal.dump(replay.state))
       return [:invalid, nil] unless apply(candidate, data, actor)
       [:ok, ActionPlan.new(events: GameRoomActionPayload.commands(id, data))]
     end
@@ -436,8 +477,8 @@ module GameRoomGames
       state[:options]['variant'] == 'free' && state[:players].length > 1
     end
 
-    def shared_text_required?(state)
-      GameRoomTyping::SharedText.required?(state[:options], state[:players], owner: state[:owner])
+    def shared_text_required?(state, owner: state[:owner])
+      GameRoomTyping::SharedText.required?(state[:options], state[:players], owner: owner, transfer: state[:text_transfer])
     end
 
     def sentence_help?(options)
@@ -452,14 +493,14 @@ module GameRoomGames
       options && options['variant'] != 'memory' && !free_writing?(options)
     end
 
-    def apply(state, data, actor)
+    def apply(state, data, actor, authority: state[:owner])
       return false if state[:phase] == :finished || data['round'] != state[:round]
       return apply_save_action(state, data, actor) if ManiaPisaniaSaving::SAVE_ACTIONS.include?(data['action'])
       return false if state[:saving]
       case data['action']
       when 'start'
         return false unless [:setup, :between].include?(state[:phase]) && same_user?(actor, state[:players].first)
-        return false if shared_text_required?(state) && !state[:shared_text]
+        return false if !state[:shared_text] && shared_text_required?(state, owner: authority)
         return false unless data['seed'].is_a?(Integer) && data['seed'].between?(0, 2**32 - 1)
         scoring_version = data['scoring']
         return false unless scoring_version.nil? || scoring_version == Scoring::ACCURACY_ADJUSTED ||
@@ -470,7 +511,8 @@ module GameRoomGames
         state[:scoring] = scoring_version
         state[:seed], state[:phase], state[:results] = data['seed'], :active, {}
       when 'text_part'
-        return false unless state[:phase] == :setup && shared_text_required?(state) && !state[:shared_text] && same_user?(actor, state[:players].first)
+        return false unless state[:phase] == :setup && !state[:shared_text] && same_user?(actor, state[:players].first)
+        return false unless authority ? shared_text_required?(state, owner: authority) : GameRoomTyping::SharedText.shareable?(state[:options])
         return false unless GameRoomTyping::SharedText.apply(state, data['part'])
       when 'result'
         player = state[:players].find { |name| same_user?(name, actor) }

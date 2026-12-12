@@ -67,7 +67,7 @@
       },
       "paragraphs": [
         {
-          "en": "After the last round, the highest chip balance wins. Equal highest balances draw. The default is ten rounds and 100 starting chips. The match ends early if nobody has chips left."
+          "en": "After the last round, the highest chip balance wins. Players tied for first share the win. If everyone ties, the game ends in a draw. The default is ten rounds and 100 starting chips. The match ends early if nobody has chips left."
         },
         {
           "en": "In the extended game, press D to double your stake and take exactly one card. Press P to split a pair of the same rank into two hands by adding a second stake. Play those hands separately. Neither can be split or doubled again; split aces get one card each. A split hand does not pay the blackjack bonus."

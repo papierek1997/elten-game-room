@@ -147,6 +147,26 @@ check.call('participant wrapper cancels affected private challenge and preserves
   assert(replay.history.any? { |entry| entry.text.include?('Bob') }, 'Historical public text lost its original player')
 end
 
+check.call('a replacement starts the next encounter at replacement time, not the previous roll') do
+  h = Harness.new(kind: 'hit_duck')
+  h.start(seed: 18)
+  %w[Alice Bob].each { |actor| h.accept({'action' => 'race', 'input' => {'kind' => 'roll'}}, actor: actor) }
+  h.replace(1, 'Carol') # cancels the first square question
+  card = h.replay.state[:race][:racers][0][:hand].find { |c| c.type == 'helix' }
+  h.accept({'action' => 'race', 'input' => {'kind' => 'play', 'card' => card.id, 'target' => 0}}, actor: 'Alice')
+  assert_equal('quiz', h.replay.state.dig(:round, :challenge, :kind))
+  h.replace(1, 'Dave')
+  change = h.session['__seat_changes'].last
+  assert_equal(h.now_ms, h.replay.state.dig(:round, :started_at)) # no timestamp in older archives
+  change['game_time'] = 1_015
+  next_round = h.replay.state.fetch(:round)
+  assert_equal('hit_duck', next_round.dig(:challenge, :kind))
+  assert_equal(1_015_000, next_round[:started_at])
+  assert_equal([1_015_000], next_round[:last_seen].values.uniq)
+  change['game_time'] = 999
+  assert_equal(h.now_ms, h.replay.state.dig(:round, :started_at), 'Second precision moved the clock backwards')
+end
+
 check.call('replacing a nonparticipant does not cancel an unrelated two-player challenge') do
   h = Harness.new(count: 3)
   h.open_round(group: false)
@@ -398,7 +418,10 @@ check.call('native human to bot to observer replacement preserves hand/history t
   row = saves.put(game: h.game, table: native.table.merge('owner' => 'Alice'),
     snapshot: repository.snapshot_for(native.session), repository: repository, now: GameRoomClock.now.to_i)
   assert_equal(2, row.fetch('seat_changes').length)
+  times = row.fetch('seat_changes').map { |change| change.fetch('game_time') }
+  assert(times.all? { |time| GameRoomSessionClock.valid_event_time?(time) })
   second, = h.restore_native(saves, row)
+  assert_equal(times, second.session.fetch('__seat_changes').map { |change| change.fetch('game_time') })
   final = second.replay('Alice')
   assert_equal(%w[Alice Watcher], final.players)
   assert_equal(DuckGameAdapterTest.semantic(current.state[:race]), DuckGameAdapterTest.semantic(final.state[:race]))

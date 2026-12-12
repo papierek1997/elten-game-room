@@ -34,8 +34,7 @@ module GameRoomTournaments
       end
       template = FixedTeamSeats.template(input['team_template'], options: settings['game_options'], unit_size: FixedTeamSeats.unit_size(membership))
       budget!(membership, roster, schedule['windows'], settings['rematch']) unless settings['format'] == 'groups_knockout'
-      content = Publication::COLUMNS.to_h { |key| [key, row.fetch(key)] }
-      content_digest = digest(content)
+      content_digest = ScheduleSource.publication_digest(row)
       generation = digest(['tournament-fixed-team-roster-v1', backend, reference, content_digest, roster, membership])
       units = membership['units'].to_h { |unit| [unit['unit_id'], unit['accounts']] }
       groups = nil

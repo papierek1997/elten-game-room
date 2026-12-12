@@ -27,6 +27,13 @@ module GameRoomGames
     def short_description; _("Roll towards 21, stop before going bust and outscore the other players."); end
     def minimum_players; 2; end
     def maximum_players; 8; end
+    def session_history_capacity(options)
+      values = normalize_options(options)
+      # A chip round can involve 8 players making 20 or more decisions
+      # each. In points mode tied rounds do not advance the target.
+      limit = values[chip_game?(values) ? "round_limit" : "score_limit"]
+      32_768 if limit.to_i >= 20
+    end
     def supports_bots?; true; end
     def bot_strategy; @bot_strategy ||= GameRoomBots::HeuristicStrategy.new; end
     def rule_sections; generated_rule_sections; end
@@ -53,6 +60,9 @@ module GameRoomGames
       result = super
       # Omit inactive settings without changing historical point-game options.
       inactive = chip_game?(result) ? %w[score_limit] : %w[scoring starting_chips stake round_limit]
+      if values.is_a?(Hash) && values.fetch("rotate_from_opener", values[:rotate_from_opener]) == true
+        result["rotate_from_opener"] = true
+      end
       if chip_game?(result) && (values.key?("blackjack_betting_version") || values.key?(:blackjack_betting_version))
         version = values.fetch("blackjack_betting_version") { values[:blackjack_betting_version] }
         result["blackjack_betting_version"] = GameRoomOptionValues.integer_value(version)
@@ -65,7 +75,8 @@ module GameRoomGames
     end
 
     def new_game_options(values)
-      result = normalize_options(values)
+      result = super.merge("rotate_from_opener" => true)
+      result.delete("combined_pots") unless chip_game?(result)
       chip_game?(result) ? result.merge("blackjack_betting_version" => 2) : result
     end
 
@@ -181,8 +192,9 @@ module GameRoomGames
     def replay(session, events, repository)
       players = repository.players_for(session)
       options = options_from_json(session["options"])
-      if GameRoomTournamentMarker.present?(session) && !options.key?("blackjack_betting_version")
-        options = new_game_options(options)
+      if GameRoomTournamentMarker.present?(session) && chip_game?(options) && !options.key?("blackjack_betting_version")
+        # Old tournament documents imply auctions, not a new seating rule.
+        options = options.merge("blackjack_betting_version" => 2)
       end
       state = initial_state(players, options)
       enable_round_tournament(state, session)
@@ -305,8 +317,22 @@ module GameRoomGames
       state[:chips] || state[:scores]
     end
 
+    def dice_round_order(state, active, restart: false)
+      # Use the original opener even if they folded before rolling. A
+      # restarted round retains that seat or its first remaining neighbour.
+      if state[:options]["rotate_from_opener"]
+        opener = (state.dig(:auction, :order) || state[:order]).first
+        offset = state[:players].index(opener) + (restart ? 0 : 1)
+        state[:players].rotate(offset) & active
+      elsif state[:chips]
+        active.rotate(state[:round] - 1)
+      else
+        state[:players].rotate(state[:round] - 1) & active
+      end
+    end
+
     def restart_dice_round(state)
-      active = tournament_contenders(state)
+      order = dice_round_order(state, tournament_contenders(state), restart: true)
       phase = :playing
       if state[:chips]
         if auction_rules?(state[:options])
@@ -317,9 +343,6 @@ module GameRoomGames
           state[:pot] = 0
           phase = :betting
         end
-        order = active.rotate((state[:round] - 1) % active.size)
-      else
-        order = state[:players].rotate((state[:round] - 1) % state[:players].size) & active
       end
       state.merge!(phase: phase, order: order, current_player: phase == :awaiting_ante ? state[:players].first : order.first,
         totals: {}, total: 0, last_roll: [])
@@ -390,7 +413,7 @@ module GameRoomGames
         end
         record_tournament_round(state, event_id)
         state[:round] += 1
-        state[:order] = state[:players].rotate((state[:round] - 1) % state[:players].size) & tournament_contenders(state)
+        state[:order] = dice_round_order(state, tournament_contenders(state))
         state[:totals] = {}
         next_index = 0
       end
@@ -430,7 +453,7 @@ module GameRoomGames
         finish_round_match(state, leaders, event_id, history)
       else
         state[:round] += 1
-        state[:order] = active.rotate((state[:round] - 1) % active.size)
+        state[:order] = dice_round_order(state, active)
         if auction_rules?(state[:options])
           state.delete(:auction)
           state.merge!(phase: :awaiting_ante, current_player: state[:players].first, totals: {}, total: 0, last_roll: [])
@@ -441,13 +464,13 @@ module GameRoomGames
     end
 
     def finish_auction_round(state, event_id, history)
-      auction_pots(state).each do |pot|
+      settlement_pots(state).each do |pot|
         valid = pot[:eligible].select { |player| state[:totals].fetch(player) <= 21 }
         best = valid.map { |player| state[:totals][player] }.max
         winners = valid.select { |player| state[:totals][player] == best }
-        refunded = pot[:contributors].one? || winners.empty?
+        refunded = pot[:payments].one? || winners.empty?
         if refunded
-          pot[:contributors].each { |player| state[:chips][player] += pot[:slice] }
+          pot[:payments].each { |player, paid| state[:chips][player] += paid }
           text = _("Unclaimed pot of %{pot} chips returned to its contributors.") % {pot: pot[:amount]}
         else
           share, remainder = pot[:amount].divmod(winners.size)

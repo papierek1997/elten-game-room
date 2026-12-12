@@ -86,6 +86,15 @@ begin
   assert(!DartsAccessApp.darts_rankings_enabled?, 'Another account inherited the access decision')
   observer.call(session.merge('__statistics'=>{'id'=>'darts-access-3'}), replay)
   assert(staged.size == 2, 'An old callback staged an account-switched result')
+  app.send(:check_server_table_access)
+  new_service = DartsAccessApp.darts_rankings_service
+  assert(new_service && !new_service.equal?(service), 'The new account did not receive a separate service')
+  # A room read started for Alice can finish after a fresh grant for Bob.
+  delayed = app.send(:statistics_observer_for, game, viewer:'Alice')
+  delayed&.call(session, replay)
+  assert(new_service.instance_variable_get(:@staged).empty?, 'A delayed room snapshot put Alice’s result on Bob’s account')
+  assert(!new_service.observe(session:session, replay:replay, viewer:'Alice', publish:true),
+    'A fresh ranking service accepted another player’s result')
 ensure
   DartsAccessApp.stop_darts_rankings
   Session.define_singleton_method(:name, previous_name)

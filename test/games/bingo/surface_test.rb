@@ -20,6 +20,10 @@ checks = {forms: 0, checkbox_states: 0, labels: 0}
       GameSurfaces.build(game.surface_spec(waiting, "Alice"))
     end
     replay = game.replay(session, events, repository)
+    if language == "en"
+      progress = game.participant_status(replay, "Bob")
+      raise "Missing disconnect or ticket progress" unless game.participant_status(replay, "Bob", connected:false) == "disconnected; #{progress}"
+    end
     spec = game.surface_spec(replay, "Alice")
     spec.parts.first.surface.cells.flatten.each do |label|
       raise "Ticket label is not UTF-8" unless label.encoding == Encoding::UTF_8

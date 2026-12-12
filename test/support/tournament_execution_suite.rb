@@ -115,6 +115,8 @@ module TournamentExecutionSuite
       evidence = File.join(scratch, 'runs', name)
       FileUtils.mkdir_p(evidence)
       File.write(File.join(evidence, 'source-before.json'), JSON.pretty_generate(snapshot))
+      # Fixed, public scenario names (e.g. binary/pl), not CLI arguments.
+      job = job.merge(variant: job[:args].join('/')) if job[:args]
       job.reject { |key, _| key == :evidence_name }.merge(ruby_args: ['-EUTF-8'], env: {
         'FT2_SOURCE' => root, 'FT1_SCRATCH' => scratch, 'FT2_SCRATCH' => scratch, 'TMPDIR' => scratch, 'ENTRY_EVIDENCE' => evidence
       })

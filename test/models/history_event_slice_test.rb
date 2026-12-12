@@ -2,6 +2,9 @@ require_relative '../../games/base'
 require_relative '../../lib/game_snapshot'
 require_relative '../../games/categories'
 require_relative '../../games/cash_auction'
+require_relative '../../games/mancala'
+require_relative '../../games/uno'
+require_relative '../../games/blackjack'
 require_relative '../support/assertions'
 include GameRoomTest::Assertions
 
@@ -62,4 +65,17 @@ categories = GameRoomGames::Categories.new
 assert_equal(['Open','Ruby'],categories.describe_event({'id'=>1201,'action'=>'end_round'},repository,projection,'Alice'))
 assert_equal([],categories.describe_event({'id'=>1202,'action'=>'answer_nonce'},repository,projection,'Alice'))
 assert(CountedEventHistory.reads < 35,'A private submission or spoken round result walked the entire history')
+deal = [[:deal, nil, 'Deal'], [:dealt_hand, 'Alice', 'Mine'], [:dealt_hand, 'Bob', 'Hidden']].map do |kind, actor, text|
+  CountedEventHistory.new(text: text, event_id: 1201, kind: kind, actor: actor)
+end
+table = Struct.new(:history, :state).new(GameRoomSnapshot::HistoryLog.append(ordered, deal), {players: %w[Alice Bob]})
+costs = {}
+[[GameRoomGames::Mancala, 'sow'], [GameRoomGames::Uno, 'play'], [GameRoomGames::Blackjack, 'deal']].each do |game, action|
+  CountedEventHistory.reads = 0
+  id = action == 'deal' ? 1201 : 1199
+  expected = action == 'deal' ? %w[Deal Mine] : %w[1199:0 1199:1]
+  assert_equal(expected, game.new.describe_event({'id'=>id, 'action'=>action}, repository, table, 'Alice'))
+  costs[game] = CountedEventHistory.reads
+end
+assert(costs.values.all? { |cost| cost < 35 }, "History reads per move: #{costs.inspect}")
 puts 'PASS immutable history lookup, equal IDs, unordered corrections, suffix-only certification, roundtrip, mutable copy'

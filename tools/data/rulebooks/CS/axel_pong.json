@@ -66,7 +66,7 @@
           "cs": "Vyhraješ s nejméně 11 body a náskokem dvou. Za stavu 11:10 se ještě hraje, 12:10 už zápas ukončí. Skóre přečte S."
         },
         {
-          "cs": "Ve hře bez botů lze váhajícího soupeře vyzvat k podání pomocí Ctrl+W. Má pak deset sekund na zahájení výměny, jinak získáš bod. Další výzvu můžeš poslat po patnácti sekundách."
+          "cs": "Ve hře bez botů lze váhajícího soupeře vyzvat k podání pomocí Ctrl+W. Má pak deset sekund na zahájení výměny, jinak získáš bod. Mezi tvými výzvami musí uplynout patnáct sekund. Ve čtyřhře se tento čas počítá pro každého zvlášť."
         }
       ]
     },
@@ -98,7 +98,7 @@
           "cs": "Pořadí se opakuje až do konce výměny. Za partnera hrát nesmíš, ani když jsi k míči blíž."
         },
         {
-          "cs": "První podávající tým se losuje. Po dvou bodech se změní podávající i přijímající. Hra ohlásí, kdo podává na koho; připomene to i T. Klávesa S přečte složení týmů a skóre."
+          "cs": "První podávající tým se losuje. Po dvou bodech se změní podávající i přijímající. Hra ohlásí, kdo podává na koho; připomene to i T. Klávesa S přečte složení týmů a skóre. Na začátku zápasu lze hned podávat. Po zisku bodu se přestávka 2,7 sekundy počítá od plánovaného ohlášení skóre. Oznámení podávajícího a přijímajícího ji neprodlužuje."
         },
         {
           "cs": "Pálky partnerů mají odlišné zvuky pohybu. První hráč každého týmu má navíc hlubší zvuk podání a úderu než druhý."

@@ -111,6 +111,11 @@ module BilliardsAimAudioTest
       assert(program.pool.sounds.last.plays == 1 && program.pool.sounds.last.spatial_position.nil?, 'HRTF silenced a short aiming cue')
     end
     assert_equal([], warnings, 'Aiming attempted to initialize HRTF')
+    pocket_tone = program.pool.sounds.last
+    directional.update(kind: :pocket)
+    repeated = program.pool.sounds.last
+    assert(!repeated.equal?(pocket_tone) && pocket_tone.closed?, 'Aiming reused a playing sound')
+    assert(repeated.stream.equal?(pocket_tone.stream) && repeated.stream.frozen?, 'The same tone was synthesized twice')
     directional.stop
     Sound.instance_variable_set(:@spatial_error, false)
     warnings.clear

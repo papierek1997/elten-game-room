@@ -22,8 +22,8 @@ module GameSurfaces
     def initialize(spec, state: {})
       @spec = spec
       @sort = state.fetch("sort", 0).to_i
-      @order = state.fetch("order", []).select { |id| spec.rack.include?(id) }
-      @order.concat(spec.rack - @order)
+      @order = spec.rack.dup
+      sort_order if @sort > 0
       @draft = state["epoch"] == spec.epoch ? state.fetch("draft", []).map(&:dup) : []
       @control = WordBoardGrid.new(15, 15, row_origin: :top, coordinate_first: true,
         header: _("Word board"), x: state.fetch("x",7), y: state.fetch("y",7), quiet: true)
@@ -46,10 +46,10 @@ module GameSurfaces
     def reusable_for?(spec); spec.is_a?(WordBoardSpec); end
     def update_spec(spec)
       @draft.clear if spec.epoch != @spec.epoch || !spec.editable
-      @order.select! { |tile| spec.rack.include?(tile) }
-      @order.concat(spec.rack - @order)
       @spec = spec
-      sort_order if @draft.empty? && @sort > 0
+      # A tile can return from an exchange at a different rack position.
+      @order = spec.rack.dup
+      sort_order if @sort > 0
       refresh
       self
     end

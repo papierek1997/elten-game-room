@@ -17,7 +17,7 @@ module GameRoomTournaments
       envelope = vault.reveal(session_id: session_id, round_id: LocalPrivateChoices.input_round(receipt['id']),
         user: actor, commitment: receipt['selection_ref'])
       unless envelope && envelope.payload.is_a?(Hash) &&
-          [%w[selection], %w[calls selection]].include?(envelope.payload.keys.sort) && vault.verify(envelope)
+          [%w[selection], %w[calls selection], %w[calls randomness selection]].include?(envelope.payload.keys.sort) && vault.verify(envelope)
         raise Publication::Invalid, :sandbox_corrupt
       end
       if envelope.payload.key?('calls')
@@ -25,7 +25,15 @@ module GameRoomTournaments
         raise Publication::Invalid, :sandbox_corrupt unless calls.is_a?(Array) && calls.size <= 64
         vault = PrivateActionTrace.new(vault, calls: calls)
       end
-      {selection: envelope.payload['selection'], vault: vault}
+      input = {selection: envelope.payload['selection'], vault: vault}
+      if envelope.payload.key?('randomness')
+        rolls = envelope.payload['randomness']
+        unless receipt['randomness'] == [] && rolls.is_a?(Array) && rolls.size.between?(1, 64)
+          raise Publication::Invalid, :sandbox_corrupt
+        end
+        input[:randomness] = rolls
+      end
+      input
     rescue HiddenSubmissions::StorageError => error
       raise Publication::Invalid.new(:sandbox_corrupt), cause: error
     end

@@ -61,12 +61,13 @@ yahtzee_spec = GameSurfaces::RollAndScoreSpec.new(
   roll_number: 1
 )
 yahtzee_surface = GameSurfaces::RollAndScoreSurface.new(yahtzee_spec)
-assert(yahtzee_surface.fields.first.options == ["Roll the dice"],
-  "the Yahtzee surface still exposes dice as separate interface items")
+assert(yahtzee_surface.fields.first.options == ["Record the score"],
+  "Yahtzee must show the one action Enter will perform when no dice are selected")
 assert(yahtzee_surface.handle_command("select_die", "value" => 1),
   "the Yahtzee surface did not select a die by value")
 assert(yahtzee_surface.state["selected_ids"] == ["d0"],
   "the wrong first matching Yahtzee die was selected")
+assert(yahtzee_surface.fields.first.options == ["Roll the dice"], "Enter should now reroll selected dice")
 assert($spoken_messages.last == "You keep 1 3 4 5 and reroll 1.", "the Yahtzee selection summary is incorrect")
 assert(yahtzee_surface.handle_command("select_die", "value" => 1),
   "the Yahtzee surface did not select the next matching die")

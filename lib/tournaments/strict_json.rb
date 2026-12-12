@@ -42,6 +42,13 @@ module GameRoomTournaments
       plain(decode(source, max_nesting))
     end
 
+    # Settings and schedule arrive as a single record. Check the runtime
+    # once for that record, never cache the result between reads or threads.
+    def parse_many(sources, max_nesting:)
+      verify!
+      sources.map { |source| plain(decode(source, max_nesting)) }
+    end
+
     # Strażnik jest tylko dla parsera; wynik musi pozostawać zwykłym JSON-em.
     def plain(value)
       case value

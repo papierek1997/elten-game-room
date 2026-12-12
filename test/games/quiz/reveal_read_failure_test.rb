@@ -78,6 +78,43 @@ Dir.mktmpdir('quiz-reveal-read-') do |dir|
   end
 end
 
+# The new owner must reveal as Bob, but finish the question on behalf of
+# the first seat. Losing access to his own private file must not block both.
+Dir.mktmpdir('quiz-reveal-successor-') do |dir|
+  $quiz_regression_now = 1000
+  fixture = QuizReviewFixture.new(%w[Alice Bob])
+  storage = QuizUnreadableAnswers.new(HiddenSubmissionFiles.new(dir))
+  vault = HiddenSubmissions::Vault.new(storage)
+  fixture.contexts.fetch('Bob').hidden_submissions = vault
+  h = fixture.h
+  h.users.each { |user| h.write(user, fixture.plan(user).events) }
+  2.times { fixture.auto('Alice') } # Close answers, then reveal before handing over the table.
+  view = h.view('Alice')
+  view.transfer_ownership(view.participants.find { |participant| participant.user == 'Bob' })
+  runner = runner_for(h, 'Bob')
+  runner.instance_variable_get(:@context_template).hidden_submissions = vault
+  runner.instance_variable_set(:@clock, GameRoomSessionClock.new(
+    sample: -> { $quiz_regression_now }, elapsed: -> { $quiz_regression_now }, wall: -> { $quiz_regression_now }))
+  begin
+    storage.unreadable = true
+    step(h, runner, 'Bob', count: 2)
+    assert(h.replay('Alice').state[:phase] == :revealing, 'Successor did not inherit the reveal')
+    assert(runner.instance_variable_get(:@owner) == 'Bob', 'Runner did not observe the handoff')
+    fixture.advance(1014)
+    step(h, runner, 'Bob')
+    assert(h.replay('Alice').state[:reveals].keys == ['Alice'], 'Lost the previous owner reveal')
+    fixture.advance(1015)
+    sleep 1.05
+    step(h, runner, 'Bob', count: 3)
+    scored = h.replay('Bob').state
+    assert(scored[:phase] == :starting, 'Successor unable to finish after private storage failure')
+    assert(scored[:scores] == {'Alice' => 1, 'Bob' => 0}, 'Successor changed the verified answer')
+    h.assert_converged('successor finished after timeout')
+  ensure
+    runner.close
+  end
+end
+
 Dir.mktmpdir('quiz-reveal-read-recovery-') do |dir|
   $quiz_regression_now = 1000
   fixture = QuizReviewFixture.new(%w[Alice Bob])

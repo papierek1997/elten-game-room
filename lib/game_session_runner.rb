@@ -86,6 +86,7 @@ class GameRoomSessionRunner
     @completion_observer = completion_observer
     @tournament_presence = tournament_presence
     @context_template = context
+    @context_identity = GameRoomSessionContracts::SessionIdentity.from_row(@session)
     @clock = GameRoomSessionClock.new
     @coordinator = GameRoomBots::Coordinator.new
     @planning_game = game.build_session_game
@@ -102,7 +103,7 @@ class GameRoomSessionRunner
       session_id: repository.session_id(session))
     @dirty = true
     @errors = Queue.new
-    @action_errors = Queue.new
+    @pending_action_error = nil
   end
 
   def start
@@ -146,7 +147,7 @@ class GameRoomSessionRunner
       captured = GameRoomSessionContracts::ViewRevision.new(session: session, replay: replay, repository: @repository)
       @view_revision = captured
     end
-    value = {session_id: @repository.session_id(session), revision: captured.revision,
+    value = {identity: captured.identity, revision: captured.revision,
       busy: busy, local_data: copy(context.local_data), surface: nil}
     identity = @game.automatic_surface_identity(replay)
     if identity && surface&.respond_to?(:submission_action)
@@ -286,10 +287,15 @@ class GameRoomSessionRunner
   end
 
   def take_action_error(session, replay)
-    key, status = @action_errors.pop(true)
-    status if key == [@repository.session_id(session), revision(replay), session['__control_epoch']]
-  rescue ThreadError
-    nil
+    # A previous form can still tick when a newer view has already failed.
+    # Consume only the matching failure, never a concurrent replacement.
+    pending = @pending_action_error
+    return unless pending && pending.first == [@repository.session_id(session), revision(replay), session['__control_epoch']]
+    @state_lock.synchronize do
+      return unless pending.equal?(@pending_action_error)
+      @pending_action_error = nil
+      pending.last
+    end
   end
 
   # Public for deterministic lifecycle/clock regression tests. Production has
@@ -321,10 +327,9 @@ class GameRoomSessionRunner
       return if closed? || @session["__frozen"] || @session["__aborted"] || @session["__control_ready"] == false
       update_table_status
       return if @replay.finished? || @sync.recovery_pending?
-      view = @state_lock.synchronize { @view }
+      view = current_view
       covered = covered?
-      return unless covered && !@game.paced_event_presentation? || (view && view[:session_id] == @repository.session_id(@session) &&
-        view[:revision] == revision(@replay) && !view[:busy])
+      return unless covered && !@game.paced_event_presentation? || (view && view[:revision] == poll_revision && !view[:busy])
       return if round_pause_active?
       bot_work = prepare_bot unless perform_automatic(view)
     end
@@ -408,6 +413,7 @@ class GameRoomSessionRunner
     @sync.synchronize do
       @automatic_option_key = nil
       @cached_bot_delay_revision = nil
+      @poll_events = @poll_revision = nil
       room = @room_snapshot_provider.call
       unless room
         @snapshot = @replay = nil
@@ -457,15 +463,28 @@ class GameRoomSessionRunner
     @errors.clear unless @sync.recovery_pending? || @history_refusal
   end
 
-  def context(automatic: false)
+  # A rematch or a replacement can reuse both the revision and the rally
+  # number. Never apply the last UI draft/point to a different controller.
+  # Pending native writes have their own receipt and are not cleared here.
+  def current_view
     view = @state_lock.synchronize { @view }
+    view if view && view[:identity] == GameRoomSessionContracts::SessionIdentity.from_row(@session)
+  end
+
+  def context(automatic: false)
+    view = current_view
+    local = if view
+      view[:local_data]
+    elsif @context_identity == GameRoomSessionContracts::SessionIdentity.from_row(@session)
+      @context_template.local_data
+    end
     GameRoomGames::ActionContext.new(
       session_id: @repository.session_id(@session), table_id: @table_id,
       hidden_submissions: @context_template.hidden_submissions,
       random_source: @context_template.random_source,
       server_random: @session['__server_random'] == GameRoomServerRandom::VERSION,
       options: automatic ? poll_options : @game.options_from_json(@session['options']), table_owner: @owner,
-      local_data: view ? view[:local_data] : @context_template.local_data,
+      local_data: local,
       now: @clock.public_send(@game.precise_action_clock? ? :now_f : :now, @session)
     )
   end
@@ -487,11 +506,35 @@ class GameRoomSessionRunner
     @automatic_options.restore
   end
 
+  # Only the idle polling loop reads this worker-owned projection. A refresh
+  # can reconstruct it twice, but no polling runs until both are complete.
+  # Incoming UI moves and completed plans still validate the current log.
+  def poll_revision
+    events = @replay.accepted_events
+    return @poll_revision if @poll_revision && @poll_events.equal?(events)
+    @cached_bot_delay_revision = nil
+    # Many reducers select original entries into an ordinary array. Reuse
+    # the sealed source only when every row is literally the same. Never
+    # trust an equal length/last ID, nor freeze a producer's mutable input.
+    source = @snapshot.events
+    if events.instance_of?(Array) && source.is_a?(GameRoomSnapshot::EventLog) && source.owned?
+      sealed = source.sealed_selection(events)
+      events = @replay.accepted_events = sealed if sealed
+    end
+    return revision(@replay) unless events.is_a?(GameRoomSnapshot::Log) && events.owned?
+    @poll_events = events
+    @poll_revision = revision(@replay)
+  end
+
   def perform_automatic(view)
     ctx = nil
-    key = [@repository.session_id(@session), revision(@replay), @session['__control_epoch']]
+    key = [@repository.session_id(@session), poll_revision, @session['__control_epoch']]
     now = Process.clock_gettime(Process::CLOCK_MONOTONIC)
     retrying = @automatic_retry_key == key
+    if @automatic_retry_key && !retrying
+      @automatic_retry_key = @last_action_error = nil
+      @state_lock.synchronize { @pending_action_error = nil }
+    end
     return false if retrying && now < @automatic_retry_at
     if GameRoomParticipants.same?(@viewer, @owner)
       controlled_actors.each do |seat|
@@ -503,7 +546,7 @@ class GameRoomSessionRunner
     # The last UI-owned answer snapshot can be submitted at its real deadline
     # without ever reading an EditBox in this thread. The identity above keeps
     # that draft in its own round; action_for validates the current phase.
-    if !controlled_actors.include?(@viewer) && view && view[:session_id] == @repository.session_id(@session) && view[:surface] &&
+    if !controlled_actors.include?(@viewer) && view && view[:surface] &&
         view[:surface_identity] && view[:surface_identity] == @game.automatic_surface_identity(@replay)
       local = @game.automatic_surface_action(@replay, @viewer, surface: view[:surface], context: ctx ||= context(automatic: true))
       return execute_automatic(local, @viewer, key, now) if local
@@ -535,14 +578,14 @@ class GameRoomSessionRunner
     end
     status = commit(selection, actor, controller: controller).first
     if status == :ok
-      @automatic_retry_key = nil
+      @automatic_retry_key = @last_action_error = nil
+      @state_lock.synchronize { @pending_action_error = nil } if @pending_action_error
       true
     else
       @automatic_retry_key, @automatic_retry_at = key, now + 1.0
       unless @last_action_error == [key, status]
         @last_action_error = [key, status]
-        @action_errors.clear
-        @action_errors << [key, status]
+        @state_lock.synchronize { @pending_action_error = @last_action_error }
         Log.warning("ELTEN Game Room automatic action was rejected: #{@game.id}, #{status}") if defined?(Log) && status != :local_storage_unavailable
       end
       false
@@ -553,17 +596,17 @@ class GameRoomSessionRunner
     return nil unless GameRoomParticipants.same?(@owner, @viewer)
     actor = @coordinator.pending_bot(@game, @replay, controlled_actors: controlled_actors)
     return nil unless actor
-    retry_key = [@repository.session_id(@session), revision(@replay), @session['__control_epoch'], actor]
+    retry_key = [@repository.session_id(@session), poll_revision, @session['__control_epoch'], actor]
     return nil if @empty_bot_retry_key == retry_key &&
       Process.clock_gettime(Process::CLOCK_MONOTONIC) < @empty_bot_retry_at
     ctx = context
-    rev = @repository.events_revision(@snapshot.events)
+    rev = @snapshot.events.equal?(@poll_events) ? @poll_revision.to_legacy : @repository.events_revision(@snapshot.events)
     @turn.schedule_decision(session_id: @repository.session_id(@session), actor: actor,
       revision: bot_wait_revision(rev), delay: @game.bot_move_delay(@replay, actor, context: ctx))
     lease = @turn.acquire(session_id: @repository.session_id(@session), actor: actor, revision: rev)
     return nil unless lease
     {lease: lease, actor: actor, context: ctx, session: copy(@session), replay: copy(@replay),
-      revision: revision(@replay), players: @repository.players_for(@session), controlled_actors: controlled_actors,
+      revision: poll_revision, players: @repository.players_for(@session), controlled_actors: controlled_actors,
       empty_retry_key: retry_key}
   rescue Exception
     @turn.cancel(lease) if lease
@@ -623,11 +666,13 @@ class GameRoomSessionRunner
     end
   end
 
-  def commit(selection, actor, controller: false, lease: nil, write_guard: nil)
+  def commit(selection, actor, controller: false, lease: nil, write_guard: nil, membership: false)
     return [:closed, nil] if closed?
     raise @history_refusal.last if @history_refusal
     action_context = context
-    return [:round_pause, nil] if round_pause_active?(action_context.now)
+    # A roster change is not an advance to the next round. Waiting here can
+    # lose the only membership wake-up and start with an absent judge.
+    return [:round_pause, nil] if !membership && round_pause_active?(action_context.now)
     @action_context_observer&.call(action_context)
     status, plan = @game.action_for(selection, @replay, actor, context: action_context)
     return [status, nil] unless status == :ok
@@ -648,7 +693,7 @@ class GameRoomSessionRunner
         **(write_guard ? {write_guard: write_guard} : {}))
       return [:stale_view, nil] if write_guard && !inserted
       raise GameRoomNetworkErrors::UncertainWrite, "Game action was not confirmed" unless inserted && !inserted.empty?
-      @turn.submitted(lease, event_ids: inserted.map { |event| @repository.event_id(event) }) if lease
+      @turn.submitted(lease, event_ids: inserted.map { |event| @repository.event_id(event) }, rows: inserted) if lease
       @dirty = true
       [:ok, inserted]
     rescue Exception => error
@@ -657,7 +702,7 @@ class GameRoomSessionRunner
       if GameRoomNetworkErrors.history_full?(error)
         remember_history_refusal(error)
       elsif GameRoomNetworkErrors.expected?(error) || GameRoomNetworkErrors.cancelled?(error)
-        @sync.request_recovery!(delay: GameRoomSync::ERROR_BACKOFF)
+        @sync.failed!(error)
         @execution_group&.defer(recovery_delay)
       end
       raise
@@ -795,7 +840,7 @@ class GameRoomSessionRunner
       fresh = @game.membership_action(replay, members: current_room[:members], table_owner: @viewer)
       fresh && fresh.to_h == selection.to_h
     end
-    status, = commit(selection, @replay.players.first, controller: true, write_guard: guard)
+    status, = commit(selection, @replay.players.first, controller: true, write_guard: guard, membership: true)
     status == :ok
   end
 

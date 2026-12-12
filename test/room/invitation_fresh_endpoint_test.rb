@@ -61,7 +61,7 @@ private_view = broker.endpoint("Alice").sessions.find { |view| view.id == privat
 private_view.define_singleton_method(:invite) do |user, metadata:|
   result = super(user, metadata: metadata)
   @core.invitations[user.downcase] = Time.now.to_i + 120
-  result["expires_at"] = @core.invitations[user.downcase]
+  result["invitation"]["expires_at"] = @core.invitations[user.downcase]
   result
 end
 assert(alice.send(:deliver_table_invitation, private_room, "Carol", continuation: true).created?, "private invitation was not sent")
@@ -95,7 +95,11 @@ pending.invitation["expires_at"] = Time.now.to_i - 1
 assert(dave.send(:accept_pending_invitation, pending) == nil && dave.alerts.last == "This invitation has expired.", "expired invitation was not distinguished")
 assert(gateway.rows["Dave"].first.revoked, "expired invitation was not cleaned up")
 $game_room_test_user = "Alice"
-private_view.define_singleton_method(:invite) { |user, metadata:| super(user, metadata: metadata).reject { |key, _value| key == "expires_at" } }
+private_view.define_singleton_method(:invite) do |user, metadata:|
+  result = super(user, metadata: metadata)
+  result["invitation"].delete("expires_at")
+  result
+end
 assert(alice.run_network_task("invite") { alice.send(:deliver_table_invitation, private_room, "Eve") } == nil, "missing server expiry was silently invented")
 assert(alice.errors.last.is_a?(GameRoomNetworkErrors::UnsupportedInvitation), "unsupported API response escaped the network boundary")
 assert(GameRoomNetworkErrors.expected?(alice.errors.last) && !GameRoomNetworkErrors.transient?(alice.errors.last), "capability mismatch is not a handled non-transient failure")

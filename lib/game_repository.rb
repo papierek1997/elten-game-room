@@ -9,6 +9,7 @@ require_relative "table_control"
 require_relative "tournament_marker"
 
 class GameRepository
+  class RestoreConflict < StandardError; end
   GameSnapshot = GameRoomSessionContracts::GameSnapshot
 
   MAX_EVENTS_PER_ACTION = GameRoomEventProtocol::MAX_EVENTS
@@ -29,7 +30,7 @@ class GameRepository
     lookup = lambda do |retained|
       @bot_turn_mutex.synchronize do
         @bot_turn_controllers.delete_if do |id, controller|
-          id != table_id.to_i && !retained[id] && controller.retire_if_idle
+          id != table_id.to_i && !retained[id] && controller.retire_if_idle(detached: true)
         end
         @bot_turn_controllers[table_id.to_i] ||= GameRoomBots::TurnController.new
       end
@@ -48,7 +49,12 @@ class GameRepository
     @start_session_mutex ||= Mutex.new
     @start_session_mutex.synchronize do
       existing = session_for_table(table, force: true)
-      next existing if existing != nil
+      if existing
+        # A concurrent ordinary start, even with identical players, is not
+        # evidence that this archive and its private state were restored.
+        raise RestoreConflict unless restore[:archive_id] && existing["__archive_id"] == restore[:archive_id]
+        next existing
+      end
       @transport.start_game(table: table, game: game, players: players, options: restore.fetch(:team_options, options), actor: Session.name,
         restore: restore, requested_session_id: restore[:requested_session_id])
     end
@@ -121,7 +127,7 @@ class GameRepository
   # is open. For replacements it checks again against the ordered prefix
   # preceding the as-yet unauthenticated control record. A racing old-seat
   # commitment must not be silently inherited by a different participant.
-  def control_change_guard(table:, game:, session:, player: nil, replacement: nil)
+  def control_change_guard(table:, game:, session:, player: nil, replacement: nil, transfer_to: nil)
     expected_id = session_id(session)
     expected_epoch = session && session['__control_epoch']
     lambda do |before_sequence = nil|
@@ -151,6 +157,8 @@ class GameRepository
       replay = game.replay(snapshot.session, events, self)
       error = if player
         game.participant_replacement_error(replay, player: player, replacement: replacement)
+      elsif transfer_to
+        game.master_transfer_error(replay, recipient: transfer_to)
       else
         game.controller_change_error(replay)
       end

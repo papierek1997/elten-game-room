@@ -119,7 +119,7 @@ module GameRoomGames
     end
 
     def participant_status(replay, participant, connected: true)
-      return _("eliminated") if replay.state[:eliminated][unit_for(replay.state, participant)]
+      return super { _("eliminated") } if replay.state[:eliminated][unit_for(replay.state, participant)]
       super
     end
 

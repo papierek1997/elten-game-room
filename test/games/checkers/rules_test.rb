@@ -135,6 +135,33 @@ assert(
   mandatory_message == "Capturing is mandatory. Choose a piece on 21.",
   "Checkers did not identify mandatory capturing or the selectable piece"
 )
+# A shorter capture is illegal; with the additional king tiebreaker,
+# only the king may start one of the two maximum-length sequences.
+priority_board = Array.new(8) { Array.new(8) }
+priority_board[0][0] = "0k"
+priority_board[0][4] = priority_board[6][2] = "0m"
+[[1,1],[3,3],[5,1],[3,5]].each { |x,y| priority_board[y][x] = "1m" }
+[false, true].each do |prefer_king|
+  priority = capture_replay.dup
+  priority.board = priority_board
+  rules = GameRoomGames::Checkers::CLASSIC_RULES
+  rules |= GameRoomGames::Checkers::KING_PRIORITY if prefer_king
+  priority.state = capture_state.merge(board: priority_board, rules: rules)
+  valid = checkers.available_board_moves(priority, "Alice").map(&:from).uniq
+  assert(valid.sort == (prefer_king ? [[0,0]] : [[0,0],[2,6]]), "Unexpected priority fixture: #{valid}")
+  ui = checkers.surface_spec(priority, "Alice")
+  %w[numeric algebraic].each do |notation|
+    labels = ui.coordinate_label_sets.fetch(notation)
+    name = ->((x,y)) { labels[y][x] }
+    expected = valid.map(&name).sort
+    message = ui.origin_error.call([4,0], name.call([4,0]), ui.pieces[0][4], name)
+    assert(message.include?("longest capture") && message.split("Choose: ").last.chomp(".").split(", ").sort == expected,
+      "Capture advice includes an unavailable piece: #{message}")
+    next unless prefer_king
+    king_tip = ui.origin_error.call([2,6], name.call([2,6]), ui.pieces[6][2], name)
+    assert(king_tip.include?("king has priority") && king_tip.end_with?("#{name.call([0,0])}."), king_tip)
+  end
+end
 sequence_board = Array.new(8) { Array.new(8) }
 sequence_board[2][0] = "0m"
 sequence_board[3][1] = "1m"

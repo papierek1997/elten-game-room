@@ -43,13 +43,15 @@ module GameRoomTournaments
 
     def catalog
       begin
-        rows = @backend.accepted_records(catalog: true)
+        lookups = {}
+        rows = @backend.accepted_records(catalog: true) { |ids| lookups = ids }
       rescue LocalFixedTeamPlanBackend::CatalogReadError, LocalExecutionPlanBackend::CatalogReadError => failure
         return catalog_failure(failure.cause)
       end
       own = rows.select { |r| r['evidence']['source']['roster'].any? { |person| person['account'] == @actor } ||
         r['preview']['source']['candidate']['publication_ref']['author'] == @actor }
-      catalog_progress(rows, own)
+      ids = own.map { |record| record['preview']['intent_id'] }
+      catalog_progress(rows, own).merge(acceptances: lookups.slice(*ids).freeze).freeze
     end
 
     # Plan storage classifies data failures separately from identity callbacks.
@@ -76,13 +78,16 @@ module GameRoomTournaments
 
     private :catalog_progress, :catalog_failure
 
-    def tournament_catalog(publication_ref:)
-      rows = @backend.accepted_records(catalog: true).select do |record|
+    def tournament_records(publication_ref:, &capture)
+      @backend.accepted_records(catalog: true, &capture).select do |record|
         source = record['preview']['source']['candidate']['publication_ref']
         source['author'].downcase == publication_ref.fetch('author').downcase &&
           source['publication_key'] == publication_ref.fetch('publication_key')
       end
-      rows.map do |record|
+    end
+
+    def tournament_catalog(publication_ref:, &capture)
+      tournament_records(publication_ref: publication_ref, &capture).map do |record|
         match = record['evidence']['plan']['matches'].first
         execution = execution_class.new(**@options, expires_at: nil)
         execution.select_for_reconcile(intent_id: record['preview']['intent_id'], match_id: match['match_id'],
@@ -105,8 +110,8 @@ module GameRoomTournaments
 
     # One bounded transition, using the same reviewed lineage and durable ports
     # as the advanced form. No background loop and no participant impersonation.
-    def tournament_branch_catalog(publication_ref:, root_intents:)
-      rows = tournament_catalog(publication_ref: publication_ref)
+    def tournament_branch_catalog(publication_ref:, root_intents:, &capture)
+      rows = tournament_catalog(publication_ref: publication_ref, &capture)
       children = {}
       rows.each do |item|
         preview = item['record']['preview']
@@ -128,7 +133,8 @@ module GameRoomTournaments
     end
 
     def advance_tournament(publication_ref:, root_intents:)
-      rows = tournament_branch_catalog(publication_ref: publication_ref, root_intents: root_intents)
+      lookups = {}
+      rows = tournament_branch_catalog(publication_ref: publication_ref, root_intents: root_intents) { |ids| lookups = ids }
       parents = rows.to_h { |item| [item['record'].dig('preview', 'source', 'knockout_parent_intent'), true] }
       leaves = rows.reject { |item| parents.key?(item['record']['preview']['intent_id']) }
       outcomes = leaves.filter_map do |item|
@@ -138,7 +144,8 @@ module GameRoomTournaments
         next unless candidate['publication_ref']['author'].downcase == @actor
         match = record['evidence']['plan']['matches'].first
         execution = execution_class.new(**@options, expires_at: nil)
-        execution.select_for_reconcile(intent_id: record['preview']['intent_id'], match_id: match['match_id'],
+        intent = record['preview']['intent_id']
+        execution.select_for_reconcile(intent_id: lookups.fetch(intent, intent), match_id: match['match_id'],
           leg: match['leg'], window_id: match['windows'].first['id'])
         prior = execution.knockout_execution_readback
         if prior[:state] == :confirmed
@@ -156,6 +163,11 @@ module GameRoomTournaments
           plan_dispatch_ensure_configured(intent_id: accepted[:record]['preview']['intent_id'], max_tables: 3)
         end
         accepted
+      rescue Publication::Invalid => error
+        # A stale authorization blocks the transition, not the read-only
+        # standings or the organizer's chance to review the plan again.
+        raise unless error.code == :source_changed
+        {state: :blocked, reason: error.code}.freeze
       end
       {state: :observed, transitions: outcomes}.freeze
     end

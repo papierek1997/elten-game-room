@@ -23,6 +23,12 @@ module GameRoomGames
       def choose(replay:, **arguments)
         empty = replay.board.flatten.count(nil)
         finite = !replay.state[:options]['allow_passing']
+        # A voluntary pass is legal for people, but a bot must not keep
+        # choosing the same losing position instead of finishing the game.
+        if !finite && arguments.fetch(:actions).size > 1 &&
+            arguments.fetch(:game).bot_pass_stalls?(replay, arguments.fetch(:actor))
+          arguments[:actions] = arguments[:actions].reject { |move| move["action"] == "pass" }
+        end
         search = if finite && empty.between?(9,10) && arguments.fetch(:actions).size<=3
           @narrow_tail
         else
@@ -184,6 +190,14 @@ module GameRoomGames
     def bot_search_key(replay, actor)
       board = replay.board.flatten.map { |cell| cell == nil ? "-" : cell }.join
       "#{player_index(replay.players, actor)}:#{player_index(replay.players, replay.current_player)}:#{rules_key(replay.state[:options])}:#{board}"
+    end
+
+    def bot_pass_stalls?(replay, actor)
+      events = replay.accepted_events
+      return true if events && events.size >= 2 && events.last(2).all? { |event| event["action"] == "pass" }
+
+      other = other_player(replay.players, actor)
+      available_fields(replay.board, player_index(replay.players, other), replay.state[:options]).empty?
     end
 
     # Like the Checkers search adapter, this skips event/history accumulation

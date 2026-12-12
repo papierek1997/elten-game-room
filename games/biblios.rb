@@ -15,6 +15,8 @@ module GameRoomGames
   using GameRoomLocalization::Translations
   class Biblios < CardGame
     include AccountCardReplay
+    include RecordedRules
+    RECORDED_RULES = %w[seat_penalty].freeze
     def player_spatial_audio?; true; end
     CATEGORIES = %w[p m f h s].freeze
     CARD_HAND_ORDER = CardHandOrder.new(default_sort: 'none', sort_modes: %w[none], suits: CATEGORIES, ranks: %w[1 2 3 4])
@@ -306,6 +308,9 @@ module GameRoomGames
         announcement_shortcut(key: "p", label: _("read the public space"), message: public_text(state))
       ]
       if state[:phase] == :auction && same_user?(state[:current_player], viewer)
+        amounts = legal_bids(state, viewer)
+        return shortcuts if amounts.empty?
+
         shortcuts << number_input_shortcut(
           key: "r",
           label: _("bid an amount"),
@@ -313,7 +318,7 @@ module GameRoomGames
           action_kind: "command",
           action_name: "bid",
           value_key: "amount",
-          allowed_values: legal_bids(state, viewer),
+          allowed_values: amounts,
           default_value: state[:high] + 1,
           invalid_message: _("The bid must be higher than the current one and within your reach.")
         )
@@ -819,6 +824,8 @@ module GameRoomGames
     def random_index(state, event_id, size, salt)
       return 0 if size <= 1
 
+      # A replacement or a bot's new table ID must not redraw the card.
+      salt = state[:players].index(salt) if state[:options]["seat_penalty"]
       Digest::SHA256.hexdigest("#{state[:seed]}:#{event_id}:#{salt}").to_i(16) % size
     end
 

@@ -72,8 +72,10 @@ particular replay. Typoholism uses this during Survival to let its timed
 music play on its own. Duck Racing suspends the background from the
 preparation of a Simon, Audio Ball or Axel Pong challenge until it ends.
 Existing per-game music retains its own controls.
-If a selected track is disabled, its context is silent rather than playing the
-other background. No timer or polling was added for switching.
+The lobby and table tracks never replace each other. When the custom table
+track is disabled or unset, an enabled downloaded game track can still play.
+An enabled custom path that fails to open does not trigger this fallback.
+No timer or polling was added for switching.
 
 Checks: `test/ui/background_music_test.rb`, binary option/form regressions and
 an MCP live trial of native looping audio, MIDI, volume and both transitions.

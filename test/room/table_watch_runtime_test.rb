@@ -75,7 +75,7 @@ receiver.games = nil
 loads = 0
 repository = Object.new
 repository.define_singleton_method(:load) { |_user| loads += 1; ["uno"] }
-EltenGameRoom.define_singleton_method(:table_watch_repository) { repository }
+EltenGameRoom.define_singleton_method(:table_watch_repository) { |_login| repository }
 EltenGameRoom.table_watch_start
 loader = EltenGameRoom.instance_variable_get(:@table_watch_loader)
 assert(loader && wait_background_work(loader), "finite startup load did not finish")

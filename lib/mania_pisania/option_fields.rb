@@ -11,14 +11,17 @@ module GameRoomTyping
 
     def initialize(program, options)
       @library = TextLibrary.new(program)
-      item = TextSelection.resolve(options, @library) if %w[local pasted].include?(options['text'])
+      selected = TextSelection.resolve(options, @library) if %w[local pasted].include?(options['text'])
+      id = selected && selected.fetch('id')
+      item = @library.fetch(id) if id
       @title = EditBox.new(_('Title of the pasted text'), text: item ? item['title'] : '', quiet: true)
       @text = EditBox.new(_('Paste text for typing practice'), type: EditBox::Flags::MultiLine,
         text: item ? item['text'] : '', quiet: true)
-      current_id = item['id'] if item && options['text'] == 'local'
+      @original = [id, @title.text.dup, @text.text.dup] if id&.start_with?('local:')
+      current_id = id if options['text'] == 'local'
       @entries = @library.entries(include_id: current_id, progress: false)
       @local = ListBox.new(@entries.map { |entry| GameRoomContent.utf8(entry['title']) },
-        header: _('Local text'), index: @entries.index { |entry| entry['id'] == item&.[]('id') }.to_i, quiet: true)
+        header: _('Local text'), index: @entries.index { |entry| entry['id'] == id }.to_i, quiet: true)
       @manage = Button.new(_('Local texts and progress'))
       @manage.on(:press) do
         previous = @entries[@local.index.to_i]&.[]('id')
@@ -41,7 +44,11 @@ module GameRoomTyping
     def prepare(options)
       return options unless options['variant'] == 'free' && %w[local pasted].include?(options['text'])
       id = if options['text'] == 'pasted'
-        @library.import_text(@text.text, title: @title.text, update_title: true)
+        if @original && @title.text == @original[1] && @text.text == @original[2] && @library.fetch(@original.first)
+          @original.first
+        else
+          @library.import_text(@text.text, title: @title.text, update_title: true)
+        end
       else
         @entries.fetch(@local.index.to_i).fetch('id')
       end

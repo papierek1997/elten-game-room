@@ -45,17 +45,17 @@ end
 
 preferences = GameRoomDarts::Preferences
 assert(preferences.normalize(nil) == {'locator_sound'=>'round', 'public_rankings'=>false,
-  'unlocked_difficulty'=>'hard', 'unlocked_account'=>'',
+  'unlocked_difficulty'=>'hard', 'unlocked_account'=>'', 'sharing_account'=>'',
   'private_records_in_history'=>false, 'mouse_input'=>true}, 'missing Darts preferences changed the default')
 assert(preferences.normalize('locator_sound'=>'clear', 'public_rankings'=>true) ==
   {'locator_sound'=>'clear', 'public_rankings'=>true, 'unlocked_difficulty'=>'hard',
-    'unlocked_account'=>'', 'private_records_in_history'=>false,
+    'unlocked_account'=>'', 'sharing_account'=>'', 'private_records_in_history'=>false,
     'mouse_input'=>true},
   'valid Darts preferences were rejected')
 [nil, 3, 'warm', '../bright', 'BRIGHT'].each do |value|
   assert(preferences.normalize('locator_sound'=>value, 'public_rankings'=>'true') ==
     {'locator_sound'=>'round', 'public_rankings'=>false, 'unlocked_difficulty'=>'hard',
-      'unlocked_account'=>'', 'private_records_in_history'=>false,
+      'unlocked_account'=>'', 'sharing_account'=>'', 'private_records_in_history'=>false,
       'mouse_input'=>true},
     'invalid Darts preference escaped normalization')
 end

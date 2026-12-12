@@ -69,6 +69,14 @@ module GameRoomTournaments
       unless request['players'].all? { |person| ready(document, intent, person['account'], now)['state'] == 'ready' }
         raise CoordinationContract::Blocked, :participants_unavailable
       end
+      return unless configured['consent_before_table']
+      # Availability may have been withdrawn and renewed after the dispatcher
+      # observed consent. Recheck under the same lock as open and reserve.
+      proposal = document.dig('dispatch', 'proposals', intent, LocalMatchProposals.key(request))
+      unless proposal && proposal['window_id'] == request['window']['id'] && proposal['accepted'].sort == accounts.sort
+        raise CoordinationContract::Blocked, :proposal_changed
+      end
+      LocalMatchProposals.validate_current!(document, intent, proposal, now)
     end
   end
 end

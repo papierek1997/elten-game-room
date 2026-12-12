@@ -142,7 +142,7 @@ module GameRoomTyping
     def translation(word, table:, positions: false)
       path = table_path(table)
       source = word.to_s
-      raise ArgumentError, _('The word is too long for braille translation.') unless source.each_char.count.between?(1, 4096)
+      raise BrailleUnavailable, _('The word is too long for braille translation.') unless source.length.between?(1, 4096)
 
       encoding = @char_size == 2 ? Encoding::UTF_16LE : Encoding::UTF_32LE
       input = source.encode(encoding)

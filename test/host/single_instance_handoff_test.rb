@@ -150,7 +150,7 @@ GameRoomSingleInstance.instance_variable_set(:@lock, HandoffLock.new(original_lo
 end)
 begin
   incoming.notification_action(:open_invitation, 9)
-  assert(old_lease[:requests].empty? && new_lease[:requests] == [[:notification_action, [:open_invitation, 9]]],
+  assert(old_lease[:requests].empty? && new_lease[:requests] == [[:notification_action, [:open_invitation, 9], GameRoomLogin.session_key]],
     'Changed owner received the wrong request queue')
   successor.dispatch_game_room_entry
   assert(successor.calls == [[:open_invitation, 9]] && incoming.calls.empty?, 'Successor did not dispatch exactly once')

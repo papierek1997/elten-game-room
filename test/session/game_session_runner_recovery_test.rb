@@ -1,5 +1,44 @@
 require_relative "../support/session_runner"
 
+# A direct rejection of a human move need not generate a second endpoint
+# callback. The background runner must still honour the server's deadline.
+[nil, 95].each do |advertised|
+  h = NativeRoomHarness.new(game: GameRoomGames::TicTacToe.new, users: %w[Alice Bob])
+  h.start
+  runner = runner_for(h)
+  sync = runner.instance_variable_get(:@sync)
+  tick = 0.0
+  sync.instance_variable_set(:@clock, -> { tick })
+  peer = h.view('Alice')
+  failure = EltenLink::Error.new('rate_limits.exceeded')
+  failure.define_singleton_method(:retry_after) { advertised } if advertised
+  peer.fail_next_push = failure
+  begin
+    submit(h, runner)
+    raise 'Rate-limited manual move reported success'
+  rescue EltenLink::Error => error
+    raise unless error.equal?(failure)
+  end
+  delay = advertised || GameRoomSync::RATE_LIMIT_BACKOFF
+  original = peer.instance_variable_get(:@push_attempts).last
+  requests = peer.calls[:push]
+  [5, delay - 1].each do |at|
+    tick = at
+    step(h, runner)
+    assert(peer.calls[:push] == requests, "Rate-limited move retried at #{at} instead of #{delay} seconds")
+  end
+  assert(sync.next_reconcile_at == delay, 'Worker lost the server deadline')
+  tick = delay
+  step(h, runner, count: 3)
+  # A separate room_state updates the lobby after the first move.
+  following = peer.instance_variable_get(:@push_attempts).drop(requests)
+  actions = following.select { |_id, packet| packet['kind'] == 'game_action' }
+  assert(actions == [original] && following.all? { |_, packet| %w[game_action room_state].include?(packet['kind']) },
+    'Retry did not reuse the original operation exactly once')
+  h.assert_converged('rate limited human move', expected_count: 1)
+  runner.close
+end
+
 [:before, :after].each do |failure|
   h = NativeRoomHarness.new(game: GameRoomGames::TicTacToe.new, users: %w[Alice Bob])
   h.start

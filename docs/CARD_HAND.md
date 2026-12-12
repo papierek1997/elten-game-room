@@ -5,7 +5,7 @@ dice, action lists and other lists retain their own navigation.
 
 ## Behavior
 
-- Left/Right jumps immediately to the first displayed card of the next/previous
+- Left/Right jumps immediately to the first displayed card of the previous/next
   suit or colour, cycling through present groups in the game's declared order,
   independently of the current sort, direction or first occurrence. It reads
   the group name and card once. Up/Down retains native whole-list navigation:

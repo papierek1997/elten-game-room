@@ -40,6 +40,16 @@ assert_equal([],notices)
 assert_equal(1,h.as('Bob') { guest.activity_records(h.table).count { |row| row['kind']=='voice_started' } })
 
 # An invited guest joins the existing Conference, never creates a new one.
+unrelated = LocalConferenceDevice.new
+unrelated.channel = Struct.new(:id, :name).new(246, 'Other conference, same ID')
+refused = voice_program([])
+questions = []
+refused.define_singleton_method(:confirm) { |text| questions << text; false }
+h.as('Bob') { GameRoomTableVoiceScreen.new(program:refused,transport:guest,table:h.table,conference:unrelated).run }
+assert_equal(1, questions.size, 'Reused channel number suppressed the confirmation')
+assert_equal([], unrelated.joined, 'The join ignored refusal')
+assert_equal(0, unrelated.leaves, 'A refused switch left the unrelated channel')
+
 other=LocalConferenceDevice.new
 h.as('Bob') { GameRoomTableVoiceScreen.new(program:program,transport:guest,table:h.table,conference:other).run }
 assert_equal([],other.created)

@@ -8,7 +8,7 @@ row=TournamentPublicUI.publication(11).merge('__insertion_user'=>'Alice','__inse
   'schema_version'=>2,'registration_opens_at'=>950,'registration_closes_at'=>0,
   'schedule_json'=>JSON.generate({'starts_at'=>0,'deadline_at'=>0,'windows'=>[]}))
 ref={'author'=>'alice','publication_key'=>row['publication_key']}
-state={'publication'=>row,'members'=>[{'account'=>'alice'}],'people'=>['alice'],'senders'=>%w[alice bob],
+state={'publication'=>row,'members'=>[{'account'=>'alice'}],'people'=>['alice'],'senders'=>['alice'],
   'usernames'=>{'alice'=>'Alice'},'pairs'=>[],'pair_requests'=>[],
   'invitations'=>[{'account'=>'bob','username'=>'BoB','status'=>'pending'}]}
 workspace=Object.new
@@ -27,6 +27,26 @@ assert_equal([],coordinator.take_observed_references,'Observation was delivered 
 20.times { coordinator.tick }
 assert_equal(1,reads,'Idle coordination polled notice state')
 coordinator.close
+
+# Only the organizer has made a registration entry. The invited player
+# must still invalidate the invitation, even if the tournament already started.
+invited=T::ServerCoordination.new(workspace:workspace,user:-> {'BoB'},clock:-> {1000},
+  worker:TournamentNoticeTestWorker.new,wake:->(*) {raise 'Invitee broadcast a wake'})
+state['publication']=row.merge('schedule_json'=>JSON.generate({'starts_at'=>990,'deadline_at'=>0,'windows'=>[]}))
+state['needs_pair_completion']=true
+invited.changed(ref,sender:'Alice')
+2.times { invited.tick }
+assert_equal([ref],invited.take_observed_references,'First-time invitee did not refresh a pending notice')
+assert_equal(nil,invited.last_error)
+assert_equal(nil,invited.view_revision(ref),'An invitation alone exposed a participant view')
+assert_raises(T::ProposalNotice::Stale){invited.coordinate(ref,sender:'BoB')}
+assert_raises(T::ProposalNotice::Stale){invited.coordinate(ref,broadcast:true)}
+state['invitations'].first['resolved']=true
+assert_raises(T::ProposalNotice::Stale){invited.coordinate(ref,sender:'Alice')}
+invited.close
+state['invitations'].first.delete('resolved')
+state['publication']=row
+state.delete('needs_pair_completion')
 
 # Exercise the application composition, not only the coordinator's queue.
 app=Class.new { extend T::ServerCoordinationRuntime }

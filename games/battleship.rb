@@ -782,17 +782,12 @@ module GameRoomGames
 
     def open_fleet(state, actor, context)
       return [:invalid, nil] if state[:phase] != :revealing
-      return [:invalid, nil] if context == nil || context.hidden_submissions == nil
-
-      envelope = context.hidden_submissions.reveal(
-        session_id: context.session_id, round_id: ROUND_ID, user: actor,
-        commitment: state[:commitments][player_key(state, actor)]
-      )
-      return [:invalid, nil] if envelope == nil || !context.hidden_submissions.verify(envelope)
+      envelope = confirmed_fleet_envelope(state, actor, context)
+      return [:invalid, nil] unless envelope
 
       [:ok, ActionPlan.new(events: [
         EventCommand.new(action: "open", value: envelope.nonce),
-        EventCommand.new(action: "fleet", value: encode_fleet(envelope.payload.fetch("ships", [])))
+        EventCommand.new(action: "fleet", value: encode_fleet(envelope.payload.fetch("ships")))
       ])]
     rescue HiddenSubmissions::StorageError
       [:local_storage_unavailable, nil]
@@ -811,17 +806,22 @@ module GameRoomGames
     end
 
     def sealed_fleet(state, actor, context)
+      confirmed_fleet_envelope(state, actor, context)&.payload&.fetch("ships")
+    end
+
+    def confirmed_fleet_envelope(state, actor, context)
       return nil if context == nil || context.hidden_submissions == nil
+      commitment = state[:commitments][player_key(state, actor)]
+      return nil unless commitment
 
       envelope = context.hidden_submissions.reveal(
         session_id: context.session_id, round_id: ROUND_ID, user: actor,
-        commitment: state[:commitments][player_key(state, actor)]
+        commitment: commitment
       )
-      return nil unless envelope && envelope.commitment == state[:commitments][player_key(state, actor)] &&
+      return nil unless envelope && envelope.commitment == commitment &&
         context.hidden_submissions.verify(envelope) && envelope.payload.is_a?(Hash)
 
-      ships = envelope.payload["ships"]
-      ships if legal_fleet?(state, ships)
+      envelope if legal_fleet?(state, envelope.payload["ships"])
     end
 
 

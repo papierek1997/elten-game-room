@@ -9,6 +9,8 @@ module GameRoomTournaments
   # Additional real games decide sporting order without adding points to the
   # original group table. Every snapshot is carried by its reviewed lineage.
   module GroupTiebreak
+    MATCH_LIMIT = 256
+    HISTORY_FIELDS = %w[id winners scores score_order places forfeits resolution].freeze
     module_function
     def snapshot(summary:, candidate:, record: nil)
       copy_snapshot({'policy' => candidate['group_advancement'], 'groups' => summary.fetch('groups'),
@@ -60,17 +62,45 @@ module GameRoomTournaments
       raise Publication::Invalid, :invalid_phase_results if pending.empty?
       qualification = {'snapshot' => snapshot, 'tasks' => pending, 'attempt' => attempt}
       generation = Digest::SHA256.hexdigest(JSON.generate(['group-tiebreak-v1', qualification]))
-      matches = pending.flat_map do |task|
-        LeaguePlan.build(participants: task['units'], players_per_match: 2, pairing: 'all_combinations', rematch: false)
-          .map { |match| {'id' => '', 'participants' => match['players']} }
-      end
-      raise Publication::Invalid, :plan_too_large if matches.size > 256
+      matches = pending.flat_map { |task| pairings(task['units']) }
+      matches = wildcard_part(matches, pending, snapshot, attempt)
       matches.each_with_index { |match,index| match['id'] = "#{generation}:#{index+1}" }
       seeds = pending.flat_map { |task| task['units'] }.uniq.sort
       Publication::Data.freeze_tree(Publication::Data.copy({'generation' => generation, 'round' => attempt,
         'seeds' => seeds, 'players_per_match' => 2, 'byes' => [], 'matches' => matches,
         'dispatch_allowed' => false, 'qualification' => qualification}, max_bytes: 1_048_576, max_nodes: 65_536, max_depth: 16))
     end
+    def pairings(units)
+      LeaguePlan.build(participants: units, players_per_match: 2, pairing: 'all_combinations', rematch: false)
+        .map { |match| {'id' => '', 'participants' => match['players']} }
+    end
+    private_class_method :pairings
+
+    # A tie between third-place finishers in 24 to 31 compact groups
+    # can require 276..465 games. Split only this previously unplayable
+    # league, never the sporting tie. Both halves keep the same contenders.
+    def wildcard_part(matches, pending, snapshot, attempt)
+      if matches.size <= MATCH_LIMIT
+        raise Publication::Invalid, :invalid_phase_results if snapshot.key?('wildcard_history')
+        return matches
+      end
+      unless pending.one? && pending.first['group'].nil? && matches.size <= MATCH_LIMIT * 2
+        raise Publication::Invalid, :plan_too_large
+      end
+      later = snapshot.key?('wildcard_history')
+      if later
+        original = snapshot.reject { |key, _| key == 'wildcard_history' }
+        first = build(snapshot: original, attempt: attempt - 1)
+        history = unpack(snapshot['wildcard_history'], first['matches'])
+        Standings.validated_results(units: first['seeds'], results: history)
+        unless history.map { |r| r['id'] } == first['matches'].map { |m| m['id'] }
+          raise Publication::Invalid, :invalid_phase_results
+        end
+      end
+      matches.each_with_index.filter_map { |match, i| match if i.odd? == later }
+    end
+    private_class_method :wildcard_part
+
     def from_metadata(metadata)
       proof = metadata.fetch('qualification')
       CoordinationRequest.fields!(proof, %w[snapshot tasks attempt])
@@ -79,15 +109,48 @@ module GameRoomTournaments
         plan.slice('round','seeds','players_per_match','generation') == metadata.slice('round','seeds','players_per_match','generation')
       plan
     end
+    # Keep the original result IDs. Recover the players from the verified
+    # schedule instead of repeating both names in hundreds of rows.
+    def unpack(history, fixtures)
+      unless history.is_a?(Array) && history.size == fixtures.size && history.size.between?(1, MATCH_LIMIT)
+        raise Publication::Invalid, :invalid_phase_results
+      end
+      history.each_with_index.map do |values, index|
+        unless values.is_a?(Array) && values.size == HISTORY_FIELDS.size
+          raise Publication::Invalid, :invalid_phase_results
+        end
+        HISTORY_FIELDS.zip(values).to_h.compact.merge('participants' => fixtures[index]['participants'])
+      end
+    end
+    private_class_method :unpack
+
+    def standings(units, results, history = nil)
+      if history
+        first = pairings(units.sort).each_slice(2).map(&:first)
+        results = unpack(history, first) + results
+      end
+      StandingsRanking.calculate(units: units, results: results,
+        points: Standings::MATCH_POINTS, criteria: StandingsRanking::CRITERIA,
+        max_results: history ? 2 * MATCH_LIMIT : MATCH_LIMIT)
+    end
     def progress(plan:, results:)
       snapshot = copy_snapshot(plan['qualification']['snapshot'])
       index = plan['matches'].to_h { |m| [m['id'], m['participants']] }
       Standings.calculate(units: plan['seeds'], results: results)
       raise Publication::Invalid, :invalid_phase_results unless results.all? { |r| index[r['id']] == r['participants'] }
       return {'state' => 'awaiting_results', 'snapshot' => snapshot} unless results.size == index.size
-      plan['qualification']['tasks'].each do |task|
+      tasks = plan['qualification']['tasks']
+      history = snapshot.delete('wildcard_history')
+      if !history && tasks.one? && !tasks.first['group'] && index.size < plan['seeds'].size * (plan['seeds'].size - 1) / 2
+        by_id = results.to_h { |row| [row['id'], row] }
+        # Match order and object key order must agree with the stored phase.
+        snapshot['wildcard_history'] = copy_snapshot(index.keys.map { |id| by_id.fetch(id).values_at(*HISTORY_FIELDS) })
+        snapshot = snapshot.sort.to_h
+        return {'state' => 'seeding_tie_requires_resolution', 'snapshot' => snapshot}
+      end
+      tasks.each do |task|
         own = results.select { |r| (r['participants'] - task['units']).empty? }
-        ranked = StandingsRanking.calculate(units: task['units'], results: own, points: Standings::MATCH_POINTS, criteria: StandingsRanking::CRITERIA)
+        ranked = standings(task['units'], own, history)
         order = ranked.to_h { |row| [row['unit'], row['place']] }
         if task['group']
           group = snapshot['groups'].find { |g| g['id'] == task['group'] }
@@ -101,6 +164,7 @@ module GameRoomTournaments
           wildcards = snapshot['wildcard_order']
           base = wildcards.fetch(task['units'].first, 1)
           wildcards.merge!(order.transform_values { |place| base + place - 1 })
+          snapshot['wildcard_order'] = wildcards.sort.to_h
         end
       end
       view = projection(snapshot)

@@ -13,7 +13,7 @@
       "title": {"cs": "Hod šipkou"},
       "paragraphs": [
         {"cs": "Mezerníkem zahájíte míření. Zaměřovač se objeví na náhodném místě dále od středu a hned začne ujíždět. První sekundu jej můžete opravovat, ale ještě nelze hodit. Krátký signál oznámí, že je hod odemčený."},
-        {"cs": "Zaměřovač upravujte šipkami a po signálu znovu stiskněte mezerník. Po zvuku vypuštění uslyšíte zásah terče a samostatný tón, jehož výška vyjadřuje získané body. Další šipka čeká na nové stisknutí mezerníku, takže míření nezačne během hlášení předchozího výsledku."}
+        {"cs": "Zaměřovač upravujte šipkami a po signálu znovu stiskněte mezerník. Po zvuku vypuštění uslyšíte zásah terče a samostatný tón, jehož výška vyjadřuje získané body. Další šipkou začnete mířit stisknutím mezerníku. Chcete-li si nejdřív poslechnout celý výsledek, počkejte na konec hlášení."}
       ]
     },
     {

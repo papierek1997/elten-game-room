@@ -125,7 +125,7 @@ module GameRoomParticipantReplay
       following = change.fetch('players')
       seats = previous.each_index.select { |seat| !GameRoomParticipants.same?(previous[seat], following[seat]) }
       previous = following
-      {'id' => change.fetch('id'), 'seats' => seats}
+      change.slice('id', 'game_time').merge('seats' => seats)
     end
   end
 

@@ -184,8 +184,7 @@ module GameRoomGames
           text = level == 2 ? _('%{player}: double riichi') : _('%{player}: riichi')
           text % {player: participant_name(players.fetch(seat))}
         end
-        sticks = round.riichi_outcome ? round.riichi_outcome.sticks : round.riichi_state.sticks
-        lines << _('Deposits on the table: %{count}.') % {count: sticks}
+        lines << _('Deposits on the table: %{count}.') % {count: round.riichi_sticks}
         parts << mahjong_table_part('riichi_status', mahjong_table_info('mahjong-riichi-status', _('Riichi declarations'), lines.join("\n")))
       end
       parts

@@ -40,11 +40,11 @@ class GameRoomEventPresenter
 
   def prepare_presentation_session(session, background: false)
     id = (session["__id"] || session["id"]).to_i
-    return true if @presentation_session_id == id
     # Native IDs are random, not an ordering clock. A suspended foreground
     # replay may still refer to a match already replaced by the background UI.
     @retired_presentation_sessions ||= {}
     return false if @retired_presentation_sessions[id]
+    return true if @presentation_session_id == id
     if @presentation_session_id
       @retired_presentation_sessions[@presentation_session_id] = true
       @event_presentation&.close
@@ -60,6 +60,16 @@ class GameRoomEventPresenter
     @required_decision_key = @decision_replay = @decision_boundary = nil
     @decision_pending = false
     true
+  end
+
+  # Never finish a queued decision (or a speech tail) for an aborted game.
+  # Retain the cursor so a subsequent rematch can start normally in background.
+  def cancel_presentation(session = nil)
+    return if session && !prepare_presentation_session(session, background: true)
+    @retired_presentation_sessions[@presentation_session_id] = true if @presentation_session_id
+    @event_presentation&.close
+    @event_presentation = @decision_replay = @decision_boundary = nil
+    @decision_pending = false
   end
 
   # UI and worker can read the same native log at different instants. Compare
@@ -243,6 +253,7 @@ class GameRoomEventPresenter
     end
     output, runtime = GameRoomSoundOutput.current(program), program.class.app_runtime
     tail = EltenAPI::Speech::SpeechCommands::CustomCommand.new do
+      next if @retired_presentation_sessions&.key?(session)
       next unless output && @presentation_session_id == session && GameRoomSoundOutput.current(program).equal?(output)
       Programs.with_runtime(runtime) { GameRoomSounds.play(program, asset) }
     end
@@ -324,7 +335,15 @@ class GameRoomEventPresenter
     end
   end
 
-  def announce_due_timers(replay, now:)
+  # A suspended form ticks before consuming its wake-up. Its timer must not
+  # claim a key already belonging to the next question or the next game.
+  def announce_due_timers(replay, now:, session: nil)
+    if session && @presentation_session_id
+      return if session['__aborted'] || @retired_presentation_sessions[@presentation_session_id]
+      return if (session['__id'] || session['id']).to_i != @presentation_session_id
+      return if session['__presentation_control_sequence'].to_i < @source_control_sequence.to_i
+      return if @last_seen_event_id.to_i > 0 && source_event_id(replay.accepted_events) < @last_seen_event_id
+    end
     @game.call.timer_announcements(replay, @viewer.call, now: now).to_a.each do |announcement|
       key, message, sound = announcement.to_a
       next if key.to_s.empty? || (message.to_s.empty? && sound.to_s.empty?) || @spoken_timer_announcements[key.to_s]

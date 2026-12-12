@@ -26,9 +26,13 @@ module GameRoomDuckRacing
       !type.effects.all? { |effect| [:move, :random_move].include?(effect.first) } || type.effects.empty?
     end
 
-    def self.available_card?(state, type)
-      return true unless type.id == 'super_challenge' && state[:pairs]
-      state[:pairs].opposing_sides?(state[:racers].filter_map { |seat, racer| seat if racer[:frozen_turns].zero? })
+    def self.available_card?(state, type, replaying: false)
+      return true unless type.id == 'super_challenge'
+      # Older solo games could consume the card with no eligible rival.
+      # Only the reducer of recorded actions may reproduce that no-op.
+      return true if replaying && !state[:pairs]
+      eligible = state[:racers].filter_map { |seat, racer| seat if racer[:frozen_turns].zero? }
+      state[:pairs] ? state[:pairs].opposing_sides?(eligible) : eligible.size >= 2
     end
 
     def self.start(player_count:, laps:, seed:, enabled_challenges:, pairs: nil)
@@ -70,7 +74,7 @@ module GameRoomDuckRacing
       @state = state
     end
 
-    def apply(seat:, revision:, action:)
+    def apply(seat:, revision:, action:, replaying: false)
       return false unless @state[:phase] == :turn && seat.is_a?(Integer) && seat == @state[:turn] &&
         revision.is_a?(Integer) && revision == @state[:revision] && action.is_a?(Hash)
 
@@ -83,7 +87,7 @@ module GameRoomDuckRacing
         card = racer[:hand].find { |copy| copy.id == action[:card] }
         return false unless card
         type = Cards::BY_ID.fetch(card.type)
-        return false unless Race.available_card?(@state, type)
+        return false unless Race.available_card?(@state, type, replaying: replaying)
         return false if racer[:feathers] < type.cost
         target = card_target(type, seat, action[:target])
         return false unless target

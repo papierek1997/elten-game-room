@@ -35,4 +35,24 @@ Dir.mktmpdir('pg-recording-ui-') do |directory|
     raise 'Preview did not open the recording' if scenario==:preview && viewed.empty?
   end
 end
-puts 'PASS recording import UI: preview/failure never delete; persistent import asks once and honours Yes/No'
+Dir.mktmpdir('pg-recording-open-') do |dir|
+  rec=GameRoomRecordings
+  lib=rec::Library.new(RecordingTest::Program.new(dir),account:'Bob',current_account:-> {'Bob'})
+  file=lib.save_document(RecordingTest.document)
+  program=Object.new
+  program.define_singleton_method(:recording_library) {lib}
+  ui=rec::UI.new(program)
+  choices=[[:open,0],[:back,0]]
+  ui.define_singleton_method(:select){|*a,**| choices.shift }
+  ui.define_singleton_method(:task){|*a,&op| op.call }
+  presentations=[]
+  ui.define_singleton_method(:play){|v| presentations << v }
+  calls=0
+  trace=TracePoint.new(:call){|e| calls+=1 if e.self==rec::Document && e.method_id==:parse }
+  trace.enable { ui.library }
+  raise 'Playback skipped or repeated full validation' unless calls==1 && presentations.one? && presentations.first.is_a?(rec::Prepared)
+  calls=0
+  trace.enable { lib.rename(file,'New') }
+  raise 'Rename skipped or repeated full validation' unless calls==1
+end
+puts 'PASS recording UI: one validated load, preview/failure never delete; persistent import asks once and honours Yes/No'

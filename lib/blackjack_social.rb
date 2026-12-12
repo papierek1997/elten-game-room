@@ -22,10 +22,10 @@ module GameRoomGames
 
     def social_settle(state,event_id,history,uncontested: false)
       returns = Hash.new(0)
-      auction_pots(state).each do |pot|
+      settlement_pots(state).each do |pot|
         eligible = uncontested ? pot[:eligible] : pot[:eligible].select { |p| hand_total(state[:hands].fetch(p).first[:cards]) <= 21 }
         if eligible.empty?
-          pot[:contributors].each { |p| returns[p] += pot[:slice] }
+          pot[:payments].each { |p, paid| returns[p] += paid }
           next
         end
         best = eligible.map { |p| hand_total(state[:hands][p].first[:cards]) }.max unless uncontested

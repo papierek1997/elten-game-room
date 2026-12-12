@@ -103,6 +103,8 @@ module GameSurfaces
         switch_mode(:categories, speak: true)
       elsif !@selected_ids.empty?
         emit_roll(@selected_ids)
+      elsif @spec.score_unavailable
+        speak(@spec.score_unavailable)
       elsif @spec.score_grid || !@categories.empty?
         switch_mode(:categories, speak: true)
       end
@@ -138,7 +140,8 @@ module GameSurfaces
       else
         @selected_ids.delete(die.id.to_s)
       end
-      @control.options = labels if @spec.score_grid
+      updated = labels
+      @control.options = updated if @control.options != updated
       speak(dice_status_text)
       true
     end
@@ -159,13 +162,15 @@ module GameSurfaces
     def labels
       return @categories.map { |category| category.label.to_s } if @mode == :categories
 
-      return [_('Record the score')] if @spec.score_grid && @dice.none? { |die| die.value.nil? } && @selected_ids.empty?
+      if !@dice.empty? && @dice.none? { |die| die.value.nil? } && @selected_ids.empty?
+        return [@spec.score_unavailable || @spec.score_prompt || _('Record the score')]
+      end
 
       [_('Roll the dice')]
     end
 
     def current_header
-      @mode == :categories ? _("Choose a scoring category") : @spec.header.to_s
+      @mode == :categories ? (@spec.score_prompt || _("Choose a scoring category")) : @spec.header.to_s
     end
 
     def bounded_index(index)

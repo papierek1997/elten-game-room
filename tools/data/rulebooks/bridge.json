@@ -293,8 +293,8 @@
           "pl": "- 2 kara, 2 kiery lub 2 piki: sześć kart koloru i 6–10 punktów."
         },
         {
-          "en": "A raise of your suit shows support. Raising to two is weak; raising to three invites game. Bots do not double.",
-          "pl": "Podniesienie twojego koloru oznacza, że bot ma w nim wsparcie. Podniesienie na poziom 2 jest słabe, a na 3 zachęca do końcówki. Boty nie kontrują."
+          "en": "A raise shows support for your suit. Raising to two is weak. A jump to three invites game, but after an opponent's bid three may be the lowest possible raise. A bot can double 7NT if it can defeat the contract on the opening lead.",
+          "pl": "Podnosząc twój kolor, bot pokazuje, że ma w nim wsparcie. Podniesienie do dwóch oznacza słabą rękę, a przeskok do trzech zaprasza do końcówki. Po odzywce przeciwnika trzy może być jednak najniższym możliwym podniesieniem. Bot może skontrować 7 bez atu, jeśli ma pewną lewę na wiście."
         }
       ]
     },

@@ -6,10 +6,7 @@ module GameRoomTournaments
       dispatcher.configure(intent_id: intent_id, max_tables: max_tables,consent_before_table:true)
     end
     def plan_dispatch_ensure_configured(intent_id:, max_tables:)
-      dispatcher.snapshot(intent_id: intent_id)
-    rescue CoordinationContract::Blocked => error
-      raise unless error.code == :dispatch_not_configured
-      dispatcher.configure(intent_id: intent_id, max_tables: max_tables,consent_before_table:true)
+      dispatcher.configure(intent_id: intent_id, max_tables: max_tables, consent_before_table: true, only_if_missing: true)
     end
     def perform(action:, selectors:, **options)
       if @dispatch_intent && @dispatch_intent != selectors[:intent_id]

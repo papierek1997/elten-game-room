@@ -36,11 +36,29 @@ require_relative '../../../lib/game_simulation'
 
   # Keep both accepted histories distinct, while feeding the same legal public
   # plays through a full trick and into the next one. No immutable log rewrite.
-  6.times do
+  first_trick = false
+  6.times do |step|
     replays = histories.map { |events| game.replay(environment.session, events, environment.repository) }
     replays.zip(histories).each { |replay, events| assert(replay.accepted_events == events, "#{variant}: replay rejected an opening history") }
     assert(replays[0].state == replays[1].state, "#{variant}: compound opening changed the model")
     viewer = replays.first.current_player
+    if step.zero?
+      event = histories.last.last
+      full = game.describe_event(event, environment.repository, replays.last, viewer)
+      game.trick_speech_preferences = -> { {'compact_trick_speech' => true} }
+      short = game.describe_event_for_display(event, environment.repository, replays.last, viewer)
+      assert(Array(short).include?(game.send(:trick_card_name, card)), "#{variant}: missing short opening card")
+      assert(game.describe_event(event, environment.repository, replays.last, viewer) == full, 'Changed public history')
+    end
+    if !first_trick && replays.last.history.any? { |entry| entry.kind == :trick }
+      [false, true].each do |enabled|
+        game.trick_speech_preferences = -> { {'compact_trick_speech' => enabled} }
+        messages = replays.map { |view| game.shortcut_feature_data(:last_trick, view, viewer).fetch(:message) }
+        assert(messages.first == messages.last && messages.last.start_with?(game.send(:trick_card_name, card)),
+          "#{variant}: Ctrl+L missed the contract card")
+      end
+      first_trick = true
+    end
     break unless replays.first.state[:phase] == :playing
     randoms = Array.new(2) { GameRoomRandom::SeededSource.new(13) }
     planners = replays.each_with_index.map { |replay, index| TysiacPlanning::Planner.new(game, replay, viewer, randoms[index]) }
@@ -59,5 +77,6 @@ require_relative '../../../lib/game_simulation'
       move.events.each { |command| events << { 'id' => events.size + 1, 'actor' => viewer, 'action' => command.action, 'value' => command.value } }
     end
   end
+  assert(first_trick, "#{variant}: never reached the first trick")
 end
 puts 'PASS Thousand compact opening: actual action plans, four variants, public memory, void inference, sampled worlds, choices and subsequent RNG'

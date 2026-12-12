@@ -44,13 +44,16 @@ module PokerBenchmark
     game = GameRoomGames::Poker.new
     players = count.times.map { |index| "Seat#{index}" }
     repository = GameRoomSimulation::Repository.new(players)
-    session = {'options'=>JSON.generate(game.normalize_options(options))}
+    session = {'options'=>JSON.generate(game.new_game_options(options))}
     events = []
     replay = game.replay(session, events, repository)
     deal_random = GameRoomRandom::SeededSource.new(seed)
     context = GameRoomGames::ActionContext.new(random_source:deal_random, now:1_800_000_000)
     replay = append(game, replay, session, repository, events, players.first,
       game.automatic_action(replay, players.first, context:context), context)
+    unless replay.state[:current_bet] == 2 * options.fetch('small_blind')
+      raise 'Opening wager does not match the benchmark big blind'
+    end
     signature = [replay.state[:hands], replay.state[:deck], replay.state[:dealer_index]]
     signature = Digest::SHA256.hexdigest(Marshal.dump(signature))
     policies = players.each_with_index.to_h { |actor,index| [actor, (index == seat ? candidate : rival).new] }
@@ -81,7 +84,7 @@ module PokerBenchmark
       count = index % 3 == 2 ? 3 : 2
       blind = [10, 50, 200][index % 3]
       options = {'variant'=>index % 8 == 7 ? 'draw' : 'holdem', 'deck'=>'full',
-        'starting_chips'=>1000, 'small_blind'=>blind / 2, 'big_blind'=>blind,
+        'starting_chips'=>1000, 'small_blind'=>blind / 2, 'draw_uses_blinds'=>true,
         'blind_interval'=>'never', 'betting'=>index.even? ? 'no_limit' : 'pot_limit'}
       count.times do |seat|
         before = hand(seed + index, seat, old, old, options, count)
@@ -97,7 +100,7 @@ module PokerBenchmark
     groups = rows.group_by { |row| row[:board] }.values.map { |group| group.sum { |row| row[:gain_bb] } / group.size }
     mean = groups.sum / groups.size
     variance = groups.size > 1 ? groups.sum { |value| (value - mean)**2 } / (groups.size - 1) : 0
-    {seed:seed, boards:boards, comparisons:rows.length, completed_hands:rows.length * 2,
+    {seed:seed, boards:boards, draw_uses_blinds:true, comparisons:rows.length, completed_hands:rows.length * 2,
       mean_gain_bb:mean, board_cluster_se:Math.sqrt(variance / groups.size),
       old_net:rows.sum { |row| row[:old] }, new_net:rows.sum { |row| row[:new] },
       timing:timings.transform_values { |values| sorted = values.sort; {decisions:values.length,

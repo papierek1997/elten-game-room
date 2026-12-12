@@ -20,17 +20,25 @@ module GameRoomTyping
     MAX_SEQUENCE = (1 << 63) - 1
     module_function
 
-    def required?(options, players, owner: nil)
+    def required?(options, players, owner: nil, transfer: nil)
+      # After a handoff, the only player can also become the host. A
+      # partially transmitted source must still be finished before start.
+      return true if transfer && shareable?(options)
       others = owner && players.to_a.any? { |player| !player.to_s.casecmp?(owner.to_s) }
-      options && (players.to_a.length > 1 || others) && options['variant'] == 'free' && %w[local pasted].include?(options['text'])
+      (players.to_a.length > 1 || others) && shareable?(options)
     end
 
-    def parts(item, game_id:, round:, packet:, limits:)
+    def shareable?(options)
+      options && options['variant'] == 'free' && %w[local pasted].include?(options['text'])
+    end
+
+    def parts(item, game_id:, round:, packet:, limits:, normalized: false)
       packet_limit, stack_entries = limits.values_at('max_stack_entry_bytes', 'max_stack_entries')
       too_large = _('This action contains too much data and was not sent.')
       raise ArgumentError, too_large unless packet_limit.to_i.positive? && stack_entries.to_i > 1
 
-      text = Document.new(item.fetch('text')).text
+      text = item.fetch('text')
+      text = Document.checked_text(text) unless normalized
       raise ArgumentError, _('A shared text may contain at most 1000000 UTF-8 bytes.') if text.bytesize > MAX_BYTES
       title = GameRoomContent.utf8(item.fetch('title')).each_char.take(150).join.freeze
       max_parts = [MAX_PARTS, stack_entries - 1].min # The round starts with a separate write.
@@ -84,15 +92,16 @@ module GameRoomTyping
     end
 
     def split_text(text)
-      chunks, buffer = [], +''
-      text.each_char do |character|
-        if buffer.bytesize + character.bytesize > CHUNK_BYTES
-          chunks << buffer.freeze
-          buffer = +''
-        end
-        buffer << character
+      chunks, offset = [], 0
+      while offset < text.bytesize
+        edge = [offset + CHUNK_BYTES, text.bytesize].min
+        # Both the verified source and checkpoint JSON are UTF-8. Move
+        # back over at most three continuation bytes at a chunk boundary.
+        edge -= 1 while edge > offset && edge < text.bytesize && (text.getbyte(edge) & 0xc0) == 0x80
+        raise ArgumentError, 'Invalid text encoding' if edge == offset
+        chunks << text.byteslice(offset, edge - offset).freeze
+        offset = edge
       end
-      chunks << buffer.freeze unless buffer.empty?
       chunks
     end
 
@@ -114,10 +123,11 @@ module GameRoomTyping
       return false if index == 0 && transfer && transfer.values_at(:digest, :title, :total) == [digest, title, total]
       transfer = {digest: digest, title: title, total: total, chunks: []} if index == 0
       return false unless transfer && transfer.values_at(:digest, :title, :total) == [digest, title, total] && transfer[:chunks].length == index
+      bytes = transfer.fetch(:bytes, 0) + text.bytesize
+      return false if bytes > max_bytes
       chunks = transfer[:chunks] + [text.dup.freeze]
-      return false if chunks.sum(&:bytesize) > max_bytes
       return false if chunks.length == total && Digest::SHA256.hexdigest(chunks.join) != digest
-      transfer.merge(chunks: chunks.freeze).freeze
+      transfer.merge(chunks: chunks.freeze, bytes: bytes).freeze
     end
 
     def apply(state, part)
@@ -128,7 +138,7 @@ module GameRoomTyping
       return false if selection && (digest != selection['text_sha256'] || title != selection['text_title'])
       if chunks.length == total
         joined = chunks.join
-        return false unless Document.new(joined).text == joined
+        return false unless Document.checked_text(joined) == joined
         return false if selection && joined.length != selection['text_characters']
         state[:shared_text] = {'title' => title, 'text' => joined, 'id' => "shared:#{digest}"}.freeze
       end

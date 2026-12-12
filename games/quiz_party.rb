@@ -18,6 +18,11 @@ module GameRoomGames
   using GameRoomLocalization::Translations
   class QuizParty < Base
     def round_pause_seconds(replay); replay.state[:phase] == :drawing ? GameRoomRoundPause::SECONDS : 0; end
+    def session_history_capacity(options)
+      # Each participant can write both a commitment and a reveal per question.
+      32_768 if normalize_options(options)['target_score'].to_i >= 30
+    end
+
     def round_pause_deadline(replay); replay.state[:resume_at] if replay.state[:resume_at].to_i.positive?; end
     def tournament_small_point_policy(options:)
       tournament_target_small_points(normalize_options(options).fetch('target_score'))
@@ -226,7 +231,7 @@ module GameRoomGames
         return reveal if reveal != nil
       end
 
-      return nil if !owner?(state[:players], actor)
+      return nil unless automatic_controller?(state, actor, context)
 
       case state[:phase]
       when :drawing
@@ -251,7 +256,7 @@ module GameRoomGames
 
     def automatic_action_due?(replay, actor, context: nil)
       state = replay.state
-      return false if !owner?(state[:players], actor)
+      return false unless automatic_controller?(state, actor, context)
       return closing_deadline_reached?(state, context&.now) if state[:phase] == :answering
       return next_question_pause_over?(state, context&.now) if [:starting, :drawing].include?(state[:phase])
 
@@ -266,6 +271,10 @@ module GameRoomGames
       state = replay.state
       return viewer if state[:phase] == :revealing && awaiting_answer_reveal?(state, viewer)
       super
+    end
+
+    def moderator_action?(selection)
+      (selection['kind'] == 'automatic' && selection['action'] == 'finish_question') || super
     end
 
     def concurrent_session_input?(before, after, selection)
@@ -297,8 +306,8 @@ module GameRoomGames
     end
 
     def participant_status(replay, participant, connected: true)
-      return _("eliminated") if eliminated_from_game?(replay, participant)
-      return _("disconnected") if !connected
+      return super { _("eliminated") } if eliminated_from_game?(replay, participant)
+      return super unless connected
 
       state = replay.state
       return _("finished") if state[:phase] == :finished
@@ -387,6 +396,13 @@ module GameRoomGames
       else
         []
       end
+    end
+
+    def bot_move_delay(replay, actor, context: nil)
+      # Revealing a committed answer is delivery, not a second decision.
+      # All players share one short reveal deadline.
+      return 0.0 if replay.state[:phase] == :revealing
+      super
     end
 
     def bot_action_score(replay, _actor, action, context: nil)
@@ -664,6 +680,13 @@ module GameRoomGames
       else
         [:invalid, nil]
       end
+    end
+
+    # A successor first tries to reveal their own answer. If that fails at
+    # the deadline, only the close command is routed through the first seat.
+    def automatic_controller?(state, actor, context)
+      owner?(state[:players], actor) ||
+        (state[:phase] == :revealing && context&.table_owner && same_user?(context.table_owner, actor))
     end
 
     def pending_reveal(state, actor, context)

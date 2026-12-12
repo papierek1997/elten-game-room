@@ -157,11 +157,18 @@ module GameRoomGames
       end
     end
 
+    def unavailable_score_message(match)
+      return unless match.rolls.between?(1, 2) && match.categories.none? { |category| match.preview(category) }
+      _("No scoring combination. Select dice to reroll.")
+    end
+    private :unavailable_score_message
+
     def surface_spec(replay, viewer)
       match = replay.state[:match_model]
       return super unless same_user?(replay.current_player, viewer) && !replay.finished?
       return score_grid(replay.state, match.current_player, writable: true) if match.rolls == 3
       GameSurfaces::RollAndScoreSpec.new(id: id, header: name, categories: [],
+        score_unavailable: unavailable_score_message(match),
         dice: match.dice.each_with_index.map { |face, index| GameSurfaces::Die.new(id: "d#{index}", value: face, sides: 6, held: true, enabled: true) },
         can_roll: match.rolls < 3, force_categories: match.rolls == 3,
         empty_label: _("Roll the dice first"), roll_number: match.rolls, score_grid: true)
@@ -181,8 +188,13 @@ module GameRoomGames
       if owner
         shortcuts << category_browser(state, owner)
         writable = !replay.finished? && same_user?(owner, replay.current_player) && state[:turn_rolls].positive?
-        shortcuts << GameShortcut.new(key: "b", kind: :grid_preview, label: _("Open the score sheet"),
-          default_value: score_grid(state, owner, writable: writable))
+        hint = unavailable_score_message(state[:match_model]) if writable
+        if hint
+          shortcuts << announcement_shortcut(key: "b", label: _("Open the score sheet"), message: hint)
+        else
+          shortcuts << GameShortcut.new(key: "b", kind: :grid_preview, label: _("Open the score sheet"),
+            default_value: score_grid(state, owner, writable: writable))
+        end
       end
       others = replay.players.reject { |player| same_user?(player, viewer) }
       if others.one?

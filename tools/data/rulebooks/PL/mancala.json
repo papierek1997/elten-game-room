@@ -121,7 +121,7 @@
           "pl": "Ruch zaczynasz tak samo jak w Oware: wybierz strzałkami własny dołek i naciśnij Enter. Kamienie omijają oba magazyny oraz dołek, z którego właśnie są rozsiewane."
         },
         {
-          "pl": "Jeśli ostatni kamień wpadnie do dołka, który już wcześniej zawierał kamienie, gra zabierze całą jego zawartość i będzie rozsiewać dalej. Dotyczy to również dołków przeciwnika. Rozsiewanie kończy się dopiero wtedy, gdy ostatni kamień trafi do wcześniej pustego dołka."
+          "pl": "Jeśli ostatni kamień wpadnie do dołka, który już wcześniej zawierał kamienie, gra zabierze całą jego zawartość i będzie rozsiewać dalej. Dotyczy to również dołków przeciwnika. Rozsiewanie kończy się w pustym dołku. Jeśli kamienie krążyłyby bez końca, po 201. rozsianiu kolej przechodzi na przeciwnika."
         },
         {
           "pl": "Jeśli zakończysz taki ruch w swoim pustym dołku, a naprzeciw niego leżą kamienie przeciwnika, zdobędziesz je razem ze swoim ostatnim kamieniem. Trafią do Twojego magazynu. Jeśli dołek naprzeciw jest pusty lub kończysz po stronie przeciwnika, niczego nie zdobywasz."

@@ -91,7 +91,7 @@ module GameRoomGames
     end
 
     def move_error(status)
-      return _('Follow suit or play a legal trump. You may undertrump only if no other legal card remains.') if status == :must_follow_suit
+      return _('Follow suit or play a legal trump. If a trump was led, any trump is valid. Otherwise, undertrump only if you have no other legal play.') if status == :must_follow_suit
 
       super
     end

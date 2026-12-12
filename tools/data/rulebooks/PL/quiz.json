@@ -25,7 +25,13 @@
           "pl": "Na początku rundy jedna osoba wybiera kategorię spośród trzech wylosowanych propozycji. Gdy wybór kategorii należy do ciebie, wskaż ją strzałkami i zatwierdź Enterem. W tej rundzie odpowiecie na trzy pytania z wybranej kategorii. W następnej rundzie wybiera kolejna osoba."
         },
         {
-          "pl": "Domyślnie masz 20 sekund na odpowiedź. Strzałkami przejrzyj cztery odpowiedzi i zatwierdź wybraną Enterem. Od tej chwili nie możesz jej zmienić. Twoja decyzja pozostaje ukryta, dopóki wszyscy nie odpowiedzą albo nie skończy się czas."
+          "pl": "Domyślnie masz 20 sekund na odpowiedź. Pytanie jest w polu tekstowym. Możesz czytać je po słowie, przytrzymując Ctrl i naciskając strzałkę w lewo lub w prawo."
+        },
+        {
+          "pl": "Strzałką w dół przejdź do pierwszej odpowiedzi. Jeśli chcesz wrócić do pytania, na pierwszej odpowiedzi naciśnij strzałkę w górę. Kursor wróci do miejsca, w którym przerwano czytanie."
+        },
+        {
+          "pl": "Wybierz odpowiedź strzałkami i zatwierdź Enterem. Nie możesz już zmienić odpowiedzi. Pozostali gracze poznają ją dopiero wtedy, gdy wszyscy odpowiedzą albo skończy się czas."
         },
         {
           "pl": "Jeżeli chcesz usłyszeć pytanie ponownie, naciśnij T. Ctrl+Alt+T przypomina pozostały czas. Na pięć sekund przed końcem usłyszysz sygnał ostrzegawczy. Nieudzielenie odpowiedzi w terminie daje zero punktów."
@@ -99,6 +105,12 @@
       "paragraphs": [
         {
           "pl": "Strzałki: wybierz kategorię lub odpowiedź."
+        },
+        {
+          "pl": "Ctrl+strzałka w lewo: przejdź do poprzedniego słowa w pytaniu."
+        },
+        {
+          "pl": "Ctrl+strzałka w prawo: przejdź do następnego słowa w pytaniu."
         },
         {
           "pl": "Enter: zatwierdź wybór."

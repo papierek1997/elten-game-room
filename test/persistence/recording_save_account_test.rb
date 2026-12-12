@@ -63,6 +63,7 @@ Dir.mktmpdir('recording-stale-capture') do |dir|
   first_library = app.recording_library
   first = record.call('First')
   second = record.call('Second')
+  first.recording.close
   raise 'An obsolete game can export the previous match' if app.save_audio_history(first) || !jobs.empty?
   raise 'The latest match cannot be saved' unless app.save_audio_history(second) && jobs.one?
   account = 'Bob'
@@ -75,6 +76,7 @@ Dir.mktmpdir('recording-stale-capture') do |dir|
   raise 'Closed login resurrected its previous private view' if first_library.current?
   raise 'New visit lost its own prior recording' unless app.recording_library.list.map { |row| row.fetch('players') } == [%w[Alice Second]]
   third.recording.close
+  raise 'Last capture retained after leaving the room' if app.instance_variable_get(:@current_audio_recording)
 end
 
 # The file was read while Alice still owned the view; the native task may

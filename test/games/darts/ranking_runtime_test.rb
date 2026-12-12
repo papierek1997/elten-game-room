@@ -50,9 +50,13 @@ begin
       api = EltenLink::Apps.backend = DartsRankingMemoryApi.new
       DartsRuntimeApp.root = root
       tables.state = :available
+      requests = []
+      extension = Object.new
+      extension.define_singleton_method(:trigger) { |key| requests << key; true }
+      DartsRuntimeApp.instance_variable_set(:@statistics_extension, extension)
       service = DartsRuntimeApp.darts_rankings_service
       assert(service && !service.last_error, "#{developer}: confirmed table access failed to create the service")
-      assert(service.publish_saved_records, 'Confirmed access did not stage an account operation')
+      assert(service.withdraw_public_records, 'Confirmed access did not stage an account operation')
       record = ranking_row("runtime-#{developer}", score:200, time:5000)
       assert(service.send(:enqueue, result_operation(record, publish:true)), 'The result was not staged')
       service.flush(nil, upload:false)
@@ -63,6 +67,9 @@ begin
       $developer_mode = !developer
       assert(DartsRuntimeApp.darts_rankings_service.equal?(service), 'Changing developer mode disabled table-authorized Darts')
       tables.state = :stamp_required
+      assert(requests == ['darts_rankings_upload'], 'Darts did not coalesce its pending callback')
+      requests.clear
+      DartsRuntimeApp.run_darts_rankings_job(nil)
       assert(DartsRuntimeApp.darts_rankings_service.nil?, 'Lost table access returned an enabled service')
       assert(!service.withdraw_public_records, 'A captured service staged a publication without table access')
       service.flush(nil, upload:false)
@@ -83,7 +90,10 @@ begin
       tables.state = :available
       assert(DartsRuntimeApp.darts_rankings_service.equal?(service), 'Restoring access discarded the pending service')
       assert(File.binread(path) == before, 'Restoring access lost the durable queue')
-      assert(service.flush && !service.last_error, "Recovered Darts upload failed: #{service.last_error.inspect}")
+      DartsRuntimeApp.darts_rankings_tick
+      assert(requests == ['darts_rankings_upload'], 'An access change stranded the queued Darts job')
+      DartsRuntimeApp.run_darts_rankings_job(nil)
+      assert(!service.last_error, "Recovered Darts upload failed: #{service.last_error.inspect}")
       assert(api.table_object.rows.one? && api.personal_table.rows.one?, 'Recovery did not upload public and personal records')
       assert(service.store.ranking(difficulty:'normal', category:'triple').first['best_round_score'] == 200,
         'Table-authorized runtime could not read its uploaded record')
@@ -93,6 +103,15 @@ begin
       assert(DartsRuntimeApp.darts_rankings_service.nil?, 'A new runtime inherited the old table-access decision')
       assert(!service.publish_saved_records, 'The old runtime staged a new operation')
       DartsRuntimeApp.runtime = old_runtime
+      old_token = Session.method(:token)
+      begin
+        Session.define_singleton_method(:token) { 'other-darts-session' }
+        DartsRuntimeApp.server_table_access = tables
+        assert(!service.withdraw_public_records, 'Rechecking a new login enabled the earlier withdrawal callback')
+        assert(!DartsRuntimeApp.darts_rankings_service.equal?(service), 'Darts kept the previous login context')
+      ensure
+        Session.define_singleton_method(:token, old_token)
+      end
       DartsRuntimeApp.stop_darts_rankings
       DartsRuntimeApp.server_table_access = nil
     end

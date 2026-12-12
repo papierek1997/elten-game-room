@@ -28,8 +28,11 @@ Ruby packs and licence/source notices enter the installer. Runtime words retain
 the existing 3–12-letter limit. Keep source and full export files in a development
 directory, outside release staging.
 
-The exporter adds one explicitly marked `friend` declaration to Hunspell's
-`AffixMgr` header to enumerate its parsed rules; it does not replace affix
+The build copies the pinned C++ files and headers to a private temporary
+directory, adds one explicitly marked `friend` declaration to that copy of
+`AffixMgr` and generates a static `hunvisapi.h` there. It leaves the original
+headers untouched, even if compilation fails. The exporter enumerates
+Hunspell's parsed rules; it does not replace affix
 matching, Unicode handling or spelling validation. It handles the pinned
 dictionaries' one-prefix/two-suffix model and continuation classes. Arbitrary
 compound combinations are not enumerated. `-CompilerFlags` accepts extra
@@ -175,7 +178,7 @@ as language records with two-letter codes, and the source-mode runtime
 looks for this exact path. PO/POT files are not included in staging.
 `test/tooling/locale_build_contract_test.rb` checks both manifests,
 staging, and the actual `build-eltenapp.rb` and `build-eltsetup.rb` from
-`ELTEN_HOST_SOURCE`, using a temporary application with Game Room's catalogs.
+`ELTEN_HOST_SOURCE`, using a temporary application with Power Games' catalogs.
 It checks the packages with the native reader and compares the bytes of every MO.
 It neither creates a game release nor uses signing keys.
 This test also requires `rubyzip` and `zstd-ruby`, as specified in the host's Gemfile;
@@ -192,7 +195,7 @@ package; neither the file's existence nor its signature alone counts as verifica
 For an integration test, place the application directory so that `__app.rb` is
 in ELTEN's development-program directory, for example
 `dev_apps/game_platform/`. Run ELTEN from source or in debug mode and
-open ELTEN Game Room from the programs menu.
+open Power Games from the programs menu.
 
 Use a separate test profile if the test can change table data.
 Do not copy the profile, logs or MCP settings into the repository.

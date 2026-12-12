@@ -53,7 +53,7 @@
           "pl": "Licytacja zaczyna się po zatwierdzeniu układów przez wszystkich graczy. C pozwala zaczekać lub wyrównać, R albo B podbić, F spasować, a A postawić wszystko. Pas oznacza rezygnację z walki o pulę. Po zakończeniu licytacji odsłaniane są układy osób nadal w niej uczestniczących. Jeśli pozostali spasują, zwycięzca zabiera pulę bez pokazywania kości."
         },
         {
-          "pl": "Najlepszy układ wygrywa pulę, a remisujący ją dzielą. Niepodzielne żetony trafiają do nich według kolejności w rundzie. Nie możesz wygrać od innego gracza więcej, niż sam wpłaciłeś. Niewyrównana część stawki wraca do właściciela. Po ustalonej liczbie rund albo gdy tylko jedna osoba ma jeszcze żetony, wygrywa najwyższe saldo. Gdy nikt nie może wygrać danej puli, wpłaty do niej wracają. Równe najwyższe salda dają remis."
+          "pl": "Najlepszy układ wygrywa pulę, a remisujący ją dzielą. Niepodzielne żetony trafiają do nich według kolejności w rundzie. Nie możesz wygrać od innego gracza więcej, niż sam wpłaciłeś. Niewyrównana część stawki wraca do właściciela. Po ustalonej liczbie rund albo gdy tylko jedna osoba ma jeszcze żetony, wygrywa najwyższe saldo. Gdy nikt nie może wygrać danej puli, wpłaty do niej wracają. Jeśli kilka osób dzieli pierwsze miejsce, wygrywają razem. Remis jest wtedy, gdy wszyscy mają taki sam wynik."
         }
       ]
     },

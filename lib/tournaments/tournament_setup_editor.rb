@@ -5,6 +5,7 @@ require_relative 'publication'
 require_relative 'tournament_datetime_field'
 require_relative 'tournament_dates_editor'
 require_relative 'scoring_text'
+require_relative 'public_text'
 require_relative 'server_capacity'
 
 module GameRoomTournaments
@@ -161,6 +162,22 @@ module GameRoomTournaments
       suggestion = ServerCapacity.default_participant_limit(game: game, options: options_for(game), seats: count).to_s
       @count.set_text(@suggested_limit = suggestion) unless suggestion == @suggested_limit
     end
+    def apply_group_settings(draft)
+      # This form does not offer a choice of qualification rules for existing groups.
+      if @draft && @draft['format'] == 'groups_knockout'
+        Publication::ADVANCEMENT_SETTINGS.each { |key| draft[key] = @draft[key] }
+      else
+        draft.merge!('group_advancement' => GroupAdvancement::COMPACT, 'group_count' => nil, 'places_per_group' => nil)
+      end
+      draft.merge!('knockout_rematch' => @knockout_rematch.index == 1, 'final_rematch' => @final_rematch.index == 1)
+      [['knockout_wins_to',@knockout_rematch,@knockout_target],['final_wins_to',@final_rematch,@final_target]].each do |key,mode,field|
+        next unless mode.index==2
+        value=text(field.text).strip
+        raise Publication::Invalid,:invalid_win_target unless value.match?(/\A[0-9]{1,2}\z/) && value.to_i.between?(1,99)
+        draft[key]=value.to_i
+      end
+    end
+
     def publish_configuration(attributes)
       if @submitted
         @alert.call(text(_("Publication not confirmed. Check Operations before trying again.")))
@@ -189,22 +206,15 @@ module GameRoomTournaments
         'pairing' => %w[all_combinations balanced_cycle].fetch(@pairing.index),
         'participant_limit' => raw.to_i, 'windows' => windows,'starts_at'=>@timing['starts'],'deadline_at'=>@timing['deadline'])
       draft['daily_hours']=@timing['daily_hours'] if @timing['daily_hours']
-      if draft['format'] == 'groups_knockout'
-        draft.merge!('group_advancement' => GroupAdvancement::COMPACT, 'group_count' => nil, 'places_per_group' => nil)
-        draft.merge!('knockout_rematch' => @knockout_rematch.index == 1, 'final_rematch' => @final_rematch.index == 1)
-        [['knockout_wins_to',@knockout_rematch,@knockout_target],['final_wins_to',@final_rematch,@final_target]].each do |key,mode,field|
-          next unless mode.index==2
-          value=text(field.text).strip
-          raise Publication::Invalid,:invalid_win_target unless value.match?(/\A[0-9]{1,2}\z/) && value.to_i.between?(1,99)
-          draft[key]=value.to_i
-        end
-      end
+      apply_group_settings(draft) if draft['format'] == 'groups_knockout'
       rules = text(@organizer_notes.text)
       rules = ScoringText::DEFAULT if rules.strip.empty?
       timezone = @timing.fetch('timezone', 'UTC')
-      publication = Publication.from_draft(draft: draft, registry: @registry, publication_key: ServerCapacity::PREFLIGHT_KEY, rules: rules,
-        registration_opens_at: opens, registration_closes_at: closes, timezone: timezone)
-      ServerCapacity.validate_content!(publication.to_row, registry: @registry, amendment: !@initial_publication.nil?) if @server_limits
+      key = @initial_publication ? @initial_publication.fetch('publication_key') : ServerCapacity::PREFLIGHT_KEY
+      policy = @initial_publication ? JSON.parse(@initial_publication.fetch('settings_json'))['registration_policy'] : Publication::REGISTRATION_POLICY
+      publication = Publication.from_draft(draft: draft, registry: @registry, publication_key: key, rules: rules,
+        registration_opens_at: opens, registration_closes_at: closes, timezone: timezone, registration_policy: policy)
+      ServerCapacity.validate_content!(publication.to_row, registry: @registry) if @server_limits
       @submitted = true
       result = @publish_callback.call(draft: draft, rules: rules, registration_opens_at: opens,
         registration_closes_at: closes, timezone: timezone)
@@ -212,13 +222,8 @@ module GameRoomTournaments
         @alert.call(text(_("Publication not confirmed. Check Operations before trying again.")))
         return nil
       end
-      enrollment = result['organizer_registration']
-      if enrollment && (enrollment['status'] == 'full' ||
-          (enrollment['status'] == 'blocked' && enrollment['reason'] == 'participant_limit_reached'))
-        @alert.call(text(_("Tournament published. You did not join because it is full.")))
-      elsif enrollment && !%w[confirmed withdrawn].include?(enrollment['status'])
-        @alert.call(text(_("Tournament published, but organizer enrollment was not confirmed. Check Operations before joining again.")))
-      end
+      notice = PublicText.organizer_enrollment_notice(result['organizer_registration'])
+      @alert.call(notice) if notice
       result
     rescue Publication::Invalid, LocalRegistrationTime::Invalid => error
       message=ServerCapacity.rejection_message(error) || TournamentDatesEditor.validation_message(error.code) || case error.code

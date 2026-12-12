@@ -38,8 +38,10 @@ assert(owner.send(:deliver_table_invitation, room, "Guest").created?, "rejection
 new_row = InvitationRepository::SENT.values.find { |item| item["table_id"] == room["__id"] && item["recipient"] == "Guest" }
 valid_metadata = metadata.merge("invitation_id" => new_row["__id"])
 [["Other", valid_metadata], ["Guest", valid_metadata.merge("live_session_id" => "wrong")],
- ["Guest", valid_metadata.merge("user" => "Other")], ["Guest", valid_metadata.merge("response" => "invented")]].each_with_index do |(sender, meta), index|
+ ["Guest", valid_metadata.merge("user" => "Other")], ["Guest", valid_metadata.merge("response" => "invented")],
+ ["Guest", valid_metadata.merge("invitation_id" => [])], ["Guest", valid_metadata.merge("table_id" => true)]].each_with_index do |(sender, meta), index|
   process.call(Receipt.new(id: 200 + index, app_uuid: "test-app", type: receipt.type, sender: sender, metadata: meta))
+  assert(receipts.revoked.include?(200 + index), "Unusable technical receipt was kept for another attempt")
   assert(InvitationRepository::SENT.values.include?(new_row), "untrusted reply cleared invitation lock")
 end
 count = repo.entries_for(room).length

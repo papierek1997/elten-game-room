@@ -1,5 +1,6 @@
 require "digest"
 require_relative "card_game"
+require_relative "public_event_replay"
 require_relative "../lib/game_bots"
 require_relative "../lib/game_round_cues"
 
@@ -10,6 +11,10 @@ GameRoomServerRandom.register('uno', ['deal'])
 module GameRoomGames
   using GameRoomLocalization::Translations
   class Uno < CardGame
+    include AccountCardReplay
+    include RecordedRules
+    RECORDED_RULES = %w[distinct_wild_faces forced_draw_before_buzzer].freeze
+
     def round_pause_seconds(_replay); GameRoomRoundPause::SECONDS; end
     def standard_round_end_sound?; false; end
     def tournament_small_point_policy(options:)
@@ -217,18 +222,7 @@ module GameRoomGames
     end
 
     def replay(session, events, repository)
-      players = repository.players_for(session)
-      state = initial_state(players, options_from_json(session["options"]))
-      GameRoomPrivateCardLedger.initialize_state(state, session) if GameRoomPrivateCards.enabled?(session)
-      accepted = []
-      history = [starting_history(players)]
-      events.each do |event|
-        break if state[:winner] != nil
-        accepted << event if apply_replay_event(state, event, session, repository, history)
-      end
-      GameRoomSessionClock.attach(state, session)
-      Replay.new(board: nil, players: players, current_player: state[:current_player], winner: state[:winner],
-        draw: false, accepted_events: accepted, history: history, state: state)
+      super.tap { |result| GameRoomSessionClock.attach(result.state, session) }
     end
 
     def apply_replay_event(state, event, session, repository, history)
@@ -482,8 +476,8 @@ module GameRoomGames
 
     def participant_status(replay, participant, connected: true)
       player = player_key(replay.state, participant)
-      return _("eliminated") if player != nil && replay.state[:eliminated][player]
-      return _("out of this round") if player != nil && replay.state[:round_eliminated][player]
+      return super { _("eliminated") } if player != nil && replay.state[:eliminated][player]
+      return super { _("out of this round") } if player != nil && replay.state[:round_eliminated][player]
       super
     end
 
@@ -501,7 +495,7 @@ module GameRoomGames
 
     def current_turn_shortcut_text(replay, viewer)
       announcement = super
-      return announcement if announcement == nil || replay.finished? || replay.state[:turn_deadline].to_i <= 0
+      return announcement unless announcement && replay.current_player && !replay.finished? && replay.state[:turn_deadline].to_i > 0
 
       now = GameRoomSessionClock.for_state(replay.state).to_i
       remaining = [replay.state[:turn_deadline].to_i - now, 0].max
@@ -623,7 +617,7 @@ module GameRoomGames
 
     def describe_event(event, repository, replay, viewer)
       id = repository.event_id(event).to_i
-      messages = replay.history.filter_map { |entry| entry.text if entry.event_id.to_i == id }
+      messages = GameRoomSnapshot.history_for_event(replay.history, id).filter_map(&:text)
       if event["action"].to_s == "play" && same_user?(repository.actor_of(event), viewer)
         card, choice, = event["value"].to_s.split("|", 3)
         if wild?(card) && !buzzer?(card) && choice.to_s.empty? &&
@@ -897,7 +891,7 @@ module GameRoomGames
     def playable?(state, card)
       return false if colour_choice_pending?(state)
       return false if state[:buzzer_active]
-      return true if buzzer?(card)
+      return true if buzzer?(card) && !state[:options]["forced_draw_before_buzzer"]
       if state[:pending_type] == "C" && state[:pending_colour] != nil
         return false
       end
@@ -912,15 +906,19 @@ module GameRoomGames
         return state[:options]["advanced_responses"] && advanced.include?(card_type(card))
       end
       return true if state[:free_play]
-      wild?(card) || card_color(card) == state[:colour] || card_face(card) == card_face(state[:discard].last)
+      wild?(card) || card_color(card) == state[:colour] || matching_face?(state, card, state[:discard].last)
+    end
+
+    def matching_face?(state, card, top)
+      # No Mercy uses the same face code for a number six and a wild draw six.
+      card_face(card) == card_face(top) && (!state[:options]["distinct_wild_faces"] || wild?(top) == wild?(card))
     end
 
     def interceptable?(state, card)
       return false if colour_choice_pending?(state)
       top = state[:discard].last
       return false if top == nil || wild?(card)
-      return card_face(card) == card_face(top) if state[:options]["super_interceptions"]
-      card_color(card) == card_color(top) && card_face(card) == card_face(top)
+      (state[:options]["super_interceptions"] || card_color(card) == card_color(top)) && matching_face?(state, card, top)
     end
 
     def straight_continuation?(state, actor, card)
@@ -964,7 +962,8 @@ module GameRoomGames
     end
 
     def too_late_interception?(state, actor, card)
-      interception_penalty_window?(state, actor) && hand_for(state, actor).include?(card) && !interceptable?(state, card)
+      interception_penalty_window?(state, actor) && hand_for(state, actor).include?(card) &&
+        !interceptable?(state, card) && !straight_continuation?(state, actor, card)
     end
 
     def can_draw?(state, actor)
@@ -1472,6 +1471,8 @@ module GameRoomGames
         }
       end
       return buzzer_status(state, viewer) if state[:buzzer_active]
+      return _("The game is finished.") if state[:phase] == :finished
+      return _("Waiting for the next round.") unless state[:current_player]
       _("Waiting for %{player}") % { player: participant_name(state[:current_player]) }
     end
   end

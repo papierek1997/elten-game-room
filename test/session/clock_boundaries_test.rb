@@ -26,6 +26,25 @@ require_relative "../../lib/game_session_clock"
   assert(c.game.automatic_action_due?(replay,"A",context:ctx), "restored timeout late")
 end
 
+# A change in the middle of a pause sees its start, not the future resume.
+entry = Struct.new(:sequence, :created_at, :packet)
+start = entry.new(1, 2000, {'data'=>{'created_at'=>5000, 'clock_offset'=>200}})
+boundaries = [[3, 2020, true], [5, 2050, false], [7, 2110, true]].map do |seq, time, frozen|
+  entry.new(seq, time, {'data'=>{'frozen'=>frozen}})
+end
+changes = [[2,2010], [4,2030], [6,2080], [8,2125]].map do |seq, time|
+  entry.new(seq, time, {'data'=>{'players'=>%w[Alice Carol]}})
+end
+projection = GameRoomLiveSessionStore.allocate.send(:project_replacements, changes, boundaries, start)
+assert(projection.map { |row| row['game_time'] } == [4810,4820,4850,4880], 'Incorrect substitution clock')
+change = projection.first
+assert(GameRoomTableControl.valid_archived_change?(change), 'Valid substitution clock rejected')
+assert(GameRoomTableControl.valid_archived_change?(change.except('game_time')), 'Untimed substitution rejected')
+[-1, 1.5, '300', nil, 2**63].each do |bad|
+  assert(!GameRoomTableControl.valid_archived_change?(change.merge('game_time'=>bad)), 'Invalid substitution clock admitted')
+end
+assert(!GameRoomTableControl.valid_archived_change?(change.merge('unknown'=>true)), 'Unknown substitution metadata admitted')
+
 # A native callback can arrive before OR after the HTTP acknowledgement.
 # Minimal acknowledgements must not permanently overwrite server time with
 # the creator's wall clock. Neither correction applies an event twice.

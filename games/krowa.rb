@@ -62,6 +62,9 @@ module GameRoomGames
       _("Guess the hidden Polish noun using clues about how many letters are in the right places.")
     end
     def minimum_players; 1; end
+    def minimum_players_for_options(options)
+      %w[daily random].include?(normalize_options(options)['variant']) ? 1 : 2
+    end
     def maximum_players; 8; end
     def perfect_information?; false; end
     def requires_server_clock?; true; end
@@ -398,12 +401,16 @@ module GameRoomGames
         @bank.assigned_daily(options["__daily_day"], options["__daily_assignment"]).last == word
     end
 
-    def guess_status(state, player, word, extra: [])
+    def guess_status(state, player, word, extra: [], archived: false)
       return :finished if state[:results].key?(player)
       return :not_your_turn if tower?(state) && state[:players][state[:turn]] != player
       return :pending if state[:pending].key?(player)
       return :wrong_length if word.length != state[:length]
-      return :unknown_noun unless known_word?(state, word) || extra.include?(word)
+      # Only the already recorded attempt may use the retired list. Do not
+      # add its word to the live vocabulary or expose the private answer.
+      historical = archived && %w[race tower].include?(state[:options]["variant"]) &&
+        @bank.normalize(word) == word && @bank.historical?(word)
+      return :unknown_noun unless historical || known_word?(state, word) || extra.include?(word)
       return :duplicate if attempts_for(state, player).any? { |item| item[:word] == word }
       :ok
     end
@@ -501,7 +508,8 @@ module GameRoomGames
       when "krowa_guess"
         round, ordinal, word, elapsed = value.split("|", 4)
         return false unless /\A\d+\z/.match?(round.to_s) && /\A\d+\z/.match?(ordinal.to_s)
-        return false unless state[:phase] == :active && round.to_i == state[:round] && guess_status(state, actor, word.to_s) == :ok
+        return false unless state[:phase] == :active && round.to_i == state[:round]
+        return false unless guess_status(state, actor, word.to_s, archived: event['__archive_replay'] == true) == :ok
         return false unless /\A\d+\z/.match?(elapsed.to_s) && elapsed.to_i < (1 << 53)
         return false unless ordinal.to_i == attempts_for(state, actor).length + 1
         state[:pending][actor] = {id: event_id, player: actor, word: word, ordinal: ordinal.to_i, elapsed: elapsed.to_i}

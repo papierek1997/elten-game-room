@@ -193,7 +193,10 @@ module GameRoomQuizContributions
           return draft if choice == 2
           action = choice == 0 ? :save : :continue
         end
-        return remove_question(draft, index) if action == :remove
+        if action == :remove
+          removed = remove_question(draft, index, on_cancel: nil)
+          return removed if removed
+        end
         # A category added from the editor may have a newer server snapshot.
         # Keep that reference and all typed fields when saving the question.
         working = Model.copy(draft)
@@ -254,9 +257,9 @@ module GameRoomQuizContributions
       @unsaved.delete(key) if @unsaved[key] && Drafts.same_version?(@unsaved[key], value)
     end
 
-    def remove_question(draft, index)
+    def remove_question(draft, index, on_cancel: draft)
       return draft unless index.between?(0, draft['items'].size - 1)
-      return draft unless @views.confirm(_('Remove this question from the draft?'))
+      return on_cancel unless @views.confirm(_('Remove this question from the draft?'))
 
       value = Model.copy(draft)
       value['items'].delete_at(index)

@@ -76,7 +76,7 @@ class LobbyPreferenceApp < EltenGameRoom
   def alert(*); end
   def self.contacts_settings_changed(*); end
   def self.table_watch_set_games(*); end
-  def self.table_watch_repository
+  def self.table_watch_repository(_login)
     Object.new.tap do |repo|
       def repo.load(*); ["uno"]; end
       def repo.save(*); raise "lobby changes must not change server subscriptions"; end

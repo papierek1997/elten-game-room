@@ -53,6 +53,16 @@ metadata (minimum and maximum collected dates) comes from the same boundary.
 When the interval covers the entire snapshot, the first row for a match in
 ID order is already canonical. For a partial interval, check the batch of
 canonical IDs and only download individual first rows missing from the page.
+For periods of at least 30 days, if checking the first page's uncached
+matches alone would require more requests than a full scan at the observed
+page size, restart once at the same upper ID before counting anything.
+Resolve duplicate match IDs in insertion order, including outside the dates,
+then filter by the requested period. Short or sparse ranges keep the date filter.
+
+Uploads never wait behind a report's store lock on the host's shared worker.
+A busy store leaves the durable batch pending for the next scheduled tick,
+without acknowledging entries or attributing a network error. Expiry cleanup
+yields between rows on a slow link and resumes on a subsequent publication.
 
 Cancellation, account checks and the immutable snapshot boundary apply on
 every page. A malformed, repeated or failed later page never yields a partial

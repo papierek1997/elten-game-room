@@ -102,7 +102,7 @@ module GameRoomTournaments
       end
     end
 
-    def matches!(data, registry)
+    def matches!(data, registry, requests: nil)
       a = ExecutionPlanContract
       source, plan = data.values_at('source', 'plan')
       matches = plan['matches']
@@ -115,7 +115,10 @@ module GameRoomTournaments
         end
         raise Invalid, :niezgodna_polityka unless match['role_policy_ref'] == FixedTeamSeats.policy(source['membership'])
         raise Invalid, :niezgodne_okna unless match['windows'].eql?(source['windows'])
-        match['windows'].each { |window| CoordinationRequest.build(a.payload(data, match, window), registry: registry) }
+        match['windows'].each do |window|
+          request = CoordinationRequest.build(a.payload(data, match, window), registry: registry)
+          requests << request if requests
+        end
       end
       candidate = {'membership' => source['membership'], 'team_template' => source['team_template'], 'game_options' => source['options'],
         'matches' => source['matches'].map { |match| match.merge('players' => match['accounts']) }}
@@ -136,7 +139,11 @@ module GameRoomTournaments
       raise Invalid, :plan_niepotwierdzony unless data['status'] == 'confirmed'
       source!(data['source'])
       a.identity!(data, anchor)
-      matches!(data, registry)
+      # Only the batch compiler needs the requests. Do not expose even the
+      # first one until the whole plan, including return seating, is checked.
+      requests = [] if block_given?
+      matches!(data, registry, requests: requests)
+      yield requests, data.fetch('source') if block_given?
       data
     end
   end

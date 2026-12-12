@@ -5,31 +5,59 @@
       "id": "play",
       "paragraphs": [
         {
-          "cs": "Všichni vybírají své tři karty současně. Nemusíte čekat, až ostatní skončí."
+          "cs": "V Srdcích vyhrává hráč s nejmenším počtem trestných bodů. Snaž se nebrat zdvihy se srdci a pikovou dámou. Každé srdce znamená 1 trestný bod a piková dáma 13. Ostatní karty jsou bez trestu."
         },
         {
-          "cs": "Srdce hrají čtyři hráči každý za sebe s balíčkem 52 karet. Každý dostane třináct. Vyhýbej se srdcím a pikové dámě: každé srdce dává jeden trestný bod a tato dáma třináct. Ostatní karty nebodují. Nejvyšší je eso, pak král, dáma a další až po dvojku. Trumfy nejsou."
-        },
-        {
-          "cs": "V prvním rozdání předej tři karty doleva. V dalších doprava, naproti a potom si všechny nech. Tento čtyřdílný cyklus se opakuje. Na každé kartě, kterou chceš předat, stiskni Enter. Po potvrzení karta zmizí z tvé ruky. Až všichni předají tři, karty se vymění a uslyšíš přijaté karty. Hráč s křížovou dvojkou jí začíná první zdvih."
-        },
-        {
-          "cs": "Střídáte se po jedné kartě a musíš přiznat vynesenou barvu, pokud ji máš. Jinak můžeš odhodit cokoli, ale v prvním zdvihu musíš zvolit netrestnou kartu, máš-li ji. Nejvyšší karta vynesené barvy bere zdvih a začíná další. Srdce smíš vynést až po odhození srdce do jiné barvy, nebo když máš jen srdce."
+          "cs": "Hrají čtyři hráči, každý sám za sebe. Z balíčku 52 karet dostane každý 13. Nejvyšší je eso, nejnižší dvojka. Hraje se bez trumfů."
         }
       ],
       "title": {
-        "cs": "Jak hrát Srdce"
+        "cs": "Cíl hry"
+      }
+    },
+    {
+      "id": "passing",
+      "paragraphs": [
+        {
+          "cs": "V prvním rozdání předej tři karty hráči po levici, ve druhém hráči po pravici a ve třetím hráči naproti. Ve čtvrtém si všechny karty nech. Pak se tento cyklus opakuje."
+        },
+        {
+          "cs": "Všichni vybírají karty současně. Šipkami vyber kartu a stiskni Enter. Předaná karta ti zmizí z ruky. Klávesou V zjistíš, kolik karet už jsi předal. Jakmile každý předá tři karty, uslyšíš, které karty jsi dostal."
+        }
+      ],
+      "title": {
+        "cs": "Předávání karet"
+      }
+    },
+    {
+      "id": "tricks",
+      "paragraphs": [
+        {
+          "cs": "Kdo má křížovou dvojku, musí ji vynést jako první. Ostatní postupně přidají po jedné kartě. Tyto čtyři karty tvoří zdvih. Kartu vyber šipkami a zahraj Enterem."
+        },
+        {
+          "cs": "Pokud máš kartu vynesené barvy, musíš barvu přiznat. Jinak můžeš odhodit libovolnou kartu. Do prvního zdvihu však smíš odhodit srdce nebo pikovou dámu jen tehdy, když máš samé trestné karty."
+        },
+        {
+          "cs": "Zdvih bere hráč, který zahrál nejvyšší kartu vynesené barvy. Ten také vynáší do dalšího zdvihu. Srdce smíš vynést teprve poté, co někdo odhodil srdce na jinou barvu, nebo když už máš v ruce jen srdce."
+        }
+      ],
+      "title": {
+        "cs": "Průběh zdvihu"
       }
     },
     {
       "id": "scoring",
       "paragraphs": [
         {
-          "cs": "Po třinácti zdvizích se trestné body přičtou k celkovému skóre. Získá-li jeden hráč všech třináct srdcí i pikovou dámu, dostane nulu a každý soupeř 26 bodů. Výchozí limit je 100 bodů; hostitel ho může před hrou změnit v nastavení stolu. Jakmile ho někdo dosáhne, vyhrává nejnižší skóre. Při shodě na nejnižším skóre se hraje další rozdání."
+          "cs": "Po 13 zdvizích se každému přičtou trestné body za karty, které získal. Pokud ale vezmeš všech 13 srdcí a pikovou dámu, dostaneš 0 bodů a každý soupeř 26."
+        },
+        {
+          "cs": "Hra končí, jakmile někdo dosáhne limitu trestných bodů nebo ho překročí. Výchozí limit je 100 bodů. Hostitel ho může při vytváření stolu změnit. Pokud má nejnižší skóre více hráčů, hrajete další rozdání, dokud není vítěz jediný."
         }
       ],
       "title": {
-        "cs": "Bodování a vítězství"
+        "cs": "Bodování a konec hry"
       }
     },
     {

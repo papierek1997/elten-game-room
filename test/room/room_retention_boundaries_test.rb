@@ -43,9 +43,9 @@ assert(!busy.retire_if_idle, 'uncertain controller retired')
 racing = repository.bot_turn_controller(5)
 original = racing.method(:retire_if_idle)
 race_lease = nil
-racing.define_singleton_method(:retire_if_idle) do
+racing.define_singleton_method(:retire_if_idle) do |**options|
   race_lease ||= acquire(session_id: 5, actor: 'Alice', revision: [0,0])
-  original.call
+  original.call(**options)
 end
 repository.bot_turn_controller(6)
 assert(race_lease && repository.bot_turn_controller(5).equal?(racing), 'retirement deleted newly acquired controller')

@@ -31,7 +31,9 @@ module GameRoomGames
         return false if state[:phase] != :property_decision || !same_user?(state[:current_player], actor)
         square = current_square(state, actor)
         id = repository.event_id(event)
-        history << HistoryEntry.new(key: "decline:#{id}", text: _("%{player} declined %{property}.") % { player: participant_name(actor), property: square[:name] }, event_id: id, actor: actor, kind: :game)
+        unless unaffordable_purchase?(state)
+          history << HistoryEntry.new(key: "decline:#{id}", text: _("%{player} declined %{property}.") % { player: participant_name(actor), property: square[:name] }, event_id: id, actor: actor, kind: :game)
+        end
         if state[:options]["auction_unsold"]
           state[:phase] = :auction
           state[:auction_square] = square[:index]

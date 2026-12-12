@@ -48,4 +48,36 @@ end
   end
   player.close
 end
-puts 'PASS Audio Ball replay boundaries: preparation/stop cues, goals, scores and exact/gap seeks never render an obsolete flight'
+
+# The server can confirm a set after the score voice is already due. Seeking
+# past that point must discard the voice BEFORE it can play or be resumed.
+now=0.0
+program=nil
+speech=[]
+meta=GameRoomRecordings::Document.metadata(game:'audio_ball',game_name:'Audio Ball',players:%w[Alice Bob])
+meta['duration_ms']=12_000
+over={'phase'=>'over','position'=>10.0,'turn'=>2,'shot'=>nil,'goal'=>1,'server'=>0}
+value=GameRoomRecordings::Document.header(meta).merge('timeline'=>[
+  cue_frame(0,over),
+  {'t'=>4000,'kind'=>'audio','data'=>{'method'=>'point','args'=>[[0,11]],'kwargs'=>
+    {'viewer'=>0,'winner'=>1,'sets'=>[0,1],'set_finished'=>true,'finished'=>false,'goal_at'=>0.1}}},
+  cue_frame(4100,over,scores:[0,11])
+])
+player=GameRoomRecordings::Player.new(value,clock:-> {now},renderer:->(clock) {
+  program=AudioBallPointTest::Program.new
+  program.define_singleton_method(:now) {clock.call}
+  GameRoomRecordings::Renderer.new(GameRoomAudioBall::Audio.new(program,clock:clock,speaker:->(line) {speech << line}))
+})
+player.seek(9000)
+RecordingTest.assert(program.events.empty? && speech.empty?, 'A past set announcement played during silent seek')
+player.play
+player.tick
+RecordingTest.assert(program.events.empty? && speech.empty?, 'A past set announcement resumed after seek')
+player.seat=1
+RecordingTest.assert(program.events.empty? && speech.empty?, 'A past set announcement replayed on perspective change')
+player.seek(4000)
+RecordingTest.assert(program.events.empty?, 'The exact-boundary score played before ticking')
+player.tick
+RecordingTest.assert(program.sounds['pong_scores'].plays==1,'A still-due set announcement was discarded or doubled')
+player.close
+puts 'PASS Audio Ball replay boundaries: preparation/stop cues, goals, scores, exact/gap seeks and delayed set decisions'

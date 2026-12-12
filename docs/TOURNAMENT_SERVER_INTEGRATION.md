@@ -116,6 +116,27 @@ gates still read their authenticated history. Regressions:
 The latter also checks the specific localized group-settings refusal; a known
 invalid roster must not be reported as a network or uncertain-write failure.
 
+Count the group stage and the minimum number of games in each successive
+knockout series, including the final. A return leg shares a phase; a series
+to N wins needs at least N phases. Reject setups that necessarily exceed 256
+phases. Draws, extra games and actual history size cannot be predicted. The
+phase store therefore checks the actual history (1 MiB, including JSON array
+delimiters) and reserves a slot for the open phase before journaling, publishing
+or retrying. On replay, count each historical entry once, not every prefix.
+See `server_phase_store_test.rb` and `start_schedule_capacity_test.rb`.
+
+For compact groups, 24–31 tied wildcard contenders can require 276–465 matches.
+Keep one sporting table but schedule alternating pairs in two phases only when
+the ordinary 256-match limit would be exceeded. Use the same ordered pairings
+in both, keep every contender and carry the first part's validated results in
+match order, not receipt order. The second part verifies their IDs, reconstructs
+participants from the first schedule and includes both parts even in provisional
+standings. Neither part changes the original group points. A further tie starts
+a new league among the remaining tied contenders without carrying over old wins.
+Keep the document budget and the ordinary single-phase checks unchanged. See
+`group_tiebreak_capacity_contract_test.rb` for reread, repeated ties, full
+administrative results, rejected tampering and entry into the knockout bracket.
+
 An authenticated successful coordination observation replaces its previous
 scheduled wake, even when the publication is now cancelled or has no next
 change. Do not retire a timer on a failed or unauthorized read; keep the normal
@@ -270,7 +291,8 @@ First-to-wins history spans multiple phases: draws do not consume a required
 win. Validate the whole series and each pairing with
 `Standings.validated_results(max_results: 4096)`, retaining its byte/node and
 identity/score checks. Do not use the ordinary `Standings.calculate` aggregate
-as a history validator: its unchanged 256-result limit belongs to one phase.
+as a history validator: its default 256-result limit belongs to one phase.
+Only a split wildcard league opts into a combined table of up to 512 results.
 Regressions: `knockout_win_series_capacity_test.rb` and
 `knockout_single_pair_history_test.rb` in `test/tournaments/`.
 
@@ -328,8 +350,10 @@ existing 64-step bound. Start and collection reuse complete match-document
 batches without removing fresh authorization at write boundaries.
 Return matches reverse the agreed seats. Result publication retains
 a copied canonical intent before its first network read. A failed read or lost
-acknowledgement must not silently discard a finished game. Conflicting results
-block progression instead of choosing an arbitrary winner.
+acknowledgement must not silently discard a finished game. For a normal
+result competing with a forfeit, retain the first complete result in the
+authenticated history and report the conflict. Do not select a winner from
+contradictory or incomplete evidence.
 
 Tournament matches cannot be saved or resumed from private archives. The shared
 UI hides Save, and service/result boundaries reject archived or restored matches
@@ -393,7 +417,8 @@ The UI has one Current/My tournaments/Completed directory, a contextual
 dashboard, one Matches entry, separate results and optional date settings.
 Everyone sees all matches in the selected phase: unfinished own matches first,
 then other unfinished matches, then completed matches. There is no ownership
-or state filter. Opening the schedule selects the first unfinished own match. Later refreshes
+or state filter. Opening the schedule selects its summary, followed by the
+sorted match rows. Later refreshes
 preserve the selected match instead of jumping ahead. In-place updates must not
 refocus controls: native navigation already announces the selected item.
 Partnerships use `PublicPartnershipOperations` and the authenticated
@@ -401,9 +426,10 @@ Partnerships use `PublicPartnershipOperations` and the authenticated
 replacing it cancels the previous request. Acceptance names that exact request,
 both participants must still be unpaired, and an established pair must be
 dissolved before choosing another partner. Public organizers do not manually
-assign or break other people's confirmed pairs. Manual or scheduled Start
-completes the remaining even-sized unpaired roster through one recorded
-`pair_draw`, preserving established pairs. Odd unpaired counts produce the
+assign or break other people's confirmed pairs. Preserve established pairs
+when completing the unpaired roster. Under the current policy, manual Start
+records the draw in the phase change itself (seeded by its operation key).
+Scheduled completion uses a separate `pair_draw`. Odd unpaired counts produce the
 specific refusal before start, not an arbitrary leftover seat. Merely reading
 the directory, rules or results must not trigger that draw. The separate local
 participant-manager pilot is not the public pairing policy.
@@ -448,7 +474,10 @@ revives the tournament or grants entry to another game.
 
 ## Capacity and verification
 
-The default is 16 participants. A phase may contain at most 256 matches;
+The editor starts from 16 participants and lowers the suggested limit when
+necessary (for example to 12 for all three-player combinations or 10 for four,
+without rematches). A manually chosen limit is validated rather than silently
+replaced. A phase may contain at most 256 matches;
 preflight computes the schedule before publication. The form's selectable
 ceiling of 128 does not guarantee every format fits. Groups, rotating
 compositions or smaller limits can reduce the schedule.
@@ -481,7 +510,10 @@ must not replace or discard that pending operation.
 Accepting the same assignment again can intentionally produce an alias to one
 immutable plan record. `LocalTournamentDispatcher#target!` resolves that record
 before policies, availability, proposals and execution selection use its original
-intent. The storage validator still rejects foreign policy keys. The locally
+intent. This is a storage key, not an authorization token: revalidate the
+requested acceptance against current sources when opening or reserving a
+match. Reacceptance does not revive an expired credential. The storage
+validator still rejects foreign policy keys. The locally
 captured own heartbeat retains its original lookup token; its due check performs
 no backend I/O, and renewal revalidates the canonical target before writing.
 
@@ -489,6 +521,33 @@ Regressions: `local_plan_target_native_test.rb` covers changed selections and
 lost replies after durable replacement; `local_plan_alias_native_test.rb`
 covers two ordinary native form visits in both families; `dispatch_plan_alias_test.rb`
 covers alias configuration, renewal, invitations, admission and exactly one Start.
+`automatic_overview_test.rb` and `automatic_pairs_overview_test.rb` cover
+reopening a current root after an uncertain write. Restore a missing dispatch
+policy once; do not overwrite a manually selected limit. Select current roots
+using the publication generation and roster (including pair assignments).
+Keep old roots for reconciliation. Validate a fixed-team plan as one batch
+before reusing its reconstructed payloads, never separately for every match.
+The catalog captures the accepted lookup separately from the canonical
+selection. A results-only read of an existing policy neither prunes proposals
+nor reauthorizes a match. When checking a schedule, use the canonical digest
+from `ScheduleSource`, not the edit generation in column order.
+For a knockout transition, use the acceptance captured for the selected
+parent. A child of a reaccepted root pins that lookup as `parent_acceptance`
+without renaming the parent or moving its results. Expired authorization
+blocks advancing the phase, not inspecting the standings. See
+`automatic_phase_lifecycle_test.rb` for the group-to-final regression.
+This is not a migration of existing local fixtures. Reaccepting the root
+after a child has already been approved does not grant that child new
+authority. Do not silently substitute the latest parent acceptance or
+discard the existing receipts to get past a source conflict.
+
+In the local test hub, a publication still marked `prepared` after Check
+has not been submitted. Edit and save the draft to publish a new revision.
+An `attempted` operation, by contrast, may have reached storage: reconcile
+that operation instead of resubmitting its contents.
+
+Keep randomness from private local moves in the actor's committed envelope,
+not the shared receipt: even a draw index can identify a secret word.
 These scripts live under `test/tournaments/` and use isolated local storage,
 not authenticated remote account trials.
 

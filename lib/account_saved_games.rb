@@ -1,11 +1,14 @@
 require "zlib"
 require_relative "saved_game_archive"
+require_relative "network_errors"
 require_relative "tournaments/strict_json"
 
 # One complete private resource per archive; the list contains only its small
 # manifest. All calls belong in Tasks.run. No local copy/fallback is written.
 class AccountSavedGames < GameRoomSavedGameArchive
   class AccountChanged < IOError; end
+  class UploadUnconfirmed < IOError; end
+  class NoSpace < IOError; end
   PREFIX = "game-save-".freeze
   MAX_BYTES = 16 * 1024 * 1024
 
@@ -34,12 +37,16 @@ class AccountSavedGames < GameRoomSavedGameArchive
     raise IOError, "The saved game is too large" if data.bytesize > MAX_BYTES
     resources # Refresh the quota and usage together before uploading.
     limit = @resources.max_private_resources_bytes_per_user.to_i
-    raise IOError, "There is not enough private storage for this game" if limit <= 0 || @resources.used_size.to_i + data.bytesize > limit
+    raise NoSpace, "There is not enough private storage for this game" if limit <= 0 || @resources.used_size.to_i + data.bytesize > limit
     name = "#{PREFIX}#{row.fetch('id')}.json.deflate"
     meta = row.slice("id", "owner", "game", "saved_at", "players").merge(
       "format" => 1, "bytes" => json.bytesize, "sha256" => Digest::SHA256.hexdigest(json))
     encoded = JSON.generate(meta)
     raise IOError, "The saved game manifest is too large" if encoded.bytesize > 1024
+    upload_and_verify(row, name, data, encoded)
+  end
+
+  private def upload_and_verify(row, name, data, encoded)
     begin
       stored = with_account { @resources.upload(name, data, meta: encoded, timeout: 15) }
     rescue AccountChanged
@@ -53,6 +60,11 @@ class AccountSavedGames < GameRoomSavedGameArchive
     verified = manifest(stored)
     raise IOError, "The server did not confirm the saved game" unless verified && read_archive(verified) == row
     row
+  rescue AccountChanged
+    raise
+  rescue StandardError => error
+    raise unless error.is_a?(IOError) || error.is_a?(SystemCallError) || GameRoomNetworkErrors.expected?(error)
+    raise UploadUnconfirmed, 'The upload may have succeeded but readback was not confirmed'
   end
 
   # The journal contains metadata only. Claim is durable BEFORE the only upload;

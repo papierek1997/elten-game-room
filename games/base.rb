@@ -93,11 +93,23 @@ module GameRoomGames
       controller_change_phase_error(replay)
     end
 
+    # Giving up control while staying at the table is distinct from leaving.
+    def master_transfer_error(replay, recipient:)
+      controller_change_error(replay)
+    end
+
     # Replacing one place need not transfer another player's private input.
     # The default remains conservative for existing private-protocol games.
     def participant_replacement_error(replay, player:, replacement: nil)
       return _("Players cannot be replaced in a tournament with private hands. The same player can rejoin the table.") if replay&.state&.dig(:private_cards)
+      return _("Choose a player in the current game.") if fixed_participant?(replay, player)
+      return _("This participant cannot replace the selected player.") if fixed_participant?(replay, replacement)
       controller_change_error(replay, replacement: replacement == nil)
+    end
+
+    # A role with a historical identity cannot be inherited by a seat swap.
+    def fixed_participant?(_replay, _participant)
+      false
     end
 
     # Called only for an unfinished game. Models owning private commitments
@@ -119,6 +131,9 @@ module GameRoomGames
     # Most games can share their UI model. A cached reducer may keep an
     # independent instance for the presenter's ordered historical prefixes.
     def build_presentation_game; self; end
+    # Read-only checks run before a tournament can acquire its start intent.
+    # Consuming an attempt must still wait until after that authorization.
+    def start_preflight_error(_program, **_context); nil; end
     def build_start_guard(_program, user:, **_services); nil; end
     def build_table_preparation(_program); nil; end
     def build_option_editor_extension(_program, _options); nil; end
@@ -344,8 +359,18 @@ module GameRoomGames
       end.map(&:first)
     end
 
+    # The original seats are still authoritative for replay and scoring.
+    def current_room_players(_replay, players)
+      players
+    end
+
+    # Subclasses can supply a state such as "all in" with super { ... }.
+    # That information never replaces an absent player's connection status.
     def participant_status(_replay, _participant, connected: true)
-      connected ? nil : _("disconnected")
+      detail = yield if block_given?
+      return detail if connected
+      return _("disconnected") if detail.nil?
+      [_("disconnected"), detail].join("; ")
     end
 
     def active_actors(replay)
@@ -457,6 +482,10 @@ module GameRoomGames
       else
         _("This move is not available.")
       end
+    end
+
+    def automatic_storage_error(_replay)
+      _("The automatic move was not sent. Local game data could not be read or saved.")
     end
 
     # An optional local cue follows an event's speech, without delaying play.

@@ -1,15 +1,20 @@
 require_relative "table_watch"
 require_relative "game_room_notifications"
+require_relative "game_room_login"
 
 module GameRoomTableWatchRuntime
-  def table_watch_repository
+  def table_watch_repository(login)
+    client = GameRoomLogin::Client.new(EltenLink::Client.new, self, login)
     GameRoomTableWatch::Preferences.new(
-      EltenLink::Apps.table(EltenLink::Client.new, server_app_uuid, GameRoomTableWatch::TABLE), games: self::GAME_REGISTRY.ids)
+      EltenLink::Apps.table(client, server_app_uuid, GameRoomTableWatch::TABLE), games: self::GAME_REGISTRY.ids)
   end
 
   def table_watch_receiver
-    user = Session.name.to_s
-    if !@table_watch_receiver || !@table_watch_receiver.user.casecmp?(user)
+    login = @table_watch_login ||= GameRoomLogin.capture(self)
+    if !@table_watch_receiver || !login.current?(respond_to?(:app_runtime) ? app_runtime : nil) ||
+        !@table_watch_receiver.user.casecmp?(login.user)
+      @table_watch_login = GameRoomLogin.capture(self)
+      user = @table_watch_login.user
       @table_watch_sender&.close
       @table_watch_sender = nil
       @table_watch_loader&.close
@@ -67,10 +72,11 @@ module GameRoomTableWatchRuntime
     @table_watch_loader = GameRoomBackground::Work.new(runtime: runtime)
     @table_watch_load_state = :loading
     user = receiver.user
+    login = @table_watch_login
     admitted = GameRoomBackground.admit(@table_watch_loader) do
       # Preferences need no timestamp. The receiver defers notifications until
       # the native clock is ready; a cold clock must not fail this one-off load.
-      table_watch_repository.load(user)
+      table_watch_repository(login).load(user)
     end
     unless admitted
       @table_watch_loader.close
@@ -122,8 +128,10 @@ module GameRoomTableWatchRuntime
   def announce_new_public_table(row)
     receiver = table_watch_receiver
     @table_watch_sender ||= begin
-      client = EltenLink::Client.new
-      GameRoomTableWatch::Sender.new(user: receiver.user, repository: table_watch_repository,
+      login = @table_watch_login
+      client = GameRoomLogin::Client.new(EltenLink::Client.new, self, login)
+      GameRoomTableWatch::Sender.new(user: receiver.user, repository: table_watch_repository(login),
+        current_user: -> { login.user if login.active?(self) },
         variant: ->(table) { GameRoomTableVariant.payload(self::GAME_REGISTRY.build(table["game"]), table["game_options"]) },
         clock: @table_watch_clock,
         online: -> { EltenLink::Users.online(client) }, send_notice: ->(user, metadata, expires) {

@@ -22,9 +22,10 @@ exported_location = nil
 expected_history = nil
 Dir.mktmpdir do |directory|
   library = GameRoomRecordings::Library.new(RecordingTest::Program.new(directory), account: 'Alice', current_account: -> { 'Alice' })
-  screen.instance_variable_set(:@save_table_history, lambda do |entries|
+  screen.instance_variable_set(:@save_table_history, lambda do |entries, players|
     assert(entries.map(&:text) == expected_history, 'Export differs from the displayed complete history')
-    exports << library.save_text(entries, game_name: 'Four in a Row', players: %w[Alice Bob])
+    assert(players == %w[Alice Bob], 'The wrong participants were exported')
+    exports << library.save_text(entries, game_name: 'Four in a Row', players: players)
     # Both return values must leave the table open. The separate dialog test
     # covers cancellation before writing and a failed file operation.
     exports.length.odd?

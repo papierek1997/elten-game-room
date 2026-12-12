@@ -146,7 +146,9 @@ module GameRoomTyping
         'levels' => @levels, 'next_word' => @next_word, 'word_index' => @word_index,
         'active_seconds' => active, 'typing_seconds' => typing, 'ready' => @ready,
         'word' => current_word, 'sequence_digest' => Digest::SHA256.hexdigest(@sequence.join("\0")),
-        'remaining' => deadline && [deadline - at.to_f, 0].max}
+        # A save while a restored prompt is still being spoken must keep
+        # the pending duration, not grant a fresh input window.
+        'remaining' => deadline ? [deadline - at.to_f, 0].max : @resume_remaining}
     end
 
     def restore_snapshot(data, buffer:, at: @clock.call)

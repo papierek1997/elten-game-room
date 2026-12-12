@@ -13,9 +13,12 @@ module GameRoomGames
   using GameRoomLocalization::Translations
   class Poker < CardGame
     include AccountCardReplay
+    include RecordedRules
+    RECORDED_RULES = %w[combined_pots].freeze
     def round_pause_seconds(_replay); GameRoomRoundPause::SECONDS; end
     def round_pause_deadline(replay); replay.state[:hand_resume_at]; end
     CARD_HAND_ORDER = PLAYROOM_HAND_ORDER
+    BASE_BET = 10
     def player_spatial_audio?; true; end
     VARIANTS = GameRoomLocalization.catalog_data do
       [
@@ -83,6 +86,11 @@ module GameRoomGames
     private :betting_sound_cue
 
     def notification_option_keys(_options); %w[variant deck]; end
+    def session_history_capacity(options)
+      values = normalize_options(options)
+      unit = USES_BLINDS.call(values) ? 2 * values['small_blind'].to_i : BASE_BET
+      32_768 if unit.positive? && values["starting_chips"].to_i >= 500 * unit
+    end
 
     def id
       "poker"
@@ -91,8 +99,7 @@ module GameRoomGames
     def eliminated_from_game?(replay, viewer)
       player = player_key(replay.state, viewer)
       return false unless player && replay.state.fetch(:stacks, {}).key?(player)
-      replay.state[:stacks][player] <= 0 &&
-        ([:hand_complete, :finished].include?(replay.state[:phase]) || hand_for(replay.state, player).empty?)
+      replay.state[:stacks][player] <= 0 && !playing_all_in?(replay.state, player)
     end
 
     def name
@@ -137,7 +144,7 @@ module GameRoomGames
         DECK_OPTION.call,
         OptionDefinition.new(key: "starting_chips", label: _("Starting chips"), kind: :integer, default: 1_000),
         OptionDefinition.new(key: "small_blind", label: _("Small blind"), kind: :integer, default: 5, visible_if: USES_BLINDS),
-        OptionDefinition.new(key: "big_blind", label: _("Big blind"), kind: :integer, default: 10,
+        OptionDefinition.new(key: "big_blind", label: _("Big blind"), kind: :integer, default: BASE_BET,
           visible_if: ->(_options) { false }),
         OptionDefinition.new(key: "ante", label: _("Ante in five-card draw"), kind: :integer, default: 5,
           visible_if: ->(options) { DRAW_VARIANT.call(options) && !options["draw_uses_blinds"] }),
@@ -186,8 +193,10 @@ module GameRoomGames
 
     def new_game_options(options)
       values = super
-      return values unless USES_BLINDS.call(values)
-      values.merge('big_blind' => 2 * values['small_blind'])
+      return values.merge('big_blind' => 2 * values['small_blind']) if USES_BLINDS.call(values)
+
+      # Ante games use a fixed opening unit, not the hidden Hold'em controls.
+      values.merge('big_blind' => BASE_BET, 'blind_interval' => 'never')
     end
 
     def option_editor_changes(_previous, current)
@@ -440,8 +449,8 @@ module GameRoomGames
 
     def participant_status(replay, participant, connected: true)
       player = player_key(replay.state, participant)
-      return _("all in") if player != nil && replay.state[:all_in][player] && [:betting, :exchange].include?(replay.state[:phase])
-      return _("out") if player != nil && replay.state[:stacks][player].to_i <= 0
+      return super { _("all in") } if player && playing_all_in?(replay.state, player)
+      return super { _("out") } if player != nil && replay.state[:stacks][player].to_i <= 0
       super
     end
 
@@ -580,6 +589,12 @@ module GameRoomGames
     end
 
     private
+
+    # During private delivery and a five-card exchange even a live hand
+    # can have no cards. Only settlement ends the player's claim on the pot.
+    def playing_all_in?(state, player)
+      state[:all_in][player] && ![:hand_complete, :finished].include?(state[:phase])
+    end
 
     FORCED_BETS = %w[small_blind big_blind ante].freeze
     HAND_PAUSE_SECONDS = GameRoomRoundPause::SECONDS
@@ -904,7 +919,7 @@ module GameRoomGames
       eligible = contenders(state)
       ranks = eligible.to_h { |player| [player, hand_rank(hand_for(state, player) + state[:community])] }
       contributions, refund = settle_uncalled_chips(state)
-      pots = side_pots(contributions, eligible)
+      pots = side_pots(contributions, eligible, combine: state[:options]["combined_pots"])
       payouts = Hash.new(0)
       eligible.each do |player|
         cards = hand_for(state, player).sort_by { |card| playing_sort_key(card) }.map { |card| poker_card_label(card) }.join(', ')
@@ -1032,7 +1047,7 @@ module GameRoomGames
       [contributions.merge(player => largest - excess), message]
     end
 
-    def side_pots(contributions, eligible)
+    def side_pots(contributions, eligible, combine: true)
       levels = contributions.values.select(&:positive?).uniq.sort
       previous = 0
       levels.each_with_object([]) do |level, pots|
@@ -1044,6 +1059,10 @@ module GameRoomGames
         if candidates.empty? && !pots.empty?
           # All contenders of a side pot can time out during the exchange.
           # Their matched chips are dead money, not chips to erase.
+          pots.last[:amount] += amount
+        elsif combine && pots.last && pots.last[:eligible] == candidates
+          # A folded player's lower contribution does not create another
+          # side pot. Divide once, so an odd chip is not awarded twice.
           pots.last[:amount] += amount
         elsif !candidates.empty?
           pots << { amount: amount, eligible: candidates }
@@ -1624,9 +1643,12 @@ module GameRoomGames
         announcement_shortcut(key: "g", label: _("read your best combination"), message: cards.empty? ? _("You have no cards.") : best_combination_text(cards + board)),
         announcement_shortcut(key: "l", label: _("read the blinds"), message: _("Blinds: %{small} and %{big}.") % { small: current_small_blind(state), big: current_big_blind(state) })
       ]
-      1.upto(state[:options]["variant"] == "draw" ? 5 : 7) do |number|
-        card = state[:options]["variant"] == "draw" || number <= 2 ? cards[number - 1] : board[number - 3]
-        result << announcement_shortcut(key: number.to_s, label: _("read card %{number}") % { number: number }, message: card == nil ? _("No card in position %{number}.") % { number: number } : poker_card_label(card))
+      draw = state[:options]["variant"] == "draw"
+      1.upto(draw ? 5 : 7) do |number|
+        card = draw || number <= 2 ? cards[number - 1] : board[number - 3]
+        result << announcement_shortcut(key: number.to_s, label: _("read card %{number}") % { number: number },
+          hand_id: draw ? "poker_exchange" : nil, hand_position: draw ? number : nil,
+          message: card == nil ? _("No card in position %{number}.") % { number: number } : poker_card_label(card))
       end
       result
     end
@@ -1765,7 +1787,12 @@ module GameRoomGames
     end
 
     def active_text(state)
-      _("In: %{active}; folded: %{folded}.") % { active: contenders(state).length, folded: state[:folded].count { |_player, folded| folded } }
+      return private_status_text(state) if state[:private_cards] && private_waiting?(state)
+
+      names = ->(players) { players.empty? ? _("None") : players.map { |p| participant_name(p) }.join(", ") }
+      active = contenders(state)
+      folded = state[:players].select { |p| state[:folded][p] }
+      _("In: %{active}; folded: %{folded}.") % { active: names.call(active), folded: names.call(folded) }
     end
   end
 end

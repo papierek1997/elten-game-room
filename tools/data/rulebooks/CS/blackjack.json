@@ -67,10 +67,10 @@
       },
       "paragraphs": [
         {
-          "cs": "Po posledním kole vyhrává nejvyšší zůstatek. Shoda na prvním místě znamená remízu. Výchozí hra má deset kol a sto žetonů na hráče. Pokud všichni přijdou o žetony, hra skončí dřív."
+          "cs": "Po posledním kole vyhrává nejvyšší zůstatek. Hráči se stejným nejlepším výsledkem vyhrávají společně. Remíza nastane, jen když mají všichni stejný výsledek. Výchozí hra má deset kol a sto žetonů na hráče. Pokud všichni přijdou o žetony, hra skončí dřív."
         },
         {
-          "cs": "V rozšířené hře klávesou D zdvojnásobíš sázku a dobereš jedinou kartu. Klávesou P rozdělíš dvě karty stejné hodnoty do dvou rukou za druhou sázku. Každou hraješ zvlášť; znovu ji dělit ani zdvojnásobit nesmíš. Rozdělená esa dostanou po jedné kartě. Za součet 21 v rozdělené ruce se prémie za blackjack nevyplácí."
+          "cs": "V rozšířené hře klávesou D zdvojnásobíš sázku a dobereš jedinou kartu. Klávesou P rozdělíš dvě karty stejné výše, například dvě dámy, do dvou rukou za druhou sázku. Každou hraješ zvlášť; znovu ji dělit ani zdvojnásobit nesmíš. Rozdělená esa dostanou po jedné kartě. Za součet 21 v rozdělené ruce se prémie za blackjack nevyplácí."
         }
       ]
     },

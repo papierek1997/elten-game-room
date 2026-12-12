@@ -126,7 +126,7 @@
           "en": "When a player's bank reaches or passes 1,000, finish the current round of turns. Only players later in the established order still take a turn; those who have already played in this round do not get an extra one."
         },
         {
-          "en": "For example, if the second of four players reaches 1,000, the third and fourth finish their turns. The highest banked score wins, even if someone else was first to reach the target. Equal highest scores draw."
+          "en": "For example, if the second of four players reaches 1,000, the third and fourth finish their turns. The highest banked score wins, even if someone else was first to reach the target. Players tied for first share the win. If everyone ties, the game ends in a draw."
         }
       ]
     },

@@ -183,7 +183,7 @@
           "pl": "Po wyczerpaniu talii wcześniej odrzucone karty są tasowane i ponownie służą do dobierania. Ostatnią odrzuconą kartę nadal możesz dobrać skrótem Shift+D. Jeśli nie ma już skąd dobrać karty, możesz wykładać i dokładać bez dobierania."
         },
         {
-          "pl": "Jeśli nie ma skąd dobrać kart i przez dwie pełne kolejki nikt nie wyłoży ani nie dołoży karty z ręki, runda się kończy. Każdy zachowuje punkty zdobyte za wyłożenia, lecz nie ma zwycięzcy rundy ani premii za jej zakończenie."
+          "pl": "Runda kończy się, jeśli przez dwa pełne okrążenia stołu nikt nie dobierze ani nie zagra karty z ręki. Gdy można dobrać tylko ostatnią odrzuconą kartę, zabranie jej i odrzucenie z powrotem bez zmiany ręki nie liczy się jako dobranie. Każdy zachowuje punkty zdobyte za wyłożenia, lecz nie ma zwycięzcy rundy ani premii za jej zakończenie."
         }
       ]
     },

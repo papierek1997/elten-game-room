@@ -64,12 +64,16 @@ module GameRoomTyping
     attr_reader :text, :tokens, :sentences
     ABBREVIATIONS = %w[np. itp. itd. tj. tzn. dr. prof. ul. godz. nr. ok.].freeze
 
-    def initialize(text)
-      @text = KeyboardText.normalize(text).strip.freeze
-      invalid = KeyboardText.unsupported_normalized(@text)
+    def self.checked_text(text)
+      normalized = KeyboardText.normalize(text).strip.freeze
+      invalid = KeyboardText.unsupported_normalized(normalized)
       raise UnsupportedCharacters, invalid unless invalid.empty?
-      raise ArgumentError, 'text has no words' if @text.empty?
+      raise ArgumentError, 'text has no words' if normalized.empty?
+      normalized
+    end
 
+    def initialize(text)
+      @text = self.class.checked_text(text)
       @tokens, @sentences = [], []
       current = []
       @text.split(/\s+/).each do |word|

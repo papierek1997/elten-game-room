@@ -138,6 +138,7 @@ module GameRoomGames
       choices = state[:rolls] == 0 ? [] : [GameSurfaces::ScoreChoice.new(id: "stand", value: "stand",
         label: GameRoomContent.utf8(_("Keep this hand: %{hand}") % {hand: hand_name(state[:dice], state[:options]["variant"])}))]
       GameSurfaces::RollAndScoreSpec.new(id: "dice_poker", header: header,
+        score_prompt: _("Keep this hand"),
         dice: state[:dice].each_with_index.map { |value, index| GameSurfaces::Die.new(id: "d#{index}", value: value, sides: 6, held: true, enabled: true) },
         categories: choices, can_roll: state[:rolls] < throw_limit(state), force_categories: state[:rolls] >= throw_limit(state),
         empty_label: GameRoomContent.utf8(_("Roll the dice first")), roll_number: state[:rolls])
@@ -177,16 +178,26 @@ module GameRoomGames
 
       variant = state[:options]["variant"]
       pots = auction_pots(state)
-      key = [variant, actor, pots, throw_limit(state)]
+      limit = throw_limit(state)
+      opening = state[:turn].zero? && state[:options]["opener_limit"]
+      key = [variant, actor, pots, limit, opening]
       if @bot_plan_key != key
-        utility = GameRoomDicePokerStrategy.pot_value(variant, pots, actor, {}, attempts: throw_limit(state))
-        @bot_plan_key, @bot_plan = key, GameRoomDicePokerStrategy::Plan.new(variant, utility)
+        utility = GameRoomDicePokerStrategy.pot_value(variant, pots, actor, {}, attempts: limit)
+        # Stopping now also caps the opponents' rolls, including in lookahead.
+        early = {}
+        if opening
+          (1...limit).each do |spent|
+            early[limit - spent] = GameRoomDicePokerStrategy.pot_value(variant, pots, actor, {}, attempts: spent)
+          end
+        end
+        @bot_plan_key, @bot_plan = key, GameRoomDicePokerStrategy::Plan.new(variant, utility, early_stands: early)
       end
-      return @bot_plan.stand(state[:dice].sort) + 1e-9 if action["action"] == "score"
+      remaining = limit - state[:rolls]
+      return @bot_plan.stand(state[:dice].sort, remaining) + 1e-9 if action["action"] == "score"
 
       indices = die_indices(action["die_ids"])
       keep = state[:dice].each_with_index.filter_map { |value, index| value unless indices.include?(index) }.sort
-      @bot_plan.roll(keep, throw_limit(state) - state[:rolls])
+      @bot_plan.roll(keep, remaining)
     end
 
     def event_sound_cues(event:, before_replay:, after_replay:, history:, viewer:, random_variant:)
@@ -238,10 +249,10 @@ module GameRoomGames
 
     def settle_chip_round(state,event_id,history)
       reveal_poker_hands(state, event_id, history)
-      auction_pots(state).each do |pot|
+      settlement_pots(state).each do |pot|
         eligible = pot[:eligible]
-        if eligible.empty? || pot[:contributors].one?
-          pot[:contributors].each { |p| state[:chips][p] += pot[:slice] }
+        if eligible.empty? || pot[:payments].one?
+          pot[:payments].each { |p, paid| state[:chips][p] += paid }
           next
         end
         ranks = eligible.to_h { |p| [p,eligible.one? ? [0] : GameRoomDicePokerHands.rank(state[:hands].fetch(p),state[:options]["variant"])] }

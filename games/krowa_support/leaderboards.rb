@@ -140,6 +140,9 @@ module GameRoomGames
       when :history_unavailable
         alert(_("Attempt lists are not enabled on the server yet. You can publish the result without the list."))
         false
+      when :history_conflict
+        alert(_("Some rounds were already saved without attempt lists. You can only publish this result without the lists."))
+        :history_conflict
       when :published
         alert(_("Word Tower result published."))
         show_tower_ranking

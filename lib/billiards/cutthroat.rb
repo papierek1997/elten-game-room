@@ -49,7 +49,9 @@ module GameRoomBilliards
       state[:balls].each { |b| b.status = :potted if owner(b.id) == actor }
       alive = (0..2).select { |seat| remaining(state, seat) > 0 }
       return Rules.finish_rack(state, alive.first) if alive.length == 1
-      state[:turn], state[:hand], state[:choices], state[:decision] = next_player(state, actor), nil, [], nil
+      # No stroke took place. Pass on the placement right from the break
+      # or foul, including when the cue ball is still in a pocket.
+      state[:turn], state[:choices], state[:decision] = next_player(state, actor), [], nil
     end
     def resolve(state, before, result, data)
       actor, pots = before[:turn], Rules.pot_ids(result)
