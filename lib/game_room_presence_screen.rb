@@ -18,6 +18,7 @@ class GameRoomPresenceScreen
     refresh = Button.new(GameRoomContent.utf8(_("Refresh")))
     back = Button.new(GameRoomContent.utf8(_("Back")))
     @form = GameRoomUI::StatisticsForm.new([@summary, refresh, back], program: @program, quiet: true)
+    @form.close_unless(&@valid)
     @form.cancel_button = back
     @form.statistics_update = method(:update)
     refresh.on(:press) { request_data }

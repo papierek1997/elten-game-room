@@ -81,7 +81,12 @@ module GameRoomGames
       state[:draw_discards] = []
       state[:private_discarded] = state[:players].to_h { |player| [player, []] }
       state[:recycle] += 1
-      GameRoomPrivateCardDealing.recycle(state, cards, players: seated_players(state))
+      # Preserve the receipt list of existing hands. If everybody went
+      # all-in, use the original deal: a five-card exchange can temporarily
+      # leave even a player still in the hand with no cards and no chips.
+      required = seated_players(state)
+      required = state[:private_required].reject { |player| state[:folded][player] } if required.empty?
+      GameRoomPrivateCardDealing.recycle(state, cards, players: required)
     end
 
     def advance_community_street(state, event_id, history)

@@ -29,6 +29,22 @@ module GameSurfaces
       # Let the host refresh its normal snapshot before reading our metadata.
       key_pressed?(0x26) if native
       frame = GameRoomAudioBall::Keyboard.frame if native
+      # On quiet resume the key snapshot was collected before reactivation,
+      # so the ordered observer could not see it. Recover a single fresh tap
+      # only; held keys, ambiguous order and the pre-blur frame stay ignored.
+      if @blur_snapshot && frame && frame.reset && frame.empty? && frame.changes.empty?
+        result = EltenAPI::KeyboardState.current
+        if result.object_id != @blur_snapshot
+          taps = KEYS.keys.select { |code| result.first_pressed[code] && !result.held[code] }
+          if taps.one?
+            code = taps.first
+            modified = modified_when_pressed?(code)
+            frame = GameRoomAudioBall::Keyboard::Frame.new([[code, modified, true]], frame.held,
+              changes: [[code, true, modified], [code, false, false]], reset: true)
+          end
+        end
+      end
+      @blur_snapshot = nil
       # held? in the UI may already see a later Windows state than pressed?.
       # Use the same native snapshot for both, not that asynchronous peek.
       down = if frame
@@ -103,6 +119,7 @@ module GameSurfaces
     end
 
     def clear_input
+      @blur_snapshot = nil
       @pending.clear
       reset_defense_input
       @blocked = KEYS.keys.select { |code| key_held?(code) }
@@ -118,10 +135,12 @@ module GameSurfaces
 
     def blur
       deactivate_input
+      @blur_snapshot = EltenAPI::KeyboardState.current.object_id if defined?(EltenAPI::KeyboardState)
       super if defined?(super)
     end
 
     def deactivate_input
+      @blur_snapshot = nil
       @pending.clear
       reset_defense_input
       GameRoomAudioBall::Keyboard.deactivate(self)

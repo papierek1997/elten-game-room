@@ -197,9 +197,10 @@ module GameSurfaces
     def initialize(spec, state: {})
       raise ArgumentError, 'A challenge needs an identity' if spec.challenge_id.to_s.empty?
 
-      @spec, @pending, @press_id = spec, [], state_value(state, 'press_id', 0).to_i
-      @presentation = projection(spec.view)
       state = {} unless state_value(state, 'challenge_id', spec.challenge_id) == spec.challenge_id
+      @spec, @pending = spec, []
+      @press_id = [state_value(state, 'press_id', 0).to_i, spec.view[:last_press].to_i].max
+      @presentation = projection(spec.view)
       @field = build_field(state).attach_duck_surface(self)
       if @presentation[:auto_submit_length]
         # Native edits (including paste) emit :change; set_text used to restore
@@ -246,6 +247,7 @@ module GameSurfaces
     end
 
     def present(view)
+      @press_id = [@press_id, view[:last_press].to_i].max
       updated = projection(view)
       changed_phase = updated[:boundary] != @presentation[:boundary]
       @presentation = updated
@@ -452,7 +454,8 @@ module GameSurfaces
         @field.header = @presentation[:header]
       end
       if @presentation[:mode] == :text
-        @field.flags = if @presentation[:preparing] || @presentation[:session_paused]
+        listening = @spec.kind == 'count_ducks' && @presentation[:phase] == :listening
+        @field.flags = if listening || @presentation[:preparing] || @presentation[:session_paused]
           @field.flags.to_i | EditBox::Flags::ReadOnly
         else
           @field.flags.to_i & ~EditBox::Flags::ReadOnly

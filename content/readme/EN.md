@@ -20,12 +20,18 @@ gameplay, scoring and controls.
 - [Sounds and playing in the background](#sounds-and-playing-in-the-background)
 - [Languages](#languages)
 - [Saved games and history](#saved-games-and-history)
+  - [Saving a game to resume later](#saving-a-game-to-resume-later)
+  - [Histories and replays](#histories-and-replays)
 - [Leaderboards](#leaderboards)
 - [Statistics](#statistics)
 - [Shortcut reference](#shortcut-reference)
 - [Tournaments](#tournaments)
+  - [Signing up and choosing a partner](#signing-up-and-choosing-a-partner)
+  - [Starting a match](#starting-a-match)
+  - [Creating a tournament](#creating-a-tournament)
+  - [Points and ties](#points-and-ties)
 - [Helping improve the program](#helping-improve-the-program)
-  - [Reporting Quiz questions](#reporting-quiz-questions)
+  - [Reporting errors in questions](#reporting-errors-in-questions)
   - [Your own question sets](#your-own-question-sets)
 - [Authors and licence](#authors-and-licence)
 
@@ -42,10 +48,10 @@ for audio games, where the direction of sound matters.
 4. Select “Start game”. F1 explains the available actions;
    Ctrl+F1 opens the game's rules.
 
-You do not have to create a table. “Join a table” lets you choose a game
-and browse existing tables. You can also accept an invitation or use
-the widget on ELTEN's main screen. When choosing a game to create or join
-a table, you hear a short description after its name.
+To play at an existing table, choose “Join a table”, then select a game and a
+table. You can also accept an invitation or choose a table in the widget on
+ELTEN’s main screen. Whether you’re creating a table or joining one, you’ll hear
+a short description after each game’s name.
 
 Opening Power Games again in the same copy of ELTEN returns to its existing
 window rather than opening another one. At startup, the program may offer
@@ -66,7 +72,7 @@ rankings can still work when the server permits access.
 Power Games includes 58 games, ranging from cards and board games to word
 games, typing practice and games built around listening and quick reactions.
 
-- Card games: 3-5-8 (including Mizerka 7–5–1 and four-player 5–4–2–2), 99, 1000 miles, Biblios, Blackjack, Bouillabaisse,
+- Card games: 3-5-8, 99, 1000 miles, Biblios, Blackjack, Bouillabaisse,
   Bridge, Belote, Cribbage, French Tarot, Hearts, Jass, Makao, Spades, Poker,
   Rummy, Scopa, 1000 card game (Thousand), UNO, War and Scientific War.
 - Board and strategy games: Ludo, Four in a Row, Go, Tic-tac-toe, Mahjong,
@@ -76,15 +82,12 @@ games, typing practice and games built around listening and quick reactions.
 - Other games of chance: Bingo and Roulette.
 - Words and knowledge: Cash Auction, Krowa, Typoholism, Countries and cities, Quiz Party,
   Scrabble and Taboo.
-- Audio action games: Billiards, Axel Pong, Audio Ball, Darts and Deathmatch.
+- Action games: Billiards, Axel Pong, Audio Ball, Darts and Deathmatch.
 
 Games use virtual chips only.
 
 Variants, player counts and bot support depend on the game. You can read
 each game's rules in the program before creating a table.
-
-Taboo requires communication with the other players. You can use an ELTEN
-conference, another communication app or play in person.
 
 ## Tables and playing together
 
@@ -134,14 +137,20 @@ When the channel creator disconnects, the table invitation disappears.
 People already connected can keep talking. Switching from another conference
 requires confirmation. Your microphone and push-to-talk settings stay unchanged.
 
-When leaving a table whose conference you are connected to, there are three
-choices: “No” keeps you at the table, “Yes” leaves both the table and the
-conversation, and “Leave only the table” lets you keep talking.
+If you try to leave the table while connected to its conference, you have three
+choices:
+
+- “No” — stay at the table and keep talking.
+- “Yes” — leave both the table and the conversation.
+- “Leave only the table” — leave the table but keep talking.
 
 Ctrl+Shift+M or the table's context menu mutes or unmutes your microphone;
 a message confirms its state. While connected, “Channel space” appears after
 the conversation button. Use the arrow keys to move and Shift+Left or
 Shift+Right to turn, just as in the conference window.
+
+Taboo requires communication with the other players. You can use an ELTEN
+conference, another communication app or play in person.
 
 ### The host, bots and teams
 
@@ -160,10 +169,10 @@ replace a departing player with a bot. Each game's rules explain replacement
 limits and what happens after a disconnection; tournament matches also have
 the restrictions described in the tournament chapter.
 
-Choose teams in a separate window. You can randomise them, change an
-assignment with Enter or move people with Shift+Up and Shift+Down.
-Confirming returns to the table; “Start game” begins play.
-Teams need not be set up again for another game with the same participants.
+Set up teams in a separate window. You can draw teams at random or select a
+player and press Enter to change their team. Use Shift+Up or Shift+Down to change
+the order of the players. Confirm the teams to return to the table, then choose
+“Start game”. You can keep the same teams if you play again with the same people.
 
 You do not have to close the table to play again. The host can end the
 current game with Ctrl+Q and change the next game's settings with Ctrl+X
@@ -214,10 +223,10 @@ the previous window. Each game's help also has a separate shortcut list.
 Some games provide personal settings or toggles through Ctrl+P and the table
 menu. These change your own experience, not the shared variant set by the host.
 
-In games with a five-second break between rounds, the host can press Shift+P
-in the game area during the break to pause for longer. Pressing Shift+P again
-ends the break immediately. Chat and history remain available while paused.
-In Poker, time between hands does not count towards the next blind increase.
+Some games pause for five seconds between rounds. If you’re hosting and need more
+time, press Shift+P in the game area during the break. Play stays paused until
+you press Shift+P again. The next round then starts straight away. Everyone can
+still use chat and history during the pause.
 
 ### Sorting cards and finding a playable move
 
@@ -228,19 +237,21 @@ including across suits or colours. If a command such as drawing a card
 appears below the cards, press Down after the hand's last card to reach it.
 The suit or colour cycle stays the same even when the cards are interleaved.
 
-In card games that support shared hand sorting:
+If your game supports sorting, use these shortcuts to arrange your hand:
 
 - Shift+C sorts cards by suit or colour.
 - Shift+H sorts cards by rank or value.
 
-In 1000 miles, Shift+M restores the order in which you received the cards.
-The initial hand layout depends on the game and variant; your chosen sorting
-stays active when you receive more cards.
+The game and variant determine the initial order. New cards follow your chosen
+sort order. Where available, Shift+M restores the order in which you received
+your cards.
 
-The shortcut for the current sorting mode reverses the card order. Z and Shift+Z move to
-the next or previous playable card or tile. If there is only one unambiguous
-play, the shortcut may make that move immediately. Availability depends
-on the game and variant; check F1 in the game area.
+If the hand is already sorted by suit, press Shift+C to reverse the order. For
+cards sorted by rank, use Shift+H.
+
+Z finds the next playable card or tile. Shift+Z finds the previous one. If there
+is only one possible move, the shortcut may play it straight away. Press F1 in
+the game area to check whether these shortcuts are available in your variant.
 
 ## Deathmatch map editor
 
@@ -411,18 +422,20 @@ afterwards the menu track returns. These choices affect only what you hear.
 On the first launch, Power Games offers to download optional game soundtracks
 (about 84 MB). You can download them later under Settings → Sounds, using
 “Download game soundtracks”. Once installed, the button becomes “Remove
-downloaded game soundtracks”. If the download stops after some tracks have
-been saved, you can resume it or remove those tracks. Use “Play downloaded game soundtracks” to turn
-them on or off. If you enable a custom in-game file, it takes priority.
-“Game soundtrack volume” applies to both. On either background music control,
-press Up to raise the volume or Down to lower it. In Typoholism's Survival
-mode, you hear the music that times the round.
+downloaded game soundtracks”. If the download stops after some tracks have been
+saved, you can resume it or remove those tracks.
+
+Use “Play downloaded game soundtracks” to turn them on or off. If you enable a
+custom in-game file, it takes priority. “Game soundtrack volume” applies to both.
+On either background music control, press Up to raise the volume or Down to lower
+it.
 
 3D sound (HRTF) is on by default. In supported games, it helps identify
 players by the direction of their moves: you hear yourself in the centre
 and others in front of you, from left to right according to their seats.
-Use the list below its switch to choose the games where it applies.
-Audio games have their own sound layout, independent of this setting.
+Use the list below the switch to choose which games use HRTF, including
+Billiards. Axel Pong, Audio Ball, Darts and Deathmatch have their own sound layout
+and are not affected by this setting.
 Shared effects, such as winning or shuffling, stay in the centre.
 
 Moving to messages, a conference or another program does not pause play.
@@ -430,7 +443,8 @@ In Settings → General, choose separately:
 
 - whether table announcements are spoken outside the table window;
 - whether to play your turn signal;
-- whether switching windows mutes all games, only audio games or none.
+- whether switching windows mutes all games, only audio games
+  (Axel Pong, Audio Ball, Darts and Deathmatch) or none.
 
 Game sounds are not muted by default. Background muting does not silence
 the separate turn signal, chat, invitations or people joining and leaving.
@@ -492,7 +506,7 @@ as ordinary text or use these shortcuts:
 - Ctrl+Home — first entry in the category.
 - Ctrl+End — last entry in the category.
 
-Categories let you read chat, game events or everything together.
+You can read chat, game events and room events separately or all together.
 The comma and period shortcuts also work while typing a message.
 Ctrl+Home and Ctrl+End retain their usual text navigation in editable fields.
 
@@ -504,17 +518,29 @@ replay from when you started following the game to the moment you save.
 Playing a match does not keep its replay permanently: use this command
 to retain it.
 
-Open “Saved games” → “Histories and replays”. Enter opens the selected text
-or replay player. On the player field, Space plays or pauses, S reads
-the score, T names the server and L reads your position in the recording.
-Use 1 and 2 for perspective; Axel Pong doubles also offers 3 and 4.
-Tab moves to the perspective and speed controls.
+Choose “Saved games” → “Histories and replays”. Select an entry and press Enter.
+A history opens as text. A replay opens in the player.
 
-Left and Right seek back or forward five seconds. A and N jump to the
-previous or next action, G and H to a point, and U and J to a set,
-where present. K returns to the beginning and E goes to the end.
-These keys work without Ctrl only on the player field. The context menu
-and F1 show the actions available for the open replay.
+### Replay controls
+
+In the playback field, use these keys without Ctrl:
+
+- Space — play or pause.
+- Left or Right — go back or forward five seconds.
+- A and N — previous and next action.
+- G and H — previous and next point.
+- U and J — previous and next set.
+- K and E — start and end of the recording.
+- S — hear the score.
+- T — hear who is serving.
+- L — check your position in the recording.
+- 1 and 2 — switch perspectives. In Axel Pong doubles, you can also use 3 and 4.
+
+Press Tab to change the listening perspective or playback speed. Not every
+recording has sets. Press F1 or open the context menu to find out which commands
+you can use at the current position.
+
+### Storing and sharing recordings
 
 The library uses Power Games' own folder on this computer, separately
 for each account. Opening it detects added files and removes missing files
@@ -551,9 +577,8 @@ with Ctrl+P and enable publication. You can also publish previously saved record
 A separate option removes your public results while keeping the private copies.
 Turning publication off only stops new results from being shared.
 
-The same settings can separately show new private records in your local table
-history and disable or re-enable mouse and touchpad control for Darts. This
-control is enabled by default.
+In the same settings, you can have new personal records appear in the table
+history. Only you will see those entries.
 
 ### Krowa
 
@@ -623,6 +648,7 @@ This list covers the program's common controls. Use F1 for a specific game's com
 - F1 — help for the current location.
 - Ctrl+F1 — rules for the game at the table.
 - Ctrl+J — accept invitations in Power Games and the widget.
+- Ctrl+Shift+J — decline invitations in the Power Games main menu.
 - Ctrl+T — tournaments; Ctrl+Shift+T — your tournaments only. Both work in the lobby and widget.
 - F2 — lower the selected sound group's volume.
 - F3 — raise the selected sound group's volume.
@@ -697,10 +723,10 @@ Each entry includes the game, participant count and tournament status. These sho
 - Ctrl+E — manage it.
 - Ctrl+L — withdraw from it.
 
-The context menu shows the actions currently available, with their shortcuts.
-From the lobby or widget, Ctrl+T opens tournaments and Ctrl+Shift+T opens
-your tournaments only. An empty list stays limited to your tournaments.
-Ctrl+J opens the usual invitations, including tournament match invitations.
+In the main menu or the widget, press Ctrl+T to browse tournaments or
+Ctrl+Shift+T to see just yours. Ctrl+J opens table invitations, including
+invitations to tournament matches. The context menu lists the actions currently
+available and their shortcuts.
 
 F1 explains the controls in the current window; Escape goes back. Closing a window does not withdraw you from a tournament.
 
@@ -842,7 +868,7 @@ Press Ctrl+N on the tournament list. Choose the game, then its variant and ordin
 - Tournament name — the name other players will see.
 - Organizer's notes — optional text shown in the tournament rules.
 - Format — “Round robin” or “Groups and knockout”, explained below.
-- Participant limit — the maximum number of registered people, initially 16 and no more than 128. This counts people, not teams, even in pair tournaments. You do not have to fill every place before starting.
+- Participant limit — the maximum number of registered people, up to 128. The suggested limit is 16 or fewer, depending on the format. This counts people, not teams, even in pair tournaments. You do not have to fill every place before starting.
 - Players per match — the number at one table, not in the whole tournament. This choice appears when the game supports more than one match size.
 - Return matches — an extra fixture with the same players and a different seat order. This setting applies to round robin and group matches; knockout rounds and the final have separate settings.
 - “Dates and playing hours” — optional registration dates, start time and permitted playing periods.
@@ -907,7 +933,20 @@ A team counts as one participant. A match between two teams therefore awards 2�
 
 Match placings follow the game's outcome and scores. If the game does not provide enough information to rank the remaining participants, they share the place below the winner. In round robin and groups, a return fixture earns its own points.
 
-When tournament points are equal, the program compares results between the tied participants, then the difference between scores for and against, then scores for. It accounts for games where a lower score is better. An incomplete head-to-head comparison is skipped, and missing scores are not treated as zero. If the available criteria cannot break the tie, participants share a place; where qualification needs a decision, extra matches settle it. Shared places leave the following numbers unused: two participants tied for first are followed by third place, not second.
+If participants have the same number of tournament points, the game breaks the
+tie by comparing:
+
+1. Tournament points from matches between the tied participants. These count only if each tied participant has played every other tied participant the same number of times.
+2. The difference between scores for and against in the game itself.
+3. The total scored in the game itself.
+
+The last two comparisons require scores for every match played by each
+participant still tied. In games where a lower score wins, a lower difference and
+a lower total are better.
+
+If the tie stands, the participants share a place. For example, if two players
+tie for first, the next player is third. If the tie affects qualification, extra
+matches decide who advances.
 
 Players eliminated at the same knockout stage share a place. Scores are
 not compared between players eliminated from different groups.
@@ -1001,7 +1040,7 @@ You can send feedback in the program's ELTEN group or through [GitHub issues](ht
 
 Remove private information from logs before posting them.
 
-### Reporting Quiz questions
+### Reporting errors in questions
 
 In Quiz, Duck Racing and Cash Auction, Ctrl+B marks the current question and Ctrl+Shift+B marks the previous one. Neither shortcut opens a form, so you can keep playing. After leaving the table, choose Yes when asked whether you want to send reports, describe each problem and press Send. The form also shows the correct answer according to the set. The question and its answers are included automatically. Choosing No discards the marks; reports are not saved as drafts.
 
@@ -1014,7 +1053,12 @@ For your own set, enter a name, language and optional description, then choose
 “Save”. To add questions to an existing set, choose its language and press
 Enter, then select the set in the next window.
 
-Enter on a saved draft opens its menu:
+Press Enter on a saved draft. If the set has no categories yet, choose “Add a
+category” first. You can also create more categories as you write a question.
+Choose “Add a new category” at the end of the category list. The form keeps your
+question and selects the new category.
+
+The draft menu offers these commands:
 
 - “Add a question” — enter the question, the correct answer in the first field
   (A) and three wrong answers in B, C and D. Select a category.
@@ -1027,10 +1071,6 @@ Enter on a saved draft opens its menu:
 
 The first answer is correct in the creator form; during a game,
 the answers appear in a different order.
-
-Create at least one category before your first question. You can add more
-while writing: choose “Add a new category” at the end of the category list.
-Your question stays in the form and the new category is selected.
 
 “Save” keeps your work as a draft, including unfinished questions.
 Return to it later, even on another computer using the same account.

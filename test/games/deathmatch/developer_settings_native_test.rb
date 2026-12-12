@@ -116,9 +116,14 @@ puts 'PASS native Deathmatch developer category, Tab order, saved values, Cancel
 
 old_values = {'turn_step' => 1, 'turn_start_speed' => 45, 'turn_max_speed' => 459, 'turn_ramp' => 0.5, 'echo' => false}
 program = DeveloperSettingsProgram.new(key => config, 'deathmatch' => old_values)
+# These two fixtures replace the stored profile outside the running program.
+# Use the normal reload boundary so neither assertion sees the previous visit.
+program.send(:game_room_settings, reload: true)
+assert(program.stored['deathmatch'] == old_values, 'The fixture lost the original turning values')
 assert(program.send(:deathmatch_preferences).slice(*GameRoomDeathmatch::TurnSettings::DEFAULTS.keys) ==
   GameRoomDeathmatch::TurnSettings::DEFAULTS, 'Previous experimental turn defaults were not replaced')
 assert(!program.send(:deathmatch_preferences)['echo'], 'Turning migration changed audio preferences')
 new_values = old_values.merge('turn_hold_delay_ms' => 35)
 program = DeveloperSettingsProgram.new(key => config, 'deathmatch' => new_values)
+program.send(:game_room_settings, reload: true)
 assert(program.send(:deathmatch_preferences).slice(*new_values.keys) == new_values, 'Saved custom turning settings were overwritten again')

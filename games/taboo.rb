@@ -72,7 +72,9 @@ def tournament_export_scores(replay, options:)
       history, accepted, seen = [starting_history(state[:players])], [], {}
       GameRoomActionPayload.each(events, id, repository, session, controls: true) do |data, actor, batch|
         next if state[:phase] == :finished || batch.any? { |event| seen[repository.event_id(event)] }
-        candidate, additions = clone_state(state), []
+        # A cold replay owns its collections. Reducers validate before appending
+        # to them; isolate scalar changes (e.g. a refused draw) per packet.
+        candidate, additions = state.dup, []
         authorized = batch.all? do |event|
           author = event["__insertion_user"] || event["actor"]
           same_user?(author, event["__authority_user"] || state[:master])
@@ -80,7 +82,8 @@ def tournament_export_scores(replay, options:)
         if data
           next if MODERATOR_ACTIONS.include?(data["action"]) && !authorized
           reducer_actor = state[:private_cards] && MODERATOR_ACTIONS.include?(data['action']) ? state[:players].first : actor
-          next unless apply(candidate, data, reducer_actor, repository.event_id(batch.last), additions) == :ok
+          moderator = batch.last["__authority_user"] || state[:master]
+          next unless apply(candidate, data, reducer_actor, repository.event_id(batch.last), additions, moderator: moderator) == :ok
         else
           next unless state[:private_cards] && apply_private_taboo(candidate, batch.first, actor, host: authorized)
         end
@@ -162,12 +165,13 @@ def tournament_export_scores(replay, options:)
 
     protected
 
-    def clone_state(value)
-      case value
-      when Hash then value.to_h { |k,v| [k,clone_state(v)] }
-      when Array then value.map { |v| clone_state(v) }
-      else value
-      end
+    # Planning borrows the caller's state. Only these collections can change
+    # during a dry run; no private draw ledger is modified by apply.
+    def clone_state(state)
+      copy = state.dup
+      %i[deck used rotations scores taboo_slots].each { |key| copy[key] = state[key].dup if state[key] }
+      copy[:review] = state[:review].map(&:dup)
+      copy
     end
     def record(history, event_id, actor, kind, text)
       history << HistoryEntry.new(key: "taboo:#{event_id}:#{history.length}", event_id: event_id, actor: actor, kind: kind, text: text)
@@ -196,7 +200,7 @@ def tournament_export_scores(replay, options:)
       end
       result
     end
-    def apply(state, data, actor, event_id, history)
+    def apply(state, data, actor, event_id, history, moderator: nil)
       return :invalid unless data["revision"] == state[:revision] && data["time"].is_a?(Integer) && data["time"] >= state[:time]
       action, now = data["action"], data["time"]
       master = same_user?(actor,state[:players].first)
@@ -241,7 +245,7 @@ def tournament_export_scores(replay, options:)
           return :invalid unless index.is_a?(Integer) && index.between?(0,state[:review].length-1) && RESULTS.include?(result)
           entry = state[:review][index]
           return :invalid if result == entry[:result]
-          moderator = state[:master] || actor
+          moderator ||= state[:master] || actor
           text = _("%{player} corrects %{card}: %{before} → %{after}.") % { player: participant_name(moderator), card: cards(state)[entry[:card]]["word"], before: result_label(entry[:result]), after: result_label(result) }
           entry[:result] = result
           record(history,event_id,moderator,:review_correction,text)

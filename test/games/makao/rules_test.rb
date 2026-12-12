@@ -60,6 +60,15 @@ assert(makao.send(:apply_accept_skip, skip_state, accept_skip, "Bob", repository
 assert(skip_state[:current_player] == "Carol" && skip_state[:skip_turns]["Bob"] == 1, "Makao did not preserve the remaining waiting turn")
 assert(makao.send(:advance_player, skip_state, "Carol", 1) == "Alice", "Makao did not skip the penalized player on the next circuit")
 
+%w[2H 4H].each do |last|
+  state = makao.send(:initial_state, players, joker_options)
+  state.update(phase: :playing, current_player: "Alice", hands: {"Alice" => [last], "Bob" => %w[5D 6D], "Carol" => %w[7H]},
+    discard: ["9H"], declared_suit: "H", skip_turns: {"Bob" => 1})
+  assert(makao.send(:apply_play, state, fours.merge("value" => "#{last}|"), "Alice", repository, []), "last card rejected")
+  assert(state[:phase] == :finished && makao.send(:penalty_text, state, "Bob") == "No penalty is active.",
+    "G announced a penalty after a winning #{last}")
+end
+
 forced_draw_state = makao.send(:initial_state, players, joker_options)
 forced_draw_state.update(phase: :playing, current_player: "Bob", declared_suit: "C", discard: ["2C"],
   draw_penalty: 2, penalty_kind: "draw",

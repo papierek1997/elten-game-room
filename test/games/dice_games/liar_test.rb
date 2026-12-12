@@ -78,4 +78,31 @@ check(game.participant_replacement_error(game.replay(perudo, commits.take(1), re
 check(game.save_game_error(game.replay(perudo, [], repo)).nil?, "Empty private phase cannot be saved")
 check(game.save_game_error(perudo_replay), "Pending private secrets can be saved")
 check(game.validation_error({'starting_dice'=>0}), "Zero starting dice accepted")
+
+# With the fixed seeds the cups are [6,1], [2,5], [1,5]. The first
+# die is Alice's only one in Palifico. Commit afresh on each turn.
+next_round = lambda do |round, actions|
+  append = lambda do |actor, action, details|
+    perudo_events << dice_event(perudo_events.size + 1, actor, action, "#{round}:#{details}")
+  end
+  players.each do |player|
+    scope = {session_id: 19, round: round, players: players}
+    payload = GameRoomLiarsDiceSecrets.payload(scope, player, seeds[player])
+    digest = HiddenSubmissions::Commitment.create(payload, nonce: nonce).first
+    append.call(player, 'commit', GameRoomLiarsDiceSecrets.encode(digest))
+  end
+  append.call('Alice', 'deal', server)
+  actions.each { |action| append.call(*action) }
+  players.each { |player| append.call(player, 'reveal', GameRoomLiarsDiceSecrets.encode(seeds[player] + nonce)) }
+  replay = game.replay(perudo, perudo_events, repo)
+  check(replay.accepted_events == perudo_events, "Rejected legal Perudo move in round #{round}")
+  replay.state
+end
+restored = next_round.call(2, [['Alice', 'bid', '0:1:5'], ['Bob', 'bid', '1:2:5'], ['Alice', 'exact', '2']])
+check(restored[:counts]['Alice'] == 2 && !restored[:palifico], 'Calza did not restore the lost die')
+full = next_round.call(3, [['Alice', 'bid', '0:3:6'], ['Carol', 'exact', '1']])
+check(full[:counts].values == [2, 2, 2] && full[:starter] == 'Alice', 'Full Calza exceeded the cap or changed the starter')
+again = next_round.call(4, [['Alice', 'bid', '0:6:6'], ['Bob', 'challenge', '1']])
+check(again[:counts]['Alice'] == 1 && !again[:palifico] && again[:palifico_used] == ['Alice'],
+  'A second reduction to one die repeated Palifico')
 puts "Liar's dice: secrecy, premature/forged reveals, RDR exact result, out-of-turn Calza, Palifico, stale bids, private guards and cleanup receipts passed"

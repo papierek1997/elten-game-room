@@ -6,7 +6,7 @@ require_relative '../support/background_help_game_screen'
   calls, history_exports = [], []
   h, screen = screen_fixture(GameRoomGames::FourInARow.new,
     save_game: ->(*args) { calls << args; true },
-    save_table_history: ->(entries) { history_exports << entries })
+    save_table_history: ->(entries, _players) { history_exports << entries })
   screen.instance_variable_get(:@table)['tournament_match'] = {} if marker_location == :table
   initial_events = h.events('Alice')
   initial_stack = h.broker.cores.fetch(h.table['__live_session_id']).entries.length

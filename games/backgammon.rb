@@ -40,6 +40,13 @@ module GameRoomGames
         (options['doubling_cube'] == true ? _("Doubling cube") : nil)].compact.join(', ')
     end
     def supports_bots?; true; end
+    def session_history_capacity(options)
+      # A LongGammon win alone needs at least 60 checker moves. In longer
+      # matches preserve room for rolls, both players and repeated games.
+      settings = normalize_options(options)
+      threshold = settings["variant"] == "long" ? 6 : 15
+      32_768 if settings["score_limit"].to_i > threshold
+    end
     def player_spatial_audio?; true; end
     def bot_strategy; @bot_strategy ||= GameRoomBots::HeuristicStrategy.new; end
     def tournament_capabilities(options: {}); super.merge(player_counts: [].freeze).freeze; end
@@ -260,7 +267,7 @@ module GameRoomGames
           action: GameSurfaces::Action.new(kind: 'pawn', name: 'move', payload: {'move' => move.join(',')}))
       end
       GameSurfaces::GridSpec.new(width: 12, height: 2,
-        header: _("Dice: %{dice}. Board.") % {dice: replay.state[:dice].join(', ')},
+        header: replay.state[:dice].empty? ? _("Board") : _("Dice: %{dice}. Board.") % {dice: replay.state[:dice].join(', ')},
         cells: rows, row_origin: :top, hide_coordinates: true, move_actions: moves,
         selection_epoch: replay.accepted_events.length,
         forced_origin: point_moves&.any? { |from, _, _| from == 25 } ? :external : nil,
@@ -453,7 +460,7 @@ module GameRoomGames
       message = n_("%{player} wins this game for %{points} point.", "%{player} wins this game for %{points} points.", points) % {player: participant_name(actor), points: points}
       message += "\n" + score_text(players, state) + '.'
       if state[:target].zero? || state[:scores][winner] >= state[:target]
-        state[:winner] = actor
+        state.merge!(winner: actor, phase: :finished, dice: [])
       else
         state[:crawford_played] ||= state[:crawford]
         state[:crawford] = state[:doubling] && !state[:crawford_played] && state[:scores].include?(state[:target] - 1)

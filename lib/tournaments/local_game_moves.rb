@@ -40,6 +40,11 @@ module GameRoomTournaments
       FIELDS + ['randomness'] + (receipt&.key?('action_time') ? ['action_time'] : []) + (receipt&.key?('selection_ref') ? ['selection_ref'] : []) + (receipt&.key?('realtime_input') ? ['realtime_input'] : [])
     end
     def self.listed_action_required?; false; end
+    def self.action_fields(payload)
+      fields = super
+      fields << 'prompt_key' if payload.is_a?(Hash) && payload.key?('prompt_key')
+      fields
+    end
     def self.valid_command_count?(count); count.between?(1, GameRepository::MAX_EVENTS_PER_ACTION); end
     def self.command_matches?(_selection, _command); true; end
     def self.validate_game_selection!(game, replay, user, receipt, session:, owner:, selection: receipt['selection'], hidden_submissions: nil, request: nil)
@@ -62,11 +67,16 @@ module GameRoomTournaments
         session_id: receipt['session_id'], table_id: receipt['table_id'], table_owner: owner,
         options: game.options_from_json(session['options']))
       status, plan = game.action_for(GameSelection.decode(selection), replay, user, context: context)
-      commands = receipt['record']['packet']['data']['events'].map { |event| event.slice('action', 'value') }
+      data = receipt['record']['packet']['data']
+      commands = data['events'].map { |event| event.slice('action', 'value') }
       unless status == :ok && plan.is_a?(GameRoomGames::ActionPlan) && source.consumed? &&
           (!hidden_submissions.respond_to?(:consumed?) || hidden_submissions.consumed?) &&
           plan.events.map { |event| {'action' => event.action, 'value' => event.value} } == commands
         raise ArgumentError, 'Selection differs from recorded commands'
+      end
+      if data.key?('prompt_key')
+        first = plan.events.first
+        raise ArgumentError, 'Selection belongs to another prompt' unless first.respond_to?(:prompt_key) && first.prompt_key == data['prompt_key']
       end
     end
     private

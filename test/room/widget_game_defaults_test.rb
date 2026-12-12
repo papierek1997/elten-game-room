@@ -83,7 +83,7 @@ class WidgetPreferenceApp < EltenGameRoom
   end
   def run_network_task(*); yield; end
   def alert(message); @notices << message; end
-  def self.table_watch_repository
+  def self.table_watch_repository(_login)
     Object.new.tap do |repository|
       repository.define_singleton_method(:load) { |_| [] }
       repository.define_singleton_method(:save) { |*| raise "widget change wrote notification subscriptions" }

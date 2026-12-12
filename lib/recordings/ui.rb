@@ -58,8 +58,16 @@ module GameRoomRecordings
         when :messages then import_messages
         when :refresh then next
         when :open
-          bytes=task(_('Opening history or replay')) { @library.read(row.fetch('filename')) } if row
-          open_bytes(bytes,File.extname(row['filename']).downcase) if bytes
+          next unless row
+          name=row.fetch('filename')
+          if File.extname(name).downcase=='.txt'
+            title=nil
+            bytes=task(_('Opening history or replay')) { @library.read(name) { |meta| title=meta['title'] } }
+            show_text(title,bytes.force_encoding(Encoding::UTF_8)) if bytes && current_visit?
+          else
+            value=task(_('Opening history or replay')) { @library.prepare_audio(name) }
+            play(value) if value
+          end
         when :details then show_text(_('Recording details'),details(row)) if row
         when :rename
           title=input_text(text(_('Recording name')),text:row['title']) if row

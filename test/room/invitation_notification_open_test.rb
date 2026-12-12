@@ -83,6 +83,10 @@ end
   assert_context_cleared(app)
   if private_table
     assert(app.transport.discover_rooms(include_private: true).empty?, "rejection retained private authorization")
+  else
+    reopened = OpeningInvitationApp.new(scenario[:broker], "Guest", scenario[:gateway], fresh: true)
+    reopened.notification_action(:open_invitation, scenario[:captured])
+    assert(!reopened.opened_table, "Previously rejected invitation was accepted by another instance")
   end
 
   scenario = opening_scenario(private_table: private_table)

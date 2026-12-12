@@ -25,6 +25,18 @@ begin
   12.times { PrivateCardGamesTest.tick(h, runners) }
   PrivateCardGamesTest.assert_private(h)
   assert(h.replay(h.users.first).state[:hands].values.all? { |hand| hand.size == 8 }, "Expected eight cards after bidding")
+  h.users.each do |viewer|
+    view = h.replay(viewer)
+    last_bid = view.accepted_events.reverse.find { |event| event["action"] == "belote_bid" }
+    notices = view.history.select { |line| line.kind == :contract }
+    assert(notices.one?, "Missing or duplicate contract for #{variant}, two-stage=#{two_stage}")
+    assert(notices.first.event_id == h.repositories.fetch(viewer).event_id(last_bid),
+      "The contract should be announced immediately after bidding")
+    if variant == "coinchee"
+      assert(notices.first.text.include?("at least 80") && notices.first.text.include?("Contract multiplier: 4."),
+        "Missing value or redouble in the contract")
+    end
+  end
   36.times do
     break if h.replay(h.users.first).state[:phase] == :round_complete
     actor = h.replay(h.users.first).current_player
@@ -36,6 +48,7 @@ begin
   scores = h.users.map do |viewer|
     replay = h.replay(viewer)
     assert(replay.state[:phase] == :round_complete, "Wrong final phase for #{viewer}")
+    assert(replay.history.count { |entry| entry.kind == :contract } == 1, 'Round audit repeated the contract')
     results = replay.history.select { |entry| entry.kind == :round_result }
     assert(results.size == 3, "Missing contract and team results")
     tricks = replay.history.select { |entry| entry.kind == :trick }

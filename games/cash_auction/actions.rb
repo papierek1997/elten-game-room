@@ -60,16 +60,14 @@ module GameRoomGames
           end
           return [:invalid, nil] unless selection['action'] == 'submit'
           text = selection['answer'].to_s.strip
-          maximum = state[:cash][seat] + state[:contributions][seat]
+          maximum = R.maximum_bid(state, seat)
           amount = if text.match?(/\Aa\z/i)
             maximum
           elsif text.match?(/\A[0-9]{1,8}\z/)
             text.to_i
           end
-          all_in = amount == maximum && state[:cash][seat].positive?
-          return [:invalid_bet, nil] unless amount && amount <= maximum && (all_in || amount > state[:highest])
-          return [:invalid_bet, nil] if amount < R.opening_bid_minimum(state)
-          return [:invalid_bet, nil] if R.revised?(state) && amount <= state[:highest]
+          all_in = amount == maximum
+          return [:invalid_bet, nil] unless R.valid_bid?(state, seat, amount, all_in: all_in)
           return [:ok, event_plan(all_in ? 'all_in' : 'bid', "#{state[:round]}|#{amount}")]
         end
         if state[:phase] == :answering && seat == state[:leader] && selection['kind'] == 'question' &&
@@ -94,15 +92,15 @@ module GameRoomGames
         if state[:phase] == :auction && !state[:passed][seat] && action_time(state, context) < state[:auction_deadline]
           base = {'kind'=>'question', 'question_id'=>auction_id(state)}
           actions = !R.revised?(state) && seat != state[:leader] ? [base.merge('action'=>'pass')] : []
-          return actions unless R.can_bid?(state, seat)
-          maximum = state[:cash][seat] + state[:contributions][seat]
-          minimum = R.opening_bid_minimum(state)
+          minimum = R.minimum_bid(state, seat)
+          return actions unless minimum
+          maximum = R.maximum_bid(state, seat)
           amount = [state[:highest] + [state[:options]['ante'], 1].max, maximum].min
           if R.revised?(state)
             increment = [state[:options]['ante'], 1, (maximum + 99) / 100].max
-            amount = [state[:highest] + increment, maximum].min
+            amount = (state[:highest] + increment).clamp(minimum, maximum)
             budget = bot_bid_budget(state, seat, maximum)
-            amount = [state[:highest] + 1, minimum].max if amount > budget && state[:highest] < budget
+            amount = minimum if amount > budget && minimum <= budget
           end
           actions << base.merge('action'=>'submit', 'answer'=>amount.to_s) if amount > state[:highest] && amount >= minimum
           actions << base.merge('action'=>'submit', 'answer'=>'A') if maximum > amount || amount <= state[:highest]
@@ -131,30 +129,36 @@ module GameRoomGames
             return _('Bidding has ended. Your bid was not accepted.')
           end
           amount = selection['answer'].to_s
-          status = :invalid_bet if /\A[0-9]+\z/.match?(amount) && amount.to_i <= state[:highest]
+          seat = player_index(replay.players, actor)
+          minimum = R.minimum_bid(state, seat)
+          status = :invalid_bet if /\A[0-9]+\z/.match?(amount) && (!minimum || amount.to_i < minimum)
         end
         return super unless status == :invalid_bet && replay
         seat = player_index(replay.players, actor)
         return super unless seat
-        maximum = replay.state[:cash][seat] + replay.state[:contributions][seat]
-        minimum = R.opening_bid_minimum(replay.state)
-        if minimum.positive?
-          return _('You do not have enough points for the first bid (minimum: %{minimum}).') % {minimum: minimum} if maximum < minimum
-          return _('Enter an amount from %{minimum} to %{maximum}, or press A to go all-in.') % {minimum: minimum, maximum: maximum}
+        state = replay.state
+        maximum = R.maximum_bid(state, seat)
+        opening = R.opening_bid_minimum(state)
+        if maximum < opening
+          return _('You do not have enough points for the first bid (minimum: %{minimum}).') % {minimum: opening}
         end
-        if R.revised?(replay.state) && maximum <= replay.state[:highest]
+        if R.revised?(state) && maximum <= state[:highest]
           return _('You do not have enough points to beat the highest bid.')
         end
-        return _('You have no points available to raise the bid.') unless replay.state[:cash][seat].positive?
-        return _('Enter %{maximum} or press A to go all-in.') % {maximum: maximum} if maximum <= replay.state[:highest]
-        _('Enter an amount above %{minimum} and at most %{maximum}, or press A to go all-in.') % {
-          minimum: replay.state[:highest], maximum: maximum}
+        minimum = R.minimum_bid(state, seat)
+        return _('You have no points available to raise the bid.') unless minimum
+        return _('Enter %{maximum} or press A to go all-in.') % {maximum: maximum} if maximum == minimum
+        amount = selection && selection['answer'].to_s
+        if amount && /\A[0-9]+\z/.match?(amount) && amount.to_i < minimum
+          return _('Minimum bid: %{minimum}.') % {minimum: minimum}
+        end
+        _('Enter an amount from %{minimum} to %{maximum}, or press A to go all-in.') % {minimum: minimum, maximum: maximum}
       end
 
       def bot_action_score(replay, actor, action, context: nil)
         state, seat = replay.state, player_index(replay.players, actor)
         return 0.0 unless state[:phase] == :auction && action['action'] == 'submit'
-        maximum = state[:cash][seat] + state[:contributions][seat]
+        maximum = R.maximum_bid(state, seat)
         amount = action['answer'] == 'A' ? maximum : action['answer'].to_i
         budget = bot_bid_budget(state, seat, maximum)
         return -10.0 if amount > budget

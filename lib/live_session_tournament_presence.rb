@@ -32,8 +32,7 @@ class GameRoomLiveSessionStore
         next false unless value.is_a?(Hash) && current['__game_boundary'] == value['previous']
         # The same native visit must still see the same absent people. A late
         # callback never authorizes a decision against a newly joined player.
-        absent = GameRoomTournamentPresence.active_players(current['__players'], current['__tournament_presence']).
-          reject { |player| GameRoomParticipants.includes?(connected_users(table_id), player) }
+        absent = tournament_absent_players(table_id, current)
         next false unless absent == value['absent']
         next false unless GameRoomTournamentPresence.transition(data, players: current['__players'],
           fixture: native.metadata['tournament_match'], previous: current['__tournament_presence'],
@@ -44,6 +43,12 @@ class GameRoomLiveSessionStore
     end
 
     private
+
+    def tournament_absent_players(table_id, current)
+      connected = connected_users(table_id)
+      GameRoomTournamentPresence.active_players(current['__players'], current['__tournament_presence']).
+        reject { |player| GameRoomParticipants.includes?(connected, player) }
+    end
 
     # Recovery has already read the native log. A confirmed original is handled
     # by the usual UUID path. If membership changed while an unacknowledged
@@ -60,10 +65,14 @@ class GameRoomLiveSessionStore
       native = active_session(table_id)
       account = invitation_account_identity
       return false unless native && native.owner? && same_user?(pending.sender, account.last) && invitation_account_current?(account)
-      absent = GameRoomTournamentPresence.active_players(current['__players'], current['__tournament_presence']).
-        reject { |player| GameRoomParticipants.includes?(connected_users(table_id), player) }
+      absent = tournament_absent_players(table_id, current)
       return false unless pending.resolution || absent != value['absent']
-      pending.resolution ||= tournament_presence_resolution(table_id, pending, current, native, account, absent)
+      # Repeat only the same correction. A second departure is a new intent,
+      # not a reason to resend the old unfreeze or the original timeout.
+      # All versions still compete against the same previous boundary.
+      if pending.resolution&.packet&.dig('data', 'tournament_presence', 'absent') != absent
+        pending.resolution = tournament_presence_resolution(table_id, pending, current, native, account, absent)
+      end
       write_record(table_id, pending.resolution)
       ensure_current(table_id, force: true)
       current = find_game_session(table_id)
@@ -94,10 +103,14 @@ class GameRoomLiveSessionStore
         next false unless captured.equal?(native) && invitation_account_current?(account) &&
           active_session(table_id).equal?(native) && membership_token(table_id) == token && native.owner? && !native.closed?
         ensure_current(table_id, force: true)
+        dispatch_pending_events
         fresh = find_game_session(table_id)
-        fresh && invitation_account_current?(account) && active_session(table_id).equal?(native) && native.owner? &&
+        fresh && invitation_account_current?(account) && active_session(table_id).equal?(native) &&
+          membership_token(table_id) == token && native.owner? && !native.closed? &&
           fresh['__control_ready'] != false && fresh['__id'] == current['__id'] &&
-          fresh['__control_epoch'] == value['epoch'] && fresh['__game_boundary'] == value['previous']
+          fresh['__control_epoch'] == value['epoch'] && fresh['__game_boundary'] == value['previous'] &&
+          (value['version'] == 1 || fresh['__game_revision'] == value['revision']) &&
+          tournament_absent_players(table_id, fresh) == absent
       end
       GameRoomSessionContracts::PendingWrite.new(message_id: SecureRandom.uuid,
         packet: GameRoomEventProtocol.record_packet(kind: 'game_boundary', actor: account.last, data: data),

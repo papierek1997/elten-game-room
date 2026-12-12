@@ -72,5 +72,25 @@ copy_key.call
 assert(observed == %w[c r], 'A refresh reinstalled game shortcuts over history')
 assert(GameRoomContextHelp.field_tips(layout.history).none? { |tip| tip.include?('Browse table cards') },
   'History advertises a game command as its own help')
+
+# ELTEN invokes native context keys before the form's keyboard handler.
+# Inspect the real menu without invoking translation or sending a draft.
+menu_keys = lambda do |field|
+  menu = HistoryTextMenu.new
+  field.context(menu, false)
+  menu.commands.map { |_, key, _| key }
+end
+%w[t T].each do |key|
+  shortcuts << GameRoomGames::GameShortcut.new(key: 't', modifiers: key == 't' ? [:control] : [:control, :shift],
+    label: 'Time', kind: :announcement, message: 'Duration')
+end
+layout.begin_bindings
+bind.call
+chat_keys = menu_keys.call(layout.chat)
+assert(!chat_keys.intersect?(%w[t T]), 'Chat translation took precedence over the time readout')
+assert((%w[c x v z] - chat_keys).empty?, 'Chat lost native editing shortcuts')
+assert((%w[t T] - menu_keys.call(layout.history)).empty?, 'Read-only history lost translation')
+layout.begin_bindings
+assert((%w[t T] - menu_keys.call(layout.chat)).empty?, 'Stale game shortcuts in a waiting room')
 $activecontrols = []
 puts 'PASS native history shortcut boundary: Ctrl+C copy, Unicode selection, R isolation, playfield commands, chat and rebind'

@@ -53,6 +53,8 @@ now = 26.0
 zero.step
 assert(zero.timed_out?, 'deadline did not expire')
 assert(zero.deadline_warning == nil, 'deadline warning remained active after timeout')
+assert(!zero.nudge(1, 0), 'late correction was accepted')
+assert(zero.finish.nil?, 'manual throw won the deadline race')
 miss = zero.finish(now, automatic: true)
 assert(miss.values_at(:x, :y, :time_ms, :automatic) == [1_000, 1_000, 5_000, true],
   'zero-on-timeout did not create a bounded automatic miss')
@@ -66,6 +68,10 @@ position = auto.position.map(&:round)
 automatic = auto.finish(now, automatic: true)
 assert(automatic.values_at(:x, :y) == position && automatic[:time_ms] == 5_000,
   'automatic timeout did not preserve the last cursor position')
+late = GameRoomDarts::Engine.new(clock: -> { 30.0 }).reset(seed: 'c' * 32, throw_index: 6,
+  difficulty: 'easy', time_limit: 5, timeout_result: 'auto')
+late.step(38.0)
+assert(late.position == auto.position, 'a delayed frame added drift after the time limit')
 
 now = 40.0
 warnings = GameRoomDarts::Engine.new(clock: clock).reset(seed: 'd' * 32, throw_index: 7,

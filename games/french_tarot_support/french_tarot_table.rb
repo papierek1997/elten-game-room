@@ -246,7 +246,9 @@ module GameRoomGames
         selection = {"kind" => "command", "action" => "tarot_handful", "choice" => selection["choice"]}
       end
       if %w[tarot_call tarot_handful].include?(selection["action"])
-        return [:invalid, nil] unless legal_actions(replay, actor, context: context).include?(selection)
+        return [:invalid, nil] unless legal_actions(replay, actor, context: context).any? do |action|
+          %w[kind action choice].all? { |key| action[key] == selection[key] }
+        end
         plan = event_plan(selection["action"], selection["choice"])
         return replay.state[:private_cards] ? private_secure_plan(plan, replay.state, actor) : [:ok, plan]
       end

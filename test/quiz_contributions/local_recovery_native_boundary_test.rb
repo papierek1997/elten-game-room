@@ -108,6 +108,9 @@ Dir.mktmpdir('quiz-recovery-native-') do |directory|
   runtime.singleton_class.remove_method(:read_json_file)
   account = 'guest'
   assert(drafts.list == [ordinary, partial], 'An interrupted account read destroyed the original drafts')
+  staged = drafts.save(drafts.list.last)
+  assert(Q::Model::UUID.match?(staged['snapshot'].to_s), 'An unchanged local draft has no upload identity')
+  assert(drafts.save(staged)['snapshot'] == staged['snapshot'], 'Retry replaced the upload identity')
   assert(Dir.glob(path + '.tmp-*').empty?, 'Native recovery validation left temporary files')
 end
 puts "PASS native local recovery transaction boundaries: #{@checks} checks"

@@ -1378,7 +1378,8 @@ module GameSurfaces
       @bow = nil
       @ships = @ships + [cells]
       redraw
-      announce_placement(cells)
+      # The board stores a sorted segment. Speak it from the chosen bow.
+      announce_placement(cells.first == bow ? cells : cells.reverse)
       seal_if_confirmed if @fleet.complete.call(@ships)
     end
 

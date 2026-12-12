@@ -6,8 +6,7 @@ h, runners = PrivateCardGamesTest.create(game, users: %w[Alice Bob])
 begin
   PrivateCardGamesTest.assert_private(h)
   count_stages = []
-  underclaim = nil
-  checked_transfer = false
+  checked_transfers = []
   40.times do
     replay = h.replay(h.users.first)
     break if replay.state[:phase] == :round_complete
@@ -26,6 +25,7 @@ begin
     actions = game.legal_actions(mine, actor)
     action = actions.max_by { |candidate| game.bot_action_score(mine, actor, candidate) }
     assert(action, "Missing action for #{actor}: #{h.users.map { |viewer| current = h.replay(viewer); [viewer, current.state[:phase], current.current_player, current.state[:sequence], current.state[:starter]] }.inspect}")
+    before = nil
     if mine.state[:phase] == :manual_count
       count_stages << actor
       prompt = game.shortcut_feature_data(:table_cards, mine, actor).fetch(:message)
@@ -33,24 +33,26 @@ begin
       keys = game.game_shortcuts(mine, actor).to_h { |shortcut| [shortcut.key, shortcut] }
       assert(keys.fetch("d").message.start_with?("Starter:"), "Missing starter shortcut")
       assert(keys.fetch("v").message.include?("owns the crib"), "Missing crib dealer shortcut")
-      wrong = action.merge("points" => action.fetch("points") + 1)
-      assert(game.action_for(wrong, mine, actor).first == :ok, "Overcount rejected")
       assert(game.surface_spec(mine, actor).zones.first.cards.size == 5, "Missing cards")
-      if action.fetch("points").positive? && !underclaim
-        underclaim = [actor, mine.state[:scores].dup]
-        action = wrong
+      actual = game.send(:count_points, mine.state)
+      assert(action.fetch("points") == actual, "Bot miscounted a hand")
+      error = actual.positive? && !checked_transfers.include?(-1) ? -1 : 1
+      if !checked_transfers.include?(error)
+        before = mine.state[:scores].dup
+        action = action.merge("points" => actual + error)
+        assert(game.action_for(action, mine, actor).first == :ok, "Miscount rejected")
       end
     end
     PrivateCardGamesTest.submit(h, runners, actor, action)
-    if underclaim && !checked_transfer
-      _, before = underclaim
+    if before
       opponent = (h.users - [actor]).first
       after = h.replay(actor).state[:scores]
-      assert(after.fetch(actor) - before.fetch(actor) == action.fetch("points") - 1, "Wrong credited score")
+      assert(after.fetch(actor) - before.fetch(actor) == [actual, action.fetch("points")].min, "Wrong credited score")
       assert(after.fetch(opponent) - before.fetch(opponent) == 1, "Missed point was not transferred")
-      checked_transfer = true
+      checked_transfers << error
     end
   end
+  assert(checked_transfers.sort == [-1, 1], 'Both undercount and overcount must transfer the difference')
   assert(count_stages.size == 3 && count_stages[0] != count_stages[1] && count_stages[1] == count_stages[2], 'Wrong counting order')
   scores = h.users.map do |viewer|
     replay = h.replay(viewer)

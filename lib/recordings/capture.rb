@@ -169,7 +169,11 @@ module GameRoomRecordings
     end
 
     def close
-      @lock.synchronize { @closed=true }
+      @lock.synchronize do
+        return if @closed
+        @closed=true
+      end
+      @program.release_game_recording(self) if @program.respond_to?(:release_game_recording)
       @work.close
       request_cleanup
       @program.release(self) if @program.respond_to?(:release)
@@ -339,6 +343,12 @@ module GameRoomRecordings
   end
 
   module CaptureClient
+    def close_recording
+      @recording_unavailable=true
+      capture,@recording=@recording,nil
+      capture&.close
+    end
+
     def attach_recording
       return if @single_point || !@program.respond_to?(:create_game_recording) || !@game.recording_audio_kind
       @audio=AudioTap.new(@audio,self) unless @audio.is_a?(AudioTap)

@@ -27,7 +27,7 @@ previous_callback, previous_legacy = $notifications_callback, $donotdisturb
 begin
   # Deliberately disagree with the obsolete global: the native API alone
   # must decide whether the deferred delivery is audible.
-  (0..3).each do |mode|
+  (0..3).to_a.product([:ordinary, :duplicate, :between_hooks]).each do |mode, scenario|
     GameRoomTest::NativeNotificationMute.with_mode(mode) do
       $donotdisturb = [0, 2].include?(mode)
       queue = GameRoomContacts::Pending.new
@@ -42,12 +42,18 @@ begin
           'table_name' => 'Offline test', 'table_id' => 71, 'invitation_id' => 81,
           'live_session_id' => 'offline-test', 'expires_in' => 300})
       presentation = program.map_notification(notice)
+      known = true if scenario == :between_hooks
       program.notification_received(notice, presentation)
       assert(presentation.default_suppressed? && queue.entries.size == 1,
         'Unknown contacts did not defer the notification')
       assert(delivered.empty? && program.captured_sounds.empty?, 'Deferral played sound or speech')
 
       known = true
+      if scenario == :duplicate
+        duplicate = program.map_notification(notice)
+        program.notification_received(notice, duplicate)
+        assert(duplicate.default_suppressed?, 'Duplicate arrived while the original was pending')
+      end
       program.contacts_tick
       expected = EltenAPI::UI.notifications_muted? ? 0 : 1
       assert(delivered.size == expected && program.captured_sounds.size == expected,

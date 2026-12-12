@@ -12,6 +12,8 @@ module GameRoomGames
   using GameRoomLocalization::Translations
   class ScientificWar < CardGame
     prepend TrickTaking
+    include RecordedRules
+    RECORDED_RULES = %w[available_swaps_only].freeze
     CARD_HAND_ORDER = CardHandOrder.new(default_sort: 'number', sort_modes: %w[number], suits: CARD_SUITS, ranks: CARD_RANKS)
     def player_spatial_audio?; true; end
     include HiddenSubmissions::Cleanup
@@ -367,7 +369,7 @@ module GameRoomGames
     end
 
     def participant_status(replay, participant, connected: true)
-      return _("out") if eliminated_from_game?(replay, participant)
+      return super { _("out") } if eliminated_from_game?(replay, participant)
 
       super
     end
@@ -389,13 +391,22 @@ module GameRoomGames
       when :turn
         { label: _("read who has already chosen a card"), message: replay.finished? ? result_text(replay).to_s : played_text(replay.state) }
       when :round_summary
-        entries = history_entries_for_display(replay, viewer)
-        last = entries.reverse.find { |entry| entry.kind == :reveal }
-        summary = entries.select do |entry|
-          last != nil && entry.event_id == last.event_id && entry.field.to_s != "private" &&
-            ![:start, :turn, :trick, :result].include?(entry.kind)
-        end.map(&:text).join(" ")
-        { label: _("read the result of the last trick"), message: last == nil ? _("No trick has been decided yet.") : summary }
+        # Use the public lines under the names at the time of the trick,
+        # without formatting every earlier choice on each key binding.
+        history = replay.history
+        start = history.rindex { |entry| entry.kind == :reveal }
+        summary = if start
+          id = history[start].event_id
+          lines = []
+          while (entry = history[start]) && entry.event_id == id
+            lines << entry.text unless entry.field.to_s == "private" || [:start, :turn, :trick, :result].include?(entry.kind)
+            start += 1
+          end
+          lines.join(" ")
+        else
+          _("No trick has been decided yet.")
+        end
+        { label: _("read the result of the last trick"), message: summary }
       else
         super
       end
@@ -404,7 +415,7 @@ module GameRoomGames
     def custom_game_shortcuts(replay, viewer)
       state = replay.state
       player = player_key(state, viewer)
-      power = if player != nil && state[:phase] == :choosing && swap_available?(state, player) && !state[:commits].key?(player)
+      power = if swap_available?(state, player)
         GameShortcut.new(key: "c", label: _("use your card power"), kind: :action, action_kind: "command", action_name: "swap")
       else
         announcement_shortcut(key: "c", label: _("use your card power"), message: power_text(state, player))
@@ -506,8 +517,7 @@ module GameRoomGames
 
     def apply_swap(state, event, actor, id, history)
       player = player_key(state, actor)
-      return false if state[:phase] != :choosing || player == nil || state[:commits].key?(player)
-      return false if event["value"].to_s != state[:trick].to_s || !swap_available?(state, player)
+      return false unless player && swap_available?(state, player) && event["value"].to_s == state[:trick].to_s
 
       state[:hands][player], state[:piles][player] = state[:piles][player], state[:hands][player]
       state[:new_hands][player] = state[:new_hands][player].to_i + 1
@@ -554,7 +564,7 @@ module GameRoomGames
       text = trick_award_text(kind, winner, pot.length, ending)
       history << entry(id, winner || "", kind, text)
       summary << text
-      state[:powers] = ending ? {} : grant_powers(plays, remaining, id, history, summary)
+      state[:powers] = ending ? {} : grant_powers(state, plays, remaining, id, history, summary)
       refill_and_eliminate(state, id, history, summary, announce_refill: !ending)
       state[:last_trick] = summary.join(" ")
       next_trick(state, id, history, remaining, ending)
@@ -594,7 +604,7 @@ module GameRoomGames
       tied.length == 1 ? [tied.first, :take] : [nil, :war]
     end
 
-    def grant_powers(plays, remaining, id, history, summary)
+    def grant_powers(state, plays, remaining, id, history, summary)
       powers = {}
       queens = plays.select { |_player, card| playing_card_rank(card) == "Q" }.keys
       if queens.length == 1 && remaining.include?(queens.first)
@@ -618,6 +628,8 @@ module GameRoomGames
           summary << text
         when "8"
           powers[player] = "8"
+          next if state[:options]["available_swaps_only"] && (state[:piles][player].empty? || state[:hands][player].empty?)
+
           text = _("%{player} played an eight and may swap their hand with their pile in the next trick.") % { player: participant_name(player) }
           history << entry(id, player, :eight_power, text)
           summary << text
@@ -718,7 +730,7 @@ module GameRoomGames
     end
 
     def swap_plan(state, player)
-      return [:invalid, nil] if state[:phase] != :choosing || state[:commits].key?(player) || !swap_available?(state, player)
+      return [:invalid, nil] unless swap_available?(state, player)
 
       [:ok, event_plan("swap", state[:trick].to_s)]
     end
@@ -759,7 +771,8 @@ module GameRoomGames
     end
 
     def swap_available?(state, player)
-      state[:powers][player] == "8" && state[:piles][player].any?
+      state[:phase] == :choosing && state[:powers][player] == "8" &&
+        !state[:commits].key?(player) && state[:piles][player].any?
     end
 
     def active_players(state)
@@ -859,6 +872,7 @@ module GameRoomGames
         _("Cards in hand: %{counts}.") % { counts: counts.join("; ") }
       when "8"
         return _("Your pile is empty, so there is nothing to swap.") if state[:piles][player].empty?
+        return _("You have no card power in this trick.") unless swap_available?(state, player)
 
         _("You can swap your hand with your pile before choosing a card.")
       else
@@ -878,7 +892,7 @@ module GameRoomGames
         parts << case state[:powers][player]
         when "Q" then _("Your power: you are the spy in this trick.")
         when "3" then _("Your power: you may check the hand sizes with C.")
-        when "8" then _("Your power: you may swap your hand with your pile with C.")
+        when "8" then swap_available?(state, player) ? _("Your power: you may swap your hand with your pile with C.") : power_text(state, player)
         else _("You have no card power in this trick.")
         end
       end

@@ -383,6 +383,7 @@ module GameRoomGames
       names = Array(participants).map(&:to_s).map(&:strip).reject(&:empty?).uniq
       return :unavailable unless names.length.between?(2, 8) && names.all? { |name| name.bytesize <= 64 } &&
         JSON.generate(names).bytesize <= 1024
+      histories = {}
       details = Array(rounds).each_with_index.map do |round, index|
         word = normalized_ranked_word(round[:word] || round["word"])
         attempts = (round[:attempts] || round["attempts"]).to_i
@@ -393,15 +394,25 @@ module GameRoomGames
         words = round[:words] || round['words']
         if words
           list = KrowaAttemptHistory.words(words, count: attempts, solution: word, solved: solved != false)
-          values['history_key'] = attempt_archive.publish("tower:#{code}:#{index + 1}", list)
-          return :unavailable unless values['history_key']
+          scope = "tower:#{code}:#{index + 1}"
+          histories[index + 1] = [scope, list]
+          values['history_key'] = KrowaAttemptHistory.identity(scope, list)
         end
         values
       end
       present = tower_rounds(code, user: @user).to_h { |row| [row['round'], row] }
       return :unavailable unless present.all? do |number, row|
         next false unless number.is_a?(Integer) && number.between?(1, details.size)
-        details.fetch(number - 1).all? { |key, value| row[key] == value }
+        detail = details.fetch(number - 1)
+        next false unless detail.all? { |key, value| key == 'history_key' || row[key] == value }
+        # Details are immutable. Never upload lists that cannot be linked
+        # after an earlier partial publication without consent.
+        return :history_conflict if detail['history_key'] && detail['history_key'] != row['history_key']
+        true
+      end
+      histories.each do |number, (scope, list)|
+        next if present.key?(number)
+        return :unavailable unless attempt_archive.publish(scope, list) == details[number - 1]['history_key']
       end
       missing = details.reject { |row| present.key?(row['round']) }
       missing.each_slice(100) do |batch|

@@ -28,7 +28,7 @@ store.write_batch([result_operation(initial, publish:true)])
   stale_thread = Thread.new do
     start.pop
     records = single_record_set(record_b)
-    b.instance_variable_set(:@limit, 1000)
+    b.send(:table_for, nil, public:public_table)
     b.send(:update_records, table, records, nil, public:public_table)
   end
   # Do not let thread identity assignment race with its first select.
@@ -36,7 +36,7 @@ store.write_batch([result_operation(initial, publish:true)])
   start << true
   begin
     Timeout.timeout(5) { entered.pop }
-    a.instance_variable_set(:@limit, 1000)
+    a.send(:table_for, nil, public:public_table)
     a.send(:update_records, table, single_record_set(record_a), nil, public:public_table)
     release << true
     raise 'Concurrent writer did not complete' unless stale_thread.join(5)
@@ -72,4 +72,26 @@ assert(store.ranking(difficulty:'normal', category:'triple', fresh:true).map { |
 store.write_batch([{'kind'=>'darts_withdraw', 'match'=>'c' * 32}])
 assert(api.table_object.rows.empty?, 'Withdrawal left a concurrent public snapshot')
 assert(!api.personal_table.rows.empty?, 'Withdrawal deleted private records')
+
+# One device finished reading the old ranking. Another withdraws it before
+# the first device publishes a newly approved result. Never re-send old keys.
+store.write_batch([result_operation(initial, publish:true)])
+other = store_for(api, 'Alice')
+withdrawn = false
+api.table_object.after_select = lambda do |_query, rows|
+  if !withdrawn && rows.empty?
+    withdrawn = true
+    api.table_object.after_select = nil
+    store.write_batch([{'kind'=>'darts_withdraw', 'match'=>'d' * 32}])
+    assert(api.table_object.rows.empty?, 'Withdrawal was not confirmed before the delayed insertion')
+    # Keep the in-memory table from recycling the deleted Alice ID.
+    api.table_object.seed('Bob', single_record_set(ranking_row('peer',score:20,time:2500,difficulty:'hard')))
+    api.table_object.rows.last['__id'] = 100
+  end
+end
+later = ranking_row('after-withdrawal', score:200, time:2500)
+other.write_batch([result_operation(later, publish:true)])
+published = store.ranking(difficulty:'normal', category:'triple', fresh:true)
+assert(withdrawn && published.map { |r| r['best_round_score'] } == [200],
+  'Another writer restored the previous withdrawn record with the newly approved result')
 puts 'PASS Darts snapshot concurrency, safe compaction, short pages, lost ACK and withdrawal'

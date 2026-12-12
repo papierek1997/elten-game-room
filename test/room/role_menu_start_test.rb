@@ -56,6 +56,17 @@ assert(select_role(app, table, game, 'I want to play in the next game', 'Bob') =
   end
 end
 
+app = PongDoublesLobbyApp.new
+game = GameRoomGames::Ludo.new
+table = app.lobby.create_table(name: 'Roster', game: game.id, owner: 'Alice', game_options: JSON.generate(game.default_options)).table
+PongDoublesLobbyTest.join(app, table, 'Bob', observer: true)
+assert(app.send(:start_new_game, table).nil?, 'Observer should not complete the roster')
+assert(app.notices.last.end_with?("There is currently 1 player at the table.\nPlayers: Alice."), app.notices.last)
+app.lobby.set_observer(table, 'Alice', true)
+assert(app.send(:start_new_game, table).nil?, 'Only observers were present')
+assert(app.notices.last.end_with?("There are currently 0 players at the table.\nPlayers: None."), app.notices.last)
+assert_no_game(app, table)
+
 # Actual roles still control the start; labels do not change permissions or
 # overwrite a running match's roster when choosing roles for the next one.
 app, table, game = make_role_table

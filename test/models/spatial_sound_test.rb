@@ -44,6 +44,9 @@ assert(seat.call(four, "Ala", "Eve").nil? && seat.call(four, "Ala", "").nil? && 
 assert(GameRoomSpatialSound.cue_position("win_party", left).nil? && GameRoomSpatialSound.cue_position("poker_pot", left).nil? &&
   GameRoomSpatialSound.cue_position("poker_raise", left) == left && GameRoomSpatialSound.cue_position("play", left) == left,
   "Table-wide cues are not centred")
+%w[shuffle card-shuffle win1 lose1 win_party lose_party].each do |cue|
+  assert(GameRoomSpatialSound.cue_position(cue, left).nil?, "#{cue} was placed at the acting player's seat")
+end
 
 # Playback: a placed cue uses the host's spatial voice, quieter; failure stays audible.
 class SpatialProgram

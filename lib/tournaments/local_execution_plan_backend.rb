@@ -116,30 +116,7 @@ module GameRoomTournaments
       record
     end
 
-    def readback(intent_id:)
-      id = Data.text!(intent_id, bytes: 256).dup.freeze
-      plan_storage_for_id(id).access(validate: method(:validate_document!)) do |document|
-        link = document && document['intents'].find { |item| item['intent_id'] == id }
-        record = link && document['records'].find { |item| item['preview']['intent_id'] == link['record_intent_id'] }
-        record && detached(record)
-      end
-    end
-
-    def current(intent_id:)
-      id = Data.text!(intent_id, bytes: 256).dup.freeze
-      authority!
-      record = readback(intent_id: id)
-      require_source!(record['preview']) if record
-      record
-    end
-
     class CatalogReadError < StandardError; end
-    def accepted_records(catalog: false)
-      @storage.access(validate: method(:validate_document!), read_failure: catalog ? CatalogReadError : nil) do |document|
-        detached(document ? document.fetch('records') : [])
-      end
-    end
-
     private
 
     def phase_assignments(candidate, base, members)

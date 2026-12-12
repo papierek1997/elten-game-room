@@ -132,12 +132,15 @@ module GameRoomUI
   # timers; ordinary game forms do not need an account check on every frame.
   module VisitGuard
     def wait
-      super if @game_room_visit_valid.call
+      return super if @game_room_visit_valid.call
+      clear_game_room_key
+      nil
     end
 
     def update
-      return resume_for_refresh unless @game_room_visit_valid.call
-      super
+      return super if @game_room_visit_valid.call
+      clear_game_room_key
+      resume_for_refresh
     end
   end
 

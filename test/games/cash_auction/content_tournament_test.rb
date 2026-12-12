@@ -62,6 +62,12 @@ rows.each do |row|
     lobby.define_singleton_method(:playing?) { |_| false }
     app = CashContentFixedStartApp.new
     app.instance_variable_set(:@lobby, lobby)
+    transport = Object.new
+    transport.define_singleton_method(:game_action_limits) do |record|
+      raise 'Capacity checked on another table' unless record == table
+      {'max_stack_entries'=>32_768}
+    end
+    app.instance_variable_set(:@transport, transport)
     before = Marshal.dump(stored)
     app.send(:start_new_game, table, state: state)
     assert_equal(fixed ? stored : game.new_game_options(stored), app.prepared, 'Real Start chose the wrong fixed/new content schema')

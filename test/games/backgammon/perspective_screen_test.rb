@@ -4,7 +4,7 @@ require_relative '../../../games/backgammon'
 game = GameRoomGames::Backgammon.new
 exported, heard = {}, Hash.new { |hash, viewer| hash[viewer] = [] }
 harness, alice_screen = screen_fixture(game,
-  save_table_history: ->(entries) { exported['Alice'] = entries.map(&:text) })
+  save_table_history: ->(entries, _players) { exported['Alice'] = entries.map(&:text) })
 screens = {'Alice'=>alice_screen}
 begin
   harness.as('Bob') do
@@ -15,7 +15,7 @@ begin
       synchronizer: GameRoomSync::Controller.new(transport: transport, table_id: harness.table['__id'],
         session_id: harness.session['__id'], clock: -> { $help_clock }),
       game_services: {transport: transport},
-      save_table_history: ->(entries) { exported['Bob'] = entries.map(&:text) },
+      save_table_history: ->(entries, _players) { exported['Bob'] = entries.map(&:text) },
       room_snapshot_provider: -> { LobbyRepository::TableSnapshot.new(**transport.room_snapshot(harness.table)) })
   end
   screens.each do |viewer, screen|

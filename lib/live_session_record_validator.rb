@@ -136,7 +136,7 @@ class GameRoomLiveSessionStore
         events = data["events"]
         nonempty_text?(data["archive_id"]) && data["archive_id"].length <= 64 && integer_between?(data["index"], 0, STACK_ENTRIES - 8) &&
           events.is_a?(Array) && events.length.between?(1, ARCHIVE_EVENTS_PER_RECORD) && events.all? do |event|
-            next event.keys.sort == %w[id players] && positive_integer?(event['id']) && GameRoomTableControl.valid_players?(event['players']) if event.is_a?(Hash) && event.key?('players')
+            next GameRoomTableControl.valid_archived_change?(event) if event.is_a?(Hash) && event.key?('players')
             event.is_a?(Hash) && (event.keys - GameRoomEventProtocol::ARCHIVE_EVENT_FIELDS).empty? &&
               positive_integer?(event["id"]) && event["sequence"].is_a?(Integer) && event["sequence"] >= 0 &&
               nonempty_text?(event["actor"]) && event["actor"].length <= 64 && GameRoomEventProtocol.valid_wire_command?(event) &&
@@ -225,6 +225,7 @@ class GameRoomLiveSessionStore
       commands = data["events"]
       return false if !positive_integer?(session_id) || !data["sequence"].is_a?(Integer) || data["sequence"] < 0
       return false unless GameRoomEventProtocol.valid_wire_commands?(commands)
+      return false if data.key?('prompt_key') && !GameRoomEventProtocol.single_line_text?(data['prompt_key'], 32)
 
       game = @starts[session_id]
       return false if game == nil

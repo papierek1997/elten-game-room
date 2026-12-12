@@ -12,7 +12,7 @@ def assert(value, message); raise message unless value; end
 
 module Session
   class << self
-    attr_accessor :review_account
+    attr_accessor :review_account, :token
     def name; review_account; end
   end
 end
@@ -58,6 +58,19 @@ assert(GameRoomDarts::Preferences.for_account({'unlocked_difficulty'=>'legendary
   .fetch('unlocked_difficulty') == 'hard', 'an unowned legacy cache granted an account unlock')
 assert(GameRoomDarts::Preferences.normalize('unlocked_account'=>'x' * 65)['unlocked_account'] == '',
   'an invalid account identity entered the progression cache')
+
+shared = stored.merge('public_rankings'=>true, 'private_records_in_history'=>true, 'sharing_account'=>'alice')
+assert(GameRoomDarts::Preferences.for_account(shared, 'ALICE')['public_rankings'], 'Same-account consent was lost')
+[shared, shared.reject { |key, _| key == 'sharing_account' }].each do |raw|
+  other = GameRoomDarts::Preferences.for_account(raw, 'Bob')
+  assert(!other['public_rankings'] && !other['private_records_in_history'], 'A different account inherited publication or private history')
+end
+DartsAccountPreferencesProgram.settings = {'darts'=>shared}
+Session.review_account = 'Bob'
+assert(program.remember_darts_unlock('expert'), 'Bob could not update his own level')
+assert(!program.darts_preferences['public_rankings'], 'Unlocking a level transferred publication consent')
+Session.review_account = 'Alice'
+assert(program.darts_preferences['public_rankings'], 'Another player unlocking a level erased the original consent')
 
 # The result worker can deliver progression while a different application
 # instance has its Settings form open. Neither operation owns the other's fields.

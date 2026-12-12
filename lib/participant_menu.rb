@@ -56,10 +56,13 @@ module GameRoomParticipantMenu
     Entry.new(action: :replace_player, label: _("Replace this player"), menu_key: "R", help_key: "Ctrl+Shift+R")
   end
 
-  def replacement_candidates(room:, players:, participant:, game:)
+  def replacement_candidates(room:, players:, participant:, game:, replay: nil)
     return [] unless GameRoomParticipants.includes?(players, participant)
+    return [] if game&.fixed_participant?(replay, participant)
 
-    candidates = GameRoomParticipants.humans(room.members).reject { |person| GameRoomParticipants.includes?(players, person) }
+    candidates = GameRoomParticipants.humans(room.members).reject do |person|
+      GameRoomParticipants.includes?(players, person) || game&.fixed_participant?(replay, person)
+    end
     candidates << :new_bot if GameRoomParticipants.human?(participant) && game &&
       game.supports_bots_for_options?(game.options_from_json(room.table['game_options']))
     candidates
@@ -105,7 +108,7 @@ module GameRoomParticipantMenu
     return _("Game paused.") if session['__frozen'] || session['__aborted']
 
     if action == :transfer_master
-      game&.controller_change_error(replay)
+      game&.master_transfer_error(replay, recipient: participant)
     else
       game&.participant_replacement_error(replay, player: participant, replacement: replacement)
     end
@@ -117,7 +120,8 @@ module GameRoomParticipantMenu
     control = control.to_h
     actions = []
     actions << :transfer_master if transfer_candidate?(room, participant, viewer: viewer)
-    if control[:active] && GameRoomParticipants.includes?(control[:players], participant)
+    if control[:active] && GameRoomParticipants.includes?(control[:players], participant) &&
+        !game&.fixed_participant?(control[:replay], participant)
       actions << :replace_player
     end
     # Ordinary tables retain their existing menu. Their execution path applies
@@ -130,7 +134,8 @@ module GameRoomParticipantMenu
 
     actions.reject do |action|
       control_action_error(action, game: game, session: control[:session], replay: control[:replay], participant: participant) ||
-        (action == :replace_player && replacement_candidates(room: room, players: control[:players], participant: participant, game: game).empty?)
+        (action == :replace_player && replacement_candidates(room: room, players: control[:players],
+          participant: participant, game: game, replay: control[:replay]).empty?)
     end
   end
 
@@ -303,7 +308,7 @@ module GameRoomParticipantMenu
   def add_context_help(layout, actions, game: nil)
     layout.form.fields.reject { |field| field.equal?(layout.back_button) }.each do |field|
       resolve = -> { context_tips(actions.respond_to?(:call) ? actions.call : actions, game: game, text: field.is_a?(EditBox)) }
-      GameRoomContextHelp.replace([field], resolve.call)
+      GameRoomContextHelp.replace([field], [])
       field.game_room_context_help_provider = resolve
     end
   end

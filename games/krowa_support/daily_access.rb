@@ -91,6 +91,8 @@ module GameRoomGames
       assignment = @store.assign_daily(@date, now: @server_time)
       return access_error_message unless assignment
 
+      error = yield if block_given?
+      return error if error
       case @store.record_daily_open(@date)
       when :opened
         @completed = true

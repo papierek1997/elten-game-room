@@ -155,5 +155,25 @@ end
   end
 end
 
+%w[Alice Bob].each do |name|
+  check.call("one input frame belongs to one flight: #{name}") do
+    h = AudioBallNativeKeys.new(native: name)
+    begin
+      h.approach('up', 0.024)
+      h.tap(0x41)
+      h.tap(0x57)
+      h.advance(seconds: 0.04)
+      engine = h.clients[name].engine
+      assert(engine.phase == :waiting && engine.holder == h.players.index(name), 'defence became an automatic counterattack')
+      h.tap(0x41)
+      h.tap(0x57)
+      h.advance
+      assert(engine.phase == :flying && engine.shot == 'up', 'fresh quick attack lost after defence')
+    ensure
+      h.close
+    end
+  end
+end
+
 raise failures.join("\n") unless failures.empty?
 puts "PASS Audio Ball held defence: #{checks} cases, both seats, five levels, ordered fallback, sticky tap and peer agreement"

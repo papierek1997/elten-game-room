@@ -37,6 +37,14 @@ end
     validate.call('tic_tac_toe', registry.build('tic_tac_toe').default_options.merge('random_start' => value))
   end.code)
 end
+monopoly = registry.build('monopoly')
+old_auction = monopoly.normalize_options('auction_unsold' => true)
+new_auction = monopoly.new_game_options(old_auction)
+assert_equal(true, new_auction.fetch('auction_on_debt'))
+assert_equal(new_auction, validate.call('monopoly', new_auction))
+assert_equal(old_auction, validate.call('monopoly', old_auction))
+assert_raises(T::Publication::Invalid) {validate.call('monopoly', new_auction.merge('auction_on_debt' => 1))}
+
 typing = registry.build('mania_pisania')
 descriptor = GameRoomTyping::TextSelection.describe('local:' + Digest::SHA256.hexdigest('Local text'),
   {'title' => 'Local metadata test', 'text' => 'Local text'})

@@ -37,10 +37,15 @@ end
   assert_equal(:ok, match.plan(match.bid_selection('Alice', 301)).first, 'Opening above the ante was refused')
   match.bid('Bob', 300)
   assert_equal([1, 300], match.replay.state.values_at(:leader, :highest))
-  match.bid('Alice', 301)
-  assert_equal(301, match.replay.state[:highest], 'The opening minimum also imposed a new raise increment')
+  before = match.replay
+  assert_equal([:invalid_bet, nil], match.plan(match.bid_selection('Alice', 374)))
+  match.append_raw(action:'bid', value:'1|374')
+  match.append_raw(action:'all_in', value:'1|374')
+  assert_equal(before, match.replay, 'A partial raise changed the auction, timer or purse')
+  match.bid('Alice', 375)
+  assert_equal(375, match.replay.state[:highest])
   assert_equal(match.replay, match.game.build_session_game.replay(match.session, match.events, match.repository),
-    'Cold replay disagrees after refused openings and a one-point raise')
+    'Cold replay disagrees after refused openings and raises')
 end
 
 # A and its numeric equivalent share the same first-offer floor. Exactly the
@@ -87,7 +92,7 @@ assert(!match.game.custom_game_shortcuts(match.replay, 'Alice').any? { |key| key
 # still closes bidding even when a different participant has a larger stack.
 match = opening_match
 match.bid('Alice', 300)
-match.bid('Bob', 301)
+match.bid('Bob', 375)
 match.close_auction
 match.reveal_question
 match.answer_correct('Bob')
@@ -118,4 +123,10 @@ end
   assert_equal(50, R.inactivity_penalty(state, 0))
   assert_equal(false, R.question_pool_auction?(state, chest:true))
 end
-puts 'PASS Cash Auction first bids: ante floor in planning/reducer/raw replay, ordinary and chest auctions, all-in/balance limits, bot candidates/budgets, unchanged later raises and fixed histories'
+(6..8).each do |version|
+  match = opening_match(version:version)
+  match.bid('Alice', 300)
+  match.bid('Bob', 301)
+  assert_equal(301, match.replay.state[:highest], "Recorded v#{version} lost its one-point raise")
+end
+puts 'PASS Cash Auction first bids: ante floor, proportional raises, regular and chest auctions, all-in/balance limits, bot budgets and fixed histories'

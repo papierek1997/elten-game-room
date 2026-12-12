@@ -11,9 +11,9 @@ module GameRoomContextHelp
       game_room_context_help_provider ? game_room_context_help_provider.call : @game_room_context_help_tips
     end
 
-    def get_tips
-      inherited = defined?(super) ? super.to_a : []
-      (game_room_game_help_tips.to_a + game_room_context_help_tips.to_a + inherited).uniq
+    def get_tips(context: game_room_context_help_tips)
+      inherited = defined?(super) ? super().to_a : []
+      (game_room_game_help_tips.to_a + context.to_a + inherited).uniq
     end
   end
 
@@ -29,7 +29,14 @@ module GameRoomContextHelp
   def field_tips(field, include_context: true)
     game = field.respond_to?(:game_room_game_help_tips) ? field.game_room_game_help_tips.to_a : []
     context = field.respond_to?(:game_room_context_help_tips) ? field.game_room_context_help_tips.to_a : []
-    inherited = field.respond_to?(:get_tips) ? field.get_tips.to_a : []
+    inherited = if field.respond_to?(:get_tips)
+      # Only our mixin accepts a resolved context. Native or overridden
+      # get_tips methods keep their original, zero-argument API.
+      reader = field.method(:get_tips)
+      reader.owner == DynamicTips ? reader.call(context: context) : reader.call.to_a
+    else
+      []
+    end
     game, context, inherited = [game, context, inherited].map { |items| clean_tips(items) }
     if !include_context && field.respond_to?(:game_room_non_game_help_tips)
       inherited -= clean_tips(field.game_room_non_game_help_tips)

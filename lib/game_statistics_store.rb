@@ -41,8 +41,9 @@ module GameRoomStatistics
     READ_SNAPSHOT_SECONDS = 15.0
     CANONICAL_CACHE_LIMIT = 4096
 
-    def initialize(app_uuid:, user:, client: nil, api: nil, current_user: nil,
+    def initialize(app_uuid:, user:, login: nil, client: nil, api: nil, current_user: nil,
       monotonic: -> { Process.clock_gettime(Process::CLOCK_MONOTONIC) })
+      @login = login
       @app_uuid, @user = app_uuid.to_s, user.to_s
       @client = client || EltenLink::Client.new
       @api = api || EltenLink::Apps
@@ -52,7 +53,7 @@ module GameRoomStatistics
     end
 
     def write_batch(payloads, cancellation_token: nil)
-      @mutex.synchronize do
+      GameRoomAnalyticsClient.try_upload(@mutex) do
         # Even an uncertain write invalidates the dialog's short read snapshot.
         @read_snapshot = nil
         check_context!(cancellation_token)
@@ -183,11 +184,13 @@ module GameRoomStatistics
     def years(today:, cancellation_token: nil)
       @mutex.synchronize do
         check_context!(cancellation_token)
+        # Refresh can still load the selected period if reading the list of
+        # years fails. Discard its old boundary even if schema lookup fails.
+        @read_snapshot = nil
         client = operation_client(cancellation_token)
         verify_schema_with_client!(client)
         table = @api.table(client, @app_uuid, Schema::EVENTS)
         check_context!(cancellation_token)
-        # Explicit Refresh calls years first and always replaces this snapshot.
         first_day = read_metadata(table, cancellation_token, reuse: false)[:first_day]
         first_year = first_day ? first_day / 10000 : today.year
         check_context!(cancellation_token)
@@ -216,6 +219,7 @@ module GameRoomStatistics
 
     def snapshot_id(table)
       rows = table.select(columns: ["__id"], order: [["__id", "desc"]], limit: 1)
+      raise Unavailable, "Invalid statistics snapshot" unless rows.is_a?(Array) && rows.size <= 1
       return 0 if rows.empty?
       row = rows.first
       unless row.is_a?(Hash) && row["__id"].is_a?(Integer) && row["__id"] > 0
@@ -229,7 +233,7 @@ module GameRoomStatistics
       rows = table.select(where: {"__id" => {"lte" => snapshot}},
         aggregates: {"first_day" => {"function" => "min", "column" => "day_key"},
           "last_day" => {"function" => "max", "column" => "day_key"}}, limit: 1)
-      first, last = rows.first.values_at("first_day", "last_day") if rows.is_a?(Array) && rows.one? && rows.first.is_a?(Hash)
+      first, last = rows.first.values_at("first_day", "last_day") if rows.is_a?(Array) && rows.length == 1 && rows.first.is_a?(Hash)
       unless valid_day?(first) && valid_day?(last) && first <= last
         raise Unavailable, "Invalid statistics collection date"
       end
@@ -248,6 +252,7 @@ module GameRoomStatistics
       seen_matches, cache = {}, metadata.fetch(:canonical)
       loop do
         check_context!(token)
+        first_page = cursor.zero?
         # ELTEN accepts only one comparison per column. Read forward and
         # discard the suffix beyond the confirmed append-only boundary.
         rows = table.select(where: scope.merge("__id" => {"gte" => cursor + 1}),
@@ -265,7 +270,9 @@ module GameRoomStatistics
           unless valid_record?(row) && row["day_key"].between?(first, last) && matches_scope?(row, scope)
             raise Unavailable, "Invalid statistics record"
           end
-          next unless in_period?(row, from, to)
+          # A broad request may scan beyond its date boundaries. A first
+          # occurrence outside the interval must still suppress later retries.
+          next unless whole_snapshot || in_period?(row, from, to)
 
           selected << row
           key = row["event_key"]
@@ -273,6 +280,15 @@ module GameRoomStatistics
             candidates[key] = row
             seen_matches[key] = true
           end
+        end
+        # On the first page of a long period, switch only if an entire ID
+        # scan costs fewer pages than just checking that page's missing keys.
+        # Restart before emitting any totals, with the same upper boundary.
+        if !whole_snapshot && first_page && dates.first && dates.last - dates.first >= 29 &&
+            upper < rows.length * (candidates.count { |key, _| !cache.key?(key) } / 100)
+          whole_snapshot, scope, cursor = true, {}, 0
+          seen_matches.clear
+          next
         end
         # If every date is included, the first row in this ID scan is already
         # the canonical row. A bounded period copies only older missing rows.
@@ -348,26 +364,13 @@ module GameRoomStatistics
       rows.to_h { |row| [row["event_key"], row] }
     end
 
-    # The server may return a shorter page than requested. Query only the
-    # remaining identities: no unstable offset, and one request for a full
-    # batch or an entirely missing batch. Never insert after a partial error.
     def lookup_pages(keys, column, token, optional: false)
-      pending, result = keys, []
-      until pending.empty?
+      GameRoomAnalyticsClient.lookup_pages(keys, column, error: Unavailable, optional: optional) do |pending|
         check_context!(token)
         rows = yield pending
         check_context!(token)
-        unless rows.is_a?(Array) && rows.length <= pending.length &&
-            rows.all? { |row| row.is_a?(Hash) && pending.include?(row[column]) }
-          raise Unavailable, "Invalid statistics lookup page"
-        end
-        break if rows.empty? && optional
-        received = rows.map { |row| row[column] }
-        raise Unavailable, "Incomplete statistics lookup" if received.empty? || received.uniq.length != received.length
-        result.concat(rows)
-        pending -= received
+        rows
       end
-      result
     end
 
     def period_dates(from, to)
@@ -407,7 +410,7 @@ module GameRoomStatistics
     end
 
     def operation_client(token)
-      GameRoomAnalyticsClient.new(@client, app_uuid: @app_uuid,
+      GameRoomAnalyticsClient.new(@client, login: @login, app_uuid: @app_uuid,
         tables: [Schema::ACCOUNTS, Schema::EVENTS], error: Unavailable, cancellation_token: token)
     end
 

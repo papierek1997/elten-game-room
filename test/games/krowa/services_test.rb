@@ -16,8 +16,10 @@ guard = GameRoomGames::KrowaDailyAccess.new(run.program, user: "Alice", store: s
   fetch: -> { calls += 1; Time.utc(2026, 9, 20, 22, 30) })
 assert(guard.consume("variant" => "random") == true && calls.zero?, "non-daily start requests network")
 options = {"variant" => "daily"}
+assert(guard.consume(options) { 'Seating changed' } == 'Seating changed' && !options.key?('__daily_day') &&
+  daily_table.rows.none? { |row| row['day_key'] == 20260921 }, "A failed last roster check consumed the attempt")
 assert(guard.consume(options) == true && options["__daily_day"] == "2026-09-21", "wrong Warsaw date")
-assert(guard.consume(options).is_a?(String) && calls == 2, "stale prepared day or repeat start")
+assert(guard.consume(options).is_a?(String) && calls == 3, "stale prepared day or repeat start")
 winter = GameRoomKrowa::WarsawDate.today_id(clock: -> { Time.utc(2026, 12, 1, 23, 30) })
 assert(winter == "2026-12-02", "winter Warsaw date")
 daily_table.lost_ack = true

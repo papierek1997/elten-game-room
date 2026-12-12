@@ -11,7 +11,7 @@ module GameRoomTournaments
     def interaction(restore: true)
       return if @busy || @readiness_pending || @finished
       @fixed_presentation = if restore && @form
-        {selection: selectors, field: @form.index,
+        {selection: selectors, plan_id: selected_id, field: @form.index,
           positions: @form.fields.filter_map do |field|
             [field, field.index, field.check] if field.is_a?(EditBox)
           end}
@@ -30,7 +30,7 @@ module GameRoomTournaments
       begin
         selection = snapshot[:selection]
         if selection
-          @tournaments.index = @controller.view[:tournaments].index { |row| row['__id'] == selection[:intent_id] }
+          @tournaments.index = @controller.view[:tournaments].index { |row| row['__id'] == snapshot[:plan_id] }
           @matches.index = @controller.view[:matches].index { |row| row['match_id'] == selection[:match_id] }
           update_windows
           match = @controller.view[:matches][@matches.index]

@@ -2,7 +2,7 @@ require_relative '../support/tournament_local_readiness'
 include TournamentLocalReadinessSupport
 include GameRoomTest::Assertions
 
-%i[optional daily wins].each do |variant|
+%i[optional daily wins start_only].each do |variant|
   sandbox do |context|
     author = context.workspace('Organizator')
     settings = draft('chess').merge('starts_at' => 0, 'deadline_at' => 0, 'windows' => [])
@@ -13,17 +13,19 @@ include GameRoomTest::Assertions
         'group_count' => nil, 'places_per_group' => nil, 'knockout_rematch' => false,
         'final_rematch' => false, 'knockout_wins_to' => 2, 'final_wins_to' => 3)
     end
-    result = author.publish(**local_params(draft: settings, intent_id: "optional-#{variant}"))
+    settings['starts_at'] = 210 if variant == :start_only
+    result = author.publish(**local_params(draft: settings, intent_id: "optional-#{variant}",
+      registration_closes_at: variant == :start_only ? 0 : 200))
     assert_equal('confirmed', result.fetch('status'))
     row = author.load.fetch('announcements').first
     %w[Alicja Bob Celina].each do |name|
       assert_equal('confirmed', context.workspace(name).join(row['__id']).fetch('status'))
     end
-    context.now = row.fetch('registration_closes_at') + 1
+    context.now = variant == :start_only ? 210 : row.fetch('registration_closes_at') + 1
     reference = row.slice('publication_key').merge('author' => row.fetch('__insertion_user'))
     source = ->(ref) { author.schedule_candidate(publication_ref: ref) }
     candidate = source.call(reference)
-    assert_equal(0, candidate.to_h.fetch('starts_at'))
+    assert_equal(settings.fetch('starts_at'), candidate.to_h.fetch('starts_at'))
     backend = T::LocalReadinessBackend.new(directory: File.join(context.directory, 'k03'),
       actor: 'Alicja', clock: -> { context.now }, source: source)
     anchor = backend.accept(candidate: candidate)
@@ -40,6 +42,7 @@ include GameRoomTest::Assertions
     assert_equal(original, File.binread(path), 'Idempotent acceptance rewrote optional metadata')
 
     changes = [['starts_at', -1], ['starts_at', '0']]
+    changes.concat([['starts_at', 0], ['starts_at', 211], ['starts_at', 99]]) if variant == :start_only
     changes << ['daily_hours', {'start' => '25:00', 'end' => '11:00', 'utc_offset_minutes' => 60}] if variant == :daily
     changes << ['final_wins_to', 0] if variant == :wins
     begin

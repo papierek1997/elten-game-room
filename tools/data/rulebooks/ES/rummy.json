@@ -183,7 +183,7 @@
           "es": "Cuando se agota el mazo, se barajan los descartes para volver a robar. El descarte más reciente queda disponible con Shift+D. Si ya no hay de dónde robar, puedes bajar y añadir cartas sin robar antes."
         },
         {
-          "es": "Si no se puede robar y transcurren dos rondas completas de turnos sin que nadie baje o añada una carta de su mano, termina la ronda. Todos conservan los puntos de sus jugadas, pero no hay ganador de ronda ni bonificaciones por terminar."
+          "es": "La ronda termina si durante dos vueltas completas nadie roba ni juega una carta de su mano. Si solo se puede tomar la última carta descartada, recogerla y volver a descartarla sin cambiar la mano no cuenta como robo. Todos conservan los puntos de sus jugadas, pero no hay ganador de ronda ni bonificaciones por terminar."
         }
       ]
     },

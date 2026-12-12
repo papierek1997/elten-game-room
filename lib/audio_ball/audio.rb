@@ -99,7 +99,7 @@ module GameRoomAudioBall
       @point_audio.goal(viewer: viewer, winner: winner, reason: reason)
     end
 
-    def point(scores, sets:, set_finished:, winner:, viewer:, finished:, goal_at: nil)
+    def point(scores, sets:, set_finished:, winner:, viewer:, finished:, goal_at: nil, restoring: false)
       return if @closed
       silence
       @presents_point = false
@@ -132,7 +132,10 @@ module GameRoomAudioBall
           winner == viewer ? _("You win the match.") : _("You lose the match.")
         end
       end
-      announce(parts.map { |part| GameRoomContent.utf8(part) }.join(' ')) unless parts.empty?
+      unless parts.empty?
+        text=parts.map { |part| GameRoomContent.utf8(part) }.join(' ')
+        restoring ? @point_audio.queue_announcement(text) : announce(text)
+      end
     end
 
     def tick

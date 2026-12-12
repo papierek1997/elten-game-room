@@ -6,6 +6,7 @@ class Program
   def self.app_runtime; nil; end
 end
 module Session
+  self.token = "language-visit"
   def self.name; "Alice"; end
 end
 require_relative "../../__app"
@@ -16,7 +17,7 @@ end
 
 repository = Object.new
 repository.define_singleton_method(:load) { |_user| [] }
-EltenGameRoom.define_singleton_method(:table_watch_repository) { repository }
+EltenGameRoom.define_singleton_method(:table_watch_repository) { |_login| repository }
 EltenGameRoom.define_singleton_method(:table_watch_set_games) { |_games| nil }
 EltenGameRoom.define_singleton_method(:contacts_settings_changed) { |_values| nil }
 response = nil

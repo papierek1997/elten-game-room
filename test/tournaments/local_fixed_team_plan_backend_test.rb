@@ -30,7 +30,15 @@ begin
   record = backend.accept(preview: shown)
   path = File.join(directory, 'fixed-teams-v1', 'sandbox-k02.json')
   bytes = File.binread(path)
-  assert_equal(record, build.call.readback(intent_id: 'pierwszy'), 'Nowa instancja odczytuje cały rekord')
+  # Cold read validates every match/window, but not the entire plan for
+  # each individual window. Compare work counts, not machine wall time.
+  requests = 0
+  trace = TracePoint.new(:call) { |event| requests += 1 if event.method_id == :build && event.self.equal?(T::CoordinationRequest) }
+  reopened = build.call
+  recovered = trace.enable(target_thread: Thread.current) { reopened.readback(intent_id: 'pierwszy') }
+  assert_equal(record, recovered, 'Nowa instancja odczytuje cały rekord')
+  slots = record['evidence']['plan']['matches'].sum { |match| match['windows'].size }
+  assert(requests.between?(slots, 2 * slots), "#{requests} requests for #{slots} match windows")
   assert_equal(record, build.call.current(intent_id: 'pierwszy'), 'Current nie obraca miejsc ponownie')
   assert_equal(record, build.call.accept(preview: shown), 'Retry odzyskuje oryginalne ID')
   assert_equal(bytes, File.binread(path), 'Odczyty i retry bez przepisywania pliku')
@@ -62,6 +70,16 @@ begin
   assert_equal(before_conflict, File.binread(path))
   oracle_file('oracle.json', {'source' => source, 'base' => base, 'expected_rows' => expected_rows, 'record' => record, 'requests' => all,
     'document' => JSON.parse(File.binread(path)), 'conflict' => error.code})
+  context.now = 150
+  assert_equal('confirmed', service.publish(**params('chess', intent_id: 'separate', timezone: 'local_test:system'))['status'])
+  context.now = 201
+  assert_equal(:source_changed, assert_raises(T::Publication::Invalid) { build.call.current(intent_id: 'pierwszy') }.code)
+  new_proof = backend.preview(publication_ref: reference, membership: membership, team_template: TEMPLATE,
+    base_seats: base, intent_id: 'fresh')
+  assert_equal(record, backend.accept(preview: new_proof))
+  assert_equal(record, build.call.current(intent_id: 'fresh'))
+  assert_equal(:source_changed, assert_raises(T::Publication::Invalid) { build.call.current(intent_id: 'pierwszy') }.code)
+  assert_equal([record], build.call.accepted_records)
 ensure
   authority.close
   entry.close

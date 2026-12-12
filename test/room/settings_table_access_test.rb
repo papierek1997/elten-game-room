@@ -5,7 +5,13 @@ class Program
   def self.app_runtime; nil; end
 end
 module Session
-  def self.name; 'Alice'; end
+  def self.name; @name || 'Alice'; end
+  def self.token; @token || 'first session'; end
+  def self.swap_login(same_name)
+    @name = same_name ? 'Alice' : 'Bob'
+    @token = 'another session'
+  end
+  def self.reset; @name = @token = nil; end
 end
 class CheckBox < FakeControl
   attr_accessor :checked
@@ -40,7 +46,7 @@ reads, writes, cache_updates, notices, local_writes, tasks = [], [], [], [], [],
 loaded, save_result, mode = ['uno'], ['makao'], :load_failure
 repository.define_singleton_method(:load) { |user| reads << user; loaded }
 repository.define_singleton_method(:save) { |user, games| writes << [user, games]; save_result }
-EltenGameRoom.define_singleton_method(:table_watch_repository) { repository }
+EltenGameRoom.define_singleton_method(:table_watch_repository) { |_login| repository }
 EltenGameRoom.define_singleton_method(:table_watch_set_games) { |games| cache_updates << games }
 EltenGameRoom.define_singleton_method(:table_watch_start) do |refresh:|
   raise 'Settings must explicitly refresh' unless refresh
@@ -59,7 +65,10 @@ app.define_singleton_method(:run_network_task) do |title, **_options, &operation
   tasks << title
   next nil if mode == :load_failure && title == 'Loading notification settings'
   next nil if mode == :save_failure && title == 'Saving notification settings'
-  operation.call
+  Session.swap_login(true) if mode == :relogin_before_request
+  result = operation.call
+  Session.swap_login(false) if mode == :switch_before_cache
+  result
 end
 app.define_singleton_method(:alert) { |message| notices << message }
 disk_error = nil
@@ -112,6 +121,7 @@ Form.settings_access_driver = lambda do |form|
   end
   form.fields.find { |control| control.header == 'Game sounds' }.index = 35
   form.fields.find { |control| control.is_a?(CheckBox) && control.label == 'Read table messages outside the table window' }.checked = false
+  Session.swap_login(false) if mode == :switch_before_accept
   cancel ? form.cancel_button.trigger(:press) : form.accept_button.trigger(:press)
 end
 
@@ -179,3 +189,16 @@ app.send(:show_settings)
 assert(stored['interface_language'] == 'en' && effects == [:contacts] && notices.last.start_with?('Settings saved.'),
   'Local settings did not recover once the disk became writable')
 puts 'Settings: restricted/read failure/cancel/recovery, all local categories, no subscription loss and partial save: OK'
+
+select_games = ['makao']
+failures = []
+[:switch_before_accept, :relogin_before_request, :switch_before_cache].each do |stage|
+  mode = stage
+  writes.clear; cache_updates.clear; local_writes.clear; notices.clear
+  app.send(:show_settings)
+  expected = stage == :switch_before_cache ? [['Alice', ['makao']]] : []
+  failures << stage unless writes == expected && cache_updates == [['uno']] && local_writes.empty? && notices.empty?
+ensure
+  Session.reset
+end
+assert(failures.empty?, "Settings from an earlier login escaped: #{failures.inspect}")

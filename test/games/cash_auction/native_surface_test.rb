@@ -22,8 +22,8 @@ begin
     'The bid lost its local edit-generation receipt')
   assert_equal('125', f.input.text, 'Enter cleared a bid before acceptance')
   assert(f.surface.action_accepted(bid), 'Accepted own input did not clear its matching control')
-  assert_equal('', f.input.text)
-  assert_equal([0, 0], [f.input.index, f.input.check])
+  assert_equal('1', f.input.text)
+  assert_equal([0, 1], [f.input.index, f.input.check])
   f.type('250')
   f.press(0x41)
   assert_equal('A', f.actions.last['answer'], 'Native A did not immediately select all-in')
@@ -52,7 +52,7 @@ begin
   assert_equal(false, invalid.surface.action_rejected(refused, :invalid), 'A non-amount refusal consumed the draft')
   assert_equal('99999999', invalid.input.text)
   assert(invalid.surface.action_rejected(refused, :invalid_bet), 'The rejected amount was not cleared')
-  assert_equal(['', 0, 0], [invalid.input.text, invalid.input.index, invalid.input.check])
+  assert_equal(['1', 0, 1], [invalid.input.text, invalid.input.index, invalid.input.check])
   assert_equal([:game, 0], invalid.layout.focus_location)
   invalid.type('250')
   invalid.press(13)
@@ -91,7 +91,7 @@ begin
   assert(concurrent.surface.action_accepted(own_bid), 'Matching own ACK did not clear the field')
   assert(GameRoomCashAuction::Rules.bid!(concurrent.state, 0, 500, now: 102, revision: 2), 'Fixture refused the own bid')
   concurrent.refresh
-  assert_equal('', concurrent.input.text)
+  assert_equal('501', concurrent.input.text, 'Legacy minimum did not follow the latest bid')
   assert_equal(1, concurrent.surface.fields.length, 'Leading bidder still had a Pass button')
   assert_equal([:game, 0], concurrent.layout.focus_location, 'Own accepted bid lost field focus')
   concurrent.type('600')
@@ -102,7 +102,7 @@ begin
   assert(GameRoomCashAuction::Rules.draw!(concurrent.state, category: 0, chest: false, now: 200), 'Fixture did not start the next round')
   concurrent.refresh
   assert_equal('cash-auction:native-cash-test:bid:2', concurrent.surface.state['question_id'])
-  assert_equal('', concurrent.input.text, 'A new round reused the previous bid draft')
+  assert_equal('1', concurrent.input.text, 'A new round reused the previous bid draft')
   concurrent.type('700')
   assert_equal(false, concurrent.surface.action_accepted(stale_round), 'Late earlier-round ACK cleared the new round')
   assert_equal('700', concurrent.input.text)
@@ -111,7 +111,7 @@ begin
   concurrent.state[:game_id] = 'native-cash-rematch'
   concurrent.refresh
   assert_equal('cash-auction:native-cash-rematch:bid:2', concurrent.surface.state['question_id'])
-  assert_equal('', concurrent.input.text, 'A different game reused a bid from the same round number')
+  assert_equal('1', concurrent.input.text, 'A different game reused a bid from the same round number')
   concurrent.type('700')
   assert_equal(false, concurrent.surface.action_accepted(previous_game_receipt), 'An earlier-game ACK cleared an identical new-game draft')
   assert_equal('700', concurrent.input.text)

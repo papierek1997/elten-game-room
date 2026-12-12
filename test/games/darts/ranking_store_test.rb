@@ -146,7 +146,7 @@ stored_variants = stored_darts_records(private_api.personal_table.rows.first)
 assert(%w[easy normal hard progressive].all? { |difficulty| stored_variants.dig(difficulty, 'triple', 0) },
   'private records for different Darts variants overwrote one another')
 
-private_store.write_batch([{'kind'=>'darts_publish_saved', 'match'=>'a' * 32}])
+private_store.write_batch([{'kind'=>'darts_publish_saved', 'match'=>'a' * 32, 'records_json'=>private_store.saved_records}])
 assert(private_api.table_object.rows.length == 1 &&
   stored_darts_records(private_api.table_object.rows.first).dig('normal', 'triple').length == 3,
   'explicit publication did not copy the saved private top three')
@@ -197,6 +197,7 @@ assert(store.send(:validate_record_set!, widest) && encoded_widest.bytesize <= 4
 
 queued = []
 writer = Object.new
+writer.define_singleton_method(:saved_records) { |**_| GameRoomDartsRankings::RecordCodec.encode(maximal) }
 writer.define_singleton_method(:write_batch) { |values, **_| queued.concat(values); values.length }
 writer.define_singleton_method(:highest_unlocked_difficulty) { |**_| 'master' }
 program = Object.new

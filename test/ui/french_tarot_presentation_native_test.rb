@@ -57,5 +57,45 @@ end
     raise 'Bidding was described as skipping a turn' unless env.replay.history.last.text == "#{actor} pasuje."
   end
 end
+# Keep the Action returned by the real choice control, including its source.
+{5 => 51, 6 => 297}.each do |count, seed|
+  calls = 0
+  announced = false
+  env = GameRoomTest::PrivateSimulation.new_game(game: GameRoomGames::FrenchTarotTable.new,
+    players: %w[Alice Bob Carol Dan Ed Fran].first(count), seed: seed,
+    options: {'round_limit' => 1, 'tarot_player_counts' => true, 'tarot_handful' => true})
+  40.times do
+    actor = env.active_actor
+    state = env.replay.state
+    action = case state[:phase]
+    when :bidding
+      bid = state[:bid_count].zero? ? 'garde_sans' : 'pass'
+      env.legal_actions.find { |item| item['choice'] == bid }
+    when :tarot_call, :playing
+      break if state[:play_count].to_i >= count
+      name = state[:phase] == :tarot_call ? 'tarot_call' : 'tarot_handful'
+      binding = env.game.game_shortcuts(env.replay, actor).find { |item| item.action_name == name }
+      if binding
+        raise 'Wrong shortcut' unless binding.modifiers == [:shift] && binding.key == (name == 'tarot_call' ? 'b' : 'p')
+        TarotChoiceDriver.new(0x0D, 0)
+        selected = GameScreen.allocate.send(:choice_shortcut_action, binding)
+        raise 'Observer could act' if env.game.action_for(selected, env.replay, 'observer').first == :ok
+        wrong = GameSurfaces::Action.from_h(selected.to_h.merge('choice' => 'unknown'))
+        raise 'Invalid choice accepted' if env.game.action_for(wrong, env.replay, actor).first == :ok
+        calls += 1 if name == 'tarot_call'
+        announced = true if name == 'tarot_handful'
+        selected
+      else
+        env.legal_actions.first
+      end
+    else
+      raise "Unexpected phase: #{state[:phase]}"
+    end
+    raise "Rejected #{action['action']} for #{count} players" unless env.step(action) == :ok
+    break if announced
+  end
+  raise 'Did not call all partners' unless calls == count - 4
+  raise 'Did not announce a handful' unless announced && env.replay.state[:tarot_handful]
+end
 $activecontrols = []
 puts 'PASS Tarot native B: five languages, single prompt, bid identity, Escape, turn scope and half-point formatting'

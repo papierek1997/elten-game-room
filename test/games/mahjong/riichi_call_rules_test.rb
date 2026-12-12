@@ -1,5 +1,6 @@
 require_relative '../../support/assertions'
 require_relative '../../../games/mahjong_support/table_round'
+require_relative '../../../games/mahjong_support/private_flow'
 include GameRoomTest::Assertions
 
 def call_round(variant, wall: [96, 97])
@@ -38,6 +39,32 @@ after_call = resolve_call(furiten_call, 2, [:pung, 4])
 assert_equal([false, true, false, false], after_call.furiten,
   'Only the player making their own call leaves temporary furiten')
 assert_equal([false, true, true, false], furiten_call.furiten)
+
+# Three exposed sets, then 2344m on a 1m discard: 123m would leave
+# only 44m, both forbidden by the swap-call restriction.
+def short_call(variant, last, private_view: false)
+  hands = [[0] + (80..92).to_a, [4, 8, 12, last], (52..64).to_a, (65..77).to_a]
+  open_sets = [9, 10, 11].map do |k|
+    {type: :pung, first_kind: k, tiles: [4*k, 4*k+1, 4*k+2], from: 0}
+  end
+  flow = private_view ? GameRoomMahjong::PrivateTileFlow : GameRoomMahjong::TileFlow
+  model = private_view ? GameRoomMahjong::PrivateTableRound : GameRoomMahjong::TableRound
+  table = flow.new(hands: hands, melds: [[], open_sets, [], []], wall: [96, 97], seat: 0, phase: :discard)
+  model.new(flow: table, variant: variant, dealer: 0).action(seat: 0, type: :discard, tile: 0, generation: 0)
+end
+
+[false, true].each do |private_view|
+  blocked = short_call('riichi', 13, private_view: private_view)
+  assert(!blocked.window.offers[1].include?([:chow, 0]), 'A chow without a legal discard was offered')
+  assert_raises(ArgumentError) { resolve_call(blocked, 1, [:chow, 0]) }
+  assert(!blocked.refresh_claims.window.offers[1].include?([:chow, 0])) if private_view
+  legal = short_call('riichi', 16, private_view: private_view)
+  assert_equal([16], resolve_call(legal, 1, [:chow, 0]).legal_discards)
+  hk = short_call('hong_kong', 13, private_view: private_view)
+  assert_equal([12, 13], resolve_call(hk, 1, [:chow, 0]).legal_discards)
+end
+partial = short_call('riichi', 'hidden:draw:0', private_view: true)
+assert(partial.refresh_claims.window.offers[1].include?([:chow, 0]), 'Unknown tiles are not proof of an illegal call')
 
 last = call_round('riichi', wall: [])
 assert(last.window.offers.values.flatten(1).all? { |choice| %i[pass win].include?(choice.first) }, 'The final discard only permits passing or a win')

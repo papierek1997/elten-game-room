@@ -225,6 +225,8 @@ barrel_state[:barrels]["Bob"] = { active: true, deals_left: 3 }
 barrel_state[:round_points]["Bob"] = 120
 game.send(:complete_round, barrel_state, 150, [], surrendered: false)
 assert(barrel_state[:winner] == "Bob" && barrel_state[:scores]["Bob"] == 1_000, "a successful barrel contract did not win the game")
+assert(!game.send(:scores_text, barrel_state).include?("on the barrel") &&
+  !game.send(:statistics_text, barrel_state).include?("deals left"), "Winner still has barrel attempts after the game")
 
 barrel_defender = game.send(:initial_state, players, game.default_options)
 barrel_defender[:phase] = :playing

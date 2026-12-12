@@ -247,7 +247,10 @@
       },
       "paragraphs": [
         {
-          "cs": "Před hrou nastavíš počáteční žetony, malý blind a ante. Velký blind je vždy dvojnásobkem malého. Růst blindů lze řídit počtem rozdání nebo minut mezi zvýšeními a násobitelem, případně ho úplně vypnout. Nová úroveň začne vždy až novým rozdáním."
+          "cs": "Při vytváření stolu nastav, s kolika žetony každý začne, a zvol výši malého blindu a ante. Velký blind je vždy dvojnásobkem malého."
+        },
+        {
+          "cs": "Blindy mohou zůstat stejné nebo se zvyšovat po určitém počtu rozdání či minut. Zvol interval a násobek. Pokud zvolíš minuty, počítá se jen doba hry, bez přestávek mezi rozdáními. Nové blindy platí od začátku příštího rozdání."
         },
         {
           "cs": "Čas na rozhodnutí běžně omezený není. Se zapnutým limitem po vypršení automaticky zahodíš, i když by šlo dát check. Výjimkou je výměna po all-inu: ponecháš všechny karty a v rozdání zůstaneš."

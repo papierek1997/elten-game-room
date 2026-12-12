@@ -19,7 +19,7 @@ class GameRoomUserRegistry
       "build_id" => build_id.to_i,
       "capabilities" => Array(capabilities).map(&:to_s).reject(&:empty?).uniq.sort.join(",")
     }
-    existing = rows_for(clean_username).find { |row| owned_identity?(row, clean_username) }
+    existing = own_registration(clean_username)
     return users_table.insert(values.merge("registered_at" => GameRoomClock.now.to_i)) if existing == nil
 
     changes = values.reject { |key, value| existing[key].to_s == value.to_s }
@@ -47,12 +47,15 @@ class GameRoomUserRegistry
     @users_table ||= @server_tables.fetch(TABLE_NAME)
   end
 
-  def rows_for(username)
-    users_table.select(
-      where: { "username" => username.to_s },
-      order: [["registered_at", "asc"]],
-      limit: 100
-    ).to_a
+  def own_registration(username)
+    # Filter by the server's author *before* applying the limit, so an
+    # unrelated claim cannot push the real row off a short page.
+    rows = registry_rows(where: {"username" => username, "__insertion_user" => username},
+      order: [["registered_at", "asc"], ["__id", "asc"]], limit: 1)
+    if !rows.empty? && !owned_identity?(rows.first, username)
+      raise IOError, "Unexpected Game Room registration owner"
+    end
+    rows.first
   end
 
   def verified_usernames

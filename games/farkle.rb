@@ -69,6 +69,14 @@ module GameRoomGames
       8
     end
 
+    def session_history_capacity(options)
+      values = normalize_options(options)
+      # Long targets and banking a single five (5 points) can both
+      # exceed the standard history on a full table.
+      32_768 if values["score_limit"].to_i > 1_000 ||
+        (values["turn_minimum"].to_i <= 5 && values["score_limit"].to_i >= 800)
+    end
+
     def supports_bots?
       true
     end
@@ -390,7 +398,7 @@ module GameRoomGames
       when :scores
         { message: scores_text(state, sorted: true) }
       when :current_total
-        { message: current_total_text(state, viewer) }
+        { message: replay.finished? ? result_text(replay) : current_total_text(state, viewer) }
       when :last_roll
         { message: last_roll_text(state) }
       else

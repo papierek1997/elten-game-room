@@ -67,10 +67,10 @@
       },
       "paragraphs": [
         {
-          "es": "Gana quien conserve más fichas al terminar la última ronda. Si el mejor saldo es igual, hay empate. Por defecto se juegan diez rondas y se empieza con cien fichas. La partida termina antes si nadie conserva fichas."
+          "es": "Gana quien conserve más fichas al terminar la última ronda. Quienes compartan el primer puesto ganan juntos. Solo hay empate si todos terminan con el mismo resultado. Por defecto se juegan diez rondas y se empieza con cien fichas. La partida termina antes si nadie conserva fichas."
         },
         {
-          "es": "En la variante ampliada, pulsa D para doblar la apuesta y recibir una sola carta más. Con P puedes separar dos cartas del mismo valor en dos manos, aportando una segunda apuesta. Juega cada mano por separado: no puedes volver a separarlas ni doblar. Al separar ases recibes una carta para cada uno; ninguna mano separada cobra la prima del blackjack."
+          "es": "En la variante ampliada, pulsa D para doblar la apuesta y recibir una sola carta más. Con P puedes separar dos cartas del mismo rango, por ejemplo dos reinas, en dos manos, aportando una segunda apuesta. Juega cada mano por separado: no puedes volver a separarlas ni doblar. Al separar ases recibes una carta para cada uno; ninguna mano separada cobra la prima del blackjack."
         }
       ]
     },

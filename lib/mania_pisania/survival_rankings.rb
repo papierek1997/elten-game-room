@@ -59,15 +59,18 @@ module GameRoomTyping
     class Store
       def initialize(program, server_tables:, account: -> { [Session.name, Session.token] }, client: nil)
         @app_uuid = program.server_app_uuid
-        @server_tables, @account = server_tables, account
+        @host, @server_tables, @account = program.class, server_tables, account
+        @runtime = @host.app_runtime if @host.respond_to?(:app_runtime)
         @user, @session_token = account.call.map { |value| value.to_s.dup.freeze }
         @receipt_scope = [@app_uuid, @user.downcase].freeze
         @client = client || EltenLink::Client.new
       end
 
       def available_to?(viewer = @user)
+        return false if @runtime && !@runtime.equal?(@host.app_runtime)
         user, token = @account.call
-        @server_tables&.available? && !@user.empty? && !@session_token.empty? &&
+        provider = @host.server_table_access if @host.respond_to?(:server_table_access)
+        (provider || @server_tables)&.available? && !@user.empty? && !@session_token.empty? &&
           GameRoomParticipants.same?(@user, user) && @session_token == token &&
           GameRoomParticipants.same?(@user, viewer)
       end

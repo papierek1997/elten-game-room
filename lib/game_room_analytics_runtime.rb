@@ -1,5 +1,6 @@
 require_relative "game_room_analytics_storage"
 require_relative "game_room_analytics_job"
+require_relative "game_room_analytics_client"
 require_relative "game_room_server_tables"
 
 # Factories are memory-only. All file resolution, snapshots and HTTP remain on
@@ -20,7 +21,7 @@ module GameRoomAnalyticsRuntime
       unless @statistics_service
         job = nil
         service = GameRoomStatistics::Service.new(program: self, storage: analytics_storage,
-          user: context[1], enabled: enabled, trigger: -> { job&.request })
+          user: context.user.downcase, login: context, enabled: enabled, trigger: -> { job&.request })
         next nil if service.last_error
         job = GameRoomAnalyticsJob.new(trigger: -> { @statistics_extension ? @statistics_extension.trigger("statistics_upload") : false },
           enabled: enabled, persist_during_retry: true, last_error: -> { service.last_error }) do |token, upload|
@@ -42,10 +43,11 @@ module GameRoomAnalyticsRuntime
       unless @presence_collector
         job = nil
         storage = analytics_storage
-        collector = GameRoomPresence::Collector.new(user: context[1], enabled: enabled,
+        user = context.user.downcase.freeze
+        collector = GameRoomPresence::Collector.new(user: user, enabled: enabled,
           trigger: -> { job&.request }, store_factory: -> {
-            reporter = -> { GameRoomPresence::Collector.reporter_key(storage: storage, user: context[1], valid: enabled) }
-            GameRoomPresence::Store.new(app_uuid: server_app_uuid, user: context[1], reporter_key: reporter,
+            reporter = -> { GameRoomPresence::Collector.reporter_key(storage: storage, user: user, valid: enabled) }
+            GameRoomPresence::Store.new(app_uuid: server_app_uuid, user: user, login: context, reporter_key: reporter,
               current_user: -> { Session.name if enabled.call })
           })
         job = GameRoomAnalyticsJob.new(trigger: -> { @statistics_extension ? @statistics_extension.trigger("room_presence") : false },
@@ -70,12 +72,15 @@ module GameRoomAnalyticsRuntime
     @presence_job&.tick
   end
 
+  # A trigger has already reserved this callback. The job must consume it
+  # even if access lapsed meanwhile: run releases the reservation before
+  # checking its captured runtime, account and access, without losing work.
   def run_statistics_job(token)
-    @statistics_job&.run(token) if statistics_service
+    @statistics_job&.run(token)
   end
 
   def run_presence_job(token)
-    @presence_job&.run(token) if room_presence_collector
+    @presence_job&.run(token)
   end
 
   def stop_analytics
@@ -94,17 +99,16 @@ module GameRoomAnalyticsRuntime
 
   def with_analytics_context
     return unless analytics_enabled? && respond_to?(:app_runtime) && (runtime = app_runtime)
-    user = Session.name.to_s.downcase
-    return if user.empty?
+    return if Session.name.to_s.empty?
     @analytics_lock ||= Mutex.new
     @analytics_lock.synchronize do
-      unless @analytics_context && @analytics_context[0].equal?(runtime) && @analytics_context[1] == user
-        @analytics_storage = nil unless @analytics_context && @analytics_context[0].equal?(runtime)
+      unless @analytics_context&.current?(runtime)
+        @analytics_storage = nil unless @analytics_context&.runtime.equal?(runtime)
         close_analytics_context
-        @analytics_context = [runtime, user.freeze].freeze
+        @analytics_context = GameRoomLogin.new(runtime)
       end
       context = @analytics_context
-      enabled = -> { @analytics_context.equal?(context) && analytics_enabled? && app_runtime.equal?(runtime) && Session.name.to_s.downcase == user }
+      enabled = -> { @analytics_context.equal?(context) && analytics_enabled? && context.current?(app_runtime) }
       yield context, enabled
     end
   end

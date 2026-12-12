@@ -23,6 +23,9 @@ module GameRoomChatCommands
     result = surface.movement_command(value[1..].to_s.split)
     if result.action != nil
       Submission.new(kind: :movement, text: value, action: result.action)
+    elsif result.message.to_s.empty?
+      # The surface guard has already given feedback. Keep the unsubmitted draft.
+      Submission.new(kind: :blocked, text: value)
     else
       Submission.new(kind: :error, text: value, message: result.message)
     end

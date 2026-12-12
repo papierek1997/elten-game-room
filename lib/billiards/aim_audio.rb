@@ -34,7 +34,11 @@ module GameRoomBilliards
       volume = @program.__send__(:game_room_sound_volume, 'billiards_aim')
       return unless volume > 0
       return if GameRoomSoundOutput.current(@program)&.muted?
-      @sound = ::Sound.new(stream: self.class.wave(frequency))
+      if frequency != @last_frequency
+        @wave = self.class.wave(frequency).freeze
+        @last_frequency = frequency
+      end
+      @sound = ::Sound.new(stream: @wave)
       raise 'Cannot open billiards aiming tone' unless @sound.opened?
       # A new aiming step replaces this 40 ms cue; keep it off the delayed HRTF pipeline.
       GameRoomSoundOutput.apply(@program, @sound, volume, restart: true)

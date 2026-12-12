@@ -180,6 +180,20 @@ module GameRoomSnapshot
 
     attr_reader :last_id
 
+    # A reducer may have rejected some wire rows. Share only entries from
+    # this owned snapshot, in their original order (one linear pass).
+    def sealed_selection(rows)
+      return if !owned? || rows.size > size
+      selected = 0
+      each do |entry|
+        break if selected == rows.size
+        selected += 1 if entry.equal?(rows[selected])
+      end
+      return unless selected == rows.size
+      return self if selected == size
+      Log.from_sealed(rows, bytes: retained_bytes)
+    end
+
     def row_for(id)
       return unless indexed && frozen? && id.is_a?(Integer) && id.positive? && id <= last_id
       return last if id == last_id

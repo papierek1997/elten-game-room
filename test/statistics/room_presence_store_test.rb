@@ -139,7 +139,7 @@ end
 presence_test("cross-room privacy") do
   assert(GameRoomPresence::Store.public_instance_methods(false).sort == [:publish, :report], "A write helper bypasses the caller API privacy gate")
   assert(GameRoomPresence::Store.instance_method(:initialize).parameters == [[:keyreq, :app_uuid], [:keyreq, :user], [:keyreq, :reporter_key],
-    [:key, :client], [:key, :api], [:key, :current_user], [:key, :clock], [:key, :monotonic]], "The constructor's caller API changed")
+    [:key, :login], [:key, :client], [:key, :api], [:key, :current_user], [:key, :clock], [:key, :monotonic]], "The constructor's caller API changed")
   store, api = presence_fixture
   room = presence_room(private_room: true, people: 2)
   other = presence_room(room_key: Digest::SHA256.hexdigest("other-private-room"), private_room: true)
@@ -443,6 +443,26 @@ def presence_read_stage(kind, query)
   return :canonical_ids if query[:aggregates]
   return :canonical_rows if query.dig(:where, "__id").is_a?(Hash) && query[:where]["__id"].key?("in")
   :page
+end
+
+presence_test("independent caps for grouped queries and rows by ID") do
+  store, api = presence_fixture
+  api.rows.concat((1..3).map { |id| presence_row(id, room: presence_room(room_key: Digest::SHA256.hexdigest(id.to_s))) })
+  pending = Hash.new { |hash, key| hash[key] = [] }
+  api.after_call = ->(kind, rows, query) do
+    stage = presence_read_stage(kind, query)
+    if [:canonical_ids, :canonical_rows].include?(stage)
+      column = stage == :canonical_ids ? "reporter_key" : "__id"
+      pending[stage] << query[:where].fetch(column).fetch("in")
+      rows.pop if rows.length > 1
+    end
+  end
+  assert(store.report.values_at("public_rooms", "people") == [3, 12], "A short lookup page lost active rooms")
+  [:canonical_ids, :canonical_rows].each do |stage|
+    first, tail = pending.fetch(stage)
+    assert(pending[stage].length == 2 && first.size == 3 && tail == [first.last],
+      "A shortened #{stage} response did not request only the missing key")
+  end
 end
 
 presence_test("malformed reads never produce fake zeros") do
@@ -755,6 +775,15 @@ presence_test("real host Apps/AppTable offline transport") do
   assert(!JSON.generate(client.requests).include?(REPORTER_KEY), "The private secret leaked through actual SDK serialization")
 end
 
+presence_test("retention honors the declared server page size") do
+  store, api = presence_fixture
+  api.policy["limits"]["max_select_limit"] = 2
+  api.rows.concat((1..3).map { |id| presence_row(id, seen_slot: 80) })
+  store.publish([])
+  assert(api.calls.select { |kind, _| kind == :select }.all? { |_, q| q[:limit] <= 2 }, "Cleanup exceeded the table limit")
+  assert(api.rows.map { |row| row["__id"] } == [3], "Cleanup skipped the one-page budget")
+end
+
 presence_test("retention advances across server-shortened foreign pages") do
   now, elapsed = 6000.0, 0.0
   store, api = presence_fixture(clock: -> { now }, monotonic: -> { elapsed })
@@ -821,6 +850,21 @@ presence_test("bounded retention preserves recent and foreign reports") do
   elapsed += 900
   store.publish([presence_room])
   assert(api.rows.any? { |row| row["__id"] == 900 }, "Cleanup erased another account's report")
+end
+
+presence_test("retention yields on slow deletes without skipping the rest of the page") do
+  now, elapsed = 6000.0, 0.0
+  store, api = presence_fixture(clock: -> { now }, monotonic: -> { elapsed })
+  4.times { |id| store.publish([presence_room(room_key: Digest::SHA256.hexdigest("slow#{id}"))]) }
+  store.publish([])
+  now += 900
+  elapsed += 900
+  api.after_call = ->(kind, *, **) { elapsed += 1.1 if kind == :delete }
+  store.publish([])
+  assert(api.rows.size == 3, "Cleanup monopolized the scheduler during a slow page")
+  api.after_call = nil
+  store.publish([])
+  assert(api.rows.empty?, "A partial cleanup skipped the rest of its page")
 end
 
 presence_test("retention rechecks renewed report and works after restart") do

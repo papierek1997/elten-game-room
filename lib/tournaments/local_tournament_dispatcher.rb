@@ -14,12 +14,27 @@ module GameRoomTournaments
       @storage = storage_class.new(plan_backend: @backend, plan_directory: options.fetch(:plan_directory),
         source_identity: options.fetch(:source_identity), registry: @registry, guard: method(:guard!))
     end
-    def configure(intent_id:, max_tables:,consent_before_table:false)
+    def configure(intent_id:, max_tables:, consent_before_table: false, only_if_missing: false)
       raise Publication::Invalid,:invalid_availability unless [true,false].include?(consent_before_table)
       raise Publication::Invalid, :invalid_table_limit unless Data.integer?(max_tables, 1) && max_tables <= 32
+      # Opening the results of an accepted plan is read-only. In particular
+      # it must not prune proposals or require permission for a new match.
+      if only_if_missing
+        guard!
+        accepted = @backend.readback(intent_id: intent_id)
+        raise Publication::Invalid, :missing_plan unless accepted
+        raise C::Blocked, :not_author unless accepted['preview']['actor'] == actor
+        limit = @storage.access(validate: ->(doc) { LocalFixedTeamReadinessPort.validate_document!(doc, identity: @storage.identity) }) do |doc|
+          guard!
+          doc && LocalDispatchContract.policy(doc, accepted['preview']['intent_id'])&.fetch('max_tables')
+        end
+        return limit if limit
+      end
       record, intent_id = target!(intent_id)
       raise C::Blocked, :not_author unless record['preview']['actor'] == actor
       access(record) do |document|
+        policy = LocalDispatchContract.policy(document, intent_id)
+        next policy['max_tables'] if only_if_missing && policy
         raise C::Blocked, :tables_in_use if LocalDispatchContract.active(document, intent_id).size > max_tables
         document['dispatch'] ||= {'policies' => {}, 'availability' => {}}
         document['dispatch']['policies'][intent_id] = {'plan_digest' => record['evidence']['plan_digest'], 'max_tables' => max_tables}
@@ -80,7 +95,7 @@ module GameRoomTournaments
       access(record) { |document| projection(document, record) }
     end
     def advance(intent_id:)
-      record, intent_id = target!(intent_id)
+      record, canonical = target!(intent_id)
       participant!(record)
       view, idle_reason = access(record) do |document|
         projected = projection(document, record)
@@ -93,16 +108,16 @@ module GameRoomTournaments
       return {state: :blocked, reason: :execution_interrupted, status: view}.freeze if candidate['interrupted']
       unless candidate['reserved']
         consent=access(record) do |document|
-          next true unless policy!(document,intent_id)['consent_before_table']
-          existing=document.dig('dispatch','proposals',intent_id,LocalMatchProposals.key(candidate))
-          proposal=LocalMatchProposals.prepare(document:document,intent:intent_id,candidate:candidate,now:now!)
-          LocalMatchProposals.validate_current!(document,intent_id,proposal,now!)
+          next true unless policy!(document,canonical)['consent_before_table']
+          existing=document.dig('dispatch','proposals',canonical,LocalMatchProposals.key(candidate))
+          proposal=LocalMatchProposals.prepare(document:document,intent:canonical,candidate:candidate,now:now!)
+          LocalMatchProposals.validate_current!(document,canonical,proposal,now!)
           @storage.write(document) unless existing
           proposal['accepted'].sort==proposal['players'].sort
         end
         return {state: candidate['leg']==2 ? :awaiting_rematch : :awaiting_consent,status:view}.freeze unless consent
       end
-      execution = execution(record, candidate)
+      execution = execution(record, candidate, intent_id)
       if candidate['started'] && candidate['coordinator'] == actor
         game = execution.local_game(action: :local_game_status)
         return game unless game[:state] == :confirmed
@@ -122,7 +137,7 @@ module GameRoomTournaments
       result = candidate['bound'] ? execution.reconcile : execution.request_match
       return result.merge(status: snapshot(intent_id: intent_id)).freeze unless result[:state] == :bound
       access(record) do |document|
-        pending=document.dig('dispatch','proposals',intent_id)
+        pending=document.dig('dispatch','proposals',canonical)
         if pending && pending.delete(LocalMatchProposals.key(candidate))
           @storage.write(document)
         end
@@ -142,17 +157,17 @@ module GameRoomTournaments
       {state: :blocked, reason: error.code}.freeze
     end
     def accept(intent_id:,rematch_only:false,expected_proposal:nil,require_expected:false)
-      record, intent_id = target!(intent_id)
+      record, canonical = target!(intent_id)
       participant!(record)
       proposed=access(record) do |document|
-        pending=document.dig('dispatch','proposals',intent_id) || {}
+        pending=document.dig('dispatch','proposals',canonical) || {}
         next nil unless pending.values.any?{|row|row['players'].include?(actor)}
         if rematch_only
           key=pending.find{|_key,row|row['players'].include?(actor)}.first
           raise C::Blocked,:invitation_required unless JSON.parse(key).last==2
         end
         prior=pending.find{|_key,row|row['players'].include?(actor)}.last['accepted'].dup
-        state=LocalMatchProposals.respond(document:document,intent:intent_id,actor:actor,accept:true,now:now!,expected:expected_proposal,require_expected:require_expected)
+        state=LocalMatchProposals.respond(document:document,intent:canonical,actor:actor,accept:true,now:now!,expected:expected_proposal,require_expected:require_expected)
         state=:awaiting_rematch if rematch_only && state==:awaiting_consent
         @storage.write(document) unless pending.find{|_key,row|row['players'].include?(actor)}.last['accepted']==prior
         {state:state,status:projection(document,record)}.freeze
@@ -163,14 +178,14 @@ module GameRoomTournaments
       own = view['active'].find { |row| row['players'].include?(actor) }
       raise C::Blocked, :invitation_required unless own && own['bound']
       access(record) do |document|
-        raise C::Blocked, :participants_unavailable unless LocalDispatchContract.ready(document, intent_id, actor, now!)['state'] == 'ready'
+        raise C::Blocked, :participants_unavailable unless LocalDispatchContract.ready(document, canonical, actor, now!)['state'] == 'ready'
         if own['coordinator'] != actor
           core = document['native']['cores'].find { |row| row['id'] == own['native_uuid'] }
           invitation = core && core['invitations'][actor]
           raise C::Blocked, :invitation_required unless invitation && invitation['expires_at'] > now!
         end
       end
-      execution = execution(record, own)
+      execution = execution(record, own, intent_id)
       status = execution.admission(action: :admission_status)[:status]
       consent = execution.admission(action: :consent, binding_digest: C.digest(status['binding']))
       return consent unless consent[:state] == :confirmed
@@ -190,17 +205,17 @@ module GameRoomTournaments
       end
     end
     def renew_invitation(intent_id:, account:, invitation_id:)
-      record, intent_id = target!(intent_id)
+      record, = target!(intent_id)
       participant!(record)
       own = snapshot(intent_id: intent_id)['active'].find { |row| row['players'].include?(actor) }
       raise C::Blocked, :invitation_required unless own && own['bound']
       raise C::Blocked, :not_coordinator unless own['coordinator'] == actor
-      execution(record, own).dispatch_invitations(renew: {'account' => account, 'invitation_id' => invitation_id})
+      execution(record, own, intent_id).dispatch_invitations(renew: {'account' => account, 'invitation_id' => invitation_id})
     rescue C::Blocked, ReadinessContract::Blocked => error
       {state: :blocked, reason: error.code}.freeze
     end
     def renew_expired(intent_id:)
-      record, intent_id = target!(intent_id)
+      record, = target!(intent_id)
       participant!(record)
       own = snapshot(intent_id: intent_id)['active'].find { |row| row['players'].include?(actor) }
       raise C::Blocked, :not_coordinator unless own && own['bound'] && own['coordinator'] == actor
@@ -228,6 +243,7 @@ module GameRoomTournaments
     end
     # Accepted previews may alias an existing immutable plan. Only its original
     # intent owns dispatch policies, leases, proposals and execution records.
+    # Execution still revalidates the acceptance supplied by the caller.
     # Keep this resolution at the operation boundary, not in the UI tick that
     # checks whether the already captured own lease needs renewal.
     def target!(id)
@@ -266,7 +282,12 @@ module GameRoomTournaments
       candidates = []
       matches=record['evidence']['plan']['matches']
       if policy['consent_before_table']
-        matches=matches.sort_by{|match|match['leg']==2 && previous_leg_complete?(document,record,match) ? 0 : 1}
+        # access has pruned withdrawn and expired proposals. Keep the others
+        # ahead of newly eligible fixtures, including newly available rematches.
+        pending = document.dig('dispatch','proposals',intent) || {}
+        proposed, free = pending.empty? ? [[], matches] : matches.partition { |match| pending.key?(LocalMatchProposals.key(match)) }
+        rematches, ordinary = free.partition { |match| match['leg'] == 2 && previous_leg_complete?(document,record,match) }
+        matches = proposed + rematches + ordinary
       end
       matches.each do |match|
         break if candidates.size >= remaining
@@ -347,12 +368,12 @@ module GameRoomTournaments
       previous && document['executions'].values.any? { |row| row['record_intent'] == record['preview']['intent_id'] &&
         row['request']['match_id'] == previous['match_id'] && row['request']['leg'] == previous['leg'] && row['result'] }
     end
-    def execution(record, row)
+    def execution(record, row, intent_id = record['preview']['intent_id'])
       match = record['evidence']['plan']['matches'].find { |value| value['match_id'] == row['match_id'] && value['leg'] == row['leg'] }
       window = match['windows'].find { |value| value['id'] == row['window_id'] }
       execution = execution_class.new(**@options.merge(expires_at: window['closes'] - 1))
       execution.native_provider = native_provider(match)
-      execution.select(intent_id: record['preview']['intent_id'], match_id: row['match_id'], leg: row['leg'], window_id: row['window_id'])
+      execution.select(intent_id: intent_id, match_id: row['match_id'], leg: row['leg'], window_id: row['window_id'])
       execution
     end
   end

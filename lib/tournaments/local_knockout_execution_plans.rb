@@ -18,7 +18,7 @@ module GameRoomTournaments
       raise Publication::Invalid, :missing_plan unless parent
       approval = phase_approval_store.readback(parent_intent: parent['preview']['intent_id'])
       raise Publication::Invalid, :phase_approval_required unless approval
-      phase_preview(parent: parent, approval: approval, base_seats: base_seats, actor: @actor)
+      phase_preview(parent: parent, approval: approval, base_seats: base_seats, actor: @actor, acceptance: parent_intent)
     end
 
     # Used while the approval store itself is locked. The parent phase's
@@ -35,29 +35,33 @@ module GameRoomTournaments
     end
 
     def readback(intent_id:)
-      cached = @phase_validation_records&.[](intent_id) || @phase_accept_parents&.[](intent_id)
-      return detached(cached) if cached
-      prior = super
-      return prior if prior || !phase_intent?(intent_id)
-      @phase_storage.access(validate: method(:validate_document!)) do |document|
-        link = document && document['intents'].find { |row| row['intent_id'] == intent_id }
-        record = link && document['records'].find { |row| row['preview']['intent_id'] == link['record_intent_id'] }
-        record && detached(record)
-      end
+      id = Publication::Data.text!(intent_id, bytes: 256).dup.freeze
+      record, = accepted_plan(id)
+      record
+    end
+
+    def current(intent_id:)
+      id = Publication::Data.text!(intent_id, bytes: 256).dup.freeze
+      authority!
+      record, proof = accepted_plan(id, current: true)
+      require_source!(proof || record['preview']) if record
+      record
     end
 
     def accept(preview:)
       return super unless phase?(preview)
       previous = @phase_accept_parents
       parents = {}
-      id = preview['source']['knockout_parent_intent']
+      child = preview
       (LocalExecutionPlanStorage::MAX_RECORDS + 1).times do
-        parent = current(intent_id: id)
+        id = child['source']['knockout_parent_intent']
+        parent = current(intent_id: child.fetch('parent_acceptance', id))
         raise Publication::Invalid, :missing_plan unless parent
+        raise Publication::Invalid, :invalid_phase_parent unless parent['preview']['intent_id'] == id
         raise Publication::Invalid, :invalid_phase_parent if parents.key?(id)
         parents[id] = parent
         break unless phase?(parent['preview'])
-        id = parent['preview']['source']['knockout_parent_intent']
+        child = parent['preview']
       end
       raise Publication::Invalid, :invalid_phase_parent if phase?(parents.values.last['preview'])
       # Approval history may also refer to another tournament's earlier phase.
@@ -69,11 +73,20 @@ module GameRoomTournaments
     end
 
     def accepted_records(catalog: false)
-      prior = super
-      extra = @phase_storage.access(validate: method(:validate_document!), read_failure: catalog ? self.class::CatalogReadError : nil) do |document|
-        detached(document ? document.fetch('records') : [])
+      # Capture the actual acceptance at listing time, separately from
+      # the immutable storage identity. Never upgrade an in-flight action.
+      lookups = {} if block_given?
+      records = [@storage, @phase_storage].flat_map do |store|
+        store.access(validate: method(:validate_document!), read_failure: catalog ? self.class::CatalogReadError : nil) do |document|
+          next [] unless document
+          if lookups
+            document.fetch('intents').each { |link| lookups[link.fetch('record_intent_id')] = link.fetch('intent_id') }
+          end
+          document.fetch('records')
+        end
       end
-      detached(prior + extra)
+      yield detached(lookups) if lookups
+      detached(records)
     end
 
     private
@@ -81,14 +94,34 @@ module GameRoomTournaments
     def phase_intent?(id); id.is_a?(String) && id.match?(/\Aknockout-execution-v1:[0-9a-f]{64}\z/); end
     def phase?(shown); shown.is_a?(Hash) && shown['source'].is_a?(Hash) && shown['source'].key?('knockout_parent_intent'); end
     def plan_storage(shown); phase?(shown) ? @phase_storage : @storage; end
-    def plan_storage_for_id(_id); @storage; end
+
+    def accepted_plan(id, current: false)
+      cached = @phase_validation_records&.[](id) || @phase_accept_parents&.[](id)
+      return [detached(cached)] if cached && (!current || phase?(cached['preview']))
+      prior = accepted_plan_in(@storage, id, current)
+      return prior if prior || !phase_intent?(id)
+      accepted_plan_in(@phase_storage, id, current)
+    end
+
+    # Aliases share one immutable execution identity but not permission to
+    # act. Recheck only the requested acceptance, outside the file lock.
+    def accepted_plan_in(storage, id, current)
+      storage.access(validate: method(:validate_document!)) do |document|
+        link = document && document['intents'].find { |row| row['intent_id'] == id }
+        next unless link
+        canonical = link['record_intent_id']
+        record = document['records'].find { |row| row['preview']['intent_id'] == canonical }
+        proof = link['preview'] if current && canonical != id
+        [detached(record), proof && detached(proof)]
+      end
+    end
 
     def phase_approval_store
       LocalKnockoutPlan.new(directory: @phase_execution_directory, identity: identity, actor: @actor,
         guard: method(:guard!), parent_reader: ->(id, fresh) { fresh ? current_for_phase_approval(intent_id: id) : readback(intent_id: id) })
     end
 
-    def phase_preview(parent:, approval:, base_seats:, actor:)
+    def phase_preview(parent:, approval:, base_seats:, actor:, acceptance:)
       raise Publication::Invalid, :invalid_phase_parent unless %w[groups_knockout knockout].include?(parent['preview']['source']['candidate']['format'])
       candidate = KnockoutSchedule.candidate(parent: parent, approval: approval)
       require_competitive_roster!(candidate) if !phase_team? && parent['preview'].key?('result_policy')
@@ -111,6 +144,15 @@ module GameRoomTournaments
         'intent_id' => 'knockout-execution-v1:' + approval['preview']['digest'], 'source' => source,
         'base_seats' => base_seats, 'assignments' => assignments, 'windows' => windows_for(candidate)}
       body.merge!('membership' => candidate['membership'], 'team_template' => candidate['team_template']) if phase_team?
+      # Only the root can be explicitly reaccepted. Pin that exact proof to
+      # this edge, never change the parent ID used for results or approvals.
+      if acceptance != parent['preview']['intent_id']
+        id = Publication::Data.text!(acceptance, bytes: 256)
+        raise Publication::Invalid, :invalid_phase_parent if phase?(parent['preview'])
+        record, = accepted_plan_in(@storage, id, false)
+        raise Publication::Invalid, :invalid_phase_parent unless parent.eql?(record)
+        body['parent_acceptance'] = id
+      end
       body['result_policy'] = parent['preview']['result_policy'] if parent['preview'].key?('result_policy')
       detached(body.merge('digest' => digest(semantic(body))))
     end
@@ -129,18 +171,22 @@ module GameRoomTournaments
             'digest' => proof['digest'], 'policy_ref' => 'local-knockout-pairings-approval-v1'})
         raise Publication::Invalid, :phase_changed
       end
-      rebuilt = phase_preview(parent: parent, approval: approval, base_seats: shown['base_seats'], actor: shown['actor'])
+      rebuilt = phase_preview(parent: parent, approval: approval, base_seats: shown['base_seats'], actor: shown['actor'],
+        acceptance: shown.fetch('parent_acceptance', id))
       raise Publication::Invalid, :invalid_preview unless rebuilt.eql?(shown)
       guard!
     end
 
     def require_source!(shown)
       return super unless phase?(shown)
-      parent = current(intent_id: shown['source']['knockout_parent_intent'])
+      parent_id = shown['source']['knockout_parent_intent']
+      acceptance = shown.fetch('parent_acceptance', parent_id)
+      parent = current(intent_id: acceptance)
       raise Publication::Invalid, :missing_plan unless parent
+      raise Publication::Invalid, :invalid_phase_parent unless parent['preview']['intent_id'] == parent_id
       # This does not authorize a changed roster or reinterpret a group plan.
       expected = phase_preview(parent: parent, approval: shown['source']['knockout_approval'],
-        base_seats: shown['base_seats'], actor: shown['actor'])
+        base_seats: shown['base_seats'], actor: shown['actor'], acceptance: acceptance)
       raise Publication::Invalid, :source_changed unless semantic(expected).eql?(semantic(shown))
       unless @checking_phase_approval_parent
         approved = phase_approval_store.readback(parent_intent: parent['preview']['intent_id'])
@@ -185,7 +231,7 @@ module GameRoomTournaments
       content
     end
 
-    def assignment_key(shown)
+    def assignment_key(shown, stored: false)
       key = super
       phase?(shown) ? key + [shown['source']['candidate']['schedule_id']] : key
     end

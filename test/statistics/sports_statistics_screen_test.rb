@@ -169,6 +169,26 @@ begin
   end
   Programs.with_runtime(runtime) { screen.send(:show_statistics) }
 
+  # A later selection supersedes the pending target but not an explicit
+  # request to discard cached results.
+  held = true
+  screen = build_screen.call
+  screen.instance_variable_set(:@mode, 'singles')
+  screen.define_singleton_method(:input_user) { |_| 'Bob' }
+  Form.driver = lambda do |form|
+    Timeout.timeout(5) { entered.pop }
+    before = calls.size
+    form.fields[5].trigger(:press)
+    form.fields[3].trigger(:press)
+    form.fields[4].trigger(:press)
+    gate << true
+    settle_sports(form)
+    assert(calls.size == before + 1 && calls.last[:player] == 'Alice' && calls.last[:fresh],
+      'A pending explicit Refresh was lost when returning to My statistics')
+    form.cancel_button.trigger(:press)
+  end
+  Programs.with_runtime(runtime) { screen.send(:show_statistics) }
+
   # A read error must not become a six-zero report; Refresh can recover.
   unavailable = true
   store.define_singleton_method(:player_statistics) do |**options|
@@ -225,6 +245,7 @@ begin
     form.instance_variable_set(:@wait, true)
     token = Timeout.timeout(5) { entered.pop }
     Session.sports_login = 'replacement-test-login'
+    form.fields.first.define_singleton_method(:update) { raise 'Old sports report consumed input under the new login' }
     sports_frame(form)
     assert(!form.instance_variable_get(:@wait), 'A report stayed open across a new login to the same account')
     assert(form.fields.first.text == 'Loading statistics', 'A previous login presented a completed report')

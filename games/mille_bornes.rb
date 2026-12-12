@@ -12,6 +12,11 @@ module GameRoomGames
     end
 
     def player_spatial_audio?; true; end
+    def session_history_capacity(options)
+      values = normalize_options(options)
+      # A custom deck can require dozens of draws for just 25 miles.
+      32_768 if values["custom_deck"] || values["target_score"].to_i > 5000
+    end
     def tournament_export_scores(replay, options:)
       tournament_public_unit_scores(replay, options: options)
     end
@@ -99,6 +104,7 @@ module GameRoomGames
       normalize_deck_options(source, result)
       if result["recycle_discard"] && option_source_value(source, "settle_stationary_round") == true
         result["settle_stationary_round"] = true
+        result["check_remaining_repairs"] = true if option_source_value(source, "check_remaining_repairs") == true
       end
       roster = source[GameRoomTeams::PLAYERS_KEY] || source[GameRoomTeams::PLAYERS_KEY.to_sym]
       if roster.is_a?(Array) && roster.length <= maximum_players &&
@@ -110,7 +116,9 @@ module GameRoomGames
 
     def new_game_options(values)
       options = super
-      options["settle_stationary_round"] = true if options["recycle_discard"]
+      if options["recycle_discard"]
+        options["settle_stationary_round"] = options["check_remaining_repairs"] = true
+      end
       options
     end
 

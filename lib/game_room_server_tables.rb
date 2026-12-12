@@ -1,4 +1,5 @@
 require "thread"
+require_relative "game_room_table_client"
 
 class GameRoomServerTables
   STAMP_REQUIRED = "apps.tables.stamp_required".freeze
@@ -54,7 +55,8 @@ class GameRoomServerTables
 
     # Repository calls run inside Tasks.run workers. A context-free client waits
     # without trying to drive the ELTEN UI loop from that worker thread.
-    @client = client || EltenLink::Client.new
+    client ||= EltenLink::Client.new
+    @client = client.respond_to?(:api_data) ? GameRoomTableClient.new(client) : client
     @tables = {}
     @raw_tables = {}
     @mutex = Mutex.new

@@ -82,10 +82,10 @@ module NinetyNinePlanning
         return state
       end
 
-      next_player = next_active_player(state, player, rank == "J" ? 2 : 1)
+      next_player = game.send(:next_after_play, state, player, card)
       if state[:eliminated][player]
         state[:phase] = :playing
-        state[:current_player] = next_active_player(state, player, 1)
+        state[:current_player] = next_player
         state[:pending_player] = nil
         return state
       end
@@ -100,19 +100,6 @@ module NinetyNinePlanning
 
     def active_players(state)
       state[:players].reject { |player| state[:eliminated][player] }
-    end
-
-    def next_active_player(state, actor, steps)
-      index = state[:players].index(actor)
-      return nil if index == nil
-
-      steps.to_i.times do
-        state[:players].length.times do
-          index = (index + state[:direction].to_i) % state[:players].length
-          break if !state[:eliminated][state[:players][index]]
-        end
-      end
-      state[:players][index]
     end
 
     def charge(state, player, amount)

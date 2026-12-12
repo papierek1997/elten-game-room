@@ -113,6 +113,16 @@ WordPickerTest.answers.concat([0, [0, 2]])
 result = surface.handle_command("word_exchange")
 assert(result.name == "exchange" && result["tiles"] == state[:racks]["Alice"].values_at(0, 2), "wrong exchange")
 assert(surface.state["draft"].empty?, "confirmed exchange retained draft")
+old_order = surface.state
+state[:revision] += 1
+# The bag may return a tile just exchanged. Its id is unchanged, its
+# position in the newly received rack is not.
+received = state[:racks]["Alice"].rotate
+state[:racks]["Alice"] = received
+spec = game.surface_spec(replay, "Alice")
+surface.update_spec(spec)
+restored = GameSurfaces::WordBoardSurface.new(spec, state: old_order)
+assert(surface.state["order"] == received && restored.state["order"] == received, "Redrawn tile kept its old number")
 surface.handle_command("word_submit")
 assert($spoken_messages.last == "Place at least one tile to form or extend a word.", "misleading empty draft")
 assert(WordPickerTest.answers.empty?, "unused picker answers")

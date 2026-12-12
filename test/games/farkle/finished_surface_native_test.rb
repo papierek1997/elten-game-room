@@ -18,6 +18,20 @@ replay = game.replay(session, events, repository)
 assert(replay.finished? && replay.winner == 'Alice' && replay.accepted_events.size == 4,
   'The fixture must finish through accepted ordinary game events')
 
+last_turn = events.first(3) + [farkle_event(4, 'Bob', 'roll', '1,2,2,3,4,6'),
+  farkle_event(5, 'Bob', 'keep', '0')]
+pending = game.replay(session, last_turn, repository)
+assert(game.shortcut_feature_data(:current_total, pending, 'Bob')[:message].include?('10 points'),
+  'C lost the unbanked points during the last turn')
+last_turn << farkle_event(6, 'Bob', 'roll', '2,2,3,4,6')
+lost = game.replay(session, last_turn, repository)
+assert(lost.finished? && lost.accepted_events.size == 6 && lost.state[:scores]['Bob'].zero?,
+  'Last player did not lose the unbanked points')
+%w[Alice Bob Observer].each do |viewer|
+  assert(game.shortcut_feature_data(:current_total, lost, viewer)[:message] == game.result_text(lost),
+    'C still announces lost points after the final Farkle')
+end
+
 %w[Alice Bob Observer].each do |viewer|
   spec = game.game_view_spec(replay, viewer)
   assert(spec.surface.zones.all? { |zone| zone.cards.empty? }, 'Finished game offers Roll or Bank')

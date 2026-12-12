@@ -206,7 +206,7 @@ module GameRoomGames
     def participant_status(replay, participant, connected: true)
       player = player_key(replay.state, participant)
       return super unless player
-      _("Dice remaining: %{count}") % {count: replay.state[:counts][player]}
+      super { _("Dice remaining: %{count}") % {count: replay.state[:counts][player]} }
     end
 
     def turn_announcement(replay, viewer)

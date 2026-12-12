@@ -25,7 +25,7 @@
           "es": "La ruleta anuncia la categoría de la pregunta y el conjunto al que pertenece. La pregunta saldrá de esa categoría en el conjunto anunciado. Todos los jugadores que sigan en la partida aportan entonces 100 puntos al bote común. Quien no pueda pagar queda eliminado definitivamente. Los puntos que ya hubiera en el bote permanecen en él."
         },
         {
-          "es": "Todos podéis pujar a la vez, sin esperar turno. Al empezar la subasta, escribe una cantidad y pulsa Intro. Si se acepta la puja, el campo queda vacío. Si la cantidad es demasiado baja o demasiado alta, oirás el motivo y podrás escribir otra sin borrar la anterior. Se anuncian la ronda, el bote, la puja más alta y quién la hizo."
+          "es": "Todos podéis pujar a la vez. El campo de la puja ya muestra el importe mínimo que puedes ofrecer y lo deja seleccionado. Pulsa Intro para aceptarlo o escribe una cantidad mayor y pulsa Intro. Si alguien sube la puja mientras escribes, se conserva lo que has tecleado. Si la cantidad es demasiado baja o alta, el juego te explica por qué y selecciona el mínimo actual."
         },
         {
           "es": "Tras una oferta se anuncia a la de una, a la de dos y a la de tres, normalmente cada tres segundos. Después del tercer aviso queda un intervalo más para pujar; solo la adjudicación cierra la subasta. Cada subida reinicia los avisos. Por defecto se cierra tras doce segundos sin otra oferta. Si nadie puja, el bote se acumula."
@@ -42,13 +42,16 @@
       },
       "paragraphs": [
         {
-          "es": "Tu oferta es el importe total que comprometes en esta subasta, aparte de la aportación inicial. La primera oferta debe ser como mínimo igual a esa aportación, incluso si vas con todo. Todas las ofertas deben superar la más alta. Todos los que pujan pagan en el acto, aunque después pierdan la subasta; esos puntos no se devuelven."
+          "es": "La puja es el total que ofreces en esta subasta, sin contar la aportación inicial. La primera puja debe igualar o superar esa aportación, aunque vayas con todo."
         },
         {
-          "es": "Al subir tu propia oferta solo pagas la diferencia. Si ofreciste 100, subir a 250 cuesta otros 150. Como máximo puedes ofrecer tu saldo restante más lo que ya hayas pagado en pujas durante esta subasta."
+          "es": "La subida mínima es el 10 % de la puja más alta o el 25 % de la aportación inicial, lo que sea mayor. Se redondea hacia arriba al siguiente punto entero. Si la aportación es de 100 puntos, puedes subir de 100 a 125, pero para superar una puja de 500 necesitas al menos 550."
         },
         {
-          "es": "Si todavía te quedan puntos, puedes ir con todo pulsando A en el campo del importe. Comprometes todos los puntos restantes; lo ya pagado en pujas durante esta subasta se suma para formar la oferta total. También puedes escribir ese importe total y confirmarlo con Intro. Si supera la mayor oferta, cierras la subasta al instante y ganas la pregunta o el cofre negro. Nadie puede volver a subirla. Si tu total disponible no supera la oferta que va ganando, no puedes pujar ni ir con todo."
+          "es": "Pagas en cuanto se acepta tu puja y no recuperas los puntos si pierdes la subasta. Al subir tu propia puja solo pagas la diferencia. Por ejemplo, pasar de 100 a 250 te cuesta otros 150 puntos."
+        },
+        {
+          "es": "Para ir con todo, pulsa A en el campo de la puja. Todos los puntos que te quedan se suman a tu oferta anterior. También puedes escribir ese total y pulsar Intro. Si vas con todo, puedes subir menos del mínimo habitual, pero debes superar la puja más alta. La subasta termina de inmediato y ganas el derecho a responder a la pregunta o te llevas el cofre negro."
         },
         {
           "es": "Puedes subir tu propia oferta hasta que se cierre la subasta. Gana la última oferta más alta aceptada. Se rechaza la que llegue después del plazo, aunque aún se esté leyendo el anuncio de cierre."
@@ -76,16 +79,16 @@
       },
       "paragraphs": [
         {
-          "es": "Primero se paga el premio. Si después te quedas sin puntos o no puedes cubrir la entrada de la siguiente subasta, quedas fuera en ese momento."
+          "es": "Tras la subasta, todos pueden leer la pregunta y las respuestas A–D, pero solo responde quien la haya ganado. La pregunta aparece en un campo de texto de solo lectura. Pulsa Abajo para ir a la lista, elige con las flechas y confirma con Intro. No hay límite de tiempo para responder."
         },
         {
-          "es": "Tras la subasta, todos pueden leer la pregunta y las respuestas A–D, pero solo responde quien la haya ganado. La pregunta aparece en un campo de texto de solo lectura. Pulsa Abajo para ir a la lista, elige con las flechas y confirma con Intro. No hay límite de tiempo para responder."
+          "es": "Antes de responder, quien gane la subasta puede comprar una pista una vez para eliminar dos opciones incorrectas. Cuesta el 10 % de sus puntos restantes, redondeado hacia arriba, con un mínimo de uno; el botón muestra el precio exacto. El pago sale del juego y no entra en el bote. Sin puntos no se puede comprar."
         },
         {
           "es": "Si acierta, el ganador de la subasta recibe todo el bote y el nuevo bote empieza en cero. Si falla, se conserva todo para la siguiente subasta. Si fuiste con todo y tras el fallo no te quedan puntos, quedas eliminado definitivamente."
         },
         {
-          "es": "Antes de responder, quien gane la subasta puede comprar una pista una vez para eliminar dos opciones incorrectas. Cuesta el 10 % de sus puntos restantes, redondeado hacia arriba, con un mínimo de uno; el botón muestra el precio exacto. El pago sale del juego y no entra en el bote. Sin puntos no se puede comprar."
+          "es": "Una vez pagado el premio, se elimina a quienes se han quedado sin puntos. Si hay otra subasta, también quedan fuera quienes no pueden pagar la aportación inicial."
         }
       ]
     },
@@ -116,10 +119,10 @@
       },
       "paragraphs": [
         {
-          "es": "Una partida normal incluye ocho preguntas respondidas, bien o mal. No cuentan los cofres ni las subastas sin ofertas. También termina si queda como máximo un jugador. Todos abren sus cofres y se aplican sus efectos antes de anunciar el resultado final."
+          "es": "La partida suele terminar cuando se han contestado ocho preguntas, sean correctas o no las respuestas. No cuentan las subastas de cofres ni las que se quedan sin ofertas. La partida puede terminar antes si solo queda un jugador o si todos quedan eliminados. Los cofres se abren automáticamente antes de anunciar el resultado."
         },
         {
-          "es": "Después de abrir todos los cofres, gana quien tenga más puntos entre los jugadores que sigan en la partida. Si varios comparten el saldo más alto, se sigue hasta responder otra pregunta con todos los que sigan en juego, no solo con los líderes empatados. Las subastas de cofres y las subastas sin ofertas no terminan este desempate. Se abren los nuevos cofres antes de comparar otra vez los saldos y se repite si hace falta. Si no queda ningún jugador, la partida termina en empate."
+          "es": "Una vez abiertos los cofres, gana quien tenga más puntos entre los jugadores que sigan en la partida. Si hay empate en cabeza, participan en el desempate todos los que sigan en juego y puedan pagar la siguiente aportación, no solo los líderes. Si nadie puede pagarla, la partida termina en empate. En caso contrario, se juega hasta que alguien responda a otra pregunta. Las subastas de cofres y las que se quedan sin ofertas no cuentan. Antes de comparar los saldos se abren los nuevos cofres. Si persiste el empate en cabeza, se repite el desempate."
         },
         {
           "es": "S anuncia los saldos de todos los jugadores y sus cofres cerrados, también durante las pujas y las preguntas."
@@ -136,7 +139,7 @@
           "es": "Antes de empezar, elige el idioma de las preguntas y entre uno y tres conjuntos de Quiz en los ajustes de la mesa. De forma predeterminada solo está marcado el conjunto de cultura general del idioma elegido. Usa Espacio para marcar o desmarcar conjuntos e Intro para confirmar. La ruleta elige categorías de los conjuntos seleccionados. Cada categoría conserva su conjunto de origen, por lo que no se mezclan las de igual nombre en conjuntos distintos. Las preguntas pueden estar en un idioma distinto al de la interfaz."
         },
         {
-          "es": "En lugar de los 10000 puntos iniciales puedes elegir cualquier número entero entre 10 y 1000000. La aportación al empezar cada subasta puede ir de 1 punto hasta todo el saldo inicial."
+          "es": "Cada jugador empieza con 10000 puntos, pero puedes elegir otra cantidad entre 10 y 1000000. La aportación al inicio de cada subasta debe ser de al menos 1 punto y no puede superar la mitad del saldo inicial."
         },
         {
           "es": "Puedes elegir de 8 a 32 preguntas y de 1 a 5 segundos entre avisos. Por defecto son ocho preguntas y tres segundos. Sin apostar todo, la subasta cierra tras cuatro intervalos sin subida, dejando uno tras el tercer aviso. La probabilidad de cofre puede fijarse entre el 5 % y el 15 %, con un 10 % por defecto."
@@ -153,7 +156,7 @@
           "es": "Ctrl+B: marca la pregunta actual para informar de un error. Ctrl+Shift+B marca la anterior. Podrás describir el problema al salir de la mesa."
         },
         {
-          "es": "Intro en el campo del importe: enviar la oferta escrita."
+          "es": "Intro en el campo de la puja: envía el importe sugerido o el que hayas escrito."
         },
         {
           "es": "A en el campo del importe: ir con todo. Si tu total supera la mayor oferta, ganas la subasta al instante."

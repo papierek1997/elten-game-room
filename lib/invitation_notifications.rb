@@ -105,6 +105,9 @@ class InvitationNotifications
       "created_at" => GameRoomNotificationTime.created_at(notification) || hash_value(metadata, "created_at").to_i,
       "expires_at" => expiration,
       "notification_id" => notification_id(notification),
+      "native_expires_at" => hash_value(metadata, "native_expires_at"),
+      "native_invitation_id" => hash_value(metadata, "native_invitation_id"),
+      "native_invitation_generation" => hash_value(metadata, "native_invitation_generation"),
       "status" => "pending"
     }
   end

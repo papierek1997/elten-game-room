@@ -40,4 +40,20 @@ NativeOptionTest.assert(table.index == 1 && NativeOptionUI.spoken.any? { |line| 
 view.press([27])
 view.finished
 
+scope = true
+store.define_singleton_method(:available_to?) { scope }
+store.define_singleton_method(:ranking) { |*, **| [%w[1 Alice 22], %w[2 Bob 21]] }
+late = NativeTypingFormDriver.new(program: program) { screen.send(:show_ranking, 'medium', 'Medium') }
+NativeOptionTest.assert(late.form.fields.first.is_a?(TableBox), 'Leaderboard not shown before session change')
+scope = false
+NativeOptionUI.spoken.clear
+late.press([40])
+NativeOptionTest.assert(!late.form.game_room_hotkeys_active? && late.form.fields.first.index == 0 &&
+  NativeOptionUI.spoken.none? { |line| line.include?('Bob') } && !EltenAPI::KeyboardState.current.pressed.any?,
+  'A revoked ranking announced the next player or passed Down to its caller')
+# Unlike an ordinary submit, revocation exits without a nested host tick.
+# Releasing the physical key belongs to the next frame, not to the form.
+late.tick(late.form)
+late.finished
+
 puts 'PASS Survival rankings native controls: difficulty, Enter, ranked player speech and Escape'

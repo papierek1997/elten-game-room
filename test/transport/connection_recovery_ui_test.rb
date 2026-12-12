@@ -131,6 +131,7 @@ class Program
   def self.server_app(**_options); end
 end
 require_relative "../../__app"
+def Session.token; 'recovery-session'; end
 
 h = NativeRoomHarness.new(game: GameRoomGames::FourInARow.new, users: %w[Alice Bob])
 loader = EltenGameRoom.allocate

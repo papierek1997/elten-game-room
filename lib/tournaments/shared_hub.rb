@@ -66,10 +66,11 @@ module GameRoomTournaments
     end
     def change_phase(row,action)
       return unless @owner.check
-      @phase_intents ||= {}
+      # Identical dates can belong to a later reopening. Each explicit click
+      # is a new intent; PublicService reconciles any pending amendment first
+      # and will not send another one while its outcome is uncertain.
       generation=RegistrationProjection.publication_generation(row)
-      intent=@phase_intents[[row['__id'],generation,action]] ||= SecureRandom.uuid
-      result=@workspace.change_phase(tournament_id:row['__id'],action:action,intent_id:intent,expected_generation:generation)
+      result=@workspace.change_phase(tournament_id:row['__id'],action:action,intent_id:SecureRandom.uuid,expected_generation:generation)
       announce_change(result, _("Tournament updated."))
     end
     def manage_participants(row)

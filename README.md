@@ -21,12 +21,18 @@ reguły, punktację i sterowanie poszczególnych gier znajdziesz w ich zasadach.
 - [Dźwięki i gra w tle](#dźwięki-i-gra-w-tle)
 - [Języki](#języki)
 - [Zapis partii i historia](#zapis-partii-i-historia)
+  - [Zapis do wznowienia](#zapis-do-wznowienia)
+  - [Historie i powtórki](#historie-i-powtórki)
 - [Rankingi](#rankingi)
 - [Statystyki](#statystyki)
 - [Ściągawka ze skrótów](#ściągawka-ze-skrótów)
 - [Turnieje](#turnieje)
+  - [Zapisy i wybór partnera](#zapisy-i-wybór-partnera)
+  - [Jak rozpocząć mecz](#jak-rozpocząć-mecz)
+  - [Tworzenie turnieju](#tworzenie-turnieju)
+  - [Punkty i remisy](#punkty-i-remisy)
 - [Pomoc w rozwoju programu](#pomoc-w-rozwoju-programu)
-  - [Zgłaszanie pytań w Quizie](#zgłaszanie-pytań-w-quizie)
+  - [Zgłaszanie błędów w pytaniach](#zgłaszanie-błędów-w-pytaniach)
   - [Własne zestawy pytań](#własne-zestawy-pytań)
 - [Autorzy i licencja](#autorzy-i-licencja)
 
@@ -43,10 +49,10 @@ używać słuchawek stereo, ponieważ kierunek dźwięku ma znaczenie.
 4. Wybierz „Rozpocznij grę”. F1 przypomni dostępne czynności,
    a Ctrl+F1 otworzy zasady gry.
 
-Nie musisz tworzyć własnego stołu. „Dołącz do stołu” pozwala wybrać grę
-i przejrzeć istniejące stoły. Możesz też przyjąć zaproszenie lub skorzystać
-z widgetu na ekranie głównym ELTEN-a. Przy wyborze gry do utworzenia stołu
-lub dołączenia do niego po nazwie usłyszysz jej krótki opis.
+Jeśli chcesz dołączyć do innych, wybierz „Dołącz do stołu”, a następnie grę i
+stół. Możesz też przyjąć zaproszenie albo wybrać stół w widgecie na ekranie
+głównym ELTEN-a. Po nazwie każdej gry usłyszysz jej krótki opis, niezależnie od
+tego, czy tworzysz stół, czy do niego dołączasz.
 
 Ponowne uruchomienie Power Games w tej samej kopii ELTEN-a przywraca otwarte
 okno programu, zamiast otwierać drugie. Przy uruchamianiu program może
@@ -68,7 +74,7 @@ zawsze wyłączone; rankingi mogą działać, jeśli serwer zezwala na dostęp.
 Power Games zawiera 58 gier: od karcianek i planszówek po zabawy słowne,
 ćwiczenia pisania i gry, w których najważniejsze są słuch i refleks.
 
-- Karcianki: 3-5-8 (także mizerka 7–5–1 i wariant czteroosobowy 5–4–2–2), 99, 1000 mil, Biblios, Blackjack, Bouillabaisse,
+- Karcianki: 3-5-8, 99, 1000 mil, Biblios, Blackjack, Bouillabaisse,
   Brydż, Belote, Cribbage, Francuski tarot, Jass, Kierki, Makao, Piki, Poker,
   Remik, Scopa, Tysiąc, UNO, Wojna i Wojna naukowa.
 - Gry planszowe i strategiczne: Chińczyk, Cztery w rzędzie, Go,
@@ -78,16 +84,13 @@ Power Games zawiera 58 gier: od karcianek i planszówek po zabawy słowne,
   Kłamczuch kościany, Kościany Generał, Mexican Train, Poker kościany i Yahtzee.
 - Pozostałe gry losowe: Bingo i Ruletka.
 - Słowa i wiedza: Awantura o kasę, Krowa, Mania pisania, Państwa-miasta, Quiz, Scrabble i Taboo.
-- Gry zręcznościowe audio: Bilard, Axel Pong, Audio Ball, Darts i Deathmatch.
+- Gry zręcznościowe: Bilard, Axel Pong, Audio Ball, Darts i Deathmatch.
 
 Żetony używane w grach są wyłącznie wirtualne.
 
 Dostępne warianty, liczba uczestników i możliwość gry z botami zależą od
 tytułu. Zasady każdej gry możesz przeczytać w programie jeszcze przed
 utworzeniem stołu.
-
-W grze taboo potrzebujesz komunikacji z innymi graczami. Możesz użyć do tego
-konferencji w eltenie, innego komunikatora lub grać na żywo.
 
 ## Stoły i wspólna gra
 
@@ -139,14 +142,20 @@ Osoby już połączone mogą nadal rozmawiać. Jeśli jesteś na innej konferenc
 program poprosi o potwierdzenie zmiany. Ustawienia mikrofonu i funkcji
 push-to-talk pozostają bez zmian.
 
-Przy opuszczaniu stołu połączonego z konferencją masz trzy możliwości:
-„Nie” pozostawia Cię przy stole, „Tak” opuszcza stół i rozmowę, a „Wyjdź
-tylko ze stołu” pozwala nadal rozmawiać.
+Jeśli przy próbie wyjścia ze stołu nadal uczestniczysz w jego konferencji, masz
+trzy możliwości:
+
+- „Nie” — zostajesz przy stole i w rozmowie.
+- „Tak” — opuszczasz stół i kończysz udział w rozmowie.
+- „Wyjdź tylko ze stołu” — opuszczasz stół, ale nadal możesz rozmawiać.
 
 Ctrl+Shift+M lub opcja menu kontekstowego stołu wycisza albo włącza mikrofon;
 komunikat potwierdza jego stan. Podczas połączenia za przyciskiem rozmowy
 pojawia się „Przestrzeń kanału”. Strzałkami zmieniasz w niej położenie,
 a Shift+strzałka w lewo lub w prawo obraca Cię jak w oknie konferencji.
+
+W grze Taboo potrzebujesz komunikacji z innymi graczami. Możesz użyć do tego
+konferencji w ELTEN-ie, innego komunikatora lub grać na żywo.
 
 ### Gospodarz, boty i drużyny
 
@@ -165,10 +174,11 @@ grach odchodzącego gracza zastępuje bot. Ograniczenia zastępstw i zachowanie
 gry po rozłączeniu opisują jej zasady; mecze turniejowe mają dodatkowe
 ograniczenia opisane w rozdziale o turniejach.
 
-Drużyny ustawiasz w osobnym oknie. Możesz je wylosować, zmienić przydział
-Enterem lub przestawić osoby przez Shift+strzałka w górę albo w dół.
-Zatwierdzenie wraca do stołu; dopiero „Rozpocznij grę” rozpoczyna partię.
-Przy kolejnej partii z tym samym składem nie trzeba ustawiać drużyn od nowa.
+Drużyny ustalasz w osobnym oknie. Możesz wylosować składy lub wskazać gracza i
+zmienić jego drużynę Enterem. Aby zmienić kolejność graczy, przytrzymaj Shift i
+naciskaj strzałkę w górę lub w dół. Po zatwierdzeniu składów wrócisz do stołu.
+Wybierz „Rozpocznij grę”. Jeśli zagracie ponownie w tym samym gronie, nie musisz
+od nowa ustalać drużyn.
 
 Aby zagrać ponownie, nie musisz zamykać stołu. Gospodarz może zakończyć
 bieżącą partię pod Ctrl+Q, a w przerwie zmienić ustawienia następnej
@@ -220,11 +230,10 @@ Niektóre gry udostępniają osobiste ustawienia lub przełączniki pod Ctrl+P
 i w menu stołu. Zmieniają one Twój sposób korzystania z gry, nie wspólny
 wariant wybrany przez gospodarza.
 
-W grach z pięciosekundową przerwą między rundami gospodarz może w tym czasie
-nacisnąć Shift+P w polu gry, by zatrzymać partię na dłużej. Kolejne Shift+P
-kończy przerwę od razu. Podczas pauzy można korzystać z czatu i historii.
-W Pokerze przerwy między rozdaniami nie wliczają się do czasu do następnej
-podwyżki ciemnych.
+W niektórych grach między rundami jest pięć sekund przerwy. Jeśli jesteś
+gospodarzem i potrzebujesz więcej czasu, naciśnij wtedy Shift+P w polu gry. Gra
+pozostanie wstrzymana, dopóki ponownie nie naciśniesz Shift+P. Kolejna runda
+zacznie się od razu. Podczas pauzy możecie nadal korzystać z czatu i historii.
 
 ### Porządkowanie kart i wyszukiwanie zagrania
 
@@ -236,20 +245,23 @@ Jeśli pod kartami jest komenda, np. dobranie karty, dotrzesz do niej
 strzałką w dół po ostatniej karcie w ręce. Kolejność przechodzenia między
 kolorami jest stała, także gdy karty różnych kolorów są przemieszane.
 
-W karciankach udostępniających wspólne sortowanie ręki:
+Jeśli gra pozwala zmieniać kolejność kart w ręce, możesz użyć następujących
+skrótów:
 
 - Shift+C porządkuje karty według koloru.
 - Shift+H porządkuje karty według wartości.
 
-W Tysiącu mil Shift+M przywraca kolejność otrzymywania kart. Początkowy
-układ ręki zależy od gry i wariantu; wybrane sortowanie pozostaje aktywne
-także po otrzymaniu kolejnych kart.
+Początkowa kolejność kart zależy od gry i wariantu. Nowe karty trafiają na swoje
+miejsca zgodnie z wybranym sposobem sortowania. Jeśli gra obsługuje Shift+M, tym
+skrótem przywrócisz kolejność otrzymywania kart.
 
-Skrót bieżącego sposobu sortowania odwraca kolejność kart. Z i Shift+Z przechodzą
-do następnej lub poprzedniej karty albo kostki, którą można zagrać.
-Jeśli istnieje tylko jedno jednoznaczne zagranie, skrót może od razu wykonać
-ruch. Dostępność tej pomocy zależy od gry i wariantu; sprawdzisz ją pod F1
-w polu gry.
+Gdy karty są już ułożone kolorami, Shift+C odwraca ich kolejność. Przy sortowaniu
+według wartości tak samo działa Shift+H.
+
+Klawisz Z wyszukuje następną kartę lub kostkę, którą możesz zagrać, a Shift+Z —
+poprzednią. Jeśli jest tylko jeden możliwy ruch, skrót może go od razu wykonać.
+Naciśnij F1 w polu gry, żeby sprawdzić, czy w tym wariancie możesz korzystać z
+tych skrótów.
 
 ## Edytor map Deathmatcha
 
@@ -425,27 +437,29 @@ Przy pierwszym uruchomieniu Power Games zaproponuje pobranie podkładów do gier
 (około 84 MB). Możesz też wybrać „Pobierz podkłady dźwiękowe do gier” w
 „Ustawieniach” → „Dźwięki”. Po pobraniu przycisk zmieni nazwę na „Usuń pobrane
 podkłady dźwiękowe do gier”. Jeśli pobieranie przerwie się po zapisaniu części
-plików, możesz je wznowić albo usunąć już pobrane pliki. Podkłady włączysz lub wyłączysz polem „Odtwarzaj
-pobrane podkłady dźwiękowe do gier”. Jeśli włączysz własny plik dla rozgrywki,
-usłyszysz go w pierwszej kolejności. Suwak „Głośność podkładów muzycznych do
-gier” steruje oboma rodzajami podkładu. Na obu suwakach muzyki strzałka w górę
-zwiększa głośność, a strzałka w dół ją zmniejsza. W trybie Przetrwanie w Manii
-pisania usłyszysz muzykę odmierzającą czas rundy.
+plików, możesz je wznowić albo usunąć już pobrane pliki.
+
+Podkłady włączysz lub wyłączysz polem „Odtwarzaj pobrane podkłady dźwiękowe do
+gier”. Jeśli włączysz własny plik dla rozgrywki, usłyszysz go w pierwszej
+kolejności. Suwak „Głośność podkładów muzycznych do gier” steruje oboma rodzajami
+podkładu. Na obu suwakach muzyki strzałka w górę zwiększa głośność, a strzałka w
+dół ją zmniejsza.
 
 Dźwięk 3D (HRTF) jest domyślnie włączony. W obsługiwanych grach pozwala
 rozpoznawać graczy po kierunku ich ruchów: siebie słyszysz na środku,
 pozostałych przed sobą, od lewej do prawej zgodnie z miejscami przy stole.
-Pod przełącznikiem wybierzesz gry, w których ma działać. Gry audio mają
-własny układ dźwięku, niezależny od tego ustawienia. Efekty wspólne,
-takie jak wygrana lub tasowanie, pozostają na środku.
+Na liście pod przełącznikiem możesz wybrać gry, w tym Bilard, w których
+HRTF ma działać. Axel Pong, Audio Ball, Darts i Deathmatch mają własny układ dźwięku
+niezależny od tego ustawienia. Wspólne efekty, takie jak wygrana
+czy tasowanie, pozostają na środku.
 
 Przejście do wiadomości, konferencji lub innego programu nie wstrzymuje
 partii. W Ustawienia → Ogólne wybierzesz osobno:
 
 - czy odczytywać komunikaty stołu poza jego oknem;
 - czy odtwarzać sygnał Twojej tury;
-- czy po zmianie okna wyciszać wszystkie gry, tylko gry audio,
-  czy nie wyciszać żadnych.
+- czy po zmianie okna wyciszać wszystkie gry, tylko gry audio
+  (Axel Pong, Audio Ball, Darts i Deathmatch), czy nie wyciszać żadnych.
 
 Domyślnie dźwięki gier nie są wyciszane. Wyciszenie w tle nie wyłącza
 osobnego sygnału tury ani dźwięków czatu, zaproszeń i zmian obsady.
@@ -507,7 +521,8 @@ jak zwykły tekst albo przeglądać skrótami:
 - Ctrl+Home — pierwszy wpis kategorii.
 - Ctrl+End — ostatni wpis kategorii.
 
-Kategorie pozwalają czytać sam czat, same zdarzenia gry lub wszystko razem.
+Możesz czytać osobno czat, zdarzenia gry lub zdarzenia pokoju,
+a także wszystkie wpisy razem.
 Skróty z przecinkiem i kropką działają także podczas wpisywania wiadomości.
 Ctrl+Home i Ctrl+End w edytowanym polu zachowują zwykłą nawigację po tekście.
 
@@ -518,17 +533,29 @@ jest to historia tekstowa, a w Axel Pongu i Audio Ballu — powtórka dźwiękow
 od chwili, w której zacząłeś śledzić partię, do momentu zapisu.
 Samo rozegranie meczu nie zachowuje powtórki: trzeba użyć tego polecenia.
 
-Otwórz „Zapisane gry” → „Historie i powtórki”. Enter na pozycji otwiera tekst
-lub odtwarzacz. W polu odtwarzacza Spacja uruchamia albo zatrzymuje
-odtwarzanie, S podaje wynik, T przypomina serwującego, a L — miejsce
-w nagraniu. Cyfry 1 i 2 zmieniają perspektywę; w deblu Axel Ponga dostępne
-są też 3 i 4. Tabem przejdziesz do wyboru perspektywy i tempa.
+Wybierz „Zapisane gry” → „Historie i powtórki”. Zaznacz pozycję i naciśnij Enter.
+Historia otworzy się jako tekst, a powtórka w odtwarzaczu.
 
-Strzałki w lewo i w prawo przewijają o pięć sekund. A i N przechodzą do
-poprzedniej lub następnej akcji, G i H — punktu, a U i J — seta,
-jeśli nagranie je zawiera. K wraca do początku, E do końca.
-Skróty działają bez Ctrl tylko w polu odtwarzacza. Menu kontekstowe i F1
-pokazują czynności dostępne dla otwartej powtórki.
+### Obsługa odtwarzacza
+
+W polu odtwarzacza używaj tych klawiszy bez Ctrl:
+
+- Spacja — odtwarzaj lub wstrzymaj powtórkę.
+- Strzałka w lewo lub w prawo — cofnij lub przewiń o pięć sekund.
+- A i N — poprzednia i następna akcja.
+- G i H — poprzedni i następny punkt.
+- U i J — poprzedni i następny set.
+- K i E — początek i koniec nagrania.
+- S — sprawdź wynik.
+- T — sprawdź, kto serwuje.
+- L — sprawdź, w którym miejscu nagrania jesteś.
+- 1 i 2 — zmień perspektywę. W deblu Axel Ponga możesz też użyć 3 i 4.
+
+Tabem przejdziesz do wyboru perspektywy i tempa odtwarzania. Nie każde nagranie
+zawiera sety. F1 i menu kontekstowe podpowiedzą, z których poleceń możesz teraz
+skorzystać.
+
+### Przechowywanie i udostępnianie zapisów
 
 Biblioteka korzysta ze stałego folderu Power Games na tym komputerze,
 osobnego dla każdego konta. Przy otwieraniu wykrywa dodane pliki i usuwa
@@ -568,10 +595,8 @@ opublikować także zapisane wcześniej rekordy. Osobna opcja usuwa wyniki
 publiczne, pozostawiając prywatne. Samo wyłączenie publikowania zatrzymuje
 tylko wysyłanie nowych wyników.
 
-W tych samych ustawieniach możesz osobno włączyć pokazywanie nowych prywatnych
-rekordów w swojej lokalnej historii stołu oraz wyłączyć lub ponownie włączyć
-sterowanie Dartsem za pomocą myszy albo touchpada. Sterowanie to jest domyślnie
-włączone.
+Możesz też włączyć wyświetlanie nowych rekordów prywatnych w historii stołu. Te
+wpisy zobaczysz tylko Ty.
 
 ### Krowa
 
@@ -649,6 +674,7 @@ do wskazanej listy lub pola gry, nie do wpisywania wiadomości.
 - F1 — pomoc dla aktywnego miejsca.
 - Ctrl+F1 — zasady gry przy stole.
 - Ctrl+J — przyjmowanie zaproszeń w Power Games i w widgecie.
+- Ctrl+Shift+J — odrzucanie zaproszeń w głównym menu Power Games.
 - Ctrl+T — turnieje; Ctrl+Shift+T — tylko Twoje turnieje. Oba skróty działają w lobby i w widgecie.
 - F2 — zmniejszenie głośności wybranej grupy dźwięków.
 - F3 — zwiększenie głośności wybranej grupy dźwięków.
@@ -723,10 +749,10 @@ Przy nazwie turnieju znajdziesz grę, liczbę uczestników i stan rozgrywek. Na 
 - Ctrl+E — przejdź do zarządzania.
 - Ctrl+L — wypisz się z turnieju.
 
-Menu kontekstowe pokazuje tylko dostępne działania wraz ze skrótami.
-Z lobby i widgetu Ctrl+T otwiera moduł turniejów, a Ctrl+Shift+T listę
-własnych turniejów. Ta lista nie zmienia się w listę cudzych turniejów,
-gdy jest pusta. Ctrl+J otwiera zwykłe zaproszenia, także do meczów turniejowych.
+Zarówno w menu głównym, jak i w widgecie Ctrl+T otwiera turnieje, a Ctrl+Shift+T
+pokazuje tylko Twoje turnieje. Pod Ctrl+J znajdziesz zaproszenia do stołów, w tym
+do meczów turniejowych. W menu kontekstowym sprawdzisz, co możesz teraz zrobić i
+jakiego skrótu użyć.
 
 F1 przypomina obsługę bieżącego okna, a Escape wraca do poprzedniego. Samo zamknięcie okna nie wypisuje Cię z turnieju.
 
@@ -869,7 +895,7 @@ Na liście turniejów naciśnij Ctrl+N. Najpierw wybierz grę, potem jej wariant
 - Nazwa turnieju — nazwa widoczna dla pozostałych graczy.
 - Szczegóły od organizatora — opcjonalny tekst wyświetlany w zasadach turnieju.
 - Format — „Każdy z każdym” albo „Grupy i faza pucharowa”; różnice opisano poniżej.
-- Limit uczestników — maksymalna liczba zapisanych osób, domyślnie 16, nie więcej niż 128. W turnieju par liczy się osoby, nie drużyny. Nie trzeba wypełnić limitu, żeby rozpocząć.
+- Limit uczestników — maksymalna liczba zapisanych osób, nie więcej niż 128. Program proponuje 16 lub mniej, jeśli wymaga tego wybrany format. W turnieju par liczy się osoby, nie drużyny. Nie trzeba wypełnić limitu, żeby rozpocząć.
 - Liczba graczy przy stole — ile osób bierze udział w jednym meczu, a nie w całym turnieju. Wybór pojawia się, jeśli gra pozwala na różne liczby graczy.
 - Mecze rewanżowe — dodatkowe spotkanie w tym samym składzie, ze zmienioną kolejnością miejsc. Ta opcja dotyczy rozgrywek każdy z każdym i grup; puchar oraz finał mają osobne ustawienia.
 - „Daty i godziny gry” — opcjonalne terminy zapisów, rozpoczęcia i rozgrywania spotkań.
@@ -934,7 +960,19 @@ Jedna drużyna liczy się jak jeden uczestnik. Mecz dwóch drużyn daje więc 2�
 
 Kolejność w meczu wynika z rozstrzygnięcia gry i jej wyników. Jeśli gra nie pozwala ustalić dalszych miejsc, pozostali uczestnicy dzielą miejsce za zwycięzcą. W lidze i grupach rewanż jest osobnym punktowanym spotkaniem.
 
-Przy równej liczbie punktów program porównuje kolejno bezpośrednie spotkania remisujących, różnicę punktów zdobytych i straconych w grze, a potem punkty zdobyte. Bierze pod uwagę, czy w danej grze lepszy jest wynik wyższy, czy niższy. Nie korzysta z niepełnego porównania bezpośrednich spotkań ani nie zastępuje brakującego wyniku zerem. Jeśli dostępne kryteria nie rozstrzygają remisu, uczestnicy dzielą miejsce; gdy potrzebne jest rozstrzygnięcie awansu, odbywają się dodatkowe mecze. Przy wspólnym miejscu następny numer uwzględnia wszystkie poprzedzające osoby: po dwóch pierwszych miejscach jest trzecie, nie drugie.
+Przy równej liczbie punktów turniejowych liczą się kolejno:
+
+1. Punkty turniejowe z meczów między remisującymi. Liczą się tylko wtedy, gdy każda para uczestników z tej grupy rozegrała ze sobą tyle samo meczów.
+2. Różnica między zdobytymi a straconymi małymi punktami.
+3. Liczba zdobytych małych punktów.
+
+Jeśli choć jednemu z remisujących brakuje małych punktów z rozegranego meczu, gra
+pomija dwa ostatnie kryteria. W grach, w których wygrywa niższy wynik, lepsza
+jest też niższa różnica i mniejsza liczba zdobytych punktów.
+
+Jeśli nadal jest remis, uczestnicy dzielą miejsce. Na przykład po dwóch osobach
+na pierwszym miejscu kolejna zajmuje trzecie. Jeśli od rozstrzygnięcia remisu
+zależy awans, rozegracie dodatkowe mecze.
 
 W części pucharowej osoby wyeliminowane na tym samym etapie dzielą miejsce.
 Nie porównuje się punktów osób, które odpadły z różnych grup.
@@ -1034,7 +1072,7 @@ Przy błędzie najbardziej pomagają:
 
 Przed opublikowaniem logu usuń z niego dane prywatne.
 
-### Zgłaszanie pytań w Quizie
+### Zgłaszanie błędów w pytaniach
 
 W Quizie, Wyścigach kaczek i Awanturze o kasę Ctrl+B oznacza bieżące pytanie, a Ctrl+Shift+B poprzednie.
 Skróty nie otwierają formularza, więc możesz grać dalej. Dopiero po opuszczeniu
@@ -1054,7 +1092,12 @@ wybierz „Zapisz”. Aby dodać pytania do istniejącego zestawu, najpierw
 wybierz język i zatwierdź Enterem, a w kolejnym oknie wskaż zestaw
 w tym języku.
 
-Enter na zapisanym szkicu otwiera menu:
+Na zapisanym szkicu naciśnij Enter. Jeśli zestaw nie ma jeszcze żadnej kategorii,
+wybierz najpierw „Dodaj kategorię”. Kolejne kategorie możesz tworzyć także
+podczas pisania pytania. Na końcu listy kategorii wybierz „Dodaj nową kategorię”.
+Treść pytania pozostanie w formularzu, a nowa kategoria zostanie zaznaczona.
+
+W menu szkicu znajdziesz następujące polecenia:
 
 - „Dodaj pytanie” — wpisz pytanie, poprawną odpowiedź w pierwszym polu (A)
   i trzy błędne w polach B, C i D. Wybierz kategorię z listy.
@@ -1067,11 +1110,6 @@ Enter na zapisanym szkicu otwiera menu:
 
 Pierwsza odpowiedź jest poprawna w formularzu kreatora, ale podczas gry
 odpowiedzi pojawiają się w zmienionej kolejności.
-
-Przed pierwszym pytaniem utwórz przynajmniej jedną kategorię.
-Kolejne dodasz też w trakcie pisania: wybierz „Dodaj nową kategorię”
-na końcu listy kategorii. Tekst pytania pozostanie w formularzu,
-a nowa kategoria zostanie zaznaczona.
 
 „Zapisz” zachowuje pracę jako szkic, również z nieukończonymi pytaniami.
 Wrócisz do niej później, także na innym komputerze na tym samym koncie.

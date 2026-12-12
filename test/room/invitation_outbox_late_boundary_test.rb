@@ -67,7 +67,11 @@ assert(attempts == 1, 'Deferred old-account retry sent after the account changed
 # A stale worker completion must not replace a new job after Bob -> Other ->
 # Bob. The new explicit rejection is still the immutable current decision.
 user = 'Bob'
-outbox.submit(pending, 'accepted') { raise EltenAPI::LiveSessions::TimeoutError, 'retry again' }
+old_calls = 0
+outbox.submit(pending, 'accepted') do
+  old_calls += 1
+  raise EltenAPI::LiveSessions::TimeoutError, 'retry again'
+end
 now += 16
 outbox.tick
 user = 'Other'
@@ -79,4 +83,22 @@ worker.finish
 outbox.tick
 answer = outbox.submit(pending, 'accepted') { raise 'Late completion erased the new decision' }
 assert(answer == 'rejected' && new_calls == 1, 'ABA completion changed a newer explicit response')
+assert(old_calls == 1, 'A displaced retry sent the old choice after re-login')
+
+# Even a synchronous failure must not delete a newer registration for
+# the same identity once the account has been changed and restored.
+current = pending.merge('__id'=>93)
+begin
+  outbox.submit(current, 'accepted') do
+    user = 'Other'
+    outbox.tick
+    user = 'Bob'
+    outbox.submit(current, 'rejected') {}
+    raise ArgumentError, 'late permanent refusal'
+  end
+rescue ArgumentError => error
+  raise if error.message != 'late permanent refusal'
+end
+assert(outbox.submit(current, 'accepted') { raise 'A stale failure erased the next decision' } == 'rejected',
+  'A previous failure removed a newer decision')
 puts 'PASS scoped response retry snapshots, unknown ACK, deferred account change and stale completion ABA'

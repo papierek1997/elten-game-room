@@ -3,45 +3,116 @@
   "sections": [
     {
       "id": "play",
-      "title": {
-        "es": "Tu turno"
-      },
       "paragraphs": [
         {
-          "es": "De dos a ocho jugadores rellenan sus propias tablas por turnos. Cada tabla tiene siete filas de cuatro casillas, así que dispones de 28 turnos. El objetivo es conseguir la mayor puntuación por combinaciones y filas completadas. Pulsa Intro para lanzar los cinco dados. Puedes anotar el resultado o volver a tirar algunos dados hasta dos veces. Si la tirada no cumple la condición de la fila elegida, su siguiente casilla se rellena con cero."
+          "es": "Juegan de 2 a 8 personas. Cada una tiene una tabla con siete filas de cuatro casillas. En cada turno rellenas una casilla. Cuando todos hayan jugado 28 turnos, gana quien tenga más puntos."
         },
         {
-          "es": "Con una cifra del 1 al 6 seleccionas un dado de ese valor para volver a tirarlo. Mayús con la misma cifra desmarca uno. Intro vuelve a tirar los dados seleccionados; si no has seleccionado ninguno, abre la tabla. Elige una fila con las flechas arriba y abajo y pulsa Intro para anotar el valor indicado en su primera casilla libre. Tras la tercera tirada, la tabla aparece automáticamente."
+          "es": "Pulsa Intro para lanzar los cinco dados. Puedes anotar el resultado de inmediato o volver a tirar los dados que elijas hasta dos veces más."
         },
         {
-          "es": "B también abre la tabla. Las flechas izquierda y derecha permiten consultar las anotaciones anteriores de la fila, su suma y los puntos de la categoría. La tabla indica qué falta para conseguirlos o si ya no es posible. Los valores anotados no son los puntos de juego que deciden quién gana."
+          "es": "Pulsa una cifra del 1 al 6 para seleccionar un dado de ese valor. Para volver a tirar dos cincos, pulsa 5 dos veces. Mayús con la misma cifra desmarca un dado. Pulsa Intro para volver a tirar los dados seleccionados."
         }
-      ]
+      ],
+      "title": {
+        "es": "Objetivo y turnos"
+      }
     },
     {
       "id": "points",
-      "title": {
-        "es": "Las siete filas"
-      },
       "paragraphs": [
         {
-          "es": "En cuatros, cincos y seises solo sumas los dados del valor indicado. En azar sumas los cinco. Una escalera son cinco valores consecutivos y un full consta de un trío y una pareja. Ambos valen la suma de los cinco dados. Cinco dados iguales valen 50 en Balut, sea cual sea su valor. Si esa fila está llena, cinco seises aún pueden valer 30 en seises o en azar."
+          "es": "Si no hay dados seleccionados, Intro abre la tabla. Tras la tercera tirada se abre automáticamente. Elige una fila con las flechas arriba y abajo. Pulsa Intro para anotar el valor indicado en la primera casilla libre de la fila. Si la tirada no cumple los requisitos de la categoría, anotas un cero."
+        },
+        {
+          "es": "Pulsa B para abrir la tabla en otra ventana. Con las flechas izquierda y derecha puedes consultar las anotaciones, su suma y los puntos de la fila. La tabla también te indica cuánto te falta para conseguir los puntos o si ya no puedes obtenerlos. Escape cierra la ventana sin anotar el resultado."
         }
-      ]
+      ],
+      "title": {
+        "es": "Cómo anotar una tirada"
+      }
+    },
+    {
+      "id": "thresholds",
+      "paragraphs": [
+        {
+          "es": "Los valores que anotas en la tabla no son los puntos que deciden la partida. En cada una de las siguientes filas ganas 2 puntos cuando la suma de las anotaciones alcanza el mínimo indicado:"
+        },
+        {
+          "es": "- Cuatros: suma solo los cuatros. Necesitas 52."
+        },
+        {
+          "es": "- Cincos: suma solo los cincos. Necesitas 65."
+        },
+        {
+          "es": "- Seises: suma solo los seises. Necesitas 78."
+        },
+        {
+          "es": "- Suerte: suma los cinco dados. Necesitas 100."
+        },
+        {
+          "es": "Ejemplo. Si sacas cuatro cuatros, anotas 16. Si en la fila de Cuatros anotas 16, 16, 12 y 8, la suma llega a 52 y ganas 2 puntos."
+        },
+        {
+          "es": "En las otras tres filas cuenta el número de veces que consigues la combinación:"
+        },
+        {
+          "es": "- Escalera: cinco valores consecutivos. Anota la suma de los cinco dados. Cuatro escaleras te dan 4 puntos."
+        },
+        {
+          "es": "- Full: un trío y una pareja de otro valor. Anota la suma de los cinco dados. Cuatro combinaciones de este tipo te dan 3 puntos."
+        },
+        {
+          "es": "- Balut: cinco dados iguales. Cada vez que anotas un Balut en esta fila, escribes 50 y ganas 2 puntos."
+        },
+        {
+          "es": "Un solo cero en Escalera o en Full te impide ganar los puntos de esa fila. Aunque la fila de Balut esté completa, aún puedes anotar cinco seises como 30 en Seises o en Suerte."
+        }
+      ],
+      "title": {
+        "es": "Cómo conseguir puntos"
+      }
     },
     {
       "id": "total",
-      "title": {
-        "es": "Resultado final"
-      },
       "paragraphs": [
         {
-          "es": "Ganas dos puntos por cada mínimo alcanzado: 52 en cuatros, 65 en cincos, 78 en seises y 100 en azar. Cuatro escaleras dan cuatro puntos, cuatro fulls dan tres y cada Balut da dos. Suma también todas las anotaciones. Por debajo de 300 resta dos puntos. Entre 300 y 349 resta uno. Entre 350 y 399 no hay ajuste. A partir de 400 suma un punto y otro por cada 50 adicionales, hasta seis a partir de 650. Gana quien tenga más puntos. El máximo es 29."
+          "es": "Pulsa S para oír tus puntos y Mayús+S para oír la suma de todas las anotaciones. Según esa suma, se añaden o se restan puntos a los que has ganado en las siete filas:"
         },
         {
-          "es": "Un cero en escaleras o fulls impide ganar los puntos de esa fila: las cuatro anotaciones deben ser válidas."
+          "es": "- 0–299 — menos 2 puntos"
+        },
+        {
+          "es": "- 300–349 — menos 1 punto"
+        },
+        {
+          "es": "- 350–399 — 0 puntos"
+        },
+        {
+          "es": "- 400–449 — 1 punto"
+        },
+        {
+          "es": "- 450–499 — 2 puntos"
+        },
+        {
+          "es": "- 500–549 — 3 puntos"
+        },
+        {
+          "es": "- 550–599 — 4 puntos"
+        },
+        {
+          "es": "- 600–649 — 5 puntos"
+        },
+        {
+          "es": "- 650 o más — 6 puntos"
+        },
+        {
+          "es": "La puntuación máxima es de 29 puntos."
         }
-      ]
+      ],
+      "title": {
+        "es": "Cómo influye la suma de las anotaciones"
+      }
     },
     {
       "id": "controls",

@@ -16,8 +16,10 @@ module GameRoomGames
       def surface_spec(replay, viewer)
         state, seat = replay.state, player_index(replay.players, viewer)
         if R.has_auction_action?(state, seat)
+          minimum = R.minimum_bid(state, seat)
+          prompt = minimum == R.maximum_bid(state, seat) ? _('Bid amount (all-in only)') : _('Bid amount')
           GameSurfaces::QuestionSpec.new(id: auction_id(state), mode: :text,
-            prompt: _('Bid amount'), digits_only: true,
+            prompt: prompt, digits_only: true, value: minimum.to_s, select_default: !minimum.nil?,
             show_submit_button: false, clear_on_submit: true, clear_on_rejection: %w[invalid_bet], max_length: 8)
         elsif state[:phase] == :answering
           question = state[:question]

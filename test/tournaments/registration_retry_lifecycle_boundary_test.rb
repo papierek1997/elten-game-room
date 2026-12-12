@@ -51,7 +51,7 @@ changed = retried_pair.merge('pairing_generation' => 'd' * 64)
 conflicting = build.call([pair, changed, reciprocal])
 assert_equal('conflict', conflicting.operation_status(tournament_id: 10, account: 'alice', operation_key: 'pair-once'))
 assert_equal([], conflicting.to_h.fetch('pairs'))
-assert_equal([{'tournament_id' => 10, 'from' => 'bob', 'to' => 'alice'}], conflicting.to_h.fetch('pair_requests'))
+assert_equal([{'tournament_id' => 10, 'from' => 'bob', 'to' => 'alice', 'key' => 'bob-accepts'}], conflicting.to_h.fetch('pair_requests'))
 assert_equal(%w[alice bob carol], members.call(conflicting, 10))
 
 # A late retry of an older amendment must not undo the newer amendment. A

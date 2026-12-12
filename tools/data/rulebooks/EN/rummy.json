@@ -183,7 +183,7 @@
           "en": "Discarded cards are shuffled to make a new draw pile. The latest discard remains available through Shift+D. If there is nowhere left to draw from, you can lay down and add cards without drawing."
         },
         {
-          "en": "If nobody lays down or adds a card from their hand for two complete rounds of turns while no cards are available to draw, the round ends. Everyone keeps their points from playing cards, but there is no round winner or finishing bonus."
+          "en": "The round ends after two complete turns around the table with no draw or play from a player's hand. If the last discard is the only card available, taking it and immediately discarding it again with no change to your hand does not count as a draw. Everyone keeps their points from playing cards, but there is no round winner or finishing bonus."
         }
       ]
     },

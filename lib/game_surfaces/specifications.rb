@@ -224,6 +224,7 @@ module GameSurfaces
     :extra_commands,
     :text_shortcuts,
     :digits_only,
+    :select_default,
     keyword_init: true
   )
 
@@ -256,7 +257,7 @@ module GameSurfaces
 
   RollAndScoreSpec = Struct.new(
     :id, :header, :dice, :categories, :can_roll, :force_categories,
-    :empty_label, :roll_number, :score_grid, keyword_init: true
+    :empty_label, :roll_number, :score_grid, :score_prompt, :score_unavailable, keyword_init: true
   )
 
   TabooSpec = Struct.new(:token, :phase, :lines, :status, :action, :master, :review, :results, :opponent, keyword_init: true)

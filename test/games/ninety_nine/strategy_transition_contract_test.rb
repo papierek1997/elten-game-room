@@ -7,6 +7,21 @@ fields = %i[players options tokens eliminated hands draw_pile discard total dire
   current_player pending_player winner]
 checks = 0
 
+# Passing 66 with no token eliminates the player, not the jack's effect.
+[[-1, "B"], [1, "C"]].each do |direction, skipped_to|
+  [[game.new_game_options({}), skipped_to], [game.default_options, direction == 1 ? "B" : "C"]].each do |options, expected|
+    state = game.send(:initial_state, %w[A B C], game.options_from_json(JSON.generate(options)))
+    state.update(total: 57, phase: :playing, current_player: "A", direction: direction)
+    state[:hands]["A"] = ["0JC"]
+    state[:tokens]["A"] = 0
+    predicted = NinetyNinePlanning::Transition.play(game, state, "A", {"card" => "0JC|normal"})
+    assert(game.send(:apply_play, state, {"value" => "0JC|normal"}, "A", 9, []), "legal jack rejected")
+    assert(state[:eliminated]["A"], "empty seat was not eliminated")
+    assert_equal(expected, state[:current_player], "wrong seat after an eliminating jack")
+    assert_equal(expected, predicted[:current_player], "planner ignored an eliminating jack")
+  end
+end
+
 # The real reducer is the reference, not a second copy of the planning rules.
 # Exercise exact/crossed thresholds, elimination, direction and skip effects.
 [2, 3, 8].each do |count|

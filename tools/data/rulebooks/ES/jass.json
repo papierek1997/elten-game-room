@@ -8,7 +8,7 @@
           "es": "Cuatro jugadores forman dos parejas sentadas frente a frente. Cada uno recibe nueve cartas de una baraja de 36, del seis al as. Quien sigue al repartidor elige triunfo o cede la elección a su compañero, que debe decidir. La primera salida sigue correspondiendo a quien va después del repartidor. El reparto rota en cada mano."
         },
         {
-          "es": "La primera carta fija el palo. Si se sale de triunfo, debes asistir con triunfo si puedes. En otro palo, puedes asistir o jugar triunfo; sin ese palo puedes descartar. Solo puedes jugar un triunfo inferior al ya jugado si no queda otra jugada legal. Gana el triunfo más alto o, si no hay, la carta más alta del palo de salida. Quien gana sale a la siguiente."
+          "es": "La primera carta fija el palo. Si se sale de triunfo y tienes triunfos, juega cualquiera de ellos. No tienes que superar el anterior. En otro palo, puedes asistir o jugar triunfo; sin ese palo puedes descartar. Si se sale de otro palo y alguien ya jugó un triunfo, solo puedes jugar uno inferior cuando no tengas otra jugada legal. Gana el triunfo más alto o, si no hay, la carta más alta del palo de salida. Quien gana sale a la siguiente."
         }
       ],
       "title": {
@@ -44,7 +44,7 @@
       "id": "controls",
       "paragraphs": [
         {
-          "es": "Ctrl+L: escucha las cartas de la última baza y quién se la llevó."
+          "es": "Ctrl+L: consulta qué cartas se jugaron en la última baza y quién se la llevó."
         },
         {
           "es": "Ctrl+P: alterna entre oír solo los nombres de las cartas y oír la jugada completa."
