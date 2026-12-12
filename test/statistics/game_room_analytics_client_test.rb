@@ -17,7 +17,7 @@ module EltenAPI::HTTPClient
   class << self
     attr_accessor :transport
     def ejrequest(method, path, params, data = nil, headers: nil, cancellation_token: nil, protocol: nil, &callback)
-      transport.dispatch(method, path, params, cancellation_token, callback)
+      transport.dispatch(method, path, params, cancellation_token, callback, headers)
     end
   end
 end
@@ -58,12 +58,12 @@ class AnalyticsHttp
     @server_select_limit = 1000
   end
 
-  def dispatch(method, path, params, token, callback)
+  def dispatch(method, path, params, token, callback, headers = nil)
     uri = URI.parse(path)
     query = URI.decode_www_form(uri.query.to_s).to_h.merge(params)
     %w[where order].each { |key| query[key] = JSON.parse(query[key]) if query[key].is_a?(String) }
     %w[limit offset].each { |key| query[key] = query[key].to_i if query.key?(key) }
-    request = {method: method, path: uri.path, query: query, token: token, callback: callback}
+    request = {method: method, path: uri.path, query: query, token: token, callback: callback, headers: headers}
     @requests << request
     result = @override ? @override.call(request) : nil
     return if result == :held
@@ -150,10 +150,10 @@ ROOM = {"room_key" => "a" * 64, "game" => "chess", "private_room" => false, "peo
 EVENT = {"event_key" => "b" * 64, "kind" => "completed", "game" => "chess", "day_key" => 20260925, "mode" => "humans", "person" => 0}.freeze
 PERIOD = Struct.new(:from_day, :to_day).new(20260925, 20260925)
 
-def analytics_fixture(kind, current_user: -> { "Alice" })
+def analytics_fixture(kind, current_user: -> { "Alice" }, login: nil)
   http = EltenAPI::HTTPClient.transport = AnalyticsHttp.new
   client = EltenLink::Client.new
-  common = {app_uuid: "analytics-app", user: "Alice", client: client, current_user: current_user}
+  common = {app_uuid: "analytics-app", user: "Alice", login: login, client: client, current_user: current_user}
   store = if kind == :presence
     http.rows["room_presence"] << ROOM.merge("private_room" => 0, "playing" => 1,
       "reporter_key" => "c" * 64, "seen_slot" => 100, "__id" => 1)
@@ -174,6 +174,13 @@ def analytics_report(store, token = nil)
 end
 
 [:presence, :history].each do |kind|
+  analytics_test("native #{kind} sends the pinned account on every request") do
+    headers = {"X-Elten-Name"=>"Alice", "X-Elten-Token"=>"fixture-only"}.freeze
+    store, http, = analytics_fixture(kind, login: Struct.new(:headers).new(headers))
+    analytics_report(store)
+    assert(http.requests.size > 1 && http.requests.all? { |request| headers <= request[:headers].to_h },
+      "A page used ambient credentials")
+  end
   error = kind == :presence ? GameRoomPresence::Unavailable : GameRoomStatistics::Unavailable
   [{}, {"rows" => nil}, {"rows" => {}}].each_with_index do |invalid, index|
     analytics_test("raw #{kind} envelope #{index} cannot become a zero report") do
@@ -210,7 +217,8 @@ analytics_test("real SDK reads all server-shortened pages for history and presen
 end
 
 analytics_test("the native SDK loads a leap year and a recent month within a bounded request budget") do
-  {year: [20240101, 20241231], month: [20261201, 20261230]}.each do |window, (from, to)|
+  {year: [20240101, 20241231], month: [20261201, 20261230],
+    overlapping_year: [20240101, 20241231]}.each do |window, (from, to)|
     store, http, = analytics_fixture(:history)
     rows = http.rows.fetch("statistics_events")
     rows.clear
@@ -218,7 +226,13 @@ analytics_test("the native SDK loads a leap year and a recent month within a bou
       EVENT.merge("__id" => id, "event_key" => format("%064x", key), "day_key" => day,
         "kind" => id.even? ? "started" : "completed", "mode" => %w[humans bots solo][id % 3])
     end
-    if window == :year
+    if window == :overlapping_year
+      rows << row.call(1, 20231231)
+      rows.concat((2..4601).map { |id| row.call(id, [from, 20240229, 20240731, to][id % 4]) })
+      rows << row.call(4602, 20250101)
+      rows << row.call(4603, to, 1)
+      rows << row.call(4604, from, 4602)
+    elsif window == :year
       rows.concat((1..4601).map { |id| row.call(id, [from, 20240229, 20240731, to][id % 4]) })
     else
       rows.concat((1..400).map { |id| row.call(id, 20261130) })
@@ -227,7 +241,7 @@ analytics_test("the native SDK loads a leap year and a recent month within a bou
     end
     expected = rows.sort_by { |item| item.fetch("__id") }.uniq { |item| item.fetch("event_key") }
       .select { |item| item.fetch("day_key").between?(from, to) }
-    bound = window == :year ? 8 : 24
+    bound = {year: 8, overlapping_year: 9, month: 24}.fetch(window)
     http.override = ->(*) { raise IOError, "Long report exceeded #{bound} native requests" if http.requests.size > bound }
     report = store.report(PERIOD.class.new(from, to))
     %w[started completed].each do |kind|

@@ -111,6 +111,33 @@ now+=600
 coordinator.tick
 assert_equal(3,attempts,'Closed coordinator restarted work')
 
+# Losing synchronization while consuming a failed directory read must not
+# lose the only trigger for the next directory refresh.
+offline=false
+retries=0
+clock=-> { raise GameRoomNetworkErrors::ClockUnavailable if offline; now }
+coordinator=T::ServerCoordination.new(workspace:workspace,user:-> {'owner'},clock:clock,
+  worker:CoordinationInlineWorker.new,wake:->(*){})
+coordinator.define_singleton_method(:directory) do
+  retries+=1
+  raise IOError,'lost response' if retries==1
+  {'deadlines'=>[]}
+end
+coordinator.bootstrap
+coordinator.tick
+offline=true
+assert_raises(GameRoomNetworkErrors::ClockUnavailable){coordinator.tick}
+offline=false
+coordinator.tick
+now+=29
+coordinator.tick
+assert_equal(1,retries,'Restoring the clock bypassed backoff')
+now+=1
+3.times{coordinator.tick}
+assert_equal(2,retries,'Transient clock failure lost or duplicated the startup job')
+assert_equal(nil,coordinator.last_error)
+coordinator.close
+
 # Only a meaningful result changes the match form's local revision. Empty
 # work / unchanged heartbeats must not cause extra UI reads or retain views.
 visible={'overview'=>{'candidate'=>{'schedule_id'=>'b'*64},'results'=>{'results'=>[]}}}

@@ -9,14 +9,15 @@ module GameRoomDicePokerStrategy
   end.freeze
 
   class Plan
-    def initialize(variant, utility)
-      @variant, @utility = variant, utility
-      @holds, @rolls, @turns = {}, {}, {}
+    def initialize(variant, utility, early_stands: {})
+      @variant, @utility, @early_stands = variant, utility, early_stands
+      @holds, @rolls, @turns = Hash.new { |hash, key| hash[key] = {} }, {}, {}
       @work = 0
     end
 
-    def stand(dice)
-      @holds[dice] ||= @utility.call(GameRoomDicePokerHands.rank(dice, @variant))
+    def stand(dice, remaining = 0)
+      utility = @early_stands.fetch(remaining, @utility)
+      @holds[utility][dice] ||= utility.call(GameRoomDicePokerHands.rank(dice, @variant))
     end
 
     def roll(keep, throws)
@@ -34,7 +35,7 @@ module GameRoomDicePokerStrategy
         @work += 1
         Thread.pass if (@work % 64).zero?
         keeps = (0...5).flat_map { |count| dice.combination(count).to_a.uniq }
-        candidates = [[dice, stand(dice)]]
+        candidates = [[dice, stand(dice, remaining)]]
         candidates.concat(keeps.map { |keep| [keep, roll(keep, remaining)] }) if remaining.positive?
         candidates.max_by { |keep, value| [value, keep.length] }
       end

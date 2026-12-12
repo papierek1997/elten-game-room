@@ -24,7 +24,7 @@ module GameRoomTournaments
       @status = readonly(_("Decision status"), '')
       @matches.on(:move) { interaction(restore: false) { load_status } }
       check = button(_("Check decision")) { load_status }
-      award = button(_("Confirm forfeit: 2 points to winner, 0 to loser, no small points")) { award_forfeit }
+      award = button(_("Confirm forfeit")) { award_forfeit }
       back = button(_("Back"))
       make_form([@matches, @winner, @reason, @status, check, award, back], cancel: back)
       load_status

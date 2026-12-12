@@ -124,6 +124,26 @@ assert_equal([hands[3], hands[2], hands[0], hands[1]], race[:racers].values.map 
   assert_equal(kind == 'curiosity' ? [0, 1, 2, 3] : nil, race.dig(:challenge, :participants))
 end
 
+# A frozen opponent cannot take part. Don't consume either the card or
+# the one play per turn when a solo race has no other eligible player.
+individual = Harness.new(kind: 'dice_duel')
+table = LOGIC::Session.copy(individual.start)
+race = table.state[:race]
+copy = card.call(race, 'super_challenge')
+race[:racers][1][:frozen_turns] = 2
+selection = {'action'=>'race', 'input'=>{'kind'=>'play', 'card'=>copy}}
+assert(!individual.game.legal_actions(table, 'Alice').any? { |a| a.dig('input', 'card') == copy })
+assert_equal(:invalid, individual.plan(selection, snapshot: table).first)
+assert(!LOGIC::Race.new(race).apply(seat: 0, revision: race[:revision], action: {kind: :play, card: copy}))
+assert(!race[:card_played] && race[:racers][0][:hand].any? { |c| c.id == copy })
+# Keep already recorded moves reproducible, including their card removal.
+archived = LOGIC::Session.copy(table.state)
+assert(LOGIC::Session.apply(archived, selection.merge('revision'=>archived[:revision]),
+  seat: 0, moderator: true, now_ms: individual.now_ms, replaying: true))
+assert(archived[:race][:card_played] && !archived[:round])
+race[:racers][1][:frozen_turns] = 0
+assert_equal(:ok, individual.plan(selection, snapshot: table).first)
+
 teams = [0, 0, 1, 1]
 balances = {0 => 10, 1 => 10, 2 => 10, 3 => 1}
 settle = ->(values) { LOGIC::ChallengeEngine.settlement('dice_duel', balances: balances,

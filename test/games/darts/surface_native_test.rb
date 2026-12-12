@@ -9,6 +9,13 @@ driver = DuckChallengeNativeDriver.new
 form = driver.form(surface)
 field = surface.fields.first
 
+driver.frame(form, [[0x20, true, driver.raw([0x20])]], held: [0x20])
+assert(surface.input(form) == [:throw], 'initial Space failed')
+driver.frame(form, [], held: [0x20])
+driver.frame(form, [[0x20, :repeat]], held: [0x20])
+assert(surface.input(form).empty?, 'repeat from the initial Space threw the dart')
+driver.frame(form, [[0x20, false]])
+
 [[0x27, :right], [0x20, :throw]].each do |code, command|
   driver.frame(form)
   driver.frame(form, [[code, true, driver.raw([code])], [code, false], [0x11, true]], held: [0x11])

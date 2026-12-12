@@ -247,7 +247,10 @@
       },
       "paragraphs": [
         {
-          "es": "Antes de jugar puedes cambiar las fichas iniciales, la ciega pequeña y el ante. La ciega grande siempre vale el doble de la pequeña. También puedes elegir cada cuántas manos o minutos suben las ciegas y por qué factor, o desactivar su aumento. Un nuevo nivel se aplica al empezar una mano."
+          "es": "Al crear la mesa, elige con cuántas fichas empieza cada jugador y fija la ciega pequeña y el ante. La ciega grande siempre vale el doble de la pequeña."
+        },
+        {
+          "es": "Las ciegas pueden mantenerse fijas o subir cada cierto número de manos o minutos. Elige el intervalo y el multiplicador. Si eliges minutos, solo cuenta el tiempo de juego, sin las pausas entre manos. Las nuevas ciegas se aplican al empezar la siguiente mano."
         },
         {
           "es": "Por defecto no hay plazo para decidir. Si lo activas, agotar el tiempo te retira automáticamente, incluso cuando podías pasar sin pagar. La excepción es el cambio de cartas tras un all-in: conservas todas tus cartas y sigues en la mano."

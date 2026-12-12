@@ -20,7 +20,14 @@ module GameRoomGames
     end
     def short_description; _('Place chips on numbers or groups and spin a European, American or French wheel.'); end
     def minimum_players; 1; end
+    def minimum_players_for_options(options)
+      normalize_options(options)['mode'] == 'social' ? 2 : 1
+    end
     def maximum_players; 8; end
+    def session_history_capacity(options)
+      # Five individual bets plus ready per player can mean 49 entries a spin.
+      32_768 if normalize_options(options)['round_limit'].to_i >= 20
+    end
     def supports_bots?; true; end
     def player_spatial_audio?; true; end
     def table_sound_event?(event); event['action'] == 'spin'; end

@@ -67,6 +67,7 @@ module GameRoomWidget
         empty_label: _("Loading Power Games tables")
       )
       on(:select) { open_selected }
+      on(:move) { @selection_lost = false }
       if roster
         @roster_reader = GameRoomTableRosterReader.new(loader: roster, selected: -> { selected_snapshot },
           id_for: @id_for, active: -> { active? && !@creating && !@entry_refresh }, speaker: ->(text) { speak(text) })
@@ -383,11 +384,17 @@ module GameRoomWidget
       end
       @retry_at = 0.0
       @refresh_at = @clock.call + 5.0
+      previous = selected_snapshot
       @snapshots = loaded.to_a
       # Native keys preserve the selection at delivery time, including moves
       # made while the request was pending.
       update_options(@snapshots.map { |snapshot| @labeler.call(snapshot) },
         keys: @snapshots.map { |snapshot| @id_for.call(snapshot).to_s })
+      if !announce || @announce_refresh
+        @selection_lost = false # focus or explicit refresh reads the new selection
+      elsif previous && (!selected_snapshot || @id_for.call(previous).to_s != @id_for.call(selected_snapshot).to_s)
+        @selection_lost = true
+      end
       self.empty_label = _("No matching Power Games tables")
       # Native sayoption only reads actual rows and is silent for empty lists.
       if announce && @announce_refresh
@@ -400,6 +407,11 @@ module GameRoomWidget
     def open_selected
       snapshot = selected_snapshot
       return if snapshot == nil
+      if @selection_lost
+        @selection_lost = false
+        speak([_("This table is no longer available."), @labeler.call(snapshot)].join(" "))
+        return
+      end
 
       @opener.call(snapshot)
       refresh
@@ -409,7 +421,7 @@ module GameRoomWidget
     end
 
     def selected_snapshot
-      @snapshots[index.to_i]
+      @snapshots[index.to_i] if index.to_i >= 0
     end
 
   end

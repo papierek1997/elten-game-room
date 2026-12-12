@@ -21,12 +21,18 @@ puntuación y controles.
 - [Sonidos y juego en segundo plano](#sonidos-y-juego-en-segundo-plano)
 - [Idiomas](#idiomas)
 - [Partidas guardadas e historial](#partidas-guardadas-e-historial)
+  - [Guardar una partida para continuar después](#guardar-una-partida-para-continuar-después)
+  - [Historiales y repeticiones](#historiales-y-repeticiones)
 - [Clasificaciones](#clasificaciones)
 - [Estadísticas](#estadísticas)
 - [Resumen de atajos](#resumen-de-atajos)
 - [Torneos](#torneos)
+  - [Inscribirse y elegir compañero](#inscribirse-y-elegir-compañero)
+  - [Iniciar un partido](#iniciar-un-partido)
+  - [Crear un torneo](#crear-un-torneo)
+  - [Puntos y empates](#puntos-y-empates)
 - [Colaborar en el programa](#colaborar-en-el-programa)
-  - [Avisar de errores en Quiz](#avisar-de-errores-en-quiz)
+  - [Avisar de errores en las preguntas](#avisar-de-errores-en-las-preguntas)
   - [Tus propios conjuntos de preguntas](#tus-propios-conjuntos-de-preguntas)
 - [Autores y licencia](#autores-y-licencia)
 
@@ -43,10 +49,10 @@ conviene usar auriculares estéreo, porque la dirección del sonido importa.
 4. Selecciona «Iniciar partida». F1 explica las acciones disponibles
    y Ctrl+F1 abre las reglas del juego.
 
-No necesitas crear una mesa. «Unirse a una mesa» permite elegir un juego
-y consultar las mesas existentes. También puedes aceptar una invitación
-o usar el widget de la pantalla principal de ELTEN. Al elegir un juego
-para crear una mesa o unirte a ella, oirás una breve descripción tras su nombre.
+Para jugar en una mesa abierta, elige «Unirse a una mesa», selecciona el juego y
+después la mesa. También puedes aceptar una invitación o elegir una mesa en el
+widget de la pantalla principal de ELTEN. Tanto al crear una mesa como al unirte
+a una, oirás una breve descripción de cada juego después de su nombre.
 
 Si abres Power Games de nuevo en la misma copia de ELTEN, vuelves a su
 ventana abierta en lugar de abrir otra. Al iniciarse, el programa puede
@@ -69,7 +75,7 @@ Power Games incluye 57 juegos: cartas, juegos de tablero, palabras
 y conocimientos, práctica de escritura y juegos basados en el oído
 y los reflejos.
 
-- Cartas: 3-5-8 (también Mizerka 7–5–1 y variante para cuatro 5–4–2–2), 99, 1000 millas, Biblios, Blackjack, Bouillabaisse,
+- Cartas: 3-5-8, 99, 1000 millas, Biblios, Blackjack, Bouillabaisse,
   Bridge, Belote, Cribbage, Tarot francés, Corazones, Jass, Makao, Picas,
   Póker, Rummy, Scopa, Mil, UNO, War y Scientific War.
 - Tablero y estrategia: Ludo, Cuatro en raya, Go, Tres en raya, Mahjong,
@@ -79,15 +85,12 @@ y los reflejos.
 - Otros juegos de azar: Bingo y Ruleta.
 - Palabras y conocimientos: Subasta por el bote, Krowa, Teclamanía, Países y ciudades, Quiz Party,
   Scrabble y Tabú.
-- Acción con audio: Billar, Axel Pong, Audio Ball y Dardos.
+- Acción: Billar, Axel Pong, Audio Ball y Dardos.
 
 Las fichas de los juegos son solo virtuales.
 
 Las variantes, el número de jugadores y la disponibilidad de bots dependen
 del juego. Puedes consultar sus reglas en el programa antes de crear una mesa.
-
-En Tabú necesitas comunicarte con los demás jugadores. Puedes usar una
-conferencia de ELTEN, otra aplicación de comunicación o jugar en persona.
 
 ## Mesas y juego en compañía
 
@@ -138,15 +141,21 @@ Los participantes que ya estén conectados pueden seguir hablando.
 Cambiar desde otra conferencia requiere confirmación. Los ajustes
 de micrófono y de pulsar para hablar no cambian.
 
-Al salir de una mesa cuya conferencia estás usando, tienes tres opciones:
-«No» te mantiene en la mesa, «Sí» abandona tanto la mesa como la conversación
-y «Salir solo de la mesa» permite seguir hablando.
+Si intentas salir de la mesa mientras participas en su conferencia, tienes tres
+opciones:
+
+- «No» — te quedas en la mesa y en la conversación.
+- «Sí» — sales de la mesa y de la conversación.
+- «Salir solo de la mesa» — sales de la mesa, pero puedes seguir hablando.
 
 Ctrl+Shift+M o la opción del menú contextual de la mesa silencia o activa
 tu micrófono; un mensaje confirma su estado. Mientras estás conectado,
 «Espacio del canal» aparece después del botón de conversación.
 Usa las flechas para moverte y Shift+Izquierda o Shift+Derecha para girar,
 como en la ventana de conferencias.
+
+En Tabú necesitas comunicarte con los demás jugadores. Puedes usar una
+conferencia de ELTEN, otra aplicación de comunicación o jugar en persona.
 
 ### El anfitrión, los bots y los equipos
 
@@ -166,11 +175,11 @@ Las reglas de cada juego explican los límites de las sustituciones
 y qué ocurre al desconectarse. Los partidos de torneo tienen además
 las restricciones del capítulo dedicado a los torneos.
 
-Los equipos se eligen en una ventana aparte. Puedes sortearlos, cambiar
-una asignación con Enter o mover a los participantes con Shift+Arriba
-y Shift+Abajo. Al confirmar vuelves a la mesa; «Iniciar partida» comienza
-el juego. No hay que volver a formar los equipos para otra partida
-con los mismos participantes.
+En la ventana de equipos puedes sortear los grupos o seleccionar a un jugador y
+pulsar Enter para cambiarlo de equipo. Usa Shift+Arriba o Shift+Abajo para
+cambiar el orden de los jugadores. Confirma los equipos para volver a la mesa y
+elige «Iniciar partida». Si volvéis a jugar las mismas personas, podéis conservar
+los equipos.
 
 No necesitas cerrar la mesa para volver a jugar. El anfitrión puede terminar
 la partida actual con Ctrl+Q y cambiar los ajustes de la siguiente
@@ -201,7 +210,7 @@ se refieren a la partida completa. El tiempo en pausa no se cuenta.
 
 Países y ciudades es la excepción: no tiene estas consultas de duración y
 Ctrl+T sigue indicando el tiempo restante para responder. En Quiz Party se
-consulta con Ctrl+Alt+T; en Guerra, este atajo lee el enfrentamiento y su límite.
+consulta con Ctrl+Alt+T; en War, este atajo lee el enfrentamiento y su límite.
 
 No necesitas memorizar todos los atajos:
 
@@ -223,11 +232,11 @@ Algunos juegos ofrecen ajustes o interruptores personales con Ctrl+P
 y en el menú de la mesa. Afectan a tu experiencia, no a la variante común
 elegida por el anfitrión.
 
-En los juegos con una pausa de cinco segundos entre rondas, el anfitrión
-puede pulsar Shift+P en el área de juego durante la pausa para prolongarla.
-Al volver a pulsar Shift+P, la pausa termina de inmediato. Mientras tanto,
-el chat y el historial siguen disponibles. En Poker, el tiempo entre manos
-no cuenta para la siguiente subida de ciegas.
+En algunos juegos hay una pausa de cinco segundos entre rondas. Si eres el
+anfitrión y necesitas más tiempo, pulsa Shift+P en el área de juego durante la
+pausa. La partida seguirá en pausa hasta que vuelvas a pulsar Shift+P. En ese
+momento empezará la ronda siguiente. Mientras tanto, todos podéis usar el chat y
+consultar el historial.
 
 ### Ordenar cartas y encontrar una jugada
 
@@ -239,20 +248,21 @@ o color a otro. Si debajo hay una acción, como robar una carta, puedes llegar
 a ella pulsando abajo desde la última carta de la mano. El recorrido entre
 palos o colores mantiene el mismo orden aunque sus cartas estén intercaladas.
 
-En los juegos de cartas que admiten la ordenación común de la mano:
+Si el juego permite ordenar las cartas, usa estos atajos:
 
 - Shift+C ordena las cartas por palo o color.
 - Shift+H las ordena por valor.
 
-En 1000 millas, Shift+M restaura el orden en el que recibiste las cartas.
-La disposición inicial de la mano depende del juego y de la variante;
-la ordenación que elijas se mantiene al recibir más cartas.
+El orden inicial depende del juego y de la variante. Las cartas nuevas se colocan
+según el orden que hayas elegido. Si el juego admite Shift+M, este atajo recupera
+el orden en que recibiste las cartas.
 
-El atajo del modo de ordenación actual invierte el orden de las cartas. Z y Shift+Z pasan
-a la siguiente o anterior carta o ficha que se puede jugar.
-Si solo hay una jugada inequívoca, el atajo puede realizarla de inmediato.
-La disponibilidad depende del juego y la variante; consulta F1
-en el área de juego.
+Si las cartas ya están ordenadas por palo o color, pulsa Shift+C para invertir el
+orden. Si están ordenadas por valor, usa Shift+H.
+
+Z busca la siguiente carta o ficha que puedes jugar y Shift+Z, la anterior. Si
+solo tienes una jugada posible, el atajo puede ejecutarla directamente. Pulsa F1
+en el área de juego para saber si tu variante admite estos atajos.
 
 ## Widget y creación rápida de mesas
 
@@ -332,33 +342,34 @@ y para las partidas. Ambas opciones están desactivadas inicialmente.
 Al comenzar una partida, la música de juego sustituye a la de los menús;
 al terminar vuelve la de los menús. Solo afecta a lo que tú escuchas.
 
-La primera vez que abras Power Games, podrás descargar música para las
-partidas (unos 84 MB). También puedes hacerlo más tarde con «Descargar música
-para las partidas», en Configuración → Sonidos. Tras la descarga, el botón
-pasa a llamarse «Eliminar la música descargada para las partidas». Si la descarga
-se interrumpe cuando ya se han guardado algunas pistas, puedes reanudarla o eliminar esas pistas. Para decidir
-si quieres escucharla, usa «Reproducir la música descargada para las partidas».
-Si activas un archivo propio para las partidas, este tiene prioridad. El
-«Volumen de la música de las partidas» se aplica a ambos tipos de música.
-En los dos controles de música de fondo, la flecha arriba sube el volumen y
-la flecha abajo lo baja. En el modo Supervivencia de Teclamanía, escucharás
-la música que marca la duración de la ronda.
+La primera vez que abras Power Games, podrás descargar música para las partidas
+(unos 84 MB). También puedes hacerlo más tarde con «Descargar música para las
+partidas», en Ajustes → Sonidos. Tras la descarga, el botón pasa a llamarse
+«Eliminar la música descargada para las partidas». Si la descarga se interrumpe
+cuando ya se han guardado algunas pistas, puedes reanudarla o eliminar esas
+pistas.
+
+Para decidir si quieres escucharla, usa «Reproducir la música descargada para las
+partidas». Si activas un archivo propio para las partidas, este tiene prioridad.
+El «Volumen de la música de las partidas» se aplica a ambos tipos de música. En
+los dos controles de música de fondo, la flecha arriba sube el volumen y la
+flecha abajo lo baja.
 
 El sonido 3D (HRTF) está activado por defecto. En los juegos compatibles,
 ayuda a distinguir a los jugadores por la dirección de sus jugadas:
 tú te oyes en el centro y los demás delante, de izquierda a derecha según
 sus asientos. La lista bajo el interruptor permite elegir los juegos
-a los que se aplica. Los juegos de audio tienen su propia distribución
-del sonido, independiente de este ajuste. Los efectos comunes,
-como ganar o barajar, permanecen en el centro.
+a los que se aplica, incluido el Billar. Axel Pong, Audio Ball y Dardos
+tienen su propia distribución del sonido, independiente de este ajuste.
+Los efectos comunes, como ganar o barajar, permanecen en el centro.
 
 Pasar a mensajes, a una conferencia o a otro programa no pausa la partida.
 En Ajustes → General puedes elegir por separado:
 
 - si se leen los avisos de la mesa fuera de su ventana;
 - si suena la señal de tu turno;
-- si al cambiar de ventana se silencian todos los juegos,
-  solo los de audio o ninguno.
+- si al cambiar de ventana se silencian todos los juegos, solo los de audio
+  (Axel Pong, Audio Ball y Dardos) o ninguno.
 
 Por defecto no se silencian los sonidos de las partidas. Silenciarlos
 en segundo plano no desactiva la señal de turno independiente ni los sonidos
@@ -424,7 +435,7 @@ Puedes leerlo como texto normal o usar estos atajos:
 - Ctrl+Home — primera entrada de la categoría.
 - Ctrl+End — última entrada de la categoría.
 
-Las categorías permiten leer solo el chat, solo los sucesos del juego
+Puedes leer el chat, los eventos del juego y los de la sala por separado
 o todo junto. Los atajos con coma y punto también funcionan mientras
 escribes un mensaje. Ctrl+Home y Ctrl+End mantienen la navegación habitual
 por el texto en los campos editables.
@@ -437,18 +448,30 @@ una repetición sonora desde que empezaste a seguir la partida hasta
 el momento de guardarla. Jugar un partido no conserva su repetición:
 debes usar esta opción.
 
-Abre «Partidas guardadas» → «Historiales y repeticiones». Enter abre el texto
-seleccionado o el reproductor. En el campo del reproductor, Espacio inicia
-o pausa la reproducción, S anuncia el marcador, T indica quién saca
-y L lee la posición en la grabación. Las cifras 1 y 2 cambian la perspectiva;
-en los dobles de Axel Pong hay también 3 y 4.
-Tab lleva a los controles de perspectiva y velocidad.
+Abre «Partidas guardadas» → «Historiales y repeticiones». Selecciona una entrada
+y pulsa Enter. Los historiales se abren como texto y las repeticiones, en el
+reproductor.
 
-Izquierda y Derecha retroceden o avanzan cinco segundos.
-A y N pasan a la acción anterior o siguiente, G y H a un punto,
-y U y J a un set, cuando la grabación los contiene. K vuelve al principio
-y E va al final. Estas teclas funcionan sin Ctrl solo en el campo
-del reproductor. El menú contextual y F1 muestran las acciones disponibles.
+### Controles del reproductor
+
+En el campo del reproductor, usa estas teclas sin Ctrl:
+
+- Espacio: reproducir o pausar.
+- Flecha izquierda o derecha: retroceder o avanzar cinco segundos.
+- A y N: acción anterior y siguiente.
+- G y H: punto anterior y siguiente.
+- U y J: set anterior y siguiente.
+- K y E: principio y final de la grabación.
+- S: escuchar el marcador.
+- T: saber quién saca.
+- L: consultar la posición en la grabación.
+- 1 y 2: cambiar de perspectiva. En los dobles de Axel Pong también puedes usar 3 y 4.
+
+Pulsa Tab para elegir la perspectiva o la velocidad de reproducción. No todas las
+grabaciones tienen sets. Pulsa F1 o abre el menú contextual para saber qué
+acciones puedes realizar en ese momento.
+
+### Cómo guardar y compartir grabaciones
 
 La biblioteca usa una carpeta propia de Power Games en este equipo,
 separada para cada cuenta. Al abrirla detecta los archivos añadidos
@@ -489,9 +512,8 @@ récords ya guardados. Una opción independiente elimina tus resultados público
 sin borrar las copias privadas. Desactivar la publicación solo impide que se
 compartan nuevos resultados.
 
-En los mismos ajustes puedes mostrar por separado los récords privados nuevos en
-tu historial local de la mesa y desactivar o volver a activar el control de Dardos
-con ratón o panel táctil. Este control está activado de forma predeterminada.
+En esos mismos ajustes puedes hacer que tus nuevos récords personales aparezcan
+en el historial de la mesa. Solo tú verás esas entradas.
 
 ### Krowa
 
@@ -570,6 +592,7 @@ Esta lista cubre los controles comunes del programa. Para las órdenes de un jue
 - F1 — ayuda del lugar activo.
 - Ctrl+F1 — reglas del juego de la mesa.
 - Ctrl+J — aceptar invitaciones en Power Games y en el widget.
+- Ctrl+Shift+J — rechazar invitaciones en el menú principal de Power Games.
 - Ctrl+T — torneos; Ctrl+Shift+T — solo tus torneos. Ambos funcionan en el menú principal y en el widget.
 - F2 — bajar el volumen del grupo de sonidos seleccionado.
 - F3 — subir el volumen del grupo de sonidos seleccionado.
@@ -642,11 +665,10 @@ Cada entrada indica el juego, el número de participantes y el estado del torneo
 - Ctrl+E — administrarlo.
 - Ctrl+L — darse de baja del torneo.
 
-El menú contextual muestra las acciones disponibles y sus atajos.
-Desde el menú principal o el widget, Ctrl+T abre los torneos
-y Ctrl+Shift+T solo los tuyos. Si la lista está vacía, no pasa a mostrar
-torneos ajenos. Ctrl+J abre las invitaciones habituales,
-incluidas las de partidos de torneo.
+En el menú principal y en el widget, pulsa Ctrl+T para ver los torneos o
+Ctrl+Shift+T para ver solo los tuyos. Ctrl+J abre las invitaciones a mesas,
+incluidas las de partidos de torneo. El menú contextual muestra las acciones
+disponibles y sus atajos.
 
 F1 recuerda los controles de la ventana actual y Escape vuelve atrás. Cerrar la ventana no te da de baja del torneo.
 
@@ -800,7 +822,7 @@ Pulsa Ctrl+N en la lista de torneos. Elige el juego, después la variante y los 
 - Nombre del torneo — el nombre que verán los demás jugadores.
 - Notas del organizador — texto opcional que se muestra en las reglas del torneo.
 - Formato — «Todos contra todos» o «Grupos y eliminatorias», explicados más abajo.
-- Límite de participantes — el máximo de personas inscritas, inicialmente 16 y nunca más de 128. También en los torneos por parejas se cuentan personas, no equipos. No hace falta llenar todas las plazas para empezar.
+- Límite de participantes — el número máximo de inscritos, hasta 128. Según el formato, el programa propone 16 o menos. También en los torneos por parejas se cuentan personas, no equipos. No hace falta llenar todas las plazas para empezar.
 - Jugadores por partido — cuántas personas juegan en una mesa, no en todo el torneo. Esta opción aparece si el juego admite distintos tamaños de partido.
 - Revanchas — otro partido con los mismos jugadores y un orden de asientos diferente. Esta opción se aplica a la liga y a los grupos; las eliminatorias y la final tienen ajustes propios.
 - «Fechas y horarios de juego» — fechas opcionales de inscripción y comienzo, y periodos permitidos para jugar.
@@ -865,7 +887,20 @@ Un equipo cuenta como un solo participante. Un partido entre dos equipos da 2–
 
 Los puestos dependen del resultado y del marcador del juego. Si no hay información suficiente para ordenar a los demás participantes, comparten el puesto siguiente al ganador. En la liga y los grupos, la revancha puntúa como un partido independiente.
 
-Si hay igualdad de puntos, se comparan primero los enfrentamientos directos entre los empatados, después la diferencia entre los puntos a favor y en contra del propio juego y, por último, los puntos a favor. Se tiene en cuenta si el juego premia un marcador mayor o menor. No se usa una comparación incompleta de enfrentamientos directos ni se sustituyen marcadores ausentes por ceros. Si los criterios disponibles no deshacen el empate, se comparte puesto; cuando hay que decidir quién se clasifica, se disputan partidos adicionales. Los puestos compartidos dejan números sin ocupar: después de dos primeros puestos viene el tercero, no el segundo.
+En caso de empate a puntos en el torneo, se comparan estos datos por orden:
+
+1. Los puntos del torneo obtenidos en los enfrentamientos directos. Solo cuentan si los participantes empatados se han enfrentado entre sí el mismo número de veces en cada emparejamiento.
+2. La diferencia entre los puntos a favor y en contra en el juego.
+3. El total de puntos a favor en el juego.
+
+Los dos últimos criterios solo se aplican si se conocen los marcadores de todos
+los partidos disputados por quienes siguen empatados. Si en el juego gana la
+puntuación más baja, también son preferibles una diferencia menor y un total
+menor.
+
+Si persiste el empate, se comparte el puesto. Por ejemplo, si dos personas quedan
+primeras, la siguiente queda tercera. Si hay que resolver el empate para decidir
+quién pasa de fase, se disputan partidos adicionales.
 
 Quienes quedan eliminados en la misma fase de las eliminatorias comparten
 puesto. No se comparan los puntos de jugadores eliminados de grupos distintos.
@@ -924,7 +959,7 @@ Puedes enviar comentarios en el grupo del programa en ELTEN o mediante [incidenc
 
 Elimina los datos privados del registro antes de publicarlo.
 
-### Avisar de errores en Quiz
+### Avisar de errores en las preguntas
 
 En Quiz, Carrera de patos y Subasta por el bote, Ctrl+B marca la pregunta actual y Ctrl+Shift+B la anterior. Estos atajos no abren formularios, así que puedes seguir jugando. Al salir de la mesa, elige «Sí» cuando el programa te pregunte si quieres enviar los avisos, describe cada problema y pulsa «Enviar». El formulario también muestra la respuesta que el conjunto considera correcta. La pregunta y sus respuestas se incluyen automáticamente. Si eliges «No», se descartan las marcas; los avisos no se guardan como borradores.
 
@@ -939,7 +974,12 @@ opcional, y elige «Guardar». Si vas a añadir preguntas a uno existente,
 selecciona primero el idioma y pulsa Enter; en la siguiente ventana
 elige el conjunto en ese idioma.
 
-Enter sobre un borrador guardado abre su menú:
+Pulsa Enter sobre un borrador guardado. Si el conjunto aún no tiene categorías,
+elige primero «Añadir categoría». También puedes crear más categorías mientras
+escribes una pregunta. Elige «Añadir una nueva categoría» al final de la lista de
+categorías. El formulario conserva tu pregunta y selecciona la categoría nueva.
+
+El menú del borrador ofrece estas opciones:
 
 - «Añadir pregunta» — escribe la pregunta, la respuesta correcta
   en el primer campo (A) y tres incorrectas en B, C y D.
@@ -952,11 +992,6 @@ Enter sobre un borrador guardado abre su menú:
 
 En el formulario, la primera respuesta es la correcta; durante la partida,
 las respuestas aparecen en un orden diferente.
-
-Crea al menos una categoría antes de la primera pregunta.
-Puedes añadir más mientras escribes: elige «Añadir una nueva categoría»
-al final de la lista de categorías. La pregunta permanece en el formulario
-y la categoría nueva queda seleccionada.
 
 «Guardar» conserva el trabajo como borrador, incluso con preguntas
 sin terminar. Puedes retomarlo más tarde, también desde otro equipo

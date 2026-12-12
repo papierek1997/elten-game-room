@@ -19,7 +19,7 @@ module GameRoomMahjong
     # Only the rules/scoring adapter may certify a win. Shape alone is not
     # enough for a yaku/minimum-fan rule. A kong also needs an available legal
     # replacement draw, which is decided by the variant's wall adapter.
-    def for_discard(flow, replacement_available: false, win_checker: nil, sets_allowed: true)
+    def for_discard(flow, replacement_available: false, win_checker: nil, sets_allowed: true, variant: nil)
       raise ArgumentError, 'No pending mahjong discard' unless flow.is_a?(TileFlow) && flow.phase == :reactions
       unless [true, false].include?(replacement_available) && [true, false].include?(sets_allowed) && (win_checker.nil? || win_checker.respond_to?(:call))
         raise ArgumentError, 'Invalid mahjong claim policy'
@@ -38,7 +38,14 @@ module GameRoomMahjong
             next unless (start..start + 2).cover?(kind)
             needed = [start, start + 1, start + 2]
             needed.delete_at(needed.index(kind))
-            choices << [:chow, start] if needed.all? { |tile_kind| counts.fetch(tile_kind, 0).positive? }
+            next unless needed.all? { |tile_kind| counts.fetch(tile_kind, 0).positive? }
+            # A private peer sees only proved tiles. Do not rule out a
+            # discard from a concealed slot on the basis of that projection.
+            if variant == 'riichi' && concealed.size == flow.hands[seat].size
+              blocked = discard_restrictions(variant, kind, :chow, start)
+              next unless counts.any? { |k, n| !blocked.include?(k) && (n > 1 || !needed.include?(k)) }
+            end
+            choices << [:chow, start]
           end
         end
         if win_checker && win_checker.call(seat, concealed, kind) == true

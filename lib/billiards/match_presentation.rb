@@ -47,7 +47,7 @@ module GameRoomBilliards
       end
     end
 
-    def ruling(state, decision: state[:ruling], warnings: true)
+    def ruling(state, decision: state[:ruling], warnings: true, foul_seat: state[:turn])
       ruling = decision
       foul = {scratch: _('Cue ball pocketed.'), wrong_first: _('Wrong ball first.'), no_contact: _('No object ball was hit.'),
         no_rail: _('No cushion contact after the object ball.'), break_spread: break_reason(state[:options]['discipline']),
@@ -75,7 +75,7 @@ module GameRoomBilliards
         ten_hazards: _('Ten consecutive hazard strokes: the limit is fifteen.'), time: _('Time is up.'),
         pyramid_completion: _('The shot did not satisfy the pyramid continuation rule.')}
       parts = []
-      parts << foul.fetch(ruling[:notice]) if ruling[:notice]
+      parts << foul.fetch(ruling[:notice]) if ruling[:notice] && ruling[:notice] != :two_fouls
       parts << _('Foul: %{reason}') % {reason: foul.fetch(ruling[:foul])} if ruling[:foul]
       if ruling[:points].to_i > 0
         parts << (ruling[:foul] || ruling[:notice] == :english_miss ? _('Penalty points to the opponent: %{points}.') : _('Points scored: %{points}.')) % {points: ruling[:points]}
@@ -83,7 +83,10 @@ module GameRoomBilliards
         parts << _('Point penalty: %{points}.') % {points: -ruling[:points]}
       end
       parts << _('Foul and a Miss.') if ruling[:miss]
-      parts << _('Two consecutive fouls: another foul carries the discipline\'s three-foul penalty.') if warnings && state[:fouls]&.include?(2) && ruling[:notice] != :two_fouls
+      # The shot belongs to its author, but Shift+P describes the player now at the table.
+      if warnings && state[:phase] == :playing && foul_seat && state[:fouls]&.at(foul_seat) == 2
+        parts << foul.fetch(:two_fouls)
+      end
       parts << _('Warning: another miss from this restored open position loses the frame.') if warnings && state[:miss_chain] == 2
       parts << _('Free ball available.') if state[:free_ball]
       parts << _('P: choose the decision.') unless state[:choices].empty?

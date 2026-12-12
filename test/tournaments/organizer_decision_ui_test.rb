@@ -39,7 +39,7 @@ workspace.define_singleton_method(:individual_plan) do |**arguments|
 end
 driver = TournamentNativeDriver.new
 driver.step(L.call('Match for organizer decision'), [27]) do |form|
-  award = I::F.button(form, L.call('Confirm forfeit: 2 points to winner, 0 to loser, no small points'))
+  award = I::F.button(form, L.call('Confirm forfeit'))
   award.press
   assert(I::F.field(form, L.call('Decision status')).text.include?(L.call('Enter the reason for this decision.')), 'Empty decision was accepted')
   I::F.field(form, L.call('Reason for organizer decision')).set_text('Nieobecność — decyzja organizatora')

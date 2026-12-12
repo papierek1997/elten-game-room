@@ -31,7 +31,7 @@
           "pl": "Najwyższa suma do 21 wygrywa pulę; remisujący ją dzielą. Żeton, którego nie da się podzielić, przypada według kolejności w rundzie. Jeśli ktoś wpłacił mniej od pozostałych, może wygrać od każdego najwyżej tyle, ile sam wpłacił. Niewyrównaną część stawki dostaje z powrotem ten, kto ją wpłacił. Jeśli nikt uprawniony do danej puli nie ma wyniku do 21, wpłaty do niej wracają."
         },
         {
-          "pl": "Kto po rozliczeniu nie ma żetonów, odpada. Mecz kończy się po ustalonej liczbie rund albo gdy mniej niż dwie osoby mają jeszcze żetony. Wygrywa najwyższe saldo; równe najwyższe salda dają remis."
+          "pl": "Kto po rozliczeniu nie ma żetonów, odpada. Mecz kończy się po ustalonej liczbie rund albo gdy mniej niż dwie osoby mają jeszcze żetony. Wygrywa ten, kto ma najwięcej żetonów. Jeśli kilka osób dzieli pierwsze miejsce, wygrywają razem. Remis jest wtedy, gdy wszyscy mają taki sam wynik."
         }
       ]
     },

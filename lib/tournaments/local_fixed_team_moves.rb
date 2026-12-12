@@ -11,6 +11,7 @@ module GameRoomTournaments
     FIELDS = %w[version kind id account binding_digest epoch native_uuid table_id session_id created_at revision selection record].freeze
 
     def self.receipt_fields(_receipt = nil); FIELDS; end
+    def self.action_fields(_payload); %w[session_id sequence controller control_epoch events]; end
     def self.valid_command_count?(count); count == 1; end
     def self.listed_action_required?; true; end
     def self.command_matches?(selection, command)
@@ -69,7 +70,7 @@ module GameRoomTournaments
         Data.text!(row['message_id'], bytes: 256)
         raise Publication::Invalid, :sandbox_corrupt if JSON.generate(row['packet']).bytesize > core['stack_entry_bytes']
         payload = row['packet']['data']
-        C.fields!(payload, %w[session_id sequence controller control_epoch events])
+        C.fields!(payload, action_fields(payload))
         unless payload['session_id'].eql?(start['session_id']) && payload['sequence'].eql?(event_offset) &&
             payload['controller'].equal?(false) && payload['control_epoch'].eql?('initial') &&
             payload['events'].is_a?(Array) && valid_command_count?(payload['events'].size)
@@ -111,7 +112,8 @@ module GameRoomTournaments
               snapshot.events.slice(offset, count).all? { |event| event['__insertion_user'] == user }
             raise Publication::Invalid, :sandbox_corrupt
           end
-          validate_game_selection!(game, before, user, receipt, session: snapshot.session, owner: core['owner'],
+          replay_receipt = private_input && private_input[:randomness] ? receipt.merge('randomness' => private_input[:randomness]) : receipt
+          validate_game_selection!(game, before, user, replay_receipt, session: snapshot.session, owner: core['owner'],
             selection: selection, hidden_submissions: private_input && private_input[:vault], request: execution['request'])
           offset += count
         end

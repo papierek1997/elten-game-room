@@ -163,6 +163,33 @@ begin
     "A successful presence store was not cached")
   recovering_sources.first.close
   assert(recovering_collector.heartbeat && recovered_store.writes.last == [], "Recovered presence lost managed cleanup")
+  # A previous invocation left a denied provider bound to this login. The new
+  # invocation creates its transport before it probes the replacement provider.
+  tables = Struct.new(:available) do
+    def reset_access!; self.available = false; end
+    def available?; available; end
+    def check_access(username:); self.available = username == "Alice"; end
+  end.new(false)
+  factory.server_table_access = tables
+  reopened = factory.new
+  %w[game_room_users table_activity lobby games invitations invitation_notifications].each do |field|
+    reopened.instance_variable_set("@#{field}", Object.new)
+  end
+  reopened.instance_variable_set(:@server_tables, tables)
+  reopened.instance_variable_set(:@transport, transport)
+  reopened.define_singleton_method(:live_sessions) { endpoint }
+  reopened.define_singleton_method(:run_network_task) { |*, **, &operation| operation.call }
+  registrations = []
+  reopened.define_singleton_method(:manage) { |resource| registrations << resource; resource }
+  reopened.send(:initialize_services)
+  assert(registrations.empty?, "The blocked entry registered a presence source")
+  2.times { assert(reopened.send(:check_server_table_access), "Reopened table access was not confirmed") }
+  assert(registrations.size == 1 && transport.presence_listener.equal?(registrations.first),
+    "A new invocation did not restore exactly one live presence listener after an earlier denial")
+  assert(recovering_collector.heartbeat && recovered_store.writes.last.first["people"] == 2, "Restored source reported no rooms")
+  registrations.first.close
+  assert(recovering_collector.heartbeat && recovered_store.writes.last.empty?, "Reopening left a stale managed room")
+  factory.server_table_access = nil
 ensure
   GameRoomPresence::Store.define_singleton_method(:new, original_store)
 end

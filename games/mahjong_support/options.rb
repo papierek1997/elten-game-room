@@ -69,6 +69,7 @@ module GameRoomGames
     def maximum_players_for_options(options)
       normalize_options(options).fetch('seats')
     end
+    alias minimum_players_for_options maximum_players_for_options
 
     def supports_bots_for_options?(options)
       normalize_options(options).fetch('variant') != 'solitaire'

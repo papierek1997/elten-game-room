@@ -8,16 +8,15 @@ module GameRoomSportsRankings
       return unless respond_to?(:app_runtime) && (runtime = app_runtime) && !Session.name.to_s.empty?
       @sports_rankings_lock ||= Mutex.new
       @sports_rankings_lock.synchronize do
-        user = Session.name.to_s.downcase
-        if @sports_rankings_context && (!@sports_rankings_context[0].equal?(runtime) || @sports_rankings_context[1] != user)
+        if @sports_rankings_context && !@sports_rankings_context.current?(runtime)
           close_sports_rankings_context
         end
         unless @sports_rankings_service
-          @sports_rankings_context = [runtime, user.freeze].freeze
+          @sports_rankings_context = GameRoomLogin.new(runtime)
           context = @sports_rankings_context
-          enabled = -> { @sports_rankings_context.equal?(context) && analytics_enabled? && app_runtime.equal?(runtime) && Session.name.to_s.casecmp?(user) }
+          enabled = -> { @sports_rankings_context.equal?(context) && analytics_enabled? && context.current?(app_runtime) }
           job = nil
-          service = Service.new(program: self, user: user, storage: GameRoomAnalyticsStorage.new(self), enabled: enabled,
+          service = Service.new(program: self, user: context.user.downcase, login: context, storage: GameRoomAnalyticsStorage.new(self), enabled: enabled,
             trigger: -> { job&.request })
           next nil if service.last_error
           job = GameRoomAnalyticsJob.new(trigger: -> { @statistics_extension ? @statistics_extension.trigger('sports_rankings_upload') : false },
@@ -41,7 +40,7 @@ module GameRoomSportsRankings
     end
 
     def run_sports_rankings_job(token)
-      @sports_rankings_job&.run(token) if sports_rankings_service
+      @sports_rankings_job&.run(token)
     end
 
     def stop_sports_rankings

@@ -607,7 +607,6 @@ module GameRoomTournaments
     def edit_tournament(**values)
       membership_change(values.fetch(:tournament_id),input:values.transform_keys(&:to_s)) do |copy|
         copy=with_capacity(copy)
-        publication_content!(copy, amendment: true)
         @service.edit_tournament(**copy.transform_keys(&:to_sym))
       end
     end
@@ -732,11 +731,11 @@ module GameRoomTournaments
       @plan_journal
     end
 
-    def publication_content!(values, amendment: false)
+    def publication_content!(values)
       fields = %w[draft rules registration_opens_at registration_closes_at timezone]
       content = Publication.from_draft(registry: @registry, publication_key: ServerCapacity::PREFLIGHT_KEY,
-        **values.slice(*fields).transform_keys(&:to_sym)).to_row
-      ServerCapacity.validate_content!(content, registry: @registry, amendment: amendment)
+        registration_policy: Publication::REGISTRATION_POLICY, **values.slice(*fields).transform_keys(&:to_sym)).to_row
+      ServerCapacity.validate_content!(content, registry: @registry)
     end
 
     def account!
@@ -759,7 +758,7 @@ module GameRoomTournaments
       account!
       @journal = OperationJournal.new(directory: directory, owner: @owner, backend_identity: @identity)
       account!
-      @service = PublicService.new(gateway: gateway, journal: @journal, registry: @registry,
+      @service = PublicService.new(gateway: gateway, journal: @journal, registry: @registry, server_limits: true,
         user: method(:account!), backend_identity: @identity, clock: @clock, retention: method(:retained_directory))
     end
 
@@ -808,6 +807,7 @@ module GameRoomTournaments
           _("The confirmed roster does not fit the group settings. Check the number of groups, players per match and qualifying places.")
         when :partner_already_set then _("Dissolve your current partnership before choosing someone else.")
         when :partner_unavailable then _("This participant already has a partner.")
+        when :pending_operation then _("An earlier tournament change is not confirmed. Check Operations before making another change.")
         when :own_partnership_only then _("You can only choose your own partner.")
         when :not_open then _("Registration has not opened yet.")
         when :closed,:tournament_started then _("Registration is closed.")

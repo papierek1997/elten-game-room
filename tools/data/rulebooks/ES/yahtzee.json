@@ -129,7 +129,7 @@
       },
       "paragraphs": [
         {
-          "es": "Se alternan los turnos hasta que todos han usado las 16 casillas. Se suman sus puntos y bonificaciones. Gana quien tenga el total más alto; si varias personas comparten ese total, hay empate. S compara las sumas actuales."
+          "es": "Cuando todos hayan completado sus hojas, se suman los puntos de las categorías y las bonificaciones de todas las partidas. Gana quien tenga más puntos. Quienes compartan el primer puesto ganan juntos. Solo hay empate si todos terminan con el mismo resultado. S compara las sumas actuales."
         }
       ]
     },

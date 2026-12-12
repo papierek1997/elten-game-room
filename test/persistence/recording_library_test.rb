@@ -33,6 +33,27 @@ Dir.mktmpdir('pg-recording-library-') do |temporary|
     'A directory with a recording suffix blocked ordinary histories')
   library.rename(text_name,'Dobre rozdanie')
   assert(library.list.find { |row| row['filename']==text_name }['title']=='Dobre rozdanie')
+  refuses { library.rename(text_name,'   ') }
+  # Editing a header must neither normalise the entire history nor turn
+  # a valid file at the byte limit into an unreadable oversized file.
+  path=File.join(library.root,text_name)
+  File.binwrite(path,File.binread(path).gsub("\r\n","\n"))
+  body=File.binread(path).lines.drop(2)
+  library.rename(text_name,'Koniec')
+  assert(File.binread(path).lines.drop(2)==body, 'Title change rewrote the rest of the text')
+  [text_name,'copied.json'].each do |filename|
+    before=library.read(filename)
+    maximum=R::Document::MAX_BYTES
+    begin
+      R::Document.send(:remove_const,:MAX_BYTES)
+      R::Document.const_set(:MAX_BYTES,before.bytesize)
+      refuses { library.rename(filename,'Ż' * 255) }
+      assert(library.read(filename)==before,'Rejected rename damaged the existing recording')
+    ensure
+      R::Document.send(:remove_const,:MAX_BYTES)
+      R::Document.const_set(:MAX_BYTES,maximum)
+    end
+  end
   [text_name,'copied.json'].each do |old_name|
     original_bytes=library.read(old_name)
     old_path=File.join(library.root,old_name)

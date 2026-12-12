@@ -72,6 +72,41 @@ begin
     assert(notices.size == 1 && notices.first.event_id == keep.repositories.fetch(viewer).event_id(receipts.last),
       'Announce a no-passing deal once, after all four players have their cards')
   end
+  PrivateCardGamesTest.assert_private(keep)
+  first = keep.replay(keep.users.first)
+  opener = first.current_player
+  assert(opener && first.accepted_events.count { |e| e['action'] == 'hearts_open' } == 1,
+    "Expected one automatic reveal, phase #{first.state[:phase]}, current #{opener}")
+  assert(keep.replay(opener).state[:hands][opener].include?('2C'), 'Wrong opening seat')
+  52.times do |index|
+    actor = keep.replay(opener).current_player
+    own = keep.replay(actor)
+    assert(own.state[:phase] == :playing && own.state[:play_count] == index)
+    PrivateCardGamesTest.submit(keep, workers, actor, keep_game.legal_actions(own, actor).first)
+  end
+  results = keep.users.map do |viewer|
+    closed = keep.replay(viewer)
+    assert(closed.state[:phase] == :round_complete,
+      "Valid hold deal failed the round audit: #{closed.state[:phase]} #{closed.state[:private_error]}")
+    assert(closed.history.count { |entry| entry.kind == :round_result }.between?(4, 5))
+    closed.state[:scores]
+  end
+  assert(results.uniq.one? && [26, 78].include?(results.first.values.sum), 'Wrong private hold scores')
+  # Verify that a different opening seat cannot be accepted just because
+  # all the subsequent plays happen to be legal.
+  invalid = Marshal.load(Marshal.dump(keep.replay(opener).state))
+  log = invalid.fetch(:private_round_actions)
+  last = log.pop
+  invalid[:phase] = :private_round_end
+  audit_repo = keep.repositories.fetch(opener).dup
+  wrong = (keep.users - [opener]).first
+  audit_repo.define_singleton_method(:actor_of) do |record, session|
+    record['action'] == 'hearts_open' ? wrong : super(record, session)
+  end
+  keep_game.send(:private_after_event, invalid, last, keep.session, audit_repo, [])
+  assert(invalid[:private_error] == :invalid_round && invalid[:scores].values.all?(&:zero?),
+    'Wrong opening seat must still invalidate the round and its scores')
+  puts 'PASS Hearts private hold: all 52 cards, audited result on all four clients'
 ensure
   workers.each_value(&:close)
 end

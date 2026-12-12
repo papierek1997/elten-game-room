@@ -43,7 +43,7 @@ class NativeLiveSessionsBroker
   Core = Struct.new(
     :id, :metadata, :discovery_metadata, :capacity, :owner, :participants,
     :entries, :views, :closed, :last_seq, :trimmed_through, :stack_entries,
-    :stack_entry_bytes, :mutex, :dedup, :visibility, :invitations, :creator,
+    :stack_entry_bytes, :mutex, :dedup, :visibility, :invitations, :creator, :grants,
     keyword_init: true
   )
 
@@ -110,7 +110,7 @@ class NativeLiveSessionsBroker
         closed: false, last_seq: 0, trimmed_through: 0,
         stack_entries: options.fetch(:stack_entries),
         stack_entry_bytes: options.fetch(:stack_entry_bytes),
-        mutex: Mutex.new, dedup: {}, visibility: visibility, invitations: {}
+        mutex: Mutex.new, dedup: {}, visibility: visibility, invitations: {}, grants: {}
       )
       @broker.cores[id] = core
       add_view(core, participant_metadata: participant_metadata)
@@ -190,7 +190,7 @@ class NativeLiveSessionsBroker
       @core = core
       @id = core.id
       @visibility = core.visibility
-      @invitation = { "invitation_id" => "server:#{core.id}:#{endpoint.user}", "expires_at" => core.invitations[endpoint.user.downcase], "generation" => 1 } if core.invitations[endpoint.user.downcase].to_i > endpoint.broker.now
+      @invitation = core.grants[endpoint.user.downcase] if core.invitations[endpoint.user.downcase].to_i > endpoint.broker.now
       @discovery_metadata = core.discovery_metadata
       @capacity = core.capacity
       @participant_count = core.participants.length
@@ -209,6 +209,7 @@ class NativeLiveSessionsBroker
     end
 
     def refresh(timeout: 45)
+      @invitation = @core.invitations[@endpoint.user.downcase].to_i > @endpoint.broker.now ? @core.grants[@endpoint.user.downcase] : nil
       @discovery_metadata = @core.discovery_metadata
       @participant_count = @core.participants.length
       @join_reason = @participant_count >= @capacity ? :full : nil
@@ -223,7 +224,7 @@ class NativeLiveSessionsBroker
   end
 
   class Invitation
-    attr_reader :id, :metadata, :invitation_metadata, :inviter, :expires_at
+    attr_reader :id, :metadata, :invitation_metadata, :inviter, :expires_at, :invitation_id, :generation
 
     def initialize(target, core, inviter, metadata)
       @target = target
@@ -232,6 +233,8 @@ class NativeLiveSessionsBroker
       @metadata = core.metadata
       @invitation_metadata = metadata
       @inviter = Participant.new(id: "inviter", user: inviter)
+      @invitation_id = SecureRandom.uuid
+      @generation = core.grants.dig(target.user.downcase, 'generation').to_i + 1
       @expires_at = target.broker.now + 600
       @pending = true
     end
@@ -461,8 +464,10 @@ class NativeLiveSessionsBroker
       target = @endpoint.broker.endpoint(user)
       invitation = Invitation.new(target, @core, @endpoint.user, metadata)
       @core.invitations[user.downcase] = invitation.expires_at
+      grant = @core.grants[user.downcase] = {'id' => invitation.invitation_id, 'generation' => invitation.generation,
+        'invited_by' => {'id' => invitation.inviter.id, 'user' => @endpoint.user}, 'expires_at' => invitation.expires_at}
       target.deliver_invitation(invitation)
-      { "expires_at" => invitation.expires_at }
+      { "session_id" => @core.id, "invitation" => grant }
     end
 
     def leave

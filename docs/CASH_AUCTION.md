@@ -12,12 +12,12 @@ not a claim to reproduce an official television rulebook.
 
 ## Model and settlement
 
-New games use `auction_rules_version = 6`. The game accepts 2–8 participants,
+New games use `auction_rules_version = 9`. The game accepts 2–8 participants,
 including bots. Defaults are 10000 starting points, a 100-point ante, a
 fixed 5% penalty after three consecutive auctions without a bid, eight
 answered questions, three seconds between calls and a 10% chance of a chest
 instead of a category/question. Table controls admit starting
-points 10–1000000, ante 1–starting points, rounds 8–32,
+points 10–1000000, ante 1 to half the starting points (rounded down), rounds 8–32,
 call intervals 1–5 seconds and chest chances 5–15%.
 
 Every remaining participant pays the ante. Someone unable to pay is
@@ -25,10 +25,12 @@ permanently eliminated. An accepted bid is the bidder's total contribution
 to this auction, excluding the ante. The reducer deducts only the difference
 from that bidder's earlier bid. All bidders pay, and losing does
 not refund their contributions. Since v6, the first accepted offer must be at
-least the ante, including an all-in. Later offers need only beat the highest
-offer; this does not add a minimum raise increment. Planning, reduction and bot
-candidates share `Rules.opening_bid_minimum`; an unaffordable opening must not
-be offered by a bot or suggested as an all-in in validation feedback.
+least the ante, including an all-in. From v9 a raise adds at least the
+larger of 10% of the leading offer and 25% of the ante, rounded up to a
+whole point. Only an all-in may raise by less. `Rules.minimum_bid` returns
+the lowest legal total for that seat or nil when no offer is possible.
+The editor, rejection feedback, bot candidates, action planning and reduction
+use that same limit for both questions and chests.
 There is no withdrawal action in current games;
 the bid editor remains available until the auction closes. All-in is the remaining cash
 plus that participant's earlier bid contributions. Every bid, including
@@ -85,16 +87,22 @@ separately in `bonus_prizes`, never added to the match score. They cannot
 eliminate anyone, revive them or change the winner. V1 keeps its historical
 chest outcomes. The maximum surviving
 balance wins. At this settlement boundary, no new wheel draw or result is
-allowed while any owned chest remains unopened. An exact tie at the highest
-surviving balance sets the next
-question target to one more accepted answer; all active seats remain eligible.
+allowed while any owned chest remains unopened. In a tie for first place,
+check the adjusted balances before scheduling another wheel. All active
+seats able to pay the next ante play for one more answer, not just the
+leaders. Anyone who cannot pay drops out. If no one qualifies, the match
+ends in a draw immediately. A sole winner need not afford a further ante.
 Chest and empty auctions cannot complete that extra question round. After
 the next answer, open any new chests before another comparison, unless the
 at-most-one-survivor boundary was reached earlier. No active seats
 means a draw. The pool has no final automatic payout to a leader.
 
 The version marker is part of normalized game options. A new ordinary start
-uses v6; an already bound tournament match uses its fixed published version.
+uses v9; an already bound tournament match uses its fixed published version.
+V8 fixed tiebreaker eligibility and, like earlier versions, allows one-point raises.
+V7 eliminated players unable to pay the next ante after a regular round
+but waited for the next wheel in a tiebreaker. V6 introduced the opening
+minimum without the earlier elimination check.
 V1–v5 keep their original opening-bid admission; v5 retains its percentage
 penalties and separate chest accounting after this version change.
 V3 retains its original pool accounting and percentage chest settlement;
@@ -209,10 +217,10 @@ over-budget one merely because the former Pass alternative has been removed.
 ## Native controls and concurrent input
 
 The auction uses the existing `QuestionSpec` text control, with no separate
-submit or withdrawal button: type an amount and press Enter, or press A to go
-all-in immediately. An accepted bid or an `invalid_bet` refusal clears only
-the submitted text identified by its `_text_input` receipt. After a bad
-amount, focus stays in the empty field so the player can type a new bid.
+submit or withdrawal button. Enter submits the selected minimum or the user's
+replacement. A goes all-in immediately. The field identifies an all-in-only
+offer. An accepted bid or an `invalid_bet` refusal resets only the matching
+`_text_input` receipt. The next suggested amount is selected for replacement.
 A stale or uncertain result, another participant's bid, or a reply to an
 earlier edit must not erase the current draft. The control identity includes
 the game and round, so a late reply cannot affect a different auction.
@@ -283,10 +291,12 @@ The source tests relevant to the shared adapter and native controls are:
   cumulative pass penalties, carried pools, elimination and settlement.
 - `test/games/cash_auction/opening_bid_test.rb`: first-offer ante floor in
   planning, reduction and injected events, all-in boundaries, bot budgets,
-  unchanged later raises and accepted v1–v5 histories.
+  accepted v1–v8 histories and refusal of injected subminimum bids.
+- `test/games/cash_auction/raise_test.rb`: percentage rounding, short stacks,
+  numeric all-in, budget and previous contributions.
 - `test/games/cash_auction/opening_bid_native_test.rb`: the native bid editor
   in all five interface languages, inclusive limits, short all-in refusal,
-  correction from an empty field, retained focus and a one-point raise.
+  selected suggestions, draft protection, retained focus and percentage raises.
 - `test/games/cash_auction/revised_rounds_test.rb`: v2 consecutive non-bidding
   penalties, strict all-in, eight answered questions, deferred chest results
   and an additional answered question after a tie.

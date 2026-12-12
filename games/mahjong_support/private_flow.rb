@@ -141,7 +141,7 @@ module GameRoomMahjong
       offers = if flow.phase == :kong_reactions
         window.offers.keys.to_h { |seat| [seat, winning_result(seat) ? [[:pass], [:win]] : [[:pass]]] }
       else
-        ClaimOffers.for_discard(flow, replacement_available: flow.replacement_available?,
+        ClaimOffers.for_discard(flow, variant: variant, replacement_available: flow.replacement_available?,
           sets_allowed: variant != 'riichi' || !flow.wall.empty?,
           win_checker: ->(seat, _hand, _tile) { !winning_result(seat).nil? }).offers
       end

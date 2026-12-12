@@ -41,12 +41,23 @@ rescue ArgumentError, EltenAPI::LiveSessions::NotOwner
 ensure
   $game_room_test_user = 'Moderator'
 end
-raw = transports['Bob'].start_game(table: table, game: game.id, players: players, options: table['game_options'], actor: 'Bob')
-# The low-level sender returns its submitted row; only authenticated stack
-# projection is authoritative, on the sender as well as on every recipient.
+begin
+  transports['Bob'].start_game(table: table, game: game.id, players: players, options: table['game_options'], actor: 'Bob')
+  raise 'guest bypassed the native owner check'
+rescue GameRoomLiveSessionStore::StartOwnerChanged
+end
+# Bypass only the local start guard in the in-memory broker. Every recipient,
+# including the sender, must still reject a foreign start in the stack.
+store = transports.fetch('Bob').instance_variable_get(:@live_store)
+foreign_id = session['__id'] == 1 ? 2 : 1
+original = store.send(:latest_game_start_record, table['__id']).packet.fetch('data')
+foreign = store.send(:append_record, table['__id'], 'game_started',
+  original.merge('session_id' => foreign_id), actor: 'Bob')
+assert(foreign && foreign.sender == 'Bob' && foreign.packet.dig('data', 'session_id') == foreign_id)
+broker.deliver
 repositories.each_value do |local|
-  assert(local.session_for_table(table)['__id'] == session['__id'], 'native replay accepted a foreign game-start author')
-  assert(local.session_by_id(raw['__id'], table: table).nil?, 'foreign game-start row became replayable')
+  assert(local.session_for_table(table, force: true)['__id'] == session['__id'], 'native replay accepted a foreign game-start author')
+  assert(local.session_by_id(foreign_id, table: table).nil?, 'foreign game-start row became replayable')
 end
 random = Object.new
 def random.roll(count:, sides:); Struct.new(:values).new(Array.new(count, 1)); end

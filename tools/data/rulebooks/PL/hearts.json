@@ -5,38 +5,66 @@
       "id": "play",
       "paragraphs": [
         {
-          "pl": "Wszyscy wybierają po trzy karty jednocześnie. Nie musisz czekać, aż inni skończą."
+          "pl": "W Kierkach wygrywa gracz z najmniejszą liczbą punktów karnych. Unikaj brania lew z kierami i damą pik. Każdy kier to 1 punkt karny, a dama pik aż 13. Pozostałe karty nie dają punktów."
         },
         {
-          "pl": "W Kierki grają cztery osoby, każda na własny wynik. Talia ma 52 karty, więc każdy dostaje trzynaście. Unikaj zabierania kierów i damy pik: każdy kier daje punkt karny, a dama pik trzynaście. Pozostałe karty nie dają punktów. Najsilniejszy jest as, potem król, dama i dalsze karty aż do dwójki. Nie ma atutu."
-        },
-        {
-          "pl": "Przed rozgrywką pierwszego rozdania przekaż trzy karty w lewo. W kolejnych rozdaniach przekazuj w prawo, naprzeciwko, a potem zachowaj całą rękę. Ten cykl czterech rozdań się powtarza. Naciśnij Enter na karcie, którą chcesz przekazać. Po potwierdzeniu znika ona z twojej ręki. Gdy wszyscy przekażą po trzy, następuje wymiana i usłyszysz otrzymane karty. Osoba z dwójką trefl wychodzi nią do pierwszej lewy."
-        },
-        {
-          "pl": "Zagrywajcie po jednej karcie, dokładając do koloru wyjścia, jeśli go macie. Gdy go nie masz, możesz zrzucić dowolną kartę. Wyjątkiem jest pierwsza lewa: nie wolno w niej zrzucić karty karnej, jeśli masz inną. Najwyższa karta koloru wyjścia bierze lewę, a jej zwycięzca zaczyna następną. W kierach wolno wyjść dopiero po zagraniu kiera do innego koloru, chyba że masz same kiery."
+          "pl": "W grze biorą udział cztery osoby. Każda gra na własny wynik i dostaje 13 kart z talii liczącej 52 karty. Najwyższy jest as, najniższa dwójka. Nie ma atutu."
         }
       ],
       "title": {
-        "pl": "Jak grać w Kierki"
+        "pl": "Cel gry"
+      }
+    },
+    {
+      "id": "passing",
+      "paragraphs": [
+        {
+          "pl": "W pierwszym rozdaniu przekaż trzy karty graczowi po lewej. W drugim przekaż je w prawo, w trzecim graczowi naprzeciwko, a w czwartym zachowaj wszystkie karty. Potem cykl się powtarza."
+        },
+        {
+          "pl": "Wszyscy wybierają karty jednocześnie. Wskaż kartę strzałkami i naciśnij Enter. Karta zniknie z ręki. Klawisz V przypomni ci kierunek wymiany i liczbę wybranych kart. Gdy każdy przekaże trzy, usłyszysz, jakie karty do ciebie trafiły."
+        }
+      ],
+      "title": {
+        "pl": "Przekazywanie kart"
+      }
+    },
+    {
+      "id": "tricks",
+      "paragraphs": [
+        {
+          "pl": "Pierwszą lewę zaczyna gracz z dwójką trefl. Musi zagrać właśnie tę kartę. Potem każdy po kolei zagrywa jedną kartę. Te cztery karty tworzą lewę. Żeby zagrać kartę, wskaż ją strzałkami i naciśnij Enter."
+        },
+        {
+          "pl": "Pierwsza karta wyznacza kolor wyjścia. Jeśli masz karty w tym kolorze, musisz zagrać jedną z nich. W przeciwnym razie możesz zagrać dowolną kartę. Wyjątkiem jest pierwsza lewa: możesz w niej zrzucić kiera lub damę pik tylko wtedy, gdy masz same karty karne."
+        },
+        {
+          "pl": "Lewę bierze gracz, który zagrał najwyższą kartę w kolorze wyjścia. Zaczyna też kolejną lewę. Możesz zacząć od kiera dopiero wtedy, gdy ktoś zrzucił kiera do innego koloru lub gdy masz w ręce same kiery."
+        }
+      ],
+      "title": {
+        "pl": "Jak rozegrać lewę"
       }
     },
     {
       "id": "scoring",
       "paragraphs": [
         {
-          "pl": "Po trzynastu lewach gra dopisuje punkty karne do wyników graczy. Jeśli jedna osoba zbierze wszystkie trzynaście kierów i damę pik, sama dostaje zero, a każdy przeciwnik po 26 punktów. Limit domyślnie wynosi 100 punktów; gospodarz może go zmienić w ustawieniach stołu przed rozpoczęciem gry. Gdy ktoś osiągnie ten limit, wygrywa osoba z najniższym wynikiem. Jeśli na najniższym wyniku jest remis, gracie kolejne rozdanie."
+          "pl": "Po 13 lewach do wyniku każdego gracza doliczane są punkty karne z jego lew. Jeśli jednak zbierzesz wszystkie kiery i damę pik, dostajesz 0 punktów, a każdy z przeciwników po 26."
+        },
+        {
+          "pl": "Gra kończy się, gdy ktoś osiągnie lub przekroczy limit punktów karnych. Domyślnie wynosi on 100, ale gospodarz może go zmienić przy tworzeniu stołu. Jeśli najniższy wynik ma kilka osób, gracie kolejne rozdanie, aż zwycięzca będzie tylko jeden."
         }
       ],
       "title": {
-        "pl": "Punktacja i zwycięstwo"
+        "pl": "Punktacja i koniec gry"
       }
     },
     {
       "id": "controls",
       "paragraphs": [
         {
-          "pl": "Ctrl+L: odczytaj karty z ostatniej lewy i kto ją wziął."
+          "pl": "Ctrl+L: sprawdź, jakie karty zagrano w ostatniej lewie i kto ją wziął."
         },
         {
           "pl": "Ctrl+P: przełącz między samymi nazwami kart a pełnymi komunikatami o zagraniach."

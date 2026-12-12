@@ -20,6 +20,15 @@ puts JSON.generate(ruby: RUBY_VERSION, platform: RUBY_PLATFORM, json: JSON::VERS
   parser: JSON.parser.name, json_source: $LOADED_FEATURES.find { |file| file.end_with?('/json/version.rb') })
 assert(defined?(GameRoomTournaments::StrictJson), 'Brak wspólnego ścisłego parsera')
 parser = GameRoomTournaments::StrictJson
+calls = 0
+probe = TracePoint.new(:call) { |event| calls += 1 if event.self.equal?(parser) && event.method_id == :verify! }
+row = { 'publication_key'=>'pair', '__id'=>1, '__insertion_user'=>'Test',
+  '__insertion_time'=>90, 'settings_json'=>'{}', 'schedule_json'=>'{"a":1,"a":2}' }
+projection = probe.enable do
+  GameRoomTournaments::Publication.project(rows: [row], registry: GameRoomGames::CATALOG, complete: true)
+end
+assert_equal(['invalid_json'], projection['diagnostics'].map { |item| item['code'] })
+assert_equal(1, calls, 'One parser capability check per publication, including both documents')
 assert_equal({ 'a' => [{ 'key' => 1 }, { 'key' => 2 }] }, parser.parse('{"a":[{"key":1},{"key":2}]}', max_nesting: 8))
 mutable = parser.parse('{"a":[{"key":1}]}', max_nesting: 8)
 mutable['a'].first['key'] = 2

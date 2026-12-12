@@ -6,7 +6,7 @@ module GameRoomCashAuction
       'rounds'=>8, 'count_interval'=>2, 'black_chest_chance'=>5}.freeze
     CHEST_REWARDS = [100, 2500, 10_000, -100, -500, -1000, 'bankrupt'].freeze
     BONUS_REWARDS = [100, 500, 1000, 2500, 5000, 7500, 10_000].freeze
-    CURRENT_VERSION = 7
+    CURRENT_VERSION = 9
     INACTIVITY_PENALTY_PERCENT = 5
     CHEST_MAGNITUDES = [5, 10, 15, 20, 25, 30, 35].freeze
     CHEST_WEIGHTS = [49, 36, 25, 16, 9, 4, 1].freeze
@@ -45,12 +45,37 @@ module GameRoomCashAuction
     def percentage_chests?(state); (3..CURRENT_VERSION).include?(state[:options]['auction_rules_version']); end
     def percentage_penalty?(options); (5..CURRENT_VERSION).include?(options['auction_rules_version']); end
     def ante_opening?(options); (6..CURRENT_VERSION).include?(options['auction_rules_version']); end
+    def proportional_raises?(state); (9..CURRENT_VERSION).include?(state[:options]['auction_rules_version']); end
     def opening_bid_minimum(state); state[:leader].nil? && ante_opening?(state[:options]) ? state[:options]['ante'] : 0; end
+    def maximum_bid(state, seat); state[:cash][seat] + state[:contributions][seat]; end
 
-    def can_bid?(state, seat)
-      return false unless state[:phase] == :auction && active?(state, seat) && !state[:passed][seat] && state[:cash][seat].positive?
-      maximum = state[:contributions][seat] + state[:cash][seat]
-      maximum >= opening_bid_minimum(state) && (!revised?(state) || maximum > state[:highest])
+    # Total offer, not the extra payment. A short stack can exceed an existing
+    # bid by going all-in, but can never open below the ante.
+    def minimum_bid(state, seat)
+      return unless state[:phase] == :auction && active?(state, seat) && !state[:passed][seat] && state[:cash][seat].positive?
+      maximum = maximum_bid(state, seat)
+      highest = state[:highest]
+      return if revised?(state) && maximum <= highest
+      if state[:leader].nil?
+        opening = [opening_bid_minimum(state), 1].max
+        return opening if maximum >= opening
+        return
+      end
+
+      step = proportional_raises?(state) ? [(highest + 9) / 10, (state[:options]['ante'] + 3) / 4].max : 1
+      [highest + step, maximum].min
+    end
+
+    def can_bid?(state, seat); !minimum_bid(state, seat).nil?; end
+
+    def valid_bid?(state, seat, amount, all_in:)
+      minimum = minimum_bid(state, seat)
+      return false unless minimum && amount.is_a?(Integer) && amount >= minimum
+      maximum = maximum_bid(state, seat)
+      return amount == maximum if all_in
+
+      # Old histories may contain a non-terminal 'bid' for the full balance.
+      amount > state[:highest] && (proportional_raises?(state) ? amount < maximum : amount <= maximum)
     end
 
     def has_auction_action?(state, seat)
@@ -95,13 +120,8 @@ module GameRoomCashAuction
     end
 
     def bid!(state, seat, amount, now:, revision:, all_in: false)
-      return false unless state[:phase] == :auction && active?(state, seat) && !state[:passed][seat]
       return false unless time?(now) && now < state[:auction_deadline] && revision.is_a?(Integer) && revision >= 0
-      maximum = state[:cash][seat] + state[:contributions][seat]
-      return false unless amount.is_a?(Integer) && amount <= maximum &&
-        (all_in ? amount == maximum && state[:cash][seat].positive? : amount > state[:highest])
-      return false if amount < opening_bid_minimum(state)
-      return false if revised?(state) && amount <= state[:highest]
+      return false unless valid_bid?(state, seat, amount, all_in: all_in)
       difference = amount - state[:contributions][seat]
       state[:cash][seat] -= difference
       state[:pot] += difference if question_pool_auction?(state)
@@ -230,6 +250,13 @@ module GameRoomCashAuction
       active = active_seats(state)
       highest = active.map { |seat| state[:cash][seat] }.max
       leaders = active.select { |seat| state[:cash][seat] == highest }
+      # Only a tie needs another ante. Use the final balances, including
+      # any chests. A sole winner does not have to fund another auction.
+      if leaders.length > 1 && state[:options]['auction_rules_version'].to_i >= 8
+        ante = state[:options]['ante']
+        active.each { |seat| state[:eliminated][seat] = true if state[:cash][seat] < ante }
+        leaders.clear if highest < ante
+      end
       if leaders.length > 1
         state[:phase], state[:winner], state[:draw] = :drawing, nil, false
         state[:question_target] = state[:completed_rounds] + 1 if revised?(state)

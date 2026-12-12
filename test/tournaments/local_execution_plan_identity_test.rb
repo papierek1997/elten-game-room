@@ -59,6 +59,8 @@ cases = {}
         assert_equal('first', link['record_intent_id'])
         reopened = f.backend
         assert_equal(first, reopened.readback(intent_id: 'next'))
+        assert_equal(first, reopened.current(intent_id: 'next'), 'The accepted alias has current source evidence')
+        invalid_code(:source_changed) { reopened.current(intent_id: 'first') }
         bytes = File.binread(identity_path(f))
         assert_equal(first, reopened.accept(preview: shown))
         assert_equal(bytes, File.binread(identity_path(f)), 'Retry nie zapisuje')

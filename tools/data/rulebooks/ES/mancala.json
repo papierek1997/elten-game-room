@@ -121,7 +121,7 @@
           "es": "Comienza igual que en Oware: elige un hoyo propio con las flechas y pulsa Enter. La siembra salta ambos depósitos y el hoyo del que se están repartiendo las piedras."
         },
         {
-          "es": "Si la última piedra cae en un hoyo que ya tenía piedras, se recoge todo su contenido y se sigue sembrando desde allí. Puede ser también un hoyo rival. La cadena solo acaba cuando la última piedra cae en un hoyo que estaba vacío."
+          "es": "Si la última piedra cae en un hoyo que ya tenía piedras, se recoge todo su contenido y se sigue sembrando desde allí. Puede ser también un hoyo rival. La siembra suele acabar en un hoyo vacío. Si las piedras fueran a circular sin fin, el turno pasa al rival tras sembrar 201 veces."
         },
         {
           "es": "Si ese hoyo vacío es tuyo y enfrente hay piedras rivales, capturas esas piedras y la última que acabas de colocar. Todas pasan a tu depósito. No capturas nada si el hoyo de enfrente está vacío o si acabas en la fila rival."

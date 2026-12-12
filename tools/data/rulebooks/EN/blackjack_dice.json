@@ -31,7 +31,7 @@
           "en": "The best total up to 21 wins the pot, with ties sharing it. Extra indivisible chips go to tied players in round order. You can win at most your own stake from each other player. Any amount no one matched is returned, and bets in a pot with no eligible total up to 21 are also returned."
         },
         {
-          "en": "A player with no chips after settlement is out. The match ends at the round limit or when fewer than two players have chips. Highest balance wins; equal highest balances draw."
+          "en": "A player with no chips after settlement is out. The match ends at the round limit or when fewer than two players have chips. The player with the most chips wins. Players tied for first share the win. If everyone ties, the game ends in a draw."
         }
       ]
     },

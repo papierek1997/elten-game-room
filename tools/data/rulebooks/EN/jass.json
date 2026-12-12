@@ -8,7 +8,7 @@
           "en": "Four players form two partnerships, with partners sitting across the table. Each receives nine cards from a 36-card deck, six through ace in each suit. The player after the dealer chooses trumps or lets their partner choose. That partner must decide. The opening lead stays with the player after the dealer. After each deal, the next player deals."
         },
         {
-          "en": "The first card sets the suit led. On a trump lead, follow with a trump if possible. On another suit, follow suit or play a trump; without that suit you may discard. You may play a lower trump than one already down only if no other legal card remains. The highest trump wins, or the highest card of the suit led if there are no trumps. The trick winner leads next."
+          "en": "The first card sets the suit led. If a trump is led, play any trump you have. You do not have to beat it. On another suit, follow suit or play a trump; without that suit you may discard. If a non-trump suit is led, you may play a lower trump than one already played only if no other legal card remains. The highest trump wins, or the highest card of the suit led if there are no trumps. The trick winner leads next."
         }
       ],
       "title": {
@@ -44,7 +44,7 @@
       "id": "controls",
       "paragraphs": [
         {
-          "en": "Ctrl+L: read the cards from the last trick and who took it."
+          "en": "Ctrl+L: hear which cards were played in the last trick and who won it."
         },
         {
           "en": "Ctrl+P: switch between card names alone and full play announcements."

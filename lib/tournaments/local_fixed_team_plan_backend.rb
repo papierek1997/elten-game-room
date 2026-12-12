@@ -138,7 +138,14 @@ module GameRoomTournaments
           raise Invalid, :intent_conflict unless existing['digest'] == shown['digest']
           next
         end
-        prior = document['records'].find { |record| assignment_key(record['preview']).eql?(assignment_key(shown)) }
+        key = assignment_key(shown)
+        prior = document['records'].find { |record| assignment_key(record['preview']).eql?(key) }
+        # A previous acceptance may predate pair registration for this
+        # tournament. Never create a second record with its stored identity.
+        unless prior
+          stored_key = assignment_key(shown, stored: true)
+          prior = document['records'].find { |record| assignment_key(record['preview'], stored: true).eql?(stored_key) }
+        end
         if prior
           raise Invalid, :source_conflict unless same_assignment?(prior['preview'], shown)
         else
@@ -161,32 +168,9 @@ module GameRoomTournaments
       record
     end
 
-    def readback(intent_id:)
-      id = Data.text!(intent_id, bytes: 256).dup.freeze
-      plan_storage_for_id(id).access(validate: method(:validate_document!)) do |document|
-        link = document && document['intents'].find { |item| item['intent_id'] == id }
-        record = link && document['records'].find { |item| item['preview']['intent_id'] == link['record_intent_id'] }
-        record && detached(record)
-      end
-    end
-
     # Katalog zwraca pierwotne rekordy po walidacji całego dokumentu; alias
     # nie tworzy drugiego planu. Odczyt nie sprawdza prawa do nowej mutacji.
     class CatalogReadError < StandardError; end
-
-    def accepted_records(catalog: false)
-      @storage.access(validate: method(:validate_document!), read_failure: catalog ? CatalogReadError : nil) do |document|
-        detached(document ? document.fetch('records') : [])
-      end
-    end
-
-    def current(intent_id:)
-      id = Data.text!(intent_id, bytes: 256).dup.freeze
-      authority!
-      record = readback(intent_id: id)
-      require_source!(record['preview']) if record
-      record
-    end
 
     private
 
@@ -271,12 +255,17 @@ module GameRoomTournaments
       game && game.tournament_fixed_team_actions? ? GameResult::CURRENT_RESULT_POLICY : nil
     end
 
-    def members_for(source)
+    def publication_id(source)
       reference = source['candidate']['publication_ref']
       row = source['projection']['announcements'].find do |item|
         item['__insertion_user'].downcase == reference['author'] && item['publication_key'] == reference['publication_key']
       end
-      source['projection']['members'].select { |member| member['tournament_id'] == row.fetch('__id') }
+      row.fetch('__id')
+    end
+
+    def members_for(source)
+      id = publication_id(source)
+      source['projection']['members'].select { |member| member['tournament_id'] == id }
         .sort_by { |member| member['account'] }.map { |member| member.slice('account', 'username') }
     end
 
@@ -304,11 +293,14 @@ module GameRoomTournaments
     end
 
     # Wyłączność turnieju nie zawiera membership/base/template ani obserwacji.
-    def assignment_key(shown)
+    def assignment_key(shown, stored: false)
       candidate = shown['source']['candidate']
       key = [execution_content(shown)['scope'], candidate['backend_identity'], candidate['publication_ref']]
       pairs = shown['source']['projection']['pairs'] || []
-      key << candidate['roster_generation'] unless pairs.empty?
+      unless pairs.empty?
+        id = publication_id(shown['source'])
+        key << candidate['roster_generation'] if stored || pairs.any? { |pair| pair['tournament_id'] == id }
+      end
       key
     end
 
@@ -333,27 +325,11 @@ module GameRoomTournaments
         'source_digest' => anchor['source_digest'], 'approval' => {'status' => 'confirmed', 'policy_ref' => APPROVAL_POLICY}, 'matches' => matches}
       evidence = {'version' => 2, 'status' => 'confirmed', 'scope' => scope, 'source' => source, 'seal' => seal, 'plan' => plan,
         'plan_digest' => A.digest({'scope' => scope, 'plan' => plan})}
-      A.validate(evidence, anchor, registry: @registry)
-      request_digests, native_payload_digests = requests(evidence, anchor)
+      request_digests, native_payload_digests = FixedTeamNativePayload.plan_digests(evidence, anchor, registry: @registry)
       # Cały rekord musi spełniać kontrakt readback przed dodaniem do magazynu.
       detached({'preview' => shown, 'evidence' => evidence, 'expected_source' => anchor,
         'approval' => {'actor' => shown['actor'], 'intent_id' => shown['intent_id'], 'shown_digest' => shown['digest'], 'policy_ref' => APPROVAL_POLICY},
         'request_digests' => request_digests, 'native_payload_digests' => native_payload_digests})
-    end
-
-    def requests(evidence, anchor)
-      request_digests = {}
-      native_digests = evidence['plan']['matches'].to_h do |match|
-        windows = request_digests[match['match_id']] = {}
-        [match['match_id'], match['windows'].to_h do |window|
-          payload = FixedTeamNativePayload.from_execution_plan(evidence: evidence, expected_source: anchor,
-            match_id: match['match_id'], leg: match['leg'], window_id: window['id'], registry: @registry)
-          # Fabryka natywna już utworzyła i sprawdziła ten sam pełny request.
-          windows[window['id']] = payload.to_h.fetch('request_digest')
-          [window['id'], payload.digest]
-        end]
-      end
-      [request_digests, native_digests]
     end
 
     def validate_preview!(shown)
@@ -406,7 +382,9 @@ module GameRoomTournaments
       raise Invalid, :sandbox_limit if records.size > limit || intents.size > 4096
       records.each { |record| validate_record!(record) }
       ids = records.map { |record| record['preview']['intent_id'] }
-      keys = records.map { |record| assignment_key(record['preview']) }
+      # Records written with a global pair list retain their original
+      # identities. Only the current tournament can split a new assignment.
+      keys = records.map { |record| assignment_key(record['preview'], stored: true) }
       raise Invalid, :sandbox_corrupt unless ids.uniq == ids && keys.uniq == keys
       seen = []
       intents.each do |link|

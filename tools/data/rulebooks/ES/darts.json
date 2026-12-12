@@ -13,7 +13,7 @@
       "title": {"es": "Lanzar un dardo"},
       "paragraphs": [
         {"es": "Pulsa Espacio para empezar a apuntar. La mira aparece en una posición aleatoria alejada del centro y comienza a desviarse de inmediato. Durante el primer segundo puedes corregirla, pero todavía no puedes lanzar. Una señal breve indica cuándo queda habilitado el lanzamiento."},
-        {"es": "Corrige la mira con las flechas y vuelve a pulsar Espacio después de la señal. Tras el sonido de soltar el dardo oirás el impacto en la diana y otra señal cuya altura representa los puntos obtenidos. El siguiente dardo espera a que vuelvas a pulsar Espacio, por lo que no empieza a apuntar mientras se anuncia el resultado anterior."}
+        {"es": "Corrige la mira con las flechas y vuelve a pulsar Espacio después de la señal. Tras el sonido de soltar el dardo oirás el impacto en la diana y otra señal cuya altura representa los puntos obtenidos. Pulsa Espacio para apuntar con el siguiente dardo. Si quieres oír el resultado completo, espera a que termine el anuncio."}
       ]
     },
     {

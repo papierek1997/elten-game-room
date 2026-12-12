@@ -29,4 +29,16 @@ NativeOptionTest.assert(game.game_start_options(old, players:%w[A B], fixed:true
 ante = game.normalize_options('variant'=>'draw','draw_uses_blinds'=>false,'small_blind'=>0,'big_blind'=>10)
 NativeOptionTest.assert(game.new_game_options(ante)['big_blind'] == 10, 'Unused small blind changed the ante game minimum raise')
 NativeOptionTest.assert(game.option_editor_changes(ante,ante).empty?, 'Hidden ante-game fields were changed by the editor')
+driver = NativeOptionTest::Driver.new(game, initial_options: options)
+driver.focus('variant')
+driver.press([40])
+driver.focus(driver.form.accept_button)
+driver.press([13])
+draw = driver.finished
+NativeOptionTest.assert(draw['variant'] == 'draw' && !draw['draw_uses_blinds'], 'Failed to select ante')
+prepared = game.new_game_options(draw)
+NativeOptionTest.assert(prepared['big_blind'] == 10, 'Hidden large blind leaked into the stake for a new ante game')
+state = game.send(:initial_state, %w[A B], prepared)
+state[:hand_number] = 6
+NativeOptionTest.assert(game.send(:current_big_blind, state) == 10, 'The hidden blind schedule raised the stake in an ante game')
 puts 'PASS native Poker options: one visible blind, direct Enter/Save, edits, cancel, new game and immutable fixed settings'

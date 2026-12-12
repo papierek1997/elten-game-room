@@ -1,4 +1,4 @@
-require_relative "../support/realtime_channel"
+require_relative "../support/realtime_event_channel"
 require_relative "../../lib/realtime/operation"
 
 now = 0.0
@@ -96,6 +96,35 @@ assert(guest.connected? && !endpoint.closed?, 'hung obsolete leave closed the ne
 work.finish
 guest.tick
 assert(guest.instance_variable_get(:@session).equal?(replacement), 'late departure reverted the new session')
+guest.close
+
+# A new invitation may replace the session directly, without reconnecting
+# the endpoint. A send still waiting in the old lane cannot own the new lane.
+now = 0.0
+workers = []
+work, program = ChannelWork.new, ChannelProgram.new('Bob')
+guest = GameRoomRealtime::EventChannel.new(program: program, match: 'match', owner: 'Alice', viewer: 'Bob',
+  clock: -> { now }, members: -> { %w[Alice Bob] }, work: work, event_work_factory: factory)
+guest.enable_events
+guest.tick; work.finish; guest.tick
+endpoint = program.endpoints.first
+sessions = %w[original successor].map { |id| ChannelSession.new(id, 'Bob', %w[Alice Bob]) }
+sessions.each_with_index do |session, i|
+  now = i * 2.5
+  endpoint.enqueue(ChannelInvitation.new(session, metadata: guest.__send__(:metadata)))
+  guest.tick; work.finish; guest.tick
+  assert(guest.instance_variable_get(:@session).equal?(session), 'Invitation did not replace the connection')
+  assert(guest.send_event("event#{i}"), 'Could not queue an event')
+end
+assert(workers.size == 2 && workers.last.operation, 'Old send blocked a new session')
+workers.last.finish
+now = 8.1
+guest.tick
+assert(guest.connected? && !endpoint.closed?, 'Timeout of the old send disconnected the replacement')
+workers.first.finish
+guest.tick
+assert(!sessions.first.reliable_sent, 'Obsolete send ran after session change')
+assert_equal([['event1', ['Alice']]], sessions.last.reliable_sent)
 guest.close
 
 puts 'PASS realtime recovery: bounded workers, ignored late results, setup deadline, fast bounded invite retry'

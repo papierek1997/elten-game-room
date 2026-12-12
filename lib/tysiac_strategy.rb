@@ -674,7 +674,7 @@ module TysiacPlanning
 
     def next_available_blocker(threatened)
       @players.find do |player|
-        !same_player?(player, @actor) && !same_player?(player, threatened) &&
+        !same_player?(player, @actor) && !allied?(player, threatened) &&
           @state[:passed].fetch(player, false) != true
       end
     end

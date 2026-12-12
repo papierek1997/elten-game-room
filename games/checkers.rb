@@ -241,32 +241,22 @@ module GameRoomGames
         }
       end
 
-      captures = raw_captures(state, marker)
-      if !captures.empty? && rule?(state[:rules], MANDATORY_CAPTURE)
-        candidates = captures
-        if rule?(state[:rules], MAXIMUM_CAPTURE)
-          maximum = filter_maximum_captures(state, candidates)
-          if candidates.any? { |move| move.from == position } && maximum.none? { |move| move.from == position }
-            return _("The longest capture is mandatory. This piece cannot begin the required sequence. Choose: %{fields}.") % {
-              fields: checkers_origin_fields(maximum, labeler)
-            }
+      if rule?(state[:rules], MANDATORY_CAPTURE)
+        # Suggestions must respect the same final filters as the board.
+        candidates = available_board_moves(replay, actor)
+        if candidates.first&.metadata&.key?("capture") && candidates.none? { |move| move.from == position }
+          fields = checkers_origin_fields(candidates, labeler)
+          captures = raw_captures(state, marker, only: position)
+          if rule?(state[:rules], MAXIMUM_CAPTURE) && !captures.empty?
+            first = candidates.first
+            if rule?(state[:rules], KING_PRIORITY) && !king?(piece.value) &&
+                king?(state[:board][first.from[1]][first.from[0]]) &&
+                filter_maximum_captures(state, captures + [first]).any? { |move| move.from == position }
+              return _("A king has priority for an equally long capture. Choose a king on %{fields}.") % { fields: fields }
+            end
+            return _("The longest capture is mandatory. This piece cannot begin the required sequence. Choose: %{fields}.") % { fields: fields }
           end
-          candidates = maximum
-        end
-        if rule?(state[:rules], KING_PRIORITY) &&
-            candidates.any? { |move| king?(state[:board][move.from[1]][move.from[0]]) }
-          kings = candidates.select { |move| king?(state[:board][move.from[1]][move.from[0]]) }
-          if !king?(piece.value)
-            return _("A king has priority for an equally long capture. Choose a king on %{fields}.") % {
-              fields: checkers_origin_fields(kings, labeler)
-            }
-          end
-          candidates = kings
-        end
-        if candidates.none? { |move| move.from == position }
-          return _("Capturing is mandatory. Choose a piece on %{fields}.") % {
-            fields: checkers_origin_fields(candidates, labeler)
-          }
+          return _("Capturing is mandatory. Choose a piece on %{fields}.") % { fields: fields }
         end
       end
 

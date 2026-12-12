@@ -20,6 +20,8 @@ class Form
 end
 
 program = Object.new
+Form.presence_driver = ->(*) { raise "Room activity opened under a stale login" }
+GameRoomPresenceScreen.new(program: program, valid: -> { false }, reader: ->(*) { raise "Stale activity read" }).run
 reads = 0
 data = { "public_rooms" => 3, "private_rooms" => 2, "people" => 12,
   "nickname" => "DO_NOT_DISCLOSE_PERSON", "private_room_name" => "DO_NOT_DISCLOSE_ROOM" }

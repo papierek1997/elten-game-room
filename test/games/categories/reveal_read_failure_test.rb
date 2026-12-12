@@ -1,4 +1,5 @@
 require_relative '../../support/session_runner'
+require_relative '../../../lib/game_screen'
 require_relative '../../support/hidden_submission_files'
 
 class CategoriesLockedAnswerStorage < HiddenSubmissionFiles::Storage
@@ -117,6 +118,38 @@ end
     ensure
       fixture.close
     end
+  end
+end
+
+Dir.mktmpdir('categories-read-transfer-') do |dir|
+  fixture = CategoriesReadFailureFixture.new(dir)
+  begin
+    h = fixture.h
+    fixture.tick('Bob')
+    h.as('Alice') { h.transports['Alice'].transfer_room_owner(h.table, 'Carol') }
+    fixture.tick('Carol', count: 2)
+    screen = GameScreen.allocate
+    screen.instance_variable_set(:@game, fixture.game)
+    screen.instance_variable_set(:@table_owner, 'Carol')
+    h.as('Carol') do
+      %w[start_review cancel_round].each do |command|
+        replay = h.replay('Carol')
+        session = h.repositories.fetch('Carol').snapshot_for(h.session).session
+        spec = fixture.game.surface_spec(replay, 'Carol')
+        assert(spec.parts.any? { |part| part.surface.respond_to?(:commands) && part.surface.commands.any? { |c| c.id == command } },
+          "Successor cannot see #{command}")
+        selection = GameSurfaces::Action.new(kind: 'command', name: command, payload: {})
+        actor = screen.send(:selected_action_actor, selection, replay)
+        assert(actor == 'Alice', 'The successor did not use the authenticated initial seat')
+        result = fixture.runner('Carol').submit(session: session, replay: replay, selection: selection,
+          actor: actor, controller: actor != 'Carol')
+        expected = command == 'start_review' ? :review : :round_complete
+        assert(result.first == :ok && h.replay('Carol').state[:phase] == expected, "Failed to commit #{command}")
+      end
+    end
+    h.assert_converged('Successor can review and cancel with a missing answer')
+  ensure
+    fixture.close
   end
 end
 

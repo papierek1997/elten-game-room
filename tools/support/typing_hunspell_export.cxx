@@ -1,6 +1,7 @@
 // Build-time exporter for the pinned Hunspell sources; never loaded by the game.
-// The build adds only a friend declaration to AffixMgr, so affix application,
-// Unicode conditions, flags and final spelling validation remain Hunspell's.
+// In a temporary copy, the build adds a friend declaration to AffixMgr and
+// generates hunvisapi.h for static linking. Hunspell still applies affixes,
+// checks Unicode conditions and flags, and validates the final spelling.
 #include <fstream>
 #include <iostream>
 #include <memory>

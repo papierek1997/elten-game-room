@@ -267,7 +267,7 @@
           "cs": "V nastavení stolu lze povolit vlastní balíček a zadat počty jednotlivých druhů karet. Jízda proti směru, okamžité opravy a ochranné karty mají vlastní přepínače: samotný počet je do hry nezařadí."
         },
         {
-          "cs": "Balíček musí stačit na šest karet pro každého i na další hru. Kromě vzdáleností nezapomeň na karty pro rozjezd a odstraňování překážek. Počet karet Proti směru a Konec jízdy proti směru lze upravit i bez vlastního složení celého balíčku."
+          "cs": "Balíček musí stačit na šest karet pro každého i na další hru. Kromě vzdáleností nezapomeň na karty pro rozjezd a odstraňování překážek. Po zapnutí jízdy proti směru se přidají čtyři karty Proti směru a šest karet Konec jízdy proti směru. Počty lze změnit jen ve vlastním balíčku."
         }
       ]
     },

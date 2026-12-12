@@ -342,23 +342,22 @@ module GameRoomTournaments
       raise Invalid, :incomplete_game_options unless settings['game_options'].eql?(options)
     end
 
-    def self.parse_document(value)
-      unless Data.text?(value) && value.bytesize <= MAX_JSON_BYTES
+    def self.parse_documents(content)
+      values = content.values_at('settings_json', 'schedule_json')
+      unless values.all? { |value| Data.text?(value) && value.bytesize <= MAX_JSON_BYTES }
         raise Invalid, :invalid_json
       end
-      parsed = StrictJson.parse(value, max_nesting: 8)
-      Data.copy(parsed)
+      StrictJson.parse_many(values, max_nesting: 8).map { |document| Data.copy(document) }
     rescue StrictJson::IncompatibleRuntime
       raise Invalid, :incompatible_runtime
     rescue JSON::ParserError, EncodingError
       raise Invalid, :invalid_json
     end
-    private_class_method :parse_document
+    private_class_method :parse_documents
 
     def self.decode(row, registry)
       content = COLUMNS.to_h { |column| [column, row[column]] }
-      settings = parse_document(content['settings_json'])
-      schedule = parse_document(content['schedule_json'])
+      settings, schedule = parse_documents(content)
       original_settings = Data.copy(settings)
       validate_content(content, settings, schedule, registry, recorded: true)
       raise Invalid, :incomplete_game_options unless settings == original_settings

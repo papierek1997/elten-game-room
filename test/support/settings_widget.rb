@@ -36,6 +36,7 @@ class Program
 end
 
 module Session
+  self.token = "settings-visit"
   def self.name; "Alice"; end
 end
 

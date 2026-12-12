@@ -155,7 +155,7 @@ routes.each do |entry, args, expected|
     bridge.main
     reopened = $scene
     assert(reopened.class == (outcome == true ? UpdatedProgram : UpdateProgram), 'Reopened stale/wrong class')
-    assert(reopened.instance_variable_get(:@game_room_initial_requests) == [[:notification_action, [:open_invitation, 7]]],
+    assert(reopened.instance_variable_get(:@game_room_initial_requests) == [[:notification_action, [:open_invitation, 7], GameRoomLogin.session_key]],
       'Entry received during downloading was lost or duplicated')
     reopened.program_main
     assert(reopened.calls == [expected], "Lost route #{entry}")
@@ -164,6 +164,39 @@ routes.each do |entry, args, expected|
     assert(GameRoomSingleInstance.instance_variable_get(:@active).nil?, 'Reopen leaked lease')
     assert($update_alerts.size == (outcome == true ? 0 : 1), 'Failure feedback')
   end
+end
+
+module Session
+  class << self; attr_accessor :name, :token; end
+end
+reset_update
+Session.name, Session.token = 'Alice', 'old'
+previous = UpdateProgram.new
+previous.notification_action(:open_invitation, 8)
+previous.finalize(nil, reason: :notification)
+Scene_Programs.install = lambda do |_remote|
+  Session.token = 'new'
+  UpdateProgram.new.notification_action(:open_invitation, 9)
+  Programs.list = [UpdatedProgram]
+  true
+end
+$scene.main
+replacement = $scene
+replacement.program_main
+assert(replacement.calls == [[:notification, :open_invitation, 9]],
+  'Update must discard only the old login, not a notification queued by the new one')
+assert(GameRoomSingleInstance.active_program.nil?, 'A stale entry retained ownership after update')
+
+# The installation starts in the currently released version, which hands the
+# new runtime a pair. Reopen normally but do not assume who triggered it.
+[[:program_main, []], [:notification_action, [:open_invitation, 1]]].each do |old_entry|
+  scene = UpdatedProgram.new
+  scene.instance_variable_set(:@game_room_update_checked, true)
+  scene.instance_variable_set(:@game_room_initial_entry, old_entry)
+  scene.instance_variable_set(:@game_room_initial_requests, [[:notification_action, [:open_invitation, 2]]])
+  scene.during_run = -> { scene.dispatch_game_room_entry }
+  scene.program_main
+  assert(scene.calls == [[:program_main]], 'Already released updater lost the lobby or ran an unowned action')
 end
 
 # The fresh scene requested by a widget reaches the same guard, not an inline

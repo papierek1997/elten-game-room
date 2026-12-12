@@ -31,7 +31,7 @@
           "cs": "Bank získá nejvyšší součet do 21. Při shodě se bank dělí a zbylé žetony se přidělí podle pořadí v kole. Od jednoho hráče nelze vyhrát víc, než kolik jsi vsadil sám. Nedorovnané části sázek se vracejí, stejně jako bank, na který nikdo nemá platný výsledek."
         },
         {
-          "cs": "Po vyhodnocení hráč bez žetonů vypadává. Hra končí po stanoveném počtu kol nebo když už nemají žetony alespoň dva hráči. Vyhrává nejvyšší zůstatek, při shodě je remíza."
+          "cs": "Po vyhodnocení hráč bez žetonů vypadává. Hra končí po stanoveném počtu kol nebo když už nemají žetony alespoň dva hráči. Vyhrává hráč s nejvíce žetony. Hráči se stejným nejlepším výsledkem vyhrávají společně. Remíza nastane, jen když mají všichni stejný výsledek."
         }
       ]
     },

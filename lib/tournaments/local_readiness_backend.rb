@@ -190,8 +190,7 @@ module GameRoomTournaments
       unless %w[round_robin groups_knockout knockout].include?(data['format']) && %w[all_combinations balanced_cycle].include?(data['pairing']) &&
           [true, false].include?(data['rematch']) && C::Data.integer?(data['players_per_match'],2) && data['players_per_match'] <= 8 &&
           data['game_options'].is_a?(Hash) && data['windows'].is_a?(Array) &&
-          %w[registration_opens_at registration_closes_at observed_at].all? { |key| C::Data.integer?(data[key]) } &&
-          data['observed_at'] >= data['registration_closes_at'] && data['registration_closes_at'] > data['registration_opens_at']
+          %w[registration_opens_at registration_closes_at observed_at].all? { |key| C::Data.integer?(data[key]) }
         raise C::Blocked, :sandbox_corrupt
       end
       unless data.is_a?(Hash) && data['backend_identity'].is_a?(String) && data['backend_identity'].start_with?('local_test:') &&
@@ -234,12 +233,17 @@ module GameRoomTournaments
       # Keep the complete current candidate, including optional schedule and
       # series settings. These are source identity, not permission to start:
       # this diagnostic port still leaves its gate closed and roles unassigned.
+      opening, closing = data.values_at('registration_opens_at', 'registration_closes_at')
       if data.key?('starts_at')
         start = data['starts_at']
-        unless C::Data.integer?(start) && (start.zero? || start >= data['registration_closes_at'])
+        unless C::Data.integer?(start) && (start.zero? || start >= closing)
           raise C::Blocked, :sandbox_corrupt
         end
+        # A manual close is still bounded by a scheduled start. Preserve the
+        # unmodified candidate (including zero) for identity and readback.
+        closing = start if closing.zero?
       end
+      raise C::Blocked, :sandbox_corrupt unless closing > opening && data['observed_at'] >= closing
       if data.key?('daily_hours')
         raise C::Blocked, :sandbox_corrupt unless data.key?('starts_at') && data['windows'].empty?
         TournamentTiming.validate_daily_hours!(data['daily_hours'])

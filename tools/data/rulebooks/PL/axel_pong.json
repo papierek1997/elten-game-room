@@ -66,7 +66,7 @@
           "pl": "Wygrywasz, gdy masz co najmniej 11 punktów i przewagę dwóch nad przeciwnikiem. Przy 11:10 mecz trwa dalej; wynik 12:10 już go kończy. S pozwala sprawdzić bieżącą punktację."
         },
         {
-          "pl": "Jeżeli w meczu bez botów przeciwnik zwleka z serwisem, możesz nacisnąć Ctrl+W. Dostaje dziesięć sekund na rozpoczęcie wymiany. Jeśli tego nie zrobi, zdobędziesz punkt. Kolejne ponaglenie jest dostępne po piętnastu sekundach."
+          "pl": "Jeżeli w meczu bez botów przeciwnik zwleka z serwisem, możesz nacisnąć Ctrl+W. Dostaje dziesięć sekund na rozpoczęcie wymiany. Jeśli tego nie zrobi, zdobędziesz punkt. Między twoimi ponagleniami musi upłynąć piętnaście sekund. W deblu ten odstęp liczy się osobno dla każdego gracza."
         }
       ]
     },
@@ -98,7 +98,7 @@
           "pl": "Ta kolejność powtarza się do zdobycia punktu. Nie możesz odbić piłki za partnera, nawet jeśli jesteś bliżej niej."
         },
         {
-          "pl": "Serwująca drużyna jest losowana na początku meczu. Co dwa punkty zmieniają się serwujący i odbierający. Gra zapowiada, kto serwuje do kogo; możesz to również sprawdzić klawiszem T. S odczytuje składy drużyn i wynik."
+          "pl": "Serwująca drużyna jest losowana na początku meczu. Co dwa punkty zmieniają się serwujący i odbierający. Gra zapowiada, kto serwuje do kogo; możesz to również sprawdzić klawiszem T. S odczytuje składy drużyn i wynik. Na początku meczu można od razu serwować. Po zdobyciu punktu przerwa 2,7 sekundy liczy się od chwili przewidzianej na odczyt wyniku. Zapowiedź serwującego i odbierającego nie wydłuża tej przerwy."
         },
         {
           "pl": "Ruch rakietki każdego z partnerów brzmi inaczej, dzięki czemu możesz ich odróżnić. Pierwsza osoba w każdej drużynie ma też niższy dźwięk serwisu i odbicia niż druga."

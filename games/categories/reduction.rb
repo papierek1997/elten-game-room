@@ -8,6 +8,17 @@ module GameRoomGames
       private
 
       def apply_replay_event(frame, input)
+        # A retry keeps its original sequence. It may arrive in the next
+        # attempt of the same round or after a judge's list was rebuilt.
+        # Replies to the SAME prompt may legitimately share a sequence.
+        if input.source.key?('__prompt_key')
+          return false unless input.source['__prompt_key'] == prompt_key(frame.state, input.action)
+        elsif (sequence = input.source["sequence"])
+          boundary = frame.state[:attempt_sequence]
+          return false if boundary && sequence <= boundary
+          review = frame.state[:review_sequence]
+          return false if review && sequence <= review && input.action.start_with?("review_", "round_score", "round_finished")
+        end
         case input.action
         when "category_round" then reduce_category_round(frame, input)
         when "answer_commit" then reduce_answer_commit(frame, input)
@@ -50,6 +61,8 @@ module GameRoomGames
             parsed[:judge_index] == expected_judge && valid_round_letters?(parsed, options, state[:used_letters]) &&
             valid_round_categories?(parsed[:categories], options)
           state[:attempt] = parsed[:attempt]
+          state[:attempt_sequence] = input.source["sequence"] if parsed[:attempt] > 1 && input.source["sequence"]
+          state.delete(:review_sequence)
           state[:round] = parsed[:round]
           state[:judge] = options["judge_mode"] == JUDGE_MASTER ? state[:permanent_judge] : players[parsed[:judge_index]]
           state[:letter] = parsed[:letter]

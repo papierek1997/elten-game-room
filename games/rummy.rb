@@ -16,6 +16,8 @@ module GameRoomGames
   class Rummy < CardGame
     include SharedWins
     include FragmentedCardReplay
+    include RecordedRules
+    RECORDED_RULES = %w[last_discard_stalemate].freeze
     def round_pause_seconds(_replay); GameRoomRoundPause::SECONDS; end
     def standard_round_end_sound?; false; end
     def tournament_small_point_policy(options:)
@@ -167,7 +169,7 @@ module GameRoomGames
     def participant_scores(replay); replay.state[:scores].dup; end
 
     def participant_status(replay, participant, connected: true)
-      return _("eliminated") if replay.state[:eliminated].keys.any? { |p| same_user?(p, participant) }
+      return super { _("eliminated") } if replay.state[:eliminated].keys.any? { |p| same_user?(p, participant) }
       super
     end
 
@@ -197,7 +199,9 @@ module GameRoomGames
     end
 
     def ready?(state)
-      state[:drawn] || !draw_possible?(state)
+      # Opening can unlock the last discard, but it does not restart the
+      # draw step of a turn that began with no legal source of cards.
+      state[:drawn] || state[:acted] || !draw_possible?(state)
     end
 
     def draw_possible?(state)
@@ -345,6 +349,7 @@ module GameRoomGames
       state[:borrowed_this_turn] = false
       state[:used_other_meld] = false
       state[:turn_initial_hand] = state[:hands][state[:current_player]].dup
+      state.delete(:lone_discard)
       duration = state[:options]["thinking_time"].to_i
       state[:turn_deadline] = duration > 0 ? time + duration : 0
     end
@@ -378,9 +383,13 @@ module GameRoomGames
         mode = state[:options]["discard_mode"]
         return :invalid unless state[:first_meld][player] && (mode == "multiple" || mode == "single" && depth == 1)
         return :invalid if depth > state[:discard].length
+        if state[:options]["last_discard_stalemate"] && state[:stock].empty? && state[:discard].one?
+          state[:lone_discard] = state[:discard].last
+        else
+          state[:blocked_turns] = 0
+        end
         depth.times { state[:hands][player] << state[:discard].pop }
         state[:drawn] = true
-        state[:blocked_turns] = 0
         text = n_("%{player} takes %{count} discard.", "%{player} takes %{count} discards.", depth) % { player: participant_name(player), count: depth }
       end
       add_history(history, id, player, :draw, text)
@@ -507,10 +516,14 @@ module GameRoomGames
         finish_round(state, player, id, history)
         return
       end
-      progress = turn_progress?(state)
+      # Taking and returning the only reachable card changes neither the
+      # hand nor the deck. It must not restart the two-lap deadlock clock.
+      returned = state[:lone_discard] && state[:discard].last == state[:lone_discard] &&
+        state[:turn_initial_hand] == state[:hands][player]
+      progress = !returned && turn_progress?(state)
       state[:blocked_turns] = progress ? 0 : state[:blocked_turns] + 1
       players = active_players(state)
-      if !draw_possible?(state) && state[:blocked_turns] >= 2 * players.length
+      if (returned || !draw_possible?(state)) && state[:blocked_turns] >= 2 * players.length
         finish_round(state, nil, id, history)
         return
       end

@@ -126,7 +126,7 @@
           "cs": "Když někdo uložením dosáhne alespoň 1000 bodů, dohraje se právě probíhající kolo tahů. Na řadu přijdou ještě hráči za ním až po poslední místo. Kdo už v tomto kole hrál, další tah nedostane."
         },
         {
-          "cs": "Dosáhne-li ve čtyřech cíle druhý hráč, hrají ještě třetí a čtvrtý. Pak vítězí nejvyšší uložený součet, ne nutně hráč, který dosáhl cíle první. Stejné nejvyšší skóre znamená remízu."
+          "cs": "Dosáhne-li ve čtyřech cíle druhý hráč, hrají ještě třetí a čtvrtý. Pak vítězí nejvyšší uložený součet, ne nutně hráč, který dosáhl cíle první. Hráči se stejným nejlepším výsledkem vyhrávají společně. Remíza nastane, jen když mají všichni stejný výsledek."
         }
       ]
     },

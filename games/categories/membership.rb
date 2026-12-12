@@ -26,8 +26,34 @@ module GameRoomGames
       includes_player?(replay.state[:departed_players], viewer)
     end
 
+    def current_room_players(replay, players)
+      state = replay.state
+      playing = players.reject { |player| eliminated_from_game?(replay, player) }
+      judge = state[:permanent_judge] if state[:options]['judge_mode'] == JUDGE_MASTER
+      playing << judge if judge && !includes_player?(playing, judge)
+      playing
+    end
+
+    def fixed_participant?(replay, participant)
+      return false unless replay && participant.is_a?(String)
+      eliminated_from_game?(replay, participant) || includes_player?(replay.state[:judge_successors], participant)
+    end
+
     def tournament_active_players(replay, options:)
       remaining_players(replay.state)
+    end
+
+    def master_transfer_error(replay, recipient:)
+      error = super
+      return error if error || !replay || replay.finished?
+
+      # A successor outside the original seats submits as the controller.
+      # Keeping them as judge without that authority would stall the review.
+      state = replay.state
+      judge = state[:permanent_judge] if state.dig(:options, 'judge_mode') == JUDGE_MASTER
+      if judge && !includes_player?(state[:players], judge) && !same_user?(judge, recipient)
+        _("Wait until the current game has finished before changing its controller.")
+      end
     end
 
     def tournament_forfeit_continuation(replay, losing_unit:, options:)
@@ -40,10 +66,22 @@ module GameRoomGames
     end
 
     def moderator_action?(selection)
-      selection['kind'] == 'review' || super
+      selection['kind'] == 'review' ||
+        (selection['kind'] == 'command' && %w[start_review cancel_round].include?(selection['action'])) || super
     end
 
     private
+
+    # The first seat is only the wire actor for host commands. A new host
+    # can be a spectator and must never need a contestant seat to moderate.
+    def initial_public_replay_state(players, session)
+      owner = session['__table_owner']
+      super.tap { |state| state[:room_owner] = owner if owner && !same_user?(owner, players.first) }
+    end
+
+    def room_owner?(state, viewer)
+      same_user?(state[:room_owner] || state[:players].first, viewer)
+    end
 
     def remaining_players(state)
       state[:players].reject { |player| includes_player?(state[:departed_players], player) }
@@ -124,7 +162,12 @@ module GameRoomGames
       state[:departed_players].concat(departed)
       state[:roster_revision] += 1
       state[:judge_queue] -= departed
-      state[:permanent_judge] = authority if permanent && judge_departed
+      if permanent && judge_departed
+        # A successor is authenticated by account, not by seat. Replaying a
+        # seat under that account would change which answers were eligible.
+        state[:permanent_judge] = authority
+        (state[:judge_successors] ||= []) << authority unless includes_player?(state[:judge_successors], authority)
+      end
       if state[:tie_break_players]
         eligible = remaining_contestants(state)
         state[:tie_break_players].select! { |player| includes_player?(eligible, player) }
@@ -141,7 +184,7 @@ module GameRoomGames
         %i[commitments reveals reveal_parts].each do |key|
           state[key].delete_if { |player, _| includes_player?(departed, player) }
         end
-        refresh_review_after_departure(state, old_groups) if old_groups
+        refresh_review_after_departure(state, old_groups, input.source["sequence"]) if old_groups
       end
       if state[:final_end_round] && state[:options]['judge_mode'] == JUDGE_ROTATING
         remaining = state[:tie_break_players].to_a.empty? ? state[:judge_queue].length :
@@ -173,8 +216,11 @@ module GameRoomGames
       true
     end
 
-    def refresh_review_after_departure(state, old_groups)
+    def refresh_review_after_departure(state, old_groups, sequence)
       groups = state[:review_index] = build_review_index(state)
+      # The compact finish packet assigns decisions by position. Keep grades
+      # for unchanged answers, but never apply the earlier positional list.
+      state[:review_sequence] = sequence if sequence && groups.values != old_groups.values
       state[:decisions] = state[:decisions].select do |id, decision|
         before, item = old_groups[id], groups[id]
         before && item && before[:players] == item[:players] && review_decision_allowed?(item, decision)

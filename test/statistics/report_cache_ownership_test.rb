@@ -18,12 +18,18 @@ store.write_batch(%w[quiz uno].each_with_index.flat_map do |game, index|
       'match' => format('00000000-0000-4000-8000-%012d', index)}
   end
 end)
+# A full-history read skips canonical lookups. Keep a day outside the
+# requested period, and exclude all write-side queries from the evidence.
+store.write_batch([{'kind' => 'started', 'game' => 'quiz', 'mode' => 'humans',
+  'day_key' => 20261110, 'match' => '00000000-0000-4000-8000-000000000099'}])
+table.queries.clear
 day = Date.new(2026, 11, 11)
 period = GameRoomStatistics::Period.new(key: 'today', label: 'Today', from_date: day, to_date: day)
 first = store.report(period)
 expected = Marshal.load(Marshal.dump(first))
 assert_equal(%w[quiz uno], first.fetch('games').map { |game| game.fetch('id') }.sort)
 canonical_reads = table.queries.count { |query| query[:group_by] }
+assert(canonical_reads.positive?, 'The first read did not populate the canonical cache')
 quiz = first.fetch('games').find { |game| game.fetch('id') == 'quiz' }
 quiz.fetch('id').replace('uno')
 quiz['completed'] = 999

@@ -213,6 +213,7 @@ module GameRoomGames
           boundary = input.event_id(batch.first)
           while transitions.first && transitions.first["id"] < boundary
             change = transitions.shift
+            last_time = [last_time, change['game_time'].to_i * 1000].max
             if Logic::Session.participants_changed(model, seats: change["seats"], now_ms: last_time)
               append_notices(history, model[:notices], change["id"], players)
               challenge_events = []
@@ -238,7 +239,7 @@ module GameRoomGames
             candidate[:fingerprint] = data["fingerprint"]
           end
           next unless Logic::Session.apply(candidate, data, seat: seat, moderator: moderator,
-            now_ms: now_ms, resources: resources)
+            now_ms: now_ms, resources: resources, replaying: true)
           previous_challenge = model.dig(:round, :challenge, :id)
           model = candidate
           challenge_events = [] unless previous_challenge == model.dig(:round, :challenge, :id)
@@ -264,6 +265,7 @@ module GameRoomGames
       # to the checkpoint to which the next accepted input will be appended.
       trailing = history.frozen? ? [] : history
       transitions.each do |change|
+        last_time = [last_time, change['game_time'].to_i * 1000].max
         if Logic::Session.participants_changed(model, seats: change["seats"], now_ms: last_time)
           append_notices(trailing, model[:notices], change["id"], players)
           challenge_events = []
@@ -386,11 +388,14 @@ module GameRoomGames
     end
 
     def duck_page_builder(replay, actor, context)
+      # All candidate page sizes in this preflight use one immutable snapshot.
+      sequence = nil
       lambda do |page|
         data = {"action" => "reveal", "challenge" => replay.state[:round][:challenge][:id], "page" => page,
           "revision" => replay.state[:revision], "session" => context.session_id.to_i,
           "at" => (context.now.to_f * 1000).round}
-        Logic::WireBudget.plan(id, data, replay: replay, actor: actor,
+        sequence ||= Logic::WireBudget.next_sequence(replay)
+        Logic::WireBudget.plan(id, data, replay: replay, actor: actor, sequence: sequence,
           limit: context.local_data.to_h["duck_stack_entry_bytes"])
       end
     end
@@ -399,9 +404,10 @@ module GameRoomGames
       # The time/revision/epoch can change after preparation, even if this is
       # the same local answer. Shrink only the next unsent page; accepted
       # offsets and the complete committed payload remain unchanged.
+      sequence = Logic::WireBudget.next_sequence(replay)
       loop do
         begin
-          return Logic::WireBudget.plan(id, data, replay: replay, actor: actor,
+          return Logic::WireBudget.plan(id, data, replay: replay, actor: actor, sequence: sequence,
             limit: context.local_data.to_h["duck_stack_entry_bytes"])
         rescue ArgumentError => error
           page = data["page"] if data["action"] == "reveal"

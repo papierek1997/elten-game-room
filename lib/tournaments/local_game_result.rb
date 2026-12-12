@@ -5,6 +5,7 @@ require_relative 'private_action_trace'
 module GameRoomTournaments
   class LocalGameResult < LocalFixedTeamResult
     def self.receipt_fields(receipt = nil); LocalGameMoves.receipt_fields(receipt); end
+    def self.action_fields(payload); LocalGameMoves.action_fields(payload); end
     def self.valid_command_count?(count); LocalGameMoves.valid_command_count?(count); end
     def self.listed_action_required?; false; end
     def initialize(private_choices: nil, realtime_input: nil, **options)
@@ -112,8 +113,13 @@ module GameRoomTournaments
       value = {'randomness' => context.random_source.rolls, 'action_time' => context.now}
       value['realtime_input'] = @realtime_input.to_h if @realtime_data
       if @private_input && @private_trace
+        # A draw can identify a secret (e.g. the index of a Krowa word).
+        # Bind it to the private input, never to the shared move history.
+        payload = {'selection' => @private_selection, 'calls' => @private_trace.calls}
+        payload['randomness'] = value['randomness'] unless value['randomness'].empty?
+        value['randomness'] = []
         @private_input = @private_choices.prepare(session_id: @private_choices.session_id,
-          round_id: @private_round, user: actor, payload: {'selection' => @private_selection, 'calls' => @private_trace.calls})
+          round_id: @private_round, user: actor, payload: payload)
       end
       value['selection_ref'] = @private_input.commitment if @private_input
       value

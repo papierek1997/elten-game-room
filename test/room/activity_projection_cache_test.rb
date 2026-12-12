@@ -15,10 +15,10 @@ reads, conversions = 0, 0
 projection = transport.method(:activity_records)
 edit = nil
 read_error = false
-transport.define_singleton_method(:activity_records) do |table|
+transport.define_singleton_method(:activity_records) do |table, **options|
   reads += 1
   raise IOError, 'fixture read failure' if read_error
-  rows = GameRoomSnapshot.copy(projection.call(table))
+  rows = GameRoomSnapshot.copy(projection.call(table, **options))
   edit&.call(rows)
   rows
 end

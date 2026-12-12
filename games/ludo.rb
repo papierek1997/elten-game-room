@@ -2,12 +2,15 @@ require_relative '../lib/board_preference_definition'
 require_relative "../lib/game_bots"
 require_relative "../lib/server_random"
 require_relative "base"
+require_relative "public_event_replay"
+require_relative "../lib/game_history_view_cache"
 
 require_relative "../lib/game_room_localization"
 
 module GameRoomGames
   using GameRoomLocalization::Translations
   class Ludo < Base
+    include PublicEventReplay
     def player_spatial_audio?; true; end
     GameRoomServerRandom.register('ludo', ['roll'])
     PAWNS_PER_PLAYER = 4
@@ -89,14 +92,18 @@ module GameRoomGames
       generated_rule_sections
     end
 
-    def replay(session, events, repository)
-      players = repository.players_for(session)
-      options = options_from_json(session["options"])
-      state = initial_state(players, options)
-      accepted = []
-      history = [starting_history(players)]
+    def incremental_replay(replay, session, events, repository)
+      return nil unless replay
 
-      events.each do |event|
+      state = replay.state.merge(pawns: replay.state[:pawns].map(&:dup))
+      accepted = replay.accepted_events.dup
+      history = replay.history.dup
+      reduce_public_events(state, events, repository, session, nil, history) { |row, _| accepted << row }
+      public_replay_result(state, accepted, history)
+    end
+
+    def reduce_public_events(state, events, repository, session, _seen, history)
+      events.each_with_index do |event, index|
         break if state[:winner] != nil
         actor = repository.actor_of(event, session)
         next if !same_user?(actor, state[:current_player])
@@ -111,14 +118,17 @@ module GameRoomGames
         else
           false
         end
-        accepted << event if applied
+        yield event, index if applied
       end
+    end
 
+    def public_replay_result(state, accepted, history)
       Replay.new(
-        board: board_snapshot(state), players: players, current_player: state[:current_player], winner: state[:winner],
+        board: board_snapshot(state), players: state[:players], current_player: state[:current_player], winner: state[:winner],
         draw: false, accepted_events: accepted, history: history, state: state
       )
     end
+    private :reduce_public_events, :public_replay_result
 
     def legal_actions(replay, actor, context: nil)
       return [] if replay.finished? || !same_user?(replay.current_player, actor)
@@ -160,7 +170,9 @@ module GameRoomGames
     def history_presentation_depends_on_surface_state?; true; end
 
     def history_entries_for_display(replay, _viewer, surface_state: {})
-      replay.history.map do |entry|
+      mode = surface_state.to_h.fetch("player_labels", board_presentation_preferences.to_h["player_labels"])
+      @ludo_history_views ||= GameRoomHistoryViewCache.new(slots: 2)
+      @ludo_history_views.project(replay.history, mode == "colours" ? 1 : 0) do |entry|
         data = entry.value
         next entry unless data.is_a?(Hash) && data.key?(:ludo_seat)
         copy = entry.dup
@@ -370,8 +382,8 @@ module GameRoomGames
 
     def spoken_event_rows(event, repository, replay)
       event_id = repository.event_id(event).to_i
-      replay.history.filter_map do |entry|
-        yield entry if entry.event_id.to_i == event_id && SPOKEN_KINDS.include?(entry.kind)
+      GameRoomSnapshot.history_for_event(replay.history, event_id).filter_map do |entry|
+        yield entry if SPOKEN_KINDS.include?(entry.kind)
       end
     end
 
@@ -603,10 +615,10 @@ module GameRoomGames
       true
     end
 
-    def apply_pawn_move!(state, event, actor, repository, history)
+    def apply_pawn_move!(state, event, actor, repository, history, value: event["value"])
       return false if state[:phase] != :moving
       player = player_index(state[:players], actor)
-      pawn = Integer(event["value"].to_s, 10)
+      pawn = Integer(value.to_s, 10)
       return false if !legal_pawn_indices(state, player).include?(pawn)
 
       apply_pawn_move_index!(state, actor, player, pawn, repository.event_id(event), history)
@@ -619,8 +631,7 @@ module GameRoomGames
       pawn_field = event["value"].to_s.split(";").find { |field| field.start_with?("pawn=") }
       return false if pawn_field == nil
 
-      legacy_event = event.merge("value" => pawn_field.split("=", 2)[1])
-      apply_pawn_move!(state, legacy_event, actor, repository, history)
+      apply_pawn_move!(state, event, actor, repository, history, value: pawn_field.split("=", 2)[1])
     end
 
     def apply_pawn_move_index!(state, actor, player, pawn, event_id, history)

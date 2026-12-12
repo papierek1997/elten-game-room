@@ -137,7 +137,7 @@ module GameRoomTournaments
         return {state: :blocked, reason: :phase_approval_required}.freeze unless approved
         fresh = phase_preview_in(document, seeds: approved['preview']['plan']['seeds'])
         raise Invalid, :phase_changed unless fresh.eql?(approved['preview'])
-        shown = @backend.knockout_execution_preview(parent_intent: selection[:record]['preview']['intent_id'])
+        shown = @backend.knockout_execution_preview(parent_intent: @intent_id)
         {state: :confirmed, preview: shown}.freeze
       end
     end
@@ -153,6 +153,7 @@ module GameRoomTournaments
         fresh = phase_preview_in(document, seeds: approved['preview']['plan']['seeds'])
         raise Invalid, :phase_changed unless fresh.eql?(approved['preview']) &&
           shown.dig('source', 'knockout_parent_intent') == selection[:record]['preview']['intent_id'] &&
+          shown.fetch('parent_acceptance', shown.dig('source', 'knockout_parent_intent')) == @intent_id &&
           shown.dig('source', 'knockout_approval').eql?(approved)
         accepted = @backend.accept(preview: shown)
         {state: :confirmed, record: accepted}.freeze
@@ -278,7 +279,13 @@ module GameRoomTournaments
 
     def knockout_store
       LocalKnockoutPlan.new(directory: @storage.directory, identity: @storage.identity, actor: @expected['account'],
-        guard: method(:guard!), parent_reader: ->(id, fresh) { fresh ? @backend.current_for_phase_approval(intent_id: id) : @backend.readback(intent_id: id) })
+        guard: method(:guard!), parent_reader: method(:phase_parent))
+    end
+
+    def phase_parent(id, fresh)
+      return @backend.readback(intent_id: id) unless fresh
+      raise Invalid, :phase_changed unless id == selection[:record]['preview']['intent_id']
+      @backend.current_for_phase_approval(intent_id: @intent_id)
     end
     def knockout_unit_count; 2; end
 

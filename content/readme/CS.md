@@ -20,12 +20,18 @@ průběh, bodování a ovládání každé hry najdete v jejích pravidlech.
 - [Zvuky a hraní na pozadí](#zvuky-a-hraní-na-pozadí)
 - [Jazyky](#jazyky)
 - [Uložené hry a historie](#uložené-hry-a-historie)
+  - [Uložení pro pozdější pokračování](#uložení-pro-pozdější-pokračování)
+  - [Historie a záznamy](#historie-a-záznamy)
 - [Žebříčky](#žebříčky)
 - [Statistiky](#statistiky)
 - [Přehled klávesových zkratek](#přehled-klávesových-zkratek)
 - [Turnaje](#turnaje)
+  - [Přihlášení a výběr spoluhráče](#přihlášení-a-výběr-spoluhráče)
+  - [Jak zahájit zápas](#jak-zahájit-zápas)
+  - [Vytvoření turnaje](#vytvoření-turnaje)
+  - [Body a shodné výsledky](#body-a-shodné-výsledky)
 - [Pomoc s vývojem programu](#pomoc-s-vývojem-programu)
-  - [Hlášení chyb v kvízu](#hlášení-chyb-v-kvízu)
+  - [Hlášení chyb v otázkách](#hlášení-chyb-v-otázkách)
   - [Vlastní sady otázek](#vlastní-sady-otázek)
 - [Autoři a licence](#autoři-a-licence)
 
@@ -42,10 +48,10 @@ stereofonní sluchátka, protože na směru zvuku záleží.
 4. Zvolte „Spusťte hru“. F1 připomene dostupné akce,
    Ctrl+F1 otevře pravidla hry.
 
-Vlastní stůl vytvářet nemusíte. Volba „Připojte se ke stolu“ umožňuje vybrat
-hru a procházet existující stoly. Můžete také přijmout pozvánku nebo použít
-widget na hlavní obrazovce ELTENu. Při výběru hry pro nový stůl nebo
-připojení uslyšíte za jejím názvem krátký popis.
+Chcete-li hrát u některého z otevřených stolů, zvolte „Připojte se ke stolu“,
+vyberte hru a pak stůl. Můžete také přijmout pozvánku nebo vybrat stůl ve widgetu
+na hlavní obrazovce ELTENu. Při výběru hry uslyšíte po jejím názvu krátký popis.
+Platí to i při vytváření stolu.
 
 Opětovné spuštění Power Games ve stejné kopii ELTENu vrátí již otevřené
 okno, místo aby otevřelo další. Při spuštění může program nabídnout
@@ -66,7 +72,7 @@ výsledky do žebříčků. Ve vývojářském režimu jsou statistiky vždy vyp
 Power Games obsahuje 57 her: karetní a deskové hry, slovní a vědomostní
 hry, procvičování psaní i hry založené na sluchu a postřehu.
 
-- Karetní hry: 3-5-8 (také mizerka 7–5–1 a varianta pro čtyři 5–4–2–2), 99, 1000 mil, Biblios, Blackjack, Bouillabaisse,
+- Karetní hry: 3-5-8, 99, 1000 mil, Biblios, Blackjack, Bouillabaisse,
   Bridž, Belote, Cribbage, Francouzský tarot, Jass, Srdce, Makao, Piky, Poker,
   Rummy, Scopa, Tisíc, UNO, War a Scientific War.
 - Deskové a strategické hry: Člověče, nezlob se, Čtyři v řadě, Go,
@@ -77,15 +83,12 @@ hry, procvičování psaní i hry založené na sluchu a postřehu.
 - Další hry založené na náhodě: Bingo a Ruleta.
 - Slova a vědomosti: Aukce o peníze, Krowa, Psanománie, Státy a města, Quiz Party,
   Scrabble a Taboo.
-- Zvukové akční hry: Kulečník, Axel Pong, Audio Ball a Šipky.
+- Akční hry: Kulečník, Axel Pong, Audio Ball a Šipky.
 
 Žetony ve hrách jsou pouze virtuální.
 
 Varianty, počet hráčů i dostupnost botů závisejí na konkrétní hře.
 Její pravidla si můžete přečíst v programu ještě před vytvořením stolu.
-
-Ve hře Taboo potřebujete komunikovat s ostatními hráči. Můžete k tomu využít
-konferenci v ELTENu, jiný komunikační program nebo hrát osobně.
 
 ## Stoly a společné hraní
 
@@ -133,14 +136,19 @@ Když se odpojí tvůrce kanálu, pozvánka u stolu zmizí. Připojení účastn
 mohou dál mluvit. Přechod z jiné konference vyžaduje potvrzení.
 Nastavení mikrofonu a režimu push-to-talk se nemění.
 
-Při odchodu od stolu, k jehož konferenci jste připojeni, máte tři možnosti:
-„Ne“ vás ponechá u stolu, „Ano“ opustí stůl i konferenci a „Opustit pouze
-stůl“ umožní pokračovat v hovoru.
+Pokud se při odchodu od stolu účastníte jeho konference, máte tři možnosti:
+
+- „Ne“ — zůstanete u stolu i v konferenci.
+- „Ano“ — opustíte stůl i konferenci.
+- „Opustit pouze stůl“ — odejdete od stolu, ale můžete dál mluvit.
 
 Ctrl+Shift+M nebo příslušná položka kontextové nabídky stolu ztlumí či zapne
 mikrofon; hlášení potvrdí jeho stav. Při připojení se za tlačítkem hovoru
 zobrazí „Prostor kanálu“. Šipkami měníte polohu a pomocí Shift+šipka vlevo
 nebo vpravo se otáčíte jako v okně konference.
+
+Ve hře Taboo potřebujete komunikovat s ostatními hráči. Můžete k tomu využít
+konferenci v ELTENu, jiný komunikační program nebo hrát osobně.
 
 ### Hostitel, boti a týmy
 
@@ -159,10 +167,10 @@ nahradí odcházejícího hráče botem. Omezení náhrad a chování po odpojen
 popisují pravidla dané hry. Pro turnajové zápasy platí navíc omezení
 v kapitole o turnajích.
 
-Týmy nastavíte v samostatném okně. Můžete je rozlosovat, změnit přiřazení
-Enterem nebo přesunout hráče pomocí Shift+šipka nahoru či dolů.
-Potvrzení vás vrátí ke stolu; partii zahájí až „Spusťte hru“.
-Pro další partii se stejnými účastníky není třeba týmy nastavovat znovu.
+Týmy sestavíte v samostatném okně. Můžete je rozlosovat nebo vybrat hráče a
+Enterem změnit jeho tým. Pořadí hráčů změníte šipkou nahoru nebo dolů se
+stisknutou klávesou Shift. Po potvrzení se vrátíte ke stolu, kde zvolte „Spusťte
+hru“. Při další partii se stejnými hráči nemusíte týmy sestavovat znovu.
 
 Chcete-li hrát znovu, nemusíte stůl zavírat. Hostitel může ukončit aktuální
 partii pomocí Ctrl+Q a mezi partiemi změnit nastavení té další klávesami
@@ -193,7 +201,7 @@ Přestávky při pozastavené hře se nezapočítávají.
 
 Výjimkou jsou Státy a města: tyto údaje o délce hry nenabízejí a Ctrl+T nadále
 čte zbývající čas na odpovědi. V Quiz Party ho zjistíte pomocí Ctrl+Alt+T;
-ve Válce tato zkratka přečte číslo souboje a jeho limit.
+ve hře War tato zkratka přečte číslo souboje a jeho limit.
 
 Všechny zkratky si nemusíte pamatovat:
 
@@ -213,10 +221,10 @@ také samostatný seznam zkratek.
 Některé hry nabízejí osobní nastavení či přepínače pod Ctrl+P a v nabídce
 stolu. Týkají se vašeho způsobu hraní, ne společné varianty zvolené hostitelem.
 
-Ve hrách s pětisekundovou přestávkou mezi koly může hostitel během přestávky
-stisknout v herním poli Shift+P a hru pozastavit na delší dobu. Dalším
-stisknutím Shift+P přestávka ihned skončí. Chat i historie zůstávají dostupné.
-V Pokeru se čas mezi rozdáními nezapočítává do doby do dalšího zvýšení blindů.
+V některých hrách je mezi koly pětisekundová přestávka. Pokud jako hostitel
+potřebujete více času, stiskněte během přestávky v herním poli Shift+P. Hra
+zůstane pozastavená, dokud znovu nestisknete Shift+P. Pak hned začne další kolo.
+Během přestávky můžete dál používat chat i historii.
 
 ### Řazení karet a hledání možného tahu
 
@@ -227,19 +235,22 @@ v pořadí seznamu, včetně přechodů mezi barvami. Pokud je pod kartami pří
 například líznutí karty, dostanete se k němu šipkou dolů za poslední kartou v ruce.
 Pořadí přecházení mezi barvami se nemění, ani když jsou karty různých barev promíchané.
 
-V karetních hrách, které podporují společné řazení ruky:
+Pokud hra umožňuje řadit karty v ruce, můžete použít tyto zkratky:
 
 - Shift+C řadí karty podle barvy.
 - Shift+H řadí karty podle hodnoty.
 
-Ve hře Tisíc mil obnoví Shift+M pořadí, v němž jste karty dostali. Počáteční
-uspořádání ruky závisí na hře a variantě; zvolené řazení zůstává aktivní
-i po dobrání dalších karet.
+Počáteční pořadí karet závisí na hře a její variantě. Nové karty se zařadí podle
+zvoleného způsobu řazení. Je-li dostupná zkratka Shift+M, vrátí karty do pořadí,
+v jakém jste je dostali.
 
-Zkratka právě používaného řazení obrátí pořadí karet. Z a Shift+Z přecházejí na další
-nebo předchozí hratelnou kartu či kostku domina. Při jediné jednoznačné
-možnosti může zkratka tah rovnou provést. Dostupnost závisí na hře
-a variantě; ověřte ji pomocí F1 v herním poli.
+Jsou-li karty seřazené podle barvy, stisknutím Shift+C pořadí obrátíte. Při
+řazení podle hodnoty použijte Shift+H.
+
+Klávesou Z vyhledáte další kartu nebo kostku domina, kterou můžete zahrát. Pomocí
+Shift+Z najdete předchozí. Je-li možný jediný tah, může ho zkratka rovnou
+provést. Stisknutím F1 v herním poli zjistíte, zda jsou tyto zkratky ve zvolené
+variantě dostupné.
 
 ## Widget a rychlé vytváření stolů
 
@@ -320,26 +331,26 @@ Stáhnout ji můžete i později v nabídce Nastavení → Zvuky tlačítkem „
 hudbu do her“. Po stažení se tlačítko změní na „Odstranit staženou hudbu do her“.
 Pokud se stahování přeruší až po uložení některých skladeb, můžete ve stahování
 pokračovat nebo už stažené skladby odstranit.
-Přehrávání zapnete nebo vypnete volbou „Přehrávat staženou hudbu do her“.
-Pokud si zapnete vlastní soubor pro hru, má přednost. Nastavení „Hlasitost
-hudby do her“ platí pro oba druhy hudby. U obou ovladačů hudby hlasitost
-zvýšíte šipkou nahoru a snížíte šipkou dolů. V režimu Přežití ve hře
-Psanománie uslyšíte hudbu, která odměřuje čas kola.
+
+Přehrávání zapnete nebo vypnete volbou „Přehrávat staženou hudbu do her“. Pokud
+si zapnete vlastní soubor pro hru, má přednost. Nastavení „Hlasitost hudby do
+her“ platí pro oba druhy hudby. U obou ovladačů hudby hlasitost zvýšíte šipkou
+nahoru a snížíte šipkou dolů.
 
 3D zvuk (HRTF) je ve výchozím stavu zapnutý. V podporovaných hrách pomáhá
 rozlišovat hráče podle směru jejich tahů: sebe slyšíte uprostřed,
 ostatní před sebou zleva doprava podle míst u stolu. V seznamu pod
-přepínačem zvolíte hry, pro které platí. Zvukové hry mají vlastní
-rozmístění zvuků nezávislé na této volbě. Společné efekty, například
-výhra nebo míchání, zůstávají uprostřed.
+přepínačem vyberete hry, ve kterých má HRTF fungovat, včetně Kulečníku.
+Axel Pong, Audio Ball a Šipky mají vlastní rozmístění zvuků nezávislé
+na této volbě. Společné efekty, například výhra nebo míchání, zůstávají uprostřed.
 
 Přechod do zpráv, konference nebo jiného programu partii nepozastaví.
 V Nastavení → Obecné vyberete samostatně:
 
 - zda předčítat zprávy stolu i mimo jeho okno;
 - zda přehrávat upozornění na váš tah;
-- zda při změně okna ztlumit všechny hry, pouze zvukové hry,
-  nebo žádné.
+- zda při změně okna ztlumit všechny hry, jen zvukové hry
+  (Axel Pong, Audio Ball a Šipky), nebo žádné.
 
 Ve výchozím stavu se hry neztlumují. Ztlumení na pozadí nevypíná samostatné
 upozornění na tah ani zvuky chatu, pozvánek a změn účastníků.
@@ -399,7 +410,7 @@ běžný text nebo použijte zkratky:
 - Ctrl+Home — první položka kategorie.
 - Ctrl+End — poslední položka kategorie.
 
-Kategorie oddělují chat od herních událostí; můžete číst i vše společně.
+Chat, herní události a události místnosti můžete číst zvlášť nebo dohromady.
 Zkratky s čárkou a tečkou fungují také při psaní zprávy.
 Ctrl+Home a Ctrl+End v editovatelném poli zachovávají obvyklý pohyb po textu.
 
@@ -410,17 +421,29 @@ jde o textovou historii, u her Axel Pong a Audio Ball o zvukový záznam
 od chvíle, kdy jste partii začali sledovat, do okamžiku uložení.
 Samotné odehrání zápasu záznam neuchová; musíte použít tento příkaz.
 
-Otevřete „Uložené hry“ → „Historie a záznamy“. Enter otevře vybraný text
-nebo přehrávač. V poli přehrávače mezerník spouští či pozastavuje přehrávání,
-S oznámí skóre, T podávajícího a L pozici v záznamu.
-Číslice 1 a 2 mění perspektivu; ve čtyřhře Axel Pongu jsou navíc 3 a 4.
-Tab přejde k výběru perspektivy a rychlosti.
+Vyberte „Uložené hry“ → „Historie a záznamy“. Zvolte položku a stiskněte Enter.
+Historie se otevře jako text, záznam v přehrávači.
 
-Šipky vlevo a vpravo posunou záznam o pět sekund zpět či vpřed.
-A a N přejdou na předchozí nebo následující akci, G a H na bod,
-U a J na set, pokud je záznam obsahuje. K se vrátí na začátek, E na konec.
-Tyto klávesy fungují bez Ctrl jen v poli přehrávače.
-Kontextová nabídka a F1 ukazují akce dostupné pro otevřený záznam.
+### Přehrávání záznamu
+
+V poli přehrávače používejte tyto klávesy bez Ctrl:
+
+- Mezerník — spustit nebo pozastavit přehrávání.
+- Šipka vlevo nebo vpravo — o pět sekund zpět nebo vpřed.
+- A a N — předchozí a následující akce.
+- G a H — předchozí a následující bod.
+- U a J — předchozí a následující set.
+- K a E — začátek a konec záznamu.
+- S — přečíst skóre.
+- T — zjistit, kdo podává.
+- L — zjistit aktuální pozici v záznamu.
+- 1 a 2 — změnit perspektivu. Ve čtyřhře Axel Pongu můžete použít také 3 a 4.
+
+Tabulátorem přejdete k výběru perspektivy a rychlosti přehrávání. Ne každý záznam
+obsahuje sety. Klávesou F1 nebo v kontextové nabídce zjistíte, které příkazy
+můžete právě použít.
+
+### Ukládání a sdílení záznamů
 
 Knihovna používá vlastní složku Power Games na tomto počítači, zvlášť
 pro každý účet. Při otevření najde přidané soubory a vyřadí chybějící
@@ -457,9 +480,8 @@ nastavení hry pomocí Ctrl+P a zapněte zveřejňování. Můžete zveřejnit i
 uložené rekordy. Samostatná volba odstraní veřejné výsledky, ale soukromé kopie
 zachová. Pouhé vypnutí zveřejňování zastaví jen odesílání nových výsledků.
 
-Ve stejném nastavení lze samostatně zobrazit nové soukromé rekordy ve vaší místní
-historii stolu a vypnout nebo znovu zapnout ovládání hry myší či touchpadem.
-Toto ovládání je ve výchozím stavu zapnuté.
+Ve stejném nastavení můžete zapnout zobrazování nových osobních rekordů v
+historii stolu. Tyto záznamy uvidíte jen vy.
 
 ### Krowa
 
@@ -532,6 +554,7 @@ Následující přehled se týká společného ovládání programu. Příkazy k
 - F1 — nápověda k aktivnímu místu.
 - Ctrl+F1 — pravidla hry u stolu.
 - Ctrl+J — přijímání pozvánek v Power Games i ve widgetu.
+- Ctrl+Shift+J — odmítnutí pozvánek v hlavní nabídce Power Games.
 - Ctrl+T — turnaje; Ctrl+Shift+T — pouze vaše turnaje. Obě zkratky fungují v hlavní nabídce i ve widgetu.
 - F2 — snížení hlasitosti vybrané skupiny zvuků.
 - F3 — zvýšení hlasitosti vybrané skupiny zvuků.
@@ -604,10 +627,10 @@ U názvu najdete hru, počet účastníků a stav turnaje. K dispozici jsou tak�
 - Ctrl+E — přejít ke správě.
 - Ctrl+L — odhlásit se z turnaje.
 
-Kontextová nabídka uvádí právě dostupné akce i jejich zkratky.
-V hlavní nabídce a widgetu otevře Ctrl+T turnaje, Ctrl+Shift+T pouze vaše
-turnaje. Prázdný seznam se nepřepne na cizí turnaje.
-Ctrl+J otevře běžné pozvánky, včetně těch k turnajovým zápasům.
+V hlavní nabídce i ve widgetu otevřete seznam turnajů zkratkou Ctrl+T. Chcete-li
+zobrazit jen své turnaje, stiskněte Ctrl+Shift+T. Pod Ctrl+J najdete pozvánky ke
+stolům včetně pozvánek k turnajovým zápasům. V kontextové nabídce zjistíte, které
+akce jsou právě dostupné a jaké mají zkratky.
 
 F1 připomene ovládání aktuálního okna, Escape se vrátí zpět. Zavřením okna se z turnaje neodhlásíte.
 
@@ -701,7 +724,7 @@ U dokončeného zápasu najdete také skóre samotné hry, pokud je k dispozici.
 „Tabulka výsledků“ rovnou zobrazí umístění, jméno účastníka, turnajové body a počet odehraných zápasů. Tabem přejdete k výběru fáze. Výsledky dokončených partií se zapisují automaticky; nemusíte je opisovat z historie hry.
 
 Pomocné body jsou skóre samotné hry, například góly, nikoli turnajové body.
-U her, které je podporují, tabulka ukazuje dostupné součty získaných a ztracených bodů i jejich rozdíl. Chybějící skóre jednoho zápasu neskryje ostatní součty a nepočítá se jako nula. V UNO, Dominu, Mexican Train a vyřazovacím Remiku je lepší nižší skóre. Audio Ball sčítá body ze všech setů. Účastníci, kteří stále sdílejí místo, se zobrazují od nejmenšího počtu odehraných zápasů; toto pořadí nerozhoduje o postupu.
+U her, které je podporují, tabulka ukazuje dostupné součty získaných a ztracených bodů i jejich rozdíl. Chybějící skóre jednoho zápasu neskryje ostatní součty a nepočítá se jako nula. V UNO, Dominu, Mexican Train a vyřazovací variantě hry Rummy je lepší nižší skóre. Audio Ball sčítá body ze všech setů. Účastníci, kteří stále sdílejí místo, se zobrazují od nejmenšího počtu odehraných zápasů; toto pořadí nerozhoduje o postupu.
 
 ### Ukládání a návrat po odpojení
 
@@ -753,7 +776,7 @@ Na seznamu turnajů stiskněte Ctrl+N. Vyberte hru, poté variantu a obvyklá na
 - Název turnaje — jméno soutěže, které uvidí ostatní hráči.
 - Podrobnosti od pořadatele — nepovinný text, který se zobrazí v pravidlech turnaje.
 - Formát — „Každý s každým“ nebo „Skupiny a vyřazovací část“, popsané níže.
-- Limit účastníků — nejvyšší počet přihlášených osob, standardně 16, nejvýše 128. I v turnaji dvojic se počítají lidé, nikoli týmy. K zahájení není nutné všechna místa obsadit.
+- Limit účastníků — nejvyšší počet přihlášených osob, nejvýše 128. Podle formátu turnaje program navrhne 16 nebo méně. I v turnaji dvojic se počítají lidé, nikoli týmy. K zahájení není nutné všechna místa obsadit.
 - Hráčů v zápase — počet osob u jednoho stolu, ne v celém turnaji. Volba se zobrazí, pokud hra umožňuje různé počty hráčů.
 - Odvety — další zápas ve stejném složení, se změněným pořadím míst. Tato volba platí pro systém každý s každým a skupiny; vyřazovací kola a finále mají vlastní nastavení.
 - „Termíny a herní časy“ — nepovinné termíny přihlášek, zahájení a povolené doby pro zápasy.
@@ -818,7 +841,20 @@ Jeden tým se počítá jako jeden účastník. Zápas dvou týmů tedy přiná�
 
 Pořadí v zápase vychází z výsledku hry a jejího skóre. Pokud hra neumožňuje určit další místa, ostatní účastníci sdílejí místo za vítězem. V systému každý s každým a ve skupinách se odveta boduje jako samostatný zápas.
 
-Při shodě bodů program postupně porovná vzájemné zápasy účastníků na stejném místě, rozdíl získaných a ztracených bodů ve hře a poté získané body. Zohledňuje, zda v dané hře vyhrává vyšší, nebo nižší skóre. Neúplné porovnání vzájemných zápasů se přeskočí a chybějící skóre se nenahrazuje nulou. Pokud dostupná kritéria nerozhodnou, účastníci sdílejí místo; je-li nutné určit postupující, rozhodnou další zápasy. Při sdíleném místě se další čísla přeskočí: po dvou prvních místech následuje třetí, nikoli druhé.
+Mají-li účastníci stejný počet turnajových bodů, rozhodují postupně tato
+kritéria:
+
+1. Turnajové body ze vzájemných zápasů. Počítají se pouze tehdy, pokud se každá dvojice účastníků se stejným počtem bodů utkala stejně často.
+2. Rozdíl mezi získanými a ztracenými body v samotné hře.
+3. Celkový počet bodů získaných ve hře.
+
+Poslední dvě kritéria se použijí jen tehdy, jsou-li známá skóre všech odehraných
+zápasů každého z porovnávaných účastníků. Ve hrách, kde vítězí nižší skóre, je
+výhodnější nižší rozdíl i nižší součet.
+
+Pokud se ani tak nerozhodne, účastníci se o místo dělí. Když například dva hráči
+obsadí první místo, další hráč je třetí. Pokud na pořadí závisí postup, rozhodnou
+další zápasy.
 
 Hráči vyřazení ve stejném kole vyřazovací části sdílejí umístění.
 Body hráčů vyřazených z různých skupin se neporovnávají.
@@ -877,9 +913,9 @@ Připomínky můžete posílat do skupiny programu v ELTENu nebo přes [hlášen
 
 Před zveřejněním logu z něj odstraňte soukromé údaje.
 
-### Hlášení chyb v kvízu
+### Hlášení chyb v otázkách
 
-V kvízu, Kachních závodech i Aukci o peníze označíte aktuální otázku pomocí Ctrl+B, předchozí pomocí Ctrl+Shift+B. Zkratky neotevírají formulář, takže můžete hrát dál. Po odchodu od stolu se program zeptá, zda chcete označené otázky nahlásit. Vyberte „Ano“, popište problém a stiskněte „Odeslat“. Formulář ukazuje i správnou odpověď podle sady. Otázka i odpovědi se připojí automaticky. Volba „Ne“ označení zruší; hlášení se neukládají jako koncepty.
+Ve hrách Quiz Party, Závody kachen a Aukce o peníze označíte aktuální otázku pomocí Ctrl+B, předchozí pomocí Ctrl+Shift+B. Zkratky neotevírají formulář, takže můžete hrát dál. Po odchodu od stolu se program zeptá, zda chcete označené otázky nahlásit. Vyberte „Ano“, popište problém a stiskněte „Odeslat“. Formulář ukazuje i správnou odpověď podle sady. Otázka i odpovědi se připojí automaticky. Volba „Ne“ označení zruší; hlášení se neukládají jako koncepty.
 
 ### Vlastní sady otázek
 
@@ -891,7 +927,12 @@ U vlastní sady zadejte název, jazyk a případně popis, pak zvolte „Uložit
 Pro přidávání do existující sady nejprve vyberte jazyk a potvrďte Enterem;
 v dalším okně vyberte sadu v tomto jazyce.
 
-Enter na uloženém konceptu otevře nabídku:
+Na uloženém konceptu stiskněte Enter. Pokud sada zatím nemá žádnou kategorii,
+zvolte nejprve „Přidat kategorii“. Další kategorie můžete vytvářet i při psaní
+otázky. Na konci seznamu kategorií zvolte „Přidat novou kategorii“. Text otázky
+zůstane ve formuláři a nová kategorie se automaticky vybere.
+
+V nabídce konceptu najdete tyto příkazy:
 
 - „Přidat otázku“ — zadejte otázku, správnou odpověď do prvního pole (A)
   a tři nesprávné odpovědi do polí B, C a D. Vyberte kategorii.
@@ -904,11 +945,6 @@ Enter na uloženém konceptu otevře nabídku:
 
 V editoru je správná odpověď první; při hře se odpovědi zobrazují
 v jiném pořadí.
-
-Před první otázkou vytvořte alespoň jednu kategorii.
-Další můžete přidat i během psaní: na konci seznamu kategorií zvolte
-„Přidat novou kategorii“. Text otázky zůstane ve formuláři
-a nová kategorie bude vybraná.
 
 „Uložit“ uchová práci jako koncept včetně nedokončených otázek.
 Vrátíte se k ní později, i z jiného počítače pod stejným účtem.

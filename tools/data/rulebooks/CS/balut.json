@@ -3,45 +3,116 @@
   "sections": [
     {
       "id": "play",
-      "title": {
-        "cs": "Tah"
-      },
       "paragraphs": [
         {
-          "cs": "Dva až osm hráčů se střídá ve vyplňování vlastních tabulek. Každá má sedm řádků po čtyřech políčkách, takže odehrajete 28 tahů. Vyhrává nejvyšší počet herních bodů za kombinace a dokončené řádky. Klávesou Enter hoďte pěti kostkami. Výsledek můžete zapsat nebo vybrané kostky ještě dvakrát přehodit. Pokud hod nesplňuje podmínku řádku, jeho další políčko obsadíte nulou."
+          "cs": "Hrají dva až osm hráčů. Každý má svou tabulku se sedmi řádky po čtyřech polích. V každém tahu vyplníte jedno pole. Až všichni odehrají 28 tahů, vyhrává hráč s největším počtem bodů."
         },
         {
-          "cs": "Číslicí od 1 do 6 vyberte jednu kostku s touto hodnotou k přehození. Shift se stejnou číslicí výběr jedné kostky zruší. Enter přehodí vybrané kostky, a pokud není vybrána žádná, otevře tabulku zápisu. Šipkami nahoru a dolů zvolte řádek a Enterem zapište nabízenou hodnotu do jeho prvního volného políčka. Po třetím hodu se tabulka otevře automaticky."
+          "cs": "Stisknutím Enteru hodíte všemi pěti kostkami. Výsledek můžete rovnou zapsat nebo vybrané kostky ještě až dvakrát přehodit."
         },
         {
-          "cs": "Tabulku otevřete také klávesou B. Šipkami vlevo a vpravo si prohlédnete předchozí zápisy v řádku, jejich součet a body za kategorii. Tabulka ukazuje, co ještě chybí k získání bodů, nebo že už je získat nelze. Zápisy v tabulce nejsou herní body, které rozhodují o vítězi."
+          "cs": "Číslicí od 1 do 6 vyberete k přehození jednu kostku s danou hodnotou. Chcete-li přehodit dvě pětky, stiskněte dvakrát 5. Stejná číslice se Shiftem zruší výběr jedné kostky. Enterem přehodíte vybrané kostky."
         }
-      ]
+      ],
+      "title": {
+        "cs": "Cíl hry a průběh tahu"
+      }
     },
     {
       "id": "points",
-      "title": {
-        "cs": "Řádky tabulky"
-      },
       "paragraphs": [
         {
-          "cs": "Ve čtyřkách, pětkách a šestkách sečtěte jen kostky s příslušnou hodnotou. V šanci se počítá všech pět kostek. Postupku tvoří pět po sobě jdoucích hodnot, full house trojice a dvojice. U obou zapište součet všech kostek. Pět stejných kostek dává v řádku Balut 50 bez ohledu na hodnotu. Je-li řádek plný, pět šestek můžete zapsat za 30 do šestek nebo šance."
+          "cs": "Pokud není vybraná žádná kostka, Enter otevře tabulku pro zápis. Po třetím hodu se tabulka otevře sama. Šipkami nahoru a dolů zvolte řádek a Enterem zapište nabízenou hodnotu do jeho prvního volného pole. Pokud hod do řádku nepatří, zapíšete nulu."
+        },
+        {
+          "cs": "Klávesou B otevřete tabulku v samostatném okně. Šipkami doleva a doprava si projdete zápisy, jejich součet i body za celý řádek. Tabulka vám také řekne, co k získání bodů ještě chybí nebo zda už je získat nelze. Klávesou Escape okno zavřete bez zápisu."
         }
-      ]
+      ],
+      "title": {
+        "cs": "Jak zapsat výsledek"
+      }
+    },
+    {
+      "id": "thresholds",
+      "paragraphs": [
+        {
+          "cs": "Hodnota zapsaná do tabulky není totéž co počet bodů ve hře. V každém z následujících řádků získáte 2 body, jakmile součet zápisů dosáhne uvedené hranice:"
+        },
+        {
+          "cs": "- Čtyřky: sčítají se jen čtyřky. Potřebujete 52."
+        },
+        {
+          "cs": "- Pětky: sčítají se jen pětky. Potřebujete 65."
+        },
+        {
+          "cs": "- Šestky: sčítají se jen šestky. Potřebujete 78."
+        },
+        {
+          "cs": "- Šance: sčítá se všech pět kostek. Potřebujete 100."
+        },
+        {
+          "cs": "Příklad. Za čtyři čtyřky v jednom hodu zapíšete 16. Pokud do řádku Čtyřky postupně zapíšete 16, 16, 12 a 8, dosáhnete součtu 52 a získáte 2 body."
+        },
+        {
+          "cs": "Ve zbývajících třech řádcích záleží na tom, kolikrát se vám kombinace podaří:"
+        },
+        {
+          "cs": "- Postupka: pět po sobě jdoucích hodnot. Zapište součet všech kostek. Za čtyři postupky získáte 4 body."
+        },
+        {
+          "cs": "- Full house: tři kostky stejné hodnoty a dvě jiné, navzájem stejné. Zapište součet všech kostek. Čtyři takové zápisy vám přinesou 3 body."
+        },
+        {
+          "cs": "- Balut: pět stejných kostek. Za každý Balut v tomto řádku zapíšete 50 a získáte 2 body."
+        },
+        {
+          "cs": "Jediná nula v řádku Postupka nebo Full house vás připraví o body za daný řádek. I když už máte řádek Balut plný, můžete pět šestek zapsat jako 30 do řádku Šestky nebo Šance."
+        }
+      ],
+      "title": {
+        "cs": "Za co získáte body"
+      }
     },
     {
       "id": "total",
-      "title": {
-        "cs": "Konečný výsledek"
-      },
       "paragraphs": [
         {
-          "cs": "Dva body získáte za každý dosažený limit: 52 ve čtyřkách, 65 v pětkách, 78 v šestkách a 100 v šanci. Čtyři postupky dávají čtyři body, čtyři full house tři body a každý Balut dva body. Sečtěte také všechny zápisy. Pod 300 odečtěte dva body, při 300 až 349 jeden. Při 350 až 399 se výsledek nemění. Od 400 získáte bod a za každých dalších 50 další bod, nejvýše šest od 650. Vyhrává nejvyšší výsledek, maximum je 29 bodů."
+          "cs": "Klávesou S zjistíte počet bodů a pomocí Shift+S součet všech zápisů v tabulce. Podle tohoto součtu se k bodům za jednotlivé řádky přidají nebo se od nich odečtou další body:"
         },
         {
-          "cs": "Nula v řádku postupek nebo full house znemožní získat body za daný řádek: úspěšné musí být všechny čtyři zápisy."
+          "cs": "- 0–299 — minus 2 body"
+        },
+        {
+          "cs": "- 300–349 — minus 1 bod"
+        },
+        {
+          "cs": "- 350–399 — 0 bodů"
+        },
+        {
+          "cs": "- 400–449 — 1 bod"
+        },
+        {
+          "cs": "- 450–499 — 2 body"
+        },
+        {
+          "cs": "- 500–549 — 3 body"
+        },
+        {
+          "cs": "- 550–599 — 4 body"
+        },
+        {
+          "cs": "- 600–649 — 5 bodů"
+        },
+        {
+          "cs": "- 650 a více — 6 bodů"
+        },
+        {
+          "cs": "Nejvyšší možný výsledek je 29 bodů."
         }
-      ]
+      ],
+      "title": {
+        "cs": "Jak součet zápisů ovlivní výsledek"
+      }
     },
     {
       "id": "controls",

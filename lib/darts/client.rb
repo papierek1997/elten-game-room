@@ -49,6 +49,10 @@ module GameRoomDarts
         factory.call(**options).tap { |channel| channel.enable_events('darts-rankings-1') }
       end
       @ranking_service = ranking_service
+      if ranking_service
+        require_relative '../game_room_ui'
+        @ranking_login = GameRoomUI.login_scope(program)
+      end
       @presentations, @presentation_handles = [], []
       @terminal_speech_waits = []
       @speech_active = speech_active || -> { respond_to?(:speech_actived, true) && speech_actived }
@@ -143,11 +147,15 @@ module GameRoomDarts
       !@presentations.empty? || @presentation_handles.any? { |handle| !handle.finished? }
     end
     def local_history_entries
+      return [] if @private_record_history.empty? || !ranking_login_current?
       return [] unless Preferences.read(@program)['private_records_in_history']
 
       @private_record_history.dup
     end
-    def local_history_revision; @local_history_revision; end
+    def local_history_revision
+      ranking_login_current? unless @private_record_history.empty?
+      @local_history_revision
+    end
     def after_events(replay, viewer, context:); before_wait(replay, viewer); end
 
     def automatic_error(_status)
@@ -226,6 +234,13 @@ module GameRoomDarts
       end
 
       @engine.step(now)
+      # Decide a timeout before consuming any movement or click from a late
+      # frame, including a frame delivered after returning from the background.
+      if @engine.timed_out?(now)
+        finish_throw(now, automatic: true)
+        finish_cursor_frame(now)
+        return
+      end
       present_board_edge
       present_training_sector
       if @engine.ready?(now) && !@ready_announced
@@ -251,7 +266,6 @@ module GameRoomDarts
         end
       end
       finish_throw(now, automatic: false) if clicked
-      finish_throw(now, automatic: true) if @pending == nil && @engine.timed_out?(now)
       finish_cursor_frame(now)
     end
 
@@ -329,8 +343,9 @@ module GameRoomDarts
       @aim_identity, @awaiting_start_identity = identity, nil
       @ready_announced = false
       @deadline_warning = nil
-      @outside_board = !Scoring.on_board?(*@engine.position)
-      @training_sector = Scoring.sector(*@engine.position) if training?
+      x, y = @engine.scoring_position
+      @outside_board = !Scoring.on_board?(x, y)
+      @training_sector = Scoring.sector(x, y) if training?
       present_audio
       true
     end
@@ -560,7 +575,7 @@ module GameRoomDarts
       body = inactive_cursor_body
       return body unless active_aim? && @replay.current_player.to_s.casecmp?(@viewer.to_s)
 
-      x, y = @engine.position.map(&:round)
+      x, y = @engine.scoring_position
       body.merge('active' => true, 'x' => x, 'y' => y)
     end
 
@@ -585,7 +600,7 @@ module GameRoomDarts
     end
 
     def collect_ranking_feedback
-      return unless @ranking_service
+      return unless @ranking_service && ranking_login_current?
       @ranking_service.take_feedback.each do |feedback|
         next unless feedback.is_a?(Hash) && GameRoomParticipants.same?(feedback['user'], @viewer)
         unlocked = feedback['unlocked_difficulty']
@@ -708,9 +723,22 @@ module GameRoomDarts
     end
 
     def present_ranking_announcements
+      return if @ranking_announcements.empty? || !ranking_login_current?
       @ranking_announcements.shift(4).each do |message|
         speak(GameRoomContent.utf8(message.to_s), stop: false, break_sequence: false)
       end
+    end
+
+    def ranking_login_current?
+      return true unless @ranking_login
+      return true if @ranking_login.call && GameRoomParticipants.same?(@viewer, Session.name)
+
+      @ranking_service = @ranking_login = nil
+      @ranking_announcements.clear
+      @ranking_outbox.clear
+      @private_record_history.clear
+      @local_history_revision += 1
+      false
     end
 
     def valid_ranking_body?(body)
@@ -775,7 +803,7 @@ module GameRoomDarts
     end
 
     def present_board_edge
-      outside = !Scoring.on_board?(*@engine.position)
+      outside = !Scoring.on_board?(*@engine.scoring_position)
       if outside && @outside_board == false
         @audio.edge
         speak_training(p_('Darts training', 'Target boundary'))
@@ -799,7 +827,7 @@ module GameRoomDarts
     def present_training_sector
       return unless training?
 
-      x, y = @engine.position.map(&:round)
+      x, y = @engine.scoring_position
       sector = Scoring.sector(x, y)
       return if sector == @training_sector
 
@@ -808,7 +836,7 @@ module GameRoomDarts
     end
 
     def announce_training_position
-      x, y = @engine.position.map(&:round)
+      x, y = @engine.scoring_position
       speak(@game.training_position_text(x, y), stop: false, break_sequence: false)
     end
 

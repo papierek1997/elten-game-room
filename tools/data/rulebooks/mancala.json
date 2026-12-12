@@ -79,8 +79,8 @@
       },
       "paragraphs": [
         {
-          "en": "Ayoayo skips the stores and the pit emptied for each sowing. If the last seed lands in a pit that already held seeds, take everything from that pit and continue sowing from there. This continuation is still part of your original move, even on the opposing side. It stops when your last seed lands in an empty pit.",
-          "pl": "W Ayoayo pomijasz magazyny oraz dołek opróżniony dla danego rozsiewania. Jeśli ostatni kamień trafi do dołka, który nie był pusty, zabierasz całą jego zawartość i rozsiewasz dalej właśnie stamtąd. To wciąż ten sam ruch, również wtedy, gdy kontynuacja zaczyna się po stronie przeciwnika. Kończysz dopiero, gdy ostatni kamień trafi do pustego dołka."
+          "en": "In Ayoayo, skip the stores and the pit you just emptied each time you sow. If the last stone lands in a pit that already had stones, pick up its entire contents and keep sowing. This can happen on either side. Sowing normally ends in an empty pit. If the stones would keep circulating forever, your turn ends after the 201st sowing.",
+          "pl": "W Ayoayo za każdym razem pomijasz magazyny i dołek, z którego właśnie bierzesz kamienie. Jeśli ostatni kamień wpadnie do dołka, który już wcześniej zawierał kamienie, gra zabierze całą jego zawartość i będzie rozsiewać dalej. Dotyczy to również dołków przeciwnika. Rozsiewanie kończy się w pustym dołku. Jeśli kamienie krążyłyby bez końca, po 201. rozsianiu kolej przechodzi na przeciwnika."
         },
         {
           "en": "If that final empty pit is yours and the opposite pit contains seeds, capture all the seeds opposite together with your own last seed. Both pits become empty. For example, three seeds opposite plus your last seed give you four points. Landing on the opposing side or opposite an empty pit gives no capture.",

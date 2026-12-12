@@ -64,4 +64,66 @@ sandbox do |context|
   assert_equal('confirmed', admitted['status'])
   assert_equal(admitted['id'], service.call.register_creator(publication_record: record)['id'])
 end
+sandbox do |c|
+  service = c.service
+  params_for_game = params(draft: draft.merge('windows'=>[], 'starts_at'=>0, 'deadline_at'=>0),
+    registration_opens_at: 100, registration_closes_at: 0, timezone: 'UTC')
+  record = service.publish(**params_for_game)
+  id = record.dig('evidence', 'canonical_id')
+  phase = ->(action) {
+    row = service.list['announcements'].first
+    service.change_phase(tournament_id: id, action: action, intent_id: 'edge-' + action,
+      expected_generation: T::RegistrationProjection.publication_generation(row))
+  }
+  c.before_insert = lambda do |name, values|
+    next unless name == REG && values['kind'] == 'join'
+    c.before_insert = nil
+    assert_equal('confirmed', phase.call('close')['status'])
+  end
+  assert_equal('outside_window', service.register_creator(publication_record: record)['status'])
+  assert_equal('confirmed', phase.call('open')['status'])
+  before = c.inserts.length
+  assert_equal('outside_window', service.register_creator(publication_record: record)['status'])
+  assert_equal(before, c.inserts.length, 'Rechecking a publication cannot register the organizer again')
+  admitted = service.join(tournament_id: id)
+  assert_equal('confirmed', admitted['status'])
+  assert_equal(admitted['id'], service.register_creator(publication_record: record)['id'])
+end
+sandbox do |c|
+  service = c.service
+  params_for_game = params(draft: draft.merge('windows'=>[], 'starts_at'=>0, 'deadline_at'=>0),
+    registration_opens_at: 100, registration_closes_at: 0, timezone: 'UTC')
+  record = service.publish(**params_for_game)
+  id = record.dig('evidence', 'canonical_id')
+  phase = ->(action) {
+    row = service.list['announcements'].first
+    service.change_phase(tournament_id: id, action: action, intent_id: 'edge-' + action,
+      expected_generation: T::RegistrationProjection.publication_generation(row))
+  }
+  second_journal = T::OperationJournal.new(directory: File.join(c.directory, 'second-client'),
+    owner: c.actor, backend_identity: c.provider.backend_identity)
+  other = c.service(journal: second_journal)
+  confirmed = nil
+  c.before_insert = lambda do |name, values|
+    next unless name == REG && values['kind'] == 'join'
+    c.before_insert = nil
+    confirmed = service.join(tournament_id: id)
+    assert_equal('confirmed', confirmed['status'])
+    assert_equal('confirmed', phase.call('close')['status'])
+  end
+  denied = other.join(tournament_id: id)
+  assert_equal('outside_window', denied['status'])
+  before = c.inserts.length
+  assert_equal('confirmed', other.register_creator(publication_record: record)['status'],
+    'An enrollment check needs to report active membership even when this device lost the race')
+  assert_equal(denied, other.reconcile(operation_id: denied['id']))
+  assert_equal(before, c.inserts.length)
+  assert_equal('confirmed', phase.call('open')['status'])
+  before = c.inserts.length
+  assert_equal('confirmed', service.register_creator(publication_record: record)['status'])
+  assert_equal(before, c.inserts.length, 'A refused join in another client must not unseat an existing member')
+  assert_equal(confirmed['id'], service.join(tournament_id: id)['id'])
+  2.times { assert_equal(confirmed['values'], other.join(tournament_id: id)['values']) }
+  assert_equal(before, c.inserts.length)
+end
 puts 'PASS creator enrollment before registration opens, no duplicate, ordinary deadline and no forced reenrollment after withdrawal or a full tournament'

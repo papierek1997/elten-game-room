@@ -15,6 +15,7 @@ class SportsMemoryTable < StatisticsMemoryTable
 end
 class SportsMemoryApi
   attr_reader :table_object, :schema_calls
+  attr_accessor :extra_permission
   def initialize
     @table_object, @schema_calls = SportsMemoryTable.new, 0
   end
@@ -23,6 +24,7 @@ class SportsMemoryApi
     definitions = Marshal.load(Marshal.dump(GameRoomSportsRankings::Schema::TABLES))
     definitions.each_value do |table|
       table['permissions']=table['permissions'].to_h { |name| [name,true] }
+      table['permissions'][extra_permission] = true if extra_permission
       table['unique_per_user']=false
     end
     {'data'=>{'server'=>{'tables'=>definitions}}}
@@ -132,6 +134,34 @@ assert(refreshed['all']['won'] == 2 && refreshed_opponents[1]['periods']['all'][
   'Explicit Refresh did not update both views together')
 renamed, = snapshot_store.player_statistics(game:'axel_pong',mode:'singles',today:today,player:'aLiCe')
 assert(renamed['all']['user'] == 'aLiCe' && renamed['all']['won'] == 2, 'Cached statistics borrowed another display name')
+
+# A partial or contradictory result must not turn a win into a loss, a
+# missing match, or another game's statistics.
+missed = []
+%w[update delete game minimum duplicate_id crossed_pages bad_day].each do |fault|
+  bad = SportsMemoryApi.new
+  bad.table_object.server_select_limit = 1 if fault == 'crossed_pages'
+  bad.extra_permission = fault if %w[update delete].include?(fault)
+  source = GameRoomSportsRankings::Store.new(app_uuid:'fault',user:'Alice',api:bad,
+    client:Object.new,current_user:-> {'Alice'})
+  2.times { |id| bad.table_object.insert(build.call("bad-#{id}")) }
+  bad.table_object.after_select = lambda do |query, rows|
+    if query[:group_by]
+      rows.each { |r| r['first_id'] = 1 } if %w[duplicate_id crossed_pages].include?(fault)
+      rows.find { |r| r['first_id'] == 1 }['first_id'] = 2 if fault == 'minimum'
+    elsif query[:columns].include?('game')
+      rows.first['game'] = 'audio_ball' if fault == 'game'
+      rows.first['day_key'] = 20261024.0 if fault == 'bad_day'
+    end
+  end
+  begin
+    source.player_statistics(game:'axel_pong', mode:'singles', today:today)
+    missed << fault
+  rescue GameRoomSportsRankings::Unavailable, GameRoomSportsRankings::InvalidResult
+    # Expected: no totals for an untrusted snapshot.
+  end
+end
+assert(missed.empty?, "Accepted invalid sports statistics: #{missed.inspect}")
 
 batch=(1..30).map { |index| build.call("batch-#{index}") }
 assert(store.write_batch(batch)==25,'A sports upload exceeded the bounded pass')

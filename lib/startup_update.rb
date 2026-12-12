@@ -44,6 +44,7 @@ module GameRoomStartupUpdate
     def prepare_game_room_update(entry, arguments)
       return false if @game_room_update_checked
       @game_room_update_checked = true
+      login = GameRoomLogin.session_key
       remote = GameRoomStartupUpdate.check(self)
       return false unless remote
 
@@ -54,7 +55,7 @@ module GameRoomStartupUpdate
       confirm(message) { confirmed = true }
       return false unless confirmed
 
-      @game_room_update_scene = InstallScene.new(self, remote, [entry, arguments],
+      @game_room_update_scene = InstallScene.new(self, remote, [entry, arguments, login],
         GameRoomContent.utf8(_("The update was not installed. Opening the installed version of Power Games.")),
         GameRoomContent.utf8(_("Power Games could not be reopened. Please open it from Programs.")))
       true

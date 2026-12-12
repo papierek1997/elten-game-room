@@ -303,11 +303,13 @@ module TournamentOperationsScreenTest
 
     expected = {
       'prepared' => 'prepared; not confirmed', 'attempted' => 'attempted; not confirmed',
+      'full' => 'The tournament is full.',
       'confirmed' => 'confirmed', 'outside_window' => 'outside the registration window',
       'conflict' => 'conflict; no further submission', nil => 'attempted; not confirmed'
     }
     expected.each do |status, state_label|
       driver = TournamentNativeDriver.new
+      alerts = []
       reads, calls = 0, []
       load = -> { reads += 1; reads == 1 ? rows : nil }
       action = ->(id) { calls << id; status && TournamentPublicUI.record(status) }
@@ -319,11 +321,43 @@ module TournamentOperationsScreenTest
         assert_equal(2, form.index)
       end
       driver.step(HEADER, [27])
-      screen(load: load, reconcile: action).run
+      screen(load: load, reconcile: action, alert: ->(value) { alerts << value }).run
       driver.finish
+      assert_equal(status ? ["Operation state: #{state_label.delete_suffix('.')}."] : [], alerts)
       assert_equal([rows.first['id']], calls)
     end
     puts 'PASS wszystkie stany oraz nil; niepotwierdzone operacje nie są przedstawiane jako potwierdzone'
+
+    hint = 'To publish a new revision, edit and save the draft first.'
+    [['prepared', 'draft:local:revision:2', true], ['attempted', 'draft:local:revision:2', false],
+     ['prepared', 'new-tournament', false]].each do |status, intent, show_hint|
+      driver = TournamentNativeDriver.new
+      alerts = []
+      publication = rows.first.merge('kind'=>'publication','values'=>{'title'=>'Weekend'},
+        'status'=>status, 'intent_id'=>intent)
+      driver.step(HEADER) { |form| button(form, 'Check selected operation').press }
+      driver.step(HEADER, [27]) { |form| assert_equal(show_hint, form.fields[1].text.include?(hint)) }
+      screen(load: -> { [publication] }, reconcile: ->(_) { publication }, alert: ->(value) { alerts << value }).run
+      driver.finish
+      assert_equal(show_hint, alerts.fetch(0).include?(hint))
+    end
+
+    [{'status'=>'full'}, {'status'=>'blocked','reason'=>'participant_limit_reached'},
+     {'status'=>'attempted'}, {'status'=>'confirmed'}].each do |enrollment|
+      driver = TournamentNativeDriver.new
+      alerts = []
+      publication = rows.first.merge('kind'=>'publication','values'=>{'title'=>'Weekend'})
+      checked = publication.merge('status'=>'confirmed','organizer_registration'=>enrollment)
+      driver.step(HEADER) { |form| button(form, 'Check selected operation').press }
+      driver.step(HEADER, [27])
+      screen(load: -> { [publication] }, reconcile: ->(_) { checked }, alert: ->(value) { alerts << value }).run
+      driver.finish
+      expected_notice = case enrollment['status']
+      when 'full', 'blocked' then 'Tournament published. You did not join because it is full.'
+      when 'attempted' then 'Tournament published, but organizer enrollment was not confirmed. Check Operations before joining again.'
+      end
+      assert_equal([['Operation state: confirmed.', expected_notice].compact.join("\r\n")], alerts)
+    end
 
     driver = TournamentNativeDriver.new
     screen(load: -> { nil }).run

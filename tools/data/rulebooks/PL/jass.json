@@ -8,7 +8,7 @@
           "pl": "Cztery osoby grają w dwóch parach, z partnerami naprzeciw siebie. Każdy dostaje dziewięć kart z talii 36 kart, od szóstki do asa. Osoba po rozdającym wybiera atut albo przekazuje wybór partnerowi, który musi zdecydować. Do pierwszej lewy zawsze wychodzi osoba po rozdającym. Po każdym rozdaniu rozdaje następny gracz."
         },
         {
-          "pl": "Pierwsza karta ustala kolor lewy. Do wyjścia w atucie trzeba dołożyć atut, jeśli go masz. Do innego koloru możesz dołożyć albo zagrać atut. Gdy nie masz koloru wyjścia, możesz też zrzucić inną kartę. Niższy atut od już położonego wolno zagrać tylko przy braku innego legalnego ruchu. Wygrywa najwyższy atut, a bez atutu najwyższa karta koloru wyjścia. Zwycięzca wychodzi do następnej lewy."
+          "pl": "Pierwsza karta ustala kolor lewy. Jeśli pierwszą kartą jest atut, dołóż dowolny atut, o ile go masz. Nie musisz przebijać. Do innego koloru możesz dołożyć albo zagrać atut. Gdy nie masz koloru wyjścia, możesz też zrzucić inną kartę. Jeśli lewę rozpoczęto w innym kolorze i ktoś już zagrał atut, niższy atut możesz dołożyć tylko wtedy, gdy nie masz innego dozwolonego ruchu. Wygrywa najwyższy atut, a bez atutu najwyższa karta koloru wyjścia. Zwycięzca wychodzi do następnej lewy."
         }
       ],
       "title": {
@@ -44,7 +44,7 @@
       "id": "controls",
       "paragraphs": [
         {
-          "pl": "Ctrl+L: odczytaj karty z ostatniej lewy i kto ją wziął."
+          "pl": "Ctrl+L: sprawdź, jakie karty zagrano w ostatniej lewie i kto ją wziął."
         },
         {
           "pl": "Ctrl+P: przełącz między samymi nazwami kart a pełnymi komunikatami o zagraniach."

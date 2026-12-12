@@ -161,6 +161,31 @@ assert(worker.busy?, "focused five-second refresh did not start")
 worker.finish
 widget.update
 
+original = rows
+rows = rows.drop(1)
+widget.refresh
+worker.finish
+widget.update
+assert(widget.sayoption_count == 1, "The timer interrupted speech when the selection disappeared")
+widget.trigger(:select)
+assert(opened == [2] && !worker.busy? && $spoken_messages.last.include?("makao, Bob"),
+  "Enter joined the neighbour of a silently removed table without announcing it")
+widget.trigger(:select)
+assert(opened == [2, 2], "The replacement could not be opened after hearing it")
+rows = original
+worker.finish
+widget.update
+rows = original.take(1)
+widget.refresh
+worker.finish
+widget.update
+widget.trigger(:move)
+widget.trigger(:select)
+assert(opened == [2, 2, 1], "Moving to a new selection did not restore ordinary Enter")
+rows = original
+worker.finish
+widget.update
+
 lobby = Object.new
 lobby.define_singleton_method(:owner_of) { |row| row["owner"] }
 lobby.define_singleton_method(:table_id) { |row| row["__id"] }
@@ -190,6 +215,18 @@ entry_widget.focus
 assert(entry_tasks == [["Loading Power Games tables", { silent: true, announce_access: false }]],
   "entry bypassed the host task or announced an unrelated auxiliary-table warning")
 assert(entry_widget.options == ["UNO, Bob, 1/8, open"] && entry_widget.sayoption_count.to_i == 0, "entry did not read current rows through native focus")
+opened = []
+app.define_singleton_method(:launch_game_room_entry) { |action, snapshot| opened << [action, snapshot] }
+entry_widget.define_singleton_method(:refresh) {}
+original, replacement = %w[one two].map do |native_id|
+  WidgetSnapshot.new(table: available.table.merge("__live_session_id" => native_id), members: ["Bob"])
+end
+entry_widget.send(:apply_result, [original], nil, announce: false)
+entry_widget.send(:apply_result, [replacement], nil, announce: true)
+entry_widget.send(:open_selected)
+assert(opened.empty?, "A reused numeric ID sent the visitor to another native session")
+entry_widget.send(:open_selected)
+assert(opened == [[:open_widget_table, replacement]], "A confirmed replacement could not be opened")
 entry_widget.close
 unavailable_session = Object.new
 unavailable_session.define_singleton_method(:can_join?) { false }

@@ -2,6 +2,7 @@
 require_relative '../game_room_ui'
 require_relative '../game_content'
 require_relative '../game_room_localization'
+require_relative 'public_text'
 
 module GameRoomTournaments
   # Jawne uzgodnienie przez callback kontrolera. Nie ma przycisku ponownego
@@ -104,7 +105,7 @@ module GameRoomTournaments
       # Potwierdzony wynik trafia do widoku przed odświeżeniem, które może zawieść.
       @rows = @rows.map { |item| item.fetch('id') == id ? result : item }
       render
-      message = text(_("Operation state: %{status}.")) % {status: label}
+      message = text(_("Operation state: %{status}.")) % {status: label.delete_suffix('.')}
       @alert.call([message, outcome_notice(result)].compact.join("\r\n"))
       refresh_rows
     end
@@ -180,6 +181,12 @@ module GameRoomTournaments
     end
 
     def outcome_notice(row)
+      if row['kind'] == 'publication' && row['status'] == 'prepared' && row['intent_id'].to_s.start_with?('draft:')
+        return text(_("To publish a new revision, edit and save the draft first."))
+      end
+      if row['kind'] == 'publication' && row['status'] == 'confirmed'
+        return PublicText.organizer_enrollment_notice(row['organizer_registration'])
+      end
       return unless %w[pairing partnership pair_draw].include?(row['kind']) && row['status'] == 'confirmed' &&
         row.dig('evidence', 'pairing_applied') == false
 

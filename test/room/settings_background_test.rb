@@ -27,7 +27,7 @@ repository.define_singleton_method(:load) do |_user|
   raise error if error
   answer
 end
-EltenGameRoom.define_singleton_method(:table_watch_repository) { repository }
+EltenGameRoom.define_singleton_method(:table_watch_repository) { |_login| repository }
 values = GameRoomPreferences.defaults(EltenGameRoom::GAME_REGISTRY.ids)
 games = [{ id: 'uno', name: 'UNO' }, { id: 'makao', name: 'Makao' }]
 form_after_close = nil
@@ -99,6 +99,17 @@ begin
   assert(EltenGameRoom.table_watch_preferences_snapshot == { state: :unavailable, games: nil }, 'Error became an empty selection')
   50.times { EltenGameRoom.table_watch_start }
   assert(calls == 3 && receiver.games == ['uno'], 'Ticks retried failed preferences or erased the last confirmed cache')
+
+  error = nil
+  EltenGameRoom.table_watch_start(refresh: true)
+  work = EltenGameRoom.instance_variable_get(:@table_watch_loader)
+  Timeout.timeout(3) { arrived.pop }
+  Session.token = 'second-login'
+  fresh = EltenGameRoom.table_watch_receiver
+  release << true
+  assert(wait_background_work(work), 'Read from the previous login did not finish')
+  assert(!receiver.equal?(fresh) && EltenGameRoom.table_watch_preferences_snapshot == { state: :loading, games: nil },
+    'A second login reused the previous loader or subscription cache')
 ensure
   EltenGameRoom.table_watch_stop
   release << true

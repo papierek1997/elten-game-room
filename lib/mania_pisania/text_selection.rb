@@ -12,7 +12,7 @@ module GameRoomTyping
     module_function
 
     def describe(id, item)
-      text = Document.new(item.fetch('text')).text
+      text = Document.checked_text(item.fetch('text'))
       describe_normalized(id, item.fetch('title'), text)
     end
 
@@ -47,10 +47,11 @@ module GameRoomTyping
       return nil unless selected
       item = library.fetch(selected['text_id'])
       return nil unless item
-      document = Document.new(item.fetch('text'))
-      return nil unless describe_normalized(selected['text_id'], item.fetch('title'), document.text) == selected
+      document = Document.new(item.fetch('text')) if block_given?
+      text = document ? document.text : Document.checked_text(item.fetch('text'))
+      return nil unless describe_normalized(selected['text_id'], item.fetch('title'), text) == selected
       yield document if block_given?
-      {'id' => selected['text_id'], 'title' => selected['text_title'], 'text' => document.text}
+      {'id' => selected['text_id'], 'title' => selected['text_title'], 'text' => text}
     end
 
     BUILTIN = TextLibrary::BUILTIN.to_h do |id, item|

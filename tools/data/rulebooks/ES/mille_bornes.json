@@ -267,7 +267,7 @@
           "es": "Puedes activar un mazo personalizado y elegir cuántas cartas habrá de cada tipo. Las protecciones, el sentido contrario y las reparaciones instantáneas se activan por separado: introducir su cantidad no basta para incluirlas."
         },
         {
-          "es": "Deja suficientes cartas para repartir seis a cada persona y continuar la carrera. No bastan las cartas de distancia: hacen falta cartas para arrancar y resolver peligros. Las cantidades de sentido contrario y de su final también se pueden ajustar sin personalizar todo el mazo."
+          "es": "Deja suficientes cartas para repartir seis a cada persona y continuar la carrera. No bastan las cartas de distancia: hacen falta cartas para arrancar y resolver peligros. Al activar el sentido contrario se añaden cuatro cartas de ataque y seis para anularlo. Solo puedes cambiar estas cantidades si personalizas el mazo."
         }
       ]
     },

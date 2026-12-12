@@ -247,7 +247,10 @@
       },
       "paragraphs": [
         {
-          "en": "The table settings let you choose starting chips, the small blind and the ante. The big blind is always twice the small blind. You can set how many hands or minutes pass between blind increases and how much they multiply, or turn increases off altogether. New blind levels take effect at the start of a hand."
+          "en": "When you create the table, choose how many chips each player starts with and set the small blind and ante. The big blind is always twice the small blind."
+        },
+        {
+          "en": "You can keep the blinds fixed or raise them every few hands or minutes. Choose the interval and the multiplier. If you choose minutes, only playing time counts. Breaks between hands do not count. The new blinds take effect at the start of the next hand."
         },
         {
           "en": "There is no decision time limit by default. If you enable one, running out of time folds your hand, even if you could have checked. The exception is exchanging cards after going all-in: you keep all your cards and remain in the hand."

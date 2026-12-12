@@ -1,5 +1,6 @@
 # encoding: UTF-8
 require_relative 'text_selection'
+require_relative 'shared_text'
 require_relative 'text_library_dialog'
 
 module GameRoomTyping
@@ -28,18 +29,23 @@ module GameRoomTyping
       alert(_('The selected text cannot be used. Check its characters and size before choosing it again.'))
       nil
     end
-  end
 
-  # Called by the existing start boundary, without opening UI from its worker.
-  class TextStartGuard
-    using GameRoomLocalization::Translations
+    def start_error(options, players, owner, transport, table)
+      return unless options['variant'] == 'free' && TextSelection.descriptor(options)
+      item = TextSelection.resolve(options, TextLibrary.new(@program))
+      return _('The selected text is no longer available on this computer. Choose it again in the table settings before starting.') unless item
+      return unless SharedText.required?(options, players, owner: owner)
 
-    def initialize(program); @program = program; end
-
-    def consume(options)
-      return true unless options['variant'] == 'free' && TextSelection.descriptor(options)
-      return true if TextSelection.resolve(options, TextLibrary.new(@program))
-      _('The selected text is no longer available on this computer. Choose it again in the table settings before starting.')
+      # On trim, the room checkpoint and game start remain. Reserve one
+      # further packet per player for results, in addition to the round start.
+      limits = transport.game_action_limits(table).dup
+      return if limits.empty?
+      limits['max_stack_entries'] = limits['max_stack_entries'].to_i - 2 - players.size
+      packet = {session_id: 2_000_000_000, actor: players.max_by { |name| JSON.generate(name).bytesize }}
+      SharedText.parts(item, game_id: @game.id, round: 0, packet: packet, limits: limits, normalized: true)
+      nil
+    rescue ArgumentError => error
+      GameRoomContent.utf8(error.message)
     end
   end
 end

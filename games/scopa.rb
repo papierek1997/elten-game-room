@@ -16,6 +16,9 @@ module GameRoomGames
     def name; 'Scopa'; end
     def round_timing_end_kinds; [:score]; end
     def maximum_players; 6; end
+    def session_history_capacity(options)
+      32_768 if normalize_options(options)['score_limit'].to_i >= 100
+    end
     def short_description
       _("Capture cards by matching their values, and clear the table for extra points.")
     end

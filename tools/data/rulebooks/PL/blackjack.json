@@ -67,10 +67,10 @@
       },
       "paragraphs": [
         {
-          "pl": "Po ostatnim rozdaniu wygrywa osoba z największą liczbą żetonów. Przy najwyższym równym saldzie jest remis. Domyślnie gracie przez 10 rund, zaczynając po 100 żetonów. Jeśli zabraknie żetonów wszystkim graczom, mecz kończy się wcześniej."
+          "pl": "Po ostatnim rozdaniu wygrywa osoba z największą liczbą żetonów. Jeśli kilka osób dzieli pierwsze miejsce, wygrywają razem. Remis jest wtedy, gdy wszyscy mają taki sam wynik. Domyślnie gracie przez 10 rund, zaczynając po 100 żetonów. Jeśli zabraknie żetonów wszystkim graczom, mecz kończy się wcześniej."
         },
         {
-          "pl": "W wariancie rozszerzonym naciśnij D, aby podwoić stawkę i dobrać dokładnie jedną kartę. Klawiszem P rozdzielisz parę kart tej samej wartości na dwie ręce, wpłacając drugą stawkę. Obie ręce rozgrywasz osobno, ale nie można ich ponownie rozdzielić ani podwoić. Po rozdzieleniu asów dostajesz tylko po jednej karcie. 21 po rozdzieleniu nie jest blackjackiem."
+          "pl": "W wariancie rozszerzonym naciśnij D, aby podwoić stawkę i dobrać dokładnie jedną kartę. Klawiszem P rozdzielisz dwie karty tej samej rangi, na przykład dwie damy, na dwie ręce, wpłacając drugą stawkę. Obie ręce rozgrywasz osobno, ale nie można ich ponownie rozdzielić ani podwoić. Po rozdzieleniu asów dostajesz tylko po jednej karcie. 21 po rozdzieleniu nie jest blackjackiem."
         }
       ]
     },

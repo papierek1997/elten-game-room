@@ -343,7 +343,8 @@ module GameRoomScreens
 
     def initialize(values, games:, program: nil, preset_editor: nil, preset_writer: nil,
       table_watch_available: true, table_watch_loader: nil, table_watch_unavailable: -> { nil },
-      music_pack: nil, change_music_pack: nil)
+      music_pack: nil, change_music_pack: nil, valid: nil)
+      @valid = valid
       @program = program
       @table_watch_unavailable = table_watch_unavailable
       @values = values.to_h
@@ -442,6 +443,7 @@ module GameRoomScreens
         [widget_enabled, widget_games, widget_unavailable, widget_contacts, presets].compact
       ]
       form = PresetSettingsForm.new([sections] + groups.flatten + [save_button, cancel_button], program: @program, quiet: true)
+      form.close_unless(&@valid) if @valid
       form.preset_target = -> { sections.index.to_i == 4 ? presets : nil }
       # Function-key edits in Settings affect the same staged values as the
       # lists. Cancel discards both; Save persists them together, without I/O
@@ -460,8 +462,9 @@ module GameRoomScreens
       if @table_watch_loader
         loaded = false
         form.add_timer(FormTimer.new(0.1, repeat: true) do
-          next if loaded
+          next if loaded || (@valid && !@valid.call)
           snapshot = @table_watch_loader.call
+          next if @valid && !@valid.call
           next if snapshot[:state] == :loading
           loaded = true
           previous = watched_games
@@ -486,6 +489,7 @@ module GameRoomScreens
         end)
       end
       save_button.on(:press) do
+        next form.resume if @valid && !@valid.call
         # Native ListBox leaves Enter to the form's accept button. Handle it
         # only here, not again in :select, so one press opens one editor.
         if presets && form.fields[form.index.to_i].equal?(presets)
@@ -497,7 +501,7 @@ module GameRoomScreens
       end
       cancel_button.on(:press) { form.resume }
       form.wait
-      return nil if action != :save
+      return nil if action != :save || (@valid && !@valid.call)
 
       # Assignments are independent, immediately saved operations. Returning
       # an opening-time copy here could undo them when Settings is accepted.

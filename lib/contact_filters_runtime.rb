@@ -60,11 +60,14 @@ module GameRoomContactFiltersRuntime
       # Creating this cache does not request contacts when filters are disabled.
       allowed = nil
     end
-    if allowed == nil
+    # Contacts can become available after mapping already suppressed this
+    # receipt. Let the usual tick rebuild it using the fresh filters.
+    if allowed.nil? || (!deferred && allowed && presentation.is_a?(GameRoomContacts::AwaitingContacts))
       contacts_cache
       @contact_pending.add(notification, active: contact_notice_active_ids&.include?(notification.id.to_i))
     end
-    if allowed != true || (!deferred && @contact_pending&.settled?(notification))
+    if allowed != true || (!deferred && @contact_pending &&
+        (@contact_pending.settled?(notification) || @contact_pending.pending?(notification)))
       presentation&.suppress_default!
       return false
     end

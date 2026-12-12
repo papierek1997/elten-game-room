@@ -94,8 +94,8 @@ assert(gateway.rows['Bob'].none?(&:revoked), 'Wrong authenticated endpoint revok
 broker, gateway, app, table, invitation = invitation_account_fixture
 original_endpoint = app.transport.instance_variable_get(:@program).live_sessions
 establish = app.method(:establish_invited_table_transport)
-app.define_singleton_method(:establish_invited_table_transport) do |row|
-  result = establish.call(row)
+app.define_singleton_method(:establish_invited_table_transport) do |row, &admission|
+  result = establish.call(row, &admission)
   replace_invitation_account(broker, app, :both)
   result
 end

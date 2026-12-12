@@ -13,7 +13,7 @@ module GameRoomStatistics
 
     attr_reader :store, :last_error, :work_status
 
-    def initialize(program:, user:, queue: nil, store: nil, clock: nil,
+    def initialize(program:, user:, queue: nil, store: nil, clock: nil, login: nil,
       current_user: -> { Session.name }, trigger: nil, storage: program, enabled: -> { true },
       clock_ready: nil, synchronize_clock: -> { GameRoomClock.synchronize },
       monotonic: -> { Process.clock_gettime(Process::CLOCK_MONOTONIC) })
@@ -26,7 +26,7 @@ module GameRoomStatistics
       @undated_activity = {}
       @queue = queue || Queue.new(storage: storage, user: @user, before_write: -> { check_context!(@flush_token) })
       @store = store || Store.new(app_uuid: program.respond_to?(:server_app_uuid) ? program.server_app_uuid : program.class.server_app_uuid,
-        user: @user, current_user: current_user)
+        user: @user, login: login, current_user: method(:active_store_user))
     rescue StandardError => error
       failed(error)
     end
@@ -114,6 +114,11 @@ module GameRoomStatistics
         return true
       end
       confirmed = @store.write_batch(entries.map(&:last), cancellation_token: token)
+      if confirmed == :busy
+        check_context!(token)
+        @work_status = :more
+        return true
+      end
       unless confirmed.instance_of?(Integer) && confirmed.between?(1, entries.length)
         raise Unavailable, "Statistics upload was not confirmed"
       end
@@ -183,6 +188,12 @@ module GameRoomStatistics
         @enqueue_mutex.synchronize { @undated_activity.delete(key) if @undated_activity[key].equal?(instants) }
       end
       true
+    end
+
+    # Interactive reads use a screen token rather than an upload job token.
+    # Apply the service lifetime and access check between their pages too.
+    def active_store_user
+      @current_user.call if !@closed && @enabled.call
     end
 
     def check_context!(token = nil)

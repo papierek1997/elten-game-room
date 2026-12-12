@@ -97,6 +97,42 @@ begin
   T::ServerScheduleOverview.new(program:program,workspace:workspace,owner:owner,mode: :results,initial_phase_id:ids.first,
     publication:{'title'=>'Real compact history','__insertion_user'=>'alpha','publication_key'=>'history-ui'}).run
   driver.finish
+  # Two draws keep the sporting title but add two distinct selectable attempts.
+  finals = []
+  2.times do
+    candidate = store.current.fetch('candidate')
+    finals << candidate['schedule_id']
+    receipts[candidate['schedule_id']] = candidate['matches'].map do |match|
+      {'kind'=>'ordinary-match-result-v1', 'match_id'=>match['match_id'], 'leg'=>match['leg'],
+       'summary'=>{'participants'=>match['players'].sort, 'winners'=>[], 'draw'=>true, 'scores'=>nil, 'event_count'=>9}}
+    end
+    store.advance(expected_schedule_id:candidate['schedule_id'])
+  end
+  observed = store.current
+  assert_equal(ids, T::PhaseDescription.transitions(observed).map { |row| row['phase_id'] })
+  response = observed.merge('storage'=>'confirmed', 'results'=>reader.call(observed['candidate'],root).merge('schedule_id'=>observed['candidate']['schedule_id']))
+  cached = response.reject { |key,_| key == 'storage' }
+  driver = TournamentNativeDriver.new
+  driver.step('Tournament matches') do |form|
+    phases = TournamentIndividualUI::F.field(form, 'Tournament phase')
+    assert_equal(['Quarterfinals', 'Semifinals', 'Final (1)', 'Final (2)', 'Final (3)'], phases.options)
+    assert_equal('Matches — Final (3); completed: 0/1', form.fields.first.options.first)
+    phases.index = 2
+    phases.trigger(:move)
+  end
+  driver.step('Tournament matches', [27]) do |form|
+    assert_equal('Matches — Final (1); completed: 1/1', form.fields.first.options.first)
+  end
+  T::ServerScheduleOverview.new(program:program, workspace:workspace, owner:owner,
+    publication:{'title'=>'Real compact history','__insertion_user'=>'alpha','publication_key'=>'history-ui'}).run
+  driver.finish
+  driver = TournamentNativeDriver.new
+  driver.step('Standings — Final (2)', [27]) do |form|
+    assert_equal(3, TournamentIndividualUI::F.field(form, 'Tournament phase').index)
+  end
+  T::ServerScheduleOverview.new(program:program, workspace:workspace, owner:owner, mode: :results, initial_phase_id:finals.last,
+    publication:{'title'=>'Real compact history','__insertion_user'=>'alpha','publication_key'=>'history-ui'}).run
+  driver.finish
 ensure
   program.class.singleton_class.remove_method(:tournament_view_snapshot) if program.class.respond_to?(:tournament_view_snapshot)
   program.finalize

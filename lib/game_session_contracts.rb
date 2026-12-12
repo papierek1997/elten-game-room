@@ -77,7 +77,7 @@ module GameRoomSessionContracts
   # replay requires a new capture, even when count and final ID did not change.
   # This token is local to publication, never a substitute for commit checks.
   class ViewRevision
-    attr_reader :revision
+    attr_reader :identity, :revision
 
     def initialize(session:, replay:, repository:)
       log = replay.accepted_events

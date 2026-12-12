@@ -8,7 +8,7 @@
           "cs": "Čtyři hráči tvoří dvě dvojice, spoluhráči sedí naproti sobě. Každý dostane devět karet z balíčku 36, od šestky po eso. Hráč po rozdávajícím zvolí trumfy nebo přenechá volbu spoluhráči, který už musí rozhodnout. První zdvih vždy začíná hráč po rozdávajícím. V dalším rozdání rozdává další hráč."
         },
         {
-          "cs": "První karta určuje barvu. Na trumfový výnos musíš přiznat trumf, máš-li ho. Na jinou barvu můžeš přiznat nebo trumfovat; bez ní smíš odhodit. Nižší trumf než už zahraný smíš dát jen tehdy, nemáš-li jinou dovolenou kartu. Bere nejvyšší trumf, jinak nejvyšší karta vynesené barvy. Vítěz začíná další zdvih."
+          "cs": "První karta určuje barvu. Vynese-li někdo trumf, musíš přiznat trumf, pokud ho máš. Nemusíš ho přebíjet. Na jinou barvu můžeš přiznat nebo trumfovat; bez ní smíš odhodit. Jen při výnosu jiné barvy platí omezení: nižší trumf než ten, který už leží na stole, smíš přidat pouze tehdy, když nemáš jinou dovolenou kartu. Bere nejvyšší trumf, jinak nejvyšší karta vynesené barvy. Vítěz začíná další zdvih."
         }
       ],
       "title": {
