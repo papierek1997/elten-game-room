@@ -121,6 +121,17 @@ assert(store.publish_tower(run_code: retry_code, participants: %w[Alice Bob], ro
 published = store.tower_ranking.find { |row| row['run_code'] == retry_code }
 assert(store.published_tower_rounds(published).none? { |row| row.key?('history_key') }, 'final tower opt-out exposed partially uploaded lists')
 
+# Once a detail was committed without a list it cannot later be linked to
+# one. Do not upload unreferenced private content or force a fresh run.
+retry_code = 'f' * 64
+summary.define_singleton_method(:insert) { |_| nil }
+assert(store.publish_tower(run_code: retry_code, participants: %w[Alice Bob], rounds: no_lists) == :unavailable, 'summary failure without histories')
+summary.define_singleton_method(:insert, &original_insert)
+before_parts = tables.fetch('krowa_attempt_lists').rows.length
+assert(store.publish_tower(run_code: retry_code, participants: %w[Alice Bob], rounds: tower_rounds) == :history_conflict, 'changed consent not diagnosed')
+assert(tables.fetch('krowa_attempt_lists').rows.length == before_parts, 'Unlinkable lists sent on retry')
+assert(store.publish_tower(run_code: retry_code, participants: %w[Alice Bob], rounds: no_lists) == :published, 'retry without histories rejected')
+
 # The local gallery keeps the attempts belonging to the best actual result.
 profile_run = KrowaTestGame.new
 profile_run.automatic

@@ -65,9 +65,29 @@ module BilliardsPoolRulesTest
     fouls[:breaking] = false
     2.times do
       F.apply(fouls, F.result(fouls, first: 2, rails: [2]), call: 0)
+      if fouls[:fouls][0] == 2
+        fouls[:last] = F.result(fouls, first: 2, rails: [2])
+        text = GameRoomGames::Billiards.new.send(:event_text, 'shot', 'alice', fouls, {}, %w[Alice Bob])
+        assert_equal(1, text.scan('Two consecutive fouls').size, 'The second foul must warn its author once')
+      end
       F.apply(fouls, F.result(fouls, first: 1, rails: [1]), call: 0)
     end
     assert_equal([2, 0], fouls[:fouls])
+    game = GameRoomGames::Billiards.new
+    status = lambda do |state|
+      replay = GameRoomGames::Replay.new(players: %w[Alice Bob], state: state, current_player: %w[Alice Bob][state[:turn]])
+      spec = game.surface_spec(replay, 'Alice')
+      GameRoomBilliards::MatchPresentation.status(spec.rules.merge(options: spec.options, balls: spec.balls))
+    end
+    assert(status.call(fouls).include?('Two consecutive fouls'), 'Shift+P omitted the current player’s pending penalty')
+    win = Marshal.load(Marshal.dump(fouls))
+    win[:turn] = 1
+    assert(!status.call(win).include?('Two consecutive fouls'), 'Shift+P warned the wrong player')
+    win[:last] = F.result(win, first: 1, pots: [[9, 0]])
+    F.apply(win, win[:last], call: 0)
+    assert_equal(:rack_end, win[:phase])
+    text = game.send(:event_text, 'shot', 'Bob', win, {}, %w[Alice Bob])
+    assert(!text.include?('Two consecutive fouls'), 'A winning stroke inherited the opponent’s warning')
     F.apply(fouls, F.result(fouls, first: 2, rails: [2]), call: 0)
     assert_equal([0, 1], fouls[:racks])
     assert_equal(:rack_end, fouls[:phase])

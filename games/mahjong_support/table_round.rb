@@ -56,6 +56,10 @@ module GameRoomMahjong
       !result.nil? || flow.phase == :exhausted
     end
 
+    def riichi_sticks
+      (riichi_outcome || riichi_state).sticks
+    end
+
     def winning_result(seat, include_ura: true)
       robbed = flow.phase == :kong_reactions
       return nil if robbed && seat == flow.seat
@@ -183,7 +187,7 @@ module GameRoomMahjong
         raise ArgumentError, 'Swap-calling discard is forbidden' if blocked_discards.include?(Tiles.kind(tile))
         next_flow = flow.discard(seat: seat, tile: tile, generation: generation)
         next_round = with(flow: next_flow, blocked_discards: [], riichi_state: riichi_state&.after_discard(seat: seat))
-        offers = ClaimOffers.for_discard(next_flow, replacement_available: next_flow.replacement_available?,
+        offers = ClaimOffers.for_discard(next_flow, variant: variant, replacement_available: next_flow.replacement_available?,
           sets_allowed: variant != 'riichi' || !next_flow.wall.empty?,
           win_checker: ->(player, _hand, _tile) { !next_round.winning_result(player).nil? })
         if riichi_state

@@ -84,10 +84,10 @@ raise 'Chess context lookup failed' unless GameRoomLocalization.translate('queen
 raise 'Categories river context failed' unless GameRoomLocalization.translate('River', context: 'categories') == 'Река'
 raise 'Poker river context failed' unless GameRoomLocalization.translate('River', context: 'poker') == 'Ривер'
 
-singular = 'There is currently %{current} user at the table.'
-plural = 'There are currently %{current} users at the table.'
-{0=>'пользователей', 1=>'пользователь', 2=>'пользователя', 5=>'пользователей',
- 11=>'пользователей', 21=>'пользователь', 22=>'пользователя'}.each do |count, ending|
+singular = 'There is currently %{current} player at the table.'
+plural = 'There are currently %{current} players at the table.'
+{0=>'игроков', 1=>'игрок', 2=>'игрока', 5=>'игроков',
+ 11=>'игроков', 21=>'игрок', 22=>'игрока'}.each do |count, ending|
   actual = GameRoomLocalization.translate(singular, plural: plural, count: count) % {current: count}
   raise "Wrong Russian plural for #{count}: #{actual}" unless actual == "Сейчас за столом #{count} #{ending}."
 end

@@ -41,11 +41,19 @@ assert(other.calls.empty? && owner.calls == [:start], "Repeated launch rebuilt t
 assert($switchthread.equal?(thread) && $focus, "The native focus request targets the wrong UI thread")
 other.finalize
 assert(!other.finalized && owner.calls == [:start], "Discarded launch cleaned up the owner")
+module Session
+  class << self; attr_accessor :name, :token; end
+end
+Session.name, Session.token = 'Alice', 'first'
+other.notification_action(:open_invitation, 7)
+Session.name, Session.token = 'Bob', 'second'
+other.notification_action(:open_invitation, 8)
+Session.token = 'third'
 other.notification_action(:open_invitation, 9)
 assert(other.calls.empty? && owner.calls == [:start], "An invitation ran in the wrong thread")
 commands << :dispatch
 Timeout.timeout(2) { completed.pop }
-assert(owner.calls.last == [:open_invitation, 9], "The original action was not delegated")
+assert(owner.calls == [:start, [:open_invitation, 9]], "A delayed action was delegated to another login")
 commands << :stop
 assert(Timeout.timeout(2) { thread.value } == :owner_result, "Entry return value changed")
 assert(other.program_main == :original_result, "Closing did not release ownership")
@@ -73,6 +81,12 @@ assert(other.calls.last == [:table, 91], "Notification's existing widget admissi
 # A cold widget request only schedules a fresh native scene. It must not open
 # a form inline, claim the main-screen callback as owner or finalize the widget.
 widget = SingleEntryProbe.new
+widget.launch_game_room_entry(:open_widget_table, 52)
+stale_scene = widget.calls.last[1]
+Session.name = 'Carol'
+stale_scene.program_main
+assert(stale_scene.calls.empty?, 'A previous account launched its table in a new session')
+stale_scene.finalize
 [
   [:open_widget_table, [53], [:widget, [:table, 53]]],
   [:create_table_from_widget, [nil], [[:create, nil]]],

@@ -95,7 +95,7 @@ module GameRoomTournaments
       list.find { |record| record['kind'] == kind && record['intent_id'] == intent_id }
     end
 
-    def prepare(kind:, intent_id:, values:)
+    def prepare(kind:, intent_id:, values:, supersede: nil)
       validate_intent(kind, intent_id)
       kind, intent_id = kind.dup, intent_id.dup
       validate_values(kind, values)
@@ -110,6 +110,7 @@ module GameRoomTournaments
           raise Conflict, :intent_conflict unless original.eql?(content)
           next freeze_tree(existing)
         end
+        supersede_unclaimed_changes(document['operations'], kind, values, supersede) if supersede
         raise Invalid, :operation_limit if document['operations'].length >= MAX_OPERATIONS
 
         record = {'id' => SecureRandom.uuid, 'revision' => 1, 'status' => 'prepared',
@@ -189,6 +190,23 @@ module GameRoomTournaments
     end
 
     private
+
+    # A new organizer action can replace an interrupted edit only before
+    # claim. Compare and replace under the same lock as claim, in one write.
+    # A concurrent claim or another preparation always wins this race.
+    def supersede_unclaimed_changes(operations, kind, values, expected)
+      raise Invalid, :invalid_kind unless %w[amendment cancellation].include?(kind)
+      pending = operations.select do |item|
+        %w[amendment cancellation].include?(item['kind']) &&
+          item['values']['tournament_id'] == values['tournament_id'] &&
+          %w[prepared attempted].include?(item['status'])
+      end
+      revisions = pending.to_h { |item| [item['id'], item['revision']] }
+      unless revisions.eql?(expected) && pending.all? { |item| item['status'] == 'prepared' }
+        raise Conflict, :pending_operation
+      end
+      operations.reject! { |item| revisions.key?(item['id']) } unless revisions.empty?
+    end
 
     def verify_json_parser
       JSON.parse('{"key":0,"key":1}', allow_duplicate_key: false, create_additions: false)

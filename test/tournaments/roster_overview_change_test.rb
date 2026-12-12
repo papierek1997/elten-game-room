@@ -21,6 +21,11 @@ assert_equal(1, after[:rows].size)
 assert_equal(6, after[:rows].first['record']['evidence']['plan']['matches'].size)
 assert(after[:rows].first['record']['evidence']['plan']['matches'].none? { |m| m['players'].any? { |p| p['account'] == 'delta' } }, 'Removed participant remains in rebuilt fixtures')
 assert_equal(after[:rows], workspace.tournament_overview(**args)[:rows])
+state[:now] = T::TournamentTiming.starts_at(workspace.load['announcements'].first) + 1
+started = workspace.tournament_overview(**args)
+assert_equal(:confirmed, started[:state])
+assert_equal([after[:rows].first['record']], started[:rows].map { |item| item['record'] })
+assert_equal(2, I.with_connection(state, 'Organizator') { |c| c.tournament_catalog(publication_ref: state[:reference]).size })
 entry.close
 session.close
 state[:program].finalize

@@ -38,6 +38,13 @@ retained.handle_command("undo")
 assert(retained.state["ships"].length == 1 && retained.state["bow"] == -1, "cancel bow removed a ship")
 retained.handle_command("undo")
 assert(retained.state["ships"].empty?, "manual undo failed")
+[[[3, 0], [0, 0], "D1 to A1", [0, 1, 2, 3]], [[0, 3], [0, 0], "A4 to A1", [0, 10, 20, 30]]].each do |bow, stern, range, cells|
+  retained.fields.first.trigger(:select, bow)
+  retained.fields.first.trigger(:select, stern)
+  assert($setup_speech.last.start_with?("Ship placed from #{range}."), "Reversed bow and stern in #{range}")
+  assert(retained.state["ships"] == [cells], "Speech order changed the saved grid")
+  retained.handle_command("undo")
+end
 assert(GameSurfaces.build(game.surface_spec(empty, "Alice")).fields.first.is_a?(ListBox), "new game inherited manual choice")
 assert(GameSurfaces.build(game.surface_spec(empty, "Bob"), state: manual.state).fields.first.is_a?(ListBox), "another player inherited placement")
 

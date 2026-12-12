@@ -1,4 +1,5 @@
 # encoding: UTF-8
+require 'digest'
 require_relative 'registration_projection'
 
 module GameRoomTournaments
@@ -7,6 +8,13 @@ module GameRoomTournaments
     Data = Publication::Data
     Invalid = Publication::Invalid
     module_function
+
+    # Schedules hash the canonical key order. Editing a publication uses a
+    # different, column-ordered generation; do not compare the two digests.
+    def publication_digest(row)
+      content = Publication::COLUMNS.to_h { |key| [key, row.fetch(key)] }
+      Digest::SHA256.hexdigest(JSON.generate(Data.copy(content, max_bytes: 262_144)))
+    end
 
     def build(projection:, publication_ref:, backend_identity:, observed_at:)
       unless RegistrationProjection === projection && projection.instance_of?(RegistrationProjection) && projection.frozen?

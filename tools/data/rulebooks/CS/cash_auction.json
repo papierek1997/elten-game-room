@@ -25,7 +25,7 @@
           "cs": "Kolo štěstí oznámí kategorii otázky i název sady. Otázka bude pocházet z této kategorie v uvedené sadě. Každý hráč, který je dosud ve hře, vloží do společného banku 100 bodů. Kdo na vklad nemá, je trvale vyřazen. Body, které už v banku jsou, v něm zůstávají."
         },
         {
-          "cs": "Všichni přihazujete současně, takže nemusíš čekat na tah. Na začátku aukce zadej částku a potvrď ji Enterem. Po přijetí nabídky se pole vyprázdní. Pokud je částka příliš nízká nebo příliš vysoká, hra ti řekne proč a můžeš rovnou zadat jinou. Uslyšíš číslo kola, výši banku, nejvyšší nabídku a jméno hráče, který ji podal."
+          "cs": "Přihazovat můžete všichni najednou. V poli pro nabídku je předem označená nejnižší částka, kterou můžeš nabídnout. Stačí stisknout Enter. Chceš-li nabídnout víc, napiš novou částku a potvrď ji Enterem. Když během psaní někdo přihodí, tvůj údaj se nezmění. Pokud zadáš příliš nízkou nebo vysokou částku, hra ti vysvětlí proč a označí nové minimum."
         },
         {
           "cs": "Po nabídce vyvolávač volá poprvé, podruhé a potřetí, běžně po třech sekundách. Po třetím vyvolání zůstává ještě jeden interval na nabídku; až přiklepnutí dražbu uzavře. Každé zvýšení spustí volání znovu. Při výchozím nastavení se dražba uzavře po dvanácti sekundách bez nové nabídky. Bez nabídky se bank převádí dál."
@@ -42,13 +42,16 @@
       },
       "paragraphs": [
         {
-          "cs": "Nabídka udává celkovou částku, kterou dáváš do této aukce navíc k počátečnímu vkladu. První nabídka musí být alespoň tak vysoká jako počáteční vklad, i když sázíš všechny body. Každá nabídka musí převýšit dosud nejvyšší nabídku. Každý dražící platí okamžitě. Body se nevracejí ani hráčům, kteří později aukci prohrají."
+          "cs": "Nabídka udává, kolik bodů celkem dáš v této aukci navíc k povinnému vkladu. První nabídka musí dosáhnout alespoň výše vkladu, i když sázíš vše."
         },
         {
-          "cs": "Při zvýšení vlastní nabídky doplatíš pouze rozdíl. Po nabídce 100 tedy zvýšení na 250 stojí dalších 150. Nabídnout můžeš nejvýše součet zbývajících bodů a bodů, které už jsi v této aukci zaplatil za nabídky."
+          "cs": "Přihodit musíš nejméně 10 % z nejvyšší nabídky nebo 25 % z povinného vkladu. Platí vyšší z obou částek, zaokrouhlená nahoru na celé body. Při vkladu 100 bodů stačí zvýšit nabídku ze 100 na 125, ale po nabídce 500 už musíš nabídnout alespoň 550."
         },
         {
-          "cs": "Pokud ti ještě zbývají body, můžeš vsadit vše stisknutím A v poli částky. Vsadíš všechny zbývající body; platby za dřívější nabídky v této aukci se přičtou k celkové částce. Můžeš také napsat tuto celkovou částku a potvrdit ji Enterem. Pokud převýší nejvyšší nabídku, aukci okamžitě ukončíš a získáš otázku nebo černou truhlu. Nikdo už nemůže přihodit. Jestliže tvá dostupná celková částka není vyšší než vedoucí nabídka, nemůžeš přihodit ani vsadit vše."
+          "cs": "Za přijatou nabídku zaplatíš hned a body se ti nevrátí, ani když aukci prohraješ. Při zvýšení vlastní nabídky doplatíš jen rozdíl. Například zvýšení ze 100 na 250 tě stojí dalších 150 bodů."
+        },
+        {
+          "cs": "Chceš-li vsadit vše, stiskni v poli částky A. K dosavadní nabídce se přičtou všechny tvé zbývající body. Můžeš také zadat tento součet a stisknout Enter. Když sázíš vše, smíš přihodit méně než obvykle, ale stále musíš překonat nejvyšší nabídku. Aukce tím ihned končí a získáš právo odpovědět na otázku nebo černou truhlu."
         },
         {
           "cs": "Vlastní nabídku můžeš zvyšovat až do uzavření aukce. Vyhrává poslední přijatá nejvyšší nabídka. Nabídka doručená po termínu se odmítne, i když hlas ještě dočítá závěrečné oznámení."
@@ -76,16 +79,16 @@
       },
       "paragraphs": [
         {
-          "cs": "Nejprve se vyplatí výhra. Pokud vám po vyúčtování nezbudou žádné body nebo nemáte na vklad do další dražby, hned vypadáváte."
+          "cs": "Po aukci si všichni mohou přečíst otázku a odpovědi A až D, odpovídat však může jen vítěz aukce. Otázka je v textovém poli pouze pro čtení. Šipkou dolů přejdi na seznam odpovědí, šipkami vyber možnost a potvrď Enterem. Na odpověď není časový limit."
         },
         {
-          "cs": "Po aukci si všichni mohou přečíst otázku a odpovědi A až D, odpovídat však může jen vítěz aukce. Otázka je v textovém poli pouze pro čtení. Šipkou dolů přejdi na seznam odpovědí, šipkami vyber možnost a potvrď Enterem. Na odpověď není časový limit."
+          "cs": "Před odpovědí si vítěz dražby může jednou koupit nápovědu odstraňující dvě chybné možnosti. Stojí 10 % jeho zbývajících bodů, zaokrouhleno nahoru, nejméně jeden bod; tlačítko uvádí přesnou cenu. Platba se nevrací do banku. Bez bodů nápovědu koupit nelze."
         },
         {
           "cs": "Za správnou odpověď dostane vítěz aukce celý bank a nový bank začíná na nule. Po chybné odpovědi se vše převede do další aukce. Pokud jsi vsadil vše a po chybné odpovědi nemáš žádné body, jsi trvale vyřazen."
         },
         {
-          "cs": "Před odpovědí si vítěz dražby může jednou koupit nápovědu odstraňující dvě chybné možnosti. Stojí 10 % jeho zbývajících bodů, zaokrouhleno nahoru, nejméně jeden bod; tlačítko uvádí přesnou cenu. Platba se nevrací do banku. Bez bodů nápovědu koupit nelze."
+          "cs": "Nejdřív se vyplatí výhra. Pokud ti nezbyl ani bod, vypadáváš ze hry. Jestliže se bude konat další aukce, vypadáváš i tehdy, když nemáš na povinný vklad."
         }
       ]
     },
@@ -116,10 +119,10 @@
       },
       "paragraphs": [
         {
-          "cs": "Běžná hra má osm zodpovězených otázek, správně či chybně. Truhly a dražby bez nabídek se nepočítají. Hra končí také při nejvýše jednom zbývajícím hráči. Před oznámením výsledku všichni otevřou truhly a jejich obsah se započítá do konečného skóre."
+          "cs": "Zápas obvykle končí po osmi zodpovězených otázkách bez ohledu na správnost odpovědí. Aukce truhel ani aukce bez nabídek se nepočítají. Zápas může skončit dřív, pokud ve hře zůstane jediný hráč nebo všichni vypadnou. Před vyhlášením výsledku se automaticky otevřou všechny truhly."
         },
         {
-          "cs": "Po otevření všech truhel vyhrává hráč s nejvíce body z těch, kteří zůstali ve hře. Má-li několik zbývajících hráčů stejný nejvyšší zůstatek, hraje se až do zodpovězení další otázky se všemi zbývajícími hráči, nejen s vedoucími. Aukce truhel ani aukce bez nabídek tuto dohrávku neukončí. Před dalším porovnáním otevřete i nově získané truhly; podle potřeby se dohrávka opakuje. Nezůstane-li nikdo ve hře, zápas končí remízou."
+          "cs": "Po otevření truhel vyhrává ten, kdo má ze zbývajících hráčů nejvíc bodů. Při shodě na prvním místě se dohrávky účastní všichni zbývající hráči, kteří mají na další vklad, nejen ti v čele. Pokud na něj nikdo nemá, zápas končí remízou. Jinak hrajete, dokud někdo neodpoví na další otázku. Aukce truhel ani aukce bez nabídek se nepočítají. Před dalším porovnáním bodů se automaticky otevřou i nově získané truhly. Pokud se o první místo stále dělí více hráčů, dohrávka se opakuje."
         },
         {
           "cs": "S přečte zůstatky všech hráčů a počty jejich neotevřených truhel, také během dražby a otázky."
@@ -136,7 +139,7 @@
           "cs": "Před začátkem zvol v nastavení stolu jazyk otázek a jednu až tři sady Kvízu. Ve výchozím nastavení je označena pouze sada všeobecných znalostí ve zvoleném jazyce. Mezerníkem sady označuješ nebo odznačuješ, Enterem výběr potvrdíš. Kolo vybírá kategorie z označených sad. Každá zůstává spojena se svou sadou, takže se kategorie se stejným názvem z různých sad neslučují. Jazyk otázek se může lišit od jazyka rozhraní."
         },
         {
-          "cs": "Místo počátečních 10000 bodů lze nastavit celé číslo od 10 do 1000000. Povinný vklad na začátku aukce může být od 1 bodu až po celý počáteční zůstatek."
+          "cs": "Na začátku má každý hráč 10000 bodů. Místo toho můžeš zvolit libovolný počet bodů od 10 do 1000000. Povinný vklad musí být alespoň 1 bod a nesmí přesáhnout polovinu počátečního počtu bodů."
         },
         {
           "cs": "Lze zvolit 8 až 32 otázek a 1 až 5 sekund mezi vyvoláními. Výchozí hodnoty jsou osm otázek a tři sekundy. Bez sázky všeho se dražba uzavře po čtyřech intervalech bez zvýšení, s jedním intervalem po třetím vyvolání. Šanci na černou truhlu lze nastavit od 5 do 15 %, výchozí je 10 %."
@@ -150,10 +153,10 @@
       },
       "paragraphs": [
         {
-          "cs": "Ctrl+B: označí aktuální otázku k nahlášení, Ctrl+Shift+B předchozí. Problém popíšete po opuštění stolu."
+          "cs": "Ctrl+B: označí aktuální otázku k nahlášení, Ctrl+Shift+B předchozí. Problém popíšeš po opuštění stolu."
         },
         {
-          "cs": "Enter v poli částky: odeslat napsanou nabídku."
+          "cs": "Enter v poli částky: potvrď navrženou nebo zadanou nabídku."
         },
         {
           "cs": "A v poli částky: vsadit vše. Pokud tvá celková částka převýší nejvyšší nabídku, okamžitě vyhraješ aukci."

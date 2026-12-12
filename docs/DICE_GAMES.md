@@ -54,8 +54,10 @@ Do not confuse this with Liar's dice's commitment protocol below.
 
 Bots use their own dice, public throw limit, balances and eligible
 pot layers, not completed opponents' hands. Unknown strength is approximated
-by the best of the public number of independent full throws; this is a bounded
-heuristic, not an exact retained-dice opponent solver. Raises model matching
+using a bounded model of which dice a player would keep to improve the
+percentile of the final hand. When the opener sets the throw limit, stopping
+also limits the opponents' rolls in the evaluation. This is an estimate,
+not knowledge of hidden decisions. Raises model matching
 solvent opponents and cap exposure. Regression: `poker_hidden_test.rb` compares
 action values, chosen actions and subsequent RNG state with opposite hidden
 hands; pot tests retain independent probability and production-settlement

@@ -142,7 +142,7 @@ class TableActivityRepository
     if native_live_sessions?
       # Always read the validated projection. Caching only the final ID/count
       # would miss corrected earlier records or a rejoined room generation.
-      rows = @transport.activity_records(table)
+      rows = viewer.to_s.strip.empty? ? @transport.activity_records(table) : @transport.activity_records(table, current_visit: true)
       entries = native_entries(rows, table)
       entries = entries.last([[limit.to_i, 1].max, TABLE_LIMIT].min)
       return entries_for_current_visit(entries, table, viewer)
@@ -166,12 +166,16 @@ class TableActivityRepository
   def global_entries(tables: nil, limit: GLOBAL_LIMIT)
     # Named bot records use message for their identity. An empty-message
     # filter would hide them; the kind allowlist below still excludes chat.
-    activity_table
+    rows = activity_table
       .select(
         order: [["__id", "desc"]],
         limit: GLOBAL_LIMIT
       )
       .to_a
+    # Advance only through rows actually fetched, even when some are not
+    # eligible for display. A failed fetch must not establish a baseline.
+    yield rows.map { |row| row_id(row) }.max.to_i if block_given?
+    rows
       .filter_map do |row|
         next if !GLOBAL_KINDS.include?(row["kind"].to_s)
 
@@ -186,17 +190,18 @@ class TableActivityRepository
       .last([[limit.to_i, 1].max, GLOBAL_LIMIT].min)
   rescue EltenLink::Error => error
     Log.warning("ELTEN Game Room could not load lobby activity: #{error.class}: #{error.message}") if defined?(Log)
-    []
+    nil
   end
 
   def latest_global_id
     rows = activity_table.select(
       order: [["__id", "desc"]],
       limit: 20
-    ).to_a.select { |row| GLOBAL_KINDS.include?(row["kind"].to_s) }
-    return 0 if rows.empty?
-
-    rows.map { |row| row_id(row) }.max.to_i
+    ).to_a
+    latest = rows.find { |row| GLOBAL_KINDS.include?(row["kind"].to_s) }
+    # A full page of chat can hide an arrival just outside this probe.
+    latest ||= rows.first if rows.length == 20
+    latest ? row_id(latest) : 0
   rescue EltenLink::Error => error
     Log.warning("ELTEN Game Room could not check lobby activity: #{error.class}: #{error.message}") if defined?(Log)
     nil

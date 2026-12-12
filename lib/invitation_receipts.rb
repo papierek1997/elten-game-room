@@ -159,7 +159,8 @@ module GameRoomInvitationReceipts
 
     metadata = notification.metadata.to_h
     recipient = metadata["user"].to_s
-    if !recipient.empty? && recipient.casecmp(notification.sender.to_s) == 0
+    if !recipient.empty? && recipient.casecmp(notification.sender.to_s) == 0 &&
+        GameRoomInvitationIdentity.valid_notification_metadata?(metadata)
       row = InvitationRepository.sent_for_receipt(metadata["invitation_id"], table_id: metadata["table_id"],
         recipient: recipient, sender: user, live_session_id: metadata["live_session_id"])
       response = metadata["response"].to_s

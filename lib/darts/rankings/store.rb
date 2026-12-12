@@ -3,6 +3,7 @@ require 'json'
 require_relative 'result'
 require_relative 'record_codec'
 require_relative '../../game_room_analytics_client'
+require_relative '../../network_errors'
 
 module GameRoomDartsRankings
   class Store
@@ -15,24 +16,27 @@ module GameRoomDartsRankings
     CATEGORIES = %w[triple average].freeze
     OPERATION_KEY = /\A[0-9a-f]{32}\z/
 
-    def initialize(app_uuid:, user:, client: nil, api: nil, current_user: -> { Session.name },
+    def initialize(app_uuid:, user:, login: nil, client: nil, api: nil, current_user: -> { Session.name },
       feedback_requested: ->(_key) { false }, on_feedback: nil, on_progression: nil,
       monotonic: -> { Process.clock_gettime(Process::CLOCK_MONOTONIC) }, enabled: -> { true })
+      @login = login
       @app_uuid, @user, @current_user = app_uuid.to_s, user.to_s.dup.freeze, current_user
       @client, @api = client || EltenLink::Client.new, api || EltenLink::Apps
       @feedback_requested, @on_feedback = feedback_requested, on_feedback
       @on_progression = on_progression
       @monotonic, @lock = monotonic, Mutex.new
-      @pending_unlocks = {}
+      @pending_unlocks, @limits = {}, {}
       @enabled = enabled
     end
 
     def write_batch(payloads, cancellation_token: nil)
-      @lock.synchronize do
+      GameRoomAnalyticsClient.try_upload(@lock) do
         @cache = nil
+        started = @monotonic.call
         public_table = personal_table = nil
         accepted = 0
         payloads.first(25).each do |source|
+          break if accepted.positive? && @monotonic.call - started >= 1.0
           check!(cancellation_token)
           case source['kind']
           when 'darts_result'
@@ -45,15 +49,18 @@ module GameRoomDartsRankings
             placements = []
             if source['publish'] == true
               public_table ||= public_table_for(cancellation_token)
-              write_public(public_table, payload, cancellation_token)
-              placements = public_placements(public_table, payload, cancellation_token) if feedback_wanted?(key)
+              top, = update_records(public_table, records_for(payload), cancellation_token, public: true)
+              if feedback_wanted?(key) && top.fetch(payload['difficulty']).values.any? { |entries| entries.any? { |e| e['key'] == key } }
+                placements = public_placements(public_table, payload, cancellation_token)
+              end
             end
+            check!(cancellation_token)
             deliver_feedback(payload, personal_record, placements, unlocked || @pending_unlocks[key])
             @pending_unlocks.delete(key)
           when 'darts_publish_saved'
-            validate_operation_source!(source)
-            personal_table ||= personal_table_for(cancellation_token)
-            records, = read_records(personal_table, cancellation_token, public: false)
+            # Old queue entries without an approved set cannot authorize a
+            # read of today's private results. Consume them without sharing.
+            records = approved_records(source)
             unless records.empty?
               public_table ||= public_table_for(cancellation_token)
               update_records(public_table, records, cancellation_token, public: true)
@@ -94,8 +101,17 @@ module GameRoomDartsRankings
       end
     end
 
-    def highest_unlocked_difficulty(cancellation_token: nil)
+    def saved_records(cancellation_token: nil)
       @lock.synchronize do
+        table = personal_table_for(cancellation_token)
+        records, = read_records(table, cancellation_token, public: false)
+        check!(cancellation_token)
+        RecordCodec.encode(records)
+      end
+    end
+
+    def highest_unlocked_difficulty(cancellation_token: nil)
+      GameRoomAnalyticsClient.try_upload(@lock) do
         table = personal_table_for(cancellation_token)
         _records, _rows, highest = read_records(table, cancellation_token, public: false)
         publish_progression(highest)
@@ -119,6 +135,16 @@ module GameRoomDartsRankings
       end
     end
 
+    def approved_records(source)
+      validate_operation_source!(source.except('records_json'))
+      return {} unless source.key?('records_json')
+      bytes = source['records_json']
+      raise InvalidResult unless bytes.is_a?(String) && bytes.bytesize <= Schema::RECORDS_BYTES
+      document = RecordCodec.decode_document(bytes, version:RECORDS_VERSION)
+      raise InvalidResult if document.unlocked_level
+      validate_record_set!(document.records)
+    end
+
     def feedback_wanted?(key)
       @on_feedback && @feedback_requested.call(key)
     end
@@ -140,11 +166,14 @@ module GameRoomDartsRankings
         current = ranked[index] if index
         {'category'=>category, 'place'=>current.fetch('place')} if current && index < DISPLAY_LIMIT
       end
-    end
-
-    def write_public(table, payload, token)
-      update_records(table, records_for(payload), token, public: true).first
-      true
+    rescue StandardError => error
+      # The write already succeeded. Replaying a confirmed publication to
+      # recover an optional notice would also block a subsequent withdrawal.
+      check!(token)
+      raise if GameRoomNetworkErrors.cancelled?(error)
+      raise unless error.is_a?(Unavailable) || error.is_a?(InvalidResult) ||
+        error.is_a?(IOError) || GameRoomNetworkErrors.expected?(error)
+      []
     end
 
     def write_personal(table, payload, token)
@@ -165,6 +194,12 @@ module GameRoomDartsRankings
         publish_progression(next_highest) unless public
         return [records, nil]
       end
+      # A withdrawal or compaction on another device can retire the source
+      # while we assemble the result. In that case the only safe publication
+      # is this operation's own approved input; leave all other rows alone.
+      if public && !rows.empty? && !public_sources_current?(table, rows, token)
+        merged, rows = incoming, []
+      end
       encoded = RecordCodec.encode(merged,
         unlocked_level: public ? nil : GameRoomDarts::Difficulty.level(next_highest))
       raise Unavailable, 'Darts ranking records are too large' if encoded.bytesize > Schema::RECORDS_BYTES
@@ -178,6 +213,7 @@ module GameRoomDartsRankings
       if unlocked && feedback_wanted?(progression_result.fetch('result_key'))
         @pending_unlocks[progression_result.fetch('result_key')] = unlocked
       end
+      check!(token)
       row = table.insert(values)
       check!(token)
       written = validate_record_document!(row, public: public, access: false, author: false)
@@ -187,6 +223,20 @@ module GameRoomDartsRankings
       remove_rows(table, rows, token)
       publish_progression(next_highest) unless public
       [merged, unlocked]
+    end
+
+    def public_sources_current?(table, rows, token)
+      ids = rows.map { |row| row.fetch('__id') }
+      ids.each_slice([100, @limits.fetch(true)].min).all? do |chunk|
+        current = GameRoomAnalyticsClient.lookup_pages(chunk, '__id', error: Unavailable, optional: true) do |pending|
+          check!(token)
+          page = table.select(where: {'__insertion_user'=>@user, '__id'=>{'in'=>pending}},
+            columns: ['__id'], limit: pending.size)
+          check!(token)
+          page
+        end
+        current.size == chunk.size
+      end
     end
 
     def withdraw_public(table, token)
@@ -211,14 +261,15 @@ module GameRoomDartsRankings
     end
 
     def read_records(table, token, public:)
+      limit = @limits.fetch(public)
       records, rows, cursor = {}, [], 0
       highest = GameRoomDarts::Difficulty::BASE_HIGHEST
       loop do
         check!(token)
         page = table.select(where: {'__insertion_user'=>@user, '__id'=>{'gte'=>cursor + 1}},
-          order: [['__id', 'asc']], include_access: true, limit: @limit)
+          order: [['__id', 'asc']], include_access: true, limit: limit)
         check!(token)
-        raise Unavailable, 'Invalid Darts personal record page' unless page.is_a?(Array) && page.length <= @limit
+        raise Unavailable, 'Invalid Darts personal record page' unless page.is_a?(Array) && page.length <= limit
         break if page.empty?
         page.each do |row|
           document = validate_record_document!(row, public: public, access: true, author: true)
@@ -350,13 +401,14 @@ module GameRoomDartsRankings
     end
 
     def public_rows(table, token)
+      limit = @limits.fetch(true)
       cursor, rows = 0, []
       loop do
         check!(token)
         page = table.select(where: {'__id'=>{'gte'=>cursor + 1}}, columns: %w[version records_json __id __insertion_user],
-          order: [['__id', 'asc']], limit: @limit)
+          order: [['__id', 'asc']], limit: limit)
         check!(token)
-        unless page.is_a?(Array) && page.length <= @limit
+        unless page.is_a?(Array) && page.length <= limit
           raise Unavailable, 'Invalid Darts public ranking page'
         end
         break if page.empty?
@@ -430,35 +482,31 @@ module GameRoomDartsRankings
     end
 
     def public_table_for(token)
-      check!(token)
-      client = GameRoomAnalyticsClient.new(@client, app_uuid: @app_uuid, tables: [Schema::TABLE],
-        error: Unavailable, cancellation_token: token)
-      definition = @api.schema(client, @app_uuid).dig('data', 'server', 'tables', Schema::TABLE)
-      check!(token)
-      permissions = definition.to_h.fetch('permissions', {}).to_h
-      unless definition.is_a?(Hash) && definition['visibility'] == 'public' && definition['unique_per_user'] == false &&
-          definition['columns'] == Schema::COLUMNS && %w[select insert delete].all? { |name| permissions[name] == true } &&
-          %w[update creator_share guest_share].none? { |name| permissions[name] == true }
-        raise Unavailable, 'Darts rankings are not available'
-      end
-      @limit = [[definition.dig('limits', 'max_select_limit').to_i, 1].max, 1000].min
-      @api.table(client, @app_uuid, Schema::TABLE)
+      table_for(token, public:true)
     end
 
     def personal_table_for(token)
+      table_for(token, public:false)
+    end
+
+    def table_for(token, public:)
       check!(token)
-      client = GameRoomAnalyticsClient.new(@client, app_uuid: @app_uuid, tables: [Schema::PERSONAL_TABLE],
+      name = public ? Schema::TABLE : Schema::PERSONAL_TABLE
+      columns = public ? Schema::COLUMNS : Schema::PERSONAL_COLUMNS
+      visibility = public ? 'public' : 'shared'
+      client = GameRoomAnalyticsClient.new(@client, login: @login, app_uuid: @app_uuid, tables: [name],
         error: Unavailable, cancellation_token: token)
-      definition = @api.schema(client, @app_uuid).dig('data', 'server', 'tables', Schema::PERSONAL_TABLE)
+      definition = @api.schema(client, @app_uuid).dig('data', 'server', 'tables', name)
       check!(token)
-      permissions = definition.to_h.fetch('permissions', {}).to_h
-      unless definition.is_a?(Hash) && definition['visibility'] == 'shared' && definition['unique_per_user'] == false &&
-          definition['columns'] == Schema::PERSONAL_COLUMNS && %w[select insert delete].all? { |name| permissions[name] == true } &&
-          %w[update creator_share guest_share].none? { |name| permissions[name] == true }
-        raise Unavailable, 'Darts personal records are not available'
+      permissions = definition['permissions'] if definition.is_a?(Hash)
+      unless permissions.is_a?(Hash) && definition['visibility'] == visibility &&
+          definition['unique_per_user'] == false && definition['columns'] == columns &&
+          %w[select insert delete].all? { |key| permissions[key] == true } &&
+          %w[update creator_share guest_share].none? { |key| permissions[key] == true }
+        raise Unavailable, public ? 'Darts rankings are not available' : 'Darts personal records are not available'
       end
-      @limit = [[definition.dig('limits', 'max_select_limit').to_i, 1].max, 1000].min
-      @api.table(client, @app_uuid, Schema::PERSONAL_TABLE)
+      @limits[public] = definition.dig('limits', 'max_select_limit').to_i.clamp(1, 1000)
+      @api.table(client, @app_uuid, name)
     end
 
     def valid_user?(user)

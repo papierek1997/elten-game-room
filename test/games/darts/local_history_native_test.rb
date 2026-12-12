@@ -35,8 +35,11 @@ class DartsHistoryLayout < Struct.new(:form, :surface, :history, :updates)
 end
 
 DuckChallengeNativeDriver.new
+def Session.token; 'private-history'; end
+Session.name = 'Alice' if Session.respond_to?(:name=)
+assert(Session.name == 'Alice', 'History test must run as the owner of the record')
 game, repository, feedback = GameRoomGames::Darts.new, DartsHistoryRepository.new, DartsHistoryFeedback.new
-preferences = {'private_records_in_history'=>true, 'mouse_input'=>false}
+preferences = {'private_records_in_history'=>true, 'sharing_account'=>'alice', 'mouse_input'=>false}
 program = Object.new
 program.define_singleton_method(:darts_preferences) { preferences }
 session = {'__id'=>7, '__players'=>['Alice'], '__table_owner'=>'Alice', '__statistics'=>{'id'=>'history-match'},
@@ -116,4 +119,19 @@ timer.fire
 assert(client.local_history_entries.empty? && history.items.none? { |text| text.include?('New personal') } &&
   SpeechOutput.calls.empty?, 'late result announced in the rematch')
 assert(remembered == [['expert','Alice']], 'the account lost its genuine unlock after leaving the match')
+personal = {'result_key'=>GameRoomDartsRankings::Result.key_for('rematch','Alice'), 'user'=>'Alice',
+  'difficulty'=>'normal','personal_record'=>{'score'=>299,'time_ms'=>3200},'placements'=>[]}
+feedback.values = [personal]
+client.frame(background:true)
+timer.fire
+assert(history.items.last.include?('299 points'), 'A fresh record failed to reach the original viewer')
+client.send(:queue_ranking_announcement, 'Pending private record')
+feedback.values = [personal]
+preferences['sharing_account'] = 'bob'
+Session.define_singleton_method(:name) { 'Bob' }
+SpeechOutput.reset
+timer.fire
+client.frame(background:true)
+assert(history.items.none? { |text| text.include?('New personal') } && client.local_history_entries.empty? &&
+  SpeechOutput.calls.empty?, 'A previous user’s Darts feedback remained in history or speech after switching users')
 puts 'PASS Darts late private history: actual form timer, native text control, quiet refresh and retained focus/draft'

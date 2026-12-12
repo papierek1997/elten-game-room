@@ -24,6 +24,13 @@ class InvitationResponseOutbox
     @clock, @current_user, @jobs, @lock = clock, current_user, {}, Mutex.new
   end
 
+  def decided?(key)
+    @lock.synchronize do
+      job = @jobs[key]
+      job && @clock.call < job[:expires]
+    end
+  end
+
   def submit(row, response, &sender)
     user = row["recipient"].to_s
     raise ArgumentError, "Invitation belongs to another user" unless @current_user.call.to_s.casecmp?(user)
@@ -62,7 +69,12 @@ class InvitationResponseOutbox
       job = @jobs.values.find { |item| item[:state] == :pending && item[:next_at] <= @clock.call }
       return unless job
       started = GameRoomBackground.admit(@worker) do
-        job[:send].call(job[:row], job[:response]) if @current_user.call.to_s.casecmp?(job[:user]) && @clock.call < job[:expires]
+        # A queued retry can outlive a logout and a new choice with the
+        # exact same invitation key. Inline admission still owns this lock.
+        current = @lock.owned? || @lock.synchronize { @jobs[job[:key]].equal?(job) }
+        if current && @current_user.call.to_s.casecmp?(job[:user]) && @clock.call < job[:expires]
+          job[:send].call(job[:row], job[:response])
+        end
       end
       return unless started
       job[:state] = :sending
@@ -78,6 +90,7 @@ class InvitationResponseOutbox
   end
 
   def failed(job, error)
+    return unless @jobs[job[:key]].equal?(job)
     if GameRoomNetworkErrors.transient?(error)
       job[:state] = :pending
       job[:next_at] = @clock.call + GameRoomNetworkErrors.retry_delay(error, normal: 15, rate_limit: 60)

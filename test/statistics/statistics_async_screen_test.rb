@@ -85,18 +85,19 @@ end
 # Returning to the in-flight selection must use its result, not discard it
 # in favour of a second read that might even fail. A requested year refresh
 # cannot, however, be satisfied by an in-flight data-only read.
-[:initial, :stronger].each do |mode|
+[:initial, :stronger, :refresh_then_revisit].each do |mode|
   runtime = TestTaskRuntime.new("statistics-revisit-#{mode}")
   gate, entered, reads, year_reads = Queue.new, Queue.new, [], 0
   Form.driver = lambda do |form|
     summary, periods, _table, refresh = form.fields.first(4)
-    if mode == :stronger
+    if mode != :initial
       Timeout.timeout(5) { Thread.pass while form.instance_variable_get(:@statistics_update).call }
       periods.index = 1
       periods.trigger(:move)
     end
     Timeout.timeout(5) { entered.pop }
     initial = periods.index
+    refresh.trigger(:press) if mode == :refresh_then_revisit
     periods.index = 2
     periods.trigger(:move)
     periods.index = initial
@@ -143,7 +144,10 @@ end
     case closing
     when :back then form.cancel_button.trigger(:press)
     when :escape then statistics_frame(form, keys: [27])
-    when :account then valid = false; statistics_frame(form)
+    when :account
+      valid = false
+      form.fields[1].on(:focus) { raise 'A previous login announced its period after the session changed' }
+      statistics_frame(form, keys: [9])
     when :runtime then runtime.close; statistics_frame(form)
     end
     assert(!form.instance_variable_get(:@wait) && !completed, "#{closing} waited for the blocked worker")
@@ -173,5 +177,17 @@ end
     gate << true
     runtime.close
   end
+end
+# A native wait sets @wait back to true. A login change before the initial
+# request must not open a form after the screen has disposed of its worker.
+runtime = TestTaskRuntime.new('statistics-invalid-before-wait')
+Form.driver = ->(*) { raise 'A closed statistics form was opened for a different login' }
+begin
+  Programs.with_runtime(runtime) do
+    GameRoomStatisticsScreen.new(program: Object.new, registry: registry, today: Date.new(2026, 10, 18),
+      valid: -> { false }, years_reader: ->(*) { raise 'Invalid years lookup' }, reader: ->(*) { raise 'Invalid read' }).run
+  end
+ensure
+  runtime.close
 end
 puts 'PASS responsive statistics: native UI, coalescing, stale results, no polling, Escape/Back/account/runtime during blocked I/O'

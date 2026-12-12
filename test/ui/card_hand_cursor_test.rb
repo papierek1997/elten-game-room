@@ -111,6 +111,13 @@ assert(layout.surface.fields.first.equal?(hand_field) && selected(layout.surface
 # returning from its separate colour choice.
 staged = GameRoomLayout::Screen.new(view_spec: layout_spec(hand_spec(%w[A B C D])), phase: :active)
 staged.surface.fields.first.index = 2
+provided = staged.surface.state
+snapshots = 0
+original_snapshot = staged.surface.method(:state)
+staged.surface.define_singleton_method(:state) { snapshots += 1; original_snapshot.call }
+staged.update(view_spec: layout_spec(hand_spec(%w[A B C D])), surface_state: provided,
+  history_items: [], user_items: [], users_header: "")
+assert(snapshots.zero?, "an unchanged hand was copied #{snapshots} extra times")
 colours = %w[red yellow green blue].map do |value|
   GameSurfaces::Card.new(id: value, label: value, value: value, choices: [], sort_keys: {})
 end

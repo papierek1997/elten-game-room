@@ -58,6 +58,9 @@ with_backend(context) do |backend, build, _, _, directory|
     value = a.copy(evidence)
     change.call(value)
     value['plan_digest'] = a.digest(value.slice('scope', 'plan'))
+    assert_raises(T::Publication::Invalid) do
+      T::FixedTeamNativePayload.plan_digests(value, anchor, registry: REGISTRY)
+    end
     error = assert_raises(T::Publication::Invalid) do
       T::FixedTeamNativePayload.from_execution_plan(evidence: value, expected_source: anchor,
         match_id: evidence['plan']['matches'][0]['match_id'], leg: 1, window_id: evidence['source']['windows'][0]['id'], registry: REGISTRY)

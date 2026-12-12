@@ -5,38 +5,66 @@
       "id": "play",
       "paragraphs": [
         {
-          "es": "Cada participante elige sus tres cartas al mismo tiempo que los demás; no hace falta esperar el turno."
+          "es": "En Corazones gana quien tenga menos puntos de penalización. Evita llevarte corazones y la dama de picas. Cada corazón vale 1 punto de penalización y la dama de picas vale 13. Las demás cartas no penalizan."
         },
         {
-          "es": "Cuatro personas juegan individualmente con 52 cartas; cada una recibe trece. Evita llevarte corazones y la dama de picas: cada corazón da un punto de penalización y esa dama trece. Las demás cartas no puntúan. El as es la más alta, seguido del rey, la dama y las demás hasta el dos. No hay triunfos."
-        },
-        {
-          "es": "En la primera mano pasa tres cartas a la izquierda; en las siguientes, a la derecha, enfrente y después conserva todas. Este ciclo de cuatro manos se repite. Pulsa Intro sobre cada carta que quieras pasar. La carta desaparece de tu mano al confirmarse el pase. Cuando todos hayan pasado tres, se intercambian y oyes las que has recibido. Quien tenga el dos de tréboles sale con él a la primera baza."
-        },
-        {
-          "es": "Jugad una carta por turno y asistid al palo si podéis. Sin ese palo puedes descartar cualquiera, salvo en la primera baza, donde debes evitar cartas de penalización si tienes otra. Gana la carta más alta del palo de salida y su jugador sale a la siguiente. Solo puedes salir de corazones después de que alguien descarte uno, a menos que solo tengas corazones."
+          "es": "Juegan cuatro personas, cada una por su cuenta. De las 52 cartas de la baraja, cada jugador recibe 13. El as es la carta más alta y el dos, la más baja. No hay triunfo."
         }
       ],
       "title": {
-        "es": "Cómo jugar a Corazones"
+        "es": "Objetivo"
+      }
+    },
+    {
+      "id": "passing",
+      "paragraphs": [
+        {
+          "es": "En la primera mano, pasa tres cartas al jugador de la izquierda. En la segunda, pásalas a la derecha y en la tercera, al jugador de enfrente. En la cuarta te quedas con todas tus cartas. Después se repite el ciclo."
+        },
+        {
+          "es": "Todos elegís las cartas a la vez. Selecciona una con las flechas y pulsa Intro para pasarla. La carta desaparece de tu mano. Pulsa V para saber cuántas has pasado. Cuando todos hayáis pasado tres cartas, oirás cuáles has recibido."
+        }
+      ],
+      "title": {
+        "es": "Intercambio de cartas"
+      }
+    },
+    {
+      "id": "tricks",
+      "paragraphs": [
+        {
+          "es": "Quien tenga el dos de tréboles debe salir con él. Los demás juegan una carta por turno. Esas cuatro cartas forman una baza. Elige una carta con las flechas y pulsa Intro para jugarla."
+        },
+        {
+          "es": "Si tienes cartas del palo de salida, debes jugar una de ellas. Si no, puedes descartar cualquier carta. En la primera baza solo puedes descartar un corazón o la dama de picas si todas tus cartas penalizan."
+        },
+        {
+          "es": "Quien juegue la carta más alta del palo de salida se lleva la baza y sale en la siguiente. Solo puedes salir de corazones si alguien ya ha descartado uno en una baza de otro palo o si solo te quedan corazones."
+        }
+      ],
+      "title": {
+        "es": "Cómo jugar una baza"
       }
     },
     {
       "id": "scoring",
       "paragraphs": [
         {
-          "es": "Tras las trece bazas se suman las penalizaciones. Si alguien recoge los trece corazones y la dama de picas, recibe cero y cada rival 26 puntos. El límite predeterminado es de 100 puntos; el anfitrión puede cambiarlo en los ajustes de la mesa antes de empezar. Cuando alguien alcanza ese límite, gana quien tenga el total más bajo. Si empatan los totales más bajos, se juega otra mano."
+          "es": "Tras las 13 bazas se suman a tu marcador las penalizaciones de las cartas que te has llevado. Si te llevas los 13 corazones y la dama de picas, recibes 0 puntos y cada rival recibe 26."
+        },
+        {
+          "es": "La partida acaba cuando alguien alcanza o supera el límite de penalización. El límite es de 100 puntos por defecto. El anfitrión puede cambiarlo al crear la mesa. Si hay empate en la puntuación más baja, se juegan más manos hasta que haya un único ganador."
         }
       ],
       "title": {
-        "es": "Puntuación y victoria"
+        "es": "Puntuación y fin de la partida"
       }
     },
     {
       "id": "controls",
       "paragraphs": [
         {
-          "es": "Ctrl+L: escucha las cartas de la última baza y quién se la llevó."
+          "es": "Ctrl+L: consulta qué cartas se jugaron en la última baza y quién se la llevó."
         },
         {
           "es": "Ctrl+P: alterna entre oír solo los nombres de las cartas y oír la jugada completa."

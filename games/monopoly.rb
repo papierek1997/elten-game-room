@@ -101,6 +101,22 @@ module GameRoomGames
       ]
     end
 
+    # Older auction logs can contain the next player's roll immediately
+    # after a mandatory jail fee left the buyer in debt.
+    def normalize_options(values)
+      result = super
+      if result["auction_unsold"] && values.is_a?(Hash) && values.fetch("auction_on_debt", values[:auction_on_debt]) == true
+        result["auction_on_debt"] = true
+      end
+      result
+    end
+
+    def new_game_options(values)
+      result = normalize_options(values)
+      result["auction_on_debt"] = true if result["auction_unsold"]
+      result
+    end
+
     def options_error(options, player_count: nil)
       values = normalize_options(options)
       return _("Auction decision time cannot be negative.") if values["auction_decision_time"].to_i < 0
@@ -406,7 +422,8 @@ module GameRoomGames
       return if state[:winner] || state[:phase] == :finished
       # A new debt ends this turn, not the next player's turn. Resolution is
       # available in the debtor's next awaiting_roll phase; roll validates cash.
-      if state[:phase] == :property_decision && state[:cash][state[:current_player]].to_i < 0
+      if state[:phase] == :property_decision && state[:cash][state[:current_player]].to_i < 0 &&
+          !state[:options]["auction_on_debt"]
         state[:phase] = :turn_complete
       end
       return if state[:phase] != :turn_complete || state[:current_player] == nil

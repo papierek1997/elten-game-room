@@ -12,6 +12,18 @@ module GameRoomTournaments
   class PublicText
     using GameRoomLocalization::Translations
 
+    def self.organizer_enrollment_notice(enrollment)
+      return if !enrollment || %w[confirmed withdrawn].include?(enrollment['status'])
+      full = enrollment['status'] == 'full' ||
+        (enrollment['status'] == 'blocked' && enrollment['reason'] == 'participant_limit_reached')
+      message = if full
+        _("Tournament published. You did not join because it is full.")
+      else
+        _("Tournament published, but organizer enrollment was not confirmed. Check Operations before joining again.")
+      end
+      GameRoomContent.utf8(message)
+    end
+
     def initialize(registry:, mode_label:, actor:, local_time: ->(seconds) { Time.at(seconds).getlocal })
       unless [mode_label, actor].all? { |value| value.is_a?(String) && !text(value).strip.empty? }
         raise ArgumentError, 'mode_label and actor must be explicit nonempty strings'
@@ -96,6 +108,10 @@ module GameRoomTournaments
     def description(publication, snapshot)
       game = @registry.build(publication.fetch('game'))
       settings = JSON.parse(publication.fetch('settings_json'))
+      schedule = TournamentTiming.schedule(publication)
+      optional = TournamentTiming.optional?(publication)
+      start = TournamentTiming.starts_at(publication, schedule) if optional
+      closing = TournamentTiming.closes_at(publication, start: start)
       lines = [pair(_("Tournament name"), publication.fetch('title')),
         pair(_("Game"), game.name),
         pair(_("Tournament format"), { 'round_robin' => _("Round robin"), 'groups_knockout' => _("Groups and knockout") }.fetch(settings.fetch('format'))),
@@ -104,14 +120,14 @@ module GameRoomTournaments
         pair(_("Multiplayer pairings"), { 'all_combinations' => _("All possible compositions"),
           'balanced_cycle' => _("Rotating compositions; equal appearances") }.fetch(settings.fetch('pairing'))),
         pair(_("Registration opens"), optional_date(publication.fetch('registration_opens_at'))),
-        pair(_("Registration closes"), optional_date(publication.fetch('registration_closes_at')))]
+        pair(_("Registration closes"), optional_date(closing))]
       notes = ScoringText.notes(publication.fetch('rules'))
       lines << pair(_("Organizer's notes"), notes) unless notes.empty?
       lines << ScoringText.display
-      if TournamentTiming.optional?(publication)
-        lines << pair(_("Tournament starts"),optional_date(TournamentTiming.starts_at(publication)))
-        lines << pair(_("Tournament deadline"),TournamentTiming.deadline_at(publication) ? local_date(TournamentTiming.deadline_at(publication)) : _("Not set"))
-        schedule=TournamentTiming.schedule(publication)
+      if optional
+        deadline = TournamentTiming.deadline_at(publication, schedule)
+        lines << pair(_("Tournament starts"),optional_date(start))
+        lines << pair(_("Tournament deadline"),deadline ? local_date(deadline) : _("Not set"))
         if (hours=schedule['daily_hours'])
           lines << text(_("Daily playing hours: %{start}–%{end} (%{zone}, fixed offset)."))%{
             start:hours['start'],end:hours['end'],zone:TournamentTiming.offset_label(hours['utc_offset_minutes'])}
@@ -137,7 +153,7 @@ module GameRoomTournaments
       [['knockout_wins_to',_("Wins required in knockout rounds")],['final_wins_to',_("Wins required in the final")]].each do |key,label|
         lines << pair(label,settings[key]) if settings.key?(key)
       end
-      JSON.parse(publication.fetch('schedule_json')).fetch('windows').each do |window|
+      schedule.fetch('windows').each do |window|
         window = viewer_window(window) if publication['timezone'] == 'UTC'
         lines << (text(_("%{start_date} %{start_time} to %{end_date} %{end_time}")) % {
           start_date: text(window.fetch('date')), start_time: text(window.fetch('start')),

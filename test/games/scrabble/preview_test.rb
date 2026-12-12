@@ -120,6 +120,35 @@ begin
   h.view('Watcher').deliver_message(sender, private_packet, NativeLiveSessionsBroker::MessageInfo.new('Watcher'))
   pump.call
   assert(remote.call('Watcher').first[:letter] == 'a', 'Private message entered the public preview lane')
+  # Changing table ownership does not change the current player or draft.
+  # The old form may be retained and may not emit a second edit.
+  clients.each_value { |c| c.update_table_control('__control_epoch' => 7); c.before_wait(replay, 'Alice') }
+  pump.call(6)
+  assert(remote.call('Watcher').first&.fetch(:letter) == 'a', 'Control transfer lost the unchanged draft')
+  # Miss all initial requests. A fresh author stream later in the same turn
+  # must trigger a new handshake, without continuous polling during silence.
+  clients['Watcher'].close
+  add.call('Watcher')
+  watcher = clients['Watcher']
+  watcher.update_table_control('__control_epoch' => 7)
+  watcher.before_wait(replay, 'Watcher')
+  [0.2, 2.1, 4.1, 8.1, 18.0].each do |step|
+    now += step
+    watcher.tick
+    h.transports['Alice'].take_game_previews(h.table['__id'], h.session['__id'])
+  end
+  sent = h.view('Watcher').sent_messages.size
+  now += 60
+  watcher.tick
+  assert(sent == h.view('Watcher').sent_messages.size, 'Idle client kept polling the server')
+  clients['Alice'].close
+  add.call('Alice')
+  clients['Alice'].update_table_control('__control_epoch' => 7)
+  clients['Alice'].before_wait(replay, 'Alice')
+  surfaces['Alice'].handle_command('word_place', 'slot' => 2)
+  pump.call(8)
+  assert(remote.call('Watcher').first&.fetch(:letter) == 't', 'Author returned after four missed snapshot attempts')
+  assert(announcements['Bob'] == previous_announcements, 'Recovering the preview announced historical edits')
   # A timeout, invalid submission, turn change or replacement changes the
   # replay revision/control scope; no preview may cross that boundary.
   state[:revision] += 1

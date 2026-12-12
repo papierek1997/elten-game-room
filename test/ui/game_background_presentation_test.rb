@@ -72,6 +72,19 @@ begin
       count = spoken.length
       screen.send(:process_new_events, old_replay, session: old_session, background: true)
       assert(spoken.length == count, 'Old snapshot replayed the previous game')
+      # On returning from another window the old foreground timer can fire
+      # before the form receives the new-session wake-up.
+      cues = []
+      h.game.define_singleton_method(:timer_announcements) do |view, _, now:|
+        cues << view
+        [['question-one', 'Clock', nil]]
+      end
+      screen.send(:announce_due_timers, old_replay, now: 115)
+      assert(cues.empty?, 'Stale foreground timer took the new game reminder')
+      screen.instance_variable_set(:@session, h.session)
+      screen.send(:announce_due_timers, h.replay('Alice'), now: 115)
+      assert(spoken.drop(count).map(&:first) == ['Clock'], 'The new game lost its reminder')
+      h.game.singleton_class.send(:remove_method, :timer_announcements)
     end
   ensure
     $currentthread = $mainthread
@@ -176,9 +189,21 @@ begin
   timed.send(:announce_due_timers, timer_replay, now: session_time)
   assert(timer_speech == ['5 seconds remain.', 'Time is up.'], 'Quiz deadline was lost or repeated on return')
   aborted = {session: {'__aborted'=>true}, snapshot: timer_snapshot}
+  old = GameRoomEventPresentation.new(clock: -> { 1.0 })
+  fired = []
+  finished = false
+  old.enqueue(replay: :playing, start: -> { [sound] }, finish: -> { fired << :decision })
+  timed.send(:event_presenter).event_presentation = old
+  old.advance
+  finished = true
   snapshot_runner.define_singleton_method(:presentation_snapshot) { aborted }
   timed.send(:present_background_session, snapshot_runner)
   assert(timed.instance_variable_get(:@background_timer_data).nil?, 'Aborted quiz retained its countdown')
+  timed.send(:present_background_session, snapshot_runner)
+  assert(fired.empty? && !old.busy?, 'Aborted session announced a queued decision')
+  assert(!timed.send(:prepare_presentation_session, {}), 'Aborted quiz revived from old foreground data')
+  assert(timed.send(:prepare_presentation_session, {'__id'=>3}, background: true), 'Abort suppressed the rematch')
+  assert(timed.send(:event_presenter).spoken_timer_announcements.empty?, 'Aborted quiz leaked timer keys')
 ensure
   screen&.send(:stop_session_runner)
   GameRoomSounds.define_singleton_method(:play, original_play)

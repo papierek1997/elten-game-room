@@ -3,8 +3,8 @@
   "id": "c24d98cc-9ccd-4d50-b801-459da324ff60",
   "name": "Power Games",
   "description": "Accessible multiplayer games for ELTEN users.",
-  "version": "2.0.6.20",
-  "build_id": "283",
+  "version": "2.0.6.21",
+  "build_id": "284",
   "EltenAPIVersion": "3.0.5",
   "main_language": "en",
   "supported_languages": ["en", "pl", "cs", "es", "ru"],
@@ -276,8 +276,8 @@ class EltenGameRoom < Program
   extend GameRoomAnalyticsRuntime
   extend GameRoomSportsRankings::Runtime
   extend GameRoomDartsRankings::Runtime
-  GAME_ROOM_VERSION = "2.0.6.20".freeze
-  GAME_ROOM_BUILD_ID = 283
+  GAME_ROOM_VERSION = "2.0.6.21".freeze
+  GAME_ROOM_BUILD_ID = 284
   GAME_ROOM_CAPABILITIES = ["invitations", "live_sessions", "live_session_stack"].freeze
   LOBBY_ACTIVITY_POLL_INTERVAL = 5.0
 
@@ -506,6 +506,7 @@ class EltenGameRoom < Program
       )
       presentation
     end
+    presentation&.extend(GameRoomContacts::AwaitingContacts) if contact_allowed.nil?
     presentation&.suppress_default! if contact_allowed != true
     if presentation != nil && sound != nil
       presentation.extend(GameRoomUI::NotificationSound)
@@ -639,10 +640,13 @@ class EltenGameRoom < Program
     log_statistics_failure("Statistics start recording failed: #{error.class}")
   end
 
-  def statistics_observer_for(game, service: self.class.statistics_service, viewer: Session.name.to_s.dup.freeze)
-    darts_rankings = self.class.darts_rankings_service if game.id == 'darts'
+  def statistics_observer_for(game, service: self.class.statistics_service, viewer: Session.name.to_s.dup.freeze, ranking_login: nil)
+    # The general service is captured before a room read. Never attach a
+    # newly logged-in account's ranking services to that earlier snapshot.
+    current = !ranking_login || ranking_login.call
+    darts_rankings = self.class.darts_rankings_service if current && game.id == 'darts'
     return nil unless darts_rankings || self.class.analytics_enabled?
-    rankings = self.class.sports_rankings_service if self.class.analytics_enabled? && game.respond_to?(:sports_ranking_result)
+    rankings = self.class.sports_rankings_service if current && self.class.analytics_enabled? && game.respond_to?(:sports_ranking_result)
     return nil unless darts_rankings || rankings || service
     lambda do |session, replay|
       darts_rankings&.observe(session: session, replay: replay, viewer: viewer,
@@ -729,9 +733,13 @@ class EltenGameRoom < Program
     # not retain access from an earlier invocation on this same instance.
     @server_tables.reset_access!
     self.class.server_table_access = @server_tables
-    run_network_task(_("Checking server table access"), silent: true, announce_access: announce) do
+    available = run_network_task(_("Checking server table access"), silent: true, announce_access: announce) do
       @server_tables.check_access(username: Session.name)
     end
+    # initialize_services may have run while a previous entry's refusal was
+    # still in effect. Reuse an existing source, or bind it after recovery.
+    register_room_presence if available && @transport
+    available
   end
 
   def announce_server_table_access
@@ -875,12 +883,14 @@ class EltenGameRoom < Program
     return false if !@server_tables.available? || !work || work.closed?
 
     if (result = work.take)
-      entries, error = result
+      batch, error = result
       @last_lobby_activity_poll_at = monotonic_time
       if error
         Log.warning("Game Room lobby history could not be loaded: #{error.class}") if defined?(Log)
-      elsif entries
+      elsif batch
+        entries, through = batch
         capture_lobby_activity(entries)
+        @last_seen_lobby_activity_id = [@last_seen_lobby_activity_id, through.to_i].max
         history.replace_entries(load_lobby_history)
       end
     end
@@ -895,7 +905,9 @@ class EltenGameRoom < Program
     repository = @table_activity
     GameRoomBackground.admit(work) do
       if seen == nil || repository.latest_global_id.to_i > seen.to_i
-        repository.global_entries.to_a
+        through = nil
+        entries = repository.global_entries { |last| through = last }
+        [entries, through] if entries
       end
     end
     false
@@ -1011,6 +1023,7 @@ class EltenGameRoom < Program
   end
 
   def open_tournament_browser_from_widget
+    initialize_services
     show_tournaments
   end
 
@@ -1128,15 +1141,15 @@ class EltenGameRoom < Program
     reference={'author'=>publication['__insertion_user'],'publication_key'=>publication['publication_key']}
     key=JSON.generate(reference.merge('author'=>reference['author'].downcase))
     service=@ordinary_tournament_services && @ordinary_tournament_services[key]
-    raise error if service && (error=service.take_error)
+    error=service&.take_error
+    raise error if error
     workspace.schedule_overview(publication_ref:reference,context:context,lease:lease,
       games:@games,transport:@transport,
       include_match_status:match_controls && reference['author'].to_s.downcase==Session.name.to_s.downcase)
   rescue GameRoomTournaments::OrdinaryMatchService::Blocked => error
     alert(_("Tournament table operation blocked: %{reason}")%{reason:error.code})
     nil
-  rescue GameRoomTournaments::Publication::Invalid, GameRoomTournaments::OperationJournal::Error, GameRoomTournaments::ServerPlanArchive::Unconfirmed,
-      GameRoomTournaments::ServerPlanArchive::ContextChanged => error
+  rescue *(GameRoomTournaments::ServerWorkspace::ERRORS + (defined?(EltenLink::Error) ? [EltenLink::Error] : []))
     alert(_("Tournament table or result not confirmed. Check Operations before trying again."))
     nil
   end
@@ -1255,12 +1268,17 @@ class EltenGameRoom < Program
     ).run
   end
 
+  class TableJoinRejected < StandardError; end
+
+  def table_join_error(table, user)
+    game = game_definition(table["game"])
+    game&.table_join_error(game.options_from_json(table["game_options"]),
+      viewer: user, owner: @lobby.owner_of(table))
+  end
+
   def game_join_allowed?(table)
     return false if table['tournament_match'] && !server_feature_available?(:tournaments)
-    game = game_definition(table["game"])
-    return true unless game
-    error = game.table_join_error(game.options_from_json(table["game_options"]),
-      viewer: Session.name, owner: @lobby.owner_of(table))
+    error = table_join_error(table, Session.name)
     alert(error) if error
     error == nil
   end
@@ -1469,6 +1487,15 @@ class EltenGameRoom < Program
     nil
   end
 
+  def fetch_saved_game(store, id, valid)
+    # A missing entry is a successful read. Cancellation and transport
+    # errors already have their own presentation in the task boundary.
+    result = saved_game_task(valid, _("Loading saved game")) { [store.fetch(id)] }
+    return unless result && valid.call
+    alert(_("The saved game is no longer available.")) unless result.first
+    result.first
+  end
+
   def save_current_game(table, session, game)
     GameRoomTournamentMarker.ensure_savable!(table, session)
     valid = GameRoomUI.login_scope(self)
@@ -1476,6 +1503,7 @@ class EltenGameRoom < Program
     visit = GameRoomUseCases::SaveGame::OwnerVisit.new(@transport, table_id, table['owner'], valid)
     before = saved_game_task(visit.method(:current?), _("Checking game before saving"), ui: :none) { @games.snapshot_for(session) }
     return false if before == nil
+    GameRoomUseCases::SaveGame.check_capacity!(@games.players_for(before.session), table["owner"])
     error = game.save_game_error(game.replay(before.session, before.events, @games))
     if error != nil
       alert(error) if visit.current?
@@ -1497,6 +1525,20 @@ class EltenGameRoom < Program
     play_game_sound("disconnect")
     alert(_("The game has been saved."))
     true
+  rescue GameRoomUseCases::SaveGame::NoRoomForOwner
+    alert(_("This game cannot be saved. All %{maximum} places are taken, so there would be no place for you when you resume it.") % {
+      maximum: LobbyRepository::MAX_ROOM_CAPACITY
+    }) if valid.call
+    false
+  rescue AccountSavedGames::NoSpace
+    alert(_("There is not enough space on your account to save this game.")) if valid.call
+    false
+  rescue AccountSavedGames::UploadUnconfirmed
+    alert(_("The save could not be confirmed. Check Saved games before trying again.")) if valid.call
+    false
+  rescue GameRoomUseCases::SaveGame::CloseUnconfirmed
+    alert(_("The game was saved, but we could not confirm that the table was closed.")) if valid.call
+    false
   rescue GameRoomTournamentMarker::SavingDisabled
     alert(_("Tournament games cannot be saved or resumed from a saved game."))
     false
@@ -1551,7 +1593,7 @@ class EltenGameRoom < Program
       return unless valid.call
       case operation
       when 0
-        row = saved_game_task(valid, _("Loading saved game")) { store.fetch(row["id"]) }
+        row = fetch_saved_game(store, row["id"], valid)
         return unless row
         table = create_saved_game_table(row)
         if table != nil && valid.call
@@ -1559,7 +1601,7 @@ class EltenGameRoom < Program
           return
         end
       when 1
-        row = saved_game_task(valid, _("Loading saved game")) { store.fetch(row["id"]) }
+        row = fetch_saved_game(store, row["id"], valid)
         return unless row
         game = game_definition(row["game"])
         store.validate(row, game: game)
@@ -1587,8 +1629,7 @@ class EltenGameRoom < Program
     game = game_definition(saved["game"])
     saved_games.validate(saved, game: game)
     actor = Session.name.to_s.dup
-    required_seats = saved["players"].length
-    required_seats += 1 unless GameRoomParticipants.includes?(saved["players"], actor)
+    required_seats = GameRoomUseCases::SaveGame.required_seats(saved["players"], actor)
     if required_seats > LobbyRepository::MAX_ROOM_CAPACITY
       alert(_("This saved game needs %{count} seats, but tables support at most %{maximum}.") % {
         count: required_seats, maximum: LobbyRepository::MAX_ROOM_CAPACITY
@@ -1667,7 +1708,7 @@ class EltenGameRoom < Program
         # Keep only our own unfinished preparation, before the first stage
         # that can fail. Another retained room is never implicitly repaired.
         recipients = saved["players"].reject do |player|
-          GameRoomParticipants.bot?(player) || saved.fetch('controllers', {})[player] == 'bot' || GameRoomParticipants.same?(player, actor)
+          GameRoomParticipants.bot?(player) || GameRoomParticipants.same?(player, actor)
         end
         recipients = [] unless game.table_invitations_allowed?(game.options_from_json(saved["options"]))
         @saved_game_table_preparation = {
@@ -1761,19 +1802,14 @@ class EltenGameRoom < Program
     valid = GameRoomUI.login_scope(self)
     return unless valid.call
     store = saved_games
-    saved = saved_game_task(valid, _("Loading saved game")) { store.fetch(row["resume_save_id"]) }
-    return unless valid.call
-    if saved == nil
-      alert(_("The saved game is no longer available."))
-      return nil
-    end
+    saved = fetch_saved_game(store, row["resume_save_id"], valid)
+    return unless saved && valid.call
     GameRoomTournamentMarker.ensure_savable!(saved)
     game = state.game
-    store.validate(saved, game: game)
     restoration = store.restored_data(saved, game: game, table_id: @lobby.table_id(row))
-    missing = restoration[:players].reject { |player| restoration.fetch(:controllers, {})[player] == 'bot' || GameRoomParticipants.includes?(state.room.game_participants, player) }
+    missing = restoration[:players].reject { |player| GameRoomParticipants.includes?(state.room.game_participants, player) }
     unless missing.empty?
-      alert(_("Waiting for these players: %{players}.") % { players: missing.map { |player| GameRoomParticipants.display_name(player) }.join(", ") })
+      alert_missing_start_players(missing)
       return nil
     end
     started = saved_game_task(valid, _("Resuming game")) do
@@ -1798,6 +1834,18 @@ class EltenGameRoom < Program
     # as failed or start a second game. The original save is not a rollback point.
     saved_game_task(valid, _("Updating table"), ui: :none) { @lobby.set_game_active(row, true) }
     started if valid.call
+  rescue GameRoomLiveSessionStore::StartRosterChanged => error
+    alert_missing_start_players(error.missing) if valid.call
+    nil
+  rescue GameRoomLiveSessionStore::StartOwnerChanged
+    alert(_("Only the table master may start a game.")) if valid.call
+    nil
+  rescue GameRepository::RestoreConflict
+    alert(_("The game has already started.")) if valid.call
+    nil
+  rescue GameRoomLiveSessionStore::ArchiveTooLarge
+    alert(_("This saved game is too large for this table. It is still in Saved games.")) if valid.call
+    nil
   rescue GameRoomTournamentMarker::SavingDisabled
     alert(_("Tournament games cannot be saved or resumed from a saved game."))
     nil
@@ -1887,10 +1935,10 @@ class EltenGameRoom < Program
       form.hide(join_button)
       form.hide(back_button)
       roster_reader = GameRoomTableRosterReader.new(loader: ->(snapshot) { @lobby.discovered_roster(snapshot) },
-        selected: -> { snapshots[tables.index.to_i] }, id_for: ->(snapshot) { @lobby.table_id(snapshot.table) },
+        selected: -> { snapshots[tables.index.to_i] }, id_for: method(:table_preview_key),
         active: -> { form.fields[form.index.to_i].equal?(tables) }, speaker: ->(text) { speak(text) })
       options_reader = GameRoomTableOptionsReader.new(loader: ->(snapshot) { @lobby.discovered_options(snapshot) },
-        selected: -> { snapshots[tables.index.to_i] }, id_for: ->(snapshot) { @lobby.table_id(snapshot.table) },
+        selected: -> { snapshots[tables.index.to_i] }, id_for: method(:table_preview_key),
         active: -> { form.fields[form.index.to_i].equal?(tables) }, speaker: ->(text) { speak(text) },
         game_for: ->(id) { game_definition(id) })
       bind_table_preview_readers(form, tables, roster_reader, options_reader)
@@ -1963,10 +2011,11 @@ class EltenGameRoom < Program
     result = run_network_task(_("Joining table")) do
       next :transport_failed unless allowed.call
       selected_table = snapshot.table
-      pending_invitations = pending_invitations_for_table(selected_table)
+      pending_invitations = optional_invitations_for_table(selected_table)
       next :transport_failed unless allowed.call
+      guest_visit = nil
       if @transport.live_store?
-        status = establish_invited_table_transport(selected_table)
+        status = establish_invited_table_transport(selected_table) { |token| guest_visit = token }
         unless [:joined, :already_here].include?(status)
           next LobbyRepository::JoinResult.new(table: selected_table, status: status, members: [])
         end
@@ -1982,12 +2031,15 @@ class EltenGameRoom < Program
       next :transport_failed unless allowed.call
       if joined&.entered?
         complete_joined_table_invitations(joined.table, pending_invitations)
-      else
-        @transport.deactivate_table(table_id: @lobby.table_id(selected_table))
+      elsif guest_visit
+        @transport.deactivate_table(table_id: selected_table, deferred: true, expected_guest: guest_visit)
       end
       allowed.call ? joined : :transport_failed
     end
     allowed.call ? result : nil
+  rescue TableJoinRejected => error
+    alert(error.message) if allowed.call
+    nil
   end
 
   def pending_invitations_for_table(row)
@@ -1996,6 +2048,12 @@ class EltenGameRoom < Program
     @invitations.pending_for(Session.name, tables: [row]).select do |invitation|
       invitation.table_id == @lobby.table_id(row)
     end
+  end
+
+  # Opening a public room manually is not an invitation acceptance. Missing
+  # receipts may not block it, but a failed check must block an explicit switch.
+  def optional_invitations_for_table(row)
+    pending_invitations_for_table(row)
   rescue StandardError => error
     Log.warning("ELTEN Game Room joined-table invitation lookup failed: #{error.class}: #{error.message}") if defined?(Log)
     []
@@ -2642,7 +2700,8 @@ class EltenGameRoom < Program
       return nil
     end
     if action != :transfer_master
-      candidates = GameRoomParticipantMenu.replacement_candidates(room: state.room, players: players, participant: participant, game: state.game)
+      candidates = GameRoomParticipantMenu.replacement_candidates(room: state.room, players: players,
+        participant: participant, game: state.game, replay: state.replay)
       if replacement == :choose
         if candidates.empty?
           alert(_("There is nobody available to replace this player."))
@@ -2660,7 +2719,8 @@ class EltenGameRoom < Program
     run_network_task(_("Updating table"), ui: :none) do
       GameRoomSessionRunner.synchronize_table(program: self, table_id: @lobby.table_id(state.room.table), viewer: Session.name) do
         guard = @games.control_change_guard(table: state.room.table, game: state.game, session: state.session,
-          player: action == :transfer_master ? nil : participant, replacement: replacement)
+          player: action == :transfer_master ? nil : participant, replacement: replacement,
+          transfer_to: action == :transfer_master ? participant : nil)
         if action == :transfer_master
           @transport.transfer_room_owner(state.room.table, participant, control_guard: guard)
         else
@@ -2682,16 +2742,19 @@ class EltenGameRoom < Program
 
   def show_invite_users(row, source:)
     return if !invitation_sending_available?
+    current_account = invitation_account_guard
+    return unless current_account.call
     game = game_definition(row["game"])
     return if game && !game.table_invitations_allowed?(game.options_from_json(row["game_options"]))
 
     payload = run_network_task(_("Loading users")) do
       snapshot = @lobby.snapshot_for(row)
-      next nil if snapshot == nil
+      next nil if snapshot == nil || !current_account.call
 
       client = EltenLink::Client.new
       users = if source == :contacts
         contacts = EltenLink::Contacts.list(client)
+        next nil unless current_account.call
         online = EltenLink::Users.online(client).each_with_object({}) do |user, result|
           result[user.to_s.strip.downcase] = true
         end
@@ -2699,6 +2762,7 @@ class EltenGameRoom < Program
       else
         EltenLink::Users.online(client)
       end
+      next nil unless current_account.call
       participants = snapshot.participants
       candidates = @game_room_users.registered(users).reject do |user|
         user.to_s.casecmp(Session.name.to_s) == 0 ||
@@ -2706,7 +2770,7 @@ class EltenGameRoom < Program
       end
       [snapshot, candidates]
     end
-    return if payload == nil
+    return if payload == nil || !current_account.call
 
     snapshot, candidates = payload
     if candidates.empty?
@@ -2719,10 +2783,12 @@ class EltenGameRoom < Program
       candidates,
       source == :contacts ? _("Invite from contacts") : _("Invite an online user")
     )
-    return if selected == nil
+    return if selected == nil || !current_account.call
 
     result = run_network_task(_("Sending invitation"), ui: :none) do
+      next unless current_account.call
       current = @lobby.snapshot_for(snapshot.table)
+      next unless current_account.call
       next :closed if current == nil
       next :not_at_table if !current.participants.any? { |participant| participant.to_s.casecmp(Session.name.to_s) == 0 }
       next :already_here if current.participants.any? { |participant| participant.to_s.casecmp(selected.to_s) == 0 }
@@ -2734,6 +2800,7 @@ class EltenGameRoom < Program
       :sent
     end
 
+    return unless current_account.call
     case result
     when :sent
       true # The room activity announces the invitation once.
@@ -2762,31 +2829,43 @@ class EltenGameRoom < Program
   end
 
   def deliver_table_invitation(table, recipient, continuation: false)
+    current_account = invitation_account_guard
+    return unless current_account.call
     game = game_definition(table["game"])
     return nil if game && !game.table_invitations_allowed?(game.options_from_json(table["game_options"]))
     result = @invitations.deliver(table: table, sender: Session.name, recipient: recipient) do |invitation|
+      next false unless current_account.call
       invitation["__history_writer"] = GameRoomInvitationReceipts::HistoryWriter.new(
         repository: @table_activity, table: table, invitation: invitation)
       metadata = invitation_metadata(table, invitation_row_id(invitation))
       metadata["continuation"] = true if continuation
+      next false unless current_account.call
       if table["private"] == true
         delivered = @transport.invite_user(table_id: @lobby.table_id(table), user: recipient, metadata: metadata)
         next false if !delivered
-        expiry = delivered.is_a?(Hash) ? (delivered["expires_at"] || delivered.dig("invitation", "expires_at")).to_i : 0
+        grant = delivered["invitation"] if delivered.is_a?(Hash)
+        expiry = delivered["expires_at"] if delivered.is_a?(Hash)
+        expiry ||= grant["expires_at"] if grant.is_a?(Hash)
+        expiry = GameRoomNotificationTime.integer_value?(expiry) ? expiry.to_i : 0
         raise GameRoomNetworkErrors::UnsupportedInvitation, "The server did not provide the private invitation expiration" if expiry <= GameRoomClock.now.to_i
         invitation["expires_at"] = [invitation["expires_at"], expiry].min
         metadata["expires_at"] = invitation["expires_at"]
         metadata["native_expires_at"] = expiry
+        if grant.is_a?(Hash) && grant["id"].is_a?(String) && grant["generation"].is_a?(Integer)
+          metadata["native_invitation_id"] = grant["id"]
+          metadata["native_invitation_generation"] = grant["generation"]
+        end
       end
       remaining = [metadata["expires_at"].to_i - GameRoomClock.now.to_i, 0].max
       raise GameRoomNetworkErrors::UnsupportedInvitation, "The invitation expired before delivery" if remaining <= 0
       metadata["expires_in"] = [remaining, InvitationRepository::DEFAULT_TTL].min
+      next false unless current_account.call
       GameRoomNotifications.deliver(self, recipient, type: "game_room.invitation", metadata: metadata, expires_in: metadata["expires_in"])
       true
     end
     # Delivery succeeded: a later history failure must not release the duplicate
     # lock or claim that an already-delivered invitation was not sent.
-    if result&.created?
+    if result&.created? && current_account.call
       begin
         result.invitation["__history_writer"].record("invited")
       rescue StandardError => error
@@ -2949,6 +3028,14 @@ class EltenGameRoom < Program
       alert(_("You are already at another table."))
       nil
     end
+  rescue TableJoinRejected => error
+    alert(error.message) if allowed_account.call
+    nil
+  rescue GameRoomUseCases::AcceptInvitation::NoLongerPending
+    if allowed_account.call && !expire_invitation(selected_invitation, notification_id)
+      alert(_("This invitation is no longer available."))
+    end
+    nil
   end
 
   def invitation_acceptance
@@ -3245,7 +3332,10 @@ class EltenGameRoom < Program
         current = GameRoomDarts::Preferences.for_account(state['darts'], account)
         highest = GameRoomDarts::Difficulty.highest(current['unlocked_difficulty'], difficulty)
         advanced = highest != current['unlocked_difficulty']
-        state['darts'] = current.merge('unlocked_difficulty'=>highest) if advanced
+        if advanced
+          state['darts'] = GameRoomDarts::Preferences.normalize(state['darts']).merge(
+            'unlocked_account'=>current['unlocked_account'], 'unlocked_difficulty'=>highest)
+        end
       end
       state
     end
@@ -3254,17 +3344,24 @@ class EltenGameRoom < Program
 
   def show_darts_settings(tick: nil, clock: -> { Process.clock_gettime(Process::CLOCK_MONOTONIC) })
     account = GameRoomDarts::Preferences.current_account
-    outcome = GameRoomDarts::Settings.new(darts_preferences, program: self, tick: tick, clock: clock,
+    valid = GameRoomUI.login_scope(self)
+    outcome = GameRoomDarts::Settings.new(darts_preferences, program: self, tick: tick, clock: clock, valid: valid,
       unavailable: -> { server_feature_unavailable_message(:rankings) },
-      withdraw: -> { self.class.darts_rankings_service&.withdraw_public_records == true }).wait
-    return unless outcome && account == GameRoomDarts::Preferences.current_account
+      withdraw: -> { valid.call && self.class.darts_rankings_service&.withdraw_public_records == true }).wait
+    return unless outcome && valid.call
     return unless save_personal_game_settings do |state|
-      state['darts'] = GameRoomDarts::Preferences.normalize(state['darts']).merge(outcome.values)
+      if valid.call
+        state['darts'] = GameRoomDarts::Preferences.normalize(state['darts']).merge(outcome.values, 'sharing_account'=>account)
+      end
       state
     end
-    if outcome.publish_saved
+    if outcome.publish_saved && valid.call
       service = self.class.darts_rankings_service
-      if service&.publish_saved_records
+      queued = service && EltenAPI::Tasks.run(title: _('Loading Darts ranking'), cancellable: false, show_after: 2) do |_progress, token|
+        valid.call && service.publish_saved_records(token)
+      end
+      return unless valid.call
+      if queued
         alert(_('Publication of your saved personal Darts records has been queued.'))
       else
         alert(server_feature_unavailable_message(:rankings) || _('Could not queue publication of your saved personal Darts records.'))
@@ -3294,7 +3391,7 @@ class EltenGameRoom < Program
       manual_refresh: lambda {
         self.class.contacts_cache.snapshot(force: true) if game_room_settings["widget_contacts_only"]
       },
-      id_for: ->(snapshot) { @lobby.table_id(snapshot.table) },
+      id_for: method(:table_preview_key),
       foreground: ->(&operation) { run_network_task(_("Loading Power Games tables"), silent: true, announce_access: false, &operation) },
       active: -> { widget_active? }
     )
@@ -3339,6 +3436,11 @@ class EltenGameRoom < Program
 
     discovered = row["__discovered_session"]
     !discovered.respond_to?(:can_join?) || discovered.can_join?
+  end
+
+  def table_preview_key(snapshot)
+    row = snapshot.table
+    "#{@lobby.table_id(row)}:#{row['__live_session_id']}"
   end
 
   def widget_table_label(snapshot)
@@ -3436,8 +3538,12 @@ class EltenGameRoom < Program
     return unless game_id
     game = game_definition(game_id)
     previous = entry.is_a?(Hash) && entry["game"] == game_id ? entry : {}
+    initial = previous["options"]
+    if initial.is_a?(Hash) && !GameRoomOptionValues.normalizable_options?(initial)
+      initial = initial.except(GameRoomTeams::OPTION_KEY, GameRoomTeams::PLAYERS_KEY)
+    end
     configuration = configure_game_options(game,
-      initial_options: previous["options"] || game.table_creation_options,
+      initial_options: initial.is_a?(Hash) ? initial : game.table_creation_options,
       initial_private_table: previous["private_table"],
       submit_label: _("Save preset"), creating_table: true)
     return unless configuration
@@ -3458,6 +3564,8 @@ class EltenGameRoom < Program
   end
 
   def show_settings
+    login = GameRoomLogin.capture(self.class)
+    valid = -> { login.active?(self.class) }
     settings = game_room_settings(reload: true)
     # Only subscriptions need the server. A denied, failed or cancelled read
     # must not block local preferences or turn unknown subscriptions into [].
@@ -3469,16 +3577,17 @@ class EltenGameRoom < Program
     games = GAME_REGISTRY.ids.map do |game_id|
       { id: game_id, name: game_name(game_id), spatial_audio: GAME_REGISTRY.build(game_id).player_spatial_audio? }
     end
-    screen = GameRoomScreens::Settings.new(settings, games: games, program: self,
+    screen = GameRoomScreens::Settings.new(settings, games: games, program: self, valid: valid,
       table_watch_available: false, table_watch_loader: preferences_loader,
       table_watch_unavailable: -> { server_feature_unavailable_message(:subscriptions) },
       preset_editor: ->(entry) { edit_table_preset(entry) },
       preset_writer: ->(slot, entry) { save_table_preset(slot, entry) }, music_pack: self.class.game_music_pack,
       change_music_pack: ->(installed) { installed ? remove_game_music : download_game_music })
     updated = screen.wait
-    return if updated == nil
+    return if updated == nil || !valid.call
 
-    subscriptions = save_changed_table_subscriptions(screen.table_watch_baseline, updated["table_watch_games"])
+    subscriptions = save_changed_table_subscriptions(screen.table_watch_baseline, updated["table_watch_games"], login)
+    return unless valid.call
     updated = updated.reject { |key, _value| %w[table_watch_games table_presets].include?(key) }
 
     normalized = GameRoomPreferences.normalize(updated, GAME_REGISTRY.ids)
@@ -3509,14 +3618,17 @@ class EltenGameRoom < Program
     end
   end
 
-  def save_changed_table_subscriptions(baseline, selected)
+  def save_changed_table_subscriptions(baseline, selected, login)
     return :unchanged if baseline.nil? || selected.to_a.sort == baseline.sort
     saved = run_network_task(_("Saving notification settings"), silent: true) do
-      self.class.table_watch_repository.save(Session.name, selected)
+      next unless login.active?(self.class)
+      self.class.table_watch_repository(login).save(login.user, selected)
     end
-    return :failed if saved.nil?
+    return :failed if saved.nil? || !login.active?(self.class)
     self.class.table_watch_set_games(saved)
     :saved
+  rescue GameRoomLogin::Changed
+    :failed
   end
 
   def open_new_table_notification(notification)
@@ -3620,14 +3732,20 @@ class EltenGameRoom < Program
     )
   end
 
-  def establish_invited_table_transport(row)
+  def establish_invited_table_transport(row, &admission)
     allowed = invitation_account_guard
     user = Session.name.to_s.dup
     return :closed unless allowed.call
     attach_tournament_table_on_worker(row)
     return :closed unless allowed.call
     @transport.establish_membership_status(table_id: @lobby.table_id(row), owner: @lobby.owner_of(row),
-      capacity: @lobby.capacity_of(row), user: user, table: row)
+      capacity: @lobby.capacity_of(row), user: user, table: row) do |token, joined_table|
+      # The owner can change variants while the guest confirms a switch.
+      # Refuse inside admission so the store releases only this new visit.
+      error = table_join_error(joined_table, user) if joined_table
+      raise TableJoinRejected, error if error
+      admission&.call(token)
+    end
   end
 
   def missing_live_session_members(snapshot)
@@ -3797,6 +3915,11 @@ class EltenGameRoom < Program
       return refreshed.session
     end
     latest_participants = refreshed_room.game_participants
+    unless GameRoomParticipants.same?(@lobby.owner_of(refreshed_room.table), Session.name) &&
+        row["game_options"].to_s == refreshed_room.table["game_options"].to_s
+      alert(_("The table changed while you were editing. Open its settings again."))
+      return
+    end
     if !same_participant_order?(participants, latest_participants)
       alert(_("The users at the table changed while teams were being selected. Please start again."))
       return
@@ -3811,9 +3934,19 @@ class EltenGameRoom < Program
       return
     end
     row = refreshed_room.table
+    if (error = table_setup_error(game, options, refreshed_room))
+      alert(error)
+      return
+    end
 
     start_prepared_game(row, state: state, game: game, participants: participants,
       options: options, refreshed_room: refreshed_room)
+  rescue GameRoomLiveSessionStore::StartRosterChanged => error
+    alert_missing_start_players(error.missing)
+    nil
+  rescue GameRoomLiveSessionStore::StartOwnerChanged
+    alert(_("Only the table master may start a game."))
+    nil
   rescue GameRoomTournaments::OrdinaryMatchService::Blocked => error
     alert(_("Tournament table operation blocked: %{reason}")%{reason:error.code})
     nil
@@ -3828,11 +3961,27 @@ class EltenGameRoom < Program
     previous_id = state.session_id(@games)
     statistics_service = self.class.statistics_service
     result = run_network_task(_("Starting game")) do
+      services = game_local_services
+      user = Session.name
+      error = game.start_preflight_error(self, table: row, players: participants, options: options, user: user, **services)
+      next [:start_error, error] if error
       reserved={}
       @ordinary_tournament_services&.values&.each{|service|reserved.merge!(service.start_parameters(row,players:participants,options:options)) if service}
-      guard = game.build_start_guard(self, user: Session.name, **game_local_services)
+      guard = game.build_start_guard(self, user: user, **services)
       if guard != nil
-        consumed = guard.consume(options)
+        consumed = guard.consume(options) do
+          # A daily start may have waited for the server to assign a word.
+          # Recheck the visit before spending the account's one attempt.
+          fresh = @lobby.snapshot_for(row, force: true)
+          if fresh && GameRoomParticipants.same?(user, Session.name) &&
+              GameRoomParticipants.same?(@lobby.owner_of(fresh.table), user) &&
+              fresh.table["game_options"].to_s == row["game_options"].to_s &&
+              same_participant_order?(fresh.game_participants, participants)
+            table_setup_error(game, options, fresh)
+          else
+            _("The table changed while you were editing. Open its settings again.")
+          end
+        end
         next [:start_error, consumed] unless consumed == true
       end
       started = @games.start_session(
@@ -3853,6 +4002,11 @@ class EltenGameRoom < Program
       return nil
     end
     result
+  end
+
+  def alert_missing_start_players(missing)
+    names = missing.map { |player| GameRoomParticipants.display_name(player) }.join(", ")
+    alert(_("Waiting for these players: %{players}.") % { players: names })
   end
 
   def alert_start_error(error, participants)
@@ -3983,6 +4137,7 @@ class EltenGameRoom < Program
 
     statistics_service = self.class.statistics_service
     statistics_viewer = Session.name.to_s.dup.freeze
+    observation_current = GameRoomUI.login_scope(self, user: statistics_viewer)
     payload = run_network_task(title, ui: ui) do
       operation = lambda do
         room = force ? @lobby.snapshot_for(row, force: true) : @lobby.snapshot_for(row)
@@ -4015,7 +4170,8 @@ class EltenGameRoom < Program
       game.replay(game_snapshot.session, game_snapshot.events, @games)
     end
     if replay != nil
-      statistics_observer_for(game, service: statistics_service, viewer: statistics_viewer)&.call(game_snapshot.session, replay)
+      statistics_observer_for(game, service: statistics_service, viewer: statistics_viewer,
+        ranking_login: observation_current)&.call(game_snapshot.session, replay)
     end
     players = game_snapshot == nil ? [] : @games.players_for(game_snapshot.session)
     GameRoomLifecycle::State.new(
@@ -4031,15 +4187,14 @@ class EltenGameRoom < Program
   def run_game_screen(session, game = nil, table:, prepared_screen: nil)
     self.class.cancel_new_table_notice(table)
     game ||= game_definition(session["game"])
-    if game == nil
-      alert(_("This game is not supported by this version of Power Games."))
-      return
+    problem = if game
+      game.validation_error(game.options_from_json(session["options"]), recorded: true)
+    else
+      _("This game is not supported by this version of Power Games.")
     end
-
-    options_error = game.validation_error(game.options_from_json(session["options"]), recorded: true)
-    if options_error != nil
-      alert(options_error)
-      return
+    if problem
+      action = GameRoomUI.choose_index(problem, [_("Try again"), _("Leave table")], program: self)
+      return action == 0 ? :retry : :back
     end
 
     if prepared_screen
@@ -4085,7 +4240,7 @@ class EltenGameRoom < Program
       manage_computer: ->(current_table, action, participant) { change_room_computer(current_table, action, participant) },
       manage_observer: ->(current_table, action, participant = nil) { change_observer_mode(current_table, action, participant) },
       manage_teams: ->(current_table) { change_table_teams(current_table) },
-      save_table_history: ->(entries) { save_table_history(entries,game:game,players:@games.players_for(session).map { |person| GameRoomParticipants.display_name(person) }) },
+      save_table_history: ->(entries, players) { save_table_history(entries,game:game,players:players.map { |person| GameRoomParticipants.display_name(person) }) },
       save_recording: ->(client) { save_audio_history(client) },
       edit_options: ->(current_table) { change_table_game_options(current_table) },
       abort_game: ->(current_table, current_session) { abort_current_game(current_table, current_session) },
@@ -4123,11 +4278,9 @@ class EltenGameRoom < Program
     count = current.room.game_participants.length
     # A waiting room need not yet have enough people to start. Once populated,
     # keep the game's participant-dependent restrictions (e.g. domino set size).
-    count = nil if count < current.game.minimum_players
+    count = nil if count < current.game.minimum_players_for_options(options)
     error = current.game.validation_error(options, player_count: count)
-    if current.game.private_table_required?(options) && current.room.table["private"] != true
-      error = _("Daily Krowa requires a private table. Create a new private table for this variant.")
-    end
+    error ||= table_setup_error(current.game, options, current.room)
     if error != nil
       alert(error)
       return false
@@ -4141,6 +4294,25 @@ class EltenGameRoom < Program
       remember_multiple_choice_options(current.game, current.game.effective_option_definitions(options), options)
     end
     result == true
+  end
+
+  def table_setup_error(game, options, room)
+    if game.private_table_required?(options) && room.table["private"] != true
+      return _("Daily Krowa requires a private table. Create a new private table for this variant.")
+    end
+    owner = @lobby.owner_of(room.table)
+    if !game.role_selection_allowed?(options) && room.observer?(owner)
+      return _("You are observing. Choose to play the next game before switching to this variant.")
+    end
+    room.members.each do |member|
+      error = game.table_join_error(options, viewer: member, owner: owner)
+      return error if error
+    end
+    capacity = game.session_history_capacity(options)
+    if capacity && @transport.game_action_limits(room.table)["max_stack_entries"].to_i < capacity
+      return _("This table cannot hold the full history of a game with these settings. Create a new table with these settings.")
+    end
+    nil
   end
 
   def editable_table_state?(state)
@@ -4280,8 +4452,8 @@ class EltenGameRoom < Program
       _("This game requires from %{minimum} to %{maximum} players.") % { minimum: minimum, maximum: maximum }
     end
     attendance = n_(
-      "There is currently %{current} user at the table.",
-      "There are currently %{current} users at the table.",
+      "There is currently %{current} player at the table.",
+      "There are currently %{current} players at the table.",
       count
     ) % { current: count }
     "#{requirement} #{attendance}"

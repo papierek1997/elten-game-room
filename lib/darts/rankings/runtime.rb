@@ -15,17 +15,15 @@ module GameRoomDartsRankings
       return unless respond_to?(:app_runtime) && (runtime = app_runtime) && !Session.name.to_s.empty?
       @darts_rankings_lock ||= Mutex.new
       @darts_rankings_lock.synchronize do
-        user = Session.name.to_s
-        identity = user.downcase
-        if @darts_rankings_context && (!@darts_rankings_context[0].equal?(runtime) || @darts_rankings_context[1] != identity)
+        if @darts_rankings_context && !@darts_rankings_context.current?(runtime)
           close_darts_rankings_context
         end
         unless @darts_rankings_service
-          @darts_rankings_context = [runtime, identity.freeze].freeze
+          @darts_rankings_context = GameRoomLogin.new(runtime)
           context = @darts_rankings_context
-          enabled = -> { @darts_rankings_context.equal?(context) && darts_rankings_enabled? && app_runtime.equal?(runtime) && Session.name.to_s.casecmp?(user) }
+          enabled = -> { @darts_rankings_context.equal?(context) && darts_rankings_enabled? && context.current?(app_runtime) }
           job = nil
-          service = Service.new(program: self, user: user, storage: GameRoomAnalyticsStorage.new(self), enabled: enabled,
+          service = Service.new(program: self, user: context.user, login: context, storage: GameRoomAnalyticsStorage.new(self), enabled: enabled,
             trigger: -> { job&.request })
           next nil if service.last_error
           job = GameRoomAnalyticsJob.new(trigger: -> { @statistics_extension ? @statistics_extension.trigger('darts_rankings_upload') : false },
@@ -49,7 +47,7 @@ module GameRoomDartsRankings
     end
 
     def run_darts_rankings_job(token)
-      @darts_rankings_job&.run(token) if darts_rankings_service
+      @darts_rankings_job&.run(token)
     end
 
     def stop_darts_rankings

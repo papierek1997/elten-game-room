@@ -37,63 +37,63 @@ exact = Game.new(2, 2)
 boot("en")
 assert_equal(
   speaker.invalid_player_count_message(range, 1),
-  "This game requires from 2 to 8 players. There is currently 1 user at the table.",
+  "This game requires from 2 to 8 players. There is currently 1 player at the table.",
   "English singular"
 )
 assert_equal(
   speaker.invalid_player_count_message(range, 5),
-  "This game requires from 2 to 8 players. There are currently 5 users at the table.",
+  "This game requires from 2 to 8 players. There are currently 5 players at the table.",
   "English plural"
 )
 assert_equal(
   speaker.invalid_player_count_message(exact, 0),
-  "This game requires exactly 2 players. There are currently 0 users at the table.",
+  "This game requires exactly 2 players. There are currently 0 players at the table.",
   "English zero uses the plural"
 )
 
 boot("pl")
 assert_equal(
   speaker.invalid_player_count_message(range, 1),
-  "Ta gra wymaga od 2 do 8 graczy. Obecnie przy stole jest 1 użytkownik.",
+  "Ta gra wymaga od 2 do 8 graczy. Obecnie przy stole jest 1 gracz.",
   "Polish singular"
 )
 assert_equal(
   speaker.invalid_player_count_message(range, 3),
-  "Ta gra wymaga od 2 do 8 graczy. Obecnie przy stole są 3 użytkownicy.",
+  "Ta gra wymaga od 2 do 8 graczy. Obecnie przy stole jest 3 graczy.",
   "Polish few"
 )
 assert_equal(
   speaker.invalid_player_count_message(range, 5),
-  "Ta gra wymaga od 2 do 8 graczy. Obecnie przy stole jest 5 użytkowników.",
+  "Ta gra wymaga od 2 do 8 graczy. Obecnie przy stole jest 5 graczy.",
   "Polish many"
 )
 assert_equal(
   speaker.invalid_player_count_message(range, 22),
-  "Ta gra wymaga od 2 do 8 graczy. Obecnie przy stole są 22 użytkownicy.",
+  "Ta gra wymaga od 2 do 8 graczy. Obecnie przy stole jest 22 graczy.",
   "Polish 22 follows the few form"
 )
 assert_equal(
   speaker.invalid_player_count_message(exact, 12),
-  "Ta gra wymaga dokładnie 2 graczy. Obecnie przy stole jest 12 użytkowników.",
+  "Ta gra wymaga dokładnie 2 graczy. Obecnie przy stole jest 12 graczy.",
   "Polish 12 stays in the many form"
 )
 
 boot("es")
 assert_equal(
   speaker.invalid_player_count_message(range, 1),
-  "Este juego requiere entre 2 y 8 jugadores. Actualmente hay 1 usuario en la mesa.",
+  "Este juego requiere entre 2 y 8 jugadores. Actualmente hay 1 jugador en la mesa.",
   "Spanish singular"
 )
 assert_equal(
   speaker.invalid_player_count_message(range, 5),
-  "Este juego requiere entre 2 y 8 jugadores. Actualmente hay 5 usuarios en la mesa.",
+  "Este juego requiere entre 2 y 8 jugadores. Actualmente hay 5 jugadores en la mesa.",
   "Spanish plural"
 )
 
 boot("cs")
 assert_equal(
   speaker.invalid_player_count_message(range, 1),
-  "Počet hráčů pro tuto hru musí být v rozmezí 2 až 8. Aktuální počet uživatelů u stolu: 1.",
+  "Počet hráčů pro tuto hru musí být v rozmezí 2 až 8. Aktuální počet hráčů u stolu: 1.",
   "Czech keeps a count-independent sentence"
 )
 

@@ -29,6 +29,10 @@ require_relative '../../../lib/saved_games'
   events = restored[:events].dup
   plan.events.each { |command| events << {'id'=>events.length+1,'actor'=>players.first,'action'=>command.action,'value'=>command.value} }
   next_replay = f.game.replay(session, events, repository)
+  if options['variant'] == 'four_players'
+    rests = next_replay.history.select { |entry| entry.kind == :rest }
+    assert(rests.map(&:key).uniq.size == 2, 'The same dealer needs separate history entries on a repeated deal')
+  end
   assert(next_replay.state[:round] == 1 && next_replay.state[:dealer_index] == 0 && next_replay.accepted_events.size == events.size,
     'Restored redeal changed the dealer/round or failed validation')
 end

@@ -267,7 +267,7 @@
           "pl": "W ustawieniach stołu można włączyć własną talię i ustalić liczbę kart każdego rodzaju. Jazdę pod prąd, błyskawiczne naprawy i zabezpieczenia włącza się osobno: samo wpisanie liczby ich kart nie dodaje ich do gry."
         },
         {
-          "pl": "Przy układaniu talii zostaw dość kart na rozdanie po sześć każdej osobie oraz na dalszą jazdę. Potrzebne są nie tylko dystanse, lecz także możliwości ruszania i usuwania przeszkód. Liczbę kart jazdy pod prąd i jej zakończenia można dostosować również bez układania całej własnej talii."
+          "pl": "Przy układaniu talii zostaw dość kart na rozdanie po sześć każdej osobie oraz na dalszą jazdę. Potrzebne są nie tylko dystanse, lecz także możliwości ruszania i usuwania przeszkód. Jeśli włączysz jazdę pod prąd, do talii trafią cztery karty ataku i sześć kart kończących jazdę pod prąd. Ich liczbę zmienisz tylko we własnej talii."
         }
       ]
     },

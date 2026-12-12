@@ -40,7 +40,8 @@ end
 
 def standings_for(candidate, receipts)
   rows = receipts.map do |receipt|
-    receipt.fetch('summary').slice('participants', 'winners', 'scores').merge(
+    receipt.fetch('summary').slice('participants', 'winners', 'scores', 'score_order',
+      'places', 'forfeits', 'resolution').merge(
       'id' => JSON.generate(receipt.values_at('match_id', 'leg')))
   end
   T::KnockoutStandings.calculate(candidate: candidate, units: candidate.fetch('roster'),
@@ -65,12 +66,12 @@ def read_back(document)
   decoded.fetch('candidate')
 end
 
-def verify_store_roundtrip(candidate, group_results, first, second, next_phase)
+def verify_store_roundtrip(candidate, group_results, first, second, next_phase, first_results: receipts_for(first))
   Dir.mktmpdir('group-capacity-') do |directory|
     actor = 'player-000'
     table = TournamentServerPlanTableSupport::Table.new(user: -> { actor })
     receipts = {candidate.fetch('schedule_id') => group_results,
-      first.fetch('schedule_id') => receipts_for(first),
+      first.fetch('schedule_id') => first_results,
       second.fetch('schedule_id') => receipts_for(second, draw: false)}
     build = lambda do
       journal = T::OperationJournal.new(directory: File.join(directory, actor), owner: actor,
@@ -149,6 +150,80 @@ failures = []
   end
 end
 assert_equal([], failures, 'Server-accepted tournament cannot read or advance its group tiebreak')
+
+# Winners by seat in each four-player group leave every third-place
+# wildcard tied. No team may be eliminated between parts of that one league.
+[96, 124].each do |count|
+  candidate = candidate_for(count)
+  groups = receipts_for(candidate, draw: false)
+  first = read_back(T::ServerPhasePlan.build(candidate: candidate, results: groups))
+  units = first.fetch('roster')
+  assert_equal(count / 4, units.size)
+  ties = receipts_for(first, draw: false)
+  second = read_back(T::ServerPhasePlan.build(candidate: first, results: ties.reverse))
+  assert_equal(units, second.fetch('roster'))
+  assert_equal(second, T::ServerPhasePlan.build(candidate: first, results: ties).fetch('candidate'))
+  pairs = [first, second].flat_map { |part| part.fetch('matches').map { |m| m.fetch('players').sort } }
+  assert_equal(units.combination(2).to_a, pairs.sort)
+  assert([first,second].all? { |part| part['matches'].size.between?(1,256) })
+  final_results = receipts_for(second, draw: false)
+  view = standings_for(second, final_results)
+  assert_equal('ready_knockout', view.dig('qualification_progress','state'))
+  assert(view.fetch('standings').all? { |row| row.fetch('played') == units.size - 1 })
+  bracket = read_back(T::ServerPhasePlan.build(candidate: second, results: final_results))
+  assert_equal(64, bracket.fetch('roster').size)
+  assert_equal(units.first(64 % units.size), bracket['roster'] & units)
+  assert_equal(first.fetch('matches').size * 2, standings_for(second, [])['standings'].sum { |row| row['played'] })
+  next unless count == 96
+  verify_store_roundtrip(candidate, groups, first, second, bracket, first_results: ties)
+
+  # A second draw starts a fresh league. Only the original group table and
+  # the tie survive; no game from the previous league counts twice.
+  drawn = read_back(T::ServerPhasePlan.build(candidate: first, results: receipts_for(first)))
+  again = read_back(T::ServerPhasePlan.build(candidate: drawn, results: receipts_for(drawn)))
+  assert_equal(units, again.fetch('roster'))
+  assert_equal(0, standings_for(again, [])['standings'].sum { |row| row['played'] })
+  assert_equal(first.dig('knockout','qualification','snapshot','groups'),
+    again.dig('knockout','qualification','snapshot','groups'))
+
+  [->(h) { h.pop }, ->(h) { h[0] = h[1] }, ->(h) { h.reverse! },
+    ->(h) { h[0][1] = [] }].each do |change|
+    metadata = JSON.parse(JSON.generate(second.fetch('knockout')))
+    change.call(metadata.dig('qualification','snapshot','wildcard_history'))
+    assert_raises(T::Publication::Invalid) { T::GroupTiebreak.from_metadata(metadata) }
+  end
+  assert_raises(T::Publication::Invalid) do
+    T::Standings.calculate(units: units, results: Array.new(257) { |i|
+      {'id' => i.to_s, 'participants' => units.first(2), 'winners' => []}
+    })
+  end
+end
+
+# The largest wildcard field exposed by the editor must also fit with the
+# full result shape (places, forfeits, score direction and small points).
+def awarded_results(phase)
+  receipts_for(phase, draw: false).each do |row|
+    summary = row.fetch('summary')
+    first, last = summary.fetch('participants')
+    summary.merge!('scores' => {first => 2, last => 7}, 'score_order' => 'lower',
+      'places' => [[first], [last]], 'forfeits' => [last], 'resolution' => 'administrative')
+  end
+end
+groups = candidate_for(124)
+first = read_back(T::ServerPhasePlan.build(candidate: groups, results: awarded_results(groups)))
+second = read_back(T::ServerPhasePlan.build(candidate: first, results: awarded_results(first)))
+view = standings_for(second, awarded_results(second))
+assert_equal('ready_knockout', view.dig('qualification_progress','state'))
+assert_equal(31, view['standings'].size)
+assert(view['standings'].all? { |row| row.fetch('scored_matches') == 30 && row.fetch('score_order') == 'lower' })
+assert_equal(60, view['standings'].first['score_for'])
+assert_equal(210, view['standings'].first['score_against'])
+assert_equal(465 * 7 + 465 * 2, view['standings'].sum { |row| row.fetch('score_for') })
+assert_equal(465 * 2, view['standings'].sum { |row| row.fetch('points') })
+assert_equal(64, read_back(T::ServerPhasePlan.build(candidate: second, results: awarded_results(second)))['roster'].size)
+bad_awards = awarded_results(second)
+bad_awards.first['summary']['forfeits'] = bad_awards.first['summary']['winners']
+assert_raises(T::Publication::Invalid) { standings_for(second, bad_awards) }
 
 # This is not an enlargement of the publication/transport limits. The larger
 # in-memory snapshot shape is still bounded, and every phase must fit the

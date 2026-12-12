@@ -25,7 +25,13 @@
           "es": "Al empezar una ronda, una persona elige entre tres categorías sorteadas. Si te toca, recórrelas con las flechas y confirma con Enter. Esa ronda tendrá tres preguntas de la categoría elegida. En la siguiente elige otra persona."
         },
         {
-          "es": "Por defecto, tienes 20 segundos por pregunta. Recorre las cuatro respuestas con las flechas y confirma una con Enter. Ya no podrás cambiarla. Tu elección permanece oculta hasta que todos contesten o termine el plazo."
+          "es": "Por defecto, tienes 20 segundos para responder. La pregunta aparece en un campo de texto. Mantén pulsada la tecla Ctrl y usa la flecha izquierda o derecha para leerla palabra por palabra."
+        },
+        {
+          "es": "Pulsa la flecha abajo para ir a la primera respuesta. Desde allí, pulsa la flecha arriba para volver al punto donde dejaste de leer la pregunta."
+        },
+        {
+          "es": "Elige una respuesta con las flechas y confírmala con Enter. Una vez enviada, no podrás cambiarla. Tu elección permanece oculta hasta que todos contesten o se acabe el tiempo."
         },
         {
           "es": "T repite la pregunta y Ctrl+Alt+T indica cuánto tiempo queda. Oirás un aviso a cinco segundos del final. No responder a tiempo da cero puntos."
@@ -99,6 +105,12 @@
       "paragraphs": [
         {
           "es": "Flechas: elegir categoría o respuesta."
+        },
+        {
+          "es": "Ctrl+flecha izquierda: ir a la palabra anterior de la pregunta."
+        },
+        {
+          "es": "Ctrl+flecha derecha: ir a la palabra siguiente de la pregunta."
         },
         {
           "es": "Enter: confirmar la elección."

@@ -370,20 +370,29 @@ module GameRoomGames
     end
 
     def publish_with_choice(title)
+      initial = :with_attempts
       loop do
-        choice = publication_choice(title)
+        choice = publication_choice(title, initial)
         return if choice == nil
         # A failed upload returns to the choices. Retrying is another explicit
         # user decision, never an automatic repetition of a network write.
-        return if yield(choice == :with_attempts)
+        result = yield(choice == :with_attempts)
+        return if result == true
+        next if initial == :history_conflict
+        initial = result == :history_conflict ? :history_conflict : choice
       end
     end
 
-    def publication_choice(title)
+    def publication_choice(title, initial = :with_attempts)
       selected = nil
       choices = [:with_attempts, :without_attempts, nil]
-      list = ListBox.new([_("Publish"), _("Publish without attempt list"), _("Do not publish")],
-        header: title, index: 0, flags: ListBox::Flags::LeftRight, quiet: true)
+      labels = [_("Publish"), _("Publish without attempt list"), _("Do not publish")]
+      if initial == :history_conflict
+        choices.shift
+        labels.shift
+      end
+      list = ListBox.new(labels, header: title, index: choices.index(initial) || 0,
+        flags: ListBox::Flags::LeftRight, quiet: true)
       accept, cancel = Button.new(_("Choose")), Button.new(_("Cancel"))
       form = GameRoomUI::Form.new([list, accept, cancel], program: @program, quiet: true)
       form.accept_button, form.cancel_button = accept, cancel

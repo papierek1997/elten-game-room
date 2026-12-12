@@ -100,7 +100,7 @@ module GameRoomGames
       event = plan.events.first
       card = event.value.split('|').first
       player = player_key(state, state[:private_viewer])
-      if too_late_interception?(state, player, card) && !straight_continuation?(state, player, card)
+      if too_late_interception?(state, player, card)
         # A known miss costs its own sender three points. Nothing leaves the
         # hand; revealing the selected card (or a discard-all mask) is wrong.
         return event_plan('missed_interception', private_interception_window(state, player))

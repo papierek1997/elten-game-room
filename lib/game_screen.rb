@@ -432,7 +432,7 @@ class GameScreen
     if @save_recording && @game.recording_audio_kind
       @save_recording.call(@game_client)
     else
-      @save_table_history&.call(combined_history_entries(replay))
+      @save_table_history&.call(combined_history_entries(replay), replay.players)
     end
     @suppress_surface_focus=true
   end
@@ -503,7 +503,7 @@ class GameScreen
       data = @background_timer_data
       clock = @action_clock ||= GameRoomSessionClock.new
       now = clock.public_send(@game.precise_action_clock? ? :now_f : :now, data[:session])
-      announce_due_timers(data[:replay], now: now)
+      announce_due_timers(data[:replay], now: now, session: data[:session])
       if @game.background_client?
         publish_runner_view(runner, data[:session], data[:replay], busy: event_presentation_busy?)
       end
@@ -515,8 +515,9 @@ class GameScreen
   end
 
   private def present_background_packet(data)
-    if data[:session]['__aborted'] && @program.respond_to?(:background_music)
-      @program.background_music.leave_game(event_presenter)
+    if data[:session]['__aborted']
+      event_presenter.cancel_presentation(data[:session])
+      @program.background_music.leave_game(event_presenter) if @program.respond_to?(:background_music)
     end
     present_session_membership(data[:members])
     if @game.background_client? && !data[:session]["__aborted"]
@@ -535,6 +536,8 @@ class GameScreen
   end
 
   def background_session_closed
+    @background_timer_data = nil
+    event_presenter.cancel_presentation
     @program.background_music.leave_game(event_presenter) if @program.respond_to?(:background_music)
     @game_client&.close if @game.background_client?
     @sound_output&.close
@@ -555,13 +558,21 @@ class GameScreen
     publish_runner_view(@session_runner, @session, replay,
       busy: event_presentation_busy? || connection_recovery_pending?, surface: surface)
     status = @session_runner.take_action_error(@session, replay)
-    @game_client.automatic_error(status) if status && @game_client&.respond_to?(:automatic_error)
+    report_automatic_error(status, replay) if status
     error = @session_runner.take_error
     if error
       return announce_full_history if GameRoomNetworkErrors.history_full?(error)
       raise error unless GameRoomNetworkErrors.expected?(error) || GameRoomNetworkErrors.cancelled?(error)
       @automatic_recovery_pending = true
       @synchronizer.request_recovery!(delay: @session_runner.recovery_delay)
+    end
+  end
+
+  private def report_automatic_error(status, replay)
+    if @game_client&.respond_to?(:automatic_error)
+      @game_client.automatic_error(status)
+    elsif status == :local_storage_unavailable
+      alert(@game.automatic_storage_error(replay))
     end
   end
 
@@ -624,7 +635,14 @@ class GameScreen
       hand_id = shortcut.payload['hand_id']
       if hand_id && replay && @game && surface.respond_to?(:displayed_hand_cards)
         cards = surface.displayed_hand_cards(hand_id)
-        message = @game.displayed_hand_announcement(replay, Session.name, cards: cards, hand_id: hand_id) || message if cards
+        if cards
+          position = shortcut.payload['hand_position']
+          if position
+            message = cards[position - 1]&.label || message
+          else
+            message = @game.displayed_hand_announcement(replay, Session.name, cards: cards, hand_id: hand_id) || message
+          end
+        end
       end
       speak(message) if !message.to_s.empty?
       nil
@@ -845,7 +863,15 @@ class GameScreen
   end
 
   def show_shortcut_grid(shortcut, replay)
-    surface = GameSurfaces.build(shortcut.default_value)
+    spec = shortcut.default_value
+    interactive = spec.row_actions.to_a.any? || spec.move_actions.to_a.any?
+    pending = @layout&.form&.game_room_pending_operation
+    # Background help returns immediately; no caller would receive a later selection.
+    if pending && interactive
+      pending.reject_action
+      return nil
+    end
+    surface = GameSurfaces.build(spec)
     back = Button.new(_("Back"))
     form = GameRoomUI::Form.new(surface.fields + [back], program: @program, quiet: true)
     form.extend(GameRoomLayout::ShortcutFormBehavior)
@@ -854,11 +880,12 @@ class GameScreen
     back.on(:press) { form.resume }
     result = nil
     surface.on_action do |selection|
+      next unless interactive
       next if @layout&.form&.game_room_pending_operation || @session&.fetch("__frozen", false) || event_presentation_busy?
       result = selection
       form.resume
     end
-    announcements = shortcut.default_value.shortcuts.to_a
+    announcements = spec.shortcuts.to_a
     if replay && @game
       announcements += @game.game_shortcuts(replay, Session.name).select { |key| key.kind == :announcement }
     end
@@ -867,7 +894,7 @@ class GameScreen
       announcements = announcements.uniq { |key| [key.key, key.modifiers] }
       bind_game_shortcuts(form, surface.fields, announcements) { |key| speak(game_announcement_text(key, replay)) }
     end
-    if @layout&.form&.game_room_pending_operation
+    if pending
       @layout.form.open_game_room_background_help(form)
     else
       form.wait
@@ -1284,6 +1311,9 @@ class GameScreen
     @table_owner = @table["owner"] || @table["__insertion_user"]
     @layout.voice_button.voice_table = @table
     @activity_entries = activity_entries.to_a
+    # Local board changes and transient read failures reuse the last game
+    # snapshot. They must not roll back a newer room-only update.
+    @last_game_payload = [@last_game_payload.first, snapshot, @activity_entries] if @last_game_payload
     process_new_table_activity
     @layout.update_users(room_user_items(replay), header: users_header)
     refresh_history_control(replay)
@@ -1615,7 +1645,7 @@ class GameScreen
     )
     if status != :ok
       Log.warning("ELTEN Game Room automatic action was rejected: #{@game.id}, #{status}")
-      @game_client&.automatic_error(status)
+      report_automatic_error(status, replay)
       return false
     end
     validate_action_plan!(plan)
@@ -1805,8 +1835,8 @@ class GameScreen
     event_presenter.normalize_event_descriptions(*args, **options)
   end
 
-  def announce_due_timers(replay, now: action_time)
-    event_presenter.announce_due_timers(replay, now: now)
+  def announce_due_timers(replay, now: action_time, session: @session)
+    event_presenter.announce_due_timers(replay, now: now, session: session)
   end
 
   def verify_pending_move(replay)

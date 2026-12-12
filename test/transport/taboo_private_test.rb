@@ -49,6 +49,29 @@ assert(h.replay('Alice').state[:phase] == :ready, 'private Taboo did not prepare
       h.add_client(returning)
       assert(h.join(returning), 'cold return failed')
       runners[returning] = runner_for(h, returning)
+      unless returning == giver
+        # A previous visit already received the values. A fresh request from
+        # that account must survive a failed delivery after it was consumed.
+        original = h.view(giver).method(:send_private)
+        sends = 0
+        h.view(giver).define_singleton_method(:send_private) do |recipient, packet, **opts|
+          if recipient == returning && packet.dig('payload', 'action') == 'values'
+            sends += 1
+            raise EltenAPI::LiveSessions::TimeoutError if sends == 1
+          end
+          original.call(recipient, packet, **opts)
+        end
+        assert(game.card_lines(h.replay(returning).state, returning).empty?, 'No cold request on a new visit')
+        begin
+          h.replay(giver)
+          raise 'Failed response was not exercised'
+        rescue EltenAPI::LiveSessions::TimeoutError
+        end
+        3.times { h.replay(giver) }
+        assert(sends == 2, "Response sent #{sends} times; expected failure and one retry")
+        assert(game.card_lines(h.replay(returning).state, returning) == expected, 'Retry changed the active card')
+        h.view(giver).singleton_class.remove_method(:send_private)
+      end
       tick.call
       assert(game.card_lines(h.replay(returning).state, returning) == expected, 'cold return lost phrase')
     end

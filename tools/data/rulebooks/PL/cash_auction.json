@@ -25,7 +25,7 @@
           "pl": "Koło ogłasza kategorię pytania wraz z nazwą zestawu. Pytanie będzie pochodzić z tej kategorii w podanym zestawie. Każdy gracz pozostający w meczu wpłaca wtedy 100 punktów do wspólnej puli. Kto nie ma na tę wpłatę, odpada na stałe. Punkty zgromadzone wcześniej w puli pozostają w niej."
         },
         {
-          "pl": "Licytujecie równocześnie, bez czekania na swoją kolej. Na początku licytacji wpisz kwotę i naciśnij Enter. Po przyjęciu oferty pole jest znów puste. Jeśli kwota jest za niska lub za wysoka, gra poda powód i możesz od razu wpisać inną. Usłyszysz numer rundy, pulę, najwyższą ofertę i nazwę gracza, który ją złożył."
+          "pl": "Licytujecie jednocześnie, bez czekania na swoją kolej. W polu kwoty jest już zaznaczona najniższa oferta, jaką możesz złożyć. Zatwierdź ją Enterem albo wpisz wyższą kwotę i naciśnij Enter. Jeśli ktoś w tym czasie podbije stawkę, wpisana przez ciebie liczba się nie zmieni. Gdy podasz za mało lub za dużo, gra wyjaśni dlaczego i zaznaczy aktualne minimum."
         },
         {
           "pl": "Po ofercie prowadzący odlicza: po raz pierwszy, drugi i trzeci, domyślnie co trzy sekundy. Po trzeciej zapowiedzi licytacja pozostaje otwarta jeszcze przez jeden taki odstęp. Kończy ją dopiero ogłoszenie zwycięzcy. Każde podbicie rozpoczyna odliczanie od nowa. Przy domyślnych ustawieniach licytacja zamyka się po dwunastu sekundach bez nowej oferty. Jeśli nikt nie zalicytuje, pula przechodzi dalej."
@@ -42,13 +42,16 @@
       },
       "paragraphs": [
         {
-          "pl": "Oferta oznacza łączną kwotę, którą przeznaczasz na tę licytację, poza wpłatą na początku. Pierwsza oferta musi wynosić co najmniej tyle, co początkowa wpłata, także przy grze vabank. Każda oferta musi być wyższa od dotychczasowej najwyższej oferty. Każdy licytujący płaci od razu. Punkty nie wracają, nawet jeśli później przegrasz licytację."
+          "pl": "Oferta to łączna kwota, którą stawiasz w tej licytacji, bez wpisowego. Pierwsza oferta musi wynosić co najmniej tyle, ile wpisowe, nawet jeśli grasz vabank."
         },
         {
-          "pl": "Przy podnoszeniu własnej oferty dopłacasz tylko różnicę. Jeśli zaoferowałeś 100, podniesienie do 250 kosztuje jeszcze 150. Najwyżej możesz przeznaczyć pozostałe punkty oraz to, co już wpłaciłeś w ofertach w tej licytacji."
+          "pl": "Minimalne podbicie to 10% najwyższej oferty lub 25% wpisowego, zależnie od tego, która kwota jest większa. Wynik zaokrąglamy w górę do pełnego punktu. Przy wpisowym 100 punktów ofertę 100 możesz przebić kwotą 125, ale żeby przebić 500, trzeba już zaoferować co najmniej 550."
         },
         {
-          "pl": "Gdy masz jeszcze punkty, możesz zagrać vabank, naciskając A w polu kwoty. Przeznaczasz wszystkie pozostałe punkty, a wcześniejsze wpłaty za oferty w tej licytacji doliczają się do łącznej kwoty. Możesz też wpisać tę łączną kwotę i zatwierdzić Enterem. Jeśli przebija ona najwyższą ofertę, vabank natychmiast kończy licytację i daje ci pytanie albo czarną skrzynię. Nikt nie może już podbić stawki. Gdy twoja dostępna łączna kwota nie przewyższa prowadzącej oferty, nie możesz zalicytować ani zagrać vabank."
+          "pl": "Płacisz od razu i nie odzyskasz punktów, jeśli przegrasz licytację. Gdy podbijasz własną ofertę, dopłacasz tylko różnicę. Na przykład podbicie ze 100 do 250 kosztuje cię dodatkowo 150 punktów."
+        },
+        {
+          "pl": "Żeby zagrać vabank, naciśnij A w polu kwoty. Do twojej dotychczasowej oferty gra doliczy wszystkie pozostałe punkty. Możesz też wpisać tę sumę i zatwierdzić ją Enterem. Przy grze vabank wolno podbić o mniej, ale trzeba przebić najwyższą ofertę. Od razu wygrywasz licytację i zdobywasz prawo do odpowiedzi lub czarną skrzynkę."
         },
         {
           "pl": "Własną ofertę możesz podbić do czasu zamknięcia licytacji. Wygrywa ostatnia zaliczona najwyższa oferta. Oferta, która dotrze do gry po terminie, zostaje odrzucona, nawet jeśli odczyt komunikatu kończącego licytację jeszcze trwa."
@@ -76,16 +79,16 @@
       },
       "paragraphs": [
         {
-          "pl": "Najpierw wypłacana jest wygrana. Jeśli po rozliczeniu nie masz już punktów albo nie stać cię na wpisowe do następnej licytacji, odpadasz od razu."
+          "pl": "Po licytacji wszyscy mogą przeczytać pytanie i odpowiedzi A–D, ale odpowiedzieć może tylko zwycięzca licytacji. Pytanie jest polem tekstowym do odczytu. Strzałką w dół przejdź do listy odpowiedzi, wybierz strzałkami i zatwierdź Enterem. Nie ma limitu czasu na odpowiedź."
         },
         {
-          "pl": "Po licytacji wszyscy mogą przeczytać pytanie i odpowiedzi A–D, ale odpowiedzieć może tylko zwycięzca licytacji. Pytanie jest polem tekstowym do odczytu. Strzałką w dół przejdź do listy odpowiedzi, wybierz strzałkami i zatwierdź Enterem. Nie ma limitu czasu na odpowiedź."
+          "pl": "Przed odpowiedzią zwycięzca licytacji może raz kupić podpowiedź usuwającą dwie błędne odpowiedzi. Kosztuje ona 10% pozostałych mu punktów, w zaokrągleniu w górę, ale co najmniej punkt. Przycisk podaje dokładną cenę. Zapłata znika z gry, zamiast trafiać do puli. Bez punktów nie można kupić podpowiedzi."
         },
         {
           "pl": "Za poprawną odpowiedź zwycięzca licytacji otrzymuje całą pulę, a nowa pula zaczyna się od zera. Po błędnej odpowiedzi wszystko zostaje na następną licytację. Jeśli zagrałeś za wszystko i po błędnej odpowiedzi nie masz już punktów, odpadasz na stałe."
         },
         {
-          "pl": "Przed odpowiedzią zwycięzca licytacji może raz kupić podpowiedź usuwającą dwie błędne odpowiedzi. Kosztuje ona 10% pozostałych mu punktów, w zaokrągleniu w górę, ale co najmniej punkt. Przycisk podaje dokładną cenę. Zapłata znika z gry, zamiast trafiać do puli. Bez punktów nie można kupić podpowiedzi."
+          "pl": "Po wypłacie wygranej odpadają gracze, którym nie zostały już żadne punkty. Jeśli będzie kolejna licytacja, odpadają też ci, których nie stać na wpisowe."
         }
       ]
     },
@@ -116,10 +119,10 @@
       },
       "paragraphs": [
         {
-          "pl": "Zwykły mecz obejmuje osiem pytań z udzieloną odpowiedzią, dobrą albo złą. Skrzynki i licytacje bez ofert się nie liczą. Mecz kończy się też, gdy pozostanie najwyżej jedna osoba. Przed ogłoszeniem wyniku wszyscy otwierają skrzynki, a ich zawartość zmienia końcową punktację."
+          "pl": "Mecz zwykle kończy się po ośmiu pytaniach, na które padła odpowiedź, dobra lub zła. Licytacje skrzynek i licytacje bez ofert nie wliczają się do tej liczby. Mecz może skończyć się wcześniej, jeśli w grze zostanie jedna osoba albo wszyscy odpadną. Przed ogłoszeniem wyniku gra automatycznie otwiera wszystkie skrzynki."
         },
         {
-          "pl": "Po otwarciu wszystkich skrzyń wygrywa gracz z największą liczbą punktów spośród osób nadal w meczu. Jeśli kilka z nich ma równy najwyższy wynik, gracie do odpowiedzi na kolejne pytanie z udziałem wszystkich pozostających graczy, nie tylko liderów. Licytacje skrzyń i licytacje bez ofert nie kończą tej dogrywki. Przed kolejnym porównaniem otwieracie nowe skrzynie; w razie potrzeby powtarzacie dogrywkę. Gdy nikt nie pozostaje w grze, mecz kończy się remisem."
+          "pl": "Po otwarciu skrzynek wygrywa ten, kto ma najwięcej punktów spośród graczy, którzy nie odpadli. Jeśli na pierwszym miejscu jest remis, w dogrywce biorą udział wszyscy pozostali gracze, których stać na wpisowe, nie tylko liderzy. Jeśli nikt nie może go wpłacić, mecz kończy się remisem. W dogrywce gracie do odpowiedzi na kolejne pytanie. Licytacje skrzynek i licytacje bez ofert się nie liczą. Przed porównaniem wyników nowe skrzynki otwierają się automatycznie. Jeśli nadal jest remis na pierwszym miejscu, gracie kolejną dogrywkę."
         },
         {
           "pl": "S odczytuje punkty wszystkich graczy i liczbę ich zamkniętych skrzynek, także podczas licytacji i pytania."
@@ -136,7 +139,7 @@
           "pl": "Przed rozpoczęciem wybierz w ustawieniach stołu język pytań i od jednego do trzech zestawów Quizu. Domyślnie zaznaczony jest tylko zestaw wiedzy ogólnej w wybranym języku. Spacją zaznaczasz i odznaczasz zestawy, a Enterem zatwierdzasz wybór. Koło losuje kategorie z wybranych zestawów. Każda pozostaje przypisana do swojego zestawu, więc kategorie o takich samych nazwach nie są łączone. Język pytań może być inny niż język interfejsu."
         },
         {
-          "pl": "Zamiast 10000 punktów początkowych możesz ustawić dowolną liczbę całkowitą od 10 do 1000000. Wpłata na początku licytacji może wynosić od 1 punktu do całego początkowego salda."
+          "pl": "Domyślnie każdy zaczyna z 10000 punktów. Możesz ustawić inną liczbę punktów na start, od 10 do 1000000. Wpisowe wynosi co najmniej 1 punkt i nie może przekraczać połowy tej kwoty."
         },
         {
           "pl": "Możesz wybrać od 8 do 32 pytań i od 1 do 5 sekund między zapowiedziami. Domyślnie jest osiem pytań i trzy sekundy. Bez va banque licytacja zamyka się po czterech odstępach bez podbicia, zostawiając jeden odstęp po trzeciej zapowiedzi. Szansę na czarną skrzynkę ustawisz od 5% do 15%, domyślnie 10%."
@@ -153,7 +156,7 @@
           "pl": "Ctrl+B: oznacz bieżące pytanie do zgłoszenia. Ctrl+Shift+B oznacza poprzednie. Problem opiszesz po wyjściu ze stołu."
         },
         {
-          "pl": "Enter w polu kwoty: wyślij wpisaną ofertę."
+          "pl": "Enter w polu kwoty: zatwierdź proponowaną lub wpisaną kwotę."
         },
         {
           "pl": "A w polu kwoty: zagraj vabank. Jeśli twoja łączna kwota przebija najwyższą ofertę, od razu wygrywasz licytację."

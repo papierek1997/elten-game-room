@@ -172,6 +172,18 @@ assert(!game.game_shortcuts(three.replay, "Bob").find { |item| item.key == "c" }
 totals = game.game_shortcuts(three.replay, "Bob").find { |item| item.key == "e" }.message
 assert(totals.include?("Bob: 16 cards") && totals.include?("Alice: 13 cards"), "E does not read the total cards owned: #{totals}")
 
+empty = ScientificWarTable.new(players, game.new_game_options({}))
+empty.trick("Alice" => "8H1", "Bob" => "AS1")
+assert(empty.replay.history.none? { |e| e.kind == :eight_power }, "trick result promised an impossible swap")
+rules = game.game_shortcuts(empty.replay, "Alice").find { |item| item.key == "r" }
+assert(rules.message.include?("Your pile is empty"), "R offers a swap without a pile")
+chosen = ScientificWarTable.new(players)
+chosen.trick("Alice" => "8H1", "Bob" => "2S1")
+assert(chosen.choose("Alice", "3H1") == :ok, "failed to commit with a swap power")
+keys = game.game_shortcuts(chosen.replay, "Alice")
+assert(keys.select { |item| %w[c r].include?(item.key) && item.modifiers.to_a.empty? }.none? { |s| s.message.include?("swap") },
+  "C or R still offers a swap after committing a card")
+
 swap = ScientificWarTable.new(players)
 swap.trick("Alice" => "8H1", "Bob" => "2S1")
 assert(swap.replay.state[:powers]["Alice"] == "8", "an eight did not grant the swap power")

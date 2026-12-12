@@ -1,4 +1,5 @@
 require_relative "base"
+require_relative "public_event_replay"
 require_relative "../lib/game_bots"
 require_relative "../lib/game_tree_search"
 require_relative "../lib/mancala_strategy"
@@ -8,6 +9,7 @@ require_relative "../lib/game_room_localization"
 module GameRoomGames
   using GameRoomLocalization::Translations
   class Mancala < Base
+    include PublicEventReplay
     def player_spatial_audio?; true; end
     PITS = 6
     SIDE = PITS + 1
@@ -148,35 +150,29 @@ module GameRoomGames
       values["variant"] == "kalah" && !values["capture"] ? text + "; " + _("no capturing") : text
     end
 
-    def replay(session, events, repository)
-      players = repository.players_for(session)
-      state = initial_state(players, options_from_json(session["options"]))
-      accepted = []
-      history = [starting_history(players)]
-
-      events.each do |event|
+    private def reduce_public_events(state, events, repository, session, _seen, history)
+      events.each_with_index do |event, index|
         break if state[:phase] == :finished
 
         actor = repository.actor_of(event, session)
-        accepted << event if event["action"].to_s == "sow" && apply_sow(state, event, actor, repository, history)
+        yield event, index if event["action"].to_s == "sow" && apply_sow(state, event, actor, repository, history)
       end
-
-      wrap(players, state, accepted, history)
     end
 
     def incremental_replay(replay, session, events, repository)
       return nil if replay == nil
 
       state = replay.state.merge(pits: replay.state[:pits].dup, players: replay.players)
-      accepted = replay.accepted_events.dup
-      history = replay.history.dup
-      events.each do |event|
-        break if state[:phase] == :finished
-
-        actor = repository.actor_of(event, session)
-        accepted << event if event["action"].to_s == "sow" && apply_sow(state, event, actor, repository, history)
+      accepted = Array.new(replay.accepted_events)
+      history = Array.new(replay.history)
+      reduce_public_events(state, events, repository, session, nil, history) do |event, _|
+        accepted << event
       end
-      wrap(replay.players, state, accepted, history)
+      public_replay_result(state, accepted, history)
+    end
+
+    private def public_replay_result(state, accepted, history)
+      wrap(state[:players], state, accepted, history)
     end
 
     def wrap(players, state, accepted, history)
@@ -265,8 +261,8 @@ module GameRoomGames
     def describe_event(event, repository, replay, viewer)
       event_id = repository.event_id(event).to_i
       side = side_of(replay.state, viewer) || 0
-      lines = replay.history.filter_map do |entry|
-        display_history_entry(entry, side).text if entry.event_id.to_i == event_id
+      lines = GameRoomSnapshot.history_for_event(replay.history, event_id).filter_map do |entry|
+        display_history_entry(entry, side).text
       end
       lines unless lines.empty?
     end

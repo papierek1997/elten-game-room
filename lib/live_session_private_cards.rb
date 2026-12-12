@@ -59,7 +59,6 @@ class GameRoomLiveSessionStore
         room.shared_draws[key] ||= {values: {}, sent: {}, requested: {}}
       end
       messages = take_private_game_messages(table_id, session_id)
-      requested = {}
       messages.each do |message|
         packet, sender = message.values_at(:payload, :sender)
         next unless packet['type'] == 'private_draw_share'
@@ -69,7 +68,10 @@ class GameRoomLiveSessionStore
         eligible = spec[:recipients].any? { |name| same_user?(name, user) }
         if packet['action'] == 'request' && same_user?(spec[:owner], user) &&
             spec[:recipients].any? { |name| same_user?(name, sender) }
-          requested[[draw_id, sender.downcase]] = true
+          # A new visit no longer has the previous delivery. Invalidate all
+          # authenticated requests before the first send can fail; only a
+          # successful response restores the per-recipient acknowledgement.
+          cache[:sent].delete([draw_id, sender.downcase])
         elsif packet['action'] == 'values' && eligible && same_user?(sender, spec[:owner]) &&
             packet['values'].is_a?(Array) && packet['values'].size == spec[:count] &&
             packet['values'].all? { |value| value.is_a?(Integer) && value.between?(1, spec[:size]) }
@@ -85,7 +87,7 @@ class GameRoomLiveSessionStore
           spec[:recipients].each do |recipient|
             next if same_user?(recipient, user)
             key = [draw_id, recipient.downcase]
-            next if cache[:sent][key] && !requested[key]
+            next if cache[:sent][key]
             send_private_game(table_id: table_id, session_id: session_id, recipient: recipient,
               payload: packet.merge('action'=>'values', 'values'=>values), message_id: SecureRandom.uuid)
             cache[:sent][key] = true

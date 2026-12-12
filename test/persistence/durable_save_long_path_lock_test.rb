@@ -7,7 +7,7 @@ def assert(condition, message)
 end
 
 Dir.mktmpdir('save-long-lock-') do |root|
-  directory = File.join(root, 'parent-' + 'a' * 110, 'child-' + 'b' * 80)
+  directory = File.join(root, 'tournament-operations-profile-' + 'a' * 90, 'child-' + 'b' * 80)
   account = 'Alice'
   build = -> do
     GameRoomSavedGameSaveIntent.new(directory: directory, owner: 'Alice',
@@ -15,6 +15,8 @@ Dir.mktmpdir('save-long-lock-') do |root|
   end
   first, second = build.call, build.call
   native = GameRoomTournaments::LocalFilesystem
+  assert(File.expand_path(File.dirname(first.path)) == File.expand_path(directory) &&
+    File.basename(first.path).start_with?('saved-game-intents-'), 'The save journal changed its parent directory')
   assert(first.path.length > 300, 'The lock path did not cross the Windows path boundary')
   assert(first.list.empty?, 'The journal could not be read at the long path')
   entered = 0

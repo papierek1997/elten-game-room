@@ -58,7 +58,7 @@ module GameRoomTournaments
       rows
     end
 
-    def self.calculate(units:, results:, points: nil)
+    def self.calculate(units:, results:, points: nil, max_results: 256)
       if points
         unless points.is_a?(Hash) && points.keys.sort == %w[draw loss win] &&
             points.values.all? { |value| value.is_a?(Integer) && value.between?(0, 1_000_000) ||
@@ -67,7 +67,7 @@ module GameRoomTournaments
         end
         points = Data.freeze_tree(Data.copy(points))
       end
-      rows = validated_results(units: units, results: results)
+      rows = validated_results(units: units, results: results, max_results: max_results)
       orders = rows.select { |result| result['scores'] }.map { |result| result.fetch('score_order', 'higher') }.uniq
       explicit_order = rows.any? { |result| result.key?('score_order') } && orders.first
       table = units.sort.map do |unit|

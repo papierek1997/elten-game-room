@@ -125,7 +125,8 @@ module GameRoomTournaments
       match = @controller.view[:matches][@matches.index]
       window = match && match['windows'][@windows.index]
       return unless match && window
-      {intent_id: selected_id.dup.freeze, match_id: match['match_id'].dup.freeze,
+      row = @controller.view[:tournaments].fetch(@tournaments.index)
+      {intent_id: row.fetch('acceptance_id', row['__id']).dup.freeze, match_id: match['match_id'].dup.freeze,
         leg: match['leg'], window_id: window['id'].dup.freeze}.freeze
     end
 

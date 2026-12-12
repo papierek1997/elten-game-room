@@ -89,44 +89,18 @@ module GameRoomTournaments
 
     def tick
       return if @closed
-      if (done=@worker.take)
-        value,error=done
-        remember_presentation(@active_job.first,value) if !error && value && @active_job && @active_job.first!=:directory
-        missing=error.is_a?(Publication::Invalid) && error.code==:missing_publication
-        if @active_job && @active_job.first!=:directory && ((!error && value) || missing)
-          @lock.synchronize do
-            @observed_references[@active_job.first]=true
-            @observed_references.shift while @observed_references.size>LIMIT
-          end
-        end
-        @last_error=error if error
-        cause=error
-        cause=cause.cause while cause && cause.cause && !GameRoomNetworkErrors.expected?(cause)
-        if cause && (GameRoomNetworkErrors.expected?(cause) || cause.is_a?(IOError) || cause.is_a?(SystemCallError))
-          @failures+=1
-          delay=GameRoomNetworkErrors.retry_delay(cause,normal:[30 * 2**[@failures-1,4].min,300].min,rate_limit:60)
-          @retry_at=@clock.call+delay
-          # Startup and one-shot wakes may have no later availability timer.
-          # Retain the failed job, not just the delay before unrelated work.
-          @lock.synchronize{@retry_job=@active_job unless @closed}
-        else
-          # A closed window, incomplete roster or invalid fixture belongs to
-          # one tournament. Keep the error visible, but do not delay unrelated
-          # fixtures as though their connection had failed as well.
-          @failures=0
-          @retry_at=0
-          @last_error=nil unless error
-        end
-        @active_job=nil
-        @lock.synchronize{@bootstrap=true} if error.is_a?(GameRoomNetworkErrors::ClockUnavailable)
-        if value && value['deadlines']
-          @lock.synchronize{value['deadlines'].each{|ref,time|set_deadline(ref,time)}}
-        end
-      end
+      done = @worker.take
+      consume_coordination_result(done) if done
       return if @worker.busy?
-      return if @clock.call<@retry_at
+      # The worker result is consumed once. Keep both the job and its delay
+      # until the server clock is available again.
+      now=@clock.call
+      if @retry_delay
+        @retry_at=now+@retry_delay
+        @retry_delay=nil
+      end
+      return if now<@retry_at
       job=@lock.synchronize do
-        now=@clock.call
         if @next_deadline && @next_deadline<=now
           @next_deadline=nil
           @deadlines.delete_if do |reference,time|
@@ -173,6 +147,40 @@ module GameRoomTournaments
       @worker.close
     end
 
+    private def consume_coordination_result(done)
+      value, error = done
+      remember_presentation(@active_job.first,value) if !error && value && @active_job && @active_job.first!=:directory
+      missing=error.is_a?(Publication::Invalid) && error.code==:missing_publication
+      if @active_job && @active_job.first!=:directory && ((!error && value) || missing)
+        @lock.synchronize do
+          @observed_references[@active_job.first]=true
+          @observed_references.shift while @observed_references.size>LIMIT
+        end
+      end
+      @last_error=error if error
+      cause=error
+      cause=cause.cause while cause && cause.cause && !GameRoomNetworkErrors.expected?(cause)
+      if cause && (GameRoomNetworkErrors.expected?(cause) || cause.is_a?(IOError) || cause.is_a?(SystemCallError))
+        @failures+=1
+        @retry_delay=GameRoomNetworkErrors.retry_delay(cause,normal:[30 * 2**[@failures-1,4].min,300].min,rate_limit:60)
+        # Startup and one-shot wakes may have no later availability timer.
+        # Retain the failed job, not just the delay before unrelated work.
+        @lock.synchronize{@retry_job=@active_job unless @closed}
+      else
+        # A closed window, incomplete roster or invalid fixture belongs to
+        # one tournament. Keep the error visible, but do not delay unrelated
+        # fixtures as though their connection had failed as well.
+        @failures=0
+        @retry_at=0
+        @last_error=nil unless error
+      end
+      @active_job=nil
+      @lock.synchronize{@bootstrap=true} if error.is_a?(GameRoomNetworkErrors::ClockUnavailable) && @retry_job&.first!=:directory
+      if value && value['deadlines']
+        @lock.synchronize{value['deadlines'].each{|ref,time|set_deadline(ref,time)}}
+      end
+    end
+
     private def remember_presentation(reference,value)
       visible=value.slice('completed','directory','results','blocked','blocked_details','overview')
       return if visible.empty?
@@ -195,6 +203,7 @@ module GameRoomTournaments
 
     private def coordinate_current(reference,broadcast:,sender:,timed:)
       context=notification_context!(reference,broadcast:broadcast,sender:sender)
+      return {} unless context # Only invalidate the invitee's inbox.
       visible={'directory'=>context.slice('publication','members','pairs','pair_requests','invitations')}
       row=context['publication']
       # Only a successfully authenticated observation supersedes the previous
@@ -253,8 +262,12 @@ module GameRoomTournaments
       people=source.fetch('people')
       eligible=source.fetch('senders')
       raise ProposalNotice::Stale,'Unrelated tournament wake' if sender && !eligible.include?(sender)
-      raise ProposalNotice::Stale,'Not a tournament participant' unless eligible.include?(@owner)
       check!
+      invited=source.fetch('invitations',[]).select { |entry| entry['status']=='pending' && !entry['resolved'] }
+      unless eligible.include?(@owner)
+        return nil if sender && !broadcast && invited.any? { |entry| entry['account']==@owner }
+        raise ProposalNotice::Stale,'Not a tournament participant'
+      end
       source.fetch('partner_changes',[]).each do |change|
         next unless change['author']==@owner
         key=[reference,change['key'],change['index']]
@@ -266,7 +279,6 @@ module GameRoomTournaments
         names=source['usernames'] || RegistrationProjection.usernames(source.fetch('members'))
         # Pending invitees are not players, but must learn about closed/full
         # registration too. Reuse this event, not a recipient polling loop.
-        invited=source.fetch('invitations',[]).select { |entry| entry['status']=='pending' && !entry['resolved'] }
         names=names.merge(invited.to_h { |entry| [entry.fetch('account'),entry.fetch('username')] })
         recipients=(people+invited.map { |entry| entry.fetch('account') }).uniq
         recipients.reject{|person|person==@owner}.each{|person|@wake.call(RegistrationProjection.delivery_name(names,person),reference)}

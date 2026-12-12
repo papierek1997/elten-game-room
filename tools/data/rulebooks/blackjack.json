@@ -60,8 +60,8 @@
       },
       "paragraphs": [
         {
-          "en": "Choose Simple or Extended, rounds (1–100), initial chips (10–10000) and the opening contribution. Defaults are ten rounds, 100 chips and an opening contribution of ten. The dealer settles each remaining player’s actual hand stake separately; a fold loses the chips already paid. The last player after other folds still plays against the dealer. Any positive balance may fund a short all-in next round. The highest final balance wins; tied maxima draw. Previously recorded games keep their original betting rules.",
-          "pl": ""
+          "en": "Choose Simple or Extended, rounds (1–100), initial chips (10–10000) and the opening contribution. Defaults are ten rounds, 100 chips and an opening contribution of ten. The dealer settles each remaining player’s actual hand stake separately; a fold loses the chips already paid. The last player after other folds still plays against the dealer. Any positive balance may fund a short all-in next round. The highest final balance wins. Players tied for first share the win. If everyone ties, the game ends in a draw. Previously recorded games keep their original betting rules.",
+          "pl": "Wybierz wariant prosty lub rozszerzony, od 1 do 100 rund, początkową liczbę żetonów (10–10000) i wpisowe. Domyślne wpisowe to 10 żetonów. Po pasie tracisz wpłatę. Nawet jeśli pozostali spasują, grasz z krupierem. Do następnej rundy możesz przystąpić za ostatnie żetony, nawet jeśli masz mniej niż wynosi wpisowe. Po ostatnim rozdaniu wygrywa osoba z największą liczbą żetonów. Jeśli kilka osób dzieli pierwsze miejsce, wygrywają razem. Remis jest wtedy, gdy wszyscy mają taki sam wynik. Domyślnie gracie przez 10 rund, zaczynając po 100 żetonów. Jeśli zabraknie żetonów wszystkim graczom, mecz kończy się wcześniej."
         }
       ]
     },

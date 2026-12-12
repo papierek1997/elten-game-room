@@ -29,7 +29,8 @@ class GameRoomSavedGameSaveIntent < GameRoomTournaments::OperationJournal
     raise Invalid, :invalid_account_reader unless account.respond_to?(:call)
     @account = account
     super(directory: directory, owner: owner, backend_identity: backend_identity)
-    @path = @path.sub('tournament-operations-', 'saved-game-intents-').freeze
+    filename = File.basename(@path).sub(/\Atournament-operations-/, 'saved-game-intents-')
+    @path = File.join(@directory, filename).freeze
     check_paths
   end
 

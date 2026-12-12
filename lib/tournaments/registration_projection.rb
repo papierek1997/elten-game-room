@@ -131,6 +131,29 @@ module GameRoomTournaments
       @pairing_ids.include?(id)
     end
 
+    # Use the opening boundary in the accepted schedule, not the client's
+    # clock. A later edit can supersede an opening before it ever takes effect.
+    def last_registration_reopening(id)
+      following = nil
+      versions = @versions.fetch(id)
+      (versions.size - 1).downto(0) do |index|
+        position, revised = versions[index]
+        opening = revised.fetch('registration_opens_at')
+        # A registration in the opening second is already on time. An
+        # organizer opening it manually in that second takes effect by row ID.
+        if (!position || opening > position.first) && (!following || opening <= following.first) &&
+            TournamentTiming.registration_open?(revised, opening)
+          return [opening, 0]
+        end
+        if position && TournamentTiming.registration_open?(revised, position.first) &&
+            !TournamentTiming.registration_open?(versions[index - 1].last, position.first)
+          return position
+        end
+        following = position
+      end
+      nil
+    end
+
     def partnership_state(id)
       return @partnership_states[id] if @partnership_states.key?(id)
       ledger = Partnerships.new
@@ -306,9 +329,9 @@ module GameRoomTournaments
         state = ledger.state
         @partnership_states[id] = state
         ledger.requests.each do |from, request|
-          value = {'tournament_id'=>id, 'from'=>from, 'to'=>request['to']}
-          value['key'] = request['key'] if state['modern']
-          @pair_requests << value
+          # A response always targets one specific invitation, including
+          # requests created before explicit partnership actions existed.
+          @pair_requests << {'tournament_id'=>id, 'from'=>from, 'to'=>request['to'], 'key'=>request.fetch('key')}
         end
         ledger.changes.each { |change| @partner_changes << change.merge('tournament_id'=>id) }
         ledger.links.select { |a, b| a < b }.map { |a, b| {'tournament_id' => id, 'accounts' => [a, b]} }

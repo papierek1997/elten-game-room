@@ -223,4 +223,20 @@ before = database.rows[private_name].length
 play.call('easy', [25], client_for.call(true))
 assert(database.rows[private_name].length == before && prompts.length == 7, 'An unsafe schema was used to store a private record')
 
+provider = Struct.new(:available?).new(false)
+runtime = Object.new
+program.class.define_singleton_method(:app_runtime) { runtime }
+program.class.define_singleton_method(:server_table_access) { provider }
+old = store_for_account.call
+assert(!old.available_to?('Alice'), 'A retained store ignored the new access denial')
+table_access[:available?] = false
+provider = Struct.new(:available?).new(true)
+assert(old.available_to?('Alice'), 'A retained store ignored a fresh grant from a different entry')
+table_access[:available?] = true
+runtime = Object.new
+provider = nil
+assert(!old.available_to?('Alice'), 'The retained store reused an old grant after unloading')
+provider = table_access
+assert(!old.available_to?('Alice') && store_for_account.call.available_to?('Alice'),
+  'Reloading the application restored another runtime’s store')
 puts 'PASS Survival rankings: finished matches, private account records, separate difficulties, consent, publication and ties'

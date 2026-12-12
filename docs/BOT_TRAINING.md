@@ -18,10 +18,14 @@ rerunning a comparison. These reports are private working artifacts, not runtime
 profiles to commit. See [benchmark setup](BENCHMARKS.md).
 
 Profile names come from `SpadesLearning::ARRANGEMENT_PROFILES` in
-`spades_training.rb`. Without `--profiles`, training covers all arrangements,
+`lib/spades_learning.rb`. Without `--profiles`, training covers all arrangements,
 and evaluation covers all profiles in the report. `evaluate` compares the candidate
 with the current runtime profiles using different seeds; by default, it also performs
 a separate calibration of both strategies. It does not reproduce historical builds.
+
+With `--profiles`, the file can also contain unchanged baseline profiles.
+Check the selected profiles and `incomplete_games` before comparing wins:
+the Spades arena can report the current leader of an unfinished simulation.
 
 `train` retains campaigns, validation and the final holdout set. An unfinished
 match in the holdout blocks acceptance of the candidate. An incomplete final evaluation

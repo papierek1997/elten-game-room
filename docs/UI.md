@@ -437,6 +437,10 @@ uses the native permitted-character list for typed/pasted digits and releases
 declared plain/Shift letter commands through the current shared bindings.
 Cash Auction uses this for its bid field: Enter submits a numeric amount,
 A immediately selects the ordinary all-in action, and S/P/T/H read information.
+With `QuestionSpec#select_default` the text field starts with its `value`
+selected. A new default for the same question updates the existing control
+only while its suggestion is untouched and selected. A user edit, including
+retyping the same digits, owns its draft until its own receipt is handled.
 The amount draft keeps native selection, copy, paste, deletion and leading
 zeroes. Other text keeps normal editing; typing A in chat must not bid.
 The control retains the matched press frame to discard the host's cached

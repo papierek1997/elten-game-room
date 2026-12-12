@@ -55,7 +55,7 @@ module GameRoomTournaments
       end
     end
 
-    def initialize(gateway:, journal:, registry:, user:, backend_identity:, clock:, retention: nil)
+    def initialize(gateway:, journal:, registry:, user:, backend_identity:, clock:, retention: nil, server_limits: false)
       unless Data.text?(backend_identity) && backend_identity.bytesize.between?(1, 4096) &&
           !backend_identity.match?(/[[:cntrl:]\u2028\u2029]/)
         raise Error, :invalid_backend_identity
@@ -63,6 +63,7 @@ module GameRoomTournaments
       @gateway, @journal, @registry = gateway, journal, registry
       @user, @clock = user, clock
       @retention = retention
+      @server_limits = server_limits
       @backend_identity = backend_identity.dup.freeze
       guard!
     end
@@ -123,6 +124,7 @@ module GameRoomTournaments
         problem = RegistrationProjection.edit_members_problem(row, revised, members)
         raise Error, problem if problem
         ServerCapacity.validate_publication_mode!(revised, registry: @registry, previous: row)
+        ServerCapacity.validate_content!(revised, registry: @registry) if @server_limits
         revised
       end
     end
@@ -165,6 +167,9 @@ module GameRoomTournaments
         revised['schedule_json']=JSON.generate(timing)
         checked=Publication.project(rows:[revised.merge(row.slice('__id','__insertion_user','__insertion_time'))],registry:@registry,complete:true)
         raise Error,:invalid_phase_action unless checked['diagnostics'].empty?
+        # Older announcements may fit their individual columns but not a
+        # manual change. Stop before pairing players or journaling a write.
+        ServerCapacity.validate_amendment!(JSON.generate(revised)) if @server_limits
         if action=='start'
           # Validate the complete roster and pairs before freezing it. This is
           # not a server transaction; the final source is checked again at entry.
@@ -172,7 +177,11 @@ module GameRoomTournaments
           members=view[:model].to_h['members'].select{|person|person['tournament_id']==row['__id']}
           raise Error,:too_few_players if members.size<settings['players_per_match']
           team_game = @registry.build(row['game']).team_size(settings['game_options'],player_count:settings['players_per_match'])==2
-          raise Error.new(:incomplete_pairs, count: members.size) if team_game && members.size.odd?
+          if team_game && members.size.odd?
+            state = view[:model].partnership_state(row['__id'])
+            free = state['active'].count { |person| !state['links'][person] }
+            raise Error.new(:incomplete_pairs, count: free)
+          end
           ServerCapacity.validate!(registry: @registry, game_id: row['game'],
             settings: settings.merge('participant_limit' => members.size))
           if team_game && !settings['registration_policy']
@@ -356,7 +365,8 @@ module GameRoomTournaments
       aliases = row ? row['alias_ids'] : [tournament_id]
       epoch = row ? registration_epoch(row, view, including_full: true) : 0
       intent = "join:#{row ? row['__id'] : tournament_id}" + (epoch.zero? ? '' : ":after:#{epoch}")
-      matches = boundary { @journal.list }.select do |record|
+      records = boundary { @journal.list }
+      matches = records.select do |record|
         record['kind'] == 'join' && aliases.include?(record['values']['tournament_id']) && (epoch.zero? || record['intent_id'] == intent)
       end
       raise Error, :ambiguous_intent if matches.length > 1
@@ -375,7 +385,7 @@ module GameRoomTournaments
       return existing if existing && !remote_operations(row, view).empty?
 
       unless existing
-        adopted = adopt_join(row, view)
+        adopted = adopt_join(row, view, records)
         return adopted if adopted
       end
       preflight(row, view)
@@ -403,7 +413,16 @@ module GameRoomTournaments
           model['members'].none?(&own)
         return {'status' => 'full'}.freeze
       end
-      join_from(row['__id'], view)
+      if model['members'].none?(&own) && registration_epoch(row, view, including_full: true).positive?
+        return {'status' => 'outside_window'}.freeze
+      end
+      enrollment = join_from(row['__id'], view)
+      # This device may have lost the race to another client of the same
+      # account. Report the actual seat, not a success for the rejected write.
+      if %w[outside_window full].include?(enrollment['status']) && (member = model['members'].find(&own))
+        return {'status'=>'confirmed', 'registration_id'=>member['registration_id']}.freeze
+      end
+      enrollment
     rescue TablesGateway::UnconfirmedWrite
       guard!
       {'status' => 'attempted'}.freeze
@@ -428,16 +447,22 @@ module GameRoomTournaments
 
     def registration_epoch(row, view, account: @journal.owner, including_full: false)
       operations = view.fetch(:model).to_h['operations']
-      eligible, denied = {}, {}
+      eligible, denied, outside = {}, {}, {}
       operations.each do |op|
         next unless op['tournament_id'] == row['__id']
         if op['status'] == 'confirmed'
           op['eligible_ids'].each { |id| eligible[id] = true }
         elsif including_full && op['account'] == account && op['status'] == 'full'
           denied[op['eligible_ids'].first] = true
+        elsif including_full && op['account'] == account && op['status'] == 'outside_window'
+          op['record_ids'].each { |id| outside[id] = true }
         end
       end
+      reopened = view.fetch(:model).last_registration_reopening(row['__id']) unless outside.empty?
       events = view.fetch(:registrations).select do |event|
+        if reopened && event['kind'] == 'join' && outside[event['__id']]
+          next ([event['__insertion_time'], event['__id']] <=> reopened).negative?
+        end
         denied[event['__id']] || (eligible[event['__id']] && row['alias_ids'].include?(event['tournament_id']) &&
           ((event['kind'] == 'withdrawal' && event['__insertion_user'].downcase == account) ||
            (event['kind'] == 'removal' && event['account'] == account)))
@@ -455,7 +480,9 @@ module GameRoomTournaments
     end
 
     def change_result(record)
-      raise Error, :source_changed if record['values']['pairing_generation'] && record['status'] == 'outside_window'
+      if record['values']['pairing_generation'] && record['status'] == 'outside_window'
+        raise Error, :source_changed
+      end
       record
     end
 
@@ -466,7 +493,7 @@ module GameRoomTournaments
       view = snapshot
       row = view.fetch(:model).to_h['announcements'].find { |item| item['alias_ids'].include?(tournament_id) }
       raise Error, :unknown_tournament unless row
-      unresolved_mutation!(row, view, %w[amendment cancellation], intent_id)
+      supersede = unresolved_mutation!(row, view, %w[amendment cancellation], intent_id, replace: !previous)
       raise Error, :not_organizer unless row['__insertion_user'].downcase == @journal.owner
       before_tournament_start!(row) unless kind=='cancellation'
       revised = yield row, view
@@ -477,21 +504,32 @@ module GameRoomTournaments
       if (starting || enrollment_edit) && JSON.parse(row['settings_json'])['registration_policy']
         values['pairing_generation'] = starting ? view.fetch(:model).partnership_state(row['__id']).fetch('generation') : Publication::ENROLLMENT_EDIT
       end
-      record = previous || boundary { @journal.prepare(kind: kind, intent_id: intent_id, values: values) }
+      record = previous || boundary do
+        @journal.prepare(kind: kind, intent_id: intent_id, values: values, supersede: supersede)
+      rescue OperationJournal::Conflict => error
+        raise unless error.code == :pending_operation
+        raise Error, :pending_operation
+      end
       fresh = snapshot.fetch(:model).to_h['announcements'].find { |item| item['__id'] == row['__id'] }
       raise Error, :source_changed unless fresh && RegistrationProjection.publication_generation(fresh) == record['values']['publication_generation']
       before_tournament_start!(fresh) unless kind=='cancellation'
       change_result(attempt(record))
     end
 
-    def unresolved_mutation!(row, view, kinds, intent_id)
+    def unresolved_mutation!(row, view, kinds, intent_id, replace: false)
       records = boundary { @journal.list }.select do |record|
         kinds.include?(record['kind']) && record['intent_id'] != intent_id && row['alias_ids'].include?(record['values']['tournament_id']) && %w[prepared attempted].include?(record['status'])
       end
+      supersede = {}
       records.each do |record|
         resolved = reconcile_record(record, view)
+        if replace && resolved['status'] == 'prepared' && resolved['values']['tournament_id'] == row['__id']
+          supersede[resolved['id']] = resolved['revision']
+          next
+        end
         raise Error, :pending_operation if %w[prepared attempted].include?(resolved['status'])
       end
+      supersede
     end
 
     def before_tournament_start!(row)
@@ -518,12 +556,21 @@ module GameRoomTournaments
     end
 
     def remote_operations(row, view)
+      data = view.fetch(:model).to_h
+      # A later refusal on a second device cannot invalidate the active seat.
+      member = data['members'].find { |item| item['tournament_id'] == row['__id'] && item['account'] == @journal.owner }
+      if member
+        return data['operations'].select do |item|
+          item['tournament_id'] == row['__id'] && item['account'] == @journal.owner &&
+            item['status'] == 'confirmed' && item['eligible_ids'].include?(member['registration_id'])
+        end
+      end
       epoch = registration_epoch(row, view, including_full: true)
       departure = view.fetch(:registrations).find { |item| item['__id'] == epoch }
       join_ids = view.fetch(:registrations).select do |item|
         item['kind'] == 'join' && (!departure || ([item['__insertion_time'], item['__id']] <=> [departure['__insertion_time'], departure['__id']]) == 1)
       end.map { |item| item['__id'] }
-      view.fetch(:model).to_h['operations'].select do |item|
+      data['operations'].select do |item|
         item['tournament_id'] == row['__id'] && item['account'] == @journal.owner && item['status'] != 'full' && !(item['record_ids'] & join_ids).empty?
       end
     end
@@ -545,7 +592,7 @@ module GameRoomTournaments
 
     # Przejmujemy faktyczny klucz i pierwotny alias zwalidowanej operacji,
     # nigdy nie potwierdzamy nowego losowego klucza dowodem innego klienta.
-    def adopt_join(row, view)
+    def adopt_join(row, view, records)
       data = view.fetch(:model).to_h
       operations = remote_operations(row, view)
       return nil if operations.empty?
@@ -554,6 +601,8 @@ module GameRoomTournaments
       id = member ? member['registration_id'] : operations.flat_map { |item| item['record_ids'] }.min
       source = view.fetch(:registrations).find { |item| item['__id'] == id }
       values = RegistrationProjection.join_values(tournament_id: source['tournament_id'], operation_key: source['operation_key'])
+      previous = records.find { |item| item['kind'] == 'join' && item['values'] == values }
+      return resolve_join(previous, view) if previous
       epoch = registration_epoch(row, view, including_full: true)
       intent = "join:#{row['__id']}" + (epoch.zero? ? '' : ":after:#{epoch}")
       record = boundary { @journal.prepare(kind: 'join', intent_id: intent, values: values) }
@@ -628,6 +677,9 @@ module GameRoomTournaments
     end
 
     def validate_payload(values)
+      if @server_limits && values['kind'] == 'amendment'
+        ServerCapacity.validate_amendment!(values.fetch('amendment_json'))
+      end
       raise Error, :payload_too_large if JSON.generate(values).bytesize > TablesGateway::MAX_PAYLOAD_BYTES
     end
 

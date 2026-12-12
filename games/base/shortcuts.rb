@@ -193,13 +193,15 @@ module GameRoomGames
         ]
       end
 
-      def announcement_shortcut(key:, label:, message:, hand_id: nil)
+      def announcement_shortcut(key:, label:, message:, hand_id: nil, hand_position: nil)
+        payload = hand_id.to_s.empty? ? {} : {'hand_id'=>hand_id.to_s}
+        payload['hand_position'] = hand_position if hand_position
         GameShortcut.new(
           key: key,
           label: label,
           kind: :announcement,
           message: message,
-          payload: hand_id.to_s.empty? ? {} : {'hand_id'=>hand_id.to_s}
+          payload: payload
         )
       end
 

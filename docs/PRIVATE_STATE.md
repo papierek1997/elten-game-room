@@ -279,17 +279,29 @@ files. `saved_game_schema_version` versions the format. A game defines
 `save_game_error` for unsafe phases or disables saving through
 `supports_saved_games?`. `restored_event_value` restores controller names in
 specific event fields; do not replace arbitrary history text.
+Only named bot seats substitute for a human. Historical controller flags
+do not grant membership: invite the named players and verify the actual
+roster again before starting a restored table.
 
-Closing the table and replacing participants require a confirmed archive
-write. An uncertain result keeps the freeze in place. Releasing the freeze
-requires the same game, the current table host and confirmation of the
-operation's own write boundary; it does not unfreeze a newer operation.
+Closing the table requires a confirmed archive write and readback. The ordinary
+Save command does not use a durable intent. If verification fails it tries to
+unfreeze the table and tells the owner to check Saved games before trying again.
+If verification succeeds but closing fails, tell the owner the copy exists.
+The rollback can fail too: preserve the upload status and do not claim that
+the table is playable. Only the separate durable-intent path intentionally
+holds a freeze pending reconciliation.
+Releasing a save freeze requires the same game, original membership and
+ownership, and the operation's own write boundary. Never undo a pre-existing
+manual pause or unfreeze a newer operation.
 
 The application consumes a saved game immediately after a confirmed restore,
 not when creating the waiting table and not at the end of the resumed game.
 The complete history and private data must be restored before deleting the
 account resource. Cancellation, missing players and an unconfirmed restore
-leave it intact. Storage/transport primitives remain non-consuming; this is
+leave it intact. An already-running session counts as a retry only if it
+carries the same per-import archive UUID; never infer that from player names,
+game type or the presence of a session alone. A session started concurrently
+must not consume the file. Storage/transport primitives remain non-consuming; this is
 the shared application's resume policy. A deletion failure must not undo or
 restart the accepted game: report it separately so the user can remove the
 remaining saved copy. The private-file adapter reconciles a lost delete reply.

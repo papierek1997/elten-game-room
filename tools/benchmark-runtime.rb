@@ -3,7 +3,28 @@ require 'optparse'
 require 'digest'
 require_relative '../games/catalog'
 require_relative '../lib/game_simulation'
+require_relative '../lib/game_snapshot'
 require_relative '../test/support/contract_values'
+
+# The model contract must still reject non-data values. Only the view probe
+# describes interaction callbacks, without invoking them or hashing object IDs.
+module BenchmarkView
+  extend GameRoomTest::ContractValues
+  public_class_method :digest
+
+  def self.canonical(value)
+    case value
+    when GameRoomLayout::ViewSpec
+      [value.class.name, value.instance_variables.sort.map { |key| [key.to_s, canonical(value.instance_variable_get(key))] }]
+    when Proc
+      ['proc', value.lambda?, value.parameters, File.basename(value.source_location&.first.to_s)]
+    when Method
+      ['method', value.owner.name, value.name, value.parameters]
+    else
+      super
+    end
+  end
+end
 
 options = {iterations: 10, games: %w[spades monopoly uno categories quiz four_in_a_row], output: nil}
 OptionParser.new do |parser|
@@ -26,7 +47,7 @@ def measure(iterations)
   { wall_seconds: Process.clock_gettime(Process::CLOCK_MONOTONIC) - wall,
     cpu_seconds: Process.clock_gettime(Process::CLOCK_PROCESS_CPUTIME_ID) - cpu,
     allocated_objects: GC.stat(:total_allocated_objects) - allocations,
-    result: GameRoomTest::ContractValues.digest(value) }
+    result: (value.is_a?(GameRoomLayout::ViewSpec) ? BenchmarkView : GameRoomTest::ContractValues).digest(value) }
 end
 
 options[:games].each do |id|
@@ -38,8 +59,8 @@ options[:games].each do |id|
   viewer = replay.current_player || replay.players.first
   tasks = {
     replay: -> { game.replay(session, events, repository) },
-    snapshot_copy: -> { Marshal.load(Marshal.dump(replay)) },
-    view: -> { game.game_view_spec(replay, viewer); nil },
+    snapshot_copy: -> { GameRoomSnapshot.copy(replay) },
+    view: -> { game.game_view_spec(replay, viewer) },
     legal_actions: -> { game.legal_actions(replay, viewer) }
   }
   if game.supports_bots? && !replay.finished?

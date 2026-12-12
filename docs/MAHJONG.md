@@ -265,9 +265,9 @@ selection and retains the same controls and keyboard focus.
 | Variant | Configurable settings | Occupied seats |
 | --- | --- | --- |
 | Solitaire | Terraces or flat layout | 1 |
-| Hong Kong Old Style | One hand, East round, or four wind rounds | 4 |
-| Riichi | Four players or three-player sanma; one hand, East, or East/South | 3 or 4 |
-| MCR | One hand or four wind rounds (16 hands) | 4 |
+| Hong Kong Old Style | One hand, East round, or four wind rounds; scoring progress under W | 4 |
+| Riichi | Four players or three-player sanma; one hand, East, or East/South; scoring progress under W | 3 or 4 |
+| MCR | One hand or four wind rounds (16 hands); scoring progress under W | 4 |
 
 Ordinary bot delay is visible only for table variants. Inactive profile fields
 are omitted from serialized options; derived `seats` and `match_winds` always

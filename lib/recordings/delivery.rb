@@ -14,12 +14,18 @@ module GameRoomRecordings
 
     # Native typed social modules do not themselves forward task options.
     class RequestClient
-      attr_accessor :before_message
+      attr_accessor :message_status
       def initialize(client,token,check);@client,@token,@check=client,token,check;end
       def api_data(method,path,params=nil)
         @check.call;@token&.raise_if_cancelled!
-        @before_message&.call if method=='POST' && path=='/api/v1/messages'
-        result=@client.api_data(method,path,params,timeout:20,cancellation_token:@token)
+        status=@message_status if method=='POST' && path=='/api/v1/messages'
+        status&.call('attempted')
+        begin
+          result=@client.api_data(method,path,params,timeout:20,cancellation_token:@token)
+        rescue StandardError=>error
+          status.call('prepared') if status && rejected?(error)
+          raise
+        end
         @check.call;result
       end
       def api_payload(method,path,params=nil)
@@ -36,6 +42,19 @@ module GameRoomRecordings
         @check.call;@token&.raise_if_cancelled!
         result=@client.api_download(path,timeout:45,cancellation_token:@token)
         @check.call;result
+      end
+
+      private
+
+      # Only a definitive refusal of this POST permits a new send. Transport
+      # errors and unknown replies still require exact mailbox reconciliation.
+      def rejected?(error)
+        return false unless defined?(EltenLink::Error) && error.is_a?(EltenLink::Error)
+        response=error.response
+        return false unless response.is_a?(Hash) && response['success']==false && response['error'].is_a?(Hash)
+        code=error.code.to_s
+        response['error']['code']==code && %w[users.not_found messages.receiver_not_found
+          messages.forbidden auth.unauthorized rate_limits.exceeded].include?(code)
       end
     end
 
@@ -74,19 +93,21 @@ module GameRoomRecordings
       end
       if state['status']=='prepared'
         Dir.mktmpdir('power-games-replay-send-') do |directory|
+          extension=File.extname(name).downcase
+          compress=bytes.bytesize>MAX_ATTACHMENT
+          state['extension']=compress ? extension+'.zip' : extension
           path=File.join(directory,filename(state))
-          File.binwrite(path,bytes)
-          if bytes.bytesize>MAX_ATTACHMENT
-            state['extension']+='.zip'
-            path=File.join(directory,filename(state))
-            Zip::File.open(path,create:true) { |zip| zip.get_output_stream('recording'+File.extname(name)) { |io| io.write(bytes) } }
+          if compress
+            Zip::File.open(path,create:true) { |zip| zip.get_output_stream('recording'+extension) { |io| io.write(bytes) } }
+          else
+            File.binwrite(path,bytes)
           end
           raise UserMessage,_('This replay is too large to send as a message attachment. Export the file to share it another way.') if File.size(path)>MAX_ATTACHMENT
           message=body(state,metadata)
           @library.check!
           # Upload/preparation failures are retryable. Only crossing the native
           # message POST makes delivery uncertain and must be journalled first.
-          client.before_message=-> {state['status']='attempted';@library.write_delivery(key,state)}
+          client.message_status=->(status) {state['status']=status;@library.write_delivery(key,state)}
           result=@messages.send_text(client,to:recipient,subject:subject(state),text:message,attachments:[path])
           raise UserMessage,_('Sending has not been confirmed. Try again to check delivery; the file will not be sent twice.') unless result==true
           @library.check!
@@ -116,7 +137,11 @@ module GameRoomRecordings
           own << ref
         end
       end
-      (known + self_addressed(client, own)).uniq.sort_by { |row| [-row['date'],row['message_id']] }
+      rows=(known + self_addressed(client, own)).uniq
+      if rows.empty? && result.respond_to?(:more) && result.more
+        raise UserMessage,_('Only part of your messages could be searched. No recordings were found in that part.')
+      end
+      rows.sort_by { |row| [-row['date'],row['message_id']] }
     end
 
     def receive(ref,token:nil)

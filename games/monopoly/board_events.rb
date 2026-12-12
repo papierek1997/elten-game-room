@@ -31,8 +31,13 @@ module GameRoomGames
               state[:phase] = :turn_complete
             else
               state[:phase] = :property_decision
+              offer = if unaffordable_purchase?(state)
+                _("%{player} cannot afford %{property}.")
+              else
+                _("%{player} may buy %{property}, %{group}, for %{price}.")
+              end
               history << HistoryEntry.new(key: "purchase_offer:#{event_id}:#{square[:index]}",
-                text: _("%{player} may buy %{property}, %{group}, for %{price}.") % {
+                text: offer % {
                   player: participant_name(player), property: square[:name], group: property_group_label(square), price: square[:price]
                 }, event_id: event_id, actor: player, kind: :game)
             end

@@ -1,4 +1,5 @@
 require "thread"
+require_relative "game_room_login"
 
 # Process-local UI ownership; not a restriction on server memberships/accounts.
 # Focus uses the same switch request as ELTEN's Windows menu, without restarting
@@ -15,6 +16,8 @@ module GameRoomSingleInstance
     end
 
     def enter(program, method, arguments, launch: false)
+      login = GameRoomLogin.session_key
+      request = [method, arguments, login]
       loop do
         owner = @lock.synchronize do
           @active = nil if @active && !@active[:thread].alive?
@@ -35,7 +38,7 @@ module GameRoomSingleInstance
         admitted = @lock.synchronize do
           next false unless @active.equal?(owner)
           if method != :program_main
-            request = [method, arguments]
+            owner[:requests].delete_if { |queued| queued[2] != login }
             owner[:requests] << request unless owner[:requests].include?(request) || owner[:requests].size >= 8
           end
           true
@@ -61,13 +64,14 @@ module GameRoomSingleInstance
         # Never launch the widget's reusable service instance: Core finalizes
         # each launched instance when its interaction ends.
         scene = program.class.new
-        scene.instance_variable_set(:@game_room_initial_entry, [method, arguments])
+        scene.instance_variable_set(:@game_room_initial_entry, request)
         return program.__send__(:insert_scene, scene, true)
       end
       begin
         if program.respond_to?(:prepare_game_room_update, true) && program.__send__(:prepare_game_room_update, method, arguments)
           return true
         end
+        return false if method != :program_main && login != GameRoomLogin.session_key
         # Direct table entries bypass the ordinary lobby loop. Give them the
         # same table-switch boundary as normal launches and invitations.
         switched = catch(:game_room_table_switch) { [:completed, yield] }
@@ -91,8 +95,10 @@ module GameRoomSingleInstance
     end
 
     def take(program)
+      login = GameRoomLogin.session_key
       @lock.synchronize do
         return nil unless @active && @active[:program].equal?(program) && @active[:thread].equal?(Thread.current)
+        @active[:requests].delete_if { |queued| queued[2] != login }
         @active[:requests].shift
       end
     end
@@ -124,7 +130,21 @@ module GameRoomSingleInstance
       @game_room_initial_entry = nil
       # The ordinary entry guard still handles a different window which may
       # have acquired ownership since the native launch was requested.
-      return __send__(request[0], *request[1]) if request
+      if request
+        login = GameRoomLogin.session_key
+        if request[2] != login
+          # An installation can span a logout and a new valid request.
+          unstamped_update = request.length == 2 && @game_room_update_checked
+          pending = @game_room_initial_requests.to_a.select { |item| item[2] == login }
+          request = pending.shift
+          @game_room_initial_requests = pending.empty? ? nil : pending
+          # A handoff from the installed build may carry no login at all.
+          # Open the lobby, never infer authority for its old notification.
+          request ||= [:program_main, []] if unstamped_update
+          return false unless request
+        end
+        return __send__(request[0], *request[1])
+      end
 
       GameRoomSingleInstance.enter(self, :program_main, []) { super }
     end

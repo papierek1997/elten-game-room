@@ -3,45 +3,116 @@
   "sections": [
     {
       "id": "play",
-      "title": {
-        "en": "Your turn"
-      },
       "paragraphs": [
         {
-          "en": "Two to eight players take turns filling their own score sheets. Each sheet has seven rows of four spaces, so you have 28 turns. The aim is to earn the most game points from combinations and completed rows. Press Enter to roll five dice. You may record the result or reroll selected dice up to twice. A result that does not qualify for the chosen row fills its next space with zero."
+          "en": "Two to eight players each have a score sheet with seven rows of four spaces. Fill one space per turn. After everyone has taken 28 turns, the player with the most points wins."
         },
         {
-          "en": "Use a digit from 1 to 6 to select a die showing that value for another roll. Shift with the same digit clears one selection. Enter rerolls the selected dice; with none selected, it opens the score sheet. Choose a row with Up and Down, then press Enter to record the shown value in its next empty space. After the third roll, the score sheet appears automatically."
+          "en": "Press Enter to roll five dice. You can record the result straight away or reroll some or all of your dice up to twice."
         },
         {
-          "en": "B also opens the score sheet. Left and Right let you inspect the row's earlier entries, their sum and the points available for that category. The table shows what you still need to earn those points, or that they are no longer possible. Entries in the table are not the game points that decide the winner."
+          "en": "Press a digit from 1 to 6 to select one die showing that number. To reroll two fives, press 5 twice. Hold Shift and press the same digit to deselect one die. Press Enter to reroll the selected dice."
         }
-      ]
+      ],
+      "title": {
+        "en": "Aim and turn sequence"
+      }
     },
     {
       "id": "points",
-      "title": {
-        "en": "The seven rows"
-      },
       "paragraphs": [
         {
-          "en": "In Fours, Fives and Sixes, sum only the dice showing the named value. Chance takes the sum of all five dice. A straight is five consecutive values, and a full house is three of one value and two of another. Both score the sum of all five dice. Five equal dice score 50 in Balut regardless of their value. If Balut is full, five sixes can still score 30 in Sixes or Chance."
+          "en": "When no dice are selected, press Enter to open the score sheet. It opens automatically after your third roll. Choose a row with Up and Down. Press Enter to record the value shown in the first empty space in that row. If the roll does not qualify, you record a zero."
+        },
+        {
+          "en": "Press B to open the sheet in a separate window. Use Left and Right to review the entries, the row total and the points earned. The sheet tells you what you still need or whether you can no longer earn the points. Escape closes the window without recording a score."
         }
-      ]
+      ],
+      "title": {
+        "en": "Recording a roll"
+      }
+    },
+    {
+      "id": "thresholds",
+      "paragraphs": [
+        {
+          "en": "An entry in your score sheet is not the same as a point in the game. In each of the following rows you earn 2 points once the entries add up to at least the required total:"
+        },
+        {
+          "en": "- Fours: add up just the fours. You need 52."
+        },
+        {
+          "en": "- Fives: add up just the fives. You need 65."
+        },
+        {
+          "en": "- Sixes: add up just the sixes. You need 78."
+        },
+        {
+          "en": "- Chance: add up all five dice. You need 100."
+        },
+        {
+          "en": "Example. Rolling four fours gives you an entry of 16. If your entries in Fours are 16, 16, 12 and 8, they add up to 52, earning you 2 points."
+        },
+        {
+          "en": "In the other three rows, what matters is how often you make the combination:"
+        },
+        {
+          "en": "- Straight: five consecutive numbers. Record the sum of all five dice. Four straights earn 4 points."
+        },
+        {
+          "en": "- Full house: three of a kind and a pair of another value. Record the sum of all five dice. Four full houses earn 3 points."
+        },
+        {
+          "en": "- Balut: five of a kind. Each Balut you record in this row counts as an entry of 50 and earns 2 points."
+        },
+        {
+          "en": "One zero in Straight or Full house means you cannot earn points for that row. Even if the Balut row is full, you can still record five sixes as 30 in Sixes or Chance."
+        }
+      ],
+      "title": {
+        "en": "Earning points"
+      }
     },
     {
       "id": "total",
-      "title": {
-        "en": "Final score"
-      },
       "paragraphs": [
         {
-          "en": "You earn two points for each of these row totals you reach: 52 in Fours, 65 in Fives, 78 in Sixes and 100 in Chance. Four straights earn four points, four full houses earn three and each Balut earns two. Add up all entries. Below 300, subtract two points. At 300–349, subtract one. At 350–399, make no adjustment. Starting at 400, add one point for each 50 above 350, up to six at 650. The highest final score wins. The maximum is 29 points."
+          "en": "Press S to hear your points and Shift+S to hear the sum of all your entries. This sum determines how many points are added to or subtracted from the points you earned in the seven rows:"
         },
         {
-          "en": "A zero in the Straight or Full house row prevents you from earning that row's points: all four entries must be successful."
+          "en": "- 0–299 — minus 2 points"
+        },
+        {
+          "en": "- 300–349 — minus 1 point"
+        },
+        {
+          "en": "- 350–399 — 0 points"
+        },
+        {
+          "en": "- 400–449 — 1 point"
+        },
+        {
+          "en": "- 450–499 — 2 points"
+        },
+        {
+          "en": "- 500–549 — 3 points"
+        },
+        {
+          "en": "- 550–599 — 4 points"
+        },
+        {
+          "en": "- 600–649 — 5 points"
+        },
+        {
+          "en": "- 650 or more — 6 points"
+        },
+        {
+          "en": "The highest possible total is 29 points."
         }
-      ]
+      ],
+      "title": {
+        "en": "How the sum of all entries affects your score"
+      }
     },
     {
       "id": "controls",

@@ -118,6 +118,7 @@ module GameRoomTyping
       return if finished? || @started_at == nil || paused?
       now = @clock.call
       if free?
+        return finish if time_up?(now)
         if character == "\b"
           @buffer = @buffer[0...-1] unless @buffer.empty?
         elsif character == ' '
@@ -130,7 +131,7 @@ module GameRoomTyping
           @prior_typing_seconds = 0.0
           @notices << [:error, _('Incorrect word.'), @engine.mistakes] if @engine.mistakes > previous_errors
           @buffer, @first_key_at = +'', nil
-          @engine.finished? ? finish : announce_prompt unless @own_text
+          @engine.finished? ? finish : announce_prompt
         elsif character.length == 1 && !character.match?(/\s/)
           @first_key_at ||= now
           @buffer << character
@@ -157,8 +158,7 @@ module GameRoomTyping
     def tick
       return if finished? || @started_at == nil || paused?
       if free?
-        minutes = @options.fetch('minutes', 0).to_i
-        finish if minutes > 0 && @clock.call - @started_at >= minutes * 60
+        finish if time_up?(@clock.call)
       else
         before = @engine.errors
         state = @engine.tick(at: @clock.call)
@@ -290,6 +290,11 @@ module GameRoomTyping
 
     private
 
+    def time_up?(now)
+      minutes = @options.fetch('minutes', 0).to_i
+      minutes.positive? && now - @started_at >= minutes * 60
+    end
+
     def braille_spellings(word)
       [word.downcase, word, word.upcase, word.capitalize].uniq.to_h do |spelling|
         [spelling, @translator.translate(spelling, table: @table)]
@@ -347,7 +352,9 @@ module GameRoomTyping
     def announce_prompt(initial: false)
       if free?
         if @own_text
-          @notices << [:prompt, _('Type any text. End every word with Space.')]
+          text = input_announcement
+          text += _('Type any text. End every word with Space.') if initial
+          @notices << [:prompt, text.strip] unless text.empty?
           return
         end
         text = if initial || @engine.sentence_start?

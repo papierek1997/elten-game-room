@@ -199,6 +199,7 @@ module GameRoomDuckRacing
 
     def digit_hint(kind, view)
       return '' if kind == 'copy_number'
+      return '' if kind == 'count_ducks' && view.dig(:own, :phase) == :listening
       digits = answer_digits(kind, view)
       digits ? n_('Answer: %{count} digit.', 'Answer: %{count} digits.', digits) % {count: digits} : ''
     end

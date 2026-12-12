@@ -49,6 +49,16 @@ end
   assert(bob.errors.empty? && bob.alerts.empty?, 'Ordinary collision recovery produced an error')
 end
 
+# Same number, room and sender, distinct recipients: retain both events.
+InvitationRepository::SENT_LOCK.synchronize { InvitationRepository::SENT.clear }
+broker, gateway = NativeLiveSessionsBroker.new, DurableNoticeGateway.new
+alice = ScopedInvitationApp.new(broker,'Alice',gateway)
+$game_room_test_user = 'Alice'
+table = alice.transport.create_room(name:'Two recipients',game:'uno',owner:'Alice',game_options:'{}')
+%w[Bob Carol].each { |user| assert(colliding_send(alice,table,user).created?, 'Could not invite both people') }
+entries = alice.instance_variable_get(:@table_activity).entries_for(table)
+assert(entries.map(&:kind) == %w[invited invited], 'History conflated two invitation recipients')
+
 # Same number and same room, but distinct authenticated senders, still identify
 # separate invitation decisions. Legacy ID-only entry points must not guess.
 InvitationRepository::SENT_LOCK.synchronize { InvitationRepository::SENT.clear }

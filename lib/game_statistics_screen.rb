@@ -68,6 +68,11 @@ class GameRoomStatisticsScreen
     refresh = Button.new(text(_("Refresh")))
     back = Button.new(text(_("Back")))
     @form = GameRoomUI::StatisticsForm.new([@summary, @period_list, @table, refresh, details, back], program: @program, quiet: true)
+    @form.close_unless do
+      valid = !@closed && @valid.call
+      close unless valid
+      valid
+    end
     @form.statistics_update = method(:update)
     @form.cancel_button = back
     @form.accept_button = details
@@ -157,6 +162,9 @@ class GameRoomStatisticsScreen
   # queuing every arrow key. Results only touch controls on the UI thread.
   def request_data(refresh_years: false)
     return if @closed
+    # Moving away and back may replace the requested period, but must not
+    # downgrade a pending explicit refresh to a cached report.
+    refresh_years ||= @pending_request&.fetch(:refresh_years, false)
     return if covers_selection?(@pending_request, refresh_years)
     if covers_selection?(@active_request, refresh_years) && !@active_token&.cancelled?
       @pending_request = nil

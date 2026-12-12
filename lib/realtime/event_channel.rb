@@ -381,6 +381,9 @@ module GameRoomRealtime
 
     def attach(session)
       super
+      # A replacement invitation can bypass reset_connection. An unfinished
+      # send and its timeout belong only to the session that queued it.
+      @event_work.cancel
       invalidate_events
       @event_sequences = {}
       @event_memberships = {}

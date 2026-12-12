@@ -85,6 +85,22 @@ with_backend(context) do |backend, build, _, _, directory|
   assert_equal(:sandbox_corrupt, assert_raises(T::Publication::Invalid) { backend.accept(preview: fresh) }.code)
   assert_equal(corrupt_bytes, File.binread(path))
   File.binwrite(path, legal)
+  # A pair registered in B cannot change exclusivity in tournament A.
+  context.now = 150
+  %w[Ala Anna].each do |actor|
+    context.actor = actor
+    partner = actor == 'Ala' ? 'Anna' : 'Ala'
+    result = context.service(journal: context.reopen_journal).set_partner(tournament_id: other_id,
+      account: actor, partner: partner, intent_id: "pair-other-#{actor}")
+    assert_equal('confirmed', result['status'])
+  end
+  context.actor = 'Organizator'
+  context.now = 201
+  assert_equal([other_id], service.list['pairs'].map { |pair| pair['tournament_id'] })
+  refreshed = backend.preview(**input, intent_id: 'after-pair-in-B')
+  assert_equal(record['preview']['intent_id'], backend.accept(preview: refreshed)['preview']['intent_id'])
+  assert_equal(record, build.call.current(intent_id: 'after-pair-in-B'))
+  assert_equal(2, build.call.accepted_records.size)
   # Rzeczywista późno widoczna osoba blokuje current, nie historyczny rekord.
   context.actor = 'Dorota'
   context.insert_time = 150

@@ -1,5 +1,6 @@
 require 'fileutils'
 require_relative 'document'
+require_relative 'prepared'
 require_relative '../game_content'
 
 module GameRoomRecordings
@@ -55,21 +56,22 @@ module GameRoomRecordings
     end
 
     def read(name)
-      path=owned_path(name)
-      size=safe_file!(path).size
-      raise Invalid,'The recording is too large' if size>Document::MAX_BYTES
-      bytes=File.binread(path)
+      bytes=owned_bytes(name)
       metadata = File.extname(name).downcase=='.txt' ? Document.text_metadata(bytes) : Document.parse(bytes).fetch('metadata')
       check!
       yield metadata if block_given?
       bytes
     end
 
+    def prepare_audio(name)
+      value=Prepared.load(owned_bytes(name))
+      check!
+      value
+    end
+
     def save_document(value)
       Document.validate(value)
-      bytes=JSON.generate(Document.header(value.fetch('metadata'))).delete_suffix('}')+",\n\"timeline\":[\n"+
-        value.fetch('timeline').map { |row| JSON.generate(row) }.join(",\n")+"\n]}\n"
-      save_bytes(bytes,extension:'.json')
+      save_bytes(document_bytes(value),extension:'.json')
     end
 
     def save_text(entries,game_name:,players:[],now:Time.now)
@@ -132,18 +134,22 @@ module GameRoomRecordings
     end
 
     def rename(name,title)
-      raise Invalid,'Invalid recording title' unless Document.text?(title,512) && !title.match?(/[\r\n]/)
-      bytes=read(name)
+      raise Invalid,'Invalid recording title' unless Document.text?(title,512) && !title.strip.empty? && !title.match?(/[\r\n]/)
+      bytes=owned_bytes(name)
       if File.extname(name).downcase=='.json'
         value=Document.parse(bytes)
         value['metadata']['title']=title
-        bytes=JSON.generate(Document.header(value.fetch('metadata'))).delete_suffix('}')+",\n\"timeline\":[\n"+
-          value['timeline'].map { |row| JSON.generate(row) }.join(",\n")+"\n]}\n"
+        bytes=document_bytes(value)
       else
-        lines=bytes.dup.force_encoding(Encoding::UTF_8).split(/\r?\n/,-1)
-        lines[1]=title
-        bytes=lines.join("\r\n")
+        Document.text_metadata(bytes)
+        # We validated the first three lines. Leave the line endings and
+        # the potentially large body of the imported history untouched.
+        first=bytes.index("\n")+1
+        last=bytes.index("\n",first)
+        last-=1 if bytes.getbyte(last-1)==13
+        bytes[first...last]=title.b
       end
+      raise Invalid,'The recording is too large' if bytes.bytesize>Document::MAX_BYTES
       atomic_replace(owned_path(name),bytes)
       name
     end
@@ -165,6 +171,21 @@ module GameRoomRecordings
     end
 
     private
+
+    # Each public operation validates the bytes in the form it needs. Never
+    # expose an unverified file or parse the full timeline twice to open it.
+    def owned_bytes(name)
+      path=owned_path(name)
+      raise Invalid,'The recording is too large' if safe_file!(path).size>Document::MAX_BYTES
+      bytes=File.binread(path)
+      raise Invalid,'The recording is too large' if bytes.bytesize>Document::MAX_BYTES
+      bytes
+    end
+
+    def document_bytes(value)
+      JSON.generate(Document.header(value.fetch('metadata'))).delete_suffix('}')+",\n\"timeline\":[\n"+
+        value.fetch('timeline').map { |row| JSON.generate(row) }.join(",\n")+"\n]}\n"
+    end
 
     def identical_file?(name,bytes)
       path=owned_path(name)
@@ -224,10 +245,12 @@ module GameRoomRecordings
       check!
       temp=path+".#{SecureRandom.hex(8)}.tmp"
       exclusive_write(temp,bytes)
+      created=true
       check!
       File.rename(temp,path)
+      created=false
     ensure
-      File.delete(temp) if temp && File.file?(temp)
+      File.delete(temp) if created && File.file?(temp)
     end
 
     def exclusive_write(path,bytes)

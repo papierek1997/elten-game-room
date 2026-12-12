@@ -231,7 +231,7 @@
           "es": "- 2 diamantes, 2 corazones o 2 picas indica seis cartas del palo y 6–10 puntos."
         },
         {
-          "es": "Subir tu palo indica apoyo. Una subida al nivel 2 es débil; al nivel 3 invita a manga. Los bots no doblan."
+          "es": "Al subir tu palo, el bot muestra apoyo. La subida a dos indica una mano débil y el salto a tres invita a manga. Si interviene un rival, tres puede ser la subida mínima. El bot puede doblar siete sin triunfo si puede derrotar el contrato con la salida inicial."
         }
       ]
     },
@@ -242,7 +242,7 @@
       },
       "paragraphs": [
         {
-          "es": "Ctrl+L: escucha las cartas de la última baza y quién se la llevó."
+          "es": "Ctrl+L: consulta qué cartas se jugaron en la última baza y quién se la llevó."
         },
         {
           "es": "Ctrl+P: alterna entre oír solo los nombres de las cartas y oír la jugada completa."

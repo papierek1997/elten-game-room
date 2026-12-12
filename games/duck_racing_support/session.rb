@@ -38,7 +38,7 @@ module GameRoomDuckRacing
 
     # Caller applies to an isolated candidate and publishes it only on success.
     # An invalid action may not mutate the accepted replay or consume its RNG.
-    def apply(state, data, seat:, moderator:, now_ms:, resources: {})
+    def apply(state, data, seat:, moderator:, now_ms:, resources: {}, replaying: false)
       return false if unverified_quiz?(state)
       return false unless data.is_a?(Hash) && data.keys.all? { |key| key.is_a?(String) } &&
         INPUTS.include?(data["action"]) && valid_time?(now_ms) &&
@@ -76,7 +76,7 @@ module GameRoomDuckRacing
         # Old archives retain their RNG. A fresh receipt drives only this move.
         state[:race][:random] = Random.new(data['seed']) if data.key?('seed')
         accepted = Race.new(state[:race]).apply(seat: acting_seat, revision: state[:race][:revision],
-          action: {kind: kind, card: input["card"], target: input["target"]})
+          action: {kind: kind, card: input["card"], target: input["target"]}, replaying: replaying)
         return false unless accepted
         state[:notices].concat(state[:race][:notices])
         # A restored race retains historical scopes, but the next accepted

@@ -6,10 +6,12 @@ class GameRoomLiveSessionStore
       table['bot_players'] || GameRoomParticipants.bots_for(table_id, table['bot_count'].to_i, names: table['bot_names'])
     end
 
-    def activity_records(table_or_id)
+    def activity_records(table_or_id, current_visit: false)
       table_id = table_identifier(table_or_id)
       return [] if table_id == nil
 
+      visit = active_session(table_id) if current_visit
+      return [] if current_visit && !visit
       ensure_current(table_id)
       ended = {}
       records = room_lifecycle_records(table_id)
@@ -19,7 +21,7 @@ class GameRoomLiveSessionStore
       lifecycle = ->(record, kind) { lifecycle_activity(record, kind, ledger: ledger, game: projection['game']) }
       starts = records.select { |record| record.packet['kind'] == 'game_started' }
         .group_by { |record| record.packet.dig('data', 'session_id') }
-      records.flat_map do |record|
+      rows = records.flat_map do |record|
         if record.packet["kind"] == "game_boundary" && record.packet.dig("data", "aborted") == true
           id = record.packet.dig("data", "session_id")
           next if ended[id]
@@ -58,6 +60,11 @@ class GameRoomLiveSessionStore
           changes
         end
       end.compact
+      return rows unless current_visit
+      return [] unless active_session(table_id).equal?(visit)
+      cursor = VISIT_CURSORS_LOCK.synchronize { VISIT_CURSORS[visit] }
+      rows.reject! { |row| row.fetch('__stack_sequence') <= cursor } if cursor && cursor.positive?
+      rows
     end
 
     def game_sessions(table_or_id = nil, force: false)
@@ -274,8 +281,10 @@ class GameRoomLiveSessionStore
           data = record.packet["data"].to_h
           next if !data.key?("observers")
 
-          roles = unique_users(data["observers"].to_a).each_with_object({}) do |user, result|
-            result[user.downcase] = "observer"
+          # A checkpoint can reconstruct a trimmed prefix but cannot overrule
+          # an explicit role change that raced with its publication.
+          unique_users(data["observers"].to_a).each do |user|
+            roles[user.downcase] ||= "observer"
           end
         when "room_role"
           target = record.packet.dig("data", "subject") || record.packet["actor"]
@@ -334,6 +343,7 @@ class GameRoomLiveSessionStore
     # overlapping option dialogs cannot overwrite each other or a newer game.
     def project_room_records(table_id, row, records: records_for(table_id))
       current_game_id, changes = 0, []
+      current_players = nil
       voice_ledger = nil
       records.each do |record|
         case record.packet["kind"].to_s
@@ -352,12 +362,17 @@ class GameRoomLiveSessionStore
           row.merge!(data.reject { |key, _| %w[options_changed expected_options expected_session_id].include?(key) })
         when "game_started"
           current_game_id = record.packet.dig("data", "session_id").to_i
+          current_players = record.packet.dig("data", "players")
         when "room_voice"
           voice_ledger ||= control_ledger(table_id)
           row['voice'] = GameRoomTableVoice.transition(row['voice'],record,owner:voice_ledger.owner_at(record.sequence))
         when GameRoomTableControl::KIND
           data = record.packet['data']
-          if data['session_id'] == current_game_id && data['players']
+          # A new owner confirms the current playing seats even after a
+          # game ends. Only a real substitution modifies the waiting roster.
+          if data['session_id'] == current_game_id && data['players'] && current_players &&
+              data['players'].length == current_players.length && data['players'] != current_players
+            current_players = data['players']
             row['bot_players'] = data['players'].select { |person| GameRoomParticipants.bot?(person) }
             row['bot_count'] = row['bot_players'].length
             row['bot_names'] = row['bot_players'].map { |person| GameRoomParticipants.bot_name_token(person) }
@@ -441,10 +456,8 @@ class GameRoomLiveSessionStore
       ledger = control_ledger(record.table_id)
       initial = data.fetch('initial_players', players).dup
       restored_changes = archive ? archive.select { |item| item.key?('players') } : []
-      replacements = ledger.replacements(id, initial: players).map do |change|
-        {'id' => data['event_id_base'].to_i + change.sequence * EVENT_ID_MULTIPLIER,
-         'players' => change.packet['data']['players'].dup}
-      end
+      changes = ledger.replacements(id, initial: players)
+      replacements = project_replacements(changes, boundaries, record)
       players = ledger.players(id, initial: players)
       if data['private_cards'] == GameRoomPrivateCards::VERSION
         players = initial
@@ -503,6 +516,28 @@ class GameRoomLiveSessionStore
         session['__statistics'] = GameRoomStatistics::Identity.copy(data['statistics'], started_at: record.created_at.to_i)
       end
       session
+    end
+
+    def project_replacements(changes, boundaries, record)
+      return [] if changes.empty?
+      data = record.packet['data']
+      clock = {offset: data['clock_offset'].to_i, frozen_at: nil}
+      epoch = {'created_at' => data['created_at'], '__server_started_at' => record.created_at}
+      index = 0
+      # Both lists are in stack order. Later pauses must not shift a previous
+      # change; a substitution during a pause uses the stopped game clock.
+      changes.map do |change|
+        while boundaries[index] && boundaries[index].sequence < change.sequence
+          advance_game_clock(clock, boundaries[index])
+          index += 1
+        end
+        epoch['__clock_offset'] = clock[:offset]
+        time = GameRoomSessionClock.from_server(epoch, clock[:frozen_at] || change.created_at.to_i)
+        row = {'id' => data['event_id_base'].to_i + change.sequence * EVENT_ID_MULTIPLIER,
+               'players' => change.packet['data']['players'].dup}
+        row['game_time'] = time if GameRoomSessionClock.valid_event_time?(time)
+        row
+      end
     end
 
     def archived_start_time(data, archive)
@@ -633,6 +668,7 @@ class GameRoomLiveSessionStore
           "value" => command["value"].to_s,
           "created_at" => record.created_at.to_i
         }.tap do |event|
+          event['__prompt_key'] = data['prompt_key'] if data.key?('prompt_key')
           event['__game_time'] = game_time if game_time
           event['__server_random'] = GameRoomSnapshot.copy(record.server_random) if record.server_random
           event['__server_pool'] = GameRoomSnapshot.copy(record.server_pool) if record.server_pool

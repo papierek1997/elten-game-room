@@ -11,6 +11,21 @@ def repository.actor_of(event, _session); event.fetch('actor'); end
 def repository.event_id(event); event.fetch('id'); end
 event = {'id'=>1, 'actor'=>'Alice', 'action'=>'opening', 'value'=>'4,3'}
 replay = game.replay({}, [event], repository)
+preview = game.game_shortcuts(replay, 'Alice').find { |key| key.key == 'v' }
+closed = false
+driver = NativeTypingFormDriver.new do
+  action = GameScreen.allocate.send(:activate_game_shortcut, preview)
+  closed = true
+  action
+end
+begin
+  driver.press([13])
+  assert(!closed, 'Enter submitted a move from the read-only board')
+  driver.press([27])
+  assert(closed && driver.result.nil?, 'Escape did not leave the preview without a move')
+ensure
+  NativeOptionUI.driver = nil
+end
 enumerations = 0
 game.define_singleton_method(:choices) { |state| enumerations += 1; super(state) }
 spec = game.surface_spec(replay, 'Alice')

@@ -1,6 +1,8 @@
 require_relative '../support/session_runner'
 require_relative '../support/sequence_random'
 require_relative '../../lib/game_lifecycle'
+require_relative '../../lib/room_presentation'
+require_relative '../../lib/participant_menu'
 
 class NativeCategoriesMembershipFixture
   attr_reader :h, :game, :contexts, :runners
@@ -71,6 +73,80 @@ class NativeCategoriesMembershipFixture
   def close; runners.each_value(&:close); end
 end
 
+# Two disjoint review rows can survive a departure but exchange positions.
+# A late finish must not award the old first row's points to the new first row.
+f = NativeCategoriesMembershipFixture.new(users: %w[Alice Bob Carol Dave Eve])
+begin
+  f.review.score
+  f.contexts['Alice'].now = f.replay.state[:resume_at]
+  f.h.submit('Alice', context: f.contexts['Alice'])
+  assert(f.replay.state[:judge] == 'Bob')
+  simultaneous = f.h.repositories['Dave'].next_sequence(f.h.session, f.replay.accepted_events)
+  sheets = {'Alice'=>{}, 'Carol'=>{'city'=>'X'}, 'Dave'=>{'country'=>'Y'}, 'Eve'=>{'city'=>'X'}}
+  sheets.each do |actor, answers|
+    selection = {'kind'=>'answer_sheet', 'action'=>'submit', 'answers'=>answers}
+    status, plan = f.game.action_for(selection, f.replay(actor), actor, context: f.contexts[actor])
+    assert(status == :ok)
+    f.h.write(actor, plan.events, sequence: simultaneous)
+  end
+  assert(f.replay.state[:commitments].size == 4, 'Concurrent submissions are independent')
+  f.h.submit('Alice', context: f.contexts['Alice'])
+  sheets.each_key { |actor| f.h.submit(actor, context: f.contexts[actor]) }
+  f.h.submit('Alice', context: f.contexts['Alice'])
+  pending = f.replay('Bob')
+  grade = lambda do |replay|
+    decisions = f.game.send(:review_items, replay.state).to_h { |item| [item[:id], item[:answer] == 'Y' ? 'unique' : 'incorrect'] }
+    {'kind'=>'review', 'action'=>'finish', 'decisions'=>decisions}
+  end
+  status, plan = f.game.action_for(grade.call(pending), pending, 'Bob', context: f.contexts['Bob'])
+  sequence = f.h.repositories['Bob'].next_sequence(f.h.session, pending.accepted_events)
+  assert(status == :ok && f.game.send(:parse_review_commit, pending.state, plan.events.first.value).values == %w[incorrect unique])
+  f.leave('Carol')
+  f.step('Alice', count: 2)
+  assert(f.game.send(:review_items, f.replay.state).map { |i| i[:answer] } == %w[Y X])
+  f.h.write('Bob', plan.events, sequence: sequence)
+  assert(!f.replay.state[:review_finished] && f.replay.state[:decisions].empty?, 'Stale grading transferred to another answer')
+  # A separate inline grade can advance the sender's sequence just before
+  # the departure reaches the stack. The positional finish is still stale.
+  f.h.write('Bob', plan.events, sequence: sequence + 1)
+  assert(!f.replay.state[:review_finished] && f.replay.state[:decisions].empty?, 'Higher sequence applied an old sheet')
+  f.h.submit('Bob', grade.call(f.replay('Bob')), context: f.contexts['Bob'])
+  f.h.submit('Alice', context: f.contexts['Alice'])
+  assert(f.replay.state[:scores].values_at('Dave','Eve') == [6,4], 'Fresh grading did not restore the winner')
+ensure
+  f.close
+end
+
+# Delivery retry keeps its original sequence and UUID. A replacement judge
+# repeats the same round number, not the same private answer envelope.
+f = NativeCategoriesMembershipFixture.new
+begin
+  f.review.score
+  f.contexts['Alice'].now = f.replay.state[:resume_at]
+  f.h.submit('Alice', context: f.contexts['Alice'])
+  assert(f.replay.state[:judge] == 'Bob')
+  f.h.view('Dave').fail_next_push = :before
+  begin
+    f.answer('Dave')
+    raise 'Expected a timeout before the write'
+  rescue EltenAPI::LiveSessions::TimeoutError
+  end
+  f.leave('Bob')
+  f.step('Alice', count: 2)
+  f.contexts['Alice'].now = f.replay.state[:resume_at]
+  f.h.submit('Alice', context: f.contexts['Alice'])
+  assert(f.replay.state.values_at(:judge, :round, :attempt) == ['Carol', 2, 3])
+  f.h.as('Dave') { assert(f.h.transports['Dave'].reconcile(f.h.table['__id'])) }
+  assert(f.replay.state[:commitments].empty?, 'Previous attempt occupied a fresh answer slot')
+  f.answer('Dave')
+  f.answer('Alice')
+  f.h.submit('Alice', context: f.contexts['Alice'])
+  f.h.submit('Dave', context: f.contexts['Dave'])
+  assert(f.replay.state[:reveals].dig('Dave','city') == 'Dave-city', 'Wrong private answer after retry')
+ensure
+  f.close
+end
+
 # Nothing about a covered window or an otherwise quiet connection is a leave.
 f = NativeCategoriesMembershipFixture.new
 begin
@@ -98,6 +174,18 @@ begin
   status, = f.game.action_for({'kind' => 'answer_sheet', 'action' => 'submit', 'answers' => {'country' => 'Austria'}},
     f.replay('Bob'), 'Bob', context: f.contexts['Bob'])
   assert(status != :ok, 'Returned account can submit to an eliminated seat')
+  room = LobbyRepository::TableSnapshot.new(**f.h.transports['Alice'].room_snapshot(f.h.table))
+  rows = RoomPresentation.game_users(room: room, game: f.game, replay: removed, players: removed.players, owner: 'Alice')
+  label = rows.find { |row| row.participant == 'Bob' }.label
+  assert(label.include?('observer') && label.include?('eliminated'), "Returned player: #{label}")
+  actions = GameRoomParticipantMenu.control_actions(available: [:manage_control], room: room, viewer: 'Alice',
+    participant: 'Bob', game: f.game, control: {active:true, players:removed.players, replay:removed})
+  assert(actions == [:transfer_master], "Eliminated participant still replaceable: #{actions}")
+  f.review
+  assert(f.game.participant_replacement_error(f.replay, player: 'bob', replacement: 'Eve'),
+    'Replacement inherited a permanently eliminated seat during review')
+  assert(!f.game.participant_replacement_error(f.replay, player: 'Dave', replacement: 'Eve'),
+    'A surviving contestant can still be replaced after all answers are public')
   f.h.assert_converged('ordinary departure and return')
 ensure
   f.close
@@ -117,6 +205,8 @@ end
       "#{judge_mode}: native judge departure failed to cancel the attempt")
     assert(cancelled.state[:commitments].empty? && cancelled.state[:reveals].empty?,
       "#{judge_mode}: cancelled attempt retained private data")
+    assert(f.game.participant_status(cancelled, 'Alice', connected: true) == 'eliminated',
+      "#{judge_mode}: returning former judge still has the role during the break")
     row = f.departures('Bob').first
     assert(row && row['__controller'] == true && row['__authority_user'] == 'Bob',
       "#{judge_mode}: successor did not authenticate the removal")
@@ -177,12 +267,30 @@ begin
   end
   f.step('Watcher', count: 3)
   assert(f.replay('Watcher').state[:phase] == :revealing, 'Observer host failed to close submitted answers')
+  # In particular the observer must not be submitted as a fifth player when
+  # the last answer is unavailable and automatic review cannot begin.
+  commands = lambda do |snapshot, viewer|
+    spec = f.game.surface_spec(snapshot, viewer)
+    next [] unless spec.respond_to?(:parts)
+    spec.parts.flat_map { |part| part.surface.respond_to?(:commands) ? part.surface.commands.map(&:id) : [] }
+  end
+  revealing = f.replay('Watcher')
+  assert(commands.call(revealing, 'Watcher') == %w[start_review cancel_round], 'Observer host lost revealing commands')
+  assert(commands.call(revealing, 'Alice').empty?, 'The initial seat still owns the room commands')
+  %w[start_review cancel_round].each do |command|
+    request = {'kind'=>'command', 'action'=>command}
+    assert(f.game.moderator_action?(request), 'Command would use a non-playing observer as its actor')
+    assert(f.game.action_for(request, revealing, revealing.players.first, context: successor.send(:context)).first == :ok,
+      'The first seat cannot relay the authenticated owner command')
+  end
   %w[Bob Carol Dave].each do |user|
     assert(submit_as.call(user).first == :ok, 'Answerer could not reveal under the observer host epoch')
   end
   f.step('Watcher', count: 3)
   review = f.replay('Watcher')
   assert(review.state[:phase] == :review, 'Observer host failed to open judging')
+  assert(commands.call(review, 'Watcher') == %w[cancel_round], 'Observer host lost cancellation during review')
+  assert(commands.call(review, 'Alice').empty?, 'Former host may not cancel during review')
   decisions = f.game.send(:review_items, review.state).to_h { |item| [item[:id], 'unique'] }
   selection = {'kind' => 'review', 'action' => 'finish', 'decisions' => decisions}
   assert(f.game.moderator_action?(selection), 'Review sheet is not exposed to the current moderator')
@@ -199,6 +307,58 @@ begin
   assert(scored.state[:phase] == :round_complete && scored.state[:scores].slice('Bob', 'Carol', 'Dave').values == [4, 4, 4],
     "Observer judge review failed: #{scored.state.slice(:phase, :scores, :completed_rounds).inspect}")
   assert(!scored.state[:scores].key?('Watcher'), 'Observer permanent judge gained a fake contestant score')
+  room = LobbyRepository::TableSnapshot.new(**f.h.transports['Watcher'].room_snapshot(f.h.table))
+  listed = RoomPresentation.game_users(room: room, game: f.game, replay: scored, players: scored.players, owner: 'Watcher')
+  assert(listed.none? { |row| row.participant == 'Alice' }, 'Former judge remains in the list after leaving')
+  assert(listed.find { |row| row.participant == 'Watcher' }.label.include?('judge'), 'Active judge is absent from participant statuses')
+  repo = f.h.repositories.fetch('Watcher')
+  session = repo.snapshot_for(f.h.session).session
+  guard = repo.control_change_guard(table: f.h.table, game: f.game, session: session, player: 'Bob', replacement: 'Watcher')
+  denied = begin
+    f.h.as('Watcher') { guard.call }
+    false
+  rescue GameRoomNetworkErrors::GamePaused
+    true
+  end
+  assert(denied, 'A judge could replace one of the contestants whose answers they had scored')
+  assert(!f.game.controller_change_error(scored), 'The current judge can still leave normally during a break')
+  assert(GameRoomParticipantMenu.control_action_error(:transfer_master, game: f.game, session: session, replay: scored),
+    'An observer judge could give away the only role able to send the next assessment')
+  transfer = repo.control_change_guard(table: f.h.table, game: f.game, session: session, transfer_to: 'Bob')
+  refused = begin
+    f.h.as('Watcher') { transfer.call }
+    false
+  rescue GameRoomNetworkErrors::GamePaused
+    true
+  end
+  assert(refused, 'A stale transfer menu bypassed the active judge restriction')
+  f.h.as('Watcher') { assert(repo.control_change_guard(table: f.h.table, game: f.game, session: session).call) }
+  assert(!f.game.participant_replacement_error(scored, player: 'Carol', replacement: 'Eve'),
+    'An observer judge must not block unrelated participant substitutions')
+  assert(GameRoomParticipantMenu.replacement_candidates(room: room, players: scored.players, participant: 'Bob',
+    game: f.game, replay: scored).empty?, 'The judge is in the replacement picker')
+  # Ownership may have moved before the leave operation itself failed. The
+  # new owner must be able to give control back to the still connected judge.
+  f.h.as('Watcher') { f.h.transports['Watcher'].transfer_room_owner(f.h.table, 'Bob') }
+  f.step('Bob', count: 2)
+  bob_repo = f.h.repositories.fetch('Bob')
+  bob_session = bob_repo.snapshot_for(f.h.session).session
+  back = bob_repo.control_change_guard(table: f.h.table, game: f.game, session: bob_session, transfer_to: 'Watcher')
+  f.h.as('Bob') { f.h.transports['Bob'].transfer_room_owner(f.h.table, 'Watcher', control_guard: back) }
+  assert(f.h.transports['Watcher'].room_snapshot(f.h.table)[:table]['owner'] == 'Watcher', 'Failed to recover the judge')
+  f.leave('Watcher')
+  f.step('Bob', count: 3)
+  after = f.replay('Bob')
+  assert(after.state[:permanent_judge] == 'Bob', 'Second succession failed')
+  assert(after.state[:phase] == :round_complete && after.state[:resume_at] == scored.state[:resume_at],
+    'Succession reset the break or started the next round early')
+  assert(f.game.participant_replacement_error(after, player: 'Carol', replacement: 'watcher'),
+    'A superseded judge could still rewrite the earlier grades')
+  assert(f.game.participant_replacement_error(after, player: 'Bob', replacement: 'Eve'),
+    'The new permanent judge could be turned into an extra answerer')
+  assert(after.state[:scores] == scored.state[:scores], 'Succession changed the established scores')
+  assert(f.game.participant_status(after, 'Bob') == 'judge', 'The old judge is still announced during the break')
+  assert(f.game.participant_status(after, 'Watcher').nil?, 'The former judge is still announced as active')
 ensure
   f.close
 end

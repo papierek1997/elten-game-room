@@ -2,6 +2,12 @@ require_relative '../../support/ui'
 require_relative '../../support/native_tasks'
 require_relative '../../../lib/darts/rankings/screen'
 
+module Session
+  def self.name; 'Alice'; end
+  class << self; attr_accessor :token; end
+end
+Session.token = 'first'
+
 def assert(value, message); raise message unless value; end
 def _(text); text; end
 def loop_update(*); Thread.pass; end
@@ -14,11 +20,27 @@ store.define_singleton_method(:ranking) do |**options|
   received&.cancel
   raise EltenAPI::Tasks::Cancelled, 'Cancelled test ranking read'
 end
-service = Struct.new(:store).new(store)
-screen = GameRoomDartsRankings::Screen.new(program:Object.new, game:Object.new, service:service)
+service = Struct.new(:store, :highest_unlocked_difficulty).new(store, 'hard')
+game = Object.new
+game.define_singleton_method(:difficulty_label) { |value| value.capitalize }
+screen = GameRoomDartsRankings::Screen.new(program:Object.new, game:game, service:service)
 screen.send(:show_ranking, 'normal', 'triple')
 assert(received.is_a?(EltenAPI::Tasks::CancellationToken), 'The ranking read did not receive the native task cancellation token')
 assert(received.cancelled?, 'The native ranking task did not preserve cancellation')
+
+class TableBox
+  class << self; attr_accessor :opened; end
+  def initialize(*, **)
+    self.class.opened = true
+    raise 'A later login received results from an earlier request'
+  end
+end
+store.define_singleton_method(:ranking) do |**_options|
+  Session.token = 'new-login'
+  []
+end
+screen.send(:show_ranking, 'normal', 'triple')
+assert(!TableBox.opened && !screen.send(:current?), 'A later login could still use the old ranking form')
 
 program = Object.new
 program.define_singleton_method(:darts_preferences) do

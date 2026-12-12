@@ -63,6 +63,14 @@ assert(no_bots.sort == %w[categories krowa mania_pisania scrabble taboo], "Uncov
     no_bot_command(h, 'Bob', names.first, {'action' => 'timeout', 'token' => game.token(replay.state)},
       now: replay.state[:deadline], moderator: true)
     replay = h.replay('Bob')
+    %w[neutral correct].each do |result|
+      no_bot_command(h, 'Bob', names.first, {'action' => 'correct_result', 'index' => 0,
+        'result' => result, 'token' => game.token(replay.state)}, now: replay.state[:time], moderator: true)
+      replay = h.replay('Bob')
+    end
+    edits = replay.history.select { |entry| entry.kind == :review_correction }
+    assert(edits.size == 2 && edits.all? { |entry| entry.actor == 'Bob' && entry.text.start_with?('Bob corrects') },
+      "Taboo: wrong moderator in the review: #{edits.map(&:actor)}")
     no_bot_command(h, 'Bob', names.first, {'action' => 'approve', 'token' => game.token(replay.state)},
       now: replay.state[:time], moderator: true)
     assert(h.replay('Bob').state[:completed] == 1 && h.replay('Bob').state[:scores].sum == 1,

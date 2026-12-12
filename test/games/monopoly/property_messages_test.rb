@@ -57,6 +57,13 @@ state[:board].select { |square| square[:type] == :property && ![1, 3].include?(s
   state[:houses][square[:index]] = 4
 end
 group = game.send(:property_group_label, state[:board][1])
+last = state[:houses].keys.last
+(0..4).each do |available|
+  state[:houses][last] = 4 - available
+  label = game.send(:action_label, { "action" => "sell", "property" => 1 }, state, "Alice")
+  assert(label.include?("not enough houses") == (available < 4), "Wrong shortage warning for #{available} houses")
+end
+state[:houses][last] = 4
 check.call(state, "sell", 1, "Alice sells all buildings in the #{group}.")
 assert(state[:houses].values_at(1, 3) == [0, 0], "Group liquidation changed")
 history = []

@@ -126,7 +126,7 @@
           "es": "Cuando alguien guarda puntos y alcanza o supera 1000 en total, se completa la ronda de turnos actual. Juegan los que van después de esa persona en el orden establecido, hasta el último. Quienes ya habían jugado no reciben otro turno."
         },
         {
-          "es": "Por ejemplo, si el segundo de cuatro jugadores alcanza 1000, aún juegan el tercero y el cuarto. Después gana quien tenga el mayor total guardado, aunque no fuera quien llegó primero a la meta. Si varias personas comparten ese máximo, hay empate."
+          "es": "Por ejemplo, si el segundo de cuatro jugadores alcanza 1000, aún juegan el tercero y el cuarto. Después gana quien tenga el mayor total guardado, aunque no fuera quien llegó primero a la meta. Quienes compartan el primer puesto ganan juntos. Solo hay empate si todos terminan con el mismo resultado."
         }
       ]
     },

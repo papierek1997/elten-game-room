@@ -40,7 +40,9 @@ module GameRoomQuizContributions
       transaction do |account|
         entry = entries(account).find { |_, _, old| self.class.branch_key(old) == self.class.branch_key(clean) }
         old = entry&.last
-        clean['snapshot'] = SecureRandom.uuid unless old && Model.draft(old) == Model.draft(clean) && old['snapshot'] == clean['snapshot']
+        same_snapshot = clean['snapshot'] && old && old['snapshot'] == clean['snapshot'] &&
+          Model.draft(old) == Model.draft(clean)
+        clean['snapshot'] = SecureRandom.uuid unless same_snapshot
         if entry
           entry[0][entry[1]] = clean
         elsif account['drafts'].key?(clean['id'])

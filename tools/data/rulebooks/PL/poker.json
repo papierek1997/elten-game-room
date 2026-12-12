@@ -247,7 +247,10 @@
       },
       "paragraphs": [
         {
-          "pl": "Przed rozpoczęciem gry w ustawieniach stołu można ustalić początkowy zapas żetonów oraz wysokość małej ciemnej i ante. Duża ciemna zawsze wynosi dwukrotność małej. Dla ciemnych można też zmienić tempo wzrostu: liczbę rozdań lub minut między podwyżkami i mnożnik stawek. Można całkowicie wyłączyć ich wzrost. Zmiana poziomu ciemnych następuje przy nowym rozdaniu."
+          "pl": "Przy tworzeniu stołu ustal, z iloma żetonami zaczyna każdy gracz oraz ile wynoszą mała ciemna i ante. Duża ciemna jest zawsze dwa razy większa od małej."
+        },
+        {
+          "pl": "Ciemne mogą pozostać bez zmian lub rosnąć co określoną liczbę rozdań albo minut. Wybierz odstęp między podwyżkami i mnożnik stawek. Jeśli wybierzesz minuty, liczy się tylko czas gry, bez przerw między rozdaniami. Nowe stawki obowiązują od początku następnego rozdania."
         },
         {
           "pl": "Domyślnie nie ma limitu czasu na decyzję. Jeśli go włączycie, po upływie czasu automatycznie pasujesz, nawet gdy nie miałeś nic do dopłacenia. Wyjątkiem jest wymiana kart po all-in: zachowujesz wtedy wszystkie karty i nadal uczestniczysz w rozdaniu."

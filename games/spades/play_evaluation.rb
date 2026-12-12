@@ -607,6 +607,12 @@ module GameRoomGames
         plays = round_events.to_a.select { |event| event["action"].to_s == "play" }
         void_suits = Hash.new { |hash, player| hash[player] = [] }
         ace_played = plays.any? { |event| event["value"].to_s == "AS" }
+        # Only a lead of the first spade proves the player holds no
+        # other suit. A discard merely frees subsequent spade leads.
+        first_spade = plays.index { |event| card_suit(event["value"]) == "S" }
+        if first_spade && (first_spade % replay.players.length).zero?
+          void_suits[plays[first_spade]["actor"].to_s] = SUITS - ["S"]
+        end
         plays.each_slice(replay.players.length) do |trick|
           next if trick.empty?
 

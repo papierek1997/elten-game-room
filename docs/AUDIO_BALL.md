@@ -49,7 +49,9 @@ divided by the speed multiplier, rather than reduced by that percentage.
 Each new rally resets the speed; there is no arbitrary gameplay speed floor.
 
 The first server is randomly drawn once through a durable event. Service
-changes after every two completed points, including deuce and across sets.
+changes after every two completed points within a set, including deuce.
+The next set starts with the next server in the rotation of opening servers;
+the two-point count starts over.
 Every set requires at least 7 points and a two-point lead. The table selects
 one, two or three won sets. Between sets there is a five-second pause, followed
 by the next ordinal set announcement. Ordinary points use the Pong-style

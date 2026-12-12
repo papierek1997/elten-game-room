@@ -433,8 +433,7 @@ module GameRoomGames
       # Played cards are public. A safety can still earn points without a
       # moving vehicle, and an installed Right of way can restart a vehicle
       # after a repair. Neither may be ignored when proving a deadlock.
-      if state[:options]["settle_stationary_round"] && START_CARDS.none? { |type| remaining.fetch(type).positive? } &&
-          tracks.none? { |track| track[:moving] || track[:safeties].include?("right_of_way") }
+      if state[:options]["settle_stationary_round"] && tracks.none? { |track| restart_possible?(state, track, remaining) }
         can_score = SAFETIES.any? { |type| remaining.fetch(type).positive? && tracks.any? { |t| !t[:safeties].include?(type) } }
         return can_score ? nil : :stationary
       end
@@ -446,11 +445,27 @@ module GameRoomGames
       :distance if impossible
     end
 
+    def restart_possible?(state, track, remaining)
+      return true if track[:moving]
+      return false unless track[:safeties].include?("right_of_way") ||
+        START_CARDS.any? { |type| remaining.fetch(type).positive? }
+      return true unless state[:options]["check_remaining_repairs"]
+
+      # Right of way (or a green light) cannot fix a flat tire or accident.
+      # Count every publicly unspent remedy as usable, even in another hand.
+      missing = track[:hazards].count do |hazard|
+        hazard != "stop" && remaining.fetch(REMEDIES.key(hazard), 0).zero?
+      end
+      missing <= remaining.fetch("instant_repair", 0)
+    end
+
     # An accepted deal has already validated and normalized its deck. Only
-    # cards publicly spent (not discarded for recycling) leave this estimate.
+    # spent cards and non-recyclable discards leave this estimate.
     def public_unspent_counts(state)
       counts = effective_deck_counts(state.fetch(:options))
-      state.fetch(:spent).each do |card|
+      removed = state.fetch(:spent)
+      removed = removed.chain(state.fetch(:discard)) unless state[:options]["recycle_discard"]
+      removed.each do |card|
         type = card_type(card)
         counts[type] -= 1 if counts.key?(type)
       end

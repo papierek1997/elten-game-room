@@ -37,4 +37,24 @@ assert(status == :ok && plan.events.first.value == 'hit', 'The original accepted
 h.write('Bob', plan.events)
 h.assert_converged('recovered original private fleet')
 
+# Two legitimate attempts may coexist while a correction awaits confirmation.
+# Only the version acknowledged for this round can be shown at the end.
+check = h.replay('Bob')
+check.state = check.state.merge(phase: :revealing)
+confirmed = check.state[:commitments].fetch('Bob')
+newer = vault.prepare(session_id: context.session_id, round_id: 'fleet', user: 'Bob', payload: {'ships'=>changed})
+assert(newer.commitment != confirmed, 'Need two distinct attempts')
+open = -> { fresh.action_for({'action'=>'open'}, check, 'Bob', context: context) }
+status, plan = open.call
+assert(status == :ok && plan.events.last.value == game.send(:encode_fleet, ships), 'Lost the confirmed older attempt')
+both = storage.read
+storage.update do |root|
+  entry = root.fetch('entries').values.find { |row| row['user'] == 'Bob' }
+  entry.fetch('versions')[confirmed] = entry.reject { |key,_| key == 'versions' }
+end
+status, plan = open.call
+assert(status != :ok && plan.nil?, 'An unrelated saved version was published in place of the confirmed fleet')
+storage.update { |root| root.replace(both) }
+assert(open.call.first == :ok, 'Restoring the older entry did not restore the accepted fleet')
+
 puts 'PASS Battleship local private integrity: wrong payload is neither displayed nor used to publish a shot result'

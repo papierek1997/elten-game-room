@@ -1,5 +1,6 @@
 require_relative 'league_plan'
 require_relative 'group_plan'
+require_relative 'tournament_timing'
 require_relative '../game_room_localization'
 
 module GameRoomTournaments
@@ -8,16 +9,30 @@ module GameRoomTournaments
   module ServerCapacity
     using GameRoomLocalization::Translations
     MAX_MATCHES = 256
-    PREFLIGHT_KEY = 'server-trial-preflight'.freeze
+    MAX_PHASES = 256
+    PREFLIGHT_KEY = '00000000-0000-4000-8000-000000000000'.freeze # SecureRandom.uuid on publication
+    AMENDMENT_BYTES = 2048
     FIELD_BYTES = { 'title' => 1024, 'rules' => 2048, 'settings_json' => 2048, 'schedule_json' => 2048 }.freeze
     module_function
 
-    def validate_content!(row, registry:, amendment: false)
+    def validate_content!(row, registry:)
       validate!(registry: registry, game_id: row.fetch('game'), settings: JSON.parse(row.fetch('settings_json')))
-      if FIELD_BYTES.any? { |key, limit| row.fetch(key).bytesize > limit } ||
-          (amendment && JSON.generate(row).bytesize + 64 > 2048)
+      if FIELD_BYTES.any? { |key, limit| row.fetch(key).bytesize > limit }
         raise Publication::Invalid, :server_trial_payload_limit
       end
+      # Open/Close/Start carry the whole publication in one registration
+      # column. Budget the encoded nested JSON, including manual timestamps.
+      schedule = TournamentTiming.schedule(row)
+      schedule['starts_at'] = Publication::MAX_INTEGER
+      schedule['deadline_at'] = Publication::MAX_INTEGER unless TournamentTiming.optional?(row)
+      largest = row.merge('schema_version' => 2, 'schedule_json' => JSON.generate(schedule),
+        'registration_opens_at' => Publication::MAX_INTEGER, 'registration_closes_at' => Publication::MAX_INTEGER)
+      validate_amendment!(JSON.generate(largest))
+    end
+
+    def validate_amendment!(payload)
+      raise Publication::Invalid, :server_trial_payload_limit if payload.bytesize > AMENDMENT_BYTES
+
       true
     end
 
@@ -27,6 +42,10 @@ module GameRoomTournaments
       when :non_competing_player, :tournament_point_limit then publication_message(error.code)
       when :server_trial_payload_limit
         _("Tournament fields are limited to 2048 bytes. Shorten the rules or settings. Nothing was sent.")
+      when :server_phase_capacity
+        _("This tournament would need more than 256 phases. Reduce the number of wins required.")
+      when :phase_read_limit
+        _("The tournament has reached the phase history limit.")
       when :server_match_capacity
         _("These settings would create more than 256 matches in one phase. Reduce the participant limit, choose groups or use rotating compositions. Nothing was sent.")
       when :invalid_participant_limit
@@ -119,9 +138,26 @@ module GameRoomTournaments
       else raise Publication::Invalid, :unsupported_format
       end
       raise Publication::Invalid, :server_match_capacity if count > MAX_MATCHES
+      validate_series_length!(group_settings, units) if group_settings && units > 2 && per_match == 2
       true
     rescue LeaguePlan::Invalid => error
       raise Publication::Invalid, error.code.to_s.include?('too_many') ? :server_match_capacity : error.code
+    end
+
+    # One group phase, then each pairing in a win series plays once per
+    # phase. A normal return leg is in the same phase. Draws and tiebreaks
+    # are not predictable; the store checks the actual history before writing.
+    def validate_series_length!(settings, units)
+      return unless settings['knockout_wins_to'] || settings['final_wins_to']
+      policy = settings['group_advancement']
+      qualified = if GroupAdvancement.automatic?(policy)
+        GroupAdvancement.target(units, policy: policy)
+      else
+        settings.fetch('group_count') * settings.fetch('places_per_group')
+      end
+      before_final = (qualified - 1).bit_length - 1
+      phases = 1 + before_final * (settings['knockout_wins_to'] || 1) + (settings['final_wins_to'] || 1)
+      raise Publication::Invalid, :server_phase_capacity if phases > MAX_PHASES
     end
   end
 end

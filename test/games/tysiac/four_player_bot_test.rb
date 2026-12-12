@@ -6,6 +6,16 @@ require_relative "../../support/tysiac_four_player"
   replay = fixture.replay
   actor = replay.current_player
   planner = TysiacPlanning::Planner.new(game, replay, actor, GameRoomRandom::SeededSource.new(16))
+  if variant == 'teams'
+    # Alice and Carol share a score. Only David
+    # can take over from Bob in a defensive bidding decision.
+    defender = TysiacPlanning::Planner.new(game, replay, 'Bob', GameRoomRandom::SeededSource.new(16))
+    assert(defender.send(:next_available_blocker, 'Alice') == 'David', 'Delegated defence to an opposing teammate')
+    passed = replay.dup
+    passed.state = replay.state.merge(passed: replay.state[:passed].merge('David' => true))
+    alone = TysiacPlanning::Planner.new(game, passed, 'Bob', GameRoomRandom::SeededSource.new(16))
+    assert(alone.send(:next_available_blocker, 'Alice').nil?, 'Delegated defence after partner passed')
+  end
   worlds = planner.send(:sampled_bidding_worlds, 3)
   assert(worlds.size == 3, "#{variant}: bidding sampling failed")
   worlds.each do |world|

@@ -316,6 +316,9 @@ module GameRoomGames
       return unless state[:phase] == :private_round_end
 
       audit = GameRoomPrivateCardRoundAudit.initial_state(state)
+      # On hold deals there is no final pass to establish the opening
+      # seat. Derive it from the reconstructed hands, not the reveal.
+      start_hearts_play(audit) if audit && audit[:phase] == :opening
       audited_history = []
       valid = audit && state.fetch(:private_round_actions).all? do |record|
         if record["action"] == "hearts_open"

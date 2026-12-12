@@ -3,7 +3,8 @@ require_relative '../support/saved_games_ui'
 # Real archive/transport/use case with the in-process SDK. Inject only the
 # interruption, after a known receipt. Observations come from the broker and
 # the private resource store, not from a "success" return or a mock alert.
-%i[member_in_dialog relogin_in_dialog archive relogin_after_freeze member_after_archive owner_after_archive later_freeze before_close refused_close stable].each do |edge|
+%i[member_in_dialog relogin_in_dialog archive relogin_after_freeze member_after_archive owner_after_archive
+   endpoint_after_archive later_freeze before_close refused_close stable].each do |edge|
   $game_room_test_user, Session.token = 'Alice', 'first'
   broker = NativeLiveSessionsBroker.new
   app = SaveAppDriver.new(broker)
@@ -25,6 +26,9 @@ require_relative '../support/saved_games_ui'
     raise 'Repeated injected interruption' if hit
     hit = true
     case edge
+    when :endpoint_after_archive
+      new_connection = Object.new
+      transport.define_singleton_method(:invitation_account_identity) { [new_connection, 'Alice'] }
     when :member_after_archive, :owner_after_archive, :member_in_dialog
       token = Object.new
       method = edge == :owner_after_archive ? :ownership_token : :membership_token
@@ -43,7 +47,7 @@ require_relative '../support/saved_games_ui'
   put = store.method(:put)
   store.define_singleton_method(:put) do |**options|
     put.call(**options).tap do
-      change.call if %i[archive member_after_archive owner_after_archive later_freeze].include?(edge)
+      change.call if %i[archive member_after_archive owner_after_archive endpoint_after_archive later_freeze].include?(edge)
     end
   end
   freeze_game = transport.method(:freeze_game)
@@ -70,7 +74,7 @@ require_relative '../support/saved_games_ui'
   raise "#{edge}: success did not match the confirmed close" unless !!result == (edge == :stable)
   expected = case edge
              when :member_in_dialog, :relogin_in_dialog then []
-             when :stable, :member_after_archive, :owner_after_archive then [true]
+             when :stable, :member_after_archive, :owner_after_archive, :endpoint_after_archive then [true]
              when :later_freeze then [true, true]
              else [true, false]
              end

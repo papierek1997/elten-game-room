@@ -74,6 +74,7 @@ module GameRoomDarts
     def step(now = @clock.call)
       return self if @finished
       now = now.to_f
+      now = @ready_at + @time_limit if timed_out?(now)
       steps = [((now - @last_step) / STEP_SECONDS).floor, MAX_CATCH_UP_STEPS].min
       steps.times do
         @last_step += STEP_SECONDS
@@ -87,7 +88,7 @@ module GameRoomDarts
 
     def nudge(dx, dy, now = @clock.call)
       @last_nudge_blocked = false
-      return false if @finished
+      return false if @finished || timed_out?(now)
       dx, dy = dx.to_i.clamp(-1, 1), dy.to_i.clamp(-1, 1)
       return false if dx.zero? && dy.zero?
 
@@ -102,10 +103,10 @@ module GameRoomDarts
     end
 
     def finish(now = @clock.call, automatic: false)
-      return nil if @finished || (!automatic && !ready?(now))
+      return nil if @finished || (!automatic && (!ready?(now) || timed_out?(now)))
       step(now)
       @finished = true
-      x, y = @x.round, @y.round
+      x, y = scoring_position
       x = y = Scoring::BOARD_LIMIT if automatic && @timeout_result == 'zero'
       {
         index: @throw_index,
@@ -118,6 +119,10 @@ module GameRoomDarts
 
     def position
       [@x, @y]
+    end
+
+    def scoring_position
+      [@x.round, @y.round]
     end
 
     private

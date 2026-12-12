@@ -42,7 +42,10 @@ recursively, excluding `support/` and `fixtures/`; overlapping selections of the
 same scenario are merged, including absolute and relative spellings. The first
 spelling is kept in reports. Different arguments, environment or Ruby preloads
 are distinct variants; omitted and empty defaults are equivalent. With no
-arguments, it selects all scenarios.
+arguments, it selects all scenarios. For parameterized jobs the optional
+`:variant` is a public label in progress lines and JSON (for example
+`binary/pl`). It is not part of scenario identity; never use private paths,
+environment values or arbitrary user input as labels.
 During the current cleanup, we run only targeted cases, as required by
 the restriction in `AGENTS.md`.
 

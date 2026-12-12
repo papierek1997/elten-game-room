@@ -109,7 +109,8 @@ class GameRoomTableVoiceScreen
   end
   def switch_allowed?(target=nil)
     channel=@conference.channel if @conference.opened?
-    return true unless channel && channel.id.to_i.positive? && channel.id != target
+    return true unless channel && channel.id.to_i.positive?
+    return true if GameRoomTableVoice.connected?(target,@conference)
     @program.send(:confirm,_("Leave your current conference and join this conversation?"))
   end
   def disconnect(voice)
@@ -126,9 +127,9 @@ class GameRoomTableVoiceScreen
     end
     true
   end
-  def join(voice,confirmed:false)
+  def join(voice)
     return unless voice && voice['status']=='ready' && same_account?
-    return unless confirmed || switch_allowed?(voice['channel_id'])
+    return unless switch_allowed?(voice) && same_account?
     success=@conference.join(voice.fetch('channel_id'),voice['password'].to_s.empty? ? nil : voice['password'])
     remember(voice) if success
     unless success

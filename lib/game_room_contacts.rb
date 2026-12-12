@@ -2,6 +2,10 @@ require_relative "game_room_background"
 require_relative "network_errors"
 
 module GameRoomContacts
+  # Carries the reason for suppressing this presentation between the host's
+  # mapping and receipt hooks. Mapping a history row must never queue it.
+  module AwaitingContacts; end
+
   # All callers, including the widget worker, share one finite network read.
   # The mutex protects memory only; it is never held by the network operation.
   class Cache
@@ -81,6 +85,11 @@ module GameRoomContacts
     def settled?(notification)
       trim
       @settled.key?(key(notification))
+    end
+
+    def pending?(notification)
+      trim
+      @entries.key?(key(notification))
     end
 
     def add(notification, active: false)
