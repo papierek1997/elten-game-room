@@ -3,6 +3,7 @@ require_relative "../../support/pong_audio"
 program = PongAudioProgram.new
 audio = GameRoomPong::Audio.new(program)
 audio.load
+assert(program.samples == ['pong_ball'], 'only the frequently repositioned flight should predecode')
 assert(program.loops.select { |_, looping| looping }.keys.sort ==
   %w[pong_ball pong_echo_noise_left pong_echo_noise_right], 'wrong looping sounds')
 engine = GameRoomPong::Engine.new
@@ -39,7 +40,7 @@ audio.close
 audio.close
 assert(program.sounds.values.all?(&:closed) && program.released.length == GameRoomPong::Audio::ASSETS.length && program.managed.length == GameRoomPong::Audio::ASSETS.length, 'sound resources leaked/double release')
 missing = PongAudioProgram.new
-def missing.create_sound_from_asset(_name, loop:); nil; end
+def missing.create_sound_from_asset(_name, loop:, sample: false); nil; end
 audio = GameRoomPong::Audio.new(missing)
 audio.load; audio.update(state, viewer: 0, paused: false); audio.close
 puts 'PASS Pong audio: spatial rotation/distance, effect dedup/overlap, invisibility, shared mute/gain, missing assets, cleanup (no device playback)'

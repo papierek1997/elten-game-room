@@ -11,13 +11,15 @@ class PongSound
   def close; @closed = true; end
 end
 class PongAudioProgram
-  attr_reader :sounds, :released, :managed, :loops
+  attr_reader :sounds, :released, :managed, :loops, :samples
   attr_accessor :gain, :enabled
   def initialize
     @sounds, @loops, @released, @managed = {}, {}, [], []
+    @samples = []
     @gain, @enabled = 1.0, true
   end
-  def create_sound_from_asset(name, loop:)
+  def create_sound_from_asset(name, loop:, sample: false)
+    @samples << name if sample
     @loops[name] = loop
     @sounds[name] = PongSound.new
   end

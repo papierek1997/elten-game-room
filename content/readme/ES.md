@@ -442,11 +442,14 @@ por el texto en los campos editables.
 
 ### Historiales y repeticiones
 
-Ctrl+Shift+S añade un registro a la biblioteca sin cerrar la mesa.
-En los juegos por turnos es un historial de texto; en Axel Pong y Audio Ball,
-una repetición sonora desde que empezaste a seguir la partida hasta
-el momento de guardarla. Jugar un partido no conserva su repetición:
-debes usar esta opción.
+Pulsa Ctrl+Shift+S para guardar en la biblioteca el historial de texto de un
+juego por turnos o una repetición sonora de Axel Pong o Audio Ball sin cerrar
+la mesa.
+
+En Axel Pong y Audio Ball, la grabación está desactivada de forma predeterminada.
+Pulsa Ctrl+P, marca «Grabar repeticiones» y guarda los ajustes. Cada juego
+recuerda tu elección por separado. Ctrl+Shift+S guarda solo lo que se ha
+grabado hasta ese momento.
 
 Abre «Partidas guardadas» → «Historiales y repeticiones». Selecciona una entrada
 y pulsa Enter. Los historiales se abren como texto y las repeticiones, en el

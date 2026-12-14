@@ -170,6 +170,9 @@
           "cs": "- Zvuky hráčů ve čtyřhře mohou záviset na místě v týmu jako dosud. Volba Stále stejné vlastní zvuky zachová tvoje kroky a údery bez ohledu na místo; partner bude znít odlišně."
         },
         {
+          "cs": "- Nahrávání je ve výchozím nastavení vypnuté. Když zaškrtneš „Nahrávat zápasy“, začne se zápas od té chvíle nahrávat. Pokud si chceš záznam ponechat, stiskni Ctrl+Shift+S, než nahrávání vypneš nebo odejdeš od stolu."
+        },
+        {
           "cs": "Pomocí Shift+E přepínáš zvuky bočních hran mezi šumem, tóny a vypnutím. Čím blíž k hraně pálka stojí, tím hlasitěji daný signál zní."
         }
       ]

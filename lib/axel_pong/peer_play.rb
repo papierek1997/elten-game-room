@@ -1,3 +1,4 @@
+# frozen_string_literal: true
 require_relative 'peer_engine'
 require_relative 'hurry'
 
@@ -70,7 +71,6 @@ module GameRoomPong
               emit_peer_event(event)
               emit_peer_effects(event) if host? && event['action'] == 'hit'
             end
-            emit_peer_walls if host?
           else
             # Positioning is local even while waiting for a relay/HTTP result.
             # This does not advance the ball or retain a paused hit/serve.
@@ -114,7 +114,6 @@ module GameRoomPong
       reset_rally_feedback
       @host_ready = false
       @host_serve_wait = false
-      @last_wall = 0
       @last_bot_sound = 0
       @peer_disagreements = {}
       connection_state.event_sequence ||= 0
@@ -248,14 +247,18 @@ module GameRoomPong
         when 'serve', 'hit', 'shield_hit' then rally_state.engine.apply_return(data)
         when 'goal' then rally_state.engine.apply_miss(data)
         when 'effects' then !host? && rally_state.engine.apply_effects(data)
-        when 'wall'
-          if !host? && data['turn'] == rally_state.engine.turn
-            rally_state.engine.wall_sound(data['x'], data['y'])
-            true
-          end
         end
         emit_peer_effects(data) if applied && host? && data['action'] == 'hit'
-        prepare_return_sender if applied && data['action'] == 'serve'
+        if applied && data['action'] == 'serve'
+          # A delayed LiveSessions score can leave a guest's between-point
+          # clock behind the host. A validated serve from that host supersedes
+          # the local estimate; it never unlocks the serving player's input.
+          if !host? && !@initial_rally && @owner.casecmp?(sender)
+            rally_state.ready_at = [rally_state.ready_at, @clock.call].min
+            @server_announced = true
+          end
+          prepare_return_sender
+        end
         note_play_activity if applied && %w[serve hit shield_hit].include?(data['action'])
       end
     end
@@ -277,7 +280,7 @@ module GameRoomPong
       case data['action']
       when 'serve', 'hit', 'shield_hit', 'goal'
         data['turn'] > rally_state.engine.turn + 1
-      when 'effects', 'wall'
+      when 'effects'
         data['turn'] > rally_state.engine.turn
       when 'point'
         data['turn'] > (@side == nil && !host? ? @observer_turn.to_i : rally_state.engine.turn)
@@ -295,9 +298,6 @@ module GameRoomPong
       end
       return false if data['turn'].zero?
       return [0, 1].include?(data['side']) if action == 'point'
-      if action == 'wall'
-        return data['side'] == nil && finite?(data['x'], 0, 30) && finite?(data['y'], -1000, 1020)
-      end
       return false unless @players.each_index.include?(data['side'])
       if action == 'effects'
         return [true, false].include?(data['renew']) && [true, false].include?(data['invisible'])
@@ -334,14 +334,6 @@ module GameRoomPong
       # Keep the host's two draws and real Arcade effects. A no-op has no
       # presentation or state change, but still queues ahead of the next hit.
       emit_peer_event(effects) if effects && (effects['renew'] || effects['invisible'])
-    end
-
-    def emit_peer_walls
-      rally_state.engine.events.each do |number, kind, _side, x, y|
-        next unless number > @last_wall && kind == 'wall'
-        emit_peer_event('action' => 'wall', 'side' => nil, 'turn' => rally_state.engine.turn, 'x' => x, 'y' => y)
-      end
-      @last_wall = rally_state.engine.events.last&.first || @last_wall
     end
 
     def send_peer_state(now)

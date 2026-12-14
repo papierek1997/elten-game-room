@@ -147,7 +147,7 @@
     {
       "id": "personal",
       "title": {
-        "pl": "Ustawienia odsłuchu"
+        "pl": "Ustawienia odsłuchu i nagrywania"
       },
       "paragraphs": [
         {
@@ -155,6 +155,9 @@
         },
         {
           "pl": "W tym samym oknie wybierzesz zwykły pakiet dźwięków albo dźwięki z Audiodisca. Zmieniają się między innymi trzy rodzaje lotu, przygotowanie i zatrzymanie piłki. Audiotutorial korzysta z wybranego pakietu, więc możesz w nim poznać nowe brzmienie."
+        },
+        {
+          "pl": "Nagrywanie powtórek jest domyślnie wyłączone. Zaznacz „Nagrywaj powtórki”, żeby nagrywać mecz od tej chwili. Jeśli chcesz zachować nagranie, naciśnij Ctrl+Shift+S, zanim wyłączysz nagrywanie lub opuścisz stół."
         }
       ]
     },
@@ -209,7 +212,7 @@
           "pl": "Ctrl+W: ponaglij przeciwnika trzymającego piłkę."
         },
         {
-          "pl": "Ctrl+P: otwórz ustawienia odsłuchu."
+          "pl": "Ctrl+P: otwórz ustawienia odsłuchu i nagrywania."
         }
       ]
     }

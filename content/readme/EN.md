@@ -512,11 +512,13 @@ Ctrl+Home and Ctrl+End retain their usual text navigation in editable fields.
 
 ### Histories and replays
 
-Ctrl+Shift+S adds a record to the library without closing the table.
-Turn-based games save text history; Axel Pong and Audio Ball save a sound
-replay from when you started following the game to the moment you save.
-Playing a match does not keep its replay permanently: use this command
-to retain it.
+Press Ctrl+Shift+S to save a text history of a turn-based game or an audio
+replay of Axel Pong or Audio Ball to your library without closing the table.
+
+Recording is off by default in Axel Pong and Audio Ball. Press Ctrl+P,
+select “Record replays” and save your settings. Each game remembers your
+choice separately. Ctrl+Shift+S saves only the part of the match from the
+start of recording until you press the shortcut.
 
 Choose “Saved games” → “Histories and replays”. Select an entry and press Enter.
 A history opens as text. A replay opens in the player.

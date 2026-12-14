@@ -170,6 +170,9 @@
           "es": "- Sonidos de los jugadores en dobles permite mantener las voces según la posición en el equipo o elegir Mantener tus propios sonidos. Con esta última opción, tus pasos y golpes suenan siempre igual y los de tu compañero se distinguen, estés donde estés."
         },
         {
+          "es": "- La grabación está desactivada de forma predeterminada. Marca «Grabar repeticiones» para grabar el partido a partir de ese momento. Si quieres conservar la repetición, pulsa Ctrl+Shift+S antes de desactivar la grabación o de salir de la mesa."
+        },
+        {
           "es": "Además, Shift+E alterna entre ruido, tonos y silencio para las señales de los bordes laterales. La señal de cada borde aumenta de volumen cuanto más cerca está tu paleta."
         }
       ]

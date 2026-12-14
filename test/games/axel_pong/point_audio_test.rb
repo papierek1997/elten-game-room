@@ -66,7 +66,7 @@ audio.close
 assert(program.sounds.values.all?(&:closed) && program.sounds.values.none?(&:playing?), 'point audio leaked at close')
 
 missing = PongAudioProgram.new
-def missing.create_sound_from_asset(name, loop:)
+def missing.create_sound_from_asset(name, loop:, sample: false)
   return super if name == 'pong_goal'
   nil
 end

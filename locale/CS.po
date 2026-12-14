@@ -728,7 +728,7 @@ msgstr[2] "%{laps} kol"
 msgid "%{left} divided by %{right}."
 msgstr "%{left} děleno %{right}."
 
-#: lib/audio_ball/client.rb:697
+#: lib/audio_ball/client.rb:708
 msgid "%{left} is on the left; %{right} is on the right."
 msgstr "Vlevo je %{left}, vpravo %{right}."
 
@@ -2782,11 +2782,11 @@ msgstr "%{player} poslal figurky soupeřů zpět na jejich základny. Počet fig
 msgid "%{player} sent pawn %{pawn} belonging to %{opponent} back to the base."
 msgstr "Hráč %{player} poslal figurku %{pawn} hráče %{opponent} zpět na základnu."
 
-#: lib/audio_ball/client.rb:710 lib/game_surfaces/realtime_information.rb:67
+#: lib/audio_ball/client.rb:721 lib/game_surfaces/realtime_information.rb:67
 msgid "%{player} serves to %{receiver}."
 msgstr "Podává %{player}, přijímá %{receiver}."
 
-#: lib/audio_ball/client.rb:710 lib/axel_pong/client.rb:544 lib/game_surfaces/realtime_information.rb:29 lib/game_surfaces/realtime_information.rb:67
+#: lib/audio_ball/client.rb:721 lib/axel_pong/client.rb:554 lib/game_surfaces/realtime_information.rb:29 lib/game_surfaces/realtime_information.rb:67
 msgid "%{player} serves."
 msgstr "Hráč %{player} podává."
 
@@ -3815,7 +3815,7 @@ msgstr "%{sender} tě zve k pokračování turnajového zápasu (%{game})."
 msgid "%{sender}; %{name}; %{date}"
 msgstr "%{sender}; %{name}; %{date}"
 
-#: lib/axel_pong/client.rb:537 lib/game_surfaces/realtime_information.rb:26
+#: lib/axel_pong/client.rb:547 lib/game_surfaces/realtime_information.rb:26
 msgid "%{server} will serve against %{receiver}."
 msgstr "Hráč %{server} bude podávat proti hráči %{receiver}."
 
@@ -4062,11 +4062,11 @@ msgstr "%{value}, vybráno."
 msgid "%{value}. Points gained: %{points}."
 msgstr "%{value}. Získané body: %{points}."
 
-#: lib/axel_pong/client.rb:522
+#: lib/axel_pong/client.rb:532
 msgid "%{variant}. %{difficulty}. %{points} points to win."
 msgstr "%{variant}. %{difficulty}. Počet bodů k vítězství: %{points}."
 
-#: lib/axel_pong/client.rb:522
+#: lib/axel_pong/client.rb:532
 msgid "%{variant}. %{difficulty}. Unlimited match."
 msgstr ""
 
@@ -7833,6 +7833,10 @@ msgstr "Po určitém počtu minut"
 msgid "After a point, the game plays an announcement and reads the score: yours first, then your opponent's. When needed, speech synthesis replaces the recorded score announcement. Observers hear the scores in the order of players at the table."
 msgstr ""
 
+#: lib/game_room_changelog.rb:1008
+msgid "After a point, the host’s next serve could sound late to the other player. The new rally now starts in sync."
+msgstr "Po získání bodu mohl soupeř slyšet další podání hostitele se zpožděním. Zlepšili jsme synchronizaci začátku další výměny."
+
 #: lib/game_room_changelog.rb:24
 msgid "After a second review, 284 well-supported Quiz Party questions were restored without bringing back ambiguous questions."
 msgstr "Po druhé kontrole bylo obnoveno 284 otázek Quiz Party s dobře doloženými odpověďmi, aniž by se vrátily nejednoznačné otázky."
@@ -8816,7 +8820,7 @@ msgstr "Schválit vyhodnocení tohoto tahu"
 msgid "Apă-Canal"
 msgstr "Vodovody a kanalizace"
 
-#: games/axel_pong.rb:52 lib/axel_pong/client.rb:524
+#: games/axel_pong.rb:52 lib/axel_pong/client.rb:534
 msgid "Arcade"
 msgstr "Arkádový"
 
@@ -10551,6 +10555,10 @@ msgstr "Tahy botů lze zpozdit o 1 až 5 sekund. Zpoždění nesmí překročit 
 msgid "Both fleets match their seals."
 msgstr "Obě flotily odpovídají potvrzenému rozmístění."
 
+#: lib/game_room_changelog.rb:1005
+msgid "Both players now track the same path more accurately on diagonal shots. As the ball changes direction, its sound moves more smoothly from side to side."
+msgstr "Při šikmých úderech teď oba hráči podle zvuku lépe poznají, kudy míček letí. Když míček změní směr, zvuk přechází plynuleji z jedné strany na druhou."
+
 #: games/go.rb:61
 msgid "Both players passed. Review the score."
 msgstr "Oba hráči vynechali tah. Zkontroluj navržený výsledek."
@@ -10619,11 +10627,11 @@ msgstr "Brajl. "
 msgid "Break"
 msgstr ""
 
-#: lib/audio_ball/client.rb:738
+#: lib/audio_ball/client.rb:749
 msgid "Break between points."
 msgstr ""
 
-#: lib/audio_ball/client.rb:738
+#: lib/audio_ball/client.rb:749
 msgid "Break between sets."
 msgstr ""
 
@@ -11071,7 +11079,7 @@ msgstr "Klidný (krátká analýza)"
 msgid "Calza: exact calls can recover a die"
 msgstr "Calza: přesný počet může vrátit kostku"
 
-#: __app.rb:1703 __app.rb:2800 __app.rb:2898 __app.rb:4330 games/krowa_support/client.rb:220 games/krowa_support/client.rb:396 games/krowa_support/leaderboards.rb:242 games/rummy_ui.rb:26 lib/audio_ball/settings.rb:24 lib/axel_pong/settings.rb:41 lib/darts/settings.rb:45 lib/deathmatch/map_editor/dialogs.rb:27 lib/deathmatch/map_editor/dialogs.rb:39 lib/deathmatch/map_editor/screen.rb:177 lib/deathmatch/preferences.rb:75 lib/deathmatch/settings.rb:267 lib/deathmatch/settings.rb:90 lib/game_option_editor.rb:74 lib/game_room_screens.rb:412 lib/game_room_ui.rb:89 lib/game_screen.rb:770 lib/game_screen.rb:819 lib/game_surfaces/billiards_surface.rb:406 lib/game_surfaces/word_board.rb:208 lib/krowa_word_proposals.rb:119 lib/mania_pisania/client.rb:379 lib/mania_pisania/client.rb:766 lib/mania_pisania/text_import_dialog.rb:18 lib/quiz_contributions/views.rb:153 lib/quiz_contributions/views.rb:174 lib/table_voice_screen.rb:202 lib/tournaments/draft_details_editor.rb:123 lib/tournaments/draft_details_editor.rb:35 lib/tournaments/draft_editor.rb:42 lib/tournaments/local_fixed_team_execution_details.rb:40 lib/tournaments/local_fixed_team_execution_details.rb:68 lib/tournaments/local_test_dialogs.rb:182 lib/tournaments/local_test_dialogs.rb:213 lib/tournaments/match_entry_screen.rb:386 lib/tournaments/public_preview.rb:104 lib/tournaments/publication_editor.rb:82 lib/tournaments/server_forfeit_screen.rb:183 lib/tournaments/server_forfeit_screen.rb:207 lib/tournaments/server_forfeit_screen.rb:217 lib/tournaments/server_forfeit_screen.rb:30 lib/tournaments/server_forfeit_screen.rb:62 lib/tournaments/server_forfeit_screen.rb:86 lib/tournaments/tournament_dates_editor.rb:75 lib/tournaments/tournament_setup_editor.rb:32
+#: __app.rb:1703 __app.rb:2800 __app.rb:2898 __app.rb:4330 games/krowa_support/client.rb:220 games/krowa_support/client.rb:396 games/krowa_support/leaderboards.rb:242 games/rummy_ui.rb:26 lib/audio_ball/settings.rb:25 lib/axel_pong/settings.rb:43 lib/darts/settings.rb:45 lib/deathmatch/map_editor/dialogs.rb:27 lib/deathmatch/map_editor/dialogs.rb:39 lib/deathmatch/map_editor/screen.rb:177 lib/deathmatch/preferences.rb:75 lib/deathmatch/settings.rb:267 lib/deathmatch/settings.rb:90 lib/game_option_editor.rb:74 lib/game_room_screens.rb:412 lib/game_room_ui.rb:89 lib/game_screen.rb:770 lib/game_screen.rb:819 lib/game_surfaces/billiards_surface.rb:406 lib/game_surfaces/word_board.rb:208 lib/krowa_word_proposals.rb:119 lib/mania_pisania/client.rb:379 lib/mania_pisania/client.rb:766 lib/mania_pisania/text_import_dialog.rb:18 lib/quiz_contributions/views.rb:153 lib/quiz_contributions/views.rb:174 lib/table_voice_screen.rb:202 lib/tournaments/draft_details_editor.rb:123 lib/tournaments/draft_details_editor.rb:35 lib/tournaments/draft_editor.rb:42 lib/tournaments/local_fixed_team_execution_details.rb:40 lib/tournaments/local_fixed_team_execution_details.rb:68 lib/tournaments/local_test_dialogs.rb:182 lib/tournaments/local_test_dialogs.rb:213 lib/tournaments/match_entry_screen.rb:386 lib/tournaments/public_preview.rb:104 lib/tournaments/publication_editor.rb:82 lib/tournaments/server_forfeit_screen.rb:183 lib/tournaments/server_forfeit_screen.rb:207 lib/tournaments/server_forfeit_screen.rb:217 lib/tournaments/server_forfeit_screen.rb:30 lib/tournaments/server_forfeit_screen.rb:62 lib/tournaments/server_forfeit_screen.rb:86 lib/tournaments/tournament_dates_editor.rb:75 lib/tournaments/tournament_setup_editor.rb:32
 msgid "Cancel"
 msgstr "Zrušit"
 
@@ -13014,7 +13022,7 @@ msgstr "Zpřesnili jsme volby pro změnu hráče na pozorovatele a naopak: nabí
 msgid "Clarified three questions in the Polish general-knowledge set following player reports."
 msgstr "Na základě hlášení hráčů bylo upřesněno znění tří otázek v polské sadě všeobecných znalostí."
 
-#: games/audio_ball.rb:94 games/axel_pong.rb:52 lib/axel_pong/client.rb:524
+#: games/audio_ball.rb:94 games/axel_pong.rb:52 lib/axel_pong/client.rb:534
 msgid "Classic"
 msgstr "Klasická"
 
@@ -13975,11 +13983,11 @@ msgstr "Škrtnout: %{category}"
 msgid "Cross-group comparison: %{player}, points %{points}, counted matches %{played}"
 msgstr ""
 
-#: lib/axel_pong/client.rb:321
+#: lib/axel_pong/client.rb:331
 msgid "Crowd off."
 msgstr "Zvuky publika vypnuty."
 
-#: lib/axel_pong/client.rb:321
+#: lib/axel_pong/client.rb:331
 msgid "Crowd on."
 msgstr "Zvuky publika zapnuty."
 
@@ -18375,6 +18383,10 @@ msgstr "Opravena chyba prodlevy bota, která mohla zastavit hry jako Čtyři v �
 msgid "Fixed a bug in Monopoly that could prevent a property auction from starting after a player paid to leave jail."
 msgstr "V Monopoly jsme opravili chybu, kvůli které se po zaplacení za propuštění z vězení někdy nespustila dražba nemovitosti."
 
+#: lib/game_room_changelog.rb:1006
+msgid "Fixed a bug that could make you hear a wall bounce that never happened. Wall bounces no longer delay paddle hits."
+msgstr "Opravili jsme chybu, kvůli které byl občas slyšet odraz od stěny, i když k ní míček nedoletěl. Odrazy od stěn už nezpožďují údery pálkou."
+
 #: lib/game_room_changelog.rb:652
 msgid "Fixed a chat issue where pressing Enter together with another character could leave an already sent message in the input field."
 msgstr "Opraven chat: při stisku Enteru současně s jiným znakem mohla v editačním poli zůstat už odeslaná zpráva."
@@ -18410,6 +18422,10 @@ msgstr ""
 #: lib/game_room_changelog.rb:246
 msgid "Fixed an unintended serve in Axel Pong after using chat. Keys used outside the game field no longer trigger a serve."
 msgstr ""
+
+#: lib/game_room_changelog.rb:1007
+msgid "Fixed brief gaps in the sound of the ball in flight that could occur when a player hit it."
+msgstr "Zvuk letícího míčku se při úderu občas na okamžik přerušil. Tuto chybu jsme opravili."
 
 #: lib/game_room_changelog.rb:973
 msgid "Fixed buzzer behavior in UNO. In No Mercy, the game now distinguishes regular sixes from Draw Six cards."
@@ -19243,7 +19259,7 @@ msgstr "Konec hry."
 msgid "Game over. The word was not guessed."
 msgstr "Konec hry. Slovo nebylo uhodnuto."
 
-#: games/duck_racing_support/challenge_presentation.rb:177 games/duck_racing_support/challenge_presentation.rb:320 lib/audio_ball/client.rb:734 lib/axel_pong/client.rb:585 lib/participant_menu.rb:106 lib/participant_menu.rb:108 lib/table_activity_repository.rb:293
+#: games/duck_racing_support/challenge_presentation.rb:177 games/duck_racing_support/challenge_presentation.rb:320 lib/audio_ball/client.rb:745 lib/axel_pong/client.rb:595 lib/participant_menu.rb:106 lib/participant_menu.rb:108 lib/table_activity_repository.rb:293
 msgid "Game paused."
 msgstr "Hra je pozastavena."
 
@@ -19447,7 +19463,7 @@ msgstr "Hry zobrazované na hlavní obrazovce"
 msgid "Games started: %{count}"
 msgstr ""
 
-#: lib/recordings/runtime.rb:111
+#: lib/recordings/runtime.rb:115
 msgid "Games to resume"
 msgstr "Hry k pokračování"
 
@@ -19951,7 +19967,7 @@ msgctxt "categories"
 msgid "Historical figure"
 msgstr "Historická osobnost"
 
-#: lib/recordings/runtime.rb:111 lib/recordings/ui.rb:49
+#: lib/recordings/runtime.rb:115 lib/recordings/ui.rb:49
 msgid "Histories and replays"
 msgstr "Historie a záznamy"
 
@@ -20725,6 +20741,14 @@ msgstr ""
 #: lib/game_room_changelog.rb:980
 msgid "In Axel Pong, the paddle no longer moves unintentionally when you return from chat. Audio Ball now detects short key presses more reliably."
 msgstr "V Axel Pongu se pálka po návratu z chatu už samovolně nepohybuje. Audio Ball lépe rozpoznává krátké stisky kláves."
+
+#: lib/game_room_changelog.rb:1004
+msgid "In Axel Pong, we fixed a timing issue that could make the ball seem to stop at your opponent’s paddle before coming back. For the best results, everyone at the table should update."
+msgstr "V Axel Pongu jsme opravili synchronizaci letu míčku. Při soupeřově úderu se mohlo zdát, že se míček na chvíli zastavil u jeho pálky. Doporučujeme, aby si hru aktualizovali všichni hráči u stolu."
+
+#: lib/game_room_changelog.rb:1015
+msgid "In Axel Pong, we restored the way you hear the ball move after a return."
+msgstr "V Axel Pongu teď po odrazu od pálky uslyšíte let míčku stejně jako dřív."
 
 #: games/generated/rulebooks/mancala.rb:22
 msgid "In Ayoayo, skip the stores and the pit you just emptied each time you sow. If the last stone lands in a pit that already had stones, pick up its entire contents and keep sowing. This can happen on either side. Sowing normally ends in an empty pit. If the stones would keep circulating forever, your turn ends after the 201st sowing."
@@ -23793,7 +23817,7 @@ msgstr ""
 msgid "Match in progress"
 msgstr ""
 
-#: lib/axel_pong/client.rb:591
+#: lib/axel_pong/client.rb:601
 msgid "Match in progress."
 msgstr "Zápas probíhá."
 
@@ -23813,7 +23837,7 @@ msgstr ""
 msgid "Match options"
 msgstr "Možnosti zápasu"
 
-#: lib/axel_pong/client.rb:508 lib/axel_pong/client.rb:589
+#: lib/axel_pong/client.rb:518 lib/axel_pong/client.rb:599
 msgid "Match paused. Waiting for synchronization."
 msgstr "Zápas je pozastaven. Čeká se na synchronizaci."
 
@@ -23843,7 +23867,7 @@ msgstr "Výsledek zápasu"
 msgid "Match result is uncertain. Check original local game before retrying."
 msgstr ""
 
-#: lib/axel_pong/client.rb:510
+#: lib/axel_pong/client.rb:520
 msgid "Match resumed."
 msgstr "Zápas pokračuje."
 
@@ -27231,7 +27255,7 @@ msgstr ""
 msgid "Permanent protection"
 msgstr "Trvalá ochrana"
 
-#: lib/axel_pong/client.rb:317 lib/recordings/controls.rb:33 lib/recordings/controls.rb:72
+#: lib/axel_pong/client.rb:327 lib/recordings/controls.rb:33 lib/recordings/controls.rb:72
 msgid "Perspective: %{player}."
 msgstr "Pohled hráče %{player}."
 
@@ -29752,6 +29776,10 @@ msgstr "Příjem oznámení o nových stolech již nečeká na zápis na disk, �
 msgid "Receiving the private solution"
 msgstr "Přijímání soukromého řešení"
 
+#: lib/audio_ball/settings.rb:24 lib/axel_pong/settings.rb:23
+msgid "Record replays"
+msgstr "Nahrávat zápasy"
+
 #: lib/game_surfaces/roll_and_score.rb:166
 msgid "Record the score"
 msgstr "Zapsat výsledek"
@@ -30298,6 +30326,14 @@ msgstr "Jména hráčů a perspektivy v záznamech odpovídají střídání bě
 #: lib/recordings/ui.rb:181
 msgid "Replay player"
 msgstr "Přehrávač záznamů"
+
+#: lib/game_room_changelog.rb:997
+msgid "Replay recording is now off by default in Axel Pong and Audio Ball. On some hardware, recording may have caused occasional stutters, especially when returning the ball. If you haven’t noticed any lag, you can turn recording back on by pressing Ctrl+P and selecting “Record replays”."
+msgstr "V hrách Axel Pong a Audio Ball je teď nahrávání zápasů ve výchozím nastavení vypnuté. Na některých počítačích se kvůli němu mohla hra občas zadrhnout, zejména při vracení míčku. Pokud ti hra běžela plynule, můžeš nahrávání znovu zapnout. Stiskni Ctrl+P a zaškrtni „Nahrávat zápasy“."
+
+#: lib/recordings/runtime.rb:94
+msgid "Replay recording is off. Press Ctrl+P to enable it."
+msgstr "Nahrávání je vypnuté. Zapneš ho v nastavení pod Ctrl+P."
 
 #: lib/quiz_contributions/controller.rb:48
 msgid "Report: %{question}"
@@ -31595,7 +31631,7 @@ msgstr "Sendvič"
 msgid "Sarajevo Railway Station"
 msgstr "Železniční stanice Sarajevo"
 
-#: games/krowa_support/client.rb:220 lib/audio_ball/settings.rb:24 lib/axel_pong/settings.rb:41 lib/darts/settings.rb:45 lib/deathmatch/map_editor/screen.rb:177 lib/deathmatch/settings.rb:90 lib/game_room_screens.rb:411 lib/mania_pisania/client.rb:379 lib/quiz_contributions/controller.rb:192 lib/quiz_contributions/views.rb:173
+#: games/krowa_support/client.rb:220 lib/audio_ball/settings.rb:25 lib/axel_pong/settings.rb:43 lib/darts/settings.rb:45 lib/deathmatch/map_editor/screen.rb:177 lib/deathmatch/settings.rb:90 lib/game_room_screens.rb:411 lib/mania_pisania/client.rb:379 lib/quiz_contributions/controller.rb:192 lib/quiz_contributions/views.rb:173
 msgid "Save"
 msgstr "Uložit"
 
@@ -31692,7 +31728,7 @@ msgstr "Uložit změny turnaje"
 msgid "Saved drafts"
 msgstr "Uložené koncepty"
 
-#: __app.rb:1831 __app.rb:534 lib/recordings/runtime.rb:111
+#: __app.rb:1831 __app.rb:534 lib/recordings/runtime.rb:115
 msgid "Saved games"
 msgstr "Uložené hry"
 
@@ -31760,7 +31796,7 @@ msgstr "Ukládání nastavení oznámení"
 msgid "Saving question for a report"
 msgstr "Ukládání otázky k nahlášení"
 
-#: lib/recordings/runtime.rb:101
+#: lib/recordings/runtime.rb:105
 msgid "Saving replay"
 msgstr "Ukládání záznamu"
 
@@ -33210,15 +33246,15 @@ msgstr ""
 msgid "Shrinking the map requires confirmation."
 msgstr ""
 
-#: lib/axel_pong/client.rb:305
+#: lib/axel_pong/client.rb:315
 msgid "Side-wall cues: noise."
 msgstr "Zvuky bočních stěn: šum."
 
-#: lib/axel_pong/client.rb:305
+#: lib/axel_pong/client.rb:315
 msgid "Side-wall cues: off."
 msgstr "Zvuky bočních stěn: vypnuté."
 
-#: lib/axel_pong/client.rb:306
+#: lib/axel_pong/client.rb:316
 msgid "Side-wall cues: tones."
 msgstr "Zvuky bočních stěn: tóny."
 
@@ -36356,7 +36392,7 @@ msgstr ""
 msgid "The history has been added to Histories and replays."
 msgstr "Historie byla přidána do historie a záznamů."
 
-#: lib/recordings/runtime.rb:135
+#: lib/recordings/runtime.rb:139
 msgid "The history or replay could not be opened or saved. The existing files have not been removed."
 msgstr "Historii nebo záznam se nepodařilo otevřít či uložit. Stávající soubory nebyly smazány."
 
@@ -37159,7 +37195,7 @@ msgstr "Záznam byl exportován."
 msgid "The recording has been sent."
 msgstr "Záznam byl odeslán."
 
-#: lib/recordings/runtime.rb:97
+#: lib/recordings/runtime.rb:101
 msgid "The recording is not available yet."
 msgstr "Záznam zatím není dostupný."
 
@@ -37175,7 +37211,7 @@ msgstr "Záznam byl odeslán, ale odeslanou zprávu se nepodařilo smazat. Soubo
 msgid "The registration source contains unresolved conflicts. The last valid view is retained."
 msgstr ""
 
-#: lib/recordings/runtime.rb:102
+#: lib/recordings/runtime.rb:106
 msgid "The replay has been added to Histories and replays."
 msgstr "Záznam byl přidán do historie a záznamů."
 
@@ -41620,7 +41656,7 @@ msgstr "Čeká se, až hráči dokončí označování."
 msgid "Waiting for players to reveal their cards."
 msgstr "Čeká se, až hráči odkryjí své karty."
 
-#: lib/audio_ball/client.rb:740 lib/deathmatch/client.rb:445
+#: lib/audio_ball/client.rb:751 lib/deathmatch/client.rb:445
 msgid "Waiting for players."
 msgstr "Čeká se na hráče."
 
@@ -41692,7 +41728,7 @@ msgstr "Čekání na další kolo"
 msgid "Waiting for the next round."
 msgstr "Přestávka před dalším kolem."
 
-#: lib/axel_pong/client.rb:587
+#: lib/axel_pong/client.rb:597
 msgid "Waiting for the next serve."
 msgstr "Čekání na další podání."
 
@@ -41724,7 +41760,7 @@ msgstr "Čeká se na odpovědi hráčů."
 msgid "Waiting for the players to finish answering."
 msgstr "Čekání, až hráči dokončí odpovědi."
 
-#: lib/audio_ball/client.rb:735
+#: lib/audio_ball/client.rb:746
 msgid "Waiting for the point to be saved."
 msgstr ""
 
@@ -41807,7 +41843,7 @@ msgstr "Varování: další Miss z této obnovené volné pozice ztratí frame."
 msgid "Watch a word being built"
 msgstr ""
 
-#: lib/axel_pong/client.rb:552
+#: lib/axel_pong/client.rb:562
 msgid "Watching %{player}. %{server} serves."
 msgstr "Sleduješ hráče %{player}. Podává %{server}."
 
@@ -43023,7 +43059,7 @@ msgstr "Kameny můžete vyměnit, pouze pokud jich v sáčku zbývá alespoň os
 msgid "You can follow Elten's settings, have characters read aloud, have words read aloud, hear both characters and words, or turn echo off entirely."
 msgstr ""
 
-#: lib/axel_pong/client.rb:325
+#: lib/axel_pong/client.rb:335
 msgid "You can hurry your opponent only while waiting for their serve."
 msgstr "Soupeře můžete popohnat pouze tehdy, když čekáte na jeho podání."
 
