@@ -37,7 +37,7 @@ outgoing = GameRoomPong::PeerEngine.new(side: 0, authority: true)
 outgoing.ball.merge!('x' => 14.0, 'y' => 20.1, 'dy' => 1, 'dx' => 1, 'lateral' => 0.1, 'speed' => 0.2)
 outgoing.step([{}, {}])
 near(outgoing.ball['y'], 20.1, 'far outgoing Y waits for return')
-assert(outgoing.ball['x'] > 14 && outgoing.goal == nil, 'invented remote miss or frozen X')
+assert(outgoing.ball['x'] == 14 && outgoing.goal == nil, 'invented remote miss or lateral drift')
 
 game = GameRoomPong::Engine.new(arcade: true, shields: [500, 600])
 game.position([{}, {}], now_ms: 50_000)
@@ -74,12 +74,12 @@ game.instance_variable_set(:@invisible, true)
 20.times { game.step([{}, {}]) }
 assert(game.paddles[1] == position, 'bot tracked invisible ball')
 
-# Reliable transitions are quantized to thousandths; source physics is not.
+# Remote flights use the same precision on both sides.
 human = GameRoomPong::PeerEngine.new(side: 0, authority: true, rng: ReferenceRandom.new(0.25, 0.75))
 human.ball.merge!('x' => 17.12345, 'y' => 5.0, 'dy' => -1, 'speed' => 0.2)
 human.strike(0)
 message = human.take_transition
-near(message['ball']['x'], 17.123, 'wire X precision')
+near(message['ball']['x'], 17.12345, 'wire X precision')
 near(human.ball['x'], 17.12345, 'wire quantization leaked into local flight')
 packet = GameRoomRealtime::Protocol.encode(match: 'm' * 24, epoch: 'e' * 16, sequence: 2**31 - 1,
   kind: 'state', body: {'r' => 999999, 'local' => 1, 'turn' => 2**31 - 1, 'goal' => nil,

@@ -147,7 +147,7 @@
     {
       "id": "personal",
       "title": {
-        "es": "Orientación y sonidos"
+        "es": "Ajustes de sonido y grabación"
       },
       "paragraphs": [
         {
@@ -155,6 +155,9 @@
         },
         {
           "es": "También puedes elegir entre el paquete de sonidos habitual y el de Audiodisc. Cambian, entre otros, los tres sonidos de vuelo, la preparación y la parada. El tutorial de audio usa el paquete que hayas elegido, así que permite familiarizarse con sus sonidos."
+        },
+        {
+          "es": "La grabación está desactivada de forma predeterminada. Marca «Grabar repeticiones» para grabar el partido a partir de ese momento. Si quieres conservar la repetición, pulsa Ctrl+Shift+S antes de desactivar la grabación o de salir de la mesa."
         }
       ]
     },
@@ -209,7 +212,7 @@
           "es": "Ctrl+W: apremiar al rival que tiene la pelota."
         },
         {
-          "es": "Ctrl+P: abrir los ajustes de escucha."
+          "es": "Ctrl+P: abrir los ajustes de sonido y grabación."
         }
       ]
     }

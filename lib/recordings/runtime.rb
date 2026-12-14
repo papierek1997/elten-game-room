@@ -90,6 +90,10 @@ module GameRoomRecordings
     end
 
     def save_audio_history(client)
+      if client.respond_to?(:recording_enabled?) && !client.recording_enabled?
+        alert(_("Replay recording is off. Press Ctrl+P to enable it."))
+        return false
+      end
       capture=client&.recording
       current,library=@current_audio_recording
       return false if capture && (!capture.equal?(current) || !library.current?)

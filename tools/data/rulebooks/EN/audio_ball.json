@@ -147,7 +147,7 @@
     {
       "id": "personal",
       "title": {
-        "en": "Listening preferences"
+        "en": "Listening and recording preferences"
       },
       "paragraphs": [
         {
@@ -155,6 +155,9 @@
         },
         {
           "en": "You can also choose the default sounds or the Audiodisc sound pack. This changes the three ball sounds, shot preparation and the sound of a block, among others. The audio tutorial uses your selected pack, so it is a good place to learn the new sounds."
+        },
+        {
+          "en": "Recording is off by default. Select “Record replays” to start recording from that point on. To keep the replay, press Ctrl+Shift+S before you stop recording or leave the table."
         }
       ]
     },
@@ -209,7 +212,7 @@
           "en": "Ctrl+W: hurry an opponent who is holding the ball."
         },
         {
-          "en": "Ctrl+P: open listening preferences."
+          "en": "Ctrl+P: open listening and recording preferences."
         }
       ]
     }

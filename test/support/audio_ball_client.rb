@@ -50,10 +50,11 @@ class AudioBallTestSurface
 end
 
 class AudioBallHarness
-  attr_reader :clients, :surfaces, :network, :audios, :replay, :players, :game, :repository, :session, :events, :forms
+  attr_reader :clients, :surfaces, :network, :audios, :replay, :players, :game, :repository, :session, :events, :forms, :programs
   attr_accessor :now
   def initialize(players: %w[Alice Bob], owner: 'Alice', viewers: nil, options: {}, server: 0, connected: true, started: true, audio_factory: nil,
-    session: nil, session_id: 300, table_id: 20, initial_events: nil)
+    preferences: {}, session: nil, session_id: 300, table_id: 20, initial_events: nil)
+    @preferences, @programs = preferences, {}
     @session_id, @table_id = session_id, table_id
     @owner, @players = owner, players
     @audio_factory = audio_factory
@@ -80,7 +81,10 @@ class AudioBallHarness
   def points_to_win; GameRoomGames::AudioBall::POINTS_TO_WIN; end
   def add_client(name, connected: true)
     @audios[name] = @audio_factory ? @audio_factory.call(clock: -> { @now }) : AudioBallTestAudio.new
-    client = @game.build_client(Program.new, clock: -> { @now }, audio: @audios[name],
+    program = @programs[name] = Program.new
+    program.instance_variable_set(:@audio_ball_preferences, GameRoomAudioBall::Preferences.normalize(@preferences[name]))
+    program.define_singleton_method(:audio_ball_preferences) { @audio_ball_preferences }
+    client = @game.build_client(program, clock: -> { @now }, audio: @audios[name],
       channel_factory: ->(**args) { AudioBallTestChannel.new(@network, **args) })
     client.bind_screen(session_id: @session_id, table_id: @table_id, owner: @owner, viewer: name, members: -> { @viewers })
     @network[name.downcase].connected = connected

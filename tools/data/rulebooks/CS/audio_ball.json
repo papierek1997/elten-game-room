@@ -147,7 +147,7 @@
     {
       "id": "personal",
       "title": {
-        "cs": "Nastavení poslechu"
+        "cs": "Nastavení poslechu a nahrávání"
       },
       "paragraphs": [
         {
@@ -155,6 +155,9 @@
         },
         {
           "cs": "Ve stejném okně lze zvolit běžné zvuky nebo sadu z Audiodiscu. Liší se mimo jiné zvuky tří druhů letu, přípravy a zachycení. Zvukový průvodce používá zvolenou sadu, takže si v něm můžeš nové zvuky poslechnout."
+        },
+        {
+          "cs": "Nahrávání je ve výchozím nastavení vypnuté. Když zaškrtneš „Nahrávat zápasy“, začne se zápas od té chvíle nahrávat. Pokud si chceš záznam ponechat, stiskni Ctrl+Shift+S, než nahrávání vypneš nebo odejdeš od stolu."
         }
       ]
     },
@@ -209,7 +212,7 @@
           "cs": "Ctrl+W: vyzvat soupeře, který drží míč, k úderu."
         },
         {
-          "cs": "Ctrl+P: otevřít nastavení poslechu."
+          "cs": "Ctrl+P: otevřít nastavení poslechu a nahrávání."
         }
       ]
     }

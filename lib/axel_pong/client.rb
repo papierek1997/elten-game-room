@@ -246,12 +246,22 @@ module GameRoomPong
       close_recording
     end
 
+    def recording_enabled?
+      Preferences.read(@program)['record_replays'] == true
+    end
+
     def show_settings
       return if @settings_open
       opened_here = true
       @settings_open = true
       @mouse.suspend
-      @program.send(:show_pong_settings, tick: -> { progress_frame }, clock: @clock)
+      was_recording = recording_enabled?
+      updated = @program.send(:show_pong_settings, tick: -> { progress_frame }, clock: @clock)
+      if updated && was_recording != recording_enabled?
+        turn = @side.nil? && !host? ? @observer_turn.to_i : engine&.turn
+        change_recording(turn: turn, snapshot: rally_state.snapshot)
+      end
+      updated
     ensure
       if opened_here
         @mouse.suspend
@@ -382,7 +392,7 @@ module GameRoomPong
         break if now + 0.000001 < rally_state.physics_at
         frame_at = rally_state.physics_at
         rally_state.physics_at += Engine::STEP
-        yield frame_at
+        yield frame_at, rally_state.physics_at <= now + 0.000001
       end
     end
 

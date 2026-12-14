@@ -23,9 +23,120 @@ Dir.mktmpdir('pg-native-recordings-') do |directory|
   RecordingClientFixture.root=directory
   RecordingClientFixture.captures=[]
   chunks=-> { Dir.glob('**/chunk-*.jsonl', base: directory) }
+  # One table, independent local choices. Starting in the middle must not
+  # replay the previous serve from the rolling list of recent effects.
+  match = PongHarness.new(preferences: {'Bob'=>{'record_replays'=>true}})
+  begin
+    alice, bob, watcher = match.clients.values_at('Alice', 'Bob', 'Watcher')
+    raw = alice.instance_variable_get(:@audio)
+    raise 'A disabled recorder still wraps the renderer' unless raw.is_a?(PongTestAudio)
+    match.advance(120)
+    match.press(match.players.fetch(alice.engine.server))
+    match.advance(8)
+    raise 'The trial did not serve' unless alice.engine.turn.positive?
+    raise 'A recorder was started without opt-in' if alice.recording || watcher.recording
+    peer = bob.recording
+    raise 'Recording was shared between accounts' unless peer && RecordingClientFixture.captures == [peer]
+    enable = true
+    match.programs['Alice'].define_singleton_method(:show_pong_settings) do |**|
+      @pong_preferences = @pong_preferences.merge('record_replays'=>enable)
+    end
+    alice.show_settings
+    match.advance(5)
+    capture = alice.recording
+    alice.show_settings
+    raise 'Reopening unchanged settings replaced the capture' unless capture && alice.recording.equal?(capture)
+    lease = capture.snapshot
+    enable = false
+    alice.show_settings
+    match.advance(5)
+    raise 'Stopping left the tap or recorder active' unless !alice.recording && alice.instance_variable_get(:@audio).equal?(raw)
+    raise 'Stopping interrupted another player' unless peer.equal?(bob.recording)
+    doc = lease.document
+    raise 'A mid-match start was reported as complete' if doc.dig('metadata','complete_start')
+    frames = doc['timeline'].filter_map { |e| e.dig('data','snapshot') }
+    raise 'Missing partial flight or old sound included' if frames.empty? || frames.any? { |s| s['fx'].any? { |fx| fx[1]=='serve' } }
+    raise 'Recording modified the live event history' unless alice.engine.events.any? { |e| e[1]=='serve' }
+    enable = true
+    alice.show_settings
+    match.advance(6)
+    raise 'Resuming reused a closed recorder' unless alice.recording && !alice.recording.equal?(capture)
+    raise 'Unexpected capture count' unless RecordingClientFixture.captures.size == 3
+  ensure
+    lease&.close
+    match.close
+  end
+
+  # Enabling before the first serve, even as a spectator, retains the
+  # opening. This differs from enabling after the serve at the same score.
+  before = PongHarness.new
+  begin
+    before.advance(120)
+    %w[Alice Watcher].each do |name|
+      before.programs[name].define_singleton_method(:show_pong_settings) do |**|
+        @pong_preferences = @pong_preferences.merge('record_replays'=>true)
+      end
+      before.clients[name].show_settings
+    end
+    before.advance(8)
+    %w[Alice Watcher].each do |name|
+      doc = before.clients[name].recording.snapshot.document
+      raise "Missing pre-serve start for #{name}" unless doc['metadata']['complete_start']
+    end
+  ensure
+    before.close
+  end
+
+  ball = AudioBallHarness.new(preferences: {'Bob'=>{'record_replays'=>true}})
+  begin
+    alice, bob, watcher = ball.clients.values_at('Alice', 'Bob', 'Watcher')
+    raw = ball.audios['Alice']
+    raise 'Audio Ball attached a recorder by default' unless alice.instance_variable_get(:@audio).equal?(raw)
+    enabled = true
+    %w[Alice Watcher].each do |name|
+      ball.programs[name].define_singleton_method(:show_audio_ball_settings) do |**|
+        @audio_ball_preferences = @audio_ball_preferences.merge('record_replays'=>enabled)
+      end
+    end
+    watcher.show_settings
+    confirmed = lambda do
+      view = watcher.recording.snapshot
+      begin; view.header.fetch('metadata').fetch('complete_start'); ensure; view.close; end
+    end
+    raise 'Unconfirmed spectator opening' if confirmed.call
+    ball.advance(30)
+    raise 'Missing confirmed opening' unless confirmed.call
+    ball.press('Alice','prepare','up')
+    ball.advance(5)
+    peer = bob.recording
+    raise 'Failed to start unrecorded flight' unless peer && !alice.recording && alice.engine.turn.positive?
+    alice.show_settings
+    ball.advance(5)
+    active = alice.recording
+    alice.show_settings
+    raise 'Unchanged Audio Ball settings restarted recording' unless active && active.equal?(alice.recording)
+    flight = active.snapshot
+    enabled = false
+    alice.show_settings
+    ball.advance(3)
+    raise 'Recording remained attached' unless !alice.recording && alice.instance_variable_get(:@audio).equal?(raw)
+    raise 'Another account stopped recording' unless peer.equal?(bob.recording)
+    doc = flight.document
+    raise 'Partial flight labelled complete' if doc.dig('metadata','complete_start')
+    raise 'Missing flight' unless doc['timeline'].any? { |event| event.dig('data','snapshot','turn').to_i.positive? }
+    enabled = true
+    alice.show_settings
+    ball.advance(2)
+    raise 'Reused closed capture' unless alice.recording && !alice.recording.equal?(active)
+  ensure
+    flight&.close
+    ball.close
+  end
+
   [false,true].each do |doubles|
     players=doubles ? %w[Alice Bob Carol Dave] : %w[Alice Bob]
-    pong=PongHarness.new(players:players,options:{'team_size'=>doubles ? 2 : 0})
+    pong=PongHarness.new(players:players,options:{'team_size'=>doubles ? 2 : 0},
+      preferences:Hash.new({'record_replays'=>true}))
     pong.press('Alice')
     pong.advance(500)
     pong.clients.each do |name,client|
@@ -45,7 +156,8 @@ Dir.mktmpdir('pg-native-recordings-') do |directory|
     end
     raise 'Pong chunks survived client close and export' unless chunks.call.empty?
 
-    ball=AudioBallHarness.new(players:players,options:{'team_size'=>doubles ? 2 : 0})
+    ball=AudioBallHarness.new(players:players,options:{'team_size'=>doubles ? 2 : 0},
+      preferences:Hash.new({'record_replays'=>true}))
     ball.advance_for(1)
     ball.press('Alice','up')
     ball.advance_for(8)
@@ -61,7 +173,7 @@ Dir.mktmpdir('pg-native-recordings-') do |directory|
   # score is 0:0. Hold their first receive frame until after the real serve.
   players=%w[Alice Bob]; opening=players+['AtOpen']; viewers=opening+['Late']
   [PongHarness,AudioBallHarness].each do |type|
-    match=type.new(players:players,viewers:viewers)
+    match=type.new(players:players,viewers:viewers,preferences:Hash.new({'record_replays'=>true}))
     begin
       flag=->(who) do
         lease=match.clients.fetch(who).recording.snapshot
