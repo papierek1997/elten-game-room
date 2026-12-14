@@ -66,11 +66,44 @@ rolls which change neither shield nor visibility do not occupy that ordered
 lane. Goals, scores and other games do not take the fast path. See
 `test/realtime/express_return_test.rb`.
 
-The rolling voice starts from the beginning on serve. A confirmed return
-still plays the contact cue and sets the new pan/gain immediately, but does
-not mute or seek an already rolling Opus stream. This removes a synchronous
-audio operation from every return without changing physics or announcing a
-contact before it exists. See `test/games/axel_pong/contact_audio_test.rb`.
+For a flight between players on different clients, both engines use the
+same baseline, X and full-precision speeds. Rounding a speed can move one
+client across the lateral acceleration threshold. A local human/bot exchange
+keeps its actual starting depth. Only the defender decides the outcome.
+Project a diagonal on both axes to the far line, including the fractional
+last step. Do not invent a wall bounce in the defender's contact zone
+or continue moving beyond the far end. Playing clients sound wall
+contacts from their own simulation, not as reliable actions ahead of returns.
+Observers still use the host's snapshots. After a point, an accepted serve
+from the host supersedes the guest's estimate of the remaining countdown.
+Regression: `test/games/axel_pong/remote_flight_test.rb`.
+
+Do not stretch a predicted flight to hide late packets. Use the same speed
+up to the far baseline, with only the final step clamped to the remaining
+distance. Measure any time at the line separately from delivery. Apply the
+first authenticated return immediately, keep the full incoming flight
+and never manufacture a bounce. Regression:
+`test/games/axel_pong/remote_jitter_test.rb`.
+
+Predecode only the rolling ball loop during audio setup. Rewind it once at
+each accepted serve, return or shield hit without silencing a running voice
+for a mixer buffer. Reapply the pan and level; a later snapshot must not
+replay the same contact. Use the same listener-relative square-root pan
+rounded toward zero to whole percentages for rolling and contact sounds.
+Use the actual position immediately, without interpolating across a return.
+A callback with multiple overdue steps still processes paddle input, but only
+its current step may advance a newly received shot. See
+`test/games/axel_pong/contact_client_test.rb`,
+`test/games/axel_pong/contact_audio_test.rb` and
+`test/games/axel_pong/return_pan_test.rb`.
+
+Axel Pong and Audio Ball each have an independent, local Ctrl+P setting
+for replay recording. Both are off by default.
+Keep the audio tap detached while disabled, including for observers.
+Ctrl+Shift+S exports a recording; it must not start one. On opt-in during
+a match, omit effects predating the switch. On opt-out release the active
+capture without invalidating exports already in progress. Neither setting
+affects playback of saved files.
 
 Current session capacity is not a bound on historical account names. Invitation
 retry/order metadata follows the current Power Games roster. Sequence watermarks

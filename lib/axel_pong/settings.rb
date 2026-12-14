@@ -20,12 +20,14 @@ module GameRoomPong
       end
       @doubles = ListBox.new([_('By team position'),_('Keep your own sounds the same')],
         header:_('Player sounds in doubles'),index:values['doubles_sounds']=='personal' ? 1 : 0,quiet:true)
-      @fields = [@automatic] + @volumes.values + [@doubles]
+      @record_replays = CheckBox.new(_('Record replays'), checked: values['record_replays'])
+      @fields = [@automatic] + @volumes.values + [@doubles, @record_replays]
     end
 
     def values
       Preferences.normalize(@volumes.to_h { |key, field| [key, field.index.to_i] }.merge(
-        'auto_return' => @automatic.checked,'doubles_sounds'=>@doubles.index==1 ? 'personal' : 'seats'))
+        'auto_return' => @automatic.checked, 'record_replays' => @record_replays.checked,
+        'doubles_sounds' => @doubles.index == 1 ? 'personal' : 'seats'))
     end
   end
 

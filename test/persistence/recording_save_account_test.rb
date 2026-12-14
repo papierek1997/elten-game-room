@@ -16,6 +16,12 @@ game = GameRoomGames::AxelPong.new
     program.define_singleton_method(:cache_path) { |part| File.join(dir, 'cache', part) }
     alerts = []
     program.define_singleton_method(:alert) { |message| alerts << message }
+    disabled = Object.new
+    def disabled.recording_enabled?; false; end
+    def disabled.recording; raise 'Save created a disabled recording'; end
+    raise 'Saved a disabled recording' if program.save_audio_history(disabled)
+    raise 'Missing Ctrl+P guidance' unless alerts == ['Replay recording is off. Press Ctrl+P to enable it.']
+    alerts.clear
     program.define_singleton_method(:run_network_task) do |*_, **_, &job|
       account = 'Bob' if change == :before_worker
       account = 'ALICE' if change == :case_only

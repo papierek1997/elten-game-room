@@ -1,3 +1,4 @@
+# frozen_string_literal: true
 require_relative 'audio_extras'
 require_relative 'preferences'
 require_relative '../realtime/score_announcements'
@@ -173,7 +174,10 @@ module GameRoomPong
     end
 
     def load_sound(asset, key)
-      sound = @program.create_sound_from_asset(asset, loop: asset == 'pong_ball' || LOOP_ASSETS.include?(asset))
+      # The ball rewinds at every contact. Predecode its short loop once:
+      # seeking a live compressed stream can empty a native output buffer.
+      ball = asset == 'pong_ball'
+      sound = @program.create_sound_from_asset(asset, sample: ball, loop: ball || LOOP_ASSETS.include?(asset))
       return unless sound
       @program.manage(sound) if @program.respond_to?(:manage)
       @sounds[key] = sound
@@ -285,19 +289,17 @@ module GameRoomPong
         return
       end
       result = play_sound(name, pan: pan, level: volume, pitch: pitch)
-      mix_ball_contact(x, y, snapshot, viewer, opening: kind == 'serve') if %w[serve hit shield_hit].include?(kind)
+      restart_ball(x, y, snapshot, viewer) if %w[serve hit shield_hit].include?(kind)
       result
     end
 
-    def mix_ball_contact(x, y, snapshot, viewer, opening:)
+    def restart_ball(x, y, snapshot, viewer)
       sound = @sounds['pong_ball']
       return unless sound
-      # Start a new flight on serve. In a rally, preserve the rolling voice:
-      # muting and seeking the Opus decoder after the impact can interrupt it.
-      if opening
-        sound.volume = 0
-        sound.position = 0
-      end
+      # Rewind the same voice on every contact. A live flight is already
+      # mixed; writing zero before seeking can silence a whole mixer buffer.
+      sound.volume = 0 unless @levels.key?('pong_ball') && sound.playing?
+      sound.position = 0
       pan, volume = spatial(snapshot['p'][viewer], x, y, court_side(snapshot, viewer))
       level = snapshot['invisible'] || snapshot['b']['dy'] == 0 ? 0 : volume
       loop_sound('pong_ball', pan: pan, level: level)

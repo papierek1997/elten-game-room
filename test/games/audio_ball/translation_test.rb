@@ -88,8 +88,10 @@ game = GameRoomGames::AudioBall.new
       raise "Stale #{language} Audio Ball rules" unless book.include?(pair.fetch(language == :pl ? 'pl' : 'en'))
     end
   end
-  expected = language == :pl ? 'Ustawienia odsłuchu' : 'Listening preferences'
+  expected = language == :pl ? 'Ustawienia odsłuchu i nagrywania' : 'Listening and recording preferences'
   raise "Missing #{language} personal-settings rules" unless book.include?(expected)
+  expected = language == :pl ? ['Nagrywaj powtórki', 'domyślnie wyłączone'] : ['Record replays', 'off by default']
+  raise "Missing #{language} recording instructions" unless (expected + %w[Ctrl+P Ctrl+Shift+S]).all? { |s| book.include?(s) }
   {
     'Audio Ball settings' => 'Ustawienia Audio Ball',
     'Your listening side (only for you)' => 'Twoja strona odsłuchu (tylko dla Ciebie)',
@@ -97,6 +99,7 @@ game = GameRoomGames::AudioBall.new
     'Left' => 'Z lewej',
     'Sound pack (only for you)' => 'Pakiet dźwięków (tylko dla Ciebie)',
     'Sounds from Audiodisc' => 'Dźwięki z audiodisca',
+    'Record replays' => 'Nagrywaj powtórki',
     'Default' => 'Domyślny',
     'Ball stopped after a successful defence' => 'Zatrzymanie piłki po skutecznej obronie'
   }.each do |source, translation|

@@ -29,9 +29,9 @@ def p_(_context, source); "Флажок #{source}"; end
 
 defaults = GameRoomPong::Preferences::DEFAULTS
 assert(GameRoomPong::Preferences.normalize(nil) == defaults, 'missing preference defaults')
-assert(GameRoomPong::Preferences.normalize('auto_return'=>'true', 'own_volume'=>-2,
+assert(GameRoomPong::Preferences.normalize('auto_return'=>'true', 'record_replays'=>'false', 'own_volume'=>-2,
   'opponent_volume'=>230, 'announcer_volume'=>'20') ==
-  {'auto_return'=>false, 'own_volume'=>0, 'opponent_volume'=>200, 'announcer_volume'=>100,'doubles_sounds'=>'seats'}, 'malformed preferences')
+  {'auto_return'=>false, 'record_replays'=>false, 'own_volume'=>0, 'opponent_volume'=>200, 'announcer_volume'=>100,'doubles_sounds'=>'seats'}, 'malformed preferences')
 state = {'unrelated'=>'keep', 'pong'=>defaults.dup, 'table_watch_games'=>['uno']}
 reads, writes, network = 0, 0, 0
 settings_class = Class.new(EltenGameRoom) # An isolated cold snapshot, also shared by the second instance below.
@@ -59,7 +59,13 @@ begin
       ['Your paddle volume', 'Opponent paddle volume', 'Announcer volume']
     driver = lambda do |form|
       check, *rest = form.fields
-      assert(form.fields.length == 7, 'unexpected local panel fields')
+      record = rest[4]
+      assert(record.label == (language == :pl ? 'Nagrywaj powtórki' : 'Record replays'), 'recorder label')
+      assert(record.checked == (language != :pl), 'recording default or persisted value')
+      native_checkbox.new(record.label, checked: record.checked).focus
+      assert($spoken_messages.last.include?(record.label), 'missing recorder checkbox speech')
+      record.checked = true
+      assert(form.fields.length == 8, 'unexpected local panel fields')
       native_checkbox.new(check.label, checked: check.checked).focus
       assert($spoken_messages.last.encoding == Encoding::UTF_8 && $spoken_messages.last.valid_encoding?, 'native checkbox mixed encoding')
       assert(rest.first(3).map(&:header) == expected_labels, 'panel language mismatch')
@@ -73,7 +79,7 @@ begin
       form.accept_button.trigger(:press)
     end
     app.send(:show_pong_settings)
-    wanted = {'auto_return'=>true, 'own_volume'=>75, 'opponent_volume'=>150, 'announcer_volume'=>40,'doubles_sounds'=>'personal'}
+    wanted = {'auto_return'=>true, 'record_replays'=>true, 'own_volume'=>75, 'opponent_volume'=>150, 'announcer_volume'=>40,'doubles_sounds'=>'personal'}
     assert(app.send(:pong_preferences) == wanted && state['pong'] == wanted, 'quick panel not persisted')
     assert(state['unrelated'] == 'keep' && state['table_watch_games'] == ['uno'] && network.zero?, 'local panel altered unrelated data')
     driver = lambda do |form|
@@ -86,6 +92,7 @@ begin
     before = Marshal.dump(state)
     driver = lambda do |form|
       form.fields[0].checked = false; form.fields[1].index = 0
+      form.fields[5].checked = false
       form.cancel_button.trigger(:press)
     end
     app.send(:show_pong_settings)

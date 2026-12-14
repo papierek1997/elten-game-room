@@ -989,6 +989,31 @@ module GameRoomChangelog
         "Revised the README and the rules of 24 games. Added missing information and clarified the controls and scoring.",
         "Made many other improvements to stability, keyboard navigation, announcements and accessibility."
       ].freeze
+    ).freeze,
+    Entry.new(
+      version: "2.0.6.22",
+      build: 285,
+      changes: [
+        "Replay recording is now off by default in Axel Pong and Audio Ball. On some hardware, recording may have caused occasional stutters, especially when returning the ball. If you haven’t noticed any lag, you can turn recording back on by pressing Ctrl+P and selecting “Record replays”."
+      ].freeze
+    ).freeze,
+    Entry.new(
+      version: "2.0.6.23",
+      build: 286,
+      changes: [
+        "In Axel Pong, we fixed a timing issue that could make the ball seem to stop at your opponent’s paddle before coming back. For the best results, everyone at the table should update.",
+        "Both players now track the same path more accurately on diagonal shots. As the ball changes direction, its sound moves more smoothly from side to side.",
+        "Fixed a bug that could make you hear a wall bounce that never happened. Wall bounces no longer delay paddle hits.",
+        "Fixed brief gaps in the sound of the ball in flight that could occur when a player hit it.",
+        "After a point, the host’s next serve could sound late to the other player. The new rally now starts in sync."
+      ].freeze
+    ).freeze,
+    Entry.new(
+      version: "2.0.6.24",
+      build: 287,
+      changes: [
+        "In Axel Pong, we restored the way you hear the ball move after a return."
+      ].freeze
     ).freeze
   ].freeze
 

@@ -448,10 +448,13 @@ Ctrl+Home i Ctrl+End w edytowanym polu zachowują zwykłą nawigację po tekści
 
 ### Historie i powtórki
 
-Ctrl+Shift+S dodaje zapis do biblioteki bez zamykania stołu. W grach turowych
-jest to historia tekstowa, a w Axel Pongu i Audio Ballu — powtórka dźwiękowa
-od chwili, w której zacząłeś śledzić partię, do momentu zapisu.
-Samo rozegranie meczu nie zachowuje powtórki: trzeba użyć tego polecenia.
+Ctrl+Shift+S zapisuje w bibliotece historię tekstową gry turowej lub powtórkę
+dźwiękową meczu w Axel Pongu albo Audio Ballu. Nie musisz zamykać stołu.
+
+W Axel Pongu i Audio Ballu nagrywanie jest domyślnie wyłączone. Naciśnij Ctrl+P,
+zaznacz „Nagrywaj powtórki” i zapisz ustawienia. Każda gra zapamiętuje ten
+wybór osobno. Ctrl+Shift+S zachowuje tylko fragment od początku nagrywania
+do chwili zapisu.
 
 Wybierz „Zapisane gry” → „Historie i powtórki”. Zaznacz pozycję i naciśnij Enter.
 Historia otworzy się jako tekst, a powtórka w odtwarzaczu.

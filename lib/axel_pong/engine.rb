@@ -1,4 +1,5 @@
 # encoding: UTF-8
+# frozen_string_literal: true
 require_relative 'keyboard'
 require_relative 'rotation'
 
@@ -365,12 +366,19 @@ module GameRoomPong
       cue('shield_hit', side)
     end
 
+    def flight_target
+      @rotation.doubles? ? @rotation.hitter(@turn) : (@ball['dy'].positive? ? 1 : 0)
+    end
+
+    def contact_due?(target, distance)
+      @bots.include?(target) ? distance <= 0 : distance < 1
+    end
+
     def advance_ball
       return if @ball['dy'].zero?
-      target = @rotation.doubles? ? @rotation.hitter(@turn) : (@ball['dy'].positive? ? 1 : 0)
+      target = flight_target
       distance = distance_to(target)
-      boundary = @bots.include?(target) ? distance <= 0 : distance < 1
-      if boundary && controls_side?(target)
+      if contact_due?(target, distance) && controls_side?(target)
         if @bots.include?(target)
           @controllers[target]&.contact(self)
           return advance_motion if !incoming?(target)
@@ -392,19 +400,28 @@ module GameRoomPong
 
     def advance_motion
       return if @ball['dy'].zero?
-      target = @rotation.doubles? ? @rotation.hitter(@turn) : (@ball['dy'].positive? ? 1 : 0)
-      old = [@ball['x'], distance_to(target)]
-      # A remote outgoing ball waits at the far baseline for a return event,
-      # but its lateral movement continues, as in the active original code.
-      if controls_side?(target) || distance_to(target) > 0
-        @ball['y'] += @ball['speed'] * @ball['dy']
-      end
+      target = flight_target
+      distance = distance_to(target)
+      # A remote defender decides the contact. Once the predicted flight
+      # ends there is no further sideways motion or wall collision to play.
+      remote = !controls_side?(target)
+      return if remote && distance <= 0
+      old = [@ball['x'], distance]
+      travel = remote ? [distance, @ball['speed']].min : @ball['speed']
+      @ball['y'] += travel * @ball['dy']
       ratio = @ball['speed'] / @base_speed
       scale = ratio > [1.4, 0.115 / @base_speed].max ? [ratio, 2.8].min : 1.0
       lateral = @ball['lateral'] * scale
       lateral = [lateral, scale > 1 ? MAX_LATERAL * 2.8 : MAX_LATERAL].min
+      # Stopping just X at the edge of the contact zone freezes the pan
+      # while a diagonal is still in flight. Clip both axes at the same time.
+      lateral *= travel / @ball['speed'] if travel < @ball['speed']
       @ball['x'] += lateral * @ball['dx']
-      if (@ball['x'] < MIN_X && @ball['dx'] == -1) || (@ball['x'] > MAX_X && @ball['dx'] == 1)
+      if remote && contact_due?(target, distance)
+        # The defender may already have returned the ball. A projection in
+        # this last strip cannot authorize a further bounce or wall sound.
+        @ball['x'] = @ball['x'].clamp(MIN_X, MAX_X)
+      elsif (@ball['x'] < MIN_X && @ball['dx'] == -1) || (@ball['x'] > MAX_X && @ball['dx'] == 1)
         @ball['dx'] *= -1
         @ball['lateral'] = [@ball['lateral'] * WALL[@level - 1], MAX_LATERAL].min
         cue('wall', nil)

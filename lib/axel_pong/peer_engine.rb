@@ -1,9 +1,10 @@
+# frozen_string_literal: true
 require_relative 'engine'
 
 module GameRoomPong
   # Each human owns their paddle/returns/misses; only the owner controls bots.
-  # A remote return starts incoming flight at the far baseline. Locally owned
-  # human/bot exchanges keep the original uninterrupted full-precision flight.
+  # Across a peer boundary both simulations start at the same baseline.
+  # Locally owned human/bot exchanges keep the uninterrupted flight.
   class PeerEngine < Engine
     def initialize(side:, authority:, on_feedback: nil, **args)
       super(**args)
@@ -58,9 +59,7 @@ module GameRoomPong
         incoming?(side) && %w[hit shield_hit].include?(data['action'])
       @turn = data['turn']
       @ball.merge!(data['ball'])
-      @ball['x'] = @ball['x'].clamp(MIN_X, MAX_X)
-      @ball['y'] = @rotation.team(side).zero? ? 0.0 : DEPTH
-      @ball['dy'] = @rotation.team(side).zero? ? 1 : -1
+      begin_peer_flight(side)
       @previous_inbound = Array.new(@paddles.length)
       @invisible = false unless data['action'] == 'shield_hit'
       if data['action'] == 'serve'
@@ -77,10 +76,6 @@ module GameRoomPong
       return false unless data['turn'] == @turn + 1 && !@goal && incoming?(data['side'])
       Engine.instance_method(:miss).bind(self).call(data['side'])
       true
-    end
-
-    def wall_sound(x, y)
-      append_cue('wall', nil, x, y)
     end
 
     def remote_paddle(side, x, edges: nil)
@@ -130,11 +125,18 @@ module GameRoomPong
       transition('shield_hit', side)
     end
 
+    def begin_peer_flight(side)
+      @ball['x'] = @ball['x'].clamp(MIN_X, MAX_X)
+      @ball['y'] = @rotation.team(side).zero? ? 0.0 : DEPTH
+      @ball['dy'] = @rotation.team(side).zero? ? 1 : -1
+    end
+
     def transition(action, side)
-      # Original BD/BS/BQ/BX messages encode thousandths, truncating rather
-      # than rounding. Local physics keeps its full precision.
-      transmitted = @ball.transform_values { |v| v.is_a?(Float) ? (v * 1000).to_i / 1000.0 : v }
-      @transition = {'action' => action, 'side' => side, 'turn' => @turn, 'ball' => transmitted}
+      # An early strike must not shorten the outgoing prediction while
+      # apply_return gives the defender a full court. Send the exact floats:
+      # rounding the speed can select a different lateral acceleration band.
+      begin_peer_flight(side) unless action == 'goal' || controls_side?(flight_target)
+      @transition = {'action' => action, 'side' => side, 'turn' => @turn, 'ball' => @ball.dup}
       notify_feedback unless action == 'goal'
     end
 
@@ -145,7 +147,8 @@ module GameRoomPong
     end
 
     def cue(kind, side)
-      return if kind == 'wall' && !@authority
+      # Both players hear the collision on their own physics frame. Spectators
+      # hear the owner's snapshot. Neither needs a reliable action for a wall.
       super
       notify_feedback if %w[step edge wall].include?(kind)
     end

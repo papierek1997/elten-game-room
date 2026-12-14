@@ -430,10 +430,13 @@ Ctrl+Home a Ctrl+End v editovatelném poli zachovávají obvyklý pohyb po textu
 
 ### Historie a záznamy
 
-Ctrl+Shift+S přidá záznam do knihovny bez zavření stolu. U tahových her
-jde o textovou historii, u her Axel Pong a Audio Ball o zvukový záznam
-od chvíle, kdy jste partii začali sledovat, do okamžiku uložení.
-Samotné odehrání zápasu záznam neuchová; musíte použít tento příkaz.
+Stisknutím Ctrl+Shift+S uložíte do knihovny textovou historii tahové hry
+nebo zvukový záznam zápasu v Axel Pongu či Audio Ballu. Stůl zůstane otevřený.
+
+V Axel Pongu i Audio Ballu je nahrávání ve výchozím nastavení vypnuté.
+Stiskněte Ctrl+P, zaškrtněte „Nahrávat zápasy“ a nastavení uložte. Každá hra
+si vaši volbu pamatuje zvlášť. Ctrl+Shift+S uloží jen část zápasu od začátku
+nahrávání do stisknutí této zkratky.
 
 Vyberte „Uložené hry“ → „Historie a záznamy“. Zvolte položku a stiskněte Enter.
 Historie se otevře jako text, záznam v přehrávači.

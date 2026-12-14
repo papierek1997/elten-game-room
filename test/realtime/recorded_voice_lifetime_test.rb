@@ -4,8 +4,8 @@ require_relative '../../lib/audio_ball/point_audio'
 [GameRoomPong::Audio, GameRoomAudioBall::PointAudio].each do |family|
   now, queries, pauses = 0.0, 0, 0
   program = PongAudioProgram.new
-  program.define_singleton_method(:create_sound_from_asset) do |name, loop:|
-    sound = super(name, loop: loop)
+  program.define_singleton_method(:create_sound_from_asset) do |name, loop:, sample: false|
+    sound = super(name, loop: loop, sample: sample)
     sound.define_singleton_method(:length) { 0.25 }
     sound.define_singleton_method(:play) { super(); @until = now + length unless loop }
     sound.define_singleton_method(:playing?) { queries += 1; super() && (!@until || now < @until) }

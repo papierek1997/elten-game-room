@@ -248,11 +248,22 @@ module GameRoomAudioBall
       })
     end
 
+    def recording_enabled?
+      Preferences.read(@program)['record_replays'] == true
+    end
+
     def show_settings
       return if @settings_open || @closed
       opened_here = true
       @settings_open = true
-      @program.send(:show_audio_ball_settings, tick: -> { progress_frame }, clock: @clock)
+      was_recording = recording_enabled?
+      updated = @program.send(:show_audio_ball_settings, tick: -> { progress_frame }, clock: @clock)
+      if updated && was_recording != recording_enabled?
+        # A spectator's local engine starts at turn zero even when joining mid-rally.
+        synced = @side || host? || presentation_state.observer_synced
+        change_recording(turn: rally_state.engine&.turn, snapshot: synced ? rally_state.snapshot : nil)
+      end
+      updated
     ensure
       if opened_here
         @settings_open = false

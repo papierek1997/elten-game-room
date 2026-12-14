@@ -61,7 +61,15 @@ end
     # Process the hitter first so all other clients receive on the next frame.
     h.advance(1, names: [receiver])
     names = h.clients.keys - [receiver]
-    h.advance(4, names: names)
+    # The other UI was late. Time before hearing the remote contact is not
+    # time spent defending the new shot. Movement must still catch up.
+    h.now += 0.032
+    h.advance(1, names: names)
+    (names - ['Watcher']).each do |name|
+      ball = h.clients[name].engine.ball
+      assert((20 - ball['y'] - ball['speed']).abs < 1e-8, "#{name}: old frames fast-forwarded the received return")
+    end
+    h.advance(3, names: names)
     names.each do |name|
       effects = traces[name].select { |row| row[0] == :effect && row[1] == 'hit' }
       assert(effects.length == 1, "#{players.length}/#{name}: missing/duplicate accepted return")
