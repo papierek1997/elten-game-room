@@ -1007,6 +1007,13 @@ module GameRoomChangelog
         "Fixed brief gaps in the sound of the ball in flight that could occur when a player hit it.",
         "After a point, the host’s next serve could sound late to the other player. The new rally now starts in sync."
       ].freeze
+    ).freeze,
+    Entry.new(
+      version: "2.0.6.24",
+      build: 287,
+      changes: [
+        "In Axel Pong, we restored the way you hear the ball move after a return."
+      ].freeze
     ).freeze
   ].freeze
 

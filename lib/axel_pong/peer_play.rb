@@ -29,7 +29,7 @@ module GameRoomPong
         end
       end
       receive_peer_packets(now)
-      receive_peer_events
+      new_flight = receive_peer_events
       check_peer_agreement(now) if host? && !session_paused?
       established = if host?
         @required.all? { |u| (p = connection_state.peers[u.downcase]) && p.body['r'] == @replay.state[:rally] }
@@ -63,9 +63,12 @@ module GameRoomPong
       if host? || @side != nil
         inputs = Array.new(@players.length) { {} }
         inputs[@side] = input if @side != nil
-        each_physics_frame(now) do |frame_at|
+        each_physics_frame(now) do |frame_at, catching_up|
           inputs[@side] = pointer_input(input, frame_at) if @side != nil && !session_paused?
-          if !rally_state.paused && !rally_state.engine.goal && frame_at >= rally_state.ready_at
+          # A delayed UI callback can cover several steps. All but the
+          # current one predate the newly accepted shot. Keep moving the
+          # paddle on those steps without fast-forwarding the new flight.
+          if !(new_flight && catching_up) && !rally_state.paused && !rally_state.engine.goal && frame_at >= rally_state.ready_at
             rally_state.engine.step(inputs, now_ms: (frame_at * 1000).to_i)
             if (event = rally_state.engine.take_transition)
               emit_peer_event(event)
@@ -194,6 +197,7 @@ module GameRoomPong
     end
 
     def receive_peer_events
+      new_flight = false
       queued = (rally_state.deferred_events || []) + @channel.take_events
       rally_state.deferred_events = []
       # Relay delivery is ordered per sender, not across four different
@@ -259,8 +263,12 @@ module GameRoomPong
           end
           prepare_return_sender
         end
-        note_play_activity if applied && %w[serve hit shield_hit].include?(data['action'])
+        if applied && %w[serve hit shield_hit].include?(data['action'])
+          new_flight = true
+          note_play_activity
+        end
       end
+      new_flight
     end
 
     def peer_event_sender?(sender, data)

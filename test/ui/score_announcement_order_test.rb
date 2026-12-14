@@ -86,6 +86,7 @@ assert_names(s_message(game, replay), %w[Alice Bob Dave Carol], "Monopoly sorts 
   game, replay = score_replay(GameRoomGames::Poker, "variant" => variant)
   replay.state[:stacks].replace({ "Alice" => 50, "Bob" => 10, "Carol" => 100, "Dave" => 0 })
   replay.state[:phase] = :betting
+  replay.state[:all_in]["Dave"] = true
   replay.state[:hands]["Dave"] = %w[AS KS]
   own = s_message(game, replay)
   assert(!own.match?(/Bob|Carol|Dave/) && own.include?("50"), "Poker S no longer own stack")

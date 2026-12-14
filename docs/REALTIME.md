@@ -70,35 +70,32 @@ For a flight between players on different clients, both engines use the
 same baseline, X and full-precision speeds. Rounding a speed can move one
 client across the lateral acceleration threshold. A local human/bot exchange
 keeps its actual starting depth. Only the defender decides the outcome.
-Do not predict another sideways step when the defender must already resolve
-contact, or continue moving beyond the far end. Playing clients sound wall
+Project a diagonal on both axes to the far line, including the fractional
+last step. Do not invent a wall bounce in the defender's contact zone
+or continue moving beyond the far end. Playing clients sound wall
 contacts from their own simulation, not as reliable actions ahead of returns.
 Observers still use the host's snapshots. After a point, an accepted serve
 from the host supersedes the guest's estimate of the remaining countdown.
 Regression: `test/games/axel_pong/remote_flight_test.rb`.
 
-The last part of the predicted approach to another human is one-sided:
-that player may already have decided the next action. Inside their final
-contact unit, ease **only the outgoing depth** towards the baseline for
-at most 12 extra simulation steps (192 ms). Keep a steady component: checking
-that Y still changes is not enough if the sound is essentially stationary.
-Compare gain over three steps as well as the actual mixer output on both
-clients, including two consecutive delayed hits. This is not a playout buffer.
-Apply the first authenticated reply immediately, keep the full incoming
-flight and never synthesize a return. A longer outage still stops at the
-line. Test both directions, including the return after a late message:
+Do not stretch a predicted flight to hide late packets. Use the same speed
+up to the far baseline, with only the final step clamped to the remaining
+distance. Measure any time at the line separately from delivery. Apply the
+first authenticated return immediately, keep the full incoming flight
+and never manufacture a bounce. Regression:
 `test/games/axel_pong/remote_jitter_test.rb`.
 
 Predecode only the rolling ball loop during audio setup. Rewind it once at
 each accepted serve, return or shield hit without silencing a running voice
 for a mixer buffer. Reapply the pan and level; a later snapshot must not
-replay the same contact. At a remote reversal fade only the **error** in
-predicted contact X over 48 ms. Never interpolate from an old position to a
-moving ball: that delays the actual return and can point to the wrong side
-of the paddle. Limit the residual error to half the current lateral distance.
-For the rolling sound only, use a linear pan within one unit of the listener;
-keep the existing curve outside that range. See `test/games/axel_pong/contact_audio_test.rb`
-and `test/games/axel_pong/return_pan_test.rb`.
+replay the same contact. Use the same listener-relative square-root pan
+rounded toward zero to whole percentages for rolling and contact sounds.
+Use the actual position immediately, without interpolating across a return.
+A callback with multiple overdue steps still processes paddle input, but only
+its current step may advance a newly received shot. See
+`test/games/axel_pong/contact_client_test.rb`,
+`test/games/axel_pong/contact_audio_test.rb` and
+`test/games/axel_pong/return_pan_test.rb`.
 
 Axel Pong and Audio Ball each have an independent, local Ctrl+P setting
 for replay recording. Both are off by default.

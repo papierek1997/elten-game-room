@@ -53,7 +53,8 @@ def near(actual, expected, message)
 end
 
 def rendered_pan(delta)
-  pan = (Math.sqrt([delta.abs / 25.0, 1.0].min) * (delta.negative? ? -100 : 100)).to_i / 100.0
+  pan = Math.sqrt([delta.abs / 25.0, 1.0].min) * (delta.negative? ? -1 : 1)
+  pan = (pan * 100).to_i / 100.0
   pan.negative? ? (1 + pan)**1.4 - 1 : 1 - (1 - pan)**1.4
 end
 

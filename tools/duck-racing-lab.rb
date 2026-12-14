@@ -132,7 +132,7 @@ unless defined?(GameRoomDuckRacingLab::VERSION)
         state
       end
 
-      def apply(state, data, seat:, moderator:, now_ms:, resources: {})
+      def apply(state, data, seat:, moderator:, now_ms:, **options)
         lab = GameRoomDuckRacingLab
         # Race moves are not a back door to auto-rolling a lab table, even if
         # a caller bypasses the list and submits an ordinary card/roll packet.
