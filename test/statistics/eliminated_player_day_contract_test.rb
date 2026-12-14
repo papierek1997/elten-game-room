@@ -108,8 +108,8 @@ module StatisticsPlayerDayContract
     [GameRoomGames::War.new, {players: %w[Alice Bob], phase: :awaiting_deal, eliminated: {'Bob' => true}}, true, 'War new deal'],
     [GameRoomGames::ScientificWar.new, {players: %w[Alice Bob], eliminated: {'Bob' => true}}, false, 'Scientific War eliminated'],
     [GameRoomGames::Domino.new, {units: {0 => ['Alice'], 1 => ['Bob']}, eliminated: {1 => true}}, false, 'Domino eliminated unit'],
-    [GameRoomGames::Poker.new, {players: %w[Alice Bob], stacks: {'Bob' => 0}, phase: :hand_complete}, false, 'Poker empty stack after hand'],
-    [GameRoomGames::Poker.new, {players: %w[Alice Bob], stacks: {'Bob' => 0}, hands: {'Bob' => [1]}, phase: :betting}, true, 'Poker all-in'],
+    [GameRoomGames::Poker.new, {players: %w[Alice Bob], stacks: {'Bob' => 0}, all_in: {'Bob' => true}, phase: :hand_complete}, false, 'Poker empty stack after hand'],
+    [GameRoomGames::Poker.new, {players: %w[Alice Bob], stacks: {'Bob' => 0}, all_in: {'Bob' => true}, hands: {'Bob' => []}, phase: :betting}, true, 'Poker all-in with hidden cards'],
     [GameRoomGames::Poker.new, {players: %w[Alice Bob], stacks: {'Bob' => 10}, folded: {'Bob' => true}, phase: :betting}, true, 'Poker folded only'],
     [GameRoomGames::TicTacToe.new, nil, true, 'Ordinary board game']
   ]

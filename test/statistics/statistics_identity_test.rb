@@ -13,14 +13,9 @@ def statistics_start_entry(harness)
 end
 
 statistics_case('fresh match and same-room rematch have independent, immutable identities') do
-  h = NativeRoomHarness.new(users: %w[Alice Bob])
-  push = h.view('Alice').method(:stack_push)
-  h.view('Alice').define_singleton_method(:stack_push) do |packet, message_id:|
-    if packet['kind'] == 'game_started'
-      packet = packet.merge('data' => packet['data'].merge('created_at' => 1))
-    end
-    push.call(packet, message_id: message_id)
-  end
+  # Put the two clocks apart without mutating the acknowledged start packet.
+  canonical_time = GameRoomClock.now.to_i - 60
+  h = NativeRoomHarness.new(users: %w[Alice Bob], clock: -> { canonical_time })
   first = h.start
   entry = statistics_start_entry(h)
   metadata = first['__statistics']
@@ -29,7 +24,8 @@ statistics_case('fresh match and same-room rematch have independent, immutable i
   assert(wire.keys.sort == %w[id mode], 'A fresh packet exposed more than its anonymous identity and mode')
   assert(/\A[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\z/.match?(metadata['id']), 'Match identity is not a random UUID')
   assert(metadata['mode'] == 'humans', 'Two human seats were misclassified')
-  assert(metadata['started_at'] == entry['created_at'] && metadata['started_at'] != 1, 'Start time came from the sender instead of the canonical record')
+  assert(entry['created_at'] == canonical_time && entry.dig('packet', 'data', 'created_at') != canonical_time, 'Fixture did not distinguish the native and sender clocks')
+  assert(metadata['started_at'] == canonical_time, 'Start time came from the sender instead of the canonical record')
   native_ids = [h.table['__id'].to_s, first['__id'].to_s, h.core.id, entry['message_id']]
   native_ids.concat(h.core.participants.values.map(&:id))
   assert(!native_ids.include?(metadata['id']), 'Statistics reused a room, game, message or participant identity')

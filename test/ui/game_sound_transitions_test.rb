@@ -118,6 +118,7 @@ assert(GameRoomSounds.result_cue(game, before, sound_replay(state), "Dave") == "
   after = sound_replay(copied(state))
   assert(GameRoomSounds.result_cue(game, before, after, "Alice") == "lose_party", "poker bust missing")
   state[:phase] = :betting
+  state[:all_in].clear # The next deal resets the previous hand's commitments.
   state[:hands]["Alice"] = []
   assert(game.eliminated_from_game?(sound_replay(state), "Alice"), "poker bust forgotten next hand")
 end
