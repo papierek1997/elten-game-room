@@ -33,7 +33,7 @@ class DoublesAudioProgram
     @pong_preferences = GameRoomPong::Preferences::DEFAULTS.dup
   end
 
-  def create_sound_from_asset(name, loop:)
+  def create_sound_from_asset(name, loop:, sample: false)
     sound = DoublesAudioSound.new(name, @played)
     @sounds[name] ||= sound
     @voices[name] << sound

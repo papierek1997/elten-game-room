@@ -874,7 +874,7 @@ msgstr "Okrążenia: %{laps}"
 msgid "%{left} divided by %{right}."
 msgstr "%{left} podzielone przez %{right}."
 
-#: lib/audio_ball/client.rb:697
+#: lib/audio_ball/client.rb:708
 msgid "%{left} is on the left; %{right} is on the right."
 msgstr "Po lewej %{left}, po prawej %{right}."
 
@@ -2980,11 +2980,11 @@ msgstr "%{player} odsyła do bazy pionki przeciwników: %{count}."
 msgid "%{player} sent pawn %{pawn} belonging to %{opponent} back to the base."
 msgstr "%{player} odsyła pionek %{pawn} gracza %{opponent} do bazy."
 
-#: lib/audio_ball/client.rb:710 lib/game_surfaces/realtime_information.rb:67
+#: lib/audio_ball/client.rb:721 lib/game_surfaces/realtime_information.rb:67
 msgid "%{player} serves to %{receiver}."
 msgstr "Serwuje %{player}, odbiera %{receiver}."
 
-#: lib/audio_ball/client.rb:710 lib/axel_pong/client.rb:544 lib/game_surfaces/realtime_information.rb:29 lib/game_surfaces/realtime_information.rb:67
+#: lib/audio_ball/client.rb:721 lib/axel_pong/client.rb:554 lib/game_surfaces/realtime_information.rb:29 lib/game_surfaces/realtime_information.rb:67
 msgid "%{player} serves."
 msgstr "Serwuje %{player}."
 
@@ -4010,7 +4010,7 @@ msgstr "%{sender} zaprasza cię do wznowienia meczu turniejowego (%{game})."
 msgid "%{sender}; %{name}; %{date}"
 msgstr "%{sender}; %{name}; %{date}"
 
-#: lib/axel_pong/client.rb:537 lib/game_surfaces/realtime_information.rb:26
+#: lib/axel_pong/client.rb:547 lib/game_surfaces/realtime_information.rb:26
 msgid "%{server} will serve against %{receiver}."
 msgstr "%{server} będzie serwować do %{receiver}."
 
@@ -4266,11 +4266,11 @@ msgstr "%{value}, zaznaczono."
 msgid "%{value}. Points gained: %{points}."
 msgstr "%{value}. Przyrost punktów: %{points}."
 
-#: lib/axel_pong/client.rb:522
+#: lib/axel_pong/client.rb:532
 msgid "%{variant}. %{difficulty}. %{points} points to win."
 msgstr "%{variant}. %{difficulty}. Do %{points} punktów."
 
-#: lib/axel_pong/client.rb:522
+#: lib/axel_pong/client.rb:532
 msgid "%{variant}. %{difficulty}. Unlimited match."
 msgstr "%{variant}. %{difficulty}. Mecz nieskończony."
 
@@ -7946,6 +7946,10 @@ msgstr "Po określonej liczbie minut"
 msgid "After a point, the game plays an announcement and reads the score: yours first, then your opponent's. When needed, speech synthesis replaces the recorded score announcement. Observers hear the scores in the order of players at the table."
 msgstr "Po zdobyciu punktu gra odtwarza zapowiedź i podaje wynik: najpierw Twój, potem przeciwnika. W razie potrzeby zamiast nagranego wyniku usłyszysz syntezator mowy. Obserwatorzy słyszą wyniki w kolejności graczy przy stole."
 
+#: lib/game_room_changelog.rb:1008
+msgid "After a point, the host’s next serve could sound late to the other player. The new rally now starts in sync."
+msgstr "Po zakończeniu wymiany przeciwnik mógł usłyszeć następny serw gospodarza z opóźnieniem. Poprawiliśmy synchronizację serwisu po punkcie."
+
 #: lib/game_room_changelog.rb:24
 msgid "After a second review, 284 well-supported Quiz Party questions were restored without bringing back ambiguous questions."
 msgstr "Po drugim przeglądzie przywrócono 284 dobrze potwierdzone pytania Quiz Party, bez przywracania pytań niejednoznacznych."
@@ -8992,7 +8996,7 @@ msgstr "Zatwierdź rozliczenie tury"
 msgid "Apă-Canal"
 msgstr "Wodociągi i kanalizacja"
 
-#: games/axel_pong.rb:52 lib/axel_pong/client.rb:524
+#: games/axel_pong.rb:52 lib/axel_pong/client.rb:534
 msgid "Arcade"
 msgstr "Arcade"
 
@@ -10804,6 +10808,10 @@ msgstr "Ruchy komputerów można opóźnić o 1 do 5 sekund. Opóźnienie nie mo
 msgid "Both fleets match their seals."
 msgstr "Obie floty i odpowiedzi są zgodne z zatwierdzonymi ustawieniami."
 
+#: lib/game_room_changelog.rb:1005
+msgid "Both players now track the same path more accurately on diagonal shots. As the ball changes direction, its sound moves more smoothly from side to side."
+msgstr "Przy mocnych skosach łatwiej teraz śledzić lot piłki słuchem. Gdy piłka zmienia kierunek, jej dźwięk płynniej przechodzi z jednej strony na drugą."
+
 #: games/go.rb:61
 msgid "Both players passed. Review the score."
 msgstr "Obaj gracze spasowali. Sprawdź proponowany wynik."
@@ -10864,11 +10872,11 @@ msgstr "Pisanie brajlem"
 msgid "Braille. "
 msgstr "Brajl. "
 
-#: lib/audio_ball/client.rb:738
+#: lib/audio_ball/client.rb:749
 msgid "Break between points."
 msgstr "Przerwa między punktami."
 
-#: lib/audio_ball/client.rb:738
+#: lib/audio_ball/client.rb:749
 msgid "Break between sets."
 msgstr "Przerwa między setami."
 
@@ -11387,7 +11395,7 @@ msgstr "Misje kampanii"
 msgid "Campaign progress could not be saved."
 msgstr "Nie udało się zapisać postępu kampanii."
 
-#: __app.rb:1461 __app.rb:2566 __app.rb:4042 games/krowa_support/client.rb:220 games/krowa_support/client.rb:396 games/krowa_support/leaderboards.rb:242 games/rummy_ui.rb:26 lib/audio_ball/settings.rb:24 lib/axel_pong/settings.rb:41 lib/darts/settings.rb:45 lib/game_option_editor.rb:73 lib/game_room_screens.rb:412 lib/game_room_ui.rb:89 lib/game_screen.rb:778 lib/game_screen.rb:827 lib/game_surfaces/billiards_surface.rb:406 lib/game_surfaces/word_board.rb:208 lib/krowa_word_proposals.rb:119 lib/mania_pisania/client.rb:379 lib/mania_pisania/client.rb:766 lib/mania_pisania/text_import_dialog.rb:18 lib/quiz_contributions/views.rb:153 lib/quiz_contributions/views.rb:174 lib/sound_rts/building_menu.rb:74 lib/sound_rts/client.rb:155 lib/table_voice_screen.rb:202 lib/tournaments/draft_details_editor.rb:123 lib/tournaments/draft_details_editor.rb:35 lib/tournaments/draft_editor.rb:42 lib/tournaments/local_fixed_team_execution_details.rb:40 lib/tournaments/local_fixed_team_execution_details.rb:68 lib/tournaments/local_test_dialogs.rb:182 lib/tournaments/local_test_dialogs.rb:213 lib/tournaments/match_entry_screen.rb:386 lib/tournaments/public_preview.rb:104 lib/tournaments/publication_editor.rb:82 lib/tournaments/server_forfeit_screen.rb:183 lib/tournaments/server_forfeit_screen.rb:207 lib/tournaments/server_forfeit_screen.rb:217 lib/tournaments/server_forfeit_screen.rb:30 lib/tournaments/server_forfeit_screen.rb:62 lib/tournaments/server_forfeit_screen.rb:86 lib/tournaments/tournament_dates_editor.rb:75 lib/tournaments/tournament_setup_editor.rb:32
+#: __app.rb:1461 __app.rb:2566 __app.rb:4042 games/krowa_support/client.rb:220 games/krowa_support/client.rb:396 games/krowa_support/leaderboards.rb:242 games/rummy_ui.rb:26 lib/audio_ball/settings.rb:25 lib/axel_pong/settings.rb:43 lib/darts/settings.rb:45 lib/game_option_editor.rb:73 lib/game_room_screens.rb:412 lib/game_room_ui.rb:89 lib/game_screen.rb:778 lib/game_screen.rb:827 lib/game_surfaces/billiards_surface.rb:406 lib/game_surfaces/word_board.rb:208 lib/krowa_word_proposals.rb:119 lib/mania_pisania/client.rb:379 lib/mania_pisania/client.rb:766 lib/mania_pisania/text_import_dialog.rb:18 lib/quiz_contributions/views.rb:153 lib/quiz_contributions/views.rb:174 lib/sound_rts/building_menu.rb:74 lib/sound_rts/client.rb:155 lib/table_voice_screen.rb:202 lib/tournaments/draft_details_editor.rb:123 lib/tournaments/draft_details_editor.rb:35 lib/tournaments/draft_editor.rb:42 lib/tournaments/local_fixed_team_execution_details.rb:40 lib/tournaments/local_fixed_team_execution_details.rb:68 lib/tournaments/local_test_dialogs.rb:182 lib/tournaments/local_test_dialogs.rb:213 lib/tournaments/match_entry_screen.rb:386 lib/tournaments/public_preview.rb:104 lib/tournaments/publication_editor.rb:82 lib/tournaments/server_forfeit_screen.rb:183 lib/tournaments/server_forfeit_screen.rb:207 lib/tournaments/server_forfeit_screen.rb:217 lib/tournaments/server_forfeit_screen.rb:30 lib/tournaments/server_forfeit_screen.rb:62 lib/tournaments/server_forfeit_screen.rb:86 lib/tournaments/tournament_dates_editor.rb:75 lib/tournaments/tournament_setup_editor.rb:32
 msgid "Cancel"
 msgstr "Anuluj"
 
@@ -13358,7 +13366,7 @@ msgstr "Doprecyzowano opcje zmiany gracza w obserwatora i odwrotnie: menu wyraź
 msgid "Clarified three questions in the Polish general-knowledge set following player reports."
 msgstr "Doprecyzowano trzy pytania w polskim zestawie wiedzy ogólnej na podstawie zgłoszeń graczy."
 
-#: games/audio_ball.rb:94 games/axel_pong.rb:52 lib/axel_pong/client.rb:524
+#: games/audio_ball.rb:94 games/axel_pong.rb:52 lib/axel_pong/client.rb:534
 msgid "Classic"
 msgstr "Classic"
 
@@ -14338,11 +14346,11 @@ msgstr "Przeprawa przez ocean"
 msgid "Crossroads"
 msgstr "Rozdroża"
 
-#: lib/axel_pong/client.rb:321
+#: lib/axel_pong/client.rb:331
 msgid "Crowd off."
 msgstr "Publiczność wyłączona."
 
-#: lib/axel_pong/client.rb:321
+#: lib/axel_pong/client.rb:331
 msgid "Crowd on."
 msgstr "Publiczność włączona."
 
@@ -19089,6 +19097,10 @@ msgstr "Naprawiono błąd opóźnienia bota, który mógł przerywać między in
 msgid "Fixed a bug in Monopoly that could prevent a property auction from starting after a player paid to leave jail."
 msgstr "W Monopoly naprawiono błąd, przez który po opłaceniu wyjścia z więzienia mogła nie rozpocząć się licytacja nieruchomości."
 
+#: lib/game_room_changelog.rb:1006
+msgid "Fixed a bug that could make you hear a wall bounce that never happened. Wall bounces no longer delay paddle hits."
+msgstr "Usunęliśmy błąd, przez który czasem było słychać odbicie od ściany, choć piłka do niej nie dotarła. Odbicia od ścian nie opóźniają już odbić rakietką."
+
 #: lib/game_room_changelog.rb:652
 msgid "Fixed a chat issue where pressing Enter together with another character could leave an already sent message in the input field."
 msgstr "Poprawiono błąd czatu: naciśnięcie Entera razem z innym znakiem mogło pozostawić w polu wpisywania już wysłaną wiadomość."
@@ -19124,6 +19136,10 @@ msgstr "Naprawiono błąd przy otwieraniu Wieży słów w Krowie, zanim przygoto
 #: lib/game_room_changelog.rb:246
 msgid "Fixed an unintended serve in Axel Pong after using chat. Keys used outside the game field no longer trigger a serve."
 msgstr "Poprawiono samoczynny serw w Axel Pongu po korzystaniu z czatu. Klawisze użyte poza polem gry nie wywołują już serwu."
+
+#: lib/game_room_changelog.rb:1007
+msgid "Fixed brief gaps in the sound of the ball in flight that could occur when a player hit it."
+msgstr "Usunęliśmy krótkie przerwy w dźwięku lotu piłki, które czasem pojawiały się w chwili odbicia."
 
 #: lib/game_room_changelog.rb:973
 msgid "Fixed buzzer behavior in UNO. In No Mercy, the game now distinguishes regular sixes from Draw Six cards."
@@ -20018,7 +20034,7 @@ msgstr "Gra zakończona."
 msgid "Game over. The word was not guessed."
 msgstr "Gra zakończona. Nie odgadnięto słowa."
 
-#: games/duck_racing_support/challenge_presentation.rb:177 games/duck_racing_support/challenge_presentation.rb:320 lib/audio_ball/client.rb:734 lib/axel_pong/client.rb:585 lib/participant_menu.rb:108 lib/participant_menu.rb:110 lib/table_activity_repository.rb:288
+#: games/duck_racing_support/challenge_presentation.rb:177 games/duck_racing_support/challenge_presentation.rb:320 lib/audio_ball/client.rb:745 lib/axel_pong/client.rb:595 lib/participant_menu.rb:108 lib/participant_menu.rb:110 lib/table_activity_repository.rb:288
 msgid "Game paused."
 msgstr "Gra zatrzymana."
 
@@ -20130,7 +20146,7 @@ msgstr "Gry pokazywane na ekranie głównym"
 msgid "Games started: %{count}"
 msgstr "Rozpoczęte partie: %{count}"
 
-#: lib/recordings/runtime.rb:111
+#: lib/recordings/runtime.rb:115
 msgid "Games to resume"
 msgstr "Gry do wznowienia"
 
@@ -20759,7 +20775,7 @@ msgctxt "categories"
 msgid "Historical figure"
 msgstr "Postać historyczna"
 
-#: lib/recordings/runtime.rb:111 lib/recordings/ui.rb:49
+#: lib/recordings/runtime.rb:115 lib/recordings/ui.rb:49
 msgid "Histories and replays"
 msgstr "Historie i powtórki"
 
@@ -21534,6 +21550,14 @@ msgstr "W Axel Pongu piłka powinna płynniej przemieszczać się między prawą
 #: lib/game_room_changelog.rb:980
 msgid "In Axel Pong, the paddle no longer moves unintentionally when you return from chat. Audio Ball now detects short key presses more reliably."
 msgstr "W Axel Pongu rakietka nie przesuwa się już samoczynnie po powrocie z czatu. W Audio Ballu poprawiono rozpoznawanie krótkich naciśnięć klawiszy."
+
+#: lib/game_room_changelog.rb:1004
+msgid "In Axel Pong, we fixed a timing issue that could make the ball seem to stop at your opponent’s paddle before coming back. For the best results, everyone at the table should update."
+msgstr "W Axel Pongu piłka czasem zdawała się zatrzymywać przy rakietce przeciwnika, zanim zaczęła wracać. Poprawiliśmy synchronizację jej lotu. Zalecamy, żeby wszyscy gracze przy stole zaktualizowali Power Games."
+
+#: lib/game_room_changelog.rb:1015
+msgid "In Axel Pong, we restored the way you hear the ball move after a return."
+msgstr "W Axel Pongu przywróciliśmy poprzedni sposób odtwarzania dźwięku lecącej piłki po odbiciu."
 
 #: games/generated/rulebooks/mancala.rb:22
 msgid "In Ayoayo, skip the stores and the pit you just emptied each time you sow. If the last stone lands in a pit that already had stones, pick up its entire contents and keep sowing. This can happen on either side. Sowing normally ends in an empty pit. If the stones would keep circulating forever, your turn ends after the 201st sowing."
@@ -24531,7 +24555,7 @@ msgstr "Mecz do decyzji organizatora"
 msgid "Match in progress"
 msgstr "Mecz w toku"
 
-#: lib/axel_pong/client.rb:591
+#: lib/axel_pong/client.rb:601
 msgid "Match in progress."
 msgstr "Mecz trwa."
 
@@ -24547,7 +24571,7 @@ msgstr "Nie potwierdzono wysłania zaproszeń do meczu dla: %{players}."
 msgid "Match options"
 msgstr "Opcje rozgrywki"
 
-#: lib/axel_pong/client.rb:508 lib/axel_pong/client.rb:589
+#: lib/axel_pong/client.rb:518 lib/axel_pong/client.rb:599
 msgid "Match paused. Waiting for synchronization."
 msgstr "Mecz wstrzymany. Oczekiwanie na synchronizację."
 
@@ -24577,7 +24601,7 @@ msgstr "Wynik meczu"
 msgid "Match result is uncertain. Check original local game before retrying."
 msgstr "Wynik meczu jest niepewny. Przed ponowieniem sprawdź pierwotną partię lokalną."
 
-#: lib/axel_pong/client.rb:510
+#: lib/axel_pong/client.rb:520
 msgid "Match resumed."
 msgstr "Mecz wznowiony."
 
@@ -27988,7 +28012,7 @@ msgstr "Stała ochrona"
 msgid "Perspective: %{name}"
 msgstr "Perspektywa: %{name}"
 
-#: lib/axel_pong/client.rb:317 lib/recordings/controls.rb:33 lib/recordings/controls.rb:72
+#: lib/axel_pong/client.rb:327 lib/recordings/controls.rb:33 lib/recordings/controls.rb:72
 msgid "Perspective: %{player}."
 msgstr "Perspektywa: %{player}."
 
@@ -30592,6 +30616,10 @@ msgstr "Odbiór powiadomień o nowych stołach nie czeka już na zapis na dysku,
 msgid "Receiving the private solution"
 msgstr "Odbieranie prywatnego rozwiązania"
 
+#: lib/audio_ball/settings.rb:24 lib/axel_pong/settings.rb:23
+msgid "Record replays"
+msgstr "Nagrywaj powtórki"
+
 #: lib/game_surfaces/roll_and_score.rb:166
 msgid "Record the score"
 msgstr "Zapisz wynik"
@@ -31195,6 +31223,14 @@ msgstr "Nazwy graczy i perspektywy w powtórkach uwzględniają zastępstwa podc
 #: lib/recordings/ui.rb:185 lib/sound_rts/recording_player.rb:93
 msgid "Replay player"
 msgstr "Odtwarzacz powtórek"
+
+#: lib/game_room_changelog.rb:997
+msgid "Replay recording is now off by default in Axel Pong and Audio Ball. On some hardware, recording may have caused occasional stutters, especially when returning the ball. If you haven’t noticed any lag, you can turn recording back on by pressing Ctrl+P and selecting “Record replays”."
+msgstr "W Axel Pongu i Audio Ballu nagrywanie powtórek jest teraz domyślnie wyłączone. Na niektórych komputerach mogło ono powodować sporadyczne przycięcia gry, zwłaszcza przy obronie piłki. Jeśli gra działała u Ciebie płynnie, możesz ponownie włączyć nagrywanie. Naciśnij Ctrl+P i zaznacz „Nagrywaj powtórki”."
+
+#: lib/recordings/runtime.rb:94
+msgid "Replay recording is off. Press Ctrl+P to enable it."
+msgstr "Nagrywanie powtórek jest wyłączone. Naciśnij Ctrl+P, żeby je włączyć."
 
 #: lib/quiz_contributions/controller.rb:48
 msgid "Report: %{question}"
@@ -32521,7 +32557,7 @@ msgstr "Kanapka"
 msgid "Sarajevo Railway Station"
 msgstr "Dworzec w Sarajewie"
 
-#: games/krowa_support/client.rb:220 lib/audio_ball/settings.rb:24 lib/axel_pong/settings.rb:41 lib/darts/settings.rb:45 lib/game_room_screens.rb:411 lib/mania_pisania/client.rb:379 lib/quiz_contributions/controller.rb:192 lib/quiz_contributions/views.rb:173
+#: games/krowa_support/client.rb:220 lib/audio_ball/settings.rb:25 lib/axel_pong/settings.rb:43 lib/darts/settings.rb:45 lib/game_room_screens.rb:411 lib/mania_pisania/client.rb:379 lib/quiz_contributions/controller.rb:192 lib/quiz_contributions/views.rb:173
 msgid "Save"
 msgstr "Zapisz"
 
@@ -32626,7 +32662,7 @@ msgstr "Zapisz zmiany turnieju"
 msgid "Saved drafts"
 msgstr "Zapisane szkice"
 
-#: __app.rb:1589 __app.rb:319 lib/recordings/runtime.rb:111
+#: __app.rb:1589 __app.rb:319 lib/recordings/runtime.rb:115
 msgid "Saved games"
 msgstr "Zapisane gry"
 
@@ -32694,7 +32730,7 @@ msgstr "Zapisywanie ustawień powiadomień"
 msgid "Saving question for a report"
 msgstr "Zapisywanie pytania do zgłoszenia"
 
-#: lib/recordings/runtime.rb:101
+#: lib/recordings/runtime.rb:105
 msgid "Saving replay"
 msgstr "Zapisywanie powtórki"
 
@@ -34298,15 +34334,15 @@ msgstr "Rozstrzygające starcie"
 msgid "Showdown: %{summary}."
 msgstr "Odkrycie kart: %{summary}."
 
-#: lib/axel_pong/client.rb:305
+#: lib/axel_pong/client.rb:315
 msgid "Side-wall cues: noise."
 msgstr "Brzmienie band: szum."
 
-#: lib/axel_pong/client.rb:305
+#: lib/axel_pong/client.rb:315
 msgid "Side-wall cues: off."
 msgstr "Brzmienie band: wyłączone."
 
-#: lib/axel_pong/client.rb:306
+#: lib/axel_pong/client.rb:316
 msgid "Side-wall cues: tones."
 msgstr "Brzmienie band: tony."
 
@@ -37575,7 +37611,7 @@ msgstr ""
 msgid "The history has been added to Histories and replays."
 msgstr "Historia została dodana do historii i powtórek."
 
-#: lib/recordings/runtime.rb:135
+#: lib/recordings/runtime.rb:139
 msgid "The history or replay could not be opened or saved. The existing files have not been removed."
 msgstr "Nie udało się otworzyć lub zapisać historii albo powtórki. Istniejące pliki nie zostały usunięte."
 
@@ -38405,7 +38441,7 @@ msgstr "Nagranie zostało wyeksportowane."
 msgid "The recording has been sent."
 msgstr "Nagranie zostało wysłane."
 
-#: lib/recordings/runtime.rb:97
+#: lib/recordings/runtime.rb:101
 msgid "The recording is not available yet."
 msgstr "Nagranie nie jest jeszcze dostępne."
 
@@ -38421,7 +38457,7 @@ msgstr "Nagranie zostało wysłane, ale nie udało się usunąć wysłanej wiado
 msgid "The registration source contains unresolved conflicts. The last valid view is retained."
 msgstr "Źródło zapisów zawiera nierozstrzygnięte konflikty. Zachowano ostatni poprawny widok."
 
-#: lib/recordings/runtime.rb:102
+#: lib/recordings/runtime.rb:106
 msgid "The replay has been added to Histories and replays."
 msgstr "Powtórka została dodana do historii i powtórek."
 
@@ -42874,7 +42910,7 @@ msgstr "Czekamy, aż gracze zakończą zaznaczanie."
 msgid "Waiting for players to reveal their cards."
 msgstr "Oczekiwanie na odkrycie kart przez graczy."
 
-#: lib/audio_ball/client.rb:740
+#: lib/audio_ball/client.rb:751
 msgid "Waiting for players."
 msgstr "Oczekiwanie na graczy."
 
@@ -42950,7 +42986,7 @@ msgstr "Oczekiwanie na następną rundę"
 msgid "Waiting for the next round."
 msgstr "Przerwa przed kolejną rundą."
 
-#: lib/axel_pong/client.rb:587
+#: lib/axel_pong/client.rb:597
 msgid "Waiting for the next serve."
 msgstr "Oczekiwanie na kolejny serwis."
 
@@ -42982,7 +43018,7 @@ msgstr "Oczekiwanie na odpowiedzi graczy."
 msgid "Waiting for the players to finish answering."
 msgstr "Oczekiwanie, aż gracze zakończą odpowiadanie."
 
-#: lib/audio_ball/client.rb:735
+#: lib/audio_ball/client.rb:746
 msgid "Waiting for the point to be saved."
 msgstr "Oczekiwanie na zapis punktu."
 
@@ -43077,7 +43113,7 @@ msgstr "Wojownicy wszechświata"
 msgid "Watch a word being built"
 msgstr "Obserwuj układanie słowa"
 
-#: lib/axel_pong/client.rb:552
+#: lib/axel_pong/client.rb:562
 msgid "Watching %{player}. %{server} serves."
 msgstr "Obserwujesz %{player}. Serwuje %{server}."
 
@@ -44247,7 +44283,7 @@ msgstr "Możesz wymieniać płytki tylko wtedy, gdy w woreczku zostało ich co n
 msgid "You can follow Elten's settings, have characters read aloud, have words read aloud, hear both characters and words, or turn echo off entirely."
 msgstr ""
 
-#: lib/axel_pong/client.rb:325
+#: lib/axel_pong/client.rb:335
 msgid "You can hurry your opponent only while waiting for their serve."
 msgstr "Możesz ponaglić przeciwnika tylko wtedy, gdy czekasz na jego serwis."
 

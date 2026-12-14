@@ -21,7 +21,7 @@ class EventFeedbackProgram < PongAudioProgram
     @trace, @frame = [], 0
   end
 
-  def create_sound_from_asset(name, loop:)
+  def create_sound_from_asset(name, loop:, sample: false)
     @loops[name] = loop
     @sounds[name] = EventFeedbackSound.new(name, self)
   end

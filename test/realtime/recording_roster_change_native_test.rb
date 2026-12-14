@@ -23,6 +23,7 @@ class RecordingRosterNativeDriver
 end
 
 class RecordingRosterProgram < RecordingTest::Program
+  def pong_preferences; GameRoomPong::Preferences::DEFAULTS.merge('record_replays'=>true); end
   attr_reader :captures
   def initialize(root); super; @captures=[]; end
   def recording_library; @library ||= GameRoomRecordings::Library.new(self,account:'Alice',current_account:-> { 'Alice' }); end

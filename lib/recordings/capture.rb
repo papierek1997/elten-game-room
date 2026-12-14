@@ -62,6 +62,10 @@ module GameRoomRecordings
       program.manage(self) if program.respond_to?(:manage)
     end
 
+    # The first snapshots after opting in can still carry the previous eight
+    # effects. Filter only our copy until those events leave the rolling window.
+    attr_writer :skip_effects_through
+
     def frame(snapshot,paused:,force:false)
       return unless snapshot && !@closed && !@error
       now=@clock.call
@@ -69,6 +73,13 @@ module GameRoomRecordings
       important=force || effects!=@last_effect || paused!=@last_paused
       return if !important && now-@last_frame_at<FRAME_INTERVAL
       @last_frame_at,@last_effect,@last_paused=now,effects,paused
+      if @skip_effects_through && (fx = snapshot['fx'])
+        if fx.first && fx.first[0] <= @skip_effects_through
+          snapshot = snapshot.merge('fx' => fx.drop_while { |event| event[0] <= @skip_effects_through })
+        else
+          @skip_effects_through = nil
+        end
+      end
       data=@context.call.merge('snapshot'=>snapshot,'paused'=>paused,'generation'=>@generation)
       add('frame',data)
     end
@@ -100,7 +111,10 @@ module GameRoomRecordings
       end
       kwargs=kwargs.transform_keys(&:to_s)
       kwargs['goal_at']=[kwargs['goal_at']-@started,0.0].max if kwargs['goal_at'].is_a?(Numeric)
-      @generation+=1 if method=='reset'
+      if method == 'reset'
+        @generation += 1
+        @skip_effects_through = nil
+      end
       if method=='point' && kwargs['finished']==true
         @meta['complete_end']=true
         @finished_at=@clock.call
@@ -305,6 +319,8 @@ module GameRoomRecordings
   # Only the presentation calls are observed. Physics, keys, network packets,
   # result publication and the original renderer remain in their current owner.
   class AudioTap
+    attr_reader :audio
+
     def initialize(audio,client)
       @audio,@client=audio,client
     end
@@ -360,14 +376,31 @@ module GameRoomRecordings
       capture&.close
     end
 
+    def recording_enabled?; true; end
+
     def attach_recording
-      return if @single_point || !@program.respond_to?(:create_game_recording) || !@game.recording_audio_kind
+      return if @closed || @single_point || !@program.respond_to?(:create_game_recording) || !@game.recording_audio_kind
+      return unless recording_enabled?
       @audio=AudioTap.new(@audio,self) unless @audio.is_a?(AudioTap)
+    end
+
+    def change_recording(turn:, snapshot:)
+      return if @closed || @single_point
+      if recording_enabled?
+        @recording_unavailable = false
+        @recording_opening = snapshot && recording_start_at(turn, snapshot['goal'])
+        attach_recording
+        last_effect = snapshot&.dig('fx')&.last&.first
+        recording&.skip_effects_through = last_effect if last_effect
+      elsif @audio.is_a?(AudioTap)
+        @audio = @audio.audio
+        close_recording
+      end
     end
 
     def recording
       return @recording if @recording
-      return if @recording_unavailable
+      return if @recording_unavailable || !recording_enabled?
       return unless @replay && @players && @program.respond_to?(:create_game_recording) && !@single_point
       @recording=@program.create_game_recording(@game,players:@players,options:@replay.state[:options],
         viewer:@viewer,complete_start:recording_opening == :complete,clock:@clock,context:method(:recording_context))
@@ -382,9 +415,14 @@ module GameRoomRecordings
     # they saw the opening. A later rally or reconnect cannot promote it.
     def recording_observer_sync(turn, goal)
       return unless @audio.is_a?(AudioTap) && recording_opening == :awaiting_owner
-      @recording_opening = @replay.state[:rally].zero? && turn.zero? && goal.nil? ? :complete : :partial
+      @recording_opening = recording_start_at(turn, goal)
       @recording&.confirm_opening if @recording_opening == :complete
     end
+
+    def recording_start_at(turn, goal)
+      @replay.state[:rally].zero? && turn == 0 && goal.nil? ? :complete : :partial
+    end
+    private :recording_start_at
 
     def recording_opening
       @recording_opening ||= if @replay.state[:rally].to_i != 0

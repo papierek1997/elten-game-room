@@ -95,9 +95,10 @@ module GameRoomGames
               "V \u00FAderech se st\u0159\u00EDd\u00E1te. Po tv\u00E9m \u00FAderu br\u00E1n\u00ED jeden soupe\u0159, potom tv\u016Fj partner, druh\u00FD soupe\u0159 a znovu ty. Kdy\u017E jsi na \u0159ad\u011B, zachy\u0165 m\u00ED\u010D, p\u0159iprav ho \u0161ipkou vpravo nebo A a vyber \u00FAder.",
               "Kdy\u017E m\u00ED\u010D let\u00ED k tv\u00E9mu partnerovi, nema\u010Dkej kl\u00E1vesy obrany. Za takov\u00FD stisk z\u00EDskaj\u00ED soupe\u0159i bod.",
               "Prvn\u00ED pod\u00E1vaj\u00EDc\u00ED se losuje ze v\u0161ech \u010Dty\u0159 hr\u00E1\u010D\u016F. Po dvou bodech p\u0159ejde pod\u00E1n\u00ED na dal\u0161\u00EDho v po\u0159ad\u00ED \u00FAder\u016F. Nov\u00FD set za\u010Dne hr\u00E1\u010D n\u00E1sleduj\u00EDc\u00ED po tom, kdo zahajoval p\u0159edchoz\u00ED. Zvuky m\u00ED\u010De i nastaven\u00ED poslechu z\u016Fst\u00E1vaj\u00ED stejn\u00E9 jako ve dvou."),
-            rule_section(:personal, "Nastaven\u00ED poslechu",
+            rule_section(:personal, "Nastaven\u00ED poslechu a nahr\u00E1v\u00E1n\u00ED",
               "Osobn\u00ED nastaven\u00ED Audio Ballu otev\u0159e\u0161 pomoc\u00ED Ctrl+P. Pokud zvol\u00ED\u0161 levou stranu poslechu, soupe\u0159\u016Fv m\u00ED\u010D bude p\u0159il\u00E9tat zprava doleva a tvoje \u00FAdery polet\u00ED opa\u010Dn\u00FDm sm\u011Brem.",
-              "Ve stejn\u00E9m okn\u011B lze zvolit b\u011B\u017En\u00E9 zvuky nebo sadu z Audiodiscu. Li\u0161\u00ED se mimo jin\u00E9 zvuky t\u0159\u00ED druh\u016F letu, p\u0159\u00EDpravy a zachycen\u00ED. Zvukov\u00FD pr\u016Fvodce pou\u017E\u00EDv\u00E1 zvolenou sadu, tak\u017Ee si v n\u011Bm m\u016F\u017Ee\u0161 nov\u00E9 zvuky poslechnout."),
+              "Ve stejn\u00E9m okn\u011B lze zvolit b\u011B\u017En\u00E9 zvuky nebo sadu z Audiodiscu. Li\u0161\u00ED se mimo jin\u00E9 zvuky t\u0159\u00ED druh\u016F letu, p\u0159\u00EDpravy a zachycen\u00ED. Zvukov\u00FD pr\u016Fvodce pou\u017E\u00EDv\u00E1 zvolenou sadu, tak\u017Ee si v n\u011Bm m\u016F\u017Ee\u0161 nov\u00E9 zvuky poslechnout.",
+              "Nahr\u00E1v\u00E1n\u00ED je ve v\u00FDchoz\u00EDm nastaven\u00ED vypnut\u00E9. Kdy\u017E za\u0161krtne\u0161 \u201ENahr\u00E1vat z\u00E1pasy\u201C, za\u010Dne se z\u00E1pas od t\u00E9 chv\u00EDle nahr\u00E1vat. Pokud si chce\u0161 z\u00E1znam ponechat, stiskni Ctrl+Shift+S, ne\u017E nahr\u00E1v\u00E1n\u00ED vypne\u0161 nebo odejde\u0161 od stolu."),
             rule_section(:credits, "Autor",
               "Audio Ball vytvo\u0159il budyn1211, v ELTENu zn\u00E1m\u00FD jako balteam."),
             rule_section(:controls, "Kl\u00E1vesov\u00E9 zkratky",
@@ -112,7 +113,7 @@ module GameRoomGames
               "Shift+S: p\u0159e\u010D\u00EDst body a vyhran\u00E9 sety.",
               "T: ozn\u00E1mit pod\u00E1vaj\u00EDc\u00EDho a stav p\u0159ipojen\u00ED.",
               "Ctrl+W: vyzvat soupe\u0159e, kter\u00FD dr\u017E\u00ED m\u00ED\u010D, k \u00FAderu.",
-              "Ctrl+P: otev\u0159\u00EDt nastaven\u00ED poslechu.")
+              "Ctrl+P: otev\u0159\u00EDt nastaven\u00ED poslechu a nahr\u00E1v\u00E1n\u00ED.")
           ]
         when "en"
           [
@@ -152,9 +153,10 @@ module GameRoomGames
               "Partners take turns returning the ball. After your shot, one opponent defends, followed by your partner, the other opponent and you again. On your turn, stop the ball, prepare it with Right arrow or A, then choose a shot.",
               "Do not press a defence key while the ball is flying to your partner. Doing so gives the other team a point.",
               "The first server is drawn from all four players. Service moves to the next player in the return order every two points. Each new set starts with the player after the one who opened the previous set. Ball sounds and listening preferences work as in singles."),
-            rule_section(:personal, "Listening preferences",
+            rule_section(:personal, "Listening and recording preferences",
               "Open Audio Ball settings with Ctrl+P. You can put your end on the left instead of the right: incoming balls will travel from right to left, and your shots will go the other way.",
-              "You can also choose the default sounds or the Audiodisc sound pack. This changes the three ball sounds, shot preparation and the sound of a block, among others. The audio tutorial uses your selected pack, so it is a good place to learn the new sounds."),
+              "You can also choose the default sounds or the Audiodisc sound pack. This changes the three ball sounds, shot preparation and the sound of a block, among others. The audio tutorial uses your selected pack, so it is a good place to learn the new sounds.",
+              "Recording is off by default. Select \u201CRecord replays\u201D to start recording from that point on. To keep the replay, press Ctrl+Shift+S before you stop recording or leave the table."),
             rule_section(:credits, "Credits",
               "Audio Ball was created by budyn1211, known on ELTEN as balteam."),
             rule_section(:controls, "Keyboard shortcuts",
@@ -169,7 +171,7 @@ module GameRoomGames
               "Shift+S: read points and sets won.",
               "T: read the server and connection status.",
               "Ctrl+W: hurry an opponent who is holding the ball.",
-              "Ctrl+P: open listening preferences.")
+              "Ctrl+P: open listening and recording preferences.")
           ]
         when "es"
           [
@@ -209,9 +211,10 @@ module GameRoomGames
               "Los compa\u00F1eros se alternan al devolver la pelota. Despu\u00E9s de tu golpe defiende un rival; luego juegan tu compa\u00F1ero, el otro rival y t\u00FA de nuevo. En tu turno, det\u00E9n la pelota, prep\u00E1rala con flecha derecha o A y elige un golpe.",
               "No pulses una tecla de defensa mientras la pelota va hacia tu compa\u00F1ero. Si lo haces, el equipo rival gana un punto.",
               "Se sortea el primer sacador entre los cuatro jugadores. Cada dos puntos, el saque pasa al siguiente en el orden de los golpes. Cada set nuevo lo abre la persona que sigue a quien abri\u00F3 el anterior. Los sonidos de la pelota y los ajustes de escucha funcionan como en individuales."),
-            rule_section(:personal, "Orientaci\u00F3n y sonidos",
+            rule_section(:personal, "Ajustes de sonido y grabaci\u00F3n",
               "Abre tus ajustes de Audio Ball con Ctrl+P. Puedes cambiar tu lado de escucha: si eliges el izquierdo, recibir\u00E1s la pelota de derecha a izquierda y tus golpes viajar\u00E1n en sentido contrario.",
-              "Tambi\u00E9n puedes elegir entre el paquete de sonidos habitual y el de Audiodisc. Cambian, entre otros, los tres sonidos de vuelo, la preparaci\u00F3n y la parada. El tutorial de audio usa el paquete que hayas elegido, as\u00ED que permite familiarizarse con sus sonidos."),
+              "Tambi\u00E9n puedes elegir entre el paquete de sonidos habitual y el de Audiodisc. Cambian, entre otros, los tres sonidos de vuelo, la preparaci\u00F3n y la parada. El tutorial de audio usa el paquete que hayas elegido, as\u00ED que permite familiarizarse con sus sonidos.",
+              "La grabaci\u00F3n est\u00E1 desactivada de forma predeterminada. Marca \u00ABGrabar repeticiones\u00BB para grabar el partido a partir de ese momento. Si quieres conservar la repetici\u00F3n, pulsa Ctrl+Shift+S antes de desactivar la grabaci\u00F3n o de salir de la mesa."),
             rule_section(:credits, "Autor",
               "Audio Ball fue creado por budyn1211, conocido en ELTEN como balteam."),
             rule_section(:controls, "Teclas de referencia",
@@ -226,7 +229,7 @@ module GameRoomGames
               "Shift+S: consultar los puntos y los sets ganados.",
               "T: consultar qui\u00E9n saca y el estado de la conexi\u00F3n.",
               "Ctrl+W: apremiar al rival que tiene la pelota.",
-              "Ctrl+P: abrir los ajustes de escucha.")
+              "Ctrl+P: abrir los ajustes de sonido y grabaci\u00F3n.")
           ]
         when "pl"
           [
@@ -266,9 +269,10 @@ module GameRoomGames
               "Partnerzy odbijaj\u0105 na zmian\u0119. Po twoim uderzeniu broni jeden z przeciwnik\u00F3w, potem tw\u00F3j partner, nast\u0119pnie drugi przeciwnik i zn\u00F3w ty. W swojej kolejce zatrzymujesz pi\u0142k\u0119, przygotowujesz j\u0105 strza\u0142k\u0105 w prawo lub A i odsy\u0142asz wybranym klawiszem ataku.",
               "Gdy pi\u0142ka leci do twojego partnera, nie naciskaj klawiszy obrony. Za takie naci\u015Bni\u0119cie przeciwnicy dostaj\u0105 punkt.",
               "Pierwszy serwuj\u0105cy jest losowany spo\u015Br\u00F3d czterech os\u00F3b. Serwis przechodzi co dwa punkty na nast\u0119pn\u0105 osob\u0119 w kolejno\u015Bci odbijania. Nowy set zaczyna osoba nast\u0119pna po tej, kt\u00F3ra rozpoczyna\u0142a poprzedni. D\u017Awi\u0119ki pi\u0142ki i ustawienia ods\u0142uchu dzia\u0142aj\u0105 tak samo jak w singlu."),
-            rule_section(:personal, "Ustawienia ods\u0142uchu",
+            rule_section(:personal, "Ustawienia ods\u0142uchu i nagrywania",
               "Ctrl+P otwiera ustawienia Audio Balla. Mo\u017Cesz tam zmieni\u0107 stron\u0119 ods\u0142uchu: po wybraniu lewej pi\u0142ka przeciwnika b\u0119dzie nadlatywa\u0142a z prawej do lewej, a po twoim uderzeniu poleci w przeciwnym kierunku.",
-              "W tym samym oknie wybierzesz zwyk\u0142y pakiet d\u017Awi\u0119k\u00F3w albo d\u017Awi\u0119ki z Audiodisca. Zmieniaj\u0105 si\u0119 mi\u0119dzy innymi trzy rodzaje lotu, przygotowanie i zatrzymanie pi\u0142ki. Audiotutorial korzysta z wybranego pakietu, wi\u0119c mo\u017Cesz w nim pozna\u0107 nowe brzmienie."),
+              "W tym samym oknie wybierzesz zwyk\u0142y pakiet d\u017Awi\u0119k\u00F3w albo d\u017Awi\u0119ki z Audiodisca. Zmieniaj\u0105 si\u0119 mi\u0119dzy innymi trzy rodzaje lotu, przygotowanie i zatrzymanie pi\u0142ki. Audiotutorial korzysta z wybranego pakietu, wi\u0119c mo\u017Cesz w nim pozna\u0107 nowe brzmienie.",
+              "Nagrywanie powt\u00F3rek jest domy\u015Blnie wy\u0142\u0105czone. Zaznacz \u201ENagrywaj powt\u00F3rki\u201D, \u017Ceby nagrywa\u0107 mecz od tej chwili. Je\u015Bli chcesz zachowa\u0107 nagranie, naci\u015Bnij Ctrl+Shift+S, zanim wy\u0142\u0105czysz nagrywanie lub opu\u015Bcisz st\u00F3\u0142."),
             rule_section(:credits, "Autor",
               "Audio Ball przygotowa\u0142 budyn1211, znany w ELTEN-ie jako balteam."),
             rule_section(:controls, "Skr\u00F3ty klawiszowe",
@@ -283,7 +287,7 @@ module GameRoomGames
               "Shift+S: odczytaj punkty i wygrane sety.",
               "T: odczytaj serwuj\u0105cego i stan po\u0142\u0105czenia.",
               "Ctrl+W: ponaglij przeciwnika trzymaj\u0105cego pi\u0142k\u0119.",
-              "Ctrl+P: otw\u00F3rz ustawienia ods\u0142uchu.")
+              "Ctrl+P: otw\u00F3rz ustawienia ods\u0142uchu i nagrywania.")
           ]
         when "ru"
           [
@@ -323,9 +327,10 @@ module GameRoomGames
               "\u041F\u0430\u0440\u0442\u043D\u0451\u0440\u044B \u043E\u0442\u0431\u0438\u0432\u0430\u044E\u0442 \u043F\u043E \u043E\u0447\u0435\u0440\u0435\u0434\u0438. \u041F\u043E\u0441\u043B\u0435 \u0432\u0430\u0448\u0435\u0433\u043E \u0443\u0434\u0430\u0440\u0430 \u0437\u0430\u0449\u0438\u0449\u0430\u0435\u0442\u0441\u044F \u043E\u0434\u0438\u043D \u0441\u043E\u043F\u0435\u0440\u043D\u0438\u043A, \u0437\u0430\u0442\u0435\u043C \u0432\u0430\u0448 \u043F\u0430\u0440\u0442\u043D\u0451\u0440, \u0432\u0442\u043E\u0440\u043E\u0439 \u0441\u043E\u043F\u0435\u0440\u043D\u0438\u043A \u0438 \u0441\u043D\u043E\u0432\u0430 \u0432\u044B. \u0412 \u0441\u0432\u043E\u044E \u043E\u0447\u0435\u0440\u0435\u0434\u044C \u043F\u043E\u0439\u043C\u0430\u0439\u0442\u0435 \u043C\u044F\u0447, \u043F\u043E\u0434\u0433\u043E\u0442\u043E\u0432\u044C\u0442\u0435 \u0435\u0433\u043E \u0441\u0442\u0440\u0435\u043B\u043A\u043E\u0439 \u0432\u043F\u0440\u0430\u0432\u043E \u0438\u043B\u0438 A \u0438 \u0432\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u0443\u0434\u0430\u0440.",
               "\u041F\u043E\u043A\u0430 \u043C\u044F\u0447 \u043B\u0435\u0442\u0438\u0442 \u043A \u0432\u0430\u0448\u0435\u043C\u0443 \u043F\u0430\u0440\u0442\u043D\u0451\u0440\u0443, \u043D\u0435 \u043D\u0430\u0436\u0438\u043C\u0430\u0439\u0442\u0435 \u043A\u043B\u0430\u0432\u0438\u0448\u0438 \u0437\u0430\u0449\u0438\u0442\u044B. \u0417\u0430 \u0442\u0430\u043A\u043E\u0435 \u043D\u0430\u0436\u0430\u0442\u0438\u0435 \u0441\u043E\u043F\u0435\u0440\u043D\u0438\u043A\u0438 \u043F\u043E\u043B\u0443\u0447\u0430\u0442 \u043E\u0447\u043A\u043E.",
               "\u041F\u0435\u0440\u0432\u044B\u0439 \u043F\u043E\u0434\u0430\u044E\u0449\u0438\u0439 \u0432\u044B\u0431\u0438\u0440\u0430\u0435\u0442\u0441\u044F \u0441\u043B\u0443\u0447\u0430\u0439\u043D\u043E \u0438\u0437 \u0447\u0435\u0442\u044B\u0440\u0451\u0445 \u0438\u0433\u0440\u043E\u043A\u043E\u0432. \u041A\u0430\u0436\u0434\u044B\u0435 \u0434\u0432\u0430 \u043E\u0447\u043A\u0430 \u043F\u043E\u0434\u0430\u0447\u0430 \u043F\u0435\u0440\u0435\u0445\u043E\u0434\u0438\u0442 \u043A \u0441\u043B\u0435\u0434\u0443\u044E\u0449\u0435\u043C\u0443 \u0432 \u043F\u043E\u0440\u044F\u0434\u043A\u0435 \u0443\u0434\u0430\u0440\u043E\u0432. \u041D\u043E\u0432\u044B\u0439 \u0441\u0435\u0442 \u043D\u0430\u0447\u0438\u043D\u0430\u0435\u0442 \u0438\u0433\u0440\u043E\u043A, \u0441\u043B\u0435\u0434\u0443\u044E\u0449\u0438\u0439 \u0437\u0430 \u0442\u0435\u043C, \u043A\u0442\u043E \u043D\u0430\u0447\u0438\u043D\u0430\u043B \u043F\u0440\u0435\u0434\u044B\u0434\u0443\u0449\u0438\u0439. \u0417\u0432\u0443\u043A\u0438 \u043C\u044F\u0447\u0430 \u0438 \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438 \u043F\u0440\u043E\u0441\u043B\u0443\u0448\u0438\u0432\u0430\u043D\u0438\u044F \u043E\u0441\u0442\u0430\u044E\u0442\u0441\u044F \u0442\u0430\u043A\u0438\u043C\u0438 \u0436\u0435, \u043A\u0430\u043A \u0432 \u043E\u0434\u0438\u043D\u043E\u0447\u043D\u043E\u0439 \u0438\u0433\u0440\u0435."),
-            rule_section(:personal, "\u041D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0430 \u0437\u0432\u0443\u043A\u0430",
+            rule_section(:personal, "\u041D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438 \u0437\u0432\u0443\u043A\u0430 \u0438 \u0437\u0430\u043F\u0438\u0441\u0438",
               "\u0412\u0430\u0448\u0438 \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438 \u0438\u0433\u0440\u044B \u043E\u0442\u043A\u0440\u044B\u0432\u0430\u044E\u0442\u0441\u044F \u0441\u043E\u0447\u0435\u0442\u0430\u043D\u0438\u0435\u043C Ctrl+P. \u0417\u0434\u0435\u0441\u044C \u043C\u043E\u0436\u043D\u043E \u0432\u044B\u0431\u0440\u0430\u0442\u044C, \u0441 \u043A\u0430\u043A\u043E\u0439 \u0441\u0442\u043E\u0440\u043E\u043D\u044B \u0432\u044B \u0441\u043B\u044B\u0448\u0438\u0442\u0435 \u0441\u0435\u0431\u044F. \u041F\u0440\u0438 \u0432\u044B\u0431\u043E\u0440\u0435 \u043B\u0435\u0432\u043E\u0439 \u0441\u0442\u043E\u0440\u043E\u043D\u044B \u0447\u0443\u0436\u043E\u0439 \u043C\u044F\u0447 \u043B\u0435\u0442\u0438\u0442 \u0441\u043F\u0440\u0430\u0432\u0430 \u043D\u0430\u043B\u0435\u0432\u043E, \u0430 \u0432\u0430\u0448 \u2014 \u0432 \u043E\u0431\u0440\u0430\u0442\u043D\u043E\u043C \u043D\u0430\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u0438.",
-              "\u0412 \u044D\u0442\u043E\u043C \u0436\u0435 \u043E\u043A\u043D\u0435 \u0432\u044B\u0431\u0438\u0440\u0430\u0435\u0442\u0441\u044F \u0441\u0442\u0430\u043D\u0434\u0430\u0440\u0442\u043D\u044B\u0439 \u043D\u0430\u0431\u043E\u0440 \u0437\u0432\u0443\u043A\u043E\u0432 \u0438\u043B\u0438 \u043D\u0430\u0431\u043E\u0440 \u0438\u0437 Audiodisc. \u041C\u0435\u043D\u044F\u044E\u0442\u0441\u044F, \u0432 \u0447\u0430\u0441\u0442\u043D\u043E\u0441\u0442\u0438, \u0437\u0432\u0443\u043A\u0438 \u0442\u0440\u0451\u0445 \u0432\u0438\u0434\u043E\u0432 \u043C\u044F\u0447\u0430, \u043F\u043E\u0434\u0433\u043E\u0442\u043E\u0432\u043A\u0438 \u0438 \u043E\u0441\u0442\u0430\u043D\u043E\u0432\u043A\u0438. \u0410\u0443\u0434\u0438\u043E\u0443\u0440\u043E\u043A \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u0435\u0442 \u0432\u044B\u0431\u0440\u0430\u043D\u043D\u044B\u0439 \u043D\u0430\u0431\u043E\u0440, \u043F\u043E\u044D\u0442\u043E\u043C\u0443 \u0441 \u043D\u043E\u0432\u044B\u043C\u0438 \u0437\u0432\u0443\u043A\u0430\u043C\u0438 \u043C\u043E\u0436\u043D\u043E \u043F\u043E\u0437\u043D\u0430\u043A\u043E\u043C\u0438\u0442\u044C\u0441\u044F \u0432 \u043D\u0451\u043C."),
+              "\u0412 \u044D\u0442\u043E\u043C \u0436\u0435 \u043E\u043A\u043D\u0435 \u0432\u044B\u0431\u0438\u0440\u0430\u0435\u0442\u0441\u044F \u0441\u0442\u0430\u043D\u0434\u0430\u0440\u0442\u043D\u044B\u0439 \u043D\u0430\u0431\u043E\u0440 \u0437\u0432\u0443\u043A\u043E\u0432 \u0438\u043B\u0438 \u043D\u0430\u0431\u043E\u0440 \u0438\u0437 Audiodisc. \u041C\u0435\u043D\u044F\u044E\u0442\u0441\u044F, \u0432 \u0447\u0430\u0441\u0442\u043D\u043E\u0441\u0442\u0438, \u0437\u0432\u0443\u043A\u0438 \u0442\u0440\u0451\u0445 \u0432\u0438\u0434\u043E\u0432 \u043C\u044F\u0447\u0430, \u043F\u043E\u0434\u0433\u043E\u0442\u043E\u0432\u043A\u0438 \u0438 \u043E\u0441\u0442\u0430\u043D\u043E\u0432\u043A\u0438. \u0410\u0443\u0434\u0438\u043E\u0443\u0440\u043E\u043A \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u0435\u0442 \u0432\u044B\u0431\u0440\u0430\u043D\u043D\u044B\u0439 \u043D\u0430\u0431\u043E\u0440, \u043F\u043E\u044D\u0442\u043E\u043C\u0443 \u0441 \u043D\u043E\u0432\u044B\u043C\u0438 \u0437\u0432\u0443\u043A\u0430\u043C\u0438 \u043C\u043E\u0436\u043D\u043E \u043F\u043E\u0437\u043D\u0430\u043A\u043E\u043C\u0438\u0442\u044C\u0441\u044F \u0432 \u043D\u0451\u043C.",
+              "\u041F\u043E \u0443\u043C\u043E\u043B\u0447\u0430\u043D\u0438\u044E \u0437\u0430\u043F\u0438\u0441\u044C \u0432\u044B\u043A\u043B\u044E\u0447\u0435\u043D\u0430. \u0423\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u0435 \u0444\u043B\u0430\u0436\u043E\u043A \u00AB\u0417\u0430\u043F\u0438\u0441\u044B\u0432\u0430\u0442\u044C \u043F\u043E\u0432\u0442\u043E\u0440\u044B\u00BB, \u0438 \u0441 \u044D\u0442\u043E\u0433\u043E \u043C\u043E\u043C\u0435\u043D\u0442\u0430 \u0438\u0433\u0440\u0430 \u043D\u0430\u0447\u043D\u0451\u0442 \u0437\u0430\u043F\u0438\u0441\u044B\u0432\u0430\u0442\u044C \u043C\u0430\u0442\u0447. \u0427\u0442\u043E\u0431\u044B \u0441\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u044C \u043F\u043E\u0432\u0442\u043E\u0440, \u043D\u0430\u0436\u043C\u0438\u0442\u0435 Ctrl+Shift+S, \u043F\u0440\u0435\u0436\u0434\u0435 \u0447\u0435\u043C \u0432\u044B\u043A\u043B\u044E\u0447\u0438\u0442\u044C \u0437\u0430\u043F\u0438\u0441\u044C \u0438\u043B\u0438 \u043F\u043E\u043A\u0438\u043D\u0443\u0442\u044C \u0441\u0442\u043E\u043B."),
             rule_section(:credits, "\u0410\u0432\u0442\u043E\u0440",
               "Audio Ball \u0441\u043E\u0437\u0434\u0430\u043B budyn1211, \u0438\u0437\u0432\u0435\u0441\u0442\u043D\u044B\u0439 \u0432 ELTEN \u043F\u043E\u0434 \u0438\u043C\u0435\u043D\u0435\u043C balteam."),
             rule_section(:controls, "\u041A\u043B\u0430\u0432\u0438\u0448\u0438 \u0443\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u044F",
@@ -340,7 +345,7 @@ module GameRoomGames
               "Shift+S: \u0443\u0437\u043D\u0430\u0442\u044C \u0441\u0447\u0451\u0442 \u043E\u0447\u043A\u043E\u0432 \u0438 \u0441\u0435\u0442\u043E\u0432.",
               "T: \u0443\u0437\u043D\u0430\u0442\u044C \u043F\u043E\u0434\u0430\u044E\u0449\u0435\u0433\u043E \u0438 \u0441\u043E\u0441\u0442\u043E\u044F\u043D\u0438\u0435 \u0441\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u044F.",
               "Ctrl+W: \u043F\u043E\u0442\u043E\u0440\u043E\u043F\u0438\u0442\u044C \u0441\u043E\u043F\u0435\u0440\u043D\u0438\u043A\u0430, \u0443\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u044E\u0449\u0435\u0433\u043E \u043C\u044F\u0447.",
-              "Ctrl+P: \u043E\u0442\u043A\u0440\u044B\u0442\u044C \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438 \u0437\u0432\u0443\u043A\u0430.")
+              "Ctrl+P: \u043E\u0442\u043A\u0440\u044B\u0442\u044C \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438 \u0437\u0432\u0443\u043A\u0430 \u0438 \u0437\u0430\u043F\u0438\u0441\u0438.")
           ]
         end
       end

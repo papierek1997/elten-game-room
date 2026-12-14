@@ -25,7 +25,7 @@ class MovementVoiceProgram
     @managed, @released = [], []
     @pong_preferences = GameRoomPong::Preferences::DEFAULTS.dup
   end
-  def create_sound_from_asset(asset, loop:)
+  def create_sound_from_asset(asset, loop:, sample: false)
     raise 'created a new sound during a live audio frame' if @in_frame
     sound = MovementVoiceSound.new
     @instances[asset] << sound

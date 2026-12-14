@@ -1,4 +1,5 @@
 # encoding: UTF-8
+# frozen_string_literal: true
 require_relative 'keyboard'
 require_relative 'rotation'
 
@@ -365,12 +366,19 @@ module GameRoomPong
       cue('shield_hit', side)
     end
 
+    def flight_target
+      @rotation.doubles? ? @rotation.hitter(@turn) : (@ball['dy'].positive? ? 1 : 0)
+    end
+
+    def contact_due?(target, distance)
+      @bots.include?(target) ? distance <= 0 : distance < 1
+    end
+
     def advance_ball
       return if @ball['dy'].zero?
-      target = @rotation.doubles? ? @rotation.hitter(@turn) : (@ball['dy'].positive? ? 1 : 0)
+      target = flight_target
       distance = distance_to(target)
-      boundary = @bots.include?(target) ? distance <= 0 : distance < 1
-      if boundary && controls_side?(target)
+      if contact_due?(target, distance) && controls_side?(target)
         if @bots.include?(target)
           @controllers[target]&.contact(self)
           return advance_motion if !incoming?(target)
@@ -392,13 +400,18 @@ module GameRoomPong
 
     def advance_motion
       return if @ball['dy'].zero?
-      target = @rotation.doubles? ? @rotation.hitter(@turn) : (@ball['dy'].positive? ? 1 : 0)
-      old = [@ball['x'], distance_to(target)]
-      # A remote outgoing ball waits at the far baseline for a return event,
-      # but its lateral movement continues, as in the active original code.
-      if controls_side?(target) || distance_to(target) > 0
-        @ball['y'] += @ball['speed'] * @ball['dy']
-      end
+      target = flight_target
+      distance = distance_to(target)
+      # A remote defender decides the contact. Once the predicted flight
+      # ends there is no further sideways motion or wall collision to play.
+      remote = !controls_side?(target)
+      return if remote && distance <= 0
+      old = [@ball['x'], distance]
+      travel = remote ? predicted_travel(target, distance) : @ball['speed']
+      @ball['y'] += travel * @ball['dy']
+      # At this distance the defender's next step is a hit or miss, never
+      # another lateral step. Only the depth cue can still reach the end.
+      return if remote && contact_due?(target, distance)
       ratio = @ball['speed'] / @base_speed
       scale = ratio > [1.4, 0.115 / @base_speed].max ? [ratio, 2.8].min : 1.0
       lateral = @ball['lateral'] * scale
@@ -411,6 +424,35 @@ module GameRoomPong
       end
       @ball['lateral'] = [@ball['lateral'] * 0.985, MAX_LATERAL].min unless @ball['dx'].zero?
       @previous_inbound[target] = old
+    end
+
+    # Only an unconfirmed flight towards a remote human enters this tail.
+    # The last unit is inside their decision zone: no further X or wall
+    # steps are possible. Approach the line continuously while the reply
+    # travels, without predicting a hit or consuming the next flight.
+    RETURN_MARGIN_STEPS = 12
+    APPROACH_LINEAR_SHARE = 0.85
+
+    def predicted_travel(target, distance)
+      speed = @ball['speed']
+      return [distance, speed].min if @bots.include?(target) || speed <= 0
+      band = [1.0, speed * 4].min
+      return speed if distance - speed >= band
+      if @approach_turn != @turn
+        @approach_turn = @turn
+        @approach_band = [band, distance].min
+        @approach_end = @tick - 1 + distance / speed + RETURN_MARGIN_STEPS
+      end
+      left = @approach_end - @tick
+      return distance if left <= 0
+      # Match the incoming slope, but reserve most of the remaining depth
+      # for steady motion. Easing all the way to zero made the last 100 ms
+      # nearly inaudible even though the position was technically changing.
+      normal = @approach_band / speed
+      fraction = left / (normal + RETURN_MARGIN_STEPS)
+      eased = 1.0 - APPROACH_LINEAR_SHARE
+      blend = eased / (1.0 + (1.0 - fraction) * RETURN_MARGIN_STEPS / (normal * eased))
+      distance - @approach_band * fraction * (APPROACH_LINEAR_SHARE + blend)
     end
 
     def cue(kind, side)

@@ -16,7 +16,7 @@ class SourceAudioProgram
   def initialize
     @sounds = {}; @pong_preferences = GameRoomPong::Preferences::DEFAULTS.dup
   end
-  def create_sound_from_asset(name, loop:); @sounds[name] = SourceSound.new; end
+  def create_sound_from_asset(name, loop:, sample: false); @sounds[name] = SourceSound.new; end
 end
 def near(a, b); raise "#{a} != #{b}" unless (a-b).abs < 0.000001; end
 failures = []

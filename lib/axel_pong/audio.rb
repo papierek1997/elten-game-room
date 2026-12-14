@@ -1,3 +1,4 @@
+# frozen_string_literal: true
 require_relative 'audio_extras'
 require_relative 'preferences'
 require_relative '../realtime/score_announcements'
@@ -25,6 +26,7 @@ module GameRoomPong
     # Independent of the personal score-announcer regulator.
     OPPONENT_SHIELD_HIT_LEVEL = 0.91
     WALL_PITCH = [1.3, 1.15, 1.0, 0.85, 0.7].freeze
+    RETURN_BLEND_SECONDS = 0.048
 
     def initialize(program, clock: -> { Process.clock_gettime(Process::CLOCK_MONOTONIC) }, rng: Random.new,
       speaker: nil, speech_active: nil)
@@ -100,12 +102,24 @@ module GameRoomPong
     def update(snapshot, viewer:, paused:)
       return suspend unless snapshot
       paddle, ball = snapshot['p'][viewer], snapshot['b']
-      pan, volume = spatial(paddle, ball['x'], ball['y'], court_side(snapshot, viewer))
+      side = court_side(snapshot, viewer)
+      volume = distance_gain(ball['y'], side)
       level = paused || snapshot['invisible'] || ball['dy'] == 0 ? 0 : volume
       update_echo(paddle)
       update_crowd(paused)
       update_effects(snapshot, viewer, paused)
       update_wall(snapshot, viewer)
+      if level > 0 && snapshot['tick'].is_a?(Integer)
+        if ball['dy'] == (side.zero? ? 1 : -1)
+          @outgoing_x, @outgoing_tick, @outgoing_viewer = ball['x'], snapshot['tick'], viewer
+          @return_offset = nil
+        else
+          @outgoing_x = nil
+        end
+      else
+        @outgoing_x = @return_offset = nil
+      end
+      pan = flight_pan(ball['x'] - paddle, viewer, snapshot['tick'])
       loop_sound('pong_ball', pan: pan, level: level)
       update_movement_cues(snapshot, viewer)
     end
@@ -123,6 +137,7 @@ module GameRoomPong
     end
 
     def suspend
+      @outgoing_x = @return_offset = nil
       return if @effects_suspended
       @sounds.each { |name, sound| sound.pause unless ANNOUNCEMENTS.include?(name) }
       @effects_suspended = true
@@ -173,7 +188,10 @@ module GameRoomPong
     end
 
     def load_sound(asset, key)
-      sound = @program.create_sound_from_asset(asset, loop: asset == 'pong_ball' || LOOP_ASSETS.include?(asset))
+      # The ball rewinds at every contact. Predecode its short loop once:
+      # seeking a live compressed stream can empty a native output buffer.
+      ball = asset == 'pong_ball'
+      sound = @program.create_sound_from_asset(asset, sample: ball, loop: ball || LOOP_ASSETS.include?(asset))
       return unless sound
       @program.manage(sound) if @program.respond_to?(:manage)
       @sounds[key] = sound
@@ -285,22 +303,53 @@ module GameRoomPong
         return
       end
       result = play_sound(name, pan: pan, level: volume, pitch: pitch)
-      mix_ball_contact(x, y, snapshot, viewer, opening: kind == 'serve') if %w[serve hit shield_hit].include?(kind)
+      restart_ball(x, y, snapshot, viewer) if %w[serve hit shield_hit].include?(kind)
       result
     end
 
-    def mix_ball_contact(x, y, snapshot, viewer, opening:)
+    def restart_ball(x, y, snapshot, viewer)
       sound = @sounds['pong_ball']
       return unless sound
-      # Start a new flight on serve. In a rally, preserve the rolling voice:
-      # muting and seeking the Opus decoder after the impact can interrupt it.
-      if opening
-        sound.volume = 0
-        sound.position = 0
-      end
-      pan, volume = spatial(snapshot['p'][viewer], x, y, court_side(snapshot, viewer))
+      # Rewind the same voice on every contact. A live flight is already
+      # mixed; writing zero before seeking can silence a whole mixer buffer.
+      sound.volume = 0 unless @levels.key?('pong_ball') && sound.playing?
+      sound.position = 0
+      paddle = snapshot['p'][viewer]
+      side = court_side(snapshot, viewer)
+      volume = distance_gain(y, side)
       level = snapshot['invisible'] || snapshot['b']['dy'] == 0 ? 0 : volume
+      @return_offset = nil
+      if @outgoing_x && viewer == @outgoing_viewer && snapshot['tick'] == @outgoing_tick &&
+          level > 0 && snapshot['b']['dy'] == (side.zero? ? -1 : 1)
+        # Contact cues round X to three decimals. Use the actual snapshot
+        # for the live contact, not a rounding difference as a correction.
+        x = snapshot['b']['x']
+        if @outgoing_x != x
+          @return_offset = @outgoing_x - x
+          @return_at = @clock.call
+        end
+      end
+      @outgoing_x = nil
+      pan = flight_pan(x - paddle, viewer, snapshot['tick'])
       loop_sound('pong_ball', pan: pan, level: level)
+    end
+
+    # Blend only the error in the predicted contact, not the subsequent
+    # motion. Never leave the sound on the wrong side of a moving listener.
+    def flight_pan(delta, viewer, tick)
+      if @return_offset
+        elapsed = @clock.call - @return_at
+        if viewer == @outgoing_viewer && tick >= @outgoing_tick &&
+            elapsed >= 0 && elapsed < RETURN_BLEND_SECONDS
+          limit = delta.abs * 0.5
+          delta += (@return_offset * (1.0 - elapsed / RETURN_BLEND_SECONDS)).clamp(-limit, limit)
+        else
+          @return_offset = nil
+        end
+      end
+      # The square-root curve has an infinite slope at zero. Join the
+      # original curve one unit either side of centre, for flight only.
+      delta.abs < 1.0 ? delta * 0.2 : panorama(delta)
     end
 
     def clear_announcements
@@ -340,10 +389,12 @@ module GameRoomPong
     end
 
     def spatial(paddle, x, y, side)
-      delta = x - paddle
-      pan = panorama(delta)
+      [panorama(x - paddle), distance_gain(y, side)]
+    end
+
+    def distance_gain(y, side)
       distance = side.zero? ? y : 20 - y
-      [pan, (1.0 - distance * 0.04).clamp(0, 1)]
+      (1.0 - distance * 0.04).clamp(0, 1)
     end
 
     def panorama(delta)

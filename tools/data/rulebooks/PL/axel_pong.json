@@ -170,6 +170,9 @@
           "pl": "- W opcji „Dźwięki zawodników w deblu” wybierzesz brzmienie kroków i odbić. Domyślnie zależy ono od miejsca w drużynie. Wybierz „Stałe własne dźwięki”, jeśli chcesz zawsze słyszeć siebie tak samo, a partnera inaczej."
         },
         {
+          "pl": "- Nagrywanie powtórek jest domyślnie wyłączone. Zaznacz „Nagrywaj powtórki”, żeby nagrywać mecz od tej chwili. Jeśli chcesz zachować nagranie, naciśnij Ctrl+Shift+S, zanim wyłączysz nagrywanie lub opuścisz stół."
+        },
+        {
           "pl": "Dodatkowo Shift+E przełącza dźwięki bocznych krawędzi: szum, tony lub wyłączenie. Im bliżej danej krawędzi stoi rakietka, tym głośniej słychać jej sygnał."
         }
       ]

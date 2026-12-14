@@ -5,6 +5,11 @@ require_relative "../../support/log"
 require_relative "../../support/localization"
 require_relative '../../support/server_table_access'
 
+class CheckBox < FakeControl
+  attr_accessor :label, :checked
+  def initialize(label, checked: false); super(); @label, @checked = label, checked; end
+end unless defined?(CheckBox)
+
 class Program
   def self.server_app(**_options); end
 end
@@ -90,14 +95,17 @@ check('Audio Ball personal preferences default right and reject malformed values
   assert(defined?(GameRoomAudioBall::Preferences), 'Audio Ball personal preferences are missing')
   prefs = GameRoomAudioBall::Preferences
   [nil, [], 'left', {}, {'listening_side' => 'LEFT'}, {'listening_side' => 1}].each do |values|
-    assert(prefs.normalize(values) == {'listening_side' => 'right', 'sound_pack' => 'default'}, 'Invalid listening side changed the default')
+    assert(prefs.normalize(values) == {'listening_side' => 'right', 'sound_pack' => 'default', 'record_replays' => false}, 'Invalid listening side changed the default')
   end
-  assert(prefs.normalize('listening_side' => 'left', 'other' => true) == {'listening_side' => 'left', 'sound_pack' => 'default'}, 'Left preference was not normalized')
-  assert(prefs.read(Object.new) == {'listening_side' => 'right', 'sound_pack' => 'default'}, 'Programs without personal settings lost the original audio')
+  assert(prefs.normalize('listening_side' => 'left', 'other' => true) == {'listening_side' => 'left', 'sound_pack' => 'default', 'record_replays' => false}, 'Left preference was not normalized')
+  assert(prefs.read(Object.new) == {'listening_side' => 'right', 'sound_pack' => 'default', 'record_replays' => false}, 'Programs without personal settings lost the original audio')
   [nil, 1, {}, '../audiodisc', 'AUDIODISC'].each do |value|
     assert(prefs.normalize('sound_pack' => value)['sound_pack'] == 'default', 'Invalid sound pack escaped normalization')
   end
   assert(prefs.normalize('sound_pack' => 'audiodisc')['sound_pack'] == 'audiodisc', 'Valid sound pack lost')
+  ['true', 1, nil, false].each do |value|
+    assert(!prefs.normalize('record_replays' => value)['record_replays'], 'Invalid value enabled the recorder')
+  end
   program = Object.new
   program.define_singleton_method(:audio_ball_preferences) { {'listening_side' => 'left'} }
   program.singleton_class.send(:private, :audio_ball_preferences)
@@ -152,11 +160,11 @@ check('Local dialog saves only Audio Ball settings and Cancel preserves file and
     end
     app = build.call
     assert(app.respond_to?(:audio_ball_preferences, true), 'Program does not expose local Audio Ball preferences')
-    100.times { assert(app.send(:audio_ball_preferences) == {'listening_side' => 'right', 'sound_pack' => 'default'}, 'Default is not right') }
+    100.times { assert(app.send(:audio_ball_preferences) == {'listening_side' => 'right', 'sound_pack' => 'default', 'record_replays' => false}, 'Default is not right') }
     assert(reads == 1 && writes == 0, 'Audio presentation repeatedly reads disk')
     Form.driver = lambda do |form|
       assert(form.is_a?(GameRoomUI::Form) && form.game_room_program.equal?(app), 'Settings bypassed the Game Room form')
-      assert(form.fields.length == 4, 'Personal settings added unexpected controls')
+      assert(form.fields.length == 5, 'Personal settings added unexpected controls')
       field = form.fields.first
       assert(field.header == 'Your listening side (only for you)', 'Personal setting label is unclear')
       assert(field.options == ['Right (default)', 'Left'] && field.index == 0, 'Listening side choices/default are wrong')
@@ -164,30 +172,39 @@ check('Local dialog saves only Audio Ball settings and Cancel preserves file and
       pack = form.fields[1]
       assert(pack.header == 'Sound pack (only for you)' && pack.options == ['Default', 'Sounds from Audiodisc'] && pack.index == 0, 'Wrong sound-pack choices or default')
       pack.index = 1
+      record = form.fields[2]
+      assert(record.label == 'Record replays' && !record.checked, 'Recording is not opt-in')
+      record.checked = true
+      assert(!app.send(:audio_ball_preferences)['record_replays'], 'Unsaved change started recording')
       assert(app.send(:audio_ball_preferences)['sound_pack'] == 'default', 'An unsaved pack changed live audio')
       assert(app.send(:audio_ball_preferences)['listening_side'] == 'right', 'An unsaved choice changed live audio')
       form.accept_button.trigger(:press)
     end
     app.send(:show_audio_ball_settings)
     saved = JSON.parse(File.binread(file))
-    assert(saved == initial.merge('audio_ball' => {'listening_side' => 'left', 'sound_pack' => 'audiodisc'}), 'Save lost other local settings')
+    assert(saved == initial.merge('audio_ball' => {'listening_side' => 'left', 'sound_pack' => 'audiodisc', 'record_replays' => true}), 'Save lost other local settings')
     assert(app.send(:audio_ball_preferences) == saved['audio_ball'], 'Save did not immediately refresh cached audio preferences')
     assert(build.call.send(:audio_ball_preferences) == saved['audio_ball'], 'Preference was not persistent across program instances')
+    assert(!app.send(:pong_preferences)['record_replays'], 'Audio Ball enabled Pong recording')
     before = File.binread(file)
     Form.driver = lambda do |form|
       assert(form.fields.first.index == 1, 'Dialog did not reopen on the saved choice')
       form.fields.first.index = 0
       assert(form.fields[1].index == 1, 'Dialog lost the saved sound pack')
       form.fields[1].index = 0
+      assert(form.fields[2].checked, 'Dialog forgot replay recording')
+      form.fields[2].checked = false
       form.cancel_button.trigger(:press)
     end
     app.send(:show_audio_ball_settings)
     assert(File.binread(file) == before && writes == 1, 'Cancel wrote personal settings')
     assert(app.send(:audio_ball_preferences)['listening_side'] == 'left', 'Cancel changed cached listening side')
     assert(app.send(:audio_ball_preferences)['sound_pack'] == 'audiodisc', 'Cancel changed the saved sound pack')
+    assert(app.send(:audio_ball_preferences)['record_replays'], 'Cancel stopped recording')
     File.binwrite(file, JSON.generate(saved.merge('audio_ball' => {'listening_side' => 'right'})))
     app.send(:game_room_settings, reload: true)
     assert(app.send(:audio_ball_preferences)['listening_side'] == 'right', 'Reload kept stale personal settings')
+    assert(!app.send(:audio_ball_preferences)['record_replays'], 'Old profiles must default to no recording')
   end
 end
 
@@ -361,7 +378,10 @@ check('Binary settings labels support Polish, English and untranslated source be
     Form.driver = lambda do |form|
       field = form.fields.first
       pack = form.fields[1]
-      labels = [field.header, *field.options, pack.header, *pack.options, form.accept_button.label, form.cancel_button.label]
+      record = form.fields[2]
+      assert(record.label == (language == :pl ? 'Nagrywaj powtórki' : 'Record replays'), 'Recording setting not translated')
+      record.checked = true
+      labels = [field.header, *field.options, pack.header, *pack.options, record.label, form.accept_button.label, form.cancel_button.label]
       labels.each do |label|
         assert(label.encoding == Encoding::UTF_8 && label.valid_encoding?, 'Binary settings label was not normalized')
         assert((label + ' — выбранное поле').valid_encoding?, 'Settings label cannot be read beside the host role')
@@ -374,7 +394,7 @@ check('Binary settings labels support Polish, English and untranslated source be
       pack.index = 1
       form.accept_button.trigger(:press)
     end
-    assert(namespace::GameRoomAudioBall::Settings.new({}, program: nil).wait == {'listening_side' => 'left', 'sound_pack' => 'audiodisc'}, 'Binary settings saved a translated identifier')
+    assert(namespace::GameRoomAudioBall::Settings.new({}, program: nil).wait == {'listening_side' => 'left', 'sound_pack' => 'audiodisc', 'record_replays' => true}, 'Binary settings saved a translated identifier')
   end
 ensure
   GameRoomTestLocalization.use_language(previous_language) if previous_language
