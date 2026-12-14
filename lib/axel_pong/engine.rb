@@ -407,52 +407,27 @@ module GameRoomPong
       remote = !controls_side?(target)
       return if remote && distance <= 0
       old = [@ball['x'], distance]
-      travel = remote ? predicted_travel(target, distance) : @ball['speed']
+      travel = remote ? [distance, @ball['speed']].min : @ball['speed']
       @ball['y'] += travel * @ball['dy']
-      # At this distance the defender's next step is a hit or miss, never
-      # another lateral step. Only the depth cue can still reach the end.
-      return if remote && contact_due?(target, distance)
       ratio = @ball['speed'] / @base_speed
       scale = ratio > [1.4, 0.115 / @base_speed].max ? [ratio, 2.8].min : 1.0
       lateral = @ball['lateral'] * scale
       lateral = [lateral, scale > 1 ? MAX_LATERAL * 2.8 : MAX_LATERAL].min
+      # Stopping just X at the edge of the contact zone freezes the pan
+      # while a diagonal is still in flight. Clip both axes at the same time.
+      lateral *= travel / @ball['speed'] if travel < @ball['speed']
       @ball['x'] += lateral * @ball['dx']
-      if (@ball['x'] < MIN_X && @ball['dx'] == -1) || (@ball['x'] > MAX_X && @ball['dx'] == 1)
+      if remote && contact_due?(target, distance)
+        # The defender may already have returned the ball. A projection in
+        # this last strip cannot authorize a further bounce or wall sound.
+        @ball['x'] = @ball['x'].clamp(MIN_X, MAX_X)
+      elsif (@ball['x'] < MIN_X && @ball['dx'] == -1) || (@ball['x'] > MAX_X && @ball['dx'] == 1)
         @ball['dx'] *= -1
         @ball['lateral'] = [@ball['lateral'] * WALL[@level - 1], MAX_LATERAL].min
         cue('wall', nil)
       end
       @ball['lateral'] = [@ball['lateral'] * 0.985, MAX_LATERAL].min unless @ball['dx'].zero?
       @previous_inbound[target] = old
-    end
-
-    # Only an unconfirmed flight towards a remote human enters this tail.
-    # The last unit is inside their decision zone: no further X or wall
-    # steps are possible. Approach the line continuously while the reply
-    # travels, without predicting a hit or consuming the next flight.
-    RETURN_MARGIN_STEPS = 12
-    APPROACH_LINEAR_SHARE = 0.85
-
-    def predicted_travel(target, distance)
-      speed = @ball['speed']
-      return [distance, speed].min if @bots.include?(target) || speed <= 0
-      band = [1.0, speed * 4].min
-      return speed if distance - speed >= band
-      if @approach_turn != @turn
-        @approach_turn = @turn
-        @approach_band = [band, distance].min
-        @approach_end = @tick - 1 + distance / speed + RETURN_MARGIN_STEPS
-      end
-      left = @approach_end - @tick
-      return distance if left <= 0
-      # Match the incoming slope, but reserve most of the remaining depth
-      # for steady motion. Easing all the way to zero made the last 100 ms
-      # nearly inaudible even though the position was technically changing.
-      normal = @approach_band / speed
-      fraction = left / (normal + RETURN_MARGIN_STEPS)
-      eased = 1.0 - APPROACH_LINEAR_SHARE
-      blend = eased / (1.0 + (1.0 - fraction) * RETURN_MARGIN_STEPS / (normal * eased))
-      distance - @approach_band * fraction * (APPROACH_LINEAR_SHARE + blend)
     end
 
     def cue(kind, side)

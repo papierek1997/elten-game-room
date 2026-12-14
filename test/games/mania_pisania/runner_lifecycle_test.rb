@@ -13,7 +13,11 @@ end
 runners = %w[Alice Bob Watcher].to_h { |name| [name,runner_for(h,name)] }
 publish = ->(name,data) do
   h.as(name) do
-    runners.fetch(name).publish_view(session:h.session,replay:h.replay(name),busy:false,
+    repository = h.repositories.fetch(name)
+    snapshot = repository.snapshot_for(h.session)
+    replay = game.replay(snapshot.session, snapshot.events, repository)
+    # The runner intentionally drops views from before a change of controller.
+    runners.fetch(name).publish_view(session:snapshot.session,replay:replay,busy:false,
       context:GameRoomGames::ActionContext.new(local_data:data))
   end
 end

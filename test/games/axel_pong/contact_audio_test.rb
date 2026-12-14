@@ -82,7 +82,9 @@ assert(rolling_restarts(program) == 1, 'expected exactly one rewind')
 3.times { audio.update(engine.snapshot, viewer: 0, paused: false) }
 assert(rolling_restarts(program) == 1 && program.sounds['pong_op_hit'].plays == 1,
   'end-of-frame presentation replayed contact audio')
-expected_pan, expected_gain = audio.send(:spatial, engine.paddles[0], engine.snapshot['b']['x'], engine.snapshot['b']['y'], 0)
+delta = engine.snapshot['b']['x'] - engine.paddles[0]
+expected_pan = (Math.sqrt(delta / 25.0) * 100).to_i / 100.0
+expected_gain = 1.0 - engine.snapshot['b']['y'] * 0.04
 assert(audio.instance_variable_get(:@pans)['pong_ball'] == expected_pan &&
   audio.instance_variable_get(:@levels)['pong_ball'] == expected_gain, 'continued flight stopped updating sound')
 
@@ -129,7 +131,7 @@ assert(variants[0] == variants[1], 'contact feedback changed physics, effects, t
       expected_seeks = 1
       a.feedback(state, viewer: viewer, paused: false)
       assert(rolling_restarts(p) == expected_seeks && p.sounds['pong_ball'].playing?, "#{kind}/#{viewer}: contact inaudible")
-      expected = a.send(:spatial, 15.0, 4.5, 20.0, teams[viewer])
+      expected = [-0.64, 1.0 - (teams[viewer].zero? ? 20.0 : 0.0) * 0.04]
       assert([a.instance_variable_get(:@pans)['pong_ball'], a.instance_variable_get(:@levels)['pong_ball']] == expected,
         "#{kind}/#{viewer}: wrong contact panorama/depth")
       a.update(state, viewer: viewer, paused: false)

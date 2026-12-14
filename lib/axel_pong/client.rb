@@ -392,7 +392,7 @@ module GameRoomPong
         break if now + 0.000001 < rally_state.physics_at
         frame_at = rally_state.physics_at
         rally_state.physics_at += Engine::STEP
-        yield frame_at
+        yield frame_at, rally_state.physics_at <= now + 0.000001
       end
     end
 

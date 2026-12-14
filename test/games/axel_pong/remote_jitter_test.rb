@@ -27,22 +27,13 @@ require_relative '../../../lib/axel_pong/peer_engine'
     end
     event = defender.take_transition
     assert(event['action'] == 'hit', 'automatic contact failed')
-    last = outgoing.distance_to(remote)
-    levels = []
+    # A missing packet cannot change the speed, invent a bounce or give
+    # the waiting peer control over the outcome. Include the last unit.
     while steps < (20 / speed).ceil + 9
       outgoing.step([{}, {}])
-      next_depth = outgoing.distance_to(remote)
-      assert(next_depth > 0 && next_depth < last, 'stopped before the return arrived')
-      levels << 1.0 - (20 - next_depth) * 0.04
-      last = next_depth
       steps += 1
-    end
-    # Near the line a strictly decreasing distance alone can still sound
-    # stationary. Compare relative flight gain across three steps (48 ms).
-    if level >= 4
-      levels.each_cons(4) do |window|
-        assert(20 * Math.log10(window.first / window.last) > 0.2, 'nearly flat depth cue while awaiting a hit')
-      end
+      expected = [20 - steps * speed, 0].max
+      assert((outgoing.distance_to(remote) - expected).abs < 1e-8, 'remote flight changed speed before the line')
     end
     assert(outgoing.turn == 1 && !outgoing.goal && !outgoing.take_transition, 'invented a remote action')
     assert(outgoing.apply_return(event), 'legitimate delayed return rejected')

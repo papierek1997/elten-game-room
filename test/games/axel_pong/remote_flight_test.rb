@@ -23,13 +23,22 @@ check = ->(condition, message) { failures << message unless condition }
     'loss of precision at lateral acceleration threshold')
   39.times { [a, b].each { |e| e.step([{}, {}]) } }
   check.call((a.ball['x'] - b.ball['x']).abs < 1e-8, 'trajectory diverged after crossing the speed threshold')
-  a.ball.merge!('y' => side.zero? ? 20.0 : 0.0, 'dx' => 1, 'lateral' => 0.2, 'x' => 28.95)
-  # A human checks for a hit or miss in the last unit of depth. Even the
-  # step reaching the baseline cannot introduce another wall at this point.
+  # A diagonal remains diagonal up to the edge of the opponent's court.
+  # Being inside the contact zone is not a confirmed hit or miss.
+  a.ball.merge!('y' => side.zero? ? 19.125 : 0.875, 'dx' => 1, 'lateral' => 0.2, 'x' => 18.0, 'speed' => 0.25)
+  x = a.ball['x']
+  4.times do |step|
+    a.step([{}, {}])
+    x += 0.2 * (0.985 ** step) * (step == 3 ? 0.5 : 1.0)
+    check.call((a.ball['x'] - x).abs < 1e-8, 'diagonal motion stopped or changed speed before the line')
+  end
+  seq = a.events.last.first
+  a.ball['x'] = 28.95
+  a.ball['lateral'] = 0.2
   a.ball['y'] = side.zero? ? 19.75 : 0.25
   a.step([{}, {}])
   remaining = a.distance_to(1 - side)
-  check.call(a.ball['x'] == 28.95 && a.ball['dx'] == 1 && remaining > 0 && remaining < 0.25,
+  check.call(a.ball['x'] == 29.0 && a.ball['dx'] == 1 && remaining.zero? && a.events.last.first == seq,
     'phantom wall in the last contact frame')
   13.times { a.step([{}, {}]) }
   check.call(a.distance_to(1 - side).zero?, 'unanswered prediction did not stop at the line')
