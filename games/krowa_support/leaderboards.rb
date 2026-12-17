@@ -35,7 +35,8 @@ module GameRoomGames
       options = [
         _("Search for a word"),
         _("Daily Krowa leaderboard"),
-        _("Word Tower leaderboard")
+        tower_ranking_title(:solo),
+        tower_ranking_title(:team)
       ]
       loop do
         action = nil
@@ -55,7 +56,8 @@ module GameRoomGames
         case index
         when 0 then search_words
         when 1 then show_daily_dates
-        when 2 then show_tower_ranking
+        when 2 then show_tower_ranking(:solo)
+        when 3 then show_tower_ranking(:team)
         end
       end
     end
@@ -131,11 +133,13 @@ module GameRoomGames
       end
     end
 
-    def publish_tower(run_code:, participants:, rounds:)
+    def publish_tower(run_code:, participants:, rounds:, finished: true, valid: nil)
       result = network(_("Publishing Word Tower result")) do
-        @store.publish_tower(run_code: run_code, participants: participants, rounds: rounds)
+        @store.publish_tower(run_code: run_code, participants: participants, rounds: rounds, valid: valid)
       end
       return false if result.nil?
+      return false if valid && !valid.call
+      mode = participants.one? ? :solo : :team
       case result
       when :history_unavailable
         alert(_("Attempt lists are not enabled on the server yet. You can publish the result without the list."))
@@ -144,12 +148,14 @@ module GameRoomGames
         alert(_("Some rounds were already saved without attempt lists. You can only publish this result without the lists."))
         :history_conflict
       when :published
-        alert(_("Word Tower result published."))
-        show_tower_ranking
+        alert(finished ? _("Word Tower result published.") : _("Word Tower progress published."))
+        show_tower_ranking(mode) if finished
         true
       when :unchanged
-        alert(_("This Word Tower result has already been published."))
-        show_tower_ranking
+        if finished
+          alert(_("This Word Tower result has already been published."))
+          show_tower_ranking(mode)
+        end
         true
       else
         alert(@unavailable.call || _("Could not publish the Word Tower result."))
@@ -275,10 +281,15 @@ module GameRoomGames
       end
     end
 
-    def show_tower_ranking
-      results = network(_("Loading Word Tower leaderboard")) { @store.tower_ranking }
+    def tower_ranking_title(mode)
+      mode == :solo ? _("Solo Word Tower leaderboard") : _("Team Word Tower leaderboard")
+    end
+
+    def show_tower_ranking(mode)
+      results = network(_("Loading Word Tower leaderboard")) { @store.tower_ranking(mode: mode) }
       return if results == nil
 
+      solo = mode == :solo
       previous_rounds = nil
       previous_rank = 0
       rows = results.each_with_index.map do |result, index|
@@ -288,12 +299,15 @@ module GameRoomGames
         previous_rank = rank
         names = @store.participants_from(result)
         names = [result["__insertion_user"].to_s] if names.empty?
-        [rank.to_s, names.join(", "), rounds.to_s, score_date(result["__insertion_time"])]
+        row = [rank.to_s, names.join(", "), rounds.to_s]
+        row << (KrowaTowerScore.in_progress?(result['run_code']) ? _("In progress") : _("Finished")) if solo
+        row << score_date(result["__insertion_time"])
       end
-      browse_table(
-        [_('Place'), _('Participants'), _('Rounds'), _('Date')],
-        rows, header: _("Word Tower leaderboard"), empty_label: _("No results")
-      ) { |selected| show_tower_details(results[selected]) }
+      columns = [_('Place'), solo ? _('Player') : _('Participants'), _('Rounds')]
+      columns << _('Status') if solo
+      columns << _('Date')
+      browse_table(columns, rows, header: tower_ranking_title(mode),
+        empty_label: _("No results")) { |selected| show_tower_details(results[selected]) }
     end
 
     def show_tower_details(result)

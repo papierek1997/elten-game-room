@@ -19,7 +19,7 @@ repository = GameRoomKrowa::WordRepository.default
 end
 
 game = KrowaTestGame.new
-{3 => 15, 4 => 24, 5 => 30, 6 => 42, 7 => 49, 8 => 64}.each do |length, count|
+{3 => 10, 4 => 14, 5 => 19, 6 => 25, 7 => 32, 8 => 40}.each do |length, count|
   assert(game.game.tower_attempt_limit(length) == count, "wrong tower limit for #{length} letters")
 end
 

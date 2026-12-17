@@ -45,11 +45,12 @@ end
 
 class KrowaTestGame
   attr_reader :game, :bank, :session, :events, :repository, :context, :program
-  def initialize(variant: "random", players: ["Alice"], scoring: "attempts", program: KrowaTestProgram.new)
+  def initialize(variant: "random", tower_mode: nil, players: ["Alice"], scoring: "attempts", program: KrowaTestProgram.new)
     @program = program
     @bank = GameRoomGames::KrowaWordBank.new(GameRoomKrowa::WordRepository.new(%w[kot las dom rak sok mat koza krowa palacz kwiatek krokodyl telewizor]))
     @game = GameRoomGames::Krowa.new(bank: @bank)
     options = @game.default_options.merge("variant" => variant, "length" => 3, "race_scoring" => scoring)
+    options["tower_mode"] = tower_mode if tower_mode
     if variant == "daily"
       options.merge!("__daily_day" => "2026-09-18", "__daily_assignment" => @bank.new_daily_assignment("2026-09-18"))
     end

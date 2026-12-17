@@ -1,7 +1,5 @@
 # encoding: UTF-8
 
-require "digest"
-require "json"
 require_relative "../../lib/game_audio"
 require_relative "leaderboards"
 require_relative "server_store"
@@ -10,6 +8,7 @@ require_relative "profile"
 require_relative 'attempt_list_view'
 require_relative "private_reveal"
 require_relative '../../lib/krowa_word_proposals'
+require_relative '../../lib/krowa_tower_publication'
 
 require_relative "../../lib/game_room_localization"
 
@@ -18,6 +17,29 @@ module GameRoomGames
   # Local presentation/services adapter. No rooms, polling or multiplayer
   # writes: every move still goes through GameScreen and GameRepository.
   class KrowaClient
+    class DefinitionAnnouncement
+      def initialize(task, &announce)
+        @task, @announce = task, announce
+      end
+
+      def finished?
+        return true unless @announce
+        return false if @task && !@task.done?
+
+        announce = @announce
+        outcome = @task&.take
+        close
+        announce.call(outcome)
+        true
+      end
+
+      def close
+        @task&.close
+        @task = @announce = nil
+      end
+    end
+    private_constant :DefinitionAnnouncement
+
     def initialize(program, game, server_tables: nil, transport: nil)
       @program, @game = program, game
       @server_tables = server_tables
@@ -133,8 +155,11 @@ module GameRoomGames
       alert(@game.move_error(status))
     end
 
-    def event(event, before, after, viewer, repository)
+    def event(event, before, after, viewer, repository, &announce)
       @game.event_sounds(event, before, after, viewer, repository).each { |asset| @audio.play(asset) }
+      if announce && @game.tower_solved_event?(event, before, after)
+        tower_definition_announcement(after.state.fetch(:last_solution), &announce)
+      end
     end
 
     def after_events(replay, viewer, context:)
@@ -164,6 +189,13 @@ module GameRoomGames
     end
 
     def close; @audio.close; end
+
+    def game_saved(replay, viewer)
+      options = replay.state[:options]
+      return unless options["variant"] == "tower" && options["tower_mode"] == "solo"
+
+      offer_tower_publication(replay, viewer, finished: false)
+    end
 
     private
 
@@ -280,15 +312,10 @@ module GameRoomGames
     end
 
     def definition_dialog(word)
-      definition = begin
+      display_definition = definition_text do
         EltenAPI::Tasks.run(title: _("Word definition"), cancellable: true, show_after: 2) { @definitions.definition_for(word) }
-      rescue GameRoomKrowa::DefinitionNotFoundError
-        _("No definition in SJP.")
-      rescue StandardError
-        _("Could not retrieve the definition from SJP.")
       end
       display_word = utf8_text(word)
-      display_definition = utf8_text(definition || _("No definition was retrieved."))
       text = EditBox.new(_("Solution"), type: EditBox::Flags::ReadOnly | EditBox::Flags::MultiLine,
         text: _("%{word}\r\n\r\n%{definition}\r\n\r\nSource: https://sjp.pl/") % {
           word: display_word, definition: display_definition
@@ -299,6 +326,30 @@ module GameRoomGames
       form.cancel_button = close
       close.on(:press) { form.resume }
       form.wait
+    end
+
+    def tower_definition_announcement(word, &announce)
+      task = begin
+        EltenAPI::Tasks.start(timeout: 8) { @definitions.definition_for(word) }
+      rescue EltenAPI::Tasks::Busy
+        nil
+      end
+      DefinitionAnnouncement.new(task) do |outcome|
+        announce.call(definition_text do
+          raise IOError unless outcome
+          raise outcome.error if outcome.error
+
+          outcome.value
+        end)
+      end
+    end
+
+    def definition_text
+      utf8_text(yield || _("No definition was retrieved."))
+    rescue GameRoomKrowa::DefinitionNotFoundError
+      _("No definition in SJP.")
+    rescue StandardError
+      _("Could not retrieve the definition from SJP.")
     end
 
     def utf8_text(value)
@@ -352,28 +403,109 @@ module GameRoomGames
       end
 
       return unless variant == "tower" && replay.finished?
-      return unless replay.players.first && @game.send(:same_user?, replay.players.first, viewer)
-      rounds = tower_publication_rounds(state, histories: KrowaAttemptHistory.rounds(replay))
-      key = "tower:#{tower_run_code(replay, rounds)}"
-      return if @publication_offered[key]
-      @publication_offered[key] = true
-      publish_with_choice(_("Publish the Word Tower result: %{rounds} completed rounds?") % {
-        rounds: rounds.count { |round| round[:solved] }
-      }) do |include_attempts|
-        published_rounds = include_attempts ? rounds : rounds.map { |round| round.reject { |key, _| key == :words } }
-        @leaderboards.publish_tower(
-          run_code: tower_run_code(replay, rounds),
-          participants: replay.players,
-          rounds: published_rounds
-        )
+
+      offer_tower_publication(replay, viewer, finished: true)
+    end
+
+    def offer_tower_publication(replay, viewer, finished:)
+      return unless @game.send(:same_user?, replay.players.first, viewer)
+      return unless @server_store&.available?
+      run_id = KrowaTowerScore.run_id(replay)
+      return unless run_id
+      return if finished && @publication_offered[run_id]
+
+      valid = GameRoomUI.login_scope(@program, user: viewer)
+      completed = replay.state[:completed].length
+      return if completed.zero?
+      if replay.state[:options]["tower_mode"] != "solo"
+        return offer_finished_team_tower(replay, run_id, valid) if finished
+        return
+      end
+
+      policy = nil
+      can_offer = tower_publication_task(valid) do
+        policy = tower_publication(valid)
+        choice = policy.choice(run_id)
+        [choice, choice.nil? && completed > @server_store.best_tower_score(:solo)]
+      end
+      return unless can_offer && valid.call
+      choice, prompt = can_offer
+      if prompt
+        title = if finished
+          tower_result_title(completed)
+        else
+          _("Do you want to publish the progress of this game on the leaderboard? Publishing also shares future saves and the final result. Choosing Do not publish disables publication for this game.")
+        end
+        choice = publication_choice(title, decline: :declined, valid: valid)
+        return unless choice && valid.call
+        choice = tower_publication_task(valid) do
+          if choice == :with_attempts && !@server_store.attempt_histories_available?
+            :history_unavailable
+          else
+            policy.remember(run_id, choice)
+          end
+        end
+      end
+      return unless choice && valid.call
+      if choice == :history_unavailable
+        alert(_("Attempt lists are not enabled on the server yet. You can publish the result without the list."))
+        return
+      end
+      @publication_offered[run_id] = true if finished
+      return if choice == :declined
+
+      loop do
+        published = publish_tower_result(replay, run_id, finished: finished, include_attempts: choice == :with_attempts, valid: valid)
+        break if published || !valid.call || !confirm(_("Try publishing the Word Tower score again?")) || !valid.call
       end
     end
 
-    def publish_with_choice(title)
+    def offer_finished_team_tower(replay, run_id, valid)
+      completed = replay.state[:completed].length
+      personal_best = tower_publication_task(valid) { completed > @server_store.best_tower_score(:team) }
+      return unless personal_best && valid.call
+
+      @publication_offered[run_id] = true
+      publish_with_choice(tower_result_title(completed), valid: valid) do |include_attempts|
+        publish_tower_result(replay, run_id, finished: true, include_attempts: include_attempts, valid: valid)
+      end
+    end
+
+    def tower_result_title(completed)
+      _("Publish your Word Tower result? Completed rounds: %{rounds}.") % {rounds: completed}
+    end
+
+    def publish_tower_result(replay, run_id, finished:, include_attempts:, valid:)
+      histories = include_attempts ? KrowaAttemptHistory.rounds(replay) : {}
+      rounds = tower_publication_rounds(replay.state, histories: histories, finished: finished)
+      @leaderboards.publish_tower(run_code: KrowaTowerScore.code(run_id, finished: finished),
+        participants: replay.players, rounds: rounds, finished: finished, valid: valid)
+    end
+
+    def tower_publication(valid)
+      resources = EltenLink::Apps.private_resources(EltenLink::Client.new, @program.server_app_uuid)
+      KrowaTowerPublication.new(resources, valid: valid)
+    end
+
+    def tower_publication_task(valid)
+      result = EltenAPI::Tasks.run(title: _("Checking Word Tower publication"), cancellable: true, show_after: 2) do
+        yield if valid.call
+      end
+      result if valid.call
+    rescue EltenAPI::Tasks::Cancelled
+      nil
+    rescue StandardError => error
+      raise unless error.is_a?(IOError) || error.is_a?(SystemCallError) || GameRoomNetworkErrors.expected?(error)
+      alert(_("Could not check or save the Word Tower publication choice.")) if valid.call
+      nil
+    end
+
+    def publish_with_choice(title, **dialog_options)
+      valid = dialog_options[:valid]
       initial = :with_attempts
       loop do
-        choice = publication_choice(title, initial)
-        return if choice == nil
+        choice = publication_choice(title, initial, **dialog_options)
+        return if choice == nil || (valid && !valid.call)
         # A failed upload returns to the choices. Retrying is another explicit
         # user decision, never an automatic repetition of a network write.
         result = yield(choice == :with_attempts)
@@ -383,9 +515,9 @@ module GameRoomGames
       end
     end
 
-    def publication_choice(title, initial = :with_attempts)
+    def publication_choice(title, initial = :with_attempts, decline: nil, valid: nil)
       selected = nil
-      choices = [:with_attempts, :without_attempts, nil]
+      choices = [:with_attempts, :without_attempts, decline]
       labels = [_("Publish"), _("Publish without attempt list"), _("Do not publish")]
       if initial == :history_conflict
         choices.shift
@@ -395,6 +527,7 @@ module GameRoomGames
         flags: ListBox::Flags::LeftRight, quiet: true)
       accept, cancel = Button.new(_("Choose")), Button.new(_("Cancel"))
       form = GameRoomUI::Form.new([list, accept, cancel], program: @program, quiet: true)
+      form.close_unless(&valid) if valid
       form.accept_button, form.cancel_button = accept, cancel
       form.hide(accept)
       form.hide(cancel)
@@ -404,23 +537,16 @@ module GameRoomGames
       selected
     end
 
-    def tower_publication_rounds(state, histories: {})
+    def tower_publication_rounds(state, histories: {}, finished: true)
       rounds = state[:completed].each_with_index.map do |round, index|
         {word: round[:word], attempts: round[:attempts], solved: true, words: histories[index + 1]}
       end
-      if state[:last_solution]
+      if finished && state[:last_solution]
         rounds << {word: state[:last_solution], attempts: state[:attempts].length, solved: false,
           words: histories[state[:round]]}
       end
       rounds
     end
 
-    def tower_run_code(replay, rounds)
-      source = JSON.generate([
-        replay.players.map { |name| name.to_s.downcase }, replay.state[:started_ms],
-        rounds.map { |round| round.slice(:word, :attempts, :solved) }
-      ])
-      Digest::SHA256.hexdigest(source)
-    end
   end
 end

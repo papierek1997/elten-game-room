@@ -1734,7 +1734,10 @@ class GameRoomLiveSessionStore
   end
 
   def owner_for(table_id)
-    session = active_session(table_id)
+    owner_of_session(active_session(table_id))
+  end
+
+  def owner_of_session(session)
     session_owner = session&.respond_to?(:owner) ? session.owner&.user.to_s : ""
     return session_owner if !session_owner.empty?
 

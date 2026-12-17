@@ -5,6 +5,7 @@ require_relative "../../support/elten_array_shuffle"
 require_relative "../../../games/duck_racing_support/session"
 require_relative "../../../games/duck_racing_support/challenge_bot"
 require_relative "../../../games/duck_racing_support/wire_budget"
+require_relative "../../../games/duck_racing"
 require_relative "../../../content/languages"
 
 include GameRoomTest::Assertions
@@ -701,6 +702,21 @@ check.call("Marshal mid-commit and mid-reveal, continuation and future RNG match
     copy.accept("race", input: {"kind" => "roll"}, at: at + 4)
   end
   assert_equal(1, copies.map { |copy| semantic(copy.state) }.uniq.length)
+end
+
+check.call("Race background music follows the three audio challenges") do
+  game = GameRoomGames::DuckRacing.new
+  %w[simon audio_ball axel_pong copy_number].each do |kind|
+    h = Harness.new(kind: kind, resources: resources)
+    replay = -> { Struct.new(:state).new(h.state) }
+    assert(game.room_background_music?(replay.call), "Background music suppressed in the race")
+    h.challenge
+    assert_equal(kind == 'copy_number', game.room_background_music?(replay.call), "Wrong background during #{kind} preparation")
+    h.begin_round
+    assert_equal(kind == 'copy_number', game.room_background_music?(replay.call), "Wrong background during #{kind} play")
+    h.accept("cancel", seat: 0, reason: "technical", at: 1_300)
+    assert(game.room_background_music?(replay.call), "Background did not return after #{kind}")
+  end
 end
 
 report_dir = File.expand_path("../../../tmp/duck-racing", __dir__)

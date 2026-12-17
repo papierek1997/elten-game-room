@@ -17,7 +17,7 @@ remove = 'Usuń pobrane podkłady dźwiękowe do gier'
   categories = driver.form.fields.first
   before, after = index.zero? ? [download, remove] : [remove, download]
   button = driver.form.fields.find { |field| field.is_a?(Button) && field.label == before }
-  playback = driver.form.fields.find { |field| field.is_a?(CheckBox) && field.label == 'Odtwarzaj pobrane podkłady dźwiękowe do gier' }
+  playback = driver.form.fields.find { |field| field.is_a?(CheckBox) && field.label == 'Odtwarzaj muzykę w Power Games' }
   NativeOptionTest.assert(button && playback && !driver.visible?(button), 'Music download was outside the Sounds category')
   3.times { driver.press([40]) }
   NativeOptionTest.assert(categories.options[categories.index] == 'Dźwięki', 'Could not open Sounds with the keyboard')
@@ -43,10 +43,10 @@ remove = 'Usuń pobrane podkłady dźwiękowe do gier'
       NativeOptionUI.spoken.last.include?("#{original - 1}%"), "Down did not decrease #{label}")
   end
   driver.focus(playback)
-  NativeOptionTest.assert(playback.checked && NativeOptionUI.spoken.last.include?(playback.label),
-    'Downloaded playback did not start checked or was not announced')
+  NativeOptionTest.assert(!playback.checked && NativeOptionUI.spoken.last.include?(playback.label),
+    'Music was not off by default or was not announced')
   driver.press([32])
-  NativeOptionTest.assert(!playback.checked, 'Space did not change downloaded playback')
+  NativeOptionTest.assert(playback.checked, 'Space did not turn on music')
   if index.zero?
     driver.press([27])
     NativeOptionTest.assert(driver.finished.nil?, 'Escape did not discard the playback edit')
@@ -54,7 +54,7 @@ remove = 'Usuń pobrane podkłady dźwiękowe do gier'
     driver.focus(driver.form.accept_button)
     driver.press([13])
     saved = driver.finished
-    NativeOptionTest.assert(saved.fetch('downloaded_game_music') == false, 'Save did not keep the playback edit')
+    NativeOptionTest.assert(saved.fetch('music_enabled') == true, 'Save did not keep the music edit')
     NativeOptionTest.assert(saved.fetch('background_music').values.map { |track| track.fetch('volume') } == [36, 61],
       'Save used the displayed list index instead of the volume')
   end

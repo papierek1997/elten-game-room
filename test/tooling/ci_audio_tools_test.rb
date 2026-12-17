@@ -41,7 +41,7 @@ prefix = <<~'POWERSHELL'
   function Invoke-WebRequest {
     param($Uri, $OutFile, $TimeoutSec)
     $global:ciAudioAttempts++
-    if ($Uri -ne 'https://www.gyan.dev/ffmpeg/builds/packages/ffmpeg-9.0.2-essentials_build.zip') { throw 'Unexpected archive publisher or version' }
+    if ($Uri -ne 'https://github.com/GyanD/codexffmpeg/releases/download/9.0.2/ffmpeg-9.0.2-essentials_build.zip') { throw 'Unexpected archive publisher or version' }
     if ($global:ciAudioMode -eq 'unavailable' -or ($global:ciAudioMode -eq 'retry' -and $global:ciAudioAttempts -eq 1)) {
       throw 'Simulated HTTP 503'
     }

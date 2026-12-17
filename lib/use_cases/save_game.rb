@@ -48,14 +48,14 @@ module GameRoomUseCases
       raise GameRoomSavedGameSaveIntent::ClosePending.new(id)
     end
 
-    def call(table:, table_id:, session:, game:, intent: nil, tournament: nil, visit: nil)
+    def call(table:, table_id:, session:, game:, intent: nil, tournament: nil, visit: nil, &after_save)
       GameRoomTournamentMarker.ensure_savable!(table, session, tournament: tournament)
       if intent
         return intent.with_save_attempt do
           save(table: table, table_id: table_id, session: session, game: game, intent: intent,tournament:tournament)
         end
       end
-      save(table: table, table_id: table_id, session: session, game: game, tournament: tournament, visit: visit)
+      save(table: table, table_id: table_id, session: session, game: game, tournament: tournament, visit: visit, &after_save)
     rescue VisitEnded
       false
     end
@@ -64,6 +64,7 @@ module GameRoomUseCases
 
     def save(table:, table_id:, session:, game:, intent: nil, tournament: nil, visit: nil)
       boundary, attempt = nil, {}
+      saved_replay = nil
       round_paused = session['__round_pause'] == true
       if intent
         intent.check_context!(owner: table['owner'])
@@ -82,7 +83,7 @@ module GameRoomUseCases
         options = intent ? {intent: intent, boundary: boundary, attempt: attempt} : {}
         options[:tournament]=tournament if tournament
         row = @archives.call.put(game: game, table: table, snapshot: confirmed, repository: @repository,
-          now: (confirmed.session['__frozen_at'] || boundary.created_at).to_i, **options)
+          now: (confirmed.session['__frozen_at'] || boundary.created_at).to_i, **options) { |replay| saved_replay = replay }
       rescue StandardError
         release(session, boundary, visit) if boundary && !attempt[:hold_freeze] && !round_paused
         raise
@@ -102,6 +103,7 @@ module GameRoomUseCases
         end
         raise
       end
+      yield saved_replay if block_given?
       true
     end
 

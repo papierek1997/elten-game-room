@@ -39,6 +39,15 @@ The practice buffer retains raw braille cells for validation; the editing field
 receives their back-translation so native focus and navigation can read the
 entered prefix. Presentation never replaces the engine's raw input.
 
+For live observation, Typoholism batches prompts, translated keystrokes and
+audio cues on its own private Communications event lane. Authenticated room
+observers select a human seat and use their local speech and sound settings.
+Late observers receive the current prompt. The reading shortcuts request
+read-only help from the selected player without changing their timers or
+assistance flags. The lane closes on a save or a control change. A public
+LiveSessions table allows observation of solo transcription of pasted text.
+Unrestricted solo writing and unshared personal text on private tables stay local.
+
 Survival leaderboards use two Elten application tables, one for private account
 records and one for scores published with consent. The foreground completion
 hook submits the highest count of correct words from a completed round to the
@@ -230,6 +239,31 @@ require a past Warsaw date confirmed through the server clock and do not
 download today's or future payloads. The local solo gallery retains its
 own best-result attempts independently of public sharing. Match state and
 saved games remain based exclusively on the existing accepted event log.
+
+Word Tower has a single variant with a solo or team mode. Replay normalizes
+the former standalone solo variant. Both modes share a reducer. The round event pins its attempt
+limit revision so imported or resumed historical rounds keep their original
+limits. A confirmed save delivers its frozen, validated public replay to the
+client only after persistence and table closure. The first accepted word
+commitment identifies the run across saves, restores and seat remapping.
+
+The surrender confirmation is bound to the displayed round. On a solved
+reveal, the local presenter queues an SJP lookup ahead of the next round
+announcement. The lookup and its timeout affect local speech and leave
+the authoritative round progression independent of dictionary requests.
+
+Solo Word Tower asks about publication on an eligible save or finish. The
+choice is kept in the account's private resources and used for later saves
+and at the finish. Explicit refusal persists, and Escape leaves the choice
+undecided. Team Word Tower offers publication only at the finish. An offer
+requires a new best published score in that mode.
+
+Solo progress shares only completed rounds. Round details are confirmed
+before each score is appended. The existing score tables store progress and
+completion under versioned codes for the same run. Each ranking keeps the
+highest score per publishing account. On a tie within the same solo run,
+the finished snapshot replaces the in-progress snapshot. Teams rank by
+finished games, including scores from legacy runs.
 
 Withdrawn Krowa nouns have a separate authored list, compiled with the active
 dictionary. They remain recognizable for historical scores and already scored
