@@ -38,13 +38,16 @@ drive = lambda do |&edit|
     sections.index = 3
     sections.trigger(:move)
     sounds = visible_fields(form)
-    switch, list = sounds[1], sounds[2]
+    switch, list, mute, master_volume = sounds[1, 4]
     assert(switch.is_a?(CheckBox) && switch.label == 'Use 3D sound (HRTF) to hear other players around the table',
       '3D sound check box does not open Sounds, followed by the game list')
-    assert(sounds[3].header == 'All Power Games sounds', 'Volume settings do not follow the 3D sound game list')
     assert(list.header == 'Games with 3D sound' &&
       list.options == ['Select all games', 'Deselect all games', 'UNO', 'Chess'],
       'Game list lacks the action rows or lists audio games')
+    assert(mute.is_a?(CheckBox) && mute.label == 'Mute all Power Games sounds',
+      'Master mute does not follow the 3D sound game list')
+    assert(master_volume.is_a?(ListBox) && master_volume.header == 'All Power Games sounds',
+      'Master volume does not follow the mute checkbox')
     edit.call(switch, list)
     form.accept_button.trigger(:press)
   end
