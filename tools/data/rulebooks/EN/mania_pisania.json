@@ -86,6 +86,9 @@
           "en": "During play, you can have words read aloud (Ctrl+O) or spelled out (Ctrl+L), and use other shortcuts to repeat parts of the text. Check the shortcuts list to discover all the available commands."
         },
         {
+          "en": "As an observer, you hear the selected player's prompts, typing and mistakes using your own Typoholism settings. Use number keys 1–8 to select a player in seating order. Depending on the mode, you can use the same shortcuts as the player to repeat or spell the current word, read what remains of the word or sentence, and check progress. You can listen to a solo game with pasted text when its table is public."
+        },
+        {
           "en": "When transcribing texts, you don't have to match letter case or reproduce every decorative typographic character. The game accepts simpler keyboard equivalents for all types of quotation marks, spaces, dashes and ellipses.\nIf the text contains numbers, the game will tell you to enter them as digits."
         },
         {
@@ -315,7 +318,7 @@
           "en": "You can follow Elten's settings, have characters read aloud, have words read aloud, hear both characters and words, or turn echo off entirely."
         },
         {
-          "en": "These changes apply only to the typing field during the game.\nAnother setting controls how the game informs you about mistakes."
+          "en": "Typing echo applies when you play and when you observe.\nAnother setting controls how the game informs you about mistakes."
         },
         {
           "en": "Spoken and sound notifications are independent. You can enable both, choose just one or turn notifications off completely.\nThe final option is a music volume slider ranging from 0 to 100 percent."
@@ -433,6 +436,30 @@
         },
         {
           "en": "- Ctrl+Shift+;: Read the rest of the sentence (Free Typing)."
+        },
+        {
+          "en": "- 1: While observing, listen to player 1."
+        },
+        {
+          "en": "- 2: While observing, listen to player 2."
+        },
+        {
+          "en": "- 3: While observing, listen to player 3."
+        },
+        {
+          "en": "- 4: While observing, listen to player 4."
+        },
+        {
+          "en": "- 5: While observing, listen to player 5."
+        },
+        {
+          "en": "- 6: While observing, listen to player 6."
+        },
+        {
+          "en": "- 7: While observing, listen to player 7."
+        },
+        {
+          "en": "- 8: While observing, listen to player 8."
         },
         {
           "en": "- Alt+S: Read progress."

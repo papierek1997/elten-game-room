@@ -5,6 +5,10 @@ require_relative '../../../lib/mania_pisania/practice'
 game = GameRoomGames::ManiaPisania.new
 h = NativeRoomHarness.new(game:game,users:%w[Alice Bob],options:{'variant'=>'words','word_language'=>'en'})
 h.start
+assert(h.replay('Alice').table_public, 'Public table visibility did not reach Typoholism')
+h.core.visibility = :private
+assert(!h.replay('Alice').table_public, 'Private table was advertised as public')
+h.core.visibility = :public
 h.add_client('Watcher'); h.join('Watcher')
 h.as('Alice') do
   h.transports['Alice'].set_observer(h.table,true,actor:'Alice',subject:'Watcher')
@@ -25,6 +29,7 @@ begin
   step(h,runners['Watcher'],'Watcher',count:3)
   replay = h.replay('Watcher')
   assert(replay.state[:phase] == :active && replay.players == %w[Alice Bob], 'An observing host could not start without becoming a player')
+  assert(GameRoomSnapshot.copy(replay).table_public, 'The presentation snapshot lost the public table’s visibility')
   assert(game.room_background_music?(replay), 'Random Words suppressed the room background')
   save_id = 'abc123' * 5 + '00'
   request = {'action'=>'save_begin','save_id'=>save_id,'round'=>replay.state[:round],'owner'=>'Watcher'}
