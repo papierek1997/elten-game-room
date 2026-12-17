@@ -600,7 +600,7 @@ msgstr "%{from} → %{to}, кубик %{die}"
 msgid "%{game} (%{waiting}/%{total})"
 msgstr "%{game} (%{waiting}/%{total})"
 
-#: lib/game_room_screens.rb:804
+#: lib/game_room_screens.rb:810
 msgid "%{game} rules"
 msgstr "Правила игры «%{game}»"
 
@@ -616,7 +616,7 @@ msgstr "%{game}, %{table}"
 msgid "%{game}: %{mode}"
 msgstr "%{game}: %{mode}"
 
-#: lib/game_room_screens.rb:817
+#: lib/game_room_screens.rb:823
 msgid "%{game}: %{section}"
 msgstr "%{game}: %{section}"
 
@@ -7979,7 +7979,7 @@ msgstr "Все четыре времени года"
 msgid "All game background music"
 msgstr "Вся фоновая музыка в играх"
 
-#: lib/game_room_screens.rb:420
+#: lib/game_room_screens.rb:414
 msgid "All games"
 msgstr "Все игры"
 
@@ -8807,7 +8807,7 @@ msgstr "Оценено."
 msgid "Assign automatically"
 msgstr "Назначить автоматически"
 
-#: lib/game_room_screens.rb:684 lib/game_room_screens.rb:689
+#: lib/game_room_screens.rb:690 lib/game_room_screens.rb:695
 msgid "Assign or edit"
 msgstr "Назначить или изменить"
 
@@ -9028,11 +9028,11 @@ msgstr "Настройки «Аудио Мяча»"
 msgid "Audio Ball."
 msgstr "Аудио Мяч."
 
-#: lib/game_room_screens.rb:420
+#: lib/game_room_screens.rb:414
 msgid "Audio games only"
 msgstr "Только аудиоигры"
 
-#: lib/audio_tutorial.rb:53 lib/game_room_screens.rb:802
+#: lib/audio_tutorial.rb:53 lib/game_room_screens.rb:808
 msgid "Audio tutorial"
 msgstr "Аудиоурок"
 
@@ -9279,7 +9279,7 @@ msgstr "B: прочитать текущий аукцион."
 msgid "B: respond to the buzzer."
 msgstr "B: ответить на сигнальную карту."
 
-#: __app.rb:1847 __app.rb:1891 games/krowa_support/leaderboards.rb:45 lib/game_room_presence_screen.rb:19 lib/game_room_screens.rb:807 lib/game_room_screens.rb:824 lib/game_screen.rb:871 lib/game_screen.rb:914 lib/game_statistics_screen.rb:116 lib/game_statistics_screen.rb:18 lib/game_statistics_screen.rb:69 lib/recordings/ui.rb:271 lib/sports_rankings/screen.rb:236 lib/sports_rankings/screen.rb:49 lib/sports_rankings/screen.rb:80 lib/table_voice_screen.rb:159 lib/table_voice_screen.rb:177 lib/tournaments/draft_preview.rb:24 lib/tournaments/draft_preview.rb:77 lib/tournaments/draft_screen.rb:26 lib/tournaments/local_fixed_team_execution_details.rb:19 lib/tournaments/local_fixed_team_execution_screen.rb:103 lib/tournaments/local_fixed_team_plan_screen.rb:69 lib/tournaments/local_game_choice_dialog.rb:28 lib/tournaments/local_individual_plan_screen.rb:25 lib/tournaments/local_organizer_decision_screen.rb:28 lib/tournaments/local_participant_manager.rb:16 lib/tournaments/local_realtime_game_dialog.rb:44 lib/tournaments/local_test_hub.rb:58 lib/tournaments/local_tournament_overview.rb:26 lib/tournaments/match_entry_screen.rb:280 lib/tournaments/match_entry_screen.rb:375 lib/tournaments/operations_screen.rb:60 lib/tournaments/participant_manager.rb:20 lib/tournaments/partner_choice.rb:55 lib/tournaments/public_preview.rb:127 lib/tournaments/public_preview.rb:190 lib/tournaments/public_preview.rb:211 lib/tournaments/public_screen.rb:83 lib/tournaments/server_proposal_screen.rb:31 lib/tournaments/server_schedule_overview.rb:331 lib/tournaments/server_schedule_overview.rb:39 lib/tournaments/server_trial_hub.rb:33 lib/tournaments/tournament_invitation_screen.rb:13 lib/tournaments/tournament_invite_picker.rb:24 lib/tournaments/tournament_setup_editor.rb:122
+#: __app.rb:1847 __app.rb:1891 games/krowa_support/leaderboards.rb:45 lib/game_room_presence_screen.rb:19 lib/game_room_screens.rb:813 lib/game_room_screens.rb:830 lib/game_screen.rb:871 lib/game_screen.rb:914 lib/game_statistics_screen.rb:116 lib/game_statistics_screen.rb:18 lib/game_statistics_screen.rb:69 lib/recordings/ui.rb:271 lib/sports_rankings/screen.rb:236 lib/sports_rankings/screen.rb:49 lib/sports_rankings/screen.rb:80 lib/table_voice_screen.rb:159 lib/table_voice_screen.rb:177 lib/tournaments/draft_preview.rb:24 lib/tournaments/draft_preview.rb:77 lib/tournaments/draft_screen.rb:26 lib/tournaments/local_fixed_team_execution_details.rb:19 lib/tournaments/local_fixed_team_execution_screen.rb:103 lib/tournaments/local_fixed_team_plan_screen.rb:69 lib/tournaments/local_game_choice_dialog.rb:28 lib/tournaments/local_individual_plan_screen.rb:25 lib/tournaments/local_organizer_decision_screen.rb:28 lib/tournaments/local_participant_manager.rb:16 lib/tournaments/local_realtime_game_dialog.rb:44 lib/tournaments/local_test_hub.rb:58 lib/tournaments/local_tournament_overview.rb:26 lib/tournaments/match_entry_screen.rb:280 lib/tournaments/match_entry_screen.rb:375 lib/tournaments/operations_screen.rb:60 lib/tournaments/participant_manager.rb:20 lib/tournaments/partner_choice.rb:55 lib/tournaments/public_preview.rb:127 lib/tournaments/public_preview.rb:190 lib/tournaments/public_preview.rb:211 lib/tournaments/public_screen.rb:83 lib/tournaments/server_proposal_screen.rb:31 lib/tournaments/server_schedule_overview.rb:331 lib/tournaments/server_schedule_overview.rb:39 lib/tournaments/server_trial_hub.rb:33 lib/tournaments/tournament_invitation_screen.rb:13 lib/tournaments/tournament_invite_picker.rb:24 lib/tournaments/tournament_setup_editor.rb:122
 msgid "Back"
 msgstr "Назад"
 
@@ -9297,7 +9297,7 @@ msgstr "Вернуться за стол"
 msgid "Backgammon"
 msgstr "Нарды"
 
-#: lib/game_room_screens.rb:562
+#: lib/game_room_screens.rb:568
 msgid "Background volume"
 msgstr "Громкость фона"
 
@@ -10666,7 +10666,7 @@ msgstr "Спокойный (короткий поиск)"
 msgid "Calza: exact calls can recover a die"
 msgstr "Calza: точное количество может вернуть кость"
 
-#: __app.rb:1417 __app.rb:2518 __app.rb:4021 games/krowa_support/client.rb:252 games/krowa_support/client.rb:528 games/krowa_support/leaderboards.rb:248 games/rummy_ui.rb:26 lib/audio_ball/settings.rb:25 lib/axel_pong/settings.rb:43 lib/darts/settings.rb:45 lib/game_option_editor.rb:73 lib/game_room_screens.rb:414 lib/game_room_ui.rb:159 lib/game_screen.rb:774 lib/game_screen.rb:823 lib/game_surfaces/billiards_surface.rb:406 lib/game_surfaces/word_board.rb:208 lib/krowa_word_proposals.rb:119 lib/mania_pisania/client.rb:401 lib/mania_pisania/client.rb:888 lib/mania_pisania/text_import_dialog.rb:18 lib/quiz_contributions/views.rb:153 lib/quiz_contributions/views.rb:174 lib/table_voice_screen.rb:202 lib/tournaments/draft_details_editor.rb:123 lib/tournaments/draft_details_editor.rb:35 lib/tournaments/draft_editor.rb:42 lib/tournaments/local_fixed_team_execution_details.rb:40 lib/tournaments/local_fixed_team_execution_details.rb:68 lib/tournaments/local_test_dialogs.rb:182 lib/tournaments/local_test_dialogs.rb:213 lib/tournaments/match_entry_screen.rb:386 lib/tournaments/public_preview.rb:104 lib/tournaments/publication_editor.rb:82 lib/tournaments/server_forfeit_screen.rb:183 lib/tournaments/server_forfeit_screen.rb:207 lib/tournaments/server_forfeit_screen.rb:217 lib/tournaments/server_forfeit_screen.rb:30 lib/tournaments/server_forfeit_screen.rb:62 lib/tournaments/server_forfeit_screen.rb:86 lib/tournaments/tournament_dates_editor.rb:75 lib/tournaments/tournament_setup_editor.rb:32
+#: __app.rb:1417 __app.rb:2518 __app.rb:4021 games/krowa_support/client.rb:252 games/krowa_support/client.rb:528 games/krowa_support/leaderboards.rb:248 games/rummy_ui.rb:26 lib/audio_ball/settings.rb:25 lib/axel_pong/settings.rb:43 lib/darts/settings.rb:45 lib/game_option_editor.rb:73 lib/game_room_screens.rb:408 lib/game_room_ui.rb:159 lib/game_screen.rb:774 lib/game_screen.rb:823 lib/game_surfaces/billiards_surface.rb:406 lib/game_surfaces/word_board.rb:208 lib/krowa_word_proposals.rb:119 lib/mania_pisania/client.rb:401 lib/mania_pisania/client.rb:888 lib/mania_pisania/text_import_dialog.rb:18 lib/quiz_contributions/views.rb:153 lib/quiz_contributions/views.rb:174 lib/table_voice_screen.rb:202 lib/tournaments/draft_details_editor.rb:123 lib/tournaments/draft_details_editor.rb:35 lib/tournaments/draft_editor.rb:42 lib/tournaments/local_fixed_team_execution_details.rb:40 lib/tournaments/local_fixed_team_execution_details.rb:68 lib/tournaments/local_test_dialogs.rb:182 lib/tournaments/local_test_dialogs.rb:213 lib/tournaments/match_entry_screen.rb:386 lib/tournaments/public_preview.rb:104 lib/tournaments/publication_editor.rb:82 lib/tournaments/server_forfeit_screen.rb:183 lib/tournaments/server_forfeit_screen.rb:207 lib/tournaments/server_forfeit_screen.rb:217 lib/tournaments/server_forfeit_screen.rb:30 lib/tournaments/server_forfeit_screen.rb:62 lib/tournaments/server_forfeit_screen.rb:86 lib/tournaments/tournament_dates_editor.rb:75 lib/tournaments/tournament_setup_editor.rb:32
 msgid "Cancel"
 msgstr "Отмена"
 
@@ -10729,7 +10729,7 @@ msgstr "Не удалось изменить частоту музыки выж�
 msgid "Cannot open survival music."
 msgstr "Не удалось открыть музыку выживания."
 
-#: lib/game_room_screens.rb:592
+#: lib/game_room_screens.rb:598
 msgid "Cannot open this background file. Choose a supported audio or MIDI file."
 msgstr "Не удалось открыть фон. Выберите поддерживаемый аудио- или MIDI-файл."
 
@@ -12597,7 +12597,7 @@ msgstr "Компания водоснабжения"
 msgid "Clear"
 msgstr "Чистый"
 
-#: lib/game_room_screens.rb:686
+#: lib/game_room_screens.rb:692
 msgid "Clear assignment"
 msgstr "Отменить назначение"
 
@@ -14904,7 +14904,7 @@ msgstr "Не покупать этот участок"
 msgid "Do not collect rent while in jail"
 msgstr "Не получать арендную плату в тюрьме"
 
-#: lib/game_room_screens.rb:420
+#: lib/game_room_screens.rb:414
 msgid "Do not mute"
 msgstr "Не отключать"
 
@@ -17682,6 +17682,10 @@ msgstr "Исправлена редкая ошибка в Makao с включё�
 msgid "Fixed a shortcut conflict in Rummy during the break between rounds. The host can pause and resume the game with Shift+P."
 msgstr "В игре «Румми» исправлен конфликт сочетаний клавиш во время перерыва между раундами. Хозяин стола может приостановить и возобновить игру сочетанием Shift+P."
 
+#: lib/game_room_changelog.rb:1022
+msgid "Fixed an error that could occur when you pressed Tab to move to the chat history in newer versions of ELTEN."
+msgstr "Исправлена ошибка, которая могла возникать в новых версиях ELTEN при переходе к истории чата клавишей Tab."
+
 #: lib/game_room_changelog.rb:445
 msgid "Fixed an error that could prevent Krowa from opening after Duck Racing was added."
 msgstr "Исправлена ошибка, из-за которой после добавления Утиных гонок могла не открываться игра Krowa."
@@ -18275,15 +18279,15 @@ msgstr "Французское: один ноль и la partage"
 msgid "From auction to the last trick"
 msgstr "От аукциона до последней взятки"
 
-#: lib/game_room_screens.rb:609
+#: lib/game_room_screens.rb:615
 msgid "From contacts"
 msgstr "От контактов"
 
-#: lib/game_room_screens.rb:609
+#: lib/game_room_screens.rb:615
 msgid "From everyone"
 msgstr "От всех"
 
-#: lib/game_room_screens.rb:609
+#: lib/game_room_screens.rb:615
 msgid "From nobody"
 msgstr "Ни от кого"
 
@@ -18578,7 +18582,7 @@ msgstr "Настройки игры"
 msgid "Game sounds"
 msgstr "Звуки игры"
 
-#: lib/game_room_screens.rb:562
+#: lib/game_room_screens.rb:568
 msgid "Game soundtrack volume"
 msgstr "Громкость музыки для игр"
 
@@ -18630,7 +18634,7 @@ msgstr "Завершено игр: %{count}"
 msgid "Games covered by lobby messages"
 msgstr "Игры, для которых объявляются события зала"
 
-#: lib/game_room_screens.rb:404
+#: lib/game_room_screens.rb:398
 msgid "Games shown on the main screen"
 msgstr "Игры на главном экране"
 
@@ -18642,7 +18646,7 @@ msgstr "Начато игр: %{count}"
 msgid "Games to resume"
 msgstr "Партии для продолжения"
 
-#: lib/game_room_screens.rb:631
+#: lib/game_room_screens.rb:637
 msgid "Games with 3D sound"
 msgstr "Игры с 3D-звуком"
 
@@ -19930,6 +19934,10 @@ msgstr "Клавиша V теперь открывает карту Утиных
 msgid "In Duck Racing, a change of host no longer skips or repeats a frozen player's missed turn, and the final lap is announced only once."
 msgstr "В «Утиных гонках» после смены ведущего замороженный игрок пропускает положенное число ходов. О начале последнего круга сообщается только один раз."
 
+#: lib/game_room_changelog.rb:1028
+msgid "In Duck Racing, background music pauses during the Simon, Audio Ball and Axel Pong challenges."
+msgstr "В «Утиных гонках» фоновая музыка приостанавливается на время испытаний Simon, Audio Ball и Axel Pong."
+
 #: lib/game_room_changelog.rb:464
 msgid "In Duck Racing, each player now starts Simon, Repeat the rhythm and Hit the duck independently, without waiting for everyone to confirm readiness. You can try the sounds before starting. Results are compared after everyone finishes."
 msgstr "В Утиных гонках каждый игрок теперь самостоятельно начинает свою попытку в испытаниях «Саймон», «Повторите ритм» и «Попадите в утку», не дожидаясь готовности остальных. Перед началом можно попробовать звуки. Результаты сравниваются, когда все закончат."
@@ -20141,6 +20149,10 @@ msgstr "В режиме выживания Клавомании личные р�
 #: lib/game_room_changelog.rb:983
 msgid "In Typoholism, improved how the game saves your place in books, resumes exercises and transfers texts when the host changes."
 msgstr "В Клавомании исправлены ошибки при сохранении позиции в книге, возобновлении упражнений и передаче текстов при смене хозяина стола."
+
+#: lib/game_room_changelog.rb:1023
+msgid "In Typoholism, observers can now hear the selected player’s prompts, typing and mistakes. Press 1 to 8 to switch players."
+msgstr "Наблюдая за игрой в «Клавоманию», вы услышите задания, ввод текста и ошибки выбранного игрока. Для выбора игрока нажмите клавишу от 1 до 8."
 
 #: lib/game_room_changelog.rb:729
 msgid "In Typoholism, your own text remains available for reading, selection and copying during the current session, including after the round ends."
@@ -20448,7 +20460,7 @@ msgstr "В этом режиме вы перепечатываете выбра�
 msgid "In turn-based challenges, the starting player is chosen at random."
 msgstr "В пошаговых испытаниях начинающий игрок выбирается случайно."
 
-#: lib/game_room_screens.rb:559
+#: lib/game_room_screens.rb:565
 msgid "In-game background"
 msgstr "Фон во время игры"
 
@@ -21220,7 +21232,7 @@ msgstr "Порядок посева плей-офф (по одному прош�
 msgid "Knockout seeding"
 msgstr "Посев плей-офф"
 
-#: lib/game_room_screens.rb:430
+#: lib/game_room_screens.rb:424
 msgid "Known languages"
 msgstr "Известные языки"
 
@@ -21930,7 +21942,7 @@ msgstr "Загрузка локальных тестовых операций"
 msgid "Loading local test tournaments"
 msgstr "Загрузка локальных тестовых турниров"
 
-#: lib/game_room_screens.rb:642
+#: lib/game_room_screens.rb:648
 msgid "Loading notification settings"
 msgstr "Загрузка настроек уведомлений"
 
@@ -23031,7 +23043,7 @@ msgstr "Промах: два очка сопернику."
 msgid "Missing reveals count as blank answers: %{players}."
 msgstr "Нераскрытые ответы считаются пустыми: %{players}."
 
-#: lib/game_room_screens.rb:435
+#: lib/game_room_screens.rb:429
 msgid "Missing translations use other known languages, then English. Close ELTEN completely and start it again to apply language changes; F12 is not enough."
 msgstr "Недостающие переводы берутся из других известных языков, затем из английского. Чтобы применить смену языка, полностью закройте ELTEN и запустите его снова; F12 недостаточно."
 
@@ -23361,6 +23373,10 @@ msgstr "Музыкальная группа"
 msgid "Music in Power Games is now off by default. To turn it back on, press Shift+F7 or use Settings, under Sounds."
 msgstr "Теперь музыка в Power Games по умолчанию выключена. Чтобы снова её включить, нажмите Shift+F7 или откройте раздел «Звуки» в настройках."
 
+#: lib/game_room_changelog.rb:1027
+msgid "Music is now off by default. Press Shift+F7 to turn it on or off, and Shift+F5 or Shift+F6 to adjust its volume."
+msgstr "Музыка теперь по умолчанию выключена. Нажмите Shift+F7, чтобы включить или выключить её. Громкость можно изменить сочетаниями Shift+F5 и Shift+F6."
+
 #: games/krowa_support/client.rb:248 lib/mania_pisania/client.rb:398
 msgid "Music volume"
 msgstr "Громкость музыки"
@@ -23369,11 +23385,11 @@ msgstr "Громкость музыки"
 msgid "Musical instrument"
 msgstr "Музыкальный инструмент"
 
-#: lib/game_room_screens.rb:398
+#: lib/game_room_screens.rb:392
 msgid "Mute all Power Games sounds"
 msgstr "Отключить все звуки Power Games"
 
-#: lib/game_room_screens.rb:421
+#: lib/game_room_screens.rb:415
 msgid "Mute game sounds when switching to another window"
 msgstr "Отключать звуки игр при переходе в другое окно"
 
@@ -23573,7 +23589,7 @@ msgstr "Новые столы требуют Game Room 2.0 для всех уч�
 msgid "New word: %{word}. Type the whole sequence from the beginning."
 msgstr "Новое слово: %{word}. Наберите всю последовательность с начала."
 
-#: lib/game_room_screens.rb:643
+#: lib/game_room_screens.rb:649
 msgid "New-table notification settings could not be loaded. Reopen Settings to try again. Other settings can still be changed."
 msgstr "Не удалось загрузить настройки уведомлений о новых столах. Снова откройте Настройки, чтобы повторить попытку. Остальные настройки по-прежнему можно менять."
 
@@ -24240,7 +24256,7 @@ msgstr "Корабль ещё не был размещён."
 msgid "No ship you still own fits from %{field}."
 msgstr "Ни один из оставшихся кораблей нельзя разместить от клетки %{field}."
 
-#: lib/game_room_screens.rb:748 lib/game_room_ui.rb:475
+#: lib/game_room_screens.rb:754 lib/game_room_ui.rb:475
 msgid "No shortcuts are available on this screen."
 msgstr "На этом экране нет сочетаний клавиш."
 
@@ -24347,7 +24363,7 @@ msgctxt "categories"
 msgid "Non-alcoholic drink"
 msgstr "Безалкогольный напиток"
 
-#: __app.rb:3993 games/poker.rb:1792 lib/game_option_values.rb:105 lib/game_room_screens.rb:587 lib/mania_pisania/client.rb:399
+#: __app.rb:3993 games/poker.rb:1792 lib/game_option_values.rb:105 lib/game_room_screens.rb:593 lib/mania_pisania/client.rb:399
 msgid "None"
 msgstr "Нет"
 
@@ -24490,7 +24506,7 @@ msgstr "В настройках уведомлений появился Чёрн
 msgid "Notify me about games on public tables"
 msgstr "Уведомлять меня об играх за публичными столами"
 
-#: lib/game_room_screens.rb:621
+#: lib/game_room_screens.rb:627
 msgid "Notify me about new tables only from contacts"
 msgstr "Уведомлять меня о создании новых столов только пользователями из списка контактов"
 
@@ -24956,7 +24972,7 @@ msgstr "Учитываются только взятки сверх первых
 msgid "Only the tricks promised beyond the first six earn contract points. If you make your contract, they are worth:"
 msgstr "Выполненный контракт приносит очки за обещанные взятки сверх первых шести:"
 
-#: __app.rb:1846 games/krowa_support/leaderboards.rb:349 games/krowa_support/leaderboards.rb:44 lib/game_room_screens.rb:111 lib/game_room_screens.rb:806 lib/game_statistics_screen.rb:18 lib/mania_pisania/client.rb:888 lib/quiz_contributions/views.rb:152 lib/recordings/ui.rb:270 lib/recordings/ui.rb:46 lib/sports_rankings/screen.rb:49
+#: __app.rb:1846 games/krowa_support/leaderboards.rb:349 games/krowa_support/leaderboards.rb:44 lib/game_room_screens.rb:111 lib/game_room_screens.rb:812 lib/game_statistics_screen.rb:18 lib/mania_pisania/client.rb:888 lib/quiz_contributions/views.rb:152 lib/recordings/ui.rb:270 lib/recordings/ui.rb:46 lib/sports_rankings/screen.rb:49
 msgid "Open"
 msgstr "Открыть"
 
@@ -25995,7 +26011,7 @@ msgstr "Сыграйте зелёный свет, чтобы начать дви
 msgid "Play a random two-player challenge against your opponent."
 msgstr "Пройдите случайное испытание вдвоём с выбранным соперником."
 
-#: lib/game_room_screens.rb:418
+#: lib/game_room_screens.rb:412
 msgid "Play a sound for my turn outside the table window"
 msgstr "Воспроизводить звук моего хода, когда открыто другое окно"
 
@@ -26073,7 +26089,7 @@ msgstr "Играть в следующей партии"
 msgid "Play in two partnerships. The opening player chooses trumps or passes the choice to their partner. The winner of each trick leads the next."
 msgstr "Играют две пары. Начинающий выбирает козырь или передаёт выбор партнёру. Победитель каждой взятки ходит следующим."
 
-#: lib/game_room_screens.rb:396
+#: lib/game_room_screens.rb:390
 msgid "Play music in Power Games"
 msgstr "Воспроизводить музыку в Power Games"
 
@@ -26742,7 +26758,7 @@ msgstr "Power Games"
 msgid "Power Games also ends the game automatically on threefold repetition, after 50 moves by each side without a pawn move or capture, and in the insufficient-material positions recognised by the program. You do not have to claim these draws. There is no chess clock or alternative chess variant in the current game."
 msgstr "Игровая комната также автоматически завершает игру при тройном повторении, после 50 ходов каждой стороны без движения пешки или взятия фигуры, и в ситуациях с недостатком материала, распознаваемых программой. Вам не нужно заявлять о таких ничьих. В текущей игре нет шахматных часов или альтернативного шахматного варианта."
 
-#: lib/game_room_screens.rb:559
+#: lib/game_room_screens.rb:565
 msgid "Power Games background"
 msgstr "Фон Power Games"
 
@@ -27042,7 +27058,7 @@ msgstr "Enter в списке фишек бросает кубик или выб
 msgid "Press Enter on the pawn list to roll. If exactly one pawn can move, it moves automatically. If several pawns can move, the list shows only those choices together with their destinations; use the Arrow keys and Enter to choose."
 msgstr "Нажмите Enter в списке фишек для броска. Если ходить может только одна фишка, она переместится автоматически. Если несколько, список покажет только допустимые варианты с полями назначения; выбирайте стрелками и Enter."
 
-#: lib/game_room_screens.rb:720
+#: lib/game_room_screens.rb:726
 msgid "Press Enter to assign."
 msgstr "Нажмите Enter для назначения."
 
@@ -27054,7 +27070,7 @@ msgstr "Нажмите Enter, чтобы начать."
 msgid "Press Enter to bid."
 msgstr "Нажмите Enter, чтобы сделать заявку."
 
-#: lib/game_room_screens.rb:720
+#: lib/game_room_screens.rb:726
 msgid "Press Enter to edit."
 msgstr "Нажмите Enter для редактирования."
 
@@ -27283,7 +27299,7 @@ msgstr "Результаты предыдущего этапа турнира"
 msgid "Previous trick: %{cards}. Won by %{seat}."
 msgstr "Предыдущая взятка: %{cards}. Взятку взял %{seat}."
 
-#: lib/game_room_screens.rb:427
+#: lib/game_room_screens.rb:421
 msgid "Primary interface language"
 msgstr "Основной язык интерфейса"
 
@@ -28040,7 +28056,7 @@ msgstr "Прочитать силу удара"
 msgid "Read submitted version"
 msgstr "Прочитать отправленную версию"
 
-#: lib/game_room_screens.rb:416
+#: lib/game_room_screens.rb:410
 msgid "Read table messages outside the table window"
 msgstr "Читать сообщения стола вне его окна"
 
@@ -30007,7 +30023,7 @@ msgstr "Бутерброд"
 msgid "Sarajevo Railway Station"
 msgstr "Вокзал Сараево"
 
-#: games/krowa_support/client.rb:252 lib/audio_ball/settings.rb:25 lib/axel_pong/settings.rb:43 lib/darts/settings.rb:45 lib/game_room_screens.rb:413 lib/mania_pisania/client.rb:401 lib/quiz_contributions/controller.rb:192 lib/quiz_contributions/views.rb:173
+#: games/krowa_support/client.rb:252 lib/audio_ball/settings.rb:25 lib/axel_pong/settings.rb:43 lib/darts/settings.rb:45 lib/game_room_screens.rb:407 lib/mania_pisania/client.rb:401 lib/quiz_contributions/controller.rb:192 lib/quiz_contributions/views.rb:173
 msgid "Save"
 msgstr "Сохранить"
 
@@ -30551,11 +30567,11 @@ msgstr "Отметьте хотя бы одного человека."
 msgid "Select at least one word."
 msgstr "Выберите хотя бы одно слово."
 
-#: lib/game_room_screens.rb:566
+#: lib/game_room_screens.rb:572
 msgid "Select background audio or MIDI file"
 msgstr "Выберите аудио- или MIDI-файл фона"
 
-#: lib/game_room_screens.rb:586
+#: lib/game_room_screens.rb:592
 msgid "Select background file: %{file}"
 msgstr "Выбрать файл фона: %{file}"
 
@@ -30582,7 +30598,7 @@ msgstr "Выбрать следующий прицельный шар"
 msgid "Select the previous object ball"
 msgstr "Выбрать предыдущий прицельный шар"
 
-#: lib/game_room_screens.rb:691
+#: lib/game_room_screens.rb:697
 msgid "Select this table shortcut for editing"
 msgstr "Выбрать это сочетание клавиш для стола и изменить его"
 
@@ -31489,15 +31505,15 @@ msgstr "Тип удара"
 msgid "Show Game Room on the ELTEN main screen"
 msgstr "Показывать Game Room на главном экране ELTEN"
 
-#: lib/game_room_screens.rb:401
+#: lib/game_room_screens.rb:395
 msgid "Show Power Games on the ELTEN main screen"
 msgstr "Показывать Power Games на главном экране ELTEN"
 
-#: lib/game_room_screens.rb:406
+#: lib/game_room_screens.rb:400
 msgid "Show full or unavailable tables"
 msgstr "Показывать заполненные и недоступные столы"
 
-#: lib/game_room_screens.rb:610
+#: lib/game_room_screens.rb:616
 msgid "Show invitation notifications from"
 msgstr "Показывать уведомления о приглашениях"
 
@@ -31505,7 +31521,7 @@ msgstr "Показывать уведомления о приглашениях"
 msgid "Show matches"
 msgstr "Показать матчи"
 
-#: lib/game_room_screens.rb:410
+#: lib/game_room_screens.rb:404
 msgid "Show only tables created by contacts"
 msgstr "Показывать только столы, созданные контактами"
 
@@ -32934,7 +32950,7 @@ msgstr "Настройки стола и завершение"
 msgid "Table settings offer two pairs with four players, or teams of two or three with six. Partners take turns between opposing players and share captured cards, scopas and points. Each team counts as one side for every scoring rule."
 msgstr "В настройках стола можно выбрать две пары при четырёх игроках или команды по два или три человека при шести. Партнёры ходят по очереди с соперниками и совместно собирают карты, скопы и очки. Во всех правилах подсчёта очков каждая команда считается одной стороной."
 
-#: lib/game_room_screens.rb:681
+#: lib/game_room_screens.rb:687
 msgid "Table shortcuts"
 msgstr "Сочетания клавиш для стола"
 
@@ -33352,6 +33368,10 @@ msgstr "Тексты и прохождение"
 #: lib/game_room_changelog.rb:485
 msgid "Thank you to Zuzler for reporting problems with quiz questions!"
 msgstr "Спасибо Zuzler за сообщения об ошибках в вопросах викторины!"
+
+#: lib/game_room_changelog.rb:1029
+msgid "Thanks to paulinux for the changes to Typoholism, Krowa and the sound controls, and to Peterman for suggesting solo play in Word Tower!"
+msgstr "Спасибо paulinux за изменения в «Клавомании», «Крове» и управлении звуком, а также Peterman за идею одиночной игры в «Башню слов»!"
 
 #: lib/game_room_changelog.rb:721
 msgid "Thanks to td-programs for the Krowa, Braille echo and table-role improvements!"
@@ -35682,7 +35702,7 @@ msgstr "Общая дорожка состоит из 52 клеток. В пор
 msgid "The ship does not fit there."
 msgstr "Корабль туда не помещается."
 
-#: __app.rb:3494 lib/game_room_screens.rb:729
+#: __app.rb:3494 lib/game_room_screens.rb:735
 msgid "The shortcut could not be saved. Please try again."
 msgstr "Не удалось сохранить сочетание клавиш. Попробуйте ещё раз."
 
@@ -38917,7 +38937,7 @@ msgstr "Верхняя секция: %{points} от 63."
 msgid "Upper-section bonus: %{points}."
 msgstr "Бонус за верхнюю секцию: %{points}."
 
-#: lib/game_room_screens.rb:629
+#: lib/game_room_screens.rb:635
 msgid "Use 3D sound (HRTF) to hear other players around the table"
 msgstr "Использовать 3D-звук (HRTF), чтобы слышать других игроков вокруг стола"
 
@@ -38940,6 +38960,10 @@ msgstr "Используйте «Проверить состояние» для 
 #: lib/game_room_changelog.rb:193
 msgid "Use Ctrl+Comma and Ctrl+Period for the previous and next entry in the selected history category; Ctrl+Shift+Comma and Ctrl+Shift+Period change the category. Ctrl+Home and Ctrl+End read its first and last entry. These shortcuts leave normal editing intact in chat. New history entries preserve your reading position and selection."
 msgstr "Используйте Ctrl+Запятую и Ctrl+Точка для предыдущей и следующей записи в выбранной категории истории; Ctrl+Shift+Запятая и Ctrl+Shift+Точка меняют категорию. Ctrl+Home и Ctrl+End считывают первую и последнюю записи. Эти сочетания клавиш сохраняют нормальное редактирование в чате. Новые исторические записи сохраняют вашу позицию чтения и выбор."
+
+#: lib/game_room_changelog.rb:1026
+msgid "Use Ctrl+F5 and Ctrl+F6 to adjust the volume of all Power Games sounds. Ctrl+F7 mutes or restores them."
+msgstr "Сочетания Ctrl+F5 и Ctrl+F6 меняют громкость всех звуков Power Games. Нажмите Ctrl+F7, чтобы отключить звук или снова включить его."
 
 #: lib/mania_pisania/client.rb:399
 msgid "Use Elten setting"
@@ -40486,6 +40510,10 @@ msgstr "Таблица лидеров Башни слов"
 msgid "Word Tower mode"
 msgstr "Режим Башни слов"
 
+#: lib/game_room_changelog.rb:1025
+msgid "Word Tower now gives you fewer attempts. After you guess a word, you hear its definition from SJP before the next round is announced. The game also asks for confirmation before you give up."
+msgstr "В «Башне слов» стало меньше попыток. Когда вы угадаете слово, перед объявлением следующего раунда прозвучит его определение из словаря SJP. Если вы решите сдаться, игра попросит подтверждение."
+
 #: games/krowa_support/leaderboards.rb:151
 msgid "Word Tower progress published."
 msgstr "Текущий результат Башни слов опубликован."
@@ -40890,6 +40918,10 @@ msgstr "Теперь в «Утиных гонках» можно наблюда�
 #: lib/game_room_changelog.rb:518
 msgid "You can now hear other players' moves from their places around the table. 3D sound (HRTF) can be switched off altogether or for individual games in the sound settings."
 msgstr "Теперь звуки ходов других игроков слышны с разных сторон стола. В настройках звука можно отключить пространственный звук (HRTF) для всех или только для выбранных игр."
+
+#: lib/game_room_changelog.rb:1024
+msgid "You can now play Word Tower solo in Krowa. Solo and team games have separate leaderboards. When you save a solo game, you can publish your progress without revealing the unfinished round."
+msgstr "В «Крове» теперь можно играть в «Башню слов» в одиночку. Для одиночной и командной игры предусмотрены отдельные рейтинги. При сохранении одиночной партии можно опубликовать результат, не раскрывая попытки из текущего раунда."
 
 #: games/krowa_support/presentation.rb:21
 msgid "You can observe all the other modes if the table is open. If you join Krowa while someone is guessing a random word, you can check the word length and the list and number of their attempts. You can also write in chat: \"p in the fourth position! Seriously, the fourth letter is p!\" But I am not encouraging that."
