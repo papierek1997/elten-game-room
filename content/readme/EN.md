@@ -512,8 +512,9 @@ history. Only you will see those entries.
 - Word leaderboards favour fewer guesses. Search by a word or part of one.
 - Daily Krowa has a separate leaderboard for each day, also ordered by guesses.
   Today's word stays hidden; earlier solutions become available after their day ends.
-- Word Tower ranks runs by completed rounds: more rounds give a higher place.
-  Enter on a result shows the words and guesses from each round.
+- Word Tower has separate solo and team leaderboards. The solo leaderboard includes published runs in progress.
+  Each leaderboard shows one best score per person who published a result.
+  The more words you solve, the higher you place. Press Enter on a result to see its rounds.
 
 After guessing a word in Random Word or Daily Krowa, choose “Publish”,
 “Publish without attempt list” or “Do not publish”. The same choices

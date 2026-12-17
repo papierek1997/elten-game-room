@@ -541,9 +541,9 @@ en el historial de la mesa. Solo tú verás esas entradas.
 - Krowa diaria tiene una clasificación por día, también por número
   de intentos. La palabra de hoy sigue oculta; las soluciones anteriores
   se pueden consultar cuando acaba su día.
-- La Torre de palabras cuenta las rondas completadas: más rondas dan
-  un puesto mejor. Enter sobre un resultado muestra las palabras
-  y los intentos de cada ronda.
+- La Torre de palabras tiene clasificaciones separadas para las partidas en solitario y en equipo.
+  La clasificación en solitario incluye las partidas en curso que se hayan publicado. Cada clasificación muestra el mejor resultado de cada persona que haya publicado alguno.
+  Pulsa Enter sobre un resultado para ver sus rondas.
 
 Tras adivinar la palabra en Palabra aleatoria o Krowa diaria puedes elegir
 «Publicar», «Publicar sin la lista de intentos» o «No publicar».

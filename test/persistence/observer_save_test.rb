@@ -32,7 +32,11 @@ opener = opened.current_player
 assert(%w[Bob Carol].include?(opener), 'server draw did not choose a first player')
 played = submit.call(opener) { |replay| game.legal_actions(replay, opener, context: context).first }
 $game_room_test_user = "Alice"
-assert(app.send(:save_current_game,table,session,game), "observer owner could not save")
+confirmed_replay = nil
+saved = app.send(:save_current_game, table, session, game) { |replay| confirmed_replay = replay }
+assert(saved, "observer owner could not save")
+assert(confirmed_replay && confirmed_replay.board == played.board && confirmed_replay.players == %w[Bob Carol],
+  'Post-save callback did not receive the confirmed replay')
 saved = app.send(:saved_games).fetch(app.send(:saved_games).list.first["id"])
 assert(saved["players"] == %w[Bob Carol] && saved["owner"] == "Alice", "owner substituted for player")
 assert(saved["events"].map { |row| row.fetch("action") } == %w[tic_tac_toe_start place], "save lost opening draw or move")

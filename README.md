@@ -530,19 +530,20 @@ wpisy zobaczysz tylko Ty.
 - Dzienna Krowa ma osobny ranking na każdy dzień, również według liczby
   prób. Dzisiejsze słowo pozostaje ukryte; wcześniejsze rozwiązania można
   sprawdzać po zakończeniu danego dnia.
-- W Wieży słów liczy się liczba ukończonych rund: więcej rund daje wyższe
-  miejsce. Enter na wyniku pokazuje słowa i próby z kolejnych rund.
+- Wieża Słów ma osobne rankingi solo i zespołowy. Ranking solo uwzględnia też opublikowane gry w toku.
+  W każdym rankingu widoczny jest najlepszy wynik każdej osoby, która go opublikowała.
+  Więcej odgadniętych słów daje wyższe miejsce. Enter na wyniku pokazuje rundy.
 
 Po odgadnięciu słowa w grze losowej lub Dziennej Krowie możesz wybrać
 „Opublikuj”, „Opublikuj bez listy prób” albo „Nie publikuj”. Te same opcje
-są dostępne przy publikowaniu wyniku Wieży słów.
+są dostępne przy publikowaniu wyniku Wieży Słów.
 Lista obejmuje sprawdzone próby w kolejności ich wykonania.
 Domyślnie wybrane jest „Opublikuj”; strzałki w lewo i w prawo zmieniają
 wybór, Enter go zatwierdza, a Escape zamyka okno bez publikacji.
 
 W rankingu słowa lub dnia zaznacz wynik gracza i naciśnij Tab,
 aby przejrzeć jego próby wraz z liczbą zgodnych liter. W szczegółach
-Wieży słów najpierw wybierz rundę. Listy prób z Dziennej Krowy są publiczne
+Wieży Słów najpierw wybierz rundę. Listy prób z Dziennej Krowy są publiczne
 dopiero następnego dnia, według daty serwera w Polsce.
 Przy wynikach bez zapisanej listy pojawia się odpowiednia informacja.
 
