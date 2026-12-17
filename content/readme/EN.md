@@ -345,15 +345,18 @@ On the first launch, Power Games offers to download optional game soundtracks
 (about 84 MB). You can download them later under Settings → Sounds, using
 “Download game soundtracks”. Once installed, the button becomes “Remove
 downloaded game soundtracks”. If the download stops after some tracks have
-been saved, you can resume it or remove those tracks. Music is off by default.
+been saved, you can resume it or remove those tracks. Background music is off by default.
 Turn it on with Shift+F7 or select “Play music in Power Games” under Sounds.
 Shift+F7 and Ctrl+F7 keep your volume levels. In Settings, both shortcuts
 toggle the corresponding checkboxes. Choose Save to apply the changes or
 press Escape to discard them. If you enable a custom in-game
 file, it takes priority.
 “Game soundtrack volume” applies to both. On either background music control,
-press Up to raise the volume or Down to lower it. In Typoholism's Survival
-mode, the music times the round.
+press Up to raise the volume or Down to lower it.
+
+In Typoholism's Survival mode, music marks the time you have to type each word.
+It plays by default even with background music off. Set its volume in the
+Typoholism settings.
 
 3D sound (HRTF) is on by default. In supported games, it helps identify
 players by the direction of their moves: you hear yourself in the centre

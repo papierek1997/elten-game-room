@@ -48,8 +48,8 @@ module GameRoomTyping
       return unless @sound
       enabled = !@program.respond_to?(:game_room_sound_enabled?, true) || @program.send(:game_room_sound_enabled?, @asset)
       volume = @program.respond_to?(:game_room_sound_volume, true) ? @program.send(:game_room_sound_volume, @asset).to_f : 1.0
+      # This stream is the audible deadline for typing a word, so it uses the game sound level.
       volume = enabled ? [[volume, 0.0].max, 1.0].min * @settings['music_volume'] / 100.0 : 0.0
-      volume *= GameRoomSoundOutput.music_gain(@program)
       return if volume == @volume
       GameRoomSoundOutput.apply(@program, @sound, volume, continuous: true)
       @volume = volume

@@ -29,15 +29,19 @@ Shift+F6 adjust **All game background music**. Each press changes its group
 by one percentage point. Hold the shortcut to repeat the adjustment. The
 live mix updates as the level changes, and releasing the shortcut announces
 the final level. The music group defaults to 100% and applies to
-downloaded and custom in-game backgrounds, Krowa's music and Typoholism's
-timed Survival music. The menu background uses its own level and the master
+downloaded and custom in-game backgrounds and Krowa's music.
+The menu background uses its own level and the master
 volume. In Settings, shortcut edits follow the form's Save and Cancel actions.
 
 Shift+F7 switches music on or off. Ctrl+F7 mutes or restores all Power
 Games sounds, including music. Both switches keep the configured volume levels.
-The Survival music's playback gain follows the music switch while the
-round timer continues. In Settings, Shift+F7 edits the playback checkbox and
+In Settings, Shift+F7 edits the playback checkbox and
 Ctrl+F7 edits the mute checkbox. Both changes can be cancelled with Escape.
+
+Typoholism's Survival music gives players an audible deadline for each word.
+It plays by default even with background music turned off and has its own
+volume in the Typoholism settings. The game sound group and master volume
+apply to it. The timer continues when the master mute silences playback.
 
 The native `Sound` decoder handles MP3, WAV, Ogg, Opus, FLAC, AAC/M4A, WMA,
 AIFF, tracker formats and MIDI (MID/MIDI/RMI), subject to the host's installed
