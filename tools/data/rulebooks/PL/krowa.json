@@ -22,7 +22,7 @@
       },
       "paragraphs": [
         {
-          "pl": "Jeśli jesteś gospodarzem stołu, wybierasz wariant rozgrywki. W trybie solo masz do wyboru dwie opcje:"
+          "pl": "Jeśli jesteś gospodarzem stołu, wybierasz wariant rozgrywki. W trybie solo masz do wyboru trzy opcje:"
         },
         {
           "pl": "- Dzienną Krowę, czyli codziennie nowe słowo, które jest takie samo dla wszystkich graczy."
@@ -31,13 +31,16 @@
           "pl": "- Losowe słowo, czyli grę ze słowami o konfigurowalnej liczbie liter."
         },
         {
+          "pl": "- Wieżę Słów w trybie solo, w której samodzielnie odgadujesz kolejne słowa."
+        },
+        {
           "pl": "Z kolei gra z innymi osobami również może się odbywać na dwa sposoby:"
         },
         {
           "pl": "- Wyścig, czyli gra przeciwko sobie z tym samym słowem do odgadnięcia. W zależności od ustawienia, wygrywa ta osoba, która ma na koncie mniej prób, lub która odgadła szybciej."
         },
         {
-          "pl": "- Wieża Słów, czyli gra kooperacyjna. Tutaj losują się słowa i zadaniem wszystkich osób jest wpisywać próby po kolei, widząc, co wpisali inni gracze."
+          "pl": "- Wieża Słów w trybie zespołowym. Gracze na zmianę wpisują próby i widzą, co wpisali pozostali."
         },
         {
           "pl": "Dzienna Krowa jest prywatna: nie można do niej dołączyć ani jej obserwować. Byłoby wszak zbyt łatwo później ją odgadnąć!"
@@ -128,28 +131,37 @@
       },
       "paragraphs": [
         {
-          "pl": "W Wieży gracie na zmianę, a odgadnięcie przez Was słowa rozpoczyna kolejną rundę. Słowa mają od 3 do 8 liter, a wspólny limit prób zależy od długości słowa:"
+          "pl": "Przy tworzeniu stołu wybierz wariant „Wieża Słów”, a potem przejdź Tabem do pola „Tryb Wieży Słów”. Wybierz „Gra solo”, by odgadywać słowa samodzielnie, lub „Gra zespołowa”, by grać na zmianę z innymi. Każde odgadnięte słowo rozpoczyna kolejną rundę. W obu trybach słowa mają od 3 do 8 liter, a limit prób zależy od długości słowa:"
         },
         {
-          "pl": "- 3 litery: 15 prób."
+          "pl": "- 3 litery: 10 prób."
         },
         {
-          "pl": "- 4 litery: 24 próby."
+          "pl": "- 4 litery: 14 prób."
         },
         {
-          "pl": "- 5 liter: 30 prób."
+          "pl": "- 5 liter: 19 prób."
         },
         {
-          "pl": "- 6 liter: 42 próby."
+          "pl": "- 6 liter: 25 prób."
         },
         {
-          "pl": "- 7 liter: 49 prób."
+          "pl": "- 7 liter: 32 próby."
         },
         {
-          "pl": "- 8 liter: 64 próby."
+          "pl": "- 8 liter: 40 prób."
         },
         {
-          "pl": "Wieża kończy się po wyczerpaniu limitu lub poddaniu przez gospodarza. Wynik to liczba ukończonych rund. Lista rund znajdująca się w rankingu zawiera słowa i liczbę prób."
+          "pl": "Wieża kończy się po wyczerpaniu limitu lub poddaniu przez gospodarza. Wynik to liczba odgadniętych słów. Tryb solo i tryb zespołowy mają osobne rankingi."
+        },
+        {
+          "pl": "Gra poprosi o potwierdzenie poddania. Po odgadnięciu słowa usłyszysz jego znaczenie z SJP przed zapowiedzią kolejnej rundy, jeśli słownik je podaje."
+        },
+        {
+          "pl": "Jeśli gra, którą zapiszesz lub ukończysz ma więcej rozegranych rund, niż Twój najlepszy wynik, w trybie solo zostanie Ci zadane pytanie, czy chcesz opublikować ją w rankingu. Możesz się zgodzić na publikację z listą prób lub bez niej a także nie zgodzić, ale niezgoda spowoduje, że nawet jeśli gra nie została ukończona, to jej wyniku nie będziesz mógł opublikować później, nawet po jej zakończeniu. Jeśli zapiszesz w rankingu nieukończoną grę, na liście będzie o tym stosowna informacja."
+        },
+        {
+          "pl": "Pomysłodawcą Wieży Słów solo jest Peterman."
         }
       ]
     },
@@ -188,7 +200,7 @@
       },
       "paragraphs": [
         {
-          "pl": "Gospodarz może zapisać Wyścig lub Wieżę Słów podczas odgadywania słowa, gdy wszystkie zgłoszone próby zostały sprawdzone. Zapis na koncie pozwala na wznowienie partii z tymi samymi graczami przy nowym stole. Gier w trybie solo nie można zapisać na później."
+          "pl": "Gospodarz może zapisać Wyścig oraz oba tryby Wieży Słów podczas odgadywania słowa, gdy wszystkie zgłoszone próby zostały sprawdzone. Użyj Ctrl+S i potwierdź zamknięcie stołu. Zapis na koncie pozwala wznowić partię z tymi samymi graczami przy nowym stole."
         }
       ]
     },
@@ -226,6 +238,7 @@
   ],
   "option_chapters": {
     "variant": "variants",
+    "tower_mode": "tower",
     "length": "variants",
     "race_scoring": "race"
   }

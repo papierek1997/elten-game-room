@@ -22,7 +22,7 @@
       },
       "paragraphs": [
         {
-          "cs": "Jako hostitel stolu vybíráš variantu hry. Pro samostatné hraní máš dvě možnosti:"
+          "cs": "Jako hostitel stolu vybíráš variantu hry. Pro samostatné hraní máš tři možnosti:"
         },
         {
           "cs": "- Denní Krowa: každý den nové slovo, stejné pro všechny hráče."
@@ -31,13 +31,16 @@
           "cs": "- Náhodné slovo: hra se slovy, jejichž délku si můžeš nastavit."
         },
         {
+          "cs": "- Věž slov v režimu pro jednoho. Další a další slova hádáš sám."
+        },
+        {
           "cs": "Také s ostatními lze hrát dvěma způsoby:"
         },
         {
           "cs": "- Závod: soupeříte v hádání stejného slova. Podle nastavení vyhraje ten, kdo potřebuje méně pokusů, nebo ten, kdo slovo uhodne rychleji."
         },
         {
-          "cs": "- Věž slov: spolupracujete. Losují se slova a všichni postupně zadávají tipy, přičemž vidí, co zadali ostatní."
+          "cs": "- Věž slov ve společném režimu. Při hádání se střídáte a vidíte tipy ostatních."
         },
         {
           "cs": "Denní Krowa je soukromá: nelze se k ní připojit ani ji sledovat. To by se pak přece hádala až moc snadno!"
@@ -128,28 +131,37 @@
       },
       "paragraphs": [
         {
-          "cs": "Ve Věži hrajete na střídačku a každé společně uhodnuté slovo zahájí další kolo. Slova mají 3 až 8 písmen a společný limit pokusů závisí na jejich délce:"
+          "cs": "Při zakládání stolu zvol variantu „Věž slov“ a tabulátorem přejdi na položku „Režim Věže slov“. Vyber „Hra pro jednoho“, pokud chceš hádat sám, nebo „Společná hra“, pokud se chcete střídat. Po uhodnutí slova začne další kolo. V obou režimech mají slova 3 až 8 písmen a počet pokusů závisí na délce slova:"
         },
         {
-          "cs": "- 3 písmena: 15 pokusů."
+          "cs": "- 3 písmena: 10 pokusů."
         },
         {
-          "cs": "- 4 písmena: 24 pokusů."
+          "cs": "- 4 písmena: 14 pokusů."
         },
         {
-          "cs": "- 5 písmen: 30 pokusů."
+          "cs": "- 5 písmen: 19 pokusů."
         },
         {
-          "cs": "- 6 písmen: 42 pokusů."
+          "cs": "- 6 písmen: 25 pokusů."
         },
         {
-          "cs": "- 7 písmen: 49 pokusů."
+          "cs": "- 7 písmen: 32 pokusů."
         },
         {
-          "cs": "- 8 písmen: 64 pokusů."
+          "cs": "- 8 písmen: 40 pokusů."
         },
         {
-          "cs": "Věž končí vyčerpáním limitu nebo tím, že ji hostitel vzdá. Výsledkem je počet dokončených kol. Seznam kol v žebříčku obsahuje slova a počty pokusů."
+          "cs": "Věž končí, když dojdou pokusy nebo ji hostitel vzdá. Výsledkem je počet uhodnutých slov. Samostatná a společná hra mají oddělené žebříčky."
+        },
+        {
+          "cs": "Vzdání hry musíš potvrdit. Když slovo uhodneš, před oznámením dalšího kola uslyšíš jeho význam ze slovníku SJP, pokud ho slovník uvádí."
+        },
+        {
+          "cs": "Když uložíš nebo dokončíš hru pro jednoho s více dokončenými koly, než kolik má tvůj nejlepší zveřejněný výsledek, hra se zeptá, zda ho chceš zveřejnit v žebříčku. Výsledek můžeš zveřejnit se seznamem pokusů i bez něj, nebo zveřejnění odmítnout. Po odmítnutí výsledek této hry nepůjde zveřejnit ani po jejím skončení. Pokud zveřejníš výsledek před koncem hry, v žebříčku se zobrazí stav „Rozehráno“."
+        },
+        {
+          "cs": "S nápadem na Věž slov pro jednoho přišel Peterman."
         }
       ]
     },
@@ -188,7 +200,7 @@
       },
       "paragraphs": [
         {
-          "cs": "Hostitel může během hádání uložit Závod nebo Věž slov, pokud jsou všechny odeslané tipy už zkontrolované. Uložení na účet dovolí pokračovat se stejnými hráči u nového stolu. Samostatné hry na později uložit nelze."
+          "cs": "Hostitel může během hádání uložit Závod i oba režimy Věže slov, jakmile se zkontrolují všechny odeslané tipy. Stiskni Ctrl+S a potvrď zavření stolu. Hra se uloží na účet a můžeš v ní pokračovat se stejnými hráči u nového stolu."
         }
       ]
     },
@@ -226,6 +238,7 @@
   ],
   "option_chapters": {
     "variant": "variants",
+    "tower_mode": "tower",
     "length": "variants",
     "race_scoring": "race"
   }

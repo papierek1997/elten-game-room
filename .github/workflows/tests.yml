@@ -44,8 +44,7 @@ jobs:
               (Get-Command ffprobe -CommandType Application -ErrorAction SilentlyContinue)
           }
           if (-not (Test-AudioTools)) {
-            # The same publisher as Chocolatey's essentials package, without
-            # depending on the package feed. Pin both the archive and its hash.
+            # Use the publisher's GitHub release. Pin both the archive and its hash.
             $audioVersion = '9.0.2'
             $audioSha256 = '60f467265b1e312373dbcd92200c2618a74850f98d3d078e94296bb3fa2047ba'
             $audioRoot = Join-Path $env:RUNNER_TEMP "power-games-ffmpeg-$audioVersion"
@@ -54,7 +53,7 @@ jobs:
             New-Item -ItemType Directory -Force -Path $audioRoot | Out-Null
             for ($attempt = 1; $attempt -le 3; $attempt++) {
               try {
-                Invoke-WebRequest -Uri "https://www.gyan.dev/ffmpeg/builds/packages/ffmpeg-$audioVersion-essentials_build.zip" -OutFile $audioArchive -TimeoutSec 600
+                Invoke-WebRequest -Uri "https://github.com/GyanD/codexffmpeg/releases/download/$audioVersion/ffmpeg-$audioVersion-essentials_build.zip" -OutFile $audioArchive -TimeoutSec 600
                 if ((Get-FileHash -LiteralPath $audioArchive -Algorithm SHA256).Hash -ne $audioSha256) {
                   throw 'FFmpeg archive checksum mismatch.'
                 }

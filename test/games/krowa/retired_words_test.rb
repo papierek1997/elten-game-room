@@ -2,7 +2,7 @@ require_relative '../../support/krowa_services'
 
 bank = GameRoomGames::KrowaWordBank.default
 retired = GameRoomKrowa::NounData::RETIRED_WORDS.lines.map(&:chomp)
-assert(retired.size == 90 && retired.uniq == retired, 'Withdrawn-word provenance is incomplete')
+assert(retired.size == 92 && retired.uniq == retired && (%w[skoda skody] - retired).empty?, 'Withdrawn-word provenance is incomplete')
 retired.each do |word|
   assert(!bank.include?(word) && bank.historical?(word), "Retired noun is active or unreadable: #{word}")
 end

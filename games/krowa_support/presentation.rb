@@ -40,16 +40,18 @@ module GameRoomGames
         parts << part("status", information("krowa-status", _("Krowa"), status_text(replay, viewer)))
       end
       trials = state[:attempts].select { |trial| tower?(state) || !player || trial[:player] == player }
-      labels = trials.map { |trial| trial_label(trial, state[:length], show_player: !solo_view?(replay, viewer)) }
+      show_player = !solo_tower?(state[:options]) && !solo_view?(replay, viewer)
+      labels = trials.map { |trial| trial_label(trial, state[:length], show_player: show_player) }
       parts << part("attempts", list("krowa-attempts", _("Attempts"), labels.empty? ? [_("No attempts")] : labels))
       parts << part("results", information("krowa-results", _("Results"), result_summary(state)))
-      if tower?(state)
+      if tower?(state) && !solo_tower?(state[:options])
         parts << part("turn", list("krowa-turn", _("Now playing"), [replay.current_player ? participant_name(replay.current_player) : _("Waiting for the next round")]))
       end
       commands = []
       if state[:phase] == :active && player
         if (tower?(state) && owner?(state, player)) || (!tower?(state) && !state[:results].key?(player))
-          commands << GameSurfaces::Command.new(id: "surrender", label: tower?(state) ? _("Surrender Word Tower") : _("Surrender"))
+          label = tower?(state) ? _("Surrender Word Tower") : _("Surrender")
+          commands << GameSurfaces::Command.new(id: "surrender", label: label, payload: {"round" => state[:round]})
         end
         if %w[random race].include?(state[:options]["variant"]) && owner?(state, player)
           label = state[:options]["variant"] == "race" ? _("Draw another word - reset the race") : _("Draw another word")
@@ -74,11 +76,21 @@ module GameRoomGames
 
     def background_music(replay)
       return nil if replay.finished?
-      {"race" => "krowa-race", "tower" => "krowa-word-tower"}.fetch(replay.state[:options]["variant"], "krowa-single")
+      return "krowa-word-tower" if tower?(replay.state)
+      replay.state[:options]["variant"] == "race" ? "krowa-race" : "krowa-single"
     end
 
     def error_sound(status)
       {wrong_length: "krowa-length", unknown_noun: "krowa-unknown", duplicate: "krowa-duplicate"}[status]
+    end
+
+    def result_sound_cue(before_replay:, after_replay:, viewer:, default_cue:)
+      return default_cue unless before_replay && !before_replay.finished? && after_replay&.finished?
+      state = after_replay.state
+      return default_cue unless tower?(state) && state[:phase] == :finished
+      return default_cue unless GameRoomParticipants.includes?(after_replay.players, viewer)
+
+      "lose_party"
     end
 
     def event_sounds(event, _before, after, viewer, repository)
@@ -87,6 +99,17 @@ module GameRoomGames
       trial = after.state[:attempts].reverse_each.find { |item| item[:event_id] == event_id }
       return [] unless trial && trial[:matches] == after.state[:length]
       after.state[:options]["variant"] == "race" && !same_user?(trial[:player], viewer) ? ["krowa-opponent-guessed"] : ["krowa-success"]
+    end
+
+    def tower_solved_event?(event, before, after)
+      event["action"] == "krowa_word" && before&.state&.[](:reason) == :solved &&
+        after.state[:phase] == :setup && tower?(after.state)
+    end
+
+    def event_presentation_stages(event, repository, before, after, viewer)
+      return unless tower_solved_event?(event, before, after)
+
+      [{descriptions: describe_event(event, repository, after, viewer), wait_for_client: true, wait_for_sounds: true}]
     end
 
     def history_entries_for_display(replay, viewer, surface_state: {})
@@ -154,6 +177,13 @@ module GameRoomGames
       show_player ? _("%{player}: %{attempt}") % {player: participant_name(trial[:player]), attempt: text} : text
     end
 
+    def solved_announcement(player, count, show_player:)
+      return _("The word was guessed. Attempts: %{count}.") % {count: count} unless show_player
+
+      text = n_("%{player} guesses the word in %{count} attempt.", "%{player} guesses the word in %{count} attempts.", count)
+      text % {player: participant_name(player), count: count}
+    end
+
     def part(id, surface); GameSurfaces::SurfacePart.new(id: id, surface: surface); end
     def information(id, title, text)
       GameSurfaces::QuestionSpec.new(id: id, prompt: title, mode: :information, value: text, read_only: true)
@@ -184,7 +214,8 @@ module GameRoomGames
           waiting
         else
           [_("Completed rounds: %{count}. Attempts this round: %{used} of %{limit}.") % {
-            count: state[:completed].length, used: state[:attempts].length, limit: tower_attempt_limit(state[:length])}]
+            count: state[:completed].length, used: state[:attempts].length,
+            limit: tower_attempt_limit(state[:length], legacy: state[:legacy_tower_limit])}]
         end
         state[:completed].each_with_index do |round, index|
           lines << _("%{round}. %{word}: %{attempts}") % {

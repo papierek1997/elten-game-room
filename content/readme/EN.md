@@ -407,8 +407,16 @@ Adjust volume without leaving the game:
 - Shift+F2 — previous sound group.
 - Shift+F3 — next sound group.
 - Ctrl+F2 — enable or disable additional game sound effects.
+- Ctrl+F5 / Ctrl+F6 — lower or raise all Power Games sounds.
+- Shift+F5 / Shift+F6 — lower or raise background music in all games.
+- Shift+F7 — toggle music.
+- Ctrl+F7 — mute or restore Power Games sounds.
 
-Select a group, then adjust its volume. Control all sounds together or
+The F5 and F6 shortcuts change the volume by one percentage point. Hold
+a shortcut to adjust the level faster. When you release it after holding,
+you hear the final level.
+
+F2 and F3 adjust the selected group. Control all sounds together or
 separate groups for gameplay, chat, people joining and leaving, and invitations
 and notifications. The same levels are in Settings → Sounds.
 Ctrl+F2 does not silence sounds essential to play, such as the ball
@@ -419,16 +427,23 @@ or MIDI file and a volume separately for menus and gameplay. Both are off
 by default. During a game, the gameplay track replaces the menu track;
 afterwards the menu track returns. These choices affect only what you hear.
 
+Use “All game background music” to adjust gameplay music together, including
+the music enabled in Krowa's settings. The menu background has its own level.
+In Duck Racing, the background goes quiet during Simon, Audio Ball and Axel Pong.
+
 On the first launch, Power Games offers to download optional game soundtracks
 (about 84 MB). You can download them later under Settings → Sounds, using
 “Download game soundtracks”. Once installed, the button becomes “Remove
-downloaded game soundtracks”. If the download stops after some tracks have been
-saved, you can resume it or remove those tracks.
-
-Use “Play downloaded game soundtracks” to turn them on or off. If you enable a
-custom in-game file, it takes priority. “Game soundtrack volume” applies to both.
-On either background music control, press Up to raise the volume or Down to lower
-it.
+downloaded game soundtracks”. If the download stops after some tracks have
+been saved, you can resume it or remove those tracks. Music is off by default.
+Turn it on with Shift+F7 or select “Play music in Power Games” under Sounds.
+Shift+F7 and Ctrl+F7 keep your volume levels. In Settings, both shortcuts
+toggle the corresponding checkboxes. Choose Save to apply the changes or
+press Escape to discard them. If you enable a custom in-game
+file, it takes priority.
+“Game soundtrack volume” applies to both. On either background music control,
+press Up to raise the volume or Down to lower it. In Typoholism's Survival
+mode, the music times the round.
 
 3D sound (HRTF) is on by default. In supported games, it helps identify
 players by the direction of their moves: you hear yourself in the centre
@@ -587,8 +602,9 @@ history. Only you will see those entries.
 - Word leaderboards favour fewer guesses. Search by a word or part of one.
 - Daily Krowa has a separate leaderboard for each day, also ordered by guesses.
   Today's word stays hidden; earlier solutions become available after their day ends.
-- Word Tower ranks runs by completed rounds: more rounds give a higher place.
-  Enter on a result shows the words and guesses from each round.
+- Word Tower has separate solo and team leaderboards. The solo leaderboard includes published runs in progress.
+  Each leaderboard shows one best score per person who published a result.
+  The more words you solve, the higher you place. Press Enter on a result to see its rounds.
 
 After guessing a word in Random Word or Daily Krowa, choose “Publish”,
 “Publish without attempt list” or “Do not publish”. The same choices
@@ -657,6 +673,10 @@ This list covers the program's common controls. Use F1 for a specific game's com
 - Shift+F2 — select the previous sound group.
 - Shift+F3 — select the next sound group.
 - Ctrl+F2 — enable or disable additional game sound effects.
+- Ctrl+F5 / Ctrl+F6 — lower or raise all Power Games sounds.
+- Shift+F5 / Shift+F6 — lower or raise background music in all games.
+- Shift+F7 — toggle music.
+- Ctrl+F7 — mute or restore Power Games sounds.
 - Ctrl+F4 — read connection latency.
 
 ### At a table

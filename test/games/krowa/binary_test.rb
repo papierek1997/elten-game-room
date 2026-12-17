@@ -55,7 +55,7 @@ windows = 0
   end
 end
 repository = GameRoomKrowa::WordRepository.default
-raise "Noun entries lost or duplicated" unless repository.words.length == 85_158 && repository.words.uniq.length == 85_158
+raise "Noun entries lost or duplicated" unless repository.words.length == 85_172 && repository.words.uniq.length == 85_172
 raise "Polish nouns corrupted" unless repository.include?("żółć")
 %w[łam zacios zaciosy prosię silnia silnie afro szmat ksero
   szamanka szamanki sokownik sokowniki geomanta geomantka geomanci geomantki
@@ -72,7 +72,7 @@ end
   cudowanie potomkini filament graczka rzęch podpłomyki szakszuka łazanka steki jaglanki basmati].each do |word|
   raise "Requested noun missing from binary dictionary: #{word}" unless repository.include?(word)
 end
-%w[cytacik cytaciki owocek owocki quiz quizy hiszpański fractocumulus volvo divertimento].each do |word|
+%w[cytacik cytaciki owocek owocki quiz quizy hiszpański fractocumulus volvo divertimento skoda skody].each do |word|
   raise "Removed noun remains in binary dictionary: #{word}" if repository.include?(word)
 end
 provider = GameRoomKrowa::SjpDefinitionProvider.new(fetcher: ->(_uri) { '<p><b>znaczenie:</b></p></div><p>Żółć &amp; słowo.<br>Drugi wiersz.</p>'.b })

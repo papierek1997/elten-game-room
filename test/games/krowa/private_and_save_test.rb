@@ -1,6 +1,7 @@
 require_relative "../../support/krowa"
 require_relative "../../support/native_live_sessions"
 require_relative "../../../games/krowa_support/private_reveal"
+require_relative "../../../games/krowa_support/tower_score"
 require_relative "../../../lib/saved_games"
 
 # Exercise the native addressed-message contract (including authoritative
@@ -75,8 +76,9 @@ bob_view.receive_private(NativeLiveSessionsBroker::Participant.new(user: "Alice"
   NativeLiveSessionsBroker::View::Message.new("Carol"))
 assert(!transports["Bob"].private_game_messages_pending?(table["__id"], 10), "wrong recipient accepted")
 
-%w[race tower].each do |variant|
-  case_run = KrowaTestGame.new(variant: variant, players: %w[Alice Bob])
+%w[race tower tower_solo].each do |variant|
+  players = variant == 'tower_solo' ? ['Alice'] : %w[Alice Bob]
+  case_run = KrowaTestGame.new(variant: variant, players: players)
   case_run.automatic
   case_run.guess("Alice", "las"); case_run.automatic
   storage = case_run.program
@@ -101,9 +103,14 @@ assert(!transports["Bob"].private_game_messages_pending?(table["__id"], 10), "wr
   end
   restored = saves.restored_data(row, game: case_run.game, table_id: 77, now: 1_900_000_000)
   assert(!restored[:events].any? { |event| event["value"] == "kot" }, "restored public events contain secret")
+  if variant.start_with?('tower')
+    resumed = case_run.game.replay(case_run.session.merge('__id' => 999), restored.fetch(:events), case_run.repository)
+    assert(GameRoomGames::KrowaTowerScore.run_id(resumed) == GameRoomGames::KrowaTowerScore.run_id(case_run.replay),
+      'Restore changed Tower publication identity')
+  end
   case_run.context.session_id = 999
   case_run.context.now += 1
-  assert(case_run.guess("Bob", "dom") == :ok, "restored guess fixture")
+  assert(case_run.guess(players.last, "dom") == :ok, "restored guess fixture")
   assert(case_run.automatic == :missing_secret, "fixture failed to reproduce old session bug")
   restored.fetch(:before_publish).call(999)
   assert(case_run.automatic == :ok, "secret not rebound to new session for #{variant}")

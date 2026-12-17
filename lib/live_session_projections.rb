@@ -465,17 +465,20 @@ class GameRoomLiveSessionStore
         replacements = []
       end
 
+      native = active_session(record.table_id)
+      owner = owner_of_session(native)
       session = {
         "__id" => id,
         "id" => id,
         "__insertion_user" => record.sender.to_s,
         "__authority_validated" => true,
-        "__table_owner" => owner_for(record.table_id),
+        "__table_owner" => owner,
+        "__table_public" => native.respond_to?(:visibility) && native.visibility.to_s == 'public',
         "__control_epoch" => ledger.epoch,
         "__controllers" => {},
         "__initial_players" => initial,
         "__seat_changes" => restored_changes + replacements,
-        "__control_ready" => same_user?(ledger.current_owner, owner_for(record.table_id)),
+        "__control_ready" => same_user?(ledger.current_owner, owner),
         "table_id" => table_id_for_record(record),
         "game" => data["game"].to_s,
         "player_one" => players[0].to_s,

@@ -7,7 +7,7 @@ end
 
 # Reuse the shared native keyboard/frame driver, not a second keyboard model.
 class KrowaPublicationDriver < NativeOptionTest::Driver
-  def initialize(gallery: false)
+  def initialize(gallery: false, tower: false)
     @game = EltenGameRoom::GAME_REGISTRY.build('krowa')
     @program = NativeOptionTest::Program.new
     @raw_keys, @frames = [], 0
@@ -20,13 +20,18 @@ class KrowaPublicationDriver < NativeOptionTest::Driver
     }}))
     NativeOptionUI.driver = self
     @fiber = Fiber.new do
-      gallery ? client.send(:gallery_dialog) : client.send(:publication_choice, 'Publish result?')
+      if gallery
+        client.send(:gallery_dialog)
+      else
+        client.send(:publication_choice, 'Publish result?', decline: tower ? :declined : nil)
+      end
     end
     @form = @fiber.resume
     raise 'Krowa did not enter the native form' unless @fiber.alive? && @form.instance_of?(GameRoomUI::Form)
     @fields = @form.fields.dup
     pristine
   end
+
 end
 
 NativeOptionTest.native_method(ListBox, :update, 'src/ui/controls/list_box.rb')
@@ -36,9 +41,33 @@ labels = {
   'en' => ['Publish', 'Publish without attempt list', 'Do not publish'],
   'pl' => ['Opublikuj', 'Opublikuj bez listy prób', 'Nie publikuj']
 }
+mode_labels = {
+  'en' => ['Word Tower', 'Play as a team', 'Play solo'],
+  'pl' => ['Wieża Słów', 'Gra zespołowa', 'Gra solo'],
+  'cs' => ['Věž slov', 'Společná hra', 'Hra pro jednoho'],
+  'es' => ['Torre de palabras', 'Jugar en equipo', 'Jugar en solitario'],
+  'ru' => ['Башня слов', 'Совместная игра', 'Одиночная игра']
+}
 
 %w[en pl cs es ru].each do |language|
   NativeOptionTest.language = language
+  game = EltenGameRoom::GAME_REGISTRY.build('krowa')
+  editor = NativeOptionTest::Driver.new(game, creating_table: true)
+  variant = editor.focus('variant')
+  assert(variant.options.length == 4 && variant.options.last == mode_labels.fetch(language).first,
+    "#{language}: Word Tower is not a single variant")
+  assert(!editor.visible?('tower_mode'), "#{language}: Tower mode appeared for Daily Krowa")
+  3.times { editor.press([40]) }
+  assert(editor.visible?('tower_mode') && !editor.visible?('length'), "#{language}: choosing Word Tower did not reveal its mode")
+  editor.press([9])
+  mode = editor.control('tower_mode')
+  assert(editor.form.fields[editor.form.index].equal?(mode) && mode.options == mode_labels.fetch(language).drop(1),
+    "#{language}: Tab did not reach the translated Tower modes")
+  editor.press([40])
+  editor.press([13])
+  assert(editor.finished.fetch(:game_options).values_at('variant', 'tower_mode') == %w[tower solo],
+    "#{language}: choosing solo did not create a solo Tower table")
+
   [0, 1, 2, :escape].each do |choice|
     driver = KrowaPublicationDriver.new
     list = driver.form.fields.first
@@ -61,6 +90,12 @@ labels = {
     driver.pristine
   end
 
+  tower = KrowaPublicationDriver.new(tower: true)
+  2.times { tower.press([39]) }
+  tower.press([13])
+  assert(tower.finished == :declined, "#{language}: explicit Tower refusal was treated as Escape")
+  tower.pristine
+
   driver = KrowaPublicationDriver.new(gallery: true)
   gallery, attempts = driver.form.fields.first(2)
   assert(gallery.options.first.start_with?('żółć:'), "#{language}: newest gallery entry moved")
@@ -76,4 +111,4 @@ labels = {
   driver.pristine
 end
 
-puts 'PASS Krowa native publication: default Publish, Left/Right, Enter/Escape and compact gallery with Tab histories in five languages'
+puts 'PASS Krowa native controls: Tower mode under Tab, publication, and gallery histories in five languages'

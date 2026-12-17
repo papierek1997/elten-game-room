@@ -1014,6 +1014,20 @@ module GameRoomChangelog
       changes: [
         "In Axel Pong, we restored the way you hear the ball move after a return."
       ].freeze
+    ).freeze,
+    Entry.new(
+      version: "2.0.6.25",
+      build: 288,
+      changes: [
+        "Fixed an error that could occur when you pressed Tab to move to the chat history in newer versions of ELTEN.",
+        "In Typoholism, observers can now hear the selected player’s prompts, typing and mistakes. Press 1 to 8 to switch players.",
+        "You can now play Word Tower solo in Krowa. Solo and team games have separate leaderboards. When you save a solo game, you can publish your progress without revealing the unfinished round.",
+        "Word Tower now gives you fewer attempts. After you guess a word, you hear its definition from SJP before the next round is announced. The game also asks for confirmation before you give up.",
+        "Use Ctrl+F5 and Ctrl+F6 to adjust the volume of all Power Games sounds. Ctrl+F7 mutes or restores them.",
+        "Music is now off by default. Press Shift+F7 to turn it on or off, and Shift+F5 or Shift+F6 to adjust its volume.",
+        "In Duck Racing, background music pauses during the Simon, Audio Ball and Axel Pong challenges.",
+        "Thanks to paulinux for the changes to Typoholism, Krowa and the sound controls, and to Peterman for suggesting solo play in Word Tower!"
+      ].freeze
     ).freeze
   ].freeze
 

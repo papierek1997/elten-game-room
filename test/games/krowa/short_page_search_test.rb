@@ -101,8 +101,7 @@ word_scores.define_singleton_method(:select) do |**query|
 end
 assert_raises(IOError) { store.search_ranked_words(target, today: '2026-11-11') }
 
-# The list of players for a word and the list of completed towers have their
-# own row limits, separate from the word search and individual tower rounds.
+# Word and Tower rankings page independently of the search and round details.
 rank_tables = KrowaTestTables.new
 rank_store = GameRoomGames::KrowaServerStore.new(server_tables: rank_tables, bank: bank, user: 'Alice')
 individual = rank_tables.fetch('krowa_word_scores')
@@ -117,16 +116,15 @@ individual.user = 'Player0'
 individual.insert('word' => 'kot', 'attempts' => 80)
 towers.user = 'Player7'
 towers.insert('run_code' => '7', 'rounds' => 7)
-[[individual, ->(limit) { rank_store.word_ranking('kot', limit: limit) }, %w[Player0 Player1 Player2 Player3 Player4]],
- [towers, ->(limit) { rank_store.tower_ranking(limit: limit) }, %w[Player7 Player6 Player5 Player4]]].each do |source, read, names|
-  # The tower acquisition cap counts raw rows; duplicate publications consume
-  # a row but the same run must never appear twice, even across a page break.
+[[individual, ->(limit) { rank_store.word_ranking('kot', limit: limit) }, %w[Player0 Player1 Player2 Player3 Player4], [5, 4, 3, 2, 1]],
+ [towers, ->(limit) { rank_store.tower_ranking(limit: limit, mode: :team) }, %w[Player7 Player6 Player5 Player4 Player3], [100] * 7]].each do |source, read, names, limits|
+  # A duplicate progress publication cannot consume a visible Tower place.
   cap_krowa_pages(source, 1)
   source.queries.clear
   result = read.call(5)
   assert_equal(names, result.map { |row| row.fetch('__insertion_user') })
-  assert_equal([0, 1, 2, 3, 4], source.queries.map { |query| query.fetch(:offset, 0) })
-  assert_equal([5, 4, 3, 2, 1], source.queries.map { |query| query.fetch(:limit) })
+  assert_equal((0...limits.length).to_a, source.queries.map { |query| query.fetch(:offset, 0) })
+  assert_equal(limits, source.queries.map { |query| query.fetch(:limit) })
   assert_equal([names.first], read.call(0).map { |row| row.fetch('__insertion_user') })
   original = source.method(:select)
   source.define_singleton_method(:select) do |**query|
