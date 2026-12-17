@@ -72,6 +72,7 @@ module GameRoomSingleInstance
           return true
         end
         return false if method != :program_main && login != GameRoomLogin.session_key
+        program.__send__(:show_installed_game_music_notice) if program.respond_to?(:show_installed_game_music_notice, true)
         # Direct table entries bypass the ordinary lobby loop. Give them the
         # same table-switch boundary as normal launches and invitations.
         switched = catch(:game_room_table_switch) { [:completed, yield] }

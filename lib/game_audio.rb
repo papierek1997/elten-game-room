@@ -22,18 +22,19 @@ class GameRoomAudio
     @requested_asset = asset
     gain = @settings["music"] ? shared_volume(asset) : 0.0
     desired = gain.positive? ? asset : nil
+    volume = @settings["music_volume"] / 100.0 * gain * GameRoomSoundOutput.music_gain(@program) if desired
     if desired != @asset
       close
       if desired
         @music = @program.create_sound_from_asset(desired, loop: true, sample: false)
         raise "Cannot open music asset" unless @music
         @program.manage(@music)
-        GameRoomSoundOutput.apply(@program, @music, @settings["music_volume"] / 100.0 * gain, continuous: true)
+        GameRoomSoundOutput.apply(@program, @music, volume, continuous: true)
         @music.play
         @asset = desired
       end
     elsif @music
-      GameRoomSoundOutput.apply(@program, @music, @settings["music_volume"] / 100.0 * gain, continuous: true)
+      GameRoomSoundOutput.apply(@program, @music, volume, continuous: true)
     end
   rescue StandardError => error
     close
