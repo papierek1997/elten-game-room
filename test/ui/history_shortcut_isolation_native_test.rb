@@ -39,7 +39,9 @@ copy_key = lambda do
   driver.frame(form, [[0x43, false], [0x11, false]])
 end
 
-form.index = form.fields.index(layout.history)
+form.index = form.fields.index(layout.history) - 1
+driver.frame(form, driver.tap(0x09))
+assert(form.fields[form.index].equal?(layout.history), 'Tab did not enter table history')
 layout.history.index, layout.history.check = 0, 6
 before = [layout.history.text, layout.history.index, layout.history.check]
 copy_key.call

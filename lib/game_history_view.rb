@@ -32,9 +32,9 @@ module GameRoomHistory
       @history_focus = previous_focus
     end
 
-    def read_text(index = 0, head = '')
-      # Native focus calls read_text(0), which reads the whole field and moves
-      # the caret through its speech callbacks. Keep the native role, marker
+    def read_text(index = 0, head = '', **options)
+      # EditBox#focus can supply cursor tracking keywords. Reading the entire
+      # field would move the caret. Keep the native role, marker
       # and Braille presentation, but announce only this entry on focus.
       # Explicit Read all commands outside focus retain the native behaviour.
       return super unless @history_focus

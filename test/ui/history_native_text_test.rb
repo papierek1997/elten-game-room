@@ -69,6 +69,9 @@ class SpeechSequence
     @commands.each { |command| command.is_a?(String) ? speak(command) : command.call }
   end
 end
+def speak_sequence(sequence, limit:)
+  sequence.run
+end
 module NVDA
   class << self; attr_accessor :last_braille; end
   def self.check; true; end
@@ -168,3 +171,26 @@ raise 'Wrong Unicode/LF offset' unless view.index == "Żółć\nДругая с�
 view.restore_selection(index: length + 100, check: -5)
 raise 'Native cursor bounds changed' unless [view.index, view.check] == [length, 0]
 puts 'PASS native history length: Unicode/LF character positions, bounds, no full text export'
+
+# The pinned host predates cursor tracking. Exercise the newer call shape
+# through the same View, including delegation outside focus, on either host.
+tracking_calls = []
+native.prepend(Module.new do
+  define_method(:focus) do |*|
+    read_text(0, header, track_cursor: true, track_delay: 5)
+  end
+  define_method(:read_text) do |*args, **options|
+    tracking_calls << [args, options]
+  end
+end)
+tracked = native_text_scope.const_get(:GameRoomHistory)::View.new(header: 'History')
+tracked.replace_entries(['First message', 'Second message'])
+tracked.index += 1
+tracked.check = tracked.index + 2
+selection = [tracked.index, tracked.check]
+$spoken_messages.clear
+tracked.focus(1, 2)
+raise 'Tracked focus read more than the current entry' unless $spoken_messages == ["History\nSecond message"] && tracking_calls.empty?
+raise 'Tracked focus changed the selection' unless [tracked.index, tracked.check] == selection
+tracked.read_text(3, 'From cursor', track_cursor: false, track_delay: 2)
+raise 'Explicit read dropped cursor tracking options' unless tracking_calls == [[[3, 'From cursor'], {track_cursor: false, track_delay: 2}]]
