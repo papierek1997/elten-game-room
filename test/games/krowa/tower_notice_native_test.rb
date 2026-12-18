@@ -35,7 +35,7 @@ class KrowaNoticeDriver < DuckChallengeNativeDriver
   end
 end
 
-notice = "Uwaga! Dostępny jest nowy tryb. Od teraz w wierzę słów można grać również w pojedynkę. Balans limitu prób w stosunku do liczby liter w słowach również przeszedł gruntowny lifting i jest taki sam zarówno podczas gry samodzielnej, jak i w zespole. Ranking w wierzy solo skrywa kilka niespodzianek nadających temu trybowi dynamiki. Więcej informacji znajduje się w pomocy do krowy, a odpowiednie wyjaśnienie jest dostępne podczas gry.\nZa wycyrklowanie nowych limitów, a także za stworzenie całej koncepcji solowej wierzy słów dziękujemy Petermanowi. Miłej zabawy!"
+notice = "Uwaga! Dostępny jest nowy tryb. Od teraz w wierzę słów można grać również w pojedynkę. Balans limitu prób w stosunku do liczby liter w słowach również przeszedł gruntowny lifting i jest taki sam zarówno podczas gry samodzielnej, jak i w zespole. Ranking w wierzy solo skrywa kilka niespodzianek nadających temu trybowi dynamiki. Więcej informacji znajduje się w pomocy do krowy, a odpowiednie wyjaśnienie jest dostępne podczas gry.\nMiłej zabawy!"
 GameRoomTestLocalization.use_language('pl')
 driver = KrowaNoticeDriver.new
 run = KrowaTestGame.new(variant: 'tower', players: %w[Alice Bob])

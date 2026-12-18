@@ -6351,10 +6351,10 @@ msgstr ""
 #: games/krowa_support/client.rb:231
 msgid ""
 "A new variant is available. You can now play Word Tower on your own. The attempt limits have been rebalanced for each word length and are the same in solo and team play. The solo leaderboard has a few surprises that make this variant more dynamic. For details, open Krowa's help during a game.\n"
-"Thank you to Peterman for carefully adjusting the attempt limits and coming up with the whole idea for Solo Word Tower. Have fun!"
+"Have fun!"
 msgstr ""
 "¡Atención! Hay una nueva variante. Ya puedes jugar a la Torre de palabras en solitario. Hemos ajustado el límite de intentos a la longitud de cada palabra. Los límites son los mismos en solitario y en equipo. La clasificación en solitario guarda algunas sorpresas que le dan más ritmo a esta modalidad. Puedes consultar los detalles en la ayuda de Krowa durante la partida.\n"
-"Gracias a Peterman por ajustar los límites con tanto cuidado y por idear la Torre de palabras en solitario. ¡Que te diviertas!"
+"¡Que te diviertas!"
 
 #: lib/startup_update.rb:51
 msgid "A new version of Game Room is available (%{version}, build %{build}). Would you like to update now? Choosing No opens the installed version."

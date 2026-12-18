@@ -228,7 +228,7 @@ module GameRoomGames
     end
 
     def word_tower_notice
-      _("A new variant is available. You can now play Word Tower on your own. The attempt limits have been rebalanced for each word length and are the same in solo and team play. The solo leaderboard has a few surprises that make this variant more dynamic. For details, open Krowa's help during a game.\nThank you to Peterman for carefully adjusting the attempt limits and coming up with the whole idea for Solo Word Tower. Have fun!")
+      _("A new variant is available. You can now play Word Tower on your own. The attempt limits have been rebalanced for each word length and are the same in solo and team play. The solo leaderboard has a few surprises that make this variant more dynamic. For details, open Krowa's help during a game.\nHave fun!")
     end
 
     def gallery_unavailable
